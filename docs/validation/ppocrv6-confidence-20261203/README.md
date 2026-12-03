@@ -1,0 +1,122 @@
+# PP-OCRv6 original CTC probability — default-off preparation
+
+Status: source prepared; no new native build, model run or qualification result.
+Root review must precede any hosted dispatch. This continues the [qualified tiny
+CPU line/two-page result](../ppocrv6-qualification-20261203/README.md). Its retained
+failures, corrected source archive and successful run47008561846 remain intact.
+
+## Semantics and scope
+
+The pinned original PaddleOCR revision is
+`dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf`:
+
+- [`rec_postprocess.py`](https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/ppocr/postprocess/rec_postprocess.py),
+  SHA `a5e5376514991656f7c7977f4a51ac61224ca6939f8ba41bc18e32ce9d15c872`:
+  the unchanged `BaseRecLabelDecode` and `CTCLabelDecode` select argmax IDs,
+  suppress consecutive raw repeats before removing blank0, then take the
+  arithmetic mean of the selected probabilities. Empty selection returns0.
+- [`rec_ctc_head.py`](https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/ppocr/modeling/heads/rec_ctc_head.py),
+  SHA `a6465dba3f4f726b419a7478a8aef7ee82d492422c0457dfb1a70cc94d8e19aa`:
+  evaluation supplies class softmax probabilities; the decoder does not apply
+  softmax to arbitrary logits itself.
+
+The implementation observes the existing native decisions and computes stable
+selected softmax probability without modifying logits, argmax or text emission.
+Only emitted CTC vocabulary units contribute. This is neither a detector score,
+a calibrated correctness probability, UTF-8-byte confidence nor guaranteed
+Unicode-character alignment. `char_conf` stays empty.
+
+Existing internal recognizer signatures remain wrappers with null probability
+targets, disabling row scans and exponential work. Optional internal entry
+points accept per-call means; batch outputs retain caller order after width
+sorting. Blank-only valid output scores0. Invalid, nonfinite, unsupported,
+uncopied or truncated results remain unavailable(-1); each call resets targets.
+There is no last-call confidence getter shared across batch members.
+
+`CRISPEMBED_PPOCRV6_REC_CONFIDENCE` uses `core_env::on()` and is default off.
+The orchestrator changes only `rec_confidence` when enabled. Box geometry,
+detector score, legacy `confidence`, routing, acceptance thresholds, text and
+character-confidence buffers retain their existing behavior. No public
+installed header, structure layout, binding, version or app/model pin changes.
+`src/ppocrv6_ocr.h` is internal. This unreleased source change does not run the
+release/tag procedure; any future runtime release is separate.
+
+## Frozen protocol before observing new outputs
+
+Baseline is main `9d7379e6c4c982c833f1e6e388e0eeaa337ba1ea` (production PP-OCR
+sources unchanged from the successful qualification). Freeze final candidate
+SHA and all source/test/helper hashes before execution. Use the same portable
+Release CPU profile, two build/inference threads, export compile commands,
+BLAS/OpenMP/native tuning/CUDA/Metal/Vulkan off, AVX2 on. All compilation,
+model-free native tests, numeric imports and model work run on GitHub-hosted CI;
+no local build or model execution is admitted.
+
+Use the exact immutable F32/Q8-head recognizer, tiny detector, source dictionary,
+line and two pages declared in
+`docs/validation/ppocrv6-qualification-20261203/qualified-report.json` and the
+existing corrected archive SHA
+`d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25`
+from original artifact15670339015. Authenticate the existing archive; do not
+regenerate reference/model artifacts. Source line diagnostics retain852-wide
+`WIDTH_BUCKET=0`; production full-page calls retain default64.
+
+1. Hosted model-free compilation first: explicitly build the excluded
+   `test-ppocrv6-ctc-probability` target. Run its blank/repeat/tie/extreme/nonfinite/
+   unsupported/null-target/stale-result controls. Its `--array FILE CLASSES VOCAB`
+   mode reports the actual production helper's selected IDs/probabilities/mean.
+   Run stdlib manifest/neutrality/observer controls and small-array comparisons
+   against the unchanged original decoder. Do not infer native qualification
+   from source parsing or prepared controls.
+2. Build baseline and candidate once each under identical declared flags.
+   Retain original driver versus its observer OFF/ON controls, then compare
+   original versus candidate OFF versus candidate ON. Require all existing line
+   head dumps and diff reports exact and all decoded output exact before trace
+   interpretation. For pages, text/order/counts/boxes/detector/legacy confidence
+   must agree byte for byte; only the declared new `rec_confidence` may change.
+   Compare the candidate plain driver with confidence observer OFF/ON too.
+3. Run scalar and actual accepted graph line arms. Retain the existing stage
+   cosine0.999 and logits0.9999 floors, exact German line, and the repaired
+   routine tiny actual-graph gold gate. Existing budgets/gold stay unchanged.
+4. Full-page production uses F16 tiny detector and Q8-head recognizer, existing
+   heuristic orientation and unchanged default64: exactly3 authored regions
+   and42 receipt regions,45 total, with current decoded outputs/CER/WER
+   preserved (authored0/0; receipt0.0221130221/0.1714285714). No new filtering.
+5. The build-owned confidence observer captures every actual timestep/best/
+   emitted decision at all four existing decode sites. Each width-sorted member
+   has a caller-index scope. Exclusive-create `caller-%06d.logits.f32` files
+   prevent overwriting earlier crops; `panels.tsv` records caller/branch/token/
+   class dimensions. Exactly one complete panel and decision inventory must
+   correspond to every returned region:3+42 distinct page panels. Reject
+   duplicates, missing/unindexed files, nonfinite arrays, wrong dimensions and
+   incomplete/repeated timesteps. Record exact F32 SHA/size, branch and caller
+   index. Arrays stay remote; import only bounded manifests/error reports.
+6. Run unchanged original CTC classes on softmax of those SAME native panels.
+   Actual native raw argmax IDs, emitted selection and retained timesteps/IDs
+   must agree exactly. Native decoded text must equal original-decoder text.
+   **Every** returned line/crop score must differ by at most1e-6 absolute;
+   this is a maximum-per-score gate, not MAE-only. Report score MAE/max and each
+   panel's score error, per-emission MAE/max and retained IDs/timesteps. The
+   C++ array observer must also meet1e-6 max per-emission error. Cross-backbone
+   reference-confidence differences remain separate measurements, not this
+   same-logit gate. No calibration or generic accuracy claim follows.
+7. Add bounded actual batch API controls on the frozen line pixels: mixed-width
+   order, repeated equal-width members, full/truncated/uncopied outputs, null/
+   invalid calls and stale sentinel reset. Compare against paired existing
+   legacy outputs; do not weaken text/quality gates or label synthetic controls
+   as new corpus qualification.
+
+Prepared comparator (hosted only), after the five execution controls return0:
+
+```sh
+python tools/ci-heavy/ppocrv6_confidence_compare.py \
+  --original original.stdout --off new-off.stdout --on new-on.stdout \
+  --panels new-observer-panels --regions 42 \
+  --decoder original-ctc-source.py --dictionary inference.yml \
+  --array-reader build/test-ppocrv6-ctc-probability --output receipt-parity.json
+```
+
+Run separately with regions1 for each line arm and3 for the authored page.
+Source/transport/observer controls, original stdout/stderr, compiler/CPU identity,
+compile commands and all negative phases must remain retained. A separate closed
+workflow is being prepared; existing `heavy-cpu.yml` and historical security
+guards are unchanged. No dispatch or model result is claimed at this checkpoint.

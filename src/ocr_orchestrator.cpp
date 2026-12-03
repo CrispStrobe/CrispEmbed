@@ -823,9 +823,18 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             batch_outputs.push_back(batch_text[i].data());
         }
         const auto recognize_started = std::chrono::steady_clock::now();
-        ppocrv6_ocr_recognize_raw_batch(ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(),
-                                        std::vector<int>(crops.size(), 3).data(), (int)crops.size(),
-                                        batch_outputs.data(), batch_capacities.data(), batch_lengths.data());
+        const bool rec_probability = core_env::on("CRISPEMBED_PPOCRV6_REC_CONFIDENCE");
+        std::vector<float> batch_probabilities(rec_probability ? crops.size() : 0, -1.0f);
+        if (rec_probability) {
+            ppocrv6_ocr_recognize_raw_batch_with_confidence(
+                ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(),
+                std::vector<int>(crops.size(), 3).data(), (int)crops.size(), batch_outputs.data(),
+                batch_capacities.data(), batch_lengths.data(), batch_probabilities.data());
+        } else {
+            ppocrv6_ocr_recognize_raw_batch(ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(),
+                                            std::vector<int>(crops.size(), 3).data(), (int)crops.size(),
+                                            batch_outputs.data(), batch_capacities.data(), batch_lengths.data());
+        }
         recognize_ms +=
             std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - recognize_started).count();
         for (size_t i = 0; i < crops.size(); ++i) {
@@ -835,9 +844,10 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             r.box = { b.x, b.y, b.w, b.h, b.score };
             r.text.assign(batch_text[i].data(), (size_t)batch_lengths[i]);
             r.confidence = b.score;
-            // This batch recognizer returns text only. Preserve the detector
-            // score separately and leave recognition confidence unavailable.
-            r.rec_confidence = -1.0f;
+            // Optional Paddle CTC mean over emitted vocabulary units. It is
+            // neither detector confidence nor calibrated correctness, and does
+            // not imply Unicode character alignment (char_conf stays empty).
+            r.rec_confidence = rec_probability ? batch_probabilities[i] : -1.0f;
             r.orientation_corrected = crop_orientations[i].corrected;
             r.orientation_angle = crop_orientations[i].angle;
             r.orientation_confidence = crop_orientations[i].confidence;

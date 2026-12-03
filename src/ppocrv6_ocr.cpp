@@ -9,6 +9,7 @@
 #include "core/gpu_backend_pref.h"
 #include "crispembed_diff.h"
 #include "core/env_gate.h"
+#include "core/ctc_probability.h"
 
 #include <algorithm>
 #include <chrono>
@@ -1386,7 +1387,8 @@ static int resize_normalize(const uint8_t * px, int w, int h, int ch, std::vecto
 }
 
 static const char * recognize_svtr(ppocrv6_ocr_context * c, std::vector<float> & x, int h, int w, int * out_len,
-                                   bool prefix_encoded = false, bool decoder_encoded = false) {
+                                   bool prefix_encoded = false, bool decoder_encoded = false,
+                                   float * mean_confidence = nullptr) {
     const int in_ch = c->stages.back().back().cm2.out_ch;
     int ow = 0;
     std::vector<float> tok;
@@ -1501,12 +1503,15 @@ static const char * recognize_svtr(ppocrv6_ocr_context * c, std::vector<float> &
     c->result.clear();
     int last = -1;
     std::vector<float> logits((size_t)ow * c->vocab_size);
+    core_ctc::probability_mean probability(mean_confidence, c->vocab_size, c->vocab.size());
     for (int t = 0; t < ow; ++t) {
         linear_cpu(tok.data() + (size_t)t * c->hidden, logits.data() + (size_t)t * c->vocab_size, c->hidden,
                    c->vocab_size, c->svtr_head_wf.data(), c->svtr_head_bf.data());
         int best = int(std::max_element(logits.begin() + (size_t)t * c->vocab_size,
                                         logits.begin() + (size_t)(t + 1) * c->vocab_size) -
                        (logits.begin() + (size_t)t * c->vocab_size));
+        probability.observe(logits.data() + (size_t)t * c->vocab_size, best,
+                            best > 0 && best != last && best - 1 < (int)c->vocab.size());
         if (best > 0 && best != last && best - 1 < (int)c->vocab.size()) c->result += c->vocab[best - 1];
         last = best;
     }
@@ -1516,12 +1521,13 @@ static const char * recognize_svtr(ppocrv6_ocr_context * c, std::vector<float> &
                 std::sqrt(std::inner_product(logits.begin(), logits.end(), logits.begin(), 0.0)),
                 r.is_pass() ? "PASS" : "FAIL");
     }
+    probability.finish();
     if (out_len) *out_len = (int)c->result.size();
     return c->result.c_str();
 }
 
 static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<float> & input, int * out_len,
-                                   int input_w) {
+                                   int input_w, float * mean_confidence = nullptr) {
     // O7 adoption (issue #45): the medium/large recognizer has no GGML graph
     // (`graph unavailable large_stem=1`), so every crop runs these scalar
     // reference convs — adopt the R6 im2col+mk consume like ppocrv6_det did.
@@ -1560,12 +1566,15 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
             const int classes = w;
             c->result.clear();
             int last = -1;
+            core_ctc::probability_mean probability(mean_confidence, classes, c->vocab.size());
             for (int t = 0; t < tokens; ++t) {
                 const float * row = graph_out.data() + (size_t)t * classes;
                 const int best = int(std::max_element(row, row + classes) - row);
+                probability.observe(row, best, best > 0 && best != last && best - 1 < (int)c->vocab.size());
                 if (best > 0 && best != last && best - 1 < (int)c->vocab.size()) c->result += c->vocab[best - 1];
                 last = best;
             }
+            probability.finish();
             if (out_len) *out_len = (int)c->result.size();
             return c->result.c_str();
         }
@@ -1685,7 +1694,7 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
         }
     if (c->large_stem)
         return recognize_svtr(c, x, h, w, out_len, graph_done && c->graph.svtr_prefix_output,
-                              graph_done && c->graph.svtr_decoder_output);
+                              graph_done && c->graph.svtr_decoder_output, mean_confidence);
     if (core_env::on("CRISPEMBED_PPOCRV6_GRAPH_DEBUG"))
         fprintf(stderr, "[ppocrv6-cpu-tap] backbone shape=%dx%d first=%.7g %.7g %.7g %.7g\n", h, w,
                 x.size() > 0 ? x[0] : 0.0f, x.size() > 1 ? x[1] : 0.0f, x.size() > 2 ? x[2] : 0.0f,
@@ -1760,6 +1769,7 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
     c->result.clear();
     std::vector<float> all_logits;
     all_logits.reserve((size_t)pw * c->vocab_size);
+    core_ctc::probability_mean probability(mean_confidence, c->vocab_size, c->vocab.size());
     int last = -1;
     for (int t = 0; t < pw; ++t) {
         std::vector<float> hidden(c->hidden), logits(c->vocab_size);
@@ -1768,6 +1778,7 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
         linear_cpu(hidden.data(), logits.data(), c->hidden, c->vocab_size, c->fc2_wf.data(), c->fc2_bf.data());
         all_logits.insert(all_logits.end(), logits.begin(), logits.end());
         int best = int(std::max_element(logits.begin(), logits.end()) - logits.begin());
+        probability.observe(logits.data(), best, best > 0 && best != last && best - 1 < (int)c->vocab.size());
         if (best > 0 && best != last && best - 1 < (int)c->vocab.size()) c->result += c->vocab[best - 1];
         last = best;
     }
@@ -1794,6 +1805,7 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
                                              c->diff->get_f32("ppocrv6.logits").first, 0.0)),
                 r.is_pass() ? "PASS" : "FAIL");
     }
+    probability.finish();
     if (out_len) *out_len = (int)c->result.size();
     return c->result.c_str();
 }
@@ -1863,8 +1875,9 @@ extern "C" void ppocrv6_ocr_set_graph_accept(ppocrv6_ocr_context * c, int accept
     if (c) c->graph_accept_override = accept < 0 ? -1 : (accept != 0 ? 1 : 0);
 }
 
-extern "C" const char * ppocrv6_ocr_recognize_raw(ppocrv6_ocr_context * c, const uint8_t * px, int w, int h, int ch,
-                                                  int * out_len) {
+static const char * recognize_raw_impl(ppocrv6_ocr_context * c, const uint8_t * px, int w, int h, int ch, int * out_len,
+                                       float * mean_confidence) {
+    if (mean_confidence) *mean_confidence = -1.0f;
     if (!c || !px || w <= 0 || h <= 0 || (ch != 1 && ch != 3 && ch != 4)) return nullptr;
     std::vector<float> input;
     const int input_w = resize_normalize(px, w, h, ch, input);
@@ -1874,12 +1887,24 @@ extern "C" const char * ppocrv6_ocr_recognize_raw(ppocrv6_ocr_context * c, const
                 std::sqrt(std::inner_product(input.begin(), input.end(), input.begin(), 0.0)),
                 r.is_pass() ? "PASS" : "FAIL");
     }
-    return recognize_nchw(c, input, out_len, input_w);
+    return recognize_nchw(c, input, out_len, input_w, mean_confidence);
 }
 
-extern "C" int ppocrv6_ocr_recognize_raw_batch(ppocrv6_ocr_context * c, const uint8_t * const * pixels,
-                                               const int * widths, const int * heights, const int * channels, int count,
-                                               char * const * outputs, const int * capacities, int * lengths) {
+extern "C" const char * ppocrv6_ocr_recognize_raw(ppocrv6_ocr_context * c, const uint8_t * px, int w, int h, int ch,
+                                                  int * out_len) {
+    return recognize_raw_impl(c, px, w, h, ch, out_len, nullptr);
+}
+
+extern "C" const char * ppocrv6_ocr_recognize_raw_with_confidence(ppocrv6_ocr_context * c, const uint8_t * px, int w,
+                                                                  int h, int ch, int * out_len,
+                                                                  float * mean_confidence) {
+    return recognize_raw_impl(c, px, w, h, ch, out_len, mean_confidence);
+}
+
+static int recognize_raw_batch_impl(ppocrv6_ocr_context * c, const uint8_t * const * pixels, const int * widths,
+                                    const int * heights, const int * channels, int count, char * const * outputs,
+                                    const int * capacities, int * lengths, float * mean_confidences) {
+    if (mean_confidences && count > 0) std::fill_n(mean_confidences, count, -1.0f);
     if (!c || !pixels || !widths || !heights || !channels || !outputs || !capacities || !lengths || count < 0) return 0;
     std::vector<int> order((size_t)count);
     for (int i = 0; i < count; ++i) {
@@ -1913,15 +1938,18 @@ extern "C" int ppocrv6_ocr_recognize_raw_batch(ppocrv6_ocr_context * c, const ui
         lengths[i] = copied;
         return true;
     };
-    auto graph_text = [&](const float * logits, int tokens, int classes) {
+    auto graph_text = [&](const float * logits, int tokens, int classes, float * mean_confidence) {
         std::string text;
         int last = -1;
+        core_ctc::probability_mean probability(mean_confidence, classes, c->vocab.size());
         for (int t = 0; t < tokens; ++t) {
             const float * row = logits + (size_t)t * classes;
             const int best = int(std::max_element(row, row + classes) - row);
+            probability.observe(row, best, best > 0 && best != last && best - 1 < (int)c->vocab.size());
             if (best > 0 && best != last && best - 1 < (int)c->vocab.size()) text += c->vocab[best - 1];
             last = best;
         }
+        probability.finish();
         return text;
     };
     // The fused batch graph is the DEFAULT since 2026-08-04. History: the
@@ -1993,6 +2021,8 @@ extern "C" int ppocrv6_ocr_recognize_raw_batch(ppocrv6_ocr_context * c, const ui
                 std::string text;
                 int len = 0;
                 bool valid = false;
+                float mean_confidence = -1.0f;
+                float * mean = mean_confidences ? &mean_confidence : nullptr;
                 if (fused && c->graph.svtr_prefix_output && !c->graph.logits_output) {
                     // Hybrid lane: the graph returned the tokenization output
                     // [hidden, tokens] per item; run the scalar SVTR decoder +
@@ -2004,7 +2034,7 @@ extern "C" int ppocrv6_ocr_recognize_raw_batch(ppocrv6_ocr_context * c, const ui
                     std::vector<float> all_skip = std::move(c->graph.svtr_skip_host);
                     c->graph.svtr_skip_host.assign(all_skip.begin() + stride * member,
                                                    all_skip.begin() + stride * (member + 1));
-                    const char * decoded = recognize_svtr(c, item, tokens, classes, &len, true, false);
+                    const char * decoded = recognize_svtr(c, item, tokens, classes, &len, true, false, mean);
                     c->graph.svtr_skip_host = std::move(all_skip);
                     if (decoded) {
                         text.assign(decoded, (size_t)std::max(0, len));
@@ -2012,23 +2042,42 @@ extern "C" int ppocrv6_ocr_recognize_raw_batch(ppocrv6_ocr_context * c, const ui
                     }
                 } else if (fused) {
                     const size_t stride = (size_t)tokens * classes;
-                    text = graph_text(fused_output.data() + stride * member, tokens, classes);
+                    text = graph_text(fused_output.data() + stride * member, tokens, classes, mean);
                     len = (int)text.size();
                     valid = true;
                 } else {
                     const char * scalar =
-                        ppocrv6_ocr_recognize_raw(c, pixels[i], widths[i], heights[i], channels[i], &len);
+                        recognize_raw_impl(c, pixels[i], widths[i], heights[i], channels[i], &len, mean);
                     if (scalar) {
                         text.assign(scalar, (size_t)std::max(0, len));
                         valid = true;
                     }
                 }
-                if (valid && copy_output(i, text.c_str(), len)) ++completed;
+                if (valid && copy_output(i, text.c_str(), len)) {
+                    ++completed;
+                    // A full-sequence score must never describe a truncated output.
+                    if (mean_confidences && lengths[i] == len) mean_confidences[i] = mean_confidence;
+                }
             }
         }
         start = end;
     }
     return completed;
+}
+
+extern "C" int ppocrv6_ocr_recognize_raw_batch(ppocrv6_ocr_context * c, const uint8_t * const * pixels,
+                                               const int * widths, const int * heights, const int * channels, int count,
+                                               char * const * outputs, const int * capacities, int * lengths) {
+    return recognize_raw_batch_impl(c, pixels, widths, heights, channels, count, outputs, capacities, lengths, nullptr);
+}
+
+extern "C" int ppocrv6_ocr_recognize_raw_batch_with_confidence(ppocrv6_ocr_context * c, const uint8_t * const * pixels,
+                                                               const int * widths, const int * heights,
+                                                               const int * channels, int count, char * const * outputs,
+                                                               const int * capacities, int * lengths,
+                                                               float * mean_confidences) {
+    return recognize_raw_batch_impl(c, pixels, widths, heights, channels, count, outputs, capacities, lengths,
+                                    mean_confidences);
 }
 
 extern "C" const char * ppocrv6_ocr_recognize(ppocrv6_ocr_context * c, const float * px, int w, int h, int * out_len) {
