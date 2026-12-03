@@ -1,0 +1,70 @@
+name: PP-OCRv6 training checkpoint byte identity
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ppocrv6-training-identity.yml'
+      - 'tools/ci-heavy/ppocrv6_training_identity.py'
+      - 'tools/ci-heavy/test_ppocrv6_training_identity.py'
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: 'Exact reviewed commit; hash one public candidate, no parameter loading'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: ppocr-training-identity-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PPOCR_TRAINING_IDENTITY_REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Preserve source and prepare isolated hosted worktree
+        run: |
+          mkdir -p "$RUNNER_TEMP/ppocr-training-identity"
+          cp tools/ci-heavy/*ppocrv6_training_identity.py "$RUNNER_TEMP/ppocr-training-identity/"
+          cp .github/workflows/ppocrv6-training-identity.yml "$RUNNER_TEMP/ppocr-training-identity/"
+          printf '%s\n' '{"status":"not-run","parameter_deserialization_count":0,"trained_forward_count":0,"native_forward_count":0}' > "$RUNNER_TEMP/ppocr-training-identity/candidate-identity.json"
+          git worktree add --detach "$RUNNER_TEMP/training-identity-tree" "$GITHUB_SHA"
+          git rev-parse HEAD > "$RUNNER_TEMP/ppocr-training-identity/source-sha.txt"
+          lscpu > "$RUNNER_TEMP/ppocr-training-identity/lscpu.txt"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Model-free admission and streamed identity controls
+        run: |
+          cd "$RUNNER_TEMP/training-identity-tree"
+          python tools/ci-heavy/test_ppocrv6_training_identity.py -v
+      - name: Hash the single public candidate without loading or saving parameters
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          cd "$RUNNER_TEMP/training-identity-tree"
+          set +e
+          timeout --signal=TERM --kill-after=5s 10m python tools/ci-heavy/ppocrv6_training_identity.py > "$RUNNER_TEMP/ppocr-training-identity/driver.stdout" 2> "$RUNNER_TEMP/ppocr-training-identity/driver.stderr"
+          driver_status=$?
+          set -e
+          printf '{"driver_exit":%s}\n' "$driver_status" > "$RUNNER_TEMP/ppocr-training-identity/driver-exit.json"
+          cat "$RUNNER_TEMP/ppocr-training-identity/driver.stdout"
+          cat "$RUNNER_TEMP/ppocr-training-identity/driver.stderr" >&2
+          exit "$driver_status"
+      - name: Index retained small receipts
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/ppocr-training-identity"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ppocrv6-training-identity-${{ github.run_id }}
+          path: ${{ runner.temp }}/ppocr-training-identity
+          retention-days: 90
+          if-no-files-found: error
