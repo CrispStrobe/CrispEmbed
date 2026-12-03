@@ -5,8 +5,9 @@ positive cases from the still-failed ef14 producer and the three successful
 retained-native continuation controls are bound by [qualification.json](qualification.json).
 [Continuation47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
 completed both jobs successfully at reviewed e6. Independent aggregate review
-passed; exact-head PR checks, owner merge and merged-source main verification
-remain. The feature stays default off, without a release/calibration claim.
+passed. PR281 passed all65 exact-head check/workflow states after60 seconds
+of settling and merged normally as `3296b68c72e3b61740fb3fce88f791d3a583568f`.
+Merged-source main verification remains pending; [integration receipt](integration.json). The feature stays default off, without a release/calibration claim.
 This continues the [qualified tiny
 CPU line/two-page result](../ppocrv6-qualification-20261203/README.md). Its retained
 failures, corrected source archive and successful run47008561846 remain intact.
@@ -432,3 +433,29 @@ The historical failed producer/static guard remain preserved, fused receipt
 remains the cap64 diagnostic alternate, SVTR/other backends remain unqualified,
 recognition probability remains uncalibrated vocabulary-unit confidence, and
 no installed ABI/layout, version, app pin, default or release was changed.
+
+
+## Integration — 3 December 2026
+
+PR281 merged normally after the unchanged exact-head helper reported65 green
+check/workflow states and completed its60-second settling period. Reviewed head
+was `fd50a20b2070035121634983bf2454e75e7fc911`; merge commit is
+`3296b68c72e3b61740fb3fce88f791d3a583568f`. Fetched main has exactly the
+qualified `src` tree and ggml revision. Fourteen push workflows, including
+[OCR regression47072183221](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47072183221),
+are pending at this integration checkpoint. Main is not yet verified green for
+this merge. No model capture/rebuild was repeated to report integration.
+
+
+## Main-push model-free coverage follow-up
+
+The standalone CTC test is excluded from the ordinary build and ordinary
+model-free target lists. Its dedicated workflow initially ran on PRs and
+dispatches only. The bounded follow-up adds the same relevant paths on main
+pushes, so the existing CTC edge/manifest/original-decoder controls also protect
+relevant main updates. Main and explicit dispatch runs use unique concurrency
+groups; superseded PR unit jobs can cancel. Model captures still require explicit
+`workflow_dispatch` and `inputs.capture`. Runtime, native/reference sources,
+permissions and quality gates are unchanged. This CI-only correction does not
+repeat the six model cases or retained-native continuation. Hosted validation
+and integration of this follow-up remain pending at this checkpoint.
