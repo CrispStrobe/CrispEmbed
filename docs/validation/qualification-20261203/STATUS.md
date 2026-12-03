@@ -16,7 +16,12 @@ Main is fetched at `7f7fb6a44ab7fe756615956581b52b884cdfca46`.
 Its production `src` tree remains
 `4dda7e688744d099db0e8b7e9190eed5a86d48b4`, identical to the starting baseline.
 Main push verification is still in progress; the completed PR gates do not
-establish main CI green. The substantive remaining qualification boundaries
+establish main CI green. The [latest immutable-source push snapshot](main-push-admission.json)
+records the actual queued/running jobs. The only open integration item is the
+[final documentation PR280](https://github.com/CrispStrobe/CrispEmbed/pull/280),
+kept draft until main verification finishes. Read the existing source-bound
+runs, then review/check PR280's exact final head with the repository helper and
+merge normally. Do not replay completed model calls or bypass a queued gate. The substantive remaining qualification boundaries
 are unchanged: the existing GPU provider request, broader PP-OCR/confidence,
 physical mobile/app/device coverage, and original-reference/native MoGe work.
 The same accepted GPU version1 was still queued at01:58:26 UTC, about84 minutes

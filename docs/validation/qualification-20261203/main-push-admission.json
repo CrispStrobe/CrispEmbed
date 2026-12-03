@@ -1,0 +1,105 @@
+{
+  "schema": "crispembed.qualification.main-push-admission.v1",
+  "observed_utc": "2026-12-03T02:00:22.152868+00:00",
+  "source": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+  "production_src_tree": "4dda7e688744d099db0e8b7e9190eed5a86d48b4",
+  "main_green_qualified": false,
+  "runs": [
+    {
+      "conclusion": "",
+      "databaseId": 47015627703,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Secret scan",
+      "status": "queued"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47015627766,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Qwen3.5 decoded audit controls",
+      "status": "queued"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627860,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Lint",
+      "status": "completed"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47015627756,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Rust crates",
+      "status": "queued"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47015627764,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Build WASM",
+      "status": "queued"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47015627757,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Deploy WASM demo (GitHub Pages)",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47015627801,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Inpainting CLI and image contracts",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627723,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "OCR export artifacts",
+      "status": "completed"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47015627747,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Model-free controls",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47015627880,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Build",
+      "status": "queued"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47015627791,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Build WASM (text embeddings)",
+      "status": "queued"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627828,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Quantizer precision overrides",
+      "status": "completed"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47015627799,
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "LFM2 precise arithmetic fixture",
+      "status": "in_progress"
+    }
+  ],
+  "limits": [
+    "All four qualification PRs merged after exact-head checks/settling. This is separate main-push evidence.",
+    "Queued/in-progress runs are not passed or waived; no model/build replay was dispatched.",
+    "The final documentation-only PR280 remains draft while main verification is incomplete."
+  ]
+}
