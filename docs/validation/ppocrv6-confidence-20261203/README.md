@@ -362,3 +362,17 @@ The corrected primary capture worker also names and rechecks `line_image`
 explicitly, in addition to renaming the dependency row. Its exact reverse-delta
 closure to ef14 is retained, but this repaired full worker is not the continuation
 entrypoint and must not be used to repeat completed model work.
+
+The continuation workflow now registers through narrowly selected PR paths for
+its own workflow/helper/test and the corrected standalone test wrapper. PR events
+run model-free controls only; the `resume` job explicitly requires
+`github.event_name == 'workflow_dispatch'` in addition to its mandatory gate and
+exact reviewed-SHA admission.
+
+Before any retained payload is fetched or forwarded, continuation source must
+retain the producer's complete `src` Git tree
+`28c45d07ce509bb98cac7bfd5bf754be8ca38827` and ggml gitlink
+`3a27b6c665b191cb230be367db5c52d81dd3e2ac`, alongside individually pinned
+scoring/observer/routine files. Both complete-tree identities are frozen in the
+continuation protocol/result. This strengthens the no-rebuild source closure;
+it does not relabel the failed producer as qualified.

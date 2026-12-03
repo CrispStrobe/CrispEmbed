@@ -1,6 +1,5 @@
 {
   "schema": "crispembed.ppocrv6.test-harness-source-closure.v1",
-  "qualified_source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
   "source_delta": {
     "tests/test_ppocrv6_ctc_probability.cpp": "Add clean_exit include/entrypoint wrapper and use clean_exit in failure helper only.",
     "tools/ci-heavy/ppocrv6_confidence_qualification.py": "Rename ldd-loop row; explicitly name frozen line_image and recheck its frozen hash before trailing batch controls."
@@ -18,5 +17,6 @@
     "tools/ci-heavy/ppocrv6_confidence_compare.py": "1cb25bf6aa57cb9301e503e71d9adddd19e27b41721fee79a424993ce76da011",
     "tools/ci-heavy/ppocrv6_confidence_overlay.py": "da51ddf8dcf4506ac1869bff4ecb9fb387a389a74f2c3729f70a01c664b08080",
     "tests/ppocrv6_confidence_qualification.cpp": "fe3409e06dfcfa7a0f262fb735520e6081e13fea16a96af36c0c86a957b9276e"
-  }
+  },
+  "producer_source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88"
 }

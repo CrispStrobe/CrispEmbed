@@ -1,6 +1,12 @@
 name: PP-OCRv6 retained-native confidence continuation
 
 on:
+  pull_request:
+    paths:
+      - '.github/workflows/ppocrv6-confidence-resume.yml'
+      - 'tools/ci-heavy/ppocrv6_confidence_resume.py'
+      - 'tests/test_ppocrv6_confidence_resume.py'
+      - 'tests/test_ppocrv6_ctc_probability.cpp'
   workflow_dispatch:
     inputs:
       reviewed_sha:
@@ -50,6 +56,7 @@ jobs:
           if-no-files-found: warn
 
   resume:
+    if: github.event_name == 'workflow_dispatch'
     needs: model-free
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -70,6 +70,9 @@ class ResumeControls(unittest.TestCase):
         unit, selected = text.split('\n  resume:\n', 1)
         self.assertNotIn('GH_TOKEN:', unit)
         self.assertNotIn('actions: read', unit)
+        self.assertIn("if: github.event_name == 'workflow_dispatch'", selected)
+        self.assertIn('  pull_request:', unit)
+        self.assertIn("'tools/ci-heavy/ppocrv6_confidence_resume.py'", unit)
         self.assertIn('needs: model-free', selected)
         self.assertIn('test "$PPOCR_REVIEWED_SHA" = "$GITHUB_SHA"', selected)
         self.assertIn('      contents: read\n      actions: read\n', selected)
@@ -80,6 +83,13 @@ class ResumeControls(unittest.TestCase):
         for forbidden in ('secrets.', 'HF_TOKEN', 'KAGGLE', 'contents: write', 'actions: write', 'inputs.args', 'inputs.pip', 'cmake --build'):
             self.assertNotIn(forbidden, text)
         self.assertIn('submodules: false', selected)
+
+    def test_whole_src_tree_and_ggml_gitlink_are_frozen(self):
+        import subprocess
+        src = subprocess.check_output(['git', 'rev-parse', 'HEAD:src'], cwd=ROOT, text=True).strip()
+        ggml = subprocess.check_output(['git', 'rev-parse', 'HEAD:ggml'], cwd=ROOT, text=True).strip()
+        self.assertEqual(src, resume.SRC_TREE)
+        self.assertEqual(ggml, resume.GGML_GITLINK)
 
     def test_core_and_routine_source_closure(self):
         for name, digest in resume.FROZEN_FILES.items():

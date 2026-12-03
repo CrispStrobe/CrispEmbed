@@ -13,9 +13,9 @@
     "src/core/ctc_probability.h": "5d61341a9a08e5886fc2c2bd51c0bdb6609a9975a7325208980e29c52218aef7",
     "tests/test_ppocrv6_ctc_probability.cpp": "13b4b86cacf23b06321542802d98db1c71caff0fa7362a9c3ec136b829e6e8c1",
     "tests/ppocrv6_confidence_qualification.cpp": "fe3409e06dfcfa7a0f262fb735520e6081e13fea16a96af36c0c86a957b9276e",
-    "tools/ci-heavy/ppocrv6_confidence_resume.py": "cd872693dc8692294d52222c83884daded369f2bb80debfd5d6365c54b28a1b0",
-    "tests/test_ppocrv6_confidence_resume.py": "38a55d1a222e3412913548686205350ccc009ce6842b9a38e8b14cd2bfea789f",
-    ".github/workflows/ppocrv6-confidence-resume.yml": "903cc605c8af7b106a456788629300f80b5fc1b572e1276220fc328ea5a7742c"
+    "tools/ci-heavy/ppocrv6_confidence_resume.py": "f9bbad72d8e6aa1305ddc20a5e56e08285a02df48628319d2750be19cf1ccdf9",
+    "tests/test_ppocrv6_confidence_resume.py": "00760a87006e543c638521548a5fa4209fc09c1c69e9033d9772bf2f823e6da6",
+    ".github/workflows/ppocrv6-confidence-resume.yml": "4b27372f5d6a272c1505e87715639524af70c0c9c171de6c4f2ba1e384554114"
   },
   "max_absolute_each_score": 1e-06,
   "max_absolute_each_emission": 1e-06,
@@ -38,5 +38,8 @@
   "post_build_preservation": "before first forward: declared diagnostic executables + required build-owned .so files only, SHA/size manifest and compact archives; no weights/build cache",
   "original_native_source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
   "post_result_source_delta": "Only C++ test clean_exit wrapper/failure-exit helper and Python dependency-loop variable rename; exact reverse-delta receipt retained",
-  "resume": "Prepared closed exact-SHA/read-only retained-native continuation: authenticate failed artifact/native/reference; only2batchAPIcontrols +routine; no native build or six-case replay; root review pending"
+  "resume": "Prepared closed exact-SHA/read-only retained-native continuation: authenticate failed artifact/native/reference; only2batchAPIcontrols +routine; no native build or six-case replay; root review pending",
+  "resume_complete_src_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+  "resume_ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+  "resume_registration": "narrow PR model-free paths; resume job requires workflow_dispatch and reviewed exact SHA"
 }

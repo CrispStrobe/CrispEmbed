@@ -15,6 +15,8 @@ import zipfile
 from ppocrv6_confidence_compare import require_hosted, sha
 
 SOURCE = 'ef14de1adea11ed1b75b87a801eb0836a65b2c88'
+SRC_TREE = '28c45d07ce509bb98cac7bfd5bf754be8ca38827'
+GGML_GITLINK = '3a27b6c665b191cb230be367db5c52d81dd3e2ac'
 RUN = 47040850801
 ARTIFACT = 15688623089
 ZIP_BYTES = 395271080
@@ -106,6 +108,10 @@ def main():
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     if os.environ.get('PPOCR_REVIEWED_SHA') != head:
         raise ValueError('Resume requires exact reviewed current SHA')
+    source_tree = subprocess.check_output(['git', 'rev-parse', 'HEAD:src'], cwd=ROOT, text=True).strip()
+    ggml_gitlink = subprocess.check_output(['git', 'rev-parse', 'HEAD:ggml'], cwd=ROOT, text=True).strip()
+    if source_tree != SRC_TREE or ggml_gitlink != GGML_GITLINK:
+        raise ValueError('Retained native complete src tree or ggml gitlink closure differs')
     if platform.machine() != 'x86_64' or 'avx2' not in Path('/proc/cpuinfo').read_text().split():
         raise ValueError('Retained AVX2 natives require x86_64 AVX2 host')
     for name, digest in FROZEN_FILES.items():
@@ -119,7 +125,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     scratch.mkdir(parents=True, exist_ok=True)
     report = {'schema': 'crispembed.ppocrv6.confidence-resume.v1', 'status': 'pending', 'resume_source': head,
-              'native_source': SOURCE, 'producer_run': RUN, 'producer_conclusion': 'failure',
+              'native_source': SOURCE, 'src_git_tree': source_tree, 'ggml_gitlink': ggml_gitlink, 'producer_run': RUN, 'producer_conclusion': 'failure',
               'allowed_controls': ['scalar batch permutation', 'fused batch permutation', 'routine tiny graph gold'],
               'native_build': False, 'six_case_replay': False, 'model_regeneration': False, 'controls': {}}
     token = os.environ.get('GH_TOKEN')
@@ -180,7 +186,7 @@ def main():
         env.update(CRISPEMBED_PPOCRV6_FORCE_CPU='1', CRISPEMBED_PPOCRV6_DET_GPU='0',
                    CRISPEMBED_PPOCRV6_DET_GPU_LOAD='0', OMP_NUM_THREADS='2',
                    LD_LIBRARY_PATH=str(native) + ':' + str(native / 'ggml/src'))
-        frozen = {'native_source': SOURCE, 'producer_artifact': ARTIFACT, 'producer_zip_sha256': ZIP_SHA,
+        frozen = {'native_source': SOURCE, 'src_git_tree': source_tree, 'ggml_gitlink': ggml_gitlink, 'producer_artifact': ARTIFACT, 'producer_zip_sha256': ZIP_SHA,
                   'manifest_sha256': MANIFEST_SHA, 'candidate_archive_sha256': TAR_SHA,
                   'reference_sha256': REF_SHA, 'line_sha256': LINE_SHA, 'model_repo': MODEL_REPO,
                   'model_revision': MODEL_REVISION, 'model_sha256': MODEL_SHA, 'source_files': FROZEN_FILES,
