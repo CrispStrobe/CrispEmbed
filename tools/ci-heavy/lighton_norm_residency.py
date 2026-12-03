@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('action', choices=['submit-probe', 'status', 'fetch'])
+    parser.add_argument('--expected-source', help='Full immutable kernel source for retained report fetch')
     args = parser.parse_args()
     if os.environ.get('GITHUB_ACTIONS') != 'true' or os.environ.get('GITHUB_REPOSITORY') != 'CrispStrobe/CrispEmbed':
         raise RuntimeError('Hosted CrispStrobe/CrispEmbed transport required')
@@ -37,9 +38,15 @@ def main():
     cli = push.kaggle_cmd()
     slug = account + '/crispembed-lighton-norm-residency'
     source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    expected_source = args.expected_source or source
+    if not re.fullmatch('[0-9a-f]{40}', expected_source):
+        raise ValueError('Full immutable expected kernel source required')
     receipt = {'schema': 'crispembed.lighton.norm-residency.transport.v1', 'action': args.action,
-               'source': source, 'model_build_or_inference_on_transport_host': False}
+               'source': source, 'expected_kernel_source': expected_source,
+               'model_build_or_inference_on_transport_host': False}
     if args.action == 'submit-probe':
+        if expected_source != source:
+            raise ValueError('Submission must use the current immutable checked-out source')
         target = scratch / 'kernel'
         target.mkdir()
         original = ROOT / 'tools/kaggle/lighton-norm-residency'
@@ -71,7 +78,7 @@ def main():
                 raise RuntimeError('Missing or unbounded summary; preserve provider output remotely')
             data = paths[0].read_bytes()
             report = json.loads(data)
-            if report.get('sha') != source:
+            if report.get('sha') != expected_source:
                 raise RuntimeError('Provider returned a different source/version; refuse stale report')
             (out / 'lighton-norm-summary.json').write_bytes(data)
             receipt.update(report_sha256=hashlib.sha256(data).hexdigest(), report_bytes=len(data),
