@@ -1488,11 +1488,11 @@ if(CRISPEMBED_BUILD_PPOCRV6_QUALIFICATION)
         DEPENDS src/ppocrv6_ocr.cpp tools/ci-heavy/ppocrv6_capture_overlay.py
         VERBATIM)
     add_executable(ppocrv6-qualification EXCLUDE_FROM_ALL tests/ppocrv6_qualification.cpp)
-    target_include_directories(ppocrv6-qualification PRIVATE src)
+    target_include_directories(ppocrv6-qualification PRIVATE src "${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples")
     target_link_libraries(ppocrv6-qualification PRIVATE crispembed)
     add_executable(ppocrv6-qualification-observed EXCLUDE_FROM_ALL
         tests/ppocrv6_qualification.cpp "${PPOCRV6_QUAL_SOURCE}")
-    target_include_directories(ppocrv6-qualification-observed PRIVATE src)
+    target_include_directories(ppocrv6-qualification-observed PRIVATE src "${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples")
     target_link_libraries(ppocrv6-qualification-observed PRIVATE crispembed)
     crispembed_apply_arch_flags(ppocrv6-qualification-observed)
 endif()

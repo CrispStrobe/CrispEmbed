@@ -80,9 +80,14 @@ jobs:
   run:
     if: inputs.script != 'tools/ci-heavy/extract_ocr_nov4_evidence.py' && inputs.script != 'tools/ci-heavy/extract_ocr_followup_evidence.py' && inputs.script != 'tools/ci-heavy/lighton3_pixtral_eps_ab.py' && inputs.script != 'tools/ci-heavy/preserve_ocr_nov4_archives.py' && inputs.script != 'tools/ci-heavy/lighton3_kv_f32_ab.py' && inputs.script != 'tools/ci-heavy/lighton3_kv_complete_first.py' && inputs.script != 'tools/ci-heavy/lighton3_kv_remaining.py' && inputs.script != 'tools/ci-heavy/lighton4b_decoder_attribution.py' && inputs.script != 'tools/ci-heavy/lighton4b_decoder_upstream.py' && inputs.script != 'tools/ci-heavy/lighton4b_dense_trace.py' && inputs.script != 'tools/ci-heavy/lighton4b_prefill_compare.py' && inputs.script != 'tools/ci-heavy/lighton4b_smoke_compare.py' && inputs.script != 'tools/ci-heavy/lighton4b_full_compare.py' && inputs.script != 'tools/ci-heavy/lighton4b_corrected_mixed_full_compare.py' && inputs.script != 'tools/ci-heavy/lighton4b_calibration_native.py' && inputs.script != 'tools/ci-heavy/lighton4b_q6_candidate.py' && inputs.script != 'tools/ci-heavy/lighton4b_gdn_out_q6_candidate.py' && inputs.script != 'tools/ci-heavy/lighton4b_gdn_out_q6_full.py' && inputs.script != 'tools/ci-heavy/lighton4b_gdn_out_q6_logo_diagnostic.py' && inputs.script != 'tools/ci-heavy/spacy_w7_retain_reports.py'
     runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
+      actions: read
     timeout-minutes: 350
     env:
       SCRIPT: ${{ inputs.script }}
+      # This exact lane authenticates its already generated activation archive.
+      GH_TOKEN: ${{ inputs.script == 'tools/ci-heavy/ppocrv6_qualification.py' && github.token || '' }}
       ARGS: ${{ inputs.args }}
       PIP_EXTRA: ${{ inputs.pip }}
       TIMEOUT_MIN: ${{ inputs.timeout_minutes }}

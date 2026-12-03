@@ -54,5 +54,15 @@ attempts and every negative quality boundary remain preserved. No alias,
 release, default promotion or cross-platform qualification follows from a
 source-only preparation or a partial component result.
 
-Execution has not yet been submitted at this protocol checkpoint. Actual run
-identity, outcomes and remaining limits will be added after terminal results.
+Initial [run47003895940](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47003895940)
+at `1828df283e97ca742cf19e7fa3fadcfb267bfbfb` authenticated inputs and generated
+the corrected activation archive (9,989,280 bytes, SHA-256
+`d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25`).
+It then stopped before native inference because the test driver lacked the
+`ggml/examples` include directory for `stb_image.h`. The original compiler
+output and partial report remain preserved in artifact15670339015, ZIP SHA-256
+`37bdf2b584414fbe3f285a86bef774e4c6e11f230c8eb7c68a15e1c98c7d1afb`.
+The correction only supplies that test include directory; the next attempt
+requires read-only artifact access and reuses the authenticated existing archive
+without another reference-model execution. Production sources, inputs, gold,
+normalization and budgets remain unchanged.

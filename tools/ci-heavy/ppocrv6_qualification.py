@@ -18,6 +18,8 @@ import subprocess
 import sys
 import types
 import urllib.request
+import zipfile
+import io
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(os.environ['HEAVY_OUT'])
@@ -132,8 +134,24 @@ def main():
         # Freeze the protocol and all gold/source identities before native/model output.
         save('protocol.json', report)
         archive = OUT / 'tiny-corrected-reference.gguf'
-        require_command('reference', [sys.executable, ROOT / 'tools/dump_ppocrv6_reference.py',
-            '--model-dir', SCRATCH / 'source', '--image', line_image, '--output', archive])
+        # Initial source generation completed before a driver include-path
+        # build failure. Reuse its exact bytes; do not rerun the model reference.
+        retained = {'run_id': 47003895940, 'artifact_id': 15670339015,
+            'zip_sha256': '37bdf2b584414fbe3f285a86bef774e4c6e11f230c8eb7c68a15e1c98c7d1afb',
+            'reference_sha256': 'd18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25',
+            'reference_bytes': 9989280}
+        token = os.environ.get('GH_TOKEN')
+        if not token: raise ValueError('Read-only Actions token required for retained reference')
+        req = urllib.request.Request('https://api.github.com/repos/CrispStrobe/CrispEmbed/actions/artifacts/15670339015/zip',
+            headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json'})
+        payload = urllib.request.urlopen(req, timeout=120).read()
+        if hashlib.sha256(payload).hexdigest() != retained['zip_sha256']: raise ValueError('Retained ZIP hash differs')
+        with zipfile.ZipFile(io.BytesIO(payload)) as z:
+            data = z.read('tiny-corrected-reference.gguf')
+        if len(data) != retained['reference_bytes'] or hashlib.sha256(data).hexdigest() != retained['reference_sha256']:
+            raise ValueError('Retained activation bytes differ')
+        archive.write_bytes(data)
+        report['retained_reference_producer'] = retained
         report['corrected_reference'] = {'sha256': sha(archive), 'bytes': archive.stat().st_size,
             'stride_source': 'backbone_config.block_configs: stages2/3 first blocks use [2,1]'}
         reader = gguf.GGUFReader(str(archive))
