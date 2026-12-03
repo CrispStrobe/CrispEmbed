@@ -247,6 +247,13 @@ struct context {
     // table once per loaded model instead of expanding it for every image.
     std::vector<float> position_embed_cache;
 
+    // PaddleOCR-VL original vision position embedding (opt-in,
+    // CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1): the upstream full-model forward
+    // passes interpolate_pos_encoding=True, so it adds the 27x27 learned
+    // position_embedding bilinearly resized (align_corners=False) to the patch
+    // grid. The legacy default adds packing_position_embedding[0..N-1].
+    bool paddle_interp_pos = false;
+
     struct kv_cache {
         ggml_context * ctx = nullptr;
         ggml_backend_buffer_t buf = nullptr;
@@ -277,6 +284,13 @@ bool load(context & ctx, const char * gguf_path, int n_threads = 1, int verbosit
 // float32 normalization and temporal/merge-block patch order.
 bool preprocess_teleocr(const uint8_t * pixels, int height, int width, int channels, const image_preproc::config & cfg,
                         image_preproc::result & out);
+
+// PaddleOCR-VL 1.x slow processor (opt-in, CRISPEMBED_PADDLEOCR_VL_PREPROC=1):
+// upstream smart_resize (proportional <28px branch, Python half-to-even,
+// no clamps), Pillow bicubic uint8 resize, float32 normalization and raster
+// (grid_h, grid_w) patches of (C, 14, 14) with temporal_patch_size 1.
+bool preprocess_paddleocr_vl(const uint8_t * pixels, int height, int width, int channels,
+                             const image_preproc::config & cfg, image_preproc::result & out);
 
 // Free model resources.
 void free_(context & ctx);

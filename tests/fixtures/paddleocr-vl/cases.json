@@ -1,0 +1,14 @@
+{
+  "schema": "crispembed.paddleocr_vl.cases.v1",
+  "note": "Existing repository fixtures; gold strings are the regression-manifest transcriptions. Cases without gold are compared against the original model only.",
+  "cases": [
+    {"id": "fox", "image": "tests/regression/images/fox.png", "task": "ocr",
+     "gold": "The quick brown fox jumps over the lazy dog. 12345"},
+    {"id": "german-line", "image": "tests/regression/images/ppocrv6_tiny_long_line.png", "task": "ocr",
+     "gold": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr."},
+    {"id": "japanese-print", "image": "tests/regression/images/japanese_print.png", "task": "ocr",
+     "gold_file": "tests/regression/images/japanese_print.gt.txt"},
+    {"id": "fraktur-strip", "image": "tests/regression/images/scan_strip.png", "task": "ocr"},
+    {"id": "formula", "image": "tests/regression/images/formula_quadratic.png", "task": "formula"}
+  ]
+}

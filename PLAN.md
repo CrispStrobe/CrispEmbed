@@ -1,6 +1,21 @@
 # CrispEmbed plan — open work (updated 3 December 2026)
 
 
+## PaddleOCR-VL-1.8 recognizer port — 3 December 2026
+
+Branch `feat/paddleocr-vl-1.8-20261203`; details in [docs/paddleocr-vl.md](docs/paddleocr-vl.md).
+Upstream `PaddlePaddle/PaddleOCR-VL-1.8@ca6cbfe0` keeps the 1.5/1.6 0.9B
+recognizer architecture (weights-only update; identical modeling, processor,
+tokenizer.json and chat template to 1.6). PP-DocLayoutV4 (the 1.8 layout model)
+is a separate model and out of scope here.
+
+| Boundary | State |
+| --- | --- |
+| Source audit | Three pre-existing native deviations from the upstream remote code, affecting every PaddleOCR-VL GGUF: (1) vision position embedding — original adds the 27×27 table bilinearly interpolated (`interpolate_pos_encoding=True`), native adds `packing_position_embedding[0..N-1]`; (2) preprocessing — original `smart_resize` has a <28 px proportional branch, half-to-even rounding, no clamps, Pillow bicubic; (3) 1.5+ template ends `"Assistant:\n"`, native always `"Assistant: "` (correct only for v1.0). |
+| Native changes | Default-off gates `CRISPEMBED_PADDLEOCR_VL_INTERP_POS`, `CRISPEMBED_PADDLEOCR_VL_PREPROC`; template from new GGUF key `paddleocr_vl.generation_prompt` (legacy GGUFs unchanged) with tri-state `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15`. Legacy paths kept. **Unverified until the hosted suite runs.** |
+| Evidence tooling | `tools/paddleocr_vl_validate.py` (original remote-code reference F32/CPU + decoded comparison), `test-paddleocr-vl-stage-diff` (all-stage crispembed-diff, 0.002/0.99999), `test-paddleocr-vl-run`, `tools/paddleocr_vl_suite.py`, `.github/workflows/paddleocr-vl.yml` (5 fixture cases × F32/F16 × 5 gate arms). |
+| Pending | Hosted model suite run and review; then a default decision per gate from measured output; F16/Q8/Q4 quality vs frozen F32 reference; registry alias + SHA pins + publication only after owner approval. Re-run the same suite on 1.6 to decide whether the gates should also apply to the published 1.6 alias. |
+
 ## Active independent Paddle tiny reference — 3 December 2026
 
 Current verified main is `88a82054c329e786a2c9713aea6d8216511a2c44`; completed

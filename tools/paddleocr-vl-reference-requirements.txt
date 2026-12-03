@@ -1,0 +1,13 @@
+# Original PaddleOCR-VL remote-code reference (config.json transformers_version
+# 4.55.4). Install CPU torch first from https://download.pytorch.org/whl/cpu.
+torch==2.9.0
+torchvision==0.24.0
+transformers==4.55.4
+numpy==2.2.6
+safetensors==0.6.2
+huggingface_hub==0.36.0
+einops==0.8.1
+# Pillow 13 resize pass order is what preprocess_paddleocr_vl (like TeleOCR) mirrors.
+pillow==13.0.0
+sentencepiece==0.2.1
+gguf==0.17.1

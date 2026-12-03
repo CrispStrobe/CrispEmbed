@@ -1184,6 +1184,13 @@ target_link_libraries(test-teleocr-ffn PRIVATE crispembed)
 
 add_executable(test-paddleocr-vl-diff tests/test_paddleocr_vl_diff.cpp)
 target_link_libraries(test-paddleocr-vl-diff PRIVATE crispembed)
+# Original-module stage comparison and decoded-output runner (PaddleOCR-VL 1.x;
+# see tools/paddleocr_vl_validate.py and .github/workflows/paddleocr-vl.yml).
+add_executable(test-paddleocr-vl-stage-diff tests/paddleocr_vl_stage_diff.cpp)
+target_link_libraries(test-paddleocr-vl-stage-diff PRIVATE crispembed)
+add_executable(test-paddleocr-vl-run tests/paddleocr_vl_run.cpp)
+target_link_libraries(test-paddleocr-vl-run PRIVATE crispembed)
+target_include_directories(test-paddleocr-vl-run PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 
 add_executable(test-qwen2vl-e2e tests/test_qwen2vl_e2e.cpp)
 target_link_libraries(test-qwen2vl-e2e PRIVATE crispembed)

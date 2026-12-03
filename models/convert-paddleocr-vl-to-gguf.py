@@ -12,13 +12,25 @@ qwen2vl_ocr engine can load it with minimal changes.
 Usage:
     python models/convert-paddleocr-vl-to-gguf.py \\
         --model PaddlePaddle/PaddleOCR-VL \\
-        --output /mnt/storage/gguf-models/paddleocr-vl-0.9b-f16.gguf \\
+        --output paddleocr-vl-0.9b-f16.gguf \\
         --dtype f16
+
+    # PaddleOCR-VL-1.8 (recognizer architecture unchanged from 1.5/1.6):
+    python models/convert-paddleocr-vl-to-gguf.py \\
+        --model PaddlePaddle/PaddleOCR-VL-1.8 \\
+        --revision ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f \\
+        --name PaddleOCR-VL-1.8-0.9B --output paddleocr-vl-1.8-f32.gguf --dtype f32
+
+The chat template's generation prompt ("Assistant: " in v1.0, "Assistant:\\n"
+in 1.5+) is recorded as paddleocr_vl.generation_prompt; the runtime uses it
+when present and keeps the legacy "Assistant: " for GGUFs without the key.
 """
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -32,6 +44,33 @@ except ImportError:
     sys.exit(1)
 
 
+def generation_prompt(model_dir):
+    """Literal emitted by the chat template's add_generation_prompt branch."""
+    text = None
+    path = os.path.join(model_dir, "chat_template.jinja")
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    else:
+        try:
+            with open(os.path.join(model_dir, "tokenizer_config.json"), encoding="utf-8") as f:
+                text = json.load(f).get("chat_template")
+        except (OSError, ValueError):
+            text = None
+    if not isinstance(text, str):
+        return None
+    m = re.search(r'if\s+add_generation_prompt\s*-?%\}\s*\{\{-?\s*("(?:[^"\\]|\\.)*")\s*-?\}\}', text)
+    return json.loads(m.group(1)) if m else None
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Convert PaddleOCR-VL to CrispEmbed GGUF")
@@ -41,7 +80,13 @@ def main():
                         help="Output .gguf path")
     parser.add_argument("--dtype", default="f16", choices=["f32", "f16"],
                         help="Storage dtype (default: f16)")
+    parser.add_argument("--revision", default=None,
+                        help="Pinned HF commit for download (recorded in metadata)")
+    parser.add_argument("--name", default="PaddleOCR-VL-0.9B",
+                        help="general.name (must contain 'paddleocr')")
     args = parser.parse_args()
+    if "paddleocr" not in args.name.lower():
+        parser.error("--name must contain 'paddleocr' (runtime model detection)")
 
     # Resolve model directory
     model_dir = args.model
@@ -49,7 +94,7 @@ def main():
         from huggingface_hub import snapshot_download
         cache_dir = os.environ.get("HF_HUB_CACHE",
                                    os.path.expanduser("~/.cache/huggingface/hub"))
-        model_dir = snapshot_download(args.model, cache_dir=cache_dir)
+        model_dir = snapshot_download(args.model, cache_dir=cache_dir, revision=args.revision)
         print(f"Downloaded to: {model_dir}")
 
     # Load config
@@ -127,8 +172,21 @@ def main():
     writer = gguf.GGUFWriter(args.output, ARCH)
 
     writer.add_string("general.architecture", ARCH)
-    writer.add_string("general.name", "PaddleOCR-VL-0.9B")
+    writer.add_string("general.name", args.name)
     writer.add_string("general.source", args.model)
+    if args.revision:
+        writer.add_string("paddleocr_vl.source.revision", args.revision)
+    weights_path = os.path.join(model_dir, "model.safetensors")
+    if os.path.isfile(weights_path):
+        weights_sha = sha256_file(weights_path)
+        writer.add_string("paddleocr_vl.source.safetensors_sha256", weights_sha)
+        print(f"  model.safetensors sha256: {weights_sha}")
+    gen_prompt = generation_prompt(model_dir)
+    if gen_prompt is not None:
+        writer.add_string("paddleocr_vl.generation_prompt", gen_prompt)
+        print(f"  generation prompt: {gen_prompt!r}")
+    else:
+        print("  generation prompt: not found in chat template (runtime keeps legacy 'Assistant: ')")
 
     # LLM hyperparameters (qwen2vl.* namespace)
     writer.add_uint32("qwen2vl.vocab_size", vocab_size)
