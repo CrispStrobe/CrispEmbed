@@ -44,7 +44,7 @@
     "note": "Authenticated code/metadata readback only; actual device execution not established."
   },
   "last_admission_observation": {
-    "observed_utc": "2026-12-03T00:56:13.793327+00:00",
+    "observed_utc": "2026-12-03T01:08:10.481091+00:00",
     "provider_status": "queued",
     "query_exit": 0,
     "model_or_operator_result_returned": false
