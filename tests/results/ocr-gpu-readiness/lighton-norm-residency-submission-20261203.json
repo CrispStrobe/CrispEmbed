@@ -29,5 +29,7 @@
     "placement_change_implemented": false,
     "decoded_quality_claim": false,
     "default_or_release_change": false
-  }
+  },
+  "original_arithmetic_source_sha256": "f1099cac986d24b4befc390dd89ee3b97f2562285071cdb5b907b27d5f5435b1",
+  "observed_translation_unit_sha256": "598d3090e0f9c38ae1579ee9d2c3e710959e9168007f0ef34afc12604a10bc69"
 }

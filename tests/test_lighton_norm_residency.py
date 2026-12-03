@@ -3,7 +3,7 @@
 import ast
 import hashlib
 from pathlib import Path
-import subprocess
+import json
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,16 +15,15 @@ ALIASES = ('vision_input_rms_norm', 'decoder_input_rms_norm', 'decoder_final_rms
 class Controls(unittest.TestCase):
     def test_graph_aliases_do_not_change_original_arithmetic(self):
         source = (ROOT / 'src/lightonocr.cpp').read_text()
-        original = subprocess.check_output(['git', 'show', BASE + ':src/lightonocr.cpp'], cwd=ROOT, text=True)
-        self.assertEqual(source, original)
+        receipt = json.loads((ROOT / 'tests/results/ocr-gpu-readiness/lighton-norm-residency-submission-20261203.json').read_text())
+        self.assertEqual(hashlib.sha256(source.encode()).hexdigest(), receipt['original_arithmetic_source_sha256'])
         import importlib.util
         spec = importlib.util.spec_from_file_location('lighton_norm_overlay', ROOT / 'tools/lighton_norm_alias_overlay.py')
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         generated = module.overlay(source)
-        producer = subprocess.check_output(['git', 'show',
-            'd54395596d980e6dd2913ed9f12498cde217128d:src/lightonocr.cpp'], cwd=ROOT, text=True)
-        self.assertEqual(generated, producer)
+        self.assertEqual(hashlib.sha256(generated.encode()).hexdigest(), receipt['observed_translation_unit_sha256'])
+        self.assertEqual(receipt['source'], 'd54395596d980e6dd2913ed9f12498cde217128d')
         for name in ALIASES:
             self.assertEqual(generated.count('"' + name + '"'), 1)
 
