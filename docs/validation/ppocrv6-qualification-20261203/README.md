@@ -91,3 +91,15 @@ reference file. Source preparation alone is not routine-gate qualification.
 The current corrected hosted run must first return actual graph evidence; any
 new reader integration execution will be bounded to that newly changed gate,
 without regenerating references or replaying already qualified page/line arms.
+
+
+Corrected [run47004916499](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47004916499)
+at `3463728f89909f8fdc26bcb47a288fea87931032` authenticated the model inputs but
+stopped before configure/native inference on a401 from artifact blob storage.
+The original report is retained. The transport correction handles the GitHub
+redirect explicitly and sends the separately signed HTTPS blob request without
+the GitHub Authorization header; artifact/ZIP/reference hashes stay exact.
+Bounded controls reject plain HTTP and assert no Authorization on the blob
+request. No additional permission or original reference generation is needed.
+The next hosted attempt also executes the newly corrected tiny gold reader
+against the same already built observer, without another build or broad sweep.

@@ -18,6 +18,8 @@ import subprocess
 import sys
 import types
 import urllib.request
+import urllib.error
+import urllib.parse
 import zipfile
 import io
 
@@ -88,6 +90,30 @@ def decode_stdout(result):
     return bytes.fromhex(next(x[5:] for x in rows if x.startswith('TEXT '))).decode()
 
 
+class NoArtifactRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def signed_artifact_request(location):
+    parsed = urllib.parse.urlsplit(location)
+    if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError('Artifact redirect must be an HTTPS service URL without userinfo')
+    # Never carry GitHub Authorization onto the separately signed blob request.
+    return urllib.request.Request(location, headers={'Accept': 'application/octet-stream'})
+
+
+def fetch_artifact(request):
+    try:
+        with urllib.request.build_opener(NoArtifactRedirect()).open(request, timeout=120) as response:
+            return response.read()
+    except urllib.error.HTTPError as error:
+        if error.code not in (301, 302, 303, 307, 308) or not error.headers.get('Location'):
+            raise
+        with urllib.request.urlopen(signed_artifact_request(error.headers['Location']), timeout=120) as response:
+            return response.read()
+
+
 def main():
     import numpy as np
     from PIL import Image
@@ -106,6 +132,13 @@ def main():
                    'CPU only; no new Vulkan, mobile, broad-language or confidence-calibration qualification.'],
         'line': {}, 'pages': {}, 'failures': []}
     try:
+        control = signed_artifact_request('https://example.invalid/artifact?signature=synthetic')
+        if control.get_header('Authorization') is not None: raise ValueError('Cross-host Authorization leak')
+        rejected_http = False
+        try: signed_artifact_request('http://example.invalid/artifact')
+        except ValueError: rejected_http = True
+        if not rejected_http: raise ValueError('Unsigned transport accepted')
+        report['transport_controls'] = {'signed_request_has_authorization': False, 'plain_http_rejected': True}
         for label, (repo, revision, files) in MODELS.items():
             folder = SCRATCH / label
             folder.mkdir(exist_ok=True)
@@ -144,7 +177,7 @@ def main():
         if not token: raise ValueError('Read-only Actions token required for retained reference')
         req = urllib.request.Request('https://api.github.com/repos/CrispStrobe/CrispEmbed/actions/artifacts/15670339015/zip',
             headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json'})
-        payload = urllib.request.urlopen(req, timeout=120).read()
+        payload = fetch_artifact(req)
         if hashlib.sha256(payload).hexdigest() != retained['zip_sha256']: raise ValueError('Retained ZIP hash differs')
         with zipfile.ZipFile(io.BytesIO(payload)) as z:
             data = z.read('tiny-corrected-reference.gguf')
@@ -231,6 +264,16 @@ def main():
                 'original_ctc_text': native_decoded[0], 'original_ctc_confidence_from_native_logits': float(native_decoded[1]),
                 'confidence_absolute_error_vs_torch_reference': abs(float(native_decoded[1]) - float(reference_decoded[1]))}
             if text != LINE or text != native_decoded[0] or text != reference_decoded[0]: report['failures'].append(arm + ':decoded')
+        # Exercise only the newly corrected routine tiny reader, using the
+        # already authenticated reference and already built excluded observer.
+        routine_ref = OUT / 'PP-OCRv6_tiny_rec-long-line-ref-20261203.gguf'
+        os.link(archive, routine_ref)
+        routine = command('routine-tiny-graph-gold', [sys.executable, ROOT / 'tests/test_ppocrv6_graph_gold.py',
+            '--build-dir', build, '--model-dir', SCRATCH / 'recognizer', '--ref-dir', OUT,
+            '--backend', 'cpu', '--variants', 'tiny', '--require'], base)
+        report['routine_tiny_graph_gold'] = {'returncode': routine.returncode,
+            'stdout': routine.stdout.decode(), 'stderr': routine.stderr.decode()}
+        if routine.returncode: report['failures'].append('routine_tiny_graph_gold')
         for name, (path, expected) in cases.items():
             result = require_command(name, [build / 'ppocrv6-qualification', 'page',
                 SCRATCH / 'detector/PP-OCRv6_tiny_det-f16.gguf', SCRATCH / 'recognizer/PP-OCRv6_tiny_rec-q8-head.gguf', path], base)
