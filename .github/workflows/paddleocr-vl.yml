@@ -16,6 +16,11 @@ on:
         description: 'Run the pinned full-model original-vs-native suite (downloads 1.92 GB checkpoint)'
         type: boolean
         default: false
+      variant:
+        description: 'Pinned upstream checkpoint to qualify'
+        type: choice
+        options: ['1.8', '1.6']
+        default: '1.8'
       cases:
         description: 'Optional space-separated case ids (default: all in tests/fixtures/paddleocr-vl/cases.json)'
         type: string
@@ -29,10 +34,11 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 
 env:
-  PADDLEOCR_VL_REPOSITORY: PaddlePaddle/PaddleOCR-VL-1.8
-  PADDLEOCR_VL_REVISION: ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f
-  # HF x-linked-etag of model.safetensors at that revision.
-  PADDLEOCR_VL_SAFETENSORS_SHA256: f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61
+  # Pins (repository, revision, HF x-linked-etag of model.safetensors) per variant.
+  PADDLEOCR_VL_VARIANT: ${{ inputs.variant || '1.8' }}
+  PADDLEOCR_VL_REPOSITORY: PaddlePaddle/PaddleOCR-VL-${{ inputs.variant || '1.8' }}
+  PADDLEOCR_VL_REVISION: ${{ inputs.variant == '1.6' && '132c45f52c0a26ed5a6b2f6bd8e3985794cc27dd' || 'ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f' }}
+  PADDLEOCR_VL_SAFETENSORS_SHA256: ${{ inputs.variant == '1.6' && '85a479d506a11e724e7285d395c551be69f41dbc16b6342d3cacfb189aed71db' || 'f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61' }}
 
 jobs:
   components:
@@ -108,14 +114,14 @@ jobs:
           echo "$PADDLEOCR_VL_SAFETENSORS_SHA256  checkpoint/model.safetensors" | sha256sum -c -
           for dtype in f32 f16; do
             python models/convert-paddleocr-vl-to-gguf.py --model checkpoint \
-              --revision "$PADDLEOCR_VL_REVISION" --source "$PADDLEOCR_VL_REPOSITORY" --name PaddleOCR-VL-1.8-0.9B \
-              --output "paddleocr-vl-1.8-$dtype.gguf" --dtype "$dtype" | tee "evidence/convert-$dtype.log"
+              --revision "$PADDLEOCR_VL_REVISION" --source "$PADDLEOCR_VL_REPOSITORY" --name "PaddleOCR-VL-$PADDLEOCR_VL_VARIANT-0.9B" \
+              --output "paddleocr-vl-$PADDLEOCR_VL_VARIANT-$dtype.gguf" --dtype "$dtype" | tee "evidence/convert-$dtype.log"
           done
           python - <<'PY' | tee evidence/gguf-metadata.txt
           import sys; sys.path.insert(0, 'ggml/scripts')
-          import gguf, hashlib
+          import gguf, hashlib, os
           for dtype in ('f32', 'f16'):
-              path = f'paddleocr-vl-1.8-{dtype}.gguf'
+              path = f"paddleocr-vl-{os.environ['PADDLEOCR_VL_VARIANT']}-{dtype}.gguf"
               r = gguf.GGUFReader(path)
               meta = {f.name: bytes(f.parts[f.data[0]]).decode('utf-8', 'replace') for f in r.fields.values()
                       if f.name.startswith(('general.name', 'general.source', 'paddleocr_vl.'))}
@@ -130,12 +136,12 @@ jobs:
           for c in $CASES; do only+=(--only "$c"); done
           python tools/paddleocr_vl_suite.py --snapshot checkpoint \
             --repository "$PADDLEOCR_VL_REPOSITORY" --revision "$PADDLEOCR_VL_REVISION" \
-            --gguf f32=paddleocr-vl-1.8-f32.gguf --gguf f16=paddleocr-vl-1.8-f16.gguf \
+            --gguf "f32=paddleocr-vl-$PADDLEOCR_VL_VARIANT-f32.gguf" --gguf "f16=paddleocr-vl-$PADDLEOCR_VL_VARIANT-f16.gguf" \
             --build build --evidence evidence/suite --threads 4 "${only[@]}"
           cat evidence/suite/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: paddleocr-vl-1.8-${{ github.sha }}
+          name: paddleocr-vl-${{ inputs.variant || '1.8' }}-${{ github.sha }}
           path: evidence/
           retention-days: 90
