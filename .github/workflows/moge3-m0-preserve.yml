@@ -1,0 +1,48 @@
+name: Preserve MoGe-3 M0 raw reference
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/moge3-m0-preserve.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: moge3-m0-preserve-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch and authenticate immutable original artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir retained
+          gh api repos/CrispStrobe/CrispEmbed/actions/artifacts/15670453416/zip > retained/original-reference.zip
+          echo '1f779c6fb774cddaa8041e80686bd19726ae4a1aeb6923db538c12666bc2eb43  retained/original-reference.zip' | sha256sum --check
+          python - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          p = Path('retained/original-reference.zip')
+          assert p.stat().st_size == 3825499
+          with zipfile.ZipFile(p) as z:
+              report = json.loads(z.read('moge3-m0.json'))
+              assert report['source_commit'] == '2fc369422630e762d72f8ab55ba2fce6f83b1ab4'
+              assert [r['refine_steps'] for r in report['runs']] == [0, 1, 3]
+              assert report['selected_device'] == 'mps'
+          Path('retained/preservation.json').write_text(json.dumps({
+              'original_run': 47003649582, 'original_artifact': 15670453416,
+              'sha256': '1f779c6fb774cddaa8041e80686bd19726ae4a1aeb6923db538c12666bc2eb43',
+              'bytes': 3825499, 'scope': 'Exact byte retention only; no model execution or quality promotion'
+          }, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moge3-m0-original-raw-preserved
+          path: retained/
+          retention-days: 90
