@@ -1,0 +1,178 @@
+{
+  "schema": "crispembed.ppocrv6.paddle-checkpoint-blocker.v1",
+  "status": "blocked",
+  "execution_conclusion": "failure",
+  "source_commit": "daf3bf35e539a4978215df5c41f61dbe70bcf909",
+  "source_branch": "qual/ppocr-paddle-reference-execution-20261203",
+  "source_pr": 287,
+  "source_pr_merge_status": "open; model gate failed; no waiver or merge",
+  "run_id": 47115427744,
+  "run_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47115427744",
+  "job_id": 144285022448,
+  "driver_exit": 1,
+  "failed_phase": "checkpoint-ledger",
+  "mandatory_source_control_suites": [
+    5,
+    6,
+    8,
+    5
+  ],
+  "mandatory_source_controls_passed": 24,
+  "artifact": {
+    "id": 15726467289,
+    "name": "ppocrv6-paddle-reference-47115427744",
+    "bytes": 85065,
+    "sha256": "45e50a1585d7e30278a7b86be8105a95878ae14ad59e4ea8173822aabecbaa9a"
+  },
+  "runtime": {
+    "paddle": "3.3.1",
+    "numpy": "1.26.4",
+    "opencv": "4.10.0",
+    "python": "3.11.18 (main, Oct 26 2026, 02:48:34) [GCC 13.3.0]",
+    "threads": 2,
+    "device": "cpu"
+  },
+  "hardware": {
+    "architecture": "x86_64",
+    "model": "Intel(R) Xeon(R) 6975P-C",
+    "logical_cpus": 4
+  },
+  "inventory_counts": {
+    "official": 90,
+    "safetensors": 150,
+    "GGUF": 84
+  },
+  "official_to_SF": {
+    "exact": 0,
+    "rows": 90,
+    "nonfold_exact": 0,
+    "nonfold_rows": 50
+  },
+  "SF_to_GGUF": {
+    "exact": 84,
+    "rows": 84,
+    "exact_bytes": 84
+  },
+  "coverage": {
+    "official_unmapped": [],
+    "official_referenced_missing": [],
+    "safetensors_unmapped": [],
+    "safetensors_referenced_missing": [],
+    "GGUF_unmapped": [],
+    "GGUF_expected_missing": []
+  },
+  "official_bootstrap_identity": {
+    "matched_raw_hash_shape_dtype_bytes": 90,
+    "missing": 0,
+    "extra": 0,
+    "different": 0
+  },
+  "trained_forward_count": 0,
+  "synthetic_forward_count": 0,
+  "native_forward_count": 0,
+  "same_weights_proven": false,
+  "probe_neutrality_proven": false,
+  "numerical_or_decoded_quality_qualified": false,
+  "public_receipts": [
+    {
+      "original_receipt": "weight-ledger.json",
+      "public_receipt": "checkpoint-weight-ledger.json",
+      "bytes": 293375,
+      "sha256": "82fbb95571a61635871e90b6f830efb079a15b80ab78b306161fce6157cf091a",
+      "source_kind": "artifact-member"
+    },
+    {
+      "original_receipt": "archive-index.json",
+      "public_receipt": "native-archive-index.json",
+      "bytes": 6014,
+      "sha256": "07433f37d1add5a289acd843a8ba2144b2a6e79a4f5721eadbd13a3830907d62",
+      "source_kind": "artifact-member"
+    },
+    {
+      "original_receipt": "independent-loader-ledger-summary.json",
+      "public_receipt": "independent-ledger-review.json",
+      "bytes": 2477,
+      "sha256": "3ff31583ee8bb77ab78be5dd90f9eed82c0d2bb47c59f8e1d11fb0140c533662",
+      "source_kind": "derived-review-summary; not an original artifact member"
+    },
+    {
+      "original_receipt": "bounded-metadata-review-summary.json",
+      "public_receipt": "bounded-metadata-review.json",
+      "bytes": 5366,
+      "sha256": "e13fabcc008d9508a8d2e31386619a862e9b88dbecd2edbe3d3dd3dc75c6917d",
+      "source_kind": "derived-review-summary; not an original artifact member"
+    }
+  ],
+  "original_receipts": [
+    {
+      "bytes": 2564,
+      "sha256": "449092add41cc2e65f60e69d2aaa4a90f717771fd240c1ef4600386933c77bb8",
+      "receipt_name": "status.json",
+      "source_kind": "artifact-member",
+      "artifact_id": 15726467289,
+      "artifact_member": "status.json"
+    },
+    {
+      "bytes": 6186,
+      "sha256": "fc83762bb128a568053574009a695810de8593d7b633a6757c4742017e811f03",
+      "receipt_name": "reference-result.json",
+      "source_kind": "artifact-member",
+      "artifact_id": 15726467289,
+      "artifact_member": "reference-result.json"
+    },
+    {
+      "bytes": 293375,
+      "sha256": "82fbb95571a61635871e90b6f830efb079a15b80ab78b306161fce6157cf091a",
+      "receipt_name": "weight-ledger.json",
+      "source_kind": "artifact-member",
+      "artifact_id": 15726467289,
+      "artifact_member": "weight-ledger.json"
+    },
+    {
+      "bytes": 6014,
+      "sha256": "07433f37d1add5a289acd843a8ba2144b2a6e79a4f5721eadbd13a3830907d62",
+      "receipt_name": "archive-index.json",
+      "source_kind": "artifact-member",
+      "artifact_id": 15726467289,
+      "artifact_member": "archive-index.json"
+    },
+    {
+      "bytes": 18,
+      "sha256": "4ff20ff6cbe800bcd7da337670f2eaf6879287c941a81fb0f5276457de6cecfb",
+      "receipt_name": "driver-exit.json",
+      "source_kind": "artifact-member",
+      "artifact_id": 15726467289,
+      "artifact_member": "driver-exit.json"
+    },
+    {
+      "bytes": 29804,
+      "sha256": "5f98e04d9bfa9385020f29b2c0f099f576f6f290860fc2b3b4ce4c9cfee61057",
+      "receipt_name": "job-original.log",
+      "source_kind": "job-log-api",
+      "source_api": "https://api.github.com/repos/CrispStrobe/CrispEmbed/actions/jobs/144285022448/logs"
+    },
+    {
+      "bytes": 13223,
+      "sha256": "44481b3919f5fd0b52ee98af1e866829859bc64dc47484da81398ec540668068",
+      "receipt_name": "run-terminal-original.json",
+      "source_kind": "run-metadata-api",
+      "source_api": "https://api.github.com/repos/CrispStrobe/CrispEmbed/actions/runs/47115427744"
+    }
+  ],
+  "blocker": "The selected official deployment and retained safetensors/GGUF do not establish exact parameter correspondence. A matching original checkpoint or hash-linked conversion/export provenance is needed before same-weight operator comparison.",
+  "unknowns": [
+    "Which checkpoint, export or mapping history caused the divergence.",
+    "A matching official deployment for the retained safetensors source.",
+    "Probe ownership/neutrality and all Paddle numerical/decoded results; no trained forward ran."
+  ],
+  "remaining_steps": [
+    "Obtain and review immutable matching upstream parameters or source-linked conversion provenance.",
+    "Freeze a corresponding source/input/dependency recipe; run its failed ledger first.",
+    "Only after successful ledger and owning-copy/neutrality controls, run the bounded existing 15/11-stage and exact-text gates."
+  ],
+  "preservation": [
+    "Original run remains failed and exits nonzero; source PR remains open/blocked.",
+    "No unchanged model rerun, native build/forward, Torch-reference regeneration, weight substitution, baseline/tolerance/default/release/app change.",
+    "Bounded metadata review found no supported matching candidate within ten commits per repository; it is not an exhaustive history search."
+  ]
+}

@@ -2,6 +2,12 @@
 
 The public PLAN claim merged in [PR284](https://github.com/CrispStrobe/CrispEmbed/pull/284) at `ad1b9bebbf63abca993dc45610953cf43e251f7d`. This preparation adds one independently dispatched, CPU-only **no-forward** feasibility operation. The reviewed preparation at `1f966aa32eb100f99b1959fc789128873adec09b` now passes the actual hosted constructor/census operation below. Numerical qualification remains pending. Existing native qualification and retained references remain unchanged.
 
+**Numerical follow-up blocked:** [actual checkpoint-admission failure](CHECKPOINT_BLOCKER.md)
+retains 0/90 exact official-to-safetensors correspondences and 84/84 exact
+converter-to-GGUF tensors, with zero trained forwards. PR287 remains open with
+its failed model gate; no quality/default promotion follows from the successful
+constructor bootstrap.
+
 The closed [workflow](../../../.github/workflows/ppocrv6-paddle-bootstrap.yml) first runs stdlib-only admission/schema/source controls. Its model job runs only on explicit dispatch, after those controls, on Ubuntu 24.04 with Python 3.11 and an exact reviewed commit matching checkout and `GITHUB_SHA`. It has only `contents: read`, no credential-bearing downloads, submodules, native builds, safetensors payload, GGUF, archived-native bundle, or image/corpus acquisition. The runtime dependencies are 15 exact wheels in the [lock](../../../tools/ci-heavy/ppocrv6_paddle_bootstrap.lock.json), authenticated by SHA-256 and length before offline `pip --no-deps --require-hashes` installation into an isolated venv. The lock includes metadata-derived dependency markers for review; `pip check` and the installed inventory remain actual hosted acceptance gates. Wheel installation, dependency closure and imports pass in the actual bootstrap below.
 
 Only three official files are fetched anonymously from [PaddlePaddle/PP-OCRv6_tiny_rec at 0736086](https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec/tree/0736086f72f666350ebcdc0c3a504eeac89cdfad):
