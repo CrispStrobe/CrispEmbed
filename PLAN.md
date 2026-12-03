@@ -1,7 +1,7 @@
 # CrispEmbed plan — open work (updated 3 December 2026)
 
 
-## Active independent Paddle tiny reference — 3 December 2026
+## Independent Paddle tiny reference — checkpoint blocked, 3 December 2026
 
 Current verified main is `88a82054c329e786a2c9713aea6d8216511a2c44`; completed
 PCS/model-identity and PP-OCR confidence integration below remain closed. The next
@@ -21,7 +21,33 @@ is proposed before an actual earliest-stage comparison.
 | Execution | Fixed hosted CPU/Python/Paddle dependency profile and immutable payload hashes before forward; no local numeric imports, builds or models. Review the concrete closed recipe before one hosted execution. |
 | Preservation | No existing gold/reference regeneration, native build/forward replay for reporting, model publication, quantization, runtime release, app/model default or tolerance change. Broader corpus/platform calibration remains separate. |
 
-Actual [constructor bootstrap47107806750](docs/validation/ppocrv6-paddle-reference-20261203/README.md#actual-constructorcensus-result) passes on reviewed source `1f966aa32eb100f99b1959fc789128873adec09b`: Paddle 3.3.1 CPU2 loads all 90 finite F32 parameters (4,417,976 raw bytes), with raw/probability Values accessible and **zero model forwards**. PR285 passed all 36 exact-head states after 60 seconds settling and merged as `2a898f38f3fc243f2ca4467602c0d476a236d69b`. Complete parameter equivalence, owning-probe neutrality and the two-input numerical/decoded comparison remain pending on `qual/ppocr-paddle-reference-execution-20261203`. Existing stage/logit floors and native captures remain unchanged. The existing GPU probe remains the same provider-queued request at12:30:24 UTC, without device or operator evidence. Do not duplicate it.
+Actual [constructor bootstrap47107806750](docs/validation/ppocrv6-paddle-reference-20261203/README.md#actual-constructorcensus-result)
+passes on source `1f966aa32eb100f99b1959fc789128873adec09b`: Paddle 3.3.1
+CPU2 loads all 90 finite F32 parameters (4,417,976 raw bytes), with raw/probability
+Values accessible and zero forwards. PR285 merged normally as
+`2a898f38f3fc243f2ca4467602c0d476a236d69b` after all 36 exact-head states
+passed; its main push passes all 30 states across seven workflows. Receipt-only
+PR286 merged as `36420e0ca3a08ce245089dd797760efa100ba794`; its two push states
+also pass after settling.
+
+The [actual numerical admission attempt](docs/validation/ppocrv6-paddle-reference-20261203/CHECKPOINT_BLOCKER.md)
+at source `daf3bf35e539a4978215df5c41f61dbe70bcf909`, run47115427744, remains
+**failed**: all 24 source controls pass, but exact checkpoint correspondence is
+0/90 official-to-safetensors rows, including 0/50 non-folded rows. All 84/84
+safetensors-converter-to-GGUF rows match in values and bytes; coverage is complete.
+The worker stops with zero trained/synthetic/native forwards and propagates
+exit1. [PR287](https://github.com/CrispStrobe/CrispEmbed/pull/287) stays open with
+its failed model gate on `qual/ppocr-paddle-reference-execution-20261203`.
+No waiver, unchanged model replay or source-head change hides that failure.
+
+Remaining dependency: obtain a matching immutable original Paddle checkpoint or
+hash-linked export/conversion provenance before rerunning a ledger. The bounded
+metadata review found no supported candidate within ten commits per repository.
+The divergence's exact training/export/conversion history remains unknown.
+Ownership/neutrality, the two-input 15/11-stage comparison and decoded quality
+are still unqualified. Existing stage/logit floors and native/Torch originals
+remain unchanged. The same GPU request is provider-queued at13:26:41 UTC with
+no device/operator evidence; do not duplicate it.
 
 ## Active qualification continuation — 3 December 2026
 

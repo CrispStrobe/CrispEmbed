@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+  "run_id": 47040850801,
+  "artifact_id": 15688623089,
+  "zip_bytes": 395271080,
+  "zip_sha256": "87a7fc13b74199e153053adb24cd013eb8ec9507712174746a59d9e6f4055df0",
+  "members": {
+    "protocol.json": {
+      "bytes": 21134,
+      "sha256": "70937ff6214044163e55570461b660b7f8c410ab384c55d38052f5d09db4470c"
+    },
+    "PP-OCRv6_tiny_rec-long-line-ref-20261203.gguf": {
+      "bytes": 9989280,
+      "sha256": "d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25"
+    },
+    "scalar-on-panels/ppocrv6.stem1_pre.f32": {
+      "bytes": 981504,
+      "sha256": "dddd5f692276c3706c1704a31ca794643771331ca0618b9176be224878072425"
+    },
+    "scalar-on-panels/ppocrv6.block0_cm1.f32": {
+      "bytes": 981504,
+      "sha256": "39d6c1e36581a230689296b0bb086d7f5a74127c0820bb988935fa419b05e70f"
+    },
+    "scalar-on-panels/ppocrv6.stage4.f32": {
+      "bytes": 408960,
+      "sha256": "c643d5669a87c459c71736e34439ef7c29c461cd2a13a0895981519b33f82e29"
+    },
+    "scalar-on-panels/ppocrv6.stage1.f32": {
+      "bytes": 490752,
+      "sha256": "12f2cf9797595406a8fe79748a0818f7d71448e336a3b2e3f740b4997af34d46"
+    },
+    "scalar-on-panels/ppocrv6.stage2.f32": {
+      "bytes": 490752,
+      "sha256": "199c069b15547c07377e9d5a7b86cca4a6e54e0c4dbae506041d0a03083c3c41"
+    },
+    "scalar-on-panels/ppocrv6.head_norm2.f32": {
+      "bytes": 67840,
+      "sha256": "781f70464d754f492599a897dacb0211f91d50be83a92737dfe11b5b5f09f11c"
+    },
+    "scalar-on-panels/ppocrv6.head_conv2_pre.f32": {
+      "bytes": 67840,
+      "sha256": "f4c60331d20212030c9cca98918707dedd9d865eb555d0f1ff1ecce6152b0ffc"
+    },
+    "scalar-on-panels/ppocrv6.head_input.f32": {
+      "bytes": 67840,
+      "sha256": "78ed19dcaa907e0560407566acc11c1bec6a3779096c54de1e2032d19e348528"
+    },
+    "scalar-on-panels/ppocrv6.stem2.f32": {
+      "bytes": 490752,
+      "sha256": "cb62148a1dd77f5fbe436a25433b73b7fcb397b0c26923020d62df231f63cc35"
+    },
+    "scalar-on-panels/ppocrv6.block0_dw.f32": {
+      "bytes": 490752,
+      "sha256": "1fd871141cb83e05534d2b4d419c6f1066991e59e85b25e27abd119e7e15ca5d"
+    },
+    "scalar-on-panels/ppocrv6.stage3.f32": {
+      "bytes": 490752,
+      "sha256": "f1b0ceeb1d0d35f30004e7e0371a06c6a8273f659daa2fe95072da3aea6f7984"
+    },
+    "scalar-on-panels/ppocrv6.stem1.f32": {
+      "bytes": 981504,
+      "sha256": "e45230824cec9631b0acbea33573aaab5a71d980d168ccd240cf478b0bc4f986"
+    },
+    "scalar-on-panels/ppocrv6.head_conv1.f32": {
+      "bytes": 67840,
+      "sha256": "0107b97d682ffd9b1d650b2d68374e1724accd1de5f8c07ddf954f5bb03dce31"
+    },
+    "scalar-on-panels/ppocrv6.input.f32": {
+      "bytes": 490752,
+      "sha256": "2dde529e351bc74c03376be28df701bf2bc06b03f524e5b351d2ad0c10e1d58c"
+    },
+    "scalar-on-panels/caller-000000.logits.f32": {
+      "bytes": 2928144,
+      "sha256": "420928eb2ff3d4b16a9decab21a87f4f464f5c516c7b470076ca074f2f81bfd5"
+    },
+    "scalar-on-panels/panels.tsv": {
+      "bytes": 18,
+      "sha256": "7fd2243b1b21d254203a25cc415abca1faabd07a976eda95cc231fdc19a3504c"
+    },
+    "scalar-on-panels/caller-000000.decisions.tsv": {
+      "bytes": 830,
+      "sha256": "24045df39c1b2ae91b78b154cc222c48fc95c27a2670b48614eb7483e87d0cb9"
+    },
+    "scalar-panel-index.json": {
+      "bytes": 979,
+      "sha256": "b3170146f50fbde59c30a11a2248b19d5ebe9f682bcb053e9f761610ebeed45d"
+    },
+    "scalar-on.stdout": {
+      "bytes": 137,
+      "sha256": "5558e27edd29faba0d0fe411ffd3bd5b901c0a4a52f10bb758dd03576edb001a"
+    },
+    "graph-on-panels/ppocrv6.stem1_pre.f32": {
+      "bytes": 981504,
+      "sha256": "7a6864a8905e4eedc3ab9f2d38f2775af5938feb3fb19b43225ef1537f595d7d"
+    },
+    "graph-on-panels/ppocrv6.stage4.f32": {
+      "bytes": 408960,
+      "sha256": "a1f1c5f4cb9bbd2f1527b273eed46eb38817fc017efa41223688154d84dcd9db"
+    },
+    "graph-on-panels/ppocrv6.stage1.f32": {
+      "bytes": 490752,
+      "sha256": "60864811375fd1f338ff00f87b76726f79c4ff147f1094109180a46543677d27"
+    },
+    "graph-on-panels/ppocrv6.stage2.f32": {
+      "bytes": 490752,
+      "sha256": "66964d6dc45694998d552575966d33965e78a093cd4e2e3026e11bbe3d10c4cb"
+    },
+    "graph-on-panels/ppocrv6.head_input.f32": {
+      "bytes": 67840,
+      "sha256": "6193d8ffc2feae9058e575824791b2a88087a4d389bdb4ccc78dfdcb44f16728"
+    },
+    "graph-on-panels/ppocrv6.stem2.f32": {
+      "bytes": 490752,
+      "sha256": "9308ad93886454697a6cca80da7828841fd1c226af5e92c98400e45c08140eff"
+    },
+    "graph-on-panels/ppocrv6.stage3.f32": {
+      "bytes": 490752,
+      "sha256": "5e590c3a764843a26cc51f067867e810f5aa71058db11c9428321679c59e3862"
+    },
+    "graph-on-panels/ppocrv6.stem1.f32": {
+      "bytes": 981504,
+      "sha256": "492cfada67994e2ececffec28e5ee802743768b0cb79327855ef19aec7f26a07"
+    },
+    "graph-on-panels/ppocrv6.head_conv1.f32": {
+      "bytes": 67840,
+      "sha256": "29129bb575acae2e13cfd68433d66b9483011ffcf0ef2acd173b966856481a5f"
+    },
+    "graph-on-panels/ppocrv6.input.f32": {
+      "bytes": 490752,
+      "sha256": "2dde529e351bc74c03376be28df701bf2bc06b03f524e5b351d2ad0c10e1d58c"
+    },
+    "graph-on-panels/caller-000000.logits.f32": {
+      "bytes": 2928144,
+      "sha256": "7b8a0a93270dca0586517936c6fbb335fc49dff0e009d1ac16c1f8534e14bd08"
+    },
+    "graph-on-panels/panels.tsv": {
+      "bytes": 24,
+      "sha256": "454863536f0e7b3a368cd8cf0c56d2189546bec3bd4ec03deccf7613db30e6b1"
+    },
+    "graph-on-panels/caller-000000.decisions.tsv": {
+      "bytes": 830,
+      "sha256": "24045df39c1b2ae91b78b154cc222c48fc95c27a2670b48614eb7483e87d0cb9"
+    },
+    "graph-panel-index.json": {
+      "bytes": 997,
+      "sha256": "2913e022bfedf862bdb83592836e0bfbdb4fb8c8b9ccf56e0d04d0388b44f34c"
+    },
+    "graph-on.stdout": {
+      "bytes": 137,
+      "sha256": "c2facb633708fbfd55d3069ac581bd874764eff92e8dda46cc1d9669102dbe88"
+    }
+  },
+  "native_executables_extracted": false,
+  "native_forward_count": 0,
+  "semantic_stage_counts": {
+    "scalar": 15,
+    "graph": 11
+  }
+}

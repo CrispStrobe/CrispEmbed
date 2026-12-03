@@ -1,3 +1,19 @@
+## 3 December 2026 — Paddle checkpoint correspondence stops before inference
+
+[Run47115427744](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47115427744)
+at `daf3bf35e539a4978215df5c41f61dbe70bcf909` passes 24 mandatory controls and
+closed dependency/input/archive admission, then fails the complete weight ledger.
+All 84 retained GGUF tensors match the safetensors converter exactly; none of
+90 declared official-to-safetensors correspondences match, including 50
+non-folded rows. Raw stem/FC discrepancies precede inference; all inventory
+coverage closes. Independent JSON comparison verifies the same 90 official
+hashes/types/shapes/sizes loaded in the successful bootstrap. Zero trained,
+synthetic or native forwards run, and the original workflow exits nonzero.
+[Exact negative receipts and upstream dependency](docs/validation/ppocrv6-paddle-reference-20261203/CHECKPOINT_BLOCKER.md)
+preserve the failed gate, unknown export/conversion history and bounded metadata
+review without substituting weights or changing any tolerance. PR287 remains
+open/blocked; no production fix, quality, default, release or app-pin claim.
+
 ## 3 December 2026 — original Paddle tiny constructor bootstrap
 
 [Hosted run47107806750](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47107806750)
