@@ -1,0 +1,18 @@
+# MoGe-3 M0 complete-model evaluation
+
+The hosted driver `tools/ci-heavy/moge3_m0.py` executes the pinned
+Apple-capable LibreYOLO ViT-L depth graph, including sparse refinement and
+camera recovery. It records zero, one and three refinement steps on the pinned
+Microsoft indoor example, a declared 256×192 input and 64-token smoke profile.
+
+This is evaluation of a third-party implementation, not native ggml inference,
+Microsoft-reference numerical parity, full-resolution qualification or a
+CrispMesh reconstruction-quality result. The driver reports actual MPS
+availability and selected parameter device; CPU execution must not be called
+Apple GPU execution. Camera least-squares remains CPU, as in the source.
+
+The immutable checkpoint, source, image/RGB/preprocessing identities, tensor
+keys, output arrays, invalid support classes, camera, timing and memory are
+retained remotely. Retrieve small reports/images only. Record actual hosted
+outcomes here before any claim of completion. No model alias/default/release
+or artifact publication is authorized by this protocol.
