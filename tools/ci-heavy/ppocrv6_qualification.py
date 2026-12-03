@@ -130,7 +130,9 @@ def main():
                    'Original Paddle CTC decoder classes execute unchanged on observed probability inputs.',
                    'Production recognition confidence is unavailable (-1); detector score is not a recognition/calibration claim.',
                    'CPU only; no new Vulkan, mobile, broad-language or confidence-calibration qualification.'],
-        'line': {}, 'pages': {}, 'failures': []}
+        'line': {}, 'pages': {}, 'failures': [],
+        'geometry': {'source_reference_width': 852, 'line_diagnostic_width_bucket': 0,
+                     'full_page_width_bucket': 'unchanged production default64'}}
     try:
         control = signed_artifact_request('https://example.invalid/artifact?signature=synthetic')
         if control.get_header('Authorization') is not None: raise ValueError('Cross-host Authorization leak')
@@ -230,7 +232,7 @@ def main():
         for arm, switches in {'scalar': {'CRISPEMBED_PPOCRV6_GRAPH': '0'},
             'graph': {'CRISPEMBED_PPOCRV6_GRAPH': '1', 'CRISPEMBED_PPOCRV6_GRAPH_ACCEPT': '1',
                 'CRISPEMBED_PPOCRV6_GRAPH_DEBUG': '1', 'CRISPEMBED_PPOCRV6_BATCH_GRAPH': '1'}}.items():
-            env = dict(base, PPOCRV6_REF=str(archive), **switches)
+            env = dict(base, PPOCRV6_REF=str(archive), CRISPEMBED_PPOCRV6_WIDTH_BUCKET='0', **switches)
             a = require_command(arm + '-original', [build / 'ppocrv6-qualification', 'line', rec, line_image], env)
             b = require_command(arm + '-observer-off', [build / 'ppocrv6-qualification-observed', 'line', rec, line_image], env)
             dump = OUT / (arm + '-arrays'); dump.mkdir()
@@ -251,7 +253,7 @@ def main():
                 if name not in reference: continue
                 expected = reference[name]
                 if actual.shape != expected.shape or not np.isfinite(actual).all():
-                    raise ValueError('Incomplete/nonfinite native stage ' + name)
+                    raise ValueError('Incomplete/nonfinite native stage ' + name + ' native=' + str(actual.size) + ' reference=' + str(expected.size))
                 aa, bb = actual.astype(np.float64), expected.astype(np.float64)
                 cos = float(np.dot(aa, bb) / max(float(np.linalg.norm(aa) * np.linalg.norm(bb)), 1e-30))
                 metrics[name] = {'count': actual.size, 'max_absolute': float(abs(aa-bb).max()),

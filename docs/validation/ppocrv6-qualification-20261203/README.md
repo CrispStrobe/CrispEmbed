@@ -103,3 +103,21 @@ Bounded controls reject plain HTTP and assert no Authorization on the blob
 request. No additional permission or original reference generation is needed.
 The next hosted attempt also executes the newly corrected tiny gold reader
 against the same already built observer, without another build or broad sweep.
+
+
+[Run47006860314](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006860314)
+authenticated/reused the reference, compiled/linked both drivers, and executed
+the default-bucket scalar controls. Original/observer OFF/ON decoded bytes and
+existing diff reports were exact; all produced the correct German line. It then
+stopped on a valid input inventory assertion: the source reference is natural
+width852 (122,688 input floats), while the production default64 bucket gives
+width896 (129,024 floats). The first differing boundary is input geometry;
+flattened arrays with different padded widths cannot establish operator error.
+Graph and page phases were not reached. Original raw files/report stay retained.
+
+The line-stage and routine tiny gold-reader diagnostics now select the existing
+`CRISPEMBED_PPOCRV6_WIDTH_BUCKET=0` control to match the unchanged official-source
+width852 archive. This is input alignment, not an archive, arithmetic, gold or
+budget change. Already collected default-bucket64 scalar text/neutrality controls
+are preserved separately. Newly aligned line/graph and unrun page phases remain
+to execute; full-page production calls keep the unchanged default64 bucketing.

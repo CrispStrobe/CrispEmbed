@@ -1,0 +1,137 @@
+{
+  "schema": "crispembed.ppocrv6.qualification.v1",
+  "status": "execution_failure",
+  "source_commit": "a2aacb7f69a6e932e7f4be9babd68bc48fe2fa4e",
+  "models": {
+    "source": [
+      "PaddlePaddle/PP-OCRv6_tiny_rec_safetensors",
+      "6f2d2d51b4b4226d7a2329a02f416f4994106f3a",
+      {
+        "model.safetensors": "cc3892aba0fbd89afbf6a76d8b7817bb58802668be7a1384ca761ce65612f3f7",
+        "config.json": "d8a130cc18e1833aa5f352e057b5cd0e254c46efc5709823f73d53a8b5a42969",
+        "inference.yml": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+      }
+    ],
+    "recognizer": [
+      "cstr/PP-OCRv6_tiny_rec-GGUF",
+      "048985e2a4d59ba3cb3387c7b6580a6e8d11886d",
+      {
+        "PP-OCRv6_tiny_rec-f32.gguf": "68d4d3fca67b8b90d085baf4ba04a31332f8938360c8bd261355384bf3cdda04",
+        "PP-OCRv6_tiny_rec-q8-head.gguf": "4a1243c4fe48a24153163f30c087c74c8bccba8b77df2bbf2b8c0783e48c6377"
+      }
+    ],
+    "detector": [
+      "cstr/PP-OCRv6-tiny-det-GGUF",
+      "ea48411f2f3ee9fc72578ddfebec57515a587ed1",
+      {
+        "PP-OCRv6_tiny_det-f16.gguf": "3b165a16a33b05521a6b374837dad9beff5e8e89164e700b9abe187f9923de50"
+      }
+    ]
+  },
+  "build_profile": "Release portable AVX2, BLAS/OpenMP/Metal/Vulkan/CUDA off; threads2",
+  "budgets": {
+    "existing_stage_cosine_min": 0.999,
+    "existing_graph_gold_logits_cosine_min": 0.9999,
+    "generated_long_line_exact": true,
+    "full_page_normalized_CER_max": 0.1
+  },
+  "limits": [
+    "Torch dumper mirrors pinned official safetensor/config equations; it is not an independent full Paddle-backbone execution.",
+    "Original Paddle CTC decoder classes execute unchanged on observed probability inputs.",
+    "Production recognition confidence is unavailable (-1); detector score is not a recognition/calibration claim.",
+    "CPU only; no new Vulkan, mobile, broad-language or confidence-calibration qualification."
+  ],
+  "line": {
+    "reference_ctc": {
+      "text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "confidence": 0.9901039004325867
+    }
+  },
+  "pages": {},
+  "failures": [],
+  "transport_controls": {
+    "signed_request_has_authorization": false,
+    "plain_http_rejected": true
+  },
+  "input_manifest": {
+    "line": {
+      "path": "tests/regression/images/ppocrv6_tiny_long_line.png",
+      "sha256": "ddeeae4067877a79a1c4eb3f860c6184c3619c89aaaa5f368a8f76c9433c4423",
+      "expected": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr."
+    },
+    "pages": {
+      "authored-three-lines": {
+        "sha256": "99d3288ad2dc2c286d3229845ef2b36557cc728cd8471b5ab428f801a5163415",
+        "expected": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+        "CER_max": 0.1
+      },
+      "commons-example-receipt": {
+        "sha256": "0b9d3b590e617f331d17cf4a622f2088693ad58ac4654a9e297afc0d8881840f",
+        "expected": "Jackson-Washington\n6640 Ortiz Cove, Markmouth, PW\n69940\nTransaction ID: 8F88C299\nDate: 2025-02-16 11:25:12\nItem Qty Price\nStrategy Accessory 1 $ 43.31 $\nConference Product 1 $ 48.40 $\nScientist Item 3 $ 48.07 $\nSituation Item 3 $ 23.87 $\nLife Accessory 4 $ 48.04 $\nMusic Accessory 1 $ 24.45 $\nSubtotal: $524.14\nGST (5%): $26.21\nPST (7%): $36.69\nTotal: $587.04\nPayment: Gift Card (****3486)\nHave a great day!",
+        "CER_max": 0.1
+      }
+    }
+  },
+  "source_files": {
+    "src/ppocrv6_ocr.cpp": "b51c9183b28b2e36aaee6939e249f033ab8c3a4d2dc37c318413fc60a19dfc97",
+    "src/ocr_orchestrator.cpp": "565017b9e6fcba6af09d02e154a7a3367fdb1cb267f9c7ef4996daa0e92ce5e5",
+    "tools/dump_ppocrv6_reference.py": "00edc2ac3d60bc261f2cff60e4cd9f12b16da3bcdb66434641a02ce5fb7e4025",
+    "models/convert-ppocrv6-to-gguf.py": "f3137c73bd32083fda1bee43d632e79f8665b425850d4643f64a7a8f73df7240",
+    "tests/ppocrv6_qualification.cpp": "172706d53be124050716d7aaecc043972508f2a5f6089e15089371136f7b7943",
+    "tools/ci-heavy/ppocrv6_capture_overlay.py": "8c2a7673e91ead80f8beafb1e9e7a120486e6af3913a9ca7a83d1689d20a59bc"
+  },
+  "retained_reference_producer": {
+    "run_id": 47003895940,
+    "artifact_id": 15670339015,
+    "zip_sha256": "37bdf2b584414fbe3f285a86bef774e4c6e11f230c8eb7c68a15e1c98c7d1afb",
+    "reference_sha256": "d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25",
+    "reference_bytes": 9989280
+  },
+  "corrected_reference": {
+    "sha256": "d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25",
+    "bytes": 9989280,
+    "stride_source": "backbone_config.block_configs: stages2/3 first blocks use [2,1]"
+  },
+  "binaries": {
+    "ppocrv6-qualification": {
+      "sha256": "6acd31e773f92d6cc762979204c2e168c86531ebba46024c26ba2a435219edd7",
+      "bytes": 11530904
+    },
+    "ppocrv6-qualification-observed": {
+      "sha256": "4ac4ef92a719f927ebe8907bf14e689a38d6e2ddab9636f256cdb903cfd7272f",
+      "bytes": 11535056
+    }
+  },
+  "original_ctc": {
+    "url": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/ppocr/postprocess/rec_postprocess.py",
+    "sha256": "a5e5376514991656f7c7977f4a51ac61224ca6939f8ba41bc18e32ce9d15c872",
+    "classes": [
+      "BaseRecLabelDecode",
+      "CTCLabelDecode"
+    ],
+    "dictionary_classes": 6906
+  },
+  "error": "Incomplete/nonfinite native stage ppocrv6.stem1_pre",
+  "run_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006860314",
+  "artifact": {
+    "id": 15673533128,
+    "sha256": "d51f7fa053d329efdd1aeb9b3866ee27a537611c899b19a4cd534ae3e757b45d",
+    "bytes": 13460073
+  },
+  "phase": "first scalar native comparison, before graph and pages",
+  "input_geometry_diagnosis": {
+    "source_width": 852,
+    "source_input_floats": 122688,
+    "native_bucketed_width": 896,
+    "native_input_floats": 129024,
+    "native_stem1_pre_floats": 258048,
+    "source_stem1_pre_floats": 245376,
+    "limit": "Different padded widths invalidate flattened stage comparisons; this is not an operator error."
+  },
+  "default_bucket64_scalar_controls": {
+    "stdout_exact": true,
+    "decoded": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+    "original_observer_OFF_ON_existing_diff_reports_exact": true,
+    "note": "The existing source control passed before the shape assertion; this bounded metadata reanalysis preserves its actual outputs."
+  }
+}

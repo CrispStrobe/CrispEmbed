@@ -66,7 +66,7 @@ def tiny_graph_gold(exe: Path, model: Path, image: str, reference: Path, backend
     expected = np.asarray(tensors["ppocrv6.logits"].data, dtype=np.float32).reshape(-1)
     env = dict(os.environ, PPOCRV6_REF=str(reference), CRISPEMBED_PPOCRV6_GRAPH="1",
                CRISPEMBED_PPOCRV6_BATCH_GRAPH="1", CRISPEMBED_PPOCRV6_GRAPH_ACCEPT="1",
-               CRISPEMBED_PPOCRV6_GRAPH_DEBUG="1")
+               CRISPEMBED_PPOCRV6_GRAPH_DEBUG="1", CRISPEMBED_PPOCRV6_WIDTH_BUCKET="0")
     if backend == "cpu":
         env["CRISPEMBED_PPOCRV6_FORCE_CPU"] = "1"
     with tempfile.TemporaryDirectory(prefix="ppocrv6-tiny-gold-") as folder:
