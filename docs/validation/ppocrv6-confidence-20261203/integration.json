@@ -1,0 +1,45 @@
+{
+  "schema": "crispembed.ppocrv6.confidence-integration.v1",
+  "pr": 281,
+  "reviewed_head": "fd50a20b2070035121634983bf2454e75e7fc911",
+  "exact_head_gate": {
+    "result": "GREEN",
+    "states": 65,
+    "settle_seconds": 60,
+    "log_sha256": "96837c3e307f629ed127f88fdfd8657cb1f3ade0ec5abc95ae174c8f23760040"
+  },
+  "merge_commit": "3296b68c72e3b61740fb3fce88f791d3a583568f",
+  "merged_at": "2026-12-03T09:02:55Z",
+  "merge_method": "normal merge with exact-head match",
+  "src_git_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+  "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+  "qualified_source_tree_exact": true,
+  "main_verification": {
+    "status": "pending",
+    "observed_push_workflows": 14,
+    "ocr_push_run": 47072183221,
+    "punct_parity_job": 144134137991,
+    "punct_parity_job_status": "success",
+    "pcs_receipt": "../qualification-20261203/pcs-main-3296-result.json",
+    "direct_Q8_fullstop_old_fetch_identity_limit": "Old source3296 did not capture actual immutable revision/hash for these two direct downloads; preserve this limitation."
+  },
+  "feature_default": "off",
+  "runtime_release_created": false,
+  "model_or_app_pin_changed": false,
+  "ci_followup": {
+    "reason": "CTC standalone test was not included in ordinary Build/model-free lists; primary workflow had PR/dispatch only",
+    "change": "Relevant main pushes run existing model-free CTC controls with matching PR path filters",
+    "protected_runs": "main/dispatch groups keyed by run_id; superseded PR unit jobs may cancel",
+    "model_capture_condition_unchanged": "github.event_name == 'workflow_dispatch' && inputs.capture",
+    "production_source_changed": false,
+    "status": "prepared; hosted checks and merge pending"
+  },
+  "pcs_provenance_followup": {
+    "accepted_identity_proof": "../qualification-20261203/pcs-gate-model-identities.json",
+    "change": "Immutable revisions plus streamed actual-file SHA assertions before unchanged PCS/fullstop comparisons; CPU/ISA/compiler reporting",
+    "baseline_model_bytes_changed": false,
+    "production_source_changed": false,
+    "gold_or_tolerances_changed": false,
+    "status": "prepared; hosted checks and a future pinned main push gate still required"
+  }
+}

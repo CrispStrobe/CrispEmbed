@@ -1,6 +1,15 @@
 name: PP-OCRv6 CTC probability
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/ppocrv6_ocr.*'
+      - 'src/core/ctc_probability.h'
+      - 'src/ocr_orchestrator.cpp'
+      - 'tests/*ppocrv6*'
+      - 'tools/ci-heavy/ppocrv6_confidence*.py'
+      - '.github/workflows/ppocrv6-confidence.yml'
   pull_request:
     paths:
       - 'src/ppocrv6_ocr.*'
@@ -24,8 +33,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ppocrv6-confidence-${{ github.ref }}
-  cancel-in-progress: false
+  group: ppocrv6-confidence-${{ (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main') && github.run_id || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   model-free:
