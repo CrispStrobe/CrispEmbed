@@ -63,6 +63,9 @@ def generation_prompt(model_dir):
     return json.loads(m.group(1)) if m else None
 
 
+RUNTIME_PROFILE = "upstream-1.5"
+
+
 def normalizer_prepends_space(tok_json):
     """True when tokenizer.json's normalizer prepends the SentencePiece '▁'."""
     def walk(node):
@@ -281,6 +284,14 @@ def main():
     add_space_prefix = normalizer_prepends_space(tok_json)
     writer.add_bool("tokenizer.ggml.add_space_prefix", add_space_prefix)
     print(f"  add_space_prefix: {add_space_prefix}")
+    # Runtime profile: the 1.5+ family (chat template ending "Assistant:\n",
+    # no SentencePiece dummy prefix) was qualified identical to the upstream
+    # remote code with the interpolated position embedding, original
+    # preprocessing and exact ops (runs 47174665297 for 1.8, 47188544152 for
+    # 1.6). The runtime defaults those gates on only for this marker.
+    if gen_prompt == "Assistant:\n" and not add_space_prefix:
+        writer.add_string("paddleocr_vl.runtime_profile", RUNTIME_PROFILE)
+        print(f"  runtime profile: {RUNTIME_PROFILE}")
     writer.add_uint32("tokenizer.ggml.eos_token_id", 2)
     writer.add_uint32("tokenizer.ggml.padding_token_id", 0)
     writer.add_uint32("tokenizer.ggml.bos_token_id", 1)

@@ -274,20 +274,26 @@ engine. Unset, empty and `0` leave these candidate paths disabled.
 
 ### PaddleOCR-VL original-fidelity gates (`qwen2vl_ocr`)
 
-Four **default-off** gates select paths that follow the upstream PaddleOCR-VL
-remote code instead of the legacy native approximations. Unset, empty or `0`
-keeps every existing GGUF (0.9B, 1.6) on its historical behavior. They are under
-original-versus-native A/B ([`paddleocr-vl.yml`](../.github/workflows/paddleocr-vl.yml),
-[docs](paddleocr-vl.md)); no default has been flipped.
+Four gates select paths that follow the upstream PaddleOCR-VL remote code
+instead of the legacy native approximations. Their default depends on the GGUF:
 
-- `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1` — add the 27×27 `position_embedding`
+- GGUFs whose converter recorded `paddleocr_vl.runtime_profile = "upstream-1.5"`
+  (the 1.5+ family converted by the current `convert-paddleocr-vl-to-gguf.py`):
+  `INTERP_POS`, `PREPROC` and `EXACT_OPS` default **on**; `=0` forces the
+  legacy path for that gate. Qualified identical to the original remote code on
+  all five suite cases, F32 and F16, for 1.8 (run 47174665297) and 1.6
+  (run 47188544152); see [docs](paddleocr-vl.md).
+- Every other GGUF (including the published 0.9B and 1.6 Q8_0/Q4_K files):
+  default **off**, `=1` opts in. Their behavior is unchanged.
+
+- `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` — add the 27×27 `position_embedding`
   bilinearly resized (`align_corners=False`) to the patch grid, as the original
   `interpolate_pos_encoding=True` forward does. Legacy adds
   `packing_position_embedding[0..N-1]`.
-- `CRISPEMBED_PADDLEOCR_VL_PREPROC=1` — the original `smart_resize`
+- `CRISPEMBED_PADDLEOCR_VL_PREPROC` — the original `smart_resize`
   (proportional branch for a side below 28 px, half-to-even rounding, no clamps)
   with Pillow bicubic uint8 resize and float32 normalization.
-- `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1` — vision MLP `gelu_pytorch_tanh`
+- `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` — vision MLP `gelu_pytorch_tanh`
   evaluated in F32 (CPU `ggml_gelu` uses an fp16 table) and projector
   `pre_norm` eps 1e-5 as upstream (legacy 1e-6).
 - `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` — tri-state. Unset: use the GGUF's
@@ -1288,9 +1294,9 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_OLMOCR_LONGEST` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_OLMOCR_RAW` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | document text is what OCR callers want, so strip the block by default; CRISPEMBED_OLMOCR_RAW=1 keeps the full model output. |
 | `CRISPEMBED_PADDLEOCR_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
-| `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
-| `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
-| `CRISPEMBED_PADDLEOCR_VL_PREPROC` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_PREPROC` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_NO_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |

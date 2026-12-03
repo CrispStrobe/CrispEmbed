@@ -114,17 +114,23 @@ Arms: `default`, `interp-pos`, `original` (interp + preproc),
 
 | [47167099379](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47167099379) | `9504f286` | japanese-print only, with reference per-step margins. The original's step-24 choice `\n` (23) over 96715 has margin **3.235 logits** (the smallest of the request) — far beyond native logit error (≤ 2.2e-5), so the drop is not numerical. Cause: `test-paddleocr-vl-run --plain-greedy 1` called `qwen2vl_ocr_set_generation_params`, which is TeleOCR-only and returned 0, so every earlier "plain greedy" PaddleOCR arm still ran the wrapper's `no_repeat_ngram=3`; both lines end `…テスト` + `\n`, so the trigram ban removed the second newline. Harness defect, retained; the runner now sets `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0` before init for plain greedy and records it. This also shows the production default (`no_repeat_ngram=3`) itself costs a legitimate repeated newline on this fixture. |
 | [47174665297](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47174665297) | `b0a73505` | First run with true plain greedy (`no_repeat_ngram` 0). **`original` and `original-exact-ops`: 5/5 cases identical to the original in F32 and F16** — input IDs, completion IDs, text, EOS; all gold CER 0 (fox, german-line, japanese-print). `interp-pos` alone (legacy preprocessing, pixel max_abs 1.34–2.0) is also 5/5 identical. `default` (gates off; metadata template/prefix active): CER vs original fox 0.50, formula 0.368, fraktur 0.232, german 0.074, japanese 0. `original-legacy-template` (`"Assistant: "`): input IDs differ by design; fox 0.24, formula 0.29, german 0.019. `original-production-decode` (`no_repeat_ngram=3`): 4/5 identical, japanese-print drops the repeated newline (CER 0.0208 vs original and gold). Warm CPU native/original, same host, 4 threads: F32 fox 5.84/4.85 s, german 4.59/3.78, japanese 7.13/6.59, fraktur 11.85/13.05, formula 5.24/4.38 (0.91–1.20×); EXACT_OPS adds 2–6 %; F16 2.5–3.2× slower than F32 on CPU. |
+| [47188544152](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47188544152) | `49ff3fdf` | **1.6** (`PaddlePaddle/PaddleOCR-VL-1.6@132c45f5`, freshly converted F32/F16, same suite). `original` and `original-exact-ops`: **5/5 identical to the original** in F32 and F16 (fox gold CER 0.02 for both original and native). `default` (gates off): fox 0.24, german 0.370, formula 0.667, fraktur-strip **2.725 with no EOS** (runaway to the token cap; 31.0 s vs 11.6 s), japanese 0. Production decode (`no_repeat_ngram=3`): japanese drops the repeated newline (0.0208), others identical. The legacy native path is therefore materially wrong for 1.6 as well. |
 ## Status
 
-With `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1` and `CRISPEMBED_PADDLEOCR_VL_PREPROC=1`
-(plus the converter's template/prefix metadata), native 1.8 decodes
-identically to the original on all 5 fixture cases in F32 and F16 under plain
-greedy (run 47174665297). `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1` brings the
-stages to F32 summation-order level (rel_rms ≤ 1e-5; projector output and
-logits within the strict budget) at a 2–6 % CPU cost, without changing any
-decoded output on these fixtures; raw 0.002 flags on late vision layers are
-retained. The production `no_repeat_ngram=3` costs one legitimate repeated
-newline (japanese-print). Defaults remain unchanged: flipping INTERP_POS /
-PREPROC would also change the published 1.6 alias, which has not been run
-through this suite, and needs owner approval. No registry alias or published
-GGUF exists for 1.8.
+Owner decision (3 December 2026), implemented: the converter records
+`paddleocr_vl.runtime_profile = "upstream-1.5"` for the 1.5+ family (template
+`"Assistant:\n"`, no SentencePiece dummy prefix). For those GGUFs
+`INTERP_POS`, `PREPROC` and `EXACT_OPS` default on (`=0` restores each legacy
+path); every other GGUF, including the published 0.9B and 1.6 Q8_0/Q4_K
+files, keeps the legacy default. Basis: with these gates native decodes
+identically to the original on all five cases, F32 and F16, for 1.8
+(47174665297) and 1.6 (47188544152); gates off reaches CER 0.50 (1.8) and a
+runaway non-EOS output (1.6 fraktur-strip). EXACT_OPS changed no decoded output
+on the fixtures and costs 2–6 % CPU; it is bundled for numerical parity
+(stage rel_rms ≤ 1e-5). Raw strict 0.002 flags on late vision layers are
+retained.
+
+Open: `no_repeat_ngram` (production 3 drops a legitimate repeated newline;
+A/B on long pages before any change); Q8_0/Q4_K against the frozen F32
+reference; F16 publication of 1.8 is owner-approved, Q8/Q4 only after their
+check. Republishing the 1.6 aliases with the profile is a separate decision.

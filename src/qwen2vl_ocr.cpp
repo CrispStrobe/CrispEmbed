@@ -203,11 +203,19 @@ long long qwen_ms_since(qwen_clock::time_point t0) {
 
 // ── Hparams loading ──────────────────────────────────────────────────
 
+// PaddleOCR-VL parity gates: default ON for GGUFs with the qualified
+// upstream-1.5 runtime profile (=0 forces the legacy path), default OFF
+// (=1 opts in) for every other GGUF.
+bool paddle_gate(const context & ctx, const char * name) {
+    return ctx.paddle_upstream_profile ? !core_env::explicitly_off(name) : core_env::on(name);
+}
+
 bool load_hparams(context & ctx, const char * path) {
     gguf_context * g = core_gguf::open_metadata(path);
     if (!g) return false;
 
     ctx.is_teleocr = core_gguf::kv_str(g, "general.architecture", "") == "teleocr";
+    ctx.paddle_upstream_profile = core_gguf::kv_str(g, "paddleocr_vl.runtime_profile", "") == "upstream-1.5";
     if (ctx.is_teleocr &&
         (!core_env::on("CRISPEMBED_TELEOCR") || core_gguf::kv_u32(g, "teleocr.gguf_version", 0) != 1)) {
         fprintf(stderr, "TeleOCR requires CRISPEMBED_TELEOCR=1 and a CrispEmbed TeleOCR GGUF v1; "
@@ -601,15 +609,15 @@ bool load_tensors(context & ctx, const char * path) {
         }
     }
     ctx.paddle_interp_pos = false;
-    ctx.paddle_exact_ops = m.packing_pos_embed_w && core_env::on("CRISPEMBED_PADDLEOCR_VL_EXACT_OPS");
-    if (m.packing_pos_embed_w && m.position_embed_w && core_env::on("CRISPEMBED_PADDLEOCR_VL_INTERP_POS")) {
+    ctx.paddle_exact_ops = m.packing_pos_embed_w && paddle_gate(ctx, "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS");
+    if (m.packing_pos_embed_w && m.position_embed_w && paddle_gate(ctx, "CRISPEMBED_PADDLEOCR_VL_INTERP_POS")) {
         const int64_t rows = m.position_embed_w->ne[1];
         const int64_t side = (int64_t)std::llround(std::sqrt((double)rows));
         if (side * side == rows && m.position_embed_w->ne[0] == (int64_t)m.vhp.hidden_size) {
             ctx.paddle_interp_pos = true;
             if (ctx.verbosity >= 1)
-                fprintf(stderr, "  vision: PaddleOCR-VL interpolated %lldx%lld position embedding (opt-in)\n",
-                        (long long)side, (long long)side);
+                fprintf(stderr, "  vision: PaddleOCR-VL interpolated %lldx%lld position embedding\n", (long long)side,
+                        (long long)side);
         } else {
             fprintf(stderr, "qwen2vl_ocr: CRISPEMBED_PADDLEOCR_VL_INTERP_POS ignored: position table is not square\n");
         }
@@ -4837,7 +4845,8 @@ const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t 
     }
 
     image_preproc::result pp;
-    const bool paddle_original_preproc = ctx->is_paddleocr && core_env::on("CRISPEMBED_PADDLEOCR_VL_PREPROC");
+    const bool paddle_original_preproc =
+        ctx->is_paddleocr && qwen2vl_ocr::paddle_gate(ctx->inner, "CRISPEMBED_PADDLEOCR_VL_PREPROC");
     ctx->inner.vision_raster_layout = paddle_original_preproc;
     const bool preprocessed =
         ctx->inner.is_teleocr        ? qwen2vl_ocr::preprocess_teleocr(pixel_bytes, height, width, channels, cfg, pp)

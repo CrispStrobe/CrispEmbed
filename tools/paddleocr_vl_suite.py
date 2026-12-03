@@ -26,18 +26,21 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 VALIDATE = ROOT / "tools" / "paddleocr_vl_validate.py"
 
-# name -> (gates, plain_greedy). "metadata" template = GGUF paddleocr_vl.generation_prompt.
+# name -> (gates, plain_greedy). Every arm sets all three parity gates
+# explicitly, so arms keep their meaning whatever the GGUF's runtime profile
+# defaults are; "default" sets nothing and measures what users get.
+# Template = GGUF paddleocr_vl.generation_prompt unless TEMPLATE_V15 is set.
+I, P, X = "CRISPEMBED_PADDLEOCR_VL_INTERP_POS", "CRISPEMBED_PADDLEOCR_VL_PREPROC", "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS"
 ARMS = {
     "default": ({}, 1),
-    "interp-pos": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1"}, 1),
-    "original": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1", "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1"}, 1),
-    "original-exact-ops": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1", "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1",
-                            "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS": "1"}, 1),
-    "original-legacy-template": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1", "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1",
-                                  "CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15": "0"}, 1),
-    "original-production-decode": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1",
-                                    "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1"}, 0),
+    "legacy": ({I: "0", P: "0", X: "0"}, 1),
+    "interp-pos": ({I: "1", P: "0", X: "0"}, 1),
+    "original": ({I: "1", P: "1", X: "0"}, 1),
+    "original-exact-ops": ({I: "1", P: "1", X: "1"}, 1),
+    "original-legacy-template": ({I: "1", P: "1", X: "0", "CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15": "0"}, 1),
+    "default-production-decode": ({}, 0),
 }
+STAGE_ARMS = ("default", "legacy", "interp-pos", "original-exact-ops")
 GATE_NAMES = sorted({k for gates, _ in ARMS.values() for k in gates})
 
 
@@ -127,7 +130,7 @@ def main(argv=None):
                 arm_out.mkdir(parents=True, exist_ok=True)
                 result = {}
                 # 2. All-stage numerical comparison (vision gate only affects it).
-                if arm in ("default", "interp-pos", "original-exact-ops"):
+                if arm in STAGE_ARMS:
                     p = run(f"{cid}:{key}:stages", [stage_bin, gguf, ref_gguf, str(args.threads), str(args.max_abs),
                                                    str(args.min_cos)], env=env, log=arm_out / "stages.log")
                     line = next((l for l in p.stdout.splitlines() if l.startswith("{")), None)

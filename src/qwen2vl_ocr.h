@@ -264,6 +264,11 @@ struct context {
     // through an fp16 table) and projector pre_norm eps 1e-5 (upstream
     // Projector LayerNorm(eps=1e-05); legacy native 1e-6).
     bool paddle_exact_ops = false;
+    // GGUF carries paddleocr_vl.runtime_profile == "upstream-1.5" (converter
+    // marker for the qualified 1.5+ family). For such files INTERP_POS,
+    // EXACT_OPS and PREPROC default ON and =0 restores each legacy path; for
+    // every other GGUF they stay default-off (paddle_gate in qwen2vl_ocr.cpp).
+    bool paddle_upstream_profile = false;
 
     struct kv_cache {
         ggml_context * ctx = nullptr;
