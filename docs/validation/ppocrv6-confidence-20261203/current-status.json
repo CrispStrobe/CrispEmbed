@@ -1,0 +1,40 @@
+{
+  "schema": "crispembed.ppocrv6.confidence-current-status.v1",
+  "checkpoint": "external GitHub-hosted runner admission pending",
+  "producer": {
+    "run_id": 47040850801,
+    "source_commit": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+    "conclusion": "failure",
+    "failure": "trailing batch harness image load received shadowed ldd row; no batch forward reached",
+    "completed_model_cases": 6,
+    "completed_panels_per_original_off_on_arm": 92,
+    "completed_page_panels_per_arm": 90,
+    "worst_score_absolute_error": 2.9760049435889613e-07,
+    "worst_emission_absolute_error": 3.5776681517329934e-07,
+    "budget_max_absolute_each_score_and_emission": 1e-06
+  },
+  "continuation": {
+    "run_id": 47045893823,
+    "url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823",
+    "workflow_id": 439220734,
+    "workflow_path": ".github/workflows/ppocrv6-confidence-resume.yml",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "reviewed_source_commit": "e6bc6072032db8bf6113ccfe607f7280b26bde6b",
+    "status": "queued",
+    "conclusion": null,
+    "mandatory_model_free_job": "queued; no active steps",
+    "restored_native_execution": "not started",
+    "src_git_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+    "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac"
+  },
+  "remaining_controls": {
+    "scalar_six_member_batch_permutation": "unrun",
+    "fused_six_member_batch_permutation": "unrun",
+    "routine_tiny_accepted_graph_gold": "unrun"
+  },
+  "overall_qualification": "pending; no pass claim",
+  "next_action": "Observe existing singleton47045893823; preserve actual terminal outputs and update aggregate only after all three remaining controls pass.",
+  "prohibited_replay": "No second dispatch, native rebuild, six-case replay, reference/model regeneration or local heavy fallback.",
+  "historical_negatives": "Producer remains failed; static-guard negative and reversible test-harness corrections remain preserved."
+}

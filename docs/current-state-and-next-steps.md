@@ -26,6 +26,15 @@ A release listing is not independent consumer qualification.
   decoded errors are retained. Production recognition confidence remains-1;
   diagnostic original CTC comparisons do not establish calibration. Independent
   Paddle-backbone and broader corpus/platform qualification remain separate.
+- **Active PP-OCR confidence candidate:** [PR281](https://github.com/CrispStrobe/CrispEmbed/pull/281)
+  adds default-off original CTC mean probability. Six native cases pass exact
+  original/OFF/ON output/logit/decision neutrality and same-logit score comparison
+  (max2.97601e-7, fixed1e-6 budget). Its original capture remains failed at a
+  trailing harness image-load control. The single authenticated
+  [retained-binary continuation47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
+  runs only the three unrun controls; do not rebuild or repeat completed cases.
+  Overall qualification and integration remain pending; released confidence
+  behavior, defaults and app pins are unchanged. [Evidence and limits](validation/ppocrv6-confidence-20261203/README.md).
 - **Consumers:** live CrispSorter main `169de567573d50ff4c2e1ad7cdbba57ce3a07dd6`
   already pins runtime0.17.21 in `scripts/crispembed-runtime-lock.json`.
   All16 released payload identities and strict PCS C API consumers now pass on

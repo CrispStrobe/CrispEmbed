@@ -2,8 +2,11 @@
 
 Status: six declared model cases passed at frozen ef14; the first capture still
 failed at a trailing harness image-load control. Overall qualification remains
-pending an authenticated retained-native continuation. Root review must precede
-that separate dispatch. This continues the [qualified tiny
+pending the already dispatched authenticated retained-native continuation.
+[Run47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
+is queued at its mandatory model-free job, with no active steps or continuation
+model execution at this checkpoint. The precise external blocker is GitHub-hosted
+runner admission. Observe that singleton run; do not redispatch. This continues the [qualified tiny
 CPU line/two-page result](../ppocrv6-qualification-20261203/README.md). Its retained
 failures, corrected source archive and successful run47008561846 remain intact.
 
@@ -124,7 +127,7 @@ Run separately with regions1 for each line arm and3 for the authored page.
 Source/transport/observer controls, original stdout/stderr, compiler/CPU identity,
 compile commands and all negative phases must remain retained. The separate closed
 `ppocrv6-confidence.yml` workflow is prepared; existing `heavy-cpu.yml` and
-historical security guards are unchanged. No dispatch or model result is claimed at this checkpoint.
+historical security guards are unchanged. This section records the pre-execution protocol; actual runs and pending continuation are recorded below.
 
 
 ## Concrete hosted recipe prepared for review
@@ -138,13 +141,15 @@ repository secrets; only the exact worker step receives an actions-read token.
 Both original and candidate builds run sequentially, two threads each. Compiler,
 CPU, CMake flags, submodule identity and compile commands are retained.
 
-After root review, first run only the prepared model-free lane:
+Historical initial model-free recipe (already superseded by actual successful
+run47039517377; do not redispatch for this checkpoint):
 
 ```sh
 gh workflow run ppocrv6-confidence.yml --ref qual/ppocr-confidence-20261203   -f capture=false
 ```
 
-Only after its actual terminal result and separate capture admission:
+Historical initial full-capture recipe (already executed as failed
+run47040850801; do not replay its six completed model cases):
 
 ```sh
 gh workflow run ppocrv6-confidence.yml --ref qual/ppocr-confidence-20261203   -f capture=true -f reviewed_sha=REVIEWED_FULL_COMMIT_SHA
@@ -312,11 +317,12 @@ replay followed these corrections.
 
 A continuation must authenticate the retained native/archive/reference/input
 bytes and execute **only** the three unrun trailing controls. It must not repeat
-the six completed model cases or rebuild unchanged native sources. Root review
-and explicit bounded continuation admission remain pending.
+the six completed model cases or rebuild unchanged native sources. Root approved
+that bounded recipe and dispatched the existing continuation below; no further
+request is needed while it awaits runner admission.
 
 
-## Prepared retained-native continuation (not dispatched)
+## Dispatched retained-native continuation — external admission pending
 
 The separate closed workflow `ppocrv6-confidence-resume.yml` accepts only an
 exact reviewed commit SHA, uses fixed Ubuntu and fixed reader packages, has its
@@ -352,11 +358,18 @@ and the unchanged routine tiny accepted-graph gold reader. Every raw output,
 return code and restored native/reference bundle remains retained. The original
 capture stays failed regardless of the continuation's eventual outcome.
 
-After root review only:
-
-```sh
-gh workflow run ppocrv6-confidence-resume.yml --ref qual/ppocr-confidence-20261203   -f reviewed_sha=REVIEWED_FULL_COMMIT_SHA
-```
+Root approved and dispatched exactly one continuation at
+`e6bc6072032db8bf6113ccfe607f7280b26bde6b` through workflow439220734:
+[run47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823).
+The run/event/workflow/path/attempt1/source were verified. At this checkpoint,
+its mandatory `model-free` job is queued with no active steps; the `resume` job
+has not run. The three trailing controls remain unrun, so overall qualification
+is pending. The [bounded current status](current-status.json) records this exact
+external runner-admission boundary. No second dispatch, native rebuild, six-case
+replay, reference regeneration or local heavy fallback is authorized by waiting.
+A documentation-only checkpoint may advance the PR head while this existing
+workflow remains immutably pinned to reviewed e6; the inference source-tree and
+file closures remain exact.
 
 The corrected primary capture worker also names and rechecks `line_image`
 explicitly, in addition to renaming the dependency row. Its exact reverse-delta
