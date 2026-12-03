@@ -1,0 +1,170 @@
+name: Release and Arabic mobile qualification
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        type: choice
+        options: [all, release, mobile, ios, android]
+        default: all
+  pull_request:
+    paths:
+      - '.github/workflows/release-mobile-qualification.yml'
+      - 'tools/ci-heavy/release_01721_consumer.py'
+      - 'tools/ci-heavy/arabic_morph_mobile.py'
+      - 'tools/ci-heavy/arabic_morph_emulator.sh'
+      - 'tests/arabic_morph_sdk_consumer.c'
+      - 'tools/ci-heavy/release_01721_pins.json'
+      - 'tools/ci-heavy/release_mobile_select.py'
+      - 'tests/test_release_mobile_select.py'
+      - 'tools/arabic_morph/**'
+      - 'src/core/py_str*.h'
+      - 'src/core/json*.h'
+      - 'src/core/sha256.h'
+      - 'src/core/shortest_double.*'
+      - 'src/core/env_gate.h'
+      - 'src/arabic_morph.*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-mobile-qualification-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  selection:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    outputs:
+      release: ${{ steps.select.outputs.release }}
+      ios: ${{ steps.select.outputs.ios }}
+      android: ${{ steps.select.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Selection controls
+        run: python tests/test_release_mobile_select.py
+      - name: Select changed domains
+        id: select
+        run: python tools/ci-heavy/release_mobile_select.py
+
+  readback:
+    needs: selection
+    if: needs.selection.outputs.release == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Remaining release assets and existing application pin
+        env:
+          HEAVY_OUT: ${{ runner.temp }}/reports
+          HEAVY_SCRATCH: ${{ runner.temp }}/scratch
+        run: python tools/ci-heavy/release_01721_consumer.py readback
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-readback-reports
+          path: ${{ runner.temp }}/reports
+          retention-days: 90
+
+  desktop:
+    needs: selection
+    if: needs.selection.outputs.release == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Actual shipped CLI and strict C API consumer
+        env:
+          HEAVY_OUT: ${{ runner.temp }}/reports
+          HEAVY_SCRATCH: ${{ runner.temp }}/scratch
+        run: python tools/ci-heavy/release_01721_consumer.py desktop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-consumer-${{ matrix.os }}-reports
+          path: ${{ runner.temp }}/reports
+          retention-days: 90
+
+  ios:
+    needs: selection
+    if: needs.selection.outputs.ios == 'true'
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Build XCFramework and execute installed simulator consumers
+        env:
+          HEAVY_OUT: ${{ runner.temp }}/reports
+          HEAVY_SCRATCH: ${{ runner.temp }}/scratch
+          SDK_OUT: ${{ runner.temp }}/sdk-artifacts
+        run: python tools/ci-heavy/arabic_morph_mobile.py ios
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arabic-ios-reports
+          path: ${{ runner.temp }}/reports
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arabic-ios-sdk
+          path: ${{ runner.temp }}/sdk-artifacts
+          retention-days: 90
+
+  android:
+    needs: selection
+    if: needs.selection.outputs.android == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      HEAVY_OUT: ${{ github.workspace }}/.mobile-qualification/reports
+      HEAVY_SCRATCH: ${{ github.workspace }}/.mobile-qualification/scratch
+      SDK_OUT: ${{ github.workspace }}/.mobile-qualification/sdk-artifacts
+      ANDROID_RUN: ${{ github.workspace }}/.mobile-qualification/android-run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Build and package NDK SDK; link installed C consumer
+        run: python tools/ci-heavy/arabic_morph_mobile.py android-build
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Execute x86_64 synthetic contract and installed SDK consumer
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: bash tools/ci-heavy/arabic_morph_emulator.sh
+      - name: Verify actual emulator outputs
+        run: python tools/ci-heavy/arabic_morph_mobile.py android-finish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arabic-android-reports
+          path: .mobile-qualification/reports
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arabic-android-sdk
+          path: .mobile-qualification/sdk-artifacts
+          retention-days: 90

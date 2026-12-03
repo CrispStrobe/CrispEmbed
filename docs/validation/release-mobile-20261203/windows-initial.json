@@ -1,0 +1,224 @@
+{
+  "source": "388b33b7b362aa37b8b8aa59b8a5a0bc814350e1",
+  "release_source": "e93b58b89dfcf1919097360812c3e40a42b5fe81",
+  "tag": "v0.17.21",
+  "run": "47004163939",
+  "host": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "release": "2022Server"
+  },
+  "passed": true,
+  "mode": "desktop",
+  "pins_sha256": "8d5723f4cd076b14fe161a463f8b484fc2515d68cb851ed7e9bb588ddd5f2127",
+  "assets": [
+    {
+      "asset_id": 787451996,
+      "name": "crispembed-windows-x86_64.zip",
+      "sha256": "49dd1ad4cf05acb6bf58c2390fb1f21af8225c3d61cfa2ef88d7806e997a4619",
+      "bytes": 12708203,
+      "members": [
+        {
+          "name": "include/crispembed.h",
+          "bytes": 113451
+        },
+        {
+          "name": "include/ggml-alloc.h",
+          "bytes": 3839
+        },
+        {
+          "name": "include/ggml-backend.h",
+          "bytes": 25741
+        },
+        {
+          "name": "include/ggml-blas.h",
+          "bytes": 611
+        },
+        {
+          "name": "include/ggml-cann.h",
+          "bytes": 4676
+        },
+        {
+          "name": "include/ggml-cpp.h",
+          "bytes": 1691
+        },
+        {
+          "name": "include/ggml-cpu.h",
+          "bytes": 8537
+        },
+        {
+          "name": "include/ggml-cuda.h",
+          "bytes": 1612
+        },
+        {
+          "name": "include/ggml-et.h",
+          "bytes": 915
+        },
+        {
+          "name": "include/ggml-hexagon.h",
+          "bytes": 370
+        },
+        {
+          "name": "include/ggml-metal.h",
+          "bytes": 2202
+        },
+        {
+          "name": "include/ggml-opencl.h",
+          "bytes": 607
+        },
+        {
+          "name": "include/ggml-openvino.h",
+          "bytes": 1071
+        },
+        {
+          "name": "include/ggml-opt.h",
+          "bytes": 14296
+        },
+        {
+          "name": "include/ggml-rpc.h",
+          "bytes": 1219
+        },
+        {
+          "name": "include/ggml-sycl.h",
+          "bytes": 2369
+        },
+        {
+          "name": "include/ggml-virtgpu.h",
+          "bytes": 208
+        },
+        {
+          "name": "include/ggml-vulkan.h",
+          "bytes": 981
+        },
+        {
+          "name": "include/ggml-webgpu.h",
+          "bytes": 347
+        },
+        {
+          "name": "include/ggml-zdnn.h",
+          "bytes": 309
+        },
+        {
+          "name": "include/ggml-zendnn.h",
+          "bytes": 520
+        },
+        {
+          "name": "include/ggml.h",
+          "bytes": 116874
+        },
+        {
+          "name": "include/gguf.h",
+          "bytes": 11566
+        },
+        {
+          "name": "include/ocr_render.h",
+          "bytes": 7528
+        },
+        {
+          "name": "Apache-2.0.txt",
+          "bytes": 11560
+        },
+        {
+          "name": "crispembed-quantize.exe",
+          "bytes": 159232
+        },
+        {
+          "name": "crispembed-server.exe",
+          "bytes": 8320000
+        },
+        {
+          "name": "crispembed.dll",
+          "bytes": 7958016
+        },
+        {
+          "name": "crispembed.exe",
+          "bytes": 9321984
+        },
+        {
+          "name": "crispembed.lib",
+          "bytes": 86026
+        },
+        {
+          "name": "ggml-base.dll",
+          "bytes": 680448
+        },
+        {
+          "name": "ggml-base.lib",
+          "bytes": 152598
+        },
+        {
+          "name": "ggml-cpu.dll",
+          "bytes": 955904
+        },
+        {
+          "name": "ggml-cpu.lib",
+          "bytes": 16066
+        },
+        {
+          "name": "ggml.dll",
+          "bytes": 69120
+        },
+        {
+          "name": "ggml.lib",
+          "bytes": 5288
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 4850
+        },
+        {
+          "name": "NOTICE.marker",
+          "bytes": 4252
+        },
+        {
+          "name": "NOTICE.sheenbidi",
+          "bytes": 433
+        },
+        {
+          "name": "NOTICE.teleocr",
+          "bytes": 3276
+        },
+        {
+          "name": "README.md",
+          "bytes": 60051
+        },
+        {
+          "name": "SheenBidi-LICENSE.txt",
+          "bytes": 11560
+        }
+      ]
+    }
+  ],
+  "model": {
+    "revision": "a685c2ead4c14a590ba657c1ea5eaa1b7da7f955",
+    "sha256": "341c26b8309a398a2ed597020876abe40a98236a09baab67b314797f657c2839",
+    "bytes": 166638656
+  },
+  "consumer": {
+    "registry_models": 407,
+    "registry_PCS": {
+      "filename": "pcs-xlmr-base-q4_k-mixed.gguf",
+      "url": "https://huggingface.co/cstr/pcs-xlmr-base-GGUF/resolve/a685c2ead4c14a590ba657c1ea5eaa1b7da7f955/pcs-xlmr-base-q4_k-mixed.gguf",
+      "sha256": "341c26b8309a398a2ed597020876abe40a98236a09baab67b314797f657c2839"
+    },
+    "PCS_counts": {
+      "post": 67,
+      "pre": 67,
+      "seg": 67,
+      "cap": 67,
+      "decoded": 6
+    },
+    "decoded": [
+      "Hello world, this is a test.",
+      "Ask not what your country can do for you, ask what you can do for your country.",
+      "Das ist ein Test auf Deutsch. Wie geht es dir?",
+      "I'm OK, how are you? I'm fine.",
+      "The quick brown fox jumps over the lazy dog.",
+      "Je voudrais un caf\u00e9, s'il vous pla\u00eet."
+    ],
+    "reference_sha256": "9994c3790e12c52586f001889bc2576bba6b26d06cb7e2833101e95f25a00c02",
+    "loader_library": "crispembed.dll",
+    "loader_library_sha256": "4c247465e51490d3b17a26aaf36c735352a5e8e5cd2f77000b436c993f8e8b1e",
+    "strict_passed": true
+  }
+}

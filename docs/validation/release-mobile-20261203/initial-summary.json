@@ -1,0 +1,47 @@
+{
+  "run": 47004163939,
+  "PR_head": "7895f4c4b4af3da205a5c168aab9795165605bcb",
+  "actual_merge_checkout": "388b33b7b362aa37b8b8aa59b8a5a0bc814350e1",
+  "release_source": "e93b58b89dfcf1919097360812c3e40a42b5fe81",
+  "domains": {
+    "readback": {
+      "passed": true,
+      "report": "readback-initial.json"
+    },
+    "linux": {
+      "passed": true,
+      "report": "linux-initial.json"
+    },
+    "macos": {
+      "passed": true,
+      "report": "macos-initial.json"
+    },
+    "windows": {
+      "passed": true,
+      "report": "windows-initial.json"
+    },
+    "ios": {
+      "passed": false,
+      "report": "ios-initial.json"
+    },
+    "android": {
+      "passed": true,
+      "report": "android-initial.json"
+    }
+  },
+  "Windows_reference_binding": {
+    "raw_checkout_sha256": "9994c3790e12c52586f001889bc2576bba6b26d06cb7e2833101e95f25a00c02",
+    "canonical_Git_blob_sha256": "26e95fef2b19d10de14eb4edad3034898612ef33af0afa9f337db09d7d377a64",
+    "transform": "Entire CR-free LF Git blob expanded to CRLF by Windows checkout; whole-file byte transformation hash exact. Parsed expected strings and all four head gates unchanged."
+  },
+  "initial_ios_failure": {
+    "classification": "Driver launch-path error before synthetic contract execution; not a native/model arithmetic failure.",
+    "original_stderr": "An error was encountered processing the command (domain=com.apple.CoreSimulator.LaunchdSimError, code=111):\nProcess spawn via launchd failed.\nUnderlying error (domain=SimXPCErrorDomain, code=111):\n\tInvalid or missing Program/ProgramArguments\n",
+    "correction": "Locate actual CMake iOS .app test executable recursively rather than assuming a flat executable path."
+  },
+  "limits": [
+    "No physical mobile device, app UI, CUDA execution or WASM browser qualification.",
+    "Published assets were not rebuilt and no application pin changed.",
+    "iOS must be rerun after the driver-path correction; retain this initial failure."
+  ]
+}

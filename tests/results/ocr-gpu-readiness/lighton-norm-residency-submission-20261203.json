@@ -1,0 +1,57 @@
+{
+  "schema": "crispembed.lighton.norm-residency.transport.v1",
+  "action": "submit-probe",
+  "source": "d54395596d980e6dd2913ed9f12498cde217128d",
+  "model_build_or_inference_on_transport_host": false,
+  "submitted": true,
+  "kernel_version": 1,
+  "kernel_code_sha256": "af689d2eb92c2976eb735fb759b1de909e3cfcdef8e0e912cda5f7d01518a18c",
+  "transport_run_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47003664517",
+  "transport_artifact": {
+    "id": 15669339953,
+    "bytes": 627,
+    "sha256": "78f33f87ff41086ca1a7bcfb81c11844730ae90dcd4980909c31c5d76cd3670f"
+  },
+  "provider_kernel_reference": "tools/kaggle/lighton-norm-residency/kernel-metadata.example.json (account rendered privately)",
+  "scope": {
+    "phase": "probe",
+    "models": [
+      "lighton2-1b",
+      "lighton3-1b"
+    ],
+    "case": "inventory-table",
+    "max_generated_tokens": 8,
+    "actual_operations": "provider submission accepted; model build/placement/quality results not yet returned"
+  },
+  "qualification": {
+    "compiled_or_executed_locally": false,
+    "misplaced_operator_identified": false,
+    "placement_change_implemented": false,
+    "decoded_quality_claim": false,
+    "default_or_release_change": false
+  },
+  "original_arithmetic_source_sha256": "f1099cac986d24b4befc390dd89ee3b97f2562285071cdb5b907b27d5f5435b1",
+  "observed_translation_unit_sha256": "598d3090e0f9c38ae1579ee9d2c3e710959e9168007f0ef34afc12604a10bc69",
+  "read_only_provider_verification": {
+    "rendered_code_sha256_exact": true,
+    "provider_metadata_request": {
+      "enable_gpu": true,
+      "enable_internet": true,
+      "is_private": true,
+      "machine_shape": "NvidiaTeslaT4"
+    },
+    "kernel_last_run_time": "2026-12-03 00:34:10.830000",
+    "note": "Authenticated code/metadata readback only; actual device execution not established."
+  },
+  "last_admission_observation": {
+    "observed_utc": "2026-12-03T01:08:10.481091+00:00",
+    "provider_status": "queued",
+    "query_exit": 0,
+    "model_or_operator_result_returned": false
+  },
+  "redundant_hosted_status_transport": {
+    "run_id": 47004530070,
+    "status": "cancelled while queued",
+    "reason": "Existing standard local authenticated provider client allowed bounded metadata reads; avoid wasting another hosted runner. No model or build was running in this transport."
+  }
+}
