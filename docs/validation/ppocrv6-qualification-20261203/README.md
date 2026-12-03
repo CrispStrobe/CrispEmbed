@@ -66,3 +66,28 @@ The correction only supplies that test include directory; the next attempt
 requires read-only artifact access and reuses the authenticated existing archive
 without another reference-model execution. Production sources, inputs, gold,
 normalization and budgets remain unchanged.
+
+
+## Routine tiny graph-gold reader correction (source prepared)
+
+The old CPU reader supplied `FORCE_CPU=1` without `BATCH_GRAPH=1`; current
+`pp_graph_enabled()` therefore selected the scalar path. The accepted tiny
+full-logits graph also returns before production's legacy final-logits diff
+report, so parsing a `logits cos=` line cannot prove that path ran.
+
+The tiny reader now selects the explicitly built excluded observer, enables the
+actual CPU graph with `FORCE_CPU=1`, `BATCH_GRAPH=1`, `GRAPH_ACCEPT=1`, and graph
+debug telemetry, and requires the `tokens=... classes=...` accepted-logits graph
+record plus complete captured logits. It authenticates the exact F32 model,
+image and corrected-reference hashes, measures those actual logits, retains the
+existing0.9999 graph-logit budget, and requires the existing German line text
+exactly. No production hook or arithmetic is changed. Tiny's older unsupported
+Arabic/16-tensor reference remains historical; the new declared fixture uses
+`PP-OCRv6_tiny_rec-long-line-ref-20261203.gguf`. This is a CPU-only proof;
+other tiers' historical reader behavior and Metal are not newly qualified.
+
+The routine reader requires the test-only observer target and authenticated
+reference file. Source preparation alone is not routine-gate qualification.
+The current corrected hosted run must first return actual graph evidence; any
+new reader integration execution will be bounded to that newly changed gate,
+without regenerating references or replaying already qualified page/line arms.

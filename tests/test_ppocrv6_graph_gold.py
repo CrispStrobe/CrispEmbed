@@ -8,6 +8,8 @@ lane is intentionally opt-in for CI and local artifact-equipped machines.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import tempfile
 import os
 import re
 import subprocess
@@ -17,10 +19,10 @@ from pathlib import Path
 
 FIXTURES = {
     "tiny": {
-        # The legacy 16-tensor Arabic reference is not a full graph gold
-        # archive. Keep the tier selectable, but require a regenerated ref
-        # before accepting tiny graph parity.
-        "arabic": ("tests/regression/images/cc0/arabic_printed_line.png", "PP-OCRv6_tiny_rec-arabic-ref-regenerated.gguf"),
+        # New declared source reference with the official [2,1] strides.
+        # The former 16-tensor Arabic archive stays historical; it cannot
+        # qualify the corrected tiny graph or its long-line decoding.
+        "long-line": ("tests/regression/images/ppocrv6_tiny_long_line.png", "PP-OCRv6_tiny_rec-long-line-ref-20261203.gguf"),
     },
     "small": {
         "arabic": ("tests/regression/images/cc0/arabic_printed_line.png", "PP-OCRv6_small_rec-arabic-ref-regenerated.gguf"),
@@ -31,6 +33,65 @@ FIXTURES = {
         "fox": ("tests/regression/images/fox.png", "PP-OCRv6_medium_rec-fox-ref-regenerated.gguf"),
     },
 }
+
+
+TINY_MODEL_SHA256 = "68d4d3fca67b8b90d085baf4ba04a31332f8938360c8bd261355384bf3cdda04"
+TINY_REFERENCE_SHA256 = "d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25"
+TINY_IMAGE_SHA256 = "ddeeae4067877a79a1c4eb3f860c6184c3619c89aaaa5f368a8f76c9433c4423"
+TINY_EXPECTED = "Die nächste Sitzung beginnt am Donnerstag um neun Uhr."
+
+
+def tiny_graph_gold(exe: Path, model: Path, image: str, reference: Path, backend: str) -> int:
+    """Require the real accepted tiny graph, rather than a scalar fallback.
+
+    This uses the excluded capture driver because production's accepted tiny
+    logits path returns before legacy diff reporting. No product hook changes.
+    """
+    if backend != "cpu":
+        print("tiny graph gold: this frozen reader is CPU-only; Metal needs its own declared proof", file=sys.stderr)
+        return 2
+    import numpy as np
+    import gguf
+
+    for path, digest in ((model, TINY_MODEL_SHA256), (reference, TINY_REFERENCE_SHA256),
+                         (Path(image), TINY_IMAGE_SHA256)):
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            print("tiny graph gold: immutable input differs: " + str(path), file=sys.stderr)
+            return 1
+    archive = gguf.GGUFReader(str(reference))
+    tensors = {t.name: t for t in archive.tensors}
+    if "ppocrv6.logits" not in tensors:
+        print("tiny graph gold: complete logits reference missing", file=sys.stderr)
+        return 1
+    expected = np.asarray(tensors["ppocrv6.logits"].data, dtype=np.float32).reshape(-1)
+    env = dict(os.environ, PPOCRV6_REF=str(reference), CRISPEMBED_PPOCRV6_GRAPH="1",
+               CRISPEMBED_PPOCRV6_BATCH_GRAPH="1", CRISPEMBED_PPOCRV6_GRAPH_ACCEPT="1",
+               CRISPEMBED_PPOCRV6_GRAPH_DEBUG="1")
+    if backend == "cpu":
+        env["CRISPEMBED_PPOCRV6_FORCE_CPU"] = "1"
+    with tempfile.TemporaryDirectory(prefix="ppocrv6-tiny-gold-") as folder:
+        env["CRISPEMBED_DIFF_DUMP_DIR"] = folder
+        proc = subprocess.run([str(exe), "line", str(model), image], env=env, text=True, capture_output=True)
+        output = proc.stdout + proc.stderr
+        actual_path = Path(folder) / "ppocrv6.logits.f32"
+        graph = re.search(r"\[ppocrv6-graph-decode\] tokens=(\d+) classes=(\d+)", output)
+        encoded = re.findall(r"^TEXT ([0-9a-f]*)$", proc.stdout, re.MULTILINE)
+        if proc.returncode or not graph or not actual_path.is_file() or len(encoded) != 1:
+            print("tiny graph gold: accepted graph/logits/decoded proof missing\n" + output, file=sys.stderr)
+            return 1
+        text = bytes.fromhex(encoded[0]).decode("utf-8", errors="strict")
+        actual = np.fromfile(actual_path, dtype="<f4")
+        if actual.shape != expected.shape or actual.size != int(graph[1]) * int(graph[2]) or not np.isfinite(actual).all():
+            print("tiny graph gold: incomplete or nonfinite logits", file=sys.stderr)
+            return 1
+        a, b = actual.astype(np.float64), expected.astype(np.float64)
+        cosine = float(np.dot(a, b) / max(float(np.linalg.norm(a) * np.linalg.norm(b)), 1e-30))
+        maximum = float(np.max(np.abs(a-b)))
+        print(f"{backend} tiny long-line: accepted_graph=1 logits_cos={cosine:.9f} max_abs={maximum:.9g} text={text}")
+        if cosine < 0.9999 or text != TINY_EXPECTED:
+            print("tiny graph gold: unchanged logits budget or exact decoded gate failed", file=sys.stderr)
+            return 1
+    return 0
 
 
 def main() -> int:
@@ -45,7 +106,12 @@ def main() -> int:
     args = ap.parse_args()
 
     exe = args.build_dir / ("test-ppocrv6-rec" if args.backend == "cpu" else "test-ppocrv6-rec")
-    missing = [exe] if not exe.exists() else []
+    tiny_exe = args.build_dir / "ppocrv6-qualification-observed"
+    missing = []
+    if any(v != "tiny" for v in args.variants) and not exe.exists():
+        missing.append(exe)
+    if "tiny" in args.variants and not tiny_exe.exists():
+        missing.append(tiny_exe)
     selected = {}
     for variant in args.variants:
         model = args.model_dir / f"PP-OCRv6_{variant}_rec-f32.gguf"
@@ -70,6 +136,11 @@ def main() -> int:
     threshold = 0.9999
     for variant in args.variants:
         for name, image, ref, model in selected[variant]:
+            if variant == "tiny":
+                result = tiny_graph_gold(tiny_exe, model, image, ref, args.backend)
+                if result:
+                    return result
+                continue
             env = os.environ.copy()
             env.update(
                 PPOCRV6_REF=str(ref),
