@@ -17,9 +17,12 @@ A release listing is not independent consumer qualification.
   The earlier "missing payload/unresolved PCS" handoffs are dated history.
 - **PP-OCRv6:** corrected tiny horizontal strides and ordered Vulkan graphs
   shipped in v0.17.21. Recognition crops pass the recorded Windows hardware
-  panel; representative full-page quality, corrected activation references and
-  recognition-confidence qualification remain separate. Detector confidence
-  must not be relabeled as recognition confidence.
+  panel. The [bounded CPU qualification](validation/ppocrv6-qualification-20261203/README.md)
+  now passes corrected tiny stage/actual graph references, exact line decoding
+  and two production-default pages. Receipt CER0.022113/WER0.171429 and all
+  decoded errors are retained. Production recognition confidence remains-1;
+  diagnostic original CTC comparisons do not establish calibration. Independent
+  Paddle-backbone and broader corpus/platform qualification remain separate.
 - **Consumers:** live CrispSorter main `169de567573d50ff4c2e1ad7cdbba57ce3a07dd6`
   already pins runtime0.17.21 in `scripts/crispembed-runtime-lock.json`.
   All16 released payload identities and strict PCS C API consumers now pass on

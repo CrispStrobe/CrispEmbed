@@ -28,7 +28,8 @@ Actual bounded results now returned:
   runtime0.17.21 in [47006062939](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006062939).
   Retained licence/embedding/OCR assertions pass without an app repin. This does
   not qualify the complete UI, embedding numerical parity or physical devices.
-- PP-OCR aligned hosted47008561846 passes scalar/accepted-graph observer
+- PP-OCR [PR279](https://github.com/CrispStrobe/CrispEmbed/pull/279), aligned
+  hosted47008561846, passes scalar/accepted-graph observer
   neutrality and the unchanged tiny gold floor/text. Default-bucket pages have
   authored3-line CER/WER0 and receipt42-region CER0.022113/WER0.171429.
   Recognition confidence remains unavailable(-1); CTC diagnostics do not make

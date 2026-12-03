@@ -1,8 +1,7 @@
 name: Preserve MoGe-3 M0 raw reference
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/moge3-m0-preserve.yml'
+  # One-off byte retention already succeeded. Later documentation pushes must
+  # not repeat archive transfers; further retention is an explicit dispatch.
   workflow_dispatch:
 permissions:
   contents: read
