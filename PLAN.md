@@ -3,6 +3,10 @@
 
 ## Active qualification continuation — 3 December 2026
 
+[The current actual-results and executable handoff](docs/validation/qualification-20261203/STATUS.md)
+records completed evidence, exact open PRs and queued hosted-admission blockers.
+It supersedes earlier pending-run prose in this continuation.
+
 The user authorized parallel progress across the six current follow-up areas.
 Baseline is main `bb0e7a7eb5d1315c9baa4941bd5e5a09415653b3`, released runtime
 v0.17.21. Three bounded source-only agent lanes run in isolated worktrees;

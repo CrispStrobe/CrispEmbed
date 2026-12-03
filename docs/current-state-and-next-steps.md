@@ -2,6 +2,9 @@
 
 ## Current entry — 3 December 2026
 
+See the [actual-results and resumption handoff](validation/qualification-20261203/STATUS.md)
+for current qualified scopes, exact PR integration states and hosted queue blockers.
+
 This entry supersedes the older dated status sections below; their source-bound
 results and negative gates remain historical evidence. Baseline main is
 `bb0e7a7eb5d1315c9baa4941bd5e5a09415653b3`. Published

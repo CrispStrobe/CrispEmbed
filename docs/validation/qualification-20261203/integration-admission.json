@@ -1,0 +1,1043 @@
+{
+  "schema": "crispembed.qualification.integration-admission.v1",
+  "observed_utc": "2026-12-03T01:46:23.371955+00:00",
+  "main": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+  "PRs": {
+    "276": {
+      "headRefOid": "f86dd1d73ecfcb8f50d05b02bd10cee5189f913b",
+      "mergeCommit": {
+        "oid": "fcb559310ee07055813fd80fe3afd45d94aa512a"
+      },
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:17:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044084/job/143924087489",
+          "name": "Static guards",
+          "startedAt": "2026-12-03T01:16:38Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:09:40Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044203/job/143921806137",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:09:24Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM (text embeddings)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:10:48Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009043988/job/143921805503",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:10:31Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:24Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044178/job/143921806296",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:14:09Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:18:19Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044083/job/143921806880",
+          "name": "clang-format (style)",
+          "startedAt": "2026-12-03T01:17:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Lint"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:10:46Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044018/job/143921806241",
+          "name": "selection",
+          "startedAt": "2026-12-03T01:10:33Z",
+          "status": "COMPLETED",
+          "workflowName": "Release and Arabic mobile qualification"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:18:12Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009043994/job/143924293126",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:17:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:12:56Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044193/job/143921806616",
+          "name": "scan",
+          "startedAt": "2026-12-03T01:12:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Secret scan"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:09:40Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044203/job/143922378640",
+          "name": "build",
+          "startedAt": "2026-12-03T01:09:41Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM (text embeddings)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:10:48Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009043988/job/143922932459",
+          "name": "build-wasm",
+          "startedAt": "2026-12-03T01:10:49Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:25Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044178/job/143924675688",
+          "name": "contracts",
+          "startedAt": "2026-12-03T01:14:25Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:10:47Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044018/job/143922920612",
+          "name": "readback",
+          "startedAt": "2026-12-03T01:10:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Release and Arabic mobile qualification"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:18:12Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009043994/job/143926513918",
+          "name": "ARM64 wrapper C ABI types",
+          "startedAt": "2026-12-03T01:18:13Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:21:59Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044084/job/143925976749",
+          "name": "linux-x86_64",
+          "startedAt": "2026-12-03T01:19:07Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:10:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044083/job/143921806422",
+          "name": "environment variables documented",
+          "startedAt": "2026-12-03T01:10:21Z",
+          "status": "COMPLETED",
+          "workflowName": "Lint"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:30:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044084/job/143925976725",
+          "name": "windows-x86_64",
+          "startedAt": "2026-12-03T01:22:13Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:17:04Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044084/job/143925979590",
+          "name": "sibling-crispasr (shared libs)",
+          "startedAt": "2026-12-03T01:17:04Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:10:47Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044018/job/143922918923",
+          "name": "desktop",
+          "startedAt": "2026-12-03T01:10:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Release and Arabic mobile qualification"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:18:12Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009043994/job/143926513209",
+          "name": "package",
+          "startedAt": "2026-12-03T01:18:12Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:12:37Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044203/job/143922376843",
+          "name": "Embedding WASM result",
+          "startedAt": "2026-12-03T01:12:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM (text embeddings)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009043988/job/143922930562",
+          "name": "OCR WASM result",
+          "startedAt": "2026-12-03T01:13:56Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:17:14Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044178/job/143924673697",
+          "name": "Inpainting result",
+          "startedAt": "2026-12-03T01:17:05Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:17:04Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044084/job/143925979016",
+          "name": "android-${{ matrix.abi }}",
+          "startedAt": "2026-12-03T01:17:04Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:10:47Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044018/job/143922919580",
+          "name": "ios",
+          "startedAt": "2026-12-03T01:10:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Release and Arabic mobile qualification"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:20:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009043994/job/143926511774",
+          "name": "Rust crates result",
+          "startedAt": "2026-12-03T01:19:58Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:17:04Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044084/job/143925979351",
+          "name": "ios-arm64",
+          "startedAt": "2026-12-03T01:17:04Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:10:47Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044018/job/143922919063",
+          "name": "android",
+          "startedAt": "2026-12-03T01:10:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Release and Arabic mobile qualification"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:30:26Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044084/job/143932319667",
+          "name": "Bundle Flutter plugin",
+          "startedAt": "2026-12-03T01:30:27Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:30:41Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009044084/job/143932317535",
+          "name": "Build result",
+          "startedAt": "2026-12-03T01:30:28Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        }
+      ],
+      "url": "https://github.com/CrispStrobe/CrispEmbed/pull/276"
+    },
+    "277": {
+      "headRefOid": "82ea0236414b133a662adc41b22d582e0f15a538",
+      "mergeCommit": null,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47012501427/job/143933649088",
+          "name": "scan",
+          "startedAt": "2026-12-03T01:33:12Z",
+          "status": "QUEUED",
+          "workflowName": "Secret scan"
+        }
+      ],
+      "url": "https://github.com/CrispStrobe/CrispEmbed/pull/277"
+    },
+    "278": {
+      "headRefOid": "3402bc52a8c31bf31ddfc3596d66d1d985058844",
+      "mergeCommit": {
+        "oid": "2a4b6d170f4408cfb65d85bbf8730b2e66447e41"
+      },
+      "state": "MERGED",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:03Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710170/job/143924081064",
+          "name": "Static guards",
+          "startedAt": "2026-12-03T01:13:38Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:25Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710362/job/143924083492",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:14:04Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM (text embeddings)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:16:48Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710177/job/143924080878",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:16:32Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:10Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710227/job/143924081335",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:13:53Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:19:57Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710229/job/143924081533",
+          "name": "clang-format (style)",
+          "startedAt": "2026-12-03T01:19:34Z",
+          "status": "COMPLETED",
+          "workflowName": "Lint"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:13:51Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710057/job/143924080055",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:13:37Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:15:18Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710098/job/143924080604",
+          "name": "scan",
+          "startedAt": "2026-12-03T01:14:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Secret scan"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:03Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710170/job/143924496505",
+          "name": "matrix.name",
+          "startedAt": "2026-12-03T01:14:03Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:25Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710362/job/143924680568",
+          "name": "build",
+          "startedAt": "2026-12-03T01:14:26Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM (text embeddings)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:16:48Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710177/job/143925853609",
+          "name": "build-wasm",
+          "startedAt": "2026-12-03T01:16:49Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:10Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710227/job/143924555479",
+          "name": "contracts",
+          "startedAt": "2026-12-03T01:14:10Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:16:15Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710229/job/143924081170",
+          "name": "environment variables documented",
+          "startedAt": "2026-12-03T01:16:04Z",
+          "status": "COMPLETED",
+          "workflowName": "Lint"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:15:45Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710057/job/143924403985",
+          "name": "ARM64 wrapper C ABI types",
+          "startedAt": "2026-12-03T01:15:30Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:03Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710170/job/143924497227",
+          "name": "sibling-crispasr (shared libs)",
+          "startedAt": "2026-12-03T01:14:03Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:17:03Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710362/job/143924678960",
+          "name": "Embedding WASM result",
+          "startedAt": "2026-12-03T01:16:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM (text embeddings)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:22:09Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710177/job/143925851432",
+          "name": "OCR WASM result",
+          "startedAt": "2026-12-03T01:22:00Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:15:59Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710227/job/143924553381",
+          "name": "Inpainting result",
+          "startedAt": "2026-12-03T01:15:51Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:23:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710057/job/143924404049",
+          "name": "package",
+          "startedAt": "2026-12-03T01:18:02Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:03Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710170/job/143924496865",
+          "name": "android-${{ matrix.abi }}",
+          "startedAt": "2026-12-03T01:14:03Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:24:00Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710057/job/143929038094",
+          "name": "Rust crates result",
+          "startedAt": "2026-12-03T01:23:52Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:03Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710170/job/143924496224",
+          "name": "ios-arm64",
+          "startedAt": "2026-12-03T01:14:03Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:14:03Z",
+          "conclusion": "SKIPPED",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710170/job/143924497715",
+          "name": "Bundle Flutter plugin",
+          "startedAt": "2026-12-03T01:14:03Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:16:17Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47009710170/job/143924495841",
+          "name": "Build result",
+          "startedAt": "2026-12-03T01:16:09Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        }
+      ],
+      "url": "https://github.com/CrispStrobe/CrispEmbed/pull/278"
+    },
+    "279": {
+      "headRefOid": "f172faae997643420f546b40aaf492314e041c0c",
+      "mergeCommit": null,
+      "state": "OPEN",
+      "statusCheckRollup": [
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:25:43Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143929795103",
+          "name": "Static guards",
+          "startedAt": "2026-12-03T01:25:19Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:26:01Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305051/job/143930040821",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:25:44Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM (text embeddings)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:26:11Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304897/job/143930111683",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:25:55Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:26:59Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305026/job/143930170921",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:26:43Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:28:44Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304840/job/143929578298",
+          "name": "outlier-activations",
+          "startedAt": "2026-12-03T01:24:53Z",
+          "status": "COMPLETED",
+          "workflowName": "LFM2 precise arithmetic fixture"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:25:40Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305044/job/143929586826",
+          "name": "clang-format (style)",
+          "startedAt": "2026-12-03T01:24:58Z",
+          "status": "COMPLETED",
+          "workflowName": "Lint"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:25:44Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304934/job/143929578584",
+          "name": "controls",
+          "startedAt": "2026-12-03T01:24:42Z",
+          "status": "COMPLETED",
+          "workflowName": "Model-free controls"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:26:42Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304935/job/143929579364",
+          "name": "artifact-validation",
+          "startedAt": "2026-12-03T01:24:41Z",
+          "status": "COMPLETED",
+          "workflowName": "OCR export artifacts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:25:46Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305119/job/143929579160",
+          "name": "quantize-overrides",
+          "startedAt": "2026-12-03T01:24:43Z",
+          "status": "COMPLETED",
+          "workflowName": "Quantizer precision overrides"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:25:18Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304874/job/143929585889",
+          "name": "controls",
+          "startedAt": "2026-12-03T01:25:07Z",
+          "status": "COMPLETED",
+          "workflowName": "Qwen3.5 decoded audit controls"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:27:01Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304905/job/143930178306",
+          "name": "Select necessary CI",
+          "startedAt": "2026-12-03T01:26:43Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:25:35Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304906/job/143929579414",
+          "name": "scan",
+          "startedAt": "2026-12-03T01:24:57Z",
+          "status": "COMPLETED",
+          "workflowName": "Secret scan"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:28:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143930083221",
+          "name": "linux-x86_64",
+          "startedAt": "2026-12-03T01:26:03Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:30:38Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305051/job/143930233714",
+          "name": "build",
+          "startedAt": "2026-12-03T01:27:02Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM (text embeddings)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:31:45Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304897/job/143930308808",
+          "name": "build-wasm",
+          "startedAt": "2026-12-03T01:28:06Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:33:39Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305026/job/143930685353",
+          "name": "contracts (ubuntu-24.04)",
+          "startedAt": "2026-12-03T01:27:49Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:25:06Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305044/job/143929586324",
+          "name": "environment variables documented",
+          "startedAt": "2026-12-03T01:24:56Z",
+          "status": "COMPLETED",
+          "workflowName": "Lint"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:28:31Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304934/job/143930090920",
+          "name": "LightOn4B original meta schema and GDN components",
+          "startedAt": "2026-12-03T01:26:13Z",
+          "status": "COMPLETED",
+          "workflowName": "Model-free controls"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:26:03Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304874/job/143929585419",
+          "name": "profile-counters (ubuntu-latest)",
+          "startedAt": "2026-12-03T01:24:44Z",
+          "status": "COMPLETED",
+          "workflowName": "Qwen3.5 decoded audit controls"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:27:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304905/job/143930705422",
+          "name": "ARM64 wrapper C ABI types",
+          "startedAt": "2026-12-03T01:27:31Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:31:59Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143930083359",
+          "name": "macos-arm64",
+          "startedAt": "2026-12-03T01:25:49Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:29:26Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305026/job/143930685378",
+          "name": "contracts (macos-15)",
+          "startedAt": "2026-12-03T01:27:35Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:25:47Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304874/job/143929585960",
+          "name": "profile-counters (macos-latest)",
+          "startedAt": "2026-12-03T01:24:57Z",
+          "status": "COMPLETED",
+          "workflowName": "Qwen3.5 decoded audit controls"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:40:16Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143930083307",
+          "name": "windows-x86_64",
+          "startedAt": "2026-12-03T01:25:53Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:35:35Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305026/job/143930685285",
+          "name": "contracts (windows-2022)",
+          "startedAt": "2026-12-03T01:28:33Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:27:30Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304874/job/143929586190",
+          "name": "profile-counters (windows-latest)",
+          "startedAt": "2026-12-03T01:25:08Z",
+          "status": "COMPLETED",
+          "workflowName": "Qwen3.5 decoded audit controls"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:26:42Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143930083202",
+          "name": "sibling-crispasr (shared libs)",
+          "startedAt": "2026-12-03T01:25:45Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:30:50Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305051/job/143932416290",
+          "name": "Embedding WASM result",
+          "startedAt": "2026-12-03T01:30:40Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM (text embeddings)"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:31:56Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304897/job/143932954291",
+          "name": "OCR WASM result",
+          "startedAt": "2026-12-03T01:31:47Z",
+          "status": "COMPLETED",
+          "workflowName": "Build WASM"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:46:04Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011305026/job/143934792774",
+          "name": "Inpainting result",
+          "startedAt": "2026-12-03T01:45:54Z",
+          "status": "COMPLETED",
+          "workflowName": "Inpainting CLI and image contracts"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:31:56Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304905/job/143930705497",
+          "name": "package",
+          "startedAt": "2026-12-03T01:28:46Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:29:54Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143930083280",
+          "name": "android-arm64-v8a",
+          "startedAt": "2026-12-03T01:26:43Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:32:07Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304905/job/143933045256",
+          "name": "Rust crates result",
+          "startedAt": "2026-12-03T01:31:58Z",
+          "status": "COMPLETED",
+          "workflowName": "Rust crates"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:26:41Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143930083254",
+          "name": "android-armeabi-v7a",
+          "startedAt": "2026-12-03T01:25:48Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:28:43Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143930083531",
+          "name": "android-x86_64",
+          "startedAt": "2026-12-03T01:26:04Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:30:14Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143930083179",
+          "name": "ios-arm64",
+          "startedAt": "2026-12-03T01:25:56Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "2026-12-03T01:44:34Z",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143936992340",
+          "name": "Bundle Flutter plugin",
+          "startedAt": "2026-12-03T01:44:06Z",
+          "status": "COMPLETED",
+          "workflowName": "Build"
+        },
+        {
+          "__typename": "CheckRun",
+          "completedAt": "0001-01-01T00:00:00Z",
+          "conclusion": "",
+          "detailsUrl": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47011304894/job/143939015109",
+          "name": "Build result",
+          "startedAt": "2026-12-03T01:44:34Z",
+          "status": "QUEUED",
+          "workflowName": "Build"
+        }
+      ],
+      "url": "https://github.com/CrispStrobe/CrispEmbed/pull/279"
+    }
+  },
+  "main_push_runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 47012421007,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Secret scan",
+      "status": "completed"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47012421001,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Build",
+      "status": "queued"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47012421101,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Build WASM (text embeddings)",
+      "status": "queued"
+    },
+    {
+      "conclusion": "",
+      "databaseId": 47012421008,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Rust crates",
+      "status": "queued"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47012421033,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Build WASM",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47012421009,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Lint",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47012421091,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Inpainting CLI and image contracts",
+      "status": "completed"
+    }
+  ],
+  "running_repository_workflows": [],
+  "queued_repository_workflows": [
+    {
+      "databaseId": 47012501427,
+      "headSha": "82ea0236414b133a662adc41b22d582e0f15a538",
+      "name": "Secret scan",
+      "status": "queued"
+    },
+    {
+      "databaseId": 47012421001,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Build",
+      "status": "queued"
+    },
+    {
+      "databaseId": 47012421101,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Build WASM (text embeddings)",
+      "status": "queued"
+    },
+    {
+      "databaseId": 47012421008,
+      "headSha": "fcb559310ee07055813fd80fe3afd45d94aa512a",
+      "name": "Rust crates",
+      "status": "queued"
+    },
+    {
+      "databaseId": 47011304894,
+      "headSha": "f172faae997643420f546b40aaf492314e041c0c",
+      "name": "Build",
+      "status": "queued"
+    }
+  ],
+  "production_src_tree_baseline_and_main": "4dda7e688744d099db0e8b7e9190eed5a86d48b4",
+  "limits": [
+    "Read-only queue/source metadata; no build, inference or artifact regeneration.",
+    "Queued jobs are not passed, failed or waived. No current main-green claim.",
+    "This receipt predates the following documentation-only handoff commit; PR277 must be checked at its new exact head."
+  ]
+}
