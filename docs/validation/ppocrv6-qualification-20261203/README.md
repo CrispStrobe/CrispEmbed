@@ -1,0 +1,58 @@
+# PP-OCRv6 portable CPU qualification — 3 December 2026
+
+This bounded lane continues the 24 November tiny stride and Vulkan crop fixes.
+It does not repeat those Windows GPU measurements. Production PCS, OCR weights,
+defaults, original activation archives and existing quality scorers are unchanged.
+
+## Declared protocol
+
+The hosted driver is `tools/ci-heavy/ppocrv6_qualification.py`, dispatched through
+`heavy-cpu.yml` with portable CPU, two build/inference threads and an isolated
+lane. All compilation, model execution and reference generation run on hosted CI.
+
+1. Authenticate the tiny official safetensors/config/inference dictionary and
+   F32/Q8-head recognizer/tiny detector GGUFs against full immutable revisions
+   and SHA-256 values declared in the driver before model execution.
+2. Regenerate a new tiny activation archive using the existing torch reference
+   dumper with the official `[2,1]` strides. Preserve old references. This dumper
+   mirrors the official safetensor equations; it is not an independent full
+   Paddle-backbone execution.
+3. Build the production driver and explicitly selected test-only observer with
+   exported compile commands. Require original versus observer OFF and OFF/ON
+   decoded bytes and all existing diff reports to agree before using traces.
+   Graph-debug OFF/ON must also retain decoded output.
+4. Capture actual scalar/graph stage arrays and logits; compare dimensions,
+   finite values, norms, maximum absolute errors, RMS and cosine to the new
+   archive. Existing stage cosine0.999 and graph-logit0.9999 floors remain.
+   The existing generated German long line must decode exactly through native
+   and original Paddle CTC decoding of the observed probabilities.
+5. Execute the unmodified pinned Paddle `BaseRecLabelDecode` and `CTCLabelDecode`
+   classes on NumPy probability inputs. Record the mean selected CTC probability
+   from source and native logits. This is diagnostic recognition confidence,
+   not a calibration claim or a new production API.
+6. Run the production orchestrator, detector-to-crop-to-recognizer, on a frozen
+   three-line page authored from the existing line fixture and the existing
+   manually transcribed Commons example receipt. Gold is fixed before outputs;
+   normalized CER≤0.1 is the existing portfolio budget. Also report WER, exact
+   text, region counts and each confidence's provenance. Any failure exits
+   nonzero after retaining the actual report.
+
+## Confidence boundary
+
+The current PP-OCRv6 batch recognizer returns text only. Production
+`rec_confidence` is explicitly unavailable (`-1`); the legacy confidence is the
+separate detector score. The qualification driver checks this distinction on
+actual page results. It must not relabel detector confidence as recognition
+confidence or claim calibrated probabilities.
+
+## Artifacts and status
+
+The hosted run retains source/config/corpus identities, original stdout/stderr,
+compile commands, regenerated reference and native F32 arrays for90 days. Large
+payloads stay remote; only needed reports/logs are imported. Failed initial
+attempts and every negative quality boundary remain preserved. No alias,
+release, default promotion or cross-platform qualification follows from a
+source-only preparation or a partial component result.
+
+Execution has not yet been submitted at this protocol checkpoint. Actual run
+identity, outcomes and remaining limits will be added after terminal results.

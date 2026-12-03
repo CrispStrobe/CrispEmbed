@@ -1477,6 +1477,26 @@ target_link_libraries(test-tesseract-dawg-score PRIVATE crispembed)
 add_executable(test-ppocrv6-rec tests/test_ppocrv6_rec.cpp)
 target_link_libraries(test-ppocrv6-rec PRIVATE crispembed)
 
+# Explicit test-only qualification observers; absent from normal builds/install.
+option(CRISPEMBED_BUILD_PPOCRV6_QUALIFICATION "Build PP-OCRv6 qualification observers" OFF)
+if(CRISPEMBED_BUILD_PPOCRV6_QUALIFICATION)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(PPOCRV6_QUAL_SOURCE "${CMAKE_CURRENT_BINARY_DIR}/ppocrv6_qual_observed.cpp")
+    add_custom_command(OUTPUT "${PPOCRV6_QUAL_SOURCE}"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/ci-heavy/ppocrv6_capture_overlay.py"
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/ppocrv6_ocr.cpp" "${PPOCRV6_QUAL_SOURCE}"
+        DEPENDS src/ppocrv6_ocr.cpp tools/ci-heavy/ppocrv6_capture_overlay.py
+        VERBATIM)
+    add_executable(ppocrv6-qualification EXCLUDE_FROM_ALL tests/ppocrv6_qualification.cpp)
+    target_include_directories(ppocrv6-qualification PRIVATE src)
+    target_link_libraries(ppocrv6-qualification PRIVATE crispembed)
+    add_executable(ppocrv6-qualification-observed EXCLUDE_FROM_ALL
+        tests/ppocrv6_qualification.cpp "${PPOCRV6_QUAL_SOURCE}")
+    target_include_directories(ppocrv6-qualification-observed PRIVATE src)
+    target_link_libraries(ppocrv6-qualification-observed PRIVATE crispembed)
+    crispembed_apply_arch_flags(ppocrv6-qualification-observed)
+endif()
+
 add_executable(test-ppocrv6-dbnet tests/test_ppocrv6_dbnet.cpp)
 target_include_directories(test-ppocrv6-dbnet PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-ppocrv6-dbnet PRIVATE crispembed)
