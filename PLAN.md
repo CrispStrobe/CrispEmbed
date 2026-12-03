@@ -64,7 +64,7 @@ Integration evidence (normal merges, no repeated model calls):
 | [277](https://github.com/CrispStrobe/CrispEmbed/pull/277), roadmap/app/MoGe | `ad4eeef8f75da3307dd139d88a586e4e9e1d0adf` |2 green after settling|`fa983beea3691f138bce455772df97365f8d640f`|
 | [279](https://github.com/CrispStrobe/CrispEmbed/pull/279), PP-OCR | `f172faae997643420f546b40aaf492314e041c0c` |50 green after settling|`7f7fb6a44ab7fe756615956581b52b884cdfca46`|
 
-The default-off PP-OCR CTC mean recognition probability candidate,
+The integrated default-off PP-OCR CTC mean recognition probability path,
 [PR281](https://github.com/CrispStrobe/CrispEmbed/pull/281), now has actual bounded
 qualification evidence. Frozen producer `ef14de1adea11ed1b75b87a801eb0836a65b2c88`
 completed six cases: original/OFF/ON text, logits, existing heads and native
@@ -80,11 +80,26 @@ scalar/fused batch API behavior and the unchanged routine tiny graph-gold.
 It used the authenticated producer binaries and fixed weights/reference/input,
 with exact complete source-tree and ggml closure; no native rebuild or six-case
 replay. See the [combined source-bound evidence](docs/validation/ppocrv6-confidence-20261203/README.md).
-Final exact-head PR checks, normal owner merge and merged-source verification
-remain required. No calibration, broader backend/tier qualification, runtime
-release or default promotion is claimed. Detector scores, legacy path and
-existing gates remain fixed. The same GPU request is separately still queued at
-07:21:25 UTC, without operator/model results; no duplicate is authorized.
+PR281 passed65 exact-head check/workflow states after60 seconds of settling and
+merged normally as `3296b68c72e3b61740fb3fce88f791d3a583568f`. Fetched main has
+the exact qualified source tree. Its actual push punct-parity job passes Q8 and
+registry-default PCS67/67 across all four heads and6/6 exact decoded cases;
+fullstop is reached and passes. The [source/log/count receipt](docs/validation/qualification-20261203/pcs-main-3296-result.json)
+keeps this terminal job distinct from all14 main push workflows, still being
+verified. Legacy also passes on this runner, without erasing its recorded losses.
+
+The active [CI-only PR282](https://github.com/CrispStrobe/CrispEmbed/pull/282)
+adds relevant main-push CTC unit coverage and freezes the same accepted
+PCS/fullstop inputs by immutable revision and actual-file hash before unchanged
+comparisons. The old Q8/fullstop direct-fetch runtime identities were not logged;
+new pins do not retroactively authenticate that run. See the [accepted-byte
+identity proof](docs/validation/qualification-20261203/pcs-gate-model-identities.json).
+Existing main completion, exact-head PR282 checks/owner merge and a new pinned
+push identity/count receipt remain required. No PPOCR qualification replay,
+model generation, baseline/tolerance change, release or default promotion.
+Calibration and broader backend/tier qualification remain separate. The same GPU
+request is still provider-queued at08:54:24 UTC, without operator/model results;
+no duplicate is authorized.
 
 Canonical PCS diagnosis is resolved by the mixed-precision artifact shipped
 with v0.17.20: current `pcs` and q8_0 are strictly gated. The old q4_k-imatrix
@@ -97,9 +112,10 @@ PP-OCRv6 tiny preserves horizontal CTC steps on scalar and GGML CPU. The
 ordered Vulkan graph and direct batched depthwise convolution restore tiny,
 small and medium line output on Windows. Use the
 [recognition benchmark](PERFORMANCE.md#pp-ocrv6-vulkan-recognition-24-november-2026)
-as the crop baseline for full-page qualification. Regenerate the tiny
-activation archive from the official stride configuration and qualify CTC
-confidence with explicit detector and recognizer provenance.
+as the crop baseline for full-page qualification. The corrected tiny
+activation archive and bounded CTC probability evidence are already retained
+above; do not regenerate consumed references. Independent Paddle-backbone,
+broader corpus/backend quality and calibration remain separate.
 
 ## MoGe-3 native geometry runtime — 20 November 2026
 

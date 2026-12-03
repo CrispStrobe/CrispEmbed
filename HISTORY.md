@@ -12,10 +12,12 @@ its forward. A separate missing-clean_exit static-guard failure is also retained
 Harness-only corrections preserve all production source bytes from producer ef14.
 The authenticated retained-native continuation47045893823 passed its mandatory
 model-free gate, scalar/fused batch API controls and routine tiny graph-gold
-without rebuild or six-case replay. Final PR checks/integration remain pending;
-no released behavior,
-public ABI, calibration, app/model pin or default changes follow from this partial
-result. [Exact receipts and boundary](docs/validation/ppocrv6-confidence-20261203/README.md).
+without rebuild or six-case replay. PR281 passed65 exact-head check/workflow
+states after60 seconds of settling and merged normally as
+`3296b68c72e3b61740fb3fce88f791d3a583568f`, with exact qualified source-tree
+closure. Its actual push PCS/fullstop counts pass; all-main completion and the
+CI-only PR282 input-provenance/unit-coverage follow-up remain pending. No runtime
+release, public ABI, calibration, app pin or production default change follows. [Exact receipts and boundary](docs/validation/ppocrv6-confidence-20261203/README.md).
 
 ## 3 December 2026 — current CrispSorter modules with released v0.17.21
 

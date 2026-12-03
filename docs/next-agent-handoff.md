@@ -26,16 +26,22 @@ A release listing is not independent consumer qualification.
   decoded errors are retained. Production recognition confidence remains-1;
   diagnostic original CTC comparisons do not establish calibration. Independent
   Paddle-backbone and broader corpus/platform qualification remain separate.
-- **Active PP-OCR confidence candidate:** [PR281](https://github.com/CrispStrobe/CrispEmbed/pull/281)
+- **Integrated default-off PP-OCR confidence:** [PR281](https://github.com/CrispStrobe/CrispEmbed/pull/281)
   adds default-off original CTC mean probability. Six native cases pass exact
   original/OFF/ON output/logit/decision neutrality and same-logit score comparison
   (max2.97601e-7, fixed1e-6 budget). Its original capture remains failed at a
   trailing harness image-load control. The authenticated
   [retained-binary continuation47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
   now passes its mandatory gate and all three remaining controls, without
-  rebuild or six-case replay. Final exact-head checks and integration remain
-  pending. Released confidence behavior, defaults and app pins are unchanged;
-  calibration and broader tier/backend qualification remain separate.
+  rebuild or six-case replay. PR281 passed65 exact-head states after settling
+  and merged normally as `3296b68c72e3b61740fb3fce88f791d3a583568f` with the
+  exact qualified source tree. The actual main push PCS/fullstop job passes;
+  all-main completion remains pending. [CI-only PR282](https://github.com/CrispStrobe/CrispEmbed/pull/282)
+  adds main-push CTC unit coverage and freezes the same accepted gate inputs;
+  a future pinned push needs its own identity/count receipt. The old direct
+  Q8/fullstop downloads were not runtime-hash-authenticated. Released confidence
+  behavior, production defaults and app pins are unchanged; calibration and
+  broader tier/backend qualification remain separate.
   [Evidence and limits](validation/ppocrv6-confidence-20261203/README.md).
 - **Consumers:** live CrispSorter main `169de567573d50ff4c2e1ad7cdbba57ce3a07dd6`
   already pins runtime0.17.21 in `scripts/crispembed-runtime-lock.json`.

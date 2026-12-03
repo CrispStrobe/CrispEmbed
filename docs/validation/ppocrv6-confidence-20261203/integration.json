@@ -15,13 +15,15 @@
   "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
   "qualified_source_tree_exact": true,
   "main_verification": {
-    "status": "pending",
+    "status": "all62 current check/workflow states green after60s settling across14 push workflows",
     "observed_push_workflows": 14,
     "ocr_push_run": 47072183221,
     "punct_parity_job": 144134137991,
     "punct_parity_job_status": "success",
     "pcs_receipt": "../qualification-20261203/pcs-main-3296-result.json",
-    "direct_Q8_fullstop_old_fetch_identity_limit": "Old source3296 did not capture actual immutable revision/hash for these two direct downloads; preserve this limitation."
+    "direct_Q8_fullstop_old_fetch_identity_limit": "Old source3296 did not capture actual immutable revision/hash for these two direct downloads; preserve this limitation.",
+    "verified_receipt": "../qualification-20261203/main-3296-verified.json",
+    "macos_capacity_recovery": "../qualification-20261203/main-3296-macos-capacity.json"
   },
   "feature_default": "off",
   "runtime_release_created": false,

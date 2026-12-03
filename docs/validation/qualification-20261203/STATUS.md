@@ -14,10 +14,33 @@ remains failed at a later harness image-load control. The authenticated
 [continuation47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
 passes its mandatory gate and all three remaining controls using retained native
 binaries; no rebuild or six-case replay. [Combined evidence and limitations](../ppocrv6-confidence-20261203/README.md).
-Final exact-head checks, normal owner merge and merged-main verification remain
-pending. No release, default change, calibration or broader-tier/backend claim.
+PR281 passed65 exact-head check/workflow states after60 seconds of settling and
+merged normally as `3296b68c72e3b61740fb3fce88f791d3a583568f`. Fetched main has
+exactly qualified source tree `28c45d07ce509bb98cac7bfd5bf754be8ca38827` and
+unchanged ggml. [Integration evidence](../ppocrv6-confidence-20261203/integration.json)
+records all14 push workflows being verified; no all-main green claim yet.
 
-The same accepted GPU version1 remains queued at07:21:25 UTC, roughly6h47m after
+The terminal [push PCS/fullstop receipt](pcs-main-3296-result.json) gives Q8,
+registry-default and legacy post/pre/segmentation/casing67/67 each and6/6 exact
+decoded. Legacy needed no deviations on this runner; historical AVX2/original
+stored-weight losses remain unchanged. Fullstop reaches6/6 token-ID fixtures,
+67/67 predictions and6/6 decoded under its existing case-insensitive contract.
+Default/legacy content guards are strong; old Q8/fullstop direct fetches did not
+capture actual runtime revision/hash. Preserve that limit without retroactive
+identity claims.
+
+[CI-only PR282](https://github.com/CrispStrobe/CrispEmbed/pull/282) adds relevant
+main-push CTC unit coverage and freezes the same accepted PCS/fullstop bytes by
+immutable revisions and streamed actual-file hashes before unchanged comparisons.
+The [accepted identity evidence](pcs-gate-model-identities.json) proves equality
+to the existing catalog/receipts. No production source, model generation, gold,
+corpus, tolerance, resolver or legacy-loss-contract change. Remaining: finish
+existing main checks; complete PR282 exact-head checks/owner merge; verify its
+new pinned push with actual identities, CPU/ISA/compiler and gate counts. Do not
+repeat the completed PPOCR model capture/retained-native controls. No release,
+production default change, calibration or broader-tier/backend claim.
+
+The same accepted GPU version1 remains queued at08:54:24 UTC, roughly8h20m after
 submission. No device/build/operator/model result exists; admission is the
 external blocker. Retain the singleton request and do not resubmit it.
 
@@ -144,7 +167,7 @@ Runtime sources, app pins, model defaults, version/tag and model publication
 are unchanged by these qualification lanes. All builds and model execution were
 hosted. Large models, arrays and SDKs remain remote; small reports are in Git.
 
-## Remaining work and safe resumption
+## Earlier remaining work and safe resumption — current entry supersedes completed merges
 
 1. PR276–279 are merged and source7f7fb6a44 has passed main verification.
    Review PR280's final documentation-only head and run the unchanged exact-head
