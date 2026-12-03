@@ -1,0 +1,78 @@
+name: PP-OCRv6 original Paddle reference
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ppocrv6-paddle-reference.yml'
+      - 'tools/ci-heavy/ppocrv6_paddle_reference*'
+      - 'tools/ci-heavy/ppocrv6_paddle_archive.py'
+      - 'tools/ci-heavy/ppocrv6_paddle_weights.py'
+      - 'tools/ci-heavy/ppocrv6_paddle_probe.py'
+      - 'tests/test_ppocrv6_paddle_reference.py'
+      - 'tests/test_ppocrv6_paddle_archive.py'
+      - 'tests/test_ppocrv6_paddle_weights.py'
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: 'Exact reviewed checkout; weight ledger then at most six Paddle forwards'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    env:
+      PADDLE_REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      CUDA_VISIBLE_DEVICES: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Preserve source recipe before setup
+        run: |
+          mkdir -p "$RUNNER_TEMP/ppocr-paddle-reference"
+          cp tools/ci-heavy/ppocrv6_paddle_* "$RUNNER_TEMP/ppocr-paddle-reference/"
+          cp .github/workflows/ppocrv6-paddle-reference.yml "$RUNNER_TEMP/ppocr-paddle-reference/"
+          printf '%s\n' '{"status":"failed","phase":"mandatory-controls-not-completed","trained_forward_count":0}' > "$RUNNER_TEMP/ppocr-paddle-reference/status.json"
+          lscpu > "$RUNNER_TEMP/ppocr-paddle-reference/lscpu.txt"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Mandatory model-free source, archive, weight and probe controls
+        run: |
+          python tests/test_ppocrv6_paddle_bootstrap.py -v
+          python tests/test_ppocrv6_paddle_archive.py -v
+          python tests/test_ppocrv6_paddle_weights.py -v
+          python tests/test_ppocrv6_paddle_reference.py -v
+          printf '%s\n' '{"status":"model-free-controls-passed","model_phase":"not-started","trained_forward_count":0}' > "$RUNNER_TEMP/ppocr-paddle-reference/status.json"
+      - name: Exact-source authenticated reference protocol
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python tools/ci-heavy/ppocrv6_paddle_reference.py > "$RUNNER_TEMP/ppocr-paddle-reference/driver.stdout" 2> "$RUNNER_TEMP/ppocr-paddle-reference/driver.stderr"
+          driver_status=$?
+          set -e
+          printf '{"driver_exit":%s}\n' "$driver_status" > "$RUNNER_TEMP/ppocr-paddle-reference/driver-exit.json"
+          cat "$RUNNER_TEMP/ppocr-paddle-reference/driver.stdout"
+          cat "$RUNNER_TEMP/ppocr-paddle-reference/driver.stderr" >&2
+          exit "$driver_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ppocrv6-paddle-reference-${{ github.run_id }}
+          path: ${{ runner.temp }}/ppocr-paddle-reference
+          retention-days: 90
+          if-no-files-found: error
