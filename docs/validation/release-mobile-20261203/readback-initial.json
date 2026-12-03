@@ -1,0 +1,928 @@
+{
+  "source": "388b33b7b362aa37b8b8aa59b8a5a0bc814350e1",
+  "release_source": "e93b58b89dfcf1919097360812c3e40a42b5fe81",
+  "tag": "v0.17.21",
+  "run": "47004163939",
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.8.0-1073-azure"
+  },
+  "passed": true,
+  "mode": "readback",
+  "pins_sha256": "5499a9729ff889456156f1a0f2256a8907e8f0505f8aea1ec27f06527e74e2d9",
+  "assets": [
+    {
+      "asset_id": 787162985,
+      "name": "crispembed-embed-wasm.tar.gz",
+      "sha256": "9744ba2df15418d842fb8b6a3b1897d2fa707cf870f12821ba2801bf3bf7d536",
+      "bytes": 526306,
+      "members": [
+        {
+          "name": "crispembed-embed-wasm",
+          "bytes": 0
+        },
+        {
+          "name": "crispembed-embed-wasm/crispembed_embed.js",
+          "bytes": 76658
+        },
+        {
+          "name": "crispembed-embed-wasm/crispembed_embed.wasm",
+          "bytes": 1500281
+        }
+      ]
+    },
+    {
+      "asset_id": 787451990,
+      "name": "crispembed-linux-x86_64-cuda-bundled.tar.gz",
+      "sha256": "113213057eae0e100d15dd71db2416ddf1e86d27c7e6166a885d311cd5c8f5cb",
+      "bytes": 760584568,
+      "members": [
+        {
+          "name": ".",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml-base.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./libcublas.so.12",
+          "bytes": 116388640
+        },
+        {
+          "name": "./crispembed-server",
+          "bytes": 13014888
+        },
+        {
+          "name": "./NOTICE.teleocr",
+          "bytes": 3213
+        },
+        {
+          "name": "./libggml-cuda.so",
+          "bytes": 0
+        },
+        {
+          "name": "./libcrispembed.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml.so.0.17.0",
+          "bytes": 56016
+        },
+        {
+          "name": "./libcrispembed.so.0.17.21",
+          "bytes": 12778240
+        },
+        {
+          "name": "./libggml-base.so.0.17.0",
+          "bytes": 961361
+        },
+        {
+          "name": "./libggml-base.so",
+          "bytes": 0
+        },
+        {
+          "name": "./NOTICE.marker",
+          "bytes": 4175
+        },
+        {
+          "name": "./libggml-cuda.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./include",
+          "bytes": 0
+        },
+        {
+          "name": "./include/ggml.h",
+          "bytes": 113898
+        },
+        {
+          "name": "./include/gguf.h",
+          "bytes": 11355
+        },
+        {
+          "name": "./include/crispembed.h",
+          "bytes": 111629
+        },
+        {
+          "name": "./include/ggml-metal.h",
+          "bytes": 2141
+        },
+        {
+          "name": "./include/ggml-rpc.h",
+          "bytes": 1184
+        },
+        {
+          "name": "./include/ggml-cpp.h",
+          "bytes": 1652
+        },
+        {
+          "name": "./include/ggml-cuda.h",
+          "bytes": 1565
+        },
+        {
+          "name": "./include/ggml-opencl.h",
+          "bytes": 581
+        },
+        {
+          "name": "./include/ggml-virtgpu.h",
+          "bytes": 194
+        },
+        {
+          "name": "./include/ggml-zendnn.h",
+          "bytes": 498
+        },
+        {
+          "name": "./include/ggml-webgpu.h",
+          "bytes": 328
+        },
+        {
+          "name": "./include/ggml-openvino.h",
+          "bytes": 1034
+        },
+        {
+          "name": "./include/ggml-alloc.h",
+          "bytes": 3753
+        },
+        {
+          "name": "./include/ggml-hexagon.h",
+          "bytes": 351
+        },
+        {
+          "name": "./include/ggml-sycl.h",
+          "bytes": 2312
+        },
+        {
+          "name": "./include/ggml-et.h",
+          "bytes": 887
+        },
+        {
+          "name": "./include/ggml-vulkan.h",
+          "bytes": 952
+        },
+        {
+          "name": "./include/ggml-cpu.h",
+          "bytes": 8375
+        },
+        {
+          "name": "./include/ggml-opt.h",
+          "bytes": 14040
+        },
+        {
+          "name": "./include/ggml-cann.h",
+          "bytes": 4553
+        },
+        {
+          "name": "./include/ggml-backend.h",
+          "bytes": 25306
+        },
+        {
+          "name": "./include/ocr_render.h",
+          "bytes": 7363
+        },
+        {
+          "name": "./include/ggml-blas.h",
+          "bytes": 586
+        },
+        {
+          "name": "./include/ggml-zdnn.h",
+          "bytes": 292
+        },
+        {
+          "name": "./crispembed",
+          "bytes": 13882896
+        },
+        {
+          "name": "./Apache-2.0.txt",
+          "bytes": 11358
+        },
+        {
+          "name": "./libggml-cpu.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./libcublasLt.so.12",
+          "bytes": 751775824
+        },
+        {
+          "name": "./libggml.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./NOTICE.sheenbidi",
+          "bytes": 423
+        },
+        {
+          "name": "./NVIDIA-NOTICE.txt",
+          "bytes": 453
+        },
+        {
+          "name": "./crispembed-quantize",
+          "bytes": 171136
+        },
+        {
+          "name": "./libcudart.so.12",
+          "bytes": 746033
+        },
+        {
+          "name": "./SheenBidi-LICENSE.txt",
+          "bytes": 11358
+        },
+        {
+          "name": "./libcrispembed.so",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml-cpu.so",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml.so",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml-cpu.so.0.17.0",
+          "bytes": 1158056
+        },
+        {
+          "name": "./LICENSE",
+          "bytes": 4739
+        },
+        {
+          "name": "./libggml-cuda.so.0.17.0",
+          "bytes": 168921000
+        },
+        {
+          "name": "./README.md",
+          "bytes": 59008
+        }
+      ]
+    },
+    {
+      "asset_id": 787452003,
+      "name": "crispembed-linux-x86_64-cuda.tar.gz",
+      "sha256": "b38a29121251275f41f5dc2274f2b0cb4b968f784392f4d9026de8ba6f18df36",
+      "bytes": 166216637,
+      "members": [
+        {
+          "name": ".",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml-base.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./crispembed-server",
+          "bytes": 13014888
+        },
+        {
+          "name": "./NOTICE.teleocr",
+          "bytes": 3213
+        },
+        {
+          "name": "./libggml-cuda.so",
+          "bytes": 0
+        },
+        {
+          "name": "./libcrispembed.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml.so.0.17.0",
+          "bytes": 56016
+        },
+        {
+          "name": "./libcrispembed.so.0.17.21",
+          "bytes": 12778240
+        },
+        {
+          "name": "./libggml-base.so.0.17.0",
+          "bytes": 961361
+        },
+        {
+          "name": "./libggml-base.so",
+          "bytes": 0
+        },
+        {
+          "name": "./NOTICE.marker",
+          "bytes": 4175
+        },
+        {
+          "name": "./libggml-cuda.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./include",
+          "bytes": 0
+        },
+        {
+          "name": "./include/ggml.h",
+          "bytes": 113898
+        },
+        {
+          "name": "./include/gguf.h",
+          "bytes": 11355
+        },
+        {
+          "name": "./include/crispembed.h",
+          "bytes": 111629
+        },
+        {
+          "name": "./include/ggml-metal.h",
+          "bytes": 2141
+        },
+        {
+          "name": "./include/ggml-rpc.h",
+          "bytes": 1184
+        },
+        {
+          "name": "./include/ggml-cpp.h",
+          "bytes": 1652
+        },
+        {
+          "name": "./include/ggml-cuda.h",
+          "bytes": 1565
+        },
+        {
+          "name": "./include/ggml-opencl.h",
+          "bytes": 581
+        },
+        {
+          "name": "./include/ggml-virtgpu.h",
+          "bytes": 194
+        },
+        {
+          "name": "./include/ggml-zendnn.h",
+          "bytes": 498
+        },
+        {
+          "name": "./include/ggml-webgpu.h",
+          "bytes": 328
+        },
+        {
+          "name": "./include/ggml-openvino.h",
+          "bytes": 1034
+        },
+        {
+          "name": "./include/ggml-alloc.h",
+          "bytes": 3753
+        },
+        {
+          "name": "./include/ggml-hexagon.h",
+          "bytes": 351
+        },
+        {
+          "name": "./include/ggml-sycl.h",
+          "bytes": 2312
+        },
+        {
+          "name": "./include/ggml-et.h",
+          "bytes": 887
+        },
+        {
+          "name": "./include/ggml-vulkan.h",
+          "bytes": 952
+        },
+        {
+          "name": "./include/ggml-cpu.h",
+          "bytes": 8375
+        },
+        {
+          "name": "./include/ggml-opt.h",
+          "bytes": 14040
+        },
+        {
+          "name": "./include/ggml-cann.h",
+          "bytes": 4553
+        },
+        {
+          "name": "./include/ggml-backend.h",
+          "bytes": 25306
+        },
+        {
+          "name": "./include/ocr_render.h",
+          "bytes": 7363
+        },
+        {
+          "name": "./include/ggml-blas.h",
+          "bytes": 586
+        },
+        {
+          "name": "./include/ggml-zdnn.h",
+          "bytes": 292
+        },
+        {
+          "name": "./crispembed",
+          "bytes": 13882896
+        },
+        {
+          "name": "./Apache-2.0.txt",
+          "bytes": 11358
+        },
+        {
+          "name": "./libggml-cpu.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml.so.0",
+          "bytes": 0
+        },
+        {
+          "name": "./NOTICE.sheenbidi",
+          "bytes": 423
+        },
+        {
+          "name": "./crispembed-quantize",
+          "bytes": 171136
+        },
+        {
+          "name": "./SheenBidi-LICENSE.txt",
+          "bytes": 11358
+        },
+        {
+          "name": "./libcrispembed.so",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml-cpu.so",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml.so",
+          "bytes": 0
+        },
+        {
+          "name": "./libggml-cpu.so.0.17.0",
+          "bytes": 1158056
+        },
+        {
+          "name": "./LICENSE",
+          "bytes": 4739
+        },
+        {
+          "name": "./libggml-cuda.so.0.17.0",
+          "bytes": 168921000
+        },
+        {
+          "name": "./README.md",
+          "bytes": 59008
+        }
+      ]
+    },
+    {
+      "asset_id": 787162991,
+      "name": "crispembed-ocr-wasm.tar.gz",
+      "sha256": "195f97a31fdde88a6dd0d2bc7a05f115bcf0648d2c871dc69dd85c90ee35f732",
+      "bytes": 1037306,
+      "members": [
+        {
+          "name": "crispembed-ocr-wasm",
+          "bytes": 0
+        },
+        {
+          "name": "crispembed-ocr-wasm/index.html",
+          "bytes": 26510
+        },
+        {
+          "name": "crispembed-ocr-wasm/coi-sw.js",
+          "bytes": 1626
+        },
+        {
+          "name": "crispembed-ocr-wasm/crispembed-ocr.js",
+          "bytes": 38402
+        },
+        {
+          "name": "crispembed-ocr-wasm/ocr-worker.js",
+          "bytes": 5050
+        },
+        {
+          "name": "crispembed-ocr-wasm/crispembed_ocr.js",
+          "bytes": 67290
+        },
+        {
+          "name": "crispembed-ocr-wasm/serve.py",
+          "bytes": 1694
+        },
+        {
+          "name": "crispembed-ocr-wasm/crispembed_ocr.wasm",
+          "bytes": 3042461
+        }
+      ]
+    },
+    {
+      "asset_id": 787162992,
+      "name": "crispembed-ocr.js",
+      "sha256": "fbdb66dbd251a7ec6dbd3d03b6fc0edd315c3c5598fd5d3d86ef0f6fc9fb4347",
+      "bytes": 38402
+    },
+    {
+      "asset_id": 787451994,
+      "name": "crispembed-windows-x86_64-cuda.zip",
+      "sha256": "59062aa554d16d8f6923d0cf65d2d88d29917e7597b4dbdf1480b17b6fc5b79f",
+      "bytes": 682039458,
+      "members": [
+        {
+          "name": "include/crispembed.h",
+          "bytes": 113451
+        },
+        {
+          "name": "include/ggml-alloc.h",
+          "bytes": 3839
+        },
+        {
+          "name": "include/ggml-backend.h",
+          "bytes": 25741
+        },
+        {
+          "name": "include/ggml-blas.h",
+          "bytes": 611
+        },
+        {
+          "name": "include/ggml-cann.h",
+          "bytes": 4676
+        },
+        {
+          "name": "include/ggml-cpp.h",
+          "bytes": 1691
+        },
+        {
+          "name": "include/ggml-cpu.h",
+          "bytes": 8537
+        },
+        {
+          "name": "include/ggml-cuda.h",
+          "bytes": 1612
+        },
+        {
+          "name": "include/ggml-et.h",
+          "bytes": 915
+        },
+        {
+          "name": "include/ggml-hexagon.h",
+          "bytes": 370
+        },
+        {
+          "name": "include/ggml-metal.h",
+          "bytes": 2202
+        },
+        {
+          "name": "include/ggml-opencl.h",
+          "bytes": 607
+        },
+        {
+          "name": "include/ggml-openvino.h",
+          "bytes": 1071
+        },
+        {
+          "name": "include/ggml-opt.h",
+          "bytes": 14296
+        },
+        {
+          "name": "include/ggml-rpc.h",
+          "bytes": 1219
+        },
+        {
+          "name": "include/ggml-sycl.h",
+          "bytes": 2369
+        },
+        {
+          "name": "include/ggml-virtgpu.h",
+          "bytes": 208
+        },
+        {
+          "name": "include/ggml-vulkan.h",
+          "bytes": 981
+        },
+        {
+          "name": "include/ggml-webgpu.h",
+          "bytes": 347
+        },
+        {
+          "name": "include/ggml-zdnn.h",
+          "bytes": 309
+        },
+        {
+          "name": "include/ggml-zendnn.h",
+          "bytes": 520
+        },
+        {
+          "name": "include/ggml.h",
+          "bytes": 116874
+        },
+        {
+          "name": "include/gguf.h",
+          "bytes": 11566
+        },
+        {
+          "name": "include/ocr_render.h",
+          "bytes": 7528
+        },
+        {
+          "name": "Apache-2.0.txt",
+          "bytes": 11560
+        },
+        {
+          "name": "crispembed-quantize.exe",
+          "bytes": 151552
+        },
+        {
+          "name": "crispembed-server.exe",
+          "bytes": 8845824
+        },
+        {
+          "name": "crispembed.dll",
+          "bytes": 8479744
+        },
+        {
+          "name": "crispembed.exe",
+          "bytes": 9826816
+        },
+        {
+          "name": "crispembed.lib",
+          "bytes": 86026
+        },
+        {
+          "name": "cublas64_12.dll",
+          "bytes": 113712640
+        },
+        {
+          "name": "cublasLt64_12.dll",
+          "bytes": 692441600
+        },
+        {
+          "name": "cudart64_12.dll",
+          "bytes": 573952
+        },
+        {
+          "name": "ggml-base.dll",
+          "bytes": 653312
+        },
+        {
+          "name": "ggml-base.lib",
+          "bytes": 152598
+        },
+        {
+          "name": "ggml-cpu.dll",
+          "bytes": 912896
+        },
+        {
+          "name": "ggml-cpu.lib",
+          "bytes": 16066
+        },
+        {
+          "name": "ggml-cuda.dll",
+          "bytes": 100714496
+        },
+        {
+          "name": "ggml-cuda.lib",
+          "bytes": 4400
+        },
+        {
+          "name": "ggml.dll",
+          "bytes": 67072
+        },
+        {
+          "name": "ggml.lib",
+          "bytes": 5288
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 4850
+        },
+        {
+          "name": "NOTICE.marker",
+          "bytes": 4252
+        },
+        {
+          "name": "NOTICE.sheenbidi",
+          "bytes": 433
+        },
+        {
+          "name": "NOTICE.teleocr",
+          "bytes": 3276
+        },
+        {
+          "name": "README.md",
+          "bytes": 60051
+        },
+        {
+          "name": "SheenBidi-LICENSE.txt",
+          "bytes": 11560
+        }
+      ]
+    },
+    {
+      "asset_id": 787451985,
+      "name": "crispembed-windows-x86_64-vulkan.zip",
+      "sha256": "0ced92b53b4041be83f18d42c221b0c86a70d18ca182b4984a05ef7534eaf917",
+      "bytes": 28745390,
+      "members": [
+        {
+          "name": "include/crispembed.h",
+          "bytes": 113451
+        },
+        {
+          "name": "include/ggml-alloc.h",
+          "bytes": 3839
+        },
+        {
+          "name": "include/ggml-backend.h",
+          "bytes": 25741
+        },
+        {
+          "name": "include/ggml-blas.h",
+          "bytes": 611
+        },
+        {
+          "name": "include/ggml-cann.h",
+          "bytes": 4676
+        },
+        {
+          "name": "include/ggml-cpp.h",
+          "bytes": 1691
+        },
+        {
+          "name": "include/ggml-cpu.h",
+          "bytes": 8537
+        },
+        {
+          "name": "include/ggml-cuda.h",
+          "bytes": 1612
+        },
+        {
+          "name": "include/ggml-et.h",
+          "bytes": 915
+        },
+        {
+          "name": "include/ggml-hexagon.h",
+          "bytes": 370
+        },
+        {
+          "name": "include/ggml-metal.h",
+          "bytes": 2202
+        },
+        {
+          "name": "include/ggml-opencl.h",
+          "bytes": 607
+        },
+        {
+          "name": "include/ggml-openvino.h",
+          "bytes": 1071
+        },
+        {
+          "name": "include/ggml-opt.h",
+          "bytes": 14296
+        },
+        {
+          "name": "include/ggml-rpc.h",
+          "bytes": 1219
+        },
+        {
+          "name": "include/ggml-sycl.h",
+          "bytes": 2369
+        },
+        {
+          "name": "include/ggml-virtgpu.h",
+          "bytes": 208
+        },
+        {
+          "name": "include/ggml-vulkan.h",
+          "bytes": 981
+        },
+        {
+          "name": "include/ggml-webgpu.h",
+          "bytes": 347
+        },
+        {
+          "name": "include/ggml-zdnn.h",
+          "bytes": 309
+        },
+        {
+          "name": "include/ggml-zendnn.h",
+          "bytes": 520
+        },
+        {
+          "name": "include/ggml.h",
+          "bytes": 116874
+        },
+        {
+          "name": "include/gguf.h",
+          "bytes": 11566
+        },
+        {
+          "name": "include/ocr_render.h",
+          "bytes": 7528
+        },
+        {
+          "name": "Apache-2.0.txt",
+          "bytes": 11560
+        },
+        {
+          "name": "crispembed-quantize.exe",
+          "bytes": 159232
+        },
+        {
+          "name": "crispembed-server.exe",
+          "bytes": 8320000
+        },
+        {
+          "name": "crispembed.dll",
+          "bytes": 7958016
+        },
+        {
+          "name": "crispembed.exe",
+          "bytes": 9321984
+        },
+        {
+          "name": "crispembed.lib",
+          "bytes": 86026
+        },
+        {
+          "name": "ggml-base.dll",
+          "bytes": 680448
+        },
+        {
+          "name": "ggml-base.lib",
+          "bytes": 152598
+        },
+        {
+          "name": "ggml-cpu.dll",
+          "bytes": 955904
+        },
+        {
+          "name": "ggml-cpu.lib",
+          "bytes": 16066
+        },
+        {
+          "name": "ggml-vulkan.dll",
+          "bytes": 52247552
+        },
+        {
+          "name": "ggml-vulkan.lib",
+          "bytes": 3712
+        },
+        {
+          "name": "ggml.dll",
+          "bytes": 69120
+        },
+        {
+          "name": "ggml.lib",
+          "bytes": 5288
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 4850
+        },
+        {
+          "name": "NOTICE.marker",
+          "bytes": 4252
+        },
+        {
+          "name": "NOTICE.sheenbidi",
+          "bytes": 433
+        },
+        {
+          "name": "NOTICE.teleocr",
+          "bytes": 3276
+        },
+        {
+          "name": "README.md",
+          "bytes": 60051
+        },
+        {
+          "name": "SheenBidi-LICENSE.txt",
+          "bytes": 11560
+        }
+      ]
+    },
+    {
+      "asset_id": 787162988,
+      "name": "crispembed_ocr.js",
+      "sha256": "957158169d342d892bcefc6081423f4afd3d393ffbeed65cfedd925526f532cb",
+      "bytes": 67290
+    },
+    {
+      "asset_id": 787162987,
+      "name": "crispembed_ocr.wasm",
+      "sha256": "034d3bd0dd9dfbcf067afe46cc073cdcedbaf185121a0d0ec46bf0c8fb915df0",
+      "bytes": 3042461
+    }
+  ],
+  "retained_core7_readback": {
+    "run": 45378347273,
+    "job": 138504656177,
+    "passed": true,
+    "scope": "Published core7 bytes compared with producer artifacts; not consumer qualification."
+  },
+  "app_pin": {
+    "repository": "CrispStrobe/CrispSorter",
+    "source": "169de567573d50ff4c2e1ad7cdbba57ce3a07dd6",
+    "lock_sha256": "f7dfa4465d86eb8013fffa86ee532a1740d2650c06edd8c42787511349f78f6b",
+    "version": "0.17.21",
+    "all_locked_assets_match_release": true,
+    "count": 8
+  }
+}

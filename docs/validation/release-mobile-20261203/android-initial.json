@@ -1,0 +1,131 @@
+{
+  "source": "388b33b7b362aa37b8b8aa59b8a5a0bc814350e1",
+  "run": "47004163939",
+  "mode": "android-finish",
+  "passed": true,
+  "runtime_ABI": 3,
+  "model_or_database_downloads": false,
+  "physical_device_execution": false,
+  "build_report": {
+    "source": "388b33b7b362aa37b8b8aa59b8a5a0bc814350e1",
+    "run": "47004163939",
+    "mode": "android-build",
+    "passed": true,
+    "runtime_ABI": 3,
+    "model_or_database_downloads": false,
+    "physical_device_execution": false,
+    "slices": {
+      "arm64-v8a": {
+        "cmake_flags": [
+          "-DCMAKE_TOOLCHAIN_FILE=/usr/local/lib/android/sdk/ndk/30.0.16248370/build/cmake/android.toolchain.cmake",
+          "-DANDROID_ABI=arm64-v8a",
+          "-DANDROID_PLATFORM=android-24",
+          "-DANDROID_STL=c++_static"
+        ],
+        "installed_files": [
+          {
+            "path": "include/arabic_morph.h",
+            "sha256": "cb7239fd6c727fd71d6f52240c380dd0914e6fb52418a7142bb7f8f81bcb0ed7"
+          },
+          {
+            "path": "lib/libcrispembed-ar-morph.so",
+            "sha256": "ed977e5ee43f2e3873e7ddc4937475b1408379332a2bee0d8ca2e2ba6d3a81b6"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/CrispEmbed-LICENSE",
+            "sha256": "a70d0ab5fb2dbab83d1a63071776891e6dfc7ba6e3063b3940c21274c1225a3e"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/THIRD_PARTY_NOTICES",
+            "sha256": "6e74d4648626177a13a8b41d45f62af1a6c97b7062e55c38c52c74c28e136e21"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/notices/CPython-LICENSE",
+            "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/notices/Ryu-LICENSE-Apache2",
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/notices/Unicode-LICENSE.txt",
+            "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/notices/camel_tools-LICENSE",
+            "sha256": "7a3ef160e8957145490ff66591aa9cb8cb08601a2e9fb1673c5fb7af74c727f2"
+          }
+        ],
+        "needed": [
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ]
+      },
+      "x86_64": {
+        "cmake_flags": [
+          "-DCMAKE_TOOLCHAIN_FILE=/usr/local/lib/android/sdk/ndk/30.0.16248370/build/cmake/android.toolchain.cmake",
+          "-DANDROID_ABI=x86_64",
+          "-DANDROID_PLATFORM=android-24",
+          "-DANDROID_STL=c++_static"
+        ],
+        "installed_files": [
+          {
+            "path": "include/arabic_morph.h",
+            "sha256": "cb7239fd6c727fd71d6f52240c380dd0914e6fb52418a7142bb7f8f81bcb0ed7"
+          },
+          {
+            "path": "lib/libcrispembed-ar-morph.so",
+            "sha256": "d6428369e010dce84142c4bd0a72f707c0fad4d78929958f40d4872494ef8c61"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/CrispEmbed-LICENSE",
+            "sha256": "a70d0ab5fb2dbab83d1a63071776891e6dfc7ba6e3063b3940c21274c1225a3e"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/THIRD_PARTY_NOTICES",
+            "sha256": "6e74d4648626177a13a8b41d45f62af1a6c97b7062e55c38c52c74c28e136e21"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/notices/CPython-LICENSE",
+            "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/notices/Ryu-LICENSE-Apache2",
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/notices/Unicode-LICENSE.txt",
+            "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+          },
+          {
+            "path": "share/licenses/crispembed-ar-morph/notices/camel_tools-LICENSE",
+            "sha256": "7a3ef160e8957145490ff66591aa9cb8cb08601a2e9fb1673c5fb7af74c727f2"
+          }
+        ],
+        "needed": [
+          "libm.so",
+          "libdl.so",
+          "libc.so"
+        ]
+      }
+    },
+    "SDK": {
+      "name": "crispembed-arabic-morph-android-jnilibs.tar.gz",
+      "sha256": "68fe1b9d1f22c929071353dc10a427f312d0c71fe76b3d6fc0483e8995af6513",
+      "bytes": 2837188
+    },
+    "NDK": "30.0.16248370",
+    "execution": {
+      "arm64-v8a": "build only",
+      "x86_64": "awaiting emulator execution"
+    }
+  },
+  "execution": {
+    "target": "Android x86_64 emulator",
+    "api": "30",
+    "full_synthetic_contract": true,
+    "installed_archive_C_consumer": true,
+    "arm64-v8a": "build only"
+  }
+}
