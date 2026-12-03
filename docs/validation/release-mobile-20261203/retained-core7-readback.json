@@ -1,0 +1,18 @@
+{
+  "run": 45378347273,
+  "job": 138504656177,
+  "source": "e93b58b89dfcf1919097360812c3e40a42b5fe81",
+  "job_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/45378347273/job/138504656177",
+  "raw_job_log_sha256": "998aecbdea8f58aab3bb7fb00042a79fe6c00ae97b1e46b7dcf94fb99e879b95",
+  "published_core7_sha256": {
+    "crispembed-linux-x86_64.tar.gz": "23be24dc94ab00f34ca2e1f406c54ea477de4aeedf138a6c63460c609a92d09e",
+    "crispembed-linux-arm64.tar.gz": "9a5cc21bea65c23ed34797620f99b7d12517329a7e0eb1bb594416cfc4eff50a",
+    "crispembed-macos-arm64.tar.gz": "2a8bdbcb199ecd128de72bc84947a457435c20946969da6f0e3780822b6cf14d",
+    "crispembed-windows-x86_64.zip": "49dd1ad4cf05acb6bf58c2390fb1f21af8225c3d61cfa2ef88d7806e997a4619",
+    "crispembed-android-arm64-v8a.tar.gz": "5c858370b2fac57c5cfd5499e088dfd721f11606eb5485e464ef2576f358df47",
+    "crispembed-android-armeabi-v7a.tar.gz": "e365a51f7e07407aa698adaf137e75d4a10b9a8e2d65a145855894b1bf048d8f",
+    "crispembed-ios-arm64.tar.gz": "a40953699f588ce7cb884a21324cc001218fe6cf328dca6051bd9a4cf87db7a3"
+  },
+  "passed": true,
+  "scope": "Retained original release producer/published-asset comparison; no new model/native execution, no application/device qualification."
+}

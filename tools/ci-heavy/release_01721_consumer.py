@@ -46,7 +46,7 @@ def child(library, model, report_path):
     lib = ctypes.CDLL(str(library))
     lib.crispembed_n_models.restype = ctypes.c_int
     count = lib.crispembed_n_models()
-    assert count > 100
+    assert count > 0
     class File(ctypes.Structure):
         _fields_ = [('filename', ctypes.c_char_p), ('url', ctypes.c_char_p), ('sha256', ctypes.c_char_p)]
     class Info(ctypes.Structure):

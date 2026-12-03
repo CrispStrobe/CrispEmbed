@@ -2,7 +2,7 @@
 #include "arabic_morph.h"
 #include <stdio.h>
 int main(void) {
-    char error[256] = {0};
+    char error[256] = { 0 };
     if (crispembed_ar_morph_abi_version() != 3) return 1;
     if (crispembed_ar_morph_open_db("/nonexistent/crispembed-ar-morph-sdk.db", "", 0, error, sizeof(error))) return 2;
     if (!error[0]) return 3;
