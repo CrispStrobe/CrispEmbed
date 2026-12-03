@@ -44,6 +44,13 @@ Actual bounded results now returned:
 These successful calls are retained without repeat execution. Exact-head PR
 checks/review and integration are separate from the recorded hosted results.
 
+Integration evidence so far (normal merges, no repeated model calls):
+
+| PR | Reviewed head | Exact-head checks | Main merge |
+| --- | --- | ---: | --- |
+| [276](https://github.com/CrispStrobe/CrispEmbed/pull/276), release/mobile | `f86dd1d73ecfcb8f50d05b02bd10cee5189f913b` |37 green after settling|`fcb559310ee07055813fd80fe3afd45d94aa512a`|
+| [278](https://github.com/CrispStrobe/CrispEmbed/pull/278), GPU diagnostic/handoff | `3402bc52a8c31bf31ddfc3596d66d1d985058844` |30 green after settling|`2a4b6d170f4408cfb65d85bbf8730b2e66447e41`|
+
 Canonical PCS diagnosis is resolved by the mixed-precision artifact shipped
 with v0.17.20: current `pcs` and q8_0 are strictly gated. The old q4_k-imatrix
 artifact's recorded loss remains explicit and hash-bound. Historical PCS and
