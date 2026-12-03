@@ -133,5 +133,7 @@ retained.
 
 Open: `no_repeat_ngram` (production 3 drops a legitimate repeated newline;
 A/B on long pages before any change); Q8_0/Q4_K against the frozen F32
-reference; F16 publication of 1.8 is owner-approved, Q8/Q4 only after their
-check. Republishing the 1.6 aliases with the profile is a separate decision.
+reference; 1.8 F16 is published (run 47223724134) at
+`cstr/paddleocr-vl-1.8-GGUF@b922e8c1`, byte-identical to the qualified file
+(`fc609369…`), with registry alias `paddleocr-vl-1.8` (SHA-pinned); Q8/Q4 only
+after their check. Republishing the 1.6 aliases with the profile is a separate decision.

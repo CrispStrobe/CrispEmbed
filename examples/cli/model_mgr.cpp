@@ -2041,6 +2041,15 @@ static const ModelEntry k_registry[] = {
       "PaddleOCR-VL 1.6 NaViT+ERNIE-4.5 SOTA Q4_K 109-lang OCR", "1.3 GB", "apache-2.0",
       "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6" },
 
+    // PaddleOCR-VL-1.8 (same 0.9B recognizer, new weights). F16 converted with the
+    // upstream-1.5 runtime profile: token-ID exact vs the original remote code on all
+    // five suite cases (docs/paddleocr-vl.md). Immutable Hub commit.
+    { "paddleocr-vl-1.8", "paddleocr-vl-1.8-f16.gguf",
+      "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF/resolve/b922e8c1af97c449479d30786096c5d1362b0c13/"
+      "paddleocr-vl-1.8-f16.gguf",
+      "PaddleOCR-VL 1.8 NaViT+ERNIE-4.5 109-lang OCR (F16, original-parity profile)", "2.39 GB", "apache-2.0",
+      "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF" },
+
     // General-purpose masked encoder; raw features + tied LM head, no trained
     // retrieval projection or query/document prefixes.
     // F16 is the default: quantized variants can change masked predictions and
