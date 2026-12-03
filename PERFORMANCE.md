@@ -1,4 +1,4 @@
-## PP-OCR CTC probability partial measurements — 3 December 2026
+## PP-OCR CTC probability measurements — 3 December 2026
 
 Frozen tiny CPU scalar/accepted-graph line and scalar/fused3-region authored and
 42-region receipt cases preserve all original/OFF/ON text, logits and decisions.
@@ -9,8 +9,10 @@ error is2.9760049435889613e-7 and selected-emission error3.5776681517329934e-7
 the existing diagnostic cap64 alternate, not the production default8 boundary.
 These are numerical observations, not calibration or latency improvements.
 [Capture47040850801](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47040850801)
-failed at a later harness image-load control; three controls remain pending in
-the singleton retained-native continuation. Preserve that distinction and the
+remains failed at a later harness image-load control. The authenticated singleton
+retained-native continuation47045893823 subsequently passed its mandatory gate
+and the three remaining controls. This does not relabel the first run. Preserve
+that distinction and the
 [source-bound limits](docs/validation/ppocrv6-confidence-20261203/README.md).
 
 ## MoGe-3 supported-profile Apple execution — 3 December 2026

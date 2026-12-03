@@ -1,12 +1,13 @@
 # PP-OCRv6 original CTC probability — default-off preparation
 
-Status: six declared model cases passed at frozen ef14; the first capture still
-failed at a trailing harness image-load control. Overall qualification remains
-pending the already dispatched authenticated retained-native continuation.
-[Run47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
-has passed its mandatory model-free job. Its separate `resume` job is queued,
-with no active steps or restored-native/model execution at this checkpoint. The precise external blocker is GitHub-hosted
-runner admission. Observe that singleton run; do not redispatch. This continues the [qualified tiny
+Status: **passed for the declared bounded portable CPU tiny scope**. The six
+positive cases from the still-failed ef14 producer and the three successful
+retained-native continuation controls are bound by [qualification.json](qualification.json).
+[Continuation47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
+completed both jobs successfully at reviewed e6. Independent aggregate review
+passed; exact-head PR checks, owner merge and merged-source main verification
+remain. The feature stays default off, without a release/calibration claim.
+This continues the [qualified tiny
 CPU line/two-page result](../ppocrv6-qualification-20261203/README.md). Its retained
 failures, corrected source archive and successful run47008561846 remain intact.
 
@@ -315,14 +316,14 @@ reconstructs both original ef14 files byte for byte and confirms every productio
 scoring, native decoder driver and observer file unchanged. No model or build
 replay followed these corrections.
 
-A continuation must authenticate the retained native/archive/reference/input
-bytes and execute **only** the three unrun trailing controls. It must not repeat
-the six completed model cases or rebuild unchanged native sources. Root approved
-that bounded recipe and dispatched the existing continuation below; no further
-request is needed while it awaits runner admission.
+The continuation authenticated retained native/archive/reference/input bytes
+and executed **only** the three previously unrun trailing controls. It did not
+repeat the six completed model cases or rebuild unchanged native sources. The
+separate successful result below completes the declared qualification scope;
+the original producer remains failed.
 
 
-## Dispatched retained-native continuation — external admission pending
+## Successful retained-native continuation
 
 The separate closed workflow `ppocrv6-confidence-resume.yml` accepts only an
 exact reviewed commit SHA, uses fixed Ubuntu and fixed reader packages, has its
@@ -361,15 +362,12 @@ capture stays failed regardless of the continuation's eventual outcome.
 Root approved and dispatched exactly one continuation at
 `e6bc6072032db8bf6113ccfe607f7280b26bde6b` through workflow439220734:
 [run47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823).
-The run/event/workflow/path/attempt1/source were verified. At this checkpoint,
-its mandatory `model-free` job has actual SUCCESS; the separate `resume` job is
-QUEUED with no active steps and has not run. The three trailing controls remain unrun, so overall qualification
-is pending. The [bounded current status](current-status.json) records this exact
-external runner-admission boundary. No second dispatch, native rebuild, six-case
-replay, reference regeneration or local heavy fallback is authorized by waiting.
-A documentation-only checkpoint may advance the PR head while this existing
-workflow remains immutably pinned to reviewed e6; the inference source-tree and
-file closures remain exact.
+The run/event/workflow/path/attempt1/source and artifact identities were
+verified. Both its mandatory model-free gate and `resume` job completed with
+SUCCESS. The [bounded result](resume-result.json), [authenticated protocol](resume-protocol.json)
+and [receipt/SHA index](resume-receipt.json) retain actual outputs and native
+identities. The run stayed immutably pinned to reviewed e6 despite intervening
+documentation-only checkpoints.
 
 The corrected primary capture worker also names and rechecks `line_image`
 explicitly, in addition to renaming the dependency row. Its exact reverse-delta
@@ -391,11 +389,46 @@ continuation protocol/result. This strengthens the no-rebuild source closure;
 it does not relabel the failed producer as qualified.
 
 
-Final admission checkpoint: the existing continuation's mandatory model-free
-gate succeeded, but the separately scheduled resume job remains queued for a
-GitHub-hosted runner. The three trailing controls are still unrun and overall
-qualification is pending. Active polling stops here; the immutable existing
-run47045893823 remains alive and pinned to reviewed e6. The next continuation
-must inspect that run before any action and must not redispatch, rebuild natives
-or replay completed model cases. No terminal result is available at this
-checkpoint, and no new experiment or execution has been started.
+The earlier runner-admission checkpoint at documentation head f9f72d3 recorded
+the actual gate-success/resume-queued state while the singleton stayed alive.
+That historical delay is resolved by the successful terminal result below.
+
+## Final bounded result and integration
+
+The continuation restored the exact candidate archive, native executable and
+build-owned runtime-library hashes recorded in the failed producer's manifest.
+It redownloaded only the immutable F32 runtime input and reused the exact retained
+reference. No recognizer build, six-case replay or model/reference regeneration
+occurred. Its mandatory gate passed native edges,7 manifest controls,6 retained
+archive/source-closure controls and6 original CTC synthetic-array cases.
+
+Both six-member scalar and explicitly fused batch controls returned0 and passed
+legacy/new/permuted completion count4, text/length parity, score order,
+truncation/invalid/uncopied sentinels, blank0 and stale/null-context reset.
+Reported same-shape permutation score differences were0 for all six pairs in
+each profile. Scalar full/narrow scores were0.988519490/0.955894172; fused scores
+were0.988537788/0.955833495. These are separate matched-shape comparisons; the
+scalar and fused values are not compared against the1e-6 order gate. The fused
+control recorded three actual CPU width896/batch4 executions, tokens112 and
+classes6906. Raw outputs are preserved under [resume-raw](resume-raw).
+
+The unchanged routine tiny graph-gold returned0 with `accepted_graph=1`, logits
+cosine0.999998838, max absolute0.15117836 and exact text:
+`Die nächste Sitzung beginnt am Donnerstag um neun Uhr.` Its stderr was empty.
+The frozen0.9999 cosine floor and exact decoded gate remain unchanged.
+
+The final continuation artifact15692656430 is23,217,141 bytes, GitHub archive
+SHA `506246cd3d805ca44d047685834d255456be3022e45fdf9647a484c022f73d18`,
+expires3 March2027. Only small selected stdout/stderr/status/protocol receipts
+were retrieved by ZIP byte ranges. The native manifest remained exactly SHA
+`4736a42132bdaf7eb403a67ce0cdb087282e00745c07bc6420791a08e7a029c4`.
+Every raw receipt's SHA/size is indexed in [resume-receipt.json](resume-receipt.json).
+
+The aggregate combines six positive source-bound model cases with these three
+successful previously unrun controls. Independent aggregate/release review
+passed. Remaining work is exact-head PR checks, owner merge and merged-source
+main verification. No more model execution is needed for this declared scope.
+The historical failed producer/static guard remain preserved, fused receipt
+remains the cap64 diagnostic alternate, SVTR/other backends remain unqualified,
+recognition probability remains uncalibrated vocabulary-unit confidence, and
+no installed ABI/layout, version, app pin, default or release was changed.

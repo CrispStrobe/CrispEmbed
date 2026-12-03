@@ -1,4 +1,4 @@
-## 3 December 2026 — PP-OCR CTC probability partial capture
+## 3 December 2026 — PP-OCR CTC probability bounded qualification
 
 Default-off candidate [PR281](https://github.com/CrispStrobe/CrispEmbed/pull/281)
 completed all six frozen tiny CPU model cases in
@@ -10,8 +10,10 @@ and decoded page errors are preserved. The run remains failed: a harness variabl
 collision supplied an ELF-loader string to a trailing image-load control before
 its forward. A separate missing-clean_exit static-guard failure is also retained.
 Harness-only corrections preserve all production source bytes from producer ef14.
-One authenticated retained-native continuation executes only the three unrun
-controls. Overall qualification/integration remain pending; no released behavior,
+The authenticated retained-native continuation47045893823 passed its mandatory
+model-free gate, scalar/fused batch API controls and routine tiny graph-gold
+without rebuild or six-case replay. Final PR checks/integration remain pending;
+no released behavior,
 public ABI, calibration, app/model pin or default changes follow from this partial
 result. [Exact receipts and boundary](docs/validation/ppocrv6-confidence-20261203/README.md).
 

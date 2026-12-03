@@ -1,5 +1,26 @@
 # December qualification: actual results and executable handoff
 
+## PP-OCR confidence continuation — 3 December 2026
+
+Main documentation integration PR280 is complete at
+`9d7379e6c4c982c833f1e6e388e0eeaa337ba1ea`; its documentation-only push checks
+passed. The earlier pending-PR280 instructions below are historical.
+
+[PR281](https://github.com/CrispStrobe/CrispEmbed/pull/281) now has bounded tiny
+CPU evidence for default-off original CTC mean recognition probability. Six
+frozen model cases preserve original/OFF/ON text/logits/decisions with maximum
+score error2.97601e-7 against unchanged1e-6. The original capture47040850801
+remains failed at a later harness image-load control. The authenticated
+[continuation47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
+passes its mandatory gate and all three remaining controls using retained native
+binaries; no rebuild or six-case replay. [Combined evidence and limitations](../ppocrv6-confidence-20261203/README.md).
+Final exact-head checks, normal owner merge and merged-main verification remain
+pending. No release, default change, calibration or broader-tier/backend claim.
+
+The same accepted GPU version1 remains queued at07:21:25 UTC, roughly6h47m after
+submission. No device/build/operator/model result exists; admission is the
+external blocker. Retain the singleton request and do not resubmit it.
+
 ## Integration update — 3 December 2026
 
 All four reviewed PRs are now merged with normal owner merges after their

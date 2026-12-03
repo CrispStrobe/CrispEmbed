@@ -1,6 +1,6 @@
 {
   "schema": "crispembed.ppocrv6.confidence-current-status.v1",
-  "checkpoint": "mandatory model-free success; external GitHub-hosted resume-job admission pending",
+  "checkpoint": "bounded qualification completed; integration pending",
   "producer": {
     "run_id": 47040850801,
     "source_commit": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
@@ -21,21 +21,27 @@
     "event": "workflow_dispatch",
     "run_attempt": 1,
     "reviewed_source_commit": "e6bc6072032db8bf6113ccfe607f7280b26bde6b",
-    "status": "queued",
-    "conclusion": null,
+    "status": "completed",
+    "conclusion": "success",
     "mandatory_model_free_job": "success",
-    "restored_native_execution": "not started",
+    "restored_native_execution": "only three previously unrun controls completed successfully",
     "src_git_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
     "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
-    "resume_job": "queued; no active steps"
+    "resume_job": "success"
   },
   "remaining_controls": {
-    "scalar_six_member_batch_permutation": "unrun",
-    "fused_six_member_batch_permutation": "unrun",
-    "routine_tiny_accepted_graph_gold": "unrun"
+    "scalar_six_member_batch_permutation": "pass",
+    "fused_six_member_batch_permutation": "pass",
+    "routine_tiny_accepted_graph_gold": "pass"
   },
-  "overall_qualification": "pending; no pass claim",
-  "next_action": "Stop active polling at this checkpoint. A later continuation must inspect existing immutable run47045893823 and import its actual terminal result; do not redispatch.",
-  "prohibited_replay": "No second dispatch, native rebuild, six-case replay, reference/model regeneration or local heavy fallback.",
-  "historical_negatives": "Producer remains failed; static-guard negative and reversible test-harness corrections remain preserved."
+  "overall_qualification": "pass for declared bounded portable CPU tiny scope; aggregate qualification.json",
+  "next_action": "Complete exact-head PR checks and owner merge, then verify merged-source main; no further model runs needed for the declared scope.",
+  "prohibited_replay": "No duplicate dispatch, native rebuild, six-case replay or reference/model regeneration is needed or authorized for this completed scope.",
+  "historical_negatives": "Producer remains failed; static-guard negative and reversible test-harness corrections remain preserved.",
+  "aggregate": "qualification.json",
+  "integration_pending": [
+    "Exact-head PR checks and owner merge",
+    "Merged-source main verification"
+  ],
+  "independent_aggregate_review": "passed; independent release reviewer and root source/hash/count/gate review"
 }

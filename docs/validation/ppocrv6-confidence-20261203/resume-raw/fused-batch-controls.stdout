@@ -1,0 +1,7 @@
+BATCH_ORDER 0 5 0 0
+BATCH_ORDER 1 2 -1 -1
+BATCH_ORDER 2 1 0.955833495 0.955833495
+BATCH_ORDER 3 4 -1 -1
+BATCH_ORDER 4 0 0.988537788 0.988537788
+BATCH_ORDER 5 3 -1 -1
+PASS same-shape permutation/score-order/truncation/uncopied/invalid/stale batch controls

@@ -1,0 +1,268 @@
+{
+  "schema": "crispembed.ppocrv6.confidence-resume-receipt.v1",
+  "run_id": 47045893823,
+  "url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823",
+  "workflow_id": 439220734,
+  "event": "workflow_dispatch",
+  "run_attempt": 1,
+  "head_sha": "e6bc6072032db8bf6113ccfe607f7280b26bde6b",
+  "conclusion": "success",
+  "jobs": {
+    "model-free": "success",
+    "resume": "success"
+  },
+  "model_free_actual": {
+    "native_edges": "pass",
+    "manifest_controls": 7,
+    "resume_security_closure_controls": 6,
+    "original_CTC_synthetic_arrays": 6
+  },
+  "artifact": {
+    "id": 15692656430,
+    "name": "ppocrv6-confidence-resume-47045893823",
+    "bytes": 23217141,
+    "github_sha256": "506246cd3d805ca44d047685834d255456be3022e45fdf9647a484c022f73d18",
+    "expires_at": "2027-03-03T05:53:31Z",
+    "workflow_run_head_sha": "e6bc6072032db8bf6113ccfe607f7280b26bde6b"
+  },
+  "unit_artifact": {
+    "id": 15690877956,
+    "bytes": 11501,
+    "github_sha256": "c5d17ba72f6e6f862d168fa93ed9a5c1e5f813a60cf7f6c38a299e76bb1442f2"
+  },
+  "bounded_raw_receipts": [
+    {
+      "name": "diagnostic-native-manifest.json",
+      "bytes": 4113,
+      "sha256": "4736a42132bdaf7eb403a67ce0cdb087282e00745c07bc6420791a08e7a029c4"
+    },
+    {
+      "name": "fused-batch-controls.status.json",
+      "bytes": 326,
+      "sha256": "b5c558187914320e56da88eb914a1859a61a1ee47d2dd2b597eab68b6e2f568a"
+    },
+    {
+      "name": "fused-batch-controls.stderr",
+      "bytes": 642,
+      "sha256": "798cbd3bc2cc1c40ee5bf0dbefb3177110965227b1becebd91affbcd8de7ac47"
+    },
+    {
+      "name": "fused-batch-controls.stdout",
+      "bytes": 255,
+      "sha256": "ad35f11effd4fa88a947416b6a8e0af430ee379be99be41051093f7fa82f4ccd"
+    },
+    {
+      "name": "hardware.txt",
+      "bytes": 3189,
+      "sha256": "d893a2e1fe38c883e9c6304826742490a3e71cb4324cac80c4809870147219b4"
+    },
+    {
+      "name": "ppocrv6-confidence-qualification-ldd.status.json",
+      "bytes": 135,
+      "sha256": "26491842e72d37e39e8465b24d8fdd21df978714f686623be86c2623c736276f"
+    },
+    {
+      "name": "ppocrv6-confidence-qualification-ldd.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ppocrv6-confidence-qualification-ldd.stdout",
+      "bytes": 780,
+      "sha256": "2573441f467a9571433e6594d4996cef019f95c8a949337ae7d66af52512a346"
+    },
+    {
+      "name": "ppocrv6-qualification-observed-ldd.status.json",
+      "bytes": 133,
+      "sha256": "34e56379e2bff8bff34cda65843ffad451264b54199ea6363e949be0f226a775"
+    },
+    {
+      "name": "ppocrv6-qualification-observed-ldd.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ppocrv6-qualification-observed-ldd.stdout",
+      "bytes": 780,
+      "sha256": "84a9963d033eab118bc5219fd29a74b2d2a9d01189212f7bf6651a9c0a971a87"
+    },
+    {
+      "name": "report.json",
+      "bytes": 856,
+      "sha256": "fc604de64b4ad43cafb53684716eff21efa7c521e2b869560495ba1fec229307"
+    },
+    {
+      "name": "resume-protocol.json",
+      "bytes": 2040,
+      "sha256": "4372a8d03daefd5842883d40cbe93c614902577a81a73f0304425f2e2ebcfb36"
+    },
+    {
+      "name": "routine-tiny-graph-gold.status.json",
+      "bytes": 426,
+      "sha256": "bb84f55e1321ae9dc749dac055c7daf1da850834da42ff4e99af37f4bbc81866"
+    },
+    {
+      "name": "routine-tiny-graph-gold.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "routine-tiny-graph-gold.stdout",
+      "bytes": 140,
+      "sha256": "305052344c44d69566ded68ef0a579a3310f78ddf44002567b84d471003aa96f"
+    },
+    {
+      "name": "scalar-batch-controls.status.json",
+      "bytes": 326,
+      "sha256": "b5c558187914320e56da88eb914a1859a61a1ee47d2dd2b597eab68b6e2f568a"
+    },
+    {
+      "name": "scalar-batch-controls.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "scalar-batch-controls.stdout",
+      "bytes": 253,
+      "sha256": "300862c330115cf834f8cc6c21e5a0c49e6c0026dbe9be8faa652c082257f42c"
+    }
+  ],
+  "job_log_sha256": "f181301d19226c70c7e2fd53795aa1149a8c59bb0d46f966591e6aa6dadebbfc",
+  "retrieval": "Verified run/artifact identities through GitHub API; only selected small entries fetched by signed HTTPS byte ranges; GitHub archive digest recorded, large archives remain remote.",
+  "native_build": false,
+  "six_case_replay": false,
+  "model_regeneration": false,
+  "controls": {
+    "scalar-batch-controls": {
+      "returncode": 0,
+      "stdout": "BATCH_ORDER 0 5 0 0\nBATCH_ORDER 1 2 -1 -1\nBATCH_ORDER 2 1 0.955894172 0.955894172\nBATCH_ORDER 3 4 -1 -1\nBATCH_ORDER 4 0 0.98851949 0.98851949\nBATCH_ORDER 5 3 -1 -1\nPASS same-shape permutation/score-order/truncation/uncopied/invalid/stale batch controls\n",
+      "stderr": "",
+      "stdout_sha256": "300862c330115cf834f8cc6c21e5a0c49e6c0026dbe9be8faa652c082257f42c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_status_sha256": "b5c558187914320e56da88eb914a1859a61a1ee47d2dd2b597eab68b6e2f568a",
+      "reported_pairs": [
+        {
+          "permuted_index": 0,
+          "caller_index": 5,
+          "permuted_mean": 0.0,
+          "original_mean": 0.0
+        },
+        {
+          "permuted_index": 1,
+          "caller_index": 2,
+          "permuted_mean": -1.0,
+          "original_mean": -1.0
+        },
+        {
+          "permuted_index": 2,
+          "caller_index": 1,
+          "permuted_mean": 0.955894172,
+          "original_mean": 0.955894172
+        },
+        {
+          "permuted_index": 3,
+          "caller_index": 4,
+          "permuted_mean": -1.0,
+          "original_mean": -1.0
+        },
+        {
+          "permuted_index": 4,
+          "caller_index": 0,
+          "permuted_mean": 0.98851949,
+          "original_mean": 0.98851949
+        },
+        {
+          "permuted_index": 5,
+          "caller_index": 3,
+          "permuted_mean": -1.0,
+          "original_mean": -1.0
+        }
+      ],
+      "permutation_max_absolute_error": 0.0,
+      "completion_count_legacy_new_permuted": 4,
+      "contracts_verified_by_frozen_native_driver": [
+        "same width-group shapes",
+        "text/length/completion parity",
+        "distinct valid means",
+        "caller score order",
+        "truncation=-1",
+        "valid-pixel/null-output uncopied=-1",
+        "invalid pixel=-1",
+        "stale/null-context reset",
+        "blank valid mean=0"
+      ]
+    },
+    "fused-batch-controls": {
+      "returncode": 0,
+      "stdout": "BATCH_ORDER 0 5 0 0\nBATCH_ORDER 1 2 -1 -1\nBATCH_ORDER 2 1 0.955833495 0.955833495\nBATCH_ORDER 3 4 -1 -1\nBATCH_ORDER 4 0 0.988537788 0.988537788\nBATCH_ORDER 5 3 -1 -1\nPASS same-shape permutation/score-order/truncation/uncopied/invalid/stale batch controls\n",
+      "stderr": "ppocrv6: persistent GGML graph ready (CPU, logits, 6906x56x1)\nppocrv6: persistent GGML graph ready (CPU, logits, 6906x448x1)\n[ppocrv6-batch-graph] backend=CPU width=896 batch=4 action=fused tokens=112 classes=6906\nppocrv6: persistent GGML graph ready (CPU, logits, 6906x56x1)\nppocrv6: persistent GGML graph ready (CPU, logits, 6906x448x1)\n[ppocrv6-batch-graph] backend=CPU width=896 batch=4 action=fused tokens=112 classes=6906\nppocrv6: persistent GGML graph ready (CPU, logits, 6906x56x1)\nppocrv6: persistent GGML graph ready (CPU, logits, 6906x448x1)\n[ppocrv6-batch-graph] backend=CPU width=896 batch=4 action=fused tokens=112 classes=6906\n",
+      "stdout_sha256": "ad35f11effd4fa88a947416b6a8e0af430ee379be99be41051093f7fa82f4ccd",
+      "stderr_sha256": "798cbd3bc2cc1c40ee5bf0dbefb3177110965227b1becebd91affbcd8de7ac47",
+      "raw_status_sha256": "b5c558187914320e56da88eb914a1859a61a1ee47d2dd2b597eab68b6e2f568a",
+      "reported_pairs": [
+        {
+          "permuted_index": 0,
+          "caller_index": 5,
+          "permuted_mean": 0.0,
+          "original_mean": 0.0
+        },
+        {
+          "permuted_index": 1,
+          "caller_index": 2,
+          "permuted_mean": -1.0,
+          "original_mean": -1.0
+        },
+        {
+          "permuted_index": 2,
+          "caller_index": 1,
+          "permuted_mean": 0.955833495,
+          "original_mean": 0.955833495
+        },
+        {
+          "permuted_index": 3,
+          "caller_index": 4,
+          "permuted_mean": -1.0,
+          "original_mean": -1.0
+        },
+        {
+          "permuted_index": 4,
+          "caller_index": 0,
+          "permuted_mean": 0.988537788,
+          "original_mean": 0.988537788
+        },
+        {
+          "permuted_index": 5,
+          "caller_index": 3,
+          "permuted_mean": -1.0,
+          "original_mean": -1.0
+        }
+      ],
+      "permutation_max_absolute_error": 0.0,
+      "completion_count_legacy_new_permuted": 4,
+      "contracts_verified_by_frozen_native_driver": [
+        "same width-group shapes",
+        "text/length/completion parity",
+        "distinct valid means",
+        "caller score order",
+        "truncation=-1",
+        "valid-pixel/null-output uncopied=-1",
+        "invalid pixel=-1",
+        "stale/null-context reset",
+        "blank valid mean=0"
+      ],
+      "actual_fused_telemetry_count": 3
+    },
+    "routine-tiny-graph-gold": {
+      "returncode": 0,
+      "stdout": "cpu tiny long-line: accepted_graph=1 logits_cos=0.999998838 max_abs=0.15117836 text=Die nächste Sitzung beginnt am Donnerstag um neun Uhr.\n",
+      "stderr": "",
+      "stdout_sha256": "305052344c44d69566ded68ef0a579a3310f78ddf44002567b84d471003aa96f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_status_sha256": "bb84f55e1321ae9dc749dac055c7daf1da850834da42ff4e99af37f4bbc81866",
+      "accepted_graph": true,
+      "logits_cosine": 0.999998838,
+      "logits_max_absolute": 0.15117836,
+      "exact_text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr."
+    }
+  }
+}

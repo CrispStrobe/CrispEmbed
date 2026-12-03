@@ -1,0 +1,32 @@
+{
+  "native_source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+  "src_git_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+  "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+  "producer_artifact": 15688623089,
+  "producer_zip_sha256": "87a7fc13b74199e153053adb24cd013eb8ec9507712174746a59d9e6f4055df0",
+  "manifest_sha256": "4736a42132bdaf7eb403a67ce0cdb087282e00745c07bc6420791a08e7a029c4",
+  "candidate_archive_sha256": "68757dbf9874c8f053a598233035fa4381d4d62f4a2e538dc0927ce2f062ce93",
+  "reference_sha256": "d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25",
+  "line_sha256": "ddeeae4067877a79a1c4eb3f860c6184c3619c89aaaa5f368a8f76c9433c4423",
+  "model_repo": "cstr/PP-OCRv6_tiny_rec-GGUF",
+  "model_revision": "048985e2a4d59ba3cb3387c7b6580a6e8d11886d",
+  "model_sha256": "68d4d3fca67b8b90d085baf4ba04a31332f8938360c8bd261355384bf3cdda04",
+  "source_files": {
+    "src/core/ctc_probability.h": "5d61341a9a08e5886fc2c2bd51c0bdb6609a9975a7325208980e29c52218aef7",
+    "src/ppocrv6_ocr.cpp": "2387b12cf8499e8e9dcb5f6f5e166da41d9b9a2afcc8fe4e07519c1d16c2e88a",
+    "src/ppocrv6_ocr.h": "523c5fe789a98779ace7284c194f5327616908c556b9a6adbf1d3ba6244b2666",
+    "src/ocr_orchestrator.cpp": "5762d5375c0a603a732e39e3f8a04c0e2cb6295407f24c3515db6686a75dcaa3",
+    "tools/ci-heavy/ppocrv6_confidence_compare.py": "1cb25bf6aa57cb9301e503e71d9adddd19e27b41721fee79a424993ce76da011",
+    "tools/ci-heavy/ppocrv6_confidence_overlay.py": "da51ddf8dcf4506ac1869bff4ecb9fb387a389a74f2c3729f70a01c664b08080",
+    "tests/ppocrv6_confidence_qualification.cpp": "fe3409e06dfcfa7a0f262fb735520e6081e13fea16a96af36c0c86a957b9276e",
+    "tests/test_ppocrv6_graph_gold.py": "6ff7a4687e7d562941c45fd35523de5443bdaf9f2eadb2eb8a053f8af7c67c9f"
+  },
+  "runtime": {
+    "CRISPEMBED_PPOCRV6_FORCE_CPU": "1",
+    "CRISPEMBED_PPOCRV6_DET_GPU": "0",
+    "CRISPEMBED_PPOCRV6_DET_GPU_LOAD": "0",
+    "OMP_NUM_THREADS": "2"
+  },
+  "resume_source": "e6bc6072032db8bf6113ccfe607f7280b26bde6b",
+  "only_three_previously_unrun_controls": true
+}

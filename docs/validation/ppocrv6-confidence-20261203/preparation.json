@@ -1,6 +1,6 @@
 {
   "schema": "crispembed.ppocrv6.confidence-preparation.v1",
-  "status": "six model cases passed at ef14; trailing harness controls pending retained-native continuation",
+  "status": "completed bounded qualification:6positive producer cases plus3successful retained-native continuation controls",
   "baseline": "9d7379e6c4c982c833f1e6e388e0eeaa337ba1ea",
   "reviewed_core_commit": "4d0153e337cf0bdaced77e153e4aaa2247e0271c",
   "source_files": {
@@ -22,7 +22,7 @@
   "exact_retained_ids_and_timesteps": true,
   "existing_gates": "unchanged stage/logits/exact-line/routine-tiny-graph-gold/page CER/WER and decoded bytes",
   "local_execution": "Source parsing/formatting/whitespace only; no tests/build/configure/model/numeric imports",
-  "hosted_execution": "No request submitted; root review required before bounded model-free and capture admission",
+  "hosted_execution": "Producer47040850801 remains failed after6positive cases; exact-e6 continuation47045893823 completed all3previously unrun controls without native build/six-case replay.",
   "line_required_stages": {
     "scalar": 15,
     "graph": 11
@@ -38,7 +38,7 @@
   "post_build_preservation": "before first forward: declared diagnostic executables + required build-owned .so files only, SHA/size manifest and compact archives; no weights/build cache",
   "original_native_source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
   "post_result_source_delta": "Only C++ test clean_exit wrapper/failure-exit helper and Python dependency-loop variable rename; exact reverse-delta receipt retained",
-  "resume": "Prepared closed exact-SHA/read-only retained-native continuation: authenticate failed artifact/native/reference; only2batchAPIcontrols +routine; no native build or six-case replay; root review pending",
+  "resume": "Completed exact-e6/read-only authenticated retained-native continuation; all3controls pass; integration/main verification pending.",
   "resume_complete_src_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
   "resume_ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
   "resume_registration": "narrow PR model-free paths; resume job requires workflow_dispatch and reviewed exact SHA"
