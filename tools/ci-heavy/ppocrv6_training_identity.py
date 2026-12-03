@@ -124,7 +124,7 @@ def main():
         report["next_gate"] = "Review and freeze this exact length/SHA before any parameter deserialization or source correspondence test."
     except BaseException as error:
         # Never publish a separately signed redirect URL or credentials in logs.
-        message = re.sub(r"https?://\\S+", "[URL omitted]", str(error))
+        message = re.sub(r"https?://\S+", "[URL omitted]", str(error))
         report["error"] = type(error).__name__ + ": " + message
     finally:
         if out is not None:
