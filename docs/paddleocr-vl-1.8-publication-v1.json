@@ -63,7 +63,8 @@
       ],
       "note": "F16 matrices; norms, biases, token embedding, LM head and position tables F32; records paddleocr_vl.runtime_profile = upstream-1.5",
       "precision_receipt": "tests/results/paddleocr-vl/1.8/hosted-precision.json",
-      "precision_dtype": "f16"
+      "precision_dtype": "f16",
+      "qualified_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3"
     },
     "Q8_0": {
       "filename": "paddleocr-vl-1.8-q8_0.gguf",

@@ -232,6 +232,14 @@ class PaddleOcrVlPublication(unittest.TestCase):
             self.assertIn(needle, text)
         self.assertNotIn("{first}", text)
 
+    def test_unqualified_gguf_bytes_refused(self):
+        cfg = dict(cfg_of("paddleocr-vl-1.8"), min_gguf_bytes=1)
+        self.assertRegex(cfg["recipes"]["F16"]["qualified_sha256"], "^[0-9a-f]{64}$")
+        with tempfile.TemporaryDirectory() as tmp:
+            (pathlib.Path(tmp) / "paddleocr-vl-1.8-f16.gguf").write_bytes(b"GGUF not the qualified file")
+            with self.assertRaisesRegex(ValueError, "differs from qualified"):
+                p.publish(cfg, ["F16"], tmp, tmp, tmp, "c" * 40)
+
 
 class OxrPublication(unittest.TestCase):
     def test_oxr_license_obligations(self):

@@ -322,7 +322,12 @@ def publish(cfg, variants, gguf_dir, notice_dir, out, source_commit):
         path = Path(gguf_dir) / name
         require(path.is_file() and path.stat().st_size > cfg.get("min_gguf_bytes", 3 * 10**8),
                 "missing or truncated GGUF: " + name)
-        files.append({"variant": v, "filename": name, "bytes": path.stat().st_size, "sha256": digest(path)})
+        sha = digest(path)
+        # Optional byte pin: the recipe's GGUF must be exactly the file the
+        # receipts qualified (protocols without the field are unchanged).
+        pinned = cfg["recipes"][v].get("qualified_sha256")
+        require(pinned is None or sha == pinned, f"{name} sha256 {sha} differs from qualified {pinned}")
+        files.append({"variant": v, "filename": name, "bytes": path.stat().st_size, "sha256": sha})
     readme = Path(notice_dir) / "UPSTREAM_README.md"
     up = cfg["upstream"]
     require(digest(readme) == up["readme"]["sha256"], "upstream model card differs")
