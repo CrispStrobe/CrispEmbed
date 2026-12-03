@@ -190,7 +190,14 @@ def main(argv=None):
                 else "—"))
     (args.evidence / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
-    return 0
+    # Numbers decide quality; a nonzero exit only means evidence is missing
+    # (a reference or native step crashed), never that an arm "failed" parity.
+    incomplete = [r["id"] for r in summary["cases"] if "reference_failed" in r or any(
+        "returncode" in a.get("stages", {}) or a.get("decode", {}).get("status") == "native_failed"
+        or "decode" not in a for a in r["arms"].values())]
+    if incomplete:
+        print(f"incomplete evidence: {incomplete}", file=sys.stderr)
+    return 1 if incomplete else 0
 
 
 if __name__ == "__main__":

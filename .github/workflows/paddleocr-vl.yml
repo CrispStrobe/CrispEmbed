@@ -108,7 +108,7 @@ jobs:
           echo "$PADDLEOCR_VL_SAFETENSORS_SHA256  checkpoint/model.safetensors" | sha256sum -c -
           for dtype in f32 f16; do
             python models/convert-paddleocr-vl-to-gguf.py --model checkpoint \
-              --revision "$PADDLEOCR_VL_REVISION" --name PaddleOCR-VL-1.8-0.9B \
+              --revision "$PADDLEOCR_VL_REVISION" --source "$PADDLEOCR_VL_REPOSITORY" --name PaddleOCR-VL-1.8-0.9B \
               --output "paddleocr-vl-1.8-$dtype.gguf" --dtype "$dtype" | tee "evidence/convert-$dtype.log"
           done
           python - <<'PY' | tee evidence/gguf-metadata.txt

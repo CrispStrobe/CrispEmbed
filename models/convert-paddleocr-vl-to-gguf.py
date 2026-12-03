@@ -82,6 +82,8 @@ def main():
                         help="Storage dtype (default: f16)")
     parser.add_argument("--revision", default=None,
                         help="Pinned HF commit for download (recorded in metadata)")
+    parser.add_argument("--source", default=None,
+                        help="general.source (default: --model); pass the HF repository when converting a local snapshot")
     parser.add_argument("--name", default="PaddleOCR-VL-0.9B",
                         help="general.name (must contain 'paddleocr')")
     args = parser.parse_args()
@@ -173,7 +175,7 @@ def main():
 
     writer.add_string("general.architecture", ARCH)
     writer.add_string("general.name", args.name)
-    writer.add_string("general.source", args.model)
+    writer.add_string("general.source", args.source or args.model)
     if args.revision:
         writer.add_string("paddleocr_vl.source.revision", args.revision)
     weights_path = os.path.join(model_dir, "model.safetensors")
