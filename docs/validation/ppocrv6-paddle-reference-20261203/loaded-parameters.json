@@ -1,0 +1,1157 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "paddle": "3.3.1",
+  "numpy": "1.26.4",
+  "predictor": {
+    "inputs": [
+      "x"
+    ],
+    "outputs": [
+      "fetch_name_0"
+    ],
+    "profile": {
+      "device": "cpu",
+      "threads": 2,
+      "oneDNN": false,
+      "ir_optim": false
+    },
+    "effective_config": {
+      "use_gpu": false,
+      "use_xpu": false,
+      "oneDNN": false,
+      "ir_optim": false
+    },
+    "custom_device_enable_called": false,
+    "constructor_only": true,
+    "forward_count": 0
+  },
+  "parameter_count": 90,
+  "parameters": [
+    {
+      "name": "batch_norm1d_0.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "21b7eaba950ccf135d538d53a5c3eaffc71ff70990003b37762f20006f718781",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "batch_norm1d_0.w_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "bee2bfa00d13a6f0b05a5af728e44f1ada101e94bac002ba63b64ed5ea6a23c5",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "batch_norm1d_0.w_1",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "d3c739f1b7a751119e7320dd83d93fe0eaeaa41d3107e75e81dd7fefc37d0380",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "batch_norm1d_0.w_2",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "8144d65680b7474a65f18bd7fe2886049675d7110f89e8ed31979d885d6dea74",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "batch_norm1d_1.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "2925190949603df195ce0a6754ab52c6cb2d3d32fe77659b574c6df5bcff9881",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "batch_norm1d_1.w_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "36209fda44f3690cbb4a34cffb48aafc1ded581e8356bb5c2d90d015626d78fb",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "batch_norm1d_1.w_1",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "aa6623a3532ed3d3edaceb92780435ecbcb5eef69b0043702a0b8e93cecaabd7",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "batch_norm1d_1.w_2",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "e55fc14427b04b6fc0206f8488a814575b0bd5ba90a270cacddff98fb51fd9fa",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "batch_norm2d_0.b_0",
+      "shape": [
+        24
+      ],
+      "dtype": "float32",
+      "bytes": 96,
+      "sha256": "afa7e43112475ff8ad92c351281e87c669276ae0af9c243fba8158d4cda35edf",
+      "finite_count": 24,
+      "elements": 24
+    },
+    {
+      "name": "batch_norm2d_0.w_0",
+      "shape": [
+        24
+      ],
+      "dtype": "float32",
+      "bytes": 96,
+      "sha256": "ae77f1f722da246a957a547dc5e9219d0b374fbbaf50f4b41dc7715db4949346",
+      "finite_count": 24,
+      "elements": 24
+    },
+    {
+      "name": "batch_norm2d_0.w_1",
+      "shape": [
+        24
+      ],
+      "dtype": "float32",
+      "bytes": 96,
+      "sha256": "fcb9411a3f9d864f36fec47f29004a0ee5d16e53ce485ab79bfa5ab44ae169b7",
+      "finite_count": 24,
+      "elements": 24
+    },
+    {
+      "name": "batch_norm2d_0.w_2",
+      "shape": [
+        24
+      ],
+      "dtype": "float32",
+      "bytes": 96,
+      "sha256": "8c9a12e270faf69ba2adf49ec6a4e82e211106a486ec785e12471a6f1fa5baff",
+      "finite_count": 24,
+      "elements": 24
+    },
+    {
+      "name": "batch_norm2d_1.b_0",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "e9b014cc5dec7ab0d9eefb3cb08c867fe20a8fbb5797a63e4f7e0d173ca7b0ee",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "batch_norm2d_1.w_0",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "9db88378dba6343d8d3c1ef9d8afdbe06b5b0142e0a9e786f11d2db64acbb705",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "batch_norm2d_1.w_1",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "3188afd088a42fe3aac4cc8f64793da6bd319b6fcd7caafd5a7b8f7aa74d08c7",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "batch_norm2d_1.w_2",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "550c152365fc69780143f7a363264a9cc7a86a16ae7e352a991690e3fa54cec9",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "conv1d_0.w_0",
+      "shape": [
+        160,
+        1,
+        5
+      ],
+      "dtype": "float32",
+      "bytes": 3200,
+      "sha256": "b816f762ec72eb8cceb1aa113ba81d370edafd164e1e4831c261b5ce5caddc53",
+      "finite_count": 800,
+      "elements": 800
+    },
+    {
+      "name": "conv1d_1.w_0",
+      "shape": [
+        160,
+        160,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 102400,
+      "sha256": "4545cc338038b8a610a3eaf5a622ae21e26348dd5111fe861d29bd6edc8aa790",
+      "finite_count": 25600,
+      "elements": 25600
+    },
+    {
+      "name": "conv2d_0.w_0",
+      "shape": [
+        24,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 2592,
+      "sha256": "6265e490acca5411384d057c7256fbbf47d4ee83584515dac1197d9e94b8b703",
+      "finite_count": 648,
+      "elements": 648
+    },
+    {
+      "name": "conv2d_1.w_0",
+      "shape": [
+        48,
+        24,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 41472,
+      "sha256": "634bd81f347e25e604e8cccd866808ef7baec9b86a95fe759e4b2e6ea740e50c",
+      "finite_count": 10368,
+      "elements": 10368
+    },
+    {
+      "name": "conv2d_17.b_0",
+      "shape": [
+        24
+      ],
+      "dtype": "float32",
+      "bytes": 96,
+      "sha256": "dc5a8f0b35d83c64262a8e41a1f14b66c1544f28ab3a0243b2624ba1e76c8ec4",
+      "finite_count": 24,
+      "elements": 24
+    },
+    {
+      "name": "conv2d_17.w_0",
+      "shape": [
+        24,
+        96,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 9216,
+      "sha256": "34bb11cb59f9ca0134ccba8e992bb7f931652f398a77e2be41014ee99ca61992",
+      "finite_count": 2304,
+      "elements": 2304
+    },
+    {
+      "name": "conv2d_18.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "1b775647f54f27a460e78f987609d687741890a00c28a37e283171fa4aca7630",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_18.w_0",
+      "shape": [
+        96,
+        24,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 9216,
+      "sha256": "4eacb4492b276a9691d836cdd67b8f74780f3fedc394d141a6d564e17a0d8a45",
+      "finite_count": 2304,
+      "elements": 2304
+    },
+    {
+      "name": "conv2d_30.b_0",
+      "shape": [
+        40
+      ],
+      "dtype": "float32",
+      "bytes": 160,
+      "sha256": "65ae4f3eca53a08fdfac250144406fcc1a277e1fad6ff3aaba8123db4a82c01c",
+      "finite_count": 40,
+      "elements": 40
+    },
+    {
+      "name": "conv2d_30.w_0",
+      "shape": [
+        40,
+        160,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 25600,
+      "sha256": "9fffed9194a9b5d926e395c9fb923c17577a381b6a22b4f057e19a1e54d325e0",
+      "finite_count": 6400,
+      "elements": 6400
+    },
+    {
+      "name": "conv2d_31.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "c1e6384eb04e8893de5aad11260b5cdd807ef8ee9732d6cb90d09ce562362c71",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "conv2d_31.w_0",
+      "shape": [
+        160,
+        40,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 25600,
+      "sha256": "d42645a720ec3bfb395c5de1b9a6f41ab4b8b437bacde46b8495b3efffbe3953",
+      "finite_count": 6400,
+      "elements": 6400
+    },
+    {
+      "name": "conv2d_4.b_0",
+      "shape": [
+        12
+      ],
+      "dtype": "float32",
+      "bytes": 48,
+      "sha256": "6526c77e4ea18523876c4bf0886020f9b88fd28cc2581093c14140ef7585785d",
+      "finite_count": 12,
+      "elements": 12
+    },
+    {
+      "name": "conv2d_4.w_0",
+      "shape": [
+        12,
+        48,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 2304,
+      "sha256": "a82a349fe7f7aac6839db1cfbda0932d4b23dadedd23428748c2a18e8f2665cf",
+      "finite_count": 576,
+      "elements": 576
+    },
+    {
+      "name": "conv2d_43.b_0",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "e8247cf403a800ad97f283496fdd18f269326709b73b274c2f72c68c5f4c5bbd",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "conv2d_43.w_0",
+      "shape": [
+        48,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 1728,
+      "sha256": "b844b3e774af267f21a83a2fcc770a0bc9e806adb8cd9526531ccac6ba2855a9",
+      "finite_count": 432,
+      "elements": 432
+    },
+    {
+      "name": "conv2d_44.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "cc7ec4a2104cb09e32ac0d2c0f5a2d4bf4c86831c2026298ca7fe930cd655e6e",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_44.w_0",
+      "shape": [
+        96,
+        48,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 18432,
+      "sha256": "f864a6837338410991490dbfd7331016269ef8504a6ca8fd002970924959c345",
+      "finite_count": 4608,
+      "elements": 4608
+    },
+    {
+      "name": "conv2d_45.b_0",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "a91c9c741949fb913e232107a5952ff2376789c53e5d86dc3e1b5e611f1a3774",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "conv2d_45.w_0",
+      "shape": [
+        48,
+        96,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 18432,
+      "sha256": "c3a57f54a3c28b0a6b5f0ad9a22220d66f6e22fd6207d6d3814bce66a7c7d762",
+      "finite_count": 4608,
+      "elements": 4608
+    },
+    {
+      "name": "conv2d_47.b_0",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "a30f22ec35f6bda0b41767bdf786ebe8be934d3abd7b96999e0da753cfeecf28",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "conv2d_47.w_0",
+      "shape": [
+        48,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 1728,
+      "sha256": "25ee7424bfbca9f471dc0478168a40c27eded0c5f84ed29f5d83c2b72f026f56",
+      "finite_count": 432,
+      "elements": 432
+    },
+    {
+      "name": "conv2d_48.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "71751b815ca960393b06da01814b5cd63607688f8695d3645bbfc6f04032889b",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_48.w_0",
+      "shape": [
+        96,
+        48,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 18432,
+      "sha256": "33c6d85936fa96b8c77aead831ac136a84b2f547274baff8ec42b004fbcfc90c",
+      "finite_count": 4608,
+      "elements": 4608
+    },
+    {
+      "name": "conv2d_49.b_0",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "53e28a107062596fc971e239c4bffe2214e733d1e9f06698f988beb189e1cfd3",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "conv2d_49.w_0",
+      "shape": [
+        48,
+        96,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 18432,
+      "sha256": "aa2339c62c81c644567903451fc08b8be89b3cde8e0ce4bc8623091babc16feb",
+      "finite_count": 4608,
+      "elements": 4608
+    },
+    {
+      "name": "conv2d_5.b_0",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "e47cf1e52d16d5fbfaa2b3f3cf984c673cdb3bf273a8f81c11ef80e776106011",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "conv2d_5.w_0",
+      "shape": [
+        48,
+        12,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 2304,
+      "sha256": "8d64b30cd5c8777c68bc21c140fb0f88a1e95c0bcd6114ca0b9c01a5533c1fd8",
+      "finite_count": 576,
+      "elements": 576
+    },
+    {
+      "name": "conv2d_50.b_0",
+      "shape": [
+        48
+      ],
+      "dtype": "float32",
+      "bytes": 192,
+      "sha256": "1d5dc938d48fa0ea6b02cafdb2010dc4aa7fcc0e8213227d0c3b38e3e9c84434",
+      "finite_count": 48,
+      "elements": 48
+    },
+    {
+      "name": "conv2d_50.w_0",
+      "shape": [
+        48,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 1728,
+      "sha256": "1a35cc74736971a17aee94f1ba94ce08b2c0290254307e37c2c2d929c5142eae",
+      "finite_count": 432,
+      "elements": 432
+    },
+    {
+      "name": "conv2d_51.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "3e2b7fed54881cb36deedab1b0d3c44dc7a9621dcf12ee417110a9f085aa67ec",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_51.w_0",
+      "shape": [
+        96,
+        48,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 18432,
+      "sha256": "e27e6451053ecfc07e21d29e441455ccf630914c44fc2f3185565cc54d614ab3",
+      "finite_count": 4608,
+      "elements": 4608
+    },
+    {
+      "name": "conv2d_52.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "8f9f029ddb0c43c4f7e8d97affd1ecb92bf5fabedf601d4d3b127a5330adc65b",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_52.w_0",
+      "shape": [
+        96,
+        96,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 36864,
+      "sha256": "7b1fc598c5f0bb128040f73b7b4857ce042414fb497620fd50665e017f16ae4f",
+      "finite_count": 9216,
+      "elements": 9216
+    },
+    {
+      "name": "conv2d_54.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "b0115f0af5f58161cec635071a0b369b3dfa366e039b4d87110f8eb2387f7ce8",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_54.w_0",
+      "shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 3456,
+      "sha256": "fe052256adffe857863b433c641176d5045b85073b517ba7cce8f0b1f27c05b0",
+      "finite_count": 864,
+      "elements": 864
+    },
+    {
+      "name": "conv2d_55.b_0",
+      "shape": [
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 768,
+      "sha256": "29cbfc6cd917a8b3e25551eafa4d54b1cfff1c5ba269d2d9a7fabf7126e663c4",
+      "finite_count": 192,
+      "elements": 192
+    },
+    {
+      "name": "conv2d_55.w_0",
+      "shape": [
+        192,
+        96,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 73728,
+      "sha256": "33ecad18722a4ca1777ca7d00d5a97d1fa4177fadc2c17595aff82963e89556c",
+      "finite_count": 18432,
+      "elements": 18432
+    },
+    {
+      "name": "conv2d_56.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "d32441a1519bfa91ab4f7ad76a7d3442d60ca633ee178ab337f0af84e6b1cdf8",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_56.w_0",
+      "shape": [
+        96,
+        192,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 73728,
+      "sha256": "18586019c15b001d797e4d5ce063b1e2ffee3995bdb4747c2fbb64f44fc1e756",
+      "finite_count": 18432,
+      "elements": 18432
+    },
+    {
+      "name": "conv2d_58.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "cc688471cc86f526b98e007903fc84d879e3db61ebbc8b47835f560008b8616d",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_58.w_0",
+      "shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 3456,
+      "sha256": "209d837a9dd7cf023e109bec9d4b80ba537a1ed2457ea8f341a9b5a282702db2",
+      "finite_count": 864,
+      "elements": 864
+    },
+    {
+      "name": "conv2d_59.b_0",
+      "shape": [
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 768,
+      "sha256": "876db7a7e794f94d658e77147e33a56d59d6b61acea2d7f313e1bd9256804b8f",
+      "finite_count": 192,
+      "elements": 192
+    },
+    {
+      "name": "conv2d_59.w_0",
+      "shape": [
+        192,
+        96,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 73728,
+      "sha256": "720e7ba3544ae10d2bc85db5123d9448fddac27adb0d402de52d25f83a2634b6",
+      "finite_count": 18432,
+      "elements": 18432
+    },
+    {
+      "name": "conv2d_60.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "8b119a0d494596b930eb55f34a39a36a3f1f6476d24d56aa622cb6e40142bfac",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_60.w_0",
+      "shape": [
+        96,
+        192,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 73728,
+      "sha256": "17b3ed7d9e0d0fee5310db34ddb87cd5e156d2baaad1b3fbd9bae2e8116f222e",
+      "finite_count": 18432,
+      "elements": 18432
+    },
+    {
+      "name": "conv2d_61.b_0",
+      "shape": [
+        96
+      ],
+      "dtype": "float32",
+      "bytes": 384,
+      "sha256": "d500c5d90e1441673879c18a79584c1a3a746089fe9c60a295729c613047dc45",
+      "finite_count": 96,
+      "elements": 96
+    },
+    {
+      "name": "conv2d_61.w_0",
+      "shape": [
+        96,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 3456,
+      "sha256": "1ada7478ab39f2372822c7bb65c3f43914eff8203c23a27f6e244a15288756f6",
+      "finite_count": 864,
+      "elements": 864
+    },
+    {
+      "name": "conv2d_62.b_0",
+      "shape": [
+        192
+      ],
+      "dtype": "float32",
+      "bytes": 768,
+      "sha256": "599a6de432784cd553b9dff19eeca2d417f592c60b43fa947ef44a4489a9b934",
+      "finite_count": 192,
+      "elements": 192
+    },
+    {
+      "name": "conv2d_62.w_0",
+      "shape": [
+        192,
+        96,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 73728,
+      "sha256": "5d3a222b3138f0e779e8797a8ba651a1295951fe55bfbfccb0eaaa880ad055c1",
+      "finite_count": 18432,
+      "elements": 18432
+    },
+    {
+      "name": "conv2d_63.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "35a947badfc4fd09898a382bc4eb3b8b390d1e8f1982201a2e645f168b17d755",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "conv2d_63.w_0",
+      "shape": [
+        160,
+        192,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 122880,
+      "sha256": "6390cd65ad63c4baf94f858ea37b6052ebe47fe15a8566863be22d0790805e4d",
+      "finite_count": 30720,
+      "elements": 30720
+    },
+    {
+      "name": "conv2d_65.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "aad3582a9f4f8d4bce55ce7f26b1e8d07fa8c47696e4157372148b44d7b5f87b",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "conv2d_65.w_0",
+      "shape": [
+        160,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 5760,
+      "sha256": "6c3abe834e54b2a057b27c2f4c02a51c51c6bdd3786183e372c44b4c94c48a7a",
+      "finite_count": 1440,
+      "elements": 1440
+    },
+    {
+      "name": "conv2d_66.b_0",
+      "shape": [
+        320
+      ],
+      "dtype": "float32",
+      "bytes": 1280,
+      "sha256": "af3c258dd772e2adba09e90421bb524a0d3e6ea757e9eb06593f67cf802d47fe",
+      "finite_count": 320,
+      "elements": 320
+    },
+    {
+      "name": "conv2d_66.w_0",
+      "shape": [
+        320,
+        160,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 204800,
+      "sha256": "de6565958a7f6f787c552662d764b14b9b4bcdefc999b2567e5ca034a141a355",
+      "finite_count": 51200,
+      "elements": 51200
+    },
+    {
+      "name": "conv2d_67.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "2b0968a9183ec91aed5ddc75b0ef68c9e23e3707d38e0bbd442c0c0918424922",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "conv2d_67.w_0",
+      "shape": [
+        160,
+        320,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 204800,
+      "sha256": "5ef9fe0830f2337fe706031641bfa9e9b20fdd2fab9ba7a2357fb4cc45a9fe06",
+      "finite_count": 51200,
+      "elements": 51200
+    },
+    {
+      "name": "conv2d_69.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "0a906f1d9b4aa29c035fa2ff956e5e72ab2558bb0c7681931afb8dfc393c1b9a",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "conv2d_69.w_0",
+      "shape": [
+        160,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 5760,
+      "sha256": "50943035af029e269dcdddd79e07603b8074934a3cd09ca758309ae9b2ad2247",
+      "finite_count": 1440,
+      "elements": 1440
+    },
+    {
+      "name": "conv2d_70.b_0",
+      "shape": [
+        320
+      ],
+      "dtype": "float32",
+      "bytes": 1280,
+      "sha256": "17048c4edd28cc5a3d0e5ac91e8b6a0e180d946501b7070770f00a06a8e23557",
+      "finite_count": 320,
+      "elements": 320
+    },
+    {
+      "name": "conv2d_70.w_0",
+      "shape": [
+        320,
+        160,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 204800,
+      "sha256": "cf52081aa390bce19d68285140b0a76114f850e56f97b924017750bc874aaa9f",
+      "finite_count": 51200,
+      "elements": 51200
+    },
+    {
+      "name": "conv2d_71.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "75a22b23f03ee88334236fc0dc33af15bf44185ddfcd09cd88a3776eaa2c4ef5",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "conv2d_71.w_0",
+      "shape": [
+        160,
+        320,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 204800,
+      "sha256": "b8f25cbba2af99ce97f831db1d48e46c8550712d5c551190343943125cf56a9e",
+      "finite_count": 51200,
+      "elements": 51200
+    },
+    {
+      "name": "conv2d_73.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "150c75714aa44796eabad09d05c439755796eb6bb526a8bf58edbcab3ace98ec",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "conv2d_73.w_0",
+      "shape": [
+        160,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 5760,
+      "sha256": "f7512816d2774bd63cc21082e51d25bcb9ea6dcdf00d56ea94165fd6611cd03f",
+      "finite_count": 1440,
+      "elements": 1440
+    },
+    {
+      "name": "conv2d_74.b_0",
+      "shape": [
+        320
+      ],
+      "dtype": "float32",
+      "bytes": 1280,
+      "sha256": "90cfb150616e97bf9ec59a82368629055b0310628f95d936fc8e507fa37e0781",
+      "finite_count": 320,
+      "elements": 320
+    },
+    {
+      "name": "conv2d_74.w_0",
+      "shape": [
+        320,
+        160,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 204800,
+      "sha256": "bf1e4db030bd6f86deee48786ce223ff199093f2f659bf24a2123ab28955e327",
+      "finite_count": 51200,
+      "elements": 51200
+    },
+    {
+      "name": "conv2d_75.b_0",
+      "shape": [
+        160
+      ],
+      "dtype": "float32",
+      "bytes": 640,
+      "sha256": "ba9b786f5897b193996c63b463a76391d93cc7dd05f41d37f0b743d7463190df",
+      "finite_count": 160,
+      "elements": 160
+    },
+    {
+      "name": "conv2d_75.w_0",
+      "shape": [
+        160,
+        320,
+        1,
+        1
+      ],
+      "dtype": "float32",
+      "bytes": 204800,
+      "sha256": "e6c22de814988787614bc7c9777719c1f60db3eab38604c95daf14362bf6bfd4",
+      "finite_count": 51200,
+      "elements": 51200
+    },
+    {
+      "name": "linear_0.b_0",
+      "shape": [
+        80
+      ],
+      "dtype": "float32",
+      "bytes": 320,
+      "sha256": "70f81465e3eda72c4b2eec04388410bf0cffba4763f3c136be21a8a56d7c329a",
+      "finite_count": 80,
+      "elements": 80
+    },
+    {
+      "name": "linear_0.w_0",
+      "shape": [
+        160,
+        80
+      ],
+      "dtype": "float32",
+      "bytes": 51200,
+      "sha256": "b84349635460c2ce95c72fcfcdabdb22c3a0321294e527e21329ba1d72b323a7",
+      "finite_count": 12800,
+      "elements": 12800
+    },
+    {
+      "name": "linear_1.b_0",
+      "shape": [
+        6906
+      ],
+      "dtype": "float32",
+      "bytes": 27624,
+      "sha256": "bd4940c7c0a31702c5b2a3acff35928a69ade1b9ee200f7d5ef5f00d10bdf03c",
+      "finite_count": 6906,
+      "elements": 6906
+    },
+    {
+      "name": "linear_1.w_0",
+      "shape": [
+        80,
+        6906
+      ],
+      "dtype": "float32",
+      "bytes": 2209920,
+      "sha256": "37df1534b5043f782729402b8a2c91e5d55b25ce2592651bfe376c7277165134",
+      "finite_count": 552480,
+      "elements": 552480
+    }
+  ],
+  "pir_values": {
+    "serialized_raw_ssa": 310,
+    "serialized_probability_ssa": 311,
+    "loaded_raw_producer": "pd_op.add",
+    "loaded_probability_producer": "pd_op.softmax",
+    "shape": [
+      -1,
+      -1,
+      6906
+    ],
+    "dtype": "paddle.float32",
+    "softmax_axis": 2,
+    "values_accessible": true,
+    "values_executed": false
+  },
+  "feed_names": [
+    "x"
+  ],
+  "forward_count": 0,
+  "parameter_loading_only": true,
+  "same_weights_proven": false,
+  "output_neutrality_proven": false,
+  "probe_instrumentation_ready": false,
+  "serialized_graph_sha256_after": "b5b14770c7dcf092781e92f4278a2ae5f95048f08b4b8a04140e88cb2745f147"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "crispembed.ppocrv6.paddle-bootstrap-receipt.v1",
+  "run_id": 47107806750,
+  "run_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47107806750",
+  "event": "workflow_dispatch",
+  "attempt": 1,
+  "conclusion": "success",
+  "source_commit": "1f966aa32eb100f99b1959fc789128873adec09b",
+  "pr": 285,
+  "merge_commit": "2a898f38f3fc243f2ca4467602c0d476a236d69b",
+  "exact_head_green_states": 36,
+  "settle_seconds": 60,
+  "artifact": {
+    "id": 15722016922,
+    "name": "ppocrv6-paddle-bootstrap-47107806750",
+    "bytes": 29768,
+    "sha256": "9a101172142083a46b3b21a88988716855b7892d007f30ce21303b48b47d56d1"
+  },
+  "source_controls": {
+    "job_id": 144258177154,
+    "passed": 5,
+    "original_log_bytes": 14075,
+    "original_log_sha256": "2a95db9cad1a4ab8af58f7cf445ed9995daba79c9b8683bd4790793f532f01e9"
+  },
+  "constructor_job_id": 144262104335,
+  "hardware": {
+    "architecture": "x86_64",
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 4,
+    "avx2": true,
+    "avx512f": true
+  },
+  "parameter_count": 90,
+  "parameter_data_bytes": 4417976,
+  "all_finite": true,
+  "raw_logits_ssa": 310,
+  "probability_ssa": 311,
+  "forward_count": 0,
+  "same_weights_proven": false,
+  "output_neutrality_proven": false,
+  "probe_instrumentation_ready": false,
+  "public_receipts": [
+    {
+      "artifact_member": "status.json",
+      "public_receipt": "bootstrap-result.json",
+      "bytes": 2465,
+      "sha256": "a7d177961d371a3f4506f08f60bceda8f4f0f9a8280505194cccacf2b601e894"
+    },
+    {
+      "artifact_member": "loaded-census.json",
+      "public_receipt": "loaded-parameters.json",
+      "bytes": 26098,
+      "sha256": "1022ce8a7203958c4cf810fe06f9d6ac831e6929ff03981e76bfc8b542812ea1"
+    },
+    {
+      "artifact_member": "serialized-census.json",
+      "public_receipt": "serialized-parameters.json",
+      "bytes": 11367,
+      "sha256": "34be3977b614ad1e0f5cfda945371fed683c6bf34548bfe9400967c7639524d7"
+    }
+  ],
+  "limits": [
+    "Constructor and parameter-load feasibility only; no model forward or decoded output.",
+    "Numerical parameter equivalence, probe ownership/neutrality and 15/11-stage comparisons remain pending.",
+    "No native build/forward, Torch-reference regeneration, production/default/tolerance or release change."
+  ]
+}

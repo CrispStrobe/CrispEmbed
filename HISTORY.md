@@ -1,3 +1,18 @@
+## 3 December 2026 — original Paddle tiny constructor bootstrap
+
+[Hosted run47107806750](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47107806750)
+passes five source controls, authenticated 15-wheel CPU installation and the
+original immutable Paddle deployment constructor. Paddle 3.3.1/NumPy 1.26.4 load
+all 90 finite F32 parameters (4,417,976 raw-data bytes) in a separate Scope and
+expose the distinct pre-softmax/probability Values without a model forward.
+Effective GPU, XPU, oneDNN and IR optimization are disabled; the runtime uses
+two threads on the recorded AMD EPYC 9V74 CPU. PR285 passed all 36 exact-head
+states after 60 seconds settling and merged normally as
+`2a898f38f3fc243f2ca4467602c0d476a236d69b`.
+[Authenticated receipts and remaining gates](docs/validation/ppocrv6-paddle-reference-20261203/README.md#actual-constructorcensus-result)
+retain `same_weights_proven=false` and `output_neutrality_proven=false`.
+No inference, decoded-quality, runtime/default, app pin or release claim follows.
+
 ## 3 December 2026 — PP-OCR CTC probability bounded qualification
 
 Default-off candidate [PR281](https://github.com/CrispStrobe/CrispEmbed/pull/281)

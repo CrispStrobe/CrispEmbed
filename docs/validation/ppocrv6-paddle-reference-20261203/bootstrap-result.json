@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "phase": "constructor-census-complete",
+  "forward_count": 0,
+  "same_weights_proven": false,
+  "output_neutrality_proven": false,
+  "phases": [
+    {
+      "phase": "create-venv",
+      "exit": 0
+    },
+    {
+      "phase": "installer-identity",
+      "exit": 0
+    },
+    {
+      "phase": "install",
+      "exit": 0
+    },
+    {
+      "phase": "pip-check",
+      "exit": 0
+    },
+    {
+      "phase": "installed-packages",
+      "exit": 0
+    },
+    {
+      "phase": "paddle-constructor-census",
+      "exit": 0
+    }
+  ],
+  "source": "1f966aa32eb100f99b1959fc789128873adec09b",
+  "source_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+  "run_id": "47107806750",
+  "python": "3.11.18 (main, Oct 26 2026, 02:48:34) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "runner_identity": {
+    "ImageOS": "ubuntu24",
+    "ImageVersion": "20261122.23.1",
+    "RUNNER_OS": "Linux",
+    "RUNNER_ARCH": "X64",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "recipe_files": [
+    {
+      "filename": "ppocrv6_paddle_bootstrap.lock.json",
+      "bytes": 14464,
+      "sha256": "56ee2c625f310c19eb02d559845e1885cc0cf509ab9b6cdc2b55d5313ff19b42"
+    },
+    {
+      "filename": "ppocrv6_paddle_bootstrap.py",
+      "bytes": 9554,
+      "sha256": "b41e2e51de488c31296cc208e50d28b402233b1317f02e7ac196a9c2b8d1602b"
+    },
+    {
+      "filename": "ppocrv6_paddle_census.py",
+      "bytes": 5357,
+      "sha256": "03b0afc8f14bee0854e9f1af79c25751af143c461ccd0e163c3f49cd6ebf2665"
+    }
+  ],
+  "models": [
+    {
+      "repository": "PaddlePaddle/PP-OCRv6_tiny_rec",
+      "revision": "0736086f72f666350ebcdc0c3a504eeac89cdfad",
+      "filename": "inference.json",
+      "bytes": 108959,
+      "sha256": "b5b14770c7dcf092781e92f4278a2ae5f95048f08b4b8a04140e88cb2745f147"
+    },
+    {
+      "repository": "PaddlePaddle/PP-OCRv6_tiny_rec",
+      "revision": "0736086f72f666350ebcdc0c3a504eeac89cdfad",
+      "filename": "inference.pdiparams",
+      "bytes": 4420410,
+      "sha256": "bb2f8f54d1e25f28c71b6fa4fe23f5940e159cae27fbee96155c99f822156e57"
+    },
+    {
+      "repository": "PaddlePaddle/PP-OCRv6_tiny_rec",
+      "revision": "0736086f72f666350ebcdc0c3a504eeac89cdfad",
+      "filename": "inference.yml",
+      "bytes": 55571,
+      "sha256": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+    }
+  ]
+}
