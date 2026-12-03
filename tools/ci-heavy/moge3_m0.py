@@ -33,6 +33,10 @@ def sha(path):
 
 
 def main():
+    if (os.environ.get('GITHUB_ACTIONS') != 'true' or
+            os.environ.get('RUNNER_ENVIRONMENT') != 'github-hosted' or
+            os.environ.get('GITHUB_REPOSITORY') != 'CrispStrobe/CrispEmbed'):
+        raise RuntimeError('Hosted CrispStrobe/CrispEmbed runner required before any heavy work')
     ap = argparse.ArgumentParser()
     ap.add_argument('--num-tokens', type=int, choices=[64, 1200], default=1200)
     args = ap.parse_args()

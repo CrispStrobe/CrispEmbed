@@ -18,6 +18,31 @@ claim. Existing gates and rejected alternatives remain intact.
 | GPU residency | `perf/gpu-residency-20261203` | Identify the actual CPU-fallback operator before proposing a default-off placement correction; preserve exact outputs and unresolved Ovis residual/default boundary |
 | Roadmap reconciliation and MoGe-3 | `coord/qualification-20261203` | Current-state precedence and closed-task corrections; complete-model M0 reference/input/source protocol and actual hosted evaluation or precise external blocker |
 
+Actual bounded results now returned:
+
+- Release/SDK [PR276](https://github.com/CrispStrobe/CrispEmbed/pull/276): all16
+  release identities, three desktop PCS consumers (67/67 each head,6/6 decoded),
+  and iOS Simulator/Android emulator complete ABI3 plus installed-SDK consumers
+  pass. Physical devices remain unqualified; SDK publication is separate.
+- Actual CrispSorter app modules pass21/21 controls at pinned app169de567 and
+  runtime0.17.21 in [47006062939](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006062939).
+  Retained licence/embedding/OCR assertions pass without an app repin. This does
+  not qualify the complete UI, embedding numerical parity or physical devices.
+- PP-OCR aligned hosted47008561846 passes scalar/accepted-graph observer
+  neutrality and the unchanged tiny gold floor/text. Default-bucket pages have
+  authored3-line CER/WER0 and receipt42-region CER0.022113/WER0.171429.
+  Recognition confidence remains unavailable(-1); CTC diagnostics do not make
+  it a calibrated production score. The source-bound lane report retains prior
+  harness/geometry failures and limits.
+- GPU [PR278](https://github.com/CrispStrobe/CrispEmbed/pull/278) preserves one
+  accepted but still provider-queued probe. No actual operator attribution or
+  production placement correction exists; do not submit a duplicate attempt.
+- MoGe-3 complete third-party Apple evaluation passes its supported lower-token
+  profile below. Original Microsoft parity, native M1–M5 and mesh quality remain.
+
+These successful calls are retained without repeat execution. Exact-head PR
+checks/review and integration are separate from the recorded hosted results.
+
 Canonical PCS diagnosis is resolved by the mixed-precision artifact shipped
 with v0.17.20: current `pcs` and q8_0 are strictly gated. The old q4_k-imatrix
 artifact's recorded loss remains explicit and hash-bound. Historical PCS and

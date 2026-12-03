@@ -22,24 +22,32 @@ A release listing is not independent consumer qualification.
   must not be relabeled as recognition confidence.
 - **Consumers:** live CrispSorter main `169de567573d50ff4c2e1ad7cdbba57ce3a07dd6`
   already pins runtime0.17.21 in `scripts/crispembed-runtime-lock.json`.
-  The current lane verifies the published assets and installed APIs; no app
-  repin is needed simply because older prose still says0.17.19/0.17.20.
+  All16 released payload identities and strict PCS C API consumers now pass on
+  Linux/macOS/Windows in [release qualification](validation/release-mobile-20261203/README.md).
+  The actual app-module consumer also passes21/21 retained controls in
+  [47006062939](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006062939).
+  No app repin is needed. Complete app UI and physical-device behavior remain
+  unqualified.
 - **Completed integration:** PR235/236, PCS PR260/266 and release PR275 are
   merged. The old pending worksheet merge steps are archived in
   [closed checkpoints](closed-worksheet-checkpoints.md). Unlimited-OCR-2 fused
   decoding is default-on with an opt-out and recorded exact paired results.
 - **Still gated:** OvisOCR2 GPU confidence/default and second-architecture
   qualification; broader LightOn quality; new GPU residency candidates;
-  Arabic standalone mobile packages; MoGe-3 native inference/reconstruction.
+  physical-device Arabic SDK execution and persistent SDK distribution;
+  MoGe-3 native inference/reconstruction. Standalone Arabic packages pass full
+  ABI3 and extracted-package consumers on iOS Simulator and Android emulator.
+  MoGe-3's pinned third-party Apple depth graph passes the1,200-token profile
+  with0/1/3 refinement steps; [native M1–M5](moge3.md) remain pending.
   Current source inspection must locate the actual remaining GPU fallback:
   the earlier "final norm" description is a hypothesis, not a confirmed node.
 
 The [active qualification table](../PLAN.md#active-qualification-continuation--3-december-2026)
 claims isolated PP-OCR, release/mobile and GPU source lanes plus roadmap/MoGe
 coordination. All heavyweight execution is hosted. No release, model publication,
-consumer repin or default promotion follows from source preparation. Current
-reports will be added when actual hosted runs finish; do not repeat consumed
-linguistic panels or completed captures to refresh a checkpoint.
+consumer repin or default promotion follows from source preparation. Actual source-bound results and the single GPU admission blocker are linked in
+that table. Keep execution evidence separate from exact-head PR integration;
+do not repeat consumed panels or completed captures to refresh a checkpoint.
 
 
 ## Native spaCy W7 local package closure — 18 November 2026

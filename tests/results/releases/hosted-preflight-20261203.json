@@ -1,0 +1,69 @@
+{
+  "scope": "Preflight-only delta, existing hosted execution receipts retained without model/build replay",
+  "files": [
+    {
+      "path": "tools/ci-heavy/crispsorter_01721_consumer.py",
+      "executed_source": "14c4b81684cb03d329900e997c341fd66f05c190",
+      "executed_sha256": "fb969768b16378a2d2243b4b7867649dfc69bda96397635c8d66942ebbf6bb62",
+      "guarded_sha256": "79fa16057328724069fe70a6f52a4eebc823c583d95a9611679ebe0683778c6b",
+      "removing_exact_preflight_recovers_executed_source": true,
+      "negative_preflight_controls": [
+        {
+          "environment": {},
+          "exit": 1,
+          "rejection": "Hosted CrispStrobe/CrispEmbed runner required before any heavy work"
+        },
+        {
+          "environment": {
+            "GITHUB_ACTIONS": "true",
+            "RUNNER_ENVIRONMENT": "self-hosted",
+            "GITHUB_REPOSITORY": "CrispStrobe/CrispEmbed"
+          },
+          "exit": 1,
+          "rejection": "Hosted CrispStrobe/CrispEmbed runner required before any heavy work"
+        },
+        {
+          "environment": {
+            "GITHUB_ACTIONS": "true",
+            "RUNNER_ENVIRONMENT": "github-hosted",
+            "GITHUB_REPOSITORY": "other/repo"
+          },
+          "exit": 1,
+          "rejection": "Hosted CrispStrobe/CrispEmbed runner required before any heavy work"
+        }
+      ]
+    },
+    {
+      "path": "tools/ci-heavy/moge3_m0.py",
+      "executed_source": "108b139652782269acc335fc72ec5791d258bf75",
+      "executed_sha256": "28e9f01391eeba40eb3b2db2f244fc41392017dcfd349426b851b04a58f02e66",
+      "guarded_sha256": "9d33be9f635365bed412876ecb30079db820c9c9efe96ca39783469f2fca13d3",
+      "removing_exact_preflight_recovers_executed_source": true,
+      "negative_preflight_controls": [
+        {
+          "environment": {},
+          "exit": 1,
+          "rejection": "Hosted CrispStrobe/CrispEmbed runner required before any heavy work"
+        },
+        {
+          "environment": {
+            "GITHUB_ACTIONS": "true",
+            "RUNNER_ENVIRONMENT": "self-hosted",
+            "GITHUB_REPOSITORY": "CrispStrobe/CrispEmbed"
+          },
+          "exit": 1,
+          "rejection": "Hosted CrispStrobe/CrispEmbed runner required before any heavy work"
+        },
+        {
+          "environment": {
+            "GITHUB_ACTIONS": "true",
+            "RUNNER_ENVIRONMENT": "github-hosted",
+            "GITHUB_REPOSITORY": "other/repo"
+          },
+          "exit": 1,
+          "rejection": "Hosted CrispStrobe/CrispEmbed runner required before any heavy work"
+        }
+      ]
+    }
+  ]
+}

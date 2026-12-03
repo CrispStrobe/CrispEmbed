@@ -54,6 +54,14 @@ completion. CrispMesh's existing object/sensor-depth protocols and public datase
 anchors must be frozen separately before any reconstruction-quality comparison;
 none of their held-out geometry may enter inference or repair selection.
 
+Independent source review identified that the initial workers relied on the
+hosted caller rather than enforcing that boundary themselves. Both workers now
+reject local/self-hosted/wrong-repository execution before side effects. The
+[preflight receipt](../tests/results/releases/hosted-preflight-20261203.json)
+proves six rejection controls and exact equality to each executed script after
+removing only the preflight block. The hosted model/app results retain their
+original source identities; no build or model was replayed for this change.
+
 ## Why Apple execution is a reasonable target
 
 The [official README][moge-readme] attributes its macOS limitation to FlexGEMM's

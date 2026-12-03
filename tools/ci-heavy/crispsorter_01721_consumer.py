@@ -17,6 +17,10 @@ EMBED = 'e93b58b89dfcf1919097360812c3e40a42b5fe81'
 
 
 def main():
+    if (os.environ.get('GITHUB_ACTIONS') != 'true' or
+            os.environ.get('RUNNER_ENVIRONMENT') != 'github-hosted' or
+            os.environ.get('GITHUB_REPOSITORY') != 'CrispStrobe/CrispEmbed'):
+        raise RuntimeError('Hosted CrispStrobe/CrispEmbed runner required before any heavy work')
     original = SOURCE.read_bytes()
     if hashlib.sha256(original).hexdigest() != SOURCE_SHA:
         raise ValueError('Frozen consumer source differs; review before adapting')
