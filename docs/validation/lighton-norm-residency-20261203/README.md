@@ -1,0 +1,38 @@
+# LightOn first GPU RMS placement attribution — 3 December 2026
+
+The frozen readiness panel reported one CPU `RMS_NORM` for both LightOn2 and
+LightOn3, but did not retain an operator-specific name. It does not establish
+that this is the final decoder norm or that a weight is host-resident. Current
+LightOn loads all weights on its selected backend. Attribute the actual first
+CPU node before changing placement.
+
+This first phase names vision-input, decoder-input and final RMS nodes without
+changing graph arithmetic, weights, defaults or backend assignments. The narrow
+private Kaggle kernel compiles the pinned source with CUDA, authenticates the
+existing inventory-table PNG and model hashes, then collects one eight-token
+scheduler probe per engine. Full scheduler logs remain remote; the small report
+records named CPU nodes, backend, IDs/text/confidences and resource observations.
+This phase is diagnostic, not model-quality or speed qualification.
+
+- LightOn2: `cstr/lightonocr-GGUF@f7c097777d5e971df3813e6b28a4ab5647553ffd`,
+  `lightonocr-1b-q4_k.gguf`, SHA-256
+  `c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f`.
+- LightOn3: original `lightonai/LightOnOCR-3-1B` revision
+  `23d544085c886bbdace647bcfab91203299417e2`, existing F16 converter/contract;
+  expected GGUF SHA-256
+  `6d51c59f2c5a74100cba608759e18328059650070051cf27e58fedb86628589c`.
+- Inputs: the existing immutable prepared archive and PNG hashes in
+  `tests/results/qwen35-ocr/ovisocr2-f16-quality.json`.
+- Execution: `tools/ci-heavy/lighton_norm_residency.py submit-probe` through the
+  existing `heavy-cpu.yml` transport. Submission is asynchronous. Separate
+  `status` and `fetch` calls inspect the same kernel and fetch only its summary;
+  stale-source results are rejected.
+
+After the actual misplaced supported op is known, declare a default-off
+placement candidate. Require genuine scheduler placement with no hidden CPU
+operation; the same three frozen documents must retain generated IDs, decoded
+text, EOS/cap behavior and confidence comparisons in paired OFF/ON CUDA arms.
+Preserve CPU controls and original CUDA confidence drift. A node-count win or
+component metric alone does not establish decoded quality or a default change.
+No new default, release, OvisOCR2 adoption, model publication or consumer pin
+follows from this diagnostic phase.
