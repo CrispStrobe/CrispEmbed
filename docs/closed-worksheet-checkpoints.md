@@ -95,4 +95,3 @@ owner closure performs no W6 work. PR236 is merged at
 the merged tree exactly matches that head. This continuation includes that
 merge and its review. Scope remains frozen Linux x86-64/AVX2 with PCRE2 10.46;
 release, app pins, mobile and model distribution remain separate.
-
