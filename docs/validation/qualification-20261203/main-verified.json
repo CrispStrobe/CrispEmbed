@@ -1,0 +1,238 @@
+{
+  "schema": "crispembed.qualification.main-verified.v1",
+  "observed_utc": "2026-12-03T04:28:48.789116+00:00",
+  "source": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+  "production_src_tree": "4dda7e688744d099db0e8b7e9190eed5a86d48b4",
+  "main_green_qualified": true,
+  "workflow_count": 14,
+  "workflow_events": {
+    "push": 13,
+    "schedule": 1
+  },
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 47026341965,
+      "event": "schedule",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "OCR regression",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627791,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Build WASM (text embeddings)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627757,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Deploy WASM demo (GitHub Pages)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627801,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Inpainting CLI and image contracts",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627764,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Build WASM",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627703,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Secret scan",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627756,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Rust crates",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627799,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "LFM2 precise arithmetic fixture",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627723,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "OCR export artifacts",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627828,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Quantizer precision overrides",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627747,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Model-free controls",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627766,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Qwen3.5 decoded audit controls",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627860,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Lint",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 47015627880,
+      "event": "push",
+      "headSha": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+      "name": "Build",
+      "status": "completed"
+    }
+  ],
+  "check_and_workflow_states": {
+    "full-cpu [suite 127185638887]": "success",
+    "scan-cleanup-noharm [suite 127185638887]": "success",
+    "preflight [suite 127185638887]": "success",
+    "pcs-capture [suite 127185638887]": "skipped",
+    "pcs-step-diff [suite 127185638887]": "skipped",
+    "smoke [suite 127185638887]": "success",
+    "punct-parity [suite 127185638887]": "success",
+    "mmproj-interop [suite 127185638887]": "success",
+    "Build result [suite 127158496942]": "success",
+    "Bundle Flutter plugin [suite 127158496942]": "success",
+    "Embedding WASM result [suite 127158496709]": "success",
+    "deploy [suite 127158496617]": "success",
+    "OCR WASM result [suite 127158496652]": "success",
+    "Rust crates result [suite 127158496618]": "success",
+    "build [suite 127158496709]": "success",
+    "ARM64 wrapper C ABI types [suite 127158496618]": "success",
+    "package [suite 127158496618]": "success",
+    "linux-x86_64 [suite 127158496942]": "success",
+    "android-arm64-v8a [suite 127158496942]": "success",
+    "macos-arm64 [suite 127158496942]": "success",
+    "ios-arm64 [suite 127158496942]": "success",
+    "windows-x86_64 [suite 127158496942]": "success",
+    "android-x86_64 [suite 127158496942]": "success",
+    "android-armeabi-v7a [suite 127158496942]": "success",
+    "sibling-crispasr (shared libs) [suite 127158496942]": "success",
+    "Inpainting result [suite 127158496757]": "success",
+    "Select necessary CI [suite 127158496709]": "success",
+    "Static guards [suite 127158496942]": "success",
+    "build-wasm [suite 127158496652]": "success",
+    "contracts (ubuntu-24.04) [suite 127158496757]": "success",
+    "contracts (windows-2022) [suite 127158496757]": "success",
+    "contracts (macos-15) [suite 127158496757]": "success",
+    "Select necessary CI [suite 127158496618]": "success",
+    "LightOn4B original meta schema and GDN components [suite 127158496608]": "success",
+    "scan [suite 127158496511]": "success",
+    "clang-format (style) [suite 127158496900]": "success",
+    "quantize-overrides [suite 127158496795]": "success",
+    "environment variables documented [suite 127158496900]": "success",
+    "Select necessary CI [suite 127158496652]": "success",
+    "Select necessary CI [suite 127158496757]": "success",
+    "profile-counters (macos-latest) [suite 127158496673]": "success",
+    "outlier-activations [suite 127158496750]": "success",
+    "controls [suite 127158496673]": "success",
+    "profile-counters (ubuntu-latest) [suite 127158496673]": "success",
+    "artifact-validation [suite 127158496564]": "success",
+    "build [suite 127158496617]": "success",
+    "controls [suite 127158496608]": "success",
+    "profile-counters (windows-latest) [suite 127158496673]": "success",
+    "workflow OCR regression [schedule]": "success",
+    "workflow Build WASM (text embeddings) [push]": "success",
+    "workflow Deploy WASM demo (GitHub Pages) [push]": "success",
+    "workflow Inpainting CLI and image contracts [push]": "success",
+    "workflow Build WASM [push]": "success",
+    "workflow Secret scan [push]": "success",
+    "workflow Rust crates [push]": "success",
+    "workflow LFM2 precise arithmetic fixture [push]": "success",
+    "workflow OCR export artifacts [push]": "success",
+    "workflow Quantizer precision overrides [push]": "success",
+    "workflow Model-free controls [push]": "success",
+    "workflow Qwen3.5 decoded audit controls [push]": "success",
+    "workflow Lint [push]": "success",
+    "workflow Build [push]": "success"
+  },
+  "punctuation_regression": {
+    "run": 47026341965,
+    "job": 143980074064,
+    "event": "schedule",
+    "source": "7f7fb6a44ab7fe756615956581b52b884cdfca46",
+    "original_job_log_sha256": "db4a6d0de9b51b2bf2e7bc1464d8c31a43a7f604c2445e43f34be8e97840dc64",
+    "original_job_log_bytes": 863909,
+    "original_count_lines": [
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:46.1037726Z token ids   : 10/10 exact vs blueprint",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:46.1039323Z decoded text: 9/10 identical, 10/10 identical ignoring case (case differs BY DESIGN \u2014 see docstring)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:46.6071742Z post preds  : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:46.6072160Z pre         : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:46.6072507Z seg         : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:46.6072835Z cap         : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:46.6073707Z decoded text: 6/6 EXACT (gated \u2014 PCS truecases itself, so there is no deliberate case deviation to excuse)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:48.9075281Z post preds  : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:48.9075700Z pre         : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:48.9076038Z seg         : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:48.9076342Z cap         : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:48.9077225Z decoded text: 6/6 EXACT (gated \u2014 PCS truecases itself, so there is no deliberate case deviation to excuse)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:49.5325522Z post preds  : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:49.5325836Z pre         : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:49.5326103Z seg         : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:49.5326336Z cap         : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:49.5326995Z decoded text: 6/6 EXACT (gated \u2014 PCS truecases itself, so there is no deliberate case deviation to excuse)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:50.6781894Z token ids   : 6/6 exact vs blueprint",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:50.6782919Z preds       : 67/67 tokens agree (100.00%)",
+      "punct-parity\tUNKNOWN STEP\t2026-12-03T03:21:50.6783362Z decoded text: 6/6 match ignoring case (case differs BY DESIGN \u2014 the runtime re-emits the user's words)"
+    ],
+    "q8_and_registry_default": {
+      "post": 67,
+      "pre": 67,
+      "segmentation": 67,
+      "casing": 67,
+      "decoded_exact": 6
+    },
+    "fullstop": {
+      "token_ids_exact": 6,
+      "predictions": 67,
+      "decoded_case_insensitive": 6
+    },
+    "limits": [
+      "This scheduled run is not labeled a push-triggered OCR run. All13push workflows separately succeeded.",
+      "The legacy q4-imatrix arm also passes on this run; historical negative hardware/panels remain unchanged and no model/default is promoted."
+    ]
+  },
+  "settled_recheck_utc": "2026-12-03T04:31:07.191133+00:00",
+  "settled_recheck_states": 62
+}

@@ -48,7 +48,14 @@ Actual bounded results now returned:
 These successful calls are retained without repeat execution. Exact-head PR
 checks/review and integration are separate from the recorded hosted results.
 
-Integration evidence so far (normal merges, no repeated model calls):
+Main source `7f7fb6a44ab7fe756615956581b52b884cdfca46` is now verified green:
+13 push workflows plus scheduled OCR regression47026341965, all62 check/workflow
+states. Q8 and registry-default PCS pass67/67 across all four heads, decoded6/6;
+fullstop is reached and passes. The [verified source receipt](docs/validation/qualification-20261203/main-verified.json)
+keeps scheduled OCR execution distinct from push events. GPU admission remains
+blocked at04:27:48 UTC; no operator or placement fix is claimed.
+
+Integration evidence (normal merges, no repeated model calls):
 
 | PR | Reviewed head | Exact-head checks | Main merge |
 | --- | --- | ---: | --- |
@@ -56,6 +63,13 @@ Integration evidence so far (normal merges, no repeated model calls):
 | [278](https://github.com/CrispStrobe/CrispEmbed/pull/278), GPU diagnostic/handoff | `3402bc52a8c31bf31ddfc3596d66d1d985058844` |30 green after settling|`2a4b6d170f4408cfb65d85bbf8730b2e66447e41`|
 | [277](https://github.com/CrispStrobe/CrispEmbed/pull/277), roadmap/app/MoGe | `ad4eeef8f75da3307dd139d88a586e4e9e1d0adf` |2 green after settling|`fa983beea3691f138bce455772df97365f8d640f`|
 | [279](https://github.com/CrispStrobe/CrispEmbed/pull/279), PP-OCR | `f172faae997643420f546b40aaf492314e041c0c` |50 green after settling|`7f7fb6a44ab7fe756615956581b52b884cdfca46`|
+
+The next bounded runtime candidate is optional PP-OCR CTC mean recognition
+probability on `qual/ppocr-confidence-20261203`. It is source preparation only:
+original softmax/CTC semantics, detector scores preserved, legacy path unchanged,
+no calibrated-confidence claim. Model-free edge cases and same-source
+original/OFF/ON logit/text/page neutrality must pass before any qualification.
+The existing accepted weights/reference and all current gates remain fixed.
 
 Canonical PCS diagnosis is resolved by the mixed-precision artifact shipped
 with v0.17.20: current `pcs` and q8_0 are strictly gated. The old q4_k-imatrix
