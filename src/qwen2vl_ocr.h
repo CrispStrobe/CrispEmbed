@@ -259,6 +259,11 @@ struct context {
     // its vision RoPE ids and projector merge are raster too; set by
     // preprocess_paddleocr_vl callers and reference-fed stage tests.
     bool vision_raster_layout = false;
+    // PaddleOCR-VL exact ops (opt-in, CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1):
+    // vision MLP gelu_pytorch_tanh evaluated in F32 (the CPU ggml_gelu rounds
+    // through an fp16 table) and projector pre_norm eps 1e-5 (upstream
+    // Projector LayerNorm(eps=1e-05); legacy native 1e-6).
+    bool paddle_exact_ops = false;
 
     struct kv_cache {
         ggml_context * ctx = nullptr;

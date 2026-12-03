@@ -31,6 +31,8 @@ ARMS = {
     "default": ({}, 1),
     "interp-pos": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1"}, 1),
     "original": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1", "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1"}, 1),
+    "original-exact-ops": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1", "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1",
+                            "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS": "1"}, 1),
     "original-legacy-template": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1", "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1",
                                   "CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15": "0"}, 1),
     "original-production-decode": ({"CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1",
@@ -125,7 +127,7 @@ def main(argv=None):
                 arm_out.mkdir(parents=True, exist_ok=True)
                 result = {}
                 # 2. All-stage numerical comparison (vision gate only affects it).
-                if arm in ("default", "interp-pos"):
+                if arm in ("default", "interp-pos", "original-exact-ops"):
                     p = run(f"{cid}:{key}:stages", [stage_bin, gguf, ref_gguf, str(args.threads), str(args.max_abs),
                                                    str(args.min_cos)], env=env, log=arm_out / "stages.log")
                     line = next((l for l in p.stdout.splitlines() if l.startswith("{")), None)

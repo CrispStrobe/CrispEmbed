@@ -66,7 +66,12 @@ Read from the pinned `modeling_paddleocr_vl.py` / `image_processing_paddleocr_vl
    where the original has `User`, `O`. New GGUFs record
    `tokenizer.ggml.add_space_prefix` from the normalizer (false for 1.8);
    legacy GGUFs keep the prefix.
-6. **Decoding.** Upstream is plain greedy (`do_sample=False`, no penalties). The
+6. **Exact ops (found from stage-error growth).** The vision MLP's
+   `gelu_pytorch_tanh` runs through CPU `ggml_gelu`, an fp16 lookup table;
+   upstream evaluates it in F32. The projector `pre_norm` is upstream
+   `LayerNorm(eps=1e-05)`; native used 1e-6. Opt-in:
+   `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1`.
+7. **Decoding.** Upstream is plain greedy (`do_sample=False`, no penalties). The
    wrapper's production default adds `no_repeat_ngram=3`; the suite measures both.
 
 All three gates are default-off. Nothing has been promoted; see
@@ -104,10 +109,14 @@ Arms: `default`, `interp-pos`, `original` (interp + preproc),
 | [47125953677](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47125953677) | `1677f621` | Conversion correct (F32 `a45fbb96…`, F16 `b670d91b…`, 609 tensors, metadata incl. `"Assistant:\n"`). All five original references failed before any forward: tokenizer load needs `protobuf`. `general.source` recorded the local snapshot dir (would fail the stage identity check). Retained as initial failure. |
 | [47133630699](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47133630699) | `32e172b3` | All 5 references captured. Stage diff, all cases, F32 and F16: `default` first fails at `vis_patch_embed` (fox F32 max_abs 82.05, cos_min 0.3676); `interp-pos` makes `vis_patch_embed` pass (max_abs 7.6e-6, cos 1.0) and the first failure moves to `vis_layer_0` (max_abs 13.95, cos_min 0.9611) → patch-order deviation 4. `input_ids` and `mrope_positions` exact. Native preprocessing with `PREPROC=1`: bit-exact pixel values (japanese-print, 470,400 values, max_abs 0). Input IDs differ at `User`/`OCR` → tokenizer deviation 5. Most decode arms crashed in the comparator on a non-UTF-8 native byte (fixed); the surviving japanese-print F16 arm decoded garbage (CER 1.0), as expected with the vision divergence. |
 
+| [47144867703](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47144867703) | `fdbecd6c` | **`original` arm (INTERP_POS+PREPROC, metadata template/prefix): 4/5 cases identical to the original** — input IDs, completion IDs, text, EOS — for fox, german-line, fraktur-strip, formula, in F32 and F16. japanese-print: IDs equal, one close-call token differs at step 24 (native omits a `\n`, CER 0.0208 vs original and gold; original matches gold). `default` (gates off): CER vs original fox 0.44, formula 0.368, fraktur 0.190, german 0.074, japanese 0.021. `original-legacy-template` (`"Assistant: "`): fox 0.24, formula 0.29 → the 1.5+ template matters. `original-production-decode` (no_repeat_ngram 3) equals `original` on all 5. Stage diff (`interp-pos`): no structural divergence — every stage cos_min ≥ 0.99982; `llm_logits_last` max_abs ≤ 9.3e-4, cos 1.0, first argmax equal on all cases; strict 0.002 first exceeded at `vis_layer_6..8` (fox F32 vis_layer_8 max_abs 0.00221, rel_rms 9.4e-5), growing to rel_rms 1.65e-3 at `vis_layer_26` (ref RMS ≈ 51) → deviation 6. Warm CPU (4 threads, same host): F32 native/original fox 5.77/4.71 s, german 4.39/3.46, japanese 6.88/6.16, fraktur 11.03/12.61, formula 5.08/4.17; F16 2.6–3.6× slower than F32 on CPU. |
+
 ## Status
 
-Gated native paths and tooling are written; the vision stack is **not yet at
-parity**: fixes for deviations 4–5 await the next hosted run.
+With the opt-in gates, 1.8 decodes identically to the original on 4 of 5
+fixture cases (F32 and F16), and the fifth differs by one newline. Strict
+stage budgets are not met (accumulated vision error); deviation 6 is under
+test. Defaults remain unchanged.
 Output quality of 1.8 in CrispEmbed is unverified. No registry alias or published
 GGUF exists for 1.8; that follows only after the suite is reviewed and the
 owner approves publication.

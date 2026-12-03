@@ -601,6 +601,7 @@ bool load_tensors(context & ctx, const char * path) {
         }
     }
     ctx.paddle_interp_pos = false;
+    ctx.paddle_exact_ops = m.packing_pos_embed_w && core_env::on("CRISPEMBED_PADDLEOCR_VL_EXACT_OPS");
     if (m.packing_pos_embed_w && m.position_embed_w && core_env::on("CRISPEMBED_PADDLEOCR_VL_INTERP_POS")) {
         const int64_t rows = m.position_embed_w->ne[1];
         const int64_t side = (int64_t)std::llround(std::sqrt((double)rows));
@@ -1287,7 +1288,15 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
             if (blk.ffn_fc1_b) ffn = ggml_add(g, ffn, blk.ffn_fc1_b);
             if (vhp.has_position_embed) {
                 // PaddleOCR-VL: gelu_pytorch_tanh
-                ffn = ggml_gelu(g, ffn);
+                if (ctx.paddle_exact_ops) {
+                    // 0.5 x (1 + tanh(sqrt(2/pi) (x + 0.044715 x^3))) in F32.
+                    ggml_tensor * cube = ggml_mul(g, ggml_sqr(g, ffn), ffn);
+                    ggml_tensor * inner =
+                        ggml_scale(g, ggml_add(g, ffn, ggml_scale(g, cube, 0.044715f)), 0.7978845608028654f);
+                    ffn = ggml_mul(g, ffn, ggml_scale_bias(g, ggml_tanh(g, inner), 0.5f, 0.5f));
+                } else {
+                    ffn = ggml_gelu(g, ffn);
+                }
             } else if (ctx.is_mineru25_pro && !core_env::explicitly_off("CRISPEMBED_MINERU25_PRO_EXACT_GELU")) {
                 // The CPU ggml_gelu_quick rounds input and output through an
                 // fp16 table (GGML_GELU_QUICK_FP16); HF evaluates it in F32.
@@ -1351,7 +1360,7 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
         if (ctx.m.merger.norm_w) {
             if (ctx.m.merger.norm_b) {
                 // LayerNorm (has bias)
-                normed = ggml_norm(g, x, 1e-6f);
+                normed = ggml_norm(g, x, ctx.paddle_exact_ops ? 1e-5f : 1e-6f);
                 normed = ggml_mul(g, normed, ctx.m.merger.norm_w);
                 normed = ggml_add(g, normed, ctx.m.merger.norm_b);
             } else {

@@ -274,7 +274,7 @@ engine. Unset, empty and `0` leave these candidate paths disabled.
 
 ### PaddleOCR-VL original-fidelity gates (`qwen2vl_ocr`)
 
-Three **default-off** gates select paths that follow the upstream PaddleOCR-VL
+Four **default-off** gates select paths that follow the upstream PaddleOCR-VL
 remote code instead of the legacy native approximations. Unset, empty or `0`
 keeps every existing GGUF (0.9B, 1.6) on its historical behavior. They are under
 original-versus-native A/B ([`paddleocr-vl.yml`](../.github/workflows/paddleocr-vl.yml),
@@ -287,6 +287,9 @@ original-versus-native A/B ([`paddleocr-vl.yml`](../.github/workflows/paddleocr-
 - `CRISPEMBED_PADDLEOCR_VL_PREPROC=1` — the original `smart_resize`
   (proportional branch for a side below 28 px, half-to-even rounding, no clamps)
   with Pillow bicubic uint8 resize and float32 normalization.
+- `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1` — vision MLP `gelu_pytorch_tanh`
+  evaluated in F32 (CPU `ggml_gelu` uses an fp16 table) and projector
+  `pre_norm` eps 1e-5 as upstream (legacy 1e-6).
 - `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` — tri-state. Unset: use the GGUF's
   `paddleocr_vl.generation_prompt` when the converter recorded it (1.5+ record
   `"Assistant:\n"`), else legacy `"Assistant: "`. `1` forces `"Assistant:\n"`;
@@ -367,7 +370,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-521 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+522 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1285,6 +1288,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_OLMOCR_LONGEST` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_OLMOCR_RAW` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | document text is what OCR callers want, so strip the block by default; CRISPEMBED_OLMOCR_RAW=1 keeps the full model output. |
 | `CRISPEMBED_PADDLEOCR_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_PREPROC` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
