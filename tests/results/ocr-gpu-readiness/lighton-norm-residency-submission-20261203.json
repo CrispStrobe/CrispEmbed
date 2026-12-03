@@ -1,0 +1,33 @@
+{
+  "schema": "crispembed.lighton.norm-residency.transport.v1",
+  "action": "submit-probe",
+  "source": "d54395596d980e6dd2913ed9f12498cde217128d",
+  "model_build_or_inference_on_transport_host": false,
+  "submitted": true,
+  "kernel_version": 1,
+  "kernel_code_sha256": "af689d2eb92c2976eb735fb759b1de909e3cfcdef8e0e912cda5f7d01518a18c",
+  "transport_run_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47003664517",
+  "transport_artifact": {
+    "id": 15669339953,
+    "bytes": 627,
+    "sha256": "78f33f87ff41086ca1a7bcfb81c11844730ae90dcd4980909c31c5d76cd3670f"
+  },
+  "provider_kernel_reference": "tools/kaggle/lighton-norm-residency/kernel-metadata.example.json (account rendered privately)",
+  "scope": {
+    "phase": "probe",
+    "models": [
+      "lighton2-1b",
+      "lighton3-1b"
+    ],
+    "case": "inventory-table",
+    "max_generated_tokens": 8,
+    "actual_operations": "provider submission accepted; model build/placement/quality results not yet returned"
+  },
+  "qualification": {
+    "compiled_or_executed_locally": false,
+    "misplaced_operator_identified": false,
+    "placement_change_implemented": false,
+    "decoded_quality_claim": false,
+    "default_or_release_change": false
+  }
+}

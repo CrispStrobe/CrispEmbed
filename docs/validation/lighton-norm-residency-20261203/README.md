@@ -36,3 +36,22 @@ Preserve CPU controls and original CUDA confidence drift. A node-count win or
 component metric alone does not establish decoded quality or a default change.
 No new default, release, OvisOCR2 adoption, model publication or consumer pin
 follows from this diagnostic phase.
+
+
+## Actual submission
+
+[Hosted transport47003664517](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47003664517)
+completed successfully and the provider accepted private kernel version1 from
+source `d54395596d980e6dd2913ed9f12498cde217128d`. The rendered code hash,
+small transport-artifact identity and explicit evidence limits are preserved in
+[the submission receipt](../../../tests/results/ocr-gpu-readiness/lighton-norm-residency-submission-20261203.json).
+No actual misplaced-op or model-quality result has yet returned. The asynchronous
+status transport47004530070 observes the same expected source; it does not
+submit another kernel.
+
+Three source/transport controls pass without compilation or model imports:
+removing the five graph aliases recovers the original arithmetic source exactly;
+the probe contains only the two specified LightOn engines and eight-token calls;
+and the prepared ID driver uses the existing test-only observation ABI. That
+separate driver is prepared, not compiled/linked or qualified yet. The historical
+readiness driver's missing ID fields are not treated as proof of ID equality.
