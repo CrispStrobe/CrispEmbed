@@ -9,12 +9,55 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
+#include <vector>
 
 static void hex(const std::string & value) {
     for (unsigned char c : value) std::printf("%02x", unsigned(c));
 }
 
 static int run(int argc, char ** argv) {
+    if (argc == 4 && std::strcmp(argv[1], "batch-controls") == 0) {
+        auto * ctx = ppocrv6_ocr_init(argv[2], 2);
+        if (!ctx) return 2;
+        int w = 0, h = 0, channels = 0;
+        auto * pixels = stbi_load(argv[3], &w, &h, &channels, 3);
+        if (!pixels) {
+            ppocrv6_ocr_free(ctx);
+            return 3;
+        }
+        const int half = w / 2;
+        std::vector<uint8_t> narrow(size_t(half) * h * 3);
+        for (int y = 0; y < h; ++y)
+            std::memcpy(narrow.data() + size_t(y) * half * 3, pixels + size_t(y) * w * 3, size_t(half) * 3);
+        const uint8_t * inputs[] = { pixels, narrow.data(), pixels, nullptr };
+        int widths[] = { w, half, w, w }, heights[] = { h, h, h, h }, colors[] = { 3, 3, 3, 3 };
+        int capacities[] = { 4096, 4096, 1, 4096 }, old_lengths[4] = {}, new_lengths[4] = {};
+        char old_buffers[4][4096] = {}, new_buffers[4][4096] = {};
+        char * old_outputs[] = { old_buffers[0], old_buffers[1], old_buffers[2], old_buffers[3] };
+        char * new_outputs[] = { new_buffers[0], new_buffers[1], new_buffers[2], new_buffers[3] };
+        float means[] = { 0.123f, 0.123f, 0.123f, 0.123f };
+        int old_count = ppocrv6_ocr_recognize_raw_batch(ctx, inputs, widths, heights, colors, 4, old_outputs,
+                                                        capacities, old_lengths);
+        int new_count = ppocrv6_ocr_recognize_raw_batch_with_confidence(ctx, inputs, widths, heights, colors, 4,
+                                                                        new_outputs, capacities, new_lengths, means);
+        bool valid = old_count == new_count && new_count == 3;
+        for (int i = 0; i < 4; ++i)
+            valid = valid && old_lengths[i] == new_lengths[i] && std::strcmp(old_buffers[i], new_buffers[i]) == 0;
+        valid = valid && new_lengths[0] > 0 && new_lengths[1] > 0 && new_lengths[2] == 0 && std::isfinite(means[0]) &&
+                means[0] >= 0 && means[0] <= 1 && std::isfinite(means[1]) && means[1] >= 0 && means[1] <= 1 &&
+                means[2] == -1 && means[3] == -1;
+        float unavailable = 0.123f;
+        valid = valid && !ppocrv6_ocr_recognize_raw_with_confidence(nullptr, pixels, w, h, 3, nullptr, &unavailable) &&
+                unavailable == -1;
+        int failed = ppocrv6_ocr_recognize_raw_batch_with_confidence(nullptr, inputs, widths, heights, colors, 4,
+                                                                     new_outputs, capacities, new_lengths, means);
+        valid = valid && failed == 0;
+        for (float mean : means) valid = valid && mean == -1;
+        stbi_image_free(pixels);
+        ppocrv6_ocr_free(ctx);
+        std::puts(valid ? "PASS mixed-width/order/truncation/invalid/stale batch controls" : "FAIL batch controls");
+        return valid ? 0 : 7;
+    }
     if (argc == 4 && std::strcmp(argv[1], "line") == 0) {
         auto * ctx = ppocrv6_ocr_init(argv[2], 2);
         if (!ctx) return 2;

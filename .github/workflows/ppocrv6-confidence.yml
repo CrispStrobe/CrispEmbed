@@ -1,0 +1,110 @@
+name: PP-OCRv6 CTC probability
+
+on:
+  pull_request:
+    paths:
+      - 'src/ppocrv6_ocr.*'
+      - 'src/core/ctc_probability.h'
+      - 'src/ocr_orchestrator.cpp'
+      - 'tests/*ppocrv6*'
+      - 'tools/ci-heavy/ppocrv6_confidence*.py'
+      - '.github/workflows/ppocrv6-confidence.yml'
+  workflow_dispatch:
+    inputs:
+      capture:
+        description: 'Execute the separately reviewed bounded original/OFF/ON model protocol'
+        type: boolean
+        default: false
+      reviewed_sha:
+        description: 'Exact reviewed branch commit; required only for capture'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ppocrv6-confidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  model-free:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile only the standalone probability observer controls
+        run: |
+          c++ --version
+          c++ -std=c++17 -O2 -Isrc tests/test_ppocrv6_ctc_probability.cpp -o "$RUNNER_TEMP/ctc-array-reader"
+          "$RUNNER_TEMP/ctc-array-reader"
+      - name: Closed manifest, neutrality and observer controls
+        run: python tests/test_ppocrv6_confidence_controls.py -v
+      - name: Install only the numeric array dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Original CTC decoder parity on synthetic arrays only
+        run: |
+          python tools/ci-heavy/ppocrv6_confidence_arrays.py \
+            --array-reader "$RUNNER_TEMP/ctc-array-reader" --output "$RUNNER_TEMP/ctc-arrays"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ppocrv6-model-free-${{ github.run_id }}
+          path: ${{ runner.temp }}/ctc-arrays
+          retention-days: 90
+          if-no-files-found: warn
+
+  capture:
+    if: github.event_name == 'workflow_dispatch' && inputs.capture
+    needs: model-free
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+    env:
+      CRISPEMBED_BUILD_MODE: portable
+      PPOCR_REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+    steps:
+      - name: Require exact reviewed candidate before checkout or packages
+        run: test "$PPOCR_REVIEWED_SHA" = "$GITHUB_SHA"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - name: Fetch only the declared original source
+        run: git fetch --no-tags --depth=1 origin 9d7379e6c4c982c833f1e6e388e0eeaa337ba1ea
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fixed portable qualification dependencies
+        run: python -m pip install numpy==2.2.6 pillow==11.3.0 gguf==0.17.1 pyyaml==6.0.2
+      - name: Prepare isolated outputs and compiler hardware receipt
+        run: |
+          mkdir "$RUNNER_TEMP/ppocr-confidence-scratch" "$RUNNER_TEMP/ppocr-confidence-out"
+          echo "HEAVY_SCRATCH=$RUNNER_TEMP/ppocr-confidence-scratch" >> "$GITHUB_ENV"
+          echo "HEAVY_OUT=$RUNNER_TEMP/ppocr-confidence-out" >> "$GITHUB_ENV"
+          {
+            c++ --version
+            cmake --version
+            lscpu
+            echo "commit=$GITHUB_SHA"
+            echo "build_mode=portable; AVX2; threads=2; heavy builds sequential"
+          } > "$RUNNER_TEMP/ppocr-confidence-out/compiler-hardware.txt"
+      - name: Exact reviewed confidence protocol and authenticated retained reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: timeout 85m python -u tools/ci-heavy/ppocrv6_confidence_qualification.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ppocrv6-confidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/ppocr-confidence-out
+          retention-days: 90
+          if-no-files-found: warn

@@ -56,7 +56,9 @@ line and two pages declared in
 `docs/validation/ppocrv6-qualification-20261203/qualified-report.json` and the
 existing corrected archive SHA
 `d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25`
-from original artifact15670339015. Authenticate the existing archive; do not
+from qualified90-day artifact15673945462 (ZIP SHA
+`cb07091025e49de49d76441b99784a7d90deff8b46bf0e9aff49f1b8732ea6f4`,
+25,213,148 bytes, expires3 March2027). Authenticate the existing archive; do not
 regenerate reference/model artifacts. Source line diagnostics retain852-wide
 `WIDTH_BUCKET=0`; production full-page calls retain default64.
 
@@ -117,6 +119,58 @@ python tools/ci-heavy/ppocrv6_confidence_compare.py \
 
 Run separately with regions1 for each line arm and3 for the authored page.
 Source/transport/observer controls, original stdout/stderr, compiler/CPU identity,
-compile commands and all negative phases must remain retained. A separate closed
-workflow is being prepared; existing `heavy-cpu.yml` and historical security
-guards are unchanged. No dispatch or model result is claimed at this checkpoint.
+compile commands and all negative phases must remain retained. The separate closed
+`ppocrv6-confidence.yml` workflow is prepared; existing `heavy-cpu.yml` and
+historical security guards are unchanged. No dispatch or model result is claimed at this checkpoint.
+
+
+## Concrete hosted recipe prepared for review
+
+No hosted request has been submitted. The separate workflow runs only standalone
+model-free C++/stdlib/synthetic-array controls on PR events. Its model job requires
+explicit `workflow_dispatch`, `capture=true`, and `reviewed_sha` exactly matching
+the checked-out commit, checked before checkout/packages and again before heavy
+imports. The fixed Ubuntu/portable job has no user package/argument inputs or
+repository secrets; only the exact worker step receives an actions-read token.
+Both original and candidate builds run sequentially, two threads each. Compiler,
+CPU, CMake flags, submodule identity and compile commands are retained.
+
+After root review, first run only the prepared model-free lane:
+
+```sh
+gh workflow run ppocrv6-confidence.yml --ref qual/ppocr-confidence-20261203   -f capture=false
+```
+
+Only after its actual terminal result and separate capture admission:
+
+```sh
+gh workflow run ppocrv6-confidence.yml --ref qual/ppocr-confidence-20261203   -f capture=true -f reviewed_sha=REVIEWED_FULL_COMMIT_SHA
+```
+
+The original production sources/CMake/driver come from frozen9d7379e6c. Its
+excluded observer generator alone is replaced with the declared build-owned
+unique-panel overlay; original production bytes remain unchanged and the exact
+test overlay delta is recorded. Original plain/observer OFF/ON output/report
+neutrality is required, followed by candidate confidence-OFF and confidence-ON
+plain/observer OFF/ON controls. Each case thus has nine bounded executions;
+actual graph line also preserves debug OFF/ON decoded output. Every array and
+native decision file must match original/newOFF/newON exactly before numerical
+interpretation. Large arrays and raw logs stay in90-day remote artifacts.
+
+`ppocrv6_confidence_qualification.py` executes that exact recipe, authenticates the
+existing reference, preserves both line arms and two pages, runs the unchanged
+routine tiny graph-gold, and retains per-caller index/parity reports. Source
+archive generation, model conversion and original-backbone execution are absent.
+The existing forced-CPU full-page profile preserves prior default64 pages;
+actual panel branch names are reported. Separate paired mixed-width batch API
+controls also run scalar and explicitly fused CPU paths and require fused
+telemetry. These are batch behavior controls, not additional full-page or GPU
+corpus qualification. Medium/small SVTR integration remains unqualified by this
+tiny-model protocol even though its optional source observer is wired.
+
+The model-free original-decoder arrays cover blank-only, blank-separated repeat,
+first-index ties, extreme finite inputs, deterministic numeric arrays, explicit
+space, `ä`, and multicodepoint vocabulary unit `xy`. The comparator rejects
+duplicate/unexpected `CTC_MEAN` records and malformed decision row widths with
+explicit diagnostics. Prepared tests have not run locally; only source parsing,
+formatting and whitespace checks were performed under the memory restriction.

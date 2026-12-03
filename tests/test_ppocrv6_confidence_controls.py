@@ -36,7 +36,7 @@ class ConfidenceControls(unittest.TestCase):
             self.assertEqual(len(rows[0]['sha256']), 64)
 
     def test_duplicate_missing_and_unindexed_callers_rejected(self):
-        for mode in ('duplicate', 'missing', 'unindexed', 'incomplete', 'timesteps'):
+        for mode in ('duplicate', 'missing', 'unindexed', 'incomplete', 'timesteps', 'row-width'):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
                 row = self.panel(folder)
@@ -48,6 +48,8 @@ class ConfidenceControls(unittest.TestCase):
                     (root / 'caller-000000.logits.f32').write_bytes(b'bad')
                 if mode == 'timesteps':
                     (root / 'caller-000000.decisions.tsv').write_text('0\t0\t0\n0\t1\t1\n')
+                if mode == 'row-width':
+                    (root / 'caller-000000.decisions.tsv').write_text('0\t0\n1\t1\t1\n')
                 with self.assertRaises(ValueError):
                     compare.inventory(folder, count)
 
@@ -62,6 +64,16 @@ class ConfidenceControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare.neutral(original, on, on)
 
+    def test_mean_row_inventory_rejects_duplicates_and_page_rows(self):
+        line = b'TEXT 61\n'
+        compare.neutral(line, line, line + b'CTC_MEAN 0.9\n')
+        for on in (line, line + b'CTC_MEAN 0.9\nCTC_MEAN 0.9\n', line + b'CTC_MEAN 0.9 extra\n'):
+            with self.assertRaises(ValueError):
+                compare.neutral(line, line, on)
+        page = b'REGION 1 2 3 4 0.9 0.9 -1 61\n'
+        with self.assertRaises(ValueError):
+            compare.neutral(page, page, page + b'CTC_MEAN 0.9\n')
+
     def test_observer_covers_actual_decisions_and_unique_payloads(self):
         source = (ROOT / 'src/ppocrv6_ocr.cpp').read_text()
         observed = overlay.overlay(source)
@@ -71,6 +83,25 @@ class ConfidenceControls(unittest.TestCase):
             self.assertIn('ppocrv6_conf_panel("' + branch + '"', observed)
         self.assertIn('"wbx"', observed)
         self.assertNotIn('ppocrv6_conf_panel(', source)
+
+    def test_separate_workflow_has_closed_capture_and_no_repository_secrets(self):
+        workflow = (ROOT / '.github/workflows/ppocrv6-confidence.yml').read_text()
+        free, capture = workflow.split('\n  capture:\n', 1)
+        self.assertNotIn('GH_TOKEN:', free)
+        self.assertNotIn('actions: read', free)
+        self.assertIn("if: github.event_name == 'workflow_dispatch' && inputs.capture", capture)
+        self.assertIn('needs: model-free', capture)
+        self.assertIn('test "$PPOCR_REVIEWED_SHA" = "$GITHUB_SHA"', capture)
+        self.assertIn('runs-on: ubuntu-latest', capture)
+        self.assertIn('CRISPEMBED_BUILD_MODE: portable', capture)
+        self.assertIn('      contents: read\n      actions: read\n', capture)
+        before, helper = capture.split('      - name: Exact reviewed confidence protocol and authenticated retained reference\n', 1)
+        helper, after = helper.split('      - uses: actions/upload-artifact@v4', 1)
+        self.assertNotIn('GH_TOKEN:', before + after)
+        self.assertEqual(helper.count('GH_TOKEN:'), 1)
+        self.assertIn('timeout 85m python -u tools/ci-heavy/ppocrv6_confidence_qualification.py', helper)
+        for forbidden in ('secrets.', 'HF_TOKEN', 'KAGGLE', 'contents: write', 'actions: write', 'inputs.args', 'inputs.pip'):
+            self.assertNotIn(forbidden, workflow)
 
 
 if __name__ == '__main__':

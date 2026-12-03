@@ -33,8 +33,16 @@ def sha(path):
 def normalized_output(data):
     """Only the declared new score can differ; preserve all other bytes."""
     lines = []
+    mean_rows = 0
     for row in data.splitlines(keepends=True):
         if row.startswith(b'CTC_MEAN '):
+            mean_rows += 1
+            if mean_rows > 1 or len(row.split()) != 2:
+                raise ValueError('Duplicate or malformed CTC_MEAN rows')
+            try:
+                float(row.split()[1])
+            except ValueError as error:
+                raise ValueError('Malformed CTC_MEAN value') from error
             continue
         if row.startswith(b'REGION '):
             fields = row.rstrip(b'\n').split(b' ')
@@ -47,6 +55,10 @@ def normalized_output(data):
 
 
 def neutral(original, off, on):
+    expected_means = 0 if any(row.startswith(b'REGION ') for row in original.splitlines()) else 1
+    if (any(row.startswith(b'CTC_MEAN') for row in original.splitlines() + off.splitlines())
+        or sum(row.startswith(b'CTC_MEAN ') for row in on.splitlines()) != expected_means):
+        raise ValueError('Unexpected or missing CTC_MEAN row inventory')
     if original != off or normalized_output(original) != normalized_output(on):
         raise ValueError('Original/new OFF/ON output differs outside rec_confidence')
 
@@ -63,7 +75,18 @@ def inventory(folder, count):
         decisions = folder / f'caller-{caller:06d}.decisions.tsv'
         if path.is_symlink() or decisions.is_symlink() or path.stat().st_size != tokens * classes * 4:
             raise ValueError('Incomplete/unsafe panel')
-        rows = [list(map(int, x.split('\t'))) for x in decisions.read_text().splitlines()]
+        rows = []
+        for row in decisions.read_text().splitlines():
+            fields = row.split('\t')
+            if len(fields) != 3:
+                raise ValueError('Malformed decision row: expected timestep, ID, emitted')
+            try:
+                values = list(map(int, fields))
+            except ValueError as error:
+                raise ValueError('Malformed decision row: noninteger value') from error
+            if values[1] < 0 or values[1] >= classes or values[2] not in (0, 1):
+                raise ValueError('Malformed decision ID/selection')
+            rows.append(values)
         if len(rows) != tokens or [r[0] for r in rows] != list(range(tokens)):
             raise ValueError('Incomplete or repeated timestep inventory')
         panels.append({'caller_index': caller, 'branch': branch, 'tokens': tokens, 'classes': classes,
