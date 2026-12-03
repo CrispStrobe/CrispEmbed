@@ -1,6 +1,31 @@
 # CrispEmbed plan — open work (updated 3 December 2026)
 
 
+## Active independent Paddle tiny reference — 3 December 2026
+
+Current verified main is `88a82054c329e786a2c9713aea6d8216511a2c44`; completed
+PCS/model-identity and PP-OCR confidence integration below remain closed. The next
+bounded lane is `qual/ppocr-paddle-reference-20261203`: independently execute the
+official Paddle tiny deployment on hosted CPU for the unchanged German line,
+using the existing retained native vectors and immutable weights/input. This is
+new framework evidence, not replacement of the accepted Torch reference or
+replay of completed native inference. No production change or default promotion
+is proposed before an actual earliest-stage comparison.
+
+| Boundary | Required evidence |
+| --- | --- |
+| Original source/model | Official deployment revision `0736086f72f666350ebcdc0c3a504eeac89cdfad`, parameters/graph/YAML content hashes; complete parameter/folding/layout ledger before any same-weights claim. Configuration equality alone is insufficient. |
+| Input | Keep original Paddle OpenCV uint8 resize/normalization separate from explicit archived-native-input feeding; measure input shape/values before attributing backbone differences. |
+| Output | Official graph emits softmax probabilities. Capture actual pre-softmax output explicitly; never relabel probabilities or log-probabilities as logits. |
+| Comparison | Reuse frozen ef14 scalar/accepted-graph native arrays; retain existing stage/logit budgets and exact decoded gate, report absolute errors/magnitudes and earliest divergence. Preserve source/observer neutrality before trace use. |
+| Execution | Fixed hosted CPU/Python/Paddle dependency profile and immutable payload hashes before forward; no local numeric imports, builds or models. Review the concrete closed recipe before one hosted execution. |
+| Preservation | No existing gold/reference regeneration, native build/forward replay for reporting, model publication, quantization, runtime release, app/model default or tolerance change. Broader corpus/platform calibration remains separate. |
+
+Source/protocol preparation is active; actual Paddle import, graph compatibility,
+all-parameter equivalence and inference results are pending. The existing GPU
+probe remains the same provider-queued request at12:02:55 UTC, without device or
+operator evidence. Do not duplicate it.
+
 ## Active qualification continuation — 3 December 2026
 
 [The current actual-results and executable handoff](docs/validation/qualification-20261203/STATUS.md)
