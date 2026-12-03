@@ -1,0 +1,46 @@
+{
+  "schema": "crispembed.ppocrv6.hosted-receipt.v1",
+  "run_id": 47008561846,
+  "url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47008561846",
+  "source_commit": "2a272f8eceecf77a1e995eb5de5f00f43206c024",
+  "conclusion": "success",
+  "artifact": {
+    "id": 15673945462,
+    "name": "heavy-47008561846",
+    "bytes": 25213148,
+    "github_archive_sha256": "cb07091025e49de49d76441b99784a7d90deff8b46bf0e9aff49f1b8732ea6f4",
+    "expires_at": "2027-03-03T01:05:07Z"
+  },
+  "qualified_report_sha256": "ec45d5fe4befd83114afbf241259511f3525a9430b2a169cf135d21e561af2cd",
+  "phases": {
+    "aligned_scalar_original_off_on": "pass",
+    "aligned_actual_graph_original_off_on": "pass",
+    "routine_tiny_actual_graph_gold": "pass",
+    "production_default64_authored_page": "pass",
+    "production_default64_receipt_CER": "pass; decoded errors retained"
+  },
+  "remaining_limits": [
+    "Recognition confidence is unavailable in production (-1); CTC probability comparison is diagnostic only.",
+    "Source-backbone reference uses existing Torch mirror; full original Paddle runtime backbone parity is not claimed.",
+    "Two pages, one line and portable CPU only; no new multilingual, Metal, Vulkan, mobile, broad corpus or calibration qualification."
+  ],
+  "hosted_hardware": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "runner": "Linux/X64",
+    "cpu_avx512f": false,
+    "cache_flags": {
+      "GGML_AVX": "ON",
+      "GGML_AVX2": "ON",
+      "GGML_AVX512": "OFF",
+      "GGML_NATIVE": "OFF",
+      "CRISPEMBED_NATIVE": "OFF",
+      "GGML_OPENMP": "OFF"
+    }
+  },
+  "post_run_retrieval": {
+    "bounded_report": "imported from job log",
+    "archive": "retained remotely; GitHub digest recorded",
+    "selected_small_metadata": "build-mode, CMakeCache and some raw outputs retrieved by bounded HTTP ranges",
+    "optional_remaining_raw_retrieval": "stopped on blob503 Egress is over the account limit; no rerun required"
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "schema": "crispembed.ppocrv6.qualification.v1",
+  "status": "pass",
+  "source_commit": "2a272f8eceecf77a1e995eb5de5f00f43206c024",
+  "models": {
+    "source": [
+      "PaddlePaddle/PP-OCRv6_tiny_rec_safetensors",
+      "6f2d2d51b4b4226d7a2329a02f416f4994106f3a",
+      {
+        "model.safetensors": "cc3892aba0fbd89afbf6a76d8b7817bb58802668be7a1384ca761ce65612f3f7",
+        "config.json": "d8a130cc18e1833aa5f352e057b5cd0e254c46efc5709823f73d53a8b5a42969",
+        "inference.yml": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+      }
+    ],
+    "recognizer": [
+      "cstr/PP-OCRv6_tiny_rec-GGUF",
+      "048985e2a4d59ba3cb3387c7b6580a6e8d11886d",
+      {
+        "PP-OCRv6_tiny_rec-f32.gguf": "68d4d3fca67b8b90d085baf4ba04a31332f8938360c8bd261355384bf3cdda04",
+        "PP-OCRv6_tiny_rec-q8-head.gguf": "4a1243c4fe48a24153163f30c087c74c8bccba8b77df2bbf2b8c0783e48c6377"
+      }
+    ],
+    "detector": [
+      "cstr/PP-OCRv6-tiny-det-GGUF",
+      "ea48411f2f3ee9fc72578ddfebec57515a587ed1",
+      {
+        "PP-OCRv6_tiny_det-f16.gguf": "3b165a16a33b05521a6b374837dad9beff5e8e89164e700b9abe187f9923de50"
+      }
+    ]
+  },
+  "build_profile": "Release portable AVX2, BLAS/OpenMP/Metal/Vulkan/CUDA off; threads2",
+  "budgets": {
+    "existing_stage_cosine_min": 0.999,
+    "existing_graph_gold_logits_cosine_min": 0.9999,
+    "generated_long_line_exact": true,
+    "full_page_normalized_CER_max": 0.1
+  },
+  "limits": [
+    "Torch dumper mirrors pinned official safetensor/config equations; it is not an independent full Paddle-backbone execution.",
+    "Original Paddle CTC decoder classes execute unchanged on observed probability inputs.",
+    "Production recognition confidence is unavailable (-1); detector score is not a recognition/calibration claim.",
+    "CPU only; no new Vulkan, mobile, broad-language or confidence-calibration qualification."
+  ],
+  "line": {
+    "reference_ctc": {
+      "text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "confidence": 0.9901039004325867
+    },
+    "scalar": {
+      "neutrality": true,
+      "text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "stages": {
+        "ppocrv6.stem1_pre": {
+          "count": 245376,
+          "max_absolute": 3.0517578125e-05,
+          "rms": 1.3331379668238442e-06,
+          "cosine": 0.9999999999999748,
+          "native_norm": 3438.0934381536736,
+          "reference_norm": 3438.0935244055972
+        },
+        "ppocrv6.block0_cm1": {
+          "count": 245376,
+          "max_absolute": 0.004436492919921875,
+          "rms": 0.0002669171354944247,
+          "cosine": 0.9999999912510928,
+          "native_norm": 797.4431170037014,
+          "reference_norm": 797.3633941327997
+        },
+        "ppocrv6.stage4": {
+          "count": 102240,
+          "max_absolute": 0.028896093368530273,
+          "rms": 0.0035883416208275665,
+          "cosine": 0.9999986918573426,
+          "native_norm": 569.6936400564521,
+          "reference_norm": 569.0092683199882
+        },
+        "ppocrv6.stage1": {
+          "count": 122688,
+          "max_absolute": 0.0016717910766601562,
+          "rms": 0.0001582519150073712,
+          "cosine": 0.9999999888442056,
+          "native_norm": 358.83091821542246,
+          "reference_norm": 358.81678176795253
+        },
+        "ppocrv6.stage2": {
+          "count": 122688,
+          "max_absolute": 0.004362821578979492,
+          "rms": 0.000440573697099469,
+          "cosine": 0.9999999249719203,
+          "native_norm": 390.4313060451158,
+          "reference_norm": 390.4619414821792
+        },
+        "ppocrv6.head_norm2": {
+          "count": 16960,
+          "max_absolute": 0.050185203552246094,
+          "rms": 0.003921394199526794,
+          "cosine": 0.9999992417751491,
+          "native_norm": 267.030199328936,
+          "reference_norm": 266.63926810451915
+        },
+        "ppocrv6.head_conv2_pre": {
+          "count": 16960,
+          "max_absolute": 0.05221080780029297,
+          "rms": 0.0026197616266868903,
+          "cosine": 0.9999990822701851,
+          "native_norm": 165.45959248576062,
+          "reference_norm": 165.2022443874614
+        },
+        "ppocrv6.head_input": {
+          "count": 16960,
+          "max_absolute": 0.01851344108581543,
+          "rms": 0.003389538647213768,
+          "cosine": 0.9999992763611657,
+          "native_norm": 213.12316252487327,
+          "reference_norm": 212.76368185332
+        },
+        "ppocrv6.stem2": {
+          "count": 122688,
+          "max_absolute": 0.00042819976806640625,
+          "rms": 5.7204277433684577e-05,
+          "cosine": 0.9999999985198857,
+          "native_norm": 366.1975892693992,
+          "reference_norm": 366.19971146948
+        },
+        "ppocrv6.block0_dw": {
+          "count": 122688,
+          "max_absolute": 0.0015295743942260742,
+          "rms": 0.00010855405253030112,
+          "cosine": 0.9999999987984262,
+          "native_norm": 775.3795516914798,
+          "reference_norm": 775.3805232996781
+        },
+        "ppocrv6.stage3": {
+          "count": 122688,
+          "max_absolute": 0.007099747657775879,
+          "rms": 0.0008741114775842792,
+          "cosine": 0.999999339074044,
+          "native_norm": 265.96391358478974,
+          "reference_norm": 265.9791903005618
+        },
+        "ppocrv6.stem1": {
+          "count": 245376,
+          "max_absolute": 0.00047898292541503906,
+          "rms": 0.00012571090132836778,
+          "cosine": 0.9999999996748328,
+          "native_norm": 2435.4604101920986,
+          "reference_norm": 2435.464916928363
+        },
+        "ppocrv6.head_conv1": {
+          "count": 16960,
+          "max_absolute": 0.04521751403808594,
+          "rms": 0.001992627563979522,
+          "cosine": 0.9999993506480016,
+          "native_norm": 154.5204542631968,
+          "reference_norm": 154.32974388364698
+        },
+        "ppocrv6.input": {
+          "count": 122688,
+          "max_absolute": 1.1920928955078125e-07,
+          "rms": 1.0218612293964066e-08,
+          "cosine": 0.9999999999999999,
+          "native_norm": 330.509667988587,
+          "reference_norm": 330.50966796560016
+        },
+        "ppocrv6.logits": {
+          "count": 732036,
+          "max_absolute": 0.10885238647460938,
+          "rms": 0.014794145989356884,
+          "cosine": 0.9999989986947889,
+          "native_norm": 5132.296275450745,
+          "reference_norm": 5121.924426195345
+        }
+      },
+      "original_ctc_text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "original_ctc_confidence_from_native_logits": 0.9901646971702576,
+      "confidence_absolute_error_vs_torch_reference": 6.079673767089844e-05
+    },
+    "graph": {
+      "neutrality": true,
+      "text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "stages": {
+        "ppocrv6.stem1_pre": {
+          "count": 245376,
+          "max_absolute": 3.0517578125e-05,
+          "rms": 1.3471570826050813e-06,
+          "cosine": 0.9999999999999744,
+          "native_norm": 3438.0934376751884,
+          "reference_norm": 3438.0935244055972
+        },
+        "ppocrv6.stage4": {
+          "count": 102240,
+          "max_absolute": 0.03253936767578125,
+          "rms": 0.003990866920839016,
+          "cosine": 0.9999981981267244,
+          "native_norm": 569.6876463443796,
+          "reference_norm": 569.0092683199882
+        },
+        "ppocrv6.stage1": {
+          "count": 122688,
+          "max_absolute": 0.0029256343841552734,
+          "rms": 0.0003490798662912991,
+          "cosine": 0.9999999449028986,
+          "native_norm": 358.8443829170103,
+          "reference_norm": 358.81678176795253
+        },
+        "ppocrv6.stage2": {
+          "count": 122688,
+          "max_absolute": 0.008196532726287842,
+          "rms": 0.0009267645915393292,
+          "cosine": 0.9999996561540936,
+          "native_norm": 390.43878598973043,
+          "reference_norm": 390.4619414821792
+        },
+        "ppocrv6.head_input": {
+          "count": 16960,
+          "max_absolute": 0.02909564971923828,
+          "rms": 0.0035076434519732296,
+          "cosine": 0.9999991321884975,
+          "native_norm": 213.124190444694,
+          "reference_norm": 212.76368185332
+        },
+        "ppocrv6.stem2": {
+          "count": 122688,
+          "max_absolute": 0.002184569835662842,
+          "rms": 0.0001917886204817403,
+          "cosine": 0.9999999841172275,
+          "native_norm": 366.1838000958212,
+          "reference_norm": 366.19971146948
+        },
+        "ppocrv6.stage3": {
+          "count": 122688,
+          "max_absolute": 0.013260841369628906,
+          "rms": 0.001267734316892753,
+          "cosine": 0.9999986085321553,
+          "native_norm": 265.9615111535775,
+          "reference_norm": 265.9791903005618
+        },
+        "ppocrv6.stem1": {
+          "count": 245376,
+          "max_absolute": 0.003902435302734375,
+          "rms": 0.00045780871499028977,
+          "cosine": 0.999999995716163,
+          "native_norm": 2435.4402255877735,
+          "reference_norm": 2435.464916928363
+        },
+        "ppocrv6.head_conv1": {
+          "count": 16960,
+          "max_absolute": 0.05119800567626953,
+          "rms": 0.002142439405569828,
+          "cosine": 0.9999991982169603,
+          "native_norm": 154.52875326157425,
+          "reference_norm": 154.32974388364698
+        },
+        "ppocrv6.input": {
+          "count": 122688,
+          "max_absolute": 1.1920928955078125e-07,
+          "rms": 1.0218612293964066e-08,
+          "cosine": 0.9999999999999999,
+          "native_norm": 330.509667988587,
+          "reference_norm": 330.50966796560016
+        },
+        "ppocrv6.logits": {
+          "count": 732036,
+          "max_absolute": 0.15117835998535156,
+          "rms": 0.015178452646060122,
+          "cosine": 0.9999988382588014,
+          "native_norm": 5132.2961426634965,
+          "reference_norm": 5121.924426195345
+        }
+      },
+      "original_ctc_text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "original_ctc_confidence_from_native_logits": 0.9901450872421265,
+      "confidence_absolute_error_vs_torch_reference": 4.118680953979492e-05
+    }
+  },
+  "pages": {
+    "authored-three-lines": {
+      "text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "expected": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "metrics": {
+        "exact": true,
+        "cer": 0.0,
+        "wer": 0.0
+      },
+      "region_count": 3,
+      "detector_confidences": [
+        0.962325215,
+        0.955966771,
+        0.949169755
+      ],
+      "recognition_confidences": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "confidence_provenance": "detector score; recognition unavailable (-1)"
+    },
+    "commons-example-receipt": {
+      "text": "Jackson-Washington\n6640 Ortiz Cove, Markmouth, PW\n69940\nTransaction ID: 8F88C299\nDate: 2025-02-16 11:25:12\nItem\n2ty\nPrice\nStrategy Accessory\n$\n43.31$\nConference Product\n1\n$\n48.40$\nScientist Item\n3\n$\n48.07 $\nSituation Item\n3\n$\n23.87$\nLife Accessory\n4\n$\n48.04$\nMusic Accessory\n1\n$\n24.45 $\nsubtotal:\n$524.14\nGST (5%)：\n$26.21\nPST (7%):\n$36.69\nToLal:\n$587.04\nPayment: Gift Card\n(****3486)\nHave a great day!",
+      "expected": "Jackson-Washington\n6640 Ortiz Cove, Markmouth, PW\n69940\nTransaction ID: 8F88C299\nDate: 2025-02-16 11:25:12\nItem Qty Price\nStrategy Accessory 1 $ 43.31 $\nConference Product 1 $ 48.40 $\nScientist Item 3 $ 48.07 $\nSituation Item 3 $ 23.87 $\nLife Accessory 4 $ 48.04 $\nMusic Accessory 1 $ 24.45 $\nSubtotal: $524.14\nGST (5%): $26.21\nPST (7%): $36.69\nTotal: $587.04\nPayment: Gift Card (****3486)\nHave a great day!",
+      "metrics": {
+        "exact": false,
+        "cer": 0.022113022113022112,
+        "wer": 0.17142857142857143
+      },
+      "region_count": 42,
+      "detector_confidences": [
+        0.960360229,
+        0.965817451,
+        0.958064497,
+        0.956131458,
+        0.966971576,
+        0.915526688,
+        0.919963479,
+        0.933721006,
+        0.960282683,
+        0.901076078,
+        0.955557287,
+        0.958308399,
+        0.895879447,
+        0.915011585,
+        0.947839737,
+        0.973320305,
+        0.875266135,
+        0.923751533,
+        0.950942099,
+        0.957724035,
+        0.856551707,
+        0.939365029,
+        0.946855545,
+        0.96332562,
+        0.864325941,
+        0.916708946,
+        0.911385834,
+        0.958314896,
+        0.881879866,
+        0.929387867,
+        0.929485202,
+        0.954642415,
+        0.95705229,
+        0.954626143,
+        0.967400312,
+        0.966640472,
+        0.934746623,
+        0.954701185,
+        0.938100696,
+        0.948677778,
+        0.937831461,
+        0.96422708
+      ],
+      "recognition_confidences": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "confidence_provenance": "detector score; recognition unavailable (-1)"
+    }
+  },
+  "failures": [],
+  "geometry": {
+    "source_reference_width": 852,
+    "line_diagnostic_width_bucket": 0,
+    "full_page_width_bucket": "unchanged production default64"
+  },
+  "transport_controls": {
+    "signed_request_has_authorization": false,
+    "plain_http_rejected": true
+  },
+  "input_manifest": {
+    "line": {
+      "path": "tests/regression/images/ppocrv6_tiny_long_line.png",
+      "sha256": "ddeeae4067877a79a1c4eb3f860c6184c3619c89aaaa5f368a8f76c9433c4423",
+      "expected": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr."
+    },
+    "pages": {
+      "authored-three-lines": {
+        "sha256": "99d3288ad2dc2c286d3229845ef2b36557cc728cd8471b5ab428f801a5163415",
+        "expected": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+        "CER_max": 0.1
+      },
+      "commons-example-receipt": {
+        "sha256": "0b9d3b590e617f331d17cf4a622f2088693ad58ac4654a9e297afc0d8881840f",
+        "expected": "Jackson-Washington\n6640 Ortiz Cove, Markmouth, PW\n69940\nTransaction ID: 8F88C299\nDate: 2025-02-16 11:25:12\nItem Qty Price\nStrategy Accessory 1 $ 43.31 $\nConference Product 1 $ 48.40 $\nScientist Item 3 $ 48.07 $\nSituation Item 3 $ 23.87 $\nLife Accessory 4 $ 48.04 $\nMusic Accessory 1 $ 24.45 $\nSubtotal: $524.14\nGST (5%): $26.21\nPST (7%): $36.69\nTotal: $587.04\nPayment: Gift Card (****3486)\nHave a great day!",
+        "CER_max": 0.1
+      }
+    }
+  },
+  "source_files": {
+    "src/ppocrv6_ocr.cpp": "b51c9183b28b2e36aaee6939e249f033ab8c3a4d2dc37c318413fc60a19dfc97",
+    "src/ocr_orchestrator.cpp": "565017b9e6fcba6af09d02e154a7a3367fdb1cb267f9c7ef4996daa0e92ce5e5",
+    "tools/dump_ppocrv6_reference.py": "00edc2ac3d60bc261f2cff60e4cd9f12b16da3bcdb66434641a02ce5fb7e4025",
+    "models/convert-ppocrv6-to-gguf.py": "f3137c73bd32083fda1bee43d632e79f8665b425850d4643f64a7a8f73df7240",
+    "tests/ppocrv6_qualification.cpp": "172706d53be124050716d7aaecc043972508f2a5f6089e15089371136f7b7943",
+    "tools/ci-heavy/ppocrv6_capture_overlay.py": "8c2a7673e91ead80f8beafb1e9e7a120486e6af3913a9ca7a83d1689d20a59bc"
+  },
+  "retained_reference_producer": {
+    "run_id": 47003895940,
+    "artifact_id": 15670339015,
+    "zip_sha256": "37bdf2b584414fbe3f285a86bef774e4c6e11f230c8eb7c68a15e1c98c7d1afb",
+    "reference_sha256": "d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25",
+    "reference_bytes": 9989280
+  },
+  "corrected_reference": {
+    "sha256": "d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25",
+    "bytes": 9989280,
+    "stride_source": "backbone_config.block_configs: stages2/3 first blocks use [2,1]"
+  },
+  "binaries": {
+    "ppocrv6-qualification": {
+      "sha256": "6acd31e773f92d6cc762979204c2e168c86531ebba46024c26ba2a435219edd7",
+      "bytes": 11530904
+    },
+    "ppocrv6-qualification-observed": {
+      "sha256": "4ac4ef92a719f927ebe8907bf14e689a38d6e2ddab9636f256cdb903cfd7272f",
+      "bytes": 11535056
+    }
+  },
+  "original_ctc": {
+    "url": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/ppocr/postprocess/rec_postprocess.py",
+    "sha256": "a5e5376514991656f7c7977f4a51ac61224ca6939f8ba41bc18e32ce9d15c872",
+    "classes": [
+      "BaseRecLabelDecode",
+      "CTCLabelDecode"
+    ],
+    "dictionary_classes": 6906
+  },
+  "routine_tiny_graph_gold": {
+    "returncode": 0,
+    "stdout": "cpu tiny long-line: accepted_graph=1 logits_cos=0.999998838 max_abs=0.15117836 text=Die nächste Sitzung beginnt am Donnerstag um neun Uhr.\n",
+    "stderr": ""
+  }
+}
