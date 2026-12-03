@@ -44,6 +44,19 @@ class ConverterTemplateTest(unittest.TestCase):
             self.assertIsNone(self.converter.generation_prompt(tmp))
 
 
+class ConverterNormalizerTest(unittest.TestCase):
+    def test_space_prefix(self):
+        converter = load("convert_paddleocr_vl", "models/convert-paddleocr-vl-to-gguf.py")
+        replace_only = {"normalizer": {"type": "Sequence", "normalizers": [
+            {"type": "Replace", "pattern": {"String": " "}, "content": "\u2581"}]}}
+        prepend = {"normalizer": {"type": "Sequence", "normalizers": [
+            {"type": "Prepend", "prepend": "\u2581"},
+            {"type": "Replace", "pattern": {"String": " "}, "content": "\u2581"}]}}
+        self.assertFalse(converter.normalizer_prepends_space(replace_only))
+        self.assertTrue(converter.normalizer_prepends_space(prepend))
+        self.assertFalse(converter.normalizer_prepends_space({}))
+
+
 class SuiteInputsTest(unittest.TestCase):
     def test_cases_exist(self):
         cases = json.loads((ROOT / "tests/fixtures/paddleocr-vl/cases.json").read_text(encoding="utf-8"))["cases"]

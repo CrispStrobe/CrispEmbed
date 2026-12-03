@@ -63,6 +63,17 @@ def generation_prompt(model_dir):
     return json.loads(m.group(1)) if m else None
 
 
+def normalizer_prepends_space(tok_json):
+    """True when tokenizer.json's normalizer prepends the SentencePiece '▁'."""
+    def walk(node):
+        if not isinstance(node, dict):
+            return False
+        if node.get("type") == "Prepend" and node.get("prepend") == "\u2581":
+            return True
+        return any(walk(n) for n in node.get("normalizers", []) or [])
+    return walk(tok_json.get("normalizer"))
+
+
 def sha256_file(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -265,6 +276,11 @@ def main():
     if merge_strs:
         writer.add_array("tokenizer.ggml.merges", merge_strs)
 
+    # The runtime's SentencePiece path otherwise adds a dummy '▁' prefix to each
+    # text segment; the 1.5+ tokenizer.json normalizer only maps ' '->'▁'.
+    add_space_prefix = normalizer_prepends_space(tok_json)
+    writer.add_bool("tokenizer.ggml.add_space_prefix", add_space_prefix)
+    print(f"  add_space_prefix: {add_space_prefix}")
     writer.add_uint32("tokenizer.ggml.eos_token_id", 2)
     writer.add_uint32("tokenizer.ggml.padding_token_id", 0)
     writer.add_uint32("tokenizer.ggml.bos_token_id", 1)

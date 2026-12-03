@@ -253,6 +253,12 @@ struct context {
     // position_embedding bilinearly resized (align_corners=False) to the patch
     // grid. The legacy default adds packing_position_embedding[0..N-1].
     bool paddle_interp_pos = false;
+    // Patch order of the current encode_vision input. Every Qwen2VL-family
+    // preprocessor emits 2x2 merge-block order (the default, unchanged).
+    // PaddleOCR-VL's original processor emits raster (grid_h, grid_w) order and
+    // its vision RoPE ids and projector merge are raster too; set by
+    // preprocess_paddleocr_vl callers and reference-fed stage tests.
+    bool vision_raster_layout = false;
 
     struct kv_cache {
         ggml_context * ctx = nullptr;

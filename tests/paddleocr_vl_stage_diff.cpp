@@ -235,6 +235,7 @@ int execute(int argc, char ** argv) {
     observation observations;
     observations.reference = &ref;
     ctx.diff_ref_path = argv[2];
+    ctx.vision_raster_layout = true; // reference pixel_values are raster (grid_h, grid_w)
     ctx.stage_observer = observe;
     ctx.stage_observer_user = &observations;
     qwen2vl_ocr::vision_result vision;

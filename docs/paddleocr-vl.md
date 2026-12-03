@@ -51,7 +51,22 @@ Read from the pinned `modeling_paddleocr_vl.py` / `image_processing_paddleocr_vl
    `"Assistant:\n"`. Native always used `"Assistant: "`. New GGUFs carry the
    template's literal; legacy GGUFs (including the published 0.9B/1.6 files) keep
    `"Assistant: "`. `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15=1/0` forces either.
-4. **Decoding.** Upstream is plain greedy (`do_sample=False`, no penalties). The
+4. **Patch order (found by the stage diff).** The upstream processor emits
+   raster `(grid_h, grid_w)` patches; vision RoPE ids are raster
+   (`arange % hw` → `//w`, `%w`) and the projector merges 2×2 from raster.
+   Native always used Qwen's 2×2 merge-block order for patches, RoPE table and
+   merger — self-consistent for the legacy preprocessor, wrong for raster input.
+   `context::vision_raster_layout` now follows the input: raster when
+   `CRISPEMBED_PADDLEOCR_VL_PREPROC=1` (and in the reference-fed stage test),
+   merge-block otherwise (unchanged). The interpolated position rows are written
+   in the input's order.
+5. **Tokenizer dummy prefix (found by the decoded comparison).** The 1.5+
+   `tokenizer.json` normalizer only maps `' '`→`▁`; it does not prepend `▁`.
+   Native SentencePiece added a dummy prefix per segment (`▁User`, `▁O`)
+   where the original has `User`, `O`. New GGUFs record
+   `tokenizer.ggml.add_space_prefix` from the normalizer (false for 1.8);
+   legacy GGUFs keep the prefix.
+6. **Decoding.** Upstream is plain greedy (`do_sample=False`, no penalties). The
    wrapper's production default adds `no_repeat_ngram=3`; the suite measures both.
 
 All three gates are default-off. Nothing has been promoted; see
@@ -82,9 +97,17 @@ All three gates are default-off. Nothing has been promoted; see
 Arms: `default`, `interp-pos`, `original` (interp + preproc),
 `original-legacy-template`, `original-production-decode`, each for F32 and F16.
 
+## Run log (hosted CPU, retained artifacts)
+
+| Run | Source | Result |
+| --- | --- | --- |
+| [47125953677](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47125953677) | `1677f621` | Conversion correct (F32 `a45fbb96…`, F16 `b670d91b…`, 609 tensors, metadata incl. `"Assistant:\n"`). All five original references failed before any forward: tokenizer load needs `protobuf`. `general.source` recorded the local snapshot dir (would fail the stage identity check). Retained as initial failure. |
+| [47133630699](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47133630699) | `32e172b3` | All 5 references captured. Stage diff, all cases, F32 and F16: `default` first fails at `vis_patch_embed` (fox F32 max_abs 82.05, cos_min 0.3676); `interp-pos` makes `vis_patch_embed` pass (max_abs 7.6e-6, cos 1.0) and the first failure moves to `vis_layer_0` (max_abs 13.95, cos_min 0.9611) → patch-order deviation 4. `input_ids` and `mrope_positions` exact. Native preprocessing with `PREPROC=1`: bit-exact pixel values (japanese-print, 470,400 values, max_abs 0). Input IDs differ at `User`/`OCR` → tokenizer deviation 5. Most decode arms crashed in the comparator on a non-UTF-8 native byte (fixed); the surviving japanese-print F16 arm decoded garbage (CER 1.0), as expected with the vision divergence. |
+
 ## Status
 
-Tooling and gated native paths are written; **no model run has happened yet**.
+Gated native paths and tooling are written; the vision stack is **not yet at
+parity**: fixes for deviations 4–5 await the next hosted run.
 Output quality of 1.8 in CrispEmbed is unverified. No registry alias or published
 GGUF exists for 1.8; that follows only after the suite is reviewed and the
 owner approves publication.

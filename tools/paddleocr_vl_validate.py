@@ -280,10 +280,13 @@ def compare(args):
                "--max-tokens", str(ref["max_tokens"]), "--threads", str(ref["threads"]),
                "--repeat", str(len(ref["timing"]["runs_ms"])), "--plain-greedy", "1" if args.plain_greedy else "0"]
     start = time.perf_counter()
-    process = subprocess.run(command, env=env, text=True, encoding="utf-8", capture_output=True)
+    process = subprocess.run(command, env=env, capture_output=True)
     elapsed = (time.perf_counter() - start) * 1000
-    Path(str(args.output) + ".native.stderr.log").write_text(process.stderr, encoding="utf-8")
-    Path(str(args.output) + ".native.stdout.json").write_text(process.stdout, encoding="utf-8")
+    # Raw bytes are retained: a native decode can emit an incomplete UTF-8
+    # sequence; the parsed report then shows U+FFFD in its place.
+    Path(str(args.output) + ".native.stderr.log").write_bytes(process.stderr)
+    Path(str(args.output) + ".native.stdout.json").write_bytes(process.stdout)
+    process.stdout = process.stdout.decode("utf-8", errors="replace")
     if process.returncode:
         write_json(args.output, {"status": "native_failed", "returncode": process.returncode,
                                  "command": command, "subprocess_ms": elapsed})

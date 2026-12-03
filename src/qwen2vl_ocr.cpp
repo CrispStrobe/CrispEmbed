@@ -1924,7 +1924,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     // order is identical for every family member, so the answer is always
     // merge-block; the merger grouping below matches.
     const int head_dim = (int)ctx.m.vhp.hidden_size / (int)ctx.m.vhp.num_heads;
-    const bool rope_merge_order = true;
+    const bool rope_merge_order = !ctx.vision_raster_layout;
     host_rope rope;
     compute_vision_rope(rope, grid_thw, n_patches, head_dim, (int)ctx.m.vhp.spatial_merge_size, rope_merge_order);
     teleocr_window_plan window_plan;
@@ -2054,8 +2054,15 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
             return result;
         };
         const int t_p = grid_thw[0], h_p = grid_thw[1], w_p = grid_thw[2];
+        const int merge = (int)ctx.m.vhp.spatial_merge_size;
         const auto hw = axis(h_p), ww = axis(w_p);
         std::vector<float> pos_embeds((size_t)n_patches * H);
+        // Row index of raster patch (ih, iw) in the input's patch order.
+        auto row_of = [&](int ih, int iw) -> size_t {
+            if (ctx.vision_raster_layout) return (size_t)ih * w_p + iw;
+            const int block = (ih / merge) * (w_p / merge) + iw / merge;
+            return (size_t)block * merge * merge + (size_t)(ih % merge) * merge + iw % merge;
+        };
         for (int ih = 0; ih < h_p; ++ih) {
             for (int iw = 0; iw < w_p; ++iw) {
                 const auto & a = hw[ih];
@@ -2064,7 +2071,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
                 const float * v01 = table.data() + ((size_t)a.i0 * side + b.i1) * H;
                 const float * v10 = table.data() + ((size_t)a.i1 * side + b.i0) * H;
                 const float * v11 = table.data() + ((size_t)a.i1 * side + b.i1) * H;
-                float * dst = pos_embeds.data() + ((size_t)ih * w_p + iw) * H;
+                float * dst = pos_embeds.data() + row_of(ih, iw) * H;
                 for (int d = 0; d < H; ++d)
                     dst[d] = a.l0 * (b.l0 * v00[d] + b.l1 * v01[d]) + a.l1 * (b.l0 * v10[d] + b.l1 * v11[d]);
             }
@@ -2431,7 +2438,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     // deepstack_indexes.empty() mis-grouped Qwen3-VL (garbage OCR). The raster
     // else-branch is retained only for a hypothetical raster-order preprocessor;
     // no current model reaches it.
-    const bool merge_block_order = true;
+    const bool merge_block_order = !ctx.vision_raster_layout;
     if (merge_block_order) {
         for (int midx = 0; midx < n_merged; midx++) {
             float * dst = merged_data.data() + (size_t)midx * merger_in_dim;
@@ -4285,9 +4292,9 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
                 }
             }
             // GPT-2 BPE for Qwen (Ġ); SentencePiece BPE + add_dummy_prefix for ERNIE.
-            ctx->tokenizer.load(vocab, merges, eos_id, pad_id, -1, -1, spm_vocab,
-                                ctx->inner.is_mineru25_pro ? 8193 : 8192,
-                                /*spm_dummy_prefix=*/spm_vocab);
+            ctx->tokenizer.load(
+                vocab, merges, eos_id, pad_id, -1, -1, spm_vocab, ctx->inner.is_mineru25_pro ? 8193 : 8192,
+                /*spm_dummy_prefix=*/spm_vocab && core_gguf::kv_bool(g, "tokenizer.ggml.add_space_prefix", true));
             ctx->has_tokenizer = true;
             ctx->tokenizer_can_encode = !merges.empty();
             fprintf(stderr, "qwen2vl_ocr: loaded BPE tokenizer (%d tokens, %zu merges)\n", n, merges.size());
@@ -4821,12 +4828,13 @@ const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t 
     }
 
     image_preproc::result pp;
+    const bool paddle_original_preproc = ctx->is_paddleocr && core_env::on("CRISPEMBED_PADDLEOCR_VL_PREPROC");
+    ctx->inner.vision_raster_layout = paddle_original_preproc;
     const bool preprocessed =
         ctx->inner.is_teleocr        ? qwen2vl_ocr::preprocess_teleocr(pixel_bytes, height, width, channels, cfg, pp)
         : ctx->inner.is_mineru25_pro ? mineru25_profile::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp)
-        : (ctx->is_paddleocr && core_env::on("CRISPEMBED_PADDLEOCR_VL_PREPROC"))
-            ? qwen2vl_ocr::preprocess_paddleocr_vl(pixel_bytes, height, width, channels, cfg, pp)
-            : image_preproc::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp);
+        : paddle_original_preproc ? qwen2vl_ocr::preprocess_paddleocr_vl(pixel_bytes, height, width, channels, cfg, pp)
+                                  : image_preproc::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp);
     if (!preprocessed) {
         fprintf(stderr, "qwen2vl_ocr: image preprocessing failed\n");
         return nullptr;

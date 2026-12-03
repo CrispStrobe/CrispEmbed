@@ -41,7 +41,8 @@ GATE_NAMES = sorted({k for gates, _ in ARMS.values() for k in gates})
 
 def run(label, command, env=None, log=None):
     print(f"[{label}] {' '.join(map(str, command))}", flush=True)
-    process = subprocess.run([str(c) for c in command], env=env, text=True, encoding="utf-8", capture_output=True)
+    process = subprocess.run([str(c) for c in command], env=env, text=True, encoding="utf-8", errors="replace",
+                             capture_output=True)
     if log:
         Path(log).write_text(process.stdout + "\n--- stderr ---\n" + process.stderr, encoding="utf-8")
     return process
