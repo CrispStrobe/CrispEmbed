@@ -15,7 +15,7 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-PINS = ROOT / 'tests/fixtures/release-mobile/v0.17.21.json'
+PINS = ROOT / 'tools/ci-heavy/release_01721_pins.json'
 MODEL_REV = 'a685c2ead4c14a590ba657c1ea5eaa1b7da7f955'
 MODEL_SHA = '341c26b8309a398a2ed597020876abe40a98236a09baab67b314797f657c2839'
 CORE = {'crispembed-' + x + '.tar.gz' for x in ('linux-x86_64', 'linux-arm64', 'macos-arm64',

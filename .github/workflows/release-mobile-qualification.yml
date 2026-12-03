@@ -9,7 +9,7 @@ on:
       - 'tools/ci-heavy/arabic_morph_mobile.py'
       - 'tools/ci-heavy/arabic_morph_emulator.sh'
       - 'tests/arabic_morph_sdk_consumer.c'
-      - 'tests/fixtures/release-mobile/**'
+      - 'tools/ci-heavy/release_01721_pins.json'
       - 'tools/arabic_morph/CMakeLists.txt'
       - 'src/arabic_morph.*'
 

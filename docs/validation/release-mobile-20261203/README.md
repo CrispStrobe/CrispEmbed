@@ -1,7 +1,7 @@
 # v0.17.21 installed consumers and standalone Arabic mobile SDKs
 
 This bounded qualification uses immutable released bytes, not a rebuilt runtime.
-The frozen [asset and app-pin manifest](../../../tests/fixtures/release-mobile/v0.17.21.json)
+The frozen [asset and app-pin manifest](../../../tools/ci-heavy/release_01721_pins.json)
 binds release source `e93b58b89dfcf1919097360812c3e40a42b5fe81`, all 16 asset
 IDs/digests/sizes, and actual CrispSorter source
 `169de567573d50ff4c2e1ad7cdbba57ce3a07dd6`. That app already pins v0.17.21;
