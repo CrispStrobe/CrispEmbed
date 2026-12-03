@@ -209,3 +209,33 @@ imports or side effects. The [control receipt](hosted-guard-control.json) record
 source hashes: removing only this guard reconstructs the successfully qualified
 `2a272f8eceecf77a1e995eb5de5f00f43206c024` worker byte for byte. No model or build
 replay was performed for this admission-only change.
+
+
+## Model-free CI routing failure and transport-only repair
+
+[Model-free controls47010339508](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47010339508)
+at `564e50034bd96389a5542f7d3b981788c4db893a` actually failed one of28 unchanged
+extractor controls: `test_current_workflow_routes_only_exact_selector_to_separate_permissions`
+rejected `actions: read` in the ordinary job. The initial workflow had placed
+read-only artifact permissions and a conditionally exposed token in that generic
+job; its existing security guard correctly rejected the broadened boundary.
+
+The repair restores ordinary permissions/token behavior, excludes the exact
+PP-OCR selector from the generic job and appends a separately closed job after
+the existing guarded spans. Only that fixed Ubuntu/portable job has
+contents/actions read, and only its exact helper step receives the token.
+Checkout does not persist credentials; there are no HF/Kaggle secrets. Empty
+args/pip and the default runner/mode are checked before checkout. Dependencies
+are the fixed four already used by the successful qualification; no arbitrary
+package or argument inputs are accepted. Its future invocation therefore omits
+`-f pip=...`; the job supplies its fixed packages. This job was not dispatched
+to replay completed qualification.
+
+The [failure and control receipt](closed-workflow-control.json) preserves the
+actual failure/log digest and unchanged worker hash. Existing extraction controls
+pass28/28 and4/4; four new stdlib routing controls pass, including executing the
+actual admission shell against valid inputs and four individual invalid
+overrides. The original security tests and hosted worker remain unchanged.
+This is a workflow transport/admission repair with no new reference, native
+build, inference or model-result claim. Successful run47008561846 remains the
+source of decoded and numerical qualification evidence.

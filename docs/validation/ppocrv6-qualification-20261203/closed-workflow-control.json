@@ -1,0 +1,37 @@
+{
+  "schema": "crispembed.ppocrv6.closed-workflow-control.v1",
+  "preserved_ci_failure": {
+    "run_id": 47010339508,
+    "url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47010339508",
+    "source_commit": "564e50034bd96389a5542f7d3b981788c4db893a",
+    "conclusion": "failure",
+    "test": "tests/test_extract_ocr_nov4_evidence.py:SourceControls.test_current_workflow_routes_only_exact_selector_to_separate_permissions",
+    "assertion": "actions: read unexpectedly found in ordinary workflow job",
+    "counts": "28 tests; 1 failure",
+    "raw_failed_log_sha256": "b127b0411447ebd23280328d66c0c542f9645ce3a65f183f8bc6d87731a96e3c"
+  },
+  "repair": "Transport/dispatch only: remove generic permissions/token; exclude exact PP selector from ordinary job; separately closed read-only PP job with fixed packages/profile, no repository secrets, token only on exact helper step. Existing guards/tests unchanged.",
+  "worker_sha256_unchanged": "1091de8142aa5e13392f9c3358ea4828406e48e03b74e74df552d8bc1289e22b",
+  "qualified_model_run": 47008561846,
+  "model_or_build_replay": "none",
+  "bounded_controls": [
+    {
+      "command": "python3 tests/test_extract_ocr_nov4_evidence.py -v",
+      "tests": 28,
+      "passed": 28,
+      "log_sha256": "5d95bba9cdcd8327ba71961621fc8b44d262630061889b2d36b93fb9d44039d1"
+    },
+    {
+      "command": "python3 tests/test_extract_ocr_followup_evidence.py -v",
+      "tests": 4,
+      "passed": 4,
+      "log_sha256": "71cfb02c022277a64712da0a56d5f1d47931b349b44651bff5db747b6a093c7a"
+    },
+    {
+      "command": "python3 tests/test_ppocrv6_qualification_workflow.py -v",
+      "tests": 4,
+      "passed": 4,
+      "log_sha256": "7c4dd6f06dac7d44237e8dd055949871567f25e6ec8e1b368de1d81e8be69055"
+    }
+  ]
+}
