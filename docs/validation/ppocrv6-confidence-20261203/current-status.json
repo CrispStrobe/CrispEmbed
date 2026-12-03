@@ -1,6 +1,6 @@
 {
   "schema": "crispembed.ppocrv6.confidence-current-status.v1",
-  "checkpoint": "external GitHub-hosted runner admission pending",
+  "checkpoint": "mandatory model-free success; external GitHub-hosted resume-job admission pending",
   "producer": {
     "run_id": 47040850801,
     "source_commit": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
@@ -23,10 +23,11 @@
     "reviewed_source_commit": "e6bc6072032db8bf6113ccfe607f7280b26bde6b",
     "status": "queued",
     "conclusion": null,
-    "mandatory_model_free_job": "queued; no active steps",
+    "mandatory_model_free_job": "success",
     "restored_native_execution": "not started",
     "src_git_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
-    "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac"
+    "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+    "resume_job": "queued; no active steps"
   },
   "remaining_controls": {
     "scalar_six_member_batch_permutation": "unrun",
@@ -34,7 +35,7 @@
     "routine_tiny_accepted_graph_gold": "unrun"
   },
   "overall_qualification": "pending; no pass claim",
-  "next_action": "Observe existing singleton47045893823; preserve actual terminal outputs and update aggregate only after all three remaining controls pass.",
+  "next_action": "Stop active polling at this checkpoint. A later continuation must inspect existing immutable run47045893823 and import its actual terminal result; do not redispatch.",
   "prohibited_replay": "No second dispatch, native rebuild, six-case replay, reference/model regeneration or local heavy fallback.",
   "historical_negatives": "Producer remains failed; static-guard negative and reversible test-harness corrections remain preserved."
 }

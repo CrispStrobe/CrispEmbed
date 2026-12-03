@@ -4,8 +4,8 @@ Status: six declared model cases passed at frozen ef14; the first capture still
 failed at a trailing harness image-load control. Overall qualification remains
 pending the already dispatched authenticated retained-native continuation.
 [Run47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
-is queued at its mandatory model-free job, with no active steps or continuation
-model execution at this checkpoint. The precise external blocker is GitHub-hosted
+has passed its mandatory model-free job. Its separate `resume` job is queued,
+with no active steps or restored-native/model execution at this checkpoint. The precise external blocker is GitHub-hosted
 runner admission. Observe that singleton run; do not redispatch. This continues the [qualified tiny
 CPU line/two-page result](../ppocrv6-qualification-20261203/README.md). Its retained
 failures, corrected source archive and successful run47008561846 remain intact.
@@ -362,8 +362,8 @@ Root approved and dispatched exactly one continuation at
 `e6bc6072032db8bf6113ccfe607f7280b26bde6b` through workflow439220734:
 [run47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823).
 The run/event/workflow/path/attempt1/source were verified. At this checkpoint,
-its mandatory `model-free` job is queued with no active steps; the `resume` job
-has not run. The three trailing controls remain unrun, so overall qualification
+its mandatory `model-free` job has actual SUCCESS; the separate `resume` job is
+QUEUED with no active steps and has not run. The three trailing controls remain unrun, so overall qualification
 is pending. The [bounded current status](current-status.json) records this exact
 external runner-admission boundary. No second dispatch, native rebuild, six-case
 replay, reference regeneration or local heavy fallback is authorized by waiting.
@@ -389,3 +389,13 @@ retain the producer's complete `src` Git tree
 scoring/observer/routine files. Both complete-tree identities are frozen in the
 continuation protocol/result. This strengthens the no-rebuild source closure;
 it does not relabel the failed producer as qualified.
+
+
+Final admission checkpoint: the existing continuation's mandatory model-free
+gate succeeded, but the separately scheduled resume job remains queued for a
+GitHub-hosted runner. The three trailing controls are still unrun and overall
+qualification is pending. Active polling stops here; the immutable existing
+run47045893823 remains alive and pinned to reviewed e6. The next continuation
+must inspect that run before any action and must not redispatch, rebuild natives
+or replay completed model cases. No terminal result is available at this
+checkpoint, and no new experiment or execution has been started.
