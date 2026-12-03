@@ -1,5 +1,23 @@
 # December qualification: actual results and executable handoff
 
+## Independent Paddle constructor bootstrap — 3 December 2026
+
+[PR285](https://github.com/CrispStrobe/CrispEmbed/pull/285) passed all 36 exact-head
+states after settling and merged normally as
+`2a898f38f3fc243f2ca4467602c0d476a236d69b`.
+[Actual run47107806750](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47107806750)
+passes the fixed CPU installation, original predictor construction and separate
+PIR Scope loading of all 90 finite F32 parameters. Raw-logit and probability
+Values are accessible; **zero model forwards** ran. The
+[receipt and next gates](../ppocrv6-paddle-reference-20261203/README.md#actual-constructorcensus-result)
+separate this feasibility proof from still-pending full parameter equivalence,
+producer-owned probe neutrality and the two-input numerical/decoded comparison.
+No native replay, old Torch-reference regeneration, production/default/tolerance,
+release or app-pin change. Next source preparation uses
+`qual/ppocr-paddle-reference-execution-20261203` with the original stage/logit and
+exact German text gates. The same GPU request remains provider-queued at the
+last status read, with no device/operator evidence.
+
 ## PP-OCR confidence continuation — 3 December 2026
 
 Main documentation integration PR280 is complete at
