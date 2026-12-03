@@ -1,0 +1,14 @@
+{
+  "run_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47003414998",
+  "source_commit": "b1624892859ac1676f77a129ea513aae210be226",
+  "job_id": 143901954544,
+  "check_run_id": 143901954544,
+  "status": "cancelled_before_execution",
+  "runner_name": "",
+  "requested_runner": "macos-14",
+  "steps_executed": 0,
+  "annotation": "The configuration 'macos-14-arm64-us-default' is not supported",
+  "model_execution": false,
+  "model_result": null,
+  "next_action": "Same source/input script on supported macos-15; preserve initial provider refusal."
+}

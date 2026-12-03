@@ -1,4 +1,66 @@
-# CrispEmbed plan — open work (updated 20 November 2026)
+# CrispEmbed plan — open work (updated 3 December 2026)
+
+
+## Active qualification continuation — 3 December 2026
+
+[The current actual-results and executable handoff](docs/validation/qualification-20261203/STATUS.md)
+records completed evidence, exact open PRs and queued hosted-admission blockers.
+It supersedes earlier pending-run prose in this continuation.
+
+The user authorized parallel progress across the six current follow-up areas.
+Baseline is main `bb0e7a7eb5d1315c9baa4941bd5e5a09415653b3`, released runtime
+v0.17.21. Three bounded source-only agent lanes run in isolated worktrees;
+builds, corpus/model/reference execution and platform qualification stay on
+GitHub Actions or authorized Kaggle resources. No broad `ci:full`, automatic
+model publication, runtime release or unqualified default flip is part of this
+claim. Existing gates and rejected alternatives remain intact.
+
+| Lane | Branch | Concrete completion gate |
+| --- | --- | --- |
+| PP-OCRv6 | `qual/ppocrv6-20261203` | Corrected tiny activation reference, declared full-page corpus, decoded/error and detector/recognizer confidence evidence with immutable sources |
+| Release consumers and Arabic mobile | `qual/release-mobile-20261203` | v0.17.21 release-byte/installed-consumer controls and standalone Arabic iOS/Android package/consumer evidence; report unsupported platform boundaries |
+| GPU residency | `perf/gpu-residency-20261203` | Identify the actual CPU-fallback operator before proposing a default-off placement correction; preserve exact outputs and unresolved Ovis residual/default boundary |
+| Roadmap reconciliation and MoGe-3 | `coord/qualification-20261203` | Current-state precedence and closed-task corrections; complete-model M0 reference/input/source protocol and actual hosted evaluation or precise external blocker |
+
+Actual bounded results now returned:
+
+- Release/SDK [PR276](https://github.com/CrispStrobe/CrispEmbed/pull/276): all16
+  release identities, three desktop PCS consumers (67/67 each head,6/6 decoded),
+  and iOS Simulator/Android emulator complete ABI3 plus installed-SDK consumers
+  pass. Physical devices remain unqualified; SDK publication is separate.
+- Actual CrispSorter app modules pass21/21 controls at pinned app169de567 and
+  runtime0.17.21 in [47006062939](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006062939).
+  Retained licence/embedding/OCR assertions pass without an app repin. This does
+  not qualify the complete UI, embedding numerical parity or physical devices.
+- PP-OCR [PR279](https://github.com/CrispStrobe/CrispEmbed/pull/279), aligned
+  hosted47008561846, passes scalar/accepted-graph observer
+  neutrality and the unchanged tiny gold floor/text. Default-bucket pages have
+  authored3-line CER/WER0 and receipt42-region CER0.022113/WER0.171429.
+  Recognition confidence remains unavailable(-1); CTC diagnostics do not make
+  it a calibrated production score. The source-bound lane report retains prior
+  harness/geometry failures and limits.
+- GPU [PR278](https://github.com/CrispStrobe/CrispEmbed/pull/278) preserves one
+  accepted but still provider-queued probe. No actual operator attribution or
+  production placement correction exists; do not submit a duplicate attempt.
+- MoGe-3 complete third-party Apple evaluation passes its supported lower-token
+  profile below. Original Microsoft parity, native M1–M5 and mesh quality remain.
+
+These successful calls are retained without repeat execution. Exact-head PR
+checks/review and integration are separate from the recorded hosted results.
+
+Integration evidence so far (normal merges, no repeated model calls):
+
+| PR | Reviewed head | Exact-head checks | Main merge |
+| --- | --- | ---: | --- |
+| [276](https://github.com/CrispStrobe/CrispEmbed/pull/276), release/mobile | `f86dd1d73ecfcb8f50d05b02bd10cee5189f913b` |37 green after settling|`fcb559310ee07055813fd80fe3afd45d94aa512a`|
+| [278](https://github.com/CrispStrobe/CrispEmbed/pull/278), GPU diagnostic/handoff | `3402bc52a8c31bf31ddfc3596d66d1d985058844` |30 green after settling|`2a4b6d170f4408cfb65d85bbf8730b2e66447e41`|
+
+Canonical PCS diagnosis is resolved by the mixed-precision artifact shipped
+with v0.17.20: current `pcs` and q8_0 are strictly gated. The old q4_k-imatrix
+artifact's recorded loss remains explicit and hash-bound. Historical PCS and
+W7/PR235 pending statements below are dated evidence, not current assignments.
+Do not repeat their consumed panels to update a checkpoint.
+
 
 PP-OCRv6 tiny preserves horizontal CTC steps on scalar and GGML CPU. The
 ordered Vulkan graph and direct batched depthwise convolution restore tiny,
@@ -10,6 +72,14 @@ confidence with explicit detector and recognizer provenance.
 
 ## MoGe-3 native geometry runtime — 20 November 2026
 
+Bounded M0 complete-model execution now passes on actual Apple MPS at the
+checkpoint-supported1,200-token lower budget, FP32,256×192,0/1/3 refinement
+steps. All569 depth tensors load strictly; depth/points/masks/cameras and memory
+are retained in the [actual receipt](tests/results/moge3/apple-supported-profile-20261203.json).
+This is third-party reference execution, not native ggml, original-Microsoft
+numerical parity or improved mesh quality. M1–M5 remain pending; the earlier
+64-token result is smoke-only and the macos-14 pre-execution refusal is preserved.
+
 The [MoGe-3 design and implementation plan](docs/moge3.md) adds the requested
 ViT-L ggml/Metal geometry lane for CrispMesh. Treat Apple execution as feasible
 and keep MoGe-3 an active candidate; the upstream macOS blocker is its
@@ -18,7 +88,7 @@ establish native CrispEmbed parity or reconstruction quality.
 
 | Work item | State | Next action and acceptance |
 | --- | --- | --- |
-| MoGe-3 source/design addition (`docs/moge3-runtime-plan`) | Design and source review recorded; runtime implementation and model execution pending | M0: evaluate complete ViT-L inference and freeze source/checkpoint/input/camera manifests plus initial/one/three-step outputs. Measure actual Apple backend, memory/time and reconstruction behavior. |
+| MoGe-3 source/design and M0 Apple reference | Complete third-party depth graph executed at1,200 tokens with0/1/3 steps on MPS; all569 tensors strict | M0 remaining: original-Microsoft numerical parity and reconstruction input/gold. M1: FP32 conversion/dense native graph; M2–M5 remain as designed. |
 
 Follow the plan's M0–M5 sequence: complete-model evaluation; FP32 GGUF and dense
 ggml graph; CPU sparse refiner and camera recovery; measured Metal acceleration;
@@ -29,7 +99,7 @@ upsampling maps. Rebuild topology after geometry updates and validate focal/shif
 mask and cropped-camera conventions alongside depth.
 
 The design records exact reviewed source revisions and the existing SAM library
-packaging pattern. All runtime milestones are pending. No native MoGe API,
+packaging pattern. Native M1–M5 remain pending. No native MoGe API,
 model alias, performance result, default, release or consumer pin is added by
 this documentation change.
 
@@ -85,94 +155,12 @@ Preserve original W6 5/30,22/30/eight misses and new panel14/40,24/40/sixteen
 misses. Never rerun either consumed grammar panel or native acceptance split.
 F32 remains accepted; runtime/app release and provider activation remain open.
 
-## PR235 post-OOM owner repair — 18 November 2026
+## Closed worksheet and native-spaCy merge checkpoints
 
-At `6dffe3029`, artifact validation and clang-format pass; current Build
-[44188032296](https://github.com/CrispStrobe/CrispEmbed/actions/runs/44188032296)
-fails Static guards in the synthetic Unlimited-OCR-2 cosine probe. Build result
-correctly rejects the resulting selected-build skips. The Ubuntu 26.04 image
-uses Python 3.14.4, outside pinned NumPy 2.2.6's supported Python range.
-Select Python 3.12 explicitly before installing that unchanged NumPy pin;
-retain all assertions, fixture values, recipes and runtime sources. Python
-3.12/NumPy 2.2.6 passes the unchanged probe locally, as do 54 routing controls.
-The [initial evidence](tests/results/worksheet-cleanup-pr235-build-repair.json)
-preserves the actual failure and attribution limit. Main `04e84458` is already
-an ancestor. Pending: exact-head hosted checks, owner merge, then merged-main
-verification. No local build, model work, release, app pin or default change.
-
-PR236 is already merged at `04e8445823d82591120203e953365582d7ba33be`
-from head `05fe9a0ceaa80d529c5dca11f186a23b1bf52ecf`. Read-only local
-reverification authenticates all 22 frozen source files, 15 archive files,
-protocol and first-result hashes. The consumed split is not rerun. Its scope
-remains Linux x86-64/AVX2 with PCRE2 10.46; W6, mobile and distribution stay
-separate. No PR236 Actions queries, waits or reruns are used.
-
-## PR235/PR236 owner closure — 17 November 2026
-
-Bounded ownership covers only worksheet PR235 and native spaCy PR236. Existing
-OCR/benchmark and ASR/Pix2Struct lanes remain with their owners. PR235 starts
-at `0eca8e35`, base `b34a132c`: 41 passing, two failing and two skipped checks.
-The blocking veraPDF failure in [43718649913](https://github.com/CrispStrobe/CrispEmbed/actions/runs/43718649913)
-is five one-point-wide PDF/A fixture pages, below the three-point minimum.
-Keep the one-pixel raster and unchanged pixel assertions, use valid page points,
-and render at the original raster dimensions. Preserve non-blocking reader-limit
-failures and all worksheet/renderer evidence. Apply pinned clang-format 18.1.8;
-the 188 violations are inherited from `src/lighton4b_physical_f16_attention.cpp`,
-`src/lighton4b_physical_rope.h` and `tests/test_lighton4b_physical_rope.cpp`.
-Its formatting repair preserves every C++ token/comment, gates and algorithms;
-historical source-pinned protocols are unchanged and remain historical evidence.
-Exact-head hosted checks and merged-tree verification remain the closure gates.
-No release, app pin or model distribution is authorized.
-
-PR236 retains its separately frozen Linux x86-64/AVX2 acceptance. Local artifact
-and source validation only; no Actions query, wait or rerun, no held-out replay
-or new model matrix. Main protection and applicable branch rules report no
-required checks. PR236 is owner-merged at `04e8445823d82591120203e953365582d7ba33be`
-from head `05fe9a0ce`; merged tree `26f1d71e8d0f8da9e411e52f31bef03439f86fac`
-exactly matches the reviewed head.
-W6, other platforms/mobile and distribution remain outside this closure.
-
-## Worksheet cleanup and binary PDF — 15 November 2026
-
-Owner: `fix/worksheet-cleanup-20261115`, based on `b34a132c6`. The user requested
-the complete cleanup/export correction after a six-page photographic worksheet
-audit. Scope: centered closing with retained legacy replay, one-pixel rule
-preservation during despeckling, exact-rank edge percentile selection, and
-lossless binary PDF rasters. Synthetic reference morphology, thin-rule/dust,
-odd-width PDF reader and existing OCR/PDF controls are acceptance gates. A bounded
-component build at `6ffeaa41d` passes 39 cleanup checks, 70 native renderer checks,
-photo geometry, and the new independent odd-width PDF pixel test. Private replay
-matches all six released legacy images exactly; all candidate PDFs decode to the
-prepared pixels. Hosted Linux/macOS full builds remain pending. No learned model,
-bounded-deskew default promotion or app runtime repin is included. CrispSorter
-has a coordinated model-free preparation preset using its existing native API.
-
-The follow-up straightness review adds explicitly requested ruled-photo geometry
-(`deskew_consensus=2`), with bounded line-family detection, robust fitting,
-edge-pixel refinement and full-frame projective sampling. Mode 1 stays unchanged;
-older libraries treat mode 2 as ordinary consensus. Three independently generated
-camera/shear grids pass the strict 0.35-degree horizontal/vertical line check;
-aligned, blank and unsupported horizontal-only pages are unchanged. Private page
-replay is perspective-corrected and every 1-bit PDF raster matches its prepared
-image. This corrects planar perspective, not arbitrary curved-paper deformation.
-
-## PR236 owner merge review — 17 November 2026
-
-The [retained-evidence review](docs/validation/native-spacy-20261117/owner-merge-review.json)
-validates all 22 frozen source files, all 15 installed archive files, report and
-protocol hashes, eight original-reference case hashes, exact annotations/spans
-and all 201 parser actions/features/masks. Saved stage metrics aggregate to
-851 stages / 1,068,891 values with maximum absolute error 5.340576171875e-5;
-there is no new native acceptance execution. Six model-free admission controls
-and 499 documented environment entries pass locally. Main protection returns
-`Branch not protected`; applicable branch rules are empty, so required checks
-and approvals are both zero. No Actions/status query, wait or rerun is used.
-The concurrent documentation-only W6 checkpoint `5831aa02` is preserved; this
-owner closure performs no W6 work. PR236 is merged at
-`04e8445823d82591120203e953365582d7ba33be` from reviewed head `05fe9a0ce`;
-the merged tree exactly matches that head. This continuation includes that
-merge and its review. Scope remains frozen Linux x86-64/AVX2 with PCRE2 10.46;
-release, app pins, mobile and model distribution remain separate.
+PR235 andPR236 are merged and included in released runtimes. Their dated
+pre-merge tasks have moved to [the historical record](docs/closed-worksheet-checkpoints.md)
+with evidence intact. Do not treat those queued checks or merge steps as
+current work. Model/platform/consumer qualification remains separately scoped.
 
 ## Arabic language support — 19 November 2026
 

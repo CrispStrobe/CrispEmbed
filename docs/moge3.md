@@ -8,15 +8,59 @@ C interface and Rust integration following the standalone SAM 2.1 library
 pattern. Evaluate complete, refined geometry on the existing reconstruction
 inputs before committing to performance tuning.
 
-**Status: design and implementation plan.** CrispEmbed does not yet implement
-MoGe-3. The milestones below are pending; this document does not establish
-native inference, Apple numerical parity, runtime performance or improved
-meshes. The first target is FP32 inference using existing trained weights.
+**Status: bounded M0 Apple reference executed; native implementation pending.**
+CrispEmbed does not yet implement MoGe-3. The actual hosted evaluation below
+establishes complete third-party model execution at a declared supported profile,
+not native inference, original-Microsoft parity or improved meshes. M1–M5 remain
+pending. The first native target is FP32 using existing trained weights.
 Reproducing inference does not itself require retraining.
 
 The main work is the dense forward graph, sparse 3D refinement, numerical
 agreement and camera conversion. Packaging a checkpoint as GGUF supplies
 weights and metadata; it does not supply those operations.
+
+## Actual Apple complete-model evaluation — 3 December 2026
+
+[Hosted47004775887](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47004775887)
+now runs the pinned LibreYOLO ViT-L depth graph on actual Apple MPS at the
+checkpoint's lower supported budget:1,200 tokens, FP32,256×192 input. Strict
+loading passes all569 depth-graph tensors. Zero, one and three refinement steps
+complete with finite positive depth on all49,152 pixels, full point maps,
+normalized/pixel intrinsics and masks. Camera least-squares remains CPU, as in
+the upstream implementation; MPS fallback is not enabled. The native ggml port
+has not been implemented by this evaluation.
+
+| Refinement steps | Observed forward + camera wall time | MPS driver allocation after run |
+| --- | ---: | ---: |
+|0|6.478s|2,323,693,568B|
+|1|28.120s|3,372,105,728B|
+|3|29.216s|3,437,461,504B|
+
+These sequential timings share warmup/kernel caches; they are not paired speed
+measurements. Process peak RSS is3,264,217,088B. The declared MPS fraction guard
+is0.8 of its5,010,800,640B recommended limit. The earlier64-token smoke profile
+also ran, but lies outside the checkpoint's declared1,200–3,600 range and is
+retained only as smoke evidence. Initial macos-14 provider refusal is preserved.
+
+[The source-bound report](../tests/results/moge3/apple-supported-profile-20261203.json)
+records immutable source/checkpoint/input hashes, model_config, preprocessing,
+software/device attribution, all output arrays, support counts and cameras.
+Raw arrays stay in hosted artifacts; no model weights were downloaded locally
+or published. This is complete-model execution of an Apple-capable third-party
+implementation, not a native runtime, original-Microsoft numerical parity,
+3,600-token/full-resolution acceptance, invalid-support coverage or mesh-quality
+improvement. Use it as the bounded M0 reference foundation for M1, not as M1–M5
+completion. CrispMesh's existing object/sensor-depth protocols and public dataset
+anchors must be frozen separately before any reconstruction-quality comparison;
+none of their held-out geometry may enter inference or repair selection.
+
+Independent source review identified that the initial workers relied on the
+hosted caller rather than enforcing that boundary themselves. Both workers now
+reject local/self-hosted/wrong-repository execution before side effects. The
+[preflight receipt](../tests/results/releases/hosted-preflight-20261203.json)
+proves six rejection controls and exact equality to each executed script after
+removing only the preflight block. The hosted model/app results retain their
+original source identities; no build or model was replayed for this change.
 
 ## Why Apple execution is a reasonable target
 
@@ -38,6 +82,11 @@ kernels. A native CrispEmbed port would use ggml's Metal backend directly.
 
 These are implementation references, not new production dependencies. No port
 was executed as part of this planning change.
+
+The exact original smoke and supported-profile ZIPs were authenticated and
+retained without inference in [preservation run47007739697](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47007739697).
+The two public receipts record nested-original hashes, outer artifact IDs/digests
+and expiry2027-03-03. No local tensor/model download was needed.
 
 ## Source baseline
 
@@ -229,7 +278,8 @@ be labeled as such; complete MoGe-3 support includes the sparse refiner.
 
 ## Implementation sequence and acceptance
 
-All runtime milestones are pending. Record the chosen fixtures and numerical
+M0 now has the bounded Apple execution below; original-source parity and
+reconstruction-quality coverage remain open. M1–M5 are pending. Record fixtures and numerical
 budgets before evaluating a candidate; report absolute/relative error and
 magnitude alongside cosine rather than adopting unrelated models' thresholds.
 

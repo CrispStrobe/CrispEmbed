@@ -1,0 +1,728 @@
+{
+  "schema": "crispembed.moge3.m0.v1",
+  "status": "bounded_complete_model_evaluated",
+  "source_commit": "108b139652782269acc335fc72ec5791d258bf75",
+  "platform": "macOS-15.8.2-arm64-arm-64bit",
+  "implementation": {
+    "repository": "LibreYOLO/libreyolo",
+    "revision": "359fc39f9189086c395753df47017a75187b1e48"
+  },
+  "checkpoint": {
+    "repository": "Ruicheng/moge-3-vitl",
+    "revision": "184008f877d7ad1ad4c2cd2182a9bd1f63d0e5be",
+    "filename": "model.pt",
+    "sha256": "9b41b7b9f65ad80aab7ad686f5e9cc0d1fd33f1964022618dfbcd52fc1fb7925",
+    "bytes": 1481333394,
+    "model_config": {
+      "encoder": {
+        "backbone": "dinov2_vitl14",
+        "intermediate_layers": [
+          5,
+          11,
+          17,
+          23
+        ],
+        "dim_out": 1024
+      },
+      "neck": {
+        "dim_in": [
+          1026,
+          2,
+          2,
+          2,
+          2
+        ],
+        "dim_out": null,
+        "dim_res_blocks": [
+          1024,
+          256,
+          128,
+          64,
+          32
+        ],
+        "num_res_blocks": [
+          0,
+          2,
+          2,
+          2,
+          0
+        ],
+        "res_block_in_norm": "none",
+        "res_block_hidden_norm": "none",
+        "resamplers": [
+          "conv_transpose",
+          "conv_transpose",
+          "conv_transpose",
+          "bilinear"
+        ]
+      },
+      "points_head": {
+        "dim_in": [
+          1024,
+          256,
+          128,
+          64,
+          32
+        ],
+        "dim_out": [
+          null,
+          null,
+          null,
+          null,
+          3
+        ],
+        "dim_res_blocks": [
+          1024,
+          256,
+          128,
+          64,
+          32
+        ],
+        "num_res_blocks": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "res_block_in_norm": "none",
+        "res_block_hidden_norm": "none",
+        "resamplers": [
+          "conv_transpose",
+          "conv_transpose",
+          "conv_transpose",
+          "bilinear"
+        ]
+      },
+      "normal_head": {
+        "dim_in": [
+          1024,
+          256,
+          128,
+          64,
+          32
+        ],
+        "dim_out": [
+          null,
+          null,
+          null,
+          null,
+          3
+        ],
+        "dim_res_blocks": [
+          1024,
+          256,
+          128,
+          64,
+          32
+        ],
+        "num_res_blocks": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "res_block_in_norm": "none",
+        "res_block_hidden_norm": "none",
+        "resamplers": [
+          "conv_transpose",
+          "conv_transpose",
+          "conv_transpose",
+          "bilinear"
+        ]
+      },
+      "mask_head": {
+        "dim_in": [
+          1024,
+          256,
+          128,
+          64,
+          32
+        ],
+        "dim_out": [
+          null,
+          null,
+          null,
+          null,
+          1
+        ],
+        "dim_res_blocks": [
+          1024,
+          256,
+          128,
+          64,
+          32
+        ],
+        "num_res_blocks": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "res_block_in_norm": "none",
+        "res_block_hidden_norm": "none",
+        "resamplers": [
+          "conv_transpose",
+          "conv_transpose",
+          "conv_transpose",
+          "bilinear"
+        ]
+      },
+      "scale_head": {
+        "dims": [
+          1024,
+          1024,
+          1024,
+          1
+        ]
+      },
+      "num_tokens_range": [
+        1200,
+        3600
+      ],
+      "refiner": {
+        "encoder_channels": 1026,
+        "model_channels": [
+          32,
+          64,
+          128,
+          256,
+          512
+        ],
+        "encoder_blocks_per_level": 1,
+        "decoder_blocks_per_level": 1,
+        "bottleneck_blocks": 1,
+        "downsample_factors": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "encoder_downsample": 16,
+        "in_channels": 3,
+        "out_channels": 1
+      },
+      "refiner_depth_resolution": 256
+    }
+  },
+  "input": {
+    "repository": "microsoft/MoGe",
+    "revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+    "path": "example_images/01_HouseIndoor.jpg",
+    "sha256": "3eb519bc68d4262af0c68166ca69e786cac5f6656a1083f4c585c4a94005c859",
+    "rgb_sha256": "72bed4f6718030a1318adea543851c9a3825b2fe6c5d2afab08f03f4557335e2",
+    "preprocessed_f32_sha256": "0f012073f53ce5cae091a6ca0adfcc11b487e2b26ef24c03c1670868868c7e9d"
+  },
+  "declared_profile": {
+    "dtype": "float32",
+    "num_tokens": 1200,
+    "input_wh": [
+      256,
+      192
+    ],
+    "refine_steps": [
+      0,
+      1,
+      3
+    ]
+  },
+  "runs": [
+    {
+      "refine_steps": 0,
+      "wall_seconds": 6.477726000000018,
+      "valid_pixels": 49152,
+      "total_pixels": 49152,
+      "depth_valid_min": 0.8060584664344788,
+      "depth_valid_max": 4.27000093460083,
+      "depth_valid_median": 2.0489068031311035,
+      "intrinsics_normalized": [
+        [
+          [
+            0.4942467510700226,
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.6589956879615784,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "intrinsics_pixels": [
+        [
+          126.52716827392578,
+          0.0,
+          127.5
+        ],
+        [
+          0.0,
+          126.52717590332031,
+          95.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "arrays": {
+        "points": {
+          "shape": [
+            1,
+            192,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "073bb946b16db8e74550382207e676544d4e13e4cb55820dac241d41b3b55d58",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "depth": {
+          "shape": [
+            1,
+            192,
+            256
+          ],
+          "dtype": "float32",
+          "sha256": "9cebb0eb8a7bf3f9ec35c6571295195c80723c4bb29e3ea4d397bc55179a7d55",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "intrinsics": {
+          "shape": [
+            1,
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "ba4b2e361d8b7c528f17dfc4504a108f59359c32513f6d5861014ac37eb99abc",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "mask": {
+          "shape": [
+            1,
+            192,
+            256
+          ],
+          "dtype": "bool",
+          "sha256": "47eda198d99419c3aa80cb0420bcdf4f707a5238567cdeb4c621c2a8215e328c",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "pixel_intrinsics": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "a1d31d95430ed75bb7e25c7cb261a5892278c08aa67485cb870526ef27720d85",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "affine_points": {
+          "shape": [
+            1,
+            192,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "56f6c0919727b00b27463d967703933dff2d4b996cee0aa614da8e69c706f191",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "mask_probability": {
+          "shape": [
+            1,
+            192,
+            256
+          ],
+          "dtype": "float32",
+          "sha256": "695fb1e8264a2242b0473327431c29429dbc43d76122836105efc36327bebb5a",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "metric_scale": {
+          "shape": [
+            1
+          ],
+          "dtype": "float32",
+          "sha256": "16dfdffb915abca2cd1330536ae422ed15c84cd2ea77d830f136b6b4d61add83",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        }
+      },
+      "mps_current_allocated_bytes": 1465480192,
+      "mps_driver_allocated_bytes": 2323693568
+    },
+    {
+      "refine_steps": 1,
+      "wall_seconds": 28.11966666699999,
+      "valid_pixels": 49152,
+      "total_pixels": 49152,
+      "depth_valid_min": 0.8021912574768066,
+      "depth_valid_max": 4.264508247375488,
+      "depth_valid_median": 2.0473742485046387,
+      "intrinsics_normalized": [
+        [
+          [
+            0.49448904395103455,
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.659318745136261,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "intrinsics_pixels": [
+        [
+          126.58919525146484,
+          0.0,
+          127.5
+        ],
+        [
+          0.0,
+          126.58920288085938,
+          95.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "arrays": {
+        "points": {
+          "shape": [
+            1,
+            192,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "6d8545e2151801dca04240416c3bf3a648e6c786fde7cf13e1471398567ec21f",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "depth": {
+          "shape": [
+            1,
+            192,
+            256
+          ],
+          "dtype": "float32",
+          "sha256": "9cb605ac0e7dd80fccb8a923f4b173b60149e25b1711f784efb7717ae4915638",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "intrinsics": {
+          "shape": [
+            1,
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "d1fd126ce3d314e2a6574d64f58a8626d373138012f14b601d0450a570c61f5c",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "mask": {
+          "shape": [
+            1,
+            192,
+            256
+          ],
+          "dtype": "bool",
+          "sha256": "47eda198d99419c3aa80cb0420bcdf4f707a5238567cdeb4c621c2a8215e328c",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "pixel_intrinsics": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "5f37181ceb3947d291d56f689680ced073d6aa0b10cc9c10713cfc4317b86c28",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "affine_points": {
+          "shape": [
+            1,
+            192,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "200131014198c4e4c5a6c2877e3f0794a7ecdd0a2592eb0e600a9ac73a636d47",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "mask_probability": {
+          "shape": [
+            1,
+            192,
+            256
+          ],
+          "dtype": "float32",
+          "sha256": "695fb1e8264a2242b0473327431c29429dbc43d76122836105efc36327bebb5a",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "metric_scale": {
+          "shape": [
+            1
+          ],
+          "dtype": "float32",
+          "sha256": "16dfdffb915abca2cd1330536ae422ed15c84cd2ea77d830f136b6b4d61add83",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        }
+      },
+      "mps_current_allocated_bytes": 1466249728,
+      "mps_driver_allocated_bytes": 3372105728
+    },
+    {
+      "refine_steps": 3,
+      "wall_seconds": 29.216292124999995,
+      "valid_pixels": 49152,
+      "total_pixels": 49152,
+      "depth_valid_min": 0.7941523790359497,
+      "depth_valid_max": 4.244697570800781,
+      "depth_valid_median": 2.042738914489746,
+      "intrinsics_normalized": [
+        [
+          [
+            0.4950033724308014,
+            0.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.6600044965744019,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "intrinsics_pixels": [
+        [
+          126.72086334228516,
+          0.0,
+          127.5
+        ],
+        [
+          0.0,
+          126.72086334228516,
+          95.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "arrays": {
+        "points": {
+          "shape": [
+            1,
+            192,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "568b4f1565e98050f9b50b81dfce6d0542d6a67ecbe46858836179a2b8167911",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "depth": {
+          "shape": [
+            1,
+            192,
+            256
+          ],
+          "dtype": "float32",
+          "sha256": "904550d3daaefac30b4b260bf921fd6c7aec27bb4858d6ed41f8ed2d97eaa223",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "intrinsics": {
+          "shape": [
+            1,
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "8a5647941b3274d047eb18103c4d352b02ded3cc8a5fe970b719920b88b3debc",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "mask": {
+          "shape": [
+            1,
+            192,
+            256
+          ],
+          "dtype": "bool",
+          "sha256": "47eda198d99419c3aa80cb0420bcdf4f707a5238567cdeb4c621c2a8215e328c",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "pixel_intrinsics": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "a3a64f51b4f623a89d8f3b66fb4c2665f37600dac1e5dbf92f28f04a72cf5434",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "affine_points": {
+          "shape": [
+            1,
+            192,
+            256,
+            3
+          ],
+          "dtype": "float32",
+          "sha256": "f69cf089938dcd69a151c558502757748a9bde7f9d32d19297cedb3ab754a092",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "mask_probability": {
+          "shape": [
+            1,
+            192,
+            256
+          ],
+          "dtype": "float32",
+          "sha256": "695fb1e8264a2242b0473327431c29429dbc43d76122836105efc36327bebb5a",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        },
+        "metric_scale": {
+          "shape": [
+            1
+          ],
+          "dtype": "float32",
+          "sha256": "16dfdffb915abca2cd1330536ae422ed15c84cd2ea77d830f136b6b4d61add83",
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0
+        }
+      },
+      "mps_current_allocated_bytes": 1466194944,
+      "mps_driver_allocated_bytes": 3437461504
+    }
+  ],
+  "limits": [
+    "Third-party complete-model reference, not Microsoft numerical parity.",
+    "Declared lower-range or smoke profile; upstream3600-token maximum is not qualified.",
+    "No native ggml implementation or CPU/Metal backend parity established.",
+    "Single upstream example; no calibrated CrispMesh reconstruction input or mesh-quality gold.",
+    "CPU camera least-squares is part of the upstream implementation; report it explicitly."
+  ],
+  "software": {
+    "torch": "2.8.0",
+    "numpy": "2.2.6",
+    "python": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "mps_built": true,
+    "mps_available": true,
+    "mps_fallback_env": null
+  },
+  "selected_device": "mps",
+  "camera_solve_device": "cpu",
+  "mps_memory_fraction_guard": 0.8,
+  "mps_recommended_max_memory_bytes": 5010800640,
+  "within_checkpoint_token_range": true,
+  "strict_loaded_tensors": 569,
+  "model_parameter_devices": [
+    "mps:0"
+  ],
+  "model_parameter_dtypes": [
+    "torch.float32"
+  ],
+  "source_files": {
+    "libreyolo/models/moge3/model.py": "5269666d27f1a85bb7f8498955df66a9df5ff42132021492bae0cec5b25c44cc",
+    "libreyolo/models/moge3/nn.py": "cf8dfd2b49ee9fd0eed4947f929e30997e734f1f4913074931ffbefafad28e89",
+    "libreyolo/models/moge3/sparse.py": "e5c06b6e120ed5719889f1991c374b3afd49325e1b39e8c2c9288563f85ab506",
+    "libreyolo/models/moge3/utils.py": "687e115c1f2b73291a036bb856861d2a0d15e50f3ff40d382b7821d17ee74ea0",
+    "libreyolo/models/moge2/nn.py": "90016f359b42004779e3703dac43bc7b15d90facf215c2b32225e9b820f68dac",
+    "libreyolo/models/moge3/NOTICE": "7f59791ed71b9580fe6c7b5f2491e55767b9dc64e656960db9e2e50f90941f57"
+  },
+  "peak_rss_native_units": 3264217088,
+  "peak_rss_units": "bytes",
+  "apple_complete_model_executed": true,
+  "native_runtime_qualified": false,
+  "reconstruction_quality_qualified": false,
+  "hosted_run_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47004775887",
+  "artifact": {
+    "id": 15672811243,
+    "sha256": "3578dbbfd58a5bdb95ee061fd96962d40d5b20575397c813270761f9bdbf147f",
+    "bytes": 3803533
+  },
+  "interpretation": {
+    "status": "complete_apple_reference_at_checkpoint_lower_token_range",
+    "all_three_refinement_counts_completed": true,
+    "native_ggml_qualified": false,
+    "original_Microsoft_parity_qualified": false,
+    "mesh_quality_qualified": false,
+    "invalid_support_cases_qualified": false,
+    "timing_limit": "Sequential0/1/3 steps share warmup and kernel caches; these are observations, not comparative performance claims."
+  },
+  "raw_byte_preservation": {
+    "run": 47007739697,
+    "artifact": 15672912265,
+    "outer_zip_sha256": "80775867e6c417601ad57a1b1b00fa9d57ae62de86eff46901e635375e44c5e6",
+    "outer_zip_bytes": 3804599,
+    "expires_at": "2027-03-03T00:59:15Z",
+    "scope": "Authenticated original ZIP nested unchanged; no inference or quality promotion"
+  }
+}

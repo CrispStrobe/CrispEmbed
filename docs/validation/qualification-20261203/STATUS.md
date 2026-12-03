@@ -1,0 +1,130 @@
+# December qualification: actual results and executable handoff
+
+## Integration boundary
+
+The bounded qualification work is committed and pushed. PR276 (release/mobile)
+and PR278 (GPU diagnostic/handoff) are merged. PR277 (this roadmap/app/MoGe
+handoff) and PR279 (PP-OCR observers and gate repair) remain open while required
+hosted jobs await runner admission. Queued jobs are not passed or waived.
+
+[The read-only admission receipt](integration-admission.json), observed on
+3 December at 01:46 UTC, freezes sources and actual check/run states. It predates
+this documentation-only handoff commit; PR277 must be reviewed and checked at
+its new exact head. At that snapshot there were no running repository workflows.
+Later results must be read from the existing runs, not inferred from this file.
+
+GitHub's [public status summary](https://www.githubstatus.com/api/v2/summary.json)
+reported Actions operational during diagnosis. There is no established general
+outage or proven account/quota cause. The precise observed blocker is hosted
+runner admission: queued final jobs, without a new code or model failure.
+
+Main at the snapshot is `fcb559310ee07055813fd80fe3afd45d94aa512a`.
+Its Build47012421001, embedding-WASM47012421101 and Rust47012421008 workflows
+remain queued. **Current main is not verified CI green.** Its production `src`
+Git tree is `4dda7e688744d099db0e8b7e9190eed5a86d48b4`, identical to the frozen
+baseline `bb0e7a7eb5d1315c9baa4941bd5e5a09415653b3`.
+
+| PR | Reviewed head | Actual integration state |
+| --- | --- | --- |
+| [276](https://github.com/CrispStrobe/CrispEmbed/pull/276) | `f86dd1d73ecfcb8f50d05b02bd10cee5189f913b` | 37 checks/workflow states green after settling; merged as `fcb559310ee07055813fd80fe3afd45d94aa512a` |
+| [278](https://github.com/CrispStrobe/CrispEmbed/pull/278) | `3402bc52a8c31bf31ddfc3596d66d1d985058844` | 30 green after settling; merged as `2a4b6d170f4408cfb65d85bbf8730b2e66447e41` |
+| [279](https://github.com/CrispStrobe/CrispEmbed/pull/279) | `f172faae997643420f546b40aaf492314e041c0c` | Native platform builds, WASM, contracts and controls passed; final Build result in existing run47011304894 still queued at the snapshot |
+| [277](https://github.com/CrispStrobe/CrispEmbed/pull/277) | `82ea0236414b133a662adc41b22d582e0f15a538` before this handoff | Secret scan47012501427 queued; new documentation head needs its own exact-head check |
+
+## Completed evidence
+
+- **Release and app:** all 16 v0.17.21 payload identities are accounted for.
+  Actual shipped Linux/macOS/Windows C API consumers pass PCS67/67 across all
+  four heads and decoded6/6. CrispSorter's existing eight-asset lock already
+  matches v0.17.21. Its actual pinned app modules pass21/21 retained controls,
+  including install/link, a384-dimension/nonzero embedding, exact per-model
+  licence consent and both OCR cases with CER0. This does not qualify the full
+  UI, embedding numerical parity, CUDA or browser execution.
+  [Release/SDK receipt](../release-mobile-20261203/qualification.json),
+  [actual app report](../../../tests/results/releases/crispsorter-01721-consumer-20261203.json).
+- **Standalone Arabic SDKs:** iOS Simulator and Android emulator execute the
+  complete existing synthetic ABI3 contract and separately linked consumers
+  of the extracted SDKs. iOS devicearm64 and Androidarm64-v8a are build-only.
+  The initial iOS launch failure and Android missing-NDK-notice boundary are
+  preserved; corrected SDK archives remain remote with90-day retention.
+  No model/database is bundled and no runtime release was created.
+- **PP-OCRv6:** successful [47008561846](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47008561846)
+  at `2a272f8eceecf77a1e995eb5de5f00f43206c024` proves scalar/accepted-graph
+  original/OFF/ON neutrality, exact German decoding and the repaired routine
+  tiny graph gate at cosine0.999998838, unchanged floor0.9999. Complete stage
+  errors and magnitudes are retained. Production-default64 pages give authored
+  CER/WER0 and receipt CER0.022113/WER0.171429, including actual decoded errors.
+  Recognition confidence remains-1; the original CTC diagnostic comparison is
+  not calibrated production confidence. The backbone reference is the declared
+  Torch mirror, not an independent full Paddle execution.
+  [Full evidence and retained failures](../ppocrv6-qualification-20261203/README.md).
+- **MoGe-3:** pinned third-party ViT-L depth inference executes on actual Apple
+  MPS at the checkpoint-supported1,200-token lower budget, FP32,256×192,
+  zero/one/three sparse refinement steps; all569 depth tensors load strictly.
+  Depth/points/masks/cameras, source/checkpoint/input hashes and observed memory
+  and timings are retained. Raw ZIPs are authenticated and retained90days.
+  This is bounded M0 execution, not native ggml, original Microsoft parity,
+  invalid-support coverage or reconstruction-quality proof.
+  [Supported-profile report](../../../tests/results/moge3/apple-supported-profile-20261203.json),
+  [M0–M5 plan](../../moge3.md).
+- **Source/dispatch controls:** the app, MoGe and PP workers reject execution
+  outside their declared hosted boundary before heavy work. Removing only each
+  admission block restores the successfully executed source exactly. The PP
+  generic-permission CI failure is preserved and repaired with a separately
+  closed read-only job; existing extractor controls28/28 and4/4 plus four new
+  routing/admission controls pass. No model/build replay was performed for
+  admission or workflow corrections. No existing guard, tolerance or gold was
+  weakened.
+
+Runtime sources, app pins, model defaults, version/tag and model publication
+are unchanged by these qualification lanes. All builds and model execution were
+hosted. Large models, arrays and SDKs remain remote; small reports are in Git.
+
+## Remaining work and safe resumption
+
+1. Read the terminal states of the existing queued runs. Review PR277's new
+   documentation-only head and pin its full SHA. Use the unchanged exact-head
+   helper below for each open PR. Merge normally only after it reports green,
+   including its settling period. Do not waive a queued check or replay model
+   calls to update a checkpoint.
+
+   ```sh
+   python3 tools/ci/wait_required_checks.py --pr 277 --sha <reviewed-final-277-sha>
+   gh pr merge 277 --merge --match-head-commit <reviewed-final-277-sha>
+   python3 tools/ci/wait_required_checks.py --pr 279 --sha f172faae997643420f546b40aaf492314e041c0c
+   gh pr merge 279 --merge --match-head-commit f172faae997643420f546b40aaf492314e041c0c
+   ```
+
+   Fetch main and inspect the actual affected push checks after integration.
+   Do not claim main green from PR checks, a release listing or a skipped model
+   job. No `ci:full`, force push, new release or consumer repin is needed.
+2. **GPU external blocker:** retain the one accepted private Kaggle version1,
+   producer `d54395596d980e6dd2913ed9f12498cde217128d`. The last bounded provider
+   observation at01:19:36 UTC was queued, without device allocation or a model
+   report. Retrieve only that attempt's small source-bound summary and needed
+   scheduler lines when terminal. Do not submit a duplicate. The exact CPU
+   operator is not yet identified; no placement correction exists. A subsequent
+   justified default-off candidate still requires ordinary/ID-driver neutrality,
+   frozen three-document IDs/text/EOS/caps/confidence and resource/placement
+   comparisons. Preserve OvisOCR2's residual and missing second-architecture
+   boundaries. [GPU handoff](../lighton-norm-residency-20261203/README.md).
+3. **PP-OCR:** broader pages/languages/backends, an independent Paddle-backbone
+   reference, actual production recognition-confidence semantics and calibration
+   remain separate work. Do not relabel detector scores or reuse the Torch
+   reference as independent Paddle proof. Keep the successful source/reference
+   bytes and all initial negative receipts.
+4. **Mobile/app:** physical devices, Androidarm64 execution, full app UI, CUDA
+   and browser execution remain unqualified. Persistent distribution of the
+   new standalone SDKs is a separate publication step; current artifacts expire
+   after90days. Preserve supplying notices and the no-bundled-database boundary.
+5. **MoGe-3:** original Microsoft numerical comparison and a frozen geometry
+   evaluation protocol remain open within M0. Then implement the documented
+   native FP32 converter/dense graph, sparse CPU refinement/camera recovery,
+   measured Metal acceleration and actual CrispMesh reconstruction comparison
+   in M1–M5. Retain all support classes, topology and camera conventions; do not
+   promote from plausible images, tensor cosine, file size or third-party MPS
+   execution alone.
+
+Keep work isolated, unrelated vendor work intact, heavyweight execution hosted,
+and private environment/access continuity outside Git. Existing evidence should
+be reused rather than rerun for reporting.

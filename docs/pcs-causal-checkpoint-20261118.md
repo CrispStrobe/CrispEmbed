@@ -1,5 +1,11 @@
 # PCS causal diagnostic checkpoint — 18 November 2026
 
+> Historical checkpoint: the later [PCS root-cause and mixed-default result](pcs-quality-root-cause.md)
+> supersedes pending/unresolved claims below. The old artifact's negative results
+> remain valid. Current `pcs` is the strictly gated mixed-precision artifact;
+> preserving this historical evidence does not require another model run.
+
+
 Status (20 November 2026): superseded — root cause in [pcs-quality-root-cause.md](pcs-quality-root-cause.md).
 Original status: diagnostic work stopped at the user's final checkpoint. PCS remained
 quality-negative. No production weights, production PCS source, dependency

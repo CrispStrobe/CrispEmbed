@@ -1,3 +1,17 @@
+## MoGe-3 supported-profile Apple execution — 3 December 2026
+
+Pinned ViT-L FP32/1,200 tokens/256×192 on actual MPS completes0/1/3 refinement
+steps. Observed sequential forward-plus-camera times are6.478/28.120/29.216s; shared warmup
+and kernel caches prevent interpreting them as a speed comparison. MPS driver
+allocations after each are2,323,693,568/3,372,105,728/3,437,461,504B; process
+peak RSS3,264,217,088B. All49,152 pixels have supported positive finite depth.
+Camera least-squares is CPU. The
+[source-bound report](tests/results/moge3/apple-supported-profile-20261203.json)
+retains weights/source/input/camera identities and limits. These are bounded
+third-party complete-model measurements, not native ggml/Metal performance,
+original-source parity, broader quality or improved reconstruction. The earlier
+64-token profile is smoke-only, below the checkpoint range.
+
 ## PP-OCRv6 Vulkan recognition (24 November 2026)
 
 Five generated German and English line crops were checked against their

@@ -94,6 +94,9 @@ only small reports were downloaded locally. No local heavy work was performed.
 
 
 The coordinator separately reports [actual CrispSorter app-module run47006062939](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006062939),
-21/21 controls at coordinator source `e316f1a5a`; its dedicated receipt is being
-integrated separately. That complements this lane's actual native C API and pin
+21/21 controls at executed source
+`14c4b81684cb03d329900e997c341fd66f05c190`; the
+[dedicated receipt](../../../tests/results/releases/crispsorter-01721-consumer-20261203.json)
+records that execution. Coordinator `e316f1a5a` recorded the receipt and did not
+execute that run. That complements this lane's actual native C API and pin
 checks without establishing app UI or physical-device qualification.

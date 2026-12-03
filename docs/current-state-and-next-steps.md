@@ -1,5 +1,61 @@
 # CrispMath and CrispEmbed: current state and executable lanes
 
+## Current entry — 3 December 2026
+
+See the [actual-results and resumption handoff](validation/qualification-20261203/STATUS.md)
+for current qualified scopes, exact PR integration states and hosted queue blockers.
+
+This entry supersedes the older dated status sections below; their source-bound
+results and negative gates remain historical evidence. Baseline main is
+`bb0e7a7eb5d1315c9baa4941bd5e5a09415653b3`. Published
+[v0.17.21](https://github.com/CrispStrobe/CrispEmbed/releases/tag/v0.17.21)
+uses tag source `e93b58b89dfcf1919097360812c3e40a42b5fe81` and lists16 assets.
+A release listing is not independent consumer qualification.
+
+- **PCS:** resolved by mixed-precision artifact selection inPR266, shipped in
+  v0.17.20. Current `pcs` and q8_0 are strictly gated at67/67 across all four
+  heads and6/6 decoded. The old q4_k-imatrix artifact retains its recorded,
+  SHA-bound loss. [Root cause](pcs-quality-root-cause.md),
+  [selection](../tests/results/pcs/mixed-q4-selection-20261120.json).
+  The earlier "missing payload/unresolved PCS" handoffs are dated history.
+- **PP-OCRv6:** corrected tiny horizontal strides and ordered Vulkan graphs
+  shipped in v0.17.21. Recognition crops pass the recorded Windows hardware
+  panel. The [bounded CPU qualification](validation/ppocrv6-qualification-20261203/README.md)
+  now passes corrected tiny stage/actual graph references, exact line decoding
+  and two production-default pages. Receipt CER0.022113/WER0.171429 and all
+  decoded errors are retained. Production recognition confidence remains-1;
+  diagnostic original CTC comparisons do not establish calibration. Independent
+  Paddle-backbone and broader corpus/platform qualification remain separate.
+- **Consumers:** live CrispSorter main `169de567573d50ff4c2e1ad7cdbba57ce3a07dd6`
+  already pins runtime0.17.21 in `scripts/crispembed-runtime-lock.json`.
+  All16 released payload identities and strict PCS C API consumers now pass on
+  Linux/macOS/Windows in [release qualification](validation/release-mobile-20261203/README.md).
+  The actual app-module consumer also passes21/21 retained controls in
+  [47006062939](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006062939).
+  No app repin is needed. Complete app UI and physical-device behavior remain
+  unqualified.
+- **Completed integration:** PR235/236, PCS PR260/266 and release PR275 are
+  merged. The old pending worksheet merge steps are archived in
+  [closed checkpoints](closed-worksheet-checkpoints.md). Unlimited-OCR-2 fused
+  decoding is default-on with an opt-out and recorded exact paired results.
+- **Still gated:** OvisOCR2 GPU confidence/default and second-architecture
+  qualification; broader LightOn quality; new GPU residency candidates;
+  physical-device Arabic SDK execution and persistent SDK distribution;
+  MoGe-3 native inference/reconstruction. Standalone Arabic packages pass full
+  ABI3 and extracted-package consumers on iOS Simulator and Android emulator.
+  MoGe-3's pinned third-party Apple depth graph passes the1,200-token profile
+  with0/1/3 refinement steps; [native M1–M5](moge3.md) remain pending.
+  Current source inspection must locate the actual remaining GPU fallback:
+  the earlier "final norm" description is a hypothesis, not a confirmed node.
+
+The [active qualification table](../PLAN.md#active-qualification-continuation--3-december-2026)
+claims isolated PP-OCR, release/mobile and GPU source lanes plus roadmap/MoGe
+coordination. All heavyweight execution is hosted. No release, model publication,
+consumer repin or default promotion follows from source preparation. Actual source-bound results and the single GPU admission blocker are linked in
+that table. Keep execution evidence separate from exact-head PR integration;
+do not repeat consumed panels or completed captures to refresh a checkpoint.
+
+
 ## Native spaCy W7 completion — 18 November 2026
 
 The [paired completion](validation/native-spacy-w7-20261118/completion-20261118/paired-completion.json)
