@@ -1,0 +1,190 @@
+{
+  "app": "169de567573d50ff4c2e1ad7cdbba57ce3a07dd6",
+  "embed": "e93b58b89dfcf1919097360812c3e40a42b5fe81",
+  "checks": [
+    {
+      "name": "test images rendered legibly (ink height px)",
+      "pass": true,
+      "detail": "(46, 30)"
+    },
+    {
+      "name": "tag v0.17.21 is the pinned commit",
+      "pass": true,
+      "detail": "e93b58b89dfcf1919097360812c3e40a42b5fe81"
+    },
+    {
+      "name": "app runtime lock",
+      "pass": true,
+      "detail": "0.17.21"
+    },
+    {
+      "name": "app mobile lock",
+      "pass": true,
+      "detail": "e93b58b89dfc"
+    },
+    {
+      "name": "fresh install hash-verified",
+      "pass": true,
+      "detail": "inux-x86_64.tar.gz\", \"version\": \"0.17.21\", \"source_commit\": \"e93b58b89dfcf1919097360812c3e40a42b5fe81\", \"sha256\": \"23be24dc94ab00f34ca2e1f406c54ea477de4aeedf138a6c63460c609a92d09e\", \"bytes\": 19113253}"
+    },
+    {
+      "name": "desktop provisioning branch unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "library build+link (crispembed-license-api)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "probe exit",
+      "pass": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "library load + embedding",
+      "pass": true,
+      "detail": "384"
+    },
+    {
+      "name": "model_license_info: restricted, own SPDX",
+      "pass": true,
+      "detail": "['posformer-crohme', 'cc-by-nc-sa-3.0', True]"
+    },
+    {
+      "name": "app licence info matches native SPDX",
+      "pass": true,
+      "detail": "{'label': 'CC-BY-NC-SA-3.0', 'requires_consent': True, 'spdx': 'cc-by-nc-sa-3.0'}"
+    },
+    {
+      "name": "'all' rejected",
+      "pass": true,
+      "detail": "resolve_model_accepting needs one exact licence tag, got 'all'"
+    },
+    {
+      "name": "'*' rejected",
+      "pass": true,
+      "detail": "resolve_model_accepting needs one exact licence tag, got '*'"
+    },
+    {
+      "name": "native gate refuses without acceptance",
+      "pass": true,
+      "detail": "could not resolve model 'posformer-crohme'"
+    },
+    {
+      "name": "one model's SPDX does not unlock another",
+      "pass": true,
+      "detail": "could not resolve model 'splade-v3'"
+    },
+    {
+      "name": "nothing downloaded before consent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "app refuses OCR without consent",
+      "pass": true,
+      "detail": "Model \"posformer-crohme\" carries a CC-BY-NC-SA-3.0 license that must be accepted before download/use. Accept it by setting CRISPSORTER_ACCEPT_MODEL_LICENSE=1 (or CRISPSORTER_ACCEPT_MODEL_LICENSE=\"posformer-crohme\"), passing --accept-license"
+    },
+    {
+      "name": "consent is per model (texo-distill still refused)",
+      "pass": true,
+      "detail": "Model \"texo-distill\" carries a AGPL-3.0 license that must be accepted before download/use. Accept it by setting CRISPSORTER_ACCEPT_MODEL_LICENSE=1 (or CRISPSORTER_ACCEPT_MODEL_LICENSE=\"texo-distill\"), passing --accept-license on the CLI, or"
+    },
+    {
+      "name": "consented posformer-crohme OCR: formula LaTeX matches (CER<=0.2)",
+      "pass": true,
+      "detail": "'x + y = 3' cer=0.00"
+    },
+    {
+      "name": "printed-text OCR (parseq, apache-2.0) matches (CER<=0.2, spaces ignored)",
+      "pass": true,
+      "detail": "'Invoicedue2026' cer=0.00"
+    },
+    {
+      "name": "CRISPEMBED_ACCEPT_LICENSE never set",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "completed": true,
+  "math_fn_sha": "9a5bacd8656bb0f10a6b16e2b54529a9d0200dbb47b6bc057124be4605c54b08",
+  "version": "0.17.21",
+  "adapter_source_sha256": "fb969768b16378a2d2243b4b7867649dfc69bda96397635c8d66942ebbf6bb62",
+  "frozen_original_script_sha256": "4d02e537a60acb74a0420f08290ebb57a795430c04a18c83142b374d1bf4a7bb",
+  "rustc_version": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "rustup_bootstrap_sha256": "d890e2fef6fa991b19cde2e608199bc1dca4e37f41f884edf8849ff693048de6",
+  "cargo_lock_sha256": "0318f43b5aa5c5ea07ac9e54c3a0eaa109f2cb6e0e65bf2f1cc8fb6c4c3894a6",
+  "rendered_inputs_sha256": {
+    "formula.png": "68d46df70dc61ce06d4419f6710ec64a1e106a33b7cc7e29094253a2f4068554",
+    "textline.png": "3644dac1ec5a49412301903879da488395644377e076ff7687026878ee434d68"
+  },
+  "app_module_sha256": {
+    "src-tauri/src/index/license_consent.rs": "f9961d0e1edd48970641107a8f5c12fac9b49df03ccfc35631598d85d6354f72",
+    "src-tauri/src/model_cache.rs": "9b77926934f5248bebbf49e66738b8b48a82bca22c32f1b328b5ff9f2fe0c61f",
+    "src-tauri/src/operation_log.rs": "bdbd706703fc67e44da7c7ce71866324719d104bacd082449551523d0d290c87"
+  },
+  "probe": {
+    "accepting_all": {
+      "err": "resolve_model_accepting needs one exact licence tag, got 'all'"
+    },
+    "accepting_star": {
+      "err": "resolve_model_accepting needs one exact licence tag, got '*'"
+    },
+    "app_info": {
+      "label": "CC-BY-NC-SA-3.0",
+      "requires_consent": true,
+      "spdx": "cc-by-nc-sa-3.0"
+    },
+    "app_install_with_consent": {
+      "ok": "${TASK_SCRATCH}/cache/posformer-crohme-q8_0.gguf"
+    },
+    "app_other_model": {
+      "err": "Model \"texo-distill\" carries a AGPL-3.0 license that must be accepted before download/use. Accept it by setting CRISPSORTER_ACCEPT_MODEL_LICENSE=1 (or CRISPSORTER_ACCEPT_MODEL_LICENSE=\"texo-distill\"), passing --accept-license on the CLI, or confirming the prompt in the GUI."
+    },
+    "app_with_consent": {
+      "ok": "x + y = 3"
+    },
+    "app_without_consent": {
+      "err": "Model \"posformer-crohme\" carries a CC-BY-NC-SA-3.0 license that must be accepted before download/use. Accept it by setting CRISPSORTER_ACCEPT_MODEL_LICENSE=1 (or CRISPSORTER_ACCEPT_MODEL_LICENSE=\"posformer-crohme\"), passing --accept-license on the CLI, or confirming the prompt in the GUI."
+    },
+    "dim": 384,
+    "downloaded_after_refusal": false,
+    "downloaded_before_consent": false,
+    "emb_ok": true,
+    "env_accept_set": false,
+    "env_accept_set_after": false,
+    "native_info": [
+      "posformer-crohme",
+      "cc-by-nc-sa-3.0",
+      true
+    ],
+    "native_plain": {
+      "err": "could not resolve model 'posformer-crohme'"
+    },
+    "native_wrong_model": {
+      "err": "could not resolve model 'splade-v3'"
+    },
+    "other_downloaded": false,
+    "text_ocr": "Invoicedue2026"
+  },
+  "hosted_run_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006062939",
+  "hosted_source_commit": "14c4b81684cb03d329900e997c341fd66f05c190",
+  "artifact": {
+    "id": 15673691289,
+    "sha256": "7d4aa71ace2334ee7a9e7a7951dd850e83dcdefeda8a1f94e997f96d88a5b1ea",
+    "bytes": 7103
+  },
+  "raw_report_sha256": "fbe7aadd3b43a08dd8a8bd6e582dc140e38f42e99ab35244f1e13b98998ed10f",
+  "redactions": [
+    "Task-owned scratch/cache prefix replaced with ${TASK_SCRATCH}; raw report retained in hosted artifact."
+  ],
+  "limits": [
+    "Thin probe executes current app modules and checked desktop provisioning branch; not the full Tauri UI.",
+    "Linux x86_64 CPU only; desktop native consumers on other platforms have separate receipts.",
+    "Embedding check covers the existing384-dimension/nonzero consumer contract, not original-model numerical parity.",
+    "Existing CER<=0.2 contracts retained; both actual OCR results have CER0.0.",
+    "No app/runtime/model default, release pin or publication changed."
+  ]
+}

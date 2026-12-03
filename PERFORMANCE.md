@@ -1,7 +1,7 @@
 ## MoGe-3 supported-profile Apple execution — 3 December 2026
 
 Pinned ViT-L FP32/1,200 tokens/256×192 on actual MPS completes0/1/3 refinement
-steps. Observed sequential process times are6.478/28.120/29.216s; shared warmup
+steps. Observed sequential forward-plus-camera times are6.478/28.120/29.216s; shared warmup
 and kernel caches prevent interpreting them as a speed comparison. MPS driver
 allocations after each are2,323,693,568/3,372,105,728/3,437,461,504B; process
 peak RSS3,264,217,088B. All49,152 pixels have supported positive finite depth.

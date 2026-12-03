@@ -1,3 +1,18 @@
+## 3 December 2026 — current CrispSorter modules with released v0.17.21
+
+[Hosted47006062939](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006062939)
+passes21/21 retained app-module consumer controls at immutable CrispSorter
+`169de567573d50ff4c2e1ad7cdbba57ce3a07dd6` and release source
+`e93b58b89dfcf1919097360812c3e40a42b5fe81`. The app runtime/mobile locks
+already select0.17.21. Its own verifier accepts a freshly downloaded Linux
+archive; actual Rust app licence-consent/cache/formula modules load that shipped
+runtime, reject broad and wrong-model acceptance, perform a384-dimensional
+embedding call, and read formula/text with CER0.0 under unchanged contracts.
+The [receipt](tests/results/releases/crispsorter-01721-consumer-20261203.json)
+records all21 checks, module/source hashes, Rust/bootstrap/Cargo.lock identities
+and original artifact digest. No app UI, cross-platform app, original-model
+numerical parity, new runtime or automatic repin/publication is claimed.
+
 ## 3 December 2026 — MoGe-3 complete Apple reference evaluation
 
 [Actual47004775887](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47004775887)

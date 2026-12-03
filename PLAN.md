@@ -35,6 +35,14 @@ confidence with explicit detector and recognizer provenance.
 
 ## MoGe-3 native geometry runtime — 20 November 2026
 
+Bounded M0 complete-model execution now passes on actual Apple MPS at the
+checkpoint-supported1,200-token lower budget, FP32,256×192,0/1/3 refinement
+steps. All569 depth tensors load strictly; depth/points/masks/cameras and memory
+are retained in the [actual receipt](tests/results/moge3/apple-supported-profile-20261203.json).
+This is third-party reference execution, not native ggml, original-Microsoft
+numerical parity or improved mesh quality. M1–M5 remain pending; the earlier
+64-token result is smoke-only and the macos-14 pre-execution refusal is preserved.
+
 The [MoGe-3 design and implementation plan](docs/moge3.md) adds the requested
 ViT-L ggml/Metal geometry lane for CrispMesh. Treat Apple execution as feasible
 and keep MoGe-3 an active candidate; the upstream macOS blocker is its
@@ -43,7 +51,7 @@ establish native CrispEmbed parity or reconstruction quality.
 
 | Work item | State | Next action and acceptance |
 | --- | --- | --- |
-| MoGe-3 source/design addition (`docs/moge3-runtime-plan`) | Design and source review recorded; runtime implementation and model execution pending | M0: evaluate complete ViT-L inference and freeze source/checkpoint/input/camera manifests plus initial/one/three-step outputs. Measure actual Apple backend, memory/time and reconstruction behavior. |
+| MoGe-3 source/design and M0 Apple reference | Complete third-party depth graph executed at1,200 tokens with0/1/3 steps on MPS; all569 tensors strict | M0 remaining: original-Microsoft numerical parity and reconstruction input/gold. M1: FP32 conversion/dense native graph; M2–M5 remain as designed. |
 
 Follow the plan's M0–M5 sequence: complete-model evaluation; FP32 GGUF and dense
 ggml graph; CPU sparse refiner and camera recovery; measured Metal acceleration;
@@ -54,7 +62,7 @@ upsampling maps. Rebuild topology after geometry updates and validate focal/shif
 mask and cropped-camera conventions alongside depth.
 
 The design records exact reviewed source revisions and the existing SAM library
-packaging pattern. All runtime milestones are pending. No native MoGe API,
+packaging pattern. Native M1–M5 remain pending. No native MoGe API,
 model alias, performance result, default, release or consumer pin is added by
 this documentation change.
 

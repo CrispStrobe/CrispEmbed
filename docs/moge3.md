@@ -30,7 +30,7 @@ normalized/pixel intrinsics and masks. Camera least-squares remains CPU, as in
 the upstream implementation; MPS fallback is not enabled. The native ggml port
 has not been implemented by this evaluation.
 
-| Refinement steps | Observed process wall time | MPS driver allocation after run |
+| Refinement steps | Observed forward + camera wall time | MPS driver allocation after run |
 | --- | ---: | ---: |
 |0|6.478s|2,323,693,568B|
 |1|28.120s|3,372,105,728B|
