@@ -1,6 +1,49 @@
 # December qualification: actual results and executable handoff
 
-## Integration boundary
+## Integration update — 3 December 2026
+
+All four reviewed PRs are now merged with normal owner merges after their
+exact-head checks and settling periods:
+
+| PR | Reviewed head | Green check/workflow states | Main merge |
+| --- | --- | ---: | --- |
+|276, release/mobile|`f86dd1d73ecfcb8f50d05b02bd10cee5189f913b`|37|`fcb559310ee07055813fd80fe3afd45d94aa512a`|
+|278, GPU diagnostic|`3402bc52a8c31bf31ddfc3596d66d1d985058844`|30|`2a4b6d170f4408cfb65d85bbf8730b2e66447e41`|
+|277, roadmap/app/MoGe|`ad4eeef8f75da3307dd139d88a586e4e9e1d0adf`|2|`fa983beea3691f138bce455772df97365f8d640f`|
+|279, PP-OCR|`f172faae997643420f546b40aaf492314e041c0c`|50|`7f7fb6a44ab7fe756615956581b52b884cdfca46`|
+
+Main is fetched at `7f7fb6a44ab7fe756615956581b52b884cdfca46`.
+Its production `src` tree remains
+`4dda7e688744d099db0e8b7e9190eed5a86d48b4`, identical to the starting baseline.
+Main verification is now green: [the verified receipt](main-verified.json)
+records all 13 push workflows and one scheduled OCR regression successful,
+with all 62 check/workflow states green at this exact source. The scheduled
+[OCR run47026341965](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47026341965)
+passes q8 and registry-default PCS post/pre/segmentation/casing67/67 each and
+6/6 exact decoded text. Fullstop is reached and passes67/67 predictions,
+6/6 exact token-ID fixtures and6/6 decoded cases under its existing
+case-insensitive contract. This scheduled OCR execution is kept distinct from
+the 13 push-triggered workflows. The original job-log hash and exact count lines
+are retained; no completed model run was replayed for reporting.
+
+The [earlier main admission snapshot](main-push-admission.json) remains historical.
+[Final documentation PR280](https://github.com/CrispStrobe/CrispEmbed/pull/280)
+can now complete its exact-head checks and normal owner merge. Fetch and verify
+the resulting documentation-only main commit separately.
+
+The substantive remaining qualification boundaries are the existing GPU provider
+request, broader PP-OCR/confidence, physical mobile/app/device coverage, and
+original-reference/native MoGe work. The same accepted GPU version1 was still
+queued at04:27:48 UTC, nearly four hours after submission, with no device, build
+or operator/model report. No duplicate request or new model execution was
+submitted for integration reporting.
+
+## Earlier admission checkpoint — 01:46 UTC
+
+The remainder of this section and its JSON receipt preserve the earlier queued
+states. The update above supersedes its open-PR merge instructions; those merges
+are complete. Later check states must be read from the exact source's workflows.
+
 
 The bounded qualification work is committed and pushed. PR276 (release/mobile)
 and PR278 (GPU diagnostic/handoff) are merged. PR277 (this roadmap/app/MoGe
@@ -82,25 +125,21 @@ hosted. Large models, arrays and SDKs remain remote; small reports are in Git.
 
 ## Remaining work and safe resumption
 
-1. Read the terminal states of the existing queued runs. Review PR277's new
-   documentation-only head and pin its full SHA. Use the unchanged exact-head
-   helper below for each open PR. Merge normally only after it reports green,
-   including its settling period. Do not waive a queued check or replay model
-   calls to update a checkpoint.
+1. PR276–279 are merged and source7f7fb6a44 has passed main verification.
+   Review PR280's final documentation-only head and run the unchanged exact-head
+   helper with that full SHA. Merge normally only after it reports green,
+   including its settling period. Then fetch main and inspect the resulting
+   documentation push. Do not waive queued checks or repeat model calls to
+   refresh a checkpoint. No `ci:full`, force push, release or app repin is needed.
 
    ```sh
-   python3 tools/ci/wait_required_checks.py --pr 277 --sha <reviewed-final-277-sha>
-   gh pr merge 277 --merge --match-head-commit <reviewed-final-277-sha>
-   python3 tools/ci/wait_required_checks.py --pr 279 --sha f172faae997643420f546b40aaf492314e041c0c
-   gh pr merge 279 --merge --match-head-commit f172faae997643420f546b40aaf492314e041c0c
+   python3 tools/ci/wait_required_checks.py --pr 280 --sha <reviewed-final-280-sha>
+   gh pr merge 280 --merge --match-head-commit <reviewed-final-280-sha>
    ```
 
-   Fetch main and inspect the actual affected push checks after integration.
-   Do not claim main green from PR checks, a release listing or a skipped model
-   job. No `ci:full`, force push, new release or consumer repin is needed.
 2. **GPU external blocker:** retain the one accepted private Kaggle version1,
    producer `d54395596d980e6dd2913ed9f12498cde217128d`. The last bounded provider
-   observation at01:19:36 UTC was queued, without device allocation or a model
+   observation at04:27:48 UTC was queued, without device allocation or a model
    report. Retrieve only that attempt's small source-bound summary and needed
    scheduler lines when terminal. Do not submit a duplicate. The exact CPU
    operator is not yet identified; no placement correction exists. A subsequent
