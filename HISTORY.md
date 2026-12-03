@@ -1,3 +1,17 @@
+## 3 December 2026 — MoGe-3 complete Apple reference evaluation
+
+[Actual47004775887](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47004775887)
+strictly loads569 depth tensors from immutable ViT-L checkpoint9b41b7b9… and
+executes the pinned Apple-capable LibreYOLO graph on MPS at1,200 tokens, FP32,
+256×192. All0/1/3 refinement arms complete with49,152 valid pixels, depth/points,
+masks and normalized/pixel cameras. Camera recovery is CPU. Source/input/model
+hashes, actual devices, memory and raw-array hashes are in the
+[receipt](tests/results/moge3/apple-supported-profile-20261203.json).
+The64-token smoke remains below the checkpoint's supported range, and the
+macos-14 pre-execution refusal is retained. No native runtime, original-Microsoft
+parity, full-resolution or mesh-quality result is claimed. M1–M5 remain pending.
+No runtime release, model publication or consumer default changed.
+
 ## 24 November 2026 — PP-OCRv6 Vulkan recognition
 
 PP-OCRv6 now allocates and executes its Vulkan graphs in build order. On
