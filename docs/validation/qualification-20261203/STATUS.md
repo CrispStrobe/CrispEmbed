@@ -1,6 +1,34 @@
 # December qualification: actual results and executable handoff
 
-## Integration boundary
+## Integration update — 3 December 2026
+
+All four reviewed PRs are now merged with normal owner merges after their
+exact-head checks and settling periods:
+
+| PR | Reviewed head | Green check/workflow states | Main merge |
+| --- | --- | ---: | --- |
+|276, release/mobile|`f86dd1d73ecfcb8f50d05b02bd10cee5189f913b`|37|`fcb559310ee07055813fd80fe3afd45d94aa512a`|
+|278, GPU diagnostic|`3402bc52a8c31bf31ddfc3596d66d1d985058844`|30|`2a4b6d170f4408cfb65d85bbf8730b2e66447e41`|
+|277, roadmap/app/MoGe|`ad4eeef8f75da3307dd139d88a586e4e9e1d0adf`|2|`fa983beea3691f138bce455772df97365f8d640f`|
+|279, PP-OCR|`f172faae997643420f546b40aaf492314e041c0c`|50|`7f7fb6a44ab7fe756615956581b52b884cdfca46`|
+
+Main is fetched at `7f7fb6a44ab7fe756615956581b52b884cdfca46`.
+Its production `src` tree remains
+`4dda7e688744d099db0e8b7e9190eed5a86d48b4`, identical to the starting baseline.
+Main push verification is still in progress; the completed PR gates do not
+establish main CI green. The substantive remaining qualification boundaries
+are unchanged: the existing GPU provider request, broader PP-OCR/confidence,
+physical mobile/app/device coverage, and original-reference/native MoGe work.
+The same accepted GPU version1 was still queued at01:58:26 UTC, about84 minutes
+after submission, with no device, build or operator/model report. No duplicate
+request or further model execution was submitted for integration reporting.
+
+## Earlier admission checkpoint — 01:46 UTC
+
+The remainder of this section and its JSON receipt preserve the earlier queued
+states. The update above supersedes its open-PR merge instructions; those merges
+are complete. Later check states must be read from the exact source's workflows.
+
 
 The bounded qualification work is committed and pushed. PR276 (release/mobile)
 and PR278 (GPU diagnostic/handoff) are merged. PR277 (this roadmap/app/MoGe
