@@ -15,7 +15,7 @@ claim. Existing gates and rejected alternatives remain intact.
 | --- | --- | --- |
 | PP-OCRv6 | `qual/ppocrv6-20261203` | Corrected tiny activation reference, declared full-page corpus, decoded/error and detector/recognizer confidence evidence with immutable sources |
 | Release consumers and Arabic mobile | `qual/release-mobile-20261203` | v0.17.21 release-byte/installed-consumer controls and standalone Arabic iOS/Android package/consumer evidence; report unsupported platform boundaries |
-| GPU residency | `perf/gpu-residency-20261203` | Gated LightOn final-norm placement improvement, unchanged frozen outputs and measured fallback/resource controls; preserve unresolved Ovis residual/default boundary |
+| GPU residency | `perf/gpu-residency-20261203` | Identify the actual CPU-fallback operator before proposing a default-off placement correction; preserve exact outputs and unresolved Ovis residual/default boundary |
 | Roadmap reconciliation and MoGe-3 | `coord/qualification-20261203` | Current-state precedence and closed-task corrections; complete-model M0 reference/input/source protocol and actual hosted evaluation or precise external blocker |
 
 Canonical PCS diagnosis is resolved by the mixed-precision artifact shipped

@@ -75,6 +75,11 @@ kernels. A native CrispEmbed port would use ggml's Metal backend directly.
 These are implementation references, not new production dependencies. No port
 was executed as part of this planning change.
 
+The exact original smoke and supported-profile ZIPs were authenticated and
+retained without inference in [preservation run47007739697](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47007739697).
+The two public receipts record nested-original hashes, outer artifact IDs/digests
+and expiry2027-03-03. No local tensor/model download was needed.
+
 ## Source baseline
 
 The design review used the following source revisions. They identify the

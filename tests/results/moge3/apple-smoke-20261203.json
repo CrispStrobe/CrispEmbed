@@ -710,5 +710,13 @@
     "native_ggml_qualified": false,
     "mesh_quality_qualified": false,
     "timing_limit": "Sequential0/1/3 steps share warmup and kernel caches; these are observations, not comparative performance claims."
+  },
+  "raw_byte_preservation": {
+    "run": 47007739697,
+    "artifact": 15673543672,
+    "outer_zip_sha256": "01b5c1d48264baccf62f47bcf18d0e36ffb2b49468dde036a72541d797568f73",
+    "outer_zip_bytes": 3826587,
+    "expires_at": "2027-03-03T00:59:15Z",
+    "scope": "Authenticated original ZIP nested unchanged; no inference or quality promotion"
   }
 }
