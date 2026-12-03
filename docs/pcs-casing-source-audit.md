@@ -1,5 +1,11 @@
 # PCS main-gate casing failure and future capture
 
+> Historical checkpoint: the later [PCS root-cause and mixed-default result](pcs-quality-root-cause.md)
+> supersedes pending/unresolved claims below. The old artifact's negative results
+> remain valid. Current `pcs` is the strictly gated mixed-precision artifact;
+> preserving this historical evidence does not require another model run.
+
+
 Main `be20e49797c68c4a9fcc765d2f3b719257b48580` is **not CI green**.
 The [retained punctuation job](https://github.com/CrispStrobe/CrispEmbed/actions/runs/44247044277/job/134608391665)
 passes post/pre/segmentation decisions 67/67 each, but casing is 66/67 and

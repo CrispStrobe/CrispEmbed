@@ -1,5 +1,47 @@
 # CrispMath and CrispEmbed: current state and executable lanes
 
+## Current entry — 3 December 2026
+
+This entry supersedes the older dated status sections below; their source-bound
+results and negative gates remain historical evidence. Baseline main is
+`bb0e7a7eb5d1315c9baa4941bd5e5a09415653b3`. Published
+[v0.17.21](https://github.com/CrispStrobe/CrispEmbed/releases/tag/v0.17.21)
+uses tag source `e93b58b89dfcf1919097360812c3e40a42b5fe81` and lists16 assets.
+A release listing is not independent consumer qualification.
+
+- **PCS:** resolved by mixed-precision artifact selection inPR266, shipped in
+  v0.17.20. Current `pcs` and q8_0 are strictly gated at67/67 across all four
+  heads and6/6 decoded. The old q4_k-imatrix artifact retains its recorded,
+  SHA-bound loss. [Root cause](pcs-quality-root-cause.md),
+  [selection](../tests/results/pcs/mixed-q4-selection-20261120.json).
+  The earlier "missing payload/unresolved PCS" handoffs are dated history.
+- **PP-OCRv6:** corrected tiny horizontal strides and ordered Vulkan graphs
+  shipped in v0.17.21. Recognition crops pass the recorded Windows hardware
+  panel; representative full-page quality, corrected activation references and
+  recognition-confidence qualification remain separate. Detector confidence
+  must not be relabeled as recognition confidence.
+- **Consumers:** live CrispSorter main `169de567573d50ff4c2e1ad7cdbba57ce3a07dd6`
+  already pins runtime0.17.21 in `scripts/crispembed-runtime-lock.json`.
+  The current lane verifies the published assets and installed APIs; no app
+  repin is needed simply because older prose still says0.17.19/0.17.20.
+- **Completed integration:** PR235/236, PCS PR260/266 and release PR275 are
+  merged. The old pending worksheet merge steps are archived in
+  [closed checkpoints](closed-worksheet-checkpoints.md). Unlimited-OCR-2 fused
+  decoding is default-on with an opt-out and recorded exact paired results.
+- **Still gated:** OvisOCR2 GPU confidence/default and second-architecture
+  qualification; broader LightOn quality; new GPU residency candidates;
+  Arabic standalone mobile packages; MoGe-3 native inference/reconstruction.
+  Current source inspection must locate the actual remaining GPU fallback:
+  the earlier "final norm" description is a hypothesis, not a confirmed node.
+
+The [active qualification table](../PLAN.md#active-qualification-continuation--3-december-2026)
+claims isolated PP-OCR, release/mobile and GPU source lanes plus roadmap/MoGe
+coordination. All heavyweight execution is hosted. No release, model publication,
+consumer repin or default promotion follows from source preparation. Current
+reports will be added when actual hosted runs finish; do not repeat consumed
+linguistic panels or completed captures to refresh a checkpoint.
+
+
 ## Native spaCy W7 completion — 18 November 2026
 
 The [paired completion](validation/native-spacy-w7-20261118/completion-20261118/paired-completion.json)

@@ -2,10 +2,11 @@
 
 Start with the [current cross-repository state](docs/current-state-and-next-steps.md),
 [executable next-agent handoff](docs/next-agent-handoff.md), and [PLAN](PLAN.md).
-The 12 November checkpoint records published CrispEmbed v0.17.19, the separate
-CrispMath source pin, and the failed LightOn4B provisional floors. Historical
-results and gates remain source-bound; a published runtime or component result
-does not qualify an experimental model or upgrade the app.
+The 3 December entry records published CrispEmbed v0.17.21, the repaired PCS
+mixed-precision default, PP-OCRv6 fixes, and current qualification lanes. Older
+12 November release/app-pin and unresolved-PCS statements are dated evidence.
+Historical negative gates remain source-bound; a published runtime or component
+result does not qualify every experimental model or upgrade an app automatically.
 
 [The 3 November handoff](docs/handoff-2026-11-03.md) remains the entry for the
 broader roadmap. PLAN contains open work; completed evidence belongs in HISTORY,

@@ -1,5 +1,11 @@
 # PCS final checkpoint and handoff
 
+> Historical checkpoint: the later [PCS root-cause and mixed-default result](pcs-quality-root-cause.md)
+> supersedes pending/unresolved claims below. The old artifact's negative results
+> remain valid. Current `pcs` is the strictly gated mixed-precision artifact;
+> preserving this historical evidence does not require another model run.
+
+
 Status (20 November 2026): superseded by [pcs-quality-root-cause.md](pcs-quality-root-cause.md).
 Original status: **unresolved PCS casing failure; no production fix or main-green closure**.
 This checkpoint stops new experiments, model runs, builds and broad sweeps.
