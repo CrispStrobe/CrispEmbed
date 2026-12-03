@@ -92,3 +92,33 @@ The prepared ID driver remains uncompiled/unlinked; CPU controls, actual generat
 IDs/EOS/caps, confidence comparisons, zero CPU graph nodes and any speed claim
 are pending. No placement/runtime fix has been implemented, no default changed,
 and neither LightOn nor OvisOCR2 adoption is qualified by this preparation.
+
+## OvisOCR2 residual assessment (existing evidence only)
+
+The existing [precision receipt](../../../tests/results/qwen35-ocr/ovisocr2-gpu-precision.json)
+is pinned to `26cd56a88165b098a5b3f5292b5b187178dfc167`. Both its T4 and P100
+requests were actually served Tesla T4/compute75. Each of the three-case GPU
+precision arms preserves IDs, text and stop status, but the confidence residual
+is not closed:
+
+| Arm | Maximum confidence absolute drift vs frozen CPU |
+| --- | ---: |
+| GPU baseline | 0.001491010 |
+| GPU F32 vision | 0.001491010 |
+| GPU F32 decoder | 0.001109123 |
+| GPU F32 vision + decoder | 0.001109123 |
+| That receipt's ggml CPU arm | 0.000067831 |
+
+These are retained-panel measurements, not new execution at current source.
+Do not substitute a different historical CPU panel's smaller drift figure.
+F32 decoder matrices reduce the residual without a decoded benefit on these
+cases. Per-op decoder residual attribution, independent second-architecture
+execution, Metal/Vulkan qualification and a separate default decision remain.
+Device-side selection also needs its own declared IDs/text/stops/confidence
+comparison. This lane starts no additional Ovis GPU workload while the single
+LightOn probe awaits admission and changes no Ovis/default/precision setting.
+
+A future zero-CPU-node result applies only to the scheduled ggml graphs. Existing
+host image preparation, projector preparation and token/confidence selection
+must still be reported; a graph-node count cannot establish end-to-end GPU-only
+execution or decoded quality.
