@@ -4,7 +4,8 @@
 // test-paddleocr-vl-run --model M.gguf --image I.png [--task ocr|table|formula|chart|spotting|seal]
 //                       [--max-tokens N] [--threads N] [--repeat N] [--plain-greedy 0|1]
 //
-// --plain-greedy 1 (default) disables the wrapper's no-repeat-ngram/penalties so
+// --plain-greedy 1 (default) disables the wrapper's no-repeat-ngram/penalties (for
+// PaddleOCR-VL via CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0 before init) so
 // the decode is the original model.generate(do_sample=False). Pass 0 to measure
 // the production defaults separately. Preprocessing/position/template gates are
 // read from the environment exactly as in production
@@ -12,9 +13,11 @@
 #include "qwen2vl_ocr.h"
 #include "core/clean_exit.h"
 #include "core/env_gate.h"
+#include "core/env_value.h"
 #include "stb_image.h"
 
 #include <chrono>
+#include <cstdlib>
 #include <cstdio>
 #include <iomanip>
 #include <iostream>
@@ -130,6 +133,16 @@ static int crispembed_test_main(int argc, char ** argv) {
         for (int c = 0; c < 3; ++c) rgb[i * 3 + c] = raw[i * 4 + c]; // PIL convert("RGB") drops alpha.
     stbi_image_free(raw);
 
+    // qwen2vl_ocr_set_generation_params is TeleOCR-only; PaddleOCR-VL reads its
+    // no-repeat-ngram (wrapper default 3) from the environment at init, so plain
+    // greedy must be requested there. Run 47154131370 and earlier did not do this.
+    if (plain_greedy) {
+#ifdef _WIN32
+        _putenv_s("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM", "0");
+#else
+        setenv("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM", "0", 1);
+#endif
+    }
     const auto started = std::chrono::steady_clock::now();
     qwen2vl_ocr_context * ctx = qwen2vl_ocr_init(model.c_str(), threads);
     const double load_ms =
@@ -144,7 +157,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         return 1;
     }
     qwen2vl_ocr_set_max_tokens(ctx, max_tokens);
-    if (plain_greedy) qwen2vl_ocr_set_generation_params(ctx, 1.0f, 0.0f, 0.0f, 0);
+    if (plain_greedy) qwen2vl_ocr_set_generation_params(ctx, 1.0f, 0.0f, 0.0f, 0); // TeleOCR only; 0 elsewhere
 
     std::vector<double> times;
     std::vector<std::string> runs;
@@ -188,7 +201,10 @@ static int crispembed_test_main(int argc, char ** argv) {
     out << std::setprecision(12) << first.substr(0, first.size() - 1) << ",\"engine\":\"crispembed-native\""
         << ",\"task\":" << quote(task) << ",\"prompt\":" << quote(effective_prompt ? effective_prompt : "")
         << ",\"max_tokens\":" << max_tokens << ",\"effective_max_tokens\":" << effective_max
-        << ",\"plain_greedy\":" << (plain_greedy ? "true" : "false")
+        << ",\"plain_greedy\":" << (plain_greedy ? "true" : "false") << ",\"no_repeat_ngram_env\":"
+        << quote(core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")
+                     ? core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")
+                     : "")
         << ",\"device\":" << quote(core_env::on("QWEN2VL_OCR_FORCE_CPU") ? "cpu" : "auto") << ",\"threads\":" << threads
         << ",\"gates\":{\"preproc\":" << (core_env::on("CRISPEMBED_PADDLEOCR_VL_PREPROC") ? "true" : "false")
         << ",\"interp_pos\":" << (core_env::on("CRISPEMBED_PADDLEOCR_VL_INTERP_POS") ? "true" : "false")
