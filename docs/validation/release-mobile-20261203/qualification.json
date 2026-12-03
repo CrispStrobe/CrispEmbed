@@ -1,0 +1,259 @@
+{
+  "schema": "crispembed.release-mobile.qualification.v1",
+  "status": "All assigned bounded domains qualified; no runtime/app/release/default change.",
+  "release_source": "e93b58b89dfcf1919097360812c3e40a42b5fe81",
+  "PR": 276,
+  "heads": {
+    "initial_PR_head": "7895f4c4b4af3da205a5c168aab9795165605bcb",
+    "initial_actual_PR_merge": "388b33b7b362aa37b8b8aa59b8a5a0bc814350e1",
+    "ios_corrected": "4b6c45f6b878c2fbad560e853a8021a5becb0b4d",
+    "android_corrected": "59b465a03dda2bbedebe9a2a0f3af1162470a990"
+  },
+  "common_immutable_source_objects": {
+    "src": {
+      "initial_PR_head": "4dda7e688744d099db0e8b7e9190eed5a86d48b4",
+      "initial_actual_PR_merge": "4dda7e688744d099db0e8b7e9190eed5a86d48b4",
+      "ios_corrected": "4dda7e688744d099db0e8b7e9190eed5a86d48b4",
+      "android_corrected": "4dda7e688744d099db0e8b7e9190eed5a86d48b4"
+    },
+    "tools/arabic_morph": {
+      "initial_PR_head": "0180fef24c348e69b8fc3fb37606fad5fb0be7ac",
+      "initial_actual_PR_merge": "0180fef24c348e69b8fc3fb37606fad5fb0be7ac",
+      "ios_corrected": "0180fef24c348e69b8fc3fb37606fad5fb0be7ac",
+      "android_corrected": "0180fef24c348e69b8fc3fb37606fad5fb0be7ac"
+    },
+    "tests/test_arabic_morph.cpp": {
+      "initial_PR_head": "90f53637c9f4d032f387a42d383bd9f6430c0944",
+      "initial_actual_PR_merge": "90f53637c9f4d032f387a42d383bd9f6430c0944",
+      "ios_corrected": "90f53637c9f4d032f387a42d383bd9f6430c0944",
+      "android_corrected": "90f53637c9f4d032f387a42d383bd9f6430c0944"
+    },
+    "tests/arabic_morph_bin_fixture.h": {
+      "initial_PR_head": "7f8dba2b178f5e6c736932d947c0d32cd136755f",
+      "initial_actual_PR_merge": "7f8dba2b178f5e6c736932d947c0d32cd136755f",
+      "ios_corrected": "7f8dba2b178f5e6c736932d947c0d32cd136755f",
+      "android_corrected": "7f8dba2b178f5e6c736932d947c0d32cd136755f"
+    },
+    "tests/arabic_morph_disambig_fixture.h": {
+      "initial_PR_head": "2d53ecba5a2ead5f6be626958938d3c5c4b8caa0",
+      "initial_actual_PR_merge": "2d53ecba5a2ead5f6be626958938d3c5c4b8caa0",
+      "ios_corrected": "2d53ecba5a2ead5f6be626958938d3c5c4b8caa0",
+      "android_corrected": "2d53ecba5a2ead5f6be626958938d3c5c4b8caa0"
+    },
+    "tests/arabic_morph_sdk_consumer.c": {
+      "initial_PR_head": "34f25b0bc255b6db835b50a3f7c3b239d646d213",
+      "initial_actual_PR_merge": "34f25b0bc255b6db835b50a3f7c3b239d646d213",
+      "ios_corrected": "34f25b0bc255b6db835b50a3f7c3b239d646d213",
+      "android_corrected": "34f25b0bc255b6db835b50a3f7c3b239d646d213"
+    },
+    "tools/ci-heavy/release_01721_consumer.py": {
+      "initial_PR_head": "2164c87d7dd0ab9240966d4e5defc04ee2e6dda3",
+      "initial_actual_PR_merge": "2164c87d7dd0ab9240966d4e5defc04ee2e6dda3",
+      "ios_corrected": "2164c87d7dd0ab9240966d4e5defc04ee2e6dda3",
+      "android_corrected": "2164c87d7dd0ab9240966d4e5defc04ee2e6dda3"
+    },
+    "tools/ci-heavy/release_01721_pins.json": {
+      "initial_PR_head": "2e94011d6a86030062dcff27266411a87c4abc92",
+      "initial_actual_PR_merge": "2e94011d6a86030062dcff27266411a87c4abc92",
+      "ios_corrected": "2e94011d6a86030062dcff27266411a87c4abc92",
+      "android_corrected": "2e94011d6a86030062dcff27266411a87c4abc92"
+    }
+  },
+  "source_scope": {
+    "release_consumers": "Same consumer script/pins and released bytes across corrections; successful calls retained without repeats.",
+    "ios_correction": "Only locate actual CMake .app executable and record hash/layout.",
+    "android_correction": "Only bundle supplying NDK notices for statically linked libc++; C API/contract/consumer sources unchanged."
+  },
+  "runs": {
+    "initial": 47004163939,
+    "ios": 47006064723,
+    "android": 47006637505,
+    "retained_core7": 45378347273
+  },
+  "domains": {
+    "asset_readback": {
+      "existing_core": 7,
+      "new_remaining": 9,
+      "total": 16,
+      "passed": true
+    },
+    "app_pin": {
+      "app_source": "169de567573d50ff4c2e1ad7cdbba57ce3a07dd6",
+      "version": "0.17.21",
+      "locked_asset_count": 8,
+      "identities_exact": true
+    },
+    "desktop": {
+      "linux": {
+        "post": 67,
+        "pre": 67,
+        "seg": 67,
+        "cap": 67,
+        "decoded": 6
+      },
+      "macos": {
+        "post": 67,
+        "pre": 67,
+        "seg": 67,
+        "cap": 67,
+        "decoded": 6
+      },
+      "windows": {
+        "post": 67,
+        "pre": 67,
+        "seg": 67,
+        "cap": 67,
+        "decoded": 6
+      }
+    },
+    "ios": {
+      "passed": true,
+      "execution": {
+        "target": "iOS arm64 Simulator",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-2",
+        "full_synthetic_contract": true,
+        "installed_archive_C_consumer": true,
+        "device_arm64": "build only"
+      },
+      "SDK": {
+        "name": "crispembed-arabic-morph-ios-xcframework.tar.gz",
+        "sha256": "274d1926abc8694a2dd5c26484ffa80ace297f1ce7deb99cf9996f7940321fd5",
+        "bytes": 387238
+      }
+    },
+    "android": {
+      "passed": true,
+      "execution": {
+        "target": "Android x86_64 emulator",
+        "api": "30",
+        "full_synthetic_contract": true,
+        "installed_archive_C_consumer": true,
+        "arm64-v8a": "build only"
+      },
+      "SDK": {
+        "name": "crispembed-arabic-morph-android-jnilibs.tar.gz",
+        "sha256": "5b9e7ee80a48480ce6b9a962d516ba2498298706592b60e98d1820ce2b7c3c52",
+        "bytes": 2972280
+      },
+      "NDK_notices": [
+        {
+          "path": "share/licenses/crispembed-ar-morph/Android-NDK-0-NOTICE",
+          "sha256": "a3c12eee897f63991da71464b690433a15d0d74a508ce0e275436279bdcaff58"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/Android-NDK-1-NOTICE.toolchain",
+          "sha256": "6b8633011d874b75629180e60de13ebfd546a10e56dc7d0380a35f6609f30617"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/Android-NDK-2-NOTICE",
+          "sha256": "f96f763beb66a7ba7a667647fc64c0226ace875e590c831fdd9579ec1c1d91e1"
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "run": 47004163939,
+      "id": 15672270559,
+      "name": "release-consumer-macos-15-reports",
+      "size_in_bytes": 24540,
+      "digest": "sha256:28d21bbdd00abd615d97b02341d0d83e99ea07f242a2d03a3ce579ce4b9435b7",
+      "expires_at": "2027-03-03T00:32:50Z"
+    },
+    {
+      "run": 47004163939,
+      "id": 15672140944,
+      "name": "arabic-android-sdk",
+      "size_in_bytes": 2826683,
+      "digest": "sha256:ddab2e2748a7f31d85b9025debb07ace7fc66d537b4aef3591ff107ef84fb82c",
+      "expires_at": "2027-03-03T00:32:50Z"
+    },
+    {
+      "run": 47004163939,
+      "id": 15671886118,
+      "name": "arabic-android-reports",
+      "size_in_bytes": 6730,
+      "digest": "sha256:10ba34bf9e1629659292b491490b0f42ab3ce634b4d78efafb345e24eba554ac",
+      "expires_at": "2027-03-03T00:32:50Z"
+    },
+    {
+      "run": 47004163939,
+      "id": 15671481307,
+      "name": "arabic-ios-reports",
+      "size_in_bytes": 6686,
+      "digest": "sha256:dd4f355ab7504d95531a62eae74a69e2dc463b0a93a1a2e55ca7185725d897f5",
+      "expires_at": "2027-03-03T00:32:50Z"
+    },
+    {
+      "run": 47004163939,
+      "id": 15671363067,
+      "name": "release-readback-reports",
+      "size_in_bytes": 2592,
+      "digest": "sha256:00b4a6367ed12799c1d5fad693ba3d5fbb42b0f50e02abe549583a28c2f0e858",
+      "expires_at": "2027-03-03T00:32:50Z"
+    },
+    {
+      "run": 47004163939,
+      "id": 15670893815,
+      "name": "release-consumer-windows-2022-reports",
+      "size_in_bytes": 24565,
+      "digest": "sha256:4822f64851f34844cd7f4e01add7800c8283044598a47d3dab3add8dff4a1531",
+      "expires_at": "2027-03-03T00:32:50Z"
+    },
+    {
+      "run": 47004163939,
+      "id": 15670309856,
+      "name": "release-consumer-ubuntu-22.04-reports",
+      "size_in_bytes": 24557,
+      "digest": "sha256:124b6194520eb2aa91cdf1d9f68f42f94bbe86ff09f212bc5f1b99967fa52c75",
+      "expires_at": "2027-03-03T00:32:50Z"
+    },
+    {
+      "run": 47006064723,
+      "id": 15673826809,
+      "name": "arabic-ios-reports",
+      "size_in_bytes": 6537,
+      "digest": "sha256:7030cccec84c7da32a32a25ce3b5093080305f5101153198300013dba7c5af36",
+      "expires_at": "2027-03-03T00:46:45Z"
+    },
+    {
+      "run": 47006064723,
+      "id": 15672722830,
+      "name": "arabic-ios-sdk",
+      "size_in_bytes": 386775,
+      "digest": "sha256:9e40f7a866e1624666581e184c820cebd9596d1786d07845349d114320f7d5f6",
+      "expires_at": "2027-03-03T00:46:45Z"
+    },
+    {
+      "run": 47006637505,
+      "id": 15672073419,
+      "name": "arabic-android-sdk",
+      "size_in_bytes": 2956566,
+      "digest": "sha256:27c230efd6aba550ab53df9edd9e1d6a098f2bc0369d4809502b96ba8b292943",
+      "expires_at": "2027-03-03T00:50:58Z"
+    },
+    {
+      "run": 47006637505,
+      "id": 15671389313,
+      "name": "arabic-android-reports",
+      "size_in_bytes": 7079,
+      "digest": "sha256:6a373f43ed82eaf184a0e212dd40187c0578306a8ea0b069e6eb141b7b2e05cc",
+      "expires_at": "2027-03-03T00:50:58Z"
+    }
+  ],
+  "preserved_initial_limits": [
+    "Initial iOS simctl launch failed111 before contract execution. Source/install hashes/package SHA and original stderr are retained; initial generated SDK archive was not uploaded after the failed step. Corrected SDK bytes are retained remotely.",
+    "Initial Android execution passed before the supplying NDK static-libc++ notices were added; preserve that scope and use corrected SDK for distribution."
+  ],
+  "supersession": [
+    "47003676838,47003922549,47004073161 were superseded while their six focused jobs remained queued.",
+    "47005794824 and47006645332 automatic mobile jobs were canceled while queued and replaced with explicit ios/android dispatches; no repeated released-model arms."
+  ],
+  "limits": [
+    "Physical iOS/Android devices, app UI, CUDA execution and WASM browser execution remain unqualified.",
+    "iOS devicearm64 and Androidarm64-v8a are build-only; actual execution is iOS26.2 arm64Simulator and AndroidAPI30x86_64 emulator.",
+    "No model/database bundled or downloaded for mobile; CC BY data licensing/installation is separate.",
+    "No application pin, runtime/default, version, tag, public Hub publication or release changed.",
+    "Large payloads/SDKs remain remote; only small reports were downloaded locally."
+  ]
+}
