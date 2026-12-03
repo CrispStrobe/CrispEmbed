@@ -2,6 +2,11 @@ name: Release and Arabic mobile qualification
 
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        type: choice
+        options: [all, release, mobile, ios, android]
+        default: all
   pull_request:
     paths:
       - '.github/workflows/release-mobile-qualification.yml'
@@ -10,7 +15,14 @@ on:
       - 'tools/ci-heavy/arabic_morph_emulator.sh'
       - 'tests/arabic_morph_sdk_consumer.c'
       - 'tools/ci-heavy/release_01721_pins.json'
-      - 'tools/arabic_morph/CMakeLists.txt'
+      - 'tools/ci-heavy/release_mobile_select.py'
+      - 'tests/test_release_mobile_select.py'
+      - 'tools/arabic_morph/**'
+      - 'src/core/py_str*.h'
+      - 'src/core/json*.h'
+      - 'src/core/sha256.h'
+      - 'src/core/shortest_double.*'
+      - 'src/core/env_gate.h'
       - 'src/arabic_morph.*'
 
 permissions:
@@ -21,7 +33,29 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  selection:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    outputs:
+      release: ${{ steps.select.outputs.release }}
+      ios: ${{ steps.select.outputs.ios }}
+      android: ${{ steps.select.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Selection controls
+        run: python tests/test_release_mobile_select.py
+      - name: Select changed domains
+        id: select
+        run: python tools/ci-heavy/release_mobile_select.py
+
   readback:
+    needs: selection
+    if: needs.selection.outputs.release == 'true'
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
@@ -41,6 +75,8 @@ jobs:
           retention-days: 90
 
   desktop:
+    needs: selection
+    if: needs.selection.outputs.release == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -64,6 +100,8 @@ jobs:
           retention-days: 90
 
   ios:
+    needs: selection
+    if: needs.selection.outputs.ios == 'true'
     runs-on: macos-15
     timeout-minutes: 45
     steps:
@@ -89,6 +127,8 @@ jobs:
           retention-days: 90
 
   android:
+    needs: selection
+    if: needs.selection.outputs.android == 'true'
     runs-on: ubuntu-22.04
     timeout-minutes: 45
     env:

@@ -87,8 +87,11 @@ def main():
             subprocess.run(['xcrun','simctl','boot',device['udid']],check=False)
             run('simulator-boot',['xcrun','simctl','bootstatus',device['udid'],'-b'])
             b=slices['ios-arm64-simulator'][0]
+            contract=next(x for x in b.rglob('test-arabic-morph') if x.is_file())
+            report['simulator_contract_binary']={'name':contract.name,'sha256':digest(contract),
+                'bundle_layout':str(contract.relative_to(b))}
             (scratch/'test-tmp').mkdir()
-            run('simulator-contract',['xcrun','simctl','spawn',device['udid'],b/'test-arabic-morph'],
+            run('simulator-contract',['xcrun','simctl','spawn',device['udid'],contract],
                 env=dict(os.environ,SIMCTL_CHILD_TMPDIR=str(scratch/'test-tmp')))
             run('simulator-installed-consumer',['xcrun','simctl','spawn',device['udid'],consumer])
             assert 'arabic-morph contract: OK' in (out/'simulator-contract.stdout').read_text()

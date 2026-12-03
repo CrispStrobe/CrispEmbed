@@ -1,0 +1,106 @@
+{
+  "source": "388b33b7b362aa37b8b8aa59b8a5a0bc814350e1",
+  "run": "47004163939",
+  "mode": "ios",
+  "passed": false,
+  "runtime_ABI": 3,
+  "model_or_database_downloads": false,
+  "physical_device_execution": false,
+  "slices": {
+    "ios-arm64": {
+      "cmake_flags": [
+        "-DCMAKE_SYSTEM_NAME=iOS",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=15.0",
+        "-DCMAKE_OSX_SYSROOT=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk",
+        "-DCRISPEMBED_AR_MORPH_STATIC=ON"
+      ],
+      "installed_files": [
+        {
+          "path": "include/arabic_morph.h",
+          "sha256": "cb7239fd6c727fd71d6f52240c380dd0914e6fb52418a7142bb7f8f81bcb0ed7"
+        },
+        {
+          "path": "lib/libcrispembed-ar-morph.a",
+          "sha256": "fe447f0e015d045e7d5327a081515f5f1c90342d354551a20af693a9e6591007"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/CrispEmbed-LICENSE",
+          "sha256": "a70d0ab5fb2dbab83d1a63071776891e6dfc7ba6e3063b3940c21274c1225a3e"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/THIRD_PARTY_NOTICES",
+          "sha256": "6e74d4648626177a13a8b41d45f62af1a6c97b7062e55c38c52c74c28e136e21"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/notices/CPython-LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/notices/Ryu-LICENSE-Apache2",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/notices/Unicode-LICENSE.txt",
+          "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/notices/camel_tools-LICENSE",
+          "sha256": "7a3ef160e8957145490ff66591aa9cb8cb08601a2e9fb1673c5fb7af74c727f2"
+        }
+      ]
+    },
+    "ios-arm64-simulator": {
+      "cmake_flags": [
+        "-DCMAKE_SYSTEM_NAME=iOS",
+        "-DCMAKE_OSX_ARCHITECTURES=arm64",
+        "-DCMAKE_OSX_DEPLOYMENT_TARGET=15.0",
+        "-DCMAKE_OSX_SYSROOT=/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk",
+        "-DCRISPEMBED_AR_MORPH_STATIC=ON"
+      ],
+      "installed_files": [
+        {
+          "path": "include/arabic_morph.h",
+          "sha256": "cb7239fd6c727fd71d6f52240c380dd0914e6fb52418a7142bb7f8f81bcb0ed7"
+        },
+        {
+          "path": "lib/libcrispembed-ar-morph.a",
+          "sha256": "6a08cd70c1c90bde94512e64d9837933c216c5bbd7a1182dbde945601197b3dd"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/CrispEmbed-LICENSE",
+          "sha256": "a70d0ab5fb2dbab83d1a63071776891e6dfc7ba6e3063b3940c21274c1225a3e"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/THIRD_PARTY_NOTICES",
+          "sha256": "6e74d4648626177a13a8b41d45f62af1a6c97b7062e55c38c52c74c28e136e21"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/notices/CPython-LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/notices/Ryu-LICENSE-Apache2",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/notices/Unicode-LICENSE.txt",
+          "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+        },
+        {
+          "path": "share/licenses/crispembed-ar-morph/notices/camel_tools-LICENSE",
+          "sha256": "7a3ef160e8957145490ff66591aa9cb8cb08601a2e9fb1673c5fb7af74c727f2"
+        }
+      ]
+    }
+  },
+  "SDK": {
+    "name": "crispembed-arabic-morph-ios-xcframework.tar.gz",
+    "sha256": "7c0252b24083bdda35909508a116457c4313aa4df08678c20aba08610662d0dd",
+    "bytes": 387233
+  },
+  "failure": {
+    "type": "CalledProcessError",
+    "message": "Command '['xcrun', 'simctl', 'spawn', '7A2652BF-7906-405B-8874-BDCBE0DAEEE8', '/Users/runner/work/_temp/scratch/build-ios-arm64-simulator/test-arabic-morph']' returned non-zero exit status 111."
+  }
+}
