@@ -115,6 +115,10 @@ def fetch_artifact(request):
 
 
 def main():
+    if (os.environ.get('GITHUB_ACTIONS') != 'true'
+        or os.environ.get('RUNNER_ENVIRONMENT') != 'github-hosted'
+        or os.environ.get('GITHUB_REPOSITORY') != 'CrispStrobe/CrispEmbed'):
+        raise RuntimeError('PP-OCRv6 qualification requires CrispStrobe/CrispEmbed GitHub-hosted Actions')
     import numpy as np
     from PIL import Image
     import gguf

@@ -196,3 +196,16 @@ then encountered blob-service503, `Egress is over the account limit`. Retrieval
 stopped; this did not affect the completed hosted result. The public bounded
 report came from the job log; its SHA and the GitHub archive digest are indexed
 in the receipt. No model execution or artifact regeneration followed.
+
+## Final admission-only guard
+
+The hosted helper now rejects execution unless `GITHUB_ACTIONS=true`,
+`RUNNER_ENVIRONMENT=github-hosted`, and
+`GITHUB_REPOSITORY=CrispStrobe/CrispEmbed` before importing NumPy or any heavy
+package, creating outputs, downloading, configuring or building. Three bounded
+rejection controls used invalid output locations and individually changed each
+required identity. All rejected with the explicit admission error before heavy
+imports or side effects. The [control receipt](hosted-guard-control.json) records
+source hashes: removing only this guard reconstructs the successfully qualified
+`2a272f8eceecf77a1e995eb5de5f00f43206c024` worker byte for byte. No model or build
+replay was performed for this admission-only change.

@@ -1,0 +1,32 @@
+{
+  "schema": "crispembed.ppocrv6.hosted-guard-control.v1",
+  "qualified_worker_source": "2a272f8eceecf77a1e995eb5de5f00f43206c024",
+  "qualified_worker_sha256": "65982746b05ab875cb50a9794fbb09276ae2baf4e09ca253d51bccccfe45a5d1",
+  "guarded_worker_sha256": "1091de8142aa5e13392f9c3358ea4828406e48e03b74e74df552d8bc1289e22b",
+  "removing_only_explicit_admission_guard_reconstructs_qualified_worker_bytes": true,
+  "guard_before_numpy_and_all_heavy_imports": true,
+  "controls": [
+    {
+      "rejected_variable": "GITHUB_ACTIONS",
+      "value": "false",
+      "returncode": 1,
+      "guard_error_observed": true,
+      "invalid_output_paths_not_touched": true
+    },
+    {
+      "rejected_variable": "RUNNER_ENVIRONMENT",
+      "value": "self-hosted",
+      "returncode": 1,
+      "guard_error_observed": true,
+      "invalid_output_paths_not_touched": true
+    },
+    {
+      "rejected_variable": "GITHUB_REPOSITORY",
+      "value": "outside/other",
+      "returncode": 1,
+      "guard_error_observed": true,
+      "invalid_output_paths_not_touched": true
+    }
+  ],
+  "model_execution": "none; rejected before heavy imports or output/build/download side effects"
+}
