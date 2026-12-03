@@ -113,11 +113,11 @@ def main():
         reference.write_bytes(payload)
         del archive, payload
         download(prior.POSTPROCESS_URL, out / 'original-ctc-source.py', compare.DECODER_SHA)
-        line = ROOT / frozen['input_manifest']['line']['path']
-        if sha(line) != frozen['input_manifest']['line']['sha256']:
+        line_image = ROOT / frozen['input_manifest']['line']['path']
+        if sha(line_image) != frozen['input_manifest']['line']['sha256']:
             raise ValueError('Frozen line differs')
         authored = scratch / 'authored-three-lines.png'
-        image = Image.open(line).convert('RGB')
+        image = Image.open(line_image).convert('RGB')
         page = Image.new('RGB', (image.width + 80, 3 * (image.height + 40) + 40), 'white')
         for i in range(3):
             page.paste(image, (40, 40 + i * (image.height + 40)))
@@ -138,8 +138,8 @@ def main():
             base.pop(key, None)
         rec = scratch / 'recognizer/PP-OCRv6_tiny_rec-f32.gguf'
         page_args = [scratch / 'detector/PP-OCRv6_tiny_det-f16.gguf', scratch / 'recognizer/PP-OCRv6_tiny_rec-q8-head.gguf']
-        cases = [('scalar', ['line', rec, line], 1, dict(PPOCRV6_REF=str(reference), CRISPEMBED_PPOCRV6_GRAPH='0', CRISPEMBED_PPOCRV6_WIDTH_BUCKET='0')),
-                 ('graph', ['line', rec, line], 1, dict(PPOCRV6_REF=str(reference), CRISPEMBED_PPOCRV6_GRAPH='1', CRISPEMBED_PPOCRV6_GRAPH_ACCEPT='1',
+        cases = [('scalar', ['line', rec, line_image], 1, dict(PPOCRV6_REF=str(reference), CRISPEMBED_PPOCRV6_GRAPH='0', CRISPEMBED_PPOCRV6_WIDTH_BUCKET='0')),
+                 ('graph', ['line', rec, line_image], 1, dict(PPOCRV6_REF=str(reference), CRISPEMBED_PPOCRV6_GRAPH='1', CRISPEMBED_PPOCRV6_GRAPH_ACCEPT='1',
                    CRISPEMBED_PPOCRV6_GRAPH_DEBUG='1', CRISPEMBED_PPOCRV6_BATCH_GRAPH='1', CRISPEMBED_PPOCRV6_WIDTH_BUCKET='0')),
                  ('authored-three-lines', ['page', *page_args, authored], 3, {}),
                  ('commons-example-receipt', ['page', *page_args, receipt], 42, {})]
@@ -211,8 +211,8 @@ def main():
                 if b'not found' in linked.stdout:
                     raise ValueError('Unresolved retained native runtime dependency')
                 owned = []
-                for line in linked.stdout.decode().splitlines():
-                    fields = line.strip().split()
+                for dependency_line in linked.stdout.decode().splitlines():
+                    fields = dependency_line.strip().split()
                     candidate_path = fields[2] if len(fields) >= 3 and fields[1] == '=>' else fields[0] if fields else ''
                     path = Path(os.path.normpath(candidate_path))
                     if path.is_absolute() and path.resolve().is_relative_to(build.resolve()):
@@ -321,9 +321,11 @@ def main():
                                      'score_MAE': result['score_MAE'], 'parity_report': parity.name, 'existing_heads_exact': True,
                                      'emission_max_absolute_error': max(r['emission_max_absolute_error'] for r in result['records']),
                                      'page_metrics': metrics if case not in ('scalar', 'graph') else None}
-        command('batch-api-controls', [builds['candidate'] / 'ppocrv6-confidence-qualification', 'batch-controls', rec, line],
+        if not isinstance(line_image, Path) or sha(line_image) != frozen['input_manifest']['line']['sha256']:
+            raise ValueError('Frozen batch-control image identity differs')
+        command('batch-api-controls', [builds['candidate'] / 'ppocrv6-confidence-qualification', 'batch-controls', rec, line_image],
                 dict(base, LD_LIBRARY_PATH=str(builds['candidate'])))
-        fused = command('batch-api-fused-controls', [builds['candidate'] / 'ppocrv6-confidence-qualification', 'batch-controls', rec, line],
+        fused = command('batch-api-fused-controls', [builds['candidate'] / 'ppocrv6-confidence-qualification', 'batch-controls', rec, line_image],
                         dict(base, LD_LIBRARY_PATH=str(builds['candidate']), CRISPEMBED_PPOCRV6_BATCH_GRAPH='1',
                              CRISPEMBED_PPOCRV6_GRAPH_ACCEPT='1', CRISPEMBED_PPOCRV6_BENCH='1'))
         if b'action=fused' not in fused.stderr:

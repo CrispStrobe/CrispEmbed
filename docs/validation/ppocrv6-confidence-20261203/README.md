@@ -1,7 +1,9 @@
 # PP-OCRv6 original CTC probability — default-off preparation
 
-Status: source prepared; no new native build, model run or qualification result.
-Root review must precede any hosted dispatch. This continues the [qualified tiny
+Status: six declared model cases passed at frozen ef14; the first capture still
+failed at a trailing harness image-load control. Overall qualification remains
+pending an authenticated retained-native continuation. Root review must precede
+that separate dispatch. This continues the [qualified tiny
 CPU line/two-page result](../ppocrv6-qualification-20261203/README.md). Its retained
 failures, corrected source archive and successful run47008561846 remain intact.
 
@@ -127,7 +129,7 @@ historical security guards are unchanged. No dispatch or model result is claimed
 
 ## Concrete hosted recipe prepared for review
 
-No hosted request has been submitted. The separate workflow runs only standalone
+At initial preparation, before the actual runs recorded below, the separate workflow ran only standalone
 model-free C++/stdlib/synthetic-array controls on PR events. Its model job requires
 explicit `workflow_dispatch`, `capture=true`, and `reviewed_sha` exactly matching
 the checked-out commit, checked before checkout/packages and again before heavy
@@ -179,7 +181,7 @@ formatting and whitespace checks were performed under the memory restriction.
 
 ## Tightened preparation after source review
 
-No model request has run. The line stage admission now requires exactly the
+The reviewed line stage admission requires exactly the
 prior frozen scalar15 and graph11 keys (including complete logits) before any
 metrics. Missing or unexpected stages fail; no `continue` can omit a missing
 capture. All three original/OFF/ON inventories are checked independently.
@@ -243,3 +245,120 @@ This post-build manifest is separate from the immutable pre-build
 same executables and runtime library paths without an unchanged native rebuild.
 Any such continuation still requires exact source/profile/weight/input guards;
 the retained binaries do not waive qualification or permit model regeneration.
+
+## Actual first capture and retained harness failures
+
+[Model-free47039517377](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47039517377)
+passed native edge controls, all7 manifest/admission controls and all6 original
+CTC synthetic-array cases. Maximum score error5.98614e-8 and per-emission
+error6.00750e-8 remain below the frozen1e-6 maxima. The [unit receipt](unit-receipt.json)
+retains actual outputs, artifact identity and source.
+
+[Capture47040850801](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47040850801)
+at `ef14de1adea11ed1b75b87a801eb0836a65b2c88` passed its own model-free gate,
+then completed all six declared native model cases before a trailing harness
+failure. The [actual bounded result](capture-result.json) and
+[artifact receipt](artifact-receipt.json) preserve that distinction.
+
+| Actual completed case | Panels per original/OFF/ON arm | Maximum score error | Maximum emission error | CER / WER |
+| --- | ---: | ---: | ---: | --- |
+| Scalar line, exact15 stages | 1 | 1.70258e-10 | 2.38334e-7 | Exact German line |
+| Accepted graph line, exact11 stages | 1 | 2.42126e-10 | 2.38166e-7 | Exact German line |
+| Historical scalar authored page | 3 | 1.19583e-7 | 2.97863e-7 | 0 / 0 |
+| Historical scalar receipt | 42 | 2.97600e-7 | 2.98149e-7 | 0.0221130 / 0.171429 |
+| Fused authored, default cap8 | 3 | 5.99227e-8 | 2.38458e-7 | 0 / 0 |
+| Fused receipt, diagnostic cap64 | 42 | 2.38565e-7 | 3.57767e-7 | 0.0221130 / 0.171429 |
+
+Every completed case passed plain/observer OFF/ON output/report controls and
+original/newOFF/newON logit, existing-head and actual timestep/ID/selection byte
+neutrality before trace use. All92 panels per arm (90 page panels plus two line
+panels) passed same-logit unchanged-original-decoder text and score comparison.
+The existing reference cosine budgets and historical scalar decoded/metrics
+passed unchanged. Fused receipt remains the explicit existing cap64 diagnostic
+alternate, with no default8 graph or calibration promotion.
+
+The run is nevertheless **failed**, not overall qualified: the new preservation
+loop reused Python variable `line` for `ldd` output and overwrote the frozen image
+Path. The trailing `batch-api-controls` received an ELF interpreter diagnostic
+line as its image argument and returned3 during image loading, before its model
+forward. Both stdout/stderr were empty; the exact original argv/status and hashes
+remain in the artifact. Scalar/fused batch permutation controls and final routine
+tiny graph-gold were not reached and remain pending.
+
+Both native builds had already been preserved before any forwards. The
+[exact native manifest](diagnostic-native-manifest.json), SHA
+`4736a42132bdaf7eb403a67ce0cdb087282e00745c07bc6420791a08e7a029c4`, records:
+
+- Original diagnostic archive11,300,794 bytes, SHA
+  `07b47d2296b964a555780e591241abc12813435b9fc767bfae6cf9d9821c309b`.
+- Candidate diagnostic archive16,555,168 bytes, SHA
+  `68757dbf9874c8f053a598233035fa4381d4d62f4a2e538dc0927ce2f062ce93`.
+
+The395,271,080-byte remote capture artifact15688623089 has SHA
+`87a7fc13b74199e153053adb24cd013eb8ec9507712174746a59d9e6f4055df0`
+and expires3 March2027. Full arrays/archives stay remote. Only small selected
+reports/manifests were fetched by bounded ZIP byte ranges. Actual compiler was
+GCC15.2.0, CMake4.5.1; the raw hardware receipt is hash indexed.
+
+Separately, [PR static guards47039518934](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47039518934)
+correctly rejected the model-free C++ test's missing `core_util::clean_exit`
+entrypoint. The [failed guard receipt](static-guard-failure.json) preserves that
+negative. The prepared correction adds only the required include/wrapper and
+failure-exit helper; the guard is unchanged. The Python correction renames only
+the dependency-loop variable. [Exact reverse-delta closure](harness-source-closure.json)
+reconstructs both original ef14 files byte for byte and confirms every production,
+scoring, native decoder driver and observer file unchanged. No model or build
+replay followed these corrections.
+
+A continuation must authenticate the retained native/archive/reference/input
+bytes and execute **only** the three unrun trailing controls. It must not repeat
+the six completed model cases or rebuild unchanged native sources. Root review
+and explicit bounded continuation admission remain pending.
+
+
+## Prepared retained-native continuation (not dispatched)
+
+The separate closed workflow `ppocrv6-confidence-resume.yml` accepts only an
+exact reviewed commit SHA, uses fixed Ubuntu and fixed reader packages, has its
+own mandatory model-free native/manifest/original-decoder gate, and exposes a
+read-only Actions token only to its exact continuation step. It does not configure
+or rebuild a recognizer and does not replay the six completed model cases.
+The mandatory standalone C++ unit compilation is model-free only.
+
+`ppocrv6_confidence_resume.py` verifies original failed run47040850801 metadata
+(source ef14, attempt1, workflow/event/repository and failed conclusion), exact
+artifact15688623089 metadata,395,271,080-byte ZIP and SHA, native-manifest SHA,
+candidate native archive SHA/size, and every restored executable/shared-library
+SHA/size. It rejects duplicate ZIP/TAR entries, traversal, links, unexpected or
+incomplete payloads. Runtime source/score/observer/routine files must retain their
+exact ef14 hashes. Large archives remain in hosted execution; no local large
+artifact download or build is required.
+
+Only the immutable F32 recognizer at revision
+`048985e2a4d59ba3cb3387c7b6580a6e8d11886d`, SHA
+`68d4d3fca67b8b90d085baf4ba04a31332f8938360c8bd261355384bf3cdda04`,
+is downloaded again for runtime input. Existing authenticated reference bytes
+and candidate executables/runtime libraries come from the retained failed
+capture. The line fixture is checked against SHA
+`ddeeae4067877a79a1c4eb3f860c6184c3619c89aaaa5f368a8f76c9433c4423`.
+No original source model, detector, Q8 weights, converter or archive regeneration
+is invoked. AVX2 CPU identity and restored loader dependencies are checked before
+forwarding. A separate complete continuation manifest freezes all inputs and
+fixed environments before the first previously unrun control.
+
+The three permitted controls are scalar six-member paired batch permutation,
+explicitly fused six-member paired batch permutation with actual fused telemetry,
+and the unchanged routine tiny accepted-graph gold reader. Every raw output,
+return code and restored native/reference bundle remains retained. The original
+capture stays failed regardless of the continuation's eventual outcome.
+
+After root review only:
+
+```sh
+gh workflow run ppocrv6-confidence-resume.yml --ref qual/ppocr-confidence-20261203   -f reviewed_sha=REVIEWED_FULL_COMMIT_SHA
+```
+
+The corrected primary capture worker also names and rechecks `line_image`
+explicitly, in addition to renaming the dependency row. Its exact reverse-delta
+closure to ef14 is retained, but this repaired full worker is not the continuation
+entrypoint and must not be used to repeat completed model work.

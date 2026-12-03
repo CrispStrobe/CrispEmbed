@@ -1,5 +1,6 @@
 // Model-free controls and array reader for the production probability observer.
 #include "core/ctc_probability.h"
+#include "core/clean_exit.h"
 
 #include <algorithm>
 #include <cmath>
@@ -14,7 +15,7 @@
 static void require(bool value, const char * label) {
     if (!value) {
         std::fprintf(stderr, "FAIL %s\n", label);
-        std::exit(1);
+        core_util::clean_exit(1);
     }
 }
 
@@ -38,7 +39,7 @@ static float decode(const std::vector<float> & logits, int classes, size_t vocab
     return mean;
 }
 
-int main(int argc, char ** argv) {
+static int run(int argc, char ** argv) {
     if (argc == 5 && std::string(argv[1]) == "--array") {
         int classes = std::atoi(argv[3]), vocabulary = std::atoi(argv[4]);
         require(classes > 0 && vocabulary >= 0, "array dimensions");
@@ -83,4 +84,8 @@ int main(int argc, char ** argv) {
     require(unavailable == -1.0f, "unsupported call retains unavailable");
     std::puts("PASS model-free CTC probability controls");
     return 0;
+}
+
+int main(int argc, char ** argv) {
+    core_util::clean_exit(run(argc, argv));
 }
