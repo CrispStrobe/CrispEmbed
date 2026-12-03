@@ -1,0 +1,76 @@
+name: PP-OCRv6 original Paddle bootstrap
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ppocrv6-paddle-bootstrap.yml'
+      - 'tools/ci-heavy/ppocrv6_paddle_*'
+      - 'tests/test_ppocrv6_paddle_bootstrap.py'
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: 'Exact reviewed commit: constructor and census only; no forward'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  source-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Model-free admission, graph schema and source controls
+        run: python tests/test_ppocrv6_paddle_bootstrap.py -v
+
+  constructor-census:
+    if: github.event_name == 'workflow_dispatch'
+    needs: source-controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PADDLE_REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      CUDA_VISIBLE_DEVICES: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Preserve recipe before dependency setup
+        run: |
+          mkdir -p "$RUNNER_TEMP/ppocr-paddle-bootstrap"
+          cp tools/ci-heavy/ppocrv6_paddle_* "$RUNNER_TEMP/ppocr-paddle-bootstrap/"
+          cp .github/workflows/ppocrv6-paddle-bootstrap.yml "$RUNNER_TEMP/ppocr-paddle-bootstrap/"
+          printf '%s\n' '{"status":"failed","phase":"python-setup-not-completed","forward_count":0}' > "$RUNNER_TEMP/ppocr-paddle-bootstrap/status.json"
+          lscpu > "$RUNNER_TEMP/ppocr-paddle-bootstrap/lscpu.txt"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Authenticate dependencies and official model; construct and census only
+        run: |
+          set +e
+          python tools/ci-heavy/ppocrv6_paddle_bootstrap.py > "$RUNNER_TEMP/ppocr-paddle-bootstrap/driver.stdout" 2> "$RUNNER_TEMP/ppocr-paddle-bootstrap/driver.stderr"
+          driver_status=$?
+          set -e
+          printf '{"driver_exit":%s}\n' "$driver_status" > "$RUNNER_TEMP/ppocr-paddle-bootstrap/driver-exit.json"
+          cat "$RUNNER_TEMP/ppocr-paddle-bootstrap/driver.stdout"
+          cat "$RUNNER_TEMP/ppocr-paddle-bootstrap/driver.stderr" >&2
+          exit "$driver_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ppocrv6-paddle-bootstrap-${{ github.run_id }}
+          path: ${{ runner.temp }}/ppocr-paddle-bootstrap
+          retention-days: 90
+          if-no-files-found: error
