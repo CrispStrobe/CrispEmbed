@@ -114,6 +114,16 @@ def main():
                 if abi=='x86_64':
                     shutil.copyfile(b/'test-arabic-morph',run_dir/'test-arabic-morph')
             shutil.copytree(prefix/'include',sdk/'include');shutil.copytree(prefix/'share',sdk/'share')
+            # Static libc++ is shipped inside the Android .so, so include the
+            # supplying NDK's legal notices in addition to the Arabic port's.
+            notice_files=[x for x in (ndk/'NOTICE',ndk/'NOTICE.toolchain',
+                ndk/'toolchains/llvm/prebuilt/linux-x86_64/NOTICE') if x.is_file()]
+            if not notice_files: raise ValueError('Supplying Android NDK notices are missing')
+            report['NDK_notices']=[]
+            for index,notice in enumerate(notice_files):
+                target=sdk/'share/licenses/crispembed-ar-morph'/('Android-NDK-'+str(index)+'-'+notice.name)
+                shutil.copyfile(notice,target)
+                report['NDK_notices'].append({'path':str(target.relative_to(sdk)),'sha256':digest(target)})
             archive=package('crispembed-arabic-morph-android-jnilibs.tar.gz')
             extracted=scratch/'installed-sdk'
             with tarfile.open(archive) as tar:tar.extractall(extracted,filter='data')
