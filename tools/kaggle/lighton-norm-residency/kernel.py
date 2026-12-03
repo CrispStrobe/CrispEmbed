@@ -247,6 +247,18 @@ try:
     comp = comp.replace(f"-o {obj}", f"-o {BUILD}/ab_driver.o").replace(f"-MF {obj}.d", f"-MF {BUILD}/ab_driver.o.d")
     out_bin = re.search(r"-o (\S*crispembed)(?=\s|$)", link).group(1)
     link = link.replace(obj, f"{BUILD}/ab_driver.o").replace(f"-o {out_bin} ", f"-o {BUILD}/ab-driver ")
+    # Compile a build-owned alias overlay as an explicit object before the
+    # static archive. Normal production targets keep src/lightonocr.cpp exact.
+    observed = BUILD / "lighton_norm_observed.cpp"
+    sh(f"{sys.executable} {SRC}/tools/lighton_norm_alias_overlay.py --source {SRC}/src/lightonocr.cpp --output {observed}")
+    locr_comp = next(c for c in cmds if "src/lightonocr.cpp" in c and " -c " in c)
+    locr_obj = re.search(r"-o (\S*lightonocr\.cpp\.o)", locr_comp).group(1)
+    locr_comp = locr_comp.replace(str(SRC / "src/lightonocr.cpp"), str(observed))
+    locr_comp = locr_comp.replace(f"-o {locr_obj}", f"-o {BUILD}/lighton_norm_observed.o")
+    locr_comp = locr_comp.replace(f"-MF {locr_obj}.d", f"-MF {BUILD}/lighton_norm_observed.o.d")
+    sh(f"cd {BUILD} && {locr_comp}")
+    link = link.replace(f"{BUILD}/ab_driver.o", f"{BUILD}/ab_driver.o {BUILD}/lighton_norm_observed.o", 1)
+    summary["generated_observer_sha256"] = sha256(observed)
     summary["driver_link"] = link[:400]
     sh(f"cd {BUILD} && {comp}")
     sh(f"cd {BUILD} && {link}")

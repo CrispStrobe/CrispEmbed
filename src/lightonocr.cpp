@@ -684,7 +684,6 @@ static bool run_vision_encoder(context & ctx, const std::vector<float> & patch_e
     // ln_pre (RMSNorm before transformer blocks)
     if (m.ln_pre_w) {
         x = ggml_rms_norm(g, x, vision_rms_eps);
-        ggml_set_name(x, "vision_input_rms_norm");
         x = ggml_mul(g, x, m.ln_pre_w);
     }
 
@@ -1103,7 +1102,6 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
 
         // Pre-attn RMSNorm
         ggml_tensor * normed = rmsnorm(g, x, L.attn_norm_w);
-        if (il == 0) ggml_set_name(normed->src[0], "decoder_input_rms_norm");
 
         // Q/K/V (no bias)
         ggml_tensor * Q = ggml_mul_mat(g, L.q_w, normed);
@@ -1201,7 +1199,6 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
 
     // Final RMSNorm
     x = rmsnorm(g, x, m.lm_norm_w);
-    ggml_set_name(x->src[0], "decoder_final_rms_norm");
     test_mark(ctx, g, gf, x, "llm_final_norm");
 
     // LM head: tied weights (embed_tokens transposed)
@@ -1335,7 +1332,6 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
             auto & L = m.lm[il];
             ggml_tensor * res = cur;
             ggml_tensor * normed = rmsnorm(g2, cur, L.attn_norm_w);
-            if (il == 0) ggml_set_name(normed->src[0], "decode_input_rms_norm");
 
             ggml_tensor * Q = ggml_mul_mat(g2, L.q_w, normed);
             ggml_tensor * K_new = ggml_mul_mat(g2, L.k_w, normed);
@@ -1424,7 +1420,6 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         }
 
         cur = rmsnorm(g2, cur, m.lm_norm_w);
-        ggml_set_name(cur->src[0], "decode_final_rms_norm");
         ggml_tensor * ll = ggml_reshape_1d(g2, ggml_mul_mat(g2, m.embed_tokens, cur), V);
         ggml_set_name(ll, "last_logits");
         ggml_set_output(ll);

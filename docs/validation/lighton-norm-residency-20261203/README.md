@@ -7,7 +7,9 @@ LightOn loads all weights on its selected backend. Attribute the actual first
 CPU node before changing placement.
 
 This first phase names vision-input, decoder-input and final RMS nodes without
-changing graph arithmetic, weights, defaults or backend assignments. The narrow
+changing graph arithmetic, weights, defaults or backend assignments. The current
+branch generates these names in a build-owned overlay; production
+`src/lightonocr.cpp` is byte-identical to main and ordinary targets are unchanged. The narrow
 private Kaggle kernel compiles the pinned source with CUDA, authenticates the
 existing inventory-table PNG and model hashes, then collects one eight-token
 scheduler probe per engine. Full scheduler logs remain remote; the small report
@@ -50,8 +52,23 @@ status transport47004530070 observes the same expected source; it does not
 submit another kernel.
 
 Three source/transport controls pass without compilation or model imports:
-removing the five graph aliases recovers the original arithmetic source exactly;
-the probe contains only the two specified LightOn engines and eight-token calls;
-and the prepared ID driver uses the existing test-only observation ABI. That
+production source remains byte-identical to main and the generated alias source
+matches the original hosted producer byte-for-byte; the probe contains only the
+two specified LightOn engines and eight-token calls; and the prepared ID driver
+uses the existing test-only observation ABI. That
 separate driver is prepared, not compiled/linked or qualified yet. The historical
 readiness driver's missing ID fields are not treated as proof of ID equality.
+
+
+## Instrumentation relocation
+
+The original probe producer `d54395596` added five graph aliases in its isolated
+source file. Its immutable source and submission remain preserved. To avoid
+changing historical production-source guards, the current branch restores that
+production file exactly and generates the same alias-bearing translation unit
+with `tools/lighton_norm_alias_overlay.py`. Its source/hash must match the old
+producer exactly, and it is linked explicitly before the unchanged static
+archive only for this diagnostic. Normal builds/installations contain neither
+the overlay nor the prepared ID driver. The existing probe is not repeated just
+to relocate instrumentation. A genuine placement change still requires a
+separate source-bound, default-off qualification; no old guard is re-pinned.

@@ -16,12 +16,17 @@ class Controls(unittest.TestCase):
     def test_graph_aliases_do_not_change_original_arithmetic(self):
         source = (ROOT / 'src/lightonocr.cpp').read_text()
         original = subprocess.check_output(['git', 'show', BASE + ':src/lightonocr.cpp'], cwd=ROOT, text=True)
+        self.assertEqual(source, original)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('lighton_norm_overlay', ROOT / 'tools/lighton_norm_alias_overlay.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        generated = module.overlay(source)
+        producer = subprocess.check_output(['git', 'show',
+            'd54395596d980e6dd2913ed9f12498cde217128d:src/lightonocr.cpp'], cwd=ROOT, text=True)
+        self.assertEqual(generated, producer)
         for name in ALIASES:
-            self.assertEqual(source.count('"' + name + '"'), 1)
-        stripped = ''.join(line for line in source.splitlines(keepends=True)
-                           if not any('"' + name + '"' in line for name in ALIASES))
-        self.assertEqual(hashlib.sha256(stripped.encode()).hexdigest(),
-                         hashlib.sha256(original.encode()).hexdigest())
+            self.assertEqual(generated.count('"' + name + '"'), 1)
 
     def test_probe_is_only_two_lighton_engines_and_eight_tokens(self):
         source = (ROOT / 'tools/kaggle/lighton-norm-residency/kernel.py').read_text()
