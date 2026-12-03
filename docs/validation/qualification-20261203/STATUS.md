@@ -18,7 +18,9 @@ PR281 passed65 exact-head check/workflow states after60 seconds of settling and
 merged normally as `3296b68c72e3b61740fb3fce88f791d3a583568f`. Fetched main has
 exactly qualified source tree `28c45d07ce509bb98cac7bfd5bf754be8ca38827` and
 unchanged ggml. [Integration evidence](../ppocrv6-confidence-20261203/integration.json)
-records all14 push workflows being verified; no all-main green claim yet.
+records all62 states across14 original push workflows green after settling.
+The macOS capacity failure executed no steps; only that job was retried and
+passed at the same source/profile, with original/recovery receipts retained.
 
 The terminal [push PCS/fullstop receipt](pcs-main-3296-result.json) gives Q8,
 registry-default and legacy post/pre/segmentation/casing67/67 each and6/6 exact
@@ -34,17 +36,25 @@ main-push CTC unit coverage and freezes the same accepted PCS/fullstop bytes by
 immutable revisions and streamed actual-file hashes before unchanged comparisons.
 The [accepted identity evidence](pcs-gate-model-identities.json) proves equality
 to the existing catalog/receipts. No production source, model generation, gold,
-corpus, tolerance, resolver or legacy-loss-contract change. Remaining: finish
-existing main checks; complete PR282 exact-head checks/owner merge; verify its
-new pinned push with actual identities, CPU/ISA/compiler and gate counts. Do not
+corpus, tolerance, resolver or legacy-loss-contract change. PR282 passed14
+exact-head states after settling and merged normally as
+`d53e496d3bc6072fe583bb36ba7eb93a65de64aa`. Its [new pinned main receipt](pcs-main-d53-result.json)
+verifies all three actual revisions/content hashes/sizes, the verified registry
+default, Intel8370C/x86_64/AVX2+AVX512F/GNU15.2.0 and strict Q8/default heads67/67
+with6/6 EXACT decoded. Fullstop is reached and passes IDs6/6, predictions67/67
+and decoded6/6 under the existing case-insensitive contract. Legacy is also RAW
+exact on this runner, with its canonical negative boundary retained.
+[All14 new states across3 push workflows](main-d53-verified.json) are green after
+settling; production source/ggml match the earlier full source/qualification
+proof exactly. Only final documentation admission remains. Do not
 repeat the completed PPOCR model capture/retained-native controls. No release,
 production default change, calibration or broader-tier/backend claim.
 
-The same accepted GPU version1 remains queued at08:54:24 UTC, roughly8h20m after
+The same accepted GPU version1 remains queued at10:25:29 UTC, roughly9h51m after
 submission. No device/build/operator/model result exists; admission is the
 external blocker. Retain the singleton request and do not resubmit it.
 
-## Integration update — 3 December 2026
+## Earlier integration update — 3 December 2026
 
 All four reviewed PRs are now merged with normal owner merges after their
 exact-head checks and settling periods:

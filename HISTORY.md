@@ -15,8 +15,12 @@ model-free gate, scalar/fused batch API controls and routine tiny graph-gold
 without rebuild or six-case replay. PR281 passed65 exact-head check/workflow
 states after60 seconds of settling and merged normally as
 `3296b68c72e3b61740fb3fce88f791d3a583568f`, with exact qualified source-tree
-closure. Its actual push PCS/fullstop counts pass; all-main completion and the
-CI-only PR282 input-provenance/unit-coverage follow-up remain pending. No runtime
+closure. Its original main push passed all62 states across14 workflows after settling.
+CI-only PR282 subsequently passed14 exact-head states, merged as d53e496d and
+verified all14 new push states across3 workflows. The actual PCS/fullstop inputs
+are now immutable/hash-asserted before unchanged gates, with Q8/default heads67/67
+and decoded6/6. Raw identity/count/CPU/compiler receipts preserve historical
+legacy losses and the earlier mutable-fetch limitation. No runtime
 release, public ABI, calibration, app pin or production default change follows. [Exact receipts and boundary](docs/validation/ppocrv6-confidence-20261203/README.md).
 
 ## 3 December 2026 — current CrispSorter modules with released v0.17.21

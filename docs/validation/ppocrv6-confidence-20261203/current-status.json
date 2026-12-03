@@ -1,6 +1,6 @@
 {
   "schema": "crispembed.ppocrv6.confidence-current-status.v1",
-  "checkpoint": "bounded qualification integrated; merged-source verification and CI-only provenance follow-up pending",
+  "checkpoint": "bounded qualification and runtime/CI integration verified; final documentation admission only",
   "producer": {
     "run_id": 47040850801,
     "source_commit": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
@@ -35,14 +35,12 @@
     "routine_tiny_accepted_graph_gold": "pass"
   },
   "overall_qualification": "pass for declared bounded portable CPU tiny scope; aggregate qualification.json",
-  "next_action": "Finish existing main checks and CI-only PR282; then inspect its new pinned push. No repeat of completed PPOCR model qualification.",
+  "next_action": "Finish final documentation admission only. Do not repeat completed model captures, retained-native controls or PCS gate runs for reporting.",
   "prohibited_replay": "No duplicate dispatch, native rebuild, six-case replay or reference/model regeneration is needed or authorized for this completed scope.",
   "historical_negatives": "Producer remains failed; static-guard negative and reversible test-harness corrections remain preserved.",
   "aggregate": "qualification.json",
   "integration_pending": [
-    "Complete all14 original main3296 push workflows",
-    "CI-only PR282 exact-head checks/owner merge",
-    "Actual pinned main push identity/CPU-ISA/compiler/count receipt"
+    "Final documentation PR exact-head admission/owner merge and documentation-only push verification"
   ],
   "independent_aggregate_review": "passed; independent release reviewer and root source/hash/count/gate review",
   "source_integration": {
@@ -54,6 +52,17 @@
     "qualified_complete_source_tree_exact": true,
     "main_push_workflows": 14,
     "actual_PCS_fullstop_job_receipt": "../qualification-20261203/pcs-main-3296-result.json",
-    "all_main_workflows": "verification pending"
+    "all_main_workflows": "all62 states across14 push workflows green after settling"
+  },
+  "ci_integration": {
+    "pr": 282,
+    "reviewed_head": "fec6dd0b42620c6b4d726c044cac6492e9cb79b6",
+    "green_states": 14,
+    "settle_seconds": 60,
+    "normal_merge": "d53e496d3bc6072fe583bb36ba7eb93a65de64aa",
+    "actual_push_workflows": 3,
+    "actual_push_green_states": 14,
+    "verified_receipt": "../qualification-20261203/main-d53-verified.json",
+    "pinned_actual_identity_count_receipt": "../qualification-20261203/pcs-main-d53-result.json"
   }
 }

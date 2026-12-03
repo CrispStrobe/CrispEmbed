@@ -36,9 +36,12 @@ A release listing is not independent consumer qualification.
   rebuild or six-case replay. PR281 passed65 exact-head states after settling
   and merged normally as `3296b68c72e3b61740fb3fce88f791d3a583568f` with the
   exact qualified source tree. The actual main push PCS/fullstop job passes;
-  all-main completion remains pending. [CI-only PR282](https://github.com/CrispStrobe/CrispEmbed/pull/282)
-  adds main-push CTC unit coverage and freezes the same accepted gate inputs;
-  a future pinned push needs its own identity/count receipt. The old direct
+  all62 original main states across14 push workflows are green after settling.
+  [CI-only PR282](https://github.com/CrispStrobe/CrispEmbed/pull/282) merged as
+  `d53e496d3bc6072fe583bb36ba7eb93a65de64aa`, adds main-push CTC unit coverage
+  and freezes the same accepted gate inputs. Its new push passed all14 states
+  across3 workflows with [actual immutable identities/counts](validation/qualification-20261203/pcs-main-d53-result.json):
+  Q8/default heads67/67 and decoded6/6; fullstop reached and passed. The old direct
   Q8/fullstop downloads were not runtime-hash-authenticated. Released confidence
   behavior, production defaults and app pins are unchanged; calibration and
   broader tier/backend qualification remain separate.

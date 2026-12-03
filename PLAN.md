@@ -85,20 +85,28 @@ merged normally as `3296b68c72e3b61740fb3fce88f791d3a583568f`. Fetched main has
 the exact qualified source tree. Its actual push punct-parity job passes Q8 and
 registry-default PCS67/67 across all four heads and6/6 exact decoded cases;
 fullstop is reached and passes. The [source/log/count receipt](docs/validation/qualification-20261203/pcs-main-3296-result.json)
-keeps this terminal job distinct from all14 main push workflows, still being
-verified. Legacy also passes on this runner, without erasing its recorded losses.
+keeps this terminal job distinct from all14 main push workflows, now verified
+green after settling. Legacy also passes on this runner, without erasing its
+recorded losses.
 
-The active [CI-only PR282](https://github.com/CrispStrobe/CrispEmbed/pull/282)
+The merged [CI-only PR282](https://github.com/CrispStrobe/CrispEmbed/pull/282)
 adds relevant main-push CTC unit coverage and freezes the same accepted
 PCS/fullstop inputs by immutable revision and actual-file hash before unchanged
 comparisons. The old Q8/fullstop direct-fetch runtime identities were not logged;
 new pins do not retroactively authenticate that run. See the [accepted-byte
 identity proof](docs/validation/qualification-20261203/pcs-gate-model-identities.json).
-Existing main completion, exact-head PR282 checks/owner merge and a new pinned
-push identity/count receipt remain required. No PPOCR qualification replay,
+PR282 passed14 exact-head states after settling and merged normally as
+`d53e496d3bc6072fe583bb36ba7eb93a65de64aa`. Its [pinned push receipt](docs/validation/qualification-20261203/pcs-main-d53-result.json)
+verifies all three actual revisions/hashes/sizes and Q8/default strict67/67 across
+all four heads with6/6 EXACT decoded; fullstop is reached and passing. All14
+states across its three push workflows are green after settling. The earlier
+full source verification is62 green states across14 push workflows; the one
+unacquired macOS counter job passed at the same source/profile on its first actual
+execution after a job-only retry. Only final documentation admission remains.
+No PPOCR qualification replay,
 model generation, baseline/tolerance change, release or default promotion.
 Calibration and broader backend/tier qualification remain separate. The same GPU
-request is still provider-queued at08:54:24 UTC, without operator/model results;
+request is still provider-queued at10:25:29 UTC, without operator/model results;
 no duplicate is authorized.
 
 Canonical PCS diagnosis is resolved by the mixed-precision artifact shipped
