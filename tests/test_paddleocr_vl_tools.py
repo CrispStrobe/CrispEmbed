@@ -62,11 +62,19 @@ class SuiteInputsTest(unittest.TestCase):
         cases = json.loads((ROOT / "tests/fixtures/paddleocr-vl/cases.json").read_text(encoding="utf-8"))["cases"]
         validate = load("paddleocr_vl_validate", "tools/paddleocr_vl_validate.py")
         self.assertEqual(len({c["id"] for c in cases}), len(cases))
+        suite = load("paddleocr_vl_suite", "tools/paddleocr_vl_suite.py")
         for case in cases:
-            self.assertTrue((ROOT / case["image"]).is_file(), case["image"])
+            self.assertEqual(("image" in case) + ("source" in case), 1, case["id"])
+            path = case.get("image", case.get("source"))
+            self.assertTrue((ROOT / path).is_file(), path)
             self.assertIn(case["task"], validate.PROMPTS)
             if "gold_file" in case:
                 self.assertTrue((ROOT / case["gold_file"]).is_file())
+            if "gold_json" in case:
+                gold = json.loads((ROOT / case["gold_json"]).read_text(encoding="utf-8"))
+                self.assertTrue(gold["text"].strip())
+            for arm in case.get("arms", []):
+                self.assertIn(arm, suite.ARMS)
 
     def test_text_metrics(self):
         validate = load("paddleocr_vl_validate", "tools/paddleocr_vl_validate.py")

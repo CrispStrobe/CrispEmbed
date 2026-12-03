@@ -17,6 +17,7 @@ arm changes a default. Initial failures are retained in the evidence directory.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -39,9 +40,28 @@ ARMS = {
     "original-exact-ops": ({I: "1", P: "1", X: "1"}, 1),
     "original-legacy-template": ({I: "1", P: "1", X: "0", "CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15": "0"}, 1),
     "default-production-decode": ({}, 0),
+    # no_repeat_ngram A/B (production decode path with a looser ban); plain
+    # greedy (n=0) is "default", the wrapper's n=3 is "default-production-decode".
+    "default-ngram-8": ({"CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM": "8"}, 0),
 }
 STAGE_ARMS = ("default", "legacy", "interp-pos", "original-exact-ops")
 GATE_NAMES = sorted({k for gates, _ in ARMS.values() for k in gates})
+
+
+def render_input(case, out):
+    """Committed image as-is, or a panel source rendered like the OCR quality
+    panel (Pillow RGB, BICUBIC resize to the recorded size) so the original and
+    native engines read identical bytes."""
+    if "image" in case:
+        return ROOT / case["image"]
+    from PIL import Image
+    path = out / "input.png"
+    with Image.open(ROOT / case["source"]) as image:
+        image = image.convert("RGB")
+        if case.get("resize"):
+            image = image.resize(tuple(case["resize"]), Image.Resampling.BICUBIC)
+        image.save(path)
+    return path
 
 
 def run(label, command, env=None, log=None):
@@ -97,20 +117,28 @@ def main(argv=None):
         cid = case["id"]
         out = args.evidence / cid
         out.mkdir(parents=True, exist_ok=True)
-        record = {"id": cid, "image": case["image"], "task": case["task"], "arms": {}}
+        record = {"id": cid, "image": case.get("image", case.get("source")), "task": case["task"], "arms": {}}
         gold_path = None
         if "gold" in case:
             gold_path = out / "gold.txt"
             gold_path.write_text(case["gold"], encoding="utf-8")
         elif "gold_file" in case:
             gold_path = ROOT / case["gold_file"]
+        elif "gold_json" in case:  # OCR quality panel gold ({"text": ...})
+            gold_path = out / "gold.txt"
+            gold_path.write_text(json.loads((ROOT / case["gold_json"]).read_text(encoding="utf-8"))["text"],
+                                 encoding="utf-8")
+        image_path = render_input(case, out)
+        record["input_sha256"] = hashlib.sha256(image_path.read_bytes()).hexdigest()
+        max_tokens = int(case.get("max_tokens", args.max_tokens))
+        arms = {k: v for k, v in ARMS.items() if k in case.get("arms", ARMS)}
 
         # 1. Freeze the original reference before any native comparison.
         ref_json, ref_gguf = out / "reference.json", out / "reference.gguf"
         p = run(f"{cid}:reference", [sys.executable, VALIDATE, "reference", "--model", args.snapshot,
                                      "--repository", args.repository, "--revision", args.revision,
-                                     "--image", ROOT / case["image"], "--task", case["task"],
-                                     "--max-tokens", str(args.max_tokens), "--threads", str(args.threads),
+                                     "--image", image_path, "--task", case["task"],
+                                     "--max-tokens", str(max_tokens), "--threads", str(args.threads),
                                      "--repeat", "2", "--output", ref_json, "--dump-reference", ref_gguf],
                 log=out / "reference.log")
         if p.returncode:
@@ -123,7 +151,7 @@ def main(argv=None):
         record["reference"]["warm_ms"] = ref["timing"]["runs_ms"][1:]
 
         for label, gguf in ggufs:
-            for arm, (gates, plain) in ARMS.items():
+            for arm, (gates, plain) in arms.items():
                 key = f"{label}/{arm}"
                 env = clean_env(gates)
                 arm_out = out / label / arm
@@ -145,7 +173,7 @@ def main(argv=None):
                 # 3. Decoded output, preprocessing and timing.
                 cmp_json = arm_out / "compare.json"
                 command = [sys.executable, VALIDATE, "compare", "--reference", ref_json, "--native", run_bin,
-                           "--gguf", gguf, "--image", ROOT / case["image"], "--stage-reference", ref_gguf,
+                           "--gguf", gguf, "--image", image_path, "--stage-reference", ref_gguf,
                            "--plain-greedy", str(plain), "--output", cmp_json]
                 if gold_path:
                     command += ["--gold", gold_path]
