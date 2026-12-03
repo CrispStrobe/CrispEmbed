@@ -1,5 +1,25 @@
 # December qualification: actual results and executable handoff
 
+## Current Paddle checkpoint blocker — 3 December 2026
+
+The [numerical admission attempt](../ppocrv6-paddle-reference-20261203/CHECKPOINT_BLOCKER.md)
+failed at immutable weight correspondence, with zero trained/synthetic/native
+forwards. All 24 source controls pass and all 84 retained GGUF tensors exactly
+match the selected safetensors conversion; all 90 declared official-to-source
+comparisons differ, including 50 non-folded rows. The earlier constructor
+bootstrap below remains a valid loading result. It does not establish common
+weights or original-framework numerical/decoded parity.
+
+[PR287](https://github.com/CrispStrobe/CrispEmbed/pull/287) stays open with its
+failed model gate at `daf3bf35e539a4978215df5c41f61dbe70bcf909`; no waiver or
+unchanged replay is admitted. A matching original checkpoint or hash-linked
+conversion/export provenance is needed before another ledger. The bounded
+metadata review found no supported candidate within ten commits per repository;
+the exact divergent export/training/conversion history remains unknown. Preserve
+all old native/Torch positives and errors and the new 90/150/84 inventories.
+The same GPU request remains queued at13:26:41 UTC, without device/operator
+results. This documentation handoff makes no runtime/default/release/app change.
+
 ## Independent Paddle constructor bootstrap — 3 December 2026
 
 [PR285](https://github.com/CrispStrobe/CrispEmbed/pull/285) passed all 36 exact-head

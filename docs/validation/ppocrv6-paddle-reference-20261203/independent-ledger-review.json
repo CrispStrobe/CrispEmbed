@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "review_kind": "independent existing JSON comparison only; no arrays/models/forwards",
+  "input_sha256": {
+    "bootstrap_loaded_census": "1022ce8a7203958c4cf810fe06f9d6ac831e6929ff03981e76bfc8b542812ea1",
+    "execution_weight_ledger": "82fbb95571a61635871e90b6f830efb079a15b80ab78b306161fce6157cf091a"
+  },
+  "loader_identity": {
+    "bootstrap_parameters": 90,
+    "execution_parameters": 90,
+    "fields_compared": [
+      "shape",
+      "dtype",
+      "bytes",
+      "sha256"
+    ],
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "ledger": {
+    "mapped_original_rows": 90,
+    "mapped_exact_values": 0,
+    "mapped_exact_bytes": 0,
+    "SF_to_GGUF_rows": 84,
+    "SF_to_GGUF_exact_values": 84,
+    "SF_to_GGUF_exact_bytes": 84,
+    "inventory_counts": {
+      "official": 90,
+      "safetensors": 150,
+      "GGUF": 84
+    },
+    "coverage": {
+      "official_unmapped": [],
+      "official_referenced_missing": [],
+      "safetensors_unmapped": [],
+      "safetensors_referenced_missing": [],
+      "GGUF_unmapped": [],
+      "GGUF_expected_missing": []
+    },
+    "nonexact_error_count": 90
+  },
+  "unfolded_examples": [
+    {
+      "name": "model.backbone.encoder.convolution.conv1",
+      "transform": "identity stem OIHW",
+      "max_absolute": 0.037935659289360046,
+      "rms": 0.004674150195027037
+    },
+    {
+      "name": "model.backbone.encoder.convolution.conv2",
+      "transform": "identity stem OIHW",
+      "max_absolute": 0.06048309803009033,
+      "rms": 0.0076955937559528955
+    },
+    {
+      "name": "head.fc1.weight",
+      "transform": "Paddle [in,out] transpose to HF [out,in]",
+      "max_absolute": 0.05484449863433838,
+      "rms": 0.009111360885219159
+    },
+    {
+      "name": "head.fc2.weight",
+      "transform": "Paddle [in,out] transpose to HF [out,in]",
+      "max_absolute": 0.08062653988599777,
+      "rms": 0.006924056081056294
+    },
+    {
+      "name": "head.fc2.bias",
+      "transform": "identity FC bias",
+      "max_absolute": 0.0410480797290802,
+      "rms": 0.003818697216613074
+    }
+  ],
+  "interpretation": "Both runs loaded identical official parameter bytes. The declared official-to-SF mapping is nonexact for all90 rows; all84 SF-to-GGUF converter rows are byte-exact. Chosen exports do not establish same weights. This does not identify a wrong tensor, conversion commit, alternative mapping, or training/export history; no framework output or numerical root cause was tested."
+}

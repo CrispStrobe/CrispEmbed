@@ -1,0 +1,101 @@
+{
+  "schema": "crispembed.ppocrv6.bounded-metadata-review-summary.v1",
+  "evidence_kind": "summary_derived_from_actual_tool_outputs; not raw API/model-card bodies",
+  "raw_api_or_card_bodies_retained": false,
+  "preservation_only": true,
+  "new_network_requests_for_preservation": false,
+  "review_date_utc": "2026-12-03",
+  "scope": {
+    "maximum_commit_records_inspected_per_repository": 10,
+    "repositories": 2,
+    "official_source_metadata_and_model_cards_only": true,
+    "model_or_wheel_payload_downloads": false,
+    "numerical_imports": false,
+    "model_forwards": false,
+    "search_beyond_authorized_history_window": false
+  },
+  "repositories": [
+    {
+      "repository": "PaddlePaddle/PP-OCRv6_tiny_rec",
+      "reviewed_revision": "0736086f72f666350ebcdc0c3a504eeac89cdfad",
+      "history_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_tiny_rec/commits/0736086f72f666350ebcdc0c3a504eeac89cdfad?limit=10",
+      "commit_records_inspected": 10,
+      "newer_nine_inspected_titles": "README updates/uploads",
+      "oldest_inspected": {
+        "commit": "3f7a3fc95ff1daecbd4ca444567518d04666a031",
+        "date": "2026-06-11T03:48:36.000Z",
+        "title": "Upload 3 files",
+        "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_tiny_rec/revision/3f7a3fc95ff1daecbd4ca444567518d04666a031?blobs=true",
+        "observed_metadata_body_sha256": "1cc4d9dcc92a5356486908cbf85a6898fa25c110d7b9e10bae63e46231661164"
+      },
+      "observed_payload_identities_same_at_oldest_and_reviewed_revision": [
+        {
+          "filename": "inference.json",
+          "bytes": 108959,
+          "git_blob": "a99e3694b20c1c6d584cf33850f69416fe83cce4",
+          "content_sha256_from_prior_small_source_read": "b5b14770c7dcf092781e92f4278a2ae5f95048f08b4b8a04140e88cb2745f147"
+        },
+        {
+          "filename": "inference.pdiparams",
+          "bytes": 4420410,
+          "git_blob": "fce23045db9366b0b0eb57d1b1623ca19963179d",
+          "lfs_sha256": "bb2f8f54d1e25f28c71b6fa4fe23f5940e159cae27fbee96155c99f822156e57"
+        },
+        {
+          "filename": "inference.yml",
+          "bytes": 55571,
+          "git_blob": "85905320b166ff9fd95efbb69d1b0107f8ea3150",
+          "content_sha256_from_prior_small_source_read": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+        }
+      ],
+      "model_card": {
+        "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec/resolve/0736086f72f666350ebcdc0c3a504eeac89cdfad/README.md",
+        "bytes": 23488,
+        "observed_body_sha256": "b39a61b887fe5ddc201a15d92b6814bb9e634fb5acb66db3f29ba53cff7d108c"
+      }
+    },
+    {
+      "repository": "PaddlePaddle/PP-OCRv6_tiny_rec_safetensors",
+      "reviewed_revision": "6f2d2d51b4b4226d7a2329a02f416f4994106f3a",
+      "history_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_tiny_rec_safetensors/commits/6f2d2d51b4b4226d7a2329a02f416f4994106f3a?limit=10",
+      "commit_records_inspected": 10,
+      "newer_nine_inspected_titles": "Eight README updates/uploads and one inference.yml upload",
+      "oldest_inspected": {
+        "commit": "15fd60d2cd69afa35c63c9dcd2d186d54461b35b",
+        "date": "2026-06-08T10:24:21.000Z",
+        "title": "Upload config.json with huggingface_hub",
+        "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_tiny_rec_safetensors/revision/15fd60d2cd69afa35c63c9dcd2d186d54461b35b?blobs=true",
+        "observed_metadata_body_sha256": "9a760c2b2746cb7d4a1beef178aa74514471e91fd036cfcb3b3e01eab426a9f7"
+      },
+      "observed_payload_identities_same_at_oldest_and_reviewed_revision": [
+        {
+          "filename": "model.safetensors",
+          "bytes": 4474264,
+          "git_blob": "c4831a0665c2ddecbd2e6e8a5043d29ba7dd1f2e",
+          "lfs_sha256": "cc3892aba0fbd89afbf6a76d8b7817bb58802668be7a1384ca761ce65612f3f7"
+        },
+        {
+          "filename": "config.json",
+          "bytes": 788,
+          "git_blob": "afb0acc075db16df02623b18e3d54f43c0885869",
+          "content_sha256_from_prior_small_source_read": "d8a130cc18e1833aa5f352e057b5cd0e254c46efc5709823f73d53a8b5a42969"
+        }
+      ],
+      "model_card": {
+        "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_safetensors/resolve/6f2d2d51b4b4226d7a2329a02f416f4994106f3a/README.md",
+        "bytes": 23800,
+        "observed_body_sha256": "d743ae139922e840d3263df36db42d8d3e497e32234b574343fe1412290dcfd9"
+      }
+    }
+  ],
+  "finding": "No metadata-supported alternative matching deployment checkpoint identified within inspected window. Cards provide family/configuration claims, not a hash-linked source-weight/conversion bijection.",
+  "limits": [
+    "Raw metadata/card bodies were not saved; this JSON preserves observed facts and hashes from tool output only.",
+    "No claim about uninspected older commits or other repositories.",
+    "LFS identities are metadata facts; this review did not fetch model payloads.",
+    "Shared model name and inference YAML do not establish numerical parameter equality.",
+    "No conversion root cause established; preserve actual failed checkpoint ledger separately.",
+    "No weight substitution, tolerance relaxation, new forward, artifact regeneration or waiver authorized.",
+    "PR287 remains open/blocked; documentation preservation is separate."
+  ]
+}
