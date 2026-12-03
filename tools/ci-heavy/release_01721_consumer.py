@@ -167,7 +167,7 @@ def main():
                         (p.name.startswith('libcrispembed.') and p.suffix != '.a' or p.name == 'crispembed.dll')]
                 library = sorted(libs, key=lambda x:len(x.name))[0]
                 dirs = {str(p.parent) for p in package.rglob('*') if p.is_file()}
-                env = dict(os.environ)
+                env = dict(os.environ, PYTHONUTF8='1')
                 env['LD_LIBRARY_PATH'] = os.pathsep.join(sorted(dirs))
                 env['DYLD_LIBRARY_PATH'] = env['LD_LIBRARY_PATH']
                 env['PATH'] = os.pathsep.join(sorted(dirs)) + os.pathsep + env['PATH']
