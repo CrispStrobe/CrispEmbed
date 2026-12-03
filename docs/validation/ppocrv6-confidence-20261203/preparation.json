@@ -5,19 +5,29 @@
   "reviewed_core_commit": "4d0153e337cf0bdaced77e153e4aaa2247e0271c",
   "source_files": {
     "tools/ci-heavy/ppocrv6_confidence_overlay.py": "da51ddf8dcf4506ac1869bff4ecb9fb387a389a74f2c3729f70a01c664b08080",
-    "tools/ci-heavy/ppocrv6_confidence_qualification.py": "b5e999588cd42e6f39cd1ab76cc763efece6cfad225300ecf4e00ba6444b129f",
-    "tools/ci-heavy/ppocrv6_confidence_compare.py": "2cc2ffffed45ddd7c4ebb60150bd39325c9ed4a6895c42ec15f4625380eab828",
+    "tools/ci-heavy/ppocrv6_confidence_qualification.py": "5bb82eb9a2605e8fcb4e5b1fe747b8fa47f601e4b82200820537c03cbc8d7acc",
+    "tools/ci-heavy/ppocrv6_confidence_compare.py": "1cb25bf6aa57cb9301e503e71d9adddd19e27b41721fee79a424993ce76da011",
     "tools/ci-heavy/ppocrv6_confidence_arrays.py": "064ecda0a727a5e80a8aed75d938ce8d744b04fb81738308a2e6bbc5c18503b8",
-    "tests/test_ppocrv6_confidence_controls.py": "35c39255e43208636b237afe70aa9cfc636cc939a825287b1f2a8eca788ba754",
+    "tests/test_ppocrv6_confidence_controls.py": "513159307930e539be17cde4271f688462b6e8e87f93e96adb9ebe82bcb72c3b",
     ".github/workflows/ppocrv6-confidence.yml": "4eabab475f8d24361fedec8dff660949596b31aef880d64c8249ab5caef4e85f",
     "src/core/ctc_probability.h": "5d61341a9a08e5886fc2c2bd51c0bdb6609a9975a7325208980e29c52218aef7",
     "tests/test_ppocrv6_ctc_probability.cpp": "4deb00f0ddad9776780a6a89d9bb755de8231bebee7057cde27c3832da1b526c",
-    "tests/ppocrv6_confidence_qualification.cpp": "83c16c78f337cf98b957a8428692f891270d63a29c1951fd2bb681fd52436eae"
+    "tests/ppocrv6_confidence_qualification.cpp": "fe3409e06dfcfa7a0f262fb735520e6081e13fea16a96af36c0c86a957b9276e"
   },
   "max_absolute_each_score": 1e-06,
   "max_absolute_each_emission": 1e-06,
   "exact_retained_ids_and_timesteps": true,
   "existing_gates": "unchanged stage/logits/exact-line/routine-tiny-graph-gold/page CER/WER and decoded bytes",
   "local_execution": "Source parsing/formatting/whitespace only; no tests/build/configure/model/numeric imports",
-  "hosted_execution": "No request submitted; root review required before bounded model-free and capture admission"
+  "hosted_execution": "No request submitted; root review required before bounded model-free and capture admission",
+  "line_required_stages": {
+    "scalar": 15,
+    "graph": 11
+  },
+  "page_variants": {
+    "historical_scalar": 45,
+    "explicit_fused": 45
+  },
+  "batch_order_oracle": "same-shape batch permutation; distinct means; truncation/invalid/valid-null-output slots",
+  "protocol_freeze": "complete input/source/env/profile manifest before first configure/build/forward"
 }

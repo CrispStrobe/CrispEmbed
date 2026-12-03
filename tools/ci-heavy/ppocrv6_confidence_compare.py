@@ -100,6 +100,18 @@ def inventory(folder, count):
     return sorted(panels, key=lambda p: p['caller_index'])
 
 
+def stage_inventory(folder, caller_logits, expected_keys):
+    paths = {p.stem: p for p in Path(folder).glob('ppocrv6.*.f32')}
+    paths['ppocrv6.logits'] = Path(caller_logits)
+    expected = set(expected_keys)
+    if set(paths) != expected:
+        raise ValueError('Frozen line stage inventory differs; missing=' + str(sorted(expected - set(paths)))
+                         + ' unexpected=' + str(sorted(set(paths) - expected)))
+    if any(not p.is_file() for p in paths.values()):
+        raise ValueError('Frozen line stage file missing')
+    return paths
+
+
 def main():
     require_hosted()  # Must precede numerical imports or output side effects.
     import numpy as np

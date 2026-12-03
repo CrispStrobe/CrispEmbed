@@ -81,14 +81,15 @@ regenerate reference/model artifacts. Source line diagnostics retain852-wide
    routine tiny actual-graph gold gate. Existing budgets/gold stay unchanged.
 4. Full-page production uses F16 tiny detector and Q8-head recognizer, existing
    heuristic orientation and unchanged default64: exactly3 authored regions
-   and42 receipt regions,45 total, with current decoded outputs/CER/WER
+   and42 receipt regions,45 total per scalar/fused variant, with historical scalar decoded outputs/CER/WER
    preserved (authored0/0; receipt0.0221130221/0.1714285714). No new filtering.
 5. The build-owned confidence observer captures every actual timestep/best/
    emitted decision at all four existing decode sites. Each width-sorted member
    has a caller-index scope. Exclusive-create `caller-%06d.logits.f32` files
    prevent overwriting earlier crops; `panels.tsv` records caller/branch/token/
    class dimensions. Exactly one complete panel and decision inventory must
-   correspond to every returned region:3+42 distinct page panels. Reject
+   correspond to every returned region:3+42 distinct page panels in EACH of the
+   scalar and separately declared fused variants (90 page panels per arm). Reject
    duplicates, missing/unindexed files, nonfinite arrays, wrong dimensions and
    incomplete/repeated timesteps. Record exact F32 SHA/size, branch and caller
    index. Arrays stay remote; import only bounded manifests/error reports.
@@ -174,3 +175,42 @@ space, `ä`, and multicodepoint vocabulary unit `xy`. The comparator rejects
 duplicate/unexpected `CTC_MEAN` records and malformed decision row widths with
 explicit diagnostics. Prepared tests have not run locally; only source parsing,
 formatting and whitespace checks were performed under the memory restriction.
+
+
+## Tightened preparation after source review
+
+No model request has run. The line stage admission now requires exactly the
+prior frozen scalar15 and graph11 keys (including complete logits) before any
+metrics. Missing or unexpected stages fail; no `continue` can omit a missing
+capture. All three original/OFF/ON inventories are checked independently.
+
+The explicitly separate `authored-three-lines-fused` and
+`commons-example-receipt-fused` cases set existing diagnostic controls
+`BATCH_GRAPH=1`, `GRAPH_ACCEPT=1`, `GRAPH_DEBUG=1`, `BENCH=1`, and
+`GRAPH_MAX_REGIONS=64`. The last control prevents the existing default8-region
+performance fallback from silently turning the42-region diagnostic into scalar
+execution; it does not change any production default or quality threshold.
+Every plain/observer call must show actual `action=fused`. These cases retain
+all45 additional complete panels, native decisions and maximum-per-score1e-6
+same-logit parity, alongside the45 historical scalar-page panels. Fused text,
+geometry, detector/legacy scores and arrays compare to the separately executed
+original9d fused baseline; unchanged transcribed gold and CER≤0.1 also apply.
+Historical scalar text/CER/WER remain exact to the preserved successful result;
+a fused result never replaces that baseline. Any baseline/candidate failure
+retains its original stdout/stderr and the failure report.
+
+The batch behavior control now permutes the same six members/capacities while
+preserving each width group's exact shape. It compares each returned mean back
+to its original caller identity within1e-6, retains text/length/completion parity,
+and requires distinguishable valid scores. It includes repeated widths,
+truncation, invalid pixels, a valid-pixel/null-output uncopied slot, a synthetic
+white crop, and stale/null-context resets. The synthetic crop supplies an order
+control, not a new corpus-quality claim; no single-versus-fused numeric comparison
+is used as the order oracle.
+
+`protocol.json` now freezes the COMPLETE corpus SHA/gold/variant controls,
+original/candidate source manifests, exact profiles, stage keys and authenticated
+reference before the first configure/build or forward. Runtime child environments
+strip inherited experimental switches and never receive the artifact token.
+Only declared fixed controls are reintroduced. The manifest is not rewritten
+with results; execution status remains in the separate final report.

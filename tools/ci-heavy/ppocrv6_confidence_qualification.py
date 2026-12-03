@@ -43,7 +43,9 @@ def main():
         return compare.sha(path)
 
     def command(name, argv, env=None, cwd=ROOT):
-        result = subprocess.run(list(map(str, argv)), cwd=cwd, env=env, capture_output=True)
+        child_env = dict(os.environ) if env is None else dict(env)
+        child_env.pop('GH_TOKEN', None)
+        result = subprocess.run(list(map(str, argv)), cwd=cwd, env=child_env, capture_output=True)
         (out / (name + '.stdout')).write_bytes(result.stdout)
         (out / (name + '.stderr')).write_bytes(result.stderr)
         (out / (name + '.status.json')).write_text(json.dumps({'argv': list(map(str, argv)), 'returncode': result.returncode}) + '\n')
@@ -64,7 +66,6 @@ def main():
             'src/ppocrv6_ocr.cpp', 'src/ppocrv6_ocr.h', 'src/core/ctc_probability.h', 'src/ocr_orchestrator.cpp',
             'tests/ppocrv6_confidence_qualification.cpp', 'tools/ci-heavy/ppocrv6_confidence_overlay.py',
             'tools/ci-heavy/ppocrv6_confidence_compare.py')}
-        (out / 'protocol.json').write_text(json.dumps(report, indent=2) + '\n')
         original = scratch / 'original'
         command('baseline-checkout', ['git', 'worktree', 'add', '--detach', original, BASELINE])
         gitlink = subprocess.check_output(['git', 'rev-parse', BASELINE + ':ggml'], cwd=ROOT, text=True).strip()
@@ -83,6 +84,7 @@ def main():
         report['ggml_gitlink'] = gitlink
         frozen = json.loads((original / 'docs/validation/ppocrv6-qualification-20261203/qualified-report.json').read_text())
         report['models'] = frozen['models']
+        report['downloaded_inputs'] = {}
         # Existing native weights and dictionary only; no source-model forward,
         # converter or artifact generation. Safetensor identity stays historical.
         for label in ('recognizer', 'detector', 'source'):
@@ -91,6 +93,8 @@ def main():
                 if label == 'source' and filename != 'inference.yml':
                     continue
                 download(f'https://huggingface.co/{repo}/resolve/{revision}/{filename}', scratch / label / filename, digest)
+                downloaded = scratch / label / filename
+                report['downloaded_inputs'][label + '/' + filename] = {'repo': repo, 'revision': revision, 'sha256': sha(downloaded), 'bytes': downloaded.stat().st_size}
         token = os.environ.get('GH_TOKEN')
         if not token:
             raise ValueError('Read-only artifact token required')
@@ -124,16 +128,8 @@ def main():
                  '-DGGML_BLAS=OFF', '-DGGML_OPENMP=OFF', '-DGGML_AVX=ON', '-DGGML_AVX2=ON', '-DGGML_AVX512=OFF', '-DGGML_CUDA=OFF', '-DGGML_METAL=OFF', '-DGGML_VULKAN=OFF',
                  '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', '-DCRISPEMBED_BUILD_PPOCRV6_QUALIFICATION=ON']
         builds = {'original': scratch / 'build-original', 'candidate': scratch / 'build-candidate'}
-        for name, source in (('original', original), ('candidate', ROOT)):
-            build = builds[name]
-            command(name + '-configure', ['cmake', '-S', source, '-B', build, *flags])
-            targets = ['ppocrv6-qualification', 'ppocrv6-qualification-observed'] if name == 'original' else [
-                'ppocrv6-confidence-qualification', 'ppocrv6-confidence-observed', 'ppocrv6-qualification-observed', 'test-ppocrv6-ctc-probability']
-            command(name + '-build', ['cmake', '--build', build, '--target', *targets, '-j2'])
-            shutil.copyfile(build / 'CMakeCache.txt', out / (name + '-CMakeCache.txt'))
-            shutil.copyfile(build / 'compile_commands.json', out / (name + '-compile_commands.json'))
-        command('model-free-native', [builds['candidate'] / 'test-ppocrv6-ctc-probability'])
-        base = dict(os.environ, CRISPEMBED_PPOCRV6_FORCE_CPU='1', CRISPEMBED_PPOCRV6_DET_GPU='0',
+        base = {k: v for k, v in os.environ.items() if not k.startswith(('CRISPEMBED_', 'GGML_', 'OMP_')) and k not in ('GH_TOKEN', 'PPOCRV6_REF')}
+        base.update(CRISPEMBED_PPOCRV6_FORCE_CPU='1', CRISPEMBED_PPOCRV6_DET_GPU='0',
                     CRISPEMBED_PPOCRV6_DET_GPU_LOAD='0', OMP_NUM_THREADS='2')
         for key in ('CRISPEMBED_DIFF_DUMP_DIR', 'PPOCRV6_REF', 'CRISPEMBED_DIFF_COS_THRESHOLD',
                     'CRISPEMBED_PPOCRV6_REC_CONFIDENCE', 'CRISPEMBED_PPOCRV6_WIDTH_BUCKET'):
@@ -145,6 +141,49 @@ def main():
                    CRISPEMBED_PPOCRV6_GRAPH_DEBUG='1', CRISPEMBED_PPOCRV6_BATCH_GRAPH='1', CRISPEMBED_PPOCRV6_WIDTH_BUCKET='0')),
                  ('authored-three-lines', ['page', *page_args, authored], 3, {}),
                  ('commons-example-receipt', ['page', *page_args, receipt], 42, {})]
+        fused_switches = dict(CRISPEMBED_PPOCRV6_BATCH_GRAPH='1', CRISPEMBED_PPOCRV6_GRAPH_ACCEPT='1',
+                              CRISPEMBED_PPOCRV6_GRAPH_DEBUG='1', CRISPEMBED_PPOCRV6_BENCH='1',
+                              CRISPEMBED_PPOCRV6_GRAPH_MAX_REGIONS='64')
+        cases += [('authored-three-lines-fused', ['page', *page_args, authored], 3, fused_switches),
+                  ('commons-example-receipt-fused', ['page', *page_args, receipt], 42, fused_switches)]
+        report['input_manifest'] = {}
+        report['line_stage_keys'] = {arm: sorted(frozen['line'][arm]['stages']) for arm in ('scalar', 'graph')}
+        if len(report['line_stage_keys']['scalar']) != 15 or len(report['line_stage_keys']['graph']) != 11:
+            raise ValueError('Prior frozen15/11 stage contract differs')
+        for case, argv, count, switches in cases:
+            corpus = argv[-1]
+            gold_case = case.removesuffix('-fused')
+            record = frozen['input_manifest']['line'] if case in ('scalar', 'graph') else frozen['input_manifest']['pages'][gold_case]
+            report['input_manifest'][case] = {'corpus_sha256': sha(corpus), 'expected': record['expected'],
+                'returned_panels_required': count, 'runtime_switches': switches,
+                'geometry': 'natural852 bucket0' if case in ('scalar', 'graph') else 'production bucket64',
+                'recognizer': 'F32' if case in ('scalar', 'graph') else 'Q8-head',
+                'quality_boundary': 'historical exact decoded/metrics' if not case.endswith('-fused') else 'original9d fused baseline + unchanged gold CER<=0.1'}
+        report['compiler_hardware_receipt_sha256'] = sha(out / 'compiler-hardware.txt')
+        report['hosted_environment'] = {k: os.environ.get(k) for k in ('GITHUB_ACTIONS', 'GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'RUNNER_ENVIRONMENT', 'RUNNER_OS', 'RUNNER_ARCH')}
+        report['profiles'] = {'original': {'source': BASELINE, 'cmake_flags': flags, 'build_threads': 2, 'inference_threads': 2},
+                              'candidate': {'source': report['candidate'], 'cmake_flags': flags, 'build_threads': 2, 'inference_threads': 2}}
+        report['runtime_base'] = {k: v for k, v in base.items() if k.startswith(('CRISPEMBED_', 'OMP_'))}
+        report['probability_arms'] = {'original': '0', 'off': '0', 'on': '1'}
+        report['observer_control'] = 'plain vs observer OFF vs observer ON in each arm; all stdout/existing diff reports exact before trace use'
+        report['reference_verified'] = {'sha256': sha(reference), 'bytes': reference.stat().st_size}
+        report['candidate_source_manifest'] = {str(p.relative_to(ROOT)): sha(p) for p in [
+            ROOT / 'CMakeLists.txt', ROOT / '.github/workflows/ppocrv6-confidence.yml',
+            *sorted((ROOT / 'tools/ci-heavy').glob('ppocrv6_confidence*.py')),
+            *sorted((ROOT / 'tests').glob('*ppocrv6*confidence*')),
+            ROOT / 'tests/test_ppocrv6_ctc_probability.cpp'] if p.is_file()}
+        # Complete immutable input/source/env/profile manifest is written before
+        # the FIRST configure/build or forward, and never replaced with outputs.
+        (out / 'protocol.json').write_text(json.dumps(report, indent=2) + '\n')
+        for name, source in (('original', original), ('candidate', ROOT)):
+            build = builds[name]
+            command(name + '-configure', ['cmake', '-S', source, '-B', build, *flags])
+            targets = ['ppocrv6-qualification', 'ppocrv6-qualification-observed'] if name == 'original' else [
+                'ppocrv6-confidence-qualification', 'ppocrv6-confidence-observed', 'ppocrv6-qualification-observed', 'test-ppocrv6-ctc-probability']
+            command(name + '-build', ['cmake', '--build', build, '--target', *targets, '-j2'])
+            shutil.copyfile(build / 'CMakeCache.txt', out / (name + '-CMakeCache.txt'))
+            shutil.copyfile(build / 'compile_commands.json', out / (name + '-compile_commands.json'))
+        command('model-free-native', [builds['candidate'] / 'test-ppocrv6-ctc-probability'])
         ref_tensors = {t.name: np.array(t.data, dtype=np.float32).reshape(-1) for t in gguf.GGUFReader(str(reference)).tensors}
         for case, argv, count, switches in cases:
             env = dict(base, **switches)
@@ -165,6 +204,8 @@ def main():
                 reports = lambda p: [r for r in p.stderr.splitlines() if b'[ppocrv6-diff]' in r or b'[ppocrv6-graph-diff]' in r]
                 if not plain.stdout == off.stdout == on.stdout or not reports(plain) == reports(off) == reports(on):
                     raise ValueError('Observer output/report neutrality failed: ' + name)
+                if case.endswith('-fused') and any(b'action=fused' not in p.stderr for p in (plain, off, on)):
+                    raise ValueError('Declared fused page did not reach actual fused graph: ' + name)
                 if case == 'graph':
                     quiet = dict(arm_env)
                     quiet.pop('CRISPEMBED_PPOCRV6_GRAPH_DEBUG')
@@ -185,12 +226,11 @@ def main():
                 raise ValueError('Existing head dump byte inventory differs')
             reference_metrics = {}
             if case in ('scalar', 'graph'):
-                for name, expected in ref_tensors.items():
-                    path = panels['on'] / (name + '.f32')
-                    if name == 'ppocrv6.logits':
-                        path = manifests['on'][0]['path']
-                    if not path.is_file():
-                        continue  # Preserve the existing captured stage inventory.
+                required = report['line_stage_keys'][case]
+                stage_sets = {arm: compare.stage_inventory(folder, manifests[arm][0]['path'], required)
+                              for arm, folder in panels.items()}
+                for name, path in stage_sets['on'].items():
+                    expected = ref_tensors[name]
                     actual = np.fromfile(path, dtype='<f4')
                     if actual.shape != expected.shape or not np.isfinite(actual).all():
                         raise ValueError('Incomplete/nonfinite line stage')
@@ -204,11 +244,17 @@ def main():
                     raise ValueError('Exact line gate failed')
             else:
                 text = prior.decode_stdout(outputs['off'])
-                if text != frozen['pages'][case]['text']:
-                    raise ValueError('Prior actual page decoded bytes changed')
-                metrics = prior.text_metrics(text, frozen['input_manifest']['pages'][case]['expected'])
-                if metrics != frozen['pages'][case]['metrics'] or metrics['cer'] > 0.1:
-                    raise ValueError('Unchanged page metrics failed')
+                gold_case = case.removesuffix('-fused')
+                metrics = prior.text_metrics(text, frozen['input_manifest']['pages'][gold_case]['expected'])
+                if case.endswith('-fused'):
+                    # No historical scalar result is re-labelled a fused baseline.
+                    # The exact original9d fused output is retained independently.
+                    original_text = prior.decode_stdout(outputs['original'])
+                    original_metrics = prior.text_metrics(original_text, frozen['input_manifest']['pages'][gold_case]['expected'])
+                    if text != original_text or metrics != original_metrics or metrics['cer'] > 0.1:
+                        raise ValueError('Original/candidate fused text or unchanged gold CER gate failed')
+                elif text != frozen['pages'][case]['text'] or metrics != frozen['pages'][case]['metrics'] or metrics['cer'] > 0.1:
+                    raise ValueError('Historical scalar page exact decoded/metrics gate failed')
             parity = out / (case + '-parity.json')
             command(case + '-compare', [sys.executable, ROOT / 'tools/ci-heavy/ppocrv6_confidence_compare.py',
                 '--original', out / (case + '-original.stdout'), '--off', out / (case + '-off.stdout'), '--on', out / (case + '-on.stdout'),
@@ -219,7 +265,8 @@ def main():
             (out / (case + '-panel-index.json')).write_text(json.dumps(panel_index, indent=2) + '\n')
             report['cases'][case] = {'decoded_text': prior.decode_stdout(outputs['off']), 'reference_stages': reference_metrics, 'neutrality': True, 'panels': count, 'score_max_absolute_error': result['score_max_absolute_error'],
                                      'score_MAE': result['score_MAE'], 'parity_report': parity.name, 'existing_heads_exact': True,
-                                     'emission_max_absolute_error': max(r['emission_max_absolute_error'] for r in result['records'])}
+                                     'emission_max_absolute_error': max(r['emission_max_absolute_error'] for r in result['records']),
+                                     'page_metrics': metrics if case not in ('scalar', 'graph') else None}
         command('batch-api-controls', [builds['candidate'] / 'ppocrv6-confidence-qualification', 'batch-controls', rec, line],
                 dict(base, LD_LIBRARY_PATH=str(builds['candidate'])))
         fused = command('batch-api-fused-controls', [builds['candidate'] / 'ppocrv6-confidence-qualification', 'batch-controls', rec, line],

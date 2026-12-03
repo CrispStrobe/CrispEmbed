@@ -1,5 +1,6 @@
 """Stdlib-only manifest, admission and output-neutrality controls; no models."""
 import importlib.util
+import json
 from pathlib import Path
 import struct
 import tempfile
@@ -83,6 +84,29 @@ class ConfidenceControls(unittest.TestCase):
             self.assertIn('ppocrv6_conf_panel("' + branch + '"', observed)
         self.assertIn('"wbx"', observed)
         self.assertNotIn('ppocrv6_conf_panel(', source)
+
+    def test_frozen_fifteen_and_eleven_stage_inventories_are_required(self):
+        frozen = json.loads((ROOT / 'docs/validation/ppocrv6-qualification-20261203/qualified-report.json').read_text())
+        for arm, expected_count in (('scalar', 15), ('graph', 11)):
+            keys = set(frozen['line'][arm]['stages'])
+            self.assertEqual(len(keys), expected_count)
+            for mode in ('complete', 'missing', 'unexpected'):
+                with self.subTest(arm=arm, mode=mode), tempfile.TemporaryDirectory() as folder:
+                    root = Path(folder)
+                    for key in keys:
+                        if key != 'ppocrv6.logits':
+                            (root / (key + '.f32')).write_bytes(b'1234')
+                    caller = root / 'caller-000000.logits.f32'
+                    caller.write_bytes(b'1234')
+                    if mode == 'missing':
+                        (root / 'ppocrv6.stem1.f32').unlink()
+                    if mode == 'unexpected':
+                        (root / 'ppocrv6.unexpected.f32').write_bytes(b'1234')
+                    if mode == 'complete':
+                        self.assertEqual(set(compare.stage_inventory(root, caller, keys)), keys)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'stage inventory differs'):
+                            compare.stage_inventory(root, caller, keys)
 
     def test_separate_workflow_has_closed_capture_and_no_repository_secrets(self):
         workflow = (ROOT / '.github/workflows/ppocrv6-confidence.yml').read_text()
