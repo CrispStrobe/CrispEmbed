@@ -110,13 +110,17 @@ Arms: `default`, `interp-pos`, `original` (interp + preproc),
 | [47133630699](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47133630699) | `32e172b3` | All 5 references captured. Stage diff, all cases, F32 and F16: `default` first fails at `vis_patch_embed` (fox F32 max_abs 82.05, cos_min 0.3676); `interp-pos` makes `vis_patch_embed` pass (max_abs 7.6e-6, cos 1.0) and the first failure moves to `vis_layer_0` (max_abs 13.95, cos_min 0.9611) → patch-order deviation 4. `input_ids` and `mrope_positions` exact. Native preprocessing with `PREPROC=1`: bit-exact pixel values (japanese-print, 470,400 values, max_abs 0). Input IDs differ at `User`/`OCR` → tokenizer deviation 5. Most decode arms crashed in the comparator on a non-UTF-8 native byte (fixed); the surviving japanese-print F16 arm decoded garbage (CER 1.0), as expected with the vision divergence. |
 
 | [47144867703](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47144867703) | `fdbecd6c` | **`original` arm (INTERP_POS+PREPROC, metadata template/prefix): 4/5 cases identical to the original** — input IDs, completion IDs, text, EOS — for fox, german-line, fraktur-strip, formula, in F32 and F16. japanese-print: IDs equal, one close-call token differs at step 24 (native omits a `\n`, CER 0.0208 vs original and gold; original matches gold). `default` (gates off): CER vs original fox 0.44, formula 0.368, fraktur 0.190, german 0.074, japanese 0.021. `original-legacy-template` (`"Assistant: "`): fox 0.24, formula 0.29 → the 1.5+ template matters. `original-production-decode` (no_repeat_ngram 3) equals `original` on all 5. Stage diff (`interp-pos`): no structural divergence — every stage cos_min ≥ 0.99982; `llm_logits_last` max_abs ≤ 9.3e-4, cos 1.0, first argmax equal on all cases; strict 0.002 first exceeded at `vis_layer_6..8` (fox F32 vis_layer_8 max_abs 0.00221, rel_rms 9.4e-5), growing to rel_rms 1.65e-3 at `vis_layer_26` (ref RMS ≈ 51) → deviation 6. Warm CPU (4 threads, same host): F32 native/original fox 5.77/4.71 s, german 4.39/3.46, japanese 6.88/6.16, fraktur 11.03/12.61, formula 5.08/4.17; F16 2.6–3.6× slower than F32 on CPU. |
+| [47154131370](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47154131370) | `920e5c1e` | New `original-exact-ops` arm (INTERP_POS+PREPROC+EXACT_OPS). Decoded output identical to the `original` arm on all 5 cases in F32 and F16: 4/5 identical to the original, japanese-print still omits the step-24 `\n` (CER 0.0208). Stage error drops sharply (F32, `interp-pos` → `exact-ops`): `vis_layer_8` max_abs 2.2e-3–4.2e-3 → 7.9e-6–2.9e-5; `vis_merger_output` 9.2e-3–2.4e-2 → 2.2e-5–1.3e-4 (now within 0.002); `llm_logits_last` 6.9e-4–3.7e-3 → 1.2e-5–2.2e-5; `vis_layer_26` rel_rms 1.65e-3 → 2.4e-6–1.0e-5. The only strict-budget failures left are late vision layers (first at `vis_layer_26` on 4/5 F32 cases, `vis_layer_17` on fox) plus `vis_post_layernorm`, all at rel_rms ≤ 1e-5 on activations with RMS 32–63 (F32 summation-order level); F16 adds `llm_final_norm`/`llm_layer_17` at ≤ 2.3e-3. Warm CPU F32 cost of EXACT_OPS vs `interp-pos`: +5–9 % (fox 6.80 vs 6.28 s). |
 
 ## Status
 
 With the opt-in gates, 1.8 decodes identically to the original on 4 of 5
-fixture cases (F32 and F16), and the fifth differs by one newline. Strict
-stage budgets are not met (accumulated vision error); deviation 6 is under
-test. Defaults remain unchanged.
+fixture cases (F32 and F16), and the fifth differs by one newline. With
+`CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` the remaining stage error is at F32
+summation-order level (rel_rms ≤ 1e-5; projector output and logits within the
+strict budget); the raw 0.002 flags on late vision layers are retained.
+Whether the japanese newline is a reference near-tie is being measured
+(per-step reference margins). Defaults remain unchanged.
 Output quality of 1.8 in CrispEmbed is unverified. No registry alias or published
 GGUF exists for 1.8; that follows only after the suite is reviewed and the
 owner approves publication.
