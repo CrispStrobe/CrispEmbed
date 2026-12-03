@@ -156,6 +156,8 @@ def main(argv=None):
                             "first_input_id_difference": c["first_input_id_difference"],
                             "token_ids_equal": c["checks"]["token_ids"],
                             "first_completion_id_difference": c["first_completion_id_difference"],
+                            "reference_margin_at_first_difference": c.get("reference_margin_at_first_difference"),
+                            "reference_min_margin": c.get("reference_min_margin"),
                             "native_eos": c["native"]["eos"], "native_capped": c["native"]["capped"],
                             "text_vs_reference": c["text_metrics"],
                             "preprocessing": c.get("preprocessing"),

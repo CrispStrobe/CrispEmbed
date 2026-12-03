@@ -156,6 +156,21 @@ def reference(args):
     inputs, input_ids, completion, text = results[0]
     grid = inputs["image_grid_thw"][0].tolist()
 
+    # Untimed pass recording the raw per-step greedy decision margin (top-1 minus
+    # top-2 logit), so a native token divergence can be classified as a near-tie
+    # or a real error. It must reproduce the timed output exactly.
+    with torch.inference_mode():
+        scored_inputs = processor(text=[prompt_text], images=[image], return_tensors="pt")
+        scored = model.generate(**scored_inputs, max_new_tokens=args.max_tokens, do_sample=False, use_cache=True,
+                                return_dict_in_generate=True, output_logits=True)
+    if scored.sequences[0].tolist()[len(input_ids):] != completion:
+        raise RuntimeError("reference margin pass changed the generated output")
+    step_margins = []
+    for logits in scored.logits:
+        top = torch.topk(logits[0].float(), 2)
+        step_margins.append({"top1": int(top.indices[0]), "top2": int(top.indices[1]),
+                             "margin": float(top.values[0] - top.values[1])})
+
     stage = {}
     if args.dump_reference:
         handles = []
@@ -234,6 +249,7 @@ def reference(args):
         "max_tokens": args.max_tokens, "grid_thw": grid, "input_ids": input_ids, "token_ids": completion,
         "raw_text": tokenizer.decode(completion, skip_special_tokens=False, clean_up_tokenization_spaces=False),
         "text": text, "eos": eos, "capped": not eos and len(completion) >= args.max_tokens,
+        "step_margins": step_margins,
         "timing": {"load_ms": load_ms, "runs_ms": runs,
                    "scope": "resident processor+vision+prefill+decode+detokenize"},
         "stages": sorted(stage),
@@ -312,6 +328,11 @@ def compare(args):
         "schema": "crispembed.paddleocr_vl.request-comparison.v1",
         "checks": checks, "first_input_id_difference": first_id_diff,
         "first_completion_id_difference": first_token_diff,
+        "reference_margin_at_first_difference": (ref["step_margins"][first_token_diff]
+                                                 if first_token_diff is not None and "step_margins" in ref
+                                                 and first_token_diff < len(ref["step_margins"]) else None),
+        "reference_min_margin": (min(m["margin"] for m in ref["step_margins"])
+                                 if ref.get("step_margins") else None),
         "reference_tokens": len(ref["token_ids"]), "native_tokens": len(native["token_ids"]),
         "text_metrics": text_metrics(ref["text"], native["text"]),
         "raw_text_metrics": text_metrics(ref["raw_text"], native["raw_text"]),
