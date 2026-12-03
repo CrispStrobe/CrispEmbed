@@ -47,9 +47,10 @@ completed successfully and the provider accepted private kernel version1 from
 source `d54395596d980e6dd2913ed9f12498cde217128d`. The rendered code hash,
 small transport-artifact identity and explicit evidence limits are preserved in
 [the submission receipt](../../../tests/results/ocr-gpu-readiness/lighton-norm-residency-submission-20261203.json).
-No actual misplaced-op or model-quality result has yet returned. The asynchronous
-status transport47004530070 observes the same expected source; it does not
-submit another kernel.
+No actual misplaced-op or model-quality result has yet returned. The redundant
+status transport47004530070 was cancelled while queued after an existing standard
+authenticated local provider client became usable for bounded metadata reads.
+No model/build ran in that status transport and no second kernel was submitted.
 
 Three source/transport controls pass without compilation or model imports:
 production source remains byte-identical to main and the generated alias source
@@ -72,3 +73,22 @@ archive only for this diagnostic. Normal builds/installations contain neither
 the overlay nor the prepared ID driver. The existing probe is not repeated just
 to relocate instrumentation. A genuine placement change still requires a
 separate source-bound, default-off qualification; no old guard is re-pinned.
+
+
+## Current execution boundary
+
+At 00:56:13 UTC on 3 December the one accepted private T4 request remained
+`queued` (submitted 00:34:10). Read-only provider code readback matches the
+accepted rendered-code SHA exactly, and provider metadata requests GPU-enabled
+NvidiaTeslaT4 execution. Those checks establish source/request identity, not an
+allocated GPU, a successful build or an executed model. Current external blocker:
+provider GPU admission. Keep the one accepted attempt; do not generate duplicate
+captures or replace it with an unqualified CPU/mock result.
+
+When the existing attempt finishes, fetch only its source-bound summary and
+necessary scheduler lines. Identify the actual named CPU operator, then freeze
+and execute the default-off candidate/ordinary-driver/ID-driver OFF/ON protocol.
+The prepared ID driver remains uncompiled/unlinked; CPU controls, actual generated
+IDs/EOS/caps, confidence comparisons, zero CPU graph nodes and any speed claim
+are pending. No placement/runtime fix has been implemented, no default changed,
+and neither LightOn nor OvisOCR2 adoption is qualified by this preparation.

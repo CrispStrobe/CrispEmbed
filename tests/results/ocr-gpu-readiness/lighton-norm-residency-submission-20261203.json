@@ -31,5 +31,27 @@
     "default_or_release_change": false
   },
   "original_arithmetic_source_sha256": "f1099cac986d24b4befc390dd89ee3b97f2562285071cdb5b907b27d5f5435b1",
-  "observed_translation_unit_sha256": "598d3090e0f9c38ae1579ee9d2c3e710959e9168007f0ef34afc12604a10bc69"
+  "observed_translation_unit_sha256": "598d3090e0f9c38ae1579ee9d2c3e710959e9168007f0ef34afc12604a10bc69",
+  "read_only_provider_verification": {
+    "rendered_code_sha256_exact": true,
+    "provider_metadata_request": {
+      "enable_gpu": true,
+      "enable_internet": true,
+      "is_private": true,
+      "machine_shape": "NvidiaTeslaT4"
+    },
+    "kernel_last_run_time": "2026-12-03 00:34:10.830000",
+    "note": "Authenticated code/metadata readback only; actual device execution not established."
+  },
+  "last_admission_observation": {
+    "observed_utc": "2026-12-03T00:56:13.793327+00:00",
+    "provider_status": "queued",
+    "query_exit": 0,
+    "model_or_operator_result_returned": false
+  },
+  "redundant_hosted_status_transport": {
+    "run_id": 47004530070,
+    "status": "cancelled while queued",
+    "reason": "Existing standard local authenticated provider client allowed bounded metadata reads; avoid wasting another hosted runner. No model or build was running in this transport."
+  }
 }
