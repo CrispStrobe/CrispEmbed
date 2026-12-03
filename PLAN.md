@@ -49,6 +49,18 @@ are still unqualified. Existing stage/logit floors and native/Torch originals
 remain unchanged. The same GPU request is provider-queued at13:26:41 UTC with
 no device/operator evidence; do not duplicate it.
 
+
+The hash-only candidate identity workflow is now merged through PR291 as
+`5180e26ed8376cae28d9c2772c3776dbe22224b6`. Its exact source
+`508dce2e333c28238b005db69a8790fb0289d339` passes 12/12 model-free hosted
+controls and all four known head states after 82 seconds settling. Actual
+candidate acquisition remains **not dispatched**: the connected integration
+lacks dispatch support and the CLI fallback is resource-guard blocked.
+[The retained receipt and executable handoff](docs/validation/ppocrv6-paddle-reference-20261203/TRAINING_IDENTITY_STATUS.md)
+record the source artifact and next single hash-only dispatch. Candidate byte
+identity is pending; parameter correspondence, provenance and numerical gates
+remain unqualified. This does not change PR287's failed ledger.
+
 ## Active qualification continuation — 3 December 2026
 
 [The current actual-results and executable handoff](docs/validation/qualification-20261203/STATUS.md)
