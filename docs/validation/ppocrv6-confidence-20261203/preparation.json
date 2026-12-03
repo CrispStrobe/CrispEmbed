@@ -5,7 +5,7 @@
   "reviewed_core_commit": "4d0153e337cf0bdaced77e153e4aaa2247e0271c",
   "source_files": {
     "tools/ci-heavy/ppocrv6_confidence_overlay.py": "da51ddf8dcf4506ac1869bff4ecb9fb387a389a74f2c3729f70a01c664b08080",
-    "tools/ci-heavy/ppocrv6_confidence_qualification.py": "5bb82eb9a2605e8fcb4e5b1fe747b8fa47f601e4b82200820537c03cbc8d7acc",
+    "tools/ci-heavy/ppocrv6_confidence_qualification.py": "1992d518e2abcf24aa060b40aa52f663833231bb73ee2e654bfe7650cf6d3697",
     "tools/ci-heavy/ppocrv6_confidence_compare.py": "1cb25bf6aa57cb9301e503e71d9adddd19e27b41721fee79a424993ce76da011",
     "tools/ci-heavy/ppocrv6_confidence_arrays.py": "064ecda0a727a5e80a8aed75d938ce8d744b04fb81738308a2e6bbc5c18503b8",
     "tests/test_ppocrv6_confidence_controls.py": "513159307930e539be17cde4271f688462b6e8e87f93e96adb9ebe82bcb72c3b",
@@ -29,5 +29,7 @@
     "explicit_fused": 45
   },
   "batch_order_oracle": "same-shape batch permutation; distinct means; truncation/invalid/valid-null-output slots",
-  "protocol_freeze": "complete input/source/env/profile manifest before first configure/build/forward"
+  "protocol_freeze": "complete input/source/env/profile manifest before first configure/build/forward",
+  "fused_receipt_cap64": "existing diagnostic alternate only; no default8 qualification or promotion",
+  "fused_authored_cap": 8
 }

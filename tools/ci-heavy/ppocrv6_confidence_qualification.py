@@ -142,10 +142,10 @@ def main():
                  ('authored-three-lines', ['page', *page_args, authored], 3, {}),
                  ('commons-example-receipt', ['page', *page_args, receipt], 42, {})]
         fused_switches = dict(CRISPEMBED_PPOCRV6_BATCH_GRAPH='1', CRISPEMBED_PPOCRV6_GRAPH_ACCEPT='1',
-                              CRISPEMBED_PPOCRV6_GRAPH_DEBUG='1', CRISPEMBED_PPOCRV6_BENCH='1',
-                              CRISPEMBED_PPOCRV6_GRAPH_MAX_REGIONS='64')
+                              CRISPEMBED_PPOCRV6_GRAPH_DEBUG='1', CRISPEMBED_PPOCRV6_BENCH='1')
         cases += [('authored-three-lines-fused', ['page', *page_args, authored], 3, fused_switches),
-                  ('commons-example-receipt-fused', ['page', *page_args, receipt], 42, fused_switches)]
+                  ('commons-example-receipt-fused', ['page', *page_args, receipt], 42,
+                   dict(fused_switches, CRISPEMBED_PPOCRV6_GRAPH_MAX_REGIONS='64'))]
         report['input_manifest'] = {}
         report['line_stage_keys'] = {arm: sorted(frozen['line'][arm]['stages']) for arm in ('scalar', 'graph')}
         if len(report['line_stage_keys']['scalar']) != 15 or len(report['line_stage_keys']['graph']) != 11:
@@ -158,6 +158,11 @@ def main():
                 'returned_panels_required': count, 'runtime_switches': switches,
                 'geometry': 'natural852 bucket0' if case in ('scalar', 'graph') else 'production bucket64',
                 'recognizer': 'F32' if case in ('scalar', 'graph') else 'Q8-head',
+                'graph_region_cap': int(switches.get('CRISPEMBED_PPOCRV6_GRAPH_MAX_REGIONS', '8')),
+                'graph_cap_boundary': 'existing diagnostic alternate64; NOT default8 qualification or promotion' if case == 'commons-example-receipt-fused' else 'existing default8 cap retained',
+                'runtime_by_arm': {arm: {k: v for k, v in dict(base, **switches, CRISPEMBED_PPOCRV6_REC_CONFIDENCE=value).items()
+                                         if k.startswith(('CRISPEMBED_', 'OMP_')) or k == 'PPOCRV6_REF'}
+                                   for arm, value in (('original', '0'), ('off', '0'), ('on', '1'))},
                 'quality_boundary': 'historical exact decoded/metrics' if not case.endswith('-fused') else 'original9d fused baseline + unchanged gold CER<=0.1'}
         report['compiler_hardware_receipt_sha256'] = sha(out / 'compiler-hardware.txt')
         report['hosted_environment'] = {k: os.environ.get(k) for k in ('GITHUB_ACTIONS', 'GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'RUNNER_ENVIRONMENT', 'RUNNER_OS', 'RUNNER_ARCH')}

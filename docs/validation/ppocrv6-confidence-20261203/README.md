@@ -187,9 +187,13 @@ capture. All three original/OFF/ON inventories are checked independently.
 The explicitly separate `authored-three-lines-fused` and
 `commons-example-receipt-fused` cases set existing diagnostic controls
 `BATCH_GRAPH=1`, `GRAPH_ACCEPT=1`, `GRAPH_DEBUG=1`, `BENCH=1`, and
-`GRAPH_MAX_REGIONS=64`. The last control prevents the existing default8-region
-performance fallback from silently turning the42-region diagnostic into scalar
-execution; it does not change any production default or quality threshold.
+an existing `GRAPH_MAX_REGIONS=64` diagnostic alternate ONLY for the42-region
+fused receipt. The3-region fused authored case and six-member batch controls
+remain within the unchanged default8-region guard. The receipt alternate
+prevents the existing default8-region performance fallback from silently turning
+that diagnostic into scalar execution; it does not qualify or promote the
+production default8 graph boundary and changes no default or quality threshold.
+The original scalar42-region case leaves the default8 guard untouched.
 Every plain/observer call must show actual `action=fused`. These cases retain
 all45 additional complete panels, native decisions and maximum-per-score1e-6
 same-logit parity, alongside the45 historical scalar-page panels. Fused text,
@@ -214,3 +218,9 @@ reference before the first configure/build or forward. Runtime child environment
 strip inherited experimental switches and never receive the artifact token.
 Only declared fixed controls are reintroduced. The manifest is not rewritten
 with results; execution status remains in the separate final report.
+
+
+Each frozen variant now records its complete declared runtime environment by
+original/OFF/ON arm and an explicit graph-cap boundary. Fused authored retains
+cap8; only fused receipt is labelled the existing cap64 diagnostic alternate,
+with an explicit prohibition on default8 qualification or promotion.
