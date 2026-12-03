@@ -98,6 +98,8 @@ def main():
                         help="Pinned HF commit for download (recorded in metadata)")
     parser.add_argument("--source", default=None,
                         help="general.source (default: --model); pass the HF repository when converting a local snapshot")
+    parser.add_argument("--expect-safetensors-sha256", default=None,
+                        help="Refuse to convert unless model.safetensors has this SHA256 (publication pin)")
     parser.add_argument("--name", default="PaddleOCR-VL-0.9B",
                         help="general.name (must contain 'paddleocr')")
     args = parser.parse_args()
@@ -183,6 +185,12 @@ def main():
         np_dtype = np.float32
         gguf_dtype = gguf.GGMLQuantizationType.F32
 
+    # Source pin: checked before any output is written.
+    weights_path = os.path.join(model_dir, "model.safetensors")
+    weights_sha = sha256_file(weights_path) if os.path.isfile(weights_path) else None
+    if args.expect_safetensors_sha256 and weights_sha != args.expect_safetensors_sha256.lower():
+        sys.exit(f"ERROR: model.safetensors sha256 {weights_sha} != pinned {args.expect_safetensors_sha256}")
+
     # ── GGUF writer ──
     ARCH = "qwen2vl"
     writer = gguf.GGUFWriter(args.output, ARCH)
@@ -192,9 +200,7 @@ def main():
     writer.add_string("general.source", args.source or args.model)
     if args.revision:
         writer.add_string("paddleocr_vl.source.revision", args.revision)
-    weights_path = os.path.join(model_dir, "model.safetensors")
-    if os.path.isfile(weights_path):
-        weights_sha = sha256_file(weights_path)
+    if weights_sha:
         writer.add_string("paddleocr_vl.source.safetensors_sha256", weights_sha)
         print(f"  model.safetensors sha256: {weights_sha}")
     gen_prompt = generation_prompt(model_dir)
