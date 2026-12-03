@@ -33,7 +33,9 @@ lane. All compilation, model execution and reference generation run on hosted CI
 6. Run the production orchestrator, detector-to-crop-to-recognizer, on a frozen
    three-line page authored from the existing line fixture and the existing
    manually transcribed Commons example receipt. Gold is fixed before outputs;
-   normalized CER≤0.1 is the existing portfolio budget. Also report WER, exact
+   casefolded, whitespace-collapsed CER≤0.1 uses the existing portfolio
+   numerical budget with punctuation retained. This is stricter normalization
+   than the portfolio scorer; its result is reported separately. Also report WER, exact
    text, region counts and each confidence's provenance. Any failure exits
    nonzero after retaining the actual report.
 
@@ -68,7 +70,7 @@ without another reference-model execution. Production sources, inputs, gold,
 normalization and budgets remain unchanged.
 
 
-## Routine tiny graph-gold reader correction (source prepared)
+## Routine tiny graph-gold reader correction
 
 The old CPU reader supplied `FORCE_CPU=1` without `BATCH_GRAPH=1`; current
 `pp_graph_enabled()` therefore selected the scalar path. The accepted tiny
@@ -88,9 +90,8 @@ other tiers' historical reader behavior and Metal are not newly qualified.
 
 The routine reader requires the test-only observer target and authenticated
 reference file. Source preparation alone is not routine-gate qualification.
-The current corrected hosted run must first return actual graph evidence; any
-new reader integration execution will be bounded to that newly changed gate,
-without regenerating references or replaying already qualified page/line arms.
+The terminal hosted run below supplies that actual graph evidence and routine
+reader integration result without regenerating the reference.
 
 
 Corrected [run47004916499](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47004916499)
@@ -119,5 +120,79 @@ The line-stage and routine tiny gold-reader diagnostics now select the existing
 `CRISPEMBED_PPOCRV6_WIDTH_BUCKET=0` control to match the unchanged official-source
 width852 archive. This is input alignment, not an archive, arithmetic, gold or
 budget change. Already collected default-bucket64 scalar text/neutrality controls
-are preserved separately. Newly aligned line/graph and unrun page phases remain
-to execute; full-page production calls keep the unchanged default64 bucketing.
+are preserved separately. That aligned line/graph and page execution subsequently passed in the terminal
+run below; full-page production calls kept unchanged default64 bucketing.
+
+
+## Terminal qualification and remaining scope
+
+[Run47008561846](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47008561846)
+succeeded at `2a272f8eceecf77a1e995eb5de5f00f43206c024`. The
+[complete bounded report](qualified-report.json) retains immutable model,
+source, corpus and original decoder identities, decoded outputs and per-stage
+magnitudes. The [artifact receipt](qualified-receipt.json) identifies the retained
+25,213,148-byte archive (artifact15673945462), including original stdout/stderr,
+compile commands, configuration, source reference and native F32 arrays. Its
+GitHub archive digest is
+`cb07091025e49de49d76441b99784a7d90deff8b46bf0e9aff49f1b8732ea6f4`;
+retention expires3 March2027. Large arrays remain remote.
+
+Both aligned scalar and actual accepted graph arms proved original-driver versus
+observer OFF and OFF/ON decoded bytes and all pre-existing diff reports exact;
+graph-debug OFF/ON also preserved decoded output. Complete852-wide inputs differ
+by at most1.19209e-7. The first captured convolution preactivation differs by at
+most3.05176e-5. Every captured stage passes the unchanged0.999 cosine floor.
+
+| Arm | Complete logits | Cosine | Max absolute error | RMS | Native and original CTC text |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Scalar | 732,036 | 0.999998998695 | 0.1088523865 | 0.0147941460 | Exact German line |
+| Accepted graph | 732,036 | 0.999998838259 | 0.1511783600 | 0.0151784526 | Exact German line |
+
+Both exceed the unchanged0.9999 logits floor. The repaired routine reader also
+returned0 and explicitly reported `accepted_graph=1`, cosine0.999998838 and the
+exact line. The successful command, using the build/model/reference directories
+already prepared by the hosted helper, is:
+
+```sh
+python tests/test_ppocrv6_graph_gold.py \
+  --build-dir "$HEAVY_SCRATCH/build" \
+  --model-dir "$HEAVY_SCRATCH/recognizer" \
+  --ref-dir "$HEAVY_OUT" --backend cpu --variants tiny --require
+```
+
+The reader sets the aligned width control internally. This proves the newly
+corrected tiny gate exercises actual graph logits; old scalar-reader results,
+small/medium tiers and Metal remain separate boundaries.
+
+Full-page calls retain production default64, detector-to-crop-to-recognizer and
+existing heuristic orientation, with no supplied orientation-classifier model.
+
+| Frozen page | Regions | Exact text | CER | WER |
+| --- | ---: | --- | ---: | ---: |
+| Authored three repeats of the German line | 3 | Yes | 0 | 0 |
+| Commons example receipt, existing manual transcription | 42 | No | 0.0221130221 | 0.1714285714 |
+
+Both pass the declared0.1 CER budget. Receipt errors remain visible in the report:
+`2ty`, a missing quantity, `ToLal`, punctuation and spacing differences. The
+receipt result is a two-page bounded qualification, not exact receipt decoding,
+new table-layout or broad document/language coverage.
+
+Production recognition confidence is `-1` for all45 regions. Detector scores are
+recorded separately. Executing unchanged original Paddle CTC decoder classes on
+matched logits gives reference confidence0.9901039004, scalar0.9901646972
+(absolute difference6.07967e-5), and graph0.9901450872 (difference4.11868e-5).
+These values qualify the diagnostic decoding comparison only; production
+recognition confidence and calibration remain unavailable. A full independent
+original Paddle-backbone execution remains outside this Torch-mirror reference
+proof. No production arithmetic, model, gold, default or release was changed.
+
+
+The hosted CPU was AMD EPYC7763 (Linux/X64, no AVX512F); the retained CMake cache
+records portable AVX/AVX2 enabled, AVX512 and native tuning disabled, and the
+`/usr/bin/c++` compiler with GCC15 tool companions. Exact compile commands and
+original configure output remain in the artifact. A bounded post-run range
+retrieval recovered build-mode/cache metadata and some small original outputs,
+then encountered blob-service503, `Egress is over the account limit`. Retrieval
+stopped; this did not affect the completed hosted result. The public bounded
+report came from the job log; its SHA and the GitHub archive digest are indexed
+in the receipt. No model execution or artifact regeneration followed.
