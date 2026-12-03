@@ -459,3 +459,28 @@ groups; superseded PR unit jobs can cancel. Model captures still require explici
 permissions and quality gates are unchanged. This CI-only correction does not
 repeat the six model cases or retained-native continuation. Hosted validation
 and integration of this follow-up remain pending at this checkpoint.
+
+
+## PCS/fullstop push result and input provenance
+
+The terminal punct-parity job in main push47072183221 passes Q8,
+registry-default mixed PCS and legacy PCS post/pre/segmentation/casing67/67
+each and decoded6/6 EXACT. Legacy needed no recorded deviations on this runner;
+its historical original-graph/AVX2 losses remain unchanged and unpromoted.
+Fullstop is reached and passes token IDs6/6, predictions67/67 and decoded6/6
+under its existing case-insensitive contract. Actual cos_min0.952923 and
+max_abs3.2327 retain the existing0.90 floor. The
+[raw-count/source/log-hash receipt](../qualification-20261203/pcs-main-3296-result.json)
+keeps this terminal job distinct from all-main-workflow completion.
+
+Default PCS used the immutable verified registry asset; the legacy contract
+unconditionally checked its recorded content hash. The direct Q8/fullstop
+downloads did not record an immutable revision or runtime hash. Their actual
+counts are retained without retroactively authenticating the payloads. The
+CI-only follow-up freezes exactly the existing accepted content bytes using
+[registry/receipt and bounded Hub LFS identity evidence](../qualification-20261203/pcs-gate-model-identities.json),
+streams and asserts each downloaded file's SHA before the unchanged comparisons,
+and prints the immutable identities plus CPU/ISA/compiler information. It changes
+no model artifact, reference, corpus, tolerance, default resolver, build profile
+or legacy-loss contract. A new pinned main push gate must supply its own actual
+identity/count receipt after this follow-up merges.

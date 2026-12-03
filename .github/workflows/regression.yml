@@ -336,9 +336,12 @@ jobs:
       - name: Fetch models
         run: |
           unset HF_TOKEN HUGGING_FACE_HUB_TOKEN
+          lscpu
+          c++ --version
           mkdir -p .punct-models
           python - <<'PY'
-          import shutil
+          import hashlib, json, shutil
+          from pathlib import Path
           from huggingface_hub import hf_hub_download
           # f16 for fireredpunc: the gate there is structural (cos >= 0.99), and
           # f16 is the arm that separates a graph bug from quantisation — a
@@ -351,13 +354,36 @@ jobs:
           # library's own registry resolver and gated strictly.
           # q4_k for fullstop-punc: q8_0 is 600 MB and the structural break this
           # guards against is visible at either precision (with a looser floor).
-          for repo, name in (
-              ("cstr/fireredpunc-GGUF", "fireredpunc.gguf"),
-              ("cstr/pcs-xlmr-base-GGUF", "pcs-xlmr-base-q4_k-imatrix.gguf"),
-              ("cstr/pcs-xlmr-base-GGUF", "pcs-xlmr-base-q8_0.gguf"),
-              ("cstr/fullstop-punc-multilang-GGUF", "fullstop-punc-q4_k.gguf"),
+          # Freeze the already accepted bytes, not a new quality baseline.
+          # Evidence: docs/validation/qualification-20261203/pcs-gate-model-identities.json
+          for repo, name, revision, expected_sha256 in (
+              ("cstr/fireredpunc-GGUF", "fireredpunc.gguf", None, None),
+              ("cstr/pcs-xlmr-base-GGUF", "pcs-xlmr-base-q4_k-imatrix.gguf",
+               "a685c2ead4c14a590ba657c1ea5eaa1b7da7f955",
+               "faee4bf8469a502362b5967a2cfeb7a1732539fbd999c63b489d00efff3531da"),
+              ("cstr/pcs-xlmr-base-GGUF", "pcs-xlmr-base-q8_0.gguf",
+               "27f17edbd7e33949f42a9a4fe4322b5af8172e6b",
+               "5656dca3883fe391ddf53926cd4af89a1b5b474a5a50eb5884389fed737ca2db"),
+              ("cstr/fullstop-punc-multilang-GGUF", "fullstop-punc-q4_k.gguf",
+               "30b71db1999f7a93e4d0ab9c842d1aacdd615040",
+               "0fb4711ec0b9b7a59aa4b64f493d81cca85c171e8ebdfc42b88851c05b44af69"),
           ):
-              shutil.copy(hf_hub_download(repo_id=repo, filename=name), f".punct-models/{name}")
+              source = (hf_hub_download(repo_id=repo, filename=name, revision=revision)
+                        if revision else hf_hub_download(repo_id=repo, filename=name))
+              target = Path(".punct-models") / name
+              shutil.copy(source, target)
+              if expected_sha256 is not None:
+                  digest = hashlib.sha256()
+                  with target.open("rb") as stream:
+                      while chunk := stream.read(1024 * 1024):
+                          digest.update(chunk)
+                  actual_sha256 = digest.hexdigest()
+                  if actual_sha256 != expected_sha256:
+                      raise RuntimeError(f"Accepted model hash differs: {repo}@{revision}/{name}: {actual_sha256}")
+                  print("PUNCT_MODEL_IDENTITY " + json.dumps({
+                      "repository": repo, "revision": revision, "filename": name,
+                      "sha256": actual_sha256, "bytes": target.stat().st_size,
+                  }, sort_keys=True), flush=True)
               print("got", name, flush=True)
           PY
       - name: fireredpunc (BERT) vs blueprint

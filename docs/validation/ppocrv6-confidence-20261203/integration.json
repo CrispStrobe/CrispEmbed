@@ -18,7 +18,10 @@
     "status": "pending",
     "observed_push_workflows": 14,
     "ocr_push_run": 47072183221,
-    "punct_parity_job": 144134137991
+    "punct_parity_job": 144134137991,
+    "punct_parity_job_status": "success",
+    "pcs_receipt": "../qualification-20261203/pcs-main-3296-result.json",
+    "direct_Q8_fullstop_old_fetch_identity_limit": "Old source3296 did not capture actual immutable revision/hash for these two direct downloads; preserve this limitation."
   },
   "feature_default": "off",
   "runtime_release_created": false,
@@ -30,5 +33,13 @@
     "model_capture_condition_unchanged": "github.event_name == 'workflow_dispatch' && inputs.capture",
     "production_source_changed": false,
     "status": "prepared; hosted checks and merge pending"
+  },
+  "pcs_provenance_followup": {
+    "accepted_identity_proof": "../qualification-20261203/pcs-gate-model-identities.json",
+    "change": "Immutable revisions plus streamed actual-file SHA assertions before unchanged PCS/fullstop comparisons; CPU/ISA/compiler reporting",
+    "baseline_model_bytes_changed": false,
+    "production_source_changed": false,
+    "gold_or_tolerances_changed": false,
+    "status": "prepared; hosted checks and a future pinned main push gate still required"
   }
 }
