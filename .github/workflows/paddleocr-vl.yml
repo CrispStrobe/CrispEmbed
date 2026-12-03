@@ -46,7 +46,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Helper-only dependencies
-        run: pip install numpy==2.2.6
+        run: pip install numpy==2.2.6 gguf==0.17.1
       - name: Native test build
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
