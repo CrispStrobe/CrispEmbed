@@ -224,3 +224,22 @@ Each frozen variant now records its complete declared runtime environment by
 original/OFF/ON arm and an explicit graph-cap boundary. Fused authored retains
 cap8; only fused receipt is labelled the existing cap64 diagnostic alternate,
 with an explicit prohibition on default8 qualification or promotion.
+
+
+## Retained native build boundary
+
+After both builds succeed and before the first forward, the worker archives
+only the declared original/candidate diagnostic executables and their
+`ldd`-resolved dependencies owned by the corresponding build root. System
+libraries, weights and full build caches are excluded. The separate
+`diagnostic-native-manifest.json` records every file's relative loader path,
+SHA-256 and size, each executable's owned runtime dependencies, and each compact
+archive's SHA/size. Declared build-owned shared-library aliases are archived as
+real authenticated file bytes, preserving loader names for restoration.
+Original `ldd` stdout/stderr is retained too.
+
+This post-build manifest is separate from the immutable pre-build
+`protocol.json`. A later harness-only failure can authenticate and restore the
+same executables and runtime library paths without an unchanged native rebuild.
+Any such continuation still requires exact source/profile/weight/input guards;
+the retained binaries do not waive qualification or permit model regeneration.

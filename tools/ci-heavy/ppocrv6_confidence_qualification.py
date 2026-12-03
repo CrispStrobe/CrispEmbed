@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """One reviewed hosted original/new OFF/ON line and two-page confidence proof."""
 import hashlib
+import gzip
 import io
 import json
 import os
@@ -8,6 +9,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import urllib.request
 import zipfile
 
@@ -188,6 +190,53 @@ def main():
             command(name + '-build', ['cmake', '--build', build, '--target', *targets, '-j2'])
             shutil.copyfile(build / 'CMakeCache.txt', out / (name + '-CMakeCache.txt'))
             shutil.copyfile(build / 'compile_commands.json', out / (name + '-compile_commands.json'))
+        # Preserve only declared native drivers and their build-owned runtime
+        # dependencies BEFORE any forward, so a harness-only repair can reuse
+        # identical binaries instead of repeating an unchanged heavy build.
+        binary_manifest = {'schema': 'crispembed.ppocrv6.retained-natives.v1',
+                           'baseline': BASELINE, 'candidate': report['candidate'], 'builds': {}}
+        for name, executables in (
+            ('original', ['ppocrv6-qualification', 'ppocrv6-qualification-observed']),
+            ('candidate', ['ppocrv6-confidence-qualification', 'ppocrv6-confidence-observed',
+                           'ppocrv6-qualification-observed', 'test-ppocrv6-ctc-probability'])):
+            build = builds[name]
+            # Search paths are directories only; the archive below includes
+            # exclusively dependencies actually resolved by these executables.
+            search = sorted({str(build), *(str(p.parent) for p in build.rglob('*.so*') if p.is_file())})
+            files = {build / executable for executable in executables}
+            runtime_dependencies = {}
+            for executable in executables:
+                linked = command(name + '-' + executable + '-ldd', ['ldd', build / executable],
+                                 dict(os.environ, LD_LIBRARY_PATH=':'.join(search)))
+                if b'not found' in linked.stdout:
+                    raise ValueError('Unresolved retained native runtime dependency')
+                owned = []
+                for line in linked.stdout.decode().splitlines():
+                    fields = line.strip().split()
+                    candidate_path = fields[2] if len(fields) >= 3 and fields[1] == '=>' else fields[0] if fields else ''
+                    path = Path(os.path.normpath(candidate_path))
+                    if path.is_absolute() and path.resolve().is_relative_to(build.resolve()):
+                        if '.so' not in path.name or not path.is_file():
+                            raise ValueError('Unexpected owned native dependency')
+                        files.add(path)
+                        owned.append(str(path.relative_to(build)))
+                runtime_dependencies[executable] = sorted(owned)
+            records = [{'path': str(path.relative_to(build)), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+                       for path in sorted(files)]
+            archive_path = out / (name + '-diagnostic-natives.tar.gz')
+            with archive_path.open('wb') as stream, gzip.GzipFile(fileobj=stream, mode='wb', mtime=0) as compressed:
+                # Dereference only the explicitly admitted build-owned .so
+                # aliases so restored loader names are real authenticated bytes.
+                with tarfile.open(fileobj=compressed, mode='w|', dereference=True) as bundle:
+                    for path in sorted(files):
+                        bundle.add(path, arcname=str(path.relative_to(build)), recursive=False)
+            binary_manifest['builds'][name] = {'executables': executables, 'files': records,
+                'runtime_dependencies': runtime_dependencies, 'archive': archive_path.name,
+                'archive_bytes': archive_path.stat().st_size, 'archive_sha256': sha(archive_path)}
+        manifest_path = out / 'diagnostic-native-manifest.json'
+        manifest_path.write_text(json.dumps(binary_manifest, indent=2) + '\n')
+        report['retained_natives'] = {'manifest': manifest_path.name, 'sha256': sha(manifest_path),
+                                      'scope': 'diagnostic executables and resolved build-owned .so dependencies only; no weights/cache'}
         command('model-free-native', [builds['candidate'] / 'test-ppocrv6-ctc-probability'])
         ref_tensors = {t.name: np.array(t.data, dtype=np.float32).reshape(-1) for t in gguf.GGUFReader(str(reference)).tensors}
         for case, argv, count, switches in cases:
