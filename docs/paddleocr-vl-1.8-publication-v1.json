@@ -102,7 +102,14 @@
     "gate": "The `default` arm (no gate set; upstream-1.5 profile defaults INTERP_POS/PREPROC/EXACT_OPS on; plain greedy) matches the original's input IDs, completion IDs and EOS on all five frozen cases, F32 for parity and F16 for the published file. Q8_0/Q4_K publish only after their own receipt passes.",
     "registry_alias": "added only after upload, with the real published SHA256 and an immutable revision URL",
     "receipt_builder": "tools/paddleocr_vl_receipts.py",
-    "recipe_note": "No F32 recipe: the owner approved F16 only. Q8_0/Q4_K recipes are placeholders whose receipt file does not exist, so `plan` refuses them; the quant check may replace their recipe before a receipt is committed."
+    "recipe_note": "No F32 recipe: the owner approved F16 only. Q8_0/Q4_K recipes are placeholders whose receipt file does not exist, so `plan` refuses them; the quant check may replace their recipe before a receipt is committed.",
+    "evidence": {
+      "run": 47207804883,
+      "source": "2a066f38bd84298e6c4a66396812ff68fb9b72fb",
+      "f16_gguf_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+      "f32_gguf_sha256": "c5e94151ca9497ce165a97bd485964384210ec295a607672c13b88c6157fb103",
+      "note": "Same converter output expected from the publish rebuild (identical metadata and pinned conversion stack); the later --expect-safetensors-sha256 option only refuses a mismatching source. Compare the published F16 SHA256 with f16_gguf_sha256 before wiring an alias."
+    }
   },
   "card": {
     "title": "PaddleOCR-VL-1.8",

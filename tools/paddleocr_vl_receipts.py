@@ -68,7 +68,10 @@ def arm_record(case_dir, label, arm, ref):
            "cer_vs_original": c["text_metrics"]["cer"], "wer_vs_original": c["text_metrics"]["wer"],
            "gold_cer": None if not gold else {"native": gold["native"]["cer"], "original": gold["python"]["cer"]},
            "mean_confidence": n.get("mean_confidence"), "plain_greedy": n.get("plain_greedy"),
-           "no_repeat_ngram_env": n.get("no_repeat_ngram_env"), "effective_gates": n.get("gates"),
+           "no_repeat_ngram_env": n.get("no_repeat_ngram_env"),
+           # The runner reports core_env::on() of each variable, i.e. only gates set explicitly in the
+           # environment, not the GGUF runtime-profile default; preprocessing_max_abs shows the effect.
+           "runner_env_gates": n.get("gates"),
            "preprocessing_max_abs": (c.get("preprocessing") or {}).get("max_abs"),
            "native_warm_median_ms": c["native_warm_median_ms"], "python_warm_median_ms": c["python_warm_median_ms"],
            "gguf_sha256": c["gguf_sha256"], "native_executable_sha256": c["native_executable_sha256"],
