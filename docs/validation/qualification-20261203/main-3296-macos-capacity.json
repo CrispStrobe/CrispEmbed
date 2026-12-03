@@ -1,0 +1,28 @@
+{
+  "schema": "crispembed.main-ci-capacity-recovery.v1",
+  "source_commit": "3296b68c72e3b61740fb3fce88f791d3a583568f",
+  "run_id": 47072183233,
+  "workflow": ".github/workflows/qwen35-decoded-audit.yml",
+  "event": "push",
+  "original_job": {
+    "id": 144134138777,
+    "name": "profile-counters (macos-latest)",
+    "conclusion": "cancelled",
+    "executed_steps": 0,
+    "started_at": "2026-12-03T09:03:00Z",
+    "completed_at": "2026-12-03T10:47:12Z",
+    "failure_annotation": "The job was not acquired by Runner of type hosted even after multiple attempts",
+    "capacity_notice": "GitHub additionally reported macOS arm64 runner capacity constraints.",
+    "original_job_check_annotation_receipt_sha256": "a151532c802b7b212f49da7425d9d4105986bc9ecb60e606258ddf1bec488f3e"
+  },
+  "recovery": {
+    "action": "rerun only the unacquired job; same source/profile; successful Linux/Windows/control jobs untouched",
+    "new_job_id": 144197853049,
+    "run_attempt": 2,
+    "status": "success",
+    "first_actual_execution": true,
+    "new_model_inference": false,
+    "scope": "First actual execution of model-free CPU counter controls; successful jobs were not replayed."
+  },
+  "quality_gate_waiver": false
+}

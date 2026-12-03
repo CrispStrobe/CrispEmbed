@@ -7,7 +7,11 @@ retained-native continuation controls are bound by [qualification.json](qualific
 completed both jobs successfully at reviewed e6. Independent aggregate review
 passed. PR281 passed all65 exact-head check/workflow states after60 seconds
 of settling and merged normally as `3296b68c72e3b61740fb3fce88f791d3a583568f`.
-Merged-source main verification remains pending; [integration receipt](integration.json). The feature stays default off, without a release/calibration claim.
+Merged source3296 passed all62 states across14 push workflows after settling;
+[integration receipt](integration.json). The CI-only follow-up PR282 also merged
+and its pinned main push passed;
+[actual immutable identities/counts](../qualification-20261203/pcs-main-d53-result.json).
+The feature stays default off, without a release/calibration claim.
 This continues the [qualified tiny
 CPU line/two-page result](../ppocrv6-qualification-20261203/README.md). Its retained
 failures, corrected source archive and successful run47008561846 remain intact.
@@ -427,8 +431,9 @@ Every raw receipt's SHA/size is indexed in [resume-receipt.json](resume-receipt.
 
 The aggregate combines six positive source-bound model cases with these three
 successful previously unrun controls. Independent aggregate/release review
-passed. Remaining work is exact-head PR checks, owner merge and merged-source
-main verification. No more model execution is needed for this declared scope.
+passed. PR281 subsequently completed exact-head checks and owner merge as
+recorded below. Merged-source main and CI follow-up verification remain. No more
+PPOCR model execution is needed for this declared scope.
 The historical failed producer/static guard remain preserved, fused receipt
 remains the cap64 diagnostic alternate, SVTR/other backends remain unqualified,
 recognition probability remains uncalibrated vocabulary-unit confidence, and
@@ -443,8 +448,10 @@ was `fd50a20b2070035121634983bf2454e75e7fc911`; merge commit is
 `3296b68c72e3b61740fb3fce88f791d3a583568f`. Fetched main has exactly the
 qualified `src` tree and ggml revision. Fourteen push workflows, including
 [OCR regression47072183221](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47072183221),
-are pending at this integration checkpoint. Main is not yet verified green for
-this merge. No model capture/rebuild was repeated to report integration.
+passed all62 check/workflow states after60 seconds of settling. One macOS
+counter job initially received no hosted runner; only that unexecuted job was
+retried, at the same source/profile, and passed. The original failure and recovery
+are retained. No completed model capture/rebuild was repeated to report integration.
 
 
 ## Main-push model-free coverage follow-up
@@ -457,8 +464,10 @@ relevant main updates. Main and explicit dispatch runs use unique concurrency
 groups; superseded PR unit jobs can cancel. Model captures still require explicit
 `workflow_dispatch` and `inputs.capture`. Runtime, native/reference sources,
 permissions and quality gates are unchanged. This CI-only correction does not
-repeat the six model cases or retained-native continuation. Hosted validation
-and integration of this follow-up remain pending at this checkpoint.
+repeat the six model cases or retained-native continuation. PR282 passed14
+exact-head states after settling and merged normally as
+`d53e496d3bc6072fe583bb36ba7eb93a65de64aa`. The automatic main-push CTC
+model-free workflow47091960172 succeeded, proving the new coverage path.
 
 
 ## PCS/fullstop push result and input provenance
@@ -482,5 +491,28 @@ CI-only follow-up freezes exactly the existing accepted content bytes using
 streams and asserts each downloaded file's SHA before the unchanged comparisons,
 and prints the immutable identities plus CPU/ISA/compiler information. It changes
 no model artifact, reference, corpus, tolerance, default resolver, build profile
-or legacy-loss contract. A new pinned main push gate must supply its own actual
-identity/count receipt after this follow-up merges.
+or legacy-loss contract. The completed pinned main push supplied its own
+[actual identity/count receipt](../qualification-20261203/pcs-main-d53-result.json),
+as recorded below.
+
+
+## Pinned main verification complete
+
+[Push47091960201](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47091960201)
+at `d53e496d3bc6072fe583bb36ba7eb93a65de64aa` passed the unchanged PCS/fullstop
+gates after all three actual downloaded files matched their accepted revision,
+SHA and size. Q8, registry-default and legacy each report RAW67/67 across all four
+heads and6/6 EXACT decoded. Legacy needed no deviations on this Intel8370C
+runner; its original-graph/AVX2 negative boundary remains unpromoted. Fullstop
+reaches6/6 token-ID fixtures,67/67 predictions and6/6 case-insensitive decoded,
+with cos_min0.952923/max_abs3.2327 under its unchanged0.90 floor.
+
+The [actual receipt](../qualification-20261203/pcs-main-d53-result.json) records
+all three `PUNCT_MODEL_IDENTITY` lines, the verified default resolver, raw-log
+SHA, GNU15.2.0, x86_64 IntelXeon8370C and reported AVX2/AVX512F support. This
+new proof does not retroactively authenticate the earlier mutable fetch.
+[All14 new check/workflow states across three push workflows](../qualification-20261203/main-d53-verified.json)
+passed after settling. Production source/ggml remain byte-identical to the
+qualified runtime and the earlier62-state/full14-push source verification.
+Only documentation admission remains; no model replay, release or default change
+is required.

@@ -1,0 +1,56 @@
+{
+  "source": "d53e496d3bc6072fe583bb36ba7eb93a65de64aa",
+  "observed_utc": "2026-12-03T11:16:30.717445+00:00",
+  "states": {
+    "full-cpu [suite 127357697617]": "skipped",
+    "preflight [suite 127357697617]": "success",
+    "scan-cleanup-noharm [suite 127357697617]": "success",
+    "capture [suite 127357697525]": "skipped",
+    "pcs-step-diff [suite 127357697617]": "skipped",
+    "pcs-capture [suite 127357697617]": "skipped",
+    "scan [suite 127357698274]": "success",
+    "mmproj-interop [suite 127357697617]": "success",
+    "smoke [suite 127357697617]": "success",
+    "punct-parity [suite 127357697617]": "success",
+    "model-free [suite 127357697525]": "success",
+    "workflow PP-OCRv6 CTC probability [push]": "success",
+    "workflow Secret scan [push]": "success",
+    "workflow OCR regression [push]": "success"
+  },
+  "push_runs": [
+    {
+      "id": 47091960172,
+      "name": "PP-OCRv6 CTC probability",
+      "event": "push",
+      "head_sha": "d53e496d3bc6072fe583bb36ba7eb93a65de64aa",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47091960172"
+    },
+    {
+      "id": 47091960457,
+      "name": "Secret scan",
+      "event": "push",
+      "head_sha": "d53e496d3bc6072fe583bb36ba7eb93a65de64aa",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47091960457"
+    },
+    {
+      "id": 47091960201,
+      "name": "OCR regression",
+      "event": "push",
+      "head_sha": "d53e496d3bc6072fe583bb36ba7eb93a65de64aa",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47091960201"
+    }
+  ],
+  "verification": "all current states green after60s settling",
+  "src_git_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+  "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+  "qualified_source_tree_exact": true,
+  "previous_full_source_verification": "main-3296-verified.json",
+  "pinned_PCS_fullstop_receipt": "pcs-main-d53-result.json",
+  "verification_log_sha256": "fe851510f3d8bef16df509d18c78eafd26ade693e247cc0078fc5afce56dfe50"
+}

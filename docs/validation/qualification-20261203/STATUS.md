@@ -14,14 +14,47 @@ remains failed at a later harness image-load control. The authenticated
 [continuation47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
 passes its mandatory gate and all three remaining controls using retained native
 binaries; no rebuild or six-case replay. [Combined evidence and limitations](../ppocrv6-confidence-20261203/README.md).
-Final exact-head checks, normal owner merge and merged-main verification remain
-pending. No release, default change, calibration or broader-tier/backend claim.
+PR281 passed65 exact-head check/workflow states after60 seconds of settling and
+merged normally as `3296b68c72e3b61740fb3fce88f791d3a583568f`. Fetched main has
+exactly qualified source tree `28c45d07ce509bb98cac7bfd5bf754be8ca38827` and
+unchanged ggml. [Integration evidence](../ppocrv6-confidence-20261203/integration.json)
+records all62 states across14 original push workflows green after settling.
+The macOS capacity failure executed no steps; only that job was retried and
+passed at the same source/profile, with original/recovery receipts retained.
 
-The same accepted GPU version1 remains queued at07:21:25 UTC, roughly6h47m after
+The terminal [push PCS/fullstop receipt](pcs-main-3296-result.json) gives Q8,
+registry-default and legacy post/pre/segmentation/casing67/67 each and6/6 exact
+decoded. Legacy needed no deviations on this runner; historical AVX2/original
+stored-weight losses remain unchanged. Fullstop reaches6/6 token-ID fixtures,
+67/67 predictions and6/6 decoded under its existing case-insensitive contract.
+Default/legacy content guards are strong; old Q8/fullstop direct fetches did not
+capture actual runtime revision/hash. Preserve that limit without retroactive
+identity claims.
+
+[CI-only PR282](https://github.com/CrispStrobe/CrispEmbed/pull/282) adds relevant
+main-push CTC unit coverage and freezes the same accepted PCS/fullstop bytes by
+immutable revisions and streamed actual-file hashes before unchanged comparisons.
+The [accepted identity evidence](pcs-gate-model-identities.json) proves equality
+to the existing catalog/receipts. No production source, model generation, gold,
+corpus, tolerance, resolver or legacy-loss-contract change. PR282 passed14
+exact-head states after settling and merged normally as
+`d53e496d3bc6072fe583bb36ba7eb93a65de64aa`. Its [new pinned main receipt](pcs-main-d53-result.json)
+verifies all three actual revisions/content hashes/sizes, the verified registry
+default, Intel8370C/x86_64/AVX2+AVX512F/GNU15.2.0 and strict Q8/default heads67/67
+with6/6 EXACT decoded. Fullstop is reached and passes IDs6/6, predictions67/67
+and decoded6/6 under the existing case-insensitive contract. Legacy is also RAW
+exact on this runner, with its canonical negative boundary retained.
+[All14 new states across3 push workflows](main-d53-verified.json) are green after
+settling; production source/ggml match the earlier full source/qualification
+proof exactly. Only final documentation admission remains. Do not
+repeat the completed PPOCR model capture/retained-native controls. No release,
+production default change, calibration or broader-tier/backend claim.
+
+The same accepted GPU version1 remains queued at10:25:29 UTC, roughly9h51m after
 submission. No device/build/operator/model result exists; admission is the
 external blocker. Retain the singleton request and do not resubmit it.
 
-## Integration update — 3 December 2026
+## Earlier integration update — 3 December 2026
 
 All four reviewed PRs are now merged with normal owner merges after their
 exact-head checks and settling periods:
@@ -144,7 +177,7 @@ Runtime sources, app pins, model defaults, version/tag and model publication
 are unchanged by these qualification lanes. All builds and model execution were
 hosted. Large models, arrays and SDKs remain remote; small reports are in Git.
 
-## Remaining work and safe resumption
+## Earlier remaining work and safe resumption — current entry supersedes completed merges
 
 1. PR276–279 are merged and source7f7fb6a44 has passed main verification.
    Review PR280's final documentation-only head and run the unchanged exact-head

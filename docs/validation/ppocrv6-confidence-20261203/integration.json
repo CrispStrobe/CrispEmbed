@@ -15,24 +15,31 @@
   "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
   "qualified_source_tree_exact": true,
   "main_verification": {
-    "status": "pending",
+    "status": "all62 current check/workflow states green after60s settling across14 push workflows",
     "observed_push_workflows": 14,
     "ocr_push_run": 47072183221,
     "punct_parity_job": 144134137991,
     "punct_parity_job_status": "success",
     "pcs_receipt": "../qualification-20261203/pcs-main-3296-result.json",
-    "direct_Q8_fullstop_old_fetch_identity_limit": "Old source3296 did not capture actual immutable revision/hash for these two direct downloads; preserve this limitation."
+    "direct_Q8_fullstop_old_fetch_identity_limit": "Old source3296 did not capture actual immutable revision/hash for these two direct downloads; preserve this limitation.",
+    "verified_receipt": "../qualification-20261203/main-3296-verified.json",
+    "macos_capacity_recovery": "../qualification-20261203/main-3296-macos-capacity.json"
   },
   "feature_default": "off",
   "runtime_release_created": false,
-  "model_or_app_pin_changed": false,
   "ci_followup": {
     "reason": "CTC standalone test was not included in ordinary Build/model-free lists; primary workflow had PR/dispatch only",
     "change": "Relevant main pushes run existing model-free CTC controls with matching PR path filters",
     "protected_runs": "main/dispatch groups keyed by run_id; superseded PR unit jobs may cancel",
     "model_capture_condition_unchanged": "github.event_name == 'workflow_dispatch' && inputs.capture",
     "production_source_changed": false,
-    "status": "prepared; hosted checks and merge pending"
+    "status": "PR282 merged normally after14 exact-head states green and60s settling",
+    "pr": 282,
+    "reviewed_head": "fec6dd0b42620c6b4d726c044cac6492e9cb79b6",
+    "green_states": 14,
+    "settle_seconds": 60,
+    "merge_commit": "d53e496d3bc6072fe583bb36ba7eb93a65de64aa",
+    "merged_at": "2026-12-03T11:02:05Z"
   },
   "pcs_provenance_followup": {
     "accepted_identity_proof": "../qualification-20261203/pcs-gate-model-identities.json",
@@ -40,6 +47,15 @@
     "baseline_model_bytes_changed": false,
     "production_source_changed": false,
     "gold_or_tolerances_changed": false,
-    "status": "prepared; hosted checks and a future pinned main push gate still required"
-  }
+    "status": "actual pinned main push passed all14 states across3 workflows after60s settling",
+    "verified_receipt": "../qualification-20261203/main-d53-verified.json",
+    "actual_identity_count_receipt": "../qualification-20261203/pcs-main-d53-result.json"
+  },
+  "current_pinned_source": {
+    "commit": "d53e496d3bc6072fe583bb36ba7eb93a65de64aa",
+    "src_git_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+    "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+    "production_source_unchanged": true
+  },
+  "production_model_or_app_pin_changed": false
 }
