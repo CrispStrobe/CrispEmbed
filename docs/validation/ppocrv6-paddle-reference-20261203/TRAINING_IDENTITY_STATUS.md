@@ -15,9 +15,9 @@ The merge's [main-push secret scan 47169453245](https://github.com/CrispStrobe/C
 
 ## Exact blocker and next operation
 
-**Acquisition has not been dispatched.** The connected GitHub integration supports workflow reads but lacks a dispatch operation. The existing CLI fallback cannot currently satisfy the shared-host resource admission guard. No alternate auto-acquisition trigger or local model download was introduced. Candidate size, SHA-256, parameter identity and historical conversion provenance remain unknown.
+**One acquisition is now queued:** [workflow_dispatch 47170209323](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47170209323), exact reviewed source `508dce2e333c28238b005db69a8790fb0289d339`. A duplicate-dispatch check returned no previous acquisition. The small CLI fallback completed after resource admission; no local model download or alternate acquisition trigger was introduced. Candidate size, SHA-256, parameter identity and historical conversion provenance remain unknown. No completed acquisition, parameter load or forward is claimed.
 
-Once the existing resource guard admits the small CLI operation, dispatch exactly one hash-only run from the already reviewed, unchanged source branch:
+The following command has already been submitted successfully. **Do not replay it**; inspect the retained run above:
 
 ```sh
 gh workflow run ppocrv6-training-identity.yml \
@@ -26,7 +26,7 @@ gh workflow run ppocrv6-training-identity.yml \
   -f reviewed_sha=508dce2e333c28238b005db69a8790fb0289d339
 ```
 
-First confirm that branch still resolves to this SHA and that no acquisition dispatch already exists for it. Preserve its actual run ID, stdout/stderr, exit code, source, CPU, artifact identity and candidate length/hash. Do not retry or promote a failed result automatically. The job hashes a single fixed public candidate without storing or loading parameters; details and admission controls are in [TRAINING_IDENTITY_PROTOCOL.md](TRAINING_IDENTITY_PROTOCOL.md).
+The branch and absence of an existing acquisition were checked before dispatch. Preserve the run's actual stdout/stderr, exit code, source, CPU, artifact identity and candidate length/hash when available. Do not retry or promote a failed result automatically. The job hashes a single fixed public candidate without storing or loading parameters; details and admission controls are in [TRAINING_IDENTITY_PROTOCOL.md](TRAINING_IDENTITY_PROTOCOL.md).
 
 Review and freeze the actual length/hash before any separately reviewed hosted, in-memory parameter correspondence test against all 150 frozen safetensors entries. Do not call conversion/export routines that save a regenerated model. Exact matching, complete coverage and failure propagation remain required. Only a qualified correspondence can reopen original-Paddle reference execution.
 

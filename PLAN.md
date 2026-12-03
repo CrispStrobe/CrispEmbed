@@ -54,10 +54,11 @@ The hash-only candidate identity workflow is now merged through PR291 as
 `5180e26ed8376cae28d9c2772c3776dbe22224b6`. Its exact source
 `508dce2e333c28238b005db69a8790fb0289d339` passes 12/12 model-free hosted
 controls and all four known head states after 82 seconds settling. Actual
-candidate acquisition remains **not dispatched**: the connected integration
-lacks dispatch support and the CLI fallback is resource-guard blocked.
+candidate acquisition is now **queued** as workflow_dispatch run47170209323
+at that frozen source, after a duplicate-run check and admission of the small
+CLI fallback. No candidate identity or parameter loading result exists yet.
 [The retained receipt and executable handoff](docs/validation/ppocrv6-paddle-reference-20261203/TRAINING_IDENTITY_STATUS.md)
-record the source artifact and next single hash-only dispatch. Candidate byte
+record the source artifact and the already submitted single hash-only dispatch. Candidate byte
 identity is pending; parameter correspondence, provenance and numerical gates
 remain unqualified. This does not change PR287's failed ledger.
 
