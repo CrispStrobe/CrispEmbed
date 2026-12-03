@@ -113,16 +113,18 @@ Arms: `default`, `interp-pos`, `original` (interp + preproc),
 | [47154131370](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47154131370) | `920e5c1e` | New `original-exact-ops` arm (INTERP_POS+PREPROC+EXACT_OPS). Decoded output identical to the `original` arm on all 5 cases in F32 and F16: 4/5 identical to the original, japanese-print still omits the step-24 `\n` (CER 0.0208). Stage error drops sharply (F32, `interp-pos` → `exact-ops`): `vis_layer_8` max_abs 2.2e-3–4.2e-3 → 7.9e-6–2.9e-5; `vis_merger_output` 9.2e-3–2.4e-2 → 2.2e-5–1.3e-4 (now within 0.002); `llm_logits_last` 6.9e-4–3.7e-3 → 1.2e-5–2.2e-5; `vis_layer_26` rel_rms 1.65e-3 → 2.4e-6–1.0e-5. The only strict-budget failures left are late vision layers (first at `vis_layer_26` on 4/5 F32 cases, `vis_layer_17` on fox) plus `vis_post_layernorm`, all at rel_rms ≤ 1e-5 on activations with RMS 32–63 (F32 summation-order level); F16 adds `llm_final_norm`/`llm_layer_17` at ≤ 2.3e-3. Warm CPU F32 cost of EXACT_OPS vs `interp-pos`: +5–9 % (fox 6.80 vs 6.28 s). |
 
 | [47167099379](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47167099379) | `9504f286` | japanese-print only, with reference per-step margins. The original's step-24 choice `\n` (23) over 96715 has margin **3.235 logits** (the smallest of the request) — far beyond native logit error (≤ 2.2e-5), so the drop is not numerical. Cause: `test-paddleocr-vl-run --plain-greedy 1` called `qwen2vl_ocr_set_generation_params`, which is TeleOCR-only and returned 0, so every earlier "plain greedy" PaddleOCR arm still ran the wrapper's `no_repeat_ngram=3`; both lines end `…テスト` + `\n`, so the trigram ban removed the second newline. Harness defect, retained; the runner now sets `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0` before init for plain greedy and records it. This also shows the production default (`no_repeat_ngram=3`) itself costs a legitimate repeated newline on this fixture. |
+| [47174665297](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47174665297) | `b0a73505` | First run with true plain greedy (`no_repeat_ngram` 0). **`original` and `original-exact-ops`: 5/5 cases identical to the original in F32 and F16** — input IDs, completion IDs, text, EOS; all gold CER 0 (fox, german-line, japanese-print). `interp-pos` alone (legacy preprocessing, pixel max_abs 1.34–2.0) is also 5/5 identical. `default` (gates off; metadata template/prefix active): CER vs original fox 0.50, formula 0.368, fraktur 0.232, german 0.074, japanese 0. `original-legacy-template` (`"Assistant: "`): input IDs differ by design; fox 0.24, formula 0.29, german 0.019. `original-production-decode` (`no_repeat_ngram=3`): 4/5 identical, japanese-print drops the repeated newline (CER 0.0208 vs original and gold). Warm CPU native/original, same host, 4 threads: F32 fox 5.84/4.85 s, german 4.59/3.78, japanese 7.13/6.59, fraktur 11.85/13.05, formula 5.24/4.38 (0.91–1.20×); EXACT_OPS adds 2–6 %; F16 2.5–3.2× slower than F32 on CPU. |
 ## Status
 
-With the opt-in gates, 1.8 decodes identically to the original on 4 of 5
-fixture cases (F32 and F16), and the fifth differs by one newline. With
-`CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` the remaining stage error is at F32
-summation-order level (rel_rms ≤ 1e-5; projector output and logits within the
-strict budget); the raw 0.002 flags on late vision layers are retained.
-The japanese newline is not a numerical near-tie (reference margin 3.24):
-it is the wrapper's `no_repeat_ngram=3`, which the earlier plain-greedy arms
-did not actually disable (harness defect, fixed; re-run pending). Defaults remain unchanged.
-Output quality of 1.8 in CrispEmbed is unverified. No registry alias or published
-GGUF exists for 1.8; that follows only after the suite is reviewed and the
-owner approves publication.
+With `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1` and `CRISPEMBED_PADDLEOCR_VL_PREPROC=1`
+(plus the converter's template/prefix metadata), native 1.8 decodes
+identically to the original on all 5 fixture cases in F32 and F16 under plain
+greedy (run 47174665297). `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1` brings the
+stages to F32 summation-order level (rel_rms ≤ 1e-5; projector output and
+logits within the strict budget) at a 2–6 % CPU cost, without changing any
+decoded output on these fixtures; raw 0.002 flags on late vision layers are
+retained. The production `no_repeat_ngram=3` costs one legitimate repeated
+newline (japanese-print). Defaults remain unchanged: flipping INTERP_POS /
+PREPROC would also change the published 1.6 alias, which has not been run
+through this suite, and needs owner approval. No registry alias or published
+GGUF exists for 1.8.
