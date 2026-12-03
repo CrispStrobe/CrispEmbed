@@ -1,0 +1,47 @@
+{
+  "schema": "crispembed.ppocrv6.confidence-current-status.v1",
+  "checkpoint": "bounded qualification completed; integration pending",
+  "producer": {
+    "run_id": 47040850801,
+    "source_commit": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+    "conclusion": "failure",
+    "failure": "trailing batch harness image load received shadowed ldd row; no batch forward reached",
+    "completed_model_cases": 6,
+    "completed_panels_per_original_off_on_arm": 92,
+    "completed_page_panels_per_arm": 90,
+    "worst_score_absolute_error": 2.9760049435889613e-07,
+    "worst_emission_absolute_error": 3.5776681517329934e-07,
+    "budget_max_absolute_each_score_and_emission": 1e-06
+  },
+  "continuation": {
+    "run_id": 47045893823,
+    "url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823",
+    "workflow_id": 439220734,
+    "workflow_path": ".github/workflows/ppocrv6-confidence-resume.yml",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "reviewed_source_commit": "e6bc6072032db8bf6113ccfe607f7280b26bde6b",
+    "status": "completed",
+    "conclusion": "success",
+    "mandatory_model_free_job": "success",
+    "restored_native_execution": "only three previously unrun controls completed successfully",
+    "src_git_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+    "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+    "resume_job": "success"
+  },
+  "remaining_controls": {
+    "scalar_six_member_batch_permutation": "pass",
+    "fused_six_member_batch_permutation": "pass",
+    "routine_tiny_accepted_graph_gold": "pass"
+  },
+  "overall_qualification": "pass for declared bounded portable CPU tiny scope; aggregate qualification.json",
+  "next_action": "Complete exact-head PR checks and owner merge, then verify merged-source main; no further model runs needed for the declared scope.",
+  "prohibited_replay": "No duplicate dispatch, native rebuild, six-case replay or reference/model regeneration is needed or authorized for this completed scope.",
+  "historical_negatives": "Producer remains failed; static-guard negative and reversible test-harness corrections remain preserved.",
+  "aggregate": "qualification.json",
+  "integration_pending": [
+    "Exact-head PR checks and owner merge",
+    "Merged-source main verification"
+  ],
+  "independent_aggregate_review": "passed; independent release reviewer and root source/hash/count/gate review"
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "crispembed.ppocrv6.confidence-preparation.v1",
+  "status": "completed bounded qualification:6positive producer cases plus3successful retained-native continuation controls",
+  "baseline": "9d7379e6c4c982c833f1e6e388e0eeaa337ba1ea",
+  "reviewed_core_commit": "4d0153e337cf0bdaced77e153e4aaa2247e0271c",
+  "source_files": {
+    "tools/ci-heavy/ppocrv6_confidence_overlay.py": "da51ddf8dcf4506ac1869bff4ecb9fb387a389a74f2c3729f70a01c664b08080",
+    "tools/ci-heavy/ppocrv6_confidence_qualification.py": "50184621b03f51eb09c5d52616d54466858470e3b1e2f4e516d6d1738c1f64e2",
+    "tools/ci-heavy/ppocrv6_confidence_compare.py": "1cb25bf6aa57cb9301e503e71d9adddd19e27b41721fee79a424993ce76da011",
+    "tools/ci-heavy/ppocrv6_confidence_arrays.py": "064ecda0a727a5e80a8aed75d938ce8d744b04fb81738308a2e6bbc5c18503b8",
+    "tests/test_ppocrv6_confidence_controls.py": "513159307930e539be17cde4271f688462b6e8e87f93e96adb9ebe82bcb72c3b",
+    ".github/workflows/ppocrv6-confidence.yml": "4eabab475f8d24361fedec8dff660949596b31aef880d64c8249ab5caef4e85f",
+    "src/core/ctc_probability.h": "5d61341a9a08e5886fc2c2bd51c0bdb6609a9975a7325208980e29c52218aef7",
+    "tests/test_ppocrv6_ctc_probability.cpp": "13b4b86cacf23b06321542802d98db1c71caff0fa7362a9c3ec136b829e6e8c1",
+    "tests/ppocrv6_confidence_qualification.cpp": "fe3409e06dfcfa7a0f262fb735520e6081e13fea16a96af36c0c86a957b9276e",
+    "tools/ci-heavy/ppocrv6_confidence_resume.py": "f9bbad72d8e6aa1305ddc20a5e56e08285a02df48628319d2750be19cf1ccdf9",
+    "tests/test_ppocrv6_confidence_resume.py": "00760a87006e543c638521548a5fa4209fc09c1c69e9033d9772bf2f823e6da6",
+    ".github/workflows/ppocrv6-confidence-resume.yml": "4b27372f5d6a272c1505e87715639524af70c0c9c171de6c4f2ba1e384554114"
+  },
+  "max_absolute_each_score": 1e-06,
+  "max_absolute_each_emission": 1e-06,
+  "exact_retained_ids_and_timesteps": true,
+  "existing_gates": "unchanged stage/logits/exact-line/routine-tiny-graph-gold/page CER/WER and decoded bytes",
+  "local_execution": "Source parsing/formatting/whitespace only; no tests/build/configure/model/numeric imports",
+  "hosted_execution": "Producer47040850801 remains failed after6positive cases; exact-e6 continuation47045893823 completed all3previously unrun controls without native build/six-case replay.",
+  "line_required_stages": {
+    "scalar": 15,
+    "graph": 11
+  },
+  "page_variants": {
+    "historical_scalar": 45,
+    "explicit_fused": 45
+  },
+  "batch_order_oracle": "same-shape batch permutation; distinct means; truncation/invalid/valid-null-output slots",
+  "protocol_freeze": "complete input/source/env/profile manifest before first configure/build/forward",
+  "fused_receipt_cap64": "existing diagnostic alternate only; no default8 qualification or promotion",
+  "fused_authored_cap": 8,
+  "post_build_preservation": "before first forward: declared diagnostic executables + required build-owned .so files only, SHA/size manifest and compact archives; no weights/build cache",
+  "original_native_source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+  "post_result_source_delta": "Only C++ test clean_exit wrapper/failure-exit helper and Python dependency-loop variable rename; exact reverse-delta receipt retained",
+  "resume": "Completed exact-e6/read-only authenticated retained-native continuation; all3controls pass; integration/main verification pending.",
+  "resume_complete_src_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+  "resume_ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+  "resume_registration": "narrow PR model-free paths; resume job requires workflow_dispatch and reviewed exact SHA"
+}

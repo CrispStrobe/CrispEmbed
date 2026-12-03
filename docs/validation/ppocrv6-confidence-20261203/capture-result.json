@@ -1,0 +1,398 @@
+{
+  "schema": "crispembed.ppocrv6.confidence-qualification.v1",
+  "status": "failure",
+  "baseline": "9d7379e6c4c982c833f1e6e388e0eeaa337ba1ea",
+  "candidate": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+  "reference": {
+    "artifact_id": 15673945462,
+    "run_id": 47008561846,
+    "zip_sha256": "cb07091025e49de49d76441b99784a7d90deff8b46bf0e9aff49f1b8732ea6f4",
+    "zip_bytes": 25213148,
+    "reference_sha256": "d18093b9dbafc8101f4c98d3a45ad6dfbc4d3e9c4c673b54693f1cbfa7021a25",
+    "reference_bytes": 9989280
+  },
+  "max_absolute_each_score": 1e-06,
+  "max_absolute_each_emission": 1e-06,
+  "cases": {
+    "scalar": {
+      "decoded_text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "reference_stages": {
+        "ppocrv6.stem1_pre": {
+          "count": 245376,
+          "cosine": 0.9999999999999748,
+          "max_absolute": 3.0517578125e-05,
+          "rms": 1.3331379668238442e-06,
+          "native_norm": 3438.0934381536736,
+          "reference_norm": 3438.0935244055972
+        },
+        "ppocrv6.block0_cm1": {
+          "count": 245376,
+          "cosine": 0.9999999912510928,
+          "max_absolute": 0.004436492919921875,
+          "rms": 0.0002669171354944247,
+          "native_norm": 797.4431170037014,
+          "reference_norm": 797.3633941327997
+        },
+        "ppocrv6.stage4": {
+          "count": 102240,
+          "cosine": 0.9999986918573426,
+          "max_absolute": 0.028896093368530273,
+          "rms": 0.0035883416208275665,
+          "native_norm": 569.6936400564521,
+          "reference_norm": 569.0092683199882
+        },
+        "ppocrv6.stage1": {
+          "count": 122688,
+          "cosine": 0.9999999888442056,
+          "max_absolute": 0.0016717910766601562,
+          "rms": 0.0001582519150073712,
+          "native_norm": 358.83091821542246,
+          "reference_norm": 358.81678176795253
+        },
+        "ppocrv6.stage2": {
+          "count": 122688,
+          "cosine": 0.9999999249719203,
+          "max_absolute": 0.004362821578979492,
+          "rms": 0.000440573697099469,
+          "native_norm": 390.4313060451158,
+          "reference_norm": 390.4619414821792
+        },
+        "ppocrv6.head_norm2": {
+          "count": 16960,
+          "cosine": 0.9999992417751491,
+          "max_absolute": 0.050185203552246094,
+          "rms": 0.003921394199526794,
+          "native_norm": 267.030199328936,
+          "reference_norm": 266.63926810451915
+        },
+        "ppocrv6.head_conv2_pre": {
+          "count": 16960,
+          "cosine": 0.9999990822701851,
+          "max_absolute": 0.05221080780029297,
+          "rms": 0.0026197616266868903,
+          "native_norm": 165.45959248576062,
+          "reference_norm": 165.2022443874614
+        },
+        "ppocrv6.head_input": {
+          "count": 16960,
+          "cosine": 0.9999992763611657,
+          "max_absolute": 0.01851344108581543,
+          "rms": 0.003389538647213768,
+          "native_norm": 213.12316252487327,
+          "reference_norm": 212.76368185332
+        },
+        "ppocrv6.stem2": {
+          "count": 122688,
+          "cosine": 0.9999999985198857,
+          "max_absolute": 0.00042819976806640625,
+          "rms": 5.7204277433684577e-05,
+          "native_norm": 366.1975892693992,
+          "reference_norm": 366.19971146948
+        },
+        "ppocrv6.block0_dw": {
+          "count": 122688,
+          "cosine": 0.9999999987984262,
+          "max_absolute": 0.0015295743942260742,
+          "rms": 0.00010855405253030112,
+          "native_norm": 775.3795516914798,
+          "reference_norm": 775.3805232996781
+        },
+        "ppocrv6.stage3": {
+          "count": 122688,
+          "cosine": 0.999999339074044,
+          "max_absolute": 0.007099747657775879,
+          "rms": 0.0008741114775842792,
+          "native_norm": 265.96391358478974,
+          "reference_norm": 265.9791903005618
+        },
+        "ppocrv6.stem1": {
+          "count": 245376,
+          "cosine": 0.9999999996748328,
+          "max_absolute": 0.00047898292541503906,
+          "rms": 0.00012571090132836778,
+          "native_norm": 2435.4604101920986,
+          "reference_norm": 2435.464916928363
+        },
+        "ppocrv6.head_conv1": {
+          "count": 16960,
+          "cosine": 0.9999993506480016,
+          "max_absolute": 0.04521751403808594,
+          "rms": 0.001992627563979522,
+          "native_norm": 154.5204542631968,
+          "reference_norm": 154.32974388364698
+        },
+        "ppocrv6.input": {
+          "count": 122688,
+          "cosine": 0.9999999999999999,
+          "max_absolute": 1.1920928955078125e-07,
+          "rms": 1.0218612293964066e-08,
+          "native_norm": 330.509667988587,
+          "reference_norm": 330.50966796560016
+        },
+        "ppocrv6.logits": {
+          "count": 732036,
+          "cosine": 0.9999989986947889,
+          "max_absolute": 0.10885238647460938,
+          "rms": 0.014794145989356884,
+          "native_norm": 5132.296275450745,
+          "reference_norm": 5121.924426195345
+        }
+      },
+      "neutrality": true,
+      "panels": 1,
+      "score_max_absolute_error": 1.702575858075761e-10,
+      "score_MAE": 1.702575858075761e-10,
+      "parity_report": "scalar-parity.json",
+      "existing_heads_exact": true,
+      "emission_max_absolute_error": 2.3833435058850938e-07,
+      "page_metrics": null
+    },
+    "graph": {
+      "decoded_text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "reference_stages": {
+        "ppocrv6.stem1_pre": {
+          "count": 245376,
+          "cosine": 0.9999999999999744,
+          "max_absolute": 3.0517578125e-05,
+          "rms": 1.3471570826050813e-06,
+          "native_norm": 3438.0934376751884,
+          "reference_norm": 3438.0935244055972
+        },
+        "ppocrv6.stage4": {
+          "count": 102240,
+          "cosine": 0.9999981981267244,
+          "max_absolute": 0.03253936767578125,
+          "rms": 0.003990866920839016,
+          "native_norm": 569.6876463443796,
+          "reference_norm": 569.0092683199882
+        },
+        "ppocrv6.stage1": {
+          "count": 122688,
+          "cosine": 0.9999999449028986,
+          "max_absolute": 0.0029256343841552734,
+          "rms": 0.0003490798662912991,
+          "native_norm": 358.8443829170103,
+          "reference_norm": 358.81678176795253
+        },
+        "ppocrv6.stage2": {
+          "count": 122688,
+          "cosine": 0.9999996561540936,
+          "max_absolute": 0.008196532726287842,
+          "rms": 0.0009267645915393292,
+          "native_norm": 390.43878598973043,
+          "reference_norm": 390.4619414821792
+        },
+        "ppocrv6.head_input": {
+          "count": 16960,
+          "cosine": 0.9999991321884975,
+          "max_absolute": 0.02909564971923828,
+          "rms": 0.0035076434519732296,
+          "native_norm": 213.124190444694,
+          "reference_norm": 212.76368185332
+        },
+        "ppocrv6.stem2": {
+          "count": 122688,
+          "cosine": 0.9999999841172275,
+          "max_absolute": 0.002184569835662842,
+          "rms": 0.0001917886204817403,
+          "native_norm": 366.1838000958212,
+          "reference_norm": 366.19971146948
+        },
+        "ppocrv6.stage3": {
+          "count": 122688,
+          "cosine": 0.9999986085321553,
+          "max_absolute": 0.013260841369628906,
+          "rms": 0.001267734316892753,
+          "native_norm": 265.9615111535775,
+          "reference_norm": 265.9791903005618
+        },
+        "ppocrv6.stem1": {
+          "count": 245376,
+          "cosine": 0.999999995716163,
+          "max_absolute": 0.003902435302734375,
+          "rms": 0.00045780871499028977,
+          "native_norm": 2435.4402255877735,
+          "reference_norm": 2435.464916928363
+        },
+        "ppocrv6.head_conv1": {
+          "count": 16960,
+          "cosine": 0.9999991982169603,
+          "max_absolute": 0.05119800567626953,
+          "rms": 0.002142439405569828,
+          "native_norm": 154.52875326157425,
+          "reference_norm": 154.32974388364698
+        },
+        "ppocrv6.input": {
+          "count": 122688,
+          "cosine": 0.9999999999999999,
+          "max_absolute": 1.1920928955078125e-07,
+          "rms": 1.0218612293964066e-08,
+          "native_norm": 330.509667988587,
+          "reference_norm": 330.50966796560016
+        },
+        "ppocrv6.logits": {
+          "count": 732036,
+          "cosine": 0.9999988382588014,
+          "max_absolute": 0.15117835998535156,
+          "rms": 0.015178452646060122,
+          "native_norm": 5132.2961426634965,
+          "reference_norm": 5121.924426195345
+        }
+      },
+      "neutrality": true,
+      "panels": 1,
+      "score_max_absolute_error": 2.421264300167536e-10,
+      "score_MAE": 2.421264300167536e-10,
+      "parity_report": "graph-parity.json",
+      "existing_heads_exact": true,
+      "emission_max_absolute_error": 2.3816558836209367e-07,
+      "page_metrics": null
+    },
+    "authored-three-lines": {
+      "decoded_text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "reference_stages": {},
+      "neutrality": true,
+      "panels": 3,
+      "score_max_absolute_error": 1.1958288570479425e-07,
+      "score_MAE": 5.986890664703519e-08,
+      "parity_report": "authored-three-lines-parity.json",
+      "existing_heads_exact": true,
+      "emission_max_absolute_error": 2.9786285404842516e-07,
+      "page_metrics": {
+        "exact": true,
+        "cer": 0.0,
+        "wer": 0.0
+      }
+    },
+    "commons-example-receipt": {
+      "decoded_text": "Jackson-Washington\n6640 Ortiz Cove, Markmouth, PW\n69940\nTransaction ID: 8F88C299\nDate: 2025-02-16 11:25:12\nItem\n2ty\nPrice\nStrategy Accessory\n$\n43.31$\nConference Product\n1\n$\n48.40$\nScientist Item\n3\n$\n48.07 $\nSituation Item\n3\n$\n23.87$\nLife Accessory\n4\n$\n48.04$\nMusic Accessory\n1\n$\n24.45 $\nsubtotal:\n$524.14\nGST (5%)：\n$26.21\nPST (7%):\n$36.69\nToLal:\n$587.04\nPayment: Gift Card\n(****3486)\nHave a great day!",
+      "reference_stages": {},
+      "neutrality": true,
+      "panels": 42,
+      "score_max_absolute_error": 2.9760049435889613e-07,
+      "score_MAE": 5.974025835395853e-08,
+      "parity_report": "commons-example-receipt-parity.json",
+      "existing_heads_exact": true,
+      "emission_max_absolute_error": 2.981493529841117e-07,
+      "page_metrics": {
+        "exact": false,
+        "cer": 0.022113022113022112,
+        "wer": 0.17142857142857143
+      }
+    },
+    "authored-three-lines-fused": {
+      "decoded_text": "Die nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.\nDie nächste Sitzung beginnt am Donnerstag um neun Uhr.",
+      "reference_stages": {},
+      "neutrality": true,
+      "panels": 3,
+      "score_max_absolute_error": 5.992266849386141e-08,
+      "score_MAE": 5.978426106019914e-08,
+      "parity_report": "authored-three-lines-fused-parity.json",
+      "existing_heads_exact": true,
+      "emission_max_absolute_error": 2.384584351089458e-07,
+      "page_metrics": {
+        "exact": true,
+        "cer": 0.0,
+        "wer": 0.0
+      }
+    },
+    "commons-example-receipt-fused": {
+      "decoded_text": "Jackson-Washington\n6640 Ortiz Cove, Markmouth, PW\n69940\nTransaction ID: 8F88C299\nDate: 2025-02-16 11:25:12\nItem\n2ty\nPrice\nStrategy Accessory\n$\n43.31$\nConference Product\n1\n$\n48.40$\nScientist Item\n3\n$\n48.07 $\nSituation Item\n3\n$\n23.87$\nLife Accessory\n4\n$\n48.04$\nMusic Accessory\n1\n$\n24.45 $\nsubtotal:\n$524.14\nGST (5%)：\n$26.21\nPST (7%):\n$36.69\nToLal:\n$587.04\nPayment: Gift Card\n(****3486)\nHave a great day!",
+      "reference_stages": {},
+      "neutrality": true,
+      "panels": 42,
+      "score_max_absolute_error": 2.385650024194774e-07,
+      "score_MAE": 6.251988801003485e-08,
+      "parity_report": "commons-example-receipt-fused-parity.json",
+      "existing_heads_exact": true,
+      "emission_max_absolute_error": 3.5776681517329934e-07,
+      "page_metrics": {
+        "exact": false,
+        "cer": 0.022113022113022112,
+        "wer": 0.17142857142857143
+      }
+    }
+  },
+  "source_files": {
+    "src/ppocrv6_ocr.cpp": "2387b12cf8499e8e9dcb5f6f5e166da41d9b9a2afcc8fe4e07519c1d16c2e88a",
+    "src/ppocrv6_ocr.h": "523c5fe789a98779ace7284c194f5327616908c556b9a6adbf1d3ba6244b2666",
+    "src/core/ctc_probability.h": "5d61341a9a08e5886fc2c2bd51c0bdb6609a9975a7325208980e29c52218aef7",
+    "src/ocr_orchestrator.cpp": "5762d5375c0a603a732e39e3f8a04c0e2cb6295407f24c3515db6686a75dcaa3",
+    "tests/ppocrv6_confidence_qualification.cpp": "fe3409e06dfcfa7a0f262fb735520e6081e13fea16a96af36c0c86a957b9276e",
+    "tools/ci-heavy/ppocrv6_confidence_overlay.py": "da51ddf8dcf4506ac1869bff4ecb9fb387a389a74f2c3729f70a01c664b08080",
+    "tools/ci-heavy/ppocrv6_confidence_compare.py": "1cb25bf6aa57cb9301e503e71d9adddd19e27b41721fee79a424993ce76da011"
+  },
+  "baseline_production_files": {
+    "src/ppocrv6_ocr.cpp": "b51c9183b28b2e36aaee6939e249f033ab8c3a4d2dc37c318413fc60a19dfc97",
+    "src/ocr_orchestrator.cpp": "565017b9e6fcba6af09d02e154a7a3367fdb1cb267f9c7ef4996daa0e92ce5e5",
+    "CMakeLists.txt": "c76f62682ddf2d6f6e2b40b573acb7202693fabc7d1f01d31f0e31307d77d2c5",
+    "tests/ppocrv6_qualification.cpp": "172706d53be124050716d7aaecc043972508f2a5f6089e15089371136f7b7943"
+  },
+  "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+  "profiles": {
+    "original": {
+      "source": "9d7379e6c4c982c833f1e6e388e0eeaa337ba1ea",
+      "cmake_flags": [
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DGGML_NATIVE=OFF",
+        "-DCRISPEMBED_NATIVE=OFF",
+        "-DGGML_BLAS=OFF",
+        "-DGGML_OPENMP=OFF",
+        "-DGGML_AVX=ON",
+        "-DGGML_AVX2=ON",
+        "-DGGML_AVX512=OFF",
+        "-DGGML_CUDA=OFF",
+        "-DGGML_METAL=OFF",
+        "-DGGML_VULKAN=OFF",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DCRISPEMBED_BUILD_PPOCRV6_QUALIFICATION=ON"
+      ],
+      "build_threads": 2,
+      "inference_threads": 2
+    },
+    "candidate": {
+      "source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+      "cmake_flags": [
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DGGML_NATIVE=OFF",
+        "-DCRISPEMBED_NATIVE=OFF",
+        "-DGGML_BLAS=OFF",
+        "-DGGML_OPENMP=OFF",
+        "-DGGML_AVX=ON",
+        "-DGGML_AVX2=ON",
+        "-DGGML_AVX512=OFF",
+        "-DGGML_CUDA=OFF",
+        "-DGGML_METAL=OFF",
+        "-DGGML_VULKAN=OFF",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DCRISPEMBED_BUILD_PPOCRV6_QUALIFICATION=ON"
+      ],
+      "build_threads": 2,
+      "inference_threads": 2
+    }
+  },
+  "retained_natives": {
+    "manifest": "diagnostic-native-manifest.json",
+    "sha256": "4736a42132bdaf7eb403a67ce0cdb087282e00745c07bc6420791a08e7a029c4",
+    "scope": "diagnostic executables and resolved build-owned .so dependencies only; no weights/cache"
+  },
+  "error": "batch-api-controls: exit 3; original output retained",
+  "run_id": 47040850801,
+  "url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47040850801",
+  "failure_attribution": "Harness ldd-loop variable overwrote frozen image Path; trailing batch-control image load failed before inference.",
+  "remaining_unrun": [
+    "scalar batch API control/permutation",
+    "explicit fused batch API control/permutation",
+    "final unchanged routine tiny graph-gold"
+  ],
+  "completed_panels_per_arm": 92,
+  "completed_page_panels_per_arm": 90,
+  "worst_score_absolute_error": 2.9760049435889613e-07,
+  "worst_emission_absolute_error": 3.5776681517329934e-07,
+  "fused_receipt_boundary": "Existing diagnosticcap64 alternate only; no default8 graph qualification/promotion",
+  "calibration_claim": false
+}

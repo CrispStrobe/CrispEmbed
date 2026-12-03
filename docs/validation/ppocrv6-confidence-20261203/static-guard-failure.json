@@ -1,0 +1,14 @@
+{
+  "schema": "crispembed.ppocrv6.static-guard-failure.v1",
+  "run_id": 47039518934,
+  "job_id": 144024023767,
+  "source_commit": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+  "url": "https://github.com/CrispStrobe/CrispEmbed/actions/runs/47039518934/job/144024023767",
+  "conclusion": "failure",
+  "guard": "tools/check_test_clean_exit.sh",
+  "test_source": "tests/test_ppocrv6_ctc_probability.cpp",
+  "error": "main() does not route through core_util::clean_exit",
+  "raw_failed_log_sha256": "b189491e5f2471e6427867642bef0c486d7b82b15bab40162664bde869e37f13",
+  "fix_scope": "test-only entrypoint/include/failure-exit helper; existing guard and scoring math unchanged",
+  "validation": "Prepared source correction; hosted exact-head guard result pending."
+}

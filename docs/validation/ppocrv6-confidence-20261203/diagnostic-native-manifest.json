@@ -1,0 +1,121 @@
+{
+  "schema": "crispembed.ppocrv6.retained-natives.v1",
+  "baseline": "9d7379e6c4c982c833f1e6e388e0eeaa337ba1ea",
+  "candidate": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+  "builds": {
+    "original": {
+      "executables": [
+        "ppocrv6-qualification",
+        "ppocrv6-qualification-observed"
+      ],
+      "files": [
+        {
+          "path": "ggml/src/libggml-base.so.0",
+          "bytes": 951816,
+          "sha256": "d052ea8e1b1b1c89742d3b872f0fe835532403ed5f3cde072551df1a69db3b6c"
+        },
+        {
+          "path": "ggml/src/libggml-cpu.so.0",
+          "bytes": 1186896,
+          "sha256": "a830319e0d4da84b7e9d197f1d800fe5ae0d640b116cca2e479fc0a5f6bdabb7"
+        },
+        {
+          "path": "ggml/src/libggml.so.0",
+          "bytes": 63744,
+          "sha256": "279a240f514fbcd955021c826aae8de1ede331ad392f6266810a5ae1d8c28017"
+        },
+        {
+          "path": "ppocrv6-qualification",
+          "bytes": 11530904,
+          "sha256": "43a1c4dfa9d125bdff77870cec7190bad788d3bccdfa49349f14975247afedae"
+        },
+        {
+          "path": "ppocrv6-qualification-observed",
+          "bytes": 11539432,
+          "sha256": "bfd4fa072c689e78ec5e1235849d9aa18d1f52c8233e0ee3359f232e65937740"
+        }
+      ],
+      "runtime_dependencies": {
+        "ppocrv6-qualification": [
+          "ggml/src/libggml-base.so.0",
+          "ggml/src/libggml-cpu.so.0",
+          "ggml/src/libggml.so.0"
+        ],
+        "ppocrv6-qualification-observed": [
+          "ggml/src/libggml-base.so.0",
+          "ggml/src/libggml-cpu.so.0",
+          "ggml/src/libggml.so.0"
+        ]
+      },
+      "archive": "original-diagnostic-natives.tar.gz",
+      "archive_bytes": 11300794,
+      "archive_sha256": "07b47d2296b964a555780e591241abc12813435b9fc767bfae6cf9d9821c309b"
+    },
+    "candidate": {
+      "executables": [
+        "ppocrv6-confidence-qualification",
+        "ppocrv6-confidence-observed",
+        "ppocrv6-qualification-observed",
+        "test-ppocrv6-ctc-probability"
+      ],
+      "files": [
+        {
+          "path": "ggml/src/libggml-base.so.0",
+          "bytes": 951816,
+          "sha256": "0d00597e9f59a2b7dcbc3385c667f662730442c23b9a94122573b34e1de3f433"
+        },
+        {
+          "path": "ggml/src/libggml-cpu.so.0",
+          "bytes": 1186896,
+          "sha256": "4a6f47ce823b56c4ae18bb08da328252b5a7d23812b9fd7527096648376ca613"
+        },
+        {
+          "path": "ggml/src/libggml.so.0",
+          "bytes": 63744,
+          "sha256": "1ac7b94dab518d62b4726fd30a67fe484891950667b7db2ca34a22e658b6a9c4"
+        },
+        {
+          "path": "ppocrv6-confidence-observed",
+          "bytes": 11556656,
+          "sha256": "4b60e77b8815af4819f519376c53d8960cae4634e88f664d76f941eff7d98dc8"
+        },
+        {
+          "path": "ppocrv6-confidence-qualification",
+          "bytes": 11552232,
+          "sha256": "d9cf28fde089bd8fd2966ac979266bc4fff17b104b6481a5bd1002659cdf9b45"
+        },
+        {
+          "path": "ppocrv6-qualification-observed",
+          "bytes": 11548104,
+          "sha256": "06235d4b705d0fa1d44eadcb823ee1851fab462ee65e02873527e069a9ee6b31"
+        },
+        {
+          "path": "test-ppocrv6-ctc-probability",
+          "bytes": 22248,
+          "sha256": "2b4ae55ab710142ddd72ec544f566aad3ed6ed1b8161205179cd72ef5df57e35"
+        }
+      ],
+      "runtime_dependencies": {
+        "ppocrv6-confidence-qualification": [
+          "ggml/src/libggml-base.so.0",
+          "ggml/src/libggml-cpu.so.0",
+          "ggml/src/libggml.so.0"
+        ],
+        "ppocrv6-confidence-observed": [
+          "ggml/src/libggml-base.so.0",
+          "ggml/src/libggml-cpu.so.0",
+          "ggml/src/libggml.so.0"
+        ],
+        "ppocrv6-qualification-observed": [
+          "ggml/src/libggml-base.so.0",
+          "ggml/src/libggml-cpu.so.0",
+          "ggml/src/libggml.so.0"
+        ],
+        "test-ppocrv6-ctc-probability": []
+      },
+      "archive": "candidate-diagnostic-natives.tar.gz",
+      "archive_bytes": 16555168,
+      "archive_sha256": "68757dbf9874c8f053a598233035fa4381d4d62f4a2e538dc0927ce2f062ce93"
+    }
+  }
+}

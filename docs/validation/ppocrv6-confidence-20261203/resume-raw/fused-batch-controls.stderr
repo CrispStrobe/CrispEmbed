@@ -1,0 +1,9 @@
+ppocrv6: persistent GGML graph ready (CPU, logits, 6906x56x1)
+ppocrv6: persistent GGML graph ready (CPU, logits, 6906x448x1)
+[ppocrv6-batch-graph] backend=CPU width=896 batch=4 action=fused tokens=112 classes=6906
+ppocrv6: persistent GGML graph ready (CPU, logits, 6906x56x1)
+ppocrv6: persistent GGML graph ready (CPU, logits, 6906x448x1)
+[ppocrv6-batch-graph] backend=CPU width=896 batch=4 action=fused tokens=112 classes=6906
+ppocrv6: persistent GGML graph ready (CPU, logits, 6906x56x1)
+ppocrv6: persistent GGML graph ready (CPU, logits, 6906x448x1)
+[ppocrv6-batch-graph] backend=CPU width=896 batch=4 action=fused tokens=112 classes=6906

@@ -64,12 +64,27 @@ Integration evidence (normal merges, no repeated model calls):
 | [277](https://github.com/CrispStrobe/CrispEmbed/pull/277), roadmap/app/MoGe | `ad4eeef8f75da3307dd139d88a586e4e9e1d0adf` |2 green after settling|`fa983beea3691f138bce455772df97365f8d640f`|
 | [279](https://github.com/CrispStrobe/CrispEmbed/pull/279), PP-OCR | `f172faae997643420f546b40aaf492314e041c0c` |50 green after settling|`7f7fb6a44ab7fe756615956581b52b884cdfca46`|
 
-The next bounded runtime candidate is optional PP-OCR CTC mean recognition
-probability on `qual/ppocr-confidence-20261203`. It is source preparation only:
-original softmax/CTC semantics, detector scores preserved, legacy path unchanged,
-no calibrated-confidence claim. Model-free edge cases and same-source
-original/OFF/ON logit/text/page neutrality must pass before any qualification.
-The existing accepted weights/reference and all current gates remain fixed.
+The default-off PP-OCR CTC mean recognition probability candidate,
+[PR281](https://github.com/CrispStrobe/CrispEmbed/pull/281), now has actual bounded
+qualification evidence. Frozen producer `ef14de1adea11ed1b75b87a801eb0836a65b2c88`
+completed six cases: original/OFF/ON text, logits, existing heads and native
+CTC decisions are exact across92 panels per arm. Maximum score/emission errors
+are2.97601e-7/3.57767e-7 against unchanged original CTC on the same logits,
+below1e-6. Receipt CER/WER errors remain unchanged. The capture nevertheless
+remains failed at its trailing harness image-load control, before its forward;
+preserve that negative and the separate static-guard failure.
+
+The singleton [retained-native continuation47045893823](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47045893823)
+passed its mandatory model-free gate and all three previously unrun controls:
+scalar/fused batch API behavior and the unchanged routine tiny graph-gold.
+It used the authenticated producer binaries and fixed weights/reference/input,
+with exact complete source-tree and ggml closure; no native rebuild or six-case
+replay. See the [combined source-bound evidence](docs/validation/ppocrv6-confidence-20261203/README.md).
+Final exact-head PR checks, normal owner merge and merged-source verification
+remain required. No calibration, broader backend/tier qualification, runtime
+release or default promotion is claimed. Detector scores, legacy path and
+existing gates remain fixed. The same GPU request is separately still queued at
+07:21:25 UTC, without operator/model results; no duplicate is authorized.
 
 Canonical PCS diagnosis is resolved by the mixed-precision artifact shipped
 with v0.17.20: current `pcs` and q8_0 are strictly gated. The old q4_k-imatrix

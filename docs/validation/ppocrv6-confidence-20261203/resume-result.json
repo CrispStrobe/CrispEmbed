@@ -1,0 +1,23 @@
+{
+  "schema": "crispembed.ppocrv6.confidence-resume.v1",
+  "status": "pass",
+  "resume_source": "e6bc6072032db8bf6113ccfe607f7280b26bde6b",
+  "native_source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+  "src_git_tree": "28c45d07ce509bb98cac7bfd5bf754be8ca38827",
+  "ggml_gitlink": "3a27b6c665b191cb230be367db5c52d81dd3e2ac",
+  "producer_run": 47040850801,
+  "producer_conclusion": "failure",
+  "allowed_controls": [
+    "scalar batch permutation",
+    "fused batch permutation",
+    "routine tiny graph gold"
+  ],
+  "native_build": false,
+  "six_case_replay": false,
+  "model_regeneration": false,
+  "controls": {
+    "scalar_batch": "pass",
+    "fused_batch": "pass",
+    "routine_tiny_graph_gold": "cpu tiny long-line: accepted_graph=1 logits_cos=0.999998838 max_abs=0.15117836 text=Die n\u00e4chste Sitzung beginnt am Donnerstag um neun Uhr.\n"
+  }
+}

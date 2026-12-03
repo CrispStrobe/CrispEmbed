@@ -1480,6 +1480,8 @@ target_link_libraries(test-ppocrv6-rec PRIVATE crispembed)
 # Explicit test-only qualification observers; absent from normal builds/install.
 option(CRISPEMBED_BUILD_PPOCRV6_QUALIFICATION "Build PP-OCRv6 qualification observers" OFF)
 if(CRISPEMBED_BUILD_PPOCRV6_QUALIFICATION)
+    add_executable(test-ppocrv6-ctc-probability EXCLUDE_FROM_ALL tests/test_ppocrv6_ctc_probability.cpp)
+    target_include_directories(test-ppocrv6-ctc-probability PRIVATE src)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     set(PPOCRV6_QUAL_SOURCE "${CMAKE_CURRENT_BINARY_DIR}/ppocrv6_qual_observed.cpp")
     add_custom_command(OUTPUT "${PPOCRV6_QUAL_SOURCE}"
@@ -1495,6 +1497,20 @@ if(CRISPEMBED_BUILD_PPOCRV6_QUALIFICATION)
     target_include_directories(ppocrv6-qualification-observed PRIVATE src "${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples")
     target_link_libraries(ppocrv6-qualification-observed PRIVATE crispembed)
     crispembed_apply_arch_flags(ppocrv6-qualification-observed)
+    set(PPOCRV6_CONF_SOURCE "${CMAKE_CURRENT_BINARY_DIR}/ppocrv6_conf_observed.cpp")
+    add_custom_command(OUTPUT "${PPOCRV6_CONF_SOURCE}"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/ci-heavy/ppocrv6_confidence_overlay.py"
+            "${CMAKE_CURRENT_SOURCE_DIR}/src/ppocrv6_ocr.cpp" "${PPOCRV6_CONF_SOURCE}"
+        DEPENDS src/ppocrv6_ocr.cpp tools/ci-heavy/ppocrv6_confidence_overlay.py
+        VERBATIM)
+    add_executable(ppocrv6-confidence-qualification EXCLUDE_FROM_ALL tests/ppocrv6_confidence_qualification.cpp)
+    target_include_directories(ppocrv6-confidence-qualification PRIVATE src "${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples")
+    target_link_libraries(ppocrv6-confidence-qualification PRIVATE crispembed)
+    add_executable(ppocrv6-confidence-observed EXCLUDE_FROM_ALL
+        tests/ppocrv6_confidence_qualification.cpp "${PPOCRV6_CONF_SOURCE}")
+    target_include_directories(ppocrv6-confidence-observed PRIVATE src "${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples")
+    target_link_libraries(ppocrv6-confidence-observed PRIVATE crispembed)
+    crispembed_apply_arch_flags(ppocrv6-confidence-observed)
 endif()
 
 add_executable(test-ppocrv6-dbnet tests/test_ppocrv6_dbnet.cpp)

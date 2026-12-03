@@ -1,0 +1,102 @@
+{
+  "schema": "crispembed.ppocrv6.confidence-artifact-receipt.v1",
+  "run_id": 47040850801,
+  "source_commit": "ef14de1adea11ed1b75b87a801eb0836a65b2c88",
+  "conclusion": "failure",
+  "artifact": {
+    "id": 15688623089,
+    "bytes": 395271080,
+    "sha256": "87a7fc13b74199e153053adb24cd013eb8ec9507712174746a59d9e6f4055df0",
+    "expires_at": "2027-03-03T05:12:19Z"
+  },
+  "bounded_selected_receipts": [
+    {
+      "name": "authored-three-lines-fused-panel-index.json",
+      "bytes": 2878,
+      "sha256": "035d329bc10ed3d456513aa7be282218de8817f5d7619df19046d7cfd157a28f"
+    },
+    {
+      "name": "authored-three-lines-fused-parity.json",
+      "bytes": 6374,
+      "sha256": "b5201fd3abaf045ba020e54ede69b504f8c53edaba4ccce567d3d8f87fb46541"
+    },
+    {
+      "name": "authored-three-lines-panel-index.json",
+      "bytes": 2833,
+      "sha256": "1b86719fea5ad0661ed50c36997aa1ac6fffd34e2ba539ffeb6d6dfdf4e85ddd"
+    },
+    {
+      "name": "authored-three-lines-parity.json",
+      "bytes": 6364,
+      "sha256": "00b40b0c0590b11324885dd179f45bd33133cf8be6fdd690cb5e2f357d5b6fe9"
+    },
+    {
+      "name": "batch-api-controls.status.json",
+      "bytes": 291,
+      "sha256": "9c8ea37318445ecca6d8016d01d614133d27f0c90c3970b6ea5288fdd7d49994"
+    },
+    {
+      "name": "batch-api-controls.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "batch-api-controls.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "commons-example-receipt-fused-panel-index.json",
+      "bytes": 39589,
+      "sha256": "c47c5f94d4fdb99c7c2196c09079fa9e446319161a3b9ba084b04e722dbb512b"
+    },
+    {
+      "name": "commons-example-receipt-fused-parity.json",
+      "bytes": 36035,
+      "sha256": "1b5e847338ac979a38e0b06613dc95d19749036fbc19287319a12204c686dd28"
+    },
+    {
+      "name": "commons-example-receipt-panel-index.json",
+      "bytes": 38956,
+      "sha256": "90affff65002972a9da52c3ece2db58bf2c6fe0843e2e4b5020010d15a09045f"
+    },
+    {
+      "name": "commons-example-receipt-parity.json",
+      "bytes": 35813,
+      "sha256": "46ca0751960bbb05a48b71e8dffe3145c2513d289e5c21abe788e7d65cc60df8"
+    },
+    {
+      "name": "compiler-hardware.txt",
+      "bytes": 3629,
+      "sha256": "e64eaa14c9e5a50c1406330f7de8e8440f2d0b80b702dd10f9f3008c94c02f0b"
+    },
+    {
+      "name": "diagnostic-native-manifest.json",
+      "bytes": 4113,
+      "sha256": "4736a42132bdaf7eb403a67ce0cdb087282e00745c07bc6420791a08e7a029c4"
+    },
+    {
+      "name": "graph-panel-index.json",
+      "bytes": 997,
+      "sha256": "2913e022bfedf862bdb83592836e0bfbdb4fb8c8b9ccf56e0d04d0388b44f34c"
+    },
+    {
+      "name": "graph-parity.json",
+      "bytes": 2338,
+      "sha256": "d3c3564847bb48113a0988cf5bf84656fb2232fd300886b92547a7b12cf3c4a3"
+    },
+    {
+      "name": "scalar-panel-index.json",
+      "bytes": 979,
+      "sha256": "b3170146f50fbde59c30a11a2248b19d5ebe9f682bcb053e9f761610ebeed45d"
+    },
+    {
+      "name": "scalar-parity.json",
+      "bytes": 2332,
+      "sha256": "5490e911d9b1a5cb8732f8b39a1677a33fb5f22400369065274c1d756a88ee58"
+    }
+  ],
+  "retrieval": "Only ZIP index and selected small entries via authenticated API plus signed HTTPS byte ranges; large F32 panels/native archives remain remote.",
+  "original_job_log_sha256": "949d9699c2eba11f7feac0fc2b0262b61d81ab8c0c069c1142f1d6d7cd42c050",
+  "terminal_report_raw_sha256": "faf650f495e89ecd933c6d363cc48999ad5fc8d297fd9caa136559f5ca603db5"
+}

@@ -21,6 +21,20 @@ const char * ppocrv6_ocr_recognize_raw(ppocrv6_ocr_context * ctx, const uint8_t 
 int ppocrv6_ocr_recognize_raw_batch(ppocrv6_ocr_context * ctx, const uint8_t * const * pixels, const int * widths,
                                     const int * heights, const int * channels, int count, char * const * outputs,
                                     const int * capacities, int * lengths);
+// Optional internal entry points: legacy APIs above never compute probability.
+// Means follow Paddle CTCLabelDecode: selected softmax probabilities averaged
+// over emitted vocabulary units, not UTF-8 bytes or guaranteed Unicode chars.
+// Valid blank-only output is 0; invalid/nonfinite/unsupported output is -1.
+// Batch means retain caller order; truncated or uncopied outputs remain -1.
+// Nullable destinations disable probability work. No calibrated-error claim.
+const char * ppocrv6_ocr_recognize_raw_with_confidence(ppocrv6_ocr_context * ctx, const uint8_t * pixels, int width,
+                                                       int height, int channels, int * out_len,
+                                                       float * mean_confidence);
+int ppocrv6_ocr_recognize_raw_batch_with_confidence(ppocrv6_ocr_context * ctx, const uint8_t * const * pixels,
+                                                    const int * widths, const int * heights, const int * channels,
+                                                    int count, char * const * outputs, const int * capacities,
+                                                    int * lengths, float * mean_confidences);
+
 const char * ppocrv6_ocr_recognize(ppocrv6_ocr_context * ctx, const float * pixels, int width, int height,
                                    int * out_len);
 

@@ -1,3 +1,20 @@
+## PP-OCR CTC probability measurements — 3 December 2026
+
+Frozen tiny CPU scalar/accepted-graph line and scalar/fused3-region authored and
+42-region receipt cases preserve all original/OFF/ON text, logits and decisions.
+Against unchanged original CTC on the same native logits, maximum mean-score
+error is2.9760049435889613e-7 and selected-emission error3.5776681517329934e-7
+(fixed1e-6 maxima). Authored CER/WER remain0/0; receipt remains
+0.022113022113022112/0.17142857142857143. The fused42-region receipt uses only
+the existing diagnostic cap64 alternate, not the production default8 boundary.
+These are numerical observations, not calibration or latency improvements.
+[Capture47040850801](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47040850801)
+remains failed at a later harness image-load control. The authenticated singleton
+retained-native continuation47045893823 subsequently passed its mandatory gate
+and the three remaining controls. This does not relabel the first run. Preserve
+that distinction and the
+[source-bound limits](docs/validation/ppocrv6-confidence-20261203/README.md).
+
 ## MoGe-3 supported-profile Apple execution — 3 December 2026
 
 Pinned ViT-L FP32/1,200 tokens/256×192 on actual MPS completes0/1/3 refinement

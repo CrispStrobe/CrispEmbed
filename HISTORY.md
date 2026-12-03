@@ -1,3 +1,22 @@
+## 3 December 2026 — PP-OCR CTC probability bounded qualification
+
+Default-off candidate [PR281](https://github.com/CrispStrobe/CrispEmbed/pull/281)
+completed all six frozen tiny CPU model cases in
+[47040850801](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47040850801).
+Original/newOFF/newON text, logits, native decisions and observer controls are
+exact across92 panels per arm. Same-logit original CTC score/emission maxima
+are2.97601e-7/3.57767e-7, below the unchanged1e-6 limits. Existing line stages
+and decoded page errors are preserved. The run remains failed: a harness variable
+collision supplied an ELF-loader string to a trailing image-load control before
+its forward. A separate missing-clean_exit static-guard failure is also retained.
+Harness-only corrections preserve all production source bytes from producer ef14.
+The authenticated retained-native continuation47045893823 passed its mandatory
+model-free gate, scalar/fused batch API controls and routine tiny graph-gold
+without rebuild or six-case replay. Final PR checks/integration remain pending;
+no released behavior,
+public ABI, calibration, app/model pin or default changes follow from this partial
+result. [Exact receipts and boundary](docs/validation/ppocrv6-confidence-20261203/README.md).
+
 ## 3 December 2026 — current CrispSorter modules with released v0.17.21
 
 [Hosted47006062939](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47006062939)

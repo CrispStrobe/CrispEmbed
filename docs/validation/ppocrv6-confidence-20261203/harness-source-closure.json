@@ -1,0 +1,22 @@
+{
+  "schema": "crispembed.ppocrv6.test-harness-source-closure.v1",
+  "source_delta": {
+    "tests/test_ppocrv6_ctc_probability.cpp": "Add clean_exit include/entrypoint wrapper and use clean_exit in failure helper only.",
+    "tools/ci-heavy/ppocrv6_confidence_qualification.py": "Rename ldd-loop row; explicitly name frozen line_image and recheck its frozen hash before trailing batch controls."
+  },
+  "exact_reverse_deltas_reconstruct_ef14_bytes": true,
+  "original_unit_sha256": "4deb00f0ddad9776780a6a89d9bb755de8231bebee7057cde27c3832da1b526c",
+  "corrected_unit_sha256": "13b4b86cacf23b06321542802d98db1c71caff0fa7362a9c3ec136b829e6e8c1",
+  "original_worker_sha256": "1489996b1e8ea40682c1388bbe34bf0a37f2d45bace51097eca6f5d38a799e15",
+  "corrected_worker_sha256": "50184621b03f51eb09c5d52616d54466858470e3b1e2f4e516d6d1738c1f64e2",
+  "production_and_scoring_files_unchanged": {
+    "src/core/ctc_probability.h": "5d61341a9a08e5886fc2c2bd51c0bdb6609a9975a7325208980e29c52218aef7",
+    "src/ppocrv6_ocr.cpp": "2387b12cf8499e8e9dcb5f6f5e166da41d9b9a2afcc8fe4e07519c1d16c2e88a",
+    "src/ppocrv6_ocr.h": "523c5fe789a98779ace7284c194f5327616908c556b9a6adbf1d3ba6244b2666",
+    "src/ocr_orchestrator.cpp": "5762d5375c0a603a732e39e3f8a04c0e2cb6295407f24c3515db6686a75dcaa3",
+    "tools/ci-heavy/ppocrv6_confidence_compare.py": "1cb25bf6aa57cb9301e503e71d9adddd19e27b41721fee79a424993ce76da011",
+    "tools/ci-heavy/ppocrv6_confidence_overlay.py": "da51ddf8dcf4506ac1869bff4ecb9fb387a389a74f2c3729f70a01c664b08080",
+    "tests/ppocrv6_confidence_qualification.cpp": "fe3409e06dfcfa7a0f262fb735520e6081e13fea16a96af36c0c86a957b9276e"
+  },
+  "producer_source": "ef14de1adea11ed1b75b87a801eb0836a65b2c88"
+}
