@@ -1,5 +1,30 @@
 # CrispEmbed plan — open work (updated 20 November 2026)
 
+
+## Active qualification continuation — 3 December 2026
+
+The user authorized parallel progress across the six current follow-up areas.
+Baseline is main `bb0e7a7eb5d1315c9baa4941bd5e5a09415653b3`, released runtime
+v0.17.21. Three bounded source-only agent lanes run in isolated worktrees;
+builds, corpus/model/reference execution and platform qualification stay on
+GitHub Actions or authorized Kaggle resources. No broad `ci:full`, automatic
+model publication, runtime release or unqualified default flip is part of this
+claim. Existing gates and rejected alternatives remain intact.
+
+| Lane | Branch | Concrete completion gate |
+| --- | --- | --- |
+| PP-OCRv6 | `qual/ppocrv6-20261203` | Corrected tiny activation reference, declared full-page corpus, decoded/error and detector/recognizer confidence evidence with immutable sources |
+| Release consumers and Arabic mobile | `qual/release-mobile-20261203` | v0.17.21 release-byte/installed-consumer controls and standalone Arabic iOS/Android package/consumer evidence; report unsupported platform boundaries |
+| GPU residency | `perf/gpu-residency-20261203` | Gated LightOn final-norm placement improvement, unchanged frozen outputs and measured fallback/resource controls; preserve unresolved Ovis residual/default boundary |
+| Roadmap reconciliation and MoGe-3 | `coord/qualification-20261203` | Current-state precedence and closed-task corrections; complete-model M0 reference/input/source protocol and actual hosted evaluation or precise external blocker |
+
+Canonical PCS diagnosis is resolved by the mixed-precision artifact shipped
+with v0.17.20: current `pcs` and q8_0 are strictly gated. The old q4_k-imatrix
+artifact's recorded loss remains explicit and hash-bound. Historical PCS and
+W7/PR235 pending statements below are dated evidence, not current assignments.
+Do not repeat their consumed panels to update a checkpoint.
+
+
 PP-OCRv6 tiny preserves horizontal CTC steps on scalar and GGML CPU. The
 ordered Vulkan graph and direct batched depthwise convolution restore tiny,
 small and medium line output on Windows. Use the
