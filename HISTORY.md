@@ -1,3 +1,40 @@
+## 3 December 2026 — PaddleOCR-VL-1.8 native port, original parity and F16 publication
+
+Upstream `PaddlePaddle/PaddleOCR-VL-1.8@ca6cbfe0` (same 0.9B recognizer as
+1.5/1.6) is supported. Auditing the native path against the upstream remote
+code found seven pre-existing deviations affecting every PaddleOCR-VL GGUF:
+vision position embedding (interpolated 27×27 table, not the packing table),
+preprocessing (`smart_resize`, Pillow bicubic), the 1.5+ chat template
+(`"Assistant:\n"`), raster patch order for vision RoPE/merger, no SentencePiece
+dummy prefix in 1.5+, CPU fp16 GELU table and projector eps 1e-5, and the
+wrapper's `no_repeat_ngram=3` versus plain greedy. The fixes are gated
+(`CRISPEMBED_PADDLEOCR_VL_INTERP_POS`, `_PREPROC`, `_EXACT_OPS`) and driven by
+new converter metadata (generation prompt, `add_space_prefix`).
+
+Hosted original-first suite ([paddleocr-vl.yml](.github/workflows/paddleocr-vl.yml),
+crispembed-diff stage test across all 27 vision and 18 decoder layers): with the
+gates, native decodes identically to the original (input IDs, completion IDs,
+text, EOS) on all five fixture cases in F32 and F16 for 1.8
+([47174665297](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47174665297))
+and 1.6 ([47188544152](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47188544152)).
+The legacy path reaches CER 0.50 (1.8 fox) and a non-EOS runaway (1.6
+fraktur-strip, CER 2.73). With EXACT_OPS, stage error is at F32 summation level
+(rel_rms ≤ 1e-5, logits ≤ 2.2e-5); raw strict 0.002 flags on late vision
+layers are retained. Initial failures retained: missing `protobuf` in the first
+reference run, a comparator UTF-8 crash, and a runner defect that left
+`no_repeat_ngram=3` active in the "plain greedy" arms (diagnosed from a
+3.24-logit reference margin).
+
+Owner decisions: the gates default on only for GGUFs with
+`paddleocr_vl.runtime_profile = upstream-1.5` (verified run
+[47207804883](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47207804883):
+default 5/5 identical, `=0` legacy arm reproduces old numbers); published 0.9B
+and 1.6 files are unchanged. F16 published
+([47223724134](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47223724134))
+to `cstr/paddleocr-vl-1.8-GGUF@b922e8c1`, byte-pinned to the qualified file
+(`fc609369…`, re-verified anonymously), registry alias `paddleocr-vl-1.8`.
+Details: [docs/paddleocr-vl.md](docs/paddleocr-vl.md).
+
 ## 3 December 2026 — Paddle checkpoint correspondence stops before inference
 
 [Run47115427744](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47115427744)

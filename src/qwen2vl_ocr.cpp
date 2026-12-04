@@ -203,11 +203,19 @@ long long qwen_ms_since(qwen_clock::time_point t0) {
 
 // ── Hparams loading ──────────────────────────────────────────────────
 
+// PaddleOCR-VL parity gates: default ON for GGUFs with the qualified
+// upstream-1.5 runtime profile (=0 forces the legacy path), default OFF
+// (=1 opts in) for every other GGUF.
+bool paddle_gate(const context & ctx, const char * name) {
+    return ctx.paddle_upstream_profile ? !core_env::explicitly_off(name) : core_env::on(name);
+}
+
 bool load_hparams(context & ctx, const char * path) {
     gguf_context * g = core_gguf::open_metadata(path);
     if (!g) return false;
 
     ctx.is_teleocr = core_gguf::kv_str(g, "general.architecture", "") == "teleocr";
+    ctx.paddle_upstream_profile = core_gguf::kv_str(g, "paddleocr_vl.runtime_profile", "") == "upstream-1.5";
     if (ctx.is_teleocr &&
         (!core_env::on("CRISPEMBED_TELEOCR") || core_gguf::kv_u32(g, "teleocr.gguf_version", 0) != 1)) {
         fprintf(stderr, "TeleOCR requires CRISPEMBED_TELEOCR=1 and a CrispEmbed TeleOCR GGUF v1; "
@@ -598,6 +606,20 @@ bool load_tensors(context & ctx, const char * path) {
         m.vhp.has_position_embed = true;
         if (ctx.verbosity >= 1) {
             fprintf(stderr, "  vision: has learned position embeddings\n");
+        }
+    }
+    ctx.paddle_interp_pos = false;
+    ctx.paddle_exact_ops = m.packing_pos_embed_w && paddle_gate(ctx, "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS");
+    if (m.packing_pos_embed_w && m.position_embed_w && paddle_gate(ctx, "CRISPEMBED_PADDLEOCR_VL_INTERP_POS")) {
+        const int64_t rows = m.position_embed_w->ne[1];
+        const int64_t side = (int64_t)std::llround(std::sqrt((double)rows));
+        if (side * side == rows && m.position_embed_w->ne[0] == (int64_t)m.vhp.hidden_size) {
+            ctx.paddle_interp_pos = true;
+            if (ctx.verbosity >= 1)
+                fprintf(stderr, "  vision: PaddleOCR-VL interpolated %lldx%lld position embedding\n", (long long)side,
+                        (long long)side);
+        } else {
+            fprintf(stderr, "qwen2vl_ocr: CRISPEMBED_PADDLEOCR_VL_INTERP_POS ignored: position table is not square\n");
         }
     }
 
@@ -1109,8 +1131,9 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
         x = ggml_add(g, x, ctx.m.patch_embed_b);
     }
 
-    // PaddleOCR-VL: add packing position embeddings (direct lookup)
-    if (ctx.m.packing_pos_embed_w) {
+    // PaddleOCR-VL legacy default: packing position embeddings (direct lookup).
+    // The opt-in original path (paddle_interp_pos) feeds pos_embed_in below.
+    if (ctx.m.packing_pos_embed_w && !ctx.paddle_interp_pos) {
         ggml_tensor * pos_ids = ggml_new_tensor_1d(g, GGML_TYPE_I32, n_patches);
         ggml_set_name(pos_ids, "packing_pos_ids");
         ggml_set_input(pos_ids);
@@ -1120,7 +1143,7 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
 
     // Qwen3-VL: add bilinear-interpolated position embeddings (pre-computed on
     // CPU)
-    if (ctx.m.position_embed_w && !ctx.m.packing_pos_embed_w) {
+    if (ctx.m.position_embed_w && (!ctx.m.packing_pos_embed_w || ctx.paddle_interp_pos)) {
         ggml_tensor * pos_embed_in = ggml_new_tensor_2d(g, GGML_TYPE_F32, H, n_patches);
         ggml_set_name(pos_embed_in, "pos_embed_in");
         ggml_set_input(pos_embed_in);
@@ -1273,7 +1296,15 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
             if (blk.ffn_fc1_b) ffn = ggml_add(g, ffn, blk.ffn_fc1_b);
             if (vhp.has_position_embed) {
                 // PaddleOCR-VL: gelu_pytorch_tanh
-                ffn = ggml_gelu(g, ffn);
+                if (ctx.paddle_exact_ops) {
+                    // 0.5 x (1 + tanh(sqrt(2/pi) (x + 0.044715 x^3))) in F32.
+                    ggml_tensor * cube = ggml_mul(g, ggml_sqr(g, ffn), ffn);
+                    ggml_tensor * inner =
+                        ggml_scale(g, ggml_add(g, ffn, ggml_scale(g, cube, 0.044715f)), 0.7978845608028654f);
+                    ffn = ggml_mul(g, ffn, ggml_scale_bias(g, ggml_tanh(g, inner), 0.5f, 0.5f));
+                } else {
+                    ffn = ggml_gelu(g, ffn);
+                }
             } else if (ctx.is_mineru25_pro && !core_env::explicitly_off("CRISPEMBED_MINERU25_PRO_EXACT_GELU")) {
                 // The CPU ggml_gelu_quick rounds input and output through an
                 // fp16 table (GGML_GELU_QUICK_FP16); HF evaluates it in F32.
@@ -1337,7 +1368,7 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
         if (ctx.m.merger.norm_w) {
             if (ctx.m.merger.norm_b) {
                 // LayerNorm (has bias)
-                normed = ggml_norm(g, x, 1e-6f);
+                normed = ggml_norm(g, x, ctx.paddle_exact_ops ? 1e-5f : 1e-6f);
                 normed = ggml_mul(g, normed, ctx.m.merger.norm_w);
                 normed = ggml_add(g, normed, ctx.m.merger.norm_b);
             } else {
@@ -1452,6 +1483,99 @@ bool preprocess_teleocr(const uint8_t * pixels, int height, int width, int chann
                                         (vertical_first ? (size_t)x * rh + y : (size_t)y * rw + x) * 3 + c;
                                     out.patches[index++] = normalized[c][(int)resized[pixel]];
                                 }
+    return true;
+}
+
+bool preprocess_paddleocr_vl(const uint8_t * pixels, int height, int width, int channels,
+                             const image_preproc::config & cfg, image_preproc::result & out) {
+    out = {};
+    if (!pixels || height <= 0 || width <= 0 || (channels != 1 && channels != 3 && channels != 4) ||
+        cfg.patch_size != 14 || cfg.temporal_patch_size != 1 || cfg.merge_size != 2 || cfg.min_pixels < 0 ||
+        cfg.max_pixels < cfg.min_pixels || cfg.max_pixels > 12845056 ||
+        (uint64_t)height * width > (uint64_t)std::numeric_limits<int>::max() / 4)
+        return false;
+    for (int c = 0; c < 3; ++c)
+        if (!std::isfinite(cfg.mean[c]) || !std::isfinite(cfg.std[c]) || cfg.std[c] <= 0.0f) return false;
+
+    // image_processing_paddleocr_vl.smart_resize, including its proportional
+    // small-side branch. Python round() is half-to-even; no factor clamps.
+    constexpr int factor = 28;
+    auto half_even = [](double x) {
+        const double low = std::floor(x), fraction = x - low;
+        return (int64_t)(low + (fraction > 0.5 || (fraction == 0.5 && (int64_t)low % 2)));
+    };
+    int64_t h = height, w = width;
+    if (h < factor) {
+        w = half_even((double)(w * factor) / (double)h);
+        h = factor;
+    }
+    if (w < factor) {
+        h = half_even((double)(h * factor) / (double)w);
+        w = factor;
+    }
+    if (h <= 0 || w <= 0 || (double)std::max(h, w) / (double)std::min(h, w) > 200.0) return false;
+    int64_t rh = half_even((double)h / factor) * factor;
+    int64_t rw = half_even((double)w / factor) * factor;
+    if (rh * rw > cfg.max_pixels) {
+        const double beta = std::sqrt((double)(h * w) / cfg.max_pixels);
+        rh = (int64_t)std::floor((double)h / beta / factor) * factor;
+        rw = (int64_t)std::floor((double)w / beta / factor) * factor;
+    } else if (rh * rw < cfg.min_pixels) {
+        const double beta = std::sqrt((double)cfg.min_pixels / (double)(h * w));
+        rh = (int64_t)std::ceil((double)h * beta / factor) * factor;
+        rw = (int64_t)std::ceil((double)w * beta / factor) * factor;
+    }
+    if (rh <= 0 || rw <= 0 || rh * rw > 12845056) return false;
+
+    std::vector<uint8_t> rgb;
+    const uint8_t * source = pixels;
+    if (channels != 3) {
+        rgb.resize((size_t)height * width * 3);
+        for (size_t i = 0; i < (size_t)height * width; ++i) {
+            for (int c = 0; c < 3; ++c) rgb[i * 3 + c] = pixels[i * channels + (channels == 1 ? 0 : c)];
+        }
+        source = rgb.data();
+    }
+    // transformers.image_transforms.resize -> PIL bicubic on uint8 (same
+    // vertical-first rule as preprocess_teleocr).
+    std::vector<float> resized((size_t)rh * rw * 3);
+    const bool vertical_first = height > rh && (int64_t)height - rh > ((int64_t)width - rw) * 2;
+    if (vertical_first) {
+        std::vector<uint8_t> transposed((size_t)height * width * 3);
+        for (int y = 0; y < height; ++y)
+            for (int x = 0; x < width; ++x)
+                for (int c = 0; c < 3; ++c)
+                    transposed[((size_t)x * height + y) * 3 + c] = source[((size_t)y * width + x) * 3 + c];
+        image_preproc::resize_bicubic_pil_u8_hwc(transposed.data(), width, height, resized.data(), (int)rw, (int)rh, 3);
+    } else {
+        image_preproc::resize_bicubic_pil_u8_hwc(source, height, width, resized.data(), (int)rh, (int)rw, 3);
+    }
+    // BaseImageProcessor.rescale: float64 multiply then float32 cast; then
+    // float32 normalize.
+    float normalized[3][256];
+    for (int c = 0; c < 3; ++c)
+        for (int value = 0; value < 256; ++value) {
+            const float scaled = (float)((double)value / 255.0);
+            normalized[c][value] = (scaled - cfg.mean[c]) / cfg.std[c];
+        }
+    out.resized_h = (int)rh;
+    out.resized_w = (int)rw;
+    out.grid_thw[0] = 1;
+    out.grid_thw[1] = (int)rh / 14;
+    out.grid_thw[2] = (int)rw / 14;
+    out.n_patches = out.grid_thw[1] * out.grid_thw[2];
+    out.row_dim = 3 * 14 * 14;
+    out.patches.resize((size_t)out.n_patches * out.row_dim);
+    size_t index = 0;
+    for (int gy = 0; gy < out.grid_thw[1]; ++gy)
+        for (int gx = 0; gx < out.grid_thw[2]; ++gx)
+            for (int c = 0; c < 3; ++c)
+                for (int py = 0; py < 14; ++py)
+                    for (int px = 0; px < 14; ++px) {
+                        const int y = gy * 14 + py, x = gx * 14 + px;
+                        const size_t pixel = (vertical_first ? (size_t)x * rh + y : (size_t)y * rw + x) * 3 + c;
+                        out.patches[index++] = normalized[c][(int)resized[pixel]];
+                    }
     return true;
 }
 
@@ -1817,7 +1941,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     // order is identical for every family member, so the answer is always
     // merge-block; the merger grouping below matches.
     const int head_dim = (int)ctx.m.vhp.hidden_size / (int)ctx.m.vhp.num_heads;
-    const bool rope_merge_order = true;
+    const bool rope_merge_order = !ctx.vision_raster_layout;
     host_rope rope;
     compute_vision_rope(rope, grid_thw, n_patches, head_dim, (int)ctx.m.vhp.spatial_merge_size, rope_merge_order);
     teleocr_window_plan window_plan;
@@ -1898,10 +2022,81 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     }
 
     // PaddleOCR-VL: packing position IDs (sequential 0..n_patches-1)
-    if (ctx.m.packing_pos_embed_w) {
+    if (ctx.m.packing_pos_embed_w && !ctx.paddle_interp_pos) {
         std::vector<int32_t> pos_ids(n_patches);
         for (int i = 0; i < n_patches; i++) pos_ids[i] = i;
         if (!set_in("packing_pos_ids", pos_ids.data(), (size_t)n_patches * sizeof(int32_t))) return false;
+    }
+
+    // PaddleOCR-VL original (opt-in): torch F.interpolate(bilinear,
+    // align_corners=False, no antialias) of the side x side table to the raster
+    // (grid_h, grid_w) patch grid, repeated over t. CPU float32 index/lambda
+    // arithmetic mirrors ATen's upsample_bilinear2d.
+    if (ctx.paddle_interp_pos) {
+        const int H = (int)ctx.m.vhp.hidden_size;
+        const int num_pos = (int)ctx.m.position_embed_w->ne[1];
+        const int side = (int)std::llround(std::sqrt((double)num_pos));
+        if (ctx.position_embed_cache.size() != (size_t)num_pos * H) {
+            ctx.position_embed_cache.assign((size_t)num_pos * H, 0.0f);
+            if (ctx.m.position_embed_w->type == GGML_TYPE_F32) {
+                ggml_backend_tensor_get(ctx.m.position_embed_w, ctx.position_embed_cache.data(), 0,
+                                        ctx.position_embed_cache.size() * sizeof(float));
+            } else {
+                std::vector<uint8_t> qbuf(ggml_nbytes(ctx.m.position_embed_w));
+                ggml_backend_tensor_get(ctx.m.position_embed_w, qbuf.data(), 0, qbuf.size());
+                const auto * tt = ggml_get_type_traits(ctx.m.position_embed_w->type);
+                if (!tt || !tt->to_float) {
+                    fprintf(stderr, "qwen2vl_ocr: cannot dequant position_embed type %d\n",
+                            (int)ctx.m.position_embed_w->type);
+                    return false;
+                }
+                tt->to_float(qbuf.data(), ctx.position_embed_cache.data(), (int64_t)num_pos * H);
+            }
+        }
+        const std::vector<float> & table = ctx.position_embed_cache;
+        struct axis_weight {
+            int i0, i1;
+            float l0, l1;
+        };
+        auto axis = [side](int out_size) {
+            std::vector<axis_weight> result(out_size);
+            const float scale = (float)side / (float)out_size;
+            for (int d = 0; d < out_size; ++d) {
+                float src = scale * ((float)d + 0.5f) - 0.5f;
+                if (src < 0.0f) src = 0.0f;
+                const int i0 = std::min((int)std::floor(src), side - 1);
+                const float l1 = std::min(std::max(src - (float)i0, 0.0f), 1.0f);
+                result[d] = { i0, i0 + (i0 < side - 1 ? 1 : 0), 1.0f - l1, l1 };
+            }
+            return result;
+        };
+        const int t_p = grid_thw[0], h_p = grid_thw[1], w_p = grid_thw[2];
+        const int merge = (int)ctx.m.vhp.spatial_merge_size;
+        const auto hw = axis(h_p), ww = axis(w_p);
+        std::vector<float> pos_embeds((size_t)n_patches * H);
+        // Row index of raster patch (ih, iw) in the input's patch order.
+        auto row_of = [&](int ih, int iw) -> size_t {
+            if (ctx.vision_raster_layout) return (size_t)ih * w_p + iw;
+            const int block = (ih / merge) * (w_p / merge) + iw / merge;
+            return (size_t)block * merge * merge + (size_t)(ih % merge) * merge + iw % merge;
+        };
+        for (int ih = 0; ih < h_p; ++ih) {
+            for (int iw = 0; iw < w_p; ++iw) {
+                const auto & a = hw[ih];
+                const auto & b = ww[iw];
+                const float * v00 = table.data() + ((size_t)a.i0 * side + b.i0) * H;
+                const float * v01 = table.data() + ((size_t)a.i0 * side + b.i1) * H;
+                const float * v10 = table.data() + ((size_t)a.i1 * side + b.i0) * H;
+                const float * v11 = table.data() + ((size_t)a.i1 * side + b.i1) * H;
+                float * dst = pos_embeds.data() + row_of(ih, iw) * H;
+                for (int d = 0; d < H; ++d)
+                    dst[d] = a.l0 * (b.l0 * v00[d] + b.l1 * v01[d]) + a.l1 * (b.l0 * v10[d] + b.l1 * v11[d]);
+            }
+        }
+        for (int frame = 1; frame < t_p; ++frame)
+            std::copy(pos_embeds.begin(), pos_embeds.begin() + (size_t)h_p * w_p * H,
+                      pos_embeds.begin() + (size_t)frame * h_p * w_p * H);
+        if (!set_in("pos_embed_in", pos_embeds.data(), pos_embeds.size() * sizeof(float))) return false;
     }
 
     // Qwen3-VL: compute bilinear-interpolated position embeddings on CPU
@@ -2099,6 +2294,17 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
                         "C++[%.4f %.4f %.4f]\n",
                         nm, r.cos_min, r.max_abs, r.is_pass() ? "PASS" : "FAIL", ld[0], ld[1], ld[2]);
             }
+
+            // PaddleOCR-VL: post_layernorm output, separating the vision tower
+            // from the projector (pre_norm + 2x2 merge + MLP) in stage reports.
+            if (vref.has("vis_post_layernorm")) {
+                if (ggml_tensor * pl = ggml_graph_get_tensor(gr.gf, "post_layernorm_out")) {
+                    std::vector<float> pd((size_t)n_patches * Hd);
+                    ggml_backend_tensor_get(pl, pd.data(), 0, pd.size() * sizeof(float));
+                    if (ctx.stage_observer)
+                        ctx.stage_observer(ctx.stage_observer_user, "vis_post_layernorm", pd.data(), pd.size());
+                }
+            }
         }
     }
 
@@ -2249,7 +2455,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     // deepstack_indexes.empty() mis-grouped Qwen3-VL (garbage OCR). The raster
     // else-branch is retained only for a hypothetical raster-order preprocessor;
     // no current model reaches it.
-    const bool merge_block_order = true;
+    const bool merge_block_order = !ctx.vision_raster_layout;
     if (merge_block_order) {
         for (int midx = 0; midx < n_merged; midx++) {
             float * dst = merged_data.data() + (size_t)midx * merger_in_dim;
@@ -3811,6 +4017,12 @@ struct qwen2vl_ocr_context {
     // tokens; it wraps the turn as "<|begin_of_sentence|>User: <image>\nOCR:\n
     // Assistant:". Detected at load time from general.name / image token.
     bool is_paddleocr = false;
+    // Generation prompt after the user turn. PaddleOCR-VL v1.0's template uses
+    // "Assistant: "; 1.5/1.6/1.8 use "Assistant:\n". Taken from GGUF
+    // paddleocr_vl.generation_prompt when the converter recorded it (legacy
+    // GGUFs keep "Assistant: "); CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15=1/0
+    // forces "Assistant:\n"/"Assistant: " for A/B.
+    std::string paddle_generation_prompt = "Assistant: ";
     int32_t begin_of_sentence_id = 100273; // <|begin_of_sentence|>
 
     // olmOCR (Qwen2.5-VL document fine-tune): its reference pipeline sends the
@@ -3891,9 +4103,10 @@ struct qwen2vl_ocr_context {
             ids.push_back(vision_end_id);
             // Faithful to chat_template.jinja: the image block is immediately
             // followed by the user text ("OCR:"), a newline, then the generation
-            // prompt "Assistant: " (WITH a trailing space — dropping it makes the
-            // model emit </s> before any text). All one BPE segment.
-            auto tail = tokenize(prompt + "\nAssistant: ");
+            // prompt. v1.0 uses "Assistant: " (WITH a trailing space — dropping it
+            // makes v1.0 emit </s> before any text); 1.5+ use "Assistant:\n"
+            // (see paddle_generation_prompt). All one BPE segment.
+            auto tail = tokenize(prompt + "\n" + paddle_generation_prompt);
             ids.insert(ids.end(), tail.begin(), tail.end());
             return ids;
         }
@@ -4096,9 +4309,9 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
                 }
             }
             // GPT-2 BPE for Qwen (Ġ); SentencePiece BPE + add_dummy_prefix for ERNIE.
-            ctx->tokenizer.load(vocab, merges, eos_id, pad_id, -1, -1, spm_vocab,
-                                ctx->inner.is_mineru25_pro ? 8193 : 8192,
-                                /*spm_dummy_prefix=*/spm_vocab);
+            ctx->tokenizer.load(
+                vocab, merges, eos_id, pad_id, -1, -1, spm_vocab, ctx->inner.is_mineru25_pro ? 8193 : 8192,
+                /*spm_dummy_prefix=*/spm_vocab && core_gguf::kv_bool(g, "tokenizer.ggml.add_space_prefix", true));
             ctx->has_tokenizer = true;
             ctx->tokenizer_can_encode = !merges.empty();
             fprintf(stderr, "qwen2vl_ocr: loaded BPE tokenizer (%d tokens, %zu merges)\n", n, merges.size());
@@ -4170,6 +4383,11 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
             if (name_lc.find("paddleocr") != std::string::npos || ctx->image_pad_id == 100295) {
                 ctx->is_paddleocr = true;
                 ctx->inner.eos_token_id = 2; // </s> (PaddleOCR-VL generation_config)
+                ctx->paddle_generation_prompt = core_gguf::kv_str(g, "paddleocr_vl.generation_prompt", "Assistant: ");
+                if (core_env::on("CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15"))
+                    ctx->paddle_generation_prompt = "Assistant:\n";
+                else if (core_env::explicitly_off("CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15"))
+                    ctx->paddle_generation_prompt = "Assistant: ";
                 if (!core_env::on("CRISPEMBED_PADDLEOCR_STD_PROMPT")) ctx->prompt = "OCR:";
                 if (ctx->inner.verbosity >= 1)
                     fprintf(stderr, "qwen2vl_ocr: detected PaddleOCR-VL (ERNIE-4.5), "
@@ -4627,10 +4845,14 @@ const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t 
     }
 
     image_preproc::result pp;
+    const bool paddle_original_preproc =
+        ctx->is_paddleocr && qwen2vl_ocr::paddle_gate(ctx->inner, "CRISPEMBED_PADDLEOCR_VL_PREPROC");
+    ctx->inner.vision_raster_layout = paddle_original_preproc;
     const bool preprocessed =
         ctx->inner.is_teleocr        ? qwen2vl_ocr::preprocess_teleocr(pixel_bytes, height, width, channels, cfg, pp)
         : ctx->inner.is_mineru25_pro ? mineru25_profile::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp)
-                                     : image_preproc::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp);
+        : paddle_original_preproc ? qwen2vl_ocr::preprocess_paddleocr_vl(pixel_bytes, height, width, channels, cfg, pp)
+                                  : image_preproc::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp);
     if (!preprocessed) {
         fprintf(stderr, "qwen2vl_ocr: image preprocessing failed\n");
         return nullptr;

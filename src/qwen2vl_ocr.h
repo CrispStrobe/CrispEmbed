@@ -247,6 +247,29 @@ struct context {
     // table once per loaded model instead of expanding it for every image.
     std::vector<float> position_embed_cache;
 
+    // PaddleOCR-VL original vision position embedding (opt-in,
+    // CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1): the upstream full-model forward
+    // passes interpolate_pos_encoding=True, so it adds the 27x27 learned
+    // position_embedding bilinearly resized (align_corners=False) to the patch
+    // grid. The legacy default adds packing_position_embedding[0..N-1].
+    bool paddle_interp_pos = false;
+    // Patch order of the current encode_vision input. Every Qwen2VL-family
+    // preprocessor emits 2x2 merge-block order (the default, unchanged).
+    // PaddleOCR-VL's original processor emits raster (grid_h, grid_w) order and
+    // its vision RoPE ids and projector merge are raster too; set by
+    // preprocess_paddleocr_vl callers and reference-fed stage tests.
+    bool vision_raster_layout = false;
+    // PaddleOCR-VL exact ops (opt-in, CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1):
+    // vision MLP gelu_pytorch_tanh evaluated in F32 (the CPU ggml_gelu rounds
+    // through an fp16 table) and projector pre_norm eps 1e-5 (upstream
+    // Projector LayerNorm(eps=1e-05); legacy native 1e-6).
+    bool paddle_exact_ops = false;
+    // GGUF carries paddleocr_vl.runtime_profile == "upstream-1.5" (converter
+    // marker for the qualified 1.5+ family). For such files INTERP_POS,
+    // EXACT_OPS and PREPROC default ON and =0 restores each legacy path; for
+    // every other GGUF they stay default-off (paddle_gate in qwen2vl_ocr.cpp).
+    bool paddle_upstream_profile = false;
+
     struct kv_cache {
         ggml_context * ctx = nullptr;
         ggml_backend_buffer_t buf = nullptr;
@@ -277,6 +300,13 @@ bool load(context & ctx, const char * gguf_path, int n_threads = 1, int verbosit
 // float32 normalization and temporal/merge-block patch order.
 bool preprocess_teleocr(const uint8_t * pixels, int height, int width, int channels, const image_preproc::config & cfg,
                         image_preproc::result & out);
+
+// PaddleOCR-VL 1.x slow processor (opt-in, CRISPEMBED_PADDLEOCR_VL_PREPROC=1):
+// upstream smart_resize (proportional <28px branch, Python half-to-even,
+// no clamps), Pillow bicubic uint8 resize, float32 normalization and raster
+// (grid_h, grid_w) patches of (C, 14, 14) with temporal_patch_size 1.
+bool preprocess_paddleocr_vl(const uint8_t * pixels, int height, int width, int channels,
+                             const image_preproc::config & cfg, image_preproc::result & out);
 
 // Free model resources.
 void free_(context & ctx);

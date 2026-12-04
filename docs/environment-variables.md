@@ -272,6 +272,35 @@ geometry/patch prototype; it is a default-off Boolean even though the inventory
 scanner sees its constant declaration as a value. It does not select an OCR
 engine. Unset, empty and `0` leave these candidate paths disabled.
 
+### PaddleOCR-VL original-fidelity gates (`qwen2vl_ocr`)
+
+Four gates select paths that follow the upstream PaddleOCR-VL remote code
+instead of the legacy native approximations. Their default depends on the GGUF:
+
+- GGUFs whose converter recorded `paddleocr_vl.runtime_profile = "upstream-1.5"`
+  (the 1.5+ family converted by the current `convert-paddleocr-vl-to-gguf.py`):
+  `INTERP_POS`, `PREPROC` and `EXACT_OPS` default **on**; `=0` forces the
+  legacy path for that gate. Qualified identical to the original remote code on
+  all five suite cases, F32 and F16, for 1.8 (run 47174665297) and 1.6
+  (run 47188544152); see [docs](paddleocr-vl.md).
+- Every other GGUF (including the published 0.9B and 1.6 Q8_0/Q4_K files):
+  default **off**, `=1` opts in. Their behavior is unchanged.
+
+- `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` — add the 27×27 `position_embedding`
+  bilinearly resized (`align_corners=False`) to the patch grid, as the original
+  `interpolate_pos_encoding=True` forward does. Legacy adds
+  `packing_position_embedding[0..N-1]`.
+- `CRISPEMBED_PADDLEOCR_VL_PREPROC` — the original `smart_resize`
+  (proportional branch for a side below 28 px, half-to-even rounding, no clamps)
+  with Pillow bicubic uint8 resize and float32 normalization.
+- `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` — vision MLP `gelu_pytorch_tanh`
+  evaluated in F32 (CPU `ggml_gelu` uses an fp16 table) and projector
+  `pre_norm` eps 1e-5 as upstream (legacy 1e-6).
+- `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` — tri-state. Unset: use the GGUF's
+  `paddleocr_vl.generation_prompt` when the converter recorded it (1.5+ record
+  `"Assistant:\n"`), else legacy `"Assistant: "`. `1` forces `"Assistant:\n"`;
+  `0` forces `"Assistant: "`.
+
 ### Other OCR engines
 
 Per-engine gates follow the same pattern: `CRISPEMBED_<ENGINE>` enables an
@@ -347,7 +376,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-518 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+522 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1265,6 +1294,10 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_OLMOCR_LONGEST` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_OLMOCR_RAW` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | document text is what OCR callers want, so strip the block by default; CRISPEMBED_OLMOCR_RAW=1 keeps the full model output. |
 | `CRISPEMBED_PADDLEOCR_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_PREPROC` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_NO_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |
 | `CRISPEMBED_QWEN2VL_BENCH` | on | off | bool | debug | `src/qwen2vl_ocr.cpp` |  |

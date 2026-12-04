@@ -13,7 +13,8 @@ _spec = importlib.util.spec_from_file_location("ocr_publish", ROOT / "tools/ci-h
 p = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(p)
 PROTOCOLS = {"mineru": "docs/mineru25-pro-publication-v1.json", "teleocr": "docs/teleocr-publication-v1.json",
-             "oxr": "docs/oxr-publication-v1.json", "oxr-dfine": "docs/oxr-dfine-publication-v1.json"}
+             "oxr": "docs/oxr-publication-v1.json", "oxr-dfine": "docs/oxr-dfine-publication-v1.json",
+             "paddleocr-vl-1.8": "docs/paddleocr-vl-1.8-publication-v1.json"}
 
 
 def cfg_of(name):
@@ -63,14 +64,16 @@ class Protocols(unittest.TestCase):
                 cfg = cfg_of(name)
                 self.assertIn(cfg["destination"], p.ALLOWED_DESTINATIONS)
                 self.assertEqual(cfg["upstream"]["license"], {"mineru": "apache-2.0", "teleocr": "qwen-research",
-                                                              "oxr": "oxr", "oxr-dfine": "oxr"}[name])
+                                                              "oxr": "oxr", "oxr-dfine": "oxr",
+                                                              "paddleocr-vl-1.8": "apache-2.0"}[name])
                 self.assertTrue(set(cfg["default_variants"]) <= set(cfg["recipes"]))
                 self.assertEqual(len(set(cfg["parity_cases"])), len(cfg["parity_cases"]))
 
     def test_vendored_license_bytes_match_pins(self):
         vendored = {("mineru", "LICENSE"): "licenses/mineru-vl-utils-LICENSE",
                     ("teleocr", "LICENSE"): "models/licenses/qwen-research/LICENSE",
-                    ("teleocr", "LICENSE-APACHE-2.0"): "models/licenses/apache-2.0/LICENSE"}
+                    ("teleocr", "LICENSE-APACHE-2.0"): "models/licenses/apache-2.0/LICENSE",
+                    ("paddleocr-vl-1.8", "LICENSE"): "models/licenses/apache-2.0/LICENSE"}
         for (name, shipped), rel in vendored.items():
             with self.subTest(name=name, file=shipped):
                 lf = {f["name"]: f for f in p.license_files(cfg_of(name))}[shipped]
@@ -193,6 +196,49 @@ class Card(unittest.TestCase):
                 self.assertNotIn("{first}", text)
 
 
+
+class PaddleOcrVlPublication(unittest.TestCase):
+    def test_f16_only_and_quant_recipes_refused_without_receipt(self):
+        cfg = cfg_of("paddleocr-vl-1.8")
+        self.assertEqual(cfg["default_variants"], ["F16"])
+        self.assertNotIn("F32", cfg["recipes"])  # owner approved F16 only
+        for v in ("Q8_0", "Q4_K"):
+            self.assertFalse((ROOT / cfg["recipes"][v]["precision_receipt"]).is_file())
+            with self.assertRaises(ValueError):
+                p.precision(cfg, v)
+
+    def test_source_pins_match_contract_and_converter(self):
+        cfg = cfg_of("paddleocr-vl-1.8")
+        up, source = cfg["upstream"], json.loads((ROOT / cfg["source_contract"]).read_text())
+        self.assertEqual((up["repo"], up["revision"]), (source["repository"], source["revision"]))
+        self.assertEqual(up["weights"]["sha256"], source["weights"]["sha256"])
+        self.assertEqual(up["readme"], source["readme"])
+        args = cfg["converter"]["args"]
+        self.assertEqual(args[args.index("--expect-safetensors-sha256") + 1], up["weights"]["sha256"])
+        self.assertEqual(args[args.index("--revision") + 1], up["revision"])
+        weights = {f["path"]: f for f in source["files"]}["model.safetensors"]
+        self.assertEqual((weights["bytes"], weights["lfs_sha256"]), (up["weights"]["bytes"], up["weights"]["sha256"]))
+
+    def test_committed_receipts_gate(self):
+        cfg = cfg_of("paddleocr-vl-1.8")
+        par = p.receipts(cfg)
+        self.assertEqual(par["status"], "token-id-exact")
+        self.assertEqual(list(par["cases"]), cfg["parity_cases"])
+        self.assertTrue(p.precision(cfg, "F16")["ids_exact"])
+        text = p.card(cfg, [{"variant": "F16", "filename": "paddleocr-vl-1.8-f16.gguf", "bytes": 10,
+                             "sha256": "0" * 64}], par, {"F16": p.precision(cfg, "F16")}, "b" * 40)
+        self.assertTrue(text.startswith("---\nlicense: apache-2.0\n"))
+        for needle in ("**F16** is token-ID exact", "no_repeat_ngram=3", cfg["upstream"]["revision"]):
+            self.assertIn(needle, text)
+        self.assertNotIn("{first}", text)
+
+    def test_unqualified_gguf_bytes_refused(self):
+        cfg = dict(cfg_of("paddleocr-vl-1.8"), min_gguf_bytes=1)
+        self.assertRegex(cfg["recipes"]["F16"]["qualified_sha256"], "^[0-9a-f]{64}$")
+        with tempfile.TemporaryDirectory() as tmp:
+            (pathlib.Path(tmp) / "paddleocr-vl-1.8-f16.gguf").write_bytes(b"GGUF not the qualified file")
+            with self.assertRaisesRegex(ValueError, "differs from qualified"):
+                p.publish(cfg, ["F16"], tmp, tmp, tmp, "c" * 40)
 
 
 class OxrPublication(unittest.TestCase):
