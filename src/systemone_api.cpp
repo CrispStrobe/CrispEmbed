@@ -1,10 +1,12 @@
 #include "crispembed.h"
 #include "josev2b_composed.h"
+#include "pplx_decider.h"
 #include <memory>
 #include <string>
 #include <exception>
 struct crispembed_systemone_context {
     std::unique_ptr<josev2b::composed_context> model;
+    std::unique_ptr<pplx_decider::context> decider; // CRISPEMBED_PPLX_DECIDER
     std::string result, error;
 };
 namespace {
@@ -14,6 +16,10 @@ extern "C" crispembed_systemone_context * crispembed_systemone_init(const char *
     initialization_error.clear();
     try {
         auto ctx = std::unique_ptr<crispembed_systemone_context>(new crispembed_systemone_context);
+        if (pplx_decider::is_model(path)) {
+            ctx->decider = pplx_decider::context::load(path, threads, initialization_error);
+            return ctx->decider ? ctx.release() : nullptr;
+        }
         ctx->model = josev2b::composed_context::load_packed(path, threads == 0 ? 2 : threads, initialization_error);
         return ctx->model ? ctx.release() : nullptr;
     } catch (const std::exception & e) {
@@ -42,6 +48,10 @@ extern "C" const char * crispembed_systemone_run_json(crispembed_systemone_conte
             ctx->error = "SystemOne request exceeds64KiB";
             return nullptr;
         }
+        if (ctx->decider) {
+            if (!ctx->decider->decide(std::string(request, n), ctx->result, ctx->error)) return nullptr;
+            return ctx->result.c_str();
+        }
         if (!ctx->model || !ctx->model->decide(std::string(request, n), ctx->result, ctx->error)) return nullptr;
         return ctx->result.c_str();
     } catch (const std::exception & e) {
@@ -54,5 +64,6 @@ extern "C" const char * crispembed_systemone_error(const crispembed_systemone_co
     return ctx ? ctx->error.c_str() : initialization_error.c_str();
 }
 extern "C" const char * crispembed_systemone_profile(const crispembed_systemone_context * ctx) {
+    if (ctx && ctx->decider) return ctx->decider->profile();
     return ctx && ctx->model ? "official-pytorch-text-batch1-512-no-extra-temperature" : "";
 }
