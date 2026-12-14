@@ -13,9 +13,20 @@ Checkpoint: 3 December 2026. This is a source-control and operator-admission rec
 
 The merge's [main-push secret scan 47169453245](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47169453245) was queued at the last observation; its completion is unqualified here. No runtime source, release or app pin changed.
 
+## Acquisition result (recorded 14 December 2026)
+
+[workflow_dispatch 47170209323](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47170209323) completed successfully at exact source `508dce2e333c28238b005db69a8790fb0289d339` (job `144481172691`, 59 seconds, `driver_exit` 0, empty stderr, 4/4 identity unit tests passed). Its receipt `candidate-identity.json` reports:
+
+- Candidate: `https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PP-OCRv6_tiny_rec_pretrained.pdparams`, upstream PaddleX source `d4505dd6ae878c7ce73d0d35e5dddd57095e625d`.
+- **71,528,759 bytes** (equal to the declared length), **SHA-256 `960cb4aa5276e3ac235b7f671fb8c9a7c1c1423617da0f96da66a33d0ed53f84`**; service `Last-Modified` 10 June 2026, ETag `"-3693e4a8bdcd339702772b2e4fca2015"`.
+- `status: passed`, `identity_receipt_complete: true`, `candidate_accepted_as_model: false`, `provenance_match_tested: false`; parameter deserializations and trained/synthetic/native forwards are all **0**; no model artifact saved.
+- Retained artifact `ppocrv6-training-identity-47170209323`, ID `15757413360`, ZIP 10,176 bytes, service-reported SHA-256 `fb182f62b7239d3c4c532aa1e0e4e182949804ef429b9ac28579a1a4612037d2`.
+
+This freezes candidate byte identity only. It does not show that these bytes correspond to the frozen safetensors file or to the historical conversion. Parameter correspondence, provenance and numerical gates remain unqualified.
+
 ## Exact blocker and next operation
 
-**One acquisition is now queued:** [workflow_dispatch 47170209323](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47170209323), exact reviewed source `508dce2e333c28238b005db69a8790fb0289d339`. A duplicate-dispatch check returned no previous acquisition. The small CLI fallback completed after resource admission; no local model download or alternate acquisition trigger was introduced. Candidate size, SHA-256, parameter identity and historical conversion provenance remain unknown. No completed acquisition, parameter load or forward is claimed.
+**The single acquisition has completed (above).** Earlier record, kept unchanged: one acquisition was queued as [workflow_dispatch 47170209323](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47170209323), exact reviewed source `508dce2e333c28238b005db69a8790fb0289d339`. A duplicate-dispatch check returned no previous acquisition. The small CLI fallback completed after resource admission; no local model download or alternate acquisition trigger was introduced. Candidate size, SHA-256, parameter identity and historical conversion provenance remain unknown. No completed acquisition, parameter load or forward is claimed.
 
 The following command has already been submitted successfully. **Do not replay it**; inspect the retained run above:
 

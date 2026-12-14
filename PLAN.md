@@ -61,6 +61,11 @@ CLI fallback. No candidate identity or parameter loading result exists yet.
 record the source artifact and the already submitted single hash-only dispatch. Candidate byte
 identity is pending; parameter correspondence, provenance and numerical gates
 remain unqualified. This does not change PR287's failed ledger.
+Update 14 December 2026: run47170209323 completed successfully and froze the
+candidate at 71,528,759 bytes, SHA-256
+`960cb4aa5276e3ac235b7f671fb8c9a7c1c1423617da0f96da66a33d0ed53f84`, with zero
+parameter loads and forwards. Only byte identity is established; the separately
+reviewed in-memory parameter-correspondence test is the next gate.
 
 ## Active qualification continuation — 3 December 2026
 
