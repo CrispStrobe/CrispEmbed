@@ -5465,6 +5465,26 @@ Example (all-MiniLM-L6-v2, query: "What is machine learning?"):
 
 Correct ranking with clear separation between relevant and irrelevant docs.
 
+### One prefix for everything versus a prefix by role (14 December 2026)
+
+The CLI's `--biencoder` used to put the automatic query prefix in front of the
+documents too. Now documents get the model's passage prefix, or none.
+BEIR SciFact test split, 300 queries over all 5,183 documents, Q8_0 models,
+v0.17.21 release binary on an Apple Silicon Mac (Metal), prefixes given with
+`--prefix`:
+
+| Model | Documents get | nDCG@10 | MRR@10 | Top-1 |
+|-------|---------------|---------|--------|-------|
+| multilingual-e5-small | query prefix (before) | 0.6772 | 0.6452 | 169 |
+| multilingual-e5-small | passage prefix (after) | 0.6777 | 0.6460 | 167 |
+| bge-small-en-v1.5 | query prefix (before) | 0.7113 | 0.6754 | 178 |
+| bge-small-en-v1.5 | no prefix (after) | 0.7138 | 0.6835 | 182 |
+
+E5 is level and BGE slightly better. These are small differences on one
+dataset, with no significance test. The new scoring follows the model cards;
+`CRISPEMBED_BIENCODER_ROLES=0` restores the old one. Scores change with it, so
+check any fixed score threshold.
+
 ## Feature Parity with fastembed-rs
 
 | Feature | CrispEmbed | fastembed-rs | Winner |

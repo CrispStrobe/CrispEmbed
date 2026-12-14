@@ -105,6 +105,8 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "                   Unavailable backend warns and falls back to auto\n");
     fprintf(stderr, "  -d N             output dimension (Matryoshka truncation)\n");
     fprintf(stderr, "  --prefix TEXT    prepend a prefix to all inputs before tokenization\n");
+    fprintf(stderr, "  --role ROLE      what the texts are: query (default) or passage. Picks the prefix\n"
+                    "                   the model expects for it; not together with --prefix\n");
     fprintf(stderr, "  --json           output as JSON array\n");
     fprintf(stderr, "  --dim            print embedding dimension and exit\n");
     fprintf(stderr, "  --capabilities   print model capability flags and exit\n");
@@ -264,6 +266,7 @@ static int cli_main(int argc, char ** argv) {
     std::string file_path;
     std::string prefix;
     bool prefix_set = false; // true if --prefix was explicitly provided
+    std::string role;        // --role query|passage: which of the model's own prefixes to apply
     std::string rerank_query;
     std::string biencoder_query;
     std::vector<std::string> texts;
@@ -399,6 +402,8 @@ static int cli_main(int argc, char ** argv) {
         } else if (strcmp(argv[i], "--prefix") == 0 && i + 1 < argc) {
             prefix = argv[++i];
             prefix_set = true;
+        } else if (strcmp(argv[i], "--role") == 0 && i + 1 < argc) {
+            role = argv[++i];
         } else if (strcmp(argv[i], "--json") == 0) {
             json_output = true;
         } else if (strcmp(argv[i], "--dim") == 0) {
@@ -1367,6 +1372,18 @@ static int cli_main(int argc, char ** argv) {
                 "(--sparse/--colbert/--tokens-raw/--fill-mask/--decide/--systemone/--moedern/--moedern-score/--rerank/"
                 "--biencoder/--audio/--image/--image-raw)\n");
         return 1;
+    }
+
+    if (!role.empty()) {
+        if (role != "query" && role != "passage") {
+            fprintf(stderr, "error: --role must be query or passage\n");
+            return 1;
+        }
+        if (prefix_set || !biencoder_query.empty()) {
+            fprintf(stderr, "error: --role cannot be combined with %s\n",
+                    prefix_set ? "--prefix" : "--biencoder, which applies both roles itself");
+            return 1;
+        }
     }
 
     // Standalone scan cleanup (--cleanup-only FILE)
@@ -2685,13 +2702,18 @@ static int cli_main(int argc, char ** argv) {
     if (output_dim > 0) {
         crispembed_set_dim(ctx, output_dim);
     }
+    // The model's own prefixes: GGUF metadata if it names any, else the name table. A model
+    // whose metadata has only a query prefix wants its passages bare.
+    const char * query_pfx = crispembed_ctx_query_prefix(ctx);
+    const char * passage_pfx = crispembed_ctx_passage_prefix(ctx);
+    if (!query_pfx && !passage_pfx) passage_pfx = crispembed_mgr::get_passage_prefix(model_arg.c_str());
+    if (!query_pfx) query_pfx = crispembed_mgr::get_query_prefix(model_arg.c_str());
     if (prefix_set) {
         // Explicit --prefix (even empty "" disables auto-prefix)
         if (!prefix.empty()) crispembed_set_prefix(ctx, prefix.c_str());
     } else {
-        // Auto-apply query prefix if model needs one (GGUF metadata first, name-table fallback)
-        const char * auto_pfx = crispembed_ctx_query_prefix(ctx);
-        if (!auto_pfx) auto_pfx = crispembed_mgr::get_query_prefix(model_arg.c_str());
+        // Texts are queries unless --role says otherwise.
+        const char * auto_pfx = role == "passage" ? passage_pfx : query_pfx;
         if (auto_pfx) {
             crispembed_set_prefix(ctx, auto_pfx);
             fprintf(stderr, "crispembed: auto-prefix \"%s\" (use --prefix \"\" to disable)\n", auto_pfx);
@@ -3123,8 +3145,39 @@ static int cli_main(int argc, char ** argv) {
             batch_ptrs.push_back(text.c_str());
         }
 
+        // The query and the documents each get the prefix the model expects for them. An explicit
+        // --prefix, or CRISPEMBED_BIENCODER_ROLES=0, puts one prefix in front of everything.
+        const std::string doc_pfx = passage_pfx ? passage_pfx : "";
+        const bool by_role = !prefix_set && doc_pfx != crispembed_get_prefix(ctx) &&
+                             !core_env::explicitly_off("CRISPEMBED_BIENCODER_ROLES");
+
         int dim = 0;
-        const float * vecs = crispembed_encode_batch(ctx, batch_ptrs.data(), (int)batch_ptrs.size(), &dim);
+        const float * vecs = nullptr;
+        std::vector<float> by_role_vecs; // the query, then the documents
+        if (by_role) {
+            // The encoder reuses its output buffer, so keep the query's vector.
+            vecs = crispembed_encode_batch(ctx, batch_ptrs.data(), 1, &dim);
+            if (vecs && dim > 0) {
+                by_role_vecs.assign(vecs, vecs + dim);
+                vecs = by_role_vecs.data();
+                if (!texts.empty()) {
+                    const std::string query_prefix = crispembed_get_prefix(ctx);
+                    crispembed_set_prefix(ctx, doc_pfx.c_str());
+                    int doc_dim = 0;
+                    const float * docs =
+                        crispembed_encode_batch(ctx, batch_ptrs.data() + 1, (int)texts.size(), &doc_dim);
+                    if (docs && doc_dim == dim) {
+                        by_role_vecs.insert(by_role_vecs.end(), docs, docs + texts.size() * (size_t)dim);
+                        vecs = by_role_vecs.data();
+                    } else {
+                        vecs = nullptr;
+                    }
+                    crispembed_set_prefix(ctx, query_prefix.c_str());
+                }
+            }
+        } else {
+            vecs = crispembed_encode_batch(ctx, batch_ptrs.data(), (int)batch_ptrs.size(), &dim);
+        }
         if (!vecs || dim <= 0) {
             fprintf(stderr, "error: bi-encoder batch encoding failed\n");
             crispembed_free(ctx);
