@@ -380,7 +380,7 @@ list(APPEND CRISPEMBED_SOURCES src/gliner_ner.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lfm2_embed.cpp src/gemma_decision.cpp src/ultrabert_embed.cpp)
 list(APPEND CRISPEMBED_SOURCES src/josev2b_backbone.cpp src/josev2b_head.cpp
     src/josev2b_text_frontend.cpp src/josev2b_answer_serializer.cpp
-    src/josev2b_composed.cpp src/systemone_api.cpp)
+    src/josev2b_composed.cpp src/pplx_decider.cpp src/systemone_api.cpp)
 # Match the audited scalar operation order in the composed Josev CPU profile.
 # Qwen helpers are shared with OCR; final OCR qualification must use this source.
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
@@ -1820,6 +1820,10 @@ target_link_libraries(test-ultrabert-rope PRIVATE crispembed-core ggml-cpu)
 # Test-only UltraBERT tokenizer profile; does not add production dispatch.
 add_executable(test-ultrabert-tokenizer tests/test_ultrabert_tokenizer.cpp src/tokenizer_bpe.cpp)
 target_link_libraries(test-ultrabert-tokenizer PRIVATE crispembed-core)
+# PPLX Decider reference A/B (needs a model and reference.json; see the file header).
+add_executable(test-pplx-decider tests/pplx-decider/check_reference.cpp)
+target_include_directories(test-pplx-decider PRIVATE src)
+target_link_libraries(test-pplx-decider PRIVATE crispembed)
 
 # Test-only instrumentation uses the real root backend and CPU compiler flags.
 # The ordinary library and consumers never receive observer macros or sources.
