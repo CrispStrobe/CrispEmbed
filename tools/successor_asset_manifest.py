@@ -13,7 +13,8 @@ NATIVE_REQUIRED={
  'crispembed-linux-x86_64.tar.gz','crispembed-linux-arm64.tar.gz','crispembed-macos-arm64.tar.gz',
  'crispembed-windows-x86_64.zip','crispembed-android-arm64-v8a.tar.gz',
  'crispembed-android-armeabi-v7a.tar.gz','crispembed-ios-arm64.tar.gz'}
-NATIVE_OPTIONAL={'crispembed-linux-x86_64-cuda-bundled.tar.gz','crispembed-linux-x86_64-cuda.tar.gz','crispembed-windows-x86_64-cuda.zip','crispembed-windows-x86_64-vulkan.zip'}
+NATIVE_OPTIONAL={'crispembed-linux-x86_64-cuda-bundled.tar.gz','crispembed-linux-x86_64-cuda.tar.gz','crispembed-windows-x86_64-cuda.zip','crispembed-windows-x86_64-vulkan.zip',
+ 'crispembed-linux-x86_64-vulkan.tar.gz','crispembed-cuda-backend-windows-x86_64.zip','crispembed-cuda-backend-linux-x86_64.tar.gz'}
 DESKTOP_REQUIRED={name for name in NATIVE_REQUIRED if not name.startswith(('crispembed-android-','crispembed-ios-'))}
 WASM_REQUIRED={'crispembed-ocr-wasm.tar.gz','crispembed-embed-wasm.tar.gz'}
 

@@ -153,6 +153,30 @@ endif()
 add_subdirectory(ggml)
 
 # ---------------------------------------------------------------------------
+# Windows Vulkan: start without a Vulkan loader
+# ---------------------------------------------------------------------------
+# A non-DL Vulkan build chains crispembed.dll -> ggml.dll -> ggml-vulkan.dll ->
+# vulkan-1.dll as hard imports. vulkan-1.dll comes with the GPU driver, so on a
+# machine without one (VMs, Windows Server, the basic display driver) the
+# loader refuses to start any executable that links CrispEmbed at all — the
+# "CPU fallback" never gets a chance.
+#
+# ggml-vulkan resolves almost everything through vulkan-hpp's dynamic
+# dispatcher; it imports only three symbols from vulkan-1.dll directly. Delay-
+# loading the DLL removes the hard import. When it is missing, the first of
+# those calls (inside ggml_backend_vk_reg -> ggml_vk_instance_init) raises the
+# delay-load SEH exception; /EHa lets the existing catch (...) in
+# ggml_backend_vk_reg turn it into "Vulkan not registered", so the registry
+# carries on with the CPU backend. No ggml source change is needed.
+option(CRISPEMBED_VULKAN_DELAYLOAD "MSVC: delay-load vulkan-1.dll so a missing Vulkan loader falls back to CPU" ON)
+if(MSVC AND GGML_VULKAN AND CRISPEMBED_VULKAN_DELAYLOAD AND TARGET ggml-vulkan)
+    target_link_options(ggml-vulkan PRIVATE "/DELAYLOAD:vulkan-1.dll")
+    target_link_libraries(ggml-vulkan PRIVATE delayimp)
+    target_compile_options(ggml-vulkan PRIVATE /EHa)
+    message(STATUS "CrispEmbed: ggml-vulkan delay-loads vulkan-1.dll (CPU fallback without a Vulkan loader)")
+endif()
+
+# ---------------------------------------------------------------------------
 # CPU ISA flags for CrispEmbed's own targets
 # ---------------------------------------------------------------------------
 # `src/core/cpu_ops.h` guards its intrinsics on __AVX2__ / __FMA__ / __ARM_NEON,
@@ -277,6 +301,7 @@ add_library(crispembed-core STATIC
     src/core/gguf_loader.cpp
     src/core/mel.cpp
     src/core/image_out.cpp
+    src/core/backend_modules.cpp
     src/core/shortest_double.c
 )
 crispembed_enable_c2pa(crispembed-core)

@@ -406,6 +406,11 @@ extern "C" {
     /// An unavailable preference warns on stderr and falls back to auto.
     pub fn crispembed_set_gpu_backend(name: *const c_char);
 
+    /// Load extra ggml backend modules (a module file or a directory of them,
+    /// e.g. the CUDA backend archive) built from the same ggml commit. Call
+    /// before any *_init. Returns the number of backends registered.
+    pub fn crispembed_load_backends(path: *const c_char) -> c_int;
+
     /// Truncate output to `dim` dimensions (Matryoshka). 0 = model default.
     pub fn crispembed_set_dim(ctx: *mut CrispembedContext, dim: c_int);
 

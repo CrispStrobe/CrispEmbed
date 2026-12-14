@@ -202,6 +202,16 @@ CRISPEMBED_API crispembed_context * crispembed_init(const char * model_path, int
 // per-engine *_FORCE_CPU environment variables to force CPU.
 CRISPEMBED_API void crispembed_set_gpu_backend(const char * name);
 
+// Load extra ggml backend modules into this process — e.g. the CUDA backend
+// module from a crispembed-cuda-backend-<platform> release archive, which works
+// with the CPU and Vulkan runtimes of releases built from the same ggml commit.
+// `path` is a module file (ggml-cuda.dll / libggml-cuda.so) or a directory of
+// them; on Windows the NVIDIA runtime DLLs next to the module are pre-loaded.
+// Call before any *_init, then select the device with crispembed_set_gpu_backend
+// ("cuda"). Returns the number of backends registered (0: see stderr).
+// The CLI and server call this with $CRISPEMBED_BACKEND_PATH when it is set.
+CRISPEMBED_API int crispembed_load_backends(const char * path);
+
 // Set Matryoshka output dimension. 0 = use model default.
 // Must be <= model's native dimension. The embedding is truncated
 // and re-normalized to the specified dimension.
