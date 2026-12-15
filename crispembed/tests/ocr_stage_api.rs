@@ -292,6 +292,12 @@ fn restricted_engines_refuse_loads_until_the_licence_is_accepted() {
     set_env("CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE", Some("1"));
     assert!(model_license_load_accepted("qwen-research"), "legacy variable still accepts");
     clear_acceptance();
+    // Download acceptance never covers loading (docs/jina-ocr-license-gate.md).
+    for value in ["qwen-research", "all", "*"] {
+        set_env(LICENCE_ENVS[0], Some(value));
+        assert!(!model_license_load_accepted("qwen-research"), "download acceptance '{value}' is not a load ack");
+    }
+    clear_acceptance();
 
     // Direct loads: refused with the licence named, then past the gate.
     let dir = scratch();

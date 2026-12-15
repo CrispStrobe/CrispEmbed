@@ -3,8 +3,9 @@
 // Model-free, network-free contract for LOAD-time licence acceptance
 // (src/core/license_gate.h, crispembed_accept_model_license):
 //
-//   1. the decision rule: API consent, CRISPEMBED_ACCEPT_LICENSE (exact or
-//      blanket) and the legacy per-licence variables accept; nothing else does
+//   1. the decision rule: API consent and the per-licence acknowledgement
+//      variables accept; download acceptance (CRISPEMBED_ACCEPT_LICENSE,
+//      exact or blanket) does not
 //   2. crispembed_accept_model_license refuses NULL / "" / "all" / "*"
 //   3. every restricted engine reachable through crispembed_ocr_model_init
 //      (PosFormer, Transcoda, GOT-OCR2, OXR, TeleOCR) refuses a synthetic
@@ -113,10 +114,11 @@ static int crispembed_test_main(int, char **) {
     check(!core_license::load_accepted(""), "1: empty tag never accepted");
     check(!core_license::load_accepted(nullptr), "1: NULL tag never accepted");
     set_env("CRISPEMBED_ACCEPT_LICENSE", "qwen-research");
-    check(core_license::load_accepted("qwen-research"), "1: CRISPEMBED_ACCEPT_LICENSE exact tag");
-    check(!core_license::load_accepted("oxr"), "1: CRISPEMBED_ACCEPT_LICENSE other tag refused");
+    check(!core_license::load_accepted("qwen-research"), "1: download acceptance (exact tag) is not a load ack");
     set_env("CRISPEMBED_ACCEPT_LICENSE", "all");
-    check(core_license::load_accepted("oxr"), "1: CRISPEMBED_ACCEPT_LICENSE=all");
+    check(!core_license::load_accepted("oxr"), "1: download acceptance (all) is not a load ack");
+    set_env("CRISPEMBED_ACCEPT_LICENSE", "*");
+    check(!core_license::load_accepted("cc-by-nc-4.0"), "1: download acceptance (*) is not a load ack");
     set_env("CRISPEMBED_ACCEPT_LICENSE", nullptr);
     const std::pair<const char *, const char *> legacy[] = {
         { "qwen-research", "CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE" },
@@ -186,11 +188,21 @@ static int crispembed_test_main(int, char **) {
         if (ctx) crispembed_ocr_model_free(ctx);
 
         clear_acceptance();
-        set_env("CRISPEMBED_ACCEPT_LICENSE", c.spdx);
+        set_env("CRISPEMBED_ACCEPT_LICENSE", "all");
         ctx = crispembed_ocr_model_init(path.c_str(), 1);
-        check(std::strlen(crispembed_model_license_last_refusal()) == 0, "3: env-accepted licence is not refused");
+        check(ctx == nullptr && refusal_names(c.spdx), "3: download acceptance does not unlock the load");
         if (ctx) crispembed_ocr_model_free(ctx);
         set_env("CRISPEMBED_ACCEPT_LICENSE", nullptr);
+
+        const char * ack = core_license::legacy_load_env(c.spdx);
+        check(ack != nullptr, "3: the licence has an acknowledgement variable");
+        if (ack) {
+            set_env(ack, "1");
+            ctx = crispembed_ocr_model_init(path.c_str(), 1);
+            check(std::strlen(crispembed_model_license_last_refusal()) == 0, "3: env-acknowledged licence is not refused");
+            if (ctx) crispembed_ocr_model_free(ctx);
+            set_env(ack, nullptr);
+        }
     }
 
     // 4. TeleOCR pipeline stage: the stage reports the licence.

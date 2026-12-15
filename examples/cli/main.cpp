@@ -664,9 +664,6 @@ static int cli_main(int argc, char ** argv) {
             crispembed_mgr::set_offline(true);
         } else if (strcmp(argv[i], "--accept-license") == 0 && i + 1 < argc) {
             accepted_license = argv[++i];
-            // The same acknowledgement unlocks loading the restricted weights
-            // (license_gate.h), not just downloading them.
-            crispembed_mgr::accept_license_for_loads(accepted_license);
         } else if (strcmp(argv[i], "--list-models") == 0) {
             crispembed_mgr::list_models();
             return 0;

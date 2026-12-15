@@ -127,8 +127,9 @@ pub fn accept_biometric_use() {
 /// `tongyi-qianwen-research` (GOT-OCR2), `lfm1.0` (LFM2-VL), `oxr` (OXR-1.0
 /// OCR / D-FINE layout), `cc-by-nc-4.0` (Jina OCR v1, Transcoda),
 /// `cc-by-nc-sa-3.0` (PosFormer). The tag is the one [`ModelLicenseInfo::spdx`]
-/// reports. The operator's process-wide licence variable and the legacy per-licence variables
-/// (e.g. `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`) still work. Blanket
+/// reports. The per-licence acknowledgement variables
+/// (e.g. `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`) still work; download
+/// acceptance ([`CrispEmbed::resolve_model_accepting`]) does not cover loads. Blanket
 /// values (`""`, `"all"`, `"*"`) are refused. No environment variable is set.
 pub fn accept_model_license(spdx: &str) -> Result<(), String> {
     if spdx.is_empty() || spdx == "all" || spdx == "*" {
@@ -3083,8 +3084,8 @@ pub const OCR_ENGINE_OVISOCR3: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_OVISO
 pub const OCR_ENGINE_MINICPM_OCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_MINICPM_OCR;
 /// TeleOCR stage selector. Requires `CRISPEMBED_TELEOCR=1`, an explicit local GGUF and
 /// acceptance of `qwen-research` (its vision tower is under the non-commercial Qwen
-/// Research License): [`accept_model_license`]`("qwen-research")`,
-/// the operator's licence variable, or `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`.
+/// Research License): [`accept_model_license`]`("qwen-research")` or
+/// `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`.
 /// The native stage enforces it and [`CrispOcrPipeline::run`] reports the refusal.
 pub const OCR_ENGINE_TELEOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_TELEOCR;
 pub const OCR_ENGINE_MINERU25_PRO: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_MINERU25_PRO;

@@ -71,11 +71,6 @@ const char * model_languages(int i);
 // Currently: anything matching "cc-by-nc*", "gemma", "llama*", "lfm1.0", "other".
 bool license_requires_acceptance(const char * spdx);
 
-// CLI --accept-license: also acknowledge the licence for model LOADS in this
-// process (core/license_gate.h). An exact tag is recorded as given; the
-// blanket "all" / "*" records every restricted tag the registry carries.
-void accept_license_for_loads(const std::string & accepted);
-
 // Acknowledgement gate for face *recognition* models.
 //
 // Face recognition turns an image into a biometric template. Under the GDPR

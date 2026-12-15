@@ -20,13 +20,16 @@
 // are under a restricted licence refuses to LOAD them, wherever they came from
 // (registry download, cache, explicit local path, pipeline stage, CLI), until
 // the licence is acknowledged. One rule, keyed on the same SPDX-style tag the
-// registry uses, accepts it when any of these holds:
+// registry uses, accepts it when either holds:
 //
 //   * crispembed_accept_model_license(tag) was called in this process (the
-//     app's per-licence consent; CLI --accept-license calls it too),
-//   * CRISPEMBED_ACCEPT_LICENSE names the tag, or is "all" / "*",
-//   * the licence's legacy per-licence variable is on, e.g.
-//     CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1 (kept so existing setups work).
+//     app's explicit per-licence consent; exact tags only),
+//   * the licence's per-licence acknowledgement variable is on, e.g.
+//     CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1.
+//
+// Download acceptance (--accept-license, CRISPEMBED_ACCEPT_LICENSE) governs
+// registry downloads only and never satisfies the load acknowledgement
+// (docs/jina-ocr-license-gate.md).
 #pragma once
 
 #include <cstdio>
@@ -117,9 +120,6 @@ inline bool load_accepted(const char * spdx) {
         std::lock_guard<std::mutex> lock(accepted_mutex());
         if (accepted_tags().count(spdx)) return true;
     }
-    if (const char * env = core_env::value("CRISPEMBED_ACCEPT_LICENSE")) {
-        if (covers(env, spdx, true)) return true;
-    }
     const char * legacy = legacy_load_env(spdx);
     return legacy && core_env::on(legacy);
 }
@@ -145,8 +145,8 @@ inline std::string refusal_message(const char * spdx, const char * what, const c
     m += ". Loading it requires acceptance of that licence: ";
     // Older tooling and tests match "Set <VARIABLE>=1 to acknowledge"; keep it.
     if (const char * legacy = legacy_load_env(spdx)) m += std::string("Set ") + legacy + "=1 to acknowledge, or ";
-    m += "call crispembed_accept_model_license(\"" + tag + "\"), pass --accept-license " + tag +
-         " or set CRISPEMBED_ACCEPT_LICENSE=" + tag + ". Acceptance does not grant rights the licence withholds.";
+    m += "call crispembed_accept_model_license(\"" + tag + "\"). Download acceptance (--accept-license, "
+         "CRISPEMBED_ACCEPT_LICENSE) does not cover loading. Acceptance does not grant rights the licence withholds.";
     return m;
 }
 

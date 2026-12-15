@@ -2662,17 +2662,6 @@ bool accept_biometric_use(const char * model_label, bool accepted_flag) {
     return false;
 }
 
-void accept_license_for_loads(const std::string & accepted) {
-    if (accepted.empty()) return;
-    if (!core_license::is_blanket(accepted)) {
-        core_license::accept_for_load(accepted.c_str());
-        return;
-    }
-    for (const ModelEntry * e = k_registry; e->name; e++) {
-        if (license_requires_acceptance(e->license)) core_license::accept_for_load(e->license);
-    }
-}
-
 static bool license_accepted(const char * spdx, const std::string & accepted_arg, bool allow_blanket_arg) {
     return core_license::accepted(spdx, accepted_arg, allow_blanket_arg, core_env::value("CRISPEMBED_ACCEPT_LICENSE"));
 }

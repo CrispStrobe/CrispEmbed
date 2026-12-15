@@ -271,11 +271,12 @@ CRISPEMBED_API int crispembed_model_license_info(const char * name, const char *
 //   cc-by-nc-4.0             Jina OCR v1 (and CC BY-NC metadata), Transcoda
 //   cc-by-nc-sa-3.0          PosFormer (CROHME)
 // A load is accepted when crispembed_accept_model_license(tag) was called in
-// this process, when CRISPEMBED_ACCEPT_LICENSE names the tag (or is "all"/"*"),
-// or when the licence's legacy variable is on (CRISPEMBED_ACCEPT_QWEN_RESEARCH_
-// LICENSE, _TONGYI_QIANWEN_LICENSE, _LFM_LICENSE, _OXR_LICENSE,
-// _CC_BY_NC_LICENSE for every cc-by-nc* tag). A refused load prints the
-// licence and these options; the OCR pipeline reports it through
+// this process, or when the licence's acknowledgement variable is on
+// (CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE, _TONGYI_QIANWEN_LICENSE,
+// _LFM_LICENSE, _OXR_LICENSE, _CC_BY_NC_LICENSE for every cc-by-nc* tag).
+// Download acceptance (--accept-license, CRISPEMBED_ACCEPT_LICENSE,
+// crispembed_resolve_model_accepting) does not cover loading. A refused load
+// prints the licence and these options; the OCR pipeline reports it through
 // crispembed_ocr_pipeline_last_error. Engine feature gates such as
 // CRISPEMBED_TELEOCR=1 still apply separately.
 //
