@@ -71,6 +71,23 @@ const char * model_languages(int i);
 // Currently: anything matching "cc-by-nc*", "gemma", "llama*", "lfm1.0", "other".
 bool license_requires_acceptance(const char * spdx);
 
+// Load-time licence check for weights loaded through the general entry points
+// (crispembed_init: embedders, rerankers, ColBERT/SPLADE; GLiNER NER), whose
+// architectures are shared by permissive and restricted models alike.
+//
+// The licence is the registry's when the file name is a registry file name
+// (also for a copy outside the cache); otherwise the GGUF's own
+// `general.license` (`gguf_license`, may be empty) when that names a
+// restricted licence. "other" in GGUF metadata is too vague to check.
+//
+// Acceptance is the load rule of the restricted OCR engines:
+// crispembed_accept_model_license(tag) or the per-licence variable
+// (core_license::load_accepted). Download acceptance does not count.
+// Unacknowledged loads warn once per licence and continue for one release;
+// with CRISPEMBED_ENFORCE_LICENSE_GATE=1 they are refused instead (printed and
+// recorded for crispembed_model_license_last_refusal, returns false).
+bool require_license_for_load(const char * path, const char * gguf_license, const char * what);
+
 // Acknowledgement gate for face *recognition* models.
 //
 // Face recognition turns an image into a biometric template. Under the GDPR
