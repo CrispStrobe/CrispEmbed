@@ -591,7 +591,7 @@ static bool alloc_smt_kv_cache(smt_ocr_context * ctx, int max_seq, int n_enc) {
 // the head-split layout the per-step cross-attention consumes directly
 // (cross_k=[hd,nE,nh], cross_v=[nE,hd,nh] per layer) — no per-step cont. Assumes
 // alloc_smt_kv_cache already ran.
-static void precompute_cross_kv_ready(smt_ocr_context * ctx) {
+static bool precompute_cross_kv_ready(smt_ocr_context * ctx) {
     const int C = ctx->hp.d_model, nE = ctx->n_enc, nl = ctx->hp.dec_layers;
     const int nh = ctx->hp.num_heads, hd = C / nh;
     auto & kv = ctx->kv;
@@ -623,14 +623,19 @@ static void precompute_cross_kv_ready(smt_ocr_context * ctx) {
         ggml_build_forward_expand(gf, ggml_cpy(g, cv, vdst));
     }
     ggml_backend_sched_reset(ctx->sched);
-    ggml_backend_sched_alloc_graph(ctx->sched, gf);
+    if (!ggml_backend_sched_alloc_graph(ctx->sched, gf)) {
+        fprintf(stderr, "smt_ocr: cross-attention K/V graph allocation failed\n");
+        ggml_free(g);
+        return false;
+    }
     ggml_backend_tensor_set(mk, ctx->mem_key.data(), 0, ctx->mem_key.size() * sizeof(float));
     ggml_backend_tensor_set(mv, ctx->mem_value.data(), 0, ctx->mem_value.size() * sizeof(float));
-    ggml_backend_sched_graph_compute(ctx->sched, gf);
+    const bool ok = ggml_backend_sched_graph_compute(ctx->sched, gf) == GGML_STATUS_SUCCESS;
     ggml_free(g);
+    return ok;
 }
 
-static void precompute_cross_kv(smt_ocr_context * ctx) {
+static bool precompute_cross_kv(smt_ocr_context * ctx) {
     const int C = ctx->hp.d_model, nE = ctx->n_enc, nl = ctx->hp.dec_layers;
     ctx->cross_k_host.assign(nl, {});
     ctx->cross_v_host.assign(nl, {});
@@ -660,10 +665,17 @@ static void precompute_cross_kv(smt_ocr_context * ctx) {
         ggml_build_forward_expand(gf, cv);
     }
     ggml_backend_sched_reset(ctx->sched);
-    ggml_backend_sched_alloc_graph(ctx->sched, gf);
+    if (!ggml_backend_sched_alloc_graph(ctx->sched, gf)) {
+        fprintf(stderr, "smt_ocr: cross-attention K/V graph allocation failed\n");
+        ggml_free(g);
+        return false;
+    }
     ggml_backend_tensor_set(mk, ctx->mem_key.data(), 0, ctx->mem_key.size() * sizeof(float));
     ggml_backend_tensor_set(mv, ctx->mem_value.data(), 0, ctx->mem_value.size() * sizeof(float));
-    ggml_backend_sched_graph_compute(ctx->sched, gf);
+    if (ggml_backend_sched_graph_compute(ctx->sched, gf) != GGML_STATUS_SUCCESS) {
+        ggml_free(g);
+        return false;
+    }
     for (int i = 0; i < nl; i++) {
         char nm[16];
         ctx->cross_k_host[i].resize((size_t)nE * C);
@@ -676,6 +688,7 @@ static void precompute_cross_kv(smt_ocr_context * ctx) {
                                 (size_t)nE * C * sizeof(float));
     }
     ggml_free(g);
+    return true;
 }
 
 // One decode step for the token at position n_cached (0-based). Self K/V for the
@@ -758,7 +771,8 @@ static ggml_cgraph * build_decode_step(smt_ocr_context * ctx, ggml_context * g, 
 static void decode_greedy_kv(smt_ocr_context * ctx) {
     const auto & hp = ctx->hp;
     const int C = hp.d_model, nl = hp.dec_layers, V = hp.vocab_size;
-    precompute_cross_kv(ctx);
+    ctx->result.clear();
+    if (!precompute_cross_kv(ctx)) return;
     ctx->self_k_host.assign(nl, {});
     ctx->self_v_host.assign(nl, {});
     ctx->result.clear();
@@ -906,7 +920,10 @@ static void decode_greedy_kv_persist(smt_ocr_context * ctx) {
         return;
     }
     // project cross K/V once, in mul_mat-ready layout, straight into the cache
-    precompute_cross_kv_ready(ctx);
+    if (!precompute_cross_kv_ready(ctx)) {
+        ctx->result.clear();
+        return;
+    }
 
     // Pattern B: reserve one gallocr for the longest step graph and dispatch
     // sched-free — the decode graph is single-backend (weights + KV on

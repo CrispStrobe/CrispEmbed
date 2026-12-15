@@ -1619,7 +1619,11 @@ static std::vector<float> encode_tokens(crispembed_context * ctx, const embed_to
         debug_encode_stage("encode_tokens:reserve-build", T_bucket, 1, 0);
         ggml_cgraph * measure_gf = build_encoder_graph(ctx, T_bucket);
         debug_encode_stage("encode_tokens:reserve", T_bucket, 1, 0);
-        ggml_backend_sched_reserve(ctx->sched, measure_gf);
+        if (!ggml_backend_sched_reserve(ctx->sched, measure_gf)) {
+            fprintf(stderr, "crispembed: failed to reserve encoder graph buffers (T=%d)\n", T_bucket);
+            ctx->reserved_T = 0;
+            return {};
+        }
         ctx->reserved_T = T_bucket;
     }
 
@@ -1969,7 +1973,11 @@ static std::vector<std::vector<float>> encode_tokens_packed(crispembed_context *
     int T_bucket = bucket_seq_len(T_total);
     if (ctx->reserved_T_packed != T_bucket) {
         ggml_cgraph * measure_gf = build_encoder_graph(ctx, T_bucket, 1, 0, /*packed_mask=*/true);
-        ggml_backend_sched_reserve(ctx->sched, measure_gf);
+        if (!ggml_backend_sched_reserve(ctx->sched, measure_gf)) {
+            fprintf(stderr, "crispembed: failed to reserve packed encoder graph buffers (T=%d)\n", T_bucket);
+            ctx->reserved_T_packed = 0;
+            return {};
+        }
         ctx->reserved_T_packed = T_bucket;
     }
 
@@ -2318,7 +2326,11 @@ static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_
         debug_encode_stage("run_encoder_raw:reserve-build", T_bucket, 1, mode);
         ggml_cgraph * measure_gf = build_encoder_graph(ctx, T_bucket, 1, mode);
         debug_encode_stage("run_encoder_raw:reserve", T_bucket, 1, mode);
-        ggml_backend_sched_reserve(ctx->sched, measure_gf);
+        if (!ggml_backend_sched_reserve(ctx->sched, measure_gf)) {
+            fprintf(stderr, "crispembed: failed to reserve graph buffers (T=%d, mode=%d)\n", T_bucket, mode);
+            reserved = 0;
+            return {};
+        }
         reserved = T_bucket;
     }
 

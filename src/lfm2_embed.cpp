@@ -756,7 +756,12 @@ bool lfm2_embed_encode_to(lfm2_embed_ctx * ctx, const char * text, float * out) 
     // Reserve scheduler for this T bucket (reuse across same-length inputs)
     const int T_bucket = lfm2_bucket_seq_len(T);
     if (ctx->reserved_T != T_bucket) {
-        ggml_backend_sched_reserve(ctx->sched, gf);
+        if (!ggml_backend_sched_reserve(ctx->sched, gf)) {
+            fprintf(stderr, "[lfm2_embed] graph buffer reservation failed (T=%d)\n", T_bucket);
+            ctx->reserved_T = 0;
+            ggml_free(g);
+            return false;
+        }
         ctx->reserved_T = T_bucket;
         ctx->reserved_T_colbert = 0; // invalidate ColBERT reservation
         // Rebuild graph for actual T (reserve used the bucket graph)
@@ -936,7 +941,12 @@ int lfm2_embed_encode_multivec(lfm2_embed_ctx * ctx, const char * text, float * 
     // Reserve scheduler for ColBERT bucket, then rebuild a fresh graph (see above)
     const int T_bucket = lfm2_bucket_seq_len(T);
     if (ctx->reserved_T_colbert != T_bucket) {
-        ggml_backend_sched_reserve(ctx->sched, cg.gf);
+        if (!ggml_backend_sched_reserve(ctx->sched, cg.gf)) {
+            fprintf(stderr, "[lfm2_embed] ColBERT graph buffer reservation failed (T=%d)\n", T_bucket);
+            ctx->reserved_T_colbert = 0;
+            ggml_free(cg.g);
+            return 0;
+        }
         ctx->reserved_T_colbert = T_bucket;
         ctx->reserved_T = 0; // invalidate dense reservation
         // Rebuild for actual T — never alloc the graph we just reserved.

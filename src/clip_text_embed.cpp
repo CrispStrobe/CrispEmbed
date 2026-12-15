@@ -458,11 +458,17 @@ std::vector<float> encode(context * ctx, const char * text) {
     ggml_cgraph * gf = ggml_new_graph_custom(g, total_nodes, false);
     ggml_build_forward_expand(gf, pooled);
 
+    bool allocated = false;
     if (ctx->imatrix_active) {
         ggml_backend_sched_reset(ctx->imatrix_sched);
-        ggml_backend_sched_alloc_graph(ctx->imatrix_sched, gf);
+        allocated = ggml_backend_sched_alloc_graph(ctx->imatrix_sched, gf);
     } else {
-        ggml_gallocr_alloc_graph(ctx->galloc, gf);
+        allocated = ggml_gallocr_alloc_graph(ctx->galloc, gf);
+    }
+    if (!allocated) {
+        fprintf(stderr, "clip_text: graph allocation failed (T=%d)\n", T);
+        ggml_free(g);
+        return {};
     }
 
     if (bench) {
