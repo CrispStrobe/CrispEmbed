@@ -1,8 +1,10 @@
 // test_sched_fit — core/sched_fit.h on the CPU backend: a graph whose compute
 // buffer cannot exist (terabytes) is reported as not fitting and fails to
 // allocate with false instead of crashing, and the same scheduler then still
-// allocates and computes a normal graph.
+// allocates and computes a normal graph. Also core/vlm_fit.h: the image
+// budget a VLM page is limited to when the GPU's free memory is short.
 #include "core/sched_fit.h"
+#include "core/vlm_fit.h"
 #include "core/clean_exit.h"
 
 #include "ggml-backend.h"
@@ -78,6 +80,35 @@ int main() {
             for (int i = 0; i < 32; ++i) same = same && y[size_t(i)] == 2.0f * float(i);
             expect(same, "with the right result");
         }
+    }
+
+    // The page that crashed Qwen3-VL-2B on a 4 GB card: 1920x2976 at patch 16,
+    // merge 2 (5580 image tokens), 4096 new tokens requested.
+    {
+        core_vlm_fit::cost c;
+        c.pixels_per_patch = 16.0 * 16.0;
+        c.pixels_per_token = 32.0 * 32.0;
+        c.encoder_per_patch = core_vlm_fit::encoder_bytes_per_patch(1024, 4096);
+        c.decoder_per_token = core_vlm_fit::decoder_bytes_per_token(28, 8 * 128, 2, 2048, 6144);
+        c.kv_per_token = 2.0 * 28 * 8 * 128 * 2;
+        c.fixed_tokens = 64 + 4096;
+        const long long page = 1920LL * 2976, min_px = 65536;
+        const double need = core_vlm_fit::estimate(c, (double)page);
+        expect(need > 2e9 && need < 5e9, "the page is estimated at a few GB");
+        expect(core_vlm_fit::fit_pixels(c, page, min_px, 0) == page, "an unknown budget leaves the page alone");
+        expect(core_vlm_fit::fit_pixels(c, page, min_px, size_t(16e9)) == page, "a page that fits is unchanged");
+        const size_t budget = size_t(1.5e9);
+        const long long fitted = core_vlm_fit::fit_pixels(c, page, min_px, budget);
+        expect(fitted < page && fitted >= min_px, "a short budget lowers the page within [min, max]");
+        expect(core_vlm_fit::estimate(c, (double)fitted) <= core_vlm_fit::kHeadroom * budget,
+               "the lowered page fits the budget with headroom");
+        expect(core_vlm_fit::estimate(c, fitted * 1.02) > core_vlm_fit::kHeadroom * budget,
+               "and is close to the largest page that does");
+        expect(core_vlm_fit::fit_pixels(c, page, min_px, size_t(1e6)) == min_px,
+               "a budget below even min_pixels gives min_pixels");
+        expect(core_vlm_fit::retry_pixels(page, min_px) == (long long)(0.6 * page), "a retry uses 60% of the pixels");
+        expect(core_vlm_fit::retry_pixels(80000, min_px) == 0, "no retry below min_pixels");
+        expect(core_vlm_fit::device_budget(cpu) == 0, "the CPU backend is not fitted");
     }
 
     ggml_backend_sched_free(sched);

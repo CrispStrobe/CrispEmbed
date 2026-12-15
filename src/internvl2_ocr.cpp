@@ -23,6 +23,7 @@
 #include "image_preprocess.h"
 #include "crispembed_diff.h"
 #include "core/sched_fit.h"
+#include "core/vlm_fit.h"
 #include "core/gguf_loader.h"
 #include "core/bpe.h"
 
@@ -1789,6 +1790,30 @@ const char * internvl2_ocr_recognize_raw(internvl2_ocr_context * ctx, const uint
         int tile_px = cfg.image_size * cfg.image_size; // 448*448 = 200704
         int max_tiles = std::max(1, max_px / tile_px);
         cfg.max_dynamic_patch = std::min(cfg.max_dynamic_patch, max_tiles);
+    }
+    // Fit the tile count to the GPU's free memory (core/vlm_fit.h); the
+    // thumbnail tile is counted as one more.
+    {
+        auto & in = ctx->ctx;
+        const auto & lh = in.m.lhp;
+        const double tile_px = (double)cfg.image_size * cfg.image_size;
+        const int kv_dim = (int)(lh.head_dim * lh.num_key_value_heads);
+        core_vlm_fit::cost c;
+        c.pixels_per_patch = tile_px / std::max(1u, vhp.n_patches);
+        c.pixels_per_token = tile_px / std::max(1u, in.m.php.n_merged_tokens);
+        c.encoder_per_patch = core_vlm_fit::encoder_bytes_per_patch((int)vhp.hidden_size, (int)vhp.intermediate_size);
+        c.decoder_per_token = core_vlm_fit::decoder_bytes_per_token((int)lh.num_hidden_layers, kv_dim, 2,
+                                                                    (int)lh.hidden_size, (int)lh.intermediate_size);
+        c.kv_per_token = 2.0 * lh.num_hidden_layers * kv_dim * 2;
+        c.fixed_tokens = 64.0 + ctx->max_tokens;
+        size_t reusable = in.sched ? ggml_backend_sched_get_buffer_size(in.sched, in.backend) : 0;
+        if (in.kvc.buf) reusable += ggml_backend_buffer_get_size(in.kvc.buf);
+        const long long tiles_px = (long long)((cfg.max_dynamic_patch + 1) * tile_px);
+        const long long fitted = core_vlm_fit::fit_and_report("internvl2_ocr", c, tiles_px, (long long)(2 * tile_px),
+                                                              core_vlm_fit::device_budget(in.backend, reusable));
+        if (fitted < tiles_px)
+            cfg.max_dynamic_patch = std::max(1, std::min(cfg.max_dynamic_patch, (int)(fitted / tile_px) - 1));
+        cfg.min_dynamic_patch = std::min(cfg.min_dynamic_patch, cfg.max_dynamic_patch);
     }
     cfg.use_thumbnail = true;
     for (int i = 0; i < 3; i++) {

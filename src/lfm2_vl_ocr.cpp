@@ -2145,6 +2145,12 @@ static bool generate(ctx & c, const float * image_embeds, int n_image_tokens, in
     // both decode bugs, and it needs no KV cache allocation.
     bool use_kv = !core_env::explicitly_off("LFM2_VL_KV_CACHE");
     bool kv_ok = use_kv && alloc_kv_cache(c, n_prompt_tokens + max_new_tokens);
+    if (use_kv && !kv_ok) {
+        // Out of memory: full recompute would need a larger graph still.
+        fprintf(stderr, "[lfm2_vl] not generating without a KV cache\n");
+        core_sched::note_failure();
+        return false;
+    }
 
     // Init conv state
     init_conv_state(c);

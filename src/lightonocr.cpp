@@ -9,6 +9,7 @@
 #include "lightonocr_test.h"
 #endif
 #include "core/sched_fit.h"
+#include "core/vlm_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "ggml.h"
@@ -227,6 +228,7 @@ static bool alloc_kv_cache(context & ctx, int max_seq) {
     ctx.kvc.buf = ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, ctx.backend);
     if (!ctx.kvc.buf) {
         fprintf(stderr, "lightonocr: KV cache alloc failed (max_seq=%d)\n", max_seq);
+        core_sched::note_failure();
         ggml_free(ctx.kvc.ctx);
         ctx.kvc.ctx = nullptr;
         return false;
@@ -1599,7 +1601,30 @@ std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int 
             return "";
         }
     } else {
-        img = preprocess_image(rgb_data, width, height, ctx.m.patch_size, ctx.m.image_size, &ph, &pw);
+        // Fit the longest side to the GPU's free memory (core/vlm_fit.h).
+        int max_side = (int)ctx.m.image_size;
+        {
+            const auto & m = ctx.m;
+            const double ps = (double)m.patch_size, ms = (double)m.spatial_merge_size;
+            const int kv_dim = (int)(m.lm_head_dim * m.lm_kv_heads);
+            core_vlm_fit::cost c;
+            c.pixels_per_patch = ps * ps;
+            c.pixels_per_token = ps * ps * ms * ms;
+            c.encoder_per_patch = core_vlm_fit::encoder_bytes_per_patch((int)m.vis_dim, (int)m.vis_inter);
+            c.decoder_per_token =
+                core_vlm_fit::decoder_bytes_per_token((int)m.lm_layers, kv_dim, 2, (int)m.lm_dim, (int)m.lm_inter);
+            c.kv_per_token = 2.0 * m.lm_layers * kv_dim * 2;
+            c.fixed_tokens = 32.0 + (max_tokens > 0 ? max_tokens : 2048);
+            const double scale = std::min(1.0, (double)max_side / std::max(width, height));
+            const long long page_px = (long long)(scale * width * scale * height);
+            size_t reusable = ctx.sched ? ggml_backend_sched_get_buffer_size(ctx.sched, ctx.backend) : 0;
+            if (ctx.kvc.buf) reusable += ggml_backend_buffer_get_size(ctx.kvc.buf);
+            const long long fitted =
+                core_vlm_fit::fit_and_report("lightonocr", c, page_px, (long long)(ps * ps * ms * ms * 16),
+                                             core_vlm_fit::device_budget(ctx.backend, reusable));
+            if (fitted < page_px) max_side = std::max(28, (int)(max_side * std::sqrt((double)fitted / page_px)));
+        }
+        img = preprocess_image(rgb_data, width, height, ctx.m.patch_size, max_side, &ph, &pw);
     }
     test_emit(ctx, "pixel_values", img);
     int n_patches = ph * pw;

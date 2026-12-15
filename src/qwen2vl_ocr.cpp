@@ -27,6 +27,7 @@
 
 #include "qwen2vl_ocr.h"
 #include "core/sched_fit.h"
+#include "core/vlm_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "crispembed_diff.h"
@@ -1723,6 +1724,7 @@ static bool alloc_kv_cache(context & ctx, int max_seq) {
     ctx.kvc.buf = ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, ctx.backend);
     if (!ctx.kvc.buf) {
         fprintf(stderr, "qwen2vl_ocr: KV cache allocation failed (max_seq=%d)\n", max_seq);
+        core_sched::note_failure();
         free_kv_cache(ctx);
         return false;
     }
@@ -3367,6 +3369,13 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     const bool no_kv_cache =
         ctx.is_mineru25_pro ? core_env::on("CRISPEMBED_NO_KV_CACHE") : core_env::on("CRISPEMBED_NO_KV_CACHE");
     bool pre_alloc_ok = !no_kv_cache && alloc_kv_cache(ctx, n_prompt_tokens + max_new_tokens);
+    if (!no_kv_cache && !pre_alloc_ok) {
+        // Out of device memory. Going on without the cache recomputes the whole
+        // sequence per token in a still larger graph, which is what aborted
+        // ggml; the caller retries the page smaller instead (core/vlm_fit.h).
+        fprintf(stderr, "qwen2vl_ocr: not generating without a KV cache\n");
+        return false;
+    }
 
     // ── Prefill: full forward pass, extract KV cache ──
     llm_result prefill = {};
@@ -4640,39 +4649,77 @@ const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t 
         cfg.std[i] = vhp.image_std[i];
     }
 
-    image_preproc::result pp;
-    const bool preprocessed =
-        ctx->inner.is_teleocr        ? qwen2vl_ocr::preprocess_teleocr(pixel_bytes, height, width, channels, cfg, pp)
-        : ctx->inner.is_mineru25_pro ? mineru25_profile::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp)
-                                     : image_preproc::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp);
-    if (!preprocessed) {
-        fprintf(stderr, "qwen2vl_ocr: image preprocessing failed\n");
-        return nullptr;
-    }
-#ifdef CRISPEMBED_TELEOCR_TESTING
-    qwen2vl_ocr::observe(ctx->inner, "input_patches", pp.patches.data(), pp.patches.size(), pp.row_dim);
-    const float grid[] = { (float)pp.grid_thw[0], (float)pp.grid_thw[1], (float)pp.grid_thw[2] };
-    qwen2vl_ocr::observe(ctx->inner, "image_grid", grid, 3, 3);
-#endif
-    if (dbg_t) {
-        fprintf(stderr, "  [time] preprocess %lldms\n", qwen2vl_ocr::qwen_ms_since(t0));
+    // Fit the page to the GPU's free memory before encoding it, and retry
+    // smaller if an allocation still fails (core/vlm_fit.h). MinerU's
+    // processor is pinned and keeps its own budget.
+    const bool fit_memory = !ctx->inner.is_mineru25_pro;
+    if (fit_memory) {
+        auto & in = ctx->inner;
+        const auto & lh = in.m.lhp;
+        const double ps = (double)vhp.spatial_patch_size, ms = (double)vhp.spatial_merge_size;
+        const int head_dim =
+            lh.head_dim ? (int)lh.head_dim : (int)(lh.hidden_size / std::max(1u, lh.num_attention_heads));
+        const int kv_dim = head_dim * (int)lh.num_key_value_heads;
+        const int kv_elem = in.is_teleocr ? 4 : 2; // alloc_kv_cache's cache type
+        core_vlm_fit::cost c;
+        c.pixels_per_patch = ps * ps;
+        c.pixels_per_token = ps * ps * ms * ms;
+        c.encoder_per_patch = core_vlm_fit::encoder_bytes_per_patch((int)vhp.hidden_size, (int)vhp.intermediate_size);
+        c.decoder_per_token = core_vlm_fit::decoder_bytes_per_token((int)lh.num_hidden_layers, kv_dim, kv_elem,
+                                                                    (int)lh.hidden_size, (int)lh.intermediate_size);
+        c.kv_per_token = 2.0 * lh.num_hidden_layers * kv_dim * kv_elem;
+        c.fixed_tokens = (double)ctx->prompt_ids.size() + 64 + qwen2vl_ocr_effective_max_tokens(ctx);
+        size_t reusable = in.sched ? ggml_backend_sched_get_buffer_size(in.sched, in.backend) : 0;
+        if (in.kvc.buf) reusable += ggml_backend_buffer_get_size(in.kvc.buf);
+        cfg.max_pixels = (int)core_vlm_fit::fit_and_report("qwen2vl_ocr", c, cfg.max_pixels, cfg.min_pixels,
+                                                           core_vlm_fit::device_budget(in.backend, reusable));
     }
 
-    fprintf(stderr, "qwen2vl_ocr: %dx%d → %dx%d, %d patches (%dx%d)\n", width, height, pp.resized_w, pp.resized_h,
-            pp.n_patches, pp.grid_thw[1], pp.grid_thw[2]);
-
-    if (const char * dp = getenv("CRISPEMBED_DUMP_PATCHES")) {
-        FILE * df = fopen(dp, "wb");
-        if (df) {
-            int hdr[4] = { pp.n_patches, (int)pp.patches.size() / pp.n_patches, pp.grid_thw[1], pp.grid_thw[2] };
-            fwrite(hdr, sizeof(int), 4, df);
-            fwrite(pp.patches.data(), sizeof(float), pp.patches.size(), df);
-            fclose(df);
-            fprintf(stderr, "qwen2vl_ocr: dumped patches to %s (%d x %d)\n", dp, hdr[0], hdr[1]);
+    for (;;) {
+        image_preproc::result pp;
+        const bool preprocessed = ctx->inner.is_teleocr
+                                      ? qwen2vl_ocr::preprocess_teleocr(pixel_bytes, height, width, channels, cfg, pp)
+                                  : ctx->inner.is_mineru25_pro
+                                      ? mineru25_profile::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp)
+                                      : image_preproc::preprocess_rgb(pixel_bytes, height, width, channels, cfg, pp);
+        if (!preprocessed) {
+            fprintf(stderr, "qwen2vl_ocr: image preprocessing failed\n");
+            return nullptr;
         }
-    }
+#ifdef CRISPEMBED_TELEOCR_TESTING
+        qwen2vl_ocr::observe(ctx->inner, "input_patches", pp.patches.data(), pp.patches.size(), pp.row_dim);
+        const float grid[] = { (float)pp.grid_thw[0], (float)pp.grid_thw[1], (float)pp.grid_thw[2] };
+        qwen2vl_ocr::observe(ctx->inner, "image_grid", grid, 3, 3);
+#endif
+        if (dbg_t) {
+            fprintf(stderr, "  [time] preprocess %lldms\n", qwen2vl_ocr::qwen_ms_since(t0));
+        }
 
-    return run_pipeline(ctx, pp, out_len);
+        fprintf(stderr, "qwen2vl_ocr: %dx%d → %dx%d, %d patches (%dx%d)\n", width, height, pp.resized_w, pp.resized_h,
+                pp.n_patches, pp.grid_thw[1], pp.grid_thw[2]);
+
+        if (const char * dp = getenv("CRISPEMBED_DUMP_PATCHES")) {
+            FILE * df = fopen(dp, "wb");
+            if (df) {
+                int hdr[4] = { pp.n_patches, (int)pp.patches.size() / pp.n_patches, pp.grid_thw[1], pp.grid_thw[2] };
+                fwrite(hdr, sizeof(int), 4, df);
+                fwrite(pp.patches.data(), sizeof(float), pp.patches.size(), df);
+                fclose(df);
+                fprintf(stderr, "qwen2vl_ocr: dumped patches to %s (%d x %d)\n", dp, hdr[0], hdr[1]);
+            }
+        }
+
+        const int failures_before = core_sched::failures();
+        const char * result = run_pipeline(ctx, pp, out_len);
+        if (result || !fit_memory || core_sched::failures() == failures_before) return result;
+        const long long next =
+            core_vlm_fit::retry_pixels((long long)pp.resized_w * pp.resized_h, (long long)cfg.min_pixels);
+        if (next == 0) return result;
+        fprintf(stderr, "qwen2vl_ocr: out of GPU memory at %dx%d; retrying at %.1f MP\n", pp.resized_w, pp.resized_h,
+                next / 1e6);
+        cfg.max_pixels = (int)next;
+        ctx->clear_last();
+    }
 }
 
 const char * qwen2vl_ocr_recognize(qwen2vl_ocr_context * ctx, const float * pixels, int width, int height,

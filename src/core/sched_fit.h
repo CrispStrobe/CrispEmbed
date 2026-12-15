@@ -53,11 +53,23 @@ inline fit_result check(ggml_backend_sched_t sched, ggml_cgraph * gf) {
     return r;
 }
 
+// Allocation failures seen on this thread. An engine compares the count
+// before and after a page to tell "out of device memory" (retry smaller,
+// core/vlm_fit.h) from other failures.
+inline int & failures() {
+    static thread_local int n = 0;
+    return n;
+}
+inline void note_failure() {
+    ++failures();
+}
+
 // Reserves the graph's compute buffers; false (with a message) when a device
 // cannot hold them. Clears tensor-backend pins, so re-pin before allocating.
 inline bool reserve(ggml_backend_sched_t sched, ggml_cgraph * gf, const char * what) {
     if (!ggml_backend_sched_reserve(sched, gf)) {
         std::fprintf(stderr, "%s: could not allocate the compute buffer\n", what);
+        note_failure();
         return false;
     }
     return true;
