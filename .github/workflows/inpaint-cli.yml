@@ -4,6 +4,7 @@ name: Inpainting CLI and image contracts
 # are validated by their PR, avoiding a second copy of each platform matrix.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
@@ -116,6 +117,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   changes:
+    if: github.event.pull_request.draft != true
     name: Select necessary CI
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -147,7 +149,7 @@ jobs:
     # was then cancelled by the next push. PRs run Linux/Windows; main pushes
     # and manual dispatch (workflow_dispatch on the PR branch) add macOS.
     needs: changes
-    if: needs.changes.outputs.inpaint_python == 'true'
+    if: "${{ (needs.changes.outputs.inpaint_python == 'true') && github.event.pull_request.draft != true }}"
     strategy:
       fail-fast: false
       matrix:
@@ -269,7 +271,7 @@ jobs:
 
   result:
     name: Inpainting result
-    if: always()
+    if: "${{ (always()) && github.event.pull_request.draft != true }}"
     needs: [changes, contracts]
     runs-on: ubuntu-latest
     timeout-minutes: 5

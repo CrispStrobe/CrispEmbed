@@ -1,0 +1,270 @@
+{
+ "schema": "crispembed.paddleocr_vl.hosted-precision.v1",
+ "commit": "2a066f38bd84298e6c4a66396812ff68fb9b72fb",
+ "reference_revision": "ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f",
+ "reference_repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+ "reference_versions": {
+  "torch": "2.9.0+cpu",
+  "torchvision": "0.24.0+cpu",
+  "transformers": "4.55.4",
+  "tokenizers": "0.21.4",
+  "numpy": "2.2.6",
+  "safetensors": "0.6.2",
+  "pillow": "13.0.0",
+  "einops": "0.8.1",
+  "huggingface_hub": "0.36.0",
+  "gguf": "0.17.1",
+  "sentencepiece": "0.2.1"
+ },
+ "max_new_tokens": 512,
+ "gated_arm": "default",
+ "provenance": {
+  "workflow": "paddleocr-vl.yml",
+  "run": 47207804883,
+  "commit": "2a066f38bd84298e6c4a66396812ff68fb9b72fb",
+  "suite_summary_sha256": "74c88eff890e34974dbf4cdd05a1b8d67f7972b74ad4b4920aab63ac990d01ca",
+  "source_sha256_manifest": {
+   "build/test-paddleocr-vl-stage-diff": "309d18715c44b64ae74b7b23e8bba42e4ab64696f7465594b01bf49161c51bd3",
+   "build/test-paddleocr-vl-run": "86b5dd9b7a5c3301143b8c38bea08f0ac0b6d5d26a10b87a3ac8ef0c04995a5a",
+   "src/qwen2vl_ocr.cpp": "21ce984e7b8ffe1452a292e899c5f6187a1591f4062070cdbdeba91877f96c09",
+   "src/qwen2vl_ocr.h": "928d545e38758c0ed47c60597e9269fa984f3157f1db357328a2fa0b005b663a",
+   "models/convert-paddleocr-vl-to-gguf.py": "2e9624450a7fe92f8aebb4d155509b47d6a9978ec1920b34a11d29f432f87ddc",
+   "tools/paddleocr_vl_validate.py": "e7096c3a3a01497b3c07d8ee2d169b3b5105271fbf822155c39b1e8f5aae8be5",
+   "tools/paddleocr_vl_suite.py": "81f7d41ad4629ef28a8b9cd08911cd7c06a6354be224ba024d89ec838b8a7547"
+  },
+  "gguf_sha256": {
+   "f32": "c5e94151ca9497ce165a97bd485964384210ec295a607672c13b88c6157fb103",
+   "f16": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3"
+  },
+  "budgets": {
+   "max_abs": 0.002,
+   "min_cos": 0.99999
+  },
+  "arms": {
+   "default": {
+    "gates": {},
+    "plain_greedy": true
+   },
+   "legacy": {
+    "gates": {
+     "CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "0",
+     "CRISPEMBED_PADDLEOCR_VL_PREPROC": "0",
+     "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS": "0"
+    },
+    "plain_greedy": true
+   },
+   "interp-pos": {
+    "gates": {
+     "CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1",
+     "CRISPEMBED_PADDLEOCR_VL_PREPROC": "0",
+     "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS": "0"
+    },
+    "plain_greedy": true
+   },
+   "original": {
+    "gates": {
+     "CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1",
+     "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1",
+     "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS": "0"
+    },
+    "plain_greedy": true
+   },
+   "original-exact-ops": {
+    "gates": {
+     "CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1",
+     "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1",
+     "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS": "1"
+    },
+    "plain_greedy": true
+   },
+   "original-legacy-template": {
+    "gates": {
+     "CRISPEMBED_PADDLEOCR_VL_INTERP_POS": "1",
+     "CRISPEMBED_PADDLEOCR_VL_PREPROC": "1",
+     "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS": "0",
+     "CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15": "0"
+    },
+    "plain_greedy": true
+   },
+   "default-production-decode": {
+    "gates": {},
+    "plain_greedy": false
+   }
+  }
+ },
+ "completed": true,
+ "arms": [
+  {
+   "name": "f16-cpu",
+   "dtype": "f16",
+   "arm": "default",
+   "gguf_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+   "cases": [
+    {
+     "id": "fox",
+     "exit": 0,
+     "ids_exact": true,
+     "input_ids_equal": true,
+     "first_completion_id_difference": null,
+     "text_exact": true,
+     "eos": true,
+     "capped": false,
+     "cer_vs_original": 0.0,
+     "wer_vs_original": 0.0,
+     "gold_cer": {
+      "native": 0.0,
+      "original": 0.0
+     },
+     "mean_confidence": 0.999111831188,
+     "plain_greedy": true,
+     "no_repeat_ngram_env": "0",
+     "runner_env_gates": {
+      "preproc": false,
+      "interp_pos": false,
+      "template_v15": "metadata"
+     },
+     "preprocessing_max_abs": 0.0,
+     "native_warm_median_ms": 14707.541455,
+     "python_warm_median_ms": 9061.52726700003,
+     "gguf_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+     "native_executable_sha256": "86b5dd9b7a5c3301143b8c38bea08f0ac0b6d5d26a10b87a3ac8ef0c04995a5a",
+     "report_sha256": "99df902a7d483bbe37e0cf296172945404d2c821753d1a9b70e728fc80963f36",
+     "stages_strict_pass": false,
+     "first_failed_stage_strict": "vis_layer_17",
+     "tokens": 17,
+     "reference_tokens": 17
+    },
+    {
+     "id": "german-line",
+     "exit": 0,
+     "ids_exact": true,
+     "input_ids_equal": true,
+     "first_completion_id_difference": null,
+     "text_exact": true,
+     "eos": true,
+     "capped": false,
+     "cer_vs_original": 0.0,
+     "wer_vs_original": 0.0,
+     "gold_cer": {
+      "native": 0.0,
+      "original": 0.0
+     },
+     "mean_confidence": 0.999779880047,
+     "plain_greedy": true,
+     "no_repeat_ngram_env": "0",
+     "runner_env_gates": {
+      "preproc": false,
+      "interp_pos": false,
+      "template_v15": "metadata"
+     },
+     "preprocessing_max_abs": 0.0,
+     "native_warm_median_ms": 11186.988474,
+     "python_warm_median_ms": 6873.631246999935,
+     "gguf_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+     "native_executable_sha256": "86b5dd9b7a5c3301143b8c38bea08f0ac0b6d5d26a10b87a3ac8ef0c04995a5a",
+     "report_sha256": "762d21dca1cdd8d24c042c624b271d4873e0b383753393513f3f94e6d9c8f645",
+     "stages_strict_pass": false,
+     "first_failed_stage_strict": "vis_layer_26",
+     "tokens": 18,
+     "reference_tokens": 18
+    },
+    {
+     "id": "japanese-print",
+     "exit": 0,
+     "ids_exact": true,
+     "input_ids_equal": true,
+     "first_completion_id_difference": null,
+     "text_exact": true,
+     "eos": true,
+     "capped": false,
+     "cer_vs_original": 0.0,
+     "wer_vs_original": 0.0,
+     "gold_cer": {
+      "native": 0.0,
+      "original": 0.0
+     },
+     "mean_confidence": 0.998240947723,
+     "plain_greedy": true,
+     "no_repeat_ngram_env": "0",
+     "runner_env_gates": {
+      "preproc": false,
+      "interp_pos": false,
+      "template_v15": "metadata"
+     },
+     "preprocessing_max_abs": 0.0,
+     "native_warm_median_ms": 15316.907944,
+     "python_warm_median_ms": 11650.469797999904,
+     "gguf_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+     "native_executable_sha256": "86b5dd9b7a5c3301143b8c38bea08f0ac0b6d5d26a10b87a3ac8ef0c04995a5a",
+     "report_sha256": "9b6c5002e55b89d67ffa9c0d3cb801c4f9db7e8f2658707731c1e2da80de01bc",
+     "stages_strict_pass": false,
+     "first_failed_stage_strict": "vis_layer_26",
+     "tokens": 43,
+     "reference_tokens": 43
+    },
+    {
+     "id": "fraktur-strip",
+     "exit": 0,
+     "ids_exact": true,
+     "input_ids_equal": true,
+     "first_completion_id_difference": null,
+     "text_exact": true,
+     "eos": true,
+     "capped": false,
+     "cer_vs_original": 0.0,
+     "wer_vs_original": 0.0,
+     "gold_cer": null,
+     "mean_confidence": 0.99591088295,
+     "plain_greedy": true,
+     "no_repeat_ngram_env": "0",
+     "runner_env_gates": {
+      "preproc": false,
+      "interp_pos": false,
+      "template_v15": "metadata"
+     },
+     "preprocessing_max_abs": 0.0,
+     "native_warm_median_ms": 16420.284174,
+     "python_warm_median_ms": 21886.343847000033,
+     "gguf_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+     "native_executable_sha256": "86b5dd9b7a5c3301143b8c38bea08f0ac0b6d5d26a10b87a3ac8ef0c04995a5a",
+     "report_sha256": "98ae17cac39a82366d546e5994ec9988beaa2e299c3057b0290103963c6ebf35",
+     "stages_strict_pass": false,
+     "first_failed_stage_strict": "vis_layer_26",
+     "tokens": 150,
+     "reference_tokens": 150
+    },
+    {
+     "id": "formula",
+     "exit": 0,
+     "ids_exact": true,
+     "input_ids_equal": true,
+     "first_completion_id_difference": null,
+     "text_exact": true,
+     "eos": true,
+     "capped": false,
+     "cer_vs_original": 0.0,
+     "wer_vs_original": 0.0,
+     "gold_cer": null,
+     "mean_confidence": 0.966555655003,
+     "plain_greedy": true,
+     "no_repeat_ngram_env": "0",
+     "runner_env_gates": {
+      "preproc": false,
+      "interp_pos": false,
+      "template_v15": "metadata"
+     },
+     "preprocessing_max_abs": 0.0,
+     "native_warm_median_ms": 12354.701968,
+     "python_warm_median_ms": 7893.766558999687,
+     "gguf_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+     "native_executable_sha256": "86b5dd9b7a5c3301143b8c38bea08f0ac0b6d5d26a10b87a3ac8ef0c04995a5a",
+     "report_sha256": "2f490659b449dac2dd123197cc53a368257d1b8a8a59adbd701ab33e672f0a51",
+     "stages_strict_pass": false,
+     "first_failed_stage_strict": "vis_layer_19",
+     "tokens": 23,
+     "reference_tokens": 23
+    }
+   ]
+  }
+ ]
+}

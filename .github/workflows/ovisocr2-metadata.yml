@@ -84,6 +84,7 @@ on:
   # Model-free controls only (every other job is dispatch-gated): run them when a
   # frozen native source pinned by the replay/large-input closures changes.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/ovisocr2-metadata.yml'
       - '.github/workflows/ovisocr2-native-replay.yml'
@@ -125,11 +126,11 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   vision:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'vision'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'vision') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-vision-audit.yml
   public:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'public'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'public') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-public-surfaces.yml
     with:
@@ -138,7 +139,7 @@ jobs:
       lighton_artifact_name: lightonocr3-format1-receipt-40046789339
       lighton_filename: lightonocr-3-0.8b-f16-experimental.gguf
   quality:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'quality'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'quality') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-quality.yml
     with:
@@ -146,7 +147,7 @@ jobs:
       original_run: ${{ inputs.original_run }}
       f16_host_control: ${{ inputs.quality_f16_control }}
   publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'publish'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'publish') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-publish.yml
     with:
@@ -156,24 +157,24 @@ jobs:
     secrets:
       HF_OVISOCR2_PUBLISH_TOKEN: ${{ secrets.HF_OVISOCR2_PUBLISH_TOKEN }}
   quant-raw:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'quant-raw'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'quant-raw') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-quant-raw-replay.yml
     with:
       precision: ${{ inputs.quality_phase }}
       candidate_run_id: ${{ inputs.candidate_run_id }}
   current-replay:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'current-replay'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'current-replay') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-large-inputs.yml
     with:
       only_frozen_control: true
   large-inputs:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'large-inputs'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'large-inputs') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-large-inputs.yml
   ovisocr3-publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-publish'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-publish') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr3-publish.yml
     with:
@@ -181,17 +182,17 @@ jobs:
     secrets:
       HF_OVISOCR3_PUBLISH_TOKEN: ${{ secrets.HF_OVISOCR3_PUBLISH_TOKEN }}
   ovisocr3-consumer:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-consumer'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-consumer') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr3-published-consumer.yml
     with:
       publication_run_id: ${{ inputs.native_run_id }}
   ovisocr3-native14:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-native14'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-native14') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr3-native14.yml
   ovisocr3-public:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-public'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-public') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr3-public-surfaces.yml
     with:
@@ -201,47 +202,47 @@ jobs:
       lighton_artifact_name: lightonocr3-format1-receipt-40046789339
       lighton_filename: lightonocr-3-0.8b-f16-experimental.gguf
   ovisocr3-quality:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-quality'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-quality') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr3-quality.yml
   ovisocr3-quality-f16:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-quality-f16'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-quality-f16') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr3-quality-f16.yml
   ovisocr3-reference:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-reference'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-reference') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr3-reference.yml
   ovisocr3-metadata:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-metadata'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'ovisocr3-metadata') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr3-metadata.yml
   position-quality:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'position-quality'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'position-quality') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-position-quality.yml
   position-replay:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'position-replay'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'position-replay') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-position-replay.yml
   position-probe:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'position-probe'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'position-probe') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-position-probe.yml
   attribution-2048:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'attribution-2048'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'attribution-2048') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-2048-attribution.yml
 
   moedern-original-1p5m:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-original-1p5m'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-original-1p5m') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/moedern-colbert-original.yml
     with:
       variant: '1.5M'
       convert_after_original: true
   migan-native:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'migan-native'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'migan-native') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/migan-native.yml
     with:
@@ -256,11 +257,11 @@ jobs:
       checkpoint_sha256: '8b82b2e82fc8e5a2e1f06827594aac1a5d66a9ca41e24199ddd969847788097f'
       model_gguf_sha256: 'b8fcefc3de7e04f96867b9d15bd84a2cf7e0c444d2925644a7e8b15081809c8b'
   migan-reference:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'migan-reference'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'migan-reference') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/migan-reference.yml
   ultrabert-scifact:
-    if: github.event_name == 'workflow_dispatch' && startsWith(inputs.phase, 'ultrabert-scifact-')
+    if: "${{ (github.event_name == 'workflow_dispatch' && startsWith(inputs.phase, 'ultrabert-scifact-')) && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ultrabert-scifact.yml
     with:
@@ -268,30 +269,30 @@ jobs:
       prepare_run: ${{ inputs.native_run_id }}
       prepare_sha: ${{ inputs.native_artifact_name }}
   ultrabert-rope:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'ultrabert-rope'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'ultrabert-rope') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ultrabert-rope.yml
   successor-wasm-rounding-controls:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-wasm-rounding-controls'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-wasm-rounding-controls') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/successor-wasm-rounding-controls.yml
   successor-wasm-trace:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-wasm-trace'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-wasm-trace') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/successor-wasm-trace.yml
   successor-apple-only:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-apple-only'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-apple-only') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/successor-apple-only.yml
     with:
       native_run: ${{ inputs.native_run_id }}
       corpus_run: ${{ inputs.candidate_run_id }}
   successor-corpus:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-corpus'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-corpus') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/successor-posformer-corpus.yml
   successor-consumer:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-consumer'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'successor-consumer') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/successor-assets.yml
     with:
@@ -299,34 +300,35 @@ jobs:
       wasm_run: ${{ inputs.original_run }}
       corpus_run: ${{ inputs.candidate_run_id }}
   final-integrated-v1:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'final-integrated-v1'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'final-integrated-v1') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-final-integrated-v1.yml
   preserve-evidence:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'preserve-evidence'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'preserve-evidence') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/preserve-ovis-evidence.yml
   first-ffn:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'first-ffn'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'first-ffn') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-ffn.yml
   weight-cache-reanalysis:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'weight-cache-reanalysis'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'weight-cache-reanalysis') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-weight-cache-reanalysis.yml
     with:
       source_run: ${{ inputs.native_run_id }}
   profile:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'profile'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'profile') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-profiling.yml
   consumer:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'consumer'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'consumer') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-published-consumer.yml
     with:
       precision: ${{ inputs.publish_precision }}
   controls:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -369,7 +371,7 @@ jobs:
           python tests/test_ovisocr2_weight_cache_reanalysis.py -v
           python tests/test_ovisocr2_ffn.py -v
   lighton-fixture:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'lighton-fixture'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'lighton-fixture') && github.event.pull_request.draft != true }}"
     needs: controls
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -418,7 +420,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
   metadata:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'metadata'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'metadata') && github.event.pull_request.draft != true }}"
     needs: controls
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -450,7 +452,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
   frontend:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'frontend'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'frontend') && github.event.pull_request.draft != true }}"
     needs: controls
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -485,7 +487,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
   model:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'model'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'model') && github.event.pull_request.draft != true }}"
     needs: controls
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -554,7 +556,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
   export:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'export'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'export') && github.event.pull_request.draft != true }}"
     needs: controls
     runs-on: ubuntu-24.04
     timeout-minutes: 50
@@ -601,66 +603,66 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
   replay:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'replay'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'replay') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-native-replay.yml
     with:
       preset: ${{ inputs.vision_preset }}
 
   josev-wheel-metadata:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-wheel-metadata'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-wheel-metadata') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/josev2b-wheel-metadata.yml
 
   josev-composed-build:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-composed-build'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-composed-build') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/josev2b-composed-build.yml
 
   josev-composed:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-composed'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-composed') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/josev2b-composed.yml
 
   josev-packed-build:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-packed-build'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-packed-build') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/josev2b-packed-build.yml
 
   systemone-api-build:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'systemone-api-build'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'systemone-api-build') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/systemone-api-build.yml
 
   systemone-consumers:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'systemone-consumers'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'systemone-consumers') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/systemone-consumers.yml
 
   josev-publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-publish'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'josev-publish') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/josev-publish.yml
     secrets:
       HF_PUBLISH_TOKEN: ${{ secrets.HF_PUBLISH_TOKEN }}
   moedern-native-v2:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-native-v2'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-native-v2') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/moedern-native-v2.yml
 
   moedern-unigram:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-unigram'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-unigram') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/moedern-unigram.yml
 
   moedern-text-composed:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-text-composed'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-text-composed') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/moedern-text-composed.yml
 
   moedern-public-consumers:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-public-consumers'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-public-consumers') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/moedern-public-consumers.yml
 
   moedern-publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-publish'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'moedern-publish') && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/moedern-publish.yml
     secrets:
       HF_PUBLISH_TOKEN: ${{ secrets.HF_PUBLISH_TOKEN }}
 
   final-integrated-v2:
-    if: github.event_name == 'workflow_dispatch' && inputs.phase == 'final-integrated-v2'
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.phase == 'final-integrated-v2') && github.event.pull_request.draft != true }}"
     needs: controls
     uses: ./.github/workflows/ovisocr2-final-integrated-v2.yml

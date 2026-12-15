@@ -92,6 +92,7 @@ on:
       - 'models/merge-llamacpp-gguf.py'
       - 'tests/test_mmproj_dispatch.py'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/got_ocr.cpp'
       - 'src/**ocr**'
@@ -148,7 +149,7 @@ jobs:
   # naming, special-token injection, temporal-patch concat, merge<->export
   # inverse; SmolVLM: q/k un-permute, fc1/fc2 inversion, patch flatten).
   mmproj-interop:
-    if: inputs.pcs_capture != true
+    if: "${{ (inputs.pcs_capture != true) && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -168,7 +169,7 @@ jobs:
 
   # Tier 0: schema + parser + guard unit tests. No binary, no network.
   smoke:
-    if: inputs.pcs_capture != true
+    if: "${{ (inputs.pcs_capture != true) && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -236,7 +237,7 @@ jobs:
 
   # Tier 1: HEAD-check every pinned HF artifact the manifest references.
   preflight:
-    if: inputs.pcs_capture != true
+    if: "${{ (inputs.pcs_capture != true) && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     needs: smoke
@@ -255,7 +256,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     needs: preflight
-    if: inputs.pcs_capture != true && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: "${{ (inputs.pcs_capture != true && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) && github.event.pull_request.draft != true }}"
     steps:
       - uses: actions/checkout@v4
         with: { submodules: recursive }
@@ -322,9 +323,7 @@ jobs:
   punct-parity:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    if: >-
-      inputs.pcs_capture != true && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'push')
+    if: "${{ (inputs.pcs_capture != true && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')) && github.event.pull_request.draft != true }}"
     steps:
       - uses: actions/checkout@v4
         with: { submodules: recursive }
@@ -452,6 +451,7 @@ jobs:
   # worse than the degraded input (measured with tesseract). See
   # tools/scan_cleanup_bench.py --fail-on-harm.
   scan-cleanup-noharm:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: smoke
@@ -479,11 +479,11 @@ jobs:
             --no-unpaper --fail-on-harm
 
   pcs-step-diff:
-    if: github.event_name == 'workflow_dispatch' && inputs.pcs_capture == true && inputs.pcs_step_diff == true
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.pcs_capture == true && inputs.pcs_step_diff == true) && github.event.pull_request.draft != true }}"
     uses: ./.github/workflows/pcs-step-diff.yml
 
   pcs-capture:
-    if: github.event_name == 'workflow_dispatch' && inputs.pcs_capture == true && inputs.pcs_step_diff != true
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.pcs_capture == true && inputs.pcs_step_diff != true) && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

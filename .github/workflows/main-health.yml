@@ -26,6 +26,7 @@ on:
       - 'tools/main_health_status.py'
       - 'tests/test_main_health_status.py'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     paths:
       - '.github/workflows/main-health.yml'
@@ -42,6 +43,7 @@ concurrency:
 
 jobs:
   controls:
+    if: github.event.pull_request.draft != true
     name: Recorded CI status controls
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -54,7 +56,7 @@ jobs:
 
   check:
     name: Recorded CI status
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: "${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.event.pull_request.draft != true }}"
     needs: controls
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -69,7 +71,7 @@ jobs:
         run: python tools/main_health_status.py
 
   licenses:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: "${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.event.pull_request.draft != true }}"
     name: model licences match upstream
     runs-on: ubuntu-latest
     timeout-minutes: 20

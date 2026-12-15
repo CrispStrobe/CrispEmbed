@@ -18,6 +18,7 @@ on:
       - 'docs/validation/native-spacy-w7-20261118/**'
       - '.github/workflows/spacy-linux-package.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'tools/spacy/distribution*.py'
       - 'tools/spacy/platform_distribution.py'
@@ -43,6 +44,7 @@ concurrency:
 
 jobs:
   package-controls:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

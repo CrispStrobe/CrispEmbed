@@ -1,6 +1,23 @@
 # CrispEmbed plan — open work (updated 3 December 2026)
 
 
+## PaddleOCR-VL-1.8 recognizer port — 3 December 2026
+
+Branch `feat/paddleocr-vl-1.8-20261203`; details in [docs/paddleocr-vl.md](docs/paddleocr-vl.md).
+Upstream `PaddlePaddle/PaddleOCR-VL-1.8@ca6cbfe0` keeps the 1.5/1.6 0.9B
+recognizer architecture (weights-only update; identical modeling, processor,
+tokenizer.json and chat template to 1.6). PP-DocLayoutV4 (the 1.8 layout model)
+is a separate model and out of scope here.
+
+| Boundary | State |
+| --- | --- |
+| Source audit | Three pre-existing native deviations from the upstream remote code, affecting every PaddleOCR-VL GGUF: (1) vision position embedding — original adds the 27×27 table bilinearly interpolated (`interpolate_pos_encoding=True`), native adds `packing_position_embedding[0..N-1]`; (2) preprocessing — original `smart_resize` has a <28 px proportional branch, half-to-even rounding, no clamps, Pillow bicubic; (3) 1.5+ template ends `"Assistant:\n"`, native always `"Assistant: "` (correct only for v1.0). |
+| Native changes | Gates (default-on only for `upstream-1.5` profile GGUFs) `CRISPEMBED_PADDLEOCR_VL_INTERP_POS`, `CRISPEMBED_PADDLEOCR_VL_PREPROC`; template from new GGUF key `paddleocr_vl.generation_prompt` (legacy GGUFs unchanged) with tri-state `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15`. Legacy paths kept. **Unverified until the hosted suite runs.** |
+| Evidence tooling | `tools/paddleocr_vl_validate.py` (original remote-code reference F32/CPU + decoded comparison), `test-paddleocr-vl-stage-diff` (all-stage crispembed-diff, 0.002/0.99999), `test-paddleocr-vl-run`, `tools/paddleocr_vl_suite.py`, `.github/workflows/paddleocr-vl.yml` (5 fixture cases × F32/F16 × 5 gate arms). |
+| Evidence | Run 47133630699: interpolated position embedding makes `vis_patch_embed` exact (7.6e-6); preprocessing bit-exact; ids/mRoPE exact; found two more deviations — raster patch order for vision RoPE/merger, and no SentencePiece dummy prefix in 1.5+ — now fixed (raster follows `PREPROC`; `tokenizer.ggml.add_space_prefix` metadata). Run 47144867703 (`fdbecd6c`): `original` arm identical to the original on 4/5 cases (F32+F16), japanese one newline token; gates-off default CER up to 0.44. Stage: all cos_min ≥ 0.99982, logits argmax equal, strict 0.002 first exceeded at vis_layer_6..8 → `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` (F32 tanh GELU, projector eps 1e-5). Run 47154131370: EXACT_OPS keeps decoded output unchanged and cuts stage error ~100× (merger 2.4e-2 → ≤1.3e-4, logits ≤2.2e-5, vis_layer_26 rel_rms ≤1e-5); remaining raw 0.002 flags are late vision layers only. |
+| Decision | Owner, 3 December 2026: (1) INTERP_POS+PREPROC+EXACT_OPS default-on only for GGUFs with converter marker `paddleocr_vl.runtime_profile=upstream-1.5` — implemented, legacy GGUFs unchanged, `=0` restores legacy; (2) `no_repeat_ngram`: A/B on long pages before deciding; (3) publish 1.8 F16 now, Q8/Q4 after the quant check. 1.6 run 47188544152: same 5/5 identity; gates off fraktur runaway (no EOS, CER 2.73). |
+| Pending | Profile build verified (run 47207804883: default 5/5 identical F32/F16, legacy arm reproduces old numbers). DONE: long-page `no_repeat_ngram` A/B (run 47208191319: n=0 identical to the original on two-column-page and historical-receipt; n=3 receipt gold CER 0.285 vs 0.035; n=8 0.043) — awaiting owner decision on a profile default of 0; Q8_0/Q4_K vs frozen F32 (then their publication); DONE: 1.8 F16 published (run 47223724134, Hub `b922e8c1`, sha `fc609369…`) + alias `paddleocr-vl-1.8` + SHA pin; separate owner decision on republishing 1.6. |
+
 ## Independent Paddle tiny reference — checkpoint blocked, 3 December 2026
 
 Current verified main is `88a82054c329e786a2c9713aea6d8216511a2c44`; completed

@@ -57,6 +57,7 @@ on:
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
@@ -116,6 +117,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   changes:
+    if: github.event.pull_request.draft != true
     name: Select necessary CI
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -143,7 +145,7 @@ jobs:
 
   build:
     needs: changes
-    if: needs.changes.outputs.wasm_embed == 'true'
+    if: "${{ (needs.changes.outputs.wasm_embed == 'true') && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -171,7 +173,7 @@ jobs:
 
   result:
     name: Embedding WASM result
-    if: always()
+    if: "${{ (always()) && github.event.pull_request.draft != true }}"
     needs: [changes, build]
     runs-on: ubuntu-latest
     timeout-minutes: 5

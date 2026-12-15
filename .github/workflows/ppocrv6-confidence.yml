@@ -11,6 +11,7 @@ on:
       - 'tools/ci-heavy/ppocrv6_confidence*.py'
       - '.github/workflows/ppocrv6-confidence.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/ppocrv6_ocr.*'
       - 'src/core/ctc_probability.h'
@@ -38,6 +39,7 @@ concurrency:
 
 jobs:
   model-free:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -70,7 +72,7 @@ jobs:
           if-no-files-found: warn
 
   capture:
-    if: github.event_name == 'workflow_dispatch' && inputs.capture
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.capture) && github.event.pull_request.draft != true }}"
     needs: model-free
     runs-on: ubuntu-latest
     timeout-minutes: 90

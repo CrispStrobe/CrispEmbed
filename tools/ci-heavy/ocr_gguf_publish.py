@@ -3,7 +3,8 @@
 
 Driven by .github/workflows/ocr-gguf-publish.yml. Everything model-specific lives
 in the protocol JSON (destination, upstream pins, converter, recipes, receipts,
-card text): docs/mineru25-pro-publication-v1.json, docs/teleocr-publication-v1.json.
+card text): docs/mineru25-pro-publication-v1.json, docs/teleocr-publication-v1.json,
+docs/paddleocr-vl-1.8-publication-v1.json.
 Every gate below the `publish` subcommand's Hub import is stdlib-only and runs
 before any credential, package or weight access:
 
@@ -34,7 +35,7 @@ FIXED_FILES = ("README.md", "LICENSE", "LICENSE-APACHE-2.0", "NOTICE", "UPSTREAM
                ".gitattributes")
 LICENSES = ("apache-2.0", "qwen-research", "oxr")
 ALLOWED_DESTINATIONS = {"cstr/MinerU2.5-Pro-2604-1.2B-GGUF", "cstr/TeleOCR-GGUF", "cstr/OXR-1.0-GGUF",
-                        "cstr/OXR-1.0-DFINE-layout-GGUF"}
+                        "cstr/OXR-1.0-DFINE-layout-GGUF", "cstr/paddleocr-vl-1.8-GGUF"}
 
 
 def require(ok, why):
@@ -321,7 +322,12 @@ def publish(cfg, variants, gguf_dir, notice_dir, out, source_commit):
         path = Path(gguf_dir) / name
         require(path.is_file() and path.stat().st_size > cfg.get("min_gguf_bytes", 3 * 10**8),
                 "missing or truncated GGUF: " + name)
-        files.append({"variant": v, "filename": name, "bytes": path.stat().st_size, "sha256": digest(path)})
+        sha = digest(path)
+        # Optional byte pin: the recipe's GGUF must be exactly the file the
+        # receipts qualified (protocols without the field are unchanged).
+        pinned = cfg["recipes"][v].get("qualified_sha256")
+        require(pinned is None or sha == pinned, f"{name} sha256 {sha} differs from qualified {pinned}")
+        files.append({"variant": v, "filename": name, "bytes": path.stat().st_size, "sha256": sha})
     readme = Path(notice_dir) / "UPSTREAM_README.md"
     up = cfg["upstream"]
     require(digest(readme) == up["readme"]["sha256"], "upstream model card differs")

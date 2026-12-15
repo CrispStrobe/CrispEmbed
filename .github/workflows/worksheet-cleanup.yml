@@ -10,6 +10,7 @@ on:
       - 'tests/test_ocr_render_artifacts.py'
       - '.github/workflows/worksheet-cleanup.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/scan_cleanup.*'
       - 'src/ocr_render.*'
@@ -31,6 +32,7 @@ jobs:
     # shared by every repo), so on pull requests this leg waited for hours and
     # was then cancelled by the next push. PRs run Linux/Windows; main pushes
     # and manual dispatch (workflow_dispatch on the PR branch) add macOS.
+    if: github.event.pull_request.draft != true
     strategy:
       fail-fast: false
       matrix:

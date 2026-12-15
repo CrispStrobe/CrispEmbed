@@ -17,6 +17,7 @@ on:
       - 'CMakeLists.txt'
       - '.github/workflows/ocr-render.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/ocr_render.*'
       - 'src/ocr_pdf_font.h'
@@ -40,6 +41,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   artifact-validation:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
