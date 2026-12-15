@@ -280,6 +280,17 @@
             "bca15bc7 OvisOCR2 GPU: T4 receipt, HISTORY/PERFORMANCE/PLAN; clang-format"
           ],
           "reason": "Additive default-off gate CRISPEMBED_QWEN35_OCR_GPU: new file src/qwen35_ocr_gpu.cpp (standard-ggml-op vision/decoder pipeline), linked into the same targets; qwen35_ocr.cpp only creates it when the gate is on (otherwise the graph decoder / decoder_cpu selection is unchanged); qwen35_vision.cpp gains vision_host_inputs(), a new function that vision_cpu does not call. Default and =0 paths unchanged."
+        },
+        {
+          "from_sha256": "369afe9e01613e60a26ae7a8f44e91e97f2c3993f3ecacf3ab813118db20fc79",
+          "to_sha256": "280b7f38dea588adabf25b1696f37ece33638166ba79288b1508b2cde2ddb944",
+          "to_blob": "8af23dab241e03f8a18e99998513bfac391fc568",
+          "recorded_at_commit": "7b722c23ab18636dfb8fd4c54797a338fcf64ffd",
+          "recorded": "2026-12-15",
+          "changed_by": [
+            "f812ab07ef54ba26c92ffeef0a005556f6079871 Bound VLM generation by the context, stop decode loops, and fail cleanly on oversized graphs"
+          ],
+          "reason": "fix/vlm-generation-bounds adds core_decode::repetition_guard to the greedy loop (CRISPEMBED_VLM_REPEAT_STOP, default 200, 0 disables) and the new stop value QWEN35_OCR_REPETITION = 5 (existing enum values unchanged). The guard never changes a token; it only ends generation once the tail is periodic (period <= 32) for >= 200 tokens and >= 8 periods. Replaying the guard over every frozen receipt's native_ids (q8, q8-q6, q4; both arms each; 248 ids, stop EOS) never triggers: longest periodic tail 38 tokens. Logits, selection, KV and all arithmetic are unchanged, so the receipts' outputs are reproduced exactly."
         }
       ]
     },
