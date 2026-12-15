@@ -57,6 +57,13 @@ A4 page at the reference size is about 15k patches. Evidence so far:
 | 2048 | pending (A1000 phase 6) | pending (A100 run) | opt-in (`_LARGE_IMAGES`) |
 | 4096 and up | deferred: needs more than 4 GB RAM for local tests | reference CER pending | not qualified |
 
+Vision attention memory grows with the square of the patch count. With the
+`both` preset on a 4 GB RTX A1000 (Vulkan), the vision compute buffer was
+64.7 MiB at about 900 patches and 187.5 MiB at 1936 (KV cache 115 MiB; card peak
+1847 and 2057 MiB). That extrapolates to about 0.8 GB at 4096 patches and about
+11 GB at an A4 page's ~15k. Flash attention for this vision tower saves little
+at or below 2048 patches; it is deferred until the bound rises beyond about 4k.
+
 ## Using the qualified F16 alias
 
 Use a compatible development build containing merged PR79 and an image within the

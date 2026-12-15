@@ -293,7 +293,7 @@ engine. Unset, empty and `0` leave these candidate paths disabled.
 |---|---|---|
 | `CRISPEMBED_VLM_REPEAT_STOP` | 200 | Greedy VLM decode loops stop once the generated tail repeats one token or a cycle of up to 32 tokens for this many tokens (and at least eight cycles). The guard never changes a token, so output that does not loop is unaffected. `0` disables it; values below 16 are raised to 16. Requests for more new tokens than the context holds are clamped with a warning either way. |
 | `CRISPEMBED_VLM_FIT_MEMORY` | on | Before encoding a page, the Qwen2-VL family (Qwen2/2.5/3-VL, PaddleOCR-VL, TeleOCR, olmOCR), LightOnOCR and InternVL2 estimate its GPU memory (vision activations, prefill activations, KV cache) from the model's sizes and lower the page's pixel budget, or InternVL2's tile count, until it fits the device's free memory, never below the reference minimum. The Qwen2-VL family also retries a page at 60% of its pixels when an allocation still fails. `0` keeps the reference budget; allocation failures then return an error. CPU backends are not fitted. |
-| `CRISPEMBED_GLM_OCR_MAX_PIXELS` | 9633792 | GLM-OCR's cap on the page's pixel count after resizing (the reference preprocessor's `longest_edge`). `glm_ocr_set_max_pixels()` overrides it per context. Independently, the page is shrunk further when the vision stage's measured compute buffer would not fit the device's free memory. |
+| `CRISPEMBED_GLM_OCR_MAX_PIXELS` | 1000000 | GLM-OCR's cap on the page's pixel count after resizing. The reference preprocessor's `longest_edge` is 9633792; set that for full resolution (see [GLM-OCR page size](#glm-ocr-page-size)). `glm_ocr_set_max_pixels()` overrides it per context. Independently, the page is shrunk further when the vision stage's measured compute buffer would not fit the device's free memory. |
 
 ### PaddleOCR-VL original-fidelity gates (`qwen2vl_ocr`)
 
@@ -340,6 +340,27 @@ Each budget is also settable per context through the C API (`qwen2vl_ocr_set_max
 | `CRISPEMBED_QWEN2VL_WINDOW_FLASH` | 0 | `1` runs those per-window blocks with flash attention instead of F32. Flash used less memory but moved a full A4 page's merger output to cosine 0.993 against the dense path and changed one table digit. |
 | `CRISPEMBED_VLM_RELEASE_COMPUTE` | 1 | The Qwen2-VL family frees the previous page's KV cache before encoding and rebuilds its scheduler after the vision stage, so the vision-sized compute buffer is not held while the KV cache is allocated and through decode. `0` keeps both. |
 | `CRISPEMBED_VLM_MEM_REPORT` | 0 | `1` prints weights, KV cache, compute buffers and the device's free memory per stage. |
+
+### GLM-OCR page size
+
+GLM-OCR defaults to a 1,000,000-pixel page, not the reference preprocessor's
+9,633,792. Vision attention grows with the square of the patch count, and on a
+4 GB RTX A1000 laptop GPU (Vulkan) full resolution cost about ten times the
+time for a similar mean CER. Measured on five pages (three synthetic A4 pages,
+two public-domain scans), greedy, 4096-token cap:
+
+| Page cap | CER en / de / table / real_en / real_de | Mean CER | Time, 5 pages | Peak VRAM, card total |
+|---|---|---|---|---|
+| 9,633,792 (reference; A4 at 19,824 patches) | 0 / .004 / .055 / .080 / .018 | .031 | 596 s | 3287 MiB |
+| 2,000,000 | 0 / .004 / .341 / .066 / .024 | — | 142 s | 2761 MiB |
+| 1,000,000 (default) | 0 / .006 / .081 / .062 / .025 | .035 | 62 s | 2547 MiB |
+
+At 2,000,000 the table page ended early: the model emitted its end token with a
+low score after 331 characters, so that row is not a trend. Five pages is a
+small sample from one device. Full resolution reads the table page better and
+the English scan worse. Revisit the default with a larger page set or on faster
+GPUs. Full resolution: `CRISPEMBED_GLM_OCR_MAX_PIXELS=9633792` or
+`glm_ocr_set_max_pixels(ctx, 9633792)`.
 
 ### Other OCR engines
 

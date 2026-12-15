@@ -210,8 +210,9 @@ void glm_ocr_free(glm_ocr_context * ctx);
 // here until 2026-08-25.
 void glm_ocr_set_max_tokens(glm_ocr_context * ctx, int max_tokens);
 // Cap on the page's pixel count after resizing; 0 (the default) uses
-// CRISPEMBED_GLM_OCR_MAX_PIXELS or the reference preprocessor's 9633792. The
-// page is shrunk further when the vision stage would not fit the device.
+// CRISPEMBED_GLM_OCR_MAX_PIXELS or 1,000,000 (the reference preprocessor's
+// cap is 9633792; pass it for full resolution). The page is shrunk further
+// when the vision stage would not fit the device.
 void glm_ocr_set_max_pixels(glm_ocr_context * ctx, long long max_pixels);
 const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, int w, int h, int ch, int * out_len);
 const char * glm_ocr_recognize(glm_ocr_context * ctx, const float * px, int w, int h, int * out_len);

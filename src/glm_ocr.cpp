@@ -2009,9 +2009,12 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
     // dynamic-resolution model — NOT fixed image_size×image_size.
     const int factor = (int)v.patch_size * (int)v.spatial_merge_size; // 28
     const double min_pixels = 12544.0;                                // preprocessor_config shortest_edge
-    // preprocessor_config longest_edge (9633792), the reference cap. Lower it
-    // per context (glm_ocr_set_max_pixels) or with CRISPEMBED_GLM_OCR_MAX_PIXELS.
-    double max_pixels = 9633792.0;
+    // Default 1,000,000 pixels, below the reference cap (preprocessor_config
+    // longest_edge, 9633792): on five test pages it matched full resolution's
+    // mean CER (.035 vs .031) at a tenth of the time (docs/environment-variables.md,
+    // "GLM-OCR page size", has the table). Full resolution per context (glm_ocr_set_max_pixels) or
+    // with CRISPEMBED_GLM_OCR_MAX_PIXELS=9633792.
+    double max_pixels = 1000000.0;
     if (ctx->max_pixels > 0) {
         max_pixels = (double)ctx->max_pixels;
     } else if (const char * e = std::getenv("CRISPEMBED_GLM_OCR_MAX_PIXELS")) {
