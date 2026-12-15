@@ -618,6 +618,8 @@ static const ModelHash k_model_hashes[] = {
       "c391d21782656e3cede0cfd9978bb2c8ca631141cfeadd3be443c75433416944" },
     { "https://huggingface.co/cstr/paddleocr-vl-1.6-GGUF/resolve/main/paddleocr-vl-1.6-q4_k.gguf",
       "b79cf7c5975ee41fa11ac6e0f2a704824630e4ae1c6ed7c5626bd30dbf20f969" },
+    { "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF/resolve/b922e8c1af97c449479d30786096c5d1362b0c13/paddleocr-vl-1.8-f16.gguf",
+      "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3" },
     { "https://huggingface.co/LiquidAI/LFM2.5-Encoder-230M-GGUF/resolve/main/LFM2.5-Encoder-230M-F16.gguf",
       "f097dbdb27c565b6f08cdbbfeb5d674ad7c205cfd1d8362f5415e243b2ec2e93" },
     { "https://huggingface.co/LiquidAI/LFM2.5-Encoder-230M-GGUF/resolve/main/LFM2.5-Encoder-230M-Q8_0.gguf",

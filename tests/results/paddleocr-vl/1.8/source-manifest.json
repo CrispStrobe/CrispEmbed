@@ -1,0 +1,129 @@
+{
+ "schema": "crispembed.paddleocr_vl.source-manifest.v1",
+ "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+ "revision": "ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f",
+ "revision_last_modified": "2026-12-03T07:53:57Z",
+ "captured": "2026-12-03",
+ "method": "Hugging Face tree API at the pinned revision; README.md fetched from resolve/<revision> and hashed locally",
+ "weights": {
+  "path": "model.safetensors",
+  "bytes": 1917255968,
+  "sha256": "f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61"
+ },
+ "readme": {
+  "bytes": 33333,
+  "sha256": "fa140e6b92812e1d967c47efd97e2187c54332bd6eb861ebd7ed91aa198e2b88"
+ },
+ "license": {
+  "declared": "apache-2.0",
+  "declared_in": "README.md front matter (license: apache-2.0) and the Apache-2.0 header of modeling_paddleocr_vl.py (Copyright (c) 2025 PaddlePaddle Authors)",
+  "license_file_present": false,
+  "notice_file_present": false,
+  "note": "resolve/<revision>/LICENSE and /NOTICE return 404; the card links a ./LICENSE badge that does not exist. The card also carries two upstream TODO comments (license string spelling and base_model), which do not change the declared license."
+ },
+ "files": [
+  {
+   "path": ".eval_results",
+   "bytes": 0,
+   "git_oid": "0bb41661bd99d811b9155d6d94adbe15aa0ac5b0"
+  },
+  {
+   "path": ".gitattributes",
+   "bytes": 1570,
+   "git_oid": "52373fe24473b1aa44333d318f578ae6bf04b49b"
+  },
+  {
+   "path": "README.md",
+   "bytes": 33333,
+   "git_oid": "4d9cce1282ff77f0a6788eb79489c1d6a54fc005"
+  },
+  {
+   "path": "added_tokens.json",
+   "bytes": 25435,
+   "git_oid": "c08f034f85f711680bc8f8f45353e2057fafb099"
+  },
+  {
+   "path": "args.json",
+   "bytes": 32540,
+   "git_oid": "9834c506cd381cc64bebaca37ec2b846e22bbc49"
+  },
+  {
+   "path": "chat_template.jinja",
+   "bytes": 1474,
+   "git_oid": "d8b8c271d7a7245d4937098f53aa372cff3dba70"
+  },
+  {
+   "path": "config.json",
+   "bytes": 2059,
+   "git_oid": "f11966ef00420bf924f98667625da2fd15f17ba3"
+  },
+  {
+   "path": "configuration_paddleocr_vl.py",
+   "bytes": 8104,
+   "git_oid": "a8fd139287293301b287db6dfdaac21d7ad1a236"
+  },
+  {
+   "path": "generation_config.json",
+   "bytes": 133,
+   "git_oid": "88bae2e3665ca9c8c68085dc2714d0ede6c51c5b"
+  },
+  {
+   "path": "image_processing_paddleocr_vl.py",
+   "bytes": 25032,
+   "git_oid": "f7e28fd3c1971331581f73d573b9c4a2a4ce7a58"
+  },
+  {
+   "path": "inference.yml",
+   "bytes": 43,
+   "git_oid": "2ab6216567e8b4a7253f96d4bf4865787d0bca1b"
+  },
+  {
+   "path": "model.safetensors",
+   "bytes": 1917255968,
+   "git_oid": "230245814e10599f1671bbd3ee300defc822a6a3",
+   "lfs_sha256": "f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61"
+  },
+  {
+   "path": "modeling_paddleocr_vl.py",
+   "bytes": 110957,
+   "git_oid": "1e76db41ef6c4fb8316c1c30480f1e8e28aa7299"
+  },
+  {
+   "path": "preprocessor_config.json",
+   "bytes": 641,
+   "git_oid": "d873cd63d04d9e6243999759fc30f7752dab3222"
+  },
+  {
+   "path": "processing_paddleocr_vl.py",
+   "bytes": 12253,
+   "git_oid": "73c3faeff201555fc7b52709848e3c669419dbb1"
+  },
+  {
+   "path": "processor_config.json",
+   "bytes": 137,
+   "git_oid": "033053ac4d8b5de2e47884ce85a6b4939cc58e87"
+  },
+  {
+   "path": "special_tokens_map.json",
+   "bytes": 1152,
+   "git_oid": "3c4aec2f502327373e3524be6ac37ff9070dec8b"
+  },
+  {
+   "path": "tokenizer.json",
+   "bytes": 11189060,
+   "git_oid": "e42528d5cae447340ed0a3e403001c88fe9b0f17",
+   "lfs_sha256": "c8a215a59183d0d0781adc33bacd3ce6162716f7fd568fb30234a74d69803a7d"
+  },
+  {
+   "path": "tokenizer.model",
+   "bytes": 1614363,
+   "git_oid": "81e33aa7fdb8ef76fceb1a69f1997021f3056770",
+   "lfs_sha256": "34ef7db83df785924fb83d7b887b6e822a031c56e15cff40aaf9b982988180df"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "bytes": 186948,
+   "git_oid": "286bd16a75a6ac9fd696108726dc3abb0fa399a7"
+  }
+ ]
+}
