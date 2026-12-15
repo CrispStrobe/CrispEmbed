@@ -32,6 +32,7 @@
 
 #include "core/env_gate.h"
 #include "core/gpu_backend_pref.h"
+#include "core/vlm_fit.h"
 #include "qwen35_math.h"
 #include "ggml-alloc.h"
 #include "ggml-backend.h"
@@ -84,6 +85,7 @@ struct ggml_pipeline::impl {
                 *merger_down_b = nullptr;
     std::vector<uint8_t> meta;
     std::set<std::string> logged;
+    std::set<std::string> reported;
 
     ~impl() {
         if (sched) ggml_backend_sched_free(sched);
@@ -115,6 +117,10 @@ struct ggml_pipeline::impl {
     bool place(ggml_cgraph * gf, const char * kind) {
         ggml_backend_sched_reset(sched);
         if (!ggml_backend_sched_alloc_graph(sched, gf)) return false;
+        // CRISPEMBED_VLM_MEM_REPORT=1: compute buffers and state once per graph kind.
+        if (core_vlm_fit::mem_report_on() && reported.insert(kind).second)
+            core_vlm_fit::mem_report("qwen35_ocr", kind, sched, backend,
+                                     state_buf ? ggml_backend_buffer_get_size(state_buf) : 0);
         if (!logged.count(kind) &&
             (core_env::on("CRISPEMBED_QWEN35_OCR_GPU_LOG") || core_env::on("CRISPEMBED_QWEN35_OCR_GPU_STRICT"))) {
             logged.insert(kind);

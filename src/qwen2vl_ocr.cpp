@@ -1034,7 +1034,7 @@ teleocr_window_plan make_teleocr_window_plan(const int32_t * grid, const vision_
     const int merge = (int)vhp.spatial_merge_size;
     const int unit = merge * merge;
     const int h = grid[1] / merge, w = grid[2] / merge;
-    const int win = (int)vhp.window_size / (int)vhp.spatial_patch_size / merge;
+    const int win = std::max(1, (int)vhp.window_size / (int)vhp.spatial_patch_size / merge);
     for (int y = 0; y < h; y += win) {
         for (int x = 0; x < w; x += win) {
             const int start = (int)plan.patches.size();
@@ -1056,6 +1056,16 @@ teleocr_window_plan make_teleocr_window_plan(const int32_t * grid, const vision_
         for (int index : group.second) plan.restore[index] = grouped++;
     }
     return plan;
+}
+
+// Windowed vision blocks run window by window with flash attention, on patches
+// reordered into window order as the reference does. The dense path builds an
+// (N, N) mask and an (N, N, heads) score matrix for every windowed block, several
+// GB on a full page. Single images only; CRISPEMBED_QWEN2VL_WINDOW_MASK=1 keeps
+// the dense masked path for A/B comparisons.
+bool vision_windows_by_plan(const context & ctx, const int32_t * grid_thw) {
+    if (ctx.is_teleocr) return true;
+    return vision_uses_window(ctx.m.vhp) && grid_thw[0] == 1 && !core_env::on("CRISPEMBED_QWEN2VL_WINDOW_MASK");
 }
 
 struct vision_graph_result {
@@ -1105,12 +1115,13 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
     // Windowed attention (Qwen2.5-VL): a (n_patches, n_patches) additive mask
     // (0 within a window, -inf across windows), applied on non-fullatt blocks.
     const bool use_window = ctx.is_teleocr || vision_uses_window(vhp);
+    const bool by_plan = vision_windows_by_plan(ctx, grid_thw);
     std::unordered_set<int> fullatt(vhp.fullatt_block_indexes.begin(), vhp.fullatt_block_indexes.end());
     ggml_tensor * window_mask = nullptr;
     teleocr_window_plan window_plan;
     std::map<int, ggml_tensor *> window_groups;
     ggml_tensor * window_restore = nullptr;
-    if (ctx.is_teleocr) {
+    if (by_plan) {
         window_plan = make_teleocr_window_plan(grid_thw, vhp);
         for (const auto & group : window_plan.groups) {
             ggml_tensor * indices = ggml_new_tensor_1d(g, GGML_TYPE_I32, (int64_t)group.second.size());
@@ -1156,7 +1167,7 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
 
     ggml_set_name(x, "patch_embed_out");
     if (observing(ctx)) ggml_set_output(x);
-    if (ctx.is_teleocr) {
+    if (by_plan) {
         ggml_tensor * order = ggml_new_tensor_1d(g, GGML_TYPE_I32, n_patches);
         ggml_set_name(order, "teleocr_patch_order");
         ggml_set_input(order);
@@ -1243,7 +1254,7 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
 
         // Attention. Q/K/V are (head_dim, n_patches, n_heads).
         ggml_tensor * attn_out;
-        if (ctx.is_teleocr && !fullatt.count((int)il)) {
+        if (by_plan && !fullatt.count((int)il)) {
             auto gather_windows = [&](ggml_tensor * t, ggml_tensor * ids, int length) {
                 t = ggml_cont(g, ggml_permute(g, t, 0, 2, 1, 3)); // hd, heads, patches
                 t = ggml_reshape_2d(g, t, H, n_patches);
@@ -1980,7 +1991,8 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     host_rope rope;
     compute_vision_rope(rope, grid_thw, n_patches, head_dim, (int)ctx.m.vhp.spatial_merge_size, rope_merge_order);
     teleocr_window_plan window_plan;
-    if (ctx.is_teleocr) {
+    const bool by_plan = vision_windows_by_plan(ctx, grid_thw);
+    if (by_plan) {
         window_plan = make_teleocr_window_plan(grid_thw, ctx.m.vhp);
         host_rope reordered;
         reordered.cos_buf.resize(rope.cos_buf.size());
@@ -2027,7 +2039,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     if (!set_in("cos_in", rope.cos_buf.data(), rope.cos_buf.size() * sizeof(float))) return false;
     if (!set_in("sin_in", rope.sin_buf.data(), rope.sin_buf.size() * sizeof(float))) return false;
 
-    if (ctx.is_teleocr) {
+    if (by_plan) {
         if (!set_in("teleocr_patch_order", window_plan.patches.data(), window_plan.patches.size() * sizeof(int32_t)) ||
             !set_in("teleocr_window_restore", window_plan.restore.data(), window_plan.restore.size() * sizeof(int32_t)))
             return false;
@@ -2038,7 +2050,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     }
 
     // Qwen2.5-VL windowed attention mask (0 within a window, -inf across).
-    if (!ctx.is_teleocr && vision_uses_window(ctx.m.vhp)) {
+    if (!by_plan && vision_uses_window(ctx.m.vhp)) {
         std::vector<int32_t> win_id;
         compute_window_ids(grid_thw, (int)ctx.m.vhp.spatial_merge_size, (int)ctx.m.vhp.spatial_patch_size,
                            (int)ctx.m.vhp.window_size, win_id);
@@ -2574,7 +2586,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
         out.image_embeds = (float *)malloc((size_t)n_merged * out_dim * sizeof(float));
         ggml_backend_tensor_get(mout, out.image_embeds, 0, (size_t)n_merged * out_dim * sizeof(float));
 
-        if (ctx.is_teleocr) {
+        if (by_plan) {
             std::vector<float> natural((size_t)n_merged * out_dim);
             for (int u = 0; u < n_merged; ++u) {
                 std::copy_n(out.image_embeds + (size_t)u * out_dim, out_dim,
