@@ -3,6 +3,7 @@
 
 #include "ggml-backend.h"
 
+#include <cctype>
 #include <cstdio>
 #include <filesystem>
 #include <string>
@@ -44,7 +45,10 @@ bool already_registered(const std::string & backend) {
         if (a.size() != b.size()) continue;
         bool same = true;
         for (size_t k = 0; k < a.size(); ++k) {
-            if (tolower((unsigned char)a[k]) != tolower((unsigned char)b[k])) { same = false; break; }
+            if (tolower((unsigned char)a[k]) != tolower((unsigned char)b[k])) {
+                same = false;
+                break;
+            }
         }
         if (same) return true;
     }
@@ -76,7 +80,9 @@ int load_file(const fs::path & file) {
 #endif
     ggml_backend_reg_t reg = ggml_backend_load(file.u8string().c_str());
     if (!reg) {
-        fprintf(stderr, "crispembed: backend module %s was not loaded (driver missing, unsupported GPU, or built for another ggml)\n",
+        fprintf(stderr,
+                "crispembed: backend module %s was not loaded (driver missing, unsupported GPU, or built for another "
+                "ggml)\n",
                 name.c_str());
         return 0;
     }
@@ -100,7 +106,8 @@ int load(const char * path) {
     }
     std::vector<fs::path> modules;
     for (const auto & entry : fs::directory_iterator(p, ec)) {
-        if (entry.is_regular_file(ec) && is_module_name(entry.path().filename().string())) modules.push_back(entry.path());
+        if (entry.is_regular_file(ec) && is_module_name(entry.path().filename().string()))
+            modules.push_back(entry.path());
     }
     int loaded = 0;
     for (const auto & m : modules) loaded += load_file(m);
