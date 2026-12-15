@@ -25,6 +25,24 @@ s/page, same per-page CER, 4 of 5 pages byte-identical; GPU is now the default
 on discrete Vulkan. DBNet + Tesseract with the rotated boxes: mean synthetic DE
 CER 0.205 -> 0.197, the two-column page 0.681 -> 0.642, other pages unchanged.
 
+## PaddleOCR-VL-1.8 CPU (hosted, 4 threads) — 3 December 2026
+
+Warm median per request, native vs original PyTorch F32 on the same runner,
+run 47174665297 (`original` arm; the published profile default adds 2–6 %
+for EXACT_OPS). Output identical to the original on all cases.
+
+| case | native F32 s | original F32 s | native F16 s |
+| --- | ---: | ---: | ---: |
+| fox | 5.84 | 4.85 | 16.86 |
+| german-line | 4.59 | 3.78 | 12.91 |
+| japanese-print | 7.13 | 6.59 | 17.59 |
+| fraktur-strip | 11.85 | 13.05 | 19.01 |
+| formula | 5.24 | 4.38 | 14.23 |
+
+F16 is 2.5–3.2× slower than F32 on this CPU backend (no fast F16 matmul);
+quantized variants are not yet qualified. TODO: GPU/Metal timings and
+Q8_0/Q4_K quality against the frozen F32 reference.
+
 ## PP-OCR CTC probability measurements — 3 December 2026
 
 Frozen tiny CPU scalar/accepted-graph line and scalar/fused3-region authored and
