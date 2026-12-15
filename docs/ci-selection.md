@@ -24,9 +24,9 @@ guard test checks every tracked file that the filter drops selects no lane.
 | --- | --- |
 | Markdown, evidence receipts, other workflows, heavy/Kaggle/converter tooling | No run |
 | Other Python tooling and tests not run by these lanes | Selector and result checks only |
-| Reviewed inpaint Python helpers, controls or JSON contracts | Python contracts on Linux, macOS and Windows; no submodules, CMake or native build |
-| `src/inpaint*`, `src/migan.*`, `src/latent_inpaint*`, inpaint CLI source | Linux desktop build plus three-platform inpaint native/CLI contracts; no mobile, sibling, WASM or Rust package builds |
-| Inpaint native/CLI tests or the synthetic video harness | Three-platform inpaint native/CLI contracts |
+| Reviewed inpaint Python helpers, controls or JSON contracts | Python contracts on Linux and Windows (macOS too on `main` and dispatch); no submodules, CMake or native build |
+| `src/inpaint*`, `src/migan.*`, `src/latent_inpaint*`, inpaint CLI source | Linux desktop build plus inpaint native/CLI contracts (Linux and Windows on PRs, plus macOS on `main` and dispatch); no mobile, sibling, WASM or Rust package builds |
+| Inpaint native/CLI tests or the synthetic video harness | Inpaint native/CLI contracts (Linux and Windows on PRs, plus macOS on `main` and dispatch) |
 | UltraBERT API-log/Kaggle-harness Python run after the Linux build | Linux desktop build and model-free suite |
 | Other compiled sources on a PR (`src/` outside core, `examples/`, C/C++ under `tests/`/`tools/`) | Linux desktop build, model-free suite and the Windows MSVC leg; macOS when the file carries Apple/Metal compile-time markers |
 | The same compiled sources pushed to `main` | All ordinary lanes |
