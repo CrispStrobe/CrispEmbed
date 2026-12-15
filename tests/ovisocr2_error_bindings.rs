@@ -3,7 +3,7 @@ fn spec(model: &str) -> OcrStageSpec {
     OcrStageSpec { source_type: 0, engine: 14, model_a: model.into(), model_b: String::new(),
         cleanup: OcrCleanupSpec { enabled: false, ..Default::default() }, det_prob_threshold: 0.3,
         det_box_threshold: 0.5, det_target_short: 736, vlm_max_tokens: 0, vlm_prompt: String::new(),
-        min_chars: 0, min_confidence: 0.0 }
+        min_chars: 0, min_confidence: 0.0, ..Default::default() }
 }
 fn pipeline(stages: &[OcrStageSpec]) -> CrispOcrPipeline {
     CrispOcrPipeline::from_stages(false, None, None, None, None, None, None, stages, 2).unwrap()

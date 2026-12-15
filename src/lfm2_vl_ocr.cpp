@@ -28,6 +28,7 @@
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/gpu_backend_pref.h"
 #include "crispembed_diff.h"
 #include "core/no_repeat_ngram.h"
@@ -2550,11 +2551,9 @@ static bool load_model(ctx & c, const char * model_path, const char * mmproj_pat
     c.n_threads = n_threads;
 
     // License gate
-    if (!core_env::on("CRISPEMBED_ACCEPT_LFM_LICENSE")) {
-        fprintf(stderr, "[lfm2_vl] LFM2.5-VL is released under the LFM-1.0 license, which\n"
-                        "  includes a revenue cap for commercial use. Set the environment\n"
-                        "  variable CRISPEMBED_ACCEPT_LFM_LICENSE=1 to acknowledge this.\n"
-                        "  See: https://huggingface.co/LiquidAI/LFM2.5-VL-3B\n");
+    if (!core_license::require_load("lfm1.0", "[lfm2_vl] LFM2.5-VL",
+                                    "LFM Open License v1.0, includes a revenue cap for commercial use; see "
+                                    "https://huggingface.co/LiquidAI/LFM2.5-VL-3B")) {
         return false;
     }
 

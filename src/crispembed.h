@@ -260,6 +260,42 @@ CRISPEMBED_API const char * crispembed_resolve_model_accepting(const char * arg,
 // download needs explicit acceptance (crispembed_resolve_model_accepting).
 CRISPEMBED_API int crispembed_model_license_info(const char * name, const char ** out_name, const char ** out_spdx,
                                                  const char ** out_card_url, const char ** out_display_name);
+// Load-time licence acceptance. Engines whose weights carry a restricted
+// licence refuse to load them — from the registry, the cache, an explicit
+// local path, a pipeline stage or the CLI — until it is acknowledged:
+//   qwen-research            TeleOCR, Qwen2.5-VL-3B derivatives (qwen2vl-3b,
+//                            nanonets-ocr-s, uni-mumer-qwen2.5-vl-3b), Marker
+//   tongyi-qianwen-research  GOT-OCR2
+//   lfm1.0                   LFM2-VL
+//   oxr                      OXR-1.0 OCR / D-FINE layout / document route
+//   cc-by-nc-4.0             Jina OCR v1 (and CC BY-NC metadata), Transcoda
+//   cc-by-nc-sa-3.0          PosFormer (CROHME)
+// A load is accepted when crispembed_accept_model_license(tag) was called in
+// this process, or when the licence's acknowledgement variable is on
+// (CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE, _TONGYI_QIANWEN_LICENSE,
+// _LFM_LICENSE, _OXR_LICENSE, _CC_BY_NC_LICENSE for every cc-by-nc* tag).
+// Download acceptance (--accept-license, CRISPEMBED_ACCEPT_LICENSE,
+// crispembed_resolve_model_accepting) does not cover loading. A refused load
+// prints the licence and these options; the OCR pipeline reports it through
+// crispembed_ocr_pipeline_last_error. Engine feature gates such as
+// CRISPEMBED_TELEOCR=1 still apply separately.
+//
+// crispembed_accept_model_license records the user's consent to exactly one
+// tag for the rest of the process (crispembed_resolve_model_accepting does
+// not). NULL, "", "all" and "*" are refused. Returns 1 when recorded, else 0.
+// Thread-safe; call before the load.
+CRISPEMBED_API int crispembed_accept_model_license(const char * spdx);
+// 1 when a load of weights under `spdx` is currently acknowledged by any of
+// the routes above, else 0. Never prompts.
+CRISPEMBED_API int crispembed_model_license_load_accepted(const char * spdx);
+// Withdraw every consent recorded by crispembed_accept_model_license
+// (environment variables are not changed). Contexts already loaded stay loaded.
+CRISPEMBED_API void crispembed_reset_model_license_acceptance(void);
+// The most recent load refusal on the CALLING thread (the message above), or
+// "" when none. crispembed_ocr_model_init clears it first, so after a NULL
+// return a non-empty value means the licence, not the file, stopped the load.
+// Valid until the next refusal on this thread.
+CRISPEMBED_API const char * crispembed_model_license_last_refusal(void);
 // Offline mode: when on, crispembed_resolve_model never touches the network —
 // it returns cached/local files only and fails with a message otherwise. Also
 // enabled by CRISPEMBED_OFFLINE=1 or a truthy HF_HUB_OFFLINE, even when
@@ -1526,11 +1562,35 @@ CRISPEMBED_API int crispembed_scan_cleanup_process_simple(void * ctx, const uint
 // Unlimited-OCR (v1) and Unlimited-OCR-2 share id 13; a variant-2 GGUF needs
 // CRISPEMBED_UNLIMITED_OCR2=1. MiniCPM-OCR needs CRISPEMBED_MINICPM_OCR=1 and
 // CRISPEMBED_QWEN35_OCR=1.
+#define CRISPEMBED_OCR_ENGINE_DBNET_TROCR 0
+#define CRISPEMBED_OCR_ENGINE_SURYA 1
+#define CRISPEMBED_OCR_ENGINE_GOT 2
+#define CRISPEMBED_OCR_ENGINE_GLM 3
+#define CRISPEMBED_OCR_ENGINE_QWEN2VL 4
+#define CRISPEMBED_OCR_ENGINE_INTERNVL2 5
+#define CRISPEMBED_OCR_ENGINE_TESSERACT 6
+#define CRISPEMBED_OCR_ENGINE_PARSEQ 7
+#define CRISPEMBED_OCR_ENGINE_DEEPSEEK_OCR2 8
+#define CRISPEMBED_OCR_ENGINE_PIX2STRUCT 9
+#define CRISPEMBED_OCR_ENGINE_GRANITE_VISION 10
+#define CRISPEMBED_OCR_ENGINE_LIGHTONOCR 11
+#define CRISPEMBED_OCR_ENGINE_QWEN3VL 12
 #define CRISPEMBED_OCR_ENGINE_UNLIMITED_OCR 13
+#define CRISPEMBED_OCR_ENGINE_UNIFIED 14
+#define CRISPEMBED_OCR_ENGINE_TESSERACT_FRAKTUR 15
+#define CRISPEMBED_OCR_ENGINE_PPOCRV6 16
+#define CRISPEMBED_OCR_ENGINE_EASYOCR 17
+#define CRISPEMBED_OCR_ENGINE_OLMOCR 18
+#define CRISPEMBED_OCR_ENGINE_LFM2_VL 19
+#define CRISPEMBED_OCR_ENGINE_QWEN35_OCR 20
+#define CRISPEMBED_OCR_ENGINE_OVISOCR2 21
+#define CRISPEMBED_OCR_ENGINE_OVISOCR3 22
 #define CRISPEMBED_OCR_ENGINE_MINICPM_OCR 23
 #define CRISPEMBED_OCR_ENGINE_TELEOCR 24
 #define CRISPEMBED_OCR_ENGINE_MINERU25_PRO 25
 #define CRISPEMBED_OCR_ENGINE_OXR 26
+// One past the highest assigned selector (append-only; grows with new engines).
+#define CRISPEMBED_OCR_ENGINE_COUNT 27
 
 /// One pipeline stage: engine + models + cleanup + engine params + accept-gate.
 typedef struct crispembed_ocr_stage {
@@ -1584,6 +1644,14 @@ CRISPEMBED_API void * crispembed_ocr_pipeline_init_stages(
     const char * truecase_model, // optional truecaser GGUF for post-OCR truecasing (NULL/"" = off)
     const char * tess_model_dir, // dir of tesseract-{lang} GGUFs for LID auto-select (NULL/"" = off)
     const crispembed_ocr_stage * stages, int n_stages, int n_threads);
+
+/// ABI probe for language bindings: returns sizeof(crispembed_ocr_stage) and,
+/// when `offsets` is non-NULL, writes offsetof() of its 22 members in
+/// declaration order (source_type .. page_segmentation; the nested `cleanup`
+/// struct counts as one member), at most n_offsets of them. A binding test compares its #[repr(C)]
+/// mirror with this, so a missing or reordered field fails a test instead of
+/// shifting every later field at run time. Loads nothing.
+CRISPEMBED_API size_t crispembed_ocr_stage_abi(size_t * offsets, int n_offsets);
 
 // ---------------------------------------------------------------------------
 // Punctuation Restoration — FireRedPunc / PCS

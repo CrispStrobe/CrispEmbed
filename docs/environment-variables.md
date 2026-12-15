@@ -397,7 +397,6 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_ACCEPT_BIOMETRIC` | value | unset | string | tuning / config | `examples/cli/model_mgr.cpp`, `examples/face_verify.py`, `src/crispembed.cpp` |  |
-| `CRISPEMBED_ACCEPT_LICENSE` | value | unset | value | tuning / config | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_ALLOW_UNPINNED_MODEL` | value | unset | path | tuning / config | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_BIENCODER_ROLES` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/main.cpp` |  |
 | `CRISPEMBED_CACHE_DIR` | set/value | unset | path | tuning / config | `examples/cli/main.cpp`, `examples/cli/model_mgr.cpp` | else |
@@ -407,7 +406,6 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_LIB` | value | unset | path | tuning / config | `examples/demo/demo.py`, `examples/face_verify.py` |  |
 | `CRISPEMBED_MODEL` | value | unset | path | tuning / config | `examples/demo/demo.py`, `examples/demo/demo.rs` |  |
 | `CRISPEMBED_NOMIC_V2_PREFIX` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/model_mgr.cpp` |  |
-| `CRISPEMBED_OFFLINE` | on | off | bool | default-off experimental / opt-in | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_ONESHOT_CPU` | value | unset | string | tuning / config | `examples/cli/main.cpp` | coordinator's — a default flip should come with a size/thread rule, not a blanket switch. |
 | `CRISPEMBED_PPOCRV6_ONESHOT_GPU` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp` |  |
 | `CRISPEMBED_SERVER_MAX_IMAGE_BYTES` | value | unset | int | tuning / config | `examples/server/server.cpp` |  |
@@ -422,7 +420,9 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_ACCEPT_LICENSE` | value | unset | value | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_LFM2_ENCODER_MODEL` | value | unset | path | tuning / config | `crispembed/tests/lfm2_encoder_live.rs` |  |
+| `CRISPEMBED_OFFLINE` | on/value | off | value | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_SYS_LIB_DIR` | value | unset | path | tuning / config | `crispembed-sys/build.rs` |  |
 
 ### adair
@@ -488,6 +488,11 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
+| `CRISPEMBED_ACCEPT_LFM_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
+| `CRISPEMBED_ACCEPT_OXR_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
+| `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE` | on/value | off | string | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/server/server.cpp`, `src/core/license_gate.h` |  |
+| `CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
 | `CRISPEMBED_ARCH_HPARAMS` | value | unset | value | tuning / config | `src/core/hparam_keys.h` |  |
 | `CRISPEMBED_BPE_LEGACY_WHITESPACE` | on/value | off | value | default-off experimental / opt-in | `src/core/bpe.h`, `src/marker.cpp`, `src/qwen2vl_ocr.cpp` +1 | prompt, while newline-free text is unaffected (1.000000). CRISPEMBED_BPE_LEGACY_WHITESPACE=1 restores the old behavior. |
 | `CRISPEMBED_C2PA_CERT` | value | unset | value | tuning / config | `src/core/image_out.cpp`, `src/core/image_out.h` |  |
@@ -635,7 +640,6 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE` | on | off | bool | default-off experimental / opt-in | `src/got_ocr.cpp` | Qianwen RESEARCH LICENSE: non-commercial, and no use of the model or its outputs to improve any other large language model. |
 | `CRISPEMBED_GOT_OCR_BENCH` | on | off | bool | debug | `src/got_ocr.cpp` |  |
 | `CRISPEMBED_GOT_OCR_DEBUG` | on | off | bool | debug | `src/got_ocr.cpp` |  |
 | `CRISPEMBED_GOT_OCR_DUMP_DIR` | value | unset | path | debug | `src/got_ocr.cpp` | diagnostic: pixels + ids |
@@ -778,13 +782,12 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_OXR_LICENSE` | on | off | bool | default-off experimental / opt-in | `src/layout_detect.cpp`, `src/oxr_document_api.cpp`, `src/oxr_layout_api.cpp` +1 | OXR License gate (Apache-2.0 plus additional terms, licenses/oxr-LICENSE), identical to src/oxr_ocr.cpp: every surface loading these weights. |
 | `CRISPEMBED_LAYOUT_DEBUG` | on | off | bool | debug | `src/layout_detect.cpp` | Backbone Verify stem weight is the folded version |
 | `CRISPEMBED_LAYOUT_DETECT_BENCH` | on | off | bool | debug | `src/layout_detect.cpp` |  |
 | `CRISPEMBED_LAYOUT_GPU_HP_MM` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/layout_detect.cpp` |  |
 | `CRISPEMBED_LAYOUT_GPU_PREC_F32` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/layout_detect.cpp` | heron/: regions equal CPU on 5/5 pages, the half-tile default added a German region); CRISPEMBED_LAYOUT_GPU_PREC_F32=0 / CRISPEMBED_LAYOUT_GPU_HP_MM=0 opt out. |
 | `CRISPEMBED_LAYOUT_VALPROJ_GPU` | value | unset | value | tuning / config | `src/layout_detect.cpp` |  |
-| `CRISPEMBED_OXR` | on/value | off | value | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/layout_detect.cpp` +4 | OXR License gate (Apache-2.0 plus additional terms, licenses/oxr-LICENSE), identical to src/oxr_ocr.cpp: every surface loading these weights. |
+| `CRISPEMBED_OXR` | on/value | off | value | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/main.cpp`, `examples/server/server.cpp` +5 | OXR License gate (Apache-2.0 plus additional terms, licenses/oxr-LICENSE), identical to src/oxr_ocr.cpp: every surface loading these weights. |
 | `CRISPEMBED_OXR_LAYOUT_DW_DIRECT` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/layout_detect.cpp` | GPU forwards default to the direct kernel (region-exact on Metal, faster); CRISPEMBED_OXR_LAYOUT_DW_DIRECT=0 restores im2col there. CPU default unchanged. |
 | `CRISPEMBED_OXR_LAYOUT_GPU` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/layout_detect.cpp` |  |
 | `CRISPEMBED_OXR_LAYOUT_GPU_HP_MM` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/layout_detect.cpp` | process-wide; an explicit GGML_METAL_PREC_F32_MM wins). Opt out with CRISPEMBED_OXR_LAYOUT_GPU_HP_MM=0 (mat-vec PREC_F32 route, ~2.5x slower). |
@@ -801,12 +804,6 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_LFM2_ENCODER` | off/on/set | mixed (see code) | bool | default-off experimental / opt-in | `crispembed/tests/lfm2_encoder_live.rs`, `src/lfm2_embed.cpp` | Added special tokens bypass byte-level pre-tokenization, exactly as in HF tokenizer.json. Split ordinary spans before BPE, preserving spaces. |
 | `CRISPEMBED_LFM2_F32_DOT` | on | off | bool | default-off experimental / opt-in | `src/lfm2_embed.cpp` |  |
 | `CRISPEMBED_LFM2_F32_MATMUL` | on | off | bool | default-off experimental / opt-in | `src/lfm2_embed.cpp` |  |
-
-### lfm2_vl_ocr
-
-| Variable | Kind | Default | Type | Status | Where | Hint |
-|---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_LFM_LICENSE` | on | off | bool | default-off experimental / opt-in | `src/lfm2_vl_ocr.cpp` | License gate |
 
 ### lighton4b_attention_block
 
@@ -998,7 +995,6 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/marker.cpp` +2 | TeleOCR's vision tower is under the Qwen RESEARCH LICENSE (docs/teleocr-license.md); the PDFium text mode loads no model and needs no acknowledgement. |
 | `CRISPEMBED_MARKER` | on | off | bool | default-off experimental / opt-in | `src/marker.cpp` |  |
 | `CRISPEMBED_MARKER_ARTIFACTS` | on | off | bool | default-off experimental / opt-in | `src/marker.cpp`, `src/marker_backend.cpp` |  |
 | `CRISPEMBED_MARKER_GLYPHLESS_TEXT` | on | off | bool | default-off experimental / opt-in | `src/marker.cpp`, `src/marker_backend.cpp` |  |
@@ -1014,7 +1010,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QWEN2VL_METAL_SPLIT_K` | on/value | off | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` | tiles keep it at 0.9996 (tests/results/mineru25/metal-m1). =0 restores ggml-metal's default kernels for either profile. |
 | `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` | value | unset | int | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_REF` | value | unset | path | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
-| `CRISPEMBED_TELEOCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/marker.cpp` +3 |  |
+| `CRISPEMBED_TELEOCR` | on/value | off | string | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/main.cpp`, `examples/server/server.cpp` +4 |  |
 | `CRISPEMBED_TELEOCR_GPU` | off/on/value | mixed (see code) | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_TELEOCR_METAL_F32_MATMUL` | off/value | ON (opt-out `=0`) | value | production default (opt-out) | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_TELEOCR_REUSE_DECODE_GRAPH` | on/value | off | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
@@ -1571,7 +1567,6 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE` | on | off | bool | default-off experimental / opt-in | `src/unlimited_ocr.cpp` | Jina OCR v1 weights are CC BY-NC 4.0 (docs/jina-ocr-license-gate.md). This loader gate also covers cached and local/direct C API loads. |
 | `CRISPEMBED_UNLIMITED_OCR2` | on | off | bool | default-off experimental / opt-in | `src/unlimited_ocr.cpp` | Unlimited-OCR-2 must not silently run v1 attention: its own gate is required. |
 | `CRISPEMBED_UNLIMITED_OCR2_FAST` | on | off | bool | default-off experimental / opt-in | `src/unlimited_ocr.cpp` |  |
 | `CRISPEMBED_UNLIMITED_OCR2_FORCE_IDS` | value | unset | value | tuning / config | `src/unlimited_ocr.cpp` |  |
