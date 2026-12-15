@@ -1361,6 +1361,8 @@ static llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool u
     const float rms_eps = lhp.rms_norm_eps;
     const int kv_repeat = nh / nkv;
     const int Lk = use_kv_cache ? (n_past + T) : T;
+    const char * layer_dump_dir = std::getenv("GLM_OCR_DUMP_LLM_LAYERS");
+    const bool keep_layers = !use_kv_cache || (layer_dump_dir && layer_dump_dir[0]);
 
     int sections[4] = { lhp.rope_sections[0], lhp.rope_sections[1], lhp.rope_sections[2], 0 };
 
@@ -1472,13 +1474,22 @@ static llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool u
         ffn = rmsnorm(ffn, ly.post_mlp_layernorm_w);
         x = ggml_add(g, x, ffn);
 
-        char name[64];
-        snprintf(name, sizeof(name), "llm_layer_%d", i);
-        ggml_set_name(x, name);
-        ggml_set_output(x);
-        lg.layer_outputs.push_back(x);
+        // Layer outputs are kept (not reused by the allocator) only where they
+        // are read: the uncached diff/dump path and GLM_OCR_DUMP_LLM_LAYERS.
+        // Kept on every prefill they cost T x D x 4 bytes per layer.
+        if (keep_layers) {
+            char name[64];
+            snprintf(name, sizeof(name), "llm_layer_%d", i);
+            ggml_set_name(x, name);
+            ggml_set_output(x);
+            lg.layer_outputs.push_back(x);
+        }
     }
 
+    // The cached (generation) path reads only the last token's logits, so
+    // project only that row: a 5000-token page prompt would otherwise need a
+    // T x vocab F32 buffer (1.2 GB).
+    if (use_kv_cache && T > 1) x = ggml_view_2d(g, x, D, 1, x->nb[1], (size_t)(T - 1) * x->nb[1]);
     x = rmsnorm(x, ctx.m.output_norm_w);
 
     if (ctx.m.lm_head_w) {
@@ -1548,7 +1559,7 @@ static bool run_cached_step(context & ctx, const int32_t * token_ids, int n_toke
         }
     } else {
         ggml_backend_sched_reset(ctx.sched);
-        if (!ggml_backend_sched_alloc_graph(ctx.sched, lg.gf)) {
+        if (!core_sched::alloc_graph(ctx.sched, lg.gf, "glm_ocr")) {
             fprintf(stderr, "glm_ocr: cached step alloc failed\n");
             ggml_free(lg.gctx);
             return false;
@@ -1679,8 +1690,8 @@ static bool run_cached_step(context & ctx, const int32_t * token_ids, int n_toke
 
     if (lg.logits_out) {
         last_logits_out.resize(V);
-        ggml_backend_tensor_get(lg.logits_out, last_logits_out.data(), (size_t)(T - 1) * V * sizeof(float),
-                                V * sizeof(float));
+        const size_t last_row = lg.logits_out->ne[1] > 1 ? (size_t)(T - 1) : 0; // last-row-only graph
+        ggml_backend_tensor_get(lg.logits_out, last_logits_out.data(), last_row * V * sizeof(float), V * sizeof(float));
         // Divergence tracing: append each step's last-token logits row.
         static const char * dump_logits = std::getenv("GLM_OCR_DUMP_LOGITS");
         if (dump_logits) {
