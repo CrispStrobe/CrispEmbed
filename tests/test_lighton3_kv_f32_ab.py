@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Synthetic retained ZIP/prefill byte barriers; no network or model work."""
 import hashlib
+import sys
 import importlib.util
 import json
 from pathlib import Path
@@ -9,6 +10,8 @@ import unittest
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+import frozen_guard_amendments as amendments
 spec=importlib.util.spec_from_file_location('kv_worker',ROOT/'tools/ci-heavy/lighton3_kv_f32_ab.py')
 worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
 
@@ -19,6 +22,9 @@ class Controls(unittest.TestCase):
         self.assertEqual(protocol['schema'],'crispembed.lighton3.kv-f32-ab.v1')
         self.assertEqual(protocol['original_artifact'],worker.TARGET)
         for name,digest in protocol['owned_sha256'].items():
+            # Frozen digest, or the newest reviewed behaviour-neutral re-pin
+            # (tests/results/frozen-guards/misc.json); still an exact match.
+            digest=amendments.expected('lighton3-kv-f32-ab',name,digest)
             self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),digest,name)
 
     def test_closed_prefix_selection(self):

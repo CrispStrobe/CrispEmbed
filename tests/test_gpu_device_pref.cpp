@@ -4,6 +4,7 @@
 // it checks that the discrete card wins, that CRISPEMBED_GPU_DEVICE selects
 // each device by index and by name, and that `--gpu-backend cpu` reports no
 // discrete GPU. No backend is initialised.
+#include "core/clean_exit.h"
 #include "core/gpu_backend_pref.h"
 
 #include <cstdio>
@@ -22,7 +23,7 @@ static void set_env(const char * name, const char * value) {
 #endif
 }
 
-int main() {
+static int crispembed_test_main() {
     int failures = 0, checks = 0;
     auto check = [&](bool ok, const char * message) {
         ++checks;
@@ -82,4 +83,8 @@ int main() {
 
     std::printf("%d/%d checks passed\n", checks - failures, checks);
     return failures ? 1 : 0;
+}
+
+int main() {
+    core_util::clean_exit(crispembed_test_main());
 }

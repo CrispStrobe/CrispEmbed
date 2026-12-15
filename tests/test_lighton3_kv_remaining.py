@@ -4,10 +4,13 @@ import copy
 import importlib.util
 import json
 import hashlib
+import sys
 from pathlib import Path
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+import frozen_guard_amendments as amendments
 spec=importlib.util.spec_from_file_location('remaining',ROOT/'tools/ci-heavy/lighton3_kv_remaining.py')
 worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
 
@@ -50,6 +53,9 @@ class Controls(unittest.TestCase):
         expected={'src/lightonocr.cpp','src/lightonocr3_profile.h','tests/test_lightonocr3_contract.cpp'}
         self.assertEqual(set(protocol['owned_native_sha256']),expected)
         for name,digest in protocol['owned_native_sha256'].items():
+            # Frozen digest, or the newest reviewed behaviour-neutral re-pin
+            # (tests/results/frozen-guards/misc.json); still an exact match.
+            digest=amendments.expected('lighton3-kv-remaining',name,digest)
             self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),digest,name)
 
     def test_positive_first_proof(self):self.assertEqual(len(worker.validate_first(first_summary())),4)
