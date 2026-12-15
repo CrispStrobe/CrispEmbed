@@ -246,6 +246,14 @@ struct ModelEntry {
     const char * companion_size; // NULL falls back to approx_size
 };
 
+// Nomic Embed v1.5 and v2. The published v2 files are called "nomic-v2-moe-*.gguf", without the
+// "embed", and a model passed as a file is looked up by that name.
+// CRISPEMBED_NOMIC_V2_PREFIX=0 leaves those files without a prefix, as before.
+static bool is_nomic_embed(const char * model) {
+    if (strstr(model, "nomic-embed")) return true;
+    return strstr(model, "nomic-v2") && !core_env::explicitly_off("CRISPEMBED_NOMIC_V2_PREFIX");
+}
+
 // Prompt prefixes for models that need them for optimal retrieval.
 // query_prefix() returns the prefix to prepend to queries.
 // passage_prefix() returns the prefix to prepend to passages/documents.
@@ -264,7 +272,7 @@ static const char * query_prefix(const char * model) {
         return "Represent this sentence for searching relevant passages: ";
     }
     // Nomic
-    if (strstr(model, "nomic-embed")) return "search_query: ";
+    if (is_nomic_embed(model)) return "search_query: ";
     // Jina v5
     if (strstr(model, "jina-v5")) return "Query: ";
     // MOST Embed DE (SentenceTransformers prompts.query)
@@ -289,7 +297,7 @@ static const char * passage_prefix(const char * model) {
     // MOST Embed DE (SentenceTransformers prompts.document)
     if (strstr(model, "most-embed-de")) return "passage: ";
     // Nomic
-    if (strstr(model, "nomic-embed")) return "search_document: ";
+    if (is_nomic_embed(model)) return "search_document: ";
     // Jina v5
     if (strstr(model, "jina-v5")) return "Passage: ";
     // LFM2.5 Embedding / ColBERT
