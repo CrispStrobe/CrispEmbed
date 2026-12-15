@@ -1,3 +1,30 @@
+## 15 December 2026 — rotated DB boxes, PP-OCRv6 deskew, GPU device ranking
+
+PP-OCRv6 lost tilted pages: a 2.5-degree scan scored CER 0.651 with tiny and
+0.0012 after deskewing. The shared DB postprocess (`ocr_detect.cpp`
+`extract_boxes`, fast score mode, used by the PP-OCRv6 detector and DBNet)
+skipped contour tracing, so every component fell back to its axis-aligned
+extent at angle 0 and each crop cut through three or four lines. Fast mode now
+collects the component boundary during the flood fill, fits the minimum-area
+rectangle to it and scores the mean probability inside that rotated box, as
+the upstream `boxes_from_bitmap`/`box_score_fast` do.
+`tools/ocr_detect_postprocess_parity.py` compares the native boxes with the
+pinned upstream `DBPostProcess` on synthetic maps: 7/7 pass (IoU >= 0.879,
+corners within 1.65 px); the old axis-aligned boxes fail all 7.
+
+PP-OCRv6 stages skipped all scan cleanup because despeckle and blackfilter
+eroded thin strokes. They now keep a colour-preserving, consensus-gated deskew
+(`scan_cleanup_deskew_rgb`); unskewed pages pass through untouched.
+`CRISPEMBED_PPOCRV6_DESKEW=0` restores the raw page.
+
+`crispasr_init_gpu_backend` took the first device matching the backend
+preference, so `vulkan` selected an integrated GPU listed before the discrete
+one. It now ranks discrete over integrated, then total memory;
+`CRISPEMBED_GPU_DEVICE` (name or index) overrides and the choice is logged once.
+LightOnOCR now defaults to the GPU on a discrete Vulkan device as well as CUDA.
+DBNet and the PP-OCRv6 detector keep the CPU default on Vulkan: same text, no
+speedup. Numbers are in PERFORMANCE.md.
+
 ## 3 December 2026 — PaddleOCR-VL-1.8 native port, original parity and F16 publication
 
 Upstream `PaddlePaddle/PaddleOCR-VL-1.8@ca6cbfe0` (same 0.9B recognizer as

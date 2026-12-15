@@ -1311,6 +1311,21 @@ static bool pp_graph_run(ppocrv6_ocr_context * c, const std::vector<float> & inp
     return pp_graph_run_batch(c, input, output, h, w, 1);
 }
 
+// One PPOCRV6_REF stage line: per-row minimum and whole-tensor cosine, maximum
+// and mean absolute error, RMS error and both magnitudes. Cosine alone hides
+// scale errors, so all of them are printed together. The verdict is unchanged
+// (is_pass on cos_min).
+static void pp_diff_report(const ppocrv6_ocr_context * c, const char * name, const float * data, size_t n,
+                           int row_dim = -1) {
+    if (!c->diff) return;
+    const auto r = c->diff->compare(name, data, n, row_dim);
+    fprintf(stderr,
+            "[ppocrv6-diff] %s n=%zu cos_min=%.6f cos_global=%.6f max_abs=%.4g mean_abs=%.4g rms=%.4g |mine|=%.6g "
+            "|ref|=%.6g %s\n",
+            name, r.n_elem, r.cos_min, r.cos_global, r.max_abs, r.mean_abs, r.rms, r.mine_norm, r.ref_norm,
+            r.is_pass() ? "PASS" : "FAIL");
+}
+
 // Returns the padded input width, which is NOT fixed. PaddleOCR
 // tools/infer/predict_rec.py seeds max_wh_ratio with imgW/imgH (320/48) and
 // then grows it to the widest crop in the batch, taking
@@ -1645,24 +1660,12 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
         for (const auto & s : c->stem) {
             int oh, ow;
             if (!apply_conv(s, x, h, w, y, oh, ow)) return nullptr;
-            if (c->diff && s.w == c->stem.front().w) {
-                auto r = c->diff->compare("ppocrv6.stem1_pre", y.data(), y.size(), -1);
-                fprintf(stderr, "[ppocrv6-diff] stem1_pre cos=%.6f |mine|=%.6g %s\n", r.cos_min,
-                        std::sqrt(std::inner_product(y.begin(), y.end(), y.begin(), 0.0)),
-                        r.is_pass() ? "PASS" : "FAIL");
-            }
+            if (s.w == c->stem.front().w) pp_diff_report(c, "ppocrv6.stem1_pre", y.data(), y.size());
             if (s.w == c->stem.front().w) activate(y, false);
             x.swap(y);
             h = oh;
             w = ow;
-            if (c->diff) {
-                const char * name = s.w == c->stem.front().w ? "ppocrv6.stem1" : "ppocrv6.stem2";
-                auto r = c->diff->compare(name, x.data(), x.size(), -1);
-                auto refv = c->diff->get_f32(name);
-                fprintf(stderr, "[ppocrv6-diff] %s cos=%.6f |mine|=%.6g %s\n", name, r.cos_min,
-                        std::sqrt(std::inner_product(x.begin(), x.end(), x.begin(), 0.0)),
-                        r.is_pass() ? "PASS" : "FAIL");
-            }
+            pp_diff_report(c, s.w == c->stem.front().w ? "ppocrv6.stem1" : "ppocrv6.stem2", x.data(), x.size());
         }
     }
     if (!graph_done)
@@ -1676,21 +1679,11 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
                     for (auto pair :
                          { std::pair<const char *, const std::vector<float> *>("ppocrv6.block0_dw", &tap_dw),
                            std::pair<const char *, const std::vector<float> *>("ppocrv6.block0_cm1", &tap_cm1) }) {
-                        auto r = c->diff->compare(pair.first, pair.second->data(), pair.second->size(), -1);
-                        fprintf(stderr, "[ppocrv6-diff] %s cos=%.6f |mine|=%.6g %s\n", pair.first, r.cos_min,
-                                std::sqrt(std::inner_product(pair.second->begin(), pair.second->end(),
-                                                             pair.second->begin(), 0.0)),
-                                r.is_pass() ? "PASS" : "FAIL");
+                        pp_diff_report(c, pair.first, pair.second->data(), pair.second->size());
                     }
                 }
             }
-            if (c->diff) {
-                std::string name = "ppocrv6.stage" + std::to_string(si + 1);
-                auto r = c->diff->compare(name, x.data(), x.size(), -1);
-                fprintf(stderr, "[ppocrv6-diff] %s cos=%.6f |mine|=%.6g %s\n", name.c_str(), r.cos_min,
-                        std::sqrt(std::inner_product(x.begin(), x.end(), x.begin(), 0.0)),
-                        r.is_pass() ? "PASS" : "FAIL");
-            }
+            if (c->diff) pp_diff_report(c, ("ppocrv6.stage" + std::to_string(si + 1)).c_str(), x.data(), x.size());
         }
     if (c->large_stem)
         return recognize_svtr(c, x, h, w, out_len, graph_done && c->graph.svtr_prefix_output,
@@ -1732,23 +1725,11 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
         fprintf(stderr, "[ppocrv6-cpu-tap] head_act1 shape=%dx%d first=%.7g %.7g %.7g %.7g\n", h, w,
                 x.size() > 0 ? x[0] : 0.0f, x.size() > 1 ? x[1] : 0.0f, x.size() > 2 ? x[2] : 0.0f,
                 x.size() > 3 ? x[3] : 0.0f);
-    if (c->diff) {
-        auto r = c->diff->compare("ppocrv6.head_conv1", x.data(), x.size(), -1);
-        fprintf(stderr, "[ppocrv6-diff] ppocrv6.head_conv1 cos=%.6f |mine|=%.6g %s\n", r.cos_min,
-                std::sqrt(std::inner_product(x.begin(), x.end(), x.begin(), 0.0)), r.is_pass() ? "PASS" : "FAIL");
-    }
+    pp_diff_report(c, "ppocrv6.head_conv1", x.data(), x.size());
     if (!apply_conv(c->head_pw, x, h, w, y, oh, ow)) return nullptr;
-    if (c->diff) {
-        auto r = c->diff->compare("ppocrv6.head_conv2_pre", y.data(), y.size(), -1);
-        fprintf(stderr, "[ppocrv6-diff] ppocrv6.head_conv2_pre cos=%.6f |mine|=%.6g %s\n", r.cos_min,
-                std::sqrt(std::inner_product(y.begin(), y.end(), y.begin(), 0.0)), r.is_pass() ? "PASS" : "FAIL");
-    }
+    pp_diff_report(c, "ppocrv6.head_conv2_pre", y.data(), y.size());
     bn1d(y, c->head_pw.out_ch, oh * ow, c->norm2_w, c->norm2_b, c->norm2_mean, c->norm2_var);
-    if (c->diff) {
-        auto r = c->diff->compare("ppocrv6.head_norm2", y.data(), y.size(), -1);
-        fprintf(stderr, "[ppocrv6-diff] ppocrv6.head_norm2 cos=%.6f |mine|=%.6g %s\n", r.cos_min,
-                std::sqrt(std::inner_product(y.begin(), y.end(), y.begin(), 0.0)), r.is_pass() ? "PASS" : "FAIL");
-    }
+    pp_diff_report(c, "ppocrv6.head_norm2", y.data(), y.size());
     hardswish_inplace(y.data(), (int)y.size());
     x.swap(y);
     h = oh;
@@ -1761,11 +1742,7 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
     std::vector<float> seq((size_t)pw * c->head_dw.in_ch);
     for (int t = 0; t < pw; ++t)
         for (int cc = 0; cc < c->head_dw.in_ch; ++cc) seq[t * c->head_dw.in_ch + cc] = x[cc * h * w + t];
-    if (c->diff) {
-        auto r = c->diff->compare("ppocrv6.head_input", seq.data(), seq.size(), -1);
-        fprintf(stderr, "[ppocrv6-diff] ppocrv6.head_input cos=%.6f |mine|=%.6g %s\n", r.cos_min,
-                std::sqrt(std::inner_product(seq.begin(), seq.end(), seq.begin(), 0.0)), r.is_pass() ? "PASS" : "FAIL");
-    }
+    pp_diff_report(c, "ppocrv6.head_input", seq.data(), seq.size());
     c->result.clear();
     std::vector<float> all_logits;
     all_logits.reserve((size_t)pw * c->vocab_size);
@@ -1795,16 +1772,7 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
         fprintf(stderr, "[ppocrv6-graph-decode] cpu_cos=%.7f max_abs=%.7g\n", float(dot / (std::sqrt(gn * cn) + 1e-30)),
                 max_abs);
     }
-    if (c->diff) {
-        auto r = c->diff->compare("ppocrv6.logits", all_logits.data(), all_logits.size(), 1);
-        fprintf(stderr, "[ppocrv6-diff] logits cos=%.6f |mine|=%.6g |ref|=%.6g %s\n", r.cos_min,
-                std::sqrt(std::inner_product(all_logits.begin(), all_logits.end(), all_logits.begin(), 0.0)),
-                std::sqrt(std::inner_product(c->diff->get_f32("ppocrv6.logits").first,
-                                             c->diff->get_f32("ppocrv6.logits").first +
-                                                 c->diff->get_f32("ppocrv6.logits").second,
-                                             c->diff->get_f32("ppocrv6.logits").first, 0.0)),
-                r.is_pass() ? "PASS" : "FAIL");
-    }
+    pp_diff_report(c, "ppocrv6.logits", all_logits.data(), all_logits.size(), 1);
     probability.finish();
     if (out_len) *out_len = (int)c->result.size();
     return c->result.c_str();
@@ -1881,12 +1849,7 @@ static const char * recognize_raw_impl(ppocrv6_ocr_context * c, const uint8_t * 
     if (!c || !px || w <= 0 || h <= 0 || (ch != 1 && ch != 3 && ch != 4)) return nullptr;
     std::vector<float> input;
     const int input_w = resize_normalize(px, w, h, ch, input);
-    if (c->diff) {
-        auto r = c->diff->compare("ppocrv6.input", input.data(), input.size(), -1);
-        fprintf(stderr, "[ppocrv6-diff] input cos=%.6f |mine|=%.6g %s\n", r.cos_min,
-                std::sqrt(std::inner_product(input.begin(), input.end(), input.begin(), 0.0)),
-                r.is_pass() ? "PASS" : "FAIL");
-    }
+    pp_diff_report(c, "ppocrv6.input", input.data(), input.size());
     return recognize_nchw(c, input, out_len, input_w, mean_confidence);
 }
 

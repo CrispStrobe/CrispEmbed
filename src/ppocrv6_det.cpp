@@ -1004,6 +1004,11 @@ context * init(const char * path, int n_threads) {
     // device object but never initialises a backend; the gpu_backend_pref.h
     // note documents the cost). CRISPEMBED_PPOCRV6_DET_GPU=0 forces CPU,
     // =1 forces the GPU graph (either kind); unset = the per-kind default.
+    // Vulkan stays on the CPU default: on a discrete RTX A1000 via Vulkan
+    // (15 Dec 2026, 13 benchmark pages, recognizer on the GPU in both arms)
+    // the GPU detector gave the same text as the CPU detector (tiny and
+    // small: identical per-page CER) but no speedup (tiny median 4.65 vs 4.80
+    // s/page, small 14.6 vs 13.2 s/page) for 140-370 MB more VRAM.
     auto cuda_device_present = [] {
         for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
             ggml_backend_dev_t dev = ggml_backend_dev_get(i);

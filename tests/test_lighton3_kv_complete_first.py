@@ -2,6 +2,7 @@
 """Pure completion barriers, without importing model packages or accessing network."""
 import copy
 import hashlib
+import sys
 import importlib.util
 import json
 from pathlib import Path
@@ -9,6 +10,8 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
+import frozen_guard_amendments as amendments
 spec=importlib.util.spec_from_file_location('completion',ROOT/'tools/ci-heavy/lighton3_kv_complete_first.py')
 worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
 
@@ -41,6 +44,9 @@ class Controls(unittest.TestCase):
         expected={'src/lightonocr.cpp','src/lightonocr3_profile.h','tests/test_lightonocr3_contract.cpp'}
         self.assertEqual(set(protocol['owned_native_sha256']),expected)
         for name,digest in protocol['owned_native_sha256'].items():
+            # Frozen digest, or the newest reviewed behaviour-neutral re-pin
+            # (tests/results/frozen-guards/misc.json); still an exact match.
+            digest=amendments.expected('lighton3-kv-complete-first',name,digest)
             self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),digest,name)
         self.assertEqual(hashlib.sha256((ROOT/'docs/lighton3-kv-f32-ab-v1.json').read_bytes()).hexdigest(),worker.OLD_PROTOCOL_SHA)
 

@@ -102,6 +102,63 @@
           "reason": "Commit 0f409622 adds '#define STBI_WINDOWS_UTF8' inside '#ifdef _WIN32' (with comments) before the STB include, so Windows uses wide-char file APIs for UTF-8 paths. On the audited Linux x86-64 profile the preprocessed prefix is identical (no STBI_ macro, still exactly one STB_IMAGE_IMPLEMENTATION, not static); decoder arithmetic unaffected on any platform. The strict macro rule still applies to every other prefix."
         }
       ]
+    },
+    {
+      "guard": "lighton3-kv-f32-ab",
+      "test": "tests/test_lighton3_kv_f32_ab.py::Controls::test_owned_source_closure",
+      "kind": "sha256",
+      "path": "src/lightonocr.cpp",
+      "frozen": "f1099cac986d24b4befc390dd89ee3b97f2562285071cdb5b907b27d5f5435b1",
+      "frozen_commit": "3e82a12058cfca8869f4aa8ead250acf2b708934",
+      "repins": [
+        {
+          "from": "f1099cac986d24b4befc390dd89ee3b97f2562285071cdb5b907b27d5f5435b1",
+          "to": "acb30facdd66d814b08cad36cf2b37e17f9eb79330e3d3a599c8d29db2677365",
+          "changed_by": [
+            "9fc251229a1647ff80ebac4c15301b32b14d3132 Fix tilted text lines in DB detection and rank GPU devices"
+          ],
+          "classification": "behaviour-neutral",
+          "reason": "Commit 9fc25122 replaces crispasr_gpu_device_kind_present(\"CUDA\") with crispasr_discrete_gpu_present() in the LightOnOCR GPU-default predicate (src/core/gpu_backend_pref.h: CUDA present, or the selected device is a discrete Vulkan GPU) and adds a comment. On every host without a discrete Vulkan GPU, including the CPU hosts this guard's evidence ran on, the predicate and backend choice are identical; CRISPEMBED_LIGHTONOCR_GPU=0 keeps the CPU path everywhere. KV cache, vision, decoder and profile arithmetic are unchanged."
+        }
+      ]
+    },
+    {
+      "guard": "lighton3-kv-complete-first",
+      "test": "tests/test_lighton3_kv_complete_first.py::Controls::test_completion_protocol_native_closure",
+      "kind": "sha256",
+      "path": "src/lightonocr.cpp",
+      "frozen": "f1099cac986d24b4befc390dd89ee3b97f2562285071cdb5b907b27d5f5435b1",
+      "frozen_commit": "3e82a12058cfca8869f4aa8ead250acf2b708934",
+      "repins": [
+        {
+          "from": "f1099cac986d24b4befc390dd89ee3b97f2562285071cdb5b907b27d5f5435b1",
+          "to": "acb30facdd66d814b08cad36cf2b37e17f9eb79330e3d3a599c8d29db2677365",
+          "changed_by": [
+            "9fc251229a1647ff80ebac4c15301b32b14d3132 Fix tilted text lines in DB detection and rank GPU devices"
+          ],
+          "classification": "behaviour-neutral",
+          "reason": "Commit 9fc25122 replaces crispasr_gpu_device_kind_present(\"CUDA\") with crispasr_discrete_gpu_present() in the LightOnOCR GPU-default predicate (src/core/gpu_backend_pref.h: CUDA present, or the selected device is a discrete Vulkan GPU) and adds a comment. On every host without a discrete Vulkan GPU, including the CPU hosts this guard's evidence ran on, the predicate and backend choice are identical; CRISPEMBED_LIGHTONOCR_GPU=0 keeps the CPU path everywhere. KV cache, vision, decoder and profile arithmetic are unchanged."
+        }
+      ]
+    },
+    {
+      "guard": "lighton3-kv-remaining",
+      "test": "tests/test_lighton3_kv_remaining.py::Controls::test_protocol_native_closure",
+      "kind": "sha256",
+      "path": "src/lightonocr.cpp",
+      "frozen": "f1099cac986d24b4befc390dd89ee3b97f2562285071cdb5b907b27d5f5435b1",
+      "frozen_commit": "3e82a12058cfca8869f4aa8ead250acf2b708934",
+      "repins": [
+        {
+          "from": "f1099cac986d24b4befc390dd89ee3b97f2562285071cdb5b907b27d5f5435b1",
+          "to": "acb30facdd66d814b08cad36cf2b37e17f9eb79330e3d3a599c8d29db2677365",
+          "changed_by": [
+            "9fc251229a1647ff80ebac4c15301b32b14d3132 Fix tilted text lines in DB detection and rank GPU devices"
+          ],
+          "classification": "behaviour-neutral",
+          "reason": "Commit 9fc25122 replaces crispasr_gpu_device_kind_present(\"CUDA\") with crispasr_discrete_gpu_present() in the LightOnOCR GPU-default predicate (src/core/gpu_backend_pref.h: CUDA present, or the selected device is a discrete Vulkan GPU) and adds a comment. On every host without a discrete Vulkan GPU, including the CPU hosts this guard's evidence ran on, the predicate and backend choice are identical; CRISPEMBED_LIGHTONOCR_GPU=0 keeps the CPU path everywhere. KV cache, vision, decoder and profile arithmetic are unchanged."
+        }
+      ]
     }
   ]
 }

@@ -1,3 +1,30 @@
+## PP-OCRv6 tilted pages and Vulkan GPU defaults — 15 December 2026
+
+Windows laptop, RTX A1000 (4 GB) via Vulkan beside an integrated GPU, 13
+benchmark pages (7 synthetic, 6 real scans), cleanup on, 4 threads. Tiny, CER:
+
+| arm | photo | skewed_scan | synthetic EN | synthetic DE | real DE | real EN | median s/page Vulkan / CPU |
+|---|---|---|---|---|---|---|---|
+| before (v0.17.21) | 0.691 | 0.651 | 0.348 | 0.271 | 0.082 | 0.049 | 2.98 / 5.47 |
+| rotated boxes only | 0.460 | 0.529 | 0.230 | 0.247 | 0.084 | 0.048 | 3.22 / 4.99 |
+| deskew only | 0.001 | 0.000 | 0.003 | 0.141 | 0.084 | 0.049 | 3.92 / 5.51 |
+| both (default) | 0.000 | 0.000 | 0.000 | 0.141 | 0.077 | 0.048 | 4.65 / 6.31 |
+
+Real-scan CER is the Vulkan run. Vulkan and CPU match on every synthetic page
+and differ by at most 0.004 on a real scan. The remaining synthetic DE error is
+the two-column page (0.693, reading order). Small, before and after: photo
+0.931 -> 0.000, skewed_scan 0.856 -> 0.000, synthetic EN 0.465 -> 0.000, 12.1
+-> 14.6 s/page. Medium (4 pages): photo 0.938 -> 0.000, skewed_scan 0.942 ->
+0.000, about 100 s/page. Deskew costs about 1 s/page.
+
+Detector on GPU vs CPU on Vulkan: PP-OCRv6 tiny and small give identical
+per-page CER, tiny 4.65 vs 4.80 s/page, small 14.6 vs 13.2. DBNet + Tesseract
+3.17 vs 2.69 s/page, mean CER 0.197 both, at most 0.002 apart per page. CPU
+stays the default for both. LightOnOCR 1B q4_k, 5 pages: GPU 19.0 vs CPU 211.6
+s/page, same per-page CER, 4 of 5 pages byte-identical; GPU is now the default
+on discrete Vulkan. DBNet + Tesseract with the rotated boxes: mean synthetic DE
+CER 0.205 -> 0.197, the two-column page 0.681 -> 0.642, other pages unchanged.
+
 ## PaddleOCR-VL-1.8 CPU (hosted, 4 threads) — 3 December 2026
 
 Warm median per request, native vs original PyTorch F32 on the same runner,
