@@ -60,6 +60,7 @@ on:
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
@@ -119,6 +120,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   changes:
+    if: github.event.pull_request.draft != true
     name: Select necessary CI
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -146,7 +148,7 @@ jobs:
 
   arm-types:
     needs: changes
-    if: needs.changes.outputs.rust == 'true'
+    if: "${{ (needs.changes.outputs.rust == 'true') && github.event.pull_request.draft != true }}"
     name: ARM64 wrapper C ABI types
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
@@ -167,7 +169,7 @@ jobs:
 
   package:
     needs: changes
-    if: needs.changes.outputs.rust == 'true'
+    if: "${{ (needs.changes.outputs.rust == 'true') && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-latest
     timeout-minutes: 90   # compiles ggml + crispembed from the vendored sources
     env:
@@ -244,7 +246,7 @@ jobs:
 
   result:
     name: Rust crates result
-    if: always()
+    if: "${{ (always()) && github.event.pull_request.draft != true }}"
     needs: [changes, arm-types, package]
     runs-on: ubuntu-latest
     timeout-minutes: 5

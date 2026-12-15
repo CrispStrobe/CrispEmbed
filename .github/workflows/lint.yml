@@ -30,6 +30,7 @@ on:
       - 'crispembed-sys/**'
       - 'flutter/**'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main, master]
     paths:
       - '**.cpp'
@@ -52,6 +53,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   clang-format:
+    if: github.event.pull_request.draft != true
     name: clang-format (style)
     # Run on macOS, NOT ubuntu. clang-format's line-wrapping for a few long
     # lines in examples/server/server.cpp differs between the LINUX and macOS
@@ -82,6 +84,7 @@ jobs:
         run: ./tools/format.sh --check
 
   env-vars-documented:
+    if: github.event.pull_request.draft != true
     # Every CRISPEMBED_* variable read by code must be in
     # docs/environment-variables.md and its generated inventory must be fresh.
     # Fix locally with: python tools/list_env_vars.py --write

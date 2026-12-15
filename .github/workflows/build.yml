@@ -54,6 +54,7 @@ on:
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
@@ -113,6 +114,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   guards:
+    if: github.event.pull_request.draft != true
     name: Static guards
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -196,7 +198,7 @@ jobs:
 
   build:
     needs: guards
-    if: needs.guards.outputs.native == 'true'
+    if: "${{ (needs.guards.outputs.native == 'true') && github.event.pull_request.draft != true }}"
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -492,7 +494,7 @@ jobs:
 
   sibling-crispasr:
     needs: guards
-    if: needs.guards.outputs.sibling == 'true'
+    if: "${{ (needs.guards.outputs.sibling == 'true') && github.event.pull_request.draft != true }}"
     name: sibling-crispasr (shared libs)
     runs-on: ubuntu-latest
     # Issue #50. CrispEmbed's CMakeLists defaults CRISP_AUDIO_DIR /
@@ -555,7 +557,7 @@ jobs:
 
   build-android:
     needs: guards
-    if: needs.guards.outputs.mobile == 'true'
+    if: "${{ (needs.guards.outputs.mobile == 'true') && github.event.pull_request.draft != true }}"
     name: android-${{ matrix.abi }}
     runs-on: ubuntu-latest
     strategy:
@@ -610,7 +612,7 @@ jobs:
 
   build-ios:
     needs: guards
-    if: needs.guards.outputs.mobile == 'true'
+    if: "${{ (needs.guards.outputs.mobile == 'true') && github.event.pull_request.draft != true }}"
     name: ios-arm64
     runs-on: macos-latest
     steps:
@@ -698,7 +700,7 @@ jobs:
     name: Bundle Flutter plugin
     runs-on: ubuntu-latest
     needs: [guards, build, build-android, build-ios]
-    if: needs.guards.outputs.bundle == 'true'
+    if: "${{ (needs.guards.outputs.bundle == 'true') && github.event.pull_request.draft != true }}"
     steps:
       - uses: actions/checkout@v4
 
@@ -759,7 +761,7 @@ jobs:
 
   result:
     name: Build result
-    if: always()
+    if: "${{ (always()) && github.event.pull_request.draft != true }}"
     needs: [guards, build, sibling-crispasr, build-android, build-ios, bundle-flutter]
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -8,6 +8,7 @@ on:
         options: [all, release, mobile, ios, android]
         default: all
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/release-mobile-qualification.yml'
       - 'tools/ci-heavy/release_01721_consumer.py'
@@ -34,6 +35,7 @@ concurrency:
 
 jobs:
   selection:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-22.04
     timeout-minutes: 5
     outputs:
@@ -55,7 +57,7 @@ jobs:
 
   readback:
     needs: selection
-    if: needs.selection.outputs.release == 'true'
+    if: "${{ (needs.selection.outputs.release == 'true') && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
@@ -76,7 +78,7 @@ jobs:
 
   desktop:
     needs: selection
-    if: needs.selection.outputs.release == 'true'
+    if: "${{ (needs.selection.outputs.release == 'true') && github.event.pull_request.draft != true }}"
     strategy:
       fail-fast: false
       matrix:
@@ -101,7 +103,7 @@ jobs:
 
   ios:
     needs: selection
-    if: needs.selection.outputs.ios == 'true'
+    if: "${{ (needs.selection.outputs.ios == 'true') && github.event.pull_request.draft != true }}"
     runs-on: macos-15
     timeout-minutes: 45
     steps:
@@ -128,7 +130,7 @@ jobs:
 
   android:
     needs: selection
-    if: needs.selection.outputs.android == 'true'
+    if: "${{ (needs.selection.outputs.android == 'true') && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-22.04
     timeout-minutes: 45
     env:

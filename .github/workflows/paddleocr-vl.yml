@@ -2,6 +2,7 @@ name: PaddleOCR-VL original-vs-native
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/qwen2vl_ocr.*'
       - 'models/convert-paddleocr-vl-to-gguf.py'
@@ -42,6 +43,7 @@ env:
 
 jobs:
   components:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -64,7 +66,7 @@ jobs:
           bash tools/check_test_clean_exit.sh
 
   model-suite:
-    if: github.event_name == 'workflow_dispatch' && inputs.model_check
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.model_check) && github.event.pull_request.draft != true }}"
     needs: components
     runs-on: ubuntu-24.04
     timeout-minutes: 240
