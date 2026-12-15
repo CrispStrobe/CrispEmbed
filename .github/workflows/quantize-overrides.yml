@@ -13,11 +13,12 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
+    # Shared build inputs (CMakeLists.txt, ggml, cmake/, src/core/, ...) start
+    # this on main pushes only; a PR touching them gets the Build tier
+    # (tools/ci_selection.py). Model-specific sources still run it here.
       - 'tools/quantize.cpp'
       - 'src/core/imatrix_alias.h'
       - 'tests/test_quantize_tensor_overrides.py'
-      - 'CMakeLists.txt'
-      - 'ggml'
       - '.github/workflows/quantize-overrides.yml'
   workflow_dispatch:
 

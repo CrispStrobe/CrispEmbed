@@ -21,8 +21,9 @@ SPEC.loader.exec_module(ci)
 
 
 class RoutingTests(unittest.TestCase):
-    def lanes(self, *paths):
-        return {key for key, selected in ci.selection(list(paths))["lanes"].items() if selected}
+    def lanes(self, *paths, event_name="pull_request", **kwargs):
+        report = ci.selection(list(paths), event_name=event_name, **kwargs)
+        return {key for key, selected in report["lanes"].items() if selected}
 
     def test_markdown_needs_no_compilers(self):
         self.assertEqual(self.lanes("README.md", "docs/inpainting-cli.md", "crispembed/README.md"), set())
@@ -45,9 +46,12 @@ class RoutingTests(unittest.TestCase):
                 self.assertEqual(self.lanes(path), {"inpaint_python"})
 
     def test_unknown_fixtures_fail_closed(self):
-        for path in ("tests/fixtures/new.json", "tests/regression/new.json", "flutter/crispembed/lib/x.dart", "python/crispembed/__init__.py"):
+        for path in ("tests/fixtures/new.json", "tests/regression/new.json"):
             with self.subTest(path=path):
                 self.assertEqual(self.lanes(path), set(ci.LANES))
+        for path in ("flutter/crispembed/lib/x.dart", "python/crispembed/__init__.py"):
+            with self.subTest(path=path, event="push"):
+                self.assertEqual(self.lanes(path, event_name="push"), set(ci.LANES))
 
     def test_lightonocr3_4b_source_preflight_needs_no_native_build(self):
         fixtures = sorted(
@@ -130,7 +134,9 @@ class RoutingTests(unittest.TestCase):
     def test_public_c_abi_runs_everything(self):
         for path in ("src/crispembed.h", "src/crispembed.cpp"):
             with self.subTest(path=path):
-                self.assertEqual(self.lanes(path), set(ci.LANES))
+                self.assertEqual(self.lanes(path, event_name="push"), set(ci.LANES))
+        # Every binding consumer reads the header, so a PR keeps the fallback.
+        self.assertEqual(self.lanes("src/crispembed.h"), set(ci.LANES))
 
     def test_vendored_only_sources_select_only_the_crate(self):
         for path in ("tests/results/teleocr/public-f16/source-snapshot/src/crispembed.cpp", "tools/kaggle/moedern-vago-compare/bench_ours.c"):
@@ -160,9 +166,12 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(ci.desktop_platforms(ci.selection(["README.md"])["lanes"]), [])
         for paths in (["CMakeLists.txt"], [".github/workflows/build.yml"]):
             with self.subTest(paths=paths):
-                lanes = ci.selection(paths)["lanes"]
+                lanes = ci.selection(paths, event_name="push")["lanes"]
                 self.assertEqual(len(ci.desktop_platforms(lanes)), 3)
                 self.assertTrue(lanes["bundle"])
+                lanes = ci.selection(paths, cmake_platform=False)["lanes"]
+                self.assertEqual(ci.desktop_platforms(lanes), ["linux-x86_64", "windows-x86_64"])
+                self.assertFalse(lanes["bundle"])
         self.assertFalse(ci.selection(["src/marker_backend.cpp"])["lanes"]["bundle"])
 
     def test_temporal_source_gap_is_covered(self):
@@ -182,16 +191,22 @@ class RoutingTests(unittest.TestCase):
             ".gitmodules", "VERSION", "models/licenses/apache-2.0/LICENSE", "src/core/image_out.cpp", "src/crispembed.cpp",
             "unrecognized-file", "scripts/new.sh",
         ):
-            with self.subTest(path=path):
-                self.assertEqual(self.lanes(path), set(ci.LANES))
+            with self.subTest(path=path, event="push"):
+                self.assertEqual(self.lanes(path, event_name="push"), set(ci.LANES))
+        # On a PR the backend/platform-wide inputs and unknown paths stay full.
+        for path in ("ggml", "ggml/src/ggml.c", ".gitmodules", "VERSION", "models/licenses/apache-2.0/LICENSE",
+                     "unrecognized-file", "scripts/new.sh"):
+            with self.subTest(path=path, event="pull_request"):
+                self.assertEqual(self.lanes(path, cmake_platform=False), set(ci.LANES))
 
     def test_selector_or_cache_changes_exercise_every_lane(self):
         for path in ("tools/ci_selection.py", "tests/test_ci_selection.py", ".github/actions/ci-select/action.yml", ".github/actions/compiler-cache/action.yml"):
             with self.subTest(path=path):
-                self.assertEqual(self.lanes(path), set(ci.LANES))
+                self.assertEqual(self.lanes(path, event_name="push"), set(ci.LANES))
 
     def test_own_workflow_changes_trigger_their_complete_proof(self):
-        self.assertEqual(self.lanes(".github/workflows/build.yml"), {"native", "native_windows", "native_macos", "native_tests", "mobile", "sibling", "bundle"})
+        self.assertEqual(self.lanes(".github/workflows/build.yml", event_name="push"), {"native", "native_windows", "native_macos", "native_tests", "mobile", "sibling", "bundle"})
+        self.assertEqual(self.lanes(".github/workflows/build.yml"), set(ci.PR_BASELINE))
         self.assertEqual(self.lanes(".github/workflows/inpaint-cli.yml"), {"inpaint_python", "inpaint_native"})
         self.assertEqual(self.lanes(".github/workflows/rust-crates.yml"), {"rust"})
         self.assertEqual(self.lanes(".github/workflows/build-wasm.yml"), {"wasm_ocr"})
@@ -252,6 +267,110 @@ class RoutingTests(unittest.TestCase):
             self.assertIn("CI selection", summary.read_text())
 
 
+class PullRequestTierTests(unittest.TestCase):
+    """The lean PR tier. Each rule must leave the main-push fallback intact."""
+
+    BASELINE = {"native", "native_windows", "native_tests"}
+
+    def lanes(self, *paths, **kwargs):
+        report = ci.selection(list(paths), event_name="pull_request", **kwargs)
+        self.assertFalse(report["full"], report["reason"])
+        return {key for key, selected in report["lanes"].items() if selected}
+
+    def test_baseline_is_linux_tests_and_msvc(self):
+        self.assertEqual(set(ci.PR_BASELINE), self.BASELINE)
+        self.assertEqual(self.lanes("src/glm_ocr.cpp"), self.BASELINE)
+
+    def test_cmake_without_platform_changes_gets_baseline_sibling_and_crate(self):
+        for path in ("CMakeLists.txt", "cmake/FindThreads.cmake", "cmake/crispembed.pc.in"):
+            with self.subTest(path=path):
+                self.assertEqual(self.lanes(path, cmake_platform=False), self.BASELINE | {"sibling", "rust"})
+
+    def test_cmake_platform_or_unknown_diff_stays_full(self):
+        for kwargs in ({}, {"cmake_platform": True}):
+            with self.subTest(**kwargs):
+                report = ci.selection(["CMakeLists.txt"], **kwargs)
+                self.assertTrue(report["full"])
+                self.assertTrue(all(report["lanes"].values()))
+
+    def test_core_gets_sibling_and_macos_only_for_apple_sources(self):
+        core = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "src/core").rglob("*") if p.is_file())
+        plain = [p for p in core if not ci.apple_specific(p) and p not in ci.CXX_READ_BY_INPAINT_PYTHON]
+        apple = [p for p in core if ci.apple_specific(p) and p not in ci.CXX_READ_BY_INPAINT_PYTHON]
+        self.assertTrue(plain and apple)
+        self.assertEqual(self.lanes(plain[0]), self.BASELINE | {"sibling"})
+        self.assertEqual(self.lanes(apple[0]), self.BASELINE | {"sibling", "native_macos"})
+
+    def test_core_sources_pinned_by_inpaint_contracts_keep_them(self):
+        pinned = [p for p in ci.CXX_READ_BY_INPAINT_PYTHON if p.startswith("src/core/")]
+        self.assertTrue(pinned)
+        for path in pinned:
+            with self.subTest(path=path):
+                self.assertTrue({"sibling", "inpaint_python"} <= self.lanes(path))
+
+    def test_c_abi_implementation_adds_the_crate(self):
+        self.assertEqual(self.lanes("src/crispembed.cpp"), self.BASELINE | {"rust"})
+
+    def test_selector_code_and_build_workflow_get_the_baseline(self):
+        for path in ("tools/ci_selection.py", "tests/test_ci_selection.py",
+                     ".github/actions/ci-select/action.yml", ".github/workflows/build.yml"):
+            with self.subTest(path=path):
+                self.assertEqual(self.lanes(path), self.BASELINE)
+
+    def test_compiler_cache_changes_stay_full(self):
+        for path in (".github/actions/compiler-cache/action.yml", "tools/ci_cpu_signature.py"):
+            with self.subTest(path=path):
+                self.assertTrue(ci.selection([path])["full"])
+
+    def test_python_package_and_flutter_plugin_lanes(self):
+        self.assertEqual(self.lanes("python/crispembed/_binding.py", "python/pyproject.toml"), {"native", "native_tests"})
+        self.assertEqual(self.lanes("flutter/crispembed/lib/src/marker.dart"),
+                         {"native", "native_windows", "native_macos", "native_tests", "mobile", "bundle"})
+
+    def test_cmake_platform_detection_reads_changed_lines_only(self):
+        sensitive = ci.cmake_platform_sensitive
+        self.assertFalse(sensitive("--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -10 +10,2 @@\n+    src/new_model.cpp\n+add_executable(test-new tests/test_new.cpp)\n"))
+        self.assertFalse(sensitive(""))
+        for line in ("+if(GGML_METAL)", "-  set(CMAKE_OSX_DEPLOYMENT_TARGET 12.0)", "+if(APPLE)", "+if(ANDROID)",
+                     "+if(EMSCRIPTEN)", "+  option(CRISPEMBED_VULKAN ON)", "+target_link_libraries(x ggml-cuda)",
+                     "+if(CMAKE_SYSTEM_NAME STREQUAL iOS)", "-set(BUILD_SHARED_LIBS OFF)", "+add_library(crispembed-wasm x.c)"):
+            with self.subTest(line=line):
+                self.assertTrue(sensitive("@@ -1 +1 @@\n" + line + "\n"))
+        # Unchanged context and file headers never decide.
+        self.assertFalse(sensitive("--- a/cmake/apple.cmake\n+++ b/cmake/apple.cmake\n if(APPLE)\n+  src/x.cpp\n"))
+
+    def test_full_label_selects_every_lane_before_any_diff(self):
+        event = {"pull_request": {"labels": [{"name": "documentation"}, {"name": ci.FULL_LABEL}]}}
+        with patch.object(ci, "changed_paths") as diff:
+            report = ci.select_event("pull_request", event)
+        diff.assert_not_called()
+        self.assertTrue(report["full"])
+        self.assertIn(ci.FULL_LABEL, report["reason"])
+        self.assertTrue(all(report["lanes"].values()))
+
+    def test_other_labels_keep_the_lean_tier(self):
+        event = {"pull_request": {"labels": [{"name": "documentation"}], "base": {}, "head": {}}}
+        with patch.object(ci, "changed_paths", return_value=["src/glm_ocr.cpp"]):
+            report = ci.select_event("pull_request", event)
+        self.assertFalse(report["full"])
+        self.assertEqual({k for k, v in report["lanes"].items() if v}, self.BASELINE)
+
+    def test_pr_lanes_are_a_subset_of_main_push_lanes(self):
+        # Nothing leaves CI: whatever a PR skips, the push to main still runs.
+        tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], check=True, capture_output=True).stdout.decode().split("\0")
+        samples = [p for p in tracked if p] + [
+            "CMakeLists.txt", "cmake/new.cmake", "src/core/new.h", "python/crispembed/new.py",
+            "flutter/crispembed/ios/new.podspec", ".github/actions/ci-select/action.yml",
+        ]
+        for path in samples:
+            pr = ci.selection([path], event_name="pull_request", cmake_platform=False)["lanes"]
+            push = ci.selection([path], event_name="push")["lanes"]
+            extra = [lane for lane in ci.LANES if pr[lane] and not push[lane]]
+            if extra:
+                self.fail(f"{path}: PR selects {extra} that a push to main would not")
+
+
+
 class GitDiffTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -310,6 +429,22 @@ class GitDiffTests(unittest.TestCase):
         self.assertTrue(report["lanes"]["inpaint_native"])
         self.assertIn("src/inpaint_temporal.cpp", report["paths"])
         self.assertIn("docs/inpaint-publication-v1.json", report["paths"])
+
+    def test_pr_cmake_routing_reads_the_changed_lines(self):
+        base = self.commit_file("CMakeLists.txt", "if(APPLE)\n  set(X 1)\nendif()\nadd_library(core a.cpp)\n")
+        plain = self.commit_file("CMakeLists.txt", "if(APPLE)\n  set(X 1)\nendif()\nadd_library(core a.cpp b.cpp)\n")
+        event = {"pull_request": {"base": {"sha": base}, "head": {"sha": plain}, "labels": []}}
+        report = ci.select_event("pull_request", event, self.repo)
+        self.assertFalse(report["full"], report["reason"])
+        self.assertEqual({k for k, v in report["lanes"].items() if v}, set(ci.PR_BASELINE) | {"sibling", "rust"})
+        # The same edit pushed to main, and a platform edit on a PR, stay full.
+        self.assertTrue(ci.select_event("push", {"before": base, "after": plain}, self.repo)["full"])
+        metal = self.commit_file("CMakeLists.txt", "if(APPLE)\n  set(GGML_METAL ON)\nendif()\nadd_library(core a.cpp b.cpp)\n")
+        event["pull_request"]["head"]["sha"] = metal
+        self.assertTrue(ci.select_event("pull_request", event, self.repo)["full"])
+        event["pull_request"]["labels"] = [{"name": ci.FULL_LABEL}]
+        event["pull_request"]["head"]["sha"] = plain
+        self.assertTrue(ci.select_event("pull_request", event, self.repo)["full"])
 
 
 class AggregateGateTests(unittest.TestCase):
@@ -414,6 +549,14 @@ ALWAYS_RUN = {
     "tests/test_ocr_review_binding.py",
 }
 ORDINARY = ("build.yml", "build-wasm.yml", "build-wasm-embed.yml", "rust-crates.yml", "inpaint-cli.yml")
+# Label events other than ci:full get their own concurrency group, so they
+# cannot cancel the PR's real run (their jobs skip).
+LABEL_ONLY_FULL = "(github.event.action != 'labeled' || github.event.label.name == 'ci:full')"
+LABEL_GROUP_SUFFIX = "${{ github.event.action == 'labeled' && github.event.label.name != 'ci:full' && format('-label-{0}', github.run_id) || '' }}"
+# Shared build inputs that start the Build tier on a PR. Model, contract and
+# evidence workflows list them for main pushes only.
+SHARED_BUILD_GLOBS = {"CMakeLists.txt", ".gitmodules", "ggml", "ggml/**", "cmake/**", "cmake/*",
+                      "third_party/c2pa/**", "src/core/**", "src/core/*", "include/**", "src/**", "src/*"}
 LITERAL = re.compile(r"^(?:tools|tests|docs|models|scripts|examples|src|wasm)/[\w./+-]+$")
 
 
@@ -584,6 +727,62 @@ class WorkflowFilterTests(unittest.TestCase):
                 self.assertFalse(workflow_filter_includes(patterns, path))
 
 
+class LeanPullRequestWorkflowTests(unittest.TestCase):
+    def test_ordinary_workflows_honour_only_the_full_label(self):
+        self.assertEqual(ci.FULL_LABEL, "ci:full")
+        for filename in ORDINARY:
+            workflow = (ROOT / ".github/workflows" / filename).read_text()
+            with self.subTest(workflow=filename):
+                self.assertIn("    types: [opened, synchronize, reopened, ready_for_review, labeled]\n", workflow)
+                jobs = workflow.split("\njobs:\n", 1)[1]
+                # The selector (first job) and the always-run result job carry
+                # the label filter; every other job needs the selector, so it
+                # skips with it.
+                selector = jobs.split("\n    steps:", 1)[0]
+                self.assertIn(f"if: github.event.pull_request.draft != true && {LABEL_ONLY_FULL}", selector)
+                result = jobs.split("\n  result:\n", 1)[1].split("\n    needs:", 1)[0]
+                self.assertIn(LABEL_ONLY_FULL, result)
+                for job in re.findall(r"(?m)^  ([\w-]+):\n", jobs)[1:]:
+                    body = jobs.split(f"\n  {job}:\n", 1)[1].split("\n    steps:", 1)[0]
+                    self.assertRegex(body, r"(?m)^    needs: ", f"{job} must depend on the selector")
+
+    def test_label_condition_and_group_evaluate_as_intended(self):
+        def evaluate(expression, action, label):
+            expression = expression.replace("github.event.action", repr(action)).replace("github.event.label.name", repr(label))
+            return eval(expression.replace("&&", " and ").replace("||", " or "), {"__builtins__": {}})
+        own_group = "github.event.action == 'labeled' && github.event.label.name != 'ci:full'"
+        self.assertIn(own_group, LABEL_GROUP_SUFFIX)
+        for action, label, runs in (("opened", None, True), ("synchronize", None, True), (None, None, True),
+                                    ("labeled", "ci:full", True), ("labeled", "documentation", False)):
+            with self.subTest(action=action, label=label):
+                self.assertEqual(evaluate(LABEL_ONLY_FULL, action, label), runs)
+                self.assertEqual(evaluate(own_group, action, label), not runs)
+
+    def test_model_workflows_leave_shared_build_inputs_to_main(self):
+        offenders = {}
+        for workflow in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            if workflow.name in ORDINARY or "\non:\n" not in workflow.read_text():
+                continue
+            broad = sorted(set(workflow_paths(workflow.name).get("pull_request", [])) & SHARED_BUILD_GLOBS)
+            if broad:
+                offenders[workflow.name] = broad
+        self.assertEqual(offenders, {}, "list shared build inputs under push: only")
+
+    def test_pr_path_filters_are_covered_by_main_push(self):
+        # A pattern a PR runs on must also run the workflow on main, so a check
+        # kept off pull requests still runs after the merge.
+        checked = 0
+        for workflow in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            if "\non:\n" not in workflow.read_text():
+                continue
+            filters = workflow_paths(workflow.name)
+            if "pull_request" in filters and "push" in filters:
+                checked += 1
+                with self.subTest(workflow=workflow.name):
+                    self.assertEqual([p for p in filters["pull_request"] if p not in filters["push"]], [])
+        self.assertGreater(checked, 15)
+
+
 class WorkflowInvariantTests(unittest.TestCase):
     def test_targeted_desktop_build_covers_all_installed_binaries(self):
         # The later cmake --install step still installs every root target.
@@ -604,7 +803,7 @@ class WorkflowInvariantTests(unittest.TestCase):
             workflow = (ROOT / ".github/workflows" / filename).read_text()
             concurrency = workflow.split("\nconcurrency:\n", 1)[1].split("\njobs:", 1)[0]
             with self.subTest(workflow=filename):
-                self.assertIn("  group: ${{ github.workflow }}-${{ github.ref }}", concurrency.splitlines())
+                self.assertIn("  group: ${{ github.workflow }}-${{ github.ref }}" + LABEL_GROUP_SUFFIX, concurrency.splitlines())
                 cancel = next(line.removeprefix("  cancel-in-progress: ") for line in concurrency.splitlines()
                               if line.startswith("  cancel-in-progress: "))
                 self.assertEqual(cancel, "${{ " + expected_cancel + " }}")
@@ -618,7 +817,8 @@ class WorkflowInvariantTests(unittest.TestCase):
                             self.assertEqual(eval(expression, {"__builtins__": {}}),
                                              ref_type != "tag" and event in ("push", "pull_request"))
                 self.assertNotIn("paths-ignore:", workflow)
-                self.assertIn("    if: always()", workflow)
+                result = workflow.split("\n  result:\n", 1)[1]
+                self.assertRegex(result.split("\n    needs:", 1)[0], r"\n    if: .*\balways\(\)")
 
     def test_docs_only_pushes_are_filtered_before_concurrency(self):
         # The final Markdown exclusion must beat earlier contract re-inclusions.

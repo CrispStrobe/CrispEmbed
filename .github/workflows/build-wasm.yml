@@ -54,7 +54,8 @@ on:
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    # labeled: adding the ci:full label reruns this with every lane selected.
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     branches: [main]
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
@@ -109,12 +110,14 @@ permissions:
 
 # A docs-only main push selects no build and must not cancel the previous
 # code-bearing push. PR diffs are cumulative, so superseded PR runs can cancel.
+# Any other label event gets a group of its own (and its jobs skip), so it
+# can never cancel the PR's real run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci:full' && format('-label-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   changes:
-    if: github.event.pull_request.draft != true
+    if: github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full')
     name: Select necessary CI
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -203,7 +206,7 @@ jobs:
 
   result:
     name: OCR WASM result
-    if: "${{ (always()) && github.event.pull_request.draft != true }}"
+    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') }}"
     needs: [changes, build-wasm]
     runs-on: ubuntu-latest
     timeout-minutes: 5

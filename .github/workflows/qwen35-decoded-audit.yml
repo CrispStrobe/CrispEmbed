@@ -29,6 +29,9 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
+    # Shared build inputs (CMakeLists.txt, ggml, cmake/, src/core/, ...) start
+    # this on main pushes only; a PR touching them gets the Build tier
+    # (tools/ci_selection.py). Model-specific sources still run it here.
       - '.github/workflows/qwen35-decoded-audit.yml'
       - 'tools/ci-heavy/qwen35_decoded_panel.py'
       - 'tools/ci-heavy/qwen35_page_parity.py'
@@ -49,7 +52,6 @@ on:
       - 'src/qwen35_linear.cpp'
       - 'src/qwen35_ocr.cpp'
       - 'tools/ci-heavy/qwen35_profiling.py'
-      - 'CMakeLists.txt'
       - 'tests/results/qwen35-ocr/page-parity.json'
   workflow_dispatch:
 
