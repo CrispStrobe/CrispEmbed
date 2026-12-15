@@ -13,6 +13,7 @@
 #include "ggml-cpu.h"
 #include "core/gpu_backend_pref.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "image_preprocess.h"
 #include "imatrix.h"
 
@@ -372,12 +373,10 @@ bool got_ocr::load(context & ctx, const char * gguf_path, int n_threads, int ver
     // tests/results/licenses/registry-qwen-audit.json), released under the Tongyi
     // Qianwen RESEARCH LICENSE: non-commercial, and no use of the model or its
     // outputs to improve any other large language model.
-    if (!core_env::on("CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE")) {
-        fprintf(stderr, "got_ocr: GOT-OCR2's decoder derives from Qwen1.5-0.5B, released under the Tongyi Qianwen\n"
-                        "  RESEARCH LICENSE AGREEMENT (non-commercial use only; the model and its outputs may not\n"
-                        "  be used to improve other large language models). Set\n"
-                        "  CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE=1 to acknowledge.\n"
-                        "  See: https://huggingface.co/Qwen/Qwen1.5-0.5B/blob/main/LICENSE\n");
+    if (!core_license::require_load("tongyi-qianwen-research", "got_ocr: GOT-OCR2 (decoder derived from Qwen1.5-0.5B)",
+                                    "Tongyi Qianwen RESEARCH LICENSE AGREEMENT, non-commercial use only; the model "
+                                    "and its outputs may not be used to improve other large language models; see "
+                                    "https://huggingface.co/Qwen/Qwen1.5-0.5B/blob/main/LICENSE")) {
         return false;
     }
 

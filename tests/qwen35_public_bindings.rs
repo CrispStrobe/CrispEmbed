@@ -43,6 +43,7 @@ fn main() {
         vlm_prompt: String::new(),
         min_chars: 1,
         min_confidence: 0.0,
+        ..Default::default()
     };
     let mut pipe =
         CrispOcrPipeline::from_stages(false, None, None, None, None, None, None, &[stage], 4)

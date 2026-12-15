@@ -5,6 +5,7 @@
 #include "marker_document.h"
 #include "marker_artifact.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/json.h"
 #include "core/sha256.h"
 
@@ -391,9 +392,9 @@ template <typename F> int convert_guard(crispembed_marker_context * ctx, F fn) {
             throw std::runtime_error("TeleOCR requires CRISPEMBED_TELEOCR=1");
         // TeleOCR's vision tower is under the Qwen RESEARCH LICENSE (docs/teleocr-license.md);
         // the PDFium text mode loads no model and needs no acknowledgement.
-        if (ctx->opts.mode != 1 && !core_env::on("CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE"))
-            throw std::runtime_error("TeleOCR's vision tower is under the Qwen RESEARCH LICENSE (non-commercial); "
-                                     "set CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1 to acknowledge");
+        if (ctx->opts.mode != 1 && !core_license::load_accepted("qwen-research"))
+            throw std::runtime_error(core_license::refusal_message("qwen-research", "TeleOCR's vision tower",
+                                                                   "Qwen RESEARCH LICENSE, non-commercial use only"));
         ctx->doc.backend = ctx->opts.mode == 1 ? "pdfium-text" : "crispembed-teleocr";
         fn(*ctx);
         finish(*ctx, start);
@@ -432,7 +433,7 @@ extern "C" crispembed_marker_context * crispembed_marker_init(const crispembed_m
         c->opts = checked_options(config);
         if (c->opts.mode != 1) {
             if (core_env::on("CRISPEMBED_MARKER_ARTIFACTS")) {
-                if (!core_env::on("CRISPEMBED_TELEOCR") || !core_env::on("CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE"))
+                if (!core_env::on("CRISPEMBED_TELEOCR") || !core_license::load_accepted("qwen-research"))
                     throw std::runtime_error(
                         "TeleOCR requires feature enablement and Qwen Research acknowledgement before model access");
                 c->loaded_model_sha256 = extraction_file_sha256(c->opts.model_path);
@@ -546,7 +547,7 @@ void require_incremental(const crispembed_marker_context & c) {
     if (!core_env::on("CRISPEMBED_MARKER_INCREMENTAL"))
         throw std::runtime_error("incremental extraction requires CRISPEMBED_MARKER_INCREMENTAL=1");
     if (c.opts.mode != 1 &&
-        (!core_env::on("CRISPEMBED_TELEOCR") || !core_env::on("CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE")))
+        (!core_env::on("CRISPEMBED_TELEOCR") || !core_license::load_accepted("qwen-research")))
         throw std::runtime_error("incremental TeleOCR requires feature enablement and Qwen Research acknowledgement");
 }
 

@@ -1173,6 +1173,9 @@ target_link_libraries(test-marker-api PRIVATE crispembed)
 add_executable(test-license-consent tests/test_license_consent.cpp)
 target_link_libraries(test-license-consent PRIVATE crispembed)
 
+add_executable(test-license-load-gate tests/test_license_load_gate.cpp)
+target_link_libraries(test-license-load-gate PRIVATE crispembed)
+
 add_executable(test-marker-backend tests/test-marker-backend.cpp)
 target_link_libraries(test-marker-backend PRIVATE crispembed)
 

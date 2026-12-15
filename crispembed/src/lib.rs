@@ -120,6 +120,53 @@ pub fn accept_biometric_use() {
     unsafe { crispembed_sys::crispembed_accept_biometric_use() }
 }
 
+/// Record the user's consent to one restricted model licence for LOADS in this
+/// process. Engines whose weights carry such a licence refuse to load them
+/// (from the registry, the cache, a local path or a pipeline stage) until it is
+/// accepted: `qwen-research` (TeleOCR, Qwen2.5-VL-3B derivatives),
+/// `tongyi-qianwen-research` (GOT-OCR2), `lfm1.0` (LFM2-VL), `oxr` (OXR-1.0
+/// OCR / D-FINE layout), `cc-by-nc-4.0` (Jina OCR v1, Transcoda),
+/// `cc-by-nc-sa-3.0` (PosFormer). The tag is the one [`ModelLicenseInfo::spdx`]
+/// reports. The operator's process-wide licence variable and the legacy per-licence variables
+/// (e.g. `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`) still work. Blanket
+/// values (`""`, `"all"`, `"*"`) are refused. No environment variable is set.
+pub fn accept_model_license(spdx: &str) -> Result<(), String> {
+    if spdx.is_empty() || spdx == "all" || spdx == "*" {
+        return Err(format!("accept_model_license needs one exact licence tag, got '{spdx}'"));
+    }
+    let tag = CString::new(spdx).map_err(|e| format!("invalid licence tag: {e}"))?;
+    if unsafe { crispembed_sys::crispembed_accept_model_license(tag.as_ptr()) } == 1 {
+        Ok(())
+    } else {
+        Err(format!("licence tag refused: '{spdx}'"))
+    }
+}
+
+/// True when loading weights under `spdx` is currently acknowledged, through
+/// [`accept_model_license`] or the environment.
+pub fn model_license_load_accepted(spdx: &str) -> bool {
+    match CString::new(spdx) {
+        Ok(tag) => unsafe { crispembed_sys::crispembed_model_license_load_accepted(tag.as_ptr()) == 1 },
+        Err(_) => false,
+    }
+}
+
+/// Withdraw every consent recorded by [`accept_model_license`]. Models already
+/// loaded stay loaded; environment variables are unchanged.
+pub fn reset_model_license_acceptance() {
+    unsafe { crispembed_sys::crispembed_reset_model_license_acceptance() }
+}
+
+/// The calling thread's most recent licence load refusal, if any.
+fn last_license_refusal() -> Option<String> {
+    let ptr = unsafe { crispembed_sys::crispembed_model_license_last_refusal() };
+    if ptr.is_null() {
+        return None;
+    }
+    let text = unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned();
+    (!text.is_empty()).then_some(text)
+}
+
 impl CrispEmbed {
     /// Load a GGUF model file.
     ///
@@ -1463,11 +1510,27 @@ impl OcrModel {
         let path = CString::new(model_path).map_err(|e| format!("invalid path: {e}"))?;
         let ctx = unsafe { crispembed_sys::crispembed_ocr_model_init(path.as_ptr(), n_threads) };
         if ctx.is_null() {
+            // A restricted licence that was not accepted is the actionable
+            // cause; report it instead of the generic failure.
+            if let Some(refusal) = last_license_refusal() {
+                return Err(refusal);
+            }
             return Err(format!(
                 "crispembed_ocr_model_init failed for '{model_path}'"
             ));
         }
         Ok(Self { ctx })
+    }
+
+    /// Engine-specific diagnostic of the most recent failed call, if the
+    /// engine records one (currently the Qwen3.5 OCR family).
+    pub fn last_error(&self) -> Option<String> {
+        let ptr = unsafe { crispembed_sys::crispembed_ocr_model_last_error(self.ctx) };
+        if ptr.is_null() {
+            return None;
+        }
+        let text = unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned();
+        (!text.is_empty()).then_some(text)
     }
 
     /// Recognize math in a raw grayscale or RGB(A) pixel buffer.
@@ -2849,8 +2912,10 @@ pub struct OcrPipelineResult {
     pub markdown: String,
 }
 
-/// Per-stage cleanup recipe (the 10 classical knobs + NAFNet denoise toggle).
-#[derive(Clone)]
+/// Per-stage cleanup recipe: every field of `crispembed_scan_cleanup_params`
+/// plus the stage's cleanup/NAFNet toggles. Defaults equal
+/// `crispembed_scan_cleanup_defaults()`.
+#[derive(Clone, Debug, PartialEq)]
 pub struct OcrCleanupSpec {
     pub enabled: bool,
     pub deskew: bool,
@@ -2863,7 +2928,13 @@ pub struct OcrCleanupSpec {
     pub morph_kernel: i32,
     pub border_threshold: f32,
     pub deskew_max_angle: f32,
-    pub deskew_consensus: bool, // cross-check the two skew detectors before rotating
+    /// Native `deskew_consensus` mode (0/1/2). Existing `bool` values convert
+    /// with `.into()`: `true` is [`DeskewConsensus::Consensus`].
+    pub deskew_consensus: DeskewConsensus,
+    pub despeckle: bool,       // remove isolated dark specks/dust
+    pub despeckle_thresh: f32,  // speck vs local-median darkness gap 0..1
+    pub blackfilter: bool,      // clear large solid dark regions
+    pub blackfilter_thresh: f32, // dark-pixel threshold 0..1
     pub denoise: bool,          // NAFNet tier-2
 }
 
@@ -2881,35 +2952,265 @@ impl Default for OcrCleanupSpec {
             morph_kernel: 51,
             border_threshold: 0.15,
             deskew_max_angle: 15.0,
-            deskew_consensus: true,
+            deskew_consensus: DeskewConsensus::Consensus,
+            despeckle: true,
+            despeckle_thresh: 0.25,
+            blackfilter: true,
+            blackfilter_thresh: 0.20,
             denoise: false,
         }
     }
 }
 
-/// TeleOCR stage selector. Requires `CRISPEMBED_TELEOCR=1`, `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`
-/// (its vision tower is under the non-commercial Qwen Research License) and an explicit local GGUF.
-pub const OCR_ENGINE_TELEOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_TELEOCR;
+impl OcrCleanupSpec {
+    /// The native `crispembed_scan_cleanup_params` for this recipe.
+    pub fn to_native(&self) -> crispembed_sys::ScanCleanupParams {
+        use std::os::raw::c_int;
+        crispembed_sys::ScanCleanupParams {
+            deskew: self.deskew as c_int,
+            crop_borders: self.crop_borders as c_int,
+            whiten_background: self.whiten_background as c_int,
+            binarize: self.binarize as c_int,
+            binarize_method: self.binarize_method,
+            sauvola_k: self.sauvola_k,
+            sauvola_window: self.sauvola_window,
+            morph_kernel: self.morph_kernel,
+            border_threshold: self.border_threshold,
+            deskew_max_angle: self.deskew_max_angle,
+            despeckle: self.despeckle as c_int,
+            despeckle_thresh: self.despeckle_thresh,
+            blackfilter: self.blackfilter as c_int,
+            blackfilter_thresh: self.blackfilter_thresh,
+            deskew_consensus: self.deskew_consensus.as_native(),
+        }
+    }
+
+    /// Sets the deskew consensus mode; accepts a [`DeskewConsensus`], a
+    /// `bool` (`true` = consensus) or the native `i32` mode.
+    pub fn with_deskew_consensus(mut self, mode: impl Into<DeskewConsensus>) -> Self {
+        self.deskew_consensus = mode.into();
+        self
+    }
+}
+
+/// Deskew cross-check mode, the native `crispembed_scan_cleanup_params::deskew_consensus`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[repr(i32)]
+pub enum DeskewConsensus {
+    /// 0: rotate on the primary skew detector alone.
+    Off = 0,
+    /// 1: rotate only when the two skew detectors agree (native default).
+    #[default]
+    Consensus = 1,
+    /// 2: rectify ruled photos first, then fall back to consensus. Libraries
+    /// older than this mode treat it as `Consensus`.
+    RectifyRuled = 2,
+}
+
+impl DeskewConsensus {
+    /// The native integer mode.
+    pub fn as_native(self) -> std::os::raw::c_int {
+        self as std::os::raw::c_int
+    }
+}
+
+impl From<bool> for DeskewConsensus {
+    fn from(on: bool) -> Self {
+        if on { Self::Consensus } else { Self::Off }
+    }
+}
+
+impl From<i32> for DeskewConsensus {
+    /// Native mode: 0 = off, 2 = rectify ruled, any other value = consensus
+    /// (the native code treats every non-zero value other than 2 as consensus).
+    fn from(mode: i32) -> Self {
+        match mode {
+            0 => Self::Off,
+            2 => Self::RectifyRuled,
+            _ => Self::Consensus,
+        }
+    }
+}
+
+impl From<DeskewConsensus> for i32 {
+    fn from(mode: DeskewConsensus) -> Self {
+        mode.as_native()
+    }
+}
+
+impl From<DeskewConsensus> for bool {
+    /// Whether any cross-check runs (mode 1 or 2).
+    fn from(mode: DeskewConsensus) -> Self {
+        mode != DeskewConsensus::Off
+    }
+}
+
+// Stage selectors for `OcrStageSpec::engine` (append-only; equal to the
+// CRISPEMBED_OCR_ENGINE_* defines in crispembed.h). Several engines are
+// experimental and need their own feature gate; restricted-licence engines
+// additionally need [`accept_model_license`] (see each constant).
+pub const OCR_ENGINE_DBNET_TROCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_DBNET_TROCR;
+pub const OCR_ENGINE_SURYA: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_SURYA;
+/// GOT-OCR2. Weights under `tongyi-qianwen-research` (non-commercial).
+pub const OCR_ENGINE_GOT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_GOT;
+pub const OCR_ENGINE_GLM: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_GLM;
+/// Qwen2-VL / Qwen2.5-VL / PaddleOCR-VL. Qwen2.5-VL-3B derivatives are under `qwen-research`.
+pub const OCR_ENGINE_QWEN2VL: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_QWEN2VL;
+pub const OCR_ENGINE_INTERNVL2: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_INTERNVL2;
+pub const OCR_ENGINE_TESSERACT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_TESSERACT;
+pub const OCR_ENGINE_PARSEQ: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_PARSEQ;
+pub const OCR_ENGINE_DEEPSEEK_OCR2: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_DEEPSEEK_OCR2;
+pub const OCR_ENGINE_PIX2STRUCT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_PIX2STRUCT;
+pub const OCR_ENGINE_GRANITE_VISION: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_GRANITE_VISION;
+pub const OCR_ENGINE_LIGHTONOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_LIGHTONOCR;
+pub const OCR_ENGINE_QWEN3VL: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_QWEN3VL;
 pub const OCR_ENGINE_UNLIMITED_OCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_UNLIMITED_OCR;
+/// Metadata-dispatched GGUF (`crispembed_ocr_model_*`); PosFormer weights are
+/// `cc-by-nc-sa-3.0`, Transcoda and Jina OCR v1 `cc-by-nc-4.0`.
+pub const OCR_ENGINE_UNIFIED: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_UNIFIED;
+pub const OCR_ENGINE_TESSERACT_FRAKTUR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_TESSERACT_FRAKTUR;
+pub const OCR_ENGINE_PPOCRV6: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_PPOCRV6;
+pub const OCR_ENGINE_EASYOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_EASYOCR;
+pub const OCR_ENGINE_OLMOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_OLMOCR;
+/// LFM2-VL. Weights under `lfm1.0` (revenue-capped commercial use).
+pub const OCR_ENGINE_LFM2_VL: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_LFM2_VL;
+/// Qwen3.5 OCR family (experimental; `CRISPEMBED_QWEN35_OCR=1`, explicit local GGUF).
+pub const OCR_ENGINE_QWEN35_OCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_QWEN35_OCR;
+/// OvisOCR2 (explicit gated format 2).
+pub const OCR_ENGINE_OVISOCR2: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_OVISOCR2;
+/// OvisOCR3 (gated format 3, plain OCR).
+pub const OCR_ENGINE_OVISOCR3: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_OVISOCR3;
 pub const OCR_ENGINE_MINICPM_OCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_MINICPM_OCR;
+/// TeleOCR stage selector. Requires `CRISPEMBED_TELEOCR=1`, an explicit local GGUF and
+/// acceptance of `qwen-research` (its vision tower is under the non-commercial Qwen
+/// Research License): [`accept_model_license`]`("qwen-research")`,
+/// the operator's licence variable, or `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`.
+/// The native stage enforces it and [`CrispOcrPipeline::run`] reports the refusal.
+pub const OCR_ENGINE_TELEOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_TELEOCR;
 pub const OCR_ENGINE_MINERU25_PRO: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_MINERU25_PRO;
+/// OXR-1.0 (`CRISPEMBED_OXR=1`; weights under the `oxr` licence).
 pub const OCR_ENGINE_OXR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_OXR;
+/// One past the highest stage selector this binding knows.
+pub const OCR_ENGINE_COUNT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_COUNT;
 
 /// One fully-specified pipeline stage for [`CrispOcrPipeline::from_stages`].
-#[derive(Clone)]
+/// Mirrors `crispembed_ocr_stage` field by field. Build with
+/// `OcrStageSpec { engine, model_a, ..Default::default() }`; the defaults are
+/// the native ones, so unset fields behave as the library does.
+#[derive(Clone, Debug, PartialEq)]
 pub struct OcrStageSpec {
     pub source_type: i32, // 0=auto 1=screenshot 2=scanned_doc 3=photo
-    pub engine: i32, // 0..19 existing; 20=qwen35_ocr, 21=ovisocr2, 22=ovisocr3, 23=minicpm_ocr, 24=teleocr, 25=mineru25_pro, 26=oxr
+    /// Stage selector, one of the `OCR_ENGINE_*` constants (0..OCR_ENGINE_COUNT).
+    pub engine: i32,
+    /// Detector / single-model GGUF.
     pub model_a: String,
+    /// Recognizer GGUF (dbnet_trocr / surya / ppocrv6 ...).
     pub model_b: String,
+    /// Optional line-orientation classifier GGUF (e.g. PP-LCNet 0/180);
+    /// empty = no orientation model.
+    pub model_c: String,
     pub cleanup: OcrCleanupSpec,
     pub det_prob_threshold: f32,
     pub det_box_threshold: f32,
-    pub det_target_short: i32,
-    pub vlm_max_tokens: i32,
-    pub vlm_prompt: String,
+    pub det_target_short: i32,     // 0 = default 736
+    pub det_max_side: i32,         // 0 = default 2000
+    pub det_min_height: i32,       // 0 = default 30
+    pub det_width_height_ratio: f32, // 0 = default 8; negative disables
+    pub det_max_candidates: i32,   // 0 = default 1000; negative disables
+    pub det_dilation: i32,         // 0 = default 1; negative disables
+    pub det_score_mode: i32,       // 0 = fast, 1 = accurate
+    pub vlm_max_tokens: i32,       // 0 = engine default
+    pub vlm_prompt: String,        // "" = engine default
     pub min_chars: i32,
     pub min_confidence: f32,
+    /// Tesseract engines: 0 = DBNet regions, 1 = classical page segmentation.
+    pub page_segmentation: i32,
+}
+
+impl Default for OcrStageSpec {
+    fn default() -> Self {
+        Self {
+            source_type: 0,
+            engine: OCR_ENGINE_DBNET_TROCR,
+            model_a: String::new(),
+            model_b: String::new(),
+            model_c: String::new(),
+            cleanup: OcrCleanupSpec::default(),
+            det_prob_threshold: 0.3,
+            det_box_threshold: 0.5,
+            det_target_short: 0,
+            det_max_side: 0,
+            det_min_height: 0,
+            det_width_height_ratio: 0.0,
+            det_max_candidates: 0,
+            det_dilation: 0,
+            det_score_mode: 0,
+            vlm_max_tokens: 0,
+            vlm_prompt: String::new(),
+            min_chars: 8,
+            min_confidence: 0.5,
+            page_segmentation: 0,
+        }
+    }
+}
+
+impl OcrStageSpec {
+    /// Marshal into the native `crispembed_ocr_stage`. The returned pointers
+    /// borrow the strings pushed onto `keep`, which must outlive the native
+    /// call. Rejects an engine outside `0..OCR_ENGINE_COUNT` (the native layer
+    /// would silently run DBNet+TrOCR instead) and interior NUL bytes.
+    pub fn to_native(
+        &self,
+        keep: &mut Vec<CString>,
+    ) -> Result<crispembed_sys::CrispembedOcrStage, String> {
+        use std::os::raw::{c_char, c_int};
+        if !(0..OCR_ENGINE_COUNT).contains(&self.engine) {
+            return Err(format!(
+                "unknown OCR stage engine {} (this binding knows 0..{})",
+                self.engine,
+                OCR_ENGINE_COUNT - 1
+            ));
+        }
+        // Empty optional strings become NULL, which the header documents as
+        // "not set" (model_b/model_c) or "engine default" (vlm_prompt).
+        let mut ptr = |value: &str, what: &str, null_if_empty: bool| -> Result<*const c_char, String> {
+            if null_if_empty && value.is_empty() {
+                return Ok(std::ptr::null());
+            }
+            let c = CString::new(value).map_err(|e| format!("{what}: {e}"))?;
+            let p = c.as_ptr(); // heap buffer: stable when the CString moves
+            keep.push(c);
+            Ok(p)
+        };
+        let model_a = ptr(&self.model_a, "model_a", false)?;
+        let model_b = ptr(&self.model_b, "model_b", false)?;
+        let model_c = ptr(&self.model_c, "model_c", true)?;
+        let vlm_prompt = ptr(&self.vlm_prompt, "vlm_prompt", true)?;
+        Ok(crispembed_sys::CrispembedOcrStage {
+            source_type: self.source_type,
+            engine: self.engine,
+            model_a,
+            model_b,
+            model_c,
+            cleanup_enabled: self.cleanup.enabled as c_int,
+            denoise: self.cleanup.denoise as c_int,
+            cleanup: self.cleanup.to_native(),
+            det_prob_threshold: self.det_prob_threshold,
+            det_box_threshold: self.det_box_threshold,
+            det_target_short: self.det_target_short,
+            det_max_side: self.det_max_side,
+            det_min_height: self.det_min_height,
+            det_width_height_ratio: self.det_width_height_ratio,
+            det_max_candidates: self.det_max_candidates,
+            det_dilation: self.det_dilation,
+            det_score_mode: self.det_score_mode,
+            vlm_max_tokens: self.vlm_max_tokens,
+            vlm_prompt,
+            min_chars: self.min_chars,
+            min_confidence: self.min_confidence,
+            page_segmentation: self.page_segmentation,
+        })
+    }
 }
 
 /// Configurable OCR pipeline: source-type routing + per-stage image cleanup
@@ -3029,7 +3330,19 @@ impl CrispOcrPipeline {
             )
         };
         if full_text_ptr.is_null() {
-            return Err("OCR pipeline recognition failed; see native diagnostics".into());
+            // The native stage error names the cause, e.g. a restricted
+            // licence that was not accepted for a TeleOCR stage.
+            let ptr = unsafe { crispembed_sys::crispembed_ocr_pipeline_last_error(self.ctx) };
+            let native = if ptr.is_null() {
+                String::new()
+            } else {
+                unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned()
+            };
+            return Err(if native.is_empty() {
+                "OCR pipeline recognition failed; see native diagnostics".into()
+            } else {
+                format!("OCR pipeline recognition failed: {native}")
+            });
         }
         let full_text = unsafe { CStr::from_ptr(full_text_ptr) }
             .to_string_lossy()
@@ -3189,66 +3502,11 @@ impl CrispOcrPipeline {
         let tess_dir = cstr_opt(tess_model_dir, "tess_model_dir")?;
         // Keep the per-stage CStrings alive until after the init call (C++
         // copies them into std::string).
-        let mut keep: Vec<CString> = Vec::with_capacity(stages.len() * 3);
+        let mut keep: Vec<CString> = Vec::with_capacity(stages.len() * 4);
         let mut c_stages: Vec<crispembed_sys::CrispembedOcrStage> =
             Vec::with_capacity(stages.len());
         for s in stages {
-            let a = CString::new(s.model_a.as_str()).map_err(|e| format!("model_a: {e}"))?;
-            let b = CString::new(s.model_b.as_str()).map_err(|e| format!("model_b: {e}"))?;
-            let p = CString::new(s.vlm_prompt.as_str()).map_err(|e| format!("vlm_prompt: {e}"))?;
-            let (a_ptr, b_ptr) = (a.as_ptr(), b.as_ptr());
-            let p_ptr = if s.vlm_prompt.is_empty() {
-                std::ptr::null()
-            } else {
-                p.as_ptr()
-            };
-            keep.push(a);
-            keep.push(b);
-            keep.push(p);
-            c_stages.push(crispembed_sys::CrispembedOcrStage {
-                source_type: s.source_type,
-                engine: s.engine,
-                model_a: a_ptr,
-                model_b: b_ptr,
-                // Not surfaced by OcrStageSpec yet; NULL = "no orientation model",
-                // which is what the pipeline did before the field existed here.
-                model_c: std::ptr::null(),
-                cleanup_enabled: s.cleanup.enabled as std::os::raw::c_int,
-                denoise: s.cleanup.denoise as std::os::raw::c_int,
-                cleanup: crispembed_sys::ScanCleanupParams {
-                    deskew: s.cleanup.deskew as std::os::raw::c_int,
-                    crop_borders: s.cleanup.crop_borders as std::os::raw::c_int,
-                    whiten_background: s.cleanup.whiten_background as std::os::raw::c_int,
-                    binarize: s.cleanup.binarize as std::os::raw::c_int,
-                    binarize_method: s.cleanup.binarize_method,
-                    sauvola_k: s.cleanup.sauvola_k,
-                    sauvola_window: s.cleanup.sauvola_window,
-                    morph_kernel: s.cleanup.morph_kernel,
-                    border_threshold: s.cleanup.border_threshold,
-                    deskew_max_angle: s.cleanup.deskew_max_angle,
-                    deskew_consensus: s.cleanup.deskew_consensus as std::os::raw::c_int,
-                    // despeckle/blackfilter knobs are not in OcrCleanupSpec; take
-                    // the library defaults (also covers fields added later).
-                    ..unsafe { crispembed_sys::crispembed_scan_cleanup_defaults() }
-                },
-                det_prob_threshold: s.det_prob_threshold,
-                det_box_threshold: s.det_box_threshold,
-                det_target_short: s.det_target_short,
-                // The header documents 0 as "use the library default" for every
-                // one of these, so zeroing them reproduces the behaviour this
-                // binding had while the fields were missing.
-                det_max_side: 0,
-                det_min_height: 0,
-                det_width_height_ratio: 0.0,
-                det_max_candidates: 0,
-                det_dilation: 0,
-                det_score_mode: 0,
-                vlm_max_tokens: s.vlm_max_tokens,
-                vlm_prompt: p_ptr,
-                min_chars: s.min_chars,
-                min_confidence: s.min_confidence,
-                page_segmentation: 0, // 0 = DBNet, as before this field existed here
-            });
+            c_stages.push(s.to_native(&mut keep)?);
         }
         let ctx = unsafe {
             crispembed_sys::crispembed_ocr_pipeline_init_stages(
