@@ -420,6 +420,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_ACCEPT_LICENSE` | value | unset | value | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_LFM2_ENCODER_MODEL` | value | unset | path | tuning / config | `crispembed/tests/lfm2_encoder_live.rs` |  |
 | `CRISPEMBED_OFFLINE` | on/value | off | value | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_SYS_LIB_DIR` | value | unset | path | tuning / config | `crispembed-sys/build.rs` |  |
@@ -489,7 +490,6 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
 | `CRISPEMBED_ACCEPT_LFM_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
-| `CRISPEMBED_ACCEPT_LICENSE` | value | unset | value | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/model_mgr.cpp`, `src/core/license_gate.h` |  |
 | `CRISPEMBED_ACCEPT_OXR_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
 | `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE` | on/value | off | string | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/server/server.cpp`, `src/core/license_gate.h` |  |
 | `CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
