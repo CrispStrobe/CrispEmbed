@@ -23,6 +23,7 @@
 #include "image_preprocess.h"
 #include "crispembed_diff.h"
 #include "core/sched_fit.h"
+#include "core/kv_cache_opts.h"
 #include "core/vlm_fit.h"
 #include "core/gguf_loader.h"
 #include "core/bpe.h"
@@ -781,7 +782,9 @@ bool alloc_kv_cache(context & ctx, int max_seq) {
     ggml_set_name(ctx.kvc.k, "kv_k");
     ggml_set_name(ctx.kvc.v, "kv_v");
 
-    ctx.kvc.buf = ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, ctx.backend);
+    // CRISPEMBED_KV_ON_CPU=1 keeps the cache in host RAM (core/kv_cache_opts.h).
+    ctx.kvc.buf = ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx,
+                                                 core_kv::cache_backend(ctx.backend, ctx.backend_cpu, "internvl2_ocr"));
     if (!ctx.kvc.buf) {
         fprintf(stderr, "internvl2_ocr: KV cache alloc failed (max_seq=%d)\n", max_seq);
         ggml_free(ctx.kvc.ctx);

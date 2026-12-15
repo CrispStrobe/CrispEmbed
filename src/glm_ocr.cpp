@@ -4,6 +4,7 @@
 #include "glm_ocr.h"
 #include "crispembed_diff.h"
 #include "core/sched_fit.h"
+#include "core/kv_cache_opts.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "core/ram_guard.h"
@@ -371,8 +372,26 @@ static vision_graph build_vision_graph(context & ctx, int n_patches) {
     const float eps = vhp.rms_norm_eps;
     const int T = n_patches;
 
-    size_t meta_size =
-        (size_t)(n_layers * 64 + 200) * ggml_tensor_overhead() + ggml_graph_overhead_custom(16384, false);
+    // The explicit attention materialises (T, T, heads) F32 scores: 25 GB for
+    // an A4 page (19824 patches). Queries are processed in chunks instead, so
+    // only (T, chunk, heads) scores exist at once; every row's softmax still
+    // sees all keys, so the result is the same F32 math. Chunk rows are chosen
+    // so one chunk's scores stay near CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB
+    // (default 256 MiB; 0 = one chunk, the old graph).
+    int attn_chunk = T;
+    {
+        long long budget_mb = 256;
+        if (const char * e = std::getenv("CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB")) budget_mb = std::atoll(e);
+        if (budget_mb > 0) {
+            const long long rows = (budget_mb << 20) / (4LL * T * (long long)nh);
+            attn_chunk = (int)std::max(64LL, std::min<long long>(T, rows));
+            attn_chunk = std::max(attn_chunk, (T + 159) / 160); // stay inside the scheduler's 65536 nodes
+        }
+    }
+    const int n_chunks = (T + attn_chunk - 1) / attn_chunk;
+    const int graph_size = 16384 + n_layers * n_chunks * 12;
+    size_t meta_size = (size_t)(n_layers * (64 + 12 * n_chunks) + 200) * ggml_tensor_overhead() +
+                       ggml_graph_overhead_custom(graph_size, false);
     ctx.compute_meta.resize(meta_size);
     ggml_init_params ip{ meta_size, ctx.compute_meta.data(), true };
     ggml_context * g = ggml_init(ip);
@@ -390,23 +409,7 @@ static vision_graph build_vision_graph(context & ctx, int n_patches) {
     // Explicit F32 attention by default (flash-attn's F16 K/V loses precision on
     // this ViT's massive activations); GLM_OCR_VISION_FLASH=1 to A/B the flash path.
     const bool use_flash_attn = core_env::on("GLM_OCR_VISION_FLASH");
-    // The explicit attention materialises (T, T, heads) F32 scores: 25 GB for
-    // an A4 page (19824 patches). Queries are processed in chunks instead, so
-    // only (T, chunk, heads) scores exist at once; every row's softmax still
-    // sees all keys, so the result is the same F32 math. Chunk rows are chosen
-    // so one chunk's scores stay near CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB
-    // (default 256 MiB; 0 = one chunk, the old graph).
-    int attn_chunk = T;
-    {
-        long long budget_mb = 256;
-        if (const char * e = std::getenv("CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB")) budget_mb = std::atoll(e);
-        if (budget_mb > 0) {
-            const long long rows = (budget_mb << 20) / (4LL * T * (long long)nh);
-            attn_chunk = (int)std::max(64LL, std::min<long long>(T, rows));
-        }
-    }
-    const int n_chunks = (T + attn_chunk - 1) / attn_chunk;
-    ggml_cgraph * gf = ggml_new_graph_custom(g, 16384 + n_layers * n_chunks * 12, false);
+    ggml_cgraph * gf = ggml_new_graph_custom(g, graph_size, false);
 
     // Input: pre-computed patch embeddings (D, n_patches)
     ggml_tensor * x = ggml_new_tensor_2d(g, GGML_TYPE_F32, D, T);
@@ -613,7 +616,8 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
     std::vector<ggml_backend_t> backends;
     backends.push_back(ctx.backend);
     if (ctx.backend_cpu) backends.push_back(ctx.backend_cpu);
-    ctx.sched = ggml_backend_sched_new(backends.data(), nullptr, (int)backends.size(), 16384, false, false);
+    // 65536: the chunked vision attention adds ~12 nodes per chunk and layer.
+    ctx.sched = ggml_backend_sched_new(backends.data(), nullptr, (int)backends.size(), 65536, false, false);
 
     ctx.bench = core_env::on("CRISPEMBED_GLM_OCR_BENCH");
 
@@ -1298,7 +1302,9 @@ static bool alloc_kv_cache(context & ctx, int max_seq) {
     ctx.kvc.ctx = ggml_init(ip);
     ctx.kvc.k = ggml_new_tensor_4d(ctx.kvc.ctx, GGML_TYPE_F16, hd, max_seq, nkv, n_layers);
     ctx.kvc.v = ggml_new_tensor_4d(ctx.kvc.ctx, GGML_TYPE_F16, hd, max_seq, nkv, n_layers);
-    ctx.kvc.buf = ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, ctx.backend);
+    // CRISPEMBED_KV_ON_CPU=1 keeps the cache in host RAM (core/kv_cache_opts.h).
+    ctx.kvc.buf =
+        ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, core_kv::cache_backend(ctx.backend, ctx.backend_cpu, "glm_ocr"));
     if (!ctx.kvc.buf) {
         fprintf(stderr, "glm_ocr: KV cache alloc failed\n");
         ggml_free(ctx.kvc.ctx);

@@ -332,8 +332,8 @@ Each budget is also settable per context through the C API (`qwen2vl_ocr_set_max
 | `CRISPEMBED_MAX_PIXELS` | model reference | Pixel cap after resizing, for every engine that reads it (Qwen2-VL family, LightOnOCR as a longest side, InternVL2 as a tile count). |
 | `CRISPEMBED_QWEN2VL_MAX_PIXELS`, `CRISPEMBED_LIGHTONOCR_MAX_PIXELS`, `CRISPEMBED_INTERNVL2_MAX_PIXELS` | unset | The same cap for one engine; wins over `CRISPEMBED_MAX_PIXELS`. |
 | `CRISPEMBED_VLM_MAX_NEW_TOKENS` | unset | Caps the new tokens of every engine that bounds generation by its context (Qwen2-VL family, LightOnOCR, GLM-OCR, GOT-OCR, InternVL2). The KV cache is sized for prompt + new tokens. |
-| `CRISPEMBED_KV_QUANT` | f16 | KV cache dtype: `f16`, `f32`, `q8_0` or `q4_0`; quantised rows are dequantised to F32 on read. `CRISPEMBED_KV_QUANT_QWEN2VL` sets it for the Qwen2-VL family only. TeleOCR and MinerU keep their F32 cache. Same names and values as CrispASR's `CRISPASR_KV_QUANT`. |
-| `CRISPEMBED_KV_ON_CPU` | 0 | `1` keeps the KV cache in host RAM; the scheduler copies it to the GPU each step (slower; try `CRISPEMBED_KV_QUANT=q8_0` first). |
+| `CRISPEMBED_KV_QUANT` | f16 | KV cache dtype for the Qwen2-VL family: `f16`, `f32`, `q8_0` or `q4_0`; quantised rows are dequantised to F32 on read. `CRISPEMBED_KV_QUANT_QWEN2VL` sets it for the Qwen2-VL family only. TeleOCR and MinerU keep their F32 cache. Same names and values as CrispASR's `CRISPASR_KV_QUANT`. |
+| `CRISPEMBED_KV_ON_CPU` | 0 | `1` keeps the KV cache in host RAM (Qwen2-VL family, LightOnOCR, GLM-OCR, InternVL2); the scheduler copies it to the GPU each step (slower; try `CRISPEMBED_KV_QUANT=q8_0` first). |
 | `CRISPEMBED_VLM_RELEASE_COMPUTE` | 1 | The Qwen2-VL family frees the previous page's KV cache before encoding and rebuilds its scheduler after the vision stage, so the vision-sized compute buffer is not held while the KV cache is allocated and through decode. `0` keeps both. |
 | `CRISPEMBED_VLM_MEM_REPORT` | 0 | `1` prints weights, KV cache, compute buffers and the device's free memory per stage. |
 
