@@ -51,6 +51,7 @@ on:
       - 'tools/ci-heavy/qwen35_profiling.py'
       - 'CMakeLists.txt'
       - 'tests/results/qwen35-ocr/page-parity.json'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -75,12 +76,17 @@ jobs:
       - run: python tests/test_qwen35_receipt.py -v
 
   profile-counters:
+    # macOS runners are the scarcest on this account (a few concurrent jobs
+    # shared by every repo), so on pull requests this leg waited for hours and
+    # was then cancelled by the next push. PRs run Linux/Windows; main pushes
+    # and manual dispatch (workflow_dispatch on the PR branch) add macOS.
     if: github.event.pull_request.draft != true
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
