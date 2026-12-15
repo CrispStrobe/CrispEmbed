@@ -13,6 +13,10 @@
 //      licence gate passes (the empty file then fails for its own reasons)
 //   4. an OCR pipeline TeleOCR stage reports the refusal through
 //      crispembed_ocr_pipeline_last_error, and no longer once accepted
+//   5. embedders/rerankers (crispembed_init) and GLiNER (crispembed_ner_init)
+//      take the licence from the registry file name or general.license, warn
+//      by default and refuse under CRISPEMBED_ENFORCE_LICENSE_GATE=1, with the
+//      same acceptance rule (download acceptance never counts)
 //
 // The synthetic GGUFs carry only metadata, so nothing is downloaded or run.
 #include "crispembed.h"
@@ -241,6 +245,84 @@ static int crispembed_test_main(int, char **) {
         std::fprintf(stderr, "[teleocr stage with acceptance] last_error: %s\n", error);
         check(!std::strstr(error, "restricted licence"), "4: accepted stage is not refused for its licence");
         crispembed_ocr_pipeline_free(pipe);
+    }
+
+    // 5. Embedders, rerankers and GLiNER (crispembed_init, crispembed_ner_init).
+    //    The licence comes from the registry file name, else general.license.
+    //    Acceptance is the load rule above. Unacknowledged loads warn and
+    //    continue; CRISPEMBED_ENFORCE_LICENSE_GATE=1 refuses them.
+    {
+        const auto other = dir / "elsewhere";
+        std::filesystem::create_directories(other);
+        auto not_refused = []() {
+            return std::strlen(crispembed_model_license_last_refusal()) == 0;
+        };
+        auto embed = [](const std::string & path) {
+            crispembed_context * c = crispembed_init(path.c_str(), 1);
+            if (c) crispembed_free(c);
+        };
+        const std::vector<kv> bert = { str_kv("general.architecture", "bert") };
+        // jina-v5-nano is cc-by-nc-4.0 in the registry; this copy is outside any cache.
+        const std::string jina = write_gguf(other / "jina-v5-nano-q4_k-imatrix.gguf", bert);
+
+        // Warn-only (default): no refusal is recorded, loading goes on.
+        clear_acceptance();
+        set_env("CRISPEMBED_ENFORCE_LICENSE_GATE", nullptr);
+        embed(jina);
+        check(not_refused(), "5: default mode warns instead of refusing");
+
+        set_env("CRISPEMBED_ENFORCE_LICENSE_GATE", "1");
+        check(crispembed_init(jina.c_str(), 1) == nullptr, "5: enforced: restricted embedder refused");
+        std::fprintf(stderr, "[jina-v5-nano enforced] refusal: %s\n", crispembed_model_license_last_refusal());
+        check(refusal_names("cc-by-nc-4.0"), "5: refusal names the registry licence");
+        check(std::strstr(crispembed_model_license_last_refusal(), "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE") != nullptr,
+              "5: refusal names the per-licence variable");
+        set_env("CRISPEMBED_ACCEPT_LICENSE", "cc-by-nc-4.0");
+        embed(jina);
+        check(refusal_names("cc-by-nc-4.0"), "5: download acceptance (exact) does not admit the load");
+        set_env("CRISPEMBED_ACCEPT_LICENSE", "all");
+        embed(jina);
+        check(refusal_names("cc-by-nc-4.0"), "5: download acceptance (all) does not admit the load");
+        set_env("CRISPEMBED_ACCEPT_LICENSE", nullptr);
+        check(crispembed_accept_model_license("cc-by-nc-4.0") == 1, "5: accept cc-by-nc-4.0");
+        embed(jina);
+        check(not_refused(), "5: API-accepted embedder is not refused");
+        clear_acceptance();
+        set_env("CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE", "1");
+        embed(jina);
+        check(not_refused(), "5: per-licence variable admits the embedder");
+        clear_acceptance();
+
+        // Not in the registry: the GGUF's own licence decides.
+        const std::string gemma =
+            write_gguf(other / "my-gemma-embed.gguf",
+                       { str_kv("general.architecture", "gemma-embedding"), str_kv("general.license", "Gemma") });
+        embed(gemma);
+        check(refusal_names("gemma"), "5: general.license gemma is checked");
+        const std::string vague = write_gguf(other / "my-model.gguf", { str_kv("general.architecture", "bert"),
+                                                                         str_kv("general.license", "other") });
+        embed(vague);
+        check(not_refused(), "5: general.license other is not checked");
+        // The registry is authoritative for its own file names.
+        const std::string minilm = write_gguf(other / "all-MiniLM-L6-v2-q8_0.gguf",
+                                              { str_kv("general.architecture", "bert"),
+                                                str_kv("general.license", "cc-by-nc-4.0") });
+        embed(minilm);
+        check(not_refused(), "5: permissive registry file is not checked by its metadata");
+
+        // GLiNER (gliner-lfm, lfm1.0) through crispembed_ner_init.
+        const std::string gliner = write_gguf(other / "gliner-lfm-q8_0.gguf", { str_kv("general.architecture", "gliner") });
+        check(crispembed_ner_init(gliner.c_str(), 1) == nullptr, "5: enforced: restricted GLiNER refused");
+        check(refusal_names("lfm1.0"), "5: GLiNER refusal names lfm1.0");
+        set_env("CRISPEMBED_ACCEPT_LFM_LICENSE", "1");
+        void * ner = crispembed_ner_init(gliner.c_str(), 1);
+        check(not_refused(), "5: LFM acknowledgement admits GLiNER");
+        if (ner) crispembed_ner_free(ner);
+        clear_acceptance();
+        set_env("CRISPEMBED_ENFORCE_LICENSE_GATE", nullptr);
+        ner = crispembed_ner_init(gliner.c_str(), 1);
+        check(not_refused(), "5: default mode warns for GLiNER too");
+        if (ner) crispembed_ner_free(ner);
     }
 
     // The ABI probe agrees with this translation unit's view of the struct.
