@@ -336,7 +336,8 @@ Each budget is also settable per context through the C API (`qwen2vl_ocr_set_max
 | `CRISPEMBED_KV_QUANT` | f16 | KV cache dtype for the Qwen2-VL family: `f16`, `f32`, `q8_0` or `q4_0`; quantised rows are dequantised to F32 on read. `CRISPEMBED_KV_QUANT_QWEN2VL` sets it for the Qwen2-VL family only. TeleOCR and MinerU keep their F32 cache. Same names and values as CrispASR's `CRISPASR_KV_QUANT`. |
 | `CRISPEMBED_KV_ON_CPU` | 0 | `1` keeps the KV cache in host RAM (Qwen2-VL family, LightOnOCR, GLM-OCR, InternVL2); the scheduler copies it to the GPU each step. Last resort only: on a 4 GB laptop GPU a Qwen3-VL-2B page took about 50 times as long, and its text was not identical to the GPU run. Try `CRISPEMBED_KV_QUANT=q8_0` or a lower pixel cap first. |
 | `CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB` | 256 | GLM-OCR's vision attention runs in query chunks whose F32 score matrix stays under this many MiB per head group, so a full-page A4 scan fits a 4 GB GPU. The text matches unchunked attention. `0` uses one chunk. |
-| `CRISPEMBED_QWEN2VL_WINDOW_MASK` | 0 | Qwen2.5-VL-based models (and TeleOCR) run their windowed vision blocks window by window with flash attention. `1` restores the dense path, which builds an N x N mask and score matrix per windowed block (several GB on a full page); for A/B comparisons only. |
+| `CRISPEMBED_QWEN2VL_WINDOW_MASK` | 0 | Qwen2.5-VL-based models run their windowed vision blocks window by window, with explicit F32 attention per window (TeleOCR keeps its flash path). `1` restores the dense path, which builds an N x N mask and score matrix per windowed block (26 GB of compute at 19.8k patches); for A/B comparisons only. |
+| `CRISPEMBED_QWEN2VL_WINDOW_FLASH` | 0 | `1` runs those per-window blocks with flash attention instead of F32. Flash used less memory but moved a full A4 page's merger output to cosine 0.993 against the dense path and changed one table digit. |
 | `CRISPEMBED_VLM_RELEASE_COMPUTE` | 1 | The Qwen2-VL family frees the previous page's KV cache before encoding and rebuilds its scheduler after the vision stage, so the vision-sized compute buffer is not held while the KV cache is allocated and through decode. `0` keeps both. |
 | `CRISPEMBED_VLM_MEM_REPORT` | 0 | `1` prints weights, KV cache, compute buffers and the device's free memory per stage. |
 
@@ -415,7 +416,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-541 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+542 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1364,6 +1365,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP` | value | unset | value | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP_CALL` | value | unset | int | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP_STEPS` | value | unset | int | debug | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_WINDOW_FLASH` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | TeleOCR keeps its qualified flash path; other windowed models use F32 attention per window unless CRISPEMBED_QWEN2VL_WINDOW_FLASH=1. |
 | `CRISPEMBED_QWEN2VL_WINDOW_MASK` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN3VL_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | Includes Uni-MuMER: its processor uses the same template (stage diff vs phxember/Uni-MuMER-Qwen3-VL-2B: 11 extra leading tokens). |
 | `CRISPEMBED_VLM_RELEASE_COMPUTE` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/qwen2vl_ocr.cpp` | run_pipeline |

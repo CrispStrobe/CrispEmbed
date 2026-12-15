@@ -1116,6 +1116,9 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
     // (0 within a window, -inf across windows), applied on non-fullatt blocks.
     const bool use_window = ctx.is_teleocr || vision_uses_window(vhp);
     const bool by_plan = vision_windows_by_plan(ctx, grid_thw);
+    // TeleOCR keeps its qualified flash path; other windowed models use F32
+    // attention per window unless CRISPEMBED_QWEN2VL_WINDOW_FLASH=1.
+    const bool window_flash = ctx.is_teleocr || core_env::on("CRISPEMBED_QWEN2VL_WINDOW_FLASH");
     std::unordered_set<int> fullatt(vhp.fullatt_block_indexes.begin(), vhp.fullatt_block_indexes.end());
     ggml_tensor * window_mask = nullptr;
     teleocr_window_plan window_plan;
@@ -1267,9 +1270,24 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
                 ggml_tensor * qw = gather_windows(Q, group.second, group.first);
                 ggml_tensor * kw = gather_windows(K, group.second, group.first);
                 ggml_tensor * vw = gather_windows(V, group.second, group.first);
-                ggml_tensor * a = ggml_flash_attn_ext(g, qw, kw, vw, nullptr, attn_scale, 0.0f, 0.0f);
-                set_attention_prec(ctx, a);
-                // Flash attention returns hd, heads, len, windows.
+                ggml_tensor * a;
+                if (window_flash) {
+                    a = ggml_flash_attn_ext(g, qw, kw, vw, nullptr, attn_scale, 0.0f, 0.0f);
+                    set_attention_prec(ctx, a);
+                    // Flash attention returns hd, heads, len, windows.
+                } else {
+                    // Explicit F32 attention per window: the scores are only
+                    // len x len per window and head (about 80 MB at 20k
+                    // patches), and flash's reduced K/V precision moved a
+                    // Qwen2.5-VL page's merger output to cosine 0.993.
+                    ggml_tensor * kq = ggml_mul_mat(g, kw, qw); // len_k, len_q, heads, windows
+                    ggml_mul_mat_set_prec(kq, GGML_PREC_F32);
+                    kq = ggml_soft_max_ext(g, kq, nullptr, attn_scale, 0.0f);
+                    ggml_tensor * vt = ggml_cont(g, ggml_permute(g, vw, 1, 0, 2, 3)); // len, hd, heads, windows
+                    a = ggml_mul_mat(g, vt, kq);                                      // hd, len_q, heads, windows
+                    ggml_mul_mat_set_prec(a, GGML_PREC_F32);
+                    a = ggml_cont(g, ggml_permute(g, a, 0, 2, 1, 3)); // hd, heads, len, windows
+                }
                 a = ggml_reshape_2d(g, a, H, group.second->ne[0]);
                 joined = joined ? ggml_concat(g, joined, a, 1) : a;
             }
