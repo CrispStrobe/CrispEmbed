@@ -27,6 +27,7 @@ on:
       - 'CMakeLists.txt'
       - 'tests/results/qwen35-ocr/page-parity.json'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/qwen35-decoded-audit.yml'
       - 'tools/ci-heavy/qwen35_decoded_panel.py'
@@ -61,6 +62,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   controls:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -73,6 +75,7 @@ jobs:
       - run: python tests/test_qwen35_receipt.py -v
 
   profile-counters:
+    if: github.event.pull_request.draft != true
     strategy:
       fail-fast: false
       matrix:

@@ -4,6 +4,7 @@ on:
   push:
     branches: [fix/worksheet-cleanup-20261115]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/scan_cleanup.*'
       - 'src/ocr_render.*'
@@ -21,6 +22,7 @@ concurrency:
 
 jobs:
   native:
+    if: github.event.pull_request.draft != true
     strategy:
       fail-fast: false
       matrix:
