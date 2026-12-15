@@ -177,19 +177,65 @@ static bool run_block(const block & b, std::vector<float> & x, int & h, int & w)
     return true;
 }
 
-static std::vector<float> preprocess(const uint8_t * px, int width, int height, int channels) {
-    constexpr int H = 80, W = 160;
-    std::vector<float> out((size_t)3 * H * W);
-    for (int y = 0; y < H; ++y)
-        for (int x = 0; x < W; ++x) {
-            const int sx = std::min(width - 1, std::max(0, (int)std::floor((x + 0.5f) * width / float(W))));
-            const int sy = std::min(height - 1, std::max(0, (int)std::floor((y + 0.5f) * height / float(H))));
-            const uint8_t * p = px + ((size_t)sy * width + sx) * channels;
-            constexpr float mean[3] = { 0.485f, 0.456f, 0.406f };
-            constexpr float stdev[3] = { 0.229f, 0.224f, 0.225f };
-            for (int c = 0; c < 3; ++c)
-                out[(size_t)c * H * W + y * W + x] = (p[std::min(c, channels - 1)] / 255.0f - mean[c]) / stdev[c];
+// cv2.resize(..., INTER_LINEAR) on uint8, as PaddleX's ResizeImage does: the
+// half-pixel source coordinate, edge clamping, 11-bit fixed-point weights and
+// the rounding back to uint8 are OpenCV's, so the network sees the same pixels
+// as the original predictor (tools/dump_pplcnet_orientation_reference.py).
+static void cv2_linear_coeffs(int dst, int src, std::vector<int> & idx, std::vector<int> & w0) {
+    constexpr int kScale = 1 << 11; // INTER_RESIZE_COEF_SCALE
+    const double scale = (double)src / dst;
+    idx.resize(dst);
+    w0.resize(dst);
+    for (int d = 0; d < dst; ++d) {
+        float f = (float)((d + 0.5) * scale - 0.5);
+        int i = (int)std::floor(f);
+        f -= (float)i;
+        if (i < 0) {
+            i = 0;
+            f = 0.0f;
         }
+        if (i >= src - 1) {
+            i = src - 1;
+            f = 0.0f;
+        }
+        idx[d] = i;
+        w0[d] = (int)std::lrint((1.0f - f) * kScale);
+    }
+}
+
+std::vector<float> preprocess(const uint8_t * px, int width, int height, int channels) {
+    constexpr int H = 80, W = 160;
+    constexpr int kScale = 1 << 11;
+    std::vector<int> sx, wx, sy, wy;
+    cv2_linear_coeffs(W, width, sx, wx);
+    cv2_linear_coeffs(H, height, sy, wy);
+    // PaddleX Normalize: x * (scale / std) + (-mean / std), in float32.
+    constexpr double mean[3] = { 0.485, 0.456, 0.406 };
+    constexpr double stdev[3] = { 0.229, 0.224, 0.225 };
+    float alpha[3], beta[3];
+    for (int c = 0; c < 3; ++c) {
+        alpha[c] = (float)(0.00392156862745098 / stdev[c]);
+        beta[c] = (float)(-mean[c] / stdev[c]);
+    }
+    auto sample = [&](int y, int x, int c) -> int {
+        return px[((size_t)y * width + x) * channels + std::min(c, channels - 1)];
+    };
+    std::vector<float> out((size_t)3 * H * W);
+    for (int y = 0; y < H; ++y) {
+        const int y0 = sy[y], y1 = std::min(y0 + 1, height - 1);
+        const int b0 = wy[y], b1 = kScale - wy[y];
+        for (int x = 0; x < W; ++x) {
+            const int x0 = sx[x], x1 = std::min(x0 + 1, width - 1);
+            const int a0 = wx[x], a1 = kScale - wx[x];
+            for (int c = 0; c < 3; ++c) {
+                const int top = sample(y0, x0, c) * a0 + sample(y0, x1, c) * a1;
+                const int bottom = sample(y1, x0, c) * a0 + sample(y1, x1, c) * a1;
+                int v = (top * b0 + bottom * b1 + (1 << 21)) >> 22;
+                v = std::clamp(v, 0, 255);
+                out[(size_t)c * H * W + (size_t)y * W + x] = (float)v * alpha[c] + beta[c];
+            }
+        }
+    }
     return out;
 }
 
@@ -251,21 +297,10 @@ static ggml_tensor * graph_block(ggml_context * g, ggml_tensor * x, const block 
     return b.residual ? ggml_add(g, x, identity) : x;
 }
 
+// ggml's [W,H,C] input tensor stores each channel plane contiguously (CHW),
+// the layout preprocess() produces.
 static std::vector<float> preprocess_graph(const uint8_t * px, int width, int height, int channels) {
-    constexpr int H = 80, W = 160;
-    // ggml's [W,H,C] tensor stores each channel plane contiguously (CHW).
-    std::vector<float> out((size_t)W * H * 3);
-    constexpr float mean[3] = { 0.485f, 0.456f, 0.406f };
-    constexpr float stdev[3] = { 0.229f, 0.224f, 0.225f };
-    for (int y = 0; y < H; ++y)
-        for (int x = 0; x < W; ++x) {
-            const int sx = std::min(width - 1, std::max(0, (int)std::floor((x + 0.5f) * width / float(W))));
-            const int sy = std::min(height - 1, std::max(0, (int)std::floor((y + 0.5f) * height / float(H))));
-            const uint8_t * p = px + ((size_t)sy * width + sx) * channels;
-            for (int c = 0; c < 3; ++c)
-                out[(size_t)c * W * H + y * W + x] = (p[std::min(c, channels - 1)] / 255.0f - mean[c]) / stdev[c];
-        }
-    return out;
+    return preprocess(px, width, height, channels);
 }
 
 static bool build_graph(context * c) {
