@@ -170,8 +170,26 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
         pixels = rgb.data();
     }
     qwen35_ocr::image_inputs image;
-    if (!qwen35_ocr::preprocess_rgb(pixels, h, w, c.tokenizer.image_limits(), image))
-        return c.fail(patch_bound_message(w, h, c.tokenizer.image_limits()).c_str());
+    qwen35_ocr::image_config limits = c.tokenizer.image_limits();
+    // OvisOCR2: the reference processor resizes up to 2880x2880; native
+    // vision is qualified only up to its patch bound. Over it, run the
+    // processor's smart-resize at the bound (a measured fit, reported here)
+    // unless CRISPEMBED_OVISOCR2_NO_FIT=1 asks for the rejection instead.
+    if (c.tokenizer.is_ovisocr2() && !c.tokenizer.is_ovisocr3() && !core_env::on("CRISPEMBED_OVISOCR2_NO_FIT")) {
+        int rh = 0, rw = 0, bound = 0;
+        if (qwen35_ocr::planned_size(h, w, limits, rh, rw, bound) && int64_t(rh) * rw / 256 > bound) {
+            limits.fit_patches = bound;
+            int fh = 0, fw = 0;
+            qwen35_ocr::planned_size(h, w, limits, fh, fw, bound);
+            std::fprintf(stderr,
+                         "qwen35_ocr: the reference size for %dx%d is %dx%d (%lld patches), over the qualified "
+                         "%d-patch bound; fitting to %dx%d (%lld patches). CRISPEMBED_OVISOCR2_NO_FIT=1 rejects "
+                         "instead.\n",
+                         w, h, rw, rh, (long long)rw * rh / 256, bound, fw, fh, (long long)fw * fh / 256);
+        }
+    }
+    if (!qwen35_ocr::preprocess_rgb(pixels, h, w, limits, image))
+        return c.fail(patch_bound_message(w, h, limits).c_str());
     // Ovis2 large-image gates must not extend the distinct Ovis3 profile.
     if (c.tokenizer.is_ovisocr3() && image.patches.size() > size_t(1024) * 1536)
         return c.fail("OvisOCR3 image exceeds the 1024-patch qualification bound");

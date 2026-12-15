@@ -26,6 +26,10 @@ can discard detail; results apply to these derivatives only. Larger/native-size
 pages remain a separate task. Nominal patch counts are preparation checks, not
 proof of the actual AutoProcessor grid. The model audit must check its original
 processor output and reject more than1024 patches; never silently shrink again.
+For OvisOCR2 inference outside this evaluation, an image whose reference size is
+over the qualified native patch bound is fitted to the bound with the processor's
+own smart-resize and the fit is reported; the bound rises only with measured
+memory and reference parity ([ovisocr2.md](ovisocr2.md#image-size)).
 
 The four historical Qwen cases, including the completed receipt/prompt experiment,
 remain **development**. The six frozen native-imatrix synthetic examples remain

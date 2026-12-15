@@ -7,6 +7,10 @@
 namespace qwen35_ocr {
 struct image_config {
     int min_pixels = 65536, max_pixels = 16777216;
+    // > 0: lower max_pixels (and min_pixels with it) to this many 16x16
+    // patches, so the processor's own smart-resize lands within the bound.
+    // The bound itself still follows the profile above.
+    int fit_patches = 0;
 };
 struct image_inputs {
     std::vector<uint8_t> resized_rgb;

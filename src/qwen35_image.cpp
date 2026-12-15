@@ -17,13 +17,16 @@ bool planned_size(int height, int width, const image_config & config, int & resi
         double(std::max(height, width)) / std::min(height, width) > 200 || config.min_pixels < 1024 ||
         config.max_pixels < config.min_pixels || config.max_pixels > 16777216)
         return false;
+    const int max_pixels =
+        config.fit_patches > 0 ? std::min(config.max_pixels, config.fit_patches * 256) : config.max_pixels;
+    const int min_pixels = std::min(config.min_pixels, max_pixels);
     int rh = round_even_factor(height), rw = round_even_factor(width);
-    if (int64_t(rh) * rw > config.max_pixels) {
-        const double beta = std::sqrt(double(height) * width / config.max_pixels);
+    if (int64_t(rh) * rw > max_pixels) {
+        const double beta = std::sqrt(double(height) * width / max_pixels);
         rh = std::max(32, int(std::floor(height / beta / 32)) * 32);
         rw = std::max(32, int(std::floor(width / beta / 32)) * 32);
-    } else if (int64_t(rh) * rw < config.min_pixels) {
-        const double beta = std::sqrt(double(config.min_pixels) / (double(height) * width));
+    } else if (int64_t(rh) * rw < min_pixels) {
+        const double beta = std::sqrt(double(min_pixels) / (double(height) * width));
         rh = int(std::ceil(height * beta / 32)) * 32;
         rw = int(std::ceil(width * beta / 32)) * 32;
     }

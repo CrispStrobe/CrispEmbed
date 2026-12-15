@@ -36,6 +36,27 @@ vision settings remain explicit; no default model, runtime release or app upgrad
 is activated. Development is0.17.13; the app stays on immutable0.17.12.
 [Full configuration, hashes and473-tensor header](../tests/results/qwen35-ocr/ovisocr2-source-contract.json).
 
+## Image size
+
+The reference processor smart-resizes every image to between 448² and 2880²
+pixels (up to about 32k patches of 16×16). Native vision is qualified only up to
+its patch bound: 1024 patches, or 2048 with `CRISPEMBED_OVISOCR2_LARGE_IMAGES=1`.
+When the reference size is over the bound, native inference reruns the
+processor's own smart-resize with `max_pixels` lowered to the bound and prints
+the original size, the reference size and the fitted size to stderr. This is a
+reported fit to a measured bound, not a silent shrink. `CRISPEMBED_OVISOCR2_NO_FIT=1`
+restores the rejection; its error names the largest size that fits.
+
+The bound rises only as far as measurements qualify it: device memory and time
+per patch count, and text parity against the reference at that patch count. An
+A4 page at the reference size is about 15k patches. Evidence so far:
+
+| Patch count | Native peak VRAM | Reference parity | Status |
+|---|---|---|---|
+| 1024 | pending (A1000 phase 6) | pending (A100 run) | qualified bound |
+| 2048 | pending (A1000 phase 6) | pending (A100 run) | opt-in (`_LARGE_IMAGES`) |
+| 4096 and up | deferred: needs more than 4 GB RAM for local tests | reference CER pending | not qualified |
+
 ## Using the qualified F16 alias
 
 Use a compatible development build containing merged PR79 and an image within the
@@ -101,10 +122,11 @@ original/cast tensor; its complete evidence is linked above.
    grids and image positions with the example overrides. The native frontend
    currently pins LightOn identity and uses its fixed prompt framing. Generalize
    only with separate pinned profiles and exact token/mask/Unicode controls.
-4. Native vision currently rejects more than1024 patches (roughly512² pixels),
-   below the upstream maximum. Establish a bounded supported resolution first;
-   report rejection explicitly. Increasing it needs separate memory/geometry and
-   long-page qualification; silently shrinking the upstream input is invalid.
+4. Native vision is qualified up to 1024 patches (roughly 512² pixels; 2048 with
+   `CRISPEMBED_OVISOCR2_LARGE_IMAGES=1`), below the upstream maximum. See
+   [Image size](#image-size): larger inputs are fitted to the bound and the fit is
+   reported. Raising the bound needs measured memory and reference parity; silent
+   shrinking stays invalid.
 5. Original parsing strips whitespace, optionally removes whole bbox-image-tag
    blocks (enabled by default), then cleans repetitive truncated tails. Preserve
    raw IDs/text/EOS/completion separately from rendered Markdown. Validate HTML
