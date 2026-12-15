@@ -1,6 +1,7 @@
 // test_sched_fit — core/sched_fit.h on the CPU backend: a graph whose compute
-// buffer cannot exist (terabytes) is reported as not fitting and fails to
-// allocate with false instead of crashing, and the same scheduler then still
+// buffer cannot exist (2^62 bytes, beyond any 64-bit address space, so even an
+// overcommitting Linux kernel refuses it) is reported as not fitting and fails
+// to allocate with false instead of crashing, and the same scheduler then still
 // allocates and computes a normal graph. Also core/vlm_fit.h: the image
 // budget a VLM page is limited to when the GPU's free memory is short.
 #include "core/sched_fit.h"
@@ -55,9 +56,11 @@ int main() {
 
     {
         graph_ctx huge;
-        build(huge, int64_t(1) << 20, int64_t(1) << 20); // 4 TiB in, 4 TiB out
+        // 4 EiB in and out. 4 TiB was not enough: Linux with overcommit hands out
+        // that much address space, so the allocation succeeded.
+        build(huge, int64_t(1) << 30, int64_t(1) << 30);
         const auto fit = core_sched::check(sched, huge.gf);
-        expect(!fit.ok, "a 4 TiB graph does not fit");
+        expect(!fit.ok, "a 4 EiB graph does not fit");
         expect(fit.need > fit.avail && fit.avail > 0, "need and free memory are reported");
         ggml_backend_sched_reset(sched);
         expect(!core_sched::alloc_graph(sched, huge.gf, "test_sched_fit"), "allocating it returns false");
