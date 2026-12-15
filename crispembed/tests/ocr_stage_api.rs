@@ -193,11 +193,11 @@ fn stage_spec_marshals_every_field() {
     assert_eq!((d.min_chars, d.min_confidence, d.page_segmentation), (8, 0.5, 0));
 
     for bad in [-1, OCR_ENGINE_COUNT, 99] {
-        let err = OcrStageSpec { engine: bad, ..Default::default() }.to_native(&mut keep).unwrap_err();
+        let err = OcrStageSpec { engine: bad, ..Default::default() }.to_native(&mut keep).err().expect("rejected");
         assert!(err.contains("unknown OCR stage engine"), "{err}");
     }
     let nul = OcrStageSpec { model_c: "a\0b".into(), ..Default::default() };
-    assert!(nul.to_native(&mut keep).unwrap_err().starts_with("model_c"));
+    assert!(nul.to_native(&mut keep).err().expect("rejected").starts_with("model_c"));
 }
 
 // ── Load-time licence acceptance ────────────────────────────────────────────
