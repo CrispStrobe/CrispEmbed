@@ -8,9 +8,10 @@
 //                                        scheduler copies the slice each step.
 //
 // A quantised cache is written with ggml_cpy / ggml_set_rows into contiguous
-// rows (kv_dim is a multiple of the 32-element block) and dequantised to F32
-// on read, which every backend implements; F16 keeps the existing path
-// bit-for-bit.
+// rows (kv_dim is a multiple of the 32-element block). Attention reads it
+// directly where the backend's flash attention takes the type, and through an
+// F32 cast, which every backend implements, elsewhere. F16 keeps the existing
+// path bit-for-bit.
 #pragma once
 
 #include "ggml-backend.h"
@@ -73,6 +74,17 @@ inline ggml_backend_t cache_backend(ggml_backend_t gpu, ggml_backend_t cpu, cons
 // F16/F32 views are returned unchanged.
 inline ggml_tensor * read_view(ggml_context * g, ggml_tensor * view) {
     return ggml_is_quantized(view->type) ? ggml_cast(g, view, GGML_TYPE_F32) : view;
+}
+
+// Whether a flash_attn_ext node that reads a quantised cache directly can run
+// on `gpu` and, for a cache in host memory, on `cpu`. When it can, the kernel
+// dequantises only the rows it reads; read_view() instead casts the layer's
+// whole max_seq cache to F32 on every decode step, which on a 4 GB Vulkan GPU
+// made a q8_0 step about 20 times slower than an F16 one.
+inline bool attention_reads_quantized(const ggml_tensor * fa, ggml_backend_t gpu, ggml_backend_t cpu) {
+    if (gpu && !ggml_backend_supports_op(gpu, fa)) return false;
+    if (cpu && !ggml_backend_supports_op(cpu, fa)) return false;
+    return true;
 }
 
 } // namespace core_kv

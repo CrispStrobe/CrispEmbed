@@ -3450,22 +3450,28 @@ static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, in
             ggml_build_forward_expand(gf, ggml_cpy(g, V_flat, v_write));
         }
 
-        // A quantised cache is dequantised to F32 for attention.
-        k_layer = core_kv::read_view(g, k_layer);
-        v_layer = core_kv::read_view(g, v_layer);
-
-        // Fixed-size KV read view — constant shape across all steps.
-        // kv_mask (0.0 / -INF) ensures only the populated prefix is attended to.
-        ggml_tensor * K_full = ggml_reshape_3d(g, k_layer, head_dim, n_kv_heads, max_seq);
-        ggml_tensor * V_full = ggml_reshape_3d(g, v_layer, head_dim, n_kv_heads, max_seq);
-
         // Attention: Q(hd, nh, 1) @ K_full^T(hd, nh, seq) → scores(seq, 1, nh)
+        // over a fixed-size KV read view, constant in shape across all steps;
+        // kv_mask (0.0 / -INF) limits it to the populated prefix.
         Q = ggml_cont(g, ggml_permute(g, Q, 0, 2, 1, 3)); // (hd, 1, nh)
-        K_full = ggml_permute(g, K_full, 0, 2, 1, 3);     // (hd, seq, nkv)
-        V_full = ggml_permute(g, V_full, 0, 2, 1, 3);
-
-        ggml_tensor * attn_out = ggml_flash_attn_ext(g, Q, K_full, V_full, kv_mask, attn_scale, 0.0f, 0.0f);
-        set_attention_prec(ctx, attn_out);
+        auto cache_attention = [&](ggml_tensor * k_src, ggml_tensor * v_src) {
+            ggml_tensor * K_full = ggml_reshape_3d(g, k_src, head_dim, n_kv_heads, max_seq);
+            ggml_tensor * V_full = ggml_reshape_3d(g, v_src, head_dim, n_kv_heads, max_seq);
+            K_full = ggml_permute(g, K_full, 0, 2, 1, 3); // (hd, seq, nkv)
+            V_full = ggml_permute(g, V_full, 0, 2, 1, 3);
+            ggml_tensor * fa = ggml_flash_attn_ext(g, Q, K_full, V_full, kv_mask, attn_scale, 0.0f, 0.0f);
+            set_attention_prec(ctx, fa);
+            return fa;
+        };
+        // A quantised cache goes into flash attention as is where the backend
+        // supports that, and is dequantised to F32 first where it does not.
+        ggml_tensor * attn_out = cache_attention(k_layer, v_layer);
+        if (ggml_is_quantized(k_layer->type) &&
+            !core_kv::attention_reads_quantized(
+                attn_out, ctx.backend,
+                ctx.kvc.buf && ggml_backend_buffer_is_host(ctx.kvc.buf) ? ctx.backend_cpu : nullptr)) {
+            attn_out = cache_attention(core_kv::read_view(g, k_layer), core_kv::read_view(g, v_layer));
+        }
         attn_out = ggml_reshape_2d(g, attn_out, q_dim, 1);
 
         attn_out = model_matmul(ctx, g, ly.o_w, attn_out);
