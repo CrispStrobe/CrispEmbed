@@ -138,7 +138,10 @@ Each result job uses
 `if: always()` and verifies the selector plus all its conditional dependencies.
 A failed/cancelled selector, missing output, selected job that was skipped,
 failed/cancelled job, or unchecked dependency fails the result. This avoids
-treating a skipped required job as proof that its work succeeded. Repository
+treating a skipped required job as proof that its work succeeded. When the selector succeeded and
+selected none of a workflow's lanes, its result job is skipped rather than run
+(a skipped check counts as passing), which saves an idle runner job on every
+PR that does not touch that workflow's lanes. Repository
 branch-protection settings are a separate configuration; this change does not
 modify them. GitHub documents
 [job-level skips](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions)

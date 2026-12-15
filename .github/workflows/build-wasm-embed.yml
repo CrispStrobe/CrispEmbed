@@ -176,7 +176,9 @@ jobs:
 
   result:
     name: Embedding WASM result
-    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') }}"
+    # Skipped (which counts as passing) only when the selector succeeded and
+    # selected none of this workflow's lanes; otherwise it checks every job.
+    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') && (needs.changes.result != 'success' || needs.changes.outputs.wasm_embed == 'true') }}"
     needs: [changes, build]
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -249,7 +249,9 @@ jobs:
 
   result:
     name: Rust crates result
-    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') }}"
+    # Skipped (which counts as passing) only when the selector succeeded and
+    # selected none of this workflow's lanes; otherwise it checks every job.
+    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') && (needs.changes.result != 'success' || needs.changes.outputs.rust == 'true') }}"
     needs: [changes, arm-types, package]
     runs-on: ubuntu-latest
     timeout-minutes: 5

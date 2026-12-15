@@ -746,6 +746,26 @@ class LeanPullRequestWorkflowTests(unittest.TestCase):
                     body = jobs.split(f"\n  {job}:\n", 1)[1].split("\n    steps:", 1)[0]
                     self.assertRegex(body, r"(?m)^    needs: ", f"{job} must depend on the selector")
 
+    def test_result_job_skips_only_when_its_selector_chose_nothing(self):
+        # An idle result job is skipped (GitHub counts that as passing). It must
+        # still run when the selector did not succeed or when any lane its
+        # check command verifies was selected ("bundle" implies "mobile").
+        for filename in ORDINARY:
+            workflow = (ROOT / ".github/workflows" / filename).read_text()
+            with self.subTest(workflow=filename):
+                result = workflow.split("\n  result:\n", 1)[1]
+                condition = result.split("\n    needs:", 1)[0]
+                command = " ".join(result.split("tools/ci_selection.py check", 1)[1].split())
+                selector = re.search(r"--selector (\S+)", command).group(1)
+                checked = {item.split("=", 1)[1] for item in command.split() if "=" in item}
+                skip_lanes = set(re.findall(rf"needs\.{selector}\.outputs\.(\w+) == 'true'", condition))
+                self.assertIn(f"needs.{selector}.result != 'success'", condition)
+                self.assertEqual(skip_lanes, checked - {"bundle"})
+                if "bundle" in checked:
+                    self.assertIn("mobile", skip_lanes)
+                    self.assertTrue(all(ci.selection(["flutter/x"], event_name=e)["lanes"]["mobile"]
+                                        for e in ("push", "pull_request")))
+
     def test_label_condition_and_group_evaluate_as_intended(self):
         def evaluate(expression, action, label):
             expression = expression.replace("github.event.action", repr(action)).replace("github.event.label.name", repr(label))
