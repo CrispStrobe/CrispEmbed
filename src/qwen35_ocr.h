@@ -20,7 +20,9 @@ typedef enum qwen35_ocr_stop {
     QWEN35_OCR_EOS = 1,
     QWEN35_OCR_MAX_TOKENS = 2,
     QWEN35_OCR_CONTEXT_LIMIT = 3,
-    QWEN35_OCR_ERROR = 4
+    QWEN35_OCR_ERROR = 4,
+    // The output looped on one token or a short cycle (core/generation_bounds.h).
+    QWEN35_OCR_REPETITION = 5
 } qwen35_ocr_stop;
 qwen35_ocr_context * qwen35_ocr_init(const char * model_path, int n_threads);
 void qwen35_ocr_free(qwen35_ocr_context * ctx);

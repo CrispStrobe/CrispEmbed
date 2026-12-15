@@ -3,6 +3,7 @@
 #include "qwen35_decoder.h"
 #include "qwen35_graph_kv_decoder.h"
 #include "qwen35_ocr_gpu.h"
+#include "core/generation_bounds.h"
 #include "qwen35_positions.h"
 #include "qwen35_vision.h"
 #include "qwen35_math.h"
@@ -217,6 +218,7 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
             emit("decoder.layer." + std::to_string(i), current.hidden[i]);
         emit("decoder.norm", current.norm);
     }
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < c.max_tokens; ++step) {
         stage.next(profile_event::selection, profile_phase::other);
         if (current.logits.size() != 248320 ||
@@ -232,6 +234,11 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
         c.confidences.push_back(float(1.0 / total));
         if (c.tokenizer.is_stop(id)) {
             c.stop = QWEN35_OCR_EOS;
+            break;
+        }
+        if (repeat_guard.push(id)) {
+            core_decode::report_repetition_stop("qwen35_ocr", repeat_guard, step + 1);
+            c.stop = QWEN35_OCR_REPETITION;
             break;
         }
         if (step + 1 == c.max_tokens) {

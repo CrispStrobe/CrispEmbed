@@ -20,6 +20,7 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "core/env_gate.h"
+#include "core/generation_bounds.h"
 #include "core/gpu_backend_pref.h"
 
 #include <algorithm>
@@ -1049,6 +1050,7 @@ static std::string greedy_decode(pix2struct_context * ctx, int max_tokens) {
     std::vector<int32_t> generated = { 0 }; // start with decoder_start_token_id = 0
     std::vector<float> logits(ctx->vocab_size);
     ctx->char_confidences.clear();
+    core_decode::repetition_guard repeat_guard;
 
     for (int step = 0; step < max_tokens; step++) {
         int tok_id = generated.back();
@@ -1079,6 +1081,10 @@ static std::string greedy_decode(pix2struct_context * ctx, int max_tokens) {
         float se = 0;
         for (int i = 0; i < ctx->vocab_size; i++) se += expf(logits[i] - best_val);
         ctx->char_confidences.push_back(1.0f / se);
+        if (repeat_guard.push(best)) {
+            core_decode::report_repetition_stop("pix2struct", repeat_guard, (int)generated.size() - 1);
+            break;
+        }
     }
 
     // Detokenize via the T5 sentencepiece pieces the converter has always

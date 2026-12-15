@@ -958,6 +958,15 @@ target_include_directories(test-imatrix-alias PRIVATE src)
 # (deepseek-ocr2 contract ngram=20; qwen2vl/internvl2 ngram=3).
 add_executable(test-no-repeat-ngram tests/test_no_repeat_ngram.cpp)
 target_include_directories(test-no-repeat-ngram PRIVATE src)
+# Context clamp and repetition stop shared by the VLM decode loops (no weights).
+add_executable(test-generation-bounds tests/test_generation_bounds.cpp)
+target_include_directories(test-generation-bounds PRIVATE src)
+
+# core/sched_fit.h on the CPU backend: an impossible compute buffer is
+# reported and fails to allocate with false instead of crashing.
+add_executable(test-sched-fit tests/test_sched_fit.cpp)
+target_include_directories(test-sched-fit PRIVATE src)
+target_link_libraries(test-sched-fit PRIVATE ggml ggml-cpu)
 
 # Hermetic: core/env_gate.h — the shared value-parsed boolean env gate that
 # every CRISPEMBED_*_BENCH instrument routes through. Guards against the

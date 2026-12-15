@@ -3,9 +3,11 @@
 
 #include "glm_ocr.h"
 #include "crispembed_diff.h"
+#include "core/sched_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "core/ram_guard.h"
+#include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
 
 #include "ggml.h"
@@ -634,6 +636,16 @@ void free_(context & ctx) {
     }
 }
 
+// Whether the vision graph for n_patches fits the devices' free memory.
+// Allocates nothing; the next graph must go through core_sched::reserve or
+// core_sched::alloc_graph, which encode_vision does.
+static core_sched::fit_result vision_fit(context & ctx, int n_patches) {
+    vision_graph vg = build_vision_graph(ctx, n_patches);
+    core_sched::fit_result r = core_sched::check(ctx.sched, vg.gf);
+    ggml_free(vg.gctx);
+    return r;
+}
+
 bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_result & out) {
     const auto & vhp = ctx.m.vhp;
     const int D = (int)vhp.hidden_size;
@@ -700,7 +712,7 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
         ggml_build_forward_expand(pe_gf, pe_out);
 
         ggml_backend_sched_reset(ctx.sched);
-        if (!ggml_backend_sched_alloc_graph(ctx.sched, pe_gf)) {
+        if (!core_sched::alloc_graph(ctx.sched, pe_gf, "glm_ocr")) {
             fprintf(stderr, "glm_ocr: patch_embed graph alloc failed\n");
             ggml_free(pe_ctx);
             return false;
@@ -739,9 +751,15 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
     // and is the right shape if the placement ever does matter, but it wins
     // nothing measured, so the default stays as-is per the A/B rule.
     // GLM_OCR_VISION_PIN_INPUT=1 enables.
-    if (core_env::on("GLM_OCR_VISION_PIN_INPUT") && !ggml_backend_is_cpu(ctx.backend)) {
-        ggml_backend_sched_set_tensor_backend(ctx.sched, vg.embed_in, ctx.backend);
+    const bool pin_input = core_env::on("GLM_OCR_VISION_PIN_INPUT") && !ggml_backend_is_cpu(ctx.backend);
+    if (pin_input) ggml_backend_sched_set_tensor_backend(ctx.sched, vg.embed_in, ctx.backend);
+    // Reserve first: a compute buffer the device cannot hold then fails here
+    // instead of crashing inside the allocation (core/sched_fit.h).
+    if (!core_sched::reserve(ctx.sched, vg.gf, "glm_ocr")) {
+        ggml_free(vg.gctx);
+        return false;
     }
+    if (pin_input) ggml_backend_sched_set_tensor_backend(ctx.sched, vg.embed_in, ctx.backend);
     if (!ggml_backend_sched_alloc_graph(ctx.sched, vg.gf)) {
         fprintf(stderr, "glm_ocr: vision graph alloc failed\n");
         ggml_free(vg.gctx);
@@ -1012,7 +1030,7 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
         ggml_build_forward_expand(mgf, x);
 
         ggml_backend_sched_reset(ctx.sched);
-        if (!ggml_backend_sched_alloc_graph(ctx.sched, mgf)) {
+        if (!core_sched::alloc_graph(ctx.sched, mgf, "glm_ocr")) {
             fprintf(stderr, "glm_ocr: merger graph alloc failed\n");
             ggml_free(mg);
             return false;
@@ -1659,6 +1677,9 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // generation_config eos_token_id = [59246 <|endoftext|>, 59253 <|user|>].
     // The model ends an OCR turn with <|user|>, so stop on either.
     auto is_eos = [&](int id) { return id == eos_id || id == 59253; };
+    max_new_tokens =
+        core_decode::clamp_new_tokens(max_new_tokens, (int)lhp.max_position_embeddings, n_prompt, "glm_ocr");
+    if (max_new_tokens <= 0) return false;
     const int max_seq = n_prompt + max_new_tokens + 16;
     const int img_token_id = (int)lhp.image_token_id;
 
@@ -1733,6 +1754,8 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // Decode
     long long decode_total_ms = 0;
     int decode_steps = 0;
+    core_decode::repetition_guard repeat_guard;
+    repeat_guard.push(best_id);
     for (int gen = 1; gen < max_new_tokens; gen++) {
         auto t_step = std::chrono::steady_clock::now();
         int32_t next = best_id;
@@ -1760,6 +1783,10 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
         out.token_ids.push_back(best_id);
         if (ctx.verbosity >= 1) fprintf(stderr, "  gen[%d]: token=%d score=%.2f\n", gen, best_id, best_score);
         if (is_eos(best_id)) break;
+        if (repeat_guard.push(best_id)) {
+            core_decode::report_repetition_stop("glm_ocr", repeat_guard, (int)out.token_ids.size());
+            break;
+        }
     }
 
     out.text = ctx.tok.decode(out.token_ids.data(), (int)out.token_ids.size());
@@ -1784,7 +1811,7 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
     llm_graph lg = build_llm_graph(ctx, T, 0, false);
 
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, lg.gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, lg.gf, "glm_ocr")) {
         fprintf(stderr, "glm_ocr: LLM graph alloc failed\n");
         ggml_free(lg.gctx);
         return false;
@@ -1894,8 +1921,12 @@ struct glm_ocr_context {
     glm_ocr::context ctx;
     std::string last_text;
     std::vector<float> char_confidences;
-    int max_tokens = 0; // 0 = engine default (1024)
+    int max_tokens = 0;       // 0 = engine default (1024)
+    long long max_pixels = 0; // 0 = CRISPEMBED_GLM_OCR_MAX_PIXELS, else the reference cap
 };
+extern "C" void glm_ocr_set_max_pixels(glm_ocr_context * ctx, long long max_pixels) {
+    if (ctx) ctx->max_pixels = max_pixels > 0 ? max_pixels : 0;
+}
 extern "C" void glm_ocr_set_max_tokens(glm_ocr_context * ctx, int max_tokens) {
     if (ctx) ctx->max_tokens = max_tokens;
 }
@@ -1938,21 +1969,55 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
     // dynamic-resolution model — NOT fixed image_size×image_size.
     const int factor = (int)v.patch_size * (int)v.spatial_merge_size; // 28
     const double min_pixels = 12544.0;                                // preprocessor_config shortest_edge
-    const double max_pixels = 9633792.0;                              // preprocessor_config longest_edge
+    // preprocessor_config longest_edge (9633792), the reference cap. Lower it
+    // per context (glm_ocr_set_max_pixels) or with CRISPEMBED_GLM_OCR_MAX_PIXELS.
+    double max_pixels = 9633792.0;
+    if (ctx->max_pixels > 0) {
+        max_pixels = (double)ctx->max_pixels;
+    } else if (const char * e = std::getenv("CRISPEMBED_GLM_OCR_MAX_PIXELS")) {
+        const double x = std::atof(e);
+        if (x > 0) max_pixels = x;
+    }
+    max_pixels = std::max(max_pixels, min_pixels);
     auto round_by = [&](double x) {
         int r = (int)std::lround(x / factor) * factor;
         return std::max(r, factor);
     };
-    int H = round_by((double)h), W = round_by((double)w);
-    double area = (double)h * (double)w;
-    if ((double)H * W > max_pixels) {
-        double beta = std::sqrt(area / max_pixels);
-        H = std::max(factor, (int)std::floor(h / beta / factor) * factor);
-        W = std::max(factor, (int)std::floor(w / beta / factor) * factor);
-    } else if ((double)H * W < min_pixels) {
-        double beta = std::sqrt(min_pixels / area);
-        H = (int)std::ceil(h * beta / factor) * factor;
-        W = (int)std::ceil(w * beta / factor) * factor;
+    const double area = (double)h * (double)w;
+    int H = 0, W = 0;
+    auto resize_dims = [&](double cap) {
+        H = round_by((double)h);
+        W = round_by((double)w);
+        if ((double)H * W > cap) {
+            double beta = std::sqrt(area / cap);
+            H = std::max(factor, (int)std::floor(h / beta / factor) * factor);
+            W = std::max(factor, (int)std::floor(w / beta / factor) * factor);
+        } else if ((double)H * W < min_pixels) {
+            double beta = std::sqrt(min_pixels / area);
+            H = (int)std::ceil(h * beta / factor) * factor;
+            W = (int)std::ceil(w * beta / factor) * factor;
+        }
+    };
+    resize_dims(max_pixels);
+    // The vision stage's attention buffer grows with the square of the patch
+    // count: an A4 page at the reference cap asks for ~25 GB. Measure it
+    // before allocating and shrink the page until it fits the device.
+    for (int attempt = 0;; ++attempt) {
+        const auto fit = glm_ocr::vision_fit(ctx->ctx, (H / (int)v.patch_size) * (W / (int)v.patch_size));
+        if (fit.ok) break;
+        const double cap = (double)H * W * 0.9 * std::sqrt((double)fit.avail / (double)fit.need);
+        if (attempt >= 8 || cap < min_pixels) {
+            fprintf(stderr, "glm_ocr: the vision stage needs %.1f GB on %s but %.1f GB is free; not running it\n",
+                    fit.need / 1e9, fit.backend, fit.avail / 1e9);
+            if (out_len) *out_len = 0;
+            return "";
+        }
+        const int oldW = W, oldH = H;
+        resize_dims(cap);
+        fprintf(stderr,
+                "glm_ocr: the vision stage at %dx%d needs %.1f GB on %s (%.1f GB free); "
+                "downscaling to %dx%d\n",
+                oldW, oldH, fit.need / 1e9, fit.backend, fit.avail / 1e9, W, H);
     }
 
     // Bilinear resize to (H, W) + CLIP normalize; layout (3, H, W).

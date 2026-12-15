@@ -25,11 +25,13 @@
 #include "lfm2_vl_ocr.h"
 #include "lfm2_vl_tiling.h"
 #include "lfm2_shortconv.h"
+#include "core/sched_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "core/env_gate.h"
 #include "core/gpu_backend_pref.h"
 #include "crispembed_diff.h"
+#include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
 #include "image_preprocess.h"
 #include "imatrix.h"
@@ -1303,7 +1305,7 @@ static bool encode_vision(ctx & c, const image_patches & patches, std::vector<fl
     if (dbg()) fprintf(stderr, "[lfm2_vl] vision: graph built, %d nodes\n", ggml_graph_n_nodes(gf));
 
     ggml_backend_sched_reset(c.sched);
-    if (!ggml_backend_sched_alloc_graph(c.sched, gf)) {
+    if (!core_sched::alloc_graph(c.sched, gf, "lfm2_vl")) {
         fprintf(stderr, "[lfm2_vl] vision graph alloc failed\n");
         ggml_free(g);
         return false;
@@ -1496,7 +1498,7 @@ static bool encode_vision(ctx & c, const image_patches & patches, std::vector<fl
         ggml_build_forward_expand(pgf, po);
 
         ggml_backend_sched_reset(c.sched);
-        if (!ggml_backend_sched_alloc_graph(c.sched, pgf)) {
+        if (!core_sched::alloc_graph(c.sched, pgf, "lfm2_vl")) {
             fprintf(stderr, "[lfm2_vl] projector graph alloc failed\n");
             ggml_free(pg);
             return false;
@@ -2158,7 +2160,7 @@ static bool generate(ctx & c, const float * image_embeds, int n_image_tokens, in
     ggml_tensor * logits_t = build_prefill_graph(c, g, gf, n_prompt_tokens, n_image_tokens, kv_ok);
 
     ggml_backend_sched_reset(c.sched);
-    if (!ggml_backend_sched_alloc_graph(c.sched, gf)) {
+    if (!core_sched::alloc_graph(c.sched, gf, "lfm2_vl")) {
         fprintf(stderr, "[lfm2_vl] prefill graph alloc failed\n");
         ggml_free(g);
         return false;
@@ -2319,6 +2321,8 @@ static bool generate(ctx & c, const float * image_embeds, int n_image_tokens, in
         for (int i = 0; i < n_prompt_tokens; i++) kv_mask_data[i] = ggml_fp32_to_fp16(0.0f);
     }
 
+    core_decode::repetition_guard repeat_guard;
+    repeat_guard.push(best_id);
     for (int gen = 1; gen < max_new_tokens; gen++) {
         auto t_step = steady_clock::now();
 
@@ -2525,6 +2529,10 @@ static bool generate(ctx & c, const float * image_embeds, int n_image_tokens, in
         }
 
         if (best_id == eos_id) break;
+        if (repeat_guard.push(best_id)) {
+            core_decode::report_repetition_stop("lfm2_vl_ocr", repeat_guard, (int)out.token_ids.size());
+            break;
+        }
     }
 
     if (c.verbosity >= 1) {

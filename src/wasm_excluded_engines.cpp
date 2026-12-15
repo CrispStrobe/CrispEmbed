@@ -136,6 +136,11 @@ void glm_ocr_set_max_tokens(glm_ocr_context * ctx, int max_tokens) {
     (void)max_tokens;
 }
 
+void glm_ocr_set_max_pixels(glm_ocr_context * ctx, long long max_pixels) {
+    (void)ctx;
+    (void)max_pixels;
+}
+
 const float * got_ocr_confidences(const got_ocr_context * ctx, int * n_tokens) {
     (void)ctx;
     (void)n_tokens;
@@ -772,6 +777,11 @@ extern "C" int lfm2_vl_ocr_get_max_tokens(const lfm2_vl_ocr_context * ctx) {
 }
 
 extern "C" int lightonocr_get_max_tokens(const lightonocr_context * ctx) {
+    (void)ctx;
+    return 0;
+}
+
+extern "C" int lightonocr_last_truncated(const lightonocr_context * ctx) {
     (void)ctx;
     return 0;
 }

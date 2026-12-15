@@ -17,6 +17,7 @@
 // The key differences are documented inline.
 
 #include "granite_vision_ocr.h"
+#include "core/sched_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "core/vlm_attention.h"
@@ -25,6 +26,7 @@
 #include "ggml-cpu.h"
 #include "ggml-backend.h"
 #include "core/env_gate.h"
+#include "core/generation_bounds.h"
 
 #include <algorithm>
 #include <chrono>
@@ -571,7 +573,7 @@ static void gv_run_vit_graph(granite_vision_context * ctx, const float * x_in, i
 
     // ── Schedule + compute ──
     ggml_backend_sched_reset(ctx->vis_sched);
-    if (!ggml_backend_sched_alloc_graph(ctx->vis_sched, gf)) {
+    if (!core_sched::alloc_graph(ctx->vis_sched, gf, "granite_vision")) {
         fprintf(stderr, "granite_vision: vis graph alloc failed\n");
         ggml_free(g);
         return;
@@ -912,7 +914,7 @@ static bool gv_run_llm_body(granite_vision_context * ctx, const float * embeds, 
 
     // ── Schedule + compute ──
     ggml_backend_sched_reset(ctx->vis_sched);
-    if (!ggml_backend_sched_alloc_graph(ctx->vis_sched, gf)) {
+    if (!core_sched::alloc_graph(ctx->vis_sched, gf, "granite_vision")) {
         fprintf(stderr, "granite_vision: LLM graph alloc failed (T=%d, Lk=%d)\n", T, Lk);
         ggml_free(g);
         return false;
@@ -1475,6 +1477,7 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
     int decode_steps = 0;
     ctx->o5_build_ms = ctx->o5_compute_ms = 0.0;
     ctx->o5_steps = 0;
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < ctx->max_tokens; step++) {
         auto t_step = std::chrono::steady_clock::now();
         int best_id = 0;
@@ -1495,6 +1498,10 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
             ctx->output_text += ctx->tokenizer.decode_one(best_id);
         else
             ctx->output_text += "<" + std::to_string(best_id) + ">";
+        if (repeat_guard.push(best_id)) {
+            core_decode::report_repetition_stop("granite_vision", repeat_guard, step + 1);
+            break;
+        }
 
         for (int d = 0; d < D; d++) emb[d] = embed_w[(size_t)best_id * D + d] * emb_mul;
 

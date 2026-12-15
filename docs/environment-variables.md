@@ -286,6 +286,13 @@ geometry/patch prototype; it is a default-off Boolean even though the inventory
 scanner sees its constant declaration as a value. It does not select an OCR
 engine. Unset, empty and `0` leave these candidate paths disabled.
 
+### VLM generation bounds
+
+| Variable | Default | Effect |
+|---|---|---|
+| `CRISPEMBED_VLM_REPEAT_STOP` | 200 | Greedy VLM decode loops stop once the generated tail repeats one token or a cycle of up to 32 tokens for this many tokens (and at least eight cycles). The guard never changes a token, so output that does not loop is unaffected. `0` disables it; values below 16 are raised to 16. Requests for more new tokens than the context holds are clamped with a warning either way. |
+| `CRISPEMBED_GLM_OCR_MAX_PIXELS` | 9633792 | GLM-OCR's cap on the page's pixel count after resizing (the reference preprocessor's `longest_edge`). `glm_ocr_set_max_pixels()` overrides it per context. Independently, the page is shrunk further when the vision stage's measured compute buffer would not fit the device's free memory. |
+
 ### Other OCR engines
 
 Per-engine gates follow the same pattern: `CRISPEMBED_<ENGINE>` enables an
@@ -361,7 +368,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-523 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+525 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -499,6 +506,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_SPARSE_KEEP_SPECIAL` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | (below-bar panel: 0/77 identical term sets, min cosine 0.675 on "hello"). Default on; CRISPEMBED_SPARSE_KEEP_SPECIAL=1 restores the old output. |
 | `CRISPEMBED_STRICT_HPARAMS` | value | unset | value | tuning / config | `src/core/hparam_keys.h` |  |
 | `CRISPEMBED_VERBOSE_OCR` | value | unset | value | debug | `src/crispembed.cpp` | Enable verbose logging via environment variable |
+| `CRISPEMBED_VLM_REPEAT_STOP` | value | unset | value | tuning / config | `src/core/generation_bounds.h` |  |
 | `CRISPEMBED_WARN_UNK` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` |  |
 | `CRISPEMBED_WASM_Q8_0_ROUND` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | value-parsed opt-in is enabled. Settings belong to this backend/context; changing another context's environment cannot rewrite an existing plan. |
 
@@ -600,6 +608,7 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_GLM_OCR_BENCH` | on | off | bool | debug | `src/glm_ocr.cpp` |  |
+| `CRISPEMBED_GLM_OCR_MAX_PIXELS` | value | unset | float | tuning / config | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_SCALAR_MERGER` | on | off | bool | default-off experimental / opt-in | `src/glm_ocr.cpp` |  |
 
 ### got_ocr

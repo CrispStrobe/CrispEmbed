@@ -22,6 +22,7 @@
 #include "internvl2_ocr.h"
 #include "image_preprocess.h"
 #include "crispembed_diff.h"
+#include "core/sched_fit.h"
 #include "core/gguf_loader.h"
 #include "core/bpe.h"
 
@@ -30,6 +31,7 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "core/gpu_backend_pref.h"
+#include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
 #include "gguf.h"
 #include "core/env_gate.h"
@@ -1143,7 +1145,7 @@ bool encode_vision_tile(context & ctx, const float * pixels, vision_result & out
     vision_graph vg = build_vision_graph(ctx);
 
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, vg.gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, vg.gf, "internvl2_ocr")) {
         fprintf(stderr, "internvl2_ocr: vision graph alloc failed\n");
         ggml_free(vg.gctx);
         return false;
@@ -1226,7 +1228,7 @@ bool project_vision(context & ctx, const float * vis_hidden, int n_patches, proj
     proj_graph pg = build_proj_graph(ctx, n_merged);
 
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, pg.gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, pg.gf, "internvl2_ocr")) {
         fprintf(stderr, "internvl2_ocr: projector graph alloc failed\n");
         ggml_free(pg.gctx);
         return false;
@@ -1308,7 +1310,7 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
     llm_graph lg = build_llm_graph(ctx, T, /*n_past=*/0, /*use_kv_cache=*/false);
 
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, lg.gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, lg.gf, "internvl2_ocr")) {
         fprintf(stderr, "internvl2_ocr: LLM graph alloc failed\n");
         ggml_free(lg.gctx);
         return false;
@@ -1572,6 +1574,9 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     const int V = (int)lhp.vocab_size;
     const int eos_id = (int)lhp.eos_token_id;
     const int im_end_id = ctx.tok.im_end_id;
+    max_new_tokens = core_decode::clamp_new_tokens(max_new_tokens, (int)lhp.max_position_embeddings, n_prompt_tokens,
+                                                   "internvl2_ocr");
+    if (max_new_tokens <= 0) return false;
     const int max_seq = n_prompt_tokens + max_new_tokens + 16;
 
     // Allocate KV cache if needed
@@ -1649,6 +1654,8 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // ── Decode: one token at a time with KV cache ──
     long long decode_total_ms = 0;
     int decode_steps = 0;
+    core_decode::repetition_guard repeat_guard;
+    repeat_guard.push(best_id);
     for (int gen = 1; gen < max_new_tokens; gen++) {
         auto t_step = std::chrono::steady_clock::now();
         int32_t next_token = best_id;
@@ -1682,6 +1689,10 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
             fprintf(stderr, "  gen[%d]: token=%d score=%.2f\n", gen, best_id, best_score);
         }
         if (ctx.tok.is_stop(best_id)) break;
+        if (repeat_guard.push(best_id)) {
+            core_decode::report_repetition_stop("internvl2_ocr", repeat_guard, (int)out.token_ids.size());
+            break;
+        }
     }
 
     // Decode generated tokens to text

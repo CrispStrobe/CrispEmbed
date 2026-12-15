@@ -20,6 +20,7 @@
 #include "ggml-cpu.h"
 #include "core/gpu_backend_pref.h"
 #include "core/env_gate.h"
+#include "core/generation_bounds.h"
 #include "core/low_memory.h"
 
 #include <algorithm>
@@ -2822,6 +2823,7 @@ static bool run_llm_decoder_v2(uocr_ctx & ctx, const float * prompt_embeds, cons
     int marker_cum = 0, page_len = 0;
     out_ids.clear();
     out_confs.clear();
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < max_new; step++) {
         rmsnorm_cpu(last.data(), xn.data(), D, norm_w.data(), lhp.rms_eps);
         linear_cpu(xn.data(), logits.data(), D, V, head_w.data(), nullptr);
@@ -2844,6 +2846,10 @@ static bool run_llm_decoder_v2(uocr_ctx & ctx, const float * prompt_embeds, cons
         if (nxt == eos) break;
         out_ids.push_back(nxt);
         out_confs.push_back(1.0f / se);
+        if (repeat_guard.push(nxt)) {
+            core_decode::report_repetition_stop("unlimited_ocr2", repeat_guard, (int)out_ids.size());
+            break;
+        }
         if (nxt == uocr2::PAGE) {
             marker_cum++;
             page_len = 0;
@@ -3270,6 +3276,7 @@ static bool run_llm_decoder_v2_fast(uocr_ctx & ctx, const float * prompt_embeds,
             if (f) fclose(f);
         }
     } logits_closer_{ logits_out };
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < max_new; step++) {
         { // final norm + lm_head on native weight type
             graph G(16);
@@ -3309,6 +3316,10 @@ static bool run_llm_decoder_v2_fast(uocr_ctx & ctx, const float * prompt_embeds,
         if (nxt == eos) break;
         out_ids.push_back(nxt);
         out_confs.push_back(std::isfinite(logits[nxt]) ? std::exp(logits[nxt] - mx) / se : 0.0f);
+        if (!forcing && repeat_guard.push(nxt)) {
+            core_decode::report_repetition_stop("unlimited_ocr2", repeat_guard, (int)out_ids.size());
+            break;
+        }
         if (nxt == uocr2::PAGE) {
             marker_cum++;
             page_len = 0;
@@ -3587,6 +3598,7 @@ static bool run_llm_decoder(uocr_ctx & ctx, const float * prompt_embeds, int n_p
     auto _decode_t0 = std::chrono::steady_clock::now();
     int _decode_gen_steps = 0;
     bool _any_pd_step = false;
+    core_decode::repetition_guard repeat_guard;
     while (n_generated < max_new) {
         int T = no_kv ? (int)(full_emb.size() / D) : ((n_past == 0) ? n_prompt : (int)cur_tokens.size());
         if (core_env::on("UOCR_DBG"))
@@ -4028,6 +4040,10 @@ static bool run_llm_decoder(uocr_ctx & ctx, const float * prompt_embeds, int n_p
 
         _decode_gen_steps++;
         if (next == lhp.eos_token_id) break;
+        if (repeat_guard.push(next)) {
+            core_decode::report_repetition_stop("unlimited_ocr", repeat_guard, n_generated);
+            break;
+        }
 
         cur_tokens = { (int32_t)next };
         if (no_kv) {

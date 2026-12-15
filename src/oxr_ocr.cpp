@@ -10,6 +10,7 @@
 #include "core/nfc.h"
 #include "core/split_f16_matmul.h"
 #include "core/token_utf8.h"
+#include "core/generation_bounds.h"
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "ggml.h"
@@ -886,6 +887,7 @@ void generate(oxr_ocr_context & c, const std::vector<float> & image_embeddings) 
     std::unique_ptr<decoder_graph> cached;
     const double decode_started = now_ms();
     double build_ms = 0.0, compute_ms = 0.0;
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < c.effective_max_tokens; ++step) {
         oxr_profile::repetition_penalty(logits, history, c.repetition_penalty);
         if (std::any_of(logits.begin(), logits.end(), [](float x) { return !std::isfinite(x); }))
@@ -898,6 +900,11 @@ void generate(oxr_ocr_context & c, const std::vector<float> & image_embeddings) 
         history.push_back(id);
         if (oxr_profile::eos(id)) {
             c.eos = true;
+            break;
+        }
+        if (repeat_guard.push(id)) {
+            core_decode::report_repetition_stop("oxr", repeat_guard, step + 1);
+            c.capped = true;
             break;
         }
         if (step + 1 == c.effective_max_tokens) {

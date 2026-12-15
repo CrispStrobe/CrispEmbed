@@ -26,6 +26,7 @@
 // project MIT license.
 
 #include "qwen2vl_ocr.h"
+#include "core/sched_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "crispembed_diff.h"
@@ -39,6 +40,7 @@
 #include "ggml-cpu.h"
 #include "ggml.h"
 #include "core/gpu_backend_pref.h"
+#include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
 #include "gguf.h"
 #include "core/env_gate.h"
@@ -1844,7 +1846,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
 
     // Allocate via scheduler (handles model weights + compute buffers)
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, gr.gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, gr.gf, "qwen2vl_ocr")) {
         fprintf(stderr, "qwen2vl_ocr: graph allocation failed\n");
         return false;
     }
@@ -2196,7 +2198,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
             ggml_build_forward_expand(gf_ds, ds);
 
             ggml_backend_sched_reset(ctx.sched);
-            if (!ggml_backend_sched_alloc_graph(ctx.sched, gf_ds)) {
+            if (!core_sched::alloc_graph(ctx.sched, gf_ds, "qwen2vl_ocr")) {
                 fprintf(stderr, "qwen2vl_ocr: deepstack %d graph alloc failed\n", dsi);
                 ggml_free(g_ds);
                 out.deepstack_embeds[dsi] = nullptr;
@@ -2311,7 +2313,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
         ggml_build_forward_expand(gf2, m);
 
         ggml_backend_sched_reset(ctx.sched);
-        if (!ggml_backend_sched_alloc_graph(ctx.sched, gf2)) {
+        if (!core_sched::alloc_graph(ctx.sched, gf2, "qwen2vl_ocr")) {
             fprintf(stderr, "qwen2vl_ocr: merger graph allocation failed\n");
             ggml_free(g2);
             return false;
@@ -2694,7 +2696,7 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
 
     // Allocate and compute
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, gf, "qwen2vl_ocr")) {
         fprintf(stderr, "qwen2vl_ocr: LLM graph allocation failed\n");
         ggml_free(g);
         return false;
@@ -3354,6 +3356,12 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
         img_in.n_deepstack = ctx.n_deepstack_tmp;
     }
 
+    // Stay inside the model's positions (TeleOCR and MinerU are checked above
+    // and are unaffected): a larger request is clamped and reported.
+    max_new_tokens = core_decode::clamp_new_tokens(max_new_tokens, (int)ctx.m.lhp.max_position_embeddings,
+                                                   n_prompt_tokens, "qwen2vl_ocr");
+    if (max_new_tokens <= 0) return false;
+
     // Pre-allocate backend KV cache before prefill so run_llm_forward can write
     // K/V directly into it (eliminates n_layers GPU→CPU→GPU round-trips).
     const bool no_kv_cache =
@@ -3476,6 +3484,8 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     }
 
     if (is_eos(best_id) || max_new_tokens <= 1) return true;
+    core_decode::repetition_guard repeat_guard;
+    repeat_guard.push(best_id);
 
     // ── Decode: single-token steps with KV cache ──
     long long decode_total_ms = 0;
@@ -3693,6 +3703,10 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
             fprintf(stderr, "[qwen2vl-bench] decode_step[%d]: %lldms\n", gen, (long long)step_ms);
         }
         if (is_eos(best_id)) break;
+        if (repeat_guard.push(best_id)) {
+            core_decode::report_repetition_stop("qwen2vl_ocr", repeat_guard, (int)out.token_ids.size());
+            break;
+        }
     }
 
     if (bench) {

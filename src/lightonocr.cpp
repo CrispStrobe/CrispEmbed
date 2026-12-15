@@ -8,6 +8,7 @@
 #ifdef CRISPEMBED_LIGHTONOCR3_TESTING
 #include "lightonocr_test.h"
 #endif
+#include "core/sched_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "ggml.h"
@@ -15,6 +16,7 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "core/env_gate.h"
+#include "core/generation_bounds.h"
 #include "core/gpu_backend_pref.h"
 
 // stbi_load/stbi_image_free are provided with C linkage by image_preprocess.cpp's
@@ -139,6 +141,9 @@ struct context {
     int max_tokens = 2048;
     bool bench = false;
     std::string last_text;
+    // Last recognition stopped early: the token request did not fit the
+    // context, or the repetition guard ended a loop (core/generation_bounds.h).
+    bool last_truncated = false;
 
     // Persistent KV cache (internvl2 pattern)
     kv_cache_state kvc;
@@ -626,7 +631,7 @@ static std::vector<float> apply_patch_conv(context & ctx, const std::vector<floa
     ggml_build_forward_expand(gf, out);
 
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, gf, "lightonocr")) {
         fprintf(stderr, "lightonocr: patch_conv graph alloc failed, falling back to scalar\n");
         ggml_free(g);
         // Scalar fallback
@@ -798,7 +803,7 @@ static bool run_vision_encoder(context & ctx, const std::vector<float> & patch_e
 
     // Allocate and compute
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, gf, "lightonocr")) {
         fprintf(stderr, "lightonocr: vision graph alloc failed\n");
         ggml_free(g);
         return false;
@@ -1001,8 +1006,10 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         prefix_ids = grounding ? m.grounding_prefix : m.prompt_prefix;
         suffix_ids = grounding ? m.grounding_suffix : m.prompt_suffix;
     }
+    // The reference generation_config stops on <|im_end|> and <|endoftext|>.
     const auto is_stop = [&](int id) {
-        return m.profile3 ? std::find(m.stop_ids.begin(), m.stop_ids.end(), id) != m.stop_ids.end() : id == eos_id;
+        return m.profile3 ? std::find(m.stop_ids.begin(), m.stop_ids.end(), id) != m.stop_ids.end()
+                          : id == eos_id || id == 151643;
     };
 #ifdef CRISPEMBED_LIGHTONOCR3_TESTING
     ctx.observed_ids.clear();
@@ -1015,6 +1022,10 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         fprintf(stderr, "lightonocr: candidate prompt/generation exceeds its 16384-position contract\n");
         return false;
     }
+    ctx.last_truncated = false;
+    max_new_tokens =
+        core_decode::clamp_new_tokens(max_new_tokens, m.max_positions, n_prompt, "lightonocr", &ctx.last_truncated);
+    if (max_new_tokens <= 0) return false;
 #ifdef CRISPEMBED_LIGHTONOCR3_TESTING
     if (!ctx.forced_tokens.empty() &&
         (ctx.forced_tokens.size() != size_t(max_new_tokens) ||
@@ -1062,8 +1073,11 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
     fprintf(stderr, "lightonocr: prompt = %d prefix + %d image + %d suffix = %d total\n", n_prefix, n_image_tokens,
             n_suffix, n_prompt);
 
-    // Allocate persistent KV cache
-    int max_seq = n_prompt + ctx.max_tokens + 16;
+    // Allocate persistent KV cache for exactly the positions the loop below can
+    // reach. This used ctx.max_tokens (never set, so always 2048) while the
+    // loop ran to max_new_tokens: a 4096-token request overran the cache at
+    // ~2064 tokens and ggml aborted the process.
+    int max_seq = n_prompt + max_new_tokens + 16;
     free_kv_cache(ctx);
     if (!alloc_kv_cache(ctx, max_seq)) {
         fprintf(stderr, "lightonocr: KV cache alloc failed\n");
@@ -1215,7 +1229,7 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
 
     // Allocate and compute
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, gf, "lightonocr")) {
         fprintf(stderr, "lightonocr: decoder prefill alloc failed\n");
         ggml_free(g);
         return false;
@@ -1279,6 +1293,8 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         }
     best = test_choice(ctx, best, 0, logits_data);
     generated.push_back(best);
+    core_decode::repetition_guard repeat_guard;
+    repeat_guard.push(best);
     {
         float se = 0;
         for (int v = 0; v < V; v++) se += expf(logits_data[v] - best_score);
@@ -1442,7 +1458,7 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         }
     }
 
-    for (int step = 1; step < max_new_tokens && !is_stop(best); step++) {
+    for (int step = 1; step < max_new_tokens && !is_stop(best) && !repeat_guard.stopped(); step++) {
         if (!kv_ok) break;
 
         auto t_step_start = std::chrono::steady_clock::now();
@@ -1497,6 +1513,10 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         best = test_choice(ctx, best, step, logits_data);
         if (is_stop(best)) break;
         generated.push_back(best);
+        if (repeat_guard.push(best)) {
+            core_decode::report_repetition_stop("lightonocr", repeat_guard, (int)generated.size());
+            ctx.last_truncated = true;
+        }
         {
             float se = 0;
             for (int v = 0; v < V; v++) se += expf(logits_data[v] - best_score);
@@ -1712,6 +1732,12 @@ extern "C" void lightonocr_set_max_tokens(lightonocr_context * c, int max_tokens
 
 extern "C" int lightonocr_get_max_tokens(const lightonocr_context * c) {
     return c ? c->max_tokens : 0;
+}
+
+// 1 when the last recognition stopped before EOS because the token request
+// did not fit the context or the repetition guard ended a loop.
+extern "C" int lightonocr_last_truncated(const lightonocr_context * c) {
+    return c && c->ctx.last_truncated ? 1 : 0;
 }
 
 extern "C" const char * lightonocr_recognize_raw(lightonocr_context * c, const uint8_t * pixels, int width, int height,
