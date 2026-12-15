@@ -1,3 +1,18 @@
+## 15 December 2026 — VLM memory, licence gates, GPU runtime and lean CI
+
+- **VLM crash fixes** (#298, #301):
+  - LightOnOCR crashed at about 2064 tokens because the KV cache was sized from an unset maximum.
+  - GLM-OCR asked for 25 GB on an A4 page and then wrote into a NULL buffer.
+  - Qwen3-VL ran on after a failed KV allocation.
+
+  The fix: generation is bounded, KV and compute graphs fit to free VRAM, and failures return errors. The root cause in the ggml scheduler is fixed in the fork (ggml#7, #304). With the fixes, a 5.7 MP page runs at full resolution on a 4 GB RTX A1000.
+- **GLM-OCR prefill** computed logits for all prompt tokens. It now projects only the last row. The default page size is 1 MP, measured: mean CER .035 against .031 at full resolution, at about a tenth of the time.
+- **Qwen2.5-VL windowed vision** computes attention per window. Peak VRAM drops from 29.3 GB to 4.0 GB on a full page.
+- **Licences:** downloads and loads are gated separately, and only `crispembed_accept_model_license(tag)` or the per-licence variable allows a load. Embedders, rerankers and GLiNER warn for one release.
+- **GPU runtime:** discrete GPUs are ranked first. The CUDA backend is an optional module, and `vulkan-1.dll` is delay-loaded, so a machine without Vulkan falls back to CPU.
+- **PP-LCNet text-line orientation:** five port bugs fixed. It matches Paddle on 8 samples and is published as F16.
+- **PR CI** runs a small default tier; heavy legs run only when their files change, and the full matrix runs on main, on dispatch and on the `ci:full` label.
+
 ## 3 December 2026 — PaddleOCR-VL-1.8 native port, original parity and F16 publication
 
 Upstream `PaddlePaddle/PaddleOCR-VL-1.8@ca6cbfe0` (same 0.9B recognizer as
