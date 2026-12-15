@@ -573,9 +573,13 @@ Utility libraries (not model backends) follow a lighter pattern.
   ```bash
   cmake --build build --target test-image-provenance test-provenance-marking test-msac-tiling \
     test-qwen-pretokenize test-bpe-pretokenize
-  ./build/test-image-provenance && ./build/test-provenance-marking && ./build/test-msac-tiling
-  ./build/test-qwen-pretokenize && ./build/test-bpe-pretokenize
+  ctest --test-dir build -L model-free \
+    -R '^test-(image-provenance|provenance-marking|msac-tiling|qwen-pretokenize|bpe-pretokenize)$' --output-on-failure
   ```
+  The model-free set is `CRISPEMBED_MODEL_FREE_TESTS` in `CMakeLists.txt`; CI's
+  "Model-free tests" step builds all of it and runs `ctest -L model-free`. A
+  registered test whose executable was not built reports "Not Run", so narrow
+  local runs with `-R` to the targets you built.
   `test-qwen-pretokenize` / `test-bpe-pretokenize` guard the byte-level BPE
   pre-tokenizers in `src/core/bpe.h` against HuggingFace's own
   `pre_tokenize_str()` output. Their case tables are GENERATED — if you change a
