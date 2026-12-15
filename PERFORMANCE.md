@@ -5467,6 +5467,24 @@ dataset, with no significance test. The new scoring follows the model cards;
 `CRISPEMBED_BIENCODER_ROLES=0` restores the old one. Scores change with it, so
 check any fixed score threshold.
 
+### Nomic Embed v2 with and without its prefixes (14 December 2026)
+
+`nomic-v2-moe-*.gguf` passed as a file got no automatic prefix, while the same
+model by its registry name did. Both now get the model card's prefixes
+(`search_query: `, `search_document: `). BEIR test splits over all documents,
+v0.17.21 release binary on an Apple Silicon Mac (Metal), nDCG@10:
+
+| Dataset | File | No prefix (before) | Prefixes by role | Difference (95% interval) |
+|---------|------|--------------------|------------------|---------------------------|
+| SciFact (300 queries, 5,183 docs) | IQ4_XS | 0.7370 | 0.7234 | -0.0136 (not computed) |
+| SciFact | Q8_0 | 0.7355 | 0.7299 | -0.0055 (-0.0212 to +0.0097) |
+| NFCorpus (323 queries, 3,633 docs) | Q8_0 | 0.3465 | 0.3476 | +0.0012 (-0.0063 to +0.0091) |
+
+The prefixes bring no measurable gain here, and SciFact with IQ4_XS is lower
+with them. They are on because name and file must give the same vectors. Both
+datasets are English. Vectors made from a file without a prefix do not match the new
+ones: rebuild the index, or set `CRISPEMBED_NOMIC_V2_PREFIX=0`.
+
 ## Feature Parity with fastembed-rs
 
 | Feature | CrispEmbed | fastembed-rs | Winner |
