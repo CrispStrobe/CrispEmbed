@@ -323,6 +323,20 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   `"Assistant:\n"`), else legacy `"Assistant: "`. `1` forces `"Assistant:\n"`;
   `0` forces `"Assistant: "`.
 
+### VLM memory budgets
+
+Each budget is also settable per context through the C API (`qwen2vl_ocr_set_max_pixels`, `qwen2vl_ocr_set_kv_type`, `qwen2vl_ocr_set_kv_on_cpu`, `glm_ocr_set_max_pixels`, and the existing `*_set_max_tokens`), which wins over the environment. Unset, every engine keeps its reference behaviour; `CRISPEMBED_VLM_MEM_REPORT=1` prints what each stage holds.
+
+| Variable | Default | Effect |
+|---|---|---|
+| `CRISPEMBED_MAX_PIXELS` | model reference | Pixel cap after resizing, for every engine that reads it (Qwen2-VL family, LightOnOCR as a longest side, InternVL2 as a tile count). |
+| `CRISPEMBED_QWEN2VL_MAX_PIXELS`, `CRISPEMBED_LIGHTONOCR_MAX_PIXELS`, `CRISPEMBED_INTERNVL2_MAX_PIXELS` | unset | The same cap for one engine; wins over `CRISPEMBED_MAX_PIXELS`. |
+| `CRISPEMBED_VLM_MAX_NEW_TOKENS` | unset | Caps the new tokens of every engine that bounds generation by its context (Qwen2-VL family, LightOnOCR, GLM-OCR, GOT-OCR, InternVL2). The KV cache is sized for prompt + new tokens. |
+| `CRISPEMBED_KV_QUANT` | f16 | KV cache dtype: `f16`, `f32`, `q8_0` or `q4_0`; quantised rows are dequantised to F32 on read. `CRISPEMBED_KV_QUANT_QWEN2VL` sets it for the Qwen2-VL family only. TeleOCR and MinerU keep their F32 cache. Same names and values as CrispASR's `CRISPASR_KV_QUANT`. |
+| `CRISPEMBED_KV_ON_CPU` | 0 | `1` keeps the KV cache in host RAM; the scheduler copies it to the GPU each step (slower; try `CRISPEMBED_KV_QUANT=q8_0` first). |
+| `CRISPEMBED_VLM_RELEASE_COMPUTE` | 1 | The Qwen2-VL family frees the previous page's KV cache before encoding and rebuilds its scheduler after the vision stage, so the vision-sized compute buffer is not held while the KV cache is allocated and through decode. `0` keeps both. |
+| `CRISPEMBED_VLM_MEM_REPORT` | 0 | `1` prints weights, KV cache, compute buffers and the device's free memory per stage. |
+
 ### Other OCR engines
 
 Per-engine gates follow the same pattern: `CRISPEMBED_<ENGINE>` enables an
@@ -398,7 +412,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-530 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+539 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -521,6 +535,8 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_GPU_PREF_CPU_LEGACY` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_IMAGE_FORMAT` | value | unset | string | tuning / config | `src/core/image_out.h` |  |
 | `CRISPEMBED_INIT_BENCH` | on | off | bool | debug | `src/core/init_bench.h` | Shared value-parsed semantics (set and not "0" => on); see core/env_gate.h. |
+| `CRISPEMBED_KV_ON_CPU` | value | unset | string | tuning / config | `src/core/kv_cache_opts.h` |  |
+| `CRISPEMBED_KV_QUANT` | value | unset | value | tuning / config | `src/core/kv_cache_opts.h` |  |
 | `CRISPEMBED_MARK_GENERATED` | value | unset | string | tuning / config | `src/core/provenance.h` |  |
 | `CRISPEMBED_METAL_PIPELINE_CACHE_MAX_MB` | value | unset | value | tuning / config | `src/core/metal_pipeline_cache_policy.h` |  |
 | `CRISPEMBED_METAL_RESIDENCY` | on | off | bool | default-off experimental / opt-in | `src/core/gguf_loader.cpp` |  |
@@ -537,6 +553,8 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_STRICT_HPARAMS` | value | unset | value | tuning / config | `src/core/hparam_keys.h` |  |
 | `CRISPEMBED_VERBOSE_OCR` | value | unset | value | debug | `src/crispembed.cpp` | Enable verbose logging via environment variable |
 | `CRISPEMBED_VLM_FIT_MEMORY` | value | unset | value | tuning / config | `src/core/vlm_fit.h` |  |
+| `CRISPEMBED_VLM_MAX_NEW_TOKENS` | value | unset | int | tuning / config | `src/core/generation_bounds.h` |  |
+| `CRISPEMBED_VLM_MEM_REPORT` | value | unset | value | tuning / config | `src/core/vlm_fit.h` |  |
 | `CRISPEMBED_VLM_REPEAT_STOP` | value | unset | value | tuning / config | `src/core/generation_bounds.h` |  |
 | `CRISPEMBED_WARN_UNK` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` |  |
 | `CRISPEMBED_WASM_Q8_0_ROUND` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | value-parsed opt-in is enabled. Settings belong to this backend/context; changing another context's environment cannot rewrite an existing plan. |
@@ -638,6 +656,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB` | value | unset | int | tuning / config | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_BENCH` | on | off | bool | debug | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_MAX_PIXELS` | value | unset | float | tuning / config | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_SCALAR_MERGER` | on | off | bool | default-off experimental / opt-in | `src/glm_ocr.cpp` |  |
@@ -731,8 +750,9 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_INTERNVL2_ADD_BOS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_BENCH` | on | off | bool | debug | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_MAX_PIXELS` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | Allow runtime override for CPU-friendly inference (fewer tiles = faster) |
 | `CRISPEMBED_INTERNVL2_PROMPT` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | description, a verbatim transcription, or an immediate <\|end\|> depending only on the instruction, and that is only findable by trying. |
-| `CRISPEMBED_MAX_PIXELS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp`, `src/lightonocr.cpp`, `src/marker.cpp` +1 | Allow runtime override for CPU-friendly inference (fewer tiles = faster) |
+| `CRISPEMBED_MAX_PIXELS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp`, `src/lightonocr.cpp`, `src/marker.cpp` +1 | A max-pixel override would change the pinned processor and is rejected for this bounded qualification lane rather than silently approximated. |
 
 ### josev2b_answer_serializer
 
@@ -987,6 +1007,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_LIGHTONOCR_DEBUG` | on | off | bool | debug | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR_FORCE_CPU` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` | --gpu-backend); CRISPEMBED_LIGHTONOCR_FORCE_CPU=1 overrides it, matching the *_FORCE_CPU convention of every sibling engine. |
 | `CRISPEMBED_LIGHTONOCR_GPU` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/lightonocr.cpp` |  |
+| `CRISPEMBED_LIGHTONOCR_MAX_PIXELS` | value | unset | value | tuning / config | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR_NO_FLASH` | value | unset | value | tuning / config | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR_NO_KV` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` | define LOCR_DEBUG env_flag("CRISPEMBED_LIGHTONOCR_DEBUG") |
 | `CRISPEMBED_LIGHTONOCR_SCALAR_PATCH` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` | Scalar fallback gated by env var |
@@ -1336,10 +1357,12 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QARI_NO_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |
 | `CRISPEMBED_QWEN2VL_BENCH` | on | off | bool | debug | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_MAX_PIXELS` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP` | value | unset | value | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP_CALL` | value | unset | int | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP_STEPS` | value | unset | int | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN3VL_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | Includes Uni-MuMER: its processor uses the same template (stage diff vs phxember/Uni-MuMER-Qwen3-VL-2B: 11 extra leading tokens). |
+| `CRISPEMBED_VLM_RELEASE_COMPUTE` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/qwen2vl_ocr.cpp` | run_pipeline |
 
 ### qwen35_graph_decoder
 

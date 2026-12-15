@@ -35,7 +35,20 @@ namespace core_decode {
 // whichever is smaller; used counts every position already taken (prompt,
 // image tokens, special tokens). Sets *truncated and warns once per call site
 // when the request was reduced.
+// CRISPEMBED_VLM_MAX_NEW_TOKENS caps every request that goes through
+// clamp_new_tokens (0 or unset = no cap). It bounds the KV cache, which is
+// sized for prompt + new tokens: 4096 new tokens cost ~470 MiB of F16 cache on
+// Qwen3-VL-2B whatever the page.
+inline int env_max_new_tokens() {
+    static const int v = [] {
+        const char * e = std::getenv("CRISPEMBED_VLM_MAX_NEW_TOKENS");
+        return e ? std::max(0, std::atoi(e)) : 0;
+    }();
+    return v;
+}
+
 inline int clamp_new_tokens(int requested, int capacity, int used, const char * engine, bool * truncated = nullptr) {
+    if (env_max_new_tokens() > 0) requested = std::min(requested, env_max_new_tokens());
     const int room = std::max(0, capacity - used);
     const int n = std::max(0, std::min(requested, room));
     if (truncated) *truncated = n < requested;

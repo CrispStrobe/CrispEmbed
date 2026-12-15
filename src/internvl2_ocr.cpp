@@ -1785,7 +1785,9 @@ const char * internvl2_ocr_recognize_raw(internvl2_ocr_context * ctx, const uint
     cfg.min_dynamic_patch = (int)std::max(1u, lhp_cfg.min_dynamic_patch);
     cfg.max_dynamic_patch = (int)std::max(cfg.min_dynamic_patch, (int)lhp_cfg.max_dynamic_patch);
     // Allow runtime override for CPU-friendly inference (fewer tiles = faster)
-    if (const char * mp = getenv("CRISPEMBED_MAX_PIXELS")) {
+    const char * mp = getenv("CRISPEMBED_INTERNVL2_MAX_PIXELS");
+    if (!mp) mp = getenv("CRISPEMBED_MAX_PIXELS");
+    if (mp) {
         int max_px = atoi(mp);
         int tile_px = cfg.image_size * cfg.image_size; // 448*448 = 200704
         int max_tiles = std::max(1, max_px / tile_px);

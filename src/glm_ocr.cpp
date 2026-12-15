@@ -390,8 +390,23 @@ static vision_graph build_vision_graph(context & ctx, int n_patches) {
     // Explicit F32 attention by default (flash-attn's F16 K/V loses precision on
     // this ViT's massive activations); GLM_OCR_VISION_FLASH=1 to A/B the flash path.
     const bool use_flash_attn = core_env::on("GLM_OCR_VISION_FLASH");
-
-    ggml_cgraph * gf = ggml_new_graph_custom(g, 16384, false);
+    // The explicit attention materialises (T, T, heads) F32 scores: 25 GB for
+    // an A4 page (19824 patches). Queries are processed in chunks instead, so
+    // only (T, chunk, heads) scores exist at once; every row's softmax still
+    // sees all keys, so the result is the same F32 math. Chunk rows are chosen
+    // so one chunk's scores stay near CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB
+    // (default 256 MiB; 0 = one chunk, the old graph).
+    int attn_chunk = T;
+    {
+        long long budget_mb = 256;
+        if (const char * e = std::getenv("CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB")) budget_mb = std::atoll(e);
+        if (budget_mb > 0) {
+            const long long rows = (budget_mb << 20) / (4LL * T * (long long)nh);
+            attn_chunk = (int)std::max(64LL, std::min<long long>(T, rows));
+        }
+    }
+    const int n_chunks = (T + attn_chunk - 1) / attn_chunk;
+    ggml_cgraph * gf = ggml_new_graph_custom(g, 16384 + n_layers * n_chunks * 12, false);
 
     // Input: pre-computed patch embeddings (D, n_patches)
     ggml_tensor * x = ggml_new_tensor_2d(g, GGML_TYPE_F32, D, T);
@@ -506,12 +521,20 @@ static vision_graph build_vision_graph(context & ctx, int n_patches) {
             // makes the late-layer cosine collapse (verified: f32 numpy stays
             // 0.99999 to layer 23, C++ flash-attn drops to <0 at layer 15).
             // Keep everything F32 via explicit matmul + softmax.
-            ggml_tensor * scores = ggml_mul_mat(g, K, Q); // (T_k, T_q, nh)
-            scores = ggml_soft_max_ext(g, scores, nullptr, scale, 0.0f);
             ggml_tensor * Vt = ggml_cont(g, ggml_permute(g, V, 1, 0, 2, 3)); // (T, hd, nh)
-            attn = ggml_mul_mat(g, Vt, scores);                              // (hd, T_q, nh)
-            attn = ggml_cont(g, ggml_permute(g, attn, 0, 2, 1, 3));          // (hd, nh, T)
-            attn = ggml_reshape_2d(g, attn, D, T);
+            attn = nullptr;
+            for (int q0 = 0; q0 < T; q0 += attn_chunk) {
+                const int qn = std::min(attn_chunk, T - q0);
+                ggml_tensor * Qc =
+                    qn == T ? Q
+                            : ggml_cont(g, ggml_view_3d(g, Q, hd, qn, nh, Q->nb[1], Q->nb[2], (size_t)q0 * Q->nb[1]));
+                ggml_tensor * scores = ggml_mul_mat(g, K, Qc); // (T_k, qn, nh)
+                scores = ggml_soft_max_ext(g, scores, nullptr, scale, 0.0f);
+                ggml_tensor * a = ggml_mul_mat(g, Vt, scores);    // (hd, qn, nh)
+                a = ggml_cont(g, ggml_permute(g, a, 0, 2, 1, 3)); // (hd, nh, qn)
+                a = ggml_reshape_2d(g, a, D, qn);
+                attn = attn ? ggml_concat(g, attn, a, 1) : a;
+            }
         }
         attn = mm(blk.proj_w, attn);
         if (blk.proj_b) attn = ggml_add(g, attn, blk.proj_b);

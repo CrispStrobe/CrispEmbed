@@ -183,6 +183,12 @@ struct context {
     ggml_backend_sched_t sched = nullptr;
     std::vector<uint8_t> compute_meta;
 
+    // Memory budgets set through the C API (core/kv_cache_opts.h); unset
+    // values fall back to the CRISPEMBED_KV_* environment variables.
+    ggml_type kv_type_api = GGML_TYPE_COUNT;
+    int kv_on_cpu_api = -1;
+    long long max_pixels_api = 0;
+
     int n_threads = 1;
     int verbosity = 1;
     bool bench = false;
@@ -396,6 +402,17 @@ const char * qwen2vl_ocr_get_prompt(const qwen2vl_ocr_context * ctx);
 void qwen2vl_ocr_set_max_tokens(qwen2vl_ocr_context * ctx, int max_tokens);
 // MinerU: max_tokens=0 restores the reference total-context budget (8192).
 int qwen2vl_ocr_get_max_tokens(const qwen2vl_ocr_context * ctx);
+
+// Memory budgets. Each overrides its environment variable for this context;
+// see docs/environment-variables.md ("VLM memory budgets").
+// Pixel cap after resizing; 0 = CRISPEMBED_QWEN2VL_MAX_PIXELS,
+// CRISPEMBED_MAX_PIXELS, or the model's reference max_pixels.
+void qwen2vl_ocr_set_max_pixels(qwen2vl_ocr_context * ctx, long long max_pixels);
+// KV cache dtype "f16", "f32", "q8_0" or "q4_0"; NULL or "" = environment.
+// Returns 0 for an unknown name. TeleOCR and MinerU keep their F32 cache.
+int qwen2vl_ocr_set_kv_type(qwen2vl_ocr_context * ctx, const char * type);
+// 1 = KV cache in host RAM, 0 = on the model's device, -1 = environment.
+void qwen2vl_ocr_set_kv_on_cpu(qwen2vl_ocr_context * ctx, int on_cpu);
 
 // TeleOCR sampling contract: repetition covers prompt+output; presence and
 // frequency cover generated tokens only. Returns 0 for invalid values or

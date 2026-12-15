@@ -28,6 +28,7 @@
 #include "qwen2vl_ocr.h"
 #include "core/sched_fit.h"
 #include "core/vlm_fit.h"
+#include "core/kv_cache_opts.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "crispembed_diff.h"
@@ -1799,11 +1800,36 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity, c
 
     ctx.bench = core_env::on("CRISPEMBED_QWEN2VL_BENCH");
 
+    if (core_vlm_fit::mem_report_on()) {
+        fprintf(stderr, "[qwen2vl_ocr mem] weights: model %.1f MiB (%s), mmproj %.1f MiB\n",
+                ctx.model_buf ? ggml_backend_buffer_get_size(ctx.model_buf) / 1048576.0 : 0.0,
+                ctx.model_buf ? ggml_backend_buffer_name(ctx.model_buf) : "-",
+                ctx.mmproj_buf ? ggml_backend_buffer_get_size(ctx.mmproj_buf) / 1048576.0 : 0.0);
+        core_vlm_fit::mem_report("qwen2vl_ocr", "after load", ctx.sched, ctx.backend);
+    }
+
     if (verbosity >= 1) {
         fprintf(stderr, "qwen2vl_ocr: loaded successfully\n");
     }
 
     return true;
+}
+
+static void free_kv_cache(context & ctx);
+
+void release_kv_cache(context & ctx) {
+    free_kv_cache(ctx);
+}
+
+// Rebuilds the scheduler, which frees its compute buffers (ggml has no call to
+// shrink them). CRISPEMBED_VLM_RELEASE_COMPUTE=0 keeps them.
+void release_compute_buffers(context & ctx) {
+    if (!ctx.sched || core_env::explicitly_off("CRISPEMBED_VLM_RELEASE_COMPUTE")) return;
+    std::vector<ggml_backend_t> backends{ ctx.backend };
+    if (ctx.backend_cpu && ctx.backend_cpu != ctx.backend) backends.push_back(ctx.backend_cpu);
+    ggml_backend_sched_free(ctx.sched);
+    ctx.sched = ggml_backend_sched_new(backends.data(), nullptr, (int)backends.size(), 32768, false, false);
+    crispembed_imatrix_install(ctx.sched);
 }
 
 static void free_kv_cache(context & ctx) {
@@ -1839,13 +1865,18 @@ static bool alloc_kv_cache(context & ctx, int max_seq) {
     // TeleOCR and MinerU keep the recurrent state in F32 even with F16 stored
     // weights: rounding every K/V to F16 would invalidate their F32 reference
     // arms and let decoder drift accumulate beyond the checked prefill.
-    const ggml_type cache_type = (ctx.is_teleocr || ctx.is_mineru25_pro) ? GGML_TYPE_F32 : GGML_TYPE_F16;
+    // Others default to F16 and follow CRISPEMBED_KV_QUANT[_QWEN2VL] /
+    // qwen2vl_ocr_set_kv_type() (core/kv_cache_opts.h).
+    const ggml_type cache_type = (ctx.is_teleocr || ctx.is_mineru25_pro)
+                                     ? GGML_TYPE_F32
+                                     : core_kv::cache_type("qwen2vl_ocr", "QWEN2VL", GGML_TYPE_F16, ctx.kv_type_api);
     ctx.kvc.k = ggml_new_tensor_3d(ctx.kvc.ctx, cache_type, kv_dim, max_seq, n_layers);
     ctx.kvc.v = ggml_new_tensor_3d(ctx.kvc.ctx, cache_type, kv_dim, max_seq, n_layers);
     ggml_set_name(ctx.kvc.k, "qwen_kv_k");
     ggml_set_name(ctx.kvc.v, "qwen_kv_v");
 
-    ctx.kvc.buf = ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, ctx.backend);
+    ggml_backend_t kv_backend = core_kv::cache_backend(ctx.backend, ctx.backend_cpu, "qwen2vl_ocr", ctx.kv_on_cpu_api);
+    ctx.kvc.buf = ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, kv_backend);
     if (!ctx.kvc.buf) {
         fprintf(stderr, "qwen2vl_ocr: KV cache allocation failed (max_seq=%d)\n", max_seq);
         core_sched::note_failure();
@@ -1858,8 +1889,8 @@ static bool alloc_kv_cache(context & ctx, int max_seq) {
 
     if (ctx.verbosity >= 1) {
         size_t bytes = ggml_backend_buffer_get_size(ctx.kvc.buf);
-        fprintf(stderr, "  backend KV cache: %d layers, max_seq=%d, %.1f MB\n", n_layers, max_seq,
-                (float)bytes / (1024.0f * 1024.0f));
+        fprintf(stderr, "  backend KV cache: %d layers, max_seq=%d, %.1f MB (%s on %s)\n", n_layers, max_seq,
+                (float)bytes / (1024.0f * 1024.0f), ggml_type_name(cache_type), ggml_backend_name(kv_backend));
     }
     return true;
 }
@@ -3389,6 +3420,10 @@ static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, in
             ggml_build_forward_expand(gf, ggml_cpy(g, V_flat, v_write));
         }
 
+        // A quantised cache is dequantised to F32 for attention.
+        k_layer = core_kv::read_view(g, k_layer);
+        v_layer = core_kv::read_view(g, v_layer);
+
         // Fixed-size KV read view — constant shape across all steps.
         // kv_mask (0.0 / -INF) ensures only the populated prefix is attended to.
         ggml_tensor * K_full = ggml_reshape_3d(g, k_layer, head_dim, n_kv_heads, max_seq);
@@ -3597,6 +3632,8 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
         return false;
     }
     stage_ms("prefill");
+    core_vlm_fit::mem_report("qwen2vl_ocr", "after prefill", ctx.sched, ctx.backend,
+                             ctx.kvc.buf ? ggml_backend_buffer_get_size(ctx.kvc.buf) : 0);
     if (bench) {
         auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t_gen_total)
                       .count();
@@ -4578,6 +4615,26 @@ const char * qwen2vl_ocr_get_prompt(const qwen2vl_ocr_context * ctx) {
     return ctx ? ctx->prompt.c_str() : nullptr;
 }
 
+void qwen2vl_ocr_set_max_pixels(qwen2vl_ocr_context * ctx, long long max_pixels) {
+    if (ctx) ctx->inner.max_pixels_api = max_pixels > 0 ? max_pixels : 0;
+}
+
+int qwen2vl_ocr_set_kv_type(qwen2vl_ocr_context * ctx, const char * type) {
+    if (!ctx) return 0;
+    if (!type || !*type) {
+        ctx->inner.kv_type_api = GGML_TYPE_COUNT;
+        return 1;
+    }
+    const ggml_type t = core_kv::parse_type(type, "qwen2vl_ocr", "kv_type", GGML_TYPE_COUNT);
+    if (t == GGML_TYPE_COUNT) return 0;
+    ctx->inner.kv_type_api = t;
+    return 1;
+}
+
+void qwen2vl_ocr_set_kv_on_cpu(qwen2vl_ocr_context * ctx, int on_cpu) {
+    if (ctx) ctx->inner.kv_on_cpu_api = on_cpu < 0 ? -1 : (on_cpu ? 1 : 0);
+}
+
 void qwen2vl_ocr_set_max_tokens(qwen2vl_ocr_context * ctx, int max_tokens) {
     if (ctx && ctx->inner.is_teleocr &&
         (max_tokens <= 0 || max_tokens >= (int)ctx->inner.m.lhp.max_position_embeddings))
@@ -4790,6 +4847,8 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
 }
 
 static const char * run_pipeline(qwen2vl_ocr_context * ctx, const image_preproc::result & pp, int * out_len) {
+    // The previous page's KV cache is not needed while this page is encoded.
+    qwen2vl_ocr::release_kv_cache(ctx->inner);
     const auto t_vision = qwen2vl_ocr::qwen_clock::now();
     // 1. Run vision encoder
     qwen2vl_ocr::vision_result vis = {};
@@ -4815,6 +4874,12 @@ static const char * run_pipeline(qwen2vl_ocr_context * ctx, const image_preproc:
         }
     }
 
+    core_vlm_fit::mem_report("qwen2vl_ocr", "after vision", ctx->inner.sched, ctx->inner.backend,
+                             ctx->inner.kvc.buf ? ggml_backend_buffer_get_size(ctx->inner.kvc.buf) : 0);
+    // The compute buffer has grown to the vision graph (~54 KB per patch);
+    // release it so it is not still held when the KV cache is allocated and
+    // through decode. The decoder's graphs then size their own.
+    qwen2vl_ocr::release_compute_buffers(ctx->inner);
     return run_generation(ctx, vis, pp.grid_thw, out_len);
 }
 
@@ -4852,7 +4917,13 @@ const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t 
     cfg.max_pixels = (int)vhp.max_pixels;
     // Allow runtime override of max_pixels for CPU-friendly inference
     if (!ctx->inner.is_mineru25_pro) {
-        if (const char * mp = getenv("CRISPEMBED_MAX_PIXELS")) cfg.max_pixels = atoi(mp);
+        if (ctx->inner.max_pixels_api > 0) {
+            cfg.max_pixels = (int)std::min<long long>(ctx->inner.max_pixels_api, INT32_MAX);
+        } else if (const char * mp = getenv("CRISPEMBED_QWEN2VL_MAX_PIXELS")) {
+            cfg.max_pixels = atoi(mp);
+        } else if (const char * mp2 = getenv("CRISPEMBED_MAX_PIXELS")) {
+            cfg.max_pixels = atoi(mp2);
+        }
     }
     // olmOCR's reference renders every page with its longest side at 1288 px
     // before the standard resize; match that geometry (up- and downscale).
@@ -4890,6 +4961,18 @@ const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t 
                                                                     (int)lh.hidden_size, (int)lh.intermediate_size);
         c.kv_per_token = 2.0 * lh.num_hidden_layers * kv_dim * kv_elem;
         c.fixed_tokens = (double)ctx->prompt_ids.size() + 64 + qwen2vl_ocr_effective_max_tokens(ctx);
+        c.stages_released = !core_env::explicitly_off("CRISPEMBED_VLM_RELEASE_COMPUTE"); // run_pipeline
+        const ggml_type kvt = core_kv::cache_type("qwen2vl_ocr", "QWEN2VL", GGML_TYPE_F16, in.kv_type_api);
+        if (!in.is_teleocr && kvt != GGML_TYPE_F16) {
+            const double per = (double)ggml_row_size(kvt, kv_dim) / kv_dim; // bytes per element
+            const double kv_tok = 2.0 * lh.num_hidden_layers * kv_dim * per;
+            c.decoder_per_token += kv_tok - c.kv_per_token;
+            c.kv_per_token = kv_tok;
+        }
+        if (core_kv::cache_backend(in.backend, in.backend_cpu, "qwen2vl_ocr", in.kv_on_cpu_api) != in.backend) {
+            c.decoder_per_token -= c.kv_per_token; // the cache is in host RAM
+            c.kv_per_token = 0;
+        }
         size_t reusable = in.sched ? ggml_backend_sched_get_buffer_size(in.sched, in.backend) : 0;
         if (in.kvc.buf) reusable += ggml_backend_buffer_get_size(in.kvc.buf);
         cfg.max_pixels = (int)core_vlm_fit::fit_and_report("qwen2vl_ocr", c, cfg.max_pixels, cfg.min_pixels,

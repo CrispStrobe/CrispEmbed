@@ -464,7 +464,9 @@ static std::vector<float> preprocess_image(const uint8_t * rgb, int w, int h, in
                                            int * out_ph, int * out_pw) {
     // Allow runtime override of effective max_size for CPU-friendly inference
     int eff_max = max_size;
-    if (const char * mp = getenv("CRISPEMBED_MAX_PIXELS")) {
+    const char * mp = getenv("CRISPEMBED_LIGHTONOCR_MAX_PIXELS");
+    if (!mp) mp = getenv("CRISPEMBED_MAX_PIXELS");
+    if (mp) {
         int max_px = atoi(mp);
         // Derive max_side from max_pixels assuming square aspect
         int max_side = (int)std::sqrt((float)max_px);

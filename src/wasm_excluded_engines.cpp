@@ -608,6 +608,22 @@ int qwen2vl_ocr_set_generation_params(qwen2vl_ocr_context * ctx, float repetitio
     return -1;
 }
 
+void qwen2vl_ocr_set_max_pixels(qwen2vl_ocr_context * ctx, long long max_pixels) {
+    (void)ctx;
+    (void)max_pixels;
+}
+
+int qwen2vl_ocr_set_kv_type(qwen2vl_ocr_context * ctx, const char * type) {
+    (void)ctx;
+    (void)type;
+    return 0;
+}
+
+void qwen2vl_ocr_set_kv_on_cpu(qwen2vl_ocr_context * ctx, int on_cpu) {
+    (void)ctx;
+    (void)on_cpu;
+}
+
 void qwen2vl_ocr_set_max_tokens(qwen2vl_ocr_context * ctx, int max_tokens) {
     (void)ctx;
     (void)max_tokens;
