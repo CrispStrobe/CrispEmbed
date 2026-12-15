@@ -196,6 +196,13 @@ jobs:
       - name: Build the wrapper and the -sys crate
         run: cargo build --workspace --release
 
+      # The examples in the API docs are compiled (and linked) here, so they
+      # cannot drift from the signatures again: eight of them had, unnoticed,
+      # because no workflow ran `cargo test --doc`. Examples that need a model
+      # file are `no_run`; they are still type-checked and linked.
+      - name: Compile the documentation examples
+        run: cargo test --workspace --release --doc
+
       # The prebuilt-library path must work with NO C/C++ sources present —
       # that is the whole point of CRISPEMBED_SYS_LIB_DIR, and the README
       # documents it as "no cmake, no source build". It regressed silently when
