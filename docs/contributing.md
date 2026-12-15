@@ -732,7 +732,7 @@ the [selector](ci-selection.md) (`tools/ci_selection.py`):
 | Other Python tooling (`tools/*.py`, `tests/*.py`) | selector + result only |
 | Engine/CLI/test C++ (`src/` outside `src/core/`, `examples/`, `tests/*.cpp`) | Linux build + model-free tests, Windows MSVC build; macOS too if the file has `__APPLE__`/Metal compile markers |
 | Inpaint Python/native, WASM wrappers, Rust crates | their own lanes only (unchanged) |
-| `CMakeLists.txt`, `cmake/`, `ggml`, `src/core/`, `src/crispembed.{h,cpp}` (C ABI), selector code, unknown paths | everything: 3 desktops, sibling-crispasr, Android x3, iOS, Flutter bundle, both WASM, Rust, inpaint x3 |
+| `CMakeLists.txt`, `cmake/`, `ggml`, `src/core/`, `src/crispembed.{h,cpp}` (C ABI), selector code, unknown paths | everything: 3 desktops, sibling-crispasr, Android x3, iOS, Flutter bundle, both WASM, Rust, inpaint (x3 on `main`, x2 on PRs) |
 | Push to `main` with any compiled change | everything (merged-source proof before a tag) |
 | Push to `main` with docs/evidence/tooling only | nothing beyond the PR rules above |
 | `workflow_dispatch` | everything in the dispatched workflow |
@@ -794,3 +794,21 @@ The repository has well over a hundred workflows; keep the Actions queue short.
   workflow file. Do not move a workflow whose path or blob is pinned by a protocol,
   receipt or guard test. Docs-only pushes start cheap selection/result checks;
   their expensive Build and WASM jobs remain skipped.
+- **Keep path-filtered macOS legs off pull requests.** macOS runners are the
+  scarce resource: the account gets only a few concurrent macOS jobs, shared
+  by every repository it owns, while Linux and Windows jobs start much sooner.
+  A macOS leg on a PR therefore sat queued for hours (one waited 11 h) and was
+  usually cancelled, still queued, by the PR's next push. Contract workflows
+  whose matrix only re-runs portable checks on macOS build it per event:
+
+  ```yaml
+  os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
+  ```
+
+  (`qwen35-decoded-audit`, `inpaint-cli` contracts, `arabic-morph`,
+  `worksheet-cleanup`, `spacy-linux-package`). macOS still runs on the merge to
+  `main` and on `workflow_dispatch`, so dispatch the workflow on the branch when
+  a PR changes Apple-specific behaviour. The selector-driven Build macOS lane
+  and the macOS clang-format check in `lint.yml` are unchanged: the first is
+  already selected only for Apple/Metal-marked or shared sources, and the
+  second needs the macOS build of clang-format.
