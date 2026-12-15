@@ -1,0 +1,11 @@
+Rechnung / Invoice Nr. 2026-0417
+Pos. Artikel / Item Menge Einzelpreis Summe
+1 Bürostuhl Comfort 2 189,00 € 378,00 €
+2 Schreibtisch Eiche 1 549,90 € 549,90 €
+3 Monitor arm, black 3 64,50 € 193,50 €
+4 Kabelkanal weiß 10 7,95 € 79,50 €
+5 Desk lamp LED 4 32,00 € 128,00 €
+6 Fußstütze 2 41,20 € 82,40 €
+7 Whiteboard 120 x 90 1 119,00 € 119,00 €
+Gesamtbetrag / Total 1.530,30 €
+Zahlbar innerhalb von 14 Tagen ohne Abzug. Payable within 14 days without deduction.
