@@ -51,7 +51,7 @@ class RoutingTests(unittest.TestCase):
 
     def test_lightonocr3_4b_source_preflight_needs_no_native_build(self):
         fixtures = sorted(
-            str(path.relative_to(ROOT))
+            path.relative_to(ROOT).as_posix()
             for path in (ROOT / "tests/fixtures/lightonocr3-4b-source").rglob("*")
             if path.is_file()
         )
@@ -442,7 +442,7 @@ def python_closure(entry: str) -> set:
                         break
             if isinstance(node, ast.Constant) and isinstance(node.value, str) and LITERAL.match(node.value):
                 queue.append(ROOT / node.value)
-    return {str(p.relative_to(ROOT)) for p in seen}
+    return {p.relative_to(ROOT).as_posix() for p in seen}
 
 
 class DependencyClosureTests(unittest.TestCase):
@@ -523,7 +523,7 @@ class WorkflowFilterTests(unittest.TestCase):
             self.assertTrue((ROOT / entry).is_file(), entry)
             dependencies.update(python_closure(entry))
         fixtures = {
-            str(path.relative_to(ROOT))
+            path.relative_to(ROOT).as_posix()
             for path in (ROOT / "tests/fixtures/lightonocr3-4b-source").rglob("*")
             if path.is_file()
         }
