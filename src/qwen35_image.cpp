@@ -12,11 +12,10 @@ int round_even_factor(int value) {
     return 32 * (base + (rem > 16 || (rem == 16 && base % 2)));
 }
 } // namespace
-bool preprocess_rgb(const uint8_t * rgb, int height, int width, const image_config & config, image_inputs & output) {
-    output = {};
-    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !rgb || height < 1 || width < 1 || height > 32768 || width > 32768 ||
-        int64_t(height) * width > 16777216 || double(std::max(height, width)) / std::min(height, width) > 200 ||
-        config.min_pixels < 1024 || config.max_pixels < config.min_pixels || config.max_pixels > 16777216)
+bool planned_size(int height, int width, const image_config & config, int & resized_h, int & resized_w, int & bound) {
+    if (height < 1 || width < 1 || height > 32768 || width > 32768 || int64_t(height) * width > 16777216 ||
+        double(std::max(height, width)) / std::min(height, width) > 200 || config.min_pixels < 1024 ||
+        config.max_pixels < config.min_pixels || config.max_pixels > 16777216)
         return false;
     int rh = round_even_factor(height), rw = round_even_factor(width);
     if (int64_t(rh) * rw > config.max_pixels) {
@@ -28,8 +27,17 @@ bool preprocess_rgb(const uint8_t * rgb, int height, int width, const image_conf
         rh = int(std::ceil(height * beta / 32)) * 32;
         rw = int(std::ceil(width * beta / 32)) * 32;
     }
-    const int bound =
-        config.min_pixels == 448 * 448 && config.max_pixels == 2880 * 2880 ? ovisocr2_patch_limit() : 1024;
+    resized_h = rh;
+    resized_w = rw;
+    bound = config.min_pixels == 448 * 448 && config.max_pixels == 2880 * 2880 ? ovisocr2_patch_limit() : 1024;
+    return true;
+}
+
+bool preprocess_rgb(const uint8_t * rgb, int height, int width, const image_config & config, image_inputs & output) {
+    output = {};
+    int rh = 0, rw = 0, bound = 0;
+    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !rgb || !planned_size(height, width, config, rh, rw, bound))
+        return false;
     if (rh < 32 || rw < 32 || int64_t(rh) * rw / 256 > bound) return false;
     image_inputs result;
     // Shared torch CPU uint8 AA bicubic (core/torch_bicubic_u8.h, moved from here).

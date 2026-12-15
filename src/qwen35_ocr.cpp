@@ -127,6 +127,29 @@ bool image_bounds(int w, int h, int channels) {
     return w > 0 && h > 0 && w <= 32768 && h <= 32768 && int64_t(w) * h <= 16777216 &&
            double(std::max(w, h)) / std::min(w, h) <= 200 && (channels == 1 || channels == 3 || channels == 4);
 }
+// Rejection text for an image over the native patch bound: what it resizes
+// to, the bound, and the largest size at its aspect ratio that fits. Images
+// are not shrunk to the bound (the reference processor accepts far larger
+// ones, docs/ovisocr2.md); the caller decides how to resize or crop.
+std::string patch_bound_message(int w, int h, const qwen35_ocr::image_config & limits) {
+    std::string m = "image exceeds native patch bound";
+    int rh = 0, rw = 0, bound = 0;
+    if (!qwen35_ocr::planned_size(h, w, limits, rh, rw, bound)) return m;
+    const double s = std::sqrt(double(bound) * 256.0 / (double(w) * h));
+    int fw = int(std::floor(w * s / 32)) * 32, fh = int(std::floor(h * s / 32)) * 32;
+    while (fw >= 32 && fh >= 32 && int64_t(fw) * fh / 256 > bound) {
+        if (fw >= fh)
+            fw -= 32;
+        else
+            fh -= 32;
+    }
+    char buf[320];
+    std::snprintf(buf, sizeof(buf),
+                  ": %dx%d resizes to %dx%d = %lld patches, over the %d-patch bound; resize or crop it to at most "
+                  "about %dx%d pixels",
+                  w, h, rw, rh, (long long)rw * rh / 256, bound, std::max(fw, 32), std::max(fh, 32));
+    return m + buf;
+}
 const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, int h, int channels,
                        const char * prompt) {
     if (!inference_enabled(c)) return c.fail("experimental OCR gate is off");
@@ -148,7 +171,7 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     }
     qwen35_ocr::image_inputs image;
     if (!qwen35_ocr::preprocess_rgb(pixels, h, w, c.tokenizer.image_limits(), image))
-        return c.fail("image exceeds native patch bound");
+        return c.fail(patch_bound_message(w, h, c.tokenizer.image_limits()).c_str());
     // Ovis2 large-image gates must not extend the distinct Ovis3 profile.
     if (c.tokenizer.is_ovisocr3() && image.patches.size() > size_t(1024) * 1536)
         return c.fail("OvisOCR3 image exceeds the 1024-patch qualification bound");

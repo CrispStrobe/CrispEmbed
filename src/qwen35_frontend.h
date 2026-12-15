@@ -17,6 +17,9 @@ struct image_inputs {
 // Pinned Qwen2VL torchvision CPU uint8 bicubic, fused .5 normalization, P16/T2/M2.
 // Still RGB only; maximum 1024 patches matches the current native vision bound.
 bool preprocess_rgb(const uint8_t * rgb, int height, int width, const image_config & config, image_inputs & output);
+// The resized size preprocess_rgb would use (multiples of 32) and the native
+// patch bound it checks against; false only for unusable sizes or limits.
+bool planned_size(int height, int width, const image_config & config, int & resized_h, int & resized_w, int & bound);
 class frontend_tokenizer {
     std::vector<std::string> vocab_;
     std::unordered_map<std::string, int32_t> tokens_, merges_;
