@@ -2092,3 +2092,43 @@ target_include_directories(test-lighton4b-physical-rope PRIVATE src ggml/include
 target_link_libraries(test-lighton4b-physical-rope PRIVATE crispembed-qwen35-delta crispembed-core)
 
 endif() # NOT iOS: LightOn4B/Qwen3.5 validation executables
+
+# ---------------------------------------------------------------------------
+# ctest: the model-free tests (no weights, no network). build.yml runs them
+# with `ctest -L model-free`; locally: `ctest --test-dir build -L model-free`.
+# They run from the source root, as in CI, since some read tests/ fixtures.
+# Targets that a configuration does not create are skipped.
+# ---------------------------------------------------------------------------
+enable_testing()
+set(CRISPEMBED_MODEL_FREE_TESTS
+    test-image-provenance test-provenance-marking test-msac-tiling test-temp-file test-render-provenance
+    test-qwen-pretokenize test-o200k-pretokenize test-bpe-pretokenize test-bert-pretokenize
+    test-bert-norm test-spm-norm test-pair-truncation test-imatrix-alias test-no-repeat-ngram
+    test-env-gate test-env-gate-words test-ocr-detect-score test-ppocrv6-det-policy test-low-memory
+    test-lfm2-tiling test-pil-resize test-server-json-input test-server-load-control test-punct-marks
+    test-lighton4b-vision-owner test-qwen35-profile test-qwen35-materialize test-ultrabert-profile
+    test-mineru25-profile test-lightonocr3-contract test-marker-document test-marker-artifact
+    test-marker-lifecycle test-ocr-review test-ocr-render test-ocr-orchestrator test-marker-api
+    test-license-consent test-sched-alloc-failure test-marker-save test-marker-backend)
+# name|argument pairs for tests that take a mode argument.
+set(CRISPEMBED_MODEL_FREE_TESTS_WITH_ARG test-nemotron-parse-geometry|self test-ocr-photo|self)
+foreach(_entry IN LISTS CRISPEMBED_MODEL_FREE_TESTS CRISPEMBED_MODEL_FREE_TESTS_WITH_ARG)
+    string(REPLACE "|" ";" _parts "${_entry}")
+    list(GET _parts 0 _test)
+    list(LENGTH _parts _n)
+    set(_args "")
+    if(_n GREATER 1)
+        list(GET _parts 1 _args)
+    endif()
+    if(NOT TARGET ${_test})
+        continue()
+    endif()
+    add_test(NAME ${_test} COMMAND ${_test} ${_args} WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+    set_tests_properties(${_test} PROPERTIES LABELS model-free)
+    # With shared ggml the Windows loader needs the ggml DLL directory (bin/),
+    # which is not where these executables are built.
+    if(WIN32 AND BUILD_SHARED_LIBS AND TARGET ggml-base AND NOT CMAKE_VERSION VERSION_LESS 3.22)
+        set_tests_properties(${_test} PROPERTIES
+            ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:ggml-base>")
+    endif()
+endforeach()
