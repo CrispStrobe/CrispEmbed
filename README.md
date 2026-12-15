@@ -57,6 +57,7 @@ cmake -S . -B build && cmake --build build -j        # macOS: ./build-macos.sh (
 ./build/crispembed -m all-MiniLM-L6-v2 "Hello world"
 ./build/crispembed -m model.gguf -d 128 "Hello world"          # Matryoshka: 128 dims
 ./build/crispembed -m model.gguf --prefix "query: " "Hello"    # prompt prefix
+./build/crispembed -m multilingual-e5-small --role passage "Hello"  # the model's own passage prefix
 
 # Retrieval modalities (BGE-M3)
 ./build/crispembed -m bge-m3 --sparse  "Hello world"

@@ -132,6 +132,20 @@ All default off (`core_env::on`).
 The backbone also requires `CRISPEMBED_QWEN35_OCR=1` because it reuses the
 qwen35 decoder kernels. All default off.
 
+### PPLX Decider SystemOne (pplx-decider)
+
+`CRISPEMBED_PPLX_DECIDER=1` lets `crispembed_systemone_init` (and the server's
+`--systemone-model`) load a llama.cpp-style `qwen35` GGUF of Perplexity's PPLX
+Decider (protocol v4, `joint-chunked-readout-v1`, `separate` mode; metadata
+`qwen35.decision.type = pplx-decider`, `qwen35.attention.causal = false`) and
+answer `{"state", "questions"}` requests on the CPU backend
+(`src/pplx_decider.cpp`). Off by default; with it off such a file is not
+recognised and System One serves Josev-2B only.
+`CRISPEMBED_PPLX_DECIDER_MAX_TOKENS` (default 8192) caps the tokens of one
+question's sequence; longer requests are refused, never truncated.
+`CRISPEMBED_PPLX_DECIDER_MAX_QUESTIONS` (default 64) caps the questions of one
+request, each of which is a full forward pass; larger requests are refused.
+
 ## OCR engines
 
 ### Glyphless searchable PDF text
@@ -348,7 +362,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-519 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+524 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -358,12 +372,14 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_ACCEPT_LICENSE` | value | unset | value | tuning / config | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_ALLOW_UNPINNED_MODEL` | value | unset | path | tuning / config | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_BACKEND_PATH` | value | unset | path | tuning / config | `examples/cli/main.cpp`, `examples/server/server.cpp` | Optional out-of-tree backend modules (e.g. the CUDA backend archive). |
+| `CRISPEMBED_BIENCODER_ROLES` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/main.cpp` |  |
 | `CRISPEMBED_CACHE_DIR` | set/value | unset | path | tuning / config | `examples/cli/main.cpp`, `examples/cli/model_mgr.cpp` | else |
 | `CRISPEMBED_INPAINT_STREAM` | on | off | bool | default-off experimental / opt-in | `examples/cli/inpaint_cli.cpp` |  |
 | `CRISPEMBED_INPAINT_TEXT_MASK_SCORE_UNDILATED` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/inpaint_cli.cpp` | one-pixel dilation ring and drop out of the mask (issue 71 owner review, still-street-dbnet). =0 restores the shared OCR scoring. |
 | `CRISPEMBED_LAYOUT_REPEAT` | value | unset | int | tuning / config | `examples/cli/main.cpp` |  |
 | `CRISPEMBED_LIB` | value | unset | path | tuning / config | `examples/demo/demo.py`, `examples/face_verify.py` |  |
 | `CRISPEMBED_MODEL` | value | unset | path | tuning / config | `examples/demo/demo.py`, `examples/demo/demo.rs` |  |
+| `CRISPEMBED_NOMIC_V2_PREFIX` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_OFFLINE` | on | off | bool | default-off experimental / opt-in | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_ONESHOT_CPU` | value | unset | string | tuning / config | `examples/cli/main.cpp` | coordinator's — a default flip should come with a size/thread rule, not a blanket switch. |
 | `CRISPEMBED_PPOCRV6_ONESHOT_GPU` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp` |  |
@@ -1221,6 +1237,14 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_PPFN_BENCH` | on | off | bool | debug | `src/ppformulanet_ocr.cpp` |  |
+
+### pplx_decider
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PPLX_DECIDER` | on | off | bool | default-off experimental / opt-in | `src/pplx_decider.cpp` |  |
+| `CRISPEMBED_PPLX_DECIDER_MAX_QUESTIONS` | value | unset | value | tuning / config | `src/pplx_decider.cpp` |  |
+| `CRISPEMBED_PPLX_DECIDER_MAX_TOKENS` | value | unset | value | tuning / config | `src/pplx_decider.cpp` |  |
 
 ### ppocrv6_det
 

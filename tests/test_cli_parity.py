@@ -13,14 +13,16 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 
-def run_cli(cli: str, args: list[str]) -> subprocess.CompletedProcess[str]:
+def run_cli(cli: str, args: list[str], **env: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [cli, *args],
+        env={**os.environ, **env},
         text=True,
         capture_output=True,
         timeout=180,
@@ -124,6 +126,55 @@ def check_dense(cli: str, model_path: str) -> None:
     print("[cli] dense, capabilities, matryoshka, prefix, and bi-encoder rerank: PASS")
 
 
+def check_roles(cli: str, model_path: str, query_prefix: str, passage_prefix: str) -> None:
+    """--role and --biencoder give each text the prefix the model expects."""
+    print(f"[cli] prompted model: {model_path}")
+
+    def encode(*args: str) -> list[float]:
+        return parse_json_output(run_cli(cli, ["-m", model_path, "--json", *args]), "encode")[0]["embedding"]
+
+    def same(a: list[float], b: list[float]) -> bool:
+        return all(abs(x - y) < 1e-4 for x, y in zip(a, b))
+
+    text = "Knead the dough and bake it."
+    as_query = encode("--prefix", query_prefix, text)
+    as_passage = encode("--prefix", passage_prefix, text)
+    assert_true(not same(as_query, as_passage), "the two prefixes give the same vector")
+    assert_true(same(encode(text), as_query), "without --role a text must stay a query")
+    assert_true(same(encode("--role", "query", text), as_query), "--role query used another prefix")
+    assert_true(same(encode("--role", "passage", text), as_passage), "--role passage used another prefix")
+
+    question = "How do I make bread?"
+    docs = ["The ship left at dawn.", text]
+
+    def scores(*args: str, **env: str) -> dict[int, float]:
+        out = parse_json_output(
+            run_cli(cli, ["-m", model_path, "--json", *args, "--biencoder", question, *docs], **env), "bi-encoder"
+        )
+        return {r["index"]: r["score"] for r in out["results"]}
+
+    def expected(doc_prefix: str) -> dict[int, float]:
+        query = encode("--prefix", query_prefix, question)
+        return {
+            i: sum(a * b for a, b in zip(query, encode("--prefix", doc_prefix, d))) for i, d in enumerate(docs)
+        }
+
+    def close(a: dict[int, float], b: dict[int, float]) -> bool:
+        return a.keys() == b.keys() and all(abs(a[i] - b[i]) < 2e-3 for i in a)
+
+    by_role, one_prefix = expected(passage_prefix), expected(query_prefix)
+    assert_true(not close(by_role, one_prefix), "the fixture cannot tell the two scorings apart")
+    assert_true(close(scores(), by_role), "--biencoder did not treat documents as passages")
+    assert_true(close(scores(CRISPEMBED_BIENCODER_ROLES="0"), one_prefix), "the gate did not restore one prefix")
+    assert_true(close(scores("--prefix", query_prefix), one_prefix), "an explicit --prefix must apply to everything")
+
+    for bad in (["--role", "title", text], ["--role", "passage", "--prefix", "x", text],
+                ["--role", "passage", "--biencoder", question, text]):
+        assert_true(run_cli(cli, ["-m", model_path, *bad]).returncode != 0, f"{bad} was accepted")
+
+    print("[cli] --role and bi-encoder prefixes: PASS")
+
+
 def check_retrieval(cli: str, model_path: str) -> None:
     print(f"[cli] retrieval model: {model_path}")
 
@@ -185,6 +236,9 @@ def main() -> int:
     parser.add_argument("--cli", required=True, help="Path to crispembed CLI binary")
     parser.add_argument("--dense-model", required=True, help="GGUF path for a dense embedding model")
     parser.add_argument("--retrieval-model", help="GGUF path for a sparse+ColBERT model such as bge-m3")
+    parser.add_argument("--prompted-model", help="GGUF path for a model with prefixes, e.g. multilingual-e5-small")
+    parser.add_argument("--query-prefix", default="query: ", help="what --prompted-model expects")
+    parser.add_argument("--passage-prefix", default="passage: ", help="what --prompted-model expects")
     parser.add_argument("--reranker-model", help="GGUF path for a reranker model")
     args = parser.parse_args()
 
@@ -193,6 +247,11 @@ def main() -> int:
         raise FileNotFoundError(f"CLI binary not found: {cli_path}")
 
     check_dense(str(cli_path), args.dense_model)
+
+    if args.prompted_model:
+        check_roles(str(cli_path), args.prompted_model, args.query_prefix, args.passage_prefix)
+    else:
+        print("[cli] --role and bi-encoder prefixes: SKIP (no --prompted-model)")
 
     if args.retrieval_model:
         check_retrieval(str(cli_path), args.retrieval_model)
