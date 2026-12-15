@@ -57,7 +57,7 @@ class ArchiveTests(unittest.TestCase):
    self.assertEqual(report['scope'],'desktop')
    self.assertEqual(set(report['required_archives']),m.DESKTOP_REQUIRED)
    self.assertEqual(set(report['optional_archives_present']),m.NATIVE_OPTIONAL)
-   self.assertEqual(len(report['files']),8)
+   self.assertEqual(len(report['files']),11)
    self.assertTrue(all(row['sha256'] and row['members'] for row in report['files']))
    self.assertFalse(report['runtime_or_model_qualification'])
    with self.assertRaises(ValueError):m.build(root,'native',consumer.ROOT)

@@ -39,6 +39,7 @@
 #include "moedern_text_api.h"
 #include "core/token_utf8.h"
 #include <algorithm>
+#include <cstdlib>
 #include <numeric>
 #include "core/json.h"
 #include "core/env_gate.h"
@@ -518,6 +519,8 @@ static bool write_rotated_ppm(const char * path, const uint8_t * rgb, int w, int
 }
 
 int main(int argc, char ** argv) {
+    // Optional out-of-tree backend modules (e.g. the CUDA backend archive).
+    if (const char * extra = getenv("CRISPEMBED_BACKEND_PATH")) crispembed_load_backends(extra);
     std::string model_path;
     std::string systemone_model_path;
     std::string moedern_model_path;

@@ -3250,5 +3250,7 @@ static int cli_main(int argc, char ** argv) {
 }
 
 int main(int argc, char ** argv) {
+    // Optional out-of-tree backend modules (e.g. the CUDA backend archive).
+    if (const char * extra = getenv("CRISPEMBED_BACKEND_PATH")) crispembed_load_backends(extra);
     core_util::clean_exit(cli_main(argc, argv));
 }

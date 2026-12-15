@@ -37,7 +37,7 @@ class DesktopCandidateTests(unittest.TestCase):
 
     def test_desktop_dispatch_never_publishes_even_on_tag_ref(self):
         guards = re.findall(r'        if: ([^\n]+)\n        uses: softprops/action-gh-release@v3', WORKFLOW)
-        self.assertEqual(len(guards), 7)
+        self.assertEqual(len(guards), 9)
         for expression in guards:
             for event in ('push', 'workflow_dispatch'):
                 for desktop in (False, True):
@@ -48,7 +48,8 @@ class DesktopCandidateTests(unittest.TestCase):
         self.assertIn('if: ${{ false }}', WORKFLOW)  # pub.dev remains disabled.
 
     def test_gpu_option_is_independent_of_desktop_scope(self):
-        for job in ('build-linux-x86_64-cuda', 'build-windows-x86_64-cuda', 'build-windows-x86_64-vulkan'):
+        for job in ('build-linux-x86_64-cuda', 'build-windows-x86_64-cuda', 'build-windows-x86_64-vulkan',
+                    'build-linux-x86_64-vulkan', 'build-cuda-backend'):
             expression = re.search(r'  ' + job + r':\n    if: ([^\n]+)', WORKFLOW)[1]
             for desktop in (False, True):
                 self.assertTrue(condition(expression, 'push', desktop, cpu=True))
@@ -67,9 +68,9 @@ class DesktopCandidateTests(unittest.TestCase):
 
     def test_only_desktop_producers_select_explicit_runtime_source(self):
         selected = 'ref: ${{ github.event_name == \'workflow_dispatch\' && inputs.desktop_only && inputs.runtime_source_commit || github.sha }}'
-        self.assertEqual(WORKFLOW.count(selected), 4)
-        self.assertEqual(WORKFLOW.count("assert source == os.environ['RUNTIME_SOURCE_COMMIT']"), 4)
-        self.assertEqual(WORKFLOW.count("'workflow_source_commit': os.environ['GITHUB_SHA']"), 4)
+        self.assertEqual(WORKFLOW.count(selected), 6)
+        self.assertEqual(WORKFLOW.count("assert source == os.environ['RUNTIME_SOURCE_COMMIT']"), 6)
+        self.assertEqual(WORKFLOW.count("'workflow_source_commit': os.environ['GITHUB_SHA']"), 6)
         for job in ('build-android', 'build-ios'):
             block = WORKFLOW.split('\n  ' + job + ':', 1)[1].split('\n  ', 1)[0]
             self.assertNotIn('runtime_source_commit', block)
