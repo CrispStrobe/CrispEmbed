@@ -29,7 +29,9 @@ using core_cpu::to_f32;
 struct conv {
     ggml_tensor * w = nullptr;
     ggml_tensor * b = nullptr;
-    int in = 0, out = 0, k = 1, stride = 1, groups = 1;
+    // The text-line model downsamples height only in four depthwise layers:
+    // Paddle strides [2, 1] (H, W), so the strides are kept separately.
+    int in = 0, out = 0, k = 1, stride_h = 1, stride_w = 1, groups = 1;
 };
 
 struct bn {
@@ -78,7 +80,8 @@ static ggml_tensor * prefix(const core_gguf::tensor_map & m, const std::string &
     return nullptr;
 }
 
-static conv make_conv(const core_gguf::tensor_map & m, int id, int in, int out, int k, int stride, int groups) {
+static conv make_conv(const core_gguf::tensor_map & m, int id, int in, int out, int k, int stride_h, int stride_w,
+                      int groups) {
     const std::string p = "ori.conv2d_" + std::to_string(id) + ".";
     conv c;
     c.w = prefix(m, p + "w_0");
@@ -86,7 +89,8 @@ static conv make_conv(const core_gguf::tensor_map & m, int id, int in, int out, 
     c.in = in;
     c.out = out;
     c.k = k;
-    c.stride = stride;
+    c.stride_h = stride_h;
+    c.stride_w = stride_w;
     c.groups = groups;
     return c;
 }
@@ -109,15 +113,39 @@ static int bn_id_for_conv(int id) {
 static bool apply_conv(const conv & c, const std::vector<float> & x, int h, int w, std::vector<float> & y, int & oh,
                        int & ow) {
     if (!c.w) return false;
-    oh = (h + c.k - 1 - c.k) / c.stride + 1 + (c.k - 1) / c.stride; // replaced below for clarity
     const int pad = c.k / 2;
-    oh = (h + 2 * pad - c.k) / c.stride + 1;
-    ow = (w + 2 * pad - c.k) / c.stride + 1;
+    oh = (h + 2 * pad - c.k) / c.stride_h + 1;
+    ow = (w + 2 * pad - c.k) / c.stride_w + 1;
     y.assign((size_t)c.out * oh * ow, 0.0f);
     auto weights = to_f32(c.w);
     auto bias = to_f32(c.b);
-    conv2d_cpu(x.data(), y.data(), weights.data(), bias.empty() ? nullptr : bias.data(), c.in, c.out, h, w, c.k, c.k,
-               c.stride, pad, c.groups);
+    if (c.stride_h == c.stride_w) {
+        conv2d_cpu(x.data(), y.data(), weights.data(), bias.empty() ? nullptr : bias.data(), c.in, c.out, h, w, c.k,
+                   c.k, c.stride_h, pad, c.groups);
+        return true;
+    }
+    // Asymmetric stride: only the depthwise layers have one.
+    if (c.groups != c.in || c.out != c.in) return false;
+    for (int ch = 0; ch < c.out; ++ch) {
+        const float * wk = weights.data() + (size_t)ch * c.k * c.k;
+        const float * xin = x.data() + (size_t)ch * h * w;
+        float * yo = y.data() + (size_t)ch * oh * ow;
+        const float b0 = bias.empty() ? 0.0f : bias[ch];
+        for (int oy = 0; oy < oh; ++oy)
+            for (int ox = 0; ox < ow; ++ox) {
+                float acc = b0;
+                for (int ky = 0; ky < c.k; ++ky) {
+                    const int iy = oy * c.stride_h - pad + ky;
+                    if (iy < 0 || iy >= h) continue;
+                    for (int kx = 0; kx < c.k; ++kx) {
+                        const int ix = ox * c.stride_w - pad + kx;
+                        if (ix < 0 || ix >= w) continue;
+                        acc += wk[ky * c.k + kx] * xin[(size_t)iy * w + ix];
+                    }
+                }
+                yo[(size_t)oy * ow + ox] = acc;
+            }
+    }
     return true;
 }
 
@@ -240,6 +268,10 @@ std::vector<float> preprocess(const uint8_t * px, int width, int height, int cha
     return out;
 }
 
+// The head's Dropout(p=0.2) is exported with mode downgrade_in_infer, which at
+// inference multiplies the 1280 features by 1 - p instead of passing them on.
+constexpr float kHeadDropoutKeep = 0.8f;
+
 // Paddle's Linear weight is [in, out] = [1280, 2] (ggml ne = {2, 1280}); the
 // dot products want one contiguous row of 1280 inputs per output class.
 static std::vector<float> fc_rows(const ggml_tensor * w) {
@@ -261,8 +293,9 @@ static ggml_tensor * graph_conv(ggml_context * g, ggml_tensor * x, const conv & 
     // [KW, KH, IC/G, OC] layout. Do not transpose them again here.
     ggml_tensor * w = c.w;
     if (w->type != GGML_TYPE_F32) w = ggml_cast(g, w, GGML_TYPE_F32);
-    x = c.groups == c.in ? ggml_conv_2d_dw(g, w, x, c.stride, c.stride, c.k / 2, c.k / 2, 1, 1)
-                         : ggml_conv_2d(g, w, x, c.stride, c.stride, c.k / 2, c.k / 2, 1, 1);
+    // ggml dimension 0 is the width, dimension 1 the height.
+    x = c.groups == c.in ? ggml_conv_2d_dw(g, w, x, c.stride_w, c.stride_h, c.k / 2, c.k / 2, 1, 1)
+                         : ggml_conv_2d(g, w, x, c.stride_w, c.stride_h, c.k / 2, c.k / 2, 1, 1);
     if (c.b) x = ggml_add(g, x, ggml_reshape_3d(g, c.b, 1, 1, c.out));
     return x;
 }
@@ -354,6 +387,7 @@ static bool build_graph(context * c) {
     x = ggml_reshape_1d(g, x, 1280);
     // Paddle's Linear weight is [in, out] (ggml ne = {2, 1280}); mul_mat wants
     // ne = {1280, 2}, i.e. the transpose, not a reshape of the same bytes.
+    x = ggml_scale(g, x, kHeadDropoutKeep);
     ggml_tensor * fc = c->fc_w->ne[0] == 2 ? ggml_cont(g, ggml_transpose(g, c->fc_w)) : c->fc_w;
     c->graph_logits = ggml_add(g, ggml_mul_mat(g, fc, x), c->fc_b);
     if (core_env::on("PPLCNET_ORIENTATION_GRAPH_DEBUG"))
@@ -391,10 +425,10 @@ context * init(const char * path, int n_threads) {
         return nullptr;
     }
     const auto & m = c->wl.tensors;
-    c->stem = make_conv(m, 0, 3, 16, 3, 2, 1);
+    c->stem = make_conv(m, 0, 3, 16, 3, 2, 2, 1);
     c->stem_bn = make_bn(m, 0);
     struct spec {
-        int dw, pw, in, out, k, stride;
+        int dw, pw, in, out, k, stride_h; // depthwise stride: [stride_h, 1]
         bool se;
         int se1, se2;
     };
@@ -409,18 +443,18 @@ context * init(const char * path, int n_threads) {
     };
     for (const auto & s : specs) {
         block b;
-        b.dw = make_conv(m, s.dw, s.in, s.in, s.k, s.stride, s.in);
+        b.dw = make_conv(m, s.dw, s.in, s.in, s.k, s.stride_h, 1, s.in);
         b.dw_bn = make_bn(m, bn_id_for_conv(s.dw));
-        b.pw = make_conv(m, s.pw, s.in, s.out, 1, 1, 1);
+        b.pw = make_conv(m, s.pw, s.in, s.out, 1, 1, 1, 1);
         b.pw_bn = make_bn(m, bn_id_for_conv(s.pw));
         b.se = s.se;
         if (b.se) {
-            b.se1 = make_conv(m, s.se1, s.in, s.in / 4, 1, 1, 1);
-            b.se2 = make_conv(m, s.se2, s.in / 4, s.in, 1, 1, 1);
+            b.se1 = make_conv(m, s.se1, s.in, s.in / 4, 1, 1, 1, 1);
+            b.se2 = make_conv(m, s.se2, s.in / 4, s.in, 1, 1, 1, 1);
         }
         c->blocks.push_back(b);
     }
-    c->head = make_conv(m, 31, 512, 1280, 1, 1, 1);
+    c->head = make_conv(m, 31, 512, 1280, 1, 1, 1, 1);
     c->fc_w = prefix(m, "ori.linear_0.w_0");
     c->fc_b = prefix(m, "ori.linear_0.b_0");
     if (c->use_graph && !build_graph(c)) {
@@ -514,6 +548,7 @@ result classify_raw(context * c, const uint8_t * px, int width, int height, int 
         int oh = 0, ow = 0;
         if (!apply_conv(c->head, pooled, 1, 1, y, oh, ow)) return {};
         hardswish(y);
+        for (float & v : y) v *= kHeadDropoutKeep;
         if (core_env::on("PPLCNET_ORIENTATION_GRAPH_DEBUG"))
             fprintf(stderr, "pplcnet cpu head %.7g %.7g %.7g %.7g\n", y[0], y[1], y[2], y[3]);
         auto fw = fc_rows(c->fc_w), fb = to_f32(c->fc_b);
@@ -548,6 +583,7 @@ result classify_raw(context * c, const uint8_t * px, int width, int height, int 
     int oh = 0, ow = 0;
     if (!apply_conv(c->head, pooled, 1, 1, y, oh, ow)) return r;
     hardswish(y);
+    for (float & v : y) v *= kHeadDropoutKeep;
     auto fw = fc_rows(c->fc_w), fb = to_f32(c->fc_b);
     float logits[2] = {};
     linear_cpu(y.data(), logits, 1280, 2, fw.data(), fb.data());
