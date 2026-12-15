@@ -1,0 +1,130 @@
+{
+  "schema": "crispembed-ocr-gguf-publication-v1",
+  "approved_by_owner": true,
+  "approval": "Owner decision (3 December 2026), verbatim: \"F16 now, Q8/Q4 after check\". Publish the F16 conversion whose committed receipt shows every frozen case token-ID exact against the pinned original model; Q8_0/Q4_K only after a quant check against the frozen F32 reference produces their receipt.",
+  "destination": "cstr/paddleocr-vl-1.8-GGUF",
+  "token_secret": "HF_PUBLISH_TOKEN",
+  "source_contract": "tests/results/paddleocr-vl/1.8/source-manifest.json",
+  "spec": "docs/paddleocr-vl.md",
+  "upstream": {
+    "repo": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "revision": "ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f",
+    "license": "apache-2.0",
+    "copyright": "Copyright (c) 2025 PaddlePaddle Authors",
+    "weights": {
+      "path": "model.safetensors",
+      "bytes": 1917255968,
+      "sha256": "f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61"
+    },
+    "readme": {
+      "bytes": 33333,
+      "sha256": "fa140e6b92812e1d967c47efd97e2187c54332bd6eb861ebd7ed91aa198e2b88"
+    },
+    "license_file": {
+      "note": "The model repository declares license: apache-2.0 (card front matter) and modeling_paddleocr_vl.py carries an Apache-2.0 header, but no LICENSE file is shipped at the pinned revision (resolve/<revision>/LICENSE returns 404, checked 2026-12-03). The verbatim text is the canonical Apache-2.0 file, byte-identical to models/licenses/apache-2.0/LICENSE.",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "notice_file": {
+      "present": false,
+      "note": "No upstream NOTICE file exists at the pinned revision (404, 2026-12-03); the card carries attribution and the statement of changes."
+    }
+  },
+  "converter": {
+    "script": "models/convert-paddleocr-vl-to-gguf.py",
+    "args": [
+      "--model",
+      "{src}",
+      "--output",
+      "{out}",
+      "--revision",
+      "ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f",
+      "--source",
+      "PaddlePaddle/PaddleOCR-VL-1.8",
+      "--name",
+      "PaddleOCR-VL-1.8-0.9B",
+      "--expect-safetensors-sha256",
+      "f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61"
+    ],
+    "requirements": "models/requirements-paddleocr-vl.txt"
+  },
+  "quantizer": "tools/quantize.cpp (crispembed-quantize)",
+  "default_variants": [
+    "F16"
+  ],
+  "recipes": {
+    "F16": {
+      "filename": "paddleocr-vl-1.8-f16.gguf",
+      "from": "convert",
+      "convert_args": [
+        "--dtype",
+        "f16"
+      ],
+      "note": "F16 matrices; norms, biases, token embedding, LM head and position tables F32; records paddleocr_vl.runtime_profile = upstream-1.5",
+      "precision_receipt": "tests/results/paddleocr-vl/1.8/hosted-precision.json",
+      "precision_dtype": "f16",
+      "qualified_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3"
+    },
+    "Q8_0": {
+      "filename": "paddleocr-vl-1.8-q8_0.gguf",
+      "from": "F16",
+      "type": "q8_0",
+      "tensor_type": [],
+      "note": "PENDING the owner-required quant check against the frozen F32 reference; refused until its receipt exists",
+      "precision_receipt": "tests/results/paddleocr-vl/1.8/quant-precision.json",
+      "precision_dtype": "q8_0"
+    },
+    "Q4_K": {
+      "filename": "paddleocr-vl-1.8-q4_k.gguf",
+      "from": "F16",
+      "type": "q4_k",
+      "tensor_type": [],
+      "note": "PENDING the owner-required quant check against the frozen F32 reference; refused until its receipt exists",
+      "precision_receipt": "tests/results/paddleocr-vl/1.8/quant-precision.json",
+      "precision_dtype": "q4_k"
+    }
+  },
+  "receipts": {
+    "parity": "tests/results/paddleocr-vl/1.8/hosted-parity.json"
+  },
+  "parity_arms": [
+    "f32"
+  ],
+  "parity_cases": [
+    "fox",
+    "german-line",
+    "japanese-print",
+    "fraktur-strip",
+    "formula"
+  ],
+  "qualification": {
+    "default_enabled": false,
+    "gate": "The `default` arm (no gate set; upstream-1.5 profile defaults INTERP_POS/PREPROC/EXACT_OPS on; plain greedy) matches the original's input IDs, completion IDs and EOS on all five frozen cases, F32 for parity and F16 for the published file. Q8_0/Q4_K publish only after their own receipt passes.",
+    "registry_alias": "added only after upload, with the real published SHA256 and an immutable revision URL",
+    "receipt_builder": "tools/paddleocr_vl_receipts.py",
+    "recipe_note": "No F32 recipe: the owner approved F16 only. Q8_0/Q4_K recipes are placeholders whose receipt file does not exist, so `plan` refuses them; the quant check may replace their recipe before a receipt is committed.",
+    "evidence": {
+      "run": 47207804883,
+      "source": "2a066f38bd84298e6c4a66396812ff68fb9b72fb",
+      "f16_gguf_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+      "f32_gguf_sha256": "c5e94151ca9497ce165a97bd485964384210ec295a607672c13b88c6157fb103",
+      "note": "Same converter output expected from the publish rebuild (identical metadata and pinned conversion stack); the later --expect-safetensors-sha256 option only refuses a mismatching source. Compare the published F16 SHA256 with f16_gguf_sha256 before wiring an alias."
+    }
+  },
+  "card": {
+    "title": "PaddleOCR-VL-1.8",
+    "authors": "the PaddlePaddle Authors (Baidu)",
+    "tags": [
+      "document-parsing",
+      "paddleocr",
+      "paddleocr-vl",
+      "ernie4.5"
+    ],
+    "pipeline_tag": "image-text-to-text",
+    "runtime_note": "They target CrispEmbed's PaddleOCR-VL profile of its Qwen2-VL OCR graph (`general.architecture = qwen2vl`, `paddleocr_vl.runtime_profile = upstream-1.5`) and are not llama.cpp mmproj pairs.",
+    "license_note": "the model card declares `license: apache-2.0` and `modeling_paddleocr_vl.py` carries an Apache-2.0 header, but no LICENSE file is shipped upstream, so this is the canonical Apache-2.0 text from apache.org",
+    "not_verified": "Gated on plain greedy decoding. CrispEmbed's production decode applies `no_repeat_ngram=3`, which on the Japanese fixture drops a legitimately repeated newline (CER 0.0208); that default is under separate review. Strict 0.002 intermediate budgets are not met on late vision layers (rel_rms <= 1e-5 in F32; F16 adds the final LLM norm), while decoded IDs and text are exact. Not verified: GPU backends, multi-page documents, long pages beyond the five frozen requests, aggregate document benchmarks, the PP-DocLayout pipeline stages.",
+    "usage": "```bash\ncrispembed -m {first} --ocr line.png\ncrispembed -m {first} --ocr formula.png --ocr-prompt \"Formula Recognition:\"\n```\n\nThe GGUF's `upstream-1.5` profile turns on the original preprocessing, interpolated position embedding and exact operators by default; `CRISPEMBED_PADDLEOCR_VL_PREPROC=0`, `..._INTERP_POS=0` or `..._EXACT_OPS=0` restore each legacy path."
+  }
+}
