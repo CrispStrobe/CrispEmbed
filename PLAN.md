@@ -1,6 +1,78 @@
 # CrispEmbed plan — open work (updated 3 December 2026)
 
 
+## State of work and open tasks — 15 December 2026
+
+Main is `5213ac1d`. Its Static guards job is red: #307 changed the result
+jobs' `if:` text and `tests/test_ci_selection.py` still expects the old text.
+#309 fixes this.
+
+**Merge order:** #309, #303, #302, #308, #296, #298, ggml#7, #304, #299, #306,
+then #297 and #301 when they leave draft.
+
+| PR | Content | State |
+| --- | --- | --- |
+| #309 | Lean PR CI: small default tier, path-selected heavy jobs, full matrix on main, dispatch and the `ci:full` label | Includes #300 and #305; those two close as superseded |
+| #303 | Rust doctests fixed (8 failures); CI runs `cargo test --doc` | 16/16 on Linux |
+| #302 | Model-free tests registered with ctest | Shares a `build.yml` step with #304, so whichever lands second needs a rebase |
+| #308 | PP-LCNet text-line orientation: five port bugs fixed; matches Paddle to about 1e-5 | F16 model published, registry pinned |
+| #296 | PP-OCRv6 rotated boxes, deskew by default, discrete-GPU ranking (`CRISPEMBED_GPU_DEVICE`), LightOnOCR GPU default | LightOn source re-pin recorded |
+| #298 | VLM generation bounds, repetition stop (`CRISPEMBED_VLM_REPEAT_STOP`), KV and graph fit to free VRAM, errors instead of crashes | Green on Linux; needs the `lightonocr.cpp` re-pin and a `build.yml` merge after #296 |
+| ggml#7, #304 | Scheduler: a failed re-reserve no longer writes into a NULL buffer | Regression test crashes without the fix, 18/18 with it |
+| #299 | Rust OCR API sync, `DeskewConsensus` enum, load-time licence gate, `crispembed_accept_model_license` | Linux green; download acceptance never counts as load acceptance |
+| #306 | Licence gate for embedders, rerankers and GLiNER: warn-only for one release (`CRISPEMBED_ENFORCE_LICENSE_GATE=1` refuses) | Stacked on #299; retarget to main after it |
+| #297 | Linux Vulkan asset, CUDA backend module, delay-loaded `vulkan-1.dll`, `crispembed_load_backends` | Verified on an RTX A1000 through CrispSorter; cancelled jobs are being rerun |
+| #301 | VLM memory, draft (details below) | |
+| #287 | Paddle tiny checkpoint | Blocked: 0/90 parameters match; reconvert from the official weights |
+
+### VLM memory (#301), measured on an RTX A1000 4 GB
+
+- **Stages release their buffers** and fit to free VRAM. Budget settings:
+  - `CRISPEMBED_KV_QUANT` (q8_0 changed text on 2 of 5 pages and was slower, so it stays opt-in);
+  - KV on CPU (about 48× slower);
+  - pixel caps;
+  - maximum new tokens;
+  - C setters.
+- **GLM-OCR:**
+  - Chunked attention: identical text, peak 2424 → 1749 MiB.
+  - The decoder prefill computed logits for every prompt token (about 1.2 GB). It now projects only the last row and keeps layer outputs only for debugging.
+  - The default is now 1 MP, measured on 5 pages:
+
+    | Setting | Mean CER | Time per page |
+    | --- | --- | --- |
+    | Upstream full resolution | .031 | about 120 s |
+    | 1 MP | .035 | about 12 s |
+
+    Full resolution is opt-in via `CRISPEMBED_GLM_OCR_MAX_PIXELS` or `glm_ocr_set_max_pixels`.
+  - The 2 MP table run stopped early on EOS. That was a model stop, not the repeat guard.
+- **Qwen2.5-VL windowed vision** on a full A4 page:
+
+  | Path | Peak VRAM |
+  | --- | --- |
+  | Dense mask | 29.3 GB |
+  | Per-window | 4.0 GB, 1.5× faster |
+
+  Flash per window flipped one digit on the table page, so the default is per-window F32 attention. `CRISPEMBED_QWEN2VL_WINDOW_FLASH=1` selects flash. On the A1000 at 0.4 MP, the merger output against dense was cosine 0.99936 for F32 per-window and 0.99856 for flash, with identical table text. At 1 MP, F32 and flash give identical text. No window shows an ordering error. Dense on Vulkan is not an F32 reference either, so a CPU or F32 dense reference is still deferred.
+- **LightOnOCR and InternVL2-1B:** identical text, same peak. LightOnOCR runs 120 → 108 s.
+- **OvisOCR2 follows the reference processor** (smart-resize between 448² and 2880² px).
+  - It fits to the qualified bound: 1024 patches, or 2048 with `_LARGE_IMAGES`.
+  - Original, reference and fitted sizes are reported; `CRISPEMBED_OVISOCR2_NO_FIT=1` rejects instead.
+  - Vision compute grows with N²: 65 MiB at about 900 patches, 188 MiB at 1936, an estimated 11 GB at an A4 page's 15k. Vision flash is deferred until the bound rises past about 4k.
+
+### Open
+
+1. Merge the queue above, then dispatch `release.yml` (`desktop_only=true`) and cut the next release for CrispSorter.
+2. Finish #301 on the A1000, one Q4_K run at a time:
+   - per-window F32 vs flash;
+   - OvisOCR2 at 1024 and 2048 patches;
+   - the table page at both sizes.
+
+   Deferred because they need more than 4 GB: the dense-mask arm, the full-precision Python references, unchunked GLM on full pages, and OvisOCR2 above 2048 patches.
+3. Check the OvisOCR2 table-crop repetition (4096-token cap) against the reference.
+4. Add the scheduler guard to CrispASR's branch of the shared ggml fork; it has the scheduler check but not the allocator check.
+5. LightOnOCR-3 0.8B/1B and OvisOCR3: not published until they meet the quality gates (OvisOCR3 CER 0.52 on the two-column page).
+6. Flash attention is still missing in the qwen35 family, the minicpm_ocr decoder, lighton4b vision, posformer, transcoda, ppformulanet, mixtex, smt, tromr, bttr/hmer and flova. Add it where measurements show a memory or speed problem.
+
 ## PaddleOCR-VL-1.8 recognizer port — 3 December 2026
 
 Branch `feat/paddleocr-vl-1.8-20261203`; details in [docs/paddleocr-vl.md](docs/paddleocr-vl.md).
