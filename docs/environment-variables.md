@@ -363,6 +363,12 @@ GPUs. Use `CRISPEMBED_GLM_OCR_MAX_PIXELS=4816896` or
 `glm_ocr_set_max_pixels(ctx, 4816896)` to match the upstream spatial cap. Use
 9633792 to replay the high-resolution benchmark setting.
 
+For upstream-style table comparisons with F16 weights, use
+`CRISPEMBED_GLM_OCR_TORCH_RESIZE=1` and `GLM_OCR_NO_REPEAT_NGRAM=0`. With
+the 1 MP spatial cap these settings reproduced the retained upstream table
+after Unicode and whitespace normalization. The default trigram suppression
+continues to cover historical subtitle repetition.
+
 ### Other OCR engines
 
 Per-engine gates follow the same pattern: `CRISPEMBED_<ENGINE>` enables an
