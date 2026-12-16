@@ -42,5 +42,16 @@
       ],
       "observation": "Both outputs repeat HTML table content. Neither contains an exact cycle spanning at least three repeats and 40 tokens among periods 1–256. The input is the full synthetic table page, distinct from the earlier table cutout."
     }
+  },
+  "glm_native_resize_ab": {
+    "source": "8c4dd4464b71f22cd8f142f76bf2980b0421277b",
+    "weights": "glm-ocr-q8_0.gguf",
+    "spatial_cap": 1000000,
+    "input": "The synthetic table used in upstream_table_replays",
+    "rows": [
+      { "resize": "legacy bilinear", "cer": 0.0547, "characters": 454, "elapsed_s": 131.0 },
+      { "resize": "torch-compatible uint8 bicubic", "cer": 0.0547, "characters": 448, "elapsed_s": 130.7 }
+    ],
+    "model_free_controls_passed": ["test-generation-bounds", "test-sched-fit", "test-sched-alloc-failure", "test-pil-resize", "test-qwen35-profile", "test-ocr-orchestrator", "test-backend-smoke"]
   }
 }
