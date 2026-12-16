@@ -1182,6 +1182,22 @@ target_link_libraries(test-marker-api PRIVATE crispembed)
 add_executable(test-license-consent tests/test_license_consent.cpp)
 target_link_libraries(test-license-consent PRIVATE crispembed)
 
+# A failed compute-buffer allocation is a return value, not a NULL write
+# (ggml_backend_sched_alloc_graph / ggml_gallocr_alloc_graph). Model-free.
+add_executable(test-sched-alloc-failure tests/test_sched_alloc_failure.cpp)
+target_include_directories(test-sched-alloc-failure PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
+                           ${CMAKE_CURRENT_SOURCE_DIR}/ggml/src)
+target_link_libraries(test-sched-alloc-failure PRIVATE ggml ggml-base ggml-cpu)
+# Linked against the ggml libraries directly: on Windows put the .exe in the
+# directory the ggml DLLs are built into, so the loader always finds the
+# current ones (a copy next to the .exe goes stale when only ggml rebuilds).
+if(WIN32)
+    get_target_property(_ggml_dll_dir ggml-base RUNTIME_OUTPUT_DIRECTORY)
+    if(_ggml_dll_dir)
+        set_target_properties(test-sched-alloc-failure PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_ggml_dll_dir}")
+    endif()
+endif()
+
 add_executable(test-marker-backend tests/test-marker-backend.cpp)
 target_link_libraries(test-marker-backend PRIVATE crispembed)
 
