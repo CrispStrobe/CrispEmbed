@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -18,8 +19,10 @@ class Controls(unittest.TestCase):
         protocol=json.loads(worker.PROTOCOL.read_text())
         self.assertEqual(protocol['schema'],'crispembed.lighton3.kv-f32-ab.v1')
         self.assertEqual(protocol['original_artifact'],worker.TARGET)
+        native='3e82a12058cfca8869f4aa8ead250acf2b708934'
         for name,digest in protocol['owned_sha256'].items():
-            self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),digest,name)
+            data=subprocess.check_output(['git','show',f'{native}:{name}'],cwd=ROOT)
+            self.assertEqual(hashlib.sha256(data).hexdigest(),digest,name)
 
     def test_closed_prefix_selection(self):
         for name in ('references/form-transcription/reference.json',

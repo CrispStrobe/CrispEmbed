@@ -536,6 +536,7 @@ jobs:
       - name: LightOnOCR-3-1B profile and grounding controls
         if: ${{ !cancelled() }}
         run: |
+          git fetch --no-tags --depth=1 origin 3e82a12058cfca8869f4aa8ead250acf2b708934
           python tests/test_lightonocr3_profile.py -v
           # The v1 owned-source guard remains frozen for its exact producer.
           # Current native ownership is checked by the separate KV protocol.

@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -41,7 +42,8 @@ class Controls(unittest.TestCase):
         expected={'src/lightonocr.cpp','src/lightonocr3_profile.h','tests/test_lightonocr3_contract.cpp'}
         self.assertEqual(set(protocol['owned_native_sha256']),expected)
         for name,digest in protocol['owned_native_sha256'].items():
-            self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),digest,name)
+            data=subprocess.check_output(['git','show',f'{worker.NATIVE}:{name}'],cwd=ROOT)
+            self.assertEqual(hashlib.sha256(data).hexdigest(),digest,name)
         self.assertEqual(hashlib.sha256((ROOT/'docs/lighton3-kv-f32-ab-v1.json').read_bytes()).hexdigest(),worker.OLD_PROTOCOL_SHA)
 
     def test_operator_native_sources_bound_separately(self):

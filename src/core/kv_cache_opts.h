@@ -78,9 +78,8 @@ inline ggml_tensor * read_view(ggml_context * g, ggml_tensor * view) {
 
 // Whether a flash_attn_ext node that reads a quantised cache directly can run
 // on `gpu` and, for a cache in host memory, on `cpu`. When it can, the kernel
-// dequantises only the rows it reads; read_view() instead casts the layer's
-// whole max_seq cache to F32 on every decode step, which on a 4 GB Vulkan GPU
-// made a q8_0 step about 20 times slower than an F16 one.
+// dequantises only the rows it reads. read_view() casts the entire supplied
+// view to F32, so callers should keep that view close to the populated prefix.
 inline bool attention_reads_quantized(const ggml_tensor * fa, ggml_backend_t gpu, ggml_backend_t cpu) {
     if (gpu && !ggml_backend_supports_op(gpu, fa)) return false;
     if (cpu && !ggml_backend_supports_op(cpu, fa)) return false;
