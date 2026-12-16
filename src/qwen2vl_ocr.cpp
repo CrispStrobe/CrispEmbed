@@ -3904,7 +3904,11 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
                 ggml_backend_sched_reset(ctx.sched);
                 if (!ggml_backend_sched_alloc_graph(ctx.sched, gf)) {
                     fprintf(stderr, "qwen2vl_ocr: decode step alloc failed\n");
-                    if (!reuse_decode) ggml_free(g);
+                    core_sched::note_failure();
+                    if (!reuse_decode) {
+                        ggml_backend_sched_reset(ctx.sched);
+                        ggml_free(g);
+                    }
                     return false;
                 }
             }
@@ -3931,9 +3935,14 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
             long long upload_ms = qwen_ms_since(t_part);
             t_part = qwen_clock::now();
 
-            if (ggml_backend_sched_graph_compute(ctx.sched, gf) != GGML_STATUS_SUCCESS) {
+            const ggml_status decode_status = ggml_backend_sched_graph_compute(ctx.sched, gf);
+            if (decode_status != GGML_STATUS_SUCCESS) {
                 fprintf(stderr, "qwen2vl_ocr: decode step compute failed\n");
-                if (!reuse_decode) ggml_free(g);
+                if (decode_status == GGML_STATUS_ALLOC_FAILED) core_sched::note_failure();
+                if (!reuse_decode) {
+                    ggml_backend_sched_reset(ctx.sched);
+                    ggml_free(g);
+                }
                 return false;
             }
             long long compute_ms = qwen_ms_since(t_part);

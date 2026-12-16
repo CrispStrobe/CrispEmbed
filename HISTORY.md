@@ -1,3 +1,9 @@
+## 16 December 2026 — VLM runtime audit and restored reference evidence
+
+- Integrated the generation-bound and scheduler fixes into the VLM audit branch and bounded quantized Qwen cache reads to the active attention bucket.
+- Recovered InternVL2 native F16, Q8_0, Q6_K and Q4_K outputs and source-bound Python references from Kaggle. Added independent opt-in candidates for Pillow raster preprocessing and the upstream Hermes-2 default OCR prompt. These candidates require a matched decoded replay before a default or model change.
+- Identified ineffective image-budget overrides in the previous GLM and Ovis reference runs and submitted matched table comparisons. Preserved the historical Qwen3.5 and LightOn source receipts.
+
 ## 3 December 2026 — PaddleOCR-VL-1.8 native port, original parity and F16 publication
 
 Upstream `PaddlePaddle/PaddleOCR-VL-1.8@ca6cbfe0` (same 0.9B recognizer as
