@@ -1658,9 +1658,11 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
         fprintf(stderr, "[internvl2-bench] prefill: %lldms\n", (long long)ms);
     }
 
-    // Greedy argmax with no-repeat-ngram blocking on prefill logits (last token)
+    // The pinned InternVL2-1B chat reference uses greedy decoding without
+    // no-repeat n-gram blocking. The existing policy suppresses valid repeated
+    // trigrams as well as loops, so compare those decoding policies separately.
     out.token_confidences.clear();
-    const int no_repeat_ngram = 3;
+    const int no_repeat_ngram = core_env::on("CRISPEMBED_INTERNVL2_GREEDY") ? 0 : 3;
     int best_id = argmax_no_repeat_ngram(logits.data(), V, out.token_ids, no_repeat_ngram);
     float best_score = logits[best_id];
 

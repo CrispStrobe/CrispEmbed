@@ -438,7 +438,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-545 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+546 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -777,6 +777,7 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_INTERNVL2_ADD_BOS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_BENCH` | on | off | bool | debug | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_GREEDY` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_MAX_PIXELS` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | Allow runtime override for CPU-friendly inference (fewer tiles = faster) |
 | `CRISPEMBED_INTERNVL2_PIL_RESIZE` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
