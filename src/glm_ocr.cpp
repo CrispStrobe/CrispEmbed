@@ -2009,11 +2009,10 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
     // dynamic-resolution model — NOT fixed image_size×image_size.
     const int factor = (int)v.patch_size * (int)v.spatial_merge_size; // 28
     const double min_pixels = 12544.0;                                // preprocessor_config shortest_edge
-    // Default 1,000,000 pixels, below the reference cap (preprocessor_config
-    // longest_edge, 9633792): on five test pages it matched full resolution's
-    // mean CER (.035 vs .031) at a tenth of the time (docs/environment-variables.md,
-    // "GLM-OCR page size", has the table). Full resolution per context (glm_ocr_set_max_pixels) or
-    // with CRISPEMBED_GLM_OCR_MAX_PIXELS=9633792.
+    // The limit here is spatial. Glm46V's longest_edge of 9633792 counts both
+    // frames in a temporal patch, so its spatial equivalent is 4816896.
+    // The 1 MP default and the 9633792 benchmark setting are compared in
+    // docs/environment-variables.md (GLM-OCR page size).
     double max_pixels = 1000000.0;
     if (ctx->max_pixels > 0) {
         max_pixels = (double)ctx->max_pixels;

@@ -293,7 +293,7 @@ engine. Unset, empty and `0` leave these candidate paths disabled.
 |---|---|---|
 | `CRISPEMBED_VLM_REPEAT_STOP` | 200 | Greedy VLM decode loops stop once the generated tail repeats one token or a cycle of up to 32 tokens for this many tokens (and at least eight cycles). The guard never changes a token, so output that does not loop is unaffected. `0` disables it; values below 16 are raised to 16. Requests for more new tokens than the context holds are clamped with a warning either way. |
 | `CRISPEMBED_VLM_FIT_MEMORY` | on | Before encoding a page, the Qwen2-VL family (Qwen2/2.5/3-VL, PaddleOCR-VL, TeleOCR, olmOCR), LightOnOCR and InternVL2 estimate its GPU memory (vision activations, prefill activations, KV cache) from the model's sizes and lower the page's pixel budget, or InternVL2's tile count, until it fits the device's free memory, never below the reference minimum. The Qwen2-VL family also retries a page at 60% of its pixels when an allocation still fails. `0` keeps the reference budget; allocation failures then return an error. CPU backends are not fitted. |
-| `CRISPEMBED_GLM_OCR_MAX_PIXELS` | 1000000 | GLM-OCR's cap on the page's pixel count after resizing. The reference preprocessor's `longest_edge` is 9633792; set that for full resolution (see [GLM-OCR page size](#glm-ocr-page-size)). `glm_ocr_set_max_pixels()` overrides it per context. Independently, the page is shrunk further when the vision stage's measured compute buffer would not fit the device's free memory. |
+| `CRISPEMBED_GLM_OCR_MAX_PIXELS` | 1000000 | GLM-OCR's cap on the resized page's spatial pixels. The upstream processor uses a two-frame volume budget of 9633792, equivalent to a spatial cap of 4816896. `glm_ocr_set_max_pixels()` overrides the value per context. The runtime can shrink the page further to fit the GPU's free memory. |
 
 ### PaddleOCR-VL original-fidelity gates (`qwen2vl_ocr`)
 
@@ -351,7 +351,7 @@ two public-domain scans), greedy, 4096-token cap:
 
 | Page cap | CER en / de / table / real_en / real_de | Mean CER | Time, 5 pages | Peak VRAM, card total |
 |---|---|---|---|---|
-| 9,633,792 (reference; A4 at 19,824 patches) | 0 / .004 / .055 / .080 / .018 | .031 | 596 s | 3287 MiB |
+| 9,633,792 (high-resolution benchmark; A4 at 19,824 patches) | 0 / .004 / .055 / .080 / .018 | .031 | 596 s | 3287 MiB |
 | 2,000,000 | 0 / .004 / .341 / .066 / .024 | — | 142 s | 2761 MiB |
 | 1,000,000 (default) | 0 / .006 / .081 / .062 / .025 | .035 | 62 s | 2547 MiB |
 
@@ -359,8 +359,9 @@ At 2,000,000 the table page ended early: the model emitted its end token with a
 low score after 331 characters, so that row is not a trend. Five pages is a
 small sample from one device. Full resolution reads the table page better and
 the English scan worse. Revisit the default with a larger page set or on faster
-GPUs. Full resolution: `CRISPEMBED_GLM_OCR_MAX_PIXELS=9633792` or
-`glm_ocr_set_max_pixels(ctx, 9633792)`.
+GPUs. Use `CRISPEMBED_GLM_OCR_MAX_PIXELS=4816896` or
+`glm_ocr_set_max_pixels(ctx, 4816896)` to match the upstream spatial cap. Use
+9633792 to replay the high-resolution benchmark setting.
 
 ### Other OCR engines
 
