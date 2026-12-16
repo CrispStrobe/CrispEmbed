@@ -53,5 +53,31 @@
       { "resize": "torch-compatible uint8 bicubic", "cer": 0.0547, "characters": 448, "elapsed_s": 130.7 }
     ],
     "model_free_controls_passed": ["test-generation-bounds", "test-sched-fit", "test-sched-alloc-failure", "test-pil-resize", "test-qwen35-profile", "test-ocr-orchestrator", "test-backend-smoke"]
+  },
+  "native_table_replays": {
+    "source": "38ff36712",
+    "backend": "CPU",
+    "qwen3vl_q4_k": [
+      { "spatial_cap": 1000000, "cer": 0.0350, "elapsed_s": 136.0 },
+      { "spatial_cap": 16777216, "cer": 0.0897, "elapsed_s": 730.6 }
+    ],
+    "ovisocr2_f16": [
+      { "patch_cap": 1024, "actual_patches": 988, "characters": 927, "elapsed_s": 71.9 },
+      { "patch_cap": 2048, "actual_patches": 1976, "characters": 926, "elapsed_s": 115.1 }
+    ],
+    "limitations": "The Ovis native and upstream grids matched. The CLI receipt does not contain the native stop reason, and raw HTML lengths are not a quality metric."
+  },
+  "qwen3vl_cuda_kv_ab": {
+    "source": "b39bbb7be94a60d1f875b39e34cc1102a9705a18",
+    "device": "NVIDIA Tesla T4",
+    "model_revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
+    "weights": "qwen3-vl-2b-q4_k.gguf",
+    "spatial_cap": 400000,
+    "rows": [
+      { "kv": "f16", "prefill_ms": 119, "decode_ms": 2646, "steps": 253, "vram_peak_mib": 1915, "cer": 0.0394, "edits_from_f16": 0 },
+      { "kv": "q8_0", "prefill_ms": 121, "decode_ms": 2233, "steps": 252, "vram_peak_mib": 1843, "cer": 0.0372, "edits_from_f16": 1 },
+      { "kv": "q4_0", "prefill_ms": 123, "decode_ms": 2267, "steps": 252, "vram_peak_mib": 1803, "cer": 0.0635, "edits_from_f16": 33 }
+    ],
+    "limitations": "One synthetic table, three sequential fresh CLI processes, and no warmup for the first process. The CUDA backend owned the cache in all arms. The result does not qualify Vulkan or a default change."
   }
 }
