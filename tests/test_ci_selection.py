@@ -618,7 +618,8 @@ class WorkflowInvariantTests(unittest.TestCase):
                             self.assertEqual(eval(expression, {"__builtins__": {}}),
                                              ref_type != "tag" and event in ("push", "pull_request"))
                 self.assertNotIn("paths-ignore:", workflow)
-                self.assertIn("    if: always()", workflow)
+                result = workflow.split("\n  result:\n", 1)[1]
+                self.assertRegex(result.split("\n    needs:", 1)[0], r"\n    if: .*\balways\(\)")
 
     def test_docs_only_pushes_are_filtered_before_concurrency(self):
         # The final Markdown exclusion must beat earlier contract re-inclusions.

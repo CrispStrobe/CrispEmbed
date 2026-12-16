@@ -3451,7 +3451,7 @@ static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, in
         }
 
         // Attention: Q(hd, nh, 1) @ K_full^T(hd, nh, seq) → scores(seq, 1, nh)
-        // over a fixed-size KV read view, constant in shape across all steps;
+        // over a KV read view whose shape stays constant within an attention bucket;
         // kv_mask (0.0 / -INF) limits it to the populated prefix.
         Q = ggml_cont(g, ggml_permute(g, Q, 0, 2, 1, 3)); // (hd, 1, nh)
         auto cache_attention = [&](ggml_tensor * k_src, ggml_tensor * v_src) {
@@ -3800,6 +3800,7 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     const bool reuse_decode =
         backend_kv_ok && ((ctx.is_mineru25_pro && core_env::on("CRISPEMBED_MINERU25_PRO_REUSE_DECODE_GRAPH")) ||
                           (ctx.is_teleocr && core_env::on("CRISPEMBED_TELEOCR_REUSE_DECODE_GRAPH")));
+    const bool bucket_attention = reuse_decode || (backend_kv_ok && ggml_is_quantized(ctx.kvc.k->type));
     struct decode_graph_owner {
         context & owner;
         std::vector<uint8_t> meta;
@@ -3874,9 +3875,11 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
             kv_mask_data[n_kv] = ggml_fp32_to_fp16(0.0f);
 
             // Read only a 256-token bucket around the populated prefix. The
-            // future cache remains allocated but attention need not scan all
-            // 8192 slots after a short prompt. Rebuild at bucket boundaries.
-            const int attention_extent = reuse_decode ? std::min(max_seq_kv, ((n_kv + 256) / 256) * 256) : max_seq_kv;
+            // future cache remains allocated, but a quantized-cache fallback
+            // also avoids casting the entire reservation to F32. Keep shapes
+            // stable between bucket boundaries for scheduler reuse.
+            const int attention_extent =
+                bucket_attention ? std::min(max_seq_kv, ((n_kv + 256) / 256) * 256) : max_seq_kv;
             if (reuse_decode && cached.g && attention_extent != cached.attention_extent) {
                 ggml_backend_sched_reset(ctx.sched);
                 ggml_free(cached.g);
