@@ -18,6 +18,7 @@
 #include "core/gpu_backend_pref.h"
 #include "gguf.h"
 #include "core/env_gate.h"
+#include "core/torch_bicubic_u8.h"
 
 #include <algorithm>
 #include <chrono>
@@ -2062,30 +2063,41 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
                 oldW, oldH, fit.need / 1e9, fit.backend, fit.avail / 1e9, W, H);
     }
 
-    // Bilinear resize to (H, W) + CLIP normalize; layout (3, H, W).
+    // The reference RGB processor uses torchvision's uint8 antialiased bicubic
+    // resize. Keep the existing bilinear path for decoded A/B comparisons.
     std::vector<float> pixels(3 * H * W);
-    for (int c = 0; c < 3; c++) {
-        int ci = std::min(c, ch - 1);
-        for (int y = 0; y < H; y++) {
-            float fy = ((float)y + 0.5f) * h / H - 0.5f;
-            int y0 = (int)std::floor(fy);
-            float wy = fy - y0;
-            int y0c = std::min(std::max(y0, 0), h - 1);
-            int y1c = std::min(std::max(y0 + 1, 0), h - 1);
-            for (int x = 0; x < W; x++) {
-                float fx = ((float)x + 0.5f) * w / W - 0.5f;
-                int x0 = (int)std::floor(fx);
-                float wx = fx - x0;
-                int x0c = std::min(std::max(x0, 0), w - 1);
-                int x1c = std::min(std::max(x0 + 1, 0), w - 1);
-                float p00 = (float)px[(y0c * w + x0c) * ch + ci];
-                float p01 = (float)px[(y0c * w + x1c) * ch + ci];
-                float p10 = (float)px[(y1c * w + x0c) * ch + ci];
-                float p11 = (float)px[(y1c * w + x1c) * ch + ci];
-                float top = p00 + (p01 - p00) * wx;
-                float bot = p10 + (p11 - p10) * wx;
-                float val = (top + (bot - top) * wy) / 255.0f;
-                pixels[c * H * W + y * W + x] = (val - v.image_mean[c]) / v.image_std[c];
+    if (ch == 3 && core_env::on("CRISPEMBED_GLM_OCR_TORCH_RESIZE")) {
+        std::vector<uint8_t> rgb;
+        core_torch_resize::resize_rgb(px, h, w, H, W, rgb);
+        const size_t plane = (size_t)H * W;
+        for (int c = 0; c < 3; c++) {
+            for (size_t i = 0; i < plane; i++)
+                pixels[c * plane + i] = (rgb[i * 3 + c] / 255.0f - v.image_mean[c]) / v.image_std[c];
+        }
+    } else {
+        for (int c = 0; c < 3; c++) {
+            int ci = std::min(c, ch - 1);
+            for (int y = 0; y < H; y++) {
+                float fy = ((float)y + 0.5f) * h / H - 0.5f;
+                int y0 = (int)std::floor(fy);
+                float wy = fy - y0;
+                int y0c = std::min(std::max(y0, 0), h - 1);
+                int y1c = std::min(std::max(y0 + 1, 0), h - 1);
+                for (int x = 0; x < W; x++) {
+                    float fx = ((float)x + 0.5f) * w / W - 0.5f;
+                    int x0 = (int)std::floor(fx);
+                    float wx = fx - x0;
+                    int x0c = std::min(std::max(x0, 0), w - 1);
+                    int x1c = std::min(std::max(x0 + 1, 0), w - 1);
+                    float p00 = (float)px[(y0c * w + x0c) * ch + ci];
+                    float p01 = (float)px[(y0c * w + x1c) * ch + ci];
+                    float p10 = (float)px[(y1c * w + x0c) * ch + ci];
+                    float p11 = (float)px[(y1c * w + x1c) * ch + ci];
+                    float top = p00 + (p01 - p00) * wx;
+                    float bot = p10 + (p11 - p10) * wx;
+                    float val = (top + (bot - top) * wy) / 255.0f;
+                    pixels[c * H * W + y * W + x] = (val - v.image_mean[c]) / v.image_std[c];
+                }
             }
         }
     }

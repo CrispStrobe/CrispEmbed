@@ -438,7 +438,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-544 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+545 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -686,6 +686,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_GLM_OCR_BENCH` | on | off | bool | debug | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_MAX_PIXELS` | value | unset | float | tuning / config | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_SCALAR_MERGER` | on | off | bool | default-off experimental / opt-in | `src/glm_ocr.cpp` |  |
+| `CRISPEMBED_GLM_OCR_TORCH_RESIZE` | on | off | bool | default-off experimental / opt-in | `src/glm_ocr.cpp` |  |
 
 ### got_ocr
 
