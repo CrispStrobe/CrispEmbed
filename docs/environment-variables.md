@@ -561,7 +561,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_GPU_PREF_CPU_LEGACY` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_IMAGE_FORMAT` | value | unset | string | tuning / config | `src/core/image_out.h` |  |
 | `CRISPEMBED_INIT_BENCH` | on | off | bool | debug | `src/core/init_bench.h` | Shared value-parsed semantics (set and not "0" => on); see core/env_gate.h. |
-| `CRISPEMBED_KV_ON_CPU` | value | unset | string | tuning / config | `src/core/kv_cache_opts.h` |  |
+| `CRISPEMBED_KV_ON_CPU` | on | off | bool | default-off experimental / opt-in | `src/core/kv_cache_opts.h` |  |
 | `CRISPEMBED_KV_QUANT` | value | unset | value | tuning / config | `src/core/kv_cache_opts.h` |  |
 | `CRISPEMBED_MARK_GENERATED` | value | unset | string | tuning / config | `src/core/provenance.h` |  |
 | `CRISPEMBED_METAL_PIPELINE_CACHE_MAX_MB` | value | unset | value | tuning / config | `src/core/metal_pipeline_cache_policy.h` |  |
@@ -578,9 +578,9 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_SPARSE_KEEP_SPECIAL` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | (below-bar panel: 0/77 identical term sets, min cosine 0.675 on "hello"). Default on; CRISPEMBED_SPARSE_KEEP_SPECIAL=1 restores the old output. |
 | `CRISPEMBED_STRICT_HPARAMS` | value | unset | value | tuning / config | `src/core/hparam_keys.h` |  |
 | `CRISPEMBED_VERBOSE_OCR` | value | unset | value | debug | `src/crispembed.cpp` | Enable verbose logging via environment variable |
-| `CRISPEMBED_VLM_FIT_MEMORY` | value | unset | value | tuning / config | `src/core/vlm_fit.h` |  |
+| `CRISPEMBED_VLM_FIT_MEMORY` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/core/vlm_fit.h` |  |
 | `CRISPEMBED_VLM_MAX_NEW_TOKENS` | value | unset | int | tuning / config | `src/core/generation_bounds.h` |  |
-| `CRISPEMBED_VLM_MEM_REPORT` | value | unset | value | tuning / config | `src/core/vlm_fit.h` |  |
+| `CRISPEMBED_VLM_MEM_REPORT` | on | off | bool | default-off experimental / opt-in | `src/core/vlm_fit.h` |  |
 | `CRISPEMBED_VLM_REPEAT_STOP` | value | unset | value | tuning / config | `src/core/generation_bounds.h` |  |
 | `CRISPEMBED_WARN_UNK` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` |  |
 | `CRISPEMBED_WASM_Q8_0_ROUND` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | value-parsed opt-in is enabled. Settings belong to this backend/context; changing another context's environment cannot rewrite an existing plan. |

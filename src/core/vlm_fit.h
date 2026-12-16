@@ -11,13 +11,13 @@
 // and retry with a smaller budget if an allocation fails anyway.
 #pragma once
 
+#include "env_gate.h"
 #include "ggml-backend.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdio>
-#include <cstdlib>
 
 namespace core_vlm_fit {
 
@@ -41,8 +41,7 @@ inline size_t device_budget(ggml_backend_t backend, size_t reusable_bytes = 0) {
 // Off with CRISPEMBED_VLM_FIT_MEMORY=0 (the reference max_pixels is then used
 // even when it cannot fit; allocation failures still return errors).
 inline bool enabled() {
-    const char * e = std::getenv("CRISPEMBED_VLM_FIT_MEMORY");
-    return !(e && e[0] == '0' && e[1] == '\0');
+    return !core_env::explicitly_off("CRISPEMBED_VLM_FIT_MEMORY");
 }
 
 // Live F32 activations per row of a transformer graph with fused (flash)
@@ -127,10 +126,7 @@ inline long long retry_pixels(long long used_pixels, long long min_pixels) {
 // free memory and the scheduler's compute buffer on every backend, so the
 // weights / KV / vision / prefill shares of a page can be read off a run.
 inline bool mem_report_on() {
-    static const bool on = [] {
-        const char * e = std::getenv("CRISPEMBED_VLM_MEM_REPORT");
-        return e && e[0] && !(e[0] == '0' && e[1] == '\0');
-    }();
+    static const bool on = core_env::on("CRISPEMBED_VLM_MEM_REPORT");
     return on;
 }
 

@@ -14,13 +14,13 @@
 // path bit-for-bit.
 #pragma once
 
+#include "env_gate.h"
 #include "ggml-backend.h"
 #include "ggml.h"
 
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
-#include <cstring>
 #include <string>
 
 namespace core_kv {
@@ -55,12 +55,7 @@ inline ggml_type cache_type(const char * engine, const char * engine_tag, ggml_t
 // The backend that holds the cache: `gpu` unless CRISPEMBED_KV_ON_CPU=1 (or
 // `api` > 0) and a CPU backend exists.
 inline ggml_backend_t cache_backend(ggml_backend_t gpu, ggml_backend_t cpu, const char * engine, int api = -1) {
-    bool on_cpu = false;
-    if (api >= 0) {
-        on_cpu = api > 0;
-    } else if (const char * s = std::getenv("CRISPEMBED_KV_ON_CPU")) {
-        on_cpu = *s && std::strcmp(s, "0") != 0;
-    }
+    const bool on_cpu = api >= 0 ? api > 0 : core_env::on("CRISPEMBED_KV_ON_CPU");
     if (!on_cpu) return gpu;
     if (!cpu) {
         std::fprintf(stderr, "%s: CRISPEMBED_KV_ON_CPU requested but no CPU backend is available; keeping it on %s\n",
