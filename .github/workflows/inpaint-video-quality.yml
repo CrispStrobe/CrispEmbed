@@ -5,6 +5,7 @@ name: Inpainting video quality panel
 # model-free stream regressions remain automatic in inpaint-cli.yml.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     paths:
       - 'tests/inpaint_video_quality.py'
@@ -28,6 +29,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   quality:
+    if: github.event.pull_request.draft != true
     name: Reviewed MI-GAN256 CPU video panel
     runs-on: ubuntu-24.04
     timeout-minutes: 30

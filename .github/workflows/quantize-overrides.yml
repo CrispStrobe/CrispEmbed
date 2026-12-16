@@ -11,6 +11,7 @@ on:
       - 'ggml'
       - '.github/workflows/quantize-overrides.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'tools/quantize.cpp'
       - 'src/core/imatrix_alias.h'
@@ -30,6 +31,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   quantize-overrides:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

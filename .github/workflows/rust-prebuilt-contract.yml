@@ -10,6 +10,7 @@ on:
       - 'tests/test_rust_prebuilt_config.py'
       - '.github/workflows/rust-prebuilt-contract.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'crispembed-sys/build.rs'
       - 'crispembed-sys/build_support.rs'
@@ -31,6 +32,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   link-contract:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

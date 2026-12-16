@@ -18,6 +18,7 @@ on:
       - 'ggml'
       - '.github/workflows/lfm2-arithmetic.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/lfm2_embed.cpp'
       - 'src/core/quant_f32_matmul.h'
@@ -44,6 +45,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   outlier-activations:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

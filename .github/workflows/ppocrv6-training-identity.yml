@@ -2,6 +2,7 @@ name: PP-OCRv6 training checkpoint byte identity
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/ppocrv6-training-identity.yml'
       - 'tools/ci-heavy/ppocrv6_training_identity.py'
@@ -19,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   identity:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:

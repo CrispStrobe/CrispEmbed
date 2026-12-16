@@ -187,6 +187,7 @@ on:
       - 'tools/ultrabert_source_pins.py'
       - 'tools/qwen35_source_pins.py'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/controls.yml'
       - 'VERSION'
@@ -371,6 +372,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   controls:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -569,7 +571,7 @@ jobs:
   lighton4b-reference:
     name: LightOn4B original meta schema and GDN components
     needs: controls
-    if: needs.controls.outputs.lighton4b_reference == 'true'
+    if: "${{ (needs.controls.outputs.lighton4b_reference == 'true') && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
