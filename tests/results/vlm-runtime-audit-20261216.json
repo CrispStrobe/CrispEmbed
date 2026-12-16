@@ -39,13 +39,16 @@
       { "weight_type": "f16", "input": "legacy", "german_prose_cer": 0.2207, "table_cer": 0.1313 },
       { "weight_type": "f16", "input": "Pillow resize and Hermes-2 OCR prompt", "german_prose_cer": 0.1085, "table_cer": 0.0219 },
       { "weight_type": "q4_k", "input": "Pillow resize and Hermes-2 OCR prompt", "german_prose_cer": 0.3699, "table_cer": 0.2713 },
-      { "weight_type": "q8_0", "input": "Pillow resize and Hermes-2 OCR prompt", "german_prose_cer": 0.1221, "table_cer": 0.0219 }
+      { "weight_type": "q8_0", "input": "Pillow resize and Hermes-2 OCR prompt", "german_prose_cer": 0.1221, "table_cer": 0.0219 },
+      { "weight_type": "q4_k with F16 vision and projector", "input": "Pillow resize and Hermes-2 OCR prompt", "german_prose_cer": 0.2466, "table_cer": 0.2210 }
     ],
     "normalized_f16_and_upstream_output_sha256": {
       "German prose": "613f3237251a9d9e4ba7b8e9b385a48db888ece2f828bf94f19c920c58490bec",
       "Table": "be217a1b4678d23d4986cd4327fcc70ed117f19343bd028518c5a1b074c4dc9f"
     },
-    "limitations": "F16 exactly matches the retained upstream text on these inputs after Unicode and whitespace normalization. Q8_0 also matches the normalized table output, with a prose difference. Raw output bytes differ. Q4_K still drops text on both pages with the same input and decoder settings."
+    "mixed_weight_recipe": "crispembed-quantize F16_INPUT OUTPUT q4_k --tensor-type 'v.*=f16'",
+    "mixed_weight_prior_failures": ["A regex was rejected by the glob matcher.", "The quantizer completed with the corrected glob, after which a malformed case tuple stopped the notebook before OCR. The checked rerun produced both outputs."],
+    "limitations": "F16 exactly matches the retained upstream text on these inputs after Unicode and whitespace normalization. Q8_0 also matches the normalized table output, with a prose difference. Raw output bytes differ. Q4_K still drops text on both pages with the same input and decoder settings. Keeping the vision tower and projector in F16 reduced the Q4_K loss, with both pages still below the Q8_0 result."
   },
   "upstream_table_replays": {
     "input_sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
