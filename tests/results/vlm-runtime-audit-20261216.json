@@ -80,6 +80,12 @@
       { "resize": "legacy bilinear", "cer": 0.0547, "characters": 454, "elapsed_s": 131.0 },
       { "resize": "torch-compatible uint8 bicubic", "cer": 0.0547, "characters": 448, "elapsed_s": 130.7 }
     ],
+    "precision_control_gguf_revision": "0df19adef6735c2b3fb8daa9ef1744e357e35b65",
+    "precision_controls": [
+      { "weight_type": "f16", "resize": "legacy bilinear", "cer": 0.0547, "characters": 454, "elapsed_s": 201.4 },
+      { "weight_type": "f16", "resize": "torch-compatible uint8 bicubic", "cer": 0.0547, "characters": 448, "elapsed_s": 221.7 },
+      { "weight_type": "q4_k", "resize": "torch-compatible uint8 bicubic", "cer": 0.0569, "characters": 454, "elapsed_s": 161.1 }
+    ],
     "model_free_controls_passed": ["test-generation-bounds", "test-sched-fit", "test-sched-alloc-failure", "test-pil-resize", "test-qwen35-profile", "test-ocr-orchestrator", "test-backend-smoke"]
   },
   "native_table_replays": {
