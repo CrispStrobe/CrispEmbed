@@ -291,6 +291,18 @@
             "f812ab07ef54ba26c92ffeef0a005556f6079871 Bound VLM generation by the context, stop decode loops, and fail cleanly on oversized graphs"
           ],
           "reason": "fix/vlm-generation-bounds adds core_decode::repetition_guard to the greedy loop (CRISPEMBED_VLM_REPEAT_STOP, default 200, 0 disables) and the new stop value QWEN35_OCR_REPETITION = 5 (existing enum values unchanged). The guard never changes a token; it only ends generation once the tail is periodic (period <= 32) for >= 200 tokens and >= 8 periods. Replaying the guard over every frozen receipt's native_ids (q8, q8-q6, q4; both arms each; 248 ids, stop EOS) never triggers: longest periodic tail 38 tokens. Logits, selection, KV and all arithmetic are unchanged, so the receipts' outputs are reproduced exactly."
+        },
+        {
+          "from_sha256": "280b7f38dea588adabf25b1696f37ece33638166ba79288b1508b2cde2ddb944",
+          "to_sha256": "b32af4862281ed75c55b4fba2802ff67a5842d85e3b1a9bbaf9facb7e1b1110f",
+          "to_blob": "9a491caf59f3177a8b0b417ca829ee61e1b306be",
+          "recorded_at_commit": "39a6089f89b31fd265198e92f2c372074dd10b4e",
+          "recorded": "2026-12-16",
+          "changed_by": [
+            "15d5979ad918856fe4838ce9755428d894963a44 OvisOCR2: fit images over the qualified patch bound with the processor's own resize",
+            "3b314143547485e476295101638062d12ccf2a2f qwen35 OCR: say how to fit an image over the native patch bound"
+          ],
+          "reason": "The page-bound diagnostic reports fitted dimensions on rejection. The automatic patch fitting branch is restricted to OvisOCR2 and remains bypassed when CRISPEMBED_OVISOCR2_NO_FIT is set. Frozen LightOn inference and evidence are retained."
         }
       ]
     },

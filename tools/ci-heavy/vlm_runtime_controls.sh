@@ -4,7 +4,7 @@ set -euo pipefail
 
 out=${HEAVY_OUT:?}
 build=${HEAVY_SCRATCH:?}/vlm-runtime-build
-tests=(test-generation-bounds test-sched-fit test-sched-alloc-failure
+tests=(test-generation-bounds test-sched-fit test-sched-alloc-failure test-pil-resize
        test-qwen35-context test-ocr-orchestrator test-backend-smoke)
 
 git rev-parse HEAD > "$out/source.txt"

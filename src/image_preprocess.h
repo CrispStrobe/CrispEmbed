@@ -93,6 +93,7 @@ bool preprocess_rgb(const uint8_t * rgb, int height, int width, int channels, co
 // ── InternVL2 dynamic tiling ────────────────────────────────────────
 
 struct internvl_config {
+    bool reference_resize = false;  // Pillow bicubic grid and thumbnail, as in InternVL2
     int image_size = 448; // tile size
     int min_dynamic_patch = 1;
     int max_dynamic_patch = 12;

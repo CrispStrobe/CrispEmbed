@@ -28,6 +28,8 @@
 #include "core/gguf_loader.h"
 #include "core/bpe.h"
 
+#include <iterator>
+
 #include "ggml.h"
 #include "ggml-alloc.h"
 #include "ggml-backend.h"
@@ -50,6 +52,8 @@
 #include <unordered_set>
 
 namespace internvl2_ocr {
+
+static constexpr char kDefaultOcrPrompt[] = "Read all the text in this image. Output the exact text content only.";
 
 // ── Tokenizer decode ─────────────────────────────────────────────────
 
@@ -201,6 +205,24 @@ std::vector<int32_t> tokenizer::encode(const std::string & text) const {
 }
 
 std::vector<int32_t> tokenizer::build_prompt(const std::string & user_text, int n_image_tokens) const {
+    if (use_hermes2_ocr_prompt && user_text == kDefaultOcrPrompt && n_image_tokens > 0) {
+        // Tokenized OpenGVLab/InternVL2-1B Hermes-2 chat at 0d75ccd166b1.
+        // The fixed prefix and suffix also work with released GGUFs that do
+        // not store BPE merges. Insert the actual number of visual tokens.
+        static constexpr int32_t prefix[] = {
+            151644, 8948, 198, 56568, 104625, 100633, 104455, 104800, 101101, 32022, 102022, 99602, 100013,
+            9370, 90286, 21287, 42140, 53772, 35243, 26288, 104949, 3837, 105205, 109641, 67916, 30698, 11,
+            54851, 46944, 115404, 42192, 99441, 100623, 48692, 100168, 110498, 1773, 151645, 151644, 872, 198, 151646,
+        };
+        static constexpr int32_t suffix[] = {
+            151647, 198, 4418, 678, 279, 1467, 304, 419, 2168, 13, 9258, 279, 4734, 1467, 2213, 1172, 13,
+            151645, 151644, 77091, 198,
+        };
+        std::vector<int32_t> ids(std::begin(prefix), std::end(prefix));
+        ids.insert(ids.end(), n_image_tokens, image_token_id);
+        ids.insert(ids.end(), std::begin(suffix), std::end(suffix));
+        return ids;
+    }
     if (h2ogpt2) {
         // H2OVL "h2ogpt2" template, from the checkpoint's own tokenizer_config
         // chat_template:
@@ -404,6 +426,10 @@ bool load_hparams(context & ctx, const char * path) {
         tok.vocab_size = n;
         tok.build_reverse_map();
     }
+    tok.use_hermes2_ocr_prompt = core_env::on("CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT") &&
+                                 lhp.hidden_size == 896 && lhp.num_hidden_layers == 24 &&
+                                 tok.im_start_id == 151644 && tok.im_end_id == 151645 &&
+                                 tok.img_start_id == 151646 && tok.img_end_id == 151647 && tok.image_token_id == 151648;
 
     // MUST come after build_reverse_map(): when the GGUF carries no
     // internvl2.chat_template key, h2ogpt2 is only known once the vocab has
@@ -1725,7 +1751,7 @@ struct internvl2_ocr_context {
     // ("Extract the details from the form image and structure them into..."),
     // and qwen2vl_ocr already had to make exactly this change for the same
     // reason. Same phrasing here, so the two engines behave alike under --ocr.
-    std::string prompt = "Read all the text in this image. Output the exact text content only.";
+    std::string prompt = internvl2_ocr::kDefaultOcrPrompt;
     int max_tokens = 512;
     std::vector<float> char_confidences;
 };
@@ -1820,7 +1846,8 @@ const char * internvl2_ocr_recognize_raw(internvl2_ocr_context * ctx, const uint
             cfg.max_dynamic_patch = std::max(1, std::min(cfg.max_dynamic_patch, (int)(fitted / tile_px) - 1));
         cfg.min_dynamic_patch = std::min(cfg.min_dynamic_patch, cfg.max_dynamic_patch);
     }
-    cfg.use_thumbnail = true;
+    cfg.reference_resize = !lhp_cfg.use_msac && core_env::on("CRISPEMBED_INTERNVL2_PIL_RESIZE");
+    cfg.use_thumbnail = !cfg.reference_resize || lhp_cfg.use_thumbnail;
     for (int i = 0; i < 3; i++) {
         cfg.mean[i] = vhp.image_mean[i];
         cfg.std[i] = vhp.image_std[i];

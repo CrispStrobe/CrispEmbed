@@ -464,8 +464,9 @@ bool preprocess_internvl_rgb(const uint8_t * rgb, int height, int width, int cha
         grid_r = 1;
         grid_c = 1;
     }
-    int n_tiles = grid_r * grid_c;
-    if (cfg.use_thumbnail) n_tiles += 1;
+    const int blocks = grid_r * grid_c;
+    const bool thumbnail = cfg.use_thumbnail && (!cfg.reference_resize || blocks > 1);
+    const int n_tiles = blocks + (thumbnail ? 1 : 0);
 
     out.n_tiles = n_tiles;
     out.tile_size = S;
@@ -477,10 +478,17 @@ bool preprocess_internvl_rgb(const uint8_t * rgb, int height, int width, int cha
     int target_h = grid_r * S;
     int target_w = grid_c * S;
 
-    // Allocate resized image as uint8
-    std::vector<uint8_t> resized(target_h * target_w * 3);
+    // Use Pillow's antialiased uint8 bicubic rounding before normalization.
+    // The existing bilinear input path remains available for comparison.
+    std::vector<float> pillow;
+    if (cfg.reference_resize) {
+        pillow.resize((size_t)target_h * target_w * channels);
+        resize_bicubic_pil_u8_hwc(rgb, height, width, pillow.data(), target_h, target_w, channels);
+    }
+    std::vector<uint8_t> resized;
+    if (!cfg.reference_resize) resized.resize((size_t)target_h * target_w * 3);
     int dst_stride = target_w * 3;
-    for (int y = 0; y < target_h; y++) {
+    for (int y = 0; !cfg.reference_resize && y < target_h; y++) {
         float sy = (float)y * height / target_h;
         int iy0 = (int)sy;
         int iy1 = std::min(iy0 + 1, height - 1);
@@ -516,7 +524,10 @@ bool preprocess_internvl_rgb(const uint8_t * rgb, int height, int width, int cha
             for (int c = 0; c < 3; c++) {
                 for (int y = 0; y < S; y++) {
                     for (int x = 0; x < S; x++) {
-                        float val = (float)resized[(y0 + y) * dst_stride + (x0 + x) * 3 + c] / 255.0f;
+                        const size_t pixel = (size_t)(y0 + y) * target_w + x0 + x;
+                        const float value = cfg.reference_resize ? pillow[pixel * channels + std::min(c, channels - 1)]
+                                                                 : resized[pixel * 3 + c];
+                        const float val = value / 255.0f;
                         dst[c * S * S + y * S + x] = (val - cfg.mean[c]) / cfg.std[c];
                     }
                 }
@@ -526,10 +537,20 @@ bool preprocess_internvl_rgb(const uint8_t * rgb, int height, int width, int cha
     }
 
     // Thumbnail: resize full image to S×S
-    if (cfg.use_thumbnail) {
+    if (thumbnail) {
         float * dst = out.tiles.data() + (size_t)tile_idx * 3 * S * S;
-        resize_and_normalize_tile(rgb, width, height, width * channels, channels, dst, S, S, cfg.mean, cfg.std);
-        tile_idx++;
+        if (cfg.reference_resize) {
+            pillow.resize((size_t)S * S * channels);
+            resize_bicubic_pil_u8_hwc(rgb, height, width, pillow.data(), S, S, channels);
+            for (int c = 0; c < 3; c++) {
+                for (int i = 0; i < S * S; i++) {
+                    const float value = pillow[(size_t)i * channels + std::min(c, channels - 1)] / 255.0f;
+                    dst[(size_t)c * S * S + i] = (value - cfg.mean[c]) / cfg.std[c];
+                }
+            }
+        } else {
+            resize_and_normalize_tile(rgb, width, height, width * channels, channels, dst, S, S, cfg.mean, cfg.std);
+        }
     }
 
     return true;
