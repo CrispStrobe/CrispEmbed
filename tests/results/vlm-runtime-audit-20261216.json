@@ -18,6 +18,19 @@
     ],
     "limitations": ["The grid tile cap, resampling, chat prompt and trigram suppression differ between the native and upstream runs.", "The Q4_K and Q8_0 mixed vision overrides failed because the separate proj.* pattern matched no tensors."]
   },
+  "internvl2_input_ab": {
+    "source": "b39bbb7be94a60d1f875b39e34cc1102a9705a18",
+    "gguf_revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+    "rows": [
+      { "weight_type": "f16", "input": "legacy", "grid_tile_cap": 12, "german_prose_cer": 0.2404, "table_cer": 0.1641 },
+      { "weight_type": "f16", "input": "legacy", "grid_tile_cap": 6, "german_prose_cer": 0.2404, "table_cer": 0.1641 },
+      { "weight_type": "f16", "input": "Pillow resize", "grid_tile_cap": 6, "german_prose_cer": 0.2170, "table_cer": 0.1619 },
+      { "weight_type": "f16", "input": "Hermes-2 OCR prompt", "grid_tile_cap": 6, "german_prose_cer": 0.2232, "table_cer": 0.1904 },
+      { "weight_type": "f16", "input": "Pillow resize and Hermes-2 OCR prompt", "grid_tile_cap": 6, "german_prose_cer": 0.1122, "table_cer": 0.2670 },
+      { "weight_type": "q4_k", "input": "Pillow resize and Hermes-2 OCR prompt", "grid_tile_cap": 6, "german_prose_cer": 0.2873, "table_cer": 0.5689 }
+    ],
+    "limitations": "The input candidates run with the existing trigram suppression. The combined F16 arm is close to upstream on German prose and shows a table regression. The two pages do not establish a safe default."
+  },
   "upstream_table_replays": {
     "input_sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
     "qwen3vl": {
