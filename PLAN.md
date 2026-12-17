@@ -70,17 +70,25 @@ The corrected InternVL2 and GLM settings are on the audit branch.
 
 ### What the parity checks cover
 
-Stage comparisons exercise particular images, numerical tolerances, weights,
-and backends. Decoded comparisons include the processor, prompt, generation
-settings, and output handling. The December default audit used both kinds of
-evidence. Complete stage reruns for all current artifacts remain open.
+**Kaggle status, 17 December 2026.** The InternVL2 reference and greedy replay,
+OvisOCR2 cutout replay, shared page panel and PP-OCRv6 page verification all
+completed. These runs recorded decoded or page-level results. The fresh
+end-to-end dump-to-`crispembed-diff` comparison for the current model variants
+was neither queued nor running at the status check.
+
+Start the fresh hosted comparison with InternVL2-1B F16 and Q8_0. Use the same
+page pixels, tiled inputs, prompt IDs and decode prefixes in the upstream
+dumper and current native build. Preserve the earliest divergent stage,
+absolute errors, norms, final logits and decoded results for each precision.
 
 | Model | Retained evidence and coverage limit |
 |---|---|
-| PaddleOCR-VL 1.8 | `crispembed-diff` across vision and decoder stages and an original decoded comparison. Some late vision layers exceed the strict absolute tolerance. |
-| OvisOCR2 / OvisOCR3 | Frozen stage arms and paired decoded replays against the original. OvisOCR2's 2048-patch numerical gate remains failed. OvisOCR3 F16 reproduces the upstream two-column loop. The inventory table's plain-text CER includes Markdown separators in the original response. Removing those separators and collapsing whitespace gives the expected inventory text. |
-| PP-OCRv6 tiny | Stage and actual graph comparisons against the pinned safetensors reference and native full-page checks. The independent full Paddle-backbone checkpoint identity is still open. |
-| Qwen3-VL-2B / InternVL2-1B | Historical F16 stage comparisons and current decoded checks on the selected defaults. Build, model, and fixture scope varies by receipt. |
+| PaddleOCR-VL 1.8 | Earlier [GitHub CI](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47154131370) measured final-logit max absolute error at most 2.2e-5. Late vision layers still exceeded the strict 0.002 absolute tolerance. |
+| OvisOCR2 | The earlier bounded audit passed 14/14 F32/F16 configurations across 943 frozen fields under calibrated tolerances, with four strict absolute-error flags. At 2,048 patches, 8/14 passed, with max errors 0.003945589 F32 and 0.004386902 F16. [Bounded audit](docs/ovisocr2.md) [Larger-input audit](tests/results/qwen35-ocr/ovisocr2-larger-inputs.json) |
+| OvisOCR3 | The hosted audit passed 14/14 configurations. F16 matched all 11 upstream plain-OCR cases, including the two-column loop at 52.36% CER. The inventory raw CER includes Markdown separators. The Markdown task needs its own reference and native comparison. [Native audit](docs/ovisocr3.md) [Paired outputs](tests/results/qwen35-ocr/ovisocr3-f16-quality.json) |
+| PP-OCRv6 tiny | Prior stage and graph comparisons used the pinned safetensors reference. Kaggle CPU returned 0% CER on three lines, 2.21% on the receipt and exact recognizer recovery. The independent full Paddle-backbone checkpoint identity is open. [Qualification](docs/validation/ppocrv6-qualification-20261203/README.md) |
+| InternVL2-1B | Kaggle F16 matched normalized upstream text on German prose and the table at 10.85% and 2.19% CER. Corrected Q8_0 averaged 11.43% versus 12.41% upstream across six pages. The historical 54-stage run belongs to H2OVL-Mississippi-2B. The current 1B intermediate comparison is pending. [Kaggle results](tests/results/vlm-runtime-defaults-20261217.json) [Matched controls](tests/results/vlm-runtime-audit-20261216.json) |
+| Qwen3-VL-2B | Historical F16 stage comparisons and current Q4_K decoded checks. Full stage coverage for the current variant is open. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) |
 | GLM-OCR | Historical vision-stage comparisons and current decoded tests on the corrected Q8_0 alias. A fresh end-to-end stage matrix for the new default across backends remains open. |
 | LightOnOCR-2 / SmolDocling | Current comparison covers decoded text or token outputs. Historical dumps and partial tensor checks leave complete parity for the current preprocessing and generation paths open. |
 
