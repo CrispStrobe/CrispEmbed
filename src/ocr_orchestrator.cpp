@@ -1938,12 +1938,12 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
     case engine::lightonocr: {
         if (!ctx->locr) {
             if (st.model_a.empty()) {
-                fprintf(stderr, "ocr_orchestrator: lightonocr stage missing model_a\n");
+                ctx->stage_error = "LightOnOCR stage missing model_a";
                 return {};
             }
             ctx->locr = lightonocr_init(st.model_a.c_str(), ctx->n_threads);
             if (!ctx->locr) {
-                fprintf(stderr, "ocr_orchestrator: lightonocr load failed\n");
+                ctx->stage_error = "LightOnOCR model initialization failed";
                 return {};
             }
         }
@@ -1956,9 +1956,14 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             loaded = stbi_load(path, &w, &h, &c, 3);
             img = loaded;
         }
-        if (!img) return {};
+        if (!img) {
+            ctx->stage_error = "LightOnOCR could not decode the OCR image";
+            return {};
+        }
         int len = 0;
         const char * t = lightonocr_recognize_raw(ctx->locr, img, w, h, 3, &len);
+        ctx->stage_outcome = t ? recognition_outcome::success : recognition_outcome::failure;
+        if (!t) ctx->stage_error = "LightOnOCR recognition failed";
         int nconf = 0;
         const float * conf = lightonocr_confidences(ctx->locr, &nconf);
         auto out = wrap_fulltext(t, w, h, conf, nconf, lightonocr_mean_confidence(ctx->locr));

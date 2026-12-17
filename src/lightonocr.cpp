@@ -143,6 +143,7 @@ struct context {
     int max_tokens = 2048;
     bool bench = false;
     std::string last_text;
+    bool recognition_failed = false;
     // Last recognition stopped early: the token request did not fit the
     // context, or the repetition guard ended a loop (core/generation_bounds.h).
     bool last_truncated = false;
@@ -1238,6 +1239,7 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
     ggml_backend_sched_reset(ctx.sched);
     if (!core_sched::alloc_graph(ctx.sched, gf, "lightonocr")) {
         fprintf(stderr, "lightonocr: decoder prefill alloc failed\n");
+        ggml_backend_sched_reset(ctx.sched);
         ggml_free(g);
         return false;
     }
@@ -1270,6 +1272,7 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
     locr_set_threads(ctx);
     if (ggml_backend_sched_graph_compute(ctx.sched, gf) != GGML_STATUS_SUCCESS) {
         fprintf(stderr, "lightonocr: decoder prefill compute failed\n");
+        ggml_backend_sched_reset(ctx.sched);
         ggml_free(g);
         return false;
     }
@@ -1466,7 +1469,10 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
     }
 
     for (int step = 1; step < max_new_tokens && !is_stop(best) && !repeat_guard.stopped(); step++) {
-        if (!kv_ok) break;
+        if (!kv_ok) {
+            ctx.last_truncated = true;
+            break;
+        }
 
         auto t_step_start = std::chrono::steady_clock::now();
         int n_past = ctx.kvc.n_past;
@@ -1482,13 +1488,14 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
             // Cached path: reserved gallocr (no per-step realloc) + sched-free.
             if (!ggml_gallocr_alloc_graph(ctx.decode_galloc, gf2)) {
                 ggml_free(g2);
-                break;
+                return false;
             }
         } else {
             ggml_backend_sched_reset(ctx.sched);
             if (!ggml_backend_sched_alloc_graph(ctx.sched, gf2)) {
+                ggml_backend_sched_reset(ctx.sched);
                 ggml_free(g2);
-                break;
+                return false;
             }
         }
 
@@ -1501,8 +1508,9 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         ggml_status st = ctx.decode_galloc ? ggml_backend_graph_compute(ctx.backend, gf2)
                                            : ggml_backend_sched_graph_compute(ctx.sched, gf2);
         if (st != GGML_STATUS_SUCCESS) {
+            if (!ctx.decode_galloc) ggml_backend_sched_reset(ctx.sched);
             ggml_free(g2);
-            break;
+            return false;
         }
 
         ggml_backend_tensor_get(ggml_graph_get_tensor(gf2, "last_logits"), logits_data.data(), 0, V * sizeof(float));
@@ -1568,7 +1576,10 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
 // ---------------------------------------------------------------------------
 
 std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int height, int channels, int max_tokens) {
-    if (ctx.m.profile3 && (!pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4)))
+    ctx.recognition_failed = true;
+    ctx.last_truncated = false;
+    ctx.char_confidences.clear();
+    if (!pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4))
         return "";
     const bool bench = ctx.bench;
     auto t_total = std::chrono::steady_clock::now();
@@ -1707,6 +1718,7 @@ std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int 
     std::string gen_text;
     if (!run_decoder_prefill(ctx, proj_out, n_image_tokens, max_tokens, gen_text)) {
         fprintf(stderr, "lightonocr: decoder failed\n");
+        ctx.char_confidences.clear();
         return "";
     }
     if (bench) {
@@ -1716,15 +1728,18 @@ std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int 
     }
     fprintf(stderr, "lightonocr: generated: %s\n", gen_text.c_str());
 
-    ctx.last_text = gen_text;
-    return ctx.last_text;
+    ctx.recognition_failed = false;
+    return gen_text;
 }
 
 std::string recognize_file(context & ctx, const char * image_path, int max_tokens) {
     int w, h, ch;
-    unsigned char * data = stbi_load(image_path, &w, &h, &ch, 3);
+    unsigned char * data = image_path ? stbi_load(image_path, &w, &h, &ch, 3) : nullptr;
     if (!data) {
-        fprintf(stderr, "lightonocr: cannot load %s\n", image_path);
+        fprintf(stderr, "lightonocr: cannot load %s\n", image_path ? image_path : "(null image path)");
+        ctx.recognition_failed = true;
+        ctx.last_truncated = false;
+        ctx.char_confidences.clear();
         return "";
     }
     auto result = recognize_raw(ctx, data, w, h, 3, max_tokens);
@@ -1772,15 +1787,19 @@ extern "C" int lightonocr_last_truncated(const lightonocr_context * c) {
 
 extern "C" const char * lightonocr_recognize_raw(lightonocr_context * c, const uint8_t * pixels, int width, int height,
                                                  int channels, int * out_len) {
+    if (out_len) *out_len = 0;
     if (!c) return nullptr;
     c->ctx.last_text = lightonocr::recognize_raw(c->ctx, pixels, width, height, channels, c->max_tokens);
+    if (c->ctx.recognition_failed) return nullptr;
     if (out_len) *out_len = (int)c->ctx.last_text.size();
     return c->ctx.last_text.c_str();
 }
 
 extern "C" const char * lightonocr_recognize_file(lightonocr_context * c, const char * image_path, int * out_len) {
-    if (!c || !image_path) return nullptr;
+    if (out_len) *out_len = 0;
+    if (!c) return nullptr;
     c->ctx.last_text = lightonocr::recognize_file(c->ctx, image_path, c->max_tokens);
+    if (c->ctx.recognition_failed) return nullptr;
     if (out_len) *out_len = (int)c->ctx.last_text.size();
     return c->ctx.last_text.c_str();
 }
