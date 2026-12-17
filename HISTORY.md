@@ -2,7 +2,7 @@
 
 - Enabled the audited raster, prompt and greedy decoding behavior for InternVL2-1B and selected the pinned Q8_0 model for the standard alias. The explicit Q4_K alias remains available.
 - Enabled bicubic RGB preprocessing and upstream-style greedy decoding for GLM-OCR. The historical trigram suppression remains selectable for subtitle OCR.
-- Propagated OvisOCR2 and Qwen3.5 OCR validation and initialization failures through the OCR pipeline error API.
+- Propagated OvisOCR2 and Qwen3.5 OCR validation and initialization failures through the OCR pipeline error API. Qwen3.5 ordered stages reload the model when the selected GGUF path changes.
 
 ## 16 December 2026 — VLM runtime audit and restored reference evidence
 
