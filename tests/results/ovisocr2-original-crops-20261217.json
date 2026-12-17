@@ -5,6 +5,10 @@
   "upstream_backend": "Kaggle CPU",
   "upstream_dtype": "float32",
   "upstream_cap": 1536,
+  "current_native_source": "2a25ba7e6",
+  "current_native_model_revision": "b7229e46f31bcf342d0999966bae8a03bf02bb07",
+  "current_native_backend": "Kaggle CPU",
+  "current_native_cap": 1536,
   "crops": [
     {
       "box": [60, 60, 540, 540],
@@ -19,7 +23,11 @@
       "historical_native_html_rows": 187,
       "historical_native_distinct_html_rows": 8,
       "historical_native_seconds": 974.475,
-      "historical_native_output_sha256": "475936d5b083d59954cd320972124225a8746c94ee7acdf0e99ea2db07add444"
+      "historical_native_output_sha256": "475936d5b083d59954cd320972124225a8746c94ee7acdf0e99ea2db07add444",
+      "current_native_html_rows": 4,
+      "current_native_distinct_html_rows": 4,
+      "current_native_seconds": 40.2,
+      "current_native_output_sha256": "352a48018bf8a219d3f24f1a5791c1ae8a4744c00f1ae1e6f1a0910e3a5b87f7"
     },
     {
       "box": [60, 60, 764, 764],
@@ -34,7 +42,11 @@
       "historical_native_html_rows": 127,
       "historical_native_distinct_html_rows": 13,
       "historical_native_seconds": 900.495,
-      "historical_native_output_sha256": "f9502bf5c0fe243ac5745c81c797ba9e91419d6eed5aeba2140166425dc1c00f"
+      "historical_native_output_sha256": "f9502bf5c0fe243ac5745c81c797ba9e91419d6eed5aeba2140166425dc1c00f",
+      "current_native_html_rows": 6,
+      "current_native_distinct_html_rows": 6,
+      "current_native_seconds": 88.4,
+      "current_native_output_sha256": "b6c70bb97dc10861617d983055af442028204675a569bee18efaaf721077b7df"
     }
   ]
 }
