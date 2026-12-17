@@ -4,6 +4,7 @@
 - Enabled bicubic RGB preprocessing and upstream-style greedy decoding for GLM-OCR. The historical trigram suppression remains selectable for subtitle OCR.
 - Propagated OvisOCR2 and Qwen3.5 OCR validation and initialization failures through the OCR pipeline error API. Qwen3.5 ordered stages reload the model when the selected GGUF path changes.
 - Propagated LightOnOCR allocation and compute failures through the OCR API. The portable hosted build and model-free pipeline controls passed at `4ca33916`.
+- Verified the Qwen3-VL cache modes on a physical Vulkan T4 and replayed the two original OvisOCR2 cutouts. The exact PP-OCRv6 training-to-export check remains blocked on folded tensor provenance.
 
 ## 16 December 2026 — VLM runtime audit and restored reference evidence
 

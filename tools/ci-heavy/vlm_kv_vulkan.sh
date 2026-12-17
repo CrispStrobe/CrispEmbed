@@ -10,20 +10,11 @@ filename=qwen3-vl-2b-q4_k.gguf
 model=$scratch/$filename
 page=tests/regression/images/cc0/simple_table.jpg
 
-if [[ ${1:-} == --install-mesa ]]; then
-    sudo apt-get update -qq
-    sudo apt-get install -y --no-install-recommends glslc glslang-tools libvulkan-dev \
-        mesa-vulkan-drivers spirv-headers vulkan-tools
-    # ggml skips CPU devices during automatic device selection.
-    export GGML_VK_VISIBLE_DEVICES=0
-    export GGML_VK_ALLOW_GRAPHICS_QUEUE=1
-fi
-
 git rev-parse HEAD > "$out/source.txt"
 git ls-tree HEAD ggml >> "$out/source.txt"
 sha256sum "$page" > "$out/input.sha256"
 vulkaninfo --summary > "$out/vulkaninfo.txt" 2>&1
-if [[ ${1:-} != --install-mesa ]] && ! grep -Eq 'PHYSICAL_DEVICE_TYPE_(DISCRETE_GPU|INTEGRATED_GPU)' "$out/vulkaninfo.txt"; then
+if ! grep -Eq 'PHYSICAL_DEVICE_TYPE_(DISCRETE_GPU|INTEGRATED_GPU)' "$out/vulkaninfo.txt"; then
     echo "No physical Vulkan GPU was reported" >&2
     exit 1
 fi

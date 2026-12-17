@@ -1,0 +1,26 @@
+{
+  "source_commit": "3e7f2e693ace46dd946eb6f60a457f44bb6ab0f3",
+  "ggml_commit": "39cc9aced3560ade22f5086e2681e43484061894",
+  "worker": "Colab",
+  "physical_device": "NVIDIA Tesla T4",
+  "driver_version": "580.82.07",
+  "graphics_loader": "NVIDIA EGL ICD",
+  "model_revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
+  "model_sha256": "3651e80aa17d973fe2b12e234eba0f5e3735e2dfc9983448b9a8c4badf3c7de7",
+  "image": "tests/regression/images/cc0/simple_table.jpg",
+  "image_sha256": "c3ade02d88e72d88b8c4c37271e906e3b02380732b138efd0ff9bba8a41e4ed8",
+  "generation_cap": 64,
+  "kv_reserved_rows": 161,
+  "kv_backend": "Vulkan0",
+  "columns": ["kv_type", "cache_mib", "decode_ms", "decode_steps", "trimmed_decoded_text_sha256"],
+  "cases": [
+    ["f16", 17.6, 1106, 63, "31771ac9d51752d485f41b70c47c11128f70a4b685cc7202195665a4e29c89eb"],
+    ["q8_0", 9.4, 993, 63, "31771ac9d51752d485f41b70c47c11128f70a4b685cc7202195665a4e29c89eb"],
+    ["q4_0", 5.0, 994, 63, "ef9e6cb1dd7d334fa10d1d63634344102185a77f6360513a7489652235206204"]
+  ],
+  "physical_replay_passed": true,
+  "software_controls": [
+    {"actions_run": 50024595298, "result": "Automatic selection skipped the software Vulkan device"},
+    {"actions_run": 50026742447, "result": "Explicit llvmpipe selection hit a scheduler buffer compatibility assertion during F16 prefill"}
+  ]
+}
