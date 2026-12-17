@@ -1,0 +1,31 @@
+{
+  "paddlex_source": "d4505dd6ae878c7ce73d0d35e5dddd57095e625d",
+  "training_sha256": "960cb4aa5276e3ac235b7f671fb8c9a7c1c1423617da0f96da66a33d0ed53f84",
+  "training_bytes": 71528759,
+  "safetensors_revision": "6f2d2d51b4b4226d7a2329a02f416f4994106f3a",
+  "safetensors_sha256": "cc3892aba0fbd89afbf6a76d8b7817bb58802668be7a1384ca761ce65612f3f7",
+  "safetensors_bytes": 4474264,
+  "worker": {
+    "backend": "Kaggle CPU",
+    "version": 2,
+    "paddle": "3.3.1",
+    "numpy": "1.26.4"
+  },
+  "worker_script_sha256": "3efff6205fd29d2f2e0bd680c9da9d162d7541f735b7daa4c3bdd9aa66e5888c",
+  "full_ledger_sha256": "fd98436a7888b30250ed9df0ef03208614fe73e781b0d7b77c2996351b921da4",
+  "loaded_training_parameters": 290,
+  "official_training_only_exclusions": 84,
+  "expected_target_tensors": 150,
+  "actual_target_tensors": 150,
+  "missing_keys": [],
+  "extra_keys": [],
+  "byte_exact": 140,
+  "non_folded_byte_exact": 136,
+  "non_folded_total": 136,
+  "folded_byte_exact": 4,
+  "folded_total": 14,
+  "worst_folded_max_absolute_difference": 3.5762786865234375e-7,
+  "forwards": 0,
+  "regenerated_models": 0,
+  "passed_exact_gate": false
+}
