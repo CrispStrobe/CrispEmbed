@@ -21,6 +21,14 @@
   "physical_replay_passed": true,
   "software_controls": [
     {"actions_run": 50024595298, "result": "Automatic selection skipped the software Vulkan device"},
-    {"actions_run": 50026742447, "result": "Explicit llvmpipe selection hit a scheduler buffer compatibility assertion during F16 prefill"}
+    {"actions_run": 50026742447, "result": "Explicit llvmpipe selection hit a scheduler buffer compatibility assertion during F16 prefill"},
+    {
+      "actions_run": 50035386556,
+      "source_commit": "701cc2c1e10c360c4b33098ca52f8498a1fedfd9",
+      "result": "Explicit llvmpipe selection identified l.embed_tokens.weight as unsupported and fell back to CPU before uploading weights",
+      "decode_steps": 63,
+      "decoded_output_sha256": "0b85154815618d4f400f4f56681a2e04e450eca6d7272db80a6ce2d879cf1f0c",
+      "output_matches_original_cpu_control": true
+    }
   ]
 }
