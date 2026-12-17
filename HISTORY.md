@@ -7,6 +7,7 @@
 - Verified the Qwen3-VL cache modes on a physical Vulkan T4 and replayed the two original OvisOCR2 cutouts. The exact PP-OCRv6 training-to-export check remains blocked on folded tensor provenance.
 - Fixed the Qwen Vulkan scheduler abort on devices with incompatible weight tensor limits by selecting CPU before loading weights. The shared six-page CLI comparison measured 1.85% mean CER for GLM-OCR Q8_0 and 3.37% for Qwen3-VL-2B Q4_K at 1 MP.
 - Completed the fresh hosted InternVL2-1B stage/logit comparison against the pinned upstream F32 remote code with identical tiles, prompt IDs and decode prefixes. F16 and Q8_0 decoded token IDs/text exactly on both bounded pages, while strict stage parity diverged from `vis_layer_0_t0` (full [receipt](tests/results/vlm-runtime-internvl2-fresh-20261217.json)); exact-erf GELU is the next gated A/B.
+- Isolated the legacy tanh GELU approximation with the default-off `CRISPEMBED_INTERNVL2_GELU_ERF` arm and a converted F32 GGUF. On `simple_table`, exact-erf GELU removes all `cos_min < 0.999` stages for F32 and F16 (worst `llm_output_norm` max abs 0.0217/0.0325; logits max abs 0.00020) and leaves only Q8 quantization residual; decoded IDs/text remain exact. [GELU A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-20261217.json).
 
 ## 16 December 2026 — VLM runtime audit and restored reference evidence
 

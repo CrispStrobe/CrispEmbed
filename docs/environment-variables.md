@@ -373,9 +373,11 @@ generation bound and periodic-loop guard still apply. Set
 For InternVL2-1B the default document path applies the upstream Pillow raster,
 Hermes-2 OCR prompt and greedy decoding. Each of `CRISPEMBED_INTERNVL2_PIL_RESIZE`,
 `CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` and `CRISPEMBED_INTERNVL2_GREEDY` can
-be set to `0` to replay its legacy behavior. The `internvl2-1b` registry alias
-selects Q8_0. The explicit `internvl2-1b-q4_k` alias resolves existing cached
-Q4_K files.
+be set to `0` to replay its legacy behavior. `CRISPEMBED_INTERNVL2_GELU_ERF=1`
+opts into exact-erf GELU in the vision MLP/projector (upstream behavior); the
+legacy tanh approximation remains default-off pending promotion. The
+`internvl2-1b` registry alias selects Q8_0. The explicit `internvl2-1b-q4_k`
+alias resolves existing cached Q4_K files.
 
 ### Other OCR engines
 
