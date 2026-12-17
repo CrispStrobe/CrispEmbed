@@ -26,6 +26,10 @@ The [whole-page replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/5
 passed at `b02fe112` with the production-default Q8-head recognizer. The
 three-line page matched exactly across three detected regions. The receipt
 retained 42 regions and 2.21% character error.
+The [ordered-stage replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50047877615)
+also passed at `a47dc32d`. A three-stage chain used a valid recognizer, a
+missing recognizer, and the valid recognizer again. The middle stage produced
+zero text and the last stage recovered the exact original page text.
 
 ## Original qualification
 
