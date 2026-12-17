@@ -41,8 +41,8 @@ Smallest competitive VLM for OCR — ideal for edge, mobile, and WASM deployment
 | File | Size | Compression | Notes |
 |------|------|-------------|-------|
 | `internvl2-1b-f16.gguf` | 2.3 GB | 1x | Full precision |
-| `internvl2-1b-q8_0.gguf` | 955 MB | 2.4x | Good quality |
-| `internvl2-1b-q4_k.gguf` | ~600 MB | ~4x | Smallest, vision Q8_0 floor |
+| `internvl2-1b-q8_0.gguf` | 1.005 GB | 2.3x | Default CrispEmbed alias |
+| `internvl2-1b-q4_k.gguf` | 758 MB | 3.0x | Explicit compact alias, lower OCR accuracy on the matched German prose and table controls |
 
 ## Parity Verification
 

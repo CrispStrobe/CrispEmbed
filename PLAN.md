@@ -1,4 +1,11 @@
-# CrispEmbed plan — open work (updated 3 December 2026)
+# CrispEmbed plan — open work
+
+## VLM runtime defaults — 17 December 2026
+
+- **InternVL2-1B:** the audit candidate uses the upstream Pillow raster, Hermes-2 default OCR prompt and unsuppressed greedy decode for the identified 1B checkpoint. Its `internvl2-1b` alias selects the pinned Q8_0 artifact. On the matched German and table controls, Q8_0 CER was .1221 and .0219 versus .3699 and .2713 for Q4_K. The compact file remains available as `internvl2-1b-q4_k`. The decode cap and exact-cycle guard still apply.
+- **GLM-OCR:** use torch-compatible bicubic for RGB and unsuppressed greedy decoding with the existing 1 MP budget. The matched F16 control restored normalized upstream table text and zero CER. The published Q8_0 default and the Japanese subtitle suppression override need decoded consumer coverage.
+- **Validation:** the [portable native run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50004316676) passed the seven model-free controls and compiled the CLI at `a12f7ead`. The separate [pipeline-status run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50005118957) covers the typed errors for invalid OvisOCR2 and Qwen3.5 OCR stages at `e3e2068d`.
+- **Remaining evidence:** the no-switch CLI panel covers the six InternVL2 pages and the GLM table and Japanese controls. The LightOnOCR-2 native F16 and Q4_K replay targets the exact table and form source images from the upstream run. Hardware Vulkan replay, the original OvisOCR2 cutout and the external PP-OCRv6 checkpoint remain open. OvisOCR2's F16 consumer still uses its existing profile gates and larger patch budgets retain their separate qualification.
 
 ## VLM runtime audit — 16 December 2026
 
