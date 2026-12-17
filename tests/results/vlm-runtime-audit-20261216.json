@@ -125,5 +125,17 @@
       { "kv": "q4_0", "prefill_ms": 123, "decode_ms": 2267, "steps": 252, "vram_peak_mib": 1803, "cer": 0.0635, "edits_from_f16": 33 }
     ],
     "limitations": "One synthetic table, three sequential fresh CLI processes, and no warmup for the first process. The CUDA backend owned the cache in all arms. The result does not qualify Vulkan or a default change."
+  },
+  "lightonocr2_bf16_cpu_reference": {
+    "upstream_revision": "be7c41313c30e940fe5571de59e5fabc779e00c8",
+    "transformers": "5.5.4",
+    "page_deadline_s": 720,
+    "rows": [
+      { "page": "English form scan", "selection": "author sampling", "tokens": 711, "stop": "deadline" },
+      { "page": "Table", "selection": "author sampling", "tokens": 543, "stop": "deadline" },
+      { "page": "English form scan", "selection": "greedy", "tokens": 776, "stop": "deadline" },
+      { "page": "Table", "selection": "greedy", "tokens": 572, "stop": "deadline" }
+    ],
+    "limitations": "Every request reached its deadline. These partial outputs do not establish original/native decoded parity."
   }
 }
