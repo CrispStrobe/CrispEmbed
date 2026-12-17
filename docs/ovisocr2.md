@@ -53,9 +53,13 @@ A4 page at the reference size is about 15k patches. Evidence so far:
 
 | Patch count | Native peak VRAM | Reference parity | Status |
 |---|---|---|---|
-| 1024 | pending (A1000 phase 6) | pending (A100 run) | qualified bound |
-| 2048 | pending (A1000 phase 6) | pending (A100 run) | opt-in (`_LARGE_IMAGES`) |
-| 4096 and up | deferred: needs more than 4 GB RAM for local tests | reference CER pending | not qualified |
+| 1024 | 1847 MiB on the A1000 cutout run | The original F32 checkpoint repeated rows on the 900-patch crop. Current native F16 CPU returned four distinct rows with no duplicates. | Qualified bound |
+| 2048 | 2057 MiB on the A1000 cutout run | The original F32 checkpoint repeated rows on the 1936-patch crop. Current native F16 CPU returned six distinct rows with no duplicates. The independent 2048-patch numerical gate remains failed. | Opt-in (`_LARGE_IMAGES`) |
+| 4096 and up | Deferred | Reference CER pending | Unqualified |
+
+The [exact-cutout receipt](../tests/results/ovisocr2-original-crops-20261217.json)
+binds both original crops to their pixel hashes. The A1000 peaks and the
+current CPU text are from separate runs.
 
 Vision attention memory grows with the square of the patch count. With the
 `both` preset on a 4 GB RTX A1000 (Vulkan), the vision compute buffer was

@@ -1,5 +1,23 @@
 # CrispEmbed plan — open work
 
+## OCR model selection after the December audit
+
+These assessments apply to the pinned artifacts and inputs in the linked
+receipts. Character error rate (CER) is lower when recognition is better.
+The corrected InternVL2 and GLM settings are on the audit branch.
+
+| Model | Where it works | Known limits |
+|---|---|---|
+| PaddleOCR-VL 1.8 F16 | General page OCR. The pinned original comparison is exact on four of five fixtures, with a newline difference on the fifth. | The larger F16 artifact and profile-specific long-page behavior matter for deployment. [Qualification](docs/paddleocr-vl.md) |
+| GLM-OCR Q8_0 | Full-page text OCR at the 1 MP default. The corrected CLI transcribed the table and Japanese print controls exactly. | The two corrected-path fixtures do not cover degraded scans or video subtitles. [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
+| LightOnOCR-2 Q4_K | Tables and forms in the matched replay. Exact original table tokens and 2.85% form CER. | Accuracy evidence covers two pages. Bilinear remains the default. [Resize replay](tests/results/lighton2-resize-audit-20261217.json) |
+| PP-OCRv6 tiny | Line OCR and detector-to-recognizer pipelines. The production CPU receipt sample scored 2.21% CER. Windows Vulkan crops also passed. | Tiny lacks Japanese kana coverage. Recognition confidence is unavailable in the production result. The independent Paddle checkpoint provenance gate is open. [CPU qualification](docs/validation/ppocrv6-qualification-20261203/README.md) |
+| Qwen3-VL-2B Q4_K | Usable on the matched table at 1 MP, with 3.50% CER. F16 and Q8_0 KV produced identical text on the short hardware Vulkan fixture. | Full-resolution output on the matched table had 8.97% CER. Use F16 KV where output consistency matters. [Table comparison](tests/results/vlm-runtime-audit-20261216.json) |
+| InternVL2-1B Q8_0 | Compact alternate for clean prose and suitable tables. The corrected default averaged 11.43% CER over six pages. | The degraded scan had 32.78% CER. The legacy Q4_K default averaged 39.95% and is a poor general OCR choice. [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
+| OvisOCR2 F16 | Qualified gated CPU profile at up to 1024 patches. Current native F16 CLI completed both original cutouts without repeated rows. | The 2048-patch mode remains experimental. Tested Q8 and Q4 recipes were rejected. [Profile](docs/ovisocr2.md) and [cutouts](tests/results/ovisocr2-original-crops-20261217.json) |
+| SmolDocling-256M Q8_0 | Lightweight DocTags for clean pages. | Both upstream and native repeated output on the degraded German fixture. Choose a different engine for degraded scans. [Audit](tests/results/vlm-runtime-audit-20261216.json) |
+| OvisOCR3 | Native diagnostic controls pass on the bounded reference lane. | The original plain-OCR quality gate failed. The model remains outside the public consumer aliases. [Handoff](docs/next-agent-handoff.md) |
+
 ## VLM runtime defaults — 17 December 2026
 
 - **InternVL2-1B:** the audit candidate uses the upstream Pillow raster, Hermes-2 default OCR prompt and unsuppressed greedy decode for the identified 1B checkpoint. Its `internvl2-1b` alias selects the pinned Q8_0 artifact. On the matched German and table controls, Q8_0 CER was .1221 and .0219 versus .3699 and .2713 for Q4_K. The compact file remains available as `internvl2-1b-q4_k`. The decode cap and exact-cycle guard still apply.

@@ -184,7 +184,11 @@ static std::string first_unsupported_weight(ggml_backend_t backend, const char *
     if (!path) return {};
     ggml_context * tensors = nullptr;
     gguf_context * meta = gguf_init_from_file(path, { true, &tensors });
-    if (!meta) return {}; // The weight loader reports invalid or missing model files.
+    if (!meta || !tensors) {
+        if (tensors) ggml_free(tensors);
+        if (meta) gguf_free(meta);
+        return {}; // The weight loader reports invalid or missing model files.
+    }
 
     std::string name;
     for (auto * tensor = ggml_get_first_tensor(tensors); tensor; tensor = ggml_get_next_tensor(tensors, tensor)) {
@@ -1684,7 +1688,7 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity, c
     if (!ctx.backend) ctx.backend = ggml_backend_cpu_init();
     // Vulkan can allocate a buffer larger than a shader can address. Once a
     // weight is resident there the scheduler cannot move it to CPU itself.
-    if (std::strncmp(ggml_backend_name(ctx.backend), "Vulkan", 6) == 0) {
+    if (ctx.backend && std::strncmp(ggml_backend_name(ctx.backend), "Vulkan", 6) == 0) {
         auto unsupported = first_unsupported_weight(ctx.backend, gguf_path);
         if (unsupported.empty()) unsupported = first_unsupported_weight(ctx.backend, mmproj_path);
         if (!unsupported.empty()) {
