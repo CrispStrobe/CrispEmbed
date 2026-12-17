@@ -947,9 +947,11 @@ static void test_unified_failure_status() {
           "next invalid request replaces the previous failure");
     crispembed_ocr_pipeline_free(ctx);
 
-    for (const auto & [engine, name] : { std::pair{ 11, "LightOnOCR" }, std::pair{ 21, "OvisOCR2" } }) {
+    for (const auto & [engine, name] : { std::pair{ 11, "LightOnOCR" }, std::pair{ 16, "PP-OCRv6 detector" },
+                                       std::pair{ 21, "OvisOCR2" } }) {
         crispembed_ocr_stage model_stage = stage;
         model_stage.engine = engine;
+        if (engine == 16) model_stage.model_b = "missing-ocr-recognizer-fixture.gguf";
         ctx = crispembed_ocr_pipeline_init_stages(0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
                                                   &model_stage, 1, 1);
         CHECK(ctx != nullptr, "model failure fixture initializes lazily");

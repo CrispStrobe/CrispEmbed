@@ -1156,7 +1156,9 @@ void free(context * c) {
     delete c;
 }
 
-std::vector<box> detect_raw(context * c, const uint8_t * px, int w, int h, int channels, float threshold) {
+static std::vector<box> detect_raw_impl(context * c, const uint8_t * px, int w, int h, int channels, float threshold,
+                                        bool & ok) {
+    ok = false;
     if (!c || !px) return {};
     const bool bench = core_env::on("CRISPEMBED_PPOCRV6_DET_BENCH");
     const detprof::report prof_report;
@@ -1222,6 +1224,7 @@ std::vector<box> detect_raw(context * c, const uint8_t * px, int w, int h, int c
                         ms(started, preprocessed), ms(preprocessed, graph_finished),
                         ms(started, std::chrono::steady_clock::now()), out.size());
             }
+            ok = true;
             return out;
         }
         fprintf(stderr, "ppocrv6-det: graph probability map is diagnostic-only; using CPU reference\n");
@@ -1310,6 +1313,7 @@ std::vector<box> detect_raw(context * c, const uint8_t * px, int w, int h, int c
                     ms(started, preprocessed), ms(preprocessed, graph_finished),
                     ms(started, std::chrono::steady_clock::now()), out.size());
         }
+        ok = true;
         return out;
     }
     std::vector<std::vector<float>> fused(4);
@@ -1421,7 +1425,13 @@ std::vector<box> detect_raw(context * c, const uint8_t * px, int w, int h, int c
                 ms(started, preprocessed), ms(preprocessed, graph_finished),
                 ms(started, std::chrono::steady_clock::now()), out.size());
     }
+    ok = true;
     return out;
+}
+
+std::vector<box> detect_raw(context * c, const uint8_t * px, int w, int h, int channels, float threshold) {
+    bool ok;
+    return detect_raw_impl(c, px, w, h, channels, threshold, ok);
 }
 
 const float * last_probability(const context * c, int * height, int * width) {
@@ -1439,10 +1449,9 @@ const float * last_stage(const context * c, const char * name, size_t * n) {
     return it->second.data();
 }
 
-std::vector<box> detect_file(context * c, const char * path, float threshold) {
-    int w, h, ch;
-    auto * p = stbi_load(path, &w, &h, &ch, 3);
-    if (!p) return {};
+std::vector<box> detect_page(context * c, const uint8_t * p, int w, int h, float threshold, bool & ok) {
+    ok = false;
+    if (!c || !p || w <= 0 || h <= 0) return {};
     float scale = std::min(1.0f, 960.0f / float(std::max(w, h)));
     int rw = std::max(32, int(std::floor(w * scale / 32.0f + 0.5f)) * 32);
     int rh = std::max(32, int(std::floor(h * scale / 32.0f + 0.5f)) * 32);
@@ -1460,7 +1469,7 @@ std::vector<box> detect_file(context * c, const char * path, float threshold) {
                 resized[((size_t)y * rw + x) * 3 + ch] = (uint8_t)std::clamp(a * (1 - wy) + b * wy, 0.0f, 255.0f);
             }
         }
-    auto r = detect_raw(c, resized.data(), rw, rh, 3, threshold);
+    auto r = detect_raw_impl(c, resized.data(), rw, rh, 3, threshold, ok);
     for (auto & b : r) {
         b.x *= float(w) / rw;
         b.w *= float(w) / rw;
@@ -1471,6 +1480,15 @@ std::vector<box> detect_file(context * c, const char * path, float threshold) {
             b.qy[i] *= float(h) / rh;
         }
     }
+    return r;
+}
+
+std::vector<box> detect_file(context * c, const char * path, float threshold) {
+    int w, h, ch;
+    auto * p = stbi_load(path, &w, &h, &ch, 3);
+    if (!p) return {};
+    bool ok;
+    auto r = detect_page(c, p, w, h, threshold, ok);
     stbi_image_free(p);
     return r;
 }

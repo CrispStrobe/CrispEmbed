@@ -337,6 +337,7 @@ struct context {
     ppocrv6_det::context * ppdet = nullptr;         // PP-OCRv6 detector
     ppocrv6_ocr_context * pprec = nullptr;          // PP-OCRv6 recognizer
     pplcnet_orientation::context * ppori = nullptr; // optional PP-LCNet line orientation
+    std::string ppdet_path, pprec_path, ppori_path;
     easyocr_pipeline::context * easy = nullptr;     // DBNet detection + EasyOCR CRNN recognition
     layout_detect::context * layout = nullptr;      // optional document layout
     table_parse_context * table = nullptr;
@@ -691,17 +692,38 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         const bool ppocr_bench = core_env::on("CRISPEMBED_PPOCRV6_BENCH");
         const auto ppocr_started = std::chrono::steady_clock::now();
         if (st.model_a.empty() || st.model_b.empty()) {
-            fprintf(stderr, "ocr_orchestrator: ppocrv6 stage missing models (model_a=det, model_b=rec)\n");
+            ctx->stage_error = "PP-OCRv6 requires detector and recognizer models";
             return {};
         }
-        if (!ctx->ppdet) ctx->ppdet = ppocrv6_det::init(st.model_a.c_str(), ctx->n_threads);
-        if (!ctx->ppdet) return {};
+        int w = pw, h = ph;
+        std::vector<uint8_t> owned;
+        const unsigned char * rgb = px;
+        if (!rgb) {
+            int channels = 0;
+            auto * loaded = stbi_load(path, &w, &h, &channels, 3);
+            if (loaded) {
+                owned.assign(loaded, loaded + (size_t)w * h * 3);
+                stbi_image_free(loaded);
+                rgb = owned.data();
+            }
+        }
+        if (!rgb || w <= 0 || h <= 0) {
+            ctx->stage_error = "PP-OCRv6 could not decode the OCR page";
+            return {};
+        }
+        if (ctx->ppdet && ctx->ppdet_path != st.model_a) {
+            ppocrv6_det::free(ctx->ppdet);
+            ctx->ppdet = nullptr;
+        }
+        if (!ctx->ppdet) {
+            ctx->ppdet = ppocrv6_det::init(st.model_a.c_str(), ctx->n_threads);
+            if (!ctx->ppdet) {
+                ctx->stage_error = "PP-OCRv6 detector initialization failed";
+                return {};
+            }
+            ctx->ppdet_path = st.model_a;
+        }
         const auto ppocr_det_loaded = std::chrono::steady_clock::now();
-        // PP-OCRv6's official predictor applies resize_long=960/max-side and
-        // rounds dimensions to a 32-pixel grid before inference.  Do not use
-        // detect_raw here: the routed C API has the original page pixels, and
-        // bypassing this geometry produces a different probability map and
-        // materially different region counts on large fixtures.
         //
         // Detection deliberately runs BEFORE the recognizer loads: the
         // detector is a cheap CPU load (~3 ms), and the box count is the one
@@ -709,8 +731,18 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         // for itself (T5). Measured one-shot: 3 boxes -> CPU wins (1.86 s vs
         // 2.04-2.17 s); 47 boxes -> Metal wins (8.1 s vs 14.0 s). Crossover
         // at ~175 ms/crop CPU-minus-Metal against the 1.1 s init: ~6-8 boxes.
-        auto boxes = ppocrv6_det::detect_file(ctx->ppdet, path, std::min(st.params.det_prob_threshold, 0.2f));
+        bool detected;
+        auto boxes = ppocrv6_det::detect_page(ctx->ppdet, rgb, w, h, std::min(st.params.det_prob_threshold, 0.2f),
+                                             detected);
+        if (!detected) {
+            ctx->stage_error = "PP-OCRv6 page detection failed";
+            return {};
+        }
         const auto ppocr_detect_done = std::chrono::steady_clock::now();
+        if (ctx->pprec && ctx->pprec_path != st.model_b) {
+            ppocrv6_ocr_free(ctx->pprec);
+            ctx->pprec = nullptr;
+        }
         if (!ctx->pprec && core_env::on("CRISPEMBED_PPOCRV6_ONESHOT") &&
             !core_env::on("CRISPEMBED_PPOCRV6_FORCE_CPU")) {
             int cpu_max_regions = 8;
@@ -720,18 +752,37 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             }
             if ((int)boxes.size() <= cpu_max_regions) set_env_if_unset("CRISPEMBED_PPOCRV6_FORCE_CPU", "1");
         }
-        if (!ctx->pprec) ctx->pprec = ppocrv6_ocr_init(st.model_b.c_str(), ctx->n_threads);
-        if (!ctx->ppori && !st.model_c.empty())
+        if (!ctx->pprec) {
+            ctx->pprec = ppocrv6_ocr_init(st.model_b.c_str(), ctx->n_threads);
+            if (!ctx->pprec) {
+                ctx->stage_error = "PP-OCRv6 recognizer initialization failed";
+                return {};
+            }
+            ctx->pprec_path = st.model_b;
+        }
+        if (ctx->ppori && ctx->ppori_path != st.model_c) {
+            pplcnet_orientation::free(ctx->ppori);
+            ctx->ppori = nullptr;
+        }
+        if (!ctx->ppori && !st.model_c.empty()) {
             ctx->ppori = pplcnet_orientation::init(st.model_c.c_str(), ctx->n_threads);
+            if (!ctx->ppori) {
+                ctx->stage_error = "PP-OCRv6 line orientation model initialization failed";
+                return {};
+            }
+            ctx->ppori_path = st.model_c;
+        }
         const auto ppocr_load_done = std::chrono::steady_clock::now();
-        if (!ctx->pprec) return {};
         if (ppocr_bench) {
             const auto ms = [](auto a, auto b) { return std::chrono::duration<double, std::milli>(b - a).count(); };
             fprintf(stderr, "[ppocrv6-load-bench] detector=%.1f ms recognizer+orientation=%.1f ms total=%.1f ms\n",
                     ms(ppocr_started, ppocr_det_loaded), ms(ppocr_detect_done, ppocr_load_done),
                     ms(ppocr_started, ppocr_det_loaded) + ms(ppocr_detect_done, ppocr_load_done));
         }
-        if (boxes.empty()) return {};
+        if (boxes.empty()) {
+            ctx->stage_outcome = recognition_outcome::success;
+            return {};
+        }
         if (core_env::on("CRISPEMBED_PPOCRV6_GRAPH_ACCEPT")) {
             int max_graph_regions = 8;
             if (const char * limit = std::getenv("CRISPEMBED_PPOCRV6_GRAPH_MAX_REGIONS")) {
@@ -749,17 +800,6 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         } else {
             ppocrv6_ocr_set_graph_accept(ctx->pprec, -1);
         }
-        int w = pw, h = ph;
-        std::vector<uint8_t> owned;
-        const unsigned char * rgb = px;
-        if (!rgb) {
-            int c = 0;
-            rgb = stbi_load(path, &w, &h, &c, 3);
-            owned.assign(rgb, rgb ? rgb + (size_t)w * h * 3 : nullptr);
-            if (rgb) stbi_image_free((void *)rgb);
-            rgb = owned.data();
-        }
-        if (!rgb || w <= 0 || h <= 0) return {};
         std::vector<ocr_pipeline::ocr_result> results;
         std::vector<int> model_widths;
         std::vector<std::vector<uint8_t>> crops;
@@ -826,16 +866,24 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         const auto recognize_started = std::chrono::steady_clock::now();
         const bool rec_probability = core_env::on("CRISPEMBED_PPOCRV6_REC_CONFIDENCE");
         std::vector<float> batch_probabilities(rec_probability ? crops.size() : 0, -1.0f);
+        const int crop_count = (int)crops.size();
+        const std::vector<int> channels(crops.size(), 3);
+        int completed = 0;
         if (rec_probability) {
-            ppocrv6_ocr_recognize_raw_batch_with_confidence(
+            completed = ppocrv6_ocr_recognize_raw_batch_with_confidence(
                 ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(),
-                std::vector<int>(crops.size(), 3).data(), (int)crops.size(), batch_outputs.data(),
+                channels.data(), crop_count, batch_outputs.data(),
                 batch_capacities.data(), batch_lengths.data(), batch_probabilities.data());
         } else {
-            ppocrv6_ocr_recognize_raw_batch(ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(),
-                                            std::vector<int>(crops.size(), 3).data(), (int)crops.size(),
-                                            batch_outputs.data(), batch_capacities.data(), batch_lengths.data());
+            completed = ppocrv6_ocr_recognize_raw_batch(
+                ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(), channels.data(), crop_count,
+                batch_outputs.data(), batch_capacities.data(), batch_lengths.data());
         }
+        if (crop_count == 0 || completed != crop_count) {
+            ctx->stage_error = "PP-OCRv6 could not recognize all valid page crops";
+            return {};
+        }
+        ctx->stage_outcome = recognition_outcome::success;
         recognize_ms +=
             std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - recognize_started).count();
         for (size_t i = 0; i < crops.size(); ++i) {
