@@ -19,6 +19,20 @@
     ["q4_0", 5.0, 994, 63, "ef9e6cb1dd7d334fa10d1d63634344102185a77f6360513a7489652235206204"]
   ],
   "physical_replay_passed": true,
+  "larger_table_replay": {
+    "source_commit": "9ed4e250cd812fd9a099cb1733bdc0a68bdd1beb",
+    "image_sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+    "input_dimensions": [1654, 2339],
+    "spatial_pixel_cap": 400000,
+    "generation_cap": 64,
+    "kv_reserved_rows": 457,
+    "kv_backend": "Vulkan0",
+    "cases": [
+      ["f16", 50.0, 1410, 63, "6fa6edd65180610284b592a0ce4087a00111ae8a0c7514d03fc04a0839008e5e"],
+      ["q8_0", 26.6, 1039, 63, "6fa6edd65180610284b592a0ce4087a00111ae8a0c7514d03fc04a0839008e5e"],
+      ["q4_0", 14.1, 1024, 63, "c9be60c7bf75b25e5aa1a1705e964a1a0482af174c4f0bd85442e776d4ea55f5"]
+    ]
+  },
   "software_controls": [
     {"actions_run": 50024595298, "result": "Automatic selection skipped the software Vulkan device"},
     {"actions_run": 50026742447, "result": "Explicit llvmpipe selection hit a scheduler buffer compatibility assertion during F16 prefill"},
