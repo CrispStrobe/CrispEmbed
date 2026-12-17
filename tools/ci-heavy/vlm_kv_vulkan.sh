@@ -8,8 +8,6 @@ build=$scratch/vlm-kv-vulkan
 revision=acb20ce2bc93007925ef5369e69b36441ca551b2
 filename=qwen3-vl-2b-q4_k.gguf
 model=$scratch/$filename
-page=tests/regression/images/cc0/simple_table.jpg
-
 expected_backend=Vulkan
 types=(f16 q8_0 q4_0)
 if [[ ${1:-} == --verify-mesa-fallback ]]; then
@@ -20,7 +18,9 @@ if [[ ${1:-} == --verify-mesa-fallback ]]; then
     export GGML_VK_ALLOW_GRAPHICS_QUEUE=1
     expected_backend=CPU
     types=(f16)
+    shift
 fi
+page=${1:-tests/regression/images/cc0/simple_table.jpg}
 
 git rev-parse HEAD > "$out/source.txt"
 git ls-tree HEAD ggml >> "$out/source.txt"
