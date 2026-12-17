@@ -1,5 +1,29 @@
 # PP-OCRv6 portable CPU qualification — 3 December 2026
 
+## Whole-page usage
+
+The detector finds text regions on a page. CrispEmbed rectifies the crops,
+applies optional line orientation, runs the recognizer in batches, and assembles
+the regions in reading order. To select the tested tiny pair explicitly:
+
+```sh
+crispembed --ocr-pipeline page.png --ocr-engine ppocrv6 \
+  --ocr-det ppocrv6-tiny-det --ocr-rec ppocrv6-tiny-rec --auto-download
+```
+
+For PDFs, the caller renders a page image for each OCR invocation. Structured
+table and multi-column layout analysis are separate from recognizing the crops.
+The CLI and server select the small pair when PP-OCRv6 is requested without
+model names.
+
+The December follow-up makes detection and cropping use the same page pixels
+and binds each stage to its requested detector, recognizer, and orientation
+models. A failed stage reports a diagnostic to the pipeline so a configured
+fallback can run. A successful detector pass with zero text regions remains a
+valid empty result.
+
+## Original qualification
+
 This bounded lane continues the 24 November tiny stride and Vulkan crop fixes.
 It does not repeat those Windows GPU measurements. Production PCS, OCR weights,
 defaults, original activation archives and existing quality scorers are unchanged.

@@ -18,6 +18,22 @@ The corrected InternVL2 and GLM settings are on the audit branch.
 | SmolDocling-256M Q8_0 | Lightweight DocTags for clean pages. | Both upstream and native repeated output on the degraded German fixture. Choose a different engine for degraded scans. [Audit](tests/results/vlm-runtime-audit-20261216.json) |
 | OvisOCR3 | Native diagnostic controls pass on the bounded reference lane. | The original plain-OCR quality gate failed. The model remains outside the public consumer aliases. [Handoff](docs/next-agent-handoff.md) |
 
+### What the parity checks cover
+
+Stage comparisons exercise particular images, numerical tolerances, weights,
+and backends. Decoded comparisons include the processor, prompt, generation
+settings, and output handling. The December default audit used both kinds of
+evidence. Complete stage reruns for all current artifacts remain open.
+
+| Model | Retained evidence and coverage limit |
+|---|---|
+| PaddleOCR-VL 1.8 | `crispembed-diff` across vision and decoder stages and an original decoded comparison. Some late vision layers exceed the strict absolute tolerance. |
+| OvisOCR2 / OvisOCR3 | Frozen stage arms and paired decoded replays against the original. OvisOCR2's 2048-patch numerical gate remains failed. OvisOCR3 F16 reproduces the upstream two-column loop. The inventory table's plain-text CER includes Markdown separators in the original response. Removing those separators and collapsing whitespace gives the expected inventory text. |
+| PP-OCRv6 tiny | Stage and actual graph comparisons against the pinned safetensors reference and native full-page checks. The independent full Paddle-backbone checkpoint identity is still open. |
+| Qwen3-VL-2B / InternVL2-1B | Historical F16 stage comparisons and current decoded checks on the selected defaults. Build, model, and fixture scope varies by receipt. |
+| GLM-OCR | Historical vision-stage comparisons and current decoded tests on the corrected Q8_0 alias. A fresh end-to-end stage matrix for the new default across backends remains open. |
+| LightOnOCR-2 / SmolDocling | Current comparison covers decoded text or token outputs. Historical dumps and partial tensor checks leave complete parity for the current preprocessing and generation paths open. |
+
 ## VLM runtime defaults — 17 December 2026
 
 - **InternVL2-1B:** the audit candidate uses the upstream Pillow raster, Hermes-2 default OCR prompt and unsuppressed greedy decode for the identified 1B checkpoint. Its `internvl2-1b` alias selects the pinned Q8_0 artifact. On the matched German and table controls, Q8_0 CER was .1221 and .0219 versus .3699 and .2713 for Q4_K. The compact file remains available as `internvl2-1b-q4_k`. The decode cap and exact-cycle guard still apply.
