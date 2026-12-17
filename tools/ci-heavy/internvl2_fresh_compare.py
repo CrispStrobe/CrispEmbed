@@ -166,7 +166,7 @@ def ensure_sources(scratch):
         sha = sha256_file(path)
         if sha != spec["sha256"]:
             raise SystemExit(f"{name} GGUF {sha} != pinned {spec['sha256']}")
-        ggufs[name] = {"path": str(path), "sha256": sha, "revision": GGUF_REVISION,
+        ggufs[name] = {"path": str(path), "file": spec["file"], "sha256": sha, "revision": GGUF_REVISION,
                        "repository": GGUF_REPO, "bytes": path.stat().st_size}
     return str(model_dir), ggufs
 
@@ -234,7 +234,7 @@ def main(argv=None):
         "upstream": {"repository": MODEL, "revision": MODEL_REVISION, "weights_sha256": WEIGHTS_SHA256},
         "gguf_repository": GGUF_REPO,
         "gguf_revision": GGUF_REVISION,
-        "variants": {k: {"filename": v["file"], "sha256": v["sha256"], "bytes": v["bytes"]}
+        "variants": {k: {kk: vv for kk, vv in v.items() if kk in ("file", "sha256", "bytes")}
                      for k, v in ggufs.items()},
         "build_mode": os.environ.get("CRISPEMBED_BUILD_MODE", "portable"),
         "threads": args.threads,
@@ -341,7 +341,7 @@ def main(argv=None):
                               else min(len(native["generate_ids"]), len(upstream_result["completion_ids"])))
             case["variants"][vname] = {
                 "status": "ok",
-                "gguf": vinfo,
+                "gguf": {kk: vv for kk, vv in vinfo.items() if kk != "path"},
                 "run": {k: v for k, v in nr.items() if k != "stdout"},
                 "native": {
                     "n_tiles": native["n_tiles"],
