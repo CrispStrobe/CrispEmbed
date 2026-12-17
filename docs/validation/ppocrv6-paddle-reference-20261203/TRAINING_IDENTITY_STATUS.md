@@ -63,6 +63,14 @@ The largest absolute difference is 3.58e-7. The exact qualification gate remains
 failed. The retained deployment mismatch and current production default are
 unaffected. [Run identity and counts](../../../tests/results/ppocrv6-training-correspondence-20261217.json)
 
+An independent zero-forward comparison also invoked PaddleOCR's own
+`RepDWConv.rep()` with the authenticated training tensors. It matched zero
+of the 14 folded tensors byte for byte, with a maximum absolute difference
+of 9.54e-7. The published safetensors payload predates both commits that
+introduce this PaddleOCR source file. The exact qualification depends on the
+publisher's original fold implementation and environment, or a separately
+published deployment with a complete matching tensor ledger.
+
 ## Unchanged numerical boundary
 
 The original checkpoint negative remains authoritative: [run 47115427744](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47115427744), **0/90** original-to-safetensors parameters exact, including **0/50** non-folded parameters; **84/84** safetensors-converter-to-GGUF tensors exact. [PR #287](https://github.com/CrispStrobe/CrispEmbed/pull/287) stays blocked at `daf3bf35e539a4978215df5c41f61dbe70bcf909`. No new reference/native forwards, stage comparison, decoded-quality evidence, checkpoint substitution, gate changes, production fix or model regeneration occurred. Exact training/export/conversion history remains unproven.

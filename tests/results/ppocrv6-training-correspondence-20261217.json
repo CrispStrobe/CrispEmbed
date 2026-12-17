@@ -25,6 +25,16 @@
   "folded_byte_exact": 4,
   "folded_total": 14,
   "worst_folded_max_absolute_difference": 3.5762786865234375e-7,
+  "paddleocr_export_control": {
+    "source": "b03f46425e8ff4442b268ce449e3eef758146cd4",
+    "source_blob": "405da0489ecf13a1720de1240cda7f4e51c71141",
+    "worker_script_sha256": "4b2bb17d81bae835742de07489cb1960fc95c084c2c6dd28d3644f2701528a57",
+    "full_ledger_sha256": "c90aa32f991f09e18a42f9fcab27182e331d3d225a84dda66199d8d0a17f037d",
+    "folded_byte_exact": 0,
+    "folded_total": 14,
+    "worst_max_absolute_difference": 9.5367431640625e-7,
+    "forwards": 0
+  },
   "forwards": 0,
   "regenerated_models": 0,
   "passed_exact_gate": false
