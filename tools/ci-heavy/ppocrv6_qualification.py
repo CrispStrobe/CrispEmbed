@@ -290,6 +290,12 @@ def main():
                 'region_count': len(rows), 'detector_confidences': [float(x[5]) for x in rows],
                 'recognition_confidences': [float(x[7]) for x in rows], 'confidence_provenance': 'detector score; recognition unavailable (-1)'}
             if metrics['cer'] > 0.1: report['failures'].append(name + ':CER')
+        recovery = require_command('page-recognizer-recovery', [build / 'ppocrv6-qualification', 'page-recovery',
+            SCRATCH / 'detector/PP-OCRv6_tiny_det-f16.gguf', SCRATCH / 'recognizer/PP-OCRv6_tiny_rec-q8-head.gguf',
+            pages / 'authored-three-lines.png'], base)
+        if decode_stdout(recovery) != report['pages']['authored-three-lines']['text']:
+            raise ValueError('Restored page recognizer changed decoded text')
+        report['page_recognizer_recovery'] = 'valid -> missing -> valid, recovered exact page text'
         report['status'] = 'pass' if not report['failures'] else 'quality_negative'
     except BaseException as error:
         report['status'] = 'execution_failure'

@@ -31,7 +31,8 @@ static int run(int argc, char ** argv) {
         ppocrv6_ocr_free(ctx);
         return text && bytes > 0 ? 0 : 4;
     }
-    if (argc == 5 && std::strcmp(argv[1], "page") == 0) {
+    const bool page_recovery = argc == 5 && std::strcmp(argv[1], "page-recovery") == 0;
+    if (argc == 5 && (std::strcmp(argv[1], "page") == 0 || page_recovery)) {
         using namespace ocr_orchestrator;
         config cfg;
         cfg.router = false;
@@ -44,6 +45,13 @@ static int run(int argc, char ** argv) {
         s.accept.min_chars = 1;
         s.accept.min_confidence = 0;
         c.stages.push_back(s);
+        if (page_recovery) {
+            c.stages[0].accept.min_chars = 100000;
+            auto bad = s;
+            bad.model_b += ".missing";
+            c.stages.push_back(bad);
+            c.stages.push_back(s);
+        }
         cfg.chains.push_back(c);
         context * ctx = nullptr;
         if (!load(&ctx, cfg, 2)) return 5;
@@ -52,7 +60,17 @@ static int run(int argc, char ** argv) {
         std::printf("TEXT ");
         hex(result.full_text);
         std::printf("\n");
-        bool valid = result.stages_tried == 1 && !result.regions.empty();
+        bool valid = result.stages_tried == (page_recovery ? 3 : 1) && !result.regions.empty();
+        if (page_recovery) {
+            if (result.stage_metrics.size() != 3) {
+                valid = false;
+            } else {
+                const auto & metrics = result.stage_metrics;
+                valid = valid && !metrics[0].accepted && metrics[0].text_chars > 0 &&
+                        !metrics[1].accepted && metrics[1].text_chars == 0 && metrics[2].accepted &&
+                        metrics[2].text_chars == metrics[0].text_chars;
+            }
+        }
         for (const auto & r : result.regions) {
             std::printf("REGION %.9g %.9g %.9g %.9g %.9g %.9g %.9g ", r.box.x, r.box.y, r.box.w, r.box.h, r.box.score,
                         r.confidence, r.rec_confidence);
@@ -64,7 +82,7 @@ static int run(int argc, char ** argv) {
         free(ctx);
         return valid ? 0 : 6;
     }
-    std::fprintf(stderr, "usage: %s line REC IMAGE | page DET REC IMAGE\n", argv[0]);
+    std::fprintf(stderr, "usage: %s line REC IMAGE | page|page-recovery DET REC IMAGE\n", argv[0]);
     return 1;
 }
 
