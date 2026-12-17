@@ -1,0 +1,22 @@
+{
+  "runtime_commit": "e3e2068d98037d99a8363f358da184210f81467a",
+  "gguf_revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+  "upstream_revision": "be7c41313c30e940fe5571de59e5fabc779e00c8",
+  "bicubic_source_patch_sha256": "11e158e68468fabce7c010277122039da3b4c192a5a2f02a119f15f8bd4ee1e5",
+  "normalization": "Strip markup, unescape HTML, Unicode NFC and whitespace collapse",
+  "upstream_decoding": "Greedy and author recipe match for the first 1024 form tokens and all 626 table tokens",
+  "columns": ["page", "resize", "precision", "cer", "seconds", "tokens_with_eos", "common_upstream_prefix_tokens"],
+  "native_cases": [
+    ["table", "bilinear", "f16", 0.0044, 416.3, 626, 626],
+    ["table", "bilinear", "q4_k", 0.0044, 280.4, 626, 626],
+    ["table", "bicubic", "f16", 0.0044, 475.1, 626, 626],
+    ["table", "bicubic", "q4_k", 0.0044, 277.2, 626, 626],
+    ["form", "bilinear", "f16", 0.0184, 472.7, 1268, 41],
+    ["form", "bilinear", "q4_k", 0.0285, 312.0, 1300, 12],
+    ["form", "bicubic", "f16", 0.0294, 522.7, 1301, 41],
+    ["form", "bicubic", "q4_k", 0.0285, 308.9, 1300, 12]
+  ],
+  "upstream_cer": {"table": 0.0044, "form": 0.0179},
+  "q4_k_resizer_text_and_ids_exact": true,
+  "default_decision": "Retain bilinear for LightOnOCR-2"
+}
