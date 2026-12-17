@@ -245,6 +245,14 @@ def main(argv=None):
         "native_build": build_info,
         "cases": {},
     }
+    report_path = out / "internvl2-fresh-compare.json"
+
+    def save_report():
+        tmp = report_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        tmp.replace(report_path)
+
+    save_report()
 
     env_common = {
         **os.environ,
@@ -276,8 +284,10 @@ def main(argv=None):
         print(f"[{pid}] upstream reference", flush=True)
         up = run_command("upstream", cmd, upstream_log, env=env_common)
         if up["returncode"] != 0 or not upstream_json.is_file():
-            report["cases"][pid] = {"status": "upstream_failed", "upstream": {k: v for k, v in up.items() if k != "stdout"}}
+            report["cases"][pid] = {"status": "upstream_failed",
+                                    "upstream": {k: v for k, v in up.items() if k != "stdout"}}
             failures.append(f"{pid}:upstream")
+            save_report()
             continue
         upstream_result = json.loads(upstream_json.read_text(encoding="utf-8"))
         # Do not duplicate gigantic model arrays in the small report; retain IDs,
@@ -312,8 +322,11 @@ def main(argv=None):
             print(f"[{pid}] native {vname}", flush=True)
             nr = run_command(f"native-{vname}", ncmd, nlog, env={**env_common, "INTERNVL2_OCR_FORCE_CPU": "1"})
             if nr["returncode"] != 0 or not nout.is_file():
-                case["variants"][vname] = {"status": "native_failed", "run": {k: v for k, v in nr.items() if k != "stdout"}}
+                case["variants"][vname] = {"status": "native_failed",
+                                           "run": {k: v for k, v in nr.items() if k != "stdout"}}
                 failures.append(f"{pid}:{vname}")
+                report["cases"][pid] = case
+                save_report()
                 continue
             native = json.loads(nout.read_text(encoding="utf-8"))
             stages = parse_stage_lines(nr["stdout"])
@@ -353,8 +366,11 @@ def main(argv=None):
             }
             if not stages:
                 failures.append(f"{pid}:{vname}:no-stages")
+            report["cases"][pid] = case
+            save_report()
         case["status"] = "complete" if len(case["variants"]) == len(VARIANTS) else "incomplete"
         report["cases"][pid] = case
+        save_report()
         # Drop large scratch intermediates only after all variants consumed them.
         for p in (ref_gguf, tiles_path):
             try:
@@ -364,8 +380,7 @@ def main(argv=None):
 
     report["status"] = "complete" if not failures else "failed_or_incomplete"
     report["failures"] = failures
-    report_path = out / "internvl2-fresh-compare.json"
-    report_path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    save_report()
 
     lines = ["### InternVL2-1B fresh hosted comparison (F32 upstream vs F16/Q8_0 native)", "",
              f"Source `{source_commit}`, upstream `{MODEL}@{MODEL_REVISION[:12]}`, GGUF "
