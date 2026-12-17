@@ -219,7 +219,6 @@ def main(argv=None):
             input_ids=input_ids,
             attention_mask=attention_mask,
             generation_config=gen_cfg,
-            use_cache=True,
         )
     if isinstance(generated, dict):
         generated = generated.get("sequences", generated)

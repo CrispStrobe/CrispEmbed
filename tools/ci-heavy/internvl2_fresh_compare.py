@@ -386,7 +386,7 @@ def main(argv=None):
              f"Source `{source_commit}`, upstream `{MODEL}@{MODEL_REVISION[:12]}`, GGUF "
              f"`{GGUF_REPO}@{GGUF_REVISION[:12]}`, build `{report['build_mode']}`, threads {args.threads}", ""]
     for pid, case in report["cases"].items():
-        if "upstream" not in case:
+        if "upstream" not in case or "n_tiles" not in case["upstream"]:
             lines.append(f"- **{pid}**: {case.get('status')}")
             continue
         up = case["upstream"]
