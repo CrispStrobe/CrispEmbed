@@ -674,7 +674,10 @@ vision_graph build_vision_graph(context & ctx) {
         // fc1 → GELU → fc2
         ggml_tensor * mlp = ggml_mul_mat(g, blk.fc1_w, h);
         if (blk.fc1_b) mlp = ggml_add(g, mlp, blk.fc1_b);
-        mlp = ggml_gelu(g, mlp);
+        // Upstream InternViT uses ACT2FN["gelu"] (exact erf), not the tanh
+        // approximation behind ggml_gelu. The legacy path stays default;
+        // the opt-in exact-erf arm isolates this operator in A/B replays.
+        mlp = core_env::on("CRISPEMBED_INTERNVL2_GELU_ERF") ? ggml_gelu_erf(g, mlp) : ggml_gelu(g, mlp);
         mlp = ggml_mul_mat(g, blk.fc2_w, mlp);
         if (blk.fc2_b) mlp = ggml_add(g, mlp, blk.fc2_b);
 
@@ -796,8 +799,8 @@ proj_graph build_proj_graph(context & ctx, int n_merged) {
     h = ggml_mul_mat(g, ctx.m.proj.fc1_w, h);
     if (ctx.m.proj.fc1_b) h = ggml_add(g, h, ctx.m.proj.fc1_b);
 
-    // GELU
-    h = ggml_gelu(g, h);
+    // GELU. Upstream mlp1 uses nn.GELU() (exact erf), not tanh approx.
+    h = core_env::on("CRISPEMBED_INTERNVL2_GELU_ERF") ? ggml_gelu_erf(g, h) : ggml_gelu(g, h);
 
     // Linear 2048 → 2048
     h = ggml_mul_mat(g, ctx.m.proj.fc2_w, h);

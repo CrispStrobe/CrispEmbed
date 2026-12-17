@@ -25,9 +25,11 @@ class InternVL2FreshCompareControls(unittest.TestCase):
         self.assertEqual(len(self.mod.MODEL_REVISION), 40)
         self.assertEqual(len(self.mod.WEIGHTS_SHA256), 64)
         self.assertEqual(len(self.mod.GGUF_REVISION), 40)
-        self.assertEqual(set(self.mod.VARIANTS), {"f16", "q8_0"})
+        self.assertEqual(set(self.mod.VARIANTS), {"f16", "q8_0", "f32"})
+        self.assertTrue(self.mod.CONVERTER.is_file())
         for name, spec in self.mod.VARIANTS.items():
-            self.assertEqual(len(spec["sha256"]), 64)
+            if name != "f32":
+                self.assertEqual(len(spec["sha256"]), 64)
             self.assertTrue(spec["file"].endswith(".gguf"))
         for pid, rel in self.mod.DEFAULT_PAGES:
             self.assertTrue((ROOT / rel).is_file(), (pid, rel))

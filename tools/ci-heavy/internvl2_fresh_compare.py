@@ -39,11 +39,18 @@ MODEL_REVISION = "0d75ccd166b1d0b79446ae6c5d1a4a667f1e6187"
 WEIGHTS_SHA256 = "9420916a7fab7d2009f7907cdffa341c9cb6be7c5e0cf4ee193de16fde647dea"
 GGUF_REPO = "cstr/internvl2-1b-crispembed-GGUF"
 GGUF_REVISION = "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1"
+CONVERTER = ROOT / "models" / "convert-internvl2-to-gguf.py"
+F32_FILE = "internvl2-1b-f32-converted.gguf"
 VARIANTS = {
     "f16": {"file": "internvl2-1b-f16.gguf",
             "sha256": "aef222c9d28fbe03a37c816cbeab716403363e05024d2dc7bd6c77824c9c8779"},
     "q8_0": {"file": "internvl2-1b-q8_0.gguf",
              "sha256": "48984136b50afa689b725f5f895b08e7b8bf9cb165772462da2598b459148f6c"},
+    "f32": {"file": F32_FILE, "sha256": None},
+}
+ARMS = {
+    "tanh": {"CRISPEMBED_INTERNVL2_GELU_ERF": "0"},
+    "erf": {"CRISPEMBED_INTERNVL2_GELU_ERF": "1"},
 }
 DEFAULT_PAGES = [
     ("simple_form", "tests/regression/images/cc0/simple_form.png"),
@@ -146,7 +153,7 @@ def run_command(label, command, log_path, env=None, timeout=10000):
             "log": str(log_path)}
 
 
-def ensure_sources(scratch):
+def ensure_sources(scratch, variants):
     from huggingface_hub import hf_hub_download, snapshot_download
     scratch.mkdir(parents=True, exist_ok=True)
     model_dir = scratch / "model"
@@ -157,7 +164,10 @@ def ensure_sources(scratch):
     if wsha != WEIGHTS_SHA256:
         raise SystemExit(f"upstream model.safetensors {wsha} != pinned {WEIGHTS_SHA256}")
     ggufs = {}
-    for name, spec in VARIANTS.items():
+    for name in variants:
+        if name not in VARIANTS or name == "f32":
+            continue
+        spec = VARIANTS[name]
         path = scratch / "gguf" / spec["file"]
         if not path.is_file():
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -169,6 +179,23 @@ def ensure_sources(scratch):
         ggufs[name] = {"path": str(path), "file": spec["file"], "sha256": sha, "revision": GGUF_REVISION,
                        "repository": GGUF_REPO, "bytes": path.stat().st_size}
     return str(model_dir), ggufs
+
+
+def convert_f32(scratch, model_dir, out):
+    dest = scratch / "gguf" / F32_FILE
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    env = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
+           "TMPDIR": str(scratch / "tmp")}
+    (scratch / "tmp").mkdir(parents=True, exist_ok=True)
+    cmd = [sys.executable, str(CONVERTER), "--model", str(model_dir), "--output", str(dest), "--dtype", "f32"]
+    print("[f32] converting pinned snapshot", flush=True)
+    p = run_command("convert-f32", cmd, out / "convert-f32.log", env=env, timeout=1800)
+    if p["returncode"] != 0 or not dest.is_file():
+        raise SystemExit("F32 conversion failed; see convert-f32.log")
+    return {"path": str(dest), "file": dest.name, "sha256": sha256_file(dest), "bytes": dest.stat().st_size,
+            "revision": f"converted-from-{MODEL_REVISION}", "repository": MODEL,
+            "converter": str(CONVERTER.relative_to(ROOT)),
+            "converter_sha256": sha256_file(CONVERTER), "elapsed_s": p["elapsed_s"]}
 
 
 def build_native(scratch, out, jobs=2):
@@ -213,7 +240,17 @@ def main(argv=None):
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--limit-pages", type=int, default=0)
+    ap.add_argument("--variants", default="f16,q8_0,f32",
+                    help="comma list from f16,q8_0,f32 (default all)")
+    ap.add_argument("--gelu-arms", default="tanh,erf",
+                    help="comma list from tanh,erf (default both)")
     args = ap.parse_args(argv)
+    variants = [v.strip() for v in args.variants.split(",") if v.strip()]
+    arms = [a.strip() for a in args.gelu_arms.split(",") if a.strip()]
+    if not variants or any(v not in VARIANTS for v in variants) or len(set(variants)) != len(variants):
+        ap.error(f"invalid --variants {args.variants!r}")
+    if not arms or any(a not in ARMS for a in arms) or len(set(arms)) != len(arms):
+        ap.error(f"invalid --gelu-arms {args.gelu_arms!r}")
 
     out = Path(os.environ.get("HEAVY_OUT", "out"))
     scratch = Path(os.environ.get("HEAVY_SCRATCH", "scratch"))
@@ -222,20 +259,25 @@ def main(argv=None):
 
     source_commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD", ],
                                    capture_output=True, text=True).stdout.strip()
-    model_dir, ggufs = ensure_sources(scratch)
+    model_dir, ggufs = ensure_sources(scratch, variants)
+    if "f32" in variants:
+        ggufs["f32"] = convert_f32(scratch, model_dir, out)
     exe, build_info = build_native(scratch, out, args.jobs)
     pages = page_specs(args)
     if args.limit_pages > 0:
         pages = pages[:args.limit_pages]
 
+    def public_gguf(v):
+        return {k: val for k, val in v.items() if k != "path"}
+
     report = {
-        "schema": "crispembed.internvl2.fresh-comparison.v1",
+        "schema": "crispembed.internvl2.fresh-comparison.v2",
         "source_commit": source_commit,
         "upstream": {"repository": MODEL, "revision": MODEL_REVISION, "weights_sha256": WEIGHTS_SHA256},
         "gguf_repository": GGUF_REPO,
         "gguf_revision": GGUF_REVISION,
-        "variants": {k: {kk: vv for kk, vv in v.items() if kk in ("file", "sha256", "bytes")}
-                     for k, v in ggufs.items()},
+        "variants": {k: public_gguf(v) for k, v in ggufs.items()},
+        "arms": {a: ARMS[a] for a in arms},
         "build_mode": os.environ.get("CRISPEMBED_BUILD_MODE", "portable"),
         "threads": args.threads,
         "max_new_tokens": args.max_new_tokens,
@@ -315,60 +357,66 @@ def main(argv=None):
             "variants": {},
         }
         for vname, vinfo in ggufs.items():
-            nout = cdir / f"{vname}-native.json"
-            nlog = cdir / f"{vname}-native.log"
-            ncmd = [exe, vinfo["path"], str(tiles_path), str(prompt_path), str(completion_path),
-                    str(ref_gguf), str(nout), str(args.max_new_tokens), str(args.threads)]
-            print(f"[{pid}] native {vname}", flush=True)
-            nr = run_command(f"native-{vname}", ncmd, nlog, env={**env_common, "INTERNVL2_OCR_FORCE_CPU": "1"})
-            if nr["returncode"] != 0 or not nout.is_file():
-                case["variants"][vname] = {"status": "native_failed",
-                                           "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")}}
-                failures.append(f"{pid}:{vname}")
+            for arm in arms:
+                label = f"{vname}/{arm}"
+                nout = cdir / f"{vname}-{arm}-native.json"
+                nlog = cdir / f"{vname}-{arm}-native.log"
+                ncmd = [exe, vinfo["path"], str(tiles_path), str(prompt_path), str(completion_path),
+                        str(ref_gguf), str(nout), str(args.max_new_tokens), str(args.threads)]
+                print(f"[{pid}] native {label}", flush=True)
+                env = {**env_common, "INTERNVL2_OCR_FORCE_CPU": "1", **ARMS[arm]}
+                nr = run_command(f"native-{vname}-{arm}", ncmd, nlog, env=env)
+                if nr["returncode"] != 0 or not nout.is_file():
+                    case["variants"][label] = {
+                        "status": "native_failed", "precision": vname, "arm": arm,
+                        "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")}}
+                    failures.append(f"{pid}:{label}")
+                    report["cases"][pid] = case
+                    save_report()
+                    continue
+                native = json.loads(nout.read_text(encoding="utf-8"))
+                stages = parse_stage_lines(nr["stdout"])
+                out_log = cdir / f"{vname}-{arm}-native-stage-lines.log"
+                out_log.write_text("\n".join(line for line in nr["stdout"].splitlines()
+                                             if STAGE_RE.match(line)) + "\n", encoding="utf-8")
+                ids_equal = native["generate_ids"] == upstream_result["completion_ids"]
+                first_diff = next((i for i, (a, b) in enumerate(zip(native["generate_ids"],
+                                                                    upstream_result["completion_ids"])) if a != b),
+                                  None if len(native["generate_ids"]) == len(upstream_result["completion_ids"])
+                                  else min(len(native["generate_ids"]), len(upstream_result["completion_ids"])))
+                case["variants"][label] = {
+                    "status": "ok",
+                    "precision": vname,
+                    "arm": arm,
+                    "env": ARMS[arm],
+                    "gguf": public_gguf(vinfo),
+                    "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")},
+                    "native": {
+                        "n_tiles": native["n_tiles"],
+                        "n_image_tokens": native["n_image_tokens"],
+                        "embed_dim": native["embed_dim"],
+                        "generate_ok": native["generate_ok"],
+                        "generate_eos": native["generate_eos"],
+                        "generate_capped": native["generate_capped"],
+                        "generate_ids": native["generate_ids"],
+                        "generate_text": native["generate_text"],
+                    },
+                    "decoded_comparison": {
+                        "ids_equal": ids_equal,
+                        "first_differing_index": first_diff,
+                        "lengths": {"upstream": len(upstream_result["completion_ids"]),
+                                    "native": len(native["generate_ids"])},
+                        "text": text_metrics(upstream_result["completion_text"], native["generate_text"]),
+                    },
+                    "stages": stages,
+                    "stage_summary": summarize_stages(stages),
+                    "stage_log_sha256": sha256_file(out_log),
+                }
+                if not stages:
+                    failures.append(f"{pid}:{label}:no-stages")
                 report["cases"][pid] = case
                 save_report()
-                continue
-            native = json.loads(nout.read_text(encoding="utf-8"))
-            stages = parse_stage_lines(nr["stdout"])
-            # Keep compact complete metrics; raw logs stay in the artifact.
-            out_log = cdir / f"{vname}-native-stage-lines.log"
-            out_log.write_text("\n".join(line for line in nr["stdout"].splitlines()
-                                         if STAGE_RE.match(line)) + "\n", encoding="utf-8")
-            ids_equal = native["generate_ids"] == upstream_result["completion_ids"]
-            first_diff = next((i for i, (a, b) in enumerate(zip(native["generate_ids"],
-                                                                upstream_result["completion_ids"])) if a != b),
-                              None if len(native["generate_ids"]) == len(upstream_result["completion_ids"])
-                              else min(len(native["generate_ids"]), len(upstream_result["completion_ids"])))
-            case["variants"][vname] = {
-                "status": "ok",
-                "gguf": {kk: vv for kk, vv in vinfo.items() if kk != "path"},
-                "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")},
-                "native": {
-                    "n_tiles": native["n_tiles"],
-                    "n_image_tokens": native["n_image_tokens"],
-                    "embed_dim": native["embed_dim"],
-                    "generate_ok": native["generate_ok"],
-                    "generate_eos": native["generate_eos"],
-                    "generate_capped": native["generate_capped"],
-                    "generate_ids": native["generate_ids"],
-                    "generate_text": native["generate_text"],
-                },
-                "decoded_comparison": {
-                    "ids_equal": ids_equal,
-                    "first_differing_index": first_diff,
-                    "lengths": {"upstream": len(upstream_result["completion_ids"]),
-                                "native": len(native["generate_ids"])},
-                    "text": text_metrics(upstream_result["completion_text"], native["generate_text"]),
-                },
-                "stages": stages,
-                "stage_summary": summarize_stages(stages),
-                "stage_log_sha256": sha256_file(out_log),
-            }
-            if not stages:
-                failures.append(f"{pid}:{vname}:no-stages")
-            report["cases"][pid] = case
-            save_report()
-        case["status"] = "complete" if len(case["variants"]) == len(VARIANTS) else "incomplete"
+        case["status"] = "complete" if len(case["variants"]) == len(ggufs) * len(arms) else "incomplete"
         report["cases"][pid] = case
         save_report()
         # Drop large scratch intermediates only after all variants consumed them.
@@ -382,7 +430,7 @@ def main(argv=None):
     report["failures"] = failures
     save_report()
 
-    lines = ["### InternVL2-1B fresh hosted comparison (F32 upstream vs F16/Q8_0 native)", "",
+    lines = ["### InternVL2-1B fresh hosted comparison (F32 upstream vs native variants)", "",
              f"Source `{source_commit}`, upstream `{MODEL}@{MODEL_REVISION[:12]}`, GGUF "
              f"`{GGUF_REPO}@{GGUF_REVISION[:12]}`, build `{report['build_mode']}`, threads {args.threads}", ""]
     for pid, case in report["cases"].items():
