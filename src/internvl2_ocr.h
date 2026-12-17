@@ -185,6 +185,7 @@ struct tokenizer {
     // at cos_min 0.999972. See PERFORMANCE.md.
     bool h2ogpt2 = false;          // prompt style, not a model family
     bool use_hermes2_ocr_prompt = false;
+    bool reference_1b = false;
     int img_start_id = -1;         // <img>
     int img_end_id = -1;           // </img>
     int end_marker_id = -1;        // <|end|>

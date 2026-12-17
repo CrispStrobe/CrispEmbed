@@ -426,10 +426,11 @@ bool load_hparams(context & ctx, const char * path) {
         tok.vocab_size = n;
         tok.build_reverse_map();
     }
-    tok.use_hermes2_ocr_prompt = core_env::on("CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT") &&
-                                 lhp.hidden_size == 896 && lhp.num_hidden_layers == 24 &&
-                                 tok.im_start_id == 151644 && tok.im_end_id == 151645 &&
-                                 tok.img_start_id == 151646 && tok.img_end_id == 151647 && tok.image_token_id == 151648;
+    tok.reference_1b = lhp.hidden_size == 896 && lhp.num_hidden_layers == 24 && tok.im_start_id == 151644 &&
+                       tok.im_end_id == 151645 && tok.img_start_id == 151646 && tok.img_end_id == 151647 &&
+                       tok.image_token_id == 151648;
+    tok.use_hermes2_ocr_prompt =
+        tok.reference_1b && !core_env::explicitly_off("CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT");
 
     // MUST come after build_reverse_map(): when the GGUF carries no
     // internvl2.chat_template key, h2ogpt2 is only known once the vocab has
@@ -1662,7 +1663,9 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // no-repeat n-gram blocking. The existing policy suppresses valid repeated
     // trigrams as well as loops, so compare those decoding policies separately.
     out.token_confidences.clear();
-    const int no_repeat_ngram = core_env::on("CRISPEMBED_INTERNVL2_GREEDY") ? 0 : 3;
+    const bool greedy = ctx.tok.reference_1b ? !core_env::explicitly_off("CRISPEMBED_INTERNVL2_GREEDY")
+                                            : core_env::on("CRISPEMBED_INTERNVL2_GREEDY");
+    const int no_repeat_ngram = greedy ? 0 : 3;
     int best_id = argmax_no_repeat_ngram(logits.data(), V, out.token_ids, no_repeat_ngram);
     float best_score = logits[best_id];
 
@@ -1848,7 +1851,10 @@ const char * internvl2_ocr_recognize_raw(internvl2_ocr_context * ctx, const uint
             cfg.max_dynamic_patch = std::max(1, std::min(cfg.max_dynamic_patch, (int)(fitted / tile_px) - 1));
         cfg.min_dynamic_patch = std::min(cfg.min_dynamic_patch, cfg.max_dynamic_patch);
     }
-    cfg.reference_resize = !lhp_cfg.use_msac && core_env::on("CRISPEMBED_INTERNVL2_PIL_RESIZE");
+    const bool reference_resize = ctx->ctx.tok.reference_1b
+                                      ? !core_env::explicitly_off("CRISPEMBED_INTERNVL2_PIL_RESIZE")
+                                      : core_env::on("CRISPEMBED_INTERNVL2_PIL_RESIZE");
+    cfg.reference_resize = !lhp_cfg.use_msac && reference_resize;
     cfg.use_thumbnail = !cfg.reference_resize || lhp_cfg.use_thumbnail;
     for (int i = 0; i < 3; i++) {
         cfg.mean[i] = vhp.image_mean[i];

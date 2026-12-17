@@ -363,11 +363,19 @@ GPUs. Use `CRISPEMBED_GLM_OCR_MAX_PIXELS=4816896` or
 `glm_ocr_set_max_pixels(ctx, 4816896)` to match the upstream spatial cap. Use
 9633792 to replay the high-resolution benchmark setting.
 
-For upstream-style table comparisons with F16 weights, use
-`CRISPEMBED_GLM_OCR_TORCH_RESIZE=1` and `GLM_OCR_NO_REPEAT_NGRAM=0`. With
-the 1 MP spatial cap these settings reproduced the retained upstream table
-after Unicode and whitespace normalization. The default trigram suppression
-continues to cover historical subtitle repetition.
+GLM-OCR defaults to torch-compatible bicubic RGB resize and upstream greedy
+decoding. With F16 weights and the 1 MP spatial cap this reproduced the retained
+upstream table after Unicode and whitespace normalization. The independent
+generation bound and periodic-loop guard still apply. Set
+`GLM_OCR_NO_REPEAT_NGRAM=3` for historical subtitle trigram suppression, or
+`CRISPEMBED_GLM_OCR_TORCH_RESIZE=0` to replay the old bilinear resize.
+
+For InternVL2-1B the default document path applies the upstream Pillow raster,
+Hermes-2 OCR prompt and greedy decoding. Each of `CRISPEMBED_INTERNVL2_PIL_RESIZE`,
+`CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` and `CRISPEMBED_INTERNVL2_GREEDY` can
+be set to `0` to replay its legacy behavior. The `internvl2-1b` registry alias
+selects Q8_0. The explicit `internvl2-1b-q4_k` alias resolves existing cached
+Q4_K files.
 
 ### Other OCR engines
 
@@ -692,7 +700,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_GLM_OCR_BENCH` | on | off | bool | debug | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_MAX_PIXELS` | value | unset | float | tuning / config | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_SCALAR_MERGER` | on | off | bool | default-off experimental / opt-in | `src/glm_ocr.cpp` |  |
-| `CRISPEMBED_GLM_OCR_TORCH_RESIZE` | on | off | bool | default-off experimental / opt-in | `src/glm_ocr.cpp` |  |
+| `CRISPEMBED_GLM_OCR_TORCH_RESIZE` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/glm_ocr.cpp` |  |
 
 ### got_ocr
 
@@ -783,10 +791,10 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_INTERNVL2_ADD_BOS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_BENCH` | on | off | bool | debug | `src/internvl2_ocr.cpp` |  |
-| `CRISPEMBED_INTERNVL2_GREEDY` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
-| `CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_GREEDY` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_MAX_PIXELS` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | Allow runtime override for CPU-friendly inference (fewer tiles = faster) |
-| `CRISPEMBED_INTERNVL2_PIL_RESIZE` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_PIL_RESIZE` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_PROMPT` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | description, a verbatim transcription, or an immediate <\|end\|> depending only on the instruction, and that is only findable by trying. |
 | `CRISPEMBED_MAX_PIXELS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp`, `src/lightonocr.cpp`, `src/marker.cpp` +1 | A max-pixel override would change the pinned processor and is rejected for this bounded qualification lane rather than silently approximated. |
 

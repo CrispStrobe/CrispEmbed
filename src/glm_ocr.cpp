@@ -1767,11 +1767,11 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // glm was the ONE VLM engine decoding with a bare argmax, and real-user
     // output showed exactly the textbook failure: repeated words/characters
     // on Japanese subtitle OCR (SubtitleEdit PR 13238 feedback, 2026-08-06).
-    // GLM_OCR_NO_REPEAT_NGRAM=N overrides (0 disables, default 3 = the
-    // qwen2vl setting).
+    // The pinned reference leaves trigrams unblocked. Subtitles that benefit
+    // from the historical suppression can still request GLM_OCR_NO_REPEAT_NGRAM=3.
     const int no_repeat_ngram = [] {
         if (const char * e = std::getenv("GLM_OCR_NO_REPEAT_NGRAM")) return atoi(e);
-        return 3;
+        return 0;
     }();
     int best_id = core_decode::argmax_no_repeat_ngram(logits.data(), V, out.token_ids, no_repeat_ngram);
     float best_score = logits[best_id];
@@ -2066,7 +2066,7 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
     // The reference RGB processor uses torchvision's uint8 antialiased bicubic
     // resize. Keep the existing bilinear path for decoded A/B comparisons.
     std::vector<float> pixels(3 * H * W);
-    if (ch == 3 && core_env::on("CRISPEMBED_GLM_OCR_TORCH_RESIZE")) {
+    if (ch == 3 && !core_env::explicitly_off("CRISPEMBED_GLM_OCR_TORCH_RESIZE")) {
         std::vector<uint8_t> rgb;
         core_torch_resize::resize_rgb(px, h, w, H, W, rgb);
         const size_t plane = (size_t)H * W;
