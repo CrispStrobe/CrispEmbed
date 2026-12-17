@@ -183,7 +183,7 @@ struct tokenizer {
     // the model an unmarked prompt it was never trained on — which is what
     // produced 29 characters for a full page while all 27 diff stages passed
     // at cos_min 0.999972. See PERFORMANCE.md.
-    bool h2ogpt2 = false;          // prompt style, not a model family
+    bool h2ogpt2 = false; // prompt style, not a model family
     bool use_hermes2_ocr_prompt = false;
     bool reference_1b = false;
     int img_start_id = -1;         // <img>
@@ -251,8 +251,11 @@ struct context {
     int verbosity = 1;
     bool bench = false;
 
-    // Optional diff harness path
+    // Optional diff harness path. load() parses this reference once and keeps
+    // it for every vision tile, projector call and decoder comparison.
     std::string diff_ref_path;
+    void * diff_ref_handle = nullptr; // owned crispembed_diff::Ref
+    int diff_tile_index = 0;          // current vision tile for _t<N> stage names
 
     // Cached vision encoder graph (built once, reused across tiles)
     ggml_context * vis_graph_ctx = nullptr;

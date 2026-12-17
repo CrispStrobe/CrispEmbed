@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+"""Fresh hosted InternVL2-1B F16 / Q8_0 parity comparison.
+
+For each declared page this pins OpenGVLab/InternVL2-1B (upstream Python
+remote-code reference, F32 CPU) and the two published CrispEmbed GGUF files.
+It freezes the exact upstream normalized tiles, prompt token IDs and
+teacher-forced completion prefix, then runs the native engine on those same
+inputs and retains:
+
+  * every vision/projector/LLM stage cosine, global cosine, max absolute
+    error and both tensor norms from crispembed_diff,
+  * the earliest strict stage divergence and worst stages,
+  * final generated-position logit metrics (the last C rows of llm_logits),
+  * upstream and native decoded token IDs / text / EOS / cap state for each
+    precision.
+
+Heavy execution runs only on GitHub Actions/Kaggle. Large tensors and the
+reference GGUF stay in scratch; HEAVY_OUT receives compact JSON evidence and
+logs for review. No runtime default, alias or publication is changed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DUMPER = ROOT / "tools" / "dump_internvl2_upstream_reference.py"
+MODEL = "OpenGVLab/InternVL2-1B"
+MODEL_REVISION = "0d75ccd166b1d0b79446ae6c5d1a4a667f1e6187"
+WEIGHTS_SHA256 = "9420916a7fab7d2009f7907cdffa341c9cb6be7c5e0cf4ee193de16fde647dea"
+GGUF_REPO = "cstr/internvl2-1b-crispembed-GGUF"
+GGUF_REVISION = "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1"
+VARIANTS = {
+    "f16": {"file": "internvl2-1b-f16.gguf",
+            "sha256": "aef222c9d28fbe03a37c816cbeab716403363e05024d2dc7bd6c77824c9c8779"},
+    "q8_0": {"file": "internvl2-1b-q8_0.gguf",
+             "sha256": "48984136b50afa689b725f5f895b08e7b8bf9cb165772462da2598b459148f6c"},
+}
+DEFAULT_PAGES = [
+    ("simple_form", "tests/regression/images/cc0/simple_form.png"),
+    ("simple_table", "tests/regression/images/cc0/simple_table.jpg"),
+]
+STAGE_RE = re.compile(
+    r"^\s*(\S+): cos_min=([-\d.eE+]+) cos_glob=([-\d.eE+]+) max_abs=([-\d.eE+]+) "
+    r"\|mine\|=([-\d.eE+]+) \|ref\|=([-\d.eE+]+) (PASS|FAIL)\s*$"
+)
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(8 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def edit_distance(a, b):
+    if len(a) > len(b):
+        a, b = b, a
+    row = list(range(len(a) + 1))
+    for i, ca in enumerate(b, 1):
+        prev, row[0] = row[0], i
+        for j, cb in enumerate(a, 1):
+            old = row[j]
+            row[j] = min(row[j] + 1, row[j - 1] + 1, prev + (ca != cb))
+            prev = old
+    return row[-1]
+
+
+def text_metrics(expected, actual):
+    def norm(s):
+        return " ".join(s.split())
+    e, a = norm(expected), norm(actual)
+    ce, wa = edit_distance(e, a), edit_distance(e.split(), a.split())
+    return {
+        "normalized_reference": e,
+        "normalized_native": a,
+        "exact": e == a,
+        "character_errors": ce,
+        "word_errors": wa,
+        "cer": ce / max(1, len(e)),
+        "wer": wa / max(1, len(e.split())),
+    }
+
+
+def parse_stage_lines(stdout):
+    stages = []
+    for line in stdout.splitlines():
+        m = STAGE_RE.match(line)
+        if not m:
+            continue
+        name, cos_min, cos_glob, max_abs, mine, ref, verdict = m.groups()
+        stages.append({
+            "name": name,
+            "cos_min": float(cos_min),
+            "cos_glob": float(cos_glob),
+            "max_abs": float(max_abs),
+            "mine_norm": float(mine),
+            "ref_norm": float(ref),
+            "pass_cos_0999": verdict == "PASS",
+        })
+    return stages
+
+
+def summarize_stages(stages, max_abs_budget=0.002, min_cos=0.999):
+    if not stages:
+        return {"count": 0, "complete": False}
+    first_fail = next((s for s in stages if s["cos_min"] < min_cos), None)
+    first_abs = next((s for s in stages if s["max_abs"] > max_abs_budget), None)
+    worst_cos = min(stages, key=lambda s: s["cos_min"])
+    worst_abs = max(stages, key=lambda s: s["max_abs"])
+    return {
+        "count": len(stages),
+        "complete": True,
+        "strict_min_cos": min_cos,
+        "strict_max_abs": max_abs_budget,
+        "earliest_stage_below_min_cos": None if first_fail is None else first_fail["name"],
+        "earliest_stage_above_max_abs": None if first_abs is None else first_abs["name"],
+        "all_stages_min_cos": all(s["cos_min"] >= min_cos for s in stages),
+        "all_stages_max_abs": all(s["max_abs"] <= max_abs_budget for s in stages),
+        "worst_cos_min": {"stage": worst_cos["name"], **{k: worst_cos[k] for k in
+                          ("cos_min", "cos_glob", "max_abs", "mine_norm", "ref_norm")}},
+        "worst_max_abs": {"stage": worst_abs["name"], **{k: worst_abs[k] for k in
+                          ("cos_min", "cos_glob", "max_abs", "mine_norm", "ref_norm")}},
+    }
+
+
+def run_command(label, command, log_path, env=None, timeout=10000):
+    started = time.monotonic()
+    with open(log_path, "wb") as log:
+        proc = subprocess.run([str(x) for x in command], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              env=env, timeout=timeout)
+        log.write(proc.stdout)
+        text = proc.stdout.decode("utf-8", "replace")
+    return {"label": label, "command": [str(x) for x in command], "returncode": proc.returncode,
+            "elapsed_s": round(time.monotonic() - started, 2), "stdout": text,
+            "log": str(log_path)}
+
+
+def ensure_sources(scratch):
+    from huggingface_hub import hf_hub_download, snapshot_download
+    scratch.mkdir(parents=True, exist_ok=True)
+    model_dir = scratch / "model"
+    if not (model_dir / "model.safetensors").is_file():
+        snapshot_download(MODEL, revision=MODEL_REVISION, local_dir=str(model_dir))
+    ws = model_dir / "model.safetensors"
+    wsha = sha256_file(ws)
+    if wsha != WEIGHTS_SHA256:
+        raise SystemExit(f"upstream model.safetensors {wsha} != pinned {WEIGHTS_SHA256}")
+    ggufs = {}
+    for name, spec in VARIANTS.items():
+        path = scratch / "gguf" / spec["file"]
+        if not path.is_file():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            hf_hub_download(GGUF_REPO, spec["file"], revision=GGUF_REVISION,
+                            local_dir=str(scratch / "gguf"))
+        sha = sha256_file(path)
+        if sha != spec["sha256"]:
+            raise SystemExit(f"{name} GGUF {sha} != pinned {spec['sha256']}")
+        ggufs[name] = {"path": str(path), "sha256": sha, "revision": GGUF_REVISION,
+                       "repository": GGUF_REPO, "bytes": path.stat().st_size}
+    return str(model_dir), ggufs
+
+
+def build_native(scratch, out, jobs=2):
+    build = scratch / "build-internvl2-fresh"
+    log = out / "native-build.log"
+    if not (build / "CMakeCache.txt").is_file():
+        p = run_command("configure", [
+            "cmake", "-S", str(ROOT), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release",
+            "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF", "-DGGML_CUDA=OFF", "-DGGML_VULKAN=OFF",
+        ], out / "native-configure.log")
+        if p["returncode"]:
+            raise SystemExit("native configure failed; see native-configure.log")
+    p = run_command("build", ["cmake", "--build", str(build), "--target",
+                              "test-internvl2-fresh-compare", "--parallel", str(jobs)], log)
+    if p["returncode"]:
+        raise SystemExit("native build failed; see native-build.log")
+    exe = build / "test-internvl2-fresh-compare"
+    if not exe.is_file():
+        raise SystemExit("built executable missing")
+    return str(exe), {"build_dir": str(build), "binary_sha256": sha256_file(exe),
+                      "command": p["command"], "elapsed_s": p["elapsed_s"]}
+
+
+def page_specs(args):
+    if args.image:
+        pages = []
+        for item in args.image:
+            if ":" in item and Path(item.split(":", 1)[1]).is_file():
+                pid, path = item.split(":", 1)
+            else:
+                path = item
+                pid = Path(path).stem
+            pages.append((pid, path))
+        return pages
+    return [(pid, str(ROOT / rel)) for pid, rel in DEFAULT_PAGES]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--image", action="append", help="id:path or path (repeatable; default bounded repo pages)")
+    ap.add_argument("--max-new-tokens", type=int, default=256)
+    ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--limit-pages", type=int, default=0)
+    args = ap.parse_args(argv)
+
+    out = Path(os.environ.get("HEAVY_OUT", "out"))
+    scratch = Path(os.environ.get("HEAVY_SCRATCH", "scratch"))
+    out.mkdir(parents=True, exist_ok=True)
+    scratch.mkdir(parents=True, exist_ok=True)
+
+    source_commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD", ],
+                                   capture_output=True, text=True).stdout.strip()
+    model_dir, ggufs = ensure_sources(scratch)
+    exe, build_info = build_native(scratch, out, args.jobs)
+    pages = page_specs(args)
+    if args.limit_pages > 0:
+        pages = pages[:args.limit_pages]
+
+    report = {
+        "schema": "crispembed.internvl2.fresh-comparison.v1",
+        "source_commit": source_commit,
+        "upstream": {"repository": MODEL, "revision": MODEL_REVISION, "weights_sha256": WEIGHTS_SHA256},
+        "gguf_repository": GGUF_REPO,
+        "gguf_revision": GGUF_REVISION,
+        "variants": {k: {"filename": v["file"], "sha256": v["sha256"], "bytes": v["bytes"]}
+                     for k, v in ggufs.items()},
+        "build_mode": os.environ.get("CRISPEMBED_BUILD_MODE", "portable"),
+        "threads": args.threads,
+        "max_new_tokens": args.max_new_tokens,
+        "qualification": {"quality_qualified": False, "port_qualified": False,
+                          "model_publication": False, "default_changed": False,
+                          "note": "Diagnostic comparison only; no precision or default is promoted."},
+        "native_build": build_info,
+        "cases": {},
+    }
+
+    env_common = {
+        **os.environ,
+        "OMP_NUM_THREADS": str(args.threads),
+        "MKL_NUM_THREADS": str(args.threads),
+        "OPENBLAS_NUM_THREADS": str(args.threads),
+        "HF_HUB_DISABLE_SYMLINKS_WARNING": "1",
+    }
+    failures = []
+    for pid, image_path in pages:
+        cdir = out / pid
+        cdir.mkdir(parents=True, exist_ok=True)
+        wdir = scratch / "work" / pid
+        wdir.mkdir(parents=True, exist_ok=True)
+        ref_gguf = wdir / "reference.gguf"
+        tiles_path = wdir / "tiles.f32"
+        prompt_path = wdir / "prompt.ids"
+        completion_path = wdir / "completion.ids"
+        upstream_json = wdir / "upstream.json"
+        upstream_log = cdir / "upstream.log"
+        # Upstream is its own process so torch memory is released before native.
+        cmd = [
+            sys.executable, str(DUMPER), "--model", model_dir, "--image", image_path,
+            "--output", str(ref_gguf), "--result-json", str(upstream_json),
+            "--tiles-out", str(tiles_path), "--prompt-ids-out", str(prompt_path),
+            "--completion-ids-out", str(completion_path),
+            "--max-new-tokens", str(args.max_new_tokens), "--threads", str(args.threads),
+        ]
+        print(f"[{pid}] upstream reference", flush=True)
+        up = run_command("upstream", cmd, upstream_log, env=env_common)
+        if up["returncode"] != 0 or not upstream_json.is_file():
+            report["cases"][pid] = {"status": "upstream_failed", "upstream": {k: v for k, v in up.items() if k != "stdout"}}
+            failures.append(f"{pid}:upstream")
+            continue
+        upstream_result = json.loads(upstream_json.read_text(encoding="utf-8"))
+        # Do not duplicate gigantic model arrays in the small report; retain IDs,
+        # text and the stage shapes/hashes.
+        case = {
+            "status": "started",
+            "image": image_path,
+            "image_sha256": sha256_file(image_path),
+            "upstream": {
+                "n_tiles": upstream_result["n_tiles"],
+                "n_image_tokens": upstream_result["n_image_tokens"],
+                "image_size": upstream_result["image_size"],
+                "prompt_ids": upstream_result["prompt_ids"],
+                "completion_ids": upstream_result["completion_ids"],
+                "completion_text": upstream_result["completion_text"],
+                "completion_raw_text": upstream_result["completion_raw_text"],
+                "packages": upstream_result["packages"],
+                "platform": upstream_result["platform"],
+                "elapsed_s": upstream_result["elapsed_s"],
+                "prompt_sha256": upstream_result["prompt_sha256"],
+                "completion_sha256": upstream_result["completion_sha256"],
+                "stage_shapes": upstream_result.get("stages", {}),
+                "reference_gguf_sha256": upstream_result.get("reference_gguf_sha256"),
+            },
+            "variants": {},
+        }
+        for vname, vinfo in ggufs.items():
+            nout = cdir / f"{vname}-native.json"
+            nlog = cdir / f"{vname}-native.log"
+            ncmd = [exe, vinfo["path"], str(tiles_path), str(prompt_path), str(completion_path),
+                    str(ref_gguf), str(nout), str(args.max_new_tokens), str(args.threads)]
+            print(f"[{pid}] native {vname}", flush=True)
+            nr = run_command(f"native-{vname}", ncmd, nlog, env={**env_common, "INTERNVL2_OCR_FORCE_CPU": "1"})
+            if nr["returncode"] != 0 or not nout.is_file():
+                case["variants"][vname] = {"status": "native_failed", "run": {k: v for k, v in nr.items() if k != "stdout"}}
+                failures.append(f"{pid}:{vname}")
+                continue
+            native = json.loads(nout.read_text(encoding="utf-8"))
+            stages = parse_stage_lines(nr["stdout"])
+            # Keep compact complete metrics; raw logs stay in the artifact.
+            out_log = cdir / f"{vname}-native-stage-lines.log"
+            out_log.write_text("\n".join(line for line in nr["stdout"].splitlines()
+                                         if STAGE_RE.match(line)) + "\n", encoding="utf-8")
+            ids_equal = native["generate_ids"] == upstream_result["completion_ids"]
+            first_diff = next((i for i, (a, b) in enumerate(zip(native["generate_ids"],
+                                                                upstream_result["completion_ids"])) if a != b),
+                              None if len(native["generate_ids"]) == len(upstream_result["completion_ids"])
+                              else min(len(native["generate_ids"]), len(upstream_result["completion_ids"])))
+            case["variants"][vname] = {
+                "status": "ok",
+                "gguf": vinfo,
+                "run": {k: v for k, v in nr.items() if k != "stdout"},
+                "native": {
+                    "n_tiles": native["n_tiles"],
+                    "n_image_tokens": native["n_image_tokens"],
+                    "embed_dim": native["embed_dim"],
+                    "generate_ok": native["generate_ok"],
+                    "generate_eos": native["generate_eos"],
+                    "generate_capped": native["generate_capped"],
+                    "generate_ids": native["generate_ids"],
+                    "generate_text": native["generate_text"],
+                },
+                "decoded_comparison": {
+                    "ids_equal": ids_equal,
+                    "first_differing_index": first_diff,
+                    "lengths": {"upstream": len(upstream_result["completion_ids"]),
+                                "native": len(native["generate_ids"])},
+                    "text": text_metrics(upstream_result["completion_text"], native["generate_text"]),
+                },
+                "stages": stages,
+                "stage_summary": summarize_stages(stages),
+                "stage_log_sha256": sha256_file(out_log),
+            }
+            if not stages:
+                failures.append(f"{pid}:{vname}:no-stages")
+        case["status"] = "complete" if len(case["variants"]) == len(VARIANTS) else "incomplete"
+        report["cases"][pid] = case
+        # Drop large scratch intermediates only after all variants consumed them.
+        for p in (ref_gguf, tiles_path):
+            try:
+                p.unlink()
+            except OSError:
+                pass
+
+    report["status"] = "complete" if not failures else "failed_or_incomplete"
+    report["failures"] = failures
+    report_path = out / "internvl2-fresh-compare.json"
+    report_path.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    lines = ["### InternVL2-1B fresh hosted comparison (F32 upstream vs F16/Q8_0 native)", "",
+             f"Source `{source_commit}`, upstream `{MODEL}@{MODEL_REVISION[:12]}`, GGUF "
+             f"`{GGUF_REPO}@{GGUF_REVISION[:12]}`, build `{report['build_mode']}`, threads {args.threads}", ""]
+    for pid, case in report["cases"].items():
+        if "upstream" not in case:
+            lines.append(f"- **{pid}**: {case.get('status')}")
+            continue
+        up = case["upstream"]
+        lines.append(f"#### {pid} ({up['n_tiles']} tiles, {up['n_image_tokens']} image tokens, "
+                     f"prompt {len(up['prompt_ids'])}, completion {len(up['completion_ids'])})")
+        for vname, vr in case.get("variants", {}).items():
+            if vr.get("status") != "ok":
+                lines.append(f"- **{vname}**: {vr.get('status')}")
+                continue
+            ss = vr["stage_summary"]
+            dc = vr["decoded_comparison"]
+            lines.append(
+                f"- **{vname}** ({vr['gguf']['sha256'][:12]}): stages {ss['count']}, earliest <{ss['strict_min_cos']} "
+                f"`{ss['earliest_stage_below_min_cos']}`, earliest >{ss['strict_max_abs']} abs "
+                f"`{ss['earliest_stage_above_max_abs']}`; worst cos `{ss['worst_cos_min']['stage']}` "
+                f"{ss['worst_cos_min']['cos_min']:.6f}, worst abs `{ss['worst_max_abs']['stage']}` "
+                f"{ss['worst_max_abs']['max_abs']:.3g}; decoded IDs equal={dc['ids_equal']} "
+                f"first_diff={dc['first_differing_index']} CER={dc['text']['cer']:.4f}")
+    (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+    return 0 if not failures else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

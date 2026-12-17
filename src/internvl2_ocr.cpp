@@ -55,6 +55,29 @@ namespace internvl2_ocr {
 
 static constexpr char kDefaultOcrPrompt[] = "Read all the text in this image. Output the exact text content only.";
 
+// Diff-harness helpers: one parsed reference is shared by every tile/stage,
+// and multi-tile pages use per-tile names (vis_*_t<N>) with a bare-name
+// fallback for legacy single-tile references.
+static crispembed_diff::Ref * diff_ref(context & ctx) {
+    return static_cast<crispembed_diff::Ref *>(ctx.diff_ref_handle);
+}
+
+static bool diff_pick_name(context & ctx, const char * base, std::string & out) {
+    auto * ref = diff_ref(ctx);
+    if (!ref) return false;
+    char suffixed[96];
+    std::snprintf(suffixed, sizeof(suffixed), "%s_t%d", base, ctx.diff_tile_index);
+    if (ref->has(suffixed)) {
+        out = suffixed;
+        return true;
+    }
+    if (ctx.diff_tile_index == 0 && ref->has(base)) {
+        out = base;
+        return true;
+    }
+    return false;
+}
+
 // ── Tokenizer decode ─────────────────────────────────────────────────
 
 static int hex_val(char c) {
@@ -210,13 +233,13 @@ std::vector<int32_t> tokenizer::build_prompt(const std::string & user_text, int 
         // The fixed prefix and suffix also work with released GGUFs that do
         // not store BPE merges. Insert the actual number of visual tokens.
         static constexpr int32_t prefix[] = {
-            151644, 8948, 198, 56568, 104625, 100633, 104455, 104800, 101101, 32022, 102022, 99602, 100013,
-            9370, 90286, 21287, 42140, 53772, 35243, 26288, 104949, 3837, 105205, 109641, 67916, 30698, 11,
-            54851, 46944, 115404, 42192, 99441, 100623, 48692, 100168, 110498, 1773, 151645, 151644, 872, 198, 151646,
+            151644, 8948,   198,   56568, 104625, 100633, 104455, 104800, 101101, 32022,  102022, 99602, 100013, 9370,
+            90286,  21287,  42140, 53772, 35243,  26288,  104949, 3837,   105205, 109641, 67916,  30698, 11,     54851,
+            46944,  115404, 42192, 99441, 100623, 48692,  100168, 110498, 1773,   151645, 151644, 872,   198,    151646,
         };
         static constexpr int32_t suffix[] = {
-            151647, 198, 4418, 678, 279, 1467, 304, 419, 2168, 13, 9258, 279, 4734, 1467, 2213, 1172, 13,
-            151645, 151644, 77091, 198,
+            151647, 198,  4418, 678,  279,  1467, 304,    419,    2168,  13,  9258,
+            279,    4734, 1467, 2213, 1172, 13,   151645, 151644, 77091, 198,
         };
         std::vector<int32_t> ids(std::begin(prefix), std::end(prefix));
         ids.insert(ids.end(), n_image_tokens, image_token_id);
@@ -1102,11 +1125,25 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
         fprintf(stderr, "  Ready (%s, %d threads)\n", bname, n_threads);
     }
 
+    if (!ctx.diff_ref_path.empty() && !ctx.diff_ref_handle) {
+        auto * ref = new crispembed_diff::Ref();
+        if (!ref->load(ctx.diff_ref_path.c_str())) {
+            delete ref;
+            fprintf(stderr, "internvl2_ocr: failed to load diff reference %s\n", ctx.diff_ref_path.c_str());
+            return false;
+        }
+        ctx.diff_ref_handle = ref;
+    }
+
     return true;
 }
 
 void free_(context & ctx) {
     free_kv_cache(ctx);
+    if (ctx.diff_ref_handle) {
+        delete static_cast<crispembed_diff::Ref *>(ctx.diff_ref_handle);
+        ctx.diff_ref_handle = nullptr;
+    }
     if (ctx.vis_graph_ctx) {
         ggml_free(ctx.vis_graph_ctx);
         ctx.vis_graph_ctx = nullptr;
@@ -1193,37 +1230,32 @@ bool encode_vision_tile(context & ctx, const float * pixels, vision_result & out
     ggml_backend_tensor_get(vg.output, out.hidden, 0, n_pos * D * sizeof(float));
 
     // Diff comparison if enabled
-    if (!ctx.diff_ref_path.empty()) {
-        crispembed_diff::Ref ref;
-        if (ref.load(ctx.diff_ref_path.c_str())) {
-            ggml_tensor * pe_t = ggml_graph_get_tensor(vg.gf, "vis_patch_embed");
-            if (pe_t) {
-                float * vis_pe = (float *)malloc(n_pos * D * sizeof(float));
-                ggml_backend_tensor_get(pe_t, vis_pe, 0, n_pos * D * sizeof(float));
-                auto r = ref.compare("vis_patch_embed", vis_pe, n_pos * D);
-                printf("  vis_patch_embed: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n",
-                       r.cos_min, r.cos_global, r.max_abs, r.mine_norm, r.ref_norm, r.is_pass() ? "PASS" : "FAIL");
-                free(vis_pe);
-            }
+    if (auto * ref = diff_ref(ctx)) {
+        std::string nm;
+        ggml_tensor * pe_t = ggml_graph_get_tensor(vg.gf, "vis_patch_embed");
+        if (pe_t && diff_pick_name(ctx, "vis_patch_embed", nm)) {
+            float * vis_pe = (float *)malloc(n_pos * D * sizeof(float));
+            ggml_backend_tensor_get(pe_t, vis_pe, 0, n_pos * D * sizeof(float));
+            auto r = ref->compare(nm, vis_pe, n_pos * D);
+            printf("  %s: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", nm.c_str(), r.cos_min,
+                   r.cos_global, r.max_abs, r.mine_norm, r.ref_norm, r.is_pass() ? "PASS" : "FAIL");
+            free(vis_pe);
+        }
 
-            // Per-layer vision stages. The reference has carried vis_layer_0..23
-            // and vis_pixel_unshuffle all along and nothing ever read them, so a
-            // divergence between vis_patch_embed (1.000000) and vis_proj_output
-            // (0.913 on CPU) had 24 unbisected layers to hide in. The graph
-            // already names and set_output()s each one; this just compares them.
-            for (int i = 0; i < (int)ctx.m.vis_blocks.size(); i++) {
-                char nm[64];
-                snprintf(nm, sizeof(nm), "vis_layer_%d", i);
-                if (!ref.has(nm)) continue;
-                ggml_tensor * lt = ggml_graph_get_tensor(vg.gf, nm);
-                if (!lt) continue;
-                float * buf = (float *)malloc(n_pos * D * sizeof(float));
-                ggml_backend_tensor_get(lt, buf, 0, n_pos * D * sizeof(float));
-                auto rl = ref.compare(nm, buf, n_pos * D);
-                printf("  %s: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", nm, rl.cos_min,
-                       rl.cos_global, rl.max_abs, rl.mine_norm, rl.ref_norm, rl.is_pass() ? "PASS" : "FAIL");
-                free(buf);
-            }
+        // Per-layer vision stages: every vis_* tensor is ggml_set_output(), so
+        // reading the graph tensor here snapshots the actual block output.
+        for (int i = 0; i < (int)ctx.m.vis_blocks.size(); i++) {
+            char base[64];
+            snprintf(base, sizeof(base), "vis_layer_%d", i);
+            if (!diff_pick_name(ctx, base, nm)) continue;
+            ggml_tensor * lt = ggml_graph_get_tensor(vg.gf, base);
+            if (!lt) continue;
+            float * buf = (float *)malloc(n_pos * D * sizeof(float));
+            ggml_backend_tensor_get(lt, buf, 0, n_pos * D * sizeof(float));
+            auto rl = ref->compare(nm, buf, n_pos * D);
+            printf("  %s: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", nm.c_str(), rl.cos_min,
+                   rl.cos_global, rl.max_abs, rl.mine_norm, rl.ref_norm, rl.is_pass() ? "PASS" : "FAIL");
+            free(buf);
         }
     }
 
@@ -1246,12 +1278,12 @@ bool project_vision(context & ctx, const float * vis_hidden, int n_patches, proj
     // The last stage before the projector, and the only one computed on the
     // host — so it separates "the vision encoder drifted" from "the unshuffle
     // reshaped wrongly", which the projector output alone cannot distinguish.
-    if (!ctx.diff_ref_path.empty()) {
-        crispembed_diff::Ref uref;
-        if (uref.load(ctx.diff_ref_path.c_str()) && uref.has("vis_pixel_unshuffle")) {
-            auto ru = uref.compare("vis_pixel_unshuffle", unshuffled.data(), n_merged * merge_dim);
-            printf("  vis_pixel_unshuffle: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n",
-                   ru.cos_min, ru.cos_global, ru.max_abs, ru.mine_norm, ru.ref_norm, ru.is_pass() ? "PASS" : "FAIL");
+    if (auto * ref = diff_ref(ctx)) {
+        std::string nm;
+        if (diff_pick_name(ctx, "vis_pixel_unshuffle", nm)) {
+            auto ru = ref->compare(nm, unshuffled.data(), n_merged * merge_dim);
+            printf("  %s: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", nm.c_str(), ru.cos_min,
+                   ru.cos_global, ru.max_abs, ru.mine_norm, ru.ref_norm, ru.is_pass() ? "PASS" : "FAIL");
         }
     }
 
@@ -1274,6 +1306,15 @@ bool project_vision(context & ctx, const float * vis_hidden, int n_patches, proj
     out.embeds = (float *)malloc(n_merged * out_dim * sizeof(float));
     ggml_backend_tensor_get(pg.output, out.embeds, 0, n_merged * out_dim * sizeof(float));
 
+    if (auto * ref = diff_ref(ctx)) {
+        std::string nm;
+        if (diff_pick_name(ctx, "vis_proj_output", nm)) {
+            auto r = ref->compare(nm, out.embeds, n_merged * out_dim);
+            printf("  %s: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", nm.c_str(), r.cos_min,
+                   r.cos_global, r.max_abs, r.mine_norm, r.ref_norm, r.is_pass() ? "PASS" : "FAIL");
+        }
+    }
+
     ggml_free(pg.gctx);
     return true;
 }
@@ -1293,6 +1334,7 @@ bool encode_vision(context & ctx, const float * tiles, int n_tiles, vision_pipel
     float * all_embeds = (float *)malloc(total_tokens * out_dim * sizeof(float));
 
     for (int t = 0; t < n_tiles; t++) {
+        ctx.diff_tile_index = t;
         // Encode tile
         vision_result vr;
         if (!encode_vision_tile(ctx, tiles + t * tile_pixels, vr)) {
@@ -1323,6 +1365,13 @@ bool encode_vision(context & ctx, const float * tiles, int n_tiles, vision_pipel
     out.image_embeds = all_embeds;
     out.n_image_tokens = total_tokens;
     out.embed_dim = out_dim;
+    if (auto * ref = diff_ref(ctx)) {
+        if (ref->has("image_embeds")) {
+            auto r = ref->compare("image_embeds", out.image_embeds, (size_t)total_tokens * out_dim);
+            printf("  image_embeds: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", r.cos_min,
+                   r.cos_global, r.max_abs, r.mine_norm, r.ref_norm, r.is_pass() ? "PASS" : "FAIL");
+        }
+    }
     if (bench) {
         auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t_vis_total)
                       .count();
@@ -1370,16 +1419,27 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
         ggml_backend_tensor_set(mask, mask_data.data(), 0, T * T * sizeof(ggml_fp16_t));
     }
 
-    // Set splice inputs to identity (no image tokens in parity test)
+    // Set splice inputs: identity when no image is supplied; otherwise place
+    // each vision token at the matching <IMG_CONTEXT> position and zero the
+    // token-embedding contribution there (x = x * mask + image_embeds).
     ggml_tensor * splice_m = ggml_graph_get_tensor(lg.gf, "splice_mask");
     ggml_tensor * img_e = ggml_graph_get_tensor(lg.gf, "image_embeds");
-    if (splice_m) {
-        std::vector<float> ones((size_t)D * T, 1.0f);
-        ggml_backend_tensor_set(splice_m, ones.data(), 0, D * T * sizeof(float));
-    }
-    if (img_e) {
-        std::vector<float> zeros((size_t)D * T, 0.0f);
-        ggml_backend_tensor_set(img_e, zeros.data(), 0, D * T * sizeof(float));
+    if (splice_m || img_e) {
+        std::vector<float> mask_buf((size_t)D * T, 1.0f);
+        std::vector<float> img_buf((size_t)D * T, 0.0f);
+        if (img && img->image_embeds && img->n_image_tokens > 0) {
+            int img_idx = 0;
+            const int img_tok = (int)ctx.m.lhp.image_token_id;
+            for (int t = 0; t < T && img_idx < img->n_image_tokens; t++) {
+                if (token_ids[t] != img_tok) continue;
+                std::memcpy(img_buf.data() + (size_t)t * D, img->image_embeds + (size_t)img_idx * D,
+                            (size_t)D * sizeof(float));
+                for (int d = 0; d < D; d++) mask_buf[(size_t)t * D + d] = 0.0f;
+                img_idx++;
+            }
+        }
+        if (splice_m) ggml_backend_tensor_set(splice_m, mask_buf.data(), 0, (size_t)D * T * sizeof(float));
+        if (img_e) ggml_backend_tensor_set(img_e, img_buf.data(), 0, (size_t)D * T * sizeof(float));
     }
 
     // Compute
@@ -1398,41 +1458,46 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
     }
 
     // Diff comparison
-    if (!ctx.diff_ref_path.empty()) {
-        crispembed_diff::Ref ref;
-        if (ref.load(ctx.diff_ref_path.c_str())) {
-            // Compare embedding
-            {
-                float * buf = (float *)malloc(T * D * sizeof(float));
-                ggml_tensor * e = ggml_graph_get_tensor(lg.gf, "llm_embed");
-                if (e) {
-                    ggml_backend_tensor_get(e, buf, 0, T * D * sizeof(float));
-                    auto r = ref.compare("llm_embed", buf, T * D);
-                    printf("  llm_embed: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n",
-                           r.cos_min, r.cos_global, r.max_abs, r.mine_norm, r.ref_norm, r.is_pass() ? "PASS" : "FAIL");
-                }
-                free(buf);
-            }
-            // Compare debug intermediates (if present in ref)
-            // Dump raw rms_norm output for debugging
-            // Compare layer outputs
-            for (size_t i = 0; i < lg.layer_outputs.size(); i++) {
-                char name[64];
-                snprintf(name, sizeof(name), "llm_layer_%zu", i);
-                // A reference dumped with --max-llm-layers N holds only N
-                // layers. Comparing the rest against an absent tensor printed
-                // "cos=1.000000 max_abs=0.000000 FAIL" for every remaining
-                // layer — rows that look like 20 hard failures, and which
-                // inflate any automated stage count reading this output (the
-                // h2ovl parity kernel reported "27 stages" when the reference
-                // held 7). Skip what the reference does not contain.
-                if (!ref.has(name)) continue;
-                float * buf = (float *)malloc(T * D * sizeof(float));
-                ggml_backend_tensor_get(lg.layer_outputs[i], buf, 0, T * D * sizeof(float));
-                auto r = ref.compare(name, buf, T * D);
-                printf("  %s: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", name, r.cos_min,
+    if (auto * ref = diff_ref(ctx)) {
+        // Compare embedding (pre-splice token embedding).
+        {
+            float * buf = (float *)malloc(T * D * sizeof(float));
+            ggml_tensor * e = ggml_graph_get_tensor(lg.gf, "llm_embed");
+            if (e && ref->has("llm_embed")) {
+                ggml_backend_tensor_get(e, buf, 0, T * D * sizeof(float));
+                auto r = ref->compare("llm_embed", buf, T * D);
+                printf("  llm_embed: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", r.cos_min,
                        r.cos_global, r.max_abs, r.mine_norm, r.ref_norm, r.is_pass() ? "PASS" : "FAIL");
-                free(buf);
+            }
+            free(buf);
+        }
+        for (size_t i = 0; i < lg.layer_outputs.size(); i++) {
+            char name[64];
+            snprintf(name, sizeof(name), "llm_layer_%zu", i);
+            if (!ref->has(name)) continue;
+            float * buf = (float *)malloc(T * D * sizeof(float));
+            ggml_backend_tensor_get(lg.layer_outputs[i], buf, 0, T * D * sizeof(float));
+            auto r = ref->compare(name, buf, T * D);
+            printf("  %s: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", name, r.cos_min,
+                   r.cos_global, r.max_abs, r.mine_norm, r.ref_norm, r.is_pass() ? "PASS" : "FAIL");
+            free(buf);
+        }
+        if (ref->has("llm_output_norm")) {
+            auto r = ref->compare("llm_output_norm", out.hidden, T * D);
+            printf("  llm_output_norm: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", r.cos_min,
+                   r.cos_global, r.max_abs, r.mine_norm, r.ref_norm, r.is_pass() ? "PASS" : "FAIL");
+        }
+        if (out.logits && ref->has("llm_logits")) {
+            // The reference stores only the last C positions (the generation
+            // prefix); compare those rows against the native full-sequence
+            // logits. C is the slow axis in the GGUF shape [V, C].
+            auto sh = ref->shape("llm_logits");
+            const int rows = sh.size() >= 2 ? (int)sh[1] : 1;
+            if (rows > 0 && rows <= T) {
+                const float * mine = out.logits + (size_t)(T - rows) * V;
+                auto r = ref->compare("llm_logits", mine, (size_t)rows * V);
+                printf("  llm_logits: cos_min=%.6f cos_glob=%.6f max_abs=%.6f |mine|=%.4f |ref|=%.4f %s\n", r.cos_min,
+                       r.cos_global, r.max_abs, r.mine_norm, r.ref_norm, r.is_pass() ? "PASS" : "FAIL");
             }
         }
     }
@@ -1664,7 +1729,7 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // trigrams as well as loops, so compare those decoding policies separately.
     out.token_confidences.clear();
     const bool greedy = ctx.tok.reference_1b ? !core_env::explicitly_off("CRISPEMBED_INTERNVL2_GREEDY")
-                                            : core_env::on("CRISPEMBED_INTERNVL2_GREEDY");
+                                             : core_env::on("CRISPEMBED_INTERNVL2_GREEDY");
     const int no_repeat_ngram = greedy ? 0 : 3;
     int best_id = argmax_no_repeat_ngram(logits.data(), V, out.token_ids, no_repeat_ngram);
     float best_score = logits[best_id];

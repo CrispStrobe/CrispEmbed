@@ -1,0 +1,73 @@
+"""Weight-free controls for tools/ci-heavy/internvl2_fresh_compare.py."""
+
+import hashlib
+import importlib.util
+from pathlib import Path
+import py_compile
+import unittest
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load(name, rel):
+    spec = importlib.util.spec_from_file_location(name, ROOT / rel)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class InternVL2FreshCompareControls(unittest.TestCase):
+    def setUp(self):
+        self.mod = load("internvl2_fresh", "tools/ci-heavy/internvl2_fresh_compare.py")
+
+    def test_pins_and_default_pages_exist(self):
+        self.assertEqual(self.mod.MODEL, "OpenGVLab/InternVL2-1B")
+        self.assertEqual(len(self.mod.MODEL_REVISION), 40)
+        self.assertEqual(len(self.mod.WEIGHTS_SHA256), 64)
+        self.assertEqual(len(self.mod.GGUF_REVISION), 40)
+        self.assertEqual(set(self.mod.VARIANTS), {"f16", "q8_0"})
+        for name, spec in self.mod.VARIANTS.items():
+            self.assertEqual(len(spec["sha256"]), 64)
+            self.assertTrue(spec["file"].endswith(".gguf"))
+        for pid, rel in self.mod.DEFAULT_PAGES:
+            self.assertTrue((ROOT / rel).is_file(), (pid, rel))
+            self.assertGreater(hashlib.sha256((ROOT / rel).read_bytes()).digest_size, 0)
+
+    def test_stage_parsing_and_earliest_divergence(self):
+        text = "\n".join([
+            "  vis_patch_embed_t0: cos_min=1.000000 cos_glob=1.000000 max_abs=0.000000 |mine|=1.0000 |ref|=1.0000 PASS",
+            "  vis_layer_23_t0: cos_min=0.999900 cos_glob=0.999950 max_abs=0.002100 |mine|=2.0000 |ref|=2.0000 PASS",
+            "  llm_logits: cos_min=0.970000 cos_glob=0.999000 max_abs=0.300000 |mine|=8.0000 |ref|=8.1000 FAIL",
+        ])
+        stages = self.mod.parse_stage_lines(text)
+        self.assertEqual([s["name"] for s in stages], ["vis_patch_embed_t0", "vis_layer_23_t0", "llm_logits"])
+        self.assertAlmostEqual(stages[2]["max_abs"], 0.3)
+        s = self.mod.summarize_stages(stages)
+        self.assertEqual(s["count"], 3)
+        self.assertTrue(s["complete"])
+        self.assertEqual(s["earliest_stage_below_min_cos"], "llm_logits")
+        self.assertEqual(s["earliest_stage_above_max_abs"], "vis_layer_23_t0")
+        self.assertEqual(s["worst_cos_min"]["stage"], "llm_logits")
+        self.assertEqual(s["worst_max_abs"]["stage"], "llm_logits")
+        self.assertFalse(s["all_stages_min_cos"])
+        self.assertFalse(s["all_stages_max_abs"])
+
+    def test_empty_stage_parse_is_incomplete(self):
+        self.assertEqual(self.mod.parse_stage_lines("no stage metrics here"), [])
+        self.assertFalse(self.mod.summarize_stages([])["complete"])
+
+    def test_text_metrics(self):
+        m = self.mod.text_metrics("The quick brown fox.", "The quick  brown cat.")
+        self.assertFalse(m["exact"])
+        self.assertEqual(m["word_errors"], 1)
+        self.assertGreater(m["character_errors"], 0)
+        self.assertEqual(self.mod.text_metrics("a  b\nc", "a b c")["exact"], True)
+
+    def test_scripts_parse(self):
+        for rel in ("tools/dump_internvl2_upstream_reference.py",
+                    "tools/ci-heavy/internvl2_fresh_compare.py"):
+            py_compile.compile(str(ROOT / rel), doraise=True)
+
+
+if __name__ == "__main__":
+    unittest.main()
