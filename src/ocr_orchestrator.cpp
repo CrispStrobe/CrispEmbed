@@ -360,6 +360,7 @@ struct context {
     granite_vision_context * gv = nullptr;    // Granite Vision (LLaVA-Next)
     qwen35_ocr_context * qwen35 = nullptr;
     qwen35_ocr_context * ovis = nullptr; // separate from a LightOn stage in the same pipeline
+    std::string qwen35_model_path;
     std::string ovis_model_path;
     qwen35_ocr_context * ovis3 = nullptr;
     std::string ovis3_model_path;
@@ -1889,20 +1890,20 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
                 return {};
             }
         }
-        // Each ordered Ovis stage owns its model path, including fallbacks.
-        if (ovis && st.model_a != ctx->ovis_model_path) {
-            if (ctx->ovis) qwen35_ocr_free(ctx->ovis);
-            ctx->ovis = nullptr;
-            ctx->ovis_model_path.clear();
-        }
         auto *& selected = ovis ? ctx->ovis : ctx->qwen35;
+        auto & selected_path = ovis ? ctx->ovis_model_path : ctx->qwen35_model_path;
+        if (selected && st.model_a != selected_path) {
+            qwen35_ocr_free(selected);
+            selected = nullptr;
+            selected_path.clear();
+        }
         if (!selected) {
             selected = qwen35_ocr_init(st.model_a.c_str(), ctx->n_threads);
             if (!selected) {
                 ctx->stage_error = ovis ? "OvisOCR2 model initialization failed" : "Qwen3.5 OCR model initialization failed";
                 return {};
             }
-            if (ovis) ctx->ovis_model_path = st.model_a;
+            selected_path = st.model_a;
         }
         if (!qwen35_ocr_set_max_tokens(selected, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : 2048)) {
             ctx->stage_error = "Qwen3.5/OvisOCR2 rejected the OCR token limit";
