@@ -137,5 +137,21 @@
       { "page": "Table", "selection": "greedy", "tokens": 572, "stop": "deadline" }
     ],
     "limitations": "Every request reached its deadline. These partial outputs do not establish original/native decoded parity."
+  },
+  "markup_stripped_table_and_form_replays": {
+    "scoring": "Real-scan OCR benchmark normalization strips HTML and Markdown before NFKC, punctuation normalization and whitespace collapse.",
+    "lightonocr2_original_cuda_f32": {
+      "upstream_revision": "be7c41313c30e940fe5571de59e5fabc779e00c8",
+      "device": "NVIDIA Tesla T4",
+      "rows": [
+        { "page": "Table", "selection": "author sampling or greedy, identical output", "token_cap": 1024, "tokens": 626, "stop": "EOS", "cer": 0.0, "word_recall": 1.0 },
+        { "page": "English form scan", "selection": "author sampling or greedy, identical output", "token_cap": 1024, "tokens": 1024, "stop": "token cap", "cer": 0.3072, "word_recall": 0.6875 },
+        { "page": "English form scan", "selection": "author sampling", "token_cap": 4096, "tokens": 1366, "stop": "EOS", "cer": 0.0179, "word_recall": 1.0 }
+      ]
+    },
+    "ovisocr2_full_table": [
+      { "actual_patches": 988, "native_cer": 0.0263, "upstream_cer": 2.0897 },
+      { "actual_patches": 1976, "native_cer": 0.0022, "upstream_cer": 2.1138 }
+    ]
   }
 }
