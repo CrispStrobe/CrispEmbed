@@ -12,7 +12,8 @@ page=tests/regression/images/cc0/simple_table.jpg
 
 if [[ ${1:-} == --install-mesa ]]; then
     sudo apt-get update -qq
-    sudo apt-get install -y --no-install-recommends glslc libvulkan-dev mesa-vulkan-drivers vulkan-tools
+    sudo apt-get install -y --no-install-recommends glslc glslang-tools libvulkan-dev \
+        mesa-vulkan-drivers spirv-headers vulkan-tools
 fi
 
 git rev-parse HEAD > "$out/source.txt"
