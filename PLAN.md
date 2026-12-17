@@ -1,5 +1,55 @@
 # CrispEmbed plan — open work
 
+## Compact OCR support and quality gates
+
+This plan governs new OCR adoption and promotion of existing models and
+precisions. Keep historical test results and model cards available as evidence.
+
+- **License eligibility.** Require the exact weights, inherited components and
+  any required helper code to permit the intended use and distribution in the
+  EU. Exclude research-only weights, including TeleOCR and its existing
+  quantizations, and geographically incompatible weights, including HunyuanOCR.
+  Remove excluded models from supported/default selection and new publication
+  work. Retain their prior research receipts. Check OXR, Surya 2/2.5 and both
+  NVIDIA models against their exact terms before promotion. Indra remains
+  source-analysis only until its weight terms permit the intended use.
+- **Artifact budget.** Require less than 3,000,000,000 bytes for the complete
+  Q4_K package, including required vision weights, projectors, companion models
+  and task-specific weights. F16 or Q8_0 can serve as references and can qualify
+  when the complete package also fits. Record exact byte counts and measure peak
+  RAM and VRAM separately. Defer Qianfan-OCR from this compact lane. Its full
+  BF16 checkpoint is 9.48 GB and we have no verified sub-3 GB Q4_K conversion.
+- **Quality.** Treat a model, precision and task profile as **experimental-only**
+  for any document class where it exceeds 3% character error rate (CER) on a
+  held-out page or returns an incomplete result. A mixed-page average cannot
+  hide a failing class. Untested classes and unmeasured variants are
+  **unqualified** for default selection. Mark the status in the registry, CLI
+  and server model listings, and consumer/default routing. Preserve explicitly
+  qualified scopes. For document parsing, also score reading order and table
+  structure on independently annotated pages.
+- **Attribution.** Compare pinned upstream and native output on identical page
+  pixels, prompts, resize budgets and stop settings. Separate upstream quality,
+  native port fidelity and quantization loss. Use original dumper tensors and
+  `crispembed-diff` for the first differing stage and decision logits. Report
+  raw completion and per-page scores alongside aggregate scores. Execute builds
+  and inference on Kaggle CPU or GitHub CI, with authorized hosted GPU runs where
+  needed. Keep heavy inference off the Windows notebook.
+
+| Work order | Models and deliverable |
+|---|---|
+| 1. Qualify existing native work | Finish **MinerU2.5-Pro-2605** and **LightOnOCR-3-0.8B**, then **LightOnOCR-3-1B**. MinerU 2605 F32/F16 matched 8/8 decoded cases and Q8/mixed Q4 matched 6/8 with layout changes. Resolve the current precision, document-completion and consumer gaps before registering another default. Replay **OvisOCR3** on the official document Markdown task with separately frozen gold. Its existing plain OCR two-column failure remains experimental-only. |
+| 2. Add compact candidates | Start with **Uzhi-OCR-Luma-3.1** on degraded scans. Its upstream BF16 weights are 1.71 GB and it is based on the OvisOCR3 architecture. Next evaluate **Soma-1X-lite** (upstream Q8_0 and projector total 2.68 GB), **Granite Docling v2 2B** for DocTags and **Infinity-Parser2-Flash** for structured parsing. Verify each Q4_K package and compare against PaddleOCR-VL 1.8 and GLM-OCR before promotion. |
+| 3. Cover distinct compact workflows | Complete **Nemotron 3.5 Parse** from its native frontend through C-RADIO and the decoder. Evaluate **Nemotron OCR v2** as a PP-OCR alternative for region-level text and reading order, counting all three model components. Include **Surya 2 and 2.5** only after license eligibility is established, and distinguish them from the existing Surya detector. |
+| 4. Cover remaining exact checkpoints | Assess **Falcon-OCR**, **LightOnOCR-1B-1025**, **PaddleOCR-VL 1.5**, **MinerU2.5-2509** and **MinerU2.0-2505** for an eligible sub-3 GB artifact and a distinct benchmark or compatibility need. Keep already registered **Unlimited-OCR**, **PaddleOCR-VL 1.6/1.8**, **MiniCPM-OCR**, **LightOnOCR-2**, **MinerU Pro 2604**, **GLM-OCR** and **OvisOCR2** as pinned controls. Include **OXR-1.0** where its terms allow. |
+
+Use the [document evaluation contract](docs/ocr-document-evaluation.md) and
+[existing qualification evidence](docs/ocr-benchmark-expansion.md) to freeze the
+page splits, task settings and scorers. Use
+[Real5-OmniDocBench](https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench),
+[olmOCR-bench](https://huggingface.co/datasets/allenai/olmOCR-bench) and
+[OmniParseBench](https://huggingface.co/datasets/datalab-to/omni_parse_bench) as
+separate benchmark tracks. The 3% CER gate uses the paired held-out OCR results.
+
 ## OCR model selection after the December audit
 
 These assessments apply to the pinned artifacts and inputs in the linked
@@ -9,14 +59,14 @@ The corrected InternVL2 and GLM settings are on the audit branch.
 | Model | Where it works | Known limits |
 |---|---|---|
 | PaddleOCR-VL 1.8 F16 | General page OCR. The pinned original comparison is exact on four of five fixtures, with a newline difference on the fifth. | The larger F16 artifact and profile-specific long-page behavior matter for deployment. [Qualification](docs/paddleocr-vl.md) |
-| GLM-OCR Q8_0 | First choice for page text in the shared panel. Mean CER was 1.85% across six pages at the 1 MP default, with exact English prose and table. Japanese print also matched exactly in its separate control. | The degraded scan still had 6.39% CER. Video subtitles have separate suppression controls. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
+| GLM-OCR Q8_0 | Clean-page candidate. Mean CER was 1.85% across six pages at the 1 MP default, with exact English prose and table. Japanese print also matched exactly in its separate control. | Experimental-only for forms and degraded scans (3.54% and 6.39% CER on the panel). Q4_K is unqualified under the current matched panel. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
 | LightOnOCR-2 Q4_K | Tables and forms in the matched replay. Exact original table tokens and 2.85% form CER. | Accuracy evidence covers two pages. Bilinear remains the default. [Resize replay](tests/results/lighton2-resize-audit-20261217.json) |
 | PP-OCRv6 tiny | Line OCR and detector-to-recognizer pipelines. The production CPU receipt sample scored 2.21% CER. Windows Vulkan crops also passed. | Tiny lacks Japanese kana coverage. Recognition confidence is unavailable in the production result. The independent Paddle checkpoint provenance gate is open. [CPU qualification](docs/validation/ppocrv6-qualification-20261203/README.md) |
-| Qwen3-VL-2B Q4_K | Good page OCR alternate at 1 MP. Mean CER was 3.37% on the six-page panel with an F16 KV cache. | Form CER was 7.12%, and full-resolution table CER previously reached 8.97%. Q4_0 KV changed text on both physical T4 controls. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) [Cache results](tests/results/vlm-kv-vulkan-t4-20261217.json) |
-| InternVL2-1B Q8_0 | Compact alternate for clean prose and suitable tables. The corrected default averaged 11.43% CER over six pages. | The degraded scan had 32.78% CER. The legacy Q4_K default averaged 39.95% and is a poor general OCR choice. [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
+| Qwen3-VL-2B Q4_K | Experimental-only for general page OCR. Mean CER was 3.37% on the six-page panel at 1 MP with an F16 KV cache. | Forms, degraded scans and tables exceeded 3% in this profile. Q4_0 KV changed text on both physical T4 controls. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) [Cache results](tests/results/vlm-kv-vulkan-t4-20261217.json) |
+| InternVL2-1B Q8_0 / Q4_K | Both experimental-only for general page OCR. Corrected Q8_0 averaged 11.43% CER and the legacy Q4_K profile averaged 39.95% across six pages. | Q8_0 passed the English prose and table controls but exceeded 3% on the other four pages. Original F32 averaged 12.41%. [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
 | OvisOCR2 F16 | Qualified gated CPU profile at up to 1024 patches. Current native F16 CLI completed both original cutouts without repeated rows. | The 2048-patch mode remains experimental. Tested Q8 and Q4 recipes were rejected. [Profile](docs/ovisocr2.md) and [cutouts](tests/results/ovisocr2-original-crops-20261217.json) |
-| SmolDocling-256M Q8_0 | Lightweight DocTags for clean pages. | Both upstream and native repeated output on the degraded German fixture. Choose a different engine for degraded scans. [Audit](tests/results/vlm-runtime-audit-20261216.json) |
-| OvisOCR3 | Native diagnostic controls pass on the bounded reference lane. | The original plain-OCR quality gate failed. The model remains outside the public consumer aliases. [Handoff](docs/next-agent-handoff.md) |
+| SmolDocling-256M Q8_0 | Lightweight DocTags candidate for clean pages. | Experimental-only for general page OCR. Both upstream and native repeated output on the degraded German fixture. [Audit](tests/results/vlm-runtime-audit-20261216.json) |
+| OvisOCR3 | Native diagnostic controls pass on the bounded reference lane. | Plain OCR is experimental-only. Both upstream and native reached the cap at 52.36% CER on the two-column page. The document Markdown task is unqualified. [Handoff](docs/next-agent-handoff.md) |
 
 ### What the parity checks cover
 
