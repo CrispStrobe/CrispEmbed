@@ -14,6 +14,9 @@ if [[ ${1:-} == --install-mesa ]]; then
     sudo apt-get update -qq
     sudo apt-get install -y --no-install-recommends glslc glslang-tools libvulkan-dev \
         mesa-vulkan-drivers spirv-headers vulkan-tools
+    # ggml skips CPU devices during automatic device selection.
+    export GGML_VK_VISIBLE_DEVICES=0
+    export GGML_VK_ALLOW_GRAPHICS_QUEUE=1
 fi
 
 git rev-parse HEAD > "$out/source.txt"
@@ -33,6 +36,7 @@ cmake --build "$build" --parallel 3 --target crispembed-cli \
 
 url="https://huggingface.co/cstr/qwen3-vl-2b-crispembed-gguf/resolve/$revision/$filename"
 curl --fail --location --silent --show-error --retry 2 --max-time 600 "$url" -o "$model"
+echo "3651e80aa17d973fe2b12e234eba0f5e3735e2dfc9983448b9a8c4badf3c7de7  $model" | sha256sum --check
 sha256sum "$model" > "$out/model.sha256"
 
 for dtype in f16 q8_0 q4_0; do
