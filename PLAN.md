@@ -108,9 +108,30 @@ The [hosted A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-20261217.j
   `llm_logits` cos_min 0.999081 / global 0.999669, max abs 0.865829); decoded
   IDs/text still exact.
 
-This isolates legacy tanh GELU as the dominant port-fidelity deviation. The
-exact-erf gate remains default-off pending the broader pages/backends and owner
-decision; F16/Q8 published files and defaults are unchanged.
+The same A/B was repeated on `simple_form` (Kaggle CPU kernel v6, 56-token
+upstream decode; [receipt](tests/results/vlm-runtime-internvl2-gelu-erf-simple-form-20261217.json)).
+- `f32/tanh` and `f16/tanh` both first fail `cos_min < 0.999` at
+  `vis_layer_17_t0`; worst `llm_output_norm` max abs 17.2138 / 17.3418;
+  `llm_logits` max abs 0.113290 / 0.113673; decoded IDs/text exact.
+- `f32/erf` and `f16/erf` have no stage `cos_min < 0.999`; first `max_abs >
+  0.002` at `vis_layer_21_t0` (0.002037) and `vis_layer_22_t1` (0.002051);
+  worst `llm_output_norm` max abs 0.026245 / 0.031808; `llm_logits` max abs
+  0.000606 / 0.000602; decoded IDs/text exact.
+- `q8_0/tanh` retains quantization residual (first `cos_min < 0.999` at
+  `vis_layer_6_t0`, worst `vis_layer_23_t1` per-row -0.064616 / global 0.991080,
+  `llm_logits` cos_min 0.998945 / global 0.999601, max abs 0.979542) and
+  decoded IDs/text exact.
+- `q8_0/erf` keeps the same quantization residual (first `cos_min < 0.999` at
+  `vis_layer_6_t0`, worst `vis_layer_23_t1` per-row -0.062537 / global 0.994575,
+  `llm_logits` cos_min 0.999148 / global 0.999601, max abs 0.836934) but its
+  decoded IDs/text are not exact: first difference at token 53 (`Tous` upstream
+  vs `Diversité` native; 55 vs 56 tokens, CER 0.02994, WER 0.07692).
+
+The exact-erf arm fixes the tanh port-fidelity deviation on both bounded pages,
+but the `simple_form` Q8_0 arm changes a decoded tail token, so decoded parity
+is not monotonic with stage/logit cosine. The exact-erf gate remains default-off
+pending broader pages/backends and an owner decision; F16/Q8 published files and
+defaults are unchanged.
 
 | Model | Retained evidence and coverage limit |
 |---|---|
@@ -118,7 +139,7 @@ decision; F16/Q8 published files and defaults are unchanged.
 | OvisOCR2 | The earlier bounded audit passed 14/14 F32/F16 configurations across 943 frozen fields under calibrated tolerances, with four strict absolute-error flags. At 2,048 patches, 8/14 passed, with max errors 0.003945589 F32 and 0.004386902 F16. [Bounded audit](docs/ovisocr2.md) [Larger-input audit](tests/results/qwen35-ocr/ovisocr2-larger-inputs.json) |
 | OvisOCR3 | The hosted audit passed 14/14 configurations. F16 matched all 11 upstream plain-OCR cases, including the two-column loop at 52.36% CER. The inventory raw CER includes Markdown separators. The Markdown task needs its own reference and native comparison. [Native audit](docs/ovisocr3.md) [Paired outputs](tests/results/qwen35-ocr/ovisocr3-f16-quality.json) |
 | PP-OCRv6 tiny | Prior stage and graph comparisons used the pinned safetensors reference. Kaggle CPU returned 0% CER on three lines, 2.21% on the receipt and exact recognizer recovery. The independent full Paddle-backbone checkpoint identity is open. [Qualification](docs/validation/ppocrv6-qualification-20261203/README.md) |
-| InternVL2-1B | Kaggle F16 matched normalized upstream text on German prose and the table at 10.85% and 2.19% CER. Corrected Q8_0 averaged 11.43% versus 12.41% upstream across six pages. Fresh F32-upstream vs F16/Q8_0 comparison covers 217/109 stages on `simple_form`/`simple_table`: decoded IDs/text exact, but strict stage parity fails from `vis_layer_0_t0`. The gated exact-erf GELU A/B isolated the tanh approximation: F32/erf and F16/erf have no stage `cos_min < 0.999` (worst `llm_output_norm` max abs 0.0217/0.0325, logits max abs 0.00020 each), while Q8 retains quantization residual; decoded IDs/text remain exact. [Fresh comparison](tests/results/vlm-runtime-internvl2-fresh-20261217.json) [GELU A/B](tests/results/vlm-runtime-internvl2-gelu-erf-20261217.json) [Kaggle results](tests/results/vlm-runtime-defaults-20261217.json) [Matched controls](tests/results/vlm-runtime-audit-20261216.json) |
+| InternVL2-1B | Kaggle F16 matched normalized upstream text on German prose and the table at 10.85% and 2.19% CER. Corrected Q8_0 averaged 11.43% versus 12.41% upstream across six pages. Fresh F32-upstream vs F16/Q8_0 comparison covers 217/109 stages on `simple_form`/`simple_table`: decoded IDs/text exact, but strict stage parity fails from `vis_layer_0_t0`. The gated exact-erf GELU A/B on `simple_table` and `simple_form` removes all `cos_min < 0.999` stages for F32/erf and F16/erf (worst `llm_output_norm` max abs 0.0217/0.0325 and 0.0262/0.0318, logits max abs at most 0.00061), while Q8 retains quantization residual; on `simple_form`, Q8_0/erf changes the tail token (first diff 53, `Tous`→`Diversité`, CER 0.02994) whereas Q8_0/tanh decodes exact. [Fresh comparison](tests/results/vlm-runtime-internvl2-fresh-20261217.json) [GELU A/B table](tests/results/vlm-runtime-internvl2-gelu-erf-20261217.json) [GELU A/B form](tests/results/vlm-runtime-internvl2-gelu-erf-simple-form-20261217.json) [Kaggle results](tests/results/vlm-runtime-defaults-20261217.json) [Matched controls](tests/results/vlm-runtime-audit-20261216.json) |
 | Qwen3-VL-2B | Historical F16 stage comparisons and current Q4_K decoded checks. Full stage coverage for the current variant is open. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) |
 | GLM-OCR | Historical vision-stage comparisons and current decoded tests on the corrected Q8_0 alias. A fresh end-to-end stage matrix for the new default across backends remains open. |
 | LightOnOCR-2 / SmolDocling | Current comparison covers decoded text or token outputs. Historical dumps and partial tensor checks leave complete parity for the current preprocessing and generation paths open. |
