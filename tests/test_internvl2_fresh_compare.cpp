@@ -81,6 +81,7 @@ static std::string id_array(const std::vector<int32_t> & ids) {
 }
 
 static int crispembed_test_main(int argc, char ** argv) {
+    setvbuf(stdout, nullptr, _IOLBF, 0);
     if (argc < 7) {
         fprintf(stderr,
                 "usage: %s <model.gguf> <tiles.f32> <prompt.ids> <completion.ids> <reference.gguf> "

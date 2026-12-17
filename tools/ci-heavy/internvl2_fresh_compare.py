@@ -136,13 +136,13 @@ def summarize_stages(stages, max_abs_budget=0.002, min_cos=0.999):
 
 def run_command(label, command, log_path, env=None, timeout=10000):
     started = time.monotonic()
-    with open(log_path, "wb") as log:
-        proc = subprocess.run([str(x) for x in command], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                              env=env, timeout=timeout)
-        log.write(proc.stdout)
-        text = proc.stdout.decode("utf-8", "replace")
+    proc = subprocess.run([str(x) for x in command], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          env=env, timeout=timeout)
+    stdout = proc.stdout.decode("utf-8", "replace")
+    stderr = proc.stderr.decode("utf-8", "replace")
+    Path(log_path).write_bytes(b"--- stdout ---\n" + proc.stdout + b"\n--- stderr ---\n" + proc.stderr)
     return {"label": label, "command": [str(x) for x in command], "returncode": proc.returncode,
-            "elapsed_s": round(time.monotonic() - started, 2), "stdout": text,
+            "elapsed_s": round(time.monotonic() - started, 2), "stdout": stdout, "stderr": stderr,
             "log": str(log_path)}
 
 
@@ -285,7 +285,7 @@ def main(argv=None):
         up = run_command("upstream", cmd, upstream_log, env=env_common)
         if up["returncode"] != 0 or not upstream_json.is_file():
             report["cases"][pid] = {"status": "upstream_failed",
-                                    "upstream": {k: v for k, v in up.items() if k != "stdout"}}
+                                    "upstream": {k: v for k, v in up.items() if k not in ("stdout", "stderr")}}
             failures.append(f"{pid}:upstream")
             save_report()
             continue
@@ -323,7 +323,7 @@ def main(argv=None):
             nr = run_command(f"native-{vname}", ncmd, nlog, env={**env_common, "INTERNVL2_OCR_FORCE_CPU": "1"})
             if nr["returncode"] != 0 or not nout.is_file():
                 case["variants"][vname] = {"status": "native_failed",
-                                           "run": {k: v for k, v in nr.items() if k != "stdout"}}
+                                           "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")}}
                 failures.append(f"{pid}:{vname}")
                 report["cases"][pid] = case
                 save_report()
@@ -342,7 +342,7 @@ def main(argv=None):
             case["variants"][vname] = {
                 "status": "ok",
                 "gguf": {kk: vv for kk, vv in vinfo.items() if kk != "path"},
-                "run": {k: v for k, v in nr.items() if k != "stdout"},
+                "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")},
                 "native": {
                     "n_tiles": native["n_tiles"],
                     "n_image_tokens": native["n_image_tokens"],
