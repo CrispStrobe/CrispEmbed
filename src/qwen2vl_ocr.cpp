@@ -180,6 +180,24 @@ bool backend_is_metal(ggml_backend_t backend) {
     return name && (std::strcmp(name, "MTL") == 0 || std::strcmp(name, "Metal") == 0);
 }
 
+static std::string first_unsupported_weight(ggml_backend_t backend, const char * path) {
+    if (!path) return {};
+    ggml_context * tensors = nullptr;
+    gguf_context * meta = gguf_init_from_file(path, { true, &tensors });
+    if (!meta) return {}; // The weight loader reports invalid or missing model files.
+
+    std::string name;
+    for (auto * tensor = ggml_get_first_tensor(tensors); tensor; tensor = ggml_get_next_tensor(tensors, tensor)) {
+        if (!ggml_backend_supports_op(backend, tensor)) {
+            name = ggml_get_name(tensor);
+            break;
+        }
+    }
+    ggml_free(tensors);
+    gguf_free(meta);
+    return name;
+}
+
 #ifdef CRISPEMBED_TELEOCR_TESTING
 void observe(context & ctx, const char * name, const float * data, size_t count, int64_t row_width) {
     if (ctx.observer) ctx.observer(ctx.observer_data, name, data, count, row_width);
@@ -1664,6 +1682,18 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity, c
         fprintf(stderr, "TeleOCR: experimental non-Metal GPU path requested; its numerical and decoded-output "
                         "parity have not been qualified.\n");
     if (!ctx.backend) ctx.backend = ggml_backend_cpu_init();
+    // Vulkan can allocate a buffer larger than a shader can address. Once a
+    // weight is resident there the scheduler cannot move it to CPU itself.
+    if (std::strncmp(ggml_backend_name(ctx.backend), "Vulkan", 6) == 0) {
+        auto unsupported = first_unsupported_weight(ctx.backend, gguf_path);
+        if (unsupported.empty()) unsupported = first_unsupported_weight(ctx.backend, mmproj_path);
+        if (!unsupported.empty()) {
+            fprintf(stderr, "qwen2vl_ocr: %s cannot use model tensor '%s'; loading on CPU\n",
+                    ggml_backend_name(ctx.backend), unsupported.c_str());
+            ggml_backend_free(ctx.backend);
+            ctx.backend = ggml_backend_cpu_init();
+        }
+    }
     if (ggml_backend_is_cpu(ctx.backend)) ggml_backend_cpu_set_n_threads(ctx.backend, n_threads);
     ctx.backend_cpu = ggml_backend_is_cpu(ctx.backend) ? nullptr : ggml_backend_cpu_init();
     ctx.metal_native_fa = backend_is_metal(ctx.backend) && !core_env::explicitly_off("CRISPEMBED_QWEN2VL_METAL_FA");

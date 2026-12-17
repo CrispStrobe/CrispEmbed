@@ -10,11 +10,23 @@ filename=qwen3-vl-2b-q4_k.gguf
 model=$scratch/$filename
 page=tests/regression/images/cc0/simple_table.jpg
 
+expected_backend=Vulkan
+types=(f16 q8_0 q4_0)
+if [[ ${1:-} == --verify-mesa-fallback ]]; then
+    sudo apt-get update -qq
+    sudo apt-get install -y --no-install-recommends glslc glslang-tools libvulkan-dev \
+        mesa-vulkan-drivers spirv-headers vulkan-tools
+    export GGML_VK_VISIBLE_DEVICES=0
+    export GGML_VK_ALLOW_GRAPHICS_QUEUE=1
+    expected_backend=CPU
+    types=(f16)
+fi
+
 git rev-parse HEAD > "$out/source.txt"
 git ls-tree HEAD ggml >> "$out/source.txt"
 sha256sum "$page" > "$out/input.sha256"
 vulkaninfo --summary > "$out/vulkaninfo.txt" 2>&1
-if ! grep -Eq 'PHYSICAL_DEVICE_TYPE_(DISCRETE_GPU|INTEGRATED_GPU)' "$out/vulkaninfo.txt"; then
+if [[ $expected_backend == Vulkan ]] && ! grep -Eq 'PHYSICAL_DEVICE_TYPE_(DISCRETE_GPU|INTEGRATED_GPU)' "$out/vulkaninfo.txt"; then
     echo "No physical Vulkan GPU was reported" >&2
     exit 1
 fi
@@ -30,12 +42,15 @@ curl --fail --location --silent --show-error --retry 2 --max-time 600 "$url" -o 
 echo "3651e80aa17d973fe2b12e234eba0f5e3735e2dfc9983448b9a8c4badf3c7de7  $model" | sha256sum --check
 sha256sum "$model" > "$out/model.sha256"
 
-for dtype in f16 q8_0 q4_0; do
+for dtype in "${types[@]}"; do
     CRISPEMBED_KV_QUANT_QWEN2VL="$dtype" CRISPEMBED_QWEN2VL_MAX_PIXELS=400000 \
     CRISPEMBED_QWEN2VL_BENCH=1 CRISPEMBED_VLM_MEM_REPORT=1 \
         timeout 650 "$build/crispembed" -m "$model" --gpu-backend vulkan --ocr "$page" \
         --ocr-max-tokens 64 -t 4 > "$out/$dtype.txt" 2> "$out/$dtype.stderr"
-    grep -Ei "backend KV cache:.*\($dtype on Vulkan" "$out/$dtype.stderr"
+    grep -Ei "backend KV cache:.*\($dtype on $expected_backend" "$out/$dtype.stderr"
     grep -E 'decode_total: [0-9]+ms \([1-9][0-9]* steps\)' "$out/$dtype.stderr"
     test -s "$out/$dtype.txt"
 done
+if [[ $expected_backend == CPU ]]; then
+    grep -E "Vulkan[0-9]+ cannot use model tensor '.+'; loading on CPU" "$out/f16.stderr"
+fi
