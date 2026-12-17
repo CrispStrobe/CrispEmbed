@@ -31,6 +31,13 @@ also passed at `a47dc32d`. A three-stage chain used a valid recognizer, a
 missing recognizer, and the valid recognizer again. The middle stage produced
 zero text and the last stage recovered the exact original page text.
 
+The two whole-page cases and ordered-stage recovery also passed on Kaggle CPU
+at `dbd5bffd85a43a9d68dbf2b7234553ecf7a163a1`, using two inference threads and the
+pinned tiny F16 detector and Q8-head recognizer. The three-line page had three
+regions and 0% character error (1.42 s). The receipt had 42 regions and 2.21%
+character error (5.08 s). Recovery returned the exact baseline text (3.23 s).
+The Kaggle run covered page inference and stage recovery.
+
 ## Original qualification
 
 This bounded lane continues the 24 November tiny stride and Vulkan crop fixes.
