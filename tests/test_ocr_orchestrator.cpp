@@ -947,6 +947,23 @@ static void test_unified_failure_status() {
           "next invalid request replaces the previous failure");
     crispembed_ocr_pipeline_free(ctx);
 
+    crispembed_ocr_stage ovis_stage = stage;
+    ovis_stage.engine = 21;
+    ctx = crispembed_ocr_pipeline_init_stages(0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
+                                              &ovis_stage, 1, 1);
+    CHECK(ctx != nullptr, "Ovis failure fixture initializes lazily");
+    if (ctx) {
+        count = 99;
+        text = "stale";
+        confidence = 1;
+        CHECK(crispembed_ocr_pipeline_run(ctx, path.c_str(), &count, &text, &confidence) == nullptr,
+              "unavailable Ovis model returns NULL results");
+        CHECK(count == 0 && text == nullptr && confidence == 0, "Ovis failure clears outputs");
+        CHECK(std::strstr(crispembed_ocr_pipeline_last_error(ctx), "OvisOCR2") != nullptr,
+              "Ovis configuration or model failure survives the C boundary");
+        crispembed_ocr_pipeline_free(ctx);
+    }
+
     // Real run_file/C boundary: a permissive unknown empty second stage must
     // not short-circuit the reported failure from the first unified stage.
     crispembed_ocr_stage mixed_stages[2] = { stage, {} };

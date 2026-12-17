@@ -1857,21 +1857,37 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
     case engine::qwen35_ocr:
     case engine::ovisocr2: {
         const bool ovis = st.eng == engine::ovisocr2;
+        if (st.model_a.empty()) {
+            ctx->stage_error = ovis ? "OvisOCR2 stage missing model_a" : "Qwen3.5 OCR stage missing model_a";
+            return {};
+        }
         if (ovis) {
             if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !core_env::on("CRISPEMBED_OVISOCR2_FRONTEND") ||
-                !core_env::on("CRISPEMBED_OVISOCR2_INFERENCE") || !st.params.vlm_prompt.empty())
+                !core_env::on("CRISPEMBED_OVISOCR2_INFERENCE")) {
+                ctx->stage_error = "OvisOCR2 inference is disabled by the runtime configuration";
                 return {};
+            }
+            if (!st.params.vlm_prompt.empty()) {
+                ctx->stage_error = "OvisOCR2 requires its built-in OCR prompt";
+                return {};
+            }
             auto * meta = core_gguf::open_metadata(st.model_a.c_str());
             const bool exact_profile = meta && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 2 &&
                                        core_gguf::kv_str(meta, "qwen35_ocr.profile", "") == "ovisocr2";
             if (meta) core_gguf::free_metadata(meta);
-            if (!exact_profile) return {};
+            if (!exact_profile) {
+                ctx->stage_error = "OvisOCR2 requires a readable format-2 GGUF with the ovisocr2 profile";
+                return {};
+            }
         }
         if (!ovis) {
             auto * meta = core_gguf::open_metadata(st.model_a.c_str());
             const bool legacy_profile = meta && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 1;
             if (meta) core_gguf::free_metadata(meta);
-            if (!legacy_profile) return {};
+            if (!legacy_profile) {
+                ctx->stage_error = "Qwen3.5 OCR requires a readable format-1 GGUF";
+                return {};
+            }
         }
         // Each ordered Ovis stage owns its model path, including fallbacks.
         if (ovis && st.model_a != ctx->ovis_model_path) {
@@ -1881,19 +1897,17 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         }
         auto *& selected = ovis ? ctx->ovis : ctx->qwen35;
         if (!selected) {
-            if (st.model_a.empty()) {
-                fprintf(stderr, "ocr_orchestrator: qwen35/ovis stage missing model_a\n");
-                return {};
-            }
             selected = qwen35_ocr_init(st.model_a.c_str(), ctx->n_threads);
             if (!selected) {
-                fprintf(stderr, "ocr_orchestrator: qwen35/ovis load failed\n");
+                ctx->stage_error = ovis ? "OvisOCR2 model initialization failed" : "Qwen3.5 OCR model initialization failed";
                 return {};
             }
             if (ovis) ctx->ovis_model_path = st.model_a;
         }
-        if (!qwen35_ocr_set_max_tokens(selected, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : 2048))
+        if (!qwen35_ocr_set_max_tokens(selected, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : 2048)) {
+            ctx->stage_error = "Qwen3.5/OvisOCR2 rejected the OCR token limit";
             return {};
+        }
         int w = pw, h = ph;
         unsigned char * loaded = nullptr;
         const unsigned char * img = px;
@@ -1902,7 +1916,10 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             loaded = stbi_load(path, &w, &h, &c, 3);
             img = loaded;
         }
-        if (!img) return {};
+        if (!img) {
+            ctx->stage_error = "Qwen3.5/OvisOCR2 could not decode the OCR image";
+            return {};
+        }
         int len = 0;
         const char * t = qwen35_ocr_recognize_raw(
             selected, img, w, h, 3, st.params.vlm_prompt.empty() ? nullptr : st.params.vlm_prompt.c_str(), &len);
