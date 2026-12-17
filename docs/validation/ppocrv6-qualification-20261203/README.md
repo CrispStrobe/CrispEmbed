@@ -22,6 +22,11 @@ models. A failed stage reports a diagnostic to the pipeline so a configured
 fallback can run. A successful detector pass with zero text regions remains a
 valid empty result.
 
+The [whole-page replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50047566190)
+passed at `b02fe112` with the production-default Q8-head recognizer. The
+three-line page matched exactly across three detected regions. The receipt
+retained 42 regions and 2.21% character error.
+
 ## Original qualification
 
 This bounded lane continues the 24 November tiny stride and Vulkan crop fixes.
