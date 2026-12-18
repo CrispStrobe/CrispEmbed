@@ -375,7 +375,7 @@ Hermes-2 OCR prompt and greedy decoding. Each of `CRISPEMBED_INTERNVL2_PIL_RESIZ
 `CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` and `CRISPEMBED_INTERNVL2_GREEDY` can
 be set to `0` to replay its legacy behavior. `CRISPEMBED_INTERNVL2_GELU_ERF=1`
 opts into exact-erf GELU in the vision MLP/projector (upstream behavior); the
-legacy tanh approximation remains default-off pending promotion. The
+legacy tanh approximation remains the default by owner decision. The
 `internvl2-1b` registry alias selects Q8_0. The explicit `internvl2-1b-q4_k`
 alias resolves existing cached Q4_K files.
 
