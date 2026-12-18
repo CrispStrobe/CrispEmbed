@@ -285,6 +285,8 @@ def main(argv=None):
                     help="native test build/run backend (default cpu)")
     ap.add_argument("--cuda-arch", default="",
                     help="CUDA compute capability digits (e.g. 75); auto-detected when omitted")
+    ap.add_argument("--f32-exact", action="store_true",
+                    help="enable CRISPEMBED_INTERNVL2_F32_EXACT=1 for the native runs")
     args = ap.parse_args(argv)
     variants = [v.strip() for v in args.variants.split(",") if v.strip()]
     arms = [a.strip() for a in args.gelu_arms.split(",") if a.strip()]
@@ -326,6 +328,7 @@ def main(argv=None):
         "arms": {a: ARMS[a] for a in arms},
         "native_backend": args.native_backend,
         "native_cuda_arch": cuda_arch or None,
+        "f32_exact": bool(args.f32_exact),
         "build_mode": os.environ.get("CRISPEMBED_BUILD_MODE", "portable"),
         "threads": args.threads,
         "max_new_tokens": args.max_new_tokens,
@@ -412,7 +415,8 @@ def main(argv=None):
                 ncmd = [exe, vinfo["path"], str(tiles_path), str(prompt_path), str(completion_path),
                         str(ref_gguf), str(nout), str(args.max_new_tokens), str(args.threads)]
                 print(f"[{pid}] native {label}", flush=True)
-                env = {**env_common, **backend_env(args.native_backend), **ARMS[arm]}
+                env = {**env_common, **backend_env(args.native_backend), **ARMS[arm],
+                       "CRISPEMBED_INTERNVL2_F32_EXACT": "1" if args.f32_exact else "0"}
                 nr = run_command(f"native-{vname}-{arm}", ncmd, nlog, env=env)
                 if nr["returncode"] != 0 or not nout.is_file():
                     case["variants"][label] = {

@@ -250,6 +250,12 @@ struct context {
     int n_threads = 1;
     int verbosity = 1;
     bool bench = false;
+    // Opt-in strict-F32 replay path (CRISPEMBED_INTERNVL2_F32_EXACT): request
+    // GGML_PREC_F32 on matmuls/flash-attention, use an F32 KV cache, and on
+    // backends whose flash-attention path stages K/V as FP16 (CUDA/Metal)
+    // replace flash_attention with explicit F32 matmul+softmax attention.
+    bool f32_exact = false;
+    bool explicit_attention = false;
 
     // Optional diff harness path. load() parses this reference once and keeps
     // it for every vision tile, projector call and decoder comparison.
