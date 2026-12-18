@@ -390,9 +390,11 @@ vision/projector matmuls), `vision_attn`, `llm` (F32 decoder matmuls plus
 attention/KV), `matmul` (F32 vision and decoder matmuls only), or `full` (all
 matmuls, attention and KV; `CRISPEMBED_INTERNVL2_F32_EXACT=1` is the legacy
 alias for `full`). Unset means `default` unless the legacy gate is on.
-`CRISPEMBED_QUANTIZE_INTERNVL2_POLICY=internvl2_q8_v1` (base `q8_0`, quantize
-from the F32 conversion) or `internvl2_compact_v1` (requested base `q4_k`, from
-the pinned F16) select the measured mixed recipes in
+`CRISPEMBED_QUANTIZE_INTERNVL2_POLICY=internvl2_q8_lmhead_v1` (base `q8_0`,
+quantize from the F32 conversion; recommended Q8 policy with F16 LM head),
+`internvl2_q8_v1` (the earlier Q8-head comparison recipe) or
+`internvl2_compact_v1` (requested base `q4_k`, from the pinned F16) select the
+measured mixed recipes in
 [InternVL2 quantization](internvl2-quantized.md).
 
 ### Other OCR engines

@@ -99,8 +99,11 @@ static const Qwen2vlPolicy * g_qwen2vl_policy = nullptr;
 // "internvl2" source and the policy's base type. Rules go before any
 // --tensor-type override and equal tools/internvl2_quant_recipes.json
 // (tests/test_internvl2_quant_policy.py):
-//   internvl2_q8_v1       Q8_0 decoder; vision/projector F16 (the Q8_0 built-in
-//                         vision rule, recorded explicitly for the named policy)
+//   internvl2_q8_lmhead_v1  Q8_0 decoder; vision/projector F16 and F16 lm_head.
+//                         Recommended strict Q8 policy: F16 lm_head removes the
+//                         simple_form greedy near-tie on CPU/CUDA/Vulkan.
+//   internvl2_q8_v1       earlier Q8_0 decoder with Q8_0 LM head; vision/projector
+//                         F16 (kept for comparison; strict full flips token 34)
 //   internvl2_compact_v1  Q4_K requested base; 896-wide decoder rows make
 //                         Q4_K unusable, so the measured compact mix keeps
 //                         vision/projector F16, Q8_0 attention/embeddings/head,
@@ -112,6 +115,10 @@ struct Internvl2Policy {
 };
 static const std::vector<Internvl2Policy> & internvl2_policies() {
     static const std::vector<Internvl2Policy> policies = {
+        { "internvl2_q8_lmhead_v1",
+          GGML_FTYPE_MOSTLY_Q8_0,
+          { { "v.*", GGML_TYPE_F16 },
+            { "l.lm_head.weight", GGML_TYPE_F16 } } },
         { "internvl2_q8_v1",
           GGML_FTYPE_MOSTLY_Q8_0,
           { { "v.*", GGML_TYPE_F16 } } },
@@ -2018,7 +2025,7 @@ int main(int argc, char ** argv) {
         if (!g_internvl2_policy || g_qwen2vl_policy || g_minicpm_policy || g_unlimited_ocr2_policy || g_josev_policy) {
             fprintf(stderr,
                     "unknown or conflicting CRISPEMBED_QUANTIZE_INTERNVL2_POLICY '%s' "
-                    "(internvl2_q8_v1|internvl2_compact_v1)\n",
+                    "(internvl2_q8_lmhead_v1|internvl2_q8_v1|internvl2_compact_v1)\n",
                     name);
             return 1;
         }

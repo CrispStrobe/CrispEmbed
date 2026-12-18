@@ -27,8 +27,19 @@ contains:
 
 | Policy | Requested base / source | Actual stored types | Size |
 |---|---|---|---:|
-| `internvl2_q8_v1` | `q8_0` from pinned F32 conversion | vision/projector matrices F16 (4-D `v.patch_embed` kept F32 for host conv); all decoder matrices + embeddings/LM head Q8_0; norms/biases F32 | 1,292,903,616 B (1.293 GB) |
-| `internvl2_compact_v1` | `q4_k` from pinned F16 | vision/projector matrices F16 (source `v.patch_embed` F16); attention/embeddings/LM head/gate/up Q8_0; `ffn_down` Q6_K; norms/biases F32 | 1,266,974,176 B (1.267 GB) |
+| `internvl2_q8_lmhead_v1` (selected) | `q8_0` from pinned F32 conversion | vision/projector matrices F16 (4-D `v.patch_embed` kept F32 for host conv); decoder matrices + embeddings Q8_0; **LM head F16**; norms/biases F32 | 1,420,293,728 B (1.420 GB) |
+| `internvl2_q8_v1` (earlier Q8-head candidate) | `q8_0` from pinned F32 conversion | vision/projector matrices F16 (4-D `v.patch_embed` kept F32 for host conv); all decoder matrices + embeddings/LM head Q8_0; norms/biases F32 | 1,292,903,616 B (1.293 GB) |
+| `internvl2_compact_v1` (selected compact) | `q4_k` from pinned F16 | vision/projector matrices F16 (source `v.patch_embed` F16); attention/embeddings/LM head/gate/up Q8_0; `ffn_down` Q6_K; norms/biases F32 | 1,266,974,176 B (1.267 GB) |
+
+`internvl2_q8_lmhead_v1` keeps the F32-source Q8 decoder but stores `l.lm_head.weight`
+as F16. That removes the greedy near-tie on `simple_form` that `internvl2_q8_v1`
+showed under strict `full`: both fresh pages now decode exactly under `full` on
+CPU, CUDA and Vulkan (logit cosine min 0.999686/0.999714). CUDA legacy also
+decodes both pages exactly; CPU and Vulkan legacy decode `simple_form` exactly
+and change `simple_table` token 67 (CER 0.0272). The measured tensor artifact
+(`q8_f32src_lmhead_f16`, SHA-256 `19498aa6fdb1…`, 1,420,293,728 B) was built
+with the same tensor rules; the named policy additionally writes the
+`internvl2.quantization.policy` GGUF key (64-byte model-free fixture delta).
 
 `internvl2_compact_v1` intentionally records that it contains **no Q4_K
 tensor**: the 896-wide decoder rows force the Q4_K target to fall back, and a
@@ -87,8 +98,15 @@ Hosted Kaggle Tesla T4 (`sm_75`), source `a950c716c`, erf arm, bounded fresh
 pages. The F16 control clears strict parity and decodes exactly in both
 `vision_attn` and `full`.
 
-- **`internvl2_q8_v1`** (F32-source Q8): final-logit cosine min
-  0.999661/0.999700, worst decoder-layer cosine 0.996765/0.997288.
+- **`internvl2_q8_lmhead_v1`** (selected, F32-source Q8 + F16 LM head): both
+  `legacy` and `full` decoded both pages exactly (CER/WER 0). `full`
+  final-logit cosine min 0.999686/0.999714, max abs 0.4387/0.3666, worst
+  decoder-layer cosine 0.996765/0.997288; `legacy` cosine min
+  0.999370/0.999035. The F16 head removes the `simple_form` token-34 near-tie
+  while keeping the exact default-path decode.
+- **`internvl2_q8_v1`** (earlier Q8-head candidate, superseded by
+  `internvl2_q8_lmhead_v1`): final-logit cosine min 0.999661/0.999700, worst
+  decoder-layer cosine 0.996765/0.997288.
   - `legacy` decoded exactly on both pages (CER 0; no strict parity).
   - `vision_attn` changed decoded text (first diff 12 / 79, CER 0.3892 /
     0.0435); F32 attention/KV does not fix quantized decoder matmul error.
@@ -96,8 +114,9 @@ pages. The F16 control clears strict parity and decodes exactly in both
     (CER 0.2934), a greedy near-tie that survives with logit cosine 0.999661.
     The earlier F16-source candidate with an extra F16 LM head
     (`q8_fresh_lmhead_f16`, 1.420 GB) decoded both pages exactly under `full`
-    but flipped token 34 under `legacy`; the F32-source Q8 policy is preferred
-    because default-path decode is exact on both pages.
+    but flipped token 34 under `legacy`; the F32-source LM-head policy
+    `internvl2_q8_lmhead_v1` supersedes this Q8-head recipe and resolves the
+    near-tie under both modes on CUDA and under strict `full` on all backends.
 - **`internvl2_compact_v1`**: final-logit cosine min 0.999149/0.998906, worst
   decoder-layer cosine 0.986023 on both pages.
   - `legacy` and `vision_attn` fail decoded output (CER 0.0539/0.9049 and
@@ -137,6 +156,11 @@ positions.
   `vision_attn` also clears `cos_min < 0.999` and decodes both pages exactly
   (logit cosine 0.999913/0.999894) but leaves larger hidden-state absolute
   error (10.4 at `llm_layer_4`); `full` stays the absolute-fidelity reference.
+- `internvl2_q8_lmhead_v1` (source `18eebf36e`): `full` decoded both pages
+  exactly (final-logit cosine min 0.999686/0.999714, max abs 0.4387/0.3666),
+  matching CPU/CUDA logits and stages. `legacy` decoded `simple_form` exactly
+  and changed `simple_table` token 67 (CER 0.0272). `vision_attn` decoded both
+  pages exactly but still missed strict stage cosine (0.996233/0.997055).
 - `internvl2_q8_v1`: `full` decoded `simple_table` exactly and flipped
   `simple_form` token 34 (CER 0.2934) exactly as on CPU and CUDA. `legacy`
   decoded `simple_form` exactly and changed `simple_table` token 67 (CER
@@ -176,6 +200,10 @@ pages. Strict `full` quantized stages and final logits match CUDA and Vulkan.
 - F32 control: both `legacy` and `full` decoded exactly on both pages and
   cleared strict `cos_min < 0.999`; final-logit max absolute error 0.0006 /
   0.0002, worst hidden max absolute error 0.026 / 0.022.
+- `internvl2_q8_lmhead_v1` (source `18eebf36e`): `full` final-logit cosine min
+  0.999686/0.999714 and decoded both pages exactly, matching CUDA and Vulkan.
+  `legacy` decoded `simple_form` exactly and changed `simple_table` token 67
+  (CER 0.0272).
 - `internvl2_q8_v1`: `full` final-logit cosine min 0.999661/0.999700, flipped
   `simple_form` token 34 (CER 0.2934) and decoded `simple_table` exactly.
   `legacy` also flipped `simple_form` token 34 and changed `simple_table`
@@ -198,8 +226,10 @@ pages. Strict `full` quantized stages and final logits match CUDA and Vulkan.
 ## Six-page decoded panel
 
 Hosted Kaggle Tesla T4 CLI OCR (`--ocr --ocr-max-tokens 4096`, 4 threads),
-source `229e506d5`, erf + strict `full` on both policy artifacts (hashes
-`687b9a4d85a5` / `e213b79bb730`, all runs rc 0). Scoring is the earlier panel's
+source `229e506d5`, erf + strict `full` on the earlier `internvl2_q8_v1` and
+`internvl2_compact_v1` artifacts (hashes `687b9a4d85a5` / `e213b79bb730`, all
+runs rc 0). The selected `internvl2_q8_lmhead_v1` was not re-paneled; it was
+validated on both bounded fresh pages (section above). Scoring is the earlier panel's
 Unicode NFC + whitespace collapse against the pinned page ground truth; the
 upstream and old-Q4_K columns reuse the recovered reference files from the
 previous six-page comparison (not a fresh upstream rerun, so that audit's
@@ -250,14 +280,17 @@ a publication or default-promotion decision.
   receipts.
 
 Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-cuda-20261218.json),
+[CUDA LM-head Q8](../tests/results/vlm-runtime-internvl2-q8-lmhead-cuda-20261218.json),
 [CUDA generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cuda-20261218.json),
 [CPU policies](../tests/results/vlm-runtime-internvl2-quant-policies-cpu-20261218.json),
+[CPU LM-head Q8](../tests/results/vlm-runtime-internvl2-q8-lmhead-cpu-20261218.json),
 [CPU policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cpu-20261218.json),
 [CPU Q8 F32-source](../tests/results/vlm-runtime-internvl2-q8-f32src-cpu-20261218.json),
 [CPU Q8 F32-source resources](../tests/results/vlm-runtime-internvl2-q8-f32src-generate-resources-cpu-20261218.json),
 [CPU panel score](../tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json),
 [CPU panel metadata](../tests/results/vlm-runtime-internvl2-quant-panel-cuda-20261218.json),
 [Vulkan policies](../tests/results/vlm-runtime-internvl2-quant-policies-vulkan-20261218.json),
+[Vulkan LM-head Q8](../tests/results/vlm-runtime-internvl2-q8-lmhead-vulkan-20261218.json),
 [Vulkan policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-vulkan-20261218.json),
 [Vulkan precision modes](../tests/results/vlm-runtime-internvl2-precision-modes-vulkan-20261218.json),
 [Vulkan precision generate resources](../tests/results/vlm-runtime-internvl2-generate-resources-vulkan-20261218.json).

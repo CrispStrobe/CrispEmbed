@@ -60,11 +60,12 @@ source-side files are not uploaded to this repository.
 - InternVL2-1B decoder hidden width is 896, which is not divisible by the 256-column K-quant
   super-block. The published `q4_k` file therefore stores 896-wide attention, gate/up and
   LM-head rows as Q4_0 and only `ffn_down` as Q4_K.
-- The opt-in `internvl2_q8_v1` recipe (requested `q8_0` from the F32 conversion, vision/projector
-  F16, 1.293 GB) decoded both bounded fresh pages exactly with CUDA legacy kernels, but strict
-  F32-activation `full` precision flipped one greedy near-tie token on `simple_form`
-  (CER 0.2934) on CPU, CUDA and Vulkan while decoding `simple_table` exactly. Final-logit cosine
-  min was 0.999661 / 0.999700.
+- The opt-in `internvl2_q8_lmhead_v1` recipe (requested `q8_0` from the F32 conversion,
+  vision/projector F16, decoder/embedding Q8_0, **F16 LM head**, 1.420 GB) decoded both bounded
+  fresh pages exactly under strict `full` on CPU, CUDA and Vulkan (final-logit cosine min
+  0.999686 / 0.999714) and under CUDA `legacy`; CPU/Vulkan `legacy` changed `simple_table`
+  token 67. The F16 LM head removes the `simple_form` token-34 near-tie of the earlier Q8-head
+  policy `internvl2_q8_v1` (1.293 GB, still available for comparison).
 - The opt-in `internvl2_compact_v1` recipe (requested `q4_k` from F16, vision/projector F16,
   Q8_0 attention/embedding/head/gate/up, Q6_K `ffn_down`, 1.267 GB) contains no Q4_K tensor;
   strict `full` decoded both pages exactly on CPU, CUDA and Vulkan (final-logit cosine min

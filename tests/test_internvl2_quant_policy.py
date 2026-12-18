@@ -59,16 +59,20 @@ def cpp_policies():
 def main():
     recipes = json.loads((ROOT / "tools/internvl2_quant_recipes.json").read_text())
     cpp = cpp_policies()
-    assert set(cpp) == {"internvl2_q8_v1", "internvl2_compact_v1"}, cpp
+    assert set(cpp) == {"internvl2_q8_lmhead_v1", "internvl2_q8_v1", "internvl2_compact_v1"}, cpp
+    assert recipes["selection"]["q8"] == "internvl2_q8_lmhead_v1"
     for name, (base, rules) in cpp.items():
         entry = recipes["policies"][name]
         assert entry["env"] == {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": name}, entry
         assert entry["policy_rules"] == rules, (name, rules, entry["policy_rules"])
         assert base == entry["type"]
-        if name == "internvl2_q8_v1":
+        if name in ("internvl2_q8_v1", "internvl2_q8_lmhead_v1"):
             for tensor in NAMES:
                 got = resolve(rules, tensor, "q8_0")
-                expected = "f16" if tensor.startswith("v.") else "q8_0"
+                if tensor.startswith("v.") or (name == "internvl2_q8_lmhead_v1" and tensor == "l.lm_head.weight"):
+                    expected = "f16"
+                else:
+                    expected = "q8_0"
                 assert got == expected, (name, tensor, got)
         else:
             for tensor in NAMES:

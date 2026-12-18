@@ -45,14 +45,13 @@ below, whose descriptions say so). All aliases are pinned to a Hub commit and SH
 | MI-GAN 512 | `migan512-q4_k` | Q4_K | experimental | 0.9019 masked cosine on a real text-removal crop |
 | InternVL2-1B | `internvl2-1b` (published Q8_0) | Q8_0, vision Q8_0 | experimental | corrected six-page mean CER 11.43% vs 12.41% upstream; strict path retains quantization residual |
 | InternVL2-1B | `internvl2-1b-q4_k` (published) | Q4_0 fallback + Q4_K ffn_down | experimental | legacy six-page mean CER 39.95%; 896-wide rows cannot hold Q4_K |
-| InternVL2-1B | `internvl2_q8_v1` / `internvl2_compact_v1` (source-side, not uploaded) | vision F16 + Q8_0 / Q6_K-down mix | diagnostic | legacy CUDA Q8 exact both fresh pages; strict full compact exact both, Q8 near-tie form token 34 |
+| InternVL2-1B | `internvl2_q8_lmhead_v1` / `internvl2_compact_v1` (source-side, not uploaded) | F16 vision + Q8 decoder/F16 head / Q6_K-down mix | diagnostic | selected Q8 exact both fresh pages under legacy and strict full; strict compact exact both; Q8 head-only predecessor near-tie superseded |
 
 ## InternVL2-1B
 
 Evidence in [InternVL2 quantization and precision modes](internvl2-quantized.md) and receipts
-`tests/results/vlm-runtime-internvl2-quant-policies-cuda-20261218.json`,
-`vlm-runtime-internvl2-quant-policies-cpu-20261218.json`,
-`vlm-runtime-internvl2-quant-policies-vulkan-20261218.json`,
+`tests/results/vlm-runtime-internvl2-q8-lmhead-{cuda,cpu,vulkan}-20261218.json`,
+`vlm-runtime-internvl2-quant-policies-{cuda,cpu,vulkan}-20261218.json`,
 `vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json`, and the generate-only resource
 receipts dated 18 December 2026. The published `internvl2-1b-q8_0.gguf` (1.005 GB) predates the
 vision/projector F16 rule and stores vision matrices as Q8_0; the published
@@ -62,7 +61,8 @@ Q4_K. Neither published artifact is republished or repinned by this work.
 | File / policy | Precision | Size | Token IDs vs original F32 (fresh pages, erf) | Final-logit cosine min | Known divergences | Status |
 |---|---|---:|---|---|---|---|
 | F16 `internvl2-1b-f16.gguf` | F16 matrices, F32 embeds/head | 2.426 GB | 2/2 exact (`legacy`, `vision_attn`, `full`) | 1.000000 strict full | `legacy` misses strict stage cosine; `vision_attn`/`full` clear it | recommended |
-| `internvl2_q8_v1` (source-side, from F32) | vision F16 (4-D `patch_embed` F32), decoder Q8_0 | 1.293 GB | CUDA legacy 2/2; CUDA/CPU/Vulkan strict `full` 1/2 (`simple_form` token 34) | 0.999661 / 0.999700 | near-tie flip `simple_form` CER 0.2934 under strict full on all three backends; strict `simple_table` exact; Vulkan `vision_attn` decodes both but misses strict stage cosine | experimental |
+| `internvl2_q8_lmhead_v1` (source-side, selected, from F32) | vision F16 (4-D `patch_embed` F32), decoder/embedding Q8_0, LM head F16 | 1.420 GB | CPU/CUDA/Vulkan strict `full` 2/2; CUDA legacy 2/2; CPU/Vulkan legacy 1/2 | 0.999686 / 0.999714 | strict full clears two-page decoded near-tie; quantized residual remains (worst decoder-layer cos 0.996765/0.997288); CPU/Vulkan legacy change `simple_table` token 67 (CER 0.0272) | experimental |
+| `internvl2_q8_v1` (source-side, earlier Q8-head candidate) | vision F16 (4-D `patch_embed` F32), decoder/embedding/LM head Q8_0 | 1.293 GB | CUDA legacy 2/2; strict `full` 1/2 (`simple_form` token 34) | 0.999661 / 0.999700 | superseded by `internvl2_q8_lmhead_v1`; near-tie flip `simple_form` CER 0.2934 under strict full on all three backends | experimental |
 | `internvl2_compact_v1` (source-side, from F16) | vision F16, Q8_0 attention/embed/head/gate/up, Q6_K `ffn_down`; no Q4_K tensor | 1.267 GB | CPU/CUDA/Vulkan strict `full` 2/2; legacy/`vision_attn` fail at least one page per backend | 0.999149 / 0.998906 | strict full only; worst decoder layer cos 0.986023; legacy stopped early on `simple_table` on all three backends; `vision_attn` failed CUDA both pages | experimental |
 | True Q4_K `ffn_down` recipes (tested, not selected) | Q4_K `ffn_down` + 896-wide fallback | 0.901–1.253 GB | 0/2 | >0.94 bar cleared on some arms | early EOS on `simple_table` and text loss on `simple_form` | rejected |
 
@@ -77,9 +77,11 @@ absolute error; for quantized policies `full` is required for strict decoded par
 (`vision_attn` still misses strict stage cosine and fails at least one page on CUDA).
 
 Six-page CUDA strict-full CLI panel against the pinned page ground truth (recovered
-upstream/old-Q4 reference columns): Q8 mean CER 0.1132 and compact 0.1066, versus recovered
-upstream 0.1241 and old Q4_K 0.3995; both matched the recovered upstream text exactly on
-`en_prose.png` and `table.png` (Q8 also on the English form). See the
+upstream/old-Q4 reference columns): measured on `internvl2_q8_v1` and compact, mean CER 0.1132
+and 0.1066 versus recovered upstream 0.1241 and old Q4_K 0.3995; both matched the recovered
+upstream text exactly on `en_prose.png` and `table.png` (Q8 also on the English form). The
+selected `internvl2_q8_lmhead_v1` was validated on both bounded fresh pages (exact decoded under
+strict full and CUDA legacy); a fresh six-page panel for it has not been re-run. See the
 [panel score](tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json).
 Keep new recipes opt-in and unpublished.
 

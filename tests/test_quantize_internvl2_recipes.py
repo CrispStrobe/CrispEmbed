@@ -143,6 +143,11 @@ def main():
 
         q8_policy = run_policy(quantizer, source, root / "q8-policy.gguf", "q8_0", "internvl2_q8_v1")
         assert q8_policy == q8, "internvl2_q8_v1 must equal the measured Q8_0 recipe"
+        q8_lmhead = run_policy(quantizer, source, root / "q8-lmhead-policy.gguf", "q8_0", "internvl2_q8_lmhead_v1")
+        assert q8_lmhead["l.lm_head.weight"] == "F16"
+        for name, expected in q8.items():
+            if name != "l.lm_head.weight":
+                assert q8_lmhead[name] == expected, (name, q8_lmhead[name], expected)
         compact = run_policy(quantizer, source, root / "compact-policy.gguf", "q4_k", "internvl2_compact_v1")
         for name, expected in {
             "v.blk.0.attn_qkv.weight": "F16", "v.proj.fc2.weight": "F16",
