@@ -1,0 +1,194 @@
+{
+ "schema": "crispembed.internvl2.panel-score.v1",
+ "source_commit": "229e506d5",
+ "normalization": "Unicode NFC and whitespace collapse",
+ "arms": {
+  "q8_policy_v1": {
+   "gguf": "internvl2-1b-q8_policy_v1.gguf",
+   "sha256": "687b9a4d85a50641b5aa57ec1c44bdf59cc81fe3c7f5d25056e166b3c433179b",
+   "bytes": 1292903616,
+   "precision_mode": "full",
+   "gelu_erf": true
+  },
+  "compact_policy_v1": {
+   "gguf": "internvl2-1b-compact_policy_v1.gguf",
+   "sha256": "e213b79bb730b2b5098ce50bb6c0b0462c5c4d61e440277a463750cd6d8d3afd",
+   "bytes": 1266974176,
+   "precision_mode": "full",
+   "gelu_erf": true
+  }
+ },
+ "columns": [
+  "page",
+  "arm",
+  "rc",
+  "seconds",
+  "chars",
+  "cer_ground_truth",
+  "exact_upstream",
+  "upstream_cer_ground_truth",
+  "old_q4_k_cer_ground_truth"
+ ],
+ "cases": [
+  {
+   "page": "de_prose.png",
+   "arm": "q8_policy_v1",
+   "rc": 0,
+   "seconds": 14.8,
+   "chars": 802,
+   "text_sha256": "8fe78665805e7868b823a8248b9790e9feb37f60607806346b04f6d123831719",
+   "normalized_text": "Bekanntmachung der Gemeinde Die Gemeindeeverwaltung teilgt, dass die Straßenbauarbeiten in der Mühlenstraße vorläufiglich bis Ende Oktober und anauerwerten werden. Wahrden dieser Zeit ist die Zufahrt zum Burghaus nur über die Schlossallee möglich. Anwohnern und Anwohner erhälten auf Anfrage eine Ausnahmegenheimung für das Parken in der Fußgängerzone. Für Rückfragen stett Frau Köhler im Bauamt montags bis den 8 bis 12 Uhr zur Verfügung. Außer Fräulein wird wir darauf draufhin, dass die Grunfaballe ab sofort jeden zweiten Dienstag abgeholt worden. Großereßte und Wurzelstrecken müssen gebunden und durch hoffensen 1,5 Meter lang sein. Über weitere Änderungen informieren wir rechtszeit im Amtsblatt und auf der Website der Gemeinde. Wir danken allen Beteiligen für ihre Verständnis und ihre Geduld.",
+   "cer_ground_truth": 0.1184,
+   "exact_upstream": false,
+   "upstream_cer_ground_truth": 0.1085,
+   "old_q4_k_cer_ground_truth": 0.4217
+  },
+  {
+   "page": "de_prose.png",
+   "arm": "compact_policy_v1",
+   "rc": 0,
+   "seconds": 10.2,
+   "chars": 788,
+   "text_sha256": "1370adf13be35fed31a855cc21b2973349ff9e22cb98b3df1ac6beac5edc2956",
+   "normalized_text": "Bekanntmachung der Gemeinde Die Gemeindeeverwaltung teilgt, dass die Straßebauarbeiten in der Mühlenstraße vorlässchlich bis Ende Oktober und anauerwerten werden. Wahrden dieser Zeit ist die Zufahrt zum Burgherausnur über die Schlossallee möglich. Anwohnern und Anwohner erhälten auf Anfrage eine Ausnahmegenheimung für das Parken in der Füssangerzone. Für Rückfragen stett Frau Köhler im Bauamt montags bis den 8 bis 12 Uhr zur Verfügung. AuBerdem weisen wir daraufhin, dass die Grunabfall ab sofort jener zwei Dienststags abgeholt worden. Großereß und Wurzelstocken müssen gebunden und durch hoffensen 1,5 Meter lang sein. Über weitere Änderungen informieren wir rechtszeit im Amtsblatt und auf der Website der Gemeinde. Wir danken allen Beteiligen für ihre Verständnis und ihre Geduld.",
+   "cer_ground_truth": 0.1134,
+   "exact_upstream": false,
+   "upstream_cer_ground_truth": 0.1085,
+   "old_q4_k_cer_ground_truth": 0.4217
+  },
+  {
+   "page": "en_prose.png",
+   "arm": "q8_policy_v1",
+   "rc": 0,
+   "seconds": 8.0,
+   "chars": 808,
+   "text_sha256": "96b8a745da7da83603ad80e0fc751450f28f79dbff9c3ed6c9b147ac135a5f35",
+   "normalized_text": "Maintenance Report Q1 Quarterly maintenance report for the northern pumping station. During the inspection on 14 March the technicians replaced two worn valves, recalibrated the pressure sensors and cleaned the intake filters. The average flow rate rose from 412 to 455 litres per minute after the work was finished. Energy consumption fell by roughly eight percent compared with the previous quarter, although the colder weather in February caused several short interruptions. The team recommends replacing the backup generator before the summer season, because spare parts for the current model are becoming difficult to obtain. A detailed cost estimate will be submitted to the board in April. Questions about this report can be sent to the facilities office, room 3.12, or by telephone on extension 4471.",
+   "cer_ground_truth": 0.0,
+   "exact_upstream": true,
+   "upstream_cer_ground_truth": 0.0,
+   "old_q4_k_cer_ground_truth": 0.0
+  },
+  {
+   "page": "en_prose.png",
+   "arm": "compact_policy_v1",
+   "rc": 0,
+   "seconds": 8.5,
+   "chars": 808,
+   "text_sha256": "96b8a745da7da83603ad80e0fc751450f28f79dbff9c3ed6c9b147ac135a5f35",
+   "normalized_text": "Maintenance Report Q1 Quarterly maintenance report for the northern pumping station. During the inspection on 14 March the technicians replaced two worn valves, recalibrated the pressure sensors and cleaned the intake filters. The average flow rate rose from 412 to 455 litres per minute after the work was finished. Energy consumption fell by roughly eight percent compared with the previous quarter, although the colder weather in February caused several short interruptions. The team recommends replacing the backup generator before the summer season, because spare parts for the current model are becoming difficult to obtain. A detailed cost estimate will be submitted to the board in April. Questions about this report can be sent to the facilities office, room 3.12, or by telephone on extension 4471.",
+   "cer_ground_truth": 0.0,
+   "exact_upstream": true,
+   "upstream_cer_ground_truth": 0.0,
+   "old_q4_k_cer_ground_truth": 0.0
+  },
+  {
+   "page": "real_de-antiqua-kafka-schloss-211.jpg",
+   "arm": "q8_policy_v1",
+   "rc": 0,
+   "seconds": 12.3,
+   "chars": 989,
+   "text_sha256": "615a1539e6b301d51c773de4c6d4027ccd2eb1e306c75e3c907f22f820e7c874",
+   "normalized_text": "an das Zimmer und die Leute hier gewohnen mutte und es mit Widerwillet tat, sagte K., nicht um sich es bestätigen zulassen, war es wütte, sonderen um einen Angriff zu vorzukommern, den er fast frühst, so verletzlich war es jetzt: „Ist klamm schon fortgefahren?“ Die Wirtin ging stumm an ihm vorüber, aber der Herr sagte von seiner Tischchen her; „Ja, gewiB. Da Sie Ihren Wachtposten aufgegeben haben, konnte ja Klamm haben. Aber wenn aber der Herr ist es, wie empfindlich die Wirtin sich das nicht bemerkst zu haben, aber der Herr fuer fort: „Nun, glücklicherweise war ja nicht zu sehen, der Kutschereh hatte auch die Fußprennen im Schneeglattekehrt. „,Die Frau Wirtin hat nicht besondere Hoffnung, schon nur ge- reist durch des Herrn Behauptung, die so ab- schließen und inappelabel hatte gleich ,\"Vielleicht war ich gerade nicht beim Schlüssel loch\", sagte die Wirtin zuzück, um den Herrn in Schutz zu nehmen, dann aber wohl sie auch Klamm sein Recht geben und gefte hinzu: „Aller- [211]",
+   "cer_ground_truth": 0.207,
+   "exact_upstream": false,
+   "upstream_cer_ground_truth": 0.214,
+   "old_q4_k_cer_ground_truth": 0.2684
+  },
+  {
+   "page": "real_de-antiqua-kafka-schloss-211.jpg",
+   "arm": "compact_policy_v1",
+   "rc": 0,
+   "seconds": 13.5,
+   "chars": 1035,
+   "text_sha256": "086477f1025885c96b31335c91645c1bcfe9c37d72c7f456f5641070ecd3c75e",
+   "normalized_text": "an das Zimmer und die Leute hier gewohnen mutte und es mit Widerwillet tat, sagte K., nicht um sich es bestätigen zulassen, war es wütete, sogndern um einen Angriff zu vorzukommern, den er fast früh füchte, so verletzlich war es jetzt: „Ist klamm schon fortgefahren?“ Die Wirtin ging stumm an ihm vorüber, aber der Herr sagte von seiner Tischchen her; „Ja, gewiB. Da Sie Ihren Wachtposten aufgegeben haben, konnte ja Klamm haben. Aber wenn aber der Herr ist, wie empfindlich das nicht bemerkt zu haben, aber der Herr führ fort: „Nun, glücklicherweise war ja nicht mehr zu sehen, der Kutschereh hatte auch die Fuß- spuren im Schneeglattekehr. „,Die Frau Wirtin hat nicht bemerkt, “sagte K., aber er sagte es nicht aus irgendiner Hoffnung, sonders nur ge- reizt durch des Herrn Behauptung, die so ab- schließen und inappelabel hatte wollen, “Vielleicht war ich gerade nicht beim Schlüssel loch\", sagte die Wirtin zuzück, um den Herrn in Schutz zu nehmen, dann aber wollte sie auch Klamm sein Recht geben und geftehge hinzu: „Aller- [211]",
+   "cer_ground_truth": 0.1632,
+   "exact_upstream": false,
+   "upstream_cer_ground_truth": 0.214,
+   "old_q4_k_cer_ground_truth": 0.2684
+  },
+  {
+   "page": "real_de-degraded-freiligrath-46.jpg",
+   "arm": "q8_policy_v1",
+   "rc": 0,
+   "seconds": 8.1,
+   "chars": 461,
+   "text_sha256": "655c323060750b28fe76b893ed60516ade0d878c2ba449b73b4c39af97b22bf2",
+   "normalized_text": "- Sie die Fornem, hier die Siegel! und die Roblen und die Börter find verannmelt, dad unes Mann die Arbeit denn, hier Serren! Me, die ihr feht und preis! - Selbst mit auf die Beine bringen die Beine bringen die Freiheit- manifet! - Pricht's, und wirft die erften Letter in den Eigel frischer Sand. - Bon der Sige bald gefühlen, broden Berl und Diamant: - Brodeln Colonel und Corps; hier Antiqua, dort Frautur - Werfen radifale Blafen, breit unigeend die Cenfur.",
+   "cer_ground_truth": 0.2701,
+   "exact_upstream": false,
+   "upstream_cer_ground_truth": 0.3381,
+   "old_q4_k_cer_ground_truth": 0.7443
+  },
+  {
+   "page": "real_de-degraded-freiligrath-46.jpg",
+   "arm": "compact_policy_v1",
+   "rc": 0,
+   "seconds": 8.7,
+   "chars": 459,
+   "text_sha256": "7fdea6f261d7568bcf58c4bdba09bb48e4849a62c81388131d12e95a1458715d",
+   "normalized_text": "- Sie die Fornem, hier die Siegel! und die Roblen und die Borten find verannmelt, dad unes Mann die Arbeit denn, hier Serren! Me, die ihr feht und preis! - Selbst mit auf die Beine bringen die Beine bringen die Freiheit- manifet! - Prict's, und wirft die erften Letter in den Eigel frischer Sand. - Bon der Sige bald gefühlen, broden Berl und Diamant: - Brodeln Colonel und Corpus; hier Antiqua, dort Frautur - Werfen radifale Blaen, breit umgehen die Cenfur.",
+   "cer_ground_truth": 0.2619,
+   "exact_upstream": false,
+   "upstream_cer_ground_truth": 0.3381,
+   "old_q4_k_cer_ground_truth": 0.7443
+  },
+  {
+   "page": "real_en-form-economic-journal-67.jpg",
+   "arm": "q8_policy_v1",
+   "rc": 0,
+   "seconds": 20.5,
+   "chars": 2234,
+   "text_sha256": "34ab1b8f18e8da8d2a0c220bad33b437239011495ed7e3867302e1438d20770d",
+   "normalized_text": "THE ELEVENTH CENSUS OF THE UNITED STATES 47 SCHEDULE No. 1.—Population and Social Statistics. A. No. of dwelling-house in the order of visitation. B. No. of families in this dwelling-house. C. No. of persons in this dwelling-house. D. No. of family in the order of visitation. E. No. of persons in this family. 1. Christian name in full, and initial of middle name. 2. Whether a soldier, sailor, or marine during the civil war (U.S. or Conf.), or widow of such person. 3. Whether white, black, mulatto, quadroon, octoorn, Chinese, Japanese, or Indian. 4. Whether white, black, mulatto, quadroon, Chinese, Japanese, or Indian. 5. Sex. 6. Age at nearest birthday. If under one year, give age in months. 7. Whether single, married, widowed, or divorced. 8. Whether married during the census year (June 1, 1889, to May 81, 1890). 9. Mother of how many children, and number of these children living. 10. Place of birth. 11. Place of birth of Father. 12. Place of birth of Mother. 13. Number of years in the United States. 14. Whether naturalized. 15. Whether naturalization papers have been taken out. 16. Profession, trade, or occupation. 17. Months unemployed during the census year (June 1, 1889, to May 81, 1890). 18. Attendance at school (in months) during the census year (June 1, 1889, to May 81, 1890). 19. Able to Read. 20. Able to Write. 21. Able to speak English. If not, the language or dialect spoken. 22. Whether suffering from acute or chronic disease, with name of disease and length of time afflicted. 23. Whether defective in mind, sight, hearing, or speech, or whether crippled, maimed, or deformed, with name of defect. 24. Whether a prisoner, convict, homeless child, or parent. 25. Supplemental schedule and page. 26. Is the home you live in, hired, or is it owned by the head or member of the family? 27. If owned by head or member of family, is the home free from mortgage incumbance? 28. If the head of family is a farmer, is the farm which he cultivates hired, or is it owned by him or by a member of his family? 29. If owned by head or member of family, is the farm free from mortgage incumbance? 30. If the home or farm is owned by head or member of family, and mortgaged, give the post-office address of owner.",
+   "cer_ground_truth": 0.062,
+   "exact_upstream": true,
+   "upstream_cer_ground_truth": 0.062,
+   "old_q4_k_cer_ground_truth": 0.5689
+  },
+  {
+   "page": "real_en-form-economic-journal-67.jpg",
+   "arm": "compact_policy_v1",
+   "rc": 0,
+   "seconds": 21.4,
+   "chars": 2235,
+   "text_sha256": "03b4b7f592fe6b3687a183000758a211937247928190897518bb2df19e674ac9",
+   "normalized_text": "THE ELEVENTH CENSUS OF THE UNITED STATES 47 SCHEDULE No. 1.—Population and Social Statistics. A. No. of dwelling-house in the order of visitation. B. No. of families in this dwelling-house. C. No. of persons in this dwelling-house. D. No. of family in the order of visitation. E. No. of persons in this family. 1. Christian name in full, and initial of middle name. 2. Whether a soldier, sailor, or marine during the civil war (U.S. or Conf.), or widow of such person. 3. Whether white, black, mulatto, quadroon, octoorn, Chinese, Japanese, or Indian. 4. Sex. 5. Age at nearest birthday. If under one year, give age in months. 6. Whether single, married, widowed, or divorced. 7. Whether married during the census year (June 1, 1889, to May 81, 1890). 8. Whether married during the census year (June 1, 1889, to May 81, 1890). 9. Mother of how many children, and number of these children living. 10. Place of birth. 11. Place of birth of Father. 12. Place of birth of Mother. 13. Number of years in the United States. 14. Whether naturalized. 15. Whether naturalization papers have been taken out. 16. Profession, trade, or occupation. 17. Months unemployed during the census year (June 1, 1889, to May 81, 1890). 18. Attendance at school (in months) during the census year (June 1, 1889, to May 81, 1890). 19. Able to Read. 20. Able to Write. 21. Able to speak English. If not, the language or dialect spoken. 22. Whether suffering from acute or chronic disease, with name of disease and length of time afflicted. 23. Whether defective in mind, sight, hearing, or speech, or whether crippled, maimed, or deformed, with name of defect. 24. Whether a prisoner, convict, homeless child, or parent. 25. Supplemental schedule and page. 26. Is the home you live in, hired, or is it owned by the head or member of the family? 27. If owned by head or member of family, is the home free from mortgage incumbance? 28. If the head of family is a farmer, is the farm which he cultivates hired, or is it owned by him or by a member of his family? 29. If owned by head or member of family, is the farm free from mortgage incumbance? 30. If the home or farm is owned by head or member of family, and mortgaged, give the post-office address of owner.",
+   "cer_ground_truth": 0.0794,
+   "exact_upstream": false,
+   "upstream_cer_ground_truth": 0.062,
+   "old_q4_k_cer_ground_truth": 0.5689
+  },
+  {
+   "page": "table.png",
+   "arm": "q8_policy_v1",
+   "rc": 0,
+   "seconds": 10.8,
+   "chars": 462,
+   "text_sha256": "be217a1b4678d23d4986cd4327fcc70ed117f19343bd028518c5a1b074c4dc9f",
+   "normalized_text": "Rechnung / Invoice Nr. 2026-0417 Pos. Artikel / Item Menge Einzelpreis Summe 1. Bürostuhl Comfort 2 189,00 € 378,00 € 2. Schreibtisch Eiche 1 549,90 € 549,90 € 3. Monitor arm, black 3 64,50 € 193,50 € 4. Kabelkanal weiß 10 7,95 € 79,50 € 5. Desk lamp LED 4 32,00 € 128,00 € 6. Fußtüze 2 41,20 € 82,40 € 7. Whiteboard 120 x 90 1 119,00 € 119,00 € Gesamtbetrag / Total 1,530,30 € Zahlbar innerhalb von 14 Tagen ohne Abzug. Payable within 14 days without deduction.",
+   "cer_ground_truth": 0.0219,
+   "exact_upstream": true,
+   "upstream_cer_ground_truth": 0.0219,
+   "old_q4_k_cer_ground_truth": 0.3939
+  },
+  {
+   "page": "table.png",
+   "arm": "compact_policy_v1",
+   "rc": 0,
+   "seconds": 11.1,
+   "chars": 462,
+   "text_sha256": "be217a1b4678d23d4986cd4327fcc70ed117f19343bd028518c5a1b074c4dc9f",
+   "normalized_text": "Rechnung / Invoice Nr. 2026-0417 Pos. Artikel / Item Menge Einzelpreis Summe 1. Bürostuhl Comfort 2 189,00 € 378,00 € 2. Schreibtisch Eiche 1 549,90 € 549,90 € 3. Monitor arm, black 3 64,50 € 193,50 € 4. Kabelkanal weiß 10 7,95 € 79,50 € 5. Desk lamp LED 4 32,00 € 128,00 € 6. Fußtüze 2 41,20 € 82,40 € 7. Whiteboard 120 x 90 1 119,00 € 119,00 € Gesamtbetrag / Total 1,530,30 € Zahlbar innerhalb von 14 Tagen ohne Abzug. Payable within 14 days without deduction.",
+   "cer_ground_truth": 0.0219,
+   "exact_upstream": true,
+   "upstream_cer_ground_truth": 0.0219,
+   "old_q4_k_cer_ground_truth": 0.3939
+  }
+ ],
+ "mean_cer": {
+  "q8_policy_v1": 0.1132,
+  "compact_policy_v1": 0.1066
+ }
+}

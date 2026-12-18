@@ -51,8 +51,10 @@ below, whose descriptions say so). All aliases are pinned to a Hub commit and SH
 
 Evidence in [InternVL2 quantization and precision modes](internvl2-quantized.md) and receipts
 `tests/results/vlm-runtime-internvl2-quant-policies-cuda-20261218.json`,
-`vlm-runtime-internvl2-q8-f32src-cpu-20261218.json`, and the Vulkan precision/resource receipts
-dated 18 December 2026. The published `internvl2-1b-q8_0.gguf` (1.005 GB) predates the
+`vlm-runtime-internvl2-quant-policies-cpu-20261218.json`,
+`vlm-runtime-internvl2-quant-policies-vulkan-20261218.json`,
+`vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json`, and the generate-only resource
+receipts dated 18 December 2026. The published `internvl2-1b-q8_0.gguf` (1.005 GB) predates the
 vision/projector F16 rule and stores vision matrices as Q8_0; the published
 `internvl2-1b-q4_k.gguf` (758 MB) stores 896-wide decoder rows as Q4_0 and only `ffn_down` as
 Q4_K. Neither published artifact is republished or repinned by this work.
@@ -72,8 +74,14 @@ on Vulkan T4, strict `full` adds only ~25 MiB peak GPU memory and ~0.5 s prefill
 over legacy with similar decode time. For F16, Vulkan `vision_attn` clears strict
 `cos_min < 0.999` and decodes both pages exactly, while `full` has the smallest hidden-state
 absolute error; for quantized policies `full` is required for strict decoded parity
-(`vision_attn` still misses strict stage cosine and fails at least one page on CUDA). Keep new
-recipes opt-in and unpublished.
+(`vision_attn` still misses strict stage cosine and fails at least one page on CUDA).
+
+Six-page CUDA strict-full CLI panel against the pinned page ground truth (recovered
+upstream/old-Q4 reference columns): Q8 mean CER 0.1132 and compact 0.1066, versus recovered
+upstream 0.1241 and old Q4_K 0.3995; both matched the recovered upstream text exactly on
+`en_prose.png` and `table.png` (Q8 also on the English form). See the
+[panel score](tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json).
+Keep new recipes opt-in and unpublished.
 
 ## UltraBERT-Embed-150M
 

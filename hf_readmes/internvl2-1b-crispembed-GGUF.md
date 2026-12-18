@@ -73,6 +73,12 @@ source-side files are not uploaded to this repository.
   `ffn_down` recipes (0.901–1.253 GB) failed decoded tests (early EOS on `simple_table`, text
   loss on `simple_form`). See
   [docs/internvl2-quantized.md](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/internvl2-quantized.md).
+- Six-page CUDA T4 CLI panel (`--ocr --ocr-max-tokens 4096`, strict `full`, erf) scored mean CER
+  0.1132 (Q8) and 0.1066 (compact) against page ground truth, versus 0.1241 for the recovered
+  upstream reference and 0.3995 for the old Q4_K baseline; both matched the recovered upstream
+  text exactly on `en_prose.png` and `table.png` (Q8 also on the English form). Each page decoded
+  in 8–21 s on T4; details and receipts are in
+  [docs/internvl2-quantized.md](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/internvl2-quantized.md).
 - Exact-erf GELU and strict F32 precision remain opt-in (`CRISPEMBED_INTERNVL2_GELU_ERF`,
   `CRISPEMBED_INTERNVL2_PRECISION_MODE=full`; `CRISPEMBED_INTERNVL2_F32_EXACT=1` is its legacy
   alias). No file, alias or default in this repository is repinned by these diagnostics.

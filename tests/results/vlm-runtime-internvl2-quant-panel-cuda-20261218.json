@@ -1,0 +1,110 @@
+{
+ "schema": "crispembed.internvl2.panel.v1",
+ "source_commit": "229e506d5",
+ "backend": "cuda",
+ "cuda_arch": "75",
+ "normalization": "Unicode NFC and whitespace collapse",
+ "arms": {
+  "q8_policy_v1": {
+   "gguf": "internvl2-1b-q8_policy_v1.gguf",
+   "sha256": "687b9a4d85a50641b5aa57ec1c44bdf59cc81fe3c7f5d25056e166b3c433179b",
+   "bytes": 1292903616,
+   "precision_mode": "full",
+   "gelu_erf": true
+  },
+  "compact_policy_v1": {
+   "gguf": "internvl2-1b-compact_policy_v1.gguf",
+   "sha256": "e213b79bb730b2b5098ce50bb6c0b0462c5c4d61e440277a463750cd6d8d3afd",
+   "bytes": 1266974176,
+   "precision_mode": "full",
+   "gelu_erf": true
+  }
+ },
+ "cases": [
+  {
+   "arm": "q8_policy_v1",
+   "page": "de_prose.png",
+   "rc": 0,
+   "seconds": 14.8,
+   "text_chars": 804
+  },
+  {
+   "arm": "q8_policy_v1",
+   "page": "en_prose.png",
+   "rc": 0,
+   "seconds": 8.0,
+   "text_chars": 810
+  },
+  {
+   "arm": "q8_policy_v1",
+   "page": "real_de-antiqua-kafka-schloss-211.jpg",
+   "rc": 0,
+   "seconds": 12.3,
+   "text_chars": 1006
+  },
+  {
+   "arm": "q8_policy_v1",
+   "page": "real_de-degraded-freiligrath-46.jpg",
+   "rc": 0,
+   "seconds": 8.1,
+   "text_chars": 462
+  },
+  {
+   "arm": "q8_policy_v1",
+   "page": "real_en-form-economic-journal-67.jpg",
+   "rc": 0,
+   "seconds": 20.5,
+   "text_chars": 2273
+  },
+  {
+   "arm": "q8_policy_v1",
+   "page": "table.png",
+   "rc": 0,
+   "seconds": 10.8,
+   "text_chars": 473
+  },
+  {
+   "arm": "compact_policy_v1",
+   "page": "de_prose.png",
+   "rc": 0,
+   "seconds": 10.2,
+   "text_chars": 790
+  },
+  {
+   "arm": "compact_policy_v1",
+   "page": "en_prose.png",
+   "rc": 0,
+   "seconds": 8.5,
+   "text_chars": 810
+  },
+  {
+   "arm": "compact_policy_v1",
+   "page": "real_de-antiqua-kafka-schloss-211.jpg",
+   "rc": 0,
+   "seconds": 13.5,
+   "text_chars": 1055
+  },
+  {
+   "arm": "compact_policy_v1",
+   "page": "real_de-degraded-freiligrath-46.jpg",
+   "rc": 0,
+   "seconds": 8.7,
+   "text_chars": 460
+  },
+  {
+   "arm": "compact_policy_v1",
+   "page": "real_en-form-economic-journal-67.jpg",
+   "rc": 0,
+   "seconds": 21.4,
+   "text_chars": 2274
+  },
+  {
+   "arm": "compact_policy_v1",
+   "page": "table.png",
+   "rc": 0,
+   "seconds": 11.1,
+   "text_chars": 473
+  }
+ ],
+ "completed": true
+}

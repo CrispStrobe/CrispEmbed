@@ -195,6 +195,33 @@ pages. Strict `full` quantized stages and final logits match CUDA and Vulkan.
   varies), and compact `simple_table` full took 74.5 s for the 256-token cap.
   Vision encoding dominates the smaller page.
 
+## Six-page decoded panel
+
+Hosted Kaggle Tesla T4 CLI OCR (`--ocr --ocr-max-tokens 4096`, 4 threads),
+source `229e506d5`, erf + strict `full` on both policy artifacts (hashes
+`687b9a4d85a5` / `e213b79bb730`, all runs rc 0). Scoring is the earlier panel's
+Unicode NFC + whitespace collapse against the pinned page ground truth; the
+upstream and old-Q4_K columns reuse the recovered reference files from the
+previous six-page comparison (not a fresh upstream rerun, so that audit's
+tile-cap caveat still applies to the reference column).
+
+| Page | Q8 policy CER | Compact policy CER | Recovered upstream CER | Old Q4_K CER |
+|---|---:|---:|---:|---:|
+| `de_prose.png` | 0.1184 | 0.1134 | 0.1085 | 0.4217 |
+| `en_prose.png` | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| `real_de-antiqua-kafka-schloss-211.jpg` | 0.2070 | 0.1632 | 0.2140 | 0.2684 |
+| `real_de-degraded-freiligrath-46.jpg` | 0.2701 | 0.2619 | 0.3381 | 0.7443 |
+| `real_en-form-economic-journal-67.jpg` | 0.0620 | 0.0794 | 0.0620 | 0.5689 |
+| `table.png` | 0.0219 | 0.0219 | 0.0219 | 0.3939 |
+| **Mean** | **0.1132** | **0.1066** | **0.1241** | **0.3995** |
+
+Both policies match the recovered upstream normalized text exactly on
+`en_prose.png` and `table.png`; Q8 also matches on the English form. Compact is
+lower CER on the three German pages and on mean, while Q8 is lower on the
+English form. Each page decoded in 8.0–20.5 s (Q8) or 8.5–21.4 s (compact) on
+the T4. These are quality-panel numbers for opt-in source-side artifacts, not
+a publication or default-promotion decision.
+
 ## Resources and limits
 
 - Vulkan generate-only probes on F16/F32 precision scopes: F16 `legacy` used
@@ -228,6 +255,8 @@ Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-
 [CPU policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cpu-20261218.json),
 [CPU Q8 F32-source](../tests/results/vlm-runtime-internvl2-q8-f32src-cpu-20261218.json),
 [CPU Q8 F32-source resources](../tests/results/vlm-runtime-internvl2-q8-f32src-generate-resources-cpu-20261218.json),
+[CPU panel score](../tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json),
+[CPU panel metadata](../tests/results/vlm-runtime-internvl2-quant-panel-cuda-20261218.json),
 [Vulkan policies](../tests/results/vlm-runtime-internvl2-quant-policies-vulkan-20261218.json),
 [Vulkan policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-vulkan-20261218.json),
 [Vulkan precision modes](../tests/results/vlm-runtime-internvl2-precision-modes-vulkan-20261218.json),
