@@ -27,8 +27,8 @@ contains:
 
 | Policy | Requested base / source | Actual stored types | Size |
 |---|---|---|---:|
-| `internvl2_q8_v1` | `q8_0` from pinned F32 conversion | vision/projector F16; all decoder matrices + embeddings/LM head Q8_0; norms F32 | see final receipt |
-| `internvl2_compact_v1` | `q4_k` from pinned F16 | vision/projector F16; attention/embeddings/LM head/gate/up Q8_0; `ffn_down` Q6_K; norms F32 | see final receipt |
+| `internvl2_q8_v1` | `q8_0` from pinned F32 conversion | vision/projector matrices F16 (4-D `v.patch_embed` kept F32 for host conv); all decoder matrices + embeddings/LM head Q8_0; norms/biases F32 | 1,292,903,616 B (1.293 GB) |
+| `internvl2_compact_v1` | `q4_k` from pinned F16 | vision/projector matrices F16 (source `v.patch_embed` F16); attention/embeddings/LM head/gate/up Q8_0; `ffn_down` Q6_K; norms/biases F32 | 1,266,974,176 B (1.267 GB) |
 
 `internvl2_compact_v1` intentionally records that it contains **no Q4_K
 tensor**: the 896-wide decoder rows force the Q4_K target to fall back, and a
@@ -81,6 +81,69 @@ T4 sweep (`simple_form`, `simple_table`, erf arm):
 - `full` gives the smallest hidden-state absolute error but is slower and
   raises host RSS/GPU memory slightly; it stays the strict reference.
 
+## CUDA policy check
+
+Hosted Kaggle Tesla T4 (`sm_75`), source `a950c716c`, erf arm, bounded fresh
+pages. The F16 control clears strict parity and decodes exactly in both
+`vision_attn` and `full`.
+
+- **`internvl2_q8_v1`** (F32-source Q8): final-logit cosine min
+  0.999661/0.999700, worst decoder-layer cosine 0.996765/0.997288.
+  - `legacy` decoded exactly on both pages (CER 0; no strict parity).
+  - `vision_attn` changed decoded text (first diff 12 / 79, CER 0.3892 /
+    0.0435); F32 attention/KV does not fix quantized decoder matmul error.
+  - `full` decoded `simple_table` exactly but flipped `simple_form` token 34
+    (CER 0.2934), a greedy near-tie that survives with logit cosine 0.999661.
+    The earlier F16-source candidate with an extra F16 LM head
+    (`q8_fresh_lmhead_f16`, 1.420 GB) decoded both pages exactly under `full`
+    but flipped token 34 under `legacy`; the F32-source Q8 policy is preferred
+    because default-path decode is exact on both pages.
+- **`internvl2_compact_v1`**: final-logit cosine min 0.999149/0.998906, worst
+  decoder-layer cosine 0.986023 on both pages.
+  - `legacy` and `vision_attn` fail decoded output (CER 0.0539/0.9049 and
+    0.1916/0.7554); the compact mix needs `full` strict precision.
+  - `full` decoded both pages exactly (CER 0). This is still a quantization
+    residual (worst layer cosine 0.986), not bit parity with F16/F32.
+
+Generate-only CUDA probes (isolated generation after warm vision encoding, no
+teacher-forced reference arrays):
+
+| Variant / page | Mode | Vision ms | Prefill ms | Decode ms/token | Generate ms | RSS HWM MiB | GPU delta MiB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| F16 form | legacy | 1807 | 518 | 9.16 | 1092 | 2612 | 2782 |
+| F16 form | full | 2414 | 730 | 10.20 | 1372 | 2612 | 2810 |
+| Q8 form | legacy | 1858 | 228 | 5.11 | 581 | 1531 | 1698 |
+| Q8 form | vision_attn | 2451 | 479 | 6.17 | 896 | 1531 | 1734 |
+| Q8 form | full | 2467 | 746 | 24.16 | 2211 | 1531 | 2272 |
+| Compact form | full | 2540 | 772 | 24.07 | 2177 | 1507 | 2250 |
+| Q8 table (256-token cap) | legacy | 898 | 92 | 5.06 | 1680 | 1521 | 1568 |
+| Q8 table (256-token cap) | full | 1177 | 314 | 23.65 | 6691 | 1522 | 2152 |
+| Compact table (256-token cap) | full | 1244 | 330 | 23.58 | 6698 | 1497 | 2130 |
+
+The strict CUDA quantized path costs ~4× decode time and ~0.5–0.57 GB extra GPU
+memory versus legacy because quantized products are dequantized and run through
+F32 cuBLAS; the F32 LM head is the largest temporary copy.
+
+## CPU policy check
+
+Hosted Kaggle CPU (4 threads), erf arm, same bounded fresh pages.
+
+- F32 control: both `legacy` and `full` decoded exactly on both pages and
+  cleared strict `cos_min < 0.999`; final-logit max absolute error 0.0006 /
+  0.0002, worst hidden max absolute error 0.026 / 0.022.
+- `q8_f32src` (same tensor types as `internvl2_q8_v1`, built without the policy
+  metadata key; source `77d3c0c68`): final-logit cosine min 0.999661/0.999700.
+  `full` flipped `simple_form` token 34 (CER 0.2934) and decoded `simple_table`
+  exactly; `legacy` also flipped `simple_form` token 34 and changed
+  `simple_table` token 67 (CER 0.0272). Strict `full` logits and stages match
+  the CUDA T4 `internvl2_q8_v1/full` run exactly; legacy CPU and legacy CUDA
+  quantized kernels differ.
+- Generate-only CPU probes: F32 `simple_form` took ~20 s generate, ~15 s prefill,
+  ~101 ms/token decode, ~7.2 GiB host RSS; Q8 `simple_form` took 21.5 s legacy
+  vs 57.3 s full generate, 18.9 s vs 52.0 s prefill, 43.8 vs 91.8 ms/token
+  decode, ~2.5 GiB RSS. `simple_table` Q8 took 17.2 s vs 43.4 s generate and
+  36.3 vs 87.1 ms/token decode. Vision encoding dominates the smaller page.
+
 ## Resources and limits
 
 - Vulkan generate-only probes: F16 `legacy` used about 2.6 GB host RSS / 2.5 GB
@@ -105,5 +168,9 @@ T4 sweep (`simple_form`, `simple_table`, erf arm):
 - No artifact, alias, quantizer default, or app pin is changed by these
   receipts.
 
-Receipts: [Vulkan precision modes](../tests/results/vlm-runtime-internvl2-precision-modes-vulkan-20261218.json),
+Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-cuda-20261218.json),
+[CUDA generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cuda-20261218.json),
+[CPU Q8 F32-source](../tests/results/vlm-runtime-internvl2-q8-f32src-cpu-20261218.json),
+[CPU Q8 generate resources](../tests/results/vlm-runtime-internvl2-q8-f32src-generate-resources-cpu-20261218.json),
+[Vulkan precision modes](../tests/results/vlm-runtime-internvl2-precision-modes-vulkan-20261218.json),
 [Vulkan generate resources](../tests/results/vlm-runtime-internvl2-generate-resources-vulkan-20261218.json).
