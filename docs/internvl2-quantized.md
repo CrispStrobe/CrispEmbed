@@ -185,19 +185,29 @@ Generate-only Vulkan probes (4 threads, isolated generation):
 | F16 form | legacy | 1221 | 311 | 8.55 | 875 | 2959 | 2588 |
 | F16 form | vision_attn | 3012 | 353 | 9.15 | 928 | 2960 | 2611 |
 | F16 form | full | 3009 | 801 | 9.15 | 1376 | 2958 | 2611 |
-| Q8 form | legacy | 1440 | 331 | 7.64 | 859 | 1499 | 1505 |
-| Q8 form | vision_attn | 3017 | 374 | 6.47 | 824 | 1499 | 1530 |
-| Q8 form | full | 3112 | 806 | 6.63 | 1279 | 1499 | 1530 |
+| Q8 LM-head form | legacy | 1258 | 379 | 8.09 | 925 | 1741 | 1628 |
+| Q8 LM-head form | full* | 6282 | 3174 | 38.6 | 5385 | 1740 | 1652 |
+| Q8-head form | legacy | 1440 | 331 | 7.64 | 859 | 1499 | 1505 |
+| Q8-head form | vision_attn | 3017 | 374 | 6.47 | 824 | 1499 | 1530 |
+| Q8-head form | full | 3112 | 806 | 6.63 | 1279 | 1499 | 1530 |
 | Compact form | full | 3104 | 820 | 6.78 | 1288 | 1475 | 1505 |
-| Q8 table (256-token cap) | legacy | 595 | 127 | 6.19 | 2085 | 1491 | 1381 |
-| Q8 table (256-token cap) | full | 1345 | 382 | 6.19 | 2409 | 1490 | 1394 |
+| Q8 LM-head table (256-token cap) | legacy | 561 | 148 | 7.08 | 2436 | 1733 | 1504 |
+| Q8 LM-head table (256-token cap) | full | 1408 | 872 | 9.21 | 3756 | 1731 | 1516 |
+| Q8-head table (256-token cap) | legacy | 595 | 127 | 6.19 | 2085 | 1491 | 1381 |
+| Q8-head table (256-token cap) | full | 1345 | 382 | 6.19 | 2409 | 1490 | 1394 |
 | Compact table (256-token cap) | full | 1332 | 390 | 6.22 | 2351 | 1465 | 1369 |
 
-On Vulkan, strict `full` for quantized weights adds only ~25 MiB peak GPU
-memory and ~0.5 s prefill versus legacy (vision is ~2× slower at F32 because
-projector/vision shaders use the F32 family); decode time stays close to
-legacy. This differs from CUDA, where `full` dequantize-to-F32 cuBLAS costs
-~4× decode time and ~0.5–0.57 GB extra GPU memory.
+`*` The single `simple_form` LM-head `full` probe timing was an anomalous slow
+run (vision 6.3 s vs ~3 s elsewhere; fresh-comparison generation bench in the
+same session recorded prefill 820 ms, decode 8.4 ms/token, generate 1389 ms).
+Its memory sample and the `simple_table` probe were normal.
+
+On Vulkan, strict `full` for quantized weights adds only ~12–25 MiB peak GPU
+memory over legacy (F16 LM head adds ~120 MiB weights over the Q8-head policy);
+vision is ~2× slower at F32 because projector/vision shaders use the F32 family.
+This differs from CUDA, where `full` dequantize-to-F32 cuBLAS costs ~4× decode
+time and ~0.5–0.57 GB extra GPU memory for the Q8-head policy, while the F16 LM
+head cuts ~424 MiB of full-path temporary.
 
 ## CPU policy check
 
@@ -303,5 +313,6 @@ Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-
 [Vulkan policies](../tests/results/vlm-runtime-internvl2-quant-policies-vulkan-20261218.json),
 [Vulkan LM-head Q8](../tests/results/vlm-runtime-internvl2-q8-lmhead-vulkan-20261218.json),
 [Vulkan policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-vulkan-20261218.json),
+[Vulkan LM-head generate resources](../tests/results/vlm-runtime-internvl2-q8-lmhead-generate-resources-vulkan-20261218.json),
 [Vulkan precision modes](../tests/results/vlm-runtime-internvl2-precision-modes-vulkan-20261218.json),
 [Vulkan precision generate resources](../tests/results/vlm-runtime-internvl2-generate-resources-vulkan-20261218.json).
