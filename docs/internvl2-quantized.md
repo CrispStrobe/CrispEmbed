@@ -170,23 +170,30 @@ legacy. This differs from CUDA, where `full` dequantize-to-F32 cuBLAS costs
 
 ## CPU policy check
 
-Hosted Kaggle CPU (4 threads), erf arm, same bounded fresh pages.
+Hosted Kaggle CPU (4 threads), source `a950c716c`, erf arm, same bounded fresh
+pages. Strict `full` quantized stages and final logits match CUDA and Vulkan.
 
 - F32 control: both `legacy` and `full` decoded exactly on both pages and
   cleared strict `cos_min < 0.999`; final-logit max absolute error 0.0006 /
   0.0002, worst hidden max absolute error 0.026 / 0.022.
-- `q8_f32src` (same tensor types as `internvl2_q8_v1`, built without the policy
-  metadata key; source `77d3c0c68`): final-logit cosine min 0.999661/0.999700.
-  `full` flipped `simple_form` token 34 (CER 0.2934) and decoded `simple_table`
-  exactly; `legacy` also flipped `simple_form` token 34 and changed
-  `simple_table` token 67 (CER 0.0272). Strict `full` logits and stages match
-  the CUDA T4 `internvl2_q8_v1/full` run exactly; legacy CPU and legacy CUDA
-  quantized kernels differ.
-- Generate-only CPU probes: F32 `simple_form` took ~20 s generate, ~15 s prefill,
-  ~101 ms/token decode, ~7.2 GiB host RSS; Q8 `simple_form` took 21.5 s legacy
-  vs 57.3 s full generate, 18.9 s vs 52.0 s prefill, 43.8 vs 91.8 ms/token
-  decode, ~2.5 GiB RSS. `simple_table` Q8 took 17.2 s vs 43.4 s generate and
-  36.3 vs 87.1 ms/token decode. Vision encoding dominates the smaller page.
+- `internvl2_q8_v1`: `full` final-logit cosine min 0.999661/0.999700, flipped
+  `simple_form` token 34 (CER 0.2934) and decoded `simple_table` exactly.
+  `legacy` also flipped `simple_form` token 34 and changed `simple_table`
+  token 67 (CER 0.0272). An earlier `q8_f32src` run without the policy metadata
+  key (source `77d3c0c68`) produced identical tensor types and the same
+  `full` logits/stages.
+- `internvl2_compact_v1`: `full` final-logit cosine min 0.999149/0.998906 and
+  decoded both pages exactly, matching CUDA and Vulkan. `legacy` decoded
+  `simple_form` exactly and stopped early on `simple_table` (first diff 6, CER
+  0.9049).
+- Generate-only CPU probes: F32 `simple_form` took ~22–24 s generate, ~16–17 s
+  prefill, ~108–110 ms/token decode, ~7.2 GiB host RSS. Q8 `simple_form` took
+  25.3 s legacy vs 69.1 s full generate, 22.4 s vs 62.4 s prefill, 49.1 vs
+  116.6 ms/token decode, ~2.5 GiB RSS; `simple_table` Q8 took 19.1 vs 49.2 s
+  generate and 39.2 vs 98.2 ms/token decode. Compact `simple_form` took 25.7 s
+  legacy vs 76.2 s full generate (46.7 vs 209.8 ms/token on that run; CPU share
+  varies), and compact `simple_table` full took 74.5 s for the 256-token cap.
+  Vision encoding dominates the smaller page.
 
 ## Resources and limits
 
@@ -217,8 +224,10 @@ Hosted Kaggle CPU (4 threads), erf arm, same bounded fresh pages.
 
 Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-cuda-20261218.json),
 [CUDA generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cuda-20261218.json),
+[CPU policies](../tests/results/vlm-runtime-internvl2-quant-policies-cpu-20261218.json),
+[CPU policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cpu-20261218.json),
 [CPU Q8 F32-source](../tests/results/vlm-runtime-internvl2-q8-f32src-cpu-20261218.json),
-[CPU Q8 generate resources](../tests/results/vlm-runtime-internvl2-q8-f32src-generate-resources-cpu-20261218.json),
+[CPU Q8 F32-source resources](../tests/results/vlm-runtime-internvl2-q8-f32src-generate-resources-cpu-20261218.json),
 [Vulkan policies](../tests/results/vlm-runtime-internvl2-quant-policies-vulkan-20261218.json),
 [Vulkan policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-vulkan-20261218.json),
 [Vulkan precision modes](../tests/results/vlm-runtime-internvl2-precision-modes-vulkan-20261218.json),

@@ -63,14 +63,16 @@ source-side files are not uploaded to this repository.
 - The opt-in `internvl2_q8_v1` recipe (requested `q8_0` from the F32 conversion, vision/projector
   F16, 1.293 GB) decoded both bounded fresh pages exactly with CUDA legacy kernels, but strict
   F32-activation `full` precision flipped one greedy near-tie token on `simple_form`
-  (CER 0.2934) while decoding `simple_table` exactly. Final-logit cosine
+  (CER 0.2934) on CPU, CUDA and Vulkan while decoding `simple_table` exactly. Final-logit cosine
   min was 0.999661 / 0.999700.
 - The opt-in `internvl2_compact_v1` recipe (requested `q4_k` from F16, vision/projector F16,
-  Q8_0 attention/embedding/head/gate/up and Q6_K `ffn_down`, 1.267 GB) contains no Q4_K tensor.
-  It decoded both fresh pages exactly under strict CUDA `full` precision (final-logit cosine min
-  0.999149 / 0.998906, worst decoder-layer cosine 0.986023), but legacy and CUDA `vision_attn`
-  failed decoded output. True Q4_K `ffn_down` recipes (0.901–1.253 GB) failed decoded tests
-  (early EOS on `simple_table`, text loss on `simple_form`).
+  Q8_0 attention/embedding/head/gate/up, Q6_K `ffn_down`, 1.267 GB) contains no Q4_K tensor;
+  strict `full` decoded both pages exactly on CPU, CUDA and Vulkan (final-logit cosine min
+  0.999149 / 0.998906, worst decoder-layer 0.986023), but legacy and `vision_attn` failed decoded
+  output (legacy `simple_table` early EOS; `vision_attn` failed CUDA both pages). True Q4_K
+  `ffn_down` recipes (0.901–1.253 GB) failed decoded tests (early EOS on `simple_table`, text
+  loss on `simple_form`). See
+  [docs/internvl2-quantized.md](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/internvl2-quantized.md).
 - Exact-erf GELU and strict F32 precision remain opt-in (`CRISPEMBED_INTERNVL2_GELU_ERF`,
   `CRISPEMBED_INTERNVL2_PRECISION_MODE=full`; `CRISPEMBED_INTERNVL2_F32_EXACT=1` is its legacy
   alias). No file, alias or default in this repository is repinned by these diagnostics.
