@@ -10,6 +10,10 @@
 - Isolated the legacy tanh GELU approximation with the default-off `CRISPEMBED_INTERNVL2_GELU_ERF` arm and a converted F32 GGUF. On `simple_table`, exact-erf GELU removes all `cos_min < 0.999` stages for F32 and F16 (worst `llm_output_norm` max abs 0.0217/0.0325; logits max abs 0.00020) and leaves only Q8 quantization residual; decoded IDs/text remain exact. [GELU A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-20261217.json).
 - Extended the exact-erf GELU A/B to `simple_form`. F32/F16 again lose all `cos_min < 0.999` stages and decode exact text; Q8_0 keeps quantization residual, and in this page the erf arm changes the tail from `Tous` to `Diversité` (first diff token 53, CER 0.02994) while tanh decodes exact. The gate remains default-off pending broader evidence and an owner decision. [Simple-form A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-simple-form-20261217.json).
 
+## 18 December 2026 — InternVL2 real-page GELU A/B
+
+- Broadened the exact-erf GELU A/B to real CC0 pages `german_official_document` and `commons_example_receipt` on Kaggle CPU (13 tiles each). F32/F16 erf again clear every `cos_min < 0.999` stage; on the receipt four F32/F16 arms decode exact IDs/text, while both Q8_0 arms lose the Markdown table layout from token 58. On `german_official_document`, all six arms match upstream's first 212 looping tokens and stop under the native loop guard before the upstream 256-token cap. CUDA/Vulkan backend coverage and the owner gate decision remain open; defaults and artifacts are unchanged. [Real-page A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-real-pages-20261218.json).
+
 ## 16 December 2026 — VLM runtime audit and restored reference evidence
 
 - Integrated the generation-bound and scheduler fixes into the VLM audit branch and bounded quantized Qwen cache reads to the active attention bucket.
