@@ -39,7 +39,11 @@ class InternVL2FreshCompareControls(unittest.TestCase):
         self.assertEqual(set(self.mod.CANDIDATE_RECIPES), {
             "q8_fresh", "q4k_default", "q4k_vision_f16", "q4k_vision_f16_ffn_iq4nl",
             "q4k_vision_f16_ffn_q5_0", "q4k_vision_f16_ffn_q8_0",
-            "q4k_vision_q6k_ffn_iq4nl"})
+            "q4k_vision_q6k_ffn_iq4nl", "q8_fresh_lmhead_f16",
+            "q4k_vf16_down_q5k_gu_q5", "q4k_vf16_down_q6k_gu_q5",
+            "q4k_vf16_down_q8_gu_q5", "q4k_vf16_down_q6k_gu_q8",
+            "q4k_vf16_down_q5k_gu_q8", "q4k_vq8_down_q6k_gu_q5",
+            "q4k_vq8_down_q8_gu_q5"})
         self.assertEqual(
             self.mod.candidate_quantize_command("/q", "in.gguf", "out.gguf", "q4k_vision_f16_ffn_iq4nl"),
             ["/q", "in.gguf", "out.gguf", "q4_k",
