@@ -131,17 +131,24 @@ teacher-forced reference arrays):
 |---|---|---:|---:|---:|---:|---:|---:|
 | F16 form | legacy | 1807 | 518 | 9.16 | 1092 | 2612 | 2782 |
 | F16 form | full | 2414 | 730 | 10.20 | 1372 | 2612 | 2810 |
-| Q8 form | legacy | 1858 | 228 | 5.11 | 581 | 1531 | 1698 |
-| Q8 form | vision_attn | 2451 | 479 | 6.17 | 896 | 1531 | 1734 |
-| Q8 form | full | 2467 | 746 | 24.16 | 2211 | 1531 | 2272 |
+| Q8 LM-head form | legacy | 1638 | 221 | 6.38 | 639 | 1652 | 1820 |
+| Q8 LM-head form | full | 2250 | 672 | 22.67 | 1990 | 1652 | 1848 |
+| Q8-head form | legacy | 1858 | 228 | 5.11 | 581 | 1531 | 1698 |
+| Q8-head form | vision_attn | 2451 | 479 | 6.17 | 896 | 1531 | 1734 |
+| Q8-head form | full | 2467 | 746 | 24.16 | 2211 | 1531 | 2272 |
 | Compact form | full | 2540 | 772 | 24.07 | 2177 | 1507 | 2250 |
-| Q8 table (256-token cap) | legacy | 898 | 92 | 5.06 | 1680 | 1521 | 1568 |
-| Q8 table (256-token cap) | full | 1177 | 314 | 23.65 | 6691 | 1522 | 2152 |
+| Q8 LM-head table (256-token cap) | legacy | 800 | 88 | 5.96 | 1941 | 1643 | 1690 |
+| Q8 LM-head table (256-token cap) | full | 1014 | 260 | 19.05 | 5482 | 1643 | 1728 |
+| Q8-head table (256-token cap) | legacy | 898 | 92 | 5.06 | 1680 | 1521 | 1568 |
+| Q8-head table (256-token cap) | full | 1177 | 314 | 23.65 | 6691 | 1522 | 2152 |
 | Compact table (256-token cap) | full | 1244 | 330 | 23.58 | 6698 | 1497 | 2130 |
 
-The strict CUDA quantized path costs ~4× decode time and ~0.5–0.57 GB extra GPU
-memory versus legacy because quantized products are dequantized and run through
-F32 cuBLAS; the F32 LM head is the largest temporary copy.
+The strict CUDA quantized path costs ~3.2–4× decode time versus legacy. The
+earlier Q8-head policy added ~0.57 GB GPU delta under `full` because its Q8 LM
+head was dequantized to a ~544 MB F32 temporary; the selected F16 LM head adds
+only ~28–38 MiB over legacy under `full` (1848 vs 1820 MiB on `simple_form`,
+1728 vs 1690 MiB on `simple_table`, ~424 MiB less than Q8-head `full`) at the
+cost of ~128 MB larger weights and ~120 MiB higher host RSS.
 
 ## Vulkan policy check
 
@@ -282,6 +289,7 @@ a publication or default-promotion decision.
 Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-cuda-20261218.json),
 [CUDA LM-head Q8](../tests/results/vlm-runtime-internvl2-q8-lmhead-cuda-20261218.json),
 [CUDA generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cuda-20261218.json),
+[CUDA LM-head generate resources](../tests/results/vlm-runtime-internvl2-q8-lmhead-generate-resources-cuda-20261218.json),
 [CPU policies](../tests/results/vlm-runtime-internvl2-quant-policies-cpu-20261218.json),
 [CPU LM-head Q8](../tests/results/vlm-runtime-internvl2-q8-lmhead-cpu-20261218.json),
 [CPU policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cpu-20261218.json),
