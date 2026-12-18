@@ -59,15 +59,19 @@ class InternVL2FreshCompareControls(unittest.TestCase):
         self.assertFalse(self.mod.summarize_stages([])["complete"])
 
     def test_native_backend_controls(self):
-        self.assertEqual(set(self.mod.BACKENDS), {"cpu", "cuda"})
+        self.assertEqual(set(self.mod.BACKENDS), {"cpu", "cuda", "vulkan"})
         self.assertEqual(self.mod.backend_env("cpu")["INTERNVL2_OCR_FORCE_CPU"], "1")
         self.assertEqual(self.mod.backend_env("cuda")["INTERNVL2_OCR_FORCE_CPU"], "0")
+        self.assertEqual(self.mod.backend_env("vulkan")["INTERNVL2_OCR_FORCE_CPU"], "0")
         cpu_flags = self.mod.configure_flags("cpu")
         cuda_flags = self.mod.configure_flags("cuda", "75")
+        vk_flags = self.mod.configure_flags("vulkan")
         self.assertIn("-DGGML_CUDA=OFF", cpu_flags)
         self.assertIn("-DGGML_CUDA=ON", cuda_flags)
         self.assertIn("-DGGML_CUDA_NO_VMM=ON", cuda_flags)
         self.assertIn("-DCMAKE_CUDA_ARCHITECTURES=75", cuda_flags)
+        self.assertIn("-DGGML_CUDA=OFF", vk_flags)
+        self.assertIn("-DGGML_VULKAN=ON", vk_flags)
         self.assertNotIn("-DGGML_CUDA=ON", cpu_flags)
 
     def test_text_metrics(self):

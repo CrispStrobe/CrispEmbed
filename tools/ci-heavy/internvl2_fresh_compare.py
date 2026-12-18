@@ -14,7 +14,7 @@ inputs and retains:
   * upstream and native decoded token IDs / text / EOS / cap state for each
     precision.
 
-The native build/run backend is selectable (`--native-backend cpu|cuda`;
+The native build/run backend is selectable (`--native-backend cpu|cuda|vulkan`;
 default CPU); the portable CPU route remains the default.
 
 Heavy execution runs only on GitHub Actions/Kaggle. Large tensors and the
@@ -55,7 +55,7 @@ ARMS = {
     "tanh": {"CRISPEMBED_INTERNVL2_GELU_ERF": "0"},
     "erf": {"CRISPEMBED_INTERNVL2_GELU_ERF": "1"},
 }
-BACKENDS = ("cpu", "cuda")
+BACKENDS = ("cpu", "cuda", "vulkan")
 DEFAULT_PAGES = [
     ("simple_form", "tests/regression/images/cc0/simple_form.png"),
     ("simple_table", "tests/regression/images/cc0/simple_table.jpg"),
@@ -218,13 +218,14 @@ def backend_env(backend):
 
 
 def configure_flags(backend, cuda_arch=""):
-    flags = ["-DCMAKE_BUILD_TYPE=Release", "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF",
-             "-DGGML_VULKAN=OFF"]
+    flags = ["-DCMAKE_BUILD_TYPE=Release", "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF"]
     if backend == "cpu":
-        flags.append("-DGGML_CUDA=OFF")
-    else:
+        flags += ["-DGGML_CUDA=OFF", "-DGGML_VULKAN=OFF"]
+    elif backend == "cuda":
         flags += ["-DGGML_CUDA=ON", "-DGGML_CUDA_NO_VMM=ON",
-                  f"-DCMAKE_CUDA_ARCHITECTURES={cuda_arch}"]
+                  f"-DCMAKE_CUDA_ARCHITECTURES={cuda_arch}", "-DGGML_VULKAN=OFF"]
+    else:
+        flags += ["-DGGML_CUDA=OFF", "-DGGML_VULKAN=ON"]
     return flags
 
 
