@@ -75,10 +75,10 @@ source-side files are not uploaded to this repository.
   loss on `simple_form`). See
   [docs/internvl2-quantized.md](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/internvl2-quantized.md).
 - Six-page CUDA T4 CLI panel (`--ocr --ocr-max-tokens 4096`, strict `full`, erf) scored mean CER
-  0.1132 (Q8) and 0.1066 (compact) against page ground truth, versus 0.1241 for the recovered
-  upstream reference and 0.3995 for the old Q4_K baseline; both matched the recovered upstream
-  text exactly on `en_prose.png` and `table.png` (Q8 also on the English form). Each page decoded
-  in 8–21 s on T4; details and receipts are in
+  0.1145 for the selected named policy `internvl2_q8_lmhead_v1` (exact vs recovered upstream on
+  `en_prose.png`, the English form and `table.png`; 7.3–17.7 s/page), 0.1132 for the earlier
+  Q8-head and 0.1066 for compact, versus 0.1241 recovered upstream and 0.3995 old Q4_K. Details
+  and receipts are in
   [docs/internvl2-quantized.md](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/internvl2-quantized.md).
 - Exact-erf GELU and strict F32 precision remain opt-in (`CRISPEMBED_INTERNVL2_GELU_ERF`,
   `CRISPEMBED_INTERNVL2_PRECISION_MODE=full`; `CRISPEMBED_INTERNVL2_F32_EXACT=1` is its legacy

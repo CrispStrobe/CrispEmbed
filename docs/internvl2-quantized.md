@@ -27,7 +27,7 @@ contains:
 
 | Policy | Requested base / source | Actual stored types | Size |
 |---|---|---|---:|
-| `internvl2_q8_lmhead_v1` (selected) | `q8_0` from pinned F32 conversion | vision/projector matrices F16 (4-D `v.patch_embed` kept F32 for host conv); decoder matrices + embeddings Q8_0; **LM head F16**; norms/biases F32 | 1,420,293,728 B (1.420 GB) |
+| `internvl2_q8_lmhead_v1` (selected) | `q8_0` from pinned F32 conversion | vision/projector matrices F16 (4-D `v.patch_embed` kept F32 for host conv); decoder matrices + embeddings Q8_0; **LM head F16**; norms/biases F32 | 1,420,293,824 B (1.420 GB) |
 | `internvl2_q8_v1` (earlier Q8-head candidate) | `q8_0` from pinned F32 conversion | vision/projector matrices F16 (4-D `v.patch_embed` kept F32 for host conv); all decoder matrices + embeddings/LM head Q8_0; norms/biases F32 | 1,292,903,616 B (1.293 GB) |
 | `internvl2_compact_v1` (selected compact) | `q4_k` from pinned F16 | vision/projector matrices F16 (source `v.patch_embed` F16); attention/embeddings/LM head/gate/up Q8_0; `ffn_down` Q6_K; norms/biases F32 | 1,266,974,176 B (1.267 GB) |
 
@@ -38,8 +38,9 @@ CPU, CUDA and Vulkan (logit cosine min 0.999686/0.999714). CUDA legacy also
 decodes both pages exactly; CPU and Vulkan legacy decode `simple_form` exactly
 and change `simple_table` token 67 (CER 0.0272). The measured tensor artifact
 (`q8_f32src_lmhead_f16`, SHA-256 `19498aa6fdb1…`, 1,420,293,728 B) was built
-with the same tensor rules; the named policy additionally writes the
-`internvl2.quantization.policy` GGUF key (64-byte model-free fixture delta).
+with the same tensor rules; the named policy adds the
+`internvl2.quantization.policy` key (policy artifact 1,420,293,824 B, SHA-256
+`369f03983dbc…`).
 
 `internvl2_compact_v1` intentionally records that it contains **no Q4_K
 tensor**: the 896-wide decoder rows force the Q4_K target to fall back, and a
@@ -247,29 +248,31 @@ pages. Strict `full` quantized stages and final logits match CUDA and Vulkan.
 Hosted Kaggle Tesla T4 CLI OCR (`--ocr --ocr-max-tokens 4096`, 4 threads),
 source `229e506d5`, erf + strict `full` on the earlier `internvl2_q8_v1` and
 `internvl2_compact_v1` artifacts (hashes `687b9a4d85a5` / `e213b79bb730`, all
-runs rc 0). The selected `internvl2_q8_lmhead_v1` was not re-paneled; it was
-validated on both bounded fresh pages (section above). Scoring is the earlier panel's
+runs rc 0), plus a follow-up panel on the selected `internvl2_q8_lmhead_v1`
+policy artifact (`369f03983dbc`, 1,420,293,824 B, source `f5f610795`). Scoring is the earlier panel's
 Unicode NFC + whitespace collapse against the pinned page ground truth; the
 upstream and old-Q4_K columns reuse the recovered reference files from the
 previous six-page comparison (not a fresh upstream rerun, so that audit's
 tile-cap caveat still applies to the reference column).
 
-| Page | Q8 policy CER | Compact policy CER | Recovered upstream CER | Old Q4_K CER |
-|---|---:|---:|---:|---:|
-| `de_prose.png` | 0.1184 | 0.1134 | 0.1085 | 0.4217 |
-| `en_prose.png` | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
-| `real_de-antiqua-kafka-schloss-211.jpg` | 0.2070 | 0.1632 | 0.2140 | 0.2684 |
-| `real_de-degraded-freiligrath-46.jpg` | 0.2701 | 0.2619 | 0.3381 | 0.7443 |
-| `real_en-form-economic-journal-67.jpg` | 0.0620 | 0.0794 | 0.0620 | 0.5689 |
-| `table.png` | 0.0219 | 0.0219 | 0.0219 | 0.3939 |
-| **Mean** | **0.1132** | **0.1066** | **0.1241** | **0.3995** |
+| Page | Q8 LM-head CER | Q8-head CER | Compact CER | Recovered upstream CER | Old Q4_K CER |
+|---|---:|---:|---:|---:|---:|
+| `de_prose.png` | 0.1171 | 0.1184 | 0.1134 | 0.1085 | 0.4217 |
+| `en_prose.png` | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| `real_de-antiqua-kafka-schloss-211.jpg` | 0.2140 | 0.2070 | 0.1632 | 0.2140 | 0.2684 |
+| `real_de-degraded-freiligrath-46.jpg` | 0.2722 | 0.2701 | 0.2619 | 0.3381 | 0.7443 |
+| `real_en-form-economic-journal-67.jpg` | 0.0620 | 0.0620 | 0.0794 | 0.0620 | 0.5689 |
+| `table.png` | 0.0219 | 0.0219 | 0.0219 | 0.0219 | 0.3939 |
+| **Mean** | **0.1145** | **0.1132** | **0.1066** | **0.1241** | **0.3995** |
 
-Both policies match the recovered upstream normalized text exactly on
-`en_prose.png` and `table.png`; Q8 also matches on the English form. Compact is
-lower CER on the three German pages and on mean, while Q8 is lower on the
-English form. Each page decoded in 8.0–20.5 s (Q8) or 8.5–21.4 s (compact) on
-the T4. These are quality-panel numbers for opt-in source-side artifacts, not
-a publication or default-promotion decision.
+The selected LM-head Q8 policy matches the recovered upstream normalized text
+exactly on `en_prose.png`, the English form and `table.png`; Q8-head matches the
+same three, compact matches `en_prose.png` and `table.png`. Compact is lowest
+overall mean (lower on the three German pages); the LM-head Q8's two-page gain
+is strict decoded parity on `simple_form`. The LM-head pages decoded in 7.3–17.7 s
+on the T4 (Q8-head 8.0–20.5 s, compact 8.5–21.4 s). These are quality-panel
+numbers for opt-in source-side artifacts, not a publication or default-promotion
+decision.
 
 ## Resources and limits
 
@@ -310,6 +313,8 @@ Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-
 [CPU Q8 F32-source resources](../tests/results/vlm-runtime-internvl2-q8-f32src-generate-resources-cpu-20261218.json),
 [CPU panel score](../tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json),
 [CPU panel metadata](../tests/results/vlm-runtime-internvl2-quant-panel-cuda-20261218.json),
+[Q8 LM-head panel score](../tests/results/vlm-runtime-internvl2-q8-lmhead-panel-score-cuda-20261218.json),
+[Q8 LM-head panel metadata](../tests/results/vlm-runtime-internvl2-q8-lmhead-panel-cuda-20261218.json),
 [Vulkan policies](../tests/results/vlm-runtime-internvl2-quant-policies-vulkan-20261218.json),
 [Vulkan LM-head Q8](../tests/results/vlm-runtime-internvl2-q8-lmhead-vulkan-20261218.json),
 [Vulkan policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-vulkan-20261218.json),

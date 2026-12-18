@@ -52,7 +52,8 @@ below, whose descriptions say so). All aliases are pinned to a Hub commit and SH
 Evidence in [InternVL2 quantization and precision modes](internvl2-quantized.md) and receipts
 `tests/results/vlm-runtime-internvl2-q8-lmhead-{cuda,cpu,vulkan}-20261218.json`,
 `vlm-runtime-internvl2-quant-policies-{cuda,cpu,vulkan}-20261218.json`,
-`vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json`, and the generate-only resource
+`vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json`,
+`vlm-runtime-internvl2-q8-lmhead-panel-score-cuda-20261218.json`, and the generate-only resource
 receipts dated 18 December 2026. The published `internvl2-1b-q8_0.gguf` (1.005 GB) predates the
 vision/projector F16 rule and stores vision matrices as Q8_0; the published
 `internvl2-1b-q4_k.gguf` (758 MB) stores 896-wide decoder rows as Q4_0 and only `ffn_down` as
@@ -77,12 +78,13 @@ absolute error; for quantized policies `full` is required for strict decoded par
 (`vision_attn` still misses strict stage cosine and fails at least one page on CUDA).
 
 Six-page CUDA strict-full CLI panel against the pinned page ground truth (recovered
-upstream/old-Q4 reference columns): measured on `internvl2_q8_v1` and compact, mean CER 0.1132
-and 0.1066 versus recovered upstream 0.1241 and old Q4_K 0.3995; both matched the recovered
-upstream text exactly on `en_prose.png` and `table.png` (Q8 also on the English form). The
-selected `internvl2_q8_lmhead_v1` was validated on both bounded fresh pages (exact decoded under
-strict full and CUDA legacy); a fresh six-page panel for it has not been re-run. See the
-[panel score](tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json).
+upstream/old-Q4 reference columns): selected Q8 LM-head mean CER 0.1145 (exact vs recovered
+upstream on `en_prose.png`, the English form and `table.png`; pages 7.3–17.7 s), earlier
+Q8-head 0.1132, compact 0.1066, versus recovered upstream 0.1241 and old Q4_K 0.3995. Compact
+is lowest on the three German pages; the LM-head Q8's gain is strict decoded parity on
+`simple_form`. See the
+[Q8 LM-head panel score](tests/results/vlm-runtime-internvl2-q8-lmhead-panel-score-cuda-20261218.json)
+and [earlier panel score](tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json).
 Keep new recipes opt-in and unpublished.
 
 ## UltraBERT-Embed-150M

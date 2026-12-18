@@ -25,8 +25,11 @@
         "lm_head": "F16",
         "norms_biases": "F32"
       },
-      "size_bytes": 1420293728,
-      "notes": "Recommended Q8 policy: F32-source Q8 decoder with vision/projector and LM head F16. Strict full decoded both fresh pages exactly on CPU, CUDA and Vulkan (logits cosine min 0.999686/0.999714); CUDA legacy also decoded both pages exactly, while CPU/Vulkan legacy changed simple_table token 67 (CER 0.0272). The earlier internvl2_q8_v1 near-tie flip on simple_form token 34 is resolved by the F16 LM head. size_bytes is the measured q8_f32src_lmhead_f16 artifact; the named policy adds the 64-byte policy metadata key in the model-free quantizer fixture."
+      "size_bytes": 1420293824,
+      "measured_candidate_bytes": 1420293728,
+      "measured_candidate_sha256": "19498aa6fdb1ff9eeb54bc33a21dc48d27188b648f9429e9717576cd6dde05b2",
+      "policy_artifact_sha256": "369f03983dbc731622a1d789efa2937d885c9ac423c79469d71a219e492031e7",
+      "notes": "Recommended Q8 policy: F32-source Q8 decoder with vision/projector and LM head F16. Strict full decoded both fresh pages exactly on CPU, CUDA and Vulkan (logits cosine min 0.999686/0.999714); CUDA legacy also decoded both pages exactly, while CPU/Vulkan legacy changed simple_table token 67 (CER 0.0272). The earlier internvl2_q8_v1 near-tie flip on simple_form token 34 is resolved by the F16 LM head. size_bytes is the named policy artifact (adds the internvl2.quantization.policy metadata key to the measured q8_f32src_lmhead_f16 tensor recipe). A six-page strict CUDA CLI panel scored mean CER 0.1145 (exact vs recovered upstream on en_prose, English form and table)."
     },
     "internvl2_q8_v1": {
       "type": "q8_0",

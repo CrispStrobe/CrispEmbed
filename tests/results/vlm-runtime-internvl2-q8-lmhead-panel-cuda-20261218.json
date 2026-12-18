@@ -1,0 +1,61 @@
+{
+ "schema": "crispembed.internvl2.panel.v1",
+ "source_commit": "f5f610795",
+ "backend": "cuda",
+ "cuda_arch": "75",
+ "normalization": "Unicode NFC and whitespace collapse",
+ "arms": {
+  "internvl2_q8_lmhead_v1": {
+   "gguf": "internvl2-1b-q8_lmhead_policy.gguf",
+   "sha256": "369f03983dbc731622a1d789efa2937d885c9ac423c79469d71a219e492031e7",
+   "bytes": 1420293824,
+   "precision_mode": "full",
+   "gelu_erf": true
+  }
+ },
+ "cases": [
+  {
+   "arm": "internvl2_q8_lmhead_v1",
+   "page": "de_prose.png",
+   "rc": 0,
+   "seconds": 11.6,
+   "text_chars": 804
+  },
+  {
+   "arm": "internvl2_q8_lmhead_v1",
+   "page": "en_prose.png",
+   "rc": 0,
+   "seconds": 7.3,
+   "text_chars": 810
+  },
+  {
+   "arm": "internvl2_q8_lmhead_v1",
+   "page": "real_de-antiqua-kafka-schloss-211.jpg",
+   "rc": 0,
+   "seconds": 10.9,
+   "text_chars": 987
+  },
+  {
+   "arm": "internvl2_q8_lmhead_v1",
+   "page": "real_de-degraded-freiligrath-46.jpg",
+   "rc": 0,
+   "seconds": 7.4,
+   "text_chars": 461
+  },
+  {
+   "arm": "internvl2_q8_lmhead_v1",
+   "page": "real_en-form-economic-journal-67.jpg",
+   "rc": 0,
+   "seconds": 17.7,
+   "text_chars": 2273
+  },
+  {
+   "arm": "internvl2_q8_lmhead_v1",
+   "page": "table.png",
+   "rc": 0,
+   "seconds": 9.6,
+   "text_chars": 473
+  }
+ ],
+ "completed": true
+}
