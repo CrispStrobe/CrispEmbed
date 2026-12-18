@@ -377,9 +377,11 @@ be set to `0` to replay its legacy behavior. `CRISPEMBED_INTERNVL2_GELU_ERF=1`
 opts into exact-erf GELU in the vision MLP/projector (upstream behavior); the
 legacy tanh approximation remains the default by owner decision.
 `CRISPEMBED_INTERNVL2_F32_EXACT=1` opts into the strict-F32 replay path:
-`GGML_PREC_F32` on matmuls and flash attention, an F32 KV cache, and explicit
+`GGML_PREC_F32` on matmuls and flash attention, an F32 KV cache, explicit
 F32 attention on backends whose flash-attention path stages K/V as FP16
-(CUDA/Metal). It remains default-off pending broader validation. The
+(CUDA/Metal), F32-activation dequantized-weight matmuls for CPU quantized
+tensors, and dequantize-to-F32 cuBLAS for CUDA quantized tensors. It remains
+default-off pending broader validation. The
 `internvl2-1b` registry alias selects Q8_0. The explicit `internvl2-1b-q4_k`
 alias resolves existing cached Q4_K files.
 
@@ -797,7 +799,7 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_INTERNVL2_ADD_BOS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_BENCH` | on | off | bool | debug | `src/internvl2_ocr.cpp` |  |
-| `CRISPEMBED_INTERNVL2_F32_EXACT` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` | Strict F32 graph replay: GGML_PREC_F32 matmuls/attention, explicit attention on CUDA/Metal and an F32 KV cache; default off. |
+| `CRISPEMBED_INTERNVL2_F32_EXACT` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` | dequantized per row for F32-activation matmuls, and CUDA quantized products routed to dequantize-to-F32 cuBLAS; default off. |
 | `CRISPEMBED_INTERNVL2_GELU_ERF` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` | approximation behind ggml_gelu. The legacy path stays default; the opt-in exact-erf arm isolates this operator in A/B replays. |
 | `CRISPEMBED_INTERNVL2_GREEDY` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/internvl2_ocr.cpp` |  |

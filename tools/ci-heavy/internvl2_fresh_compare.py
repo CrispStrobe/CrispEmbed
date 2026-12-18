@@ -55,6 +55,61 @@ ARMS = {
     "tanh": {"CRISPEMBED_INTERNVL2_GELU_ERF": "0"},
     "erf": {"CRISPEMBED_INTERNVL2_GELU_ERF": "1"},
 }
+# Research candidates quantized from the pinned F16 GGUF on the runner. The
+# existing published VARIANTS stay untouched; these are diagnostic recipes for
+# the InternVL2-1B quantized accuracy lane (no publication/default change).
+CANDIDATE_RECIPES = {
+    "q8_fresh": {
+        "type": "q8_0",
+        "tensor_types": [],
+        "env": {},
+        "note": "current quantizer Q8_0 policy (vision/projector F16)",
+    },
+    "q4k_default": {
+        "type": "q4_k",
+        "tensor_types": [],
+        "env": {},
+        "note": "current quantizer Q4_K policy (vision Q8_0, 896-wide ffn_gate/up Q4_0 fallback)",
+    },
+    "q4k_vision_f16": {
+        "type": "q4_k",
+        "tensor_types": [("v.*", "f16")],
+        "env": {},
+        "note": "vision+projector F16, decoder current Q4_K policy",
+    },
+    "q4k_vision_f16_ffn_iq4nl": {
+        "type": "q4_k",
+        "tensor_types": [("v.*", "f16"),
+                         ("l.blk.*.ffn_gate.weight", "iq4_nl"),
+                         ("l.blk.*.ffn_up.weight", "iq4_nl")],
+        "env": {},
+        "note": "vision F16; 896-wide ffn_gate/up IQ4_NL (32-wide blocks) instead of Q4_0 fallback",
+    },
+    "q4k_vision_f16_ffn_q5_0": {
+        "type": "q4_k",
+        "tensor_types": [("v.*", "f16"),
+                         ("l.blk.*.ffn_gate.weight", "q5_0"),
+                         ("l.blk.*.ffn_up.weight", "q5_0")],
+        "env": {},
+        "note": "vision F16; 896-wide ffn_gate/up Q5_0 instead of Q4_0 fallback",
+    },
+    "q4k_vision_f16_ffn_q8_0": {
+        "type": "q4_k",
+        "tensor_types": [("v.*", "f16"),
+                         ("l.blk.*.ffn_gate.weight", "q8_0"),
+                         ("l.blk.*.ffn_up.weight", "q8_0")],
+        "env": {},
+        "note": "vision F16; 896-wide ffn_gate/up Q8_0 upper bound for geometry attribution",
+    },
+    "q4k_vision_q6k_ffn_iq4nl": {
+        "type": "q4_k",
+        "tensor_types": [("v.*", "q6_k"),
+                         ("l.blk.*.ffn_gate.weight", "iq4_nl"),
+                         ("l.blk.*.ffn_up.weight", "iq4_nl")],
+        "env": {},
+        "note": "vision Q6_K (proj fc2 896-wide falls back Q8_0); compact 4-bit-class candidate",
+    },
+}
 BACKENDS = ("cpu", "cuda", "vulkan")
 DEFAULT_PAGES = [
     ("simple_form", "tests/regression/images/cc0/simple_form.png"),
@@ -157,6 +212,69 @@ def run_command(label, command, log_path, env=None, timeout=10000):
             "log": str(log_path)}
 
 
+def candidate_quantize_command(quantizer, source_path, output_path, name):
+    if name not in CANDIDATE_RECIPES:
+        raise KeyError(name)
+    spec = CANDIDATE_RECIPES[name]
+    cmd = [str(quantizer), str(source_path), str(output_path), spec["type"]]
+    for pattern, kind in spec["tensor_types"]:
+        cmd += ["--tensor-type", f"{pattern}={kind}"]
+    return cmd
+
+
+def tensor_type_census(path):
+    from gguf import GGUFReader
+    reader = GGUFReader(str(path), "r")
+    counts = {}
+    for tensor in reader.tensors:
+        name = tensor.name
+        if name.startswith("l.blk."):
+            group = "l.blk." + next((k for k in ("attn_q", "attn_k", "attn_v", "attn_o",
+                                                  "ffn_gate", "ffn_up", "ffn_down")
+                                      if ("." + k + ".") in name), "other")
+        elif name in ("l.embed_tokens.weight", "l.lm_head.weight"):
+            group = name
+        elif name.startswith("v.blk."):
+            group = "v.blk"
+        elif name.startswith("v."):
+            group = ".".join(name.split(".")[:2])
+        else:
+            group = "other"
+        kind = tensor.tensor_type.name
+        counts.setdefault(group, {})[kind] = counts.setdefault(group, {}).get(kind, 0) + 1
+    return counts
+
+
+def quantize_candidate(scratch, out, quantizer, source_path, source_info, name):
+    spec = CANDIDATE_RECIPES[name]
+    dest = scratch / "gguf" / f"internvl2-1b-{name}.gguf"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    log_path = out / f"quantize-{name}.log"
+    cmd = candidate_quantize_command(quantizer, source_path, dest, name)
+    print(f"[quantize] {name}: {' '.join(cmd)}", flush=True)
+    proc = run_command(f"quantize-{name}", cmd, log_path, env={**os.environ, **spec.get("env", {})},
+                       timeout=3600)
+    if proc["returncode"] != 0 or not dest.is_file():
+        raise SystemExit(f"candidate quantization {name} failed; see {log_path.name}")
+    sha = sha256_file(dest)
+    info = {
+        "path": str(dest),
+        "file": dest.name,
+        "sha256": sha,
+        "bytes": dest.stat().st_size,
+        "revision": f"quantized-from-f16-{source_info['sha256'][:12]}",
+        "repository": "local-quantized-from-pinned-f16",
+        "source_f16": {k: v for k, v in source_info.items() if k != "path"},
+        "quantizer": str(quantizer),
+        "quantizer_sha256": sha256_file(quantizer),
+        "recipe": {"name": name, **spec, "command": [str(x) for x in cmd]},
+        "quantize_elapsed_s": proc["elapsed_s"],
+        "quantize_log": log_path.name,
+        "tensor_type_census": tensor_type_census(dest),
+    }
+    return info
+
+
 def ensure_sources(scratch, variants):
     from huggingface_hub import hf_hub_download, snapshot_download
     scratch.mkdir(parents=True, exist_ok=True)
@@ -229,7 +347,7 @@ def configure_flags(backend, cuda_arch=""):
     return flags
 
 
-def build_native(scratch, out, backend="cpu", cuda_arch="", jobs=2):
+def build_native(scratch, out, backend="cpu", cuda_arch="", jobs=2, build_quantizer=False):
     build = scratch / f"build-internvl2-fresh-{backend}"
     log = out / "native-build.log"
     env = None
@@ -244,16 +362,26 @@ def build_native(scratch, out, backend="cpu", cuda_arch="", jobs=2):
         p = run_command("configure", cmd, out / "native-configure.log", env=env)
         if p["returncode"]:
             raise SystemExit("native configure failed; see native-configure.log")
-    p = run_command("build", ["cmake", "--build", str(build), "--target",
-                              "test-internvl2-fresh-compare", "--parallel", str(jobs)], log, env=env)
+    targets = ["test-internvl2-fresh-compare"]
+    if build_quantizer:
+        targets.append("crispembed-quantize")
+    p = run_command("build", ["cmake", "--build", str(build), "--target", *targets,
+                              "--parallel", str(jobs)], log, env=env)
     if p["returncode"]:
         raise SystemExit("native build failed; see native-build.log")
     exe = build / "test-internvl2-fresh-compare"
     if not exe.is_file():
         raise SystemExit("built executable missing")
-    return str(exe), {"build_dir": str(build), "binary_sha256": sha256_file(exe),
-                      "backend": backend, "cuda_arch": cuda_arch or None,
-                      "command": p["command"], "elapsed_s": p["elapsed_s"]}
+    quantizer = build / "crispembed-quantize"
+    if build_quantizer and not quantizer.is_file():
+        raise SystemExit("built quantizer missing")
+    build_info = {"build_dir": str(build), "binary_sha256": sha256_file(exe),
+                  "backend": backend, "cuda_arch": cuda_arch or None,
+                  "command": p["command"], "elapsed_s": p["elapsed_s"]}
+    if build_quantizer:
+        build_info["quantizer_sha256"] = sha256_file(quantizer)
+        build_info["targets"] = targets
+    return str(exe), (str(quantizer) if build_quantizer else None), build_info
 
 
 def page_specs(args):
@@ -279,6 +407,9 @@ def main(argv=None):
     ap.add_argument("--limit-pages", type=int, default=0)
     ap.add_argument("--variants", default="f16,q8_0,f32",
                     help="comma list from f16,q8_0,f32 (default all)")
+    ap.add_argument("--extra-variants", default="",
+                    help="comma list of research candidates quantized from the pinned F16 "
+                         "(choices: " + ",".join(CANDIDATE_RECIPES) + ")")
     ap.add_argument("--gelu-arms", default="tanh,erf",
                     help="comma list from tanh,erf (default both)")
     ap.add_argument("--native-backend", choices=BACKENDS, default="cpu",
@@ -289,9 +420,14 @@ def main(argv=None):
                     help="enable CRISPEMBED_INTERNVL2_F32_EXACT=1 for the native runs")
     args = ap.parse_args(argv)
     variants = [v.strip() for v in args.variants.split(",") if v.strip()]
+    extra_variants = [v.strip() for v in args.extra_variants.split(",") if v.strip()]
     arms = [a.strip() for a in args.gelu_arms.split(",") if a.strip()]
     if not variants or any(v not in VARIANTS for v in variants) or len(set(variants)) != len(variants):
         ap.error(f"invalid --variants {args.variants!r}")
+    if (any(v not in CANDIDATE_RECIPES for v in extra_variants) or
+            len(set(extra_variants)) != len(extra_variants) or
+            set(extra_variants) & set(variants)):
+        ap.error(f"invalid --extra-variants {args.extra_variants!r}")
     if not arms or any(a not in ARMS for a in arms) or len(set(arms)) != len(arms):
         ap.error(f"invalid --gelu-arms {args.gelu_arms!r}")
     cuda_arch = ""
@@ -307,10 +443,19 @@ def main(argv=None):
 
     source_commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD", ],
                                    capture_output=True, text=True).stdout.strip()
-    model_dir, ggufs = ensure_sources(scratch, variants)
+    source_variants = list(variants)
+    if extra_variants and "f16" not in source_variants:
+        source_variants.append("f16")
+    model_dir, ggufs = ensure_sources(scratch, source_variants)
+    f16_source = dict(ggufs["f16"]) if "f16" in ggufs else None
+    if extra_variants and "f16" not in variants:
+        ggufs.pop("f16", None)
     if "f32" in variants:
         ggufs["f32"] = convert_f32(scratch, model_dir, out)
-    exe, build_info = build_native(scratch, out, args.native_backend, cuda_arch, args.jobs)
+    exe, quantizer, build_info = build_native(scratch, out, args.native_backend, cuda_arch, args.jobs,
+                                              build_quantizer=bool(extra_variants))
+    for name in extra_variants:
+        ggufs[name] = quantize_candidate(scratch, out, quantizer, f16_source["path"], f16_source, name)
     pages = page_specs(args)
     if args.limit_pages > 0:
         pages = pages[:args.limit_pages]
@@ -329,6 +474,7 @@ def main(argv=None):
         "native_backend": args.native_backend,
         "native_cuda_arch": cuda_arch or None,
         "f32_exact": bool(args.f32_exact),
+        "extra_variants": extra_variants,
         "build_mode": os.environ.get("CRISPEMBED_BUILD_MODE", "portable"),
         "threads": args.threads,
         "max_new_tokens": args.max_new_tokens,

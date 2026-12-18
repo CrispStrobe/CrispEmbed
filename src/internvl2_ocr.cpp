@@ -27,6 +27,7 @@
 #include "core/vlm_fit.h"
 #include "core/gguf_loader.h"
 #include "core/bpe.h"
+#include "core/quant_f32_matmul.h"
 
 #include <iterator>
 
@@ -70,6 +71,15 @@ static const char * backend_reg_name(ggml_backend_t backend) {
 }
 
 static ggml_tensor * vlm_mul_mat(context & ctx, ggml_context * g, ggml_tensor * a, ggml_tensor * b) {
+    // CPU quantized matmuls otherwise quantize the F32 activations to
+    // Q8_0/Q8_K inside vec_dot (GGML_PREC_F32 is not consulted by ggml-cpu's
+    // MUL_MAT). The shared custom op dequantizes one weight row per worker and
+    // keeps F32 activations, matching the Vulkan full-F32-staging path.
+    if (ctx.f32_exact && ggml_backend_is_cpu(ctx.backend) && ggml_is_quantized(a->type) &&
+        ggml_get_type_traits(a->type)->to_float && b->type == GGML_TYPE_F32 &&
+        a->ne[2] == 1 && a->ne[3] == 1 && b->ne[2] == 1 && b->ne[3] == 1) {
+        return core_cpu::quant_f32_matmul(g, a, ggml_cont(g, b));
+    }
     ggml_tensor * r = ggml_mul_mat(g, a, b);
     if (ctx.f32_exact) ggml_mul_mat_set_prec(r, GGML_PREC_F32);
     return r;
@@ -1195,7 +1205,9 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
 
     ctx.bench = core_env::on("CRISPEMBED_INTERNVL2_BENCH");
     // Strict F32 graph replay: GGML_PREC_F32 matmuls/attention, explicit
-    // attention on CUDA/Metal and an F32 KV cache; default off.
+    // attention on CUDA/Metal, an F32 KV cache, CPU quantized weights
+    // dequantized per row for F32-activation matmuls, and CUDA quantized
+    // products routed to dequantize-to-F32 cuBLAS; default off.
     ctx.f32_exact = core_env::on("CRISPEMBED_INTERNVL2_F32_EXACT");
     {
         const bool is_cpu = ggml_backend_is_cpu(ctx.backend);

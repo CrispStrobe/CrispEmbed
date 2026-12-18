@@ -35,6 +35,23 @@ class InternVL2FreshCompareControls(unittest.TestCase):
             self.assertTrue((ROOT / rel).is_file(), (pid, rel))
             self.assertGreater(hashlib.sha256((ROOT / rel).read_bytes()).digest_size, 0)
 
+    def test_candidate_recipe_commands(self):
+        self.assertEqual(set(self.mod.CANDIDATE_RECIPES), {
+            "q8_fresh", "q4k_default", "q4k_vision_f16", "q4k_vision_f16_ffn_iq4nl",
+            "q4k_vision_f16_ffn_q5_0", "q4k_vision_f16_ffn_q8_0",
+            "q4k_vision_q6k_ffn_iq4nl"})
+        self.assertEqual(
+            self.mod.candidate_quantize_command("/q", "in.gguf", "out.gguf", "q4k_vision_f16_ffn_iq4nl"),
+            ["/q", "in.gguf", "out.gguf", "q4_k",
+             "--tensor-type", "v.*=f16",
+             "--tensor-type", "l.blk.*.ffn_gate.weight=iq4_nl",
+             "--tensor-type", "l.blk.*.ffn_up.weight=iq4_nl"])
+        self.assertEqual(
+            self.mod.candidate_quantize_command("/q", "in.gguf", "out.gguf", "q8_fresh"),
+            ["/q", "in.gguf", "out.gguf", "q8_0"])
+        with self.assertRaises(KeyError):
+            self.mod.candidate_quantize_command("/q", "in.gguf", "out.gguf", "missing")
+
     def test_stage_parsing_and_earliest_divergence(self):
         text = "\n".join([
             "  vis_patch_embed_t0: cos_min=1.000000 cos_glob=1.000000 max_abs=0.000000 |mine|=1.0000 |ref|=1.0000 PASS",
