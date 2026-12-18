@@ -8,6 +8,7 @@ a 4096-wide projector fc1 plus 896-wide fc2. Verifies the built-in InternVL2
 guards and the research recipe overrides used by internvl2_fresh_compare.py.
 """
 import argparse
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -60,13 +61,25 @@ def types_of(path):
     return {t.name: t.tensor_type.name for t in GGUFReader(str(path)).tensors}
 
 
-def run(quantizer, source, output, base, *rules):
+def run(quantizer, source, output, base, *rules, env=None):
     cmd = [quantizer, str(source), str(output), base]
     for rule in rules:
         cmd += ["--tensor-type", rule]
-    p = subprocess.run(cmd, capture_output=True, text=True)
+    p = subprocess.run(cmd, capture_output=True, text=True, env=env)
     assert p.returncode == 0, p.stderr
     return types_of(output)
+
+
+def metadata_has(path, key):
+    fields = GGUFReader(str(path)).fields
+    return key in fields
+
+
+def run_policy(quantizer, source, output, base, name):
+    env = {**os.environ, "CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": name}
+    types = run(quantizer, source, output, base, env=env)
+    assert metadata_has(output, "internvl2.quantization.policy"), "policy metadata missing"
+    return types
 
 
 def main():
@@ -127,7 +140,26 @@ def main():
         # 896-wide projector fc2 cannot hold Q6_K; its chain falls back to Q8_0.
         assert q4_vis_q6["v.proj.fc2.weight"] == "Q8_0"
         assert q4_vis_q6["l.blk.0.ffn_gate.weight"] == "IQ4_NL"
-        print("PASS: InternVL2 Q8_0/Q4_K vision, attention, head and 896-wide fallback recipes")
+
+        q8_policy = run_policy(quantizer, source, root / "q8-policy.gguf", "q8_0", "internvl2_q8_v1")
+        assert q8_policy == q8, "internvl2_q8_v1 must equal the measured Q8_0 recipe"
+        compact = run_policy(quantizer, source, root / "compact-policy.gguf", "q4_k", "internvl2_compact_v1")
+        for name, expected in {
+            "v.blk.0.attn_qkv.weight": "F16", "v.proj.fc2.weight": "F16",
+            "l.embed_tokens.weight": "Q8_0", "l.lm_head.weight": "Q8_0",
+            "l.blk.0.attn_q.weight": "Q8_0", "l.blk.0.attn_o.weight": "Q8_0",
+            "l.blk.0.ffn_gate.weight": "Q8_0", "l.blk.0.ffn_up.weight": "Q8_0",
+            "l.blk.0.ffn_down.weight": "Q6_K",
+        }.items():
+            assert compact[name] == expected, (name, compact[name])
+        # Wrong base type and unknown policy must fail before writing output.
+        p = subprocess.run([quantizer, str(source), str(root / "bad.gguf"), "q8_0"], capture_output=True, text=True,
+                           env={**os.environ, "CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_compact_v1"})
+        assert p.returncode != 0 and "needs an internvl2 source and the q4_k base type" in p.stderr, p.stderr
+        p = subprocess.run([quantizer, str(source), str(root / "bad.gguf"), "q8_0"], capture_output=True, text=True,
+                           env={**os.environ, "CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "nope"})
+        assert p.returncode != 0 and "unknown or conflicting" in p.stderr, p.stderr
+        print("PASS: InternVL2 Q8_0/Q4_K vision, attention, head, 896-wide fallback and named policies")
 
 
 if __name__ == "__main__":

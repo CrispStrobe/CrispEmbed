@@ -200,6 +200,20 @@ CANDIDATE_RECIPES = {
         "env": {},
         "note": "vision Q8_0; FFN down Q8_0, gate/up Q5_0",
     },
+    "q8_policy_v1": {
+        "type": "q8_0",
+        "source": "f32",
+        "tensor_types": [],
+        "env": {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_q8_v1"},
+        "note": "named internvl2_q8_v1 policy from the F32 conversion",
+    },
+    "compact_policy_v1": {
+        "type": "q4_k",
+        "source": "f16",
+        "tensor_types": [],
+        "env": {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_compact_v1"},
+        "note": "named internvl2_compact_v1 policy from pinned F16",
+    },
 }
 BACKENDS = ("cpu", "cuda", "vulkan")
 DEFAULT_PAGES = [

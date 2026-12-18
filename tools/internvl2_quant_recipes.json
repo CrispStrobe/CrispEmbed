@@ -1,0 +1,65 @@
+{
+  "schema": "crispembed.internvl2-quant-recipes.v1",
+  "model": "OpenGVLab/InternVL2-1B",
+  "source": {
+    "model_revision": "0d75ccd166b1d0b79446ae6c5d1a4a667f1e6187",
+    "weights_sha256": "9420916a7fab7d2009f7907cdffa341c9cb6be7c5e0cf4ee193de16fde647dea",
+    "f16_gguf_repository": "cstr/internvl2-1b-crispembed-GGUF",
+    "f16_gguf_revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+    "f16_gguf_file": "internvl2-1b-f16.gguf",
+    "f16_gguf_sha256": "aef222c9d28fbe03a37c816cbeab716403363e05024d2dc7bd6c77824c9c8779",
+    "f32_converted_sha256": "9d64bae8be1d8a8199000a93e753ac79f85e683155e30de63222623ff78c2c58"
+  },
+  "policies": {
+    "internvl2_q8_v1": {
+      "type": "q8_0",
+      "source": "f32",
+      "env": {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_q8_v1"},
+      "policy_rules": ["v.*=f16"],
+      "equivalent_to": "q8_f32src",
+      "status": "measured",
+      "actual_tensors": {
+        "vision_projector": "F16",
+        "decoder_matrices": "Q8_0",
+        "embedding_lm_head": "Q8_0",
+        "norms_biases": "F32"
+      },
+      "size_bytes": null,
+      "notes": "Q8 decoder with vision/projector F16; the pinned Q8_0 artifact predates the vision-F16 rule and stores v.* as Q8_0."
+    },
+    "internvl2_compact_v1": {
+      "type": "q4_k",
+      "source": "f16",
+      "env": {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_compact_v1"},
+      "policy_rules": [
+        "v.*=f16",
+        "l.embed_tokens.weight=q8_0",
+        "l.lm_head.weight=q8_0",
+        "l.blk.*.attn_q.weight=q8_0",
+        "l.blk.*.attn_k.weight=q8_0",
+        "l.blk.*.attn_v.weight=q8_0",
+        "l.blk.*.attn_o.weight=q8_0",
+        "l.blk.*.ffn_down.weight=q6_k",
+        "l.blk.*.ffn_gate.weight=q8_0",
+        "l.blk.*.ffn_up.weight=q8_0"
+      ],
+      "equivalent_to": "q4k_vf16_down_q6k_gu_q8",
+      "status": "measured",
+      "actual_tensors": {
+        "vision_projector": "F16",
+        "attention": "Q8_0",
+        "embedding_lm_head": "Q8_0",
+        "ffn_gate_up": "Q8_0",
+        "ffn_down": "Q6_K",
+        "norms_biases": "F32"
+      },
+      "size_bytes": null,
+      "notes": "Requested q4_k base. InternVL2-1B hidden width 896 is not divisible by the 256-column K-quant super-block, so true Q4_K cannot hold attention, gate/up or the 896-wide rows; the measured compact recipe keeps Q6_K ffn_down and Q8_0 elsewhere with F16 vision. It contains no Q4_K tensor."
+    }
+  },
+  "selection": {
+    "q8": "internvl2_q8_v1",
+    "compact": "internvl2_compact_v1",
+    "q4_k_verdict": "No true Q4_K recipe with 896-wide decoder rows reached sufficient decoded quality on the bounded fresh pages; Q4_K ffn_down caused early EOS on simple_table."
+  }
+}

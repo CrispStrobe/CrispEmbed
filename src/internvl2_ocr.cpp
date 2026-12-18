@@ -28,6 +28,7 @@
 #include "core/gguf_loader.h"
 #include "core/bpe.h"
 #include "core/quant_f32_matmul.h"
+#include "imatrix.h"
 
 #include <iterator>
 
@@ -1259,6 +1260,8 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
     backends.push_back(ctx.backend);
     if (ctx.backend_cpu) backends.push_back(ctx.backend_cpu);
     ctx.sched = ggml_backend_sched_new(backends.data(), nullptr, (int)backends.size(), 16384, false, false);
+    // Calibration only: no-op unless CRISPEMBED_IMATRIX_OUT is set.
+    crispembed_imatrix_install(ctx.sched);
 
     ctx.bench = core_env::on("CRISPEMBED_INTERNVL2_BENCH");
     {
@@ -1297,6 +1300,7 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
 
 void free_(context & ctx) {
     free_kv_cache(ctx);
+    crispembed_imatrix_flush(); // no-op unless a calibration run collected statistics
     if (ctx.diff_ref_handle) {
         delete static_cast<crispembed_diff::Ref *>(ctx.diff_ref_handle);
         ctx.diff_ref_handle = nullptr;

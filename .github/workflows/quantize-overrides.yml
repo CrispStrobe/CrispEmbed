@@ -8,6 +8,8 @@ on:
       - 'src/core/imatrix_alias.h'
       - 'tests/test_quantize_tensor_overrides.py'
       - 'tests/test_quantize_internvl2_recipes.py'
+      - 'tests/test_internvl2_quant_policy.py'
+      - 'tools/internvl2_quant_recipes.json'
       - 'CMakeLists.txt'
       - 'ggml'
       - '.github/workflows/quantize-overrides.yml'
@@ -21,6 +23,8 @@ on:
       - 'src/core/imatrix_alias.h'
       - 'tests/test_quantize_tensor_overrides.py'
       - 'tests/test_quantize_internvl2_recipes.py'
+      - 'tests/test_internvl2_quant_policy.py'
+      - 'tools/internvl2_quant_recipes.json'
       - '.github/workflows/quantize-overrides.yml'
   workflow_dispatch:
 
@@ -54,3 +58,4 @@ jobs:
         run: |
           python tests/test_quantize_tensor_overrides.py
           python tests/test_quantize_internvl2_recipes.py
+          python tests/test_internvl2_quant_policy.py
