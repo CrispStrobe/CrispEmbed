@@ -13,6 +13,7 @@
 ## 18 December 2026 — InternVL2 real-page GELU A/B
 
 - Broadened the exact-erf GELU A/B to real CC0 pages `german_official_document` and `commons_example_receipt` on Kaggle CPU (13 tiles each). F32/F16 erf again clear every `cos_min < 0.999` stage; on the receipt four F32/F16 arms decode exact IDs/text, while both Q8_0 arms lose the Markdown table layout from token 58. On `german_official_document`, all six arms match upstream's first 212 looping tokens and stop under the native loop guard before the upstream 256-token cap. CUDA/Vulkan backend coverage and the owner gate decision remain open; defaults and artifacts are unchanged. [Real-page A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-real-pages-20261218.json).
+- Added selectable `--native-backend cpu|cuda` to the fresh comparison tool and replayed `simple_form` on Kaggle GPU (Tesla T4) with identical upstream tiles/prompt/completion and F32 GGUF. CUDA `f32/erf` and `f16/erf` still miss strict stage parity (`cos_min < 0.999` from `vis_layer_21_t1`, worst `llm_output_norm` cos 0.934/0.955) but decode exact 56 tokens; tanh arms misdecode from token 34. Both Q8_0 arms misdecode (CER 0.05389 tanh, 0.19162 erf). Vulkan coverage and the owner gate decision remain open; defaults and artifacts are unchanged. [CUDA A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-cuda-simple-form-20261218.json).
 
 ## 16 December 2026 — VLM runtime audit and restored reference evidence
 

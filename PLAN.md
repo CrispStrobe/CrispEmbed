@@ -149,13 +149,32 @@ v7, 13 tiles / 3328 image tokens each; [receipt](tests/results/vlm-runtime-inter
   diverge from token 58 (CER 0.29955; 217 tokens tanh, 213 erf versus 219
   upstream), so exact-erf GELU does not rescue Q8_0 decoding.
 
+Backend extension, 18 December 2026. `tools/ci-heavy/internvl2_fresh_compare.py`
+now supports `--native-backend cpu|cuda` (CPU default; commit `6ab08a2b6`).
+On Kaggle GPU (Tesla T4, compute capability 7.5),
+[`simple_form` CUDA receipt](tests/results/vlm-runtime-internvl2-gelu-erf-cuda-simple-form-20261218.json)
+replayed identical tile/prompt/completion hashes and F32 GGUF sha as the CPU
+receipt:
+- CUDA strict stage parity still fails for `f32/erf` and `f16/erf`: first
+  `cos_min < 0.999` at `vis_layer_21_t1` (0.986450 / 0.991965), worst
+  `llm_output_norm` cos_min 0.934182 / 0.955352 (max abs 14.2227 / 11.9778),
+  `llm_logits` max abs 0.047823 / 0.045609; both still decode the exact 56
+  tokens (CER 0, EOS).
+- `f32/tanh` / `f16/tanh` first fail `vis_layer_16_t0`, worst `llm_output_norm`
+  max abs 18.0418 / 17.7589, `llm_logits` max abs 0.124992 / 0.125167, and
+  misdecode from token 34 (CER 0.29341).
+- `q8_0/tanh` first fails `vis_layer_4_t0`, `llm_logits` max abs 0.858967, and
+  misdecodes from token 52 (CER 0.05389); `q8_0/erf` first fails
+  `vis_layer_4_t0`, `llm_logits` max abs 0.798391, and misdecodes from token 34
+  (CER 0.19162). Neither Q8_0 arm decodes exact on CUDA.
+
 Exact-erf GELU removes the tanh port-fidelity deviation across the four tested
-CPU pages, while Q8_0 keeps quantization residual and can still change decoded
-text (`simple_form` Q8_0/erf tail flip; `commons_example_receipt` Q8_0 table
-loss). All A/B receipts use the Kaggle CPU portable backend; CUDA/Vulkan
-backend coverage is still open. The exact-erf gate remains default-off pending
-that backend coverage and an owner decision; F16/Q8 published files and
-defaults are unchanged.
+CPU pages and preserves exact F32/F16 decode on CUDA, but the CUDA backend does
+not meet strict stage parity and Q8_0 decoded output remains unreliable across
+backends (`simple_form` CPU erf tail flip, CUDA wrong tokens, receipt table
+loss). Vulkan backend coverage remains open. The exact-erf gate remains
+default-off pending that coverage and an owner decision; F16/Q8 published files
+and defaults are unchanged.
 
 | Model | Retained evidence and coverage limit |
 |---|---|
@@ -163,7 +182,7 @@ defaults are unchanged.
 | OvisOCR2 | The earlier bounded audit passed 14/14 F32/F16 configurations across 943 frozen fields under calibrated tolerances, with four strict absolute-error flags. At 2,048 patches, 8/14 passed, with max errors 0.003945589 F32 and 0.004386902 F16. [Bounded audit](docs/ovisocr2.md) [Larger-input audit](tests/results/qwen35-ocr/ovisocr2-larger-inputs.json) |
 | OvisOCR3 | The hosted audit passed 14/14 configurations. F16 matched all 11 upstream plain-OCR cases, including the two-column loop at 52.36% CER. The inventory raw CER includes Markdown separators. The Markdown task needs its own reference and native comparison. [Native audit](docs/ovisocr3.md) [Paired outputs](tests/results/qwen35-ocr/ovisocr3-f16-quality.json) |
 | PP-OCRv6 tiny | Prior stage and graph comparisons used the pinned safetensors reference. Kaggle CPU returned 0% CER on three lines, 2.21% on the receipt and exact recognizer recovery. The independent full Paddle-backbone checkpoint identity is open. [Qualification](docs/validation/ppocrv6-qualification-20261203/README.md) |
-| InternVL2-1B | Kaggle F16 matched normalized upstream text on German prose and the table at 10.85% and 2.19% CER. Corrected Q8_0 averaged 11.43% versus 12.41% upstream across six pages. Fresh F32-upstream vs F16/Q8_0 comparison covers 217/109 stages on `simple_form`/`simple_table`: decoded IDs/text exact, but strict stage parity fails from `vis_layer_0_t0`. The gated exact-erf GELU A/B on `simple_table`, `simple_form`, `german_official_document` and `commons_example_receipt` removes all `cos_min < 0.999` stages for F32/erf and F16/erf (worst `llm_output_norm` max abs 0.0217–0.0942), while Q8 retains quantization residual and still changes decoded output (`simple_form` tail flip, receipt table layout loss). All A/B runs cover only the Kaggle CPU portable backend; CUDA/Vulkan and the owner decision remain open. [Fresh comparison](tests/results/vlm-runtime-internvl2-fresh-20261217.json) [GELU A/B table](tests/results/vlm-runtime-internvl2-gelu-erf-20261217.json) [form](tests/results/vlm-runtime-internvl2-gelu-erf-simple-form-20261217.json) [real pages](tests/results/vlm-runtime-internvl2-gelu-erf-real-pages-20261218.json) [Kaggle results](tests/results/vlm-runtime-defaults-20261217.json) [Matched controls](tests/results/vlm-runtime-audit-20261216.json) |
+| InternVL2-1B | Kaggle F16 matched normalized upstream text on German prose and the table at 10.85% and 2.19% CER. Corrected Q8_0 averaged 11.43% versus 12.41% upstream across six pages. Fresh F32-upstream vs F16/Q8_0 comparison covers 217/109 stages on `simple_form`/`simple_table`: decoded IDs/text exact, but strict stage parity fails from `vis_layer_0_t0`. The gated exact-erf GELU A/B on `simple_table`, `simple_form`, `german_official_document` and `commons_example_receipt` removes all `cos_min < 0.999` stages for F32/erf and F16/erf (worst `llm_output_norm` max abs 0.0217–0.0942) on CPU, while Q8 retains quantization residual and still changes decoded output (`simple_form` tail flip, receipt table layout loss). On Kaggle CUDA (T4), `simple_form` F32/F16 erf decodes exact 56 tokens but still fails strict stage parity (`cos_min < 0.999` from `vis_layer_21_t1`, worst `llm_output_norm` cos 0.934/0.955); tanh and both Q8 arms misdecode. Vulkan and the owner decision remain open. [Fresh comparison](tests/results/vlm-runtime-internvl2-fresh-20261217.json) [GELU A/B table](tests/results/vlm-runtime-internvl2-gelu-erf-20261217.json) [form](tests/results/vlm-runtime-internvl2-gelu-erf-simple-form-20261217.json) [real pages](tests/results/vlm-runtime-internvl2-gelu-erf-real-pages-20261218.json) [CUDA](tests/results/vlm-runtime-internvl2-gelu-erf-cuda-simple-form-20261218.json) [Kaggle results](tests/results/vlm-runtime-defaults-20261217.json) [Matched controls](tests/results/vlm-runtime-audit-20261216.json) |
 | Qwen3-VL-2B | Historical F16 stage comparisons and current Q4_K decoded checks. Full stage coverage for the current variant is open. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) |
 | GLM-OCR | Historical vision-stage comparisons and current decoded tests on the corrected Q8_0 alias. A fresh end-to-end stage matrix for the new default across backends remains open. |
 | LightOnOCR-2 / SmolDocling | Current comparison covers decoded text or token outputs. Historical dumps and partial tensor checks leave complete parity for the current preprocessing and generation paths open. |
