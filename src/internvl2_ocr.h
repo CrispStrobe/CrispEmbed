@@ -250,12 +250,26 @@ struct context {
     int n_threads = 1;
     int verbosity = 1;
     bool bench = false;
-    // Opt-in strict-F32 replay path (CRISPEMBED_INTERNVL2_F32_EXACT): request
-    // GGML_PREC_F32 on matmuls/flash-attention, use an F32 KV cache, and on
-    // backends whose flash-attention path stages K/V as FP16 (CUDA/Metal)
-    // replace flash_attention with explicit F32 matmul+softmax attention.
-    bool f32_exact = false;
+    // Opt-in precision modes (CRISPEMBED_INTERNVL2_PRECISION_MODE, with
+    // CRISPEMBED_INTERNVL2_F32_EXACT=1 as the legacy "full" alias). The
+    // components are selectable so the smallest precision change can be
+    // measured independently of full-F32 staging:
+    //   default: legacy backend precision
+    //   attn: F32 flash-attention hint + F32 KV cache
+    //   vision: F32 vision/projector matmuls
+    //   vision_attn: vision F32 matmuls + F32 attention/KV
+    //   llm: F32 decoder matmuls + F32 attention/KV
+    //   matmul: F32 vision and decoder matmuls, default attention/KV
+    //   full: all matmuls, attention and KV in F32 (legacy F32_EXACT)
+    // On CUDA/Metal the attention component also switches to explicit
+    // F32 matmul+softmax attention; on CPU/CUDA quantized matmuls select
+    // dequantized-weight F32-activation paths.
+    bool prec_vision_mm = false;
+    bool prec_llm_mm = false;
+    bool prec_attention = false;
+    bool kv_f32 = false;
     bool explicit_attention = false;
+    std::string precision_mode = "default";
 
     // Optional diff harness path. load() parses this reference once and keeps
     // it for every vision tile, projector call and decoder comparison.

@@ -70,18 +70,19 @@ static const char * backend_reg_name(ggml_backend_t backend) {
     return reg ? ggml_backend_reg_name(reg) : nullptr;
 }
 
-static ggml_tensor * vlm_mul_mat(context & ctx, ggml_context * g, ggml_tensor * a, ggml_tensor * b) {
+static ggml_tensor * vlm_mul_mat(context & ctx, ggml_context * g, ggml_tensor * a, ggml_tensor * b,
+                                 bool use_f32_prec) {
     // CPU quantized matmuls otherwise quantize the F32 activations to
     // Q8_0/Q8_K inside vec_dot (GGML_PREC_F32 is not consulted by ggml-cpu's
     // MUL_MAT). The shared custom op dequantizes one weight row per worker and
     // keeps F32 activations, matching the Vulkan full-F32-staging path.
-    if (ctx.f32_exact && ggml_backend_is_cpu(ctx.backend) && ggml_is_quantized(a->type) &&
+    if (use_f32_prec && ggml_backend_is_cpu(ctx.backend) && ggml_is_quantized(a->type) &&
         ggml_get_type_traits(a->type)->to_float && b->type == GGML_TYPE_F32 &&
         a->ne[2] == 1 && a->ne[3] == 1 && b->ne[2] == 1 && b->ne[3] == 1) {
         return core_cpu::quant_f32_matmul(g, a, ggml_cont(g, b));
     }
     ggml_tensor * r = ggml_mul_mat(g, a, b);
-    if (ctx.f32_exact) ggml_mul_mat_set_prec(r, GGML_PREC_F32);
+    if (use_f32_prec) ggml_mul_mat_set_prec(r, GGML_PREC_F32);
     return r;
 }
 
@@ -104,13 +105,13 @@ static ggml_tensor * manual_attention(context & ctx, ggml_context * g,
             Qc = ggml_view_3d(g, Q, hd, qn, nh, Q->nb[1], Q->nb[2], (size_t)q0 * Q->nb[1]);
             Qc = ggml_cont(g, Qc);
         }
-        ggml_tensor * scores = vlm_mul_mat(ctx, g, K, Qc); // (Lk, qn, nh)
+        ggml_tensor * scores = vlm_mul_mat(ctx, g, K, Qc, ctx.prec_attention); // (Lk, qn, nh)
         ggml_tensor * m = mask;
         if (mask && qn != T) {
             m = ggml_view_2d(g, mask, mask->ne[0], qn, mask->nb[1], (size_t)q0 * mask->nb[1]);
         }
         scores = ggml_soft_max_ext(g, scores, m, scale, 0.0f);
-        ggml_tensor * a = vlm_mul_mat(ctx, g, Vt, scores); // (hd, qn, nh)
+        ggml_tensor * a = vlm_mul_mat(ctx, g, Vt, scores, ctx.prec_attention); // (hd, qn, nh)
         a = ggml_cont(g, ggml_permute(g, a, 0, 2, 1, 3)); // (hd, nh, qn)
         a = ggml_reshape_2d(g, a, D, qn);
         out = out ? ggml_concat(g, out, a, 1) : a;
@@ -655,7 +656,7 @@ vision_graph build_vision_graph(context & ctx) {
 
     // Patch embedding: mul_mat(patch_embed_w, pixel_in) + bias
     // patch_embed_w: (patch_flat, D) → result: (D, n_patches)
-    ggml_tensor * x = vlm_mul_mat(ctx, g, ctx.m.patch_embed_w, pixel_in);
+    ggml_tensor * x = vlm_mul_mat(ctx, g, ctx.m.patch_embed_w, pixel_in, ctx.prec_vision_mm);
     if (ctx.m.patch_embed_b) {
         x = ggml_add(g, x, ctx.m.patch_embed_b);
     }
@@ -691,7 +692,7 @@ vision_graph build_vision_graph(context & ctx) {
         ggml_tensor * h = layer_norm(x, blk.norm1_w, blk.norm1_b);
 
         // Fused QKV: (D, T) → (3*D, T) via mul_mat
-        ggml_tensor * qkv = vlm_mul_mat(ctx, g, blk.qkv_w, h); // (3*D, T)
+        ggml_tensor * qkv = vlm_mul_mat(ctx, g, blk.qkv_w, h, ctx.prec_vision_mm); // (3*D, T)
         if (blk.qkv_b) qkv = ggml_add(g, qkv, blk.qkv_b);
 
         // Split Q, K, V: each (D, T) → reshape to (hd, nh, T)
@@ -723,13 +724,13 @@ vision_graph build_vision_graph(context & ctx) {
             attn_out = ggml_flash_attn_ext(g, Q, K, V,
                                            nullptr, // no mask (bidirectional)
                                            scale, 0.0f, 0.0f);
-            if (ctx.f32_exact) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
+            if (ctx.prec_attention) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
             // attn_out: (hd, T, nh) → reshape to (D, T)
             attn_out = ggml_reshape_2d(g, attn_out, D, T);
         }
 
         // Output projection
-        ggml_tensor * attn_proj = vlm_mul_mat(ctx, g, blk.proj_w, attn_out);
+        ggml_tensor * attn_proj = vlm_mul_mat(ctx, g, blk.proj_w, attn_out, ctx.prec_vision_mm);
         if (blk.proj_b) attn_proj = ggml_add(g, attn_proj, blk.proj_b);
 
         // LayerScale + residual
@@ -741,13 +742,13 @@ vision_graph build_vision_graph(context & ctx) {
         h = layer_norm(x, blk.norm2_w, blk.norm2_b);
 
         // fc1 → GELU → fc2
-        ggml_tensor * mlp = vlm_mul_mat(ctx, g, blk.fc1_w, h);
+        ggml_tensor * mlp = vlm_mul_mat(ctx, g, blk.fc1_w, h, ctx.prec_vision_mm);
         if (blk.fc1_b) mlp = ggml_add(g, mlp, blk.fc1_b);
         // Upstream InternViT uses ACT2FN["gelu"] (exact erf), not the tanh
         // approximation behind ggml_gelu. The legacy path stays default;
         // the opt-in exact-erf arm isolates this operator in A/B replays.
         mlp = core_env::on("CRISPEMBED_INTERNVL2_GELU_ERF") ? ggml_gelu_erf(g, mlp) : ggml_gelu(g, mlp);
-        mlp = vlm_mul_mat(ctx, g, blk.fc2_w, mlp);
+        mlp = vlm_mul_mat(ctx, g, blk.fc2_w, mlp, ctx.prec_vision_mm);
         if (blk.fc2_b) mlp = ggml_add(g, mlp, blk.fc2_b);
 
         // LayerScale + residual
@@ -865,14 +866,14 @@ proj_graph build_proj_graph(context & ctx, int n_merged) {
     if (ctx.m.proj.norm_b) h = ggml_add(g, h, ctx.m.proj.norm_b);
 
     // Linear 4096 → 2048
-    h = vlm_mul_mat(ctx, g, ctx.m.proj.fc1_w, h);
+    h = vlm_mul_mat(ctx, g, ctx.m.proj.fc1_w, h, ctx.prec_vision_mm);
     if (ctx.m.proj.fc1_b) h = ggml_add(g, h, ctx.m.proj.fc1_b);
 
     // GELU. Upstream mlp1 uses nn.GELU() (exact erf), not tanh approx.
     h = core_env::on("CRISPEMBED_INTERNVL2_GELU_ERF") ? ggml_gelu_erf(g, h) : ggml_gelu(g, h);
 
     // Linear 2048 → 2048
-    h = vlm_mul_mat(ctx, g, ctx.m.proj.fc2_w, h);
+    h = vlm_mul_mat(ctx, g, ctx.m.proj.fc2_w, h, ctx.prec_vision_mm);
     if (ctx.m.proj.fc2_b) h = ggml_add(g, h, ctx.m.proj.fc2_b);
 
     ggml_set_name(h, "proj_out");
@@ -896,7 +897,7 @@ bool alloc_kv_cache(context & ctx, int max_seq) {
     // KV cache: (hd, max_seq, n_kv_heads, n_layers). F16 by default; the
     // strict-F32 path keeps the cache in F32 so decode steps do not requantize
     // K/V.
-    const ggml_type kv_type = ctx.f32_exact ? GGML_TYPE_F32 : GGML_TYPE_F16;
+    const ggml_type kv_type = ctx.kv_f32 ? GGML_TYPE_F32 : GGML_TYPE_F16;
     size_t n_tensors = 2; // k + v
     size_t ctx_size = n_tensors * ggml_tensor_overhead() + 256;
     ggml_init_params ip{ ctx_size, nullptr, /*no_alloc=*/true };
@@ -959,7 +960,8 @@ struct llm_graph {
 // Build LLM graph with optional KV cache.
 // If kvc is null or unallocated, builds the old uncached graph (for parity testing).
 // If kvc is allocated, writes new K/V at n_past, reads [0..n_past+T].
-llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool use_kv_cache = false) {
+llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool use_kv_cache = false,
+                          bool last_token_logits = false) {
     llm_graph lg;
     const auto & lhp = ctx.m.lhp;
     const int D = (int)lhp.hidden_size;
@@ -1045,11 +1047,11 @@ llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool use_kv_c
         ggml_tensor * h = rmsnorm(x, ly.attn_norm_w);
 
         // Q/K/V projections (optional bias for Qwen2)
-        ggml_tensor * Q = vlm_mul_mat(ctx, g, ly.q_w, h);
+        ggml_tensor * Q = vlm_mul_mat(ctx, g, ly.q_w, h, ctx.prec_llm_mm);
         if (ly.q_b) Q = ggml_add(g, Q, ly.q_b);
-        ggml_tensor * K_new = vlm_mul_mat(ctx, g, ly.k_w, h);
+        ggml_tensor * K_new = vlm_mul_mat(ctx, g, ly.k_w, h, ctx.prec_llm_mm);
         if (ly.k_b) K_new = ggml_add(g, K_new, ly.k_b);
-        ggml_tensor * V_new = vlm_mul_mat(ctx, g, ly.v_w, h);
+        ggml_tensor * V_new = vlm_mul_mat(ctx, g, ly.v_w, h, ctx.prec_llm_mm);
         if (ly.v_b) V_new = ggml_add(g, V_new, ly.v_b);
 
         Q = ggml_reshape_3d(g, Q, hd, nh, T);
@@ -1109,22 +1111,22 @@ llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool use_kv_c
             attn_out = manual_attention(ctx, g, Q, Kfull, Vfull, mask, hd, nh, T, scale, kLlmAttnChunk);
         } else {
             attn_out = ggml_flash_attn_ext(g, Q, Kfull, Vfull, mask, scale, 0.0f, 0.0f);
-            if (ctx.f32_exact) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
+            if (ctx.prec_attention) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
             attn_out = ggml_reshape_2d(g, attn_out, D, T);
         }
 
         // Output projection
-        attn_out = vlm_mul_mat(ctx, g, ly.o_w, attn_out);
+        attn_out = vlm_mul_mat(ctx, g, ly.o_w, attn_out, ctx.prec_llm_mm);
 
         x = ggml_add(g, x, attn_out);
 
         // ── SwiGLU FFN ──
         h = rmsnorm(x, ly.ffn_norm_w);
-        ggml_tensor * gate = vlm_mul_mat(ctx, g, ly.ffn_gate_w, h);
+        ggml_tensor * gate = vlm_mul_mat(ctx, g, ly.ffn_gate_w, h, ctx.prec_llm_mm);
         gate = ggml_silu(g, gate);
-        ggml_tensor * up = vlm_mul_mat(ctx, g, ly.ffn_up_w, h);
+        ggml_tensor * up = vlm_mul_mat(ctx, g, ly.ffn_up_w, h, ctx.prec_llm_mm);
         ggml_tensor * ffn = ggml_mul(g, gate, up);
-        ffn = vlm_mul_mat(ctx, g, ly.ffn_down_w, ffn);
+        ffn = vlm_mul_mat(ctx, g, ly.ffn_down_w, ffn, ctx.prec_llm_mm);
         x = ggml_add(g, x, ffn);
 
         char name[64];
@@ -1139,7 +1141,18 @@ llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool use_kv_c
 
     // LM head
     if (ctx.m.lm_head_w) {
-        ggml_tensor * logits = vlm_mul_mat(ctx, g, ctx.m.lm_head_w, x);
+        ggml_tensor * lm_in = x;
+        if (last_token_logits && T > 1) {
+            // Generation prefill needs only the last token's logits. Applying
+            // lm_head to all T prompt rows allocated a (V, T) F32 buffer
+            // (about 1.1-2.1 GB for 7-13 tile pages) and multiplied every
+            // prompt token by the vocabulary matrix. The parity harness keeps
+            // last_token_logits=false because it compares every completion
+            // position.
+            ggml_tensor * x_last = ggml_view_2d(g, x, D, 1, x->nb[1], (size_t)(T - 1) * x->nb[1]);
+            lm_in = ggml_cont(g, x_last);
+        }
+        ggml_tensor * logits = vlm_mul_mat(ctx, g, ctx.m.lm_head_w, lm_in, ctx.prec_llm_mm);
         ggml_set_name(logits, "logits");
         ggml_set_output(logits);
         lg.logits_out = logits;
@@ -1158,9 +1171,53 @@ llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool use_kv_c
 
 // ── Public API ───────────────────────────────────────────────────────
 
+static bool configure_precision_mode(context & ctx) {
+    const char * env_mode = std::getenv("CRISPEMBED_INTERNVL2_PRECISION_MODE");
+    std::string mode = (env_mode && *env_mode) ? env_mode : "";
+    if (mode.empty()) {
+        mode = core_env::on("CRISPEMBED_INTERNVL2_F32_EXACT") ? "full" : "default";
+    }
+    ctx.prec_vision_mm = false;
+    ctx.prec_llm_mm = false;
+    ctx.prec_attention = false;
+    ctx.kv_f32 = false;
+    if (mode == "default") {
+    } else if (mode == "attn") {
+        ctx.prec_attention = true;
+        ctx.kv_f32 = true;
+    } else if (mode == "vision") {
+        ctx.prec_vision_mm = true;
+    } else if (mode == "vision_attn") {
+        ctx.prec_vision_mm = true;
+        ctx.prec_attention = true;
+        ctx.kv_f32 = true;
+    } else if (mode == "llm") {
+        ctx.prec_llm_mm = true;
+        ctx.prec_attention = true;
+        ctx.kv_f32 = true;
+    } else if (mode == "matmul") {
+        ctx.prec_vision_mm = true;
+        ctx.prec_llm_mm = true;
+    } else if (mode == "full") {
+        ctx.prec_vision_mm = true;
+        ctx.prec_llm_mm = true;
+        ctx.prec_attention = true;
+        ctx.kv_f32 = true;
+    } else {
+        fprintf(stderr,
+                "internvl2_ocr: unknown CRISPEMBED_INTERNVL2_PRECISION_MODE '%s' "
+                "(default|attn|vision|vision_attn|llm|matmul|full)\n",
+                mode.c_str());
+        return false;
+    }
+    ctx.precision_mode = mode;
+    return true;
+}
+
 bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
     ctx.n_threads = n_threads;
     ctx.verbosity = verbosity;
+    if (!configure_precision_mode(ctx)) return false;
 
     if (verbosity >= 1) {
         fprintf(stderr, "internvl2_ocr: loading %s\n", gguf_path);
@@ -1204,27 +1261,24 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
     ctx.sched = ggml_backend_sched_new(backends.data(), nullptr, (int)backends.size(), 16384, false, false);
 
     ctx.bench = core_env::on("CRISPEMBED_INTERNVL2_BENCH");
-    // Strict F32 graph replay: GGML_PREC_F32 matmuls/attention, explicit
-    // attention on CUDA/Metal, an F32 KV cache, CPU quantized weights
-    // dequantized per row for F32-activation matmuls, and CUDA quantized
-    // products routed to dequantize-to-F32 cuBLAS; default off.
-    ctx.f32_exact = core_env::on("CRISPEMBED_INTERNVL2_F32_EXACT");
     {
         const bool is_cpu = ggml_backend_is_cpu(ctx.backend);
         const char * reg = backend_reg_name(ctx.backend);
         const bool is_vulkan = reg && std::strcmp(reg, "Vulkan") == 0;
         // CPU and the fixed Vulkan backend keep F32 through flash_attention
         // itself; CUDA/Metal flash-attention stages K/V as FP16, so use the
-        // explicit F32 attention graph there when strict F32 is requested.
-        ctx.explicit_attention = ctx.f32_exact && !is_cpu && !is_vulkan;
+        // explicit F32 attention graph there when attention precision F32 is
+        // selected.
+        ctx.explicit_attention = ctx.prec_attention && !is_cpu && !is_vulkan;
     }
 
     if (verbosity >= 1) {
         const char * bname = ggml_backend_is_cpu(ctx.backend) ? "CPU" : "GPU";
         fprintf(stderr, "  Ready (%s, %d threads)\n", bname, n_threads);
-        if (ctx.f32_exact) {
-            fprintf(stderr, "  F32 exact path: %s\n",
-                    ctx.explicit_attention ? "explicit attention + F32 matmuls/KV" : "F32 matmul/attention hints");
+        if (ctx.precision_mode != "default") {
+            fprintf(stderr, "  precision mode: %s (%s)\n", ctx.precision_mode.c_str(),
+                    ctx.explicit_attention ? "explicit attention + F32 matmuls/KV"
+                                           : "backend precision hints");
         }
     }
 
@@ -1639,7 +1693,8 @@ static bool run_cached_step(context & ctx, const int32_t * token_ids, int n_toke
     const bool cache_this = use_cache && n_past > 0;
     if (cache_this && !ctx.decode_galloc) {
         ctx.decode_galloc = ggml_gallocr_new(ggml_backend_get_default_buffer_type(ctx.backend));
-        llm_graph rg = build_llm_graph(ctx, 1, ctx.kvc.max_seq - 1, /*use_kv_cache=*/true);
+        llm_graph rg = build_llm_graph(ctx, 1, ctx.kvc.max_seq - 1, /*use_kv_cache=*/true,
+                                       /*last_token_logits=*/true);
         bool reserved = ggml_gallocr_reserve(ctx.decode_galloc, rg.gf);
         ggml_free(rg.gctx);
         if (!reserved) {
@@ -1653,7 +1708,7 @@ static bool run_cached_step(context & ctx, const int32_t * token_ids, int n_toke
     }
     const bool cache_active = cache_this && ctx.decode_galloc;
 
-    llm_graph lg = build_llm_graph(ctx, T, n_past, /*use_kv_cache=*/true);
+    llm_graph lg = build_llm_graph(ctx, T, n_past, /*use_kv_cache=*/true, /*last_token_logits=*/true);
 
     if (cache_active) {
         if (!ggml_gallocr_alloc_graph(ctx.decode_galloc, lg.gf)) {
@@ -1747,11 +1802,11 @@ static bool run_cached_step(context & ctx, const int32_t * token_ids, int n_toke
         ggml_backend_sched_graph_compute(ctx.sched, lg.gf);
     }
 
-    // Read logits for the last token only
+    // Read logits for the last token only (the graph may contain one row).
     if (lg.logits_out) {
         last_logits_out.resize(V);
-        // logits: (V, T) — last token at offset (T-1)*V
-        ggml_backend_tensor_get(lg.logits_out, last_logits_out.data(), (size_t)(T - 1) * V * sizeof(float),
+        const int rows = (int)lg.logits_out->ne[1];
+        ggml_backend_tensor_get(lg.logits_out, last_logits_out.data(), (size_t)(rows - 1) * V * sizeof(float),
                                 V * sizeof(float));
     }
 

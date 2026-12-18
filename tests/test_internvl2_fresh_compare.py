@@ -52,6 +52,22 @@ class InternVL2FreshCompareControls(unittest.TestCase):
         with self.assertRaises(KeyError):
             self.mod.candidate_quantize_command("/q", "in.gguf", "out.gguf", "missing")
 
+    def test_precision_modes_and_bench_parse(self):
+        self.assertTrue({"legacy", "f32", "attn", "vision", "vision_attn", "llm",
+                         "matmul", "full"}.issubset(self.mod.PRECISION_MODES))
+        self.assertEqual(self.mod.PRECISION_MODES["f32"], {"CRISPEMBED_INTERNVL2_F32_EXACT": "1"})
+        self.assertEqual(self.mod.PRECISION_MODES["vision_attn"]["CRISPEMBED_INTERNVL2_PRECISION_MODE"],
+                         "vision_attn")
+        bench = self.mod.parse_bench(
+            "[internvl2-bench] vision_encoder: 120ms\n"
+            "[internvl2-bench] prefill: 340ms\n"
+            "[internvl2-bench] decode_total: 800ms (8 steps)\n"
+            "[internvl2-bench] total: 1200ms\n")
+        self.assertEqual(bench, {"vision_encoder_ms": 120, "prefill_ms": 340, "decode_total_ms": 800,
+                                 "decode_steps": 8, "generate_total_ms": 1200,
+                                 "decode_ms_per_step": 100.0})
+        self.assertEqual(self.mod.parse_bench("no bench output"), {})
+
     def test_stage_parsing_and_earliest_divergence(self):
         text = "\n".join([
             "  vis_patch_embed_t0: cos_min=1.000000 cos_glob=1.000000 max_abs=0.000000 |mine|=1.0000 |ref|=1.0000 PASS",
@@ -100,7 +116,8 @@ class InternVL2FreshCompareControls(unittest.TestCase):
 
     def test_scripts_parse(self):
         for rel in ("tools/dump_internvl2_upstream_reference.py",
-                    "tools/ci-heavy/internvl2_fresh_compare.py"):
+                    "tools/ci-heavy/internvl2_fresh_compare.py",
+                    "tools/ci-heavy/internvl2_resource_probe.py"):
             py_compile.compile(str(ROOT / rel), doraise=True)
 
 

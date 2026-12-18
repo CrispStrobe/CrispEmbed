@@ -7,6 +7,7 @@ on:
       - 'tools/quantize.cpp'
       - 'src/core/imatrix_alias.h'
       - 'tests/test_quantize_tensor_overrides.py'
+      - 'tests/test_quantize_internvl2_recipes.py'
       - 'CMakeLists.txt'
       - 'ggml'
       - '.github/workflows/quantize-overrides.yml'
@@ -19,6 +20,7 @@ on:
       - 'tools/quantize.cpp'
       - 'src/core/imatrix_alias.h'
       - 'tests/test_quantize_tensor_overrides.py'
+      - 'tests/test_quantize_internvl2_recipes.py'
       - '.github/workflows/quantize-overrides.yml'
   workflow_dispatch:
 
@@ -49,4 +51,6 @@ jobs:
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCRISPEMBED_NATIVE=OFF
           cmake --build build --target crispembed-quantize -j2
       - name: Check stored precision and protected operands
-        run: python tests/test_quantize_tensor_overrides.py
+        run: |
+          python tests/test_quantize_tensor_overrides.py
+          python tests/test_quantize_internvl2_recipes.py

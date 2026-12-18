@@ -383,7 +383,13 @@ F32 attention on backends whose flash-attention path stages K/V as FP16
 tensors, and dequantize-to-F32 cuBLAS for CUDA quantized tensors. It remains
 default-off pending broader validation. The
 `internvl2-1b` registry alias selects Q8_0. The explicit `internvl2-1b-q4_k`
-alias resolves existing cached Q4_K files.
+alias resolves existing cached Q4_K files. `CRISPEMBED_INTERNVL2_PRECISION_MODE`
+selects individual precision components without enabling full strict F32:
+`default`, `attn` (F32 attention hint and F32 KV cache), `vision` (F32
+vision/projector matmuls), `vision_attn`, `llm` (F32 decoder matmuls plus
+attention/KV), `matmul` (F32 vision and decoder matmuls only), or `full` (all
+matmuls, attention and KV; `CRISPEMBED_INTERNVL2_F32_EXACT=1` is the legacy
+alias for `full`). Unset means `default` unless the legacy gate is on.
 
 ### Other OCR engines
 
@@ -460,7 +466,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-548 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+549 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -799,12 +805,13 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_INTERNVL2_ADD_BOS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_BENCH` | on | off | bool | debug | `src/internvl2_ocr.cpp` |  |
-| `CRISPEMBED_INTERNVL2_F32_EXACT` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` | dequantized per row for F32-activation matmuls, and CUDA quantized products routed to dequantize-to-F32 cuBLAS; default off. |
+| `CRISPEMBED_INTERNVL2_F32_EXACT` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_GELU_ERF` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` | approximation behind ggml_gelu. The legacy path stays default; the opt-in exact-erf arm isolates this operator in A/B replays. |
 | `CRISPEMBED_INTERNVL2_GREEDY` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_MAX_PIXELS` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | Allow runtime override for CPU-friendly inference (fewer tiles = faster) |
 | `CRISPEMBED_INTERNVL2_PIL_RESIZE` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_PRECISION_MODE` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_PROMPT` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | description, a verbatim transcription, or an immediate <\|end\|> depending only on the instruction, and that is only findable by trying. |
 | `CRISPEMBED_MAX_PIXELS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp`, `src/lightonocr.cpp`, `src/marker.cpp` +1 | A max-pixel override would change the pinned processor and is rejected for this bounded qualification lane rather than silently approximated. |
 

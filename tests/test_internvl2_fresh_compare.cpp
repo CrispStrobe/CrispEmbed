@@ -17,6 +17,7 @@
 #include "core/clean_exit.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -24,6 +25,9 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#if !defined(_WIN32)
+#include <sys/resource.h>
+#endif
 
 static std::vector<int32_t> read_ids(const char * path) {
     std::vector<int32_t> ids;
@@ -120,13 +124,20 @@ static int crispembed_test_main(int argc, char ** argv) {
         return 1;
     }
 
+    const bool generate_only = [] {
+        const char * e = std::getenv("CRISPEMBED_INTERNVL2_COMPARE_GENERATE_ONLY");
+        return e && *e && std::strcmp(e, "0") != 0;
+    }();
+
     internvl2_ocr::context ctx;
-    ctx.diff_ref_path = ref_path;
+    ctx.diff_ref_path = generate_only ? "" : ref_path;
+    auto t_load0 = std::chrono::steady_clock::now();
     if (!internvl2_ocr::load(ctx, model_path, threads, 2)) {
         fprintf(stderr, "native model load failed\n");
         internvl2_ocr::free_(ctx);
         return 1;
     }
+    auto t_load1 = std::chrono::steady_clock::now();
 
     const size_t expected_tile = (size_t)3 * ctx.m.vhp.image_size * ctx.m.vhp.image_size;
     if (expected_tile == 0 || tiles.size() % expected_tile != 0) {
@@ -137,11 +148,13 @@ static int crispembed_test_main(int argc, char ** argv) {
     const int n_tiles = (int)(tiles.size() / expected_tile);
 
     internvl2_ocr::vision_pipeline_result vpr;
+    auto t_vis0 = std::chrono::steady_clock::now();
     if (!internvl2_ocr::encode_vision(ctx, tiles.data(), n_tiles, vpr)) {
         fprintf(stderr, "native vision encode failed\n");
         internvl2_ocr::free_(ctx);
         return 1;
     }
+    auto t_vis1 = std::chrono::steady_clock::now();
 
     // Teacher-forced prefix: prompt + completion[:-1]. The final C rows of
     // logits predict completion[0..C-1].
@@ -151,16 +164,35 @@ static int crispembed_test_main(int argc, char ** argv) {
     img_in.image_embeds = vpr.image_embeds;
     img_in.n_image_tokens = vpr.n_image_tokens;
     internvl2_ocr::llm_result lr{};
-    bool tf_ok = internvl2_ocr::run_llm_forward(ctx, tf_ids.data(), (int)tf_ids.size(), lr, &img_in);
+    bool tf_ok = true;
+    auto t_tf0 = std::chrono::steady_clock::now();
+    if (!generate_only) {
+        tf_ok = internvl2_ocr::run_llm_forward(ctx, tf_ids.data(), (int)tf_ids.size(), lr, &img_in);
+    }
+    auto t_tf1 = std::chrono::steady_clock::now();
     if (!tf_ok) fprintf(stderr, "native teacher-forced forward failed\n");
     free(lr.hidden);
     free(lr.logits);
 
     // Free-running native decode on the exact same prompt IDs and pixels.
     internvl2_ocr::generate_result gen{};
+    auto t_gen0 = std::chrono::steady_clock::now();
     bool gen_ok = internvl2_ocr::generate(ctx, vpr.image_embeds, vpr.n_image_tokens, vpr.embed_dim, prompt_ids.data(),
                                           (int)prompt_ids.size(), max_tokens, gen);
+    auto t_gen1 = std::chrono::steady_clock::now();
     bool gen_eos = gen_ok && !gen.token_ids.empty() && ctx.tok.is_stop(gen.token_ids.back());
+    auto secs = [](auto a, auto b) { return std::chrono::duration<double>(b - a).count(); };
+    long peak_rss_kib = 0;
+#if !defined(_WIN32)
+    struct rusage ru{};
+    if (getrusage(RUSAGE_SELF, &ru) == 0) {
+#if defined(__APPLE__)
+        peak_rss_kib = (long)(ru.ru_maxrss / 1024);
+#else
+        peak_rss_kib = (long)ru.ru_maxrss;
+#endif
+    }
+#endif
 
     FILE * out = fopen(out_path, "w");
     if (!out) {
@@ -175,13 +207,18 @@ static int crispembed_test_main(int argc, char ** argv) {
     fprintf(out, " \"embed_dim\": %d,\n", vpr.embed_dim);
     fprintf(out, " \"prompt_ids\": %zu,\n", prompt_ids.size());
     fprintf(out, " \"forced_completion_ids\": %zu,\n", completion_ids.size());
+    fprintf(out, " \"generate_only\": %s,\n", generate_only ? "true" : "false");
     fprintf(out, " \"teacher_forced_ok\": %s,\n", tf_ok ? "true" : "false");
     fprintf(out, " \"generate_ok\": %s,\n", gen_ok ? "true" : "false");
     fprintf(out, " \"generate_eos\": %s,\n", gen_eos ? "true" : "false");
     fprintf(out, " \"generate_capped\": %s,\n",
             (gen_ok && !gen_eos && (int)gen.token_ids.size() >= max_tokens) ? "true" : "false");
     fprintf(out, " \"generate_ids\": %s,\n", id_array(gen.token_ids).c_str());
-    fprintf(out, " \"generate_text\": \"%s\"\n", json_escape(gen.text).c_str());
+    fprintf(out, " \"generate_text\": \"%s\",\n", json_escape(gen.text).c_str());
+    fprintf(out, " \"timings\": {\"load_s\": %.6f, \"vision_s\": %.6f, \"teacher_forced_s\": %.6f, "
+                 "\"generate_s\": %.6f},\n",
+            secs(t_load0, t_load1), secs(t_vis0, t_vis1), secs(t_tf0, t_tf1), secs(t_gen0, t_gen1));
+    fprintf(out, " \"peak_rss_kib\": %ld\n", peak_rss_kib);
     fprintf(out, "}\n");
     fclose(out);
 

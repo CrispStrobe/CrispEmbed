@@ -32,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -54,6 +55,20 @@ VARIANTS = {
 ARMS = {
     "tanh": {"CRISPEMBED_INTERNVL2_GELU_ERF": "0"},
     "erf": {"CRISPEMBED_INTERNVL2_GELU_ERF": "1"},
+}
+# Precision scopes selectable without rebuilding. `f32` is the legacy full
+# strict path; the component modes isolate the smallest backend change that
+# preserves decoded quality.
+PRECISION_MODES = {
+    "legacy": {"CRISPEMBED_INTERNVL2_F32_EXACT": "0"},
+    "default": {"CRISPEMBED_INTERNVL2_F32_EXACT": "0"},
+    "f32": {"CRISPEMBED_INTERNVL2_F32_EXACT": "1"},
+    "attn": {"CRISPEMBED_INTERNVL2_F32_EXACT": "0", "CRISPEMBED_INTERNVL2_PRECISION_MODE": "attn"},
+    "vision": {"CRISPEMBED_INTERNVL2_F32_EXACT": "0", "CRISPEMBED_INTERNVL2_PRECISION_MODE": "vision"},
+    "vision_attn": {"CRISPEMBED_INTERNVL2_F32_EXACT": "0", "CRISPEMBED_INTERNVL2_PRECISION_MODE": "vision_attn"},
+    "llm": {"CRISPEMBED_INTERNVL2_F32_EXACT": "0", "CRISPEMBED_INTERNVL2_PRECISION_MODE": "llm"},
+    "matmul": {"CRISPEMBED_INTERNVL2_F32_EXACT": "0", "CRISPEMBED_INTERNVL2_PRECISION_MODE": "matmul"},
+    "full": {"CRISPEMBED_INTERNVL2_F32_EXACT": "0", "CRISPEMBED_INTERNVL2_PRECISION_MODE": "full"},
 }
 # Research candidates quantized from the pinned F16 GGUF on the runner. The
 # existing published VARIANTS stay untouched; these are diagnostic recipes for
@@ -200,16 +215,112 @@ def summarize_stages(stages, max_abs_budget=0.002, min_cos=0.999):
     }
 
 
-def run_command(label, command, log_path, env=None, timeout=10000):
+def _read_proc_rss(pid):
+    try:
+        text = Path(f"/proc/{pid}/status").read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    values = {}
+    for line in text.splitlines():
+        if line.startswith("VmRSS:"):
+            values["rss"] = int(line.split()[1])
+        elif line.startswith("VmHWM:"):
+            values["hwm"] = int(line.split()[1])
+    return values or None
+
+
+def _nvidia_smi_used_mib():
+    exe = shutil.which("nvidia-smi")
+    if not exe:
+        return None
+    try:
+        proc = subprocess.run([exe, "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                              capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if proc.returncode != 0:
+        return None
+    values = [float(x.strip()) for x in proc.stdout.splitlines() if x.strip()]
+    return sum(values) if values else None
+
+
+def _resource_sampler(pid, stop, out, gpu_available):
+    while not stop.is_set():
+        rss = _read_proc_rss(pid)
+        if rss:
+            if "rss" in rss:
+                out["host_rss_peak_kib"] = max(out.get("host_rss_peak_kib", 0), rss["rss"])
+            if "hwm" in rss:
+                out["host_rss_hwm_kib"] = max(out.get("host_rss_hwm_kib", 0), rss["hwm"])
+        if gpu_available and not stop.is_set():
+            used = _nvidia_smi_used_mib()
+            if used is not None:
+                out["gpu_mem_peak_mib"] = max(out.get("gpu_mem_peak_mib", 0.0), used)
+        stop.wait(0.1)
+
+
+def run_command(label, command, log_path, env=None, timeout=10000, sample_resources=False):
     started = time.monotonic()
-    proc = subprocess.run([str(x) for x in command], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                          env=env, timeout=timeout)
-    stdout = proc.stdout.decode("utf-8", "replace")
-    stderr = proc.stderr.decode("utf-8", "replace")
-    Path(log_path).write_bytes(b"--- stdout ---\n" + proc.stdout + b"\n--- stderr ---\n" + proc.stderr)
-    return {"label": label, "command": [str(x) for x in command], "returncode": proc.returncode,
-            "elapsed_s": round(time.monotonic() - started, 2), "stdout": stdout, "stderr": stderr,
-            "log": str(log_path)}
+    resources = {}
+    gpu_baseline = _nvidia_smi_used_mib() if sample_resources else None
+    if sample_resources and gpu_baseline is not None:
+        resources["gpu_mem_baseline_mib"] = round(gpu_baseline, 1)
+    proc = subprocess.Popen([str(x) for x in command], stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+    stop = threading.Event()
+    sampler = None
+    if sample_resources:
+        sampler = threading.Thread(target=_resource_sampler,
+                                   args=(proc.pid, stop, resources, gpu_baseline is not None), daemon=True)
+        sampler.start()
+    try:
+        stdout_b, stderr_b = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        stdout_b, stderr_b = proc.communicate()
+        stop.set()
+        if sampler:
+            sampler.join(timeout=1)
+        raise
+    stop.set()
+    if sampler:
+        sampler.join(timeout=1)
+    if sample_resources:
+        if gpu_baseline is not None and "gpu_mem_peak_mib" in resources:
+            resources["gpu_mem_peak_delta_mib"] = round(
+                max(0.0, resources["gpu_mem_peak_mib"] - gpu_baseline), 1)
+            resources["gpu_mem_peak_mib"] = round(resources["gpu_mem_peak_mib"], 1)
+        else:
+            resources["gpu_mem_peak_delta_mib"] = None
+    stdout = stdout_b.decode("utf-8", "replace")
+    stderr = stderr_b.decode("utf-8", "replace")
+    Path(log_path).write_bytes(b"--- stdout ---\n" + stdout_b + b"\n--- stderr ---\n" + stderr_b)
+    result = {"label": label, "command": [str(x) for x in command], "returncode": proc.returncode,
+              "elapsed_s": round(time.monotonic() - started, 2), "stdout": stdout, "stderr": stderr,
+              "log": str(log_path)}
+    if sample_resources:
+        result["resources"] = resources
+    return result
+
+
+def parse_bench(stderr):
+    result = {}
+    for line in stderr.splitlines():
+        m = re.search(r"\[internvl2-bench\] vision_encoder:\s+(\d+)ms", line)
+        if m:
+            result["vision_encoder_ms"] = int(m.group(1))
+        m = re.search(r"\[internvl2-bench\] prefill:\s+(\d+)ms", line)
+        if m:
+            result["prefill_ms"] = int(m.group(1))
+        m = re.search(r"\[internvl2-bench\] decode_total:\s+(\d+)ms \((\d+) steps\)", line)
+        if m:
+            result["decode_total_ms"] = int(m.group(1))
+            result["decode_steps"] = int(m.group(2))
+        m = re.search(r"\[internvl2-bench\] total:\s+(\d+)ms", line)
+        if m:
+            result["generate_total_ms"] = int(m.group(1))
+    if result.get("decode_total_ms") is not None and result.get("decode_steps"):
+        result["decode_ms_per_step"] = round(result["decode_total_ms"] / result["decode_steps"], 3)
+    return result
 
 
 def candidate_quantize_command(quantizer, source_path, output_path, name):
@@ -241,7 +352,8 @@ def tensor_type_census(path):
         else:
             group = "other"
         kind = tensor.tensor_type.name
-        counts.setdefault(group, {})[kind] = counts.setdefault(group, {}).get(kind, 0) + 1
+        group_counts = counts.setdefault(group, {})
+        group_counts[kind] = group_counts.get(kind, 0) + 1
     return counts
 
 
@@ -418,6 +530,11 @@ def main(argv=None):
                     help="CUDA compute capability digits (e.g. 75); auto-detected when omitted")
     ap.add_argument("--f32-exact", action="store_true",
                     help="enable CRISPEMBED_INTERNVL2_F32_EXACT=1 for the native runs")
+    ap.add_argument("--precision-modes", default="",
+                    help="comma list of precision scopes from " + ",".join(PRECISION_MODES) +
+                         " (default: f32 with --f32-exact else legacy)")
+    ap.add_argument("--keep-work", action="store_true",
+                    help="keep per-page reference.gguf/tiles/prompt scratch files for follow-up probes")
     args = ap.parse_args(argv)
     variants = [v.strip() for v in args.variants.split(",") if v.strip()]
     extra_variants = [v.strip() for v in args.extra_variants.split(",") if v.strip()]
@@ -430,6 +547,15 @@ def main(argv=None):
         ap.error(f"invalid --extra-variants {args.extra_variants!r}")
     if not arms or any(a not in ARMS for a in arms) or len(set(arms)) != len(arms):
         ap.error(f"invalid --gelu-arms {args.gelu_arms!r}")
+    precision_mode_arg = args.precision_modes.strip()
+    if precision_mode_arg:
+        precision_modes = [m.strip() for m in precision_mode_arg.split(",") if m.strip()]
+        if (not precision_modes or any(m not in PRECISION_MODES for m in precision_modes) or
+                len(set(precision_modes)) != len(precision_modes)):
+            ap.error(f"invalid --precision-modes {args.precision_modes!r}")
+    else:
+        precision_modes = ["f32" if args.f32_exact else "legacy"]
+    append_mode_suffix = bool(precision_mode_arg)
     cuda_arch = ""
     if args.native_backend == "cuda":
         cuda_arch = args.cuda_arch.strip() or detect_cuda_arch()
@@ -471,6 +597,7 @@ def main(argv=None):
         "gguf_revision": GGUF_REVISION,
         "variants": {k: public_gguf(v) for k, v in ggufs.items()},
         "arms": {a: ARMS[a] for a in arms},
+        "precision_modes": precision_modes,
         "native_backend": args.native_backend,
         "native_cuda_arch": cuda_arch or None,
         "f32_exact": bool(args.f32_exact),
@@ -555,74 +682,88 @@ def main(argv=None):
         }
         for vname, vinfo in ggufs.items():
             for arm in arms:
-                label = f"{vname}/{arm}"
-                nout = cdir / f"{vname}-{arm}-native.json"
-                nlog = cdir / f"{vname}-{arm}-native.log"
-                ncmd = [exe, vinfo["path"], str(tiles_path), str(prompt_path), str(completion_path),
-                        str(ref_gguf), str(nout), str(args.max_new_tokens), str(args.threads)]
-                print(f"[{pid}] native {label}", flush=True)
-                env = {**env_common, **backend_env(args.native_backend), **ARMS[arm],
-                       "CRISPEMBED_INTERNVL2_F32_EXACT": "1" if args.f32_exact else "0"}
-                nr = run_command(f"native-{vname}-{arm}", ncmd, nlog, env=env)
-                if nr["returncode"] != 0 or not nout.is_file():
+                for pmode in precision_modes:
+                    label = f"{vname}/{arm}" + (f"/{pmode}" if append_mode_suffix else "")
+                    tag = f"{vname}-{arm}" + (f"-{pmode}" if append_mode_suffix else "")
+                    nout = cdir / f"{tag}-native.json"
+                    nlog = cdir / f"{tag}-native.log"
+                    ncmd = [exe, vinfo["path"], str(tiles_path), str(prompt_path), str(completion_path),
+                            str(ref_gguf), str(nout), str(args.max_new_tokens), str(args.threads)]
+                    print(f"[{pid}] native {label}", flush=True)
+                    env = {**env_common, **backend_env(args.native_backend), **ARMS[arm],
+                           "CRISPEMBED_INTERNVL2_BENCH": "1", **PRECISION_MODES[pmode]}
+                    if pmode in ("legacy", "default", "f32"):
+                        env.pop("CRISPEMBED_INTERNVL2_PRECISION_MODE", None)
+                    nr = run_command(f"native-{tag}", ncmd, nlog, env=env, sample_resources=True)
+                    if nr["returncode"] != 0 or not nout.is_file():
+                        case["variants"][label] = {
+                            "status": "native_failed", "precision": vname, "arm": arm,
+                            "precision_mode": pmode,
+                            "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")}}
+                        failures.append(f"{pid}:{label}")
+                        report["cases"][pid] = case
+                        save_report()
+                        continue
+                    native = json.loads(nout.read_text(encoding="utf-8"))
+                    stages = parse_stage_lines(nr["stdout"])
+                    out_log = cdir / f"{tag}-native-stage-lines.log"
+                    out_log.write_text("\n".join(line for line in nr["stdout"].splitlines()
+                                                 if STAGE_RE.match(line)) + "\n", encoding="utf-8")
+                    ids_equal = native["generate_ids"] == upstream_result["completion_ids"]
+                    first_diff = next((i for i, (a, b) in enumerate(zip(native["generate_ids"],
+                                                                        upstream_result["completion_ids"]))
+                                       if a != b),
+                                      None if len(native["generate_ids"]) == len(upstream_result["completion_ids"])
+                                      else min(len(native["generate_ids"]),
+                                               len(upstream_result["completion_ids"])))
                     case["variants"][label] = {
-                        "status": "native_failed", "precision": vname, "arm": arm,
-                        "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")}}
-                    failures.append(f"{pid}:{label}")
+                        "status": "ok",
+                        "precision": vname,
+                        "arm": arm,
+                        "precision_mode": pmode,
+                        "env": {**ARMS[arm], **PRECISION_MODES[pmode]},
+                        "gguf": public_gguf(vinfo),
+                        "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")},
+                        "resources": nr.get("resources", {}),
+                        "bench": parse_bench(nr["stderr"]),
+                        "native": {
+                            "n_tiles": native["n_tiles"],
+                            "n_image_tokens": native["n_image_tokens"],
+                            "embed_dim": native["embed_dim"],
+                            "generate_ok": native["generate_ok"],
+                            "generate_eos": native["generate_eos"],
+                            "generate_capped": native["generate_capped"],
+                            "generate_ids": native["generate_ids"],
+                            "generate_text": native["generate_text"],
+                            "timings": native.get("timings"),
+                            "peak_rss_kib": native.get("peak_rss_kib"),
+                        },
+                        "decoded_comparison": {
+                            "ids_equal": ids_equal,
+                            "first_differing_index": first_diff,
+                            "lengths": {"upstream": len(upstream_result["completion_ids"]),
+                                        "native": len(native["generate_ids"])},
+                            "text": text_metrics(upstream_result["completion_text"], native["generate_text"]),
+                        },
+                        "stages": stages,
+                        "stage_summary": summarize_stages(stages),
+                        "stage_log_sha256": sha256_file(out_log),
+                    }
+                    if not stages:
+                        failures.append(f"{pid}:{label}:no-stages")
                     report["cases"][pid] = case
                     save_report()
-                    continue
-                native = json.loads(nout.read_text(encoding="utf-8"))
-                stages = parse_stage_lines(nr["stdout"])
-                out_log = cdir / f"{vname}-{arm}-native-stage-lines.log"
-                out_log.write_text("\n".join(line for line in nr["stdout"].splitlines()
-                                             if STAGE_RE.match(line)) + "\n", encoding="utf-8")
-                ids_equal = native["generate_ids"] == upstream_result["completion_ids"]
-                first_diff = next((i for i, (a, b) in enumerate(zip(native["generate_ids"],
-                                                                    upstream_result["completion_ids"])) if a != b),
-                                  None if len(native["generate_ids"]) == len(upstream_result["completion_ids"])
-                                  else min(len(native["generate_ids"]), len(upstream_result["completion_ids"])))
-                case["variants"][label] = {
-                    "status": "ok",
-                    "precision": vname,
-                    "arm": arm,
-                    "env": ARMS[arm],
-                    "gguf": public_gguf(vinfo),
-                    "run": {k: v for k, v in nr.items() if k not in ("stdout", "stderr")},
-                    "native": {
-                        "n_tiles": native["n_tiles"],
-                        "n_image_tokens": native["n_image_tokens"],
-                        "embed_dim": native["embed_dim"],
-                        "generate_ok": native["generate_ok"],
-                        "generate_eos": native["generate_eos"],
-                        "generate_capped": native["generate_capped"],
-                        "generate_ids": native["generate_ids"],
-                        "generate_text": native["generate_text"],
-                    },
-                    "decoded_comparison": {
-                        "ids_equal": ids_equal,
-                        "first_differing_index": first_diff,
-                        "lengths": {"upstream": len(upstream_result["completion_ids"]),
-                                    "native": len(native["generate_ids"])},
-                        "text": text_metrics(upstream_result["completion_text"], native["generate_text"]),
-                    },
-                    "stages": stages,
-                    "stage_summary": summarize_stages(stages),
-                    "stage_log_sha256": sha256_file(out_log),
-                }
-                if not stages:
-                    failures.append(f"{pid}:{label}:no-stages")
-                report["cases"][pid] = case
-                save_report()
-        case["status"] = "complete" if len(case["variants"]) == len(ggufs) * len(arms) else "incomplete"
+        case["status"] = ("complete" if len(case["variants"]) ==
+                          len(ggufs) * len(arms) * len(precision_modes) else "incomplete")
         report["cases"][pid] = case
         save_report()
         # Drop large scratch intermediates only after all variants consumed them.
-        for p in (ref_gguf, tiles_path):
-            try:
-                p.unlink()
-            except OSError:
-                pass
+        if not args.keep_work:
+            for p in (ref_gguf, tiles_path):
+                try:
+                    p.unlink()
+                except OSError:
+                    pass
 
     report["status"] = "complete" if not failures else "failed_or_incomplete"
     report["failures"] = failures
@@ -644,13 +785,18 @@ def main(argv=None):
                 continue
             ss = vr["stage_summary"]
             dc = vr["decoded_comparison"]
+            bench = vr.get("bench", {})
+            resources = vr.get("resources", {})
             lines.append(
                 f"- **{vname}** ({vr['gguf']['sha256'][:12]}): stages {ss['count']}, earliest <{ss['strict_min_cos']} "
                 f"`{ss['earliest_stage_below_min_cos']}`, earliest >{ss['strict_max_abs']} abs "
                 f"`{ss['earliest_stage_above_max_abs']}`; worst cos `{ss['worst_cos_min']['stage']}` "
                 f"{ss['worst_cos_min']['cos_min']:.6f}, worst abs `{ss['worst_max_abs']['stage']}` "
                 f"{ss['worst_max_abs']['max_abs']:.3g}; decoded IDs equal={dc['ids_equal']} "
-                f"first_diff={dc['first_differing_index']} CER={dc['text']['cer']:.4f}")
+                f"first_diff={dc['first_differing_index']} CER={dc['text']['cer']:.4f}; "
+                f"prefill={bench.get('prefill_ms')}ms decode={bench.get('decode_ms_per_step')}ms/step "
+                f"rss_hwm={resources.get('host_rss_hwm_kib')}KiB "
+                f"gpu_peak_delta={resources.get('gpu_mem_peak_delta_mib')}MiB")
     (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0 if not failures else 1
