@@ -222,13 +222,15 @@ pages. Strict `full` quantized stages and final logits match CUDA and Vulkan.
   `simple_form` exactly and stopped early on `simple_table` (first diff 6, CER
   0.9049).
 - Generate-only CPU probes: F32 `simple_form` took ~22–24 s generate, ~16–17 s
-  prefill, ~108–110 ms/token decode, ~7.2 GiB host RSS. Q8 `simple_form` took
-  25.3 s legacy vs 69.1 s full generate, 22.4 s vs 62.4 s prefill, 49.1 vs
-  116.6 ms/token decode, ~2.5 GiB RSS; `simple_table` Q8 took 19.1 vs 49.2 s
-  generate and 39.2 vs 98.2 ms/token decode. Compact `simple_form` took 25.7 s
-  legacy vs 76.2 s full generate (46.7 vs 209.8 ms/token on that run; CPU share
-  varies), and compact `simple_table` full took 74.5 s for the 256-token cap.
-  Vision encoding dominates the smaller page.
+  prefill, ~108–110 ms/token decode, ~7.2 GiB host RSS. Selected Q8 LM-head
+  `simple_form` took 25.8 s legacy vs 65.3 s full generate, 22.1 s vs 59.3 s
+  prefill, 64.7 vs 106.5 ms/token decode, ~2.7 GiB RSS; `simple_table` took
+  28.8 vs 47.3 s generate, 16.5 vs 23.3 s prefill and 46.3 vs 92.3 ms/token
+  decode. The earlier Q8-head policy took 25.3/69.1 s generate on `simple_form`
+  and 19.1/49.2 s on `simple_table` at ~2.5 GiB RSS; compact `simple_form` took
+  25.7 s legacy vs 76.2 s full generate (46.7 vs 209.8 ms/token on that run;
+  CPU share varies), and compact `simple_table` full took 74.5 s for the
+  256-token cap. Vision encoding dominates the smaller page.
 
 ## Six-page decoded panel
 
@@ -293,6 +295,7 @@ Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-
 [CPU policies](../tests/results/vlm-runtime-internvl2-quant-policies-cpu-20261218.json),
 [CPU LM-head Q8](../tests/results/vlm-runtime-internvl2-q8-lmhead-cpu-20261218.json),
 [CPU policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cpu-20261218.json),
+[CPU LM-head generate resources](../tests/results/vlm-runtime-internvl2-q8-lmhead-generate-resources-cpu-20261218.json),
 [CPU Q8 F32-source](../tests/results/vlm-runtime-internvl2-q8-f32src-cpu-20261218.json),
 [CPU Q8 F32-source resources](../tests/results/vlm-runtime-internvl2-q8-f32src-generate-resources-cpu-20261218.json),
 [CPU panel score](../tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json),
