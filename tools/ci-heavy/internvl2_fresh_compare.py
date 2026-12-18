@@ -200,6 +200,20 @@ CANDIDATE_RECIPES = {
         "env": {},
         "note": "vision Q8_0; FFN down Q8_0, gate/up Q5_0",
     },
+    "q8_f32src_lmhead_f16": {
+        "type": "q8_0",
+        "source": "f32",
+        "tensor_types": [("l.lm_head.weight", "f16")],
+        "env": {},
+        "note": "F32-source Q8 decoder with vision F16 and F16 lm_head",
+    },
+    "q8_f32src_lmhead_embed_f16": {
+        "type": "q8_0",
+        "source": "f32",
+        "tensor_types": [("l.lm_head.weight", "f16"), ("l.embed_tokens.weight", "f16")],
+        "env": {},
+        "note": "F32-source Q8 decoder with vision F16 and F16 lm_head/embedding",
+    },
     "q8_policy_v1": {
         "type": "q8_0",
         "source": "f32",
