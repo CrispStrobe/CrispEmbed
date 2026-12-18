@@ -124,6 +124,50 @@ The strict CUDA quantized path costs ~4× decode time and ~0.5–0.57 GB extra G
 memory versus legacy because quantized products are dequantized and run through
 F32 cuBLAS; the F32 LM head is the largest temporary copy.
 
+## Vulkan policy check
+
+Physical Colab Tesla T4, Vulkan driver 580.82.07 / NVIDIA EGL ICD, source
+`a950c716c`, erf arm, same bounded fresh pages. Strict `full` quantized stages
+and final logits match CPU/CUDA: Q8 final-logit cosine min 0.999661/0.999700
+and compact 0.999149/0.998906, with the same decoded tokens and first-difference
+positions.
+
+- F16: `full` clears every `cos_min < 0.999` stage and decodes both pages
+  exactly (final-logit max abs 0.0005/0.0006, worst hidden max abs 0.050/0.021).
+  `vision_attn` also clears `cos_min < 0.999` and decodes both pages exactly
+  (logit cosine 0.999913/0.999894) but leaves larger hidden-state absolute
+  error (10.4 at `llm_layer_4`); `full` stays the absolute-fidelity reference.
+- `internvl2_q8_v1`: `full` decoded `simple_table` exactly and flipped
+  `simple_form` token 34 (CER 0.2934) exactly as on CPU and CUDA. `legacy`
+  decoded `simple_form` exactly and changed `simple_table` token 67 (CER
+  0.0272). `vision_attn` decoded both pages exactly but still missed strict
+  stage cosine (0.996233/0.997055); it is not strict parity.
+- `internvl2_compact_v1`: `full` decoded both pages exactly (CER 0), matching
+  CUDA/CPU logits and stages. `legacy` decoded `simple_form` exactly but stopped
+  early on `simple_table` (first diff 6, CER 0.9049); `vision_attn` decoded
+  `simple_form` exactly and changed `simple_table` token 67 (CER 0.0272).
+
+Generate-only Vulkan probes (4 threads, isolated generation):
+
+| Variant / page | Mode | Vision ms | Prefill ms | Decode ms/token | Generate ms | RSS HWM MiB | GPU delta MiB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| F16 form | legacy | 1221 | 311 | 8.55 | 875 | 2959 | 2588 |
+| F16 form | vision_attn | 3012 | 353 | 9.15 | 928 | 2960 | 2611 |
+| F16 form | full | 3009 | 801 | 9.15 | 1376 | 2958 | 2611 |
+| Q8 form | legacy | 1440 | 331 | 7.64 | 859 | 1499 | 1505 |
+| Q8 form | vision_attn | 3017 | 374 | 6.47 | 824 | 1499 | 1530 |
+| Q8 form | full | 3112 | 806 | 6.63 | 1279 | 1499 | 1530 |
+| Compact form | full | 3104 | 820 | 6.78 | 1288 | 1475 | 1505 |
+| Q8 table (256-token cap) | legacy | 595 | 127 | 6.19 | 2085 | 1491 | 1381 |
+| Q8 table (256-token cap) | full | 1345 | 382 | 6.19 | 2409 | 1490 | 1394 |
+| Compact table (256-token cap) | full | 1332 | 390 | 6.22 | 2351 | 1465 | 1369 |
+
+On Vulkan, strict `full` for quantized weights adds only ~25 MiB peak GPU
+memory and ~0.5 s prefill versus legacy (vision is ~2× slower at F32 because
+projector/vision shaders use the F32 family); decode time stays close to
+legacy. This differs from CUDA, where `full` dequantize-to-F32 cuBLAS costs
+~4× decode time and ~0.5–0.57 GB extra GPU memory.
+
 ## CPU policy check
 
 Hosted Kaggle CPU (4 threads), erf arm, same bounded fresh pages.
@@ -146,11 +190,14 @@ Hosted Kaggle CPU (4 threads), erf arm, same bounded fresh pages.
 
 ## Resources and limits
 
-- Vulkan generate-only probes: F16 `legacy` used about 2.6 GB host RSS / 2.5 GB
-  GPU delta and ~9 decode ms/token; `full` raised prefill from ~0.34 s to
-  ~0.85 s, host RSS to ~3.0 GB and GPU delta to ~2.6 GB, with decode ~9.2
-  ms/token on `simple_form`. F32 conversion uses ~3.9–4.3 GB host RSS and
-  ~3.8–3.9 GB GPU delta.
+- Vulkan generate-only probes on F16/F32 precision scopes: F16 `legacy` used
+  about 2.6 GB GPU delta and ~9 decode ms/token; `full` raised prefill from
+  ~0.34 s to ~0.85 s, host RSS to ~3.0 GB and GPU delta to ~2.6 GB, with decode
+  ~9.2 ms/token on `simple_form`. F32 conversion uses ~3.9–4.3 GB host RSS and
+  ~3.8–3.9 GB GPU delta. On the quantized policies, Vulkan `full` raised GPU
+  delta by only ~25 MiB over `legacy` (1.53 vs 1.50 GiB on `simple_form`, 1.39
+  vs 1.38 GiB on `simple_table`) while prefill rose ~0.4–0.5 s; see the Vulkan
+  policy check table above.
 - CUDA full-precision quantized products are slower than legacy MMQ: on T4,
   generate-only Q8 `simple_form` took ~0.6 s legacy vs ~2.2–2.4 s full, and
   decode ~5 ms/token legacy vs ~20–25 ms/token full; F16 `full` was only
@@ -172,5 +219,7 @@ Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-
 [CUDA generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-cuda-20261218.json),
 [CPU Q8 F32-source](../tests/results/vlm-runtime-internvl2-q8-f32src-cpu-20261218.json),
 [CPU Q8 generate resources](../tests/results/vlm-runtime-internvl2-q8-f32src-generate-resources-cpu-20261218.json),
+[Vulkan policies](../tests/results/vlm-runtime-internvl2-quant-policies-vulkan-20261218.json),
+[Vulkan policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-vulkan-20261218.json),
 [Vulkan precision modes](../tests/results/vlm-runtime-internvl2-precision-modes-vulkan-20261218.json),
-[Vulkan generate resources](../tests/results/vlm-runtime-internvl2-generate-resources-vulkan-20261218.json).
+[Vulkan precision generate resources](../tests/results/vlm-runtime-internvl2-generate-resources-vulkan-20261218.json).

@@ -51,6 +51,30 @@ All components verified against Python reference (cos=1.000000):
 - Projector: PASS
 - LLM decoder (Qwen2): 2/2 layers PASS
 
+## Precision and quantization notes (18 December 2026)
+
+The three files above are unchanged. Their precision limits and two opt-in source-side
+quantization policies are documented in CrispEmbed `docs/internvl2-quantized.md`; the
+source-side files are not uploaded to this repository.
+
+- InternVL2-1B decoder hidden width is 896, which is not divisible by the 256-column K-quant
+  super-block. The published `q4_k` file therefore stores 896-wide attention, gate/up and
+  LM-head rows as Q4_0 and only `ffn_down` as Q4_K.
+- The opt-in `internvl2_q8_v1` recipe (requested `q8_0` from the F32 conversion, vision/projector
+  F16, 1.293 GB) decoded both bounded fresh pages exactly with CUDA legacy kernels, but strict
+  F32-activation `full` precision flipped one greedy near-tie token on `simple_form`
+  (CER 0.2934) while decoding `simple_table` exactly. Final-logit cosine
+  min was 0.999661 / 0.999700.
+- The opt-in `internvl2_compact_v1` recipe (requested `q4_k` from F16, vision/projector F16,
+  Q8_0 attention/embedding/head/gate/up and Q6_K `ffn_down`, 1.267 GB) contains no Q4_K tensor.
+  It decoded both fresh pages exactly under strict CUDA `full` precision (final-logit cosine min
+  0.999149 / 0.998906, worst decoder-layer cosine 0.986023), but legacy and CUDA `vision_attn`
+  failed decoded output. True Q4_K `ffn_down` recipes (0.901–1.253 GB) failed decoded tests
+  (early EOS on `simple_table`, text loss on `simple_form`).
+- Exact-erf GELU and strict F32 precision remain opt-in (`CRISPEMBED_INTERNVL2_GELU_ERF`,
+  `CRISPEMBED_INTERNVL2_PRECISION_MODE=full`; `CRISPEMBED_INTERNVL2_F32_EXACT=1` is its legacy
+  alias). No file, alias or default in this repository is repinned by these diagnostics.
+
 ## Credits
 
 - Original model: [OpenGVLab/InternVL2-1B](https://huggingface.co/OpenGVLab/InternVL2-1B) (MIT)

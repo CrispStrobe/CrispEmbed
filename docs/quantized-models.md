@@ -43,6 +43,37 @@ below, whose descriptions say so). All aliases are pinned to a Hub commit and SH
 | MinerU2.5-Pro-2604 | `mineru25-pro-q4_k-mix` | Q4_K_MIX | experimental | 6/8 token-exact; layout differences |
 | MI-GAN 512 | `migan512-f16` | F16 | recommended | cosine 0.999998 |
 | MI-GAN 512 | `migan512-q4_k` | Q4_K | experimental | 0.9019 masked cosine on a real text-removal crop |
+| InternVL2-1B | `internvl2-1b` (published Q8_0) | Q8_0, vision Q8_0 | experimental | corrected six-page mean CER 11.43% vs 12.41% upstream; strict path retains quantization residual |
+| InternVL2-1B | `internvl2-1b-q4_k` (published) | Q4_0 fallback + Q4_K ffn_down | experimental | legacy six-page mean CER 39.95%; 896-wide rows cannot hold Q4_K |
+| InternVL2-1B | `internvl2_q8_v1` / `internvl2_compact_v1` (source-side, not uploaded) | vision F16 + Q8_0 / Q6_K-down mix | diagnostic | legacy CUDA Q8 exact both fresh pages; strict full compact exact both, Q8 near-tie form token 34 |
+
+## InternVL2-1B
+
+Evidence in [InternVL2 quantization and precision modes](internvl2-quantized.md) and receipts
+`tests/results/vlm-runtime-internvl2-quant-policies-cuda-20261218.json`,
+`vlm-runtime-internvl2-q8-f32src-cpu-20261218.json`, and the Vulkan precision/resource receipts
+dated 18 December 2026. The published `internvl2-1b-q8_0.gguf` (1.005 GB) predates the
+vision/projector F16 rule and stores vision matrices as Q8_0; the published
+`internvl2-1b-q4_k.gguf` (758 MB) stores 896-wide decoder rows as Q4_0 and only `ffn_down` as
+Q4_K. Neither published artifact is republished or repinned by this work.
+
+| File / policy | Precision | Size | Token IDs vs original F32 (fresh pages, erf) | Final-logit cosine min | Known divergences | Status |
+|---|---|---:|---|---|---|---|
+| F16 `internvl2-1b-f16.gguf` | F16 matrices, F32 embeds/head | 2.426 GB | 2/2 exact (`legacy`, `vision_attn`, `full`) | 1.000000 strict full | `legacy` misses strict stage cosine; `vision_attn`/`full` clear it | recommended |
+| `internvl2_q8_v1` (source-side, from F32) | vision F16 (4-D `patch_embed` F32), decoder Q8_0 | 1.293 GB | CUDA legacy 2/2; CUDA/CPU/Vulkan strict `full` 1/2 (`simple_form` token 34) | 0.999661 / 0.999700 | near-tie flip `simple_form` CER 0.2934 under strict full on all three backends; strict `simple_table` exact; Vulkan `vision_attn` decodes both but misses strict stage cosine | experimental |
+| `internvl2_compact_v1` (source-side, from F16) | vision F16, Q8_0 attention/embed/head/gate/up, Q6_K `ffn_down`; no Q4_K tensor | 1.267 GB | CUDA/Vulkan strict `full` 2/2; legacy/`vision_attn` fail at least one page per backend | 0.999149 / 0.998906 | strict full only; worst decoder layer cos 0.986023; legacy and `vision_attn` fail decoded output on CUDA, table decode on Vulkan | experimental |
+| True Q4_K `ffn_down` recipes (tested, not selected) | Q4_K `ffn_down` + 896-wide fallback | 0.901–1.253 GB | 0/2 | >0.94 bar cleared on some arms | early EOS on `simple_table` and text loss on `simple_form` | rejected |
+
+InternVL2-1B decoder hidden width is 896, not divisible by the K-quant 256-column super-block,
+so `attn_*`, `ffn_gate/up` and LM head cannot use Q4_K and fall back to Q4_0; a true Q4_K
+`ffn_down` was not accurate enough. On CUDA T4, strict `full` quantized products cost ~4×
+decode time versus legacy (Q8 `simple_form` 24.16 vs 5.11 ms/token, ~0.57 GiB extra GPU memory);
+on Vulkan T4, strict `full` adds only ~25 MiB peak GPU memory and ~0.5 s prefill
+over legacy with similar decode time. For F16, Vulkan `vision_attn` clears strict
+`cos_min < 0.999` and decodes both pages exactly, while `full` has the smallest hidden-state
+absolute error; for quantized policies `full` is required for strict decoded parity
+(`vision_attn` still misses strict stage cosine and fails at least one page on CUDA). Keep new
+recipes opt-in and unpublished.
 
 ## UltraBERT-Embed-150M
 

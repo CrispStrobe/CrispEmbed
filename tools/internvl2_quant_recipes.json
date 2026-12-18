@@ -19,13 +19,13 @@
       "equivalent_to": "q8_f32src",
       "status": "measured",
       "actual_tensors": {
-        "vision_projector": "F16",
+        "vision_projector": "F16 for v.blk.*/v.proj.* matrices; 4-D v.patch_embed.weight stays F32 for host convolution",
         "decoder_matrices": "Q8_0",
         "embedding_lm_head": "Q8_0",
         "norms_biases": "F32"
       },
-      "size_bytes": null,
-      "notes": "Q8 decoder with vision/projector F16; the pinned Q8_0 artifact predates the vision-F16 rule and stores v.* as Q8_0."
+      "size_bytes": 1292903616,
+      "notes": "Q8 decoder with vision/projector F16; the pinned Q8_0 artifact predates the vision-F16 rule and stores v.* as Q8_0. Strict CUDA/CPU full decodes simple_table exactly and flips simple_form token 34 (CER 0.2934); legacy CUDA decodes both pages exactly."
     },
     "internvl2_compact_v1": {
       "type": "q4_k",
@@ -53,8 +53,8 @@
         "ffn_down": "Q6_K",
         "norms_biases": "F32"
       },
-      "size_bytes": null,
-      "notes": "Requested q4_k base. InternVL2-1B hidden width 896 is not divisible by the 256-column K-quant super-block, so true Q4_K cannot hold attention, gate/up or the 896-wide rows; the measured compact recipe keeps Q6_K ffn_down and Q8_0 elsewhere with F16 vision. It contains no Q4_K tensor."
+      "size_bytes": 1266974176,
+      "notes": "Requested q4_k base. InternVL2-1B hidden width 896 is not divisible by the 256-column K-quant super-block, so true Q4_K cannot hold attention, gate/up or the 896-wide rows; the measured compact recipe keeps Q6_K ffn_down and Q8_0 elsewhere with F16 vision. It contains no Q4_K tensor. Strict full decodes both fresh pages exactly on CUDA; legacy and vision_attn fail decoded output."
     }
   },
   "selection": {
