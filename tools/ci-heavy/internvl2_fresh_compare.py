@@ -14,6 +14,9 @@ inputs and retains:
   * upstream and native decoded token IDs / text / EOS / cap state for each
     precision.
 
+The native build/run backend is selectable (`--native-backend cpu|cuda`;
+default CPU); the portable CPU route remains the default.
+
 Heavy execution runs only on GitHub Actions/Kaggle. Large tensors and the
 reference GGUF stay in scratch; HEAVY_OUT receives compact JSON evidence and
 logs for review. No runtime default, alias or publication is changed.
@@ -52,6 +55,7 @@ ARMS = {
     "tanh": {"CRISPEMBED_INTERNVL2_GELU_ERF": "0"},
     "erf": {"CRISPEMBED_INTERNVL2_GELU_ERF": "1"},
 }
+BACKENDS = ("cpu", "cuda")
 DEFAULT_PAGES = [
     ("simple_form", "tests/regression/images/cc0/simple_form.png"),
     ("simple_table", "tests/regression/images/cc0/simple_table.jpg"),
@@ -198,24 +202,56 @@ def convert_f32(scratch, model_dir, out):
             "converter_sha256": sha256_file(CONVERTER), "elapsed_s": p["elapsed_s"]}
 
 
-def build_native(scratch, out, jobs=2):
-    build = scratch / "build-internvl2-fresh"
+def detect_cuda_arch():
+    try:
+        proc = subprocess.run(
+            ["nvidia-smi", "--query-gpu=compute_cap", "--format=csv,noheader"],
+            capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    caps = [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    return sorted(caps)[0].replace(".", "") if caps and proc.returncode == 0 else ""
+
+
+def backend_env(backend):
+    return {"INTERNVL2_OCR_FORCE_CPU": "1" if backend == "cpu" else "0"}
+
+
+def configure_flags(backend, cuda_arch=""):
+    flags = ["-DCMAKE_BUILD_TYPE=Release", "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF",
+             "-DGGML_VULKAN=OFF"]
+    if backend == "cpu":
+        flags.append("-DGGML_CUDA=OFF")
+    else:
+        flags += ["-DGGML_CUDA=ON", "-DGGML_CUDA_NO_VMM=ON",
+                  f"-DCMAKE_CUDA_ARCHITECTURES={cuda_arch}"]
+    return flags
+
+
+def build_native(scratch, out, backend="cpu", cuda_arch="", jobs=2):
+    build = scratch / f"build-internvl2-fresh-{backend}"
     log = out / "native-build.log"
+    env = None
+    if backend == "cuda":
+        stubs = "/usr/local/cuda/lib64/stubs"
+        if os.path.isdir(stubs):
+            env = {**os.environ, "LIBRARY_PATH": f"{stubs}:{os.environ.get('LIBRARY_PATH', '')}"}
     if not (build / "CMakeCache.txt").is_file():
-        p = run_command("configure", [
-            "cmake", "-S", str(ROOT), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release",
-            "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF", "-DGGML_CUDA=OFF", "-DGGML_VULKAN=OFF",
-        ], out / "native-configure.log")
+        cmd = ["cmake", "-S", str(ROOT), "-B", str(build)] + configure_flags(backend, cuda_arch)
+        if backend == "cuda" and os.path.isfile("/usr/local/cuda/bin/nvcc"):
+            cmd.append("-DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc")
+        p = run_command("configure", cmd, out / "native-configure.log", env=env)
         if p["returncode"]:
             raise SystemExit("native configure failed; see native-configure.log")
     p = run_command("build", ["cmake", "--build", str(build), "--target",
-                              "test-internvl2-fresh-compare", "--parallel", str(jobs)], log)
+                              "test-internvl2-fresh-compare", "--parallel", str(jobs)], log, env=env)
     if p["returncode"]:
         raise SystemExit("native build failed; see native-build.log")
     exe = build / "test-internvl2-fresh-compare"
     if not exe.is_file():
         raise SystemExit("built executable missing")
     return str(exe), {"build_dir": str(build), "binary_sha256": sha256_file(exe),
+                      "backend": backend, "cuda_arch": cuda_arch or None,
                       "command": p["command"], "elapsed_s": p["elapsed_s"]}
 
 
@@ -244,6 +280,10 @@ def main(argv=None):
                     help="comma list from f16,q8_0,f32 (default all)")
     ap.add_argument("--gelu-arms", default="tanh,erf",
                     help="comma list from tanh,erf (default both)")
+    ap.add_argument("--native-backend", choices=BACKENDS, default="cpu",
+                    help="native test build/run backend (default cpu)")
+    ap.add_argument("--cuda-arch", default="",
+                    help="CUDA compute capability digits (e.g. 75); auto-detected when omitted")
     args = ap.parse_args(argv)
     variants = [v.strip() for v in args.variants.split(",") if v.strip()]
     arms = [a.strip() for a in args.gelu_arms.split(",") if a.strip()]
@@ -251,6 +291,11 @@ def main(argv=None):
         ap.error(f"invalid --variants {args.variants!r}")
     if not arms or any(a not in ARMS for a in arms) or len(set(arms)) != len(arms):
         ap.error(f"invalid --gelu-arms {args.gelu_arms!r}")
+    cuda_arch = ""
+    if args.native_backend == "cuda":
+        cuda_arch = args.cuda_arch.strip() or detect_cuda_arch()
+        if not cuda_arch:
+            raise SystemExit("CUDA backend requested but no CUDA device was detected; pass --cuda-arch")
 
     out = Path(os.environ.get("HEAVY_OUT", "out"))
     scratch = Path(os.environ.get("HEAVY_SCRATCH", "scratch"))
@@ -262,7 +307,7 @@ def main(argv=None):
     model_dir, ggufs = ensure_sources(scratch, variants)
     if "f32" in variants:
         ggufs["f32"] = convert_f32(scratch, model_dir, out)
-    exe, build_info = build_native(scratch, out, args.jobs)
+    exe, build_info = build_native(scratch, out, args.native_backend, cuda_arch, args.jobs)
     pages = page_specs(args)
     if args.limit_pages > 0:
         pages = pages[:args.limit_pages]
@@ -278,6 +323,8 @@ def main(argv=None):
         "gguf_revision": GGUF_REVISION,
         "variants": {k: public_gguf(v) for k, v in ggufs.items()},
         "arms": {a: ARMS[a] for a in arms},
+        "native_backend": args.native_backend,
+        "native_cuda_arch": cuda_arch or None,
         "build_mode": os.environ.get("CRISPEMBED_BUILD_MODE", "portable"),
         "threads": args.threads,
         "max_new_tokens": args.max_new_tokens,
@@ -364,7 +411,7 @@ def main(argv=None):
                 ncmd = [exe, vinfo["path"], str(tiles_path), str(prompt_path), str(completion_path),
                         str(ref_gguf), str(nout), str(args.max_new_tokens), str(args.threads)]
                 print(f"[{pid}] native {label}", flush=True)
-                env = {**env_common, "INTERNVL2_OCR_FORCE_CPU": "1", **ARMS[arm]}
+                env = {**env_common, **backend_env(args.native_backend), **ARMS[arm]}
                 nr = run_command(f"native-{vname}-{arm}", ncmd, nlog, env=env)
                 if nr["returncode"] != 0 or not nout.is_file():
                     case["variants"][label] = {
