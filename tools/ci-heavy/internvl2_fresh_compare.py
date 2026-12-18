@@ -124,6 +124,13 @@ CANDIDATE_RECIPES = {
         "env": {},
         "note": "vision Q6_K (proj fc2 896-wide falls back Q8_0); compact 4-bit-class candidate",
     },
+    "q8_f32src": {
+        "type": "q8_0",
+        "source": "f32",
+        "tensor_types": [],
+        "env": {},
+        "note": "current quantizer Q8_0 policy quantized from the F32 conversion (no F16 intermediate)",
+    },
     "q8_fresh_lmhead_f16": {
         "type": "q8_0",
         "tensor_types": [("l.lm_head.weight", "f16")],
@@ -426,8 +433,13 @@ def tensor_type_census(path):
     return counts
 
 
-def quantize_candidate(scratch, out, quantizer, source_path, source_info, name):
+def quantize_candidate(scratch, out, quantizer, sources, name):
     spec = CANDIDATE_RECIPES[name]
+    source_kind = spec.get("source", "f16")
+    if source_kind not in sources or not sources[source_kind]:
+        raise SystemExit(f"candidate {name} needs source {source_kind}")
+    source_info = sources[source_kind]
+    source_path = source_info["path"]
     dest = scratch / "gguf" / f"internvl2-1b-{name}.gguf"
     dest.parent.mkdir(parents=True, exist_ok=True)
     log_path = out / f"quantize-{name}.log"
@@ -446,9 +458,12 @@ def quantize_candidate(scratch, out, quantizer, source_path, source_info, name):
         "revision": f"quantized-from-f16-{source_info['sha256'][:12]}",
         "repository": "local-quantized-from-pinned-f16",
         "source_f16": {k: v for k, v in source_info.items() if k != "path"},
-        "quantizer": str(quantizer),
+        "source_kind": source_kind,
+        "quantizer": os.path.basename(str(quantizer)),
         "quantizer_sha256": sha256_file(quantizer),
-        "recipe": {"name": name, **spec, "command": [str(x) for x in cmd]},
+        "recipe": {"name": name, **spec,
+                   "command": [str(x).replace(str(source_path), "$SOURCE").replace(str(dest), "$OUT")
+                               for x in cmd]},
         "quantize_elapsed_s": proc["elapsed_s"],
         "quantize_log": log_path.name,
         "tensor_type_census": tensor_type_census(dest),
@@ -639,18 +654,24 @@ def main(argv=None):
     source_commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD", ],
                                    capture_output=True, text=True).stdout.strip()
     source_variants = list(variants)
+    needs_f32_source = any(CANDIDATE_RECIPES[n].get("source", "f16") == "f32" for n in extra_variants)
     if extra_variants and "f16" not in source_variants:
         source_variants.append("f16")
     model_dir, ggufs = ensure_sources(scratch, source_variants)
     f16_source = dict(ggufs["f16"]) if "f16" in ggufs else None
+    f32_source = None
+    if "f32" in variants or needs_f32_source:
+        f32_conv = convert_f32(scratch, model_dir, out)
+        f32_source = f32_conv
+        if "f32" in variants:
+            ggufs["f32"] = f32_conv
     if extra_variants and "f16" not in variants:
         ggufs.pop("f16", None)
-    if "f32" in variants:
-        ggufs["f32"] = convert_f32(scratch, model_dir, out)
     exe, quantizer, build_info = build_native(scratch, out, args.native_backend, cuda_arch, args.jobs,
                                               build_quantizer=bool(extra_variants))
     for name in extra_variants:
-        ggufs[name] = quantize_candidate(scratch, out, quantizer, f16_source["path"], f16_source, name)
+        ggufs[name] = quantize_candidate(scratch, out, quantizer,
+                                         {"f16": f16_source, "f32": f32_source}, name)
     pages = page_specs(args)
     if args.limit_pages > 0:
         pages = pages[:args.limit_pages]

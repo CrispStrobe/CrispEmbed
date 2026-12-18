@@ -37,7 +37,7 @@ class InternVL2FreshCompareControls(unittest.TestCase):
 
     def test_candidate_recipe_commands(self):
         self.assertEqual(set(self.mod.CANDIDATE_RECIPES), {
-            "q8_fresh", "q4k_default", "q4k_vision_f16", "q4k_vision_f16_ffn_iq4nl",
+            "q8_fresh", "q8_f32src", "q4k_default", "q4k_vision_f16", "q4k_vision_f16_ffn_iq4nl",
             "q4k_vision_f16_ffn_q5_0", "q4k_vision_f16_ffn_q8_0",
             "q4k_vision_q6k_ffn_iq4nl", "q8_fresh_lmhead_f16",
             "q4k_vf16_down_q5k_gu_q5", "q4k_vf16_down_q6k_gu_q5",
