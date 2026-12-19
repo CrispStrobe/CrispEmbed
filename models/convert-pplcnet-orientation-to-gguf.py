@@ -130,6 +130,8 @@ def main():
     ap.add_argument("--model-dir", required=True, type=Path)
     ap.add_argument("--output", required=True, type=Path)
     ap.add_argument("--fp32", action="store_true", help="keep all tensors in F32")
+    ap.add_argument("--revision", default="cd237a44b0e359d4fe38310a416203cf7403faa5",
+                    help="Hugging Face revision of PaddlePaddle/PP-LCNet_x1_0_textline_ori the files came from")
     args = ap.parse_args()
     doc = json.loads((args.model_dir / "inference.json").read_text())
     params = graph_parameters(doc["program"])
@@ -139,6 +141,7 @@ def main():
     writer.add_string("general.name", "PP-LCNet_x1_0_textline_ori")
     writer.add_string("general.license", "Apache-2.0")
     writer.add_string("general.source", "PaddlePaddle/PP-LCNet_x1_0_textline_ori")
+    writer.add_string("general.source_revision", args.revision)
     writer.add_string("pplcnet.kind", "textline_orientation")
     writer.add_uint32("pplcnet.input_height", 80)
     writer.add_uint32("pplcnet.input_width", 160)

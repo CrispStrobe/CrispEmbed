@@ -428,6 +428,8 @@ static const ModelHash k_model_hashes[] = {
       "ea9254b77ecd518601e88be0a3fb421f26239556d21dff0f8269756f78f16076" },
     { "https://huggingface.co/cstr/PP-OCRv6_medium_rec-GGUF/resolve/main/PP-OCRv6_medium_rec-q8-head.gguf",
       "0b38cfea55aaa304117b1c091f4dc2b6606fcc19b6b0d8f7eeeb638d4032796c" },
+    { "https://huggingface.co/cstr/PP-LCNet_x1_0_textline_ori-GGUF/resolve/main/PP-LCNet_x1_0_textline_ori-f16.gguf",
+      "4fd24a40c538c9f83d31b84b1ed8df2b73671434e76c6ba7528cbaf5b08e20b9" },
     { "https://huggingface.co/cstr/surya-det-GGUF/resolve/main/surya-det-f16.gguf",
       "e3f86f6bbebf7a1ae4a21fb8715e55c17403ad8bf5ac0570263802b85f113ccd" },
     { "https://huggingface.co/cstr/trocr-small-printed-GGUF/resolve/main/trocr-small-printed-q8_0.gguf",
