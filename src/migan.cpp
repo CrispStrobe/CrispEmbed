@@ -1355,7 +1355,9 @@ bool observer_retention_regression(std::string & error) {
             if (use_actual_mark)
                 graph.mark("allocation-regression.anchor", anchor);
             else
-                ggml_set_output(anchor); // Retained negative: the original view-only defect.
+                // ggml v1.0's ggml_set_output propagates to the view owner, so
+                // reproduce the pre-v1.0 view-only defect by flagging the view alone.
+                anchor->flags |= GGML_TENSOR_FLAG_OUTPUT;
             ggml_tensor * consumer = ggml_scale(graph.ctx, anchor, 3.0f);
             // CONT cannot reuse its parent in-place. The old view owner is
             // expired here, making its same-sized allocation a competing slot.
