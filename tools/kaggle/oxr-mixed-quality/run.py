@@ -30,7 +30,7 @@ MODELS = {  # same URLs and SHA-256 as examples/cli/model_hashes.h
 LAST4 = [item for i in range(24, 28)
          for item in ("--tensor-type", f"llm.model.layers.{i}.*_proj.weight=f16")]
 # name: (base quantizer condition, env additions, extra CLI args)
-RECIPES = {
+RECIPES_ROUND1 = {
     "q8_from_f16_control": ("q8_0", {"CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
                                      "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"}, []),
     "q8_lmhead_f16": ("q8_0", {"CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
@@ -49,6 +49,29 @@ RECIPES = {
                                     "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"},
                            ["--tensor-type", "llm.lm_head.weight=f16"]),
 }
+LAST8 = [item for i in range(20, 28)
+         for item in ("--tensor-type", f"llm.model.layers.{i}.*_proj.weight=f16")]
+ALL_LAYERS = ["--tensor-type", "llm.model.layers.*.*_proj.weight=f16"]
+Q4KH_LMH = {"CRISPEMBED_QUANTIZE_OXR_LARGE": "mix", "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"}
+RECIPES_ROUND2 = {
+    "q4khead_lmhead_last4_f16": ("q8_0", Q4KH_LMH,
+                                 ["--tensor-type", "llm.lm_head.weight=f16"] + LAST4),
+    "q4khead_lmhead_last8_f16": ("q8_0", Q4KH_LMH,
+                                 ["--tensor-type", "llm.lm_head.weight=f16"] + LAST8),
+    "f16layers_q4khead_lmhead_f16": ("q8_0", Q4KH_LMH,
+                                     ALL_LAYERS + ["--tensor-type", "llm.lm_head.weight=f16"]),
+    "f16layers_q4khead_f32lmhead": ("q8_0", Q4KH_LMH,
+                                    ALL_LAYERS + ["--tensor-type", "llm.lm_head.weight=f32"]),
+    "f16layers_q4khead_lmhead_embed_f16": ("q8_0", Q4KH_LMH,
+                                           ALL_LAYERS + ["--tensor-type", "llm.lm_head.weight=f16",
+                                                         "--tensor-type",
+                                                         "llm.model.embed_tokens.weight=f16"]),
+    "f16layers_q8head_lmhead_f16": ("q8_0", {"CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
+                                             "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"},
+                                    ALL_LAYERS + ["--tensor-type", "llm.lm_head.weight=f16"]),
+}
+ROUND = os.environ.get("OXR_MIXED_ROUND", "1")
+RECIPES = RECIPES_ROUND2 if ROUND == "2" else RECIPES_ROUND1
 ORDER = ["german", "formula", "japanese", "table", "receipt"]
 STAGES = "vision.merge,visual.embeddings,llm.norm,llm.logits"
 SCRATCH = Path("/kaggle/temp/oxr")
@@ -59,7 +82,7 @@ for _gate in ("CRISPEMBED_OXR_DECODE_F32_ACT", "CRISPEMBED_OXR_DEQUANT_VISION"):
 THREADS = str(os.cpu_count() or 4)
 REPORT = {"script_version": SCRIPT_VERSION, "commit": os.environ.get("OXR_COMMIT"),
           "cpus": os.environ.get("OXR_CPUS"), "threads": THREADS, "build_mode": "portable",
-          "models": {}, "recipes": {}, "cases": {}}
+          "round": ROUND, "models": {}, "recipes": {}, "cases": {}}
 
 
 def save(phase):
@@ -102,7 +125,9 @@ def main(argv):
     save("setup")
 
     paths = {}
-    for name, (url, digest) in MODELS.items():
+    model_names = ["f16"] if ROUND == "2" else list(MODELS)
+    for name in model_names:
+        url, digest = MODELS[name]
         path = SCRATCH / url.rsplit("/", 1)[1]
         rc, _, err, secs = run(["curl", "-sfL", "-o", path, url], timeout=3600)
         ok = rc == 0 and sha256(path) == digest
@@ -144,15 +169,15 @@ def main(argv):
             "receipt": "cc0/receipt_example.png", "german": "cc0/german_official_print.jpg"}[cid]
         Image.open(source).convert("RGB").save(image)  # decode JPEGs once, as the reference did
         entry = REPORT["cases"].setdefault(cid, {"reference_tokens": len(case["reference_ids"]), "arms": {}})
-        arm_names = ["f16", "pub_q8_0", "pub_q4_k_head"] + list(RECIPES)
+        arm_names = (["f16"] if ROUND == "2" else ["f16", "pub_q8_0", "pub_q4_k_head"]) + list(RECIPES)
         f16_ids = None
         for arm_name in arm_names:
             model = paths.get(arm_name)
             if model is None:
                 continue
-            if cid != "german" and arm_name not in ("f16", "pub_q8_0") and not REPORT.get("finalists"):
-                continue
             if cid != "german" and arm_name in RECIPES and arm_name not in REPORT.get("finalists", []):
+                continue
+            if cid != "german" and arm_name not in ("f16", "pub_q8_0", "pub_q4_k_head") and arm_name not in RECIPES:
                 continue
             rc, out, err, secs = run([runner, "--model", model, "--image", image, "--prompt", ref["prompt"],
                                       "--max-tokens", ref["max_tokens"], "--threads", THREADS, "--repeat", "1",

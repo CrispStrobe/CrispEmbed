@@ -48,7 +48,7 @@ def main():
 
     finished = subprocess.run([sys.executable, "tools/kaggle/oxr-mixed-quality/run.py", BUILD],
                               env=dict(os.environ, OXR_COMMIT=COMMIT, OXR_CPUS=cap,
-                                       HF_HUB_DISABLE_IMPLICIT_TOKEN="1"))
+                                       OXR_MIXED_ROUND="2", HF_HUB_DISABLE_IMPLICIT_TOKEN="1"))
     return finished.returncode
 
 
