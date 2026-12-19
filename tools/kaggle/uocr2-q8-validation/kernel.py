@@ -37,7 +37,7 @@ def main():
     if head != COMMIT:
         raise SystemExit(f"checked out {head}, expected {COMMIT}")
     sh(sys.executable, "-m", "pip", "install", "-q", "numpy==2.2.6", "gguf==0.17.1", "pillow==11.3.0",
-       "matplotlib==3.10.7", "pyarrow==17.0.0", "rapidfuzz==3.9.7")
+       "matplotlib==3.10.7", "pyarrow==18.1.0", "rapidfuzz==3.9.7")
     try:  # ce-ccache-bootstrap: CrispEmbed harness from the pinned clone warms + auto-refreshes the seed
         import glob as _ccg, importlib.util as _ccu, os as _cco
         for _cch in ["kaggle_harness.py"] + [_p for _g in ("/kaggle/working/*/", "/kaggle/temp/*/", "/tmp/*/", "/kaggle/working/*/*/", "/kaggle/temp/*/*/", "/tmp/*/*/") for _p in sorted(_ccg.glob(_g + "kaggle_harness.py"))]:
