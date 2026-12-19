@@ -109,8 +109,11 @@ require explicit opt-in. See the [reproduction guide](docs/paddle-document.md).
   full CPU graph to the pinned Transformers implementation on two public
   fixtures gave [37 passing comparisons per page](tests/results/pp-doclayout-v4/README.md)
   and all 12 regions in the same class and reading order. Coordinate error
-  was below 0.0005 original pixels. Independent Paddle deployment parity,
-  including its separate page rectifier, remains open.
+  was below 0.0005 original pixels. The optional page correction
+  [matched 178 reference crops](tests/results/paddle-rectify/README.md)
+  byte for byte. The two corrected pages retained the caption and grid.
+  A separate +5° page lost its caption in both detectors at threshold 0.50.
+  Independent Paddle deployment parity remains open.
 - **CE-TH05/06**. The [batch API](src/paddle_batch.h) admits copied requests
   to a single driver. Compatible images share vision and prefill. Active
   sequences share a decoder graph with independent cache writes, attention,
@@ -128,7 +131,7 @@ require explicit opt-in. See the [reproduction guide](docs/paddle-document.md).
   turns. Ordered WER was zero. Raw CER was 1.48% (44 line breaks became
   spaces). This capture preceded the queued-cancellation fix. The paired
   table and scalar comparisons ran again with that fix.
-- **Open work**. Verify shared projection placement on each target GPU
+- **Open work**. Verify shared projections, attention and KV on each target GPU
   with `tools/check_paddle_document.sh build NEW_DIR --require-gpu`. Measure
   memory limits, fairness and valid throughput by load. Test annotated
   holdouts, failure recovery and precision changes. Connect the existing

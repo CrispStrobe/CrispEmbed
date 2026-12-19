@@ -9,7 +9,9 @@
 [native PP-DocLayoutV4 document parser](docs/paddle-document.md). Both
 paths are opt-in. The [layout comparisons](tests/results/pp-doclayout-v4/README.md)
 and [F16 CPU controls](tests/results/paddleocr-vl/1.8/continuous-cpu.json)
-cover public development fixtures. Production gates still include GPU
+cover public development fixtures. [Optional PaddleX page correction](tests/results/paddle-rectify/README.md)
+matches 178 reference crops. The hardware gate now checks projection,
+attention and KV assignments by phase. Production gates still include GPU
 placement, independent page accuracy, load curves and the separate server
 adapter. See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
 
