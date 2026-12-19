@@ -6,7 +6,7 @@ throughput, not raw request rate. It does not modify server or default settings.
 The selector requires the same source, model revision (and optional checked
 model-file digest), hardware/backend, manifest/page identities, prompt, token
 limit, timeout, warmup count, input bytes and gold text. Every selected page
-must have independent gold, a class and actual terminal `stop`, no truncation,
+must have independent gold, a class and reported terminal `stop`, no truncation,
 error or unexpected empty output; exact Unicode CER must be <=3% per page
 and by default cannot regress by more than 0.5 percentage points versus baseline.
 Blank gold is only eligible with explicit blank allowance. A failed repeat
@@ -39,7 +39,10 @@ python tools/ocr-throughput/tune_local.py dev-gold.jsonl trial-output \
 ```
 
 Only text OCR/page/chat results with a complete terminal finish reason are
-eligible today. Do not select full structured parser throughput solely using
+eligible today. **Current CrispEmbed server infers stop from a step cap; it does
+not expose actual EOS.** Native candidate recommendation fails closed until an
+explicit `completion_evidence: verified_eos` is available. The benchmark can
+still report its step-cap heuristic and timing; this is not EOS proof. Do not select full structured parser throughput solely using
 this selector: geometry, regions, reading order, tables and formula gates are
 separate, and current pipeline finish status is not sufficient. Record all-in
 and warm timings separately; selection ranks warm valid pages/s. Even a win on
