@@ -53,6 +53,7 @@ LAST8 = [item for i in range(20, 28)
          for item in ("--tensor-type", f"llm.model.layers.{i}.*_proj.weight=f16")]
 ALL_LAYERS = ["--tensor-type", "llm.model.layers.*.*_proj.weight=f16"]
 Q4KH_LMH = {"CRISPEMBED_QUANTIZE_OXR_LARGE": "mix", "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"}
+Q8_LMH = {"CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0", "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"}
 RECIPES_ROUND2 = {
     "q4khead_lmhead_last4_f16": ("q8_0", Q4KH_LMH,
                                  ["--tensor-type", "llm.lm_head.weight=f16"] + LAST4),
@@ -66,12 +67,35 @@ RECIPES_ROUND2 = {
                                            ALL_LAYERS + ["--tensor-type", "llm.lm_head.weight=f16",
                                                          "--tensor-type",
                                                          "llm.model.embed_tokens.weight=f16"]),
-    "f16layers_q8head_lmhead_f16": ("q8_0", {"CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
-                                             "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"},
+    "f16layers_q8head_lmhead_f16": ("q8_0", Q8_LMH,
                                     ALL_LAYERS + ["--tensor-type", "llm.lm_head.weight=f16"]),
 }
+def layers_f16(start, stop):
+    return [item for i in range(start, stop)
+            for item in ("--tensor-type", f"llm.model.layers.{i}.*_proj.weight=f16")]
+
+
+LMH = ["--tensor-type", "llm.lm_head.weight=f16"]
+# Round 3: narrow the all-F16-layer exact recipe and try Q6_K/Q5_K/IQ4_NL
+# visual heads with all LLM layers F16.
+RECIPES_ROUND3 = {
+    "q8hl_layers0_7_f16": ("q8_0", Q8_LMH, LMH + layers_f16(0, 8)),
+    "q8hl_layers8_15_f16": ("q8_0", Q8_LMH, LMH + layers_f16(8, 16)),
+    "q8hl_layers16_23_f16": ("q8_0", Q8_LMH, LMH + layers_f16(16, 24)),
+    "q8hl_layers0_13_f16": ("q8_0", Q8_LMH, LMH + layers_f16(0, 14)),
+    "q8hl_layers14_27_f16": ("q8_0", Q8_LMH, LMH + layers_f16(14, 28)),
+    "q8hl_layers20_27_f16": ("q8_0", Q8_LMH, LMH + layers_f16(20, 28)),
+    "q8hl_layers16_27_f16": ("q8_0", Q8_LMH, LMH + layers_f16(16, 28)),
+    "q8hl_layers12_27_f16": ("q8_0", Q8_LMH, LMH + layers_f16(12, 28)),
+    "f16layers_q6head_lmhead_f16": ("q8_0", Q8_LMH, ALL_LAYERS + LMH +
+                                     ["--tensor-type", "visual_tokenizer.head.0.weight=q6_k"]),
+    "f16layers_q5head_lmhead_f16": ("q8_0", Q8_LMH, ALL_LAYERS + LMH +
+                                     ["--tensor-type", "visual_tokenizer.head.0.weight=q5_k"]),
+    "f16layers_iq4nlhead_lmhead_f16": ("q8_0", Q8_LMH, ALL_LAYERS + LMH +
+                                        ["--tensor-type", "visual_tokenizer.head.0.weight=iq4_nl"]),
+}
 ROUND = os.environ.get("OXR_MIXED_ROUND", "1")
-RECIPES = RECIPES_ROUND2 if ROUND == "2" else RECIPES_ROUND1
+RECIPES = {"1": RECIPES_ROUND1, "2": RECIPES_ROUND2, "3": RECIPES_ROUND3}.get(ROUND, RECIPES_ROUND1)
 ORDER = ["german", "formula", "japanese", "table", "receipt"]
 STAGES = "vision.merge,visual.embeddings,llm.norm,llm.logits"
 SCRATCH = Path("/kaggle/temp/oxr")
@@ -125,7 +149,7 @@ def main(argv):
     save("setup")
 
     paths = {}
-    model_names = ["f16"] if ROUND == "2" else list(MODELS)
+    model_names = ["f16"] if ROUND in ("2", "3") else list(MODELS)
     for name in model_names:
         url, digest = MODELS[name]
         path = SCRATCH / url.rsplit("/", 1)[1]
