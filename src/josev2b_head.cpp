@@ -188,7 +188,7 @@ struct graph_builder {
 #endif
     ggml_tensor * matmul(ggml_tensor * a, ggml_tensor * b) {
         auto * out = ggml_mul_mat(ctx, a, b);
-        ggml_mul_mat_set_prec(out, GGML_PREC_F32);
+        ggml_prec_set_acc(out, GGML_PREC_F32);
         return out;
     }
     ggml_tensor * linear(const std::string & name, ggml_tensor * x, bool bias = true) {

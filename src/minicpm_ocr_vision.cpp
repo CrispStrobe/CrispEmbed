@@ -252,7 +252,7 @@ bool encode_parts(const vision_weights & w, ggml_backend_t backend, const image_
             ggml_tensor * v =
                 ggml_permute(g, ggml_reshape_4d(g, linear(g, h, l.v_w, l.v_b), hd, H, T, count), 0, 2, 1, 3);
             att = ggml_flash_attn_ext(g, q, k, v, nullptr, scale, 0.0f, 0.0f);
-            ggml_flash_attn_ext_set_prec(att, GGML_PREC_F32);
+            ggml_prec_set_acc(att, GGML_PREC_F32);
         } else {
             ggml_tensor * v =
                 ggml_cont(g, ggml_permute(g, ggml_reshape_4d(g, linear(g, h, l.v_w, l.v_b), hd, H, T, count), 1, 2, 0,

@@ -2285,7 +2285,7 @@ static ggml_cgraph * build_ds_decode_step_graph(ds_ocr2_ctx & ctx, ggml_context 
             // flash_attn_ext already returns [hd, nh, T] — reshape straight, and
             // never append a trailing permute(0,2,1,3).
             attn = ggml_flash_attn_ext(g, Q, Kfull, Vfull, kv_mask, attn_scale, 0.0f, 0.0f);
-            ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32);
+            ggml_prec_set_acc(attn, GGML_PREC_F32);
             attn = ggml_reshape_2d(g, attn, D, 1);
         } else {
             // Same manual masked attention the legacy path uses by default.

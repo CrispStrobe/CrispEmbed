@@ -89,7 +89,7 @@ static int run(int argc, char ** argv) {
     auto norm = keep("norm", ggml_mul(g, ggml_rms_norm(g, tensor("input"), 1e-6f), tensor("norm_w")));
     auto multiply = [&](ggml_tensor * weight, ggml_tensor * input) {
         auto * result = ggml_mul_mat(g, weight, input);
-        ggml_mul_mat_set_prec(result, GGML_PREC_F32);
+        ggml_prec_set_acc(result, GGML_PREC_F32);
         return result;
     };
     auto gate = keep("gate", ggml_add(g, multiply(tensor("gate_w"), norm), tensor("gate_b")));

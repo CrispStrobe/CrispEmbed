@@ -121,10 +121,10 @@ ggml_tensor * model_matmul_impl(context & ctx, ggml_context * g, ggml_tensor * w
         // the PREC_F32 int8 activation pre-quantization / mul_mv_ext route.
         // Must equal GGML_METAL_MUL_MAT_PREC_F32_HP in ggml-metal-ops.h.
         constexpr int32_t kMetalMulMatPrecF32Hp = 0x48500001;
-        ggml_mul_mat_set_prec(result, GGML_PREC_F32);
+        ggml_prec_set_acc(result, GGML_PREC_F32);
         result->op_params[1] = kMetalMulMatPrecF32Hp;
     } else if (ctx.is_teleocr) {
-        ggml_mul_mat_set_prec(result, GGML_PREC_F32);
+        ggml_prec_set_acc(result, GGML_PREC_F32);
     }
     return result;
 }
@@ -168,7 +168,7 @@ void stage_dump_tensor(const context & ctx, ggml_cgraph * graph, const char * te
 }
 
 void set_attention_prec(const context & ctx, ggml_tensor * attention) {
-    if (!ctx.metal_native_fa) ggml_flash_attn_ext_set_prec(attention, GGML_PREC_F32);
+    if (!ctx.metal_native_fa) ggml_prec_set_acc(attention, GGML_PREC_F32);
 }
 
 bool backend_is_metal(ggml_backend_t backend) {
@@ -1303,11 +1303,11 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
                     // patches), and flash's reduced K/V precision moved a
                     // Qwen2.5-VL page's merger output to cosine 0.993.
                     ggml_tensor * kq = ggml_mul_mat(g, kw, qw); // len_k, len_q, heads, windows
-                    ggml_mul_mat_set_prec(kq, GGML_PREC_F32);
+                    ggml_prec_set_acc(kq, GGML_PREC_F32);
                     kq = ggml_soft_max_ext(g, kq, nullptr, attn_scale, 0.0f);
                     ggml_tensor * vt = ggml_cont(g, ggml_permute(g, vw, 1, 0, 2, 3)); // len, hd, heads, windows
                     a = ggml_mul_mat(g, vt, kq);                                      // hd, len_q, heads, windows
-                    ggml_mul_mat_set_prec(a, GGML_PREC_F32);
+                    ggml_prec_set_acc(a, GGML_PREC_F32);
                     a = ggml_cont(g, ggml_permute(g, a, 0, 2, 1, 3)); // hd, heads, len, windows
                 }
                 a = ggml_reshape_2d(g, a, H, group.second->ne[0]);

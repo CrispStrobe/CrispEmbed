@@ -119,7 +119,7 @@ inline bool lighton4b_physical_matmul(const std::vector<ggml_tensor *> & matrice
             weight->data = source->data;
         }
         auto * result = ggml_mul_mat(ctx.get(), weight, input);
-        ggml_mul_mat_set_prec(result, GGML_PREC_F32);
+        ggml_prec_set_acc(result, GGML_PREC_F32);
         ggml_build_forward_expand(graph, result);
         results.push_back(result);
     }

@@ -149,6 +149,12 @@ quantized files choose a different token at a single decode step (first differin
 activation quantization (the integer mat-vec quantizes the single-row activation to Q8_0 blocks),
 not the vision tower. The opt-in F32-activation decode A/B is still open.
 
+Physical Tesla T4 Vulkan A/B (19 December 2026, driver 580.82.07, EGL ICD): with
+CrispEmbed `6759193f3`, all three files produced 1024-token non-EOS garbage on the pinned
+`772cf744` baseline for German and formula (`formula` CER 81.6/84.8/105.5 against the prior
+CUDA F16 reference text), while `e2ce8d48` decoded the formula exactly for all three (22
+tokens, EOS, CER 0) and valid German to EOS (403/404 tokens). [Receipt](tests/results/vlm-runtime-unified-vulkan-ab-crispembed-20261219.json) [Details](unified-vulkan-ab.md)
+
 ## GOT-OCR2 (research licence)
 
 Receipts under `tests/results/got-ocr2-f16/`. Licence: Tongyi Qianwen RESEARCH LICENSE —
@@ -189,6 +195,15 @@ Receipts `tests/results/unlimited-ocr2/trial.json`, `verify-text-v2.json`,
 The 7 November republish embeds the 831 added tokenizer pieces in the GGUF metadata, so the F16/Q8_0
 whole-file SHAs differ from the earlier Hub commit while the tensor data hashes are identical. The
 older `unlimited-ocr2*` aliases stay pinned to the earlier commit.
+
+Physical Tesla T4 Vulkan A/B (19 December 2026, driver 580.82.07, EGL ICD) on `paragraphs` and
+`table`: `772cf744` and `e2ce8d48` produced identical token IDs and decoded text per precision.
+Q8_0-sh16 `paragraphs` was exact against the frozen reference (IDs and text); its `table`
+box-coordinate divergence remained at token 7 (body text equal, CER 0.0062). Q4_K_MIX body text
+was equal after stripping boxes on both pages (first raw divergence 30/10; raw CER
+0.0068/0.0021). Cross-arm forced-prefill logits min cosine was 0.993832/0.994121 (mean 0.9999,
+max abs 1.587/1.811). [Receipt](tests/results/vlm-runtime-unified-vulkan-ab-crispembed-20261219.json)
+[Details](unified-vulkan-ab.md)
 
 ## TeleOCR
 

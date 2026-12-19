@@ -104,7 +104,7 @@ struct ggml_pipeline::impl {
     }
     ggml_tensor * mm(ggml_context * g, const ggml_tensor * weight, ggml_tensor * x) const {
         ggml_tensor * y = ggml_mul_mat(g, dev(weight), x);
-        ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+        ggml_prec_set_acc(y, GGML_PREC_F32);
         return y;
     }
     void set_threads() const {
@@ -426,10 +426,10 @@ bool ggml_pipeline::vision(const float * patches, int tokens, const std::vector<
         ggml_tensor * k = ggml_cont(g, ggml_permute(g, rotate(part(1)), 0, 2, 1, 3)); // [d, N, heads]
         ggml_tensor * vt = ggml_cont(g, ggml_permute(g, part(2), 1, 2, 0, 3));        // [N, d, heads]
         ggml_tensor * kq = ggml_mul_mat(g, k, q);                                     // [N, N, heads]
-        ggml_mul_mat_set_prec(kq, GGML_PREC_F32);
+        ggml_prec_set_acc(kq, GGML_PREC_F32);
         kq = ggml_soft_max_ext(g, kq, mask, scale, 0.0f);
         ggml_tensor * o = ggml_mul_mat(g, vt, kq); // [d, N, heads]
-        ggml_mul_mat_set_prec(o, GGML_PREC_F32);
+        ggml_prec_set_acc(o, GGML_PREC_F32);
         o = ggml_reshape_2d(g, ggml_cont(g, ggml_permute(g, o, 0, 2, 1, 3)), V, N);
         x = ggml_add(g, x, linear(l.out, s.out_b, o));
         ggml_tensor * up = linear(l.up, s.up_b, layer_norm(x, s.n2, s.n2b));
@@ -521,11 +521,11 @@ bool ggml_pipeline::forward(const float * hidden, int tokens, const float * posi
             ggml_tensor * vall = ggml_view_3d(g, s.values, d, Lk, kh, row, plane, 0);
             ggml_tensor * q = ggml_cont(g, ggml_permute(g, qr, 0, 2, 1, 3)); // [d, T, qh]
             ggml_tensor * kq = ggml_mul_mat(g, kall, q);                     // [Lk, T, qh]; GQA broadcast
-            ggml_mul_mat_set_prec(kq, GGML_PREC_F32);
+            ggml_prec_set_acc(kq, GGML_PREC_F32);
             kq = ggml_soft_max_ext(g, kq, mask, scale, 0.0f);
             ggml_tensor * vt = ggml_cont(g, ggml_permute(g, vall, 1, 0, 2, 3)); // [Lk, d, kh]
             ggml_tensor * o = ggml_mul_mat(g, vt, kq);                          // [d, T, qh]
-            ggml_mul_mat_set_prec(o, GGML_PREC_F32);
+            ggml_prec_set_acc(o, GGML_PREC_F32);
             o = ggml_cont(g, ggml_permute(g, o, 0, 2, 1, 3));             // [d, qh, T]
             ggml_tensor * pooled = ggml_mul(g, o, ggml_sigmoid(g, gate)); // MQ:689
             mixed = p.mm(g, a.out, ggml_reshape_2d(g, pooled, qh * d, T));

@@ -1,0 +1,887 @@
+{
+ "schema": "crispasr.vulkan-unified-ab.v1",
+ "date": "2026-12-19",
+ "execution": {
+  "gpu": "Tesla T4",
+  "driver_version": "580.82.07",
+  "graphics_loader": "NVIDIA EGL/GLX ICD",
+  "host": "Colab GPU",
+  "runner": "colab exec -s ca-unified-vk-ab --gpu T4",
+  "date": "2026-12-19",
+  "crispembed_note": "Baseline ggml is CrispASR's pinned b2c04a75; sync/upstream-v0.17 772cf744 predates ggml_prec_set_acc/ggml_backend_tensor_copy_n used by CrispASR origin/main and is not directly source-compatible.",
+  "source_commit": "b07606245b99abe52c0866e03e99760e4df1413e",
+  "ggml_base": "b2c04a757044b418009c9ec7b36485429f0b714e",
+  "ggml_unified": "e2ce8d48ffee6238a5e6f60628f6ccc64c19596a"
+ },
+ "crispasr_source": "b07606245b99abe52c0866e03e99760e4df1413e",
+ "artifacts": {
+  "mini_q8": {
+   "file": "mini-bs-roformer-q8_0.gguf",
+   "sha256": "273e58a716224b38b722cd85000a8a533e2f2281ef5939cfced6bb513e713aa3",
+   "bytes": 52675360,
+   "url": "https://huggingface.co/cstr/mini-bs-roformer-GGUF/resolve/919fed2376680efd1bcdd917cc44e19c3bcfd3a0/mini-bs-roformer-q8_0.gguf"
+  },
+  "mini_q4k": {
+   "file": "mini-bs-roformer-q4_k.gguf",
+   "sha256": "595021e32765a0b4adb158c3d33368c5751e25af7fbfb4597a22d4bc305b8741",
+   "bytes": 38519584,
+   "url": "https://huggingface.co/cstr/mini-bs-roformer-GGUF/resolve/919fed2376680efd1bcdd917cc44e19c3bcfd3a0/mini-bs-roformer-q4_k.gguf"
+  },
+  "voice_q8": {
+   "file": "voice-isolator-q8_0.gguf",
+   "sha256": "6cc1d2e15a510028319fd1dda722bd1d3a2f64baec82255bfddf9d2062818711",
+   "bytes": 114165056,
+   "url": "https://huggingface.co/cstr/inworld-voice-isolator-GGUF/resolve/c39fed591701e6b2ed4bbf4973b308d66c15d382/voice-isolator-q8_0.gguf"
+  },
+  "voice_f16": {
+   "file": "voice-isolator-f16.gguf",
+   "sha256": "7a7956654aebcc9b4d1c3e5b7c26c96204b3966a74f18f30bd403782d949b7ab",
+   "bytes": 129092896,
+   "url": "https://huggingface.co/cstr/inworld-voice-isolator-GGUF/resolve/c39fed591701e6b2ed4bbf4973b308d66c15d382/voice-isolator-f16.gguf"
+  },
+  "cohere_q8": {
+   "file": "cohere-transcribe-2-nano-q8_0.gguf",
+   "sha256": "190d17c4cc5eb57cea55d4b8dae41ec1c033c6f7e8a7bd1efcd526d0cc4e9037",
+   "bytes": 504498240,
+   "url": "https://huggingface.co/cstr/cohere-transcribe-2.0-nano-GGUF/resolve/e6ea048e799a67d0d41085ccb48d72f34a6aaecb/cohere-transcribe-2-nano-q8_0.gguf"
+  }
+ },
+ "builds": {
+  "base": {
+   "ggml_commit": "b2c04a757044b418009c9ec7b36485429f0b714e",
+   "build_elapsed_s": 1803.8,
+   "binary": {
+    "path": "<scratch>/build-base/bin/crispasr",
+    "sha256": "65275881d7e74ac708419d56e347d332f9a77a3ba7ad3456d403a99002288dec",
+    "bytes": 5716952
+   }
+  },
+  "unified": {
+   "ggml_commit": "e2ce8d48ffee6238a5e6f60628f6ccc64c19596a",
+   "build_elapsed_s": 1775.0,
+   "binary": {
+    "path": "<scratch>/build-unified/bin/crispasr",
+    "sha256": "1be2fb86bb98bd488aa5c39c5aa0745b5f62069b9100f3696662b532fb1f5f28",
+    "bytes": 5716952
+   }
+  }
+ },
+ "cases": {
+  "mini_bs": {
+   "mini_q8": {
+    "base": {
+     "run": {
+      "returncode": 1,
+      "elapsed_s": 9.668,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 1049
+     },
+     "stdout": "",
+     "stderr_tail": "crispasr 0.8.60 (git b0760624, Release) [backends: cpu,vulkan]\nggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\nmini_bs_roformer: backend=Vulkan0 threads=4 precision=Q8_0 mixed compute=GPU-ggml/F32-accum-ops attention=flash-GQA decoder=shared-affine\nmini_bs_roformer: separation failed: nonfinite separated waveform\ncrispasr: --separate failed on '<scratch>/asr-base/samples/jfk.wav'\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0",
+      "mini_bs_roformer: backend=Vulkan0 threads=4 precision=Q8_0 mixed compute=GPU-ggml/F32-accum-ops attention=flash-GQA decoder=shared-affine"
+     ],
+     "log": "mini_bs-mini_q8-base.log",
+     "argv": [
+      "<scratch>/build-base/bin/crispasr",
+      "--separate",
+      "--backend",
+      "mini-bs-roformer",
+      "-m",
+      "<scratch>/models/mini-bs-roformer-q8_0.gguf",
+      "-f",
+      "<scratch>/asr-base/samples/jfk.wav",
+      "--sep-output-dir",
+      "<scratch>/out/mini_bs-mini_q8-base",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4"
+     ],
+     "files": {}
+    },
+    "unified": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 7.709,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 997
+     },
+     "stdout": "",
+     "stderr_tail": "crispasr 0.8.60 (git b0760624, Release) [backends: cpu,vulkan]\nggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\nmini_bs_roformer: backend=Vulkan0 threads=4 precision=Q8_0 mixed compute=GPU-ggml/F32-accum-ops attention=flash-GQA decoder=shared-affine\ncrispasr: wrote <scratch>/out/mini_bs-mini_q8-unified/jfk_bass.wav (2 ch x 485100 @ 44100 Hz)\ncrispasr: wrote <scratch>/out/mini_bs-mini_q8-unified/jfk_drums.wav (2 ch x 485100 @ 44100 Hz)\ncrispasr: wrote <scratch>/out/mini_bs-mini_q8-unified/jfk_other.wav (2 ch x 485100 @ 44100 Hz)\ncrispasr: wrote <scratch>/out/mini_bs-mini_q8-unified/jfk_vocals.wav (2 ch x 485100 @ 44100 Hz)\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0",
+      "mini_bs_roformer: backend=Vulkan0 threads=4 precision=Q8_0 mixed compute=GPU-ggml/F32-accum-ops attention=flash-GQA decoder=shared-affine"
+     ],
+     "log": "mini_bs-mini_q8-unified.log",
+     "argv": [
+      "<scratch>/build-unified/bin/crispasr",
+      "--separate",
+      "--backend",
+      "mini-bs-roformer",
+      "-m",
+      "<scratch>/models/mini-bs-roformer-q8_0.gguf",
+      "-f",
+      "<scratch>/asr-unified/samples/jfk.wav",
+      "--sep-output-dir",
+      "<scratch>/out/mini_bs-mini_q8-unified",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4"
+     ],
+     "files": {
+      "jfk_bass.wav": {
+       "bytes": 1940444,
+       "sha256": "b1e4c0f8559fdae04c1e05eecab679612f61236da2f13ae9bf66f76191929c47",
+       "audio_format": 1,
+       "channels": 2,
+       "rate": 44100,
+       "bits": 16,
+       "samples": 970200,
+       "rms": 1.9474033216790945e-05,
+       "max_abs": 0.000244140625,
+       "duration_s": 22.0
+      },
+      "jfk_drums.wav": {
+       "bytes": 1940444,
+       "sha256": "3dfb750e35c344bbc034a42d1702eff3baa9aaec550ca0bdbd4460ba8c09e313",
+       "audio_format": 1,
+       "channels": 2,
+       "rate": 44100,
+       "bits": 16,
+       "samples": 970200,
+       "rms": 1.7526468597572756e-07,
+       "max_abs": 3.0517578125e-05,
+       "duration_s": 22.0
+      },
+      "jfk_other.wav": {
+       "bytes": 1940444,
+       "sha256": "7958672f85f2cd6047822a636f580e8a2e432b9c1bdeaf1e5523ae6de56d5692",
+       "audio_format": 1,
+       "channels": 2,
+       "rate": 44100,
+       "bits": 16,
+       "samples": 970200,
+       "rms": 4.775761696996775e-06,
+       "max_abs": 6.103515625e-05,
+       "duration_s": 22.0
+      },
+      "jfk_vocals.wav": {
+       "bytes": 1940444,
+       "sha256": "3daa5d10dd01d28ea1eb8c2c600333a80c30e4f4481ec005931d275a74a40af3",
+       "audio_format": 1,
+       "channels": 2,
+       "rate": 44100,
+       "bits": 16,
+       "samples": 970200,
+       "rms": 0.14174838723866756,
+       "max_abs": 0.7825927734375,
+       "duration_s": 22.0
+      }
+     }
+    }
+   },
+   "mini_q4k": {
+    "base": {
+     "run": {
+      "returncode": 1,
+      "elapsed_s": 2.849,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 1036
+     },
+     "stdout": "",
+     "stderr_tail": "crispasr 0.8.60 (git b0760624, Release) [backends: cpu,vulkan]\nggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\nmini_bs_roformer: backend=Vulkan0 threads=4 precision=Q4_K mixed compute=GPU-ggml/F32-accum-ops attention=flash-GQA decoder=shared-affine\nmini_bs_roformer: separation failed: nonfinite separated waveform\ncrispasr: --separate failed on '<scratch>/asr-base/samples/jfk.wav'\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0",
+      "mini_bs_roformer: backend=Vulkan0 threads=4 precision=Q4_K mixed compute=GPU-ggml/F32-accum-ops attention=flash-GQA decoder=shared-affine"
+     ],
+     "log": "mini_bs-mini_q4k-base.log",
+     "argv": [
+      "<scratch>/build-base/bin/crispasr",
+      "--separate",
+      "--backend",
+      "mini-bs-roformer",
+      "-m",
+      "<scratch>/models/mini-bs-roformer-q4_k.gguf",
+      "-f",
+      "<scratch>/asr-base/samples/jfk.wav",
+      "--sep-output-dir",
+      "<scratch>/out/mini_bs-mini_q4k-base",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4"
+     ],
+     "files": {}
+    },
+    "unified": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 4.281,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 982
+     },
+     "stdout": "",
+     "stderr_tail": "crispasr 0.8.60 (git b0760624, Release) [backends: cpu,vulkan]\nggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\nmini_bs_roformer: backend=Vulkan0 threads=4 precision=Q4_K mixed compute=GPU-ggml/F32-accum-ops attention=flash-GQA decoder=shared-affine\ncrispasr: wrote <scratch>/out/mini_bs-mini_q4k-unified/jfk_bass.wav (2 ch x 485100 @ 44100 Hz)\ncrispasr: wrote <scratch>/out/mini_bs-mini_q4k-unified/jfk_drums.wav (2 ch x 485100 @ 44100 Hz)\ncrispasr: wrote <scratch>/out/mini_bs-mini_q4k-unified/jfk_other.wav (2 ch x 485100 @ 44100 Hz)\ncrispasr: wrote <scratch>/out/mini_bs-mini_q4k-unified/jfk_vocals.wav (2 ch x 485100 @ 44100 Hz)\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0",
+      "mini_bs_roformer: backend=Vulkan0 threads=4 precision=Q4_K mixed compute=GPU-ggml/F32-accum-ops attention=flash-GQA decoder=shared-affine"
+     ],
+     "log": "mini_bs-mini_q4k-unified.log",
+     "argv": [
+      "<scratch>/build-unified/bin/crispasr",
+      "--separate",
+      "--backend",
+      "mini-bs-roformer",
+      "-m",
+      "<scratch>/models/mini-bs-roformer-q4_k.gguf",
+      "-f",
+      "<scratch>/asr-unified/samples/jfk.wav",
+      "--sep-output-dir",
+      "<scratch>/out/mini_bs-mini_q4k-unified",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4"
+     ],
+     "files": {
+      "jfk_bass.wav": {
+       "bytes": 1940444,
+       "sha256": "e92c0b98594810d94a87e9485175029e365d98ba12262816dd5e41be539ed404",
+       "audio_format": 1,
+       "channels": 2,
+       "rate": 44100,
+       "bits": 16,
+       "samples": 970200,
+       "rms": 2.0161200842683307e-05,
+       "max_abs": 0.000244140625,
+       "duration_s": 22.0
+      },
+      "jfk_drums.wav": {
+       "bytes": 1940444,
+       "sha256": "cec790ea67c66f0d7f72f478d40d8f5286dfd32f85cf77ae900e7e720f684713",
+       "audio_format": 1,
+       "channels": 2,
+       "rate": 44100,
+       "bits": 16,
+       "samples": 970200,
+       "rms": 1.6394510173042406e-07,
+       "max_abs": 3.0517578125e-05,
+       "duration_s": 22.0
+      },
+      "jfk_other.wav": {
+       "bytes": 1940444,
+       "sha256": "98d3b7dd7b33cf6abecf1b9442e62566afe1967e4353cc19f1e6b341d330ee46",
+       "audio_format": 1,
+       "channels": 2,
+       "rate": 44100,
+       "bits": 16,
+       "samples": 970200,
+       "rms": 2.0551606131026423e-07,
+       "max_abs": 3.0517578125e-05,
+       "duration_s": 22.0
+      },
+      "jfk_vocals.wav": {
+       "bytes": 1940444,
+       "sha256": "d8c2938ba0bc727b79295bb1782bfacb96720317b720cb0d54f382cc3ea15602",
+       "audio_format": 1,
+       "channels": 2,
+       "rate": 44100,
+       "bits": 16,
+       "samples": 970200,
+       "rms": 0.14165963921173294,
+       "max_abs": 0.782135009765625,
+       "duration_s": 22.0
+      }
+     }
+    }
+   }
+  },
+  "voice_isolator": {
+   "voice_q8": {
+    "base": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 139.054,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 340
+     },
+     "stdout": "",
+     "stderr_tail": "crispasr 0.8.60 (git b0760624, Release) [backends: cpu,vulkan]\nggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\nvoice_isolator: offline backend=Vulkan0 threads=4 weights=q8_0 look-ahead=0 frames\ncrispasr: wrote <scratch>/out/voice_isolator-voice_q8-base/jfk_voice.wav (1 ch x 528000 @ 48000 Hz)\ncrispasr: wrote <scratch>/out/voice_isolator-voice_q8-base/jfk_background.wav (1 ch x 528000 @ 48000 Hz)\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0",
+      "voice_isolator: offline backend=Vulkan0 threads=4 weights=q8_0 look-ahead=0 frames"
+     ],
+     "log": "voice_isolator-voice_q8-base.log",
+     "argv": [
+      "<scratch>/build-base/bin/crispasr",
+      "--separate",
+      "--backend",
+      "voice-isolator",
+      "-m",
+      "<scratch>/models/voice-isolator-q8_0.gguf",
+      "-f",
+      "<scratch>/asr-base/samples/jfk.wav",
+      "--sep-output-dir",
+      "<scratch>/out/voice_isolator-voice_q8-base",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4"
+     ],
+     "files": {
+      "jfk_background.wav": {
+       "bytes": 1056044,
+       "sha256": "1d0900ba075a8f5c69d0531e5fe5ca262fede52ebc8872e27e8fb8e6e7b28eda",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.11292135263678289,
+       "max_abs": 0.909088134765625,
+       "duration_s": 11.0
+      },
+      "jfk_voice.wav": {
+       "bytes": 1056044,
+       "sha256": "86003945d7bc09cdc67b5b68364a8082c1e298ef414c00db141e2fb4419e0b76",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.13193046911954204,
+       "max_abs": 0.76873779296875,
+       "duration_s": 11.0
+      }
+     }
+    },
+    "unified": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 132.45,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 340
+     },
+     "stdout": "",
+     "stderr_tail": "crispasr 0.8.60 (git b0760624, Release) [backends: cpu,vulkan]\nggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\nvoice_isolator: offline backend=Vulkan0 threads=4 weights=q8_0 look-ahead=0 frames\ncrispasr: wrote <scratch>/out/voice_isolator-voice_q8-unified/jfk_voice.wav (1 ch x 528000 @ 48000 Hz)\ncrispasr: wrote <scratch>/out/voice_isolator-voice_q8-unified/jfk_background.wav (1 ch x 528000 @ 48000 Hz)\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0",
+      "voice_isolator: offline backend=Vulkan0 threads=4 weights=q8_0 look-ahead=0 frames"
+     ],
+     "log": "voice_isolator-voice_q8-unified.log",
+     "argv": [
+      "<scratch>/build-unified/bin/crispasr",
+      "--separate",
+      "--backend",
+      "voice-isolator",
+      "-m",
+      "<scratch>/models/voice-isolator-q8_0.gguf",
+      "-f",
+      "<scratch>/asr-unified/samples/jfk.wav",
+      "--sep-output-dir",
+      "<scratch>/out/voice_isolator-voice_q8-unified",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4"
+     ],
+     "files": {
+      "jfk_background.wav": {
+       "bytes": 1056044,
+       "sha256": "1d3ac9acfa23cdf42a090a3e9a2a25427a69d5e28d10605762bfc7bb166adb81",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.11289388053827222,
+       "max_abs": 0.909088134765625,
+       "duration_s": 11.0
+      },
+      "jfk_voice.wav": {
+       "bytes": 1056044,
+       "sha256": "28f744df14ab352396d75e02d78a16231130f634ed691c77e3656e104e9add98",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.1319251834688652,
+       "max_abs": 0.7685546875,
+       "duration_s": 11.0
+      }
+     }
+    }
+   },
+   "voice_f16": {
+    "base": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 136.782,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 332
+     },
+     "stdout": "",
+     "stderr_tail": "crispasr 0.8.60 (git b0760624, Release) [backends: cpu,vulkan]\nggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\nvoice_isolator: offline backend=Vulkan0 threads=4 weights=f16 look-ahead=0 frames\ncrispasr: wrote <scratch>/out/voice_isolator-voice_f16-base/jfk_voice.wav (1 ch x 528000 @ 48000 Hz)\ncrispasr: wrote <scratch>/out/voice_isolator-voice_f16-base/jfk_background.wav (1 ch x 528000 @ 48000 Hz)\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0",
+      "voice_isolator: offline backend=Vulkan0 threads=4 weights=f16 look-ahead=0 frames"
+     ],
+     "log": "voice_isolator-voice_f16-base.log",
+     "argv": [
+      "<scratch>/build-base/bin/crispasr",
+      "--separate",
+      "--backend",
+      "voice-isolator",
+      "-m",
+      "<scratch>/models/voice-isolator-f16.gguf",
+      "-f",
+      "<scratch>/asr-base/samples/jfk.wav",
+      "--sep-output-dir",
+      "<scratch>/out/voice_isolator-voice_f16-base",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4"
+     ],
+     "files": {
+      "jfk_background.wav": {
+       "bytes": 1056044,
+       "sha256": "a9e61a8caa3dba1ebe3898486adf472d392c691b0e7ca5ad336b7366a2c23d4c",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.11339319309912227,
+       "max_abs": 0.911529541015625,
+       "duration_s": 11.0
+      },
+      "jfk_voice.wav": {
+       "bytes": 1056044,
+       "sha256": "788f1a157c77746cb9558e1e7fc69dc1c4b8402ff5df2465f0fdfa7ef81ab295",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.13215110930898233,
+       "max_abs": 0.76971435546875,
+       "duration_s": 11.0
+      }
+     }
+    },
+    "unified": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 131.783,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 326
+     },
+     "stdout": "",
+     "stderr_tail": "crispasr 0.8.60 (git b0760624, Release) [backends: cpu,vulkan]\nggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\nvoice_isolator: offline backend=Vulkan0 threads=4 weights=f16 look-ahead=0 frames\ncrispasr: wrote <scratch>/out/voice_isolator-voice_f16-unified/jfk_voice.wav (1 ch x 528000 @ 48000 Hz)\ncrispasr: wrote <scratch>/out/voice_isolator-voice_f16-unified/jfk_background.wav (1 ch x 528000 @ 48000 Hz)\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0",
+      "voice_isolator: offline backend=Vulkan0 threads=4 weights=f16 look-ahead=0 frames"
+     ],
+     "log": "voice_isolator-voice_f16-unified.log",
+     "argv": [
+      "<scratch>/build-unified/bin/crispasr",
+      "--separate",
+      "--backend",
+      "voice-isolator",
+      "-m",
+      "<scratch>/models/voice-isolator-f16.gguf",
+      "-f",
+      "<scratch>/asr-unified/samples/jfk.wav",
+      "--sep-output-dir",
+      "<scratch>/out/voice_isolator-voice_f16-unified",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4"
+     ],
+     "files": {
+      "jfk_background.wav": {
+       "bytes": 1056044,
+       "sha256": "b1d18a9491068600b125b68acd36e75a39dc2186c2b69cc98930fb6eb3e9c180",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.11323043119617597,
+       "max_abs": 0.911041259765625,
+       "duration_s": 11.0
+      },
+      "jfk_voice.wav": {
+       "bytes": 1056044,
+       "sha256": "608e6e010a2d8bd5dc14419a1a2672a72f1035ab672cd9d87eaa08820c5ff922",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.13212842488618906,
+       "max_abs": 0.769256591796875,
+       "duration_s": 11.0
+      }
+     }
+    }
+   }
+  },
+  "cohere_v2": {
+   "q8_default": {
+    "base": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 2.383,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 653
+     },
+     "stdout": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
+     "stderr_tail": "ggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0"
+     ],
+     "log": "cohere_v2-q8_default-base.log",
+     "argv": [
+      "<scratch>/build-base/bin/crispasr",
+      "--backend",
+      "cohere_v2",
+      "-m",
+      "<scratch>/models/cohere-transcribe-2-nano-q8_0.gguf",
+      "-f",
+      "<scratch>/asr-base/samples/jfk.wav",
+      "-l",
+      "en",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4",
+      "-np",
+      "-nt"
+     ],
+     "files": {}
+    },
+    "unified": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 1.859,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 644
+     },
+     "stdout": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
+     "stderr_tail": "ggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0"
+     ],
+     "log": "cohere_v2-q8_default-unified.log",
+     "argv": [
+      "<scratch>/build-unified/bin/crispasr",
+      "--backend",
+      "cohere_v2",
+      "-m",
+      "<scratch>/models/cohere-transcribe-2-nano-q8_0.gguf",
+      "-f",
+      "<scratch>/asr-unified/samples/jfk.wav",
+      "-l",
+      "en",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4",
+      "-np",
+      "-nt"
+     ],
+     "files": {}
+    }
+   },
+   "q8_matmul_f32": {
+    "base": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 0.931,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 497
+     },
+     "stdout": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
+     "stderr_tail": "ggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0"
+     ],
+     "log": "cohere_v2-q8_matmul_f32-base.log",
+     "argv": [
+      "<scratch>/build-base/bin/crispasr",
+      "--backend",
+      "cohere_v2",
+      "-m",
+      "<scratch>/models/cohere-transcribe-2-nano-q8_0.gguf",
+      "-f",
+      "<scratch>/asr-base/samples/jfk.wav",
+      "-l",
+      "en",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4",
+      "-np",
+      "-nt"
+     ],
+     "files": {}
+    },
+    "unified": {
+     "run": {
+      "returncode": 0,
+      "elapsed_s": 0.887,
+      "gpu_baseline_mib": 0,
+      "gpu_peak_sampled_mib": 638
+     },
+     "stdout": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
+     "stderr_tail": "ggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Tesla T4 (NVIDIA) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 0 | matrix cores: KHR_coopmat\ncrispasr_init_gpu_backend: using preferred GPU backend: Vulkan0\n",
+     "backend_lines": [
+      "ggml_vulkan: Found 1 Vulkan devices:",
+      "crispasr_init_gpu_backend: using preferred GPU backend: Vulkan0"
+     ],
+     "log": "cohere_v2-q8_matmul_f32-unified.log",
+     "argv": [
+      "<scratch>/build-unified/bin/crispasr",
+      "--backend",
+      "cohere_v2",
+      "-m",
+      "<scratch>/models/cohere-transcribe-2-nano-q8_0.gguf",
+      "-f",
+      "<scratch>/asr-unified/samples/jfk.wav",
+      "-l",
+      "en",
+      "--gpu-backend",
+      "vulkan",
+      "-t",
+      "4",
+      "-np",
+      "-nt"
+     ],
+     "files": {}
+    }
+   }
+  }
+ },
+ "comparisons": {
+  "mini_bs": {
+   "mini_q8": {
+    "base_returncode": 1,
+    "unified_returncode": 0,
+    "base_failure": "separation failed: nonfinite separated waveform",
+    "unified_files": [
+     "jfk_bass.wav",
+     "jfk_drums.wav",
+     "jfk_other.wav",
+     "jfk_vocals.wav"
+    ],
+    "base_elapsed_s": 9.668,
+    "unified_elapsed_s": 7.709,
+    "base_gpu_peak_sampled_mib": 1049,
+    "unified_gpu_peak_sampled_mib": 997
+   },
+   "mini_q4k": {
+    "base_returncode": 1,
+    "unified_returncode": 0,
+    "base_failure": "separation failed: nonfinite separated waveform",
+    "unified_files": [
+     "jfk_bass.wav",
+     "jfk_drums.wav",
+     "jfk_other.wav",
+     "jfk_vocals.wav"
+    ],
+    "base_elapsed_s": 2.849,
+    "unified_elapsed_s": 4.281,
+    "base_gpu_peak_sampled_mib": 1036,
+    "unified_gpu_peak_sampled_mib": 982
+   }
+  },
+  "voice_isolator": {
+   "voice_q8": {
+    "returncodes_equal": true,
+    "files": {
+     "jfk_background.wav": {
+      "a": {
+       "bytes": 1056044,
+       "sha256": "1d0900ba075a8f5c69d0531e5fe5ca262fede52ebc8872e27e8fb8e6e7b28eda",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.11292135263678289,
+       "max_abs": 0.909088134765625,
+       "duration_s": 11.0
+      },
+      "b": {
+       "bytes": 1056044,
+       "sha256": "1d3ac9acfa23cdf42a090a3e9a2a25427a69d5e28d10605762bfc7bb166adb81",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.11289388053827222,
+       "max_abs": 0.909088134765625,
+       "duration_s": 11.0
+      },
+      "bytes_equal": true,
+      "sha_equal": false,
+      "samples_equal": true,
+      "max_abs_diff": 0.00213623046875,
+      "rms_diff": 0.00021151667599339635,
+      "cosine": 0.9999982748611334
+     },
+     "jfk_voice.wav": {
+      "a": {
+       "bytes": 1056044,
+       "sha256": "86003945d7bc09cdc67b5b68364a8082c1e298ef414c00db141e2fb4419e0b76",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.13193046911954204,
+       "max_abs": 0.76873779296875,
+       "duration_s": 11.0
+      },
+      "b": {
+       "bytes": 1056044,
+       "sha256": "28f744df14ab352396d75e02d78a16231130f634ed691c77e3656e104e9add98",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.1319251834688652,
+       "max_abs": 0.7685546875,
+       "duration_s": 11.0
+      },
+      "bytes_equal": true,
+      "sha_equal": false,
+      "samples_equal": true,
+      "max_abs_diff": 0.00213623046875,
+      "rms_diff": 0.00021150354559994842,
+      "cosine": 0.9999987157156945
+     }
+    }
+   },
+   "voice_f16": {
+    "returncodes_equal": true,
+    "files": {
+     "jfk_background.wav": {
+      "a": {
+       "bytes": 1056044,
+       "sha256": "a9e61a8caa3dba1ebe3898486adf472d392c691b0e7ca5ad336b7366a2c23d4c",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.11339319309912227,
+       "max_abs": 0.911529541015625,
+       "duration_s": 11.0
+      },
+      "b": {
+       "bytes": 1056044,
+       "sha256": "b1d18a9491068600b125b68acd36e75a39dc2186c2b69cc98930fb6eb3e9c180",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.11323043119617597,
+       "max_abs": 0.911041259765625,
+       "duration_s": 11.0
+      },
+      "bytes_equal": true,
+      "sha_equal": false,
+      "samples_equal": true,
+      "max_abs_diff": 0.002685546875,
+      "rms_diff": 0.00027942306298568193,
+      "cosine": 0.9999979911379177
+     },
+     "jfk_voice.wav": {
+      "a": {
+       "bytes": 1056044,
+       "sha256": "788f1a157c77746cb9558e1e7fc69dc1c4b8402ff5df2465f0fdfa7ef81ab295",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.13215110930898233,
+       "max_abs": 0.76971435546875,
+       "duration_s": 11.0
+      },
+      "b": {
+       "bytes": 1056044,
+       "sha256": "608e6e010a2d8bd5dc14419a1a2672a72f1035ab672cd9d87eaa08820c5ff922",
+       "audio_format": 1,
+       "channels": 1,
+       "rate": 48000,
+       "bits": 16,
+       "samples": 528000,
+       "rms": 0.13212842488618906,
+       "max_abs": 0.769256591796875,
+       "duration_s": 11.0
+      },
+      "bytes_equal": true,
+      "sha_equal": false,
+      "samples_equal": true,
+      "max_abs_diff": 0.002655029296875,
+      "rms_diff": 0.0002794124545653428,
+      "cosine": 0.9999977791334602
+     }
+    }
+   }
+  },
+  "cohere_v2": {
+   "q8_default": {
+    "returncodes_equal": true,
+    "stdout_equal": true,
+    "base_returncode": 0,
+    "unified_returncode": 0,
+    "base_stdout": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
+    "unified_stdout": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n"
+   },
+   "q8_matmul_f32": {
+    "returncodes_equal": true,
+    "stdout_equal": true,
+    "base_returncode": 0,
+    "unified_returncode": 0,
+    "base_stdout": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n",
+    "unified_stdout": "And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.\n"
+   }
+  }
+ },
+ "qualification": {
+  "diagnostic_only": true,
+  "model_publication": false,
+  "default_changed": false,
+  "note": "CrispASR origin/main pinned ggml b2c04a75 (API-compatible baseline) vs candidate origin/feat/unified-crispstrobe-ops e2ce8d48; audio input samples/jfk.wav from repo."
+ },
+ "limitations": [
+  "CrispASR origin/main does not compile against sync/upstream-v0.17 772cf744 without backporting newer ggml APIs; this A/B therefore compares e2ce8d48 against CrispASR's actual pinned baseline b2c04a75.",
+  "Audio output comparisons use samples/jfk.wav (11 s mono speech duplicated to stereo for separation); real music/speech benchmark corpora were not run.",
+  "Peak GPU memory is a 0.25 s nvidia-smi sampling peak including baseline process/context memory; host RSS was not captured for CrispASR.",
+  "No published models, aliases, defaults or app pins were changed."
+ ]
+}

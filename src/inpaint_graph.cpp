@@ -50,7 +50,7 @@ ggml_tensor * image_layout(ggml_context * ctx, ggml_tensor * x, int64_t w, int64
 }
 ggml_tensor * matmul(ggml_context * ctx, ggml_tensor * a, ggml_tensor * b, bool fast = false) {
     ggml_tensor * out = ggml_mul_mat(ctx, a, b);
-    ggml_mul_mat_set_prec(out, fast ? GGML_PREC_DEFAULT : GGML_PREC_F32);
+    ggml_prec_set_acc(out, fast ? GGML_PREC_UNDEFINED : GGML_PREC_F32);
     return out;
 }
 ggml_tensor * concat_balanced(ggml_context * ctx, std::vector<ggml_tensor *> parts, int axis) {
@@ -759,7 +759,7 @@ ggml_tensor * Builder::attention(ggml_tensor * q, ggml_tensor * k, ggml_tensor *
             v = ggml_cast(ctx, v, GGML_TYPE_F16);
         }
         out = ggml_flash_attn_ext(ctx, q, k, v, nullptr, 1.0f / std::sqrt(float(dk)), 0, 0);
-        if (!fast()) ggml_flash_attn_ext_set_prec(out, GGML_PREC_F32);
+        if (!fast()) ggml_prec_set_acc(out, GGML_PREC_F32);
         // Flash returns D,H,T,B; normalize to D,T,H,B.
         out = ggml_cont(ctx, ggml_permute(ctx, out, 0, 2, 1, 3));
     } else {

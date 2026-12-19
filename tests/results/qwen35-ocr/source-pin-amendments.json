@@ -207,6 +207,18 @@
           "recorded": "2026-11-10",
           "changed_by": [],
           "reason": "clang-format (style-only, required by the lint gate) applied in the aggregate integration PR199; no semantic change"
+        },
+        {
+          "from_sha256": "cdefed141b2840363672a111ebf56def2193f0f527ea1402b3bb18d59d6d4262",
+          "to_sha256": "26040b72c64bc43d68b4d8644d676b29f35d17092753ece903d8ac09644bdc14",
+          "to_blob": "840081e8ecbfd9c144c4910957c0aae16bba4064",
+          "recorded_at_commit": "fcb572f75fa95f18bb3daba6dd2d1ab5301fb526",
+          "recorded": "2026-12-19",
+          "changed_by": [
+            "7cf6f40d3210742e69d92c1d7ca27eb0efcbe848 ggml: migrate CrispEmbed to crispstrobe-ops e2ce8d48",
+            "d8fe993ca09f693dd5c659e0d9e47ee98e1b9b02 Fix PR199 static guards, formatting and heavy-CPU workflow"
+          ],
+          "reason": "ggml crispstrobe-ops API migration (7cf6f40d3) renames ggml_mul_mat_set_prec(result, GGML_PREC_F32) to ggml_prec_set_acc(result, GGML_PREC_F32) on the same result tensor. Precision request and arithmetic selection are unchanged; no model, knob, receipt or numerical result changed."
         }
       ]
     },
@@ -485,6 +497,19 @@
             "384a7048d54ca1338f8d70ad9fc1545972cd322d unlimited-ocr2: opt-in unlimited_ocr2_q4k_v1 quantizer policy (pending round-2 measurement), CUDA kernel, policy test"
           ],
           "reason": "Explicit closed LightOn4B native-HF imatrix Q4KM-style flag requires exact unquantized source SHA and adapted248-vector profile, forces216Q4/33Q6 including tiedhead, stamps actual248 application count and validates every named type before atomic publication. Default flag-off quantizer and old recipes remain unchanged; quality not promoted and no frozen receipt rewrite."
+        },
+        {
+          "from_sha256": "12e1f1e958226a40628af46d80660b02d09cade63c40849cef0e4006aa762f47",
+          "to_sha256": "fd97e7915569cf0af494c20094b252b6eee602b257442e2cc6e02798e3441ae4",
+          "to_blob": "f2949d44a20b279ba8e565958fb2abbdaaef2000",
+          "recorded_at_commit": "fcb572f75fa95f18bb3daba6dd2d1ab5301fb526",
+          "recorded": "2026-12-19",
+          "changed_by": [
+            "0089cf530c8f028ab4f2180e26d38b0fe633333a internvl2: add selected F32-source Q8 LM-head policy clearing near-tie",
+            "a950c716ca009397bf0660fe18fbbada1465bf4d internvl2: named quantized policies, imatrix hooks and precision receipts",
+            "ad3d2aedcc4d97b86e0ef0ad433998aada35c2ba Prepare closed native-HF weighted Q4KM-style Q6-head recipe [skip ci]"
+          ],
+          "reason": "Additive default-off InternVL2 named quantizer policies (a950c716c, 0089cf530) behind CRISPEMBED_QUANTIZE_INTERNVL2_POLICY, guarded to internvl2 sources and base type. Existing qwen35_ocr policy, legacy default quantizer output and rule evaluation are unchanged; frozen receipts are not rewritten."
         }
       ]
     }

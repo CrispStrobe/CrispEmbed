@@ -874,7 +874,7 @@ static bool sd_run_llm_body(smoldocling_context * ctx, const float * embeds, int
         V_cache = ggml_permute(g, V_cache, 0, 2, 1, 3);
 
         ggml_tensor * attn = ggml_flash_attn_ext(g, Q, K_cache, V_cache, causal_mask, scale, 0.0f, 0.0f);
-        ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32);
+        ggml_prec_set_acc(attn, GGML_PREC_F32);
         // Output: [hd, n_heads, T] → [D, T]
         attn = ggml_reshape_2d(g, attn, D, T);
 
