@@ -171,9 +171,9 @@ placement from #325 are exposed in resident document results.
 
 ## Mixed-priority scheduling (19 December 2026)
 
-Source-prepared on `feat/paddle-mixed-priority-20261219` (not yet qualified on
-hosted CI or hardware). CE-TH06's fair interactive-versus-bulk policy now has
-an additive native path:
+[PR 327](https://github.com/CrispStrobe/CrispEmbed/pull/327) prepares
+mixed-priority scheduling (not yet qualified on hosted CI or hardware). CE-TH06's
+fair interactive-versus-bulk policy now has an additive native path:
 
 - `crispembed_paddle_submit` keeps the default bulk FIFO class. The new
   `crispembed_paddle_submit_priority` accepts bulk (0) or interactive (1),
