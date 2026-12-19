@@ -72,7 +72,9 @@ Read from the pinned `modeling_paddleocr_vl.py` / `image_processing_paddleocr_vl
    `LayerNorm(eps=1e-05)`; native used 1e-6. Opt-in:
    `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1`.
 7. **Decoding.** Upstream is plain greedy (`do_sample=False`, no penalties). The
-   wrapper's production default adds `no_repeat_ngram=3`; the suite measures both.
+   legacy wrapper default adds `no_repeat_ngram=3`; the upstream-profile
+   checkpoints now default to 0. The suite measures actual default and explicitly
+   forced 0, 3 and 8 separately.
 
 All three gates are default-off. Nothing has been promoted; see
 [environment variables](environment-variables.md#paddleocr-vl-original-fidelity-gates-qwen2vl_ocr).
@@ -132,9 +134,19 @@ on the fixtures and costs 2–6 % CPU; it is bundled for numerical parity
 (stage rel_rms ≤ 1e-5). Raw strict 0.002 flags on late vision layers are
 retained.
 
-Open: `no_repeat_ngram` — the long-page A/B (47208191319) favours 0 for the
-profile (n=3 receipt gold CER 0.285 vs 0.035; n=0 identical to the original on
-all eight cases); the production default stays 3 pending the owner decision; Q8_0/Q4_K against the frozen F32
+Decode policy (19 December 2026): GGUFs marked with the same
+`paddleocr_vl.runtime_profile = "upstream-1.5"` now select plain greedy
+(`no_repeat_ngram=0`) by default; legacy GGUFs keep their previous behavior.
+The explicit `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=3` override restores the
+legacy policy. The long-page A/B (47208191319) favours 0 for the profile
+(n=3 receipt gold CER 0.285 vs 0.035; n=0 identical to the original on long
+pages). The separate loop-stop and output/context bounds remain unchanged.
+The full-model suite retains forced n=3 as its own arm and gates the actual
+production default against the explicitly forced greedy output on identical
+pixels, prompt/IDs, raw text, EOS and cap. This changes neither weights nor
+the published alias. New-source hosted model replay remains pending.
+
+Open: Q8_0/Q4_K against the frozen F32
 reference; 1.8 F16 is published (run 47223724134) at
 `cstr/paddleocr-vl-1.8-GGUF@b922e8c1`, byte-identical to the qualified file
 (`fc609369…`), with registry alias `paddleocr-vl-1.8` (SHA-pinned); Q8/Q4 only

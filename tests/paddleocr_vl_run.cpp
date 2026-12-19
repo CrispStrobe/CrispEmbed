@@ -4,10 +4,9 @@
 // test-paddleocr-vl-run --model M.gguf --image I.png [--task ocr|table|formula|chart|spotting|seal]
 //                       [--max-tokens N] [--threads N] [--repeat N] [--plain-greedy 0|1]
 //
-// --plain-greedy 1 (default) disables the wrapper's no-repeat-ngram/penalties (for
-// PaddleOCR-VL via CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0 before init) so
-// the decode is the original model.generate(do_sample=False). Pass 0 to measure
-// the production defaults separately. Preprocessing/position/template gates are
+// --plain-greedy 1 (default) explicitly selects ngram=0 for PaddleOCR-VL via
+// CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0 before init. Pass 0 to measure the
+// actual production profile (or an explicit environment override) separately. Preprocessing/position/template gates are
 // read from the environment exactly as in production
 // (CRISPEMBED_PADDLEOCR_VL_PREPROC / _INTERP_POS / _TEMPLATE_V15).
 #include "qwen2vl_ocr.h"
@@ -134,8 +133,9 @@ static int crispembed_test_main(int argc, char ** argv) {
     stbi_image_free(raw);
 
     // qwen2vl_ocr_set_generation_params is TeleOCR-only; PaddleOCR-VL reads its
-    // no-repeat-ngram (wrapper default 3) from the environment at init, so plain
-    // greedy must be requested there. Run 47154131370 and earlier did not do this.
+    // no-repeat-ngram from the environment at init. The explicit greedy arm
+    // sets it even for legacy checkpoints. Run 47154131370 and earlier did not
+    // do this.
     if (plain_greedy) {
 #ifdef _WIN32
         _putenv_s("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM", "0");
@@ -190,7 +190,8 @@ static int crispembed_test_main(int argc, char ** argv) {
         runs.push_back(one.str());
         if (run == 0) first = runs.back();
     }
-    const char * effective_prompt = qwen2vl_ocr_get_prompt(ctx);
+    const char * effective_prompt_ptr = qwen2vl_ocr_get_prompt(ctx);
+    const std::string effective_prompt = effective_prompt_ptr ? effective_prompt_ptr : "";
     const int effective_max = qwen2vl_ocr_effective_max_tokens(ctx);
     qwen2vl_ocr_free(ctx);
 
@@ -199,7 +200,7 @@ static int crispembed_test_main(int argc, char ** argv) {
     // Run 0 is cold; runs 1..N-1 are warm. Every run's output is retained so
     // timing never hides drift or stale resident-context state.
     out << std::setprecision(12) << first.substr(0, first.size() - 1) << ",\"engine\":\"crispembed-native\""
-        << ",\"task\":" << quote(task) << ",\"prompt\":" << quote(effective_prompt ? effective_prompt : "")
+        << ",\"task\":" << quote(task) << ",\"prompt\":" << quote(effective_prompt)
         << ",\"max_tokens\":" << max_tokens << ",\"effective_max_tokens\":" << effective_max
         << ",\"plain_greedy\":" << (plain_greedy ? "true" : "false") << ",\"no_repeat_ngram_env\":"
         << quote(core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")

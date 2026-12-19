@@ -40,8 +40,9 @@ ARMS = {
     "original-exact-ops": ({I: "1", P: "1", X: "1"}, 1),
     "original-legacy-template": ({I: "1", P: "1", X: "0", "CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15": "0"}, 1),
     "default-production-decode": ({}, 0),
-    # no_repeat_ngram A/B (production decode path with a looser ban); plain
-    # greedy (n=0) is "default", the wrapper's n=3 is "default-production-decode".
+    # Actual production decode is now profile-aware. Keep an explicit n=3
+    # legacy-policy comparison so historical adverse results remain reproducible.
+    "default-ngram-3": ({"CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM": "3"}, 0),
     "default-ngram-8": ({"CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM": "8"}, 0),
 }
 STAGE_ARMS = ("default", "legacy", "interp-pos", "original-exact-ops")
@@ -80,6 +81,12 @@ def clean_env(extra):
     return env
 
 
+def same_native_decode(left, right):
+    """Require actual native outputs (not just both arms' metric booleans)."""
+    fields = ("grid_thw", "input_ids", "token_ids", "eos", "capped", "text", "raw_text")
+    return all(key in left and key in right and left[key] == right[key] for key in fields)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--snapshot", type=Path, required=True)
@@ -94,6 +101,8 @@ def main(argv=None):
     parser.add_argument("--max-tokens", type=int, default=512)
     parser.add_argument("--max-abs", type=float, default=0.002)
     parser.add_argument("--min-cos", type=float, default=0.99999)
+    parser.add_argument("--require-production-greedy-default", action="store_true",
+                        help="fail if upstream-profile production decode differs from explicitly forced greedy")
     args = parser.parse_args(argv)
 
     ggufs = []
@@ -150,7 +159,9 @@ def main(argv=None):
         record["reference"]["tokens"] = len(ref["token_ids"])
         record["reference"]["warm_ms"] = ref["timing"]["runs_ms"][1:]
 
+        record["production_greedy_default"] = {}
         for label, gguf in ggufs:
+            decode_anchors = {}
             for arm, (gates, plain) in arms.items():
                 key = f"{label}/{arm}"
                 env = clean_env(gates)
@@ -181,6 +192,8 @@ def main(argv=None):
                 if cmp_json.is_file():
                     c = json.loads(cmp_json.read_text(encoding="utf-8"))
                     if "checks" in c:
+                        if arm in ("default", "default-production-decode"):
+                            decode_anchors[arm] = c["native"]
                         result["decode"] = {
                             "request_parity_pass": c["request_parity_pass"],
                             "input_ids_equal": c["checks"]["input_ids"],
@@ -201,6 +214,9 @@ def main(argv=None):
                     else:
                         result["decode"] = c
                 record["arms"][key] = result
+            if {"default", "default-production-decode"} <= arms.keys():
+                record["production_greedy_default"][label] = same_native_decode(
+                    decode_anchors.get("default", {}), decode_anchors.get("default-production-decode", {}))
         summary["cases"].append(record)
         (args.evidence / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n",
                                                     encoding="utf-8")
@@ -226,14 +242,27 @@ def main(argv=None):
                 else "—"))
     (args.evidence / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
-    # Numbers decide quality; a nonzero exit only means evidence is missing
-    # (a reference or native step crashed), never that an arm "failed" parity.
+    # The diagnostic arms still record quality negatives as evidence. The
+    # optional production-default check gates only the new profile policy.
     incomplete = [r["id"] for r in summary["cases"] if "reference_failed" in r or any(
         "returncode" in a.get("stages", {}) or a.get("decode", {}).get("status") == "native_failed"
         or "decode" not in a for a in r["arms"].values())]
     if incomplete:
         print(f"incomplete evidence: {incomplete}", file=sys.stderr)
-    return 1 if incomplete else 0
+    default_mismatches = []
+    if args.require_production_greedy_default:
+        default_mismatches = [
+            (r["id"], label)
+            for r in summary["cases"]
+            for label, _ in ggufs
+            if r.get("production_greedy_default", {}).get(label) is not True
+        ]
+        if not summary["cases"]:
+            default_mismatches.append(("no cases", ""))
+        if default_mismatches:
+            print(f"production decode differs from explicit greedy or lacks evidence: {default_mismatches}",
+                  file=sys.stderr)
+    return 1 if incomplete or default_mismatches else 0
 
 
 if __name__ == "__main__":

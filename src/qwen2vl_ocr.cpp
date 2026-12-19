@@ -44,6 +44,7 @@
 #include "core/gpu_backend_pref.h"
 #include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
+#include "core/qwen2vl_decode_policy.h"
 #include "gguf.h"
 #include "core/env_gate.h"
 #include "core/quant_f32_matmul.h"
@@ -4333,9 +4334,14 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
     // llm_final_norm) - e.g. tools/ci-heavy/qwen3vl_stage_diff.py. The compare
     // code in this file was unreachable before: nothing ever set diff_ref_path.
     // Verbosity 2 also enables the mRoPE position comparison.
-    if (const char * nr =
-            ctx->inner.is_mineru25_pro ? nullptr : core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")) {
-        if (*nr) ctx->inner.no_repeat_ngram = atoi(nr);
+    // Current PaddleOCR-VL profile uses upstream greedy decoding. The legacy
+    // trigram ban corrupts legitimate repeated OCR text (receipt rows and
+    // Japanese line endings); existing non-profile GGUFs keep their defaults.
+    // MinerU's pinned decoding contract remains independent.
+    if (!ctx->inner.is_mineru25_pro) {
+        ctx->inner.no_repeat_ngram = qwen2vl_decode_policy::no_repeat_ngram(
+            ctx->inner.no_repeat_ngram, ctx->inner.paddle_upstream_profile,
+            core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM"));
     }
     if (const char * ref = getenv("CRISPEMBED_QWEN2VL_REF")) {
         if (*ref) {
