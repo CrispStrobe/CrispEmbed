@@ -106,6 +106,11 @@ def load_run(path: Path, max_cer: float, max_vram_mib: float | None = None):
             require(isinstance(label, str) and bool(label.strip()), f"missing page class {rid}")
             reference, body = r.get("reference"), r.get("text")
             require(isinstance(reference, str) and isinstance(body, str), f"missing text/gold {rid}")
+            evidence = r.get("completion_evidence")
+            # Native server historically infers stop from step count, not the
+            # actual EOS/termination state. Never qualify that heuristic.
+            if s["backend"].lower().startswith("crispembed") or evidence == "crispembed_step_cap_heuristic":
+                require(evidence == "verified_eos", f"unverified native EOS {rid}")
             require("error" in r and r["error"] is None and r.get("truncated") is False
                     and r.get("finish_reason") == "stop" and r.get("prompt_applied") is not False,
                     f"failed, truncated or unknown finish {rid}")
