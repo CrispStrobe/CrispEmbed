@@ -1,0 +1,240 @@
+{
+ "source": "df69cfbce",
+ "imatrix_bytes": 1724832,
+ "imatrix_sha256": "1df8a37e48b768664f884e8f3ff906cb76cbdf9e457e4fc69caf62383d436ed0",
+ "cases": [
+  {
+   "page": "de_prose.png",
+   "rc": 0,
+   "seconds": 172.6,
+   "stderr_tail": "5 prompt tokens\n  gen[0]: token=33 score=22.53 (prefill 1855 tokens)\n  gen[1]: token=1225 score=23.79\n  gen[2]: token=93339 score=24.49\n  gen[3]: token=54277 score=25.64\n  gen[4]: token=2185 score=27.47\n  gen[5]: token=2694 score=24.05\n  gen[6]: token=77775 score=22.56\n  gen[7]: token=26976 score=28.47\ngguf_init_from_file: failed to open GGUF file '/kaggle/temp/scratch/internvl2-imatrix.gguf' (No such file or directory)\nimatrix: wrote 268 tensors to '/kaggle/temp/scratch/internvl2-imatrix.gguf'\n"
+  },
+  {
+   "page": "en_prose.png",
+   "rc": 0,
+   "seconds": 169.8,
+   "stderr_tail": "cr: 1654x2339 \u2192 7 tiles (3x2 grid, 448px)\n  KV cache: 24 layers, max_seq=1879, 22.0 MB\n  Spliced 1792 image tokens into 1855 prompt tokens\n  gen[0]: token=92735 score=22.59 (prefill 1855 tokens)\n  gen[1]: token=8259 score=30.50\n  gen[2]: token=1207 score=28.13\n  gen[3]: token=16 score=28.76\n  gen[4]: token=271 score=26.19\n  gen[5]: token=86608 score=27.17\n  gen[6]: token=398 score=33.94\n  gen[7]: token=13404 score=30.13\nimatrix: wrote 268 tensors to '/kaggle/temp/scratch/internvl2-imatrix.gguf'\n"
+  },
+  {
+   "page": "real_de-antiqua-kafka-schloss-211.jpg",
+   "rc": 0,
+   "seconds": 166.6,
+   "stderr_tail": ": 1277x1995 \u2192 7 tiles (3x2 grid, 448px)\n  KV cache: 24 layers, max_seq=1879, 22.0 MB\n  Spliced 1792 image tokens into 1855 prompt tokens\n  gen[0]: token=276 score=21.26 (prefill 1855 tokens)\n  gen[1]: token=6616 score=22.53\n  gen[2]: token=40407 score=22.11\n  gen[3]: token=2030 score=24.32\n  gen[4]: token=2746 score=21.39\n  gen[5]: token=1967 score=18.15\n  gen[6]: token=1070 score=27.82\n  gen[7]: token=12412 score=15.11\nimatrix: wrote 268 tensors to '/kaggle/temp/scratch/internvl2-imatrix.gguf'\n"
+  },
+  {
+   "page": "real_de-degraded-freiligrath-46.jpg",
+   "rc": 0,
+   "seconds": 168.2,
+   "stderr_tail": "vl2_ocr: 960x1358 \u2192 7 tiles (3x2 grid, 448px)\n  KV cache: 24 layers, max_seq=1879, 22.0 MB\n  Spliced 1792 image tokens into 1855 prompt tokens\n  gen[0]: token=12 score=15.54 (prefill 1855 tokens)\n  gen[1]: token=8495 score=15.65\n  gen[2]: token=2746 score=14.75\n  gen[3]: token=434 score=17.09\n  gen[4]: token=1512 score=21.98\n  gen[5]: token=336 score=16.03\n  gen[6]: token=11 score=18.68\n  gen[7]: token=12412 score=16.27\nimatrix: wrote 268 tensors to '/kaggle/temp/scratch/internvl2-imatrix.gguf'\n"
+  },
+  {
+   "page": "real_en-form-economic-journal-67.jpg",
+   "rc": 0,
+   "seconds": 167.5,
+   "stderr_tail": "_ocr: 1920x2985 \u2192 7 tiles (3x2 grid, 448px)\n  KV cache: 24 layers, max_seq=1879, 22.0 MB\n  Spliced 1792 image tokens into 1855 prompt tokens\n  gen[0]: token=17229 score=20.25 (prefill 1855 tokens)\n  gen[1]: token=468 score=23.54\n  gen[2]: token=867 score=28.44\n  gen[3]: token=6784 score=24.49\n  gen[4]: token=39 score=27.96\n  gen[5]: token=356 score=25.16\n  gen[6]: token=20359 score=28.30\n  gen[7]: token=2034 score=29.13\nimatrix: wrote 268 tensors to '/kaggle/temp/scratch/internvl2-imatrix.gguf'\n"
+  },
+  {
+   "page": "table.png",
+   "rc": 0,
+   "seconds": 169.6,
+   "stderr_tail": "_ocr: 1654x2339 \u2192 7 tiles (3x2 grid, 448px)\n  KV cache: 24 layers, max_seq=1879, 22.0 MB\n  Spliced 1792 image tokens into 1855 prompt tokens\n  gen[0]: token=693 score=21.87 (prefill 1855 tokens)\n  gen[1]: token=2125 score=29.66\n  gen[2]: token=2185 score=29.85\n  gen[3]: token=608 score=23.07\n  gen[4]: token=40190 score=25.72\n  gen[5]: token=69093 score=28.64\n  gen[6]: token=13 score=32.41\n  gen[7]: token=220 score=29.74\nimatrix: wrote 268 tensors to '/kaggle/temp/scratch/internvl2-imatrix.gguf'\n"
+  }
+ ],
+ "candidates": {
+  "q4k_imatrix_f32_gu_q8_lmhead": {
+   "file": "internvl2-1b-q4k_imatrix_f32_gu_q8_lmhead.gguf",
+   "sha256": "7085482c0b19451c23b04e4a5e232352e8e5ad70d1d331c5defb0fb78e0afbe6",
+   "bytes": 1367996000,
+   "revision": "local-imatrix-experiment",
+   "repository": "local-imatrix-experiment",
+   "source_f16": {
+    "file": "calibration",
+    "sha256": "9d64bae8be1d8a8199000a93e753ac79f85e683155e30de63222623ff78c2c58",
+    "bytes": 3755256352
+   },
+   "source_kind": "f32",
+   "quantizer": "crispembed-quantize",
+   "quantizer_sha256": "53fa5eff3e3b673a06a9831fece194804c87aafc290cbf1a0e2091ed74c9de53",
+   "recipe": {
+    "type": "q4_k",
+    "source": "f32",
+    "tensor_types": [
+     [
+      "v.*",
+      "f16"
+     ],
+     [
+      "l.lm_head.weight",
+      "f16"
+     ],
+     [
+      "l.blk.*.ffn_gate.weight",
+      "q8_0"
+     ],
+     [
+      "l.blk.*.ffn_up.weight",
+      "q8_0"
+     ]
+    ],
+    "env": {},
+    "note": "Q4_K ffn_down with calibration imatrix; vision/head F16, gate/up Q8_0",
+    "imatrix": "internvl2-imatrix.gguf"
+   },
+   "quantize_elapsed_s": 0.0,
+   "quantize_log": "quantize-q4k_imatrix_f32_gu_q8_lmhead.log",
+   "tensor_type_census": {
+    "v.patch_embed": {
+     "F32": 2
+    },
+    "v.class_embedding": {
+     "F32": 1
+    },
+    "v.position_embedding": {
+     "F32": 1
+    },
+    "v.blk": {
+     "F32": 240,
+     "F16": 96
+    },
+    "v.proj": {
+     "F32": 4,
+     "F16": 2
+    },
+    "l.embed_tokens.weight": {
+     "Q8_0": 1
+    },
+    "l.blk.other": {
+     "F32": 48
+    },
+    "l.blk.attn_q": {
+     "Q8_0": 24,
+     "F32": 24
+    },
+    "l.blk.attn_k": {
+     "Q8_0": 24,
+     "F32": 24
+    },
+    "l.blk.attn_v": {
+     "Q8_0": 24,
+     "F32": 24
+    },
+    "l.blk.attn_o": {
+     "Q8_0": 24
+    },
+    "l.blk.ffn_gate": {
+     "Q8_0": 24
+    },
+    "l.blk.ffn_up": {
+     "Q8_0": 24
+    },
+    "l.blk.ffn_down": {
+     "Q4_K": 24
+    },
+    "other": {
+     "F32": 1
+    },
+    "l.lm_head.weight": {
+     "F16": 1
+    }
+   }
+  },
+  "q4k_imatrix_f16_gu_q8_lmhead": {
+   "file": "internvl2-1b-q4k_imatrix_f16_gu_q8_lmhead.gguf",
+   "sha256": "358edee2e880fddfe5217fdafc29390a9af47cff6b3a24b11359892381d9e1b9",
+   "bytes": 1367398272,
+   "revision": "local-imatrix-experiment",
+   "repository": "local-imatrix-experiment",
+   "source_f16": {
+    "file": "calibration",
+    "sha256": "aef222c9d28fbe03a37c816cbeab716403363e05024d2dc7bd6c77824c9c8779",
+    "bytes": 2426080032
+   },
+   "source_kind": "f16",
+   "quantizer": "crispembed-quantize",
+   "quantizer_sha256": "53fa5eff3e3b673a06a9831fece194804c87aafc290cbf1a0e2091ed74c9de53",
+   "recipe": {
+    "type": "q4_k",
+    "source": "f16",
+    "tensor_types": [
+     [
+      "v.*",
+      "f16"
+     ],
+     [
+      "l.lm_head.weight",
+      "f16"
+     ],
+     [
+      "l.blk.*.ffn_gate.weight",
+      "q8_0"
+     ],
+     [
+      "l.blk.*.ffn_up.weight",
+      "q8_0"
+     ]
+    ],
+    "env": {},
+    "note": "Q4_K ffn_down with calibration imatrix; vision/head F16, gate/up Q8_0",
+    "imatrix": "internvl2-imatrix.gguf"
+   },
+   "quantize_elapsed_s": 0.0,
+   "quantize_log": "quantize-q4k_imatrix_f16_gu_q8_lmhead.log",
+   "tensor_type_census": {
+    "v.patch_embed": {
+     "F16": 1,
+     "F32": 1
+    },
+    "v.class_embedding": {
+     "F32": 1
+    },
+    "v.position_embedding": {
+     "F32": 1
+    },
+    "v.blk": {
+     "F32": 240,
+     "F16": 96
+    },
+    "v.proj": {
+     "F32": 4,
+     "F16": 2
+    },
+    "l.embed_tokens.weight": {
+     "Q8_0": 1
+    },
+    "l.blk.other": {
+     "F32": 48
+    },
+    "l.blk.attn_q": {
+     "Q8_0": 24,
+     "F32": 24
+    },
+    "l.blk.attn_k": {
+     "Q8_0": 24,
+     "F32": 24
+    },
+    "l.blk.attn_v": {
+     "Q8_0": 24,
+     "F32": 24
+    },
+    "l.blk.attn_o": {
+     "Q8_0": 24
+    },
+    "l.blk.ffn_gate": {
+     "Q8_0": 24
+    },
+    "l.blk.ffn_up": {
+     "Q8_0": 24
+    },
+    "l.blk.ffn_down": {
+     "Q4_K": 24
+    },
+    "other": {
+     "F32": 1
+    },
+    "l.lm_head.weight": {
+     "F16": 1
+    }
+   }
+  }
+ }
+}

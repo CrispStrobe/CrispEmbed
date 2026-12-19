@@ -50,7 +50,13 @@ but stopped early on `simple_table` (EOS at token 27–28) and lost
 `simple_form` text. Q5_K `ffn_down` improved the table but still changed
 decoded output; Q6_K `ffn_down` with Q8_0 gate/up and attention was the
 smallest tested recipe that decoded both fresh pages exactly under the strict
-CUDA path.
+CUDA path. A calibration imatrix run (six pinned pages, 1,724,832-byte
+importance file, F16 CLI erf) applied to true Q4_K `ffn_down` (artifacts
+1.367998 GB / 1.367398 GB from F32/F16, gate/up Q8_0, F16 head) improved
+final-logit cosine to 0.993068/0.990990 over the earlier 0.97914/0.98638
+uncalibrated Q4_K-down recipe, but still misdecoded both pages (first diff
+9/33, CER 0.4311/0.4239, worst layer cosine 0.926), so true Q4_K remains
+rejected.
 
 ## Precision findings
 
@@ -319,5 +325,7 @@ Receipts: [CUDA policies](../tests/results/vlm-runtime-internvl2-quant-policies-
 [Vulkan LM-head Q8](../tests/results/vlm-runtime-internvl2-q8-lmhead-vulkan-20261218.json),
 [Vulkan policy generate resources](../tests/results/vlm-runtime-internvl2-quant-generate-resources-vulkan-20261218.json),
 [Vulkan LM-head generate resources](../tests/results/vlm-runtime-internvl2-q8-lmhead-generate-resources-vulkan-20261218.json),
+[Q4_K imatrix negative](../tests/results/vlm-runtime-internvl2-q4k-imatrix-cuda-20261219.json),
+[Q4_K imatrix calibration](../tests/results/vlm-runtime-internvl2-q4k-imatrix-calibration-20261219.json),
 [Vulkan precision modes](../tests/results/vlm-runtime-internvl2-precision-modes-vulkan-20261218.json),
 [Vulkan precision generate resources](../tests/results/vlm-runtime-internvl2-generate-resources-vulkan-20261218.json).
