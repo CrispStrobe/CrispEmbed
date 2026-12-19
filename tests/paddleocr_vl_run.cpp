@@ -200,9 +200,9 @@ static int crispembed_test_main(int argc, char ** argv) {
     // Run 0 is cold; runs 1..N-1 are warm. Every run's output is retained so
     // timing never hides drift or stale resident-context state.
     out << std::setprecision(12) << first.substr(0, first.size() - 1) << ",\"engine\":\"crispembed-native\""
-        << ",\"task\":" << quote(task) << ",\"prompt\":" << quote(effective_prompt)
-        << ",\"max_tokens\":" << max_tokens << ",\"effective_max_tokens\":" << effective_max
-        << ",\"plain_greedy\":" << (plain_greedy ? "true" : "false") << ",\"no_repeat_ngram_env\":"
+        << ",\"task\":" << quote(task) << ",\"prompt\":" << quote(effective_prompt) << ",\"max_tokens\":" << max_tokens
+        << ",\"effective_max_tokens\":" << effective_max << ",\"plain_greedy\":" << (plain_greedy ? "true" : "false")
+        << ",\"no_repeat_ngram_env\":"
         << quote(core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")
                      ? core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")
                      : "")
