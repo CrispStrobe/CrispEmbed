@@ -214,12 +214,19 @@ CANDIDATE_RECIPES = {
         "env": {},
         "note": "F32-source Q8 decoder with vision F16 and F16 lm_head/embedding",
     },
+    "q8_lmhead_policy_v1": {
+        "type": "q8_0",
+        "source": "f32",
+        "tensor_types": [],
+        "env": {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_q8_lmhead_v1"},
+        "note": "selected internvl2_q8_lmhead_v1 policy from the F32 conversion",
+    },
     "q8_policy_v1": {
         "type": "q8_0",
         "source": "f32",
         "tensor_types": [],
         "env": {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_q8_v1"},
-        "note": "named internvl2_q8_v1 policy from the F32 conversion",
+        "note": "earlier internvl2_q8_v1 Q8-head policy from the F32 conversion",
     },
     "compact_policy_v1": {
         "type": "q4_k",
