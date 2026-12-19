@@ -29,6 +29,10 @@ recipe was found and the all-28-F16-layer + Q8_0 visual-head candidate remains t
 against original F32 is still not separately scored; no publication, alias, default, app pin,
 CUDA/Metal or latency change.
 
+## 19 December 2026 — MinerU2.5-Pro-2604 vision-higher Q4 screen (negative)
+
+Hosted portable CPU screen `8bcd5b40b` ([summary](tests/results/qwen2vl-q4k/mineru-cpu-vision-higher-20261219/summary.md)) ran `r4` and four vision-higher Q4 candidates with free decoded output and final-logit scoring on all eight cases. `v8_r4` (1,055.1 MiB, 6/8, min cos 0.985339) and `v8_dec4e4` (1,033.7 MiB, 6/8, 0.967124) did not improve `r4` (755.1 MiB, 6/8, 0.965312); `v6_r4` (909.8 MiB, 5/8, 0.984778) and `v6_dec4e4` (888.4 MiB, 5/8, 0.954968) added a `table@59` regression. All kept `german@7`, moved `layout-page` to @180 and cleared the 0.94 logit bar. Vision precision is not the remaining divergence cause; no policy, alias, default or publication changed.
+
 ## 19 December 2026 — Unified ggml Vulkan A/B
 
 - Checked out `CrispStrobe/ggml feat/unified-crispstrobe-ops` at `e2ce8d48ffee6238a5e6f60628f6ccc64c19596a` in a test clone; `ggml-vulkan` built cleanly. Test-only compilation of CrispEmbed against this branch required porting removed/renamed APIs (`ggml_mul_mat_set_prec`/`ggml_flash_attn_ext_set_prec` → `ggml_prec_set_acc`, `ggml_add1` → `ggml_add`, `GGML_PREC_DEFAULT` → `GGML_PREC_UNDEFINED`).

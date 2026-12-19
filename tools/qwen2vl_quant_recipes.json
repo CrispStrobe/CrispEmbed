@@ -643,6 +643,54 @@
    ],
    "imatrix": true
   },
+  "v8_r4": {
+   "source": "f32",
+   "type": "q8_0",
+   "tensor_type": [
+    "v.*=q8_0",
+    "l.blk.*.*=iq4_nl",
+    "l.blk.*.ffn_down.weight=q4_k",
+    "l.blk.21.*=q8_0",
+    "l.blk.22.*=q8_0",
+    "l.blk.23.*=q8_0",
+    "l.embed_tokens.weight=iq4_nl"
+   ]
+  },
+  "v6_r4": {
+   "source": "f32",
+   "type": "q8_0",
+   "tensor_type": [
+    "v.*=q8_0",
+    "v.*=q6_k",
+    "l.blk.*.*=iq4_nl",
+    "l.blk.*.ffn_down.weight=q4_k",
+    "l.blk.21.*=q8_0",
+    "l.blk.22.*=q8_0",
+    "l.blk.23.*=q8_0",
+    "l.embed_tokens.weight=iq4_nl"
+   ]
+  },
+  "v8_dec4e4": {
+   "source": "f32",
+   "type": "q8_0",
+   "tensor_type": [
+    "v.*=q8_0",
+    "l.blk.*.*=iq4_nl",
+    "l.blk.*.ffn_down.weight=q4_k",
+    "l.embed_tokens.weight=iq4_nl"
+   ]
+  },
+  "v6_dec4e4": {
+   "source": "f32",
+   "type": "q8_0",
+   "tensor_type": [
+    "v.*=q8_0",
+    "v.*=q6_k",
+    "l.blk.*.*=iq4_nl",
+    "l.blk.*.ffn_down.weight=q4_k",
+    "l.embed_tokens.weight=iq4_nl"
+   ]
+  },
   "mineru_q4k_v1": {
    "source": "f32",
    "type": "q8_0",

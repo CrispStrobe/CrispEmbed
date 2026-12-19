@@ -233,6 +233,11 @@ Receipts `tests/results/mineru25/precision.json`, `tests/results/qwen2vl-q4k/min
 | `mineru25-pro-2604-q8_0.gguf` | recommended | 1.92 GB | 8/8 exact | not measured | none |
 | `mineru25-pro-2604-q4_k-mix.gguf` | experimental | 0.77 GB | 6/8; `german` from 7, `layout-page` from 52 (CPU; 180 Metal, 48 CUDA) | CPU 0.9673, Metal 0.9602, CUDA 0.9611 | German masthead and "Infrafttreten"; one layout box coordinate `079`→`078` |
 
+A 19 December hosted CPU follow-up tested vision Q8_0/Q6_K variants with `r4`'s
+decoder; all cleared 0.94 but decoded 5-6/8 and none fixed `german@7` or `layout-page`
+(now @180); see [qwen2vl recipe notes](qwen2vl-q4k-recipes.md#vision-higher-mineru-follow-up--19-december-2026-negative).
+No policy or published file changed.
+
 Use F16 or Q8_0 when layout boxes and text must match exactly.
 
 ## MI-GAN 512 (inpainting)

@@ -3118,6 +3118,12 @@ CUDA; `Q4_K_MIX` variants were published and registered in PR116 with
   three times: 0.952109 / 0.970185, byte-identical cosine reports
   ([receipt](tests/results/portable-build/SUMMARY.md)). Open: TeleOCR winner in portable mode
   before its `Q4_K_MIX` publication; an Intel-runner portable run (all three landed on EPYC 9V45).
+- 19 December hosted portable CPU screen (`8bcd5b40b`) of MinerU vision-higher Q4
+  candidates plus `r4`: all clear 0.94 but decode 5-6/8 with `german@7` unchanged;
+  `v6` adds `table@59`, and all move `layout-page` to @180. Vision precision is not
+  the remaining divergence cause; no policy, alias, default or published file changed
+  ([receipt](tests/results/qwen2vl-q4k/mineru-cpu-vision-higher-20261219/summary.md),
+  [details](docs/qwen2vl-q4k-recipes.md)).
 
 ## Metal GPU audit follow-ups — 1 November 2026
 
