@@ -56,7 +56,9 @@ REPO = Path(__file__).resolve().parent.parent
 
 def parse_cpp_registry(path: Path) -> List[Tuple[str, str, str]]:
     """examples/cli/model_mgr.cpp — k_registry struct array."""
-    text = path.read_text()
+    # clang-format splits long pinned URLs across adjacent C++ literals.
+    # Join those fragments before scanning, preserving comma-separated fields.
+    text = re.sub(r'"\s+"', '', path.read_text())
     pattern = re.compile(
         r'\{\s*"([^"]+)"\s*,\s*"([^"]+\.gguf)"\s*,\s*"(https?://[^"]+)"',
         re.MULTILINE,

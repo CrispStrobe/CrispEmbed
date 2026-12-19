@@ -211,5 +211,25 @@ For the [document path](paddle-document.md), also enable
 [regression evidence](../tests/results/paddleocr-vl/1.8/continuous-cpu.json)
 covers text, formula, cancellation, reuse and table output. Run
 `bash tools/check_paddle_document.sh build NEW_DIR --require-gpu` on a GPU
-build to require observed GPU placement of shared decoder projections.
-The HTTP server still uses its existing scalar route.
+build to compare the same 41 token IDs, prompts, outcomes and per-token
+confidences against a forced CPU control and the pinned greedy oracle.
+The absolute tolerance for paired confidences is 0.002.
+
+`crispembed_paddle_batch_placement_v1` counts packed groups after synchronous
+execution. It checks every shared vision, prefill and decode projection
+(including the merger), flash attention, paired per-layer decode cache reads
+and independent KV writes. A CPU fallback in any measured class or a known
+software renderer fails the hardware gate. Heterogeneous document crops may
+share only decode. The batch fixture requires all three phases. The counters
+exclude preprocessing, host rearrangement, sampling and transfers. They
+provide no throughput measurement.
+
+The manual `gpu_check` input of the PaddleOCR-VL workflow runs from
+`main` on a provisioned self-hosted runner with `crispembed-paddle` and
+the matching `cuda`, `metal` or `vulkan` label. The default is `none`.
+For a short synthetic Vulkan diagnostic on a machine configured exclusively
+with Mesa lavapipe, build with `-DGGML_VULKAN=ON` and run
+`GGML_VK_VISIBLE_DEVICES=0 build/test-paddle-sequence --software-vulkan`.
+This mode requires a software Vulkan device and zero hardware counts.
+The [HTTP worker](paddle-server.md) can also serve the same native batch
+from one dedicated thread. The scalar route remains the default.

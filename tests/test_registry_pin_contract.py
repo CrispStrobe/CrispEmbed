@@ -12,6 +12,8 @@ import urllib.error
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import fetch_model_hashes as pins
+sys.path.insert(0, str(ROOT / 'tests'))
+from check_registry_urls import parse_cpp_registry
 
 
 class Registry(unittest.TestCase):
@@ -24,6 +26,7 @@ class Registry(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'registry.cpp'; path.write_text(text)
             urls = pins.registry_urls(path); sizes = pins.registry_sizes(path)
+            self.assertEqual([url for _, url, _ in parse_cpp_registry(path)], list(urls))
         self.assertEqual(len(urls), 2)
         self.assertEqual(set(urls), set(sizes))
         self.assertEqual(sorted(row[1] for row in sizes.values()), [15e6, 2e9])

@@ -109,8 +109,11 @@ require explicit opt-in. See the [reproduction guide](docs/paddle-document.md).
   full CPU graph to the pinned Transformers implementation on two public
   fixtures gave [37 passing comparisons per page](tests/results/pp-doclayout-v4/README.md)
   and all 12 regions in the same class and reading order. Coordinate error
-  was below 0.0005 original pixels. Independent Paddle deployment parity,
-  including its separate page rectifier, remains open.
+  was below 0.0005 original pixels. The optional page correction
+  [matched 178 reference crops](tests/results/paddle-rectify/README.md)
+  byte for byte. The two corrected pages retained the caption and grid.
+  A separate +5° page lost its caption in both detectors at threshold 0.50.
+  Independent Paddle deployment parity remains open.
 - **CE-TH05/06**. The [batch API](src/paddle_batch.h) admits copied requests
   to a single driver. Compatible images share vision and prefill. Active
   sequences share a decoder graph with independent cache writes, attention,
@@ -128,9 +131,40 @@ require explicit opt-in. See the [reproduction guide](docs/paddle-document.md).
   turns. Ordered WER was zero. Raw CER was 1.48% (44 line breaks became
   spaces). This capture preceded the queued-cancellation fix. The paired
   table and scalar comparisons ran again with that fix.
-- **Open work**. Verify shared projection placement on each target GPU
+- **Open work**. Verify shared projections, attention and KV on each target GPU
   with `tools/check_paddle_document.sh build NEW_DIR --require-gpu`. Measure
   memory limits, fairness and valid throughput by load. Test annotated
-  holdouts, failure recovery and precision changes. Connect the existing
-  scalar HTTP route to owned native requests before using its finish reasons
-  for qualification. Keep application pins on qualified releases.
+  holdouts, failure recovery and precision changes. Keep scalar HTTP
+  estimates excluded from EOS qualification. Keep application pins on
+  qualified releases.
+
+## Resident callers and completion evidence (19 December 2026)
+
+Based on `1d2168d55fc0de74d557408b841e498f9956a32c`. This integrates the
+harness from #315 and #322, selection from #317, budget policy from #319
+and the scalar provenance field from #321. Page correction and phase
+placement from #325 are exposed in resident document results.
+
+- **CE-TH05/06/07**. The [HTTP driver](docs/paddle-server.md) has one resident
+  decoder per server. Disconnects cancel the relevant request. [Admission](docs/ocr-throughput-admission.md)
+  can defer queued requests until active pixel, input-byte and requested-token
+  limits permit them. These limits are static. Device memory feedback,
+  mixed-priority fairness and automatic quality-gated scheduling remain open.
+  The [F16 CPU capture](tests/results/paddleocr-vl/1.8/http-cpu.json) matches
+  57 IDs over three replies (17 text twice and 23 formula), including EOS at
+  the caps. Vision and prefill each shared one group. There were 16 shared
+  turns out of 22 with peak width three. No GPU operation was recorded. Local controls covered 53 policy
+  checks, 108 server checks, disconnect, slot reuse, repetition and budget refusal.
+- **CE-TH03/05**. The [C document API](src/paddle_document_api.h) keeps both
+  models resident across pages, returns separately owned JSON and resets graph
+  counters per page. The [CrispSorter worker](https://github.com/CrispStrobe/CrispSorter/blob/main/docs/ocr-paddle-worker.md)
+  matched the same-build single-slot CPU control on the 189-token table fixture,
+  including the grid, decoded strings and confidences. The older build differed
+  by up to 0.000019 pixels on the raw quad. Its exact-geometry comparison
+  rejected the warp parameters. No tolerance changed. Cell text remains unscored.
+- **CE-TH02/08/09/10**. The [benchmark](tools/ocr-throughput/README.md)
+  validates actual IDs and counter deltas. 39 controls passed with the pinned
+  Saturate client. The generated CPU model returned the same visible text for
+  24 capped responses and 24 verified completions. Only the latter qualified.
+  Four local partitions tested reconciliation. No multi-GPU scaling, CUDA
+  container qualification, paid job or corpus rate follows from these controls.

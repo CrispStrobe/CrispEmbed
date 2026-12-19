@@ -1,0 +1,118 @@
+# Native OCR admission and PaddleOCR-VL scheduling
+
+[CE-TH07](../OCR-THROUGHPUT-PLAN.md) adds an optional budget for active
+requests in the [PaddleOCR-VL batch engine](../src/paddle_batch.h). The same
+limits apply when the document parser or server uses that engine. The scalar
+API and the default scheduling policy are unchanged.
+
+## Configure an engine
+
+Set the following before initializing a batch. Keep one resident engine per
+device to apply one budget to all its work. Budgets are independent across
+engines even if they use the same physical device.
+
+```sh
+export CRISPEMBED_PADDLE_BATCH=1
+export CRISPEMBED_PADDLE_ADMISSION=1
+```
+
+With admission enabled, each engine reads the following optional limits once.
+An empty value uses the default. A malformed, overflowing or zero limit fails
+initialization. Supply positive decimal integers.
+
+| Variable | Default | Active reservation per request |
+|---|---:|---|
+| `CRISPEMBED_PADDLE_ACTIVE_PIXELS` | 64,000,000 | Original width × height |
+| `CRISPEMBED_PADDLE_ACTIVE_BYTES` | 268,435,456 | Original pixels × input channels |
+| `CRISPEMBED_PADDLE_ACTIVE_TOKENS` | 16,384 | Requested maximum new tokens |
+
+The engine also limits active requests to the configured slot count (1–16).
+For example, four slots and a 4,096-token limit can run two 2,048-token
+requests at once. A third waits even when a slot is free. The batch driver
+tries the oldest waiting request first on each turn. If that request fits
+alone but would exceed a limit alongside the current occupants, it stays at
+the front while those occupants advance. The scheduler never reduces image
+resolution or token caps to make a request fit.
+
+A single request exceeding any active limit returns `NULL` from
+`crispembed_paddle_submit` before copying pixels. It cannot block the queue.
+The [document parser](paddle-document.md) records such a region as an error
+and preserves the remaining results. The separate waiting queue still allows
+up to twice the slot count and 256 MiB of input bytes, so all crops in a
+staging wave can be submitted before decoding starts. Waiting and active
+costs are additive. A cancelled waiter is reclaimed by the next submit or
+driver turn. Once admitted, a request reserves its full cost through prefill
+and decoding until its KV cache is released, including cancellation or failure.
+Caller-owned output handles may outlive these reservations.
+
+These are workload limits. Input bytes exclude weights, preprocessing,
+prompt and image tokens, KV caches, graph buffers and output storage.
+The snapshot cannot establish a RAM or VRAM limit. Size the slot count for
+the device and measure peak memory separately.
+
+## Read the snapshot
+
+`crispembed_paddle_batch_admission(batch)` returns a thread-safe copy with
+all fields zero when disabled. It exposes the configured limits and the
+separate active and queued request, pixel, input-byte and token totals.
+The lifetime counters track the following events.
+
+- `admitted_requests` counts reservations made at the start of active work.
+- `deferred_turns` counts turns blocked by an aggregate budget. An occupied
+  slot by itself does not increment it. One request may cause multiple deferrals.
+- `oversized_requests` counts otherwise well-formed submissions rejected by
+  a single-request limit at the native API. Checks made before calling that
+  API, such as a server rejecting an oversized image, have separate counters.
+- `eos`, `truncated`, `cancelled` and `failed` count retired reservations.
+  Truncation includes the repetition guard. A queued cancellation before
+  admission never consumes a reservation. EOS proves the decoder sampled a
+  terminal token. It supplies no accuracy or page-completeness judgment.
+
+## Quality-aware controller
+
+The [C++17 controller](../src/core/ocr_throughput_admission.h) implements
+atomic reservations across four resource dimensions. It has no internal
+queue. The caller chooses the unit of work and owns execution, cancellation,
+quality checks and persistence. A move-only lease releases its budget once.
+An abandoned lease counts as cancelled. For a page worker, reserve one page
+per lease so mixed outcomes remain distinct. The batch engine uses one
+reservation per crop, reports EOS as `outcome::unverified` and keeps the
+window fixed. It cannot judge a whole page from a crop.
+
+For a separate worker with externally validated pages, `try_admit` returns
+a reservation or a rejection reason. Invalid or oversized costs require an
+input or policy change. Hard-budget and window contention can clear as work
+finishes. Supply the actual completion outcome when releasing each lease.
+Only `outcome::valid` contributes to accepted throughput.
+
+`observe_epoch(seconds, sustained_demand)` consumes accepted completions
+and a real elapsed wall interval. Mark idle, tail or input-starved intervals
+as unsustained. After enough clean intervals the controller probes an increase
+of one page. It keeps the increase only if valid throughput improves by the
+configured fraction. Unverified, failed, truncated, cancelled, quality-rejected
+or insufficient results revert the trial and start a cooldown.
+`signal_pressure()` or a `resource_pressure` completion immediately halves
+the window down to its minimum. Existing work drains. Older completions
+remain in lifetime counters and are excluded from the new window's rate.
+Ordinary queue contention alone does not signal resource exhaustion.
+
+## Evidence and remaining checks
+
+The host-only controls check all resource dimensions, concurrency, overflow,
+lease lifetime, outcomes, probing, stale samples, cooldown and pressure.
+
+```sh
+c++ -std=c++17 -Wall -Wextra -Werror -pedantic -pthread -Isrc \
+    tests/test_ocr_throughput_admission.cpp -o build/test-ocr-admission
+build/test-ocr-admission
+cmake --build build --target test-paddle-sequence
+build/test-paddle-sequence
+CRISPEMBED_KV_QUANT_QWEN2VL=f32 build/test-paddle-sequence
+```
+
+All 53 controller checks passed locally. The generated GGUF controls passed
+with F16 and F32 caches on CPU, including exact budget boundaries, FIFO
+deferral, six staged crops, active and queued cancellation, mixed prefill
+failure, result ownership, teardown and a cross-thread cancellation race.
+Real-device memory measurements, quality-qualified adaptive feedback in the
+runtime and representative throughput comparisons remain open.

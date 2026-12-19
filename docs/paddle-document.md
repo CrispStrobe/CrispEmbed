@@ -43,9 +43,46 @@ For an annotated text page, run the CLI on `commons_test_ocr_document.jpg`
 and add `--gold-json tests/regression/ocr-quality/two-column-page.gold.json`
 to the validator in place of the `--structure-json` argument. It joins the raw OCR
 strings with newlines in detected order and fails above 3% character error.
-Pass `--require-gpu` to require observed shared projection steps on an accelerator.
+Pass `--require-gpu` to check measured shared operations on a physical GPU.
 `--serial` compares a one-slot run through the same scheduler. The separate
 `test-paddle-batch-live` exercises the original scalar recognizer.
+
+## Optional page correction
+
+Set `CRISPEMBED_PADDLE_RECTIFY=1` and pass `--rectify 1` to the CLI or
+set `paddle_document::options::rectify` in C++. The environment variable
+alone leaves existing callers unchanged. The other two gates above still apply.
+
+The [PaddleX comparison](../tests/results/paddle-rectify/README.md)
+checks page geometry and RGB crops independently of recognition.
+The parser projects each raw quad through one page transform, preserves
+area with a fourfold axis growth cap, and samples each region directly
+from the original RGB. It masks outside the polygon in white. This avoids
+allocating an entire resampled page. It uses a masked slice for low
+confidence, a discrete rotation for a confident quarter turn, and a
+homography for residual tilt, shear or perspective of at least two degrees.
+
+With this option, `crop_method` is `paddlex_page`. The output identifies
+`page_correction` as `plain`, `quarter_turn` or `homography`. A non-null
+`page_homography` maps original pixels into the corrected page frame.
+Each non-null `crop_matrix` maps original pixels into the local crop frame.
+Matrices are row-major 3×3. The four `crop_quad` points are inverse-mapped
+pixel centres and can be outside the page. Unrotated slices, including
+fallbacks for a projected side below two rounded pixels, have a null local
+matrix. Boxes and detected quads always stay in original coordinates.
+
+For a live comparison, install Pillow 13.0.0 alongside the dependencies
+above, build `test-paddle-batch-live` and `test-paddle-document-run`, and run
+
+```sh
+bash tools/check_paddle_document.sh build new-results --snapshot snapshot --model paddle-f16.gguf
+```
+
+Omit both local paths to fetch the pinned files. The script compares a
+scalar and continuous batch, then one and two slots on the flat page, and
+checks the title, grid and transforms for two corrected pages. Add
+`--require-gpu` on a hardware build to pair the forced CPU batch with the
+[GPU placement checks](paddleocr-vl.md#continuous-batching). Layout remains on CPU.
 
 ## Replay the retained CPU captures
 
@@ -86,11 +123,11 @@ python tools/paddle_document_validate.py \
   identities, backend and graph counts. Preserve each block's ID, query,
   reading rank, label ID/name, sigmoid score, quad and enclosing box. Two
   labels on one query can share a rank.
-- Crops clamp the four points to pixel centres before projective sampling.
+- By default, crops clamp the four points to pixel centres before projective sampling.
   The page roll selects a clockwise quarter turn when quadrant confidence
   reaches 0.9. The operation reads the original RGB once per crop. Residual
-  roll, shear and perspective remain in page metadata. This uses region
-  geometry rather than PaddleX's separate full-page deformation transform.
+  roll, shear and perspective remain in page metadata. Enable page
+  correction above to apply these parameters.
   There is no overlap suppression, adjacent-block merging or nested figure
   replacement. Coordinates and transforms are explicit for replay.
 - Formulas use the formula prompt except for equation numbers. Tables keep
@@ -108,3 +145,29 @@ python tools/paddle_document_validate.py \
   structure in paired captures, and confidence differences above 0.002.
   A passing structural check alone establishes neither transcription accuracy
   nor a corpus throughput figure.
+
+## Resident C interface
+
+Include [paddle_document_api.h](../src/paddle_document_api.h) and require
+`crispembed_paddle_document_abi() == 1`. Build the `crispembed-shared` target
+for runtime loading. Both opt-in variables above must be active. A single
+`crispembed_paddle_document_init` creates the layout and recognition engines.
+Verify the model digests before loading and keep the files unchanged.
+For page correction, set `CRISPEMBED_PADDLE_RECTIFY=1` and call
+`crispembed_paddle_document_init_ex` with the final argument set to 1.
+The original initializer retains the clipped-quad method under either setting.
+Inspect `crop_method`, `page_correction`, the page transform and the crop
+coordinates to distinguish a corrected page from a plain one.
+
+Call `crispembed_paddle_document_parse` with exactly three bytes per pixel.
+Pass one page at a time per handle. Each non-null response owns an immutable
+UTF-8 JSON buffer with its own length and per-page graph counters. Inspect
+each block before accepting a page. The `placement` object records shared
+vision, prefill and decode steps for this page only. A shared decode with
+different input shapes can have zero shared vision or prefill steps.
+Use the hardware validator before attributing work to a GPU. An image-only layout has no verified
+recognition. A null result indicates a call failure. Use
+`crispembed_paddle_document_json_free` once per buffer, even for partial
+pages, and `crispembed_paddle_document_free` once for the idle engine.
+The [test CLI](../tests/paddle_document_run.cpp) exercises this API and reads
+the result after engine teardown.

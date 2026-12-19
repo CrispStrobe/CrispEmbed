@@ -1,16 +1,47 @@
 #include "paddle_batch.h"
 #include "core/env_gate.h"
+#include "core/env_value.h"
+#include "core/ocr_throughput_admission.h"
 #include "core/paddle_sequence.h"
 #include <algorithm>
 #include <atomic>
+#include <charconv>
 #include <cstring>
 #include <deque>
 #include <memory>
 #include <mutex>
+#include <optional>
+#include <stdexcept>
 #include <utility>
 
 namespace {
 using namespace qwen2vl_ocr;
+namespace admission = core_ocr_admission;
+
+uint64_t active_limit(const char * name, uint64_t fallback) {
+    const char * value = core_env::value(name);
+    if (!value) return fallback;
+    const auto * end = value + std::strlen(value);
+    uint64_t limit = 0;
+    const auto parsed = std::from_chars(value, end, limit);
+    if (parsed.ec != std::errc{} || parsed.ptr != end || limit == 0) throw std::invalid_argument(name);
+    return limit;
+}
+
+admission::outcome classify(crispembed_paddle_status status) {
+    switch (status) {
+    case CRISPEMBED_PADDLE_EOS:
+        // A terminal ID cannot attest to the accuracy of this crop or page.
+        return admission::outcome::unverified;
+    case CRISPEMBED_PADDLE_LIMIT:
+    case CRISPEMBED_PADDLE_REPEAT:
+        return admission::outcome::truncated;
+    case CRISPEMBED_PADDLE_CANCELLED:
+        return admission::outcome::cancelled;
+    default:
+        return admission::outcome::failed;
+    }
+}
 
 // Only the driver touches mutable model state. Completion and cancellation
 // compete for a single transition, publishing the final value to readers.
@@ -24,11 +55,14 @@ struct Result {
     }
 };
 struct Work {
+    // Declared first so even teardown frees the KV cache before the lease.
+    std::optional<admission::lease> reservation;
     std::shared_ptr<Result> result;
     std::vector<uint8_t> pixels;
     std::string prompt;
     int width, height, channels, max_tokens;
     paddle_sequence sequence;
+    admission::budget cost() const { return { 1, uint64_t(width) * height, uint64_t(max_tokens), pixels.size() }; }
     bool pending() const { return result->status.load() == CRISPEMBED_PADDLE_PENDING; }
 
     bool retire() {
@@ -55,6 +89,9 @@ struct crispembed_paddle_request {
 struct crispembed_paddle_batch {
     std::unique_ptr<qwen2vl_ocr_context, decltype(&qwen2vl_ocr_free)> engine{ nullptr, qwen2vl_ocr_free };
     size_t slots = 0, queued_bytes = 0;
+    admission::budget limits{};
+    std::optional<admission::controller> policy;
+    uint64_t oversized = 0;
     mutable std::mutex mutex;
     std::mutex driver;
     std::deque<Job> queue;
@@ -62,6 +99,8 @@ struct crispembed_paddle_batch {
     std::vector<paddle_sequence *> lanes;
     std::vector<paddle_input> inputs;
     crispembed_paddle_stats stats{};
+    paddle_placement placement{};
+    bool hardware_gpu = false;
 
     ~crispembed_paddle_batch() {
         for (auto & job : queue) job->result->finish(CRISPEMBED_PADDLE_CANCELLED);
@@ -79,11 +118,22 @@ struct crispembed_paddle_batch {
                     queue.end());
     }
     void retire() {
-        active.erase(std::remove_if(active.begin(), active.end(), [](const Job & job) { return job->retire(); }),
-                     active.end());
+        for (auto it = active.begin(); it != active.end();) {
+            if (!(*it)->retire()) {
+                ++it;
+                continue;
+            }
+            auto reservation = std::move((*it)->reservation);
+            const auto status = (*it)->result->status.load();
+            it = active.erase(it);
+            if (reservation) reservation->finish(classify(status));
+        }
     }
     int step() {
         retire();
+        // Only the driver writes these counters. Publish snapshots under
+        // the ingress lock without holding it during inference.
+        auto observed = placement;
         // Bound admissions per turn even when producers continually submit
         // short or invalid jobs. Never hold the ingress lock during compute.
         const size_t first = active.size();
@@ -92,6 +142,13 @@ struct crispembed_paddle_batch {
             std::lock_guard<std::mutex> lock(mutex);
             reclaim_cancelled();
             while (!queue.empty() && active.size() < slots) {
+                if (policy) {
+                    // Oversized single requests were rejected at submit. A
+                    // blocked front will fit once the current occupants drain.
+                    auto attempt = policy->try_admit(queue.front()->cost());
+                    if (!attempt.reservation) break;
+                    queue.front()->reservation = std::move(attempt.reservation);
+                }
                 auto job = std::move(queue.front());
                 queue.pop_front();
                 queued_bytes -= job->pixels.size();
@@ -104,7 +161,7 @@ struct crispembed_paddle_batch {
         if (!inputs.empty()) {
             bool ok = false;
             try {
-                ok = paddle_prefill_batch(engine.get(), inputs);
+                ok = paddle_prefill_batch(engine.get(), inputs, &observed);
             } catch (...) {
                 // Invalidate only the new admissions. Surviving sequences
                 // have independent caches and can still advance this turn.
@@ -120,22 +177,22 @@ struct crispembed_paddle_batch {
             }
             std::lock_guard<std::mutex> lock(mutex);
             stats.peak_prefill_width = std::max(stats.peak_prefill_width, width);
+            placement = observed;
         }
         retire();
         lanes.clear();
         for (auto & job : active) lanes.push_back(&job->sequence);
         if (!lanes.empty()) {
-            if (!paddle_decode(engine.get(), lanes)) {
+            if (!paddle_decode(engine.get(), lanes, &observed)) {
                 for (auto & job : active) job->result->finish(CRISPEMBED_PADDLE_ERROR);
             } else {
                 std::lock_guard<std::mutex> lock(mutex);
                 ++stats.decode_steps;
                 stats.decoded_tokens += lanes.size();
                 stats.peak_width = std::max(stats.peak_width, int(lanes.size()));
-                if (lanes.size() > 1) {
-                    ++stats.shared_steps;
-                    if (lanes.front()->gpu_projections) ++stats.gpu_projection_steps;
-                }
+                placement = observed;
+                stats.shared_steps = observed.decode.shared;
+                if (hardware_gpu) stats.gpu_projection_steps = observed.decode.projections;
             }
             retire();
         }
@@ -150,8 +207,15 @@ crispembed_paddle_batch * crispembed_paddle_batch_init(const char * path, int th
         return nullptr;
     try {
         auto batch = std::make_unique<crispembed_paddle_batch>();
+        if (core_env::on("CRISPEMBED_PADDLE_ADMISSION")) {
+            batch->limits = { uint64_t(slots), active_limit("CRISPEMBED_PADDLE_ACTIVE_PIXELS", 64000000),
+                              active_limit("CRISPEMBED_PADDLE_ACTIVE_TOKENS", 16384),
+                              active_limit("CRISPEMBED_PADDLE_ACTIVE_BYTES", 256u << 20) };
+            batch->policy.emplace(admission::config{ batch->limits, uint64_t(slots) });
+        }
         batch->engine.reset(qwen2vl_ocr_init(path, threads));
         if (!qwen2vl_ocr::paddle_supported(batch->engine.get())) return nullptr;
+        batch->hardware_gpu = qwen2vl_ocr::paddle_hardware_gpu(batch->engine.get());
         batch->slots = slots;
         batch->active.reserve(slots);
         batch->lanes.reserve(slots);
@@ -171,6 +235,10 @@ crispembed_paddle_request * crispembed_paddle_submit(crispembed_paddle_batch * b
     try {
         const size_t size = size_t(width) * height * channels;
         std::lock_guard<std::mutex> lock(b->mutex);
+        if (b->policy && !admission::fits({ 1, uint64_t(width) * height, uint64_t(max_tokens), size }, b->limits)) {
+            b->oversized = admission::sat_add(b->oversized, 1);
+            return nullptr;
+        }
         b->reclaim_cancelled();
         if (b->queue.size() >= 2 * b->slots || size > max_queue_bytes - b->queued_bytes) return nullptr;
         auto request = std::make_unique<crispembed_paddle_request>();
@@ -199,7 +267,7 @@ int crispembed_paddle_step(crispembed_paddle_batch * b) {
         return b->step();
     } catch (...) {
         for (auto & job : b->active) job->result->finish(CRISPEMBED_PADDLE_ERROR);
-        b->active.clear();
+        b->retire();
         return -1;
     }
 }
@@ -209,8 +277,66 @@ crispembed_paddle_stats crispembed_paddle_batch_stats(const crispembed_paddle_ba
     std::lock_guard<std::mutex> lock(b->mutex);
     return b->stats;
 }
+// Only the internal document driver may reset these counters, between pages
+// on an idle, exclusively owned engine. The public stats API stays cumulative.
+crispembed_paddle_stats paddle_take_stats(crispembed_paddle_batch * b) {
+    std::lock_guard<std::mutex> lock(b->mutex);
+    b->placement = {};
+    return std::exchange(b->stats, crispembed_paddle_stats{});
+}
+crispembed_paddle_admission_stats crispembed_paddle_batch_admission(const crispembed_paddle_batch * b) {
+    if (!b || !b->policy) return {};
+    std::lock_guard<std::mutex> lock(b->mutex);
+    auto m = b->policy->snapshot();
+    crispembed_paddle_admission_stats s{};
+    s.pixel_limit = b->limits.pixels;
+    s.token_limit = b->limits.tokens;
+    s.byte_limit = b->limits.bytes;
+    s.active_requests = m.used.pages;
+    s.active_pixels = m.used.pixels;
+    s.active_tokens = m.used.tokens;
+    s.active_bytes = m.used.bytes;
+    s.queued_requests = b->queue.size();
+    s.queued_bytes = b->queued_bytes;
+    for (const auto & job : b->queue) {
+        const auto cost = job->cost();
+        s.queued_pixels += cost.pixels;
+        s.queued_tokens += cost.tokens;
+    }
+    s.admitted_requests = m.admitted_requests;
+    s.deferred_turns = m.rejected_requests;
+    s.oversized_requests = b->oversized;
+    s.eos = m.unverified_pages;
+    s.truncated = m.truncated_pages;
+    s.cancelled = m.cancelled_pages;
+    s.failed = m.failed_pages;
+    return s;
+}
+crispembed_paddle_placement_v1 crispembed_paddle_batch_placement_v1(const crispembed_paddle_batch * b) {
+    if (!b) return {};
+    std::lock_guard<std::mutex> lock(b->mutex);
+    const auto & p = b->placement;
+    crispembed_paddle_placement_v1 out{};
+    out.shared_vision_steps = p.vision.shared;
+    out.shared_prefill_steps = p.prefill.shared;
+    out.shared_decode_steps = p.decode.shared;
+    if (b->hardware_gpu) {
+        out.gpu_vision_projection_steps = p.vision.projections;
+        out.gpu_vision_attention_steps = p.vision.attention;
+        out.gpu_prefill_projection_steps = p.prefill.projections;
+        out.gpu_prefill_attention_steps = p.prefill.attention;
+        out.gpu_prefill_kv_steps = p.prefill.kv;
+        out.gpu_decode_projection_steps = p.decode.projections;
+        out.gpu_decode_attention_steps = p.decode.attention;
+        out.gpu_decode_kv_steps = p.decode.kv;
+    }
+    return out;
+}
 const char * crispembed_paddle_batch_backend(const crispembed_paddle_batch * b) {
     return b ? qwen2vl_ocr::paddle_backend(b->engine.get()) : nullptr;
+}
+const char * crispembed_paddle_batch_device_description(const crispembed_paddle_batch * b) {
+    return b ? qwen2vl_ocr::paddle_device_description(b->engine.get()) : nullptr;
 }
 void crispembed_paddle_batch_free(crispembed_paddle_batch * b) {
     delete b;
