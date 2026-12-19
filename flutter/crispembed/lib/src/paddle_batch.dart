@@ -6,6 +6,10 @@ import 'package:ffi/ffi.dart';
 
 enum PaddleStatus { pending, eos, limit, repeat, cancelled, error }
 
+/// Scheduling class for a submission. Bulk is the default FIFO class;
+/// interactive work receives the configured weighted share under contention.
+enum PaddlePriority { bulk, interactive }
+
 /// Copied data. It remains valid after both handles have been disposed.
 final class PaddleOutput {
   final PaddleStatus status;
@@ -33,6 +37,24 @@ final class PaddleStats extends Struct {
   external int peakPrefillWidth;
 }
 
+/// Snapshot of the two priority classes, returned by value.
+final class PaddleSchedule extends Struct {
+  @Uint64()
+  external int bulkQueued;
+  @Uint64()
+  external int interactiveQueued;
+  @Uint32()
+  external int interactiveWeight;
+  @Uint32()
+  external int reserved;
+  @Uint64()
+  external int bulkAdmitted;
+  @Uint64()
+  external int interactiveAdmitted;
+  @Uint64()
+  external int contentionAdmissions;
+}
+
 typedef _Handle = Pointer<Void>;
 typedef _Action = int Function(_Handle);
 typedef _ActionNative = Int32 Function(_Handle);
@@ -42,6 +64,10 @@ typedef _Submit = _Handle Function(
     _Handle, Pointer<Uint8>, int, int, int, Pointer<Utf8>, int);
 typedef _SubmitNative = _Handle Function(
     _Handle, Pointer<Uint8>, Int32, Int32, Int32, Pointer<Utf8>, Int32);
+typedef _SubmitPriority = _Handle Function(
+    _Handle, Pointer<Uint8>, int, int, int, Pointer<Utf8>, int, int);
+typedef _SubmitPriorityNative = _Handle Function(
+    _Handle, Pointer<Uint8>, Int32, Int32, Int32, Pointer<Utf8>, Int32, Int32);
 
 class _Api {
   final DynamicLibrary lib;
@@ -53,10 +79,14 @@ class _Api {
           Pointer<Utf8>, int, int)>('crispembed_paddle_batch_init');
   late final submit =
       lib.lookupFunction<_SubmitNative, _Submit>('crispembed_paddle_submit');
+  late final submitPriority = lib.lookupFunction<_SubmitPriorityNative,
+      _SubmitPriority>('crispembed_paddle_submit_priority');
   late final step =
       lib.lookupFunction<_ActionNative, _Action>('crispembed_paddle_step');
   late final stats = lib.lookupFunction<PaddleStats Function(_Handle),
       PaddleStats Function(_Handle)>('crispembed_paddle_batch_stats');
+  late final schedule = lib.lookupFunction<PaddleSchedule Function(_Handle),
+      PaddleSchedule Function(_Handle)>('crispembed_paddle_batch_schedule_v1');
   late final backend = lib.lookupFunction<Pointer<Utf8> Function(_Handle),
       Pointer<Utf8> Function(_Handle)>('crispembed_paddle_batch_backend');
   late final free =
@@ -117,7 +147,10 @@ final class CrispPaddleBatch {
 
   /// Copies packed, interleaved gray/RGB/RGBA pixels and the prompt.
   PaddleRequest submit(Uint8List pixels, int width, int height,
-      {int channels = 3, String prompt = 'OCR:', int maxTokens = 512}) {
+      {int channels = 3,
+      String prompt = 'OCR:',
+      int maxTokens = 512,
+      PaddlePriority priority = PaddlePriority.bulk}) {
     final batch = _live;
     if (!_positiveInt32(width) ||
         !_positiveInt32(height) ||
@@ -136,8 +169,8 @@ final class CrispPaddleBatch {
     return using((arena) {
       final buffer = arena<Uint8>(pixels.length);
       buffer.asTypedList(pixels.length).setAll(0, pixels);
-      final handle = _api.submit(batch, buffer, width, height, channels,
-          prompt.toNativeUtf8(allocator: arena), maxTokens);
+      final handle = _api.submitPriority(batch, buffer, width, height, channels,
+          prompt.toNativeUtf8(allocator: arena), maxTokens, priority.index);
       if (handle == nullptr)
         throw StateError('Invalid submission or Paddle queue full');
       return PaddleRequest._(_api, handle);
@@ -152,6 +185,7 @@ final class CrispPaddleBatch {
   }
 
   PaddleStats get stats => _api.stats(_live);
+  PaddleSchedule get schedule => _api.schedule(_live);
 
   String? get backend {
     final name = _api.backend(_live);

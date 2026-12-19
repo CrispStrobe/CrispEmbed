@@ -300,6 +300,88 @@ void set_variable(const char * name, const char * value) {
 #endif
 }
 
+void exercise_priority() {
+    fixture_file file;
+    fixture(file.path.c_str(), true);
+    set_variable("CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT", "");
+    auto * batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 3);
+    require(batch, "priority model load");
+    auto sched = [&] { return crispembed_paddle_batch_schedule_v1(batch); };
+    auto s = sched();
+    require(s.interactive_weight == 3 && !s.bulk_queued && !s.interactive_queued && !s.bulk_admitted &&
+                !s.interactive_admitted && !s.contention_admissions,
+            "default priority schedule snapshot");
+    std::vector<uint8_t> pixels(28 * 28 * 3, 17);
+    auto submit = [&](int priority, uint8_t value = 17) {
+        std::fill(pixels.begin(), pixels.end(), value);
+        return crispembed_paddle_submit_priority(batch, pixels.data(), 28, 28, 3, "OCR:", 2, priority);
+    };
+    require(!submit(2) && !submit(-1), "unknown priority class rejected");
+    require(
+        !crispembed_paddle_submit_priority(batch, pixels.data(), 0, 28, 3, "OCR:", 2, CRISPEMBED_PADDLE_INTERACTIVE),
+        "priority path keeps input bounds");
+    // Six waiting requests fill 2 * slots. Within each class the requests are
+    // FIFO; smooth WRR with a 3:1 interactive:bulk weight yields I,I,B,I,I,B
+    // across the three active slots and the next three admissions.
+    auto * b1 = submit(CRISPEMBED_PADDLE_BULK, 1);
+    auto * i1 = submit(CRISPEMBED_PADDLE_INTERACTIVE, 2);
+    auto * i2 = submit(CRISPEMBED_PADDLE_INTERACTIVE, 3);
+    auto * b2 = crispembed_paddle_submit(batch, pixels.data(), 28, 28, 3, "OCR:", 2);
+    auto * i3 = submit(CRISPEMBED_PADDLE_INTERACTIVE, 5);
+    auto * i4 = submit(CRISPEMBED_PADDLE_INTERACTIVE, 6);
+    require(b1 && i1 && i2 && b2 && i3 && i4, "mixed priority submit");
+    require(!submit(CRISPEMBED_PADDLE_BULK), "combined queue capacity applies");
+    s = sched();
+    require(s.bulk_queued == 2 && s.interactive_queued == 4 && !s.interactive_admitted && !s.bulk_admitted,
+            "waiting classes reported separately");
+    require(crispembed_paddle_step(batch) == 3, "first mixed admission wave");
+    auto done = [](crispembed_paddle_request * r) { return crispembed_paddle_poll(r) == CRISPEMBED_PADDLE_EOS; };
+    auto waiting = [](crispembed_paddle_request * r) { return crispembed_paddle_poll(r) == CRISPEMBED_PADDLE_PENDING; };
+    require(done(i1) && done(i2) && done(b1) && waiting(i3) && waiting(i4) && waiting(b2),
+            "weighted class order I,I,B before the next interactive turn");
+    s = sched();
+    require(s.bulk_queued == 1 && s.interactive_queued == 2 && s.bulk_admitted == 1 && s.interactive_admitted == 2 &&
+                s.contention_admissions == 3,
+            "first wave schedule counters");
+    require(crispembed_paddle_step(batch) == 0, "second mixed admission wave");
+    require(done(i3) && done(i4) && done(b2), "all mixed requests completed");
+    s = sched();
+    require(s.bulk_admitted == 2 && s.interactive_admitted == 4 && s.contention_admissions == 5 && !s.bulk_queued &&
+                !s.interactive_queued,
+            "final mixed schedule counters");
+    for (auto * r : { i1, i2, i3, i4, b1, b2 }) crispembed_paddle_request_free(r);
+    crispembed_paddle_batch_free(batch);
+
+    // Equal weights alternate the classes instead of giving interactive work
+    // a threefold share.
+    set_variable("CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT", "1");
+    batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 3);
+    require(batch && sched().interactive_weight == 1, "equal priority weight accepted");
+    std::vector<crispembed_paddle_request *> requests;
+    for (int i = 0; i < 3; ++i) requests.push_back(submit(CRISPEMBED_PADDLE_BULK, uint8_t(10 + i)));
+    for (int i = 0; i < 3; ++i) requests.push_back(submit(CRISPEMBED_PADDLE_INTERACTIVE, uint8_t(20 + i)));
+    require(crispembed_paddle_step(batch) == 3 && done(requests[3]) && done(requests[0]) && done(requests[4]) &&
+                waiting(requests[1]) && waiting(requests[2]) && waiting(requests[5]),
+            "equal weight alternates I,B,I");
+    require(crispembed_paddle_step(batch) == 0 && done(requests[1]) && done(requests[5]) && done(requests[2]),
+            "equal weight alternates B,I,B");
+    s = sched();
+    require(s.bulk_admitted == 3 && s.interactive_admitted == 3 && s.contention_admissions == 5,
+            "equal weight counters");
+    for (auto * r : requests) crispembed_paddle_request_free(r);
+    crispembed_paddle_batch_free(batch);
+
+    for (const char * invalid : { "0", "65", "1x", "-1", "18446744073709551616" }) {
+        set_variable("CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT", invalid);
+        require(!crispembed_paddle_batch_init(file.path.c_str(), 1, 3), "invalid interactive weight fails closed");
+    }
+    set_variable("CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT", "64");
+    batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 1);
+    require(batch && sched().interactive_weight == 64, "maximum interactive weight accepted");
+    crispembed_paddle_batch_free(batch);
+    set_variable("CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT", "");
+}
+
 void exercise_admission() {
     fixture_file file;
     fixture(file.path.c_str(), false);
@@ -545,6 +627,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         exercise(false);
         exercise(true);
         exercise_capacity();
+        exercise_priority();
         exercise_admission();
         exercise_cancel_race();
         std::puts("Paddle VLM shared graph, scalar parity, EOS, cancellation and slot reuse passed");

@@ -17,6 +17,21 @@ pub struct PaddleStats {
     pub peak_prefill_width: c_int,
 }
 
+pub const PADDLE_BULK: c_int = 0;
+pub const PADDLE_INTERACTIVE: c_int = 1;
+
+#[derive(Clone, Copy, Debug, Default)]
+#[repr(C)]
+pub struct PaddleSchedule {
+    pub bulk_queued: u64,
+    pub interactive_queued: u64,
+    pub interactive_weight: u32,
+    pub reserved: u32,
+    pub bulk_admitted: u64,
+    pub interactive_admitted: u64,
+    pub contention_admissions: u64,
+}
+
 extern "C" {
     pub fn crispembed_paddle_batch_init(
         model_path: *const c_char,
@@ -32,8 +47,19 @@ extern "C" {
         prompt: *const c_char,
         max_tokens: c_int,
     ) -> *mut PaddleRequest;
+    pub fn crispembed_paddle_submit_priority(
+        batch: *mut PaddleBatch,
+        pixels: *const u8,
+        width: c_int,
+        height: c_int,
+        channels: c_int,
+        prompt: *const c_char,
+        max_tokens: c_int,
+        priority: c_int,
+    ) -> *mut PaddleRequest;
     pub fn crispembed_paddle_step(batch: *mut PaddleBatch) -> c_int;
     pub fn crispembed_paddle_batch_stats(batch: *const PaddleBatch) -> PaddleStats;
+    pub fn crispembed_paddle_batch_schedule_v1(batch: *const PaddleBatch) -> PaddleSchedule;
     pub fn crispembed_paddle_batch_backend(batch: *const PaddleBatch) -> *const c_char;
     pub fn crispembed_paddle_batch_free(batch: *mut PaddleBatch);
     pub fn crispembed_paddle_cancel(request: *mut PaddleRequest) -> c_int;

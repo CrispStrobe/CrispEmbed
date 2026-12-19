@@ -28,6 +28,17 @@ uint64_t active_limit(const char * name, uint64_t fallback) {
     return limit;
 }
 
+uint32_t interactive_weight_limit() {
+    const char * value = core_env::value("CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT");
+    if (!value) return 3;
+    const auto * end = value + std::strlen(value);
+    uint32_t weight = 0;
+    const auto parsed = std::from_chars(value, end, weight);
+    if (parsed.ec != std::errc{} || parsed.ptr != end || weight < 1 || weight > 64)
+        throw std::invalid_argument("CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT");
+    return weight;
+}
+
 admission::outcome classify(crispembed_paddle_status status) {
     switch (status) {
     case CRISPEMBED_PADDLE_EOS:
@@ -94,28 +105,53 @@ struct crispembed_paddle_batch {
     uint64_t oversized = 0;
     mutable std::mutex mutex;
     std::mutex driver;
-    std::deque<Job> queue;
+    std::deque<Job> queue[2];
     std::vector<Job> active;
     std::vector<paddle_sequence *> lanes;
     std::vector<paddle_input> inputs;
+    uint32_t interactive_weight = 3;
+    // Smooth weighted round-robin current weights for the two priority
+    // classes. Only advanced by admissions made while both classes wait.
+    int64_t fair_bulk = 0, fair_interactive = 0;
+    uint64_t bulk_admitted = 0, interactive_admitted = 0, contention_admissions = 0;
     crispembed_paddle_stats stats{};
     paddle_placement placement{};
     bool hardware_gpu = false;
 
+    size_t queue_size() const { return queue[0].size() + queue[1].size(); }
+
     ~crispembed_paddle_batch() {
-        for (auto & job : queue) job->result->finish(CRISPEMBED_PADDLE_CANCELLED);
+        for (auto & q : queue)
+            for (auto & job : q) job->result->finish(CRISPEMBED_PADDLE_CANCELLED);
         for (auto & job : active) job->result->finish(CRISPEMBED_PADDLE_CANCELLED);
     }
     // Called with mutex held. A cancelled waiter must not consume capacity
     // while all active requests are still decoding.
     void reclaim_cancelled() {
-        queue.erase(std::remove_if(queue.begin(), queue.end(),
+        for (auto & q : queue) {
+            q.erase(std::remove_if(q.begin(), q.end(),
                                    [&](const Job & job) {
                                        if (job->pending()) return false;
                                        queued_bytes -= job->pixels.size();
                                        return true;
                                    }),
-                    queue.end());
+                    q.end());
+        }
+    }
+    // Caller holds the mutex and both class queues are nonempty. Smooth WRR
+    // gives an interactive share of interactive_weight admissions against one
+    // bulk admission, spreading bulk turns across the pattern. Ties prefer the
+    // interactive class. Returns the selected class index and advances state;
+    // the caller restores fair_bulk/fair_interactive when no admission follows.
+    int select_contended_class() {
+        fair_bulk += 1;
+        fair_interactive += int64_t(interactive_weight);
+        const bool interactive = fair_interactive >= fair_bulk;
+        if (interactive)
+            fair_interactive -= int64_t(1 + interactive_weight);
+        else
+            fair_bulk -= int64_t(1 + interactive_weight);
+        return interactive ? CRISPEMBED_PADDLE_INTERACTIVE : CRISPEMBED_PADDLE_BULK;
     }
     void retire() {
         for (auto it = active.begin(); it != active.end();) {
@@ -141,17 +177,43 @@ struct crispembed_paddle_batch {
         {
             std::lock_guard<std::mutex> lock(mutex);
             reclaim_cancelled();
-            while (!queue.empty() && active.size() < slots) {
+            while (active.size() < slots && queue_size()) {
+                const bool both_valid =
+                    !queue[CRISPEMBED_PADDLE_BULK].empty() && !queue[CRISPEMBED_PADDLE_INTERACTIVE].empty();
+                const int64_t saved_bulk = fair_bulk, saved_interactive = fair_interactive;
+                const int priority =
+                    both_valid ? select_contended_class()
+                               : (queue[CRISPEMBED_PADDLE_INTERACTIVE].empty() ? CRISPEMBED_PADDLE_BULK
+                                                                               : CRISPEMBED_PADDLE_INTERACTIVE);
+                auto & q = queue[priority];
+                if (!q.front()->pending()) {
+                    // Cancelled after reclaim, before admission: drop it without
+                    // consuming this turn's scheduling share.
+                    queued_bytes -= q.front()->pixels.size();
+                    q.pop_front();
+                    fair_bulk = saved_bulk;
+                    fair_interactive = saved_interactive;
+                    continue;
+                }
                 if (policy) {
                     // Oversized single requests were rejected at submit. A
-                    // blocked front will fit once the current occupants drain.
-                    auto attempt = policy->try_admit(queue.front()->cost());
-                    if (!attempt.reservation) break;
-                    queue.front()->reservation = std::move(attempt.reservation);
+                    // blocked class head keeps its turn until occupants drain.
+                    auto attempt = policy->try_admit(q.front()->cost());
+                    if (!attempt.reservation) {
+                        fair_bulk = saved_bulk;
+                        fair_interactive = saved_interactive;
+                        break;
+                    }
+                    q.front()->reservation = std::move(attempt.reservation);
                 }
-                auto job = std::move(queue.front());
-                queue.pop_front();
+                auto job = std::move(q.front());
+                q.pop_front();
                 queued_bytes -= job->pixels.size();
+                if (priority == CRISPEMBED_PADDLE_BULK)
+                    bulk_admitted = admission::sat_add(bulk_admitted, 1);
+                else
+                    interactive_admitted = admission::sat_add(interactive_admitted, 1);
+                if (both_valid) contention_admissions = admission::sat_add(contention_admissions, 1);
                 if (!job->pending()) continue;
                 inputs.push_back({ &job->sequence, job->pixels.data(), job->width, job->height, job->channels,
                                    job->prompt.c_str(), job->max_tokens });
@@ -197,7 +259,7 @@ struct crispembed_paddle_batch {
             retire();
         }
         std::lock_guard<std::mutex> lock(mutex);
-        return int(active.size() + queue.size());
+        return int(active.size() + queue_size());
     }
 };
 
@@ -207,6 +269,7 @@ crispembed_paddle_batch * crispembed_paddle_batch_init(const char * path, int th
         return nullptr;
     try {
         auto batch = std::make_unique<crispembed_paddle_batch>();
+        batch->interactive_weight = interactive_weight_limit();
         if (core_env::on("CRISPEMBED_PADDLE_ADMISSION")) {
             batch->limits = { uint64_t(slots), active_limit("CRISPEMBED_PADDLE_ACTIVE_PIXELS", 64000000),
                               active_limit("CRISPEMBED_PADDLE_ACTIVE_TOKENS", 16384),
@@ -226,12 +289,14 @@ crispembed_paddle_batch * crispembed_paddle_batch_init(const char * path, int th
     }
 }
 
-crispembed_paddle_request * crispembed_paddle_submit(crispembed_paddle_batch * b, const uint8_t * pixels, int width,
-                                                     int height, int channels, const char * prompt, int max_tokens) {
+static crispembed_paddle_request * submit_impl(crispembed_paddle_batch * b, const uint8_t * pixels, int width,
+                                               int height, int channels, const char * prompt, int max_tokens,
+                                               int priority) {
     if (!b || !pixels || width < 1 || height < 1 || width > 32768 || height > 32768 ||
         int64_t(width) * height > 64000000 || (channels != 1 && channels != 3 && channels != 4) || !prompt ||
         !*prompt || std::strlen(prompt) > 4096 || max_tokens < 1 || max_tokens > 8192)
         return nullptr;
+    if (priority != CRISPEMBED_PADDLE_BULK && priority != CRISPEMBED_PADDLE_INTERACTIVE) return nullptr;
     try {
         const size_t size = size_t(width) * height * channels;
         std::lock_guard<std::mutex> lock(b->mutex);
@@ -240,7 +305,7 @@ crispembed_paddle_request * crispembed_paddle_submit(crispembed_paddle_batch * b
             return nullptr;
         }
         b->reclaim_cancelled();
-        if (b->queue.size() >= 2 * b->slots || size > max_queue_bytes - b->queued_bytes) return nullptr;
+        if (b->queue_size() >= 2 * b->slots || size > max_queue_bytes - b->queued_bytes) return nullptr;
         auto request = std::make_unique<crispembed_paddle_request>();
         request->result = std::make_shared<Result>();
         auto job = std::make_unique<Work>();
@@ -251,12 +316,23 @@ crispembed_paddle_request * crispembed_paddle_submit(crispembed_paddle_batch * b
         job->channels = channels;
         job->prompt = prompt;
         job->max_tokens = max_tokens;
-        b->queue.push_back(std::move(job));
+        b->queue[priority].push_back(std::move(job));
         b->queued_bytes += size;
         return request.release();
     } catch (...) {
         return nullptr;
     }
+}
+
+crispembed_paddle_request * crispembed_paddle_submit(crispembed_paddle_batch * b, const uint8_t * pixels, int width,
+                                                     int height, int channels, const char * prompt, int max_tokens) {
+    return submit_impl(b, pixels, width, height, channels, prompt, max_tokens, CRISPEMBED_PADDLE_BULK);
+}
+
+crispembed_paddle_request * crispembed_paddle_submit_priority(crispembed_paddle_batch * b, const uint8_t * pixels,
+                                                              int width, int height, int channels, const char * prompt,
+                                                              int max_tokens, int priority) {
+    return submit_impl(b, pixels, width, height, channels, prompt, max_tokens, priority);
 }
 
 int crispembed_paddle_step(crispembed_paddle_batch * b) {
@@ -296,12 +372,14 @@ crispembed_paddle_admission_stats crispembed_paddle_batch_admission(const crispe
     s.active_pixels = m.used.pixels;
     s.active_tokens = m.used.tokens;
     s.active_bytes = m.used.bytes;
-    s.queued_requests = b->queue.size();
+    s.queued_requests = b->queue_size();
     s.queued_bytes = b->queued_bytes;
-    for (const auto & job : b->queue) {
-        const auto cost = job->cost();
-        s.queued_pixels += cost.pixels;
-        s.queued_tokens += cost.tokens;
+    for (const auto & q : b->queue) {
+        for (const auto & job : q) {
+            const auto cost = job->cost();
+            s.queued_pixels += cost.pixels;
+            s.queued_tokens += cost.tokens;
+        }
     }
     s.admitted_requests = m.admitted_requests;
     s.deferred_turns = m.rejected_requests;
@@ -310,6 +388,18 @@ crispembed_paddle_admission_stats crispembed_paddle_batch_admission(const crispe
     s.truncated = m.truncated_pages;
     s.cancelled = m.cancelled_pages;
     s.failed = m.failed_pages;
+    return s;
+}
+crispembed_paddle_schedule_v1 crispembed_paddle_batch_schedule_v1(const crispembed_paddle_batch * b) {
+    if (!b) return {};
+    std::lock_guard<std::mutex> lock(b->mutex);
+    crispembed_paddle_schedule_v1 s{};
+    s.bulk_queued = b->queue[CRISPEMBED_PADDLE_BULK].size();
+    s.interactive_queued = b->queue[CRISPEMBED_PADDLE_INTERACTIVE].size();
+    s.interactive_weight = b->interactive_weight;
+    s.bulk_admitted = b->bulk_admitted;
+    s.interactive_admitted = b->interactive_admitted;
+    s.contention_admissions = b->contention_admissions;
     return s;
 }
 crispembed_paddle_placement_v1 crispembed_paddle_batch_placement_v1(const crispembed_paddle_batch * b) {

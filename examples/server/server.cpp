@@ -2435,6 +2435,12 @@ int main(int argc, char ** argv) {
             std::vector<std::string> pv;
             if (json_extract_strings(body, "prompt", pv) > 0) req_prompt = pv.front();
         }
+        int req_priority = CRISPEMBED_PADDLE_BULK;
+        if (paddle && !server_paddle::parse_priority(body, req_priority)) {
+            res.status = 400;
+            res.set_content("{\"error\":\"invalid Paddle priority\"}", "application/json");
+            return;
+        }
 
         const bool has_generation_params =
             core_json::json_find_key_value(body, "repetition_penalty") != std::string::npos ||
@@ -2451,8 +2457,8 @@ int main(int argc, char ** argv) {
                 return;
             }
             server_paddle::pixels rgb(stbi_load(image_path.c_str(), &w, &h, &ch, 3), stbi_image_free);
-            const auto out =
-                paddle->recognize(std::move(rgb), w, h, req_prompt, req_max_tokens, req.is_connection_closed);
+            const auto out = paddle->recognize(std::move(rgb), w, h, req_prompt, req_max_tokens,
+                                               req.is_connection_closed, req_priority);
             if (out.error) {
                 res.status = out.code;
                 res.set_content("{\"error\":\"" + json_escape(out.error) + "\"}", "application/json");
@@ -2591,6 +2597,9 @@ int main(int argc, char ** argv) {
             std::string err;
             if (!server_compat::parse_chat_ocr_request(req.body, cr, err))
                 return fail(400, err, "invalid_request_error");
+            int cr_priority = CRISPEMBED_PADDLE_BULK;
+            if (paddle && !server_paddle::parse_priority(req.body, cr_priority))
+                return fail(400, "invalid Paddle priority", "invalid_request_error");
             if (paddle &&
                 (cr.max_tokens > 8192 || cr.prompt.size() > 4096 || cr.prompt.find('\0') != std::string::npos ||
                  json_extract_number(req.body, "temperature", 0) != 0 ||
@@ -2624,8 +2633,8 @@ int main(int argc, char ** argv) {
             auto t0 = std::chrono::steady_clock::now();
             server_compat::ocr_finish_evidence finish_evidence{};
             if (paddle) {
-                out =
-                    paddle->recognize(std::move(pixel_owner), w, h, cr.prompt, cr.max_tokens, req.is_connection_closed);
+                out = paddle->recognize(std::move(pixel_owner), w, h, cr.prompt, cr.max_tokens,
+                                        req.is_connection_closed, cr_priority);
                 if (out.error) {
                     if (out.code == 429 && svr.load_cfg.retry_after >= 0)
                         res.set_header("Retry-After", std::to_string(svr.load_cfg.retry_after));

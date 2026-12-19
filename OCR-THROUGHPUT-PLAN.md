@@ -168,3 +168,36 @@ placement from #325 are exposed in resident document results.
   24 capped responses and 24 verified completions. Only the latter qualified.
   Four local partitions tested reconciliation. No multi-GPU scaling, CUDA
   container qualification, paid job or corpus rate follows from these controls.
+
+## Mixed-priority scheduling (19 December 2026)
+
+[PR 327](https://github.com/CrispStrobe/CrispEmbed/pull/327) prepares
+mixed-priority scheduling (not yet qualified on hosted CI or hardware). CE-TH06's
+fair interactive-versus-bulk policy now has an additive native path:
+
+- `crispembed_paddle_submit` keeps the default bulk FIFO class. The new
+  `crispembed_paddle_submit_priority` accepts bulk (0) or interactive (1),
+  rejects any other class, and shares the existing input and combined queue
+  limits. `crispembed_paddle_batch_schedule_v1` reports separate queued and
+  admitted counts, the configured interactive weight and contention admissions.
+- When both classes wait, smooth weighted round-robin selects the class per
+  admission (default 3 interactive admits per bulk admit; ties prefer
+  interactive). `CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT` overrides the weight in
+  1–64 once at batch init and invalid values fail initialization. A class head
+  blocked by an active budget keeps its turn; single-class waits remain FIFO.
+  This orders admissions only: pixel/byte/token reservations, EOS provenance
+  and quality gates are unchanged.
+- The HTTP worker accepts an optional `"priority": "bulk"|"interactive"` field
+  on `/ocr/model` and `/v1/chat/completions` (other shapes return 400) and
+  exports the schedule snapshot in `/health`. Rust and Dart batch bindings
+  expose the class and snapshot.
+
+Local evidence on an Apple M1 CPU build: the generated-GGUF `test-paddle-sequence`
+passed with new priority-order, equal-weight, validation and counter cases,
+including the unchanged FIFO and reservation controls, and
+`tests/test_server_paddle.py` passed the new priority/health/startup cases.
+No real-device mixed-load latency/fairness curve, memory measurement, hosted
+CI at the exact head, holdout quality panel or application pin change follows
+from these local synthetic controls. Device memory feedback, quality-qualified
+adaptive feedback in the runtime and representative throughput comparisons
+remain open.
