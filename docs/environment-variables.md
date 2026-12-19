@@ -306,6 +306,9 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   legacy path for that gate. Qualified identical to the original remote code on
   all five suite cases, F32 and F16, for 1.8 (run 47174665297) and 1.6
   (run 47188544152); see [docs](paddleocr-vl.md).
+  For these upstream-profile GGUFs, `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` now
+  defaults to 0 (plain greedy), preserving legitimate repeated transcription;
+  set explicitly to 3 to restore the prior suppression policy.
 - Every other GGUF (including the published 0.9B and 1.6 Q8_0/Q4_K files):
   default **off**, `=1` opts in. Their behavior is unchanged.
 
@@ -323,6 +326,13 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   `paddleocr_vl.generation_prompt` when the converter recorded it (1.5+ record
   `"Assistant:\n"`), else legacy `"Assistant: "`. `1` forces `"Assistant:\n"`;
   `0` forces `"Assistant: "`.
+
+- `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH` — experimental, default off.
+  Only upstream-profile PaddleOCR-VL with a successful F16 backend KV cache
+  is eligible. Reuse one decode graph per 256-token attention bucket instead
+  of rebuilding it per token; dynamic KV writes select each row by graph input.
+  This changes graph shape and can affect arithmetic, so exact decoded parity,
+  repeat stability and backend throughput remain separate, pending gates.
 
 ### VLM memory budgets
 
@@ -472,7 +482,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-549 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+550 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1111,7 +1121,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QWEN2VL_FORCE_IDS` | value | unset | value | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_METAL_FA` | off/value | ON (opt-out `=0`) | value | production default (opt-out) | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_METAL_SPLIT_K` | on/value | off | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` | tiles keep it at 0.9996 (tests/results/mineru25/metal-m1). =0 restores ggml-metal's default kernels for either profile. |
-| `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` | value | unset | int | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` | value | unset | value | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_REF` | value | unset | path | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_TELEOCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/marker.cpp` +3 |  |
 | `CRISPEMBED_TELEOCR_GPU` | off/on/value | mixed (see code) | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
@@ -1420,6 +1430,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_PREPROC` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_NO_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |
