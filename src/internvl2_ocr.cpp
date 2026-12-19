@@ -71,15 +71,14 @@ static const char * backend_reg_name(ggml_backend_t backend) {
     return reg ? ggml_backend_reg_name(reg) : nullptr;
 }
 
-static ggml_tensor * vlm_mul_mat(context & ctx, ggml_context * g, ggml_tensor * a, ggml_tensor * b,
-                                 bool use_f32_prec) {
+static ggml_tensor * vlm_mul_mat(context & ctx, ggml_context * g, ggml_tensor * a, ggml_tensor * b, bool use_f32_prec) {
     // CPU quantized matmuls otherwise quantize the F32 activations to
     // Q8_0/Q8_K inside vec_dot (GGML_PREC_F32 is not consulted by ggml-cpu's
     // MUL_MAT). The shared custom op dequantizes one weight row per worker and
     // keeps F32 activations, matching the Vulkan full-F32-staging path.
     if (use_f32_prec && ggml_backend_is_cpu(ctx.backend) && ggml_is_quantized(a->type) &&
-        ggml_get_type_traits(a->type)->to_float && b->type == GGML_TYPE_F32 &&
-        a->ne[2] == 1 && a->ne[3] == 1 && b->ne[2] == 1 && b->ne[3] == 1) {
+        ggml_get_type_traits(a->type)->to_float && b->type == GGML_TYPE_F32 && a->ne[2] == 1 && a->ne[3] == 1 &&
+        b->ne[2] == 1 && b->ne[3] == 1) {
         return core_cpu::quant_f32_matmul(g, a, ggml_cont(g, b));
     }
     ggml_tensor * r = ggml_mul_mat(g, a, b);
@@ -92,10 +91,9 @@ static ggml_tensor * vlm_mul_mat(context & ctx, ggml_context * g, ggml_tensor * 
 // (D, T) with D = hd * nh, matching the flash_attn_ext result after its
 // reshape. Q: (hd, T, nh); K/V: (hd, Lk, nkv) (GQA broadcast nkv -> nh);
 // mask: (Lk, T) F16 or null. Query rows are chunked to bound score memory.
-static ggml_tensor * manual_attention(context & ctx, ggml_context * g,
-                                      ggml_tensor * Q, ggml_tensor * K, ggml_tensor * V,
-                                      ggml_tensor * mask, int hd, int nh, int T,
-                                      float scale, int chunk) {
+static ggml_tensor * manual_attention(context & ctx, ggml_context * g, ggml_tensor * Q, ggml_tensor * K,
+                                      ggml_tensor * V, ggml_tensor * mask, int hd, int nh, int T, float scale,
+                                      int chunk) {
     const int D = hd * nh;
     ggml_tensor * Vt = ggml_cont(g, ggml_permute(g, V, 1, 0, 2, 3)); // (Lk, hd, nkv)
     ggml_tensor * out = nullptr;
@@ -113,7 +111,7 @@ static ggml_tensor * manual_attention(context & ctx, ggml_context * g,
         }
         scores = ggml_soft_max_ext(g, scores, m, scale, 0.0f);
         ggml_tensor * a = vlm_mul_mat(ctx, g, Vt, scores, ctx.prec_attention); // (hd, qn, nh)
-        a = ggml_cont(g, ggml_permute(g, a, 0, 2, 1, 3)); // (hd, nh, qn)
+        a = ggml_cont(g, ggml_permute(g, a, 0, 2, 1, 3));                      // (hd, nh, qn)
         a = ggml_reshape_2d(g, a, D, qn);
         out = out ? ggml_concat(g, out, a, 1) : a;
     }
@@ -636,12 +634,11 @@ vision_graph build_vision_graph(context & ctx) {
     const int patch_flat = 3 * P * P;             // 588
     const float ln_eps = vhp.layer_norm_eps;
     const int n_layers = (int)vhp.num_hidden_layers;
-    const int attn_chunks = ctx.explicit_attention
-                                ? (n_pos + kVisionAttnChunk - 1) / kVisionAttnChunk : 0;
+    const int attn_chunks = ctx.explicit_attention ? (n_pos + kVisionAttnChunk - 1) / kVisionAttnChunk : 0;
     const int per_layer_tensors = 40 + attn_chunks * 12;
 
-    size_t meta_size =
-        (size_t)(n_layers * per_layer_tensors + 100) * ggml_tensor_overhead() + ggml_graph_overhead_custom(16384, false);
+    size_t meta_size = (size_t)(n_layers * per_layer_tensors + 100) * ggml_tensor_overhead() +
+                       ggml_graph_overhead_custom(16384, false);
     ctx.compute_meta.resize(meta_size);
     ggml_init_params ip{ meta_size, ctx.compute_meta.data(), true };
     ggml_context * g = ggml_init(ip);
@@ -1280,8 +1277,7 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
         fprintf(stderr, "  Ready (%s, %d threads)\n", bname, n_threads);
         if (ctx.precision_mode != "default") {
             fprintf(stderr, "  precision mode: %s (%s)\n", ctx.precision_mode.c_str(),
-                    ctx.explicit_attention ? "explicit attention + F32 matmuls/KV"
-                                           : "backend precision hints");
+                    ctx.explicit_attention ? "explicit attention + F32 matmuls/KV" : "backend precision hints");
         }
     }
 

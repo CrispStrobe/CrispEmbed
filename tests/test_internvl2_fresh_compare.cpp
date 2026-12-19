@@ -184,7 +184,7 @@ static int crispembed_test_main(int argc, char ** argv) {
     auto secs = [](auto a, auto b) { return std::chrono::duration<double>(b - a).count(); };
     long peak_rss_kib = 0;
 #if !defined(_WIN32)
-    struct rusage ru{};
+    struct rusage ru {};
     if (getrusage(RUSAGE_SELF, &ru) == 0) {
 #if defined(__APPLE__)
         peak_rss_kib = (long)(ru.ru_maxrss / 1024);
@@ -215,8 +215,9 @@ static int crispembed_test_main(int argc, char ** argv) {
             (gen_ok && !gen_eos && (int)gen.token_ids.size() >= max_tokens) ? "true" : "false");
     fprintf(out, " \"generate_ids\": %s,\n", id_array(gen.token_ids).c_str());
     fprintf(out, " \"generate_text\": \"%s\",\n", json_escape(gen.text).c_str());
-    fprintf(out, " \"timings\": {\"load_s\": %.6f, \"vision_s\": %.6f, \"teacher_forced_s\": %.6f, "
-                 "\"generate_s\": %.6f},\n",
+    fprintf(out,
+            " \"timings\": {\"load_s\": %.6f, \"vision_s\": %.6f, \"teacher_forced_s\": %.6f, "
+            "\"generate_s\": %.6f},\n",
             secs(t_load0, t_load1), secs(t_vis0, t_vis1), secs(t_tf0, t_tf1), secs(t_gen0, t_gen1));
     fprintf(out, " \"peak_rss_kib\": %ld\n", peak_rss_kib);
     fprintf(out, "}\n");
