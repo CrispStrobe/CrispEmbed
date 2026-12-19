@@ -10,11 +10,15 @@ publication, alias, default or app-pin decision. Each lane appends its own dated
 
 | Claimed branch/lane | Claimed scope paths | Bounded acceptance / stop point |
 |---|---|---|
-| `feat/oxr-exact-candidate-qual-20261219` | `docs/oxr-mixed-quality.md`, `docs/oxr.md`, `tests/results/oxr/` (new receipts), `tools/kaggle/oxr-f32source/`, `tools/kaggle/oxr-mixed-quality/`, `tools/kaggle/oxr-final-logits/`, `src/oxr_ocr.cpp` (cached-step logits observer only), `tests/oxr_logits_dump.cpp`, `CMakeLists.txt` (OXR logits-dump target only) | Score `f16layers_q8head_lmhead_f16` final logits against the original F32 reference on every generated position of all five frozen cases; confirm CUDA/Metal parity, resource and latency limits; record positive/negative receipts. Stop before publication/alias/default change. |
-| `feat/uocr2-current-runtime-q8-q4-20261219` | `docs/unlimited-ocr2-q4k-recipes.md`, `docs/quantized-models.md` (Unlimited-OCR-2 rows only), `tests/results/unlimited-ocr2/`, Unlimited-OCR-2 policy block in `tools/quantize.cpp`, `tools/unlimited_ocr2_quant_recipes.json`, `tests/test_unlimited_ocr2_quant_policy.py`, `tools/kaggle/uocr2-q8-validation/` | Validate the selected Q8_0 policy on real/held-out pages and an additional device path; run one bounded current-runtime Q4_K recipe search for a CPU+CUDA ≥0.94 recipe or preserve the negative and mark the published Q4_K_MIX caveat; no republishing or default change. |
-| `feat/ggml-v1-main-ci-20261219` | `tests/test_sched_alloc_failure.cpp`, `tests/test_migan*.cpp`, `src/migan.cpp` (migration-only), `src/pp_doclayout_v4.cpp` (migration-only), `docs/unified-vulkan-ab.md`, migration records in `HISTORY.md`/`PLAN.md` | Confirm the merged ggml 1.0 main build/CI on Linux, macOS and Windows, including MI-GAN/Inpainting contracts; fix only migration-specific compile/control regressions and preserve existing tests. |
-| `feat/mineru2604-decoder-attribution-20261219` (conditional, after OXR) | `docs/qwen2vl-q4k-recipes.md`, new receipts under `tests/results/qwen2vl-q4k/` | If started, perform same-input decoder-side stage attribution for MinerU2.5-Pro-2604 `german@7` and `layout-page` divergences with `crispembed-diff`; no further vision recipe sweep and no rewrite of frozen receipts. |
-| `feat/paddle-memory-feedback-20261219` | `src/core/ocr_throughput_admission.h`, `tests/test_ocr_throughput_admission.cpp`, `docs/ocr-throughput-admission.md`, `OCR-THROUGHPUT-PLAN.md` | Add caller-supplied device memory reserve/recovery feedback with hysteresis and host-only deterministic controls; no runtime device sampler or real-device memory claim. |
+| `feat/mineru2604-decoder-attribution-20261219` (conditional, unstarted) | `docs/qwen2vl-q4k-recipes.md`, new receipts under `tests/results/qwen2vl-q4k/` | If started, perform same-input decoder-side stage attribution for MinerU2.5-Pro-2604 `german@7` and `layout-page` divergences with `crispembed-diff`; no further vision recipe sweep and no rewrite of frozen receipts. |
+
+Completed/landed lanes from 19 December are recorded below and in
+[HISTORY](HISTORY.md): OXR exact-candidate final-logit qualification,
+Unlimited-OCR-2 current-runtime/Q8 validation, ggml v1.0 main CI migration,
+PaddleOCR-VL mixed-priority scheduling, caller-supplied memory feedback and
+restricted-licence load gates (with the PP-OCRv6 rotated-box/deskew and
+PP-LCNet orientation fixes). Their claims are released; none changes a
+published artifact, alias, default or app pin beyond its recorded disposition.
 
 Deferred/blocked and not claimed here: Josev final-pair calibration requires a
 14 GiB RAM / 64 GiB disk hosted provider; MinerU2605 quantized layout repair needs
@@ -37,12 +41,15 @@ placement, independent page accuracy and load curves. The new
 connect opt-in applications to the same scheduler. Next, measure per-device
 memory and fairness under mixed loads, validate independently transcribed
 holdouts, then qualify a release before changing the desktop runtime pin.
-A weighted fair bulk/interactive priority class is source-prepared in
-[PR 327](https://github.com/CrispStrobe/CrispEmbed/pull/327) in the
-native batch engine, HTTP worker and Rust/Dart bindings; see the
-[priority classes](docs/ocr-throughput-admission.md#priority-classes). Local
-synthetic checks passed; hosted CI, real-device fairness/memory curves, holdout
-quality and qualification remain open.
+The weighted fair bulk/interactive priority class from
+[PR 327](https://github.com/CrispStrobe/CrispEmbed/pull/327) is integrated in
+the native batch engine, HTTP worker and Rust/Dart bindings; see the
+[priority classes](docs/ocr-throughput-admission.md#priority-classes). The
+caller-supplied memory feedback hysteresis from
+[PR 328](https://github.com/CrispStrobe/CrispEmbed/pull/328) is also
+integrated. The existing FIFO default stays unchanged unless a priority is
+requested; hosted CI, real-device fairness/memory curves, a runtime device
+memory sampler, holdout quality and runtime qualification remain open.
 See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
 
 ## Unified ggml Vulkan A/B — 19 December 2026
@@ -90,6 +97,9 @@ See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
   [details](docs/oxr-mixed-quality.md), [doc](docs/oxr.md).
 - Limits: five frozen reference cases only, no held-out real documents; Metal parity not
   measured (no Apple hardware); no publication, alias, default, recipe or app pin changed.
+- Publication disposition (19 Dec): keep the exact candidate unpublished and opt-in; no
+  Hub upload, alias, default, recipe or app-pin change. Publication is deferred pending
+  owner authorization plus held-out real-scan and Metal evidence.
 
 ## Unlimited-OCR-2 selected Q8 policy validation — 19 December 2026
 
@@ -116,6 +126,10 @@ See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
   [Vulkan](tests/results/unlimited-ocr2/q8-policy-real-heldout-20261219/vulkan-report.json);
   tool `tools/kaggle/uocr2-q8-validation/`; docs updated (`docs/unlimited-ocr2-q4k-recipes.md`,
   `docs/quantized-models.md` UOCR2 rows only).
+- Publication disposition (19 Dec): keep `unlimited_ocr2_q8_shared16_vision16_v1` unpublished
+  and opt-in; no upload, alias, default, recipe or app-pin change. The published
+  `unlimited-ocr2-q4_k-mix-experimental` file is unchanged and retains its below-bar caveat;
+  do not republish it or publish Q8 without owner authorization and fresh qualification.
 
 ## Compact OCR support and quality gates
 

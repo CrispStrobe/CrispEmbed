@@ -298,3 +298,14 @@ or a publication decision. The Q4_K negative is unchanged: no v5 recipe cleared 
 CPU and CUDA, the published Q4_K_MIX is 0.9320 CPU / 0.9291 CUDA on the current default
 runtime (below the bar), and no Q4 policy or published file changed.
 
+
+
+## Publication status (19 December 2026)
+
+Decision: keep `unlimited_ocr2_q8_shared16_vision16_v1` as an unpublished,
+opt-in policy; no Hub upload, alias, default, recipe or app-pin change. The
+published `unlimited-ocr2-q4_k-mix-experimental` file remains unchanged and
+keeps its documented current-runtime caveat (0.9320 CPU / 0.9291 CUDA under
+default F32 vision, below the 0.94 bar). Do not republish it or publish a Q8
+policy without owner authorization and a fresh qualification that clears the
+applicable bar.

@@ -148,13 +148,13 @@ placement from #325 are exposed in resident document results.
 - **CE-TH05/06/07**. The [HTTP driver](docs/paddle-server.md) has one resident
   decoder per server. Disconnects cancel the relevant request. [Admission](docs/ocr-throughput-admission.md)
   can defer queued requests until active pixel, input-byte and requested-token
-  limits permit them. These limits are static. Device memory feedback,
-  mixed-priority fairness and automatic quality-gated scheduling remain open.
-  A caller-supplied memory reserve/recovery hysteresis hook is prepared in
-  [PR 328](https://github.com/CrispStrobe/CrispEmbed/pull/328) in the
-  host-only controller with deterministic controls; no runtime device sampler
-  is wired and real-device memory/fairness measurements remain open.
-  Mixed-priority scheduling is prepared in PR 327. See
+  limits permit them. These limits are static. A
+  caller-supplied memory reserve/recovery hysteresis hook from
+  [PR 328](https://github.com/CrispStrobe/CrispEmbed/pull/328) and mixed-priority
+  scheduling from PR 327 are integrated in the host-only controller and batch
+  path with deterministic controls; no runtime device sampler is wired, and
+  real-device memory/fairness measurements, automatic quality-gated scheduling
+  and runtime qualification remain open. See
   [memory feedback](docs/ocr-throughput-admission.md#caller-supplied-device-memory-feedback).
   The [F16 CPU capture](tests/results/paddleocr-vl/1.8/http-cpu.json) matches
   57 IDs over three replies (17 text twice and 23 formula), including EOS at

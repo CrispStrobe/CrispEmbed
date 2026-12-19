@@ -1,3 +1,28 @@
+## 19 December 2026 — restricted-load licence gate, PP-OCRv6 deskew and PP-LCNet orientation integrated
+
+Integrated the remaining ready work onto main after the recent Paddle/Rust merges:
+restricted OCR licence load enforcement with Rust OCR stage API sync and
+embedder/reranker/GLiNER load checks (#299/#306; existing download acceptance
+stays separate and the new loader warning/enforcement is gated by
+`CRISPEMBED_ENFORCE_LICENSE_GATE`), rotated DB boxes with PP-OCRv6 deskew and
+GPU device ranking (#296), and the PP-LCNet text-line orientation fixes plus
+its published registry pin (#308). Formatting drift was fixed in the integrated
+sources and `test_paddle_batch_live.cpp`; `docs/environment-variables.md` was
+regenerated (565 variables). Local portable Release validation passed:
+`test-license-load-gate` 99 checks, `test-license-consent` 846 checks,
+`test-license-consent-surfaces.py`, `test-gpu-device-pref`,
+`test-ocr-detect-score` (including the rotated-box case), Paddle sequence
+shared-graph/scalar/EOS/cancellation/slot-reuse, Paddle batch/document
+validation 6/6+6/6, `test_env_vars_documented` and `test_ci_selection` 73/73;
+`test-paddle-sequence` passed and `test-pplcnet-orientation{-diff}`,
+`test-paddle-batch-live` and `ocr-detect-postprocess-dump` compiled. OXR exact
+candidate and Unlimited-OCR-2 Q8 policy remain unpublished, opt-in and
+default-off (published UOCR2 Q4_K_MIX keeps its below-current-runtime-bar
+caveat); no published artifact, alias, default, recipe or app pin changed. The
+stale status/macOS/ctest PRs (#310/#300/#302) were closed as superseded and
+the release-asset PR #297 remains unmerged pending release-owner review.
+Hosted CI at this head remains to be observed.
+
 ## 19 December 2026 — ggml v1.0 main CI migration fixes
 
 Two migration-only failures on the `crispstrobe-ops` ggml v1.0 main line (`78f79429`) were fixed. MI-GAN's observer-retention negative control in `src/migan.cpp` (`73e05c91d`) now sets the view flag directly because ggml v1.0's `ggml_set_output` propagates `GGML_TENSOR_FLAG_OUTPUT` through `view_src`; `graph.mark` still retains every owner. PP-DocLayoutV4 (`src/pp_doclayout_v4.cpp`, `1b3c985d5`) now uses `ggml_prec_set_acc`. A fresh portable Release Linux build of `crispembed-cli` passed; `test-sched-alloc-failure` (18 checks), `test-inpaint` (73 checks), `test-migan-diff` and `test-migan512-diff` (`--contracts`, `--gate-controls`, `--observer-retention` both `passed:true`), `tests/test_migan512_contract.py` (7 tests) and `tests/test_inpaint_gguf_publish.py` (7 tests) passed locally. Hosted CI on old main `cc4d5472d` passed Lint, OCR quality contract, Quantizer precision overrides, Qwen3.5 decoded audit controls, OvisOCR2 audits, Model-free controls and Secret scan; `LFM2 precise arithmetic fixture` failed at `src/pp_doclayout_v4.cpp:85` (`ggml_mul_mat_set_prec` not declared), which `1b3c985d5` fixes. On integration main `448fd9753`, push CI passed Lint, Secret scan, LFM2 precise arithmetic fixture (confirming the port), Quantizer overrides, Qwen3.5 decoded audit, Model-free controls, OCR export artifacts, Rust crates and both WASM builds plus demo deploy; manual full `workflow_dispatch` run `50536687039` passed production CLI build/native Inpainting and MI-GAN contracts with `--observer-retention` on `ubuntu-24.04`, `windows-2022` and `macos-15` (result aggregator queued at the snapshot), and manual full Build run `50536689863` passed Static guards with remaining platform builds queued/in progress. No hosted failure remained; no runtime default, published artifact, alias or app pin changed.

@@ -197,3 +197,11 @@ Limits: the five frozen reference cases only (no held-out real scans/documents),
 CUDA run's original reference was still the pinned F32 CPU Python model in the same kernel;
 Metal parity was not measured (no Apple hardware available). The exact candidate remains
 unpublished and no alias, default, recipe or app pin changed.
+
+
+## Publication status (19 December 2026)
+
+Decision: keep `f16layers_q8head_lmhead_f16` as an unpublished, opt-in recipe.
+No Hub upload, alias, default, recipe or app-pin change; publication is
+deferred pending owner authorization plus held-out real-scan and Metal
+evidence. The OXR licence acknowledgement gate is unchanged.

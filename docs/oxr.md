@@ -174,7 +174,10 @@ unverified quality/speed status.
 `f16-f32-sensitive` recipe: eligible matrices use F16 storage while embeddings,
 visual-table weights, visual-head weights, output weights, norms, and vectors
 remain F32. It is a separate candidate requiring its own quality and speed
-evidence. No Q4 or Q8 OXR recipe is qualified or supplied.
+evidence. The mixed-precision exact candidate `f16layers_q8head_lmhead_f16` is
+recorded in [oxr-mixed-quality.md](oxr-mixed-quality.md) as an unpublished,
+opt-in recipe; no Q4 or standard Q8 OXR artifact is published or supplied, and
+the OXR licence gates remain unchanged.
 
 For a Git checkout, initialize the pinned submodules first:
 
