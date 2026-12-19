@@ -11,9 +11,15 @@ all-LLM-F16 with a Q4_K visual head still failed (Q4_K visual head alone flips t
 LLM layers). Keeping all LLM decoder matrices F16, LM head F16, vision F16 and Q8_0 embed/vte/
 visual head (`2,588,192,256` bytes, 2,468.3 MiB, SHA-256
 `f87eccfae509461028ae51fd80d1c8bf0276b2b597cff2f14f980b48173486b7`) is token/text/EOS-exact on
-all five cases vs original IDs with prefill stage cosines >= 0.9999389 vs F16. Limits: built from
-the pinned published F16 GGUF, not separately scored against original F32 final logits; no
-publication, alias, default, app pin, CUDA/Metal or latency change.
+all five cases vs original IDs with prefill stage cosines >= 0.9999389 vs F16. A direct F32-source
+repeat (`97f07dd78`) authenticated the pinned checkpoint, converted it to F32 (`6,143,498,752` B,
+SHA-256 `bc4d4e19…d6273`) and quantized the same recipe from F16 and F32: all 752 tensor payloads
+are byte-identical (tensor-data SHA-256 `e0422173…4119`; whole-file SHA differs only by source
+metadata), and the F32-derived file is 5/5 token/text/EOS exact with prefill cosines >= 0.999939
+vs F16 ([report](tests/results/oxr/f32-source-97f07dd7.json),
+[conversion](tests/results/oxr/f32-conversion-20261219.json)). Limits: final-logit cosine against
+original F32 is still not separately scored; no publication, alias, default, app pin, CUDA/Metal
+or latency change.
 
 ## 19 December 2026 — Unified ggml Vulkan A/B
 

@@ -93,15 +93,32 @@ Recipe: base `q8_0`, `CRISPEMBED_QUANTIZE_OXR_LARGE=q8_0`, `CRISPEMBED_QUANTIZE_
   0.9999749, `visual.embeddings` min 0.9999889, `vision.merge` exact 1.0). Worst logits max
   absolute 0.0966 (`table`); `llm.norm` max absolute reaches 0.9582 (`german`, outlier channels).
 
+## Direct F32-source repeat (19 December 2026)
+
+Hosted kernel `tools/kaggle/oxr-f32source` at source `97f07dd78` (portable CPU, 4 threads)
+authenticated and converted the pinned `SoMarkAI/OXR-1.0` checkpoint
+(`c708407f9d2b4df658f2543d9132b62bb7221df4`, `model.safetensors` SHA-256
+`795bb2f1faac579f58829913f2c606202531a96c1203e19ef7a70b103fb7ea51`) to F32 with
+`models/convert-oxr-to-gguf.py`: 6,143,498,752 bytes, SHA-256
+`bc4d4e1916196f313ad0e063ef77032c31c7c401af01de90ccf52e4e9e4d6273`. Quantizing the exact
+`f16layers_q8head_lmhead_f16` recipe from both the published F16 GGUF and this F32 conversion
+produced 2,588,192,256-byte files whose 752 tensor payloads are byte-identical (tensor-data
+manifest SHA-256 `e0422173a5715397dcd01fe5a921edc3003b11bd055180fb7d885da4e4f24119`); the
+whole-file SHA-256 differs (`f87eccfa…6b7` from F16 vs `aeec9184…4225` from F32) because source
+metadata differs. The F32-derived file replayed all five frozen cases: token IDs, text and EOS
+are exact on 5/5; prefill stages vs native F16 have minimum cosine 0.999939 (`table llm.logits`;
+`llm.norm` min 0.9999748, `visual.embeddings` min 0.9999889, `vision.merge` exact 1.0), worst
+logits max absolute 0.0968 (`table`) and `llm.norm` max absolute 0.9584 (`german`). Raw
+[report](../tests/results/oxr/f32-source-97f07dd7.json) and
+[F32 conversion receipt](../tests/results/oxr/f32-conversion-20261219.json).
+
 Limits and next steps:
 
-- The candidate was built from the published F16 GGUF, not directly from the F32 conversion. Its
-  LLM/vision bytes equal the F16 recipe and the large tensors were quantized from their F32 values
-  in that file; a direct F32-source rebuild and tensor-payload hash comparison have not been run.
-- Final-logit cosine against the original F32 reference was not separately scored; stage cosines
-  are against the native F16 run. Token/text/EOS equality is against the frozen original IDs.
+- The F32-source repeat confirms identical tensor payloads and 5/5 decoded exactness, but final-logit
+  cosine against the original F32 reference was not separately scored; stage cosines are against
+  the native F16 run and token/text/EOS equality is against the frozen original IDs.
 - It is an exact, smaller-than-F16 fallback, not a Q8_0-layer or Q4_K-sized recipe. No Q8_0-layer
   or Q4_K-head recipe below 2.47 GiB achieved exactness in this screen.
-- Next: direct F32-source repeat and full precision-acceptance scoring; find the minimal F16 layer
-  subset (the all-layer screen is conservative); repair or calibrate the Q4_K visual head;
-  test CUDA/Metal parity and latency. No publication, alias, default or app change is implied.
+- Next: full precision-acceptance scoring; find the minimal F16 layer subset (the all-layer screen
+  is conservative); repair or calibrate the Q4_K visual head; test CUDA/Metal parity and latency.
+  No publication, alias, default or app change is implied.

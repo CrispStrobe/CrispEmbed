@@ -674,9 +674,12 @@ source; protecting `llm.lm_head.weight` at F16 moved the Q4_K-head divergence to
 Q8_0/Q4_K-sized recipe became exact. Keeping all LLM decoder matrices F16 (LM head F16, vision F16,
 Q8_0 embed/vte/visual head) is token/text/EOS-exact on all five cases at 2,468.3 MiB
 (`2,588,192,256` bytes, SHA-256 `f87eccfa…6b7`); the Q4_K visual head still flips token 55 even
-with F16 LLM layers. This is an unpublished research candidate; it needs direct F32-source replay,
-full precision-acceptance scoring, minimal-layer narrowing and CUDA/Metal checks before any owner
-decision. The published files, aliases, defaults and app pins are unchanged.
+with F16 LLM layers. A direct F32-source repeat (`97f07dd78`) authenticated the pinned checkpoint
+and reproduced all 752 tensor payloads byte-identically (2,588,192,256 bytes; tensor-data SHA-256
+`e0422173…4119`; 5/5 token/text/EOS exact vs original IDs; prefill cosines >= 0.999939 vs F16
+[report](../tests/results/oxr/f32-source-97f07dd7.json)). This remains an unpublished research
+candidate; it needs final-logit precision-acceptance scoring, minimal-layer narrowing and CUDA/Metal
+checks before any owner decision. The published files, aliases, defaults and app pins are unchanged.
 
 ## Validation evidence and remaining gates
 
