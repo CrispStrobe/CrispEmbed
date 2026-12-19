@@ -77,3 +77,36 @@ per-request server OCR mutex and single-sequence decoder; PP-OCRv6 within-page
 crop batching exists but is not full VLM page parsing. Existing benchmarks and
 historical quality failures are retained. Update each TH row with PR/head, CI
 run, artifact identity and measured quality/performance when available.
+
+## 2026-12-19 implementation checkpoint
+
+Source-prepared PRs below are distinct from main integration and model/backend
+qualification. Exact-head general and dedicated hosted CI were queued/pending
+during this session; keep the repository's merge gate and independent real-model
+receipts. No paid GPU job, verified CUDA container build, throughput measurement
+or default-model/release promotion follows from local synthetic controls.
+
+| Work package | Source / local evidence | Remaining gate |
+|---|---|---|
+| CE-TH01 | [#312](https://github.com/CrispStrobe/CrispEmbed/pull/312) source fix: upstream-1.5 profile chooses greedy default, legacy/explicit overrides preserved; regression and real-model harness. Hermetic native checks and tooling tests pass. | Exact-head hosted native checks and full-model F16/Q8/Q4/release qualification; do not mark as shipped. |
+| CE-TH04 | [#314](https://github.com/CrispStrobe/CrispEmbed/pull/314) stacked default-off Paddle graph reuse by 256-token bucket; graph-construction counters, paired optional CPU gate. C++ 26/26 and 8/8 tooling tests including preceding fix. | Actual model output/token/stop/quality and GPU timing/memory; other graph/KV/device reduction work still open. |
+| CE-TH05 | [#318](https://github.com/CrispStrobe/CrispEmbed/pull/318) stacked draft owned Qwen2VL outcome (text/IDs/confidence/grid/stop status); 14/14 result tests, prior controls preserved. | Existing exclusive model ownership still required; immutable weights/per-request options/vision/KV isolation, C/Rust/Dart batch ABI/cancellation and real native tests not complete. |
+| CE-TH02/07/09 benchmark | [#315](https://github.com/CrispStrobe/CrispEmbed/pull/315) persistent local server harness (fixed/adaptive/saturate), model/input hashes, GPU telemetry, source/crop/page distinctions, CUDA/HF recipe with guarded explicit paid submission. 7 controls pass incl. actual saturate==0.3.7 against local mock/Parquet, shell/fake-HF guards pass. | Real CUDA image build and resident model throughput, reference same-GPU run, exact native EOS provenance, backend qualification. |
+| CE-TH03 postprocess | [#316](https://github.com/CrispStrobe/CrispEmbed/pull/316) native V4 geometry/classes/reading order; strict C++ and 150 synthetic comparisons against pinned upstream processor pass. | Full PP-DocLayoutV4 native forward graph, actual layout boxes and full-parser native output on real pages. |
+| CE-TH03 source weights | [#320](https://github.com/CrispStrobe/CrispEmbed/pull/320) exact pinned header audit, 931 tensors incl. 42 I64 scalar BN counters; source-only lossless GGUF converter and 4 synthetic tests; opt-in hosted CPU archival verification. | Full checkpoint conversion/readback and runnable architecture mapping/forward graph; no production alias or claim that source archive already runs. |
+| CE-TH07 native policy | [#319](https://github.com/CrispStrobe/CrispEmbed/pull/319): independent C++ thread-safe bounded page/pixel/token/byte admission and adaptive completion/backoff/cancellation/reservation lifecycle. 52/52 host controls, Linux/macOS dry CI. | Wire into real per-device scheduler only after TH05/06 isolation. No model execution claimed. |
+| CE-TH08 (offline/test harness) | [#322](https://github.com/CrispStrobe/CrispEmbed/pull/322) stacked stable manifest sharding, strict reconciliation of IDs/digests/failed or missing results, measured wall-clock makespan and dry per-rank Job recipes; 7 offline controls incl. mock worker. | Real multi-device native workers, shared storage semantics, production durable scheduler, actual scale/quality/cost. |
+| CE-TH02 completion provenance | [#321](https://github.com/CrispStrobe/CrispEmbed/pull/321): additive OpenAI response step-cap heuristic provenance, explicitly unverified EOS; 90/90 host controls. Benchmark #315 also records completion evidence. | Actual terminal state from native inference/owned ABI and strict same-page integration. |
+| CE-TH10 | [#317](https://github.com/CrispStrobe/CrispEmbed/pull/317): bounded local-only candidate sweep and quality-constrained profile selector, fail closed for native heuristic finish reasons. 15 local controls incl. actual harness integration (35 local mock requests). | Independent annotated development/holdout panels, verified EOS, actual GPU/cost/memory evidence, structured parser gate. No production settings modified. |
+
+**Critical next dependencies:** current server reports a step-cap-derived finish
+reason, not proven EOS. Preserve compatibility but expose honest provenance and
+add actual owned native termination evidence before automated native profile
+qualification. Finish true shared-weight/per-sequence-state implementation and
+instrument a shared model graph step with multiple requests (CE-TH06); multiple
+HTTP requests or a reservation primitive alone do not achieve this. Complete V4
+forward graph/typed end-to-end parsing and F16/Q8/Q4 gate; run matched real
+CUDA/Metal/Vulkan profiles, multi-device jobs and controlled deployment only
+after review. Coordinate the consumers via a qualified released native ABI;
+CrispSorter's headless streaming and persistent worker are separate,
+already-integrated foundations.
