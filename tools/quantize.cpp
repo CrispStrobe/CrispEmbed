@@ -1620,6 +1620,18 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
             printf("(decoder→F16) ");
         }
 
+        // OXR large-tensor policy (see oxr_large above): applied before explicit
+        // overrides, so no generic embedding/vision rule changes these four
+        // tensors' types, but an explicit --tensor-type rule can still protect
+        // e.g. llm.lm_head.weight at F16 in a mixed recipe.
+        if (quantize && is_oxr && !oxr_large.empty() &&
+            (sname == "llm.model.embed_tokens.weight" || sname == "llm.lm_head.weight" || sname == "vte.weight" ||
+             sname == "visual_tokenizer.head.0.weight")) {
+            qtype_used =
+                oxr_large == "mix" && sname == "visual_tokenizer.head.0.weight" ? GGML_TYPE_Q4_K : GGML_TYPE_Q8_0;
+            printf("(oxr-large→%s) ", ggml_type_name(qtype_used));
+        }
+
         // Explicit precision overrides apply to eligible matrix weights after
         // automatic policies. Norm/bias/conv guards above remain in force.
         // With overlapping patterns the last matching rule wins.
@@ -1682,16 +1694,6 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
                 else if (std::string(v) == "f16")
                     qtype_used = GGML_TYPE_F16;
             }
-        }
-
-        // OXR large-tensor policy (see oxr_large above): applied last, so no
-        // generic embedding/vision rule changes these four tensors' types.
-        if (quantize && is_oxr && !oxr_large.empty() &&
-            (sname == "llm.model.embed_tokens.weight" || sname == "llm.lm_head.weight" || sname == "vte.weight" ||
-             sname == "visual_tokenizer.head.0.weight")) {
-            qtype_used =
-                oxr_large == "mix" && sname == "visual_tokenizer.head.0.weight" ? GGML_TYPE_Q4_K : GGML_TYPE_Q8_0;
-            printf("(oxr-large→%s) ", ggml_type_name(qtype_used));
         }
 
         // Source already at the target type (e.g. a q8_0 embedding kept at q8_0):

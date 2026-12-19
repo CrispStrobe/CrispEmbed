@@ -618,6 +618,8 @@ minimum over the five cases: Q8_0 > 0.97, Q4_K mixed > 0.94). Hosted CPU lanes
 opt-in: `CRISPEMBED_QUANTIZE_OXR_LARGE=q8_0|mix` also quantizes embed_tokens, lm_head, vte and
 the 65532x4608 visual head (Q8_0; `mix` puts the visual head at Q4_K, after fusor-rs/oxr-wasm,
 MIT), `CRISPEMBED_QUANTIZE_OXR_VISION=f16` keeps the SigLIP2 tower F16 for any target type.
+Explicit `--tensor-type` rules apply after that policy, so a mixed recipe can keep e.g.
+`llm.lm_head.weight=f16` while the other large tables keep the policy type.
 The loader accepts the quantized large tables only when the GGUF records `oxr.quantize.large`.
 
 | recipe (run) | size* | min logits cos | worst stage cos | decoded vs original |
