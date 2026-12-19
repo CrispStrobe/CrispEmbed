@@ -6,7 +6,7 @@ position table), a projector (LayerNorm → 2×2 merge → Linear → GELU → L
 an ERNIE-4.5-0.3B decoder (18 layers, 1024-d, head_dim 128, 16/2 GQA, MRoPE
 16/24/24). It runs on the shared `qwen2vl_ocr` engine. The 1.8 release changes
 recognizer **weights only**; its new layout model (PP-DocLayoutV4) is a separate
-model and is not ported.
+model with a [native F32 engine](pp-doclayout-v4.md).
 
 ## 1.8 source pin
 
@@ -72,7 +72,9 @@ Read from the pinned `modeling_paddleocr_vl.py` / `image_processing_paddleocr_vl
    `LayerNorm(eps=1e-05)`; native used 1e-6. Opt-in:
    `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1`.
 7. **Decoding.** Upstream is plain greedy (`do_sample=False`, no penalties). The
-   wrapper's production default adds `no_repeat_ngram=3`; the suite measures both.
+   legacy wrapper default adds `no_repeat_ngram=3`; the upstream-profile
+   checkpoints now default to 0. The suite measures actual default and explicitly
+   forced 0, 3 and 8 separately.
 
 All three gates are default-off. Nothing has been promoted; see
 [environment variables](environment-variables.md#paddleocr-vl-original-fidelity-gates-qwen2vl_ocr).
@@ -132,10 +134,82 @@ on the fixtures and costs 2–6 % CPU; it is bundled for numerical parity
 (stage rel_rms ≤ 1e-5). Raw strict 0.002 flags on late vision layers are
 retained.
 
-Open: `no_repeat_ngram` — the long-page A/B (47208191319) favours 0 for the
-profile (n=3 receipt gold CER 0.285 vs 0.035; n=0 identical to the original on
-all eight cases); the production default stays 3 pending the owner decision; Q8_0/Q4_K against the frozen F32
+Decode policy (19 December 2026): GGUFs marked with the same
+`paddleocr_vl.runtime_profile = "upstream-1.5"` now select plain greedy
+(`no_repeat_ngram=0`) by default; legacy GGUFs keep their previous behavior.
+The explicit `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=3` override restores the
+legacy policy. The long-page A/B (47208191319) favours 0 for the profile
+(n=3 receipt gold CER 0.285 vs 0.035; n=0 identical to the original on long
+pages). The separate loop-stop and output/context bounds remain unchanged.
+The full-model suite retains forced n=3 as its own arm and gates the actual
+production default against the explicitly forced greedy output on identical
+pixels, prompt/IDs, raw text, EOS and cap. This changes neither weights nor
+the published alias. New-source hosted model replay remains pending.
+
+Open: Q8_0/Q4_K against the frozen F32
 reference; 1.8 F16 is published (run 47223724134) at
 `cstr/paddleocr-vl-1.8-GGUF@b922e8c1`, byte-identical to the qualified file
 (`fc609369…`), with registry alias `paddleocr-vl-1.8` (SHA-pinned); Q8/Q4 only
 after their check. Republishing the 1.6 aliases with the profile is a separate decision.
+
+
+## Experimental persistent decoder graph — 19 December 2026
+
+The shared decoder already has an opt-in persistent graph for TeleOCR and
+MinerU. A new default-off `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH=1`
+reuses that path only for the upstream-1.5 Paddle profile with F16 KV storage.
+Within each 256-token attention bucket it updates the token, position, cache
+row index and valid-prefix mask without rebuilding the graph every token.
+No quantized cache, other OCR model, or legacy default changes. This is
+single-sequence graph reuse, **not continuous batching**.
+
+The optional `decode_graph_ab` workflow-dispatch input adds a matched arm in
+the pinned original-first CPU suite. Both arms enable the benchmark counter
+and explicitly select plain greedy. The new comparison rejects changed
+decoded IDs/raw text/EOS/cap, unstable resident repeats, silently skipped
+candidate execution, or missing per-run proof of reduced graph constructions.
+Record warm latency independently; no performance or GPU parity claim yet.
+The candidate must remain opt-in pending actual CPU and CUDA/Metal replay.
+
+
+## Owned output-state foundation — 19 December 2026
+
+The shared Qwen2-VL family now groups all last-request output into an
+`owned_result` value (raw/processed byte strings, prompt/completion IDs,
+selected-token confidences, grid, effective output cap and independent
+success/EOS/cap flags). The internal C++ `qwen2vl_ocr_recognize_owned` API
+copies that value on success and clears the destination on failure; callers
+can retain it beyond the next request or engine destruction, including
+an explicitly successful blank. Existing C entry points still return their
+borrowed context-owned buffers with the same invalidation contract. The
+model-free ownership controls and pinned native runner verify value
+isolation and matching C diagnostics. Hosted full-model replay is pending.
+
+The legacy scalar context still requires exclusive access. Its prompt,
+scratch buffers, scheduler and KV belong to that context.
+
+## Continuous batching
+
+Enable `CRISPEMBED_PADDLE_BATCH=1` for the [C API](../src/paddle_batch.h)
+and its Rust and Dart bindings. Use one engine per device. Submit copied
+images and prompts, drive `crispembed_paddle_step` from one thread and
+poll or cancel individual handles from other threads. Release each handle
+after reading the result. Unfinished handles become cancelled at engine
+destruction. Completed results survive engine destruction.
+
+A single model serves 1–16 active sequences with independent F16 or F32
+device KV. The waiting queue holds at most twice the slot count and 256 MiB
+of input pixels. Vision and prefill pack matching grids and prompt lengths
+within 4096 patches and 2048 tokens per group. Decode shares the projection,
+MLP and output matrices across mixed lengths. Attention, positions and
+history remain sequence-local. A turn can refill slots before longer jobs end.
+EOS requires the sampled terminal token 2, including at the output limit.
+Limits, repetition, cancellation and errors are distinct outcomes.
+
+For the [document path](paddle-document.md), also enable
+`CRISPEMBED_PP_DOCLAYOUT_V4=1`. The real F16 CPU
+[regression evidence](../tests/results/paddleocr-vl/1.8/continuous-cpu.json)
+covers text, formula, cancellation, reuse and table output. Run
+`bash tools/check_paddle_document.sh build NEW_DIR --require-gpu` on a GPU
+build to require observed GPU placement of shared decoder projections.
+The HTTP server still uses its existing scalar route.

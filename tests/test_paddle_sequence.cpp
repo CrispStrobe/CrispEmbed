@@ -1,0 +1,352 @@
+// No external models or network. A tiny GGUF exercises the production ViT,
+// ERNIE GQA/mRoPE, prefill, KV writes and decoder through both public paths.
+#include "paddle_batch.h"
+#include "core/clean_exit.h"
+#include "core/paddle_sequence.h"
+#include "qwen2vl_ocr.h"
+#include "gguf.h"
+
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <stdexcept>
+#include <string>
+#include <thread>
+#include <vector>
+
+namespace {
+void require(bool ok, const char * what) {
+    if (!ok) throw std::runtime_error(what);
+}
+
+struct fixture_file {
+    std::string path =
+        (std::filesystem::temp_directory_path() /
+         ("paddle-sequence-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()) + ".gguf"))
+            .string();
+    ~fixture_file() { std::remove(path.c_str()); }
+};
+
+// Reserve the first hidden component for a deterministic transition A->B
+// or A->EOS. All other components carry nonzero, image-dependent activations.
+// Comparing the winner probabilities catches attention/cache corruption even
+// when it doesn't change the chosen token.
+void fixture(const char * path, bool eos, int layers = 2) {
+    constexpr int H = 64, D = 32, V = 100300;
+    ggml_context * g = ggml_init({ 48u << 20, nullptr, false });
+    gguf_context * f = gguf_init_empty();
+    gguf_set_val_str(f, "general.architecture", "qwen2vl");
+    gguf_set_val_str(f, "general.name", "PaddleOCR-VL synthetic graph check");
+    gguf_set_val_str(f, "paddleocr_vl.runtime_profile", "upstream-1.5");
+    gguf_set_val_str(f, "paddleocr_vl.generation_prompt", "Assistant:\n");
+    auto param = [&](const char * key, int value) {
+        gguf_set_val_u32(f, (std::string("qwen2vl.") + key).c_str(), value);
+    };
+    param("vision.depth", 1);
+    param("vision.hidden_size", H);
+    param("vision.intermediate_size", 2 * H);
+    param("vision.num_heads", 1);
+    param("vision.temporal_patch_size", 1);
+    param("vision.out_hidden_size", D);
+    param("vision.min_pixels", 28 * 28);
+    param("vision.max_pixels", 224 * 224);
+    param("hidden_size", D);
+    param("intermediate_size", 64);
+    param("num_hidden_layers", layers);
+    param("num_attention_heads", 2);
+    param("num_key_value_heads", 1);
+    param("attention.head_dim", 64);
+    param("max_position_embeddings", 512);
+    param("vocab_size", V);
+    param("vision_start_token_id", 100293);
+    param("vision_end_token_id", 100294);
+    param("image_token_id", 100295);
+    uint32_t sections[] = { 8, 12, 12, 0 };
+    gguf_set_arr_data(f, "qwen2vl.rope_sections", GGUF_TYPE_UINT32, sections, 4);
+    std::vector<std::string> vocab(V);
+    for (int i = 0; i < V; ++i) vocab[i] = "tok" + std::to_string(i);
+    for (int i = 1; i < 128; ++i) vocab[10 + i] = std::string(1, (char)i);
+    vocab[2] = "</s>";
+    vocab[3] = "A";
+    vocab[4] = "B";
+    vocab[5] = "\xe2\x96\x81";
+    vocab[6] = "Us";
+    vocab[75] = "tok75";
+    vocab[76] = "tok76";
+    std::vector<const char *> tokens;
+    for (const auto & v : vocab) tokens.push_back(v.c_str());
+    const char * merges[] = { "U s" };
+    gguf_set_arr_str(f, "tokenizer.ggml.tokens", tokens.data(), tokens.size());
+    gguf_set_arr_str(f, "tokenizer.ggml.merges", merges, 1);
+    gguf_set_val_u32(f, "tokenizer.ggml.eos_token_id", 2);
+    uint32_t seed = 41;
+    auto matrix = [&](std::string name, int n, int m = 1, float scale = 0.075f) {
+        auto * t = ggml_new_tensor_2d(g, GGML_TYPE_F32, n, m);
+        ggml_set_name(t, name.c_str());
+        auto * v = static_cast<float *>(t->data);
+        for (int i = 0; i < n * m; ++i) {
+            seed = 1664525u * seed + 1013904223u;
+            v[i] = scale * (float(seed >> 8) / 8388608.0f - 1.f);
+        }
+        gguf_add_tensor(f, t);
+        return v;
+    };
+    auto norm = [&](std::string key, int n) { std::fill_n(matrix(key + ".weight", n), n, 1.f); };
+    matrix("v.patch_embed.weight", 588, H);
+    matrix("v.position_embed.weight", H, 16);
+    matrix("v.packing_pos_embed.weight", H, 256);
+    for (std::string k : { "v.blk.0.norm1", "v.blk.0.norm2", "v.merger.norm" }) {
+        norm(k, H);
+        matrix(k + ".bias", H);
+    }
+    for (std::string k : { "q", "k", "v", "proj" }) matrix("v.blk.0.attn_" + k + ".weight", H, H);
+    matrix("v.blk.0.ffn_fc1.weight", H, 2 * H);
+    matrix("v.blk.0.ffn_fc2.weight", 2 * H, H);
+    matrix("v.merger.fc1.weight", 4 * H, 2 * H);
+    matrix("v.merger.fc2.weight", 2 * H, D);
+    auto * embed = matrix("l.embed_tokens.weight", D, V, 0.35f);
+    for (int i = 0; i < V; ++i) embed[i * D] = i == 3 ? -1.f : 1.f;
+    for (int layer = 0; layer < layers; ++layer) {
+        auto prefix = "l.blk." + std::to_string(layer) + ".";
+        norm(prefix + "attn_norm", D);
+        norm(prefix + "ffn_norm", D);
+        matrix(prefix + "attn_q.weight", D, 128);
+        matrix(prefix + "attn_k.weight", D, 64);
+        matrix(prefix + "attn_v.weight", D, 64);
+        std::fill_n(matrix(prefix + "attn_o.weight", 128, D), 128, 0.f);
+        matrix(prefix + "ffn_gate.weight", D, 64);
+        matrix(prefix + "ffn_up.weight", D, 64);
+        std::fill_n(matrix(prefix + "ffn_down.weight", 64, D), 64, 0.f);
+    }
+    norm("l.output_norm", D);
+    auto * head = matrix("l.lm_head.weight", D, V, 0.f);
+    head[3 * D] = 3.f;
+    head[(eos ? 2 : 4) * D] = -3.f;
+    const bool ok = gguf_write_to_file(f, path, false);
+    gguf_free(f);
+    ggml_free(g);
+    require(ok, "writing synthetic GGUF");
+}
+
+struct sample {
+    int w, h, n;
+    const char * prompt;
+    std::vector<uint8_t> pixels;
+    qwen2vl_ocr::owned_result expected;
+    sample(int w_, int h_, int n_, const char * p, uint8_t val)
+        : w(w_), h(h_), n(n_), prompt(p), pixels(w * h * 3, val) {}
+    void scalar(qwen2vl_ocr_context * engine) {
+        require(qwen2vl_ocr_set_prompt(engine, prompt), "scalar prompt");
+        qwen2vl_ocr_set_max_tokens(engine, n);
+        require(qwen2vl_ocr_recognize_owned(engine, pixels.data(), w, h, 3, expected), "scalar recognize");
+    }
+    crispembed_paddle_request * submit(crispembed_paddle_batch * engine) {
+        auto * req = crispembed_paddle_submit(engine, pixels.data(), w, h, 3, prompt, n);
+        require(req != nullptr, "submit");
+        return req;
+    }
+    void check(crispembed_paddle_request * req) {
+        require(crispembed_paddle_poll(req) == (expected.eos ? CRISPEMBED_PADDLE_EOS : CRISPEMBED_PADDLE_LIMIT),
+                "finish reason");
+        require(crispembed_paddle_terminal_token(req) == (expected.eos ? 2 : -1), "EOS proof");
+        require(crispembed_paddle_cancel(req) == 0, "late cancellation");
+        int count = 0;
+        auto * ids = crispembed_paddle_tokens(req, &count);
+        require(ids && count == (int)expected.completion_ids.size() &&
+                    std::equal(ids, ids + count, expected.completion_ids.begin()),
+                "token parity");
+        auto * probs = crispembed_paddle_confidences(req, &count);
+        require(probs && count == (int)expected.confidences.size(), "confidence count");
+        for (int i = 0; i < count; ++i)
+            require(std::abs(probs[i] - expected.confidences[i]) < 2e-5f, "KV/attention parity");
+        require(crispembed_paddle_text(req) && expected.text == crispembed_paddle_text(req), "text parity");
+        crispembed_paddle_request_free(req);
+    }
+};
+
+void verify_prefill(qwen2vl_ocr_context * engine, sample & a, sample & b) {
+    // One invalid input must not contaminate the valid pair. b is capped
+    // immediately and has the same patch grid but different image content.
+    using namespace qwen2vl_ocr;
+    paddle_sequence x, invalid, y;
+    std::vector<paddle_input> jobs{ { &x, a.pixels.data(), a.w, a.h, 3, a.prompt, a.n },
+                                    { &invalid, nullptr, 1, 1, 1, "OCR:", 2 },
+                                    { &y, b.pixels.data(), b.w, b.h, 3, b.prompt, b.n } };
+    require(paddle_prefill_batch(engine, jobs), "compatible prefill");
+    require(jobs[0].success && !jobs[1].success && jobs[2].success && jobs[0].shared_width == 2 &&
+                jobs[2].shared_width == 2,
+            "isolated invalid input");
+    require(x.kv.buf && y.kv.buf && x.kv.buf != y.kv.buf && !invalid.kv.buf, "independent allocations");
+    require(y.result.ok && !y.result.eos && y.result.capped && !x.result.ok, "independent first-token cap");
+    require(a.expected.confidences.front() != b.expected.confidences.front(), "different pixel activations");
+    require(std::abs(x.result.confidences.front() - a.expected.confidences.front()) < 2e-5f &&
+                std::abs(y.result.confidences.front() - b.expected.confidences.front()) < 2e-5f,
+            "batched vision/prefill parity");
+    require(!paddle_decode(engine, { &x, &x }), "duplicate lane rejected");
+    require(paddle_decode(engine, { &x }) && std::abs(x.result.confidences.back() - a.expected.confidences[1]) < 2e-5f,
+            "survivor KV parity");
+}
+
+void exercise_capacity() {
+    // Exercise the configured graph-size bound rather than extrapolating
+    // from a two-layer, two-lane test.
+    fixture_file file;
+    fixture(file.path.c_str(), true, 32);
+    auto * batch = crispembed_paddle_batch_init(file.path.c_str(), 1, qwen2vl_ocr::kPaddleBatchLimit);
+    require(batch, "max-width model load");
+    std::vector<crispembed_paddle_request *> requests;
+    for (int i = 0; i < qwen2vl_ocr::kPaddleBatchLimit; ++i) {
+        sample s(28, 28, 2, "OCR:", uint8_t(i * 13));
+        requests.push_back(s.submit(batch));
+    }
+    require(crispembed_paddle_step(batch) == 0, "max-width shared decode");
+    auto stats = crispembed_paddle_batch_stats(batch);
+    require(stats.peak_prefill_width == qwen2vl_ocr::kPaddleBatchLimit &&
+                stats.peak_width == qwen2vl_ocr::kPaddleBatchLimit && stats.shared_steps == 1,
+            "max-width graph");
+    crispembed_paddle_batch_free(batch);
+    for (auto * r : requests) {
+        require(crispembed_paddle_terminal_token(r) == 2, "max-width EOS");
+        crispembed_paddle_request_free(r);
+    }
+}
+
+void exercise_cancel_race() {
+    fixture_file file;
+    fixture(file.path.c_str(), true);
+    auto * batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 2);
+    require(batch, "race model load");
+    sample job(28, 28, 2, "OCR:", 4);
+    for (int i = 0; i < 8; ++i) {
+        auto * survivor = job.submit(batch);
+        auto * target = job.submit(batch);
+        std::atomic<bool> start{ false };
+        bool cancelled = false;
+        std::thread other([&] {
+            while (!start.load()) std::this_thread::yield();
+            cancelled = crispembed_paddle_cancel(target) == 1;
+        });
+        start.store(true);
+        const int remaining = crispembed_paddle_step(batch);
+        other.join();
+        require(remaining == 0 && crispembed_paddle_terminal_token(survivor) == 2, "survivor unaffected");
+        if (cancelled) {
+            require(crispembed_paddle_poll(target) == CRISPEMBED_PADDLE_CANCELLED &&
+                        crispembed_paddle_terminal_token(target) == -1 && !crispembed_paddle_text(target),
+                    "cancelled request published output");
+        } else {
+            require(crispembed_paddle_poll(target) == CRISPEMBED_PADDLE_EOS &&
+                        crispembed_paddle_terminal_token(target) == 2 && crispembed_paddle_text(target),
+                    "completed request lost output");
+        }
+        require(!crispembed_paddle_cancel(target), "terminal state changed twice");
+        crispembed_paddle_request_free(target);
+        crispembed_paddle_request_free(survivor);
+    }
+    crispembed_paddle_batch_free(batch);
+}
+
+void exercise(bool eos) {
+    fixture_file file;
+    fixture(file.path.c_str(), eos);
+    sample a(56, 56, 7, "OCR:", 0), b(84, 56, 2, "Table Recognition:", 255), c(112, 84, 4, "Formula Recognition:", 87);
+    auto * scalar = qwen2vl_ocr_init(file.path.c_str(), 1);
+    require(scalar, "loading scalar graph");
+    a.scalar(scalar);
+    b.scalar(scalar);
+    c.scalar(scalar);
+    sample d(56, 56, 1, "OCR:", 224);
+    d.scalar(scalar);
+    verify_prefill(scalar, a, d);
+    qwen2vl_ocr_free(scalar);
+    require(a.expected.completion_ids.size() >= 2 && a.expected.completion_ids[0] == 3 &&
+                a.expected.completion_ids[1] == (eos ? 2 : 4),
+            "controlled greedy transition");
+    require(a.expected.eos == eos && b.expected.eos == eos, "EOS on exact cap");
+    require(a.expected.confidences.size() >= 2 && b.expected.confidences.size() >= 2 &&
+                a.expected.confidences[1] != b.expected.confidences[1],
+            "distinct histories");
+    auto * batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 3);
+    require(batch, "loading batch graph");
+    auto *ra = a.submit(batch), *rb = b.submit(batch), *cancel = a.submit(batch);
+    // Fill the waiting queue, cancel a waiter in the middle, and replace it
+    // without advancing the driver. The other requests must retain FIFO order.
+    auto * waiting = a.submit(batch);
+    auto * extra = b.submit(batch);
+    auto * last = c.submit(batch);
+    require(!crispembed_paddle_submit(batch, a.pixels.data(), a.w, a.h, 3, "OCR:", a.n), "queue overflow rejected");
+    require(crispembed_paddle_cancel(extra) == 1, "queued cancellation");
+    auto * replacement = a.submit(batch);
+    for (auto * r : { waiting, last, replacement }) {
+        require(crispembed_paddle_cancel(r) == 1, "waiting request retained");
+        crispembed_paddle_request_free(r);
+    }
+    require(crispembed_paddle_poll(extra) == CRISPEMBED_PADDLE_CANCELLED, "reclaimed waiter retains status");
+    crispembed_paddle_request_free(extra);
+    require(crispembed_paddle_step(batch) == (eos ? 0 : 2), "initial decode step");
+    auto stats = crispembed_paddle_batch_stats(batch);
+    require(stats.peak_prefill_width == 2 && stats.peak_width == 3 && stats.shared_steps == 1 &&
+                stats.decoded_tokens == 3,
+            "shared graph width");
+    if (!eos) {
+        require(crispembed_paddle_poll(ra) == CRISPEMBED_PADDLE_PENDING, "surviving sequence");
+        require(crispembed_paddle_cancel(cancel) == 1, "active cancellation");
+        require(crispembed_paddle_poll(cancel) == CRISPEMBED_PADDLE_CANCELLED, "cancel status");
+    }
+    auto * rc = c.submit(batch);
+    std::fill(c.pixels.begin(), c.pixels.end(), 255);
+    int turns = 0;
+    for (;;) {
+        int n = crispembed_paddle_step(batch);
+        require(n >= 0 && ++turns < 12, "draining continuous decode");
+        if (!n) break;
+    }
+    stats = crispembed_paddle_batch_stats(batch);
+    if (!eos) require(stats.shared_steps == 4 && stats.decoded_tokens == 11, "slot refill before long request ends");
+    require(stats.gpu_projection_steps <= stats.shared_steps, "GPU placement");
+    if (std::string(crispembed_paddle_batch_backend(batch)) == "CPU")
+        require(stats.gpu_projection_steps == 0, "honest CPU placement");
+    crispembed_paddle_batch_free(batch);
+    a.check(ra);
+    b.check(rb);
+    c.check(rc);
+    if (!eos) {
+        require(!crispembed_paddle_text(cancel), "cancelled partial text");
+        crispembed_paddle_request_free(cancel);
+    } else
+        a.check(cancel);
+}
+} // namespace
+
+static int crispembed_test_main(int argc, char ** argv) {
+#ifdef _WIN32
+    _putenv_s("CRISPEMBED_PADDLE_BATCH", "1");
+#else
+    setenv("CRISPEMBED_PADDLE_BATCH", "1", 1);
+#endif
+    try {
+        if (argc == 3 && std::string(argv[1]) == "--write-fixture") {
+            require(!std::filesystem::exists(argv[2]), "refusing to replace existing file");
+            fixture(argv[2], true);
+            return 0;
+        }
+        require(argc == 1, "usage: test-paddle-sequence [--write-fixture FILE]");
+        exercise(false);
+        exercise(true);
+        exercise_capacity();
+        exercise_cancel_race();
+        std::puts("Paddle VLM shared graph, scalar parity, EOS, cancellation and slot reuse passed");
+        return 0;
+    } catch (const std::exception & e) {
+        std::fprintf(stderr, "paddle batch test: %s\n", e.what());
+        return 1;
+    }
+}
+
+int main(int argc, char ** argv) {
+    core_util::clean_exit(crispembed_test_main(argc, argv));
+}

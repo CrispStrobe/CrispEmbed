@@ -33,6 +33,7 @@ mod oxr;
 pub use oxr::Oxr;
 mod oxr_layout;
 pub use oxr_layout::OxrLayout;
+pub mod paddle_batch;
 pub mod marker;
 pub use marker::{Marker, MarkerJobStatus, MarkerMode, MarkerOptions};
 pub mod photo;

@@ -99,14 +99,38 @@ or default-model/release promotion follows from local synthetic controls.
 | CE-TH02 completion provenance | [#321](https://github.com/CrispStrobe/CrispEmbed/pull/321): additive OpenAI response step-cap heuristic provenance, explicitly unverified EOS; 90/90 host controls. Benchmark #315 also records completion evidence. | Actual terminal state from native inference/owned ABI and strict same-page integration. |
 | CE-TH10 | [#317](https://github.com/CrispStrobe/CrispEmbed/pull/317): bounded local-only candidate sweep and quality-constrained profile selector, fail closed for native heuristic finish reasons. 15 local controls incl. actual harness integration (35 local mock requests). | Independent annotated development/holdout panels, verified EOS, actual GPU/cost/memory evidence, structured parser gate. No production settings modified. |
 
-**Critical next dependencies:** current server reports a step-cap-derived finish
-reason, not proven EOS. Preserve compatibility but expose honest provenance and
-add actual owned native termination evidence before automated native profile
-qualification. Finish true shared-weight/per-sequence-state implementation and
-instrument a shared model graph step with multiple requests (CE-TH06); multiple
-HTTP requests or a reservation primitive alone do not achieve this. Complete V4
-forward graph/typed end-to-end parsing and F16/Q8/Q4 gate; run matched real
-CUDA/Metal/Vulkan profiles, multi-device jobs and controlled deployment only
-after review. Coordinate the consumers via a qualified released native ABI;
-CrispSorter's headless streaming and persistent worker are separate,
-already-integrated foundations.
+## Integrated native tests
+
+[PR 324](https://github.com/CrispStrobe/CrispEmbed/pull/324) integrates
+the earlier work from #312, #314, #316, #318 and #320. Both runtime paths
+require explicit opt-in. See the [reproduction guide](docs/paddle-document.md).
+
+- **CE-TH03**. The runtime GGUF retains all 889 F32 tensors. Comparing the
+  full CPU graph to the pinned Transformers implementation on two public
+  fixtures gave [37 passing comparisons per page](tests/results/pp-doclayout-v4/README.md)
+  and all 12 regions in the same class and reading order. Coordinate error
+  was below 0.0005 original pixels. Independent Paddle deployment parity,
+  including its separate page rectifier, remains open.
+- **CE-TH05/06**. The [batch API](src/paddle_batch.h) admits copied requests
+  to a single driver. Compatible images share vision and prefill. Active
+  sequences share a decoder graph with independent cache writes, attention,
+  positions, output and terminal state. Generated GGUF controls exercise
+  16 simultaneous lanes with 32 layers and F16/F32 KV. Tests cover a full
+  queue, cancellation during a driver turn, slot reuse, owned results and
+  Rust and Dart bindings. The policy currently admits FIFO.
+- **Real F16 CPU execution**. The [results](tests/results/paddleocr-vl/1.8/continuous-cpu.json)
+  compare scalar and batch text (17 IDs) and formula (23 IDs), with 16 shared
+  decode turns and verified EOS. A one-token limit remains a distinct stop.
+  The two-slot parser matched the one-slot control on 189 IDs and returned
+  the correct caption, ordered roles and 6 × 5 grid. Cell text is unscored.
+  On the [two-column page](tests/results/paddleocr-vl/1.8/two-column-cpu.json)
+  all ten blocks reached EOS, with peak width four and 173 shared decode
+  turns. Ordered WER was zero. Raw CER was 1.48% (44 line breaks became
+  spaces). This capture preceded the queued-cancellation fix. The paired
+  table and scalar comparisons ran again with that fix.
+- **Open work**. Verify shared projection placement on each target GPU
+  with `tools/check_paddle_document.sh build NEW_DIR --require-gpu`. Measure
+  memory limits, fairness and valid throughput by load. Test annotated
+  holdouts, failure recovery and precision changes. Connect the existing
+  scalar HTTP route to owned native requests before using its finish reasons
+  for qualification. Keep application pins on qualified releases.

@@ -19,3 +19,4 @@ export 'src/mineru.dart';
 export 'src/oxr.dart';
 export 'src/oxr_layout.dart';
 export 'src/marker.dart';
+export 'src/paddle_batch.dart';

@@ -44,6 +44,8 @@
 #include "core/gpu_backend_pref.h"
 #include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
+#include "core/paddle_sequence.h"
+#include "core/qwen2vl_decode_policy.h"
 #include "gguf.h"
 #include "core/env_gate.h"
 #include "core/quant_f32_matmul.h"
@@ -58,6 +60,7 @@
 #include <cstring>
 #include <limits>
 #include <map>
+#include <tuple>
 #include <memory>
 #include <string>
 #include <vector>
@@ -570,9 +573,12 @@ bool load_hparams(context & ctx, const char * path) {
 
 bool load_tensors(context & ctx, const char * path) {
     core_gguf::WeightLoad wl;
-    if (!core_gguf::load_weights(path, ctx.backend, "qwen2vl_ocr", wl)) {
+    const bool map_weights = ctx.paddle_upstream_profile && core_env::on("CRISPEMBED_PADDLEOCR_VL_MMAP");
+    if (!core_gguf::load_weights(path, ctx.backend, "qwen2vl_ocr", wl, map_weights)) {
         return false;
     }
+    if (map_weights && ctx.verbosity >= 1)
+        fprintf(stderr, "qwen2vl_ocr: Paddle weight storage: %s\n", wl.used_mmap ? "mapped" : "copied");
     ctx.model_ctx = wl.ctx;
     ctx.model_buf = wl.buf;
 
@@ -1098,7 +1104,7 @@ struct vision_graph_result {
     int w_patches = 0;
 };
 
-vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32_t * grid_thw) {
+vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32_t * grid_thw, int batch) {
     const auto & vhp = ctx.m.vhp;
     const int H = (int)vhp.hidden_size;
     const int n_heads = (int)vhp.num_heads;
@@ -1273,6 +1279,14 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
         K = apply_rope(K);
 
         // Permute to (head_dim, n_patches, n_heads) for attention
+        // A batch of independent images with an identical patch grid.
+        // Flattening is safe for pointwise and projection operators only.
+        // Flash attention must see an explicit, disjoint fourth axis.
+        if (batch > 1) {
+            Q = ggml_reshape_4d(g, Q, head_dim, n_heads, n_patches / batch, batch);
+            K = ggml_reshape_4d(g, K, head_dim, n_heads, n_patches / batch, batch);
+            V = ggml_reshape_4d(g, V, head_dim, n_heads, n_patches / batch, batch);
+        }
         Q = ggml_cont(g, ggml_permute(g, Q, 0, 2, 1, 3));
         K = ggml_cont(g, ggml_permute(g, K, 0, 2, 1, 3));
         V = ggml_cont(g, ggml_permute(g, V, 0, 2, 1, 3));
@@ -1895,19 +1909,18 @@ void release_compute_buffers(context & ctx) {
     crispembed_imatrix_install(ctx.sched);
 }
 
+static void free_cache_storage(context::kv_cache & cache) {
+    if (cache.buf) ggml_backend_buffer_free(cache.buf);
+    if (cache.ctx) ggml_free(cache.ctx);
+    cache = {};
+}
+
+paddle_sequence::~paddle_sequence() {
+    free_cache_storage(kv);
+}
+
 static void free_kv_cache(context & ctx) {
-    if (ctx.kvc.buf) {
-        ggml_backend_buffer_free(ctx.kvc.buf);
-        ctx.kvc.buf = nullptr;
-    }
-    if (ctx.kvc.ctx) {
-        ggml_free(ctx.kvc.ctx);
-        ctx.kvc.ctx = nullptr;
-    }
-    ctx.kvc.k = nullptr;
-    ctx.kvc.v = nullptr;
-    ctx.kvc.max_seq = 0;
-    ctx.kvc.allocated = false;
+    free_cache_storage(ctx.kvc);
 }
 
 static bool alloc_kv_cache(context & ctx, int max_seq) {
@@ -1987,7 +2000,8 @@ void free_(context & ctx) {
     }
 }
 
-bool encode_vision(context & ctx, const float * patches, int n_patches, const int32_t * grid_thw, vision_result & out) {
+static bool encode_vision_impl(context & ctx, const float * patches, int n_patches, const int32_t * grid_thw,
+                               vision_result & out, int batch) {
     if (ctx.is_teleocr &&
         (!patches || !grid_thw || grid_thw[0] != 1 || grid_thw[1] <= 0 || grid_thw[2] <= 0 || grid_thw[1] % 2 ||
          grid_thw[2] % 2 || (int64_t)grid_thw[1] * grid_thw[2] != n_patches || !core_env::on("CRISPEMBED_TELEOCR")))
@@ -2060,7 +2074,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     stage_ms("rope");
 
     // Build graph
-    auto gr = build_vision_graph(ctx, n_patches, grid_thw);
+    auto gr = build_vision_graph(ctx, n_patches, grid_thw, batch);
     std::unique_ptr<ggml_context, decltype(&ggml_free)> graph_owner(gr.owner, ggml_free);
     if (!gr.gf) return false;
     stage_ms("graph_build");
@@ -2123,7 +2137,7 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     // PaddleOCR-VL: packing position IDs (sequential 0..n_patches-1)
     if (ctx.m.packing_pos_embed_w && !ctx.paddle_interp_pos) {
         std::vector<int32_t> pos_ids(n_patches);
-        for (int i = 0; i < n_patches; i++) pos_ids[i] = i;
+        for (int i = 0; i < n_patches; i++) pos_ids[i] = i % (n_patches / batch);
         if (!set_in("packing_pos_ids", pos_ids.data(), (size_t)n_patches * sizeof(int32_t))) return false;
     }
 
@@ -2411,7 +2425,9 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     const int merge = (int)ctx.m.vhp.spatial_merge_size;
     const int h_p = gr.h_patches;
     const int w_p = gr.w_patches;
-    const int merged_h = h_p / merge;
+    // With equal patch grids this stacks complete merge-block rows and
+    // never combines a patch from one image with a patch from another.
+    const int merged_h = (h_p / merge) * batch;
     const int merged_w = w_p / merge;
     const int n_merged = merged_h * merged_w;
     const int merger_in_dim = H * merge * merge;
@@ -2636,6 +2652,10 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
         out.n_merged = n_merged;
         out.embed_dim = out_dim;
         out.image_embeds = (float *)malloc((size_t)n_merged * out_dim * sizeof(float));
+        if (!out.image_embeds) {
+            ggml_free(g2);
+            return false;
+        }
         ggml_backend_tensor_get(mout, out.image_embeds, 0, (size_t)n_merged * out_dim * sizeof(float));
 
         if (by_plan) {
@@ -2671,6 +2691,10 @@ bool encode_vision(context & ctx, const float * patches, int n_patches, const in
     return true;
 }
 
+bool encode_vision(context & ctx, const float * patches, int n_patches, const int32_t * grid_thw, vision_result & out) {
+    return encode_vision_impl(ctx, patches, n_patches, grid_thw, out, 1);
+}
+
 void vision_result_free(vision_result & r) {
     if (r.image_embeds) {
         free(r.image_embeds);
@@ -2684,8 +2708,10 @@ void vision_result_free(vision_result & r) {
 
 // ── LLM decoder forward pass (text-only, no KV cache) ───────────────
 
-bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm_result & out, const image_input * img,
-                     bool logits_last_only, bool materialize_hidden, bool populate_kvc) {
+static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n_tokens, llm_result & out,
+                                 const image_input * img, bool logits_last_only, bool materialize_hidden,
+                                 bool populate_kvc, int batch, context::kv_cache ** caches) {
+    const int length = n_tokens / batch;
     if (ctx.is_teleocr) {
         if (!core_env::on("CRISPEMBED_TELEOCR") || !token_ids || n_tokens <= 0 ||
             n_tokens > (int)ctx.m.lhp.max_position_embeddings)
@@ -2766,8 +2792,9 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
     ggml_set_name(x, "llm_embed");
     if (observing(ctx)) ggml_set_output(x);
 
-    // Causal mask: (n_tokens, n_tokens) with -inf for future positions
-    ggml_tensor * causal_mask = ggml_new_tensor_2d(g, GGML_TYPE_F16, n_tokens, n_tokens);
+    // Supply an explicit mask per independent sequence. CUDA's optimized
+    // FA mask scanner indexes the fourth axis by batch without broadcasting.
+    ggml_tensor * causal_mask = ggml_new_tensor_4d(g, GGML_TYPE_F16, length, length, 1, batch);
     ggml_set_name(causal_mask, "causal_mask");
     ggml_set_input(causal_mask);
 
@@ -2882,7 +2909,19 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
         // K/V for cache: either write directly into the pre-allocated backend tensor
         // (no CPU round-trip, F32→F16 conversion in graph) or export as side outputs
         // for the legacy download-then-reupload seeding path.
-        if (populate_kvc && ctx.kvc.k && n_tokens <= ctx.kvc.max_seq) {
+        if (caches) {
+            for (int i = 0; i < batch; ++i) {
+                auto copy_rows = [&](ggml_tensor * projected, ggml_tensor * cache) {
+                    const int dim = head_dim * n_kv_heads;
+                    auto * rows = ggml_view_2d(g, projected, dim, length, projected->nb[2],
+                                               size_t(i) * length * projected->nb[2]);
+                    auto * dst = ggml_view_2d(g, cache, dim, length, cache->nb[1], size_t(il) * cache->nb[2]);
+                    ggml_build_forward_expand(gf, ggml_cpy(g, rows, dst));
+                };
+                copy_rows(K, caches[i]->k);
+                copy_rows(V, caches[i]->v);
+            }
+        } else if (populate_kvc && ctx.kvc.k && n_tokens <= ctx.kvc.max_seq) {
             ggml_tensor * K_flat = ggml_reshape_2d(g, ggml_cont(g, K), head_dim * n_kv_heads, n_tokens);
             ggml_tensor * V_flat = ggml_reshape_2d(g, ggml_cont(g, V), head_dim * n_kv_heads, n_tokens);
             ggml_tensor * k_wr = ggml_view_2d(g, ctx.kvc.k, head_dim * n_kv_heads, n_tokens, ctx.kvc.k->nb[1],
@@ -2905,6 +2944,11 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
             kv_out_tensors.push_back(V_flat);
         }
 
+        if (batch > 1) {
+            Q = ggml_reshape_4d(g, Q, head_dim, n_heads, length, batch);
+            K = ggml_reshape_4d(g, K, head_dim, n_kv_heads, length, batch);
+            V = ggml_reshape_4d(g, V, head_dim, n_kv_heads, length, batch);
+        }
         // Attention
         Q = ggml_cont(g, ggml_permute(g, Q, 0, 2, 1, 3)); // (hd, T, nh)
         K = ggml_cont(g, ggml_permute(g, K, 0, 2, 1, 3));
@@ -2981,7 +3025,9 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
     if (lm_head) {
         ggml_tensor * logit_input = x;
         if (logits_last_only && n_tokens > 1) {
-            logit_input = ggml_view_2d(g, x, D, 1, x->nb[1], (size_t)(n_tokens - 1) * x->nb[1]);
+            // Gather only the final hidden row of each prompt before the
+            // expensive vocabulary projection, keeping one column per lane.
+            logit_input = ggml_view_2d(g, x, D, batch, length * x->nb[1], size_t(length - 1) * x->nb[1]);
             logit_input = ggml_cont(g, logit_input);
         }
         ggml_tensor * logits = model_matmul(ctx, g, lm_head, logit_input);
@@ -3010,12 +3056,14 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
     ggml_backend_tensor_set(ids_t, token_ids, 0, n_tokens * sizeof(int32_t));
 
     // Build causal mask on CPU
-    std::vector<ggml_fp16_t> mask_data((size_t)n_tokens * n_tokens, ggml_fp32_to_fp16(-INFINITY));
-    for (int i = 0; i < n_tokens; i++) {
+    std::vector<ggml_fp16_t> mask_data((size_t)length * length * batch, ggml_fp32_to_fp16(-INFINITY));
+    for (int i = 0; i < length; i++) {
         for (int j = 0; j <= i; j++) {
-            mask_data[(size_t)i * n_tokens + j] = ggml_fp32_to_fp16(0.0f);
+            mask_data[(size_t)i * length + j] = ggml_fp32_to_fp16(0.0f);
         }
     }
+    for (int i = 1; i < batch; ++i)
+        std::copy_n(mask_data.data(), size_t(length) * length, mask_data.data() + size_t(i) * length * length);
     ggml_tensor * mask_t = ggml_graph_get_tensor(gf, "causal_mask");
     ggml_backend_tensor_set(mask_t, mask_data.data(), 0, mask_data.size() * sizeof(ggml_fp16_t));
 
@@ -3128,7 +3176,19 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
             img_consumed++;
             st = ed;
         }
-        rope_delta = last_max + 1 - n_tokens;
+        // The text/image walk above initially assigns consecutive positions
+        // across the packed prompts. Each prompt begins with a text token.
+        // Reset all three mRoPE axes to its own origin before graph execution.
+        if (batch > 1) {
+            for (int i = 1; i < batch; ++i) {
+                const int start = i * length;
+                const int origin = pos_data[start];
+                for (int axis = 0; axis < 3; ++axis)
+                    for (int t = start; t < start + length; ++t) pos_data[axis * n_tokens + t] -= origin;
+            }
+        }
+        // All lanes in this graph have the same image grid and prompt length.
+        rope_delta = (last_max + 1) / batch - length;
     } else {
         // Text-only: all 3 dims = sequential position
         for (int i = 0; i < n_tokens; i++) {
@@ -3240,6 +3300,10 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
         out.vocab_size = V;
         out.n_logits = n_logits;
         out.logits = (float *)malloc((size_t)n_logits * V * sizeof(float));
+        if (!out.logits) {
+            ggml_free(g);
+            return false;
+        }
         ggml_backend_tensor_get(logits_t, out.logits, 0, (size_t)n_logits * V * sizeof(float));
         if (ctx.stage_observer)
             ctx.stage_observer(ctx.stage_observer_user, "llm_logits_last", out.logits + size_t(n_logits - 1) * V, V);
@@ -3348,23 +3412,29 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
     return true;
 }
 
-// ── Decode-step graph (single token, with KV cache) ──────────────────
+bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm_result & out, const image_input * img,
+                     bool logits_last_only, bool materialize_hidden, bool populate_kvc) {
+    return run_llm_forward_impl(ctx, token_ids, n_tokens, out, img, logits_last_only, materialize_hidden, populate_kvc,
+                                1, nullptr);
+}
 
-// Build a single-token decode graph.
-//
-// Key differences from the original approach:
-//   - tok_id (I32[1]) input replaces the pre-computed tok_emb tensor; the
-//     embedding lookup runs as the first graph op on the GPU, eliminating the
-//     separate embed mini-graph (and its sched_reset/sched_alloc overhead).
-//   - kv_mask (F16[max_seq,1]) is a new input; values are 0.0 for valid
-//     cached slots and -INF for empty slots.  The mask is passed to
-//     flash_attn_ext so the attention sees only the populated prefix.
-//   - KV read views always span [0..max_seq-1] (constant shape), while KV
-//     writes still use ggml_cpy into a position-specific view.  Constant
-//     tensor shapes across all decode steps let ggml_backend_sched_alloc_graph
-//     take the fast path (no reallocation) from step 2 onwards.
-static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, int n_kv, int pos, int max_seq,
-                                             bool dynamic_kv_index = false) {
+// One decode step per active request. The scalar and continuous paths
+// share the decoder math. Token embedding, mRoPE, every projection, FFN
+// and LM head process all active columns together. Only attention splits
+// into separate KV histories, so a lane can be removed or replaced at
+// any step without compacting or copying the surviving caches.
+struct decode_lane {
+    context::kv_cache * kv;
+    int extent;
+    ggml_tensor * index = nullptr;
+    ggml_tensor * mask = nullptr;
+};
+
+static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, int n_kv, int max_seq,
+                                             bool dynamic_kv_index = false, decode_lane * lanes = nullptr,
+                                             int batch = 1) {
+    decode_lane scalar{ &ctx.kvc, max_seq };
+    if (!lanes) lanes = &scalar;
     const auto & lhp = ctx.m.lhp;
     const int D = (int)lhp.hidden_size;
     const int n_heads = (int)lhp.num_attention_heads;
@@ -3379,32 +3449,37 @@ static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, in
     ggml_cgraph * gf = ggml_new_graph_custom(g, 16384, false);
 
     // Input: token ID — embedding lookup runs on GPU, no separate mini-graph.
-    ggml_tensor * tok_id = ggml_new_tensor_1d(g, GGML_TYPE_I32, 1);
+    ggml_tensor * tok_id = ggml_new_tensor_1d(g, GGML_TYPE_I32, batch);
     ggml_set_name(tok_id, "tok_id");
     ggml_set_input(tok_id);
 
-    // Embedding lookup (shape: D × 1)
-    ggml_tensor * x = ggml_reshape_2d(g, ggml_get_rows(g, ctx.m.embed_tokens, tok_id), D, 1);
+    // Embedding lookup (shape: D × batch)
+    ggml_tensor * x = ggml_reshape_2d(g, ggml_get_rows(g, ctx.m.embed_tokens, tok_id), D, batch);
 
-    // mRoPE position IDs for this single token (4 values: t, h, w, 0)
-    ggml_tensor * pos_ids = ggml_new_tensor_1d(g, GGML_TYPE_I32, 4);
+    // mRoPE position IDs grouped by axis (t, h, w, 0)
+    ggml_tensor * pos_ids = ggml_new_tensor_1d(g, GGML_TYPE_I32, 4 * batch);
     ggml_set_name(pos_ids, "pos_ids");
     ggml_set_input(pos_ids);
 
-    // Attention mask: F16[max_seq, 1].  0.0 for attended slots, -INF for empty.
+    // Attention mask: F16[max_seq, batch].  0.0 for attended slots, -INF for empty.
     // Caller sets mask[n_kv]=0.0 before each step so the newly-written KV slot
     // is included; mask[n_kv+1..max_seq-1] stay -INF.
-    ggml_tensor * kv_mask = ggml_new_tensor_2d(g, GGML_TYPE_F16, max_seq, 1);
+    ggml_tensor * kv_mask = ggml_new_tensor_2d(g, GGML_TYPE_F16, max_seq, batch);
     ggml_set_name(kv_mask, "kv_mask");
     ggml_set_input(kv_mask);
 
     // A graph input selects the cache row without changing any view offsets.
-    // The opt-in MinerU graph can therefore be allocated once per request.
+    // The opt-in persistent graph can therefore be allocated once per bucket.
     ggml_tensor * kv_index = nullptr;
     if (dynamic_kv_index) {
-        kv_index = ggml_new_tensor_1d(g, GGML_TYPE_I64, 1);
+        kv_index = ggml_new_tensor_1d(g, GGML_TYPE_I64, batch);
         ggml_set_name(kv_index, "kv_index");
         ggml_set_input(kv_index);
+    }
+
+    for (int i = 0; i < batch; ++i) {
+        lanes[i].mask = batch == 1 ? kv_mask : ggml_view_1d(g, kv_mask, lanes[i].extent, i * kv_mask->nb[1]);
+        if (kv_index) lanes[i].index = batch == 1 ? kv_index : ggml_view_1d(g, kv_index, 1, i * kv_index->nb[0]);
     }
 
     int sections[4] = {
@@ -3418,14 +3493,14 @@ static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, in
         return ggml_mul(g, ggml_rms_norm(g, t, rms_eps), w);
     };
 
-    char name[64];
+    ggml_tensor * outputs[kPaddleBatchLimit];
     for (int il = 0; il < n_layers; il++) {
         const auto & ly = ctx.m.llm_layers[il];
         ggml_tensor * residual = x;
 
         ggml_tensor * normed = rmsnorm(x, ly.attn_norm_w);
 
-        // Q/K/V for the single new token
+        // Q/K/V for one new token per request
         ggml_tensor * Q = model_matmul(ctx, g, ly.q_w, normed);
         if (ly.q_b) Q = ggml_add(g, Q, ly.q_b);
         ggml_tensor * K_new = model_matmul(ctx, g, ly.k_w, normed);
@@ -3433,10 +3508,10 @@ static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, in
         ggml_tensor * V_new = model_matmul(ctx, g, ly.v_w, normed);
         if (ly.v_b) V_new = ggml_add(g, V_new, ly.v_b);
 
-        // Reshape: Q (head_dim, n_heads, 1), K/V (head_dim, n_kv_heads, 1)
-        Q = ggml_reshape_3d(g, Q, head_dim, n_heads, 1);
-        K_new = ggml_reshape_3d(g, K_new, head_dim, n_kv_heads, 1);
-        V_new = ggml_reshape_3d(g, V_new, head_dim, n_kv_heads, 1);
+        // Reshape: Q (head_dim, n_heads, batch), K/V (head_dim, n_kv_heads, batch)
+        Q = ggml_reshape_3d(g, Q, head_dim, n_heads, batch);
+        K_new = ggml_reshape_3d(g, K_new, head_dim, n_kv_heads, batch);
+        V_new = ggml_reshape_3d(g, V_new, head_dim, n_kv_heads, batch);
 
         // Qwen3-VL: per-head QK RMSNorm (after reshape, before RoPE — same as
         // prefill)
@@ -3457,56 +3532,72 @@ static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, in
         K_new = ggml_cont(g, K_new);
         V_new = ggml_cont(g, V_new);
 
-        ggml_tensor * K_flat = ggml_reshape_2d(g, K_new, kv_dim, 1);
-        ggml_tensor * V_flat = ggml_reshape_2d(g, V_new, kv_dim, 1);
+        ggml_tensor * K_flat = ggml_reshape_2d(g, K_new, kv_dim, batch);
+        ggml_tensor * V_flat = ggml_reshape_2d(g, V_new, kv_dim, batch);
 
-        // Write K_new/V_new into the backend KV cache at slot n_kv.
-        // view_offs varies per step but shape (kv_dim,1) is constant →
-        // sched_alloc compatibility check passes → fast-path from step 2 on.
-        const int write_extent = dynamic_kv_index ? ctx.kvc.max_seq : max_seq;
-        ggml_tensor * k_layer =
-            ggml_view_2d(g, ctx.kvc.k, kv_dim, write_extent, ctx.kvc.k->nb[1], (size_t)il * ctx.kvc.k->nb[2]);
-        ggml_tensor * v_layer =
-            ggml_view_2d(g, ctx.kvc.v, kv_dim, write_extent, ctx.kvc.v->nb[1], (size_t)il * ctx.kvc.v->nb[2]);
-        if (dynamic_kv_index) {
-            // Feed the write nodes directly into attention. This explicit
-            // dependency prevents a scheduler from reading the previous row.
-            k_layer = ggml_set_rows(g, k_layer, K_flat, kv_index);
-            v_layer = ggml_set_rows(g, v_layer, V_flat, kv_index);
-            k_layer = ggml_view_2d(g, k_layer, kv_dim, max_seq, ctx.kvc.k->nb[1], 0);
-            v_layer = ggml_view_2d(g, v_layer, kv_dim, max_seq, ctx.kvc.v->nb[1], 0);
-        } else {
-            ggml_tensor * k_write = ggml_view_2d(g, ctx.kvc.k, kv_dim, 1, ctx.kvc.k->nb[1],
-                                                 (size_t)il * ctx.kvc.k->nb[2] + (size_t)n_kv * ctx.kvc.k->nb[1]);
-            ggml_tensor * v_write = ggml_view_2d(g, ctx.kvc.v, kv_dim, 1, ctx.kvc.v->nb[1],
-                                                 (size_t)il * ctx.kvc.v->nb[2] + (size_t)n_kv * ctx.kvc.v->nb[1]);
-            ggml_build_forward_expand(gf, ggml_cpy(g, K_flat, k_write));
-            ggml_build_forward_expand(gf, ggml_cpy(g, V_flat, v_write));
-        }
+        for (int i = 0; i < batch; ++i) {
+            const auto & cache = *lanes[i].kv;
+            const int extent = lanes[i].extent;
+            ggml_tensor * q =
+                batch == 1 ? Q : ggml_view_3d(g, Q, head_dim, n_heads, 1, Q->nb[1], Q->nb[2], i * Q->nb[2]);
+            ggml_tensor * k_row = batch == 1 ? K_flat : ggml_view_1d(g, K_flat, kv_dim, i * K_flat->nb[1]);
+            ggml_tensor * v_row = batch == 1 ? V_flat : ggml_view_1d(g, V_flat, kv_dim, i * V_flat->nb[1]);
 
-        // Attention: Q(hd, nh, 1) @ K_full^T(hd, nh, seq) → scores(seq, 1, nh)
-        // over a KV read view whose shape stays constant within an attention bucket;
-        // kv_mask (0.0 / -INF) limits it to the populated prefix.
-        Q = ggml_cont(g, ggml_permute(g, Q, 0, 2, 1, 3)); // (hd, 1, nh)
-        auto cache_attention = [&](ggml_tensor * k_src, ggml_tensor * v_src) {
-            ggml_tensor * K_full = ggml_reshape_3d(g, k_src, head_dim, n_kv_heads, max_seq);
-            ggml_tensor * V_full = ggml_reshape_3d(g, v_src, head_dim, n_kv_heads, max_seq);
-            K_full = ggml_permute(g, K_full, 0, 2, 1, 3); // (hd, seq, nkv)
-            V_full = ggml_permute(g, V_full, 0, 2, 1, 3);
-            ggml_tensor * fa = ggml_flash_attn_ext(g, Q, K_full, V_full, kv_mask, attn_scale, 0.0f, 0.0f);
-            set_attention_prec(ctx, fa);
-            return fa;
-        };
-        // A quantised cache goes into flash attention as is where the backend
-        // supports that, and is dequantised to F32 first where it does not.
-        ggml_tensor * attn_out = cache_attention(k_layer, v_layer);
-        if (ggml_is_quantized(k_layer->type) &&
-            !core_kv::attention_reads_quantized(
-                attn_out, ctx.backend,
-                ctx.kvc.buf && ggml_backend_buffer_is_host(ctx.kvc.buf) ? ctx.backend_cpu : nullptr)) {
-            attn_out = cache_attention(core_kv::read_view(g, k_layer), core_kv::read_view(g, v_layer));
+            // Write K_new/V_new into the backend KV cache at slot n_kv.
+            // view_offs varies per step but shape (kv_dim,1) is constant →
+            // sched_alloc compatibility check passes → fast-path from step 2 on.
+            const int write_extent = dynamic_kv_index ? cache.max_seq : extent;
+            ggml_tensor * k_layer =
+                ggml_view_2d(g, cache.k, kv_dim, write_extent, cache.k->nb[1], (size_t)il * cache.k->nb[2]);
+            ggml_tensor * v_layer =
+                ggml_view_2d(g, cache.v, kv_dim, write_extent, cache.v->nb[1], (size_t)il * cache.v->nb[2]);
+            if (dynamic_kv_index) {
+                // Feed the write nodes directly into attention. This explicit
+                // dependency prevents a scheduler from reading the previous row.
+                k_layer = ggml_set_rows(g, k_layer, k_row, lanes[i].index);
+                v_layer = ggml_set_rows(g, v_layer, v_row, lanes[i].index);
+                k_layer = ggml_view_2d(g, k_layer, kv_dim, extent, cache.k->nb[1], 0);
+                v_layer = ggml_view_2d(g, v_layer, kv_dim, extent, cache.v->nb[1], 0);
+            } else {
+                ggml_tensor * k_write = ggml_view_2d(g, cache.k, kv_dim, 1, cache.k->nb[1],
+                                                     (size_t)il * cache.k->nb[2] + (size_t)n_kv * cache.k->nb[1]);
+                ggml_tensor * v_write = ggml_view_2d(g, cache.v, kv_dim, 1, cache.v->nb[1],
+                                                     (size_t)il * cache.v->nb[2] + (size_t)n_kv * cache.v->nb[1]);
+                ggml_build_forward_expand(gf, ggml_cpy(g, k_row, k_write));
+                ggml_build_forward_expand(gf, ggml_cpy(g, v_row, v_write));
+            }
+
+            // Attention: Q(hd, nh, 1) @ K_full^T(hd, nh, seq) → scores(seq, 1, nh)
+            // over a KV read view whose shape stays constant within an attention bucket;
+            // kv_mask (0.0 / -INF) limits it to the populated prefix.
+            q = ggml_cont(g, ggml_permute(g, q, 0, 2, 1, 3)); // (hd, 1, nh)
+            auto cache_attention = [&](ggml_tensor * k_src, ggml_tensor * v_src) {
+                ggml_tensor * K_full = ggml_reshape_3d(g, k_src, head_dim, n_kv_heads, extent);
+                ggml_tensor * V_full = ggml_reshape_3d(g, v_src, head_dim, n_kv_heads, extent);
+                K_full = ggml_permute(g, K_full, 0, 2, 1, 3); // (hd, seq, nkv)
+                V_full = ggml_permute(g, V_full, 0, 2, 1, 3);
+                ggml_tensor * fa = ggml_flash_attn_ext(g, q, K_full, V_full, lanes[i].mask, attn_scale, 0.0f, 0.0f);
+                set_attention_prec(ctx, fa);
+                return fa;
+            };
+            // A quantised cache goes into flash attention as is where the backend
+            // supports that, and is dequantised to F32 first where it does not.
+            ggml_tensor * attn_out = cache_attention(k_layer, v_layer);
+            if (ggml_is_quantized(k_layer->type) &&
+                !core_kv::attention_reads_quantized(
+                    attn_out, ctx.backend,
+                    cache.buf && ggml_backend_buffer_is_host(cache.buf) ? ctx.backend_cpu : nullptr)) {
+                attn_out = cache_attention(core_kv::read_view(g, k_layer), core_kv::read_view(g, v_layer));
+            }
+            outputs[i] = ggml_reshape_2d(g, attn_out, q_dim, 1);
         }
-        attn_out = ggml_reshape_2d(g, attn_out, q_dim, 1);
+        // Pairwise concatenation preserves column order without repeatedly
+        // copying an ever-growing prefix. No cache is gathered here.
+        for (int stride = 1; stride < batch; stride *= 2) {
+            for (int i = 0; i + stride < batch; i += 2 * stride)
+                outputs[i] = ggml_concat(g, outputs[i], outputs[i + stride], 1);
+        }
+        ggml_tensor * attn_out = outputs[0];
 
         attn_out = model_matmul(ctx, g, ly.o_w, attn_out);
         if (ly.o_b) attn_out = ggml_add(g, attn_out, ly.o_b);
@@ -3829,11 +3920,15 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     std::vector<float> logits_data(V);
 
     // One persistent decode graph per 256-token attention bucket (set_rows KV
-    // write at a graph-input row). Opt-in per profile; both keep the
+    // write at a graph-input row). Opt-in per profile; all keep the
     // rebuild-every-step path as the default.
+    const bool paddle_reuse = qwen2vl_decode_policy::paddle_reuse_decode_graph(
+        ctx.paddle_upstream_profile, backend_kv_ok && ctx.kvc.k && ctx.kvc.k->type == GGML_TYPE_F16,
+        core_env::on("CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH"));
     const bool reuse_decode =
         backend_kv_ok && ((ctx.is_mineru25_pro && core_env::on("CRISPEMBED_MINERU25_PRO_REUSE_DECODE_GRAPH")) ||
-                          (ctx.is_teleocr && core_env::on("CRISPEMBED_TELEOCR_REUSE_DECODE_GRAPH")));
+                          (ctx.is_teleocr && core_env::on("CRISPEMBED_TELEOCR_REUSE_DECODE_GRAPH")) || paddle_reuse);
+    int decode_graph_builds = 0;
     const bool bucket_attention = reuse_decode || (backend_kv_ok && ggml_is_quantized(ctx.kvc.k->type));
     struct decode_graph_owner {
         context & owner;
@@ -3929,7 +4024,8 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
                                      reuse_decode ? cached.meta.data() : ctx.compute_meta.data(), true };
                 g = ggml_init(ip);
                 if (!g) return false;
-                gf = build_decode_step_graph(ctx, g, n_kv, pos, attention_extent, reuse_decode);
+                gf = build_decode_step_graph(ctx, g, n_kv, attention_extent, reuse_decode);
+                ++decode_graph_builds;
                 if (reuse_decode) {
                     cached.g = g;
                     cached.gf = gf;
@@ -4045,6 +4141,8 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
 
     if (bench) {
         fprintf(stderr, "[qwen2vl-bench] decode_total: %lldms (%d steps)\n", decode_total_ms, decode_steps);
+        fprintf(stderr, "[qwen2vl-bench] decode_graphs: reuse=%d builds=%d steps=%d\n", reuse_decode ? 1 : 0,
+                decode_graph_builds, decode_steps);
         auto total_ms =
             std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t_gen_total)
                 .count();
@@ -4121,28 +4219,10 @@ struct qwen2vl_ocr_context {
     std::string prompt = "Describe this image.";
     std::vector<int32_t> prompt_ids; // cached tokenized prompt
     int max_tokens = 2048;
-    std::string last_result;
-    std::vector<float> char_confidences;
     std::unordered_set<int32_t> special_tokens;
-    std::vector<int32_t> last_prompt_ids;
-    std::vector<int32_t> last_completion_ids;
-    std::string last_raw_text;
-    int32_t last_grid[3] = { 0, 0, 0 };
-    int last_max_tokens = 0;
-    bool last_ok = false;
-    bool last_eos = false;
-    bool last_capped = false;
+    qwen2vl_ocr::owned_result last;
 
-    void clear_last() {
-        last_result.clear();
-        char_confidences.clear();
-        last_prompt_ids.clear();
-        last_completion_ids.clear();
-        last_raw_text.clear();
-        last_grid[0] = last_grid[1] = last_grid[2] = 0;
-        last_max_tokens = 0;
-        last_ok = last_eos = last_capped = false;
-    }
+    void clear_last() { last.clear(); }
 
     // Special token IDs (from GGUF metadata)
     int32_t im_start_id = 151644;
@@ -4159,6 +4239,7 @@ struct qwen2vl_ocr_context {
     // tokens; it wraps the turn as "<|begin_of_sentence|>User: <image>\nOCR:\n
     // Assistant:". Detected at load time from general.name / image token.
     bool is_paddleocr = false;
+    bool paddle_eos_matches_profile = false;
     // Generation prompt after the user turn. PaddleOCR-VL v1.0's template uses
     // "Assistant: "; 1.5/1.6/1.8 use "Assistant:\n". Taken from GGUF
     // paddleocr_vl.generation_prompt when the converter recorded it (legacy
@@ -4212,7 +4293,7 @@ struct qwen2vl_ocr_context {
     }
 
     // Build full chat-format token sequence with image placeholders
-    std::vector<int32_t> build_token_ids(int n_image_tokens) {
+    std::vector<int32_t> build_token_ids(int n_image_tokens, const char * paddle_prompt = nullptr) {
         std::vector<int32_t> ids;
 
         if (inner.is_mineru25_pro) {
@@ -4248,7 +4329,8 @@ struct qwen2vl_ocr_context {
             // prompt. v1.0 uses "Assistant: " (WITH a trailing space — dropping it
             // makes v1.0 emit </s> before any text); 1.5+ use "Assistant:\n"
             // (see paddle_generation_prompt). All one BPE segment.
-            auto tail = tokenize(prompt + "\n" + paddle_generation_prompt);
+            auto tail =
+                tokenize((paddle_prompt ? std::string(paddle_prompt) : prompt) + "\n" + paddle_generation_prompt);
             ids.insert(ids.end(), tail.begin(), tail.end());
             return ids;
         }
@@ -4333,9 +4415,14 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
     // llm_final_norm) - e.g. tools/ci-heavy/qwen3vl_stage_diff.py. The compare
     // code in this file was unreachable before: nothing ever set diff_ref_path.
     // Verbosity 2 also enables the mRoPE position comparison.
-    if (const char * nr =
-            ctx->inner.is_mineru25_pro ? nullptr : core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")) {
-        if (*nr) ctx->inner.no_repeat_ngram = atoi(nr);
+    // Current PaddleOCR-VL profile uses upstream greedy decoding. The legacy
+    // trigram ban corrupts legitimate repeated OCR text (receipt rows and
+    // Japanese line endings); existing non-profile GGUFs keep their defaults.
+    // MinerU's pinned decoding contract remains independent.
+    if (!ctx->inner.is_mineru25_pro) {
+        ctx->inner.no_repeat_ngram =
+            qwen2vl_decode_policy::no_repeat_ngram(ctx->inner.no_repeat_ngram, ctx->inner.paddle_upstream_profile,
+                                                   core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM"));
     }
     if (const char * ref = getenv("CRISPEMBED_QWEN2VL_REF")) {
         if (*ref) {
@@ -4438,6 +4525,7 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
             }
 
             int eos_id = (int)core_gguf::kv_u32(g, "tokenizer.ggml.eos_token_id", ctx->im_end_id);
+            ctx->paddle_eos_matches_profile = eos_id == 2 && n > 2;
             int pad_id = (int)core_gguf::kv_u32(g, "tokenizer.ggml.padding_token_id", ctx->im_end_id);
 
             // Detect a SentencePiece-style vocab (ERNIE-4.5 / PaddleOCR-VL uses ▁
@@ -4763,6 +4851,88 @@ void qwen2vl_ocr_test_set_observer(qwen2vl_ocr_context * ctx, qwen2vl_ocr::conte
 #endif
 
 // Shared image/text generation and exact result capture. Takes ownership of vis buffers.
+static void decode_completion(qwen2vl_ocr_context * ctx, qwen2vl_ocr::owned_result & result) {
+    if (ctx->has_tokenizer) {
+        result.raw_text = ctx->is_paddleocr ? spm_decode(result.completion_ids, ctx->tokenizer.get_vocab())
+                                            : gpt2_bpe_decode(result.completion_ids, ctx->tokenizer.get_vocab());
+        if (ctx->inner.is_mineru25_pro) result.raw_text = mineru25_profile::replace_invalid_utf8(result.raw_text);
+    }
+
+    // 4. Decode token IDs to text (strip EOS/special tokens first)
+    std::vector<int32_t> decode_ids;
+    decode_ids.reserve(result.completion_ids.size());
+    for (int32_t id : result.completion_ids) {
+        if (ctx->inner.is_teleocr) {
+            if (ctx->special_tokens.count(id)) continue;
+        } else if (ctx->inner.is_mineru25_pro) {
+            if (mineru25_profile::is_eos(id)) continue; // only BOS/EOS/PAD, as TransformersVlmClient
+        } else if (id == ctx->im_end_id || id == ctx->im_start_id || id == ctx->inner.eos_token_id ||
+                   id == ctx->begin_of_sentence_id)
+            continue;
+        decode_ids.push_back(id);
+    }
+    if (ctx->has_tokenizer) {
+        result.text = ctx->is_paddleocr ? spm_decode(decode_ids, ctx->tokenizer.get_vocab())
+                                        : gpt2_bpe_decode(decode_ids, ctx->tokenizer.get_vocab());
+    } else {
+        // Fallback: raw token IDs as comma-separated string
+        result.text.clear();
+        for (size_t i = 0; i < decode_ids.size(); i++) {
+            if (i > 0) result.text += ",";
+            result.text += std::to_string(decode_ids[i]);
+        }
+    }
+
+    if (ctx->inner.is_mineru25_pro) result.text = mineru25_profile::replace_invalid_utf8(result.text);
+
+    // Strip Qwen3 <think>...</think> blocks (nothink fine-tunes emit empty
+    // thinking tags; regular Qwen3 models may emit actual thinking content).
+    if (!ctx->inner.is_teleocr && !ctx->inner.is_mineru25_pro) {
+        size_t think_start = result.text.find("<think>");
+        if (think_start != std::string::npos) {
+            size_t think_end = result.text.find("</think>", think_start);
+            if (think_end != std::string::npos) {
+                think_end += 8; // len("</think>")
+                // Skip whitespace after </think>
+                while (think_end < result.text.size() &&
+                       (result.text[think_end] == '\n' || result.text[think_end] == ' '))
+                    think_end++;
+                result.text.erase(think_start, think_end - think_start);
+            }
+        }
+    }
+    // olmOCR answers in markdown with a YAML front-matter block carrying page
+    // metadata (primary_language / rotation / is_table / is_diagram). The
+    // document text is what OCR callers want, so strip the block by default;
+    // CRISPEMBED_OLMOCR_RAW=1 keeps the full model output.
+    if (ctx->is_olmocr && !core_env::on("CRISPEMBED_OLMOCR_RAW")) {
+        std::string & r = result.text;
+        size_t p = r.find_first_not_of(" \n\t");
+        if (p != std::string::npos && r.compare(p, 3, "---") == 0) {
+            size_t body = std::string::npos;
+            size_t close = r.find("\n---", p + 3);
+            if (close != std::string::npos) {
+                body = close + 4; // past "\n---"
+            } else {
+                // Quantized decodes sometimes drop the closing "---" and end
+                // the block with a blank line instead (the reference pipeline
+                // would reject such a page and retry; we salvage the text).
+                // Only treat it as front matter if the lines look like the
+                // contract's "key: value" fields.
+                size_t blank = r.find("\n\n", p + 3);
+                if (blank != std::string::npos && blank < (size_t)512 &&
+                    r.find("primary_language:", p) != std::string::npos && r.find("primary_language:", p) < blank) {
+                    body = blank + 2;
+                }
+            }
+            if (body != std::string::npos) {
+                while (body < r.size() && (r[body] == '\n' || r[body] == ' ')) body++;
+                r.erase(0, body);
+            }
+        }
+    }
+}
+
 static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::vision_result & vis,
                                    const int32_t * grid_thw, int * out_len) {
     const bool dbg_t = qwen2vl_ocr::qwen_dbg();
@@ -4792,9 +4962,9 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
         }
         max_tokens = max_tokens == 0 ? available : max_tokens;
     }
-    ctx->last_prompt_ids = token_ids;
-    ctx->last_max_tokens = max_tokens;
-    if (grid_thw) std::copy_n(grid_thw, 3, ctx->last_grid);
+    ctx->last.prompt_ids = token_ids;
+    ctx->last.max_tokens = max_tokens;
+    if (grid_thw) std::copy_n(grid_thw, 3, ctx->last.grid);
 #ifdef CRISPEMBED_TELEOCR_TESTING
     if (ctx->inner.observer) {
         std::vector<float> ids(token_ids.begin(), token_ids.end());
@@ -4836,96 +5006,18 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
     }
 #endif
 
-    ctx->char_confidences = std::move(gen.token_confidences);
-    ctx->last_completion_ids = gen.token_ids;
-    ctx->last_eos =
+    ctx->last.confidences = std::move(gen.token_confidences);
+    ctx->last.completion_ids = gen.token_ids;
+    ctx->last.eos =
         !gen.token_ids.empty() && (ctx->inner.is_mineru25_pro ? mineru25_profile::is_eos(gen.token_ids.back())
                                                               : gen.token_ids.back() == ctx->inner.eos_token_id);
-    ctx->last_capped = !ctx->last_eos && int(gen.token_ids.size()) >= max_tokens;
-    if (ctx->has_tokenizer) {
-        ctx->last_raw_text = ctx->is_paddleocr ? spm_decode(gen.token_ids, ctx->tokenizer.get_vocab())
-                                               : gpt2_bpe_decode(gen.token_ids, ctx->tokenizer.get_vocab());
-        if (ctx->inner.is_mineru25_pro) ctx->last_raw_text = mineru25_profile::replace_invalid_utf8(ctx->last_raw_text);
-    }
-
-    // 4. Decode token IDs to text (strip EOS/special tokens first)
-    std::vector<int32_t> decode_ids;
-    decode_ids.reserve(gen.token_ids.size());
-    for (int32_t id : gen.token_ids) {
-        if (ctx->inner.is_teleocr) {
-            if (ctx->special_tokens.count(id)) continue;
-        } else if (ctx->inner.is_mineru25_pro) {
-            if (mineru25_profile::is_eos(id)) continue; // only BOS/EOS/PAD, as TransformersVlmClient
-        } else if (id == ctx->im_end_id || id == ctx->im_start_id || id == ctx->inner.eos_token_id ||
-                   id == ctx->begin_of_sentence_id)
-            continue;
-        decode_ids.push_back(id);
-    }
-    if (ctx->has_tokenizer) {
-        ctx->last_result = ctx->is_paddleocr ? spm_decode(decode_ids, ctx->tokenizer.get_vocab())
-                                             : gpt2_bpe_decode(decode_ids, ctx->tokenizer.get_vocab());
-    } else {
-        // Fallback: raw token IDs as comma-separated string
-        ctx->last_result.clear();
-        for (size_t i = 0; i < decode_ids.size(); i++) {
-            if (i > 0) ctx->last_result += ",";
-            ctx->last_result += std::to_string(decode_ids[i]);
-        }
-    }
-
-    if (ctx->inner.is_mineru25_pro) ctx->last_result = mineru25_profile::replace_invalid_utf8(ctx->last_result);
-
-    // Strip Qwen3 <think>...</think> blocks (nothink fine-tunes emit empty
-    // thinking tags; regular Qwen3 models may emit actual thinking content).
-    if (!ctx->inner.is_teleocr && !ctx->inner.is_mineru25_pro) {
-        size_t think_start = ctx->last_result.find("<think>");
-        if (think_start != std::string::npos) {
-            size_t think_end = ctx->last_result.find("</think>", think_start);
-            if (think_end != std::string::npos) {
-                think_end += 8; // len("</think>")
-                // Skip whitespace after </think>
-                while (think_end < ctx->last_result.size() &&
-                       (ctx->last_result[think_end] == '\n' || ctx->last_result[think_end] == ' '))
-                    think_end++;
-                ctx->last_result.erase(think_start, think_end - think_start);
-            }
-        }
-    }
-    // olmOCR answers in markdown with a YAML front-matter block carrying page
-    // metadata (primary_language / rotation / is_table / is_diagram). The
-    // document text is what OCR callers want, so strip the block by default;
-    // CRISPEMBED_OLMOCR_RAW=1 keeps the full model output.
-    if (ctx->is_olmocr && !core_env::on("CRISPEMBED_OLMOCR_RAW")) {
-        std::string & r = ctx->last_result;
-        size_t p = r.find_first_not_of(" \n\t");
-        if (p != std::string::npos && r.compare(p, 3, "---") == 0) {
-            size_t body = std::string::npos;
-            size_t close = r.find("\n---", p + 3);
-            if (close != std::string::npos) {
-                body = close + 4; // past "\n---"
-            } else {
-                // Quantized decodes sometimes drop the closing "---" and end
-                // the block with a blank line instead (the reference pipeline
-                // would reject such a page and retry; we salvage the text).
-                // Only treat it as front matter if the lines look like the
-                // contract's "key: value" fields.
-                size_t blank = r.find("\n\n", p + 3);
-                if (blank != std::string::npos && blank < (size_t)512 &&
-                    r.find("primary_language:", p) != std::string::npos && r.find("primary_language:", p) < blank) {
-                    body = blank + 2;
-                }
-            }
-            if (body != std::string::npos) {
-                while (body < r.size() && (r[body] == '\n' || r[body] == ' ')) body++;
-                r.erase(0, body);
-            }
-        }
-    }
+    ctx->last.capped = !ctx->last.eos && int(gen.token_ids.size()) >= max_tokens;
+    decode_completion(ctx, ctx->last);
     stage_ms("decode_text");
 
-    ctx->last_ok = true;
-    if (out_len) *out_len = (int)ctx->last_result.size();
-    return ctx->last_result.c_str();
+    ctx->last.ok = true;
+    if (out_len) *out_len = (int)ctx->last.text.size();
+    return ctx->last.text.c_str();
 }
 
 static const char * run_pipeline(qwen2vl_ocr_context * ctx, const image_preproc::result & pp, int * out_len) {
@@ -4976,19 +5068,7 @@ const char * qwen2vl_ocr_generate_text(qwen2vl_ocr_context * ctx, const char * p
     return run_generation(ctx, vis, nullptr, out_len);
 }
 
-const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t * pixel_bytes, int width, int height,
-                                       int channels, int * out_len) {
-    if (out_len) *out_len = 0;
-    if (!ctx) return nullptr;
-    ctx->clear_last();
-    if (!pixel_bytes || width <= 0 || height <= 0 ||
-        (ctx->inner.is_mineru25_pro && !core_env::on(mineru25_profile::gate)) ||
-        (ctx->inner.is_teleocr && !core_env::on("CRISPEMBED_TELEOCR")))
-        return nullptr;
-
-    const bool dbg_t = qwen2vl_ocr::qwen_dbg();
-    auto t0 = qwen2vl_ocr::qwen_clock::now();
-
+static image_preproc::config recognition_config(qwen2vl_ocr_context * ctx, double fixed_tokens) {
     // Preprocess image via image_preprocess.cpp
     const auto & vhp = ctx->inner.m.vhp;
     image_preproc::config cfg;
@@ -5042,7 +5122,7 @@ const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t 
         c.decoder_per_token = core_vlm_fit::decoder_bytes_per_token((int)lh.num_hidden_layers, kv_dim, kv_elem,
                                                                     (int)lh.hidden_size, (int)lh.intermediate_size);
         c.kv_per_token = 2.0 * lh.num_hidden_layers * kv_dim * kv_elem;
-        c.fixed_tokens = (double)ctx->prompt_ids.size() + 64 + qwen2vl_ocr_effective_max_tokens(ctx);
+        c.fixed_tokens = fixed_tokens;
         c.stages_released = !core_env::explicitly_off("CRISPEMBED_VLM_RELEASE_COMPUTE"); // run_pipeline
         const ggml_type kvt = core_kv::cache_type("qwen2vl_ocr", "QWEN2VL", GGML_TYPE_F16, in.kv_type_api);
         if (!in.is_teleocr && kvt != GGML_TYPE_F16) {
@@ -5060,6 +5140,26 @@ const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t 
         cfg.max_pixels = (int)core_vlm_fit::fit_and_report("qwen2vl_ocr", c, cfg.max_pixels, cfg.min_pixels,
                                                            core_vlm_fit::device_budget(in.backend, reusable));
     }
+
+    return cfg;
+}
+
+const char * qwen2vl_ocr_recognize_raw(qwen2vl_ocr_context * ctx, const uint8_t * pixel_bytes, int width, int height,
+                                       int channels, int * out_len) {
+    if (out_len) *out_len = 0;
+    if (!ctx) return nullptr;
+    ctx->clear_last();
+    if (!pixel_bytes || width <= 0 || height <= 0 ||
+        (ctx->inner.is_mineru25_pro && !core_env::on(mineru25_profile::gate)) ||
+        (ctx->inner.is_teleocr && !core_env::on("CRISPEMBED_TELEOCR")))
+        return nullptr;
+
+    const bool dbg_t = qwen2vl_ocr::qwen_dbg();
+    auto t0 = qwen2vl_ocr::qwen_clock::now();
+
+    auto cfg = recognition_config(ctx, (double)ctx->prompt_ids.size() + 64 + qwen2vl_ocr_effective_max_tokens(ctx));
+    const bool fit_memory = !ctx->inner.is_mineru25_pro;
+    const bool paddle_original_preproc = ctx->inner.vision_raster_layout;
 
     for (;;) {
         image_preproc::result pp;
@@ -5139,12 +5239,12 @@ const char * qwen2vl_ocr_recognize(qwen2vl_ocr_context * ctx, const float * pixe
 }
 
 const float * qwen2vl_ocr_confidences(const qwen2vl_ocr_context * ctx, int * n_tokens) {
-    if (!ctx || ctx->char_confidences.empty()) {
+    if (!ctx || ctx->last.confidences.empty()) {
         if (n_tokens) *n_tokens = 0;
         return nullptr;
     }
-    if (n_tokens) *n_tokens = (int)ctx->char_confidences.size();
-    return ctx->char_confidences.data();
+    if (n_tokens) *n_tokens = (int)ctx->last.confidences.size();
+    return ctx->last.confidences.data();
 }
 
 int qwen2vl_ocr_is_mineru(const qwen2vl_ocr_context * ctx) {
@@ -5152,38 +5252,334 @@ int qwen2vl_ocr_is_mineru(const qwen2vl_ocr_context * ctx) {
 }
 
 int qwen2vl_ocr_last_ok(const qwen2vl_ocr_context * ctx) {
-    return ctx && ctx->last_ok;
+    return ctx && ctx->last.ok;
 }
 
 const int32_t * qwen2vl_ocr_completion_ids(const qwen2vl_ocr_context * ctx, int * count) {
-    if (count) *count = ctx ? int(ctx->last_completion_ids.size()) : 0;
-    return ctx && !ctx->last_completion_ids.empty() ? ctx->last_completion_ids.data() : nullptr;
+    if (count) *count = ctx ? int(ctx->last.completion_ids.size()) : 0;
+    return ctx && !ctx->last.completion_ids.empty() ? ctx->last.completion_ids.data() : nullptr;
 }
 
 const int32_t * qwen2vl_ocr_prompt_ids(const qwen2vl_ocr_context * ctx, int * count) {
-    if (count) *count = ctx ? int(ctx->last_prompt_ids.size()) : 0;
-    return ctx && !ctx->last_prompt_ids.empty() ? ctx->last_prompt_ids.data() : nullptr;
+    if (count) *count = ctx ? int(ctx->last.prompt_ids.size()) : 0;
+    return ctx && !ctx->last.prompt_ids.empty() ? ctx->last.prompt_ids.data() : nullptr;
 }
 
 const char * qwen2vl_ocr_raw_text(const qwen2vl_ocr_context * ctx) {
-    return ctx ? ctx->last_raw_text.c_str() : nullptr;
+    return ctx ? ctx->last.raw_text.c_str() : nullptr;
 }
 int qwen2vl_ocr_stopped_eos(const qwen2vl_ocr_context * ctx) {
-    return ctx && ctx->last_eos;
+    return ctx && ctx->last.eos;
 }
 int qwen2vl_ocr_capped(const qwen2vl_ocr_context * ctx) {
-    return ctx && ctx->last_capped;
+    return ctx && ctx->last.capped;
 }
 const int32_t * qwen2vl_ocr_grid_thw(const qwen2vl_ocr_context * ctx) {
-    return ctx ? ctx->last_grid : nullptr;
+    return ctx ? ctx->last.grid : nullptr;
 }
 int qwen2vl_ocr_effective_max_tokens(const qwen2vl_ocr_context * ctx) {
-    return ctx ? ctx->last_max_tokens : 0;
+    return ctx ? ctx->last.max_tokens : 0;
 }
 
 float qwen2vl_ocr_mean_confidence(const qwen2vl_ocr_context * ctx) {
-    if (!ctx || ctx->char_confidences.empty()) return 0.0f;
-    double sum = 0;
-    for (float c : ctx->char_confidences) sum += c;
-    return (float)(sum / ctx->char_confidences.size());
+    return ctx ? ctx->last.mean_confidence() : 0.0f;
 }
+
+bool qwen2vl_ocr_recognize_owned(qwen2vl_ocr_context * ctx, const uint8_t * pixels, int width, int height, int channels,
+                                 qwen2vl_ocr::owned_result & result) {
+    // A copied result is valid only for the just-completed call. Do not copy
+    // partial output from a failed allocation, unsupported image, or request.
+    const char * text = qwen2vl_ocr_recognize_raw(ctx, pixels, width, height, channels, nullptr);
+    return qwen2vl_ocr::copy_owned_result(text && ctx ? &ctx->last : nullptr, result);
+}
+
+namespace qwen2vl_ocr {
+
+bool paddle_supported(const qwen2vl_ocr_context * engine) {
+    if (!engine || !engine->is_paddleocr || !engine->inner.paddle_upstream_profile ||
+        !engine->paddle_eos_matches_profile || engine->inner.eos_token_id != 2 || !engine->tokenizer_can_encode ||
+        core_env::on("CRISPEMBED_NO_KV_CACHE"))
+        return false;
+    const auto & ctx = engine->inner;
+    const auto & m = ctx.m;
+    const ggml_type type = core_kv::cache_type("qwen2vl_ocr", "QWEN2VL", GGML_TYPE_F16, ctx.kv_type_api);
+    // Keep packed graph sizes within the scheduler capacity. Quantized KV
+    // and offloaded caches need independent device-placement qualification.
+    return (type == GGML_TYPE_F16 || type == GGML_TYPE_F32) &&
+           core_kv::cache_backend(ctx.backend, ctx.backend_cpu, "qwen2vl_ocr", ctx.kv_on_cpu_api) == ctx.backend &&
+           ctx.sched && ctx.backend && m.vhp.is_qwen2_vl && m.vhp.deepstack_indexes.empty() && m.patch_embed_w &&
+           m.embed_tokens && (m.lm_head_w || m.lhp.tie_word_embeddings) && m.lhp.num_hidden_layers > 0 &&
+           m.lhp.num_hidden_layers <= 32 && m.lhp.max_position_embeddings <= INT32_MAX &&
+           m.lhp.vocab_size == m.embed_tokens->ne[1] && m.lhp.image_token_id == uint32_t(engine->image_pad_id) &&
+           m.vhp.temporal_patch_size == 1 && m.vhp.spatial_merge_size == 2 && m.vhp.spatial_patch_size == 14;
+}
+
+const char * paddle_backend(const qwen2vl_ocr_context * engine) {
+    return engine && engine->inner.backend ? ggml_backend_name(engine->inner.backend) : nullptr;
+}
+
+// The terminal ID is always an actual greedy choice, including the first
+// (prefill) token and the last token at the limit. No step-count heuristic.
+static bool sample_paddle(qwen2vl_ocr_context * engine, paddle_sequence & seq, const float * logits) {
+    const auto & ctx = engine->inner;
+    auto & out = seq.result;
+    const int vocab = (int)ctx.m.lhp.vocab_size;
+    const int id = argmax_no_repeat_ngram(logits, vocab, out.completion_ids, ctx.no_repeat_ngram);
+    if (id < 0 || !std::isfinite(logits[id])) return false;
+    float sum = 0;
+    for (int v = 0; v < vocab; ++v) sum += expf(logits[v] - logits[id]);
+    if (std::isnan(sum) || sum < 1.f) return false;
+    out.completion_ids.push_back(id);
+    out.confidences.push_back(1.f / sum);
+    out.eos = id == ctx.eos_token_id;
+    if (out.eos) seq.terminal_token = id;
+    out.capped = !out.eos && (int)out.completion_ids.size() >= out.max_tokens;
+    if (out.eos || out.capped || seq.guard.push(id)) {
+        decode_completion(engine, out);
+        out.ok = true;
+    }
+    return true;
+}
+
+struct prepared_paddle {
+    paddle_input * request;
+    image_preproc::result pp;
+};
+
+static bool prepare_paddle(qwen2vl_ocr_context * engine, prepared_paddle & item) {
+    auto & request = *item.request;
+    auto & seq = *request.seq;
+    const auto * pixels = request.pixels;
+    const int width = request.width, height = request.height, channels = request.channels;
+    const int max_tokens = request.max_tokens;
+    const char * prompt = request.prompt;
+    if (!pixels || width < 1 || height < 1 || (channels != 1 && channels != 3 && channels != 4) || max_tokens < 1 ||
+        seq.kv.allocated || !seq.result.completion_ids.empty())
+        return false;
+    auto & ctx = engine->inner;
+    const auto & hp = ctx.m.lhp;
+    auto & out = seq.result;
+    const auto cfg =
+        recognition_config(engine, double(prompt ? std::strlen(prompt) : engine->prompt.size()) + 64 + max_tokens);
+    auto & pp = item.pp;
+    if (!(ctx.vision_raster_layout ? preprocess_paddleocr_vl(pixels, height, width, channels, cfg, pp)
+                                   : image_preproc::preprocess_rgb(pixels, height, width, channels, cfg, pp)))
+        return false;
+    const int merged = pp.n_patches / 4;
+    if (merged < 1 || pp.grid_thw[0] != 1 || pp.grid_thw[1] % 2 || pp.grid_thw[2] % 2 ||
+        (!ctx.paddle_interp_pos && ctx.m.packing_pos_embed_w && pp.n_patches > ctx.m.packing_pos_embed_w->ne[1]))
+        return false;
+    out.prompt_ids = engine->build_token_ids(merged, prompt);
+    const auto & ids = out.prompt_ids;
+    if (ids.size() >= hp.max_position_embeddings ||
+        std::count(ids.begin(), ids.end(), (int32_t)hp.image_token_id) != merged ||
+        std::any_of(ids.begin(), ids.end(), [&](int32_t id) { return id < 0 || uint32_t(id) >= hp.vocab_size; }))
+        return false;
+    out.max_tokens =
+        core_decode::clamp_new_tokens(max_tokens, (int)hp.max_position_embeddings, (int)ids.size(), "paddle_batch");
+    if (out.max_tokens < 1) return false;
+    std::copy_n(pp.grid_thw, 3, out.grid);
+    return true;
+}
+
+// Same grid and prompt length within a prefill group. Different image data,
+// prompt text, output budgets and independent caches remain per lane.
+static bool prefill_group(qwen2vl_ocr_context * engine, prepared_paddle * group, int batch) {
+    auto & ctx = engine->inner;
+    if (!ctx.sched) return false;
+    struct input_owner {
+        context & ctx;
+        vision_result vis;
+        llm_result llm;
+        ~input_owner() {
+            if (ctx.sched) ggml_backend_sched_reset(ctx.sched);
+            vision_result_free(vis);
+            std::free(llm.hidden);
+            std::free(llm.logits);
+            if (llm.kv_graph_ctx) ggml_free(llm.kv_graph_ctx);
+        }
+    } input{ ctx, {}, {} };
+    auto & vis = input.vis;
+    auto & llm = input.llm;
+    const auto & first = group[0].pp;
+    const int32_t grid[3] = { batch, first.grid_thw[1], first.grid_thw[2] };
+    std::vector<float> packed;
+    std::vector<int32_t> ids, grids;
+    if (batch > 1) packed.reserve(first.patches.size() * batch);
+    for (int i = 0; i < batch; ++i) {
+        const auto & pp = group[i].pp;
+        const auto & r = group[i].request->seq->result;
+        if (batch > 1) packed.insert(packed.end(), pp.patches.begin(), pp.patches.end());
+        ids.insert(ids.end(), r.prompt_ids.begin(), r.prompt_ids.end());
+        grids.insert(grids.end(), r.grid, r.grid + 3);
+    }
+    const auto * data = batch > 1 ? packed.data() : first.patches.data();
+    release_kv_cache(ctx);
+    if (!encode_vision_impl(ctx, data, first.n_patches * batch, grid, vis, batch) || !vis.image_embeds ||
+        vis.n_merged != first.n_patches * batch / 4 || vis.embed_dim != (int)ctx.m.lhp.hidden_size)
+        return false;
+    release_compute_buffers(ctx);
+    if (!ctx.sched) return false;
+
+    context::kv_cache * caches[kPaddleBatchLimit];
+    for (int i = 0; i < batch; ++i) {
+        auto & seq = *group[i].request->seq;
+        if (!alloc_kv_cache(ctx, (int)seq.result.prompt_ids.size() + seq.result.max_tokens)) return false;
+        std::swap(ctx.kvc, seq.kv);
+        caches[i] = &seq.kv;
+    }
+    image_input img{ vis.image_embeds, vis.n_merged, grids.data(), batch };
+    if (!run_llm_forward_impl(ctx, ids.data(), (int)ids.size(), llm, &img, true, false, true, batch, caches) ||
+        !llm.logits || llm.n_logits != batch || llm.vocab_size != (int)ctx.m.lhp.vocab_size)
+        return false;
+    for (int i = 0; i < batch; ++i) {
+        auto & req = *group[i].request;
+        req.seq->rope_delta = llm.rope_delta;
+        req.success = sample_paddle(engine, *req.seq, llm.logits + size_t(i) * llm.vocab_size);
+        req.shared_width = batch;
+    }
+    return true;
+}
+
+bool paddle_prefill_batch(qwen2vl_ocr_context * engine, std::vector<paddle_input> & inputs) {
+    if (!paddle_supported(engine) || inputs.empty() || inputs.size() > kPaddleBatchLimit) return false;
+    for (size_t i = 0; i < inputs.size(); ++i) {
+        auto & req = inputs[i];
+        req.success = false;
+        req.shared_width = 0;
+        if (!req.seq) return false;
+        for (size_t j = 0; j < i; ++j)
+            if (inputs[j].seq == req.seq) return false;
+    }
+    // Limit packed compute and patch staging even if many large crops arrive
+    // at once. A single larger request keeps its original resolution.
+    constexpr int max_patches = 4096;
+    constexpr int max_tokens = 2048;
+    std::vector<prepared_paddle> ready;
+    ready.reserve(inputs.size());
+    auto key = [](const prepared_paddle & p) {
+        return std::make_tuple(p.pp.grid_thw[1], p.pp.grid_thw[2], p.request->seq->result.prompt_ids.size());
+    };
+    auto flush = [&]() {
+        std::stable_sort(ready.begin(), ready.end(), [&](const auto & a, const auto & b) { return key(a) < key(b); });
+        for (int i = 0; i < (int)ready.size();) {
+            int end = i + 1;
+            const auto & first = ready[i];
+            while (end < (int)ready.size() && key(first) == key(ready[end]) &&
+                   (end - i + 1) * first.pp.n_patches <= max_patches &&
+                   (end - i + 1) * first.request->seq->result.prompt_ids.size() <= max_tokens)
+                ++end;
+            if (!prefill_group(engine, ready.data() + i, end - i)) {
+                // Allocation failed before any row was sampled. Drop the
+                // partial allocations, then retry independently at the same
+                // resolution. A failed lane can never become someone else's.
+                for (int j = i; j < end; ++j) free_cache_storage(ready[j].request->seq->kv);
+                if (end > i + 1) {
+                    for (int j = i; j < end; ++j)
+                        if (!prefill_group(engine, ready.data() + j, 1)) free_cache_storage(ready[j].request->seq->kv);
+                }
+            }
+            i = end;
+        }
+        ready.clear();
+    };
+    int staged = 0;
+    for (auto & req : inputs) {
+        prepared_paddle next{ &req, {} };
+        if (!prepare_paddle(engine, next)) continue;
+        if (staged + next.pp.n_patches > max_patches) {
+            flush();
+            staged = 0;
+        }
+        staged += next.pp.n_patches;
+        ready.push_back(std::move(next));
+    }
+    flush();
+    return true;
+}
+
+bool paddle_prefill(qwen2vl_ocr_context * engine, paddle_sequence & seq, const uint8_t * pixels, int width, int height,
+                    int channels, const char * prompt, int max_tokens) {
+    std::vector<paddle_input> inputs{ { &seq, pixels, width, height, channels, prompt, max_tokens } };
+    return paddle_prefill_batch(engine, inputs) && inputs[0].success;
+}
+
+// Count a GPU step only when every decoder projection in the actual graph
+// ran on a GPU. The selected engine backend alone cannot prove placement.
+static bool projections_on_gpu(context & ctx, ggml_cgraph * gf, int batch) {
+    unsigned count = 0;
+    for (int i = 0; i < ggml_graph_n_nodes(gf); ++i) {
+        ggml_tensor * op = ggml_graph_node(gf, i);
+        if (op->op != GGML_OP_MUL_MAT || op->ne[1] != batch) continue;
+        ggml_backend_t backend = ggml_backend_sched_get_tensor_backend(ctx.sched, op);
+        if (!backend) return false;
+        const auto device = ggml_backend_get_device(backend);
+        if (!device) return false;
+        const auto kind = ggml_backend_dev_type(device);
+        if (kind != GGML_BACKEND_DEVICE_TYPE_GPU && kind != GGML_BACKEND_DEVICE_TYPE_IGPU) return false;
+        ++count;
+    }
+    return count == 7 * ctx.m.lhp.num_hidden_layers + 1;
+}
+
+bool paddle_decode(qwen2vl_ocr_context * engine, const std::vector<paddle_sequence *> & seqs) {
+    if (!paddle_supported(engine) || seqs.empty() || seqs.size() > kPaddleBatchLimit) return false;
+    auto & ctx = engine->inner;
+    const int batch = (int)seqs.size();
+    decode_lane lanes[kPaddleBatchLimit];
+    int32_t tokens[kPaddleBatchLimit], positions[4 * kPaddleBatchLimit] = {};
+    int64_t rows[kPaddleBatchLimit];
+    int stride = 0;
+    for (int i = 0; i < batch; ++i) {
+        auto * seq = seqs[i];
+        if (!seq || !seq->kv.allocated || seq->result.ok || seq->result.completion_ids.empty() ||
+            std::find(seqs.begin(), seqs.begin() + i, seq) != seqs.begin() + i)
+            return false;
+        const auto & r = seq->result;
+        const int64_t row = int64_t(r.prompt_ids.size()) + int64_t(r.completion_ids.size()) - 1;
+        if (row < 0 || row >= seq->kv.max_seq || row + seq->rope_delta < 0 ||
+            row + seq->rope_delta >= ctx.m.lhp.max_position_embeddings)
+            return false;
+        tokens[i] = r.completion_ids.back();
+        rows[i] = row;
+        for (int axis = 0; axis < 3; ++axis) positions[axis * batch + i] = (int32_t)(row + seq->rope_delta);
+        const int extent = (int)std::min<int64_t>(seq->kv.max_seq, ((row + 256) / 256) * 256);
+        lanes[i] = { &seq->kv, extent };
+        stride = std::max(stride, extent);
+    }
+    if (batch > 1) stride = (stride + 15) & ~15;
+    std::vector<ggml_fp16_t> masks(size_t(stride) * batch, ggml_fp32_to_fp16(-INFINITY));
+    for (int i = 0; i < batch; ++i) std::fill_n(masks.data() + size_t(i) * stride, rows[i] + 1, ggml_fp32_to_fp16(0.f));
+
+    ggml_backend_sched_reset(ctx.sched);
+    struct graph_owner {
+        context & ctx;
+        ggml_context * g;
+        ~graph_owner() {
+            ggml_backend_sched_reset(ctx.sched);
+            if (g) ggml_free(g);
+        }
+    } owner{ ctx, ggml_init({ ctx.compute_meta.size(), ctx.compute_meta.data(), true }) };
+    if (!owner.g) return false;
+    auto * gf = build_decode_step_graph(ctx, owner.g, 0, stride, true, lanes, batch);
+    if (!core_sched::alloc_graph(ctx.sched, gf, "paddle_batch")) return false;
+    const bool gpu = projections_on_gpu(ctx, gf, batch);
+    ggml_backend_tensor_set(ggml_graph_get_tensor(gf, "tok_id"), tokens, 0, batch * sizeof(int32_t));
+    ggml_backend_tensor_set(ggml_graph_get_tensor(gf, "pos_ids"), positions, 0, batch * 4 * sizeof(int32_t));
+    ggml_backend_tensor_set(ggml_graph_get_tensor(gf, "kv_index"), rows, 0, batch * sizeof(int64_t));
+    ggml_backend_tensor_set(ggml_graph_get_tensor(gf, "kv_mask"), masks.data(), 0, masks.size() * sizeof(ggml_fp16_t));
+    if (ggml_backend_sched_graph_compute(ctx.sched, gf) != GGML_STATUS_SUCCESS) return false;
+    ggml_tensor * logits = ggml_graph_get_tensor(gf, "logits");
+    const size_t vocab = ctx.m.lhp.vocab_size;
+    if (!logits || logits->ne[0] != (int64_t)vocab || logits->ne[1] != batch || logits->type != GGML_TYPE_F32)
+        return false;
+    std::vector<float> scores(vocab * batch);
+    ggml_backend_tensor_get(logits, scores.data(), 0, scores.size() * sizeof(float));
+    for (int i = 0; i < batch; ++i) {
+        seqs[i]->gpu_projections = gpu;
+        if (!sample_paddle(engine, *seqs[i], scores.data() + size_t(i) * vocab)) return false;
+    }
+    return true;
+}
+
+} // namespace qwen2vl_ocr

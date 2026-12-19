@@ -1,0 +1,29 @@
+PP-DocLayoutV4 inference in CrispEmbed
+======================================
+
+The original CrispEmbed code remains MIT licensed. The PP-DocLayoutV4 C++
+adaptations in src/pp_doclayout_v4_encoder.cpp, src/pp_doclayout_v4_decoder.cpp
+and src/pp_doclayout_v4_postprocess.{h,cpp} are licensed under Apache License,
+Version 2.0. Preserve this notice and models/licenses/apache-2.0/LICENSE when
+redistributing these portions.
+
+Upstream:
+Copyright 2025 Baidu Inc and The HuggingFace Inc. team.
+https://github.com/huggingface/transformers/blob/be298fb8854d068d0f0eeeba29bbeedafb02b909/src/transformers/models/hgnet_v2/modeling_hgnet_v2.py
+
+Copyright 2026 The PaddlePaddle Team and The HuggingFace Inc. team. All rights reserved.
+https://github.com/huggingface/transformers/blob/be298fb8854d068d0f0eeeba29bbeedafb02b909/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py
+https://github.com/huggingface/transformers/blob/be298fb8854d068d0f0eeeba29bbeedafb02b909/src/transformers/models/pp_doclayout_v4/image_processing_pp_doclayout_v4.py
+
+Modified into native C++ using row-major tensors, source weight names,
+bounded convolution buffers, fixed-size HGNetV2 and hybrid encoder,
+deformation and deformable attention heads, and reading-order inference.
+The postprocessor includes shape and finite checks, flattened top-k, quad
+geometry, graph cycle removal, topological order, component votes and rank
+mapping. Equal-score flat indices are explicitly ordered for reproducibility.
+
+The official PP-DocLayoutV4_safetensors model card also identifies the
+weights as Apache-2.0:
+https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_safetensors/tree/129c3f7aa406953441d56d443ac6883733d69f24
+
+No model weights are distributed or published in this change.

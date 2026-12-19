@@ -2,6 +2,17 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
+## PaddleOCR-VL continuous decoding and document parsing (19 December 2026)
+
+[PR 324](https://github.com/CrispStrobe/CrispEmbed/pull/324) combines the
+[continuous batch API](docs/paddleocr-vl.md#continuous-batching) and
+[native PP-DocLayoutV4 document parser](docs/paddle-document.md). Both
+paths are opt-in. The [layout comparisons](tests/results/pp-doclayout-v4/README.md)
+and [F16 CPU controls](tests/results/paddleocr-vl/1.8/continuous-cpu.json)
+cover public development fixtures. Production gates still include GPU
+placement, independent page accuracy, load curves and the separate server
+adapter. See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
+
 ## Compact OCR support and quality gates
 
 This plan governs new OCR adoption and promotion of existing models and
@@ -316,7 +327,7 @@ Branch `feat/paddleocr-vl-1.8-20261203`; details in [docs/paddleocr-vl.md](docs/
 Upstream `PaddlePaddle/PaddleOCR-VL-1.8@ca6cbfe0` keeps the 1.5/1.6 0.9B
 recognizer architecture (weights-only update; identical modeling, processor,
 tokenizer.json and chat template to 1.6). PP-DocLayoutV4 (the 1.8 layout model)
-is a separate model and out of scope here.
+is tracked [separately](docs/pp-doclayout-v4.md).
 
 | Boundary | State |
 | --- | --- |

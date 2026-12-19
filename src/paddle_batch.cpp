@@ -1,0 +1,254 @@
+#include "paddle_batch.h"
+#include "core/env_gate.h"
+#include "core/paddle_sequence.h"
+#include <algorithm>
+#include <atomic>
+#include <cstring>
+#include <deque>
+#include <memory>
+#include <mutex>
+#include <utility>
+
+namespace {
+using namespace qwen2vl_ocr;
+
+// Only the driver touches mutable model state. Completion and cancellation
+// compete for a single transition, publishing the final value to readers.
+struct Result {
+    std::atomic<crispembed_paddle_status> status{ CRISPEMBED_PADDLE_PENDING };
+    owned_result output;
+    int terminal = -1;
+    bool finish(crispembed_paddle_status s) {
+        auto expected = CRISPEMBED_PADDLE_PENDING;
+        return status.compare_exchange_strong(expected, s);
+    }
+};
+struct Work {
+    std::shared_ptr<Result> result;
+    std::vector<uint8_t> pixels;
+    std::string prompt;
+    int width, height, channels, max_tokens;
+    paddle_sequence sequence;
+    bool pending() const { return result->status.load() == CRISPEMBED_PADDLE_PENDING; }
+
+    bool retire() {
+        if (!pending()) return true;
+        auto & out = sequence.result;
+        if (!out.ok) return false;
+        const auto status = out.eos      ? CRISPEMBED_PADDLE_EOS
+                            : out.capped ? CRISPEMBED_PADDLE_LIMIT
+                                         : CRISPEMBED_PADDLE_REPEAT;
+        result->terminal = sequence.terminal_token;
+        result->output = std::move(out);
+        result->finish(status);
+        return true;
+    }
+};
+using Job = std::unique_ptr<Work>;
+constexpr size_t max_queue_bytes = 256u << 20;
+} // namespace
+
+struct crispembed_paddle_request {
+    std::shared_ptr<Result> result;
+};
+
+struct crispembed_paddle_batch {
+    std::unique_ptr<qwen2vl_ocr_context, decltype(&qwen2vl_ocr_free)> engine{ nullptr, qwen2vl_ocr_free };
+    size_t slots = 0, queued_bytes = 0;
+    mutable std::mutex mutex;
+    std::mutex driver;
+    std::deque<Job> queue;
+    std::vector<Job> active;
+    std::vector<paddle_sequence *> lanes;
+    std::vector<paddle_input> inputs;
+    crispembed_paddle_stats stats{};
+
+    ~crispembed_paddle_batch() {
+        for (auto & job : queue) job->result->finish(CRISPEMBED_PADDLE_CANCELLED);
+        for (auto & job : active) job->result->finish(CRISPEMBED_PADDLE_CANCELLED);
+    }
+    // Called with mutex held. A cancelled waiter must not consume capacity
+    // while all active requests are still decoding.
+    void reclaim_cancelled() {
+        queue.erase(std::remove_if(queue.begin(), queue.end(),
+                                   [&](const Job & job) {
+                                       if (job->pending()) return false;
+                                       queued_bytes -= job->pixels.size();
+                                       return true;
+                                   }),
+                    queue.end());
+    }
+    void retire() {
+        active.erase(std::remove_if(active.begin(), active.end(), [](const Job & job) { return job->retire(); }),
+                     active.end());
+    }
+    int step() {
+        retire();
+        // Bound admissions per turn even when producers continually submit
+        // short or invalid jobs. Never hold the ingress lock during compute.
+        const size_t first = active.size();
+        inputs.clear();
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            reclaim_cancelled();
+            while (!queue.empty() && active.size() < slots) {
+                auto job = std::move(queue.front());
+                queue.pop_front();
+                queued_bytes -= job->pixels.size();
+                if (!job->pending()) continue;
+                inputs.push_back({ &job->sequence, job->pixels.data(), job->width, job->height, job->channels,
+                                   job->prompt.c_str(), job->max_tokens });
+                active.push_back(std::move(job));
+            }
+        }
+        if (!inputs.empty()) {
+            bool ok = false;
+            try {
+                ok = paddle_prefill_batch(engine.get(), inputs);
+            } catch (...) {
+                // Invalidate only the new admissions. Surviving sequences
+                // have independent caches and can still advance this turn.
+            }
+            int width = 0;
+            for (size_t i = 0; i < inputs.size(); ++i) {
+                auto & job = *active[first + i];
+                std::vector<uint8_t>().swap(job.pixels);
+                if (!ok || !inputs[i].success)
+                    job.result->finish(CRISPEMBED_PADDLE_ERROR);
+                else
+                    width = std::max(width, inputs[i].shared_width);
+            }
+            std::lock_guard<std::mutex> lock(mutex);
+            stats.peak_prefill_width = std::max(stats.peak_prefill_width, width);
+        }
+        retire();
+        lanes.clear();
+        for (auto & job : active) lanes.push_back(&job->sequence);
+        if (!lanes.empty()) {
+            if (!paddle_decode(engine.get(), lanes)) {
+                for (auto & job : active) job->result->finish(CRISPEMBED_PADDLE_ERROR);
+            } else {
+                std::lock_guard<std::mutex> lock(mutex);
+                ++stats.decode_steps;
+                stats.decoded_tokens += lanes.size();
+                stats.peak_width = std::max(stats.peak_width, int(lanes.size()));
+                if (lanes.size() > 1) {
+                    ++stats.shared_steps;
+                    if (lanes.front()->gpu_projections) ++stats.gpu_projection_steps;
+                }
+            }
+            retire();
+        }
+        std::lock_guard<std::mutex> lock(mutex);
+        return int(active.size() + queue.size());
+    }
+};
+
+crispembed_paddle_batch * crispembed_paddle_batch_init(const char * path, int threads, int slots) {
+    if (!core_env::on("CRISPEMBED_PADDLE_BATCH") || !path || !*path || threads < 1 || threads > 256 || slots < 1 ||
+        slots > qwen2vl_ocr::kPaddleBatchLimit)
+        return nullptr;
+    try {
+        auto batch = std::make_unique<crispembed_paddle_batch>();
+        batch->engine.reset(qwen2vl_ocr_init(path, threads));
+        if (!qwen2vl_ocr::paddle_supported(batch->engine.get())) return nullptr;
+        batch->slots = slots;
+        batch->active.reserve(slots);
+        batch->lanes.reserve(slots);
+        batch->inputs.reserve(slots);
+        return batch.release();
+    } catch (...) {
+        return nullptr;
+    }
+}
+
+crispembed_paddle_request * crispembed_paddle_submit(crispembed_paddle_batch * b, const uint8_t * pixels, int width,
+                                                     int height, int channels, const char * prompt, int max_tokens) {
+    if (!b || !pixels || width < 1 || height < 1 || width > 32768 || height > 32768 ||
+        int64_t(width) * height > 64000000 || (channels != 1 && channels != 3 && channels != 4) || !prompt ||
+        !*prompt || std::strlen(prompt) > 4096 || max_tokens < 1 || max_tokens > 8192)
+        return nullptr;
+    try {
+        const size_t size = size_t(width) * height * channels;
+        std::lock_guard<std::mutex> lock(b->mutex);
+        b->reclaim_cancelled();
+        if (b->queue.size() >= 2 * b->slots || size > max_queue_bytes - b->queued_bytes) return nullptr;
+        auto request = std::make_unique<crispembed_paddle_request>();
+        request->result = std::make_shared<Result>();
+        auto job = std::make_unique<Work>();
+        job->result = request->result;
+        job->pixels.assign(pixels, pixels + size);
+        job->width = width;
+        job->height = height;
+        job->channels = channels;
+        job->prompt = prompt;
+        job->max_tokens = max_tokens;
+        b->queue.push_back(std::move(job));
+        b->queued_bytes += size;
+        return request.release();
+    } catch (...) {
+        return nullptr;
+    }
+}
+
+int crispembed_paddle_step(crispembed_paddle_batch * b) {
+    if (!b) return -1;
+    std::unique_lock<std::mutex> lock(b->driver, std::try_to_lock);
+    if (!lock.owns_lock()) return -1;
+    try {
+        return b->step();
+    } catch (...) {
+        for (auto & job : b->active) job->result->finish(CRISPEMBED_PADDLE_ERROR);
+        b->active.clear();
+        return -1;
+    }
+}
+
+crispembed_paddle_stats crispembed_paddle_batch_stats(const crispembed_paddle_batch * b) {
+    if (!b) return {};
+    std::lock_guard<std::mutex> lock(b->mutex);
+    return b->stats;
+}
+const char * crispembed_paddle_batch_backend(const crispembed_paddle_batch * b) {
+    return b ? qwen2vl_ocr::paddle_backend(b->engine.get()) : nullptr;
+}
+void crispembed_paddle_batch_free(crispembed_paddle_batch * b) {
+    delete b;
+}
+int crispembed_paddle_cancel(crispembed_paddle_request * r) {
+    return r && r->result->finish(CRISPEMBED_PADDLE_CANCELLED);
+}
+crispembed_paddle_status crispembed_paddle_poll(const crispembed_paddle_request * r) {
+    return r ? r->result->status.load() : CRISPEMBED_PADDLE_ERROR;
+}
+
+static const qwen2vl_ocr::owned_result * output(const crispembed_paddle_request * r) {
+    auto s = crispembed_paddle_poll(r);
+    return s == CRISPEMBED_PADDLE_EOS || s == CRISPEMBED_PADDLE_LIMIT || s == CRISPEMBED_PADDLE_REPEAT
+               ? &r->result->output
+               : nullptr;
+}
+const char * crispembed_paddle_text(const crispembed_paddle_request * r) {
+    auto * out = output(r);
+    return out ? out->text.c_str() : nullptr;
+}
+size_t crispembed_paddle_text_size(const crispembed_paddle_request * r) {
+    auto * out = output(r);
+    return out ? out->text.size() : 0;
+}
+const int32_t * crispembed_paddle_tokens(const crispembed_paddle_request * r, int * count) {
+    auto * out = output(r);
+    if (count) *count = out ? int(out->completion_ids.size()) : 0;
+    return out ? out->completion_ids.data() : nullptr;
+}
+const float * crispembed_paddle_confidences(const crispembed_paddle_request * r, int * count) {
+    auto * out = output(r);
+    if (count) *count = out ? int(out->confidences.size()) : 0;
+    return out ? out->confidences.data() : nullptr;
+}
+int crispembed_paddle_terminal_token(const crispembed_paddle_request * r) {
+    return crispembed_paddle_poll(r) == CRISPEMBED_PADDLE_EOS ? r->result->terminal : -1;
+}
+void crispembed_paddle_request_free(crispembed_paddle_request * r) {
+    delete r;
+}
