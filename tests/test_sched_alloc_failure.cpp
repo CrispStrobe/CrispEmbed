@@ -59,12 +59,14 @@ bool limited_is_host(ggml_backend_buffer_type_t) {
 
 ggml_backend_buffer_type limited_buft = {
     /* .iface   = */ {
-        /* .get_name       = */ limited_name,
-        /* .alloc_buffer   = */ limited_alloc,
-        /* .get_alignment  = */ limited_alignment,
-        /* .get_max_size   = */ nullptr,
-        /* .get_alloc_size = */ nullptr,
-        /* .is_host        = */ limited_is_host,
+        /* .get_name         = */ limited_name,
+        /* .alloc_buffer     = */ limited_alloc,
+        /* .alloc_buffer_n   = */ nullptr,
+        /* .get_alignment    = */ limited_alignment,
+        /* .get_max_size     = */ nullptr,
+        /* .get_alloc_size   = */ nullptr,
+        /* .get_alloc_size_n = */ nullptr,
+        /* .is_host          = */ limited_is_host,
     },
     /* .device  = */ nullptr,
     /* .context = */ nullptr,
