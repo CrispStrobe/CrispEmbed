@@ -1,5 +1,12 @@
 # CrispEmbed plan — open work
 
+## Unified ggml Vulkan A/B — 19 December 2026
+
+- **Candidate:** `CrispStrobe/ggml feat/unified-crispstrobe-ops` `e2ce8d48ffee6238a5e6f60628f6ccc64c19596a`; `ggml-vulkan` built cleanly. CrispEmbed `6759193f3` compiles on this branch only after a test-only port of removed/renamed APIs (`ggml_mul_mat_set_prec`/`ggml_flash_attn_ext_set_prec` → `ggml_prec_set_acc`, `ggml_add1` → `ggml_add`, `GGML_PREC_DEFAULT` → `GGML_PREC_UNDEFINED`).
+- **CrispEmbed A/B** (`772cf744` pinned sync branch vs `e2ce8d48`, physical T4 Vulkan, driver 580.82.07, EGL ICD): OXR F16/Q8_0/Q4_K-HEAD failed on baseline with 1024-token non-EOS garbage and formula CER 81.6/84.8/105.5, while candidate decoded exact formula (CER 0) and valid German to EOS. Unlimited-OCR-2 Q4_K_MIX/Q8_0-sh16 decoded identical IDs/text on both arms for `paragraphs`/`table`; forced-logit min cosine 0.9938/0.9941, mean 0.9999; box-only differences unchanged. [Receipt](tests/results/vlm-runtime-unified-vulkan-ab-crispembed-20261219.json)
+- **CrispASR A/B** (`b07606245`; pinned baseline `b2c04a75` vs `e2ce8d48`): `mini-bs-roformer` Q8_0/Q4_K failed on baseline with `nonfinite separated waveform` and completed all four stems on candidate; `voice-isolator` Q8_0/F16 waveform cosine 0.999998 with small quantization differences; `cohere_v2` Nano Q8_0 transcripts identical (default and `CRISPASR_COHERE_V2_MATMUL_F32=1`). [Receipt](tests/results/vlm-runtime-unified-vulkan-ab-crispasr-20261219.json)
+- **Limits:** CrispASR baseline is its actual pin `b2c04a75` because `772cf744` is not source-compatible with `origin/main`; CrispEmbed resource sampling was not recovered before the Colab session expired; CrispASR separation/ASR uses `samples/jfk.wav` only. No published model/alias/default/recipe/app pin changed. Details: [unified Vulkan A/B](docs/unified-vulkan-ab.md).
+
 ## Compact OCR support and quality gates
 
 This plan governs new OCR adoption and promotion of existing models and
