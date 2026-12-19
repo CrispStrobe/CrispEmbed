@@ -15,6 +15,7 @@
 #include "core/env_value.h"
 #include "stb_image.h"
 
+#include <algorithm>
 #include <chrono>
 #include <cstdlib>
 #include <cstdio>
@@ -67,6 +68,11 @@ std::string ids_json(const int32_t * ids, int n) {
     for (int i = 0; i < n; ++i) out << (i ? "," : "") << ids[i];
     out << ']';
     return out.str();
+}
+
+template <typename T> bool borrowed_equal(const T * values, int count, const std::vector<T> & owned) {
+    return count >= 0 && size_t(count) == owned.size() &&
+           (count == 0 || (values && std::equal(owned.begin(), owned.end(), values)));
 }
 
 const std::map<std::string, std::string> kPrompts = {
@@ -162,38 +168,66 @@ static int crispembed_test_main(int argc, char ** argv) {
     std::vector<double> times;
     std::vector<std::string> runs;
     std::string first;
+    qwen2vl_ocr::owned_result first_owned;
     for (int run = 0; run < repeat; ++run) {
         const auto t = std::chrono::steady_clock::now();
-        int len = 0;
-        const char * text = qwen2vl_ocr_recognize_raw(ctx, rgb.data(), w, h, 3, &len);
+        qwen2vl_ocr::owned_result result;
+        const bool ok = qwen2vl_ocr_recognize_owned(ctx, rgb.data(), w, h, 3, result);
         times.push_back(std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t).count());
-        if (!text || !qwen2vl_ocr_last_ok(ctx)) {
+        if (!ok || !result.ok || !qwen2vl_ocr_last_ok(ctx)) {
             std::cerr << "recognition failed\n";
             qwen2vl_ocr_free(ctx);
             return 1;
         }
-        int n_prompt = 0, n_completion = 0;
+        // Old C ABI accessors remain valid until the next request.
+        int n_prompt = 0, n_completion = 0, n_confidences = 0;
         const int32_t * prompt_ids = qwen2vl_ocr_prompt_ids(ctx, &n_prompt);
         const int32_t * completion = qwen2vl_ocr_completion_ids(ctx, &n_completion);
+        const float * confidences = qwen2vl_ocr_confidences(ctx, &n_confidences);
         const int32_t * grid = qwen2vl_ocr_grid_thw(ctx);
-        const char * raw_text = qwen2vl_ocr_raw_text(ctx);
+        if (!borrowed_equal(prompt_ids, n_prompt, result.prompt_ids) ||
+            !borrowed_equal(completion, n_completion, result.completion_ids) ||
+            !borrowed_equal(confidences, n_confidences, result.confidences) || !grid ||
+            !std::equal(result.grid, result.grid + 3, grid) || bool(qwen2vl_ocr_stopped_eos(ctx)) != result.eos ||
+            bool(qwen2vl_ocr_capped(ctx)) != result.capped ||
+            qwen2vl_ocr_effective_max_tokens(ctx) != result.max_tokens ||
+            qwen2vl_ocr_mean_confidence(ctx) != result.mean_confidence()) {
+            std::cerr << "owned result differs from existing C ABI diagnostics\n";
+            qwen2vl_ocr_free(ctx);
+            return 1;
+        }
         std::ostringstream one;
         one.imbue(std::locale::classic());
-        one << std::setprecision(12) << "{\"grid_thw\":[" << (grid ? grid[0] : 0) << ',' << (grid ? grid[1] : 0) << ','
-            << (grid ? grid[2] : 0) << "],\"input_ids\":" << ids_json(prompt_ids, n_prompt)
-            << ",\"token_ids\":" << ids_json(completion, n_completion)
-            << ",\"eos\":" << (qwen2vl_ocr_stopped_eos(ctx) ? "true" : "false")
-            << ",\"capped\":" << (qwen2vl_ocr_capped(ctx) ? "true" : "false")
-            << ",\"text\":" << quote(std::string(text, size_t(len)))
-            << ",\"raw_text\":" << quote(raw_text ? raw_text : "")
-            << ",\"mean_confidence\":" << qwen2vl_ocr_mean_confidence(ctx) << '}';
+        one << std::setprecision(12) << "{\"grid_thw\":[" << result.grid[0] << ',' << result.grid[1] << ','
+            << result.grid[2] << "],\"input_ids\":" << ids_json(result.prompt_ids.data(), int(result.prompt_ids.size()))
+            << ",\"token_ids\":" << ids_json(result.completion_ids.data(), int(result.completion_ids.size()))
+            << ",\"eos\":" << (result.eos ? "true" : "false") << ",\"capped\":" << (result.capped ? "true" : "false")
+            << ",\"text\":" << quote(result.text) << ",\"raw_text\":" << quote(result.raw_text)
+            << ",\"mean_confidence\":" << result.mean_confidence() << '}';
         runs.push_back(one.str());
-        if (run == 0) first = runs.back();
+        if (run == 0) {
+            first = runs.back();
+            first_owned = result;
+        }
     }
     const char * effective_prompt_ptr = qwen2vl_ocr_get_prompt(ctx);
     const std::string effective_prompt = effective_prompt_ptr ? effective_prompt_ptr : "";
     const int effective_max = qwen2vl_ocr_effective_max_tokens(ctx);
+    // A failed request must clear even a previously populated output, without
+    // invalidating snapshots returned by earlier successful requests.
+    qwen2vl_ocr::owned_result failed = first_owned;
+    if (qwen2vl_ocr_recognize_owned(ctx, nullptr, w, h, 3, failed) || failed.ok || !failed.text.empty() ||
+        !failed.completion_ids.empty() || qwen2vl_ocr_last_ok(ctx)) {
+        std::cerr << "failed request leaked stale output\n";
+        qwen2vl_ocr_free(ctx);
+        return 1;
+    }
+    const std::string first_text = first_owned.text;
     qwen2vl_ocr_free(ctx);
+    if (!first_owned.ok || first_owned.text != first_text || first_owned.completion_ids.empty()) {
+        std::cerr << "owned result became invalid after engine teardown\n";
+        return 1;
+    }
 
     std::ostringstream out;
     out.imbue(std::locale::classic());
@@ -216,7 +250,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         << "},\"original_image_width\":" << w << ",\"original_image_height\":" << h
         << ",\"timing\":{\"load_ms\":" << load_ms << ",\"runs_ms\":[";
     for (size_t i = 0; i < times.size(); ++i) out << (i ? "," : "") << times[i];
-    out << "],\"scope\":\"resident preprocess+vision+prefill+decode+detokenize\"},\"runs\":[";
+    out << "],\"scope\":\"resident preprocess+vision+prefill+decode+detokenize+result copy\"},\"runs\":[";
     for (size_t i = 0; i < runs.size(); ++i) out << (i ? "," : "") << runs[i];
     out << "]}";
     std::cout << out.str() << '\n';

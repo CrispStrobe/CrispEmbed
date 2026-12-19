@@ -6,6 +6,8 @@ on:
     paths:
       - 'src/qwen2vl_ocr.*'
       - 'src/core/qwen2vl_decode_policy.h'
+      - 'src/core/qwen2vl_owned_result.h'
+      - 'tests/test_qwen2vl_owned_result.cpp'
       - 'tests/test_no_repeat_ngram.cpp'
       - 'models/convert-paddleocr-vl-to-gguf.py'
       - 'tools/paddleocr_vl_*'
@@ -64,10 +66,11 @@ jobs:
       - name: Native test build
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
-          cmake --build build --target test-paddleocr-vl-stage-diff test-paddleocr-vl-run test-paddleocr-vl-diff test-no-repeat-ngram -j4
+          cmake --build build --target test-paddleocr-vl-stage-diff test-paddleocr-vl-run test-paddleocr-vl-diff test-no-repeat-ngram test-qwen2vl-owned-result -j4
       - name: Weight-free controls
         run: |
           ./build/test-no-repeat-ngram
+          ./build/test-qwen2vl-owned-result
           python -m unittest tests/test_paddleocr_vl_tools.py -v
           python tests/test_env_vars_documented.py
           bash tools/check_test_clean_exit.sh
@@ -108,7 +111,7 @@ jobs:
           git rev-parse HEAD > evidence/source.txt
           git submodule status >> evidence/source.txt
           sha256sum build/test-paddleocr-vl-stage-diff build/test-paddleocr-vl-run src/qwen2vl_ocr.cpp \
-            src/qwen2vl_ocr.h src/core/qwen2vl_decode_policy.h models/convert-paddleocr-vl-to-gguf.py tools/paddleocr_vl_validate.py \
+            src/qwen2vl_ocr.h src/core/qwen2vl_decode_policy.h src/core/qwen2vl_owned_result.h models/convert-paddleocr-vl-to-gguf.py tools/paddleocr_vl_validate.py \
             tools/paddleocr_vl_suite.py > evidence/source-sha256.txt
           pip freeze > evidence/packages.txt
           lscpu > evidence/cpu.txt

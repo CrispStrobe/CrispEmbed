@@ -170,3 +170,26 @@ decoded IDs/raw text/EOS/cap, unstable resident repeats, silently skipped
 candidate execution, or missing per-run proof of reduced graph constructions.
 Record warm latency independently; no performance or GPU parity claim yet.
 The candidate must remain opt-in pending actual CPU and CUDA/Metal replay.
+
+
+## Owned output-state foundation — 19 December 2026
+
+The shared Qwen2-VL family now groups all last-request output into an
+`owned_result` value (raw/processed byte strings, prompt/completion IDs,
+selected-token confidences, grid, effective output cap and independent
+success/EOS/cap flags). The internal C++ `qwen2vl_ocr_recognize_owned` API
+copies that value on success and clears the destination on failure; callers
+can retain it beyond the next request or engine destruction, including
+an explicitly successful blank. Existing C entry points still return their
+borrowed context-owned buffers with the same invalidation contract. The
+model-free ownership controls and pinned native runner verify value
+isolation and matching C diagnostics. Hosted full-model replay is pending.
+
+This is not a public ABI change, asynchronous API, or continuous batching.
+Recognition itself still requires exclusive access to the mutable context:
+prompt/options, preprocessing scratch, compute graphs, scheduler and KV are
+not isolated between concurrent requests. Next steps are request-local
+options plus cancellation/error outcomes, separated immutable weights and
+per-request KV/scheduler/vision state, then a token-budgeted batched decoder.
+Only after those boundaries are validated should the public C/Rust/Dart and
+HTTP queue adapters expose concurrent request ownership.
