@@ -1,5 +1,7 @@
 # CrispEmbed plan — open work
 
+[Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
+
 ## Compact OCR support and quality gates
 
 This plan governs new OCR adoption and promotion of existing models and
