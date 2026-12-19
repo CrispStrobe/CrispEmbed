@@ -24,7 +24,7 @@
     "src/pp_doclayout_v4.h": "73d91d38c8d286f819c3d50735c541a375773acdb45e92e1514f68ca9240e2cc",
     "src/pp_doclayout_v4_internal.h": "8dd99060c147243fb916eed50a4fb90a13ef2d21b4b79088d488a9ad932f7a77",
     "src/pp_doclayout_v4_postprocess.h": "ccc079b073d6dd5ce61ad1d18197a3fc1b9a30723f113c1843fa4a8ae36f5fbd",
-    "models/convert-pp-doclayout-v4-to-gguf.py": "39b67a301f749d545fd692546c2b1e40eb66c74696372a231c70c54d4f70b5e3",
+    "models/convert-pp-doclayout-v4-to-gguf.py": "f245a3722105ee0a6be20256997c3c389adfc4e87fd8697f413521c3d7d4fed8",
     "tests/test_pp_doclayout_v4_forward.cpp": "1872ac332d2515974e2b0af3446e362c87b04d20a36fb7431cc67d2f8594749f",
     "tests/pp_doclayout_v4_preprocess.h": "7570b6426d9a3b9abf6255000c2b8de5c9ab5e94ddeb3a3957dc1c7bfc85428c",
     "tools/pp_doclayout_v4_reference.py": "233e36ae2bd92be83ac8d473786ce49c85aefb5c88735a96f702d60394f19c9d",

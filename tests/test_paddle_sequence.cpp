@@ -7,6 +7,7 @@
 #include "gguf.h"
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -14,6 +15,7 @@
 #include <filesystem>
 #include <stdexcept>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace {
@@ -213,6 +215,41 @@ void exercise_capacity() {
     }
 }
 
+void exercise_cancel_race() {
+    fixture_file file;
+    fixture(file.path.c_str(), true);
+    auto * batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 2);
+    require(batch, "race model load");
+    sample job(28, 28, 2, "OCR:", 4);
+    for (int i = 0; i < 8; ++i) {
+        auto * survivor = job.submit(batch);
+        auto * target = job.submit(batch);
+        std::atomic<bool> start{ false };
+        bool cancelled = false;
+        std::thread other([&] {
+            while (!start.load()) std::this_thread::yield();
+            cancelled = crispembed_paddle_cancel(target) == 1;
+        });
+        start.store(true);
+        const int remaining = crispembed_paddle_step(batch);
+        other.join();
+        require(remaining == 0 && crispembed_paddle_terminal_token(survivor) == 2, "survivor unaffected");
+        if (cancelled) {
+            require(crispembed_paddle_poll(target) == CRISPEMBED_PADDLE_CANCELLED &&
+                        crispembed_paddle_terminal_token(target) == -1 && !crispembed_paddle_text(target),
+                    "cancelled request published output");
+        } else {
+            require(crispembed_paddle_poll(target) == CRISPEMBED_PADDLE_EOS &&
+                        crispembed_paddle_terminal_token(target) == 2 && crispembed_paddle_text(target),
+                    "completed request lost output");
+        }
+        require(!crispembed_paddle_cancel(target), "terminal state changed twice");
+        crispembed_paddle_request_free(target);
+        crispembed_paddle_request_free(survivor);
+    }
+    crispembed_paddle_batch_free(batch);
+}
+
 void exercise(bool eos) {
     fixture_file file;
     fixture(file.path.c_str(), eos);
@@ -236,6 +273,20 @@ void exercise(bool eos) {
     auto * batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 3);
     require(batch, "loading batch graph");
     auto *ra = a.submit(batch), *rb = b.submit(batch), *cancel = a.submit(batch);
+    // Fill the waiting queue, cancel a waiter in the middle, and replace it
+    // without advancing the driver. The other requests must retain FIFO order.
+    auto * waiting = a.submit(batch);
+    auto * extra = b.submit(batch);
+    auto * last = c.submit(batch);
+    require(!crispembed_paddle_submit(batch, a.pixels.data(), a.w, a.h, 3, "OCR:", a.n), "queue overflow rejected");
+    require(crispembed_paddle_cancel(extra) == 1, "queued cancellation");
+    auto * replacement = a.submit(batch);
+    for (auto * r : { waiting, last, replacement }) {
+        require(crispembed_paddle_cancel(r) == 1, "waiting request retained");
+        crispembed_paddle_request_free(r);
+    }
+    require(crispembed_paddle_poll(extra) == CRISPEMBED_PADDLE_CANCELLED, "reclaimed waiter retains status");
+    crispembed_paddle_request_free(extra);
     require(crispembed_paddle_step(batch) == (eos ? 0 : 2), "initial decode step");
     auto stats = crispembed_paddle_batch_stats(batch);
     require(stats.peak_prefill_width == 2 && stats.peak_width == 3 && stats.shared_steps == 1 &&
@@ -287,6 +338,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         exercise(false);
         exercise(true);
         exercise_capacity();
+        exercise_cancel_race();
         std::puts("Paddle VLM shared graph, scalar parity, EOS, cancellation and slot reuse passed");
         return 0;
     } catch (const std::exception & e) {

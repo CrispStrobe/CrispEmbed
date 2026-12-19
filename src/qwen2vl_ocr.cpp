@@ -573,9 +573,12 @@ bool load_hparams(context & ctx, const char * path) {
 
 bool load_tensors(context & ctx, const char * path) {
     core_gguf::WeightLoad wl;
-    if (!core_gguf::load_weights(path, ctx.backend, "qwen2vl_ocr", wl)) {
+    const bool map_weights = ctx.paddle_upstream_profile && core_env::on("CRISPEMBED_PADDLEOCR_VL_MMAP");
+    if (!core_gguf::load_weights(path, ctx.backend, "qwen2vl_ocr", wl, map_weights)) {
         return false;
     }
+    if (map_weights && ctx.verbosity >= 1)
+        fprintf(stderr, "qwen2vl_ocr: Paddle weight storage: %s\n", wl.used_mmap ? "mapped" : "copied");
     ctx.model_ctx = wl.ctx;
     ctx.model_buf = wl.buf;
 

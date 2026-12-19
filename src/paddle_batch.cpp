@@ -67,6 +67,17 @@ struct crispembed_paddle_batch {
         for (auto & job : queue) job->result->finish(CRISPEMBED_PADDLE_CANCELLED);
         for (auto & job : active) job->result->finish(CRISPEMBED_PADDLE_CANCELLED);
     }
+    // Called with mutex held. A cancelled waiter must not consume capacity
+    // while all active requests are still decoding.
+    void reclaim_cancelled() {
+        queue.erase(std::remove_if(queue.begin(), queue.end(),
+                                   [&](const Job & job) {
+                                       if (job->pending()) return false;
+                                       queued_bytes -= job->pixels.size();
+                                       return true;
+                                   }),
+                    queue.end());
+    }
     void retire() {
         active.erase(std::remove_if(active.begin(), active.end(), [](const Job & job) { return job->retire(); }),
                      active.end());
@@ -79,6 +90,7 @@ struct crispembed_paddle_batch {
         inputs.clear();
         {
             std::lock_guard<std::mutex> lock(mutex);
+            reclaim_cancelled();
             while (!queue.empty() && active.size() < slots) {
                 auto job = std::move(queue.front());
                 queue.pop_front();
@@ -159,6 +171,7 @@ crispembed_paddle_request * crispembed_paddle_submit(crispembed_paddle_batch * b
     try {
         const size_t size = size_t(width) * height * channels;
         std::lock_guard<std::mutex> lock(b->mutex);
+        b->reclaim_cancelled();
         if (b->queue.size() >= 2 * b->slots || size > max_queue_bytes - b->queued_bytes) return nullptr;
         auto request = std::make_unique<crispembed_paddle_request>();
         request->result = std::make_shared<Result>();

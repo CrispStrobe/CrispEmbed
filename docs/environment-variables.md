@@ -334,6 +334,15 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   This changes graph shape and can affect arithmetic, so exact decoded parity,
   repeat stability and backend throughput remain separate, pending gates.
 
+- `CRISPEMBED_PADDLE_BATCH=1` enables the continuous Paddle recognition API.
+  A driver owns one model, with up to 16 simultaneous requests using F16 or
+  F32 device KV. Existing scalar calls remain independent.
+- `CRISPEMBED_PADDLEOCR_VL_MMAP=1` asks the existing GGUF loader to map
+  upstream-profile Paddle weights directly on supported backends. Keep the
+  file unchanged for the engine lifetime. Other backends copy the weights.
+- `CRISPEMBED_PP_DOCLAYOUT_V4=1` enables the pinned F32 layout engine.
+  [Document parsing](paddle-document.md) also needs the batch gate.
+
 ### VLM memory budgets
 
 Each budget is also settable per context through the C API (`qwen2vl_ocr_set_max_pixels`, `qwen2vl_ocr_set_kv_type`, `qwen2vl_ocr_set_kv_on_cpu`, `glm_ocr_set_max_pixels`, and the existing `*_set_max_tokens`), which wins over the environment. Unset, every engine keeps its reference behaviour; `CRISPEMBED_VLM_MEM_REPORT=1` prints what each stage holds.
@@ -482,7 +491,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-552 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+553 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1441,6 +1450,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_PADDLEOCR_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_MMAP` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_PREPROC` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
