@@ -16,7 +16,7 @@
 // stay on the confined native routes (--image-root). Multi-turn history,
 // tools, streaming and n > 1 are rejected explicitly instead of being ignored.
 //
-// Header-only, no httplib/ggml, so tests/test_server_openai_compat.cpp runs
+// Header-only, no httplib/ggml, so tests/test_server_load_control.cpp runs
 // host-only.
 #pragma once
 
@@ -28,6 +28,19 @@
 #include <vector>
 
 namespace server_compat {
+
+// The current OCR ABI exposes decode steps, not an observed EOS. Preserve
+// the OpenAI-shaped finish reason but label it as a heuristic.
+struct ocr_finish_evidence {
+    const char * reason;
+    const char * provenance;
+    bool eos_verified;
+};
+
+inline ocr_finish_evidence ocr_step_cap_finish(int active_cap, int n_steps) {
+    return { (active_cap > 0 && n_steps >= active_cap) ? "length" : "stop",
+             "crispembed_step_cap_heuristic", false };
+}
 
 // Strict RFC 4648 base64 (standard alphabet). ASCII whitespace is skipped
 // (line-wrapped payloads); padding is optional but, when present, must be

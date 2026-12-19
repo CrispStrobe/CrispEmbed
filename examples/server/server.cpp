@@ -2581,7 +2581,8 @@ int main(int argc, char ** argv) {
             server_load::record_usage(server_load::global(), -1, n_steps);
             // "length" only when a cap was active and the decode used all of it;
             // the OCR ABI does not report EOS separately.
-            const char * finish = (active_cap > 0 && n_steps >= active_cap) ? "length" : "stop";
+            const auto finish_evidence = server_compat::ocr_step_cap_finish(active_cap, n_steps);
+            const char * finish = finish_evidence.reason;
             const uint64_t seq = chat_seq->fetch_add(1) + 1;
             const long long created = (long long)std::chrono::duration_cast<std::chrono::seconds>(
                                           std::chrono::system_clock::now().time_since_epoch())
@@ -2596,6 +2597,8 @@ int main(int argc, char ** argv) {
             js << ", \"usage\": {\"prompt_tokens\": 0, \"completion_tokens\": " << n_steps;
             js << ", \"total_tokens\": " << n_steps << "}";
             js << ", \"crispembed\": {\"confidence\": " << std::fixed << std::setprecision(4) << mean_conf;
+            js << ", \"finish_reason_provenance\": \"" << finish_evidence.provenance << "\"";
+            js << ", \"eos_verified\": " << (finish_evidence.eos_verified ? "true" : "false");
             if (prompt_applied >= 0) js << ", \"prompt_applied\": " << (prompt_applied ? "true" : "false");
             js << ", \"ms\": " << std::setprecision(1) << ms << "}}";
             fprintf(stderr, "crispembed-server: /v1/chat/completions in %.1f ms (%d steps, %s)\n", ms, n_steps, finish);
