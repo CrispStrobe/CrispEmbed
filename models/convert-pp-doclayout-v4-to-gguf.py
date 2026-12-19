@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Lossless PP-DocLayoutV4 **source archive**, not an inference GGUF.
+"""Convert verified PP-DocLayoutV4 weights to a source archive or native F32 GGUF.
 
-No native V4 graph exists yet. The distinct architecture key prevents this
-archive from being mistaken for a qualified layout engine. Validate the exact
-official source pin, archive all raw tensors without transposing/folding, and
-byte-check all GGUF tensor payloads before publishing a local receipt+archive.
+--runtime stores the original names in a metadata array. Short tensor keys
+avoid the ggml name limit. The source archive remains a distinct format.
+Both modes validate the exact source pin and byte-check all emitted tensors.
 """
 import argparse
 import collections
@@ -129,11 +128,11 @@ def array_sha(array):
     return hashlib.sha256(memoryview(array).cast("B")).hexdigest()
 
 
-def write_verified_archive(model_path, header, records, output_dir, provenance):
+def write_verified_archive(model_path, header, records, output_dir, provenance, runtime=False):
     """Internal archive writer; the CLI always calls it after full pin checks.
 
     A test-only tiny fixture can exercise this byte protocol independently.
-    The GGUF key is deliberately not a runtime engine identifier.
+    Only the runtime format is consumed by the native forward path.
     """
     import gguf
     import numpy as np
@@ -147,20 +146,28 @@ def write_verified_archive(model_path, header, records, output_dir, provenance):
     output_dir.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".pp-doclayout-v4-", dir=output_dir.parent) as temp:
         temp_dir = pathlib.Path(temp)
-        archive = temp_dir / "pp-doclayout-v4-source.gguf"
-        writer = gguf.GGUFWriter(archive, ARCH)
-        writer.add_name("PP-DocLayoutV4 source archive (not inference-ready)")
+        arch = "pp_doclayout_v4" if runtime else ARCH
+        archive = temp_dir / ("pp-doclayout-v4-f32.gguf" if runtime else "pp-doclayout-v4-source.gguf")
+        archive_format = "native-f32-v1" if runtime else "source-tensor-archive-v1"
+        if runtime:
+            records = [r for r in records if r[1] == "F32"]
+        names = [r[0] for r in records]
+        keys = [f"v4.{i}" for i in range(len(names))] if runtime else names
+        writer = gguf.GGUFWriter(archive, arch)
+        if runtime:
+            writer.add_array(f"{arch}.names", names)
+        writer.add_name("PP-DocLayoutV4 F32" if runtime else "PP-DocLayoutV4 source archive (not inference-ready)")
         writer.add_string("general.source", provenance["source_repo"])
-        writer.add_string(f"{ARCH}.revision", provenance["source_revision"])
-        writer.add_string(f"{ARCH}.model_sha256", provenance["model_sha256"])
-        writer.add_string(f"{ARCH}.header_sha256", provenance["header_sha256"])
-        writer.add_string(f"{ARCH}.config_sha256", provenance["config_sha256"])
-        writer.add_string(f"{ARCH}.preprocessor_sha256", provenance["preprocessor_sha256"])
-        writer.add_string(f"{ARCH}.source_license", provenance["source_license"])
+        writer.add_string(f"{arch}.revision", provenance["source_revision"])
+        writer.add_string(f"{arch}.model_sha256", provenance["model_sha256"])
+        writer.add_string(f"{arch}.header_sha256", provenance["header_sha256"])
+        writer.add_string(f"{arch}.config_sha256", provenance["config_sha256"])
+        writer.add_string(f"{arch}.preprocessor_sha256", provenance["preprocessor_sha256"])
+        writer.add_string(f"{arch}.source_license", provenance["source_license"])
         if "inventory_sha256" in provenance:
-            writer.add_string(f"{ARCH}.inventory_sha256", provenance["inventory_sha256"])
-        writer.add_string(f"{ARCH}.archive_format", "source-tensor-archive-v1")
-        writer.add_bool(f"{ARCH}.native_inference_supported", False)
+            writer.add_string(f"{arch}.inventory_sha256", provenance["inventory_sha256"])
+        writer.add_string(f"{arch}.archive_format", archive_format)
+        writer.add_bool(f"{arch}.native_inference_supported", runtime)
         ledger = {}
         try:
             for name, dtype, shape, offsets, archive_shape, role in records:
@@ -169,7 +176,7 @@ def write_verified_archive(model_path, header, records, output_dir, provenance):
                 if dtype == "F32" and not np.all(np.isfinite(data)):
                     raise ValueError(f"non-finite checkpoint value in {name}")
                 digest = array_sha(data)
-                writer.add_tensor(name, data)
+                writer.add_tensor(keys[len(ledger)], data)
                 ledger[name] = dict(source_shape=shape, archive_shape=archive_shape, dtype=dtype,
                                     source_offsets=offsets, role=role, source_tensor_sha256=digest)
             writer.write_header_to_file()
@@ -179,22 +186,26 @@ def write_verified_archive(model_path, header, records, output_dir, provenance):
             writer.close()
 
         reader = gguf.GGUFReader(archive)
-        if (reader.get_field("general.architecture").contents() != ARCH or
-                reader.get_field(f"{ARCH}.native_inference_supported").contents() is not False):
+        if (reader.get_field("general.architecture").contents() != arch or
+                reader.get_field(f"{arch}.native_inference_supported").contents() is not runtime):
             raise ValueError("archive architecture or inference gate changed")
-        metadata_map = {"general.source": "source_repo", f"{ARCH}.revision": "source_revision"}
-        metadata_map.update({f"{ARCH}.{k}": k for k in ("model_sha256", "header_sha256",
+        metadata_map = {"general.source": "source_repo", f"{arch}.revision": "source_revision"}
+        metadata_map.update({f"{arch}.{k}": k for k in ("model_sha256", "header_sha256",
                             "config_sha256", "preprocessor_sha256", "source_license", "inventory_sha256")
                             if k in provenance})
         for field, key in metadata_map.items():
             if reader.get_field(field).contents() != provenance[key]:
                 raise ValueError(f"archive metadata changed: {field}")
-        if reader.get_field(f"{ARCH}.archive_format").contents() != "source-tensor-archive-v1":
+        if reader.get_field(f"{arch}.archive_format").contents() != archive_format:
             raise ValueError("archive format changed")
-        if {t.name for t in reader.tensors} != set(ledger) or len(reader.tensors) != len(ledger):
+        if runtime and reader.get_field(f"{arch}.names").contents() != names:
+            raise ValueError("runtime mapping changed")
+        if [t.name for t in reader.tensors] != keys or len(ledger) != len(names):
             raise ValueError("archive tensor name or count drift")
-        for t in reader.tensors:
-            expected = ledger[t.name]
+        for name, t in zip(names, reader.tensors):
+            expected = ledger[name]
+            if runtime:
+                expected["runtime_key"] = t.name
             expected_type = gguf.GGMLQuantizationType[expected["dtype"]]
             if (t.tensor_type != expected_type or list(t.data.shape) != expected["archive_shape"] or
                     list(t.shape) != list(reversed(expected["archive_shape"]))):
@@ -204,9 +215,11 @@ def write_verified_archive(model_path, header, records, output_dir, provenance):
                 raise ValueError(f"archive tensor payload changed: {t.name}")
             expected["gguf_tensor_sha256"] = digest
         del reader
-        receipt = dict(provenance, archive_arch=ARCH, native_inference_supported=False,
+        receipt = dict(provenance, archive_arch=arch, native_inference_supported=runtime,
                        archive_file=archive.name, archive_sha256=sha256_file(archive),
                        archive_bytes=archive.stat().st_size, tensors=len(ledger), tensor_ledger=ledger)
+        if runtime:
+            receipt["archive_layout"] = "Source F32 bytes and shape, compact keys, names in pp_doclayout_v4.names"
         (temp_dir / "receipt.json").write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
         if output_dir.exists():
             raise FileExistsError(output_dir)
@@ -220,10 +233,11 @@ def main():
     source.add_argument("--header-only", type=pathlib.Path, help="Audit exact 121896-byte header range; no weights")
     source.add_argument("--source-dir", type=pathlib.Path, help="Full pinned safetensors snapshot")
     parser.add_argument("--output-dir", type=pathlib.Path, help="Fresh archive+receipt directory")
+    parser.add_argument("--runtime", action="store_true", help="Write the experimental native F32 model")
     args = parser.parse_args()
     inventory = json.loads(INVENTORY_FILE.read_bytes(), object_pairs_hook=strict_keys)
     if args.header_only:
-        if args.output_dir:
+        if args.output_dir or args.runtime:
             parser.error("--header-only does not export an archive")
         if args.header_only.stat().st_size != HEADER_BYTES:
             raise ValueError("header-only file must contain only the exact length prefix + JSON")
@@ -241,9 +255,10 @@ def main():
             raise ValueError(f"wrong pinned source bytes: {name}")
     provenance = {k: v for k, v in inventory.items() if k not in ("tensors", "record_fields")}
     provenance["inventory_sha256"] = sha256_file(INVENTORY_FILE)
-    receipt = write_verified_archive(model_path, header, records, args.output_dir, provenance)
+    receipt = write_verified_archive(model_path, header, records, args.output_dir, provenance, args.runtime)
     print(f"Verified {receipt['tensors']} archive tensor payloads; GGUF SHA256 {receipt['archive_sha256']}")
-    print("Source archive only; not native layout inference")
+    if not args.runtime:
+        print("Source archive only; not native layout inference")
 
 
 if __name__ == "__main__":

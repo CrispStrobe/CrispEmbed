@@ -108,6 +108,22 @@ class Controls(unittest.TestCase):
                 converter.write_verified_archive(model, header, records, output,
                                                  self._provenance(header, payload))
 
+    def test_runtime_keeps_f32_and_reversible_keys(self):
+        header, payload, _ = fixture()
+        _, records = converter.tensor_records(header, len(header) + len(payload))
+        with tempfile.TemporaryDirectory() as temp:
+            path = pathlib.Path(temp)
+            model = path / "model.safetensors"
+            model.write_bytes(header + payload)
+            receipt = converter.write_verified_archive(model, header, records, path / "runtime",
+                                                        self._provenance(header, payload), runtime=True)
+            self.assertTrue(receipt["native_inference_supported"])
+            self.assertEqual(receipt["archive_arch"], "pp_doclayout_v4")
+            self.assertEqual(receipt["tensors"], 1)
+            weight = receipt["tensor_ledger"]["model.encoder.proj.weight"]
+            self.assertEqual(weight["runtime_key"], "v4.0")
+            self.assertEqual(weight["gguf_tensor_sha256"], hashlib.sha256(payload[:24]).hexdigest())
+
     def test_nonfinite_no_output(self):
         header, payload, _ = fixture(struct.pack("<6f", float("nan"), 2, 3, 4, 5, 6))
         _, records = converter.tensor_records(header, len(header) + len(payload))

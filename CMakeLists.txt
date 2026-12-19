@@ -356,6 +356,11 @@ list(APPEND CRISPEMBED_SOURCES src/layout_detect.cpp)
 list(APPEND CRISPEMBED_SOURCES src/surya_det.cpp)
 list(APPEND CRISPEMBED_SOURCES src/mixtex_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/qwen2vl_ocr.cpp)
+if(NOT EMSCRIPTEN)
+    list(APPEND CRISPEMBED_SOURCES src/paddle_batch.cpp src/paddle_document.cpp
+        src/pp_doclayout_v4.cpp src/pp_doclayout_v4_encoder.cpp
+        src/pp_doclayout_v4_decoder.cpp src/pp_doclayout_v4_postprocess.cpp)
+endif()
 list(APPEND CRISPEMBED_SOURCES src/mineru_ocr.cpp src/mineru_document.cpp src/mineru_postprocess.cpp
      src/mineru_table_image.cpp)
 # Match pinned upstream Pillow scalar double coefficient operation order.
@@ -1217,6 +1222,18 @@ add_executable(test-paddleocr-vl-run tests/paddleocr_vl_run.cpp)
 target_link_libraries(test-paddleocr-vl-run PRIVATE crispembed)
 target_include_directories(test-paddleocr-vl-run PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 # Model-free request result ownership and stale-output isolation.
+if(NOT EMSCRIPTEN)
+    foreach(check IN ITEMS paddle_sequence paddle_batch_live paddle_document pp_doclayout_v4_forward pp_doclayout_v4_postprocess)
+        string(REPLACE "_" "-" target "test-${check}")
+        add_executable(${target} tests/test_${check}.cpp)
+        target_link_libraries(${target} PRIVATE crispembed)
+    endforeach()
+    target_include_directories(test-paddle-batch-live PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+    add_executable(test-paddle-document-run tests/paddle_document_run.cpp)
+    target_link_libraries(test-paddle-document-run PRIVATE crispembed)
+    target_include_directories(test-paddle-document-run PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+endif()
+
 add_executable(test-qwen2vl-owned-result tests/test_qwen2vl_owned_result.cpp)
 target_include_directories(test-qwen2vl-owned-result PRIVATE src)
 
@@ -1645,7 +1662,7 @@ if(CRISPEMBED_BUILD_SHARED)
         OUTPUT_NAME   crispembed
         VERSION       ${PROJECT_VERSION}
         SOVERSION     ${CRISPEMBED_SOVERSION}
-        PUBLIC_HEADER "${CMAKE_CURRENT_SOURCE_DIR}/src/crispembed.h;${CMAKE_CURRENT_SOURCE_DIR}/src/moedern_text_api.h;${CMAKE_CURRENT_SOURCE_DIR}/src/ocr_render.h"
+        PUBLIC_HEADER "${CMAKE_CURRENT_SOURCE_DIR}/src/crispembed.h;${CMAKE_CURRENT_SOURCE_DIR}/src/paddle_batch.h;${CMAKE_CURRENT_SOURCE_DIR}/src/moedern_text_api.h;${CMAKE_CURRENT_SOURCE_DIR}/src/ocr_render.h"
         # Sibling-resolved RPATH so a release tarball is self-contained.
         # Build-tree RPATH preserved so dev iteration works without install.
         BUILD_WITH_INSTALL_RPATH FALSE
@@ -1714,6 +1731,7 @@ endif()
 install(FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/LICENSE
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.teleocr
+    ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.pp-doclayout-v4
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.marker
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.sheenbidi
     ${CMAKE_CURRENT_SOURCE_DIR}/licenses/oxr-LICENSE

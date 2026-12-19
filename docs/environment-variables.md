@@ -482,7 +482,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-550 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+552 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1334,6 +1334,12 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_OXR_TIMING` | on | off | bool | debug | `src/oxr_ocr.cpp` |  |
 | `CRISPEMBED_OXR_VTE_Q8` | on | off | bool | default-off experimental / opt-in | `src/oxr_ocr.cpp` |  |
 
+### paddle_batch
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PADDLE_BATCH` | on | off | bool | default-off experimental / opt-in | `src/paddle_batch.cpp` |  |
+
 ### pan_sr
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
@@ -1361,6 +1367,12 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_POSFORMER_BENCH` | on | off | bool | debug | `src/posformer_ocr.cpp` |  |
 | `CRISPEMBED_POSFORMER_TRAINED_FORWARD` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/posformer_ocr.cpp` |  |
+
+### pp_doclayout_v4
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PP_DOCLAYOUT_V4` | on | off | bool | default-off experimental / opt-in | `src/pp_doclayout_v4.cpp` |  |
 
 ### ppformulanet_l_ocr
 

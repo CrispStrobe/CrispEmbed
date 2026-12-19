@@ -1,0 +1,82 @@
+# Native PaddleOCR-VL-1.8 document parser
+
+The experimental parser connects the [PP-DocLayoutV4](pp-doclayout-v4.md) CPU
+forward pass to a resident [PaddleOCR-VL-1.8](paddleocr-vl.md) recognizer.
+Each call takes a single tightly packed RGB8 page. The library keeps original
+layout order and returns owned blocks. It does not change the default OCR route.
+
+## Reproduce
+
+Use the [pinned layout snapshot](pp-doclayout-v4-weights.md) with its
+`model.safetensors`, `config.json` and `preprocessor_config.json`. The loader
+requires the runtime F32 GGUF. The source archive is a different file.
+Use the published F16 recognizer for comparisons. The fetch helper verifies its
+file SHA-256. The CLI separately checks recognizer name, architecture, source
+checkpoint SHA-256 metadata and runtime profile.
+
+```sh
+python -m pip install 'gguf==0.17.1' 'numpy==2.2.6'
+python models/convert-pp-doclayout-v4-to-gguf.py --source-dir snapshot \
+  --runtime --output-dir layout-f32
+python tools/fetch_paddle_batch_model.py paddle-f16.gguf
+cmake --build build --target test-paddle-document test-paddle-document-run
+build/test-paddle-document
+python tests/test_paddle_document_validate.py
+
+export CRISPEMBED_PP_DOCLAYOUT_V4=1 CRISPEMBED_PADDLE_BATCH=1
+for slots in 1 2; do
+  build/test-paddle-document-run --layout layout-f32/pp-doclayout-v4-f32.gguf \
+    --model paddle-f16.gguf --image tests/regression/images/cc0/simple_table.jpg \
+    --batch-size "$slots" --threads 4 --max-tokens 512 > "page-$slots.json"
+done
+python tools/paddle_document_validate.py --page page-2.json --serial page-1.json \
+  --structure-json tests/fixtures/paddleocr-vl/simple-table.structure.json \
+  --require-shared --output comparison.json
+```
+
+The example checks the title, ordered roles, six-row five-column grid and
+same-input decoder agreement using the exact decoded RGB hash. The source
+[annotation manifest](../tests/regression/images/cc0/ground_truth.json)
+explicitly excludes this low-resolution table from transcription scoring.
+For an annotated text page, run the CLI on `commons_test_ocr_document.jpg`
+and add `--gold-json tests/regression/ocr-quality/two-column-page.gold.json`
+to the validator in place of the `--structure-json` argument. It joins the raw OCR
+strings with newlines in detected order and fails above 3% character error.
+Pass `--require-gpu` to require observed shared projection steps on an accelerator.
+`--serial` compares a one-slot run through the same scheduler. The separate
+`test-paddle-batch-live` exercises the original scalar recognizer.
+
+## Output and limits
+
+- [C++ API](../src/paddle_document.h) accepts an exclusively owned, idle
+  batch engine. Use the same slot count at initialization and parsing.
+  `--batch-size` controls concurrent sequences (1–16). The parser stages up
+  to twice that count for refill, flushing at 48 MiB of staged RGB. A larger
+  crop runs alone. The CLI reports peak prefill and decode widths separately.
+- Each `crispembed.paddle_document.v1` page includes its original dimensions,
+  warp parameters and a block array. The CLI adds decoded RGB SHA-256, model
+  identities, backend and graph counts. Preserve each block's ID, query,
+  reading rank, label ID/name, sigmoid score, quad and enclosing box. Two
+  labels on one query can share a rank.
+- Crops clamp the four points to pixel centres before projective sampling.
+  The page roll selects a clockwise quarter turn when quadrant confidence
+  reaches 0.9. The operation reads the original RGB once per crop. Residual
+  roll, shear and perspective remain in page metadata. This uses region
+  geometry rather than PaddleX's separate full-page deformation transform.
+  There is no overlap suppression, adjacent-block merging or nested figure
+  replacement. Coordinates and transforms are explicit for replay.
+- Formulas use the formula prompt except for equation numbers. Tables keep
+  raw OTSL in `text`. The strict renderer maps header tokens to ordinary
+  cells for `table_html` and validates spans. Charts and seals default to
+  layout-only blocks alongside images. Enable their prompts explicitly with
+  `--charts 1` and `--seals 1`.
+- Recognition results carry token IDs including EOS, the terminal ID, mean
+  sampled-token confidence and status. Rejected crops, empty recognition,
+  invalid tables, cancellations, repetition stops, token limits, errors and
+  absent detections prevent complete-page success. The CLI emits available
+  blocks for partial pages and exits 1. Usage errors exit 2. A layout-only
+  page has no generation evidence and cannot pass the recognition validator.
+  The validator also rejects mismatched reading order, IDs, decoded text or
+  structure in paired captures, and confidence differences above 0.002.
+  A passing structural check alone establishes neither transcription accuracy
+  nor a corpus throughput figure.

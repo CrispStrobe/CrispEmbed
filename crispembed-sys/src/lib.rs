@@ -3,6 +3,7 @@
 
 use std::ffi::{c_char, c_float, c_int};
 use std::os::raw::c_void;
+pub mod paddle_batch;
 
 /// Immutable borrowed registry file metadata; NULL sha256 means unpinned.
 #[repr(C)]
