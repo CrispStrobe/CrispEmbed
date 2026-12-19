@@ -73,7 +73,7 @@ def tensor_audit(path):
     rows = {}
     for tensor in reader.tensors:
         data = np.ascontiguousarray(tensor.data)
-        rows[tensor.name] = {"type": tensor.tensor_type.name, "shape": list(tensor.shape),
+        rows[tensor.name] = {"type": tensor.tensor_type.name, "shape": [int(x) for x in tensor.shape],
                              "sha256": hashlib.sha256(data.tobytes()).hexdigest()}
     total = hashlib.sha256()
     for name in sorted(rows):
@@ -167,6 +167,7 @@ def main(argv):
         if rc != 0:
             return 2
     a, b = rows_by_label["f16"], rows_by_label["f32"]
+    (SCRATCH / f"oxr-{RECIPE}-f16.gguf").unlink(missing_ok=True)
     names = sorted(set(a) | set(b))
     mismatches = [n for n in names if a.get(n) != b.get(n)]
     REPORT["tensor_comparison"] = {
