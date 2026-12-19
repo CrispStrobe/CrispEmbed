@@ -24,10 +24,11 @@ build/test-paddle-document
 python tests/test_paddle_document_validate.py
 
 export CRISPEMBED_PP_DOCLAYOUT_V4=1 CRISPEMBED_PADDLE_BATCH=1
+export CRISPEMBED_PADDLEOCR_VL_MMAP=1  # optional, keep the weights file unchanged
 for slots in 1 2; do
   build/test-paddle-document-run --layout layout-f32/pp-doclayout-v4-f32.gguf \
     --model paddle-f16.gguf --image tests/regression/images/cc0/simple_table.jpg \
-    --batch-size "$slots" --threads 4 --max-tokens 512 > "page-$slots.json"
+    --batch-size "$slots" --threads 2 --max-tokens 256 > "page-$slots.json"
 done
 python tools/paddle_document_validate.py --page page-2.json --serial page-1.json \
   --structure-json tests/fixtures/paddleocr-vl/simple-table.structure.json \
@@ -45,6 +46,33 @@ strings with newlines in detected order and fails above 3% character error.
 Pass `--require-gpu` to require observed shared projection steps on an accelerator.
 `--serial` compares a one-slot run through the same scheduler. The separate
 `test-paddle-batch-live` exercises the original scalar recognizer.
+
+## Replay the retained CPU captures
+
+The [test report](../tests/results/paddleocr-vl/1.8/continuous-cpu.json)
+records file hashes and results. To check the saved CLI output without
+loading weights, run the validator from the repository root.
+
+```sh
+results=tests/results/paddleocr-vl/1.8
+python tools/paddle_document_validate.py --page "$results/simple-table-2.json" \
+  --serial "$results/simple-table-1.json" --require-shared \
+  --structure-json tests/fixtures/paddleocr-vl/simple-table.structure.json
+```
+
+The [two-column report](../tests/results/paddleocr-vl/1.8/two-column-cpu.json)
+covers a full-resolution page with four slots, three CPU threads and a
+512-token cap per block. All ten regions reached EOS with 173 shared steps.
+All words matched in order. The 44 edits in 2,981 characters were line
+breaks replaced by spaces (raw CER 1.48%). The capture predates a change
+to admission after queued cancellation. No request was cancelled on this
+page. The table controls above use the updated scheduler.
+
+```sh
+python tools/paddle_document_validate.py \
+  --page tests/results/paddleocr-vl/1.8/two-column.json --require-shared \
+  --gold-json tests/regression/ocr-quality/two-column-page.gold.json
+```
 
 ## Output and limits
 

@@ -12,6 +12,10 @@ on:
       - 'tests/paddle_document_run.cpp'
       - 'tests/test_pp_doclayout_v4*'
       - 'tools/paddle_document_validate.py'
+      - 'tools/check_paddle_document.sh'
+      - 'tools/fetch_paddle_batch_model.py'
+      - 'tests/results/paddleocr-vl/1.8/simple-table-*.json'
+      - 'tests/results/paddleocr-vl/1.8/two-column.json'
       - 'tools/pp_doclayout_v4_forward.py'
       - 'src/core/qwen2vl_decode_policy.h'
       - 'src/core/qwen2vl_owned_result.h'
@@ -90,6 +94,12 @@ jobs:
           ./build/test-pp-doclayout-v4-postprocess
           ./build/test-pp-doclayout-v4-forward --preprocess
           python tests/test_paddle_document_validate.py
+          results=tests/results/paddleocr-vl/1.8
+          python tools/paddle_document_validate.py --page "$results/simple-table-2.json" \
+            --serial "$results/simple-table-1.json" --require-shared \
+            --structure-json tests/fixtures/paddleocr-vl/simple-table.structure.json
+          python tools/paddle_document_validate.py --page "$results/two-column.json" --require-shared \
+            --gold-json tests/regression/ocr-quality/two-column-page.gold.json
           python tests/test_pp_doclayout_v4_forward.py
           python -m unittest tests/test_paddleocr_vl_tools.py -v
           python tests/test_env_vars_documented.py

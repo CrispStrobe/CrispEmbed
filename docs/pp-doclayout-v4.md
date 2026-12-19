@@ -1,11 +1,10 @@
-# PP-DocLayoutV4 native layout — foundation (19 December 2026)
+# Native PP-DocLayoutV4
 
-This is the separate layout stage for PaddleOCR-VL-1.8, not the existing
-[PaddleOCR-VL recognizer](paddleocr-vl.md). The first native milestone is
-**the complete CPU postprocessing boundary** (raw model outputs to ordered
-quadrilaterals). It has a weight-free native test and a reference capture/replay
-tool. There is **no qualified native neural forward engine, GGUF, public alias
-or production routing change** at this stage.
+The opt-in F32 CPU engine runs image preprocessing, HGNetV2, the hybrid
+encoder, the six-layer deformable decoder and the classification, quad,
+reading-order and page geometry heads. The [runtime converter](pp-doclayout-v4-weights.md)
+and [PaddleOCR-VL-1.8 parser](paddle-document.md) accept explicit model paths.
+Default OCR routing and published model aliases are unchanged.
 
 ## Pinned upstream contracts
 
@@ -48,7 +47,6 @@ then applying relative-order votes within and between components. The final
 sort is stable by rank. All 25 raw class IDs/names are kept; the geometry
 is copied even for a blank page. Bad sizes and non-finite values are rejected.
 
-This is purposely a standalone component until the forward graph is validated.
 Torch equal-score top-k tie order is unspecified; CrispEmbed specifies a
 smaller-index tie break. Exact ties/near ties and accumulated vote error
 must be evaluated in frozen model-output comparisons before any parity claim.
@@ -87,42 +85,25 @@ image/weights/config/runtime identities and source postprocess results, and
 replays the native boundary. It fails on different detection counts, labels
 or ranks, score error >1e-6, quad/enclosing box error >0.002 source pixels,
 or geometry error >1e-6. A synthetic one-page replay passed locally;
-150 seeded randomized reading-order cases (2–29 queries) also matched the exact pinned upstream processor methods, extracted from the SHA-verified source for a NumPy/SciPy-only replay. Actual upstream model forward execution has not yet been run in this lane.
+150 seeded randomized reading-order cases (2–29 queries) also matched the exact pinned upstream processor methods, extracted from the SHA-verified source for a NumPy/SciPy-only replay.
 The optional hosted workflow dispatch runs this same capture and retains
 artifacts; its existence alone is not evidence.
 
-## Remaining implementation / definition of done
+## Full forward comparison
 
-1. **Weight conversion:** freeze the official safetensors and official
-   Paddle deployment SHA/config/preprocessor identities; produce a complete
-   tensor ledger (source names, dimensions, dtype, payload hashes, mapping,
-   transpose and any batch-norm folding). Audit every source tensor and
-   resulting GGUF bytes; use a distinct arch key, never the existing
-   Heron/DFINE key. F32 first; F16 only after numerical replay. Do not add a
-   registry alias before loader+inference consumes a verified artifact.
-2. **Native forward model:** reuse audited HGNetV2 and deformable RT-DETR
-   operations from existing layout engines, accounting for the different
-   backbone channels/stages, AIFI/encoder projections, six decoder layers
-   and untied heads. Port direct quad head, relative/successor/global-pointer
-   heads, S2R closure and deformation head. Verify earliest differing
-   original/native intermediates via finite/max-abs/cosine evidence at
-   preprocessing, each backbone stage, each encoder/decoder stage,
-   classification, quad and order tensors. Require actual target outputs.
-3. **Geometry and task output:** verify orientation/shear/perspective output
-   and apply the documented original rectification convention to region
-   crops; keep raw quad coordinates, raw labels, order, coordinate space and
-   transform provenance. Preserve all layout roles in output. Validate
-   tables/formulas and marginalia for the combined recognizer pipeline.
-4. **Batch & quality gates:** freeze a representative licensed held-out
-   corpus including historical dense pages, blank pages, skewed documents,
-   multiple columns, tables, formulas, non-Latin scripts. Validate layout
-   F1/IoU, order, OCR CER/WER and missing/truncated regions, against actual
-   reviewed originals; test independent Paddle-vs-Transformers parity.
-   Compare single-page and batch-size 2/8/16 with matching geometry/std
-   precision. Track actual valid pages/sec, crops/sec, peak VRAM, cold and
-   resident warm time on CPU, CUDA/Metal/Vulkan before default promotion.
-5. **Application wiring:** require explicit model identifier, SHA-pinned
-   registry, ABI/CLI/orchestrator/binding/consumer gates (see
-   [contributing checklist](contributing.md)). Expose quadrilaterals,
-   geometry and raw roles additively; do not coerce them into old four-value
-   boxes as the only result or replace the existing layout engines.
+The [reproduction guide and reports](../tests/results/pp-doclayout-v4/README.md)
+compare native F32 against pinned Transformers on a table and a two-column
+document. Each page passed 37 checks, including resized pixels, proposals,
+intermediate activations and output tensors. All 12 regions agreed in class
+and rank. The largest coordinate difference was below 0.0005 original pixels
+and the largest score difference below 0.0000002.
+
+## Remaining qualification
+
+- Compare against the separate Paddle deployment, including its full-page
+  deformation transform. The parser samples clipped projective quadrilaterals,
+  handles confident quarter turns and preserves the remaining warp parameters.
+- Score independent annotated documents for detection, reading order, tables,
+  marginalia, formulas, scripts and recognition. Include blanks and skewed pages.
+- Measure cold and warm valid pages per second, peak memory, GPU placement
+  and precision changes on target devices before production promotion.

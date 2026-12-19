@@ -1,9 +1,8 @@
-# PP-DocLayoutV4 source weights: verified inventory and archive plan
+# PP-DocLayoutV4 source weights and F32 runtime model
 
-**Status (2026-12-19):** pinned source **header** validated, model-free archive
-roundtrip controls passed. Full checkpoint download/conversion has not been run
-locally. There is no native layout inference graph, runtime model alias, release,
-or claim of decoded quality or throughput in this lane.
+The complete checkpoint was converted and replayed on two public fixtures.
+The source archive retains all tensors for auditing. Use the separate
+[loadable F32 model](#runtime-conversion) for native inference.
 
 ## Exact source
 
@@ -44,7 +43,7 @@ python -m pip install 'gguf==0.17.1' 'numpy==2.2.6'
 python tests/test_pp_doclayout_v4_converter.py -v
 # Optional: given the exact prefix + JSON range from upstream (121896 bytes):
 python models/convert-pp-doclayout-v4-to-gguf.py --header-only safetensors-header.bin
-# Full verified source snapshot on hosted CPU only:
+# Full verified source snapshot:
 python models/convert-pp-doclayout-v4-to-gguf.py --source-dir snapshot \
   --output-dir pp-doclayout-v4-archive
 ```
@@ -61,27 +60,22 @@ any loadable runtime layout architecture. Do not register it or publish it as an
 inference model. The [hosted CPU workflow](../.github/workflows/pp-doclayout-v4-weights.yml)
 provides model-free PR controls and an opt-in whole-checkpoint archive validation.
 
-## Native graph qualification still required
+## Runtime conversion
 
-The exact configuration is HGNetV2 with outputs at stages 2/3/4 (512/1024/2048
-channels, feature strides 8/16/32), a 256-wide hybrid encoder, six transformer
-decoder layers (eight heads, four sampling points), 300 queries, 25 classes,
-10-coordinate geometry, deform head and S2R/global-pointer reading-order heads.
-The weight inventory contains all those components independently; this is not the
-existing layout-heron ONNX architecture.
+Use the same pinned dependencies and snapshot in a new output directory.
 
-1. Capture the official pinned implementation's preprocessor and stage activations
-   on hosted CPU for a representative page, including HGNetV2 stages 2/3/4,
-   encoder projections/feature fusion, decoder intermediate states, deform
-   geometry, logits and both reading-order matrices. Preserve raw reference
-   artifacts, exact input hashes and dependency pins.
-2. Implement native F32 HGNetV2 preprocessing/stem/stages, with separately tested
-   normalization-folded weight mappings; compare each earliest differing stage
-   by max absolute error and relative error, not merely cosine.
-3. Implement hybrid encoder, six-layer decoder with multiscale deformable attention,
-   polygon deform head, global pointer and S2R stages against those intermediate
-   reference outputs. Do not simply run the older RT-DETR layout engine.
-4. Gate real-page final region geometry, classes, confidence and reading order
-   against the pinned processor, then integrate the native output through batch
-   OCR routing and a layout benchmark. Only after these tests introduce a runtime
-   alias, artifact release, hardware throughput or quantization claims.
+```sh
+python models/convert-pp-doclayout-v4-to-gguf.py --source-dir snapshot \
+  --runtime --output-dir layout-f32
+```
+
+The runtime architecture is `pp_doclayout_v4`. Its 889 F32 tensors retain
+the original payloads. Keys `v4.0` through `v4.888` fit ggml's tensor-name
+limit and map to the ordered `pp_doclayout_v4.names` array. The runtime
+omits the 42 I64 batch-normalization training counters. The loader checks the
+entire 137,692,864-byte `pp-doclayout-v4-f32.gguf` before parsing those bytes.
+The verified SHA-256 is
+`b71687e9f7a8581855e06a306c2748cf310f7e8a0e6ef8e77087c96c139ac841`.
+
+See the [stage comparisons](../tests/results/pp-doclayout-v4/README.md)
+and [native document example](paddle-document.md) for reproduction.

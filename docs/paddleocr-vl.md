@@ -6,7 +6,7 @@ position table), a projector (LayerNorm → 2×2 merge → Linear → GELU → L
 an ERNIE-4.5-0.3B decoder (18 layers, 1024-d, head_dim 128, 16/2 GQA, MRoPE
 16/24/24). It runs on the shared `qwen2vl_ocr` engine. The 1.8 release changes
 recognizer **weights only**; its new layout model (PP-DocLayoutV4) is a separate
-model and is not ported.
+model with a [native F32 engine](pp-doclayout-v4.md).
 
 ## 1.8 source pin
 
@@ -185,11 +185,31 @@ borrowed context-owned buffers with the same invalidation contract. The
 model-free ownership controls and pinned native runner verify value
 isolation and matching C diagnostics. Hosted full-model replay is pending.
 
-This is not a public ABI change, asynchronous API, or continuous batching.
-Recognition itself still requires exclusive access to the mutable context:
-prompt/options, preprocessing scratch, compute graphs, scheduler and KV are
-not isolated between concurrent requests. Next steps are request-local
-options plus cancellation/error outcomes, separated immutable weights and
-per-request KV/scheduler/vision state, then a token-budgeted batched decoder.
-Only after those boundaries are validated should the public C/Rust/Dart and
-HTTP queue adapters expose concurrent request ownership.
+The legacy scalar context still requires exclusive access. Its prompt,
+scratch buffers, scheduler and KV belong to that context.
+
+## Continuous batching
+
+Enable `CRISPEMBED_PADDLE_BATCH=1` for the [C API](../src/paddle_batch.h)
+and its Rust and Dart bindings. Use one engine per device. Submit copied
+images and prompts, drive `crispembed_paddle_step` from one thread and
+poll or cancel individual handles from other threads. Release each handle
+after reading the result. Unfinished handles become cancelled at engine
+destruction. Completed results survive engine destruction.
+
+A single model serves 1–16 active sequences with independent F16 or F32
+device KV. The waiting queue holds at most twice the slot count and 256 MiB
+of input pixels. Vision and prefill pack matching grids and prompt lengths
+within 4096 patches and 2048 tokens per group. Decode shares the projection,
+MLP and output matrices across mixed lengths. Attention, positions and
+history remain sequence-local. A turn can refill slots before longer jobs end.
+EOS requires the sampled terminal token 2, including at the output limit.
+Limits, repetition, cancellation and errors are distinct outcomes.
+
+For the [document path](paddle-document.md), also enable
+`CRISPEMBED_PP_DOCLAYOUT_V4=1`. The real F16 CPU
+[regression evidence](../tests/results/paddleocr-vl/1.8/continuous-cpu.json)
+covers text, formula, cancellation, reuse and table output. Run
+`bash tools/check_paddle_document.sh build NEW_DIR --require-gpu` on a GPU
+build to require observed GPU placement of shared decoder projections.
+The HTTP server still uses its existing scalar route.
