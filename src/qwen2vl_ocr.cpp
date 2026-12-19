@@ -4346,9 +4346,9 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
     // Japanese line endings); existing non-profile GGUFs keep their defaults.
     // MinerU's pinned decoding contract remains independent.
     if (!ctx->inner.is_mineru25_pro) {
-        ctx->inner.no_repeat_ngram = qwen2vl_decode_policy::no_repeat_ngram(
-            ctx->inner.no_repeat_ngram, ctx->inner.paddle_upstream_profile,
-            core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM"));
+        ctx->inner.no_repeat_ngram =
+            qwen2vl_decode_policy::no_repeat_ngram(ctx->inner.no_repeat_ngram, ctx->inner.paddle_upstream_profile,
+                                                   core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM"));
     }
     if (const char * ref = getenv("CRISPEMBED_QWEN2VL_REF")) {
         if (*ref) {
