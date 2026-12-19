@@ -130,7 +130,15 @@ Hosted CI at old main `cc4d5472d`: Lint, OCR quality contract, Quantizer precisi
 Qwen3.5 decoded audit controls, OvisOCR2 audits, Model-free controls and Secret scan passed;
 the `LFM2 precise arithmetic fixture` job failed compiling `src/pp_doclayout_v4.cpp:85`
 (`ggml_mul_mat_set_prec` not declared), which `1b3c985d5` fixes (the MI-GAN retention issue is
-covered by `73e05c91d`). Build, OCR regression, Inpainting CLI/contracts, WASM and Rust jobs
-were queued when this record was written; fresh hosted Linux/macOS/Windows confirmation on
-the integration commits remains pending. No runtime behavior, defaults, artifacts, aliases or
-app pins changed.
+covered by `73e05c91d`).
+
+Hosted CI on integration main `448fd9753`: push run passed Lint, Secret scan, the `LFM2
+precise arithmetic fixture` (confirming the PP-DocLayoutV4 port), Quantizer precision
+overrides, Qwen3.5 decoded audit controls, Model-free controls, OCR export artifacts, Rust
+crates, both WASM builds and WASM demo deploy. Full manual `workflow_dispatch` run
+`50536687039` (selector forced full CI) passed the `contracts` jobs on `ubuntu-24.04`,
+`windows-2022` and `macos-15`, including production CLI build and native Inpainting/MI-GAN
+contracts/`--observer-retention`; its result aggregator was queued at the snapshot. Full
+manual Build run `50536689863` passed `Static guards`; platform build jobs were still
+queued/in progress at the snapshot. No hosted failure remained on `448fd9753`. No runtime
+behavior, defaults, artifacts, aliases or app pins changed.
