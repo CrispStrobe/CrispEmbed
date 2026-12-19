@@ -207,7 +207,7 @@ static bool run_block(const block & b, std::vector<float> & x, int & h, int & w)
 // the vectorised rounding back to uint8 are OpenCV's, so the network sees the same pixels
 // as the original predictor (tools/dump_pplcnet_orientation_reference.py).
 static void cv2_linear_coeffs(int dst, int src, std::vector<int> & idx, std::vector<int> & w0) {
-    constexpr int kScale = 1 << 11; // INTER_RESIZE_COEF_SCALE
+    constexpr int kScale = 1 << 11;                 // INTER_RESIZE_COEF_SCALE
     const double scale = 1.0 / ((double)dst / src); // OpenCV: 1 / inv_scale
     idx.resize(dst);
     w0.resize(dst);
