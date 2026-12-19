@@ -112,9 +112,10 @@ its native Parquet receipts, reconciles every input ID and records unresolved
 ones as failures. Unlike fixed/adaptive it retries and natively supports
 resumption. This **benchmark** starts a fresh directory; use the upstream
 Saturate recipe for durable resumable production jobs. Its local summary lacks
-per-request latency samples rather than inventing estimates. Install, smoke
-and test the optional client with a real server before relying on this path;
-only the stdlib/mock HTTP arms have been locally verified here.
+per-request latency samples rather than inventing estimates. The actual pinned optional client and its Parquet schema
+have been exercised against a local mock HTTP service; real native/vLLM model
+throughput has not been measured. Run against your authorized real endpoint
+before relying on this path.
 
 For vLLM/llama.cpp and other OpenAI-compatible servers, provide the explicit
 `--endpoint` and model ID, pin their revisions, and choose a **crop** manifest
@@ -138,12 +139,15 @@ The benchmark-only Dockerfile follows the CUDA build/link stub approach in
 or performance-qualified**. Build from a clean immutable repository checkout
 including recursively initialized submodules, not arbitrary vendor main.
 Use compatible CUDA devel/runtime Ubuntu 24.04 image digest references
-(the runtime needs Python >=3.11, CUBLAS, and a matching CUDA driver).
+(the runtime needs Python >=3.11, CUBLAS, and a matching CUDA driver;
+the optional locked Saturate layer assumes Python 3.12).
 Choose CUDA architectures appropriate for the device (RTX PRO 6000 defaults
 to sm_120; A10G = 86). The source revision and model identities are explicit;
-resolve and record base image digests, apt/pip package inventories and output
-image digest before claiming reproducibility. A digest-pinned base alone does
-not freeze mutable apt indexes or optional transitive pip dependencies.
+resolve and record base image digests, apt package inventory and output image
+digest. The optional Linux x86_64 Python 3.12 client dependency versions from
+the local mock test are recorded in `requirements-saturate-linux-py312.lock.txt`;
+a fully hashed lock remains future work. A digest-pinned base alone does not
+freeze mutable apt indexes, or the unlocked portable optional client dependencies.
 
 ```bash
 git submodule update --init --recursive

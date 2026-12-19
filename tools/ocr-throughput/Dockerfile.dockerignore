@@ -3,5 +3,5 @@ build
 build-*
 **/__pycache__
 **/.git
-*.gguf
-*.safetensors
+**/*.gguf
+**/*.safetensors

@@ -35,7 +35,7 @@ COPY tools/ocr-throughput /opt/benchmark/
 RUN python3 -m venv /opt/bench-venv && \
     /opt/bench-venv/bin/python -c 'import sys; assert sys.version_info >= (3, 11)' && \
     if [ "${INSTALL_SATURATE}" = 1 ]; then \
-      /opt/bench-venv/bin/pip install --no-cache-dir -r /opt/benchmark/requirements-saturate.txt; fi
+      /opt/bench-venv/bin/pip install --no-cache-dir -r /opt/benchmark/requirements-saturate-linux-py312.lock.txt; fi
 # Use matched NVIDIA runtime base (incl. cuBLAS), do not package driver stubs.
 ENV LD_LIBRARY_PATH=/opt/crisp:${LD_LIBRARY_PATH}
 ENV PATH=/opt/bench-venv/bin:/opt/crisp:${PATH}

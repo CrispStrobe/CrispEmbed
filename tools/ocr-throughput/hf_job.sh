@@ -18,7 +18,7 @@ cmd=(hf jobs run --flavor rtx-pro-6000 --timeout 1h --name "ce-ocr-$run"
     -v "$input:/input:ro" -v "$model:/model:ro" -v "$bucket:/output:rw"
     "$image" -- python /opt/benchmark/benchmark.py /input/manifest.jsonl "/output/$run"
     --unit page --model "$file" --source-revision "$source"
-    --backend crispembed-ggml-cuda --hardware RTX-PRO-6000
+    --backend crispembed-ggml-cuda --hardware RTX-PRO-6000 --gpu-device 0
     --server-command "crispembed-server --host 127.0.0.1 --port 8080 --ocr /model/$file"
     "$@")
 printf '%q ' "${cmd[@]}"; printf '\n'

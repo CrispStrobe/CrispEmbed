@@ -3,6 +3,7 @@
 import base64
 import contextlib
 import io
+from importlib.metadata import version, PackageNotFoundError
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -103,6 +104,21 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.server.calls, 33)
         self.assertTrue(summary["controller_history"])
         self.assertTrue(all(1 <= event["window"] <= 4 for event in summary["controller_history"]))
+
+    def test_optional_actual_saturate_adapter(self):
+        try:
+            if version("saturate") != "0.3.7":
+                self.skipTest("requires pinned saturate 0.3.7")
+        except PackageNotFoundError:
+            self.skipTest("optional saturate client not installed")
+        code, summary, rows = self.run_harness([b"ok", b"cap", b"ok"], "--mode", "saturate",
+                                                "--concurrency", "1", "--max-concurrency", "1")
+        self.assertEqual(code, 0)
+        self.assertEqual(summary["succeeded"], 3)
+        self.assertEqual(summary["good"], 2)
+        self.assertEqual(summary["truncated"], 1)
+        self.assertEqual(len(set(r["id"] for r in rows)), 3)
+        self.assertEqual(summary["latency_sample_count"], 0)
 
     def test_pipeline_separate_tokens_unavailable(self):
         code, summary, rows = self.run_harness([b"ok"], "--route", "pipeline")

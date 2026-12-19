@@ -242,7 +242,9 @@ def execute_saturate(rows, args, emit, out):
     stats = pump(((r["id"], r) for r in rows),
                  lambda row: request_body(row, args), parse,
                  endpoint=args.endpoint.rstrip("/"), output=str(out / "saturate"),
-                 headers=args.headers, window=Auto(initial=args.concurrency, max_limit=args.max_concurrency),
+                 headers=args.headers, window=Auto(initial=args.concurrency, min_limit=1,
+                                                   max_limit=args.max_concurrency),
+                 read_timeout=args.timeout, fail_fast=0,
                  prepare_workers=min(4, args.max_concurrency), schema=schema)
     elapsed = time.perf_counter() - start
     seen = set()
@@ -426,10 +428,15 @@ def main(argv=None):
         ap.error("invalid positive limit/window/timeout")
     if args.route == "pipeline" and (args.mode == "saturate" or args.unit != "page" or args.prompt):
         ap.error("pipeline is page-only, with no request prompt or Saturate client")
+    if any(not item.strip() for item in (args.model, args.model_revision, args.source_revision,
+                                         args.backend, args.hardware, args.profile)):
+        ap.error("model, revision and profile metadata cannot be empty")
     split = urlsplit(args.endpoint)
     if split.scheme not in ("http", "https") or not split.hostname or split.username or split.password or split.query or split.fragment:
         ap.error("endpoint must be an HTTP(S) URL without credentials, query or fragment")
     loopback = split.hostname in ("localhost", "127.0.0.1", "::1")
+    if args.gpu_device and not loopback:
+        ap.error("--gpu-device only samples a local GPU")
     if args.route == "pipeline" and not loopback:
         ap.error("pipeline path endpoint requires a local, shared filesystem")
     if args.server_command and (not loopback or not args.endpoint.rstrip("/").endswith("/v1")):
@@ -467,8 +474,6 @@ def main(argv=None):
     args.output.mkdir(parents=True, exist_ok=False)
     process = log = sampler = None
     if args.gpu_device:
-        if not loopback:
-            ap.error("--gpu-device only samples a local GPU")
         sampler = GPUSampler(args.gpu_device, args.output / "gpu.jsonl")
         sampler.thread.start()
     full_start = time.perf_counter()

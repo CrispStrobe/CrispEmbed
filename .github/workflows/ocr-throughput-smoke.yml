@@ -21,7 +21,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: |
-          python3 tools/ocr-throughput/test_benchmark.py -v
+          python tools/ocr-throughput/test_benchmark.py -v
           bash -n tools/ocr-throughput/hf_job.sh
-          python3 tools/ocr-throughput/benchmark.py --help
+          python tools/ocr-throughput/benchmark.py --help
+      - run: |
+          python -m pip install -r tools/ocr-throughput/requirements-saturate-linux-py312.lock.txt
+          python tools/ocr-throughput/test_benchmark.py -v
