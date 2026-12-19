@@ -1351,7 +1351,7 @@ bool observer_retention_regression(std::string & error) {
             ggml_set_input(input);
             ggml_set_output(input);
             ggml_tensor * owner = ggml_scale(graph.ctx, input, 2.0f);
-            ggml_tensor * anchor = ggml_clamp(graph.ctx, ggml_reshape_2d(graph.ctx, owner, 2, 2), -256, 256);
+            ggml_tensor * anchor = ggml_clamp_inplace(graph.ctx, ggml_reshape_2d(graph.ctx, owner, 2, 2), -256, 256);
             if (use_actual_mark)
                 graph.mark("allocation-regression.anchor", anchor);
             else
