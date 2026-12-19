@@ -113,7 +113,7 @@ class ConfidenceControls(unittest.TestCase):
         free, capture = workflow.split('\n  capture:\n', 1)
         self.assertNotIn('GH_TOKEN:', free)
         self.assertNotIn('actions: read', free)
-        self.assertIn("if: github.event_name == 'workflow_dispatch' && inputs.capture", capture)
+        self.assertIn("if: \"${{ (github.event_name == 'workflow_dispatch' && inputs.capture) && github.event.pull_request.draft != true }}\"", capture)
         self.assertIn('needs: model-free', capture)
         self.assertIn('test "$PPOCR_REVIEWED_SHA" = "$GITHUB_SHA"', capture)
         self.assertIn('runs-on: ubuntu-latest', capture)
