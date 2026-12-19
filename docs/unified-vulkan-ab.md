@@ -102,3 +102,32 @@ Receipt: `tests/results/vlm-runtime-unified-vulkan-ab-crispasr-20261219.json`
 - CrispASR audio uses `samples/jfk.wav` (11 s speech) for separation and ASR
   smoke coverage, not a music/ASR quality corpus.
 - No published model files, aliases, defaults, recipes or app pins changed.
+
+## ggml v1.0 main migration follow-up — 19 December 2026
+
+Main integration follow-up on the `crispstrobe-ops` ggml v1.0 gitlink (`78f79429`,
+descendant of `e2ce8d48`). Two migration-only regressions were fixed:
+
+- `src/migan.cpp` observer-retention negative control: ggml v1.0's `ggml_set_output`
+  now propagates `GGML_TENSOR_FLAG_OUTPUT` through `view_src`, so the old
+  `ggml_set_output(view)` negative no longer reproduced view-owner reuse. The control
+  now sets the view flag directly to preserve the pre-v1.0 negative; `graph.mark` still
+  propagates to every owner. `test-migan-diff` and `test-migan512-diff`
+  `--observer-retention` both return `passed:true` (commit `73e05c91d`).
+- `src/pp_doclayout_v4.cpp`: replaced the removed `ggml_mul_mat_set_prec` call with
+  `ggml_prec_set_acc(y, GGML_PREC_F32)` (commit `1b3c985d5`).
+
+Local Linux validation from a fresh Release portable build (`GGML_NATIVE=OFF`,
+`CRISPEMBED_NATIVE=OFF`, `GGML_CUDA=OFF`, `GGML_VULKAN=OFF`, `GGML_METAL=OFF`):
+`crispembed-cli` full library build completed; `test-sched-alloc-failure` passed
+18 checks; `test-inpaint` passed 73 checks with 0 failures; `test-migan-diff` and
+`test-migan512-diff` passed `--contracts`, `--gate-controls` and `--observer-retention`
+(`MIGAN_RETENTION`/`MIGAN512_RETENTION` `passed:true`); local Python controls
+`tests/test_migan512_contract.py` (7 tests) and `tests/test_inpaint_gguf_publish.py`
+(7 tests) passed.
+
+Hosted GitHub Actions workflows triggered by the main pushes reported queued with zero
+in-progress runners throughout the verification window (including Linux, macOS, Windows
+build/CI and MI-GAN/Inpainting workflows), so cross-platform hosted CI confirmation
+remains pending; no failure was reported. No runtime behavior, defaults, artifacts,
+aliases or app pins changed.
