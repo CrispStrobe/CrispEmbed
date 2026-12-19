@@ -2,6 +2,24 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
+## Active lane claims — 19 December 2026
+
+Claimed to prevent overlap with parallel agents; a claim is execution scope, not a
+publication, alias, default or app-pin decision. Each lane appends its own dated
+`PLAN.md`/`HISTORY.md` records rather than rewriting other sections.
+
+| Claimed branch/lane | Claimed scope paths | Bounded acceptance / stop point |
+|---|---|---|
+| `feat/oxr-exact-candidate-qual-20261219` | `docs/oxr-mixed-quality.md`, `docs/oxr.md`, `tests/results/oxr/` (new receipts), `tools/kaggle/oxr-f32source/`, `tools/kaggle/oxr-mixed-quality/` | Score `f16layers_q8head_lmhead_f16` final logits against the original F32 reference on every generated position of all five frozen cases; confirm CUDA/Metal parity, resource and latency limits; record positive/negative receipts. Stop before publication/alias/default change. |
+| `feat/uocr2-current-runtime-q8-q4-20261219` | `docs/unlimited-ocr2-q4k-recipes.md`, `docs/quantized-models.md` (Unlimited-OCR-2 rows only), `tests/results/unlimited-ocr2/`, Unlimited-OCR-2 policy block in `tools/quantize.cpp`, `tools/unlimited_ocr2_quant_recipes.json`, `tests/test_unlimited_ocr2_quant_policy.py` | Validate the selected Q8_0 policy on real/held-out pages and an additional device path; run one bounded current-runtime Q4_K recipe search for a CPU+CUDA ≥0.94 recipe or preserve the negative and mark the published Q4_K_MIX caveat; no republishing or default change. |
+| `feat/ggml-v1-main-ci-20261219` | `tests/test_sched_alloc_failure.cpp`, `tests/test_migan*.cpp`, `src/migan.cpp` (migration-only), `docs/unified-vulkan-ab.md`, migration records in `HISTORY.md`/`PLAN.md` | Confirm the merged ggml 1.0 main build/CI on Linux, macOS and Windows, including MI-GAN/Inpainting contracts; fix only migration-specific compile/control regressions and preserve existing tests. |
+| `feat/mineru2604-decoder-attribution-20261219` (conditional, after OXR) | `docs/qwen2vl-q4k-recipes.md`, new receipts under `tests/results/qwen2vl-q4k/` | If started, perform same-input decoder-side stage attribution for MinerU2.5-Pro-2604 `german@7` and `layout-page` divergences with `crispembed-diff`; no further vision recipe sweep and no rewrite of frozen receipts. |
+
+Deferred/blocked and not claimed here: Josev final-pair calibration requires a
+14 GiB RAM / 64 GiB disk hosted provider; MinerU2605 quantized layout repair needs
+a separate licensed held-out corpus; OvisOCR2 quantization needs a fresh
+development protocol. Do not fit those lanes to existing frozen negatives.
+
 ## PaddleOCR-VL continuous decoding and document parsing (19 December 2026)
 
 [PR 324](https://github.com/CrispStrobe/CrispEmbed/pull/324) combines the
