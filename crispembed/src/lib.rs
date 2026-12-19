@@ -2007,8 +2007,13 @@ fn scan_cleanup_input_count(
 /// Tier 2 (learned): pass a NAFNet GGUF model path for CNN denoising.
 ///
 /// ```no_run
+/// use crispembed::CrispScanCleanup;
+///
+/// let (width, height) = (640, 480);
+/// let pixels = vec![255u8; (width * height * 3) as usize]; // RGB, row-major
 /// let cleanup = CrispScanCleanup::new(None, 4).unwrap();
-/// let cleaned = cleanup.process(&pixels, width, height, 3);
+/// let (cleaned, out_w, out_h) = cleanup.process(&pixels, width, height, 3).unwrap();
+/// assert_eq!(cleaned.len(), (out_w * out_h * 3) as usize);
 /// ```
 pub struct CrispScanCleanup {
     ctx: *mut std::ffi::c_void,
@@ -2171,6 +2176,9 @@ impl Drop for CrispScanCleanup {
 /// NAFNet text super-resolution — upscales low-DPI document images.
 ///
 /// ```no_run
+/// use crispembed::CrispTextSr;
+///
+/// let rgb_bytes = vec![255u8; 320 * 80 * 3];
 /// let sr = CrispTextSr::new("nafnet-sr.gguf", 4).unwrap();
 /// println!("upscale factor: {}", sr.upscale_factor());
 /// let (pixels, out_w, out_h) = sr.process(&rgb_bytes, 320, 80, 0, 0).unwrap();
@@ -2261,6 +2269,9 @@ impl Drop for CrispTextSr {
 /// Designed for text-line crops rather than whole images.
 ///
 /// ```no_run
+/// use crispembed::CrispTbsrnSr;
+///
+/// let rgb_bytes = vec![255u8; 320 * 32 * 3];
 /// let sr = CrispTbsrnSr::new("tbsrn-telescope.gguf", 4).unwrap();
 /// let (pixels, out_w, out_h) = sr.process(&rgb_bytes, 320, 32).unwrap();
 /// ```
@@ -2339,6 +2350,9 @@ impl Drop for CrispTbsrnSr {
 /// PAN whole-image super-resolution (Pixel Attention Network, 272K params).
 ///
 /// ```no_run
+/// use crispembed::CrispPanSr;
+///
+/// let rgb_bytes = vec![255u8; 320 * 240 * 3];
 /// let sr = CrispPanSr::new("pan-x4.gguf", 4).unwrap();
 /// println!("scale: {}", sr.scale());
 /// let (pixels, out_w, out_h) = sr.process(&rgb_bytes, 320, 240, 0, 0).unwrap();
@@ -2427,6 +2441,7 @@ impl Drop for CrispPanSr {
 /// SAM 2.1 segmentation with point and box prompts.
 ///
 /// ```no_run
+/// let rgb_bytes = vec![255u8; 1749 * 1155 * 3];
 /// let sam = crispembed::CrispSam2::new("sam2.1-hiera-tiny-f32.gguf", 4).unwrap();
 /// // One mask for an object point and a box, in image pixels.
 /// let (masks, scores) = sam.segment(&rgb_bytes, 1749, 1155, &[(888.0, 884.0, 1)], Some([453.0, 288.0, 1305.0, 1132.0]), false).unwrap();
@@ -2579,6 +2594,9 @@ impl Drop for CrispSam2 {
 /// HAT whole-image super-resolution (Hybrid Attention Transformer, 21M params, CVPR 2023 SOTA).
 ///
 /// ```no_run
+/// use crispembed::CrispHatSr;
+///
+/// let rgb_bytes = vec![255u8; 320 * 240 * 3];
 /// let sr = CrispHatSr::new("hat-sr-x4-f16.gguf", 4).unwrap();
 /// println!("scale: {}", sr.scale());
 /// let (pixels, out_w, out_h) = sr.process(&rgb_bytes, 320, 240, 64, 8).unwrap();
@@ -2747,6 +2765,9 @@ impl Drop for CrispDatSr {
 /// Restormer whole-image restoration (denoising, deblurring, deraining).
 ///
 /// ```no_run
+/// use crispembed::CrispRestormer;
+///
+/// let rgb_bytes = vec![255u8; 640 * 480 * 3];
 /// let r = CrispRestormer::new("restormer-denoise.gguf", 4).unwrap();
 /// let pixels = r.process(&rgb_bytes, 640, 480, 0, 0).unwrap();
 /// ```
@@ -2919,9 +2940,14 @@ pub struct OcrStageSpec {
 ///
 /// ```no_run
 /// use crispembed::CrispOcrPipeline;
-/// let mut p = CrispOcrPipeline::new("dbnet.gguf", "trocr.gguf", Some("nafnet.gguf"),
-///                                   true, true, 8, 0.5,
-///                                   None, 0, None, 4).unwrap();
+/// let mut p = CrispOcrPipeline::new(
+///     "dbnet.gguf", "trocr.gguf", Some("nafnet.gguf"),
+///     true, true, 8, 0.5,     // router, cleanup, min_chars, min_confidence
+///     None, 0,                // VLM model and engine
+///     None, None, None,       // punctuation, language-ID and truecase models
+///     None,                   // Tesseract model directory
+///     4,                      // threads
+/// ).unwrap();
 /// let res = p.run("scan.png").unwrap();
 /// println!("{}", res.full_text);
 /// ```
