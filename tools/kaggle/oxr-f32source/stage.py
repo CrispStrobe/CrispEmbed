@@ -35,7 +35,10 @@ def main(argv):
     compile(rendered, "staged-kernel.py", "exec")
     target.mkdir(parents=True)
     (target / "kernel.py").write_text(rendered)
-    (target / "kernel-metadata.json").write_bytes((HERE / "kernel-metadata.json").read_bytes())
+    metadata = HERE / "kernel-metadata.json"
+    if not metadata.exists():
+        metadata = HERE / "kernel-metadata.example.json"
+    (target / "kernel-metadata.json").write_bytes(metadata.read_bytes())
     manifest = {"script_version": "oxr-kaggle-f32source-v1", "commit": commit,
                 "run_py_sha256": hashlib.sha256((HERE / "run.py").read_bytes()).hexdigest(),
                 "files_sha256": {n: hashlib.sha256((target / n).read_bytes()).hexdigest()
