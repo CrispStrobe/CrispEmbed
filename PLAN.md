@@ -64,6 +64,26 @@ See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
   was forced-only without a free decoded transcript; kept as a candidate, not a policy. The
   published F32-sourced Q8_0/Q4_K_MIX files were not re-scored or republished.
 
+## OXR exact-candidate final-logit qualification — 19 December 2026
+
+- Hosted portable CPU kernel `tools/kaggle/oxr-final-logits` at source `47f63890b` scored the
+  F32-derived exact candidate `f16layers_q8head_lmhead_f16` (2,588,192,256 B, SHA-256
+  `aeec9184494722fc5f81ef97b4cd15d53e6de33c23b5436d8b24ca5da6844225`) against the pinned original
+  Python F32 model on every generated position of all five frozen cases (924 positions,
+  151,936-vocab logits, 561,555,456 bytes per side). Raw logits were captured from `lm_head` at
+  each generated step; frozen prompt IDs, grid, output IDs and text were verified.
+- CPU minimum final-logit cosine **0.999875070** (`receipt`), mean case minima 0.999933678,
+  mean across positions 0.999995117; CUDA T4 minimum **0.999866602** (`receipt`), mean case
+  minima 0.999936841, mean across positions 0.999995964; top-1 and argmax 924/924 on both,
+  max abs 0.128211 CPU / 0.127387 CUDA, EOS 5/5, decoded IDs/text exact 5/5. Clean unobserved
+  warm medians CPU 95.5/13.9/14.1/28.6/32.8 s and CUDA 8.67/0.75/0.94/3.80/3.44 s
+  (german/formula/japanese/table/receipt); CPU native peak RSS 4.8-5.1 GiB (orig 9.1 GiB),
+  CUDA peak sampled GPU memory 4,461-4,837 MiB and child RSS 2.69-2.82 GiB. [CPU report](tests/results/oxr/final-logits-cpu-47f63890.json),
+  [CUDA report](tests/results/oxr/final-logits-cuda-47f63890.json),
+  [details](docs/oxr-mixed-quality.md), [doc](docs/oxr.md).
+- Limits: five frozen reference cases only, no held-out real documents; Metal parity not
+  measured (no Apple hardware); no publication, alias, default, recipe or app pin changed.
+
 ## Compact OCR support and quality gates
 
 This plan governs new OCR adoption and promotion of existing models and

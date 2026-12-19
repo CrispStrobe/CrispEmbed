@@ -153,3 +153,47 @@ Limits and next steps:
 - Next: full precision-acceptance scoring, CUDA/Metal parity and latency; a targeted minimal-layer
   search only if a cheaper exact recipe is required. No publication, alias, default or app change
   is implied.
+
+## Final-logit qualification of the exact candidate (19 December 2026)
+
+Source commit `47f63890b59445651ed88d7f18f219538f64c942`; hosted kernels
+`tools/kaggle/oxr-final-logits` on portable CPU (Kaggle CPU, 4 vCPU, 31.4 GiB RAM, 4
+threads) and CUDA (Tesla T4 compute 7.5, 15,360 MiB, driver 580.178.04, 4 threads,
+`GGML_NATIVE=OFF`, `CRISPEMBED_NATIVE=OFF`). The pinned original Python OXR-1.0 model
+(`SoMarkAI/OXR-1.0` revision `c708407f9d2b4df658f2543d9132b62bb7221df4`, F32 CPU, SDPA,
+packages from `tools/oxr-reference-requirements.txt`) captured the raw final `lm_head`
+logits through a forward hook at every generated position (the same last-position tensor
+as the stage protocol) after verifying prompt IDs, grid, frozen output IDs and text against
+`hosted-parity.json`. The F32-derived exact candidate (`f16layers_q8head_lmhead_f16`,
+2,588,192,256 B, SHA-256 `aeec9184494722fc5f81ef97b4cd15d53e6de33c23b5436d8b24ca5da6844225`)
+was rebuilt from the authenticated checkpoint in the same kernel, and its raw `llm.logits`
+rows were dumped at every cached step with the test-only observer.
+
+Every generated position (924 total: 401 German, 22 formula, 38 Japanese, 261 table, 202
+receipt; 151,936 logits per position; 561,555,456 bytes per side) was compared against the
+original F32 logits before repetition filtering (`--repetition-penalty 1.0` in all frozen
+requests). Full per-position metric arrays and original/native raw-logits SHA-256 hashes
+are retained in the [CPU report](../tests/results/oxr/final-logits-cpu-47f63890.json) and
+[CUDA report](../tests/results/oxr/final-logits-cuda-47f63890.json); raw rows remain in
+hosted scratch.
+
+| Device | Worst case | Min final-logit cosine | Mean case minima | Mean over positions | Top-1/argmax | Max abs | Max chosen-token abs | Decoded IDs/text | Warm median ms (g/f/j/t/r) |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| CPU | `receipt` | 0.999875070 | 0.999933678 | 0.999995117 | 924/924 | 0.128211 | 0.073997 | exact 5/5 | 95524 / 13936 / 14069 / 28617 / 32752 |
+| CUDA T4 | `receipt` | 0.999866602 | 0.999936841 | 0.999995964 | 924/924 | 0.127387 | 0.067749 | exact 5/5 | 8671 / 749 / 935 / 3798 / 3442 |
+
+The CPU worst case is `receipt` (0.999875070); CUDA worst is `receipt` (0.999866602); both
+halves clear the Q8_0 final-logit bar (0.97) by a wide margin, agree on top-1 at every
+position, terminate at EOS without hitting the token cap, and reproduce the frozen IDs and
+text 5/5. CUDA peak GPU memory sampled by `nvidia-smi` during the timing runs was
+4,461-4,837 MiB; child peak RSS was 2.69-2.82 GiB (CPU native peak RSS 4.8-5.1 GiB; original
+reference process 9.1 GiB). Native unobserved timings are separate clean runs; the original
+F32 Python CPU reference times were 120.4/12.2/13.8/46.3/44.0 s, so the CUDA T4 warm medians
+are 0.084-0.100x those CPU reference times on this host (latency differs from a same-precision
+Python GPU comparison). Build/tool and model hashes, package versions, resources and
+per-position metrics are in the two reports.
+
+Limits: the five frozen reference cases only (no held-out real scans/documents), and the
+CUDA run's original reference was still the pinned F32 CPU Python model in the same kernel;
+Metal parity was not measured (no Apple hardware available). The exact candidate remains
+unpublished and no alias, default, recipe or app pin changed.
