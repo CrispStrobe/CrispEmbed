@@ -153,3 +153,49 @@ Limits and next steps:
 - Next: full precision-acceptance scoring, CUDA/Metal parity and latency; a targeted minimal-layer
   search only if a cheaper exact recipe is required. No publication, alias, default or app change
   is implied.
+
+## Final-logit qualification of the exact candidate (19 December 2026)
+
+Source commit `47f63890b59445651ed88d7f18f219538f64c942`; hosted portable CPU kernel
+`tools/kaggle/oxr-final-logits` (Kaggle CPU, 4 vCPU, 31.4 GiB RAM, `GGML_NATIVE=OFF`,
+`CRISPEMBED_NATIVE=OFF`, 4 threads). The pinned original Python OXR-1.0 model
+(`SoMarkAI/OXR-1.0` revision `c708407f9d2b4df658f2543d9132b62bb7221df4`, F32 CPU, SDPA,
+packages from `tools/oxr-reference-requirements.txt`) captured the raw final `lm_head`
+logits through a forward hook at every generated position (the same last-position tensor
+as the stage protocol) after verifying prompt IDs, grid, frozen output IDs and text against
+`hosted-parity.json`. The F32-derived exact candidate (`f16layers_q8head_lmhead_f16`,
+2,588,192,256 B, SHA-256 `aeec9184494722fc5f81ef97b4cd15d53e6de33c23b5436d8b24ca5da6844225`)
+was rebuilt from the authenticated checkpoint in the same kernel, and its raw `llm.logits`
+rows were dumped at every cached step with the test-only observer.
+
+Every generated position (924 total: 401 German, 22 formula, 38 Japanese, 261 table, 202
+receipt; 151,936 logits per position; 561,555,456 bytes per side) was compared against the
+original F32 logits before repetition filtering (`--repetition-penalty 1.0` in all frozen
+requests). The full per-position metric arrays and original/native raw-logits SHA-256
+hashes are retained in the [CPU report](../tests/results/oxr/final-logits-cpu-47f63890.json);
+raw rows remain in hosted scratch.
+
+| Case | Positions | Min final-logit cosine | Mean cosine | Top-1 agreement | Max abs | Max chosen-token abs | Decoded IDs / text vs original |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `german` | 401 | 0.999880686 | 0.999992928 | 401/401 | 0.128211 | 0.073997 | exact / exact |
+| `formula` | 22 | 0.999985423 | 0.999995667 | 22/22 | 0.061852 | 0.017780 | exact / exact |
+| `japanese` | 38 | 0.999988233 | 0.999996913 | 38/38 | 0.077423 | 0.031384 | exact / exact |
+| `table` | 261 | 0.999938978 | 0.999995919 | 261/261 | 0.096810 | 0.046286 | exact / exact |
+| `receipt` | 202 | 0.999875070 | 0.999994157 | 202/202 | 0.111649 | 0.060172 | exact / exact |
+
+Overall minimum across every position of all five cases is **0.999875070** (`receipt`),
+mean of per-case minima 0.999933678 and mean across all positions 0.999995117; top-1 agrees
+at every position, no top-1 mismatch, and all five cases terminate at EOS without hitting
+the token cap. This clears the Q8_0 final-logit bar (0.97) by a wide margin; the candidate
+is exact on IDs/text/EOS on the frozen panel, not a held-out document or token-exact
+guarantee. CPU clean unobserved timing (`test-oxr-run --repeat 2`, same request):
+warm medians 95.5 s German, 13.9 s formula, 14.1 s Japanese, 28.6 s table and 32.8 s
+receipt; original-model same-request times were 120.4/12.2/13.8/46.3/44.0 s respectively
+(native/CPU time is reported as measured, not a general speed claim); native peak RSS
+4.8-5.1 GiB, original reference process peak 9.1 GiB. Build/tool and model hashes,
+package versions, resources and per-position metrics are in the report.
+
+Limits: this run covers the five frozen synthetic/reference cases only, no held-out real
+scans or documents; Metal parity was not measured (no Apple hardware available); the
+candidate remains unpublished and no alias, default, recipe or app pin changed.
+
