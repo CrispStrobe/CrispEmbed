@@ -1,0 +1,107 @@
+# OXR-1.0 mixed-precision follow-up (19 December 2026)
+
+Status: research and evaluation. Nothing in this lane changes a published artifact, alias, default,
+app pin or Hugging Face upload. The published `oxr-1.0-q8_0` and `oxr-1.0-q4_k-head` files remain
+experimental and 4/5 token-exact on the frozen five-case panel.
+
+## Question
+
+The 8 November CPU build at `012f1e11` moved the German one-token divergence of both quantized files
+from token 55 to 209 with the default-off `CRISPEMBED_OXR_DECODE_F32_ACT=1` (widening quantized
+weights to F32 in-graph, removing activation quantization; [old A/B](../tests/results/oxr/kaggle-cpu-act-ab/report.json)).
+That gate costs 3-4x decode time. This lane tested whether a static mixed-precision recipe can
+protect the sensitive tensors cheaply instead, and whether an exact 5/5 recipe exists below the
+published F16 size (4,234.8 MiB).
+
+## Protocol and exact sources
+
+- Base main `6759193f3343ad3073d9a237cf9c16f97fb55b33`; GGML submodule
+  `772cf744d2d27b18c7ccdf19a7efbf57938636ce`.
+- Round 1 kernel/quantizer source `93c38e58227d3e10c9d6c0888531fc090b942193`;
+  round 2 source `8b391e3fa9a92186b0bbd296858c9a7f80aa496a`.
+- Portable CPU build (`GGML_NATIVE=OFF`, `CRISPEMBED_NATIVE=OFF`, CPU 4 threads) in the hosted
+  Kaggle CPU kernel `tools/kaggle/oxr-mixed-quality`; `test-oxr-run` with the frozen request
+  contract and original reference IDs from `tests/results/oxr/hosted-parity.json`.
+- Recipes were quantized from the pinned published F16 GGUF
+  (`f1e262e276349aa2647a85da6fc6326dd6aaf271/oxr-1.0-f16.gguf`, SHA-256
+  `eac8754f4886ba4197416083d49089a3d86c8644f0e5650f44fcf69059d81a57`). Its LLM/vision matrices
+  are F16 and its large tables are F32; the LLM/vision payloads are copied byte-for-byte and the
+  large tables are quantized from their F32 storage.
+- Explicit `--tensor-type` overrides now apply after the OXR large-tensor policy, so a mixed recipe
+  can protect `llm.lm_head.weight` or layer matrices while keeping the policy type on the other
+  large tables (`tools/quantize.cpp`, `tests/test_quantize_tensor_overrides.py`).
+- Raw reports: [round 1](../tests/results/oxr/mixed-quality-round1-93c38e58.json),
+  [round 2](../tests/results/oxr/mixed-quality-round2-8b391e3f.json); curated summary:
+  [mixed-quality-20261219.json](../tests/results/oxr/mixed-quality-20261219.json).
+
+## Round 1 — German, Q8_0 and Q4_K-head-sized recipes
+
+Controls reproduced the published German token IDs exactly from the F16-GGUF-derived quantization:
+`q8_from_f16_control` equals `pub_q8_0` (397 tokens, first divergence 55, F16 token 13 vs 220) and
+`q4khead_from_f16_control` equals `pub_q4_k_head` (399 tokens, first divergence 98, F16 100322 vs
+13977). On this current portable source the Q4_K-head baseline diverges at 98 rather than the old
+`012f1e11` report's 55; the old receipt stays unchanged.
+
+| Recipe | MiB | German first divergence | German tokens | `llm.logits` cos vs F16 | Notes |
+|---|---:|---:|---:|---:|---|
+| published F16 | 4234.8 | none (exact) | 401 | reference | 5/5 exact |
+| published Q8_0 | 1935.4* | 55 | 397 | 0.999624 | 4/5 exact overall |
+| `q8_lmhead_f16` | 2074.5 | 55 | 397 | 0.999693 | LM head F16 did not move Q8_0 token 55 |
+| `q8_lmhead_embed_f16` | 2213.6 | 55 | 402 | 0.999657 | + embed F16 still token 55 |
+| `q8_lmhead_last4_f16` | 2130.8 | 55 | 397 | 0.999780 | LM head + layers 24-27 F16 still token 55 |
+| published Q4_K-head | 1791.4* | 98 | 399 | 0.999564 | 4/5 exact overall |
+| `q4khead_lmhead_f16` | 1930.6 | 209 | 404 | 0.999634 | moved 98 -> 209, matching old F32-activation target |
+
+\*Quantizer output size; published file bytes are 2,029,456,896 (Q8_0) and 1,878,471,168 (Q4_K-head).
+
+Round 1 rejected the hypothesis that protecting the LM head or the last four layers makes the
+~1.9-2.1 GiB recipes exact.
+
+## Round 2 — German, higher-precision layer protection
+
+`f16layers_*` recipes keep every LLM decoder matrix F16 (via the `--tensor-type` override), test
+both visual-head types and LM-head precision. All recipes except the finalist were screened on
+German only; the finalist ran all five frozen cases.
+
+| Recipe | MiB | German first divergence | Notes |
+|---|---:|---:|---|
+| `q4khead_lmhead_last4_f16` | 1986.8 | 55 | last 4 layers F16 not enough |
+| `q4khead_lmhead_last8_f16` | 2043.1 | 209 | last 8 layers F16 not enough |
+| `f16layers_q4khead_lmhead_f16` | 2324.3 | 55 | all LLM layers F16, Q4_K visual head |
+| `f16layers_q4khead_f32lmhead` | 2621.1 | 55 | LM head F32; Q4_K visual head still diverges |
+| `f16layers_q4khead_lmhead_embed_f16` | 2463.4 | 55 | embed F16; Q4_K visual head still diverges |
+| **`f16layers_q8head_lmhead_f16`** | **2468.3** | **none (exact)** | **5/5 token/text/EOS exact** |
+
+The last three Q4_K-head results isolate the remaining German failure: with F16 LLM layers, the
+Q4_K visual head alone still flips token 55; replacing it with Q8_0 removes the flip. Q4_K visual
+head remains a real limitation, not just an activation-quantization artifact.
+
+## Exact 5/5 candidate (unpublished)
+
+Recipe: base `q8_0`, `CRISPEMBED_QUANTIZE_OXR_LARGE=q8_0`, `CRISPEMBED_QUANTIZE_OXR_VISION=f16`,
+`--tensor-type 'llm.model.layers.*.*_proj.weight=f16'`,
+`--tensor-type llm.lm_head.weight=f16`, quantized from the pinned F16 GGUF.
+
+- Bytes: 2,588,192,256 (2,468.3 MiB, 58.3% of F16); SHA-256
+  `f87eccfae509461028ae51fd80d1c8bf0276b2b597cff2f14f980b48173486b7`.
+- Stored precision: all 28 LLM decoder layers F16, lm_head F16, vision matrices F16, embed_tokens
+  Q8_0, vte Q8_0, visual vocabulary head Q8_0; norms/biases F32.
+- All five cases (`german`, `formula`, `japanese`, `table`, `receipt`): 5/5 token IDs, text and EOS
+  exact against the frozen original reference IDs; `german` 401 tokens, `table` 261, `receipt`
+  202, `japanese` 38, `formula` 22.
+- Prefill stages vs native F16: min cosine 0.9999389 (`table` `llm.logits`; `llm.norm` min
+  0.9999749, `visual.embeddings` min 0.9999889, `vision.merge` exact 1.0). Worst logits max
+  absolute 0.0966 (`table`); `llm.norm` max absolute reaches 0.9582 (`german`, outlier channels).
+
+Limits and next steps:
+
+- The candidate was built from the published F16 GGUF, not directly from the F32 conversion. Its
+  LLM/vision bytes equal the F16 recipe and the large tensors were quantized from their F32 values
+  in that file; a direct F32-source rebuild and tensor-payload hash comparison have not been run.
+- Final-logit cosine against the original F32 reference was not separately scored; stage cosines
+  are against the native F16 run. Token/text/EOS equality is against the frozen original IDs.
+- It is an exact, smaller-than-F16 fallback, not a Q8_0-layer or Q4_K-sized recipe. No Q8_0-layer
+  or Q4_K-head recipe below 2.47 GiB achieved exactness in this screen.
+- Next: direct F32-source repeat and full precision-acceptance scoring; find the minimal F16 layer
+  subset (the all-layer screen is conservative); repair or calibrate the Q4_K visual head;
+  test CUDA/Metal parity and latency. No publication, alias, default or app change is implied.

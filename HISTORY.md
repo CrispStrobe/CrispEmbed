@@ -1,3 +1,20 @@
+## 19 December 2026 — OXR mixed-precision follow-up
+
+Portable Kaggle CPU screening on main `6759193f3` + ggml `772cf744` (round 1 `93c38e58`, round 2
+`8b391e3f`) tested static mixed recipes for the OXR German divergence and enabled explicit
+`--tensor-type` overrides after the OXR large-tensor policy ([details](docs/oxr-mixed-quality.md),
+[receipt](tests/results/oxr/mixed-quality-20261219.json)). Published Q8_0 first diverges on German
+at token 55 and published Q4_K-head at 98 on this source; F16-source controls reproduce both token
+streams exactly. Protecting `llm.lm_head.weight` at F16 moved Q4_K-head from 98 to 209 (matching the
+old F32-activation result) but no Q8_0/Q4_K-sized recipe was exact; last-4/last-8 F16 layers and
+all-LLM-F16 with a Q4_K visual head still failed (Q4_K visual head alone flips token 55 with F16
+LLM layers). Keeping all LLM decoder matrices F16, LM head F16, vision F16 and Q8_0 embed/vte/
+visual head (`2,588,192,256` bytes, 2,468.3 MiB, SHA-256
+`f87eccfae509461028ae51fd80d1c8bf0276b2b597cff2f14f980b48173486b7`) is token/text/EOS-exact on
+all five cases vs original IDs with prefill stage cosines >= 0.9999389 vs F16. Limits: built from
+the pinned published F16 GGUF, not separately scored against original F32 final logits; no
+publication, alias, default, app pin, CUDA/Metal or latency change.
+
 ## 17 December 2026 — VLM runtime defaults
 
 - Enabled the audited raster, prompt and greedy decoding behavior for InternVL2-1B and selected the pinned Q8_0 model for the standard alias. The explicit Q4_K alias remains available.

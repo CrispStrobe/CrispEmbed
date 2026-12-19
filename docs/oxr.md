@@ -665,6 +665,19 @@ Both clear their bars on Metal as on CPU and CUDA. Decode steps (one row) still 
 CPU-bit-identical integer mat-vec with Q8_0-quantized activations on every backend; the German
 divergence follows that path, not the vision tower.
 
+### Mixed-precision follow-up (19 December 2026)
+
+Portable Kaggle CPU screening on main `6759193f3` + ggml `772cf744` tested static mixed recipes
+([details](oxr-mixed-quality.md), [receipt](../tests/results/oxr/mixed-quality-20261219.json)).
+Published Q8_0 still first diverges on German at token 55 and published Q4_K-head at 98 on this
+source; protecting `llm.lm_head.weight` at F16 moved the Q4_K-head divergence to 209 but no
+Q8_0/Q4_K-sized recipe became exact. Keeping all LLM decoder matrices F16 (LM head F16, vision F16,
+Q8_0 embed/vte/visual head) is token/text/EOS-exact on all five cases at 2,468.3 MiB
+(`2,588,192,256` bytes, SHA-256 `f87eccfa…6b7`); the Q4_K visual head still flips token 55 even
+with F16 LLM layers. This is an unpublished research candidate; it needs direct F32-source replay,
+full precision-acceptance scoring, minimal-layer narrowing and CUDA/Metal checks before any owner
+decision. The published files, aliases, defaults and app pins are unchanged.
+
 ## Validation evidence and remaining gates
 
 The implementation session completed the following component controls:
