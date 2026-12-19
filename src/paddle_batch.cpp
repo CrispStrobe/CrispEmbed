@@ -62,6 +62,8 @@ struct crispembed_paddle_batch {
     std::vector<paddle_sequence *> lanes;
     std::vector<paddle_input> inputs;
     crispembed_paddle_stats stats{};
+    paddle_placement placement{};
+    bool hardware_gpu = false;
 
     ~crispembed_paddle_batch() {
         for (auto & job : queue) job->result->finish(CRISPEMBED_PADDLE_CANCELLED);
@@ -84,6 +86,9 @@ struct crispembed_paddle_batch {
     }
     int step() {
         retire();
+        // Only the driver writes these counters. Publish snapshots under
+        // the ingress lock without holding it during inference.
+        auto observed = placement;
         // Bound admissions per turn even when producers continually submit
         // short or invalid jobs. Never hold the ingress lock during compute.
         const size_t first = active.size();
@@ -104,7 +109,7 @@ struct crispembed_paddle_batch {
         if (!inputs.empty()) {
             bool ok = false;
             try {
-                ok = paddle_prefill_batch(engine.get(), inputs);
+                ok = paddle_prefill_batch(engine.get(), inputs, &observed);
             } catch (...) {
                 // Invalidate only the new admissions. Surviving sequences
                 // have independent caches and can still advance this turn.
@@ -120,22 +125,22 @@ struct crispembed_paddle_batch {
             }
             std::lock_guard<std::mutex> lock(mutex);
             stats.peak_prefill_width = std::max(stats.peak_prefill_width, width);
+            placement = observed;
         }
         retire();
         lanes.clear();
         for (auto & job : active) lanes.push_back(&job->sequence);
         if (!lanes.empty()) {
-            if (!paddle_decode(engine.get(), lanes)) {
+            if (!paddle_decode(engine.get(), lanes, &observed)) {
                 for (auto & job : active) job->result->finish(CRISPEMBED_PADDLE_ERROR);
             } else {
                 std::lock_guard<std::mutex> lock(mutex);
                 ++stats.decode_steps;
                 stats.decoded_tokens += lanes.size();
                 stats.peak_width = std::max(stats.peak_width, int(lanes.size()));
-                if (lanes.size() > 1) {
-                    ++stats.shared_steps;
-                    if (lanes.front()->gpu_projections) ++stats.gpu_projection_steps;
-                }
+                placement = observed;
+                stats.shared_steps = observed.decode.shared;
+                if (hardware_gpu) stats.gpu_projection_steps = observed.decode.projections;
             }
             retire();
         }
@@ -152,6 +157,7 @@ crispembed_paddle_batch * crispembed_paddle_batch_init(const char * path, int th
         auto batch = std::make_unique<crispembed_paddle_batch>();
         batch->engine.reset(qwen2vl_ocr_init(path, threads));
         if (!qwen2vl_ocr::paddle_supported(batch->engine.get())) return nullptr;
+        batch->hardware_gpu = qwen2vl_ocr::paddle_hardware_gpu(batch->engine.get());
         batch->slots = slots;
         batch->active.reserve(slots);
         batch->lanes.reserve(slots);
@@ -209,8 +215,31 @@ crispembed_paddle_stats crispembed_paddle_batch_stats(const crispembed_paddle_ba
     std::lock_guard<std::mutex> lock(b->mutex);
     return b->stats;
 }
+crispembed_paddle_placement_v1 crispembed_paddle_batch_placement_v1(const crispembed_paddle_batch * b) {
+    if (!b) return {};
+    std::lock_guard<std::mutex> lock(b->mutex);
+    const auto & p = b->placement;
+    crispembed_paddle_placement_v1 out{};
+    out.shared_vision_steps = p.vision.shared;
+    out.shared_prefill_steps = p.prefill.shared;
+    out.shared_decode_steps = p.decode.shared;
+    if (b->hardware_gpu) {
+        out.gpu_vision_projection_steps = p.vision.projections;
+        out.gpu_vision_attention_steps = p.vision.attention;
+        out.gpu_prefill_projection_steps = p.prefill.projections;
+        out.gpu_prefill_attention_steps = p.prefill.attention;
+        out.gpu_prefill_kv_steps = p.prefill.kv;
+        out.gpu_decode_projection_steps = p.decode.projections;
+        out.gpu_decode_attention_steps = p.decode.attention;
+        out.gpu_decode_kv_steps = p.decode.kv;
+    }
+    return out;
+}
 const char * crispembed_paddle_batch_backend(const crispembed_paddle_batch * b) {
     return b ? qwen2vl_ocr::paddle_backend(b->engine.get()) : nullptr;
+}
+const char * crispembed_paddle_batch_device_description(const crispembed_paddle_batch * b) {
+    return b ? qwen2vl_ocr::paddle_device_description(b->engine.get()) : nullptr;
 }
 void crispembed_paddle_batch_free(crispembed_paddle_batch * b) {
     delete b;

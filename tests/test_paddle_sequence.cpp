@@ -168,6 +168,26 @@ struct sample {
     }
 };
 
+void verify_placement(crispembed_paddle_batch * batch, uint64_t groups, uint64_t steps) {
+    auto placement = crispembed_paddle_batch_placement_v1(batch);
+    auto stats = crispembed_paddle_batch_stats(batch);
+    require(placement.shared_vision_steps == groups && placement.shared_prefill_steps == groups &&
+                placement.shared_decode_steps == steps && placement.shared_decode_steps == stats.shared_steps &&
+                placement.gpu_decode_projection_steps == stats.gpu_projection_steps,
+            "packed group counts and legacy stats");
+    const auto * description = crispembed_paddle_batch_device_description(batch);
+    require(!batch || (description && *description), "device description");
+    const bool cpu = !batch || std::string(crispembed_paddle_batch_backend(batch)) == "CPU" ||
+                     qwen2vl_ocr::paddle_software_device(description);
+    for (uint64_t value : { placement.gpu_vision_projection_steps, placement.gpu_vision_attention_steps,
+                            placement.gpu_prefill_projection_steps, placement.gpu_prefill_attention_steps,
+                            placement.gpu_prefill_kv_steps })
+        require(value <= (cpu ? 0 : groups), "GPU vision/prefill placement bounds");
+    for (uint64_t value :
+         { placement.gpu_decode_projection_steps, placement.gpu_decode_attention_steps, placement.gpu_decode_kv_steps })
+        require(value <= (cpu ? 0 : steps), "GPU decode placement bounds");
+}
+
 void verify_prefill(qwen2vl_ocr_context * engine, sample & a, sample & b) {
     // One invalid input must not contaminate the valid pair. b is capped
     // immediately and has the same patch grid but different image content.
@@ -176,7 +196,10 @@ void verify_prefill(qwen2vl_ocr_context * engine, sample & a, sample & b) {
     std::vector<paddle_input> jobs{ { &x, a.pixels.data(), a.w, a.h, 3, a.prompt, a.n },
                                     { &invalid, nullptr, 1, 1, 1, "OCR:", 2 },
                                     { &y, b.pixels.data(), b.w, b.h, 3, b.prompt, b.n } };
-    require(paddle_prefill_batch(engine, jobs), "compatible prefill");
+    paddle_placement placement;
+    require(paddle_prefill_batch(engine, jobs, &placement), "compatible prefill");
+    require(placement.vision.shared == 1 && placement.prefill.shared == 1 && placement.decode.shared == 0,
+            "invalid lane excluded from placement");
     require(jobs[0].success && !jobs[1].success && jobs[2].success && jobs[0].shared_width == 2 &&
                 jobs[2].shared_width == 2,
             "isolated invalid input");
@@ -186,9 +209,62 @@ void verify_prefill(qwen2vl_ocr_context * engine, sample & a, sample & b) {
     require(std::abs(x.result.confidences.front() - a.expected.confidences.front()) < 2e-5f &&
                 std::abs(y.result.confidences.front() - b.expected.confidences.front()) < 2e-5f,
             "batched vision/prefill parity");
-    require(!paddle_decode(engine, { &x, &x }), "duplicate lane rejected");
-    require(paddle_decode(engine, { &x }) && std::abs(x.result.confidences.back() - a.expected.confidences[1]) < 2e-5f,
+    require(!paddle_decode(engine, { &x, &x }, &placement), "duplicate lane rejected");
+    require(paddle_decode(engine, { &x }, &placement) &&
+                std::abs(x.result.confidences.back() - a.expected.confidences[1]) < 2e-5f,
             "survivor KV parity");
+    require(placement.decode.shared == 0, "failed or scalar decode counted");
+    // The CPU-only control must see all actual operations, including both
+    // writes to every layer of each cache. A detector returning all zeroes
+    // would otherwise pass the public API's CPU-negative test.
+    if (std::string(paddle_backend(engine)) == "CPU") {
+        require(!paddle_hardware_gpu(engine), "CPU advertised as GPU");
+        require(placement.vision.projections == 1 && placement.vision.attention == 1, "observed both vision graphs");
+        require(placement.prefill.projections == 1 && placement.prefill.attention == 1 && placement.prefill.kv == 1,
+                "observed packed prefill operations");
+        paddle_sequence left, right;
+        jobs = { { &left, a.pixels.data(), a.w, a.h, 3, a.prompt, 2 },
+                 { &right, b.pixels.data(), b.w, b.h, 3, b.prompt, 2 } };
+        require(paddle_prefill_batch(engine, jobs, &placement) && jobs[0].success && jobs[1].success &&
+                    paddle_decode(engine, { &right, &left }, &placement),
+                "packed decode placement control");
+        require(placement.vision.shared == 2 && placement.prefill.shared == 2 && placement.decode.shared == 1 &&
+                    placement.decode.projections == 1 && placement.decode.attention == 1 && placement.decode.kv == 1,
+                "observed packed decode operations");
+    }
+}
+
+// A short backend smoke test for machines with Mesa but no physical GPU.
+// Explicit opt-in only. CPU fallback and accidental hardware selection fail.
+void exercise_software_vulkan() {
+    fixture_file file;
+    fixture(file.path.c_str(), true);
+    auto * batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 2);
+    require(batch, "Vulkan fixture load");
+    const char * name = crispembed_paddle_batch_backend(batch);
+    const char * device = crispembed_paddle_batch_device_description(batch);
+    require(name && std::string(name).find("Vulkan") == 0 && device && *device &&
+                qwen2vl_ocr::paddle_software_device(device),
+            "expected software Vulkan device");
+    sample a(28, 28, 2, "OCR:", 17), b(28, 28, 2, "OCR:", 120);
+    auto * x = a.submit(batch);
+    auto * y = b.submit(batch);
+    require(crispembed_paddle_step(batch) == 0, "software Vulkan step");
+    verify_placement(batch, 1, 1);
+    auto stats = crispembed_paddle_batch_stats(batch);
+    require(stats.peak_prefill_width == 2 && stats.peak_width == 2 && stats.decoded_tokens == 2,
+            "software Vulkan batch width");
+    std::printf("Software backend %s (%s), prefill=2 decode=2 hardware steps=0\n", name, device);
+    crispembed_paddle_batch_free(batch);
+    for (auto * r : { x, y }) {
+        int n = 0;
+        const auto * ids = crispembed_paddle_tokens(r, &n);
+        require(crispembed_paddle_poll(r) == CRISPEMBED_PADDLE_EOS && crispembed_paddle_terminal_token(r) == 2 &&
+                    n == 2 && ids && ids[0] == 3 && ids[1] == 2,
+                "software Vulkan token IDs and EOS");
+        crispembed_paddle_request_free(r);
+    }
+    std::puts("Both software Vulkan requests returned [3, 2] with verified EOS");
 }
 
 void exercise_capacity() {
@@ -208,6 +284,7 @@ void exercise_capacity() {
     require(stats.peak_prefill_width == qwen2vl_ocr::kPaddleBatchLimit &&
                 stats.peak_width == qwen2vl_ocr::kPaddleBatchLimit && stats.shared_steps == 1,
             "max-width graph");
+    verify_placement(batch, 1, 1);
     crispembed_paddle_batch_free(batch);
     for (auto * r : requests) {
         require(crispembed_paddle_terminal_token(r) == 2, "max-width EOS");
@@ -272,6 +349,7 @@ void exercise(bool eos) {
             "distinct histories");
     auto * batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 3);
     require(batch, "loading batch graph");
+    verify_placement(batch, 0, 0);
     auto *ra = a.submit(batch), *rb = b.submit(batch), *cancel = a.submit(batch);
     // Fill the waiting queue, cancel a waiter in the middle, and replace it
     // without advancing the driver. The other requests must retain FIFO order.
@@ -292,6 +370,7 @@ void exercise(bool eos) {
     require(stats.peak_prefill_width == 2 && stats.peak_width == 3 && stats.shared_steps == 1 &&
                 stats.decoded_tokens == 3,
             "shared graph width");
+    verify_placement(batch, 1, 1);
     if (!eos) {
         require(crispembed_paddle_poll(ra) == CRISPEMBED_PADDLE_PENDING, "surviving sequence");
         require(crispembed_paddle_cancel(cancel) == 1, "active cancellation");
@@ -307,9 +386,7 @@ void exercise(bool eos) {
     }
     stats = crispembed_paddle_batch_stats(batch);
     if (!eos) require(stats.shared_steps == 4 && stats.decoded_tokens == 11, "slot refill before long request ends");
-    require(stats.gpu_projection_steps <= stats.shared_steps, "GPU placement");
-    if (std::string(crispembed_paddle_batch_backend(batch)) == "CPU")
-        require(stats.gpu_projection_steps == 0, "honest CPU placement");
+    verify_placement(batch, 1, eos ? 1 : 4);
     crispembed_paddle_batch_free(batch);
     a.check(ra);
     b.check(rb);
@@ -334,7 +411,15 @@ static int crispembed_test_main(int argc, char ** argv) {
             fixture(argv[2], true);
             return 0;
         }
-        require(argc == 1, "usage: test-paddle-sequence [--write-fixture FILE]");
+        if (argc == 2 && std::string(argv[1]) == "--software-vulkan") {
+            exercise_software_vulkan();
+            return 0;
+        }
+        require(argc == 1, "usage: test-paddle-sequence [--write-fixture FILE | --software-vulkan]");
+        verify_placement(nullptr, 0, 0);
+        for (const char * name : { "Mesa llvmpipe (LLVM 17.0)", "LaVaPiPe", "Google SwiftShader", "softpipe", "" })
+            require(qwen2vl_ocr::paddle_software_device(name), "software renderer exclusion");
+        require(!qwen2vl_ocr::paddle_software_device("NVIDIA T4"), "hardware renderer classification");
         exercise(false);
         exercise(true);
         exercise_capacity();

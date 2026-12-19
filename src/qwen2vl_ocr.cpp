@@ -2000,8 +2000,101 @@ void free_(context & ctx) {
     }
 }
 
+enum class paddle_stage { vision, merger, prefill, decode };
+struct paddle_graph_placement {
+    bool projections = false, attention = false, kv = false;
+
+    void add_to(paddle_phase_counts & counts) const {
+        ++counts.shared;
+        counts.projections += projections;
+        counts.attention += attention;
+        counts.kv += kv;
+    }
+};
+
+// Inspect the scheduler after synchronous compute and before the next
+// reset. The selected device, owning a weight buffer, or placing just one
+// of the projections is insufficient evidence of packed execution.
+static paddle_graph_placement observe_paddle_graph(const context & ctx, ggml_cgraph * gf, paddle_stage stage,
+                                                   int columns, int batch, context::kv_cache ** caches = nullptr) {
+    const bool decode = stage == paddle_stage::decode, prefill = stage == paddle_stage::prefill;
+    const int layers = decode || prefill ? int(ctx.m.lhp.num_hidden_layers) : int(ctx.m.vhp.depth);
+    int projections = 0, heads = 0, attention = 0;
+    bool projected_here = true, attended_here = true, written_here = caches != nullptr;
+    // alloc_kv_cache allocates from this backend's default buffer type.
+    // The CPU buffer type does not expose a device pointer.
+    const auto cache_type = caches ? ggml_backend_get_default_buffer_type(ctx.backend) : nullptr;
+    uint32_t writes[kPaddleBatchLimit][2] = {};
+    uint32_t reads[kPaddleBatchLimit] = {};
+    for (int i = 0; i < ggml_graph_n_nodes(gf); ++i) {
+        auto * op = ggml_graph_node(gf, i);
+        auto local = [&] { return ggml_backend_sched_get_tensor_backend(ctx.sched, op) == ctx.backend; };
+        if (op->op == GGML_OP_MUL_MAT) {
+            // Prefill selects the last token of each lane for the vocabulary
+            // projection. All earlier projections cover the full packed grid.
+            const bool head = prefill && op->ne[1] == batch;
+            heads += head;
+            ++projections;
+            projected_here &= local() && (head || op->ne[1] == columns) && op->ne[2] == 1 && op->ne[3] == 1;
+        } else if (op->op == GGML_OP_FLASH_ATTN_EXT) {
+            ++attention;
+            attended_here &= local();
+            for (int j = 0; j < 3; ++j) attended_here &= op->src[j]->ne[3] == (decode ? 1 : batch);
+            if (decode) {
+                // A decoder attention must read the K/V pair of a single
+                // lane at the same layer, directly from that lane's cache.
+                const auto *k = op->src[1], *v = op->src[2];
+                for (int lane = 0; lane < batch; ++lane) {
+                    const auto & cache = *caches[lane];
+                    if (k->view_src != cache.k || v->view_src != cache.v) continue;
+                    const size_t layer = k->view_offs / cache.k->nb[2];
+                    if (layer < 32 && k->view_offs == layer * cache.k->nb[2] &&
+                        v->view_offs == layer * cache.v->nb[2] && k->ne[1] == v->ne[1] && op->src[3] &&
+                        op->src[3]->ne[0] == k->ne[1])
+                        reads[lane] |= uint32_t(1) << layer;
+                    break;
+                }
+            }
+        } else if (caches && op->op == (decode ? GGML_OP_SET_ROWS : GGML_OP_CPY) && op->view_src) {
+            // Both writes are in-place views. Identify their actual backing
+            // tensors and layer offsets, not just the number of copy nodes.
+            auto * root = op->view_src;
+            for (int lane = 0; lane < batch; ++lane) {
+                const auto & cache = *caches[lane];
+                if (root != cache.k && root != cache.v) continue;
+                const size_t layer = op->view_offs / root->nb[2];
+                written_here &= local() && op->buffer == root->buffer && root->buffer &&
+                                ggml_backend_buffer_get_type(root->buffer) == cache_type;
+                if (layer < 32 && op->view_offs % root->nb[2] == 0)
+                    writes[lane][root == cache.v] |= uint32_t(1) << layer;
+                break;
+            }
+        }
+    }
+    int expected = 7 * layers + 1; // Q,K,V,O, gate/up/down, then the LM head
+    if (stage == paddle_stage::vision) {
+        expected = 1; // patch embedding
+        for (const auto & block : ctx.m.vis_blocks) expected += (block.qkv_w ? 1 : 3) + 1 + (block.ffn_fc1_w ? 2 : 3);
+    } else if (stage == paddle_stage::merger) {
+        expected = 2;
+    }
+    if (caches) {
+        const uint32_t all_layers = UINT32_MAX >> (32 - layers); // supported range 1..32
+        for (int lane = 0; lane < batch; ++lane) {
+            if (decode) attended_here &= reads[lane] == all_layers;
+            written_here &= writes[lane][0] == all_layers && writes[lane][1] == all_layers;
+            for (int j = 0; j < lane; ++j) written_here &= caches[lane]->buf != caches[j]->buf;
+        }
+    }
+    // The opt-in Metal split-K path can emit two local matmuls per projection.
+    projected_here &= (projections == expected || (ctx.metal_split_k && projections > expected));
+    if (prefill) projected_here &= heads == 1;
+    return { projected_here, attended_here && attention > 0 && attention == layers * (decode ? batch : 1),
+             written_here };
+}
+
 static bool encode_vision_impl(context & ctx, const float * patches, int n_patches, const int32_t * grid_thw,
-                               vision_result & out, int batch) {
+                               vision_result & out, int batch, paddle_phase_counts * placement = nullptr) {
     if (ctx.is_teleocr &&
         (!patches || !grid_thw || grid_thw[0] != 1 || grid_thw[1] <= 0 || grid_thw[2] <= 0 || grid_thw[1] % 2 ||
          grid_thw[2] % 2 || (int64_t)grid_thw[1] * grid_thw[2] != n_patches || !core_env::on("CRISPEMBED_TELEOCR")))
@@ -2343,6 +2436,8 @@ static bool encode_vision_impl(context & ctx, const float * patches, int n_patch
         fprintf(stderr, "qwen2vl_ocr: graph compute failed\n");
         return false;
     }
+    paddle_graph_placement encoder;
+    if (placement) encoder = observe_paddle_graph(ctx, gr.gf, paddle_stage::vision, n_patches, batch);
     stage_ms("graph_compute");
     if (bench) {
         auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t_vis_start)
@@ -2647,6 +2742,10 @@ static bool encode_vision_impl(context & ctx, const float * patches, int n_patch
             return false;
         }
 
+        if (placement) {
+            encoder.projections &= observe_paddle_graph(ctx, gf2, paddle_stage::merger, n_merged, batch).projections;
+            encoder.add_to(*placement);
+        }
         ggml_tensor * mout = ggml_graph_get_tensor(gf2, "merger_output");
         int out_dim = (int)ctx.m.vhp.out_hidden_size;
         out.n_merged = n_merged;
@@ -2710,7 +2809,8 @@ void vision_result_free(vision_result & r) {
 
 static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n_tokens, llm_result & out,
                                  const image_input * img, bool logits_last_only, bool materialize_hidden,
-                                 bool populate_kvc, int batch, context::kv_cache ** caches) {
+                                 bool populate_kvc, int batch, context::kv_cache ** caches,
+                                 paddle_phase_counts * placement = nullptr) {
     const int length = n_tokens / batch;
     if (ctx.is_teleocr) {
         if (!core_env::on("CRISPEMBED_TELEOCR") || !token_ids || n_tokens <= 0 ||
@@ -3274,6 +3374,7 @@ static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n
         ggml_free(g);
         return false;
     }
+    if (placement) observe_paddle_graph(ctx, gf, paddle_stage::prefill, n_tokens, batch, caches).add_to(*placement);
 
 #ifdef CRISPEMBED_TELEOCR_TESTING
     observe_tensor(ctx, gf, "llm_embed");
@@ -5318,6 +5419,33 @@ const char * paddle_backend(const qwen2vl_ocr_context * engine) {
     return engine && engine->inner.backend ? ggml_backend_name(engine->inner.backend) : nullptr;
 }
 
+const char * paddle_device_description(const qwen2vl_ocr_context * engine) {
+    if (!engine || !engine->inner.backend) return nullptr;
+    const auto device = ggml_backend_get_device(engine->inner.backend);
+    return device ? ggml_backend_dev_description(device) : nullptr;
+}
+
+bool paddle_software_device(const char * description) {
+    // Software Vulkan implementations can advertise a GPU device type.
+    // Unknown/empty descriptions cannot substantiate a hardware run.
+    if (!description || !*description) return true;
+    std::string name(description);
+    for (char & ch : name) ch = char(std::tolower(static_cast<unsigned char>(ch)));
+    for (auto * software : { "llvmpipe", "lavapipe", "swiftshader", "softpipe", "swrast", "software rasterizer",
+                             "microsoft basic render driver" })
+        if (name.find(software) != std::string::npos) return true;
+    return false;
+}
+
+bool paddle_hardware_gpu(const qwen2vl_ocr_context * engine) {
+    if (!engine || !engine->inner.backend) return false;
+    const auto device = ggml_backend_get_device(engine->inner.backend);
+    if (!device) return false;
+    const auto kind = ggml_backend_dev_type(device);
+    return (kind == GGML_BACKEND_DEVICE_TYPE_GPU || kind == GGML_BACKEND_DEVICE_TYPE_IGPU) &&
+           !paddle_software_device(ggml_backend_dev_description(device));
+}
+
 // The terminal ID is always an actual greedy choice, including the first
 // (prefill) token and the last token at the limit. No step-count heuristic.
 static bool sample_paddle(qwen2vl_ocr_context * engine, paddle_sequence & seq, const float * logits) {
@@ -5384,7 +5512,8 @@ static bool prepare_paddle(qwen2vl_ocr_context * engine, prepared_paddle & item)
 
 // Same grid and prompt length within a prefill group. Different image data,
 // prompt text, output budgets and independent caches remain per lane.
-static bool prefill_group(qwen2vl_ocr_context * engine, prepared_paddle * group, int batch) {
+static bool prefill_group(qwen2vl_ocr_context * engine, prepared_paddle * group, int batch,
+                          paddle_placement * placement = nullptr) {
     auto & ctx = engine->inner;
     if (!ctx.sched) return false;
     struct input_owner {
@@ -5415,8 +5544,9 @@ static bool prefill_group(qwen2vl_ocr_context * engine, prepared_paddle * group,
     }
     const auto * data = batch > 1 ? packed.data() : first.patches.data();
     release_kv_cache(ctx);
-    if (!encode_vision_impl(ctx, data, first.n_patches * batch, grid, vis, batch) || !vis.image_embeds ||
-        vis.n_merged != first.n_patches * batch / 4 || vis.embed_dim != (int)ctx.m.lhp.hidden_size)
+    if (!encode_vision_impl(ctx, data, first.n_patches * batch, grid, vis, batch,
+                            placement ? &placement->vision : nullptr) ||
+        !vis.image_embeds || vis.n_merged != first.n_patches * batch / 4 || vis.embed_dim != (int)ctx.m.lhp.hidden_size)
         return false;
     release_compute_buffers(ctx);
     if (!ctx.sched) return false;
@@ -5429,7 +5559,8 @@ static bool prefill_group(qwen2vl_ocr_context * engine, prepared_paddle * group,
         caches[i] = &seq.kv;
     }
     image_input img{ vis.image_embeds, vis.n_merged, grids.data(), batch };
-    if (!run_llm_forward_impl(ctx, ids.data(), (int)ids.size(), llm, &img, true, false, true, batch, caches) ||
+    if (!run_llm_forward_impl(ctx, ids.data(), (int)ids.size(), llm, &img, true, false, true, batch, caches,
+                              placement ? &placement->prefill : nullptr) ||
         !llm.logits || llm.n_logits != batch || llm.vocab_size != (int)ctx.m.lhp.vocab_size)
         return false;
     for (int i = 0; i < batch; ++i) {
@@ -5441,7 +5572,8 @@ static bool prefill_group(qwen2vl_ocr_context * engine, prepared_paddle * group,
     return true;
 }
 
-bool paddle_prefill_batch(qwen2vl_ocr_context * engine, std::vector<paddle_input> & inputs) {
+bool paddle_prefill_batch(qwen2vl_ocr_context * engine, std::vector<paddle_input> & inputs,
+                          paddle_placement * placement) {
     if (!paddle_supported(engine) || inputs.empty() || inputs.size() > kPaddleBatchLimit) return false;
     for (size_t i = 0; i < inputs.size(); ++i) {
         auto & req = inputs[i];
@@ -5469,7 +5601,7 @@ bool paddle_prefill_batch(qwen2vl_ocr_context * engine, std::vector<paddle_input
                    (end - i + 1) * first.pp.n_patches <= max_patches &&
                    (end - i + 1) * first.request->seq->result.prompt_ids.size() <= max_tokens)
                 ++end;
-            if (!prefill_group(engine, ready.data() + i, end - i)) {
+            if (!prefill_group(engine, ready.data() + i, end - i, end - i > 1 ? placement : nullptr)) {
                 // Allocation failed before any row was sampled. Drop the
                 // partial allocations, then retry independently at the same
                 // resolution. A failed lane can never become someone else's.
@@ -5504,25 +5636,8 @@ bool paddle_prefill(qwen2vl_ocr_context * engine, paddle_sequence & seq, const u
     return paddle_prefill_batch(engine, inputs) && inputs[0].success;
 }
 
-// Count a GPU step only when every decoder projection in the actual graph
-// ran on a GPU. The selected engine backend alone cannot prove placement.
-static bool projections_on_gpu(context & ctx, ggml_cgraph * gf, int batch) {
-    unsigned count = 0;
-    for (int i = 0; i < ggml_graph_n_nodes(gf); ++i) {
-        ggml_tensor * op = ggml_graph_node(gf, i);
-        if (op->op != GGML_OP_MUL_MAT || op->ne[1] != batch) continue;
-        ggml_backend_t backend = ggml_backend_sched_get_tensor_backend(ctx.sched, op);
-        if (!backend) return false;
-        const auto device = ggml_backend_get_device(backend);
-        if (!device) return false;
-        const auto kind = ggml_backend_dev_type(device);
-        if (kind != GGML_BACKEND_DEVICE_TYPE_GPU && kind != GGML_BACKEND_DEVICE_TYPE_IGPU) return false;
-        ++count;
-    }
-    return count == 7 * ctx.m.lhp.num_hidden_layers + 1;
-}
-
-bool paddle_decode(qwen2vl_ocr_context * engine, const std::vector<paddle_sequence *> & seqs) {
+bool paddle_decode(qwen2vl_ocr_context * engine, const std::vector<paddle_sequence *> & seqs,
+                   paddle_placement * placement) {
     if (!paddle_supported(engine) || seqs.empty() || seqs.size() > kPaddleBatchLimit) return false;
     auto & ctx = engine->inner;
     const int batch = (int)seqs.size();
@@ -5563,7 +5678,6 @@ bool paddle_decode(qwen2vl_ocr_context * engine, const std::vector<paddle_sequen
     if (!owner.g) return false;
     auto * gf = build_decode_step_graph(ctx, owner.g, 0, stride, true, lanes, batch);
     if (!core_sched::alloc_graph(ctx.sched, gf, "paddle_batch")) return false;
-    const bool gpu = projections_on_gpu(ctx, gf, batch);
     ggml_backend_tensor_set(ggml_graph_get_tensor(gf, "tok_id"), tokens, 0, batch * sizeof(int32_t));
     ggml_backend_tensor_set(ggml_graph_get_tensor(gf, "pos_ids"), positions, 0, batch * 4 * sizeof(int32_t));
     ggml_backend_tensor_set(ggml_graph_get_tensor(gf, "kv_index"), rows, 0, batch * sizeof(int64_t));
@@ -5576,8 +5690,12 @@ bool paddle_decode(qwen2vl_ocr_context * engine, const std::vector<paddle_sequen
     std::vector<float> scores(vocab * batch);
     ggml_backend_tensor_get(logits, scores.data(), 0, scores.size() * sizeof(float));
     for (int i = 0; i < batch; ++i) {
-        seqs[i]->gpu_projections = gpu;
         if (!sample_paddle(engine, *seqs[i], scores.data() + size_t(i) * vocab)) return false;
+    }
+    if (placement && batch > 1) {
+        context::kv_cache * caches[kPaddleBatchLimit];
+        for (int i = 0; i < batch; ++i) caches[i] = lanes[i].kv;
+        observe_paddle_graph(ctx, gf, paddle_stage::decode, batch, batch, caches).add_to(placement->decode);
     }
     return true;
 }

@@ -21,6 +21,20 @@ typedef struct {
     int peak_width, peak_prefill_width;
 } crispembed_paddle_stats;
 
+// Cumulative successful packed groups (width >= 2), counted once per
+// invocation, not per request. A GPU counter advances only when every
+// operation of that class was assigned to the selected GPU in a completed
+// graph. Known software renderers are excluded. Vision projections include
+// both merger layers. KV requires K and V writes to independent device
+// caches in every layer. These counters do not cover host preprocessing,
+// spatial rearrangement, sampling or transfers.
+typedef struct {
+    uint64_t shared_vision_steps, shared_prefill_steps, shared_decode_steps;
+    uint64_t gpu_vision_projection_steps, gpu_vision_attention_steps;
+    uint64_t gpu_prefill_projection_steps, gpu_prefill_attention_steps, gpu_prefill_kv_steps;
+    uint64_t gpu_decode_projection_steps, gpu_decode_attention_steps, gpu_decode_kv_steps;
+} crispembed_paddle_placement_v1;
+
 // One engine per device. slots = 1..16. Input bytes and prompts are copied.
 // submit can run alongside step. NULL means invalid input, full queue, or error.
 // Queue limit: 2 * slots, 256 MiB of waiting pixels. Each request accepts
@@ -34,7 +48,10 @@ CRISPEMBED_API crispembed_paddle_request * crispembed_paddle_submit(crispembed_p
 // One turn admits waiting requests, then evaluates the active decode batch.
 CRISPEMBED_API int crispembed_paddle_step(crispembed_paddle_batch *);
 CRISPEMBED_API crispembed_paddle_stats crispembed_paddle_batch_stats(const crispembed_paddle_batch *);
+CRISPEMBED_API crispembed_paddle_placement_v1 crispembed_paddle_batch_placement_v1(const crispembed_paddle_batch *);
 CRISPEMBED_API const char * crispembed_paddle_batch_backend(const crispembed_paddle_batch *);
+// Borrowed, valid for the batch lifetime. NULL for a missing batch or device.
+CRISPEMBED_API const char * crispembed_paddle_batch_device_description(const crispembed_paddle_batch *);
 // Do not race free with batch operations. Unfinished requests become cancelled.
 CRISPEMBED_API void crispembed_paddle_batch_free(crispembed_paddle_batch *);
 
