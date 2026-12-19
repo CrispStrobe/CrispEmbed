@@ -162,6 +162,64 @@ static void test_pressure() {
     check("pressure bounded by minimum", c.snapshot().window == 1 && empty(c.snapshot()));
 }
 
+static void test_memory_feedback() {
+    a::controller inert(cfg());
+    check("memory feedback disabled by default", inert.observe_memory(0) == a::memory_action::disabled &&
+                                                     inert.try_admit({ 1, 1, 1, 1 }).reservation.has_value());
+    auto config = cfg(4);
+    config.memory_reserve_bytes = 100;
+    config.memory_recover_bytes = 200;
+    config.memory_recover_samples = 2;
+    a::controller c(config);
+    check("memory above reserve stays within budget",
+          c.observe_memory(150) == a::memory_action::within_budget && !c.snapshot().memory_constrained);
+    auto first = c.try_admit({ 1, 1, 1, 1 });
+    auto second = c.try_admit({ 1, 1, 1, 1 });
+    check("memory below reserve constrains once and halves window",
+          c.observe_memory(99) == a::memory_action::constrained && c.snapshot().memory_constrained &&
+              c.snapshot().window == 2 && c.snapshot().memory_backoffs == 1 && c.snapshot().pressure_events == 1);
+    check("constrained admission rejects with memory_pressure",
+          c.try_admit({ 1, 1, 1, 1 }).reason == a::rejection::memory_pressure && c.snapshot().memory_rejections == 1);
+    check("repeated low sample does not halve again",
+          c.observe_memory(50) == a::memory_action::constrained && c.snapshot().window == 2 &&
+              c.snapshot().memory_backoffs == 1 && c.snapshot().pressure_events == 1);
+    check("constrained epoch holds without growth",
+          c.observe_epoch(1.0, true) == a::epoch_action::held && c.snapshot().window == 2);
+    check("leases admitted before pressure can finish", first.reservation->finish(a::outcome::valid) &&
+                                                            second.reservation->finish(a::outcome::valid) &&
+                                                            empty(c.snapshot()));
+    check("sample between thresholds keeps constraint",
+          c.observe_memory(150) == a::memory_action::constrained && c.snapshot().memory_constrained);
+    check("one high sample is pending recovery",
+          c.observe_memory(200) == a::memory_action::recovering && c.snapshot().memory_constrained);
+    check("drop below recovery threshold restarts streak",
+          c.observe_memory(199) == a::memory_action::constrained && c.snapshot().memory_constrained);
+    check("two consecutive recovered samples release constraint",
+          c.observe_memory(200) == a::memory_action::recovering &&
+              c.observe_memory(300) == a::memory_action::recovered && !c.snapshot().memory_constrained);
+    check("recovered controller admits again", c.try_admit({ 1, 1, 1, 1 }).reservation.has_value());
+    for (auto mutate : { 0, 1, 2 }) {
+        auto invalid = cfg();
+        if (mutate == 0) {
+            invalid.memory_reserve_bytes = 100;
+            invalid.memory_recover_bytes = 100;
+        } else if (mutate == 1) {
+            invalid.memory_reserve_bytes = 100;
+            invalid.memory_recover_bytes = 200;
+            invalid.memory_recover_samples = 0;
+        } else {
+            invalid.memory_recover_bytes = 200;
+        }
+        bool threw = false;
+        try {
+            a::controller broken(invalid);
+        } catch (const std::invalid_argument &) {
+            threw = true;
+        }
+        check("invalid memory feedback config rejected", threw);
+    }
+}
+
 static void test_overflow_and_config() {
     const auto max = std::numeric_limits<uint64_t>::max();
     a::controller c({ { max, max, max, max }, max, 1, 1, 1, 1, 0.1 });
@@ -218,6 +276,7 @@ static int crispembed_test_main() {
     test_raii_and_outcomes();
     test_adaptation();
     test_pressure();
+    test_memory_feedback();
     test_overflow_and_config();
     test_threads();
     std::printf("%u/%u controls passed\n", cases - failures, cases);

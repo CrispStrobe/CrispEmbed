@@ -29,14 +29,21 @@ struct config {
     unsigned probe_after_epochs = 3;
     unsigned cooldown_epochs = 3;
     double min_relative_improvement = 0.05;
+    // Caller-supplied device memory feedback. Zero reserve disables the path;
+    // enabled config needs a strictly higher recovery threshold and at least
+    // one consecutive recovery sample. The controller never samples memory.
+    uint64_t memory_reserve_bytes = 0;
+    uint64_t memory_recover_bytes = 0;
+    unsigned memory_recover_samples = 2;
 };
 
 // A valid completion must be a complete, accepted OCR result, not a received
 // request, an empty/partial result or an unqualified quality outcome. A lease
 // covers an all-or-nothing work unit; reserve one page per lease for mixed results.
 enum class outcome { valid, failed, cancelled, truncated, quality_rejected, resource_pressure, unverified };
-enum class rejection { none, invalid_cost, oversized, hard_budget, page_window };
+enum class rejection { none, invalid_cost, oversized, hard_budget, page_window, memory_pressure };
 enum class epoch_action { invalid_sample, insufficient_sample, cooling_down, held, probe, keep_probe, revert_probe };
+enum class memory_action { disabled, within_budget, constrained, recovering, recovered };
 
 struct metrics {
     budget used;
@@ -52,7 +59,10 @@ struct metrics {
     uint64_t pressure_pages = 0;
     uint64_t stale_completion_pages = 0;
     uint64_t pressure_events = 0;
+    uint64_t memory_rejections = 0;
+    uint64_t memory_backoffs = 0;
     bool probing = false;
+    bool memory_constrained = false;
     unsigned cooldown_remaining = 0;
     double last_valid_pages_per_s = 0;
 };
@@ -81,6 +91,7 @@ struct state {
     uint64_t previous_window = 0;
     unsigned stable_epochs = 0;
     std::optional<double> baseline;
+    unsigned memory_recoveries = 0;
 
     void clear_sample() {
         epoch_valid = 0;
@@ -205,6 +216,12 @@ public:
             c.min_relative_improvement <= 0 || c.min_relative_improvement >= 1) {
             throw std::invalid_argument("invalid OCR admission configuration");
         }
+        if (c.memory_reserve_bytes) {
+            if (c.memory_recover_bytes <= c.memory_reserve_bytes || !c.memory_recover_samples)
+                throw std::invalid_argument("invalid OCR memory feedback configuration");
+        } else if (c.memory_recover_bytes || c.memory_recover_samples != 2) {
+            throw std::invalid_argument("OCR memory feedback requires a nonzero reserve");
+        }
         state_ = std::make_shared<detail::state>(c);
     }
     controller(const controller &) = delete;
@@ -221,6 +238,10 @@ public:
         // work. Zero token cost is valid only for a caller-known tokenless stage.
         if (!cost.pages || !cost.pixels || !cost.bytes) return reject(rejection::invalid_cost);
         if (!fits(cost, s.cfg.hard)) return reject(rejection::oversized);
+        if (s.m.memory_constrained) {
+            s.m.memory_rejections = sat_add(s.m.memory_rejections, 1);
+            return reject(rejection::memory_pressure);
+        }
         // Subtract before compare to avoid unsigned sum overflow. The hard
         // budget remains invariant even after a shrinking adaptive page window.
         if (!fits(cost, remaining(s.cfg.hard, s.m.used))) return reject(rejection::hard_budget);
@@ -239,6 +260,40 @@ public:
         state_->backoff();
     }
 
+    // Caller-supplied free device memory. Below the reserve the controller
+    // backs off once, raises memory_constrained and rejects new admissions.
+    // Recovery needs consecutive samples at or above the higher recover
+    // threshold; a sample between the thresholds or below recover resets the
+    // streak without clearing the constraint. Returning to the reserve boundary
+    // alone never flips the state, so samples oscillating around the reserve do
+    // not flap. The caller reports real free bytes; no device is sampled here.
+    memory_action observe_memory(uint64_t available_bytes) {
+        std::lock_guard<std::mutex> lock(state_->mu);
+        auto & s = *state_;
+        if (!s.cfg.memory_reserve_bytes) return memory_action::disabled;
+        if (available_bytes < s.cfg.memory_reserve_bytes) {
+            s.memory_recoveries = 0;
+            if (!s.m.memory_constrained) {
+                s.m.memory_constrained = true;
+                s.backoff();
+                s.m.memory_backoffs = sat_add(s.m.memory_backoffs, 1);
+            }
+            return memory_action::constrained;
+        }
+        if (!s.m.memory_constrained) return memory_action::within_budget;
+        if (available_bytes < s.cfg.memory_recover_bytes) {
+            s.memory_recoveries = 0;
+            return memory_action::constrained;
+        }
+        if (++s.memory_recoveries < s.cfg.memory_recover_samples) return memory_action::recovering;
+        s.memory_recoveries = 0;
+        s.m.memory_constrained = false;
+        s.clear_sample();
+        s.stable_epochs = 0;
+        s.baseline.reset();
+        return memory_action::recovered;
+    }
+
     // The caller supplies real wall-interval duration and whether bounded work
     // was available throughout it (not an idle/tail/resource-starved wave).
     // Never use summed per-request latencies or raw HTTP completions. All
@@ -247,6 +302,12 @@ public:
         std::lock_guard<std::mutex> lock(state_->mu);
         auto & s = *state_;
         if (!std::isfinite(wall_seconds) || wall_seconds <= 0) return epoch_action::invalid_sample;
+        if (s.m.memory_constrained) {
+            s.clear_sample();
+            s.stable_epochs = 0;
+            s.baseline.reset();
+            return epoch_action::held;
+        }
         const double rate = static_cast<double>(s.epoch_valid) / wall_seconds;
         if (!std::isfinite(rate)) return epoch_action::invalid_sample;
         s.m.last_valid_pages_per_s = rate;
