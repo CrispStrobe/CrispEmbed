@@ -82,7 +82,7 @@ void matmul(const float * a, const float * b, float * out, int m, int n, int k) 
     w->data = const_cast<float *>(b);
     auto * y = ggml_mul_mat(ctx.get(), w, x);
     y->data = out;
-    ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+    ggml_prec_set_acc(y, GGML_PREC_F32);
     auto * graph = ggml_new_graph_custom(ctx.get(), 8, false);
     ggml_build_forward_expand(graph, y);
     auto plan = ggml_graph_plan(graph, int64_t(m) * n * k > 8000000 ? 3 : 1, nullptr);
