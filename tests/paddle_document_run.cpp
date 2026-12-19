@@ -2,9 +2,8 @@
 // One-page CLI for the opt-in PP-DocLayoutV4 + PaddleOCR-VL-1.8 parser.
 #include "paddle_document.h"
 #include "core/clean_exit.h"
-#include "core/gguf_loader.h"
-#include "core/json.h"
-#include "core/sha256.h"
+#include "paddle_document_api.h"
+#include "core/json_value.h"
 #include "stb_image.h"
 
 #include <cmath>
@@ -14,18 +13,6 @@
 #include <string>
 
 namespace {
-constexpr const char * kSourceSha = "f81de9c1db9fa5efcc0e7b330ae139303293706c071bbaeea2b0e8cd21c66b61";
-
-void check_profile(const std::string & path) {
-    std::unique_ptr<gguf_context, decltype(&core_gguf::free_metadata)> meta(core_gguf::open_metadata(path.c_str()),
-                                                                            core_gguf::free_metadata);
-    if (!meta || core_gguf::kv_str(meta.get(), "general.architecture", "") != "qwen2vl" ||
-        core_gguf::kv_str(meta.get(), "general.name", "").find("PaddleOCR-VL-1.8") == std::string::npos ||
-        core_gguf::kv_str(meta.get(), "paddleocr_vl.source.safetensors_sha256", "") != kSourceSha ||
-        core_gguf::kv_str(meta.get(), "paddleocr_vl.runtime_profile", "") != "upstream-1.5")
-        throw std::runtime_error("expected PaddleOCR-VL-1.8 GGUF with pinned source metadata and upstream profile");
-}
-
 int integer(const std::string & value, int lo, int hi) {
     size_t end = 0;
     int n = std::stoi(value, &end);
@@ -83,23 +70,20 @@ int run(int argc, char ** argv) {
     std::unique_ptr<uint8_t, decltype(&stbi_image_free)> rgb(
         stbi_load(image_path.c_str(), &width, &height, &channels, 3), stbi_image_free);
     if (!rgb) throw std::runtime_error("page decode failed");
-    check_profile(model_path);
-    pp_doclayout_v4::Model layout(layout_path.c_str());
-    std::unique_ptr<crispembed_paddle_batch, decltype(&crispembed_paddle_batch_free)> engine(
-        crispembed_paddle_batch_init(model_path.c_str(), threads, settings.slots), crispembed_paddle_batch_free);
-    if (!engine) throw std::runtime_error("Paddle batch init failed (enable CRISPEMBED_PADDLE_BATCH=1)");
-    auto page = paddle_document::parse(layout, engine.get(), rgb.get(), width, height, settings);
-    const auto stats = crispembed_paddle_batch_stats(engine.get());
-    const char * backend = crispembed_paddle_batch_backend(engine.get());
-    auto json = paddle_document::to_json(page);
-    json.pop_back();
-    std::cout << json << ",\"rgb_sha256\":\"" << core_sha256::bytes(rgb.get(), size_t(width) * height * 3) << "\""
-              << ",\"layout\":\"PP-DocLayoutV4\",\"recognizer\":\"PaddleOCR-VL-1.8\",\"source_safetensors_sha256\":\""
-              << kSourceSha << "\",\"backend\":\"" << core_json::json_escape_strict(backend ? backend : "unknown")
-              << "\",\"decode_steps\":" << stats.decode_steps << ",\"shared_steps\":" << stats.shared_steps
-              << ",\"peak_prefill_width\":" << stats.peak_prefill_width << ",\"peak_width\":" << stats.peak_width
-              << ",\"gpu_projection_steps\":" << stats.gpu_projection_steps << "}" << std::endl;
-    return page.complete() && std::cout ? 0 : 1;
+    std::unique_ptr<crispembed_paddle_document, decltype(&crispembed_paddle_document_free)> engine(
+        crispembed_paddle_document_init(layout_path.c_str(), model_path.c_str(), threads, settings.slots,
+                                        settings.max_tokens, settings.threshold, settings.charts, settings.seals),
+        crispembed_paddle_document_free);
+    if (!engine) throw std::runtime_error("check pinned model files and both Paddle opt-in gates");
+    size_t size = 0;
+    std::unique_ptr<const char, decltype(&crispembed_paddle_document_json_free)> json(
+        crispembed_paddle_document_parse(engine.get(), rgb.get(), size_t(width) * height * 3, width, height, &size),
+        crispembed_paddle_document_json_free);
+    engine.reset(); // the returned page has independent ownership
+    if (!json) throw std::runtime_error("Paddle document parse failed");
+    auto page = core_json_value::parse(std::string(json.get(), size));
+    std::cout.write(json.get(), size) << std::endl;
+    return page.get("complete") && page.get("complete")->b && std::cout ? 0 : 1;
 }
 } // namespace
 

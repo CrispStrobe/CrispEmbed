@@ -1,0 +1,33 @@
+name: Native OCR throughput admission controls
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'src/core/ocr_throughput_admission.h'
+      - 'tests/test_ocr_throughput_admission.cpp'
+      - '.github/workflows/ocr-throughput-admission.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'src/core/ocr_throughput_admission.h'
+      - 'tests/test_ocr_throughput_admission.cpp'
+      - '.github/workflows/ocr-throughput-admission.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  controls:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          c++ -std=c++17 -Wall -Wextra -Werror -pedantic -pthread -Isrc \
+            tests/test_ocr_throughput_admission.cpp -o "$RUNNER_TEMP/test-ocr-admission"
+          "$RUNNER_TEMP/test-ocr-admission"

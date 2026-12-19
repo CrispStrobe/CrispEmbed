@@ -215,11 +215,130 @@ void exercise_capacity() {
     }
 }
 
+void set_variable(const char * name, const char * value) {
+#ifdef _WIN32
+    require(_putenv_s(name, value) == 0, "setting test variable");
+#else
+    require(setenv(name, value, 1) == 0, "setting test variable");
+#endif
+}
+
+void exercise_admission() {
+    fixture_file file;
+    fixture(file.path.c_str(), false);
+    auto open = [&] { return crispembed_paddle_batch_init(file.path.c_str(), 1, 3); };
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_PIXELS", "1568");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_BYTES", "4704");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_TOKENS", "0");
+    auto * batch = open();
+    require(batch && !crispembed_paddle_batch_admission(batch).pixel_limit, "disabled admission ignored overrides");
+    crispembed_paddle_batch_free(batch);
+    set_variable("CRISPEMBED_PADDLE_ADMISSION", "1");
+    for (const char * invalid : { "0", "1x", "-1", "18446744073709551616" }) {
+        set_variable("CRISPEMBED_PADDLE_ACTIVE_TOKENS", invalid);
+        require(!open(), "invalid budget must fail closed");
+    }
+
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_TOKENS", "8");
+    batch = open();
+    require(batch, "admission model load");
+    // Changing the environment cannot affect a live engine.
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_PIXELS", "");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_BYTES", "");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_TOKENS", "");
+    std::vector<uint8_t> pixels(28 * 56 * 4, 178);
+    auto submit = [&](int height, int channels, int tokens) {
+        return crispembed_paddle_submit(batch, pixels.data(), 28, height, channels, "OCR:", tokens);
+    };
+    auto stats = [&] { return crispembed_paddle_batch_admission(batch); };
+    require(stats().pixel_limit == 1568 && stats().byte_limit == 4704 && stats().token_limit == 8,
+            "immutable per-engine budget");
+    require(!submit(57, 1, 1) && !submit(56, 4, 1) && !submit(28, 1, 9) && stats().oversized_requests == 3 &&
+                !stats().queued_requests,
+            "oversized work must never block FIFO");
+    auto * first = submit(28, 3, 7);
+    auto * second = submit(28, 3, 2);
+    auto * third = submit(28, 3, 1);
+    require(first && second && third && crispembed_paddle_step(batch) == 3, "token backpressure");
+    auto s = stats();
+    require(s.active_requests == 1 && s.active_pixels == 784 && s.active_bytes == 2352 && s.active_tokens == 7 &&
+                s.queued_requests == 2 && s.queued_pixels == 1568 && s.queued_bytes == 4704 && s.queued_tokens == 3 &&
+                s.deferred_turns == 1 && s.admitted_requests == 1,
+            "live reservations, no bypass by fitting tail");
+    require(crispembed_paddle_cancel(first) && stats().active_tokens == 7, "keep reservation until actual retirement");
+    require(crispembed_paddle_step(batch) == 0 && crispembed_paddle_poll(second) == CRISPEMBED_PADDLE_LIMIT &&
+                crispembed_paddle_poll(third) == CRISPEMBED_PADDLE_LIMIT,
+            "resume FIFO at exact image limits");
+    s = stats();
+    require(s.admitted_requests == 3 && s.cancelled == 1 && s.truncated == 2 && !s.eos && !s.active_requests &&
+                !s.active_pixels && !s.active_bytes && !s.active_tokens && !s.queued_requests,
+            "retired budgets released while callers retain results");
+    for (auto * r : { first, second, third }) crispembed_paddle_request_free(r);
+
+    for (bool byte_pressure : { false, true }) {
+        auto * a = byte_pressure ? submit(28, 4, 2) : submit(56, 1, 2);
+        auto * b = submit(28, 3, 2);
+        require(a && b && crispembed_paddle_step(batch) == 1 && crispembed_paddle_poll(a) == CRISPEMBED_PADDLE_LIMIT &&
+                    crispembed_paddle_poll(b) == CRISPEMBED_PADDLE_PENDING,
+                "defer on aggregate input cost");
+        require(crispembed_paddle_step(batch) == 0 && crispembed_paddle_poll(b) == CRISPEMBED_PADDLE_LIMIT,
+                "deferred head resumes");
+        crispembed_paddle_request_free(a);
+        crispembed_paddle_request_free(b);
+    }
+    require(stats().deferred_turns == 3, "distinct token, pixel and byte deferrals");
+
+    // The document parser stages twice the lane count before any step.
+    std::vector<crispembed_paddle_request *> staged;
+    for (int i = 0; i < 6; ++i) {
+        auto * request = submit(28, 3, 4);
+        require(request, "ingress independent of active budget");
+        staged.push_back(request);
+    }
+    require(crispembed_paddle_step(batch) == 6 && stats().active_tokens == 8 && stats().active_requests == 2,
+            "shared pair reaches all three active limits");
+    require(crispembed_paddle_cancel(staged.back()), "cancel deferred crop");
+    int turns = 0;
+    for (;;) {
+        int n = crispembed_paddle_step(batch);
+        require(n >= 0 && ++turns <= 12, "drain staged crops under pressure");
+        if (!n) break;
+    }
+    s = stats();
+    require(s.admitted_requests == 12 && s.truncated == 11 && s.cancelled == 1 && !s.queued_requests &&
+                !s.active_requests && crispembed_paddle_batch_stats(batch).peak_width == 2,
+            "staged completion and queued cancellation accounting");
+    for (auto * r : staged) crispembed_paddle_request_free(r);
+    // Valid ingress, but the synthetic model only has a 512-token context.
+    // A failed prefill must release its share of a mixed active batch.
+    const std::string too_long(1024, 'A');
+    first = crispembed_paddle_submit(batch, pixels.data(), 28, 28, 3, too_long.c_str(), 2);
+    second = submit(28, 3, 2);
+    require(first && second && crispembed_paddle_step(batch) == 0 &&
+                crispembed_paddle_poll(first) == CRISPEMBED_PADDLE_ERROR &&
+                crispembed_paddle_poll(second) == CRISPEMBED_PADDLE_LIMIT && stats().failed == 1 &&
+                !stats().active_requests && !stats().active_tokens,
+            "prefill failure releases budget independently");
+    crispembed_paddle_request_free(first);
+    crispembed_paddle_request_free(second);
+    first = submit(28, 3, 8);
+    second = submit(28, 3, 8);
+    require(first && second && crispembed_paddle_step(batch) == 2, "pending active and deferred requests");
+    crispembed_paddle_batch_free(batch);
+    for (auto * r : { first, second }) {
+        require(crispembed_paddle_poll(r) == CRISPEMBED_PADDLE_CANCELLED, "teardown retires requests");
+        crispembed_paddle_request_free(r);
+    }
+}
+
 void exercise_cancel_race() {
     fixture_file file;
     fixture(file.path.c_str(), true);
     auto * batch = crispembed_paddle_batch_init(file.path.c_str(), 1, 2);
     require(batch, "race model load");
+    const auto limits = crispembed_paddle_batch_admission(batch);
+    require(limits.pixel_limit == 64000000 && limits.byte_limit == (256u << 20) && limits.token_limit == 16384,
+            "default admission limits");
     sample job(28, 28, 2, "OCR:", 4);
     for (int i = 0; i < 8; ++i) {
         auto * survivor = job.submit(batch);
@@ -244,6 +363,10 @@ void exercise_cancel_race() {
                     "completed request lost output");
         }
         require(!crispembed_paddle_cancel(target), "terminal state changed twice");
+        const auto counts = crispembed_paddle_batch_admission(batch);
+        require(!counts.active_requests && !counts.queued_requests && counts.eos >= uint64_t(i + 1) &&
+                    counts.eos + counts.cancelled == counts.admitted_requests,
+                "cancellation and completion must release exactly once");
         crispembed_paddle_request_free(target);
         crispembed_paddle_request_free(survivor);
     }
@@ -323,21 +446,20 @@ void exercise(bool eos) {
 } // namespace
 
 static int crispembed_test_main(int argc, char ** argv) {
-#ifdef _WIN32
-    _putenv_s("CRISPEMBED_PADDLE_BATCH", "1");
-#else
-    setenv("CRISPEMBED_PADDLE_BATCH", "1", 1);
-#endif
     try {
-        if (argc == 3 && std::string(argv[1]) == "--write-fixture") {
+        set_variable("CRISPEMBED_PADDLE_BATCH", "1");
+        set_variable("CRISPEMBED_PADDLE_ADMISSION", "off");
+        if (argc == 3 &&
+            (std::string(argv[1]) == "--write-fixture" || std::string(argv[1]) == "--write-repeat-fixture")) {
             require(!std::filesystem::exists(argv[2]), "refusing to replace existing file");
-            fixture(argv[2], true);
+            fixture(argv[2], std::string(argv[1]) == "--write-fixture");
             return 0;
         }
-        require(argc == 1, "usage: test-paddle-sequence [--write-fixture FILE]");
+        require(argc == 1, "usage: test-paddle-sequence [--write-fixture FILE | --write-repeat-fixture FILE]");
         exercise(false);
         exercise(true);
         exercise_capacity();
+        exercise_admission();
         exercise_cancel_race();
         std::puts("Paddle VLM shared graph, scalar parity, EOS, cancellation and slot reuse passed");
         return 0;

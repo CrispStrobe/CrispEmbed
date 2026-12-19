@@ -21,8 +21,20 @@ typedef struct {
     int peak_width, peak_prefill_width;
 } crispembed_paddle_stats;
 
+// CRISPEMBED_PADDLE_ADMISSION=1 enables per-engine FIFO scheduling
+// with limits on active input pixels, input bytes and requested new tokens.
+// These reservations do not measure memory usage or recognition quality.
+typedef struct {
+    uint64_t pixel_limit, byte_limit, token_limit;
+    uint64_t active_requests, active_pixels, active_bytes, active_tokens;
+    uint64_t queued_requests, queued_pixels, queued_bytes, queued_tokens;
+    uint64_t admitted_requests, deferred_turns, oversized_requests;
+    uint64_t eos, truncated, cancelled, failed;
+} crispembed_paddle_admission_stats;
+
 // One engine per device. slots = 1..16. Input bytes and prompts are copied.
-// submit can run alongside step. NULL means invalid input, full queue, or error.
+// submit can run alongside step. NULL means invalid input, a request
+// exceeding an individual active limit, a full queue, or an error.
 // Queue limit: 2 * slots, 256 MiB of waiting pixels. Each request accepts
 // interleaved gray/RGB/RGBA, up to 64M pixels and 32768 per side, 1..8192
 // new tokens and a nonempty prompt of at most 4096 bytes.
@@ -34,6 +46,10 @@ CRISPEMBED_API crispembed_paddle_request * crispembed_paddle_submit(crispembed_p
 // One turn admits waiting requests, then evaluates the active decode batch.
 CRISPEMBED_API int crispembed_paddle_step(crispembed_paddle_batch *);
 CRISPEMBED_API crispembed_paddle_stats crispembed_paddle_batch_stats(const crispembed_paddle_batch *);
+// All zeros when disabled. Waiting requests have their own bounded queue.
+// Outcome counters include only admitted work. EOS counts terminal tokens,
+// never quality-approved pages. Truncation includes repetition guard stops.
+CRISPEMBED_API crispembed_paddle_admission_stats crispembed_paddle_batch_admission(const crispembed_paddle_batch *);
 CRISPEMBED_API const char * crispembed_paddle_batch_backend(const crispembed_paddle_batch *);
 // Do not race free with batch operations. Unfinished requests become cancelled.
 CRISPEMBED_API void crispembed_paddle_batch_free(crispembed_paddle_batch *);

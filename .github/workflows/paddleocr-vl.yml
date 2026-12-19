@@ -7,6 +7,12 @@ on:
       - 'src/qwen2vl_ocr.*'
       - 'src/paddle_*'
       - 'src/core/paddle_sequence.h'
+      - 'src/core/ocr_throughput_admission.h'
+      - 'examples/server/paddle_worker.h'
+      - 'examples/server/server.cpp'
+      - 'examples/server/openai_compat.h'
+      - 'tests/test_server_paddle*.py'
+      - 'tools/ocr-throughput/check_paddle_server.py'
       - 'src/pp_doclayout_v4*'
       - 'tests/test_paddle_*'
       - 'tests/paddle_document_run.cpp'
@@ -84,12 +90,16 @@ jobs:
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
           cmake --build build --target test-paddleocr-vl-stage-diff test-paddleocr-vl-run test-paddleocr-vl-diff test-no-repeat-ngram test-qwen2vl-owned-result \
             test-paddle-sequence test-paddle-batch-live test-paddle-document test-paddle-document-run \
-            test-pp-doclayout-v4-forward test-pp-doclayout-v4-postprocess -j4
+            test-pp-doclayout-v4-forward test-pp-doclayout-v4-postprocess crispembed-server test-server-load-control -j4
       - name: Weight-free controls
         run: |
           ./build/test-no-repeat-ngram
           ./build/test-qwen2vl-owned-result
           ./build/test-paddle-sequence
+          CRISPEMBED_KV_QUANT_QWEN2VL=f32 ./build/test-paddle-sequence
+          ./build/test-server-load-control
+          python tests/test_server_paddle.py build/crispembed-server build/test-paddle-sequence
+          python tools/ocr-throughput/check_paddle_server.py build/crispembed-server build/test-paddle-sequence
           ./build/test-paddle-document
           ./build/test-pp-doclayout-v4-postprocess
           ./build/test-pp-doclayout-v4-forward --preprocess
@@ -107,7 +117,10 @@ jobs:
 
       - name: Pinned layout and recognition, continuous vs scalar and one-slot document controls
         if: github.event_name == 'workflow_dispatch' && inputs.native_document_check
-        run: bash tools/check_paddle_document.sh build "$RUNNER_TEMP/paddle-check"
+        run: |
+          bash tools/check_paddle_document.sh build "$RUNNER_TEMP/paddle-check"
+          python tests/test_server_paddle_live.py build/crispembed-server "$RUNNER_TEMP/paddle-check/paddle.gguf" \
+            > "$RUNNER_TEMP/paddle-check/results/http.json"
       - uses: actions/upload-artifact@v4
         if: always() && github.event_name == 'workflow_dispatch' && inputs.native_document_check
         with:

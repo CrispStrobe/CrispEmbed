@@ -108,3 +108,21 @@ python tools/paddle_document_validate.py \
   structure in paired captures, and confidence differences above 0.002.
   A passing structural check alone establishes neither transcription accuracy
   nor a corpus throughput figure.
+
+## Resident C interface
+
+Include [paddle_document_api.h](../src/paddle_document_api.h) and require
+`crispembed_paddle_document_abi() == 1`. Build the `crispembed-shared` target
+for runtime loading. Both opt-in variables above must be active. A single
+`crispembed_paddle_document_init` creates the layout and recognition engines.
+Verify the model digests before loading and keep the files unchanged.
+
+Call `crispembed_paddle_document_parse` with exactly three bytes per pixel.
+Pass one page at a time per handle. Each non-null response owns an immutable
+UTF-8 JSON buffer with its own length and per-page graph counters. Inspect
+each block before accepting a page. An image-only layout has no verified
+recognition. A null result indicates a call failure. Use
+`crispembed_paddle_document_json_free` once per buffer, even for partial
+pages, and `crispembed_paddle_document_free` once for the idle engine.
+The [test CLI](../tests/paddle_document_run.cpp) exercises this API and reads
+the result after engine teardown.

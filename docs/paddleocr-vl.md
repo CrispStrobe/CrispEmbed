@@ -212,4 +212,5 @@ For the [document path](paddle-document.md), also enable
 covers text, formula, cancellation, reuse and table output. Run
 `bash tools/check_paddle_document.sh build NEW_DIR --require-gpu` on a GPU
 build to require observed GPU placement of shared decoder projections.
-The HTTP server still uses its existing scalar route.
+The [HTTP worker](paddle-server.md) can also serve the same native batch
+from one dedicated thread. The scalar route remains the default.

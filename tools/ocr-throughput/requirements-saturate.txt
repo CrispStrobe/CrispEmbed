@@ -1,0 +1,3 @@
+# Optional benchmark client (Apache-2.0); not part of CrispEmbed shipped runtime.
+# Pin the version used by the 2026-12-19 reference recipe.
+saturate==0.3.7

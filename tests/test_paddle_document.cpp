@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "paddle_document.h"
+#include "paddle_document_api.h"
 #include "core/json_value.h"
 #include "core/clean_exit.h"
 
@@ -43,6 +44,16 @@ recognition done(std::string s) {
 }
 
 void tests() {
+    check(crispembed_paddle_document_abi() == 1, "C ABI version");
+    check(!crispembed_paddle_document_init(nullptr, nullptr, 2, 4, 256, 0.5f, 0, 0), "null model");
+    check(!crispembed_paddle_document_init("layout", "model", 2, 17, 256, 0.5f, 0, 0), "invalid slots");
+    size_t size = 123;
+    check(!crispembed_paddle_document_parse(nullptr, rgb.data(), rgb.size(), width, height, &size) && size == 0,
+          "invalid context clears result size");
+    check(!crispembed_paddle_document_parse(nullptr, nullptr, 0, 0, 0, nullptr), "null output");
+    crispembed_paddle_document_free(nullptr);
+    crispembed_paddle_document_json_free(nullptr);
+
     for (size_t i = 0; i < rgb.size(); ++i) rgb[i] = uint8_t(i);
     auto raw = fixture({ 21, 14, 5, 6, 11, 3, 20, 15, 23 });
     // Move the document title before the table. Preserve image positions
