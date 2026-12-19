@@ -75,7 +75,11 @@ disallowed empty results, explicit prompt rejection and HTTP failures; it is
 **not** a quality-qualified page, and finish may be unknown. CER/WER does not
 cover failures: retain counts and compare class-specific raw records against
 gold. For chat, CrispEmbed reports decode steps as completion tokens and its
-stop indication is inferred from the token cap, not explicit EOS. No inferred
+stop indication is inferred from the token cap, not explicit EOS. Per-row
+`completion_evidence` labels that as `crispembed_step_cap_heuristic` (versus
+`server_reported` for other chat endpoints or `unavailable` for pipeline and
+failed responses); the summary counts each kind. None constitutes independent
+verification of EOS. No inferred
 numbers are supplied for absent counters. Full input references and class
 labels permit subsequent independent quality gates.
 

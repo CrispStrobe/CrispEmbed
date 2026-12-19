@@ -87,6 +87,11 @@ class Tests(unittest.TestCase):
         self.assertEqual((summary["succeeded"], summary["good"], summary["failed"]), (2, 1, 1))
         self.assertEqual(summary["truncated"], 1)
         self.assertEqual(summary["generated_tokens"], 4)
+        self.assertEqual(summary["completion_evidence_counts"], {"server_reported": 2, "unavailable": 1})
+        direct = b.decoded({"id": "test", "sha256": "test"}, {
+            "choices": [{"message": {"content": "text"}, "finish_reason": "stop"}],
+            "crispembed": {}}, type("Args", (), {"route": "chat"})())
+        self.assertEqual(direct["completion_evidence"], "crispembed_step_cap_heuristic")
         self.assertEqual(summary["quality"]["matched_reference_count"], 2)
         self.assertAlmostEqual(summary["quality"]["cer"], 0.2)
         self.assertEqual(summary["quality"]["wer"], 0.5)

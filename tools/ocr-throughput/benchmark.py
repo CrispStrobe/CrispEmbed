@@ -93,16 +93,18 @@ def decoded(row, body, args):
         extra = body.get("crispembed", {})
         prompt_applied = extra.get("prompt_applied")
         n_regions = None
+        evidence = "crispembed_step_cap_heuristic" if "crispembed" in body else "server_reported"
     else:
         text = body["text"]
         finish, tokens, prompt_applied = None, None, None
         n_regions = body.get("n_regions")
+        evidence = "unavailable"
     if not isinstance(text, str):
         raise ValueError("non-string OCR result")
     if tokens is not None and (type(tokens) is not int or tokens < 0):
         raise ValueError("invalid completion token count")
     return {"id": row["id"], "sha256": row["sha256"], "text": text,
-            "finish_reason": finish, "completion_tokens": tokens,
+            "finish_reason": finish, "completion_evidence": evidence, "completion_tokens": tokens,
             "prompt_applied": prompt_applied, "n_regions": n_regions,
             "empty": not text.strip(), "allow_empty": row.get("allow_empty", False),
             "truncated": finish == "length", "error": None,
@@ -112,7 +114,7 @@ def decoded(row, body, args):
 def failed(row, reason, status=None):
     return {"id": row["id"], "sha256": row["sha256"], "text": None,
             "error": reason, "http_status": status, "empty": False,
-            "truncated": False, "completion_tokens": None,
+            "truncated": False, "completion_tokens": None, "completion_evidence": "unavailable",
             "allow_empty": row.get("allow_empty", False)}
 
 
@@ -226,7 +228,7 @@ def execute_saturate(rows, args, emit, out):
     import pyarrow as pa
     schema = pa.schema([
         ("id", pa.string()), ("error", pa.string()), ("sha256", pa.string()),
-        ("text", pa.string()), ("finish_reason", pa.string()),
+        ("text", pa.string()), ("finish_reason", pa.string()), ("completion_evidence", pa.string()),
         ("completion_tokens", pa.int64()), ("prompt_applied", pa.bool_()),
         ("n_regions", pa.int64()), ("empty", pa.bool_()), ("allow_empty", pa.bool_()),
         ("truncated", pa.bool_()), ("regions", pa.null()),
@@ -297,10 +299,13 @@ def summarize(records, rows, elapsed):
     counts = dict(succeeded=0, failed=0, empty=0, truncated=0, good=0,
                   prompt_rejected=0, unknown_finish=0)
     latencies, tokens = [], []
+    completion_evidence_counts = {}
     char_errors = word_errors = ref_chars = ref_words = matched_refs = 0
     for result in records:
         ok = result.get("error") is None
         counts["succeeded" if ok else "failed"] += 1
+        evidence = result.get("completion_evidence", "unavailable")
+        completion_evidence_counts[evidence] = completion_evidence_counts.get(evidence, 0) + 1
         if ok:
             counts["empty"] += int(result["empty"])
             counts["truncated"] += int(result["truncated"])
@@ -326,7 +331,7 @@ def summarize(records, rows, elapsed):
                 generated_tokens_per_s=sum(tokens) / max(elapsed, 1e-9) if tokens else None,
                 completion_token_samples=len(tokens),
                 latency_ms={f"p{int(p*100)}": percentile(latencies, p) for p in (0.50, 0.95, 0.99)},
-                latency_sample_count=len(latencies),
+                latency_sample_count=len(latencies), completion_evidence_counts=completion_evidence_counts,
                 quality={"reference_count": len(refs), "matched_reference_count": matched_refs,
                          "char_errors": char_errors, "reference_chars": ref_chars,
                          "word_errors": word_errors, "reference_words": ref_words,
