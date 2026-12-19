@@ -1,0 +1,72 @@
+name: PP-DocLayoutV4 postprocessing foundation
+
+on:
+  pull_request:
+    paths:
+      - 'src/pp_doclayout_v4_postprocess.*'
+      - 'tests/test_pp_doclayout_v4_postprocess.cpp'
+      - 'tests/test_pp_doclayout_v4_upstream_replay.py'
+      - 'tools/pp_doclayout_v4_reference.py'
+      - '.github/workflows/pp-doclayout-v4.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/pp_doclayout_v4_postprocess.*'
+      - 'tests/test_pp_doclayout_v4_postprocess.cpp'
+      - 'tests/test_pp_doclayout_v4_upstream_replay.py'
+      - 'tools/pp_doclayout_v4_reference.py'
+      - '.github/workflows/pp-doclayout-v4.yml'
+  workflow_dispatch:
+    inputs:
+      model_check:
+        description: 'Run pinned original CPU inference and replay'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native no-weight controls
+        run: |
+          c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror \
+            src/pp_doclayout_v4_postprocess.cpp tests/test_pp_doclayout_v4_postprocess.cpp -o test-post
+          ./test-post
+          python3 -m py_compile tools/pp_doclayout_v4_reference.py
+  reference:
+    if: github.event_name == 'workflow_dispatch' && inputs.model_check
+    needs: controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned original-model environment
+        run: |
+          pip install torch==2.9.0 torchvision==0.24.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install 'transformers @ git+https://github.com/huggingface/transformers.git@be298fb8854d068d0f0eeeba29bbeedafb02b909' scipy pillow
+      - name: Capture raw original outputs and compare native postprocessor
+        run: |
+          c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror \
+            src/pp_doclayout_v4_postprocess.cpp tests/test_pp_doclayout_v4_postprocess.cpp -o test-post
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source.txt
+          pip freeze > evidence/packages.txt
+          SOURCE=$(python -c 'import inspect; from transformers import PPDocLayoutV4ImageProcessor; print(inspect.getfile(PPDocLayoutV4ImageProcessor))')
+          python tests/test_pp_doclayout_v4_upstream_replay.py --source "$SOURCE" --binary ./test-post
+          python tools/pp_doclayout_v4_reference.py --binary ./test-post --output evidence/capture \
+            --threads 2 --batch-size 2 tests/regression/images/cc0/commons_test_ocr_document.jpg \
+            tests/regression/images/cc0/receipt_historical.tif
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pp-doclayout-v4-original-and-replay
+          path: evidence
+          retention-days: 30

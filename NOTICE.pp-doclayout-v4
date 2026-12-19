@@ -1,0 +1,22 @@
+PP-DocLayoutV4 postprocessing in CrispEmbed
+=========================================
+
+The original CrispEmbed code remains MIT licensed. The PP-DocLayoutV4 C++
+postprocessing adaptation in src/pp_doclayout_v4_postprocess.{h,cpp}
+is licensed under Apache License, Version 2.0. Preserve this notice
+and models/licenses/apache-2.0/LICENSE when redistributing these portions.
+
+Upstream:
+Copyright 2026 The PaddlePaddle Team and The HuggingFace Inc. team.
+https://github.com/huggingface/transformers/blob/be298fb8854d068d0f0eeeba29bbeedafb02b909/src/transformers/models/pp_doclayout_v4/image_processing_pp_doclayout_v4.py
+
+Modified into dependency-free C++: explicit row-major tensor input,
+shape and finite checks, flattened top-k, quad geometry, graph
+cycle removal, topological order, component votes and rank mapping.
+Equal-score flat indices are explicitly ordered for reproducibility.
+
+The official PP-DocLayoutV4_safetensors model card also identifies the
+weights as Apache-2.0:
+https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_safetensors/tree/129c3f7aa406953441d56d443ac6883733d69f24
+
+No model weights are distributed or published in this foundation change.

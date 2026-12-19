@@ -44,6 +44,7 @@
 #include "core/gpu_backend_pref.h"
 #include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
+#include "core/qwen2vl_decode_policy.h"
 #include "gguf.h"
 #include "core/env_gate.h"
 #include "core/quant_f32_matmul.h"
@@ -3399,7 +3400,7 @@ static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, in
     ggml_set_input(kv_mask);
 
     // A graph input selects the cache row without changing any view offsets.
-    // The opt-in MinerU graph can therefore be allocated once per request.
+    // The opt-in persistent graph can therefore be allocated once per bucket.
     ggml_tensor * kv_index = nullptr;
     if (dynamic_kv_index) {
         kv_index = ggml_new_tensor_1d(g, GGML_TYPE_I64, 1);
@@ -3829,11 +3830,15 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     std::vector<float> logits_data(V);
 
     // One persistent decode graph per 256-token attention bucket (set_rows KV
-    // write at a graph-input row). Opt-in per profile; both keep the
+    // write at a graph-input row). Opt-in per profile; all keep the
     // rebuild-every-step path as the default.
+    const bool paddle_reuse = qwen2vl_decode_policy::paddle_reuse_decode_graph(
+        ctx.paddle_upstream_profile, backend_kv_ok && ctx.kvc.k && ctx.kvc.k->type == GGML_TYPE_F16,
+        core_env::on("CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH"));
     const bool reuse_decode =
         backend_kv_ok && ((ctx.is_mineru25_pro && core_env::on("CRISPEMBED_MINERU25_PRO_REUSE_DECODE_GRAPH")) ||
-                          (ctx.is_teleocr && core_env::on("CRISPEMBED_TELEOCR_REUSE_DECODE_GRAPH")));
+                          (ctx.is_teleocr && core_env::on("CRISPEMBED_TELEOCR_REUSE_DECODE_GRAPH")) || paddle_reuse);
+    int decode_graph_builds = 0;
     const bool bucket_attention = reuse_decode || (backend_kv_ok && ggml_is_quantized(ctx.kvc.k->type));
     struct decode_graph_owner {
         context & owner;
@@ -3930,6 +3935,7 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
                 g = ggml_init(ip);
                 if (!g) return false;
                 gf = build_decode_step_graph(ctx, g, n_kv, pos, attention_extent, reuse_decode);
+                ++decode_graph_builds;
                 if (reuse_decode) {
                     cached.g = g;
                     cached.gf = gf;
@@ -4045,6 +4051,8 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
 
     if (bench) {
         fprintf(stderr, "[qwen2vl-bench] decode_total: %lldms (%d steps)\n", decode_total_ms, decode_steps);
+        fprintf(stderr, "[qwen2vl-bench] decode_graphs: reuse=%d builds=%d steps=%d\n", reuse_decode ? 1 : 0,
+                decode_graph_builds, decode_steps);
         auto total_ms =
             std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t_gen_total)
                 .count();
@@ -4121,28 +4129,10 @@ struct qwen2vl_ocr_context {
     std::string prompt = "Describe this image.";
     std::vector<int32_t> prompt_ids; // cached tokenized prompt
     int max_tokens = 2048;
-    std::string last_result;
-    std::vector<float> char_confidences;
     std::unordered_set<int32_t> special_tokens;
-    std::vector<int32_t> last_prompt_ids;
-    std::vector<int32_t> last_completion_ids;
-    std::string last_raw_text;
-    int32_t last_grid[3] = { 0, 0, 0 };
-    int last_max_tokens = 0;
-    bool last_ok = false;
-    bool last_eos = false;
-    bool last_capped = false;
+    qwen2vl_ocr::owned_result last;
 
-    void clear_last() {
-        last_result.clear();
-        char_confidences.clear();
-        last_prompt_ids.clear();
-        last_completion_ids.clear();
-        last_raw_text.clear();
-        last_grid[0] = last_grid[1] = last_grid[2] = 0;
-        last_max_tokens = 0;
-        last_ok = last_eos = last_capped = false;
-    }
+    void clear_last() { last.clear(); }
 
     // Special token IDs (from GGUF metadata)
     int32_t im_start_id = 151644;
@@ -4333,9 +4323,14 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
     // llm_final_norm) - e.g. tools/ci-heavy/qwen3vl_stage_diff.py. The compare
     // code in this file was unreachable before: nothing ever set diff_ref_path.
     // Verbosity 2 also enables the mRoPE position comparison.
-    if (const char * nr =
-            ctx->inner.is_mineru25_pro ? nullptr : core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")) {
-        if (*nr) ctx->inner.no_repeat_ngram = atoi(nr);
+    // Current PaddleOCR-VL profile uses upstream greedy decoding. The legacy
+    // trigram ban corrupts legitimate repeated OCR text (receipt rows and
+    // Japanese line endings); existing non-profile GGUFs keep their defaults.
+    // MinerU's pinned decoding contract remains independent.
+    if (!ctx->inner.is_mineru25_pro) {
+        ctx->inner.no_repeat_ngram =
+            qwen2vl_decode_policy::no_repeat_ngram(ctx->inner.no_repeat_ngram, ctx->inner.paddle_upstream_profile,
+                                                   core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM"));
     }
     if (const char * ref = getenv("CRISPEMBED_QWEN2VL_REF")) {
         if (*ref) {
@@ -4792,9 +4787,9 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
         }
         max_tokens = max_tokens == 0 ? available : max_tokens;
     }
-    ctx->last_prompt_ids = token_ids;
-    ctx->last_max_tokens = max_tokens;
-    if (grid_thw) std::copy_n(grid_thw, 3, ctx->last_grid);
+    ctx->last.prompt_ids = token_ids;
+    ctx->last.max_tokens = max_tokens;
+    if (grid_thw) std::copy_n(grid_thw, 3, ctx->last.grid);
 #ifdef CRISPEMBED_TELEOCR_TESTING
     if (ctx->inner.observer) {
         std::vector<float> ids(token_ids.begin(), token_ids.end());
@@ -4836,16 +4831,16 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
     }
 #endif
 
-    ctx->char_confidences = std::move(gen.token_confidences);
-    ctx->last_completion_ids = gen.token_ids;
-    ctx->last_eos =
+    ctx->last.confidences = std::move(gen.token_confidences);
+    ctx->last.completion_ids = gen.token_ids;
+    ctx->last.eos =
         !gen.token_ids.empty() && (ctx->inner.is_mineru25_pro ? mineru25_profile::is_eos(gen.token_ids.back())
                                                               : gen.token_ids.back() == ctx->inner.eos_token_id);
-    ctx->last_capped = !ctx->last_eos && int(gen.token_ids.size()) >= max_tokens;
+    ctx->last.capped = !ctx->last.eos && int(gen.token_ids.size()) >= max_tokens;
     if (ctx->has_tokenizer) {
-        ctx->last_raw_text = ctx->is_paddleocr ? spm_decode(gen.token_ids, ctx->tokenizer.get_vocab())
+        ctx->last.raw_text = ctx->is_paddleocr ? spm_decode(gen.token_ids, ctx->tokenizer.get_vocab())
                                                : gpt2_bpe_decode(gen.token_ids, ctx->tokenizer.get_vocab());
-        if (ctx->inner.is_mineru25_pro) ctx->last_raw_text = mineru25_profile::replace_invalid_utf8(ctx->last_raw_text);
+        if (ctx->inner.is_mineru25_pro) ctx->last.raw_text = mineru25_profile::replace_invalid_utf8(ctx->last.raw_text);
     }
 
     // 4. Decode token IDs to text (strip EOS/special tokens first)
@@ -4862,32 +4857,32 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
         decode_ids.push_back(id);
     }
     if (ctx->has_tokenizer) {
-        ctx->last_result = ctx->is_paddleocr ? spm_decode(decode_ids, ctx->tokenizer.get_vocab())
-                                             : gpt2_bpe_decode(decode_ids, ctx->tokenizer.get_vocab());
+        ctx->last.text = ctx->is_paddleocr ? spm_decode(decode_ids, ctx->tokenizer.get_vocab())
+                                           : gpt2_bpe_decode(decode_ids, ctx->tokenizer.get_vocab());
     } else {
         // Fallback: raw token IDs as comma-separated string
-        ctx->last_result.clear();
+        ctx->last.text.clear();
         for (size_t i = 0; i < decode_ids.size(); i++) {
-            if (i > 0) ctx->last_result += ",";
-            ctx->last_result += std::to_string(decode_ids[i]);
+            if (i > 0) ctx->last.text += ",";
+            ctx->last.text += std::to_string(decode_ids[i]);
         }
     }
 
-    if (ctx->inner.is_mineru25_pro) ctx->last_result = mineru25_profile::replace_invalid_utf8(ctx->last_result);
+    if (ctx->inner.is_mineru25_pro) ctx->last.text = mineru25_profile::replace_invalid_utf8(ctx->last.text);
 
     // Strip Qwen3 <think>...</think> blocks (nothink fine-tunes emit empty
     // thinking tags; regular Qwen3 models may emit actual thinking content).
     if (!ctx->inner.is_teleocr && !ctx->inner.is_mineru25_pro) {
-        size_t think_start = ctx->last_result.find("<think>");
+        size_t think_start = ctx->last.text.find("<think>");
         if (think_start != std::string::npos) {
-            size_t think_end = ctx->last_result.find("</think>", think_start);
+            size_t think_end = ctx->last.text.find("</think>", think_start);
             if (think_end != std::string::npos) {
                 think_end += 8; // len("</think>")
                 // Skip whitespace after </think>
-                while (think_end < ctx->last_result.size() &&
-                       (ctx->last_result[think_end] == '\n' || ctx->last_result[think_end] == ' '))
+                while (think_end < ctx->last.text.size() &&
+                       (ctx->last.text[think_end] == '\n' || ctx->last.text[think_end] == ' '))
                     think_end++;
-                ctx->last_result.erase(think_start, think_end - think_start);
+                ctx->last.text.erase(think_start, think_end - think_start);
             }
         }
     }
@@ -4896,7 +4891,7 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
     // document text is what OCR callers want, so strip the block by default;
     // CRISPEMBED_OLMOCR_RAW=1 keeps the full model output.
     if (ctx->is_olmocr && !core_env::on("CRISPEMBED_OLMOCR_RAW")) {
-        std::string & r = ctx->last_result;
+        std::string & r = ctx->last.text;
         size_t p = r.find_first_not_of(" \n\t");
         if (p != std::string::npos && r.compare(p, 3, "---") == 0) {
             size_t body = std::string::npos;
@@ -4923,9 +4918,9 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
     }
     stage_ms("decode_text");
 
-    ctx->last_ok = true;
-    if (out_len) *out_len = (int)ctx->last_result.size();
-    return ctx->last_result.c_str();
+    ctx->last.ok = true;
+    if (out_len) *out_len = (int)ctx->last.text.size();
+    return ctx->last.text.c_str();
 }
 
 static const char * run_pipeline(qwen2vl_ocr_context * ctx, const image_preproc::result & pp, int * out_len) {
@@ -5139,12 +5134,12 @@ const char * qwen2vl_ocr_recognize(qwen2vl_ocr_context * ctx, const float * pixe
 }
 
 const float * qwen2vl_ocr_confidences(const qwen2vl_ocr_context * ctx, int * n_tokens) {
-    if (!ctx || ctx->char_confidences.empty()) {
+    if (!ctx || ctx->last.confidences.empty()) {
         if (n_tokens) *n_tokens = 0;
         return nullptr;
     }
-    if (n_tokens) *n_tokens = (int)ctx->char_confidences.size();
-    return ctx->char_confidences.data();
+    if (n_tokens) *n_tokens = (int)ctx->last.confidences.size();
+    return ctx->last.confidences.data();
 }
 
 int qwen2vl_ocr_is_mineru(const qwen2vl_ocr_context * ctx) {
@@ -5152,38 +5147,43 @@ int qwen2vl_ocr_is_mineru(const qwen2vl_ocr_context * ctx) {
 }
 
 int qwen2vl_ocr_last_ok(const qwen2vl_ocr_context * ctx) {
-    return ctx && ctx->last_ok;
+    return ctx && ctx->last.ok;
 }
 
 const int32_t * qwen2vl_ocr_completion_ids(const qwen2vl_ocr_context * ctx, int * count) {
-    if (count) *count = ctx ? int(ctx->last_completion_ids.size()) : 0;
-    return ctx && !ctx->last_completion_ids.empty() ? ctx->last_completion_ids.data() : nullptr;
+    if (count) *count = ctx ? int(ctx->last.completion_ids.size()) : 0;
+    return ctx && !ctx->last.completion_ids.empty() ? ctx->last.completion_ids.data() : nullptr;
 }
 
 const int32_t * qwen2vl_ocr_prompt_ids(const qwen2vl_ocr_context * ctx, int * count) {
-    if (count) *count = ctx ? int(ctx->last_prompt_ids.size()) : 0;
-    return ctx && !ctx->last_prompt_ids.empty() ? ctx->last_prompt_ids.data() : nullptr;
+    if (count) *count = ctx ? int(ctx->last.prompt_ids.size()) : 0;
+    return ctx && !ctx->last.prompt_ids.empty() ? ctx->last.prompt_ids.data() : nullptr;
 }
 
 const char * qwen2vl_ocr_raw_text(const qwen2vl_ocr_context * ctx) {
-    return ctx ? ctx->last_raw_text.c_str() : nullptr;
+    return ctx ? ctx->last.raw_text.c_str() : nullptr;
 }
 int qwen2vl_ocr_stopped_eos(const qwen2vl_ocr_context * ctx) {
-    return ctx && ctx->last_eos;
+    return ctx && ctx->last.eos;
 }
 int qwen2vl_ocr_capped(const qwen2vl_ocr_context * ctx) {
-    return ctx && ctx->last_capped;
+    return ctx && ctx->last.capped;
 }
 const int32_t * qwen2vl_ocr_grid_thw(const qwen2vl_ocr_context * ctx) {
-    return ctx ? ctx->last_grid : nullptr;
+    return ctx ? ctx->last.grid : nullptr;
 }
 int qwen2vl_ocr_effective_max_tokens(const qwen2vl_ocr_context * ctx) {
-    return ctx ? ctx->last_max_tokens : 0;
+    return ctx ? ctx->last.max_tokens : 0;
 }
 
 float qwen2vl_ocr_mean_confidence(const qwen2vl_ocr_context * ctx) {
-    if (!ctx || ctx->char_confidences.empty()) return 0.0f;
-    double sum = 0;
-    for (float c : ctx->char_confidences) sum += c;
-    return (float)(sum / ctx->char_confidences.size());
+    return ctx ? ctx->last.mean_confidence() : 0.0f;
+}
+
+bool qwen2vl_ocr_recognize_owned(qwen2vl_ocr_context * ctx, const uint8_t * pixels, int width, int height, int channels,
+                                 qwen2vl_ocr::owned_result & result) {
+    // A copied result is valid only for the just-completed call. Do not copy
+    // partial output from a failed allocation, unsupported image, or request.
+    const char * text = qwen2vl_ocr_recognize_raw(ctx, pixels, width, height, channels, nullptr);
+    return qwen2vl_ocr::copy_owned_result(text && ctx ? &ctx->last : nullptr, result);
 }

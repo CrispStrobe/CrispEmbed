@@ -10,6 +10,7 @@
 // "FinlandFinland..." into the 1024-token cap; the reference contract
 // generates with no_repeat_ngram_size=20).
 #include "core/no_repeat_ngram.h"
+#include "core/qwen2vl_decode_policy.h"
 #include "core/clean_exit.h"
 
 #include <cstdio>
@@ -58,6 +59,37 @@ static int crispembed_test_main() {
         expect_eq(argmax_no_repeat_ngram(l5.data(), V, h, 3), 5, "non-banned top unaffected");
         // ngram=4 (suffix [3,1,2] never occurred before): no ban.
         expect_eq(argmax_no_repeat_ngram(l.data(), V, h, 4), 3, "longer ngram no match no ban");
+    }
+
+    // Profile selection: PaddleOCR-VL 1.5+ upstream-profile checkpoints retain
+    // legitimate repeated text. Non-profile checkpoints and explicit override
+    // values keep their existing behavior. The repeated trio models a line
+    // ending after an identical phrase (as in the Japanese OCR fixture).
+    {
+        using qwen2vl_decode_policy::no_repeat_ngram;
+        const std::vector<int32_t> h = { 1, 2, 3, 1, 2 };
+        auto l = favor(V, 3);
+        expect_eq(no_repeat_ngram(3, true, nullptr), 0, "Paddle upstream profile is greedy");
+        expect_eq(no_repeat_ngram(3, true, ""), 0, "empty override preserves profile");
+        expect_eq(no_repeat_ngram(3, false, nullptr), 3, "legacy retains ngram 3");
+        expect_eq(no_repeat_ngram(0, false, nullptr), 0, "other greedy profiles unchanged");
+        expect_eq(no_repeat_ngram(3, true, "3"), 3, "explicit legacy guard wins");
+        expect_eq(no_repeat_ngram(3, true, "8"), 8, "explicit ngram 8 wins");
+        expect_eq(no_repeat_ngram(3, false, "0"), 0, "explicit greedy override wins");
+        expect_eq(argmax_no_repeat_ngram(l.data(), V, h, no_repeat_ngram(3, true, nullptr)), 3,
+                  "upstream profile preserves repeated OCR line ending");
+        expect_eq(argmax_no_repeat_ngram(l.data(), V, h, no_repeat_ngram(3, true, "3")), 4,
+                  "legacy opt-out reproduces the suppression");
+    }
+
+    // The persistent decode graph candidate cannot activate on an ordinary
+    // legacy checkpoint, unsupported KV cache, or with the opt-in unset.
+    {
+        using qwen2vl_decode_policy::paddle_reuse_decode_graph;
+        expect_eq(paddle_reuse_decode_graph(true, true, true), 1, "profile F16 cache gate opt-in");
+        expect_eq(paddle_reuse_decode_graph(true, true, false), 0, "graph gate default off");
+        expect_eq(paddle_reuse_decode_graph(false, true, true), 0, "legacy graph unaffected");
+        expect_eq(paddle_reuse_decode_graph(true, false, true), 0, "unsupported cache stays baseline");
     }
 
     // Multiple occurrences ban multiple continuations.
