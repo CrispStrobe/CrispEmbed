@@ -96,6 +96,11 @@ shared experts are the sensitive part of the decoder (cf. `shx` alone).
 |---|---|---|---|---|---|---|
 | `unlimited_ocr2_q4k_v1` (smallest above the bar) | q4kne | 2,074 | 3,397 (-39%) | 0.9512 (german) | 0.9443 (receipt) | 3/4 |
 | `unlimited_ocr2_q4k_shared8_v1` (recommended) | q4kns | 2,189 | 3,397 (-36%) | 0.9634 (receipt) | 0.9540 (paragraphs) | 4/4 |
+| `unlimited_ocr2_q8_shared16_vision16_v1` (current-runtime candidate, 19 Dec) | q8sh16_vall16 | 3,817 | 3,397 (+12%) | 0.9853 (table) | 0.9766 (receipt) | 4/4 |
+
+The Q8 row is measured on the current runtime (source `6759193f3`; Round 5 below) and remains
+unpublished. The Q4 rows above retain their 3 November measurements; current-runtime Q4 re-scores
+are in Round 4.
 
 Both: base `q4_k` from the published F16; routed expert gate/up, decoder attention and
 the small DASH/index projections Q4_K; expert `ffn_down` and the dense layer-0 `ffn_down`
@@ -135,8 +140,8 @@ v1 (commit `a65b3b3c`) and v2 (`a44590b7`); receipts `q4k-sweep/kaggle-cuda-v1`,
 | q4kne = `v1` | 2074 | 0.9443 (receipt) | 0/4 | 3/4 |
 
 The CUDA backend alone costs about 0.02 (F16 on CUDA 0.9789 against CPU F16). Q8_0 on CUDA
-is **below the 0.97 Q8_0 bar** (0.9555; CPU 0.9739): TODO, a Q8_0 recipe for CUDA (e.g.
-shared experts / attention F16) before the published Q8_0 is claimed qualified on CUDA.
+is **below the 0.97 Q8_0 bar** in this early sweep (0.9555; CPU 0.9739); Round 3 and Round 5
+later add recipes that clear 0.97 on both devices, while the published Q8_0 was not re-scored.
 (`q8` is quantized from the published F16 with `c.pos_embed` F16, so it is not
 byte-identical to the published F32-sourced Q8_0; the published file was not re-scored.)
 
@@ -206,3 +211,50 @@ byte-identical and decodes the same box-stripped text (4/4). The card and alias 
 default runtime (0.9320 CPU / 0.9291 CUDA), with the F16-vision path's 0.9634 / 0.9540 as the historical figure.
 A better 4-bit candidate would keep the SAM/CLIP block matrices above Q4 (the `sam`/`clip` round-1 arms showed
 SAM is the most Q4-sensitive group).
+
+## Round 5: current-runtime vision/high-precision candidates (19 December 2026)
+
+Source `6759193f3`; portable CPU build (`GGML_NATIVE=OFF`, `CRISPEMBED_NATIVE=OFF`, 4 threads);
+CPU kernel `crispembed-uocr2-q4k-v5-cpu` and CUDA T4 kernel
+`crispembed-uocr2-q4k-v5-cuda` (CUDA arch 75). The CPU F16 reference reproduced the
+original IDs 4/4 and the CUDA F16 control decoded 4/4; receipts are
+[CUDA summary](../tests/results/unlimited-ocr2/q4k-sweep/kaggle-cuda-v5/summary.md) and
+[CPU summary](../tests/results/unlimited-ocr2/q4k-sweep/kaggle-cpu-v5/summary.md). GGUF bytes were
+not retained (`KEEP` empty); file sizes and per-tensor type censuses are in the receipts.
+
+### Q4_K family (CUDA screen; CPU leg only for the CUDA-passing candidate)
+
+| recipe | MiB | CUDA final cos min (case) | CPU final cos min (case) | Free IDs exact / text = F16 / max box delta | Result |
+|---|---:|---|---|---|---|
+| q4kns | 2,188.6 | 0.9291 (german) | - | - | below CUDA 0.94 |
+| q4kns_sam16 | 2,264.6 | 0.9265 (german) | - | - | below CUDA 0.94 |
+| q4kns_clip16 | 2,458.6 | 0.9282 (german) | - | - | below CUDA 0.94 |
+| q4kns_vboth16 | 2,534.6 | 0.9254 (german) | - | 0/4 / 4/4 / 3 px | below CUDA 0.94 |
+| q4kns_vall16 | 2,540.6 | 0.9467 (table) | **0.9223 (german)** | 0/4 / 4/4 / 2 px | CUDA passes, CPU fails 0.94 |
+| q4kns_vallproj16 | 2,543.0 | 0.9266 (german) | - | - | below CUDA 0.94 |
+
+No v5 Q4_K candidate clears 0.94 on both devices. `q4kns_vall16` (Q4_K shared8 plus all vision
+`v.*=f16`, `c.*=f16`, 2,667,322,560 quantizer bytes) clears CUDA at 0.9467 but is 0.9223 on
+portable CPU (wall 119 s CUDA / 1,426 s CPU; free text equal with boxes stripped 4/4, box deltas
+≤2 px, no exact IDs). It is recorded as a negative candidate, not a policy.
+
+### Q8_0 family
+
+| recipe | MiB | CUDA final cos min (case) | CPU final cos min (case) | Free IDs exact / text = F16 / max box delta | Result |
+|---|---:|---|---|---|---|
+| q8_vboth16 | 3,743.4 | 0.9723 (receipt) | 0.9708 (paragraphs) | not measured (forced only) | clears both bars narrowly; no free-run transcript |
+| q8sh16_vboth16 | 3,811.0 | 0.9723 (receipt) | - | 0/4 / 4/4 / 3 px | CUDA clears; CPU not run |
+| **q8sh16_vall16** | **3,817.1** | **0.9766 (receipt)** | **0.9853 (table)** | **1/4 / 4/4 / 3 px** | **selected** |
+
+`q8sh16_vall16` (base `q8_0`, shared experts F16, all vision/projector `v.*=f16`, `c.*=f16`;
+4,002,527,360 bytes, census Q8_0 146 / F16 593) clears the 0.97 bar on both devices with the
+widest CPU margin. Free-running decoding is exact on `paragraphs`; `table` first differs at
+token 7, `receipt` at 131 and `german` at 4, all resulting in box-coordinate differences only
+(body text equals F16 on 4/4, boxes ≤3 px, every case reaches EOS). Wall: 125 s CUDA / 1,449 s
+CPU forced+free. It is added as the opt-in named policy
+`CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY=unlimited_ocr2_q8_shared16_vision16_v1` (base `q8_0`,
+rules equal the measured recipe; test `tests/test_unlimited_ocr2_quant_policy.py`); the quantizer
+refuses other models/base types and stamps `unlimited_ocr.quantization.policy`. `q8_vboth16`
+also clears both numerical bars but is smaller only by 74 MiB and lacks free-run evidence or a
+CPU margin (0.9708 vs 0.97), so it remains a candidate rather than a named policy. No published
+artifact, alias, default, recipe or app pin changes; the published Q8_0 was not re-scored.

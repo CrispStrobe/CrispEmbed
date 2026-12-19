@@ -150,6 +150,19 @@
     },
     "equivalent_to": "q4kns"
   },
+  "unlimited_ocr2_q8_shared16_vision16_v1": {
+    "type": "q8_0",
+    "rules": [
+      "c.pos_embed=f16",
+      "l.blk.*.shared_exp.*=f16",
+      "v.*=f16",
+      "c.*=f16"
+    ],
+    "env": {
+      "CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY": "unlimited_ocr2_q8_shared16_vision16_v1"
+    },
+    "equivalent_to": "q8sh16_vall16"
+  },
   "q8sh16": {
     "type": "q8_0",
     "rules": [

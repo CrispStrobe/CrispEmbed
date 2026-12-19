@@ -1,3 +1,7 @@
+## 19 December 2026 — Unlimited-OCR-2 current-runtime recipe sweep
+
+Hosted portable CPU and Tesla T4 CUDA sweeps at `6759193f3` ([CUDA summary](tests/results/unlimited-ocr2/q4k-sweep/kaggle-cuda-v5/summary.md), [CPU summary](tests/results/unlimited-ocr2/q4k-sweep/kaggle-cpu-v5/summary.md)) tested vision/high-precision Q8_0 and Q4_K candidates. `q8sh16_vall16` (base `q8_0`, shared experts F16, all vision/projector F16; 3,817.1 MiB) clears the Q8_0 bar on both devices (CPU min cosine 0.9853 `table`, CUDA 0.9766 `receipt`) with box-stripped text equal to F16 4/4, EOS 4/4, free IDs exact 1/4 (`paragraphs`) and box deltas ≤3 px; it is added as the opt-in policy `unlimited_ocr2_q8_shared16_vision16_v1` (defaults, aliases, published artifacts and app pins unchanged). `q8_vboth16` clears the bars numerically (CPU 0.9708, CUDA 0.9723) but has no free-run transcript; `q4kns_vall16` clears CUDA (0.9467) but fails the Q4_K bar on CPU (0.9223), and every other v5 Q4_K arm is below the CUDA bar. No Q4 policy was added; the published Q4_K_MIX/Q8_0 files were not re-scored or republished.
+
 ## 19 December 2026 — Unified ggml Vulkan A/B
 
 - Checked out `CrispStrobe/ggml feat/unified-crispstrobe-ops` at `e2ce8d48ffee6238a5e6f60628f6ccc64c19596a` in a test clone; `ggml-vulkan` built cleanly. Test-only compilation of CrispEmbed against this branch required porting removed/renamed APIs (`ggml_mul_mat_set_prec`/`ggml_flash_attn_ext_set_prec` → `ggml_prec_set_acc`, `ggml_add1` → `ggml_add`, `GGML_PREC_DEFAULT` → `GGML_PREC_UNDEFINED`).

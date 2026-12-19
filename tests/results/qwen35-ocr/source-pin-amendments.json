@@ -510,6 +510,15 @@
             "ad3d2aedcc4d97b86e0ef0ad433998aada35c2ba Prepare closed native-HF weighted Q4KM-style Q6-head recipe [skip ci]"
           ],
           "reason": "Additive default-off InternVL2 named quantizer policies (a950c716c, 0089cf530) behind CRISPEMBED_QUANTIZE_INTERNVL2_POLICY, guarded to internvl2 sources and base type. Existing qwen35_ocr policy, legacy default quantizer output and rule evaluation are unchanged; frozen receipts are not rewritten."
+        },
+        {
+          "from_sha256": "fd97e7915569cf0af494c20094b252b6eee602b257442e2cc6e02798e3441ae4",
+          "to_sha256": "153278e3da327d57f6682487c3a0e7c4f6c712dd079ffe1797579eaaa5267892",
+          "to_blob": "14651412824fe44e1bdb6f4b889fbc09d8adb186",
+          "recorded_at_commit": "4f33ca85e421a2b1632457c53a5a056e243b39c8",
+          "recorded": "2026-12-19",
+          "changed_by": [],
+          "reason": "Additive opt-in Unlimited-OCR-2 Q8_0 named policy (q8sh16_vall16 / unlimited_ocr2_q8_shared16_vision16_v1) behind CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY, guarded to unlimited_ocr variant-2 sources and the q8_0 base type. Existing quantizer policies, default quantizer output, qwen35_ocr policy and frozen receipts are unchanged."
         }
       ]
     }
