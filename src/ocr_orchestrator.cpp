@@ -550,6 +550,25 @@ static std::string clean_to_temp(context * ctx, const cleanup_profile & cp, cons
     return out_path;
 }
 
+// Deskew only, in colour: writes the rotated page to a temp PNG and returns
+// its path, or "" when the consensus detector confirms no skew (the stage then
+// reads the untouched original). Used where full cleanup is a deviation.
+static std::string deskew_to_temp(const char * src, float max_angle) {
+    int w = 0, h = 0, c = 0;
+    unsigned char * d = stbi_load(src, &w, &h, &c, 3);
+    if (!d) return "";
+    uint8_t * rot = nullptr;
+    int rw = 0, rh = 0;
+    std::string out_path;
+    if (scan_cleanup_deskew_rgb(d, w, h, 3, max_angle, &rot, &rw, &rh) == 0 && rot) {
+        out_path = temp_png_path();
+        if (stbi_write_png(out_path.c_str(), rw, rh, 3, rot, rw * 3) == 0) out_path.clear();
+        scan_cleanup_free_image(rot);
+    }
+    stbi_image_free(d);
+    return out_path;
+}
+
 // Wrap a single-shot VLM engine's whole-image text as one region covering the
 // full image. VLMs don't expose per-region confidence, so use 1.0.
 static std::vector<ocr_pipeline::ocr_result> wrap_fulltext(const char * text, int w, int h,
@@ -2692,6 +2711,7 @@ result run_file(context * ctx, const char * image_path) {
         auto t_stage = std::chrono::steady_clock::now();
         const bool raw_stage = s.eng == engine::dbnet_trocr || s.eng == engine::surya;
         cleanup_profile stage_cleanup = s.cleanup;
+        bool ppocrv6_deskew = false;
         if ((s.eng == engine::tesseract || s.eng == engine::tesseract_fraktur) &&
             core_env::explicitly_off("CRISPEMBED_TESSERACT_PAGESEG_CLEANUP")) {
             // UNBUNDLED 2026-08-07 (pageseg round 4). The skip used to be
@@ -2742,7 +2762,15 @@ result run_file(context * ctx, const char * image_path) {
             // (german_official_print 0.0486 -> 0.0535, receipt_historical
             // 0.0260 -> 0.0273). CRISPEMBED_PPOCRV6_CLEANUP=1 restores the
             // old behaviour.
-            if (verbose) fprintf(stderr, "ocr_orchestrator: ppocrv6 stage skips destructive cleanup\n");
+            //
+            // Deskew alone is kept: it is geometric, keeps colour, never
+            // touches stroke pixels, and only rotates when the consensus
+            // detector confirms a skew (unskewed pages pass through untouched).
+            // CRISPEMBED_PPOCRV6_DESKEW=0 runs on the raw page.
+            ppocrv6_deskew = stage_cleanup.params.deskew && !core_env::explicitly_off("CRISPEMBED_PPOCRV6_DESKEW");
+            if (verbose)
+                fprintf(stderr, "ocr_orchestrator: ppocrv6 stage skips destructive cleanup%s\n",
+                        ppocrv6_deskew ? " (deskew only)" : "");
             stage_cleanup.enabled = false;
             stage_cleanup.denoise = false;
         }
@@ -2762,6 +2790,7 @@ result run_file(context * ctx, const char * image_path) {
             raw_stage && clean_to_pixels(ctx, stage_cleanup, effective_path, cleaned_pixels, &cleaned_w, &cleaned_h);
         std::string tmp;
         if (!cleaned_in_memory) tmp = clean_to_temp(ctx, stage_cleanup, effective_path);
+        if (tmp.empty() && ppocrv6_deskew) tmp = deskew_to_temp(effective_path, stage_cleanup.params.deskew_max_angle);
         const char * ocr_path = tmp.empty() ? effective_path : tmp.c_str();
 
         // Pre-load image once for VLM engines (avoids redundant stbi_load

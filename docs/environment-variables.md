@@ -70,6 +70,7 @@ inventory: *production default (opt-out)*, *default-off experimental / opt-in*,
 | `CRISPEMBED_FORCE_CPU` | unset | Force the CPU backend for the main embedding context (also honoured by GLiNER). |
 | `CRISPEMBED_SHARED_GPU_BACKEND` | off | Share one GPU backend between contexts. |
 | `CRISPEMBED_GPU_PREF_CPU_LEGACY` | unset | Restore the legacy CPU-preference rule for GPU backend selection. |
+| `CRISPEMBED_GPU_DEVICE` | unset | Pick the GPU device by name (`Vulkan1`, `CUDA0`, case-insensitive) or by zero-based index over the registered GPU/iGPU devices. Unset: a discrete GPU wins over an integrated one, then the device with the most memory. `GGML_VK_VISIBLE_DEVICES` still limits which Vulkan devices exist. |
 | `CRISPEMBED_METAL_RESIDENCY`, `CRISPEMBED_METAL_PIPELINE_CACHE_MAX_MB` | unset | Metal residency-set and pipeline-cache tuning. |
 | `CRISPEMBED_CONV2D_GEMM`, `CRISPEMBED_CONV2D_MK`, `CRISPEMBED_CONV2D_THREADS`, `CRISPEMBED_CONV1X1_FAST`, `CRISPEMBED_CONVDW_FAST` | unset | Shared CPU convolution kernels (`src/core/cpu_ops.h`): GEMM path, micro-kernel, thread count. |
 | `CRISPEMBED_RAM_GUARD`, `CRISPEMBED_RAM_GUARD_AVAILABLE_MB` | unset | Pre-load memory guard mode and the available-memory override. |
@@ -442,6 +443,13 @@ backend, and Tesseract-LSTM has its own recode/DAWG/page-segmentation gates
 (see `CLAUDE.md`). Legacy non-prefixed `<ENGINE>_FORCE_CPU` and `*_DEBUG`
 switches are listed at the end of the inventory.
 
+### PP-OCRv6 and DB text detection
+
+| Variable | Default | Effect |
+|---|---|---|
+| `CRISPEMBED_PPOCRV6_DESKEW` | on | In the stage pipeline, PP-OCRv6 skips the destructive scan cleanup but keeps a colour-preserving deskew that only rotates when the consensus detector confirms a skew. `0` runs PP-OCRv6 on the raw page. `CRISPEMBED_PPOCRV6_CLEANUP=1` still restores the full cleanup chain. |
+| `CRISPEMBED_OCR_DETECT_AXIS_BOXES` | off | A/B switch: `1` restores the old fast-score DB postprocess boxes (axis-aligned extent at angle 0) instead of the minimum-area rotated rectangle of each component's boundary. |
+
 ## Image restoration
 
 `CRISPEMBED_DAT_POSITIVE_TILE_BLEND=1` enables an experimental DAT tiled-blend
@@ -508,7 +516,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-562 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+565 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -636,6 +644,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_ENCODER_PACK_MAXTOK` | value | unset | int | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_FOO_REF` | value | unset | path | tuning / config | `src/core/env_value.h` | if (const char * ref = core_env::value("CRISPEMBED_FOO_REF")) { ... } |
 | `CRISPEMBED_GGUF_REPARSE` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
+| `CRISPEMBED_GPU_DEVICE` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_GPU_PREF_CPU_LEGACY` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_IMAGE_FORMAT` | value | unset | string | tuning / config | `src/core/image_out.h` |  |
 | `CRISPEMBED_INIT_BENCH` | on | off | bool | debug | `src/core/init_bench.h` | Shared value-parsed semantics (set and not "0" => on); see core/env_gate.h. |
@@ -1277,6 +1286,7 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_DBNET_DECONV_MATMUL` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` | (issue #25); mul_mat is the GEMM it is good at. Same math, so the default path is untouched and both stay selectable for A/B. |
+| `CRISPEMBED_OCR_DETECT_AXIS_BOXES` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` | CRISPEMBED_OCR_DETECT_AXIS_BOXES=1 restores the old axis-aligned boxes for A/B runs. |
 | `CRISPEMBED_OCR_DETECT_BENCH` | on | off | bool | debug | `src/ocr_detect.cpp` |  |
 | `CRISPEMBED_OCR_DET_MAX_UPSCALE` | value | unset | float | tuning / config | `src/ocr_detect.cpp` |  |
 | `CRISPEMBED_OCR_DET_UPSCALE_FLOOR` | value | unset | int | tuning / config | `src/ocr_detect.cpp` |  |
@@ -1295,6 +1305,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_OVISOCR3_INFERENCE` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` +1 |  |
 | `CRISPEMBED_PPOCRV6_BENCH` | on | off | bool | debug | `src/ocr_orchestrator.cpp`, `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_CLEANUP` | on | off | bool | default-off experimental / opt-in | `src/ocr_orchestrator.cpp` |  |
+| `CRISPEMBED_PPOCRV6_DESKEW` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ocr_orchestrator.cpp` | detector confirms a skew (unskewed pages pass through untouched). CRISPEMBED_PPOCRV6_DESKEW=0 runs on the raw page. |
 | `CRISPEMBED_PPOCRV6_FIXED_WIDTH` | on | off | bool | default-off experimental / opt-in | `src/ocr_orchestrator.cpp`, `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_FORCE_CPU` | on/set | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ocr_orchestrator.cpp`, `src/ppocrv6_det.cpp` +1 | while user+sys stayed stable. An earlier cross-run wall comparison reported the opposite result.) |
 | `CRISPEMBED_PPOCRV6_GRAPH_ACCEPT` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ocr_orchestrator.cpp`, `src/ppocrv6_ocr.cpp` |  |
@@ -1772,7 +1783,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CNN_DEBUG` | on | off | bool | debug | `src/cnn_embed.cpp` | Debug: compare output tensors with ONNX reference (CNN_DEBUG=1) |
 | `CNN_EMBED_FORCE_CPU` | value | unset | int | tuning / config | `src/cnn_embed.cpp` | Load weights — prefer GPU backend when available |
 | `CNN_REF_DIR` | value | unset | path | tuning / config | `src/cnn_embed.cpp` |  |
-| `CUDA` | value | unset | value | tuning / config | `src/instructir.cpp`, `src/lightonocr.cpp`, `src/pan_sr.cpp` +1 |  |
+| `CUDA` | value | unset | value | tuning / config | `src/instructir.cpp`, `src/pan_sr.cpp`, `src/restormer.cpp` |  |
 | `DAT_DUMP_DIR` | value | unset | path | debug | `src/dat_sr.cpp` |  |
 | `DAT_SR_GGML_CONV` | value | unset | int | tuning / config | `src/dat_sr.cpp` | and gate the ggml path behind DAT_SR_GGML_CONV=1 (opt-in for benchmarking / a future batched-graph rewrite). Contrast swinir/scunet (conv-heavy → wins). |
 | `DS2_CROP_MODE` | value | unset | string | tuning / config | `src/deepseek_ocr2.cpp` |  |
@@ -1887,7 +1898,7 @@ operator candidate has no decoded-quality or release qualification.
 | `OCR_DETECT_CAPTURE_TAPS` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` |  |
 | `OCR_DETECT_DEBUG` | on | off | bool | debug | `src/ocr_detect.cpp` |  |
 | `OCR_DETECT_DIRECT_CONV` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` |  |
-| `OCR_DETECT_FORCE_CPU` | value | unset | int | tuning / config | `src/ocr_detect.cpp` | OCR_DETECT_USE_GPU=0 forces CPU, =1 forces the GPU path (either kind); unset = the per-kind default. |
+| `OCR_DETECT_FORCE_CPU` | value | unset | int | tuning / config | `src/ocr_detect.cpp` | detector matched the CPU text (mean CER 0.197 both) but was slower (median 3.17 vs 2.69 s/page) and took 804 MB VRAM. |
 | `OCR_DETECT_SCALAR_SCORE` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` | box output is byte-identical. OCR_DETECT_SCALAR_SCORE=1 restores the old per-pixel path for bisection. |
 | `OCR_DETECT_USE_GPU` | value | unset | int | tuning / config | `src/ocr_detect.cpp` |  |
 | `OCR_WRITER_ARTIFACTS` | value | unset | value | tuning / config | `crispembed/tests/ocr_writer_contract.rs` |  |

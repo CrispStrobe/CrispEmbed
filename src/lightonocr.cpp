@@ -369,10 +369,14 @@ bool load(context & ctx, const char * gguf_path, int n_threads) {
     // tokens: decoded text byte-identical to the CPU arm, 1.7 s vs 17.3 s) and
     // OFF on Metal, where it decoded identically but measured slower
     // (18.6 s vs 6.4 s, tests/results/gpu-audit/metal-m1/vlm/).
+    // Also ON when the selected device is a discrete Vulkan GPU (15 Dec 2026,
+    // RTX A1000 via Vulkan, 1B q4_k, 5 benchmark pages, 1024 tokens: same
+    // per-page CER as the CPU arm, 4 of 5 pages byte-identical, median 19.0
+    // vs 211.6 s/page). Integrated Vulkan GPUs keep the CPU default.
     const bool locr_use_gpu =
         !locr_force_cpu &&
         (core_env::on("CRISPEMBED_LIGHTONOCR_GPU") ||
-         (!core_env::explicitly_off("CRISPEMBED_LIGHTONOCR_GPU") && crispasr_gpu_device_kind_present("CUDA")));
+         (!core_env::explicitly_off("CRISPEMBED_LIGHTONOCR_GPU") && crispasr_discrete_gpu_present()));
     ctx.backend = locr_use_gpu ? crispasr_init_gpu_backend() : ggml_backend_cpu_init();
     if (!ctx.backend) ctx.backend = ggml_backend_cpu_init(); // GPU init failed -> CPU
     if (!core_gguf::load_weights(gguf_path, ctx.backend, "lightonocr", ctx.wl)) {

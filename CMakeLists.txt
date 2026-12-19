@@ -755,6 +755,10 @@ target_link_libraries(test-ocr-detect PRIVATE crispembed)
 # Hermetic: DB postprocess scores thin lines over thresholded, not dilated, pixels.
 add_executable(test-ocr-detect-score tests/test_ocr_detect_score.cpp)
 target_link_libraries(test-ocr-detect-score PRIVATE crispembed)
+# Parity driver: tools/ocr_detect_postprocess_parity.py runs this beside the
+# upstream DBPostProcess on the same probability maps.
+add_executable(ocr-detect-postprocess-dump EXCLUDE_FROM_ALL tests/ocr_detect_postprocess_dump.cpp)
+target_link_libraries(ocr-detect-postprocess-dump PRIVATE crispembed)
 
 add_executable(test-ocr-geometry tests/test_ocr_geometry.cpp)
 target_link_libraries(test-ocr-geometry PRIVATE crispembed)
@@ -980,6 +984,10 @@ add_executable(test-env-gate tests/test_env_gate.cpp)
 target_include_directories(test-env-gate PRIVATE src)
 add_executable(test-ppocrv6-det-policy tests/test_ppocrv6_det_policy.cpp)
 target_include_directories(test-ppocrv6-det-policy PRIVATE src)
+# GPU device ranking against the devices this build registers (CPU-only: none).
+add_executable(test-gpu-device-pref tests/test_gpu_device_pref.cpp)
+target_include_directories(test-gpu-device-pref PRIVATE src)
+target_link_libraries(test-gpu-device-pref PRIVATE ggml)
 add_executable(test-env-gate-words tests/test_env_gate_words.cpp)
 target_include_directories(test-env-gate-words PRIVATE src)
 
