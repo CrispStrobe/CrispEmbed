@@ -338,8 +338,8 @@ struct context {
     ppocrv6_ocr_context * pprec = nullptr;          // PP-OCRv6 recognizer
     pplcnet_orientation::context * ppori = nullptr; // optional PP-LCNet line orientation
     std::string ppdet_path, pprec_path, ppori_path;
-    easyocr_pipeline::context * easy = nullptr;     // DBNet detection + EasyOCR CRNN recognition
-    layout_detect::context * layout = nullptr;      // optional document layout
+    easyocr_pipeline::context * easy = nullptr; // DBNet detection + EasyOCR CRNN recognition
+    layout_detect::context * layout = nullptr;  // optional document layout
     table_parse_context * table = nullptr;
     ppformulanet_ocr_context * formula = nullptr;
     ppformulanet_l_ocr_context * formula_l = nullptr;
@@ -732,8 +732,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         // 2.04-2.17 s); 47 boxes -> Metal wins (8.1 s vs 14.0 s). Crossover
         // at ~175 ms/crop CPU-minus-Metal against the 1.1 s init: ~6-8 boxes.
         bool detected;
-        auto boxes = ppocrv6_det::detect_page(ctx->ppdet, rgb, w, h, std::min(st.params.det_prob_threshold, 0.2f),
-                                             detected);
+        auto boxes =
+            ppocrv6_det::detect_page(ctx->ppdet, rgb, w, h, std::min(st.params.det_prob_threshold, 0.2f), detected);
         if (!detected) {
             ctx->stage_error = "PP-OCRv6 page detection failed";
             return {};
@@ -871,9 +871,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         int completed = 0;
         if (rec_probability) {
             completed = ppocrv6_ocr_recognize_raw_batch_with_confidence(
-                ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(),
-                channels.data(), crop_count, batch_outputs.data(),
-                batch_capacities.data(), batch_lengths.data(), batch_probabilities.data());
+                ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(), channels.data(), crop_count,
+                batch_outputs.data(), batch_capacities.data(), batch_lengths.data(), batch_probabilities.data());
         } else {
             completed = ppocrv6_ocr_recognize_raw_batch(
                 ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(), channels.data(), crop_count,
@@ -1948,7 +1947,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         if (!selected) {
             selected = qwen35_ocr_init(st.model_a.c_str(), ctx->n_threads);
             if (!selected) {
-                ctx->stage_error = ovis ? "OvisOCR2 model initialization failed" : "Qwen3.5 OCR model initialization failed";
+                ctx->stage_error =
+                    ovis ? "OvisOCR2 model initialization failed" : "Qwen3.5 OCR model initialization failed";
                 return {};
             }
             selected_path = st.model_a;

@@ -1639,7 +1639,8 @@ static const ModelEntry k_registry[] = {
       "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
 
     { "internvl2-1b", "internvl2-1b-q8_0.gguf",
-      "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1/internvl2-1b-q8_0.gguf",
+      "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1/"
+      "internvl2-1b-q8_0.gguf",
       "InternVL2-1B VLM OCR (InternViT-300M + Qwen2-0.5B, Q8_0)", "1005 MB", "mit",
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF" },
 

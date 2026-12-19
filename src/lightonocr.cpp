@@ -1579,8 +1579,7 @@ std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int 
     ctx.recognition_failed = true;
     ctx.last_truncated = false;
     ctx.char_confidences.clear();
-    if (!pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4))
-        return "";
+    if (!pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4)) return "";
     const bool bench = ctx.bench;
     auto t_total = std::chrono::steady_clock::now();
     // Convert to RGB
