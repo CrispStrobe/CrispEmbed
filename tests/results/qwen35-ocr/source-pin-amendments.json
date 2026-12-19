@@ -519,6 +519,17 @@
           "recorded": "2026-12-19",
           "changed_by": [],
           "reason": "Additive opt-in Unlimited-OCR-2 Q8_0 named policy (q8sh16_vall16 / unlimited_ocr2_q8_shared16_vision16_v1) behind CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY, guarded to unlimited_ocr variant-2 sources and the q8_0 base type. Existing quantizer policies, default quantizer output, qwen35_ocr policy and frozen receipts are unchanged."
+        },
+        {
+          "from_sha256": "153278e3da327d57f6682487c3a0e7c4f6c712dd079ffe1797579eaaa5267892",
+          "to_sha256": "ec1ba235256abe9b1600908af1e90b1f5477301034b6fb788f07ad35ef125794",
+          "to_blob": "076b33561731325e08c15defee71b343b6132d79",
+          "recorded_at_commit": "2e87b64a96eb8c4d54d8068ca0dcaff88becba9a",
+          "recorded": "2026-12-19",
+          "changed_by": [
+            "93c38e58227d3e10c9d6c0888531fc090b942193 oxr: let explicit tensor overrides protect large tables; add mixed-recipe Kaggle lane"
+          ],
+          "reason": "Merging the OXR mixed-recipe explicit-override order (93c38e582) with the Unlimited-OCR-2 Q8 policy preserves both default-off additions in tools/quantize.cpp; existing policies, default quantizer output, qwen35_ocr policy and frozen receipts are unchanged."
         }
       ]
     }

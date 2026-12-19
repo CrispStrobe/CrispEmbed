@@ -618,6 +618,8 @@ minimum over the five cases: Q8_0 > 0.97, Q4_K mixed > 0.94). Hosted CPU lanes
 opt-in: `CRISPEMBED_QUANTIZE_OXR_LARGE=q8_0|mix` also quantizes embed_tokens, lm_head, vte and
 the 65532x4608 visual head (Q8_0; `mix` puts the visual head at Q4_K, after fusor-rs/oxr-wasm,
 MIT), `CRISPEMBED_QUANTIZE_OXR_VISION=f16` keeps the SigLIP2 tower F16 for any target type.
+Explicit `--tensor-type` rules apply after that policy, so a mixed recipe can keep e.g.
+`llm.lm_head.weight=f16` while the other large tables keep the policy type.
 The loader accepts the quantized large tables only when the GGUF records `oxr.quantize.large`.
 
 | recipe (run) | size* | min logits cos | worst stage cos | decoded vs original |
@@ -662,6 +664,25 @@ token-exact and within 1.1e-4 logits of CPU F16.
 Both clear their bars on Metal as on CPU and CUDA. Decode steps (one row) still use the
 CPU-bit-identical integer mat-vec with Q8_0-quantized activations on every backend; the German
 divergence follows that path, not the vision tower.
+
+### Mixed-precision follow-up (19 December 2026)
+
+Portable Kaggle CPU screening on main `6759193f3` + ggml `772cf744` tested static mixed recipes
+([details](oxr-mixed-quality.md), [receipt](../tests/results/oxr/mixed-quality-20261219.json)).
+Published Q8_0 still first diverges on German at token 55 and published Q4_K-head at 98 on this
+source; protecting `llm.lm_head.weight` at F16 moved the Q4_K-head divergence to 209 but no
+Q8_0/Q4_K-sized recipe became exact. Keeping all LLM decoder matrices F16 (LM head F16, vision F16,
+Q8_0 embed/vte/visual head) is token/text/EOS-exact on all five cases at 2,468.3 MiB
+(`2,588,192,256` bytes, SHA-256 `f87eccfa…6b7`); the Q4_K visual head still flips token 55 even
+with F16 LLM layers. A direct F32-source repeat (`97f07dd78`) authenticated the pinned checkpoint
+and reproduced all 752 tensor payloads byte-identically (2,588,192,256 bytes; tensor-data SHA-256
+`e0422173…4119`; 5/5 token/text/EOS exact vs original IDs; prefill cosines >= 0.999939 vs F16
+[report](../tests/results/oxr/f32-source-97f07dd7.json)). This remains an unpublished research
+candidate; it needs final-logit precision-acceptance scoring, CUDA/Metal checks and targeted
+minimal-layer narrowing before any owner decision. A round-3 screen (`54af5a0ff`, 11 recipes) found
+no exact partial F16-layer subset or Q6_K/Q5_K/IQ4_NL visual-head alternative
+([report](../tests/results/oxr/mixed-quality-round3-54af5a0ff.json)). The published files, aliases,
+defaults and app pins are unchanged.
 
 ## Validation evidence and remaining gates
 

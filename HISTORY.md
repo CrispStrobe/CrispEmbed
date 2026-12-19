@@ -2,6 +2,33 @@
 
 Hosted portable CPU and Tesla T4 CUDA sweeps at `6759193f3` ([CUDA summary](tests/results/unlimited-ocr2/q4k-sweep/kaggle-cuda-v5/summary.md), [CPU summary](tests/results/unlimited-ocr2/q4k-sweep/kaggle-cpu-v5/summary.md)) tested vision/high-precision Q8_0 and Q4_K candidates. `q8sh16_vall16` (base `q8_0`, shared experts F16, all vision/projector F16; 3,817.1 MiB) clears the Q8_0 bar on both devices (CPU min cosine 0.9853 `table`, CUDA 0.9766 `receipt`) with box-stripped text equal to F16 4/4, EOS 4/4, free IDs exact 1/4 (`paragraphs`) and box deltas ≤3 px; it is added as the opt-in policy `unlimited_ocr2_q8_shared16_vision16_v1` (defaults, aliases, published artifacts and app pins unchanged). `q8_vboth16` clears the bars numerically (CPU 0.9708, CUDA 0.9723) but has no free-run transcript; `q4kns_vall16` clears CUDA (0.9467) but fails the Q4_K bar on CPU (0.9223), and every other v5 Q4_K arm is below the CUDA bar. No Q4 policy was added; the published Q4_K_MIX/Q8_0 files were not re-scored or republished.
 
+## 19 December 2026 — OXR mixed-precision follow-up
+
+Portable Kaggle CPU screening on main `6759193f3` + ggml `772cf744` (round 1 `93c38e58`, round 2
+`8b391e3f`) tested static mixed recipes for the OXR German divergence and enabled explicit
+`--tensor-type` overrides after the OXR large-tensor policy ([details](docs/oxr-mixed-quality.md),
+[receipt](tests/results/oxr/mixed-quality-20261219.json)). Published Q8_0 first diverges on German
+at token 55 and published Q4_K-head at 98 on this source; F16-source controls reproduce both token
+streams exactly. Protecting `llm.lm_head.weight` at F16 moved Q4_K-head from 98 to 209 (matching the
+old F32-activation result) but no Q8_0/Q4_K-sized recipe was exact; last-4/last-8 F16 layers and
+all-LLM-F16 with a Q4_K visual head still failed (Q4_K visual head alone flips token 55 with F16
+LLM layers). Keeping all LLM decoder matrices F16, LM head F16, vision F16 and Q8_0 embed/vte/
+visual head (`2,588,192,256` bytes, 2,468.3 MiB, SHA-256
+`f87eccfae509461028ae51fd80d1c8bf0276b2b597cff2f14f980b48173486b7`) is token/text/EOS-exact on
+all five cases vs original IDs with prefill stage cosines >= 0.9999389 vs F16. A direct F32-source
+repeat (`97f07dd78`) authenticated the pinned checkpoint, converted it to F32 (`6,143,498,752` B,
+SHA-256 `bc4d4e19…d6273`) and quantized the same recipe from F16 and F32: all 752 tensor payloads
+are byte-identical (tensor-data SHA-256 `e0422173…4119`; whole-file SHA differs only by source
+metadata), and the F32-derived file is 5/5 token/text/EOS exact with prefill cosines >= 0.999939
+vs F16 ([report](tests/results/oxr/f32-source-97f07dd7.json),
+[conversion](tests/results/oxr/f32-conversion-20261219.json)). A round-3 hosted CPU screen at
+`54af5a0ff` tested eight partial F16-layer groups and Q6_K/Q5_K/IQ4_NL visual heads with all F16
+LLM layers on German: none was exact (first divergence 35/55, IQ4_NL 214), so no smaller exact
+recipe was found and the all-28-F16-layer + Q8_0 visual-head candidate remains the exact one
+([report](tests/results/oxr/mixed-quality-round3-54af5a0ff.json)). Limits: final-logit cosine
+against original F32 is still not separately scored; no publication, alias, default, app pin,
+CUDA/Metal or latency change.
+
 ## 19 December 2026 — Unified ggml Vulkan A/B
 
 - Checked out `CrispStrobe/ggml feat/unified-crispstrobe-ops` at `e2ce8d48ffee6238a5e6f60628f6ccc64c19596a` in a test clone; `ggml-vulkan` built cleanly. Test-only compilation of CrispEmbed against this branch required porting removed/renamed APIs (`ggml_mul_mat_set_prec`/`ggml_flash_attn_ext_set_prec` → `ggml_prec_set_acc`, `ggml_add1` → `ggml_add`, `GGML_PREC_DEFAULT` → `GGML_PREC_UNDEFINED`).

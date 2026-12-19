@@ -1,0 +1,882 @@
+{
+  "schema": "crispembed-oxr-mixed-quality-v1",
+  "base_main_commit": "6759193f3343ad3073d9a237cf9c16f97fb55b33",
+  "ggml_submodule": "772cf744d2d27b18c7ccdf19a7efbf57938636ce",
+  "rounds": {
+    "round1": {
+      "source_commit": "93c38e58227d3e10c9d6c0888531fc090b942193",
+      "report": "mixed-quality-round1-93c38e58.json"
+    },
+    "round2": {
+      "source_commit": "8b391e3fa9a92186b0bbd296858c9a7f80aa496a",
+      "report": "mixed-quality-round2-8b391e3f.json"
+    }
+  },
+  "build": {
+    "mode": "portable",
+    "cmake_flags": [
+      "-DGGML_NATIVE=OFF",
+      "-DCRISPEMBED_NATIVE=OFF",
+      "-DGGML_CUDA=OFF",
+      "-DGGML_VULKAN=OFF",
+      "-DGGML_METAL=OFF"
+    ],
+    "cpus": "4",
+    "threads": "4",
+    "backend": "cpu",
+    "hosted": "Kaggle CPU"
+  },
+  "source_models": {
+    "f16": {
+      "source": "https://huggingface.co/cstr/OXR-1.0-GGUF/resolve/f1e262e276349aa2647a85da6fc6326dd6aaf271/oxr-1.0-f16.gguf",
+      "sha256": "eac8754f4886ba4197416083d49089a3d86c8644f0e5650f44fcf69059d81a57",
+      "sha256_ok": true
+    },
+    "pub_q8_0": {
+      "source": "https://huggingface.co/cstr/OXR-1.0-GGUF/resolve/1fb6277433f0be816b2be1c165e23e0ac2ce3491/oxr-1.0-q8_0.gguf",
+      "sha256": "f0a67a94b9f5416ff35e5c31b7873cea1a15b95743e09a2d032005ead44eca83",
+      "sha256_ok": true
+    },
+    "pub_q4_k_head": {
+      "source": "https://huggingface.co/cstr/OXR-1.0-GGUF/resolve/1fb6277433f0be816b2be1c165e23e0ac2ce3491/oxr-1.0-q4_k-head.gguf",
+      "sha256": "037a31df623facd71ca96961e48d65d9010bd1b4b16bcd867254d68d57637709",
+      "sha256_ok": true
+    }
+  },
+  "recipes": {
+    "q8_from_f16_control": {
+      "round": "round1",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [],
+      "bytes": 2029456896,
+      "sha256": "b8a5651a8d50484a7baff4f8548e22bfe5030ec6c4e444c9c59e55565c399b58",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 55,
+        "text_exact_reference": false,
+        "tokens": 397,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 13,
+          "this_id": 220
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999912614713798,
+            "max_abs": 0.0008290116675198078
+          },
+          "llm.norm": {
+            "cosine": 0.9993356152231199,
+            "max_abs": 1.5321025848388672
+          },
+          "llm.logits": {
+            "cosine": 0.9996241980625408,
+            "max_abs": 0.24406898021697998
+          }
+        }
+      }
+    },
+    "q8_lmhead_f16": {
+      "round": "round1",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.lm_head.weight=f16"
+      ],
+      "bytes": 2175315456,
+      "sha256": "d6ab55679b33600983c8170b07ef4d8bce1e77040cc68ef533a4d60e54764892",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 55,
+        "text_exact_reference": false,
+        "tokens": 397,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 13,
+          "this_id": 220
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999912614713798,
+            "max_abs": 0.0008290116675198078
+          },
+          "llm.norm": {
+            "cosine": 0.9993356152231199,
+            "max_abs": 1.5321025848388672
+          },
+          "llm.logits": {
+            "cosine": 0.999693456459905,
+            "max_abs": 0.23894071578979492
+          }
+        }
+      }
+    },
+    "q8_lmhead_embed_f16": {
+      "round": "round1",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.lm_head.weight=f16",
+        "--tensor-type",
+        "llm.model.embed_tokens.weight=f16"
+      ],
+      "bytes": 2321174016,
+      "sha256": "c86fa9c99bfd339af112644595b201ad7531289f16b9ff351139a3bb54e2786c",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 55,
+        "text_exact_reference": false,
+        "tokens": 402,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 13,
+          "this_id": 220
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999912614713798,
+            "max_abs": 0.0008290116675198078
+          },
+          "llm.norm": {
+            "cosine": 0.9993307208929815,
+            "max_abs": 3.162686586380005
+          },
+          "llm.logits": {
+            "cosine": 0.9996565728547196,
+            "max_abs": 0.24883508682250977
+          }
+        }
+      }
+    },
+    "q8_lmhead_last4_f16": {
+      "round": "round1",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.lm_head.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.24.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.25.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.26.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.27.*_proj.weight=f16"
+      ],
+      "bytes": 2234297856,
+      "sha256": "8e9700e59faf1f00770930b430feeb21345e7672238aa348395a830af769b6b8",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 55,
+        "text_exact_reference": false,
+        "tokens": 397,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 13,
+          "this_id": 220
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999912614713798,
+            "max_abs": 0.0008290116675198078
+          },
+          "llm.norm": {
+            "cosine": 0.9995606970117346,
+            "max_abs": 1.3889656066894531
+          },
+          "llm.logits": {
+            "cosine": 0.9997803310688153,
+            "max_abs": 0.17386484146118164
+          }
+        }
+      }
+    },
+    "q4khead_from_f16_control": {
+      "round": "round1",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "mix",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [],
+      "bytes": 1878471168,
+      "sha256": "613fedf1aae5e33a346912ffc73f8bcd7157bfb18d0dd92ec91b8a2023783ee4",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 98,
+        "text_exact_reference": false,
+        "tokens": 399,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 100322,
+          "this_id": 13977
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9998536271858651,
+            "max_abs": 0.0028473972342908382
+          },
+          "llm.norm": {
+            "cosine": 0.9991977596573426,
+            "max_abs": 2.0040435791015625
+          },
+          "llm.logits": {
+            "cosine": 0.9995635206180841,
+            "max_abs": 0.27423667907714844
+          }
+        }
+      }
+    },
+    "q4khead_lmhead_f16": {
+      "round": "round1",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "mix",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.lm_head.weight=f16"
+      ],
+      "bytes": 2024329728,
+      "sha256": "3b12da8e02e20b4ddd15cbc956c44f5ae55bb6892caaf6010964b2aabf454355",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 209,
+        "text_exact_reference": false,
+        "tokens": 404,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 5649,
+          "this_id": 356
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9998536271858651,
+            "max_abs": 0.0028473972342908382
+          },
+          "llm.norm": {
+            "cosine": 0.9991977596573426,
+            "max_abs": 2.0040435791015625
+          },
+          "llm.logits": {
+            "cosine": 0.9996335789248465,
+            "max_abs": 0.24694561958312988
+          }
+        }
+      }
+    },
+    "q4khead_lmhead_last4_f16": {
+      "round": "round2",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "mix",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.lm_head.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.24.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.25.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.26.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.27.*_proj.weight=f16"
+      ],
+      "bytes": 2083312128,
+      "sha256": "3ae436af29f7a4f392902d99a06880107b99c4fa239252a2970493f40f911251",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 55,
+        "text_exact_reference": false,
+        "tokens": 378,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 13,
+          "this_id": 220
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9998536271858651,
+            "max_abs": 0.0028473972342908382
+          },
+          "llm.norm": {
+            "cosine": 0.999427135702911,
+            "max_abs": 2.00201416015625
+          },
+          "llm.logits": {
+            "cosine": 0.9997583435474168,
+            "max_abs": 0.19105154275894165
+          }
+        }
+      }
+    },
+    "q4khead_lmhead_last8_f16": {
+      "round": "round2",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "mix",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.lm_head.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.20.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.21.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.22.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.23.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.24.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.25.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.26.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.model.layers.27.*_proj.weight=f16"
+      ],
+      "bytes": 2142294528,
+      "sha256": "8313c66d02020cfc40cae0f48ddd79ff3c1770e65b9bc90cb7b97c9d95d77045",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 209,
+        "text_exact_reference": false,
+        "tokens": 404,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 5649,
+          "this_id": 356
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9998536271858651,
+            "max_abs": 0.0028473972342908382
+          },
+          "llm.norm": {
+            "cosine": 0.9996276220025103,
+            "max_abs": 1.8905858993530273
+          },
+          "llm.logits": {
+            "cosine": 0.9998121128066496,
+            "max_abs": 0.16672086715698242
+          }
+        }
+      }
+    },
+    "f16layers_q4khead_lmhead_f16": {
+      "round": "round2",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "mix",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.model.layers.*.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.lm_head.weight=f16"
+      ],
+      "bytes": 2437206528,
+      "sha256": "e5024a17397ba894a274a19c83b0b517d8b1cf4110d709f81fe7e804600787ef",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 55,
+        "text_exact_reference": false,
+        "tokens": 382,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 13,
+          "this_id": 220
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9998536271858651,
+            "max_abs": 0.0028473972342908382
+          },
+          "llm.norm": {
+            "cosine": 0.9998451827525598,
+            "max_abs": 2.1550207138061523
+          },
+          "llm.logits": {
+            "cosine": 0.9999178450531505,
+            "max_abs": 0.09910202026367188
+          }
+        }
+      }
+    },
+    "f16layers_q4khead_f32lmhead": {
+      "round": "round2",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "mix",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.model.layers.*.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.lm_head.weight=f32"
+      ],
+      "bytes": 2748371456,
+      "sha256": "f5deb0e6fb49a985bc74c0fe20e760fa697afd660917d356dd45872bff6eb77b",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 55,
+        "text_exact_reference": false,
+        "tokens": 382,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 13,
+          "this_id": 220
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9998536271858651,
+            "max_abs": 0.0028473972342908382
+          },
+          "llm.norm": {
+            "cosine": 0.9998451827525598,
+            "max_abs": 2.1550207138061523
+          },
+          "llm.logits": {
+            "cosine": 0.9999178451414925,
+            "max_abs": 0.09910154342651367
+          }
+        }
+      }
+    },
+    "f16layers_q4khead_lmhead_embed_f16": {
+      "round": "round2",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "mix",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.model.layers.*.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.lm_head.weight=f16",
+        "--tensor-type",
+        "llm.model.embed_tokens.weight=f16"
+      ],
+      "bytes": 2583065088,
+      "sha256": "5f14280788656cf9be18b0fe88d28731e792c0e481be2ec94331d565aab7a65d",
+      "german": {
+        "ids_exact_reference": false,
+        "first_divergence_reference": 55,
+        "text_exact_reference": false,
+        "tokens": 401,
+        "eos": true,
+        "at_divergence": {
+          "f16_id": 13,
+          "this_id": 220
+        },
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9998536271858651,
+            "max_abs": 0.0028473972342908382
+          },
+          "llm.norm": {
+            "cosine": 0.999846212145603,
+            "max_abs": 2.1270089149475098
+          },
+          "llm.logits": {
+            "cosine": 0.9999217990786813,
+            "max_abs": 0.10185432434082031
+          }
+        }
+      }
+    },
+    "f16layers_q8head_lmhead_f16": {
+      "round": "round2",
+      "type": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.model.layers.*.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.lm_head.weight=f16"
+      ],
+      "bytes": 2588192256,
+      "sha256": "f87eccfae509461028ae51fd80d1c8bf0276b2b597cff2f14f980b48173486b7",
+      "german": {
+        "ids_exact_reference": true,
+        "first_divergence_reference": null,
+        "text_exact_reference": true,
+        "tokens": 401,
+        "eos": true,
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999912614713798,
+            "max_abs": 0.0008290116675198078
+          },
+          "llm.norm": {
+            "cosine": 0.9999795542058292,
+            "max_abs": 0.9582209587097168
+          },
+          "llm.logits": {
+            "cosine": 0.9999812424117727,
+            "max_abs": 0.038197994232177734
+          }
+        }
+      },
+      "other_cases": {
+        "formula": {
+          "ids_exact_reference": true,
+          "text_exact_reference": true,
+          "tokens": 22,
+          "eos": true,
+          "prefill_stages_vs_f16": {
+            "vision.merge": {
+              "cosine": 1.0,
+              "max_abs": 0.0
+            },
+            "visual.embeddings": {
+              "cosine": 0.9999889410277142,
+              "max_abs": 0.0007313089445233345
+            },
+            "llm.norm": {
+              "cosine": 0.9999777391811135,
+              "max_abs": 0.48334217071533203
+            },
+            "llm.logits": {
+              "cosine": 0.9999854960547628,
+              "max_abs": 0.061773061752319336
+            }
+          }
+        },
+        "japanese": {
+          "ids_exact_reference": true,
+          "text_exact_reference": true,
+          "tokens": 38,
+          "eos": true,
+          "prefill_stages_vs_f16": {
+            "vision.merge": {
+              "cosine": 1.0000000000000002,
+              "max_abs": 0.0
+            },
+            "visual.embeddings": {
+              "cosine": 0.9999914054523984,
+              "max_abs": 0.0007359236478805542
+            },
+            "llm.norm": {
+              "cosine": 0.9999834653300725,
+              "max_abs": 0.6416454315185547
+            },
+            "llm.logits": {
+              "cosine": 0.9999971785084325,
+              "max_abs": 0.02665942907333374
+            }
+          }
+        },
+        "table": {
+          "ids_exact_reference": true,
+          "text_exact_reference": true,
+          "tokens": 261,
+          "eos": true,
+          "prefill_stages_vs_f16": {
+            "vision.merge": {
+              "cosine": 1.0000000000000002,
+              "max_abs": 0.0
+            },
+            "visual.embeddings": {
+              "cosine": 0.9999901613251727,
+              "max_abs": 0.0006758410017937422
+            },
+            "llm.norm": {
+              "cosine": 0.99997485764582,
+              "max_abs": 0.7852170467376709
+            },
+            "llm.logits": {
+              "cosine": 0.9999389328082755,
+              "max_abs": 0.09661269187927246
+            }
+          }
+        },
+        "receipt": {
+          "ids_exact_reference": true,
+          "text_exact_reference": true,
+          "tokens": 202,
+          "eos": true,
+          "prefill_stages_vs_f16": {
+            "vision.merge": {
+              "cosine": 1.0,
+              "max_abs": 0.0
+            },
+            "visual.embeddings": {
+              "cosine": 0.9999920488912691,
+              "max_abs": 0.0007580053061246872
+            },
+            "llm.norm": {
+              "cosine": 0.9999785755081225,
+              "max_abs": 0.8720054626464844
+            },
+            "llm.logits": {
+              "cosine": 0.9999951696250092,
+              "max_abs": 0.0387420654296875
+            }
+          }
+        }
+      }
+    }
+  },
+  "note": "Recipes were quantized from the pinned published F16 GGUF (llm/vision matrices F16, large tables F32 in that file). Q8_0/Q4_K-sized recipes tested on German only; no recipe below 2.47 GiB was token-exact. One all-LLM-F16 recipe was token-exact on all five cases.",
+  "published_controls": {
+    "pub_q8_0": {
+      "bytes": 2029456896,
+      "sha256": "f0a67a94b9f5416ff35e5c31b7873cea1a15b95743e09a2d032005ead44eca83",
+      "german": {
+        "first_divergence_reference": 55,
+        "at_divergence": {
+          "f16_id": 13,
+          "this_id": 220
+        }
+      }
+    },
+    "pub_q4_k_head": {
+      "bytes": 1878471168,
+      "sha256": "037a31df623facd71ca96961e48d65d9010bd1b4b16bcd867254d68d57637709",
+      "german": {
+        "first_divergence_reference": 98,
+        "at_divergence": {
+          "f16_id": 100322,
+          "this_id": 13977
+        }
+      }
+    }
+  },
+  "exact_candidate": {
+    "name": "f16layers_q8head_lmhead_f16",
+    "recipe": {
+      "base": "q8_0",
+      "env": {
+        "CRISPEMBED_QUANTIZE_OXR_LARGE": "q8_0",
+        "CRISPEMBED_QUANTIZE_OXR_VISION": "f16"
+      },
+      "args": [
+        "--tensor-type",
+        "llm.model.layers.*.*_proj.weight=f16",
+        "--tensor-type",
+        "llm.lm_head.weight=f16"
+      ]
+    },
+    "bytes": 2588192256,
+    "mib": 2468.3,
+    "sha256": "f87eccfae509461028ae51fd80d1c8bf0276b2b597cff2f14f980b48173486b7",
+    "published_f16_bytes": 4440553984,
+    "token_exact_cases": "5/5",
+    "text_exact_cases": "5/5",
+    "eos": "5/5",
+    "min_prefill_stage_cos": 0.9999389328082755,
+    "max_prefill_stage_abs": 0.9582209587097168,
+    "cases": {
+      "german": {
+        "ids_exact_reference": true,
+        "text_exact_reference": true,
+        "tokens": 401,
+        "eos": true,
+        "first_divergence_reference": null,
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999912614713798,
+            "max_abs": 0.0008290116675198078
+          },
+          "llm.norm": {
+            "cosine": 0.9999795542058292,
+            "max_abs": 0.9582209587097168
+          },
+          "llm.logits": {
+            "cosine": 0.9999812424117727,
+            "max_abs": 0.038197994232177734
+          }
+        }
+      },
+      "formula": {
+        "ids_exact_reference": true,
+        "text_exact_reference": true,
+        "tokens": 22,
+        "eos": true,
+        "first_divergence_reference": null,
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999889410277142,
+            "max_abs": 0.0007313089445233345
+          },
+          "llm.norm": {
+            "cosine": 0.9999777391811135,
+            "max_abs": 0.48334217071533203
+          },
+          "llm.logits": {
+            "cosine": 0.9999854960547628,
+            "max_abs": 0.061773061752319336
+          }
+        }
+      },
+      "japanese": {
+        "ids_exact_reference": true,
+        "text_exact_reference": true,
+        "tokens": 38,
+        "eos": true,
+        "first_divergence_reference": null,
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999914054523984,
+            "max_abs": 0.0007359236478805542
+          },
+          "llm.norm": {
+            "cosine": 0.9999834653300725,
+            "max_abs": 0.6416454315185547
+          },
+          "llm.logits": {
+            "cosine": 0.9999971785084325,
+            "max_abs": 0.02665942907333374
+          }
+        }
+      },
+      "table": {
+        "ids_exact_reference": true,
+        "text_exact_reference": true,
+        "tokens": 261,
+        "eos": true,
+        "first_divergence_reference": null,
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0000000000000002,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999901613251727,
+            "max_abs": 0.0006758410017937422
+          },
+          "llm.norm": {
+            "cosine": 0.99997485764582,
+            "max_abs": 0.7852170467376709
+          },
+          "llm.logits": {
+            "cosine": 0.9999389328082755,
+            "max_abs": 0.09661269187927246
+          }
+        }
+      },
+      "receipt": {
+        "ids_exact_reference": true,
+        "text_exact_reference": true,
+        "tokens": 202,
+        "eos": true,
+        "first_divergence_reference": null,
+        "prefill_stages_vs_f16": {
+          "vision.merge": {
+            "cosine": 1.0,
+            "max_abs": 0.0
+          },
+          "visual.embeddings": {
+            "cosine": 0.9999920488912691,
+            "max_abs": 0.0007580053061246872
+          },
+          "llm.norm": {
+            "cosine": 0.9999785755081225,
+            "max_abs": 0.8720054626464844
+          },
+          "llm.logits": {
+            "cosine": 0.9999951696250092,
+            "max_abs": 0.0387420654296875
+          }
+        }
+      }
+    },
+    "limits": [
+      "Quantized from the pinned published F16 GGUF, not directly from the F32 conversion; LLM/vision F16 matrix payloads are copied byte-for-byte from that file and the large tables are quantized from their F32 storage.",
+      "Token IDs/text/EOS are exact against the frozen original reference IDs on all five cases. Final-logit cosine against the original F32 reference was not separately scored; stage cosines are against the native F16 run.",
+      "No publication, alias, default, app pin, CUDA/Metal run or latency measurement."
+    ],
+    "min_prefill_logits_cos": 0.9999389328082755,
+    "max_prefill_logits_abs": 0.09661269187927246,
+    "min_prefill_llm_norm_cos": 0.99997485764582,
+    "max_prefill_llm_norm_abs": 0.9582209587097168
+  }
+}
