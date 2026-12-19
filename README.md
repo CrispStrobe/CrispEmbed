@@ -181,7 +181,11 @@ silently swallowed as input text.
   tools are rejected rather than ignored. `usage.completion_tokens` is the
   observed decode steps, and `prompt_tokens` is 0 because the OCR ABI doesn't
   expose it. `finish_reason` is `length` only when the decode used the whole
-  active cap. Decoded images are limited to `CRISPEMBED_SERVER_MAX_IMAGE_BYTES`
+  active cap; otherwise it is `stop`. The response includes
+  `crispembed.finish_reason_provenance: "crispembed_step_cap_heuristic"`
+  and `crispembed.eos_verified: false`: neither label proves that the model
+  emitted EOS, and clients must not treat a heuristic `stop` as verified
+  completion. Decoded images are limited to `CRISPEMBED_SERVER_MAX_IMAGE_BYTES`
   (default 64 MiB).
 - Send `Content-Type: application/json`. Without it, curl's `-d` default
   (`application/x-www-form-urlencoded`) is capped at 8 KiB and returns 413,

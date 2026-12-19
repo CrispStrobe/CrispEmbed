@@ -294,6 +294,22 @@ static void test_chat() {
               r, err));
 }
 
+static void test_ocr_finish_evidence() {
+    const auto at_cap = server_compat::ocr_step_cap_finish(8, 8);
+    const auto above_cap = server_compat::ocr_step_cap_finish(8, 9);
+    const auto below_cap = server_compat::ocr_step_cap_finish(8, 7);
+    const auto no_cap = server_compat::ocr_step_cap_finish(0, 30);
+    check("active cap reached -> length", std::string(at_cap.reason) == "length");
+    check("active cap exceeded -> length", std::string(above_cap.reason) == "length");
+    check("below cap -> stop", std::string(below_cap.reason) == "stop");
+    check("no cap -> stop", std::string(no_cap.reason) == "stop");
+    for (const auto & result : { at_cap, above_cap, below_cap, no_cap }) {
+        check("finish reason provenance is heuristic",
+              std::string(result.provenance) == "crispembed_step_cap_heuristic");
+        check("EOS never verified by step count", !result.eos_verified);
+    }
+}
+
 static int crispembed_test_main() {
     test_admission();
     test_counted_mutex();
@@ -301,6 +317,7 @@ static int crispembed_test_main() {
     test_prometheus();
     test_base64();
     test_chat();
+    test_ocr_finish_evidence();
     std::printf("%s (%d failure%s)\n", g_failures ? "FAILED" : "OK", g_failures, g_failures == 1 ? "" : "s");
     return g_failures ? 1 : 0;
 }
