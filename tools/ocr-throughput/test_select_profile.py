@@ -101,6 +101,12 @@ class SelectorTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             select(self.base,[],max_vram_mib=1024)
 
+    def test_native_step_cap_heuristic_is_not_verified_eos(self):
+        run=self.make('heuristic','a',1,row_tweak=lambda rows:rows[0].update(completion_evidence='crispembed_step_cap_heuristic'))
+        self.assertIn('unverified native EOS',select(self.base,[run])['rejected'][0]['reason'])
+        run=self.make('native','a',1,tweak=lambda s:s.update(backend='crispembed-cuda'))
+        self.assertIn('unverified native EOS',select(self.base,[run])['rejected'][0]['reason'])
+
     def test_no_candidate_for_unknown_layout(self):
         run=self.make('layout','a',1,tweak=lambda s:s.update(endpoint_kind='pipeline'))
         self.assertTrue(select(self.base,[run])['rejected'])
