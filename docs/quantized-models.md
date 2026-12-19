@@ -37,9 +37,9 @@ below, whose descriptions say so). All aliases are pinned to a Hub commit and SH
 | GOT-OCR2 | `got-ocr2-q8_0-experimental` | Q8_0 | experimental | gold mean CER 0.357; 3/3 panel-exact, 17/55 gold token-exact |
 | GOT-OCR2 | `got-ocr2-q4_k-experimental` | Q4_K | superseded | 1/3 token-exact; diverges at token 83 / 20 |
 | MiniCPM-OCR-1.0 | `minicpm-ocr-q4_k-mix-experimental` | Q4_K_MIX | experimental | 4/5 token-exact; cosine 0.9671 |
-| Unlimited-OCR-2 | `unlimited-ocr2-q4_k-mix-experimental` | Q4_K_MIX | experimental | 0/4 token-exact vs F16; text equal, boxes differ; final-output cos 0.9320 CPU / 0.9291 CUDA with the default F32 vision (0.9634 / 0.9540 with `CRISPEMBED_UNLIMITED_OCR2_VISION_F32=0`, [bisect](unlimited-ocr2-q4k-recipes.md)) |
+| Unlimited-OCR-2 | `unlimited-ocr2-q4_k-mix-experimental` | Q4_K_MIX | experimental | 0/4 token-exact vs F16; text equal, boxes differ; final-output cos 0.9320 CPU / 0.9291 CUDA with the default F32 vision (**below the 0.94 bar on both**; historical 0.9634 / 0.9540 with `CRISPEMBED_UNLIMITED_OCR2_VISION_F32=0`, [bisect](unlimited-ocr2-q4k-recipes.md)) |
 | Unlimited-OCR-2 | `unlimited-ocr2-q8_0-experimental` | Q8_0, shared experts F16 (`q8sh16`) | experimental | final-output cos 0.9728 CPU / 0.9762 CUDA (bar 0.97); box-stripped text = F16 4/4; boxes can differ |
-| Unlimited-OCR-2 | `unlimited_ocr2_q8_shared16_vision16_v1` (source-side, not uploaded) | Q8_0, shared experts + all vision/projector F16 | experimental | current-runtime cos 0.9853 CPU / 0.9766 CUDA; box-stripped text = F16 4/4; boxes ≤3 px |
+| Unlimited-OCR-2 | `unlimited_ocr2_q8_shared16_vision16_v1` (source-side, not uploaded) | Q8_0, shared experts + all vision/projector F16 | experimental | current-runtime cos 0.9853 CPU / 0.9766 CUDA; box-stripped text = F16 4/4; boxes ≤3 px; real/held-out free decode IDs exact 3/8 CPU / 7/8 Vulkan vs F16, text equal 8/8, boxes ≤1 px |
 | TeleOCR | `teleocr-q4_k-mix` | Q4_K_MIX | experimental | 5/6 token-exact; three CJK characters change |
 | MinerU2.5-Pro-2604 | `mineru25-pro-q4_k-mix` | Q4_K_MIX | experimental | 6/8 token-exact; layout differences |
 | MI-GAN 512 | `migan512-f16` | F16 | recommended | cosine 0.999998 |
@@ -191,8 +191,8 @@ Receipts `tests/results/unlimited-ocr2/trial.json`, `verify-text-v2.json`,
 |---|---:|---|---|---|---|---|
 | F16 | 6,383 MiB | 4/4 exact vs original | byte-exact 4/4 | reference | none | recommended |
 | Q8_0 | 3,397 MiB | 2/4 exact; table@7, receipt@131/258 | text unchanged; one box coordinate off by 1-3 | 0.9739 CPU / 0.9555 CUDA | below the 0.97 Q8 bar on CUDA | caveat |
-| `unlimited_ocr2_q8_shared16_vision16_v1` (source-side, not uploaded) | 3,817.1 MiB | 1/4 exact (paragraphs); table@7, receipt@131, german@4 | text equal to F16 with boxes stripped 4/4; boxes ≤3 px; EOS 4/4 | 0.9853 CPU / 0.9766 CUDA (current runtime) | boxes differ; real scans/Metal not measured; published files unchanged | experimental |
-| Q4_K_MIX (`unlimited_ocr2_q4k_shared8_v1`) | 2,188.6 MiB | 0/4 exact vs F16 (first divergence 30 / 10 / 28 / 4) | text equal to F16 with boxes stripped 4/4; boxes differ by up to 2 px; CER not measured | 0.9634 CPU / 0.9540 CUDA | layout box coordinates; real scans and Metal not measured | experimental |
+| `unlimited_ocr2_q8_shared16_vision16_v1` (source-side, not uploaded) | 3,817.1 MiB | tuning 1/4 exact vs F16 (paragraphs); table@7, receipt@131, german@4; real/held-out free decode IDs exact 3/8 CPU / 7/8 Vulkan | text equal to F16 with boxes stripped 4/4 tuning and 8/8 real/held-out (CPU and Vulkan); boxes ≤3 px tuning / ≤1 px real/held-out; EOS all | 0.9853 CPU / 0.9766 CUDA (current runtime) | box coordinates can differ; 5 real + 3 held-out pages validated; Metal not measured; published files unchanged | experimental |
+| Q4_K_MIX (`unlimited_ocr2_q4k_shared8_v1`) | 2,188.6 MiB | 0/4 exact vs F16 (first divergence 30 / 10 / 28 / 4) | text equal to F16 with boxes stripped 4/4; boxes differ by up to 2 px; CER not measured | **0.9320 CPU / 0.9291 CUDA** current default (F32 vision); historical 0.9634 / 0.9540 with `CRISPEMBED_UNLIMITED_OCR2_VISION_F32=0` | below the 0.94 Q4_K bar on both current-runtime devices; layout box coordinates; real scans and Metal not measured | experimental (caveat) |
 
 The 7 November republish embeds the 831 added tokenizer pieces in the GGUF metadata, so the F16/Q8_0
 whole-file SHAs differ from the earlier Hub commit while the tensor data hashes are identical. The

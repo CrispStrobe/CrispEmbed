@@ -11,7 +11,7 @@ publication, alias, default or app-pin decision. Each lane appends its own dated
 | Claimed branch/lane | Claimed scope paths | Bounded acceptance / stop point |
 |---|---|---|
 | `feat/oxr-exact-candidate-qual-20261219` | `docs/oxr-mixed-quality.md`, `docs/oxr.md`, `tests/results/oxr/` (new receipts), `tools/kaggle/oxr-f32source/`, `tools/kaggle/oxr-mixed-quality/`, `tools/kaggle/oxr-final-logits/`, `src/oxr_ocr.cpp` (cached-step logits observer only), `tests/oxr_logits_dump.cpp`, `CMakeLists.txt` (OXR logits-dump target only) | Score `f16layers_q8head_lmhead_f16` final logits against the original F32 reference on every generated position of all five frozen cases; confirm CUDA/Metal parity, resource and latency limits; record positive/negative receipts. Stop before publication/alias/default change. |
-| `feat/uocr2-current-runtime-q8-q4-20261219` | `docs/unlimited-ocr2-q4k-recipes.md`, `docs/quantized-models.md` (Unlimited-OCR-2 rows only), `tests/results/unlimited-ocr2/`, Unlimited-OCR-2 policy block in `tools/quantize.cpp`, `tools/unlimited_ocr2_quant_recipes.json`, `tests/test_unlimited_ocr2_quant_policy.py` | Validate the selected Q8_0 policy on real/held-out pages and an additional device path; run one bounded current-runtime Q4_K recipe search for a CPU+CUDA ≥0.94 recipe or preserve the negative and mark the published Q4_K_MIX caveat; no republishing or default change. |
+| `feat/uocr2-current-runtime-q8-q4-20261219` | `docs/unlimited-ocr2-q4k-recipes.md`, `docs/quantized-models.md` (Unlimited-OCR-2 rows only), `tests/results/unlimited-ocr2/`, Unlimited-OCR-2 policy block in `tools/quantize.cpp`, `tools/unlimited_ocr2_quant_recipes.json`, `tests/test_unlimited_ocr2_quant_policy.py`, `tools/kaggle/uocr2-q8-validation/` | Validate the selected Q8_0 policy on real/held-out pages and an additional device path; run one bounded current-runtime Q4_K recipe search for a CPU+CUDA ≥0.94 recipe or preserve the negative and mark the published Q4_K_MIX caveat; no republishing or default change. |
 | `feat/ggml-v1-main-ci-20261219` | `tests/test_sched_alloc_failure.cpp`, `tests/test_migan*.cpp`, `src/migan.cpp` (migration-only), `src/pp_doclayout_v4.cpp` (migration-only), `docs/unified-vulkan-ab.md`, migration records in `HISTORY.md`/`PLAN.md` | Confirm the merged ggml 1.0 main build/CI on Linux, macOS and Windows, including MI-GAN/Inpainting contracts; fix only migration-specific compile/control regressions and preserve existing tests. |
 | `feat/mineru2604-decoder-attribution-20261219` (conditional, after OXR) | `docs/qwen2vl-q4k-recipes.md`, new receipts under `tests/results/qwen2vl-q4k/` | If started, perform same-input decoder-side stage attribution for MinerU2.5-Pro-2604 `german@7` and `layout-page` divergences with `crispembed-diff`; no further vision recipe sweep and no rewrite of frozen receipts. |
 
@@ -83,6 +83,32 @@ See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
   [details](docs/oxr-mixed-quality.md), [doc](docs/oxr.md).
 - Limits: five frozen reference cases only, no held-out real documents; Metal parity not
   measured (no Apple hardware); no publication, alias, default, recipe or app pin changed.
+
+## Unlimited-OCR-2 selected Q8 policy validation — 19 December 2026
+
+- Source `69c2014f3`: built policy `unlimited_ocr2_q8_shared16_vision16_v1` from the pinned
+  published F16 GGUF (4,002,527,456 B, SHA-256 `2394cdbc…1f32`; 146 Q8_0 / 593 F16 tensors,
+  protected tensors byte-exact; 96 B larger than the v5 recipe due the policy metadata key).
+- Hosted CPU (Xeon 2.20 GHz x4, 31.4 GiB) and hosted physical Tesla T4 Vulkan (driver
+  580.82.07, EGL ICD) free-decoded five pinned real scans from `docs/ocr-real-scans-v2.json`
+  (original F32 reference from `ref-uocr2.json`) plus three held-out frozen trial renders
+  (`two-column`, `a4-dense`, `scan-sim`), current default runtime (F32 vision, fast, tiled).
+  Q8 vs F16 IDs exact 3/8 CPU (Vulkan 7/8); normalized and box-stripped text equal 8/8 on
+  both; every difference is a 1 px box-coordinate token; real mean CER/WER 0.0353/0.0591 and
+  held-out 0.0083/0.0119 identical to F16; all runs reach EOS. Real-page wall sums Q8/F16
+  1,000.6/1,120.7 s CPU and 196.1/273.2 s Vulkan; peak RSS maxima 7,691.5/12,822.2 MiB CPU
+  and 4,131.4/4,427.0 MiB Vulkan. CPU F16 was original ID-exact 5/5 vs Q8 1/5 with normalized
+  text 5/5; Vulkan both 3/5 IDs with normalized text 5/5.
+- Limits: five real scans and three held-out synthetic pages, not full benchmark/human gold;
+  Metal and fresh CUDA on these pages not measured; Vulkan is the added device path. Current
+  runtime Q4_K remains negative (published Q4_K_MIX 0.9320 CPU / 0.9291 CUDA under default
+  F32 vision, below 0.94; v5 `q4kns_vall16` 0.9467 CUDA but 0.9223 CPU); caveat marked in
+  docs; no published file, alias, default, recipe or app pin changed.
+- Receipts: [summary](tests/results/unlimited-ocr2/q8-policy-real-heldout-20261219/summary.md),
+  [CPU](tests/results/unlimited-ocr2/q8-policy-real-heldout-20261219/cpu-report.json),
+  [Vulkan](tests/results/unlimited-ocr2/q8-policy-real-heldout-20261219/vulkan-report.json);
+  tool `tools/kaggle/uocr2-q8-validation/`; docs updated (`docs/unlimited-ocr2-q4k-recipes.md`,
+  `docs/quantized-models.md` UOCR2 rows only).
 
 ## Compact OCR support and quality gates
 
