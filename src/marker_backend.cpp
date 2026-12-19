@@ -7,6 +7,7 @@
 #include "marker_artifact.h"
 
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/gguf_loader.h"
 #include "core/image_out.h"
 #include "image_preprocess.h"
@@ -1004,9 +1005,9 @@ struct teleocr_backend::impl {
 
 teleocr_backend::teleocr_backend(const options & opts) : state(std::make_unique<impl>()) {
     if (!core_env::on("CRISPEMBED_TELEOCR")) fail("native TeleOCR requires CRISPEMBED_TELEOCR=1");
-    if (!core_env::on("CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE"))
-        fail("TeleOCR's vision tower is under the Qwen RESEARCH LICENSE (non-commercial); set "
-             "CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1 to acknowledge");
+    if (!core_license::load_accepted("qwen-research"))
+        fail(core_license::refusal_message("qwen-research", "TeleOCR's vision tower",
+                                           "Qwen RESEARCH LICENSE, non-commercial use only"));
     if (opts.model_path.empty() || opts.model_path.find('\0') != std::string::npos)
         fail("an explicit TeleOCR GGUF path is required");
     if (opts.n_threads < 1 || opts.n_threads > 256 || opts.max_tokens < 1 || opts.max_layout_tokens < 1 ||

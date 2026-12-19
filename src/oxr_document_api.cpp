@@ -1,6 +1,7 @@
 // OXR-1.0 native document route public API (CRISPEMBED_OXR_NATIVE_DOC=1).
 // See src/oxr_document.h, licenses/oxr-LICENSE and licenses/oxr-NOTICE.
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/json.h"
 #include "layout_detect.h"
 #include "marker_document.h"
@@ -128,8 +129,10 @@ int crispembed_oxr_document_layout_model(crispembed_oxr_context * ctx, const cha
             ctx->layout_model.reset();
             return 1;
         }
-        if (!core_env::on("CRISPEMBED_OXR") || !core_env::on("CRISPEMBED_ACCEPT_OXR_LICENSE"))
-            throw std::runtime_error("OXR D-FINE requires CRISPEMBED_OXR=1 and CRISPEMBED_ACCEPT_OXR_LICENSE=1");
+        if (!core_env::on("CRISPEMBED_OXR")) throw std::runtime_error("OXR D-FINE requires CRISPEMBED_OXR=1");
+        if (!core_license::load_accepted("oxr"))
+            throw std::runtime_error(
+                core_license::refusal_message("oxr", "the OXR-1.0 D-FINE layout model", core_license::kOxrNotice));
         layout_detect::context * model = nullptr;
         if (!layout_detect::load(&model, model_path, n_threads < 1 ? 1 : n_threads))
             throw std::runtime_error(std::string("cannot load layout model ") + model_path);

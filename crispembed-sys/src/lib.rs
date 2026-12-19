@@ -248,14 +248,41 @@ pub struct CrispembedOcrPipelineParams {
     pub image_text_fallback: c_int,
 }
 
+// Stage selectors for `CrispembedOcrStage::engine` (append-only; values match
+// map_engine() and the CRISPEMBED_OCR_ENGINE_* defines in crispembed.h).
+pub const CRISPEMBED_OCR_ENGINE_DBNET_TROCR: c_int = 0;
+pub const CRISPEMBED_OCR_ENGINE_SURYA: c_int = 1;
+pub const CRISPEMBED_OCR_ENGINE_GOT: c_int = 2;
+pub const CRISPEMBED_OCR_ENGINE_GLM: c_int = 3;
+pub const CRISPEMBED_OCR_ENGINE_QWEN2VL: c_int = 4;
+pub const CRISPEMBED_OCR_ENGINE_INTERNVL2: c_int = 5;
+pub const CRISPEMBED_OCR_ENGINE_TESSERACT: c_int = 6;
+pub const CRISPEMBED_OCR_ENGINE_PARSEQ: c_int = 7;
+pub const CRISPEMBED_OCR_ENGINE_DEEPSEEK_OCR2: c_int = 8;
+pub const CRISPEMBED_OCR_ENGINE_PIX2STRUCT: c_int = 9;
+pub const CRISPEMBED_OCR_ENGINE_GRANITE_VISION: c_int = 10;
+pub const CRISPEMBED_OCR_ENGINE_LIGHTONOCR: c_int = 11;
+pub const CRISPEMBED_OCR_ENGINE_QWEN3VL: c_int = 12;
 /// Unlimited-OCR / Unlimited-OCR-2 stage selector (variant 2 needs `CRISPEMBED_UNLIMITED_OCR2=1`).
 pub const CRISPEMBED_OCR_ENGINE_UNLIMITED_OCR: c_int = 13;
+pub const CRISPEMBED_OCR_ENGINE_UNIFIED: c_int = 14;
+pub const CRISPEMBED_OCR_ENGINE_TESSERACT_FRAKTUR: c_int = 15;
+pub const CRISPEMBED_OCR_ENGINE_PPOCRV6: c_int = 16;
+pub const CRISPEMBED_OCR_ENGINE_EASYOCR: c_int = 17;
+pub const CRISPEMBED_OCR_ENGINE_OLMOCR: c_int = 18;
+pub const CRISPEMBED_OCR_ENGINE_LFM2_VL: c_int = 19;
+/// Qwen3.5 OCR family (LightOnOCR-3-0.8B format 1); needs `CRISPEMBED_QWEN35_OCR=1`.
+pub const CRISPEMBED_OCR_ENGINE_QWEN35_OCR: c_int = 20;
+pub const CRISPEMBED_OCR_ENGINE_OVISOCR2: c_int = 21;
+pub const CRISPEMBED_OCR_ENGINE_OVISOCR3: c_int = 22;
 /// MiniCPM-OCR stage selector (needs `CRISPEMBED_MINICPM_OCR=1` and `CRISPEMBED_QWEN35_OCR=1`).
 pub const CRISPEMBED_OCR_ENGINE_MINICPM_OCR: c_int = 23;
 /// TeleOCR stage selector. Requires `CRISPEMBED_TELEOCR=1` and a local TeleOCR GGUF.
 pub const CRISPEMBED_OCR_ENGINE_TELEOCR: c_int = 24;
 pub const CRISPEMBED_OCR_ENGINE_MINERU25_PRO: c_int = 25;
 pub const CRISPEMBED_OCR_ENGINE_OXR: c_int = 26;
+/// One past the highest assigned selector.
+pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 27;
 
 /// One fully-specified OCR pipeline stage (full per-stage builder). Field order
 /// must match `crispembed_ocr_stage` in crispembed.h exactly.
@@ -300,6 +327,27 @@ pub struct CrispembedOcrStage {
     pub min_confidence: c_float,
     pub page_segmentation: c_int, // tesseract: 0 = DBNet, 1 = classical
 }
+
+// Compile-time layout pins for the two OCR input mirrors, computed from the C
+// declaration order with C alignment rules (ints/floats 4 bytes, pointers
+// pointer-sized). A field added to, removed from or reordered in the C header
+// without this mirror changes these numbers; `crispembed_ocr_stage_abi` checks
+// the same thing against the compiled library at test time.
+const _: () = {
+    use std::mem::{offset_of, size_of};
+    const P: usize = size_of::<*const c_char>();
+    assert!(size_of::<ScanCleanupParams>() == 15 * 4);
+    // source_type, engine, then three pointers.
+    assert!(offset_of!(CrispembedOcrStage, model_a) == 8);
+    assert!(offset_of!(CrispembedOcrStage, model_c) == 8 + 2 * P);
+    assert!(offset_of!(CrispembedOcrStage, cleanup_enabled) == 8 + 3 * P);
+    assert!(offset_of!(CrispembedOcrStage, cleanup) == 8 + 3 * P + 8);
+    assert!(offset_of!(CrispembedOcrStage, det_prob_threshold) == 8 + 3 * P + 8 + 60);
+    assert!(offset_of!(CrispembedOcrStage, vlm_max_tokens) == 8 + 3 * P + 8 + 60 + 9 * 4);
+    // vlm_prompt is pointer-aligned after vlm_max_tokens.
+    assert!(offset_of!(CrispembedOcrStage, vlm_prompt) % P == 0);
+    assert!(offset_of!(CrispembedOcrStage, page_segmentation) == offset_of!(CrispembedOcrStage, vlm_prompt) + P + 8);
+};
 
 /// Opaque handle to a standalone ViT image embedding context (SigLIP, CLIP).
 #[repr(C)]
@@ -442,6 +490,21 @@ extern "C" {
         out_card_url: *mut *const c_char,
         out_display_name: *mut *const c_char,
     ) -> c_int;
+
+    /// Record consent to one restricted licence tag for model LOADS in this
+    /// process (TeleOCR `qwen-research`, GOT-OCR2 `tongyi-qianwen-research`,
+    /// ...). NULL, "", "all" and "*" are refused. Returns 1 when recorded.
+    pub fn crispembed_accept_model_license(spdx: *const c_char) -> c_int;
+
+    /// 1 when loading weights under `spdx` is currently acknowledged (API
+    /// consent, `CRISPEMBED_ACCEPT_LICENSE`, or the legacy per-licence variable).
+    pub fn crispembed_model_license_load_accepted(spdx: *const c_char) -> c_int;
+
+    /// Withdraw every consent recorded by `crispembed_accept_model_license`.
+    pub fn crispembed_reset_model_license_acceptance();
+
+    /// The calling thread's most recent licence load refusal, or "".
+    pub fn crispembed_model_license_last_refusal() -> *const c_char;
 
     /// Offline mode: model resolution never downloads (also CRISPEMBED_OFFLINE
     /// or a truthy HF_HUB_OFFLINE). `crispembed_is_offline` reports the
@@ -1004,6 +1067,10 @@ extern "C" {
         n_stages: c_int,
         n_threads: c_int,
     ) -> *mut c_void;
+
+    /// ABI probe: returns `sizeof(crispembed_ocr_stage)` and writes the
+    /// `offsetof` of its 22 members (declaration order) into `offsets`.
+    pub fn crispembed_ocr_stage_abi(offsets: *mut usize, n_offsets: c_int) -> usize;
 
     // ------------------------------------------------------------------
     // Standalone ViT image embedding (SigLIP, CLIP)

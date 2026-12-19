@@ -5,6 +5,7 @@
 #include "oxr_model_profile.h"
 #include "core/bpe.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/gguf_loader.h"
 #include "core/gpu_backend_pref.h"
 #include "core/nfc.h"
@@ -965,14 +966,7 @@ extern "C" {
 oxr_ocr_context * oxr_ocr_init(const char * path, int n_threads) {
     // License gate (pattern of the Qwen research gates): the OXR License is Apache-2.0
     // plus additional terms (licenses/oxr-LICENSE) that bind every surface loading the weights.
-    if (!core_env::on("CRISPEMBED_ACCEPT_OXR_LICENSE")) {
-        std::fprintf(stderr,
-                     "oxr: OXR weights are under the OXR License (Apache-2.0 with additional terms): commercial use\n"
-                     "  needs a SoMark license above USD 2M total funding or annual revenue; online services must\n"
-                     "  credit SoMark OXR; no hosted API competing with SoMark's, at any size. Set\n"
-                     "  CRISPEMBED_ACCEPT_OXR_LICENSE=1 to acknowledge. See licenses/oxr-LICENSE.\n");
-        return nullptr;
-    }
+    if (!core_license::require_load("oxr", "oxr: OXR-1.0", core_license::kOxrNotice)) return nullptr;
     try {
         auto c = std::make_unique<oxr_ocr_context>();
         c->threads = std::max(1, n_threads);

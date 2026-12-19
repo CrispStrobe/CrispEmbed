@@ -48,6 +48,7 @@
 #include "core/qwen2vl_decode_policy.h"
 #include "gguf.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/quant_f32_matmul.h"
 #include "imatrix.h"
 
@@ -255,11 +256,10 @@ bool load_hparams(context & ctx, const char * path) {
     // License gate (same pattern as LFM2-VL). TeleOCR's vision tower derives from
     // Qwen2.5-VL-3B-Instruct (tests/results/licenses/qwen-vision-lineage.json),
     // which is under the Qwen RESEARCH LICENSE: non-commercial use only.
-    if (ctx.is_teleocr && !core_env::on("CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE")) {
-        fprintf(stderr, "TeleOCR: its vision tower derives from Qwen2.5-VL-3B-Instruct, released under the Qwen\n"
-                        "  RESEARCH LICENSE AGREEMENT (non-commercial use only; commercial use needs a license\n"
-                        "  from Alibaba Cloud). Set CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1 to acknowledge.\n"
-                        "  See: https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE\n");
+    if (ctx.is_teleocr &&
+        !core_license::require_load("qwen-research", "TeleOCR (vision tower derived from Qwen2.5-VL-3B-Instruct)",
+                                    "Qwen RESEARCH LICENSE AGREEMENT, non-commercial use only; see "
+                                    "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE")) {
         core_gguf::free_metadata(g);
         return false;
     }
@@ -556,11 +556,10 @@ bool load_hparams(context & ctx, const char * path) {
     const bool qwen25vl_3b = !ctx.is_teleocr && !ctx.is_mineru25_pro && vhp.window_size > 0 &&
                              !vhp.fullatt_block_indexes.empty() && vhp.deepstack_indexes.empty() &&
                              lhp.hidden_size == 2048 && lhp.num_hidden_layers == 36;
-    if (qwen25vl_3b && !core_env::on("CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE")) {
-        fprintf(stderr, "qwen2vl_ocr: this model derives from Qwen2.5-VL-3B-Instruct, released under the Qwen\n"
-                        "  RESEARCH LICENSE AGREEMENT (non-commercial use only; commercial use needs a license\n"
-                        "  from Alibaba Cloud). Set CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1 to acknowledge.\n"
-                        "  See: https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE\n");
+    if (qwen25vl_3b &&
+        !core_license::require_load("qwen-research", "qwen2vl_ocr: this Qwen2.5-VL-3B-Instruct derivative",
+                                    "Qwen RESEARCH LICENSE AGREEMENT, non-commercial use only; see "
+                                    "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE")) {
         core_gguf::free_metadata(g);
         return false;
     }

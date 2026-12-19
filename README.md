@@ -892,6 +892,23 @@ Rust: `CrispEmbed::model_license_info(name)` / `CrispEmbed::resolve_model_accept
 Python: `CrispEmbed.model_license_info(name)` / `CrispEmbed.resolve_model_accepting(...)`;
 Dart: `CrispEmbed.modelLicenseInfo(name)` / `CrispEmbed.resolveModelAccepting(...)`.
 
+**Loading is gated too, for restricted OCR engines.** Whatever the file's
+origin (registry, cache, local path, pipeline stage, CLI), these engines refuse
+to load their weights until the licence is accepted: TeleOCR and Qwen2.5-VL-3B
+derivatives (`qwen-research`), GOT-OCR2 (`tongyi-qianwen-research`), LFM2-VL
+(`lfm1.0`), OXR-1.0 OCR / D-FINE layout / document route (`oxr`), Jina OCR v1
+and Transcoda (`cc-by-nc-4.0`), PosFormer (`cc-by-nc-sa-3.0`). Acceptance is
+one rule keyed on the same tag: `crispembed_accept_model_license(spdx)` (the
+app's consent for this process; Rust `accept_model_license`, Python
+`CrispEmbed.accept_model_license`), or the per-licence acknowledgement
+variables (`CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`, `_TONGYI_QIANWEN_`,
+`_LFM_`, `_OXR_`, `_CC_BY_NC_LICENSE=1`). Download acceptance
+(`--accept-license`, `CRISPEMBED_ACCEPT_LICENSE`) does not cover loading. A refused OCR pipeline stage reports the
+licence through `crispembed_ocr_pipeline_last_error`;
+`crispembed_model_license_last_refusal()` returns the last refusal on the
+calling thread. Engine feature gates (`CRISPEMBED_TELEOCR=1`, `CRISPEMBED_OXR=1`,
+...) still apply separately.
+
 **Check the base model, not just the fine-tune's tag.** A fine-tune cannot
 relicense what it was built on, and the declared tag is sometimes the author's
 optimism. The live trap in this family: **Qwen2.5-VL-3B-Instruct is

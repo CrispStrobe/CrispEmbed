@@ -65,6 +65,7 @@
 
 #include "core/temp_file.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/json.h"
 
 #include <atomic>
@@ -1117,7 +1118,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
     }
     case engine::teleocr: {
         if (!core_env::on("CRISPEMBED_TELEOCR")) {
-            fprintf(stderr, "ocr_orchestrator: teleocr needs CRISPEMBED_TELEOCR=1\n");
+            ctx->stage_error = "teleocr stage needs CRISPEMBED_TELEOCR=1";
+            fprintf(stderr, "ocr_orchestrator: %s\n", ctx->stage_error.c_str());
             return {};
         }
         if (st.model_a != ctx->teleocr_model_path) {
@@ -1127,8 +1129,15 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             ctx->teleocr_default_prompt.clear();
         }
         if (!ctx->teleocr) {
+            // Checked here, before any file access, so the stage reports the
+            // licence rather than a generic load failure (the loader re-checks).
+            if (!core_license::require_load("qwen-research",
+                                            "teleocr stage: TeleOCR (vision tower derived from Qwen2.5-VL-3B-Instruct)",
+                                            "Qwen RESEARCH LICENSE AGREEMENT, non-commercial use only"))
+                return {};
             if (st.model_a.empty()) {
-                fprintf(stderr, "ocr_orchestrator: teleocr stage needs an explicit local model_a\n");
+                ctx->stage_error = "teleocr stage needs an explicit local model_a";
+                fprintf(stderr, "ocr_orchestrator: %s\n", ctx->stage_error.c_str());
                 return {};
             }
             auto * meta = core_gguf::open_metadata(st.model_a.c_str());
@@ -1136,7 +1145,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
                                  core_gguf::kv_u32(meta, "teleocr.gguf_version", 0) == 1;
             if (meta) core_gguf::free_metadata(meta);
             if (!profile) {
-                fprintf(stderr, "ocr_orchestrator: teleocr requires a TeleOCR version 1 GGUF\n");
+                ctx->stage_error = "teleocr requires a TeleOCR version 1 GGUF";
+                fprintf(stderr, "ocr_orchestrator: %s\n", ctx->stage_error.c_str());
                 return {};
             }
             ctx->teleocr = qwen2vl_ocr_init(st.model_a.c_str(), ctx->n_threads);
@@ -2770,7 +2780,12 @@ result run_file(context * ctx, const char * image_path) {
         }
         ctx->stage_error.clear();
         ctx->stage_outcome = recognition_outcome::unknown;
+        core_license::take_last_refusal(); // only refusals of this stage count
         result r = assemble(run_engine(ctx, s, ocr_path, img_px, img_w, img_h), s.eng, st);
+        // A loader that refused a restricted licence reports it here, so the
+        // pipeline error names the licence instead of an empty or generic result.
+        std::string refusal = core_license::take_last_refusal();
+        if (!refusal.empty() && r.full_text.empty()) ctx->stage_error = refusal;
         r.error = ctx->stage_error;
         r.outcome = r.error.empty() ? ctx->stage_outcome : recognition_outcome::failure;
         if (r.outcome == recognition_outcome::unknown && !r.full_text.empty()) r.outcome = recognition_outcome::success;

@@ -21,6 +21,7 @@
 #include "core/gpu_backend_pref.h"
 #include "core/env_gate.h"
 #include "core/generation_bounds.h"
+#include "core/license_gate.h"
 #include "core/low_memory.h"
 
 #include <algorithm>
@@ -643,15 +644,8 @@ static bool model_license_accepted(gguf_context * g) {
     if (!(jina || noncommercial)) return true;
     // Jina OCR v1 weights are CC BY-NC 4.0 (docs/jina-ocr-license-gate.md).
     // This loader gate also covers cached and local/direct C API loads.
-    if (!core_env::on("CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE")) {
-        fprintf(stderr,
-                "unlimited_ocr: %s requires noncommercial model license acknowledgement. "
-                "Set CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE=1 to acknowledge the applicable CC BY-NC terms; "
-                "this does not grant commercial-use rights. See docs/jina-ocr-license-gate.md.\n",
-                jina ? "Jina OCR v1 (CC BY-NC 4.0)" : "declared CC BY-NC metadata");
-        return false;
-    }
-    return true;
+    const char * what = jina ? "unlimited_ocr: Jina OCR v1" : "unlimited_ocr: a model with declared CC BY-NC metadata";
+    return core_license::require_load("cc-by-nc-4.0", what, "non-commercial use only; see docs/jina-ocr-license-gate.md");
 }
 
 static void load_hparams(uocr_ctx & ctx, gguf_context * g) {

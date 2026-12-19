@@ -44,6 +44,7 @@ void stbi_image_free(void * retval_from_stbi_load);
 #include <unordered_map>
 #include <vector>
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 
 // ---------------------------------------------------------------------------
 struct tc_enc_layer {
@@ -975,6 +976,9 @@ static void decode_greedy_persistent(transcoda_ocr_context * ctx) {
 // Init / free
 // ---------------------------------------------------------------------------
 transcoda_ocr_context * transcoda_ocr_init(const char * model_path, int n_threads) {
+    // Transcoda-59M weights are CC BY-NC 4.0 (btrkeks/transcoda-59M-zeroshot-v1).
+    if (!core_license::require_load("cc-by-nc-4.0", "transcoda_ocr: Transcoda-59M", "non-commercial use only"))
+        return nullptr;
     auto ctx = new transcoda_ocr_context();
     ctx->n_threads = n_threads > 0 ? n_threads : 4;
 
