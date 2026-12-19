@@ -39,7 +39,7 @@ ggml_tensor * matrix(Builder & b, ggml_tensor * a, ggml_tensor * x) {
     // Keep strict accumulation explicit. The caller's separately gated mixed
     // profile permits the selected backend's optimized matrix precision.
     auto * out = ggml_mul_mat(b.ctx, a, x);
-    ggml_mul_mat_set_prec(out, b.fast() ? GGML_PREC_DEFAULT : GGML_PREC_F32);
+    ggml_prec_set_acc(out, b.fast() ? GGML_PREC_UNDEFINED : GGML_PREC_F32);
     return out;
 }
 

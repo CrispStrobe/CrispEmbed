@@ -97,7 +97,7 @@ static int run(int argc, char ** argv) {
             weight = f32;
         }
         result = ggml_mul_mat(ctx.get(), weight, input);
-        ggml_mul_mat_set_prec(result, GGML_PREC_F32);
+        ggml_prec_set_acc(result, GGML_PREC_F32);
     }
     auto * graph = ggml_new_graph(ctx.get());
     ggml_build_forward_expand(graph, result);

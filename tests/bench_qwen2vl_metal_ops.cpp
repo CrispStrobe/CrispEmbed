@@ -73,7 +73,7 @@ ggml_tensor * matmul(ggml_context * g, ggml_type wt, int k, int n, int m, int mo
     ggml_tensor * w = ggml_new_tensor_2d(g, wt, k, n);
     ggml_tensor * x = ggml_new_tensor_2d(g, GGML_TYPE_F32, k, m);
     ggml_tensor * y = ggml_mul_mat(g, w, x);
-    if (mode >= 1) ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+    if (mode >= 1) ggml_prec_set_acc(y, GGML_PREC_F32);
     if (mode == 2) y->op_params[1] = kPrecF32Hp;
     return y;
 }
@@ -117,7 +117,7 @@ static int crispembed_test_main(int argc, char ** argv) {
                     ggml_tensor * k = ggml_new_tensor_3d(g, kv, 80, 952, 16);
                     ggml_tensor * v = ggml_new_tensor_3d(g, kv, 80, 952, 16);
                     ggml_tensor * a = ggml_flash_attn_ext(g, q, k, v, nullptr, 0.11f, 0.0f, 0.0f);
-                    if (prec) ggml_flash_attn_ext_set_prec(a, GGML_PREC_F32);
+                    if (prec) ggml_prec_set_acc(a, GGML_PREC_F32);
                     return a;
                 },
                 4.0 * 80 * 952 * 952 * 16);
@@ -130,7 +130,7 @@ static int crispembed_test_main(int argc, char ** argv) {
                     ggml_tensor * v = ggml_new_tensor_3d(g, kv, 64, 1292, 8);
                     ggml_tensor * m = ggml_new_tensor_2d(g, GGML_TYPE_F16, 1292, 1);
                     ggml_tensor * a = ggml_flash_attn_ext(g, q, k, v, m, 0.125f, 0.0f, 0.0f);
-                    if (prec) ggml_flash_attn_ext_set_prec(a, GGML_PREC_F32);
+                    if (prec) ggml_prec_set_acc(a, GGML_PREC_F32);
                     return a;
                 },
                 4.0 * 64 * 1292 * 16);

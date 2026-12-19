@@ -83,7 +83,7 @@ static ggml_tensor * vlm_mul_mat(context & ctx, ggml_context * g, ggml_tensor * 
         return core_cpu::quant_f32_matmul(g, a, ggml_cont(g, b));
     }
     ggml_tensor * r = ggml_mul_mat(g, a, b);
-    if (use_f32_prec) ggml_mul_mat_set_prec(r, GGML_PREC_F32);
+    if (use_f32_prec) ggml_prec_set_acc(r, GGML_PREC_F32);
     return r;
 }
 
@@ -725,7 +725,7 @@ vision_graph build_vision_graph(context & ctx) {
             attn_out = ggml_flash_attn_ext(g, Q, K, V,
                                            nullptr, // no mask (bidirectional)
                                            scale, 0.0f, 0.0f);
-            if (ctx.prec_attention) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
+            if (ctx.prec_attention) ggml_prec_set_acc(attn_out, GGML_PREC_F32);
             // attn_out: (hd, T, nh) → reshape to (D, T)
             attn_out = ggml_reshape_2d(g, attn_out, D, T);
         }
@@ -1112,7 +1112,7 @@ llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool use_kv_c
             attn_out = manual_attention(ctx, g, Q, Kfull, Vfull, mask, hd, nh, T, scale, kLlmAttnChunk);
         } else {
             attn_out = ggml_flash_attn_ext(g, Q, Kfull, Vfull, mask, scale, 0.0f, 0.0f);
-            if (ctx.prec_attention) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
+            if (ctx.prec_attention) ggml_prec_set_acc(attn_out, GGML_PREC_F32);
             attn_out = ggml_reshape_2d(g, attn_out, D, T);
         }
 

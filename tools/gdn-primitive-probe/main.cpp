@@ -64,7 +64,7 @@ static std::map<std::string,V> project_pair(const V & values,int n,const std::fi
     V tiled=to_tiled(values,n,4096);auto * x=input(tiled,4096,n);auto * w=ggml_new_tensor_2d(c,GGML_TYPE_Q4_K,4096,2560);
     std::ifstream f(weights/"out.q4k",std::ios::binary|std::ios::ate);need(f&&f.tellg()==std::streamoff(ggml_nbytes(w)),"exact Q4_K out tensor");f.seekg(0);need(bool(f.read(static_cast<char *>(w->data),ggml_nbytes(w))),"out tensor read");
     auto * wf=ggml_new_tensor_2d(c,GGML_TYPE_F32,4096,2560);const auto * traits=ggml_get_type_traits(GGML_TYPE_Q4_K);traits->to_float(w->data,static_cast<float *>(wf->data),ggml_nelements(w));
-    auto * direct=ggml_mul_mat(c,w,x),*dequant=ggml_mul_mat(c,wf,x);ggml_mul_mat_set_prec(direct,GGML_PREC_F32);ggml_mul_mat_set_prec(dequant,GGML_PREC_F32);
+    auto * direct=ggml_mul_mat(c,w,x),*dequant=ggml_mul_mat(c,wf,x);ggml_prec_set_acc(direct,GGML_PREC_F32);ggml_prec_set_acc(dequant,GGML_PREC_F32);
     graph=ggml_new_graph(c);ggml_build_forward_expand(graph,direct);ggml_build_forward_expand(graph,dequant);need(ggml_backend_graph_compute(backend.get(),graph)==GGML_STATUS_SUCCESS,"same-input out projections");
     out["out_direct"]=V(static_cast<float *>(direct->data),static_cast<float *>(direct->data)+size_t(n)*2560);
     out["out_dequant"]=V(static_cast<float *>(dequant->data),static_cast<float *>(dequant->data)+size_t(n)*2560);
@@ -118,7 +118,7 @@ static std::map<std::string,V> compute(const Inputs & in, int n, bool source, bo
         }
         stages["conv_raw"]=input(nativeConv,8192,n);stages["conv_silu"]=input(nativeSilu,8192,n);
         stages["alpha_biased"]=input(biased,32,n);stages["alpha_softplus"]=input(soft,32,n);
-        auto normalize=[&](ggml_tensor * x){auto * den=ggml_sqrt(c,ggml_add1(c,ggml_sum_rows(c,ggml_sqr(c,x)),ggml_new_f32(c,1e-6f)));return ggml_div(c,x,den);};
+        auto normalize=[&](ggml_tensor * x){auto * den=ggml_sqrt(c,ggml_add(c,ggml_sum_rows(c,ggml_sqr(c,x)),ggml_new_f32(c,1e-6f)));return ggml_div(c,x,den);};
         qr=normalize(ggml_reshape_4d(c,input(q,128,32,n),128,32,n,1));
         kr=normalize(ggml_reshape_4d(c,input(k,128,32,n),128,32,n,1));
         vr=ggml_reshape_4d(c,input(v,128,32,n),128,32,n,1);
@@ -137,8 +137,8 @@ static std::map<std::string,V> compute(const Inputs & in, int n, bool source, bo
         sourcePost=ggml_mul(c,weighted,zs);stages["post_rms"]=rms;stages["post_weighted"]=weighted;stages["z_silu"]=zs;stages["postnorm"]=sourcePost;
         auto * flat=ggml_reshape_2d(c,sourcePost,4096,n);auto * w=ggml_new_tensor_2d(c,GGML_TYPE_Q4_K,4096,2560);
         std::ifstream f(weights/"out.q4k",std::ios::binary|std::ios::ate);need(f&&f.tellg()==std::streamoff(ggml_nbytes(w)),"exact source out bytes");f.seekg(0);need(bool(f.read(static_cast<char *>(w->data),ggml_nbytes(w))),"source out read");
-        sourceDirect=ggml_mul_mat(c,w,flat);ggml_mul_mat_set_prec(sourceDirect,GGML_PREC_F32);
-        if(observe){auto * wf=ggml_new_tensor_2d(c,GGML_TYPE_F32,4096,2560);ggml_get_type_traits(GGML_TYPE_Q4_K)->to_float(w->data,static_cast<float *>(wf->data),ggml_nelements(w));sourceDequant=ggml_mul_mat(c,wf,flat);ggml_mul_mat_set_prec(sourceDequant,GGML_PREC_F32);}
+        sourceDirect=ggml_mul_mat(c,w,flat);ggml_prec_set_acc(sourceDirect,GGML_PREC_F32);
+        if(observe){auto * wf=ggml_new_tensor_2d(c,GGML_TYPE_F32,4096,2560);ggml_get_type_traits(GGML_TYPE_Q4_K)->to_float(w->data,static_cast<float *>(wf->data),ggml_nelements(w));sourceDequant=ggml_mul_mat(c,wf,flat);ggml_prec_set_acc(sourceDequant,GGML_PREC_F32);}
     }
     auto * graph=ggml_new_graph(c);
     // Stage observation adds sinks only; an independent composed run must match.

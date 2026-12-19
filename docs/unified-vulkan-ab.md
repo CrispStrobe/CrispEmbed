@@ -14,11 +14,13 @@ pins were changed.
   ggml `sync/upstream-v0.17` `772cf744d2d27b18c7ccdf19a7efbf57938636ce`, candidate
   ggml `e2ce8d48` (which also contains the eight CrispEmbed ggml commits).
   The candidate compiled `ggml-vulkan` cleanly. Because `e2ce8d48` is on the newer
-  crispstrobe-ops upstream line, CrispEmbed needed a test-only API port for its
+  crispstrobe-ops upstream line, the A/B build needed a test-only API port for the
   removed/renamed interfaces: `ggml_mul_mat_set_prec` and
   `ggml_flash_attn_ext_set_prec` → `ggml_prec_set_acc`, `ggml_add1` → `ggml_add`,
   and `GGML_PREC_DEFAULT` → `GGML_PREC_UNDEFINED` (all value 0). The baseline
-  build was unmodified.
+  build was unmodified. The migration branch `feat/ggml-unified-e2ce8d48-20261219`
+  now carries that port permanently and pins `.gitmodules`/the ggml gitlink to
+  `crispstrobe-ops` at `e2ce8d48`.
 - **CrispASR**: source `b07606245b99abe52c0866e03e99760e4df1413e` (`origin/main`),
   baseline ggml `b2c04a757044b418009c9ec7b36485429f0b714e` (its pinned commit),
   candidate ggml `e2ce8d48`. CrispASR `origin/main` uses `ggml_prec_set_acc` and

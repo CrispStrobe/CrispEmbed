@@ -433,7 +433,7 @@ struct graph_builder {
         ggml_tensor * xt = ggml_cont(ctx, ggml_permute(ctx, x, 1, 2, 0, 3)); // [C,W,H,N]
         xt = ggml_reshape_2d(ctx, xt, channels, x->ne[0] * x->ne[1] * x->ne[3]);
         ggml_tensor * product = ggml_mul_mat(ctx, w, xt); // [OC, W*H*N]
-        if (opt.f32_matmul) ggml_mul_mat_set_prec(product, GGML_PREC_F32);
+        if (opt.f32_matmul) ggml_prec_set_acc(product, GGML_PREC_F32);
         product = ggml_reshape_4d(ctx, product, out, x->ne[0], x->ne[1], x->ne[3]);
         return ggml_cont(ctx, ggml_permute(ctx, product, 2, 0, 1, 3)); // [W,H,OC,N]
     }
@@ -446,7 +446,7 @@ struct graph_builder {
         xt = ggml_reshape_2d(ctx, xt, channels, x->ne[0] * x->ne[1] * x->ne[3]);
         xt = ggml_pad(ctx, xt, int(padded->ne[0] - channels), 0, 0, 0);
         ggml_tensor * product = ggml_mul_mat(ctx, padded, xt); // [OC, W*H*N]
-        if (opt.f32_matmul) ggml_mul_mat_set_prec(product, GGML_PREC_F32);
+        if (opt.f32_matmul) ggml_prec_set_acc(product, GGML_PREC_F32);
         product = ggml_reshape_4d(ctx, product, out, x->ne[0], x->ne[1], x->ne[3]);
         return ggml_cont(ctx, ggml_permute(ctx, product, 2, 0, 1, 3)); // [W,H,OC,N]
     }
@@ -464,7 +464,7 @@ struct graph_builder {
             ggml_tensor * rows =
                 ggml_cont(ctx, ggml_transpose(ctx, ggml_reshape_2d(ctx, ggml_cont(ctx, x), width * height, channels)));
             ggml_tensor * product = ggml_mul_mat(ctx, kernel, rows);
-            ggml_mul_mat_set_prec(product, GGML_PREC_F32);
+            ggml_prec_set_acc(product, GGML_PREC_F32);
             y = ggml_reshape_4d(ctx, ggml_cont(ctx, ggml_transpose(ctx, product)), width, height, kernel->ne[1], 1);
         } else if (depthwise) {
             // Pinned CPU direct depthwise uses F32 source, F32 weight and F32
@@ -504,7 +504,7 @@ struct graph_builder {
             ggml_tensor * product = ggml_mul_mat(ctx, lhs, rhs);
             // Pinned Metal honors this hint through its full-F32 dot path;
             // omitting it can silently use lower-precision simdgroup products.
-            ggml_mul_mat_set_prec(product, (model.fast || !opt.f32_matmul) ? GGML_PREC_DEFAULT : GGML_PREC_F32);
+            ggml_prec_set_acc(product, (model.fast || !opt.f32_matmul) ? GGML_PREC_UNDEFINED : GGML_PREC_F32);
             y = ggml_reshape_4d(ctx, product, x->ne[0], x->ne[1], kernel->ne[3], 1);
         } else if (model.dequant.count(kernel)) {
             y = pointwise_swapped(model.dequant.at(kernel), x);
@@ -521,7 +521,7 @@ struct graph_builder {
                 ggml_tensor * rhs =
                     ggml_reshape_2d(ctx, kernel, kernel->ne[0] * kernel->ne[1] * kernel->ne[2], kernel->ne[3]);
                 ggml_tensor * product = ggml_mul_mat(ctx, lhs, rhs);
-                if (opt.f32_matmul) ggml_mul_mat_set_prec(product, GGML_PREC_F32);
+                if (opt.f32_matmul) ggml_prec_set_acc(product, GGML_PREC_F32);
                 y = ggml_reshape_4d(ctx, product, patches->ne[1], patches->ne[2], kernel->ne[3], 1);
             } else {
                 ggml_tensor * lhs =
@@ -529,7 +529,7 @@ struct graph_builder {
                 ggml_tensor * rhs =
                     ggml_reshape_2d(ctx, kernel, kernel->ne[0] * kernel->ne[1] * kernel->ne[2], kernel->ne[3]);
                 ggml_tensor * product = ggml_mul_mat(ctx, lhs, rhs);
-                if (opt.f32_matmul) ggml_mul_mat_set_prec(product, GGML_PREC_F32);
+                if (opt.f32_matmul) ggml_prec_set_acc(product, GGML_PREC_F32);
                 y = ggml_reshape_4d(ctx, product, patches->ne[1], patches->ne[2], patches->ne[3], kernel->ne[3]);
                 y = ggml_cont(ctx, ggml_permute(ctx, y, 0, 1, 3, 2));
             }
@@ -1245,7 +1245,7 @@ bool graph_backend_controls(int n_threads, int runs, execution_stats & stats, st
             if (node->op == GGML_OP_ROLL) ++roll_nodes;
             if (node->op == GGML_OP_MUL_MAT) {
                 ++matmuls;
-                if (node->op_params[0] != (model.fast ? GGML_PREC_DEFAULT : GGML_PREC_F32))
+                if (node->op_params[0] != (model.fast ? GGML_PREC_UNDEFINED : GGML_PREC_F32))
                     throw std::runtime_error("MI-GAN graph matmul lost F32 precision");
             }
         }

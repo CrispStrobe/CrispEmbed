@@ -2318,7 +2318,7 @@ static PdGraph build_persistent_decode_graph(uocr_ctx & ctx, int max_kv) {
 
         float attn_scale = 1.0f / sqrtf((float)hd);
         ggml_tensor * attn = ggml_flash_attn_ext(g, Q, Kfull, Vfull, pd.t_mask, attn_scale, 0.0f, 0.0f);
-        ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32);
+        ggml_prec_set_acc(attn, GGML_PREC_F32);
         attn = ggml_reshape_2d(g, attn, D, 1);
         attn = ggml_mul_mat(g, ly.o_w, attn);
         x = ggml_add(g, x, attn);
@@ -2472,7 +2472,7 @@ static llm_attn_graph build_llm_layer_attn(uocr_ctx & ctx, int li, int T, int n_
 
     float attn_scale = 1.0f / sqrtf((float)hd);
     ggml_tensor * attn = ggml_flash_attn_ext(g, Q, Kfull, Vfull, mask, attn_scale, 0.0f, 0.0f);
-    if (core_env::on("UOCR_FA_F32")) ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32); // debug
+    if (core_env::on("UOCR_FA_F32")) ggml_prec_set_acc(attn, GGML_PREC_F32); // debug
     // flash_attn_ext output is [hd, nh, T]; reshape directly to [D, T] (llama.cpp
     // pattern). An intervening permute(0,2,1,3) scrambles head/token data whenever
     // T>1 (it is only a no-op for the T=1 decode step), corrupting the prefill.

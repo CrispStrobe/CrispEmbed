@@ -64,7 +64,7 @@ static std::vector<float> calculate(ggml_backend_t backend, ggml_tensor * weight
     auto * input = ggml_new_tensor_2d(ctx.get(), GGML_TYPE_F32, weight->ne[0], tokens);
     std::memcpy(input->data, x.data(), x.size() * 4);
     auto * y = ggml_mul_mat(ctx.get(), weight, input);
-    ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+    ggml_prec_set_acc(y, GGML_PREC_F32);
     auto * graph = ggml_new_graph_custom(ctx.get(), 32, false);
     ggml_build_forward_expand(graph, y);
     check(ggml_backend_graph_compute(backend, graph) == GGML_STATUS_SUCCESS, "lease matmul");

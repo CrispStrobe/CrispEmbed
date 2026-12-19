@@ -18,7 +18,7 @@ int main(int argc, char ** argv) {
     ggml_tensor * a = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, K, M);
     ggml_tensor * b = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, K, N);
     ggml_tensor * c = ggml_mul_mat(ctx, a, b);
-    if (prec) ggml_mul_mat_set_prec(c, GGML_PREC_F32);
+    if (prec) ggml_prec_set_acc(c, GGML_PREC_F32);
     ggml_cgraph * gf = ggml_new_graph(ctx);
     ggml_build_forward_expand(gf, c);
     ggml_gallocr_t ga = ggml_gallocr_new(ggml_backend_get_default_buffer_type(be));

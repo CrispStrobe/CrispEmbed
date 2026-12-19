@@ -132,7 +132,7 @@ static int run(int argc, char ** argv) {
             std::memcpy(x->data, normalized.data() + size_t(offset) * width, size_t(count) * width * sizeof(float));
             auto * y = ggml_mul_mat(ctx.get(), weight, x);
             std::fill_n(static_cast<float *>(y->data), size_t(rows) * count, std::numeric_limits<float>::quiet_NaN());
-            ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+            ggml_prec_set_acc(y, GGML_PREC_F32);
             require(ggml_backend_dev_supports_op(device, y), "actual CPU supports selected buffer operation");
             auto * graph = ggml_new_graph_custom(ctx.get(), 32, false);
             ggml_build_forward_expand(graph, y);

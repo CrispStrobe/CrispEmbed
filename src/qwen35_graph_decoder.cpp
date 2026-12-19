@@ -58,7 +58,7 @@ bool stored_project(graph_execution & backend, const std::vector<ggml_tensor *> 
     std::vector<ggml_tensor *> results;
     for (auto * weight : matrices) {
         auto * result = ggml_mul_mat(ctx.get(), weight, input);
-        ggml_mul_mat_set_prec(result, GGML_PREC_F32);
+        ggml_prec_set_acc(result, GGML_PREC_F32);
         ggml_set_output(result);
         ggml_build_forward_expand(graph, result);
         results.push_back(result);
