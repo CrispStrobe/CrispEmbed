@@ -258,3 +258,43 @@ refuses other models/base types and stamps `unlimited_ocr.quantization.policy`. 
 also clears both numerical bars but is smaller only by 74 MiB and lacks free-run evidence or a
 CPU margin (0.9708 vs 0.97), so it remains a candidate rather than a named policy. No published
 artifact, alias, default, recipe or app pin changes; the published Q8_0 was not re-scored.
+
+## Q8 policy real/held-out validation — 19 December 2026
+
+Source `69c2014f3`; portable hosted CPU kernel and a hosted physical Tesla T4 Vulkan run
+(driver 580.82.07, NVIDIA EGL ICD) rebuilt the named policy
+`unlimited_ocr2_q8_shared16_vision16_v1` from the published F16 GGUF (SHA-256 verified)
+and quantized it with `CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY`. Output: 4,002,527,456 B,
+SHA-256 `2394cdbc3b833e5b848931d21e388275ca49a7e74c9f53e51e2b276ce2021f32`, 146 Q8_0 / 593
+F16 tensors, no Q4_0, protected tensors byte-exact. It is 96 B larger than the v5
+explicit-rule recipe (4,002,527,360 B) because the policy adds the GGUF metadata key/value
+(`unlimited_ocr.quantization.policy`, two 48-byte aligned strings); the tensor type census
+matches v5. The raw reports retain `bytes_match_v5:false`, `type_counts_match_v5:true`.
+Full receipts and per-run logs: [summary](../tests/results/unlimited-ocr2/q8-policy-real-heldout-20261219/summary.md),
+[CPU report](../tests/results/unlimited-ocr2/q8-policy-real-heldout-20261219/cpu-report.json),
+[Vulkan report](../tests/results/unlimited-ocr2/q8-policy-real-heldout-20261219/vulkan-report.json).
+
+Pages: five pinned real scans from `docs/ocr-real-scans-v2.json` (prose, Fraktur, table,
+degraded Fraktur, CORD receipt; all SHA-256 verified, original F32 reference from
+`tests/results/ocr-real-scans/ref-uocr2.json`) plus three held-out frozen trial renders
+(`two-column`, `a4-dense`, `scan-sim`, not in the four tuning cases; scored against F16
+and ground truth). Current default runtime (F32 vision, fast decoder, tiled pages), both
+models on the same host/device per arm; all runs reached EOS before cap.
+
+| Device | Q8 vs F16 IDs exact | Normalized / box-stripped text = F16 | Max box Δ | Real / held-out mean CER, WER | Q8 vs F16 real-wall sum | Peak RSS Q8 / F16 |
+|---|---:|---|---:|---|---|---|
+| Hosted CPU (Xeon 2.20 GHz x4, 31.4 GiB) | 3/8 | 8/8 / 8/8 | 1 px | 0.0353, 0.0591 / 0.0083, 0.0119 | 1,000.6 / 1,120.7 s | 7,691.5 / 12,822.2 MiB |
+| Hosted Vulkan (Tesla T4, driver 580.82.07, EGL) | 7/8 | 8/8 / 8/8 | 1 px | 0.0353, 0.0591 / 0.0083, 0.0119 | 196.1 / 273.2 s | 4,131.4 / 4,427.0 MiB |
+
+On CPU, Q8 differs from F16 at box-coordinate tokens on five of eight pages
+(`en-prose@10`, `en-table@120`, `de-degraded@102`, `receipt@163`, `a4-dense@4`), all 1 px;
+on Vulkan only `en-table@120` differs (1 px). Against the original Python real-page
+reference, CPU F16 was ID-exact/raw-text-exact 5/5 while Q8 was 1/5 (`de-fraktur-grimm-319`)
+with normalized text equal 5/5; Vulkan F16 and Q8 were both ID-exact 3/5 with normalized text
+5/5. Every difference is box markup, not body text, and CER/WER/F16 equality holds. This
+validates free-decoding behavior on the added real/held-out set and puts the Q8 policy on an
+additional physical Vulkan device path; it does not establish token-exactness, Metal parity,
+or a publication decision. The Q4_K negative is unchanged: no v5 recipe cleared 0.94 on both
+CPU and CUDA, the published Q4_K_MIX is 0.9320 CPU / 0.9291 CUDA on the current default
+runtime (below the bar), and no Q4 policy or published file changed.
+
