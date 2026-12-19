@@ -71,7 +71,61 @@ def check_health(state, slots):
         raise ValueError("invalid or unavailable Paddle health telemetry")
 
 
-def placement(before, after, slots):
+# Same 11 counters as crispembed_paddle_placement_v1. The standalone
+# benchmark container has no dependency on the repository's test validators.
+PHASES = {"vision": ("projection", "attention"), "prefill": ("projection", "attention", "kv"),
+          "decode": ("projection", "attention", "kv")}
+SOFTWARE = ("llvmpipe", "lavapipe", "swiftshader", "softpipe", "swrast", "software rasterizer",
+            "microsoft basic render driver")
+
+
+def gpu_snapshot(state):
+    device = state.get("device_description")
+    if (not isinstance(device, str) or device.strip().lower() in ("", "cpu", "unknown")
+            or state["backend"].strip().lower() in ("cpu", "unknown")
+            or any(name in device.lower() for name in SOFTWARE)):
+        raise ValueError("missing Paddle GPU hardware identity or software renderer")
+    counts = state.get("placement")
+    if not isinstance(counts, dict):
+        raise ValueError("missing Paddle GPU placement counters")
+    for phase, kinds in PHASES.items():
+        total = counts.get(f"shared_{phase}_steps")
+        if type(total) is not int or total < 0:
+            raise ValueError(f"invalid shared {phase} counter")
+        for kind in kinds:
+            value = counts.get(f"gpu_{phase}_{kind}_steps")
+            if type(value) is not int or not 0 <= value <= total:
+                raise ValueError(f"invalid {phase} {kind} counter")
+    if (counts["shared_decode_steps"] != state["shared_steps"]
+            or counts["gpu_decode_projection_steps"] != state["gpu_projection_steps"]
+            or counts["shared_vision_steps"] < counts["shared_prefill_steps"]
+            or (counts["shared_prefill_steps"] > 0) != (state["peak_prefill_width"] >= 2)):
+        raise ValueError("inconsistent Paddle GPU placement totals")
+    return counts
+
+
+def gpu_delta(before, after):
+    """Only newly observed packed groups on the same hardware can qualify."""
+    start, end = gpu_snapshot(before), gpu_snapshot(after)
+    if before["device_description"] != after["device_description"]:
+        raise ValueError("Paddle GPU device changed during measurement")
+    delta = {}
+    for phase, kinds in PHASES.items():
+        key = f"shared_{phase}_steps"
+        total = delta[key] = end[key] - start[key]
+        if total <= 0:
+            raise ValueError(f"no newly measured shared {phase} groups")
+        for kind in kinds:
+            key = f"gpu_{phase}_{kind}_steps"
+            delta[key] = end[key] - start[key]
+            if delta[key] != total:
+                raise ValueError(f"incomplete shared GPU {phase} {kind} placement")
+    if delta["shared_vision_steps"] < delta["shared_prefill_steps"]:
+        raise ValueError("inconsistent measured packed groups")
+    return delta
+
+
+def placement(before, after, slots, *, require_gpu=False):
     """Use only the counter delta during this exclusive benchmark, excluding warmup."""
     check_health(before, slots)
     check_health(after, slots)
@@ -86,6 +140,9 @@ def placement(before, after, slots):
             or not minimum_decode <= delta["decoded_tokens"] <= maximum_decode
             or delta["shared_steps"] and after["peak_width"] < 2):
         raise ValueError("inconsistent Paddle health counters")
+    if require_gpu:
+        delta["placement"] = gpu_delta(before, after)
+        delta["device_description"] = after["device_description"]
     return dict(delta, slots=slots, backend=after["backend"])
 
 
@@ -101,16 +158,12 @@ def validate_run(summary, verified):
     receipt = summary.get("paddle_batch")
     if not isinstance(receipt, dict):
         raise ValueError("missing Paddle batch receipt")
-    delta = placement(receipt.get("before"), receipt.get("after"), slots)
+    delta = placement(receipt.get("before"), receipt.get("after"), slots, require_gpu=summary["require_gpu"])
     if delta != receipt.get("measured"):
         raise ValueError("Paddle measurement mismatch")
     if summary.get("require_shared") or summary.get("require_gpu"):
         if not delta["shared_steps"]:
             raise ValueError("no shared decoder steps observed")
-    if summary.get("require_gpu") and (
-            delta["gpu_projection_steps"] != delta["shared_steps"]
-            or delta["backend"].strip().lower() in ("cpu", "unknown")):
-        raise ValueError("incomplete shared GPU projection placement")
     if summary["good"] != summary["requests"] or verified != summary["requests"]:
         raise ValueError("incomplete or unverified Paddle responses")
     # The first token of each request is sampled in prefill, outside decode_steps.

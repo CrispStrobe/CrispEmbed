@@ -450,7 +450,8 @@ def main(argv=None):
     ap.add_argument("--paddle-batch-slots", type=int, choices=range(1, 17),
                     help="require native Paddle chat, verified EOS and local server telemetry; enable for managed startup")
     ap.add_argument("--require-shared", action="store_true", help="require measured shared decoder steps")
-    ap.add_argument("--require-gpu", action="store_true", help="require GPU projections on all shared decoder steps")
+    ap.add_argument("--require-gpu", action="store_true",
+                    help="require measured shared vision, prefill and decode groups with full monitored GPU placement")
     ap.add_argument("--gpu-device", help="sample local nvidia-smi for this single GPU index or UUID")
     ap.add_argument("--profile", default="unspecified", help="versioned benchmark configuration ID")
     ap.add_argument("--prompt", default="")
@@ -561,7 +562,8 @@ def main(argv=None):
         if args.paddle_batch_slots:
             try:
                 receipt["after"] = paddle_health(args)
-                receipt["measured"] = paddle.placement(before, receipt["after"], args.paddle_batch_slots)
+                receipt["measured"] = paddle.placement(before, receipt["after"], args.paddle_batch_slots,
+                                                       require_gpu=args.require_gpu)
             except (OSError, KeyError, ValueError, TypeError) as exc:
                 # Preserve all records and the measured timings, even for an ineligible trial.
                 gate_error = str(exc) if type(exc) is ValueError else type(exc).__name__

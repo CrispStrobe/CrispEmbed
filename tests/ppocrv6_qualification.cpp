@@ -66,8 +66,8 @@ static int run(int argc, char ** argv) {
                 valid = false;
             } else {
                 const auto & metrics = result.stage_metrics;
-                valid = valid && !metrics[0].accepted && metrics[0].text_chars > 0 &&
-                        !metrics[1].accepted && metrics[1].text_chars == 0 && metrics[2].accepted &&
+                valid = valid && !metrics[0].accepted && metrics[0].text_chars > 0 && !metrics[1].accepted &&
+                        metrics[1].text_chars == 0 && metrics[2].accepted &&
                         metrics[2].text_chars == metrics[0].text_chars;
             }
         }

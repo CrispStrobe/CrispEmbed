@@ -44,9 +44,10 @@ for each row, token totals and matching evidence counts across all trials.
 It rejects legacy heuristic runs and a bare `verified_eos` label. If
 `--paddle-batch-slots` is set, the sweep also checks matching slot count,
 device backend and exclusive decoder counter deltas on every trial. The
-serial baseline cannot require shared steps. Inspect measured shared and
-GPU projection deltas on concurrent candidates separately before claiming
-acceleration. Independent geometry, reading order, table, formula and
+serial baseline cannot require shared steps. Replay concurrent candidates
+with `benchmark.py --paddle-batch-slots 4 --require-gpu` at the selected
+slot count before claiming shared GPU placement. The replay checks every
+monitored operation in vision, prefill and decode. Independent geometry, reading order, table, formula and
 held-out transcription checks remain necessary for structured parsing.
 Record all-in and warm timings separately. This selector ranks warm
 development performance only.

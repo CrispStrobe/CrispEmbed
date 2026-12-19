@@ -155,8 +155,9 @@ def compare(base, candidate, max_regression):
             s1.get("model_file_sha256") == s2.get("model_file_sha256"), "run identity mismatch")
     require(all(s1.get(k) == s2.get(k) for k in ("paddle_batch_slots", "require_shared", "require_gpu",
                                                    "completion_evidence_counts"))
-            and s1.get("paddle_batch", {}).get("measured", {}).get("backend") ==
-                s2.get("paddle_batch", {}).get("measured", {}).get("backend"), "terminal or device mismatch")
+            and all(s1.get("paddle_batch", {}).get("measured", {}).get(k) ==
+                    s2.get("paddle_batch", {}).get("measured", {}).get(k)
+                    for k in ("backend", "device_description")), "terminal or device mismatch")
     require(p1.keys() == p2.keys(), "selected page IDs differ")
     for rid in p1:
         require(p1[rid][:4] == p2[rid][:4], f"input/gold/class mismatch {rid}")

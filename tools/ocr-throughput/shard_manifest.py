@@ -269,6 +269,8 @@ def reconcile(plan_path, plan_sha, results, destination):
                     settings.update(paddle_batch_slots=summary["paddle_batch_slots"],
                                     require_shared=summary["require_shared"], require_gpu=summary["require_gpu"],
                                     paddle_backend=summary["paddle_batch"]["measured"]["backend"])
+                    if summary["require_gpu"]:
+                        settings["paddle_device"] = summary["paddle_batch"]["measured"]["device_description"]
                 if config is not None and settings != config:
                     raise ValueError("different benchmark settings")
                 config = settings

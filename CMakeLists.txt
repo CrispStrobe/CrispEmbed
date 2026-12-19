@@ -357,7 +357,7 @@ list(APPEND CRISPEMBED_SOURCES src/surya_det.cpp)
 list(APPEND CRISPEMBED_SOURCES src/mixtex_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/qwen2vl_ocr.cpp)
 if(NOT EMSCRIPTEN)
-    list(APPEND CRISPEMBED_SOURCES src/paddle_batch.cpp src/paddle_document.cpp src/paddle_document_api.cpp
+    list(APPEND CRISPEMBED_SOURCES src/paddle_batch.cpp src/paddle_document.cpp src/paddle_document_api.cpp src/paddle_rectify.cpp
         src/pp_doclayout_v4.cpp src/pp_doclayout_v4_encoder.cpp
         src/pp_doclayout_v4_decoder.cpp src/pp_doclayout_v4_postprocess.cpp)
 endif()
@@ -1223,7 +1223,7 @@ target_link_libraries(test-paddleocr-vl-run PRIVATE crispembed)
 target_include_directories(test-paddleocr-vl-run PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 # Model-free request result ownership and stale-output isolation.
 if(NOT EMSCRIPTEN)
-    foreach(check IN ITEMS paddle_sequence paddle_batch_live paddle_document pp_doclayout_v4_forward pp_doclayout_v4_postprocess)
+    foreach(check IN ITEMS paddle_sequence paddle_batch_live paddle_document paddle_rectify pp_doclayout_v4_forward pp_doclayout_v4_postprocess)
         string(REPLACE "_" "-" target "test-${check}")
         add_executable(${target} tests/test_${check}.cpp)
         target_link_libraries(${target} PRIVATE crispembed)

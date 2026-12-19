@@ -98,11 +98,17 @@ intermediate activations and output tensors. All 12 regions agreed in class
 and rank. The largest coordinate difference was below 0.0005 original pixels
 and the largest score difference below 0.0000002.
 
+The [optional correction path](paddle-document.md#optional-page-correction)
+applies page roll, shear and perspective when cropping. The native
+implementation matched all RGB bytes for [178 crops](../tests/results/paddle-rectify/README.md)
+against pinned PaddleX, including three detector regions. It requires no
+OpenCV dependency at runtime.
+
 ## Remaining qualification
 
-- Compare against the separate Paddle deployment, including its full-page
-  deformation transform. The parser samples clipped projective quadrilaterals,
-  handles confident quarter turns and preserves the remaining warp parameters.
+- Compare model outputs against the separate Paddle deployment. The crop
+  comparison uses the same inputs for both croppers and cannot establish
+  checkpoint equivalence.
 - Score independent annotated documents for detection, reading order, tables,
   marginalia, formulas, scripts and recognition. Include blanks and skewed pages.
 - Measure cold and warm valid pages per second, peak memory, GPU placement

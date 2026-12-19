@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // One-page CLI for the opt-in PP-DocLayoutV4 + PaddleOCR-VL-1.8 parser.
 #include "paddle_document.h"
+#include "core/env_gate.h"
 #include "core/clean_exit.h"
 #include "paddle_document_api.h"
 #include "core/json_value.h"
@@ -22,7 +23,8 @@ int integer(const std::string & value, int lo, int hi) {
 
 int usage() {
     std::cerr << "Usage: test-paddle-document-run --layout V4.gguf --model Paddle1.8.gguf --image page.png "
-                 "[--max-tokens 2048] [--threads 4] [--batch-size 4] [--threshold 0.5] [--charts 0|1] [--seals 0|1]\n";
+                 "[--max-tokens 2048] [--threads 4] [--batch-size 4] [--threshold 0.5] [--charts 0|1] [--seals 0|1] "
+                 "[--rectify 0|1]\n";
     return 2;
 }
 
@@ -50,6 +52,8 @@ int run(int argc, char ** argv) {
                 settings.charts = integer(value, 0, 1) != 0;
             else if (key == "--seals")
                 settings.seals = integer(value, 0, 1) != 0;
+            else if (key == "--rectify")
+                settings.rectify = integer(value, 0, 1) != 0;
             else if (key == "--threshold") {
                 size_t end = 0;
                 settings.threshold = std::stof(value, &end);
@@ -63,6 +67,8 @@ int run(int argc, char ** argv) {
         return usage();
     }
     if (layout_path.empty() || model_path.empty() || image_path.empty()) return usage();
+    if (settings.rectify && !core_env::on("CRISPEMBED_PADDLE_RECTIFY"))
+        throw std::invalid_argument("--rectify 1 requires CRISPEMBED_PADDLE_RECTIFY=1");
     int width = 0, height = 0, channels = 0;
     if (!stbi_info(image_path.c_str(), &width, &height, &channels) || width < 2 || height < 2 || width > 32768 ||
         height > 32768 || int64_t(width) * height > 64000000)
@@ -71,8 +77,9 @@ int run(int argc, char ** argv) {
         stbi_load(image_path.c_str(), &width, &height, &channels, 3), stbi_image_free);
     if (!rgb) throw std::runtime_error("page decode failed");
     std::unique_ptr<crispembed_paddle_document, decltype(&crispembed_paddle_document_free)> engine(
-        crispembed_paddle_document_init(layout_path.c_str(), model_path.c_str(), threads, settings.slots,
-                                        settings.max_tokens, settings.threshold, settings.charts, settings.seals),
+        crispembed_paddle_document_init_ex(layout_path.c_str(), model_path.c_str(), threads, settings.slots,
+                                           settings.max_tokens, settings.threshold, settings.charts, settings.seals,
+                                           settings.rectify),
         crispembed_paddle_document_free);
     if (!engine) throw std::runtime_error("check pinned model files and both Paddle opt-in gates");
     size_t size = 0;

@@ -3,8 +3,11 @@
 #include "paddle_document_api.h"
 #include "core/json_value.h"
 #include "core/clean_exit.h"
+#include "core/sha256.h"
 
 #include <algorithm>
+#include <cmath>
+#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 #include <utility>
@@ -41,6 +44,121 @@ pp_doclayout_v4::page_output fixture(std::vector<int> labels) {
 
 recognition done(std::string s) {
     return { CRISPEMBED_PADDLE_EOS, 2, std::move(s), { 42, 2 }, 0.87f };
+}
+
+void gate(const char * value) {
+#ifdef _WIN32
+    _putenv_s("CRISPEMBED_PADDLE_RECTIFY", value);
+#else
+    setenv("CRISPEMBED_PADDLE_RECTIFY", value, 1);
+#endif
+}
+
+void rectification_tests() {
+    options opts;
+    opts.rectify = true;
+    auto raw = fixture({ 22 });
+    std::vector<crop> samples;
+    auto capture = [&](const std::vector<crop> & crops, int) {
+        samples = crops;
+        return std::vector<recognition>(crops.size(), done("ok"));
+    };
+    auto parse_page = [&]() { return parse_layout(raw, capture, rgb.data(), width, height, opts); };
+    gate("off");
+    try {
+        parse_page();
+        check(false, "accepted disabled page rectification");
+    } catch (const std::invalid_argument & e) {
+        check(std::string(e.what()).find("CRISPEMBED_PADDLE_RECTIFY") != std::string::npos, "rectification gate");
+    }
+    gate("1");
+    auto p = parse_page();
+    check(p.complete() && !p.page_homography && !p.blocks.at(0).crop_matrix && samples.at(0).rgb == rgb,
+          "plain page without warp prediction");
+
+    raw.warp_params = { 93.f, 0.8f, -3.f, 0.125f, -0.125f };
+    auto plain = core_json_value::parse(to_json(parse_page()));
+    check(field(plain, "page_correction").s == "plain" && field(plain, "page_homography").kind == value::null_t &&
+              field(field(plain, "blocks").a.at(0), "crop_matrix").kind == value::null_t && samples.at(0).rgb == rgb,
+          "low confidence bypasses both quarter turn and fine warp");
+
+    using warp = std::array<float, 5>;
+    auto plan = [](const warp & w) { return plan_correction(width, height, w); };
+    check(!plan({ 1.99f, 1, -1.99f, 0.13f, 0.03f }).homography && plan({ 2, 1, 0, 0, 0 }).homography &&
+              plan({ 0, 1, -2, 0, 0 }).homography && plan({ 0, 1, 0, 0.15f, 0 }).homography &&
+              plan({ 0, 1, 0, 0, 0.04f }).homography,
+          "two-degree gates and aspect-dependent keystone");
+    const auto extreme = plan({ 0, 1, 0, -1.5f, -1.5f });
+    check(extreme.homography && std::abs((*extreme.homography)[6] * width + (*extreme.homography)[7] * height +
+                                         (*extreme.homography)[8] - 0.15) < 1e-12,
+          "minimum projective denominator");
+
+    raw.warp_params = { 91.f, 0.95f, 0, 0, 0 };
+    p = parse_page();
+    auto turn = core_json_value::parse(to_json(p));
+    const auto & rotated = samples.at(0);
+    std::vector<uint8_t> expected;
+    for (int x = 0; x < width; ++x)
+        for (int y = height - 1; y >= 0; --y) {
+            const auto offset = rgb.begin() + 3 * (y * width + x);
+            expected.insert(expected.end(), offset, offset + 3);
+        }
+    check(rotated.width == height && rotated.height == width && rotated.rgb == expected,
+          "quarter turn is an exact RGB permutation");
+    check(field(turn, "page_correction").s == "quarter_turn" && p.clockwise_quarter_turns == 1 && !p.page_homography &&
+              p.blocks.at(0).crop_matrix == matrix3{ 0, -1, 7, 1, 0, 0, 0, 0, 1 } &&
+              p.blocks.at(0).crop_quad == std::array<float, 8>{ 0, 7, 0, 0, 15, 0, 15, 7 },
+          "quarter turn and inverse crop corners");
+
+    // Two different positions on one page. RGB digests, matrix entries and
+    // corners from PaddleX 42321d9c436de6ed7f4df34ae84c472eba54da00, OpenCV 4.12.
+    raw = fixture({ 22, 14, 22 });
+    raw.warp_params = { 93.f, 0.95f, -3.f, 0.125f, -0.125f };
+    const std::array<float, 8> left{ 1, 1, 9, 0, 11, 7, 0, 6 }, right{ 10, 1, 14, 2, 15, 7, 9, 6 };
+    for (int i = 0; i < 8; ++i) {
+        raw.pred_boxes[2 + i] = left[i] / (i % 2 ? height : width);
+        raw.pred_boxes[22 + i] = right[i] / (i % 2 ? height : width);
+    }
+    p = parse_page();
+    const auto json = core_json_value::parse(to_json(p));
+    const auto & blocks = field(json, "blocks").a;
+    check(p.complete() && field(json, "crop_method").s == "paddlex_page" &&
+              field(json, "page_correction").s == "homography" && p.clockwise_quarter_turns == 0 &&
+              std::abs(field(json, "page_homography").a.at(2).number() - 8.402234543988458) < 1e-12,
+          "full homography includes the rotation and preserves matrix precision");
+    check(samples.size() == 2 && samples.at(0).width == 7 && samples.at(0).height == 12 &&
+              core_sha256::bytes(samples[0].rgb.data(), samples[0].rgb.size()) ==
+                  "8644e7d9358e3ae9ad54dd305ed296a76a1c6a456557874fe3ad916bb8bd1004" &&
+              samples.at(1).width == 6 && samples.at(1).height == 6 &&
+              core_sha256::bytes(samples[1].rgb.data(), samples[1].rgb.size()) ==
+                  "0550e97241db14b0b7ea44b6edab5a64060ea4568abdb35b34e43108eae541cd",
+          "position-dependent equal-area crops match PaddleX including white borders and masks");
+    check(p.blocks.at(0).layout.quad == left && p.blocks.at(2).layout.quad == right &&
+              p.blocks.at(0).layout.box == std::array<float, 4>{ 0, 0, 11, 7 } && field(blocks.at(2), "rank").i == 2 &&
+              !blocks.at(1).get("crop_matrix"),
+          "rectification preserves original coordinates and layout-only blocks");
+    check(std::abs(field(blocks.at(0), "crop_matrix").a.at(2).number() - 7.4386247813511455) < 1e-12 &&
+              std::abs(field(blocks.at(2), "crop_matrix").a.at(5).number() + 8.725502217023143) < 1e-12 &&
+              std::abs(field(blocks.at(0), "crop_quad").a.at(2).number() + 1.0051871284072182) < 1e-6,
+          "per-block transforms and inverse-mapped crop outside input page");
+
+    raw = fixture({ 22 });
+    raw.pred_boxes[2] = 0.25f;
+    raw.pred_boxes[6] = 0.75f;
+    p = parse_page();
+    check(p.complete() && samples.at(0).rgb.front() == 255 && samples.at(0).rgb.at(12) == rgb.at(12),
+          "plain crop masks the quad exterior in white");
+    std::fill(raw.pred_boxes.begin(), raw.pred_boxes.end(), 0.5f);
+    raw.warp_params = { 5, 1, 0, 0, 0 };
+    samples.clear();
+    p = parse_page();
+    check(samples.empty() && !p.complete() && !p.blocks.at(0).output && !p.blocks.at(0).crop_matrix,
+          "degenerate rectified crop remains incomplete");
+    opts.rectify = false;
+    auto legacy = core_json_value::parse(to_json(parse_page()));
+    check(field(legacy, "crop_method").s == "clipped_projective_quad" && !legacy.get("page_correction") &&
+              !legacy.get("page_homography") && !field(legacy, "blocks").a.at(0).get("crop_matrix"),
+          "gate alone leaves default parser schema unchanged");
 }
 
 void tests() {
@@ -168,6 +286,7 @@ void tests() {
 static int crispembed_test_main() {
     try {
         tests();
+        rectification_tests();
         std::cout << checks << " document checks passed\n";
         return 0;
     } catch (const std::exception & e) {

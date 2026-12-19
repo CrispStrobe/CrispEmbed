@@ -19,6 +19,13 @@ CRISPEMBED_API crispembed_paddle_document * crispembed_paddle_document_init(cons
                                                                             const char * recognizer_path, int threads,
                                                                             int slots, int max_tokens, float threshold,
                                                                             int charts, int seals);
+// As above, optionally request page correction with rectify=1. This also
+// requires CRISPEMBED_PADDLE_RECTIFY=1. The original initializer never rectifies.
+CRISPEMBED_API crispembed_paddle_document * crispembed_paddle_document_init_ex(const char * layout_path,
+                                                                               const char * recognizer_path,
+                                                                               int threads, int slots, int max_tokens,
+                                                                               float threshold, int charts, int seals,
+                                                                               int rectify);
 
 // One caller at a time per engine, including teardown. A concurrent parse is
 // rejected. Input is exactly width * height * 3 bytes of tightly packed RGB8.

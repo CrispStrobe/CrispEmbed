@@ -12,9 +12,13 @@ import os
 from pathlib import Path
 import socket
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import time
 
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from paddle_batch_validate import validate_placement
 
 CHAT = "/v1/chat/completions"
 
@@ -94,6 +98,8 @@ def exercise(binary, model, image):
     with server(binary, model) as port:
         assert request(port, "/capabilities")["modules"]["paddle_batch"] is True
         assert request(port, "/v1/models")["data"][0]["id"] == model.name
+        before = request(port, "/health")["paddle_batch"]
+        assert before["device_description"].strip() and not any(validate_placement(before).values()), before
 
         def verify(case):
             route, cap, prompt = case
@@ -132,6 +138,8 @@ def exercise(binary, model, image):
         assert 1 <= stats["peak_width"] <= 4 and 1 <= stats["peak_prefill_width"] <= 4, stats
         assert 0 <= stats["shared_steps"] <= stats["decode_steps"] and stats["decode_steps"] > 0, stats
         assert stats["gpu_projection_steps"] == stats["cancelled_requests"] == 0, stats
+        assert stats["device_description"] == before["device_description"], stats
+        assert validate_placement(stats)["shared_decode_steps"] == stats["shared_steps"], stats
         print("Synthetic CPU batch counters", json.dumps(stats, sort_keys=True))
         for route in (CHAT, "/ocr/model"):
             for cap, prompt in [(8193, "OCR:"), (2, "A\0B"), (2, "x" * 4097)]:

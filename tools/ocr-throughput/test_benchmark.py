@@ -35,13 +35,26 @@ def health(calls=0):
             "cancelled_requests": 0, "rejected_requests": 0}
 
 
+def gpu_health(groups):
+    counts = {}
+    for phase, kinds in paddle.PHASES.items():
+        counts[f"shared_{phase}_steps"] = groups
+        for kind in kinds:
+            counts[f"gpu_{phase}_{kind}_steps"] = groups
+    return dict(health(groups), backend="CUDA0", device_description="test GPU", decoded_tokens=groups * 2,
+                shared_steps=groups, gpu_projection_steps=groups, placement=counts)
+
+
 class MockOCR(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
     def do_GET(self):
-        assert self.path == "/health"
-        self.reply({"paddle_batch": health(self.server.calls)})
+        if self.path != "/health":
+            self.send_error(404)  # Saturate probes optional monitoring routes.
+            return
+        state = next(self.server.snapshots) if hasattr(self.server, "snapshots") else health(self.server.calls)
+        self.reply({"paddle_batch": state})
 
     def do_POST(self):
         value = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -208,10 +221,9 @@ class Tests(unittest.TestCase):
         self.assertIn("unverified", summary["paddle_gate_error"])
 
     def test_gpu_requires_new_shared_placements_and_exclusive_counters(self):
-        before = dict(health(1), backend="CUDA0", decoded_tokens=2, shared_steps=1, gpu_projection_steps=1)
-        after = dict(before, decode_steps=3, decoded_tokens=6, shared_steps=3, gpu_projection_steps=3)
+        before, after = gpu_health(1), gpu_health(3)
         def verify(end):
-            receipt = dict(before=before, after=end, measured=paddle.placement(before, end, 2))
+            receipt = dict(before=before, after=end, measured=paddle.placement(before, end, 2, require_gpu=True))
             paddle.validate_run(dict(paddle_batch_slots=2, paddle_batch=receipt,
                                      require_gpu=True, require_shared=False, good=4,
                                      requests=4, generated_tokens=8), 4)
@@ -222,6 +234,66 @@ class Tests(unittest.TestCase):
             with self.subTest(end=end), self.assertRaises(ValueError):
                 verify(end)
         self.assertEqual(b.server_env(SimpleNamespace(paddle_batch_slots=2))["CRISPEMBED_SERVER_PADDLE_SLOTS"], "2")
+
+    def test_gpu_rejects_missing_partial_stale_and_software_placement(self):
+        before, after = gpu_health(1), gpu_health(3)
+        for key in after["placement"]:
+            for mode in ("missing", "partial", "wrong_type", "stale"):
+                end = gpu_health(3)
+                counters = end["placement"]
+                if mode == "missing":
+                    del counters[key]
+                elif mode == "partial":
+                    counters[key] -= 1
+                elif mode == "wrong_type":
+                    counters[key] = True
+                else:
+                    counters[key] = 1
+                with self.subTest(key=key, mode=mode), self.assertRaises(ValueError):
+                    paddle.placement(before, end, 2, require_gpu=True)
+        for identity in ("", None, "CPU", "unknown", "llvmpipe (LLVM)", "SwiftShader"):
+            with self.subTest(identity=identity), self.assertRaises(ValueError):
+                paddle.placement(dict(before, device_description=identity),
+                                 dict(after, device_description=identity), 2, require_gpu=True)
+        with self.assertRaises(ValueError):
+            paddle.placement(before, dict(after, device_description="other device"), 2, require_gpu=True)
+        # Shared prefill/vision from earlier work cannot qualify a decode-only interval.
+        end = gpu_health(3)
+        for key in end["placement"]:
+            if "decode" not in key:
+                end["placement"][key] = before["placement"][key]
+        with self.assertRaises(ValueError):
+            paddle.placement(before, end, 2, require_gpu=True)
+        # Unobserved KV placement before the measurement does not count against this run.
+        before["placement"]["gpu_decode_kv_steps"] -= 1
+        after["placement"]["gpu_decode_kv_steps"] -= 1
+        self.assertEqual(paddle.placement(before, after, 2, require_gpu=True)["placement"],
+                         gpu_health(2)["placement"])
+
+    def test_gpu_measurement_roundtrip(self):
+        self.server.paddle = True
+        self.server.snapshots = iter([gpu_health(1), gpu_health(3)])
+        code, summary, _ = self.run_harness([b"native"] * 4, "--paddle-batch-slots", "2", "--require-gpu")
+        self.assertEqual(code, 0)
+        receipt = summary["paddle_batch"]["measured"]
+        self.assertEqual(receipt["placement"], gpu_health(2)["placement"])
+        self.assertEqual(receipt["device_description"], "test GPU")
+        paddle.validate_run(summary, 4)
+        receipt["placement"]["gpu_prefill_kv_steps"] = 1
+        with self.assertRaises(ValueError):
+            paddle.validate_run(summary, 4)
+
+    def test_gpu_rejects_previous_projection_only_receipts(self):
+        before, after = gpu_health(1), gpu_health(3)
+        for state in (before, after):
+            del state["placement"], state["device_description"]
+        measured = paddle.placement(before, after, 2)
+        receipt = dict(before=before, after=after, measured=measured)
+        summary = dict(paddle_batch_slots=2, paddle_batch=receipt, require_gpu=False, require_shared=True,
+                       good=4, requests=4, generated_tokens=8)
+        paddle.validate_run(summary, 4)
+        with self.assertRaises(ValueError):
+            paddle.validate_run(dict(summary, require_gpu=True), 4)
 
     def test_pipeline_separate_tokens_unavailable(self):
         code, summary, rows = self.run_harness([b"ok"], "--route", "pipeline")

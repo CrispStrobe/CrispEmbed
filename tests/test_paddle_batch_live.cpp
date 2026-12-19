@@ -1,13 +1,18 @@
 // Real PaddleOCR-VL-1.8 scalar vs continuous-batch test. Run from the repository root:
 // CRISPEMBED_PADDLE_BATCH=1 build/test-paddle-batch-live model.gguf 4 [--require-gpu]
-// Model SHA is verified separately by tools/fetch_paddle_batch_model.py.
+// Compare captures with tools/paddle_batch_validate.py --cpu cpu.json [--gpu gpu.json].
 #include "core/clean_exit.h"
+#include "core/json.h"
+#include "core/sha256.h"
 #include "paddle_batch.h"
+#include "paddle_placement_json.h"
 #include "qwen2vl_ocr.h"
 #include "stb_image.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <iomanip>
+#include <iostream>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -90,7 +95,8 @@ float compare(const Request & r, const Result & ref) {
     require(scores && count == n && size_t(count) == ref.confidences.size(), "confidence count differs");
     float err = 0;
     for (int i = 0; i < count; ++i) {
-        require(std::isfinite(ref.confidences[i]) && scores[i] >= 0 && scores[i] <= 1, "invalid confidence");
+        require(ref.confidences[i] >= 0 && ref.confidences[i] <= 1 && scores[i] >= 0 && scores[i] <= 1,
+                "invalid confidence");
         err = std::max(err, std::abs(scores[i] - ref.confidences[i]));
     }
     std::fprintf(stderr, "matched %d IDs, terminal=%d, confidence max_abs=%g\n", n, crispembed_paddle_terminal_token(h),
@@ -99,12 +105,57 @@ float compare(const Request & r, const Result & ref) {
     return err;
 }
 
+template <typename T> void values(const T * data, int count) {
+    std::cout << '[';
+    for (int i = 0; i < count; ++i) std::cout << (i ? "," : "") << data[i];
+    std::cout << ']';
+}
+
+void output(const std::string & text, const int32_t * ids, const float * scores, int count, int terminal) {
+    std::cout << "{\"text\":\"" << core_json::json_escape_strict(text) << "\",\"terminal_token\":" << terminal
+              << ",\"token_ids\":";
+    values(ids, count);
+    std::cout << ",\"confidences\":";
+    values(scores, count);
+    std::cout << '}';
+}
+
+void capture(const char * id, const Image & image, const char * prompt, const Result & ref, const Request & req) {
+    std::cout << "\"" << id << "\":{\"rgb_sha256\":\"" << core_sha256::bytes(image.rgb.data(), image.rgb.size())
+              << "\",\"width\":" << image.w << ",\"height\":" << image.h << ",\"prompt\":\""
+              << core_json::json_escape_strict(prompt) << "\",\"max_tokens\":" << ref.max_tokens << ",\"scalar\":";
+    output(ref.text, ref.completion_ids.data(), ref.confidences.data(), int(ref.completion_ids.size()),
+           ref.eos ? ref.completion_ids.back() : -1);
+    std::cout << ",\"continuous\":";
+    int count = 0;
+    auto ids = crispembed_paddle_tokens(req.get(), &count);
+    output(std::string(crispembed_paddle_text(req.get()), crispembed_paddle_text_size(req.get())), ids,
+           crispembed_paddle_confidences(req.get(), nullptr), count, crispembed_paddle_terminal_token(req.get()));
+    std::cout << '}';
+}
+
+void check_gpu(const crispembed_paddle_placement_v1 & p) {
+    require(p.shared_vision_steps && p.gpu_vision_projection_steps == p.shared_vision_steps &&
+                p.gpu_vision_attention_steps == p.shared_vision_steps,
+            "incomplete packed GPU vision placement");
+    require(p.shared_prefill_steps && p.gpu_prefill_projection_steps == p.shared_prefill_steps &&
+                p.gpu_prefill_attention_steps == p.shared_prefill_steps &&
+                p.gpu_prefill_kv_steps == p.shared_prefill_steps,
+            "incomplete packed GPU prefill placement");
+    require(p.shared_decode_steps && p.gpu_decode_projection_steps == p.shared_decode_steps &&
+                p.gpu_decode_attention_steps == p.shared_decode_steps && p.gpu_decode_kv_steps == p.shared_decode_steps,
+            "incomplete shared GPU decoder placement");
+}
+
 void run(const char * model, int threads, bool require_gpu) {
+    auto sha = core_sha256::file(model);
+    require(!sha.empty(), "unreadable model");
     Image fox("tests/regression/images/fox.png"), formula("tests/regression/images/formula_quadratic.png");
     Scalar scalar(qwen2vl_ocr_init(model, threads), qwen2vl_ocr_free);
     require(bool(scalar), "scalar model init failed");
-    auto text = serial(scalar.get(), fox, "OCR:", 64);
+    auto text = serial(scalar.get(), fox, "OCR:", 17);
     auto math = serial(scalar.get(), formula, "Formula Recognition:", 64);
+    auto first = serial(scalar.get(), fox, "OCR:", 1);
     scalar.reset(); // Fit both paths into a single model's memory budget.
     // Ground truth from tests/results/paddleocr-vl/1.8/hosted-parity.json.
     require(text.eos && !text.capped && text.completion_ids.size() == 17 &&
@@ -114,11 +165,18 @@ void run(const char * model, int threads, bool require_gpu) {
                 math.text == R"(\[x=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}\])",
             "unexpected scalar formula fixture");
 
+    require(!first.eos && first.capped && first.text == "The" && first.completion_ids.size() == 1,
+            "unexpected scalar token limit");
+
     Batch batch(crispembed_paddle_batch_init(model, threads, 2), crispembed_paddle_batch_free);
     require(bool(batch), "batch model init failed (enable CRISPEMBED_PADDLE_BATCH=1)");
     const auto * name = crispembed_paddle_batch_backend(batch.get());
     require(name && *name, "missing backend identity");
     std::fprintf(stderr, "backend=%s\n", name);
+    const std::string backend(name);
+    const auto * description = crispembed_paddle_batch_device_description(batch.get());
+    require(description && *description, "missing device description");
+    const std::string device(description);
     auto a = submit(batch, fox, "OCR:", 17); // EOS at the cap takes precedence.
     // Mirror the same image geometry and prompt length to exercise packed
     // vision/prefill. A different-resolution formula then takes over this slot.
@@ -136,27 +194,39 @@ void run(const char * model, int threads, bool require_gpu) {
     const auto after = crispembed_paddle_batch_stats(batch.get());
     require(after.shared_steps > before.shared_steps && after.decoded_tokens > after.decode_steps,
             "replacement request did not share a graph with the survivor");
-    require(!require_gpu || after.gpu_projection_steps > 0, "no shared GPU projection step observed");
     require(!crispembed_paddle_cancel(a.get()), "completed request could still be cancelled");
     auto capped = submit(batch, fox, "OCR:", 1);
     drain(batch);
-    Result first = text;
-    first.eos = false;
-    first.capped = true;
-    first.text = "The";
-    first.completion_ids.resize(1);
-    first.confidences.resize(1);
+    const auto stats = crispembed_paddle_batch_stats(batch.get());
+    const auto placement = crispembed_paddle_batch_placement_v1(batch.get());
+    const auto placement_json = paddle_placement_json(batch.get());
     auto queued = submit(batch, fox, "OCR:", 64);
     batch.reset();
     check_cancelled(queued);
     // Compare after further slot reuse and batch teardown.
     const float err = std::max({ compare(a, text), compare(b, math), compare(capped, first) });
-    std::printf("{\"peak_width\":%d,\"peak_prefill_width\":%d,\"decode_steps\":%llu,"
-                "\"shared_steps\":%llu,\"decoded_tokens\":%llu,"
-                "\"gpu_projection_steps\":%llu,\"confidence_max_abs\":%.9g,\"eos\":2,\"capped\":1,\"cancelled\":2}\n",
-                after.peak_width, after.peak_prefill_width, (unsigned long long)after.decode_steps,
-                (unsigned long long)after.shared_steps, (unsigned long long)after.decoded_tokens,
-                (unsigned long long)after.gpu_projection_steps, err);
+    std::cout << std::setprecision(9) << "{\"schema\":\"crispembed.paddle_batch.v1\",\"model_sha256\":\"" << sha
+              << "\",\"backend\":\"" << core_json::json_escape_strict(backend) << "\",\"device_description\":\""
+              << core_json::json_escape_strict(device) << "\",\"threads\":" << threads
+              << ",\"peak_width\":" << stats.peak_width << ",\"peak_prefill_width\":" << stats.peak_prefill_width
+              << ",\"decode_steps\":" << stats.decode_steps << ",\"shared_steps\":" << stats.shared_steps
+              << ",\"decoded_tokens\":" << stats.decoded_tokens
+              << ",\"gpu_projection_steps\":" << stats.gpu_projection_steps << ",\"confidence_max_abs\":" << err
+              << ",\"eos\":2,\"capped\":1,\"cancelled\":2"
+              << ",\"cancelled_rgb_sha256\":\"" << core_sha256::bytes(other.rgb.data(), other.rgb.size())
+              << "\",\"placement\":" << placement_json << ",\"cases\":{";
+    capture("fox", fox, "OCR:", text, a);
+    std::cout << ',';
+    capture("formula", formula, "Formula Recognition:", math, b);
+    std::cout << ',';
+    capture("limit", fox, "OCR:", first, capped);
+    std::cout << "}}" << std::endl;
+    require(bool(std::cout), "capture output failed");
+    require(placement.shared_vision_steps == 1 && placement.shared_prefill_steps == 1 &&
+                placement.shared_decode_steps == stats.shared_steps &&
+                placement.gpu_decode_projection_steps == stats.gpu_projection_steps,
+            "inconsistent shared graph accounting");
+    if (require_gpu) check_gpu(placement);
 }
 } // namespace
 

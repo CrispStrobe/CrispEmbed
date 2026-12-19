@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "paddle_document.h"
+#include "core/env_gate.h"
 #include "core/json.h"
 #include "core/token_utf8.h"
 #include "marker_document.h"
@@ -77,6 +78,8 @@ const char * status_name(const block & b) {
 }
 
 void validate(const uint8_t * rgb, int width, int height, const options & settings) {
+    if (settings.rectify && !core_env::on("CRISPEMBED_PADDLE_RECTIFY"))
+        throw std::invalid_argument("page rectification requires CRISPEMBED_PADDLE_RECTIFY=1");
     if (!rgb || width < 2 || height < 2 || width > 32768 || height > 32768 || int64_t(width) * height > 64000000 ||
         settings.slots < 1 || settings.slots > 16 || settings.max_tokens < 1 || settings.max_tokens > 8192 ||
         !std::isfinite(settings.threshold) || settings.threshold < 0 || settings.threshold > 1)
@@ -159,6 +162,15 @@ template <typename Range> void array(std::ostream & json, const Range & values) 
     json << ']';
 }
 
+void matrix(std::ostream & json, const std::optional<matrix3> & transform) {
+    if (transform) {
+        const auto precision = json.precision(std::numeric_limits<double>::max_digits10);
+        array(json, *transform);
+        json.precision(precision);
+    } else
+        json << "null";
+}
+
 std::string quote(const std::string & s) {
     return "\"" + core_json::json_escape_strict(safe_text(s)) + "\"";
 }
@@ -200,10 +212,15 @@ page parse_layout(const pp_doclayout_v4::page_output & layout, const recognizer 
     result.height = height;
     result.settings = settings;
     result.warp_params = ordered.warp_params;
-    // The local projective crop already undoes tilt and perspective. Use the
-    // page head only for high-confidence quarter turns, sampling just once.
-    if (result.warp_params && (*result.warp_params)[1] >= 0.9f && std::abs((*result.warp_params)[0]) <= 180.0f)
+    correction plan;
+    if (settings.rectify) {
+        plan = plan_correction(width, height, result.warp_params);
+        result.page_homography = plan.homography;
+        result.clockwise_quarter_turns = (4 - plan.rot90_k) % 4;
+    } else if (result.warp_params && (*result.warp_params)[1] >= 0.9f && std::abs((*result.warp_params)[0]) <= 180.0f) {
+        // The default local projective crop already undoes tilt and perspective.
         result.clockwise_quarter_turns = (int(std::round((*result.warp_params)[0] / 90.f)) + 4) % 4;
+    }
 
     result.blocks.reserve(ordered.regions.size());
     std::vector<crop> crops;
@@ -221,14 +238,23 @@ page parse_layout(const pp_doclayout_v4::page_output & layout, const recognizer 
         b.layout = region;
         b.route = route_for(region.label, settings);
         if (b.route == task::image) continue;
-        float x[4], y[4];
-        for (int i = 0; i < 4; ++i) {
-            const int j = (i + 4 - result.clockwise_quarter_turns) % 4;
-            b.crop_quad[2 * i] = x[i] = std::clamp(region.quad[2 * j], 0.f, float(width - 1));
-            b.crop_quad[2 * i + 1] = y[i] = std::clamp(region.quad[2 * j + 1], 0.f, float(height - 1));
-        }
         crop c{ result.blocks.size() - 1, b.route, 0, 0, {} };
-        c.rgb = ocr_crop::extract_quad_projective_ordered(rgb, width, height, 3, x, y, &c.width, &c.height);
+        if (settings.rectify) {
+            auto sampled = rectify(rgb, width, height, region.quad, plan);
+            b.crop_quad = sampled.crop_quad;
+            b.crop_matrix = sampled.crop_matrix;
+            c.width = sampled.width;
+            c.height = sampled.height;
+            c.rgb = std::move(sampled.rgb);
+        } else {
+            float x[4], y[4];
+            for (int i = 0; i < 4; ++i) {
+                const int j = (i + 4 - result.clockwise_quarter_turns) % 4;
+                b.crop_quad[2 * i] = x[i] = std::clamp(region.quad[2 * j], 0.f, float(width - 1));
+                b.crop_quad[2 * i + 1] = y[i] = std::clamp(region.quad[2 * j + 1], 0.f, float(height - 1));
+            }
+            c.rgb = ocr_crop::extract_quad_projective_ordered(rgb, width, height, 3, x, y, &c.width, &c.height);
+        }
         if (c.rgb.empty()) {
             b.warnings.emplace_back("Invalid or oversized crop after clipping.");
             continue;
@@ -261,9 +287,16 @@ std::string to_json(const page & result) {
     json.imbue(std::locale::classic());
     json << std::setprecision(std::numeric_limits<float>::max_digits10) << std::boolalpha;
     json << "{\"schema\":\"crispembed.paddle_document.v1\",\"width\":" << result.width
-         << ",\"height\":" << result.height
-         << ",\"coordinates\":\"original_page_pixels\",\"crop_method\":\"clipped_projective_quad\""
-         << ",\"clockwise_quarter_turns\":" << result.clockwise_quarter_turns
+         << ",\"height\":" << result.height << ",\"coordinates\":\"original_page_pixels\",\"crop_method\":";
+    if (result.settings.rectify) {
+        const char * mode = result.page_homography           ? "homography"
+                            : result.clockwise_quarter_turns ? "quarter_turn"
+                                                             : "plain";
+        json << "\"paddlex_page\",\"page_correction\":" << quote(mode) << ",\"page_homography\":";
+        matrix(json, result.page_homography);
+    } else
+        json << "\"clipped_projective_quad\"";
+    json << ",\"clockwise_quarter_turns\":" << result.clockwise_quarter_turns
          << ",\"threshold\":" << result.settings.threshold << ",\"max_tokens\":" << result.settings.max_tokens
          << ",\"slots\":" << result.settings.slots << ",\"complete\":" << result.complete() << ",\"warp_params\":";
     if (result.warp_params)
@@ -288,6 +321,10 @@ std::string to_json(const page & result) {
             json << ",\"crop_quad\":";
             array(json, b.crop_quad);
             json << ",\"crop_width\":" << b.crop_width << ",\"crop_height\":" << b.crop_height;
+            if (result.settings.rectify) {
+                json << ",\"crop_matrix\":";
+                matrix(json, b.crop_matrix);
+            }
         } else
             ++images;
         if (b.output) {

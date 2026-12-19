@@ -5,6 +5,7 @@
 #include "core/gguf_loader.h"
 #include "core/json.h"
 #include "core/sha256.h"
+#include "core/paddle_placement_json.h"
 
 #include <cmath>
 #include <cstring>
@@ -48,14 +49,22 @@ int crispembed_paddle_document_abi(void) {
 crispembed_paddle_document * crispembed_paddle_document_init(const char * layout_path, const char * recognizer_path,
                                                              int threads, int slots, int max_tokens, float threshold,
                                                              int charts, int seals) {
+    return crispembed_paddle_document_init_ex(layout_path, recognizer_path, threads, slots, max_tokens, threshold,
+                                              charts, seals, 0);
+}
+
+crispembed_paddle_document * crispembed_paddle_document_init_ex(const char * layout_path, const char * recognizer_path,
+                                                                int threads, int slots, int max_tokens, float threshold,
+                                                                int charts, int seals, int rectify) {
     try {
         if (!layout_path || !*layout_path || !recognizer_path || !*recognizer_path || threads < 1 || threads > 256 ||
             slots < 1 || slots > 16 || max_tokens < 1 || max_tokens > 8192 || !std::isfinite(threshold) ||
             threshold < 0 || threshold > 1 || (charts != 0 && charts != 1) || (seals != 0 && seals != 1) ||
             !core_env::on("CRISPEMBED_PP_DOCLAYOUT_V4") || !core_env::on("CRISPEMBED_PADDLE_BATCH") ||
+            (rectify != 0 && (rectify != 1 || !core_env::on("CRISPEMBED_PADDLE_RECTIFY"))) ||
             !check_profile(recognizer_path))
             return nullptr;
-        paddle_document::options options{ max_tokens, slots, threshold, charts != 0, seals != 0 };
+        paddle_document::options options{ max_tokens, slots, threshold, charts != 0, seals != 0, rectify != 0 };
         auto engine = std::make_unique<crispembed_paddle_document>(layout_path, recognizer_path, threads, options);
         return engine->batch ? engine.release() : nullptr;
     } catch (...) {
@@ -78,6 +87,7 @@ const char * crispembed_paddle_document_parse(crispembed_paddle_document * engin
         auto page = paddle_document::parse(engine->layout, batch, rgb, width, height, engine->settings);
         const auto stats = crispembed_paddle_batch_stats(batch);
         const char * backend = crispembed_paddle_batch_backend(batch);
+        const char * device = crispembed_paddle_batch_device_description(batch);
         auto json = paddle_document::to_json(page);
         json.pop_back();
         std::ostringstream result;
@@ -85,9 +95,11 @@ const char * crispembed_paddle_document_parse(crispembed_paddle_document * engin
         result << json << ",\"rgb_sha256\":\"" << core_sha256::bytes(rgb, size) << "\""
                << ",\"layout\":\"PP-DocLayoutV4\",\"recognizer\":\"PaddleOCR-VL-1.8\",\"source_safetensors_sha256\":\""
                << kSourceSha << "\",\"backend\":\"" << core_json::json_escape_strict(backend ? backend : "unknown")
-               << "\",\"decode_steps\":" << stats.decode_steps << ",\"shared_steps\":" << stats.shared_steps
-               << ",\"peak_prefill_width\":" << stats.peak_prefill_width << ",\"peak_width\":" << stats.peak_width
-               << ",\"gpu_projection_steps\":" << stats.gpu_projection_steps << "}";
+               << "\",\"device_description\":\"" << core_json::json_escape_strict(device ? device : "unknown")
+               << "\",\"placement\":" << paddle_placement_json(batch) << ",\"decode_steps\":" << stats.decode_steps
+               << ",\"shared_steps\":" << stats.shared_steps << ",\"peak_prefill_width\":" << stats.peak_prefill_width
+               << ",\"peak_width\":" << stats.peak_width << ",\"gpu_projection_steps\":" << stats.gpu_projection_steps
+               << "}";
         auto bytes = result.str();
         auto owned = std::make_unique<char[]>(bytes.size() + 1);
         std::memcpy(owned.get(), bytes.c_str(), bytes.size() + 1);

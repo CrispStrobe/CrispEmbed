@@ -1,0 +1,78 @@
+{
+  "schema": "crispembed.paddle.software-vulkan-smoke.v1",
+  "scope": "Targeted synthetic two-request Vulkan shader test only. Does not qualify hardware placement, accuracy on real OCR, or throughput.",
+  "ggml": "772cf744d2d27b18c7ccdf19a7efbf57938636ce",
+  "sources_sha256": {
+    "tests/test_paddle_sequence.cpp": "03e475e10127778940e184f811bb95b7cee91008e76388f1742a3a3235819b45",
+    "src/qwen2vl_ocr.cpp": "eee22424c0396c0a8118c20d0ba8851153ff60246768b4a570652ff48661847c",
+    "src/paddle_batch.cpp": "c07898a4b707e1f199e1ee453e4c30f5bc765272bfa0c62d436de44d41999192",
+    "src/paddle_batch.h": "a5364775a8b71105f3f15470d3b8da3f63c796fe94031b51e18cf1978420dd2c",
+    "src/core/paddle_sequence.h": "fa1926206e6fcf410a95d64a1301bd482edfd45d33197ce39d8744f29197ec30"
+  },
+  "test_sha256": "ce1046745192e5a6df632edfe90db113ab9237e509ee685091c1ffb043f28df4",
+  "ggml_vulkan_sha256": "5a53dd67011a3491c6b5da26a4225a6f256c90a80af19aeb28dabbbb3fa19c33",
+  "build": "Linux x86_64, GCC 14, ggml Vulkan release build with ggml-vulkan.cpp at -O0. Generated mul_mm shader arrays embedded with .incbin to bound compiler memory. All 959 compiled arrays (27,801,376 bytes) compared byte-for-byte to glslc output and generated C++ array contents.",
+  "driver": "Mesa lavapipe 25.0.7-2+deb13u1, llvmpipe LLVM 19.1.7 (256 bits), Vulkan 1.4.305, PHYSICAL_DEVICE_TYPE_CPU",
+  "environment": {
+    "GGML_VK_VISIBLE_DEVICES": "0",
+    "LP_NUM_THREADS": "2",
+    "GALLIVM_PERF": "nopt",
+    "GGML_VK_PERF_LOGGER": "1",
+    "GGML_VK_PERF_LOGGER_FREQUENCY": "1"
+  },
+  "test": "test-paddle-sequence --software-vulkan",
+  "cases": [
+    {
+      "kv": "f16",
+      "exit_code": 0,
+      "log_sha256": "d591863b9a653dda7a691e3643908ef0e4c610e3fed3adc78df838149d85b050",
+      "backend": "Vulkan0",
+      "prefill_width": 2,
+      "decode_width": 2,
+      "shared_steps": 1,
+      "hardware_steps": 0,
+      "kv_allocations": 2,
+      "set_rows": 8,
+      "tokens": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "eos": [
+        2,
+        2
+      ]
+    },
+    {
+      "kv": "f32",
+      "exit_code": 0,
+      "log_sha256": "d3a265bcf1856300c4de7ace7cb8a0c9ca9f8bae88c4a9ba4d27f2d767db9496",
+      "backend": "Vulkan0",
+      "prefill_width": 2,
+      "decode_width": 2,
+      "shared_steps": 1,
+      "hardware_steps": 0,
+      "kv_allocations": 2,
+      "set_rows": 8,
+      "tokens": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "eos": [
+        2,
+        2
+      ]
+    }
+  ]
+}

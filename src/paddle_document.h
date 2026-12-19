@@ -3,6 +3,7 @@
 #pragma once
 
 #include "paddle_batch.h"
+#include "paddle_rectify.h"
 #include "pp_doclayout_v4.h"
 
 #include <functional>
@@ -18,6 +19,7 @@ struct options {
     float threshold = 0.5f;
     bool charts = false;
     bool seals = false;
+    bool rectify = false; // PaddleX page correction, requires CRISPEMBED_PADDLE_RECTIFY=1
 };
 
 enum class task { image, ocr, table, formula, chart, seal };
@@ -39,6 +41,7 @@ struct block {
     std::optional<recognition> output;
     std::string table_html;
     std::vector<std::string> warnings;
+    std::optional<matrix3> crop_matrix; // original page to crop, if corrected
     bool complete() const;
 };
 
@@ -48,6 +51,7 @@ struct page {
     std::optional<std::array<float, 5>> warp_params;
     int clockwise_quarter_turns = 0;
     std::vector<block> blocks;
+    std::optional<matrix3> page_homography; // includes any rotation when present
     // No detections are reported separately from successful nonempty pages.
     bool complete() const;
 };

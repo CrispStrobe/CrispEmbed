@@ -5,6 +5,7 @@
 #include "core/env_gate.h"
 #include "core/env_value.h"
 #include "core/json.h"
+#include "core/paddle_placement_json.h"
 #include "core/token_utf8.h"
 #include "load_control.h"
 
@@ -205,13 +206,17 @@ public:
     }
 
     void append_health(std::ostream & js) const {
+        // Use the live engine for every snapshot. Placement is cumulative
+        // across the worker lifetime, including requests that later cancel.
         const auto s = crispembed_paddle_batch_stats(batch.get());
+        const auto * device = crispembed_paddle_batch_device_description(batch.get());
         js << ",\"paddle_batch\":{\"available\":" << (available() ? "true" : "false") << ",\"slots\":" << slots
-           << ",\"backend\":\"" << core_json::json_escape(backend) << "\",\"decode_steps\":" << s.decode_steps
-           << ",\"shared_steps\":" << s.shared_steps << ",\"gpu_projection_steps\":" << s.gpu_projection_steps
-           << ",\"peak_width\":" << s.peak_width << ",\"peak_prefill_width\":" << s.peak_prefill_width
-           << ",\"decoded_tokens\":" << s.decoded_tokens << ",\"cancelled_requests\":" << cancelled.load()
-           << ",\"rejected_requests\":" << rejected.load();
+           << ",\"backend\":\"" << core_json::json_escape(backend) << "\",\"device_description\":\""
+           << core_json::json_escape(device ? device : "") << "\",\"placement\":" << paddle_placement_json(batch.get())
+           << ",\"decode_steps\":" << s.decode_steps << ",\"shared_steps\":" << s.shared_steps
+           << ",\"gpu_projection_steps\":" << s.gpu_projection_steps << ",\"peak_width\":" << s.peak_width
+           << ",\"peak_prefill_width\":" << s.peak_prefill_width << ",\"decoded_tokens\":" << s.decoded_tokens
+           << ",\"cancelled_requests\":" << cancelled.load() << ",\"rejected_requests\":" << rejected.load();
         const auto a = crispembed_paddle_batch_admission(batch.get());
         if (a.pixel_limit)
             js << ",\"admission\":{\"pixel_limit\":" << a.pixel_limit << ",\"byte_limit\":" << a.byte_limit

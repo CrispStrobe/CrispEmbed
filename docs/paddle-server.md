@@ -85,8 +85,17 @@ including the time spent decoding image files before native admission.
 counters in `paddle_batch`. The usual Prometheus running gauge counts
 model locks. Use the native counters for actual graph sharing.
 
-- `shared_steps` counts decoder turns with more than one live sequence.
-  `gpu_projection_steps` counts observed GPU projections on shared turns.
+- `device_description` identifies the device reported by the backend.
+  `placement` records actual graph assignments. Each shared vision,
+  prefill or decoder invocation increments the corresponding
+  `shared_<phase>_steps` once. The parallel `gpu_<phase>_<operation>_steps`
+  counters cover projections and attention, plus KV writes for prefill
+  and decode. They advance only when all operations in that class ran on
+  the selected hardware GPU. Known software renderers are excluded.
+- `shared_steps` and `gpu_projection_steps` preserve the decoder totals.
+  Compare before and after snapshots on an otherwise idle worker.
+  These counters exclude single-sequence work, preprocessing, sampling
+  and host transfers.
 - `decoded_tokens` counts the lanes in decoder turns. The first sampled
   token of each sequence comes from prefill and is excluded here.
 - `peak_prefill_width` and `peak_width` record separate maxima for prefill
@@ -112,14 +121,19 @@ driver wakeups, failure and cancellation, concurrent prompt and cap
 isolation, disconnect during decoding, slot reuse, the repetition guard,
 admission refusal and recovery, document errors and startup gates. The
 last check needs Python 3.11+ and the pinned F16 recognizer. Add
-`--require-gpu` on a GPU build to require observed GPU projections on
-every shared decoder turn.
+`--require-gpu` on a GPU build to require hardware placement for all
+measured operation classes in every shared group. The live test starts
+one formula request and queues two matching text images during its prefill.
+The text requests must share vision and prefill, then decode alongside
+the formula request. Missing or partial placement evidence fails the
+[shared validation checks](../tools/paddle_batch_validate.py).
 
 In the [three-thread CPU run](../tests/results/paddleocr-vl/1.8/http-cpu.json),
-both simultaneous chat responses matched the [frozen upstream output](../tests/results/paddleocr-vl/1.8/hosted-parity.json)
-exactly, including all 17 text and 23 formula IDs. Both sampled EOS on the
-last permitted token. The two image sizes used separate prefills and shared
-16 of 22 decoder turns. The final admission snapshot showed two EOS outcomes
-and zero active or queued requests. The two fixtures establish HTTP parity
-for these inputs only. GPU placement, sustained throughput and page-level
-quality remain unmeasured.
+all three chat responses matched the [frozen upstream output](../tests/results/paddleocr-vl/1.8/hosted-parity.json)
+exactly. The formula yielded 23 token IDs and each text request yielded 17.
+All three sampled EOS on the last permitted token. The text pair shared one
+vision pass and one prefill. The decoder shared 16 of 22 turns and reached
+three simultaneous sequences. The final snapshot showed no active or queued
+requests and zero GPU operations. These two fixtures establish HTTP parity
+for these inputs only. Hardware GPU placement, sustained throughput and
+page-level quality remain unmeasured.

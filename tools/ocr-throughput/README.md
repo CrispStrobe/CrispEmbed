@@ -75,11 +75,21 @@ totals against the observed decoder delta plus one prefill sample per
 request. Server cancellations or rejections invalidate the trial. A failed
 post-run check sets `paddle_gate_error` and returns nonzero. Retain the
 artifacts for diagnosis. `--require-shared` requires a measured shared
-decode step. `--require-gpu` also requires the reported backend to be
-non-CPU and every shared decode step to have observed GPU projections.
-These counters cover shared projections only. They cannot establish
-whole-graph placement, isolated device usage or real-world OCR quality.
-Lifetime peak widths in the snapshots can include prior requests.
+decode step.
+
+The stricter `--require-gpu` gate requires at least one newly measured
+shared group in **each** of vision, prefill and decode. Use compatible
+input sizes and enough concurrent requests to exercise all phases.
+Every shared group must place projections and attention on the GPU.
+Prefill and decode must also place both KV writes on that GPU in every
+layer. The gate checks a stable reported backend and device description,
+rejects known software renderers and reconciles the counter deltas against
+the older decoder totals. A projection-only receipt cannot qualify.
+The measured interval excludes warmup. Peak widths in the raw snapshots
+are process-wide. The receipt covers the monitored shared operations.
+Host preprocessing, single-request graphs, transfers and sampling still
+need separate measurement. Device names come from the trusted local
+server and do not identify a unique physical board.
 
 Exercise the managed CPU path with a generated tiny GGUF and no model
 download. The same decoded text must fail at a one-token cap and pass at
