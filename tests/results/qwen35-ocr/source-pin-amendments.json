@@ -510,6 +510,17 @@
             "ad3d2aedcc4d97b86e0ef0ad433998aada35c2ba Prepare closed native-HF weighted Q4KM-style Q6-head recipe [skip ci]"
           ],
           "reason": "Additive default-off InternVL2 named quantizer policies (a950c716c, 0089cf530) behind CRISPEMBED_QUANTIZE_INTERNVL2_POLICY, guarded to internvl2 sources and base type. Existing qwen35_ocr policy, legacy default quantizer output and rule evaluation are unchanged; frozen receipts are not rewritten."
+        },
+        {
+          "from_sha256": "fd97e7915569cf0af494c20094b252b6eee602b257442e2cc6e02798e3441ae4",
+          "to_sha256": "4514a97ff4e2de0948f3bed0c4cda835316890e1e7f158aebab96fb7beaed793",
+          "to_blob": "a1df04b34e988f0ea079124971dd6d01a3d39678",
+          "recorded_at_commit": "5f420fd9adff12537b15d0bf701633e9da42d69e",
+          "recorded": "2026-12-19",
+          "changed_by": [
+            "93c38e58227d3e10c9d6c0888531fc090b942193 oxr: let explicit tensor overrides protect large tables; add mixed-recipe Kaggle lane"
+          ],
+          "reason": "OXR mixed-recipe support (93c38e582): explicit --tensor-type overrides now apply after the opt-in CRISPEMBED_QUANTIZE_OXR_LARGE large-tensor policy, so a mixed OXR recipe can keep llm.lm_head.weight or decoder layers at F16 while the remaining large tables keep the policy type. The default quantizer path, qwen35_ocr policy and rule evaluation for all other models are unchanged; the published files, aliases, defaults and frozen receipts are untouched."
         }
       ]
     }
