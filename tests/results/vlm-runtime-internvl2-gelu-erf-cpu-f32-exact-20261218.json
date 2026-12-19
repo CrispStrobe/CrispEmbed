@@ -6,7 +6,7 @@
   "gpu": null,
   "kernel": "crispembed-internvl2-fresh-compare",
   "kernel_version": 8,
-  "url": "https://www.kaggle.com/code/chr1s4/crispembed-internvl2-fresh-compare",
+  "url": "https://www.kaggle.com/code/${KAGGLE_ACCOUNT}/crispembed-internvl2-fresh-compare",
   "source_commit": "fcf119e83e7b3e1c780add57d3aaae448e29a36c",
   "native_backend": "cpu",
   "native_cuda_arch": null,

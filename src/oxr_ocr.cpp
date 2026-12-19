@@ -187,7 +187,7 @@ ggml_tensor * mm(ggml_context * g, ggml_tensor * w, ggml_tensor * x) {
         w = ggml_cast(g, w, GGML_TYPE_F32);
     if (g_split_f16 && (w->type == GGML_TYPE_F32 || w->type == GGML_TYPE_F16)) return core_split_f16::mul_mat(g, w, x);
     auto * out = ggml_mul_mat(g, w, x);
-    if (!(g_f16_half_act && w->type == GGML_TYPE_F16)) ggml_mul_mat_set_prec(out, GGML_PREC_F32);
+    if (!(g_f16_half_act && w->type == GGML_TYPE_F16)) ggml_prec_set_acc(out, GGML_PREC_F32);
     return out;
 }
 ggml_tensor * linear(graph & g, ggml_tensor * x, const std::string & base, bool bias) {
@@ -528,7 +528,7 @@ ggml_tensor * attention(graph & g, ggml_tensor * q, ggml_tensor * k, ggml_tensor
     }
     if (g.owner.flash) {
         auto * out = ggml_flash_attn_ext(g.ctx, q, k, v, mask, scale, 0.0f, 0.0f);
-        ggml_flash_attn_ext_set_prec(out, GGML_PREC_F32);
+        ggml_prec_set_acc(out, GGML_PREC_F32);
         return ggml_reshape_2d(g.ctx, out, int64_t(hd) * nh, tq);
     }
     if (nkv != nh) {

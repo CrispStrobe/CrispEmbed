@@ -364,7 +364,7 @@ bool project_cpu(const std::vector<ggml_tensor *> & matrices, const float * hidd
         }
         stage.next(profile_event::project_graph);
         auto * result = ggml_mul_mat(ctx.get(), weight, input);
-        ggml_mul_mat_set_prec(result, GGML_PREC_F32);
+        ggml_prec_set_acc(result, GGML_PREC_F32);
         ggml_build_forward_expand(graph, result);
         results.push_back(result);
     }

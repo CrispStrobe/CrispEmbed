@@ -516,7 +516,7 @@ static vision_graph build_vision_graph(context & ctx, int n_patches) {
         ggml_tensor * attn;
         if (use_flash_attn) {
             attn = ggml_flash_attn_ext(g, Q, K, V, nullptr, scale, 0.0f, 0.0f);
-            ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32);
+            ggml_prec_set_acc(attn, GGML_PREC_F32);
             attn = ggml_reshape_2d(g, attn, D, T);
         } else {
             // Explicit F32 attention. This ViT has large "massive activation"

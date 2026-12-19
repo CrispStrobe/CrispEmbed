@@ -3,9 +3,9 @@
  "date": "2026-12-18",
  "execution": {
   "host": "Kaggle CPU",
-  "kernel": "chr1s4/crispembed-internvl2-fresh-compare",
+  "kernel": "${KAGGLE_ACCOUNT}/crispembed-internvl2-fresh-compare",
   "kernel_version": 7,
-  "url": "https://www.kaggle.com/code/chr1s4/crispembed-internvl2-fresh-compare",
+  "url": "https://www.kaggle.com/code/${KAGGLE_ACCOUNT}/crispembed-internvl2-fresh-compare",
   "source_commit": "a1073c8732fe3f0d9186eddd20042a8444a092cc",
   "build_mode": "portable",
   "threads": 4,

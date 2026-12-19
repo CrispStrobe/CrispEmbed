@@ -91,7 +91,7 @@ static int run(int argc, char ** argv) {
         auto * x = ggml_new_tensor_2d(ctx.get(), GGML_TYPE_F32, width, tokens);
         std::memcpy(x->data, input.data(), input_bytes.size());
         auto * y = ggml_mul_mat(ctx.get(), weight, x);
-        ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+        ggml_prec_set_acc(y, GGML_PREC_F32);
         require(ggml_backend_dev_supports_op(device, y), "actual CPU supports selected buffer operation");
         auto * graph = ggml_new_graph_custom(ctx.get(), 32, false);
         ggml_build_forward_expand(graph, y);

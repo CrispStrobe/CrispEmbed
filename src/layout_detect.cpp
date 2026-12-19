@@ -482,7 +482,7 @@ static ggml_status heron_compute(ggml_backend_t backend, ggml_cgraph * gf) {
     if (prec && !ggml_backend_is_cpu(backend))
         for (int i = 0; i < ggml_graph_n_nodes(gf); i++) {
             ggml_tensor * node = ggml_graph_node(gf, i);
-            if (node->op == GGML_OP_MUL_MAT) ggml_mul_mat_set_prec(node, GGML_PREC_F32);
+            if (node->op == GGML_OP_MUL_MAT) ggml_prec_set_acc(node, GGML_PREC_F32);
         }
     return ggml_backend_graph_compute(backend, gf);
 }
@@ -2725,7 +2725,7 @@ bool run_graph(context * ctx, graph_scope & gs, const std::vector<std::pair<cons
     if (ctx->dfine && ctx->dfine->gpu && dfine_gpu_prec_f32() && !g_layout_split_f16)
         for (int i = 0; i < ggml_graph_n_nodes(gs.gf); i++) {
             ggml_tensor * node = ggml_graph_node(gs.gf, i);
-            if (node->op == GGML_OP_MUL_MAT) ggml_mul_mat_set_prec(node, GGML_PREC_F32);
+            if (node->op == GGML_OP_MUL_MAT) ggml_prec_set_acc(node, GGML_PREC_F32);
         }
     if (core_env::on("CRISPEMBED_OXR_LAYOUT_MM_SHAPES")) // diagnostic: GEMM shapes and FLOPs
         for (int i = 0; i < ggml_graph_n_nodes(gs.gf); i++) {

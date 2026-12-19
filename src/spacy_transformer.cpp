@@ -333,7 +333,7 @@ struct TransformerPipeline::Impl {
             ggml_tensor * k = project(1);
             ggml_tensor * v = project(2);
             ggml_tensor * attended = ggml_flash_attn_ext(ctx, q, k, v, nullptr, scale, 0.0f, 0.0f);
-            ggml_flash_attn_ext_set_prec(attended, GGML_PREC_F32);
+            ggml_prec_set_acc(attended, GGML_PREC_F32);
             attended = ggml_reshape_2d(ctx, attended, W, TB); // [D, H, T, B] -> [W, TB]
             ggml_tensor * attention = layer_norm(ggml_add(ctx, x, linear(attended, p + "attn_out")), p + "attn_norm");
             ggml_tensor * ffn = ggml_gelu_erf(ctx, linear(attention, p + "ffn_in"));

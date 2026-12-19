@@ -1754,7 +1754,7 @@ static ggml_tensor * build_prefill_graph(ctx & c, ggml_context * g, ggml_cgraph 
             }
 
             ggml_tensor * attn_out = ggml_flash_attn_ext(g, Q, K, V, mask, scale, 0.0f, 0.0f);
-            if (attn_prec_f32()) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
+            if (attn_prec_f32()) ggml_prec_set_acc(attn_out, GGML_PREC_F32);
             attn_out = ggml_reshape_2d(g, attn_out, D, n_tokens);
 
             h = ggml_mul_mat(g, l.attn_out_proj_w, attn_out);
@@ -1950,7 +1950,7 @@ static ggml_cgraph * build_decode_step_graph(ctx & c, ggml_context * g, int n_kv
             // No mask needed: only n_kv+1 valid positions in the view
             const float scale = 1.0f / sqrtf((float)head_dim);
             ggml_tensor * attn_out = ggml_flash_attn_ext(g, Q, K_full, V_full, nullptr, scale, 0.0f, 0.0f);
-            if (attn_prec_f32()) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
+            if (attn_prec_f32()) ggml_prec_set_acc(attn_out, GGML_PREC_F32);
             attn_out = ggml_reshape_2d(g, attn_out, D, 1);
 
             h = ggml_mul_mat(g, l.attn_out_proj_w, attn_out);
