@@ -8,6 +8,22 @@
 - **Limits:** CrispASR baseline is its actual pin `b2c04a75` because `772cf744` is not source-compatible with `origin/main`; CrispEmbed resource sampling was not recovered before the Colab session expired; CrispASR separation/ASR uses `samples/jfk.wav` only. No published model/alias/default/recipe/app pin changed. Details: [unified Vulkan A/B](docs/unified-vulkan-ab.md).
 - **Migration:** `crispstrobe-ops` was fast-forwarded to `e2ce8d48ffee6238a5e6f60628f6ccc64c19596a`; branch `feat/ggml-unified-e2ce8d48-20261219` ports the live CrispEmbed API calls permanently (`ggml_prec_set_acc`, `ggml_add`, `GGML_PREC_UNDEFINED`), updates `.gitmodules` branch to `crispstrobe-ops` and the ggml gitlink to `e2ce8d48`. Local Release Vulkan build (crispembed CLI, OXR runners/graph, TeleOCR FFN, Qwen2VL bench, Qwen3.5 delta) passed; `test-oxr-graph` 16 checks/0 failures, `test_env_vars_documented`, `test_ci_selection`, `test_internvl2_quant_policy`, and a direct CPU `ggml_add` scalar-broadcast check passed. Published artifacts, aliases, recipes and defaults unchanged.
 
+## Unlimited-OCR-2 current-runtime sweep — 19 December 2026
+
+- Hosted portable CPU and Tesla T4 CUDA v5 sweeps at `6759193f3`: `q8sh16_vall16` clears the
+  Q8_0 bar on both devices (CPU 0.9853 `table`, CUDA 0.9766 `receipt`; 3,817.1 MiB; body text =
+  F16 4/4, EOS 4/4, free IDs exact 1/4 `paragraphs`, boxes ≤3 px). Added opt-in policy
+  `unlimited_ocr2_q8_shared16_vision16_v1` (= recipe `q8sh16_vall16`), test/table sync and docs;
+  no published artifact, alias, default, recipe or app pin changed. Receipts:
+  [CUDA](tests/results/unlimited-ocr2/q4k-sweep/kaggle-cuda-v5/summary.md),
+  [CPU](tests/results/unlimited-ocr2/q4k-sweep/kaggle-cpu-v5/summary.md).
+- Negative evidence retained: `q4kns_vall16` clears CUDA 0.9467 but fails the Q4_K bar on CPU
+  (0.9223 `german`); all other v5 Q4_K arms are below CUDA 0.94 (`q4kns` 0.9291, `sam16` 0.9265,
+  `clip16` 0.9282, `vboth16` 0.9254, `vallproj16` 0.9266). No new Q4 policy.
+- `q8_vboth16` clears both numerical bars (CPU 0.9708 `paragraphs`, CUDA 0.9723 `receipt`) but
+  was forced-only without a free decoded transcript; kept as a candidate, not a policy. The
+  published F32-sourced Q8_0/Q4_K_MIX files were not re-scored or republished.
+
 ## Compact OCR support and quality gates
 
 This plan governs new OCR adoption and promotion of existing models and
@@ -3046,8 +3062,9 @@ Source: `docs/unlimited-ocr2-q4k-recipes.md`. Both named policies clear the Q4_K
 hosted CPU (portable) and CUDA T4. `Q4_K_MIX` (`unlimited_ocr2_q4k_shared8_v1`) was
 [published and re-verified](tests/results/unlimited-ocr2/publication-42371027698.json)
 in run 42371027698; review alias and consumer coverage separately.
-- TODO: Q8_0 is 0.9555 on CUDA (< 0.97; CPU 0.9739). Find a CUDA-qualifying Q8_0 recipe
-  (F16 shared experts / attention) and re-score the published F32-sourced Q8_0.
+- Resolved 19 December 2026: current-runtime recipe `q8sh16_vall16`
+  (`unlimited_ocr2_q8_shared16_vision16_v1`) clears 0.9853 CPU / 0.9766 CUDA; the published
+  F32-sourced Q8_0 was not re-scored or republished (see the 19 December sweep section).
 - Metal arm not measured.
 
 ## Josev Q4_K sweep — 3 November 2026 (perf/q4k-josev-20261103)

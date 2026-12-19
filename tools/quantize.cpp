@@ -173,7 +173,7 @@ static const std::vector<MinicpmPolicy> & minicpm_policies() {
 }
 static const MinicpmPolicy * g_minicpm_policy = nullptr;
 
-// Named Unlimited-OCR-2 Q4_K-class policy (docs/unlimited-ocr2-q4k-recipes.md), opt-in
+// Named Unlimited-OCR-2 quantizer policy (docs/unlimited-ocr2-q4k-recipes.md), opt-in
 // with CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY=<name>, the published F16 source
 // (general.architecture unlimited_ocr, unlimited_ocr.variant 2) and the policy's base
 // type. Rules go before any --tensor-type rule, like the qwen2vl policies, and equal
@@ -200,6 +200,15 @@ static const std::vector<UnlimitedOcr2Policy> & unlimited_ocr2_policies() {
             { "l.blk.*.ffn_down_exps.weight", GGML_TYPE_IQ4_NL },
             { "l.blk.0.ffn_down.weight", GGML_TYPE_IQ4_NL },
             { "l.blk.*.shared_exp.*", GGML_TYPE_Q8_0 } } },
+        // = recipe "q8sh16_vall16": Q8_0 decoder/attention/head with shared experts and
+        // all vision/projector matrices F16; clears the Q8_0 bar on CPU and CUDA T4 on
+        // the current runtime with box-stripped text equal to F16 on all four cases.
+        { "unlimited_ocr2_q8_shared16_vision16_v1",
+          GGML_FTYPE_MOSTLY_Q8_0,
+          { { "c.pos_embed", GGML_TYPE_F16 },
+            { "l.blk.*.shared_exp.*", GGML_TYPE_F16 },
+            { "v.*", GGML_TYPE_F16 },
+            { "c.*", GGML_TYPE_F16 } } },
     };
     return policies;
 }
@@ -2057,7 +2066,8 @@ int main(int argc, char ** argv) {
         if (!g_unlimited_ocr2_policy) {
             fprintf(stderr,
                     "unknown CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY '%s' "
-                    "(unlimited_ocr2_q4k_v1|unlimited_ocr2_q4k_shared8_v1)\n",
+                    "(unlimited_ocr2_q4k_v1|unlimited_ocr2_q4k_shared8_v1|"
+                    "unlimited_ocr2_q8_shared16_vision16_v1)\n",
                     name);
             return 1;
         }
