@@ -17,9 +17,13 @@ SHA-256 `bc4d4e19…d6273`) and quantized the same recipe from F16 and F32: all 
 are byte-identical (tensor-data SHA-256 `e0422173…4119`; whole-file SHA differs only by source
 metadata), and the F32-derived file is 5/5 token/text/EOS exact with prefill cosines >= 0.999939
 vs F16 ([report](tests/results/oxr/f32-source-97f07dd7.json),
-[conversion](tests/results/oxr/f32-conversion-20261219.json)). Limits: final-logit cosine against
-original F32 is still not separately scored; no publication, alias, default, app pin, CUDA/Metal
-or latency change.
+[conversion](tests/results/oxr/f32-conversion-20261219.json)). A round-3 hosted CPU screen at
+`54af5a0ff` tested eight partial F16-layer groups and Q6_K/Q5_K/IQ4_NL visual heads with all F16
+LLM layers on German: none was exact (first divergence 35/55, IQ4_NL 214), so no smaller exact
+recipe was found and the all-28-F16-layer + Q8_0 visual-head candidate remains the exact one
+([report](tests/results/oxr/mixed-quality-round3-54af5a0ff.json)). Limits: final-logit cosine
+against original F32 is still not separately scored; no publication, alias, default, app pin,
+CUDA/Metal or latency change.
 
 ## 19 December 2026 — Unified ggml Vulkan A/B
 

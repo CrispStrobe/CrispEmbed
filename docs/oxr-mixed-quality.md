@@ -76,6 +76,35 @@ The last three Q4_K-head results isolate the remaining German failure: with F16 
 Q4_K visual head alone still flips token 55; replacing it with Q8_0 removes the flip. Q4_K visual
 head remains a real limitation, not just an activation-quantization artifact.
 
+## Round 3 — layer-subset and visual-head screen (negative)
+
+Hosted portable-CPU kernel `tools/kaggle/oxr-mixed-quality` at source `54af5a0ff`
+([raw report](../tests/results/oxr/mixed-quality-round3-54af5a0ff.json)) screened eight partial
+F16-layer groups under the exact Q8 visual-head/LM-head-F16 recipe, plus Q6_K, Q5_K and IQ4_NL
+visual heads with all 28 LLM layers F16. The F16 control reproduced the 401-token original German
+stream exactly; no candidate was exact (`finalists=[]`), so the other four cases were not run for
+candidates. `llm.logits` cosine/max-abs against F16 are prefill-stage comparisons.
+
+| Recipe | MiB | German first div. | Tokens | `llm.logits` cos | max abs | Notes |
+|---|---:|---:|---:|---:|---:|---|
+| `q8hl_layers0_7_f16` | 2187.0 | 55 | 381 | 0.999675 | 0.2294 | partial layers F16 |
+| `q8hl_layers8_15_f16` | 2187.0 | 35 | 394 | 0.999705 | 0.2303 | partial layers F16 |
+| `q8hl_layers16_23_f16` | 2187.0 | 55 | 379 | 0.999782 | 0.1767 | partial layers F16 |
+| `q8hl_layers0_13_f16` | 2271.4 | 55 | 396 | 0.999733 | 0.2085 | partial layers F16 |
+| `q8hl_layers14_27_f16` | 2271.4 | 55 | 379 | 0.999916 | 0.1341 | partial layers F16 |
+| `q8hl_layers20_27_f16` | 2187.0 | 55 | 397 | 0.999851 | 0.1916 | partial layers F16 |
+| `q8hl_layers16_27_f16` | 2243.3 | 55 | 379 | 0.999902 | 0.1457 | partial layers F16 |
+| `q8hl_layers12_27_f16` | 2299.5 | 55 | 379 | 0.999919 | 0.1256 | partial layers F16 |
+| `f16layers_q6head_lmhead_f16` | 2398.5 | 55 | 401 | 0.999970 | 0.0785 | all layers F16, Q6_K visual head |
+| `f16layers_q5head_lmhead_f16` | 2360.3 | 55 | 401 | 0.999976 | 0.0731 | all layers F16, Q5_K visual head |
+| `f16layers_iq4nlhead_lmhead_f16` | 2324.3 | 214 | 403 | 0.999943 | 0.0899 | all layers F16, IQ4_NL visual head |
+
+No partial F16 layer subset or lower-precision visual head reproduced the all-28-layers-F16 plus
+Q8_0 visual-head exactness. The 2,468.3 MiB `f16layers_q8head_lmhead_f16` candidate remains the
+smallest exact OXR recipe in this screen; the Q4_K/Q6_K/Q5_K/Q8_0 visual-head sensitivity is
+recorded above. This is a negative screening result, not a complete combinatorial search over all
+layer subsets.
+
 ## Exact 5/5 candidate (unpublished)
 
 Recipe: base `q8_0`, `CRISPEMBED_QUANTIZE_OXR_LARGE=q8_0`, `CRISPEMBED_QUANTIZE_OXR_VISION=f16`,
@@ -119,6 +148,8 @@ Limits and next steps:
   the native F16 run and token/text/EOS equality is against the frozen original IDs.
 - It is an exact, smaller-than-F16 fallback, not a Q8_0-layer or Q4_K-sized recipe. No Q8_0-layer
   or Q4_K-head recipe below 2.47 GiB achieved exactness in this screen.
-- Next: full precision-acceptance scoring; find the minimal F16 layer subset (the all-layer screen
-  is conservative); repair or calibrate the Q4_K visual head; test CUDA/Metal parity and latency.
-  No publication, alias, default or app change is implied.
+- Round 3 tested eight partial F16-layer groups and Q6_K/Q5_K/IQ4_NL visual heads; all were
+  non-exact, so the all-28-F16-layer + Q8_0 visual-head recipe remains the exact candidate.
+- Next: full precision-acceptance scoring, CUDA/Metal parity and latency; a targeted minimal-layer
+  search only if a cheaper exact recipe is required. No publication, alias, default or app change
+  is implied.

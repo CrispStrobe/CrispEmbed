@@ -678,8 +678,11 @@ with F16 LLM layers. A direct F32-source repeat (`97f07dd78`) authenticated the 
 and reproduced all 752 tensor payloads byte-identically (2,588,192,256 bytes; tensor-data SHA-256
 `e0422173…4119`; 5/5 token/text/EOS exact vs original IDs; prefill cosines >= 0.999939 vs F16
 [report](../tests/results/oxr/f32-source-97f07dd7.json)). This remains an unpublished research
-candidate; it needs final-logit precision-acceptance scoring, minimal-layer narrowing and CUDA/Metal
-checks before any owner decision. The published files, aliases, defaults and app pins are unchanged.
+candidate; it needs final-logit precision-acceptance scoring, CUDA/Metal checks and targeted
+minimal-layer narrowing before any owner decision. A round-3 screen (`54af5a0ff`, 11 recipes) found
+no exact partial F16-layer subset or Q6_K/Q5_K/IQ4_NL visual-head alternative
+([report](../tests/results/oxr/mixed-quality-round3-54af5a0ff.json)). The published files, aliases,
+defaults and app pins are unchanged.
 
 ## Validation evidence and remaining gates
 
