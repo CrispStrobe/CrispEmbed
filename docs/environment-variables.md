@@ -327,6 +327,13 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   `"Assistant:\n"`), else legacy `"Assistant: "`. `1` forces `"Assistant:\n"`;
   `0` forces `"Assistant: "`.
 
+- `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH` — experimental, default off.
+  Only upstream-profile PaddleOCR-VL with a successful F16 backend KV cache
+  is eligible. Reuse one decode graph per 256-token attention bucket instead
+  of rebuilding it per token; dynamic KV writes select each row by graph input.
+  This changes graph shape and can affect arithmetic, so exact decoded parity,
+  repeat stability and backend throughput remain separate, pending gates.
+
 ### VLM memory budgets
 
 Each budget is also settable per context through the C API (`qwen2vl_ocr_set_max_pixels`, `qwen2vl_ocr_set_kv_type`, `qwen2vl_ocr_set_kv_on_cpu`, `glm_ocr_set_max_pixels`, and the existing `*_set_max_tokens`), which wins over the environment. Unset, every engine keeps its reference behaviour; `CRISPEMBED_VLM_MEM_REPORT=1` prints what each stage holds.
@@ -475,7 +482,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-549 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+550 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1423,6 +1430,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_PREPROC` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_NO_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |

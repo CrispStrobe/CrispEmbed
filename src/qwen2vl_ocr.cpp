@@ -3400,7 +3400,7 @@ static ggml_cgraph * build_decode_step_graph(context & ctx, ggml_context * g, in
     ggml_set_input(kv_mask);
 
     // A graph input selects the cache row without changing any view offsets.
-    // The opt-in MinerU graph can therefore be allocated once per request.
+    // The opt-in persistent graph can therefore be allocated once per bucket.
     ggml_tensor * kv_index = nullptr;
     if (dynamic_kv_index) {
         kv_index = ggml_new_tensor_1d(g, GGML_TYPE_I64, 1);
@@ -3830,11 +3830,15 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     std::vector<float> logits_data(V);
 
     // One persistent decode graph per 256-token attention bucket (set_rows KV
-    // write at a graph-input row). Opt-in per profile; both keep the
+    // write at a graph-input row). Opt-in per profile; all keep the
     // rebuild-every-step path as the default.
+    const bool paddle_reuse = qwen2vl_decode_policy::paddle_reuse_decode_graph(
+        ctx.paddle_upstream_profile, backend_kv_ok && ctx.kvc.k && ctx.kvc.k->type == GGML_TYPE_F16,
+        core_env::on("CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH"));
     const bool reuse_decode =
         backend_kv_ok && ((ctx.is_mineru25_pro && core_env::on("CRISPEMBED_MINERU25_PRO_REUSE_DECODE_GRAPH")) ||
-                          (ctx.is_teleocr && core_env::on("CRISPEMBED_TELEOCR_REUSE_DECODE_GRAPH")));
+                          (ctx.is_teleocr && core_env::on("CRISPEMBED_TELEOCR_REUSE_DECODE_GRAPH")) || paddle_reuse);
+    int decode_graph_builds = 0;
     const bool bucket_attention = reuse_decode || (backend_kv_ok && ggml_is_quantized(ctx.kvc.k->type));
     struct decode_graph_owner {
         context & owner;
@@ -3931,6 +3935,7 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
                 g = ggml_init(ip);
                 if (!g) return false;
                 gf = build_decode_step_graph(ctx, g, n_kv, pos, attention_extent, reuse_decode);
+                ++decode_graph_builds;
                 if (reuse_decode) {
                     cached.g = g;
                     cached.gf = gf;
@@ -4046,6 +4051,8 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
 
     if (bench) {
         fprintf(stderr, "[qwen2vl-bench] decode_total: %lldms (%d steps)\n", decode_total_ms, decode_steps);
+        fprintf(stderr, "[qwen2vl-bench] decode_graphs: reuse=%d builds=%d steps=%d\n", reuse_decode ? 1 : 0,
+                decode_graph_builds, decode_steps);
         auto total_ms =
             std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t_gen_total)
                 .count();

@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -46,7 +47,10 @@ ARMS = {
     "default-ngram-8": ({"CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM": "8"}, 0),
 }
 STAGE_ARMS = ("default", "legacy", "interp-pos", "original-exact-ops")
-GATE_NAMES = sorted({k for gates, _ in ARMS.values() for k in gates})
+REUSE_ARM = "default-reuse-decode-graph"
+REUSE_GATE = "CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH"
+BENCH_GATE = "CRISPEMBED_QWEN2VL_BENCH"
+GATE_NAMES = sorted({k for gates, _ in ARMS.values() for k in gates} | {REUSE_GATE, BENCH_GATE})
 
 
 def render_input(case, out):
@@ -87,6 +91,35 @@ def same_native_decode(left, right):
     return all(key in left and key in right and left[key] == right[key] for key in fields)
 
 
+def decode_graph_counts(stderr):
+    """Prove the selected execution lane instead of trusting an environment flag."""
+    return [
+        {"reuse": int(reuse), "builds": int(builds), "steps": int(steps)}
+        for reuse, builds, steps in re.findall(
+            r"^\[qwen2vl-bench\] decode_graphs: reuse=([01]) builds=(\d+) steps=(\d+)$",
+            stderr, re.MULTILINE)
+    ]
+
+
+def decode_graph_ab(left, right, left_counts, right_counts):
+    """Count both resident runs, require actual graph reuse and stable output."""
+    left_runs, right_runs = left.get("runs", []), right.get("runs", [])
+    counts_pass = (
+        0 < len(left_runs) == len(right_runs) == len(left_counts) == len(right_counts)
+        and all(c["reuse"] == 0 and c["builds"] == c["steps"] and c["steps"] > 1 for c in left_counts)
+        and all(c["reuse"] == 1 and 0 < c["builds"] < c["steps"] for c in right_counts)
+        and all(a["steps"] == b["steps"] for a, b in zip(left_counts, right_counts))
+    )
+    decode_pass = (
+        bool(left_runs) and left.get("eos") is True and left.get("capped") is False
+        and same_native_decode(left, right)
+        and all(same_native_decode(left, r) for r in left_runs)
+        and all(same_native_decode(right, r) for r in right_runs)
+    )
+    return {"pass": counts_pass and decode_pass, "decode_equal": decode_pass,
+            "graph_counts_pass": counts_pass, "baseline_counts": left_counts, "candidate_counts": right_counts}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--snapshot", type=Path, required=True)
@@ -103,6 +136,8 @@ def main(argv=None):
     parser.add_argument("--min-cos", type=float, default=0.99999)
     parser.add_argument("--require-production-greedy-default", action="store_true",
                         help="fail if upstream-profile production decode differs from explicitly forced greedy")
+    parser.add_argument("--decode-graph-ab", action="store_true",
+                        help="opt-in persistent decode graph replay; fail on decoded mismatch or missing graph-count proof")
     args = parser.parse_args(argv)
 
     ggufs = []
@@ -141,6 +176,12 @@ def main(argv=None):
         record["input_sha256"] = hashlib.sha256(image_path.read_bytes()).hexdigest()
         max_tokens = int(case.get("max_tokens", args.max_tokens))
         arms = {k: v for k, v in ARMS.items() if k in case.get("arms", ARMS)}
+        if args.decode_graph_ab:
+            # Keep the existing default arm as the same-pixel/greedy control.
+            arms["default"] = ({BENCH_GATE: "1"}, 1)
+            arms[REUSE_ARM] = ({BENCH_GATE: "1", REUSE_GATE: "1"}, 1)
+            summary["arms"]["default"] = {"gates": {BENCH_GATE: "1"}, "plain_greedy": True}
+            summary["arms"][REUSE_ARM] = {"gates": {BENCH_GATE: "1", REUSE_GATE: "1"}, "plain_greedy": True}
 
         # 1. Freeze the original reference before any native comparison.
         ref_json, ref_gguf = out / "reference.json", out / "reference.gguf"
@@ -160,8 +201,11 @@ def main(argv=None):
         record["reference"]["warm_ms"] = ref["timing"]["runs_ms"][1:]
 
         record["production_greedy_default"] = {}
+        if args.decode_graph_ab:
+            record["decode_graph_ab"] = {}
         for label, gguf in ggufs:
             decode_anchors = {}
+            graph_counts = {}
             for arm, (gates, plain) in arms.items():
                 key = f"{label}/{arm}"
                 env = clean_env(gates)
@@ -192,8 +236,12 @@ def main(argv=None):
                 if cmp_json.is_file():
                     c = json.loads(cmp_json.read_text(encoding="utf-8"))
                     if "checks" in c:
-                        if arm in ("default", "default-production-decode"):
+                        if arm in ("default", "default-production-decode", REUSE_ARM):
                             decode_anchors[arm] = c["native"]
+                        if args.decode_graph_ab and arm in ("default", REUSE_ARM):
+                            stderr = Path(str(cmp_json) + ".native.stderr.log")
+                            if stderr.is_file():
+                                graph_counts[arm] = decode_graph_counts(stderr.read_text(encoding="utf-8", errors="replace"))
                         result["decode"] = {
                             "request_parity_pass": c["request_parity_pass"],
                             "input_ids_equal": c["checks"]["input_ids"],
@@ -217,6 +265,10 @@ def main(argv=None):
             if {"default", "default-production-decode"} <= arms.keys():
                 record["production_greedy_default"][label] = same_native_decode(
                     decode_anchors.get("default", {}), decode_anchors.get("default-production-decode", {}))
+            if args.decode_graph_ab:
+                record["decode_graph_ab"][label] = decode_graph_ab(
+                    decode_anchors.get("default", {}), decode_anchors.get(REUSE_ARM, {}),
+                    graph_counts.get("default", []), graph_counts.get(REUSE_ARM, []))
         summary["cases"].append(record)
         (args.evidence / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n",
                                                     encoding="utf-8")
@@ -262,7 +314,19 @@ def main(argv=None):
         if default_mismatches:
             print(f"production decode differs from explicit greedy or lacks evidence: {default_mismatches}",
                   file=sys.stderr)
-    return 1 if incomplete or default_mismatches else 0
+    graph_mismatches = []
+    if args.decode_graph_ab:
+        graph_mismatches = [
+            (r["id"], label)
+            for r in summary["cases"]
+            for label, _ in ggufs
+            if r.get("decode_graph_ab", {}).get(label, {}).get("pass") is not True
+        ]
+        if not summary["cases"]:
+            graph_mismatches.append(("no cases", ""))
+        if graph_mismatches:
+            print(f"persistent graph replay differs or lacks graph-count evidence: {graph_mismatches}", file=sys.stderr)
+    return 1 if incomplete or default_mismatches or graph_mismatches else 0
 
 
 if __name__ == "__main__":

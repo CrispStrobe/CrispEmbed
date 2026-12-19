@@ -151,3 +151,22 @@ reference; 1.8 F16 is published (run 47223724134) at
 `cstr/paddleocr-vl-1.8-GGUF@b922e8c1`, byte-identical to the qualified file
 (`fc609369…`), with registry alias `paddleocr-vl-1.8` (SHA-pinned); Q8/Q4 only
 after their check. Republishing the 1.6 aliases with the profile is a separate decision.
+
+
+## Experimental persistent decoder graph — 19 December 2026
+
+The shared decoder already has an opt-in persistent graph for TeleOCR and
+MinerU. A new default-off `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH=1`
+reuses that path only for the upstream-1.5 Paddle profile with F16 KV storage.
+Within each 256-token attention bucket it updates the token, position, cache
+row index and valid-prefix mask without rebuilding the graph every token.
+No quantized cache, other OCR model, or legacy default changes. This is
+single-sequence graph reuse, **not continuous batching**.
+
+The optional `decode_graph_ab` workflow-dispatch input adds a matched arm in
+the pinned original-first CPU suite. Both arms enable the benchmark counter
+and explicitly select plain greedy. The new comparison rejects changed
+decoded IDs/raw text/EOS/cap, unstable resident repeats, silently skipped
+candidate execution, or missing per-run proof of reduced graph constructions.
+Record warm latency independently; no performance or GPU parity claim yet.
+The candidate must remain opt-in pending actual CPU and CUDA/Metal replay.

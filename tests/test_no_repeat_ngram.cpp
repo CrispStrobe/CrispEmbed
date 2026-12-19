@@ -82,6 +82,16 @@ static int crispembed_test_main() {
                   "legacy opt-out reproduces the suppression");
     }
 
+    // The persistent decode graph candidate cannot activate on an ordinary
+    // legacy checkpoint, unsupported KV cache, or with the opt-in unset.
+    {
+        using qwen2vl_decode_policy::paddle_reuse_decode_graph;
+        expect_eq(paddle_reuse_decode_graph(true, true, true), 1, "profile F16 cache gate opt-in");
+        expect_eq(paddle_reuse_decode_graph(true, true, false), 0, "graph gate default off");
+        expect_eq(paddle_reuse_decode_graph(false, true, true), 0, "legacy graph unaffected");
+        expect_eq(paddle_reuse_decode_graph(true, false, true), 0, "unsupported cache stays baseline");
+    }
+
     // Multiple occurrences ban multiple continuations.
     {
         // suffix k=2 is [1,2]; [1,2]->3 at i=0 and [1,2]->5 at i=3.

@@ -89,6 +89,24 @@ class SuiteInputsTest(unittest.TestCase):
         self.assertEqual(suite.ARMS["default-ngram-3"],
                          ({"CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM": "3"}, 0))
 
+    def test_persistent_graph_evidence(self):
+        suite = load("paddleocr_vl_suite", "tools/paddleocr_vl_suite.py")
+        run = {"grid_thw": [1, 2, 4], "input_ids": [1, 2], "token_ids": [3, 4, 3, 4],
+               "eos": True, "capped": False, "text": "ab\nab\n", "raw_text": "ab\nab\n</s>"}
+        native = dict(run, runs=[dict(run), dict(run)])
+        control = suite.decode_graph_counts("[qwen2vl-bench] decode_graphs: reuse=0 builds=3 steps=3\n" * 2)
+        candidate = suite.decode_graph_counts("[qwen2vl-bench] decode_graphs: reuse=1 builds=1 steps=3\n" * 2)
+        self.assertTrue(suite.decode_graph_ab(native, native, control, candidate)["pass"])
+        self.assertFalse(suite.decode_graph_ab(native, native, control, control)["pass"])
+        self.assertFalse(suite.decode_graph_ab(native, native, control, candidate[:1])["pass"])
+        self.assertFalse(suite.decode_graph_ab(native, native, control, [])["pass"])
+        changed = dict(native, runs=[run, dict(run, text="different")])
+        self.assertFalse(suite.decode_graph_ab(native, changed, control, candidate)["pass"])
+        capped = dict(native, eos=False, capped=True, runs=[dict(run, eos=False, capped=True)] * 2)
+        self.assertFalse(suite.decode_graph_ab(capped, capped, control, candidate)["pass"])
+        equal_counts = suite.decode_graph_counts("[qwen2vl-bench] decode_graphs: reuse=1 builds=3 steps=3\n" * 2)
+        self.assertFalse(suite.decode_graph_ab(native, native, control, equal_counts)["pass"])
+
     def test_text_metrics(self):
         validate = load("paddleocr_vl_validate", "tools/paddleocr_vl_validate.py")
         m = validate.text_metrics("abc def", "abd def")
