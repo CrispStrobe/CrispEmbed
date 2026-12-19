@@ -1,9 +1,12 @@
 import contextlib
 import io
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
 import tempfile
+import threading
+from http.server import ThreadingHTTPServer
 import unittest
 from unittest.mock import patch
 from tune_local import main, local_endpoint, windows
@@ -49,5 +52,33 @@ class SweepTests(unittest.TestCase):
                 self.assertEqual(main(self.args(output)+['--execute']),2)
                 self.assertEqual(run.call_count,1)
             self.assertEqual(json.loads((output/'tuning-receipt.json').read_text())['status'],'baseline_ineligible')
+
+    @unittest.skipUnless(importlib.util.find_spec('test_benchmark'), 'benchmark harness PR required')
+    def test_complete_real_mock_sweep(self):
+        import benchmark
+        from test_benchmark import MockOCR
+        with tempfile.TemporaryDirectory() as root:
+            p=Path(root)
+            rows=[]
+            for i in range(6):
+                image=p/f'{i}.png'; image.write_bytes(b'ok')
+                rows.append(dict(id=str(i), image=image.name, sha256=benchmark.digest(b'ok'),
+                                 reference='ab cd', **{'class':'mock'}))
+            manifest=p/'dev.jsonl'; manifest.write_text('\n'.join(map(json.dumps,rows)))
+            srv=ThreadingHTTPServer(('127.0.0.1',0),MockOCR); srv.calls=0
+            th=threading.Thread(target=srv.serve_forever,daemon=True); th.start()
+            self.addCleanup(th.join,2)
+            self.addCleanup(srv.server_close)
+            self.addCleanup(srv.shutdown)
+            out=p/'sweep'
+            code=main([str(manifest),str(out),'--endpoint',f'http://127.0.0.1:{srv.server_port}/v1',
+                       '--model','mock','--model-revision','test','--source-revision','test-engine',
+                       '--backend','mock','--hardware','local','--windows','1,2','--limit','6',
+                       '--repeats','2','--budget-s','25','--request-timeout','4','--execute'])
+            receipt=json.loads((out/'tuning-receipt.json').read_text())
+            self.assertEqual(code,0)
+            self.assertEqual(receipt['status'],'complete')
+            self.assertIn(receipt['recommendation']['selected_profile'], ('fixed-1','fixed-2'))
+            self.assertEqual(srv.calls,35)
 
 if __name__ == '__main__': unittest.main()
