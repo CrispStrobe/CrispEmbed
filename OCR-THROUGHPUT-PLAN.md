@@ -150,6 +150,11 @@ placement from #325 are exposed in resident document results.
   can defer queued requests until active pixel, input-byte and requested-token
   limits permit them. These limits are static. Device memory feedback,
   mixed-priority fairness and automatic quality-gated scheduling remain open.
+  A caller-supplied memory reserve/recovery hysteresis hook is prepared on
+  `feat/paddle-memory-feedback-20261219` in the host-only controller with
+  deterministic controls; no runtime device sampler is wired and real-device
+  memory/fairness measurements remain open. Mixed-priority scheduling is
+  prepared in PR 327. See [memory feedback](docs/ocr-throughput-admission.md#caller-supplied-device-memory-feedback).
   The [F16 CPU capture](tests/results/paddleocr-vl/1.8/http-cpu.json) matches
   57 IDs over three replies (17 text twice and 23 formula), including EOS at
   the caps. Vision and prefill each shared one group. There were 16 shared

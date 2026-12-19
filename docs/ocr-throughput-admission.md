@@ -96,10 +96,32 @@ the window down to its minimum. Existing work drains. Older completions
 remain in lifetime counters and are excluded from the new window's rate.
 Ordinary queue contention alone does not signal resource exhaustion.
 
+## Caller-supplied device memory feedback
+
+Optional controller configuration `memory_reserve_bytes`,
+`memory_recover_bytes` and `memory_recover_samples` adds a hysteresis gate on
+device free memory. A zero reserve disables it. When enabled, recovery must be
+strictly above the reserve and the sample count at least one. The controller
+never samples a device itself: the caller passes measured free bytes to
+`observe_memory(available_bytes)`.
+
+A sample below the reserve raises `memory_constrained`, performs one backoff
+and rejection accounting starts refusing new admissions with
+`rejection::memory_pressure`; leases admitted before the sample still finish
+and release normally. Repeated low samples do not halve the window again.
+Samples between the reserve and recover thresholds keep the constraint;
+recovery needs `memory_recover_samples` consecutive samples at or above the
+recover threshold, and a lower sample resets the streak. While constrained,
+`observe_epoch` returns `held` and does not grow the window. The snapshot
+reports `memory_constrained`, `memory_backoffs` and `memory_rejections`.
+This is deterministic policy only; wiring a real RAM/VRAM sampler into the
+native batch scheduler and measuring real loads remain open.
+
 ## Evidence and remaining checks
 
 The host-only controls check all resource dimensions, concurrency, overflow,
-lease lifetime, outcomes, probing, stale samples, cooldown and pressure.
+lease lifetime, outcomes, probing, stale samples, cooldown, pressure and
+caller-supplied memory feedback hysteresis.
 
 ```sh
 c++ -std=c++17 -Wall -Wextra -Werror -pedantic -pthread -Isrc \
@@ -110,9 +132,11 @@ build/test-paddle-sequence
 CRISPEMBED_KV_QUANT_QWEN2VL=f32 build/test-paddle-sequence
 ```
 
-All 53 controller checks passed locally. The generated GGUF controls passed
+All 68 controller checks passed locally, including the deterministic memory
+feedback reserve/recovery simulation. The generated GGUF controls passed
 with F16 and F32 caches on CPU, including exact budget boundaries, FIFO
 deferral, six staged crops, active and queued cancellation, mixed prefill
 failure, result ownership, teardown and a cross-thread cancellation race.
-Real-device memory measurements, quality-qualified adaptive feedback in the
-runtime and representative throughput comparisons remain open.
+Real-device memory measurements, a real RAM/VRAM sampler wired into the
+runtime scheduler, quality-qualified adaptive feedback in the runtime and
+representative throughput comparisons remain open.
