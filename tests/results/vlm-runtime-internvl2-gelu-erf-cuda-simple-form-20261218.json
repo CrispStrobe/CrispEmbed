@@ -4,9 +4,9 @@
  "execution": {
   "host": "Kaggle GPU",
   "gpu": "Tesla T4, compute capability 7.5",
-  "kernel": "chr1s4/crispembed-internvl2-cuda-compare",
+  "kernel": "${KAGGLE_ACCOUNT}/crispembed-internvl2-cuda-compare",
   "kernel_version": 1,
-  "url": "https://www.kaggle.com/code/chr1s4/crispembed-internvl2-cuda-compare",
+  "url": "https://www.kaggle.com/code/${KAGGLE_ACCOUNT}/crispembed-internvl2-cuda-compare",
   "source_commit": "6ab08a2b6b0e3ade8dbb4d2ccae11b409c4d89b4",
   "native_backend": "cuda",
   "native_cuda_arch": "75",
