@@ -1216,6 +1216,9 @@ target_link_libraries(test-paddleocr-vl-stage-diff PRIVATE crispembed)
 add_executable(test-paddleocr-vl-run tests/paddleocr_vl_run.cpp)
 target_link_libraries(test-paddleocr-vl-run PRIVATE crispembed)
 target_include_directories(test-paddleocr-vl-run PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+# Model-free request result ownership and stale-output isolation.
+add_executable(test-qwen2vl-owned-result tests/test_qwen2vl_owned_result.cpp)
+target_include_directories(test-qwen2vl-owned-result PRIVATE src)
 
 add_executable(test-qwen2vl-e2e tests/test_qwen2vl_e2e.cpp)
 target_link_libraries(test-qwen2vl-e2e PRIVATE crispembed)
