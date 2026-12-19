@@ -71,10 +71,13 @@ See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
   151,936-vocab logits, 561,555,456 bytes per side). Raw logits were captured from `lm_head` at
   each generated step; frozen prompt IDs, grid, output IDs and text were verified.
 - CPU minimum final-logit cosine **0.999875070** (`receipt`), mean case minima 0.999933678,
-  mean across positions 0.999995117; top-1 and argmax 924/924, max abs 0.128211, EOS 5/5,
-  decoded IDs/text exact 5/5. Clean unobserved CPU warm medians 95.5/13.9/14.1/28.6/32.8 s
-  (german/formula/japanese/table/receipt); native peak RSS 4.8-5.1 GiB, original reference
-  process peak 9.1 GiB. [CPU report](tests/results/oxr/final-logits-cpu-47f63890.json),
+  mean across positions 0.999995117; CUDA T4 minimum **0.999866602** (`receipt`), mean case
+  minima 0.999936841, mean across positions 0.999995964; top-1 and argmax 924/924 on both,
+  max abs 0.128211 CPU / 0.127387 CUDA, EOS 5/5, decoded IDs/text exact 5/5. Clean unobserved
+  warm medians CPU 95.5/13.9/14.1/28.6/32.8 s and CUDA 8.67/0.75/0.94/3.80/3.44 s
+  (german/formula/japanese/table/receipt); CPU native peak RSS 4.8-5.1 GiB (orig 9.1 GiB),
+  CUDA peak sampled GPU memory 4,461-4,837 MiB and child RSS 2.69-2.82 GiB. [CPU report](tests/results/oxr/final-logits-cpu-47f63890.json),
+  [CUDA report](tests/results/oxr/final-logits-cuda-47f63890.json),
   [details](docs/oxr-mixed-quality.md), [doc](docs/oxr.md).
 - Limits: five frozen reference cases only, no held-out real documents; Metal parity not
   measured (no Apple hardware); no publication, alias, default, recipe or app pin changed.

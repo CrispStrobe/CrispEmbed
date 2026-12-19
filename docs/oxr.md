@@ -850,14 +850,14 @@ SHA-256 `aeec9184494722fc5f81ef97b4cd15d53e6de33c23b5436d8b24ca5da6844225`) was 
 against the pinned original Python F32 model on every generated position of the five
 frozen cases, not only prefill logits. On hosted portable CPU (source `47f63890b`, 4
 threads), 924 positions total (151,936-entry vocabulary each) had minimum final-logit
-cosine **0.999875070** (`receipt`), mean case-minimum 0.999933678 and mean 0.999995117;
-top-1 and argmax agreed at every position, decoded IDs and text are exact 5/5, all five
-end at EOS, and maximum absolute logit error is 0.1282. Clean unobserved CPU timing gave
-warm medians from 13.9 s (formula) to 95.5 s (German); peak native RSS 4.8-5.1 GiB. Full
-per-position metrics, raw-logit hashes, hashes, resources and limits are in the
-[report](../tests/results/oxr/final-logits-cpu-47f63890.json) and
+cosine **0.999875070** (`receipt`); on hosted Tesla T4 CUDA (driver 580.178.04) the minimum
+was **0.999866602** (`receipt`). Both devices had top-1/argmax agreement 924/924, exact
+decoded IDs/text 5/5 with EOS 5/5, max abs ≤0.1282, and mean all-position cosine ≥0.9999951.
+Warm medians were CPU 13.9-95.5 s and CUDA 0.75-8.67 s (formula/German), with CUDA peak
+sampled GPU memory 4,461-4,837 MiB and native peak RSS 4.8-5.1 GiB CPU / 2.69-2.82 GiB CUDA.
+Full per-position metrics, raw-logit hashes, hashes, resources and limits are in the
+[CPU report](../tests/results/oxr/final-logits-cpu-47f63890.json),
+[CUDA report](../tests/results/oxr/final-logits-cuda-47f63890.json) and
 [mixed-precision notes](oxr-mixed-quality.md#final-logit-qualification-of-the-exact-candidate-19-december-2026).
-Hosted CUDA and any available additional backend parity is recorded with that report; Metal
-parity was not measured (no Apple hardware available), and no publication, alias, default,
-recipe or app pin changed.
-
+Metal parity was not measured (no Apple hardware available), and no publication, alias,
+default, recipe or app pin changed.
