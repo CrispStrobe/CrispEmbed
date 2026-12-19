@@ -24,12 +24,15 @@ only trusted clients.
 
 - `POST /ocr/model` and its alias `/math/ocr` accept a server-side `image`,
   optional `prompt` and `max_tokens`. Read the text from `latex`, with
-  `confidence` and `token_confidences` next to it.
+  `confidence` and `token_confidences` next to it. Accepts an optional
+  `"priority"` of `"bulk"` (default) or `"interactive"`; see
+  [priority classes](ocr-throughput-admission.md#priority-classes).
 - `POST /v1/chat/completions` requires `CRISPEMBED_SERVER_OPENAI_CHAT=1`.
   Send one image as a base64 data URL and the task as text in the last
   user message. See the [example request](../README.md#quick-start).
   Remote and file URLs remain unsupported. Use greedy sampling with
-  temperature zero.
+  temperature zero. An optional top-level `"priority"` selects the same
+  scheduling classes; any other shape returns HTTP 400.
 - `POST /ocr/document` continues to prefer the existing orchestrator when
   configured. Its single-model fallback uses this worker and refuses a
   capped, failed or loop-stopped page. It processes one page at a time
@@ -70,6 +73,11 @@ with U+FFFD and retains the original sampled IDs. Recognition errors and
 cancelled requests never return partial results as successes. The scalar
 chat route reports `crispembed_step_cap_heuristic` with `eos_verified=false`.
 A verified stop alone cannot establish transcription quality.
+
+`paddle_batch` in `/health` includes the `schedule` snapshot: configured
+`interactive_weight`, separate queued and cumulative admitted counts per class,
+and `contention_admissions`. It is still a policy snapshot, not a device memory
+or fairness measurement.
 
 ## Limits and measurements
 

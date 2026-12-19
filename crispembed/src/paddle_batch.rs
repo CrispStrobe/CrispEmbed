@@ -2,7 +2,7 @@
 //! Submit images to one batch and call step until idle. Requests can outlive
 //! the driver. Dropping the driver cancels all remaining requests.
 use crispembed_sys::paddle_batch as ffi;
-pub use ffi::PaddleStats;
+pub use ffi::{PaddleSchedule, PaddleStats};
 use std::ffi::{CStr, CString};
 use std::ptr::NonNull;
 
@@ -13,6 +13,21 @@ pub struct PaddleRequest(NonNull<ffi::PaddleRequest>);
 // are immutable. Rust's shared borrow prevents disposal during either operation.
 unsafe impl Send for PaddleRequest {}
 unsafe impl Sync for PaddleRequest {}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PaddlePriority {
+    Bulk,
+    Interactive,
+}
+
+impl PaddlePriority {
+    fn raw(self) -> i32 {
+        match self {
+            PaddlePriority::Bulk => ffi::PADDLE_BULK,
+            PaddlePriority::Interactive => ffi::PADDLE_INTERACTIVE,
+        }
+    }
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PaddleStatus {
@@ -55,6 +70,28 @@ impl PaddleBatch {
         prompt: &str,
         max_tokens: i32,
     ) -> Result<PaddleRequest, String> {
+        self.submit_priority(
+            pixels,
+            width,
+            height,
+            channels,
+            prompt,
+            max_tokens,
+            PaddlePriority::Bulk,
+        )
+    }
+
+    /// Same input contract as [`Self::submit`] with an explicit scheduling class.
+    pub fn submit_priority(
+        &mut self,
+        pixels: &[u8],
+        width: i32,
+        height: i32,
+        channels: i32,
+        prompt: &str,
+        max_tokens: i32,
+        priority: PaddlePriority,
+    ) -> Result<PaddleRequest, String> {
         if width > 32768
             || height > 32768
             || i64::from(width) * i64::from(height) > 64_000_000
@@ -67,7 +104,7 @@ impl PaddleBatch {
         }
         let prompt = CString::new(prompt).map_err(|e| e.to_string())?;
         let ptr = unsafe {
-            ffi::crispembed_paddle_submit(
+            ffi::crispembed_paddle_submit_priority(
                 self.0.as_ptr(),
                 pixels.as_ptr(),
                 width,
@@ -75,6 +112,7 @@ impl PaddleBatch {
                 channels,
                 prompt.as_ptr(),
                 max_tokens,
+                priority.raw(),
             )
         };
         NonNull::new(ptr)
@@ -82,7 +120,7 @@ impl PaddleBatch {
             .ok_or_else(|| "invalid submission or Paddle queue full".into())
     }
 
-    /// Advance one turn. Returns false when idle.
+    /// Advances one turn. Returns false when idle.
     pub fn step(&mut self) -> Result<bool, String> {
         match unsafe { ffi::crispembed_paddle_step(self.0.as_ptr()) } {
             n if n < 0 => Err("Paddle driver error".into()),
@@ -92,6 +130,10 @@ impl PaddleBatch {
 
     pub fn stats(&self) -> PaddleStats {
         unsafe { ffi::crispembed_paddle_batch_stats(self.0.as_ptr()) }
+    }
+
+    pub fn schedule(&self) -> PaddleSchedule {
+        unsafe { ffi::crispembed_paddle_batch_schedule_v1(self.0.as_ptr()) }
     }
 
     pub fn backend(&self) -> Option<String> {

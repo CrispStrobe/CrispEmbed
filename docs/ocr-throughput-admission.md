@@ -28,14 +28,35 @@ initialization. Supply positive decimal integers.
 
 The engine also limits active requests to the configured slot count (1–16).
 For example, four slots and a 4,096-token limit can run two 2,048-token
-requests at once. A third waits even when a slot is free. The batch driver
-tries the oldest waiting request first on each turn. If that request fits
-alone but would exceed a limit alongside the current occupants, it stays at
-the front while those occupants advance. The scheduler never reduces image
-resolution or token caps to make a request fit.
+requests at once. A third waits even when a slot is free. When only one
+priority class waits, the batch driver admits its oldest request first. If that
+request fits alone but would exceed a limit alongside the current occupants, it
+stays at the front while those occupants advance. The scheduler never reduces
+image resolution or token caps to make a request fit.
 
-A single request exceeding any active limit returns `NULL` from
-`crispembed_paddle_submit` before copying pixels. It cannot block the queue.
+## Priority classes
+
+`crispembed_paddle_submit` queues bulk work (priority 0). The additive
+`crispembed_paddle_submit_priority` call takes `CRISPEMBED_PADDLE_BULK` or
+`CRISPEMBED_PADDLE_INTERACTIVE` (1) and rejects any other value. Order inside
+each class is FIFO. When both classes have waiting requests, smooth weighted
+round-robin chooses one class per admission: the interactive class receives
+`CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT` admissions for every one bulk admission
+(default 3:1, range 1–64, read once when the batch initializes). Setting it to
+1 alternates classes. Ties prefer interactive. The pattern advances only on an
+actual admission; a class head blocked by an active budget keeps its turn
+instead of being bypassed, and stays at the front until capacity frees. With
+only one class waiting, ordering and behaviour match the plain FIFO path.
+
+The classes select order, not compute cost: an admitted interactive request
+still reserves its full pixel, byte and token cost, and the weighted share is
+counted in admissions rather than pages, tokens or seconds. The queue limit
+(2 × slots waiting requests and 256 MiB input bytes) is shared by both classes.
+The server exposes the same choice through an optional `"priority"` request
+field; see [the HTTP driver](paddle-server.md).
+
+A single request exceeding any active limit returns `NULL` from either submit
+call before copying pixels. It cannot block the queue.
 The [document parser](paddle-document.md) records such a region as an error
 and preserves the remaining results. The separate waiting queue still allows
 up to twice the slot count and 256 MiB of input bytes, so all crops in a
@@ -67,6 +88,13 @@ The lifetime counters track the following events.
   Truncation includes the repetition guard. A queued cancellation before
   admission never consumes a reservation. EOS proves the decoder sampled a
   terminal token. It supplies no accuracy or page-completeness judgment.
+
+`crispembed_paddle_batch_schedule_v1(batch)` reports the separate priority
+queues and class counters: waiting bulk and interactive counts, the configured
+interactive weight, cumulative admissions per class, and how many admissions
+were made while both classes had waiting work. The older admission snapshot
+keeps its totals across both classes. Neither snapshot measures device memory,
+latency or quality.
 
 ## Quality-aware controller
 

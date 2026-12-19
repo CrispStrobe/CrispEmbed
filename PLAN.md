@@ -18,6 +18,11 @@ placement, independent page accuracy and load curves. The new
 connect opt-in applications to the same scheduler. Next, measure per-device
 memory and fairness under mixed loads, validate independently transcribed
 holdouts, then qualify a release before changing the desktop runtime pin.
+A weighted fair bulk/interactive priority class is source-prepared in the
+native batch engine, HTTP worker and Rust/Dart bindings; see the
+[priority classes](docs/ocr-throughput-admission.md#priority-classes). Local
+synthetic checks passed; hosted CI, real-device fairness/memory curves, holdout
+quality and qualification remain open.
 See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
 
 ## Compact OCR support and quality gates

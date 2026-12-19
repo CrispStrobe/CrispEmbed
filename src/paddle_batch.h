@@ -21,9 +21,23 @@ typedef struct {
     int peak_width, peak_prefill_width;
 } crispembed_paddle_stats;
 
-// CRISPEMBED_PADDLE_ADMISSION=1 enables per-engine FIFO scheduling
+typedef enum { CRISPEMBED_PADDLE_BULK = 0, CRISPEMBED_PADDLE_INTERACTIVE = 1 } crispembed_paddle_priority;
+
+// Scheduling and admission counts. Queued counts include waiting requests
+// only; admitted counts are cumulative. contention_admissions are admissions
+// made while both classes had a waiting request. All zero for an invalid batch.
+typedef struct {
+    uint64_t bulk_queued, interactive_queued;
+    uint32_t interactive_weight;
+    uint32_t reserved;
+    uint64_t bulk_admitted, interactive_admitted, contention_admissions;
+} crispembed_paddle_schedule_v1;
+
+// CRISPEMBED_PADDLE_ADMISSION=1 enables per-engine weighted fair scheduling
 // with limits on active input pixels, input bytes and requested new tokens.
-// These reservations do not measure memory usage or recognition quality.
+// CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT overrides the interactive share
+// (1..64; default 3) when both priority classes have waiting requests. These
+// reservations do not measure memory usage or recognition quality.
 typedef struct {
     uint64_t pixel_limit, byte_limit, token_limit;
     uint64_t active_requests, active_pixels, active_bytes, active_tokens;
@@ -53,9 +67,21 @@ typedef struct {
 // interleaved gray/RGB/RGBA, up to 64M pixels and 32768 per side, 1..8192
 // new tokens and a nonempty prompt of at most 4096 bytes.
 CRISPEMBED_API crispembed_paddle_batch * crispembed_paddle_batch_init(const char * model_path, int threads, int slots);
+// Equivalent to crispembed_paddle_submit_priority with CRISPEMBED_PADDLE_BULK.
+// With only one priority class waiting, admission and queue order are FIFO.
 CRISPEMBED_API crispembed_paddle_request * crispembed_paddle_submit(crispembed_paddle_batch *, const uint8_t * pixels,
                                                                     int width, int height, int channels,
                                                                     const char * prompt, int max_tokens);
+// Same input contract as crispembed_paddle_submit with an explicit class.
+// When both classes wait, weighted fair queuing selects a class per admission;
+// within a class requests stay FIFO. Interactive defaults to weight 3 against
+// one bulk admission, configured when the batch initializes. A blocked class
+// head keeps its turn rather than being bypassed. Unknown priority returns NULL.
+CRISPEMBED_API crispembed_paddle_request * crispembed_paddle_submit_priority(crispembed_paddle_batch *,
+                                                                             const uint8_t * pixels, int width,
+                                                                             int height, int channels,
+                                                                             const char * prompt, int max_tokens,
+                                                                             int priority);
 // One driver calls step until it returns 0 (idle), or -1 (driver error).
 // One turn admits waiting requests, then evaluates the active decode batch.
 CRISPEMBED_API int crispembed_paddle_step(crispembed_paddle_batch *);
@@ -64,6 +90,7 @@ CRISPEMBED_API crispembed_paddle_stats crispembed_paddle_batch_stats(const crisp
 // Outcome counters include only admitted work. EOS counts terminal tokens,
 // never quality-approved pages. Truncation includes repetition guard stops.
 CRISPEMBED_API crispembed_paddle_admission_stats crispembed_paddle_batch_admission(const crispembed_paddle_batch *);
+CRISPEMBED_API crispembed_paddle_schedule_v1 crispembed_paddle_batch_schedule_v1(const crispembed_paddle_batch *);
 
 CRISPEMBED_API crispembed_paddle_placement_v1 crispembed_paddle_batch_placement_v1(const crispembed_paddle_batch *);
 CRISPEMBED_API const char * crispembed_paddle_batch_backend(const crispembed_paddle_batch *);

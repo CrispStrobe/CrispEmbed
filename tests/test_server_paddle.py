@@ -139,8 +139,20 @@ def exercise(binary, model, image):
         assert 0 <= stats["shared_steps"] <= stats["decode_steps"] and stats["decode_steps"] > 0, stats
         assert stats["gpu_projection_steps"] == stats["cancelled_requests"] == 0, stats
         assert stats["device_description"] == before["device_description"], stats
+        assert stats["schedule"]["interactive_weight"] == 3, stats
+        assert stats["schedule"]["bulk_admitted"] + stats["schedule"]["interactive_admitted"] > 0, stats
         assert validate_placement(stats)["shared_decode_steps"] == stats["shared_steps"], stats
         print("Synthetic CPU batch counters", json.dumps(stats, sort_keys=True))
+        # The optional request priority selects the bulk or interactive class on
+        # both routes and rejects every other shape without running a request.
+        for route in (CHAT, "/ocr/model"):
+            for value in ("bulk", "interactive"):
+                body = request(port, route, dict(payload(route, 2), priority=value))
+                assert body["crispembed"]["token_ids"] == [3, 2], (route, value, body)
+            for bad in ("fast", 1, None, ["interactive"], {"class": "interactive"}):
+                assert "error" in request(port, route, dict(payload(route, 2), priority=bad), 400)
+        prioritize = request(port, "/health")["paddle_batch"]["schedule"]
+        assert prioritize["bulk_admitted"] >= 2 and prioritize["interactive_admitted"] >= 2, prioritize
         for route in (CHAT, "/ocr/model"):
             for cap, prompt in [(8193, "OCR:"), (2, "A\0B"), (2, "x" * 4097)]:
                 assert "error" in request(port, route, payload(route, cap, prompt), 400)
@@ -166,7 +178,10 @@ def exercise(binary, model, image):
         assert request(port, "/ocr/model", {"image": str(image)})["crispembed"]["status"] == "limit"
         assert "error" in request(port, "/ocr/document", {"images": [str(image)]}, 500)
 
-    for gates in [{"CRISPEMBED_PADDLE_BATCH": "0"}, {"CRISPEMBED_SERVER_PADDLE_SLOTS": "17"}]:
+    with server(binary, model, CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT="1") as port:
+        assert request(port, "/health")["paddle_batch"]["schedule"]["interactive_weight"] == 1
+    for gates in [{"CRISPEMBED_PADDLE_BATCH": "0"}, {"CRISPEMBED_SERVER_PADDLE_SLOTS": "17"},
+                  {"CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT": "0"}, {"CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT": "1x"}]:
         with server(binary, model, reject=True, **gates):
             pass
     # Remove the required profile marker while preserving a valid GGUF.

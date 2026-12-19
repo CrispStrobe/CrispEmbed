@@ -345,6 +345,11 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   The defaults are `CRISPEMBED_PADDLE_ACTIVE_PIXELS=64000000`,
   `CRISPEMBED_PADDLE_ACTIVE_BYTES=268435456`, and
   `CRISPEMBED_PADDLE_ACTIVE_TOKENS=16384` requested new tokens.
+- `CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT` sets the interactive share in
+  [weighted fair scheduling](ocr-throughput-admission.md#priority-classes) when
+  both bulk and interactive requests wait. Range 1–64, default 3; a malformed,
+  zero or out-of-range value stops batch initialization. The server selects a
+  class with the optional `"priority": "bulk"|"interactive"` request field.
 - `CRISPEMBED_PADDLE_RECTIFY=1` permits the experimental PaddleX-style
   page transform and masked cropper. Request it per page with
   `--rectify 1` or `paddle_document::options::rectify`. The switch alone
@@ -503,7 +508,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-560 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+561 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1366,6 +1371,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_PADDLE_ACTIVE_TOKENS` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
 | `CRISPEMBED_PADDLE_ADMISSION` | on | off | bool | default-off experimental / opt-in | `src/paddle_batch.cpp` |  |
 | `CRISPEMBED_PADDLE_BATCH` | on | off | bool | default-off experimental / opt-in | `src/paddle_batch.cpp`, `src/paddle_document_api.cpp` |  |
+| `CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
 
 ### paddle_document
 

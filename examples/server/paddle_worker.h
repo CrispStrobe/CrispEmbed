@@ -88,6 +88,26 @@ inline bool valid_options(const std::string & prompt, int cap) {
            prompt.find('\0') == std::string::npos;
 }
 
+// Optional request field "priority": absent means bulk; otherwise exactly one
+// string "bulk" or "interactive". Any other shape fails closed.
+inline bool parse_priority(const std::string & body, int & priority) {
+    const size_t pos = core_json::json_find_key_value(body, "priority");
+    if (pos == std::string::npos) {
+        priority = CRISPEMBED_PADDLE_BULK;
+        return true;
+    }
+    if (pos >= body.size() || body[pos] != '"') return false;
+    std::vector<std::string> values;
+    if (core_json::json_extract_strings(body, "priority", values) != 1) return false;
+    if (values.front() == "bulk")
+        priority = CRISPEMBED_PADDLE_BULK;
+    else if (values.front() == "interactive")
+        priority = CRISPEMBED_PADDLE_INTERACTIVE;
+    else
+        return false;
+    return true;
+}
+
 struct result {
     int code = 500;
     const char * error = "Paddle recognition failed";
@@ -172,10 +192,12 @@ public:
     bool available() const { return turns.available(); }
 
     result recognize(pixels rgb, int w, int h, const std::string & requested_prompt, int cap,
-                     const std::function<bool()> & closed) {
+                     const std::function<bool()> & closed, int priority = CRISPEMBED_PADDLE_BULK) {
         const auto & prompt = requested_prompt.empty() ? default_prompt : requested_prompt;
         if (!cap) cap = default_cap;
         if (!rgb || !valid_dimensions(w, h) || !valid_options(prompt, cap)) return { 400, "invalid Paddle input" };
+        if (priority != CRISPEMBED_PADDLE_BULK && priority != CRISPEMBED_PADDLE_INTERACTIVE)
+            return { 400, "invalid Paddle priority" };
         if (!available()) return { 503, "Paddle driver unavailable" };
         const auto limits = crispembed_paddle_batch_admission(batch.get());
         const uint64_t area = uint64_t(w) * h;
@@ -185,8 +207,9 @@ public:
             return { 413, "Paddle request exceeds active budget" };
         }
         if (closed()) return { 499, "client disconnected" };
-        request_ptr handle(crispembed_paddle_submit(batch.get(), rgb.get(), w, h, 3, prompt.c_str(), cap),
-                           crispembed_paddle_request_free);
+        request_ptr handle(
+            crispembed_paddle_submit_priority(batch.get(), rgb.get(), w, h, 3, prompt.c_str(), cap, priority),
+            crispembed_paddle_request_free);
         rgb.reset();
         if (!handle) {
             ++rejected;
@@ -228,6 +251,11 @@ public:
                << ",\"admitted_requests\":" << a.admitted_requests << ",\"eos\":" << a.eos
                << ",\"truncated\":" << a.truncated << ",\"cancelled\":" << a.cancelled << ",\"failed\":" << a.failed
                << "}";
+        const auto sc = crispembed_paddle_batch_schedule_v1(batch.get());
+        js << ",\"schedule\":{\"interactive_weight\":" << sc.interactive_weight << ",\"bulk_queued\":" << sc.bulk_queued
+           << ",\"interactive_queued\":" << sc.interactive_queued << ",\"bulk_admitted\":" << sc.bulk_admitted
+           << ",\"interactive_admitted\":" << sc.interactive_admitted
+           << ",\"contention_admissions\":" << sc.contention_admissions << "}";
         js << "}";
     }
 };
