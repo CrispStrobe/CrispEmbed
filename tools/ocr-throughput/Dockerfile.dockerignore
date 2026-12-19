@@ -1,0 +1,7 @@
+.git
+build
+build-*
+**/__pycache__
+**/.git
+*.gguf
+*.safetensors

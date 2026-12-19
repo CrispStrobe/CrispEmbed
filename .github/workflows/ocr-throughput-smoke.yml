@@ -1,0 +1,27 @@
+name: OCR throughput harness controls
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'tools/ocr-throughput/**'
+      - '.github/workflows/ocr-throughput-smoke.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'tools/ocr-throughput/**'
+      - '.github/workflows/ocr-throughput-smoke.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  control-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 tools/ocr-throughput/test_benchmark.py -v
+          bash -n tools/ocr-throughput/hf_job.sh
+          python3 tools/ocr-throughput/benchmark.py --help
