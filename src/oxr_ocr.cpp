@@ -713,7 +713,8 @@ struct decoder_graph {
     ggml_tensor *mask = nullptr, *image_values = nullptr, *image_indices = nullptr, *logits = nullptr;
     int queries = 0, keys = 0;
 };
-decoder_graph build_decoder(oxr_ocr_context & c, int tokens, int past, int extent, int visual_count, bool capture) {
+decoder_graph build_decoder(oxr_ocr_context & c, int tokens, int past, int extent, int visual_count, bool capture,
+                            bool capture_logits = false) {
     decoder_graph result;
     result.owner = std::make_unique<graph>(c);
     auto & g = *result.owner;
@@ -770,7 +771,7 @@ decoder_graph build_decoder(oxr_ocr_context & c, int tokens, int past, int exten
     if (capture) g.observe("llm.norm", x, { tokens, dim });
     x = ggml_view_2d(g.ctx, x, dim, 1, x->nb[1], size_t(tokens - 1) * x->nb[1]);
     result.logits = mm(g.ctx, weight(c, "llm.lm_head.weight"), x);
-    if (capture) g.observe("llm.logits", result.logits, { 1, oxr_profile::vocab });
+    if (capture || capture_logits) g.observe("llm.logits", result.logits, { 1, oxr_profile::vocab });
     g.output(result.logits);
     g.allocate();
     (void)past;
@@ -920,7 +921,8 @@ void generate(oxr_ocr_context & c, const std::vector<float> & image_embeddings) 
         else {
             // Destroy the old scheduler-owned graph before allocating the next.
             cached.reset();
-            cached = std::make_unique<decoder_graph>(build_decoder(c, 1, past, extent, 0, false));
+            cached =
+                std::make_unique<decoder_graph>(build_decoder(c, 1, past, extent, 0, false, c.observer != nullptr));
         }
         decoder_inputs(*cached, { id }, past, fresh, c.hf_generation ? &c.prompt_ids : nullptr);
         const double tc = now_ms();

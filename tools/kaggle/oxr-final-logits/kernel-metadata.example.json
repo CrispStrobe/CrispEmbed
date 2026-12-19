@@ -1,0 +1,16 @@
+{
+  "id": "${KAGGLE_ACCOUNT}/crispembed-oxr-final-logits-@DEVICE@",
+  "title": "crispembed-oxr-final-logits-@DEVICE@",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": @GPU@,
+  "enable_internet": "true",
+  "competition_sources": [],
+  "dataset_sources": [
+    "${KAGGLE_ACCOUNT}/crispembed-ccache"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}
