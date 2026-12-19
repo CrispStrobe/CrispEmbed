@@ -1,0 +1,23 @@
+name: OCR quality-constrained tuning controls
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'tools/ocr-throughput/**'
+      - '.github/workflows/ocr-throughput-tuning.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'tools/ocr-throughput/**'
+      - '.github/workflows/ocr-throughput-tuning.yml'
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m unittest discover -s tools/ocr-throughput -p 'test_select_profile.py' -v
+          python3 -m unittest discover -s tools/ocr-throughput -p 'test_tune_local.py' -v
