@@ -135,9 +135,14 @@ permissions:
 # CI runs these models for research/evaluation only, which their licenses permit:
 # Qwen2.5-VL-3B derivatives (Qwen RESEARCH LICENSE) and GOT-OCR2 (Tongyi Qianwen
 # RESEARCH LICENSE). See tests/results/licenses/registry-qwen-audit.json.
+# The LFM2 guardrails (lfm2, lfm2_colbert, gliner: LFM Open License v1.0) and
+# cc-by-nc embedders/rerankers are acknowledged at load too: their load check
+# warns for now and refuses under CRISPEMBED_ENFORCE_LICENSE_GATE=1.
 env:
   CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE: '1'
   CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE: '1'
+  CRISPEMBED_ACCEPT_LFM_LICENSE: '1'
+  CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE: '1'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

@@ -14,6 +14,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
+#include <mutex>
+#include <set>
 #include <cctype>
 #include <string>
 #include <vector>
@@ -2670,6 +2672,65 @@ bool accept_biometric_use(const char * model_label, bool accepted_flag) {
 
 static bool license_accepted(const char * spdx, const std::string & accepted_arg, bool allow_blanket_arg) {
     return core_license::accepted(spdx, accepted_arg, allow_blanket_arg, core_env::value("CRISPEMBED_ACCEPT_LICENSE"));
+}
+
+// ── Load-time licence check for embedders, rerankers and GLiNER ─────────────
+// Same acceptance rule as the restricted OCR engines (core/license_gate.h):
+// crispembed_accept_model_license(tag) or the per-licence variable. Download
+// acceptance (--accept-license, CRISPEMBED_ACCEPT_LICENSE) does not count.
+// These loaders refused nothing before, so for one release an unacknowledged
+// load only warns; CRISPEMBED_ENFORCE_LICENSE_GATE=1 refuses it already.
+
+static const char * license_notice(const std::string & spdx) {
+    if (spdx.rfind("cc-by-nc", 0) == 0) return "non-commercial use only";
+    if (spdx == "gemma") return "Gemma Terms of Use and Prohibited Use Policy";
+    if (spdx == "lfm1.0") return "LFM Open License v1.0";
+    return nullptr;
+}
+
+// Warn once per licence tag per process, not on every load.
+static bool first_load_warning(const std::string & spdx) {
+    static std::mutex mutex;
+    static std::set<std::string> warned;
+    std::lock_guard<std::mutex> lock(mutex);
+    return warned.insert(spdx).second;
+}
+
+bool require_license_for_load(const char * path, const char * gguf_license, const char * what) {
+    if (!path || !*path) return true;
+    const std::string base = std::filesystem::path(path).filename().string();
+
+    // A registry entry, matched by file name, is authoritative; otherwise a
+    // restricted general.license in the file itself decides.
+    const ModelEntry * entry = nullptr;
+    for (const ModelEntry * e = k_registry; e->name; e++) {
+        if (base == e->filename) {
+            entry = e;
+            break;
+        }
+    }
+    std::string spdx;
+    if (entry) {
+        if (license_requires_acceptance(entry->license)) spdx = entry->license;
+    } else if (gguf_license && *gguf_license) {
+        for (const char * c = gguf_license; *c; ++c) spdx.push_back((char)std::tolower((unsigned char)*c));
+        // "other" is too vague to name a licence the caller could accept.
+        if (spdx == "other" || !license_requires_acceptance(spdx.c_str())) spdx.clear();
+    }
+    if (spdx.empty() || core_license::load_accepted(spdx.c_str())) return true;
+
+    std::string label = what && *what ? what : "this model";
+    if (entry) label += std::string(" (") + entry->name + ")";
+    const char * notice = license_notice(spdx);
+    if (core_env::on("CRISPEMBED_ENFORCE_LICENSE_GATE")) return core_license::require_load(spdx.c_str(), label.c_str(), notice);
+
+    if (first_load_warning(spdx)) {
+        fprintf(stderr,
+                "warning: %s. Loading continues in this release; a later release will refuse it, as "
+                "CRISPEMBED_ENFORCE_LICENSE_GATE=1 does now.\n",
+                core_license::refusal_message(spdx.c_str(), label.c_str(), notice).c_str());
+    }
+    return true;
 }
 
 // Install an entry's companion file (an mmproj vision tower, say) next to the

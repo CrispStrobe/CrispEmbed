@@ -2487,6 +2487,16 @@ extern "C" crispembed_context * crispembed_init(const char * model_path, int n_t
     // Encoder models (BERT/XLM-R) have bert.* keys and enc.N.* tensor names.
     gguf_init_params gp = { true, nullptr };
     gguf_context * g = gguf_init_from_file(model_path, gp);
+    // Restricted weights (cc-by-nc-*, gemma, lfm1.0, ...) share their
+    // architectures with permissive ones, so the licence comes from the
+    // registry entry or the file's own general.license, not the engine.
+    core_license::take_last_refusal(); // report only this load's refusal
+    if (!crispembed_mgr::require_license_for_load(
+            model_path, g ? core_gguf::kv_str(g, "general.license", "").c_str() : nullptr, "crispembed: this model")) {
+        if (g) gguf_free(g);
+        delete ctx;
+        return nullptr;
+    }
     if (g && core_gguf::kv_str(g, "general.architecture", "") == "ultrabert") {
         gguf_free(g);
         ctx->ultrabert_ctx = ultrabert_init(model_path, ctx->n_threads);
