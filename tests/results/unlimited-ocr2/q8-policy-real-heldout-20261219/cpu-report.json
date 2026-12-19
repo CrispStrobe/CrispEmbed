@@ -22,11 +22,11 @@
   },
   "models": {
     "cli": {
-      "path": "/kaggle/temp/b/crispembed",
+      "path": "crispembed",
       "sha256": "246e35fa68da1929462ab26b212c76cbc56e7bfb1daf79e6882fba96fdda90e5"
     },
     "quantizer": {
-      "path": "/kaggle/temp/b/crispembed-quantize",
+      "path": "crispembed-quantize",
       "sha256": "4e8e756915d10ab5ad3dc8ab66eb23f605f564c4f0bea1903358a4208adbedd7"
     },
     "f16": {

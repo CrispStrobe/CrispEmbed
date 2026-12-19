@@ -22,11 +22,11 @@
   },
   "models": {
     "cli": {
-      "path": "/content/uocr2-vk-work/build/crispembed",
+      "path": "crispembed",
       "sha256": "4202c7523b46c0f55dd2fe9911dd10e52302b4b8a034c240f059fda19c735e7d"
     },
     "quantizer": {
-      "path": "/content/uocr2-vk-work/build/crispembed-quantize",
+      "path": "crispembed-quantize",
       "sha256": "32b9679da8adecddb1980eceb4872841751839181bea52a32e1da5b38d8c69f3"
     },
     "f16": {
