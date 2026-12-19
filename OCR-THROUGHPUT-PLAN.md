@@ -1,0 +1,79 @@
+# Corpus OCR throughput programme (2026-12-19)
+
+This is the active scoped programme for **sustained, quality-equivalent OCR** in
+CrispEmbed and [CrispSorter](https://github.com/CrispStrobe/CrispSorter). It
+extends the existing compact OCR quality gates in PLAN.md, the document evaluation
+contract, and the server concurrency and GPU performance work; do not treat it as
+a new model-promotion policy. Individual deliverables are open unless an
+immutable source-bound test receipt closes the stated gate.
+
+## Frozen external reference and acceptance
+
+- [Public corpus/run card](https://huggingface.co/datasets/davanstrien/britannica-1st-3rd-ocr-1771-1797),
+  [recipe](https://huggingface.co/datasets/uv-scripts/ocr/blob/main/paddleocr-vl-1.8-saturate.py),
+  [saturate](https://github.com/davanstrien/saturate), model
+  [PaddleOCR-VL-1.8](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8),
+  recognizer revision `ca6cbfe01cd8f7a226fdc4d0fcfed35f81695e0f`.
+- 18,544 public-domain historical pages, four RTX PRO 6000 GPUs, ~31 min,
+  3.31–3.35 layout+recognition compute pages/s/GPU, 2.49–2.53 all-in pages/s/GPU;
+  reported $5.68 all-in (~$0.31/1k). 327,048 OCR regions, 33,613,446 generated
+  tokens (~6k tokens/s/GPU at compute rate), 199 truncated regions across 168
+  pages despite no recorded page errors. Generated OCR is **not** gold.
+- The reference uses PP-DocLayoutV4 + persistent recognition server, 8 layout
+  pages/batch, 64-page staging waves (two in flight), adaptive crop requests
+  bounded at 128, 2400px longest edge, 8192 context, 16,384 batched tokens,
+  2048 output tokens/crop, temperature 0, repetition penalty 1.05. Pin actual
+  recipe commit, container digest, model revisions and data/split manifests;
+  record different settings as different arms. Test the original plain-greedy
+  native fidelity arm separately from exact recipe settings.
+- Target 3.33 compute and 2.50 all-in **complete pages/s/GPU** on the same
+  physical hardware; record truncations explicitly, as well as comparable
+  reference timing and corpus composition. Neither crop rate nor an OCR-only
+  text extraction rate is full-page parser throughput. Compare matched
+  structured output and resolution; do not claim a match from empty, truncated,
+  omitted or degraded output. No target is measured CrispEmbed performance.
+- Use fixed 100, 1,000, full 18,544 page panels with stable page IDs, input
+  SHA-256, page geometry and class labels; representative independently
+  transcribed subset, OmniDocBench/Real5 and separate language/form/table
+  panels. Preserve original long-s and normalized search text separately.
+  Existing <=3% per-held-out-page CER quality gate applies before promotion;
+  also gate completeness, region recall, reading order, table structure,
+  formula output, historical symbols and confidence provenance. Record raw
+  scores, failures, coverage and first differing stages. Never train/tune on
+  held-out test pages or reclassify failures as valid output.
+
+## Implementation and definitions of done
+
+| ID | Scope / dependencies | Definition of done |
+|---|---|---|
+| CE-TH01 (P0) | PaddleOCR-VL profile fidelity; upstream-1.5 greedy default, explicit override and legacy profiles preserved; qualify F16 then Q8/Q4 independently | Hermetic defaults tests and frozen paired long-page/receipt/Fraktur/JP and table cases with exact IDs/EOS or declared quality gate; record graph and backend evidence; no global generation changes or unsupported precision promotion |
+| CE-TH02 (P0) | Persistent throughput harness, fixed/adaptive client and pinned saturate interoperability over existing opt-in one-image OpenAI endpoint | Both serial warm and startup-inclusive measured runs; manifest/results/phase timings, success/truncation/quality, p50/95, token rates, backend and model hashes; compare fixed 1/2/4/8/16/32/64/128 bounded concurrency with adaptive and saturate against same inputs; no claim that concurrent HTTP equals true GPU batching; resume/error tests and mock endpoint smoke CI |
+| CE-TH03 (P1) | PP-DocLayoutV4 native port: pinned licensed weights, exact HGNetV2/AIFI/RT-DETR graph and V4 quadrilateral/head/reading order | Converter validates every required tensor and source hash; upstream stage captures match native per-stage; quadrilateral/crop coordinates/labels/order, reading-direction and table/formula roles, optional geometry, tested multi-column historical/modern pages; full parser with native recognizer and typed block output. No silent fallback to earlier layout architecture; missing stage reported as unsupported |
+| CE-TH04 (P1) | Opt-in persistent graph shape buckets, reusable compute/KV allocations, GPU argmax/logsumexp and confidence; per-engine profiling first | Paired serial reference vs accelerated path output/token/stop/confidence correctness, same-time peak memory/allocations/host transfers; repeated context and OOM fallback tests; warm multi-page timing on CUDA, Metal, Vulkan, CPU, no unconditional retention on low-memory devices |
+| CE-TH05 (P1) | Split immutable model weights from per-request prompt/image/KV/position/stop/result state; expose owned outcomes via additive C ABI and Rust/Dart wrappers; preserve scalar ABI | Single-device resident worker with 1/2/4 independent request contexts; thread-safety, lifetime/error/cancellation and order tests; no shared mutable pointer return; bounded request admission, no GPU context proliferation by default |
+| CE-TH06 (P1) | True dynamic sequence batch scheduler (depends TH04/05), batched vision/prefill, variable output lengths, KV slot reuse, pixel/token budgets; fair interactive vs bulk policy | More than one independent request in a shared model graph step proven by instrumentation; exact greedy same-input results vs scalar path and no cross-request state leaks; early finish, cancelled/failed slot reuse, OOM, empty/malformed input and mixed resolutions; report utilization and throughput at multiple loads |
+| CE-TH07 (P1) | Adaptive concurrency/scheduling telemetry, per-host/backend/model profile | Bounded in-flight pages/pixels/tokens and RAM/VRAM; explicit limit, downshift and recovery with hysteresis; deterministic simulation and real load curves; learn from valid completed work, not 429s; profile identity includes model/backend/build/device/quality setting; diagnostics and override; never send local scans externally implicitly |
+| CE-TH08 (P2) | Multi-GPU workers, stable shards and crash-safe journal, native batch API/runtime interoperability | Each device owns its model/context; disjoint stable IDs with exactly-once logical output after restart (physical retries permitted); bounded queue and shard merge; 1/2/4-device scale/imbalance/error measurements; no global engine lock around independent devices |
+| CE-TH09 (P2) | Reproducible CUDA container and explicit HF Jobs recipe, comparable direct native and official reference runs | Pin base image digest/deps, code and weights by hash; record startup/staging/pull/model time; non-secret explicit mount or public dataset; small dry/mock CI, separate opt-in real GPU job with timeout, page cap, cost estimate, no automatic paid runs or public document upload; audit actual image redistribution and SBOM |
+| CE-TH10 (P2) | Quality-constrained automated performance tuning | Fixed search budget, deterministic candidate configurations; reject changed source/manifest/page set/quality settings, missing reference, failed/truncated output or any per-class/per-page gate violation; tune on training/development split, freeze selection then independent holdout; persist all trials including failures, median repeated timing and memory/cost; never auto-promote a production profile from a one-off speed score |
+| CE-TH11 (P3) | Equivalent Metal/Vulkan/CPU paths (not CUDA-only desktop default) | Same correctness contract and separate hardware-specific profiles/benchmarks; memory-bound Mac 16GB and mainstream GPU controls; fallback explicit and not counted as accelerated performance; new app releases pinned only after vendor runtime/ABI qualification |
+
+## Integration rules
+
+Preserve local, offline, Python-free deployment, optional benchmark-only Python
+dependencies and existing safe OpenAI image restrictions. Allow explicit
+self-hosted worker use; no paid/cloud run or scan upload by default. Keep
+Apache-2.0/MIT/BSD/MPL eligibility for distributed code, exact weights and
+transitive components; NVIDIA runtime/toolkit terms separately audited. Do not
+copy nonpermissive code, fake backend evidence, or remove quality restrictions to
+increase throughput. CI for pure/CPU tests is distinct from real hosted GPU
+qualification. Coordinate consumer release pins via immutable qualified
+CrispEmbed releases; do not point CrispSorter at arbitrary main.
+
+## Evidence ledger
+
+Initial review: native PaddleOCR-VL 1.8 F16 registered; layout V4 not ported;
+per-request server OCR mutex and single-sequence decoder; PP-OCRv6 within-page
+crop batching exists but is not full VLM page parsing. Existing benchmarks and
+historical quality failures are retained. Update each TH row with PR/head, CI
+run, artifact identity and measured quality/performance when available.
