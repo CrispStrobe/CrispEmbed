@@ -145,7 +145,8 @@ inline std::string refusal_message(const char * spdx, const char * what, const c
     m += ". Loading it requires acceptance of that licence: ";
     // Older tooling and tests match "Set <VARIABLE>=1 to acknowledge"; keep it.
     if (const char * legacy = legacy_load_env(spdx)) m += std::string("Set ") + legacy + "=1 to acknowledge, or ";
-    m += "call crispembed_accept_model_license(\"" + tag + "\"). Download acceptance (--accept-license, "
+    m += "call crispembed_accept_model_license(\"" + tag +
+         "\"). Download acceptance (--accept-license, "
          "CRISPEMBED_ACCEPT_LICENSE) does not cover loading. Acceptance does not grant rights the licence withholds.";
     return m;
 }

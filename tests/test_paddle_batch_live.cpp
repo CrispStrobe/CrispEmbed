@@ -212,9 +212,9 @@ void run(const char * model, int threads, bool require_gpu) {
               << ",\"decode_steps\":" << stats.decode_steps << ",\"shared_steps\":" << stats.shared_steps
               << ",\"decoded_tokens\":" << stats.decoded_tokens
               << ",\"gpu_projection_steps\":" << stats.gpu_projection_steps << ",\"confidence_max_abs\":" << err
-              << ",\"eos\":2,\"capped\":1,\"cancelled\":2"
-              << ",\"cancelled_rgb_sha256\":\"" << core_sha256::bytes(other.rgb.data(), other.rgb.size())
-              << "\",\"placement\":" << placement_json << ",\"cases\":{";
+              << ",\"eos\":2,\"capped\":1,\"cancelled\":2" << ",\"cancelled_rgb_sha256\":\""
+              << core_sha256::bytes(other.rgb.data(), other.rgb.size()) << "\",\"placement\":" << placement_json
+              << ",\"cases\":{";
     capture("fox", fox, "OCR:", text, a);
     std::cout << ',';
     capture("formula", formula, "Formula Recognition:", math, b);

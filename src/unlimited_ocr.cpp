@@ -645,7 +645,8 @@ static bool model_license_accepted(gguf_context * g) {
     // Jina OCR v1 weights are CC BY-NC 4.0 (docs/jina-ocr-license-gate.md).
     // This loader gate also covers cached and local/direct C API loads.
     const char * what = jina ? "unlimited_ocr: Jina OCR v1" : "unlimited_ocr: a model with declared CC BY-NC metadata";
-    return core_license::require_load("cc-by-nc-4.0", what, "non-commercial use only; see docs/jina-ocr-license-gate.md");
+    return core_license::require_load("cc-by-nc-4.0", what,
+                                      "non-commercial use only; see docs/jina-ocr-license-gate.md");
 }
 
 static void load_hparams(uocr_ctx & ctx, gguf_context * g) {

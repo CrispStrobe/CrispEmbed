@@ -2725,7 +2725,8 @@ bool require_license_for_load(const char * path, const char * gguf_license, cons
     std::string label = what && *what ? what : "this model";
     if (entry) label += std::string(" (") + entry->name + ")";
     const char * notice = license_notice(spdx);
-    if (core_env::on("CRISPEMBED_ENFORCE_LICENSE_GATE")) return core_license::require_load(spdx.c_str(), label.c_str(), notice);
+    if (core_env::on("CRISPEMBED_ENFORCE_LICENSE_GATE"))
+        return core_license::require_load(spdx.c_str(), label.c_str(), notice);
 
     if (first_load_warning(spdx)) {
         fprintf(stderr,

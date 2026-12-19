@@ -546,8 +546,7 @@ void require_incremental(const crispembed_marker_context & c) {
     require_artifacts();
     if (!core_env::on("CRISPEMBED_MARKER_INCREMENTAL"))
         throw std::runtime_error("incremental extraction requires CRISPEMBED_MARKER_INCREMENTAL=1");
-    if (c.opts.mode != 1 &&
-        (!core_env::on("CRISPEMBED_TELEOCR") || !core_license::load_accepted("qwen-research")))
+    if (c.opts.mode != 1 && (!core_env::on("CRISPEMBED_TELEOCR") || !core_license::load_accepted("qwen-research")))
         throw std::runtime_error("incremental TeleOCR requires feature enablement and Qwen Research acknowledgement");
 }
 

@@ -29,8 +29,7 @@ extern "C" {
 
 crispembed_oxr_layout_context * crispembed_oxr_layout_init(const char * model_path, int n_threads) {
     if (!model_path || !*model_path || !core_env::on("CRISPEMBED_OXR")) return nullptr;
-    if (!core_license::require_load("oxr", "the OXR-1.0 D-FINE layout model", core_license::kOxrNotice))
-        return nullptr;
+    if (!core_license::require_load("oxr", "the OXR-1.0 D-FINE layout model", core_license::kOxrNotice)) return nullptr;
     try {
         auto * ctx = new crispembed_oxr_layout_context();
         if (!layout_detect::load(&ctx->model, model_path, n_threads < 1 ? 1 : n_threads) ||

@@ -173,7 +173,8 @@ static int crispembed_test_main(int, char **) {
         { "transcoda", "cc-by-nc-4.0", { str_kv("general.architecture", "transcoda_ocr") } },
         { "got-ocr2", "tongyi-qianwen-research", { str_kv("general.architecture", "got_ocr") } },
         { "oxr", "oxr", { str_kv("general.architecture", "oxr") } },
-        { "teleocr", "qwen-research",
+        { "teleocr",
+          "qwen-research",
           { str_kv("general.architecture", "teleocr"), u32_kv("teleocr.gguf_version", 1) } },
     };
     for (const auto & c : cases) {
@@ -203,7 +204,8 @@ static int crispembed_test_main(int, char **) {
         if (ack) {
             set_env(ack, "1");
             ctx = crispembed_ocr_model_init(path.c_str(), 1);
-            check(std::strlen(crispembed_model_license_last_refusal()) == 0, "3: env-acknowledged licence is not refused");
+            check(std::strlen(crispembed_model_license_last_refusal()) == 0,
+                  "3: env-acknowledged licence is not refused");
             if (ctx) crispembed_ocr_model_free(ctx);
             set_env(ack, nullptr);
         }
@@ -226,8 +228,8 @@ static int crispembed_test_main(int, char **) {
         stage.min_chars = 1;
 
         clear_acceptance();
-        void * pipe = crispembed_ocr_pipeline_init_stages(0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-                                                          &stage, 1, 1);
+        void * pipe =
+            crispembed_ocr_pipeline_init_stages(0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, &stage, 1, 1);
         check(pipe != nullptr, "4: pipeline builds (models load lazily)");
         int n = 0;
         const char * text = nullptr;
@@ -254,9 +256,7 @@ static int crispembed_test_main(int, char **) {
     {
         const auto other = dir / "elsewhere";
         std::filesystem::create_directories(other);
-        auto not_refused = []() {
-            return std::strlen(crispembed_model_license_last_refusal()) == 0;
-        };
+        auto not_refused = []() { return std::strlen(crispembed_model_license_last_refusal()) == 0; };
         auto embed = [](const std::string & path) {
             crispembed_context * c = crispembed_init(path.c_str(), 1);
             if (c) crispembed_free(c);
@@ -299,19 +299,20 @@ static int crispembed_test_main(int, char **) {
                        { str_kv("general.architecture", "gemma-embedding"), str_kv("general.license", "Gemma") });
         embed(gemma);
         check(refusal_names("gemma"), "5: general.license gemma is checked");
-        const std::string vague = write_gguf(other / "my-model.gguf", { str_kv("general.architecture", "bert"),
-                                                                         str_kv("general.license", "other") });
+        const std::string vague = write_gguf(
+            other / "my-model.gguf", { str_kv("general.architecture", "bert"), str_kv("general.license", "other") });
         embed(vague);
         check(not_refused(), "5: general.license other is not checked");
         // The registry is authoritative for its own file names.
-        const std::string minilm = write_gguf(other / "all-MiniLM-L6-v2-q8_0.gguf",
-                                              { str_kv("general.architecture", "bert"),
-                                                str_kv("general.license", "cc-by-nc-4.0") });
+        const std::string minilm =
+            write_gguf(other / "all-MiniLM-L6-v2-q8_0.gguf",
+                       { str_kv("general.architecture", "bert"), str_kv("general.license", "cc-by-nc-4.0") });
         embed(minilm);
         check(not_refused(), "5: permissive registry file is not checked by its metadata");
 
         // GLiNER (gliner-lfm, lfm1.0) through crispembed_ner_init.
-        const std::string gliner = write_gguf(other / "gliner-lfm-q8_0.gguf", { str_kv("general.architecture", "gliner") });
+        const std::string gliner =
+            write_gguf(other / "gliner-lfm-q8_0.gguf", { str_kv("general.architecture", "gliner") });
         check(crispembed_ner_init(gliner.c_str(), 1) == nullptr, "5: enforced: restricted GLiNER refused");
         check(refusal_names("lfm1.0"), "5: GLiNER refusal names lfm1.0");
         set_env("CRISPEMBED_ACCEPT_LFM_LICENSE", "1");
