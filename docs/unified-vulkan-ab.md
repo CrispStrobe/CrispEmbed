@@ -126,8 +126,11 @@ Local Linux validation from a fresh Release portable build (`GGML_NATIVE=OFF`,
 `tests/test_migan512_contract.py` (7 tests) and `tests/test_inpaint_gguf_publish.py`
 (7 tests) passed.
 
-Hosted GitHub Actions workflows triggered by the main pushes reported queued with zero
-in-progress runners throughout the verification window (including Linux, macOS, Windows
-build/CI and MI-GAN/Inpainting workflows), so cross-platform hosted CI confirmation
-remains pending; no failure was reported. No runtime behavior, defaults, artifacts,
-aliases or app pins changed.
+Hosted CI at old main `cc4d5472d`: Lint, OCR quality contract, Quantizer precision overrides,
+Qwen3.5 decoded audit controls, OvisOCR2 audits, Model-free controls and Secret scan passed;
+the `LFM2 precise arithmetic fixture` job failed compiling `src/pp_doclayout_v4.cpp:85`
+(`ggml_mul_mat_set_prec` not declared), which `1b3c985d5` fixes (the MI-GAN retention issue is
+covered by `73e05c91d`). Build, OCR regression, Inpainting CLI/contracts, WASM and Rust jobs
+were queued when this record was written; fresh hosted Linux/macOS/Windows confirmation on
+the integration commits remains pending. No runtime behavior, defaults, artifacts, aliases or
+app pins changed.
