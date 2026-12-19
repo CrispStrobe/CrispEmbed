@@ -76,6 +76,19 @@ class SuiteInputsTest(unittest.TestCase):
             for arm in case.get("arms", []):
                 self.assertIn(arm, suite.ARMS)
 
+    def test_production_decode_comparison(self):
+        suite = load("paddleocr_vl_suite", "tools/paddleocr_vl_suite.py")
+        native = {"grid_thw": [1, 2, 4], "input_ids": [1, 2], "token_ids": [3, 4, 3, 4],
+                  "eos": True, "capped": False, "text": "ab\nab\n", "raw_text": "ab\nab\n</s>"}
+        self.assertTrue(suite.same_native_decode(native, dict(native)))
+        self.assertFalse(suite.same_native_decode(native, dict(native, token_ids=[3, 4, 3])))
+        self.assertFalse(suite.same_native_decode(native, dict(native, eos=False)))
+        self.assertFalse(suite.same_native_decode(native, {}))
+        self.assertEqual(suite.ARMS["default"], ({}, 1))
+        self.assertEqual(suite.ARMS["default-production-decode"], ({}, 0))
+        self.assertEqual(suite.ARMS["default-ngram-3"],
+                         ({"CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM": "3"}, 0))
+
     def test_text_metrics(self):
         validate = load("paddleocr_vl_validate", "tools/paddleocr_vl_validate.py")
         m = validate.text_metrics("abc def", "abd def")

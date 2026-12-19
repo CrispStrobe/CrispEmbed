@@ -5,6 +5,8 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/qwen2vl_ocr.*'
+      - 'src/core/qwen2vl_decode_policy.h'
+      - 'tests/test_no_repeat_ngram.cpp'
       - 'models/convert-paddleocr-vl-to-gguf.py'
       - 'tools/paddleocr_vl_*'
       - 'tools/paddleocr-vl-*'
@@ -58,9 +60,10 @@ jobs:
       - name: Native test build
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
-          cmake --build build --target test-paddleocr-vl-stage-diff test-paddleocr-vl-run test-paddleocr-vl-diff -j4
+          cmake --build build --target test-paddleocr-vl-stage-diff test-paddleocr-vl-run test-paddleocr-vl-diff test-no-repeat-ngram -j4
       - name: Weight-free controls
         run: |
+          ./build/test-no-repeat-ngram
           python -m unittest tests/test_paddleocr_vl_tools.py -v
           python tests/test_env_vars_documented.py
           bash tools/check_test_clean_exit.sh
@@ -101,7 +104,7 @@ jobs:
           git rev-parse HEAD > evidence/source.txt
           git submodule status >> evidence/source.txt
           sha256sum build/test-paddleocr-vl-stage-diff build/test-paddleocr-vl-run src/qwen2vl_ocr.cpp \
-            src/qwen2vl_ocr.h models/convert-paddleocr-vl-to-gguf.py tools/paddleocr_vl_validate.py \
+            src/qwen2vl_ocr.h src/core/qwen2vl_decode_policy.h models/convert-paddleocr-vl-to-gguf.py tools/paddleocr_vl_validate.py \
             tools/paddleocr_vl_suite.py > evidence/source-sha256.txt
           pip freeze > evidence/packages.txt
           lscpu > evidence/cpu.txt
@@ -139,7 +142,7 @@ jobs:
           python tools/paddleocr_vl_suite.py --snapshot checkpoint \
             --repository "$PADDLEOCR_VL_REPOSITORY" --revision "$PADDLEOCR_VL_REVISION" \
             --gguf "f32=paddleocr-vl-$PADDLEOCR_VL_VARIANT-f32.gguf" --gguf "f16=paddleocr-vl-$PADDLEOCR_VL_VARIANT-f16.gguf" \
-            --build build --evidence evidence/suite --threads 4 "${only[@]}"
+            --build build --evidence evidence/suite --threads 4 --require-production-greedy-default "${only[@]}"
           cat evidence/suite/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

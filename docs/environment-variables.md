@@ -306,6 +306,9 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   legacy path for that gate. Qualified identical to the original remote code on
   all five suite cases, F32 and F16, for 1.8 (run 47174665297) and 1.6
   (run 47188544152); see [docs](paddleocr-vl.md).
+  For these upstream-profile GGUFs, `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` now
+  defaults to 0 (plain greedy), preserving legitimate repeated transcription;
+  set explicitly to 3 to restore the prior suppression policy.
 - Every other GGUF (including the published 0.9B and 1.6 Q8_0/Q4_K files):
   default **off**, `=1` opts in. Their behavior is unchanged.
 
@@ -1111,7 +1114,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QWEN2VL_FORCE_IDS` | value | unset | value | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_METAL_FA` | off/value | ON (opt-out `=0`) | value | production default (opt-out) | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_METAL_SPLIT_K` | on/value | off | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` | tiles keep it at 0.9996 (tests/results/mineru25/metal-m1). =0 restores ggml-metal's default kernels for either profile. |
-| `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` | value | unset | int | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` | value | unset | value | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_REF` | value | unset | path | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_TELEOCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/marker.cpp` +3 |  |
 | `CRISPEMBED_TELEOCR_GPU` | off/on/value | mixed (see code) | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
