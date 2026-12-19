@@ -1,0 +1,21 @@
+{
+  "fixture": "tests/regression/images/cc0/simple_table.jpg",
+  "source_sha256": "c3ade02d88e72d88b8c4c37271e906e3b02380732b138efd0ff9bba8a41e4ed8",
+  "rgb_sha256": "6e33628f525e6c7b7d352aff6e695d7c1d364b6ee27494cf7fd22053eb35dff0",
+  "method": "Pillow 13 RGB, bicubic, expand, white. Original caption and grid. The detected title role on this transformed page is a regression expectation. Cell values are unscored.",
+  "labels": [
+    "text",
+    "table"
+  ],
+  "tables": [
+    {
+      "index": 1,
+      "rows": 6,
+      "columns": 5
+    }
+  ],
+  "texts": {
+    "0": "Temperature of Substances Over Heat"
+  },
+  "rotation_degrees_ccw": 5
+}

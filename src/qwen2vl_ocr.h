@@ -23,6 +23,7 @@
 #pragma once
 
 #include "ggml-backend.h"
+#include "core/qwen2vl_owned_result.h"
 #include "ggml.h"
 
 #include <stddef.h>
@@ -461,3 +462,9 @@ float qwen2vl_ocr_mean_confidence(const qwen2vl_ocr_context * ctx);
 #ifdef __cplusplus
 }
 #endif
+
+// C++ internal request-owned recognition. The result is independent of the
+// engine context on return. Recognition itself still requires exclusive
+// access, just like the borrowed C ABI; this is not a batching/concurrency API.
+bool qwen2vl_ocr_recognize_owned(qwen2vl_ocr_context * ctx, const uint8_t * pixel_bytes, int width, int height,
+                                 int channels, qwen2vl_ocr::owned_result & result);

@@ -306,6 +306,9 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   legacy path for that gate. Qualified identical to the original remote code on
   all five suite cases, F32 and F16, for 1.8 (run 47174665297) and 1.6
   (run 47188544152); see [docs](paddleocr-vl.md).
+  For these upstream-profile GGUFs, `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` now
+  defaults to 0 (plain greedy), preserving legitimate repeated transcription;
+  set explicitly to 3 to restore the prior suppression policy.
 - Every other GGUF (including the published 0.9B and 1.6 Q8_0/Q4_K files):
   default **off**, `=1` opts in. Their behavior is unchanged.
 
@@ -323,6 +326,34 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   `paddleocr_vl.generation_prompt` when the converter recorded it (1.5+ record
   `"Assistant:\n"`), else legacy `"Assistant: "`. `1` forces `"Assistant:\n"`;
   `0` forces `"Assistant: "`.
+
+- `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH` — experimental, default off.
+  Only upstream-profile PaddleOCR-VL with a successful F16 backend KV cache
+  is eligible. Reuse one decode graph per 256-token attention bucket instead
+  of rebuilding it per token; dynamic KV writes select each row by graph input.
+  This changes graph shape and can affect arithmetic, so exact decoded parity,
+  repeat stability and backend throughput remain separate, pending gates.
+
+- `CRISPEMBED_PADDLE_BATCH=1` enables the continuous Paddle recognition API.
+  A driver owns one model, with up to 16 simultaneous requests using F16 or
+  F32 device KV. Existing scalar calls remain independent.
+- `CRISPEMBED_SERVER_PADDLE_BATCH=1` enables the [HTTP driver](paddle-server.md)
+  for a profiled Paddle model supplied with `--ocr`. It also requires
+  `CRISPEMBED_PADDLE_BATCH=1`. Set `CRISPEMBED_SERVER_PADDLE_SLOTS` to
+  1–16 concurrent sequences (default 4).
+- `CRISPEMBED_PADDLE_ADMISSION=1` enables [active input limits](ocr-throughput-admission.md).
+  The defaults are `CRISPEMBED_PADDLE_ACTIVE_PIXELS=64000000`,
+  `CRISPEMBED_PADDLE_ACTIVE_BYTES=268435456`, and
+  `CRISPEMBED_PADDLE_ACTIVE_TOKENS=16384` requested new tokens.
+- `CRISPEMBED_PADDLE_RECTIFY=1` permits the experimental PaddleX-style
+  page transform and masked cropper. Request it per page with
+  `--rectify 1` or `paddle_document::options::rectify`. The switch alone
+  leaves the original projective quad sampler active.
+- `CRISPEMBED_PADDLEOCR_VL_MMAP=1` asks the existing GGUF loader to map
+  upstream-profile Paddle weights directly on supported backends. Keep the
+  file unchanged for the engine lifetime. Other backends copy the weights.
+- `CRISPEMBED_PP_DOCLAYOUT_V4=1` enables the pinned F32 layout engine.
+  [Document parsing](paddle-document.md) also needs the batch gate.
 
 ### VLM memory budgets
 
@@ -472,7 +503,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-549 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+560 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -495,7 +526,9 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_SERVER_MAX_IMAGE_BYTES` | value | unset | int | tuning / config | `examples/server/server.cpp` |  |
 | `CRISPEMBED_SERVER_MAX_INFLIGHT` | value | unset | int | tuning / config | `examples/server/load_control.h` |  |
 | `CRISPEMBED_SERVER_METRICS` | on | off | bool | default-off experimental / opt-in | `examples/server/load_control.h` |  |
-| `CRISPEMBED_SERVER_OPENAI_CHAT` | on | off | bool | default-off experimental / opt-in | `examples/server/server.cpp` | the same crispembed_ocr_model_recognize call /ocr/model makes, with the same per-request prompt / max_tokens save-and-restore. |
+| `CRISPEMBED_SERVER_OPENAI_CHAT` | on | off | bool | default-off experimental / opt-in | `examples/server/server.cpp` | examples/server/openai_compat.h for the request contract. Uses the same scalar model or owned Paddle request driver as /ocr/model. |
+| `CRISPEMBED_SERVER_PADDLE_BATCH` | on | off | bool | default-off experimental / opt-in | `examples/server/server.cpp` | The opt-in worker replaces the scalar --ocr instance for all its routes. |
+| `CRISPEMBED_SERVER_PADDLE_SLOTS` | value | unset | int | tuning / config | `examples/server/paddle_worker.h` |  |
 | `CRISPEMBED_SERVER_RERANK_RAW_SCORES` | on | off | bool | default-off experimental / opt-in | `examples/server/server.cpp` | Read once: a per-request getenv in a served path is pointless work. |
 | `CRISPEMBED_SERVER_RETRY_AFTER` | value | unset | int | tuning / config | `examples/server/load_control.h` |  |
 | `CRISPEMBED_SERVER_USAGE_TOKENS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/server/server.cpp` | API usage reports observed tokenizer counts; CRISPEMBED_SERVER_USAGE_TOKENS=0 restores the historical zeros. |
@@ -1111,7 +1144,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QWEN2VL_FORCE_IDS` | value | unset | value | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_METAL_FA` | off/value | ON (opt-out `=0`) | value | production default (opt-out) | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_METAL_SPLIT_K` | on/value | off | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` | tiles keep it at 0.9996 (tests/results/mineru25/metal-m1). =0 restores ggml-metal's default kernels for either profile. |
-| `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` | value | unset | int | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` | value | unset | value | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_REF` | value | unset | path | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_TELEOCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/marker.cpp` +3 |  |
 | `CRISPEMBED_TELEOCR_GPU` | off/on/value | mixed (see code) | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
@@ -1324,6 +1357,28 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_OXR_TIMING` | on | off | bool | debug | `src/oxr_ocr.cpp` |  |
 | `CRISPEMBED_OXR_VTE_Q8` | on | off | bool | default-off experimental / opt-in | `src/oxr_ocr.cpp` |  |
 
+### paddle_batch
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PADDLE_ACTIVE_BYTES` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
+| `CRISPEMBED_PADDLE_ACTIVE_PIXELS` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
+| `CRISPEMBED_PADDLE_ACTIVE_TOKENS` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
+| `CRISPEMBED_PADDLE_ADMISSION` | on | off | bool | default-off experimental / opt-in | `src/paddle_batch.cpp` |  |
+| `CRISPEMBED_PADDLE_BATCH` | on | off | bool | default-off experimental / opt-in | `src/paddle_batch.cpp`, `src/paddle_document_api.cpp` |  |
+
+### paddle_document
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PADDLE_RECTIFY` | on | off | bool | default-off experimental / opt-in | `src/paddle_document.cpp`, `src/paddle_document_api.cpp` |  |
+
+### paddle_document_api
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PP_DOCLAYOUT_V4` | on | off | bool | default-off experimental / opt-in | `src/paddle_document_api.cpp`, `src/pp_doclayout_v4.cpp` |  |
+
 ### pan_sr
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
@@ -1416,10 +1471,12 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_MINERU25_PRO_REUSE_DECODE_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_OLMOCR_LONGEST` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_OLMOCR_RAW` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | document text is what OCR callers want, so strip the block by default; CRISPEMBED_OLMOCR_RAW=1 keeps the full model output. |
-| `CRISPEMBED_PADDLEOCR_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `examples/server/paddle_worker.h`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_MMAP` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_PREPROC` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_NO_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |

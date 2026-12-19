@@ -1,0 +1,102 @@
+{
+  "schema": "crispembed.paddle_continuous_cpu.v1",
+  "backend": "CPU",
+  "threads": 2,
+  "kv": "f16",
+  "mapped_weights": true,
+  "build": "GCC 14.2 C++17 -O2 -march=native, focused native test binaries",
+  "ggml_commit": "772cf744d2d27b18c7ccdf19a7efbf57938636ce",
+  "models": {
+    "PaddleOCR-VL-1.8-F16": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+    "PP-DocLayoutV4-F32": "b71687e9f7a8581855e06a306c2748cf310f7e8a0e6ef8e77087c96c139ac841"
+  },
+  "source_sha256": {
+    "src/qwen2vl_ocr.cpp": "9016fe80ad2c3e5b275107d612d11bae8adc22e5841546963b3351417761116d",
+    "src/qwen2vl_ocr.h": "8e29345a25bb624db8919ac941c9d1f09ff04bdf6013c7fde8fb6aa06ce003ed",
+    "src/paddle_batch.cpp": "b5ad7980936022473eef5fe67028167f2e45f48453a0455c9f7ce011388150a5",
+    "src/paddle_batch.h": "c8bbf826cf9d151a08ea3fab5336e6f31473e0ad1c7abcafd0b471f464a9c164",
+    "src/core/paddle_sequence.h": "fdf587c76512152b4ac766ca4671a6a8a036cbd4a4bc41b1ec0170cea6ca9515",
+    "src/core/qwen2vl_owned_result.h": "9f2c5379480b5f62f912879cf1a19315b625a8ca5bfb85cee7f23c08983f98d2",
+    "src/core/qwen2vl_decode_policy.h": "34cee3b2ab496c1bda9a28eff41fc2cc00d960c7749f5f48f9c513a0b40df97a",
+    "src/paddle_document.cpp": "8f52b99d04e0b1ea83438169f2188dde2fa94d0505fcc7c55ca57a20aa45dd4a",
+    "src/paddle_document.h": "1dd00a1e9e5e252e463dc245623e7553a4489e1ba1dfcdd8836d93dca00c5de4",
+    "tests/test_paddle_batch_live.cpp": "45d606d7fcdf49785cc06f12c5302138f99c481b5808768706eddfed9e2e19fd",
+    "tests/paddle_document_run.cpp": "23630aad2e453688e1f43839ea26e62c7e548f6fe261de7ff5a2470c17e971c6",
+    "tools/paddle_document_validate.py": "3373704a1e26f15996f0da448a166b0d34c23a8d61a326c3ecb103ae040878d1",
+    "tools/ocr_document_eval.py": "ee4baf68900e9baf2879d1dd892c06835f2c553a7525824a93b30b50b6d972d8",
+    "tools/fetch_paddle_batch_model.py": "6cba80a258e5cf218346da4e20af9d58faf5fd4ad75b6f6ce5f8b242bd740efc",
+    "tests/regression/images/fox.png": "d139a96e514217e63970cea943e93b82a02521108ce2a2367069a14d57c87f39",
+    "tests/regression/images/formula_quadratic.png": "fc17ba10f6a558c4d5d49791a481d393e8e670c6be906721b7cf0d13de69d901",
+    "tests/regression/images/cc0/simple_table.jpg": "c3ade02d88e72d88b8c4c37271e906e3b02380732b138efd0ff9bba8a41e4ed8"
+  },
+  "binary_sha256": {
+    "test-paddle-batch-live": "fe326d07d8a60345cac6ff23e4e7c69d2c6b8b0ea42d1479d66ff467ff085046",
+    "test-paddle-document-run": "b7c717dfa949c1413ea839c4d950d4333a04aff7754cc0d55aba14b5b2ca84bf"
+  },
+  "scalar_comparison": {
+    "peak_width": 2,
+    "peak_prefill_width": 2,
+    "decode_steps": 23,
+    "shared_steps": 16,
+    "decoded_tokens": 39,
+    "gpu_projection_steps": 0,
+    "confidence_max_abs": 4.76837158e-07,
+    "eos": 2,
+    "capped": 1,
+    "cancelled": 2,
+    "exact_ids_and_text": true,
+    "text_ids": 17,
+    "formula_ids": 23,
+    "terminal_id": 2,
+    "limit_ids": 1
+  },
+  "document_comparison": {
+    "passed": true,
+    "model_qualified": false,
+    "page_sha256": "7258f6df37d450606756359d8cd2fca5b3136f6b99399faf1ef0bef89cec21c0",
+    "blocks": 2,
+    "labels": [
+      "figure_title",
+      "table"
+    ],
+    "tables": [
+      {
+        "index": 1,
+        "rows": 6,
+        "columns": 5
+      }
+    ],
+    "completion": {
+      "complete": true,
+      "calls": 2,
+      "eos": 2,
+      "capped": 0,
+      "forced_eos": 0,
+      "errors": 0,
+      "unknown": 0
+    },
+    "rgb_sha256": "a5de921b9702727db0adc8dc397e04ff058449ab8879aa892ab3a8936cd42a44",
+    "backend": "CPU",
+    "shared_steps": 6,
+    "gpu_projection_steps": 0,
+    "peak_width": 2,
+    "peak_prefill_width": 1,
+    "structure_sha256": "49030376864f3c60eb52fd0c94c5fc8c1e179c47a8cc19ff00cd6fd47565446f",
+    "structure_match": true,
+    "serial_sha256": "381fa05705d5f093ef2bc07f63e86e3916bb5b4484c7f77371ec277093aacbe9",
+    "one_slot_comparison": {
+      "exact_blocks_except_confidence": true,
+      "confidence_max_abs": 5.899999999670058e-08
+    },
+    "token_counts_in_order": [
+      7,
+      182
+    ],
+    "max_tokens": 256
+  },
+  "limits": [
+    "CPU only",
+    "Table caption, reading order and grid checked. Cell text has no gold annotation.",
+    "No throughput or corpus qualification."
+  ]
+}

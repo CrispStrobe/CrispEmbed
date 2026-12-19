@@ -180,9 +180,13 @@ silently swallowed as input text.
   parts become the per-request prompt. Remote/file URLs, streaming, `n>1` and
   tools are rejected rather than ignored. `usage.completion_tokens` is the
   observed decode steps, and `prompt_tokens` is 0 because the OCR ABI doesn't
-  expose it. `finish_reason` is `length` only when the decode used the whole
-  active cap. Decoded images are limited to `CRISPEMBED_SERVER_MAX_IMAGE_BYTES`
-  (default 64 MiB).
+  expose it. The scalar route estimates `finish_reason` from the cap and
+  reports `crispembed.eos_verified=false`. Encoded image files are limited to
+  `CRISPEMBED_SERVER_MAX_IMAGE_BYTES` (default 64 MiB).
+- [PaddleOCR-VL continuous batching](docs/paddle-server.md) is opt-in. Set
+  `CRISPEMBED_SERVER_PADDLE_BATCH=1` and `CRISPEMBED_PADDLE_BATCH=1` with a
+  supported `--ocr` model for shared decoding, request-local prompts and
+  verified terminal IDs. The OpenAI-shaped endpoint stays separately gated.
 - Send `Content-Type: application/json`. Without it, curl's `-d` default
   (`application/x-www-form-urlencoded`) is capped at 8 KiB and returns 413,
   which a page image or a large batch will hit.

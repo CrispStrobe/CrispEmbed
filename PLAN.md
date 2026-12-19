@@ -2,6 +2,24 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
+## PaddleOCR-VL continuous decoding and document parsing (19 December 2026)
+
+[PR 324](https://github.com/CrispStrobe/CrispEmbed/pull/324) combines the
+[continuous batch API](docs/paddleocr-vl.md#continuous-batching) and
+[native PP-DocLayoutV4 document parser](docs/paddle-document.md). Both
+paths are opt-in. The [layout comparisons](tests/results/pp-doclayout-v4/README.md)
+and [F16 CPU controls](tests/results/paddleocr-vl/1.8/continuous-cpu.json)
+cover public development fixtures. [Optional PaddleX page correction](tests/results/paddle-rectify/README.md)
+matches 178 reference crops. The hardware gate now checks projection,
+attention and KV assignments by phase. Production gates still include GPU
+placement, independent page accuracy and load curves. The new
+[shared HTTP driver](docs/paddle-server.md), [active input limits](docs/ocr-throughput-admission.md),
+[document C ABI](src/paddle_document_api.h) and [benchmark](tools/ocr-throughput/README.md)
+connect opt-in applications to the same scheduler. Next, measure per-device
+memory and fairness under mixed loads, validate independently transcribed
+holdouts, then qualify a release before changing the desktop runtime pin.
+See the [evidence ledger](OCR-THROUGHPUT-PLAN.md#integrated-native-tests).
+
 ## Unified ggml Vulkan A/B — 19 December 2026
 
 - **Candidate:** `CrispStrobe/ggml feat/unified-crispstrobe-ops` `e2ce8d48ffee6238a5e6f60628f6ccc64c19596a`; `ggml-vulkan` built cleanly. CrispEmbed `6759193f3` compiles on this branch only after a test-only port of removed/renamed APIs (`ggml_mul_mat_set_prec`/`ggml_flash_attn_ext_set_prec` → `ggml_prec_set_acc`, `ggml_add1` → `ggml_add`, `GGML_PREC_DEFAULT` → `GGML_PREC_UNDEFINED`).
@@ -324,7 +342,7 @@ Branch `feat/paddleocr-vl-1.8-20261203`; details in [docs/paddleocr-vl.md](docs/
 Upstream `PaddlePaddle/PaddleOCR-VL-1.8@ca6cbfe0` keeps the 1.5/1.6 0.9B
 recognizer architecture (weights-only update; identical modeling, processor,
 tokenizer.json and chat template to 1.6). PP-DocLayoutV4 (the 1.8 layout model)
-is a separate model and out of scope here.
+is tracked [separately](docs/pp-doclayout-v4.md).
 
 | Boundary | State |
 | --- | --- |

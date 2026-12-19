@@ -5,6 +5,32 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/qwen2vl_ocr.*'
+      - 'src/paddle_*'
+      - 'src/core/paddle_sequence.h'
+      - 'src/core/ocr_throughput_admission.h'
+      - 'examples/server/paddle_worker.h'
+      - 'examples/server/server.cpp'
+      - 'examples/server/openai_compat.h'
+      - 'tests/test_server_paddle*.py'
+      - 'tools/ocr-throughput/check_paddle_server.py'
+      - 'src/pp_doclayout_v4*'
+      - 'tests/test_paddle_*'
+      - 'tests/paddle_document_run.cpp'
+      - 'tests/paddle_placement_json.h'
+      - 'tools/paddle_batch_validate.py'
+      - 'tools/paddle_rectify_reference.py'
+      - 'tests/results/paddle-rectify/**'
+      - 'tests/test_pp_doclayout_v4*'
+      - 'tools/paddle_document_validate.py'
+      - 'tools/check_paddle_document.sh'
+      - 'tools/fetch_paddle_batch_model.py'
+      - 'tests/results/paddleocr-vl/1.8/simple-table-*.json'
+      - 'tests/results/paddleocr-vl/1.8/two-column.json'
+      - 'tools/pp_doclayout_v4_forward.py'
+      - 'src/core/qwen2vl_decode_policy.h'
+      - 'src/core/qwen2vl_owned_result.h'
+      - 'tests/test_qwen2vl_owned_result.cpp'
+      - 'tests/test_no_repeat_ngram.cpp'
       - 'models/convert-paddleocr-vl-to-gguf.py'
       - 'tools/paddleocr_vl_*'
       - 'tools/paddleocr-vl-*'
@@ -13,8 +39,21 @@ on:
       - '.github/workflows/paddleocr-vl.yml'
   workflow_dispatch:
     inputs:
+      native_document_check:
+        description: 'Check native F32 layout and F16 continuous recognition on public fixtures (2.6 GB)'
+        type: boolean
+        default: false
+      gpu_check:
+        description: 'Optional provisioned Paddle runner on main. Downloads the pinned public models and requires hardware placement.'
+        type: choice
+        options: [none, cuda, metal, vulkan]
+        default: none
       model_check:
         description: 'Run the pinned full-model original-vs-native suite (downloads 1.92 GB checkpoint)'
+        type: boolean
+        default: false
+      decode_graph_ab:
+        description: 'Also compare experimental persistent F16 KV graph against rebuild-every-step (CPU)'
         type: boolean
         default: false
       variant:
@@ -53,17 +92,108 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Helper-only dependencies
-        run: pip install numpy==2.2.6 gguf==0.17.1
+      - name: Helper dependencies
+        run: pip install numpy==2.2.6 gguf==0.17.1 pillow==13.0.0
       - name: Native test build
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
-          cmake --build build --target test-paddleocr-vl-stage-diff test-paddleocr-vl-run test-paddleocr-vl-diff -j4
+          cmake --build build --target test-paddleocr-vl-stage-diff test-paddleocr-vl-run test-paddleocr-vl-diff test-no-repeat-ngram test-qwen2vl-owned-result \
+            test-paddle-sequence test-paddle-batch-live test-paddle-document test-paddle-rectify test-paddle-document-run \
+            test-pp-doclayout-v4-forward test-pp-doclayout-v4-postprocess crispembed-server test-server-load-control -j4
       - name: Weight-free controls
         run: |
+          ./build/test-no-repeat-ngram
+          ./build/test-qwen2vl-owned-result
+          ./build/test-paddle-sequence
+          CRISPEMBED_KV_QUANT_QWEN2VL=f32 ./build/test-paddle-sequence
+          ./build/test-server-load-control
+          python tests/test_server_paddle.py build/crispembed-server build/test-paddle-sequence
+          python tools/ocr-throughput/check_paddle_server.py build/crispembed-server build/test-paddle-sequence
+          ./build/test-paddle-document
+          ./build/test-paddle-rectify
+          python tests/test_paddle_batch_validate.py
+          ./build/test-pp-doclayout-v4-postprocess
+          ./build/test-pp-doclayout-v4-forward --preprocess
+          python tests/test_paddle_document_validate.py
+          results=tests/results/paddleocr-vl/1.8
+          python tools/paddle_document_validate.py --page "$results/simple-table-2.json" \
+            --serial "$results/simple-table-1.json" --require-shared \
+            --structure-json tests/fixtures/paddleocr-vl/simple-table.structure.json
+          python tools/paddle_document_validate.py --page "$results/two-column.json" --require-shared \
+            --gold-json tests/regression/ocr-quality/two-column-page.gold.json
+          results=tests/results/paddle-rectify
+          python tools/paddle_batch_validate.py --cpu "$results/batch-cpu.json"
+          python tools/paddle_document_validate.py --page "$results/tilt.json" --require-shared \
+            --expect-correction homography --structure-json tests/fixtures/paddleocr-vl/simple-table-tilt.structure.json
+          python tools/paddle_document_validate.py --page "$results/turn.json" --require-shared \
+            --expect-correction quarter_turn --structure-json tests/fixtures/paddleocr-vl/simple-table-turn.structure.json
+          python tools/paddle_document_validate.py --page "$results/tilt-plus5.json" --require-shared \
+            --expect-correction homography --structure-json tests/fixtures/paddleocr-vl/simple-table-tilt-plus5.structure.json
+          python tests/test_pp_doclayout_v4_forward.py
           python -m unittest tests/test_paddleocr_vl_tools.py -v
           python tests/test_env_vars_documented.py
           bash tools/check_test_clean_exit.sh
+
+      - name: Pinned layout and recognition, continuous vs scalar and one-slot document controls
+        if: github.event_name == 'workflow_dispatch' && inputs.native_document_check
+        run: |
+          bash tools/check_paddle_document.sh build "$RUNNER_TEMP/paddle-check"
+          python tests/test_server_paddle_live.py build/crispembed-server "$RUNNER_TEMP/paddle-check/paddle.gguf" \
+            > "$RUNNER_TEMP/paddle-check/results/http.json"
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.native_document_check
+        with:
+          name: native-paddle-document
+          path: ${{ runner.temp }}/paddle-check/results
+          retention-days: 14
+
+  # Explicit dispatch from the main branch only. A runner must be assigned
+  # both the general OCR role and a single backend label by its operator.
+  gpu-check:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.gpu_check != 'none'
+    runs-on: [self-hosted, crispembed-paddle, '${{ inputs.gpu_check }}']
+    timeout-minutes: 90
+    env:
+      DEVICE: ${{ inputs.gpu_check }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and verify actual shared GPU execution against CPU
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/paddle-venv"
+          source "$RUNNER_TEMP/paddle-venv/bin/activate"
+          python -m pip install numpy==2.2.6 gguf==0.17.1 pillow==13.0.0
+          case "$DEVICE" in
+            cuda) flags=(-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=native) ;;
+            metal) flags=(-DGGML_METAL=ON) ;;
+            vulkan) flags=(-DGGML_VULKAN=ON) ;;
+            *) exit 2 ;;
+          esac
+          cmake -S . -B build-device -DCMAKE_BUILD_TYPE=Release "${flags[@]}"
+          cmake --build build-device --target test-paddle-batch-live test-paddle-document-run -j4
+          bash tools/check_paddle_document.sh build-device "$RUNNER_TEMP/paddle-device" --require-gpu
+          python - "$RUNNER_TEMP/paddle-device/results" <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+          expected = {"cuda": "CUDA", "metal": "MTL", "vulkan": "Vulkan"}[os.environ["DEVICE"]]
+          for name in ("batch", "page-1", "page-2", "turn", "tilt"):
+              backend = json.loads((Path(sys.argv[1]) / (name + ".json")).read_text())["backend"]
+              if not re.fullmatch(expected + r"[0-9]+", backend):
+                  raise SystemExit(f"{name} expected {expected}, observed {backend}")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paddle-${{ inputs.gpu_check }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/paddle-device/results
+          retention-days: 14
 
   model-suite:
     if: "${{ (github.event_name == 'workflow_dispatch' && inputs.model_check) && github.event.pull_request.draft != true }}"
@@ -101,7 +231,7 @@ jobs:
           git rev-parse HEAD > evidence/source.txt
           git submodule status >> evidence/source.txt
           sha256sum build/test-paddleocr-vl-stage-diff build/test-paddleocr-vl-run src/qwen2vl_ocr.cpp \
-            src/qwen2vl_ocr.h models/convert-paddleocr-vl-to-gguf.py tools/paddleocr_vl_validate.py \
+            src/qwen2vl_ocr.h src/core/qwen2vl_decode_policy.h src/core/qwen2vl_owned_result.h models/convert-paddleocr-vl-to-gguf.py tools/paddleocr_vl_validate.py \
             tools/paddleocr_vl_suite.py > evidence/source-sha256.txt
           pip freeze > evidence/packages.txt
           lscpu > evidence/cpu.txt
@@ -133,13 +263,16 @@ jobs:
       - name: Original-first suite (stage diff + decoded output, all arms)
         env:
           CASES: ${{ inputs.cases }}
+          GRAPH_AB: ${{ inputs.decode_graph_ab }}
         run: |
           only=()
+          graph_ab=()
+          if [[ "$GRAPH_AB" == "true" ]]; then graph_ab+=(--decode-graph-ab); fi
           for c in $CASES; do only+=(--only "$c"); done
           python tools/paddleocr_vl_suite.py --snapshot checkpoint \
             --repository "$PADDLEOCR_VL_REPOSITORY" --revision "$PADDLEOCR_VL_REVISION" \
             --gguf "f32=paddleocr-vl-$PADDLEOCR_VL_VARIANT-f32.gguf" --gguf "f16=paddleocr-vl-$PADDLEOCR_VL_VARIANT-f16.gguf" \
-            --build build --evidence evidence/suite --threads 4 "${only[@]}"
+            --build build --evidence evidence/suite --threads 4 --require-production-greedy-default "${only[@]}" "${graph_ab[@]}"
           cat evidence/suite/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

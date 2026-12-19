@@ -1,0 +1,67 @@
+name: PP-DocLayoutV4 exact source weights
+
+on:
+  pull_request:
+    paths:
+      - 'models/pp-doclayout-v4-source-inventory.json'
+      - 'models/convert-pp-doclayout-v4-to-gguf.py'
+      - 'tests/test_pp_doclayout_v4_converter.py'
+      - '.github/workflows/pp-doclayout-v4-weights.yml'
+  workflow_dispatch:
+    inputs:
+      full_archive:
+        description: 'Download the exact 138 MB official checkpoint and verify source GGUF payloads on CPU'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  inventory-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install archive dependencies
+        run: python -m pip install 'gguf==0.17.1' 'numpy==2.2.6'
+      - name: Verify the full pinned header ledger and synthetic payload controls
+        run: python tests/test_pp_doclayout_v4_converter.py -v
+
+  whole-checkpoint-archive:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_archive
+    needs: inventory-controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install archive dependencies
+        run: python -m pip install 'gguf==0.17.1' 'numpy==2.2.6'
+      - name: Download exact official Apache-2.0 snapshot
+        run: |
+          set -euo pipefail
+          source='https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_safetensors/resolve/129c3f7aa406953441d56d443ac6883733d69f24'
+          mkdir -p "$RUNNER_TEMP/pp-doclayout-v4-source"
+          for name in model.safetensors config.json preprocessor_config.json; do
+            curl --fail --location --retry 3 "$source/$name" \
+              --output "$RUNNER_TEMP/pp-doclayout-v4-source/$name"
+          done
+      - name: Verify exact file hashes and all 931 source/archive tensor payloads
+        run: |
+          python models/convert-pp-doclayout-v4-to-gguf.py \
+            --source-dir "$RUNNER_TEMP/pp-doclayout-v4-source" \
+            --output-dir "$RUNNER_TEMP/pp-doclayout-v4-archive"
+      - name: Retain verified source archive (not inference-ready) and receipt remotely
+        uses: actions/upload-artifact@v4
+        with:
+          name: pp-doclayout-v4-source-archive-${{ github.run_id }}
+          path: ${{ runner.temp }}/pp-doclayout-v4-archive/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
