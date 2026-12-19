@@ -173,7 +173,10 @@ After building and publishing an authorized container under your namespace,
 only by default**. With the Hugging Face CLI's documented read-only volume
 mounts, use a frozen public test input and private authorized result bucket;
 all manifests, images and model files must already exist in those mounts.
-Use `--submit` only with explicit budget authorization.
+Use `--submit` only with explicit budget authorization. Submission requires an
+explicit model revision, matching mounted model path and SHA256, and positive
+page limit; duplicate or managed option overrides fail closed. The Job timeout
+is fixed at one hour.
 
 ```sh
 tools/ocr-throughput/hf_job.sh \

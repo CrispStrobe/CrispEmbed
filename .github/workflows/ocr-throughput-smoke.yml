@@ -27,6 +27,7 @@ jobs:
       - run: |
           python tools/ocr-throughput/test_benchmark.py -v
           bash -n tools/ocr-throughput/hf_job.sh
+          python tools/ocr-throughput/test_hf_job_guard.py -v
           python tools/ocr-throughput/benchmark.py --help
       - run: |
           python -m pip install -r tools/ocr-throughput/requirements-saturate-linux-py312.lock.txt
