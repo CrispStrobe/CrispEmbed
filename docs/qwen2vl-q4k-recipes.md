@@ -205,6 +205,31 @@ final-norm row (an attention-sink token) drops to 0.08-0.11 with Q4_K vision
 (0.29 with Q8_0 vision on CPU); TeleOCR's code prefill row 0.49. Neither moves
 the logits below the bar.
 
+## Vision-higher MinerU follow-up — 19 December 2026 (negative)
+
+Hosted Kaggle CPU kernel `tools/kaggle/qwen2vl-cpu-cosine` at source `8bcd5b40b`
+(portable CPU build, 4 threads; checkout `222a8818`) ran the `r4` control and four
+vision-higher candidates with free-running decoding plus teacher-forced final-logit
+cosine against the native F32 CPU reference on all eight cases. Receipts:
+[summary](../tests/results/qwen2vl-q4k/mineru-cpu-vision-higher-20261219/summary.md),
+raw files in the same directory. `f32` teacher-forced reference decoded 8/8.
+
+| Recipe | MiB | Exact decoded | First divergences | Min final cos | Worst stage | Notes |
+|---|---:|---|---|---:|---|---|
+| `r4` control | 755.1 | 6/8 | german@7, layout-page@48 | 0.965312 | german prefill_final_norm(row) 0.0926 | published fallback |
+| `v8_r4` | 1,055.1 | 6/8 | german@7, layout-page@180 | 0.985339 | german prefill_final_norm(row) 0.2856 | vision Q8_0, last-3 layers Q8_0 |
+| `v6_r4` | 909.8 | 5/8 | table@59, german@7, layout-page@180 | 0.984778 | german prefill_final_norm(row) 0.1108 | vision Q6_K, last-3 layers Q8_0 |
+| `v8_dec4e4` | 1,033.7 | 6/8 | german@7, layout-page@180 | 0.967124 | german prefill_final_norm(row) 0.2828 | vision Q8_0, decoder 4-bit |
+| `v6_dec4e4` | 888.4 | 5/8 | table@59, german@7, layout-page@180 | 0.954968 | german prefill_final_norm(row) 0.1107 | vision Q6_K, decoder 4-bit |
+
+All five clear the Q4_K 0.94 final-cosine bar, but none improves exact decoded output
+over `r4`; keeping vision at Q8_0 or Q6_K does not fix `german@7`, Q6_K also introduces
+the `table@59` regression and lowers the cosine despite extra bytes (compare each
+`v6` with `v8` at equal decoder precision), and every new arm moves `layout-page` to
+@180. Vision precision is not the cause of the remaining `german@7`/layout
+divergences. The published recipes, aliases, defaults and receipts are unchanged; no
+new policy was added.
+
 ## Publication
 
 `docs/teleocr-publication-v1.json` and `docs/mineru25-pro-publication-v1.json`
