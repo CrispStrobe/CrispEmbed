@@ -35,6 +35,11 @@ The current-fork Windows artifact build at `b8ba93a0e` with ggml
 The portable upstream-stage replay for PP-OCRv6 and the current-fork InternVL2
 form comparison are tracked in [run 50594386833](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833)
 and [run 50594478166](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594478166).
+The compact GLM-OCR and LightOnOCR-2 CPU controls are tracked in
+[run 50595274782](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50595274782)
+at candidate `26327d054`. That candidate reports a failing direct OCR CLI
+exit status for null or invalid-length native results. Engine-level failures
+that still return an empty string need separate status propagation.
 
 ## Active lane claims — 19 December 2026
 
