@@ -20,6 +20,10 @@ on:
         type: boolean
         default: false
         description: 'Unpublished desktop archives only; skip separate Android/iOS build qualification'
+      backend_packs_only:
+        type: boolean
+        default: false
+        description: 'With desktop_only, build just the Vulkan hosts and loadable CUDA packs'
       runtime_source_commit:
         type: string
         default: ''
@@ -30,6 +34,7 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_dispatch' || !inputs.desktop_only || !inputs.backend_packs_only
     name: Build ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     # The Linux legs build inside a manylinux image; every other leg leaves this
@@ -459,7 +464,7 @@ jobs:
   # boxes that consume a -cuda tarball normally have CUDA installed
   # system-wide.
   build-linux-x86_64-cuda:
-    if: github.event_name != 'workflow_dispatch' || !inputs.cpu_only
+    if: github.event_name != 'workflow_dispatch' || (!inputs.cpu_only && (!inputs.desktop_only || !inputs.backend_packs_only))
     name: Build linux-x86_64-cuda
     runs-on: ubuntu-24.04  # CUDA 12.8 apt repo has no ubuntu2604 build; ubuntu-latest moved to 26.04
     env:
@@ -732,7 +737,7 @@ jobs:
   # DLLs, so the zip is plug-and-play even if the user doesn't have CUDA
   # installed system-wide (common on Windows dev boxes).
   build-windows-x86_64-cuda:
-    if: github.event_name != 'workflow_dispatch' || !inputs.cpu_only
+    if: github.event_name != 'workflow_dispatch' || (!inputs.cpu_only && (!inputs.desktop_only || !inputs.backend_packs_only))
     name: Build windows-x86_64-cuda
     # Pin to windows-2022 (VS 2022 / MSVC 14.4x). `windows-latest` now ships
     # Visual Studio 18 (MSVC 14.51), which CUDA 12.8's nvcc rejects:
@@ -1475,7 +1480,7 @@ jobs:
       - build-cuda-backend
       - build-android
       - build-ios
-    if: always() && !cancelled()
+    if: always() && !cancelled() && (github.event_name != 'workflow_dispatch' || !inputs.desktop_only || !inputs.backend_packs_only)
     runs-on: ubuntu-latest
 
     steps:

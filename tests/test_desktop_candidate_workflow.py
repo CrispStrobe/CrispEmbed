@@ -8,13 +8,14 @@ import unittest
 WORKFLOW = (Path(__file__).resolve().parents[1] / '.github/workflows/release.yml').read_text()
 
 
-def condition(expression, event, desktop, ref='refs/heads/candidate', cpu=False):
+def condition(expression, event, desktop, ref='refs/heads/candidate', cpu=False, backend_packs=False):
     # Evaluate only this workflow's small boolean condition vocabulary.
     values = {
         "startsWith(github.ref, 'refs/tags/')": str(ref.startswith('refs/tags/')),
         "github.event_name == 'workflow_dispatch'": str(event == 'workflow_dispatch'),
         "github.event_name != 'workflow_dispatch'": str(event != 'workflow_dispatch'),
         'inputs.desktop_only': str(desktop), 'inputs.cpu_only': str(cpu),
+        'inputs.backend_packs_only': str(backend_packs),
     }
     for key, value in values.items():
         expression = expression.replace(key, value)
@@ -65,6 +66,23 @@ class DesktopCandidateTests(unittest.TestCase):
         self.assertIn('retention-days: 90', WORKFLOW)
         self.assertEqual(re.findall(r'^          - name: ([^\n]+)', WORKFLOW, re.M),
                          ['linux-x86_64', 'linux-arm64', 'macos-arm64', 'windows-x86_64'])
+
+    def test_backend_pack_dispatch_runs_only_vulkan_hosts_and_modules(self):
+        jobs = {
+            'build': False,
+            'build-linux-x86_64-cuda': False,
+            'build-windows-x86_64-cuda': False,
+            'build-windows-x86_64-vulkan': True,
+            'build-linux-x86_64-vulkan': True,
+            'build-cuda-backend': True,
+            'build-android': False,
+            'build-ios': False,
+        }
+        for job, expected in jobs.items():
+            with self.subTest(job=job):
+                expression = re.search(r'  ' + job + r':\n    if: ([^\n]+)', WORKFLOW)[1]
+                self.assertEqual(condition(expression, 'workflow_dispatch', True, backend_packs=True), expected)
+                self.assertTrue(condition(expression, 'push', False, backend_packs=True))
 
     def test_only_desktop_producers_select_explicit_runtime_source(self):
         selected = 'ref: ${{ github.event_name == \'workflow_dispatch\' && inputs.desktop_only && inputs.runtime_source_commit || github.sha }}'

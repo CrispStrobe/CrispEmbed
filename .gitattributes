@@ -2,6 +2,9 @@
 *.bat text eol=crlf
 *.ps1 text eol=crlf
 
+# The successor manifest hashes the generator against its Git blob.
+tools/successor_asset_manifest.py text eol=lf
+
 # Authenticated captures and owned fixture bytes must not undergo EOL conversion.
 tests/results/marker/** -text -whitespace
 tests/fixtures/marker/** -text
