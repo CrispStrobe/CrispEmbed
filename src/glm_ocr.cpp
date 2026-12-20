@@ -746,7 +746,11 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
             return false;
         }
         ggml_backend_tensor_set(px_in, patches.data(), 0, n_patches * patch_flat * sizeof(float));
-        ggml_backend_sched_graph_compute(ctx.sched, pe_gf);
+        if (ggml_backend_sched_graph_compute(ctx.sched, pe_gf) != GGML_STATUS_SUCCESS) {
+            fprintf(stderr, "glm_ocr: patch_embed graph compute failed\n");
+            ggml_free(pe_ctx);
+            return false;
+        }
         ggml_backend_tensor_get(pe_out, patch_embed_data.data(), 0, vis_D * n_patches * sizeof(float));
         ggml_free(pe_ctx);
     }
@@ -815,7 +819,11 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
         ggml_backend_tensor_set(vg.cos_in, rope_cos.data(), 0, rope_cos.size() * sizeof(float));
         ggml_backend_tensor_set(vg.sin_in, rope_sin.data(), 0, rope_sin.size() * sizeof(float));
     }
-    ggml_backend_sched_graph_compute(ctx.sched, vg.gf);
+    if (ggml_backend_sched_graph_compute(ctx.sched, vg.gf) != GGML_STATUS_SUCCESS) {
+        fprintf(stderr, "glm_ocr: vision graph compute failed\n");
+        ggml_free(vg.gctx);
+        return false;
+    }
 
     if (core_env::on("GLM_OCR_ROPE_DEBUG") && vg.dbg_q_rope0) {
         std::vector<float> qd(64 * 16 * n_patches);
@@ -1082,7 +1090,11 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
 
         ggml_backend_tensor_set(ggml_graph_get_tensor(mgf, "vis_spatial"), spatial.data(), 0,
                                 D * n_ph * n_pw * sizeof(float));
-        ggml_backend_sched_graph_compute(ctx.sched, mgf);
+        if (ggml_backend_sched_graph_compute(ctx.sched, mgf) != GGML_STATUS_SUCCESS) {
+            fprintf(stderr, "glm_ocr: merger graph compute failed\n");
+            ggml_free(mg);
+            return false;
+        }
 
         ggml_backend_tensor_get(ggml_graph_get_tensor(mgf, "merger_out"), merger_out.data(), 0,
                                 out_D * n_merged * sizeof(float));
@@ -1113,6 +1125,10 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
     ctx.img_grid_h = out_h;
     ctx.img_grid_w = out_w;
     out.hidden = (float *)malloc(out_D * n_merged * sizeof(float));
+    if (!out.hidden) {
+        fprintf(stderr, "glm_ocr: vision output allocation failed\n");
+        return false;
+    }
     std::memcpy(out.hidden, merger_out.data(), out_D * n_merged * sizeof(float));
 
     // ── GLM vision parity: a METAL MISCOMPUTE (2026-08-07, round-N+2 t8) ─
@@ -1663,10 +1679,12 @@ static bool run_cached_step(context & ctx, const int32_t * token_ids, int n_toke
         }
     }
 
-    if (cache_active) {
-        ggml_backend_graph_compute(ctx.backend, lg.gf);
-    } else {
-        ggml_backend_sched_graph_compute(ctx.sched, lg.gf);
+    const auto status = cache_active ? ggml_backend_graph_compute(ctx.backend, lg.gf)
+                                     : ggml_backend_sched_graph_compute(ctx.sched, lg.gf);
+    if (status != GGML_STATUS_SUCCESS) {
+        fprintf(stderr, "glm_ocr: decoder graph compute failed\n");
+        ggml_free(lg.gctx);
+        return false;
     }
 
     // Divergence tracing: dump every layer's prefill hidden states (T x D).
@@ -1889,7 +1907,11 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
         ggml_backend_tensor_set(ie, z.data(), 0, z.size() * sizeof(float));
     }
 
-    ggml_backend_sched_graph_compute(ctx.sched, lg.gf);
+    if (ggml_backend_sched_graph_compute(ctx.sched, lg.gf) != GGML_STATUS_SUCCESS) {
+        fprintf(stderr, "glm_ocr: LLM graph compute failed\n");
+        ggml_free(lg.gctx);
+        return false;
+    }
 
     // Read output
     out.n_tokens = T;
@@ -1996,10 +2018,10 @@ void glm_ocr_free(glm_ocr_context * ctx) {
 }
 
 const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, int w, int h, int ch, int * out_len) {
-    if (!ctx || !px) {
-        if (out_len) *out_len = 0;
-        return "";
-    }
+    if (out_len) *out_len = 0;
+    if (!ctx) return nullptr;
+    ctx->char_confidences.clear();
+    if (!px || w <= 0 || h <= 0 || ch <= 0) return nullptr;
 
     auto & v = ctx->ctx.m.vhp;
     auto & l = ctx->ctx.m.lhp;
@@ -2052,8 +2074,7 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
         if (attempt >= 8 || cap < min_pixels) {
             fprintf(stderr, "glm_ocr: the vision stage needs %.1f GB on %s but %.1f GB is free; not running it\n",
                     fit.need / 1e9, fit.backend, fit.avail / 1e9);
-            if (out_len) *out_len = 0;
-            return "";
+            return nullptr;
         }
         const int oldW = W, oldH = H;
         resize_dims(cap);
@@ -2109,8 +2130,7 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
     glm_ocr::vision_result vr;
     if (!glm_ocr::encode_vision(ctx->ctx, pixels.data(), H, W, vr)) {
         fprintf(stderr, "glm_ocr: vision encoding failed\n");
-        if (out_len) *out_len = 0;
-        return "";
+        return nullptr;
     }
 
     if (core_env::on("GLM_OCR_DUMP_EMBEDS")) {
@@ -2166,10 +2186,7 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
                                 (int)prompt.size(), max_new, gen);
     free(vr.hidden);
 
-    if (!ok) {
-        if (out_len) *out_len = 0;
-        return "";
-    }
+    if (!ok) return nullptr;
 
     ctx->last_text = gen.text;
     ctx->char_confidences = std::move(gen.token_confidences);
@@ -2178,10 +2195,7 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
 }
 
 const char * glm_ocr_recognize(glm_ocr_context * ctx, const float * px, int w, int h, int * out_len) {
-    if (!ctx || !px) {
-        if (out_len) *out_len = 0;
-        return "";
-    }
+    if (!ctx || !px || w <= 0 || h <= 0) return glm_ocr_recognize_raw(ctx, nullptr, w, h, 3, out_len);
     std::vector<uint8_t> rgb(w * h * 3);
     for (int i = 0; i < w * h; i++) {
         uint8_t v = (uint8_t)std::min(255.0f, std::max(0.0f, px[i] * 255.0f));

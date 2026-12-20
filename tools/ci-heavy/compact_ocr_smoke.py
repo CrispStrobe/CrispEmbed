@@ -106,9 +106,16 @@ def main():
         subprocess.run(["cmake", "-S", ROOT, "-B", build, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
                         "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF", "-DGGML_OPENMP=OFF", "-DGGML_BLAS=OFF",
                         "-DGGML_CUDA=OFF", "-DGGML_VULKAN=OFF", "-DGGML_METAL=OFF"], check=True)
-        subprocess.run(["cmake", "--build", build, "--target", "crispembed-cli", "--parallel", "2"], check=True)
+        subprocess.run(["cmake", "--build", build, "--target", "crispembed-cli", "test-ocr-orchestrator",
+                        "test-glm-ocr-diff", "--parallel", "2"], check=True)
         cli = build / "crispembed"
         report["binary_sha256"] = sha256(cli)
+        controls_env = {k: v for k, v in env.items() if k != "CRISPEMBED_MODELS_DIR"}
+        controls = subprocess.run([build / "test-ocr-orchestrator"], cwd=ROOT, env=controls_env, text=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
+        (out / "orchestrator-controls.log").write_text(controls.stdout, encoding="utf-8")
+        controls.check_returncode()
+        report["orchestrator_controls_passed"] = True
         for key in MODELS:
             model = get_model(key, scratch)
             repo, revision, filename, digest = MODELS[key]
