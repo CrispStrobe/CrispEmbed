@@ -4,9 +4,15 @@ Branch `feat/vlm-pipeline-diff-audit-20261220` (claim released) audited the
 non-qualifying document-VLM panel entries, extended missing stage capture
 opt-in, and separated pipeline setup from model limits. Receipts:
 [tests/results/vlm-followup-20261220.json](tests/results/vlm-followup-20261220.json),
+[tests/results/vlm-upstream-matched-20261220.json](tests/results/vlm-upstream-matched-20261220.json),
 [tests/results/mineru25/fine-stage-validation-20261220.json](tests/results/mineru25/fine-stage-validation-20261220.json),
 and the coverage audit [docs/vlm-stage-diff-audit.md](docs/vlm-stage-diff-audit.md).
-No runtime default, alias, published artifact, quantizer policy or app pin changed.
+The matched-runtime receipt supersedes the initial upstream comparison arms for
+OvisOCR2 (exact vLLM 0.22.1 README code path), LightOnOCR-2 (Transformers README
+bf16/sdpa/default generation config) and Qwen3-VL (Transformers quickstart
+dtype=auto→bf16/sdpa), which had initially used non-matched F32/eager/forced-backend
+or F32 CPU setups. No runtime default, alias, published artifact, quantizer policy
+or app pin changed.
 
 - **Stage-diff coverage and opt-in fine capture:** existing `crispembed-diff`
   evidence covers OvisOCR2 (943 frozen original fields, 183–189 decoder stages/arm,
@@ -35,35 +41,47 @@ No runtime default, alias, published artifact, quantizer policy or app pin chang
   promotion-ready.
 - **LightOnOCR-2 cap and native degraded gap:** hosted CPU source `e7b348299`
   4096-cap Q4_K scored **3.14% mean** (form 2.85%, degraded 13.20%, clean/table
-  0.25–1.6%/0.44%); F16 form was **1.84%** (normalized-equal to upstream F32) and
-  F16 degraded 16.29%; the 1024-cap form control reproduced 28.01%. Pinned upstream
-  F32 GPU 4096-cap reference scored **1.15% mean / 3.51% max** (form 1.84%, table
-  0.44%, clean/Kafka 0.25–0.61%, degraded 3.51%); the first upstream attempt OOMed
-  on table under eager attention and was resumed with per-page cache clearing while
-  preserving the two completed pages. Form failure was the cap, but degraded misses
-  3% even upstream and native degraded differs by 68/84 normalized chars from
-  upstream (13.20/16.29% vs 3.51%), leaving a material native gap and no real
-  all-stage LightOnOCR-2 trace yet.
+  0.25–1.6%/0.44%); F16 form was **1.84%** (normalized-equal to matched upstream)
+  and F16 degraded 16.29%; the 1024-cap form control reproduced 28.01%. Matched
+  upstream Transformers README on T4 (pinned revision, `torch_dtype=torch.bfloat16`,
+  default `sdpa`, processor `longest_edge=1540`, inputs floating-cast to bf16,
+  generation config `do_sample=true, T=0.2, top_p=0.9`) at 4096 scored **1.12%
+  mean / 3.30% max** (seed 0), **1.08% / 3.09%** (seed 1) and **1.15% / 3.51%**
+  (greedy control): form 1.84%, table 0.44%, clean/Kafka 0.25–0.61%, degraded
+  3.09–3.51%; seeded form at 1024 cap truncated at 30.76%. Form failure was the cap,
+  but degraded misses 3% even upstream and native degraded is far worse
+  (13.20/16.29% vs 3.09–3.51%), leaving a material native gap and no real all-stage
+  LightOnOCR-2 trace yet.
 - **OvisOCR2 full-page reference:** native panel full-page fit (form 22,320→912
-  patches, 1024 cap) scored 18.28% mean / 72.5% max. Pinned original vLLM
-  `0.22.1+cu129` F16 on Tesla T4 with verified source/checkpoint, recorded rendered
-  prompt hash, original `TRITON_ATTN`/Triton GDN settings and `448²–2880²`
-  processor bounds scored **4.49% mean / 12.37% max at 1024 cap** on all six
-  full-grid pages (table 0%, Kafka 0.79%, German 1.36%, English 0.37%, form 12.08%
-  length-truncated, degraded 12.37%), and form **1.88% at 4096 cap** (1,119 tokens,
-  stop). Degraded stayed 12.37% with identical 174-token output at both caps
-  (native fitted 28.25%). Full-page failures are dominated by the patch fit/cap,
-  but degraded still misses 3% upstream; the ≤1024-patch CPU crop profile remains
-  the only qualified Ovis profile, with larger-page/tiled opt-in and numerical gate
-  open (2048-patch numerical gate still fails; Q8/Q4 rejected).
+  patches, 1024 cap) scored 18.28% mean / 72.5% max. Exact vLLM 0.22.1 README
+  inference on T4 (verified source/checkpoint and rendered prompt SHA; official
+  `SamplingParams(max_tokens=16384, temperature=0.0)`; README `parse()` with
+  `filter_imgtags=True` and `_clean_truncated_repeats`; `448²–2880²` processor
+  bounds; full-grid pages) scored **2.83% mean / 12.58% max** (table 0%, English
+  0.37%, Kafka 0.79%, German 1.36%, form 1.88%, degraded 12.58%). Unmodified
+  `LLM(...)` selected default FLASHINFER and failed T4 CUDA-graph warmup with
+  `BatchPrefillWithPagedKVCache failed with error invalid argument` (head_dim 256),
+  so the recorded run forces vLLM `TRITON_ATTN`; vLLM also auto-casts bf16 to
+  fp16 on T4. Panel 1024-cap control scored 4.53% mean (form truncated at 12.08%).
+  Degraded remains 12.58% at full resolution (native fitted 28.25%). Full-page
+  failures are dominated by the patch fit/cap, but degraded still misses 3%
+  upstream; the ≤1024-patch CPU crop profile remains the only qualified Ovis
+  profile, with larger-page/tiled opt-in and numerical gate open (2048-patch
+  numerical gate still fails; Q8/Q4 rejected).
 - **Qwen3-VL precision separation:** fresh source `e7b348299` 1 MP F16 scored
   **4.79% mean / 10.72% max** (form 8.08%, degraded 6.80%, table 10.72%); Q8_0 on
-  the three failing pages reproduced the same table text (10.72%). The committed
-  upstream F32 1 MP table reference is 0.0% (245 tokens), and F16/Q8_0 identically
-  diverge from its token stream at generated token 53 (`[15, 12984]` upstream vs
-  `[15056]` native). Weight precision is not the explanation; a current-source
-  prompt/preprocessing/numeric parity gap remains open pending the new fine-stage
-  receipt. No promotion or parity claim is made.
+  the three failing pages reproduced the same table text (10.72%). Matched upstream
+  Transformers quickstart on T4 (pinned revision, `dtype=auto`→bf16,
+  `device_map=auto`, `sdpa`, processor 1 MP matched to the panel) scored **1.61%
+  mean / 6.80% max** greedy and **1.50% / 6.19%** with the official generation
+  config sampled at seed 0 (form 1.84–1.88%, degraded 6.19–6.80%, table 0.0%,
+  German 0.25%, English 0.0%, Kafka 0.70%); the processor-default 16M cap OOMed
+  on T4 form trying to allocate 29.70 GiB. F16/Q8_0 identically diverge from
+  upstream greedy at table token 53 (`[15, 12984]` upstream vs `[15056]` native)
+  and earlier on form/degraded/German/Kafka; degraded 6.80% matches upstream greedy
+  and both miss 3%. Weight precision is not the explanation for the other four
+  pages; a current-source prompt/preprocessing/numeric parity gap remains open
+  pending the new fine-stage receipt. No promotion or parity claim is made.
 - **Unchanged:** InternVL2 and Unlimited-OCR-2 upstream-model/receipt failures remain
   model/document-quality limits; #287 remains blocked on Paddle checkpoint identity
   and #297 awaits release-owner review; no blocked/failing PR was merged. Follow-ups

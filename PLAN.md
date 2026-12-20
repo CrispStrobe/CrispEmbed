@@ -31,8 +31,14 @@ Lane `feat/vlm-pipeline-diff-audit-20261220` (completed; claim released) audited
 why the 20 December non-qualifying document-VLM panel entries failed, extended
 missing stage capture opt-in, and separated fixable pipeline setup from model
 limits. Evidence: [follow-up receipt](tests/results/vlm-followup-20261220.json),
+[matched upstream runtime receipt](tests/results/vlm-upstream-matched-20261220.json),
 [stage-diff coverage audit](docs/vlm-stage-diff-audit.md), and
 [MinerU fine-stage receipt](tests/results/mineru25/fine-stage-validation-20261220.json).
+The matched upstream receipt records OvisOCR2 through vLLM 0.22.1 README code,
+LightOnOCR-2 through the Transformers README (`bf16`/`sdpa`/default sampling),
+and Qwen3-VL through the Transformers quickstart (`dtype=auto`→bf16/`sdpa`);
+the earlier initial upstream arms in the follow-up receipt were not runtime-matched
+and are superseded for those comparisons.
 No runtime default, alias, published artifact, quantizer policy or app pin changed.
 
 - **Opt-in fine stages (source `313997405`):** `src/qwen2vl_ocr.h`/`src/qwen2vl_ocr.cpp`
@@ -53,26 +59,36 @@ No runtime default, alias, published artifact, quantizer policy or app pin chang
   1.88%, degraded 2.68%; all six under 3%). Independent layout/table/reading-order
   gold remains open, so document parsing is still not promotion-ready.
 - **LightOnOCR-2 cap vs degraded gap:** form 28.01% at 1024 cap was truncation;
-  Q4_K 4096 scored 2.85% and F16 4096 scored 1.84%, with F16 form normalized-equal
-  to upstream F32. The pinned upstream F32 GPU reference (4096 cap) scored 1.15%
-  mean / 3.51% max; degraded 3.51% still misses 3% upstream, while native degraded
-  is materially worse (Q4_K 13.20%, F16 16.29%). Clean/table pages are strong.
-  A real pinned all-stage LightOnOCR-2 trace is still required (legacy dumper warns
-  it is partial vision-only).
+  Q4_K 4096 scored 2.85% and F16 4096 scored 1.84%, normalized-equal to matched
+  upstream. The matched Transformers README run (pinned revision, bf16 CUDA,
+  default `sdpa`, processor `longest_edge=1540`, official sampling `do_sample=true,
+  T=0.2, top_p=0.9`) at 4096 scored 1.12% mean / 3.30% max (seed 0), 1.08% / 3.09%
+  (seed 1) and 1.15% / 3.51% greedy; degraded 3.09–3.51% still misses 3% upstream,
+  while native degraded is materially worse (Q4_K 13.20%, F16 16.29%). Seeded form
+  at 1024 cap was 30.76% truncated. Clean/table pages are strong. A real pinned
+  all-stage LightOnOCR-2 trace is still required (legacy dumper warns it is partial
+  vision-only).
 - **OvisOCR2 full-page fit:** the native panel forced-fit 22,320→912 patches and
-  capped at 1024. The pinned original vLLM F16 full-patch GPU reference (same
-  rendered prompt and `448²–2880²` processor bounds) scored 4.49% mean / 12.37%
-  max at 1024 cap and form 1.88% at 4096; table 0%, Kafka 0.79%, German 1.36%,
-  English 0.37%. Degraded remains 12.37% at full resolution (native fitted
-  28.25%), so the bounded ≤1024-patch crop profile stays the only qualified
-  profile. An opt-in larger-page/tiled path and its numerical/gate/memory evidence
-  remain open; 2048-patch numerical gate still fails and Q8/Q4 stay rejected.
+  capped at 1024. The matched vLLM 0.22.1 README path (verified source/prompt,
+  full-grid T4, FP16 auto-fallback and TRITON_ATTN compatibility fallback because
+  unmodified default FLASHINFER fails head_dim-256 warmup on T4) scored 2.83%
+  mean / 12.58% max at the official 16,384 cap, and 4.53% / 12.58% at panel 1024
+  cap; table 0%, English 0.37%, Kafka 0.79%, German 1.36%, form 1.88%, degraded
+  12.58%. Degraded remains 12.58% at full resolution (native fitted 28.25%), so
+  the bounded ≤1024-patch crop profile stays the only qualified profile. An opt-in
+  larger-page/tiled path and its numerical/gate/memory evidence remain open;
+  2048-patch numerical gate still fails and Q8/Q4 stay rejected.
 - **Qwen3-VL current-source gap:** fresh F16 (4.79% mean; form 8.08%, degraded
-  6.80%, table 10.72%) and Q8_0 (table 10.72%, same text as F16) fail the three
-  classes, while the committed upstream F32 1 MP table reference is 0.0%. F16 and
-  Q8_0 diverge from upstream identically at generated token 53, so weight
-  precision is not the explanation; run the opt-in fine-stage trace on the
-  current source and freeze a receipt before any parity or promotion claim.
+  6.80%, table 10.72%) and Q8_0 (table 10.72%, same text as F16) fail much worse
+  than the matched Transformers quickstart/bf16 1 MP run (1.61% mean / 6.80% max
+  greedy, 1.50% / 6.19% official sample seed 0; table 0.0%, form 1.84–1.88%,
+  degraded 6.19–6.80%). F16 and Q8_0 diverge from upstream identically at table
+  token 53 (and earlier on form/degraded/German/Kafka), so weight precision is not
+  the explanation; degraded matches upstream at 6.80% and misses 3% upstream too.
+  Run the opt-in fine-stage trace on the current source and freeze a receipt
+  before any parity or promotion claim; the processor-default 16M cap OOMed on T4
+  form (29.70 GiB allocation), leaving a larger-GPU default-resolution reference
+  open.
 - **Unchanged limits:** InternVL2 and Unlimited-OCR-2 upstream-model/receipt
   failures remain model/document-quality limits as recorded; #287 remains blocked
   on Paddle checkpoint identity; #297 awaits owner review; no blocked/failing PR is

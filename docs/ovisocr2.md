@@ -72,33 +72,42 @@ at or below 2048 patches; it is deferred until the bound rises beyond about 4k.
 
 The six-page panel's full-page OvisOCR2 score (18.28% mean / 72.5% max) measured
 the native forced fit to the ≤1024-patch bound, not the original model at full
-resolution. The [follow-up receipt](../tests/results/vlm-followup-20261220.json)
-records the pinned original on a Tesla T4: verified source/checkpoint
-(`cbdede82…`, checkpoint SHA-256 `92705602…`), rendered prompt SHA-256
-recorded, vLLM `0.22.1+cu129` with the original `TRITON_ATTN` decoder and
-Triton GDN prefill, FP16 fallback on compute capability 7.5, and processor
-`images_kwargs` `min_pixels=448²`, `max_pixels=2880²`. All six pages were fed
-at their full reference grids (for example form `[1,186,120]` = 22,320 patches
-where the native panel fitted it to 912 patches; table/German/English
-15,184 patches, Kafka 9,920, degraded 5,040).
+resolution. The matched-runtime
+[receipt](../tests/results/vlm-upstream-matched-20261220.json) records the
+pinned original on a Tesla T4: verified source/checkpoint (`cbdede82…`,
+checkpoint SHA-256 `92705602…`), the README-rendered prompt SHA-256, vLLM
+`0.22.1+cu129` with Triton GDN prefill, the README
+`SamplingParams(max_tokens=16384, temperature=0.0)`, and the README `parse()`
+postprocessing (`filter_imgtags=True` plus `_clean_truncated_repeats`).
 
-| Page | Native panel forced-fit CER | Upstream full-page 1024 cap | Upstream full-page 4096 cap |
+The unmodified README `LLM(...)` selected the default FLASHINFER backend on
+this T4/vLLM build and failed CUDA-graph warmup with
+`BatchPrefillWithPagedKVCache failed with error invalid argument`
+(`head_dim=256`). The recorded run therefore forces vLLM's own `TRITON_ATTN`
+backend while keeping every other README setting; vLLM also automatically
+casts bfloat16 to float16 on compute capability 7.5. The processor uses the
+README bounds `min_pixels=448²`, `max_pixels=2880²`, and all six pages are fed
+at their full reference grids (form `[1,186,120]` = 22,320 patches where the
+native panel fitted it to 912 patches; table/German/English 15,184 patches,
+Kafka 9,920, degraded 5,040).
+
+| Page | Native panel forced-fit CER | Upstream full-page 1024 cap | Upstream full-page official 16,384 cap |
 |---|---:|---:|---:|
 | English form | 72.50% (fitted 22,320→912) | 12.08% (1,024 tokens, length) | **1.88%** (1,119 tokens, stop) |
-| Degraded Fraktur | 28.25% | 12.37% (174 tokens, stop) | 12.37% (same 174-token output) |
-| Table | 2.63% | **0%** (473 tokens, stop) | — |
-| German prose | 3.45% | **1.36%** (187 tokens, stop) | — |
-| Kafka | 2.46% | **0.79%** (309 tokens, stop) | — |
-| English prose | 0.37% | **0.37%** (159 tokens, stop) | — |
-| Mean (1024 cap, six pages) | 18.28% | **4.49%** (max 12.37%) | — |
+| Degraded Fraktur | 28.25% | 12.58% (174 tokens, stop) | 12.58% (same 174-token output) |
+| Table | 2.63% | **0%** (473 tokens, stop) | **0%** (473 tokens, stop) |
+| German prose | 3.45% | **1.36%** (187 tokens, stop) | **1.36%** (187 tokens, stop) |
+| Kafka | 2.46% | **0.79%** (309 tokens, stop) | **0.79%** (309 tokens, stop) |
+| English prose | 0.37% | **0.37%** (159 tokens, stop) | **0.37%** (159 tokens, stop) |
+| Mean | 18.28% | 4.53% (max 12.58%) | **2.83%** (max 12.58%) |
 
 The full-page failure is therefore dominated by two pipeline limits: the
-forced patch fit and the 1,024-token cap. At full resolution the original model
-misses the 3% gate only on form at the 1,024 cap (it passes at 4,096) and on
-the degraded scan, which remains 12.37% at both caps. The bounded ≤1024-patch
-CPU crop/region profile remains the only qualified full-gate profile; no
-default, alias or published artifact changed. A larger-page or tiled opt-in
-path and its numerical gate remain open.
+forced patch fit and the 1,024-token cap. At full resolution with the official
+16,384 cap the original model misses the 3% gate only on the degraded scan
+(12.58%); form passes at 1.88%. The bounded ≤1024-patch CPU crop/region profile
+remains the only qualified full-gate profile; no default, alias or published
+artifact changed. A larger-page or tiled opt-in path and its numerical gate
+remain open.
 
 ## Using the qualified F16 alias
 

@@ -26,6 +26,8 @@ is expected to pass there. Exit 0 only if both images pass every stage.
     gh workflow run heavy-cpu.yml -f script=tools/ci-heavy/qwen3vl_stage_diff.py \\
         -f pip="torch torchvision transformers>=4.57 accelerate pillow gguf"
 """
+import hashlib
+import importlib.metadata
 import json
 import os
 import re
@@ -48,7 +50,9 @@ REPO = HERE.parents[1]
 PROFILES = {
     "qwen3vl": dict(
         model="Qwen/Qwen3-VL-2B-Instruct",
+        model_revision="89644892e4d85e24eaac8bacfd4f463576704203",
         gguf=("cstr/qwen3-vl-2b-crispembed-gguf", "qwen3-vl-2b-f16.gguf"),
+        gguf_revision="acb20ce2bc93007925ef5369e69b36441ca551b2",
         prompt="Read all the text in this image. Output the exact text content only.",  # qwen2vl_ocr.cpp default
         images={"fox": REPO / "tests/regression/images/fox.png",
                 "alpha_omega_1000x420": HERE / "fixtures/alpha_omega_1000x420.png"},
@@ -65,7 +69,9 @@ PROFILES = {
 }
 _prof = PROFILES[sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else "qwen3vl"]
 MODEL = _prof["model"]
+MODEL_REV = _prof.get("model_revision")
 GGUF_REPO, GGUF_FILE = _prof["gguf"]
+GGUF_REV = _prof.get("gguf_revision")
 if "--gguf-file" in sys.argv:  # e.g. a q8_0 file of the same repo, to separate precision from logic
     GGUF_FILE = sys.argv[sys.argv.index("--gguf-file") + 1]
 GGUF_LOCAL = sys.argv[sys.argv.index("--gguf-local") + 1] if "--gguf-local" in sys.argv else None  # freshly converted
@@ -78,7 +84,11 @@ IMAGES = _prof["images"]
 STRICT_STAGES = _prof["strict"]
 MAX_NEW = 64
 FINE_STAGES = "--fine-stages" in sys.argv
-res = {"images": {}, "errors": [], "fine_stages": FINE_STAGES}
+res = {"model": MODEL, "model_revision": MODEL_REV, "gguf_repo": GGUF_REPO, "gguf_file": GGUF_FILE,
+       "gguf_revision": GGUF_REV, "prompt": PROMPT, "max_new_tokens": MAX_NEW,
+       "transformers": importlib.metadata.version("transformers"),
+       "torch": importlib.metadata.version("torch"),
+       "images": {}, "errors": [], "fine_stages": FINE_STAGES}
 
 
 def save():
@@ -297,9 +307,18 @@ try:
     log("building crispembed-cli")
     exe = build_cpp()
     log(f"built {exe}")
-    gg = GGUF_LOCAL or hf_hub_download(GGUF_REPO, GGUF_FILE)
-    model = Qwen3VLForConditionalGeneration.from_pretrained(MODEL, torch_dtype=torch.float32).eval()
-    proc = AutoProcessor.from_pretrained(MODEL)
+    gg = GGUF_LOCAL or hf_hub_download(GGUF_REPO, GGUF_FILE, revision=GGUF_REV)
+    h = hashlib.sha256()
+    with open(gg, "rb") as stream:
+        for block in iter(lambda: stream.read(8 << 20), b""):
+            h.update(block)
+    res["gguf_path"] = str(gg)
+    res["gguf_bytes"] = Path(gg).stat().st_size
+    res["gguf_sha256"] = h.hexdigest()
+    log(f"GGUF {res['gguf_bytes']} bytes sha256={res['gguf_sha256']}")
+    model = Qwen3VLForConditionalGeneration.from_pretrained(
+        MODEL, revision=MODEL_REV, torch_dtype=torch.float32).eval()
+    proc = AutoProcessor.from_pretrained(MODEL, revision=MODEL_REV)
     for name, img in IMAGES.items():
         log(f"reference: {name}")
         ref = SCR / f"ref_{name}.gguf"

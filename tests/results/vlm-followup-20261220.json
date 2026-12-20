@@ -1251,5 +1251,6 @@
   "MinerU full-document scores use only the returned full_text CER; layout/table structural/reading-order gold remains unscored.",
   "Qwen3-VL upstream table reference is the earlier committed CPU F32 replay in vlm-runtime-audit-20261216.json, not a fresh six-page GPU run; fresh native arms cover F16 six pages and Q8_0 three failing pages.",
   "No runtime default, alias, published artifact, quantizer policy or app pin changed."
- ]
+ ],
+ "upstream_comparison_note": "Initial upstream LightOnOCR-2/OvisOCR2/Qwen3-VL arms in this receipt used earlier F32/eager/forced-backend or F32 CPU setups; the properly matched upstream runtime evidence is in tests/results/vlm-upstream-matched-20261220.json. Native arms above remain valid."
 }
