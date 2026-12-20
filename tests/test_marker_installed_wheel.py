@@ -16,6 +16,7 @@ import importlib.metadata
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -103,8 +104,13 @@ def main():
         shutil.copyfile(ROOT / "POLICY.md", checkout / "POLICY.md")
         native = {path.name: path for pattern in ("libcrispembed.so*", "libggml*.so*")
                   for path in (prefix / "lib").glob(pattern) if path.is_file()}
+        # ggml v1.0 moved its SONAME major from 0 to 1; require the versioned
+        # soname for each family without pinning the old major.
+        ggml_families = ("libggml", "libggml-cpu", "libggml-base")
         check("prefix contains CrispEmbed and all three GGML families",
-              all(name in native for name in ("libcrispembed.so", "libggml.so.0", "libggml-cpu.so.0", "libggml-base.so.0")))
+              "libcrispembed.so" in native and all(
+                  any(re.fullmatch(re.escape(family) + r"\.so\.[0-9]+", name) for name in native)
+                  for family in ggml_families))
         for name, path in native.items():
             shutil.copyfile(path, staged / "crispembed" / name)
         receipt["native_files_sha256"] = {name: sha(path) for name, path in sorted(native.items())}
