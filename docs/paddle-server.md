@@ -76,8 +76,10 @@ A verified stop alone cannot establish transcription quality.
 
 `paddle_batch` in `/health` includes the `schedule` snapshot: configured
 `interactive_weight`, separate queued and cumulative admitted counts per class,
-and `contention_admissions`. It is still a policy snapshot, not a device memory
-or fairness measurement.
+and `contention_admissions`. Its `memory` object reports the batch memory
+feedback settings and counters (`reserve_bytes`, `recover_bytes`,
+`recover_samples`, `constrained`, `backoffs`, `rejections`). Both are policy
+snapshots, not a device memory or fairness measurement.
 
 ## Limits and measurements
 
