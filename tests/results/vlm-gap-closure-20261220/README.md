@@ -13,6 +13,7 @@ tests/results/vlm-gap-closure-20261220/
   lightonocr2-input-contract.json  upstream/native prompt+geometry audit
   panel/<backend>/<run>.json  six-page quality + seconds/page receipts
   stages/<model>/<run>.json   original/native reference manifests and per-step parity
+  stages/lightonocr2/degraded/  LightOnOCR-2 hooked degraded-page stage diff + raw manifest
   quant/<model>/<run>.json    F16 vs Q8/Q4 quality + stage-loss receipts
   perf/<backend>/<run>.json   cold/warm timing, memory and throughput receipts
 ```
