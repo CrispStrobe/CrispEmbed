@@ -32,6 +32,7 @@
 
 #include "core/env_gate.h"
 #include "core/gpu_backend_pref.h"
+#include "core/vlm_fit.h"
 #include "qwen35_math.h"
 #include "ggml-alloc.h"
 #include "ggml-backend.h"
@@ -84,6 +85,7 @@ struct ggml_pipeline::impl {
                 *merger_down_b = nullptr;
     std::vector<uint8_t> meta;
     std::set<std::string> logged;
+    std::set<std::string> reported;
 
     ~impl() {
         if (sched) ggml_backend_sched_free(sched);
@@ -102,7 +104,7 @@ struct ggml_pipeline::impl {
     }
     ggml_tensor * mm(ggml_context * g, const ggml_tensor * weight, ggml_tensor * x) const {
         ggml_tensor * y = ggml_mul_mat(g, dev(weight), x);
-        ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+        ggml_prec_set_acc(y, GGML_PREC_F32);
         return y;
     }
     void set_threads() const {
@@ -115,6 +117,10 @@ struct ggml_pipeline::impl {
     bool place(ggml_cgraph * gf, const char * kind) {
         ggml_backend_sched_reset(sched);
         if (!ggml_backend_sched_alloc_graph(sched, gf)) return false;
+        // CRISPEMBED_VLM_MEM_REPORT=1: compute buffers and state once per graph kind.
+        if (core_vlm_fit::mem_report_on() && reported.insert(kind).second)
+            core_vlm_fit::mem_report("qwen35_ocr", kind, sched, backend,
+                                     state_buf ? ggml_backend_buffer_get_size(state_buf) : 0);
         if (!logged.count(kind) &&
             (core_env::on("CRISPEMBED_QWEN35_OCR_GPU_LOG") || core_env::on("CRISPEMBED_QWEN35_OCR_GPU_STRICT"))) {
             logged.insert(kind);
@@ -420,10 +426,10 @@ bool ggml_pipeline::vision(const float * patches, int tokens, const std::vector<
         ggml_tensor * k = ggml_cont(g, ggml_permute(g, rotate(part(1)), 0, 2, 1, 3)); // [d, N, heads]
         ggml_tensor * vt = ggml_cont(g, ggml_permute(g, part(2), 1, 2, 0, 3));        // [N, d, heads]
         ggml_tensor * kq = ggml_mul_mat(g, k, q);                                     // [N, N, heads]
-        ggml_mul_mat_set_prec(kq, GGML_PREC_F32);
+        ggml_prec_set_acc(kq, GGML_PREC_F32);
         kq = ggml_soft_max_ext(g, kq, mask, scale, 0.0f);
         ggml_tensor * o = ggml_mul_mat(g, vt, kq); // [d, N, heads]
-        ggml_mul_mat_set_prec(o, GGML_PREC_F32);
+        ggml_prec_set_acc(o, GGML_PREC_F32);
         o = ggml_reshape_2d(g, ggml_cont(g, ggml_permute(g, o, 0, 2, 1, 3)), V, N);
         x = ggml_add(g, x, linear(l.out, s.out_b, o));
         ggml_tensor * up = linear(l.up, s.up_b, layer_norm(x, s.n2, s.n2b));
@@ -515,11 +521,11 @@ bool ggml_pipeline::forward(const float * hidden, int tokens, const float * posi
             ggml_tensor * vall = ggml_view_3d(g, s.values, d, Lk, kh, row, plane, 0);
             ggml_tensor * q = ggml_cont(g, ggml_permute(g, qr, 0, 2, 1, 3)); // [d, T, qh]
             ggml_tensor * kq = ggml_mul_mat(g, kall, q);                     // [Lk, T, qh]; GQA broadcast
-            ggml_mul_mat_set_prec(kq, GGML_PREC_F32);
+            ggml_prec_set_acc(kq, GGML_PREC_F32);
             kq = ggml_soft_max_ext(g, kq, mask, scale, 0.0f);
             ggml_tensor * vt = ggml_cont(g, ggml_permute(g, vall, 1, 0, 2, 3)); // [Lk, d, kh]
             ggml_tensor * o = ggml_mul_mat(g, vt, kq);                          // [d, T, qh]
-            ggml_mul_mat_set_prec(o, GGML_PREC_F32);
+            ggml_prec_set_acc(o, GGML_PREC_F32);
             o = ggml_cont(g, ggml_permute(g, o, 0, 2, 1, 3));             // [d, qh, T]
             ggml_tensor * pooled = ggml_mul(g, o, ggml_sigmoid(g, gate)); // MQ:689
             mixed = p.mm(g, a.out, ggml_reshape_2d(g, pooled, qh * d, T));

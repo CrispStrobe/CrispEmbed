@@ -1,0 +1,9 @@
+{
+  "fixture": "tests/regression/images/cc0/simple_table.jpg",
+  "source_sha256": "c3ade02d88e72d88b8c4c37271e906e3b02380732b138efd0ff9bba8a41e4ed8",
+  "rgb_sha256": "a5de921b9702727db0adc8dc397e04ff058449ab8879aa892ab3a8936cd42a44",
+  "method": "Visual check of the title and ruled grid against the CC0 image after inspecting inference. Regression fixture only. Cell values are deliberately unscored.",
+  "labels": ["figure_title", "table"],
+  "tables": [{"index": 1, "rows": 6, "columns": 5}],
+  "texts": {"0": "Temperature of Substances Over Heat"}
+}

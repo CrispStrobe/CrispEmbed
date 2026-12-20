@@ -381,6 +381,11 @@ list(APPEND CRISPEMBED_SOURCES src/layout_detect.cpp)
 list(APPEND CRISPEMBED_SOURCES src/surya_det.cpp)
 list(APPEND CRISPEMBED_SOURCES src/mixtex_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/qwen2vl_ocr.cpp)
+if(NOT EMSCRIPTEN)
+    list(APPEND CRISPEMBED_SOURCES src/paddle_batch.cpp src/paddle_document.cpp src/paddle_document_api.cpp src/paddle_rectify.cpp
+        src/pp_doclayout_v4.cpp src/pp_doclayout_v4_encoder.cpp
+        src/pp_doclayout_v4_decoder.cpp src/pp_doclayout_v4_postprocess.cpp)
+endif()
 list(APPEND CRISPEMBED_SOURCES src/mineru_ocr.cpp src/mineru_document.cpp src/mineru_postprocess.cpp
      src/mineru_table_image.cpp)
 # Match pinned upstream Pillow scalar double coefficient operation order.
@@ -775,6 +780,10 @@ target_link_libraries(test-ocr-detect PRIVATE crispembed)
 # Hermetic: DB postprocess scores thin lines over thresholded, not dilated, pixels.
 add_executable(test-ocr-detect-score tests/test_ocr_detect_score.cpp)
 target_link_libraries(test-ocr-detect-score PRIVATE crispembed)
+# Parity driver: tools/ocr_detect_postprocess_parity.py runs this beside the
+# upstream DBPostProcess on the same probability maps.
+add_executable(ocr-detect-postprocess-dump EXCLUDE_FROM_ALL tests/ocr_detect_postprocess_dump.cpp)
+target_link_libraries(ocr-detect-postprocess-dump PRIVATE crispembed)
 
 add_executable(test-ocr-geometry tests/test_ocr_geometry.cpp)
 target_link_libraries(test-ocr-geometry PRIVATE crispembed)
@@ -983,6 +992,15 @@ target_include_directories(test-imatrix-alias PRIVATE src)
 # (deepseek-ocr2 contract ngram=20; qwen2vl/internvl2 ngram=3).
 add_executable(test-no-repeat-ngram tests/test_no_repeat_ngram.cpp)
 target_include_directories(test-no-repeat-ngram PRIVATE src)
+# Context clamp and repetition stop shared by the VLM decode loops (no weights).
+add_executable(test-generation-bounds tests/test_generation_bounds.cpp)
+target_include_directories(test-generation-bounds PRIVATE src)
+
+# core/sched_fit.h on the CPU backend: an impossible compute buffer is
+# reported and fails to allocate with false instead of crashing.
+add_executable(test-sched-fit tests/test_sched_fit.cpp)
+target_include_directories(test-sched-fit PRIVATE src)
+target_link_libraries(test-sched-fit PRIVATE ggml ggml-cpu)
 
 # Hermetic: core/env_gate.h — the shared value-parsed boolean env gate that
 # every CRISPEMBED_*_BENCH instrument routes through. Guards against the
@@ -991,6 +1009,10 @@ add_executable(test-env-gate tests/test_env_gate.cpp)
 target_include_directories(test-env-gate PRIVATE src)
 add_executable(test-ppocrv6-det-policy tests/test_ppocrv6_det_policy.cpp)
 target_include_directories(test-ppocrv6-det-policy PRIVATE src)
+# GPU device ranking against the devices this build registers (CPU-only: none).
+add_executable(test-gpu-device-pref tests/test_gpu_device_pref.cpp)
+target_include_directories(test-gpu-device-pref PRIVATE src)
+target_link_libraries(test-gpu-device-pref PRIVATE ggml)
 add_executable(test-env-gate-words tests/test_env_gate_words.cpp)
 target_include_directories(test-env-gate-words PRIVATE src)
 
@@ -1149,6 +1171,9 @@ target_link_libraries(test-oxr-dfine-diff PRIVATE crispembed)
 add_executable(test-oxr-stage-dump tests/oxr_stage_dump.cpp)
 target_link_libraries(test-oxr-stage-dump PRIVATE crispembed)
 target_include_directories(test-oxr-stage-dump PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+add_executable(test-oxr-logits-dump tests/oxr_logits_dump.cpp)
+target_link_libraries(test-oxr-logits-dump PRIVATE crispembed)
+target_include_directories(test-oxr-logits-dump PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 add_executable(test-oxr-batch tests/oxr_batch.cpp)
 target_link_libraries(test-oxr-batch PRIVATE crispembed)
 target_include_directories(test-oxr-batch PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
@@ -1198,6 +1223,25 @@ target_link_libraries(test-marker-api PRIVATE crispembed)
 add_executable(test-license-consent tests/test_license_consent.cpp)
 target_link_libraries(test-license-consent PRIVATE crispembed)
 
+# A failed compute-buffer allocation is a return value, not a NULL write
+# (ggml_backend_sched_alloc_graph / ggml_gallocr_alloc_graph). Model-free.
+add_executable(test-sched-alloc-failure tests/test_sched_alloc_failure.cpp)
+target_include_directories(test-sched-alloc-failure PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
+                           ${CMAKE_CURRENT_SOURCE_DIR}/ggml/src)
+target_link_libraries(test-sched-alloc-failure PRIVATE ggml ggml-base ggml-cpu)
+# Linked against the ggml libraries directly: on Windows put the .exe in the
+# directory the ggml DLLs are built into, so the loader always finds the
+# current ones (a copy next to the .exe goes stale when only ggml rebuilds).
+if(WIN32)
+    get_target_property(_ggml_dll_dir ggml-base RUNTIME_OUTPUT_DIRECTORY)
+    if(_ggml_dll_dir)
+        set_target_properties(test-sched-alloc-failure PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_ggml_dll_dir}")
+    endif()
+endif()
+
+add_executable(test-license-load-gate tests/test_license_load_gate.cpp)
+target_link_libraries(test-license-load-gate PRIVATE crispembed)
+
 add_executable(test-marker-backend tests/test-marker-backend.cpp)
 target_link_libraries(test-marker-backend PRIVATE crispembed)
 
@@ -1209,12 +1253,37 @@ target_link_libraries(test-teleocr-ffn PRIVATE crispembed)
 
 add_executable(test-paddleocr-vl-diff tests/test_paddleocr_vl_diff.cpp)
 target_link_libraries(test-paddleocr-vl-diff PRIVATE crispembed)
+# Original-module stage comparison and decoded-output runner (PaddleOCR-VL 1.x;
+# see tools/paddleocr_vl_validate.py and .github/workflows/paddleocr-vl.yml).
+add_executable(test-paddleocr-vl-stage-diff tests/paddleocr_vl_stage_diff.cpp)
+target_link_libraries(test-paddleocr-vl-stage-diff PRIVATE crispembed)
+add_executable(test-paddleocr-vl-run tests/paddleocr_vl_run.cpp)
+target_link_libraries(test-paddleocr-vl-run PRIVATE crispembed)
+target_include_directories(test-paddleocr-vl-run PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+# Model-free request result ownership and stale-output isolation.
+if(NOT EMSCRIPTEN)
+    foreach(check IN ITEMS paddle_sequence paddle_batch_live paddle_document paddle_rectify pp_doclayout_v4_forward pp_doclayout_v4_postprocess)
+        string(REPLACE "_" "-" target "test-${check}")
+        add_executable(${target} tests/test_${check}.cpp)
+        target_link_libraries(${target} PRIVATE crispembed)
+    endforeach()
+    target_include_directories(test-paddle-batch-live PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+    add_executable(test-paddle-document-run tests/paddle_document_run.cpp)
+    target_link_libraries(test-paddle-document-run PRIVATE crispembed)
+    target_include_directories(test-paddle-document-run PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+endif()
+
+add_executable(test-qwen2vl-owned-result tests/test_qwen2vl_owned_result.cpp)
+target_include_directories(test-qwen2vl-owned-result PRIVATE src)
 
 add_executable(test-qwen2vl-e2e tests/test_qwen2vl_e2e.cpp)
 target_link_libraries(test-qwen2vl-e2e PRIVATE crispembed)
 
 add_executable(test-internvl2-diff tests/test_internvl2_diff.cpp)
 target_link_libraries(test-internvl2-diff PRIVATE crispembed)
+
+add_executable(test-internvl2-fresh-compare tests/test_internvl2_fresh_compare.cpp)
+target_link_libraries(test-internvl2-fresh-compare PRIVATE crispembed)
 
 add_executable(test-internvl2-e2e tests/test_internvl2_e2e.cpp)
 target_link_libraries(test-internvl2-e2e PRIVATE crispembed)
@@ -1550,6 +1619,9 @@ add_executable(test-pplcnet-orientation tests/test_pplcnet_orientation.cpp)
 target_include_directories(test-pplcnet-orientation PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-pplcnet-orientation PRIVATE crispembed)
 
+add_executable(test-pplcnet-orientation-diff tests/test_pplcnet_orientation_diff.cpp)
+target_link_libraries(test-pplcnet-orientation-diff PRIVATE crispembed)
+
 add_executable(test-backend-smoke tests/test_backend_smoke.cpp)
 target_link_libraries(test-backend-smoke PRIVATE crispembed)
 
@@ -1632,7 +1704,7 @@ if(CRISPEMBED_BUILD_SHARED)
         OUTPUT_NAME   crispembed
         VERSION       ${PROJECT_VERSION}
         SOVERSION     ${CRISPEMBED_SOVERSION}
-        PUBLIC_HEADER "${CMAKE_CURRENT_SOURCE_DIR}/src/crispembed.h;${CMAKE_CURRENT_SOURCE_DIR}/src/moedern_text_api.h;${CMAKE_CURRENT_SOURCE_DIR}/src/ocr_render.h"
+        PUBLIC_HEADER "${CMAKE_CURRENT_SOURCE_DIR}/src/crispembed.h;${CMAKE_CURRENT_SOURCE_DIR}/src/paddle_batch.h;${CMAKE_CURRENT_SOURCE_DIR}/src/paddle_document_api.h;${CMAKE_CURRENT_SOURCE_DIR}/src/moedern_text_api.h;${CMAKE_CURRENT_SOURCE_DIR}/src/ocr_render.h"
         # Sibling-resolved RPATH so a release tarball is self-contained.
         # Build-tree RPATH preserved so dev iteration works without install.
         BUILD_WITH_INSTALL_RPATH FALSE
@@ -1701,6 +1773,7 @@ endif()
 install(FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/LICENSE
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.teleocr
+    ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.pp-doclayout-v4
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.marker
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.sheenbidi
     ${CMAKE_CURRENT_SOURCE_DIR}/licenses/oxr-LICENSE

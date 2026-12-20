@@ -70,7 +70,8 @@ inventory: *production default (opt-out)*, *default-off experimental / opt-in*,
 | `CRISPEMBED_FORCE_CPU` | unset | Force the CPU backend for the main embedding context (also honoured by GLiNER). |
 | `CRISPEMBED_SHARED_GPU_BACKEND` | off | Share one GPU backend between contexts. |
 | `CRISPEMBED_GPU_PREF_CPU_LEGACY` | unset | Restore the legacy CPU-preference rule for GPU backend selection. |
-| `CRISPEMBED_BACKEND_PATH` | unset | CLI and server: load extra ggml backend modules (a module file or a directory, e.g. an unpacked `crispembed-cuda-backend-*` archive) before any model loads; see `crispembed_load_backends`. |
+| `CRISPEMBED_BACKEND_PATH` | unset | CLI and server load ggml backend modules from a file or directory before loading a model. See `crispembed_load_backends`. |
+| `CRISPEMBED_GPU_DEVICE` | unset | Pick the GPU device by name (`Vulkan1`, `CUDA0`, case-insensitive) or by zero-based index over the registered GPU/iGPU devices. Unset: a discrete GPU wins over an integrated one, then the device with the most memory. `GGML_VK_VISIBLE_DEVICES` still limits which Vulkan devices exist. |
 | `CRISPEMBED_METAL_RESIDENCY`, `CRISPEMBED_METAL_PIPELINE_CACHE_MAX_MB` | unset | Metal residency-set and pipeline-cache tuning. |
 | `CRISPEMBED_CONV2D_GEMM`, `CRISPEMBED_CONV2D_MK`, `CRISPEMBED_CONV2D_THREADS`, `CRISPEMBED_CONV1X1_FAST`, `CRISPEMBED_CONVDW_FAST` | unset | Shared CPU convolution kernels (`src/core/cpu_ops.h`): GEMM path, micro-kernel, thread count. |
 | `CRISPEMBED_RAM_GUARD`, `CRISPEMBED_RAM_GUARD_AVAILABLE_MB` | unset | Pre-load memory guard mode and the available-memory override. |
@@ -237,6 +238,7 @@ token-ID exact on all five Kaggle cases and IDs identical to the old default on 
 | `CRISPEMBED_QWEN35_PRECISE_RMS`, `CRISPEMBED_QWEN35_VISION_PRECISE_ATTN`, `..._PRECISE_NORM`, `..._CASCADE_NORM`, `..._SOURCE_INTERPOLATION` | off | Precision experiments; kept default-off. |
 | `CRISPEMBED_QWEN35_TOKENIZER_MARKS`, `CRISPEMBED_QWEN35_PROFILE` | off | Tokenizer mark handling; profiling output. |
 | `CRISPEMBED_OVISOCR2_FRONTEND`, `_INFERENCE`, `_LARGE_IMAGES`, `CRISPEMBED_OVISOCR3_FRONTEND`, `_INFERENCE` | off | OvisOCR2/3 gates. |
+| `CRISPEMBED_OVISOCR2_NO_FIT` | off | OvisOCR2 resizes like the reference processor (448² to 2880² pixels). When that size is over the qualified native patch bound (1024, or 2048 with `_LARGE_IMAGES`), it reruns the processor's smart-resize at the bound and prints the fit to stderr. `1` rejects such images instead, with the largest size that fits in the error. |
 
 ### MinerU2.5-Pro full native document route
 
@@ -287,6 +289,152 @@ geometry/patch prototype; it is a default-off Boolean even though the inventory
 scanner sees its constant declaration as a value. It does not select an OCR
 engine. Unset, empty and `0` leave these candidate paths disabled.
 
+### VLM generation bounds
+
+| Variable | Default | Effect |
+|---|---|---|
+| `CRISPEMBED_VLM_REPEAT_STOP` | 200 | Greedy VLM decode loops stop once the generated tail repeats one token or a cycle of up to 32 tokens for this many tokens (and at least eight cycles). The guard never changes a token, so output that does not loop is unaffected. `0` disables it; values below 16 are raised to 16. Requests for more new tokens than the context holds are clamped with a warning either way. |
+| `CRISPEMBED_VLM_FIT_MEMORY` | on | Before encoding a page, the Qwen2-VL family (Qwen2/2.5/3-VL, PaddleOCR-VL, TeleOCR, olmOCR), LightOnOCR and InternVL2 estimate its GPU memory (vision activations, prefill activations, KV cache) from the model's sizes and lower the page's pixel budget, or InternVL2's tile count, until it fits the device's free memory, never below the reference minimum. The Qwen2-VL family also retries a page at 60% of its pixels when an allocation still fails. `0` keeps the reference budget; allocation failures then return an error. CPU backends are not fitted. |
+| `CRISPEMBED_GLM_OCR_MAX_PIXELS` | 1000000 | GLM-OCR's cap on the resized page's spatial pixels. The upstream processor uses a two-frame volume budget of 9633792, equivalent to a spatial cap of 4816896. `glm_ocr_set_max_pixels()` overrides the value per context. The runtime can shrink the page further to fit the GPU's free memory. |
+
+### PaddleOCR-VL original-fidelity gates (`qwen2vl_ocr`)
+
+Four gates select paths that follow the upstream PaddleOCR-VL remote code
+instead of the legacy native approximations. Their default depends on the GGUF:
+
+- GGUFs whose converter recorded `paddleocr_vl.runtime_profile = "upstream-1.5"`
+  (the 1.5+ family converted by the current `convert-paddleocr-vl-to-gguf.py`):
+  `INTERP_POS`, `PREPROC` and `EXACT_OPS` default **on**; `=0` forces the
+  legacy path for that gate. Qualified identical to the original remote code on
+  all five suite cases, F32 and F16, for 1.8 (run 47174665297) and 1.6
+  (run 47188544152); see [docs](paddleocr-vl.md).
+  For these upstream-profile GGUFs, `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` now
+  defaults to 0 (plain greedy), preserving legitimate repeated transcription;
+  set explicitly to 3 to restore the prior suppression policy.
+- Every other GGUF (including the published 0.9B and 1.6 Q8_0/Q4_K files):
+  default **off**, `=1` opts in. Their behavior is unchanged.
+
+- `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` — add the 27×27 `position_embedding`
+  bilinearly resized (`align_corners=False`) to the patch grid, as the original
+  `interpolate_pos_encoding=True` forward does. Legacy adds
+  `packing_position_embedding[0..N-1]`.
+- `CRISPEMBED_PADDLEOCR_VL_PREPROC` — the original `smart_resize`
+  (proportional branch for a side below 28 px, half-to-even rounding, no clamps)
+  with Pillow bicubic uint8 resize and float32 normalization.
+- `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` — vision MLP `gelu_pytorch_tanh`
+  evaluated in F32 (CPU `ggml_gelu` uses an fp16 table) and projector
+  `pre_norm` eps 1e-5 as upstream (legacy 1e-6).
+- `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` — tri-state. Unset: use the GGUF's
+  `paddleocr_vl.generation_prompt` when the converter recorded it (1.5+ record
+  `"Assistant:\n"`), else legacy `"Assistant: "`. `1` forces `"Assistant:\n"`;
+  `0` forces `"Assistant: "`.
+
+- `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH` — experimental, default off.
+  Only upstream-profile PaddleOCR-VL with a successful F16 backend KV cache
+  is eligible. Reuse one decode graph per 256-token attention bucket instead
+  of rebuilding it per token; dynamic KV writes select each row by graph input.
+  This changes graph shape and can affect arithmetic, so exact decoded parity,
+  repeat stability and backend throughput remain separate, pending gates.
+
+- `CRISPEMBED_PADDLE_BATCH=1` enables the continuous Paddle recognition API.
+  A driver owns one model, with up to 16 simultaneous requests using F16 or
+  F32 device KV. Existing scalar calls remain independent.
+- `CRISPEMBED_SERVER_PADDLE_BATCH=1` enables the [HTTP driver](paddle-server.md)
+  for a profiled Paddle model supplied with `--ocr`. It also requires
+  `CRISPEMBED_PADDLE_BATCH=1`. Set `CRISPEMBED_SERVER_PADDLE_SLOTS` to
+  1–16 concurrent sequences (default 4).
+- `CRISPEMBED_PADDLE_ADMISSION=1` enables [active input limits](ocr-throughput-admission.md).
+  The defaults are `CRISPEMBED_PADDLE_ACTIVE_PIXELS=64000000`,
+  `CRISPEMBED_PADDLE_ACTIVE_BYTES=268435456`, and
+  `CRISPEMBED_PADDLE_ACTIVE_TOKENS=16384` requested new tokens.
+- `CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT` sets the interactive share in
+  [weighted fair scheduling](ocr-throughput-admission.md#priority-classes) when
+  both bulk and interactive requests wait. Range 1–64, default 3; a malformed,
+  zero or out-of-range value stops batch initialization. The server selects a
+  class with the optional `"priority": "bulk"|"interactive"` request field.
+- `CRISPEMBED_PADDLE_RECTIFY=1` permits the experimental PaddleX-style
+  page transform and masked cropper. Request it per page with
+  `--rectify 1` or `paddle_document::options::rectify`. The switch alone
+  leaves the original projective quad sampler active.
+- `CRISPEMBED_PADDLEOCR_VL_MMAP=1` asks the existing GGUF loader to map
+  upstream-profile Paddle weights directly on supported backends. Keep the
+  file unchanged for the engine lifetime. Other backends copy the weights.
+- `CRISPEMBED_PP_DOCLAYOUT_V4=1` enables the pinned F32 layout engine.
+  [Document parsing](paddle-document.md) also needs the batch gate.
+
+### VLM memory budgets
+
+Each budget is also settable per context through the C API (`qwen2vl_ocr_set_max_pixels`, `qwen2vl_ocr_set_kv_type`, `qwen2vl_ocr_set_kv_on_cpu`, `glm_ocr_set_max_pixels`, and the existing `*_set_max_tokens`), which wins over the environment. Unset, every engine keeps its reference behaviour; `CRISPEMBED_VLM_MEM_REPORT=1` prints what each stage holds.
+
+| Variable | Default | Effect |
+|---|---|---|
+| `CRISPEMBED_MAX_PIXELS` | model reference | Pixel cap after resizing, for every engine that reads it (Qwen2-VL family, LightOnOCR as a longest side, InternVL2 as a tile count). |
+| `CRISPEMBED_QWEN2VL_MAX_PIXELS`, `CRISPEMBED_LIGHTONOCR_MAX_PIXELS`, `CRISPEMBED_INTERNVL2_MAX_PIXELS` | unset | The same cap for one engine; wins over `CRISPEMBED_MAX_PIXELS`. |
+| `CRISPEMBED_VLM_MAX_NEW_TOKENS` | unset | Caps the new tokens of every engine that bounds generation by its context (Qwen2-VL family, LightOnOCR, GLM-OCR, GOT-OCR, InternVL2). The KV cache is sized for prompt + new tokens. |
+| `CRISPEMBED_KV_QUANT` | f16 | KV cache dtype for the Qwen2-VL family: `f16`, `f32`, `q8_0` or `q4_0`. Flash attention reads a quantized cache directly when the backend supports its type. The F32 fallback casts the active 256-token bucket, bounded by the reserved capacity. F16 remains the default while performance and output are qualified by backend. `CRISPEMBED_KV_QUANT_QWEN2VL` overrides the global setting. TeleOCR and MinerU keep their F32 cache. The names and values match CrispASR's `CRISPASR_KV_QUANT`. |
+| `CRISPEMBED_KV_ON_CPU` | 0 | `1` keeps the KV cache in host RAM (Qwen2-VL family, LightOnOCR, GLM-OCR, InternVL2); the scheduler copies it to the GPU each step. Last resort only: on a 4 GB laptop GPU a Qwen3-VL-2B page took about 50 times as long, and its text was not identical to the GPU run. Try `CRISPEMBED_KV_QUANT=q8_0` or a lower pixel cap first. |
+| `CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB` | 256 | GLM-OCR's vision attention runs in query chunks whose F32 score matrix stays under this many MiB per head group, so a full-page A4 scan fits a 4 GB GPU. The text matches unchunked attention. `0` uses one chunk. |
+| `CRISPEMBED_QWEN2VL_WINDOW_MASK` | 0 | Qwen2.5-VL-based models run their windowed vision blocks window by window, with explicit F32 attention per window (TeleOCR keeps its flash path). `1` restores the dense path, which builds an N x N mask and score matrix per windowed block (26 GB of compute at 19.8k patches); for A/B comparisons only. |
+| `CRISPEMBED_QWEN2VL_WINDOW_FLASH` | 0 | `1` runs those per-window blocks with flash attention instead of F32. Flash used less memory but moved a full A4 page's merger output to cosine 0.993 against the dense path and changed one table digit. |
+| `CRISPEMBED_VLM_RELEASE_COMPUTE` | 1 | The Qwen2-VL family frees the previous page's KV cache before encoding and rebuilds its scheduler after the vision stage, so the vision-sized compute buffer is not held while the KV cache is allocated and through decode. `0` keeps both. |
+| `CRISPEMBED_VLM_MEM_REPORT` | 0 | `1` prints weights, KV cache, compute buffers and the device's free memory per stage. |
+
+### GLM-OCR page size
+
+GLM-OCR defaults to a 1,000,000-pixel page, not the reference preprocessor's
+9,633,792. Vision attention grows with the square of the patch count, and on a
+4 GB RTX A1000 laptop GPU (Vulkan) full resolution cost about ten times the
+time for a similar mean CER. Measured on five pages (three synthetic A4 pages,
+two public-domain scans), greedy, 4096-token cap:
+
+| Page cap | CER en / de / table / real_en / real_de | Mean CER | Time, 5 pages | Peak VRAM, card total |
+|---|---|---|---|---|
+| 9,633,792 (high-resolution benchmark; A4 at 19,824 patches) | 0 / .004 / .055 / .080 / .018 | .031 | 596 s | 3287 MiB |
+| 2,000,000 | 0 / .004 / .341 / .066 / .024 | — | 142 s | 2761 MiB |
+| 1,000,000 (default) | 0 / .006 / .081 / .062 / .025 | .035 | 62 s | 2547 MiB |
+
+At 2,000,000 the table page ended early: the model emitted its end token with a
+low score after 331 characters, so that row is not a trend. Five pages is a
+small sample from one device. Full resolution reads the table page better and
+the English scan worse. Revisit the default with a larger page set or on faster
+GPUs. Use `CRISPEMBED_GLM_OCR_MAX_PIXELS=4816896` or
+`glm_ocr_set_max_pixels(ctx, 4816896)` to match the upstream spatial cap. Use
+9633792 to replay the high-resolution benchmark setting.
+
+GLM-OCR defaults to torch-compatible bicubic RGB resize and upstream greedy
+decoding. With F16 weights and the 1 MP spatial cap this reproduced the retained
+upstream table after Unicode and whitespace normalization. The independent
+generation bound and periodic-loop guard still apply. Set
+`GLM_OCR_NO_REPEAT_NGRAM=3` for historical subtitle trigram suppression, or
+`CRISPEMBED_GLM_OCR_TORCH_RESIZE=0` to replay the old bilinear resize.
+
+For InternVL2-1B the default document path applies the upstream Pillow raster,
+Hermes-2 OCR prompt and greedy decoding. Each of `CRISPEMBED_INTERNVL2_PIL_RESIZE`,
+`CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` and `CRISPEMBED_INTERNVL2_GREEDY` can
+be set to `0` to replay its legacy behavior. `CRISPEMBED_INTERNVL2_GELU_ERF=1`
+opts into exact-erf GELU in the vision MLP/projector (upstream behavior); the
+legacy tanh approximation remains the default by owner decision.
+`CRISPEMBED_INTERNVL2_F32_EXACT=1` opts into the strict-F32 replay path:
+`GGML_PREC_F32` on matmuls and flash attention, an F32 KV cache, explicit
+F32 attention on backends whose flash-attention path stages K/V as FP16
+(CUDA/Metal), F32-activation dequantized-weight matmuls for CPU quantized
+tensors, and dequantize-to-F32 cuBLAS for CUDA quantized tensors. It remains
+default-off pending broader validation. The
+`internvl2-1b` registry alias selects Q8_0. The explicit `internvl2-1b-q4_k`
+alias resolves existing cached Q4_K files. `CRISPEMBED_INTERNVL2_PRECISION_MODE`
+selects individual precision components without enabling full strict F32:
+`default`, `attn` (F32 attention hint and F32 KV cache), `vision` (F32
+vision/projector matmuls), `vision_attn`, `llm` (F32 decoder matmuls plus
+attention/KV), `matmul` (F32 vision and decoder matmuls only), or `full` (all
+matmuls, attention and KV; `CRISPEMBED_INTERNVL2_F32_EXACT=1` is the legacy
+alias for `full`). Unset means `default` unless the legacy gate is on.
+`CRISPEMBED_QUANTIZE_INTERNVL2_POLICY=internvl2_q8_lmhead_v1` (base `q8_0`,
+quantize from the F32 conversion; recommended Q8 policy with F16 LM head),
+`internvl2_q8_v1` (the earlier Q8-head comparison recipe) or
+`internvl2_compact_v1` (requested base `q4_k`, from the pinned F16) select the
+measured mixed recipes in
+[InternVL2 quantization](internvl2-quantized.md).
+
 ### Other OCR engines
 
 Per-engine gates follow the same pattern: `CRISPEMBED_<ENGINE>` enables an
@@ -295,6 +443,13 @@ experimental engine (`TELEOCR`, `MINERU25_PRO`, `OXR`, `MARKER`), `_BENCH` /
 backend, and Tesseract-LSTM has its own recode/DAWG/page-segmentation gates
 (see `CLAUDE.md`). Legacy non-prefixed `<ENGINE>_FORCE_CPU` and `*_DEBUG`
 switches are listed at the end of the inventory.
+
+### PP-OCRv6 and DB text detection
+
+| Variable | Default | Effect |
+|---|---|---|
+| `CRISPEMBED_PPOCRV6_DESKEW` | on | In the stage pipeline, PP-OCRv6 skips the destructive scan cleanup but keeps a colour-preserving deskew that only rotates when the consensus detector confirms a skew. `0` runs PP-OCRv6 on the raw page. `CRISPEMBED_PPOCRV6_CLEANUP=1` still restores the full cleanup chain. |
+| `CRISPEMBED_OCR_DETECT_AXIS_BOXES` | off | A/B switch: `1` restores the old fast-score DB postprocess boxes (axis-aligned extent at angle 0) instead of the minimum-area rotated rectangle of each component's boundary. |
 
 ## Image restoration
 
@@ -362,31 +517,32 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-524 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+566 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_ACCEPT_BIOMETRIC` | value | unset | string | tuning / config | `examples/cli/model_mgr.cpp`, `examples/face_verify.py`, `src/crispembed.cpp` |  |
-| `CRISPEMBED_ACCEPT_LICENSE` | value | unset | value | tuning / config | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_ALLOW_UNPINNED_MODEL` | value | unset | path | tuning / config | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_BACKEND_PATH` | value | unset | path | tuning / config | `examples/cli/main.cpp`, `examples/server/server.cpp` | Optional out-of-tree backend modules (e.g. the CUDA backend archive). |
 | `CRISPEMBED_BIENCODER_ROLES` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/main.cpp` |  |
 | `CRISPEMBED_CACHE_DIR` | set/value | unset | path | tuning / config | `examples/cli/main.cpp`, `examples/cli/model_mgr.cpp` | else |
+| `CRISPEMBED_ENFORCE_LICENSE_GATE` | on | off | bool | default-off experimental / opt-in | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_INPAINT_STREAM` | on | off | bool | default-off experimental / opt-in | `examples/cli/inpaint_cli.cpp` |  |
 | `CRISPEMBED_INPAINT_TEXT_MASK_SCORE_UNDILATED` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/inpaint_cli.cpp` | one-pixel dilation ring and drop out of the mask (issue 71 owner review, still-street-dbnet). =0 restores the shared OCR scoring. |
 | `CRISPEMBED_LAYOUT_REPEAT` | value | unset | int | tuning / config | `examples/cli/main.cpp` |  |
 | `CRISPEMBED_LIB` | value | unset | path | tuning / config | `examples/demo/demo.py`, `examples/face_verify.py` |  |
 | `CRISPEMBED_MODEL` | value | unset | path | tuning / config | `examples/demo/demo.py`, `examples/demo/demo.rs` |  |
 | `CRISPEMBED_NOMIC_V2_PREFIX` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/model_mgr.cpp` |  |
-| `CRISPEMBED_OFFLINE` | on | off | bool | default-off experimental / opt-in | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_ONESHOT_CPU` | value | unset | string | tuning / config | `examples/cli/main.cpp` | coordinator's — a default flip should come with a size/thread rule, not a blanket switch. |
 | `CRISPEMBED_PPOCRV6_ONESHOT_GPU` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp` |  |
 | `CRISPEMBED_SERVER_MAX_IMAGE_BYTES` | value | unset | int | tuning / config | `examples/server/server.cpp` |  |
 | `CRISPEMBED_SERVER_MAX_INFLIGHT` | value | unset | int | tuning / config | `examples/server/load_control.h` |  |
 | `CRISPEMBED_SERVER_METRICS` | on | off | bool | default-off experimental / opt-in | `examples/server/load_control.h` |  |
-| `CRISPEMBED_SERVER_OPENAI_CHAT` | on | off | bool | default-off experimental / opt-in | `examples/server/server.cpp` | the same crispembed_ocr_model_recognize call /ocr/model makes, with the same per-request prompt / max_tokens save-and-restore. |
+| `CRISPEMBED_SERVER_OPENAI_CHAT` | on | off | bool | default-off experimental / opt-in | `examples/server/server.cpp` | examples/server/openai_compat.h for the request contract. Uses the same scalar model or owned Paddle request driver as /ocr/model. |
+| `CRISPEMBED_SERVER_PADDLE_BATCH` | on | off | bool | default-off experimental / opt-in | `examples/server/server.cpp` | The opt-in worker replaces the scalar --ocr instance for all its routes. |
+| `CRISPEMBED_SERVER_PADDLE_SLOTS` | value | unset | int | tuning / config | `examples/server/paddle_worker.h` |  |
 | `CRISPEMBED_SERVER_RERANK_RAW_SCORES` | on | off | bool | default-off experimental / opt-in | `examples/server/server.cpp` | Read once: a per-request getenv in a served path is pointless work. |
 | `CRISPEMBED_SERVER_RETRY_AFTER` | value | unset | int | tuning / config | `examples/server/load_control.h` |  |
 | `CRISPEMBED_SERVER_USAGE_TOKENS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/server/server.cpp` | API usage reports observed tokenizer counts; CRISPEMBED_SERVER_USAGE_TOKENS=0 restores the historical zeros. |
@@ -395,7 +551,9 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_ACCEPT_LICENSE` | value | unset | value | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_LFM2_ENCODER_MODEL` | value | unset | path | tuning / config | `crispembed/tests/lfm2_encoder_live.rs` |  |
+| `CRISPEMBED_OFFLINE` | on/value | off | value | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_SYS_LIB_DIR` | value | unset | path | tuning / config | `crispembed-sys/build.rs` |  |
 
 ### adair
@@ -461,6 +619,11 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
+| `CRISPEMBED_ACCEPT_LFM_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
+| `CRISPEMBED_ACCEPT_OXR_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
+| `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE` | on/value | off | string | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/server/server.cpp`, `src/core/license_gate.h` |  |
+| `CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
 | `CRISPEMBED_ARCH_HPARAMS` | value | unset | value | tuning / config | `src/core/hparam_keys.h` |  |
 | `CRISPEMBED_BPE_LEGACY_WHITESPACE` | on/value | off | value | default-off experimental / opt-in | `src/core/bpe.h`, `src/marker.cpp`, `src/qwen2vl_ocr.cpp` +1 | prompt, while newline-free text is unaffected (1.000000). CRISPEMBED_BPE_LEGACY_WHITESPACE=1 restores the old behavior. |
 | `CRISPEMBED_C2PA_CERT` | value | unset | value | tuning / config | `src/core/image_out.cpp`, `src/core/image_out.h` |  |
@@ -483,9 +646,12 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_ENCODER_PACK_MAXTOK` | value | unset | int | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_FOO_REF` | value | unset | path | tuning / config | `src/core/env_value.h` | if (const char * ref = core_env::value("CRISPEMBED_FOO_REF")) { ... } |
 | `CRISPEMBED_GGUF_REPARSE` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
+| `CRISPEMBED_GPU_DEVICE` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_GPU_PREF_CPU_LEGACY` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_IMAGE_FORMAT` | value | unset | string | tuning / config | `src/core/image_out.h` |  |
 | `CRISPEMBED_INIT_BENCH` | on | off | bool | debug | `src/core/init_bench.h` | Shared value-parsed semantics (set and not "0" => on); see core/env_gate.h. |
+| `CRISPEMBED_KV_ON_CPU` | on | off | bool | default-off experimental / opt-in | `src/core/kv_cache_opts.h` |  |
+| `CRISPEMBED_KV_QUANT` | value | unset | value | tuning / config | `src/core/kv_cache_opts.h` |  |
 | `CRISPEMBED_MARK_GENERATED` | value | unset | string | tuning / config | `src/core/provenance.h` |  |
 | `CRISPEMBED_METAL_PIPELINE_CACHE_MAX_MB` | value | unset | value | tuning / config | `src/core/metal_pipeline_cache_policy.h` |  |
 | `CRISPEMBED_METAL_RESIDENCY` | on | off | bool | default-off experimental / opt-in | `src/core/gguf_loader.cpp` |  |
@@ -501,6 +667,10 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_SPARSE_KEEP_SPECIAL` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | (below-bar panel: 0/77 identical term sets, min cosine 0.675 on "hello"). Default on; CRISPEMBED_SPARSE_KEEP_SPECIAL=1 restores the old output. |
 | `CRISPEMBED_STRICT_HPARAMS` | value | unset | value | tuning / config | `src/core/hparam_keys.h` |  |
 | `CRISPEMBED_VERBOSE_OCR` | value | unset | value | debug | `src/crispembed.cpp` | Enable verbose logging via environment variable |
+| `CRISPEMBED_VLM_FIT_MEMORY` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/core/vlm_fit.h` |  |
+| `CRISPEMBED_VLM_MAX_NEW_TOKENS` | value | unset | int | tuning / config | `src/core/generation_bounds.h` |  |
+| `CRISPEMBED_VLM_MEM_REPORT` | on | off | bool | default-off experimental / opt-in | `src/core/vlm_fit.h` |  |
+| `CRISPEMBED_VLM_REPEAT_STOP` | value | unset | value | tuning / config | `src/core/generation_bounds.h` |  |
 | `CRISPEMBED_WARN_UNK` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` |  |
 | `CRISPEMBED_WASM_Q8_0_ROUND` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | value-parsed opt-in is enabled. Settings belong to this backend/context; changing another context's environment cannot rewrite an existing plan. |
 
@@ -601,14 +771,16 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB` | value | unset | int | tuning / config | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_BENCH` | on | off | bool | debug | `src/glm_ocr.cpp` |  |
+| `CRISPEMBED_GLM_OCR_MAX_PIXELS` | value | unset | float | tuning / config | `src/glm_ocr.cpp` |  |
 | `CRISPEMBED_GLM_OCR_SCALAR_MERGER` | on | off | bool | default-off experimental / opt-in | `src/glm_ocr.cpp` |  |
+| `CRISPEMBED_GLM_OCR_TORCH_RESIZE` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/glm_ocr.cpp` |  |
 
 ### got_ocr
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE` | on | off | bool | default-off experimental / opt-in | `src/got_ocr.cpp` | Qianwen RESEARCH LICENSE: non-commercial, and no use of the model or its outputs to improve any other large language model. |
 | `CRISPEMBED_GOT_OCR_BENCH` | on | off | bool | debug | `src/got_ocr.cpp` |  |
 | `CRISPEMBED_GOT_OCR_DEBUG` | on | off | bool | debug | `src/got_ocr.cpp` |  |
 | `CRISPEMBED_GOT_OCR_DUMP_DIR` | value | unset | path | debug | `src/got_ocr.cpp` | diagnostic: pixels + ids |
@@ -693,8 +865,15 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_INTERNVL2_ADD_BOS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_BENCH` | on | off | bool | debug | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_F32_EXACT` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_GELU_ERF` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` | approximation behind ggml_gelu. The legacy path stays default; the opt-in exact-erf arm isolates this operator in A/B replays. |
+| `CRISPEMBED_INTERNVL2_GREEDY` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_MAX_PIXELS` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | Allow runtime override for CPU-friendly inference (fewer tiles = faster) |
+| `CRISPEMBED_INTERNVL2_PIL_RESIZE` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL2_PRECISION_MODE` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_PROMPT` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | description, a verbatim transcription, or an immediate <\|end\|> depending only on the instruction, and that is only findable by trying. |
-| `CRISPEMBED_MAX_PIXELS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp`, `src/lightonocr.cpp`, `src/marker.cpp` +1 | Allow runtime override for CPU-friendly inference (fewer tiles = faster) |
+| `CRISPEMBED_MAX_PIXELS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp`, `src/lightonocr.cpp`, `src/marker.cpp` +1 | A max-pixel override would change the pinned processor and is rejected for this bounded qualification lane rather than silently approximated. |
 
 ### josev2b_answer_serializer
 
@@ -751,13 +930,12 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_OXR_LICENSE` | on | off | bool | default-off experimental / opt-in | `src/layout_detect.cpp`, `src/oxr_document_api.cpp`, `src/oxr_layout_api.cpp` +1 | OXR License gate (Apache-2.0 plus additional terms, licenses/oxr-LICENSE), identical to src/oxr_ocr.cpp: every surface loading these weights. |
 | `CRISPEMBED_LAYOUT_DEBUG` | on | off | bool | debug | `src/layout_detect.cpp` | Backbone Verify stem weight is the folded version |
 | `CRISPEMBED_LAYOUT_DETECT_BENCH` | on | off | bool | debug | `src/layout_detect.cpp` |  |
 | `CRISPEMBED_LAYOUT_GPU_HP_MM` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/layout_detect.cpp` |  |
 | `CRISPEMBED_LAYOUT_GPU_PREC_F32` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/layout_detect.cpp` | heron/: regions equal CPU on 5/5 pages, the half-tile default added a German region); CRISPEMBED_LAYOUT_GPU_PREC_F32=0 / CRISPEMBED_LAYOUT_GPU_HP_MM=0 opt out. |
 | `CRISPEMBED_LAYOUT_VALPROJ_GPU` | value | unset | value | tuning / config | `src/layout_detect.cpp` |  |
-| `CRISPEMBED_OXR` | on/value | off | value | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/layout_detect.cpp` +4 | OXR License gate (Apache-2.0 plus additional terms, licenses/oxr-LICENSE), identical to src/oxr_ocr.cpp: every surface loading these weights. |
+| `CRISPEMBED_OXR` | on/value | off | value | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/main.cpp`, `examples/server/server.cpp` +5 | OXR License gate (Apache-2.0 plus additional terms, licenses/oxr-LICENSE), identical to src/oxr_ocr.cpp: every surface loading these weights. |
 | `CRISPEMBED_OXR_LAYOUT_DW_DIRECT` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/layout_detect.cpp` | GPU forwards default to the direct kernel (region-exact on Metal, faster); CRISPEMBED_OXR_LAYOUT_DW_DIRECT=0 restores im2col there. CPU default unchanged. |
 | `CRISPEMBED_OXR_LAYOUT_GPU` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/layout_detect.cpp` |  |
 | `CRISPEMBED_OXR_LAYOUT_GPU_HP_MM` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/layout_detect.cpp` | process-wide; an explicit GGML_METAL_PREC_F32_MM wins). Opt out with CRISPEMBED_OXR_LAYOUT_GPU_HP_MM=0 (mat-vec PREC_F32 route, ~2.5x slower). |
@@ -774,12 +952,6 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_LFM2_ENCODER` | off/on/set | mixed (see code) | bool | default-off experimental / opt-in | `crispembed/tests/lfm2_encoder_live.rs`, `src/lfm2_embed.cpp` | Added special tokens bypass byte-level pre-tokenization, exactly as in HF tokenizer.json. Split ordinary spans before BPE, preserving spaces. |
 | `CRISPEMBED_LFM2_F32_DOT` | on | off | bool | default-off experimental / opt-in | `src/lfm2_embed.cpp` |  |
 | `CRISPEMBED_LFM2_F32_MATMUL` | on | off | bool | default-off experimental / opt-in | `src/lfm2_embed.cpp` |  |
-
-### lfm2_vl_ocr
-
-| Variable | Kind | Default | Type | Status | Where | Hint |
-|---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_LFM_LICENSE` | on | off | bool | default-off experimental / opt-in | `src/lfm2_vl_ocr.cpp` | License gate |
 
 ### lighton4b_attention_block
 
@@ -949,6 +1121,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_LIGHTONOCR_DEBUG` | on | off | bool | debug | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR_FORCE_CPU` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` | --gpu-backend); CRISPEMBED_LIGHTONOCR_FORCE_CPU=1 overrides it, matching the *_FORCE_CPU convention of every sibling engine. |
 | `CRISPEMBED_LIGHTONOCR_GPU` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/lightonocr.cpp` |  |
+| `CRISPEMBED_LIGHTONOCR_MAX_PIXELS` | value | unset | value | tuning / config | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR_NO_FLASH` | value | unset | value | tuning / config | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR_NO_KV` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` | define LOCR_DEBUG env_flag("CRISPEMBED_LIGHTONOCR_DEBUG") |
 | `CRISPEMBED_LIGHTONOCR_SCALAR_PATCH` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` | Scalar fallback gated by env var |
@@ -971,7 +1144,6 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/marker.cpp` +2 | TeleOCR's vision tower is under the Qwen RESEARCH LICENSE (docs/teleocr-license.md); the PDFium text mode loads no model and needs no acknowledgement. |
 | `CRISPEMBED_MARKER` | on | off | bool | default-off experimental / opt-in | `src/marker.cpp` |  |
 | `CRISPEMBED_MARKER_ARTIFACTS` | on | off | bool | default-off experimental / opt-in | `src/marker.cpp`, `src/marker_backend.cpp` |  |
 | `CRISPEMBED_MARKER_GLYPHLESS_TEXT` | on | off | bool | default-off experimental / opt-in | `src/marker.cpp`, `src/marker_backend.cpp` |  |
@@ -985,9 +1157,9 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QWEN2VL_FORCE_IDS` | value | unset | value | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_METAL_FA` | off/value | ON (opt-out `=0`) | value | production default (opt-out) | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_METAL_SPLIT_K` | on/value | off | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` | tiles keep it at 0.9996 (tests/results/mineru25/metal-m1). =0 restores ggml-metal's default kernels for either profile. |
-| `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` | value | unset | int | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM` | value | unset | value | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_REF` | value | unset | path | tuning / config | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
-| `CRISPEMBED_TELEOCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/marker.cpp` +3 |  |
+| `CRISPEMBED_TELEOCR` | on/value | off | string | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/cli/main.cpp`, `examples/server/server.cpp` +4 |  |
 | `CRISPEMBED_TELEOCR_GPU` | off/on/value | mixed (see code) | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_TELEOCR_METAL_F32_MATMUL` | off/value | ON (opt-out `=0`) | value | production default (opt-out) | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_TELEOCR_REUSE_DECODE_GRAPH` | on/value | off | value | default-off experimental / opt-in | `src/marker.cpp`, `src/qwen2vl_ocr.cpp` |  |
@@ -1116,6 +1288,7 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_DBNET_DECONV_MATMUL` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` | (issue #25); mul_mat is the GEMM it is good at. Same math, so the default path is untouched and both stay selectable for A/B. |
+| `CRISPEMBED_OCR_DETECT_AXIS_BOXES` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` | CRISPEMBED_OCR_DETECT_AXIS_BOXES=1 restores the old axis-aligned boxes for A/B runs. |
 | `CRISPEMBED_OCR_DETECT_BENCH` | on | off | bool | debug | `src/ocr_detect.cpp` |  |
 | `CRISPEMBED_OCR_DET_MAX_UPSCALE` | value | unset | float | tuning / config | `src/ocr_detect.cpp` |  |
 | `CRISPEMBED_OCR_DET_UPSCALE_FLOOR` | value | unset | int | tuning / config | `src/ocr_detect.cpp` |  |
@@ -1134,6 +1307,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_OVISOCR3_INFERENCE` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` +1 |  |
 | `CRISPEMBED_PPOCRV6_BENCH` | on | off | bool | debug | `src/ocr_orchestrator.cpp`, `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_CLEANUP` | on | off | bool | default-off experimental / opt-in | `src/ocr_orchestrator.cpp` |  |
+| `CRISPEMBED_PPOCRV6_DESKEW` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ocr_orchestrator.cpp` | detector confirms a skew (unskewed pages pass through untouched). CRISPEMBED_PPOCRV6_DESKEW=0 runs on the raw page. |
 | `CRISPEMBED_PPOCRV6_FIXED_WIDTH` | on | off | bool | default-off experimental / opt-in | `src/ocr_orchestrator.cpp`, `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_FORCE_CPU` | on/set | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ocr_orchestrator.cpp`, `src/ppocrv6_det.cpp` +1 | while user+sys stayed stable. An earlier cross-run wall comparison reported the opposite result.) |
 | `CRISPEMBED_PPOCRV6_GRAPH_ACCEPT` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ocr_orchestrator.cpp`, `src/ppocrv6_ocr.cpp` |  |
@@ -1197,6 +1371,29 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_OXR_REUSE_DECODE_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/oxr_ocr.cpp` |  |
 | `CRISPEMBED_OXR_TIMING` | on | off | bool | debug | `src/oxr_ocr.cpp` |  |
 | `CRISPEMBED_OXR_VTE_Q8` | on | off | bool | default-off experimental / opt-in | `src/oxr_ocr.cpp` |  |
+
+### paddle_batch
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PADDLE_ACTIVE_BYTES` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
+| `CRISPEMBED_PADDLE_ACTIVE_PIXELS` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
+| `CRISPEMBED_PADDLE_ACTIVE_TOKENS` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
+| `CRISPEMBED_PADDLE_ADMISSION` | on | off | bool | default-off experimental / opt-in | `src/paddle_batch.cpp` |  |
+| `CRISPEMBED_PADDLE_BATCH` | on | off | bool | default-off experimental / opt-in | `src/paddle_batch.cpp`, `src/paddle_document_api.cpp` |  |
+| `CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
+
+### paddle_document
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PADDLE_RECTIFY` | on | off | bool | default-off experimental / opt-in | `src/paddle_document.cpp`, `src/paddle_document_api.cpp` |  |
+
+### paddle_document_api
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PP_DOCLAYOUT_V4` | on | off | bool | default-off experimental / opt-in | `src/paddle_document_api.cpp`, `src/pp_doclayout_v4.cpp` |  |
 
 ### pan_sr
 
@@ -1290,14 +1487,24 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_MINERU25_PRO_REUSE_DECODE_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_OLMOCR_LONGEST` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_OLMOCR_RAW` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | document text is what OCR callers want, so strip the block by default; CRISPEMBED_OLMOCR_RAW=1 keeps the full model output. |
-| `CRISPEMBED_PADDLEOCR_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `examples/server/paddle_worker.h`, `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_MMAP` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_PREPROC` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_REUSE_DECODE_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_TEMPLATE_V15` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_NO_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |
 | `CRISPEMBED_QWEN2VL_BENCH` | on | off | bool | debug | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_MAX_PIXELS` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP` | value | unset | value | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP_CALL` | value | unset | int | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP_STEPS` | value | unset | int | debug | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_WINDOW_FLASH` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | TeleOCR keeps its qualified flash path; other windowed models use F32 attention per window unless CRISPEMBED_QWEN2VL_WINDOW_FLASH=1. |
+| `CRISPEMBED_QWEN2VL_WINDOW_MASK` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN3VL_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | Includes Uni-MuMER: its processor uses the same template (stage diff vs phxember/Uni-MuMER-Qwen3-VL-2B: 11 extra leading tokens). |
+| `CRISPEMBED_VLM_RELEASE_COMPUTE` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/qwen2vl_ocr.cpp` | run_pipeline |
 
 ### qwen35_graph_decoder
 
@@ -1335,6 +1542,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_OVISOCR2_NO_FIT` | on | off | bool | default-off experimental / opt-in | `src/qwen35_ocr.cpp` | processor's smart-resize at the bound (a measured fit, reported here) unless CRISPEMBED_OVISOCR2_NO_FIT=1 asks for the rejection instead. |
 | `CRISPEMBED_QWEN35_OCR_GRAPH_DECODER` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/qwen35_ocr.cpp` | Matmul precision: CRISPEMBED_QWEN35_GRAPH_MATMUL, "native" when unset (stored F16 matrices, no F32 copies). Capacity = the 4096-token context limit of the gr... |
 | `CRISPEMBED_XIAOMI_OCR0_FRONTEND` | on | off | bool | default-off experimental / opt-in | `src/qwen35_ocr.cpp`, `src/qwen35_tokenizer.cpp` |  |
 | `CRISPEMBED_XIAOMI_OCR0_INFERENCE` | on | off | bool | default-off experimental / opt-in | `src/qwen35_ocr.cpp` |  |
@@ -1540,7 +1748,6 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE` | on | off | bool | default-off experimental / opt-in | `src/unlimited_ocr.cpp` | Jina OCR v1 weights are CC BY-NC 4.0 (docs/jina-ocr-license-gate.md). This loader gate also covers cached and local/direct C API loads. |
 | `CRISPEMBED_UNLIMITED_OCR2` | on | off | bool | default-off experimental / opt-in | `src/unlimited_ocr.cpp` | Unlimited-OCR-2 must not silently run v1 attention: its own gate is required. |
 | `CRISPEMBED_UNLIMITED_OCR2_FAST` | on | off | bool | default-off experimental / opt-in | `src/unlimited_ocr.cpp` |  |
 | `CRISPEMBED_UNLIMITED_OCR2_FORCE_IDS` | value | unset | value | tuning / config | `src/unlimited_ocr.cpp` |  |
@@ -1578,7 +1785,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CNN_DEBUG` | on | off | bool | debug | `src/cnn_embed.cpp` | Debug: compare output tensors with ONNX reference (CNN_DEBUG=1) |
 | `CNN_EMBED_FORCE_CPU` | value | unset | int | tuning / config | `src/cnn_embed.cpp` | Load weights — prefer GPU backend when available |
 | `CNN_REF_DIR` | value | unset | path | tuning / config | `src/cnn_embed.cpp` |  |
-| `CUDA` | value | unset | value | tuning / config | `src/instructir.cpp`, `src/lightonocr.cpp`, `src/pan_sr.cpp` +1 |  |
+| `CUDA` | value | unset | value | tuning / config | `src/instructir.cpp`, `src/pan_sr.cpp`, `src/restormer.cpp` |  |
 | `DAT_DUMP_DIR` | value | unset | path | debug | `src/dat_sr.cpp` |  |
 | `DAT_SR_GGML_CONV` | value | unset | int | tuning / config | `src/dat_sr.cpp` | and gate the ggml path behind DAT_SR_GGML_CONV=1 (opt-in for benchmarking / a future batched-graph rewrite). Contrast swinir/scunet (conv-heavy → wins). |
 | `DS2_CROP_MODE` | value | unset | string | tuning / config | `src/deepseek_ocr2.cpp` |  |
@@ -1693,7 +1900,7 @@ operator candidate has no decoded-quality or release qualification.
 | `OCR_DETECT_CAPTURE_TAPS` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` |  |
 | `OCR_DETECT_DEBUG` | on | off | bool | debug | `src/ocr_detect.cpp` |  |
 | `OCR_DETECT_DIRECT_CONV` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` |  |
-| `OCR_DETECT_FORCE_CPU` | value | unset | int | tuning / config | `src/ocr_detect.cpp` | OCR_DETECT_USE_GPU=0 forces CPU, =1 forces the GPU path (either kind); unset = the per-kind default. |
+| `OCR_DETECT_FORCE_CPU` | value | unset | int | tuning / config | `src/ocr_detect.cpp` | detector matched the CPU text (mean CER 0.197 both) but was slower (median 3.17 vs 2.69 s/page) and took 804 MB VRAM. |
 | `OCR_DETECT_SCALAR_SCORE` | on | off | bool | default-off experimental / opt-in | `src/ocr_detect.cpp` | box output is byte-identical. OCR_DETECT_SCALAR_SCORE=1 restores the old per-pixel path for bisection. |
 | `OCR_DETECT_USE_GPU` | value | unset | int | tuning / config | `src/ocr_detect.cpp` |  |
 | `OCR_WRITER_ARTIFACTS` | value | unset | value | tuning / config | `crispembed/tests/ocr_writer_contract.rs` |  |

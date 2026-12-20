@@ -37,12 +37,56 @@ below, whose descriptions say so). All aliases are pinned to a Hub commit and SH
 | GOT-OCR2 | `got-ocr2-q8_0-experimental` | Q8_0 | experimental | gold mean CER 0.357; 3/3 panel-exact, 17/55 gold token-exact |
 | GOT-OCR2 | `got-ocr2-q4_k-experimental` | Q4_K | superseded | 1/3 token-exact; diverges at token 83 / 20 |
 | MiniCPM-OCR-1.0 | `minicpm-ocr-q4_k-mix-experimental` | Q4_K_MIX | experimental | 4/5 token-exact; cosine 0.9671 |
-| Unlimited-OCR-2 | `unlimited-ocr2-q4_k-mix-experimental` | Q4_K_MIX | experimental | 0/4 token-exact vs F16; text equal, boxes differ; final-output cos 0.9320 CPU / 0.9291 CUDA with the default F32 vision (0.9634 / 0.9540 with `CRISPEMBED_UNLIMITED_OCR2_VISION_F32=0`, [bisect](unlimited-ocr2-q4k-recipes.md)) |
+| Unlimited-OCR-2 | `unlimited-ocr2-q4_k-mix-experimental` | Q4_K_MIX | experimental | 0/4 token-exact vs F16; text equal, boxes differ; final-output cos 0.9320 CPU / 0.9291 CUDA with the default F32 vision (**below the 0.94 bar on both**; historical 0.9634 / 0.9540 with `CRISPEMBED_UNLIMITED_OCR2_VISION_F32=0`, [bisect](unlimited-ocr2-q4k-recipes.md)) |
 | Unlimited-OCR-2 | `unlimited-ocr2-q8_0-experimental` | Q8_0, shared experts F16 (`q8sh16`) | experimental | final-output cos 0.9728 CPU / 0.9762 CUDA (bar 0.97); box-stripped text = F16 4/4; boxes can differ |
+| Unlimited-OCR-2 | `unlimited_ocr2_q8_shared16_vision16_v1` (source-side, not uploaded) | Q8_0, shared experts + all vision/projector F16 | experimental | current-runtime cos 0.9853 CPU / 0.9766 CUDA; box-stripped text = F16 4/4; boxes ≤3 px; real/held-out free decode IDs exact 3/8 CPU / 7/8 Vulkan vs F16, text equal 8/8, boxes ≤1 px |
 | TeleOCR | `teleocr-q4_k-mix` | Q4_K_MIX | experimental | 5/6 token-exact; three CJK characters change |
 | MinerU2.5-Pro-2604 | `mineru25-pro-q4_k-mix` | Q4_K_MIX | experimental | 6/8 token-exact; layout differences |
 | MI-GAN 512 | `migan512-f16` | F16 | recommended | cosine 0.999998 |
 | MI-GAN 512 | `migan512-q4_k` | Q4_K | experimental | 0.9019 masked cosine on a real text-removal crop |
+| InternVL2-1B | `internvl2-1b` (published Q8_0) | Q8_0, vision Q8_0 | experimental | corrected six-page mean CER 11.43% vs 12.41% upstream; strict path retains quantization residual |
+| InternVL2-1B | `internvl2-1b-q4_k` (published) | Q4_0 fallback + Q4_K ffn_down | experimental | legacy six-page mean CER 39.95%; 896-wide rows cannot hold Q4_K |
+| InternVL2-1B | `internvl2_q8_lmhead_v1` / `internvl2_compact_v1` (source-side, not uploaded) | F16 vision + Q8 decoder/F16 head / Q6_K-down mix | diagnostic | selected Q8 exact both fresh pages under legacy and strict full; strict compact exact both; Q8 head-only predecessor near-tie superseded |
+
+## InternVL2-1B
+
+Evidence in [InternVL2 quantization and precision modes](internvl2-quantized.md) and receipts
+`tests/results/vlm-runtime-internvl2-q8-lmhead-{cuda,cpu,vulkan}-20261218.json`,
+`vlm-runtime-internvl2-quant-policies-{cuda,cpu,vulkan}-20261218.json`,
+`vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json`,
+`vlm-runtime-internvl2-q8-lmhead-panel-score-cuda-20261218.json`, and the generate-only resource
+receipts dated 18 December 2026. The published `internvl2-1b-q8_0.gguf` (1.005 GB) predates the
+vision/projector F16 rule and stores vision matrices as Q8_0; the published
+`internvl2-1b-q4_k.gguf` (758 MB) stores 896-wide decoder rows as Q4_0 and only `ffn_down` as
+Q4_K. Neither published artifact is republished or repinned by this work.
+
+| File / policy | Precision | Size | Token IDs vs original F32 (fresh pages, erf) | Final-logit cosine min | Known divergences | Status |
+|---|---|---:|---|---|---|---|
+| F16 `internvl2-1b-f16.gguf` | F16 matrices, F32 embeds/head | 2.426 GB | 2/2 exact (`legacy`, `vision_attn`, `full`) | 1.000000 strict full | `legacy` misses strict stage cosine; `vision_attn`/`full` clear it | recommended |
+| `internvl2_q8_lmhead_v1` (source-side, selected, from F32) | vision F16 (4-D `patch_embed` F32), decoder/embedding Q8_0, LM head F16 | 1.420 GB | CPU/CUDA/Vulkan strict `full` 2/2; CUDA legacy 2/2; CPU/Vulkan legacy 1/2 | 0.999686 / 0.999714 | strict full clears two-page decoded near-tie; quantized residual remains (worst decoder-layer cos 0.996765/0.997288); CPU/Vulkan legacy change `simple_table` token 67 (CER 0.0272) | experimental |
+| `internvl2_q8_v1` (source-side, earlier Q8-head candidate) | vision F16 (4-D `patch_embed` F32), decoder/embedding/LM head Q8_0 | 1.293 GB | CUDA legacy 2/2; strict `full` 1/2 (`simple_form` token 34) | 0.999661 / 0.999700 | superseded by `internvl2_q8_lmhead_v1`; near-tie flip `simple_form` CER 0.2934 under strict full on all three backends | experimental |
+| `internvl2_compact_v1` (source-side, from F16) | vision F16, Q8_0 attention/embed/head/gate/up, Q6_K `ffn_down`; no Q4_K tensor | 1.267 GB | CPU/CUDA/Vulkan strict `full` 2/2; legacy/`vision_attn` fail at least one page per backend | 0.999149 / 0.998906 | strict full only; worst decoder layer cos 0.986023; legacy stopped early on `simple_table` on all three backends; `vision_attn` failed CUDA both pages | experimental |
+| True Q4_K `ffn_down` recipes, including calibrated imatrix (tested, not selected) | Q4_K `ffn_down` + 896-wide fallback | 0.901–1.368 GB | 0/2 | logits cosine 0.993/0.991 with imatrix, but worse decoded output | early EOS/text loss without imatrix; CER 0.431/0.424 with imatrix; rejected |
+
+InternVL2-1B decoder hidden width is 896, not divisible by the K-quant 256-column super-block,
+so `attn_*`, `ffn_gate/up` and LM head cannot use Q4_K and fall back to Q4_0; a true Q4_K
+`ffn_down` was not accurate enough. On CUDA T4, strict `full` quantized products cost ~4×
+decode time versus legacy (Q8 `simple_form` 24.16 vs 5.11 ms/token, ~0.57 GiB extra GPU memory);
+on Vulkan T4, strict `full` adds only ~25 MiB peak GPU memory and ~0.5 s prefill
+over legacy with similar decode time. For F16, Vulkan `vision_attn` clears strict
+`cos_min < 0.999` and decodes both pages exactly, while `full` has the smallest hidden-state
+absolute error; for quantized policies `full` is required for strict decoded parity
+(`vision_attn` still misses strict stage cosine and fails at least one page on CUDA).
+
+Six-page CUDA strict-full CLI panel against the pinned page ground truth (recovered
+upstream/old-Q4 reference columns): selected Q8 LM-head mean CER 0.1145 (exact vs recovered
+upstream on `en_prose.png`, the English form and `table.png`; pages 7.3–17.7 s), earlier
+Q8-head 0.1132, compact 0.1066, versus recovered upstream 0.1241 and old Q4_K 0.3995. Compact
+is lowest on the three German pages; the LM-head Q8's gain is strict decoded parity on
+`simple_form`. See the
+[Q8 LM-head panel score](tests/results/vlm-runtime-internvl2-q8-lmhead-panel-score-cuda-20261218.json)
+and [earlier panel score](tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json).
+Keep new recipes opt-in and unpublished.
 
 ## UltraBERT-Embed-150M
 
@@ -106,6 +150,12 @@ quantized files choose a different token at a single decode step (first differin
 activation quantization (the integer mat-vec quantizes the single-row activation to Q8_0 blocks),
 not the vision tower. The opt-in F32-activation decode A/B is still open.
 
+Physical Tesla T4 Vulkan A/B (19 December 2026, driver 580.82.07, EGL ICD): with
+CrispEmbed `6759193f3`, all three files produced 1024-token non-EOS garbage on the pinned
+`772cf744` baseline for German and formula (`formula` CER 81.6/84.8/105.5 against the prior
+CUDA F16 reference text), while `e2ce8d48` decoded the formula exactly for all three (22
+tokens, EOS, CER 0) and valid German to EOS (403/404 tokens). [Receipt](tests/results/vlm-runtime-unified-vulkan-ab-crispembed-20261219.json) [Details](unified-vulkan-ab.md)
+
 ## GOT-OCR2 (research licence)
 
 Receipts under `tests/results/got-ocr2-f16/`. Licence: Tongyi Qianwen RESEARCH LICENSE —
@@ -141,11 +191,21 @@ Receipts `tests/results/unlimited-ocr2/trial.json`, `verify-text-v2.json`,
 |---|---:|---|---|---|---|---|
 | F16 | 6,383 MiB | 4/4 exact vs original | byte-exact 4/4 | reference | none | recommended |
 | Q8_0 | 3,397 MiB | 2/4 exact; table@7, receipt@131/258 | text unchanged; one box coordinate off by 1-3 | 0.9739 CPU / 0.9555 CUDA | below the 0.97 Q8 bar on CUDA | caveat |
-| Q4_K_MIX (`unlimited_ocr2_q4k_shared8_v1`) | 2,188.6 MiB | 0/4 exact vs F16 (first divergence 30 / 10 / 28 / 4) | text equal to F16 with boxes stripped 4/4; boxes differ by up to 2 px; CER not measured | 0.9634 CPU / 0.9540 CUDA | layout box coordinates; real scans and Metal not measured | experimental |
+| `unlimited_ocr2_q8_shared16_vision16_v1` (source-side, not uploaded) | 3,817.1 MiB | tuning 1/4 exact vs F16 (paragraphs); table@7, receipt@131, german@4; real/held-out free decode IDs exact 3/8 CPU / 7/8 Vulkan | text equal to F16 with boxes stripped 4/4 tuning and 8/8 real/held-out (CPU and Vulkan); boxes ≤3 px tuning / ≤1 px real/held-out; EOS all | 0.9853 CPU / 0.9766 CUDA (current runtime) | box coordinates can differ; 5 real + 3 held-out pages validated; Metal not measured; published files unchanged | experimental |
+| Q4_K_MIX (`unlimited_ocr2_q4k_shared8_v1`) | 2,188.6 MiB | 0/4 exact vs F16 (first divergence 30 / 10 / 28 / 4) | text equal to F16 with boxes stripped 4/4; boxes differ by up to 2 px; CER not measured | **0.9320 CPU / 0.9291 CUDA** current default (F32 vision); historical 0.9634 / 0.9540 with `CRISPEMBED_UNLIMITED_OCR2_VISION_F32=0` | below the 0.94 Q4_K bar on both current-runtime devices; layout box coordinates; real scans and Metal not measured | experimental (caveat) |
 
 The 7 November republish embeds the 831 added tokenizer pieces in the GGUF metadata, so the F16/Q8_0
 whole-file SHAs differ from the earlier Hub commit while the tensor data hashes are identical. The
 older `unlimited-ocr2*` aliases stay pinned to the earlier commit.
+
+Physical Tesla T4 Vulkan A/B (19 December 2026, driver 580.82.07, EGL ICD) on `paragraphs` and
+`table`: `772cf744` and `e2ce8d48` produced identical token IDs and decoded text per precision.
+Q8_0-sh16 `paragraphs` was exact against the frozen reference (IDs and text); its `table`
+box-coordinate divergence remained at token 7 (body text equal, CER 0.0062). Q4_K_MIX body text
+was equal after stripping boxes on both pages (first raw divergence 30/10; raw CER
+0.0068/0.0021). Cross-arm forced-prefill logits min cosine was 0.993832/0.994121 (mean 0.9999,
+max abs 1.587/1.811). [Receipt](tests/results/vlm-runtime-unified-vulkan-ab-crispembed-20261219.json)
+[Details](unified-vulkan-ab.md)
 
 ## TeleOCR
 
@@ -172,6 +232,11 @@ Receipts `tests/results/mineru25/precision.json`, `tests/results/qwen2vl-q4k/min
 | `mineru25-pro-2604-f16.gguf` | recommended | 2.59 GB | 8/8 exact | not measured | none |
 | `mineru25-pro-2604-q8_0.gguf` | recommended | 1.92 GB | 8/8 exact | not measured | none |
 | `mineru25-pro-2604-q4_k-mix.gguf` | experimental | 0.77 GB | 6/8; `german` from 7, `layout-page` from 52 (CPU; 180 Metal, 48 CUDA) | CPU 0.9673, Metal 0.9602, CUDA 0.9611 | German masthead and "Infrafttreten"; one layout box coordinate `079`→`078` |
+
+A 19 December hosted CPU follow-up tested vision Q8_0/Q6_K variants with `r4`'s
+decoder; all cleared 0.94 but decoded 5-6/8 and none fixed `german@7` or `layout-page`
+(now @180); see [qwen2vl recipe notes](qwen2vl-q4k-recipes.md#vision-higher-mineru-follow-up--19-december-2026-negative).
+No policy or published file changed.
 
 Use F16 or Q8_0 when layout boxes and text must match exactly.
 

@@ -2,6 +2,7 @@ name: PP-OCRv6 original Paddle bootstrap
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '.github/workflows/ppocrv6-paddle-bootstrap.yml'
       - 'tools/ci-heavy/ppocrv6_paddle_*'
@@ -16,8 +17,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   source-controls:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -32,7 +38,7 @@ jobs:
         run: python tests/test_ppocrv6_paddle_bootstrap.py -v
 
   constructor-census:
-    if: github.event_name == 'workflow_dispatch'
+    if: "${{ (github.event_name == 'workflow_dispatch') && github.event.pull_request.draft != true }}"
     needs: source-controls
     runs-on: ubuntu-24.04
     timeout-minutes: 20

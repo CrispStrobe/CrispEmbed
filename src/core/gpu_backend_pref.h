@@ -62,12 +62,132 @@ inline bool ci_starts_with(const char * haystack, const char * needle) {
     return true;
 }
 
+// ---------------------------------------------------------------------------
+// GPU device ranking.
+//
+// A Vulkan build on a laptop with an Intel iGPU and an NVIDIA dGPU enumerates
+// "Vulkan0" = the iGPU and "Vulkan1" = the dGPU (RTX A1000 + Iris Xe, 14 Dec
+// 2026). The old preference loop took the first device whose name matched
+// "vulkan", so every engine ran on the iGPU. Candidates are now ranked:
+// discrete GPU (GGML_BACKEND_DEVICE_TYPE_GPU) before integrated (IGPU), then
+// most total device memory, then enumeration order. The Vulkan backend reports
+// shared-memory (UMA) devices as IGPU, so a large shared heap cannot outrank a
+// discrete card.
+//
+// CRISPEMBED_GPU_DEVICE overrides the ranking: a device name such as "Vulkan1"
+// or "CUDA0" (case-insensitive), or a zero-based index into the registered
+// GPU/iGPU devices in ggml enumeration order. An override that matches nothing
+// prints a warning and falls back to the ranking.
+namespace crispasr_gpu_pref {
+
+inline bool is_gpu_type(ggml_backend_dev_t dev) {
+    const enum ggml_backend_dev_type dt = ggml_backend_dev_type(dev);
+    return dt == GGML_BACKEND_DEVICE_TYPE_GPU || dt == GGML_BACKEND_DEVICE_TYPE_IGPU;
+}
+
+inline bool ci_equal(const char * a, const char * b) {
+    if (!a || !b) return false;
+    for (; *a && *b; ++a, ++b)
+        if (tolower((unsigned char)*a) != tolower((unsigned char)*b)) return false;
+    return *a == *b;
+}
+
+// Does the device belong to the preference? Matches the device name ("Vulkan1")
+// or its registry name ("Vulkan"); "metal" is already aliased to "mtl".
+inline bool matches_pref(ggml_backend_dev_t dev, const std::string & pref) {
+    if (pref.empty()) return true;
+    const char * name = ggml_backend_dev_name(dev);
+    if (name && ci_starts_with(name, pref.c_str())) return true;
+    ggml_backend_reg_t reg = ggml_backend_dev_backend_reg(dev);
+    const char * reg_name = reg ? ggml_backend_reg_name(reg) : nullptr;
+    return reg_name && ci_starts_with(reg_name, pref.c_str());
+}
+
+inline size_t total_memory(ggml_backend_dev_t dev) {
+    size_t free_mem = 0, total_mem = 0;
+    ggml_backend_dev_memory(dev, &free_mem, &total_mem);
+    return total_mem;
+}
+
+// Explicit CRISPEMBED_GPU_DEVICE choice, or nullptr.
+inline ggml_backend_dev_t override_device() {
+    const char * want = std::getenv("CRISPEMBED_GPU_DEVICE");
+    if (!want || !want[0]) return nullptr;
+    char * end = nullptr;
+    const long index = std::strtol(want, &end, 10);
+    const bool numeric = end && *end == '\0';
+    long seen = 0;
+    for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
+        ggml_backend_dev_t dev = ggml_backend_dev_get(i);
+        if (!is_gpu_type(dev)) continue;
+        if (numeric ? seen == index : ci_equal(ggml_backend_dev_name(dev), want)) return dev;
+        ++seen;
+    }
+    static std::once_flag warned;
+    std::call_once(warned, [want] {
+        fprintf(stderr, "crispembed: CRISPEMBED_GPU_DEVICE='%s' matches no GPU device; using the default ranking\n",
+                want);
+    });
+    return nullptr;
+}
+
+// Best GPU/iGPU device for the preference (empty = any kind), or nullptr.
+inline ggml_backend_dev_t best_device(const std::string & pref) {
+    if (ggml_backend_dev_t dev = override_device(); dev && matches_pref(dev, pref)) return dev;
+    // Memory is only queried to break a tie between devices of the same class:
+    // on CUDA the query creates a context on that device.
+    ggml_backend_dev_t best = nullptr;
+    int best_class = -1;
+    size_t best_mem = 0;
+    bool best_mem_known = false;
+    for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
+        ggml_backend_dev_t dev = ggml_backend_dev_get(i);
+        if (!is_gpu_type(dev) || !matches_pref(dev, pref)) continue;
+        const int cls = ggml_backend_dev_type(dev) == GGML_BACKEND_DEVICE_TYPE_GPU ? 1 : 0;
+        if (cls < best_class) continue;
+        if (cls == best_class) {
+            if (!best_mem_known) {
+                best_mem = total_memory(best);
+                best_mem_known = true;
+            }
+            const size_t mem = total_memory(dev);
+            if (mem <= best_mem) continue;
+            best_mem = mem;
+        } else {
+            best_mem_known = false;
+        }
+        best = dev;
+        best_class = cls;
+    }
+    return best;
+}
+
+inline void log_choice(ggml_backend_dev_t dev) {
+    static std::once_flag logged;
+    std::call_once(logged, [dev] {
+        fprintf(stderr, "crispembed: GPU device %s (%s, %s, %zu MiB)\n", ggml_backend_dev_name(dev),
+                ggml_backend_dev_description(dev),
+                ggml_backend_dev_type(dev) == GGML_BACKEND_DEVICE_TYPE_GPU ? "discrete" : "integrated",
+                total_memory(dev) >> 20);
+    });
+}
+
+// Preference with the "metal" -> "mtl" alias applied; "" when the preference
+// is unset. Returns false when the preference is "cpu".
+inline bool gpu_pref_for_ranking(std::string & pref) {
+    pref = crispasr_get_gpu_backend_pref();
+    if (!pref.empty() && pref.size() <= 3 && ci_starts_with("cpu", pref.c_str())) return false;
+    if (pref.size() >= 3 && ci_starts_with("metal", pref.c_str())) pref = "mtl";
+    return true;
+}
+
+} // namespace crispasr_gpu_pref
+
 // Drop-in replacement for ggml_backend_init_best().
-// If a gpu_backend preference is set, iterate registered devices and
-// pick the first GPU/iGPU device whose name starts with the preference
-// (e.g. "vulkan" matches "Vulkan0", "Vulkan1", …).
-// Falls back to ggml_backend_init_best() when no preference is set or
-// the preferred backend isn't found.
+// Picks the best-ranked GPU/iGPU device (see the ranking note above) among the
+// devices matching the gpu_backend preference ("vulkan" matches "Vulkan0",
+// "Vulkan1", …), or among all GPU devices when no preference is set. Falls
+// back to ggml_backend_init_best() when nothing matches or init fails.
 inline ggml_backend_t crispasr_init_gpu_backend() {
     std::string pref = crispasr_get_gpu_backend_pref();
 
@@ -114,44 +234,14 @@ inline ggml_backend_t crispasr_init_gpu_backend() {
     // natural `--gpu-backend metal` would never prefix-match. Alias it.
     if (pref.size() >= 3 && ci_starts_with("metal", pref.c_str())) pref = "mtl";
 
-    if (!pref.empty()) {
-        // Iterate all registered devices and find the first GPU whose
-        // name starts with the preference string.
-        for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
-            ggml_backend_dev_t dev = ggml_backend_dev_get(i);
-            enum ggml_backend_dev_type dt = ggml_backend_dev_type(dev);
-            if (dt != GGML_BACKEND_DEVICE_TYPE_GPU && dt != GGML_BACKEND_DEVICE_TYPE_IGPU) continue;
-            const char * dev_name = ggml_backend_dev_name(dev);
-            if (ci_starts_with(dev_name, pref.c_str())) {
-                ggml_backend_t result = ggml_backend_dev_init(dev, nullptr);
-                if (result) {
-                    fprintf(stderr, "%s: using preferred GPU backend: %s\n", __func__, dev_name);
-                    return result;
-                }
-                fprintf(stderr, "%s: preferred GPU device '%s' failed to init, trying fallback\n", __func__, dev_name);
-            }
+    if (ggml_backend_dev_t dev = crispasr_gpu_pref::best_device(pref)) {
+        ggml_backend_t result = ggml_backend_dev_init(dev, nullptr);
+        if (result) {
+            crispasr_gpu_pref::log_choice(dev);
+            return result;
         }
-
-        // Also try matching against the registry (backend library) name,
-        // e.g. the user writes "vulkan" and the registry name is "Vulkan".
-        for (size_t i = 0; i < ggml_backend_reg_count(); ++i) {
-            ggml_backend_reg_t reg = ggml_backend_reg_get(i);
-            const char * reg_name = ggml_backend_reg_name(reg);
-            if (!ci_starts_with(reg_name, pref.c_str())) continue;
-            // Found the registry — pick the first GPU device from it.
-            for (size_t j = 0; j < ggml_backend_reg_dev_count(reg); ++j) {
-                ggml_backend_dev_t dev = ggml_backend_reg_dev_get(reg, j);
-                enum ggml_backend_dev_type dt = ggml_backend_dev_type(dev);
-                if (dt != GGML_BACKEND_DEVICE_TYPE_GPU && dt != GGML_BACKEND_DEVICE_TYPE_IGPU) continue;
-                ggml_backend_t result = ggml_backend_dev_init(dev, nullptr);
-                if (result) {
-                    fprintf(stderr, "%s: using preferred GPU backend: %s (via registry '%s')\n", __func__,
-                            ggml_backend_dev_name(dev), reg_name);
-                    return result;
-                }
-            }
-        }
-
+        fprintf(stderr, "%s: GPU device '%s' failed to init, trying fallback\n", __func__, ggml_backend_dev_name(dev));
+    } else if (!pref.empty()) {
         fprintf(stderr,
                 "%s: WARNING: --gpu-backend '%s' requested but no matching "
                 "GPU device found, falling back to auto\n",
@@ -159,6 +249,21 @@ inline ggml_backend_t crispasr_init_gpu_backend() {
     }
 
     return ggml_backend_init_best();
+}
+
+// Is a discrete GPU (not an integrated one) of this kind the device that
+// crispasr_init_gpu_backend() would select? `prefix` matches the device name
+// ("CUDA", "Vulkan"). Engines use it for per-kind GPU defaults that were only
+// measured on discrete cards, so an iGPU never inherits them. Respects the
+// gpu_backend preference and CRISPEMBED_GPU_DEVICE; returns false under
+// `--gpu-backend cpu`. Enumerating devices does not create a backend.
+inline bool crispasr_discrete_gpu_selected(const char * prefix) {
+    std::string pref;
+    if (!crispasr_gpu_pref::gpu_pref_for_ranking(pref)) return false;
+    ggml_backend_dev_t dev = crispasr_gpu_pref::best_device(pref);
+    if (!dev || ggml_backend_dev_type(dev) != GGML_BACKEND_DEVICE_TYPE_GPU) return false;
+    const char * name = ggml_backend_dev_name(dev);
+    return name && ci_starts_with(name, prefix);
 }
 
 // Per-backend-kind defaults (CUDA audit 2026-11-01): is a GPU device of this
@@ -176,6 +281,13 @@ inline bool crispasr_gpu_device_kind_present(const char * prefix) {
         if (n && ci_starts_with(n, prefix)) return true;
     }
     return false;
+}
+
+// Per-kind GPU default shared by the engines whose CPU-vs-GPU A/B passed on
+// both CUDA and a discrete Vulkan GPU: the selected device is a CUDA device or
+// a discrete Vulkan GPU. Integrated Vulkan GPUs and Metal keep the CPU default.
+inline bool crispasr_discrete_gpu_present() {
+    return crispasr_gpu_device_kind_present("CUDA") || crispasr_discrete_gpu_selected("Vulkan");
 }
 
 // ---------------------------------------------------------------------------

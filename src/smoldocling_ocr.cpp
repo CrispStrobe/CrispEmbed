@@ -15,12 +15,14 @@
 // SMOLDOCLING_FORCE_CPU=1 restores the historical all-CPU engine.
 
 #include "smoldocling_ocr.h"
+#include "core/sched_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "core/gpu_backend_pref.h"
 #include "core/vlm_attention.h"
 #include "ggml-cpu.h"
 #include "core/env_gate.h"
+#include "core/generation_bounds.h"
 
 #include <algorithm>
 #include <chrono>
@@ -463,7 +465,7 @@ static void sd_vision_forward(smoldocling_context * ctx, const float * image, in
         const int n_vis_be = ctx->gpu_backend ? 2 : 1;
         ggml_backend_sched_t pe_sched = ggml_backend_sched_new(vis_be, nullptr, n_vis_be, 16, false, false);
         ggml_backend_sched_reset(pe_sched);
-        if (!ggml_backend_sched_alloc_graph(pe_sched, egf)) {
+        if (!core_sched::alloc_graph(pe_sched, egf, "smoldocling")) {
             fprintf(stderr, "smoldocling: patch_embed graph alloc failed\n");
             ggml_backend_sched_free(pe_sched);
             ggml_free(eg);
@@ -872,7 +874,7 @@ static bool sd_run_llm_body(smoldocling_context * ctx, const float * embeds, int
         V_cache = ggml_permute(g, V_cache, 0, 2, 1, 3);
 
         ggml_tensor * attn = ggml_flash_attn_ext(g, Q, K_cache, V_cache, causal_mask, scale, 0.0f, 0.0f);
-        ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32);
+        ggml_prec_set_acc(attn, GGML_PREC_F32);
         // Output: [hd, n_heads, T] → [D, T]
         attn = ggml_reshape_2d(g, attn, D, T);
 
@@ -897,7 +899,7 @@ static bool sd_run_llm_body(smoldocling_context * ctx, const float * embeds, int
 
     // Allocate and compute
     ggml_backend_sched_reset(ctx->llm_sched);
-    if (!ggml_backend_sched_alloc_graph(ctx->llm_sched, gf)) {
+    if (!core_sched::alloc_graph(ctx->llm_sched, gf, "smoldocling")) {
         fprintf(stderr, "smoldocling: LLM graph alloc failed\n");
         ggml_free(g);
         return false;
@@ -1422,6 +1424,7 @@ const char * smoldocling_recognize_raw(smoldocling_context * ctx, const uint8_t 
     const int eou_id = 49279; // <end_of_utterance>
 
     auto t_decode_start = std::chrono::steady_clock::now();
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < ctx->max_tokens; step++) {
         auto t_step = std::chrono::steady_clock::now();
 
@@ -1435,6 +1438,10 @@ const char * smoldocling_recognize_raw(smoldocling_context * ctx, const uint8_t 
 
         if (best_id == eos_id || best_id == eou_id) break;
         output_ids.push_back(best_id);
+        if (repeat_guard.push(best_id)) {
+            core_decode::report_repetition_stop("smoldocling", repeat_guard, (int)output_ids.size());
+            break;
+        }
 
         const float * next_emb = embed_w + (size_t)best_id * D;
 

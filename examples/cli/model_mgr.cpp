@@ -14,6 +14,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
+#include <mutex>
+#include <set>
 #include <cctype>
 #include <string>
 #include <vector>
@@ -1428,19 +1430,22 @@ static const ModelEntry k_registry[] = {
       "PP-OCRv6 medium CTC recognizer (F32 backbone, head-only Q8)", "63 MB", "apache-2.0",
       "https://huggingface.co/cstr/PP-OCRv6_medium_rec-GGUF", "latin+cjk+kana+greek" },
 
-    // EasyOCR CRNN recognizers and the PP-LCNet line-orientation classifier are
-    // produced locally by models/convert-easyocr-to-gguf.py and
-    // models/convert-pplcnet-orientation-to-gguf.py; no GGUF is published yet,
-    // so these entries name the artifact for --ocr-rec/--ocr-cls resolution
-    // without promising a download (same pattern as mixtex-zhen).
+    // EasyOCR CRNN recognizers are produced locally by
+    // models/convert-easyocr-to-gguf.py; no GGUF is published yet, so these
+    // entries name the artifact for --ocr-rec resolution without promising a
+    // download (same pattern as mixtex-zhen).
     { "easyocr-english-g2", "easyocr-english-g2-f16.gguf", "",
       "EasyOCR English Gen2 CRNN recognizer (local conversion)", "16 MB", "apache-2.0",
       "https://github.com/JaidedAI/EasyOCR" },
     { "easyocr-latin-g2", "easyocr-latin-g2-f16.gguf", "", "EasyOCR Latin Gen2 CRNN recognizer (local conversion)",
       "16 MB", "apache-2.0", "https://github.com/JaidedAI/EasyOCR" },
-    { "pplcnet-textline-ori", "PP-LCNet_x1_0_textline_ori-f16.gguf", "",
-      "PP-LCNet x1.0 text-line 0/180 orientation classifier (local conversion)", "13 MB", "apache-2.0",
-      "https://github.com/PaddlePaddle/PaddleOCR" },
+    // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
+    // @cd237a44 via models/convert-pplcnet-orientation-to-gguf.py, checked
+    // against Paddle's predictor by tools/ci-heavy/pplcnet_orientation.sh.
+    { "pplcnet-textline-ori", "PP-LCNet_x1_0_textline_ori-f16.gguf",
+      "https://huggingface.co/cstr/PP-LCNet_x1_0_textline_ori-GGUF/resolve/main/PP-LCNet_x1_0_textline_ori-f16.gguf",
+      "PP-LCNet x1.0 text-line 0/180 orientation classifier (F16 pointwise, F32 BN/depthwise/head)", "4.7 MB",
+      "apache-2.0", "https://huggingface.co/cstr/PP-LCNet_x1_0_textline_ori-GGUF" },
 
     { "surya-det", "surya-det-f16.gguf", "https://huggingface.co/cstr/surya-det-GGUF/resolve/main/surya-det-f16.gguf",
       "surya-ocr-2 text detection (EfficientViT segformer, 38M, 91 langs)", "73 MB", "openrail-m",
@@ -1638,9 +1643,15 @@ static const ModelEntry k_registry[] = {
       "InternVL2.5-2B VLM OCR (InternViT-300M + InternLM2.5-1.8B, EN+DE, OCRBench ~830)", "1400 MB", "mit",
       "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
 
-    { "internvl2-1b", "internvl2-1b-q4_k.gguf",
+    { "internvl2-1b", "internvl2-1b-q8_0.gguf",
+      "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1/"
+      "internvl2-1b-q8_0.gguf",
+      "InternVL2-1B VLM OCR (InternViT-300M + Qwen2-0.5B, Q8_0)", "1005 MB", "mit",
+      "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF" },
+
+    { "internvl2-1b-q4_k", "internvl2-1b-q4_k.gguf",
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/main/internvl2-1b-q4_k.gguf",
-      "InternVL2-1B VLM OCR (InternViT-300M + Qwen2-0.5B, 0.9B, edge/WASM, OCRBench 779)", "600 MB", "mit",
+      "InternVL2-1B VLM OCR (Q4_K, smaller model for memory-constrained deployments)", "758 MB", "mit",
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF" },
 
     { "glm-ocr", "glm-ocr-q8_0.gguf",
@@ -2048,6 +2059,15 @@ static const ModelEntry k_registry[] = {
       "https://huggingface.co/cstr/paddleocr-vl-1.6-GGUF/resolve/main/paddleocr-vl-1.6-q4_k.gguf",
       "PaddleOCR-VL 1.6 NaViT+ERNIE-4.5 SOTA Q4_K 109-lang OCR", "1.3 GB", "apache-2.0",
       "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6" },
+
+    // PaddleOCR-VL-1.8 (same 0.9B recognizer, new weights). F16 converted with the
+    // upstream-1.5 runtime profile: token-ID exact vs the original remote code on all
+    // five suite cases (docs/paddleocr-vl.md). Immutable Hub commit.
+    { "paddleocr-vl-1.8", "paddleocr-vl-1.8-f16.gguf",
+      "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF/resolve/b922e8c1af97c449479d30786096c5d1362b0c13/"
+      "paddleocr-vl-1.8-f16.gguf",
+      "PaddleOCR-VL 1.8 NaViT+ERNIE-4.5 109-lang OCR (F16, original-parity profile)", "2.39 GB", "apache-2.0",
+      "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF" },
 
     // General-purpose masked encoder; raw features + tied LM head, no trained
     // retrieval projection or query/document prefixes.
@@ -2655,6 +2675,66 @@ bool accept_biometric_use(const char * model_label, bool accepted_flag) {
 
 static bool license_accepted(const char * spdx, const std::string & accepted_arg, bool allow_blanket_arg) {
     return core_license::accepted(spdx, accepted_arg, allow_blanket_arg, core_env::value("CRISPEMBED_ACCEPT_LICENSE"));
+}
+
+// ── Load-time licence check for embedders, rerankers and GLiNER ─────────────
+// Same acceptance rule as the restricted OCR engines (core/license_gate.h):
+// crispembed_accept_model_license(tag) or the per-licence variable. Download
+// acceptance (--accept-license, CRISPEMBED_ACCEPT_LICENSE) does not count.
+// These loaders refused nothing before, so for one release an unacknowledged
+// load only warns; CRISPEMBED_ENFORCE_LICENSE_GATE=1 refuses it already.
+
+static const char * license_notice(const std::string & spdx) {
+    if (spdx.rfind("cc-by-nc", 0) == 0) return "non-commercial use only";
+    if (spdx == "gemma") return "Gemma Terms of Use and Prohibited Use Policy";
+    if (spdx == "lfm1.0") return "LFM Open License v1.0";
+    return nullptr;
+}
+
+// Warn once per licence tag per process, not on every load.
+static bool first_load_warning(const std::string & spdx) {
+    static std::mutex mutex;
+    static std::set<std::string> warned;
+    std::lock_guard<std::mutex> lock(mutex);
+    return warned.insert(spdx).second;
+}
+
+bool require_license_for_load(const char * path, const char * gguf_license, const char * what) {
+    if (!path || !*path) return true;
+    const std::string base = std::filesystem::path(path).filename().string();
+
+    // A registry entry, matched by file name, is authoritative; otherwise a
+    // restricted general.license in the file itself decides.
+    const ModelEntry * entry = nullptr;
+    for (const ModelEntry * e = k_registry; e->name; e++) {
+        if (base == e->filename) {
+            entry = e;
+            break;
+        }
+    }
+    std::string spdx;
+    if (entry) {
+        if (license_requires_acceptance(entry->license)) spdx = entry->license;
+    } else if (gguf_license && *gguf_license) {
+        for (const char * c = gguf_license; *c; ++c) spdx.push_back((char)std::tolower((unsigned char)*c));
+        // "other" is too vague to name a licence the caller could accept.
+        if (spdx == "other" || !license_requires_acceptance(spdx.c_str())) spdx.clear();
+    }
+    if (spdx.empty() || core_license::load_accepted(spdx.c_str())) return true;
+
+    std::string label = what && *what ? what : "this model";
+    if (entry) label += std::string(" (") + entry->name + ")";
+    const char * notice = license_notice(spdx);
+    if (core_env::on("CRISPEMBED_ENFORCE_LICENSE_GATE"))
+        return core_license::require_load(spdx.c_str(), label.c_str(), notice);
+
+    if (first_load_warning(spdx)) {
+        fprintf(stderr,
+                "warning: %s. Loading continues in this release; a later release will refuse it, as "
+                "CRISPEMBED_ENFORCE_LICENSE_GATE=1 does now.\n",
+                core_license::refusal_message(spdx.c_str(), label.c_str(), notice).c_str());
+    }
+    return true;
 }
 
 // Install an entry's companion file (an mmproj vision tower, say) next to the

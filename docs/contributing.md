@@ -730,22 +730,46 @@ the [selector](ci-selection.md) (`tools/ci_selection.py`):
 | --- | --- |
 | Markdown, `docs/**`, `tests/results/**`, other workflows, `tools/ci-heavy/**`, `tools/kaggle/**`, `models/**` | none (no run; consumed receipts/contracts are re-included) |
 | Other Python tooling (`tools/*.py`, `tests/*.py`) | selector + result only |
-| Engine/CLI/test C++ (`src/` outside `src/core/`, `examples/`, `tests/*.cpp`) | Linux build + model-free tests, Windows MSVC build; macOS too if the file has `__APPLE__`/Metal compile markers |
+| Engine/CLI/test C++ (`src/` outside `src/core/`, `examples/`, `tests/*.cpp`) | **PR baseline**: Linux build + smoke + model-free tests (incl. the Rust/Dart Marker consumers), Windows MSVC build; macOS too if the file has `__APPLE__`/Metal compile markers |
+| `src/core/` | baseline + sibling-crispasr (+ macOS for Apple/Metal-marked files, + inpaint contracts for the core files they pin) |
+| `CMakeLists.txt`, `cmake/` whose changed lines name no platform/backend | baseline + sibling-crispasr + Rust crate |
+| `CMakeLists.txt`, `cmake/` changed lines naming Metal/Vulkan/CUDA/BLAS/Apple/iOS/Android/Emscripten/WASM/`GGML_*`/shared-lib options | everything |
+| `src/crispembed.cpp` | baseline + Rust crate |
+| Selector code, `build.yml` itself | baseline |
+| `python/**` | Linux build + model-free tests (installed wheel, Marker lifecycle) |
+| `flutter/**` | three desktops + Android x3 + iOS + Flutter bundle |
 | Inpaint Python/native, WASM wrappers, Rust crates | their own lanes only (unchanged) |
-| `CMakeLists.txt`, `cmake/`, `ggml`, `src/core/`, `src/crispembed.{h,cpp}` (C ABI), selector code, unknown paths | everything: 3 desktops, sibling-crispasr, Android x3, iOS, Flutter bundle, both WASM, Rust, inpaint x3 |
+| `ggml`, `.gitmodules`, `VERSION`, licenses, `src/crispembed.h` (public C header), compiler cache, unknown paths | everything: 3 desktops, sibling-crispasr, Android x3, iOS, Flutter bundle, both WASM, Rust, inpaint |
+| PR labelled `ci:full` | everything |
 | Push to `main` with any compiled change | everything (merged-source proof before a tag) |
 | Push to `main` with docs/evidence/tooling only | nothing beyond the PR rules above |
 | `workflow_dispatch` | everything in the dispatched workflow |
 
-Want the full matrix on a PR? Dispatch the workflow on the branch:
-`gh workflow run build.yml --ref <branch>`. Preview routing locally with
-`python3 tools/ci_selection.py classify <paths...>`.
+**Want the full matrix on a PR?** Add the `ci:full` label. The five ordinary
+workflows rerun at once with every lane selected, and every later push to the
+PR keeps the full matrix until the label is removed. Use it for backend, GPU,
+mobile, WASM or packaging work the baseline does not build, and before a
+release-relevant merge. Other labels never start or cancel a run. Dispatching a
+workflow on the branch (`gh workflow run build.yml --ref <branch>`) still works
+too. Preview routing locally with
+`python3 tools/ci_selection.py classify <paths...>` (add `--event push` for
+what the merge to `main` will run).
+
+**Model and contract workflows on PRs.** Path-filtered model, contract and
+evidence workflows (`controls`, `qwen35-decoded-audit`, `lfm2-arithmetic`,
+`quantize-overrides`, `ocr-render`, ...) run on a PR only for their own model
+sources, fixtures and pins. Shared build inputs (`CMakeLists.txt`, `ggml`,
+`cmake/`, `src/core/**`, `include/**`) start them on the push to `main` only.
+`tests/test_ci_selection.py` checks that no such workflow lists those globs for
+PRs and that every PR path pattern of a workflow is also a `main` push pattern,
+so nothing kept off PRs leaves CI.
 
 **Safety nets.** `tests/test_ci_selection.py` (run by every selector job)
 recomputes the import/read closure of every Python script the ordinary lanes
-run and fails if a dependency would route away from its lane, and checks that
-every tracked file the workflow filter drops selects no lane. Unknown paths
-still fail closed to full CI.
+run and fails if a dependency would route away from its lane, checks that
+every tracked file the workflow filter drops selects no lane, and checks that
+for every tracked file the PR lanes are a subset of the `main` push lanes.
+Unknown paths still fail closed to full CI.
 
 **Required checks.** `main` has no branch protection today. The workflow-level
 filter means a docs-only PR shows no `Build result` check at all. If you make
@@ -794,3 +818,21 @@ The repository has well over a hundred workflows; keep the Actions queue short.
   workflow file. Do not move a workflow whose path or blob is pinned by a protocol,
   receipt or guard test. Docs-only pushes start cheap selection/result checks;
   their expensive Build and WASM jobs remain skipped.
+- **Keep path-filtered macOS legs off pull requests.** macOS runners are the
+  scarce resource: the account gets only a few concurrent macOS jobs, shared
+  by every repository it owns, while Linux and Windows jobs start much sooner.
+  A macOS leg on a PR therefore sat queued for hours (one waited 11 h) and was
+  usually cancelled, still queued, by the PR's next push. Contract workflows
+  whose matrix only re-runs portable checks on macOS build it per event:
+
+  ```yaml
+  os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
+  ```
+
+  (`qwen35-decoded-audit`, `inpaint-cli` contracts, `arabic-morph`,
+  `worksheet-cleanup`, `spacy-linux-package`). macOS still runs on the merge to
+  `main` and on `workflow_dispatch`, so dispatch the workflow on the branch when
+  a PR changes Apple-specific behaviour. The selector-driven Build macOS lane
+  and the macOS clang-format check in `lint.yml` are unchanged: the first is
+  already selected only for Apple/Metal-marked or shared sources, and the
+  second needs the macOS build of clang-format.

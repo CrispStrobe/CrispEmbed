@@ -21,7 +21,9 @@ Android, and in the browser.
 > MiniCPM-OCR, TeleOCR, MinerU2.5-Pro, OXR-1.0, OvisOCR2), MoEdernColBERT, Josev-2B
 > SystemOne and the inpainting engines each need an environment gate (and some a
 > license acknowledgement). They are listed in the tables below; every gate is in
-> [docs/environment-variables.md](docs/environment-variables.md).
+> [docs/environment-variables.md](docs/environment-variables.md). See
+> [Document-VLM qualification status](#document-vlm-qualification-status-20-december-2026)
+> for measured page quality, promotion readiness and remaining evidence gaps.
 
 ---
 
@@ -67,6 +69,7 @@ cmake -S . -B build && cmake --build build -j        # macOS: ./build-macos.sh (
 
 # OCR / document AI (engine auto-detected from GGUF metadata)
 ./build/crispembed -m ppformulanet-l  --ocr formula.png       # math → LaTeX
+./build/crispembed -m paddleocr-vl-1.8 --ocr document.png     # general page VLM (published F16)
 ./build/crispembed -m flova           --ocr score.png         # music → LilyPond
 ./build/crispembed -m transcoda       --ocr page.png          # full-page score → **kern
 ./build/crispembed -m qwen3vl-2b      --ocr document.png      # VLM document OCR
@@ -180,9 +183,13 @@ silently swallowed as input text.
   parts become the per-request prompt. Remote/file URLs, streaming, `n>1` and
   tools are rejected rather than ignored. `usage.completion_tokens` is the
   observed decode steps, and `prompt_tokens` is 0 because the OCR ABI doesn't
-  expose it. `finish_reason` is `length` only when the decode used the whole
-  active cap. Decoded images are limited to `CRISPEMBED_SERVER_MAX_IMAGE_BYTES`
-  (default 64 MiB).
+  expose it. The scalar route estimates `finish_reason` from the cap and
+  reports `crispembed.eos_verified=false`. Encoded image files are limited to
+  `CRISPEMBED_SERVER_MAX_IMAGE_BYTES` (default 64 MiB).
+- [PaddleOCR-VL continuous batching](docs/paddle-server.md) is opt-in. Set
+  `CRISPEMBED_SERVER_PADDLE_BATCH=1` and `CRISPEMBED_PADDLE_BATCH=1` with a
+  supported `--ocr` model for shared decoding, request-local prompts and
+  verified terminal IDs. The OpenAI-shaped endpoint stays separately gated.
 - Send `Content-Type: application/json`. Without it, curl's `-d` default
   (`application/x-www-form-urlencoded`) is capped at 8 KiB and returns 413,
   which a page image or a large batch will hit.
@@ -438,19 +445,49 @@ unified `crispembed_ocr_model_*` C API. Available through CLI (`--ocr`), server
 | **Flova/omr_transformer** | DonutSwin + mBART-4L | 143M | Handwritten/whiteboard music → LilyPond | Apache-2.0 |
 | **Transcoda-59M** | ConvNeXt-V2 + 8L RoPE cross-attn | 59M | Zero-shot full-page score → Humdrum `**kern` (real-scan SOTA) | CC-BY-4.0 |
 | **GOT-OCR2** | SAM ViT-B + Qwen1.5-0.5B | 0.7B | Doc OCR (text+LaTeX+tables); `got-ocr2` / `got-ocr2-f16` (F16-r2, token-exact vs the original pipeline) / `got-ocr2-q8_0-experimental` / `got-ocr2-q8-q4k-mix-experimental` (gold-corpus CER on par with F16, not token-exact) / `got-ocr2-q4_k-experimental` (superseded); needs `CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE=1` | Tongyi Qianwen Research (non-commercial) |
-| **GLM-OCR** | CogViT + GLM-0.5B | 0.9B | Doc OCR (OmniDocBench #1, 8 langs) | MIT |
-| **InternVL2 / 2.5** | InternViT + Qwen2/InternLM2.5 | 0.9–2.1B | Edge/WASM & EN+DE VLM OCR | MIT |
-| **Qwen2.5-VL / Qwen3-VL** | ViT (+DeepStack) + Qwen LLM | 2.4–3.6B | General/multilingual VLM OCR | Apache-2.0 |
+| **PaddleOCR-VL 1.8** | NaViT/SigLIP + ERNIE-4.5 | 0.9B | General doc OCR, 109 languages; published `paddleocr-vl-1.8` F16 (2.39 GB); original parity 5/5 fixtures; **0.82% mean / 2.27% max CER on the shared six-page panel** — promotion-ready | Apache-2.0 |
+| **GLM-OCR** | CogViT + GLM-0.5B | 0.9B | Clean-page doc OCR (8 langs); shared panel mean 1.85% CER, exact English prose/table; forms/degraded scans remain experimental-only | MIT |
+| **InternVL2 / 2.5** | InternViT + Qwen2/InternLM2.5 | 0.9–2.1B | Edge/WASM & EN+DE VLM OCR; 1B alias defaults to Q8_0 (six-page mean 11.43% CER) — not general-OCR promotion-ready | MIT |
+| **Qwen2.5-VL / Qwen3-VL** | ViT (+DeepStack) + Qwen LLM | 2.4–3.6B | General/multilingual VLM OCR; Qwen3-VL-2B Q4_K is 3.37% mean CER and fails forms/degraded/table >3% | Apache-2.0 |
 | **[TeleOCR (experimental CPU)](docs/teleocr.md)** | Windowed ViT + QK-normalized Qwen decoder | 1.26B | Default-off (`CRISPEMBED_TELEOCR=1` + `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`); `teleocr-f16` / `-q8_0` / `-q4_k-m` / `-q4_k-mix` | Qwen Research (non-commercial, vision tower lineage); see [provenance](docs/teleocr-license.md) |
 | **[MinerU2.5-Pro-2604 (experimental)](docs/mineru25-pro.md)** | Qwen2-VL graph | 1.2B | Document parsing; `CRISPEMBED_MINERU25_PRO=1`; `mineru25-pro-f16` / `-q8_0` / `-q4_k-mix`; token-exact vs the original on the 8-case protocol | Apache-2.0 |
 | **[OXR-1.0 (experimental)](docs/oxr.md)** | SigLIP2-NaViT + Qwen3 | — | Document OCR + native D-FINE layout; `CRISPEMBED_OXR=1` + `CRISPEMBED_ACCEPT_OXR_LICENSE=1`, download with `--accept-license oxr`; `oxr-1.0-f16` / `-q8_0` / `-q4_k-head`, `oxr-1.0-dfine-layout` | OXR License (extra terms) |
-| **[OvisOCR2 (experimental)](docs/ovisocr2.md)** | Qwen3.5-OCR format 2 | 853M | CPU, ≤1024 patches, three gates; `ovisocr2-f16` (quantized candidates rejected) | Apache-2.0 |
+| **[OvisOCR2 (experimental)](docs/ovisocr2.md)** | Qwen3.5-OCR format 2 | 853M | Qualified CPU **region/crop** profile at ≤1024 patches (three gates; `ovisocr2-f16`; quantized candidates rejected); full-page fitting fails the 3% gate on forms/degraded scans | Apache-2.0 |
+| **LightOnOCR-2 1B** | Pixtral ViT + Qwen3 | 1B | Compact clean-page doc OCR; `lightonocr` Q4_K (622 MB) scores ≤1.6% on clean prose/table but fails degraded scans and needs >1024 tokens for the form — not yet promotion-ready | Apache-2.0 |
 | **DeepSeek-OCR-2 / Unlimited-OCR** | dual ViT + DeepSeek-V2 MoE | 3–3.3B | Full-page doc OCR + layout grounding | Apache-2.0 / MIT |
 | **Unlimited-OCR-2 (experimental)** | SAM + CLIP + DeepSeek-V2 MoE, page-2D RoPE + DASH attention | 3B-class | Default-off (`CRISPEMBED_UNLIMITED_OCR2=1`); registry `unlimited-ocr2` (F16) / `unlimited-ocr2-q8` / `unlimited-ocr2-q8_0-experimental` (Q8_0 + F16 shared experts, ≥ 0.97 on CPU and CUDA); F32 vision products by default, automatic F16 fallback when RAM is short (`CRISPEMBED_UNLIMITED_OCR2_LOW_MEMORY`); [spec](docs/unlimited-ocr2-inference-spec.md) | MIT |
-| **MiniCPM-OCR 1.0 (experimental)** | SigLIP + MiniCPM resampler + Qwen3.5 decoder | 1.3B | Default-off (`CRISPEMBED_MINICPM_OCR=1` + `CRISPEMBED_QWEN35_OCR=1`); registry `minicpm-ocr` (F16) / `minicpm-ocr-q8` (Q8_0); engine 23; graph decoder + F32 vision by default (6.2x the old path, token-identical on 20 real pages), low-memory fallback `CRISPEMBED_MINICPM_OCR_LOW_MEMORY`; [spec](docs/minicpm-ocr-inference-spec.md) | Apache-2.0 |
+| **MiniCPM-OCR 1.0 (experimental)** | SigLIP + MiniCPM resampler + Qwen3.5 decoder | 1.3B | Default-off (`CRISPEMBED_MINICPM_OCR=1` + `CRISPEMBED_QWEN35_OCR=1`; Q8_0 also needs `CRISPEMBED_QWEN35_QUANT=1`); registry `minicpm-ocr` (F16) / `minicpm-ocr-q8` (Q8_0); engine 23; graph decoder + F32 vision by default (6.2x the old path, token-identical on 20 real pages), low-memory fallback `CRISPEMBED_MINICPM_OCR_LOW_MEMORY`; [spec](docs/minicpm-ocr-inference-spec.md) | Apache-2.0 |
 | **jina-ocr-v1** | SAM + CLIP-L + DeepSeek-V2 MoE (Unlimited-OCR engine) | 3.4B (570M active) | Doc OCR → Markdown; text exact vs transformers | CC BY-NC 4.0 |
 | **Qari-OCR** | Qwen2-VL-2B + LoRA | 2B | Arabic OCR with diacritics | Apache-2.0 |
 | **LFM2.5-VL** | SigLIP2 NaFlex 400M + LFM2 hybrid conv/attn 3B | 3.4B | Doc OCR (VLM); needs `CRISPEMBED_ACCEPT_LFM_LICENSE=1` | LFM-1.0 (revenue-capped) |
+
+### Document-VLM qualification status (20 December 2026)
+
+The frozen six-page CPU panel in [tests/results/vlm-runtime-panel-20261220.json](tests/results/vlm-runtime-panel-20261220.json)
+uses a portable Kaggle CPU build (`GGML_NATIVE=OFF`, `CRISPEMBED_NATIVE=OFF`, 4 threads,
+1,024-token cap, 4 vCPU) on two rendered prose pages, three CC0 real scans (antiqua prose,
+degraded Fraktur, historical form) and one synthetic invoice table. CER uses the same
+normalization as the earlier shared panel; the GLM-OCR control reproduces all six earlier
+scores exactly. The 3% threshold below is the per-document-class rule in
+[PLAN.md](PLAN.md#compact-ocr-support-and-quality-gates), not a mixed-page average, and
+these are development pages rather than a hidden benchmark. No runtime default, alias,
+published artifact or app pin changed with this table.
+
+| Model / artifact | Measured evidence | Promotion recommendation | Still needed |
+|---|---|---|---|
+| **PaddleOCR-VL 1.8 F16** (`paddleocr-vl-1.8`, 2.39 GB) | Original parity exact on 5/5 fixtures (F32/F16) and plain-greedy long pages; new panel **0.82% mean / 2.27% max CER**: German prose 0, English prose 0, real Kafka 0.70%, degraded Fraktur 2.27%, English form 1.93%, table 0; 121.6 s/page CPU. | **Promote as the general page-OCR VLM** (CPU evidence clears the 3% gate on every panel page); owner sign-off for standard guidance/default routing. | GPU/CUDA/Vulkan/Metal quality/timing and a broader independent real-scan/benchmark corpus before claiming a universal default. |
+| **GLM-OCR Q8_0** (`glm-ocr`) | Panel mean **1.85%** (German prose 0.12%, English prose 0, Kafka 1.05%, table 0), but form 3.54% and degraded scan 6.39% exceed 3%. | **Promote for clean page text/tables** (already the standard alias); keep forms and degraded scans experimental-only. | Forms/degraded evidence below 3% (higher precision, preprocessing or prompt) before a broad general claim; Q4_K remains unqualified. |
+| **MiniCPM-OCR F16** (`minicpm-ocr`), Q8_0 (`minicpm-ocr-q8`) | F16 panel **1.32% mean / 5.36% max**; Q8_0 with `CRISPEMBED_QWEN35_QUANT=1` **1.29% mean / 5.15% max** (clean table 0, English 0, German 0.12%, Kafka 0.70%, form 1.74%, degraded 5.15–5.36%). Earlier 20-real-page replay matches original 18/20 IDs and 19/20 normalized texts, clean prose/table/form <2%, but degraded 3.92%, multi-column 10.6–13.2% and dense historical table 38.9% fail the class gate; frozen 5-case Q8 logit cosine 0.9998 with 5/5 exact. Without `CRISPEMBED_QWEN35_QUANT=1`, Q8_0 exits with `OCR recognition failed` and empty output. | **Promote only for clean modern prose, forms, tables and bounded crops** (both F16 and Q8_0 clear the clean/form/table pages); keep experimental for degraded scans, multi-column and historical tables. | Class-scoped benchmark frozen independently of tuning; broader real-scan gold; degraded/historical/multi-column improvements; make the Q8 quant-gate diagnostic more direct. |
+| **MinerU2.5-Pro-2604 F16** (`mineru25-pro-f16`) | Original parity exact on the 8-case protocol (F32/F16); new panel **1.72% mean / 4.91% max**: clean German/English/table ≤0.12%, Kafka 0.53%, but degraded 4.74% and form 4.91% miss 3%; Q8/Q4 decode 6/8 with layout changes (`german@7`, `layout-page`). | **Not promotion-ready for document parsing**: good text parity, but forms/degraded miss the gate and layout/table accuracy is not scored by text CER. | Independent layout/table/reading-order gold on held-out pages; decoder-side attribution for Q4; platform timing/parity. |
+| **OvisOCR2 F16** (`ovisocr2-f16`) | Qualified gated CPU **crop/region** profile at ≤1024 patches: 11-case original IDs/text exact, both original cutouts complete without repeated rows, full table 988/1976-patch markup-stripped CER 0.0263/0.0022. On this full-page panel the out-of-bound form (22,320→912 patches) fails at 72.5% and degraded at 28.3%, mean 18.28%. | **Keep experimental for full pages.** Only the bounded ≤1024-patch CPU crop/region profile is qualified; do not promote as a general page engine until a larger patch bound is qualified. | Full-page/larger-patch numerical gate and memory/back-end parity (2048-patch numerical gate remains failed; Q8/Q4 rejected); independent region gold. |
+| **LightOnOCR-2 Q4_K** (`lightonocr`, 622 MB) | Panel **7.34% mean**: clean German prose 1.6%, English 0.25%, Kafka 0.53%, table 0.44%; degraded 13.2%; form 28.0% is a 1,024-token cap truncation (earlier 4,096-cap form CER 2.85% with exact table tokens). | **Not yet**: promising compact clean-page model, but not promotion-ready. | High-cap form protocol and wider real-scan panel; degraded-scan improvement; current preprocessing/parity evidence; table/form structural scoring. |
+| **Qwen3-VL-2B Q4_K** (`qwen3vl-2b`) | Six-page panel mean **3.37%** (German 0.86%, English 0, Kafka 1.75%), but form 7.12%, degraded 7.01% and table 3.50% exceed 3%; full-resolution table previously 8.97%; Q4_0 KV changed text on both T4 controls. | **Not promotion-ready for general OCR**; experimental-only for forms/degraded/tables. F16 KV remains the default. | Higher-precision weights/preprocessing or KV evidence that clears per-class gates, plus wider hardware/Vulkan validation and gold. |
+| **InternVL2-1B Q8_0 / Q4_K** (`internvl2-1b`, `internvl2-1b-q4_k`) | Corrected Q8_0 six-page mean **11.43%** (upstream F32 itself 12.41%); Q8_0 passes only English prose/table, legacy Q4_K 39.95%; F16 matches upstream on bounded pages but strict stage parity needs opt-in erf/F32 modes; strict F32 and erf gates remain default-off. | **Not promotion-ready for general OCR**; keep experimental-only; retain only clean English prose/table as a compact alternate. | Model/precision improvements (upstream F32 itself exceeds 3% on four of six pages); owner decision on erf/strict-F32 scope; Q4_K true-ffn_down remains rejected. |
+| **Unlimited-OCR-2 F16 / Q8** (`unlimited-ocr2`, `unlimited-ocr2-q8`) | Existing 20-page real-scan evidence (v2) matches original on 14/19 normalized texts and 14 scans mean CER 5.94%, but three CORD receipts fail sharply (0.996 capped, 7.585, 3.098); Q8 named-policy validation on 5 real + 3 held-out pages has text equal to F16 8/8, IDs 3/8 CPU / 7/8 Vulkan and boxes ≤1 px, still unpublished. | **Not promotion-ready for general/document default**; strong on prose/table but receipt failures remain. Named Q8 policy stays unpublished, opt-in and source-side pending owner/publication decision. | Receipt/document robustness fixes and fresh quality panel; publication/alias owner decision; broader gold and backend evidence. |
+| **TeleOCR** (`teleocr-*`) | Q4_K_MIX 5/6 token-exact (three CJK characters change); F16/Q8/full-decoder variants available. | **Not promotable under current policy**: Qwen Research weights are non-commercial/research-only; keep gated for research/reference use. | A licence/runtime-rights decision, not more accuracy runs, is required before promotion. |
+| **OXR-1.0** (`oxr-1.0-*`) | F16 exact on five frozen fixtures; published Q8/Q4 diverge on German; unpublished exact mixed candidate `f16layers_q8head_lmhead_f16` scores 5/5 exact with minimum final-logit cosine 0.999875 CPU / 0.999867 CUDA (924 positions), but has no held-out real-scan panel or Metal measurement. | **Not promotion-ready**: OXR licence has extra terms, exact candidate remains unpublished and opt-in, published Q8/Q4 are not general-exact. | Licence/terms clearance, held-out real-scan and Metal parity, and an owner publication/alias decision. |
+
+`SmolDocling-256M Q8_0` and `OvisOCR3` remain experimental: both repeat on degraded/two-column inputs, and neither is part of this new panel. `TeleOCR` and `OXR-1.0` remain listed for research use only; do not infer promotion from the shared panel. Evidence for this section is pinned by model revision/SHA-256 in the receipt, with the six page hashes and per-run timings.
 
 #### Measured against the engines we port
 
@@ -853,7 +890,10 @@ Q4_K_MIX, Josev-2B Q8_0/Q4_K_MIX, MiniCPM-OCR and Unlimited-OCR-2 Q4_K_MIX, GOT-
 OXR-1.0 Q8_0-large/Q4_K-head, TeleOCR and MinerU2.5-Pro Q4_K_MIX and MI-GAN512 Q4_K. Per-model
 quality tables (token agreement, cosine, retrieval/CER deltas, known divergences) are in
 [docs/quantized-models.md](docs/quantized-models.md). Do not mix quantized embedding vectors into an
-index built with F32.
+index built with F32. The exact OXR mixed recipe (`f16layers_q8head_lmhead_f16`) and the
+validated Unlimited-OCR-2 Q8 policy (`unlimited_ocr2_q8_shared16_vision16_v1`) remain
+unpublished source-side/opt-in candidates; the published Unlimited-OCR-2 Q4_K_MIX keeps its
+documented below-current-runtime-bar caveat.
 
 ## Model licenses
 
@@ -887,6 +927,36 @@ instead of the process-wide variable:
 Rust: `CrispEmbed::model_license_info(name)` / `CrispEmbed::resolve_model_accepting(name, auto_download, spdx)`;
 Python: `CrispEmbed.model_license_info(name)` / `CrispEmbed.resolve_model_accepting(...)`;
 Dart: `CrispEmbed.modelLicenseInfo(name)` / `CrispEmbed.resolveModelAccepting(...)`.
+
+**Loading is gated too, for restricted OCR engines.** Whatever the file's
+origin (registry, cache, local path, pipeline stage, CLI), these engines refuse
+to load their weights until the licence is accepted: TeleOCR and Qwen2.5-VL-3B
+derivatives (`qwen-research`), GOT-OCR2 (`tongyi-qianwen-research`), LFM2-VL
+(`lfm1.0`), OXR-1.0 OCR / D-FINE layout / document route (`oxr`), Jina OCR v1
+and Transcoda (`cc-by-nc-4.0`), PosFormer (`cc-by-nc-sa-3.0`). Acceptance is
+one rule keyed on the same tag: `crispembed_accept_model_license(spdx)` (the
+app's consent for this process; Rust `accept_model_license`, Python
+`CrispEmbed.accept_model_license`), or the per-licence acknowledgement
+variables (`CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1`, `_TONGYI_QIANWEN_`,
+`_LFM_`, `_OXR_`, `_CC_BY_NC_LICENSE=1`). Download acceptance
+(`--accept-license`, `CRISPEMBED_ACCEPT_LICENSE`) does not cover loading. A refused OCR pipeline stage reports the
+licence through `crispembed_ocr_pipeline_last_error`;
+`crispembed_model_license_last_refusal()` returns the last refusal on the
+calling thread. Engine feature gates (`CRISPEMBED_TELEOCR=1`, `CRISPEMBED_OXR=1`,
+...) still apply separately.
+
+**Restricted embedders, rerankers and GLiNER models warn at load, for now.**
+`crispembed_init` and `crispembed_ner_init` serve permissive and restricted
+weights alike, so they take the licence from the registry entry matching the
+file name, or else from the file's own `general.license` (for example
+`jina-v5-*` and `cc-by-nc-*` rerankers, EmbeddingGemma's `gemma`, the LFM2
+embedders and `gliner-lfm` under `lfm1.0`). The acceptance rule is the one
+above; download acceptance does not count. In this release an unacknowledged
+load prints one warning per licence and continues. A later release will refuse
+it; set `CRISPEMBED_ENFORCE_LICENSE_GATE=1` to refuse it now. Applications
+that ask for consent themselves should call `crispembed_accept_model_license`
+with the tag once the user agrees. `gemma` has no per-licence variable, so the
+API call is its only acknowledgement.
 
 **Check the base model, not just the fine-tune's tag.** A fine-tune cannot
 relicense what it was built on, and the declared tag is sometimes the author's

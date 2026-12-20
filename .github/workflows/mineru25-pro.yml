@@ -2,6 +2,7 @@ name: MinerU2.5-Pro qualification
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/mineru*'
       - 'src/qwen2vl_ocr.*'
@@ -27,6 +28,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   components:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -58,7 +60,7 @@ jobs:
           bash tools/check_test_clean_exit.sh
 
   model-smoke:
-    if: github.event_name == 'workflow_dispatch' && inputs.model_check
+    if: "${{ (github.event_name == 'workflow_dispatch' && inputs.model_check) && github.event.pull_request.draft != true }}"
     needs: components
     runs-on: ubuntu-24.04
     timeout-minutes: 90

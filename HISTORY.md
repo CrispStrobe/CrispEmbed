@@ -1,3 +1,208 @@
+## 20 December 2026 — document-VLM six-page panel and promotion triage
+
+Hosted portable Kaggle CPU kernels at source `b8ba93a0e` (`GGML_NATIVE=OFF`,
+`CRISPEMBED_NATIVE=OFF`, 4 threads, 1024-token cap) ran the frozen six-page
+VLM panel with exact model revisions and SHA-256 verification; the GLM-OCR
+Q8_0 control reproduced all six earlier shared-panel scores exactly. Receipt:
+[tests/results/vlm-runtime-panel-20261220.json](tests/results/vlm-runtime-panel-20261220.json).
+Results (mean / max CER): PaddleOCR-VL 1.8 F16 **0.82% / 2.27%** (all six
+pages below the 3% gate; 121.6 s/page) — promotion-ready for general page OCR;
+GLM-OCR Q8_0 1.85% / 6.39% (clean pages/table exact, form 3.54% and degraded
+6.39% above gate); MiniCPM-OCR F16 1.32% / 5.36% and Q8_0 1.29% / 5.15% (both
+clean prose/table/form below 3%, degraded 5.15–5.36% above; Q8_0 needs
+`CRISPEMBED_QWEN35_QUANT=1`, without which the CLI returns empty output and
+`OCR recognition failed`); MinerU2.5-Pro-2604 F16 1.72% / 4.91% (degraded
+4.74% and form 4.91% miss 3%, layout/table gold still unmeasured);
+OvisOCR2 F16 full-page forced-fit 18.28% / 72.5% (form fitted 22,320→912
+patches; remains qualified only for its ≤1024-patch CPU crop profile);
+LightOnOCR-2 Q4_K 7.34% / 28.0% (clean pages/table 0.25–1.6%, degraded 13.2%,
+form truncated at the 1024-token cap vs 2.85% at the earlier 4096-cap
+replay). README now records per-model promotion recommendations and evidence
+gaps; the exact OXR recipe and Unlimited-OCR-2 Q8 policy remain unpublished,
+and no runtime default, alias, published artifact or app pin changed.
+
+## 19 December 2026 — restricted-load licence gate, PP-OCRv6 deskew and PP-LCNet orientation integrated
+
+Integrated the remaining ready work onto main after the recent Paddle/Rust merges:
+restricted OCR licence load enforcement with Rust OCR stage API sync and
+embedder/reranker/GLiNER load checks (#299/#306; existing download acceptance
+stays separate and the new loader warning/enforcement is gated by
+`CRISPEMBED_ENFORCE_LICENSE_GATE`), rotated DB boxes with PP-OCRv6 deskew and
+GPU device ranking (#296), and the PP-LCNet text-line orientation fixes plus
+its published registry pin (#308). Formatting drift was fixed in the integrated
+sources and `test_paddle_batch_live.cpp`; `docs/environment-variables.md` was
+regenerated (565 variables). Local portable Release validation passed:
+`test-license-load-gate` 99 checks, `test-license-consent` 846 checks,
+`test-license-consent-surfaces.py`, `test-gpu-device-pref`,
+`test-ocr-detect-score` (including the rotated-box case), Paddle sequence
+shared-graph/scalar/EOS/cancellation/slot-reuse, Paddle batch/document
+validation 6/6+6/6, `test_env_vars_documented` and `test_ci_selection` 73/73;
+`test-paddle-sequence` passed and `test-pplcnet-orientation{-diff}`,
+`test-paddle-batch-live` and `ocr-detect-postprocess-dump` compiled. OXR exact
+candidate and Unlimited-OCR-2 Q8 policy remain unpublished, opt-in and
+default-off (published UOCR2 Q4_K_MIX keeps its below-current-runtime-bar
+caveat); no published artifact, alias, default, recipe or app pin changed. The
+stale status/macOS/ctest PRs (#310/#300/#302) were closed as superseded and
+the release-asset PR #297 remains unmerged pending release-owner review.
+Hosted CI on `22a266d32` passed 17 workflows/jobs; the remaining Linux Build
+installed-wheel step failed because the probe still required ggml's pre-v1.0
+`libggml*.so.0` SONAMEs. `6ce7440ab` makes the probe accept the versioned
+family SONAMEs; its rerun passed the Linux Build job (including the installed
+Python wheel, Marker lifecycle and Rust/Dart controls) plus Build WASM, Rust
+crates, Secret scan and Inpainting CLI workflows, with the final Build result
+aggregator still queued at the snapshot.
+
+## 19 December 2026 — ggml v1.0 main CI migration fixes
+
+Two migration-only failures on the `crispstrobe-ops` ggml v1.0 main line (`78f79429`) were fixed. MI-GAN's observer-retention negative control in `src/migan.cpp` (`73e05c91d`) now sets the view flag directly because ggml v1.0's `ggml_set_output` propagates `GGML_TENSOR_FLAG_OUTPUT` through `view_src`; `graph.mark` still retains every owner. PP-DocLayoutV4 (`src/pp_doclayout_v4.cpp`, `1b3c985d5`) now uses `ggml_prec_set_acc`. A fresh portable Release Linux build of `crispembed-cli` passed; `test-sched-alloc-failure` (18 checks), `test-inpaint` (73 checks), `test-migan-diff` and `test-migan512-diff` (`--contracts`, `--gate-controls`, `--observer-retention` both `passed:true`), `tests/test_migan512_contract.py` (7 tests) and `tests/test_inpaint_gguf_publish.py` (7 tests) passed locally. Hosted CI on old main `cc4d5472d` passed Lint, OCR quality contract, Quantizer precision overrides, Qwen3.5 decoded audit controls, OvisOCR2 audits, Model-free controls and Secret scan; `LFM2 precise arithmetic fixture` failed at `src/pp_doclayout_v4.cpp:85` (`ggml_mul_mat_set_prec` not declared), which `1b3c985d5` fixes. On integration main `448fd9753`, push CI passed Lint, Secret scan, LFM2 precise arithmetic fixture (confirming the port), Quantizer overrides, Qwen3.5 decoded audit, Model-free controls, OCR export artifacts, Rust crates and both WASM builds plus demo deploy; manual full `workflow_dispatch` run `50536687039` passed production CLI build/native Inpainting and MI-GAN contracts with `--observer-retention` on `ubuntu-24.04`, `windows-2022` and `macos-15` (result aggregator queued at the snapshot), and manual full Build run `50536689863` passed Static guards with remaining platform builds queued/in progress. No hosted failure remained; no runtime default, published artifact, alias or app pin changed.
+
+## 19 December 2026 — OXR exact-candidate full-position final-logit qualification
+
+Hosted portable CPU kernel `tools/kaggle/oxr-final-logits` at source `47f63890b` captured raw `lm_head` logits from the pinned original Python OXR-1.0 F32 model at every generated position of the five frozen cases (924 positions total) and compared the F32-derived exact candidate `f16layers_q8head_lmhead_f16` (2,588,192,256 B, SHA-256 `aeec9184494722fc5f81ef97b4cd15d53e6de33c23b5436d8b24ca5da6844225`). Minimum final-logit cosine was 0.999875070 (`receipt`; mean case minima 0.999933678, all-position mean 0.999995117), top-1/argmax agreed 924/924, maximum absolute logit error 0.128211, and decoded IDs/text are exact 5/5 with EOS 5/5. Raw logits hashes, per-position metrics, resources and clean timings are in the [CPU report](tests/results/oxr/final-logits-cpu-47f63890.json) and [details](docs/oxr-mixed-quality.md); native CPU warm medians were 95.5/13.9/14.1/28.6/32.8 s (german/formula/japanese/table/receipt), peak native RSS 4.8-5.1 GiB vs original process 9.1 GiB. CUDA T4 (report [CUDA](tests/results/oxr/final-logits-cuda-47f63890.json), driver 580.178.04) independently reproduced 5/5 exact IDs/text/EOS with minimum cosine 0.999866602 (`receipt`), mean case minima 0.999936841 and all-position mean 0.999995964, top-1 924/924, max abs 0.127387; warm medians 8.67/0.75/0.94/3.80/3.44 s and sampled GPU memory 4,461-4,837 MiB. Limits: frozen reference cases only, not held-out real documents; Metal parity not measured; no publication, alias, default, recipe or app pin changed.
+
+## 19 December 2026 — Unlimited-OCR-2 Q8 policy real/held-out and Vulkan validation
+
+Source `69c2014f3`: the selected opt-in policy `unlimited_ocr2_q8_shared16_vision16_v1` rebuilt from the pinned published F16 GGUF (4,002,527,456 B, SHA-256 `2394cdbc3b833e5b848931d21e388275ca49a7e74c9f53e51e2b276ce2021f32`; 146 Q8_0 / 593 F16 tensors, protected tensors byte-exact; +96 B policy metadata over the v5 recipe) was free-decoded on five pinned real scans (original F32 reference) and three held-out frozen trial renders (`two-column`, `a4-dense`, `scan-sim`) on hosted CPU (Xeon 2.20 GHz x4) and hosted physical Tesla T4 Vulkan (driver 580.82.07, EGL ICD), default runtime (F32 vision, fast, tiled). Q8 vs F16 IDs exact were 3/8 on CPU and 7/8 on Vulkan; normalized and box-stripped text equal 8/8 on both, all differences being 1 px box-coordinate tokens; real mean CER/WER 0.0353/0.0591 and held-out 0.0083/0.0119 matched F16 exactly; all runs reached EOS. Real-page wall sums were Q8/F16 1,000.6/1,120.7 s CPU and 196.1/273.2 s Vulkan; peak RSS 7,691.5/12,822.2 MiB CPU and 4,131.4/4,427.0 MiB Vulkan. CPU F16 was original-ID-exact 5/5 vs Q8 1/5 (normalized text 5/5); Vulkan both 3/5 IDs and normalized text 5/5. Current-runtime Q4_K remains negative (published Q4_K_MIX 0.9320 CPU / 0.9291 CUDA under default F32 vision, below the 0.94 bar); the caveat is marked in the UOCR2 docs. [Receipts](tests/results/unlimited-ocr2/q8-policy-real-heldout-20261219/summary.md), [recipes section](docs/unlimited-ocr2-q4k-recipes.md), [registry rows](docs/quantized-models.md); no publication, alias, default, recipe or app pin changed.
+
+## 19 December 2026 — Unlimited-OCR-2 current-runtime recipe sweep
+
+Hosted portable CPU and Tesla T4 CUDA sweeps at `6759193f3` ([CUDA summary](tests/results/unlimited-ocr2/q4k-sweep/kaggle-cuda-v5/summary.md), [CPU summary](tests/results/unlimited-ocr2/q4k-sweep/kaggle-cpu-v5/summary.md)) tested vision/high-precision Q8_0 and Q4_K candidates. `q8sh16_vall16` (base `q8_0`, shared experts F16, all vision/projector F16; 3,817.1 MiB) clears the Q8_0 bar on both devices (CPU min cosine 0.9853 `table`, CUDA 0.9766 `receipt`) with box-stripped text equal to F16 4/4, EOS 4/4, free IDs exact 1/4 (`paragraphs`) and box deltas ≤3 px; it is added as the opt-in policy `unlimited_ocr2_q8_shared16_vision16_v1` (defaults, aliases, published artifacts and app pins unchanged). `q8_vboth16` clears the bars numerically (CPU 0.9708, CUDA 0.9723) but has no free-run transcript; `q4kns_vall16` clears CUDA (0.9467) but fails the Q4_K bar on CPU (0.9223), and every other v5 Q4_K arm is below the CUDA bar. No Q4 policy was added; the published Q4_K_MIX/Q8_0 files were not re-scored or republished.
+
+## 19 December 2026 — OXR mixed-precision follow-up
+
+Portable Kaggle CPU screening on main `6759193f3` + ggml `772cf744` (round 1 `93c38e58`, round 2
+`8b391e3f`) tested static mixed recipes for the OXR German divergence and enabled explicit
+`--tensor-type` overrides after the OXR large-tensor policy ([details](docs/oxr-mixed-quality.md),
+[receipt](tests/results/oxr/mixed-quality-20261219.json)). Published Q8_0 first diverges on German
+at token 55 and published Q4_K-head at 98 on this source; F16-source controls reproduce both token
+streams exactly. Protecting `llm.lm_head.weight` at F16 moved Q4_K-head from 98 to 209 (matching the
+old F32-activation result) but no Q8_0/Q4_K-sized recipe was exact; last-4/last-8 F16 layers and
+all-LLM-F16 with a Q4_K visual head still failed (Q4_K visual head alone flips token 55 with F16
+LLM layers). Keeping all LLM decoder matrices F16, LM head F16, vision F16 and Q8_0 embed/vte/
+visual head (`2,588,192,256` bytes, 2,468.3 MiB, SHA-256
+`f87eccfae509461028ae51fd80d1c8bf0276b2b597cff2f14f980b48173486b7`) is token/text/EOS-exact on
+all five cases vs original IDs with prefill stage cosines >= 0.9999389 vs F16. A direct F32-source
+repeat (`97f07dd78`) authenticated the pinned checkpoint, converted it to F32 (`6,143,498,752` B,
+SHA-256 `bc4d4e19…d6273`) and quantized the same recipe from F16 and F32: all 752 tensor payloads
+are byte-identical (tensor-data SHA-256 `e0422173…4119`; whole-file SHA differs only by source
+metadata), and the F32-derived file is 5/5 token/text/EOS exact with prefill cosines >= 0.999939
+vs F16 ([report](tests/results/oxr/f32-source-97f07dd7.json),
+[conversion](tests/results/oxr/f32-conversion-20261219.json)). A round-3 hosted CPU screen at
+`54af5a0ff` tested eight partial F16-layer groups and Q6_K/Q5_K/IQ4_NL visual heads with all F16
+LLM layers on German: none was exact (first divergence 35/55, IQ4_NL 214), so no smaller exact
+recipe was found and the all-28-F16-layer + Q8_0 visual-head candidate remains the exact one
+([report](tests/results/oxr/mixed-quality-round3-54af5a0ff.json)). Limits: final-logit cosine
+against original F32 is still not separately scored; no publication, alias, default, app pin,
+CUDA/Metal or latency change.
+
+## 19 December 2026 — MinerU2.5-Pro-2604 vision-higher Q4 screen (negative)
+
+Hosted portable CPU screen `8bcd5b40b` ([summary](tests/results/qwen2vl-q4k/mineru-cpu-vision-higher-20261219/summary.md)) ran `r4` and four vision-higher Q4 candidates with free decoded output and final-logit scoring on all eight cases. `v8_r4` (1,055.1 MiB, 6/8, min cos 0.985339) and `v8_dec4e4` (1,033.7 MiB, 6/8, 0.967124) did not improve `r4` (755.1 MiB, 6/8, 0.965312); `v6_r4` (909.8 MiB, 5/8, 0.984778) and `v6_dec4e4` (888.4 MiB, 5/8, 0.954968) added a `table@59` regression. All kept `german@7`, moved `layout-page` to @180 and cleared the 0.94 logit bar. Vision precision is not the remaining divergence cause; no policy, alias, default or publication changed.
+
+## 19 December 2026 — Unified ggml Vulkan A/B
+
+- Checked out `CrispStrobe/ggml feat/unified-crispstrobe-ops` at `e2ce8d48ffee6238a5e6f60628f6ccc64c19596a` in a test clone; `ggml-vulkan` built cleanly. Test-only compilation of CrispEmbed against this branch required porting removed/renamed APIs (`ggml_mul_mat_set_prec`/`ggml_flash_attn_ext_set_prec` → `ggml_prec_set_acc`, `ggml_add1` → `ggml_add`, `GGML_PREC_DEFAULT` → `GGML_PREC_UNDEFINED`).
+- Physical Tesla T4 Vulkan A/B (driver 580.82.07, EGL ICD, `KHR_coopmat`) of CrispEmbed `6759193f3` against its pinned `772cf744`: OXR F16/Q8_0/Q4_K-HEAD produced 1024-token non-EOS garbage on `772cf744` for formula and German, while `e2ce8d48` decoded the formula exactly for all three models (22 tokens, CER 0 vs the prior CUDA F16 reference) and valid German to EOS (403/404 tokens); baseline formula `llm.logits` cosine vs candidate was −0.005 to −0.146. Unlimited-OCR-2 Q4_K_MIX/Q8_0-sh16 decoded identical IDs/text on both arms on `paragraphs`/`table`; forced-logit min cosine was 0.9938/0.9941 (mean 0.9999), and Q4/Q8 box-coordinate divergences were unchanged (body text equal after box stripping). [CrispEmbed receipt](tests/results/vlm-runtime-unified-vulkan-ab-crispembed-20261219.json)
+- Physical Tesla T4 Vulkan A/B of CrispASR `b07606245` against its pinned API-compatible baseline `b2c04a75` (`772cf744` predates APIs used by CrispASR `origin/main`): `mini-bs-roformer` Q8_0/Q4_K failed on baseline with `nonfinite separated waveform` and completed all four stems on `e2ce8d48`; `voice-isolator` Q8_0/F16 completed on both arms with cross-arm waveform cosine 0.999998 and max abs difference ≤0.0027; `cohere_v2` Nano Q8_0 produced identical transcripts on both arms (default and `CRISPASR_COHERE_V2_MATMUL_F32=1`). [CrispASR receipt](tests/results/vlm-runtime-unified-vulkan-ab-crispasr-20261219.json)
+- Limits: CrispEmbed sampled RSS/GPU memory was not persisted before the 90-minute Colab session expired; decoded text/IDs, timings, stage dumps and logits are retained. CrispASR audio used `samples/jfk.wav`, not a quality corpus. No published artifacts, aliases, defaults, recipes or app pins changed. Details: [unified Vulkan A/B](docs/unified-vulkan-ab.md).
+- Migrated CrispEmbed to `crispstrobe-ops` at `e2ce8d48ffee6238a5e6f60628f6ccc64c19596a` on branch `feat/ggml-unified-e2ce8d48-20261219`: replaced legacy precision setters with `ggml_prec_set_acc`, `ggml_add1` with `ggml_add`, and `GGML_PREC_DEFAULT` with `GGML_PREC_UNDEFINED`; updated `.gitmodules` branch to `crispstrobe-ops` and the ggml gitlink. Local Release Vulkan build of `crispembed-cli`, OXR runners/stage dump/graph, TeleOCR FFN, Qwen2VL metal-op bench and Qwen3.5 delta passed; `test-oxr-graph` passed 16 checks with 0 failures, `test_env_vars_documented`, `test_ci_selection` and `test_internvl2_quant_policy` passed, and a direct CPU scalar-broadcast `ggml_add` check returned the reference values. Published artifacts, aliases, defaults and recipes were unchanged.
+
+## 17 December 2026 — VLM runtime defaults
+
+- Enabled the audited raster, prompt and greedy decoding behavior for InternVL2-1B and selected the pinned Q8_0 model for the standard alias. The explicit Q4_K alias remains available.
+- Enabled bicubic RGB preprocessing and upstream-style greedy decoding for GLM-OCR. The historical trigram suppression remains selectable for subtitle OCR.
+- Propagated OvisOCR2 and Qwen3.5 OCR validation and initialization failures through the OCR pipeline error API. Qwen3.5 ordered stages reload the model when the selected GGUF path changes.
+- Propagated LightOnOCR allocation and compute failures through the OCR API. The portable hosted build and model-free pipeline controls passed at `4ca33916`.
+- Verified the Qwen3-VL cache modes on a physical Vulkan T4 and replayed the two original OvisOCR2 cutouts. The exact PP-OCRv6 training-to-export check remains blocked on folded tensor provenance.
+- Fixed the Qwen Vulkan scheduler abort on devices with incompatible weight tensor limits by selecting CPU before loading weights. The shared six-page CLI comparison measured 1.85% mean CER for GLM-OCR Q8_0 and 3.37% for Qwen3-VL-2B Q4_K at 1 MP.
+- Completed the fresh hosted InternVL2-1B stage/logit comparison against the pinned upstream F32 remote code with identical tiles, prompt IDs and decode prefixes. F16 and Q8_0 decoded token IDs/text exactly on both bounded pages, while strict stage parity diverged from `vis_layer_0_t0` (full [receipt](tests/results/vlm-runtime-internvl2-fresh-20261217.json)); exact-erf GELU is the next gated A/B.
+- Isolated the legacy tanh GELU approximation with the default-off `CRISPEMBED_INTERNVL2_GELU_ERF` arm and a converted F32 GGUF. On `simple_table`, exact-erf GELU removes all `cos_min < 0.999` stages for F32 and F16 (worst `llm_output_norm` max abs 0.0217/0.0325; logits max abs 0.00020) and leaves only Q8 quantization residual; decoded IDs/text remain exact. [GELU A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-20261217.json).
+- Extended the exact-erf GELU A/B to `simple_form`. F32/F16 again lose all `cos_min < 0.999` stages and decode exact text; Q8_0 keeps quantization residual, and in this page the erf arm changes the tail from `Tous` to `Diversité` (first diff token 53, CER 0.02994) while tanh decodes exact. The gate remains default-off pending broader evidence and an owner decision. [Simple-form A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-simple-form-20261217.json).
+
+## 18 December 2026 — InternVL2 real-page GELU A/B
+
+- Broadened the exact-erf GELU A/B to real CC0 pages `german_official_document` and `commons_example_receipt` on Kaggle CPU (13 tiles each). F32/F16 erf again clear every `cos_min < 0.999` stage; on the receipt four F32/F16 arms decode exact IDs/text, while both Q8_0 arms lose the Markdown table layout from token 58. On `german_official_document`, all six arms match upstream's first 212 looping tokens and stop under the native loop guard before the upstream 256-token cap. CUDA/Vulkan backend coverage and the owner gate decision remain open; defaults and artifacts are unchanged. [Real-page A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-real-pages-20261218.json).
+- Added selectable `--native-backend cpu|cuda` to the fresh comparison tool and replayed `simple_form` on Kaggle GPU (Tesla T4) with identical upstream tiles/prompt/completion and F32 GGUF. CUDA `f32/erf` and `f16/erf` still miss strict stage parity (`cos_min < 0.999` from `vis_layer_21_t1`, worst `llm_output_norm` cos 0.934/0.955) but decode exact 56 tokens; tanh arms misdecode from token 34. Both Q8_0 arms misdecode (CER 0.05389 tanh, 0.19162 erf). Vulkan coverage and the owner gate decision remain open; defaults and artifacts are unchanged. [CUDA A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-cuda-simple-form-20261218.json).
+- Replayed the other three pages (`simple_table`, `commons_example_receipt`, `german_official_document`) on the same Kaggle CUDA backend with identical upstream inputs and F32 GGUF. Exact-erf reduces CUDA F32/F16 `llm_output_norm` errors consistently and preserves exact F32/F16 decode (table 256 cap; receipt 219 EOS; German loops match 212-token prefix then stop), but strict CUDA `cos_min < 0.999` parity still fails and Q8_0 decoded output remains unreliable. Vulkan remains open. [CUDA pages receipt](tests/results/vlm-runtime-internvl2-gelu-erf-cuda-pages-20261218.json).
+- Owner decision: keep `CRISPEMBED_INTERNVL2_GELU_ERF` as an opt-in, default-off gate; published F16/Q8 artifacts, aliases and defaults remain unchanged.
+- Added optional Vulkan native-backend support to the fresh comparison tool and replayed all four pages on a physical Colab Tesla T4 Vulkan driver (driver 580.82.07, EGL ICD). All arms fail strict stage parity and Vulkan numerical deviation is larger than CPU/CUDA; decoded output is mixed across arms/pages (`simple_form` Q8 diverges at token 52, `simple_table` three arms stop at token 27, receipt all exact, German prefix 212 then loop stop). The Vulkan backend remains unqualified and the gate stays opt-in/default-off. [Vulkan A/B receipt](tests/results/vlm-runtime-internvl2-gelu-erf-vulkan-20261218.json).
+- Fixed the underlying GPU precision divergence: the default-off `CRISPEMBED_INTERNVL2_F32_EXACT` path requests F32 matmuls/attention, keeps F32 KV cache and uses explicit chunked F32 attention on CUDA/Metal (`fcf119e83`), while ggml branch `audit/internvl2-f32-prec-20261218` (`0b721a95`) makes Vulkan `GGML_PREC_F32` select full-F32-staging matmul and flash-attention shaders. CPU/CUDA/Vulkan validations show F32/F16 erf clearing strict `cos_min < 0.999` parity and decoding exact on `simple_form` and `simple_table` (CUDA worst `llm_output_norm` max abs .0232/.0305 and .0147/.0297; Vulkan .0418/.0502 and .0073/.0214); Q8 retains quantization residual and all gates remain opt-in/default-off. [CPU](tests/results/vlm-runtime-internvl2-gelu-erf-cpu-f32-exact-20261218.json) [CUDA](tests/results/vlm-runtime-internvl2-gelu-erf-cuda-f32-exact-20261218.json) [Vulkan](tests/results/vlm-runtime-internvl2-gelu-erf-vulkan-f32-exact-20261218.json).
+- Added selectable `CRISPEMBED_INTERNVL2_PRECISION_MODE` (`default`, `attn`, `vision`, `vision_attn`, `llm`, `matmul`, `full`; `CRISPEMBED_INTERNVL2_F32_EXACT=1` remains the `full` alias), last-token-only `lm_head` during generation (teacher-forced parity keeps all prefill logits), and generate-only resource probes. On the physical Vulkan T4 sweep of all seven scopes for F16/F32, `vision_attn` was the smallest scope clearing `cos_min >= 0.999` on every stage and decoding both pages exactly (`f16` final-logit cosine 0.999913/0.999894; `f32` 1.000000/0.999999); `full` kept the smallest absolute hidden error and remains the strict reference. The removed all-token prefill logits allocation was ~1.125 GB on `simple_form`, ~0.504 GB on `simple_table` and ~2.057 GB on 13-tile pages. [Scope receipt](tests/results/vlm-runtime-internvl2-precision-modes-vulkan-20261218.json) [Resource receipt](tests/results/vlm-runtime-internvl2-generate-resources-vulkan-20261218.json).
+- Made strict quantized matmuls operational on CPU (`quant_f32_matmul`), CUDA (quantized `PREC_F32` products routed to dequantize-to-F32 cuBLAS with quantized fusion off) and Vulkan (F32 shader family under `GGML_PREC_F32`). Q4_K geometry check: decoder width 896 is not 256-aligned, so Q4_K applies only to width-4864 `ffn_down`; 896-wide attention/gate/up rows cannot hold Q4_K, and every tested true-Q4_K `ffn_down` recipe failed decoded checks (early EOS on `simple_table`, text loss on `simple_form`).
+- Corrected CUDA CLI panel (`--ocr --ocr-max-tokens 4096`, strict `full`, erf) completed six pinned pages for both policy artifacts: mean CER vs page ground truth Q8 0.1132 and compact 0.1066 versus recovered upstream 0.1241 and old Q4_K 0.3995; both exact vs recovered upstream on `en_prose.png`/`table.png` (Q8 also English form), compact lower on the three German pages. Each page decoded in 8–21 s on T4. [Panel score](tests/results/vlm-runtime-internvl2-quant-panel-score-cuda-20261218.json) [Panel metadata](tests/results/vlm-runtime-internvl2-quant-panel-cuda-20261218.json).
+- True Q4_K `ffn_down` remains rejected: calibration imatrix collection on the six pinned pages (F16 CLI erf, 1,724,832-byte stats, vectors applied to `ffn_down`, 1.368 GB artifacts from F32/F16 with vision/head F16 and gate/up Q8_0) raised final-logit cosine from 0.979/0.986 to 0.993068/0.990990 but still misdecoded both pages (first diff 9/33, CER 0.4311/0.4239, worst layer cosine 0.926). [Receipt](tests/results/vlm-runtime-internvl2-q4k-imatrix-cuda-20261219.json) [Calibration](tests/results/vlm-runtime-internvl2-q4k-imatrix-calibration-20261219.json).
+- Follow-up on the strict Q8 near-tie: tested F32-source Q8 with F16 LM head, which removed `simple_form` token 34 under strict `full` while keeping exact legacy decoding on CUDA. Added selected `CRISPEMBED_QUANTIZE_INTERNVL2_POLICY=internvl2_q8_lmhead_v1` (vision/projector F16, decoder/embedding Q8_0, LM head F16; measured `q8_f32src_lmhead_f16` artifact 1,420,293,728 B). Strict `full` decoded both fresh pages exactly on CPU/CUDA/Vulkan with logits cosine 0.999686/0.999714 (max abs 0.4387/0.3666, worst stage 0.996765/0.997288); CUDA legacy also decoded exact, CPU/Vulkan legacy decoded `simple_form` exact and changed `simple_table` token 67 (CER 0.0272). CUDA generate-only probes: `simple_form` 639 vs 1990 ms legacy/full, decode 6.38 vs 22.67 ms/token, GPU delta 1820 vs 1848 MiB (F16 head cuts ~424 MiB from Q8-head full); CPU `simple_form` 25.8 vs 65.3 s generate, decode 64.7 vs 106.5 ms/token, ~2.7 GiB RSS; Vulkan table probe 2436 vs 3756 ms generate, GPU delta 1504 vs 1516 MiB (a single `simple_form` full probe timing outlier; same-session bench recorded prefill 820 ms/decode 8.4 ms/token/1389 ms). The earlier `internvl2_q8_v1` remains as the Q8-head comparison recipe. A six-page CUDA CLI strict-full panel on the named `internvl2_q8_lmhead_v1` policy artifact (`369f03983dbc`, 1,420,293,824 B) scored mean CER 0.1145, exact vs recovered upstream on `en_prose.png`, English form and `table.png` (7.3–17.7 s/page), versus 0.1132 Q8-head and 0.1066 compact. [CUDA](tests/results/vlm-runtime-internvl2-q8-lmhead-cuda-20261218.json) [CPU](tests/results/vlm-runtime-internvl2-q8-lmhead-cpu-20261218.json) [Vulkan](tests/results/vlm-runtime-internvl2-q8-lmhead-vulkan-20261218.json) [CUDA resources](tests/results/vlm-runtime-internvl2-q8-lmhead-generate-resources-cuda-20261218.json) [CPU resources](tests/results/vlm-runtime-internvl2-q8-lmhead-generate-resources-cpu-20261218.json) [Vulkan resources](tests/results/vlm-runtime-internvl2-q8-lmhead-generate-resources-vulkan-20261218.json) [Panel score](tests/results/vlm-runtime-internvl2-q8-lmhead-panel-score-cuda-20261218.json) [Panel metadata](tests/results/vlm-runtime-internvl2-q8-lmhead-panel-cuda-20261218.json).
+- Added opt-in named quantizer policies `CRISPEMBED_QUANTIZE_INTERNVL2_POLICY=internvl2_q8_v1` (requested `q8_0` from F32; vision/projector F16, 1.293 GB) and `internvl2_compact_v1` (requested `q4_k` from F16; vision F16, Q8_0 attention/embedding/head/gate/up, Q6_K `ffn_down`, no Q4_K tensor, 1.267 GB), plus `tools/internvl2_quant_recipes.json`, guards/tests and [documentation](docs/internvl2-quantized.md). Strict CPU/CUDA/Vulkan `full` stages/logits agree: Q8 final-logit cosine min 0.999661/0.999700 (`simple_form` token 34 flip CER 0.2934 on all three backends, `simple_table` exact); compact 0.999149/0.998906 (exact decoded both pages on CPU, CUDA and Vulkan). CUDA legacy decoded Q8 exact both pages but compact failed; Vulkan legacy decoded Q8 `simple_form` only (table token 67) and compact `simple_form` only (table early EOS); CPU legacy flipped Q8 both pages and compact table; `vision_attn` was insufficient for strict CUDA quantized output. CUDA strict full cost ~4× decode time and ~0.5–0.57 GiB extra GPU memory; Vulkan full added only ~25 MiB and ~0.5 s prefill over legacy; CPU full Q8 form took 69.1 vs 25.3 s generate. [CUDA receipt](tests/results/vlm-runtime-internvl2-quant-policies-cuda-20261218.json) [CPU receipt](tests/results/vlm-runtime-internvl2-quant-policies-cpu-20261218.json) [Vulkan receipt](tests/results/vlm-runtime-internvl2-quant-policies-vulkan-20261218.json). All gates/policies stay opt-in; published files, aliases, defaults and app pins unchanged.
+
+## 16 December 2026 — VLM runtime audit and restored reference evidence
+
+- Integrated the generation-bound and scheduler fixes into the VLM audit branch and bounded quantized Qwen cache reads to the active attention bucket.
+- Recovered InternVL2 native F16, Q8_0, Q6_K and Q4_K outputs and source-bound Python references from Kaggle. Added independent opt-in candidates for Pillow raster preprocessing and the upstream Hermes-2 default OCR prompt. These candidates require a matched decoded replay before a default or model change.
+- Identified ineffective image-budget overrides in the previous GLM and Ovis reference runs and submitted matched table comparisons. Preserved the historical Qwen3.5 and LightOn source receipts.
+## 15 December 2026 — rotated DB boxes, PP-OCRv6 deskew, GPU device ranking
+
+PP-OCRv6 lost tilted pages: a 2.5-degree scan scored CER 0.651 with tiny and
+0.0012 after deskewing. The shared DB postprocess (`ocr_detect.cpp`
+`extract_boxes`, fast score mode, used by the PP-OCRv6 detector and DBNet)
+skipped contour tracing, so every component fell back to its axis-aligned
+extent at angle 0 and each crop cut through three or four lines. Fast mode now
+collects the component boundary during the flood fill, fits the minimum-area
+rectangle to it and scores the mean probability inside that rotated box, as
+the upstream `boxes_from_bitmap`/`box_score_fast` do.
+`tools/ocr_detect_postprocess_parity.py` compares the native boxes with the
+pinned upstream `DBPostProcess` on synthetic maps: 7/7 pass (IoU >= 0.879,
+corners within 1.65 px); the old axis-aligned boxes fail all 7.
+
+PP-OCRv6 stages skipped all scan cleanup because despeckle and blackfilter
+eroded thin strokes. They now keep a colour-preserving, consensus-gated deskew
+(`scan_cleanup_deskew_rgb`); unskewed pages pass through untouched.
+`CRISPEMBED_PPOCRV6_DESKEW=0` restores the raw page.
+
+`crispasr_init_gpu_backend` took the first device matching the backend
+preference, so `vulkan` selected an integrated GPU listed before the discrete
+one. It now ranks discrete over integrated, then total memory;
+`CRISPEMBED_GPU_DEVICE` (name or index) overrides and the choice is logged once.
+LightOnOCR now defaults to the GPU on a discrete Vulkan device as well as CUDA.
+DBNet and the PP-OCRv6 detector keep the CPU default on Vulkan: same text, no
+speedup. Numbers are in PERFORMANCE.md.
+
+## 3 December 2026 — PaddleOCR-VL-1.8 native port, original parity and F16 publication
+
+Upstream `PaddlePaddle/PaddleOCR-VL-1.8@ca6cbfe0` (same 0.9B recognizer as
+1.5/1.6) is supported. Auditing the native path against the upstream remote
+code found seven pre-existing deviations affecting every PaddleOCR-VL GGUF:
+vision position embedding (interpolated 27×27 table, not the packing table),
+preprocessing (`smart_resize`, Pillow bicubic), the 1.5+ chat template
+(`"Assistant:\n"`), raster patch order for vision RoPE/merger, no SentencePiece
+dummy prefix in 1.5+, CPU fp16 GELU table and projector eps 1e-5, and the
+wrapper's `no_repeat_ngram=3` versus plain greedy. The fixes are gated
+(`CRISPEMBED_PADDLEOCR_VL_INTERP_POS`, `_PREPROC`, `_EXACT_OPS`) and driven by
+new converter metadata (generation prompt, `add_space_prefix`).
+
+Hosted original-first suite ([paddleocr-vl.yml](.github/workflows/paddleocr-vl.yml),
+crispembed-diff stage test across all 27 vision and 18 decoder layers): with the
+gates, native decodes identically to the original (input IDs, completion IDs,
+text, EOS) on all five fixture cases in F32 and F16 for 1.8
+([47174665297](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47174665297))
+and 1.6 ([47188544152](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47188544152)).
+The legacy path reaches CER 0.50 (1.8 fox) and a non-EOS runaway (1.6
+fraktur-strip, CER 2.73). With EXACT_OPS, stage error is at F32 summation level
+(rel_rms ≤ 1e-5, logits ≤ 2.2e-5); raw strict 0.002 flags on late vision
+layers are retained. Initial failures retained: missing `protobuf` in the first
+reference run, a comparator UTF-8 crash, and a runner defect that left
+`no_repeat_ngram=3` active in the "plain greedy" arms (diagnosed from a
+3.24-logit reference margin).
+
+Owner decisions: the gates default on only for GGUFs with
+`paddleocr_vl.runtime_profile = upstream-1.5` (verified run
+[47207804883](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47207804883):
+default 5/5 identical, `=0` legacy arm reproduces old numbers); published 0.9B
+and 1.6 files are unchanged. F16 published
+([47223724134](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47223724134))
+to `cstr/paddleocr-vl-1.8-GGUF@b922e8c1`, byte-pinned to the qualified file
+(`fc609369…`, re-verified anonymously), registry alias `paddleocr-vl-1.8`.
+Details: [docs/paddleocr-vl.md](docs/paddleocr-vl.md).
+
 ## 3 December 2026 — Paddle checkpoint correspondence stops before inference
 
 [Run47115427744](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47115427744)

@@ -228,7 +228,7 @@ static bool delta_cpu_impl(const float * q, const float * k, const float * v, co
         // Official l2norm: rsqrt(sum(x*x) + 1e-6), not mean-based RMSNorm.
         auto * epsilon = ggml_new_f32(context, 1e-6f);
         auto * denominator =
-            ggml_sqrt(context, ggml_add1(context, ggml_sum_rows(context, ggml_sqr(context, tensor)), epsilon));
+            ggml_sqrt(context, ggml_add(context, ggml_sum_rows(context, ggml_sqr(context, tensor)), epsilon));
         return ggml_div(context, tensor, denominator);
     };
     auto * query = pre_normalized ? input(q) : normalize(input(q));

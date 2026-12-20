@@ -5,6 +5,7 @@
 
 #include "got_ocr.h"
 #include "crispembed_diff.h"
+#include "core/sched_fit.h"
 #include "core/gguf_loader.h"
 #include "core/cpu_ops.h"
 #include "ggml.h"
@@ -12,7 +13,9 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "core/gpu_backend_pref.h"
+#include "core/generation_bounds.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "image_preprocess.h"
 #include "imatrix.h"
 
@@ -372,12 +375,10 @@ bool got_ocr::load(context & ctx, const char * gguf_path, int n_threads, int ver
     // tests/results/licenses/registry-qwen-audit.json), released under the Tongyi
     // Qianwen RESEARCH LICENSE: non-commercial, and no use of the model or its
     // outputs to improve any other large language model.
-    if (!core_env::on("CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE")) {
-        fprintf(stderr, "got_ocr: GOT-OCR2's decoder derives from Qwen1.5-0.5B, released under the Tongyi Qianwen\n"
-                        "  RESEARCH LICENSE AGREEMENT (non-commercial use only; the model and its outputs may not\n"
-                        "  be used to improve other large language models). Set\n"
-                        "  CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE=1 to acknowledge.\n"
-                        "  See: https://huggingface.co/Qwen/Qwen1.5-0.5B/blob/main/LICENSE\n");
+    if (!core_license::require_load("tongyi-qianwen-research", "got_ocr: GOT-OCR2 (decoder derived from Qwen1.5-0.5B)",
+                                    "Tongyi Qianwen RESEARCH LICENSE AGREEMENT, non-commercial use only; the model "
+                                    "and its outputs may not be used to improve other large language models; see "
+                                    "https://huggingface.co/Qwen/Qwen1.5-0.5B/blob/main/LICENSE")) {
         return false;
     }
 
@@ -895,7 +896,7 @@ bool got_ocr::encode_vision(context & ctx, const float * pixels, vision_result &
         ggml_build_forward_expand(ngf, x);
 
         ggml_backend_sched_reset(ctx.sched);
-        if (!ggml_backend_sched_alloc_graph(ctx.sched, ngf)) {
+        if (!core_sched::alloc_graph(ctx.sched, ngf, "got_ocr")) {
             fprintf(stderr, "got_ocr: neck graph alloc failed, falling back to scalar\n");
             ggml_free(ng);
             // Fall through to error — shouldn't happen
@@ -1195,7 +1196,7 @@ bool got_ocr::run_llm_forward(context & ctx, const int32_t * token_ids, int n_to
     llm_graph lg = build_llm_graph(ctx, T, 0, false);
 
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, lg.gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, lg.gf, "got_ocr")) {
         fprintf(stderr, "got_ocr: llm graph alloc failed\n");
         ggml_free(lg.gctx);
         return false;
@@ -1488,6 +1489,8 @@ bool got_ocr::generate(context & ctx, const float * image_embeds, int n_image_to
                 orig_ngram ? "prompt+generated" : "generated");
 
     // KV cache
+    max_new_tokens = core_decode::clamp_new_tokens(max_new_tokens, (int)l.max_position_embeddings, n_prompt, "got_ocr");
+    if (max_new_tokens <= 0) return false;
     int total_seq = n_prompt + max_new_tokens + 16;
     if (!alloc_kv_cache(ctx, total_seq)) return false;
 
@@ -1668,6 +1671,8 @@ bool got_ocr::generate(context & ctx, const float * image_embeds, int n_image_to
     // Autoregressive decode
     long long decode_total_ms = 0;
     int decode_steps = 0;
+    core_decode::repetition_guard repeat_guard;
+    repeat_guard.push(next_token);
     for (int step = 0; step < max_new_tokens - 1; step++) {
         auto t_step = std::chrono::steady_clock::now();
         int32_t tok = (int32_t)next_token;
@@ -1697,6 +1702,10 @@ bool got_ocr::generate(context & ctx, const float * image_embeds, int n_image_to
         }
 
         if (is_stop(next_token)) break;
+        if (repeat_guard.push(next_token)) {
+            core_decode::report_repetition_stop("got_ocr", repeat_guard, (int)out.token_ids.size());
+            break;
+        }
     }
 
     if (bench) {

@@ -18,7 +18,11 @@ on:
       - 'ggml'
       - '.github/workflows/lfm2-arithmetic.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
+    # Shared build inputs (CMakeLists.txt, ggml, cmake/, src/core/, ...) start
+    # this on main pushes only; a PR touching them gets the Build tier
+    # (tools/ci_selection.py). Model-specific sources still run it here.
       - 'src/lfm2_embed.cpp'
       - 'src/core/quant_f32_matmul.h'
       - 'tests/test_quant_f32_matmul.cpp'
@@ -29,8 +33,6 @@ on:
       - 'src/core/shortest_double.*'
       - 'src/core/third_party/ryu/**'
       - 'tests/gemma_decision_rendering.py'
-      - 'CMakeLists.txt'
-      - 'ggml'
       - '.github/workflows/lfm2-arithmetic.yml'
   workflow_dispatch:
 
@@ -44,6 +46,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   outlier-activations:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

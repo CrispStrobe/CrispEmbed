@@ -174,7 +174,10 @@ unverified quality/speed status.
 `f16-f32-sensitive` recipe: eligible matrices use F16 storage while embeddings,
 visual-table weights, visual-head weights, output weights, norms, and vectors
 remain F32. It is a separate candidate requiring its own quality and speed
-evidence. No Q4 or Q8 OXR recipe is qualified or supplied.
+evidence. The mixed-precision exact candidate `f16layers_q8head_lmhead_f16` is
+recorded in [oxr-mixed-quality.md](oxr-mixed-quality.md) as an unpublished,
+opt-in recipe; no Q4 or standard Q8 OXR artifact is published or supplied, and
+the OXR licence gates remain unchanged.
 
 For a Git checkout, initialize the pinned submodules first:
 
@@ -618,6 +621,8 @@ minimum over the five cases: Q8_0 > 0.97, Q4_K mixed > 0.94). Hosted CPU lanes
 opt-in: `CRISPEMBED_QUANTIZE_OXR_LARGE=q8_0|mix` also quantizes embed_tokens, lm_head, vte and
 the 65532x4608 visual head (Q8_0; `mix` puts the visual head at Q4_K, after fusor-rs/oxr-wasm,
 MIT), `CRISPEMBED_QUANTIZE_OXR_VISION=f16` keeps the SigLIP2 tower F16 for any target type.
+Explicit `--tensor-type` rules apply after that policy, so a mixed recipe can keep e.g.
+`llm.lm_head.weight=f16` while the other large tables keep the policy type.
 The loader accepts the quantized large tables only when the GGUF records `oxr.quantize.large`.
 
 | recipe (run) | size* | min logits cos | worst stage cos | decoded vs original |
@@ -662,6 +667,25 @@ token-exact and within 1.1e-4 logits of CPU F16.
 Both clear their bars on Metal as on CPU and CUDA. Decode steps (one row) still use the
 CPU-bit-identical integer mat-vec with Q8_0-quantized activations on every backend; the German
 divergence follows that path, not the vision tower.
+
+### Mixed-precision follow-up (19 December 2026)
+
+Portable Kaggle CPU screening on main `6759193f3` + ggml `772cf744` tested static mixed recipes
+([details](oxr-mixed-quality.md), [receipt](../tests/results/oxr/mixed-quality-20261219.json)).
+Published Q8_0 still first diverges on German at token 55 and published Q4_K-head at 98 on this
+source; protecting `llm.lm_head.weight` at F16 moved the Q4_K-head divergence to 209 but no
+Q8_0/Q4_K-sized recipe became exact. Keeping all LLM decoder matrices F16 (LM head F16, vision F16,
+Q8_0 embed/vte/visual head) is token/text/EOS-exact on all five cases at 2,468.3 MiB
+(`2,588,192,256` bytes, SHA-256 `f87eccfa…6b7`); the Q4_K visual head still flips token 55 even
+with F16 LLM layers. A direct F32-source repeat (`97f07dd78`) authenticated the pinned checkpoint
+and reproduced all 752 tensor payloads byte-identically (2,588,192,256 bytes; tensor-data SHA-256
+`e0422173…4119`; 5/5 token/text/EOS exact vs original IDs; prefill cosines >= 0.999939 vs F16
+[report](../tests/results/oxr/f32-source-97f07dd7.json)). This remains an unpublished research
+candidate; it needs final-logit precision-acceptance scoring, CUDA/Metal checks and targeted
+minimal-layer narrowing before any owner decision. A round-3 screen (`54af5a0ff`, 11 recipes) found
+no exact partial F16-layer subset or Q6_K/Q5_K/IQ4_NL visual-head alternative
+([report](../tests/results/oxr/mixed-quality-round3-54af5a0ff.json)). The published files, aliases,
+defaults and app pins are unchanged.
 
 ## Validation evidence and remaining gates
 
@@ -821,3 +845,22 @@ The accompanying full source archive preserves the preceding MinerU
 integration and includes this OXR implementation, pinned GGML source,
 requirements, licenses, tests, reference tools, and this guide. Model weights
 and compiled binaries are acquired/built separately using the commands above.
+
+## Exact-candidate final-logit qualification — 19 December 2026
+
+The unpublished exact candidate `f16layers_q8head_lmhead_f16` (2,588,192,256 B, F32-derived
+SHA-256 `aeec9184494722fc5f81ef97b4cd15d53e6de33c23b5436d8b24ca5da6844225`) was scored
+against the pinned original Python F32 model on every generated position of the five
+frozen cases, not only prefill logits. On hosted portable CPU (source `47f63890b`, 4
+threads), 924 positions total (151,936-entry vocabulary each) had minimum final-logit
+cosine **0.999875070** (`receipt`); on hosted Tesla T4 CUDA (driver 580.178.04) the minimum
+was **0.999866602** (`receipt`). Both devices had top-1/argmax agreement 924/924, exact
+decoded IDs/text 5/5 with EOS 5/5, max abs ≤0.1282, and mean all-position cosine ≥0.9999951.
+Warm medians were CPU 13.9-95.5 s and CUDA 0.75-8.67 s (formula/German), with CUDA peak
+sampled GPU memory 4,461-4,837 MiB and native peak RSS 4.8-5.1 GiB CPU / 2.69-2.82 GiB CUDA.
+Full per-position metrics, raw-logit hashes, hashes, resources and limits are in the
+[CPU report](../tests/results/oxr/final-logits-cpu-47f63890.json),
+[CUDA report](../tests/results/oxr/final-logits-cuda-47f63890.json) and
+[mixed-precision notes](oxr-mixed-quality.md#final-logit-qualification-of-the-exact-candidate-19-december-2026).
+Metal parity was not measured (no Apple hardware available), and no publication, alias,
+default, recipe or app pin changed.

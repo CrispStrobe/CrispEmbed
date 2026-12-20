@@ -1,0 +1,85 @@
+{
+  "schema": "crispembed.internvl2-quant-recipes.v1",
+  "model": "OpenGVLab/InternVL2-1B",
+  "source": {
+    "model_revision": "0d75ccd166b1d0b79446ae6c5d1a4a667f1e6187",
+    "weights_sha256": "9420916a7fab7d2009f7907cdffa341c9cb6be7c5e0cf4ee193de16fde647dea",
+    "f16_gguf_repository": "cstr/internvl2-1b-crispembed-GGUF",
+    "f16_gguf_revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+    "f16_gguf_file": "internvl2-1b-f16.gguf",
+    "f16_gguf_sha256": "aef222c9d28fbe03a37c816cbeab716403363e05024d2dc7bd6c77824c9c8779",
+    "f32_converted_sha256": "9d64bae8be1d8a8199000a93e753ac79f85e683155e30de63222623ff78c2c58"
+  },
+  "policies": {
+    "internvl2_q8_lmhead_v1": {
+      "type": "q8_0",
+      "source": "f32",
+      "env": {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_q8_lmhead_v1"},
+      "policy_rules": ["v.*=f16", "l.lm_head.weight=f16"],
+      "equivalent_to": "q8_f32src_lmhead_f16",
+      "status": "measured",
+      "actual_tensors": {
+        "vision_projector": "F16 for v.blk.*/v.proj.* matrices; 4-D v.patch_embed.weight stays F32 for host convolution",
+        "decoder_matrices": "Q8_0",
+        "embedding": "Q8_0",
+        "lm_head": "F16",
+        "norms_biases": "F32"
+      },
+      "size_bytes": 1420293824,
+      "measured_candidate_bytes": 1420293728,
+      "measured_candidate_sha256": "19498aa6fdb1ff9eeb54bc33a21dc48d27188b648f9429e9717576cd6dde05b2",
+      "policy_artifact_sha256": "369f03983dbc731622a1d789efa2937d885c9ac423c79469d71a219e492031e7",
+      "notes": "Recommended Q8 policy: F32-source Q8 decoder with vision/projector and LM head F16. Strict full decoded both fresh pages exactly on CPU, CUDA and Vulkan (logits cosine min 0.999686/0.999714); CUDA legacy also decoded both pages exactly, while CPU/Vulkan legacy changed simple_table token 67 (CER 0.0272). The earlier internvl2_q8_v1 near-tie flip on simple_form token 34 is resolved by the F16 LM head. size_bytes is the named policy artifact (adds the internvl2.quantization.policy metadata key to the measured q8_f32src_lmhead_f16 tensor recipe). A six-page strict CUDA CLI panel scored mean CER 0.1145 (exact vs recovered upstream on en_prose, English form and table)."
+    },
+    "internvl2_q8_v1": {
+      "type": "q8_0",
+      "source": "f32",
+      "env": {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_q8_v1"},
+      "policy_rules": ["v.*=f16"],
+      "equivalent_to": "q8_f32src",
+      "status": "measured",
+      "actual_tensors": {
+        "vision_projector": "F16 for v.blk.*/v.proj.* matrices; 4-D v.patch_embed.weight stays F32 for host convolution",
+        "decoder_matrices": "Q8_0",
+        "embedding_lm_head": "Q8_0",
+        "norms_biases": "F32"
+      },
+      "size_bytes": 1292903616,
+      "notes": "Earlier Q8 policy with Q8_0 LM head and vision/projector F16; superseded by internvl2_q8_lmhead_v1 for strict decoding. The pinned Q8_0 artifact predates the vision-F16 rule and stores v.* as Q8_0. Strict CUDA/CPU/Vulkan full decodes simple_table exactly and flips simple_form token 34 (CER 0.2934); legacy CUDA decodes both pages exactly."
+    },
+    "internvl2_compact_v1": {
+      "type": "q4_k",
+      "source": "f16",
+      "env": {"CRISPEMBED_QUANTIZE_INTERNVL2_POLICY": "internvl2_compact_v1"},
+      "policy_rules": [
+        "v.*=f16",
+        "l.embed_tokens.weight=q8_0",
+        "l.lm_head.weight=q8_0",
+        "l.blk.*.attn_q.weight=q8_0",
+        "l.blk.*.attn_k.weight=q8_0",
+        "l.blk.*.attn_v.weight=q8_0",
+        "l.blk.*.attn_o.weight=q8_0",
+        "l.blk.*.ffn_down.weight=q6_k",
+        "l.blk.*.ffn_gate.weight=q8_0",
+        "l.blk.*.ffn_up.weight=q8_0"
+      ],
+      "equivalent_to": "q4k_vf16_down_q6k_gu_q8",
+      "status": "measured",
+      "actual_tensors": {
+        "vision_projector": "F16",
+        "attention": "Q8_0",
+        "embedding_lm_head": "Q8_0",
+        "ffn_gate_up": "Q8_0",
+        "ffn_down": "Q6_K",
+        "norms_biases": "F32"
+      },
+      "size_bytes": 1266974176,
+      "notes": "Requested q4_k base. InternVL2-1B hidden width 896 is not divisible by the 256-column K-quant super-block, so true Q4_K cannot hold attention, gate/up or the 896-wide rows; the measured compact recipe keeps Q6_K ffn_down and Q8_0 elsewhere with F16 vision. It contains no Q4_K tensor. Strict full decodes both fresh pages exactly on CUDA; legacy and vision_attn fail decoded output."
+    }
+  },
+  "selection": {
+    "q8": "internvl2_q8_lmhead_v1",
+    "compact": "internvl2_compact_v1",
+    "q4_k_verdict": "No true Q4_K recipe with 896-wide decoder rows reached sufficient decoded quality on the bounded fresh pages; Q4_K ffn_down caused early EOS on simple_table."
+  }
+}

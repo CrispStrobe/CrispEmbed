@@ -24,9 +24,9 @@ guard test checks every tracked file that the filter drops selects no lane.
 | --- | --- |
 | Markdown, evidence receipts, other workflows, heavy/Kaggle/converter tooling | No run |
 | Other Python tooling and tests not run by these lanes | Selector and result checks only |
-| Reviewed inpaint Python helpers, controls or JSON contracts | Python contracts on Linux, macOS and Windows; no submodules, CMake or native build |
-| `src/inpaint*`, `src/migan.*`, `src/latent_inpaint*`, inpaint CLI source | Linux desktop build plus three-platform inpaint native/CLI contracts; no mobile, sibling, WASM or Rust package builds |
-| Inpaint native/CLI tests or the synthetic video harness | Three-platform inpaint native/CLI contracts |
+| Reviewed inpaint Python helpers, controls or JSON contracts | Python contracts on Linux and Windows (macOS too on `main` and dispatch); no submodules, CMake or native build |
+| `src/inpaint*`, `src/migan.*`, `src/latent_inpaint*`, inpaint CLI source | Linux desktop build plus inpaint native/CLI contracts (Linux and Windows on PRs, plus macOS on `main` and dispatch); no mobile, sibling, WASM or Rust package builds |
+| Inpaint native/CLI tests or the synthetic video harness | Inpaint native/CLI contracts (Linux and Windows on PRs, plus macOS on `main` and dispatch) |
 | UltraBERT API-log/Kaggle-harness Python run after the Linux build | Linux desktop build and model-free suite |
 | Other compiled sources on a PR (`src/` outside core, `examples/`, C/C++ under `tests/`/`tools/`) | Linux desktop build, model-free suite and the Windows MSVC leg; macOS when the file carries Apple/Metal compile-time markers |
 | The same compiled sources pushed to `main` | All ordinary lanes |
@@ -35,9 +35,17 @@ guard test checks every tracked file that the filter drops selects no lane.
 | Embedding WASM wrapper or build script | Embedding WASM build |
 | Rust crates, workspace manifests or vendoring script | ARM64 C ABI type check, Rust source build and independently verified packaged crate |
 | `scripts/check-cpu-baseline.py` | All three desktop legs |
-| Root CMake, `cmake/`, `src/core/`, `ggml` gitlink or its contents, `.gitmodules`, version, license, public C ABI (`src/crispembed.{h,cpp}`) | All ordinary lanes |
-| Selector/cache implementation or selector tests | All ordinary lanes |
-| An ordinary workflow itself | All of that workflow's jobs |
+| `src/core/` on a PR | Linux build, model-free suite, MSVC and sibling CrispASR; macOS for Apple/Metal-marked files; inpaint Python contracts for the core files they pin |
+| Root CMake or `cmake/` on a PR whose changed lines name no platform/backend | Linux build, model-free suite, MSVC, sibling CrispASR and the Rust crate |
+| Root CMake or `cmake/` on a PR whose changed lines name a platform/backend (Metal, Vulkan, CUDA, BLAS, Apple, iOS, Android, Emscripten, WASM, `GGML_*`, shared-library options) | All ordinary lanes |
+| `src/crispembed.cpp` on a PR | Linux build, model-free suite, MSVC and the Rust crate |
+| `python/**` on a PR | Linux build and model-free suite (installed wheel, Marker lifecycle) |
+| `flutter/**` on a PR | All three desktops, Android, iOS and the Flutter bundle |
+| Selector implementation/tests or `build.yml` on a PR | Linux build, model-free suite and MSVC |
+| Root CMake, `cmake/`, `src/core/` and the C ABI pushed to `main`; `ggml` gitlink or its contents, `.gitmodules`, version, license, public C header (`src/crispembed.h`) on any event | All ordinary lanes |
+| Selector or compiler-cache implementation pushed to `main`; compiler cache on a PR | All ordinary lanes |
+| A PR labelled `ci:full` | All ordinary lanes |
+| An ordinary workflow itself (other than `build.yml` on a PR) | All of that workflow's jobs |
 | An unknown path or incomplete change detection | All ordinary lanes |
 | Manual dispatch | All lanes of the dispatched workflow |
 
@@ -55,8 +63,22 @@ and fails when a new dependency would be skipped.
 PRs are routed for speed, `main` for completeness: a compiled source on a PR
 gets Linux, the model-free suite and MSVC (the recurring cross-platform break),
 while the same file pushed to `main` selects every lane, so mobile, sibling,
-WASM, Rust package and macOS proof exists before the next tag. To get the full
-matrix on a PR, dispatch the workflow on its branch.
+WASM, Rust package and macOS proof exists before the next tag. Every PR-only
+rule lives in `pr_tier_lanes()`; a guard test checks, for every tracked file,
+that the PR lanes are a subset of the lanes a push to `main` selects.
+
+To get the full matrix on a PR, add the `ci:full` label. The ordinary workflows
+also trigger on `labeled`: adding `ci:full` reruns them at once with every lane
+selected (the selector reads the PR's labels from the event, so later pushes
+stay full until the label is removed). Any other label event gets its own
+concurrency group and skips its jobs, so it can neither start builds nor
+cancel the PR's real run. Dispatching the workflow on the branch also still
+works.
+
+CMake routing on a PR reads the changed lines (`git diff -U0` of
+`CMakeLists.txt` and `cmake/` from the merge base). A line that names a
+platform or backend keeps the full fallback; adding a source file or test
+target does not. If that diff cannot be computed, the fallback is full.
 
 The CLI-only exception follows the current CMake graph: these inpaint libraries
 are linked into the CLI and their tests, not `crispembed-shared` or either WASM
@@ -95,10 +117,10 @@ python3 tools/ci_selection.py classify CMakeLists.txt
 python3 tests/test_ci_selection.py -v
 ```
 
-Root `CMakeLists.txt` intentionally still selects everything. A PR adding a new
-target there, including the original stream PR, receives full proof. Moving
-unrelated CMake sections into smaller modules is a possible separate refactor;
-the selector does not infer safety from individual changed CMake lines.
+Root `CMakeLists.txt` pushed to `main` still selects everything. On a PR it
+selects the baseline, sibling and Rust crate unless its changed lines name a
+platform or backend (see above); label the PR `ci:full` when a CMake change
+affects a leg the PR tier does not build in a way those markers miss.
 
 ## Stable result checks and cancellation
 
@@ -116,7 +138,10 @@ Each result job uses
 `if: always()` and verifies the selector plus all its conditional dependencies.
 A failed/cancelled selector, missing output, selected job that was skipped,
 failed/cancelled job, or unchecked dependency fails the result. This avoids
-treating a skipped required job as proof that its work succeeded. Repository
+treating a skipped required job as proof that its work succeeded. When the selector succeeded and
+selected none of a workflow's lanes, its result job is skipped rather than run
+(a skipped check counts as passing), which saves an idle runner job on every
+PR that does not touch that workflow's lanes. Repository
 branch-protection settings are a separate configuration; this change does not
 modify them. GitHub documents
 [job-level skips](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions)

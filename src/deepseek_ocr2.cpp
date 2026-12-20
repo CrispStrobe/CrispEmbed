@@ -14,6 +14,7 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "core/gpu_backend_pref.h"
+#include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
 #include "core/env_gate.h"
 
@@ -2284,7 +2285,7 @@ static ggml_cgraph * build_ds_decode_step_graph(ds_ocr2_ctx & ctx, ggml_context 
             // flash_attn_ext already returns [hd, nh, T] — reshape straight, and
             // never append a trailing permute(0,2,1,3).
             attn = ggml_flash_attn_ext(g, Q, Kfull, Vfull, kv_mask, attn_scale, 0.0f, 0.0f);
-            ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32);
+            ggml_prec_set_acc(attn, GGML_PREC_F32);
             attn = ggml_reshape_2d(g, attn, D, 1);
         } else {
             // Same manual masked attention the legacy path uses by default.
@@ -2436,6 +2437,7 @@ static bool run_llm_decoder(ds_ocr2_ctx & ctx, const float * prompt_embeds, int 
     int n_generated = 0;
     std::vector<int32_t> cur_tokens; // tokens generated so far (single-token steps)
     int n_past = 0;
+    core_decode::repetition_guard repeat_guard;
 
     while (n_generated < max_new) {
         // Prefill (n_past==0) processes the whole assembled prompt; subsequent
@@ -2693,6 +2695,10 @@ static bool run_llm_decoder(ds_ocr2_ctx & ctx, const float * prompt_embeds, int 
         }
 
         if (next == lhp.eos_token_id) break;
+        if (repeat_guard.push(next)) {
+            core_decode::report_repetition_stop("deepseek_ocr2", repeat_guard, n_generated);
+            break;
+        }
 
         // Next step: single token (or, in no_kv mode, append to the full sequence)
         cur_tokens = { (int32_t)next };

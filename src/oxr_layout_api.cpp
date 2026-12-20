@@ -5,6 +5,7 @@
 // passed unchanged to OXR's parse_layout_batch. See licenses/oxr-LICENSE.
 #include "crispembed.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/python_float_repr.h"
 #include "layout_detect.h"
 
@@ -27,9 +28,8 @@ using core_pyrepr::append_python_float;
 extern "C" {
 
 crispembed_oxr_layout_context * crispembed_oxr_layout_init(const char * model_path, int n_threads) {
-    if (!model_path || !*model_path || !core_env::on("CRISPEMBED_OXR") ||
-        !core_env::on("CRISPEMBED_ACCEPT_OXR_LICENSE"))
-        return nullptr;
+    if (!model_path || !*model_path || !core_env::on("CRISPEMBED_OXR")) return nullptr;
+    if (!core_license::require_load("oxr", "the OXR-1.0 D-FINE layout model", core_license::kOxrNotice)) return nullptr;
     try {
         auto * ctx = new crispembed_oxr_layout_context();
         if (!layout_detect::load(&ctx->model, model_path, n_threads < 1 ? 1 : n_threads) ||
@@ -116,7 +116,8 @@ const char * crispembed_oxr_layout_timings(crispembed_oxr_layout_context * ctx) 
 
 const char * crispembed_oxr_layout_last_error(const crispembed_oxr_layout_context * ctx) {
     if (!ctx)
-        return "null OXR layout context (init requires CRISPEMBED_OXR=1, CRISPEMBED_ACCEPT_OXR_LICENSE=1 "
+        return "null OXR layout context (init requires CRISPEMBED_OXR=1, acceptance of the 'oxr' licence "
+               "(crispembed_accept_model_license, CRISPEMBED_ACCEPT_LICENSE or CRISPEMBED_ACCEPT_OXR_LICENSE=1) "
                "and an OXR D-FINE GGUF)";
     return ctx->error.c_str();
 }

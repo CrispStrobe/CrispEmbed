@@ -29,7 +29,9 @@ using core_cpu::to_f32;
 struct conv {
     ggml_tensor * w = nullptr;
     ggml_tensor * b = nullptr;
-    int in = 0, out = 0, k = 1, stride = 1, groups = 1;
+    // The text-line model downsamples height only in four depthwise layers:
+    // Paddle strides [2, 1] (H, W), so the strides are kept separately.
+    int in = 0, out = 0, k = 1, stride_h = 1, stride_w = 1, groups = 1;
 };
 
 struct bn {
@@ -44,7 +46,8 @@ struct block {
     bn dw_bn, pw_bn;
     bool se = false;
     conv se1, se2;
-    bool residual = false;
+    // PP-LCNet's DepthwiseSeparable block has no shortcut: the exported Paddle
+    // program's only adds are the SE convolution biases and the Linear bias.
 };
 
 struct context {
@@ -77,7 +80,8 @@ static ggml_tensor * prefix(const core_gguf::tensor_map & m, const std::string &
     return nullptr;
 }
 
-static conv make_conv(const core_gguf::tensor_map & m, int id, int in, int out, int k, int stride, int groups) {
+static conv make_conv(const core_gguf::tensor_map & m, int id, int in, int out, int k, int stride_h, int stride_w,
+                      int groups) {
     const std::string p = "ori.conv2d_" + std::to_string(id) + ".";
     conv c;
     c.w = prefix(m, p + "w_0");
@@ -85,7 +89,8 @@ static conv make_conv(const core_gguf::tensor_map & m, int id, int in, int out, 
     c.in = in;
     c.out = out;
     c.k = k;
-    c.stride = stride;
+    c.stride_h = stride_h;
+    c.stride_w = stride_w;
     c.groups = groups;
     return c;
 }
@@ -108,15 +113,39 @@ static int bn_id_for_conv(int id) {
 static bool apply_conv(const conv & c, const std::vector<float> & x, int h, int w, std::vector<float> & y, int & oh,
                        int & ow) {
     if (!c.w) return false;
-    oh = (h + c.k - 1 - c.k) / c.stride + 1 + (c.k - 1) / c.stride; // replaced below for clarity
     const int pad = c.k / 2;
-    oh = (h + 2 * pad - c.k) / c.stride + 1;
-    ow = (w + 2 * pad - c.k) / c.stride + 1;
+    oh = (h + 2 * pad - c.k) / c.stride_h + 1;
+    ow = (w + 2 * pad - c.k) / c.stride_w + 1;
     y.assign((size_t)c.out * oh * ow, 0.0f);
     auto weights = to_f32(c.w);
     auto bias = to_f32(c.b);
-    conv2d_cpu(x.data(), y.data(), weights.data(), bias.empty() ? nullptr : bias.data(), c.in, c.out, h, w, c.k, c.k,
-               c.stride, pad, c.groups);
+    if (c.stride_h == c.stride_w) {
+        conv2d_cpu(x.data(), y.data(), weights.data(), bias.empty() ? nullptr : bias.data(), c.in, c.out, h, w, c.k,
+                   c.k, c.stride_h, pad, c.groups);
+        return true;
+    }
+    // Asymmetric stride: only the depthwise layers have one.
+    if (c.groups != c.in || c.out != c.in) return false;
+    for (int ch = 0; ch < c.out; ++ch) {
+        const float * wk = weights.data() + (size_t)ch * c.k * c.k;
+        const float * xin = x.data() + (size_t)ch * h * w;
+        float * yo = y.data() + (size_t)ch * oh * ow;
+        const float b0 = bias.empty() ? 0.0f : bias[ch];
+        for (int oy = 0; oy < oh; ++oy)
+            for (int ox = 0; ox < ow; ++ox) {
+                float acc = b0;
+                for (int ky = 0; ky < c.k; ++ky) {
+                    const int iy = oy * c.stride_h - pad + ky;
+                    if (iy < 0 || iy >= h) continue;
+                    for (int kx = 0; kx < c.k; ++kx) {
+                        const int ix = ox * c.stride_w - pad + kx;
+                        if (ix < 0 || ix >= w) continue;
+                        acc += wk[ky * c.k + kx] * xin[(size_t)iy * w + ix];
+                    }
+                }
+                yo[(size_t)oy * ow + ox] = acc;
+            }
+    }
     return true;
 }
 
@@ -155,7 +184,6 @@ static bool run_conv_bn(const conv & c, const bn & b, std::vector<float> & x, in
 }
 
 static bool run_block(const block & b, std::vector<float> & x, int & h, int & w) {
-    std::vector<float> input = x;
     if (!run_conv_bn(b.dw, b.dw_bn, x, h, w)) return false;
     if (b.se) {
         const int channels = b.dw.out;
@@ -171,26 +199,88 @@ static bool run_block(const block & b, std::vector<float> & x, int & h, int & w)
         for (int c = 0; c < channels; ++c)
             for (int i = 0; i < h * w; ++i) x[(size_t)c * h * w + i] *= pooled[c];
     }
-    if (!run_conv_bn(b.pw, b.pw_bn, x, h, w)) return false;
-    if (b.residual && input.size() == x.size())
-        for (size_t i = 0; i < x.size(); ++i) x[i] += input[i];
-    return true;
+    return run_conv_bn(b.pw, b.pw_bn, x, h, w);
 }
 
-static std::vector<float> preprocess(const uint8_t * px, int width, int height, int channels) {
-    constexpr int H = 80, W = 160;
-    std::vector<float> out((size_t)3 * H * W);
-    for (int y = 0; y < H; ++y)
-        for (int x = 0; x < W; ++x) {
-            const int sx = std::min(width - 1, std::max(0, (int)std::floor((x + 0.5f) * width / float(W))));
-            const int sy = std::min(height - 1, std::max(0, (int)std::floor((y + 0.5f) * height / float(H))));
-            const uint8_t * p = px + ((size_t)sy * width + sx) * channels;
-            constexpr float mean[3] = { 0.485f, 0.456f, 0.406f };
-            constexpr float stdev[3] = { 0.229f, 0.224f, 0.225f };
-            for (int c = 0; c < 3; ++c)
-                out[(size_t)c * H * W + y * W + x] = (p[std::min(c, channels - 1)] / 255.0f - mean[c]) / stdev[c];
+// cv2.resize(..., INTER_LINEAR) on uint8, as PaddleX's ResizeImage does: the
+// half-pixel source coordinate, edge clamping, 11-bit fixed-point weights and
+// the vectorised rounding back to uint8 are OpenCV's, so the network sees the same pixels
+// as the original predictor (tools/dump_pplcnet_orientation_reference.py).
+static void cv2_linear_coeffs(int dst, int src, std::vector<int> & idx, std::vector<int> & w0) {
+    constexpr int kScale = 1 << 11;                 // INTER_RESIZE_COEF_SCALE
+    const double scale = 1.0 / ((double)dst / src); // OpenCV: 1 / inv_scale
+    idx.resize(dst);
+    w0.resize(dst);
+    for (int d = 0; d < dst; ++d) {
+        float f = (float)((d + 0.5) * scale - 0.5);
+        int i = (int)std::floor(f);
+        f -= (float)i;
+        if (i < 0) {
+            i = 0;
+            f = 0.0f;
         }
+        if (i >= src - 1) {
+            i = src - 1;
+            f = 0.0f;
+        }
+        idx[d] = i;
+        w0[d] = (int)std::lrint((1.0f - f) * kScale);
+    }
+}
+
+std::vector<float> preprocess(const uint8_t * px, int width, int height, int channels) {
+    constexpr int H = 80, W = 160;
+    constexpr int kScale = 1 << 11;
+    std::vector<int> sx, wx, sy, wy;
+    cv2_linear_coeffs(W, width, sx, wx);
+    cv2_linear_coeffs(H, height, sy, wy);
+    // PaddleX Normalize: x * (scale / std) + (-mean / std), in float32.
+    constexpr double mean[3] = { 0.485, 0.456, 0.406 };
+    constexpr double stdev[3] = { 0.229, 0.224, 0.225 };
+    float alpha[3], beta[3];
+    for (int c = 0; c < 3; ++c) {
+        alpha[c] = (float)(0.00392156862745098 / stdev[c]);
+        beta[c] = (float)(-mean[c] / stdev[c]);
+    }
+    auto sample = [&](int y, int x, int c) -> int {
+        return px[((size_t)y * width + x) * channels + std::min(c, channels - 1)];
+    };
+    std::vector<float> out((size_t)3 * H * W);
+    for (int y = 0; y < H; ++y) {
+        const int y0 = sy[y], y1 = std::min(y0 + 1, height - 1);
+        const int b0 = wy[y], b1 = kScale - wy[y];
+        for (int x = 0; x < W; ++x) {
+            const int x0 = sx[x], x1 = std::min(x0 + 1, width - 1);
+            const int a0 = wx[x], a1 = kScale - wx[x];
+            for (int c = 0; c < 3; ++c) {
+                const int top = sample(y0, x0, c) * a0 + sample(y0, x1, c) * a1;
+                const int bottom = sample(y1, x0, c) * a0 + sample(y1, x1, c) * a1;
+                // OpenCV's vectorised vertical pass (VResizeLinearVec_32s8u),
+                // which every 160x3 output row takes: 16-bit mulhi on the
+                // horizontal sums shifted right by 4, then round off 2 bits.
+                // Not the exact (... + 2^21) >> 22, which differs by one level.
+                int v = ((((top >> 4) * b0) >> 16) + (((bottom >> 4) * b1) >> 16) + 2) >> 2;
+                v = std::clamp(v, 0, 255);
+                out[(size_t)c * H * W + (size_t)y * W + x] = (float)v * alpha[c] + beta[c];
+            }
+        }
+    }
     return out;
+}
+
+// The head's Dropout(p=0.2) is exported with mode downgrade_in_infer, which at
+// inference multiplies the 1280 features by 1 - p instead of passing them on.
+constexpr float kHeadDropoutKeep = 0.8f;
+
+// Paddle's Linear weight is [in, out] = [1280, 2] (ggml ne = {2, 1280}); the
+// dot products want one contiguous row of 1280 inputs per output class.
+static std::vector<float> fc_rows(const ggml_tensor * w) {
+    auto v = to_f32(w);
+    if (w->ne[0] != 2 || w->ne[1] != 1280) return v; // already [out, in]
+    std::vector<float> rows(v.size());
+    for (int i = 0; i < 1280; ++i)
+        for (int o = 0; o < 2; ++o) rows[(size_t)o * 1280 + i] = v[(size_t)i * 2 + o];
+    return rows;
 }
 
 static ggml_tensor * graph_conv(ggml_context * g, ggml_tensor * x, const conv & c) {
@@ -203,8 +293,9 @@ static ggml_tensor * graph_conv(ggml_context * g, ggml_tensor * x, const conv & 
     // [KW, KH, IC/G, OC] layout. Do not transpose them again here.
     ggml_tensor * w = c.w;
     if (w->type != GGML_TYPE_F32) w = ggml_cast(g, w, GGML_TYPE_F32);
-    x = c.groups == c.in ? ggml_conv_2d_dw(g, w, x, c.stride, c.stride, c.k / 2, c.k / 2, 1, 1)
-                         : ggml_conv_2d(g, w, x, c.stride, c.stride, c.k / 2, c.k / 2, 1, 1);
+    // ggml dimension 0 is the width, dimension 1 the height.
+    x = c.groups == c.in ? ggml_conv_2d_dw(g, w, x, c.stride_w, c.stride_h, c.k / 2, c.k / 2, 1, 1)
+                         : ggml_conv_2d(g, w, x, c.stride_w, c.stride_h, c.k / 2, c.k / 2, 1, 1);
     if (c.b) x = ggml_add(g, x, ggml_reshape_3d(g, c.b, 1, 1, c.out));
     return x;
 }
@@ -230,7 +321,6 @@ static ggml_tensor * graph_conv_bn(ggml_context * g, ggml_tensor * x, const conv
 }
 
 static ggml_tensor * graph_block(ggml_context * g, ggml_tensor * x, const block & b) {
-    ggml_tensor * identity = x;
     x = graph_conv_bn(g, x, b.dw, b.dw_bn);
     if (!x) return nullptr;
     if (b.se) {
@@ -246,26 +336,13 @@ static ggml_tensor * graph_block(ggml_context * g, ggml_tensor * x, const block 
         pooled = ggml_clamp(g, ggml_scale_bias(g, pooled, 1.0f / 6.0f, 0.5f), 0.0f, 1.0f);
         x = ggml_mul(g, x, pooled);
     }
-    x = graph_conv_bn(g, x, b.pw, b.pw_bn);
-    if (!x) return nullptr;
-    return b.residual ? ggml_add(g, x, identity) : x;
+    return graph_conv_bn(g, x, b.pw, b.pw_bn);
 }
 
+// ggml's [W,H,C] input tensor stores each channel plane contiguously (CHW),
+// the layout preprocess() produces.
 static std::vector<float> preprocess_graph(const uint8_t * px, int width, int height, int channels) {
-    constexpr int H = 80, W = 160;
-    // ggml's [W,H,C] tensor stores each channel plane contiguously (CHW).
-    std::vector<float> out((size_t)W * H * 3);
-    constexpr float mean[3] = { 0.485f, 0.456f, 0.406f };
-    constexpr float stdev[3] = { 0.229f, 0.224f, 0.225f };
-    for (int y = 0; y < H; ++y)
-        for (int x = 0; x < W; ++x) {
-            const int sx = std::min(width - 1, std::max(0, (int)std::floor((x + 0.5f) * width / float(W))));
-            const int sy = std::min(height - 1, std::max(0, (int)std::floor((y + 0.5f) * height / float(H))));
-            const uint8_t * p = px + ((size_t)sy * width + sx) * channels;
-            for (int c = 0; c < 3; ++c)
-                out[(size_t)c * W * H + y * W + x] = (p[std::min(c, channels - 1)] / 255.0f - mean[c]) / stdev[c];
-        }
-    return out;
+    return preprocess(px, width, height, channels);
 }
 
 static bool build_graph(context * c) {
@@ -308,9 +385,11 @@ static bool build_graph(context * c) {
     const int head_spatial = (int)(x->ne[0] * x->ne[1]);
     x = ggml_scale(g, ggml_sum_rows(g, ggml_reshape_2d(g, x, head_spatial, 1280)), 1.0f / float(head_spatial));
     x = ggml_reshape_1d(g, x, 1280);
-    // The converted GGUF tensor is already laid out contiguously for the
-    // [in,out] matmul view; reshape the metadata without transposing values.
-    c->graph_logits = ggml_add(g, ggml_mul_mat(g, ggml_reshape_2d(g, c->fc_w, 1280, 2), x), c->fc_b);
+    // Paddle's Linear weight is [in, out] (ggml ne = {2, 1280}); mul_mat wants
+    // ne = {1280, 2}, i.e. the transpose, not a reshape of the same bytes.
+    x = ggml_scale(g, x, kHeadDropoutKeep);
+    ggml_tensor * fc = c->fc_w->ne[0] == 2 ? ggml_cont(g, ggml_transpose(g, c->fc_w)) : c->fc_w;
+    c->graph_logits = ggml_add(g, ggml_mul_mat(g, fc, x), c->fc_b);
     if (core_env::on("PPLCNET_ORIENTATION_GRAPH_DEBUG"))
         fprintf(stderr, "pplcnet graph fc ne=%lld,%lld type=%d\n", (long long)c->fc_w->ne[0], (long long)c->fc_w->ne[1],
                 (int)c->fc_w->type);
@@ -346,10 +425,10 @@ context * init(const char * path, int n_threads) {
         return nullptr;
     }
     const auto & m = c->wl.tensors;
-    c->stem = make_conv(m, 0, 3, 16, 3, 2, 1);
+    c->stem = make_conv(m, 0, 3, 16, 3, 2, 2, 1);
     c->stem_bn = make_bn(m, 0);
     struct spec {
-        int dw, pw, in, out, k, stride;
+        int dw, pw, in, out, k, stride_h; // depthwise stride: [stride_h, 1]
         bool se;
         int se1, se2;
     };
@@ -364,19 +443,18 @@ context * init(const char * path, int n_threads) {
     };
     for (const auto & s : specs) {
         block b;
-        b.dw = make_conv(m, s.dw, s.in, s.in, s.k, s.stride, s.in);
+        b.dw = make_conv(m, s.dw, s.in, s.in, s.k, s.stride_h, 1, s.in);
         b.dw_bn = make_bn(m, bn_id_for_conv(s.dw));
-        b.pw = make_conv(m, s.pw, s.in, s.out, 1, 1, 1);
+        b.pw = make_conv(m, s.pw, s.in, s.out, 1, 1, 1, 1);
         b.pw_bn = make_bn(m, bn_id_for_conv(s.pw));
         b.se = s.se;
-        b.residual = s.in == s.out && s.stride == 1;
         if (b.se) {
-            b.se1 = make_conv(m, s.se1, s.in, s.in / 4, 1, 1, 1);
-            b.se2 = make_conv(m, s.se2, s.in / 4, s.in, 1, 1, 1);
+            b.se1 = make_conv(m, s.se1, s.in, s.in / 4, 1, 1, 1, 1);
+            b.se2 = make_conv(m, s.se2, s.in / 4, s.in, 1, 1, 1, 1);
         }
         c->blocks.push_back(b);
     }
-    c->head = make_conv(m, 31, 512, 1280, 1, 1, 1);
+    c->head = make_conv(m, 31, 512, 1280, 1, 1, 1, 1);
     c->fc_w = prefix(m, "ori.linear_0.w_0");
     c->fc_b = prefix(m, "ori.linear_0.b_0");
     if (c->use_graph && !build_graph(c)) {
@@ -470,9 +548,10 @@ result classify_raw(context * c, const uint8_t * px, int width, int height, int 
         int oh = 0, ow = 0;
         if (!apply_conv(c->head, pooled, 1, 1, y, oh, ow)) return {};
         hardswish(y);
+        for (float & v : y) v *= kHeadDropoutKeep;
         if (core_env::on("PPLCNET_ORIENTATION_GRAPH_DEBUG"))
             fprintf(stderr, "pplcnet cpu head %.7g %.7g %.7g %.7g\n", y[0], y[1], y[2], y[3]);
-        auto fw = to_f32(c->fc_w), fb = to_f32(c->fc_b);
+        auto fw = fc_rows(c->fc_w), fb = to_f32(c->fc_b);
         float cpu_logits[2] = {};
         linear_cpu(y.data(), cpu_logits, 1280, 2, fw.data(), fb.data());
         if (core_env::on("PPLCNET_ORIENTATION_GRAPH_DEBUG"))
@@ -504,7 +583,8 @@ result classify_raw(context * c, const uint8_t * px, int width, int height, int 
     int oh = 0, ow = 0;
     if (!apply_conv(c->head, pooled, 1, 1, y, oh, ow)) return r;
     hardswish(y);
-    auto fw = to_f32(c->fc_w), fb = to_f32(c->fc_b);
+    for (float & v : y) v *= kHeadDropoutKeep;
+    auto fw = fc_rows(c->fc_w), fb = to_f32(c->fc_b);
     float logits[2] = {};
     linear_cpu(y.data(), logits, 1280, 2, fw.data(), fb.data());
     r.logits[0] = logits[0];

@@ -307,7 +307,7 @@ struct graph_kv_decoder::impl {
         } else {
             y = ggml_mul_mat(g, ggml_cast(g, weight, GGML_TYPE_F32), x);
         }
-        if (y->op == GGML_OP_MUL_MAT) ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+        if (y->op == GGML_OP_MUL_MAT) ggml_prec_set_acc(y, GGML_PREC_F32);
         return y;
     }
 };
@@ -535,11 +535,11 @@ bool graph_kv_decoder::forward(const float * hidden, int tokens, int threads, st
             ggml_tensor * vall = ggml_view_3d(g, s.values, d, Lk, kh, row, plane, 0);
             ggml_tensor * q = ggml_cont(g, ggml_permute(g, qr, 0, 2, 1, 3)); // [d, T, qh]
             ggml_tensor * kq = ggml_mul_mat(g, kall, q);                     // [Lk, T, qh]; head h -> kv h/(qh/kh)
-            ggml_mul_mat_set_prec(kq, GGML_PREC_F32);
+            ggml_prec_set_acc(kq, GGML_PREC_F32);
             kq = ggml_soft_max_ext(g, kq, mask, scale, 0.0f);
             ggml_tensor * vt = ggml_cont(g, ggml_permute(g, vall, 1, 0, 2, 3)); // [Lk, d, kh]
             ggml_tensor * o = ggml_mul_mat(g, vt, kq);                          // [d, T, qh]
-            ggml_mul_mat_set_prec(o, GGML_PREC_F32);
+            ggml_prec_set_acc(o, GGML_PREC_F32);
             o = ggml_cont(g, ggml_permute(g, o, 0, 2, 1, 3)); // [d, qh, T]
             ggml_tensor * pooled = ggml_map_custom2(g, o, gate, op_gate, GGML_N_TASKS_MAX, nullptr);
             mixed = p.mm(g, a.out, ggml_reshape_2d(g, pooled, qh * d, T));

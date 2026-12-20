@@ -49,6 +49,28 @@ The pure transform closure is `paddlex/modules/base/utils/pdparams2safetensors/m
 
 Source inspection also found that the upstream rename/mapping helpers assign directly into result dictionaries. A comparison wrapper must reject key collisions and account for every source key, every declared training-only drop, all consumed fusion-group inputs, and every final target key before making any coverage claim. Full shape/dtype/value/byte correspondence against all 150 frozen safetensors entries remains required. These source files were read only; no transform or parameter load was executed. No evidence currently establishes that this revision produced the historical safetensors file. Even a future candidate match would not validate or replace the known-negative `0736086f72f666350ebcdc0c3a504eeac89cdfad` original deployment.
 
+## Hosted parameter correspondence — 17 December 2026
+
+The official training candidate and the frozen safetensors payload passed their
+SHA-256 checks. The CPU run used the pinned PaddleX rename, preprocessing,
+RepDW fusion and mapping rules without running a model forward or writing
+converted weights. It accounted for 290 source parameters, including 84
+official training-only exclusions, and produced all 150 expected target keys.
+
+All 136 non-folded tensors and four of 14 folded tensors are byte-exact. The
+remaining ten are RepDW weights or biases, with matching shapes and F32 dtypes.
+The largest absolute difference is 3.58e-7. The exact qualification gate remains
+failed. The retained deployment mismatch and current production default are
+unaffected. [Run identity and counts](../../../tests/results/ppocrv6-training-correspondence-20261217.json)
+
+An independent zero-forward comparison also invoked PaddleOCR's own
+`RepDWConv.rep()` with the authenticated training tensors. It matched zero
+of the 14 folded tensors byte for byte, with a maximum absolute difference
+of 9.54e-7. The published safetensors payload predates both commits that
+introduce this PaddleOCR source file. The exact qualification depends on the
+publisher's original fold implementation and environment, or a separately
+published deployment with a complete matching tensor ledger.
+
 ## Unchanged numerical boundary
 
 The original checkpoint negative remains authoritative: [run 47115427744](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47115427744), **0/90** original-to-safetensors parameters exact, including **0/50** non-folded parameters; **84/84** safetensors-converter-to-GGUF tensors exact. [PR #287](https://github.com/CrispStrobe/CrispEmbed/pull/287) stays blocked at `daf3bf35e539a4978215df5c41f61dbe70bcf909`. No new reference/native forwards, stage comparison, decoded-quality evidence, checkpoint substitution, gate changes, production fix or model regeneration occurred. Exact training/export/conversion history remains unproven.

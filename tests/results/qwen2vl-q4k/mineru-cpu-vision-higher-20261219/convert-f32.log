@@ -1,0 +1,35 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  3.05it/s]Fetching 7 files:  57%|█████▋    | 4/7 [00:06<00:04,  1.61s/it]Fetching 7 files: 100%|██████████| 7/7 [00:06<00:00,  1.16it/s]
+Validated 681 tensors and 151674 tokenizer entries
+Converted 1/681
+Converted 65/681
+Converted 129/681
+Converted 193/681
+Converted 257/681
+Converted 321/681
+Converted 385/681
+Converted 449/681
+Converted 513/681
+Converted 577/681
+Converted 641/681
+{
+  "model": "opendatalab/MinerU2.5-Pro-2604-1.2B",
+  "expected_revision": "d3f5e08d073c21466bbabe21c71bb1e9c2e595da",
+  "source_revision": "d3f5e08d073c21466bbabe21c71bb1e9c2e595da",
+  "source_sha256": {
+    "chat_template.jinja": "a0bc6f6fc7a29a80017a433e8f03a1cc1236e838a944a2d034295a60c4f2fddb",
+    "config.json": "22097df08750242647a513043636a8dff16820a09757e9271e220bdea378df28",
+    "generation_config.json": "02b54ab57bff2fb18a9b0a731b4b9184c255ba36844786df367938d8d89e288f",
+    "model.safetensors": "f2650d91aaa619534980445034f62cde27fc3fa0430aaf5c3302b91179cad0c5",
+    "preprocessor_config.json": "5c7cbf12d0666ceed8eb25506f18c19ec67788215ada306e8ab2cd67cbdfcd07",
+    "tokenizer.json": "dceac5fc54a795ee7570d17902b47bd05412dc2afa62bdf325c3f97fcb5b87fe",
+    "tokenizer_config.json": "d762430b9c668b5c3ad95e26626e3982d5b2a59c18ff214d621d1de4318ff376"
+  },
+  "recipe": "f32",
+  "tensor_count": 681,
+  "tokenizer_size": 151674,
+  "embedding_rows": 151936,
+  "gguf_sha256": "ef6ea875747011d46bcf6e560755556b17b77fa9a36fb74ef6642d5c6d215572",
+  "gguf_size_bytes": 4630070208,
+  "quality_parity_verified": false,
+  "speed_parity_verified": false
+}

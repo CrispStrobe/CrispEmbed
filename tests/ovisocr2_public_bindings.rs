@@ -25,6 +25,7 @@ fn main() {
         cleanup: OcrCleanupSpec { enabled: false, ..Default::default() },
         det_prob_threshold: 0.0, det_box_threshold: 0.0, det_target_short: 0,
         vlm_max_tokens: 12, vlm_prompt: String::new(), min_chars: 1, min_confidence: 0.0,
+        ..Default::default()
     };
     let mut pipe = CrispOcrPipeline::from_stages(false, None, None, None, None, None, None, &[stage], 2)
         .expect("Ovis stage 21");

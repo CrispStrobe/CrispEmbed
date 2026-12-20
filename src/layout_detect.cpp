@@ -20,6 +20,7 @@
 #include "core/gpu_backend_pref.h"
 #include "gguf.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/opencv_lanczos4_u8.h"
 
 // stb_image declarations
@@ -229,13 +230,13 @@ bool load(context ** out, const char * path, int n_threads) {
             }
             // OXR License gate (Apache-2.0 plus additional terms, licenses/oxr-LICENSE),
             // identical to src/oxr_ocr.cpp: every surface loading these weights.
-            if (!core_env::on("CRISPEMBED_OXR") || !core_env::on("CRISPEMBED_ACCEPT_OXR_LICENSE")) {
-                fprintf(stderr,
-                        "layout_detect: the OXR-1.0 layout model requires CRISPEMBED_OXR=1 and\n"
-                        "  CRISPEMBED_ACCEPT_OXR_LICENSE=1. OXR weights are under the OXR License (Apache-2.0 with\n"
-                        "  additional terms): commercial use needs a SoMark license above USD 2M total funding or\n"
-                        "  annual revenue; online services must credit SoMark OXR; no hosted API competing with\n"
-                        "  SoMark's, at any size. See licenses/oxr-LICENSE.\n");
+            if (!core_env::on("CRISPEMBED_OXR")) {
+                fprintf(stderr, "layout_detect: the OXR-1.0 layout model requires CRISPEMBED_OXR=1\n");
+                core_gguf::free_metadata(meta);
+                return false;
+            }
+            if (!core_license::require_load("oxr", "layout_detect: the OXR-1.0 D-FINE layout model",
+                                            core_license::kOxrNotice)) {
                 core_gguf::free_metadata(meta);
                 return false;
             }
@@ -482,7 +483,7 @@ static ggml_status heron_compute(ggml_backend_t backend, ggml_cgraph * gf) {
     if (prec && !ggml_backend_is_cpu(backend))
         for (int i = 0; i < ggml_graph_n_nodes(gf); i++) {
             ggml_tensor * node = ggml_graph_node(gf, i);
-            if (node->op == GGML_OP_MUL_MAT) ggml_mul_mat_set_prec(node, GGML_PREC_F32);
+            if (node->op == GGML_OP_MUL_MAT) ggml_prec_set_acc(node, GGML_PREC_F32);
         }
     return ggml_backend_graph_compute(backend, gf);
 }
@@ -2725,7 +2726,7 @@ bool run_graph(context * ctx, graph_scope & gs, const std::vector<std::pair<cons
     if (ctx->dfine && ctx->dfine->gpu && dfine_gpu_prec_f32() && !g_layout_split_f16)
         for (int i = 0; i < ggml_graph_n_nodes(gs.gf); i++) {
             ggml_tensor * node = ggml_graph_node(gs.gf, i);
-            if (node->op == GGML_OP_MUL_MAT) ggml_mul_mat_set_prec(node, GGML_PREC_F32);
+            if (node->op == GGML_OP_MUL_MAT) ggml_prec_set_acc(node, GGML_PREC_F32);
         }
     if (core_env::on("CRISPEMBED_OXR_LAYOUT_MM_SHAPES")) // diagnostic: GEMM shapes and FLOPs
         for (int i = 0; i < ggml_graph_n_nodes(gs.gf); i++) {
@@ -3394,8 +3395,12 @@ static bool dfine_require(context * ctx) {
         if (ctx) ctx->error = "not a D-FINE layout context";
         return false;
     }
-    if (!core_env::on("CRISPEMBED_OXR") || !core_env::on("CRISPEMBED_ACCEPT_OXR_LICENSE")) {
-        ctx->error = "OXR layout requires CRISPEMBED_OXR=1 and CRISPEMBED_ACCEPT_OXR_LICENSE=1";
+    if (!core_env::on("CRISPEMBED_OXR")) {
+        ctx->error = "OXR layout requires CRISPEMBED_OXR=1";
+        return false;
+    }
+    if (!core_license::load_accepted("oxr")) {
+        ctx->error = core_license::refusal_message("oxr", "the OXR-1.0 D-FINE layout model", core_license::kOxrNotice);
         return false;
     }
     return true;

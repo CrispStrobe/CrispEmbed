@@ -4,6 +4,8 @@ name: Inpainting CLI and image contracts
 # are validated by their PR, avoiding a second copy of each platform matrix.
 on:
   pull_request:
+    # labeled: adding the ci:full label reruns this with every lane selected.
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     branches: [main]
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
@@ -111,11 +113,14 @@ permissions:
 
 # Superseded pushes/PR updates on a branch cancel its older runs. Main pushes and
 # manual dispatches get one group per run, so they are never cancelled or dropped.
+# Any other label event gets a group of its own (and its jobs skip), so it
+# can never cancel the PR's real run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci:full' && format('-label-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   changes:
+    if: github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full')
     name: Select necessary CI
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -142,12 +147,16 @@ jobs:
         uses: ./.github/actions/ci-select
 
   contracts:
+    # macOS runners are the scarcest on this account (a few concurrent jobs
+    # shared by every repo), so on pull requests this leg waited for hours and
+    # was then cancelled by the next push. PRs run Linux/Windows; main pushes
+    # and manual dispatch (workflow_dispatch on the PR branch) add macOS.
     needs: changes
-    if: needs.changes.outputs.inpaint_python == 'true'
+    if: "${{ (needs.changes.outputs.inpaint_python == 'true') && github.event.pull_request.draft != true }}"
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2022]
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-24.04","windows-2022"]' || '["ubuntu-24.04","macos-15","windows-2022"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults:
@@ -265,7 +274,9 @@ jobs:
 
   result:
     name: Inpainting result
-    if: always()
+    # Skipped (which counts as passing) only when the selector succeeded and
+    # selected none of this workflow's lanes; otherwise it checks every job.
+    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') && (needs.changes.result != 'success' || needs.changes.outputs.inpaint_python == 'true') }}"
     needs: [changes, contracts]
     runs-on: ubuntu-latest
     timeout-minutes: 5

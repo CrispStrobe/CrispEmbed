@@ -1,0 +1,54 @@
+PP-DocLayoutV4 inference in CrispEmbed
+======================================
+
+The original CrispEmbed code remains MIT licensed. The PP-DocLayoutV4 C++
+adaptations in src/pp_doclayout_v4_encoder.cpp, src/pp_doclayout_v4_decoder.cpp
+and src/pp_doclayout_v4_postprocess.{h,cpp} are licensed under Apache License,
+Version 2.0. Preserve this notice and models/licenses/apache-2.0/LICENSE when
+redistributing these portions.
+
+Upstream:
+Copyright 2025 Baidu Inc and The HuggingFace Inc. team.
+https://github.com/huggingface/transformers/blob/be298fb8854d068d0f0eeeba29bbeedafb02b909/src/transformers/models/hgnet_v2/modeling_hgnet_v2.py
+
+Copyright 2026 The PaddlePaddle Team and The HuggingFace Inc. team. All rights reserved.
+https://github.com/huggingface/transformers/blob/be298fb8854d068d0f0eeeba29bbeedafb02b909/src/transformers/models/pp_doclayout_v4/modeling_pp_doclayout_v4.py
+https://github.com/huggingface/transformers/blob/be298fb8854d068d0f0eeeba29bbeedafb02b909/src/transformers/models/pp_doclayout_v4/image_processing_pp_doclayout_v4.py
+
+Modified into native C++ using row-major tensors, source weight names,
+bounded convolution buffers, fixed-size HGNetV2 and hybrid encoder,
+deformation and deformable attention heads, and reading-order inference.
+The postprocessor includes shape and finite checks, flattened top-k, quad
+geometry, graph cycle removal, topological order, component votes and rank
+mapping. Equal-score flat indices are explicitly ordered for reproducibility.
+
+The official PP-DocLayoutV4_safetensors model card also identifies the
+weights as Apache-2.0:
+https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_safetensors/tree/129c3f7aa406953441d56d443ac6883733d69f24
+
+No model weights are distributed or published in this change.
+
+PaddleOCR-VL page correction and region cropping
+================================================
+
+Copyright (c) 2024 PaddlePaddle Authors. All Rights Reserved.
+PaddleX, Apache License 2.0
+https://github.com/PaddlePaddle/PaddleX/blob/42321d9c436de6ed7f4df34ae84c472eba54da00/paddlex/inference/pipelines/components/common/page_rectify.py
+https://github.com/PaddlePaddle/PaddleX/blob/42321d9c436de6ed7f4df34ae84c472eba54da00/paddlex/inference/pipelines/components/common/crop_image_regions.py
+
+CrispEmbed's src/paddle_rectify.{h,cpp} adapts the PaddleX page correction
+policy and CropByBoxes geometry to bounded native RGB8 crops. Preserve this
+notice and models/licenses/apache-2.0/LICENSE when redistributing these files.
+
+OpenCV 4.12.0 is a development reference for polygon rasterization and
+perspective interpolation. The native implementation has no OpenCV runtime
+dependency. The project is distributed under Apache License 2.0. These two
+source files carry their own permissive Intel and OpenCV license notices.
+
+drawing.cpp, Copyright (C) 2000, Intel Corporation, all rights reserved.
+https://github.com/opencv/opencv/blob/49486f61fb25722cbcf586b7f4320921d46fb38e/modules/imgproc/src/drawing.cpp
+
+imgwarp.cpp, Copyright (C) 2000-2008, Intel Corporation, all rights reserved.
+Copyright (C) 2009, Willow Garage Inc., all rights reserved.
+Copyright (C) 2014-2015, Itseez Inc., all rights reserved.
+https://github.com/opencv/opencv/blob/49486f61fb25722cbcf586b7f4320921d46fb38e/modules/imgproc/src/imgwarp.cpp

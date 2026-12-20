@@ -13,6 +13,7 @@
 #include "minicpm_ocr.h"
 
 #include "core/env_gate.h"
+#include "core/generation_bounds.h"
 #include "core/low_memory.h"
 #include "ggml-cpu.h"
 #include "minicpm_ocr_tiles.h"
@@ -343,6 +344,7 @@ const char * recognize(minicpm_ocr_context & c, const uint8_t * pixels, int w, i
         }
     } close_logits{ logits_out };
     std::vector<double> step_ms;
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < c.max_tokens; ++step) {
         if (current.logits.size() != vocab ||
             !std::all_of(current.logits.begin(), current.logits.end(), [](float x) { return std::isfinite(x); }))
@@ -357,6 +359,10 @@ const char * recognize(minicpm_ocr_context & c, const uint8_t * pixels, int w, i
         c.confidences.push_back(float(std::exp(double(current.logits[size_t(id)]) - *best) / total));
         if (c.tok.is_stop(id)) break; // generation_config eos_token_id [248044, 248046]
         if (!forced.empty() && size_t(step) + 1 == forced.size()) break;
+        if (forced.empty() && repeat_guard.push(id)) {
+            core_decode::report_repetition_stop("minicpm_ocr", repeat_guard, step + 1);
+            break;
+        }
         if (step + 1 == c.max_tokens || current.cache.tokens >= kMaxContext) break;
         auto cache = std::move(current.cache);
         if (!qwen35_ocr::embed_cpu(c.decoder.embedding, { id }, hidden)) return c.fail("embedding failed");

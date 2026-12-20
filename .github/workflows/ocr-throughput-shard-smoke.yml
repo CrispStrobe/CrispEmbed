@@ -1,0 +1,28 @@
+name: OCR multi-worker sharding controls
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'tools/ocr-throughput/**'
+      - '.github/workflows/ocr-throughput-shard-smoke.yml'
+  pull_request:
+    branches: [main, master, perf/ocr-throughput-benchmark]
+    paths:
+      - 'tools/ocr-throughput/**'
+      - '.github/workflows/ocr-throughput-shard-smoke.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  shard-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/ocr-throughput/test_shard_manifest.py -v
+      - run: python tools/ocr-throughput/shard_manifest.py --help

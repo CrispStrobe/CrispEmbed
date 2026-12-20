@@ -1269,6 +1269,33 @@ class CrispEmbed:
         }
 
     @staticmethod
+    def accept_model_license(spdx: str, lib_path: Optional[str] = None) -> None:
+        """Acknowledge one restricted licence for model loads in this process.
+
+        Engines whose weights carry a restricted licence (for example TeleOCR
+        under ``qwen-research`` or GOT-OCR2 under ``tongyi-qianwen-research``)
+        refuse to load them until it is accepted. ``"all"``, ``"*"`` and ``""``
+        are refused. No environment variable is set.
+        """
+        if not spdx or spdx in ("all", "*"):
+            raise ValueError("spdx must be one exact licence tag")
+        lib = _load_library(lib_path)
+        fn = lib.crispembed_accept_model_license
+        fn.argtypes = [ctypes.c_char_p]
+        fn.restype = ctypes.c_int
+        if fn(spdx.encode("utf-8")) != 1:
+            raise ValueError(f"licence tag refused: {spdx}")
+
+    @staticmethod
+    def model_license_load_accepted(spdx: str, lib_path: Optional[str] = None) -> bool:
+        """True when loads of weights under ``spdx`` are currently acknowledged."""
+        lib = _load_library(lib_path)
+        fn = lib.crispembed_model_license_load_accepted
+        fn.argtypes = [ctypes.c_char_p]
+        fn.restype = ctypes.c_int
+        return fn(spdx.encode("utf-8")) == 1
+
+    @staticmethod
     def query_prefix(model_name: str, lib_path: Optional[str] = None) -> str:
         lib = _load_library(lib_path)
         lib.crispembed_query_prefix.argtypes = [ctypes.c_char_p]

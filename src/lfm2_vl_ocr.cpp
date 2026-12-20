@@ -25,11 +25,14 @@
 #include "lfm2_vl_ocr.h"
 #include "lfm2_vl_tiling.h"
 #include "lfm2_shortconv.h"
+#include "core/sched_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/gpu_backend_pref.h"
 #include "crispembed_diff.h"
+#include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
 #include "image_preprocess.h"
 #include "imatrix.h"
@@ -1303,7 +1306,7 @@ static bool encode_vision(ctx & c, const image_patches & patches, std::vector<fl
     if (dbg()) fprintf(stderr, "[lfm2_vl] vision: graph built, %d nodes\n", ggml_graph_n_nodes(gf));
 
     ggml_backend_sched_reset(c.sched);
-    if (!ggml_backend_sched_alloc_graph(c.sched, gf)) {
+    if (!core_sched::alloc_graph(c.sched, gf, "lfm2_vl")) {
         fprintf(stderr, "[lfm2_vl] vision graph alloc failed\n");
         ggml_free(g);
         return false;
@@ -1496,7 +1499,7 @@ static bool encode_vision(ctx & c, const image_patches & patches, std::vector<fl
         ggml_build_forward_expand(pgf, po);
 
         ggml_backend_sched_reset(c.sched);
-        if (!ggml_backend_sched_alloc_graph(c.sched, pgf)) {
+        if (!core_sched::alloc_graph(c.sched, pgf, "lfm2_vl")) {
             fprintf(stderr, "[lfm2_vl] projector graph alloc failed\n");
             ggml_free(pg);
             return false;
@@ -1752,7 +1755,7 @@ static ggml_tensor * build_prefill_graph(ctx & c, ggml_context * g, ggml_cgraph 
             }
 
             ggml_tensor * attn_out = ggml_flash_attn_ext(g, Q, K, V, mask, scale, 0.0f, 0.0f);
-            if (attn_prec_f32()) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
+            if (attn_prec_f32()) ggml_prec_set_acc(attn_out, GGML_PREC_F32);
             attn_out = ggml_reshape_2d(g, attn_out, D, n_tokens);
 
             h = ggml_mul_mat(g, l.attn_out_proj_w, attn_out);
@@ -1948,7 +1951,7 @@ static ggml_cgraph * build_decode_step_graph(ctx & c, ggml_context * g, int n_kv
             // No mask needed: only n_kv+1 valid positions in the view
             const float scale = 1.0f / sqrtf((float)head_dim);
             ggml_tensor * attn_out = ggml_flash_attn_ext(g, Q, K_full, V_full, nullptr, scale, 0.0f, 0.0f);
-            if (attn_prec_f32()) ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
+            if (attn_prec_f32()) ggml_prec_set_acc(attn_out, GGML_PREC_F32);
             attn_out = ggml_reshape_2d(g, attn_out, D, 1);
 
             h = ggml_mul_mat(g, l.attn_out_proj_w, attn_out);
@@ -2143,6 +2146,12 @@ static bool generate(ctx & c, const float * image_embeds, int n_image_tokens, in
     // both decode bugs, and it needs no KV cache allocation.
     bool use_kv = !core_env::explicitly_off("LFM2_VL_KV_CACHE");
     bool kv_ok = use_kv && alloc_kv_cache(c, n_prompt_tokens + max_new_tokens);
+    if (use_kv && !kv_ok) {
+        // Out of memory: full recompute would need a larger graph still.
+        fprintf(stderr, "[lfm2_vl] not generating without a KV cache\n");
+        core_sched::note_failure();
+        return false;
+    }
 
     // Init conv state
     init_conv_state(c);
@@ -2158,7 +2167,7 @@ static bool generate(ctx & c, const float * image_embeds, int n_image_tokens, in
     ggml_tensor * logits_t = build_prefill_graph(c, g, gf, n_prompt_tokens, n_image_tokens, kv_ok);
 
     ggml_backend_sched_reset(c.sched);
-    if (!ggml_backend_sched_alloc_graph(c.sched, gf)) {
+    if (!core_sched::alloc_graph(c.sched, gf, "lfm2_vl")) {
         fprintf(stderr, "[lfm2_vl] prefill graph alloc failed\n");
         ggml_free(g);
         return false;
@@ -2319,6 +2328,8 @@ static bool generate(ctx & c, const float * image_embeds, int n_image_tokens, in
         for (int i = 0; i < n_prompt_tokens; i++) kv_mask_data[i] = ggml_fp32_to_fp16(0.0f);
     }
 
+    core_decode::repetition_guard repeat_guard;
+    repeat_guard.push(best_id);
     for (int gen = 1; gen < max_new_tokens; gen++) {
         auto t_step = steady_clock::now();
 
@@ -2525,6 +2536,10 @@ static bool generate(ctx & c, const float * image_embeds, int n_image_tokens, in
         }
 
         if (best_id == eos_id) break;
+        if (repeat_guard.push(best_id)) {
+            core_decode::report_repetition_stop("lfm2_vl_ocr", repeat_guard, (int)out.token_ids.size());
+            break;
+        }
     }
 
     if (c.verbosity >= 1) {
@@ -2550,11 +2565,9 @@ static bool load_model(ctx & c, const char * model_path, const char * mmproj_pat
     c.n_threads = n_threads;
 
     // License gate
-    if (!core_env::on("CRISPEMBED_ACCEPT_LFM_LICENSE")) {
-        fprintf(stderr, "[lfm2_vl] LFM2.5-VL is released under the LFM-1.0 license, which\n"
-                        "  includes a revenue cap for commercial use. Set the environment\n"
-                        "  variable CRISPEMBED_ACCEPT_LFM_LICENSE=1 to acknowledge this.\n"
-                        "  See: https://huggingface.co/LiquidAI/LFM2.5-VL-3B\n");
+    if (!core_license::require_load("lfm1.0", "[lfm2_vl] LFM2.5-VL",
+                                    "LFM Open License v1.0, includes a revenue cap for commercial use; see "
+                                    "https://huggingface.co/LiquidAI/LFM2.5-VL-3B")) {
         return false;
     }
 

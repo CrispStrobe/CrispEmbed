@@ -94,6 +94,51 @@ static const std::vector<Qwen2vlPolicy> & qwen2vl_policies() {
 }
 static const Qwen2vlPolicy * g_qwen2vl_policy = nullptr;
 
+// Named InternVL2-1B policies (docs/internvl2-quantized.md), opt-in with
+// CRISPEMBED_QUANTIZE_INTERNVL2_POLICY=<name>, a general.architecture
+// "internvl2" source and the policy's base type. Rules go before any
+// --tensor-type override and equal tools/internvl2_quant_recipes.json
+// (tests/test_internvl2_quant_policy.py):
+//   internvl2_q8_lmhead_v1  Q8_0 decoder; vision/projector F16 and F16 lm_head.
+//                         Recommended strict Q8 policy: F16 lm_head removes the
+//                         simple_form greedy near-tie on CPU/CUDA/Vulkan.
+//   internvl2_q8_v1       earlier Q8_0 decoder with Q8_0 LM head; vision/projector
+//                         F16 (kept for comparison; strict full flips token 34)
+//   internvl2_compact_v1  Q4_K requested base; 896-wide decoder rows make
+//                         Q4_K unusable, so the measured compact mix keeps
+//                         vision/projector F16, Q8_0 attention/embeddings/head,
+//                         Q6_K ffn_down and Q8_0 ffn_gate/up.
+struct Internvl2Policy {
+    const char * name;
+    ggml_ftype base;
+    std::vector<std::pair<const char *, ggml_type>> rules;
+};
+static const std::vector<Internvl2Policy> & internvl2_policies() {
+    static const std::vector<Internvl2Policy> policies = {
+        { "internvl2_q8_lmhead_v1",
+          GGML_FTYPE_MOSTLY_Q8_0,
+          { { "v.*", GGML_TYPE_F16 },
+            { "l.lm_head.weight", GGML_TYPE_F16 } } },
+        { "internvl2_q8_v1",
+          GGML_FTYPE_MOSTLY_Q8_0,
+          { { "v.*", GGML_TYPE_F16 } } },
+        { "internvl2_compact_v1",
+          GGML_FTYPE_MOSTLY_Q4_K,
+          { { "v.*", GGML_TYPE_F16 },
+            { "l.embed_tokens.weight", GGML_TYPE_Q8_0 },
+            { "l.lm_head.weight", GGML_TYPE_Q8_0 },
+            { "l.blk.*.attn_q.weight", GGML_TYPE_Q8_0 },
+            { "l.blk.*.attn_k.weight", GGML_TYPE_Q8_0 },
+            { "l.blk.*.attn_v.weight", GGML_TYPE_Q8_0 },
+            { "l.blk.*.attn_o.weight", GGML_TYPE_Q8_0 },
+            { "l.blk.*.ffn_down.weight", GGML_TYPE_Q6_K },
+            { "l.blk.*.ffn_gate.weight", GGML_TYPE_Q8_0 },
+            { "l.blk.*.ffn_up.weight", GGML_TYPE_Q8_0 } } },
+    };
+    return policies;
+}
+static const Internvl2Policy * g_internvl2_policy = nullptr;
+
 // Named MiniCPM-OCR-1.0 Q4_K-class policies (docs/minicpm-ocr-q4k.md), opt-in with
 // CRISPEMBED_QUANTIZE_MINICPM_POLICY=<name>, the q8_0 base type and a minicpm_ocr
 // source (the F16 GGUF, which keeps the 4-D patch embedding F16). Rules go before
@@ -128,7 +173,7 @@ static const std::vector<MinicpmPolicy> & minicpm_policies() {
 }
 static const MinicpmPolicy * g_minicpm_policy = nullptr;
 
-// Named Unlimited-OCR-2 Q4_K-class policy (docs/unlimited-ocr2-q4k-recipes.md), opt-in
+// Named Unlimited-OCR-2 quantizer policy (docs/unlimited-ocr2-q4k-recipes.md), opt-in
 // with CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY=<name>, the published F16 source
 // (general.architecture unlimited_ocr, unlimited_ocr.variant 2) and the policy's base
 // type. Rules go before any --tensor-type rule, like the qwen2vl policies, and equal
@@ -155,6 +200,15 @@ static const std::vector<UnlimitedOcr2Policy> & unlimited_ocr2_policies() {
             { "l.blk.*.ffn_down_exps.weight", GGML_TYPE_IQ4_NL },
             { "l.blk.0.ffn_down.weight", GGML_TYPE_IQ4_NL },
             { "l.blk.*.shared_exp.*", GGML_TYPE_Q8_0 } } },
+        // = recipe "q8sh16_vall16": Q8_0 decoder/attention/head with shared experts and
+        // all vision/projector matrices F16; clears the Q8_0 bar on CPU and CUDA T4 on
+        // the current runtime with box-stripped text equal to F16 on all four cases.
+        { "unlimited_ocr2_q8_shared16_vision16_v1",
+          GGML_FTYPE_MOSTLY_Q8_0,
+          { { "c.pos_embed", GGML_TYPE_F16 },
+            { "l.blk.*.shared_exp.*", GGML_TYPE_F16 },
+            { "v.*", GGML_TYPE_F16 },
+            { "c.*", GGML_TYPE_F16 } } },
     };
     return policies;
 }
@@ -747,6 +801,22 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
             return false;
         }
         gguf_set_val_str(ctx_out, "qwen2vl.quantization.policy", g_qwen2vl_policy->name);
+    }
+    if (g_internvl2_policy) {
+        // A policy measured on InternVL2-1B never applies to another model or base type.
+        const int ak = gguf_find_key(ctx_in, "general.architecture");
+        if (ak < 0 || std::string(gguf_get_val_str(ctx_in, ak)) != "internvl2" ||
+            ftype != g_internvl2_policy->base) {
+            fprintf(stderr,
+                    "CRISPEMBED_QUANTIZE_INTERNVL2_POLICY=%s needs an internvl2 source and the %s base type\n",
+                    g_internvl2_policy->name,
+                    g_internvl2_policy->base == GGML_FTYPE_MOSTLY_Q8_0 ? "q8_0" : "q4_k");
+            gguf_free(ctx_out);
+            gguf_free(ctx_in);
+            ggml_free(ctx_in_ggml);
+            return false;
+        }
+        gguf_set_val_str(ctx_out, "internvl2.quantization.policy", g_internvl2_policy->name);
     }
     if (g_minicpm_policy) {
         // A policy measured on MiniCPM-OCR-1.0 never applies to another model or base type.
@@ -1559,6 +1629,18 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
             printf("(decoder→F16) ");
         }
 
+        // OXR large-tensor policy (see oxr_large above): applied before explicit
+        // overrides, so no generic embedding/vision rule changes these four
+        // tensors' types, but an explicit --tensor-type rule can still protect
+        // e.g. llm.lm_head.weight at F16 in a mixed recipe.
+        if (quantize && is_oxr && !oxr_large.empty() &&
+            (sname == "llm.model.embed_tokens.weight" || sname == "llm.lm_head.weight" || sname == "vte.weight" ||
+             sname == "visual_tokenizer.head.0.weight")) {
+            qtype_used =
+                oxr_large == "mix" && sname == "visual_tokenizer.head.0.weight" ? GGML_TYPE_Q4_K : GGML_TYPE_Q8_0;
+            printf("(oxr-large→%s) ", ggml_type_name(qtype_used));
+        }
+
         // Explicit precision overrides apply to eligible matrix weights after
         // automatic policies. Norm/bias/conv guards above remain in force.
         // With overlapping patterns the last matching rule wins.
@@ -1621,16 +1703,6 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
                 else if (std::string(v) == "f16")
                     qtype_used = GGML_TYPE_F16;
             }
-        }
-
-        // OXR large-tensor policy (see oxr_large above): applied last, so no
-        // generic embedding/vision rule changes these four tensors' types.
-        if (quantize && is_oxr && !oxr_large.empty() &&
-            (sname == "llm.model.embed_tokens.weight" || sname == "llm.lm_head.weight" || sname == "vte.weight" ||
-             sname == "visual_tokenizer.head.0.weight")) {
-            qtype_used =
-                oxr_large == "mix" && sname == "visual_tokenizer.head.0.weight" ? GGML_TYPE_Q4_K : GGML_TYPE_Q8_0;
-            printf("(oxr-large→%s) ", ggml_type_name(qtype_used));
         }
 
         // Source already at the target type (e.g. a q8_0 embedding kept at q8_0):
@@ -1957,6 +2029,22 @@ int main(int argc, char ** argv) {
         g_tensor_types.insert(g_tensor_types.begin(), rules.begin(), rules.end());
         fprintf(stderr, "qwen2vl quantization policy %s (%zu rules)\n", g_qwen2vl_policy->name, rules.size());
     }
+    if (const char * name = getenv("CRISPEMBED_QUANTIZE_INTERNVL2_POLICY"); name && *name) {
+        for (const auto & p : internvl2_policies()) {
+            if (std::string(p.name) == name) g_internvl2_policy = &p;
+        }
+        if (!g_internvl2_policy || g_qwen2vl_policy || g_minicpm_policy || g_unlimited_ocr2_policy || g_josev_policy) {
+            fprintf(stderr,
+                    "unknown or conflicting CRISPEMBED_QUANTIZE_INTERNVL2_POLICY '%s' "
+                    "(internvl2_q8_lmhead_v1|internvl2_q8_v1|internvl2_compact_v1)\n",
+                    name);
+            return 1;
+        }
+        std::vector<TensorTypeOverride> rules;
+        for (const auto & r : g_internvl2_policy->rules) rules.push_back({ r.first, r.second });
+        g_tensor_types.insert(g_tensor_types.begin(), rules.begin(), rules.end());
+        fprintf(stderr, "internvl2 quantization policy %s (%zu rules)\n", g_internvl2_policy->name, rules.size());
+    }
     if (const char * name = getenv("CRISPEMBED_QUANTIZE_MINICPM_POLICY"); name && *name) {
         for (const auto & p : minicpm_policies()) {
             if (std::string(p.name) == name) g_minicpm_policy = &p;
@@ -1980,7 +2068,8 @@ int main(int argc, char ** argv) {
         if (!g_unlimited_ocr2_policy) {
             fprintf(stderr,
                     "unknown CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY '%s' "
-                    "(unlimited_ocr2_q4k_v1|unlimited_ocr2_q4k_shared8_v1)\n",
+                    "(unlimited_ocr2_q4k_v1|unlimited_ocr2_q4k_shared8_v1|"
+                    "unlimited_ocr2_q8_shared16_vision16_v1)\n",
                     name);
             return 1;
         }

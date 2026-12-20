@@ -1,0 +1,31 @@
+{
+  "source_commit": "a12f7ead041fa09a7344ff05a0eb93867639cabf",
+  "validation": "Kaggle CPU, normal CLI model aliases with populated offline cache, 4 threads and 1024 generated-token cap",
+  "normalization": "Unicode NFC and whitespace collapse",
+  "comparison_source": "vlm-runtime-audit-20261216.json",
+  "internvl2_1b": {
+    "filename": "internvl2-1b-q8_0.gguf",
+    "revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+    "model_sha256": "48984136b50afa689b725f5f895b08e7b8bf9cb165772462da2598b459148f6c",
+    "columns": ["page", "default_cer", "legacy_q4_k_cer", "upstream_cer", "normalized_upstream_exact", "seconds"],
+    "cases": [
+      ["de_prose.png", 0.1221, 0.4217, 0.1085, false, 112.6],
+      ["en_prose.png", 0.0, 0.0, 0.0, true, 105.2],
+      ["real_de-antiqua-kafka-schloss-211.jpg", 0.1544, 0.2684, 0.2140, false, 113.9],
+      ["real_de-degraded-freiligrath-46.jpg", 0.3278, 0.7443, 0.3381, false, 104.7],
+      ["real_en-form-economic-journal-67.jpg", 0.0597, 0.5689, 0.0620, false, 126.8],
+      ["table.png", 0.0219, 0.3939, 0.0219, true, 108.2]
+    ],
+    "mean_cer": {"default": 0.1143, "legacy_q4_k": 0.3995, "upstream": 0.1241}
+  },
+  "glm_ocr": {
+    "filename": "glm-ocr-q8_0.gguf",
+    "revision": "0df19adef6735c2b3fb8daa9ef1744e357e35b65",
+    "columns": ["page", "decode_setting", "cer", "seconds"],
+    "cases": [
+      ["table.png", "default", 0.0, 150.5],
+      ["japanese_print.png", "default", 0.0, 17.7],
+      ["japanese_print.png", "GLM_OCR_NO_REPEAT_NGRAM=3", 0.0208, 17.4]
+    ]
+  }
+}

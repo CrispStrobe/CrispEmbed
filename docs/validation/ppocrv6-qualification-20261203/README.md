@@ -1,5 +1,45 @@
 # PP-OCRv6 portable CPU qualification — 3 December 2026
 
+## Whole-page usage
+
+The detector finds text regions on a page. CrispEmbed rectifies the crops,
+applies optional line orientation, runs the recognizer in batches, and assembles
+the regions in reading order. To select the tested tiny pair explicitly:
+
+```sh
+crispembed --ocr-pipeline page.png --ocr-engine ppocrv6 \
+  --ocr-det ppocrv6-tiny-det --ocr-rec ppocrv6-tiny-rec --auto-download
+```
+
+For PDFs, the caller renders a page image for each OCR invocation. Structured
+table and multi-column layout analysis are separate from recognizing the crops.
+The CLI and server select the small pair when PP-OCRv6 is requested without
+model names.
+
+The December follow-up makes detection and cropping use the same page pixels
+and binds each stage to its requested detector, recognizer, and orientation
+models. A failed stage reports a diagnostic to the pipeline so a configured
+fallback can run. A successful detector pass with zero text regions remains a
+valid empty result.
+
+The [whole-page replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50047566190)
+passed at `b02fe112` with the production-default Q8-head recognizer. The
+three-line page matched exactly across three detected regions. The receipt
+retained 42 regions and 2.21% character error.
+The [ordered-stage replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50047877615)
+also passed at `a47dc32d`. A three-stage chain used a valid recognizer, a
+missing recognizer, and the valid recognizer again. The middle stage produced
+zero text and the last stage recovered the exact original page text.
+
+The two whole-page cases and ordered-stage recovery also passed on Kaggle CPU
+at `dbd5bffd85a43a9d68dbf2b7234553ecf7a163a1`, using two inference threads and the
+pinned tiny F16 detector and Q8-head recognizer. The three-line page had three
+regions and 0% character error (1.42 s). The receipt had 42 regions and 2.21%
+character error (5.08 s). Recovery returned the exact baseline text (3.23 s).
+The Kaggle run covered page inference and stage recovery.
+
+## Original qualification
+
 This bounded lane continues the 24 November tiny stride and Vulkan crop fixes.
 It does not repeat those Windows GPU measurements. Production PCS, OCR weights,
 defaults, original activation archives and existing quality scorers are unchanged.

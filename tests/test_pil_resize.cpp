@@ -192,6 +192,24 @@ static int crispembed_test_main() {
         }
     }
 
+    image_preproc::internvl_config internvl;
+    internvl.image_size = 5;
+    internvl.max_dynamic_patch = 1;
+    internvl.use_thumbnail = true;
+    internvl.reference_resize = true;
+    image_preproc::internvl_result tiles;
+    if (!image_preproc::preprocess_internvl_rgb(kSrc, 12, 12, 3, internvl, tiles) || tiles.n_tiles != 1) {
+        std::puts("FAIL InternVL reference resize must omit the thumbnail for one tile");
+        ++g_fail;
+    } else {
+        for (int c = 0; c < 3; c++) {
+            for (int i = 0; i < 25; i++) {
+                const float expected = (kDown5x5[i * 3 + c] / 255.0f - internvl.mean[c]) / internvl.std[c];
+                if (tiles.tiles[c * 25 + i] != expected) ++g_fail;
+            }
+        }
+    }
+
     if (g_fail) {
         std::printf("FAILED: %d check(s)\n", g_fail);
         return 1;

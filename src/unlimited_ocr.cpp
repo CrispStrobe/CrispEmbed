@@ -20,6 +20,8 @@
 #include "ggml-cpu.h"
 #include "core/gpu_backend_pref.h"
 #include "core/env_gate.h"
+#include "core/generation_bounds.h"
+#include "core/license_gate.h"
 #include "core/low_memory.h"
 
 #include <algorithm>
@@ -642,15 +644,9 @@ static bool model_license_accepted(gguf_context * g) {
     if (!(jina || noncommercial)) return true;
     // Jina OCR v1 weights are CC BY-NC 4.0 (docs/jina-ocr-license-gate.md).
     // This loader gate also covers cached and local/direct C API loads.
-    if (!core_env::on("CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE")) {
-        fprintf(stderr,
-                "unlimited_ocr: %s requires noncommercial model license acknowledgement. "
-                "Set CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE=1 to acknowledge the applicable CC BY-NC terms; "
-                "this does not grant commercial-use rights. See docs/jina-ocr-license-gate.md.\n",
-                jina ? "Jina OCR v1 (CC BY-NC 4.0)" : "declared CC BY-NC metadata");
-        return false;
-    }
-    return true;
+    const char * what = jina ? "unlimited_ocr: Jina OCR v1" : "unlimited_ocr: a model with declared CC BY-NC metadata";
+    return core_license::require_load("cc-by-nc-4.0", what,
+                                      "non-commercial use only; see docs/jina-ocr-license-gate.md");
 }
 
 static void load_hparams(uocr_ctx & ctx, gguf_context * g) {
@@ -2317,7 +2313,7 @@ static PdGraph build_persistent_decode_graph(uocr_ctx & ctx, int max_kv) {
 
         float attn_scale = 1.0f / sqrtf((float)hd);
         ggml_tensor * attn = ggml_flash_attn_ext(g, Q, Kfull, Vfull, pd.t_mask, attn_scale, 0.0f, 0.0f);
-        ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32);
+        ggml_prec_set_acc(attn, GGML_PREC_F32);
         attn = ggml_reshape_2d(g, attn, D, 1);
         attn = ggml_mul_mat(g, ly.o_w, attn);
         x = ggml_add(g, x, attn);
@@ -2471,7 +2467,7 @@ static llm_attn_graph build_llm_layer_attn(uocr_ctx & ctx, int li, int T, int n_
 
     float attn_scale = 1.0f / sqrtf((float)hd);
     ggml_tensor * attn = ggml_flash_attn_ext(g, Q, Kfull, Vfull, mask, attn_scale, 0.0f, 0.0f);
-    if (core_env::on("UOCR_FA_F32")) ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32); // debug
+    if (core_env::on("UOCR_FA_F32")) ggml_prec_set_acc(attn, GGML_PREC_F32); // debug
     // flash_attn_ext output is [hd, nh, T]; reshape directly to [D, T] (llama.cpp
     // pattern). An intervening permute(0,2,1,3) scrambles head/token data whenever
     // T>1 (it is only a no-op for the T=1 decode step), corrupting the prefill.
@@ -2822,6 +2818,7 @@ static bool run_llm_decoder_v2(uocr_ctx & ctx, const float * prompt_embeds, cons
     int marker_cum = 0, page_len = 0;
     out_ids.clear();
     out_confs.clear();
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < max_new; step++) {
         rmsnorm_cpu(last.data(), xn.data(), D, norm_w.data(), lhp.rms_eps);
         linear_cpu(xn.data(), logits.data(), D, V, head_w.data(), nullptr);
@@ -2844,6 +2841,10 @@ static bool run_llm_decoder_v2(uocr_ctx & ctx, const float * prompt_embeds, cons
         if (nxt == eos) break;
         out_ids.push_back(nxt);
         out_confs.push_back(1.0f / se);
+        if (repeat_guard.push(nxt)) {
+            core_decode::report_repetition_stop("unlimited_ocr2", repeat_guard, (int)out_ids.size());
+            break;
+        }
         if (nxt == uocr2::PAGE) {
             marker_cum++;
             page_len = 0;
@@ -3270,6 +3271,7 @@ static bool run_llm_decoder_v2_fast(uocr_ctx & ctx, const float * prompt_embeds,
             if (f) fclose(f);
         }
     } logits_closer_{ logits_out };
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < max_new; step++) {
         { // final norm + lm_head on native weight type
             graph G(16);
@@ -3309,6 +3311,10 @@ static bool run_llm_decoder_v2_fast(uocr_ctx & ctx, const float * prompt_embeds,
         if (nxt == eos) break;
         out_ids.push_back(nxt);
         out_confs.push_back(std::isfinite(logits[nxt]) ? std::exp(logits[nxt] - mx) / se : 0.0f);
+        if (!forcing && repeat_guard.push(nxt)) {
+            core_decode::report_repetition_stop("unlimited_ocr2", repeat_guard, (int)out_ids.size());
+            break;
+        }
         if (nxt == uocr2::PAGE) {
             marker_cum++;
             page_len = 0;
@@ -3587,6 +3593,7 @@ static bool run_llm_decoder(uocr_ctx & ctx, const float * prompt_embeds, int n_p
     auto _decode_t0 = std::chrono::steady_clock::now();
     int _decode_gen_steps = 0;
     bool _any_pd_step = false;
+    core_decode::repetition_guard repeat_guard;
     while (n_generated < max_new) {
         int T = no_kv ? (int)(full_emb.size() / D) : ((n_past == 0) ? n_prompt : (int)cur_tokens.size());
         if (core_env::on("UOCR_DBG"))
@@ -4028,6 +4035,10 @@ static bool run_llm_decoder(uocr_ctx & ctx, const float * prompt_embeds, int n_p
 
         _decode_gen_steps++;
         if (next == lhp.eos_token_id) break;
+        if (repeat_guard.push(next)) {
+            core_decode::report_repetition_stop("unlimited_ocr", repeat_guard, n_generated);
+            break;
+        }
 
         cur_tokens = { (int32_t)next };
         if (no_kv) {

@@ -12,6 +12,7 @@
 #include "core/clean_exit.h"
 #include "core/gguf_loader.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/json.h"
 #include "core/image_out.h"
 #include "core/provenance.h"
@@ -1502,10 +1503,8 @@ static int cli_main(int argc, char ** argv) {
                     fprintf(stderr, "error: teleocr needs --ocr-rec FILE and CRISPEMBED_TELEOCR=1\n");
                     return 1;
                 }
-                if (!core_env::on("CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE")) {
-                    fprintf(stderr,
-                            "error: teleocr's vision tower is under the Qwen RESEARCH LICENSE (non-commercial);\n"
-                            "       set CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE=1 to acknowledge\n");
+                if (!core_license::require_load("qwen-research", "teleocr's vision tower",
+                                                "Qwen RESEARCH LICENSE, non-commercial use only")) {
                     return 1;
                 }
                 auto * meta = core_gguf::open_metadata(ocr_rec_path.c_str());

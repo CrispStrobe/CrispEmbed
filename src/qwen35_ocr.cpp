@@ -3,6 +3,7 @@
 #include "qwen35_decoder.h"
 #include "qwen35_graph_kv_decoder.h"
 #include "qwen35_ocr_gpu.h"
+#include "core/generation_bounds.h"
 #include "qwen35_positions.h"
 #include "qwen35_vision.h"
 #include "qwen35_math.h"
@@ -126,6 +127,29 @@ bool image_bounds(int w, int h, int channels) {
     return w > 0 && h > 0 && w <= 32768 && h <= 32768 && int64_t(w) * h <= 16777216 &&
            double(std::max(w, h)) / std::min(w, h) <= 200 && (channels == 1 || channels == 3 || channels == 4);
 }
+// Rejection text for an image over the native patch bound: what it resizes
+// to, the bound, and the largest size at its aspect ratio that fits. Images
+// are not shrunk to the bound (the reference processor accepts far larger
+// ones, docs/ovisocr2.md); the caller decides how to resize or crop.
+std::string patch_bound_message(int w, int h, const qwen35_ocr::image_config & limits) {
+    std::string m = "image exceeds native patch bound";
+    int rh = 0, rw = 0, bound = 0;
+    if (!qwen35_ocr::planned_size(h, w, limits, rh, rw, bound)) return m;
+    const double s = std::sqrt(double(bound) * 256.0 / (double(w) * h));
+    int fw = int(std::floor(w * s / 32)) * 32, fh = int(std::floor(h * s / 32)) * 32;
+    while (fw >= 32 && fh >= 32 && int64_t(fw) * fh / 256 > bound) {
+        if (fw >= fh)
+            fw -= 32;
+        else
+            fh -= 32;
+    }
+    char buf[320];
+    std::snprintf(buf, sizeof(buf),
+                  ": %dx%d resizes to %dx%d = %lld patches, over the %d-patch bound; resize or crop it to at most "
+                  "about %dx%d pixels",
+                  w, h, rw, rh, (long long)rw * rh / 256, bound, std::max(fw, 32), std::max(fh, 32));
+    return m + buf;
+}
 const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, int h, int channels,
                        const char * prompt) {
     if (!inference_enabled(c)) return c.fail("experimental OCR gate is off");
@@ -146,8 +170,26 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
         pixels = rgb.data();
     }
     qwen35_ocr::image_inputs image;
-    if (!qwen35_ocr::preprocess_rgb(pixels, h, w, c.tokenizer.image_limits(), image))
-        return c.fail("image exceeds native patch bound");
+    qwen35_ocr::image_config limits = c.tokenizer.image_limits();
+    // OvisOCR2: the reference processor resizes up to 2880x2880; native
+    // vision is qualified only up to its patch bound. Over it, run the
+    // processor's smart-resize at the bound (a measured fit, reported here)
+    // unless CRISPEMBED_OVISOCR2_NO_FIT=1 asks for the rejection instead.
+    if (c.tokenizer.is_ovisocr2() && !c.tokenizer.is_ovisocr3() && !core_env::on("CRISPEMBED_OVISOCR2_NO_FIT")) {
+        int rh = 0, rw = 0, bound = 0;
+        if (qwen35_ocr::planned_size(h, w, limits, rh, rw, bound) && int64_t(rh) * rw / 256 > bound) {
+            limits.fit_patches = bound;
+            int fh = 0, fw = 0;
+            qwen35_ocr::planned_size(h, w, limits, fh, fw, bound);
+            std::fprintf(stderr,
+                         "qwen35_ocr: the reference size for %dx%d is %dx%d (%lld patches), over the qualified "
+                         "%d-patch bound; fitting to %dx%d (%lld patches). CRISPEMBED_OVISOCR2_NO_FIT=1 rejects "
+                         "instead.\n",
+                         w, h, rw, rh, (long long)rw * rh / 256, bound, fw, fh, (long long)fw * fh / 256);
+        }
+    }
+    if (!qwen35_ocr::preprocess_rgb(pixels, h, w, limits, image))
+        return c.fail(patch_bound_message(w, h, limits).c_str());
     // Ovis2 large-image gates must not extend the distinct Ovis3 profile.
     if (c.tokenizer.is_ovisocr3() && image.patches.size() > size_t(1024) * 1536)
         return c.fail("OvisOCR3 image exceeds the 1024-patch qualification bound");
@@ -217,6 +259,7 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
             emit("decoder.layer." + std::to_string(i), current.hidden[i]);
         emit("decoder.norm", current.norm);
     }
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < c.max_tokens; ++step) {
         stage.next(profile_event::selection, profile_phase::other);
         if (current.logits.size() != 248320 ||
@@ -232,6 +275,11 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
         c.confidences.push_back(float(1.0 / total));
         if (c.tokenizer.is_stop(id)) {
             c.stop = QWEN35_OCR_EOS;
+            break;
+        }
+        if (repeat_guard.push(id)) {
+            core_decode::report_repetition_stop("qwen35_ocr", repeat_guard, step + 1);
+            c.stop = QWEN35_OCR_REPETITION;
             break;
         }
         if (step + 1 == c.max_tokens) {

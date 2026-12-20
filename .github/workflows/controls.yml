@@ -187,7 +187,11 @@ on:
       - 'tools/ultrabert_source_pins.py'
       - 'tools/qwen35_source_pins.py'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
+    # Shared build inputs (CMakeLists.txt, ggml, cmake/, src/core/, ...) start
+    # this on main pushes only; a PR touching them gets the Build tier
+    # (tools/ci_selection.py). Model-specific sources still run it here.
       - '.github/workflows/controls.yml'
       - 'VERSION'
       - 'scripts/sync-version.py'
@@ -270,18 +274,10 @@ on:
       - 'tests/test_lightonocr3_4b_profile.py'
       - 'tests/test_lightonocr3_4b_export.py'
       # Bounded original-module/meta-schema reference, selected by full diff.
-      - 'CMakeLists.txt'
       - 'VERSION'
-      - '.gitmodules'
-      - 'ggml'
-      - 'ggml/**'
-      - 'cmake/**'
-      - 'third_party/c2pa/**'
       - 'src/qwen35_*.cpp'
       - 'src/qwen35_*.h'
       - 'src/crispembed_diff.h'
-      - 'src/core/**'
-      - 'include/**'
       - 'tools/ci_selection.py'
       - 'tools/lighton4b_ci.py'
       - 'tests/test_lighton4b_ci.py'
@@ -371,6 +367,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   controls:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -534,6 +531,7 @@ jobs:
       - name: LightOnOCR-3-1B profile and grounding controls
         if: ${{ !cancelled() }}
         run: |
+          git fetch --no-tags --depth=1 origin 3e82a12058cfca8869f4aa8ead250acf2b708934
           python tests/test_lightonocr3_profile.py -v
           # The v1 owned-source guard remains frozen for its exact producer.
           # Current native ownership is checked by the separate KV protocol.
@@ -569,7 +567,7 @@ jobs:
   lighton4b-reference:
     name: LightOn4B original meta schema and GDN components
     needs: controls
-    if: needs.controls.outputs.lighton4b_reference == 'true'
+    if: "${{ (needs.controls.outputs.lighton4b_reference == 'true') && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

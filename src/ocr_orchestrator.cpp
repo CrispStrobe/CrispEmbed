@@ -65,6 +65,7 @@
 
 #include "core/temp_file.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/json.h"
 
 #include <atomic>
@@ -337,8 +338,9 @@ struct context {
     ppocrv6_det::context * ppdet = nullptr;         // PP-OCRv6 detector
     ppocrv6_ocr_context * pprec = nullptr;          // PP-OCRv6 recognizer
     pplcnet_orientation::context * ppori = nullptr; // optional PP-LCNet line orientation
-    easyocr_pipeline::context * easy = nullptr;     // DBNet detection + EasyOCR CRNN recognition
-    layout_detect::context * layout = nullptr;      // optional document layout
+    std::string ppdet_path, pprec_path, ppori_path;
+    easyocr_pipeline::context * easy = nullptr; // DBNet detection + EasyOCR CRNN recognition
+    layout_detect::context * layout = nullptr;  // optional document layout
     table_parse_context * table = nullptr;
     ppformulanet_ocr_context * formula = nullptr;
     ppformulanet_l_ocr_context * formula_l = nullptr;
@@ -360,6 +362,7 @@ struct context {
     granite_vision_context * gv = nullptr;    // Granite Vision (LLaVA-Next)
     qwen35_ocr_context * qwen35 = nullptr;
     qwen35_ocr_context * ovis = nullptr; // separate from a LightOn stage in the same pipeline
+    std::string qwen35_model_path;
     std::string ovis_model_path;
     qwen35_ocr_context * ovis3 = nullptr;
     std::string ovis3_model_path;
@@ -547,6 +550,25 @@ static std::string clean_to_temp(context * ctx, const cleanup_profile & cp, cons
     return out_path;
 }
 
+// Deskew only, in colour: writes the rotated page to a temp PNG and returns
+// its path, or "" when the consensus detector confirms no skew (the stage then
+// reads the untouched original). Used where full cleanup is a deviation.
+static std::string deskew_to_temp(const char * src, float max_angle) {
+    int w = 0, h = 0, c = 0;
+    unsigned char * d = stbi_load(src, &w, &h, &c, 3);
+    if (!d) return "";
+    uint8_t * rot = nullptr;
+    int rw = 0, rh = 0;
+    std::string out_path;
+    if (scan_cleanup_deskew_rgb(d, w, h, 3, max_angle, &rot, &rw, &rh) == 0 && rot) {
+        out_path = temp_png_path();
+        if (stbi_write_png(out_path.c_str(), rw, rh, 3, rot, rw * 3) == 0) out_path.clear();
+        scan_cleanup_free_image(rot);
+    }
+    stbi_image_free(d);
+    return out_path;
+}
+
 // Wrap a single-shot VLM engine's whole-image text as one region covering the
 // full image. VLMs don't expose per-region confidence, so use 1.0.
 static std::vector<ocr_pipeline::ocr_result> wrap_fulltext(const char * text, int w, int h,
@@ -690,17 +712,38 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         const bool ppocr_bench = core_env::on("CRISPEMBED_PPOCRV6_BENCH");
         const auto ppocr_started = std::chrono::steady_clock::now();
         if (st.model_a.empty() || st.model_b.empty()) {
-            fprintf(stderr, "ocr_orchestrator: ppocrv6 stage missing models (model_a=det, model_b=rec)\n");
+            ctx->stage_error = "PP-OCRv6 requires detector and recognizer models";
             return {};
         }
-        if (!ctx->ppdet) ctx->ppdet = ppocrv6_det::init(st.model_a.c_str(), ctx->n_threads);
-        if (!ctx->ppdet) return {};
+        int w = pw, h = ph;
+        std::vector<uint8_t> owned;
+        const unsigned char * rgb = px;
+        if (!rgb) {
+            int channels = 0;
+            auto * loaded = stbi_load(path, &w, &h, &channels, 3);
+            if (loaded) {
+                owned.assign(loaded, loaded + (size_t)w * h * 3);
+                stbi_image_free(loaded);
+                rgb = owned.data();
+            }
+        }
+        if (!rgb || w <= 0 || h <= 0) {
+            ctx->stage_error = "PP-OCRv6 could not decode the OCR page";
+            return {};
+        }
+        if (ctx->ppdet && ctx->ppdet_path != st.model_a) {
+            ppocrv6_det::free(ctx->ppdet);
+            ctx->ppdet = nullptr;
+        }
+        if (!ctx->ppdet) {
+            ctx->ppdet = ppocrv6_det::init(st.model_a.c_str(), ctx->n_threads);
+            if (!ctx->ppdet) {
+                ctx->stage_error = "PP-OCRv6 detector initialization failed";
+                return {};
+            }
+            ctx->ppdet_path = st.model_a;
+        }
         const auto ppocr_det_loaded = std::chrono::steady_clock::now();
-        // PP-OCRv6's official predictor applies resize_long=960/max-side and
-        // rounds dimensions to a 32-pixel grid before inference.  Do not use
-        // detect_raw here: the routed C API has the original page pixels, and
-        // bypassing this geometry produces a different probability map and
-        // materially different region counts on large fixtures.
         //
         // Detection deliberately runs BEFORE the recognizer loads: the
         // detector is a cheap CPU load (~3 ms), and the box count is the one
@@ -708,8 +751,18 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         // for itself (T5). Measured one-shot: 3 boxes -> CPU wins (1.86 s vs
         // 2.04-2.17 s); 47 boxes -> Metal wins (8.1 s vs 14.0 s). Crossover
         // at ~175 ms/crop CPU-minus-Metal against the 1.1 s init: ~6-8 boxes.
-        auto boxes = ppocrv6_det::detect_file(ctx->ppdet, path, std::min(st.params.det_prob_threshold, 0.2f));
+        bool detected;
+        auto boxes =
+            ppocrv6_det::detect_page(ctx->ppdet, rgb, w, h, std::min(st.params.det_prob_threshold, 0.2f), detected);
+        if (!detected) {
+            ctx->stage_error = "PP-OCRv6 page detection failed";
+            return {};
+        }
         const auto ppocr_detect_done = std::chrono::steady_clock::now();
+        if (ctx->pprec && ctx->pprec_path != st.model_b) {
+            ppocrv6_ocr_free(ctx->pprec);
+            ctx->pprec = nullptr;
+        }
         if (!ctx->pprec && core_env::on("CRISPEMBED_PPOCRV6_ONESHOT") &&
             !core_env::on("CRISPEMBED_PPOCRV6_FORCE_CPU")) {
             int cpu_max_regions = 8;
@@ -719,18 +772,37 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             }
             if ((int)boxes.size() <= cpu_max_regions) set_env_if_unset("CRISPEMBED_PPOCRV6_FORCE_CPU", "1");
         }
-        if (!ctx->pprec) ctx->pprec = ppocrv6_ocr_init(st.model_b.c_str(), ctx->n_threads);
-        if (!ctx->ppori && !st.model_c.empty())
+        if (!ctx->pprec) {
+            ctx->pprec = ppocrv6_ocr_init(st.model_b.c_str(), ctx->n_threads);
+            if (!ctx->pprec) {
+                ctx->stage_error = "PP-OCRv6 recognizer initialization failed";
+                return {};
+            }
+            ctx->pprec_path = st.model_b;
+        }
+        if (ctx->ppori && ctx->ppori_path != st.model_c) {
+            pplcnet_orientation::free(ctx->ppori);
+            ctx->ppori = nullptr;
+        }
+        if (!ctx->ppori && !st.model_c.empty()) {
             ctx->ppori = pplcnet_orientation::init(st.model_c.c_str(), ctx->n_threads);
+            if (!ctx->ppori) {
+                ctx->stage_error = "PP-OCRv6 line orientation model initialization failed";
+                return {};
+            }
+            ctx->ppori_path = st.model_c;
+        }
         const auto ppocr_load_done = std::chrono::steady_clock::now();
-        if (!ctx->pprec) return {};
         if (ppocr_bench) {
             const auto ms = [](auto a, auto b) { return std::chrono::duration<double, std::milli>(b - a).count(); };
             fprintf(stderr, "[ppocrv6-load-bench] detector=%.1f ms recognizer+orientation=%.1f ms total=%.1f ms\n",
                     ms(ppocr_started, ppocr_det_loaded), ms(ppocr_detect_done, ppocr_load_done),
                     ms(ppocr_started, ppocr_det_loaded) + ms(ppocr_detect_done, ppocr_load_done));
         }
-        if (boxes.empty()) return {};
+        if (boxes.empty()) {
+            ctx->stage_outcome = recognition_outcome::success;
+            return {};
+        }
         if (core_env::on("CRISPEMBED_PPOCRV6_GRAPH_ACCEPT")) {
             int max_graph_regions = 8;
             if (const char * limit = std::getenv("CRISPEMBED_PPOCRV6_GRAPH_MAX_REGIONS")) {
@@ -748,17 +820,6 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         } else {
             ppocrv6_ocr_set_graph_accept(ctx->pprec, -1);
         }
-        int w = pw, h = ph;
-        std::vector<uint8_t> owned;
-        const unsigned char * rgb = px;
-        if (!rgb) {
-            int c = 0;
-            rgb = stbi_load(path, &w, &h, &c, 3);
-            owned.assign(rgb, rgb ? rgb + (size_t)w * h * 3 : nullptr);
-            if (rgb) stbi_image_free((void *)rgb);
-            rgb = owned.data();
-        }
-        if (!rgb || w <= 0 || h <= 0) return {};
         std::vector<ocr_pipeline::ocr_result> results;
         std::vector<int> model_widths;
         std::vector<std::vector<uint8_t>> crops;
@@ -825,16 +886,23 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         const auto recognize_started = std::chrono::steady_clock::now();
         const bool rec_probability = core_env::on("CRISPEMBED_PPOCRV6_REC_CONFIDENCE");
         std::vector<float> batch_probabilities(rec_probability ? crops.size() : 0, -1.0f);
+        const int crop_count = (int)crops.size();
+        const std::vector<int> channels(crops.size(), 3);
+        int completed = 0;
         if (rec_probability) {
-            ppocrv6_ocr_recognize_raw_batch_with_confidence(
-                ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(),
-                std::vector<int>(crops.size(), 3).data(), (int)crops.size(), batch_outputs.data(),
-                batch_capacities.data(), batch_lengths.data(), batch_probabilities.data());
+            completed = ppocrv6_ocr_recognize_raw_batch_with_confidence(
+                ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(), channels.data(), crop_count,
+                batch_outputs.data(), batch_capacities.data(), batch_lengths.data(), batch_probabilities.data());
         } else {
-            ppocrv6_ocr_recognize_raw_batch(ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(),
-                                            std::vector<int>(crops.size(), 3).data(), (int)crops.size(),
-                                            batch_outputs.data(), batch_capacities.data(), batch_lengths.data());
+            completed = ppocrv6_ocr_recognize_raw_batch(
+                ctx->pprec, crop_pixels.data(), crop_widths.data(), crop_heights.data(), channels.data(), crop_count,
+                batch_outputs.data(), batch_capacities.data(), batch_lengths.data());
         }
+        if (crop_count == 0 || completed != crop_count) {
+            ctx->stage_error = "PP-OCRv6 could not recognize all valid page crops";
+            return {};
+        }
+        ctx->stage_outcome = recognition_outcome::success;
         recognize_ms +=
             std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - recognize_started).count();
         for (size_t i = 0; i < crops.size(); ++i) {
@@ -1069,7 +1137,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
     }
     case engine::teleocr: {
         if (!core_env::on("CRISPEMBED_TELEOCR")) {
-            fprintf(stderr, "ocr_orchestrator: teleocr needs CRISPEMBED_TELEOCR=1\n");
+            ctx->stage_error = "teleocr stage needs CRISPEMBED_TELEOCR=1";
+            fprintf(stderr, "ocr_orchestrator: %s\n", ctx->stage_error.c_str());
             return {};
         }
         if (st.model_a != ctx->teleocr_model_path) {
@@ -1079,8 +1148,15 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             ctx->teleocr_default_prompt.clear();
         }
         if (!ctx->teleocr) {
+            // Checked here, before any file access, so the stage reports the
+            // licence rather than a generic load failure (the loader re-checks).
+            if (!core_license::require_load("qwen-research",
+                                            "teleocr stage: TeleOCR (vision tower derived from Qwen2.5-VL-3B-Instruct)",
+                                            "Qwen RESEARCH LICENSE AGREEMENT, non-commercial use only"))
+                return {};
             if (st.model_a.empty()) {
-                fprintf(stderr, "ocr_orchestrator: teleocr stage needs an explicit local model_a\n");
+                ctx->stage_error = "teleocr stage needs an explicit local model_a";
+                fprintf(stderr, "ocr_orchestrator: %s\n", ctx->stage_error.c_str());
                 return {};
             }
             auto * meta = core_gguf::open_metadata(st.model_a.c_str());
@@ -1088,7 +1164,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
                                  core_gguf::kv_u32(meta, "teleocr.gguf_version", 0) == 1;
             if (meta) core_gguf::free_metadata(meta);
             if (!profile) {
-                fprintf(stderr, "ocr_orchestrator: teleocr requires a TeleOCR version 1 GGUF\n");
+                ctx->stage_error = "teleocr requires a TeleOCR version 1 GGUF";
+                fprintf(stderr, "ocr_orchestrator: %s\n", ctx->stage_error.c_str());
                 return {};
             }
             ctx->teleocr = qwen2vl_ocr_init(st.model_a.c_str(), ctx->n_threads);
@@ -1857,43 +1934,58 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
     case engine::qwen35_ocr:
     case engine::ovisocr2: {
         const bool ovis = st.eng == engine::ovisocr2;
+        if (st.model_a.empty()) {
+            ctx->stage_error = ovis ? "OvisOCR2 stage missing model_a" : "Qwen3.5 OCR stage missing model_a";
+            return {};
+        }
         if (ovis) {
             if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !core_env::on("CRISPEMBED_OVISOCR2_FRONTEND") ||
-                !core_env::on("CRISPEMBED_OVISOCR2_INFERENCE") || !st.params.vlm_prompt.empty())
+                !core_env::on("CRISPEMBED_OVISOCR2_INFERENCE")) {
+                ctx->stage_error = "OvisOCR2 inference is disabled by the runtime configuration";
                 return {};
+            }
+            if (!st.params.vlm_prompt.empty()) {
+                ctx->stage_error = "OvisOCR2 requires its built-in OCR prompt";
+                return {};
+            }
             auto * meta = core_gguf::open_metadata(st.model_a.c_str());
             const bool exact_profile = meta && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 2 &&
                                        core_gguf::kv_str(meta, "qwen35_ocr.profile", "") == "ovisocr2";
             if (meta) core_gguf::free_metadata(meta);
-            if (!exact_profile) return {};
+            if (!exact_profile) {
+                ctx->stage_error = "OvisOCR2 requires a readable format-2 GGUF with the ovisocr2 profile";
+                return {};
+            }
         }
         if (!ovis) {
             auto * meta = core_gguf::open_metadata(st.model_a.c_str());
             const bool legacy_profile = meta && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 1;
             if (meta) core_gguf::free_metadata(meta);
-            if (!legacy_profile) return {};
-        }
-        // Each ordered Ovis stage owns its model path, including fallbacks.
-        if (ovis && st.model_a != ctx->ovis_model_path) {
-            if (ctx->ovis) qwen35_ocr_free(ctx->ovis);
-            ctx->ovis = nullptr;
-            ctx->ovis_model_path.clear();
+            if (!legacy_profile) {
+                ctx->stage_error = "Qwen3.5 OCR requires a readable format-1 GGUF";
+                return {};
+            }
         }
         auto *& selected = ovis ? ctx->ovis : ctx->qwen35;
+        auto & selected_path = ovis ? ctx->ovis_model_path : ctx->qwen35_model_path;
+        if (selected && st.model_a != selected_path) {
+            qwen35_ocr_free(selected);
+            selected = nullptr;
+            selected_path.clear();
+        }
         if (!selected) {
-            if (st.model_a.empty()) {
-                fprintf(stderr, "ocr_orchestrator: qwen35/ovis stage missing model_a\n");
-                return {};
-            }
             selected = qwen35_ocr_init(st.model_a.c_str(), ctx->n_threads);
             if (!selected) {
-                fprintf(stderr, "ocr_orchestrator: qwen35/ovis load failed\n");
+                ctx->stage_error =
+                    ovis ? "OvisOCR2 model initialization failed" : "Qwen3.5 OCR model initialization failed";
                 return {};
             }
-            if (ovis) ctx->ovis_model_path = st.model_a;
+            selected_path = st.model_a;
         }
-        if (!qwen35_ocr_set_max_tokens(selected, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : 2048))
+        if (!qwen35_ocr_set_max_tokens(selected, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : 2048)) {
+            ctx->stage_error = "Qwen3.5/OvisOCR2 rejected the OCR token limit";
             return {};
+        }
         int w = pw, h = ph;
         unsigned char * loaded = nullptr;
         const unsigned char * img = px;
@@ -1902,7 +1994,10 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             loaded = stbi_load(path, &w, &h, &c, 3);
             img = loaded;
         }
-        if (!img) return {};
+        if (!img) {
+            ctx->stage_error = "Qwen3.5/OvisOCR2 could not decode the OCR image";
+            return {};
+        }
         int len = 0;
         const char * t = qwen35_ocr_recognize_raw(
             selected, img, w, h, 3, st.params.vlm_prompt.empty() ? nullptr : st.params.vlm_prompt.c_str(), &len);
@@ -1920,12 +2015,12 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
     case engine::lightonocr: {
         if (!ctx->locr) {
             if (st.model_a.empty()) {
-                fprintf(stderr, "ocr_orchestrator: lightonocr stage missing model_a\n");
+                ctx->stage_error = "LightOnOCR stage missing model_a";
                 return {};
             }
             ctx->locr = lightonocr_init(st.model_a.c_str(), ctx->n_threads);
             if (!ctx->locr) {
-                fprintf(stderr, "ocr_orchestrator: lightonocr load failed\n");
+                ctx->stage_error = "LightOnOCR model initialization failed";
                 return {};
             }
         }
@@ -1938,9 +2033,14 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             loaded = stbi_load(path, &w, &h, &c, 3);
             img = loaded;
         }
-        if (!img) return {};
+        if (!img) {
+            ctx->stage_error = "LightOnOCR could not decode the OCR image";
+            return {};
+        }
         int len = 0;
         const char * t = lightonocr_recognize_raw(ctx->locr, img, w, h, 3, &len);
+        ctx->stage_outcome = t ? recognition_outcome::success : recognition_outcome::failure;
+        if (!t) ctx->stage_error = "LightOnOCR recognition failed";
         int nconf = 0;
         const float * conf = lightonocr_confidences(ctx->locr, &nconf);
         auto out = wrap_fulltext(t, w, h, conf, nconf, lightonocr_mean_confidence(ctx->locr));
@@ -2611,6 +2711,7 @@ result run_file(context * ctx, const char * image_path) {
         auto t_stage = std::chrono::steady_clock::now();
         const bool raw_stage = s.eng == engine::dbnet_trocr || s.eng == engine::surya;
         cleanup_profile stage_cleanup = s.cleanup;
+        bool ppocrv6_deskew = false;
         if ((s.eng == engine::tesseract || s.eng == engine::tesseract_fraktur) &&
             core_env::explicitly_off("CRISPEMBED_TESSERACT_PAGESEG_CLEANUP")) {
             // UNBUNDLED 2026-08-07 (pageseg round 4). The skip used to be
@@ -2661,7 +2762,15 @@ result run_file(context * ctx, const char * image_path) {
             // (german_official_print 0.0486 -> 0.0535, receipt_historical
             // 0.0260 -> 0.0273). CRISPEMBED_PPOCRV6_CLEANUP=1 restores the
             // old behaviour.
-            if (verbose) fprintf(stderr, "ocr_orchestrator: ppocrv6 stage skips destructive cleanup\n");
+            //
+            // Deskew alone is kept: it is geometric, keeps colour, never
+            // touches stroke pixels, and only rotates when the consensus
+            // detector confirms a skew (unskewed pages pass through untouched).
+            // CRISPEMBED_PPOCRV6_DESKEW=0 runs on the raw page.
+            ppocrv6_deskew = stage_cleanup.params.deskew && !core_env::explicitly_off("CRISPEMBED_PPOCRV6_DESKEW");
+            if (verbose)
+                fprintf(stderr, "ocr_orchestrator: ppocrv6 stage skips destructive cleanup%s\n",
+                        ppocrv6_deskew ? " (deskew only)" : "");
             stage_cleanup.enabled = false;
             stage_cleanup.denoise = false;
         }
@@ -2681,6 +2790,7 @@ result run_file(context * ctx, const char * image_path) {
             raw_stage && clean_to_pixels(ctx, stage_cleanup, effective_path, cleaned_pixels, &cleaned_w, &cleaned_h);
         std::string tmp;
         if (!cleaned_in_memory) tmp = clean_to_temp(ctx, stage_cleanup, effective_path);
+        if (tmp.empty() && ppocrv6_deskew) tmp = deskew_to_temp(effective_path, stage_cleanup.params.deskew_max_angle);
         const char * ocr_path = tmp.empty() ? effective_path : tmp.c_str();
 
         // Pre-load image once for VLM engines (avoids redundant stbi_load
@@ -2699,7 +2809,12 @@ result run_file(context * ctx, const char * image_path) {
         }
         ctx->stage_error.clear();
         ctx->stage_outcome = recognition_outcome::unknown;
+        core_license::take_last_refusal(); // only refusals of this stage count
         result r = assemble(run_engine(ctx, s, ocr_path, img_px, img_w, img_h), s.eng, st);
+        // A loader that refused a restricted licence reports it here, so the
+        // pipeline error names the licence instead of an empty or generic result.
+        std::string refusal = core_license::take_last_refusal();
+        if (!refusal.empty() && r.full_text.empty()) ctx->stage_error = refusal;
         r.error = ctx->stage_error;
         r.outcome = r.error.empty() ? ctx->stage_outcome : recognition_outcome::failure;
         if (r.outcome == recognition_outcome::unknown && !r.full_text.empty()) r.outcome = recognition_outcome::success;

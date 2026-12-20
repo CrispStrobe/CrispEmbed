@@ -1,0 +1,52 @@
+{
+  "source_image_sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+  "input_pixels": "The original Windows PNG crops were decoded; the recomputed crops from the synthetic source matched their packed BGR bytes.",
+  "upstream_revision": "cbdede82e048659b83310476ff807da825f8fe78",
+  "upstream_backend": "Kaggle CPU",
+  "upstream_dtype": "float32",
+  "upstream_cap": 1536,
+  "current_native_source": "2a25ba7e6",
+  "current_native_model_revision": "b7229e46f31bcf342d0999966bae8a03bf02bb07",
+  "current_native_backend": "Kaggle CPU",
+  "current_native_cap": 1536,
+  "crops": [
+    {
+      "box": [60, 60, 540, 540],
+      "original_png_sha256": "eae2895e6fbfcde751f4aa9ccbc9e3dc08875671407fad88a81a712c138779e8",
+      "pixels_bgr_sha256": "cae06d47369d074944fdd2da4566b924b01544ef2801b5381ea776a24a516fb1",
+      "grid_thw": [1, 30, 30],
+      "upstream_tokens": 1536,
+      "upstream_last_id": 20353,
+      "upstream_html_rows": 68,
+      "upstream_distinct_html_rows": 4,
+      "upstream_seconds": 305.5,
+      "historical_native_html_rows": 187,
+      "historical_native_distinct_html_rows": 8,
+      "historical_native_seconds": 974.475,
+      "historical_native_output_sha256": "475936d5b083d59954cd320972124225a8746c94ee7acdf0e99ea2db07add444",
+      "current_native_html_rows": 4,
+      "current_native_distinct_html_rows": 4,
+      "current_native_seconds": 40.2,
+      "current_native_output_sha256": "352a48018bf8a219d3f24f1a5791c1ae8a4744c00f1ae1e6f1a0910e3a5b87f7"
+    },
+    {
+      "box": [60, 60, 764, 764],
+      "original_png_sha256": "7ee4b635591230036d3acd1d0c79442f1f28a5e634b04eb33d6547a4d00c3cea",
+      "pixels_bgr_sha256": "1e7b405d525fbf3148603667e7564dbc9f3d8c3c458687f85f1eaaf93ca372ba",
+      "grid_thw": [1, 44, 44],
+      "upstream_tokens": 1536,
+      "upstream_last_id": 371,
+      "upstream_html_rows": 64,
+      "upstream_distinct_html_rows": 6,
+      "upstream_seconds": 314.9,
+      "historical_native_html_rows": 127,
+      "historical_native_distinct_html_rows": 13,
+      "historical_native_seconds": 900.495,
+      "historical_native_output_sha256": "f9502bf5c0fe243ac5745c81c797ba9e91419d6eed5aeba2140166425dc1c00f",
+      "current_native_html_rows": 6,
+      "current_native_distinct_html_rows": 6,
+      "current_native_seconds": 88.4,
+      "current_native_output_sha256": "b6c70bb97dc10861617d983055af442028204675a569bee18efaaf721077b7df"
+    }
+  ]
+}

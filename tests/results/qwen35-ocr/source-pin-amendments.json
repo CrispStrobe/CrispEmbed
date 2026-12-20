@@ -207,6 +207,18 @@
           "recorded": "2026-11-10",
           "changed_by": [],
           "reason": "clang-format (style-only, required by the lint gate) applied in the aggregate integration PR199; no semantic change"
+        },
+        {
+          "from_sha256": "cdefed141b2840363672a111ebf56def2193f0f527ea1402b3bb18d59d6d4262",
+          "to_sha256": "26040b72c64bc43d68b4d8644d676b29f35d17092753ece903d8ac09644bdc14",
+          "to_blob": "840081e8ecbfd9c144c4910957c0aae16bba4064",
+          "recorded_at_commit": "fcb572f75fa95f18bb3daba6dd2d1ab5301fb526",
+          "recorded": "2026-12-19",
+          "changed_by": [
+            "7cf6f40d3210742e69d92c1d7ca27eb0efcbe848 ggml: migrate CrispEmbed to crispstrobe-ops e2ce8d48",
+            "d8fe993ca09f693dd5c659e0d9e47ee98e1b9b02 Fix PR199 static guards, formatting and heavy-CPU workflow"
+          ],
+          "reason": "ggml crispstrobe-ops API migration (7cf6f40d3) renames ggml_mul_mat_set_prec(result, GGML_PREC_F32) to ggml_prec_set_acc(result, GGML_PREC_F32) on the same result tensor. Precision request and arithmetic selection are unchanged; no model, knob, receipt or numerical result changed."
         }
       ]
     },
@@ -280,6 +292,29 @@
             "bca15bc7 OvisOCR2 GPU: T4 receipt, HISTORY/PERFORMANCE/PLAN; clang-format"
           ],
           "reason": "Additive default-off gate CRISPEMBED_QWEN35_OCR_GPU: new file src/qwen35_ocr_gpu.cpp (standard-ggml-op vision/decoder pipeline), linked into the same targets; qwen35_ocr.cpp only creates it when the gate is on (otherwise the graph decoder / decoder_cpu selection is unchanged); qwen35_vision.cpp gains vision_host_inputs(), a new function that vision_cpu does not call. Default and =0 paths unchanged."
+        },
+        {
+          "from_sha256": "369afe9e01613e60a26ae7a8f44e91e97f2c3993f3ecacf3ab813118db20fc79",
+          "to_sha256": "280b7f38dea588adabf25b1696f37ece33638166ba79288b1508b2cde2ddb944",
+          "to_blob": "8af23dab241e03f8a18e99998513bfac391fc568",
+          "recorded_at_commit": "7b722c23ab18636dfb8fd4c54797a338fcf64ffd",
+          "recorded": "2026-12-15",
+          "changed_by": [
+            "f812ab07ef54ba26c92ffeef0a005556f6079871 Bound VLM generation by the context, stop decode loops, and fail cleanly on oversized graphs"
+          ],
+          "reason": "fix/vlm-generation-bounds adds core_decode::repetition_guard to the greedy loop (CRISPEMBED_VLM_REPEAT_STOP, default 200, 0 disables) and the new stop value QWEN35_OCR_REPETITION = 5 (existing enum values unchanged). The guard never changes a token; it only ends generation once the tail is periodic (period <= 32) for >= 200 tokens and >= 8 periods. Replaying the guard over every frozen receipt's native_ids (q8, q8-q6, q4; both arms each; 248 ids, stop EOS) never triggers: longest periodic tail 38 tokens. Logits, selection, KV and all arithmetic are unchanged, so the receipts' outputs are reproduced exactly."
+        },
+        {
+          "from_sha256": "280b7f38dea588adabf25b1696f37ece33638166ba79288b1508b2cde2ddb944",
+          "to_sha256": "b32af4862281ed75c55b4fba2802ff67a5842d85e3b1a9bbaf9facb7e1b1110f",
+          "to_blob": "9a491caf59f3177a8b0b417ca829ee61e1b306be",
+          "recorded_at_commit": "39a6089f89b31fd265198e92f2c372074dd10b4e",
+          "recorded": "2026-12-16",
+          "changed_by": [
+            "15d5979ad918856fe4838ce9755428d894963a44 OvisOCR2: fit images over the qualified patch bound with the processor's own resize",
+            "3b314143547485e476295101638062d12ccf2a2f qwen35 OCR: say how to fit an image over the native patch bound"
+          ],
+          "reason": "The page-bound diagnostic reports fitted dimensions on rejection. The automatic patch fitting branch is restricted to OvisOCR2 and remains bypassed when CRISPEMBED_OVISOCR2_NO_FIT is set. Frozen LightOn inference and evidence are retained."
         }
       ]
     },
@@ -462,6 +497,39 @@
             "384a7048d54ca1338f8d70ad9fc1545972cd322d unlimited-ocr2: opt-in unlimited_ocr2_q4k_v1 quantizer policy (pending round-2 measurement), CUDA kernel, policy test"
           ],
           "reason": "Explicit closed LightOn4B native-HF imatrix Q4KM-style flag requires exact unquantized source SHA and adapted248-vector profile, forces216Q4/33Q6 including tiedhead, stamps actual248 application count and validates every named type before atomic publication. Default flag-off quantizer and old recipes remain unchanged; quality not promoted and no frozen receipt rewrite."
+        },
+        {
+          "from_sha256": "12e1f1e958226a40628af46d80660b02d09cade63c40849cef0e4006aa762f47",
+          "to_sha256": "fd97e7915569cf0af494c20094b252b6eee602b257442e2cc6e02798e3441ae4",
+          "to_blob": "f2949d44a20b279ba8e565958fb2abbdaaef2000",
+          "recorded_at_commit": "fcb572f75fa95f18bb3daba6dd2d1ab5301fb526",
+          "recorded": "2026-12-19",
+          "changed_by": [
+            "0089cf530c8f028ab4f2180e26d38b0fe633333a internvl2: add selected F32-source Q8 LM-head policy clearing near-tie",
+            "a950c716ca009397bf0660fe18fbbada1465bf4d internvl2: named quantized policies, imatrix hooks and precision receipts",
+            "ad3d2aedcc4d97b86e0ef0ad433998aada35c2ba Prepare closed native-HF weighted Q4KM-style Q6-head recipe [skip ci]"
+          ],
+          "reason": "Additive default-off InternVL2 named quantizer policies (a950c716c, 0089cf530) behind CRISPEMBED_QUANTIZE_INTERNVL2_POLICY, guarded to internvl2 sources and base type. Existing qwen35_ocr policy, legacy default quantizer output and rule evaluation are unchanged; frozen receipts are not rewritten."
+        },
+        {
+          "from_sha256": "fd97e7915569cf0af494c20094b252b6eee602b257442e2cc6e02798e3441ae4",
+          "to_sha256": "153278e3da327d57f6682487c3a0e7c4f6c712dd079ffe1797579eaaa5267892",
+          "to_blob": "14651412824fe44e1bdb6f4b889fbc09d8adb186",
+          "recorded_at_commit": "4f33ca85e421a2b1632457c53a5a056e243b39c8",
+          "recorded": "2026-12-19",
+          "changed_by": [],
+          "reason": "Additive opt-in Unlimited-OCR-2 Q8_0 named policy (q8sh16_vall16 / unlimited_ocr2_q8_shared16_vision16_v1) behind CRISPEMBED_QUANTIZE_UNLIMITED_OCR2_POLICY, guarded to unlimited_ocr variant-2 sources and the q8_0 base type. Existing quantizer policies, default quantizer output, qwen35_ocr policy and frozen receipts are unchanged."
+        },
+        {
+          "from_sha256": "153278e3da327d57f6682487c3a0e7c4f6c712dd079ffe1797579eaaa5267892",
+          "to_sha256": "ec1ba235256abe9b1600908af1e90b1f5477301034b6fb788f07ad35ef125794",
+          "to_blob": "076b33561731325e08c15defee71b343b6132d79",
+          "recorded_at_commit": "2e87b64a96eb8c4d54d8068ca0dcaff88becba9a",
+          "recorded": "2026-12-19",
+          "changed_by": [
+            "93c38e58227d3e10c9d6c0888531fc090b942193 oxr: let explicit tensor overrides protect large tables; add mixed-recipe Kaggle lane"
+          ],
+          "reason": "Merging the OXR mixed-recipe explicit-override order (93c38e582) with the Unlimited-OCR-2 Q8 policy preserves both default-off additions in tools/quantize.cpp; existing policies, default quantizer output, qwen35_ocr policy and frozen receipts are unchanged."
         }
       ]
     }

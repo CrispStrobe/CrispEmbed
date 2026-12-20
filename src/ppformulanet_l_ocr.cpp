@@ -498,7 +498,7 @@ static void reformat_rp_table(const float * rp_in, float * rp_out, int aH, int h
             for (int d = 0; d < hd; d++) rp_out[d + k * hd + q * aH * hd] = rp_in[(q * aH + k) * hd + d];
 }
 
-static void run_encoder_graph(ppformulanet_l_ocr_context * ctx, const float * rgb_chw, int imgH, int imgW) {
+static bool run_encoder_graph(ppformulanet_l_ocr_context * ctx, const float * rgb_chw, int imgH, int imgW) {
     const auto & hp = ctx->hparams;
     int C = hp.enc_hidden;      // 768
     int PS = hp.patch_size;     // 16
@@ -620,7 +620,11 @@ static void run_encoder_graph(ppformulanet_l_ocr_context * ctx, const float * rg
         ggml_cgraph * gf = build_full_layer_graph(gc, ctx, li, C, T, aH, aW, nW, n_heads, skip_ln1);
 
         ggml_backend_sched_reset(ctx->sched);
-        ggml_backend_sched_alloc_graph(ctx->sched, gf);
+        if (!ggml_backend_sched_alloc_graph(ctx->sched, gf)) {
+            fprintf(stderr, "ppfnl: encoder layer %d graph allocation failed\n", li);
+            ggml_free(gc);
+            return false;
+        }
 
         ggml_tensor * inp_t = ggml_graph_get_tensor(gf, "layer_input");
         ggml_backend_tensor_set(inp_t, graph_input.data(), 0, (size_t)T * C * sizeof(float));
@@ -636,7 +640,11 @@ static void run_encoder_graph(ppformulanet_l_ocr_context * ctx, const float * rg
         ggml_tensor * rpw_t = ggml_graph_get_tensor(gf, "rp_w");
         ggml_backend_tensor_set(rpw_t, rp_w_ggml.data(), 0, (size_t)aW * aW * hd * sizeof(float));
 
-        ggml_backend_sched_graph_compute(ctx->sched, gf);
+        if (ggml_backend_sched_graph_compute(ctx->sched, gf) != GGML_STATUS_SUCCESS) {
+            fprintf(stderr, "ppfnl: encoder layer %d graph compute failed\n", li);
+            ggml_free(gc);
+            return false;
+        }
 
         ggml_tensor * out_t = ggml_graph_get_tensor(gf, "layer_output");
         std::vector<float> graph_output(T * C);
@@ -736,6 +744,7 @@ static void run_encoder_graph(ppformulanet_l_ocr_context * ctx, const float * rg
     }
 
     fprintf(stderr, "ppfnl: projector done, shape=(%d, %d)\n", n_tokens, dec_dim);
+    return true;
 }
 
 // (Scalar SAM-ViT encoder removed — was ~370 lines of dead code, never called.
@@ -1150,7 +1159,7 @@ const char * ppformulanet_l_ocr_recognize(ppformulanet_l_ocr_context * ctx, cons
                 std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
 
     t0 = std::chrono::steady_clock::now();
-    run_encoder_graph(ctx, rgb.data(), S, S);
+    if (!run_encoder_graph(ctx, rgb.data(), S, S)) return nullptr;
     if (bench)
         fprintf(stderr, "[ppfn_l-bench] encoder: %.1f ms\n",
                 std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
@@ -1197,7 +1206,7 @@ const char * ppformulanet_l_ocr_recognize_chw(ppformulanet_l_ocr_context * ctx, 
     if (!ctx || !chw_data) return nullptr;
     const int S = ctx->hparams.image_size;
 
-    run_encoder_graph(ctx, chw_data, S, S);
+    if (!run_encoder_graph(ctx, chw_data, S, S)) return nullptr;
     precompute_cross_kv(ctx);
     auto tokens = greedy_decode(ctx);
     detokenize(ctx, tokens);
@@ -1235,7 +1244,7 @@ const char * ppformulanet_l_ocr_recognize_beam(ppformulanet_l_ocr_context * ctx,
         }
     }
 
-    run_encoder_graph(ctx, rgb.data(), S, S);
+    if (!run_encoder_graph(ctx, rgb.data(), S, S)) return nullptr;
     precompute_cross_kv(ctx);
     auto tokens = beam_decode(ctx, beam_width);
     detokenize(ctx, tokens);

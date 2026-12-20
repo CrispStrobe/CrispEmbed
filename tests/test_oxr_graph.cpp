@@ -52,7 +52,7 @@ static int crispembed_test_main() {
     std::memcpy(logits->data, logit_values, sizeof(logit_values));
     auto * probs = ggml_pad(ctx, ggml_soft_max(ctx, logits), 4, 0, 0, 0);
     auto * output = ggml_mul_mat(ctx, transposed, probs);
-    ggml_mul_mat_set_prec(output, GGML_PREC_F32);
+    ggml_prec_set_acc(output, GGML_PREC_F32);
     auto * project_graph = ggml_new_graph_custom(ctx, 256, false);
     ggml_build_forward_expand(project_graph, output);
     check(ggml_backend_graph_compute(backend, project_graph) == GGML_STATUS_SUCCESS,
@@ -97,7 +97,7 @@ static int crispembed_test_main() {
             auto * keys = ggml_view_3d(ctx, written_k, hd, extent, nkv, written_k->nb[1], written_k->nb[2], 0);
             auto * values = ggml_view_3d(ctx, written_v, hd, extent, nkv, written_v->nb[1], written_v->nb[2], 0);
             answer = ggml_flash_attn_ext(ctx, q, keys, values, mask, 1.0f / std::sqrt(float(hd)), 0.0f, 0.0f);
-            ggml_flash_attn_ext_set_prec(answer, GGML_PREC_F32);
+            ggml_prec_set_acc(answer, GGML_PREC_F32);
             current = ggml_new_graph_custom(ctx, 256, false);
             ggml_build_forward_expand(current, answer);
             last_extent = extent;

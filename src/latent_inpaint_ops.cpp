@@ -228,7 +228,7 @@ Tensor Engine::conv(const std::string & name, const Tensor & x, int stride, int 
             // F32: [K,pixels] x [K,output] -> [pixels,output], already CHW.
             // Stored (gated): [K,output] x [K,pixels] -> [output,pixels].
             ggml_tensor * y = stored ? ggml_mul_mat(graph.ctx, slice, input) : ggml_mul_mat(graph.ctx, input, slice);
-            ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+            ggml_prec_set_acc(y, GGML_PREC_F32);
             graph.allocate(y);
             for (size_t start = 0; start < out.spatial(); start += tile) {
                 const size_t used = std::min(tile, out.spatial() - start);
@@ -317,7 +317,7 @@ Tensor Engine::linear(const std::string & name, const Tensor & x, bool use_bias)
         ggml_tensor * input = ggml_new_tensor_2d(graph.ctx, GGML_TYPE_F32, x.c, int64_t(tile));
         ggml_set_input(input);
         ggml_tensor * y = stored ? ggml_mul_mat(graph.ctx, matrix, input) : ggml_mul_mat(graph.ctx, input, matrix);
-        ggml_mul_mat_set_prec(y, GGML_PREC_F32);
+        ggml_prec_set_acc(y, GGML_PREC_F32);
         graph.allocate(y);
         for (size_t start = 0; start < x.spatial(); start += tile) {
             const size_t used = std::min(tile, x.spatial() - start);
@@ -411,7 +411,7 @@ Tensor Engine::attention(const Tensor & q, const Tensor & k, const Tensor & v, i
     ggml_set_input(kt);
     ggml_set_input(vt);
     ggml_tensor * yt = ggml_flash_attn_ext(graph.ctx, qt, kt, vt, nullptr, 1.0f / std::sqrt(float(dk)), 0.0f, 0.0f);
-    ggml_flash_attn_ext_set_prec(yt, GGML_PREC_F32);
+    ggml_prec_set_acc(yt, GGML_PREC_F32);
     graph.allocate(yt);
     auto upload = [&](ggml_tensor * dest, const Tensor & source, int dim) {
         std::vector<float> rows(source.v.size());

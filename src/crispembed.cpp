@@ -20,6 +20,7 @@
 #include "core/backend_modules.h"
 #include "ocr_pipeline.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 
 #include <algorithm>
 #include <atomic>
@@ -1620,7 +1621,11 @@ static std::vector<float> encode_tokens(crispembed_context * ctx, const embed_to
         debug_encode_stage("encode_tokens:reserve-build", T_bucket, 1, 0);
         ggml_cgraph * measure_gf = build_encoder_graph(ctx, T_bucket);
         debug_encode_stage("encode_tokens:reserve", T_bucket, 1, 0);
-        ggml_backend_sched_reserve(ctx->sched, measure_gf);
+        if (!ggml_backend_sched_reserve(ctx->sched, measure_gf)) {
+            fprintf(stderr, "crispembed: failed to reserve encoder graph buffers (T=%d)\n", T_bucket);
+            ctx->reserved_T = 0;
+            return {};
+        }
         ctx->reserved_T = T_bucket;
     }
 
@@ -1970,7 +1975,11 @@ static std::vector<std::vector<float>> encode_tokens_packed(crispembed_context *
     int T_bucket = bucket_seq_len(T_total);
     if (ctx->reserved_T_packed != T_bucket) {
         ggml_cgraph * measure_gf = build_encoder_graph(ctx, T_bucket, 1, 0, /*packed_mask=*/true);
-        ggml_backend_sched_reserve(ctx->sched, measure_gf);
+        if (!ggml_backend_sched_reserve(ctx->sched, measure_gf)) {
+            fprintf(stderr, "crispembed: failed to reserve packed encoder graph buffers (T=%d)\n", T_bucket);
+            ctx->reserved_T_packed = 0;
+            return {};
+        }
         ctx->reserved_T_packed = T_bucket;
     }
 
@@ -2319,7 +2328,11 @@ static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_
         debug_encode_stage("run_encoder_raw:reserve-build", T_bucket, 1, mode);
         ggml_cgraph * measure_gf = build_encoder_graph(ctx, T_bucket, 1, mode);
         debug_encode_stage("run_encoder_raw:reserve", T_bucket, 1, mode);
-        ggml_backend_sched_reserve(ctx->sched, measure_gf);
+        if (!ggml_backend_sched_reserve(ctx->sched, measure_gf)) {
+            fprintf(stderr, "crispembed: failed to reserve graph buffers (T=%d, mode=%d)\n", T_bucket, mode);
+            reserved = 0;
+            return {};
+        }
         reserved = T_bucket;
     }
 
@@ -2475,6 +2488,16 @@ extern "C" crispembed_context * crispembed_init(const char * model_path, int n_t
     // Encoder models (BERT/XLM-R) have bert.* keys and enc.N.* tensor names.
     gguf_init_params gp = { true, nullptr };
     gguf_context * g = gguf_init_from_file(model_path, gp);
+    // Restricted weights (cc-by-nc-*, gemma, lfm1.0, ...) share their
+    // architectures with permissive ones, so the licence comes from the
+    // registry entry or the file's own general.license, not the engine.
+    core_license::take_last_refusal(); // report only this load's refusal
+    if (!crispembed_mgr::require_license_for_load(
+            model_path, g ? core_gguf::kv_str(g, "general.license", "").c_str() : nullptr, "crispembed: this model")) {
+        if (g) gguf_free(g);
+        delete ctx;
+        return nullptr;
+    }
     if (g && core_gguf::kv_str(g, "general.architecture", "") == "ultrabert") {
         gguf_free(g);
         ctx->ultrabert_ctx = ultrabert_init(model_path, ctx->n_threads);
@@ -2725,6 +2748,22 @@ extern "C" const char * crispembed_resolve_model_accepting(const char * arg, int
 extern "C" int crispembed_model_license_info(const char * name, const char ** out_name, const char ** out_spdx,
                                              const char ** out_card_url, const char ** out_display_name) {
     return crispembed_mgr::model_license_info(name ? name : "", out_name, out_spdx, out_card_url, out_display_name);
+}
+
+extern "C" int crispembed_accept_model_license(const char * spdx) {
+    return core_license::accept_for_load(spdx) ? 1 : 0;
+}
+
+extern "C" int crispembed_model_license_load_accepted(const char * spdx) {
+    return core_license::load_accepted(spdx) ? 1 : 0;
+}
+
+extern "C" void crispembed_reset_model_license_acceptance(void) {
+    core_license::reset_load_acceptance();
+}
+
+extern "C" const char * crispembed_model_license_last_refusal(void) {
+    return core_license::last_refusal_slot().c_str();
 }
 
 extern "C" void crispembed_set_offline(int offline) {
@@ -4748,6 +4787,7 @@ static ocr_model_type detect_arch(const char * path, bool & unqualified_4b) {
 
 extern "C" void * crispembed_ocr_model_init(const char * path, int n_threads) {
     n_threads = ce_resolve_threads(n_threads);
+    core_license::take_last_refusal(); // report only this load's licence refusal
     if (ocr_pipeline::is_dangerous_q4_recognizer_path(path) && !ocr_pipeline::dangerous_q4_override_enabled()) {
         fprintf(stderr,
                 "crispembed_ocr_model: refusing TrOCR Q4_K model '%s'; use Q8_0 or explicitly set "
@@ -6111,6 +6151,41 @@ extern "C" void * crispembed_ocr_pipeline_init_stages(int router, const char * n
         w->punct = crispembed_punct_init(punct_model, n_threads);
     }
     return w;
+}
+
+extern "C" size_t crispembed_ocr_stage_abi(size_t * offsets, int n_offsets) {
+    const size_t fields[] = {
+        offsetof(crispembed_ocr_stage, source_type),
+        offsetof(crispembed_ocr_stage, engine),
+        offsetof(crispembed_ocr_stage, model_a),
+        offsetof(crispembed_ocr_stage, model_b),
+        offsetof(crispembed_ocr_stage, model_c),
+        offsetof(crispembed_ocr_stage, cleanup_enabled),
+        offsetof(crispembed_ocr_stage, denoise),
+        offsetof(crispembed_ocr_stage, cleanup),
+        offsetof(crispembed_ocr_stage, det_prob_threshold),
+        offsetof(crispembed_ocr_stage, det_box_threshold),
+        offsetof(crispembed_ocr_stage, det_target_short),
+        offsetof(crispembed_ocr_stage, det_max_side),
+        offsetof(crispembed_ocr_stage, det_min_height),
+        offsetof(crispembed_ocr_stage, det_width_height_ratio),
+        offsetof(crispembed_ocr_stage, det_max_candidates),
+        offsetof(crispembed_ocr_stage, det_dilation),
+        offsetof(crispembed_ocr_stage, det_score_mode),
+        offsetof(crispembed_ocr_stage, vlm_max_tokens),
+        offsetof(crispembed_ocr_stage, vlm_prompt),
+        offsetof(crispembed_ocr_stage, min_chars),
+        offsetof(crispembed_ocr_stage, min_confidence),
+        offsetof(crispembed_ocr_stage, page_segmentation),
+    };
+    // 22 named members; `cleanup` stands for its 15 nested fields, whose
+    // layout is pinned by the offset of the member after it and by sizeof.
+    static_assert(sizeof(fields) / sizeof(fields[0]) == 22, "crispembed_ocr_stage member count");
+    if (offsets) {
+        const int n = n_offsets < 22 ? n_offsets : 22;
+        for (int i = 0; i < n; ++i) offsets[i] = fields[i];
+    }
+    return sizeof(crispembed_ocr_stage);
 }
 
 extern "C" const char * crispembed_ocr_pipeline_detected_lang(void * ctx, float * out_confidence) {

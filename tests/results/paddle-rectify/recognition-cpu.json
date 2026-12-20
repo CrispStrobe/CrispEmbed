@@ -1,0 +1,240 @@
+{
+  "schema": "crispembed.paddle_rectify.recognition.v1",
+  "hardware_gpu_verified": false,
+  "ggml": "772cf744d2d27b18c7ccdf19a7efbf57938636ce",
+  "platform": "Linux x86_64, GCC 14.2, C++17, CPU, 3 threads, mapped F16 weights, F16 KV",
+  "build": "Focused executables with -O2 -march=native, layout objects with -O3 -march=native, ggml and crispembed-core CMake Release",
+  "layout_sha256": "b71687e9f7a8581855e06a306c2748cf310f7e8a0e6ef8e77087c96c139ac841",
+  "source_sha256": {
+    "src/qwen2vl_ocr.cpp": "eee22424c0396c0a8118c20d0ba8851153ff60246768b4a570652ff48661847c",
+    "src/paddle_document.cpp": "af554863bc9816be10fc7768b7cf3f590b65b6bda1d5040a51f340aa01416fc2",
+    "src/paddle_batch.cpp": "c07898a4b707e1f199e1ee453e4c30f5bc765272bfa0c62d436de44d41999192",
+    "src/paddle_rectify.cpp": "23e7c5a54cd4313032a1aa49ded22161ac46053e9c7f2ad775462e3b85930290",
+    "src/qwen2vl_ocr.h": "8e29345a25bb624db8919ac941c9d1f09ff04bdf6013c7fde8fb6aa06ce003ed",
+    "src/paddle_document.h": "afaa340821083eda1dbdb3c7eb0c453a0925927c2bd369657830cc781024b226",
+    "src/paddle_batch.h": "a5364775a8b71105f3f15470d3b8da3f63c796fe94031b51e18cf1978420dd2c",
+    "src/paddle_rectify.h": "1d60333c762bc407e2d466f5ad395c169e4e35bf25bfc351a39956a2ff8c1ef8",
+    "src/core/paddle_sequence.h": "fa1926206e6fcf410a95d64a1301bd482edfd45d33197ce39d8744f29197ec30",
+    "tests/paddle_document_run.cpp": "2bb9366c0b3443a3fe083b8ae9362442c0769dc22d77f9b8e484f82e149e9233",
+    "tests/test_paddle_batch_live.cpp": "611b2c0bd3cb6c2b8b0aba5696d3a02182964f7b67e1af522f6001a7fea31f77",
+    "tests/paddle_placement_json.h": "4e9caee8941abac049819f254a36bf602b81bf402cf8b588f57c6f2adddb210f",
+    "tools/paddle_document_validate.py": "526583c60ff00847a85161c1db4c0617f1a6ab0b189a8da22d52289a68466b93",
+    "tools/paddle_batch_validate.py": "f774f28f35be7d372d95f6f1954a057c4a95e64a425a78a831f5121dd6ffb380",
+    "tests/test_paddle_sequence.cpp": "03e475e10127778940e184f811bb95b7cee91008e76388f1742a3a3235819b45"
+  },
+  "binary_sha256": {
+    "test-paddle-batch-live": "a29e89b6abe08094e16d9140218240c07695bb6a3e9811f5c8a63a6b40e743b9",
+    "test-paddle-document": "7eb73228466089232f35a0f4c92ff0da8d764bd8c1db086ffef610c57d953f28",
+    "test-paddle-document-run": "364c4e8ce4afee79da141e27df6ad0bc2b4986a99234ed270d658caf15fb9dbd",
+    "test-paddle-sequence": "a56810b1316387f64168719c59231bf369ccfc92202402b4b2ee20cf39d0b07b"
+  },
+  "batch": {
+    "passed": true,
+    "gpu_verified": false,
+    "model_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+    "cpu": {
+      "capture_sha256": "d5782f6a284e0bcb7a8f6a08d650e63b4429fea75401f8fd2c0b279d15c44965",
+      "backend": "CPU",
+      "threads": 3,
+      "device_description": "AMD EPYC 9V74 80-Core Processor",
+      "placement": {
+        "shared_vision_steps": 1,
+        "shared_prefill_steps": 1,
+        "shared_decode_steps": 16,
+        "gpu_vision_projection_steps": 0,
+        "gpu_vision_attention_steps": 0,
+        "gpu_prefill_projection_steps": 0,
+        "gpu_prefill_attention_steps": 0,
+        "gpu_prefill_kv_steps": 0,
+        "gpu_decode_projection_steps": 0,
+        "gpu_decode_attention_steps": 0,
+        "gpu_decode_kv_steps": 0
+      },
+      "scalar_vs_continuous": {
+        "exact_ids_and_text": true,
+        "tokens": 41,
+        "confidence_max_abs": 4.769999999432173e-07,
+        "confidence_mean_abs": 1.3073170730241899e-08
+      },
+      "peak_width": 2,
+      "peak_prefill_width": 2,
+      "shared_steps": 16,
+      "decode_steps": 23,
+      "decoded_tokens": 39,
+      "eos": 2,
+      "capped": 1,
+      "cancelled": 2
+    },
+    "confidence_tolerance": 0.002
+  },
+  "flat_control": {
+    "passed": true,
+    "model_qualified": false,
+    "page_sha256": "ac06041a2e315daf09a879ec3d277b32423b20610f56ebb15f2b054da2080428",
+    "crop_method": "clipped_projective_quad",
+    "page_correction": null,
+    "blocks": 2,
+    "labels": [
+      "figure_title",
+      "table"
+    ],
+    "tables": [
+      {
+        "index": 1,
+        "rows": 6,
+        "columns": 5
+      }
+    ],
+    "completion": {
+      "complete": true,
+      "calls": 2,
+      "eos": 2,
+      "capped": 0,
+      "forced_eos": 0,
+      "errors": 0,
+      "unknown": 0
+    },
+    "rgb_sha256": "a5de921b9702727db0adc8dc397e04ff058449ab8879aa892ab3a8936cd42a44",
+    "backend": "CPU",
+    "shared_steps": 6,
+    "gpu_projection_steps": 0,
+    "peak_width": 2,
+    "peak_prefill_width": 1,
+    "structure_sha256": "49030376864f3c60eb52fd0c94c5fc8c1e179c47a8cc19ff00cd6fd47565446f",
+    "structure_match": true,
+    "serial_sha256": "987b4304a14737d36e81b859588989d87c5bfc1eb96c0fbf87a7657b7657c63a",
+    "one_slot_comparison": {
+      "exact_blocks_except_confidence": true,
+      "confidence_max_abs": 5.899999999670058e-08
+    },
+    "tokens_by_block": [
+      7,
+      182
+    ]
+  },
+  "rectified": {
+    "tilt": {
+      "passed": true,
+      "model_qualified": false,
+      "page_sha256": "c27ae1b801c6fef302422adb103d58cff2ec88f037177d6fa5a3be342d9e16d2",
+      "crop_method": "paddlex_page",
+      "page_correction": "homography",
+      "blocks": 2,
+      "labels": [
+        "text",
+        "table"
+      ],
+      "tables": [
+        {
+          "index": 1,
+          "rows": 6,
+          "columns": 5
+        }
+      ],
+      "completion": {
+        "complete": true,
+        "calls": 2,
+        "eos": 2,
+        "capped": 0,
+        "forced_eos": 0,
+        "errors": 0,
+        "unknown": 0
+      },
+      "rgb_sha256": "cee3aacebad9dd26866cca9f6ff526e0993f24664fa1fdfa1dcd97f4932db79d",
+      "backend": "CPU",
+      "shared_steps": 6,
+      "gpu_projection_steps": 0,
+      "peak_width": 2,
+      "peak_prefill_width": 1,
+      "structure_sha256": "207aa67168025f445ce2d96ea34445b7cc2e6cc7c167f18e9b500c428adcd8b9",
+      "structure_match": true,
+      "tokens_by_block": [
+        7,
+        184
+      ],
+      "threshold": 0.5
+    },
+    "turn": {
+      "passed": true,
+      "model_qualified": false,
+      "page_sha256": "04861db8242fcb4da84ce30726627324674a1a434fbf4664d8afe7573bb7f6c9",
+      "crop_method": "paddlex_page",
+      "page_correction": "quarter_turn",
+      "blocks": 2,
+      "labels": [
+        "text",
+        "table"
+      ],
+      "tables": [
+        {
+          "index": 1,
+          "rows": 6,
+          "columns": 5
+        }
+      ],
+      "completion": {
+        "complete": true,
+        "calls": 2,
+        "eos": 2,
+        "capped": 0,
+        "forced_eos": 0,
+        "errors": 0,
+        "unknown": 0
+      },
+      "rgb_sha256": "2f7f687a138159b5c0a87c1be342e16909e6266c30bcb19ad9d3c71453329943",
+      "backend": "CPU",
+      "shared_steps": 6,
+      "gpu_projection_steps": 0,
+      "peak_width": 2,
+      "peak_prefill_width": 1,
+      "structure_sha256": "f397908c9225ab9c7f5c11525f27b2d5a64b1d57c62ed79c03a424c7bf8ea9d9",
+      "structure_match": true,
+      "tokens_by_block": [
+        7,
+        122
+      ],
+      "threshold": 0.5
+    },
+    "tilt-plus5": {
+      "passed": true,
+      "model_qualified": false,
+      "page_sha256": "49d347008d7ab195ec8d6c3a5d355cd16422e1a3cb6bd15607cf639e7abcd983",
+      "crop_method": "paddlex_page",
+      "page_correction": "homography",
+      "blocks": 2,
+      "labels": [
+        "text",
+        "table"
+      ],
+      "tables": [
+        {
+          "index": 1,
+          "rows": 6,
+          "columns": 5
+        }
+      ],
+      "completion": {
+        "complete": true,
+        "calls": 2,
+        "eos": 2,
+        "capped": 0,
+        "forced_eos": 0,
+        "errors": 0,
+        "unknown": 0
+      },
+      "rgb_sha256": "6e33628f525e6c7b7d352aff6e695d7c1d364b6ee27494cf7fd22053eb35dff0",
+      "backend": "CPU",
+      "shared_steps": 6,
+      "gpu_projection_steps": 0,
+      "peak_width": 2,
+      "peak_prefill_width": 1,
+      "structure_sha256": "7b023ec08d7568143875d1cb2b9d12999e6690f432b4e24046409fc615a62499",
+      "structure_match": true,
+      "tokens_by_block": [
+        7,
+        182
+      ],
+      "threshold": 0.48
+    }
+  }
+}

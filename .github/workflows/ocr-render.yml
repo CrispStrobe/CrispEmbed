@@ -17,7 +17,11 @@ on:
       - 'CMakeLists.txt'
       - '.github/workflows/ocr-render.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
+    # Shared build inputs (CMakeLists.txt, ggml, cmake/, src/core/, ...) start
+    # this on main pushes only; a PR touching them gets the Build tier
+    # (tools/ci_selection.py). Model-specific sources still run it here.
       - 'src/ocr_render.*'
       - 'src/ocr_pdf_font.h'
       - 'src/ocr_pdf_metrics.h'
@@ -28,7 +32,6 @@ on:
       - 'tools/generate_ocr_font.py'
       - 'tools/generate_ocr_srgb.py'
       - 'tools/install_ocr_verapdf.py'
-      - 'CMakeLists.txt'
       - '.github/workflows/ocr-render.yml'
   workflow_dispatch:
 
@@ -40,6 +43,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   artifact-validation:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

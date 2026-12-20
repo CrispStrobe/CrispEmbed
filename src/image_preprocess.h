@@ -107,11 +107,12 @@ struct internvl_config {
     // i.e. ordinary single-scale behaviour.
     int exclude_prior_rows = 0;
     int exclude_prior_cols = 0;
+    bool reference_resize = false; // Pillow bicubic grid and thumbnail, as in InternVL2
 };
 
 struct internvl_result {
     // (n_tiles, 3, image_size, image_size) planar float32, normalized.
-    // If use_thumbnail=true, the last tile is the full-image thumbnail.
+    // When present, the last tile is the full-image thumbnail.
     std::vector<float> tiles;
     int n_tiles = 0;
     int tile_size = 0; // = image_size (448)

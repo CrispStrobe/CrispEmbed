@@ -5,11 +5,13 @@
 #include "oxr_model_profile.h"
 #include "core/bpe.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 #include "core/gguf_loader.h"
 #include "core/gpu_backend_pref.h"
 #include "core/nfc.h"
 #include "core/split_f16_matmul.h"
 #include "core/token_utf8.h"
+#include "core/generation_bounds.h"
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "ggml.h"
@@ -186,7 +188,7 @@ ggml_tensor * mm(ggml_context * g, ggml_tensor * w, ggml_tensor * x) {
         w = ggml_cast(g, w, GGML_TYPE_F32);
     if (g_split_f16 && (w->type == GGML_TYPE_F32 || w->type == GGML_TYPE_F16)) return core_split_f16::mul_mat(g, w, x);
     auto * out = ggml_mul_mat(g, w, x);
-    if (!(g_f16_half_act && w->type == GGML_TYPE_F16)) ggml_mul_mat_set_prec(out, GGML_PREC_F32);
+    if (!(g_f16_half_act && w->type == GGML_TYPE_F16)) ggml_prec_set_acc(out, GGML_PREC_F32);
     return out;
 }
 ggml_tensor * linear(graph & g, ggml_tensor * x, const std::string & base, bool bias) {
@@ -527,7 +529,7 @@ ggml_tensor * attention(graph & g, ggml_tensor * q, ggml_tensor * k, ggml_tensor
     }
     if (g.owner.flash) {
         auto * out = ggml_flash_attn_ext(g.ctx, q, k, v, mask, scale, 0.0f, 0.0f);
-        ggml_flash_attn_ext_set_prec(out, GGML_PREC_F32);
+        ggml_prec_set_acc(out, GGML_PREC_F32);
         return ggml_reshape_2d(g.ctx, out, int64_t(hd) * nh, tq);
     }
     if (nkv != nh) {
@@ -712,7 +714,8 @@ struct decoder_graph {
     ggml_tensor *mask = nullptr, *image_values = nullptr, *image_indices = nullptr, *logits = nullptr;
     int queries = 0, keys = 0;
 };
-decoder_graph build_decoder(oxr_ocr_context & c, int tokens, int past, int extent, int visual_count, bool capture) {
+decoder_graph build_decoder(oxr_ocr_context & c, int tokens, int past, int extent, int visual_count, bool capture,
+                            bool capture_logits = false) {
     decoder_graph result;
     result.owner = std::make_unique<graph>(c);
     auto & g = *result.owner;
@@ -769,7 +772,7 @@ decoder_graph build_decoder(oxr_ocr_context & c, int tokens, int past, int exten
     if (capture) g.observe("llm.norm", x, { tokens, dim });
     x = ggml_view_2d(g.ctx, x, dim, 1, x->nb[1], size_t(tokens - 1) * x->nb[1]);
     result.logits = mm(g.ctx, weight(c, "llm.lm_head.weight"), x);
-    if (capture) g.observe("llm.logits", result.logits, { 1, oxr_profile::vocab });
+    if (capture || capture_logits) g.observe("llm.logits", result.logits, { 1, oxr_profile::vocab });
     g.output(result.logits);
     g.allocate();
     (void)past;
@@ -886,6 +889,7 @@ void generate(oxr_ocr_context & c, const std::vector<float> & image_embeddings) 
     std::unique_ptr<decoder_graph> cached;
     const double decode_started = now_ms();
     double build_ms = 0.0, compute_ms = 0.0;
+    core_decode::repetition_guard repeat_guard;
     for (int step = 0; step < c.effective_max_tokens; ++step) {
         oxr_profile::repetition_penalty(logits, history, c.repetition_penalty);
         if (std::any_of(logits.begin(), logits.end(), [](float x) { return !std::isfinite(x); }))
@@ -898,6 +902,11 @@ void generate(oxr_ocr_context & c, const std::vector<float> & image_embeddings) 
         history.push_back(id);
         if (oxr_profile::eos(id)) {
             c.eos = true;
+            break;
+        }
+        if (repeat_guard.push(id)) {
+            core_decode::report_repetition_stop("oxr", repeat_guard, step + 1);
+            c.capped = true;
             break;
         }
         if (step + 1 == c.effective_max_tokens) {
@@ -913,7 +922,8 @@ void generate(oxr_ocr_context & c, const std::vector<float> & image_embeddings) 
         else {
             // Destroy the old scheduler-owned graph before allocating the next.
             cached.reset();
-            cached = std::make_unique<decoder_graph>(build_decoder(c, 1, past, extent, 0, false));
+            cached =
+                std::make_unique<decoder_graph>(build_decoder(c, 1, past, extent, 0, false, c.observer != nullptr));
         }
         decoder_inputs(*cached, { id }, past, fresh, c.hf_generation ? &c.prompt_ids : nullptr);
         const double tc = now_ms();
@@ -956,14 +966,7 @@ extern "C" {
 oxr_ocr_context * oxr_ocr_init(const char * path, int n_threads) {
     // License gate (pattern of the Qwen research gates): the OXR License is Apache-2.0
     // plus additional terms (licenses/oxr-LICENSE) that bind every surface loading the weights.
-    if (!core_env::on("CRISPEMBED_ACCEPT_OXR_LICENSE")) {
-        std::fprintf(stderr,
-                     "oxr: OXR weights are under the OXR License (Apache-2.0 with additional terms): commercial use\n"
-                     "  needs a SoMark license above USD 2M total funding or annual revenue; online services must\n"
-                     "  credit SoMark OXR; no hosted API competing with SoMark's, at any size. Set\n"
-                     "  CRISPEMBED_ACCEPT_OXR_LICENSE=1 to acknowledge. See licenses/oxr-LICENSE.\n");
-        return nullptr;
-    }
+    if (!core_license::require_load("oxr", "oxr: OXR-1.0", core_license::kOxrNotice)) return nullptr;
     try {
         auto c = std::make_unique<oxr_ocr_context>();
         c->threads = std::max(1, n_threads);

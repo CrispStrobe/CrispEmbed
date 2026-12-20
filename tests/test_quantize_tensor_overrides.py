@@ -79,6 +79,47 @@ def main():
         p = subprocess.run([quantizer, str(source), str(root / "policy.gguf"), "q8_0"], capture_output=True, text=True,
                            env={**os.environ, "CRISPEMBED_QUANTIZE_QWEN2VL_POLICY": "nope"})
         assert p.returncode != 0 and "unknown CRISPEMBED_QUANTIZE_QWEN2VL_POLICY" in p.stderr, p.stderr
+        # OXR large-tensor policy: explicit overrides apply after the policy, so
+        # a mixed recipe can protect the tied LM head (e.g. F16) while the other
+        # large tables remain Q8_0/Q4_K as the policy selects.
+        oxr_source, oxr_default, oxr_mixed = root / "oxr.gguf", root / "oxr-default.gguf", root / "oxr-mixed.gguf"
+        oxr_tensors = {
+            "llm.model.embed_tokens.weight": (16, 256), "llm.lm_head.weight": (16, 256),
+            "llm.model.layers.0.self_attn.q_proj.weight": (16, 256),
+            "llm.model.layers.0.mlp.gate_proj.weight": (16, 256),
+            "llm.model.norm.weight": (256,), "vte.weight": (8, 256),
+            "visual_tokenizer.head.0.weight": (8, 256), "visual_tokenizer.head.1.weight": (8,),
+        }
+        writer = GGUFWriter(str(oxr_source), "oxr")
+        writer.add_name("oxr-override-fixture")
+        for name, shape in oxr_tensors.items():
+            writer.add_tensor(name, rng.normal(size=shape).astype(np.float32))
+        writer.write_header_to_file()
+        writer.write_kv_data_to_file()
+        writer.write_tensors_to_file()
+        writer.close()
+
+        def run_oxr(output, *rules):
+            return subprocess.run([quantizer, str(oxr_source), str(output), "q8_0", *rules],
+                                  capture_output=True, text=True,
+                                  env={**os.environ, "CRISPEMBED_QUANTIZE_OXR_LARGE": "mix"})
+
+        p = run_oxr(oxr_default)
+        assert p.returncode == 0, p.stderr
+        default_types = {t.name: t.tensor_type.name for t in GGUFReader(oxr_default).tensors}
+        assert default_types["llm.lm_head.weight"] == "Q8_0", default_types
+        assert default_types["visual_tokenizer.head.0.weight"] == "Q4_K", default_types
+        p = run_oxr(oxr_mixed, "--tensor-type", "llm.lm_head.weight=f16",
+                    "--tensor-type", "llm.model.embed_tokens.weight=f16")
+        assert p.returncode == 0, p.stderr
+        mixed_types = {t.name: t.tensor_type.name for t in GGUFReader(oxr_mixed).tensors}
+        assert mixed_types["llm.lm_head.weight"] == "F16", mixed_types
+        assert mixed_types["llm.model.embed_tokens.weight"] == "F16", mixed_types
+        assert mixed_types["visual_tokenizer.head.0.weight"] == "Q4_K", mixed_types
+        assert mixed_types["vte.weight"] == "Q8_0", mixed_types
+        assert mixed_types["llm.model.layers.0.self_attn.q_proj.weight"] == "Q8_0", mixed_types
+        assert mixed_types["llm.model.norm.weight"] == "F32", mixed_types
+
         # A typo must fail before truncating a destination, rather than silently
         # producing the wrong precision mix. Invalid types fail at parsing.
         protected = root / "protected.gguf"

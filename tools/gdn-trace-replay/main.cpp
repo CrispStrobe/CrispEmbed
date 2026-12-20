@@ -74,7 +74,7 @@ static std::map<std::string,V> project_pair(const V & values,int n,const std::fi
         }else{
             storage.reset(ggml_backend_buft_alloc_buffer(ggml_backend_cpu_buffer_type(),packed));need(bool(storage),"aligned raw quantized out storage");w->data=ggml_backend_buffer_get_base(storage.get());need(w->data,"raw quantized out base");std::memcpy(w->data,bytes.data(),packed);
         }
-        auto * y=ggml_mul_mat(ctx.get(),w,x);ggml_mul_mat_set_prec(y,GGML_PREC_F32);need(y->data,"allocated output");std::fill_n(static_cast<float*>(y->data),size_t(n)*2560,std::numeric_limits<float>::quiet_NaN());auto * graph=ggml_new_graph(ctx.get());ggml_build_forward_expand(graph,y);need(ggml_backend_graph_compute(backend.get(),graph)==GGML_STATUS_SUCCESS,"selected quantized out projection");out[preferred?"out_preferred":"out_raw"]=V(static_cast<float*>(y->data),static_cast<float*>(y->data)+size_t(n)*2560);
+        auto * y=ggml_mul_mat(ctx.get(),w,x);ggml_prec_set_acc(y,GGML_PREC_F32);need(y->data,"allocated output");std::fill_n(static_cast<float*>(y->data),size_t(n)*2560,std::numeric_limits<float>::quiet_NaN());auto * graph=ggml_new_graph(ctx.get());ggml_build_forward_expand(graph,y);need(ggml_backend_graph_compute(backend.get(),graph)==GGML_STATUS_SUCCESS,"selected quantized out projection");out[preferred?"out_preferred":"out_raw"]=V(static_cast<float*>(y->data),static_cast<float*>(y->data)+size_t(n)*2560);
     }
     return out;
 }
@@ -126,7 +126,7 @@ static std::map<std::string,V> compute(const Inputs & in, int n, bool source, bo
         }
         stages["conv_raw"]=input(nativeConv,8192,n);stages["conv_silu"]=input(nativeSilu,8192,n);
         stages["alpha_biased"]=input(biased,32,n);stages["alpha_softplus"]=input(soft,32,n);
-        auto normalize=[&](ggml_tensor * x){auto * den=ggml_sqrt(c,ggml_add1(c,ggml_sum_rows(c,ggml_sqr(c,x)),ggml_new_f32(c,1e-6f)));return ggml_div(c,x,den);};
+        auto normalize=[&](ggml_tensor * x){auto * den=ggml_sqrt(c,ggml_add(c,ggml_sum_rows(c,ggml_sqr(c,x)),ggml_new_f32(c,1e-6f)));return ggml_div(c,x,den);};
         qr=normalize(ggml_reshape_4d(c,input(q,128,32,n),128,32,n,1));
         kr=normalize(ggml_reshape_4d(c,input(k,128,32,n),128,32,n,1));
         vr=ggml_reshape_4d(c,input(v,128,32,n),128,32,n,1);

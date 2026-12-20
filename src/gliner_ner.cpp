@@ -23,6 +23,8 @@
 #include "tokenizer.h"
 #include "crispembed_diff.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
+#include "model_mgr.h"
 
 #include <algorithm>
 #include <cassert>
@@ -1043,6 +1045,18 @@ static void mlp_2layer(const float * input, // (N, in_dim)
 
 void * gliner_ner_init(const char * model_path, int n_threads) {
     g_debug = core_env::on("GLINER_DEBUG");
+
+    // GLiNER checkpoints differ in licence (gliner-lfm is lfm1.0); the
+    // registry entry or the file's general.license decides, as for embedders.
+    {
+        core_license::take_last_refusal(); // report only this load's refusal
+        gguf_context * meta = core_gguf::open_metadata(model_path);
+        const std::string license = meta ? core_gguf::kv_str(meta, "general.license", "") : std::string();
+        if (meta) core_gguf::free_metadata(meta);
+        if (!crispembed_mgr::require_license_for_load(model_path, license.c_str(), "gliner: this NER model")) {
+            return nullptr;
+        }
+    }
 
     auto * ctx = new gliner_context();
     ctx->n_threads = n_threads;

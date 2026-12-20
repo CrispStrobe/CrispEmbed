@@ -27,7 +27,11 @@ on:
       - 'CMakeLists.txt'
       - 'tests/results/qwen35-ocr/page-parity.json'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
+    # Shared build inputs (CMakeLists.txt, ggml, cmake/, src/core/, ...) start
+    # this on main pushes only; a PR touching them gets the Build tier
+    # (tools/ci_selection.py). Model-specific sources still run it here.
       - '.github/workflows/qwen35-decoded-audit.yml'
       - 'tools/ci-heavy/qwen35_decoded_panel.py'
       - 'tools/ci-heavy/qwen35_page_parity.py'
@@ -48,8 +52,8 @@ on:
       - 'src/qwen35_linear.cpp'
       - 'src/qwen35_ocr.cpp'
       - 'tools/ci-heavy/qwen35_profiling.py'
-      - 'CMakeLists.txt'
       - 'tests/results/qwen35-ocr/page-parity.json'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -61,6 +65,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   controls:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -73,11 +78,17 @@ jobs:
       - run: python tests/test_qwen35_receipt.py -v
 
   profile-counters:
+    # macOS runners are the scarcest on this account (a few concurrent jobs
+    # shared by every repo), so on pull requests this leg waited for hours and
+    # was then cancelled by the next push. PRs run Linux/Windows; main pushes
+    # and manual dispatch (workflow_dispatch on the PR branch) add macOS.
+    if: github.event.pull_request.draft != true
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:

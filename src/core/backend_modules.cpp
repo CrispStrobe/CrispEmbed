@@ -74,11 +74,17 @@ void preload_runtime(const fs::path & dir) {
 
 int load_file(const fs::path & file) {
     const std::string name = file.filename().string();
-    if (already_registered(backend_of(name))) return 0;
+    if (is_module_name(name) && already_registered(backend_of(name))) return 0;
+    std::error_code ec;
+    const fs::path absolute_file = fs::absolute(file, ec);
+    if (ec) {
+        fprintf(stderr, "crispembed: could not resolve backend module path for %s\n", name.c_str());
+        return 0;
+    }
 #ifdef _WIN32
-    preload_runtime(file.parent_path());
+    preload_runtime(absolute_file.parent_path());
 #endif
-    ggml_backend_reg_t reg = ggml_backend_load(file.u8string().c_str());
+    ggml_backend_reg_t reg = ggml_backend_load(absolute_file.u8string().c_str());
     if (!reg) {
         fprintf(stderr,
                 "crispembed: backend module %s was not loaded (driver missing, unsupported GPU, or built for another "

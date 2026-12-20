@@ -60,6 +60,8 @@ on:
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   pull_request:
+    # labeled: adding the ci:full label reruns this with every lane selected.
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     branches: [main]
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
@@ -114,11 +116,14 @@ permissions:
 
 # Superseded pushes/PR updates on a branch cancel its older runs. Main pushes and
 # manual dispatches get one group per run, so they are never cancelled or dropped.
+# Any other label event gets a group of its own (and its jobs skip), so it
+# can never cancel the PR's real run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci:full' && format('-label-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   changes:
+    if: github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full')
     name: Select necessary CI
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -146,7 +151,7 @@ jobs:
 
   arm-types:
     needs: changes
-    if: needs.changes.outputs.rust == 'true'
+    if: "${{ (needs.changes.outputs.rust == 'true') && github.event.pull_request.draft != true }}"
     name: ARM64 wrapper C ABI types
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
@@ -167,7 +172,7 @@ jobs:
 
   package:
     needs: changes
-    if: needs.changes.outputs.rust == 'true'
+    if: "${{ (needs.changes.outputs.rust == 'true') && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-latest
     timeout-minutes: 90   # compiles ggml + crispembed from the vendored sources
     env:
@@ -195,6 +200,13 @@ jobs:
       # initializer). Checked first — it is fast and fails loudly.
       - name: Build the wrapper and the -sys crate
         run: cargo build --workspace --release
+
+      # The examples in the API docs are compiled (and linked) here, so they
+      # cannot drift from the signatures again: eight of them had, unnoticed,
+      # because no workflow ran `cargo test --doc`. Examples that need a model
+      # file are `no_run`; they are still type-checked and linked.
+      - name: Compile the documentation examples
+        run: cargo test --workspace --release --doc
 
       # The prebuilt-library path must work with NO C/C++ sources present —
       # that is the whole point of CRISPEMBED_SYS_LIB_DIR, and the README
@@ -244,7 +256,9 @@ jobs:
 
   result:
     name: Rust crates result
-    if: always()
+    # Skipped (which counts as passing) only when the selector succeeded and
+    # selected none of this workflow's lanes; otherwise it checks every job.
+    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') && (needs.changes.result != 'success' || needs.changes.outputs.rust == 'true') }}"
     needs: [changes, arm-types, package]
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -10,12 +10,14 @@
 #include "core/clean_exit.h"
 #include "load_control.h"
 #include "openai_compat.h"
+#include "paddle_worker.h"
 
 #include <atomic>
 #include <cstdio>
 #include <cstdlib>
 #include <string>
 #include <functional>
+#include <future>
 #include <mutex>
 #include <thread>
 #include <vector>
@@ -294,6 +296,87 @@ static void test_chat() {
               r, err));
 }
 
+static void test_ocr_finish_evidence() {
+    const auto at_cap = server_compat::ocr_step_cap_finish(8, 8);
+    const auto above_cap = server_compat::ocr_step_cap_finish(8, 9);
+    const auto below_cap = server_compat::ocr_step_cap_finish(8, 7);
+    const auto no_cap = server_compat::ocr_step_cap_finish(0, 30);
+    check("active cap reached -> length", std::string(at_cap.reason) == "length");
+    check("active cap exceeded -> length", std::string(above_cap.reason) == "length");
+    check("below cap -> stop", std::string(below_cap.reason) == "stop");
+    check("no cap -> stop", std::string(no_cap.reason) == "stop");
+    for (const auto & result : { at_cap, above_cap, below_cap, no_cap }) {
+        check("finish reason provenance is heuristic",
+              std::string(result.provenance) == "crispembed_step_cap_heuristic");
+        check("EOS never verified by step count", !result.eos_verified);
+    }
+}
+
+static void test_paddle_server() {
+    using namespace server_paddle;
+    const int32_t yes[] = { 3, 2 }, no[] = { 3, 4 }, early[] = { 2, 2 };
+    const float scores[] = { 0.5f, 1.f };
+    auto output = [&](crispembed_paddle_status state, int terminal, const int32_t * ids) {
+        return project(state, terminal, ids, 2, scores, 2, "A", 1, 2);
+    };
+    const auto at_cap = output(CRISPEMBED_PADDLE_EOS, 2, yes);
+    const auto cut = output(CRISPEMBED_PADDLE_LIMIT, -1, no);
+    const auto repeat = output(CRISPEMBED_PADDLE_REPEAT, -1, no);
+    check("verified EOS wins at cap", at_cap.code == 200 && at_cap.eos() && std::string(at_cap.reason()) == "stop" &&
+                                          at_cap.text == "A" && at_cap.confidence() == 0.75f);
+    check("cap is partial", cut.code == 200 && !cut.eos() && std::string(cut.reason()) == "length");
+    check("repeat guard is partial", repeat.code == 200 && !repeat.eos() && std::string(repeat.status) == "repeat" &&
+                                         std::string(repeat.reason()) == "length");
+    check("wrong terminal rejected", output(CRISPEMBED_PADDLE_EOS, 3, yes).code == 500);
+    check("missing EOS rejected", output(CRISPEMBED_PADDLE_EOS, 2, no).code == 500);
+    check("extra EOS rejected", output(CRISPEMBED_PADDLE_EOS, 2, early).code == 500);
+    check("hidden EOS rejected", output(CRISPEMBED_PADDLE_LIMIT, -1, yes).code == 500);
+    check("inconsistent scores rejected", project(CRISPEMBED_PADDLE_EOS, 2, yes, 2, scores, 1, "A", 1, 2).code == 500);
+    check("invalid UTF-8 cannot qualify",
+          project(CRISPEMBED_PADDLE_EOS, 2, yes, 2, scores, 2, "\xe2", 1, 2).code == 500);
+    check("partial token rendered",
+          project(CRISPEMBED_PADDLE_LIMIT, -1, no, 2, scores, 2, "\xe2", 1, 2).text == "\xef\xbf\xbd");
+    for (auto status : { CRISPEMBED_PADDLE_CANCELLED, CRISPEMBED_PADDLE_ERROR, CRISPEMBED_PADDLE_PENDING })
+        check("no partial output for failed or pending requests", output(status, -1, no).ids.empty());
+    check("budget boundaries", valid_dimensions(8000, 8000) && !valid_dimensions(8001, 8000) &&
+                                   !valid_dimensions(32769, 1) && valid_options(std::string(4096, 'a'), 8192) &&
+                                   !valid_options(std::string("A\0B", 3), 1));
+
+    // Hold the first step until another submit arrives, then return idle.
+    // The second waiter must wake this same driver and drain two turns even
+    // though its earlier peer has disconnected. Keep a test timeout.
+    std::promise<void> release;
+    auto gate = release.get_future();
+    std::atomic<int> steps{ 0 };
+    bool signalled = false;
+    driver shared([&] {
+        switch (++steps) {
+        case 1:
+            gate.wait_for(std::chrono::seconds(3));
+            return 0;
+        case 2:
+            return 1;
+        default:
+            return 0;
+        }
+    });
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+    auto timed_out = [&] { return std::chrono::steady_clock::now() > deadline; };
+    check("disconnect during step", !shared.wait([] { return false; }, [&] { return steps > 0 || timed_out(); }));
+    const bool survived = shared.wait([&] { return steps == 3; },
+                                      [&] {
+                                          if (!signalled) {
+                                              signalled = true;
+                                              release.set_value();
+                                          }
+                                          return timed_out();
+                                      });
+    check("racing wake and drain", survived && shared.available() && steps == 3);
+    driver failed([] { return -1; });
+    check("driver failure wakes pending request", !failed.wait([] { return false; }, timed_out) && !failed.available());
+    check("failure persists for later submissions", !failed.wait([] { return false; }, timed_out));
+}
+
 static int crispembed_test_main() {
     test_admission();
     test_counted_mutex();
@@ -301,6 +384,8 @@ static int crispembed_test_main() {
     test_prometheus();
     test_base64();
     test_chat();
+    test_ocr_finish_evidence();
+    test_paddle_server();
     std::printf("%s (%d failure%s)\n", g_failures ? "FAILED" : "OK", g_failures, g_failures == 1 ? "" : "s");
     return g_failures ? 1 : 0;
 }

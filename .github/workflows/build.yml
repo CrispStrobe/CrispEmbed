@@ -54,6 +54,8 @@ on:
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   pull_request:
+    # labeled: adding the ci:full label reruns this with every lane selected.
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
     branches: [main]
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
@@ -108,11 +110,14 @@ permissions:
 
 # A docs-only main push selects no build and must not cancel the previous
 # code-bearing push. PR diffs are cumulative, so superseded PR runs can cancel.
+# Any other label event gets a group of its own (and its jobs skip), so it
+# can never cancel the PR's real run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci:full' && format('-label-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
   guards:
+    if: github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full')
     name: Static guards
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -196,7 +201,7 @@ jobs:
 
   build:
     needs: guards
-    if: needs.guards.outputs.native == 'true'
+    if: "${{ (needs.guards.outputs.native == 'true') && github.event.pull_request.draft != true }}"
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -263,9 +268,9 @@ jobs:
           cmake --build build --config Release -j4 \
             --target test-image-provenance test-provenance-marking test-msac-tiling test-temp-file test-render-provenance \
                      test-qwen-pretokenize test-o200k-pretokenize test-bpe-pretokenize test-bert-pretokenize \
-                     test-bert-norm test-spm-norm test-pair-truncation test-imatrix-alias test-no-repeat-ngram test-env-gate test-env-gate-words test-ocr-detect-score test-ppocrv6-det-policy test-low-memory \
+                     test-bert-norm test-spm-norm test-pair-truncation test-imatrix-alias test-no-repeat-ngram test-generation-bounds test-sched-fit test-env-gate test-env-gate-words test-ocr-detect-score test-ppocrv6-det-policy test-gpu-device-pref test-low-memory \
                      test-lfm2-tiling test-pil-resize test-server-json-input test-server-load-control test-punct-marks test-lighton4b-vision-owner test-qwen35-profile test-qwen35-materialize test-ultrabert-profile \
-                     test-marker-document test-marker-api test-license-consent test-marker-backend test-marker-save test-ocr-review test-ocr-orchestrator test-ocr-render test-ocr-photo test-marker-artifact test-marker-lifecycle \
+                     test-marker-document test-marker-api test-license-consent test-license-load-gate test-sched-alloc-failure test-marker-backend test-marker-save test-ocr-review test-ocr-orchestrator test-ocr-render test-ocr-photo test-marker-artifact test-marker-lifecycle \
                      test-mineru25-profile test-lightonocr3-contract lightonocr3-trace test-xiaomi0-frontend test-xiaomi0-run test-xiaomi0-public test-nemotron-parse-geometry
           ./build/test-image-provenance
           ./build/test-provenance-marking
@@ -281,10 +286,13 @@ jobs:
           ./build/test-pair-truncation
           ./build/test-imatrix-alias
           ./build/test-no-repeat-ngram
+          ./build/test-generation-bounds
+          ./build/test-sched-fit
           ./build/test-env-gate
           ./build/test-env-gate-words
           ./build/test-ocr-detect-score
           ./build/test-ppocrv6-det-policy
+          ./build/test-gpu-device-pref
           ./build/test-low-memory
           ./build/test-lfm2-tiling
           ./build/test-pil-resize
@@ -309,6 +317,8 @@ jobs:
           ./build/test-ocr-orchestrator
           ./build/test-marker-api
           ./build/test-license-consent
+          ./build/test-sched-alloc-failure
+          ./build/test-license-load-gate
           ./build/test-marker-save
           # Geometry and malformed-input controls run without PDFium or weights.
           # The optional PDFium cases are exercised by the retained full panel.
@@ -492,7 +502,7 @@ jobs:
 
   sibling-crispasr:
     needs: guards
-    if: needs.guards.outputs.sibling == 'true'
+    if: "${{ (needs.guards.outputs.sibling == 'true') && github.event.pull_request.draft != true }}"
     name: sibling-crispasr (shared libs)
     runs-on: ubuntu-latest
     # Issue #50. CrispEmbed's CMakeLists defaults CRISP_AUDIO_DIR /
@@ -555,7 +565,7 @@ jobs:
 
   build-android:
     needs: guards
-    if: needs.guards.outputs.mobile == 'true'
+    if: "${{ (needs.guards.outputs.mobile == 'true') && github.event.pull_request.draft != true }}"
     name: android-${{ matrix.abi }}
     runs-on: ubuntu-latest
     strategy:
@@ -610,7 +620,7 @@ jobs:
 
   build-ios:
     needs: guards
-    if: needs.guards.outputs.mobile == 'true'
+    if: "${{ (needs.guards.outputs.mobile == 'true') && github.event.pull_request.draft != true }}"
     name: ios-arm64
     runs-on: macos-latest
     steps:
@@ -698,7 +708,7 @@ jobs:
     name: Bundle Flutter plugin
     runs-on: ubuntu-latest
     needs: [guards, build, build-android, build-ios]
-    if: needs.guards.outputs.bundle == 'true'
+    if: "${{ (needs.guards.outputs.bundle == 'true') && github.event.pull_request.draft != true }}"
     steps:
       - uses: actions/checkout@v4
 
@@ -759,7 +769,9 @@ jobs:
 
   result:
     name: Build result
-    if: always()
+    # Skipped (which counts as passing) only when the selector succeeded and
+    # selected none of this workflow's lanes; otherwise it checks every job.
+    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') && (needs.guards.result != 'success' || needs.guards.outputs.native == 'true' || needs.guards.outputs.sibling == 'true' || needs.guards.outputs.mobile == 'true') }}"
     needs: [guards, build, sibling-crispasr, build-android, build-ios, bundle-flutter]
     runs-on: ubuntu-latest
     timeout-minutes: 5

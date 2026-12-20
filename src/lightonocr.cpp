@@ -8,6 +8,9 @@
 #ifdef CRISPEMBED_LIGHTONOCR3_TESTING
 #include "lightonocr_test.h"
 #endif
+#include "core/sched_fit.h"
+#include "core/kv_cache_opts.h"
+#include "core/vlm_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "ggml.h"
@@ -15,6 +18,7 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "core/env_gate.h"
+#include "core/generation_bounds.h"
 #include "core/gpu_backend_pref.h"
 
 // stbi_load/stbi_image_free are provided with C linkage by image_preprocess.cpp's
@@ -139,6 +143,10 @@ struct context {
     int max_tokens = 2048;
     bool bench = false;
     std::string last_text;
+    bool recognition_failed = false;
+    // Last recognition stopped early: the token request did not fit the
+    // context, or the repetition guard ended a loop (core/generation_bounds.h).
+    bool last_truncated = false;
 
     // Persistent KV cache (internvl2 pattern)
     kv_cache_state kvc;
@@ -219,9 +227,12 @@ static bool alloc_kv_cache(context & ctx, int max_seq) {
     ggml_set_name(ctx.kvc.k, "kv_k");
     ggml_set_name(ctx.kvc.v, "kv_v");
 
-    ctx.kvc.buf = ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, ctx.backend);
+    // CRISPEMBED_KV_ON_CPU=1 keeps the cache in host RAM (core/kv_cache_opts.h).
+    ctx.kvc.buf =
+        ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, core_kv::cache_backend(ctx.backend, ctx.backend_cpu, "lightonocr"));
     if (!ctx.kvc.buf) {
         fprintf(stderr, "lightonocr: KV cache alloc failed (max_seq=%d)\n", max_seq);
+        core_sched::note_failure();
         ggml_free(ctx.kvc.ctx);
         ctx.kvc.ctx = nullptr;
         return false;
@@ -358,10 +369,14 @@ bool load(context & ctx, const char * gguf_path, int n_threads) {
     // tokens: decoded text byte-identical to the CPU arm, 1.7 s vs 17.3 s) and
     // OFF on Metal, where it decoded identically but measured slower
     // (18.6 s vs 6.4 s, tests/results/gpu-audit/metal-m1/vlm/).
+    // Also ON when the selected device is a discrete Vulkan GPU (15 Dec 2026,
+    // RTX A1000 via Vulkan, 1B q4_k, 5 benchmark pages, 1024 tokens: same
+    // per-page CER as the CPU arm, 4 of 5 pages byte-identical, median 19.0
+    // vs 211.6 s/page). Integrated Vulkan GPUs keep the CPU default.
     const bool locr_use_gpu =
         !locr_force_cpu &&
         (core_env::on("CRISPEMBED_LIGHTONOCR_GPU") ||
-         (!core_env::explicitly_off("CRISPEMBED_LIGHTONOCR_GPU") && crispasr_gpu_device_kind_present("CUDA")));
+         (!core_env::explicitly_off("CRISPEMBED_LIGHTONOCR_GPU") && crispasr_discrete_gpu_present()));
     ctx.backend = locr_use_gpu ? crispasr_init_gpu_backend() : ggml_backend_cpu_init();
     if (!ctx.backend) ctx.backend = ggml_backend_cpu_init(); // GPU init failed -> CPU
     if (!core_gguf::load_weights(gguf_path, ctx.backend, "lightonocr", ctx.wl)) {
@@ -457,7 +472,9 @@ static std::vector<float> preprocess_image(const uint8_t * rgb, int w, int h, in
                                            int * out_ph, int * out_pw) {
     // Allow runtime override of effective max_size for CPU-friendly inference
     int eff_max = max_size;
-    if (const char * mp = getenv("CRISPEMBED_MAX_PIXELS")) {
+    const char * mp = getenv("CRISPEMBED_LIGHTONOCR_MAX_PIXELS");
+    if (!mp) mp = getenv("CRISPEMBED_MAX_PIXELS");
+    if (mp) {
         int max_px = atoi(mp);
         // Derive max_side from max_pixels assuming square aspect
         int max_side = (int)std::sqrt((float)max_px);
@@ -626,7 +643,7 @@ static std::vector<float> apply_patch_conv(context & ctx, const std::vector<floa
     ggml_build_forward_expand(gf, out);
 
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, gf, "lightonocr")) {
         fprintf(stderr, "lightonocr: patch_conv graph alloc failed, falling back to scalar\n");
         ggml_free(g);
         // Scalar fallback
@@ -798,7 +815,7 @@ static bool run_vision_encoder(context & ctx, const std::vector<float> & patch_e
 
     // Allocate and compute
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, gf, "lightonocr")) {
         fprintf(stderr, "lightonocr: vision graph alloc failed\n");
         ggml_free(g);
         return false;
@@ -1001,8 +1018,10 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         prefix_ids = grounding ? m.grounding_prefix : m.prompt_prefix;
         suffix_ids = grounding ? m.grounding_suffix : m.prompt_suffix;
     }
+    // The reference generation_config stops on <|im_end|> and <|endoftext|>.
     const auto is_stop = [&](int id) {
-        return m.profile3 ? std::find(m.stop_ids.begin(), m.stop_ids.end(), id) != m.stop_ids.end() : id == eos_id;
+        return m.profile3 ? std::find(m.stop_ids.begin(), m.stop_ids.end(), id) != m.stop_ids.end()
+                          : id == eos_id || id == 151643;
     };
 #ifdef CRISPEMBED_LIGHTONOCR3_TESTING
     ctx.observed_ids.clear();
@@ -1015,6 +1034,10 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         fprintf(stderr, "lightonocr: candidate prompt/generation exceeds its 16384-position contract\n");
         return false;
     }
+    ctx.last_truncated = false;
+    max_new_tokens =
+        core_decode::clamp_new_tokens(max_new_tokens, m.max_positions, n_prompt, "lightonocr", &ctx.last_truncated);
+    if (max_new_tokens <= 0) return false;
 #ifdef CRISPEMBED_LIGHTONOCR3_TESTING
     if (!ctx.forced_tokens.empty() &&
         (ctx.forced_tokens.size() != size_t(max_new_tokens) ||
@@ -1062,8 +1085,11 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
     fprintf(stderr, "lightonocr: prompt = %d prefix + %d image + %d suffix = %d total\n", n_prefix, n_image_tokens,
             n_suffix, n_prompt);
 
-    // Allocate persistent KV cache
-    int max_seq = n_prompt + ctx.max_tokens + 16;
+    // Allocate persistent KV cache for exactly the positions the loop below can
+    // reach. This used ctx.max_tokens (never set, so always 2048) while the
+    // loop ran to max_new_tokens: a 4096-token request overran the cache at
+    // ~2064 tokens and ggml aborted the process.
+    int max_seq = n_prompt + max_new_tokens + 16;
     free_kv_cache(ctx);
     if (!alloc_kv_cache(ctx, max_seq)) {
         fprintf(stderr, "lightonocr: KV cache alloc failed\n");
@@ -1215,8 +1241,9 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
 
     // Allocate and compute
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, gf, "lightonocr")) {
         fprintf(stderr, "lightonocr: decoder prefill alloc failed\n");
+        ggml_backend_sched_reset(ctx.sched);
         ggml_free(g);
         return false;
     }
@@ -1249,6 +1276,7 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
     locr_set_threads(ctx);
     if (ggml_backend_sched_graph_compute(ctx.sched, gf) != GGML_STATUS_SUCCESS) {
         fprintf(stderr, "lightonocr: decoder prefill compute failed\n");
+        ggml_backend_sched_reset(ctx.sched);
         ggml_free(g);
         return false;
     }
@@ -1279,6 +1307,8 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         }
     best = test_choice(ctx, best, 0, logits_data);
     generated.push_back(best);
+    core_decode::repetition_guard repeat_guard;
+    repeat_guard.push(best);
     {
         float se = 0;
         for (int v = 0; v < V; v++) se += expf(logits_data[v] - best_score);
@@ -1442,8 +1472,11 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         }
     }
 
-    for (int step = 1; step < max_new_tokens && !is_stop(best); step++) {
-        if (!kv_ok) break;
+    for (int step = 1; step < max_new_tokens && !is_stop(best) && !repeat_guard.stopped(); step++) {
+        if (!kv_ok) {
+            ctx.last_truncated = true;
+            break;
+        }
 
         auto t_step_start = std::chrono::steady_clock::now();
         int n_past = ctx.kvc.n_past;
@@ -1459,13 +1492,14 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
             // Cached path: reserved gallocr (no per-step realloc) + sched-free.
             if (!ggml_gallocr_alloc_graph(ctx.decode_galloc, gf2)) {
                 ggml_free(g2);
-                break;
+                return false;
             }
         } else {
             ggml_backend_sched_reset(ctx.sched);
             if (!ggml_backend_sched_alloc_graph(ctx.sched, gf2)) {
+                ggml_backend_sched_reset(ctx.sched);
                 ggml_free(g2);
-                break;
+                return false;
             }
         }
 
@@ -1478,8 +1512,9 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         ggml_status st = ctx.decode_galloc ? ggml_backend_graph_compute(ctx.backend, gf2)
                                            : ggml_backend_sched_graph_compute(ctx.sched, gf2);
         if (st != GGML_STATUS_SUCCESS) {
+            if (!ctx.decode_galloc) ggml_backend_sched_reset(ctx.sched);
             ggml_free(g2);
-            break;
+            return false;
         }
 
         ggml_backend_tensor_get(ggml_graph_get_tensor(gf2, "last_logits"), logits_data.data(), 0, V * sizeof(float));
@@ -1497,6 +1532,10 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         best = test_choice(ctx, best, step, logits_data);
         if (is_stop(best)) break;
         generated.push_back(best);
+        if (repeat_guard.push(best)) {
+            core_decode::report_repetition_stop("lightonocr", repeat_guard, (int)generated.size());
+            ctx.last_truncated = true;
+        }
         {
             float se = 0;
             for (int v = 0; v < V; v++) se += expf(logits_data[v] - best_score);
@@ -1541,8 +1580,10 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
 // ---------------------------------------------------------------------------
 
 std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int height, int channels, int max_tokens) {
-    if (ctx.m.profile3 && (!pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4)))
-        return "";
+    ctx.recognition_failed = true;
+    ctx.last_truncated = false;
+    ctx.char_confidences.clear();
+    if (!pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4)) return "";
     const bool bench = ctx.bench;
     auto t_total = std::chrono::steady_clock::now();
     // Convert to RGB
@@ -1579,7 +1620,30 @@ std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int 
             return "";
         }
     } else {
-        img = preprocess_image(rgb_data, width, height, ctx.m.patch_size, ctx.m.image_size, &ph, &pw);
+        // Fit the longest side to the GPU's free memory (core/vlm_fit.h).
+        int max_side = (int)ctx.m.image_size;
+        {
+            const auto & m = ctx.m;
+            const double ps = (double)m.patch_size, ms = (double)m.spatial_merge_size;
+            const int kv_dim = (int)(m.lm_head_dim * m.lm_kv_heads);
+            core_vlm_fit::cost c;
+            c.pixels_per_patch = ps * ps;
+            c.pixels_per_token = ps * ps * ms * ms;
+            c.encoder_per_patch = core_vlm_fit::encoder_bytes_per_patch((int)m.vis_dim, (int)m.vis_inter);
+            c.decoder_per_token =
+                core_vlm_fit::decoder_bytes_per_token((int)m.lm_layers, kv_dim, 2, (int)m.lm_dim, (int)m.lm_inter);
+            c.kv_per_token = 2.0 * m.lm_layers * kv_dim * 2;
+            c.fixed_tokens = 32.0 + (max_tokens > 0 ? max_tokens : 2048);
+            const double scale = std::min(1.0, (double)max_side / std::max(width, height));
+            const long long page_px = (long long)(scale * width * scale * height);
+            size_t reusable = ctx.sched ? ggml_backend_sched_get_buffer_size(ctx.sched, ctx.backend) : 0;
+            if (ctx.kvc.buf) reusable += ggml_backend_buffer_get_size(ctx.kvc.buf);
+            const long long fitted =
+                core_vlm_fit::fit_and_report("lightonocr", c, page_px, (long long)(ps * ps * ms * ms * 16),
+                                             core_vlm_fit::device_budget(ctx.backend, reusable));
+            if (fitted < page_px) max_side = std::max(28, (int)(max_side * std::sqrt((double)fitted / page_px)));
+        }
+        img = preprocess_image(rgb_data, width, height, ctx.m.patch_size, max_side, &ph, &pw);
     }
     test_emit(ctx, "pixel_values", img);
     int n_patches = ph * pw;
@@ -1657,6 +1721,7 @@ std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int 
     std::string gen_text;
     if (!run_decoder_prefill(ctx, proj_out, n_image_tokens, max_tokens, gen_text)) {
         fprintf(stderr, "lightonocr: decoder failed\n");
+        ctx.char_confidences.clear();
         return "";
     }
     if (bench) {
@@ -1666,15 +1731,18 @@ std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int 
     }
     fprintf(stderr, "lightonocr: generated: %s\n", gen_text.c_str());
 
-    ctx.last_text = gen_text;
-    return ctx.last_text;
+    ctx.recognition_failed = false;
+    return gen_text;
 }
 
 std::string recognize_file(context & ctx, const char * image_path, int max_tokens) {
     int w, h, ch;
-    unsigned char * data = stbi_load(image_path, &w, &h, &ch, 3);
+    unsigned char * data = image_path ? stbi_load(image_path, &w, &h, &ch, 3) : nullptr;
     if (!data) {
-        fprintf(stderr, "lightonocr: cannot load %s\n", image_path);
+        fprintf(stderr, "lightonocr: cannot load %s\n", image_path ? image_path : "(null image path)");
+        ctx.recognition_failed = true;
+        ctx.last_truncated = false;
+        ctx.char_confidences.clear();
         return "";
     }
     auto result = recognize_raw(ctx, data, w, h, 3, max_tokens);
@@ -1714,17 +1782,27 @@ extern "C" int lightonocr_get_max_tokens(const lightonocr_context * c) {
     return c ? c->max_tokens : 0;
 }
 
+// 1 when the last recognition stopped before EOS because the token request
+// did not fit the context or the repetition guard ended a loop.
+extern "C" int lightonocr_last_truncated(const lightonocr_context * c) {
+    return c && c->ctx.last_truncated ? 1 : 0;
+}
+
 extern "C" const char * lightonocr_recognize_raw(lightonocr_context * c, const uint8_t * pixels, int width, int height,
                                                  int channels, int * out_len) {
+    if (out_len) *out_len = 0;
     if (!c) return nullptr;
     c->ctx.last_text = lightonocr::recognize_raw(c->ctx, pixels, width, height, channels, c->max_tokens);
+    if (c->ctx.recognition_failed) return nullptr;
     if (out_len) *out_len = (int)c->ctx.last_text.size();
     return c->ctx.last_text.c_str();
 }
 
 extern "C" const char * lightonocr_recognize_file(lightonocr_context * c, const char * image_path, int * out_len) {
-    if (!c || !image_path) return nullptr;
+    if (out_len) *out_len = 0;
+    if (!c) return nullptr;
     c->ctx.last_text = lightonocr::recognize_file(c->ctx, image_path, c->max_tokens);
+    if (c->ctx.recognition_failed) return nullptr;
     if (out_len) *out_len = (int)c->ctx.last_text.size();
     return c->ctx.last_text.c_str();
 }

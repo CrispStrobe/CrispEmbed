@@ -36,6 +36,38 @@ vision settings remain explicit; no default model, runtime release or app upgrad
 is activated. Development is0.17.13; the app stays on immutable0.17.12.
 [Full configuration, hashes and473-tensor header](../tests/results/qwen35-ocr/ovisocr2-source-contract.json).
 
+## Image size
+
+The reference processor smart-resizes every image to between 448² and 2880²
+pixels (up to about 32k patches of 16×16). Native vision is qualified only up to
+its patch bound: 1024 patches, or 2048 with `CRISPEMBED_OVISOCR2_LARGE_IMAGES=1`.
+When the reference size is over the bound, native inference reruns the
+processor's own smart-resize with `max_pixels` lowered to the bound and prints
+the original size, the reference size and the fitted size to stderr. This is a
+reported fit to a measured bound, not a silent shrink. `CRISPEMBED_OVISOCR2_NO_FIT=1`
+restores the rejection; its error names the largest size that fits.
+
+The bound rises only as far as measurements qualify it: device memory and time
+per patch count, and text parity against the reference at that patch count. An
+A4 page at the reference size is about 15k patches. Evidence so far:
+
+| Patch count | Native peak VRAM | Reference parity | Status |
+|---|---|---|---|
+| 1024 | 1847 MiB on the A1000 cutout run | The original F32 checkpoint repeated rows on the 900-patch crop. Current native F16 CPU returned four distinct rows with no duplicates. | Qualified bound |
+| 2048 | 2057 MiB on the A1000 cutout run | The original F32 checkpoint repeated rows on the 1936-patch crop. Current native F16 CPU returned six distinct rows with no duplicates. The independent 2048-patch numerical gate remains failed. | Opt-in (`_LARGE_IMAGES`) |
+| 4096 and up | Deferred | Reference CER pending | Unqualified |
+
+The [exact-cutout receipt](../tests/results/ovisocr2-original-crops-20261217.json)
+binds both original crops to their pixel hashes. The A1000 peaks and the
+current CPU text are from separate runs.
+
+Vision attention memory grows with the square of the patch count. With the
+`both` preset on a 4 GB RTX A1000 (Vulkan), the vision compute buffer was
+64.7 MiB at about 900 patches and 187.5 MiB at 1936 (KV cache 115 MiB; card peak
+1847 and 2057 MiB). That extrapolates to about 0.8 GB at 4096 patches and about
+11 GB at an A4 page's ~15k. Flash attention for this vision tower saves little
+at or below 2048 patches; it is deferred until the bound rises beyond about 4k.
+
 ## Using the qualified F16 alias
 
 Use a compatible development build containing merged PR79 and an image within the
@@ -101,10 +133,11 @@ original/cast tensor; its complete evidence is linked above.
    grids and image positions with the example overrides. The native frontend
    currently pins LightOn identity and uses its fixed prompt framing. Generalize
    only with separate pinned profiles and exact token/mask/Unicode controls.
-4. Native vision currently rejects more than1024 patches (roughly512² pixels),
-   below the upstream maximum. Establish a bounded supported resolution first;
-   report rejection explicitly. Increasing it needs separate memory/geometry and
-   long-page qualification; silently shrinking the upstream input is invalid.
+4. Native vision is qualified up to 1024 patches (roughly 512² pixels; 2048 with
+   `CRISPEMBED_OVISOCR2_LARGE_IMAGES=1`), below the upstream maximum. See
+   [Image size](#image-size): larger inputs are fitted to the bound and the fit is
+   reported. Raising the bound needs measured memory and reference parity; silent
+   shrinking stays invalid.
 5. Original parsing strips whitespace, optionally removes whole bbox-image-tag
    blocks (enabled by default), then cleans repetitive truncated tails. Preserve
    raw IDs/text/EOS/completion separately from rendered Markdown. Validate HTML

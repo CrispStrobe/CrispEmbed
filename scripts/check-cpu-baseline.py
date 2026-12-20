@@ -149,7 +149,7 @@ def scan_generated_flags(build_dir: Path, banned: list[str]) -> list[str]:
             for token in banned:
                 if token in text and (path.name, token) not in seen:
                     seen.add((path.name, token))
-                    hits.append(f"{path.relative_to(build_dir)}: {token}")
+                    hits.append(f"{path.relative_to(build_dir).as_posix()}: {token}")
     return sorted(hits)
 
 

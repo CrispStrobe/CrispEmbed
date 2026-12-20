@@ -1,0 +1,157 @@
+{
+  "schema": "crispembed.vlm-runtime-audit.v1",
+  "date": "2026-12-16",
+  "scoring": "Character edit distance divided by ground-truth length after Unicode NFC normalization and whitespace collapse.",
+  "internvl2_precision_sweep": {
+    "upstream_revision": "0d75ccd166b1d0b79446ae6c5d1a4a667f1e6187",
+    "native_source": "60627692cb08d179d42d62ba81136cbc8876c788",
+    "gguf_revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+    "upstream_grid_tile_cap": 6,
+    "native_grid_tile_cap": 12,
+    "rows": [
+      { "page": "German prose", "upstream_f32": 0.109, "native_f16": 0.240, "native_q8_0": 0.200, "native_q6_k": 0.260, "native_q4_k": 0.422 },
+      { "page": "English prose", "upstream_f32": 0.0, "native_f16": 0.0, "native_q8_0": 0.0, "native_q6_k": 0.0, "native_q4_k": 0.0 },
+      { "page": "German scan", "upstream_f32": 0.214, "native_f16": 0.186, "native_q8_0": 0.184, "native_q6_k": 0.194, "native_q4_k": 0.268 },
+      { "page": "Degraded German scan", "upstream_f32": 0.338, "native_f16": 0.309, "native_q8_0": 0.305, "native_q6_k": 0.214, "native_q4_k": 0.744 },
+      { "page": "English form scan", "upstream_f32": 0.062, "native_f16": 0.149, "native_q8_0": 0.272, "native_q6_k": 0.130, "native_q4_k": 0.569 },
+      { "page": "Table", "upstream_f32": 0.022, "native_f16": 0.164, "native_q8_0": 0.271, "native_q6_k": 0.291, "native_q4_k": 0.394 }
+    ],
+    "limitations": ["The grid tile cap, resampling, chat prompt and trigram suppression differ between the native and upstream runs.", "The Q4_K and Q8_0 mixed vision overrides failed because the separate proj.* pattern matched no tensors."]
+  },
+  "internvl2_input_ab": {
+    "source": "b39bbb7be94a60d1f875b39e34cc1102a9705a18",
+    "gguf_revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+    "rows": [
+      { "weight_type": "f16", "input": "legacy", "grid_tile_cap": 12, "german_prose_cer": 0.2404, "table_cer": 0.1641 },
+      { "weight_type": "f16", "input": "legacy", "grid_tile_cap": 6, "german_prose_cer": 0.2404, "table_cer": 0.1641 },
+      { "weight_type": "f16", "input": "Pillow resize", "grid_tile_cap": 6, "german_prose_cer": 0.2170, "table_cer": 0.1619 },
+      { "weight_type": "f16", "input": "Hermes-2 OCR prompt", "grid_tile_cap": 6, "german_prose_cer": 0.2232, "table_cer": 0.1904 },
+      { "weight_type": "f16", "input": "Pillow resize and Hermes-2 OCR prompt", "grid_tile_cap": 6, "german_prose_cer": 0.1122, "table_cer": 0.2670 },
+      { "weight_type": "q4_k", "input": "Pillow resize and Hermes-2 OCR prompt", "grid_tile_cap": 6, "german_prose_cer": 0.2873, "table_cer": 0.5689 }
+    ],
+    "limitations": "The input candidates run with the existing trigram suppression. The combined F16 arm is close to upstream on German prose and shows a table regression. The two pages do not establish a safe default."
+  },
+  "internvl2_greedy_ab": {
+    "source": "087b1af0618aaaf77d5b79941ed0fd1b98e6ff74",
+    "gguf_revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+    "grid_tile_cap": 6,
+    "rows": [
+      { "weight_type": "f16", "input": "legacy", "german_prose_cer": 0.2207, "table_cer": 0.1313 },
+      { "weight_type": "f16", "input": "Pillow resize and Hermes-2 OCR prompt", "german_prose_cer": 0.1085, "table_cer": 0.0219 },
+      { "weight_type": "q4_k", "input": "Pillow resize and Hermes-2 OCR prompt", "german_prose_cer": 0.3699, "table_cer": 0.2713 },
+      { "weight_type": "q8_0", "input": "Pillow resize and Hermes-2 OCR prompt", "german_prose_cer": 0.1221, "table_cer": 0.0219 },
+      { "weight_type": "q4_k with F16 vision and projector", "input": "Pillow resize and Hermes-2 OCR prompt", "german_prose_cer": 0.2466, "table_cer": 0.2210 }
+    ],
+    "normalized_f16_and_upstream_output_sha256": {
+      "German prose": "613f3237251a9d9e4ba7b8e9b385a48db888ece2f828bf94f19c920c58490bec",
+      "Table": "be217a1b4678d23d4986cd4327fcc70ed117f19343bd028518c5a1b074c4dc9f"
+    },
+    "mixed_weight_recipe": "crispembed-quantize F16_INPUT OUTPUT q4_k --tensor-type 'v.*=f16'",
+    "mixed_weight_prior_failures": ["A regex was rejected by the glob matcher.", "The quantizer completed with the corrected glob, after which a malformed case tuple stopped the notebook before OCR. The checked rerun produced both outputs."],
+    "limitations": "F16 exactly matches the retained upstream text on these inputs after Unicode and whitespace normalization. Q8_0 also matches the normalized table output, with a prose difference. Raw output bytes differ. Q4_K still drops text on both pages with the same input and decoder settings. Keeping the vision tower and projector in F16 reduced the Q4_K loss, with both pages still below the Q8_0 result."
+  },
+  "upstream_table_replays": {
+    "input_sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+    "qwen3vl": {
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "rows": [
+        { "spatial_cap": 1000000, "grid_thw": [1, 74, 52], "tokens": 245, "cer": 0.0 },
+        { "spatial_cap": 16777216, "grid_thw": [1, 146, 104], "tokens": 310, "cer": 0.284 }
+      ]
+    },
+    "glm_ocr": {
+      "revision": "2e85a62840ccac27daa451df36c736c4636b8628",
+      "rows": [
+        { "processor_volume_cap": 1000000, "grid_thw": [1, 60, 42], "tokens": 253, "cer": 0.0 },
+        { "processor_volume_cap": 2000000, "grid_thw": [1, 84, 60], "tokens": 253, "cer": 0.0 }
+      ]
+    },
+    "ovisocr2": {
+      "revision": "cbdede82e048659b83310476ff807da825f8fe78",
+      "rows": [
+        { "patch_cap": 1024, "grid_thw": [1, 38, 26], "tokens": 1536, "stop": "token cap" },
+        { "patch_cap": 2048, "grid_thw": [1, 52, 38], "tokens": 1536, "stop": "token cap" }
+      ],
+      "observation": "Both outputs repeat HTML table content. Neither contains an exact cycle spanning at least three repeats and 40 tokens among periods 1–256. The input is the full synthetic table page, distinct from the earlier table cutout."
+    }
+  },
+  "glm_native_resize_ab": {
+    "source": "8c4dd4464b71f22cd8f142f76bf2980b0421277b",
+    "weights": "glm-ocr-q8_0.gguf",
+    "spatial_cap": 1000000,
+    "input": "The synthetic table used in upstream_table_replays",
+    "rows": [
+      { "resize": "legacy bilinear", "cer": 0.0547, "characters": 454, "elapsed_s": 131.0 },
+      { "resize": "torch-compatible uint8 bicubic", "cer": 0.0547, "characters": 448, "elapsed_s": 130.7 }
+    ],
+    "precision_control_gguf_revision": "0df19adef6735c2b3fb8daa9ef1744e357e35b65",
+    "precision_controls": [
+      { "weight_type": "f16", "resize": "legacy bilinear", "cer": 0.0547, "characters": 454, "elapsed_s": 201.4 },
+      { "weight_type": "f16", "resize": "torch-compatible uint8 bicubic", "cer": 0.0547, "characters": 448, "elapsed_s": 221.7 },
+      { "weight_type": "q4_k", "resize": "torch-compatible uint8 bicubic", "cer": 0.0569, "characters": 454, "elapsed_s": 161.1 }
+    ],
+    "greedy_control": {
+      "weight_type": "f16",
+      "resize": "torch-compatible uint8 bicubic",
+      "GLM_OCR_NO_REPEAT_NGRAM": 0,
+      "cer": 0.0,
+      "elapsed_s": 155.3,
+      "normalized_upstream_and_native_sha256": "629745448570b3f41b465793a45b2ce892a0b1d62aaedc1785fd589167c617f0"
+    },
+    "model_free_controls_passed": ["test-generation-bounds", "test-sched-fit", "test-sched-alloc-failure", "test-pil-resize", "test-qwen35-profile", "test-ocr-orchestrator", "test-backend-smoke"]
+  },
+  "native_table_replays": {
+    "source": "38ff36712",
+    "backend": "CPU",
+    "qwen3vl_q4_k": [
+      { "spatial_cap": 1000000, "cer": 0.0350, "elapsed_s": 136.0 },
+      { "spatial_cap": 16777216, "cer": 0.0897, "elapsed_s": 730.6 }
+    ],
+    "ovisocr2_f16": [
+      { "patch_cap": 1024, "actual_patches": 988, "characters": 927, "elapsed_s": 71.9 },
+      { "patch_cap": 2048, "actual_patches": 1976, "characters": 926, "elapsed_s": 115.1 }
+    ],
+    "limitations": "The Ovis native and upstream grids matched. The CLI receipt does not contain the native stop reason, and raw HTML lengths are not a quality metric."
+  },
+  "qwen3vl_cuda_kv_ab": {
+    "source": "b39bbb7be94a60d1f875b39e34cc1102a9705a18",
+    "device": "NVIDIA Tesla T4",
+    "model_revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
+    "weights": "qwen3-vl-2b-q4_k.gguf",
+    "spatial_cap": 400000,
+    "rows": [
+      { "kv": "f16", "prefill_ms": 119, "decode_ms": 2646, "steps": 253, "vram_peak_mib": 1915, "cer": 0.0394, "edits_from_f16": 0 },
+      { "kv": "q8_0", "prefill_ms": 121, "decode_ms": 2233, "steps": 252, "vram_peak_mib": 1843, "cer": 0.0372, "edits_from_f16": 1 },
+      { "kv": "q4_0", "prefill_ms": 123, "decode_ms": 2267, "steps": 252, "vram_peak_mib": 1803, "cer": 0.0635, "edits_from_f16": 33 }
+    ],
+    "limitations": "One synthetic table, three sequential fresh CLI processes, and no warmup for the first process. The CUDA backend owned the cache in all arms. The result does not qualify Vulkan or a default change."
+  },
+  "lightonocr2_bf16_cpu_reference": {
+    "upstream_revision": "be7c41313c30e940fe5571de59e5fabc779e00c8",
+    "transformers": "5.5.4",
+    "page_deadline_s": 720,
+    "rows": [
+      { "page": "English form scan", "selection": "author sampling", "tokens": 711, "stop": "deadline" },
+      { "page": "Table", "selection": "author sampling", "tokens": 543, "stop": "deadline" },
+      { "page": "English form scan", "selection": "greedy", "tokens": 776, "stop": "deadline" },
+      { "page": "Table", "selection": "greedy", "tokens": 572, "stop": "deadline" }
+    ],
+    "limitations": "Every request reached its deadline. These partial outputs do not establish original/native decoded parity."
+  },
+  "markup_stripped_table_and_form_replays": {
+    "scoring": "Real-scan OCR benchmark normalization strips HTML and Markdown before NFKC, punctuation normalization and whitespace collapse.",
+    "lightonocr2_original_cuda_f32": {
+      "upstream_revision": "be7c41313c30e940fe5571de59e5fabc779e00c8",
+      "device": "NVIDIA Tesla T4",
+      "rows": [
+        { "page": "Table", "selection": "author sampling or greedy, identical output", "token_cap": 1024, "tokens": 626, "stop": "EOS", "cer": 0.0, "word_recall": 1.0 },
+        { "page": "English form scan", "selection": "author sampling or greedy, identical output", "token_cap": 1024, "tokens": 1024, "stop": "token cap", "cer": 0.3072, "word_recall": 0.6875 },
+        { "page": "English form scan", "selection": "author sampling", "token_cap": 4096, "tokens": 1366, "stop": "EOS", "cer": 0.0179, "word_recall": 1.0 }
+      ]
+    },
+    "ovisocr2_full_table": [
+      { "actual_patches": 988, "native_cer": 0.0263, "upstream_cer": 2.0897 },
+      { "actual_patches": 1976, "native_cer": 0.0022, "upstream_cer": 2.1138 }
+    ]
+  }
+}

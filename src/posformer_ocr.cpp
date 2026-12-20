@@ -16,6 +16,7 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 
 #include <algorithm>
 #include <cassert>
@@ -314,6 +315,11 @@ static bool map_tensors(posformer_ocr_context * ctx) {
 // ---------------------------------------------------------------------------
 
 posformer_ocr_context * posformer_ocr_init(const char * model_path, int n_threads) {
+    // The published PosFormer weights are trained on CROHME and released under
+    // CC BY-NC-SA 3.0 (registry entry posformer-crohme); gate every load path.
+    if (!core_license::require_load("cc-by-nc-sa-3.0", "posformer_ocr: PosFormer (CROHME weights)",
+                                    "non-commercial, share-alike"))
+        return nullptr;
     auto ctx = std::make_unique<posformer_ocr_context>();
     ctx->n_threads = n_threads > 0 ? n_threads : 1;
     ctx->trained_forward = !core_env::explicitly_off("CRISPEMBED_POSFORMER_TRAINED_FORWARD");

@@ -586,7 +586,7 @@ std::vector<float> encode(context * ctx, const float * pixels, int H, int W) {
         Vp = ggml_permute(g, ggml_reshape_3d(g, Vp, hd, nh, S), 0, 2, 1, 3);
         ggml_tensor * a = core_ggml::assert_fa_layout(
             ggml_flash_attn_ext(g, Qp, Kp, Vp, nullptr, 1.0f / std::sqrt((float)hd), 0.0f, 0.0f), hd, nh);
-        ggml_flash_attn_ext_set_prec(a, GGML_PREC_F32);
+        ggml_prec_set_acc(a, GGML_PREC_F32);
         a = ggml_reshape_2d(g, a, D, 1);
         a = ggml_mul_mat(g, P.o_w, a);
         if (P.o_b) a = ggml_add(g, a, P.o_b);
@@ -638,7 +638,7 @@ std::vector<float> encode(context * ctx, const float * pixels, int H, int W) {
         float scale = 1.0f / std::sqrt((float)hd);
         ggml_tensor * attn_out =
             core_ggml::assert_fa_layout(ggml_flash_attn_ext(g, Qa, Ka, Va, nullptr, scale, 0.0f, 0.0f), hd, nh);
-        ggml_flash_attn_ext_set_prec(attn_out, GGML_PREC_F32);
+        ggml_prec_set_acc(attn_out, GGML_PREC_F32);
         // attn_out: [hd, nh, 1] → reshape to [D, 1]
         attn_out = ggml_reshape_2d(g, attn_out, D, 1);
 

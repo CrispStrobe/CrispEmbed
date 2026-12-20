@@ -4,6 +4,9 @@
 Keep the dependency map small: only explicitly isolated changes skip lanes.
 Unknown inputs or incomplete git history select every lane. This is not used by
 the source-pinned model/evidence/publication workflows.
+
+Pull requests get a lean tier (see PR_BASELINE and pr_tier_lanes); a push to
+main keeps the complete fallback, and a PR labelled `ci:full` runs every lane.
 """
 
 from __future__ import annotations
@@ -115,11 +118,53 @@ CXX_SOURCE = (
 )
 # Compiled sources that an inpaint Python contract also names (source-identity
 # lists); they keep their native lanes and add the Python contracts.
-CXX_READ_BY_INPAINT_PYTHON = ("src/crispembed_diff.h",)
+# The src/core entries matter on PRs only (a main push of src/core is full);
+# tests/test_ci_selection.py recomputes this list from the contracts.
+CXX_READ_BY_INPAINT_PYTHON = (
+    "src/crispembed_diff.h",
+    "src/core/image_out.cpp", "src/core/clean_exit.h", "src/core/env_gate.h",
+    "src/core/ggml_cpu_backend.h", "src/core/gguf_loader.cpp", "src/core/gguf_loader.h",
+)
 FULL_ABI = ("src/crispembed.h", "src/crispembed.cpp")
 # Compile-time Apple/Metal markers. Comments that merely mention Metal do not
 # change what the macOS compiler sees.
 APPLE_MARKERS = ("__APPLE__", "__MACH__", "TARGET_OS_", "GGML_USE_METAL", "GGML_METAL", "ggml-metal", "ggml_backend_metal")
+# --- Pull-request tier --------------------------------------------------------
+# A PR gets a lean, fast tier; `main` keeps the complete proof. Every rule in
+# this block applies to pull_request events only: the same path pushed to main
+# still takes the fallback below it, so nothing that leaves the PR tier leaves
+# CI. tests/test_ci_selection.py checks PR lanes are a subset of push lanes for
+# every tracked file.
+#
+# The PR baseline: one Linux build with the model-free suite and smoke test
+# (Rust/Dart Marker consumers included), plus the Windows MSVC compile.
+PR_BASELINE = ("native", "native_windows", "native_tests")
+# A PR labelled with this runs every ordinary lane, as a main push would.
+FULL_LABEL = "ci:full"
+# Changed CMake lines mentioning one of these can break a platform or backend
+# leg the PR tier does not build (Metal, mobile, WASM, GPU backends), so such
+# a PR keeps the full fallback. Other CMake edits (a new source or test target)
+# get the baseline, the sibling CrispASR build and the vendored Rust crate.
+CMAKE_PLATFORM_MARKERS = re.compile(
+    r"(?i)(?<![a-z0-9])(?:metal|vulkan|cuda|hip|sycl|opencl|kompute|cann|musa|blas|"
+    r"apple|ios|osx|darwin|xcode|android|ndk|emscripten|wasm|webgpu|"
+    r"cmake_system_name|cmake_osx_[a-z_]+|ggml_[a-z0-9_]+|"
+    r"crispembed_build_shared|build_shared_libs)(?![a-z0-9])"
+)
+PR_CMAKE = ("CMakeLists.txt", "cmake/*")
+PR_CORE = ("src/core/*",)
+# The public C header keeps the full fallback: Rust, Flutter (both CocoaPods
+# consumers), both WASM wrappers and the inpaint CLI bind to it. Its
+# implementation file is ordinary compiled source plus the Rust crate.
+PR_ABI_SOURCE = "src/crispembed.cpp"
+# Selector code is itself exercised by every selector job (tests run first).
+PR_SELECTOR = ("tools/ci_selection.py", "tests/test_ci_selection.py", ".github/actions/ci-select/*")
+# Python package: the installed-wheel and Marker lifecycle checks on Linux.
+PR_PYTHON = ("python/*",)
+# Flutter plugin: the Linux Dart Marker consumer, macOS/iOS CocoaPods
+# consumers and the all-platform bundle.
+PR_FLUTTER = ("flutter/*",)
+
 WORKFLOW_LANES = {
     ".github/workflows/build.yml": ("native", "native_windows", "native_macos", "native_tests", "mobile", "sibling"),
     ".github/workflows/build-wasm.yml": ("wasm_ocr",),
@@ -143,8 +188,51 @@ def apple_specific(path: str, root: Path = ROOT) -> bool:
     return any(marker in text for marker in APPLE_MARKERS)
 
 
-def selection(paths: list[str], *, force_full: str | None = None, event_name: str = "pull_request") -> dict:
-    """Return the union of all changed paths; deletions/renames are inputs too."""
+def cmake_platform_sensitive(diff: str) -> bool:
+    """True when an added/removed CMake line names a platform or backend."""
+    return any(
+        CMAKE_PLATFORM_MARKERS.search(line[1:])
+        for line in diff.splitlines()
+        if line[:1] in "+-" and not line.startswith(("+++", "---"))
+    )
+
+
+def pr_tier_lanes(path: str, cmake_platform: bool) -> tuple[str, ...] | None:
+    """Lanes for a path the PR tier routes more narrowly, or None if no rule.
+
+    Returning None hands the path to the shared rules below, which are the
+    rules a push to main uses.
+    """
+    if matches(path, PR_CMAKE):
+        if cmake_platform:
+            return None  # backend/platform option: full fallback
+        return (*PR_BASELINE, "sibling", "rust")
+    if matches(path, PR_CORE):
+        # The sibling job compiles CrispASR's libraries against this src/core.
+        lanes = (*PR_BASELINE, "sibling")
+        if path in CXX_READ_BY_INPAINT_PYTHON:
+            lanes = (*lanes, "inpaint_python")  # source identity pinned by a contract
+        return (*lanes, "native_macos") if apple_specific(path) else lanes
+    if path == PR_ABI_SOURCE:
+        return (*PR_BASELINE, "rust")
+    if matches(path, PR_SELECTOR):
+        return PR_BASELINE
+    if path == ".github/workflows/build.yml":
+        return PR_BASELINE
+    if matches(path, PR_PYTHON):
+        return ("native", "native_tests")
+    if matches(path, PR_FLUTTER):
+        return ("native", "native_tests", "native_windows", "native_macos", "mobile")
+    return None
+
+
+def selection(paths: list[str], *, force_full: str | None = None, event_name: str = "pull_request",
+              cmake_platform: bool = True) -> dict:
+    """Return the union of all changed paths; deletions/renames are inputs too.
+
+    cmake_platform says whether the PR's CMake diff names a platform/backend;
+    unknown (the default) is treated as yes.
+    """
     lanes = dict.fromkeys(LANES, False)
     reason = force_full
     for path in paths:
@@ -155,6 +243,12 @@ def selection(paths: list[str], *, force_full: str | None = None, event_name: st
             # The selected native/WASM builds do not consume Markdown. Known
             # machine-readable contracts/fixtures are treated separately.
             continue
+        if event_name == "pull_request":
+            tier = pr_tier_lanes(path, cmake_platform)
+            if tier is not None:
+                for lane in tier:
+                    lanes[lane] = True
+                continue
         if path in ("CMakeLists.txt", "VERSION", "LICENSE", "models/licenses/apache-2.0/LICENSE", ".gitmodules", "ggml") or path.startswith(("cmake/", "ggml/", "src/core/")):
             reason = "shared build/runtime dependency changed"
             break
@@ -294,11 +388,29 @@ def changed_paths(event_name: str, event: dict, repo: Path) -> list[str]:
     return parse_name_status(git(repo, "diff", "--no-ext-diff", "--name-status", "-z", "--find-renames", comparison, "--"))
 
 
+def pr_labels(event: dict) -> set[str]:
+    labels = event["pull_request"].get("labels") or []
+    return {label["name"] for label in labels if isinstance(label, dict) and isinstance(label.get("name"), str)}
+
+
+def pr_cmake_diff(event: dict, repo: Path) -> str:
+    """Zero-context diff of the PR's CMake files (merge base to head)."""
+    pr = event["pull_request"]
+    comparison = commit(repo, pr["base"]["sha"]) + "..." + commit(repo, pr["head"]["sha"])
+    return git(repo, "diff", "--no-ext-diff", "-U0", comparison, "--", "CMakeLists.txt", "cmake").decode("utf-8", errors="strict")
+
+
 def select_event(event_name: str, event: dict, repo: Path = ROOT) -> dict:
     if event_name in ("workflow_dispatch", "merge_group"):
         return selection([], force_full="manual or merge-queue validation requests full CI")
     try:
-        return selection(changed_paths(event_name, event, repo), event_name=event_name)
+        if event_name == "pull_request" and FULL_LABEL in pr_labels(event):
+            return selection([], force_full=f"pull request labelled {FULL_LABEL}; full CI requested")
+        paths = changed_paths(event_name, event, repo)
+        cmake_platform = True
+        if event_name == "pull_request" and any(matches(path, PR_CMAKE) for path in paths):
+            cmake_platform = cmake_platform_sensitive(pr_cmake_diff(event, repo))
+        return selection(paths, event_name=event_name, cmake_platform=cmake_platform)
     except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError):
         # A missing object, API/event mismatch, encoding failure or shallow
         # history is never evidence that no work is necessary.
@@ -352,6 +464,10 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("select", help="select from the GitHub event and complete git diff")
     classify = commands.add_parser("classify", help="preview routing for explicit changed paths")
+    classify.add_argument("--event", choices=("pull_request", "push"), default="pull_request",
+                          help="preview the PR tier (default) or a push to main")
+    classify.add_argument("--cmake-platform", choices=("yes", "no"), default="yes",
+                          help="whether the CMake diff names a platform/backend (PR only)")
     classify.add_argument("paths", nargs="*")
     gate = commands.add_parser("check", help="validate an always-run aggregate job")
     gate.add_argument("--selector", required=True)
@@ -369,7 +485,7 @@ def main() -> int:
             print("All selected jobs succeeded; every skipped job was explicitly unselected.")
         return int(bool(errors))
     if args.command == "classify":
-        emit(selection(args.paths))
+        emit(selection(args.paths, event_name=args.event, cmake_platform=args.cmake_platform == "yes"))
     else:
         try:
             event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))

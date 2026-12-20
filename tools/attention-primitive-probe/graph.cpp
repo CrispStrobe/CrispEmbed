@@ -62,7 +62,7 @@ int main(int argc, char ** argv) try {
     auto * mask = ggml_new_tensor_2d(c, GGML_TYPE_F32, 256, 32);
     for (int t = 0; t < 32; ++t) for (int s = 0; s < 256; ++s)
         static_cast<float *>(mask->data)[t * 256 + s] = s <= t && t < n ? 0.f : -INFINITY;
-    auto * logits = ggml_mul_mat(c, k, q); ggml_mul_mat_set_prec(logits, GGML_PREC_F32);
+    auto * logits = ggml_mul_mat(c, k, q); ggml_prec_set_acc(logits, GGML_PREC_F32);
     auto * probs = ggml_soft_max_ext(c, logits, mask, .0625f, 0.f);
     auto * pv = ggml_mul_mat(c, v, probs);
     auto * context = ggml_cont_2d(c, ggml_permute(c, pv, 0, 2, 1, 3), 4096, n);

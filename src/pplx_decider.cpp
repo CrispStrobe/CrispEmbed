@@ -685,7 +685,7 @@ bool context::impl::forward(const std::vector<int> & tokens, std::vector<float> 
             ggml_tensor * qp = ggml_permute(ctx, Q, 0, 2, 1, 3); // [hd, rows, n_head]
             ggml_tensor * kp = ggml_permute(ctx, K, 0, 2, 1, 3); // [hd, T, n_head_kv]
             ggml_tensor * kq = ggml_mul_mat(ctx, kp, qp);        // [T, rows, n_head]
-            ggml_mul_mat_set_prec(kq, GGML_PREC_F32);
+            ggml_prec_set_acc(kq, GGML_PREC_F32);
             kq = ggml_soft_max_ext(ctx, kq, nullptr, 1.0f / std::sqrt((float)hd), 0.0f);
             ggml_tensor * vp = ggml_cont(ctx, ggml_permute(ctx, V, 1, 2, 0, 3)); // [T, hd, n_head_kv]
             ggml_tensor * kqv = ggml_mul_mat(ctx, vp, kq);                       // [hd, rows, n_head]

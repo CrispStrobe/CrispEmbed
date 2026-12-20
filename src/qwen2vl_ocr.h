@@ -23,6 +23,7 @@
 #pragma once
 
 #include "ggml-backend.h"
+#include "core/qwen2vl_owned_result.h"
 #include "ggml.h"
 
 #include <stddef.h>
@@ -183,6 +184,12 @@ struct context {
     ggml_backend_sched_t sched = nullptr;
     std::vector<uint8_t> compute_meta;
 
+    // Memory budgets set through the C API (core/kv_cache_opts.h); unset
+    // values fall back to the CRISPEMBED_KV_* environment variables.
+    ggml_type kv_type_api = GGML_TYPE_COUNT;
+    int kv_on_cpu_api = -1;
+    long long max_pixels_api = 0;
+
     int n_threads = 1;
     int verbosity = 1;
     bool bench = false;
@@ -247,6 +254,29 @@ struct context {
     // table once per loaded model instead of expanding it for every image.
     std::vector<float> position_embed_cache;
 
+    // PaddleOCR-VL original vision position embedding (opt-in,
+    // CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1): the upstream full-model forward
+    // passes interpolate_pos_encoding=True, so it adds the 27x27 learned
+    // position_embedding bilinearly resized (align_corners=False) to the patch
+    // grid. The legacy default adds packing_position_embedding[0..N-1].
+    bool paddle_interp_pos = false;
+    // Patch order of the current encode_vision input. Every Qwen2VL-family
+    // preprocessor emits 2x2 merge-block order (the default, unchanged).
+    // PaddleOCR-VL's original processor emits raster (grid_h, grid_w) order and
+    // its vision RoPE ids and projector merge are raster too; set by
+    // preprocess_paddleocr_vl callers and reference-fed stage tests.
+    bool vision_raster_layout = false;
+    // PaddleOCR-VL exact ops (opt-in, CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1):
+    // vision MLP gelu_pytorch_tanh evaluated in F32 (the CPU ggml_gelu rounds
+    // through an fp16 table) and projector pre_norm eps 1e-5 (upstream
+    // Projector LayerNorm(eps=1e-05); legacy native 1e-6).
+    bool paddle_exact_ops = false;
+    // GGUF carries paddleocr_vl.runtime_profile == "upstream-1.5" (converter
+    // marker for the qualified 1.5+ family). For such files INTERP_POS,
+    // EXACT_OPS and PREPROC default ON and =0 restores each legacy path; for
+    // every other GGUF they stay default-off (paddle_gate in qwen2vl_ocr.cpp).
+    bool paddle_upstream_profile = false;
+
     struct kv_cache {
         ggml_context * ctx = nullptr;
         ggml_backend_buffer_t buf = nullptr;
@@ -277,6 +307,13 @@ bool load(context & ctx, const char * gguf_path, int n_threads = 1, int verbosit
 // float32 normalization and temporal/merge-block patch order.
 bool preprocess_teleocr(const uint8_t * pixels, int height, int width, int channels, const image_preproc::config & cfg,
                         image_preproc::result & out);
+
+// PaddleOCR-VL 1.x slow processor (opt-in, CRISPEMBED_PADDLEOCR_VL_PREPROC=1):
+// upstream smart_resize (proportional <28px branch, Python half-to-even,
+// no clamps), Pillow bicubic uint8 resize, float32 normalization and raster
+// (grid_h, grid_w) patches of (C, 14, 14) with temporal_patch_size 1.
+bool preprocess_paddleocr_vl(const uint8_t * pixels, int height, int width, int channels,
+                             const image_preproc::config & cfg, image_preproc::result & out);
 
 // Free model resources.
 void free_(context & ctx);
@@ -367,6 +404,17 @@ void qwen2vl_ocr_set_max_tokens(qwen2vl_ocr_context * ctx, int max_tokens);
 // MinerU: max_tokens=0 restores the reference total-context budget (8192).
 int qwen2vl_ocr_get_max_tokens(const qwen2vl_ocr_context * ctx);
 
+// Memory budgets. Each overrides its environment variable for this context;
+// see docs/environment-variables.md ("VLM memory budgets").
+// Pixel cap after resizing; 0 = CRISPEMBED_QWEN2VL_MAX_PIXELS,
+// CRISPEMBED_MAX_PIXELS, or the model's reference max_pixels.
+void qwen2vl_ocr_set_max_pixels(qwen2vl_ocr_context * ctx, long long max_pixels);
+// KV cache dtype "f16", "f32", "q8_0" or "q4_0"; NULL or "" = environment.
+// Returns 0 for an unknown name. TeleOCR and MinerU keep their F32 cache.
+int qwen2vl_ocr_set_kv_type(qwen2vl_ocr_context * ctx, const char * type);
+// 1 = KV cache in host RAM, 0 = on the model's device, -1 = environment.
+void qwen2vl_ocr_set_kv_on_cpu(qwen2vl_ocr_context * ctx, int on_cpu);
+
 // TeleOCR sampling contract: repetition covers prompt+output; presence and
 // frequency cover generated tokens only. Returns 0 for invalid values or
 // contexts belonging to another architecture.
@@ -414,3 +462,9 @@ float qwen2vl_ocr_mean_confidence(const qwen2vl_ocr_context * ctx);
 #ifdef __cplusplus
 }
 #endif
+
+// C++ internal request-owned recognition. The result is independent of the
+// engine context on return. Recognition itself still requires exclusive
+// access, just like the borrowed C ABI; this is not a batching/concurrency API.
+bool qwen2vl_ocr_recognize_owned(qwen2vl_ocr_context * ctx, const uint8_t * pixel_bytes, int width, int height,
+                                 int channels, qwen2vl_ocr::owned_result & result);

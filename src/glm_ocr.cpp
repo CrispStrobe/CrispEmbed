@@ -3,9 +3,12 @@
 
 #include "glm_ocr.h"
 #include "crispembed_diff.h"
+#include "core/sched_fit.h"
+#include "core/kv_cache_opts.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
 #include "core/ram_guard.h"
+#include "core/generation_bounds.h"
 #include "core/no_repeat_ngram.h"
 
 #include "ggml.h"
@@ -15,6 +18,7 @@
 #include "core/gpu_backend_pref.h"
 #include "gguf.h"
 #include "core/env_gate.h"
+#include "core/torch_bicubic_u8.h"
 
 #include <algorithm>
 #include <chrono>
@@ -369,8 +373,26 @@ static vision_graph build_vision_graph(context & ctx, int n_patches) {
     const float eps = vhp.rms_norm_eps;
     const int T = n_patches;
 
-    size_t meta_size =
-        (size_t)(n_layers * 64 + 200) * ggml_tensor_overhead() + ggml_graph_overhead_custom(16384, false);
+    // The explicit attention materialises (T, T, heads) F32 scores: 25 GB for
+    // an A4 page (19824 patches). Queries are processed in chunks instead, so
+    // only (T, chunk, heads) scores exist at once; every row's softmax still
+    // sees all keys, so the result is the same F32 math. Chunk rows are chosen
+    // so one chunk's scores stay near CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB
+    // (default 256 MiB; 0 = one chunk, the old graph).
+    int attn_chunk = T;
+    {
+        long long budget_mb = 256;
+        if (const char * e = std::getenv("CRISPEMBED_GLM_OCR_ATTN_CHUNK_MB")) budget_mb = std::atoll(e);
+        if (budget_mb > 0) {
+            const long long rows = (budget_mb << 20) / (4LL * T * (long long)nh);
+            attn_chunk = (int)std::max(64LL, std::min<long long>(T, rows));
+            attn_chunk = std::max(attn_chunk, (T + 159) / 160); // stay inside the scheduler's 65536 nodes
+        }
+    }
+    const int n_chunks = (T + attn_chunk - 1) / attn_chunk;
+    const int graph_size = 16384 + n_layers * n_chunks * 12;
+    size_t meta_size = (size_t)(n_layers * (64 + 12 * n_chunks) + 200) * ggml_tensor_overhead() +
+                       ggml_graph_overhead_custom(graph_size, false);
     ctx.compute_meta.resize(meta_size);
     ggml_init_params ip{ meta_size, ctx.compute_meta.data(), true };
     ggml_context * g = ggml_init(ip);
@@ -388,8 +410,7 @@ static vision_graph build_vision_graph(context & ctx, int n_patches) {
     // Explicit F32 attention by default (flash-attn's F16 K/V loses precision on
     // this ViT's massive activations); GLM_OCR_VISION_FLASH=1 to A/B the flash path.
     const bool use_flash_attn = core_env::on("GLM_OCR_VISION_FLASH");
-
-    ggml_cgraph * gf = ggml_new_graph_custom(g, 16384, false);
+    ggml_cgraph * gf = ggml_new_graph_custom(g, graph_size, false);
 
     // Input: pre-computed patch embeddings (D, n_patches)
     ggml_tensor * x = ggml_new_tensor_2d(g, GGML_TYPE_F32, D, T);
@@ -495,7 +516,7 @@ static vision_graph build_vision_graph(context & ctx, int n_patches) {
         ggml_tensor * attn;
         if (use_flash_attn) {
             attn = ggml_flash_attn_ext(g, Q, K, V, nullptr, scale, 0.0f, 0.0f);
-            ggml_flash_attn_ext_set_prec(attn, GGML_PREC_F32);
+            ggml_prec_set_acc(attn, GGML_PREC_F32);
             attn = ggml_reshape_2d(g, attn, D, T);
         } else {
             // Explicit F32 attention. This ViT has large "massive activation"
@@ -504,12 +525,20 @@ static vision_graph build_vision_graph(context & ctx, int n_patches) {
             // makes the late-layer cosine collapse (verified: f32 numpy stays
             // 0.99999 to layer 23, C++ flash-attn drops to <0 at layer 15).
             // Keep everything F32 via explicit matmul + softmax.
-            ggml_tensor * scores = ggml_mul_mat(g, K, Q); // (T_k, T_q, nh)
-            scores = ggml_soft_max_ext(g, scores, nullptr, scale, 0.0f);
             ggml_tensor * Vt = ggml_cont(g, ggml_permute(g, V, 1, 0, 2, 3)); // (T, hd, nh)
-            attn = ggml_mul_mat(g, Vt, scores);                              // (hd, T_q, nh)
-            attn = ggml_cont(g, ggml_permute(g, attn, 0, 2, 1, 3));          // (hd, nh, T)
-            attn = ggml_reshape_2d(g, attn, D, T);
+            attn = nullptr;
+            for (int q0 = 0; q0 < T; q0 += attn_chunk) {
+                const int qn = std::min(attn_chunk, T - q0);
+                ggml_tensor * Qc =
+                    qn == T ? Q
+                            : ggml_cont(g, ggml_view_3d(g, Q, hd, qn, nh, Q->nb[1], Q->nb[2], (size_t)q0 * Q->nb[1]));
+                ggml_tensor * scores = ggml_mul_mat(g, K, Qc); // (T_k, qn, nh)
+                scores = ggml_soft_max_ext(g, scores, nullptr, scale, 0.0f);
+                ggml_tensor * a = ggml_mul_mat(g, Vt, scores);    // (hd, qn, nh)
+                a = ggml_cont(g, ggml_permute(g, a, 0, 2, 1, 3)); // (hd, nh, qn)
+                a = ggml_reshape_2d(g, a, D, qn);
+                attn = attn ? ggml_concat(g, attn, a, 1) : a;
+            }
         }
         attn = mm(blk.proj_w, attn);
         if (blk.proj_b) attn = ggml_add(g, attn, blk.proj_b);
@@ -588,7 +617,8 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
     std::vector<ggml_backend_t> backends;
     backends.push_back(ctx.backend);
     if (ctx.backend_cpu) backends.push_back(ctx.backend_cpu);
-    ctx.sched = ggml_backend_sched_new(backends.data(), nullptr, (int)backends.size(), 16384, false, false);
+    // 65536: the chunked vision attention adds ~12 nodes per chunk and layer.
+    ctx.sched = ggml_backend_sched_new(backends.data(), nullptr, (int)backends.size(), 65536, false, false);
 
     ctx.bench = core_env::on("CRISPEMBED_GLM_OCR_BENCH");
 
@@ -632,6 +662,16 @@ void free_(context & ctx) {
         ggml_backend_free(ctx.backend);
         ctx.backend = nullptr;
     }
+}
+
+// Whether the vision graph for n_patches fits the devices' free memory.
+// Allocates nothing; the next graph must go through core_sched::reserve or
+// core_sched::alloc_graph, which encode_vision does.
+static core_sched::fit_result vision_fit(context & ctx, int n_patches) {
+    vision_graph vg = build_vision_graph(ctx, n_patches);
+    core_sched::fit_result r = core_sched::check(ctx.sched, vg.gf);
+    ggml_free(vg.gctx);
+    return r;
 }
 
 bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_result & out) {
@@ -700,7 +740,7 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
         ggml_build_forward_expand(pe_gf, pe_out);
 
         ggml_backend_sched_reset(ctx.sched);
-        if (!ggml_backend_sched_alloc_graph(ctx.sched, pe_gf)) {
+        if (!core_sched::alloc_graph(ctx.sched, pe_gf, "glm_ocr")) {
             fprintf(stderr, "glm_ocr: patch_embed graph alloc failed\n");
             ggml_free(pe_ctx);
             return false;
@@ -739,9 +779,15 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
     // and is the right shape if the placement ever does matter, but it wins
     // nothing measured, so the default stays as-is per the A/B rule.
     // GLM_OCR_VISION_PIN_INPUT=1 enables.
-    if (core_env::on("GLM_OCR_VISION_PIN_INPUT") && !ggml_backend_is_cpu(ctx.backend)) {
-        ggml_backend_sched_set_tensor_backend(ctx.sched, vg.embed_in, ctx.backend);
+    const bool pin_input = core_env::on("GLM_OCR_VISION_PIN_INPUT") && !ggml_backend_is_cpu(ctx.backend);
+    if (pin_input) ggml_backend_sched_set_tensor_backend(ctx.sched, vg.embed_in, ctx.backend);
+    // Reserve first: a compute buffer the device cannot hold then fails here
+    // instead of crashing inside the allocation (core/sched_fit.h).
+    if (!core_sched::reserve(ctx.sched, vg.gf, "glm_ocr")) {
+        ggml_free(vg.gctx);
+        return false;
     }
+    if (pin_input) ggml_backend_sched_set_tensor_backend(ctx.sched, vg.embed_in, ctx.backend);
     if (!ggml_backend_sched_alloc_graph(ctx.sched, vg.gf)) {
         fprintf(stderr, "glm_ocr: vision graph alloc failed\n");
         ggml_free(vg.gctx);
@@ -1012,7 +1058,7 @@ bool encode_vision(context & ctx, const float * pixels, int H, int W, vision_res
         ggml_build_forward_expand(mgf, x);
 
         ggml_backend_sched_reset(ctx.sched);
-        if (!ggml_backend_sched_alloc_graph(ctx.sched, mgf)) {
+        if (!core_sched::alloc_graph(ctx.sched, mgf, "glm_ocr")) {
             fprintf(stderr, "glm_ocr: merger graph alloc failed\n");
             ggml_free(mg);
             return false;
@@ -1257,7 +1303,9 @@ static bool alloc_kv_cache(context & ctx, int max_seq) {
     ctx.kvc.ctx = ggml_init(ip);
     ctx.kvc.k = ggml_new_tensor_4d(ctx.kvc.ctx, GGML_TYPE_F16, hd, max_seq, nkv, n_layers);
     ctx.kvc.v = ggml_new_tensor_4d(ctx.kvc.ctx, GGML_TYPE_F16, hd, max_seq, nkv, n_layers);
-    ctx.kvc.buf = ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, ctx.backend);
+    // CRISPEMBED_KV_ON_CPU=1 keeps the cache in host RAM (core/kv_cache_opts.h).
+    ctx.kvc.buf =
+        ggml_backend_alloc_ctx_tensors(ctx.kvc.ctx, core_kv::cache_backend(ctx.backend, ctx.backend_cpu, "glm_ocr"));
     if (!ctx.kvc.buf) {
         fprintf(stderr, "glm_ocr: KV cache alloc failed\n");
         ggml_free(ctx.kvc.ctx);
@@ -1314,6 +1362,8 @@ static llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool u
     const float rms_eps = lhp.rms_norm_eps;
     const int kv_repeat = nh / nkv;
     const int Lk = use_kv_cache ? (n_past + T) : T;
+    const char * layer_dump_dir = std::getenv("GLM_OCR_DUMP_LLM_LAYERS");
+    const bool keep_layers = !use_kv_cache || (layer_dump_dir && layer_dump_dir[0]);
 
     int sections[4] = { lhp.rope_sections[0], lhp.rope_sections[1], lhp.rope_sections[2], 0 };
 
@@ -1425,13 +1475,22 @@ static llm_graph build_llm_graph(context & ctx, int n_tokens, int n_past, bool u
         ffn = rmsnorm(ffn, ly.post_mlp_layernorm_w);
         x = ggml_add(g, x, ffn);
 
-        char name[64];
-        snprintf(name, sizeof(name), "llm_layer_%d", i);
-        ggml_set_name(x, name);
-        ggml_set_output(x);
-        lg.layer_outputs.push_back(x);
+        // Layer outputs are kept (not reused by the allocator) only where they
+        // are read: the uncached diff/dump path and GLM_OCR_DUMP_LLM_LAYERS.
+        // Kept on every prefill they cost T x D x 4 bytes per layer.
+        if (keep_layers) {
+            char name[64];
+            snprintf(name, sizeof(name), "llm_layer_%d", i);
+            ggml_set_name(x, name);
+            ggml_set_output(x);
+            lg.layer_outputs.push_back(x);
+        }
     }
 
+    // The cached (generation) path reads only the last token's logits, so
+    // project only that row: a 5000-token page prompt would otherwise need a
+    // T x vocab F32 buffer (1.2 GB).
+    if (use_kv_cache && T > 1) x = ggml_view_2d(g, x, D, 1, x->nb[1], (size_t)(T - 1) * x->nb[1]);
     x = rmsnorm(x, ctx.m.output_norm_w);
 
     if (ctx.m.lm_head_w) {
@@ -1501,7 +1560,7 @@ static bool run_cached_step(context & ctx, const int32_t * token_ids, int n_toke
         }
     } else {
         ggml_backend_sched_reset(ctx.sched);
-        if (!ggml_backend_sched_alloc_graph(ctx.sched, lg.gf)) {
+        if (!core_sched::alloc_graph(ctx.sched, lg.gf, "glm_ocr")) {
             fprintf(stderr, "glm_ocr: cached step alloc failed\n");
             ggml_free(lg.gctx);
             return false;
@@ -1632,8 +1691,8 @@ static bool run_cached_step(context & ctx, const int32_t * token_ids, int n_toke
 
     if (lg.logits_out) {
         last_logits_out.resize(V);
-        ggml_backend_tensor_get(lg.logits_out, last_logits_out.data(), (size_t)(T - 1) * V * sizeof(float),
-                                V * sizeof(float));
+        const size_t last_row = lg.logits_out->ne[1] > 1 ? (size_t)(T - 1) : 0; // last-row-only graph
+        ggml_backend_tensor_get(lg.logits_out, last_logits_out.data(), last_row * V * sizeof(float), V * sizeof(float));
         // Divergence tracing: append each step's last-token logits row.
         static const char * dump_logits = std::getenv("GLM_OCR_DUMP_LOGITS");
         if (dump_logits) {
@@ -1659,6 +1718,9 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // generation_config eos_token_id = [59246 <|endoftext|>, 59253 <|user|>].
     // The model ends an OCR turn with <|user|>, so stop on either.
     auto is_eos = [&](int id) { return id == eos_id || id == 59253; };
+    max_new_tokens =
+        core_decode::clamp_new_tokens(max_new_tokens, (int)lhp.max_position_embeddings, n_prompt, "glm_ocr");
+    if (max_new_tokens <= 0) return false;
     const int max_seq = n_prompt + max_new_tokens + 16;
     const int img_token_id = (int)lhp.image_token_id;
 
@@ -1705,11 +1767,11 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // glm was the ONE VLM engine decoding with a bare argmax, and real-user
     // output showed exactly the textbook failure: repeated words/characters
     // on Japanese subtitle OCR (SubtitleEdit PR 13238 feedback, 2026-08-06).
-    // GLM_OCR_NO_REPEAT_NGRAM=N overrides (0 disables, default 3 = the
-    // qwen2vl setting).
+    // The pinned reference leaves trigrams unblocked. Subtitles that benefit
+    // from the historical suppression can still request GLM_OCR_NO_REPEAT_NGRAM=3.
     const int no_repeat_ngram = [] {
         if (const char * e = std::getenv("GLM_OCR_NO_REPEAT_NGRAM")) return atoi(e);
-        return 3;
+        return 0;
     }();
     int best_id = core_decode::argmax_no_repeat_ngram(logits.data(), V, out.token_ids, no_repeat_ngram);
     float best_score = logits[best_id];
@@ -1733,6 +1795,8 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // Decode
     long long decode_total_ms = 0;
     int decode_steps = 0;
+    core_decode::repetition_guard repeat_guard;
+    repeat_guard.push(best_id);
     for (int gen = 1; gen < max_new_tokens; gen++) {
         auto t_step = std::chrono::steady_clock::now();
         int32_t next = best_id;
@@ -1760,6 +1824,10 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
         out.token_ids.push_back(best_id);
         if (ctx.verbosity >= 1) fprintf(stderr, "  gen[%d]: token=%d score=%.2f\n", gen, best_id, best_score);
         if (is_eos(best_id)) break;
+        if (repeat_guard.push(best_id)) {
+            core_decode::report_repetition_stop("glm_ocr", repeat_guard, (int)out.token_ids.size());
+            break;
+        }
     }
 
     out.text = ctx.tok.decode(out.token_ids.data(), (int)out.token_ids.size());
@@ -1784,7 +1852,7 @@ bool run_llm_forward(context & ctx, const int32_t * token_ids, int n_tokens, llm
     llm_graph lg = build_llm_graph(ctx, T, 0, false);
 
     ggml_backend_sched_reset(ctx.sched);
-    if (!ggml_backend_sched_alloc_graph(ctx.sched, lg.gf)) {
+    if (!core_sched::alloc_graph(ctx.sched, lg.gf, "glm_ocr")) {
         fprintf(stderr, "glm_ocr: LLM graph alloc failed\n");
         ggml_free(lg.gctx);
         return false;
@@ -1894,8 +1962,12 @@ struct glm_ocr_context {
     glm_ocr::context ctx;
     std::string last_text;
     std::vector<float> char_confidences;
-    int max_tokens = 0; // 0 = engine default (1024)
+    int max_tokens = 0;       // 0 = engine default (1024)
+    long long max_pixels = 0; // 0 = CRISPEMBED_GLM_OCR_MAX_PIXELS, else the reference cap
 };
+extern "C" void glm_ocr_set_max_pixels(glm_ocr_context * ctx, long long max_pixels) {
+    if (ctx) ctx->max_pixels = max_pixels > 0 ? max_pixels : 0;
+}
 extern "C" void glm_ocr_set_max_tokens(glm_ocr_context * ctx, int max_tokens) {
     if (ctx) ctx->max_tokens = max_tokens;
 }
@@ -1938,47 +2010,94 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
     // dynamic-resolution model — NOT fixed image_size×image_size.
     const int factor = (int)v.patch_size * (int)v.spatial_merge_size; // 28
     const double min_pixels = 12544.0;                                // preprocessor_config shortest_edge
-    const double max_pixels = 9633792.0;                              // preprocessor_config longest_edge
+    // The limit here is spatial. Glm46V's longest_edge of 9633792 counts both
+    // frames in a temporal patch, so its spatial equivalent is 4816896.
+    // The 1 MP default and the 9633792 benchmark setting are compared in
+    // docs/environment-variables.md (GLM-OCR page size).
+    double max_pixels = 1000000.0;
+    if (ctx->max_pixels > 0) {
+        max_pixels = (double)ctx->max_pixels;
+    } else if (const char * e = std::getenv("CRISPEMBED_GLM_OCR_MAX_PIXELS")) {
+        const double x = std::atof(e);
+        if (x > 0) max_pixels = x;
+    }
+    max_pixels = std::max(max_pixels, min_pixels);
     auto round_by = [&](double x) {
         int r = (int)std::lround(x / factor) * factor;
         return std::max(r, factor);
     };
-    int H = round_by((double)h), W = round_by((double)w);
-    double area = (double)h * (double)w;
-    if ((double)H * W > max_pixels) {
-        double beta = std::sqrt(area / max_pixels);
-        H = std::max(factor, (int)std::floor(h / beta / factor) * factor);
-        W = std::max(factor, (int)std::floor(w / beta / factor) * factor);
-    } else if ((double)H * W < min_pixels) {
-        double beta = std::sqrt(min_pixels / area);
-        H = (int)std::ceil(h * beta / factor) * factor;
-        W = (int)std::ceil(w * beta / factor) * factor;
+    const double area = (double)h * (double)w;
+    int H = 0, W = 0;
+    auto resize_dims = [&](double cap) {
+        H = round_by((double)h);
+        W = round_by((double)w);
+        if ((double)H * W > cap) {
+            double beta = std::sqrt(area / cap);
+            H = std::max(factor, (int)std::floor(h / beta / factor) * factor);
+            W = std::max(factor, (int)std::floor(w / beta / factor) * factor);
+        } else if ((double)H * W < min_pixels) {
+            double beta = std::sqrt(min_pixels / area);
+            H = (int)std::ceil(h * beta / factor) * factor;
+            W = (int)std::ceil(w * beta / factor) * factor;
+        }
+    };
+    resize_dims(max_pixels);
+    // The vision stage's attention buffer grows with the square of the patch
+    // count: an A4 page at the reference cap asks for ~25 GB. Measure it
+    // before allocating and shrink the page until it fits the device.
+    for (int attempt = 0;; ++attempt) {
+        const auto fit = glm_ocr::vision_fit(ctx->ctx, (H / (int)v.patch_size) * (W / (int)v.patch_size));
+        if (fit.ok) break;
+        const double cap = (double)H * W * 0.9 * std::sqrt((double)fit.avail / (double)fit.need);
+        if (attempt >= 8 || cap < min_pixels) {
+            fprintf(stderr, "glm_ocr: the vision stage needs %.1f GB on %s but %.1f GB is free; not running it\n",
+                    fit.need / 1e9, fit.backend, fit.avail / 1e9);
+            if (out_len) *out_len = 0;
+            return "";
+        }
+        const int oldW = W, oldH = H;
+        resize_dims(cap);
+        fprintf(stderr,
+                "glm_ocr: the vision stage at %dx%d needs %.1f GB on %s (%.1f GB free); "
+                "downscaling to %dx%d\n",
+                oldW, oldH, fit.need / 1e9, fit.backend, fit.avail / 1e9, W, H);
     }
 
-    // Bilinear resize to (H, W) + CLIP normalize; layout (3, H, W).
+    // The reference RGB processor uses torchvision's uint8 antialiased bicubic
+    // resize. Keep the existing bilinear path for decoded A/B comparisons.
     std::vector<float> pixels(3 * H * W);
-    for (int c = 0; c < 3; c++) {
-        int ci = std::min(c, ch - 1);
-        for (int y = 0; y < H; y++) {
-            float fy = ((float)y + 0.5f) * h / H - 0.5f;
-            int y0 = (int)std::floor(fy);
-            float wy = fy - y0;
-            int y0c = std::min(std::max(y0, 0), h - 1);
-            int y1c = std::min(std::max(y0 + 1, 0), h - 1);
-            for (int x = 0; x < W; x++) {
-                float fx = ((float)x + 0.5f) * w / W - 0.5f;
-                int x0 = (int)std::floor(fx);
-                float wx = fx - x0;
-                int x0c = std::min(std::max(x0, 0), w - 1);
-                int x1c = std::min(std::max(x0 + 1, 0), w - 1);
-                float p00 = (float)px[(y0c * w + x0c) * ch + ci];
-                float p01 = (float)px[(y0c * w + x1c) * ch + ci];
-                float p10 = (float)px[(y1c * w + x0c) * ch + ci];
-                float p11 = (float)px[(y1c * w + x1c) * ch + ci];
-                float top = p00 + (p01 - p00) * wx;
-                float bot = p10 + (p11 - p10) * wx;
-                float val = (top + (bot - top) * wy) / 255.0f;
-                pixels[c * H * W + y * W + x] = (val - v.image_mean[c]) / v.image_std[c];
+    if (ch == 3 && !core_env::explicitly_off("CRISPEMBED_GLM_OCR_TORCH_RESIZE")) {
+        std::vector<uint8_t> rgb;
+        core_torch_resize::resize_rgb(px, h, w, H, W, rgb);
+        const size_t plane = (size_t)H * W;
+        for (int c = 0; c < 3; c++) {
+            for (size_t i = 0; i < plane; i++)
+                pixels[c * plane + i] = (rgb[i * 3 + c] / 255.0f - v.image_mean[c]) / v.image_std[c];
+        }
+    } else {
+        for (int c = 0; c < 3; c++) {
+            int ci = std::min(c, ch - 1);
+            for (int y = 0; y < H; y++) {
+                float fy = ((float)y + 0.5f) * h / H - 0.5f;
+                int y0 = (int)std::floor(fy);
+                float wy = fy - y0;
+                int y0c = std::min(std::max(y0, 0), h - 1);
+                int y1c = std::min(std::max(y0 + 1, 0), h - 1);
+                for (int x = 0; x < W; x++) {
+                    float fx = ((float)x + 0.5f) * w / W - 0.5f;
+                    int x0 = (int)std::floor(fx);
+                    float wx = fx - x0;
+                    int x0c = std::min(std::max(x0, 0), w - 1);
+                    int x1c = std::min(std::max(x0 + 1, 0), w - 1);
+                    float p00 = (float)px[(y0c * w + x0c) * ch + ci];
+                    float p01 = (float)px[(y0c * w + x1c) * ch + ci];
+                    float p10 = (float)px[(y1c * w + x0c) * ch + ci];
+                    float p11 = (float)px[(y1c * w + x1c) * ch + ci];
+                    float top = p00 + (p01 - p00) * wx;
+                    float bot = p10 + (p11 - p10) * wx;
+                    float val = (top + (bot - top) * wy) / 255.0f;
+                    pixels[c * H * W + y * W + x] = (val - v.image_mean[c]) / v.image_std[c];
+                }
             }
         }
     }

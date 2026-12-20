@@ -59,6 +59,7 @@
 #include "httplib.h"
 #include "load_control.h"
 #include "openai_compat.h"
+#include "paddle_worker.h"
 
 // stb_image for /math/ocr image loading
 #define STB_IMAGE_STATIC
@@ -1572,6 +1573,14 @@ int main(int argc, char ** argv) {
 
     // ── Math OCR ──
     void * ocr_model_ctx = nullptr;
+    std::unique_ptr<server_paddle::worker> paddle;
+    // The opt-in worker replaces the scalar --ocr instance for all its routes.
+    const bool batch_ocr = core_env::on("CRISPEMBED_SERVER_PADDLE_BATCH");
+    if (batch_ocr && ocr_model_path.empty()) {
+        fprintf(stderr, "Paddle batch mode needs --ocr MODEL\n");
+        return 1;
+    }
+    auto ocr_ready = [&] { return ocr_model_ctx || (paddle && paddle->available()); };
     server_load::counted_mutex ocr_model_mutex;
     crispembed_marker_context * marker_ctx = nullptr;
     server_load::counted_mutex marker_mutex;
@@ -1592,12 +1601,23 @@ int main(int argc, char ** argv) {
     if (!ocr_model_path.empty()) {
         std::string resolved = crispembed_mgr::resolve_model(ocr_model_path, true);
         if (!resolved.empty()) ocr_model_path = resolved;
-        ocr_model_ctx = crispembed_ocr_model_init(ocr_model_path.c_str(), n_threads);
-        if (!ocr_model_ctx) fprintf(stderr, "Warning: failed to load math OCR model '%s'\n", ocr_model_path.c_str());
-        if (ocr_model_ctx && ocr_max_tokens > 0) crispembed_ocr_model_set_max_tokens(ocr_model_ctx, ocr_max_tokens);
-        if (ocr_model_ctx && !ocr_prompt.empty() && !crispembed_ocr_model_set_prompt(ocr_model_ctx, ocr_prompt.c_str()))
-            fprintf(stderr, "Warning: --ocr-prompt ignored: OCR model '%s' runs a fixed task prompt\n",
-                    ocr_model_path.c_str());
+        if (batch_ocr) {
+            paddle = server_paddle::worker::open(ocr_model_path, n_threads, ocr_max_tokens, ocr_prompt);
+            if (!paddle) {
+                fprintf(stderr, "Paddle batch initialization failed. Check CRISPEMBED_PADDLE_BATCH=1, profiled "
+                                "PaddleOCR-VL model, 1..16 slots and generation limits.\n");
+                return 1;
+            }
+        } else {
+            ocr_model_ctx = crispembed_ocr_model_init(ocr_model_path.c_str(), n_threads);
+            if (!ocr_model_ctx)
+                fprintf(stderr, "Warning: failed to load math OCR model '%s'\n", ocr_model_path.c_str());
+            if (ocr_model_ctx && ocr_max_tokens > 0) crispembed_ocr_model_set_max_tokens(ocr_model_ctx, ocr_max_tokens);
+            if (ocr_model_ctx && !ocr_prompt.empty() &&
+                !crispembed_ocr_model_set_prompt(ocr_model_ctx, ocr_prompt.c_str()))
+                fprintf(stderr, "Warning: --ocr-prompt ignored: OCR model '%s' runs a fixed task prompt\n",
+                        ocr_model_path.c_str());
+        }
     }
 
     // ── General OCR Pipeline (text detection + recognition) ──
@@ -2384,7 +2404,7 @@ int main(int argc, char ** argv) {
     // Request:  {"image": "/path/to/formula.png"}
     // Response: {"latex": "\\frac{a}{b}", "len": 12, "ms": 450.2}
     auto ocr_model_handler = [&](const httplib::Request & req, httplib::Response & res) {
-        if (!ocr_model_ctx) {
+        if (!ocr_ready()) {
             res.status = 503;
             res.set_content("{\"error\": \"no OCR model loaded (use --ocr)\"}", "application/json");
             return;
@@ -2399,8 +2419,16 @@ int main(int argc, char ** argv) {
             return;
         }
 
-        int req_max_tokens = 0;
-        req_max_tokens = (int)json_extract_number(body, "max_tokens", req_max_tokens);
+        const double requested = json_extract_number(
+            body, "max_tokens",
+            paddle && core_json::json_find_key_value(body, "max_tokens") != std::string::npos ? -1 : 0);
+        if (paddle &&
+            (!std::isfinite(requested) || requested < 0 || requested > 8192 || std::floor(requested) != requested)) {
+            res.status = 400;
+            res.set_content("{\"error\":\"invalid Paddle max_tokens\"}", "application/json");
+            return;
+        }
+        const int req_max_tokens = int(requested);
         // Optional per-request instruction for prompt-following VLMs. It is
         // applied for this request only; the startup --ocr-prompt (or the
         // engine default) is restored afterwards so one client's instruction
@@ -2410,13 +2438,50 @@ int main(int argc, char ** argv) {
             std::vector<std::string> pv;
             if (json_extract_strings(body, "prompt", pv) > 0) req_prompt = pv.front();
         }
+        int req_priority = CRISPEMBED_PADDLE_BULK;
+        if (paddle && !server_paddle::parse_priority(body, req_priority)) {
+            res.status = 400;
+            res.set_content("{\"error\":\"invalid Paddle priority\"}", "application/json");
+            return;
+        }
 
-        std::lock_guard<server_load::counted_mutex> lock(ocr_model_mutex);
         const bool has_generation_params =
             core_json::json_find_key_value(body, "repetition_penalty") != std::string::npos ||
             core_json::json_find_key_value(body, "presence_penalty") != std::string::npos ||
             core_json::json_find_key_value(body, "frequency_penalty") != std::string::npos ||
             core_json::json_find_key_value(body, "no_repeat_ngram") != std::string::npos;
+        if (paddle) {
+            const auto t0 = std::chrono::steady_clock::now();
+            int w = 0, h = 0, ch = 0;
+            if (has_generation_params || json_extract_number(body, "temperature", 0) != 0 ||
+                !stbi_info(image_path.c_str(), &w, &h, &ch) || !server_paddle::valid_dimensions(w, h)) {
+                res.status = 400;
+                res.set_content("{\"error\":\"unsupported Paddle image or generation settings\"}", "application/json");
+                return;
+            }
+            server_paddle::pixels rgb(stbi_load(image_path.c_str(), &w, &h, &ch, 3), stbi_image_free);
+            const auto out = paddle->recognize(std::move(rgb), w, h, req_prompt, req_max_tokens,
+                                               req.is_connection_closed, req_priority);
+            if (out.error) {
+                res.status = out.code;
+                res.set_content("{\"error\":\"" + json_escape(out.error) + "\"}", "application/json");
+                return;
+            }
+            const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+            std::ostringstream js;
+            js << "{\"latex\":\"" << json_escape(out.text) << "\",\"len\":" << out.text.size()
+               << ",\"confidence\":" << std::fixed << std::setprecision(4) << out.confidence()
+               << ",\"token_confidences\":[";
+            for (size_t i = 0; i < out.scores.size(); ++i) js << (i ? "," : "") << out.scores[i];
+            js << "],\"crispembed\":{";
+            out.append_evidence(js);
+            js << "}";
+            if (!req_prompt.empty()) js << ",\"prompt_applied\":true";
+            js << ",\"ms\":" << std::setprecision(1) << ms << "}";
+            res.set_content(js.str(), "application/json");
+            return;
+        }
+        std::lock_guard<server_load::counted_mutex> lock(ocr_model_mutex);
         float previous_repetition = 0, previous_presence = 0, previous_frequency = 0;
         int previous_ngram = 0;
         if (has_generation_params) {
@@ -2511,9 +2576,8 @@ int main(int argc, char ** argv) {
     // (the official SDKs, LiteLLM, vLLM-style OCR tooling) send page images to a
     // CrispEmbed OCR model without an adapter. Exactly one base64 data-URL
     // image per request; the user text parts become the per-request prompt; see
-    // examples/server/openai_compat.h for what is rejected and why. The decode is
-    // the same crispembed_ocr_model_recognize call /ocr/model makes, with the same
-    // per-request prompt / max_tokens save-and-restore.
+    // examples/server/openai_compat.h for the request contract. Uses the same
+    // scalar model or owned Paddle request driver as /ocr/model.
     const bool openai_chat = core_env::on("CRISPEMBED_SERVER_OPENAI_CHAT");
     const std::string ocr_model_id = [&] {
         std::string n = ocr_model_path;
@@ -2531,11 +2595,22 @@ int main(int argc, char ** argv) {
                 res.set_content("{\"error\": {\"message\": \"" + json_escape(msg) + "\", \"type\": \"" + type + "\"}}",
                                 "application/json");
             };
-            if (!ocr_model_ctx) return fail(503, "no OCR model loaded (use --ocr)", "server_error");
+            if (!ocr_ready()) return fail(503, "no OCR model loaded (use --ocr)", "server_error");
             server_compat::chat_ocr_request cr;
             std::string err;
             if (!server_compat::parse_chat_ocr_request(req.body, cr, err))
                 return fail(400, err, "invalid_request_error");
+            int cr_priority = CRISPEMBED_PADDLE_BULK;
+            if (paddle && !server_paddle::parse_priority(req.body, cr_priority))
+                return fail(400, "invalid Paddle priority", "invalid_request_error");
+            if (paddle &&
+                (cr.max_tokens > 8192 || cr.prompt.size() > 4096 || cr.prompt.find('\0') != std::string::npos ||
+                 json_extract_number(req.body, "temperature", 0) != 0 ||
+                 json_extract_number(req.body, "presence_penalty", 0) != 0 ||
+                 json_extract_number(req.body, "frequency_penalty", 0) != 0 ||
+                 json_extract_number(req.body, "repetition_penalty", 1) != 1 ||
+                 server_compat::detail::has_field(req.body, "no_repeat_ngram")))
+                return fail(400, "unsupported Paddle generation settings", "invalid_request_error");
             std::string bytes;
             if (!server_compat::decode_data_url(cr.image_url, bytes, err, (size_t)max_image_bytes))
                 return fail(400, err, "invalid_request_error");
@@ -2543,48 +2618,73 @@ int main(int argc, char ** argv) {
             cr.image_url.shrink_to_fit();
 
             int w = 0, h = 0, ch = 0;
-            unsigned char * pixels = stbi_load_from_memory(reinterpret_cast<const stbi_uc *>(bytes.data()),
-                                                           (int)bytes.size(), &w, &h, &ch, 0);
+            const auto * encoded = reinterpret_cast<const stbi_uc *>(bytes.data());
+            if (bytes.size() > INT32_MAX ||
+                (paddle && (!stbi_info_from_memory(encoded, int(bytes.size()), &w, &h, &ch) ||
+                            !server_paddle::valid_dimensions(w, h))))
+                return fail(400, "unsupported image size or format", "invalid_request_error");
+            unsigned char * pixels = stbi_load_from_memory(encoded, int(bytes.size()), &w, &h, &ch, paddle ? 3 : 0);
             bytes.clear();
             bytes.shrink_to_fit();
             if (!pixels) return fail(400, "failed to decode image", "invalid_request_error");
             std::unique_ptr<unsigned char, void (*)(void *)> pixel_owner(pixels, stbi_image_free);
 
-            std::lock_guard<server_load::counted_mutex> lock(ocr_model_mutex);
-            const int previous_max_tokens = crispembed_ocr_model_get_max_tokens(ocr_model_ctx);
-            if (cr.max_tokens > 0) crispembed_ocr_model_set_max_tokens(ocr_model_ctx, cr.max_tokens);
-            int prompt_applied = -1;
-            if (!cr.prompt.empty()) prompt_applied = crispembed_ocr_model_set_prompt(ocr_model_ctx, cr.prompt.c_str());
-            struct restore_state {
-                void * ctx;
-                const std::string & dflt;
-                int previous_max_tokens;
-                bool prompt_active, max_tokens_active;
-                ~restore_state() {
-                    if (prompt_active) crispembed_ocr_model_set_prompt(ctx, dflt.empty() ? nullptr : dflt.c_str());
-                    if (max_tokens_active) crispembed_ocr_model_set_max_tokens(ctx, previous_max_tokens);
-                }
-            } restore{ ocr_model_ctx, ocr_prompt, previous_max_tokens, prompt_applied == 1, cr.max_tokens > 0 };
-            const int active_cap = crispembed_ocr_model_get_max_tokens(ocr_model_ctx);
-
+            std::string content;
+            server_paddle::result out;
+            int n_steps = 0, prompt_applied = -1;
+            float mean_conf = 0;
             auto t0 = std::chrono::steady_clock::now();
-            int out_len = 0;
-            const char * text = crispembed_ocr_model_recognize(ocr_model_ctx, pixels, w, h, ch, &out_len);
-            pixel_owner.reset();
-            if (!text) return fail(500, "recognition failed", "server_error");
-            const std::string content(text, out_len > 0 ? (size_t)out_len : std::strlen(text));
-            int n_steps = 0;
-            crispembed_ocr_model_confidences(ocr_model_ctx, &n_steps);
-            const float mean_conf = crispembed_ocr_model_mean_confidence(ocr_model_ctx);
+            server_compat::ocr_finish_evidence finish_evidence{};
+            if (paddle) {
+                out = paddle->recognize(std::move(pixel_owner), w, h, cr.prompt, cr.max_tokens,
+                                        req.is_connection_closed, cr_priority);
+                if (out.error) {
+                    if (out.code == 429 && svr.load_cfg.retry_after >= 0)
+                        res.set_header("Retry-After", std::to_string(svr.load_cfg.retry_after));
+                    return fail(out.code, out.error,
+                                out.code == 429  ? "rate_limit_error"
+                                : out.code < 500 ? "invalid_request_error"
+                                                 : "server_error");
+                }
+                content = std::move(out.text);
+                if (!cr.prompt.empty()) prompt_applied = 1;
+                mean_conf = out.confidence();
+                n_steps = int(out.ids.size());
+            } else {
+                std::lock_guard<server_load::counted_mutex> lock(ocr_model_mutex);
+                const int previous_max_tokens = crispembed_ocr_model_get_max_tokens(ocr_model_ctx);
+                if (cr.max_tokens > 0) crispembed_ocr_model_set_max_tokens(ocr_model_ctx, cr.max_tokens);
+                if (!cr.prompt.empty())
+                    prompt_applied = crispembed_ocr_model_set_prompt(ocr_model_ctx, cr.prompt.c_str());
+                struct restore_state {
+                    void * ctx;
+                    const std::string & dflt;
+                    int previous_max_tokens;
+                    bool prompt_active, max_tokens_active;
+                    ~restore_state() {
+                        if (prompt_active) crispembed_ocr_model_set_prompt(ctx, dflt.empty() ? nullptr : dflt.c_str());
+                        if (max_tokens_active) crispembed_ocr_model_set_max_tokens(ctx, previous_max_tokens);
+                    }
+                } restore{ ocr_model_ctx, ocr_prompt, previous_max_tokens, prompt_applied == 1, cr.max_tokens > 0 };
+                const int active_cap = crispembed_ocr_model_get_max_tokens(ocr_model_ctx);
+
+                t0 = std::chrono::steady_clock::now();
+                int out_len = 0;
+                const char * text = crispembed_ocr_model_recognize(ocr_model_ctx, pixels, w, h, ch, &out_len);
+                pixel_owner.reset();
+                if (!text) return fail(500, "recognition failed", "server_error");
+                content.assign(text, out_len > 0 ? (size_t)out_len : std::strlen(text));
+                crispembed_ocr_model_confidences(ocr_model_ctx, &n_steps);
+                mean_conf = crispembed_ocr_model_mean_confidence(ocr_model_ctx);
+                finish_evidence = server_compat::ocr_step_cap_finish(active_cap, n_steps);
+            }
             const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
 
             // completion_tokens = observed decode steps. The prompt's token count
             // (image patches + text) is not exposed by the OCR ABI, so it is
             // reported as 0 rather than estimated.
             server_load::record_usage(server_load::global(), -1, n_steps);
-            // "length" only when a cap was active and the decode used all of it;
-            // the OCR ABI does not report EOS separately.
-            const char * finish = (active_cap > 0 && n_steps >= active_cap) ? "length" : "stop";
+            const char * finish = paddle ? out.reason() : finish_evidence.reason;
             const uint64_t seq = chat_seq->fetch_add(1) + 1;
             const long long created = (long long)std::chrono::duration_cast<std::chrono::seconds>(
                                           std::chrono::system_clock::now().time_since_epoch())
@@ -2599,6 +2699,13 @@ int main(int argc, char ** argv) {
             js << ", \"usage\": {\"prompt_tokens\": 0, \"completion_tokens\": " << n_steps;
             js << ", \"total_tokens\": " << n_steps << "}";
             js << ", \"crispembed\": {\"confidence\": " << std::fixed << std::setprecision(4) << mean_conf;
+            if (paddle) {
+                js << ",";
+                out.append_evidence(js);
+            } else {
+                js << ", \"finish_reason_provenance\": \"" << finish_evidence.provenance << "\"";
+                js << ", \"eos_verified\": " << (finish_evidence.eos_verified ? "true" : "false");
+            }
             if (prompt_applied >= 0) js << ", \"prompt_applied\": " << (prompt_applied ? "true" : "false");
             js << ", \"ms\": " << std::setprecision(1) << ms << "}}";
             fprintf(stderr, "crispembed-server: /v1/chat/completions in %.1f ms (%d steps, %s)\n", ms, n_steps, finish);
@@ -2617,7 +2724,7 @@ int main(int argc, char ** argv) {
                    << "\", \"object\": \"model\", \"created\": 0, \"owned_by\": \"crispembed\"}";
                 first = false;
             };
-            if (ocr_model_ctx) entry(ocr_model_id);
+            if (ocr_ready()) entry(ocr_model_id);
             if (ctx) entry(model_name);
             js << "]}";
             res.set_content(js.str(), "application/json");
@@ -4452,9 +4559,21 @@ int main(int argc, char ** argv) {
         if (format == "pdf") ocr_render_set_pdfa(renderer, 1);
         ocr_render_begin(renderer);
 
+        const bool paddle_pages = paddle && !ocr_orch_ctx;
+        auto document_error = [&](int status, const std::string & error) {
+            ocr_render_free(renderer);
+            for (const auto & tf : temp_files) std::remove(tf.c_str());
+            res.status = status;
+            res.set_content("{\"error\":\"" + json_escape(error) + "\"}", "application/json");
+        };
         int total_regions = 0;
         for (size_t pi = 0; pi < page_paths.size(); pi++) {
             std::string page_source = page_paths[pi];
+            if (paddle_pages) {
+                int w, h, c;
+                if (!stbi_info(page_source.c_str(), &w, &h, &c) || !server_paddle::valid_dimensions(w, h))
+                    return document_error(400, "invalid Paddle document image");
+            }
             if (do_autorotate) {
                 int ow = 0, oh = 0, och = 0;
                 unsigned char * gray = stbi_load(page_source.c_str(), &ow, &oh, &och, 1);
@@ -4477,7 +4596,11 @@ int main(int argc, char ** argv) {
                 }
             }
             int w = 0, h = 0, ch = 0;
-            unsigned char * img = stbi_load(page_source.c_str(), &w, &h, &ch, 0);
+            unsigned char * img = stbi_load(page_source.c_str(), &w, &h, &ch, paddle_pages ? 3 : 0);
+            if (paddle_pages) {
+                if (!img) return document_error(400, "cannot decode Paddle document image");
+                ch = 3;
+            }
             if (!img) continue;
 
             // Optional dewarp (grayscale)
@@ -4505,6 +4628,8 @@ int main(int argc, char ** argv) {
             float mean_conf = 0;
             const crispembed_ocr_result * results = nullptr;
             std::string ocr_error;
+            server_paddle::result paddle_result;
+            crispembed_ocr_result paddle_region{};
 
             if (ocr_orch_ctx) {
                 std::lock_guard<server_load::counted_mutex> lock(ocr_orch_mutex);
@@ -4513,6 +4638,22 @@ int main(int argc, char ** argv) {
                 if (!full_text) {
                     const char * detail = crispembed_ocr_pipeline_last_error(ocr_orch_ctx);
                     ocr_error = detail && *detail ? detail : "OCR pipeline recognition failed";
+                }
+            } else if (paddle) {
+                paddle_result = paddle->recognize({ img, stbi_image_free }, w, h, "", 0, req.is_connection_closed);
+                img = nullptr;
+                if (paddle_result.error) return document_error(paddle_result.code, paddle_result.error);
+                if (!paddle_result.eos()) return document_error(500, "incomplete Paddle page");
+                if (!paddle_result.text.empty()) {
+                    paddle_region = { 0,
+                                      0,
+                                      float(w),
+                                      float(h),
+                                      paddle_result.confidence(),
+                                      paddle_result.text.c_str(),
+                                      int(paddle_result.text.size()) };
+                    results = &paddle_region;
+                    n_results = 1;
                 }
             } else if (ocr_model_ctx) {
                 std::lock_guard<server_load::counted_mutex> lock(ocr_model_mutex);
@@ -4529,13 +4670,7 @@ int main(int argc, char ** argv) {
             }
 
             stbi_image_free(img);
-            if (!ocr_error.empty()) {
-                ocr_render_free(renderer);
-                for (const auto & tf : temp_files) std::remove(tf.c_str());
-                res.status = 500;
-                res.set_content("{\"error\":\"" + json_escape(ocr_error) + "\"}", "application/json");
-                return;
-            }
+            if (!ocr_error.empty()) return document_error(500, ocr_error);
 
             // Build render page from results
             if (n_results > 0 && results) {
@@ -4606,7 +4741,8 @@ int main(int argc, char ** argv) {
         if (vit_ctx) js << ", \"vit\": true, \"vit_dim\": " << crispembed_vit_dim(vit_ctx);
         if (clip_text_ctx)
             js << ", \"clip_text\": true, \"clip_text_dim\": " << crispembed_clip_text_dim(clip_text_ctx);
-        if (ocr_model_ctx) js << ", \"ocr_model\": true, \"math_ocr\": true";
+        if (ocr_ready()) js << ", \"ocr_model\": true, \"math_ocr\": true";
+        if (paddle) paddle->append_health(js);
         if (ocr_pipeline_ctx) js << ", \"ocr_pipeline\": true";
         if (layout_ctx) js << ", \"layout\": true";
         if (text_det_ctx) js << ", \"text_detection\": true";
@@ -4652,7 +4788,8 @@ int main(int argc, char ** argv) {
         js << ",\"formulas\":" << (have_orch_caps && oc.formulas ? "true" : "false");
         js << ",\"batch\":true,\"markdown\":" << (ocr_orch_ctx ? "true" : "false") << "}";
         js << ",\"modules\":{";
-        js << "\"generic_ocr\":" << (ocr_model_ctx ? "true" : "false");
+        js << "\"generic_ocr\":" << (ocr_ready() ? "true" : "false");
+        if (paddle) js << ",\"paddle_batch\":" << (paddle->available() ? "true" : "false");
         js << ",\"dbnet_trocr\":" << (ocr_pipeline_ctx || ocr_orch_ctx ? "true" : "false");
         js << ",\"tesseract_lstm\":" << ((ocr_model_ctx || (have_orch_caps && oc.tables)) ? "true" : "false");
         js << ",\"layout_detector\":" << (layout_ctx || (have_orch_caps && oc.layout) ? "true" : "false");
@@ -4671,7 +4808,7 @@ int main(int argc, char ** argv) {
     });
 
     svr.Get("/health/ready", [&](const httplib::Request &, httplib::Response & res) {
-        const bool ready = systemone || moedern || ctx || face_det || vit_ctx || ocr_model_ctx || ocr_pipeline_ctx ||
+        const bool ready = systemone || moedern || ctx || face_det || vit_ctx || ocr_ready() || ocr_pipeline_ctx ||
                            ocr_orch_ctx || layout_ctx || text_det_ctx || ner_ctx || pix2struct_ctx;
         res.status = ready ? 200 : 503;
         res.set_content(ready ? "{\"status\":\"ready\"}" : "{\"status\":\"not_ready\"}", "application/json");
@@ -4700,7 +4837,7 @@ int main(int argc, char ** argv) {
     if (pix2struct_ctx)
         fprintf(stderr, "  POST /pix2struct/generate — {\"image\": \"doc.png\", \"max_tokens\": 256}\n");
     if (marker_ctx) fprintf(stderr, "  POST /ocr/marker      — {\"file\": \"doc.pdf\", \"format\": \"json\"}\n");
-    if (ocr_model_ctx) fprintf(stderr, "  POST /ocr/model       — {\"image\": \"formula.png\"}  (alias: /math/ocr)\n");
+    if (ocr_ready()) fprintf(stderr, "  POST /ocr/model       — {\"image\": \"formula.png\"}  (alias: /math/ocr)\n");
     if (ocr_pipeline_ctx)
         fprintf(stderr, "  POST /ocr             — {\"image\": \"document.png\"} (detect+recognize)\n");
     if (layout_ctx) fprintf(stderr, "  POST /layout/detect   — {\"image\": \"page.png\"}\n");
@@ -4769,7 +4906,7 @@ int main(int argc, char ** argv) {
     }
     if (ctx && crispembed_has_sparse(ctx))
         fprintf(stderr, "  POST /sparse          — {\"texts\": [\"...\"]}  (SPLADE/BGE-M3 term weights)\n");
-    if (openai_chat && ocr_model_ctx)
+    if (openai_chat && ocr_ready())
         fprintf(stderr, "  POST /v1/chat/completions — OpenAI-shaped OCR (one data-URL image per request)\n");
     if (svr.load_cfg.metrics) fprintf(stderr, "  GET  /metrics         — Prometheus load gauges\n");
     fprintf(stderr, "  GET  /health\n\n");

@@ -1,0 +1,14 @@
+{
+ "positions": 147,
+ "ref_floats": 19004160,
+ "cand_floats": 19004160,
+ "complete": true,
+ "final_cos_min": 0.9690255905829971,
+ "final_cos_mean": 0.9955618717103619,
+ "worst_position": 81,
+ "top1_agreement": 0.9931972789115646,
+ "top1_disagreements": [
+  102
+ ],
+ "max_abs": 5.362011432647705
+}

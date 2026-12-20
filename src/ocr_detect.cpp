@@ -191,6 +191,10 @@ bool load(context ** out, const char * path, int n_threads) {
     // computes on the GPU; Metal/CPU-only boxes keep the CPU default above.
     // OCR_DETECT_USE_GPU=0 forces CPU, =1 forces the GPU path (either kind);
     // unset = the per-kind default.
+    // Vulkan stays on the CPU default: on a discrete RTX A1000 via Vulkan
+    // (15 Dec 2026, DBNet ic15 + Tesseract deu, 13 benchmark pages) the GPU
+    // detector matched the CPU text (mean CER 0.197 both) but was slower
+    // (median 3.17 vs 2.69 s/page) and took 804 MB VRAM.
     bool force_cpu = (getenv("OCR_DETECT_FORCE_CPU") && atoi(getenv("OCR_DETECT_FORCE_CPU")));
     auto cuda_device_present = [] {
         for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
@@ -946,6 +950,7 @@ static std::vector<text_box> extract_boxes(const float * prob_map, int map_w, in
     std::vector<int> labels(map_w * map_h, 0);
     int next_label = 1;
     std::vector<int> stack;
+    std::vector<std::pair<int, int>> boundary;
 
     for (int y = 0; y < map_h; y++) {
         for (int x = 0; x < map_w; x++) {
@@ -963,6 +968,7 @@ static std::vector<text_box> extract_boxes(const float * prob_map, int map_w, in
                 float seed_sum = 0;
                 int seed_count = 0;
                 int min_x = x, max_x = x, min_y = y, max_y = y;
+                boundary.clear();
 
                 while (!stack.empty()) {
                     int cur = stack.back();
@@ -972,6 +978,13 @@ static std::vector<text_box> extract_boxes(const float * prob_map, int map_w, in
 
                     sum_prob += prob_map[cur];
                     count++;
+                    // Boundary pixels (a 4-neighbour outside the bitmap) carry
+                    // the component's convex hull, which is all minAreaRect
+                    // depends on.
+                    if (scoring == score_mode::fast &&
+                        (cx == 0 || cy == 0 || cx == map_w - 1 || cy == map_h - 1 || !binary[cur - 1] ||
+                         !binary[cur + 1] || !binary[cur - map_w] || !binary[cur + map_w]))
+                        boundary.push_back({ cx, cy });
                     if (!seed.empty() && seed[cur]) {
                         seed_sum += prob_map[cur];
                         seed_count++;
@@ -1014,39 +1027,27 @@ static std::vector<text_box> extract_boxes(const float * prob_map, int map_w, in
                 std::vector<std::pair<int, int>> contour;
                 if (scoring == score_mode::accurate) {
                     contour = trace_contour(binary.data(), map_w, map_h, labels.data(), label, min_x, min_y);
+                } else {
+                    // Fast mode skips the tracer but still needs the rotated
+                    // geometry: PaddleOCR DBPostProcess.boxes_from_bitmap runs
+                    // get_mini_boxes (cv2.minAreaRect) on every contour. With an
+                    // empty contour every box fell back to the axis-aligned
+                    // extent at angle 0, so a line tilted by 2.5 degrees was
+                    // cropped as a band through three or four lines (14 Dec 2026:
+                    // PP-OCRv6 tiny CER 0.651 on a 2.5-degree scan, 0.0012 on
+                    // the same page deskewed).
+                    // CRISPEMBED_OCR_DETECT_AXIS_BOXES=1 restores the old
+                    // axis-aligned boxes for A/B runs.
+                    static const bool axis_boxes = core_env::on("CRISPEMBED_OCR_DETECT_AXIS_BOXES");
+                    if (!axis_boxes) contour.swap(boundary);
                 }
 
-                // Score against probability map (polygon interior only)
-                // PaddleX's DBPostProcess fast score averages the probability
-                // map over the min-area box, including the background inside
-                // that box.  Averaging only positive component pixels makes
-                // native F16 maps over-emit small fragments near box_thresh.
-                float bbox_sum = 0.0f;
-                int bbox_count = 0;
-                for (int yy = min_y; yy <= max_y; ++yy) {
-                    for (int xx = min_x; xx <= max_x; ++xx) {
-                        bbox_sum += prob_map[xx + yy * map_w];
-                        ++bbox_count;
-                    }
-                }
-                float poly_score = scoring == score_mode::fast
-                                       ? (bbox_count ? bbox_sum / bbox_count : mean_score)
-                                       : score_polygon(prob_map, map_w, map_h, contour, min_x, min_y, max_x, max_y);
                 // A 4-connected component can have an isolated extreme pixel
                 // that the contour tracer cannot continue from (for example
                 // where a thin segmentation bridge meets a large blob). The
                 // component itself is still valid; use its axis-aligned
                 // extent and mean probability rather than discarding it.
                 const bool degenerate_contour = contour.size() < 3;
-                if (degenerate_contour) poly_score = mean_score;
-                if (poly_score > max_poly_score) max_poly_score = poly_score;
-                if (debug && area_pass_count <= 8)
-                    fprintf(stderr, "ocr_detect: component area=%d mean=%.4f contour=%zu poly=%.4f bbox=%dx%d\n", count,
-                            mean_score, contour.size(), poly_score, max_x - min_x + 1, max_y - min_y + 1);
-                if (poly_score < box_threshold) continue;
-
-                // Compute minimum-area rotated rectangle. Degenerate contours
-                // fall back to the connected component's bounding box.
                 min_rect mr;
                 if (degenerate_contour) {
                     mr.cx = (min_x + max_x) * 0.5f;
@@ -1057,6 +1058,43 @@ static std::vector<text_box> extract_boxes(const float * prob_map, int map_w, in
                 } else {
                     mr = min_area_rect(contour);
                 }
+
+                // Score against probability map.
+                // PaddleOCR DBPostProcess.box_score_fast averages the
+                // probability map inside the min-area box polygon, including
+                // the background inside that box. Averaging only positive
+                // component pixels makes native F16 maps over-emit small
+                // fragments near box_thresh. For an axis-aligned box this is
+                // the component's bounding box. score_undilated keeps its
+                // thresholded-pixel mean (see the seed note above).
+                float poly_score = mean_score;
+                if (scoring == score_mode::fast && !degenerate_contour && !score_undilated) {
+                    const float rad = mr.angle * 3.14159265f / 180.0f;
+                    const float ca = cosf(rad), sa = sinf(rad);
+                    const float hw = mr.w * 0.5f + 0.5f, hh = mr.h * 0.5f + 0.5f;
+                    const float ext_x = fabsf(ca) * hw + fabsf(sa) * hh, ext_y = fabsf(sa) * hw + fabsf(ca) * hh;
+                    const int x0 = std::max(0, (int)floorf(mr.cx - ext_x)),
+                              x1 = std::min(map_w - 1, (int)ceilf(mr.cx + ext_x));
+                    const int y0 = std::max(0, (int)floorf(mr.cy - ext_y)),
+                              y1 = std::min(map_h - 1, (int)ceilf(mr.cy + ext_y));
+                    double box_sum = 0.0;
+                    int box_count = 0;
+                    for (int yy = y0; yy <= y1; ++yy)
+                        for (int xx = x0; xx <= x1; ++xx) {
+                            const float dx = xx - mr.cx, dy = yy - mr.cy;
+                            if (fabsf(dx * ca + dy * sa) > hw || fabsf(-dx * sa + dy * ca) > hh) continue;
+                            box_sum += prob_map[xx + yy * map_w];
+                            ++box_count;
+                        }
+                    if (box_count) poly_score = (float)(box_sum / box_count);
+                } else if (scoring == score_mode::accurate && !degenerate_contour) {
+                    poly_score = score_polygon(prob_map, map_w, map_h, contour, min_x, min_y, max_x, max_y);
+                }
+                if (poly_score > max_poly_score) max_poly_score = poly_score;
+                if (debug && area_pass_count <= 8)
+                    fprintf(stderr, "ocr_detect: component area=%d mean=%.4f contour=%zu poly=%.4f bbox=%dx%d\n", count,
+                            mean_score, contour.size(), poly_score, max_x - min_x + 1, max_y - min_y + 1);
+                if (poly_score < box_threshold) continue;
 
                 // Apply unclip expansion
                 float bw = mr.w, bh = mr.h;
