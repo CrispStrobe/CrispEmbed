@@ -4,6 +4,49 @@
 
 ## Windows RTX A1000 OCR verification (20 December 2026)
 
+### Original-reference replays and regression coverage
+
+The [same-map replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50604916172)
+explains why the quantity header disappeared. The upright component at
+x=304–338 and y=155–183 scores 0.539030 in both native and original Paddle
+fast mode, below 0.60. The legacy component mean is 0.920003. Switching to
+axis boxes changed scoring as well as coordinates. This is a quality loss
+relative to the release even though the original Paddle decision agrees.
+
+`CRISPEMBED_PPOCRV6_ADAPTIVE_BOXES=1` opts into component scoring and
+inclusive pixel extents for near-axis components with at most two pixels
+of drift along the fitted edge. Larger tilts retain rotated scoring and
+geometry. On the archived probability map, replaying the rule with the
+stored angles predicts 42 retained components of 48. This prediction is
+separate from the [compiled receipt and tilted-line checks](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50661642818).
+Retain the default until the native result and a broader tilted/fragment
+panel support a change. Check the original Paddle detector forward separately.
+
+On Windows, the [long-line replay](tests/regression/README.md#pp-ocrv6-tiny-long-line)
+used the verified F32 recognizer and 16-tensor reference with the two
+`b8ba93a0e` desktop packages. Both A1000 backends decoded the German line
+exactly and reported all 13 comparisons. Minimum cosine was 0.999997 on
+CUDA and 0.999989 on Vulkan. Input maximum absolute error was 2.384e-7
+and both input norms were 330.51 on each backend. The old graph logs lack
+per-layer absolute errors. The test does not measure page detection.
+
+The regression manifest had 64 listed model files and 29 of 32 listed
+diff references on 20 December. Re-bake and verify missing original references
+for InternVL2-1B, Qwen2.5-VL-3B and PaddleOCR-VL 0.9B before counting those
+comparisons. The two H2OVL references are different checkpoints. LightOnOCR-2
+now checks the existing fox transcription. The driver accepts both generations
+of PP-OCRv6 stage logs and keeps the worst repeated cosine.
+
+The [Ovis replay](tests/regression/README.md#ovis-reference-replay) compared
+15 original and vLLM processor arrays exactly. Archived F16 plain-OCR
+outputs matched original IDs, text and stop IDs on 11/11 cases each for
+OvisOCR2 and OvisOCR3. Both OvisOCR3 arms exhausted the 1024-token budget
+on the two-column input. The [original Markdown run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50627437320)
+completed both authored cases at EOS 248046. Columns have 40.65% CER from
+reading order. Structure has 32.52% strict CER and 0% content CER ignoring
+only the table border. Heading, table header roles and figure coordinates
+still differ. Native Markdown replay and per-position logits remain open.
+
 ### Follow-up on the same device
 
 The v0.17.21 CUDA CLI selected CUDA0 for LightOnOCR-2 Q4_K with
@@ -38,8 +81,7 @@ This isolates the receipt
 regression to the rotated-box branch of shared [DB postprocessing](src/ocr_detect.cpp)
 introduced in [9fc251229](https://github.com/CrispStrobe/CrispEmbed/commit/9fc251229).
 The detector and postprocessing sources are unchanged between the candidate
-and `175ddf50a`. Compare the quantity component's polygon score against the
-0.60 cutoff, its fitted angle and the final crop corners. Retain tilted-line
+and `175ddf50a`. The same-map check above identifies the score change. Retain tilted-line
 coverage and the 3% threshold before considering any default change.
 
 With GPU detection and recognition explicitly requested, both Vulkan
@@ -122,7 +164,7 @@ completed on portable CPU builds.
 
 | Replay | Result | Remaining qualification |
 |---|---|---|
-| PP-OCRv6 Tiny | 15 scalar and 11 graph stages. The 732,036 logits had cosines 0.9999990 and 0.9999988, with maximum absolute errors 0.1089 and 0.1509. The three-line page had 0% CER and the missing-recognizer recovery returned exact text. | The receipt had 41 regions and 3.93% CER versus 42 regions and 2.21% CER in the previous replay. The existing protocol's 10% ceiling passed. The receipt exceeds the 3% promotion threshold. One quantity header disappeared. Locate the first detector or crop difference before changing the profile. [Hosted replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833) |
+| PP-OCRv6 Tiny | 15 scalar and 11 graph stages. The 732,036 logits had cosines 0.9999990 and 0.9999988, with maximum absolute errors 0.1089 and 0.1509. The three-line page had 0% CER and the missing-recognizer recovery returned exact text. | The receipt had 41 regions and 3.93% CER versus 42 regions and 2.21% CER in the previous replay. The existing protocol's 10% ceiling passed. The receipt exceeds the 3% promotion threshold. One quantity header disappeared. The same-map follow-up above isolates the score difference. [Hosted replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833) |
 | InternVL2-1B | 217 stages per precision arm on one matched form. All four F16/Q8_0 legacy/full erf arms matched the original 56 generated IDs. F16 worst stage cosine was approximately 0.999999. Q8_0 worst stage cosine was -0.0634 in legacy mode and 0.6800 with full precision mode. | The Q8_0 intermediate differences remain substantial despite the exact bounded decode. The run leaves the quality, port, publication and default flags false. [Hosted replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594478166) |
 
 ## Uzhi Luma 3.1 compact candidate — source audit
@@ -341,7 +383,7 @@ The corrected InternVL2 and GLM settings are on the audit branch.
 | InternVL2-1B Q8_0 / Q4_K | Both experimental-only for general page OCR. Corrected Q8_0 averaged 11.43% CER and the legacy Q4_K profile averaged 39.95% across six pages. | Q8_0 passed the English prose and table controls but exceeded 3% on the other four pages. Original F32 averaged 12.41%. [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
 | OvisOCR2 F16 | Qualified gated CPU profile at up to 1024 patches. Current native F16 CLI completed both original cutouts without repeated rows. | The 2048-patch mode remains experimental. Tested Q8 and Q4 recipes were rejected. [Profile](docs/ovisocr2.md) and [cutouts](tests/results/ovisocr2-original-crops-20261217.json) |
 | SmolDocling-256M Q8_0 | Lightweight DocTags candidate for clean pages. | Experimental-only for general page OCR. Both upstream and native repeated output on the degraded German fixture. [Audit](tests/results/vlm-runtime-audit-20261216.json) |
-| OvisOCR3 | Native diagnostic controls pass on the bounded reference lane. Two authored Markdown smoke pages, their gold and a structure-aware scorer are ready. | Plain OCR is experimental-only. Both upstream and native reached the cap at 52.36% CER on the two-column page. The document Markdown task still needs the original capture and native comparison. [Markdown task](docs/ovisocr3-document-task.md) [Handoff](docs/next-agent-handoff.md) |
+| OvisOCR3 | Native diagnostic controls pass on the bounded reference lane. Two authored Markdown smoke pages, their gold and a structure-aware scorer are ready. | Plain OCR is experimental-only. Both upstream and native reached the cap at 52.36% CER on the two-column page. The original Markdown smoke completed. Native Markdown comparison remains open. [Markdown task](docs/ovisocr3-document-task.md) [Handoff](docs/next-agent-handoff.md) |
 
 **20 December 2026 shared-panel update.** The [frozen six-page portable CPU panel](tests/results/vlm-runtime-panel-20261220.json) (source `b8ba93a0e`) reproduced all six earlier GLM-OCR scores exactly and added PaddleOCR-VL 1.8 F16, OvisOCR2 F16, MiniCPM-OCR F16/Q8_0, MinerU2.5-Pro-2604 F16 and LightOnOCR-2 Q4_K. PaddleOCR-VL 1.8 F16 is the clear general-page promotion candidate (mean CER 0.82%, max 2.27%, all pages <3%; original parity 5/5 fixtures and long-page greedy replay). GLM-OCR Q8_0 remains clean-page/table scoped (1.85% mean; form 3.54%, degraded 6.39% >3%). MiniCPM-OCR F16/Q8_0 matches on clean prose/forms/tables (means 1.32%/1.29%, max 5.36%/5.15%), fails only degraded on this panel, and is promotion-ready only for clean modern pages/crops; Q8_0 requires `CRISPEMBED_QWEN35_QUANT=1` (without it the CLI returns `OCR recognition failed`). MinerU2.5-Pro F16 (1.72% mean; degraded/form 4.74%/4.91%) needs layout/table gold and Q4 attribution. OvisOCR2's full-page fit fails forms/degraded (18.28% mean) and remains qualified only for its ≤1024-patch CPU crop profile. LightOnOCR-2 Q4_K (7.34% mean; clean pages 0.25–1.6%, degraded 13.2%, form 28% truncated at the 1024-token cap) needs a high-cap form protocol and broader evidence. Qwen3-VL-2B Q4_K, InternVL2-1B Q8_0/Q4_K, Unlimited-OCR-2, TeleOCR and OXR retain the limits and promotion blocks above; no runtime default, alias, published artifact or app pin changed.
 

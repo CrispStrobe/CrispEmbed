@@ -47,8 +47,10 @@ def head_ok(url: str) -> tuple[bool, int]:
 
 
 def main() -> int:
-    manifest = json.loads(MANIFEST.read_text())
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     failures = 0
+    references = 0
+    unverified = []
     for m in manifest["models"]:
         g = m["gguf"]
         url = resolve_url(g["repo"], g["file"], g.get("revision", "main"))
@@ -58,13 +60,20 @@ def main() -> int:
             failures += 1
         diff = m.get("diff")
         if diff:
+            references += 1
             r = diff["ref"]
-            rurl = resolve_url(r["repo"], r["file"], r.get("revision", "main"))
+            rurl = resolve_url(r["repo"], r["file"], r.get("revision", g.get("revision", "main")))
             rok, rcode = head_ok(rurl)
-            tag = "OK " if rok else "note"
+            accessible = rok and rcode not in (401, 403)
+            if not accessible:
+                unverified.append(m["name"])
+            tag = "OK " if accessible else "note"
             print(f"[{tag}] {m['name']} diff-ref {r['repo']}/{r['file']} ({rcode})"
-                  + ("" if rok else "  — diff check not enabled until this ref is uploaded"))
+                  + ("" if accessible else "  — reference availability unconfirmed"))
     print(f"\n=== preflight: {failures} required artifact(s) missing ===")
+    print(f"Diff references reachable: {references - len(unverified)}/{references}")
+    if unverified:
+        print("Unverified diff references: " + ", ".join(unverified))
     return 1 if failures else 0
 
 

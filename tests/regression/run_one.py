@@ -76,18 +76,24 @@ def build_dir() -> Path:
 def crispembed_bin() -> Path:
     if os.environ.get("CRISPEMBED_BIN"):
         return Path(os.environ["CRISPEMBED_BIN"])
-    b = build_dir() / "crispembed"
-    if not b.exists():
-        b = build_dir() / "bin" / "crispembed"
-    return b
+    return _binary_path(build_dir(), "crispembed")
+
+
+def _binary_path(directory: Path, name: str) -> Path:
+    names = [name]
+    if os.name == "nt" and not name.lower().endswith(".exe"):
+        names.insert(0, name + ".exe")
+    for folder in (directory, directory / "bin"):
+        for filename in names:
+            candidate = folder / filename
+            if candidate.is_file():
+                return candidate
+    return directory / names[0]
 
 
 def diff_bin(binary_name: str) -> Path:
     d = Path(os.environ.get("DIFF_BIN_DIR", str(build_dir())))
-    p = d / binary_name
-    if not p.exists():
-        p = d / "bin" / binary_name
-    return p
+    return _binary_path(d, binary_name)
 
 
 def hf_download(repo: str, file_in_repo: str, revision: str, dest_dir: Path,
@@ -260,7 +266,7 @@ def run_ocr(bin_path: Path, gguf: Path, image: Path, extra_args: list[str],
     # OCR may emit arbitrary model-derived bytes for an invalid/untrained
     # character sequence.  The regression guard must inspect that output and
     # report it, rather than crashing while decoding the child pipe as UTF-8.
-    proc = subprocess.run(cmd, capture_output=True, text=True, errors="replace",
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                           check=False, timeout=timeout)
     if proc.returncode != 0:
         die(f"crispembed --ocr exited {proc.returncode}\n"
@@ -280,8 +286,10 @@ def run_ocr(bin_path: Path, gguf: Path, image: Path, extra_args: list[str],
 _ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 _DIFF_PATTERNS = [
-    # PP-OCRv6 native activation harness: "[ppocrv6-diff] stage cos=…".
-    re.compile(r"^\s*\[ppocrv6-diff\]\s+(\S+)\s+cos=([-+0-9.eE]+)"),
+    # Keep both the legacy scalar lines and current crispembed_diff output.
+    re.compile(r"^\s*\[ppocrv6-diff\]\s+(\S+)\s+(?:n=\d+\s+)?cos(?:_min)?=([-+0-9.eE]+)\b"),
+    # Preserve graph tap identities, including both backbone layout probes.
+    re.compile(r"^\s*\[ppocrv6-graph-diff\]\s+(.+?)\s+cos=([-+0-9.eE]+)\b"),
     # got-ocr "stage: cos_min=…" AND hat/pan/tbsrn "output   cos_min=…" (the colon
     # is optional — the SR binaries pad the name with spaces, no colon).
     re.compile(r"^\s*([^\s:]+):?\s+cos(?:_min)?=([-+0-9.eE]+)\s+max_abs="),
@@ -318,7 +326,9 @@ def parse_diff_stdout(stdout: str) -> dict[str, float]:
             m = pat.match(line)
             if m:
                 try:
-                    stages[m.group(1)] = float(m.group(2))
+                    name, value = m.group(1), float(m.group(2))
+                    # A later clean invocation must not hide an earlier mismatch.
+                    stages[name] = min(stages.get(name, value), value)
                 except ValueError:
                     pass
                 matched = True
@@ -365,16 +375,16 @@ def run_diff(diff_binary: Path, gguf: Path, ref: Path,
     # PP-OCRv6's native diff harness takes MODEL + IMAGE and receives the
     # Python activation fixture through PPOCRV6_REF; other diff binaries use
     # the conventional MODEL + REF argv shape.
-    if diff_binary.name == "test-ppocrv6-rec":
+    if diff_binary.stem == "test-ppocrv6-rec":
         cmd = [str(diff_binary), str(gguf), *extra_args]
     else:
         cmd = [str(diff_binary), str(gguf), str(ref), *extra_args]
     env = dict(os.environ)
-    if diff_binary.name == "test-ppocrv6-rec":
+    if diff_binary.stem == "test-ppocrv6-rec":
         env["PPOCRV6_REF"] = str(ref)
     env.setdefault("DYLD_LIBRARY_PATH", str(diff_binary.parent))
     env.setdefault("LD_LIBRARY_PATH", str(diff_binary.parent))
-    proc = subprocess.run(cmd, capture_output=True, text=True,
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                           check=False, timeout=timeout, env=env)
     # Parse the per-stage cosines BEFORE reacting to the exit code. A
     # teardown/atexit crash (common on CUDA: the GPU device is freed by a C++
@@ -383,6 +393,8 @@ def run_diff(diff_binary: Path, gguf: Path, ref: Path,
     # forward. If we parsed complete stage lines, judge by them and only WARN on
     # the signal; die only when the process crashed before producing any output.
     stages = parse_diff_stdout(proc.stdout + "\n" + proc.stderr)
+    if proc.returncode > 0:
+        die(f"diff harness failed with exit {proc.returncode}\n  stderr tail: {proc.stderr[-400:]}")
     if proc.returncode < 0:
         if stages:
             print(f"[warn] diff harness exited on signal {-proc.returncode} "

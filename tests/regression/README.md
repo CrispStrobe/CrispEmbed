@@ -205,3 +205,41 @@ The full GPU portfolio (all models, larger images, timing) runs on Kaggle:
   a silent upstream change doesn't masquerade as a code regression. Our own
   repos may use `"main"` when we want to test current code against current
   shipped weights.
+
+## PP-OCRv6 Tiny long line
+
+Use the [F32 recognizer](https://huggingface.co/cstr/PP-OCRv6_tiny_rec-GGUF/tree/048985e2a4d59ba3cb3387c7b6580a6e8d11886d)
+and `tiny-corrected-reference.gguf` from the
+[original capture](https://github.com/CrispStrobe/CrispEmbed/actions/runs/47003895940/artifacts/15670339015)
+or the [retained replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833/artifacts/17355852608).
+The long-line activations use the corrected asymmetric strides. The fox
+references correspond to a different input. Keep the two fixtures separate.
+
+```sh
+python tests/regression/ppocrv6_line_diff.py "$CLI" "$F32_REC" "$LINE_REF" --backend cuda --out run-cuda
+python tests/regression/ppocrv6_line_diff.py "$CLI_VK" "$F32_REC" "$LINE_REF" --backend vulkan --out run-vulkan
+```
+
+Use a new output directory per run. The check hashes the three inputs,
+requires graph placement, all 13 named reports with cosine at least 0.999
+and exact text. Inspect stderr for input magnitudes and absolute error.
+Graph reports include multiple views of the same layer. For complete raw
+tensor and final logit comparisons use the [hosted qualification](../../tools/ci-heavy/ppocrv6_qualification.py).
+
+## Ovis reference replay
+
+Use the three ZIPs in [qwen35-ovisocr2](https://huggingface.co/datasets/cstr/crispembed-regression-fixtures/tree/3528982465132c835ea0fc7c0b8b4b90ea99ecae/qwen35-ovisocr2)
+with their subdirectories preserved. Extract the two capture JSON files
+from [the original Markdown run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50627437320/artifacts/17372276098)
+under `ovisocr3-markdown-hf-smoke/{columns,structure}/capture.json`.
+
+```sh
+python tools/ovis_reference_replay.py qwen35-ovisocr2 ovisocr3-markdown-hf-smoke
+```
+
+The offline NumPy check verifies archive and capture hashes, compares
+processor arrays with the vLLM worker, and checks original versus native
+plain OCR from the paired F16 reports. The separate Markdown scores retain
+strict parsing alongside a diagnostic view that ignores only an opening
+table tag's sole border attribute with value 1. Matching token IDs can
+include shared truncation. Inspect both stop IDs and quality metrics.

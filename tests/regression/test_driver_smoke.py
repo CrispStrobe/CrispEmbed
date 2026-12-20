@@ -94,6 +94,43 @@ class TestManifest(unittest.TestCase):
 
 
 class TestDiffParser(unittest.TestCase):
+    def test_ppocrv6_current_scalar_and_graph(self):
+        stages = run_one.parse_diff_stdout("""
+[ppocrv6-diff] ppocrv6.input n=122688 cos_min=1.000000 cos_global=1.000000 max_abs=1.192e-07 PASS
+[ppocrv6-diff] ppocrv6.logits n=732036 cos_min=0.950000 cos_global=0.999999 max_abs=0.1089 FAIL
+[ppocrv6-diff] ppocrv6.logits cos=0.999999 PASS
+[ppocrv6-graph-diff] backbone raw-as-ppocrv6.stage4 cos=0.999998 global=0.999998 PASS
+[ppocrv6-graph-diff] backbone as ppocrv6.stage4 cos=0.999999 global=0.999999 PASS
+""")
+        self.assertEqual(stages, {"ppocrv6.input": 1.0, "ppocrv6.logits": 0.95,
+                                  "backbone raw-as-ppocrv6.stage4": 0.999998,
+                                  "backbone as ppocrv6.stage4": 0.999999})
+
+    def test_line_diff_requires_all_taps_placement_and_exact_text(self):
+        import ppocrv6_line_diff as line
+        log = "persistent GGML graph ready (CUDA0, logits, 6906x106x1)\n"
+        log += "\n".join(f"[ppocrv6-graph-diff] {tap} cos=1.0 global=1.0 PASS" for tap in line.TAPS)
+        self.assertEqual(len(line.validate(log, "abc", "abc", "cuda")), 13)
+        for bad in (log.replace("CUDA0", "CPU"), log.replace("staged-input", "another"),
+                    log.replace("cos=1.0", "cos=0.1"), log.replace("PASS", "FAIL")):
+            with self.assertRaises(ValueError):
+                line.validate(bad, "abc", "abc", "cuda")
+        with self.assertRaises(ValueError):
+            line.validate(log, "abc", "abd", "cuda")
+
+    def test_windows_ppocrv6_reference_wiring(self):
+        from unittest.mock import patch
+        from subprocess import CompletedProcess
+        exe = Path("test-ppocrv6-rec.exe")
+        with patch.object(Path, "exists", return_value=True), patch.object(run_one.subprocess, "run") as call:
+            call.return_value = CompletedProcess([], 0, "", "[ppocrv6-diff] stage cos=1.0")
+            run_one.run_diff(exe, Path("model"), Path("ref"), ["page"])
+            self.assertEqual(call.call_args.args[0], [str(exe), "model", "page"])
+            self.assertEqual(call.call_args.kwargs["env"]["PPOCRV6_REF"], "ref")
+            call.return_value = CompletedProcess([], 2, "", "[ppocrv6-diff] stage cos=1.0")
+            with self.assertRaises(SystemExit), patch("sys.stderr"):
+                run_one.run_diff(exe, Path("model"), Path("ref"), ["page"])
+
     def test_parse(self):
         stages = run_one.parse_diff_stdout(CANNED_DIFF)
         self.assertEqual(stages["vis_layer_0"], 0.999966)

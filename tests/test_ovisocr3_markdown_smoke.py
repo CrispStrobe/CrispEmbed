@@ -50,6 +50,18 @@ class MarkdownSmokeTest(unittest.TestCase):
         self.assertTrue(result["figures"]["exact"])
         self.assertGreater(result["figures"]["items"][0]["iou"], 0.99)
 
+    def test_presentation_view_keeps_strict_results_and_structural_mismatches(self):
+        for border in ("1", '"1"', "'1'"):
+            text = MARKDOWN.replace("<table>", f"<table border={border}>").replace("<th", "<td").replace("</th", "</td")
+            raw = capture(STRUCTURE, text)
+            self.assertIn("unsupported HTML attributes", score(STRUCTURE, raw)["parse_errors"])
+            view = score(STRUCTURE, raw, presentation_only=True)
+            self.assertTrue(view["content"]["exact"])
+            self.assertFalse(view["tables_exact"])
+            self.assertEqual(raw["raw_markdown"], text)
+        bad = MARKDOWN.replace("<table>", '<table border=1 style="display:none">')
+        self.assertTrue(score(STRUCTURE, capture(STRUCTURE, bad), presentation_only=True)["parse_errors"])
+
     def test_table_span_change_and_length_stop_do_not_hide(self):
         modified = MARKDOWN.replace('<th colspan="2">', "<th>")
         row = score(STRUCTURE, capture(STRUCTURE, modified, finish_reason="length", token_ids=[123]))
