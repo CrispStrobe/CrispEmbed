@@ -1597,14 +1597,12 @@ static const ModelEntry k_registry[] = {
     { "smoldocling", "smoldocling-q8_0.gguf",
       "https://huggingface.co/cstr/smoldocling-GGUF/resolve/main/smoldocling-q8_0.gguf",
       "SmolDocling-256M Q8_0 DocTags (experimental-only for general page OCR; can repeat on degraded scans)", "261 MB",
-      "apache-2.0",
-      "https://huggingface.co/ds4sd/SmolDocling-256M-preview" },
+      "apache-2.0", "https://huggingface.co/ds4sd/SmolDocling-256M-preview" },
 
     { "qwen3vl-2b", "qwen3-vl-2b-q4_k.gguf",
       "https://huggingface.co/cstr/qwen3-vl-2b-crispembed-gguf/resolve/main/qwen3-vl-2b-q4_k.gguf",
       "Qwen3-VL-2B Q4_K (experimental-only for general page OCR; forms, degraded scans and tables exceeded 3% CER)",
-      "1590 MB", "apache-2.0",
-      "https://huggingface.co/cstr/qwen3-vl-2b-crispembed-gguf" },
+      "1590 MB", "apache-2.0", "https://huggingface.co/cstr/qwen3-vl-2b-crispembed-gguf" },
 
     { "german-ocr-3.1", "german-ocr-3.1-q4_k.gguf",
       "https://huggingface.co/cstr/german-ocr-3.1-crispembed-GGUF/resolve/main/german-ocr-3.1-q4_k.gguf",
@@ -1649,14 +1647,12 @@ static const ModelEntry k_registry[] = {
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1/"
       "internvl2-1b-q8_0.gguf",
       "InternVL2-1B Q8_0 (experimental-only for general page OCR; 11.43% mean CER on the six-page panel)", "1005 MB",
-      "mit",
-      "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF" },
+      "mit", "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF" },
 
     { "internvl2-1b-q4_k", "internvl2-1b-q4_k.gguf",
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/main/internvl2-1b-q4_k.gguf",
       "InternVL2-1B Q4_K (experimental-only for general page OCR; 39.95% mean CER with the legacy runtime settings)",
-      "758 MB", "mit",
-      "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF" },
+      "758 MB", "mit", "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF" },
 
     { "glm-ocr", "glm-ocr-q8_0.gguf",
       "https://huggingface.co/cstr/glm-ocr-crispembed-GGUF/resolve/main/glm-ocr-q8_0.gguf",
@@ -1759,8 +1755,8 @@ static const ModelEntry k_registry[] = {
       "530 MB", "tongyi-qianwen-research", "https://huggingface.co/cstr/got-ocr2-crispembed-GGUF" },
     { "ovisocr2-f16", "ovisocr2-f16.gguf",
       "https://huggingface.co/cstr/OvisOCR2-GGUF/resolve/b7229e46f31bcf342d0999966bae8a03bf02bb07/ovisocr2-f16.gguf",
-      "OvisOCR2 F16 (gated CPU crops up to 1024 patches; experimental-only for full-page OCR)", "1.717 GB", "apache-2.0",
-      "https://huggingface.co/cstr/OvisOCR2-GGUF" },
+      "OvisOCR2 F16 (gated CPU crops up to 1024 patches; experimental-only for full-page OCR)", "1.717 GB",
+      "apache-2.0", "https://huggingface.co/cstr/OvisOCR2-GGUF" },
     // TeleOCR: vision tower derives from Qwen2.5-VL-3B-Instruct, so the Qwen RESEARCH
     // LICENSE (non-commercial) governs these weights despite the upstream card's
     // apache-2.0 tag (tests/results/licenses/qwen-vision-lineage.json). The engine also
@@ -2069,8 +2065,7 @@ static const ModelEntry k_registry[] = {
     { "paddleocr-vl-1.8", "paddleocr-vl-1.8-f16.gguf",
       "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF/resolve/b922e8c1af97c449479d30786096c5d1362b0c13/"
       "paddleocr-vl-1.8-f16.gguf",
-      "PaddleOCR-VL 1.8 F16 (recommended CPU page OCR; all six reference pages below 3% CER)", "2.39 GB",
-      "apache-2.0",
+      "PaddleOCR-VL 1.8 F16 (recommended CPU page OCR; all six reference pages below 3% CER)", "2.39 GB", "apache-2.0",
       "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF" },
 
     // General-purpose masked encoder; raw features + tied LM head, no trained
@@ -2223,8 +2218,7 @@ static const ModelEntry k_registry[] = {
     { "lightonocr", "lightonocr-1b-q4_k.gguf",
       "https://huggingface.co/cstr/lightonocr-GGUF/resolve/main/lightonocr-1b-q4_k.gguf",
       "LightOnOCR-2-1B Q4_K (clean pages and tables; experimental-only for degraded scans and form completion)",
-      "655 MB", "apache-2.0",
-      "https://huggingface.co/cstr/lightonocr-GGUF" },
+      "655 MB", "apache-2.0", "https://huggingface.co/cstr/lightonocr-GGUF" },
 
     // Tesseract LSTM line OCR — lightweight multilingual (from tessdata_best)
     { "tesseract-eng", "tesseract-eng-q8_0.gguf",
