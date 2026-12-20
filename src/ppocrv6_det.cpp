@@ -32,6 +32,11 @@ namespace ppocrv6_det {
 using core_cpu::conv2d_cpu;
 using core_cpu::to_f32;
 
+static ocr_detect::score_mode box_scoring() {
+    return core_env::on("CRISPEMBED_PPOCRV6_ADAPTIVE_BOXES") ? ocr_detect::score_mode::fast_adaptive
+                                                            : ocr_detect::score_mode::fast;
+}
+
 struct conv {
     ggml_tensor *w = nullptr, *b = nullptr;
     mutable std::vector<float> wf, bf;
@@ -1193,7 +1198,7 @@ static std::vector<box> detect_raw_impl(context * c, const uint8_t * px, int w, 
         c->last_h = H;
         c->last_w = W;
         auto native_boxes = ocr_detect::postprocess_probability_map(x.data(), H, W, threshold, 0.60f, 1.4f, 1, 1.0f,
-                                                                    1.0f, 0, 3000, ocr_detect::score_mode::fast);
+                                                                    1.0f, 0, 3000, box_scoring());
         std::vector<box> out;
         out.reserve(native_boxes.size());
         for (const auto & b : native_boxes) {
@@ -1284,7 +1289,7 @@ static std::vector<box> detect_raw_impl(context * c, const uint8_t * px, int w, 
         // Calibrate the DB box score while retaining the official 0.2 bitmap
         // threshold; this restores region counts without changing logits.
         auto native_boxes = ocr_detect::postprocess_probability_map(y.data(), oh, ow, threshold, 0.60f, 1.4f, 1, 1.0f,
-                                                                    1.0f, 0, 3000, ocr_detect::score_mode::fast);
+                                                                    1.0f, 0, 3000, box_scoring());
         std::vector<box> out;
         out.reserve(native_boxes.size());
         for (const auto & b : native_boxes) {
@@ -1400,7 +1405,7 @@ static std::vector<box> detect_raw_impl(context * c, const uint8_t * px, int w, 
     // See the medium path above: use the calibrated DB box score for the
     // compact model's native probability map.
     auto native_boxes = ocr_detect::postprocess_probability_map(y.data(), oh, ow, threshold, 0.60f, 1.4f, 1, 1.0f, 1.0f,
-                                                                0, 3000, ocr_detect::score_mode::fast);
+                                                                0, 3000, box_scoring());
     std::vector<box> out;
     out.reserve(native_boxes.size());
     for (const auto & b : native_boxes) {

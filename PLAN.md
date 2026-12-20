@@ -4,6 +4,56 @@
 
 ## Windows RTX A1000 OCR verification (20 December 2026)
 
+### Follow-up on the same device
+
+The v0.17.21 CUDA CLI selected CUDA0 for LightOnOCR-2 Q4_K with
+`CRISPEMBED_LIGHTONOCR_GPU=1`. The [pinned model](tools/ci-heavy/compact_ocr_smoke.py)
+read `fox.png` exactly after NFC and whitespace normalization (0% CER,
+1,141 MiB peak sampled device memory). The raw text included a line break.
+LightOnOCR Vulkan and document-level comparisons remain open.
+
+On the Commons receipt, both Windows Vulkan packages ran with CPU detection
+and recognition forced, two threads, the same Tiny weights and the same PNG.
+CER below ignores case and collapses whitespace.
+
+| CrispEmbed / ggml | Detector boxes | Results | Mean confidence | CER |
+|---|---:|---:|---:|---:|
+| v0.17.21 / `3a27b6c6` | 42 | 42 | 0.94 | 2.21% |
+| `b8ba93a0e` / `78f79429`, artifact 17357575991 | 41 | 41 | 0.81 | 3.93% |
+
+The release CPU and forced CUDA runs produced byte-identical stdout,
+including the incorrect quantity header `2ty`. The candidate omitted that
+line. The candidate CUDA package (verified artifact 17360488063) used CUDA0
+for detection and fused recognition, with CPU reference fallback for some
+crops. Its stdout matched candidate CPU byte for byte. Disabling deskew
+also left the CPU result unchanged. With `CRISPEMBED_PPOCRV6_DET_GRAPH_COMPARE=1`,
+the candidate graph and scalar paths matched 41/41 boxes (minimum IoU
+0.999997, probability map cosine 0.999999999, norms 193.446 and 193.447).
+
+Changing only `CRISPEMBED_OCR_DETECT_AXIS_BOXES=1` on candidate CPU restored
+42 boxes, 2.21% CER and the exact release stdout. Candidate CUDA with the
+same switch also returned 42 boxes and 2.21% CER (405 MiB sampled peak).
+Its only output difference from CPU was `Subtotal` versus `subtotal`.
+This isolates the receipt
+regression to the rotated-box branch of shared [DB postprocessing](src/ocr_detect.cpp)
+introduced in [9fc251229](https://github.com/CrispStrobe/CrispEmbed/commit/9fc251229).
+The detector and postprocessing sources are unchanged between the candidate
+and `175ddf50a`. Compare the quantity component's polygon score against the
+0.60 cutoff, its fitted angle and the final crop corners. Retain tilted-line
+coverage and the 3% threshold before considering any default change.
+
+With GPU detection and recognition explicitly requested, both Vulkan
+packages selected the A1000 and logged a 512 × 640 detector graph. Neither
+returned text within its deadline (60 s release, 85 s candidate). The last
+message alone does not identify a failing operation. On the candidate,
+`CRISPEMBED_PPOCRV6_DET_GPU=0` with `CRISPEMBED_PPOCRV6_ONESHOT_GPU=1`
+completed in 55.52 s with CPU detection and fused Vulkan0 recognition.
+Stdout matched the candidate CPU run byte for byte, including the missing
+header. The CLI exited successfully but the quality check failed.
+CrispSorter consumption of the candidate remains unverified.
+
+### Earlier checks
+
 The Windows v0.17.21 standalone CUDA and Vulkan packages, release source
 `e93b58b89` and ggml `3a27b6c6`, were exercised sequentially on an NVIDIA
 RTX A1000 Laptop GPU with 4,096 MiB VRAM and driver 610.60. The pinned Tiny
