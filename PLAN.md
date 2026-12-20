@@ -36,11 +36,21 @@ quantization-loss and performance-evidence gaps. Acceptance gates: native CER wi
 (and 5% relative where meaningful) of F16 with `crispembed-diff` attribution, and
 all captured stages at cosine >= 0.97. Compact receipts stay in
 `tests/results/vlm-gap-closure-20261220/`; full raw dumps remain in hosted
-Kaggle/Colab/GitHub artifacts with hashes in the receipts. Initial actions:
-hosted Qwen3-VL fine-stage run (workflow run 50628763290), a hosted Kaggle T4 CUDA
-panel for GLM-OCR, PaddleOCR-VL, OvisOCR2 and LightOnOCR-2, and a reusable
-`tools/vlm_gap_closure/panel_runner.py` with pinned manifest. No default, alias,
-published artifact, quantizer policy or app pin changes.
+Kaggle/Colab/GitHub artifacts with hashes in the receipts. Completed in this pass: a Hub-verified 25-entry
+`tools/vlm_gap_closure/` manifest and panel runner; complete CUDA-T4 and Vulkan-T4
+six-page panels for GLM-OCR, PaddleOCR-VL, OvisOCR2 and LightOnOCR-2 (all 24 runs
+rc 0, CER matching CPU except one PaddleOCR Kafka char on CUDA); Qwen3-VL
+fine-stage diff (398 stages/image: fox control all stages >=0.97, strict 92
+failures; alpha/omega pre-resize mismatch explained separately); and the real
+Transformers-hooked LightOnOCR-2 degraded-page diff with opt-in
+`CRISPEMBED_LIGHTONOCR2_HF_PARITY=1` (legacy 16.29% CER -> parity 4.33% vs
+upstream 3.51%; Q4_K parity 5.77%, relative loss 33.26% rejected; final
+norm/logits stage parity remains open). Raw LightOnOCR-2 reference/F16 dumps are
+retained in a private Kaggle dataset with SHA-256 manifests. Remaining work:
+other models' six-page backend panels and all-stage/quant receipts, warm timing
+and peak-memory capture, MiniCPM/GLM/Unlimited stage and GPU paths, and local
+Metal-M1/RTX-A1000 measurements. No default, alias, published artifact, quantizer
+policy or app pin changed.
 
 ## Document-VLM pipeline follow-ups and stage-diff audit — 20 December 2026
 

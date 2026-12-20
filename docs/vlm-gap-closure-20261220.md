@@ -190,3 +190,21 @@ metrics and stage summaries. Tools live under `tools/vlm_gap_closure/` and
 5. **Performance closure**: cold/warm seconds/page, memory, token throughput for
    every model/precision/backend; record actual RTX measurements only when the
    local Windows notebook is available.
+## Remaining queue after this pass
+
+- LightOnOCR-2: opt-in HF parity gate closes degraded quality delta but not the
+  strict stage gate (`llm_final_norm` 0.9177, `logits_step0` 0.9520); need
+  higher-precision/reference outlier attribution, parity-arm six-page and GPU
+  matrix, and owner decision before any default/profile change. Q4_K parity is
+  rejected by relative CER loss and stage failures.
+- Qwen3-VL: fox fine stages pass the 0.97 gate but 92 strict failures remain;
+  alpha/omega's pre-stage resize mismatch causes 277/290 <0.97 stages. Matched
+  input attribution for the real panel failures (form/table/German/Kafka) is
+  still required.
+- Full six-page CUDA/Vulkan/Metal panel and stage coverage for the other five
+  models (MiniCPM, MinerU, InternVL2, Unlimited-OCR-2, plus GLM/MiniCPM GPU/CPU
+  stage arms), quant-loss panels for Q8/Q4 variants, warm in-process timings and
+  peak RSS/VRAM capture, MiniCPM standard-op GPU graph, GLM Metal precision fix,
+  Qwen Vulkan unsupported-weight fallback, and PaddleOCR-VL all-stage six-page
+  parity remain open. Metal-M1 and RTX-A1000 measurements require local
+  hardware and are deferred.
