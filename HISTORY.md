@@ -1,3 +1,26 @@
+## 20 December 2026 — document-VLM six-page panel and promotion triage
+
+Hosted portable Kaggle CPU kernels at source `b8ba93a0e` (`GGML_NATIVE=OFF`,
+`CRISPEMBED_NATIVE=OFF`, 4 threads, 1024-token cap) ran the frozen six-page
+VLM panel with exact model revisions and SHA-256 verification; the GLM-OCR
+Q8_0 control reproduced all six earlier shared-panel scores exactly. Receipt:
+[tests/results/vlm-runtime-panel-20261220.json](tests/results/vlm-runtime-panel-20261220.json).
+Results (mean / max CER): PaddleOCR-VL 1.8 F16 **0.82% / 2.27%** (all six
+pages below the 3% gate; 121.6 s/page) — promotion-ready for general page OCR;
+GLM-OCR Q8_0 1.85% / 6.39% (clean pages/table exact, form 3.54% and degraded
+6.39% above gate); MiniCPM-OCR F16 1.32% / 5.36% and Q8_0 1.29% / 5.15% (both
+clean prose/table/form below 3%, degraded 5.15–5.36% above; Q8_0 needs
+`CRISPEMBED_QWEN35_QUANT=1`, without which the CLI returns empty output and
+`OCR recognition failed`); MinerU2.5-Pro-2604 F16 1.72% / 4.91% (degraded
+4.74% and form 4.91% miss 3%, layout/table gold still unmeasured);
+OvisOCR2 F16 full-page forced-fit 18.28% / 72.5% (form fitted 22,320→912
+patches; remains qualified only for its ≤1024-patch CPU crop profile);
+LightOnOCR-2 Q4_K 7.34% / 28.0% (clean pages/table 0.25–1.6%, degraded 13.2%,
+form truncated at the 1024-token cap vs 2.85% at the earlier 4096-cap
+replay). README now records per-model promotion recommendations and evidence
+gaps; the exact OXR recipe and Unlimited-OCR-2 Q8 policy remain unpublished,
+and no runtime default, alias, published artifact or app pin changed.
+
 ## 19 December 2026 — restricted-load licence gate, PP-OCRv6 deskew and PP-LCNet orientation integrated
 
 Integrated the remaining ready work onto main after the recent Paddle/Rust merges:
