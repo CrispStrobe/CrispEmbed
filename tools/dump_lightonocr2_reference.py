@@ -51,10 +51,11 @@ def main() -> None:
 
     torch.set_num_threads(4)
     torch.manual_seed(0)
-    try:
-        torch.use_deterministic_algorithms(True)
-    except Exception:
-        pass
+    if args.device == "cpu":
+        try:
+            torch.use_deterministic_algorithms(True)
+        except Exception:
+            pass
     args.output.mkdir(parents=True, exist_ok=True)
     arrays: dict[str, dict] = {}
 
