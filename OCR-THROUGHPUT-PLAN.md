@@ -156,8 +156,9 @@ placement from #325 are exposed in resident document results.
   `CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES`, `..._RECOVER_BYTES` and optional
   `..._RECOVER_SAMPLES` under `CRISPEMBED_PADDLE_ADMISSION=1`, accepts caller
   samples through `crispembed_paddle_batch_observe_memory`, and reports
-  `crispembed_paddle_batch_memory_v1`; synthetic batch controls cover reserve,
-  hysteresis and recovery resume. No runtime device sampler is wired, and
+  `crispembed_paddle_batch_memory_v1`; [PR 329](https://github.com/CrispStrobe/CrispEmbed/pull/329)
+  adds the batch wiring and synthetic controls cover reserve, hysteresis and
+  recovery resume. No runtime device sampler is wired, and
   real-device memory/fairness measurements, automatic quality-gated scheduling
   and runtime qualification remain open. See
   [memory feedback](docs/ocr-throughput-admission.md#caller-supplied-device-memory-feedback).
