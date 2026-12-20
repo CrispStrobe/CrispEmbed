@@ -1596,12 +1596,14 @@ static const ModelEntry k_registry[] = {
 
     { "smoldocling", "smoldocling-q8_0.gguf",
       "https://huggingface.co/cstr/smoldocling-GGUF/resolve/main/smoldocling-q8_0.gguf",
-      "SmolDocling-256M full-page DocTags OCR (SigLIP + SmolLM2, tiled 512px input)", "261 MB", "apache-2.0",
+      "SmolDocling-256M Q8_0 DocTags (experimental-only for general page OCR; can repeat on degraded scans)", "261 MB",
+      "apache-2.0",
       "https://huggingface.co/ds4sd/SmolDocling-256M-preview" },
 
     { "qwen3vl-2b", "qwen3-vl-2b-q4_k.gguf",
       "https://huggingface.co/cstr/qwen3-vl-2b-crispembed-gguf/resolve/main/qwen3-vl-2b-q4_k.gguf",
-      "Qwen3-VL-2B VLM OCR (24-layer ViT + 28-layer Qwen3, DeepStack, IMROPE)", "1590 MB", "apache-2.0",
+      "Qwen3-VL-2B Q4_K (experimental-only for general page OCR; forms, degraded scans and tables exceeded 3% CER)",
+      "1590 MB", "apache-2.0",
       "https://huggingface.co/cstr/qwen3-vl-2b-crispembed-gguf" },
 
     { "german-ocr-3.1", "german-ocr-3.1-q4_k.gguf",
@@ -1646,17 +1648,19 @@ static const ModelEntry k_registry[] = {
     { "internvl2-1b", "internvl2-1b-q8_0.gguf",
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1/"
       "internvl2-1b-q8_0.gguf",
-      "InternVL2-1B VLM OCR (InternViT-300M + Qwen2-0.5B, Q8_0)", "1005 MB", "mit",
+      "InternVL2-1B Q8_0 (experimental-only for general page OCR; 11.43% mean CER on the six-page panel)", "1005 MB",
+      "mit",
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF" },
 
     { "internvl2-1b-q4_k", "internvl2-1b-q4_k.gguf",
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/main/internvl2-1b-q4_k.gguf",
-      "InternVL2-1B VLM OCR (Q4_K, smaller model for memory-constrained deployments)", "758 MB", "mit",
+      "InternVL2-1B Q4_K (experimental-only for general page OCR; 39.95% mean CER with the legacy runtime settings)",
+      "758 MB", "mit",
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF" },
 
     { "glm-ocr", "glm-ocr-q8_0.gguf",
       "https://huggingface.co/cstr/glm-ocr-crispembed-GGUF/resolve/main/glm-ocr-q8_0.gguf",
-      "GLM-OCR document OCR (CogViT + GLM-0.5B, 0.9B, 8 languages, OmniDocBench #1)", "950 MB", "mit",
+      "GLM-OCR Q8_0 (clean-page OCR; experimental-only on forms and degraded scans)", "1.18 GB", "mit",
       "https://huggingface.co/cstr/glm-ocr-crispembed-GGUF" },
 
     // Qualified experimental format-2 CPU reader; requires all three Ovis gates
@@ -1755,7 +1759,7 @@ static const ModelEntry k_registry[] = {
       "530 MB", "tongyi-qianwen-research", "https://huggingface.co/cstr/got-ocr2-crispembed-GGUF" },
     { "ovisocr2-f16", "ovisocr2-f16.gguf",
       "https://huggingface.co/cstr/OvisOCR2-GGUF/resolve/b7229e46f31bcf342d0999966bae8a03bf02bb07/ovisocr2-f16.gguf",
-      "OvisOCR2 experimental CPU OCR (853M, f16, format2; gated, <=1024 patches)", "1.717 GB", "apache-2.0",
+      "OvisOCR2 F16 (gated CPU crops up to 1024 patches; experimental-only for full-page OCR)", "1.717 GB", "apache-2.0",
       "https://huggingface.co/cstr/OvisOCR2-GGUF" },
     // TeleOCR: vision tower derives from Qwen2.5-VL-3B-Instruct, so the Qwen RESEARCH
     // LICENSE (non-commercial) governs these weights despite the upstream card's
@@ -1783,19 +1787,18 @@ static const ModelEntry k_registry[] = {
       "TeleOCR experimental document OCR (mixed 4-bit policy teleocr_q4k_v1; non-commercial Qwen Research "
       "License vision tower; gated CRISPEMBED_TELEOCR)",
       "1.195 GB", "qwen-research", "https://huggingface.co/cstr/TeleOCR-GGUF" },
-    // MinerU2.5-Pro-2604 (apache-2.0): every published variant decodes the pinned Python
-    // reference token-exactly on the 8-case protocol (tests/results/mineru25/). Gated
+    // MinerU2.5-Pro-2604 (apache-2.0): F16 matches the pinned Python reference
+    // on the 8-case protocol (tests/results/mineru25/). Gated
     // CRISPEMBED_MINERU25_PRO=1; run as --ocr-engine mineru25-pro --ocr-rec FILE.
     { "mineru25-pro-f16", "mineru25-pro-2604-f16.gguf",
       "https://huggingface.co/cstr/MinerU2.5-Pro-2604-1.2B-GGUF/resolve/e63c95cfd4e9f753783f588a187b9a3b89a7c201/"
       "mineru25-pro-2604-f16.gguf",
-      "MinerU2.5-Pro-2604 document parsing (layout + text/table/formula, 1.2B, f16; gated "
-      "CRISPEMBED_MINERU25_PRO, CPU)",
+      "MinerU2.5-Pro-2604 F16 (experimental-only for forms and degraded scans; gated CRISPEMBED_MINERU25_PRO)",
       "2.592 GB", "apache-2.0", "https://huggingface.co/cstr/MinerU2.5-Pro-2604-1.2B-GGUF" },
     { "mineru25-pro-q8_0", "mineru25-pro-2604-q8_0.gguf",
       "https://huggingface.co/cstr/MinerU2.5-Pro-2604-1.2B-GGUF/resolve/e63c95cfd4e9f753783f588a187b9a3b89a7c201/"
       "mineru25-pro-2604-q8_0.gguf",
-      "MinerU2.5-Pro-2604 document parsing (1.2B, q8_0 decoder, f16 vision; gated CRISPEMBED_MINERU25_PRO, CPU)",
+      "MinerU2.5-Pro-2604 Q8_0 (experimental-only for general document parsing; gated CRISPEMBED_MINERU25_PRO)",
       "1.921 GB", "apache-2.0", "https://huggingface.co/cstr/MinerU2.5-Pro-2604-1.2B-GGUF" },
     // Policy mineru_q4k_v1 (docs/qwen2vl-q4k-recipes.md): every quantized matrix 4-bit (Q4_K, IQ4_NL
     // for 896-wide rows); clears the Q4_K bar (worst 0.952-0.967 CPU, 0.960 Metal, 0.961 CUDA) on all
@@ -1803,7 +1806,7 @@ static const ModelEntry k_registry[] = {
     { "mineru25-pro-q4_k-mix", "mineru25-pro-2604-q4_k-mix.gguf",
       "https://huggingface.co/cstr/MinerU2.5-Pro-2604-1.2B-GGUF/resolve/a5d0508061d28ad8e6fffe15f925856da4e4d63f/"
       "mineru25-pro-2604-q4_k-mix.gguf",
-      "MinerU2.5-Pro-2604 document parsing (1.2B, mixed 4-bit policy mineru_q4k_v1; gated CRISPEMBED_MINERU25_PRO)",
+      "MinerU2.5-Pro-2604 mixed Q4_K (experimental-only for general document parsing; gated CRISPEMBED_MINERU25_PRO)",
       "769 MB", "apache-2.0", "https://huggingface.co/cstr/MinerU2.5-Pro-2604-1.2B-GGUF" },
 
     // OXR-1.0 (SoMark): OXR License = Apache-2.0 + USD 2M commercial thresholds, SoMark
@@ -2005,23 +2008,23 @@ static const ModelEntry k_registry[] = {
     { "minicpm-ocr", "minicpm-ocr-1.0-f16.gguf",
       "https://huggingface.co/cstr/MiniCPM-OCR-1.0-GGUF/resolve/"
       "6705b0652744a880e79c8ec856fac73ce56e1105/minicpm-ocr-1.0-f16.gguf",
-      "MiniCPM-OCR-1.0 (OpenBMB; SigLIP + Qwen3.5 decoder, F16; gated CRISPEMBED_MINICPM_OCR + CRISPEMBED_QWEN35_OCR)",
+      "MiniCPM-OCR-1.0 F16 (experimental-only on degraded scans; gated CRISPEMBED_MINICPM_OCR + CRISPEMBED_QWEN35_OCR)",
       "2.6 GB", "apache-2.0", "https://huggingface.co/cstr/MiniCPM-OCR-1.0-GGUF" },
     { "minicpm-ocr-q8", "minicpm-ocr-1.0-q8_0.gguf",
       "https://huggingface.co/cstr/MiniCPM-OCR-1.0-GGUF/resolve/"
       "e7d49f3188e00d89b4058d0c0b12ef928a772aba/minicpm-ocr-1.0-q8_0.gguf",
-      "MiniCPM-OCR-1.0 (OpenBMB; Q8_0, token-exact on the 5-case panel; gated CRISPEMBED_MINICPM_OCR + "
-      "CRISPEMBED_QWEN35_OCR)",
+      "MiniCPM-OCR-1.0 Q8_0 (experimental-only on degraded scans; requires CRISPEMBED_MINICPM_OCR, "
+      "CRISPEMBED_QWEN35_OCR and CRISPEMBED_QWEN35_QUANT)",
       "1.5 GB", "apache-2.0", "https://huggingface.co/cstr/MiniCPM-OCR-1.0-GGUF" },
     { "unlimited-ocr2", "unlimited-ocr-2-f16.gguf",
       "https://huggingface.co/cstr/Unlimited-OCR-2-GGUF/resolve/"
       "e3af0c0c4bfa241c161db64ca36f3c63d3ca8378/unlimited-ocr-2-f16.gguf",
-      "Unlimited-OCR-2 (Baidu; SAM + CLIP + MoE decoder, F16; gated CRISPEMBED_UNLIMITED_OCR2)", "6.7 GB", "mit",
+      "Unlimited-OCR-2 F16 (experimental-only for general page OCR; gated CRISPEMBED_UNLIMITED_OCR2)", "6.7 GB", "mit",
       "https://huggingface.co/cstr/Unlimited-OCR-2-GGUF" },
     { "unlimited-ocr2-q8", "unlimited-ocr-2-q8_0.gguf",
       "https://huggingface.co/cstr/Unlimited-OCR-2-GGUF/resolve/"
       "e3af0c0c4bfa241c161db64ca36f3c63d3ca8378/unlimited-ocr-2-q8_0.gguf",
-      "Unlimited-OCR-2 (Baidu; SAM + CLIP + MoE decoder, Q8_0; gated CRISPEMBED_UNLIMITED_OCR2)", "3.6 GB", "mit",
+      "Unlimited-OCR-2 Q8_0 (experimental-only for general page OCR; gated CRISPEMBED_UNLIMITED_OCR2)", "3.6 GB", "mit",
       "https://huggingface.co/cstr/Unlimited-OCR-2-GGUF" },
 
     // jina-ocr-v1 — DeepSeek-OCR fine-tune (same engine as Unlimited-OCR); the GGUF
@@ -2066,7 +2069,8 @@ static const ModelEntry k_registry[] = {
     { "paddleocr-vl-1.8", "paddleocr-vl-1.8-f16.gguf",
       "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF/resolve/b922e8c1af97c449479d30786096c5d1362b0c13/"
       "paddleocr-vl-1.8-f16.gguf",
-      "PaddleOCR-VL 1.8 NaViT+ERNIE-4.5 109-lang OCR (F16, original-parity profile)", "2.39 GB", "apache-2.0",
+      "PaddleOCR-VL 1.8 F16 (recommended CPU page OCR; all six reference pages below 3% CER)", "2.39 GB",
+      "apache-2.0",
       "https://huggingface.co/cstr/paddleocr-vl-1.8-GGUF" },
 
     // General-purpose masked encoder; raw features + tied LM head, no trained
@@ -2218,7 +2222,8 @@ static const ModelEntry k_registry[] = {
     // LightOnOCR-2-1B — Pixtral ViT + Qwen3 decoder (OCR Arena #2)
     { "lightonocr", "lightonocr-1b-q4_k.gguf",
       "https://huggingface.co/cstr/lightonocr-GGUF/resolve/main/lightonocr-1b-q4_k.gguf",
-      "LightOnOCR-2-1B (1B, Pixtral+Qwen3, Apache-2.0)", "622 MB", "apache-2.0",
+      "LightOnOCR-2-1B Q4_K (clean pages and tables; experimental-only for degraded scans and form completion)",
+      "655 MB", "apache-2.0",
       "https://huggingface.co/cstr/lightonocr-GGUF" },
 
     // Tesseract LSTM line OCR — lightweight multilingual (from tessdata_best)
