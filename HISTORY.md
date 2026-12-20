@@ -21,7 +21,13 @@ default-off (published UOCR2 Q4_K_MIX keeps its below-current-runtime-bar
 caveat); no published artifact, alias, default, recipe or app pin changed. The
 stale status/macOS/ctest PRs (#310/#300/#302) were closed as superseded and
 the release-asset PR #297 remains unmerged pending release-owner review.
-Hosted CI at this head remains to be observed.
+Hosted CI on `22a266d32` passed 17 workflows/jobs; the remaining Linux Build
+installed-wheel step failed because the probe still required ggml's pre-v1.0
+`libggml*.so.0` SONAMEs. `6ce7440ab` makes the probe accept the versioned
+family SONAMEs; its rerun passed the Linux Build job (including the installed
+Python wheel, Marker lifecycle and Rust/Dart controls) plus Build WASM, Rust
+crates, Secret scan and Inpainting CLI workflows, with the final Build result
+aggregator still queued at the snapshot.
 
 ## 19 December 2026 — ggml v1.0 main CI migration fixes
 
