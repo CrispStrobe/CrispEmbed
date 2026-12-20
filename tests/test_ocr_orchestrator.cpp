@@ -947,8 +947,8 @@ static void test_unified_failure_status() {
           "next invalid request replaces the previous failure");
     crispembed_ocr_pipeline_free(ctx);
 
-    for (const auto & [engine, name] :
-         { std::pair{ 11, "LightOnOCR" }, std::pair{ 16, "PP-OCRv6 detector" }, std::pair{ 21, "OvisOCR2" } }) {
+    for (const auto & [engine, name] : { std::pair{ 11, "LightOnOCR" }, std::pair{ 16, "PP-OCRv6 detector" },
+                                        std::pair{ 21, "OvisOCR2" }, std::pair{ 23, "MiniCPM-OCR" } }) {
         crispembed_ocr_stage model_stage = stage;
         model_stage.engine = engine;
         if (engine == 16) model_stage.model_b = "missing-ocr-recognizer-fixture.gguf";
