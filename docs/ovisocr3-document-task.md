@@ -103,6 +103,15 @@ existing `crispembed-ocr-quality-v1` scorer and the frozen plain OCR result
 retain their original scope. The authored smoke fixtures do not qualify
 real-page quality.
 
+The [hosted Transformers smoke driver](../tools/ci-heavy/ovisocr3_markdown_hf_smoke.py)
+uses the checkpoint and task prompt above on both authored inputs. It uses
+CPU F32, eager attention, greedy decoding and a cap of 256 new tokens per
+page. It retains the rendered prompt, packed processor arrays, raw Markdown
+and IDs, full-vocabulary raw logits for each emitted position, finish reason
+and per-case scores. This bounded run supplies diagnostics for the two pages.
+The full vLLM reference still needs its separate stop, stage and cache
+captures and its original token budget.
+
 1. Freeze an independent licensed or authored document input/gold manifest
    before model outputs, covering reading order, headings/lists, HTML table
    cells and spans, LaTeX, image references and multilingual text. Declare
