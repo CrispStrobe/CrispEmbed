@@ -21,7 +21,7 @@
    "backends": {
     "cpu": "full panel + warm/cold",
     "cuda": "missing",
-    "vulkan": "missing",
+    "vulkan": "six-page T4 panel rc0; CER identical to CPU; cold mean 8.91 s/page",
     "metal": "missing"
    },
    "stages": "HF reference/stage-GGUF tool exists; full six-page all-stage receipt missing",
@@ -38,7 +38,7 @@
    "backends": {
     "cpu": "full panel",
     "cuda": "bounded receipt only",
-    "vulkan": "missing",
+    "vulkan": "six-page T4 panel rc0; CER identical to CPU; cold mean 8.31 s/page",
     "metal": "known wrong vision drift"
    },
    "stages": "manual numpy dumper only; no frozen real-HF all-stage receipt",
@@ -92,7 +92,7 @@
    "backends": {
     "cpu": "qualified profile + panel",
     "cuda": "3-doc opt-in GPU only",
-    "vulkan": "missing",
+    "vulkan": "six-page T4 panel rc0; CER identical to CPU; cold mean 11.64 s/page",
     "metal": "missing"
    },
    "stages": "943 original fields; sub-layer decoder FFN and larger-page probes incomplete",
@@ -109,7 +109,7 @@
    "backends": {
     "cpu": "panel + high-cap",
     "cuda": "bounded receipt",
-    "vulkan": "RTX A1000 5 pages only",
+    "vulkan": "six-page T4 panel rc0; CER identical to CPU; cold mean 14.11 s/page; opt-in parity gate not yet in T4 panel",
     "metal": "exact decoded but slower"
    },
    "stages": "hosted real-HF hooked reference + native observer completed on degraded page: prompt/pixel exact under opt-in gate; all 24 vision + 28 decoder layers >=0.97; llm_final_norm 0.918 and logits_step0 0.952 fail; IDs differ at token 1; legacy default shapes differ on all 60 non-logit stages",

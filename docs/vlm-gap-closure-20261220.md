@@ -83,6 +83,26 @@ Kaggle dataset `${KAGGLE_ACCOUNT}/crispembed-vlm-gap-lightonocr2-raw-20261220`
 `eab7f57bb59954bc02e495fa2c1e092b2845032e74e9f75f2ceae6ffb874c371`) with
 per-file hashes in `raw-manifests.json`.
 
+### Vulkan Tesla T4 four-model panel
+
+Colab Tesla T4 Vulkan (`e02834d67`; NVIDIA EGL ICD 580.82.07; portable
+`-DGGML_VULKAN=ON` build 1,028.7 s; panel 377.5 s; cap 1024; cold CLI per page)
+completed all 24 runs with rc 0 and **identical per-page CER to the CPU
+baseline** ([summary](../tests/results/vlm-gap-closure-20261220/panel/vulkan-t4/summary.json),
+[result](../tests/results/vlm-gap-closure-20261220/panel/vulkan-t4/result.json)):
+
+| model | mean CER | max CER | Vulkan mean cold s/page | CPU mean s/page | speedup |
+|---|---:|---:|---:|---:|---:|
+| GLM-OCR Q8_0 | 1.85% | 6.39% | 8.31 | 126.4 | 15.2x |
+| PaddleOCR-VL 1.8 F16 | 0.82% | 2.27% | 8.91 | 121.6 | 13.6x |
+| OvisOCR2 F16 | 18.28% | 72.50% | 11.64 | 116.8 | 10.0x |
+| LightOnOCR-2 Q4_K | 7.34% | 28.01% | 14.11 | 177.7 | 12.6x |
+
+Cold seconds include model load; warm in-process timing and per-process peak
+memory were not captured in this run. CUDA-T4 validation of the same panel is
+queued/running separately; Metal-M1 and RTX-A1000 remain deferred to local
+hardware.
+
 ### Panel manifest closure
 
 [`tools/vlm_gap_closure/manifest.json`](../tools/vlm_gap_closure/manifest.json)
