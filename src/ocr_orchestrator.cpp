@@ -977,12 +977,12 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
     case engine::glm: {
         if (!ctx->glm) {
             if (st.model_a.empty()) {
-                fprintf(stderr, "ocr_orchestrator: glm stage missing model_a\n");
+                ctx->stage_error = "GLM-OCR stage missing model_a";
                 return {};
             }
             ctx->glm = glm_ocr_init(st.model_a.c_str(), ctx->n_threads);
             if (!ctx->glm) {
-                fprintf(stderr, "ocr_orchestrator: glm load failed\n");
+                ctx->stage_error = "GLM-OCR model initialization failed";
                 return {};
             }
         }
@@ -995,14 +995,21 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             loaded = stbi_load(path, &w, &h, &c, 3);
             img = loaded;
         }
-        if (!img) return {};
+        if (!img) {
+            ctx->stage_error = "GLM-OCR could not decode the OCR image";
+            return {};
+        }
         int len = 0;
         const char * t = glm_ocr_recognize_raw(ctx->glm, img, w, h, 3, &len);
+        if (loaded) stbi_image_free(loaded);
+        if (!t) {
+            ctx->stage_error = "GLM-OCR recognition failed";
+            return {};
+        }
+        ctx->stage_outcome = recognition_outcome::success;
         int nconf = 0;
         const float * conf = glm_ocr_confidences(ctx->glm, &nconf);
-        auto out = wrap_fulltext(t, w, h, conf, nconf, glm_ocr_mean_confidence(ctx->glm));
-        if (loaded) stbi_image_free(loaded);
-        return out;
+        return wrap_fulltext(t, w, h, conf, nconf, glm_ocr_mean_confidence(ctx->glm));
     }
     case engine::oxr: {
         if (st.params.vlm_max_tokens < 0 || st.model_a.empty()) {

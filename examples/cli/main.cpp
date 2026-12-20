@@ -2417,7 +2417,8 @@ static int cli_main(int argc, char ** argv) {
             scan_cleanup_free_image(cleaned);
         else
             stbi_image_free(data);
-        if (latex && out_len > 0) {
+        const bool recognition_failed = !latex || out_len < 0;
+        if (!recognition_failed && out_len > 0) {
             // Apply punctuation restoration if --punct-model is set
             std::string output_text = latex;
             void * pctx = nullptr;
@@ -2435,11 +2436,11 @@ static int cli_main(int argc, char ** argv) {
                 printf("%s\n", output_text.c_str());
             }
             if (pctx) crispembed_punct_free(pctx);
-        } else {
+        } else if (recognition_failed) {
             fprintf(stderr, "error: OCR recognition failed\n");
         }
         crispembed_ocr_model_free(octx);
-        return 0;
+        return recognition_failed ? 1 : 0;
     }
 
     // Handwritten math OCR (HMER)
@@ -3249,5 +3250,7 @@ static int cli_main(int argc, char ** argv) {
 }
 
 int main(int argc, char ** argv) {
+    // Optional out-of-tree backend modules (e.g. the CUDA backend archive).
+    if (const char * extra = getenv("CRISPEMBED_BACKEND_PATH")) crispembed_load_backends(extra);
     core_util::clean_exit(cli_main(argc, argv));
 }

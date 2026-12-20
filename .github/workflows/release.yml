@@ -20,6 +20,10 @@ on:
         type: boolean
         default: false
         description: 'Unpublished desktop archives only; skip separate Android/iOS build qualification'
+      backend_packs_only:
+        type: boolean
+        default: false
+        description: 'With desktop_only, build just the Vulkan hosts and loadable CUDA packs'
       runtime_source_commit:
         type: string
         default: ''
@@ -30,6 +34,7 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_dispatch' || !inputs.desktop_only || !inputs.backend_packs_only
     name: Build ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     # The Linux legs build inside a manylinux image; every other leg leaves this
@@ -459,7 +464,7 @@ jobs:
   # boxes that consume a -cuda tarball normally have CUDA installed
   # system-wide.
   build-linux-x86_64-cuda:
-    if: github.event_name != 'workflow_dispatch' || !inputs.cpu_only
+    if: github.event_name != 'workflow_dispatch' || (!inputs.cpu_only && (!inputs.desktop_only || !inputs.backend_packs_only))
     name: Build linux-x86_64-cuda
     runs-on: ubuntu-24.04  # CUDA 12.8 apt repo has no ubuntu2604 build; ubuntu-latest moved to 26.04
     env:
@@ -732,7 +737,7 @@ jobs:
   # DLLs, so the zip is plug-and-play even if the user doesn't have CUDA
   # installed system-wide (common on Windows dev boxes).
   build-windows-x86_64-cuda:
-    if: github.event_name != 'workflow_dispatch' || !inputs.cpu_only
+    if: github.event_name != 'workflow_dispatch' || (!inputs.cpu_only && (!inputs.desktop_only || !inputs.backend_packs_only))
     name: Build windows-x86_64-cuda
     # Pin to windows-2022 (VS 2022 / MSVC 14.4x). `windows-latest` now ships
     # Visual Studio 18 (MSVC 14.51), which CUDA 12.8's nvcc rejects:
@@ -1016,6 +1021,345 @@ jobs:
           fail_on_unmatched_files: false
           files: crispembed-windows-x86_64-vulkan.zip
 
+  # ─── Linux x86_64 + Vulkan ────────────────────────────────────────────
+  # The Linux counterpart of the Windows Vulkan zip: same flat layout as
+  # crispembed-linux-x86_64.tar.gz plus libggml-vulkan.so. libggml.so hard-
+  # needs libggml-vulkan.so, which hard-needs libvulkan.so.1 — the distro's
+  # Vulkan *loader* (Debian/Ubuntu: libvulkan1), not a GPU driver. With the
+  # loader present but no ICD (no GPU, no Mesa driver), ggml_backend_vk_reg
+  # fails instance creation and the registry keeps only the CPU backend, so
+  # consumers must declare libvulkan1 as a package dependency and nothing more.
+  #
+  # Built on ubuntu-22.04 with the LunarG SDK (headers + glslc), exactly as
+  # CrispASR's Linux Vulkan leg is; manylinux_2_28 has no packaged glslc. That
+  # sets the glibc floor at 2.35 (Ubuntu 22.04+, Debian 12+), checked below.
+  build-linux-x86_64-vulkan:
+    if: github.event_name != 'workflow_dispatch' || !inputs.cpu_only
+    name: Build linux-x86_64-vulkan
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Validate immutable desktop runtime source
+        if: github.event_name == 'workflow_dispatch' && inputs.desktop_only
+        shell: bash
+        env:
+          RUNTIME_SOURCE_COMMIT: ${{ inputs.runtime_source_commit }}
+        run: |
+          [[ "$RUNTIME_SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]] || {
+            echo 'desktop_only requires a full lowercase 40-hex runtime_source_commit' >&2
+            exit 1
+          }
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.desktop_only && inputs.runtime_source_commit || github.sha }}
+          submodules: recursive
+      - name: Verify desktop runtime identity
+        if: github.event_name == 'workflow_dispatch' && inputs.desktop_only
+        shell: bash
+        env:
+          RUNTIME_SOURCE_COMMIT: ${{ inputs.runtime_source_commit }}
+        run: |
+          python3 - <<'PYIDENTITY'
+          import json, os, subprocess
+          def git(*args): return subprocess.check_output(['git', *args], text=True).strip()
+          source = git('rev-parse', 'HEAD')
+          ggml = git('rev-parse', 'HEAD:ggml')
+          assert source == os.environ['RUNTIME_SOURCE_COMMIT'], 'Runtime checkout identity differs'
+          assert git('-C', 'ggml', 'rev-parse', 'HEAD') == ggml, 'ggml checkout identity differs'
+          print(json.dumps({'workflow_source_commit': os.environ['GITHUB_SHA'],
+                            'runtime_source_commit': source, 'ggml_commit': ggml}))
+          PYIDENTITY
+
+      - name: Install build deps + Vulkan SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ patchelf
+          wget -qO - https://packages.lunarg.com/lunarg-signing-key-pub.asc | sudo apt-key add -
+          sudo wget -qO /etc/apt/sources.list.d/lunarg-vulkan-jammy.list \
+            https://packages.lunarg.com/vulkan/lunarg-vulkan-jammy.list
+          sudo apt-get update
+          sudo apt-get install -y vulkan-sdk
+          glslc --version | head -1
+
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DCRISPEMBED_BUILD_SHARED=ON
+          -DGGML_NATIVE=OFF
+          -DGGML_BLAS=OFF
+          -DGGML_LLAMAFILE=ON
+          -DGGML_VULKAN=ON
+          -DGGML_CUDA=OFF
+
+      - name: Verify portable CPU baseline
+        run: python3 scripts/check-cpu-baseline.py build
+
+      - name: Build
+        run: cmake --build build --config Release --target crispembed-cli crispembed-server crispembed-quantize crispembed-shared -j4
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          mkdir -p pkg pkg/include
+          for bin in crispembed crispembed-server crispembed-quantize; do cp build/$bin pkg/; done
+          cp -P build/libcrispembed.so* pkg/
+          find build/ggml/src -name 'libggml*' \( -type f -o -type l \) -exec cp -P {} pkg/ \;
+          test -e pkg/libggml-vulkan.so || { echo 'libggml-vulkan.so missing from the Vulkan package' >&2; exit 1; }
+          cp src/crispembed.h src/ocr_render.h ggml/include/*.h pkg/include/
+          cp README.md LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi pkg/
+          cp models/licenses/apache-2.0/LICENSE pkg/Apache-2.0.txt
+          cp vendor/sheenbidi/LICENSE pkg/SheenBidi-LICENSE.txt
+          for f in pkg/libcrispembed.so* pkg/libggml*.so* pkg/crispembed pkg/crispembed-server pkg/crispembed-quantize; do
+            [ -f "$f" ] && [ ! -L "$f" ] && patchelf --set-rpath '$ORIGIN' "$f"
+          done
+          tar -czf crispembed-linux-x86_64-vulkan.tar.gz -C pkg .
+          ls -l crispembed-linux-x86_64-vulkan.tar.gz
+
+      # libvulkan.so.1 is the one dependency the package may leave to the host
+      # (see the job comment). Everything else must be bundled or base glibc.
+      - name: Verify bundled dependencies
+        run: python3 scripts/check-bundled-deps.py pkg --allow 'libvulkan.so.*' --max-glibc 2.35
+
+      # The runner has the loader (from the SDK) but no GPU and no ICD: exactly
+      # the "Vulkan compiled in, nothing to run it on" case. The CLI must start
+      # and fall back to CPU rather than abort. 127 = loader failure, 134 = abort.
+      - name: Start without a Vulkan device
+        run: |
+          rc=0; ./pkg/crispembed --help >/dev/null 2>&1 || rc=$?
+          echo "crispembed --help exit code: $rc"
+          if [ "$rc" -eq 127 ] || [ "$rc" -ge 128 ]; then exit 1; fi
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-x86_64-vulkan
+          path: crispembed-linux-x86_64-vulkan.tar.gz
+
+      - name: Upload to release
+        if: startsWith(github.ref, 'refs/tags/') && !(github.event_name == 'workflow_dispatch' && inputs.desktop_only)
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: CrispEmbed ${{ github.ref_name }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: false
+          files: crispembed-linux-x86_64-vulkan.tar.gz
+
+  # ─── CUDA backend module (on-demand GPU pack) ─────────────────────────
+  # NOT a full runtime: just ggml's CUDA backend built as a loadable module
+  # (GGML_BACKEND_DL=ON for this standalone ggml configure only), plus the
+  # NVIDIA runtime libraries it needs. A host that ships the ordinary CPU or
+  # Vulkan runtime from this release loads it at startup with
+  # ggml_backend_load(<dir>/ggml-cuda.dll); the module only imports ggml-base,
+  # which the host already has from the SAME ggml commit (checked by the
+  # backend API version in ggml_backend_load). The host's own libraries stay
+  # non-DL, so none of the ~360 direct CPU-backend call sites in this tree
+  # need to change, and the shared CPU threadpool keeps working.
+  #
+  # Kept small on purpose: one CUDA major (13 — needs an R580+ driver), sm_75
+  # (Turing) through sm_120 (Blackwell) real code plus PTX for newer GPUs, and
+  # ggml's default size-oriented fatbin compression.
+  build-cuda-backend:
+    if: github.event_name != 'workflow_dispatch' || !inputs.cpu_only
+    name: Build cuda-backend-${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x86_64
+            os: windows-2022   # CUDA 13.0 supports VS 2022, not windows-latest's MSVC
+            archive: crispembed-cuda-backend-windows-x86_64.zip
+          - platform: linux-x86_64
+            os: ubuntu-22.04
+            archive: crispembed-cuda-backend-linux-x86_64.tar.gz
+    runs-on: ${{ matrix.os }}
+    env:
+      CUDA_VERSION: "13.0.0"
+      CUDA_ARCHS: "75-real;80-real;86-real;89-real;120a-real;120-virtual"
+    steps:
+      - name: Validate immutable desktop runtime source
+        if: github.event_name == 'workflow_dispatch' && inputs.desktop_only
+        shell: bash
+        env:
+          RUNTIME_SOURCE_COMMIT: ${{ inputs.runtime_source_commit }}
+        run: |
+          [[ "$RUNTIME_SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]] || {
+            echo 'desktop_only requires a full lowercase 40-hex runtime_source_commit' >&2
+            exit 1
+          }
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.desktop_only && inputs.runtime_source_commit || github.sha }}
+          submodules: recursive
+      - name: Verify desktop runtime identity
+        if: github.event_name == 'workflow_dispatch' && inputs.desktop_only
+        shell: bash
+        env:
+          RUNTIME_SOURCE_COMMIT: ${{ inputs.runtime_source_commit }}
+        run: |
+          python3 - <<'PYIDENTITY'
+          import json, os, subprocess
+          def git(*args): return subprocess.check_output(['git', *args], text=True).strip()
+          source = git('rev-parse', 'HEAD')
+          ggml = git('rev-parse', 'HEAD:ggml')
+          assert source == os.environ['RUNTIME_SOURCE_COMMIT'], 'Runtime checkout identity differs'
+          assert git('-C', 'ggml', 'rev-parse', 'HEAD') == ggml, 'ggml checkout identity differs'
+          print(json.dumps({'workflow_source_commit': os.environ['GITHUB_SHA'],
+                            'runtime_source_commit': source, 'ggml_commit': ggml}))
+          PYIDENTITY
+
+      - name: Install CUDA Toolkit (Windows)
+        if: runner.os == 'Windows'
+        uses: Jimver/cuda-toolkit@v0.2.35
+        with:
+          cuda: ${{ env.CUDA_VERSION }}
+          method: 'network'
+          # crt + nvvm are separate sub-packages from CUDA 13 on (CrispASR's list).
+          sub-packages: '["nvcc", "crt", "nvvm", "cudart", "cublas", "cublas_dev", "nvrtc", "nvrtc_dev", "nvtx", "cuda_profiler_api", "visual_studio_integration"]'
+
+      - name: Install CUDA Toolkit (Linux)
+        if: runner.os == 'Linux'
+        uses: Jimver/cuda-toolkit@v0.2.35
+        with:
+          cuda: ${{ env.CUDA_VERSION }}
+          method: 'network'
+          sub-packages: '["nvcc", "cudart", "nvrtc-dev"]'
+          non-cuda-sub-packages: '["libcublas-dev"]'
+
+      - name: Set up MSVC dev environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Install patchelf + driver stub (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y patchelf ninja-build
+          stub=$(find "${CUDA_PATH:-/usr/local/cuda}" -name 'libcuda.so*' -path '*stubs*' | head -1)
+          stubdir="$RUNNER_TEMP/cuda-stubs"; mkdir -p "$stubdir"
+          cp -f "$stub" "$stubdir/libcuda.so"; ln -sf libcuda.so "$stubdir/libcuda.so.1"
+          echo "CUDA_STUB_DIR=$stubdir" >> "$GITHUB_ENV"
+
+      # Standalone ggml configure: only this tree builds backends as modules.
+      - name: Configure + build ggml-cuda module
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            extra=(-DCMAKE_LIBRARY_PATH="$CUDA_STUB_DIR" -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-rpath-link,$CUDA_STUB_DIR")
+          fi
+          cmake -S ggml -B build-cuda-module -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=ON \
+            -DGGML_BACKEND_DL=ON \
+            -DGGML_CUDA=ON \
+            -DGGML_NATIVE=OFF \
+            -DGGML_OPENMP=OFF \
+            -DGGML_BUILD_TESTS=OFF -DGGML_BUILD_EXAMPLES=OFF \
+            -DGGML_CUDA_COMPRESSION_MODE=size \
+            -DCMAKE_CUDA_ARCHITECTURES="$CUDA_ARCHS" \
+            "${extra[@]}"
+          cmake --build build-cuda-module --target ggml-cuda -j 4
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pkg = 'pkg-cuda'
+          New-Item -ItemType Directory -Force $pkg | Out-Null
+          $module = Get-ChildItem build-cuda-module -Recurse -Filter 'ggml-cuda.dll' | Select-Object -First 1
+          if (-not $module) { throw 'ggml-cuda.dll was not built' }
+          Copy-Item $module.FullName $pkg/
+          # CUDA 13 moved the runtime DLLs to bin\x64; search both layouts.
+          $cudaDlls = @('cudart64_*.dll', 'cublas64_*.dll', 'cublasLt64_*.dll') |
+            ForEach-Object { Get-ChildItem "$env:CUDA_PATH\bin" -Recurse -Filter $_ } |
+            Group-Object Name | ForEach-Object { $_.Group[0] }
+          if ($cudaDlls.Count -ne 3) { throw "Expected cudart, cublas and cublasLt, found $($cudaDlls.Count)" }
+          $cudaDlls | Copy-Item -Destination $pkg
+          $dumpbin = (Get-Command dumpbin).Source
+          & $dumpbin /nologo /dependents "$pkg/ggml-cuda.dll"
+          $exports = (& $dumpbin /nologo /exports "$pkg/ggml-cuda.dll") -join "`n"
+          if ($exports -notmatch 'ggml_backend_init') { throw 'ggml-cuda.dll does not export ggml_backend_init (not a DL module)' }
+          Copy-Item ggml/LICENSE $pkg/ggml-LICENSE.txt
+          @"
+          CrispEmbed CUDA backend module ($env:GITHUB_REF_NAME, ggml $(git -C ggml rev-parse HEAD))
+
+          ggml-cuda.dll is ggml's CUDA backend built as a loadable module for the
+          CrispEmbed runtime of the SAME release; it is not usable on its own.
+          CUDA $env:CUDA_VERSION, architectures $env:CUDA_ARCHS. Requires an NVIDIA
+          driver that supports CUDA 13 (R580 or newer).
+
+          This archive also contains NVIDIA CUDA runtime libraries (cudart64_13.dll,
+          cublas64_13.dll, cublasLt64_13.dll), redistributed unmodified as part of
+          the application under the NVIDIA CUDA Toolkit End User License Agreement
+          (Attachment A): https://docs.nvidia.com/cuda/eula/index.html
+          They are licensed for use only on systems with NVIDIA GPUs and only by
+          the application they ship with. The NVIDIA driver is not included.
+          "@ | Set-Content -Encoding utf8 $pkg/NVIDIA-NOTICE.txt
+          Get-ChildItem $pkg | Select-Object Name, Length | Format-Table
+          Compress-Archive -Path "$pkg/*" -DestinationPath ${{ matrix.archive }} -CompressionLevel Optimal
+          "{0} {1:N1} MB" -f '${{ matrix.archive }}', ((Get-Item ${{ matrix.archive }}).Length / 1MB)
+
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          pkg=pkg-cuda; mkdir -p "$pkg"
+          module=$(find build-cuda-module -name 'libggml-cuda.so' | head -1)
+          [ -n "$module" ] || { echo 'libggml-cuda.so was not built' >&2; exit 1; }
+          cp -L "$module" "$pkg/libggml-cuda.so"
+          nm -D --defined-only "$pkg/libggml-cuda.so" | grep -q ' ggml_backend_init$' \
+            || { echo 'libggml-cuda.so does not export ggml_backend_init' >&2; exit 1; }
+          # The CUDA runtime closure of the module, minus the driver.
+          ldd "$pkg/libggml-cuda.so" | awk '/=>/ {print $3}' | grep '^/' | sort -u | while read -r lib; do
+            case "$(basename "$lib")" in
+              libcuda.so*) ;;
+              libcudart*|libcublas*|libnv*) cp -L "$lib" "$pkg/" ;;
+            esac
+          done
+          for f in "$pkg"/*.so*; do patchelf --set-rpath '$ORIGIN' "$f"; done
+          cp ggml/LICENSE "$pkg/ggml-LICENSE.txt"
+          {
+            echo "CrispEmbed CUDA backend module ($GITHUB_REF_NAME, ggml $(git -C ggml rev-parse HEAD))"
+            echo
+            echo "libggml-cuda.so is ggml's CUDA backend built as a loadable module for the"
+            echo "CrispEmbed runtime of the SAME release; it is not usable on its own."
+            echo "CUDA $CUDA_VERSION, architectures $CUDA_ARCHS. Requires an NVIDIA driver"
+            echo "that supports CUDA 13 (R580 or newer)."
+            echo
+            echo "This archive also contains NVIDIA CUDA runtime libraries (libcudart,"
+            echo "libcublas, libcublasLt), redistributed unmodified as part of the application"
+            echo "under the NVIDIA CUDA Toolkit End User License Agreement (Attachment A):"
+            echo "https://docs.nvidia.com/cuda/eula/index.html"
+            echo "They are licensed for use only on systems with NVIDIA GPUs and only by the"
+            echo "application they ship with. The NVIDIA driver (libcuda.so.1) is not included."
+          } > "$pkg/NVIDIA-NOTICE.txt"
+          # The module may need libggml-base.so.0 (from the host runtime) and the
+          # driver; everything else must be inside the pack.
+          python3 scripts/check-bundled-deps.py "$pkg" --allow 'libcuda.so.*' --allow 'libggml-base.so.*' --max-glibc 2.35
+          ls -l "$pkg"
+          tar -czf ${{ matrix.archive }} -C "$pkg" .
+          ls -l ${{ matrix.archive }}
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: cuda-backend-${{ matrix.platform }}
+          path: ${{ matrix.archive }}
+
+      - name: Upload to release
+        if: startsWith(github.ref, 'refs/tags/') && !(github.event_name == 'workflow_dispatch' && inputs.desktop_only)
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: CrispEmbed ${{ github.ref_name }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: false
+          files: ${{ matrix.archive }}
+
   build-android:
     if: github.event_name != 'workflow_dispatch' || !inputs.desktop_only
     name: Build android-${{ matrix.abi }}
@@ -1132,9 +1476,11 @@ jobs:
       - build-linux-x86_64-cuda
       - build-windows-x86_64-cuda
       - build-windows-x86_64-vulkan
+      - build-linux-x86_64-vulkan
+      - build-cuda-backend
       - build-android
       - build-ios
-    if: always() && !cancelled()
+    if: always() && !cancelled() && (github.event_name != 'workflow_dispatch' || !inputs.desktop_only || !inputs.backend_packs_only)
     runs-on: ubuntu-latest
 
     steps:
@@ -1207,6 +1553,9 @@ jobs:
             dist/windows-x86_64/*.zip
             dist/windows-x86_64-cuda/*.zip
             dist/windows-x86_64-vulkan/*.zip
+            dist/linux-x86_64-vulkan/*.tar.gz
+            dist/cuda-backend-windows-x86_64/*.zip
+            dist/cuda-backend-linux-x86_64/*.tar.gz
             dist/android-arm64-v8a/*.tar.gz
             dist/android-armeabi-v7a/*.tar.gz
             dist/ios-arm64/*.tar.gz

@@ -214,6 +214,8 @@ void glm_ocr_set_max_tokens(glm_ocr_context * ctx, int max_tokens);
 // cap is 9633792; pass it for full resolution). The page is shrunk further
 // when the vision stage would not fit the device.
 void glm_ocr_set_max_pixels(glm_ocr_context * ctx, long long max_pixels);
+// Returns nullptr on failure. A successful empty recognition returns an empty string.
+// The output length and the last token confidences are cleared on failure.
 const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, int w, int h, int ch, int * out_len);
 const char * glm_ocr_recognize(glm_ocr_context * ctx, const float * px, int w, int h, int * out_len);
 
