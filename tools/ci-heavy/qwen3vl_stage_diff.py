@@ -74,7 +74,8 @@ IMAGES = _prof["images"]
 # text edges, which alone moves later stages).
 STRICT_STAGES = _prof["strict"]
 MAX_NEW = 64
-res = {"images": {}, "errors": []}
+FINE_STAGES = "--fine-stages" in sys.argv
+res = {"images": {}, "errors": [], "fine_stages": FINE_STAGES}
 
 
 def save():
@@ -120,8 +121,26 @@ def dump_reference(model, proc, img_path, out_gguf):
         lambda m, a, o: cap.__setitem__("vis_patch_embed_nopos", arr(o))))
     hooks.append(vis.blocks[0].register_forward_pre_hook(
         lambda m, a, k: cap.__setitem__("vis_patch_embed", arr(first_arg(a, k))), with_kwargs=True))
+    def hook_out(name):
+        return lambda m, a, o: cap.__setitem__(name, arr(o)) if name not in cap else None
+
+    def hook_pre_in(name):
+        return lambda m, a: cap.__setitem__(name, arr(a[0])) if name not in cap and a else None
+
     for i, blk in enumerate(vis.blocks):
         hooks.append(blk.register_forward_hook(lambda m, a, o, i=i: cap.__setitem__(f"vis_layer_{i}", arr(o))))
+        if FINE_STAGES:
+            prefix = f"vis_layer_{i}."
+            for attr, suffix in (("norm1", "norm1"), ("attn", "attn"), ("norm2", "norm2"), ("mlp", "mlp")):
+                sub = getattr(blk, attr, None)
+                if sub is None:
+                    raise RuntimeError(f"Qwen3-VL vision block missing {attr}")
+                hooks.append(sub.register_forward_hook(hook_out(prefix + suffix)))
+            qkv = getattr(getattr(blk, "attn", None), "qkv", None)
+            if qkv is None:
+                raise RuntimeError("Qwen3-VL vision attention missing qkv")
+            hooks.append(qkv.register_forward_hook(hook_out(prefix + "qkv")))
+            hooks.append(blk.norm2.register_forward_pre_hook(hook_pre_in(prefix + "post_attn")))
     hooks.append(txt.layers[0].register_forward_pre_hook(
         lambda m, a, k: cap.__setitem__("llm_embed", arr(first_arg(a, k))), with_kwargs=True))
     n_ds = len(getattr(vis, "deepstack_visual_indexes", [5, 11, 17]))
@@ -130,6 +149,21 @@ def dump_reference(model, proc, img_path, out_gguf):
         if 1 <= i <= n_ds:  # input of layer i = output of layer i-1 after its deepstack add
             hooks.append(lyr.register_forward_pre_hook(
                 lambda m, a, k, i=i: cap.__setitem__(f"llm_post_ds_{i - 1}", arr(first_arg(a, k))), with_kwargs=True))
+        if FINE_STAGES:
+            prefix = f"llm_layer_{i}."
+            for attr, suffix in (("input_layernorm", "attn_norm"), ("self_attn", "attn"),
+                                  ("post_attention_layernorm", "ffn_norm"), ("mlp", "ffn")):
+                sub = getattr(lyr, attr, None)
+                if sub is None:
+                    raise RuntimeError(f"Qwen3-VL decoder layer missing {attr}")
+                hooks.append(sub.register_forward_hook(hook_out(prefix + suffix)))
+            hooks.append(lyr.post_attention_layernorm.register_forward_pre_hook(
+                hook_pre_in(prefix + "post_attn")))
+            for attr, suffix in (("gate_proj", "ffn_gate"), ("up_proj", "ffn_up")):
+                sub = getattr(lyr.mlp, attr, None)
+                if sub is None:
+                    raise RuntimeError(f"Qwen3-VL MLP missing {attr}")
+                hooks.append(sub.register_forward_hook(hook_out(prefix + suffix)))
     hooks.append(txt.norm.register_forward_hook(lambda m, a, o: cap.__setitem__("llm_final_norm", arr(o))))
     # The mRoPE ids the text model actually receives (get_rope_index's
     # signature differs between transformers versions; this does not).
@@ -151,6 +185,8 @@ def dump_reference(model, proc, img_path, out_gguf):
 
     w = gguf.GGUFWriter(str(out_gguf), "qwen3vl_ref")
     w.add_string("general.name", "qwen3vl_reference_transformers")
+    if FINE_STAGES:
+        w.add_string("qwen3vl.fine_stages", "1")
     for name, a in cap.items():
         w.add_tensor(name, np.ascontiguousarray(a, dtype=np.float32), raw_dtype=gguf.GGMLQuantizationType.F32)
     w.write_header_to_file()
@@ -167,6 +203,8 @@ def run_cpp(exe, gguf_path, img, ref, patches_out, dump_dir):
     dump_dir.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, CRISPEMBED_QWEN2VL_REF=str(ref), CRISPEMBED_DUMP_PATCHES=str(patches_out),
                CRISPEMBED_DIFF_DUMP_DIR=str(dump_dir))
+    if FINE_STAGES:
+        env["CRISPEMBED_QWEN2VL_FINE_STAGES"] = "1"
     r = subprocess.run([str(exe), "-m", str(gguf_path), "--ocr", str(img), "--ocr-max-tokens", "4",
                         "-t", str(os.cpu_count() or 4)], capture_output=True, text=True, env=env, timeout=3600)
     stages = {}

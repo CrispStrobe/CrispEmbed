@@ -1240,6 +1240,13 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
 
     // ── ViT blocks ──
     const float attn_scale = 1.0f / std::sqrt((float)head_dim);
+    auto mark_fine_tensor = [&](ggml_tensor * t, const char * layer, const char * suffix) {
+        if (!ctx.fine_stage_observer || !t) return;
+        char fine_name[96];
+        std::snprintf(fine_name, sizeof(fine_name), "%s.%s", layer, suffix);
+        ggml_set_name(t, fine_name);
+        ggml_set_output(t);
+    };
 
     for (uint32_t il = 0; il < vhp.depth; il++) {
         const auto & blk = ctx.m.vis_blocks[il];
@@ -1247,12 +1254,16 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
 
         // Pre-attn norm (LayerNorm or RMSNorm)
         ggml_tensor * y = vnorm(x, blk.norm1_w, blk.norm1_b);
+        char vis_layer_name[64];
+        std::snprintf(vis_layer_name, sizeof(vis_layer_name), "vis_layer_%u", il);
+        mark_fine_tensor(y, vis_layer_name, "norm1");
 
         // QKV: fused (CrispEmbed/Qwen2.5-VL) or separate (llama.cpp mmproj)
         ggml_tensor *Q, *K, *V;
         if (blk.qkv_w) {
             ggml_tensor * qkv = model_matmul(ctx, g, blk.qkv_w, y);
             if (blk.qkv_b) qkv = ggml_add(g, qkv, blk.qkv_b);
+            mark_fine_tensor(qkv, vis_layer_name, "qkv");
             qkv = ggml_reshape_4d(g, qkv, head_dim, n_heads, 3, n_patches);
             Q = ggml_view_3d(g, qkv, head_dim, n_heads, n_patches, qkv->nb[1], qkv->nb[3], 0 * qkv->nb[2]);
             K = ggml_view_3d(g, qkv, head_dim, n_heads, n_patches, qkv->nb[1], qkv->nb[3], 1 * qkv->nb[2]);
@@ -1347,12 +1358,15 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
 
         attn_out = model_matmul(ctx, g, blk.proj_w, attn_out);
         if (blk.proj_b) attn_out = ggml_add(g, attn_out, blk.proj_b);
+        mark_fine_tensor(attn_out, vis_layer_name, "attn");
 
         x = ggml_add(g, residual, attn_out);
+        mark_fine_tensor(x, vis_layer_name, "post_attn");
 
         // Pre-FFN norm (LayerNorm or RMSNorm)
         residual = x;
         y = vnorm(x, blk.norm2_w, blk.norm2_b);
+        mark_fine_tensor(y, vis_layer_name, "norm2");
 
         // FFN: variant-aware
         ggml_tensor * ffn;
@@ -1396,11 +1410,10 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
             if (blk.ffn_down_b) ffn = ggml_add(g, ffn, blk.ffn_down_b);
         }
 
+        mark_fine_tensor(ffn, vis_layer_name, "mlp");
         x = ggml_add(g, residual, ffn);
 
-        char name[64];
-        std::snprintf(name, sizeof(name), "vis_layer_%u", il);
-        ggml_set_name(x, name);
+        ggml_set_name(x, vis_layer_name);
         if (observing(ctx)) ggml_set_output(x);
 
         // Qwen3-VL: mark deepstack layers as outputs for extraction
@@ -2512,7 +2525,34 @@ static bool encode_vision_impl(context & ctx, const float * patches, int n_patch
                         ctx.stage_observer(ctx.stage_observer_user, "vis_post_layernorm", pd.data(), pd.size());
                 }
             }
+            if (ctx.fine_stage_observer) {
+                for (uint32_t il = 0; il < ctx.m.vhp.depth; ++il) {
+                    for (const char * suffix : { "norm1", "qkv", "attn", "post_attn", "norm2", "mlp" }) {
+                        const std::string fine_name = "vis_layer_" + std::to_string(il) + "." + suffix;
+                        if (!vref.has(fine_name)) continue;
+                        ggml_tensor * ft = ggml_graph_get_tensor(gr.gf, fine_name.c_str());
+                        if (!ft) continue;
+                        std::vector<float> values(ggml_nelements(ft));
+                        ggml_backend_tensor_get(ft, values.data(), 0, values.size() * sizeof(float));
+                        auto r = vref.compare(fine_name, values.data(), values.size());
+                        fprintf(stderr, "  diff %s: cos_min=%.6f max_abs=%.2e %s\n", fine_name.c_str(), r.cos_min,
+                                r.max_abs, r.is_pass() ? "PASS" : "FAIL");
+                    }
+                }
+            }
         }
+    }
+    if (ctx.fine_stage_observer && ctx.stage_observer) {
+        auto emit_fine = [&](const std::string & fine_name) {
+            ggml_tensor * tensor = ggml_graph_get_tensor(gr.gf, fine_name.c_str());
+            if (!tensor) return;
+            std::vector<float> values(ggml_nelements(tensor));
+            ggml_backend_tensor_get(tensor, values.data(), 0, values.size() * sizeof(float));
+            ctx.stage_observer(ctx.stage_observer_user, fine_name.c_str(), values.data(), values.size());
+        };
+        for (uint32_t il = 0; il < ctx.m.vhp.depth; ++il)
+            for (const char * suffix : { "norm1", "qkv", "attn", "post_attn", "norm2", "mlp" })
+                emit_fine("vis_layer_" + std::to_string(il) + "." + suffix);
     }
 
     const int H = (int)ctx.m.vhp.hidden_size;
@@ -2939,13 +2979,23 @@ static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n
     }
 
     // Decoder layers
+    auto mark_fine_tensor = [&](ggml_tensor * t, const char * layer, const char * suffix) {
+        if (!ctx.fine_stage_observer || !t) return;
+        char fine_name[96];
+        std::snprintf(fine_name, sizeof(fine_name), "%s.%s", layer, suffix);
+        ggml_set_name(t, fine_name);
+        ggml_set_output(t);
+    };
     for (int il = 0; il < n_layers; il++) {
         const auto & ly = ctx.m.llm_layers[il];
+        char llm_layer_prefix[64];
+        std::snprintf(llm_layer_prefix, sizeof(llm_layer_prefix), "llm_layer_%d", il);
 
         ggml_tensor * residual = x;
 
         // Pre-attn RMSNorm
         ggml_tensor * normed = rmsnorm(x, ly.attn_norm_w);
+        mark_fine_tensor(normed, llm_layer_prefix, "attn_norm");
 
         // Q/K/V projections (separate, not fused)
         ggml_tensor * Q = model_matmul(ctx, g, ly.q_w, normed);
@@ -2971,7 +3021,7 @@ static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n
         }
 
         // Layer 0 debug: Q before RoPE
-        if (il == 0 && observing(ctx)) {
+        if (il == 0 && observing(ctx) && !ctx.fine_stage_observer) {
             ggml_tensor * Q_pre = ggml_cont(g, Q);
             Q_pre = ggml_reshape_2d(g, Q_pre, q_dim, n_tokens);
             Q_pre = ggml_cont(g, Q_pre);
@@ -2995,7 +3045,7 @@ static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n
                             0.0f, 0.0f);
 
         // Layer 0 debug: dump Q/K after RoPE for parity testing
-        if (il == 0 && observing(ctx)) {
+        if (il == 0 && observing(ctx) && !ctx.fine_stage_observer) {
             // Q: (head_dim, n_heads, T) → cont → reshape to (D, T) for comparison
             ggml_tensor * Q_dbg = ggml_cont(g, Q);
             Q_dbg = ggml_reshape_2d(g, Q_dbg, q_dim, n_tokens);
@@ -3060,16 +3110,19 @@ static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n
         // Output projection
         attn_out = model_matmul(ctx, g, ly.o_w, attn_out);
         if (ly.o_b) attn_out = ggml_add(g, attn_out, ly.o_b);
+        mark_fine_tensor(attn_out, llm_layer_prefix, "attn");
 
-        // Layer 0 debug: dump attn output and post-attn
-        if (il == 0 && observing(ctx)) {
+        // Layer 0 debug: dump attn output and post-attn (fine mode uses its
+        // per-layer names above and must not overwrite them)
+        if (il == 0 && observing(ctx) && !ctx.fine_stage_observer) {
             ggml_set_name(attn_out, "llm_L0_attn_out");
             ggml_set_output(attn_out);
         }
 
         x = ggml_add(g, residual, attn_out);
+        mark_fine_tensor(x, llm_layer_prefix, "post_attn");
 
-        if (il == 0 && observing(ctx)) {
+        if (il == 0 && observing(ctx) && !ctx.fine_stage_observer) {
             x = ggml_cont(g, x); // keep the materialized observation in the live graph
             ggml_set_name(x, "llm_L0_post_attn");
             ggml_set_output(x);
@@ -3078,13 +3131,17 @@ static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n
         // Pre-FFN RMSNorm
         residual = x;
         normed = rmsnorm(x, ly.ffn_norm_w);
+        mark_fine_tensor(normed, llm_layer_prefix, "ffn_norm");
 
         // SwiGLU FFN
         ggml_tensor * gate = model_matmul(ctx, g, ly.ffn_gate_w, normed);
+        mark_fine_tensor(gate, llm_layer_prefix, "ffn_gate");
         gate = ggml_silu(g, gate);
         ggml_tensor * up = model_matmul(ctx, g, ly.ffn_up_w, normed);
+        mark_fine_tensor(up, llm_layer_prefix, "ffn_up");
         ggml_tensor * ffn = ggml_mul(g, gate, up);
         ffn = model_matmul(ctx, g, ly.ffn_down_w, ffn);
+        mark_fine_tensor(ffn, llm_layer_prefix, "ffn");
         x = ggml_add(g, residual, ffn);
 
         char name[64];
@@ -3501,7 +3558,35 @@ static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n
                 fprintf(stderr, "  diff llm_final_norm: cos_min=%.6f max_abs=%.2e %s\n", r.cos_min, r.max_abs,
                         r.is_pass() ? "PASS" : "FAIL");
             }
+            if (ctx.fine_stage_observer) {
+                for (int il = 0; il < n_layers; ++il) {
+                    for (const char * suffix :
+                         { "attn_norm", "attn", "post_attn", "ffn_norm", "ffn_gate", "ffn_up", "ffn" }) {
+                        const std::string fine_name = "llm_layer_" + std::to_string(il) + "." + suffix;
+                        if (!ref.has(fine_name)) continue;
+                        ggml_tensor * ft = ggml_graph_get_tensor(gf, fine_name.c_str());
+                        if (!ft) continue;
+                        std::vector<float> values(ggml_nelements(ft));
+                        ggml_backend_tensor_get(ft, values.data(), 0, values.size() * sizeof(float));
+                        auto r = ref.compare(fine_name, values.data(), values.size());
+                        fprintf(stderr, "  diff %s: cos_min=%.6f max_abs=%.2e %s\n", fine_name.c_str(), r.cos_min,
+                                r.max_abs, r.is_pass() ? "PASS" : "FAIL");
+                    }
+                }
+            }
         }
+    }
+    if (ctx.fine_stage_observer && ctx.stage_observer) {
+        auto emit_fine = [&](const std::string & fine_name) {
+            ggml_tensor * tensor = ggml_graph_get_tensor(gf, fine_name.c_str());
+            if (!tensor) return;
+            std::vector<float> values(ggml_nelements(tensor));
+            ggml_backend_tensor_get(tensor, values.data(), 0, values.size() * sizeof(float));
+            ctx.stage_observer(ctx.stage_observer_user, fine_name.c_str(), values.data(), values.size());
+        };
+        for (int il = 0; il < n_layers; ++il)
+            for (const char * suffix : { "attn_norm", "attn", "post_attn", "ffn_norm", "ffn_gate", "ffn_up", "ffn" })
+                emit_fine("llm_layer_" + std::to_string(il) + "." + suffix);
     }
 
     // Keep graph alive for KV cache extraction by generate()
@@ -4803,6 +4888,9 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
         ctx->max_tokens = 0; // HF max_length=8192, subtract prompt at call time.
     }
 
+    // Opt-in only: emit per-layer norm/QKV/attention/post-attn/MLP boundaries
+    // for reference diffs; default-off leaves the production graph unchanged.
+    if (core_env::on("CRISPEMBED_QWEN2VL_FINE_STAGES")) ctx->inner.fine_stage_observer = true;
     // Pre-tokenize prompt when BPE merges are available
     if (ctx->tokenizer_can_encode) ctx->prompt_ids = ctx->tokenize(ctx->prompt);
     if (ctx->inner.is_teleocr &&

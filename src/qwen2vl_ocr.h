@@ -223,6 +223,10 @@ struct context {
     // null in production; setting diff_ref_path preserves graph intermediates.
     void (*stage_observer)(void *, const char *, const float *, size_t) = nullptr;
     void * stage_observer_user = nullptr;
+    // Opt-in finer per-layer stages (norm/QKV/attention/post-attn/MLP/mixer
+    // boundaries) for test-only observers and reference diff harnesses. The
+    // default false path leaves the production graph unchanged.
+    bool fine_stage_observer = false;
     // Device A/B evidence: when CRISPEMBED_QWEN2VL_STAGE_DUMP names a
     // directory, the vision merger output, prefill final-norm hidden states,
     // prefill last-row logits and the first decode steps' logits/hidden are

@@ -35,10 +35,13 @@ struct row_stats {
 
 size_t row_width(const std::string & name) {
     if (name == "input_patches") return 1176;
-    if (name == "vis_patch_embed" || name.rfind("vis_layer_", 0) == 0) return 1280;
-    if (name == "vis_merger_output" || name == "llm_embed" || name == "llm_final_norm" ||
-        name.rfind("llm_layer_", 0) == 0)
+    if (name == "vis_patch_embed") return 1280;
+    if (name.rfind("vis_layer_", 0) == 0) return name.find(".qkv") != std::string::npos ? 3840 : 1280;
+    if (name == "vis_merger_output" || name == "llm_embed" || name == "llm_final_norm") return 896;
+    if (name.rfind("llm_layer_", 0) == 0) {
+        if (name.find(".ffn_gate") != std::string::npos || name.find(".ffn_up") != std::string::npos) return 4864;
         return 896;
+    }
     return 0;
 }
 
@@ -115,12 +118,20 @@ void observe(void * user, const char * name, const float * data, size_t count) {
     }
 }
 
-std::vector<std::string> required_stages() {
+std::vector<std::string> required_stages(bool fine_stages) {
     std::vector<std::string> result = { "input_patches", "vis_patch_embed" };
     for (int i = 0; i < 32; ++i) result.push_back("vis_layer_" + std::to_string(i));
     result.insert(result.end(), { "vis_merger_output", "input_ids", "mrope_positions", "llm_embed" });
     for (int i = 0; i < 24; ++i) result.push_back("llm_layer_" + std::to_string(i));
     result.insert(result.end(), { "llm_final_norm", "llm_logits_last" });
+    if (fine_stages) {
+        for (int i = 0; i < 32; ++i)
+            for (const char * suffix : { "norm1", "qkv", "attn", "post_attn", "norm2", "mlp" })
+                result.push_back("vis_layer_" + std::to_string(i) + "." + suffix);
+        for (int i = 0; i < 24; ++i)
+            for (const char * suffix : { "attn_norm", "attn", "post_attn", "ffn_norm", "ffn_gate", "ffn_up", "ffn" })
+                result.push_back("llm_layer_" + std::to_string(i) + "." + suffix);
+    }
     return result;
 }
 
@@ -155,7 +166,8 @@ int execute(int argc, char ** argv) {
         std::fprintf(stderr, "Reference source identity does not match this protocol\n");
         return 2;
     }
-    const auto expected = required_stages();
+    const bool fine_stages = ref.meta("mineru25.fine_stages") == "1";
+    const auto expected = required_stages(fine_stages);
     for (const auto & name : expected) {
         if (!ref.has(name)) {
             std::fprintf(stderr, "Required reference stage missing: %s\n", name.c_str());
@@ -220,6 +232,7 @@ int execute(int argc, char ** argv) {
     ctx.diff_ref_path = argv[2];
     ctx.stage_observer = observe;
     ctx.stage_observer_user = &observations;
+    ctx.fine_stage_observer = fine_stages;
     qwen2vl_ocr::vision_result vision;
     if (!qwen2vl_ocr::encode_vision(ctx, patches.first, int(patch_count), grid, vision)) {
         qwen2vl_ocr::free_(ctx);
@@ -257,8 +270,9 @@ int execute(int argc, char ** argv) {
     bool all_pass_v2 = ran && argmax_equal;
     std::string first_failure_v2;
     std::printf("{\"schema\":\"crispembed.mineru25.stages.v1\",\"scope\":\"reference-patch-fed composed graph\","
-                "\"max_abs_budget\":%.17g,\"min_cos_budget\":%.17g,\"grid_thw\":[%d,%d,%d],\"stages\":[",
-                max_abs, min_cos, grid[0], grid[1], grid[2]);
+                "\"fine_stages\":%s,\"max_abs_budget\":%.17g,\"min_cos_budget\":%.17g,"
+                "\"grid_thw\":[%d,%d,%d],\"stages\":[",
+                fine_stages ? "true" : "false", max_abs, min_cos, grid[0], grid[1], grid[2]);
     for (size_t i = 0; i < expected.size(); ++i) {
         const auto & name = expected[i];
         const auto found = observations.stages.find(name);
