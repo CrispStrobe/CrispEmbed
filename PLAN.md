@@ -41,6 +41,16 @@ for [PR 332](https://github.com/CrispStrobe/CrispEmbed/pull/332), which
 handles invalid direct CLI recognition results and propagates GLM-OCR engine
 failures through the OCR pipeline.
 
+## Current-fork CPU OCR parity follow-up (20 December 2026)
+
+The two hosted replays at CrispEmbed `b8ba93a0e` with ggml `78f79429`
+completed on portable CPU builds.
+
+| Replay | Result | Remaining qualification |
+|---|---|---|
+| PP-OCRv6 Tiny | 15 scalar and 11 graph stages. The 732,036 logits had cosines 0.9999990 and 0.9999988, with maximum absolute errors 0.1089 and 0.1509. The three-line page had 0% CER and the missing-recognizer recovery returned exact text. | The receipt had 41 regions and 3.93% CER versus 42 regions and 2.21% CER in the previous replay. The existing protocol's 10% ceiling passed. The receipt exceeds the 3% promotion threshold. One quantity header disappeared. Locate the first detector or crop difference before changing the profile. [Hosted replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833) |
+| InternVL2-1B | 217 stages per precision arm on one matched form. All four F16/Q8_0 legacy/full erf arms matched the original 56 generated IDs. F16 worst stage cosine was approximately 0.999999. Q8_0 worst stage cosine was -0.0634 in legacy mode and 0.6800 with full precision mode. | The Q8_0 intermediate differences remain substantial despite the exact bounded decode. The run leaves the quality, port, publication and default flags false. [Hosted replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594478166) |
+
 ## Active lane claims — 19 December 2026
 
 Claimed to prevent overlap with parallel agents; a claim is execution scope, not a
