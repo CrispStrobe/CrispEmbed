@@ -25,6 +25,59 @@ Deferred/blocked and not claimed here: Josev final-pair calibration requires a
 a separate licensed held-out corpus; OvisOCR2 quantization needs a fresh
 development protocol. Do not fit those lanes to existing frozen negatives.
 
+## Document-VLM pipeline follow-ups and stage-diff audit — 20 December 2026
+
+Lane `feat/vlm-pipeline-diff-audit-20261220` (completed; claim released) audited
+why the 20 December non-qualifying document-VLM panel entries failed, extended
+missing stage capture opt-in, and separated fixable pipeline setup from model
+limits. Evidence: [follow-up receipt](tests/results/vlm-followup-20261220.json),
+[stage-diff coverage audit](docs/vlm-stage-diff-audit.md), and
+[MinerU fine-stage receipt](tests/results/mineru25/fine-stage-validation-20261220.json).
+No runtime default, alias, published artifact, quantizer policy or app pin changed.
+
+- **Opt-in fine stages (source `313997405`):** `src/qwen2vl_ocr.h`/`src/qwen2vl_ocr.cpp`
+  emit per-block vision `norm1/qkv/attn/post_attn/norm2/mlp` and per-layer decoder
+  `attn_norm/attn/post_attn/ffn_norm/ffn_gate/ffn_up/ffn` only when requested.
+  `tools/mineru25_validate.py reference --fine-stages` writes 360 extra real-HF
+  stages (424 total) with `mineru25.fine_stages=1`; `tests/mineru25_diff.cpp`
+  automatically requires all 424 for new references and keeps old 64-stage
+  references unchanged. `tools/ci-heavy/qwen3vl_stage_diff.py --fine-stages` adds
+  340 stages plus `llm_logits_last`; the default-off `CRISPEMBED_QWEN2VL_FINE_STAGES=1`
+  flag is documented in `docs/environment-variables.md`. On the hosted formula
+  case all 424 stages were observed once and finite; strict v1 failed 89 stages
+  with first `vis_layer_19`, and v2 failed `vis_layer_18.mlp` and `vis_layer_24.mlp`
+  that the coarse 64-stage v2 gate passed. Existing gates/receipts are unchanged.
+- **MinerU pipeline vs model:** the six-page panel used generic single-image
+  recognition at 1024 cap, not MinerU's native full-document layout/crop route.
+  The native route at 2048 cap measures 0.85% mean / 2.68% max text CER (form
+  1.88%, degraded 2.68%; all six under 3%). Independent layout/table/reading-order
+  gold remains open, so document parsing is still not promotion-ready.
+- **LightOnOCR-2 cap vs degraded gap:** form 28.01% at 1024 cap was truncation;
+  Q4_K 4096 scored 2.85% and F16 4096 scored 1.84%, with F16 form normalized-equal
+  to upstream F32. The pinned upstream F32 GPU reference (4096 cap) scored 1.15%
+  mean / 3.51% max; degraded 3.51% still misses 3% upstream, while native degraded
+  is materially worse (Q4_K 13.20%, F16 16.29%). Clean/table pages are strong.
+  A real pinned all-stage LightOnOCR-2 trace is still required (legacy dumper warns
+  it is partial vision-only).
+- **OvisOCR2 full-page fit:** the native panel forced-fit 22,320→912 patches and
+  capped at 1024. The pinned original vLLM F16 full-patch GPU reference (same
+  rendered prompt and `448²–2880²` processor bounds) scored 4.49% mean / 12.37%
+  max at 1024 cap and form 1.88% at 4096; table 0%, Kafka 0.79%, German 1.36%,
+  English 0.37%. Degraded remains 12.37% at full resolution (native fitted
+  28.25%), so the bounded ≤1024-patch crop profile stays the only qualified
+  profile. An opt-in larger-page/tiled path and its numerical/gate/memory evidence
+  remain open; 2048-patch numerical gate still fails and Q8/Q4 stay rejected.
+- **Qwen3-VL current-source gap:** fresh F16 (4.79% mean; form 8.08%, degraded
+  6.80%, table 10.72%) and Q8_0 (table 10.72%, same text as F16) fail the three
+  classes, while the committed upstream F32 1 MP table reference is 0.0%. F16 and
+  Q8_0 diverge from upstream identically at generated token 53, so weight
+  precision is not the explanation; run the opt-in fine-stage trace on the
+  current source and freeze a receipt before any parity or promotion claim.
+- **Unchanged limits:** InternVL2 and Unlimited-OCR-2 upstream-model/receipt
+  failures remain model/document-quality limits as recorded; #287 remains blocked
+  on Paddle checkpoint identity; #297 awaits owner review; no blocked/failing PR is
+  merged. All hosted follow-ups cover only the frozen six development pages.
+
 ## PaddleOCR-VL continuous decoding and document parsing (19 December 2026)
 
 [PR 324](https://github.com/CrispStrobe/CrispEmbed/pull/324) combines the

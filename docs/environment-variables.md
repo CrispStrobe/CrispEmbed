@@ -1495,7 +1495,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QARI_NO_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |
 | `CRISPEMBED_QWEN2VL_BENCH` | on | off | bool | debug | `src/qwen2vl_ocr.cpp` |  |
-| `CRISPEMBED_QWEN2VL_FINE_STAGES` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_FINE_STAGES` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | Opt-in only: emit per-layer norm/QKV/attention/post-attn/MLP boundaries for reference diffs; default-off leaves the production graph unchanged. |
 | `CRISPEMBED_QWEN2VL_MAX_PIXELS` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP` | value | unset | value | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP_CALL` | value | unset | int | debug | `src/qwen2vl_ocr.cpp` |  |

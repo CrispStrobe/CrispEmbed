@@ -15,6 +15,9 @@ compares when CRISPEMBED_QWEN2VL_REF is set:
   llm_layer_i     (T, D)    decoder layer outputs (before deepstack add)
   llm_post_ds_i   (T, D)    after the deepstack add = input of layer i+1
   llm_final_norm  (T, D)
+  llm_logits_last (V)       last prompt-position logits
+  --fine-stages additionally captures per vision block norm1/qkv/attn/post_attn/norm2/mlp
+  and per decoder layer attn_norm/attn/post_attn/ffn_norm/ffn_gate/ffn_up/ffn.
 Plus input pixels: C++ CRISPEMBED_DUMP_PATCHES vs the processor's pixel_values.
 
 The C++ side runs the F16 GGUF on CPU. fox.png is the control arm: every stage
@@ -171,7 +174,9 @@ def dump_reference(model, proc, img_path, out_gguf):
     hooks.append(txt.register_forward_pre_hook(
         lambda m, a, k: pos_cap.__setitem__("p", k.get("position_ids")), with_kwargs=True))
     with torch.no_grad():
-        model(**inputs)
+        model_output = model(**inputs)
+    if getattr(model_output, "logits", None) is not None:
+        cap["llm_logits_last"] = model_output.logits[0, -1].detach().float().cpu().numpy().copy()
     for h in hooks:
         h.remove()
     pos = pos_cap.get("p")

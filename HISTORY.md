@@ -1,3 +1,75 @@
+## 20 December 2026 — document-VLM pipeline follow-ups and stage-diff audit
+
+Branch `feat/vlm-pipeline-diff-audit-20261220` (claim released) audited the
+non-qualifying document-VLM panel entries, extended missing stage capture
+opt-in, and separated pipeline setup from model limits. Receipts:
+[tests/results/vlm-followup-20261220.json](tests/results/vlm-followup-20261220.json),
+[tests/results/mineru25/fine-stage-validation-20261220.json](tests/results/mineru25/fine-stage-validation-20261220.json),
+and the coverage audit [docs/vlm-stage-diff-audit.md](docs/vlm-stage-diff-audit.md).
+No runtime default, alias, published artifact, quantizer policy or app pin changed.
+
+- **Stage-diff coverage and opt-in fine capture:** existing `crispembed-diff`
+  evidence covers OvisOCR2 (943 frozen original fields, 183–189 decoder stages/arm,
+  probes limited to vision blocks 5/11), InternVL2 (217/109 per-tile stages) and
+  Unlimited-OCR-2 (58 paired first-prefill F16 stages, no original intermediate
+  gold), while MinerU had 64 coarse stages, Qwen3-VL had layer-only script output
+  with no committed current receipt, and LightOnOCR-2 had no real all-stage result
+  (the legacy vision-only dumper now warns). Source `313997405` adds default-off
+  `fine_stage_observer` emission in `src/qwen2vl_ocr.{h,cpp}`; MinerU
+  `--fine-stages` writes 360 extra real-HF stages (424 total, auto-required only
+  when reference metadata says so); Qwen3-VL `--fine-stages` adds 340 stages plus
+  `llm_logits_last` behind documented default-off
+  `CRISPEMBED_QWEN2VL_FINE_STAGES=1`. Hosted formula validation observed all 424
+  stages once and finite: strict v1 failed 89 stages (first `vis_layer_19`, max abs
+  0.0020198822); v2 failed `vis_layer_18.mlp` (rel RMS 1.01189631e-5, max abs
+  0.00153303146, cos_min 0.999999642) and `vis_layer_24.mlp` (rel RMS 1.06465145e-5,
+  max abs 0.000788807869, cos_min 0.999999881), sub-layer exceedances the coarse
+  64-stage v2 gate passed. Existing gates and receipts remain unchanged.
+- **MinerU2.5-Pro-2604 full-document route:** the panel used generic single-image
+  recognition at 1024 cap, not the native layout/crop document route. Hosted
+  portable CPU at source `e7b348299` ran `--ocr-pipeline --ocr-engine mineru25-pro
+  --ocr-rec … --ocr-max-tokens 2048` with the pinned F16 artifact; all six pages
+  returned one region and passed the 3% text-CER gate at **0.85% mean / 2.68% max**
+  (form 1.88%, degraded 2.68%; German/English/table 0%). Layout/table structural
+  and reading-order gold remains unscored; document parsing stays not
+  promotion-ready.
+- **LightOnOCR-2 cap and native degraded gap:** hosted CPU source `e7b348299`
+  4096-cap Q4_K scored **3.14% mean** (form 2.85%, degraded 13.20%, clean/table
+  0.25–1.6%/0.44%); F16 form was **1.84%** (normalized-equal to upstream F32) and
+  F16 degraded 16.29%; the 1024-cap form control reproduced 28.01%. Pinned upstream
+  F32 GPU 4096-cap reference scored **1.15% mean / 3.51% max** (form 1.84%, table
+  0.44%, clean/Kafka 0.25–0.61%, degraded 3.51%); the first upstream attempt OOMed
+  on table under eager attention and was resumed with per-page cache clearing while
+  preserving the two completed pages. Form failure was the cap, but degraded misses
+  3% even upstream and native degraded differs by 68/84 normalized chars from
+  upstream (13.20/16.29% vs 3.51%), leaving a material native gap and no real
+  all-stage LightOnOCR-2 trace yet.
+- **OvisOCR2 full-page reference:** native panel full-page fit (form 22,320→912
+  patches, 1024 cap) scored 18.28% mean / 72.5% max. Pinned original vLLM
+  `0.22.1+cu129` F16 on Tesla T4 with verified source/checkpoint, recorded rendered
+  prompt hash, original `TRITON_ATTN`/Triton GDN settings and `448²–2880²`
+  processor bounds scored **4.49% mean / 12.37% max at 1024 cap** on all six
+  full-grid pages (table 0%, Kafka 0.79%, German 1.36%, English 0.37%, form 12.08%
+  length-truncated, degraded 12.37%), and form **1.88% at 4096 cap** (1,119 tokens,
+  stop). Degraded stayed 12.37% with identical 174-token output at both caps
+  (native fitted 28.25%). Full-page failures are dominated by the patch fit/cap,
+  but degraded still misses 3% upstream; the ≤1024-patch CPU crop profile remains
+  the only qualified Ovis profile, with larger-page/tiled opt-in and numerical gate
+  open (2048-patch numerical gate still fails; Q8/Q4 rejected).
+- **Qwen3-VL precision separation:** fresh source `e7b348299` 1 MP F16 scored
+  **4.79% mean / 10.72% max** (form 8.08%, degraded 6.80%, table 10.72%); Q8_0 on
+  the three failing pages reproduced the same table text (10.72%). The committed
+  upstream F32 1 MP table reference is 0.0% (245 tokens), and F16/Q8_0 identically
+  diverge from its token stream at generated token 53 (`[15, 12984]` upstream vs
+  `[15056]` native). Weight precision is not the explanation; a current-source
+  prompt/preprocessing/numeric parity gap remains open pending the new fine-stage
+  receipt. No promotion or parity claim is made.
+- **Unchanged:** InternVL2 and Unlimited-OCR-2 upstream-model/receipt failures remain
+  model/document-quality limits; #287 remains blocked on Paddle checkpoint identity
+  and #297 awaits release-owner review; no blocked/failing PR was merged. Follow-ups
+  cover only the frozen six development pages, and CPU hosted runs are not latency
+  comparisons against the upstream GPU references.
+
 ## 20 December 2026 — document-VLM six-page panel and promotion triage
 
 Hosted portable Kaggle CPU kernels at source `b8ba93a0e` (`GGML_NATIVE=OFF`,

@@ -15,6 +15,11 @@ Examples (see docs/mineru25-pro.md for installation):
   python tools/mineru25_validate.py compare --reference reference.json \
     --native build/test-mineru25-run --gguf mineru25-f32.gguf \
     --image page.png --output comparison.json
+
+Pass ``reference --fine-stages`` with ``--dump-reference`` to capture the 360
+additional per-layer norm/QKV/attention/post-attn/MLP stages (424 total) and
+write ``mineru25.fine_stages=1``; tests/mineru25_diff.cpp then requires them
+automatically while old 64-stage references keep their original contract.
 """
 
 from __future__ import annotations

@@ -3558,6 +3558,12 @@ static bool run_llm_forward_impl(context & ctx, const int32_t * token_ids, int n
                 fprintf(stderr, "  diff llm_final_norm: cos_min=%.6f max_abs=%.2e %s\n", r.cos_min, r.max_abs,
                         r.is_pass() ? "PASS" : "FAIL");
             }
+            if (ref.has("llm_logits_last") && out.logits && out.n_logits > 0) {
+                const float * last = out.logits + size_t(out.n_logits - 1) * out.vocab_size;
+                auto r = ref.compare("llm_logits_last", last, size_t(out.vocab_size));
+                fprintf(stderr, "  diff llm_logits_last: cos_min=%.6f max_abs=%.2e %s\n", r.cos_min, r.max_abs,
+                        r.is_pass() ? "PASS" : "FAIL");
+            }
             if (ctx.fine_stage_observer) {
                 for (int il = 0; il < n_layers; ++il) {
                     for (const char * suffix :
