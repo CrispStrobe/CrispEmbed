@@ -899,6 +899,8 @@ static bool run_projection(context & ctx, const std::vector<float> & vis_out, in
         }
     }
 
+    test_emit(ctx, "proj_norm", vis_normed);
+
     // Spatial merge on CPU: group 2×2 patches → concat features.
     // Mistral3PatchMerger uses F.unfold, which orders the merge_dim vector
     // CHANNEL-major: [c0·(k00,k01,k10,k11), c1·(...), ...] — i.e. for each of
