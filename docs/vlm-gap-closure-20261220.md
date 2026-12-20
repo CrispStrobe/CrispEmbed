@@ -78,7 +78,7 @@ bytes or defaults.
 Compact receipts are in
 [`stages/lightonocr2/degraded/`](../tests/results/vlm-gap-closure-20261220/stages/lightonocr2/degraded/receipt.json);
 raw reference arrays and F16 parity native dumps are retained in the private
-Kaggle dataset `chr1s4/crispembed-vlm-gap-lightonocr2-raw-20261220`
+Kaggle dataset `${KAGGLE_ACCOUNT}/crispembed-vlm-gap-lightonocr2-raw-20261220`
 (`raw-reference-f16parity.tar.gz`, 1,509,057,205 bytes, SHA-256
 `eab7f57bb59954bc02e495fa2c1e092b2845032e74e9f75f2ceae6ffb874c371`) with
 per-file hashes in `raw-manifests.json`.

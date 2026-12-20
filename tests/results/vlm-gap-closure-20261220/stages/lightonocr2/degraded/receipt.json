@@ -204,7 +204,7 @@
   }
  },
  "raw_retention": {
-  "dataset": "chr1s4/crispembed-vlm-gap-lightonocr2-raw-20261220",
+  "dataset": "${KAGGLE_ACCOUNT}/crispembed-vlm-gap-lightonocr2-raw-20261220",
   "archive_rel": "raw-reference-f16parity.tar.gz",
   "archive_bytes": 1509057205,
   "archive_sha256": "eab7f57bb59954bc02e495fa2c1e092b2845032e74e9f75f2ceae6ffb874c371",
