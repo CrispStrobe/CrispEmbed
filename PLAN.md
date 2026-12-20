@@ -43,19 +43,27 @@ current artifacts and the release-pack consumer replay are still open.
 | Windows CUDA | [17360488063](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953/artifacts/17360488063) | 713,087,528 | `ddde83698546aa7f357bbfa3ea32cee4a2ccdc27d72bc19bd3bfb8b41676d8ad` |
 | Linux CUDA | [17359457782](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953/artifacts/17359457782) | 1,023,971,045 | `e4e81f6f3a1191f3fcbdaf96dc1cd5b29a0791cb7d78f086213a8c2606359557` |
 
-The separate release-pack build at `e56459f1` passed the Linux Vulkan
-dependency scan and hosted CLI startup. This check is for executable startup.
-The Windows fallback and loadable CUDA packs need their own verification.
+The separate release-pack candidate passed four jobs at `e56459f1` and ggml
+`78f79429`. Linux Vulkan passed the dependency scan and hosted CLI startup.
+Windows Vulkan lists `vulkan-1.dll` solely in the PE delay-load table. Both
+CUDA packs export `ggml_backend_init` and include the CUDA 13 runtime,
+cuBLAS and cuBLASLt. The packaging change merged in PR 297. Physical device
+inference, Windows startup with the loader absent, a release manifest and
+the CrispSorter consumer replay remain open.
 [Release-pack build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50600355740)
+[PR 297](https://github.com/CrispStrobe/CrispEmbed/pull/297)
 
 The portable upstream-stage replay for PP-OCRv6 and the current-fork InternVL2
 form comparison are tracked in [run 50594386833](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833)
 and [run 50594478166](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594478166).
-The compact GLM-OCR and LightOnOCR-2 CPU controls are tracked in
-[run 50600093852](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50600093852)
-for [PR 332](https://github.com/CrispStrobe/CrispEmbed/pull/332), which
-handles invalid direct CLI recognition results and propagates GLM-OCR engine
-failures through the OCR pipeline.
+The [compact CPU control](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50600093852)
+passed at `0edde8d4` and ggml `78f79429`. GLM-OCR Q8_0 matched the English
+and printed Japanese fixtures (8.04 s and 7.99 s). LightOnOCR-2 Q4_K matched
+the English fixture (5.63 s). All three had 0% CER and WER after NFC and
+whitespace normalization. The run used two CPU threads and passed all 125
+orchestrator checks. It compiled the GLM differential driver. Document-level
+parity and GPU inference are separate checks. [PR 332](https://github.com/CrispStrobe/CrispEmbed/pull/332)
+merged direct CLI failure exit status and GLM failure propagation.
 
 ## Current-fork CPU OCR parity follow-up (20 December 2026)
 
