@@ -2,6 +2,45 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
+## Windows RTX A1000 OCR verification (20 December 2026)
+
+The Windows v0.17.21 standalone CUDA and Vulkan packages, release source
+`e93b58b89` and ggml `3a27b6c6`, were exercised sequentially on an NVIDIA
+RTX A1000 Laptop GPU with 4,096 MiB VRAM and driver 610.60. The pinned Tiny
+F16 detector and Q8-head recognizer used two threads. The inputs were the
+authored three-line German fixture and the public Commons receipt from the
+[CPU qualification](docs/validation/ppocrv6-qualification-20261203/README.md).
+
+| Backend | Three-line page | Commons receipt | Peak sampled GPU memory on receipt |
+|---|---|---|---|
+| CUDA | 3 regions, exact text | 42 regions, 2.21% CER | 299 MiB |
+| Vulkan | 3 regions, exact text | 42 regions, 2.46% CER | 277 MiB |
+
+Both forced-GPU runs logged the intended backend for detection and fused
+recognizer batches. The release CUDA receipt also logged a CPU reference
+fallback for an individual recognition path. The default one-shot Vulkan
+run logged CPU detection on the three-line fixture. Separate forced Vulkan
+execution confirmed placement on the NVIDIA device. The receipt text differs
+between backends in timestamp spacing and capitalization of the subtotal label.
+These are smoke results for the released runtime on two fixed fixtures.
+
+The standalone CUDA package also completed the printed Japanese GLM-OCR Q8_0
+fixture at 2.08% CER with 1,329 MiB peak sampled GPU memory. The output omitted
+one line break. The local Vulkan GLM run ended before a result, and LightOnOCR-2
+did not start because of the host RAM guard. Remaining checks use hosted
+execution.
+
+The current-fork Windows artifact build at `b8ba93a0e` with ggml
+`78f79429` is tracked in [CI run 50594435953](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953).
+The portable upstream-stage replay for PP-OCRv6 and the current-fork InternVL2
+form comparison are tracked in [run 50594386833](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833)
+and [run 50594478166](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594478166).
+The compact GLM-OCR and LightOnOCR-2 CPU controls are tracked in
+[run 50600093852](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50600093852)
+for [PR 332](https://github.com/CrispStrobe/CrispEmbed/pull/332), which
+handles invalid direct CLI recognition results and propagates GLM-OCR engine
+failures through the OCR pipeline.
+
 ## Active lane claims — 19 December 2026
 
 Claimed to prevent overlap with parallel agents; a claim is execution scope, not a
