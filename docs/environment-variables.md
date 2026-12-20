@@ -70,6 +70,7 @@ inventory: *production default (opt-out)*, *default-off experimental / opt-in*,
 | `CRISPEMBED_FORCE_CPU` | unset | Force the CPU backend for the main embedding context (also honoured by GLiNER). |
 | `CRISPEMBED_SHARED_GPU_BACKEND` | off | Share one GPU backend between contexts. |
 | `CRISPEMBED_GPU_PREF_CPU_LEGACY` | unset | Restore the legacy CPU-preference rule for GPU backend selection. |
+| `CRISPEMBED_BACKEND_PATH` | unset | CLI and server load ggml backend modules from a file or directory before loading a model. See `crispembed_load_backends`. |
 | `CRISPEMBED_GPU_DEVICE` | unset | Pick the GPU device by name (`Vulkan1`, `CUDA0`, case-insensitive) or by zero-based index over the registered GPU/iGPU devices. Unset: a discrete GPU wins over an integrated one, then the device with the most memory. `GGML_VK_VISIBLE_DEVICES` still limits which Vulkan devices exist. |
 | `CRISPEMBED_METAL_RESIDENCY`, `CRISPEMBED_METAL_PIPELINE_CACHE_MAX_MB` | unset | Metal residency-set and pipeline-cache tuning. |
 | `CRISPEMBED_CONV2D_GEMM`, `CRISPEMBED_CONV2D_MK`, `CRISPEMBED_CONV2D_THREADS`, `CRISPEMBED_CONV1X1_FAST`, `CRISPEMBED_CONVDW_FAST` | unset | Shared CPU convolution kernels (`src/core/cpu_ops.h`): GEMM path, micro-kernel, thread count. |
@@ -516,7 +517,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-565 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+566 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -524,6 +525,7 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_ACCEPT_BIOMETRIC` | value | unset | string | tuning / config | `examples/cli/model_mgr.cpp`, `examples/face_verify.py`, `src/crispembed.cpp` |  |
 | `CRISPEMBED_ALLOW_UNPINNED_MODEL` | value | unset | path | tuning / config | `examples/cli/model_mgr.cpp` |  |
+| `CRISPEMBED_BACKEND_PATH` | value | unset | path | tuning / config | `examples/cli/main.cpp`, `examples/server/server.cpp` | Optional out-of-tree backend modules (e.g. the CUDA backend archive). |
 | `CRISPEMBED_BIENCODER_ROLES` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/main.cpp` |  |
 | `CRISPEMBED_CACHE_DIR` | set/value | unset | path | tuning / config | `examples/cli/main.cpp`, `examples/cli/model_mgr.cpp` | else |
 | `CRISPEMBED_ENFORCE_LICENSE_GATE` | on | off | bool | default-off experimental / opt-in | `examples/cli/model_mgr.cpp` |  |
