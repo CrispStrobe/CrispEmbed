@@ -167,8 +167,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m venv "$RUNNER_TEMP/paddle-venv"
-          source "$RUNNER_TEMP/paddle-venv/bin/activate"
+          work="$RUNNER_TEMP"
+          venv_bin=bin
+          build_output="$PWD/build-device/bin"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            work=$(cygpath -u "$work")
+            venv_bin=Scripts
+            build_output=$(cygpath -m "$build_output")
+          fi
+          python -m venv "$work/paddle-venv"
+          source "$work/paddle-venv/$venv_bin/activate"
           python -m pip install numpy==2.2.6 gguf==0.17.1 pillow==13.0.0
           case "$DEVICE" in
             cuda) flags=(-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=native) ;;
@@ -176,10 +184,12 @@ jobs:
             vulkan) flags=(-DGGML_VULKAN=ON) ;;
             *) exit 2 ;;
           esac
-          cmake -S . -B build-device -DCMAKE_BUILD_TYPE=Release "${flags[@]}"
-          cmake --build build-device --target test-paddle-batch-live test-paddle-document-run -j4
-          bash tools/check_paddle_document.sh build-device "$RUNNER_TEMP/paddle-device" --require-gpu
-          python - "$RUNNER_TEMP/paddle-device/results" <<'PY'
+          # Keep the executables and ggml DLLs together on multi-config Windows builds.
+          cmake -S . -B build-device -DCMAKE_BUILD_TYPE=Release \
+            "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE=$build_output" "${flags[@]}"
+          cmake --build build-device --config Release --target test-paddle-batch-live test-paddle-document-run -j4
+          bash tools/check_paddle_document.sh build-device/bin "$work/paddle-device" --require-gpu
+          python - "$work/paddle-device/results" <<'PY'
           import json, os, re, sys
           from pathlib import Path
           expected = {"cuda": "CUDA", "metal": "MTL", "vulkan": "Vulkan"}[os.environ["DEVICE"]]

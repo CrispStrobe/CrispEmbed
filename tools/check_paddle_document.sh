@@ -5,6 +5,16 @@ set -euo pipefail
 build=${1:?expected build directory}
 dir=${2:?expected new working directory}
 shift 2
+batch_runner="$build/test-paddle-batch-live"
+document_runner="$build/test-paddle-document-run"
+if [[ -f "$batch_runner.exe" && -f "$document_runner.exe" ]]; then
+    batch_runner+=.exe
+    document_runner+=.exe
+fi
+if [[ ! -x "$batch_runner" || ! -x "$document_runner" ]]; then
+    echo "Expected executable Paddle batch and document runners in $build" >&2
+    exit 2
+fi
 mode=()
 snapshot=''
 model=''
@@ -39,11 +49,11 @@ export CRISPEMBED_PADDLE_BATCH=1 CRISPEMBED_PP_DOCLAYOUT_V4=1
 git rev-parse HEAD > "$dir/results/source.txt"
 # Force a true scalar and continuous CPU control, even on a GPU build.
 QWEN2VL_OCR_FORCE_CPU=1 CRISPEMBED_PADDLEOCR_VL_MMAP=1 \
-    "$build/test-paddle-batch-live" "$model" 4 > "$dir/results/batch-cpu.json"
+    "$batch_runner" "$model" 4 > "$dir/results/batch-cpu.json"
 compare=(--cpu "$dir/results/batch-cpu.json")
 if (( ${#mode[@]} )); then
     unset QWEN2VL_OCR_FORCE_CPU
-    "$build/test-paddle-batch-live" "$model" 4 --require-gpu > "$dir/results/batch.json"
+    "$batch_runner" "$model" 4 --require-gpu > "$dir/results/batch.json"
     compare+=(--gpu "$dir/results/batch.json")
 else
     export QWEN2VL_OCR_FORCE_CPU=1 CRISPEMBED_PADDLEOCR_VL_MMAP=1
@@ -51,7 +61,7 @@ else
 fi
 python tools/paddle_batch_validate.py "${compare[@]}" --output "$dir/results/batch-comparison.json"
 for width in 1 2; do
-    "$build/test-paddle-document-run" --layout "$dir/layout/pp-doclayout-v4-f32.gguf" \
+    "$document_runner" --layout "$dir/layout/pp-doclayout-v4-f32.gguf" \
         --model "$model" --image tests/regression/images/cc0/simple_table.jpg \
         --threads 4 --batch-size "$width" --max-tokens 256 > "$dir/results/page-$width.json"
 done
@@ -72,7 +82,7 @@ PY
 for name in tilt turn; do
     correction=homography
     if [[ "$name" == turn ]]; then correction=quarter_turn; fi
-    CRISPEMBED_PADDLE_RECTIFY=1 "$build/test-paddle-document-run" \
+    CRISPEMBED_PADDLE_RECTIFY=1 "$document_runner" \
         --layout "$dir/layout/pp-doclayout-v4-f32.gguf" --model "$model" --image "$dir/$name.png" \
         --threads 4 --batch-size 2 --max-tokens 256 --rectify 1 > "$dir/results/$name.json"
     python tools/paddle_document_validate.py --page "$dir/results/$name.json" --require-shared "${mode[@]}" \
