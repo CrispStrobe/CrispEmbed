@@ -30,16 +30,40 @@ one line break. The local Vulkan GLM run ended before a result, and LightOnOCR-2
 did not start because of the host RAM guard. Remaining checks use hosted
 execution.
 
-The current-fork Windows artifact build at `b8ba93a0e` with ggml
-`78f79429` is tracked in [CI run 50594435953](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953).
+The standalone desktop build at CrispEmbed `b8ba93a0e` with ggml
+`78f79429` built and packaged Windows Vulkan and Windows/Linux CUDA.
+The SHA-256 values below are GitHub Actions artifact digests. The Linux
+CUDA slim and bundled dependency scans passed. Physical inference on the
+current artifacts and the release-pack consumer replay are still open.
+[Desktop build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953)
+
+| Backend | Actions artifact | Bytes | SHA-256 |
+|---|---|---:|---|
+| Windows Vulkan | [17357575991](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953/artifacts/17357575991) | 26,684,262 | `ed709f53c62017818a714c3b3044d5842c79d2a20212f70b047ab87b9d340383` |
+| Windows CUDA | [17360488063](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953/artifacts/17360488063) | 713,087,528 | `ddde83698546aa7f357bbfa3ea32cee4a2ccdc27d72bc19bd3bfb8b41676d8ad` |
+| Linux CUDA | [17359457782](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953/artifacts/17359457782) | 1,023,971,045 | `e4e81f6f3a1191f3fcbdaf96dc1cd5b29a0791cb7d78f086213a8c2606359557` |
+
+The separate release-pack candidate passed four jobs at `e56459f1` and ggml
+`78f79429`. Linux Vulkan passed the dependency scan and hosted CLI startup.
+Windows Vulkan lists `vulkan-1.dll` solely in the PE delay-load table. Both
+CUDA packs export `ggml_backend_init` and include the CUDA 13 runtime,
+cuBLAS and cuBLASLt. The packaging change merged in PR 297. Physical device
+inference, Windows startup with the loader absent, a release manifest and
+the CrispSorter consumer replay remain open.
+[Release-pack build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50600355740)
+[PR 297](https://github.com/CrispStrobe/CrispEmbed/pull/297)
+
 The portable upstream-stage replay for PP-OCRv6 and the current-fork InternVL2
 form comparison are tracked in [run 50594386833](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833)
 and [run 50594478166](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594478166).
-The compact GLM-OCR and LightOnOCR-2 CPU controls are tracked in
-[run 50600093852](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50600093852)
-for [PR 332](https://github.com/CrispStrobe/CrispEmbed/pull/332), which
-handles invalid direct CLI recognition results and propagates GLM-OCR engine
-failures through the OCR pipeline.
+The [compact CPU control](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50600093852)
+passed at `0edde8d4` and ggml `78f79429`. GLM-OCR Q8_0 matched the English
+and printed Japanese fixtures (8.04 s and 7.99 s). LightOnOCR-2 Q4_K matched
+the English fixture (5.63 s). All three had 0% CER and WER after NFC and
+whitespace normalization. The run used two CPU threads and passed all 125
+orchestrator checks. It compiled the GLM differential driver. Document-level
+parity and GPU inference are separate checks. [PR 332](https://github.com/CrispStrobe/CrispEmbed/pull/332)
+merged direct CLI failure exit status and GLM failure propagation.
 
 ## Current-fork CPU OCR parity follow-up (20 December 2026)
 
@@ -50,6 +74,27 @@ completed on portable CPU builds.
 |---|---|---|
 | PP-OCRv6 Tiny | 15 scalar and 11 graph stages. The 732,036 logits had cosines 0.9999990 and 0.9999988, with maximum absolute errors 0.1089 and 0.1509. The three-line page had 0% CER and the missing-recognizer recovery returned exact text. | The receipt had 41 regions and 3.93% CER versus 42 regions and 2.21% CER in the previous replay. The existing protocol's 10% ceiling passed. The receipt exceeds the 3% promotion threshold. One quantity header disappeared. Locate the first detector or crop difference before changing the profile. [Hosted replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833) |
 | InternVL2-1B | 217 stages per precision arm on one matched form. All four F16/Q8_0 legacy/full erf arms matched the original 56 generated IDs. F16 worst stage cosine was approximately 0.999999. Q8_0 worst stage cosine was -0.0634 in legacy mode and 0.6800 with full precision mode. | The Q8_0 intermediate differences remain substantial despite the exact bounded decode. The run leaves the quality, port, publication and default flags false. [Hosted replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594478166) |
+
+## Uzhi Luma 3.1 compact candidate — source audit
+
+The [pinned Apache-2.0 checkpoint](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1/tree/a6ea1b4e7edc2a6b88c6ca0c24a1b7d8062d7f22)
+declares `model.safetensors` at 1,706,030,496 bytes and SHA-256
+`7331a900872c7b0a0a2f7c6f709b29c48f96abd12433f37b3572596d29492efb`.
+A bounded HTTP range read verified its 58,648-byte header
+(SHA-256 `dd13611d0977715c509ca38263376f195e516ddd1f64758652e86b5ba6abd091`).
+All 473 BF16 tensor names and shapes match the pinned OvisOCR3 source
+schema. The parsed architectures match, and the chat template, processor,
+tokenizer configuration and checked prompts are byte-identical. Both
+declare stop IDs 248044 and 248046. The full checkpoint identity differs.
+
+The [upstream evaluation guide](https://github.com/Uzhi-AI/uzhi-ocr-luma/blob/c66f3dc4d10919671d45c5f5ae43e5a8a38aab43/docs/evaluation.md)
+uses adaptive page repair and PP-DocLayoutV4, with UVDoc for its Real5
+replay. Count required companion models in the 3 GB budget for any
+adopted pipeline. The [bounded hosted smoke](tools/ci-heavy/uzhi_luma_original_smoke.py)
+compares both original checkpoints in Transformers CPU F32 on one pinned
+table image and checks identical packed inputs, completion and raw Markdown.
+Qualification still needs independently annotated pages, the desired
+native Markdown profile, a paired tensor/text comparison and Q4_K replay.
 
 ## Active lane claims — 19 December 2026
 
@@ -218,7 +263,7 @@ precisions. Keep historical test results and model cards available as evidence.
 | Work order | Models and deliverable |
 |---|---|
 | 1. Qualify existing native work | Finish **MinerU2.5-Pro-2605** and **LightOnOCR-3-0.8B**, then **LightOnOCR-3-1B**. MinerU 2605 F32/F16 matched 8/8 decoded cases and Q8/mixed Q4 matched 6/8 with layout changes. Resolve the current precision, document-completion and consumer gaps before registering another default. Replay **OvisOCR3** on the official document Markdown task with separately frozen gold. Its existing plain OCR two-column failure remains experimental-only. |
-| 2. Add compact candidates | Start with **Uzhi-OCR-Luma-3.1** on degraded scans. Its upstream BF16 weights are 1.71 GB and it is based on the OvisOCR3 architecture. Next evaluate **Soma-1X-lite** (upstream Q8_0 and projector total 2.68 GB), **Granite Docling v2 2B** for DocTags and **Infinity-Parser2-Flash** for structured parsing. Verify each Q4_K package and compare against PaddleOCR-VL 1.8 and GLM-OCR before promotion. |
+| 2. Add compact candidates | Start with **Uzhi-OCR-Luma-3.1** on degraded scans. Its upstream BF16 weights are 1.71 GB and it is based on the OvisOCR3 architecture. Next evaluate [**Soma-1X-lite**](docs/soma-1x-lite-qualification.md), [**Granite Docling V2 500M and 2B**](docs/granite-docling-v2-qualification.md) for DocLang, and **Infinity-Parser2-Flash** for structured parsing. The Granite V2 2B third-party Q4_K_M pair is 2.064 GB including its projector and still needs quality and native checks. Verify each complete package and compare against PaddleOCR-VL 1.8 and GLM-OCR before promotion. |
 | 3. Cover distinct compact workflows | Complete **Nemotron 3.5 Parse** from its native frontend through C-RADIO and the decoder. Evaluate **Nemotron OCR v2** as a PP-OCR alternative for region-level text and reading order, counting all three model components. Include **Surya 2 and 2.5** only after license eligibility is established, and distinguish them from the existing Surya detector. |
 | 4. Cover remaining exact checkpoints | Assess **Falcon-OCR**, **LightOnOCR-1B-1025**, **PaddleOCR-VL 1.5**, **MinerU2.5-2509** and **MinerU2.0-2505** for an eligible sub-3 GB artifact and a distinct benchmark or compatibility need. Keep already registered **Unlimited-OCR**, **PaddleOCR-VL 1.6/1.8**, **MiniCPM-OCR**, **LightOnOCR-2**, **MinerU Pro 2604**, **GLM-OCR** and **OvisOCR2** as pinned controls. Include **OXR-1.0** where its terms allow. |
 
@@ -241,12 +286,12 @@ The corrected InternVL2 and GLM settings are on the audit branch.
 | PaddleOCR-VL 1.8 F16 | General page OCR. The pinned original comparison is exact on four of five fixtures, with a newline difference on the fifth. | The larger F16 artifact and profile-specific long-page behavior matter for deployment. [Qualification](docs/paddleocr-vl.md) |
 | GLM-OCR Q8_0 | Clean-page candidate. Mean CER was 1.85% across six pages at the 1 MP default, with exact English prose and table. Japanese print also matched exactly in its separate control. | Experimental-only for forms and degraded scans (3.54% and 6.39% CER on the panel). Q4_K is unqualified under the current matched panel. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
 | LightOnOCR-2 Q4_K | Tables and forms in the matched replay. Exact original table tokens and 2.85% form CER. | Accuracy evidence covers two pages. Bilinear remains the default. [Resize replay](tests/results/lighton2-resize-audit-20261217.json) |
-| PP-OCRv6 tiny | Line OCR and detector-to-recognizer pipelines. The production CPU receipt sample scored 2.21% CER. Windows Vulkan crops also passed. | Tiny lacks Japanese kana coverage. Recognition confidence is unavailable in the production result. The independent Paddle checkpoint provenance gate is open. [CPU qualification](docs/validation/ppocrv6-qualification-20261203/README.md) |
+| PP-OCRv6 tiny | Three-line OCR and recognizer recovery remain exact on the current fork. Windows Vulkan crops passed on v0.17.21. | The current-fork CPU receipt moved from 2.21% to 3.93% CER and is above the 3% promotion threshold. Tiny lacks Japanese kana coverage and recognition confidence is unavailable in the production result. The independent Paddle checkpoint provenance gate is open. [Current-fork replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833) [CPU qualification](docs/validation/ppocrv6-qualification-20261203/README.md) |
 | Qwen3-VL-2B Q4_K | Experimental-only for general page OCR. Mean CER was 3.37% on the six-page panel at 1 MP with an F16 KV cache. | Forms, degraded scans and tables exceeded 3% in this profile. Q4_0 KV changed text on both physical T4 controls. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) [Cache results](tests/results/vlm-kv-vulkan-t4-20261217.json) |
 | InternVL2-1B Q8_0 / Q4_K | Both experimental-only for general page OCR. Corrected Q8_0 averaged 11.43% CER and the legacy Q4_K profile averaged 39.95% across six pages. | Q8_0 passed the English prose and table controls but exceeded 3% on the other four pages. Original F32 averaged 12.41%. [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
 | OvisOCR2 F16 | Qualified gated CPU profile at up to 1024 patches. Current native F16 CLI completed both original cutouts without repeated rows. | The 2048-patch mode remains experimental. Tested Q8 and Q4 recipes were rejected. [Profile](docs/ovisocr2.md) and [cutouts](tests/results/ovisocr2-original-crops-20261217.json) |
 | SmolDocling-256M Q8_0 | Lightweight DocTags candidate for clean pages. | Experimental-only for general page OCR. Both upstream and native repeated output on the degraded German fixture. [Audit](tests/results/vlm-runtime-audit-20261216.json) |
-| OvisOCR3 | Native diagnostic controls pass on the bounded reference lane. | Plain OCR is experimental-only. Both upstream and native reached the cap at 52.36% CER on the two-column page. The document Markdown task is unqualified. [Handoff](docs/next-agent-handoff.md) |
+| OvisOCR3 | Native diagnostic controls pass on the bounded reference lane. Two authored Markdown smoke pages, their gold and a structure-aware scorer are ready. | Plain OCR is experimental-only. Both upstream and native reached the cap at 52.36% CER on the two-column page. The document Markdown task still needs the original capture and native comparison. [Markdown task](docs/ovisocr3-document-task.md) [Handoff](docs/next-agent-handoff.md) |
 
 **20 December 2026 shared-panel update.** The [frozen six-page portable CPU panel](tests/results/vlm-runtime-panel-20261220.json) (source `b8ba93a0e`) reproduced all six earlier GLM-OCR scores exactly and added PaddleOCR-VL 1.8 F16, OvisOCR2 F16, MiniCPM-OCR F16/Q8_0, MinerU2.5-Pro-2604 F16 and LightOnOCR-2 Q4_K. PaddleOCR-VL 1.8 F16 is the clear general-page promotion candidate (mean CER 0.82%, max 2.27%, all pages <3%; original parity 5/5 fixtures and long-page greedy replay). GLM-OCR Q8_0 remains clean-page/table scoped (1.85% mean; form 3.54%, degraded 6.39% >3%). MiniCPM-OCR F16/Q8_0 matches on clean prose/forms/tables (means 1.32%/1.29%, max 5.36%/5.15%), fails only degraded on this panel, and is promotion-ready only for clean modern pages/crops; Q8_0 requires `CRISPEMBED_QWEN35_QUANT=1` (without it the CLI returns `OCR recognition failed`). MinerU2.5-Pro F16 (1.72% mean; degraded/form 4.74%/4.91%) needs layout/table gold and Q4 attribution. OvisOCR2's full-page fit fails forms/degraded (18.28% mean) and remains qualified only for its ≤1024-patch CPU crop profile. LightOnOCR-2 Q4_K (7.34% mean; clean pages 0.25–1.6%, degraded 13.2%, form 28% truncated at the 1024-token cap) needs a high-cap form protocol and broader evidence. Qwen3-VL-2B Q4_K, InternVL2-1B Q8_0/Q4_K, Unlimited-OCR-2, TeleOCR and OXR retain the limits and promotion blocks above; no runtime default, alias, published artifact or app pin changed.
 

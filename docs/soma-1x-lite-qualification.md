@@ -1,0 +1,20 @@
+# Soma-1X-lite qualification
+
+The original Qwen3.5 checkpoint and the author’s Q8_0 GGUF are Apache 2.0. A third-party Q4_K_M package fits the 3,000,000,000-byte distribution ceiling with its matching vision projector. Amini reported layout degradation at 4 bits. Both GGUF packages remain evaluation candidates. CrispEmbed has no native Soma profile or paired quality result. [Original model card](https://huggingface.co/AminiTech/Soma-1X-lite/tree/47f839de4ea6255e30dc4c265d7d6faba3cd9b97) [Author’s GGUF](https://huggingface.co/AminiTech/Soma-1X-lite-GGUF/tree/1f69046c9f5e9cd3c5004cbcfe233ac845274812) [Third-party GGUF](https://huggingface.co/bartowski/AminiTech_Soma-1X-lite-GGUF/tree/ab5b5b532ec688245f6884aa291218bee74f1643)
+
+| Arm | Artifact | Bytes | SHA-256 |
+|---|---|---:|---|
+| Original | `model.safetensors` | 4,426,558,864 | `24f83b3562fb3865a2a987e9f234248eb3ed6541e2930589bd6c2c6cb1ea216e` |
+| Author Q8_0 | `Soma-1X-lite-Q8_0.gguf` | 2,012,011,264 | `389ee2aa6aa08f22b701f8fe7c208d5de94e44950a0ce6c6ef95e175de8cb901` |
+| Author Q8_0 | `mmproj-Soma-1X-lite-F16.gguf` | 668,227,104 | `396820816a231080b34e53f85ceee02728f393c1bc5cdf627205234591004a38` |
+| Third-party Q4_K_M | `AminiTech_Soma-1X-lite-Q4_K_M.gguf` | 1,239,858,368 | `3c2563c5cddb127bf7116939c6459ceb845eef5328522fbdb0270bfbaabbca35` |
+| Third-party Q4_K_M | `mmproj-AminiTech_Soma-1X-lite-f16.gguf` | 668,227,360 | `62ef760bc7957de6faf181a47871e04d218c70cda591b347941e5830c7129672` |
+| Third-party Q8_0 control | `AminiTech_Soma-1X-lite-Q8_0.gguf` | 2,012,011,712 | `0ccdc5b83afc157dbf1eefb0e8d0f9453a9c26e3f1fa96807193ccab16b94e20` |
+
+The author’s Q8_0 pair totals 2,680,238,368 bytes and the third-party Q4_K_M pair totals 1,908,085,728 bytes. Add any extra files required by a future native package and measure peak RAM and VRAM separately. The third-party Q8_0 can reuse the third-party F16 projector to isolate the effect of decoder precision from publisher and projector differences.
+
+## Hosted comparison
+
+1. Freeze public-domain or owned pages and independent gold for prose, a multicolumn page, a degraded scan and a table with spans. Record exact image bytes. Use the original Qwen3.5 Transformers path with the pinned processor, system and user prompts, greedy decoding and thinking disabled. The processor uses RGB, bicubic resize, 16-pixel patches and a merge factor of two. The generation config records EOS IDs 248046 and 248044. Start with one bounded page and retain whether it reached EOS or the cap. The upstream example uses a 16,384-token cap. [Processor](https://huggingface.co/AminiTech/Soma-1X-lite/blob/47f839de4ea6255e30dc4c265d7d6faba3cd9b97/processor_config.json) [Generation config](https://huggingface.co/AminiTech/Soma-1X-lite/blob/47f839de4ea6255e30dc4c265d7d6faba3cd9b97/generation_config.json) [System prompt](https://huggingface.co/AminiTech/Soma-1X-lite/blob/47f839de4ea6255e30dc4c265d7d6faba3cd9b97/system_prompt.txt) [User prompt](https://huggingface.co/AminiTech/Soma-1X-lite/blob/47f839de4ea6255e30dc4c265d7d6faba3cd9b97/user_prompt.txt)
+2. Compare the author’s Q8_0 and the third-party Q8_0/Q4_K_M pairs on the same fixtures in a pinned llama.cpp build. Retain the rendered prompt, image dimensions after resize, token IDs, finish reason and raw layout blocks. Track transcribed CER separately from labels, box geometry, reading order, table cells and spans. Report changes by page and keep any model/quant with over 3% CER in the tested class experimental-only.
+3. If the compact artifact passes, add a distinct native export profile with the original checkpoint identity and document-block task. CrispEmbed’s Qwen3.5 OCR loader expects a single `qwen35_ocr` artifact. Compare source and native prompt IDs, pixel grid, projected features, prefill logits and first divergent decode step with `crispembed-diff` before scoring the native quant on the frozen pages. Determine whether the compact GGUF precision recipe can be reproduced for the native artifact and measure its complete size. [Native loader](../src/qwen35_ocr.cpp) [Exporter](../models/convert-qwen35-ocr-to-gguf.py) [Document evaluation contract](ocr-document-evaluation.md)

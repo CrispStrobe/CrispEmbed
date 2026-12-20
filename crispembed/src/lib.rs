@@ -107,6 +107,18 @@ pub fn set_gpu_backend(name: &str) {
     unsafe { crispembed_sys::crispembed_set_gpu_backend(cn.as_ptr()) }
 }
 
+/// Load extra ggml backend modules into this process: a module file
+/// (`ggml-cuda.dll` / `libggml-cuda.so`) or a directory of them, such as an
+/// unpacked `crispembed-cuda-backend-<platform>` release archive. The module
+/// must come from a release built on the same ggml commit. Call BEFORE
+/// constructing any model, then pick the device with [`set_gpu_backend`].
+/// Returns how many backends were registered (reasons for failures go to
+/// stderr).
+pub fn load_backends(path: &std::path::Path) -> i32 {
+    let Some(cn) = path.to_str().and_then(|p| CString::new(p).ok()) else { return 0 };
+    unsafe { crispembed_sys::crispembed_load_backends(cn.as_ptr()) }
+}
+
 /// Acknowledge that this process may run face *recognition* models.
 ///
 /// A face template is biometric data — special-category personal data under

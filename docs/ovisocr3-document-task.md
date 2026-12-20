@@ -80,6 +80,38 @@ profile and qualification.
 
 ## Next executable gates
 
+The [authored smoke fixtures](../tests/fixtures/ovisocr3-markdown-authored/gold.json)
+freeze two 512×512 RGB pages before inference. They cover column order,
+English/German text, headings and a list, a spanning table header, a formula and
+a figure reference. The PNGs and gold were authored for this repository and the
+annotations were checked against the rendered pages. Row and column indices
+are zero-based and figure boxes use half-open pixel coordinates. The committed
+PNG bytes are the input of record. The retained renderer documents their
+construction.
+
+Run `python tools/ovisocr3_markdown_smoke.py CASE CAPTURE.json` for the
+authored smoke fixtures. Use `columns` or `structure` for `CASE`.
+The capture supplies `image_sha256`, `rgb_sha256`, `raw_markdown`,
+`token_ids`, `finish_reason` (`stop` or `length`) and an explicit
+`forced_eos` boolean. Keep the full original capture alongside the score.
+The scorer reports content CER/WER with whitespace folding, ordered headings
+and list entries, position-indexed cells and spans, LaTeX formulas, raw image
+reference IoU and generation completion. Formula comparison folds whitespace
+and single-character exponent or subscript braces. Figure exactness compares
+to the nearest pixel after projecting the normalized coordinates. The
+existing `crispembed-ocr-quality-v1` scorer and the frozen plain OCR result
+retain their original scope. The authored smoke fixtures do not qualify
+real-page quality.
+
+The [hosted Transformers smoke driver](../tools/ci-heavy/ovisocr3_markdown_hf_smoke.py)
+uses the checkpoint and task prompt above on both authored inputs. It uses
+CPU F32, eager attention, greedy decoding and a cap of 256 new tokens per
+page. It retains the rendered prompt, packed processor arrays, raw Markdown
+and IDs, full-vocabulary raw logits for each emitted position, finish reason
+and per-case scores. This bounded run supplies diagnostics for the two pages.
+The full vLLM reference still needs its separate stop, stage and cache
+captures and its original token budget.
+
 1. Freeze an independent licensed or authored document input/gold manifest
    before model outputs, covering reading order, headings/lists, HTML table
    cells and spans, LaTeX, image references and multilingual text. Declare

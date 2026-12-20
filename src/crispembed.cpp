@@ -17,6 +17,7 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "core/gpu_backend_pref.h"
+#include "core/backend_modules.h"
 #include "ocr_pipeline.h"
 #include "core/env_gate.h"
 #include "core/license_gate.h"
@@ -2981,6 +2982,10 @@ extern "C" const float * crispembed_encode(crispembed_context * ctx, const char 
 
 extern "C" void crispembed_set_gpu_backend(const char * name) {
     crispasr_set_gpu_backend_pref(name);
+}
+
+extern "C" int crispembed_load_backends(const char * path) {
+    return core_backend_modules::load(path);
 }
 
 extern "C" void crispembed_set_dim(crispembed_context * ctx, int dim) {
