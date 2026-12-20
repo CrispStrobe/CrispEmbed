@@ -92,7 +92,22 @@ coverage and the 3% threshold before considering any default change.
 With GPU detection and recognition explicitly requested, both Vulkan
 packages selected the A1000 and logged a 512 × 640 detector graph. Neither
 returned text within its deadline (60 s release, 85 s candidate). The last
-message alone does not identify a failing operation. On the candidate,
+message alone does not identify a failing operation. Both completed
+on retry with a 360-second limit, with Vulkan0 detection and fused
+recognition confirmed. These are individual wall times including startup.
+
+| Forced Vulkan run | Seconds | Regions | CER | Peak sampled GPU memory |
+|---|---:|---:|---:|---:|
+| Release | 41.91 | 42 | 2.46% | 279 MiB |
+| Candidate | 68.80 | 41 | 3.93% | 274 MiB |
+| Candidate with axis boxes | 35.67 | 42 | 2.21% | 278 MiB |
+
+Candidate stdout matched CPU byte for byte in each geometry mode.
+Axis boxes recovered the quantity region, still recognized as 2ty.
+Compared with release Vulkan, axis mode also restored the space after
+Date and changed Subtotal to lowercase.
+
+On the candidate,
 `CRISPEMBED_PPOCRV6_DET_GPU=0` with `CRISPEMBED_PPOCRV6_ONESHOT_GPU=1`
 completed in 55.52 s with CPU detection and fused Vulkan0 recognition.
 Stdout matched the candidate CPU run byte for byte, including the missing
