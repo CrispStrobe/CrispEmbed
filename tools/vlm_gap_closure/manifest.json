@@ -3,6 +3,27 @@
  "date": "2026-12-20",
  "models": [
   {
+   "id": "glm-ocr-f16",
+   "repo": "cstr/glm-ocr-crispembed-GGUF",
+   "filename": "glm-ocr-f16.gguf",
+   "revision": "0df19adef6735c2b3fb8daa9ef1744e357e35b65",
+   "sha256": "b2a2431ec8ae73e7f175cd866a230eece35abe486d4a93444eda32d0951a3b02",
+   "bytes": 2581954784,
+   "args": [],
+   "env": {}
+  },
+  {
+   "id": "glm-ocr-q4_k",
+   "repo": "cstr/glm-ocr-crispembed-GGUF",
+   "filename": "glm-ocr-q4_k.gguf",
+   "revision": "0df19adef6735c2b3fb8daa9ef1744e357e35b65",
+   "sha256": "203735a94af380a08da87e60e922a1f064be5c4a22adef71453ceeb94321be7b",
+   "bytes": 889454880,
+   "args": [],
+   "env": {},
+   "note": "Published Q4_K variant; screen against F16 before any acceptance."
+  },
+  {
    "id": "glm-ocr-q8_0",
    "repo": "cstr/glm-ocr-crispembed-GGUF",
    "filename": "glm-ocr-q8_0.gguf",
@@ -13,14 +34,195 @@
    "env": {}
   },
   {
-   "id": "paddleocr-vl-1.8-f16",
-   "repo": "cstr/paddleocr-vl-1.8-GGUF",
-   "filename": "paddleocr-vl-1.8-f16.gguf",
-   "revision": "b922e8c1af97c449479d30786096c5d1362b0c13",
-   "sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
-   "bytes": 2392875328,
+   "id": "internvl2-1b-f16",
+   "repo": "cstr/internvl2-1b-crispembed-GGUF",
+   "filename": "internvl2-1b-f16.gguf",
+   "revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+   "sha256": "aef222c9d28fbe03a37c816cbeab716403363e05024d2dc7bd6c77824c9c8779",
+   "bytes": 2426080032,
    "args": [],
    "env": {}
+  },
+  {
+   "id": "internvl2-1b-q4_k",
+   "repo": "cstr/internvl2-1b-crispembed-GGUF",
+   "filename": "internvl2-1b-q4_k.gguf",
+   "revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+   "sha256": "7641ab64d307fcdc983b9d4c91d2c73700f95997a25f2b5bf7484f0129a441ba",
+   "bytes": 758142304,
+   "args": [],
+   "env": {},
+   "note": "Published Q4_K; earlier evidence rejected for quality; retain for quant-loss gate."
+  },
+  {
+   "id": "internvl2-1b-q8_0",
+   "repo": "cstr/internvl2-1b-crispembed-GGUF",
+   "filename": "internvl2-1b-q8_0.gguf",
+   "revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+   "sha256": "48984136b50afa689b725f5f895b08e7b8bf9cb165772462da2598b459148f6c",
+   "bytes": 1004997024,
+   "args": [],
+   "env": {},
+   "note": "Published Q8_0 (older head policy); selected unpublished policy is a separate local-only entry."
+  },
+  {
+   "id": "internvl2-1b-q8_lmhead-policy",
+   "repo": null,
+   "filename": "internvl2-1b-q8_lmhead_policy.gguf",
+   "sha256": "369f03983dbc731622a1d789efa2937d885c9ac423c79469d71a219e492031e7",
+   "bytes": 1420293824,
+   "args": [],
+   "env": {
+    "CRISPEMBED_INTERNVL2_GELU_ERF": "1",
+    "CRISPEMBED_INTERNVL2_PRECISION_MODE": "full"
+   },
+   "local_policy": true,
+   "source_repo": "OpenGVLab/InternVL2-1B",
+   "source_revision": "0d75ccd166b1d0b79446ae6c5d1a4a667f1e6187",
+   "quantizer_policy": "internvl2_q8_lmhead_v1",
+   "note": "Unpublished local-policy artifact (F32-source Q8 decoder + F16 vision/LM head). Generate with the internvl2_fresh_compare q8_lmhead_policy_v1 recipe or pass --artifact internvl2-1b-q8_lmhead-policy=/path; never fetch by guessing a Hub filename."
+  },
+  {
+   "id": "lightonocr-f16",
+   "repo": "cstr/lightonocr-GGUF",
+   "filename": "lightonocr-1b-f16.gguf",
+   "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+   "sha256": "3b3ee7fa3545ef5c5053dfb16f5a99f878c024edffdf66cba0470c76396cd7a9",
+   "bytes": 2326522944,
+   "args": [],
+   "env": {},
+   "env_by_backend": {
+    "cuda": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "vulkan": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "metal": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    }
+   }
+  },
+  {
+   "id": "lightonocr-q4_k",
+   "repo": "cstr/lightonocr-GGUF",
+   "filename": "lightonocr-1b-q4_k.gguf",
+   "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+   "sha256": "c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f",
+   "bytes": 654593120,
+   "args": [],
+   "env": {},
+   "env_by_backend": {
+    "cuda": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "vulkan": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "metal": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    }
+   }
+  },
+  {
+   "id": "lightonocr-q8_0",
+   "repo": "cstr/lightonocr-GGUF",
+   "filename": "lightonocr-1b-q8_0.gguf",
+   "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+   "sha256": "3a40ef60d3193ff86b4e29ae0b0d22c6901b32c6f2ce0627077b3a1aefce1e26",
+   "bytes": 1077169248,
+   "args": [],
+   "env": {},
+   "env_by_backend": {
+    "cuda": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "vulkan": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "metal": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    }
+   }
+  },
+  {
+   "id": "mineru25-pro-f16",
+   "repo": "cstr/MinerU2.5-Pro-2604-1.2B-GGUF",
+   "filename": "mineru25-pro-2604-f16.gguf",
+   "revision": "e63c95cfd4e9f753783f588a187b9a3b89a7c201",
+   "sha256": "7d464d375f7c20dd3e2bae7e20fed1f80485ae9ca69aaad201897652c74d746b",
+   "bytes": 2591511520,
+   "args": [],
+   "env": {
+    "CRISPEMBED_MINERU25_PRO": "1"
+   }
+  },
+  {
+   "id": "mineru25-pro-q4_k-mix",
+   "repo": "cstr/MinerU2.5-Pro-2604-1.2B-GGUF",
+   "filename": "mineru25-pro-2604-q4_k-mix.gguf",
+   "revision": "e7a8562540d04684b4f03d4cc711e9ccd7a7bed4",
+   "sha256": "f45e9447b78e95c9f6bcdfeb7e455ec3a498354a8b7e6bb3b8700be9512509a6",
+   "bytes": 769390656,
+   "args": [],
+   "env": {
+    "CRISPEMBED_MINERU25_PRO": "1"
+   },
+   "note": "Published Q4_K mixed variant, earlier evidence below bar; retain for quant-loss gate."
+  },
+  {
+   "id": "mineru25-pro-q8_0",
+   "repo": "cstr/MinerU2.5-Pro-2604-1.2B-GGUF",
+   "filename": "mineru25-pro-2604-q8_0.gguf",
+   "revision": "e63c95cfd4e9f753783f588a187b9a3b89a7c201",
+   "sha256": "0c3f9eaf0e916fe85546fac47267677502241a2b0c3ea76b5e949cfd193601f4",
+   "bytes": 1920768000,
+   "args": [],
+   "env": {
+    "CRISPEMBED_MINERU25_PRO": "1"
+   }
+  },
+  {
+   "id": "minicpm-ocr-f16",
+   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
+   "filename": "minicpm-ocr-1.0-f16.gguf",
+   "revision": "6705b0652744a880e79c8ec856fac73ce56e1105",
+   "sha256": "e024db8b1312116f68be6318b42203a1f99db6ddcb60fb1fce672f5e8f1f0362",
+   "bytes": 2612763136,
+   "args": [],
+   "env": {
+    "CRISPEMBED_MINICPM_OCR": "1",
+    "CRISPEMBED_QWEN35_OCR": "1"
+   }
+  },
+  {
+   "id": "minicpm-ocr-q4_k-mix",
+   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
+   "filename": "minicpm-ocr-1.0-q4_k-mix.gguf",
+   "revision": "195ba6b111e8d2455fcde9c09903679317ce4e4b",
+   "sha256": "5ba6cd538fd166a0243f08d49101fe1d07d8f353f7b554078b42d057c5c511ed",
+   "bytes": 1017943296,
+   "args": [],
+   "env": {
+    "CRISPEMBED_MINICPM_OCR": "1",
+    "CRISPEMBED_QWEN35_OCR": "1",
+    "CRISPEMBED_QWEN35_QUANT": "1"
+   },
+   "note": "Published mixed Q4_K variant; unqualified until panel/stage gate."
+  },
+  {
+   "id": "minicpm-ocr-q8_0",
+   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
+   "filename": "minicpm-ocr-1.0-q8_0.gguf",
+   "revision": "e7d49f3188e00d89b4058d0c0b12ef928a772aba",
+   "sha256": "381065950c5cc5fa5579e7dcde2b0ba9091386732941ad555673e30064e4d412",
+   "bytes": 1525926080,
+   "args": [],
+   "env": {
+    "CRISPEMBED_MINICPM_OCR": "1",
+    "CRISPEMBED_QWEN35_OCR": "1",
+    "CRISPEMBED_QWEN35_QUANT": "1"
+   }
   },
   {
    "id": "ovisocr2-f16",
@@ -52,85 +254,14 @@
    }
   },
   {
-   "id": "minicpm-ocr-f16",
-   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
-   "filename": "minicpm-ocr-1.0-f16.gguf",
-   "revision": "6705b0652744a880e79c8ec856fac73ce56e1105",
-   "sha256": "e024db8b1312116f68be6318b42203a1f99db6ddcb60fb1fce672f5e8f1f0362",
-   "bytes": 2612763136,
+   "id": "paddleocr-vl-1.8-f16",
+   "repo": "cstr/paddleocr-vl-1.8-GGUF",
+   "filename": "paddleocr-vl-1.8-f16.gguf",
+   "revision": "b922e8c1af97c449479d30786096c5d1362b0c13",
+   "sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+   "bytes": 2392875328,
    "args": [],
-   "env": {
-    "CRISPEMBED_MINICPM_OCR": "1",
-    "CRISPEMBED_QWEN35_OCR": "1"
-   }
-  },
-  {
-   "id": "minicpm-ocr-q8_0",
-   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
-   "filename": "minicpm-ocr-1.0-q8_0.gguf",
-   "revision": "e7d49f3188e00d89b4058d0c0b12ef928a772aba",
-   "sha256": "381065950c5cc5fa5579e7dcde2b0ba9091386732941ad555673e30064e4d412",
-   "bytes": 1525926080,
-   "args": [],
-   "env": {
-    "CRISPEMBED_MINICPM_OCR": "1",
-    "CRISPEMBED_QWEN35_OCR": "1",
-    "CRISPEMBED_QWEN35_QUANT": "1"
-   }
-  },
-  {
-   "id": "mineru25-pro-f16",
-   "repo": "cstr/MinerU2.5-Pro-2604-1.2B-GGUF",
-   "filename": "mineru25-pro-2604-f16.gguf",
-   "revision": "e63c95cfd4e9f753783f588a187b9a3b89a7c201",
-   "sha256": "7d464d375f7c20dd3e2bae7e20fed1f80485ae9ca69aaad201897652c74d746b",
-   "bytes": 2591511520,
-   "args": [],
-   "env": {
-    "CRISPEMBED_MINERU25_PRO": "1"
-   }
-  },
-  {
-   "id": "lightonocr-q4_k",
-   "repo": "cstr/lightonocr-GGUF",
-   "filename": "lightonocr-1b-q4_k.gguf",
-   "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
-   "sha256": "c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f",
-   "bytes": 654593120,
-   "args": [],
-   "env": {},
-   "env_by_backend": {
-    "cuda": {
-     "CRISPEMBED_LIGHTONOCR_GPU": "1"
-    },
-    "vulkan": {
-     "CRISPEMBED_LIGHTONOCR_GPU": "1"
-    },
-    "metal": {
-     "CRISPEMBED_LIGHTONOCR_GPU": "1"
-    }
-   }
-  },
-  {
-   "id": "lightonocr-f16",
-   "repo": "cstr/lightonocr-GGUF",
-   "filename": "lightonocr-1b-f16.gguf",
-   "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
-   "sha256": "3b3ee7fa3545ef5c5053dfb16f5a99f878c024edffdf66cba0470c76396cd7a9",
-   "bytes": 2326522944,
-   "args": [],
-   "env": {},
-   "env_by_backend": {
-    "cuda": {
-     "CRISPEMBED_LIGHTONOCR_GPU": "1"
-    },
-    "vulkan": {
-     "CRISPEMBED_LIGHTONOCR_GPU": "1"
-    },
-    "metal": {
-     "CRISPEMBED_LIGHTONOCR_GPU": "1"
-    }
-   }
+   "env": {}
   },
   {
    "id": "qwen3vl-2b-f16",
@@ -139,6 +270,18 @@
    "revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
    "sha256": "246021eb1719c13c25e2c5c851c82155f5d14f4b687610d7516aa9ea431d700c",
    "bytes": 4888454560,
+   "args": [],
+   "env": {
+    "CRISPEMBED_QWEN2VL_MAX_PIXELS": "1000000"
+   }
+  },
+  {
+   "id": "qwen3vl-2b-q4_k",
+   "repo": "cstr/qwen3-vl-2b-crispembed-gguf",
+   "filename": "qwen3-vl-2b-q4_k.gguf",
+   "revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
+   "sha256": "3651e80aa17d973fe2b12e234eba0f5e3735e2dfc9983448b9a8c4badf3c7de7",
+   "bytes": 1587733984,
    "args": [],
    "env": {
     "CRISPEMBED_QWEN2VL_MAX_PIXELS": "1000000"
@@ -157,38 +300,30 @@
    }
   },
   {
-   "id": "internvl2-1b-f16",
-   "repo": "cstr/internvl2-1b-crispembed-GGUF",
-   "filename": "internvl2-1b-f16.gguf",
-   "revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
-   "sha256": "aef222c9d28fbe03a37c816cbeab716403363e05024d2dc7bd6c77824c9c8779",
-   "bytes": 2426080032,
-   "args": [],
-   "env": {}
-  },
-  {
-   "id": "internvl2-1b-q8_lmhead-policy",
-   "artifact_path": "/kaggle/tmp/internvl2-1b-q8_lmhead_policy.gguf",
-   "sha256": "369f03983dbc731622a1d789efa2937d885c9ac423c79469d71a219e492031e7",
-   "bytes": 1420293824,
-   "args": [],
-   "env": {
-    "CRISPEMBED_INTERNVL2_GELU_ERF": "1",
-    "CRISPEMBED_INTERNVL2_PRECISION_MODE": "full"
-   },
-   "note": "Unpublished local-policy artifact: provide artifact_path or replace with a pinned Hub revision."
-  },
-  {
    "id": "unlimited-ocr-2-f16",
    "repo": "cstr/Unlimited-OCR-2-GGUF",
    "filename": "unlimited-ocr-2-f16.gguf",
    "revision": "e3af0c0c4bfa241c161db64ca36f3c63d3ca8378",
-   "sha256": "487b887eddaf73e070cd98c3e10d112d21749036ca06b5e7fc103c3bf4def517",
+   "sha256": "487b887eddaf73e070cd98c3e10d112d21749036ca06b5e7fc103c3fb4def517",
    "bytes": 6692677696,
    "args": [],
    "env": {
     "CRISPEMBED_UNLIMITED_OCR2": "1"
-   }
+   },
+   "note": "Published F16 at the older immutable revision; main moved to 238d25ee. Compare quantized variants at their own pinned revisions or record the revision delta."
+  },
+  {
+   "id": "unlimited-ocr-2-q4_k-mix",
+   "repo": "cstr/Unlimited-OCR-2-GGUF",
+   "filename": "unlimited-ocr-2-q4_k-mix.gguf",
+   "revision": "7f5f82c43a38054d8f7929029c14d35e3943ea5c",
+   "sha256": "b71f158d36713e1c7ee39b7fb48193aa87a8592bca666f92caeae41093da493a",
+   "bytes": 2295035584,
+   "args": [],
+   "env": {
+    "CRISPEMBED_UNLIMITED_OCR2": "1"
+   },
+   "note": "Published Q4_K mixed variant, below bar in prior evidence; retain for quant-loss gate."
   },
   {
    "id": "unlimited-ocr-2-q8_0",
@@ -202,6 +337,18 @@
     "CRISPEMBED_UNLIMITED_OCR2": "1"
    },
    "note": "Published Q8_0 from publication-v2; compare against a same-revision F16 entry before attribution."
+  },
+  {
+   "id": "unlimited-ocr-2-q8_0-sh16",
+   "repo": "cstr/Unlimited-OCR-2-GGUF",
+   "filename": "unlimited-ocr-2-q8_0-sh16.gguf",
+   "revision": "238d25ee2f87c6587bc285c1548d77fe2edcb407",
+   "sha256": "db317f1066a4653dfa81dc481529c3f5259ab26a612fee02a5c835cde0fd7f48",
+   "bytes": 3633432192,
+   "args": [],
+   "env": {
+    "CRISPEMBED_UNLIMITED_OCR2": "1"
+   }
   }
  ]
 }

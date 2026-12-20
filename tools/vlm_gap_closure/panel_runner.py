@@ -70,9 +70,16 @@ def score(text: str, page: Path) -> dict:
             "reference_chars": len(ref), "text_sha256": hashlib.sha256(text.encode()).hexdigest()}
 
 
-def fetch_model(entry: dict, cache_dir: Path) -> Path:
-    path = Path(entry["artifact_path"]) if entry.get("artifact_path") else None
-    if path is None:
+def fetch_model(entry: dict, cache_dir: Path, overrides: dict[str, Path]) -> Path:
+    if entry["id"] in overrides:
+        path = overrides[entry["id"]]
+    elif entry.get("artifact_path"):
+        path = Path(entry["artifact_path"])
+    elif not entry.get("repo") or not entry.get("filename") or not entry.get("revision"):
+        raise RuntimeError(
+            f"{entry['id']}: local-only unpublished artifact; pass --artifact {entry['id']}=/path/to/file.gguf "
+            "(see manifest note/recipe)")
+    else:
         from huggingface_hub import hf_hub_download
         path = Path(hf_hub_download(entry["repo"], entry["filename"], revision=entry["revision"],
                                     local_dir=str(cache_dir / entry["id"])))
@@ -99,7 +106,17 @@ def main() -> None:
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--source-commit", default=None)
+    ap.add_argument("--artifact", action="append", default=[], metavar="ID=PATH",
+                    help="local GGUF override for one manifest model id (repeatable)")
     args = ap.parse_args()
+    overrides: dict[str, Path] = {}
+    for item in args.artifact:
+        if "=" not in item:
+            ap.error("--artifact must be ID=PATH")
+        mid, raw_path = item.split("=", 1)
+        if mid in overrides:
+            ap.error("duplicate --artifact id: " + mid)
+        overrides[mid] = Path(raw_path).resolve()
 
     manifest = json.loads(args.manifest.read_text())
     entries = manifest["models"]
@@ -138,7 +155,7 @@ def main() -> None:
     for entry in entries:
         model_started = time.monotonic()
         try:
-            model = fetch_model(entry, args.cache_dir)
+            model = fetch_model(entry, args.cache_dir, overrides)
             report["models"].append({k: entry.get(k) for k in
                                       ("id", "repo", "filename", "revision", "sha256", "bytes", "note")} |
                                      {"resolved_path": str(model), "resolved_sha256": sha256(model)})
@@ -149,13 +166,15 @@ def main() -> None:
             continue
         env = dict(os.environ)
         env.update({str(k): str(v) for k, v in entry.get("env", {}).items()})
-        env.update({str(k): str(v) for k, v in entry.get("env_by_backend", {}).get(args.backend, {}).items()})
+        backend_env = {str(k): str(v) for k, v in entry.get("env_by_backend", {}).get(args.backend, {}).items()}
+        env.update(backend_env)
         env.update({"CRISPEMBED_VLM_MEM_REPORT": "1"})
+        effective_env = {str(k): str(v) for k, v in entry.get("env", {}).items()} | backend_env
         for page in pages:
             for run in range(args.runs):
                 tag = f"{entry['id']}--{page.name}--run{run}"
                 case = {"model": entry["id"], "page": page.name, "run": run,
-                        "page_sha256": page_hashes[page.name], "env": entry.get("env", {}),
+                        "page_sha256": page_hashes[page.name], "env": effective_env,
                         "args": entry.get("args", [])}
                 cmd = [str(args.cli), "-m", str(model), "--gpu-backend", args.backend,
                        "--ocr", str(page), "--ocr-max-tokens", str(args.max_tokens),
@@ -183,7 +202,7 @@ def main() -> None:
                 print(json.dumps({k: case.get(k) for k in ("model", "page", "run", "rc", "seconds", "cer")}), flush=True)
         report["models"][-1]["model_seconds"] = round(time.monotonic() - model_started, 3)
         try:
-            if not entry.get("artifact_path"):
+            if not entry.get("artifact_path") and entry["id"] not in overrides:
                 model.unlink(missing_ok=True)
         except Exception:
             pass
