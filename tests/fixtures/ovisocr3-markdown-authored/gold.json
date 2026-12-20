@@ -1,0 +1,50 @@
+{
+  "schema": "crispembed.ovisocr3.document-markdown.authored-smoke.v1",
+  "task": "document_markdown",
+  "split": "authored-smoke",
+  "protocol_sha256": "24ba1c69459ff47753a0caa956359957a338c504c07ded25bb29d4c5960bc316",
+  "cases": [
+    {
+      "id": "columns",
+      "image": "columns.png",
+      "image_sha256": "cb1ed70cf2b85ebf17a475fd26d18b8af02b16d63e00b8ce0b5e58ddffdc1848",
+      "rgb_sha256": "e677ba4643d9d683e2e12a2ff2e2a1621083ec7c89331c1ef0f6870de099235e",
+      "width": 512,
+      "height": 512,
+      "text": "Workshop notes\nMorning\nWe marked the north wall.\nThe red flag stayed down.\nChecklist\n1. Count the blue boxes.\n2. Lock the side door.\nAbend\nDie Tür bleibt offen.\nDer Schlüssel liegt hier.\nMorgen\nBitte zuerst lüften.",
+      "headings_in_reading_order": ["Workshop notes", "Morning", "Checklist", "Abend", "Morgen"],
+      "list_items": ["Count the blue boxes.", "Lock the side door."],
+      "tables": [],
+      "formulas": [],
+      "figures": []
+    },
+    {
+      "id": "structure",
+      "image": "structure.png",
+      "image_sha256": "80a3c11b6cee88cde27a6f676f90d8e69d499d3aec5c2cdaf2c49f53df0ec35b",
+      "rgb_sha256": "b52895a97e08dd695cefebf961d7dbb1bcbe96eb058d003ee32cf313c26f5a9a",
+      "width": 512,
+      "height": 512,
+      "text": "Measurement log\nThe two samples were weighed.\nMass readings\nSample\nMass\nA\n12 g\nB\n15 g\nE = mc²\nFigure 1. Calibration target.",
+      "headings_in_reading_order": ["Measurement log"],
+      "list_items": [],
+      "tables": [
+        {
+          "row_count": 4,
+          "column_count": 2,
+          "cells": [
+            {"row": 0, "column": 0, "text": "Mass readings", "rowspan": 1, "colspan": 2, "header": true},
+            {"row": 1, "column": 0, "text": "Sample", "rowspan": 1, "colspan": 1, "header": true},
+            {"row": 1, "column": 1, "text": "Mass", "rowspan": 1, "colspan": 1, "header": true},
+            {"row": 2, "column": 0, "text": "A", "rowspan": 1, "colspan": 1, "header": false},
+            {"row": 2, "column": 1, "text": "12 g", "rowspan": 1, "colspan": 1, "header": false},
+            {"row": 3, "column": 0, "text": "B", "rowspan": 1, "colspan": 1, "header": false},
+            {"row": 3, "column": 1, "text": "15 g", "rowspan": 1, "colspan": 1, "header": false}
+          ]
+        }
+      ],
+      "formulas": [{"text": "E = mc²", "latex": "E = mc^{2}"}],
+      "figures": [{"box_pixel_xyxy_half_open": [24, 354, 200, 449], "caption": "Figure 1. Calibration target."}]
+    }
+  ]
+}
