@@ -25,6 +25,23 @@ Deferred/blocked and not claimed here: Josev final-pair calibration requires a
 a separate licensed held-out corpus; OvisOCR2 quantization needs a fresh
 development protocol. Do not fit those lanes to existing frozen negatives.
 
+## Document-VLM gap closure — 20 December 2026 (active continuation)
+
+The 20 December follow-up lane is extended by
+[docs/vlm-gap-closure-20261220.md](docs/vlm-gap-closure-20261220.md) and
+[`tests/results/vlm-gap-closure-20261220/`](tests/results/vlm-gap-closure-20261220/README.md)
+to close the remaining backend, upstream-parity, stage-intermediate,
+quantization-loss and performance-evidence gaps. Acceptance gates: native CER within
+2 percentage points of matched upstream, quantized CER within 5 percentage points
+(and 5% relative where meaningful) of F16 with `crispembed-diff` attribution, and
+all captured stages at cosine >= 0.97. Compact receipts stay in
+`tests/results/vlm-gap-closure-20261220/`; full raw dumps remain in hosted
+Kaggle/Colab/GitHub artifacts with hashes in the receipts. Initial actions:
+hosted Qwen3-VL fine-stage run (workflow run 50628763290), a hosted Kaggle T4 CUDA
+panel for GLM-OCR, PaddleOCR-VL, OvisOCR2 and LightOnOCR-2, and a reusable
+`tools/vlm_gap_closure/panel_runner.py` with pinned manifest. No default, alias,
+published artifact, quantizer policy or app pin changes.
+
 ## Document-VLM pipeline follow-ups and stage-diff audit — 20 December 2026
 
 Lane `feat/vlm-pipeline-diff-audit-20261220` (completed; claim released) audited
