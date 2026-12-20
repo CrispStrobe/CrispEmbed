@@ -89,13 +89,19 @@ are zero-based and figure boxes use half-open pixel coordinates. The committed
 PNG bytes are the input of record. The retained renderer documents their
 construction.
 
-Use the existing `crispembed-ocr-quality-v1` scorer for the columns case
-(stored Git blob of `tools/ocr_quality.py` SHA-256
-`de93f01d26759e052e4c99c224b3184a39bdf3bbd11f768318c672ccad7fa0c5`).
-That scorer rejects spanning cells and image tags. The structure case has
-independent gold for those fields and needs a dedicated evaluator. Keep its
-unsupported fields out of any v1 aggregate. These are smoke fixtures and do
-not qualify real-page quality or replace the frozen plain OCR result.
+Run `python tools/ovisocr3_markdown_smoke.py CASE CAPTURE.json` for the
+authored smoke fixtures. Use `columns` or `structure` for `CASE`.
+The capture supplies `image_sha256`, `rgb_sha256`, `raw_markdown`,
+`token_ids`, `finish_reason` (`stop` or `length`) and an explicit
+`forced_eos` boolean. Keep the full original capture alongside the score.
+The scorer reports content CER/WER with whitespace folding, ordered headings
+and list entries, position-indexed cells and spans, LaTeX formulas, raw image
+reference IoU and generation completion. Formula comparison folds whitespace
+and single-character exponent or subscript braces. Figure exactness compares
+to the nearest pixel after projecting the normalized coordinates. The
+existing `crispembed-ocr-quality-v1` scorer and the frozen plain OCR result
+retain their original scope. The authored smoke fixtures do not qualify
+real-page quality.
 
 1. Freeze an independent licensed or authored document input/gold manifest
    before model outputs, covering reading order, headings/lists, HTML table
