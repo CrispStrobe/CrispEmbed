@@ -1,0 +1,157 @@
+{
+ "schema": "crispembed.vlm-gap-closure.qwen3vl-fine-receipt.v1",
+ "date": "2026-12-20",
+ "source_commit": "a628f0cc8ffe5f1b90d575210f592c47eafa8142",
+ "host": "Kaggle CPU kernel chr1s4/crispembed-qwen3vl-fine-stage-20261220",
+ "tool": "tools/ci-heavy/qwen3vl_stage_diff.py --fine-stages",
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "gguf": {
+  "file": "qwen3-vl-2b-f16.gguf",
+  "sha256": "246021eb1719c13c25e2c5c851c82155f5d14f4b687610d7516aa9ea431d700c",
+  "bytes": 4888454560,
+  "revision": "acb20ce2bc93007925ef5369e69b36441ca551b2"
+ },
+ "versions": {
+  "transformers": "5.5.4",
+  "torch": "2.11.0+cpu"
+ },
+ "prompt": "Read all the text in this image. Output the exact text content only.",
+ "max_new_tokens": 64,
+ "fine_stages": true,
+ "gate_cosine": 0.97,
+ "historical_strict_budget": "per-row/block 0.999 cosine and max_abs 0.002 where applicable as emitted by the tool",
+ "images": {
+  "fox": {
+   "stages": 398,
+   "rows": 397,
+   "min_cosine": 0.987336,
+   "min_cosine_stage": "vis_layer_22.mlp",
+   "min_max_abs_stage": [
+    159.0,
+    "vis_layer_23.mlp"
+   ],
+   "stages_below_0_97": 0,
+   "first_below_0_97": null,
+   "strict_fail_stages": 92,
+   "first_strict_fail": "vis_layer_18",
+   "sample_below_0_97": [],
+   "decoded_exact": true,
+   "ocr_text": "The quick brown fox jumps\nover the lazy dog. 12345",
+   "hf_text": "The quick brown fox jumps\nover the lazy dog. 12345",
+   "patches": {
+    "cpp_shape": [
+     600,
+     1536
+    ],
+    "ref_shape": [
+     600,
+     1536
+    ],
+    "max_abs": 0.007843255996704102,
+    "worst_patch": 120
+   },
+   "mrope_mismatches": [
+    0,
+    175
+   ]
+  },
+  "alpha_omega_1000x420": {
+   "stages": 398,
+   "rows": 397,
+   "min_cosine": 0.076348,
+   "min_cosine_stage": "llm_layer_23.ffn",
+   "min_max_abs_stage": [
+    1260.0,
+    "vis_layer_23.mlp"
+   ],
+   "stages_below_0_97": 277,
+   "first_below_0_97": "llm_layer_23.ffn",
+   "strict_fail_stages": 320,
+   "first_strict_fail": "vis_layer_5",
+   "sample_below_0_97": [
+    {
+     "stage": "llm_layer_23.ffn",
+     "cos_min": 0.076348,
+     "max_abs": 43.6
+    },
+    {
+     "stage": "llm_layer_25.ffn",
+     "cos_min": 0.094751,
+     "max_abs": 100.0
+    },
+    {
+     "stage": "llm_layer_9.ffn",
+     "cos_min": 0.362553,
+     "max_abs": 7.5
+    },
+    {
+     "stage": "llm_layer_24.ffn",
+     "cos_min": 0.385255,
+     "max_abs": 37.0
+    },
+    {
+     "stage": "llm_layer_22.ffn",
+     "cos_min": 0.398239,
+     "max_abs": 23.8
+    },
+    {
+     "stage": "llm_layer_12.ffn",
+     "cos_min": 0.412412,
+     "max_abs": 13.0
+    },
+    {
+     "stage": "llm_layer_21.attn",
+     "cos_min": 0.436468,
+     "max_abs": 17.6
+    },
+    {
+     "stage": "llm_layer_9.attn",
+     "cos_min": 0.483243,
+     "max_abs": 6.58
+    },
+    {
+     "stage": "llm_layer_21.ffn",
+     "cos_min": 0.490859,
+     "max_abs": 34.2
+    },
+    {
+     "stage": "llm_layer_27",
+     "cos_min": 0.495754,
+     "max_abs": 210.0
+    },
+    {
+     "stage": "llm_layer_8.ffn",
+     "cos_min": 0.497364,
+     "max_abs": 4.36
+    },
+    {
+     "stage": "llm_layer_11.ffn",
+     "cos_min": 0.502817,
+     "max_abs": 9.83
+    }
+   ],
+   "decoded_exact": true,
+   "ocr_text": "ALPHA\nOMEGA",
+   "hf_text": "ALPHA\nOMEGA",
+   "patches": {
+    "cpp_shape": [
+     1612,
+     1536
+    ],
+    "ref_shape": [
+     1612,
+     1536
+    ],
+    "max_abs": 0.11764705181121826,
+    "worst_patch": 1157
+   },
+   "mrope_mismatches": [
+    0,
+    428
+   ]
+  }
+ },
+ "finding": "Fox control passes the 0.97 gate at all 398 captured stages (minimum 0.987336 at vis_layer_22.mlp) and decodes exactly; 92 stages still miss the stricter historical budget. Alpha/omega has a pre-stage input resize difference (max_abs 0.117647 at worst patch 1157), so 277/398 stages fall below 0.97 despite exact decoded ALPHA/OMEGA; this is an input-preprocessing attribution, not a decoder logic conclusion.",
+ "raw_intermediates": "fox_arrays.npz and raw per-stage dumps remain in the hosted Kaggle kernel output (not committed)."
+}

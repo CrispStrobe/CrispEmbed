@@ -125,6 +125,22 @@ compiled non-T4 architectures; the completed v2 pins `sm_75`. Cold seconds
 include model load; warm in-process timing and per-process peak memory were
 not captured. Metal-M1 and RTX-A1000 remain deferred to local hardware.
 
+### Qwen3-VL-2B fine-stage gate
+
+Kaggle CPU kernel (`a628f0cc8`; `tools/ci-heavy/qwen3vl_stage_diff.py --fine-stages`,
+F16 GGUF vs Transformers fp32 hooks, 398 captured stages per image) completed
+([receipt](../tests/results/vlm-gap-closure-20261220/stages/qwen3vl/fine/receipt.json)):
+
+- **fox control**: all 398 stages have cosine >= 0.97 (minimum 0.987336 at
+  `vis_layer_22.mlp`), mRoPE 0/428 mismatches, exact decoded text. The stricter
+  historical budget still fails on 92 stages (e.g. `vis_layer_18` and
+  `vis_layer_22.mlp`), so this is not a strict closure.
+- **alpha_omega_1000x420**: the input patch difference is already `max_abs
+  0.117647` (worst patch 1157), and 277/398 stages are below 0.97 (minimum
+  0.076348 at `llm_layer_23.ffn`), although decoded `ALPHA\nOMEGA` is exact and
+  mRoPE is 0/428. The pre-stage resize mismatch explains this arm; the panel's
+  real form/table/German/Kafka gap still needs matched-input stage attribution.
+
 ### Panel manifest closure
 
 [`tools/vlm_gap_closure/manifest.json`](../tools/vlm_gap_closure/manifest.json)

@@ -130,14 +130,16 @@
     "vulkan": "attempted; CPU fallback for unsupported weights",
     "metal": "missing"
    },
-   "stages": "hosted fine-stage workflow run 50628763290 dispatched (340 extra stages + llm_logits_last); receipt pending",
+   "stages": "Kaggle CPU fine-stage diff complete (398 stages/image): fox all stages >=0.97 (min 0.987336 vis_layer_22.mlp; 92 strict failures); alpha_omega pre-stage patch mismatch max_abs 0.117647 causes 277/398 stages <0.97 while decoded text exact; mRoPE 0/428 both",
    "quants": "Q4_K/Q8 vs F16 panel and stage-loss audit needed",
    "missing": [
-    "fine-stage receipt",
-    "six-page gpu panel",
+    "matched-input stage attribution for real form/table/German/Kafka panel failures",
+    "strict 0.99999/0.002 stage closure",
+    "six-page gpu matrix",
     "quant-loss gate",
     "metal/vulkan parity"
-   ]
+   ],
+   "evidence": "tests/results/vlm-gap-closure-20261220/stages/qwen3vl/fine/receipt.json"
   },
   {
    "id": "internvl2-1b-q8_0-q4_k",
