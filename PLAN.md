@@ -30,8 +30,24 @@ one line break. The local Vulkan GLM run ended before a result, and LightOnOCR-2
 did not start because of the host RAM guard. Remaining checks use hosted
 execution.
 
-The current-fork Windows artifact build at `b8ba93a0e` with ggml
-`78f79429` is tracked in [CI run 50594435953](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953).
+The standalone desktop build at CrispEmbed `b8ba93a0e` with ggml
+`78f79429` built and packaged Windows Vulkan and Windows/Linux CUDA.
+The SHA-256 values below are GitHub Actions artifact digests. The Linux
+CUDA slim and bundled dependency scans passed. Physical inference on the
+current artifacts and the release-pack consumer replay are still open.
+[Desktop build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953)
+
+| Backend | Actions artifact | Bytes | SHA-256 |
+|---|---|---:|---|
+| Windows Vulkan | [17357575991](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953/artifacts/17357575991) | 26,684,262 | `ed709f53c62017818a714c3b3044d5842c79d2a20212f70b047ab87b9d340383` |
+| Windows CUDA | [17360488063](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953/artifacts/17360488063) | 713,087,528 | `ddde83698546aa7f357bbfa3ea32cee4a2ccdc27d72bc19bd3bfb8b41676d8ad` |
+| Linux CUDA | [17359457782](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594435953/artifacts/17359457782) | 1,023,971,045 | `e4e81f6f3a1191f3fcbdaf96dc1cd5b29a0791cb7d78f086213a8c2606359557` |
+
+The separate release-pack build at `e56459f1` passed the Linux Vulkan
+dependency scan and hosted CLI startup. This check is for executable startup.
+The Windows fallback and loadable CUDA packs need their own verification.
+[Release-pack build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50600355740)
+
 The portable upstream-stage replay for PP-OCRv6 and the current-fork InternVL2
 form comparison are tracked in [run 50594386833](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833)
 and [run 50594478166](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594478166).
@@ -241,7 +257,7 @@ The corrected InternVL2 and GLM settings are on the audit branch.
 | PaddleOCR-VL 1.8 F16 | General page OCR. The pinned original comparison is exact on four of five fixtures, with a newline difference on the fifth. | The larger F16 artifact and profile-specific long-page behavior matter for deployment. [Qualification](docs/paddleocr-vl.md) |
 | GLM-OCR Q8_0 | Clean-page candidate. Mean CER was 1.85% across six pages at the 1 MP default, with exact English prose and table. Japanese print also matched exactly in its separate control. | Experimental-only for forms and degraded scans (3.54% and 6.39% CER on the panel). Q4_K is unqualified under the current matched panel. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
 | LightOnOCR-2 Q4_K | Tables and forms in the matched replay. Exact original table tokens and 2.85% form CER. | Accuracy evidence covers two pages. Bilinear remains the default. [Resize replay](tests/results/lighton2-resize-audit-20261217.json) |
-| PP-OCRv6 tiny | Line OCR and detector-to-recognizer pipelines. The production CPU receipt sample scored 2.21% CER. Windows Vulkan crops also passed. | Tiny lacks Japanese kana coverage. Recognition confidence is unavailable in the production result. The independent Paddle checkpoint provenance gate is open. [CPU qualification](docs/validation/ppocrv6-qualification-20261203/README.md) |
+| PP-OCRv6 tiny | Three-line OCR and recognizer recovery remain exact on the current fork. Windows Vulkan crops passed on v0.17.21. | The current-fork CPU receipt moved from 2.21% to 3.93% CER and is above the 3% promotion threshold. Tiny lacks Japanese kana coverage and recognition confidence is unavailable in the production result. The independent Paddle checkpoint provenance gate is open. [Current-fork replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833) [CPU qualification](docs/validation/ppocrv6-qualification-20261203/README.md) |
 | Qwen3-VL-2B Q4_K | Experimental-only for general page OCR. Mean CER was 3.37% on the six-page panel at 1 MP with an F16 KV cache. | Forms, degraded scans and tables exceeded 3% in this profile. Q4_0 KV changed text on both physical T4 controls. [Shared panel](tests/results/ocr-shared-page-panel-20261217.json) [Cache results](tests/results/vlm-kv-vulkan-t4-20261217.json) |
 | InternVL2-1B Q8_0 / Q4_K | Both experimental-only for general page OCR. Corrected Q8_0 averaged 11.43% CER and the legacy Q4_K profile averaged 39.95% across six pages. | Q8_0 passed the English prose and table controls but exceeded 3% on the other four pages. Original F32 averaged 12.41%. [Default controls](tests/results/vlm-runtime-defaults-20261217.json) |
 | OvisOCR2 F16 | Qualified gated CPU profile at up to 1024 patches. Current native F16 CLI completed both original cutouts without repeated rows. | The 2048-patch mode remains experimental. Tested Q8 and Q4 recipes were rejected. [Profile](docs/ovisocr2.md) and [cutouts](tests/results/ovisocr2-original-crops-20261217.json) |
