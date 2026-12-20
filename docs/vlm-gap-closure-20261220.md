@@ -1,0 +1,61 @@
+# Document-VLM gap closure — 20 December 2026
+
+Status: **active**. This lane closes the backend, runtime-parity, intermediate-stage,
+quantization-loss and performance-evidence gaps left by the 20 December panel and
+matched-upstream audit. It does not change a default, alias, published artifact,
+quantizer policy or app pin without a separate owner decision.
+
+## Acceptance gates
+
+The following gates are applied to the six frozen panel pages unless a row says
+otherwise. They are reported as honest failures where the upstream model itself
+misses them.
+
+| Gate | Definition | Notes |
+|---|---|---|
+| **Upstream quality** | `CER_native - CER_upstream <= 0.02` absolute per page and on the mean | The upstream reference must use the documented runtime (vLLM/Transformers), dtype, processor/prompt and decoding policy. A model that fails upstream too is reported separately as a model/document limit, not a port pass. |
+| **Quantization loss** | `CER_quant - CER_F16 <= 0.05` absolute and `<= 5%` relative where the F16 CER is measurable; every step is also checked with `crispembed-diff` | A larger loss triggers an intermediate-stage attribution before any recipe is accepted; false/incorrect quantizers must be rejected, not waived. |
+| **Stage parity** | Every captured intermediate step has cosine `>= 0.97`; stricter historical budgets (`0.99999` cosine / `0.002` max abs where applicable) remain recorded | All original and native intermediate dumps must be regenerated from the pinned original blueprint and saved with hashes; raw large dumps stay in hosted artifacts while compact manifests/receipts live in Git. |
+| **Backend parity** | CPU, CUDA, Vulkan and Metal (when hardware is available) run the same page set; output/token parity is reported per backend and device | CPU-only engines are recorded as such; a parity pass is not inferred from a single GPU run. |
+| **Performance** | Cold and warm seconds/page (plus ms/token or tok/s where emitted), peak RSS/VRAM, model/precision, backend and exact source commit | Real-time factor and RTX measurements are recorded only when actually measured; no synthetic or cross-device timing extrapolation. |
+
+## Required evidence layout
+
+All committed compact evidence lives under
+[`tests/results/vlm-gap-closure-20261220/`](../tests/results/vlm-gap-closure-20261220/README.md).
+Raw Python/GGUF/NumPy intermediates are retained in the hosted workflow/Kaggle/Colab
+artifacts and referenced by SHA-256; the repo keeps the manifest, hashes, selected
+metrics and stage summaries. Tools live under `tools/vlm_gap_closure/` and
+`tools/ci-heavy/`; code fixes and opt-in gates live in `src/`.
+
+## Current evidence matrix (starting point)
+
+| Model | Quality now | CPU | CUDA | Vulkan | Metal | Intermediate-stage gap | Quant gap |
+|---|---|---|---|---|---|---|---|
+| PaddleOCR-VL 1.8 F16 | Good—panel 0.82% mean / 2.27% max; promotion-ready on CPU panel | ✓ full panel, warm/cold timings | — model GPU run missing | — | — | Original HF stage GGUF tool exists (`tools/paddleocr_vl_validate.py`, fixtures at `tests/results/paddleocr-vl/1.8/`); not yet full six-page all-stage parity receipt | Q8/Q4 not qualified; quantizer loss unmeasured on six-page panel |
+| GLM-OCR Q8_0 | Clean pages/tables only; form/degraded fail | ✓ full panel | ◐ bounded receipt; no six-page GPU panel | — | ✗ vision drift (wrong) | `tools/dump_glm_ocr_reference.py` is a manual numpy dumper; no frozen real-HF all-stage receipt | Q4_K unqualified; loss vs F16 unmeasured consistently |
+| MiniCPM-OCR F16/Q8_0 | Clean prose/form/table only; degraded fails | ✓ full panel | — CPU-only runtime (`minicpm_ocr.cpp` hardcodes CPU) | — | — | `tools/minicpm-ocr/reference.py` + `native-parity.json` have prefill arrays for 5 cases; layer/output parity has 12 rows below 0.97 due reported pixel/metric aliasing and needs clean reassessment; no full six-page/multi-stage HF-hook receipt | Q8 needs `CRISPEMBED_QWEN35_QUANT=1`; Q4_K policies exist but quant-loss gate and GPU evidence missing |
+| MinerU2.5-Pro-2604 F16 | Text strong (native full-doc 0.85%/2.68%), structural/layout gold missing | ✓ | ◐ 8-case parity; no six-page GPU panel | — | ✓ M1 8/8 token-exact | Fine-stage 424-stage formula case done; other 7 cases still 64-stage only; raw fine arrays not retained locally; CUDA/Metal same-stage receipts only partial | Q4_K/Q8 recipes exist and Q4_K below bar; quant loss vs F16 needs explicit six-page CER+stage gate |
+| OvisOCR2 F16 | Narrow ≤1024-patch CPU crop profile; full-page native fit fails; upstream matched full-grid fails degraded | ✓ profile + panel | ◐ 3-doc opt-in GPU; no six-page GPU panel | — (only buffer note) | — | 943 original fields in model audit; per-layer decoder FFN and vision internals only sampled blocks 5/11; full-page/large-input stage coverage incomplete | Q8/Q4 rejected; loss/stage audit exists for prior attempts |
+| LightOnOCR-2 Q4_K/F16 | Clean/table/form@4096 strong; degraded fails upstream and worse native | ✓ | ◐ bounded receipt; no six-page GPU panel | ◐ RTX A1000 5 pages; no six-page T4 Vulkan panel | ◐ exact decoded but slower | **No real all-stage HF-hook/native trace**; legacy dumper is partial vision-only and warns; test-only observer only accepts profile3 | Q4_K/F16 panel loss measured (3.14% vs form/F16 etc.); degraded gap requires stage attribution |
+| Qwen3-VL-2B Q4_K/Q8_0/F16 | Not general-OCR ready; real gap vs matched upstream on form/table/German/Kafka; degraded matches upstream and upstream fails | ✓ | ◐ old 1-page KV A/B; no six-page GPU panel | ◐ attempted; CPU fallback for unsupported weights | — | Hosted `--fine-stages` workflow dispatched (run `50628763290`): 340 extra stages + `llm_logits_last`; receipt pending | Q4_K vs F16 panel loss and quantizer recipe audit need same-panel/stage evidence |
+| InternVL2-1B Q8_0/Q4_K | Not general; Q8 11.3–11.5% vs upstream 12.41%; only clean EN/table | ✓ | ✓ six-page panel + strict modes | ✓ tested; unqualified general | ◐ same-engine H2OVL smoke only | Fresh compare has 217/109 stages but coarse layer-only; no sub-layer attention/FFN/norm; no KV stages | Q8 policies measured; Q4_K rejected; quant-loss audit vs F16 needs clean gate receipt |
+| Unlimited-OCR-2 F16/Q8_0 | Not document default; CORD receipts fail in original | ✓ | ◐ F16 trial; named Q8 policy CPU/Vulkan only | ✓ named-policy validation | ◐ old single run only | Vision dumper and 58 paired stages exist but **no original intermediate gold**; decoder/MoE sub-stage coverage partial | Q8 named policy selected, Q4_K below bar; quant-loss vs F16 on same panel needs explicit gate receipt |
+
+## Execution phases
+
+1. **Inventory and storage contract** (this commit): define gates, evidence paths,
+   compact manifest, missing-backend and missing-stage queue.
+2. **Stage/intermediate closure first** for the known quality gaps: Qwen3-VL hosted
+   fine-stage diff; LightOnOCR-2 real-HF hooked reference plus non-profile3 native
+   observer; six-page Paddle/GLM/MiniCPM/Unlimited/MinerU/Ovis/InternVL reference
+   dumps with hashes and per-step parity.
+3. **Backend closure**: add opt-in GPU execution where missing (MiniCPM standard
+   ggml GPU path; GLM Metal precision fix; Qwen Vulkan fallback/parity; Paddle GPU
+   qualification) and measure CPU/CUDA/Vulkan on hosted T4; schedule Metal M1 and
+   RTX A1000 local runs separately.
+4. **Quantization screening**: run the same panel and stage checks for Q4/Q8 vs F16;
+   reject any >5% loss or failing stage without changing published artifacts.
+5. **Performance closure**: cold/warm seconds/page, memory, token throughput for
+   every model/precision/backend; record actual RTX measurements only when the
+   local Windows notebook is available.

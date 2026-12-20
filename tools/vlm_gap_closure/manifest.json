@@ -1,0 +1,207 @@
+{
+ "schema": "crispembed.vlm-gap-closure.manifest.v1",
+ "date": "2026-12-20",
+ "models": [
+  {
+   "id": "glm-ocr-q8_0",
+   "repo": "cstr/glm-ocr-crispembed-GGUF",
+   "filename": "glm-ocr-q8_0.gguf",
+   "revision": "0df19adef6735c2b3fb8daa9ef1744e357e35b65",
+   "sha256": "26ce9595afa6967a20d0781c2c3e6d01a5eb9a82b7ab25786bbffc6ba9dbeab0",
+   "bytes": 1180434720,
+   "args": [],
+   "env": {}
+  },
+  {
+   "id": "paddleocr-vl-1.8-f16",
+   "repo": "cstr/paddleocr-vl-1.8-GGUF",
+   "filename": "paddleocr-vl-1.8-f16.gguf",
+   "revision": "b922e8c1af97c449479d30786096c5d1362b0c13",
+   "sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+   "bytes": 2392875328,
+   "args": [],
+   "env": {}
+  },
+  {
+   "id": "ovisocr2-f16",
+   "repo": "cstr/OvisOCR2-GGUF",
+   "filename": "ovisocr2-f16.gguf",
+   "revision": "b7229e46f31bcf342d0999966bae8a03bf02bb07",
+   "sha256": "d3a733a5d5ba5d63f5275500fad4cff585b82e2fb90d1def2fe767d04edf57db",
+   "bytes": 1717222848,
+   "args": [],
+   "env": {
+    "CRISPEMBED_QWEN35_OCR": "1",
+    "CRISPEMBED_OVISOCR2_FRONTEND": "1",
+    "CRISPEMBED_OVISOCR2_INFERENCE": "1",
+    "CRISPEMBED_QWEN35_VISION_PRECISE_NORM": "1",
+    "CRISPEMBED_QWEN35_VISION_PRECISE_ATTN": "1",
+    "CRISPEMBED_QWEN35_VISION_CASCADE_NORM": "0",
+    "CRISPEMBED_OVISOCR2_LARGE_IMAGES": "0"
+   },
+   "env_by_backend": {
+    "cuda": {
+     "CRISPEMBED_QWEN35_OCR_GPU": "1"
+    },
+    "vulkan": {
+     "CRISPEMBED_QWEN35_OCR_GPU": "1"
+    },
+    "metal": {
+     "CRISPEMBED_QWEN35_OCR_GPU": "1"
+    }
+   }
+  },
+  {
+   "id": "minicpm-ocr-f16",
+   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
+   "filename": "minicpm-ocr-1.0-f16.gguf",
+   "revision": "6705b0652744a880e79c8ec856fac73ce56e1105",
+   "sha256": "e024db8b1312116f68be6318b42203a1f99db6ddcb60fb1fce672f5e8f1f0362",
+   "bytes": 2612763136,
+   "args": [],
+   "env": {
+    "CRISPEMBED_MINICPM_OCR": "1",
+    "CRISPEMBED_QWEN35_OCR": "1"
+   }
+  },
+  {
+   "id": "minicpm-ocr-q8_0",
+   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
+   "filename": "minicpm-ocr-1.0-q8_0.gguf",
+   "revision": "e7d49f3188e00d89b4058d0c0b12ef928a772aba",
+   "sha256": "381065950c5cc5fa5579e7dcde2b0ba9091386732941ad555673e30064e4d412",
+   "bytes": 1525926080,
+   "args": [],
+   "env": {
+    "CRISPEMBED_MINICPM_OCR": "1",
+    "CRISPEMBED_QWEN35_OCR": "1",
+    "CRISPEMBED_QWEN35_QUANT": "1"
+   }
+  },
+  {
+   "id": "mineru25-pro-f16",
+   "repo": "cstr/MinerU2.5-Pro-2604-1.2B-GGUF",
+   "filename": "mineru25-pro-2604-f16.gguf",
+   "revision": "e63c95cfd4e9f753783f588a187b9a3b89a7c201",
+   "sha256": "7d464d375f7c20dd3e2bae7e20fed1f80485ae9ca69aaad201897652c74d746b",
+   "bytes": 2591511520,
+   "args": [],
+   "env": {
+    "CRISPEMBED_MINERU25_PRO": "1"
+   }
+  },
+  {
+   "id": "lightonocr-q4_k",
+   "repo": "cstr/lightonocr-GGUF",
+   "filename": "lightonocr-1b-q4_k.gguf",
+   "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+   "sha256": "c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f",
+   "bytes": 654593120,
+   "args": [],
+   "env": {},
+   "env_by_backend": {
+    "cuda": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "vulkan": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "metal": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    }
+   }
+  },
+  {
+   "id": "lightonocr-f16",
+   "repo": "cstr/lightonocr-GGUF",
+   "filename": "lightonocr-1b-f16.gguf",
+   "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+   "sha256": "3b3ee7fa3545ef5c5053dfb16f5a99f878c024edffdf66cba0470c76396cd7a9",
+   "bytes": 2326522944,
+   "args": [],
+   "env": {},
+   "env_by_backend": {
+    "cuda": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "vulkan": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    },
+    "metal": {
+     "CRISPEMBED_LIGHTONOCR_GPU": "1"
+    }
+   }
+  },
+  {
+   "id": "qwen3vl-2b-f16",
+   "repo": "cstr/qwen3-vl-2b-crispembed-gguf",
+   "filename": "qwen3-vl-2b-f16.gguf",
+   "revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
+   "sha256": "246021eb1719c13c25e2c5c851c82155f5d14f4b687610d7516aa9ea431d700c",
+   "bytes": 4888454560,
+   "args": [],
+   "env": {
+    "CRISPEMBED_QWEN2VL_MAX_PIXELS": "1000000"
+   }
+  },
+  {
+   "id": "qwen3vl-2b-q8_0",
+   "repo": "cstr/qwen3-vl-2b-crispembed-gguf",
+   "filename": "qwen3-vl-2b-q8_0.gguf",
+   "revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
+   "sha256": "5671745822fa70fd8ded5d78226a4d2f51e4141cb97b9788bf6e9b4a4a704446",
+   "bytes": 2292377056,
+   "args": [],
+   "env": {
+    "CRISPEMBED_QWEN2VL_MAX_PIXELS": "1000000"
+   }
+  },
+  {
+   "id": "internvl2-1b-f16",
+   "repo": "cstr/internvl2-1b-crispembed-GGUF",
+   "filename": "internvl2-1b-f16.gguf",
+   "revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+   "sha256": "aef222c9d28fbe03a37c816cbeab716403363e05024d2dc7bd6c77824c9c8779",
+   "bytes": 2426080032,
+   "args": [],
+   "env": {}
+  },
+  {
+   "id": "internvl2-1b-q8_lmhead-policy",
+   "artifact_path": "/kaggle/tmp/internvl2-1b-q8_lmhead_policy.gguf",
+   "sha256": "369f03983dbc731622a1d789efa2937d885c9ac423c79469d71a219e492031e7",
+   "bytes": 1420293824,
+   "args": [],
+   "env": {
+    "CRISPEMBED_INTERNVL2_GELU_ERF": "1",
+    "CRISPEMBED_INTERNVL2_PRECISION_MODE": "full"
+   },
+   "note": "Unpublished local-policy artifact: provide artifact_path or replace with a pinned Hub revision."
+  },
+  {
+   "id": "unlimited-ocr-2-f16",
+   "repo": "cstr/Unlimited-OCR-2-GGUF",
+   "filename": "unlimited-ocr-2-f16.gguf",
+   "revision": "e3af0c0c4bfa241c161db64ca36f3c63d3ca8378",
+   "sha256": "487b887eddaf73e070cd98c3e10d112d21749036ca06b5e7fc103c3bf4def517",
+   "bytes": 6692677696,
+   "args": [],
+   "env": {
+    "CRISPEMBED_UNLIMITED_OCR2": "1"
+   }
+  },
+  {
+   "id": "unlimited-ocr-2-q8_0",
+   "repo": "cstr/Unlimited-OCR-2-GGUF",
+   "filename": "unlimited-ocr-2-q8_0.gguf",
+   "revision": "7f5f82c43a38054d8f7929029c14d35e3943ea5c",
+   "sha256": "a603cedac5577e0b9c3d98b7cbe78dc7642933df67f90e4e84ef8234365afd7b",
+   "bytes": 3571946656,
+   "args": [],
+   "env": {
+    "CRISPEMBED_UNLIMITED_OCR2": "1"
+   },
+   "note": "Published Q8_0 from publication-v2; compare against a same-revision F16 entry before attribution."
+  }
+ ]
+}

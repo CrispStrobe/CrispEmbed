@@ -1,0 +1,91 @@
+{
+ "schema": "crispembed.vlm-gap-closure.inventory.v1",
+ "date": "2026-12-20",
+ "status": "active",
+ "acceptance_gates": {
+  "upstream_quality_max_abs_cer_delta": 0.02,
+  "quant_max_abs_cer_delta": 0.05,
+  "quant_max_relative_cer_loss": 0.05,
+  "stage_min_cosine": 0.97,
+  "stage_strict_historical": "retain existing 0.99999 cosine/0.002 max-abs budgets and record both"
+ },
+ "storage": {
+  "root": "tests/results/vlm-gap-closure-20261220",
+  "compact_receipts": true,
+  "raw_intermediates": "hosted Kubernetes/Kaggle/Colab/GitHub artifacts referenced by SHA-256 in compact receipts; not committed"
+ },
+ "models": [
+  {
+   "id": "paddleocr-vl-1.8-f16",
+   "quality": "panel 0.82% mean / 2.27% max; promotion-ready on CPU panel",
+   "backends": {"cpu": "full panel + warm/cold", "cuda": "missing", "vulkan": "missing", "metal": "missing"},
+   "stages": "HF reference/stage-GGUF tool exists; full six-page all-stage receipt missing",
+   "quants": "Q8/Q4 unmeasured on panel",
+   "missing": ["cuda/vulkan/metal six-page panel", "all-stage six-page parity", "Q8/Q4 quant loss"]
+  },
+  {
+   "id": "glm-ocr-q8_0",
+   "quality": "clean prose/tables only; form/degraded fail",
+   "backends": {"cpu": "full panel", "cuda": "bounded receipt only", "vulkan": "missing", "metal": "known wrong vision drift"},
+   "stages": "manual numpy dumper only; no frozen real-HF all-stage receipt",
+   "quants": "Q4_K unqualified; loss unmeasured consistently",
+   "missing": ["six-page cuda/vulkan panel", "metal precision fix", "real-HF all-stage parity", "quant-loss gate"]
+  },
+  {
+   "id": "minicpm-ocr-f16-q8_0",
+   "quality": "clean prose/form/table only; degraded fails",
+   "backends": {"cpu": "full panel both precisions", "cuda": "missing", "vulkan": "missing", "metal": "missing"},
+   "stages": "5-case prefill arrays exist; 334-step scan has 12 steps below 0.97 including pixel aliasing; six-page all-stage receipt missing",
+   "quants": "Q8 gate required; Q4 policies need gate evidence",
+   "missing": ["GPU ggml path (standard ops, non-custom-op)", "cuda/vulkan/metal panel", "stage receptor cleanup/expand", "quant-loss gate"]
+  },
+  {
+   "id": "mineru25-pro-f16",
+   "quality": "native full-doc text 0.85%/2.68%; layout/table/reading-order gold missing",
+   "backends": {"cpu": "full panel + 8-case", "cuda": "8-case parity only", "vulkan": "missing", "metal": "M1 8/8 token-exact"},
+   "stages": "formula 424-stage fine replay complete; other 7 cases 64-stage only; raw arrays retained remotely",
+   "quants": "Q4_K below bar; Q8 recipes exist; quant-loss gate needed",
+   "missing": ["fine stages all 8 cases", "six-page cuda/vulkan/metal panel", "structural gold", "quant-loss receipt"]
+  },
+  {
+   "id": "ovisocr2-f16",
+   "quality": "narrow <=1024-patch CPU crop profile; full-page native fit fails; upstream full-grid degraded 12.58% fails",
+   "backends": {"cpu": "qualified profile + panel", "cuda": "3-doc opt-in GPU only", "vulkan": "missing", "metal": "missing"},
+   "stages": "943 original fields; sub-layer decoder FFN and larger-page probes incomplete",
+   "quants": "Q8/Q4 rejected; existing raw diff receipts",
+   "missing": ["six-page gpu panel", "full sub-layer/larger-page stages", "non-CUDA GPU evidence"]
+  },
+  {
+   "id": "lightonocr-2-q4_k-f16",
+   "quality": "clean/table/form@4096 strong; degraded fails upstream/native",
+   "backends": {"cpu": "panel + high-cap", "cuda": "bounded receipt", "vulkan": "RTX A1000 5 pages only", "metal": "exact decoded but slower"},
+   "stages": "no real all-stage receipt; legacy dumper partial vision-only; test observer profile3-only",
+   "quants": "Q4_K/F16 panel measured; degraded needs stage attribution",
+   "missing": ["real HF-hook reference + non-profile3 native observer", "six-page gpu matrix", "quant-loss/stage receipt"]
+  },
+  {
+   "id": "qwen3-vl-2b-q4_k-q8_0-f16",
+   "quality": "not general-OCR ready; real gap vs matched upstream on form/table/German/Kafka; degraded matches upstream and upstream fails",
+   "backends": {"cpu": "panel + fresh arms", "cuda": "old one-page KV A/B only", "vulkan": "attempted; CPU fallback for unsupported weights", "metal": "missing"},
+   "stages": "hosted fine-stage workflow run 50628763290 dispatched (340 extra stages + llm_logits_last); receipt pending",
+   "quants": "Q4_K/Q8 vs F16 panel and stage-loss audit needed",
+   "missing": ["fine-stage receipt", "six-page gpu panel", "quant-loss gate", "metal/vulkan parity"]
+  },
+  {
+   "id": "internvl2-1b-q8_0-q4_k",
+   "quality": "not general; Q8 11.3-11.5% vs upstream 12.41%; only clean EN/table",
+   "backends": {"cpu": "panel/controls", "cuda": "six-page panel + strict modes", "vulkan": "tested, unqualified general", "metal": "same-engine H2OVL smoke only"},
+   "stages": "217/109 layer stages, no sub-layer attention/FFN/norm/KV",
+   "quants": "Q8 policies measured; Q4_K rejected",
+   "missing": ["sub-layer stage graft", "metal InternVL2 qualification", "quant-loss receipt"]
+  },
+  {
+   "id": "unlimited-ocr-2-f16-q8_0",
+   "quality": "not document default; CORD receipts fail in original",
+   "backends": {"cpu": "real+heldout", "cuda": "F16 trial only", "vulkan": "named Q8 policy physical T4", "metal": "old single run only"},
+   "stages": "no original intermediate gold; paired 58 stages only partial",
+   "quants": "Q8 policy selected; Q4_K below bar",
+   "missing": ["original intermediate gold", "decoder/MoE sub-stage coverage", "six-page gpu/performance matrix", "quant-loss gate"]
+  }
+ ]
+}
