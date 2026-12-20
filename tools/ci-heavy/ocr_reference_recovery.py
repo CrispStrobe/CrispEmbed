@@ -48,6 +48,19 @@ def model(repo, revision, filename, expected):
     return p
 
 
+def score_stages(name, label, required):
+    sys.path.insert(0, str(ROOT / "tests/regression"))
+    import run_one
+    entry = run_one.find_model(run_one.load_manifest(run_one.DEFAULT_MANIFEST), name)
+    stages = run_one.parse_diff_stdout((OUT / (label + ".log")).read_text(errors="replace"))
+    thresholds = entry["diff"]["thresholds"]
+    failed, missing = run_one.evaluate_stage_thresholds(stages, thresholds)
+    missing = sorted(set(missing).union(set(required) - stages.keys()))
+    evidence = dict(min_cosines=stages, thresholds=thresholds, failed=failed, missing=missing)
+    (OUT / (label + "-scores.json")).write_text(json.dumps(evidence, indent=2))
+    return not failed and not missing
+
+
 def paddle():
     from huggingface_hub import snapshot_download
     repo = "PaddlePaddle/PaddleOCR-VL"
@@ -74,7 +87,8 @@ def intern():
     run("gradient", PY, TOOLS / "dump_internvl2_reference.py", "--model", directory, "--output", ref)
     build("test-internvl2-diff")
     diff = run("gradient-diff", BUILD / "test-internvl2-diff", models["q4_k"]["path"], ref, check=False)
-    return rc or diff
+    passed = score_stages("internvl2-1b", "gradient-diff", ["vis_patch_embed", "vis_proj_output"])
+    return rc or diff or int(not passed)
 
 
 def qwen_source():
@@ -130,6 +144,8 @@ def qwen():
                     "qwen2.5-vl-3b-q4_k.gguf", "4cc16e226005a2d7ecce7749d5a876704a499ca301428167f5ceb3b75b967312")
     build("test-qwen2vl-diff")
     env = dict(CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE="1", CRISPEMBED_GRID=",".join(map(str, gold["grid"])))
+    passed = True
+    required = [name for name in gold["stages"] if name not in ("input_patches", "token_ids")]
     for arm, args in (("native", ["--generate-native"]), ("reference", [])):
         run(arm, BUILD / "test-qwen2vl-diff", weights, WORK / "qwen2.5-vl-3b-ref.gguf", FOX, *args,
             **env, **({"GEN_FROM_REF": "1", "LLM_FROM_REF": "1"} if arm == "reference" else {}))
@@ -138,8 +154,13 @@ def qwen():
         if not match or "last_logits:" not in log:
             raise ValueError("Incomplete decoder evidence")
         ids = list(map(int, match[1].split()))
-        (OUT / (arm + ".json")).write_text(json.dumps({"ids": ids, "exact_ids": ids == gold["ids"]}, indent=2))
-    return 0
+        exact = ids == gold["ids"]
+        result = dict(ids=ids, exact_ids=exact, native_last=ids[-1], original_last=gold["ids"][-1],
+                      first_difference=next((i for i, (x, y) in enumerate(zip(ids, gold["ids"])) if x != y),
+                                            None if exact else min(len(ids), len(gold["ids"]))))
+        (OUT / (arm + ".json")).write_text(json.dumps(result, indent=2))
+        passed &= score_stages("qwen2vl-3b", arm, required) and exact
+    return int(not passed)
 
 
 if __name__ == "__main__":

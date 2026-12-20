@@ -292,7 +292,10 @@ _DIFF_PATTERNS = [
     re.compile(r"^\s*\[ppocrv6-graph-diff\]\s+(.+?)\s+cos=([-+0-9.eE]+)\b"),
     # got-ocr "stage: cos_min=…" AND hat/pan/tbsrn "output   cos_min=…" (the colon
     # is optional — the SR binaries pad the name with spaces, no colon).
-    re.compile(r"^\s*([^\s:]+):?\s+cos(?:_min)?=([-+0-9.eE]+)\s+max_abs="),
+    # Qwen prefixes intermediate rows with "diff". InternVL adds global
+    # cosine before max_abs. Gate on the minimum even when the global score passes.
+    re.compile(r"^\s*(?:diff\s+)?([^\s:]+):?\s+cos(?:_min)?=([-+0-9.eE]+)\s+"
+               r"(?:cos_glob(?:al)?=[-+0-9.eE]+\s+)?max_abs="),
     # swinir / dat:                  "output   cos=0.998  cos_ch_min=... max_abs=..."
     re.compile(r"^\s*(\S+)\s+cos=([-+0-9.eE]+)\s+cos_ch_min="),
     # lfm2 (assertion form):         "[PASS] layer_15    cos=0.999714  (thr=0.999)"

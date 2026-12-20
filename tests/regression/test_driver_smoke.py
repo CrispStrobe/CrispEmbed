@@ -94,6 +94,15 @@ class TestManifest(unittest.TestCase):
 
 
 class TestDiffParser(unittest.TestCase):
+    def test_intermediate_minimum_survives_global_and_duplicate(self):
+        stages = run_one.parse_diff_stdout("""
+  diff vis_layer_0: cos_min=0.871 max_abs=1.05e+01 FAIL
+  diff vis_layer_0: cos_min=0.999 max_abs=1.05e-03 PASS
+  vis_proj_output: cos_min=0.910 cos_glob=0.999999 max_abs=0.1089 FAIL
+  llm_logits: cos_min=-0.011 cos_global=0.80 max_abs=0.9 FAIL
+""")
+        self.assertEqual(stages, {"vis_layer_0": 0.871, "vis_proj_output": 0.910, "llm_logits": -0.011})
+
     def test_ppocrv6_current_scalar_and_graph(self):
         stages = run_one.parse_diff_stdout("""
 [ppocrv6-diff] ppocrv6.input n=122688 cos_min=1.000000 cos_global=1.000000 max_abs=1.192e-07 PASS

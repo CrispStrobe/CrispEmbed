@@ -54,7 +54,11 @@ The v0.17.21 CUDA CLI selected CUDA0 for LightOnOCR-2 Q4_K with
 `CRISPEMBED_LIGHTONOCR_GPU=1`. The [pinned model](tools/ci-heavy/compact_ocr_smoke.py)
 read `fox.png` exactly after NFC and whitespace normalization (0% CER,
 1,141 MiB peak sampled device memory). The raw text included a line break.
-LightOnOCR Vulkan and document-level comparisons remain open.
+The same release and weights on Vulkan0 returned the same 17 logged
+token IDs and exact normalized text (972 MiB sampled peak). The first run
+timed out after 120 seconds following vision encoding. The retry completed
+in 100.67 seconds versus 20.95 seconds on CUDA. These single runs include
+startup. Document-level comparisons remain open.
 
 On the Commons receipt, both Windows Vulkan packages ran with CPU detection
 and recognition forced, two threads, the same Tiny weights and the same PNG.
