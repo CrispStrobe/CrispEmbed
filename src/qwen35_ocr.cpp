@@ -199,6 +199,18 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     if (!c.tokenizer.image_prompt(prompt ? std::string(prompt, length) : "", int(image.patches.size() / 1536 / 4), ids,
                                   modalities, rendered))
         return c.fail("invalid or oversized image prompt");
+#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+    const auto trace = [](const char * name, const auto & values, const char * mode = "wb") {
+        auto * file = std::fopen(name, mode);
+        if (!file) return false;
+        const auto count = std::fwrite(values.data(), sizeof(values[0]), values.size(), file);
+        return std::fclose(file) == 0 && count == values.size();
+    };
+    if (!c.tokenizer.is_ovisocr3() || !trace("input_ids.bin", ids) || !trace("mm_token_type_ids.bin", modalities) ||
+        !trace("pixel_values.bin", image.patches) || !trace("prompt.bin", rendered) ||
+        !trace("image_grid_thw.bin", image.grid))
+        return c.fail("Markdown input capture failed");
+#endif
     qwen35_ocr::position_outputs pos;
     if (!qwen35_ocr::image_positions(modalities, image.grid, 2, pos)) return c.fail("invalid multimodal positions");
     stage.next(profile_event::vision, profile_phase::vision);
@@ -265,6 +277,9 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
         if (current.logits.size() != 248320 ||
             !std::all_of(current.logits.begin(), current.logits.end(), [](float x) { return std::isfinite(x); }))
             return c.fail("nonfinite or missing vocabulary scores");
+#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+        if (!trace("logits.bin", current.logits, step ? "ab" : "wb")) return c.fail("Markdown logits capture failed");
+#endif
         if (c.logit_observer)
             c.logit_observer(c.logit_observer_user, step, current.logits.data(), int(current.logits.size()));
         const auto best = std::max_element(current.logits.begin(), current.logits.end());

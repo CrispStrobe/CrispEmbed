@@ -1893,6 +1893,11 @@ target_link_libraries(test-ovisocr3-context PRIVATE crispembed-qwen35-delta cris
 
 add_executable(test-ovisocr3-quality-run tests/ovisocr3_quality_run.cpp)
 target_link_libraries(test-ovisocr3-quality-run PRIVATE crispembed-qwen35-delta crispembed-core)
+# Only this isolated executable accepts the document task and writes raw traces.
+add_executable(test-ovisocr3-markdown EXCLUDE_FROM_ALL tests/ovisocr3_quality_run.cpp
+    src/qwen35_tokenizer.cpp src/qwen35_ocr.cpp)
+target_compile_definitions(test-ovisocr3-markdown PRIVATE CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT=1)
+target_link_libraries(test-ovisocr3-markdown PRIVATE crispembed-qwen35-delta crispembed-core)
 add_executable(test-ovisocr2-quality-run tests/ovisocr2_quality_run.cpp)
 target_link_libraries(test-ovisocr2-quality-run PRIVATE crispembed-qwen35-delta crispembed-core)
 add_executable(test-ovisocr2-image-bounds tests/test_ovisocr2_image_bounds.cpp)

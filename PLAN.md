@@ -16,11 +16,12 @@ relative to the release even though the original Paddle decision agrees.
 `CRISPEMBED_PPOCRV6_ADAPTIVE_BOXES=1` opts into component scoring and
 inclusive pixel extents for near-axis components with at most two pixels
 of drift along the fitted edge. Larger tilts retain rotated scoring and
-geometry. On the archived probability map, replaying the rule with the
-stored angles predicts 42 retained components of 48. This prediction is
-separate from the [compiled receipt and tilted-line checks](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50661642818).
-Retain the default until the native result and a broader tilted/fragment
-panel support a change. Check the original Paddle detector forward separately.
+geometry. The [compiled replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50661642818)
+on the frozen receipt map recovered 42 regions (2.21% CER, 17.14% WER),
+matching the axis baseline. Rotated mode retained 41 (3.93% CER, 21.43% WER).
+The recovered header still reads 2ty. All twelve geometry checks passed,
+including the four-degree tilt. Keep this opt-in pending a broader panel
+of tilted and fragmented lines. Check the original Paddle detector forward separately.
 
 On Windows, the [long-line replay](tests/regression/README.md#pp-ocrv6-tiny-long-line)
 used the verified F32 recognizer and 16-tensor reference with the two
