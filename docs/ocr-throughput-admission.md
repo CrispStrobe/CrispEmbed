@@ -145,6 +145,18 @@ reports `memory_constrained`, `memory_backoffs` and `memory_rejections`.
 This is deterministic policy only; wiring a real RAM/VRAM sampler into the
 native batch scheduler and measuring real loads remain open.
 
+The native [continuous batch](paddleocr-vl.md#continuous-batching) wires the
+hook: with `CRISPEMBED_PADDLE_ADMISSION=1`, the three environment settings
+select the reserve, recover threshold and recovery samples when a batch
+initializes. Callers report measured free device bytes through
+`crispembed_paddle_batch_observe_memory`, and
+`crispembed_paddle_batch_memory_v1` returns the configured thresholds plus
+`constrained`, `backoffs` and `rejections`. While constrained, a turn admits
+no queued work but already active requests finish; `deferred_turns` counts the
+memory rejections at step time. Rust and Dart batch bindings expose both calls.
+A real device free-memory sampler (for example from the backend allocator or
+server) is still not wired, so no real-device memory measurement is claimed.
+
 ## Evidence and remaining checks
 
 The host-only controls check all resource dimensions, concurrency, overflow,

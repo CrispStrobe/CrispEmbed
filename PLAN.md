@@ -11,6 +11,7 @@ publication, alias, default or app-pin decision. Each lane appends its own dated
 | Claimed branch/lane | Claimed scope paths | Bounded acceptance / stop point |
 |---|---|---|
 | `feat/mineru2604-decoder-attribution-20261219` (conditional, unstarted) | `docs/qwen2vl-q4k-recipes.md`, new receipts under `tests/results/qwen2vl-q4k/` | If started, perform same-input decoder-side stage attribution for MinerU2.5-Pro-2604 `german@7` and `layout-page` divergences with `crispembed-diff`; no further vision recipe sweep and no rewrite of frozen receipts. |
+| `feat/paddle-batch-memory-20261219` | `src/paddle_batch.h`, `src/paddle_batch.cpp`, `tests/test_paddle_sequence.cpp`, `docs/environment-variables.md`, `docs/ocr-throughput-admission.md`, `OCR-THROUGHPUT-PLAN.md`, Rust/Dart batch bindings | Wire caller-reported memory reserve/recovery feedback into the continuous batch ABI with env config, snapshot and synthetic controls; no real device sampler, server sampler or real-device measurement claim. |
 
 Completed/landed lanes from 19 December are recorded below and in
 [HISTORY](HISTORY.md): OXR exact-candidate final-logit qualification,

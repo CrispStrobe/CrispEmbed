@@ -152,7 +152,12 @@ placement from #325 are exposed in resident document results.
   caller-supplied memory reserve/recovery hysteresis hook from
   [PR 328](https://github.com/CrispStrobe/CrispEmbed/pull/328) and mixed-priority
   scheduling from PR 327 are integrated in the host-only controller and batch
-  path with deterministic controls; no runtime device sampler is wired, and
+  path with deterministic controls. The continuous batch also reads
+  `CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES`, `..._RECOVER_BYTES` and optional
+  `..._RECOVER_SAMPLES` under `CRISPEMBED_PADDLE_ADMISSION=1`, accepts caller
+  samples through `crispembed_paddle_batch_observe_memory`, and reports
+  `crispembed_paddle_batch_memory_v1`; synthetic batch controls cover reserve,
+  hysteresis and recovery resume. No runtime device sampler is wired, and
   real-device memory/fairness measurements, automatic quality-gated scheduling
   and runtime qualification remain open. See
   [memory feedback](docs/ocr-throughput-admission.md#caller-supplied-device-memory-feedback).

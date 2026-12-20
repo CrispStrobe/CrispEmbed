@@ -490,6 +490,96 @@ void exercise_admission() {
     }
 }
 
+void exercise_memory() {
+    fixture_file file;
+    fixture(file.path.c_str(), false);
+    auto open = [&] { return crispembed_paddle_batch_init(file.path.c_str(), 1, 3); };
+    set_variable("CRISPEMBED_PADDLE_ADMISSION", "off");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES", "100");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES", "200");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES", "2");
+    auto * disabled = open();
+    auto off = crispembed_paddle_batch_memory_v1(disabled);
+    require(disabled && !off.reserve_bytes && !off.recover_bytes && off.recover_samples == 2 &&
+                crispembed_paddle_batch_observe_memory(disabled, 0) == CRISPEMBED_PADDLE_MEMORY_DISABLED,
+            "memory feedback requires admission");
+    crispembed_paddle_batch_free(disabled);
+
+    set_variable("CRISPEMBED_PADDLE_ADMISSION", "1");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_PIXELS", "1568");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_BYTES", "4704");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_TOKENS", "8");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES", "");
+    require(!open(), "memory recover without reserve rejected");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES", "200");
+    require(!open(), "memory recovery must exceed reserve");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES", "0");
+    require(!open(), "zero memory reserve rejected");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES", "100");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES", "0");
+    require(!open(), "zero recovery sample count rejected");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES", "1x");
+    require(!open(), "malformed recovery sample count rejected");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES", "2");
+
+    auto * batch = open();
+    require(batch, "memory model load");
+    auto mem = [&] { return crispembed_paddle_batch_memory_v1(batch); };
+    auto m = mem();
+    require(m.reserve_bytes == 100 && m.recover_bytes == 200 && m.recover_samples == 2 && !m.constrained &&
+                !m.backoffs && !m.rejections,
+            "memory config snapshot");
+    require(crispembed_paddle_batch_observe_memory(batch, 150) == CRISPEMBED_PADDLE_MEMORY_WITHIN_BUDGET &&
+                !mem().constrained,
+            "within memory budget");
+    std::vector<uint8_t> pixels(28 * 56 * 4, 178);
+    auto submit = [&](int height, int channels, int tokens) {
+        return crispembed_paddle_submit(batch, pixels.data(), 28, height, channels, "OCR:", tokens);
+    };
+    auto stats = [&] { return crispembed_paddle_batch_admission(batch); };
+    auto * first = submit(28, 3, 7);
+    auto * second = submit(28, 3, 2);
+    require(first && second && crispembed_paddle_step(batch) == 2, "memory backpressure setup");
+    require(stats().active_requests == 1 && stats().queued_requests == 1 && stats().deferred_turns == 1,
+            "token budget holds second request");
+    require(crispembed_paddle_batch_observe_memory(batch, 99) == CRISPEMBED_PADDLE_MEMORY_CONSTRAINED &&
+                mem().constrained == 1 && mem().backoffs == 1 && !mem().rejections && stats().active_requests == 1,
+            "memory pressure constrains without dropping active work");
+    require(crispembed_paddle_cancel(first) && crispembed_paddle_step(batch) == 1 &&
+                crispembed_paddle_poll(second) == CRISPEMBED_PADDLE_PENDING,
+            "constrained engine does not admit after capacity frees");
+    require(stats().active_requests == 0 && stats().queued_requests == 1 && stats().deferred_turns == 2 &&
+                mem().rejections == 1,
+            "memory admission rejection accounted separately");
+    require(crispembed_paddle_cancel(second) && crispembed_paddle_step(batch) == 0,
+            "cancel deferred request while constrained");
+    require(crispembed_paddle_batch_observe_memory(batch, 150) == CRISPEMBED_PADDLE_MEMORY_CONSTRAINED &&
+                mem().constrained == 1 && mem().backoffs == 1,
+            "between thresholds keeps constraint");
+    require(crispembed_paddle_batch_observe_memory(batch, 200) == CRISPEMBED_PADDLE_MEMORY_RECOVERING &&
+                mem().constrained == 1,
+            "one recovery sample is pending");
+    require(crispembed_paddle_batch_observe_memory(batch, 199) == CRISPEMBED_PADDLE_MEMORY_CONSTRAINED &&
+                mem().constrained == 1,
+            "below recovery threshold resets streak");
+    require(crispembed_paddle_batch_observe_memory(batch, 200) == CRISPEMBED_PADDLE_MEMORY_RECOVERING &&
+                crispembed_paddle_batch_observe_memory(batch, 300) == CRISPEMBED_PADDLE_MEMORY_RECOVERED &&
+                !mem().constrained,
+            "consecutive high samples recover");
+    auto * third = submit(28, 3, 2);
+    require(third && crispembed_paddle_step(batch) == 0 && crispembed_paddle_poll(third) == CRISPEMBED_PADDLE_LIMIT,
+            "admissions resume after recovery");
+    for (auto * r : { first, second, third }) crispembed_paddle_request_free(r);
+    crispembed_paddle_batch_free(batch);
+
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES", "");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES", "");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES", "");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_PIXELS", "");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_BYTES", "");
+    set_variable("CRISPEMBED_PADDLE_ACTIVE_TOKENS", "");
+}
+
 void exercise_cancel_race() {
     fixture_file file;
     fixture(file.path.c_str(), true);
@@ -629,6 +719,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         exercise_capacity();
         exercise_priority();
         exercise_admission();
+        exercise_memory();
         exercise_cancel_race();
         std::puts("Paddle VLM shared graph, scalar parity, EOS, cancellation and slot reuse passed");
         return 0;

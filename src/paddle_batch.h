@@ -92,6 +92,30 @@ CRISPEMBED_API crispembed_paddle_stats crispembed_paddle_batch_stats(const crisp
 CRISPEMBED_API crispembed_paddle_admission_stats crispembed_paddle_batch_admission(const crispembed_paddle_batch *);
 CRISPEMBED_API crispembed_paddle_schedule_v1 crispembed_paddle_batch_schedule_v1(const crispembed_paddle_batch *);
 
+typedef enum {
+    CRISPEMBED_PADDLE_MEMORY_DISABLED = 0,
+    CRISPEMBED_PADDLE_MEMORY_WITHIN_BUDGET = 1,
+    CRISPEMBED_PADDLE_MEMORY_CONSTRAINED = 2,
+    CRISPEMBED_PADDLE_MEMORY_RECOVERING = 3,
+    CRISPEMBED_PADDLE_MEMORY_RECOVERED = 4
+} crispembed_paddle_memory_state;
+
+// Caller-reported device memory snapshot. Waiting/active counters and policy
+// config are reported; available memory itself is never sampled by the engine.
+typedef struct {
+    uint64_t reserve_bytes, recover_bytes;
+    uint32_t recover_samples;
+    uint32_t constrained;
+    uint64_t backoffs, rejections;
+} crispembed_paddle_memory_v1;
+
+// Supply measured free device bytes to the admission policy. Requires
+// CRISPEMBED_PADDLE_ADMISSION=1 and a memory reserve configured at init.
+// Returns DISABLED for a batch without memory feedback, or on NULL.
+CRISPEMBED_API crispembed_paddle_memory_state crispembed_paddle_batch_observe_memory(crispembed_paddle_batch *,
+                                                                                     uint64_t available_bytes);
+CRISPEMBED_API crispembed_paddle_memory_v1 crispembed_paddle_batch_memory_v1(const crispembed_paddle_batch *);
+
 CRISPEMBED_API crispembed_paddle_placement_v1 crispembed_paddle_batch_placement_v1(const crispembed_paddle_batch *);
 CRISPEMBED_API const char * crispembed_paddle_batch_backend(const crispembed_paddle_batch *);
 // Borrowed, valid for the batch lifetime. NULL for a missing batch or device.

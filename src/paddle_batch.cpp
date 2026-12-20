@@ -28,6 +28,27 @@ uint64_t active_limit(const char * name, uint64_t fallback) {
     return limit;
 }
 
+std::optional<uint64_t> optional_limit(const char * name) {
+    const char * value = core_env::value(name);
+    if (!value) return std::nullopt;
+    const auto * end = value + std::strlen(value);
+    uint64_t limit = 0;
+    const auto parsed = std::from_chars(value, end, limit);
+    if (parsed.ec != std::errc{} || parsed.ptr != end || limit == 0) throw std::invalid_argument(name);
+    return limit;
+}
+
+uint32_t memory_recover_samples_limit() {
+    const char * value = core_env::value("CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES");
+    if (!value) return 2;
+    const auto * end = value + std::strlen(value);
+    uint32_t samples = 0;
+    const auto parsed = std::from_chars(value, end, samples);
+    if (parsed.ec != std::errc{} || parsed.ptr != end || samples < 1 || samples > 1000)
+        throw std::invalid_argument("CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES");
+    return samples;
+}
+
 uint32_t interactive_weight_limit() {
     const char * value = core_env::value("CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT");
     if (!value) return 3;
@@ -110,6 +131,8 @@ struct crispembed_paddle_batch {
     std::vector<paddle_sequence *> lanes;
     std::vector<paddle_input> inputs;
     uint32_t interactive_weight = 3;
+    uint64_t memory_reserve = 0, memory_recover = 0;
+    uint32_t memory_recover_samples = 2;
     // Smooth weighted round-robin current weights for the two priority
     // classes. Only advanced by admissions made while both classes wait.
     int64_t fair_bulk = 0, fair_interactive = 0;
@@ -271,10 +294,26 @@ crispembed_paddle_batch * crispembed_paddle_batch_init(const char * path, int th
         auto batch = std::make_unique<crispembed_paddle_batch>();
         batch->interactive_weight = interactive_weight_limit();
         if (core_env::on("CRISPEMBED_PADDLE_ADMISSION")) {
-            batch->limits = { uint64_t(slots), active_limit("CRISPEMBED_PADDLE_ACTIVE_PIXELS", 64000000),
-                              active_limit("CRISPEMBED_PADDLE_ACTIVE_TOKENS", 16384),
-                              active_limit("CRISPEMBED_PADDLE_ACTIVE_BYTES", 256u << 20) };
-            batch->policy.emplace(admission::config{ batch->limits, uint64_t(slots) });
+            auto limits = admission::budget{ uint64_t(slots), active_limit("CRISPEMBED_PADDLE_ACTIVE_PIXELS", 64000000),
+                                             active_limit("CRISPEMBED_PADDLE_ACTIVE_TOKENS", 16384),
+                                             active_limit("CRISPEMBED_PADDLE_ACTIVE_BYTES", 256u << 20) };
+            auto reserve = optional_limit("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES");
+            auto recover = optional_limit("CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES");
+            const bool samples_set = core_env::value("CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES") != nullptr;
+            admission::config cfg{ limits, uint64_t(slots) };
+            if (!reserve) {
+                if (recover || samples_set) throw std::invalid_argument("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES");
+            } else {
+                if (!recover) throw std::invalid_argument("CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES");
+                cfg.memory_reserve_bytes = *reserve;
+                cfg.memory_recover_bytes = *recover;
+                cfg.memory_recover_samples = memory_recover_samples_limit();
+                batch->memory_reserve = *reserve;
+                batch->memory_recover = *recover;
+                batch->memory_recover_samples = cfg.memory_recover_samples;
+            }
+            batch->limits = limits;
+            batch->policy.emplace(cfg);
         }
         batch->engine.reset(qwen2vl_ocr_init(path, threads));
         if (!qwen2vl_ocr::paddle_supported(batch->engine.get())) return nullptr;
@@ -402,6 +441,42 @@ crispembed_paddle_schedule_v1 crispembed_paddle_batch_schedule_v1(const crispemb
     s.contention_admissions = b->contention_admissions;
     return s;
 }
+crispembed_paddle_memory_state crispembed_paddle_batch_observe_memory(crispembed_paddle_batch * b,
+                                                                      uint64_t available_bytes) {
+    if (!b) return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+    std::lock_guard<std::mutex> lock(b->mutex);
+    if (!b->policy || !b->memory_reserve) return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+    switch (b->policy->observe_memory(available_bytes)) {
+    case admission::memory_action::disabled:
+        return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+    case admission::memory_action::within_budget:
+        return CRISPEMBED_PADDLE_MEMORY_WITHIN_BUDGET;
+    case admission::memory_action::constrained:
+        return CRISPEMBED_PADDLE_MEMORY_CONSTRAINED;
+    case admission::memory_action::recovering:
+        return CRISPEMBED_PADDLE_MEMORY_RECOVERING;
+    case admission::memory_action::recovered:
+        return CRISPEMBED_PADDLE_MEMORY_RECOVERED;
+    }
+    return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+}
+
+crispembed_paddle_memory_v1 crispembed_paddle_batch_memory_v1(const crispembed_paddle_batch * b) {
+    if (!b) return {};
+    std::lock_guard<std::mutex> lock(b->mutex);
+    crispembed_paddle_memory_v1 s{};
+    s.reserve_bytes = b->memory_reserve;
+    s.recover_bytes = b->memory_recover;
+    s.recover_samples = b->memory_recover_samples;
+    if (b->policy) {
+        const auto m = b->policy->snapshot();
+        s.constrained = m.memory_constrained ? 1u : 0u;
+        s.backoffs = m.memory_backoffs;
+        s.rejections = m.memory_rejections;
+    }
+    return s;
+}
+
 crispembed_paddle_placement_v1 crispembed_paddle_batch_placement_v1(const crispembed_paddle_batch * b) {
     if (!b) return {};
     std::lock_guard<std::mutex> lock(b->mutex);
