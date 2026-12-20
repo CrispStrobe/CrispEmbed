@@ -13,6 +13,7 @@
 #include "core/clean_exit.h"
 #include "crispembed.h"
 #include "core/json_value.h"
+#include "glm_ocr.h"
 
 // stbi_write_png is exported by the crispembed lib.
 extern "C" int stbi_write_png(char const * filename, int w, int h, int comp, const void * data, int stride_in_bytes);
@@ -947,8 +948,16 @@ static void test_unified_failure_status() {
           "next invalid request replaces the previous failure");
     crispembed_ocr_pipeline_free(ctx);
 
-    for (const auto & [engine, name] :
-         { std::pair{ 11, "LightOnOCR" }, std::pair{ 16, "PP-OCRv6 detector" }, std::pair{ 21, "OvisOCR2" } }) {
+    length = 99;
+    CHECK(glm_ocr_recognize_raw(nullptr, pixels.data(), 32, 32, 3, &length) == nullptr && length == 0,
+          "invalid GLM-OCR RGB context returns NULL and clears length");
+    const float gray = 1.0f;
+    length = 99;
+    CHECK(glm_ocr_recognize(nullptr, &gray, 1, 1, &length) == nullptr && length == 0,
+          "invalid GLM-OCR grayscale context returns NULL and clears length");
+
+    for (const auto & [engine, name] : { std::pair{ 3, "GLM-OCR" }, std::pair{ 11, "LightOnOCR" },
+                                         std::pair{ 16, "PP-OCRv6 detector" }, std::pair{ 21, "OvisOCR2" } }) {
         crispembed_ocr_stage model_stage = stage;
         model_stage.engine = engine;
         if (engine == 16) model_stage.model_b = "missing-ocr-recognizer-fixture.gguf";

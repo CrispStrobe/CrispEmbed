@@ -117,7 +117,7 @@ const char * glm_ocr_recognize(glm_ocr_context * ctx, const float * px, int w, i
     (void)px;
     (void)w;
     (void)h;
-    (void)out_len;
+    if (out_len) *out_len = 0;
     return nullptr;
 }
 
@@ -127,7 +127,7 @@ const char * glm_ocr_recognize_raw(glm_ocr_context * ctx, const uint8_t * px, in
     (void)w;
     (void)h;
     (void)ch;
-    (void)out_len;
+    if (out_len) *out_len = 0;
     return nullptr;
 }
 
