@@ -51,6 +51,27 @@ completed on portable CPU builds.
 | PP-OCRv6 Tiny | 15 scalar and 11 graph stages. The 732,036 logits had cosines 0.9999990 and 0.9999988, with maximum absolute errors 0.1089 and 0.1509. The three-line page had 0% CER and the missing-recognizer recovery returned exact text. | The receipt had 41 regions and 3.93% CER versus 42 regions and 2.21% CER in the previous replay. The existing protocol's 10% ceiling passed. The receipt exceeds the 3% promotion threshold. One quantity header disappeared. Locate the first detector or crop difference before changing the profile. [Hosted replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594386833) |
 | InternVL2-1B | 217 stages per precision arm on one matched form. All four F16/Q8_0 legacy/full erf arms matched the original 56 generated IDs. F16 worst stage cosine was approximately 0.999999. Q8_0 worst stage cosine was -0.0634 in legacy mode and 0.6800 with full precision mode. | The Q8_0 intermediate differences remain substantial despite the exact bounded decode. The run leaves the quality, port, publication and default flags false. [Hosted replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50594478166) |
 
+## Uzhi Luma 3.1 compact candidate — source audit
+
+The [pinned Apache-2.0 checkpoint](https://huggingface.co/Uzhi-AI/Uzhi-OCR-Luma-3.1/tree/a6ea1b4e7edc2a6b88c6ca0c24a1b7d8062d7f22)
+declares `model.safetensors` at 1,706,030,496 bytes and SHA-256
+`7331a900872c7b0a0a2f7c6f709b29c48f96abd12433f37b3572596d29492efb`.
+A bounded HTTP range read verified its 58,648-byte header
+(SHA-256 `dd13611d0977715c509ca38263376f195e516ddd1f64758652e86b5ba6abd091`).
+All 473 BF16 tensor names and shapes match the pinned OvisOCR3 source
+schema. The parsed architectures match, and the chat template, processor,
+tokenizer configuration and checked prompts are byte-identical. Both
+declare stop IDs 248044 and 248046. The full checkpoint identity differs.
+
+The [upstream evaluation guide](https://github.com/Uzhi-AI/uzhi-ocr-luma/blob/c66f3dc4d10919671d45c5f5ae43e5a8a38aab43/docs/evaluation.md)
+uses adaptive page repair and PP-DocLayoutV4, with UVDoc for its Real5
+replay. Count required companion models in the 3 GB budget for any
+adopted pipeline. The [bounded hosted smoke](tools/ci-heavy/uzhi_luma_original_smoke.py)
+compares both original checkpoints in Transformers CPU F32 on one pinned
+table image and checks identical packed inputs, completion and raw Markdown.
+Qualification still needs independently annotated pages, the desired
+native Markdown profile, a paired tensor/text comparison and Q4_K replay.
+
 ## Active lane claims — 19 December 2026
 
 Claimed to prevent overlap with parallel agents; a claim is execution scope, not a
