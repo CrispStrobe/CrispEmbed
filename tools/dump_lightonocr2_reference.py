@@ -197,7 +197,7 @@ def main() -> None:
         "max_new_tokens": args.max_new_tokens,
         "prompt_tokens": len(ids),
         "image_tokens": len(image_positions),
-        "prompt_ids_sha256": hashlib.sha256(json.dumps(ids, separators=(",", ":")).encode()).hexdigest(),
+        "prompt_ids_sha256": hashlib.sha256(json.dumps(ids).encode()).hexdigest(),
         "token_ids": output_ids,
         "decoded_sha256": sha256(args.output / "decoded.txt"),
         "forced_ids_sha256": sha256(args.output / "forced-ids.txt"),
