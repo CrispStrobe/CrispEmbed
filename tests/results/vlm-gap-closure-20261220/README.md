@@ -10,6 +10,7 @@ panel/triage receipts; it supplements them.
 tests/results/vlm-gap-closure-20261220/
   README.md                 this storage contract and current status
   inventory.json            machine-readable starting matrix and missing entries
+  lightonocr2-input-contract.json  upstream/native prompt+geometry audit
   panel/<backend>/<run>.json  six-page quality + seconds/page receipts
   stages/<model>/<run>.json   original/native reference manifests and per-step parity
   quant/<model>/<run>.json    F16 vs Q8/Q4 quality + stage-loss receipts

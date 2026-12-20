@@ -19,6 +19,45 @@ misses them.
 | **Backend parity** | CPU, CUDA, Vulkan and Metal (when hardware is available) run the same page set; output/token parity is reported per backend and device | CPU-only engines are recorded as such; a parity pass is not inferred from a single GPU run. |
 | **Performance** | Cold and warm seconds/page (plus ms/token or tok/s where emitted), peak RSS/VRAM, model/precision, backend and exact source commit | Real-time factor and RTX measurements are recorded only when actually measured; no synthetic or cross-device timing extrapolation. |
 
+## Progress log
+
+### LightOnOCR-2 input-contract closure (before model stage diff)
+
+A source/receipt/tokenizer audit against the pinned upstream Transformers
+README arm (`lightonai/LightOnOCR-2-1B@be7c4131`) found two independent input
+differences in the legacy native path, recorded per page in
+[`lightonocr2-input-contract.json`](../tests/results/vlm-gap-closure-20261220/lightonocr2-input-contract.json):
+
+- The legacy native prompt is `<|im_start|>user\n[image]OCR this document.<|im_end|>\n<|im_start|>assistant\n`
+  (3 prefix + 9 suffix tokens), while the pinned processor chat template for
+  the README image-only conversation produces
+  `<|im_start|>system<|im_end|>\n<|im_start|>user\n[image]<|im_end|>\n<|im_start|>assistant\n`
+  (7 prefix + 5 suffix tokens). Prompt IDs therefore differ on all six pages
+  even when the image geometry matches.
+- Legacy resize uses bilinear interpolation, caps upscaling at 1.0 and forces
+  both patch counts even. Upstream uses floor-downscale, ceil-to-14 with
+  torchvision uint8 antialiased bicubic and no forced even grid. Geometry
+  differs on form/kafka (`1540x1008` vs `1540x994`, +55 image tokens) and
+  degraded (`1372x980` vs `1358x966`, 6860 vs 6693 patches, +83 tokens).
+
+The default behavior is unchanged. An opt-in experiment
+`CRISPEMBED_LIGHTONOCR2_HF_PARITY=1` switches the prompt to the pinned
+template, the resize to the shared torchvision bicubic/Pixtral geometry and
+the vision RMSNorm epsilon to upstream `1e-5`. The real-transformers hook
+reference (`tools/dump_lightonocr2_reference.py`), non-profile3 observer trace
+(`tests/lightonocr3_trace.cpp`, `lightonocr3-trace`) and compact comparator
+(`tools/compare_lightonocr2.py`) are prepared; hosted comparison receipts are
+recorded as they complete.
+
+### Panel manifest closure
+
+[`tools/vlm_gap_closure/manifest.json`](../tools/vlm_gap_closure/manifest.json)
+now has 25 entries, all public entries Hub-verified at their exact revision
+(size + SHA-256), including the available F16/Q8/Q4 variants. The unpublished
+`internvl2-1b-q8_lmhead-policy` recipe is marked local-only with its policy
+name/hash and requires an explicit `--artifact id=/path` override in
+`panel_runner.py` (no placeholder path is fetched from `/kaggle/tmp`).
+
 ## Required evidence layout
 
 All committed compact evidence lives under
