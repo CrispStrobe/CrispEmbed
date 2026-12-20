@@ -227,6 +227,10 @@ provide no throughput measurement.
 The manual `gpu_check` input of the PaddleOCR-VL workflow runs from
 `main` on a provisioned self-hosted runner with `crispembed-paddle` and
 the matching `cuda`, `metal` or `vulkan` label. The default is `none`.
+On Windows, provision Git Bash, the selected CUDA or Vulkan SDK, and a
+compatible driver and compiler. The workflow places the Release test
+executables and ggml DLLs together and checks the requested backend against
+the observed backend for every capture.
 For a short synthetic Vulkan diagnostic on a machine configured exclusively
 with Mesa lavapipe, build with `-DGGML_VULKAN=ON` and run
 `GGML_VK_VISIBLE_DEVICES=0 build/test-paddle-sequence --software-vulkan`.
