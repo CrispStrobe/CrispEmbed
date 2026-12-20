@@ -1,0 +1,206 @@
+{
+ "schema": "crispembed.vlm-gap-closure.panel-receipt.v1",
+ "evidence": "panel/vulkan-t4/result.json",
+ "date": "2026-12-20",
+ "host": "Google Colab Tesla T4 VM",
+ "gpu": "Tesla T4",
+ "gpu_memory_mib": 15606,
+ "driver": "580.82.07",
+ "vulkan": "NVIDIA EGL ICD (extracted userspace driver 580.82.07)",
+ "backend": "vulkan",
+ "source_commit": "e02834d6775c4ec3d2f9a326d16596acf2f2d6fd",
+ "build": {
+  "config": "-DGGML_VULKAN=ON -DGGML_CUDA=OFF -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF",
+  "build_seconds": 1028.7,
+  "cli_sha256": "b0a5be0d6b23ea07d00e62582a70439ecf3b8cc0be7c0250bac5947e71b7df49",
+  "threads": 4
+ },
+ "panel_seconds": 377.5,
+ "max_tokens": 1024,
+ "timing": "cold CLI invocation per page (includes model load); warm in-process timing was not measured",
+ "summary": {
+  "glm-ocr-q8_0": {
+   "pages": 6,
+   "all_rc0": true,
+   "per_page_cer": {
+    "real_en-form-economic-journal-67.jpg": 0.0354,
+    "real_de-degraded-freiligrath-46.jpg": 0.0639,
+    "table.png": 0.0,
+    "de_prose.png": 0.0012,
+    "en_prose.png": 0.0,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0105
+   },
+   "mean_cer": 0.0185,
+   "max_cer": 0.0639,
+   "per_page_seconds": {
+    "real_en-form-economic-journal-67.jpg": 21.215,
+    "real_de-degraded-freiligrath-46.jpg": 5.109,
+    "table.png": 6.189,
+    "de_prose.png": 5.674,
+    "en_prose.png": 4.947,
+    "real_de-antiqua-kafka-schloss-211.jpg": 6.74
+   },
+   "mean_seconds": 8.31,
+   "min_seconds": 4.947,
+   "max_seconds": 21.215,
+   "cpu_baseline_mean_seconds": 126.4,
+   "cpu_speedup_mean": 15.21,
+   "cer_matches_cpu_per_page": {
+    "real_en-form-economic-journal-67.jpg": true,
+    "real_de-degraded-freiligrath-46.jpg": true,
+    "table.png": true,
+    "de_prose.png": true,
+    "en_prose.png": true,
+    "real_de-antiqua-kafka-schloss-211.jpg": true
+   },
+   "cer_all_match_cpu": true,
+   "stderr_sha256": {
+    "real_en-form-economic-journal-67.jpg": "b724ae83d3663f555a19fe6f76c0c021531a83437a680a7ca81abc39a1c2da0c",
+    "real_de-degraded-freiligrath-46.jpg": "1c2ec3ac7e2157cabbf3b5d7969b20aa74f16404e7f639673b11edc3e1c04272",
+    "table.png": "fe3fad3ae04af16bb637787264a21aefa2e21c60bc91d19fbff5c67cf9bae950",
+    "de_prose.png": "b8b55eec3a2f3b6affb3f52c80be507318a0b52c794c5a1a4b46b6ac1d175b73",
+    "en_prose.png": "7608adc730aafbbcccd1d2bc8708c1ba6422e53c9658e38800528c751369a411",
+    "real_de-antiqua-kafka-schloss-211.jpg": "9102cc3d3c52839e8edee955890c41030ca5526ca3577b452471c43ec93a35cf"
+   }
+  },
+  "lightonocr-q4_k": {
+   "pages": 6,
+   "all_rc0": true,
+   "per_page_cer": {
+    "real_en-form-economic-journal-67.jpg": 0.2801,
+    "real_de-degraded-freiligrath-46.jpg": 0.132,
+    "table.png": 0.0044,
+    "de_prose.png": 0.016,
+    "en_prose.png": 0.0025,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0053
+   },
+   "mean_cer": 0.0734,
+   "max_cer": 0.2801,
+   "per_page_seconds": {
+    "real_en-form-economic-journal-67.jpg": 27.405,
+    "real_de-degraded-freiligrath-46.jpg": 7.705,
+    "table.png": 17.008,
+    "de_prose.png": 10.752,
+    "en_prose.png": 9.892,
+    "real_de-antiqua-kafka-schloss-211.jpg": 11.869
+   },
+   "mean_seconds": 14.11,
+   "min_seconds": 7.705,
+   "max_seconds": 27.405,
+   "cpu_baseline_mean_seconds": 177.7,
+   "cpu_speedup_mean": 12.6,
+   "cer_matches_cpu_per_page": {
+    "real_en-form-economic-journal-67.jpg": true,
+    "real_de-degraded-freiligrath-46.jpg": true,
+    "table.png": true,
+    "de_prose.png": true,
+    "en_prose.png": true,
+    "real_de-antiqua-kafka-schloss-211.jpg": true
+   },
+   "cer_all_match_cpu": true,
+   "stderr_sha256": {
+    "real_en-form-economic-journal-67.jpg": "118154cdee53681525fbc86d8d4feb31f362c71aefab96c850bac8f4c9595a96",
+    "real_de-degraded-freiligrath-46.jpg": "5f192e7cbda268b9e95076927a6b3e4d7abef373e85b7db34a592b6213a0367d",
+    "table.png": "a54594d5708091ebe4868f5bf57e4692f9533b147e4d67311fd66bf598a31cc9",
+    "de_prose.png": "c433f8dfb89a306c06740761385012ce9ccb2e01d05f3682ebcb05ff23da8569",
+    "en_prose.png": "b99079a076a9b49b9cf4da50b217fa143a3b6a4381617650f21f056c799398c4",
+    "real_de-antiqua-kafka-schloss-211.jpg": "da8d75d1f7df634b4304ef11374d021b46819d6be7b2794261855786191c53ef"
+   }
+  },
+  "ovisocr2-f16": {
+   "pages": 6,
+   "all_rc0": true,
+   "per_page_cer": {
+    "real_en-form-economic-journal-67.jpg": 0.725,
+    "real_de-degraded-freiligrath-46.jpg": 0.2825,
+    "table.png": 0.0263,
+    "de_prose.png": 0.0345,
+    "en_prose.png": 0.0037,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0246
+   },
+   "mean_cer": 0.1828,
+   "max_cer": 0.725,
+   "per_page_seconds": {
+    "real_en-form-economic-journal-67.jpg": 29.895,
+    "real_de-degraded-freiligrath-46.jpg": 5.999,
+    "table.png": 11.983,
+    "de_prose.png": 6.994,
+    "en_prose.png": 5.955,
+    "real_de-antiqua-kafka-schloss-211.jpg": 9.027
+   },
+   "mean_seconds": 11.64,
+   "min_seconds": 5.955,
+   "max_seconds": 29.895,
+   "cpu_baseline_mean_seconds": 116.8,
+   "cpu_speedup_mean": 10.03,
+   "cer_matches_cpu_per_page": {
+    "real_en-form-economic-journal-67.jpg": true,
+    "real_de-degraded-freiligrath-46.jpg": true,
+    "table.png": true,
+    "de_prose.png": true,
+    "en_prose.png": true,
+    "real_de-antiqua-kafka-schloss-211.jpg": true
+   },
+   "cer_all_match_cpu": true,
+   "stderr_sha256": {
+    "real_en-form-economic-journal-67.jpg": "fbd74e6674e65dc2dc8ca045a1ee6d2b856e40d4543541b71b864a056b75547f",
+    "real_de-degraded-freiligrath-46.jpg": "9dc7d090f23473769b45c57702e8a9230b04dcfff6ed3bfbd0a95b36ae84135f",
+    "table.png": "994751f8eb436d8d798c44dd95e51075bbdc301689f27998c4f18a7e74c91030",
+    "de_prose.png": "994751f8eb436d8d798c44dd95e51075bbdc301689f27998c4f18a7e74c91030",
+    "en_prose.png": "994751f8eb436d8d798c44dd95e51075bbdc301689f27998c4f18a7e74c91030",
+    "real_de-antiqua-kafka-schloss-211.jpg": "7979d62277a10ac102dd997a217504b5d0ef24e43e1fe5cd79a78a9b532c5d4c"
+   }
+  },
+  "paddleocr-vl-1.8-f16": {
+   "pages": 6,
+   "all_rc0": true,
+   "per_page_cer": {
+    "real_en-form-economic-journal-67.jpg": 0.0193,
+    "real_de-degraded-freiligrath-46.jpg": 0.0227,
+    "table.png": 0.0,
+    "de_prose.png": 0.0,
+    "en_prose.png": 0.0,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.007
+   },
+   "mean_cer": 0.0082,
+   "max_cer": 0.0227,
+   "per_page_seconds": {
+    "real_en-form-economic-journal-67.jpg": 14.61,
+    "real_de-degraded-freiligrath-46.jpg": 7.201,
+    "table.png": 7.804,
+    "de_prose.png": 7.737,
+    "en_prose.png": 7.433,
+    "real_de-antiqua-kafka-schloss-211.jpg": 8.695
+   },
+   "mean_seconds": 8.91,
+   "min_seconds": 7.201,
+   "max_seconds": 14.61,
+   "cpu_baseline_mean_seconds": 121.6,
+   "cpu_speedup_mean": 13.64,
+   "cer_matches_cpu_per_page": {
+    "real_en-form-economic-journal-67.jpg": true,
+    "real_de-degraded-freiligrath-46.jpg": true,
+    "table.png": true,
+    "de_prose.png": true,
+    "en_prose.png": true,
+    "real_de-antiqua-kafka-schloss-211.jpg": true
+   },
+   "cer_all_match_cpu": true,
+   "stderr_sha256": {
+    "real_en-form-economic-journal-67.jpg": "f7d05f04a32a2d7dde422224a928f1a514f51aa170bbc23dad62020b0cab180b",
+    "real_de-degraded-freiligrath-46.jpg": "c45ce0bf248ad2938618c68f1e36b80bb992e8b66a3a69c4d273774c4d0a0ea1",
+    "table.png": "ffeeb87a194e432fd07c80cb86344c5c73648971a3993112701dc30ae173d873",
+    "de_prose.png": "bb4ebdd6f2dae38ff9978ab59b94afa06eadacb194ccabe0f3c05b5f3b41f470",
+    "en_prose.png": "aef482428ed2c1adc8cde2df8436b8ef73f9cec20dfa532150b9e93f8f630785",
+    "real_de-antiqua-kafka-schloss-211.jpg": "eae4ab41f2976865ddb5f17e07c888c8cb66275e080e541718b18af4025f56d5"
+   }
+  }
+ },
+ "limits": [
+  "No published default/alias/artifact change.",
+  "Only four models (GLM-OCR Q8_0, PaddleOCR-VL F16, OvisOCR2 F16, LightOnOCR-2 Q4_K) were measured in this Vulkan T4 panel.",
+  "Cold CLI seconds include model load; warm per-page timing is not included.",
+  "OvisOCR2 full-page remains a narrow 1024-patch CPU profile as documented; Vulkan result matches CPU text/CER.",
+  "License/upstream gates unchanged; OvisOCR2 form/degraded and LightOnOCR form remain outside acceptance."
+ ]
+}
