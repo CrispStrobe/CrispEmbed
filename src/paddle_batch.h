@@ -115,6 +115,18 @@ typedef struct {
 CRISPEMBED_API crispembed_paddle_memory_state crispembed_paddle_batch_observe_memory(crispembed_paddle_batch *,
                                                                                      uint64_t available_bytes);
 CRISPEMBED_API crispembed_paddle_memory_v1 crispembed_paddle_batch_memory_v1(const crispembed_paddle_batch *);
+// Queries the selected backend device's free/total memory and feeds free bytes
+// to the same policy. Returns DISABLED when no backend total is available or no
+// reserve is configured. With CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE=1 the
+// driver calls this automatically at each step. The CPU backend reports total
+// pages as free, so it cannot measure real pressure; GPU backends report their
+// own device budget.
+CRISPEMBED_API crispembed_paddle_memory_state crispembed_paddle_batch_sample_device_memory(crispembed_paddle_batch *);
+// Returns 1 and fills initialized bytes when the backend reports a total;
+// returns 0 and leaves zeroes when no query is available. Output pointers may
+// be NULL individually.
+CRISPEMBED_API int crispembed_paddle_batch_device_memory(const crispembed_paddle_batch *, uint64_t * free_bytes,
+                                                         uint64_t * total_bytes);
 
 CRISPEMBED_API crispembed_paddle_placement_v1 crispembed_paddle_batch_placement_v1(const crispembed_paddle_batch *);
 CRISPEMBED_API const char * crispembed_paddle_batch_backend(const crispembed_paddle_batch *);

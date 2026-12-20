@@ -352,7 +352,11 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   gate; recovery must be strictly above the reserve. Optional
   `CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES` (1–1000, default 2) sets the
   consecutive recovery samples. A setting without a reserve or a malformed
-  value fails batch initialization; the engine never samples memory itself.
+  value fails batch initialization; the engine never samples memory itself
+  unless `CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE=1`, which requires the
+  reserve and queries the selected backend's reported device memory on every
+  step. CPU backends report total system pages as free, so they cannot measure
+  real pressure; GPU backends report their own budget.
 - `CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT` sets the interactive share in
   [weighted fair scheduling](ocr-throughput-admission.md#priority-classes) when
   both bulk and interactive requests wait. Range 1–64, default 3; a malformed,
@@ -523,7 +527,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-568 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+569 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1390,6 +1394,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
 | `CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
 | `CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES` | value | unset | value | tuning / config | `src/paddle_batch.cpp` |  |
+| `CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE` | on | off | bool | default-off experimental / opt-in | `src/paddle_batch.cpp` |  |
 
 ### paddle_document
 

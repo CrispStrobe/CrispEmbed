@@ -93,6 +93,8 @@ typedef _SubmitPriorityNative = _Handle Function(
     _Handle, Pointer<Uint8>, Int32, Int32, Int32, Pointer<Utf8>, Int32, Int32);
 typedef _ObserveMemory = int Function(_Handle, int);
 typedef _ObserveMemoryNative = Int32 Function(_Handle, Uint64);
+typedef _DeviceMemoryNative = Int32 Function(_Handle, Pointer<Uint64>, Pointer<Uint64>);
+typedef _DeviceMemory = int Function(_Handle, Pointer<Uint64>, Pointer<Uint64>);
 
 class _Api {
   final DynamicLibrary lib;
@@ -116,6 +118,10 @@ class _Api {
       _ObserveMemory>('crispembed_paddle_batch_observe_memory');
   late final memory = lib.lookupFunction<PaddleMemory Function(_Handle),
       PaddleMemory Function(_Handle)>('crispembed_paddle_batch_memory_v1');
+  late final sampleDeviceMemory = lib.lookupFunction<Int32 Function(_Handle),
+      int Function(_Handle)>('crispembed_paddle_batch_sample_device_memory');
+  late final deviceMemory = lib.lookupFunction<_DeviceMemoryNative, _DeviceMemory>(
+      'crispembed_paddle_batch_device_memory');
   late final backend = lib.lookupFunction<Pointer<Utf8> Function(_Handle),
       Pointer<Utf8> Function(_Handle)>('crispembed_paddle_batch_backend');
   late final free =
@@ -222,6 +228,19 @@ final class CrispPaddleBatch {
     if (availableBytes < 0) throw ArgumentError('availableBytes must be non-negative');
     return PaddleMemoryState.values[_api.observeMemory(_live, availableBytes)];
   }
+
+  /// Queries the selected backend device memory and feeds free bytes to the
+  /// admission memory policy.
+  PaddleMemoryState sampleDeviceMemory() =>
+      PaddleMemoryState.values[_api.sampleDeviceMemory(_live)];
+
+  /// Backend-reported [free, total] device bytes, or null when unavailable.
+  List<int>? deviceMemory() => using((arena) {
+        final free = arena<Uint64>(), total = arena<Uint64>();
+        return _api.deviceMemory(_live, free, total) == 1
+            ? [free.value, total.value]
+            : null;
+      });
 
   String? get backend {
     final name = _api.backend(_live);

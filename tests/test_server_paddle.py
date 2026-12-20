@@ -190,13 +190,20 @@ def exercise(binary, model, image):
                           "constrained": 0, "backoffs": 0, "rejections": 0}, memory
         assert request(port, "/ocr/model", payload("/ocr/model", 2))["crispembed"]["token_ids"] == [3, 2]
         assert request(port, "/health")["paddle_batch"]["memory"]["constrained"] == 0
+    with server(binary, model, CRISPEMBED_PADDLE_ADMISSION="1",
+                CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES="100",
+                CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES="200",
+                CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE="1") as port:
+        assert request(port, "/ocr/model", payload("/ocr/model", 2))["crispembed"]["token_ids"] == [3, 2]
+        assert request(port, "/health")["paddle_batch"]["memory"]["constrained"] == 0
     for gates in [{"CRISPEMBED_PADDLE_BATCH": "0"}, {"CRISPEMBED_SERVER_PADDLE_SLOTS": "17"},
                   {"CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT": "0"}, {"CRISPEMBED_PADDLE_INTERACTIVE_WEIGHT": "1x"},
                   {"CRISPEMBED_PADDLE_ADMISSION": "1", "CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES": "100"},
                   {"CRISPEMBED_PADDLE_ADMISSION": "1", "CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES": "100",
                    "CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES": "100"},
                   {"CRISPEMBED_PADDLE_ADMISSION": "1", "CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES": "100",
-                   "CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES": "200", "CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES": "0"}]:
+                   "CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES": "200", "CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES": "0"},
+                  {"CRISPEMBED_PADDLE_ADMISSION": "1", "CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE": "1"}]:
         with server(binary, model, reject=True, **gates):
             pass
     # Remove the required profile marker while preserving a valid GGUF.

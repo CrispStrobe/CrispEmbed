@@ -75,6 +75,22 @@ admission::outcome classify(crispembed_paddle_status status) {
     }
 }
 
+crispembed_paddle_memory_state map_memory_action(admission::memory_action action) {
+    switch (action) {
+    case admission::memory_action::disabled:
+        return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+    case admission::memory_action::within_budget:
+        return CRISPEMBED_PADDLE_MEMORY_WITHIN_BUDGET;
+    case admission::memory_action::constrained:
+        return CRISPEMBED_PADDLE_MEMORY_CONSTRAINED;
+    case admission::memory_action::recovering:
+        return CRISPEMBED_PADDLE_MEMORY_RECOVERING;
+    case admission::memory_action::recovered:
+        return CRISPEMBED_PADDLE_MEMORY_RECOVERED;
+    }
+    return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+}
+
 // Only the driver touches mutable model state. Completion and cancellation
 // compete for a single transition, publishing the final value to readers.
 struct Result {
@@ -133,6 +149,7 @@ struct crispembed_paddle_batch {
     uint32_t interactive_weight = 3;
     uint64_t memory_reserve = 0, memory_recover = 0;
     uint32_t memory_recover_samples = 2;
+    bool sample_device_memory = false;
     // Smooth weighted round-robin current weights for the two priority
     // classes. Only advanced by admissions made while both classes wait.
     int64_t fair_bulk = 0, fair_interactive = 0;
@@ -176,6 +193,15 @@ struct crispembed_paddle_batch {
             fair_bulk -= int64_t(1 + interactive_weight);
         return interactive ? CRISPEMBED_PADDLE_INTERACTIVE : CRISPEMBED_PADDLE_BULK;
     }
+    crispembed_paddle_memory_state observe_device_memory() {
+        if (!engine) return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+        uint64_t free_bytes = 0, total_bytes = 0;
+        if (!qwen2vl_ocr::paddle_device_memory(engine.get(), &free_bytes, &total_bytes))
+            return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+        std::lock_guard<std::mutex> lock(mutex);
+        if (!policy || !memory_reserve) return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+        return map_memory_action(policy->observe_memory(free_bytes));
+    }
     void retire() {
         for (auto it = active.begin(); it != active.end();) {
             if (!(*it)->retire()) {
@@ -190,6 +216,7 @@ struct crispembed_paddle_batch {
     }
     int step() {
         retire();
+        if (sample_device_memory) observe_device_memory();
         // Only the driver writes these counters. Publish snapshots under
         // the ingress lock without holding it during inference.
         auto observed = placement;
@@ -312,6 +339,10 @@ crispembed_paddle_batch * crispembed_paddle_batch_init(const char * path, int th
                 batch->memory_recover = *recover;
                 batch->memory_recover_samples = cfg.memory_recover_samples;
             }
+            const bool sample_device = core_env::on("CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE");
+            if (sample_device && !batch->memory_reserve)
+                throw std::invalid_argument("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES");
+            batch->sample_device_memory = sample_device;
             batch->limits = limits;
             batch->policy.emplace(cfg);
         }
@@ -446,19 +477,22 @@ crispembed_paddle_memory_state crispembed_paddle_batch_observe_memory(crispembed
     if (!b) return CRISPEMBED_PADDLE_MEMORY_DISABLED;
     std::lock_guard<std::mutex> lock(b->mutex);
     if (!b->policy || !b->memory_reserve) return CRISPEMBED_PADDLE_MEMORY_DISABLED;
-    switch (b->policy->observe_memory(available_bytes)) {
-    case admission::memory_action::disabled:
-        return CRISPEMBED_PADDLE_MEMORY_DISABLED;
-    case admission::memory_action::within_budget:
-        return CRISPEMBED_PADDLE_MEMORY_WITHIN_BUDGET;
-    case admission::memory_action::constrained:
-        return CRISPEMBED_PADDLE_MEMORY_CONSTRAINED;
-    case admission::memory_action::recovering:
-        return CRISPEMBED_PADDLE_MEMORY_RECOVERING;
-    case admission::memory_action::recovered:
-        return CRISPEMBED_PADDLE_MEMORY_RECOVERED;
+    return map_memory_action(b->policy->observe_memory(available_bytes));
+}
+
+crispembed_paddle_memory_state crispembed_paddle_batch_sample_device_memory(crispembed_paddle_batch * b) {
+    return b ? b->observe_device_memory() : CRISPEMBED_PADDLE_MEMORY_DISABLED;
+}
+
+int crispembed_paddle_batch_device_memory(const crispembed_paddle_batch * b, uint64_t * free_bytes,
+                                          uint64_t * total_bytes) {
+    if (!b) {
+        if (free_bytes) *free_bytes = 0;
+        if (total_bytes) *total_bytes = 0;
+        return 0;
     }
-    return CRISPEMBED_PADDLE_MEMORY_DISABLED;
+    std::lock_guard<std::mutex> lock(b->mutex);
+    return qwen2vl_ocr::paddle_device_memory(b->engine.get(), free_bytes, total_bytes) ? 1 : 0;
 }
 
 crispembed_paddle_memory_v1 crispembed_paddle_batch_memory_v1(const crispembed_paddle_batch * b) {

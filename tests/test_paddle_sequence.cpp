@@ -575,6 +575,41 @@ void exercise_memory() {
     set_variable("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES", "");
     set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES", "");
     set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_SAMPLES", "");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE", "1");
+    require(!open(), "sample device without memory reserve rejected");
+
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES", "100");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES", "200");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE", "1");
+    batch = open();
+    require(batch, "device memory sampling model load");
+    uint64_t free_bytes = 0, total_bytes = 0;
+    require(crispembed_paddle_batch_device_memory(batch, &free_bytes, &total_bytes) && free_bytes > 0 &&
+                total_bytes >= free_bytes,
+            "backend device memory query");
+    require(crispembed_paddle_batch_sample_device_memory(batch) == CRISPEMBED_PADDLE_MEMORY_WITHIN_BUDGET &&
+                !crispembed_paddle_batch_memory_v1(batch).constrained,
+            "device sampler within configured reserve");
+    crispembed_paddle_batch_free(batch);
+
+    // A reserve above the machine's reported total forces the auto sampler to
+    // constrain admissions at step time.
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RESERVE_BYTES", "1152921504606846976");
+    set_variable("CRISPEMBED_PADDLE_MEMORY_RECOVER_BYTES", "2305843009213693952");
+    batch = open();
+    require(batch, "device memory pressure model load");
+    auto * blocked = crispembed_paddle_submit(batch, pixels.data(), 28, 28, 3, "OCR:", 2);
+    require(blocked && crispembed_paddle_step(batch) == 1 &&
+                crispembed_paddle_poll(blocked) == CRISPEMBED_PADDLE_PENDING &&
+                crispembed_paddle_batch_memory_v1(batch).constrained == 1 &&
+                crispembed_paddle_batch_memory_v1(batch).backoffs == 1 &&
+                crispembed_paddle_batch_admission(batch).deferred_turns == 1,
+            "auto device sample constrains before admission");
+    require(crispembed_paddle_cancel(blocked) && crispembed_paddle_step(batch) == 0,
+            "cancelled request releases constrained queue");
+    crispembed_paddle_request_free(blocked);
+    crispembed_paddle_batch_free(batch);
+    set_variable("CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE", "");
     set_variable("CRISPEMBED_PADDLE_ACTIVE_PIXELS", "");
     set_variable("CRISPEMBED_PADDLE_ACTIVE_BYTES", "");
     set_variable("CRISPEMBED_PADDLE_ACTIVE_TOKENS", "");

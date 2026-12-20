@@ -153,9 +153,15 @@ initializes. Callers report measured free device bytes through
 `crispembed_paddle_batch_memory_v1` returns the configured thresholds plus
 `constrained`, `backoffs` and `rejections`. While constrained, a turn admits
 no queued work but already active requests finish; `deferred_turns` counts the
-memory rejections at step time. Rust and Dart batch bindings expose both calls.
-A real device free-memory sampler (for example from the backend allocator or
-server) is still not wired, so no real-device memory measurement is claimed.
+memory rejections at step time. Rust and Dart batch bindings expose the memory
+configuration and device-query calls.
+`crispembed_paddle_batch_sample_device_memory` (and
+`crispembed_paddle_batch_device_memory`) query the selected backend device via
+`ggml_backend_dev_memory`; with `CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE=1` the
+driver feeds that free value before each step's admissions. The CPU backend
+reports total system pages as free by ggml convention, so only GPU backends
+report a device budget; a GPU load curve, a server-side sampler cadence and
+real-device measurements remain open.
 
 ## Evidence and remaining checks
 

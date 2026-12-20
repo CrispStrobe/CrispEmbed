@@ -162,6 +162,27 @@ impl PaddleBatch {
         unsafe { ffi::crispembed_paddle_batch_memory_v1(self.0.as_ptr()) }
     }
 
+    /// Query the selected backend device memory and feed its free bytes to
+    /// the admission memory policy.
+    pub fn sample_device_memory(&mut self) -> PaddleMemoryState {
+        match unsafe { ffi::crispembed_paddle_batch_sample_device_memory(self.0.as_ptr()) } {
+            ffi::PADDLE_MEMORY_WITHIN_BUDGET => PaddleMemoryState::WithinBudget,
+            ffi::PADDLE_MEMORY_CONSTRAINED => PaddleMemoryState::Constrained,
+            ffi::PADDLE_MEMORY_RECOVERING => PaddleMemoryState::Recovering,
+            ffi::PADDLE_MEMORY_RECOVERED => PaddleMemoryState::Recovered,
+            _ => PaddleMemoryState::Disabled,
+        }
+    }
+
+    /// Backend-reported (free, total) device memory in bytes, when available.
+    pub fn device_memory(&self) -> Option<(u64, u64)> {
+        let (mut free, mut total) = (0u64, 0u64);
+        let ok = unsafe {
+            ffi::crispembed_paddle_batch_device_memory(self.0.as_ptr(), &mut free, &mut total)
+        };
+        (ok == 1).then_some((free, total))
+    }
+
     pub fn backend(&self) -> Option<String> {
         let p = unsafe { ffi::crispembed_paddle_batch_backend(self.0.as_ptr()) };
         if p.is_null() {

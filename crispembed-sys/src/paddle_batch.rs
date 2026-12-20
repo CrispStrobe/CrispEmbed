@@ -82,6 +82,12 @@ extern "C" {
         available_bytes: u64,
     ) -> c_int;
     pub fn crispembed_paddle_batch_memory_v1(batch: *const PaddleBatch) -> PaddleMemory;
+    pub fn crispembed_paddle_batch_sample_device_memory(batch: *mut PaddleBatch) -> c_int;
+    pub fn crispembed_paddle_batch_device_memory(
+        batch: *const PaddleBatch,
+        free_bytes: *mut u64,
+        total_bytes: *mut u64,
+    ) -> c_int;
     pub fn crispembed_paddle_batch_backend(batch: *const PaddleBatch) -> *const c_char;
     pub fn crispembed_paddle_batch_free(batch: *mut PaddleBatch);
     pub fn crispembed_paddle_cancel(request: *mut PaddleRequest) -> c_int;

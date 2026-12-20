@@ -28,6 +28,10 @@ const char * paddle_backend(const qwen2vl_ocr_context * engine);
 const char * paddle_device_description(const qwen2vl_ocr_context * engine);
 bool paddle_hardware_gpu(const qwen2vl_ocr_context * engine);
 bool paddle_software_device(const char * description);
+// Reads the selected backend device's (free, total) memory in bytes. Returns
+// false when the context or backend reports no usable total; callers must not
+// treat that as zero free memory.
+bool paddle_device_memory(const qwen2vl_ocr_context * engine, uint64_t * free_bytes, uint64_t * total_bytes);
 
 // Successful multi-lane graphs on the engine's selected backend. Keeping
 // this device-neutral lets CPU tests verify the same placement checks.
