@@ -20,7 +20,7 @@
    "quality": "panel 0.82% mean / 2.27% max; promotion-ready on CPU panel",
    "backends": {
     "cpu": "full panel + warm/cold",
-    "cuda": "missing",
+    "cuda": "six-page T4 panel rc0; text identical to Vulkan/CPU except Kafka 1-char CER 0.79 vs 0.70%; cold mean 6.85 s/page",
     "vulkan": "six-page T4 panel rc0; CER identical to CPU; cold mean 8.91 s/page",
     "metal": "missing"
    },
@@ -37,7 +37,7 @@
    "quality": "clean prose/tables only; form/degraded fail",
    "backends": {
     "cpu": "full panel",
-    "cuda": "bounded receipt only",
+    "cuda": "six-page T4 panel rc0; text identical to Vulkan/CPU; cold mean 6.98 s/page",
     "vulkan": "six-page T4 panel rc0; CER identical to CPU; cold mean 8.31 s/page",
     "metal": "known wrong vision drift"
    },
@@ -91,7 +91,7 @@
    "quality": "narrow <=1024-patch CPU crop profile; full-page native fit fails; upstream full-grid degraded 12.58% fails",
    "backends": {
     "cpu": "qualified profile + panel",
-    "cuda": "3-doc opt-in GPU only",
+    "cuda": "six-page T4 panel rc0; text identical to Vulkan/CPU; cold mean 9.31 s/page",
     "vulkan": "six-page T4 panel rc0; CER identical to CPU; cold mean 11.64 s/page",
     "metal": "missing"
    },
@@ -108,7 +108,7 @@
    "quality": "opt-in HF parity gate closes degraded gap: F16 parity 4.33% vs upstream 3.30-3.51% (delta 0.82-1.03 pp); default 16.29% remains legacy",
    "backends": {
     "cpu": "panel + high-cap",
-    "cuda": "bounded receipt",
+    "cuda": "six-page T4 panel rc0; text identical to Vulkan/CPU; cold mean 8.41 s/page; opt-in parity gate not yet in T4 panel",
     "vulkan": "six-page T4 panel rc0; CER identical to CPU; cold mean 14.11 s/page; opt-in parity gate not yet in T4 panel",
     "metal": "exact decoded but slower"
    },

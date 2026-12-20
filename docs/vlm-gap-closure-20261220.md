@@ -103,6 +103,28 @@ memory were not captured in this run. CUDA-T4 validation of the same panel is
 queued/running separately; Metal-M1 and RTX-A1000 remain deferred to local
 hardware.
 
+### CUDA Tesla T4 four-model panel
+
+Kaggle Tesla T4 CUDA (`e02834d67`; CUDA 13.0, `sm_75`, build 1,942.1 s;
+cap 1024; cold CLI per page) completed all 24 runs with rc 0
+([summary](../tests/results/vlm-gap-closure-20261220/panel/cuda-t4/summary.json),
+[result](../tests/results/vlm-gap-closure-20261220/panel/cuda-t4/result.json)):
+
+| model | mean CER | max CER | CUDA mean cold s/page | Vulkan mean cold s/page |
+|---|---:|---:|---:|---:|
+| GLM-OCR Q8_0 | 1.85% | 6.39% | 6.98 | 8.31 |
+| PaddleOCR-VL 1.8 F16 | 0.83% | 2.27% | 6.85 | 8.91 |
+| OvisOCR2 F16 | 18.28% | 72.50% | 9.31 | 11.64 |
+| LightOnOCR-2 Q4_K | 7.34% | 28.01% | 8.41 | 14.11 |
+
+CUDA and Vulkan text SHA-256 match on every page for GLM-OCR, OvisOCR2 and
+LightOnOCR-2; PaddleOCR-VL matches on five pages and differs slightly on
+Kafka (CUDA CER 0.79% vs Vulkan/CPU 0.70%, both far below the quality gate).
+The first CUDA kernel failed after its 90-minute build timeout because CMake
+compiled non-T4 architectures; the completed v2 pins `sm_75`. Cold seconds
+include model load; warm in-process timing and per-process peak memory were
+not captured. Metal-M1 and RTX-A1000 remain deferred to local hardware.
+
 ### Panel manifest closure
 
 [`tools/vlm_gap_closure/manifest.json`](../tools/vlm_gap_closure/manifest.json)
