@@ -1,0 +1,226 @@
+{
+ "schema": "crispembed.vlm-gap-closure.lightonocr2-stage-receipt.v1",
+ "date": "2026-12-20",
+ "source_commit": "2af900e1605992e3c380225cc06749dcdd156729",
+ "host": "Google Colab Tesla T4 VM (GPU for upstream reference; CPU 2-thread observer for native)",
+ "model": "be7c41313c30e940fe5571de59e5fabc779e00c8",
+ "pins": {
+  "model_repo": "lightonai/LightOnOCR-2-1B",
+  "model_revision": "be7c41313c30e940fe5571de59e5fabc779e00c8",
+  "config_sha256": "43b62f9ec0a7207f67fd032f7ef9719fa8b6b44d7b3cf20fbc2346329493ff3a",
+  "checkpoint_sha256": "cbe12d0831cca119facce91268fc7c5fb72babdf919a6e352e3131bda85c8fbb",
+  "checkpoint_bytes": 2011367489,
+  "f16_repo": "cstr/lightonocr-GGUF",
+  "f16_filename": "lightonocr-1b-f16.gguf",
+  "f16_revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+  "f16_sha256": "3b3ee7fa3545ef5c5053dfb16f5a99f878c024edffdf66cba0470c76396cd7a9",
+  "q4_k_filename": "lightonocr-1b-q4_k.gguf",
+  "q4_k_revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+  "q4_k_sha256": "c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f"
+ },
+ "input": {
+  "page": "real_de-degraded-freiligrath-46.jpg",
+  "page_sha256": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+  "image_size": [
+   960,
+   1358
+  ],
+  "reference_runtime": {
+   "dtype": "bfloat16",
+   "device": "cuda",
+   "attention": "sdpa",
+   "do_sample": false,
+   "use_cache": true,
+   "prompt_tokens": 1644,
+   "image_tokens": 1632,
+   "prompt_ids_sha256": "21caccd098a567c9840613bf918a6df8f4c0de5e944716c9c96c27c01041cdd1",
+   "generated_tokens": 149,
+   "seconds": 24.048777599999994
+  }
+ },
+ "cer": {
+  "upstream_greedy": 0.0351,
+  "upstream_seed0": 0.033,
+  "reference_dump_greedy": 0.0351,
+  "native_f16_default": 0.1629,
+  "native_f16_hf_parity": 0.0433,
+  "native_q4_k_hf_parity": 0.0577
+ },
+ "upstream_quality_gate": {
+  "threshold_abs_cer_delta": 0.02,
+  "f16_hf_parity_vs_upstream_greedy_delta": 0.0082,
+  "f16_hf_parity_vs_upstream_seed0_delta": 0.0103,
+  "f16_hf_parity_pass": true,
+  "f16_default_vs_upstream_greedy_delta": 0.1278,
+  "f16_default_pass": false,
+  "note": "Upstream itself misses the 3% target at 3.30-3.51%; opt-in HF parity closes the native degradation delta."
+ },
+ "quant_loss_gate": {
+  "threshold_abs_cer_delta": 0.05,
+  "threshold_relative": 0.05,
+  "q4_k_vs_f16_hf_parity_abs_delta": 0.0144,
+  "q4_k_vs_f16_hf_parity_relative": 0.3326,
+  "pass_abs": true,
+  "pass_relative": false,
+  "decision": "reject Q4_K as qualified on degraded page: relative CER loss exceeds 5% and stage parity fails"
+ },
+ "stage_gate": {
+  "threshold_cosine": 0.97,
+  "f16_default": {
+   "first_failed_stage": "prompt_ids",
+   "failed_stages": 209,
+   "reason": "prompt_ids and pixel_values/patch_conv and every vision/decoder stage have different element counts (1644 vs 1727 prompt tokens; 6693 vs 6860 patches)"
+  },
+  "f16_hf_parity": {
+   "compared_stages": 60,
+   "failed_non_logits": [
+    "llm_final_norm"
+   ],
+   "worst_non_logits": [
+    [
+     0.9176756781512725,
+     "llm_final_norm",
+     57.03538513183594
+    ],
+    [
+     0.9738520435916955,
+     "decoder_embed",
+     6.994034767150879
+    ],
+    [
+     0.9738526417322866,
+     "proj_out",
+     6.994034767150879
+    ],
+    [
+     0.9838770654880714,
+     "proj_norm",
+     6.222383499145508
+    ],
+    [
+     0.9854781952876486,
+     "vis_layer_23",
+     62489.65625
+    ]
+   ],
+   "first_failed_stage": "llm_final_norm",
+   "failed_stages": 149,
+   "decoded": {
+    "ids_exact": false,
+    "argmax_matches_native_ids": true,
+    "text_exact": false,
+    "reference_ids_count": 149,
+    "native_ids_count": 160,
+    "first_id_difference": 1
+   },
+   "prompt_ids_exact": true,
+   "pixel_values": {
+    "cosine": 0.9999977590817314,
+    "max_abs": 0.04644441604614258,
+    "mean_abs": 0.0023029380540135497
+   },
+   "patch_conv": {
+    "cosine": 0.9999942382526413,
+    "max_abs": 0.05112171173095703
+   },
+   "llm_final_norm": {
+    "cosine": 0.9176756781512725,
+    "max_abs": 57.03538513183594
+   },
+   "logits_step0": {
+    "cosine": 0.9520465463656602,
+    "max_abs": 12.0
+   },
+   "logits_step1": {
+    "cosine": 0.9703487914669819,
+    "max_abs": 25.75
+   },
+   "note": "Input/prompt now exact; all 24 vision blocks and 28 decoder layer outputs pass >=0.97, but activation outliers (vision layer 23 values ~1e5) leave final norm at 0.9177 and logits_step0 at 0.9520; first ID difference at token 1."
+  },
+  "q4_k_hf_parity": {
+   "compared_stages": 60,
+   "failed_non_logits": [
+    "vis_layer_23",
+    "proj_norm",
+    "proj_out",
+    "decoder_embed",
+    "llm_layer_0",
+    "llm_layer_1",
+    "llm_final_norm"
+   ],
+   "worst_non_logits": [
+    [
+     0.864206325239575,
+     "llm_final_norm",
+     52.596391677856445
+    ],
+    [
+     0.9200288175273391,
+     "proj_out",
+     7.982462167739868
+    ],
+    [
+     0.9200291805353241,
+     "decoder_embed",
+     7.982462167739868
+    ],
+    [
+     0.9455516621778708,
+     "proj_norm",
+     7.124521255493164
+    ],
+    [
+     0.9537047452274052,
+     "vis_layer_23",
+     59815.788513183594
+    ]
+   ],
+   "first_failed_stage": "vis_layer_23",
+   "failed_stages": 155,
+   "decoded": {
+    "ids_exact": false,
+    "argmax_matches_native_ids": true,
+    "text_exact": false,
+    "reference_ids_count": 149,
+    "native_ids_count": 162,
+    "first_id_difference": 1
+   },
+   "proj_norm": {
+    "cosine": 0.9455516621778708,
+    "max_abs": 7.124521255493164
+   },
+   "proj_out": {
+    "cosine": 0.9200288175273391,
+    "max_abs": 7.982462167739868
+   },
+   "llm_final_norm": {
+    "cosine": 0.864206325239575,
+    "max_abs": 52.596391677856445
+   },
+   "logits_step0": {
+    "cosine": 0.9452944287512531,
+    "max_abs": 12.0
+   }
+  }
+ },
+ "raw_retention": {
+  "dataset": "chr1s4/crispembed-vlm-gap-lightonocr2-raw-20261220",
+  "archive_rel": "raw-reference-f16parity.tar.gz",
+  "archive_bytes": 1509057205,
+  "archive_sha256": "eab7f57bb59954bc02e495fa2c1e092b2845032e74e9f75f2ceae6ffb874c371",
+  "contents": [
+   "reference arrays (Transformers hooks)",
+   "native F16 hf-parity observer dump"
+  ],
+  "per_file_manifest": "raw-manifests.json",
+  "note": "Q4_K and default F16 native dumps are hashed in raw-manifests.json; their scratch files were not included in the uploaded archive."
+ },
+ "artifacts": {
+  "summary": "summary.json",
+  "comparisons": {
+   "f16-default": "f16-default-compare.json",
+   "f16-hf-parity": "f16-hf-parity-compare.json",
+   "q4_k-hf-parity": "q4_k-hf-parity-compare.json"
+  }
+ }
+}

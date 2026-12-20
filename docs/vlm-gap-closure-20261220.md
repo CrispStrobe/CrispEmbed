@@ -49,6 +49,40 @@ reference (`tools/dump_lightonocr2_reference.py`), non-profile3 observer trace
 (`tools/compare_lightonocr2.py`) are prepared; hosted comparison receipts are
 recorded as they complete.
 
+### LightOnOCR-2 degraded-page hooked stage diff and parity gate result
+
+Hosted Colab T4 run (`2af900e16`; real Transformers bfloat16/sdpa greedy reference
+from hooks, native observer F16/Q4_K CPU) on the degraded panel page:
+
+| arm | CER | vs upstream greedy 3.51% | first failed stage | IDs exact | text exact |
+|---|---:|---:|---|---|---|
+| upstream Transformers greedy | 3.51% | — | — | — | — |
+| reference hook dump (control) | 3.51% | 0.00 pp | — | — | — |
+| native F16 legacy default | 16.29% | +12.78 pp | `prompt_ids` (shapes differ) | no | no |
+| native F16 `CRISPEMBED_LIGHTONOCR2_HF_PARITY=1` | 4.33% | +0.82 pp (passes <=2 pp) | `llm_final_norm` | no (160 vs 149 tok) | no |
+| native Q4_K HF parity | 5.77% | +2.26 pp | `vis_layer_23` | no (162 vs 149 tok) | no |
+
+The opt-in parity gate closes the native degraded-quality gap (16.29% → 4.33%,
+within 0.82 pp of upstream greedy / 1.03 pp of upstream seed0; upstream itself
+still misses 3%). Stage parity is not yet closed: input stages now match
+(`prompt_ids` exact; pixel cosine 0.9999978; patch cosine 0.9999942), all 24
+vision blocks and 28 decoder layers pass 0.97, but massive activation outliers
+(vision layer 23 values ~1e5) leave `llm_final_norm` at 0.9177 and
+`logits_step0` at 0.9520, and greedy IDs diverge at token 1. The historical
+strict 0.99999/0.002 budget also remains unmet. Q4_K adds a 1.44 pp absolute
+CER loss but a 33.26% relative loss (>5%) and fails stage parity at
+`vis_layer_23` (0.9537), `proj_norm` (0.9456), `proj_out` (0.9200), and
+`llm_final_norm` (0.8642): reject Q4_K for this gate; do not change published
+bytes or defaults.
+
+Compact receipts are in
+[`stages/lightonocr2/degraded/`](../tests/results/vlm-gap-closure-20261220/stages/lightonocr2/degraded/receipt.json);
+raw reference arrays and F16 parity native dumps are retained in the private
+Kaggle dataset `chr1s4/crispembed-vlm-gap-lightonocr2-raw-20261220`
+(`raw-reference-f16parity.tar.gz`, 1,509,057,205 bytes, SHA-256
+`eab7f57bb59954bc02e495fa2c1e092b2845032e74e9f75f2ceae6ffb874c371`) with
+per-file hashes in `raw-manifests.json`.
+
 ### Panel manifest closure
 
 [`tools/vlm_gap_closure/manifest.json`](../tools/vlm_gap_closure/manifest.json)
