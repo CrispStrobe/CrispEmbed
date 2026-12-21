@@ -287,6 +287,26 @@ std::vector<int32_t> tokenizer::encode(const std::string & text) const {
 }
 
 std::vector<int32_t> tokenizer::build_prompt(const std::string & user_text, int n_image_tokens) const {
+    if (core_env::on("CRISPEMBED_INTERNVL25_2B_PROMPT") && user_text == kDefaultOcrPrompt &&
+        n_image_tokens > 0 && im_start_id == 92543 && im_end_id == 92542 && img_start_id == 92544 &&
+        img_end_id == 92545 && image_token_id == 92546 && bos_id == 1) {
+        // OpenGVLab/InternVL2_5-2B@573169ee, InternLM2Tokenizer with the
+        // internvl2_5 conversation template. Includes BOS, system and image delimiters.
+        static constexpr int32_t prefix[] = {
+            1, 92543, 9081, 364, 70447, 60628, 60384, 60721, 60775, 60978, 60353, 79448, 60357, 1214,
+            1070, 30924, 60353, 69643, 68589, 76659, 71581, 60359, 77859, 60543, 75438, 68558, 68542,
+            69504, 68640, 71434, 60838, 60921, 60368, 68790, 70218, 60355, 92542, 364, 92543, 1008, 364, 92544,
+        };
+        static constexpr int32_t suffix[] = {
+            92545, 364, 4580, 810, 410, 1614, 435, 550, 2321, 281, 9391, 410,
+            4896, 1614, 2364, 1317, 281, 92542, 364, 92543, 525, 11353, 364,
+        };
+        std::vector<int32_t> ids(std::begin(prefix), std::end(prefix));
+        ids.insert(ids.end(), n_image_tokens, image_token_id);
+        ids.insert(ids.end(), std::begin(suffix), std::end(suffix));
+        fprintf(stderr, "internvl2_ocr: internvl2_5 prompt, %d visual tokens\n", n_image_tokens);
+        return ids;
+    }
     if (use_hermes2_ocr_prompt && user_text == kDefaultOcrPrompt && n_image_tokens > 0) {
         // Tokenized OpenGVLab/InternVL2-1B Hermes-2 chat at 0d75ccd166b1.
         // The fixed prefix and suffix also work with released GGUFs that do
