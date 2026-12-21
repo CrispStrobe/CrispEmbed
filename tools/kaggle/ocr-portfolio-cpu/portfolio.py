@@ -81,12 +81,25 @@ PANEL = {
     "olmocr-2-7b-q4_k": ("olmOCR-2-7B-1025-GGUF", "87c42a706d14c3eb424c3bcea3c9b81bf202284f"),
 }
 PANEL_MODE = SHARD
+if SHARD == "dash":
+    REV = "9f5b9b53aeab3d23e4c0fde74b9efd1e594d19a8"
+    PANEL = {"unlimited-ocr-2-q8_0-sh16": PANEL["unlimited-ocr-2-q8_0-sh16"]}
+    SHARD = "pages"
+if SHARD == "internchat":
+    REV = "7a3e6759683a6eed7052ec5b4a6d95bcf1ea1384"
+    PANEL = {"internvl2.5-2b-q8_0": PANEL["internvl2.5-2b-q8_0"]}
+    SHARD = "pages"
+if SHARD in ("grid8", "grid4", "grid16", "gridprint", "gridlayout"):
+    REV = "949f40e6dad6cc7d9a890ae69af493d56cf78f86"
+    suffix = {"grid8": "q8_0", "grid4": "q4_k"}.get(SHARD, "f16")
+    PANEL = {"granite-vision-3.3-2b-" + suffix: PANEL["granite-vision-3.3-2b-q8_0"]}
+    SHARD = "pages"
 if SHARD in ("granite8", "granite4", "granite16"):
     REV = "c50b6346cb17809b2b1d14563bdbe1cb0e2c3db4"
     suffix = {"granite8": "q8_0", "granite4": "q4_k", "granite16": "f16"}[SHARD]
     PANEL = {"granite-vision-3.3-2b-" + suffix: PANEL["granite-vision-3.3-2b-q8_0"]}
     SHARD = "pages"
-if SHARD in ("upstream", "legacy"):
+if SHARD in ("upstream", "legacy", "holdout"):
     SHARD = "pages"
     PANEL = {f"paddleocr-vl-{size}-{q}": (f"paddleocr-vl-{size}-GGUF", rev)
              for size, rev in [("1.6", "559be8dd7e4139ab1afe071a0ff24cadfc8e53a7"),
@@ -94,6 +107,8 @@ if SHARD in ("upstream", "legacy"):
              for q in ["q8_0", "q4_k"]}
     if PANEL_MODE == "upstream":
         PANEL["paddleocr-vl-1.6-f16"] = ("paddleocr-vl-1.6-GGUF", "559be8dd7e4139ab1afe071a0ff24cadfc8e53a7")
+    if PANEL_MODE == "holdout":
+        REV = "9f5b9b53aeab3d23e4c0fde74b9efd1e594d19a8"
 
 if SHARD == "precision":
     CASES = list(PROBES)
@@ -155,7 +170,8 @@ def pages(name, scratch):
         text = html.unescape(re.sub(r"<[^>]*>", "", text))
         return " ".join(unicodedata.normalize("NFC", text).split())
 
-    root = next(Path("/kaggle/input").rglob("de_prose.png")).parent
+    root = (Path("tests/regression/images") if PANEL_MODE == "holdout" else
+            next(Path("/kaggle/input").rglob("de_prose.png")).parent)
     hashes = json.loads(Path("tests/results/vlm-runtime-panel-20261220.json").read_bytes())["pages"]
     repo, rev = PANEL[name]
     if PANEL_MODE == "upstream":
@@ -164,22 +180,57 @@ def pages(name, scratch):
     if name.startswith("unlimited-ocr-2-"):
         os.environ["CRISPEMBED_UNLIMITED_OCR2"] = "1"
     trials = [(f, "") for f in hashes]
+    if PANEL_MODE == "holdout":
+        cases = json.loads(Path("tests/fixtures/paddleocr-vl/cases.json").read_bytes())["cases"]
+        truth = {Path(c["image"]).name: c.get("gold") or Path(c["gold_file"]).read_text()
+                 for c in cases if c["id"] in {"german-line", "japanese-print"}}
+        records = json.loads((root / "cc0/ground_truth.json").read_bytes())["records"]
+        truth.update({"cc0/" + r["file"]: r["text"] for r in records
+                      if r["file"] in {"simple_form.png", "commons_example_receipt.png"}})
+        assert len(truth) == 4
+        hashes = {f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in truth}
+        trials = [(f, mode) for f in truth for mode in ("original", "interp")]
+    if PANEL_MODE == "dash":
+        os.environ.update(CRISPEMBED_UNLIMITED_OCR_BENCH="1", UOCR_DBG="1")
+        trials = [("en_prose.png", m) for m in ("fast", "exact16", "fast16", "clean")]
+    if PANEL_MODE == "internchat":
+        trials = [(f, m) for f in ("en_prose.png", "real_de-antiqua-kafka-schloss-211.jpg")
+                  for m in ("chat", "chat-pil", "chat-pil-greedy")]
+    if PANEL_MODE.startswith("grid"):
+        os.environ.update(CRISPEMBED_GRANITE_ANYRES="1", CRISPEMBED_GRANITE_OCR_BENCH="1")
+        trials = [(f, "anyres") for f in ("en_prose.png", "de_prose.png")]
+        if PANEL_MODE == "gridprint":
+            trials = [(f, "anyres") for f in hashes if f.startswith("real_de-")]
+        elif PANEL_MODE == "gridlayout":
+            trials = [(f, "anyres") for f in hashes if "form" in f or f == "table.png"]
+        assert len(trials) == 2
     if PANEL_MODE.startswith("granite"):
         trials = [(f, mode) for f in ("en_prose.png", "de_prose.png") for mode in ("nearest", "bicubic")]
     for filename, mode in trials:
         digest = hashes[filename]
-        if mode:
+        if PANEL_MODE == "holdout":
+            os.environ["CRISPEMBED_PADDLEOCR_VL_INTERP_POS"] = str(int(mode == "interp"))
+        elif PANEL_MODE == "internchat":
+            os.environ.update(CRISPEMBED_INTERNVL25_2B_PROMPT="1",
+                              CRISPEMBED_INTERNVL2_PIL_RESIZE=str(int("pil" in mode)),
+                              CRISPEMBED_INTERNVL2_GREEDY=str(int("greedy" in mode)))
+        elif mode:
             os.environ["CRISPEMBED_GRANITE_BICUBIC"] = str(int(mode == "bicubic"))
         page = root / filename
         assert hashlib.sha256(page.read_bytes()).hexdigest() == digest
-        gold = normalize(page.with_suffix(".txt").read_text())
+        gold = normalize(truth[filename] if PANEL_MODE == "holdout" else page.with_suffix(".txt").read_text())
         cmd = ["build/crispembed", "-m", model, "--ocr", str(page), "--ocr-max-tokens", "1024", "-t", "4"]
+        if PANEL_MODE == "dash":
+            os.environ["CRISPEMBED_UNLIMITED_OCR2_FAST"] = str(int(mode != "exact16"))
+            os.environ["CRISPEMBED_UNLIMITED_OCR2_OUTPUT"] = "clean" if mode == "clean" else "raw"
+            if mode.endswith("16"):
+                cmd[cmd.index("1024")] = "16"
         start = time.monotonic()
         try:
             proc = sp.run(cmd, text=True, errors="replace", capture_output=True, timeout=1000)
             code, actual, err = proc.returncode, normalize(proc.stdout), proc.stderr
-        except sp.TimeoutExpired:
-            code, actual, err = 124, "", "timeout"
+        except sp.TimeoutExpired as exc:
+            code, actual, err = 124, "", (exc.stderr or b"").decode(errors="replace")
         row = dict(model=name, revision=rev, page=filename, seconds=round(time.monotonic()-start, 2),
                    code=code, length=len(actual), truth_length=len(gold),
                    cer=Levenshtein.distance(gold, actual)/len(gold) if actual and not code else None,
@@ -187,9 +238,28 @@ def pages(name, scratch):
                    repeat="repetition" in err.lower())
         print(row, flush=True)
         case = name
+        if PANEL_MODE in ("gridprint", "gridlayout") and actual and not code:
+            expected_words = collections.Counter(re.findall(r"\w+", gold))
+            found_words = collections.Counter(re.findall(r"\w+", actual))
+            row.update(expected_words=sum(expected_words.values()), found_words=sum(found_words.values()),
+                       matched_words=sum((expected_words & found_words).values()))
+        if PANEL_MODE == "holdout":
+            row["sha256"] = digest
+            digits = lambda s: "".join(c for c in s if c.isdecimal())
+            row["gold_digits"] = len(digits(gold))
+            row["digit_edits"] = Levenshtein.distance(digits(gold), digits(actual)) if actual and not code else None
+        if PANEL_MODE == "dash":
+            ids = re.search(r"gen_ids \(\d+\):([ \d]+)", err)
+            row["ids"] = list(map(int, ids[1].split())) if ids else []
+            row["bench"] = re.findall(r"\[(?:unlimited_ocr-bench|uocr2-fast)\] ([^\n]*ms[^\n]*)", err)
+            if mode.endswith("16"):
+                row["cer"] = None
+        if PANEL_MODE == "internchat":
+            row["matched_chat"] = "internvl2_5 prompt" in err
+            row["tiles"] = [int(x) for x in re.findall(r"(\d+) tiles \(", err)]
         if mode:
             case += "-" + mode
-            (OUT / (case + "-" + filename + ".log")).write_text(actual + "\n---\n" + err[-2000:])
+            (OUT / (case + "-" + page.name + ".log")).write_text(actual + "\n---\n" + err[-2000:])
         with (OUT / (case + ".jsonl")).open("a") as summary:
             print(json.dumps(row), file=summary)
     return 0
@@ -498,6 +568,11 @@ if SHARD in ("mixed", "paired"):
             CASES = [n for n in CASES if not n.startswith("qari")]
 
 
+if SHARD == "requant":
+    REV = "6ef6548d4bfc4c5b44bcf8d0aa7a80ba5fecd593"
+    CASES = ["trocr-small-printed-f16", "qari-ocr-2b-f16", "granite-vision-3.3-2b-f16"]
+
+
 def paired(name, scratch, variants):
     """Test decoded quality of the best stage controls on two fixed inputs."""
     import re
@@ -608,7 +683,45 @@ def mixed(name, scratch):
     return int(not summary)
 
 
+def requant(name, scratch):
+    """Rebuild from the high-precision source, recording the actual tensor mix."""
+    import gguf
+    import hashlib
+    from huggingface_hub import hf_hub_download
+    p = PROBES[name]
+    def fetch(file):
+        return hf_hub_download(p["repo"], file, revision=p["revision"], cache_dir=scratch)
+    full, ref = fetch(p["file"]), fetch(p["reference"])
+    recipes = {"current": [], "protected": ["enc.*"] if name.startswith("trocr") else
+               (["v.*"] if name.startswith("qari") else ["vis.*", "proj.*"])}
+    if name.startswith("trocr"):
+        os.environ["MATH_OCR_DIFF_REF"] = ref
+        enc = next(x for x in gguf.GGUFReader(ref).tensors if x.name == "enc_output")
+        ref = Path(scratch) / "encoder.bin"
+        enc.data.astype("float32").tofile(ref)
+    for label, groups in recipes.items():
+        file = Path(scratch) / (label + ".gguf")
+        rules = [arg for group in groups for arg in ("--tensor-type", group + "=f16")]
+        sp.check_call(["build/crispembed-quantize", full, file, "q4_k", *rules])
+        prefix = OUT / (name + "-" + label)
+        types = {x.name: x.tensor_type.name for x in gguf.GGUFReader(file).tensors}
+        with file.open("rb") as f:
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
+        with (OUT / (prefix.name + ".log")).open("w") as log:
+            rc = sp.call(["build/" + p["target"], file, ref], stdout=log, stderr=sp.STDOUT)
+        inventory = {key: dict(collections.Counter(v for k, v in types.items() if k.startswith(key)))
+                     for key in ("enc.", "vis.", "proj.", "v.", "llm.", "dec.", "l.")
+                     if any(k.startswith(key) for k in types)}
+        (OUT / (prefix.name + ".recipe.json")).write_text(json.dumps(dict(
+            sha256=digest, size=file.stat().st_size, types=inventory, rules=rules, diff_rc=rc)))
+        paired(name, scratch, {label: file})
+        file.unlink()
+    return 0
+
+
 def worker(name, scratch):
+    if SHARD == "requant":
+        return requant(name, scratch)
     if SHARD in ("mixed", "paired"):
         return mixed(name, scratch)
     if SHARD == "aliases" and name in ALIASES:
@@ -716,7 +829,9 @@ def main():
             run(["apt-get", "install", "-y", "fontconfig", "fonts-noto-core", "fonts-noto-cjk", "tesseract-ocr"])
     entries = json.loads(Path("tests/regression/manifest.json").read_bytes())["models"]
     targets = {x["diff"]["binary"] for x in entries if x["name"] in CASES and x.get("diff")}
-    if SHARD in ("precision", "mixed", "paired"):
+    if SHARD == "requant":
+        targets = {PROBES[x]["target"] for x in CASES} | {"crispembed-quantize"}
+    elif SHARD in ("precision", "mixed", "paired"):
         targets = {PROBES[x]["target"] for x in CASES}
     elif SHARD == "extended":
         targets = {"test-surya-det", "test-pplcnet-orientation", "test-oxr-dfine-diff"}
@@ -742,7 +857,7 @@ def main():
                 proc = sp.Popen([sys.executable, str(SCRIPT), name, tmp],
                                 stdout=log, stderr=sp.STDOUT, start_new_session=True)
                 try:
-                    code = proc.wait(timeout=6600 if SHARD in ("pages", "paired") else 1200)
+                    code = proc.wait(timeout=6600 if SHARD in ("pages", "paired", "requant") else 1200)
                 except sp.TimeoutExpired:
                     os.killpg(proc.pid, 9)
                     proc.wait()

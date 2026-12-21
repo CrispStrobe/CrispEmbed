@@ -8,7 +8,7 @@ give each shard a distinct ID and title. Keep `code_file` as `portfolio.py`
 and `enable_gpu` false. Set `SHARD` in the copy, then use
 `kaggle kernels push -p <folder>`. No credentials belong in the source.
 The first two runs used the optional compiler cache dataset. Remove it
-from the array when unavailable. The pages, legacy, upstream and Granite shards need the
+from the array when unavailable. The pages, legacy, upstream, granite*, grid*, internchat and dash shards need the
 `crispembed-vlm-parity-pages` dataset with the six hashes in
 [the original panel](../../../tests/results/vlm-runtime-panel-20261220.json).
 
@@ -30,6 +30,12 @@ from the array when unavailable. The pages, legacy, upstream and Granite shards 
 | pages | Six fixed pages per model, four CPU threads, 1,024 generated tokens, 1,000 seconds per page |
 | legacy / upstream | PaddleOCR-VL 0.9 and 1.6 Q8 and Q4_K with default positions / interpolated positions. The latter adds 1.6 F16 for comparison with pages |
 | granite8 / granite4 / granite16 | Granite Vision Q8_0 / Q4_K / F16, nearest and bicubic on English and German prose. Keep transcripts private |
+| grid8 / grid4 / grid16 | Same files and prose inputs with the thumbnail, local tiles, feature unpadding and newline embeddings |
+| gridprint / gridlayout | Granite F16 on German Antiqua and degraded print / English form and table. Record ordered CER and word counts with multiplicity |
+| internchat | InternVL2.5 2B Q8 on English prose and German Antiqua. Add the source chat prompt, then Pillow resizing, then greedy decoding |
+| requant | Build Q4_K from original F16 with the current quantizer and again with F16 encoder overrides. Record tensor types, hashes, stage results and paired decodes |
+| holdout | Published PaddleOCR-VL Q8 and Q4_K on two additional language samples, a form and a receipt. Compare default and interpolated positions |
+| dash | Unlimited OCR 2 Q8-sh16 on English prose. Compare 16-token prefixes, full fast output and the clean output mode |
 
 The runner checks out a specific code revision per experiment. The
 historical shards intentionally preserve old failures. Set the revision
@@ -64,6 +70,12 @@ python collect.py restore4 restore4.json --mode controls
 python collect.py restore4 paired4.json --mode samples
 python collect.py restore40 restore40.json --mode controls
 python collect.py restore40 paired40.json --mode samples
+python collect.py requant requant.json --mode controls
+python collect.py requant requant-text.json --mode samples
+python collect.py grid8 grid8.json --mode samples
+python collect.py internchat internchat.json --mode samples
+python collect.py holdout holdout.json --mode samples
+python collect.py dash dash.json --mode samples
 python collect.py mixed mixed.json --mode controls
 python collect.py english easyocr.json --mode easyocr
 python coverage.py

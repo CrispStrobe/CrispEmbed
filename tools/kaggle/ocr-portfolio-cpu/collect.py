@@ -76,7 +76,10 @@ def controls(folder):
         data = json.loads(path.read_bytes())
         if not isinstance(data, dict):
             continue
-        if path.name == "native.json":
+        if path.name.endswith(".recipe.json"):
+            metadata[path.name.removesuffix(".recipe.json")] = {
+                key: data[key] for key in ("sha256", "size", "types", "rules", "diff_rc")}
+        elif path.name == "native.json":
             gold = json.loads((folder / "python.json").read_bytes())
             for name, run in data.items():
                 tokens = run["tokens"]
@@ -144,6 +147,11 @@ def samples(folder):
                         if len(words) >= 3:
                             page["opening_trigram_count"] = sum(
                                 words[i:i+3] == words[:3] for i in range(len(words) - 2))
+                        packed = re.search(r"granite_ocr-bench\] grid=(\d+)x(\d+) packed=(\d+)",
+                                           log.read_text(encoding="utf-8"))
+                        if packed:
+                            page["grid"] = [int(packed[1]), int(packed[2])]
+                            page["packed"] = int(packed[3])
                     results.setdefault(path.stem, {})[r["page"]] = page
                 continue
             text = r["text"]

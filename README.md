@@ -33,8 +33,11 @@ Qwen3-VL 2B Q8 reproduced the entire short transcript despite missing
 The [additional six-page tests](docs/ocr-portfolio-status.md#additional-six-page-cpu-results)
 show where the short tests miss problems. olmOCR-2 7B Q4_K stayed below
 3% character error on four prose pages but reached 20.16% on a form and
-42.67% on a table. Granite Vision 3.3 2B Q8 struggled even on clean
-prose. [F16 reproduced the failure](docs/ocr-portfolio-status.md#granite-single-tile-resize-replay).
+42.67% on a table. Granite Vision 3.3 2B struggled even on clean
+prose with the default single tile. With `CRISPEMBED_GRANITE_ANYRES=1`,
+F16 made just one edit across two prose pages, and Q8 and Q4_K read both
+exactly. The [Python replay](docs/ocr-portfolio-status.md#granite-multi-tile-python-replay)
+still found significant Q4_K drift. Allow several minutes per page on CPU.
 Unlimited OCR 2 Q8 timed out on all six pages. Check the
 [alias and file table](tests/results/ocr-portfolio/coverage.csv) for the
 exact weights and available measurements.
@@ -48,9 +51,10 @@ Newer files with the upstream runtime profile already use this setting.
 
 **Check the actual tensor types when choosing a quant.** The tested
 Granite and TrOCR Q4_K files include Q4_0 vision matrices. Restoring
-original F16 weights recovered [all measured encoder or image stages](docs/ocr-portfolio-status.md#q4_k-file-contents-and-restoration)
-and two blank TrOCR outputs. Both models still made substantial reading
-errors. The audit variants are unpublished.
+original F16 weights recovered [the archived encoder or image checks](docs/ocr-portfolio-status.md#q4_k-file-contents-and-restoration).
+The [TrOCR replay](docs/ocr-portfolio-status.md#trocr-isolated-line-replay)
+traced two empty outputs to loader refusals. Keep the Q4_K guard enabled.
+The audit variants are unpublished.
 
 Three details matter when choosing a model.
 

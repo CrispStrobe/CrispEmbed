@@ -1,0 +1,34 @@
+{
+ "granite-vision-3.3-2b-q8_0-anyres": {
+  "en_prose.png": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 574.88,
+   "code": 0,
+   "length": 808,
+   "truth_length": 808,
+   "cer": 0.0,
+   "repeat": false,
+   "opening_trigram_count": 1,
+   "grid": [
+    3,
+    3
+   ],
+   "packed": 5427
+  },
+  "de_prose.png": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 618.73,
+   "code": 0,
+   "length": 811,
+   "truth_length": 811,
+   "cer": 0.0,
+   "repeat": false,
+   "opening_trigram_count": 1,
+   "grid": [
+    3,
+    3
+   ],
+   "packed": 5427
+  }
+ }
+}

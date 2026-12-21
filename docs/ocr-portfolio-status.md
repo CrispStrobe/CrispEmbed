@@ -376,10 +376,46 @@ specifies bicubic resampling, a 384-pixel tile and 26 grid choices.
 Rendering IBM's [chat template](https://huggingface.co/ibm-granite/granite-vision-3.3-2b/blob/main/chat_template.json)
 with one image and the native instruction `Convert this image to text.`
 reproduced the native prompt string, including line breaks. This checks
-formatting only. The tokenizer and expanded image IDs still need a replay.
+formatting only. The multi-tile replay below also checks the actual IDs.
 `CRISPEMBED_GRANITE_BICUBIC=1` isolates the filter on the single tile.
-Full parity still requires matching tile selection, padding, feature
-packing and the resulting prompt sequence against the Python processor.
+
+### Granite multi-tile Python replay
+
+Set `CRISPEMBED_GRANITE_ANYRES=1` for the experimental pipeline. It
+selects a resolution, encodes the thumbnail and local tiles, unpads the
+projected grid, appends the learned newline per row and processes long
+prefills in chunks of 512. The default still uses one tile.
+
+The [source replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50831339188)
+ran IBM revision `bf66a824` in Transformers 4.57.6 with the fast processor.
+The [native checks](../tests/results/ocr-portfolio/granite-original.json)
+start with identical RGB bytes for an 800 × 200 two-line image. One
+thumbnail and three horizontal tiles produced 2,451 visual tokens. All
+three files matched the full 2,506-token prompt. The harness checks 28
+tile tensors, packed features, prompt IDs, 40 decoder states at the last
+prefill position, logits and generated IDs. The cosine cutoff is 0.99.
+The two ID sequences must also match exactly.
+
+| Published file | Stages passed | Packed minimum cosine | Prefill logit cosine | Generated IDs including EOS |
+|---|---:|---:|---:|---|
+| F16 | 72/72 | 0.999814 | 1.000000 | 33/33 exact |
+| Q8_0 | 61/72 | 0.743206 | 0.999845 | 33/33 exact |
+| Q4_K | 18/72 | 0.010097 | 0.970313 | 26 emitted, first mismatch at index 5 |
+
+Q4_K had 53 failed numeric comparisons and one length mismatch. CI
+correctly failed the combined job. The F16 thumbnail differed by up to
+0.00784 in normalized pixel values. Passing the cosine threshold does
+not imply bit identity or establish page quality.
+
+On clean English and German prose the grid is 3 × 3 plus a thumbnail
+for 5,427 visual tokens per page. [F16](../tests/results/ocr-portfolio/grid16.json)
+made zero edits on English and one on German, down from 591.09% and
+73.24% CER with one tile. [Q4_K](../tests/results/ocr-portfolio/grid4.json)
+made no edits on either, down from 426.86% and 258.57%.
+[Q8_0](../tests/results/ocr-portfolio/grid8.json) also read both
+exactly, down from 592.08% and 73.24%. These six calls took 461–619
+seconds each. Scores use normalized text, so they
+cannot establish exact Markdown or token agreement.
 
 ### Granite single-tile resize replay
 
@@ -454,9 +490,10 @@ tensor types before comparing a new conversion.
 The [first restoration run](../tests/results/ocr-portfolio/restore4.json)
 matched Q8_0 and K types only. Its `all-vision` label refers to the prefix
 filter. It selected zero Granite tensors and only 13 of 73 for TrOCR.
-That partial TrOCR substitution still passed just 1/14 checks but changed
-two blank DBNet pipeline outputs into text with 34 and 345 edits,
-respectively. The [paired decodes](../tests/results/ocr-portfolio/paired4.json)
+That partial TrOCR substitution passed just 1/14 checks. The original
+Q4_K path triggered a loader refusal. The temporary file had a different
+name and loaded, so no paired TrOCR accuracy gain can be inferred.
+The [paired decodes](../tests/results/ocr-portfolio/paired4.json)
 also show that restoring all 128 Qari vision matrices recovered 6/6 stages
 while leaving the Arabic line at six edits. Full F16 made four.
 
@@ -467,18 +504,42 @@ Extra storage is relative to the published Q4_K file, in decimal MB.
 
 | Model and restored group | Matrices | Extra MB | Strict checks before → after | Line edits | Receipt edits |
 |---|---:|---:|---|---|---|
-| TrOCR encoder | 73 | 30.7 | 1/14 → 14/14 | blank → 34 | blank → 345 |
+| TrOCR encoder | 73 | 30.7 | 1/14 → 14/14 | refused → 34 | refused → 345 |
 | Granite vision | 135 | 398.5 | 1/7 → 6/7 | 1 → 0 | 33 → 30 |
 | Granite vision and projector | 137 | 418.1 | 1/7 → 7/7 | 1 → 0 | 33 → 31 |
 
 With Granite vision alone restored, projector cosine rose from 0.189584
 to 0.941481. Restoring both projector matrices cleared the remaining
 threshold but cost one receipt edit relative to restoring vision alone.
-Full F16 made 27 receipt edits. The TrOCR pipeline recovered the same
+Full F16 made 27 receipt edits. The TrOCR pipeline produced the same
 edit counts as F16, which were still poor. Test isolated line crops and
 detector recall separately before selecting a TrOCR recipe. These
 substitutions used original F16 weights. Casting the published low-bit
 tensors to F16 cannot recover the missing information.
+
+### TrOCR isolated line replay
+
+The [first controlled run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50832459743)
+confirmed that both empty Q4_K outputs were loader refusals reported as
+success. Enabling the diagnostic override for the original file yielded
+50 and 130 characters. The pipeline now propagates explicit model-load
+errors. The first runner read the wrong JSON key for region counts,
+so those counts are excluded.
+
+The [new encoder reference](../tests/results/ocr-portfolio/trocr-lines.json)
+uses Microsoft TrOCR small printed revision `04e994ab`. The first
+rendered line runs all 14 stages from image bytes. Default F16 missed
+all 14, with encoder output cosine −0.100708. Using
+`CRISPEMBED_TROCR_PILLOW=1` recovered 14/14 with cosine 1.000000.
+Q8 and Q4_K reached 3/14 and 1/14 respectively. The same switch
+with a fresh F16 encoder and Q4_K decoder passed all 14.
+
+On ten isolated printed lines, the Pillow path matched Python's greedy
+text on 10/10 for F16, Q8 and the diagnostic Q4_K run, and 9/10 for
+the fresh mixed file. Default F16 matched 9/10. Python made 39 edits
+against 124 printed characters and one after case folding. Default F16
+made 38 and zero respectively. Matching the original can reproduce its
+capitalization and transcription errors. Keep the Q4_K guard enabled.
 
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|
