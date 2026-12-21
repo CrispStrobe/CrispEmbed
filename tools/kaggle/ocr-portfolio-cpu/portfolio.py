@@ -85,15 +85,19 @@ if SHARD in ("dash", "dashprint", "dashlayout"):
     REV = "9f5b9b53aeab3d23e4c0fde74b9efd1e594d19a8"
     PANEL = {"unlimited-ocr-2-q8_0-sh16": PANEL["unlimited-ocr-2-q8_0-sh16"]}
     SHARD = "pages"
-if SHARD in ("internchat", "internpages", "intern4"):
+if SHARD in ("internchat", "internpages", "intern4", "internblock"):
     REV = "7a3e6759683a6eed7052ec5b4a6d95bcf1ea1384"
-    suffix = "q4_k" if SHARD == "intern4" else "q8_0"
+    suffix = "q4_k" if SHARD in ("intern4", "internblock") else "q8_0"
     PANEL = {"internvl2.5-2b-" + suffix: PANEL["internvl2.5-2b-q8_0"]}
     SHARD = "pages"
 if SHARD in ("grid8", "grid4", "grid16", "gridprint", "gridlayout"):
     REV = "949f40e6dad6cc7d9a890ae69af493d56cf78f86"
     suffix = {"grid8": "q8_0", "grid4": "q4_k"}.get(SHARD, "f16")
     PANEL = {"granite-vision-3.3-2b-" + suffix: PANEL["granite-vision-3.3-2b-q8_0"]}
+    SHARD = "pages"
+if SHARD in ("gridmixprint", "gridmixlayout"):
+    REV = "84327da74f803db1fed9dc829e44d75f7bf2845e"
+    PANEL = {"granite-vision-3.3-2b-mixed": PANEL["granite-vision-3.3-2b-q8_0"]}
     SHARD = "pages"
 if SHARD in ("granite8", "granite4", "granite16"):
     REV = "c50b6346cb17809b2b1d14563bdbe1cb0e2c3db4"
@@ -177,7 +181,17 @@ def pages(name, scratch):
     repo, rev = PANEL[name]
     if PANEL_MODE == "upstream":
         os.environ["CRISPEMBED_PADDLEOCR_VL_INTERP_POS"] = "1"
-    model = hf_hub_download("cstr/" + repo, name + ".gguf", revision=rev, cache_dir=scratch)
+    if PANEL_MODE.startswith("gridmix"):
+        source = hf_hub_download("cstr/" + repo, "granite-vision-3.3-2b-f16.gguf",
+                                 revision=rev, cache_dir=scratch)
+        model = str(Path(scratch) / (name + ".gguf"))
+        rules = ["vis.*=f16", "proj.*=f16", "llm.layer.*.attn.*=q8_0",
+                 "llm.layer.*.ffn.down.weight=q6_k", "llm.layer.39.*=q8_0"]
+        sp.check_call(["build/crispembed-quantize", source, model, "q4_k",
+                       *[x for rule in rules for x in ("--tensor-type", rule)]])
+        assert Path(model).stat().st_size == 2829603648
+    else:
+        model = hf_hub_download("cstr/" + repo, name + ".gguf", revision=rev, cache_dir=scratch)
     if name.startswith("unlimited-ocr-2-"):
         os.environ["CRISPEMBED_UNLIMITED_OCR2"] = "1"
     trials = [(f, "") for f in hashes]
@@ -206,14 +220,16 @@ def pages(name, scratch):
     if PANEL_MODE == "internpages":
         trials = [(f, "chat-pil-greedy") for f in hashes if f != "en_prose.png" and "antiqua" not in f]
         assert len(trials) == 4
+    if PANEL_MODE == "internblock":
+        trials = [(f, "chat-pil-block") for f in hashes]
     if PANEL_MODE == "intern4":
         trials = [(f, "chat-pil-greedy") for f in hashes]
     if PANEL_MODE.startswith("grid"):
         os.environ.update(CRISPEMBED_GRANITE_ANYRES="1", CRISPEMBED_GRANITE_OCR_BENCH="1")
         trials = [(f, "anyres") for f in ("en_prose.png", "de_prose.png")]
-        if PANEL_MODE == "gridprint":
+        if PANEL_MODE in ("gridprint", "gridmixprint"):
             trials = [(f, "anyres") for f in hashes if f.startswith("real_de-")]
-        elif PANEL_MODE == "gridlayout":
+        elif PANEL_MODE in ("gridlayout", "gridmixlayout"):
             trials = [(f, "anyres") for f in hashes if "form" in f or f == "table.png"]
         assert len(trials) == 2
     if PANEL_MODE.startswith("granite"):
@@ -222,7 +238,7 @@ def pages(name, scratch):
         digest = hashes[filename]
         if PANEL_MODE == "holdout":
             os.environ["CRISPEMBED_PADDLEOCR_VL_INTERP_POS"] = str(int(mode == "interp"))
-        elif PANEL_MODE in ("internchat", "internpages", "intern4"):
+        elif PANEL_MODE in ("internchat", "internpages", "intern4", "internblock"):
             os.environ.update(CRISPEMBED_INTERNVL25_2B_PROMPT="1",
                               CRISPEMBED_INTERNVL2_PIL_RESIZE=str(int("pil" in mode)),
                               CRISPEMBED_INTERNVL2_GREEDY=str(int("greedy" in mode)))
@@ -250,7 +266,7 @@ def pages(name, scratch):
                    repeat="repetition" in err.lower())
         print(row, flush=True)
         case = name
-        if PANEL_MODE in ("gridprint", "gridlayout", "internpages", "intern4", "dashprint", "dashlayout") and actual and not code:
+        if PANEL_MODE in ("gridprint", "gridlayout", "gridmixprint", "gridmixlayout", "internblock", "internpages", "intern4", "dashprint", "dashlayout") and actual and not code:
             expected_words = collections.Counter(re.findall(r"\w+", gold))
             found_words = collections.Counter(re.findall(r"\w+", actual))
             row.update(expected_words=sum(expected_words.values()), found_words=sum(found_words.values()),
@@ -266,7 +282,7 @@ def pages(name, scratch):
             row["bench"] = re.findall(r"\[(?:unlimited_ocr-bench|uocr2-fast)\] ([^\n]*ms[^\n]*)", err)
             if mode.endswith("16"):
                 row["cer"] = None
-        if PANEL_MODE in ("internchat", "internpages", "intern4"):
+        if PANEL_MODE in ("internchat", "internpages", "intern4", "internblock"):
             row["matched_chat"] = "internvl2_5 prompt" in err
             row["tiles"] = [int(x) for x in re.findall(r"(\d+) tiles \(", err)]
         if mode:
@@ -848,7 +864,7 @@ def main():
     elif SHARD == "extended":
         targets = {"test-surya-det", "test-pplcnet-orientation", "test-oxr-dfine-diff"}
     elif SHARD == "pages":
-        targets = set()
+        targets = {"crispembed-quantize"} if PANEL_MODE.startswith("gridmix") else set()
     elif SHARD == "lines":
         targets.update({"test-tesseract-lstm-diff", "test-ppocrv6-det-diff"})
     elif SHARD == "recheck":

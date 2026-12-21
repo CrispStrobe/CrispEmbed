@@ -896,7 +896,7 @@ def main(argv=None):
     report["failures"] = failures
     save_report()
 
-    lines = ["### InternVL2-1B fresh hosted comparison (F32 upstream vs native variants)", "",
+    lines = [f"### {MODEL} fresh hosted comparison (F32 upstream vs native variants)", "",
              f"Source `{source_commit}`, upstream `{MODEL}@{MODEL_REVISION[:12]}`, GGUF "
              f"`{GGUF_REPO}@{GGUF_REVISION[:12]}`, build `{report['build_mode']}`, threads {args.threads}", ""]
     for pid, case in report["cases"].items():
