@@ -5,17 +5,18 @@
 ## Hosted OCR CPU sweep (21 December 2026)
 
 [Paddle position interpolation](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation)
-improved 29 of 30 page comparisons across five published files, including
-1.6 F16. Check the 1.6 Q4_K table regression and independent layout,
-formula and multilingual crops before changing legacy defaults.
+improved 45 of 46 comparisons including the new Japanese and German
+lines, form and receipt. Resolve the 1.6 Q4_K table regression and the
+three form digit regressions before changing legacy defaults.
 
 The [additional page tests](docs/ocr-portfolio-status.md#additional-six-page-cpu-results)
 scored 48 of 54 outputs. All six Unlimited OCR 2 pages timed out at
 1,000 seconds each. Profile prefill and generation separately. For
-Granite Vision, compare processor pixels, any-resolution grids, unpadding,
-image newline insertion and final prompt IDs with the Python pipeline.
-Verify InternVL2.5 2B tile counts and prompts on the failing English
-and Antiqua pages. Use a layout-aware oracle for forms and tables.
+Granite Vision the multi-tile input recovered both prose pages on Q8
+and Q4_K. [InternVL2.5 2B](docs/ocr-portfolio-status.md#internvl25-2b-q8)
+used seven tiles on English and Antiqua. Replaying the original chat
+tokens, Pillow resize and greedy decode reduced CER to 0% and 2.46%.
+Use a layout-aware oracle for forms and tables.
 
 The [precision controls](docs/ocr-portfolio-status.md#precision-controls)
 recovered strict Q8 stage parity on four archived inputs. Only Granite

@@ -85,7 +85,7 @@ if SHARD == "dash":
     REV = "9f5b9b53aeab3d23e4c0fde74b9efd1e594d19a8"
     PANEL = {"unlimited-ocr-2-q8_0-sh16": PANEL["unlimited-ocr-2-q8_0-sh16"]}
     SHARD = "pages"
-if SHARD == "internchat":
+if SHARD in ("internchat", "internpages"):
     REV = "7a3e6759683a6eed7052ec5b4a6d95bcf1ea1384"
     PANEL = {"internvl2.5-2b-q8_0": PANEL["internvl2.5-2b-q8_0"]}
     SHARD = "pages"
@@ -196,6 +196,9 @@ def pages(name, scratch):
     if PANEL_MODE == "internchat":
         trials = [(f, m) for f in ("en_prose.png", "real_de-antiqua-kafka-schloss-211.jpg")
                   for m in ("chat", "chat-pil", "chat-pil-greedy")]
+    if PANEL_MODE == "internpages":
+        trials = [(f, "chat-pil-greedy") for f in hashes if f != "en_prose.png" and "antiqua" not in f]
+        assert len(trials) == 4
     if PANEL_MODE.startswith("grid"):
         os.environ.update(CRISPEMBED_GRANITE_ANYRES="1", CRISPEMBED_GRANITE_OCR_BENCH="1")
         trials = [(f, "anyres") for f in ("en_prose.png", "de_prose.png")]
@@ -210,7 +213,7 @@ def pages(name, scratch):
         digest = hashes[filename]
         if PANEL_MODE == "holdout":
             os.environ["CRISPEMBED_PADDLEOCR_VL_INTERP_POS"] = str(int(mode == "interp"))
-        elif PANEL_MODE == "internchat":
+        elif PANEL_MODE in ("internchat", "internpages"):
             os.environ.update(CRISPEMBED_INTERNVL25_2B_PROMPT="1",
                               CRISPEMBED_INTERNVL2_PIL_RESIZE=str(int("pil" in mode)),
                               CRISPEMBED_INTERNVL2_GREEDY=str(int("greedy" in mode)))
@@ -238,7 +241,7 @@ def pages(name, scratch):
                    repeat="repetition" in err.lower())
         print(row, flush=True)
         case = name
-        if PANEL_MODE in ("gridprint", "gridlayout") and actual and not code:
+        if PANEL_MODE in ("gridprint", "gridlayout", "internpages") and actual and not code:
             expected_words = collections.Counter(re.findall(r"\w+", gold))
             found_words = collections.Counter(re.findall(r"\w+", actual))
             row.update(expected_words=sum(expected_words.values()), found_words=sum(found_words.values()),
@@ -254,7 +257,7 @@ def pages(name, scratch):
             row["bench"] = re.findall(r"\[(?:unlimited_ocr-bench|uocr2-fast)\] ([^\n]*ms[^\n]*)", err)
             if mode.endswith("16"):
                 row["cer"] = None
-        if PANEL_MODE == "internchat":
+        if PANEL_MODE in ("internchat", "internpages"):
             row["matched_chat"] = "internvl2_5 prompt" in err
             row["tiles"] = [int(x) for x in re.findall(r"(\d+) tiles \(", err)]
         if mode:

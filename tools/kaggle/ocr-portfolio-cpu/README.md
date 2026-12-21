@@ -8,7 +8,7 @@ give each shard a distinct ID and title. Keep `code_file` as `portfolio.py`
 and `enable_gpu` false. Set `SHARD` in the copy, then use
 `kaggle kernels push -p <folder>`. No credentials belong in the source.
 The first two runs used the optional compiler cache dataset. Remove it
-from the array when unavailable. The pages, legacy, upstream, granite*, grid*, internchat and dash shards need the
+from the array when unavailable. The pages, legacy, upstream, granite*, grid*, internchat, internpages and dash shards need the
 `crispembed-vlm-parity-pages` dataset with the six hashes in
 [the original panel](../../../tests/results/vlm-runtime-panel-20261220.json).
 
@@ -33,6 +33,7 @@ from the array when unavailable. The pages, legacy, upstream, granite*, grid*, i
 | grid8 / grid4 / grid16 | Same files and prose inputs with the thumbnail, local tiles, feature unpadding and newline embeddings |
 | gridprint / gridlayout | Granite F16 on German Antiqua and degraded print / English form and table. Record ordered CER and word counts with multiplicity |
 | internchat | InternVL2.5 2B Q8 on English prose and German Antiqua. Add the source chat prompt, then Pillow resizing, then greedy decoding |
+| internpages | Apply all three switches to the four remaining pages |
 | requant | Build Q4_K from original F16 with the current quantizer and again with F16 encoder overrides. Record tensor types, hashes, stage results and paired decodes |
 | holdout | Published PaddleOCR-VL Q8 and Q4_K on two additional language samples, a form and a receipt. Compare default and interpolated positions |
 | dash | Unlimited OCR 2 Q8-sh16 on English prose. Compare 16-token prefixes, full fast output and the clean output mode |
@@ -74,6 +75,7 @@ python collect.py requant requant.json --mode controls
 python collect.py requant requant-text.json --mode samples
 python collect.py grid8 grid8.json --mode samples
 python collect.py internchat internchat.json --mode samples
+python collect.py internpages internpages.json --mode samples
 python collect.py holdout holdout.json --mode samples
 python collect.py dash dash.json --mode samples
 python collect.py mixed mixed.json --mode controls
@@ -96,3 +98,10 @@ supports `--firered` for the upstream FireRed Markdown prompt and
 `--controls` for selective F16 substitutions. OMR supports `--controls`.
 These runs write diagnostic dumps to temporary job artifacts. Retain
 the source revisions and paired scores before those artifacts expire.
+
+For retained artifacts, place each original ZIP at
+`<root>/<run-id>/refs.zip`. Run `python reference_index.py <root>` to
+stream checksums and tensor counts, or add
+`--check ../../../tests/results/ocr-portfolio/reference-index.json` to
+validate against the recorded runs. The tool reads the archives in
+place without extracting weight files or uploading references.

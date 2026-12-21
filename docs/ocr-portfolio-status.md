@@ -71,6 +71,23 @@ The latter is a native CPU run with one switch, not a Python baseline.
 The [port notes](paddleocr-vl.md) describe separate changes to processor,
 template and arithmetic in newer files.
 
+The [additional text controls](../tests/results/ocr-portfolio/holdout.json)
+used separate Japanese and German lines, a receipt and a small form.
+All 16 paired CERs improved, bringing the two panels to 45 improvements
+in 46 pairs. Each interpolated run read both lines exactly. The receipt
+has 83 digits and the form has three. Digit edits compare only the ordered
+decimal digits, including insertions.
+
+| File | Receipt CER, default → interpolated | Receipt digit edits | Form CER, default → interpolated | Form digit edits |
+|---|---:|---:|---:|---:|
+| 0.9B Q8 | 57.99% → 5.65% | 49 → 7 | 89.07% → 81.38% | 3 → 5 |
+| 0.9B Q4_K | 86.98% → 3.69% | 75 → 6 | 89.07% → 59.92% | 3 → 2 |
+| 1.6 Q8 | 42.26% → 10.57% | 37 → 12 | 99.60% → 60.73% | 3 → 4 |
+| 1.6 Q4_K | 90.17% → 11.55% | 116 → 16 | 99.60% → 42.91% | 2 → 13 |
+
+Do not treat the reduction in aggregate CER as evidence for field
+extraction. Three of the four form runs introduced more digit errors.
+
 ## Reading the evidence
 
 - **Transcript** measures output on a particular image. The regression
@@ -105,6 +122,14 @@ H2OVL-2B the [precision probes](../tools/kaggle/ocr-portfolio-cpu/portfolio.py)
 pin files in model repositories. A matching filename does not establish
 provenance. DeepSeek-OCR2 and Unlimited also list candidate references.
 A capture script alone does not count as a saved dump.
+
+The [reference index](../tests/results/ocr-portfolio/reference-index.json)
+records SHA-256, byte length, GGUF tensor count and CI run for 15 saved
+references across nine runs. It includes both SmolDocling processor
+versions, all six PP-OCRv6 files, Flova, SMT, GLM, Qwen3-VL, FireRed,
+Granite and TrOCR. It distinguishes archived job artifacts from releases
+in the fixture dataset. A dump can include inputs and bookkeeping
+tensors, so its tensor count can exceed the number of stage comparisons.
 
 ### Replay sequence
 
@@ -432,6 +457,31 @@ words in normalized text. The separate `repeat` field only checks stderr
 for a repetition warning and missed both loops. Keep this switch off by
 default. German Q8 regressed sharply, and every score exceeds 50% CER.
 
+### InternVL2.5 2B Q8
+
+The fallback prompt omitted the image delimiters and used a generic
+system message. We rendered the
+[checkpoint template](https://huggingface.co/OpenGVLab/InternVL2_5-2B/blob/573169ee54df216786bb9a189e9a32a060a008cf/conversation.py)
+with its InternLM2 tokenizer, Transformers 4.57.6 and the default OCR
+instruction. The fixed prefix includes BOS, the checkpoint system text
+and the opening image delimiter. The suffix closes the image, inserts
+the user instruction and opens the assistant role. Custom prompts retain
+the existing tokenizer path.
+
+| Native configuration | English CER | German Antiqua CER |
+|---|---:|---:|
+| Default | 44.31% | 96.23% |
+| Source prompt | 2.72% | 7.19% |
+| Add Pillow resize | 0.00% | 4.91% |
+| Also use greedy decoding | 0.00% | 2.46% |
+
+All six [controlled calls](../tests/results/ocr-portfolio/internchat.json)
+confirmed the new prompt and used seven tiles. To reproduce the final
+row, set `CRISPEMBED_INTERNVL25_2B_PROMPT=1`,
+`CRISPEMBED_INTERNVL2_PIL_RESIZE=1` and `CRISPEMBED_INTERNVL2_GREEDY=1`.
+These comparisons use printed text as gold. The source tokenizer check
+does not establish intermediate parity for the vision tower or decoder.
+
 ### Precision controls
 
 The [Q8 substitution study](../tests/results/ocr-portfolio/mixed.json)
@@ -526,6 +576,12 @@ success. Enabling the diagnostic override for the original file yielded
 errors. The first runner read the wrong JSON key for region counts,
 so those counts are excluded.
 
+The [corrected CI run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50836565384)
+checked the actual `n_regions` field. [Per-case results](../tests/results/ocr-portfolio/trocr-decodes.json)
+confirm that the blocked file now returns exit code 1 and no JSON. F16
+and the explicitly enabled diagnostic Q4_K file each returned ten regions
+on the fox image, 21 on the receipt and zero on the 452 × 317 form.
+
 The [new encoder reference](../tests/results/ocr-portfolio/trocr-lines.json)
 uses Microsoft TrOCR small printed revision `04e994ab`. The first
 rendered line runs all 14 stages from image bytes. Default F16 missed
@@ -540,6 +596,46 @@ the fresh mixed file. Default F16 matched 9/10. Python made 39 edits
 against 124 printed characters and one after case folding. Default F16
 made 38 and zero respectively. Matching the original can reproduce its
 capitalization and transcription errors. Keep the Q4_K guard enabled.
+
+### Fresh Q4_K conversions
+
+The [conversion inventory](../tests/results/ocr-portfolio/requant.json)
+records hashes, actual tensor types and byte sizes. The `f16` in the
+case name identifies the source. Both outputs target Q4_K. The second
+build uses `--tensor-type` to keep the specified matrices in F16.
+
+| Model | Protected patterns | Extra MB | Checks, current → protected | End-stage cosine, current → protected |
+|---|---|---:|---|---|
+| Granite | `vis.*`, `proj.*` | 272.7 | 4/7 → 7/7 | projector 0.954141 → 0.999985 |
+| Qari | `v.*` | 589.8 | 4/6 → 6/6 | merger 0.694397 → 0.999997 |
+| TrOCR | `enc.*` | 7.6 | 1/14 → 14/14 | encoder −0.004874 → 1.000000 |
+
+The [decode controls](../tests/results/ocr-portfolio/requant-text.json)
+used single-tile Granite and default TrOCR preprocessing. Granite's
+receipt changed from 30 to 31 edits. Qari stayed at six Arabic line
+edits. TrOCR stayed at 34 and 345 edits. Both temporary TrOCR filenames
+lacked the published Q4_K name pattern. These are isolated diagnostics.
+The low additional cost of protecting TrOCR warrants further line tests.
+
+### Granite conversions with the full processor
+
+The [fresh multimodal replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50835285851)
+compared the same 72 stages as the published files. Every
+[new conversion](../tests/results/ocr-portfolio/granite-requant.json)
+matched all 33 generated IDs including EOS. CI remains red for the
+two Q4_K variants because their intermediate checks still fail.
+
+| Starting type and overrides | Bytes | Passed | Packed cosine | Last decoder block | Logits |
+|---|---:|---:|---:|---:|---:|
+| Q4_K, current defaults | 2,153,379,520 | 46/72 | 0.743206 | 0.938245 | 0.991239 |
+| Q4_K, F16 vision + projector | 2,426,032,960 | 57/72 | 0.999814 | 0.941863 | 0.991582 |
+| Q8_0, F16 vision + projector | 3,642,381,120 | 72/72 | 0.999814 | 0.998570 | 0.999747 |
+
+The protected Q4_K file first misses at decoder block 25. To build
+either protected variant from the pinned F16 source, add
+`--tensor-type 'vis.*=f16' --tensor-type 'proj.*=f16'` to
+`crispembed-quantize`. The two clean prose pages above used the
+published files. They do not qualify these new conversions.
 
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|

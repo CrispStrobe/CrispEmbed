@@ -16,7 +16,10 @@ without changing the file. On six fixed pages, mean CER fell from
 112.36% to 6.50% for 0.9B Q8 and 153.44% to 8.61% for Q4_K. Version
 1.6 improved at F16, Q8 and Q4_K too. The 1.6 Q4_K table regressed
 by 0.44 percentage points. See the [paired measurements](ocr-portfolio-status.md#paddleocr-vl-position-interpolation)
-for all five files. Files marked with the `upstream-1.5` runtime profile
+for all five files. All 16 additional comparisons improved on total
+character error, but three of four form runs increased digit errors.
+Validate amounts and identifiers separately before using extracted
+values. Files marked with the `upstream-1.5` runtime profile
 already enable interpolation. These measurements do not establish parity
 for other processors, template variants or GPU backends.
 
