@@ -45,8 +45,11 @@ including 39.38% on degraded print. Allow several minutes per page on CPU.
 
 **Granite Vision 3.3 2B** now uses [Q8 with F16 vision and projector](https://huggingface.co/cstr/granite-vision-crispembed-GGUF/tree/1f751fe8a902bf6dd632ed967cfc80dd9114e7f5)
 under `granite-vision`. It passed [72/72 stage checks](docs/ocr-portfolio-status.md#granite-conversions-with-the-full-processor).
+On the [six-page CPU panel](docs/ocr-portfolio-status.md#published-granite-q8-page-replay)
+Q8 read both clean prose pages exactly but averaged 8.05% error, including
+43.92% on degraded German print. Check form numbers manually.
 The smaller `granite-vision-q4k` passed 71/72, missed decoder block 39
-and averaged 5.15% character error on six pages. Both reproduced the
+and averaged 5.15% error but grouped the form headings together. Both reproduced the
 33-token reference. Use `granite-vision-q8-legacy` or `granite-vision-q4k-legacy`
 to repeat the earlier comparisons.
 

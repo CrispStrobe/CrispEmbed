@@ -812,7 +812,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_GRANITE_ANYRES` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
+| `CRISPEMBED_GRANITE_ANYRES` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_BICUBIC` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_CPU` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_LLM_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` | last token's per-layer hidden states — the gv_llm_decode_step scalar path does NOT exercise the graph, so this is the only way to diff it. |

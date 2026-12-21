@@ -81,6 +81,12 @@ PANEL = {
     "olmocr-2-7b-q4_k": ("olmOCR-2-7B-1025-GGUF", "87c42a706d14c3eb424c3bcea3c9b81bf202284f"),
 }
 PANEL_MODE = SHARD
+PUBLISHED_GRID = ("publicprose", "publicprint", "publiclayout")
+if SHARD in PUBLISHED_GRID:
+    REV = "8056c7412f49f807c0e7ad35bb9c78b9c40c5578"
+    PANEL = {"granite-vision-3.3-2b-q8_0-vis-f16": (
+        "granite-vision-crispembed-GGUF", "1f751fe8a902bf6dd632ed967cfc80dd9114e7f5")}
+    SHARD = "pages"
 INTERN_CONTROLS = ("internform", "interntable", "internvision", "internfull")
 INTERN_Q4 = ("intern4", "internblock", *INTERN_CONTROLS)
 INTERN_EXACT = ("internexactform", "internexacttable")
@@ -288,6 +294,17 @@ def pages(name, scratch):
         elif PANEL_MODE in ("gridlayout", "gridmixlayout"):
             trials = [(f, "anyres") for f in hashes if "form" in f or f == "table.png"]
         assert len(trials) == 2
+    if PANEL_MODE in PUBLISHED_GRID:
+        with open(model, "rb") as stream:
+            checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+        assert checksum == "85c97effc6033003ad352b8764b03ad75e298b6bd3b0780afced5c3ef0f50c97"
+        os.environ["CRISPEMBED_GRANITE_OCR_BENCH"] = "1"
+        def group(f):
+            if f.startswith("real_de-"):
+                return "publicprint"
+            return "publicprose" if f.endswith("_prose.png") else "publiclayout"
+        trials = [(f, "") for f in hashes if group(f) == PANEL_MODE]
+        assert len(trials) == 2
     if PANEL_MODE.startswith("granite"):
         trials = [(f, mode) for f in ("en_prose.png", "de_prose.png") for mode in ("nearest", "bicubic")]
     for filename, mode in trials:
@@ -328,13 +345,17 @@ def pages(name, scratch):
         case = name
         if controls:
             row.update(replaced=replaced, bytes=Path(model).stat().st_size)
-        if (controls or PANEL_MODE in INTERN_EXACT or PANEL_MODE in ("gridprint", "gridlayout", "gridmixprint", "gridmixlayout",
+        if (controls or PANEL_MODE in PUBLISHED_GRID or PANEL_MODE in INTERN_EXACT or PANEL_MODE in ("gridprint", "gridlayout", "gridmixprint", "gridmixlayout",
                                        "internblock", "internpages", "intern4", "dashprint", "dashlayout")) and actual and not code:
             expected_words = collections.Counter(re.findall(r"\w+", gold))
             found_words = collections.Counter(re.findall(r"\w+", actual))
             row.update(expected_words=sum(expected_words.values()), found_words=sum(found_words.values()),
                        matched_words=sum((expected_words & found_words).values()))
-        if PANEL_MODE == "holdout":
+        if PANEL_MODE in PUBLISHED_GRID:
+            row.update(commit=REV, model_sha256=checksum, grid=re.findall(r"grid=([0-9]+x[0-9]+)", err),
+                       text_sha256=hashlib.sha256(actual.encode()).hexdigest())
+            (OUT / (case + "-" + page.name + ".log")).write_text(actual + "\n---\n" + err[-2000:])
+        if PANEL_MODE == "holdout" or PANEL_MODE in PUBLISHED_GRID:
             row["sha256"] = digest
             digits = lambda s: "".join(c for c in s if c.isdecimal())
             row["gold_digits"] = len(digits(gold))
@@ -353,6 +374,9 @@ def pages(name, scratch):
             (OUT / (case + "-" + page.name + ".log")).write_text(actual + "\n---\n" + err[-2000:])
         with (OUT / (case + ".jsonl")).open("a") as summary:
             print(json.dumps(row), file=summary)
+    if PANEL_MODE in PUBLISHED_GRID:
+        results = [json.loads(line) for line in (OUT / (name + ".jsonl")).read_text().splitlines()]
+        assert len(results) == 2 and all(r["grid"] and r["cer"] is not None for r in results)
     return 0
 
 

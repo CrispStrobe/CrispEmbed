@@ -34,7 +34,7 @@ measurements to make regressions reproducible.
 
 | CLI alias | Size (MiB) | CPU evidence |
 |---|---:|---|
-| `granite-vision` | 3474 | Q8 decoder, F16 vision and projector. 72/72 and exact short output |
+| `granite-vision` | 3474 | Q8 decoder, F16 vision and projector. 72/72 and exact short output. [8.05% mean page CER](#published-granite-q8-page-replay) |
 | `granite-vision-q4k` | 2699 | Mixed decoder, F16 vision and projector. 71/72 and exact short output. Experimental |
 | `internvl2-2b-q4k` | 1713 | F16 vision with the original Q4_K decoder. Experimental, 11.36% mean CER |
 
@@ -872,6 +872,35 @@ it improved from 39.38% to 21.03%, but on the
 [form](../tests/results/ocr-portfolio/gridmixlayout.json) it regressed
 from 2.43% to 7.81% despite dropping from four to two digit edits.
 Do not promote this conversion on the strength of the mean alone.
+
+### Published Granite Q8 page replay
+
+The [six-page comparison](../tests/results/ocr-portfolio/granite-panel.json)
+uses the public Q8 file from the registry on CrispEmbed `8056c7412` with
+the default image grid. The other columns rescore the earlier F16 and
+mixed conversion runs with explicit grid selection. Those controls used
+different runtime commits. The mixed column measures the local conversion
+recipe before publication. All three used four CPU threads, a 1,024-token
+generation limit and matching grid dimensions and packed token counts.
+Each page has equal weight in the mean.
+
+| Character error (%) | F16 | Published Q8 | Mixed Q4_K |
+|---|---:|---:|---:|
+| English prose | 0.00 | 0.00 | 0.00 |
+| German prose | 0.12 | 0.00 | 0.00 |
+| German Antiqua | 1.84 | 1.84 | 1.84 |
+| Degraded German print | 39.38 | 43.92 | 21.03 |
+| Census form | 2.43 | 2.34 | 7.81 |
+| Invoice | 0.22 | 0.22 | 0.22 |
+| **Mean** | **7.33** | **8.05** | **5.15** |
+
+Mixed Q4_K printed the five form labels together before their descriptions.
+F16 and Q8 kept text between successive labels but dropped page number
+47. All three read question 3 as 8 and 23 as 28. All 101 invoice digits
+matched in order. That check cannot establish cell placement. The degraded
+page alone accounts for the advantage of mixed Q4_K in the mean. Retain
+Q8 as the stage-verified default and check the source model on these
+pages before diagnosing the remaining errors.
 
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|

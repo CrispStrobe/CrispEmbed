@@ -34,6 +34,7 @@ from the array when unavailable. The `pages`, `legacy`, `upstream`,
 | grid8 / grid4 / grid16 | Same files and prose inputs with the thumbnail, local tiles, feature unpadding and newline embeddings |
 | gridprint / gridlayout | Granite F16 on German Antiqua and degraded print / English form and table. Record ordered CER and word counts with multiplicity |
 | gridmixprint / gridmixlayout | Same four pages with F16 vision and projector, Q8 attention and final block, Q6_K down projections and Q4_K elsewhere |
+| publicprose / publicprint / publiclayout | Published Granite Q8 with F16 vision and projector on the same six pages. Leave grid selection at the runtime default and check the file digest |
 | gridmixprose | Same mixed decoder on German and English prose |
 | internchat | InternVL2.5 2B Q8 on English prose and German Antiqua. Add the source chat prompt, then Pillow resizing, then greedy decoding |
 | internpages | Apply all three switches to the four remaining pages |
@@ -92,6 +93,15 @@ python collect.py english easyocr.json --mode easyocr
 python coverage.py
 python test_profiles.py
 ```
+
+To compare the published Granite default against the earlier F16 and
+mixed controls, retain the JSONL records and per-page logs in the nine
+shard directories named in `granite_panel.py`. Place the six original
+UTF-8 transcripts in `layout-gold/` under the same root. Run
+`python granite_panel.py ROOT granite-panel.json`. This checks the old
+scores, input hashes on the new run, grid geometry and complete coverage.
+The census heading check flags consecutive labels with no text between
+them. It cannot certify which words belong to each column.
 
 Run `coverage.py` after saving the reduced scorecards under
 `tests/results/ocr-portfolio/`. It joins the checked-in series by exact

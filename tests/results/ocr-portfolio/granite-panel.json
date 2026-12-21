@@ -1,0 +1,262 @@
+{
+ "inputs": {
+  "en_prose.png": {
+   "image_sha256": "928f721645a0057b65a35d5a3e07cc90ebc80917811edfebad1428a98423c9a0",
+   "grid": [
+    3,
+    3
+   ],
+   "packed": 5427,
+   "digits": 16,
+   "gold_sha256": "edbd4d89204038c5e267218c363283eccd7c6a6a22130550ae698e4b144eb693"
+  },
+  "de_prose.png": {
+   "image_sha256": "4ab20c4c8f0586136c38254cfcbf909912a198314bf30708ab220df7925e8022",
+   "grid": [
+    3,
+    3
+   ],
+   "packed": 5427,
+   "digits": 5,
+   "gold_sha256": "2a1d179383dc4f5c836ad0d10f85509042455a3715a61f13064c95e69e24b0ef"
+  },
+  "real_de-antiqua-kafka-schloss-211.jpg": {
+   "image_sha256": "4758ee30dc4d6fa9766e05c81efbbc57a490f4ba0b11b8fa875ba67dfcbad593",
+   "grid": [
+    4,
+    2
+   ],
+   "packed": 5349,
+   "digits": 3,
+   "gold_sha256": "25e58ebd5520d4b2d783bc74f13bf701eaf9884fd2e740ab6b9af7114afc4123"
+  },
+  "real_de-degraded-freiligrath-46.jpg": {
+   "image_sha256": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+   "grid": [
+    3,
+    3
+   ],
+   "packed": 5427,
+   "digits": 2,
+   "gold_sha256": "77153ebed10ffc0e8b880d49674a14c91ac9dca36882d89a338c531e9d56b276"
+  },
+  "real_en-form-economic-journal-67.jpg": {
+   "image_sha256": "4d6e0d71fe7efdbce4947ccadc4dac2b15743026ea3bac9d84a45ef959a7051a",
+   "grid": [
+    4,
+    2
+   ],
+   "packed": 5349,
+   "digits": 87,
+   "gold_sha256": "6fecae0410b382e416dcf12400290f5278afc8431eb7533ef1bfab572c8f896d",
+   "form_numbers": {
+    "page": "47",
+    "relationship": "3",
+    "disability": "23"
+   }
+  },
+  "table.png": {
+   "image_sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+   "grid": [
+    3,
+    3
+   ],
+   "packed": 5427,
+   "digits": 101,
+   "gold_sha256": "61ece41fa81d2e0ba1939d19cd281da9a6e2e82b842d17f9c30cafeab7ba1daf"
+  }
+ },
+ "runs": {
+  "granite-vision-3.3-2b-f16-anyres": {
+   "commit": "949f40e6dad6cc7d9a890ae69af493d56cf78f86",
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "mean_cer": 0.07333182777639606,
+   "pages": {
+    "en_prose.png": {
+     "edits": 0,
+     "digit_edits": 0,
+     "text_sha256": "96b8a745da7da83603ad80e0fc751450f28f79dbff9c3ed6c9b147ac135a5f35",
+     "cer": 0.0,
+     "seconds": 476.25,
+     "decode_steps": 192
+    },
+    "de_prose.png": {
+     "edits": 1,
+     "digit_edits": 0,
+     "text_sha256": "3887c18a5764f7ff2ad4be41cc7ef16f6ebae92764f2664385c26ee0bff432cc",
+     "cer": 0.0012330456226880395,
+     "seconds": 552.44,
+     "decode_steps": 395
+    },
+    "real_de-antiqua-kafka-schloss-211.jpg": {
+     "edits": 21,
+     "digit_edits": 0,
+     "text_sha256": "579e0c7528882e53445cfe59d6d77ecc78fc865d8dc1c1ae1cc501f1ec2a16df",
+     "cer": 0.018421052631578946,
+     "seconds": 668.84,
+     "decode_steps": 449
+    },
+    "real_de-degraded-freiligrath-46.jpg": {
+     "edits": 191,
+     "digit_edits": 0,
+     "text_sha256": "c0aadb7a253e898cad11879a5921de2214f86f265708cbf92be88dfe23a69e50",
+     "cer": 0.3938144329896907,
+     "seconds": 565.92,
+     "decode_steps": 183
+    },
+    "real_en-form-economic-journal-67.jpg": {
+     "edits": 53,
+     "digit_edits": 4,
+     "text_sha256": "09c30d8f12042c533ca6fc44647259f75465f2e63e013ade941f729682ec824b",
+     "cer": 0.024334251606978878,
+     "seconds": 743.46,
+     "decode_steps": 793,
+     "heading_labels_in_order": true,
+     "empty_headings": [],
+     "form_numbers": {
+      "page": null,
+      "relationship": "8",
+      "disability": "28"
+     }
+    },
+    "table.png": {
+     "edits": 1,
+     "digit_edits": 0,
+     "text_sha256": "1bcceabab3689ed1a727c5e9c84d1dcf5f3b00d6877d5ad3538e35e32c6f9eb7",
+     "cer": 0.002188183807439825,
+     "seconds": 558.4,
+     "decode_steps": 323
+    }
+   }
+  },
+  "granite-vision-3.3-2b-mixed-anyres": {
+   "commit": "84327da74f803db1fed9dc829e44d75f7bf2845e",
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "mean_cer": 0.05149529577682932,
+   "pages": {
+    "en_prose.png": {
+     "edits": 0,
+     "digit_edits": 0,
+     "text_sha256": "96b8a745da7da83603ad80e0fc751450f28f79dbff9c3ed6c9b147ac135a5f35",
+     "cer": 0.0,
+     "seconds": 527.53,
+     "decode_steps": 192
+    },
+    "de_prose.png": {
+     "edits": 0,
+     "digit_edits": 0,
+     "text_sha256": "ff183c4fd70f7f5d8d05cb4359f5b0f575c0398282a6ec0728be60e3248d1767",
+     "cer": 0.0,
+     "seconds": 587.0,
+     "decode_steps": 395
+    },
+    "real_de-antiqua-kafka-schloss-211.jpg": {
+     "edits": 21,
+     "digit_edits": 0,
+     "text_sha256": "579e0c7528882e53445cfe59d6d77ecc78fc865d8dc1c1ae1cc501f1ec2a16df",
+     "cer": 0.018421052631578946,
+     "seconds": 455.22,
+     "decode_steps": 449
+    },
+    "real_de-degraded-freiligrath-46.jpg": {
+     "edits": 102,
+     "digit_edits": 0,
+     "text_sha256": "ead8d0f326516cb542e148e94eb635affe448ffaaa46845f62cd54434a091280",
+     "cer": 0.21030927835051547,
+     "seconds": 412.0,
+     "decode_steps": 184
+    },
+    "real_en-form-economic-journal-67.jpg": {
+     "edits": 170,
+     "digit_edits": 2,
+     "text_sha256": "a260b0b7277fe8e1b93efe712a6bbb2de4cba5c846efd1ed6fee134872bfb012",
+     "cer": 0.0780532598714417,
+     "seconds": 693.04,
+     "decode_steps": 777,
+     "heading_labels_in_order": true,
+     "empty_headings": [
+      "A.",
+      "B.",
+      "C.",
+      "D."
+     ],
+     "form_numbers": {
+      "page": "47",
+      "relationship": "8",
+      "disability": "28"
+     }
+    },
+    "table.png": {
+     "edits": 1,
+     "digit_edits": 0,
+     "text_sha256": "1bcceabab3689ed1a727c5e9c84d1dcf5f3b00d6877d5ad3538e35e32c6f9eb7",
+     "cer": 0.002188183807439825,
+     "seconds": 584.96,
+     "decode_steps": 323
+    }
+   }
+  },
+  "granite-vision-3.3-2b-q8_0-vis-f16": {
+   "commit": "8056c7412f49f807c0e7ad35bb9c78b9c40c5578",
+   "revision": "1f751fe8a902bf6dd632ed967cfc80dd9114e7f5",
+   "mean_cer": 0.08053341202206835,
+   "pages": {
+    "de_prose.png": {
+     "edits": 0,
+     "digit_edits": 0,
+     "text_sha256": "ff183c4fd70f7f5d8d05cb4359f5b0f575c0398282a6ec0728be60e3248d1767",
+     "cer": 0.0,
+     "seconds": 540.94,
+     "decode_steps": 372
+    },
+    "en_prose.png": {
+     "edits": 0,
+     "digit_edits": 0,
+     "text_sha256": "96b8a745da7da83603ad80e0fc751450f28f79dbff9c3ed6c9b147ac135a5f35",
+     "cer": 0.0,
+     "seconds": 481.63,
+     "decode_steps": 192
+    },
+    "real_de-antiqua-kafka-schloss-211.jpg": {
+     "edits": 21,
+     "digit_edits": 0,
+     "text_sha256": "579e0c7528882e53445cfe59d6d77ecc78fc865d8dc1c1ae1cc501f1ec2a16df",
+     "cer": 0.018421052631578946,
+     "seconds": 702.46,
+     "decode_steps": 449
+    },
+    "real_de-degraded-freiligrath-46.jpg": {
+     "edits": 213,
+     "digit_edits": 0,
+     "text_sha256": "eb2094a4584c1e952ca467a244f8ae7726248d6e521911793d2b3840504090ee",
+     "cer": 0.43917525773195876,
+     "seconds": 617.3,
+     "decode_steps": 174
+    },
+    "real_en-form-economic-journal-67.jpg": {
+     "edits": 51,
+     "digit_edits": 4,
+     "text_sha256": "678c5a35d9bc6ce31ec44b0303a343c9c3cd1eaa411d23769c92eba944fc263e",
+     "cer": 0.023415977961432508,
+     "seconds": 744.58,
+     "decode_steps": 790,
+     "heading_labels_in_order": true,
+     "empty_headings": [],
+     "form_numbers": {
+      "page": null,
+      "relationship": "8",
+      "disability": "28"
+     }
+    },
+    "table.png": {
+     "edits": 1,
+     "digit_edits": 0,
+     "text_sha256": "1bcceabab3689ed1a727c5e9c84d1dcf5f3b00d6877d5ad3538e35e32c6f9eb7",
+     "cer": 0.002188183807439825,
+     "seconds": 628.19,
+     "decode_steps": 323
+    }
+   }
+  }
+ }
+}

@@ -5,9 +5,11 @@
 ## Hosted OCR CPU sweep (21 December 2026)
 
 [Published precision variants](docs/ocr-portfolio-status.md#published-precision-variants)
-are pinned in the registry. Run the full six-page panel with the new
-Granite Q8 default and investigate mixed Q4_K decoder block 39. Preserve
-the strict stage threshold and check the form digits separately.
+are pinned in the registry. [Granite Q8](docs/ocr-portfolio-status.md#published-granite-q8-page-replay)
+averaged 8.05% CER, including 43.92% on degraded print. Compare the
+original Python decode on that page and the census form. All three CPU
+profiles misread labels 3 and 23. Inspect the first divergent logits and
+mixed Q4_K decoder block 39 before attributing these errors to precision.
 
 [OvisOCR3 at the original paper geometry](docs/ovisocr3-parity.md#full-resolution-space-paper)
 matched 1,679 IDs through EOS and 39/40 intermediate checks. Investigate
