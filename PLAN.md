@@ -2,7 +2,7 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
-## Windows RTX A1000 OCR verification (20 December 2026)
+## Windows RTX A1000 OCR verification (20-21 December 2026)
 
 ### Original-reference replays and regression coverage
 
@@ -46,7 +46,39 @@ on the two-column input. The [original Markdown run](https://github.com/CrispStr
 completed both authored cases at EOS 248046. Columns have 40.65% CER from
 reading order. Structure has 32.52% strict CER and 0% content CER ignoring
 only the table border. Heading, table header roles and figure coordinates
-still differ. Native Markdown replay and per-position logits remain open.
+still differ. The [paired native Markdown replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669847394)
+reproduced both archived original captures byte for byte. F16 native and
+Transformers F32 matched all prompt IDs, modality IDs, pixels, grids,
+decoded text, generated IDs and EOS. Over 65 column and 125 structure steps
+the minimum logit cosines were 0.99999999991 and 0.99999999591, with maximum
+absolute errors 0.000186 and 0.01012 or less. All argmax IDs agreed.
+The reading-order and structure problems are shared by both implementations.
+The Markdown executable is test-only. Full document qualification remains open.
+
+### Hosted fox reference checks (21 December 2026)
+
+* [InternVL2-1B](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669433168)
+  matched the upstream chat model on all 17 completion IDs including EOS
+  for both F16 and Q4_K with both GELU variants. Against the 163 original
+  stages, F16 with `CRISPEMBED_INTERNVL2_GELU_ERF=1` cleared the 0.995
+  cosine floor throughout (maximum absolute error 0.006001). F16 tanh
+  missed 45 stages, Q4_K erf missed 104 and Q4_K tanh missed 105.
+  The separate 54-tensor synthetic gradient test failed on Q4_K.
+  Its NumPy tanh approximation is a different reference from upstream chat.
+* [Qwen2.5-VL-3B](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669436634)
+  used original BF16 patches and prompt IDs for a non-commercial research
+  replay. Q4_K generated a newline before over where Transformers generated
+  a space. Both reached EOS 151645. Supplying the original merger output
+  yielded the same native IDs. 18 of 35 comparisons fell below 0.995,
+  starting at vision layer 14. The minimum was 0.786029 at layer 23 and
+  the merger scored 0.939042. The original job exit tracked completion.
+  The updated driver also checks stage coverage, thresholds and IDs.
+* [PaddleOCR-VL 0.9B](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669434820)
+  dropped 12345 on published Q8_0 (12% CER). Interpolated positions
+  recovered the original completion. Upstream preprocessing also reduced
+  maximum pixel error from 2 to 0. The legacy tokenizer added two unwanted
+  spaces before User and OCR. The 55-tensor reference was captured, but
+  the published GGUF lacks the source revision required for stage checks.
 
 ### Follow-up on the same device
 
@@ -112,7 +144,10 @@ On the candidate,
 completed in 55.52 s with CPU detection and fused Vulkan0 recognition.
 Stdout matched the candidate CPU run byte for byte, including the missing
 header. The CLI exited successfully but the quality check failed.
-CrispSorter consumption of the candidate remains unverified.
+[CrispSorter real-model journal CI](https://github.com/CrispStrobe/CrispSorter/actions/runs/50670854186)
+passed complete, partial and replayed TIFF checks using the isolated Linux
+Paddle worker with candidate `b8ba93a0e`. Windows desktop consumption
+and the resident text-worker journal remain separate checks.
 
 ### Earlier checks
 

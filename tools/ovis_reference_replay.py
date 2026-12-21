@@ -115,12 +115,47 @@ def replay(archives, captures):
     return report
 
 
+def native_markdown(path):
+    """Check a paired hosted report against the independently pinned original IDs."""
+    summary = {}
+    with zipfile.ZipFile(path) as archive:
+        cases = json.loads(archive.read("comparison.json"))
+        if set(cases) != set(CAPTURES):
+            raise ValueError("Unexpected Markdown cases")
+        for key, sha in CAPTURES.items():
+            raw = archive.read(f"ovisocr3-markdown-hf-smoke/{key}/capture.json")
+            if hashlib.sha256(raw).hexdigest() != sha:
+                raise ValueError(f"{key}: original Markdown drift")
+            row, gold = cases[key], json.loads(raw)
+            if row["native"] != gold or not row["exact"]:
+                raise ValueError(f"{key}: Markdown generation drift")
+            inputs = row["inputs"]
+            if (set(inputs) != FIELDS - {"attention_mask"}
+                    or any(v["count"] <= 0 or v["max_abs"] != 0 for v in inputs.values())):
+                raise ValueError(f"{key}: Markdown input drift")
+            steps, ids = row["matched_prefix_logits"], gold["token_ids"]
+            if len(steps) != len(ids):
+                raise ValueError(f"{key}: incomplete logit trace")
+            for i, (step, token) in enumerate(zip(steps, ids)):
+                values = [step[k] for k in ("hf_norm", "native_norm", "cosine", "max_abs", "rms")]
+                if (step["step"] != i or step["count"] != 248320 or not np.isfinite(values).all()
+                        or any(step[k] != token for k in ("hf_id", "native_id", "hf_argmax", "native_argmax"))):
+                    raise ValueError(f"{key}: invalid logit evidence at step {i}")
+            summary[key] = {"tokens": len(ids), "stop_id": ids[-1],
+                            "min_cosine": min(x["cosine"] for x in steps),
+                            "max_abs": max(x["max_abs"] for x in steps)}
+    return summary
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archives", type=Path)
     parser.add_argument("captures", type=Path)
+    parser.add_argument("--native-markdown", type=Path, help="Paired hosted comparison ZIP")
     args = parser.parse_args()
     result = replay(args.archives, args.captures)
+    if args.native_markdown:
+        result["native_markdown"] = native_markdown(args.native_markdown)
     print(json.dumps(result, indent=2, allow_nan=False))
     if any(row["first_different_id_index"] is not None or not row["text_exact"] or not row["stop_exact"]
            for model in result["plain_ocr"].values() for row in model["cases"].values()):

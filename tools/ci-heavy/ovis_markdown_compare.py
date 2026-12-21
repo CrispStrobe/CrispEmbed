@@ -9,6 +9,7 @@ import numpy as np
 from ocr_reference_recovery import ROOT, WORK, BUILD, OUT, PY, digest, run
 import ovisocr3_markdown_hf_smoke as hf
 import ovisocr3_quality_f16 as quality
+from ovis_reference_replay import CAPTURES
 
 
 def metrics(a, b):
@@ -22,6 +23,8 @@ def metrics(a, b):
 
 
 def compare(case, original, scratch, log):
+    if digest(original / "capture.json") != CAPTURES[case["id"]]:
+        raise ValueError("Original Markdown capture drift")
     gold = json.loads((original / "capture.json").read_text())
     row = quality.parse_native_result(log, dict(case, cap=hf.TOKEN_LIMIT, png_sha256=case["image_sha256"]))
     capture = dict(image_sha256=case["image_sha256"], rgb_sha256=row["rgb_sha256"],

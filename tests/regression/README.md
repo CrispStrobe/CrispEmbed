@@ -243,3 +243,12 @@ plain OCR from the paired F16 reports. The separate Markdown scores retain
 strict parsing alongside a diagnostic view that ignores only an opening
 table tag's sole border attribute with value 1. Matching token IDs can
 include shared truncation. Inspect both stop IDs and quality metrics.
+
+To include the [paired Markdown artifact](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669847394/artifacts/17389882109),
+append `--native-markdown path/to/artifact.zip` to the command above.
+The replay checks the original capture hashes, native input errors,
+all generated IDs, text, stops and all 190 reported logit argmax pairs.
+It reads the numerical report from the ZIP. Rebuilding the raw scores
+requires the [hosted comparison](../../tools/ci-heavy/ovis_markdown_compare.py)
+with the pinned original software and model. The isolated test executable
+writes raw traces to its working directory, so run each case separately.
