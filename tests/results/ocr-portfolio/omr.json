@@ -1,0 +1,1429 @@
+{
+ "flova-attention": {
+  "counts": {
+   "PASS": 8,
+   "FAIL": 2
+  },
+  "first_failure": "enc_stage3",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999773,
+    "max_abs": 0.0946
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 0.999781,
+    "max_abs": 0.0652
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 0.999507,
+    "max_abs": 1.28
+   },
+   "enc_stage3": {
+    "status": "FAIL",
+    "cos": 0.994384,
+    "max_abs": 0.9
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": 0.994384,
+    "max_abs": 0.9
+   },
+   "dec_block0": {
+    "status": "PASS",
+    "cos": 0.99999,
+    "max_abs": 0.117
+   },
+   "dec_block1": {
+    "status": "PASS",
+    "cos": 0.999981,
+    "max_abs": 0.168
+   },
+   "dec_block2": {
+    "status": "PASS",
+    "cos": 0.999956,
+    "max_abs": 0.238
+   },
+   "dec_block3": {
+    "status": "PASS",
+    "cos": 0.99997,
+    "max_abs": 1.19
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999952,
+    "max_abs": 0.243
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 231645024,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "flova-early": {
+  "counts": {
+   "PASS": 7,
+   "FAIL": 3
+  },
+  "first_failure": "enc_stage2",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 5.72e-06
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 4.53e-06
+   },
+   "enc_stage2": {
+    "status": "FAIL",
+    "cos": 0.992907,
+    "max_abs": 1.27
+   },
+   "enc_stage3": {
+    "status": "FAIL",
+    "cos": 0.956509,
+    "max_abs": 0.787
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": 0.956509,
+    "max_abs": 0.787
+   },
+   "dec_block0": {
+    "status": "PASS",
+    "cos": 0.999992,
+    "max_abs": 0.0856
+   },
+   "dec_block1": {
+    "status": "PASS",
+    "cos": 0.999983,
+    "max_abs": 0.185
+   },
+   "dec_block2": {
+    "status": "PASS",
+    "cos": 0.999955,
+    "max_abs": 0.352
+   },
+   "dec_block3": {
+    "status": "PASS",
+    "cos": 0.999976,
+    "max_abs": 0.95
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999957,
+    "max_abs": 0.263
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 167663200,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "flova-encoder": {
+  "counts": {
+   "PASS": 10
+  },
+  "first_failure": null,
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 5.72e-06
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 4.53e-06
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 5.53e-05
+   },
+   "enc_stage3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 8.01e-05
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 8.01e-05
+   },
+   "dec_block0": {
+    "status": "PASS",
+    "cos": 0.999994,
+    "max_abs": 0.0751
+   },
+   "dec_block1": {
+    "status": "PASS",
+    "cos": 0.99999,
+    "max_abs": 0.117
+   },
+   "dec_block2": {
+    "status": "PASS",
+    "cos": 0.999979,
+    "max_abs": 0.252
+   },
+   "dec_block3": {
+    "status": "PASS",
+    "cos": 0.999992,
+    "max_abs": 0.529
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999982,
+    "max_abs": 0.138
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 371023712,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "flova-f32": {
+  "counts": {
+   "PASS": 10
+  },
+  "first_failure": null,
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 5.72e-06
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 4.53e-06
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 5.53e-05
+   },
+   "enc_stage3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 8.01e-05
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 8.01e-05
+   },
+   "dec_block0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 1.91e-05
+   },
+   "dec_block1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 3.05e-05
+   },
+   "dec_block2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 7.63e-05
+   },
+   "dec_block3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000284
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 5.34e-05
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 573233440,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "flova-ffn": {
+  "counts": {
+   "PASS": 8,
+   "FAIL": 2
+  },
+  "first_failure": "enc_stage3",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999951,
+    "max_abs": 0.0398
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 0.999945,
+    "max_abs": 0.0294
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 0.999825,
+    "max_abs": 0.689
+   },
+   "enc_stage3": {
+    "status": "FAIL",
+    "cos": 0.997707,
+    "max_abs": 0.575
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": 0.997707,
+    "max_abs": 0.575
+   },
+   "dec_block0": {
+    "status": "PASS",
+    "cos": 0.999994,
+    "max_abs": 0.09
+   },
+   "dec_block1": {
+    "status": "PASS",
+    "cos": 0.999988,
+    "max_abs": 0.185
+   },
+   "dec_block2": {
+    "status": "PASS",
+    "cos": 0.999972,
+    "max_abs": 0.247
+   },
+   "dec_block3": {
+    "status": "PASS",
+    "cos": 0.999974,
+    "max_abs": 0.654
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.99998,
+    "max_abs": 0.244
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 301266528,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "flova-late": {
+  "counts": {
+   "PASS": 8,
+   "FAIL": 2
+  },
+  "first_failure": "enc_stage3",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999754,
+    "max_abs": 0.0719
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 0.99975,
+    "max_abs": 0.076
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 0.999791,
+    "max_abs": 0.912
+   },
+   "enc_stage3": {
+    "status": "FAIL",
+    "cos": 0.99325,
+    "max_abs": 0.569
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": 0.99325,
+    "max_abs": 0.569
+   },
+   "dec_block0": {
+    "status": "PASS",
+    "cos": 0.999994,
+    "max_abs": 0.0756
+   },
+   "dec_block1": {
+    "status": "PASS",
+    "cos": 0.999987,
+    "max_abs": 0.157
+   },
+   "dec_block2": {
+    "status": "PASS",
+    "cos": 0.999975,
+    "max_abs": 0.259
+   },
+   "dec_block3": {
+    "status": "PASS",
+    "cos": 0.99999,
+    "max_abs": 0.455
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999976,
+    "max_abs": 0.15
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 365248352,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "flova-q4_k": {
+  "counts": {
+   "FAIL": 10
+  },
+  "first_failure": "enc_stage0",
+  "stages": {
+   "enc_stage0": {
+    "status": "FAIL",
+    "cos": 0.983117,
+    "max_abs": 0.443
+   },
+   "enc_stage1": {
+    "status": "FAIL",
+    "cos": 0.990064,
+    "max_abs": 0.465
+   },
+   "enc_stage2": {
+    "status": "FAIL",
+    "cos": 0.945734,
+    "max_abs": 28.9
+   },
+   "enc_stage3": {
+    "status": "FAIL",
+    "cos": 0.475926,
+    "max_abs": 25.0
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": 0.475926,
+    "max_abs": 25.0
+   },
+   "dec_block0": {
+    "status": "FAIL",
+    "cos": 0.99852,
+    "max_abs": 1.93
+   },
+   "dec_block1": {
+    "status": "FAIL",
+    "cos": 0.997754,
+    "max_abs": 4.87
+   },
+   "dec_block2": {
+    "status": "FAIL",
+    "cos": 0.994406,
+    "max_abs": 5.85
+   },
+   "dec_block3": {
+    "status": "FAIL",
+    "cos": 0.998064,
+    "max_abs": 12.1
+   },
+   "logits": {
+    "status": "FAIL",
+    "cos": 0.995749,
+    "max_abs": 2.38
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 92735840,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "flova-q8_0": {
+  "counts": {
+   "PASS": 7,
+   "FAIL": 3
+  },
+  "first_failure": "enc_stage2",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999754,
+    "max_abs": 0.0719
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 0.99975,
+    "max_abs": 0.076
+   },
+   "enc_stage2": {
+    "status": "FAIL",
+    "cos": 0.996943,
+    "max_abs": 1.59
+   },
+   "enc_stage3": {
+    "status": "FAIL",
+    "cos": 0.981329,
+    "max_abs": 1.14
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": 0.981329,
+    "max_abs": 1.14
+   },
+   "dec_block0": {
+    "status": "PASS",
+    "cos": 0.999992,
+    "max_abs": 0.114
+   },
+   "dec_block1": {
+    "status": "PASS",
+    "cos": 0.999983,
+    "max_abs": 0.218
+   },
+   "dec_block2": {
+    "status": "PASS",
+    "cos": 0.999952,
+    "max_abs": 0.277
+   },
+   "dec_block3": {
+    "status": "PASS",
+    "cos": 0.99996,
+    "max_abs": 0.966
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999959,
+    "max_abs": 0.266
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 161887840,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "flova-stage2": {
+  "counts": {
+   "PASS": 8,
+   "FAIL": 2
+  },
+  "first_failure": "enc_stage3",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999754,
+    "max_abs": 0.0719
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 0.99975,
+    "max_abs": 0.076
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 0.999791,
+    "max_abs": 0.912
+   },
+   "enc_stage3": {
+    "status": "FAIL",
+    "cos": 0.991795,
+    "max_abs": 0.709
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": 0.991795,
+    "max_abs": 0.709
+   },
+   "dec_block0": {
+    "status": "PASS",
+    "cos": 0.999992,
+    "max_abs": 0.0759
+   },
+   "dec_block1": {
+    "status": "PASS",
+    "cos": 0.999979,
+    "max_abs": 0.146
+   },
+   "dec_block2": {
+    "status": "PASS",
+    "cos": 0.99995,
+    "max_abs": 0.192
+   },
+   "dec_block3": {
+    "status": "PASS",
+    "cos": 0.999986,
+    "max_abs": 0.541
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999976,
+    "max_abs": 0.236
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 291255904,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "flova-stage3": {
+  "counts": {
+   "PASS": 7,
+   "FAIL": 3
+  },
+  "first_failure": "enc_stage2",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999754,
+    "max_abs": 0.0719
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 0.99975,
+    "max_abs": 0.076
+   },
+   "enc_stage2": {
+    "status": "FAIL",
+    "cos": 0.996943,
+    "max_abs": 1.59
+   },
+   "enc_stage3": {
+    "status": "FAIL",
+    "cos": 0.979891,
+    "max_abs": 0.984
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": 0.979891,
+    "max_abs": 0.984
+   },
+   "dec_block0": {
+    "status": "PASS",
+    "cos": 0.999993,
+    "max_abs": 0.114
+   },
+   "dec_block1": {
+    "status": "PASS",
+    "cos": 0.999987,
+    "max_abs": 0.227
+   },
+   "dec_block2": {
+    "status": "PASS",
+    "cos": 0.99996,
+    "max_abs": 0.299
+   },
+   "dec_block3": {
+    "status": "PASS",
+    "cos": 0.999958,
+    "max_abs": 0.809
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999959,
+    "max_abs": 0.234
+   }
+  },
+  "source": "393ab4fd0583dd0e30f161de41c353a48cb5fd10",
+  "weights": "ad76c85964cc38d376d328de66835dcf1e626469",
+  "bytes": 235880288,
+  "exact": true,
+  "argmax": "40/40"
+ },
+ "smt-grandstaff-attention": {
+  "counts": {
+   "PASS": 11,
+   "FAIL": 4
+  },
+  "first_failure": "dec_layer1",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999579,
+    "max_abs": 0.272
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 18.2
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "mem_key": {
+    "status": "PASS",
+    "cos": 0.999987,
+    "max_abs": 0.0216
+   },
+   "dec_tok_emb": {
+    "status": "PASS",
+    "cos": 0.999986,
+    "max_abs": 0.0154
+   },
+   "dec_layer0": {
+    "status": "PASS",
+    "cos": 0.999947,
+    "max_abs": 0.0429
+   },
+   "dec_layer1": {
+    "status": "FAIL",
+    "cos": 0.997053,
+    "max_abs": 0.143
+   },
+   "dec_layer2": {
+    "status": "FAIL",
+    "cos": 0.998555,
+    "max_abs": 0.094
+   },
+   "dec_layer3": {
+    "status": "FAIL",
+    "cos": 0.998972,
+    "max_abs": 0.062
+   },
+   "dec_layer4": {
+    "status": "FAIL",
+    "cos": 0.997359,
+    "max_abs": 0.143
+   },
+   "dec_layer5": {
+    "status": "PASS",
+    "cos": 0.999369,
+    "max_abs": 0.0705
+   },
+   "dec_layer6": {
+    "status": "PASS",
+    "cos": 0.999799,
+    "max_abs": 0.0391
+   },
+   "dec_layer7": {
+    "status": "PASS",
+    "cos": 0.999834,
+    "max_abs": 0.111
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999994,
+    "max_abs": 1.89
+   }
+  },
+  "source": "2eb5a45c29d63bdf063cd0427175f57675e7da9e",
+  "weights": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+  "bytes": 37794208,
+  "exact": true
+ },
+ "smt-grandstaff-block0": {
+  "counts": {
+   "PASS": 11,
+   "FAIL": 4
+  },
+  "first_failure": "dec_layer1",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999579,
+    "max_abs": 0.272
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 18.2
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "mem_key": {
+    "status": "PASS",
+    "cos": 0.999987,
+    "max_abs": 0.0216
+   },
+   "dec_tok_emb": {
+    "status": "PASS",
+    "cos": 0.999986,
+    "max_abs": 0.0154
+   },
+   "dec_layer0": {
+    "status": "PASS",
+    "cos": 0.999949,
+    "max_abs": 0.0244
+   },
+   "dec_layer1": {
+    "status": "FAIL",
+    "cos": 0.996491,
+    "max_abs": 0.154
+   },
+   "dec_layer2": {
+    "status": "FAIL",
+    "cos": 0.9983,
+    "max_abs": 0.102
+   },
+   "dec_layer3": {
+    "status": "FAIL",
+    "cos": 0.998775,
+    "max_abs": 0.0714
+   },
+   "dec_layer4": {
+    "status": "PASS",
+    "cos": 0.999082,
+    "max_abs": 0.0901
+   },
+   "dec_layer5": {
+    "status": "PASS",
+    "cos": 0.999508,
+    "max_abs": 0.0818
+   },
+   "dec_layer6": {
+    "status": "PASS",
+    "cos": 0.999645,
+    "max_abs": 0.0391
+   },
+   "dec_layer7": {
+    "status": "FAIL",
+    "cos": 0.998855,
+    "max_abs": 0.16
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.99999,
+    "max_abs": 2.44
+   }
+  },
+  "source": "2eb5a45c29d63bdf063cd0427175f57675e7da9e",
+  "weights": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+  "bytes": 27398560,
+  "exact": true
+ },
+ "smt-grandstaff-decoder": {
+  "counts": {
+   "PASS": 14,
+   "FAIL": 1
+  },
+  "first_failure": "dec_layer1",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999579,
+    "max_abs": 0.272
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 18.2
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "mem_key": {
+    "status": "PASS",
+    "cos": 0.999987,
+    "max_abs": 0.0216
+   },
+   "dec_tok_emb": {
+    "status": "PASS",
+    "cos": 0.999986,
+    "max_abs": 0.0154
+   },
+   "dec_layer0": {
+    "status": "PASS",
+    "cos": 0.999949,
+    "max_abs": 0.0244
+   },
+   "dec_layer1": {
+    "status": "FAIL",
+    "cos": 0.998452,
+    "max_abs": 0.0974
+   },
+   "dec_layer2": {
+    "status": "PASS",
+    "cos": 0.999207,
+    "max_abs": 0.0656
+   },
+   "dec_layer3": {
+    "status": "PASS",
+    "cos": 0.999483,
+    "max_abs": 0.0499
+   },
+   "dec_layer4": {
+    "status": "PASS",
+    "cos": 0.999649,
+    "max_abs": 0.0613
+   },
+   "dec_layer5": {
+    "status": "PASS",
+    "cos": 0.999825,
+    "max_abs": 0.0581
+   },
+   "dec_layer6": {
+    "status": "PASS",
+    "cos": 0.999932,
+    "max_abs": 0.0305
+   },
+   "dec_layer7": {
+    "status": "PASS",
+    "cos": 0.999931,
+    "max_abs": 0.0814
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999998,
+    "max_abs": 1.33
+   }
+  },
+  "source": "2eb5a45c29d63bdf063cd0427175f57675e7da9e",
+  "weights": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+  "bytes": 40874400,
+  "exact": true
+ },
+ "smt-grandstaff-embedding": {
+  "counts": {
+   "PASS": 11,
+   "FAIL": 4
+  },
+  "first_failure": "dec_layer0",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999579,
+    "max_abs": 0.272
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 18.2
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "mem_key": {
+    "status": "PASS",
+    "cos": 0.999987,
+    "max_abs": 0.0216
+   },
+   "dec_tok_emb": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 1.09e-05
+   },
+   "dec_layer0": {
+    "status": "FAIL",
+    "cos": 0.995577,
+    "max_abs": 0.283
+   },
+   "dec_layer1": {
+    "status": "FAIL",
+    "cos": 0.996565,
+    "max_abs": 0.154
+   },
+   "dec_layer2": {
+    "status": "FAIL",
+    "cos": 0.998331,
+    "max_abs": 0.102
+   },
+   "dec_layer3": {
+    "status": "FAIL",
+    "cos": 0.998788,
+    "max_abs": 0.0703
+   },
+   "dec_layer4": {
+    "status": "PASS",
+    "cos": 0.999061,
+    "max_abs": 0.0882
+   },
+   "dec_layer5": {
+    "status": "PASS",
+    "cos": 0.999581,
+    "max_abs": 0.0803
+   },
+   "dec_layer6": {
+    "status": "PASS",
+    "cos": 0.999729,
+    "max_abs": 0.0366
+   },
+   "dec_layer7": {
+    "status": "PASS",
+    "cos": 0.999052,
+    "max_abs": 0.195
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999991,
+    "max_abs": 3.37
+   }
+  },
+  "source": "2eb5a45c29d63bdf063cd0427175f57675e7da9e",
+  "weights": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+  "bytes": 40948096,
+  "exact": true
+ },
+ "smt-grandstaff-encoder": {
+  "counts": {
+   "PASS": 10,
+   "FAIL": 5
+  },
+  "first_failure": "dec_layer0",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00597
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.161
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000236
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000236
+   },
+   "mem_key": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000235
+   },
+   "dec_tok_emb": {
+    "status": "PASS",
+    "cos": 0.999986,
+    "max_abs": 0.0154
+   },
+   "dec_layer0": {
+    "status": "FAIL",
+    "cos": 0.995977,
+    "max_abs": 0.28
+   },
+   "dec_layer1": {
+    "status": "FAIL",
+    "cos": 0.996212,
+    "max_abs": 0.174
+   },
+   "dec_layer2": {
+    "status": "FAIL",
+    "cos": 0.997714,
+    "max_abs": 0.114
+   },
+   "dec_layer3": {
+    "status": "FAIL",
+    "cos": 0.998618,
+    "max_abs": 0.0742
+   },
+   "dec_layer4": {
+    "status": "FAIL",
+    "cos": 0.998979,
+    "max_abs": 0.0908
+   },
+   "dec_layer5": {
+    "status": "PASS",
+    "cos": 0.999554,
+    "max_abs": 0.0798
+   },
+   "dec_layer6": {
+    "status": "PASS",
+    "cos": 0.999687,
+    "max_abs": 0.043
+   },
+   "dec_layer7": {
+    "status": "PASS",
+    "cos": 0.999074,
+    "max_abs": 0.185
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.99999,
+    "max_abs": 3.62
+   }
+  },
+  "source": "2eb5a45c29d63bdf063cd0427175f57675e7da9e",
+  "weights": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+  "bytes": 40778144,
+  "exact": true
+ },
+ "smt-grandstaff-except-head": {
+  "counts": {
+   "PASS": 15
+  },
+  "first_failure": null,
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00597
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.161
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000236
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000236
+   },
+   "mem_key": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000235
+   },
+   "dec_tok_emb": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 1.09e-05
+   },
+   "dec_layer0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 4.31e-05
+   },
+   "dec_layer1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000247
+   },
+   "dec_layer2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000169
+   },
+   "dec_layer3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000117
+   },
+   "dec_layer4": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000537
+   },
+   "dec_layer5": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000438
+   },
+   "dec_layer6": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000172
+   },
+   "dec_layer7": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00118
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999999,
+    "max_abs": 0.718
+   }
+  },
+  "source": "2eb5a45c29d63bdf063cd0427175f57675e7da9e",
+  "weights": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+  "bytes": 71653760,
+  "exact": true
+ },
+ "smt-grandstaff-f32": {
+  "counts": {
+   "PASS": 15
+  },
+  "first_failure": null,
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00597
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.161
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000236
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000236
+   },
+   "mem_key": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000235
+   },
+   "dec_tok_emb": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 1.09e-05
+   },
+   "dec_layer0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 4.31e-05
+   },
+   "dec_layer1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000247
+   },
+   "dec_layer2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000169
+   },
+   "dec_layer3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000117
+   },
+   "dec_layer4": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000537
+   },
+   "dec_layer5": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000438
+   },
+   "dec_layer6": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000172
+   },
+   "dec_layer7": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00118
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.0194
+   }
+  },
+  "source": "2eb5a45c29d63bdf063cd0427175f57675e7da9e",
+  "weights": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+  "bytes": 87128608,
+  "exact": true
+ },
+ "smt-grandstaff-image-embed": {
+  "counts": {
+   "PASS": 10,
+   "FAIL": 5
+  },
+  "first_failure": "dec_layer0",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00597
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.161
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000236
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000236
+   },
+   "mem_key": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000235
+   },
+   "dec_tok_emb": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 1.09e-05
+   },
+   "dec_layer0": {
+    "status": "FAIL",
+    "cos": 0.995601,
+    "max_abs": 0.286
+   },
+   "dec_layer1": {
+    "status": "FAIL",
+    "cos": 0.996796,
+    "max_abs": 0.162
+   },
+   "dec_layer2": {
+    "status": "FAIL",
+    "cos": 0.998401,
+    "max_abs": 0.0974
+   },
+   "dec_layer3": {
+    "status": "FAIL",
+    "cos": 0.998883,
+    "max_abs": 0.0725
+   },
+   "dec_layer4": {
+    "status": "FAIL",
+    "cos": 0.99794,
+    "max_abs": 0.127
+   },
+   "dec_layer5": {
+    "status": "PASS",
+    "cos": 0.999506,
+    "max_abs": 0.0754
+   },
+   "dec_layer6": {
+    "status": "PASS",
+    "cos": 0.999786,
+    "max_abs": 0.0462
+   },
+   "dec_layer7": {
+    "status": "PASS",
+    "cos": 0.999049,
+    "max_abs": 0.206
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999989,
+    "max_abs": 2.72
+   }
+  },
+  "source": "2eb5a45c29d63bdf063cd0427175f57675e7da9e",
+  "weights": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+  "bytes": 56252800,
+  "exact": true
+ },
+ "smt-grandstaff-q8_0": {
+  "counts": {
+   "PASS": 10,
+   "FAIL": 5
+  },
+  "first_failure": "dec_layer0",
+  "stages": {
+   "enc_stage0": {
+    "status": "PASS",
+    "cos": 0.999579,
+    "max_abs": 0.272
+   },
+   "enc_stage1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 18.2
+   },
+   "enc_stage2": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 0.999498,
+    "max_abs": 0.0216
+   },
+   "mem_key": {
+    "status": "PASS",
+    "cos": 0.999987,
+    "max_abs": 0.0216
+   },
+   "dec_tok_emb": {
+    "status": "PASS",
+    "cos": 0.999986,
+    "max_abs": 0.0154
+   },
+   "dec_layer0": {
+    "status": "FAIL",
+    "cos": 0.996008,
+    "max_abs": 0.277
+   },
+   "dec_layer1": {
+    "status": "FAIL",
+    "cos": 0.996841,
+    "max_abs": 0.161
+   },
+   "dec_layer2": {
+    "status": "FAIL",
+    "cos": 0.998475,
+    "max_abs": 0.0972
+   },
+   "dec_layer3": {
+    "status": "FAIL",
+    "cos": 0.998872,
+    "max_abs": 0.0658
+   },
+   "dec_layer4": {
+    "status": "PASS",
+    "cos": 0.999084,
+    "max_abs": 0.0834
+   },
+   "dec_layer5": {
+    "status": "PASS",
+    "cos": 0.999602,
+    "max_abs": 0.0754
+   },
+   "dec_layer6": {
+    "status": "PASS",
+    "cos": 0.999752,
+    "max_abs": 0.0468
+   },
+   "dec_layer7": {
+    "status": "FAIL",
+    "cos": 0.998943,
+    "max_abs": 0.197
+   },
+   "logits": {
+    "status": "PASS",
+    "cos": 0.999992,
+    "max_abs": 3.35
+   }
+  },
+  "source": "2eb5a45c29d63bdf063cd0427175f57675e7da9e",
+  "weights": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+  "bytes": 25473440,
+  "exact": true
+ }
+}

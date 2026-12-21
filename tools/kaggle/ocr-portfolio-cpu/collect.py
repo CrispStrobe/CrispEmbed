@@ -1,0 +1,184 @@
+"""Reduce hosted stdout to named scores. Supply one directory per downloaded shard."""
+import argparse
+from collections import Counter
+import json
+import math
+from pathlib import Path
+import re
+
+
+def stages(log):
+    """Keep the worst repeated comparison, and record absent data independently."""
+    taps = {}
+    pending = ""
+    for line in log.splitlines():
+        if " FAIL diff " in line:
+            continue
+        anchor = re.search(r"C\+\+ stage: (\S+)", line)
+        if anchor:
+            pending = anchor[1]
+        match = re.search(r"\bcos(?:_min)?=([^\s,]+)", line)
+        if not match:
+            continue
+        label = line[:match.start()].strip()
+        label = re.sub(r"^(?:\[[^\]]+\]\s*|diff )", "", label)
+        label = re.sub(r"\s+(?:n=\d+|\(\d+x[\dx]+\))$", "", label).rstrip(":") or pending
+        if not re.fullmatch(r"[a-zA-Z0-9._:/-]+", label) or "/" in label:
+            continue
+        pending = ""
+        if not label or label.startswith(("row ", "token ")):
+            continue
+        verdict = re.search(r"\b(PASS|FAIL|SKIP)\b", line)
+        if not verdict:
+            continue
+        metrics = {}
+        for key, value in re.findall(r"(cos(?:_min|_glob(?:al)?|_mean)?|max_abs|mean_abs|rms|\|mine\||\|ref\|)=([-+.\deE]+)", line):
+            metrics[key] = float(value)
+        missing = metrics.get("|mine|") == metrics.get("|ref|") == 0 and verdict[1] == "FAIL"
+        score = float(match[1])
+        valid = math.isfinite(score) and not missing and verdict[1] != "SKIP"
+        item = {"status": verdict[1] if valid else "unavailable",
+                "cos": score if valid else None}
+        if valid:
+            item.update({k: v for k, v in metrics.items() if not k.startswith("cos") and math.isfinite(v)})
+        prior = taps.get(label)
+        if not prior or prior["cos"] is not None and (not valid or score < prior["cos"]):
+            taps[label] = item
+    return taps
+
+
+def describe(log):
+    taps = stages(log)
+    counts = dict(Counter(t["status"] for t in taps.values()))
+    first = next((name for name, row in taps.items() if row["status"] == "FAIL"), None)
+    return dict(counts=counts, first_failure=first, stages=taps)
+
+
+def controls(folder):
+    results = {}
+    metadata = {}
+    for path in folder.glob("*.json"):
+        data = json.loads(path.read_bytes())
+        if not isinstance(data, dict):
+            continue
+        if path.name == "native.json":
+            gold = json.loads((folder / "python.json").read_bytes())
+            for name, run in data.items():
+                tokens = run["tokens"]
+                expected = gold["generated"]
+                d = next((i for i, pair in enumerate(zip(tokens, expected)) if pair[0] != pair[1]),
+                         None if len(tokens) == len(expected) else min(len(tokens), len(expected)))
+                metadata[name] = dict(exact=tokens == expected, first_token_difference=d,
+                                      token_count=len(tokens), reference_count=len(expected),
+                                      source=gold["source"], weights=gold["weights"])
+                for key in ("rc", "bytes", "eos", "prompt_match", "taps", "promoted"):
+                    if key in run:
+                        metadata[name][key] = run[key]
+        elif "results" in data and "tensors" in data:
+            for name, run in data["results"].items():
+                metadata[name] = dict(source=data["source"], weights=data["weights"],
+                                      bytes=run["size"], exact=run["exact_manifest"])
+        elif path.stem.endswith("-q8_0"):
+            for name, run in data.items():
+                metadata[path.stem + "-" + name] = dict(bytes_added=run["bytes_added"],
+                                                        promoted=run["tensors"], rc=run["rc"])
+    for path in sorted(folder.glob("*.log")):
+        log = path.read_text(encoding="utf-8", errors="replace")
+        row = describe(log)
+        if not row["stages"] and path.stem not in metadata:
+            continue
+        row.update(metadata.get(path.stem, {}))
+        results[path.stem] = row
+        for line in log.splitlines():
+            if "argmax logits" in line:
+                match = re.search(r"(\d+)/(\d+)", line)
+                if match:
+                    row["argmax"] = match[0]
+    return results
+
+
+def samples(folder):
+    from rapidfuzz.distance import Levenshtein
+    results = {}
+    for path in sorted(folder.glob("*.jsonl")):
+        if path.name == "index.jsonl":
+            continue
+        for line in path.read_bytes().splitlines():
+            r = json.loads(line)
+            if "truth" not in r:
+                if "page" in r:
+                    results.setdefault(path.stem, {})[r["page"]] = {
+                        k: v for k, v in r.items() if k not in ("error", "page", "model")}
+                continue
+            text = r["text"]
+            truth = r["truth"]
+            if path.stem.startswith(("dbnet_", "parseq")):
+                text = re.sub(r"^regions=\d+\s+mean_conf=\S+[^\n]*(?:\n|$)", "", text)
+                text, truth = (" ".join(v.split()) for v in (text, truth))
+            key = r["variant"]
+            row = dict(rc=r["rc"], length=len(text), gold=len(truth),
+                       edits=Levenshtein.distance(truth, text) if not r["rc"] and text else None)
+            log = folder / f"{path.stem}-{key}.log"
+            if log.exists():
+                text_log = log.read_text(encoding="utf-8", errors="replace")
+                row.update(describe(text_log))
+                spec = re.search(r"tesseract_lstm: loaded (\[.*?\])", text_log)
+                if spec:
+                    row["network"] = spec[1]
+                row["decode_mismatch"] = "decoded output mismatch" in text_log
+            results.setdefault(path.stem, {})[key] = row
+    return results
+
+
+def summarize(directory):
+    records = {}
+    for line in (directory / "index.jsonl").read_text().splitlines():
+        row = json.loads(line)
+        name = row.pop("name")
+        log = (directory / (name + ".log")).read_text(encoding="utf-8", errors="replace")
+        meta = directory / (name + ".json")
+        if meta.exists():
+            result = json.loads(meta.read_bytes())
+            log += "\n" + result.get("raw_diff", "")
+            if "entry" in result:
+                entry = result["entry"]
+                row["model"] = entry["gguf"]["file"]
+                row["has_expected"] = entry.get("expected_text") is not None
+                if entry.get("diff"):
+                    row["diff_configured"] = True
+            if "text" in result:
+                row["output_length"] = len(result["text"])
+                if result.get("sample", "").endswith("/fox.png") and result.get("alias"):
+                    text = " ".join(result["text"].split())
+                    row["fox_exact"] = text == "The quick brown fox jumps over the lazy dog. 12345"
+                    row["has_digits"] = "12345" in text
+            for key in ["cer", "sample", "revision", "exit"]:
+                if key in result:
+                    row[key] = result[key]
+        path = directory / (name + ".types.json")
+        if path.exists():
+            types = json.loads(path.read_bytes())
+            row["storage"] = dict(Counter(types.values()))
+            row["selected"] = {k: v for k, v in types.items() if
+                               re.search(r"(?:head|patch_embed|proj\.linear_\d|merger\.fc\d|embed_tokens|llm\.embed|output)\.weight$", k)}
+        if "requires acceptance" in log or "restricted licence" in log:
+            row["blocked"] = "license"
+        if "SKIP diff-harness" in log:
+            row["blocked"] = "reference"
+        if "TypeError: string indices" in log:
+            row["blocked"] = "detector schema"
+        if "No vision tensors" in log and "LLM decoder test" not in log:
+            row["blocked"] = "unsupported reference"
+        row.update(describe(log))
+        records[name] = row
+    return records
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--mode", choices=["controls", "samples", "summarize"], default="summarize")
+    args = parser.parse_args()
+    reduce = {"controls": controls, "samples": samples, "summarize": summarize}[args.mode]
+    args.output.write_text(json.dumps(reduce(args.folder), indent=1, allow_nan=False) + "\n")

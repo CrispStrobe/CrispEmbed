@@ -84,12 +84,15 @@ if SHARD == "precision":
     CASES = list(PROBES)
 elif SHARD == "pages":
     CASES = list(PANEL)
-elif SHARD == "recheck":
+elif SHARD in ("recheck", "consent"):
     REV = "c955dcdfdceb1915b237cb6dcf0b3a08dcbd2411"
     CASES = ["tesseract-lstm", "tesseract-lstm-deu", "transcoda", "posformer", "posformer-live",
              "got-ocr2", "parseq", "hmer-live", "ppformulanet-l-q4-live", "ppocrv6-tiny",
              "ppocrv6-small", "ppocrv6-medium", "jina-ocr-v1"]
     CASES += [n for n in PROBES if n.startswith(("got-ocr2-", "PP-OCRv6_"))]
+    if SHARD == "consent":
+        CASES = [n for n in CASES if n.startswith(("got-ocr2", "posformer", "transcoda", "jina-"))]
+        SHARD = "recheck"
 
 LINES = {
     "eng": "The quick brown fox", "deu": "Grüße aus München", "fra": "École française",
@@ -98,10 +101,21 @@ LINES = {
     "chi_sim": "今天天气很好", "jpn": "日本語の文章", "kor": "안녕하세요",
 }
 
+LINE_CONTROL = SHARD == "recoder"
+FAST = SHARD == "fast"
+if LINE_CONTROL or FAST:
+    SHARD = "lines"
 if SHARD == "lines":
     REV = "afb24ab4d60944d2213f0e14ae6013ce0ffe2950"
     CASES = list(LINES) + ["dbnet_trocr", "parseq", "parseq-tiny"]
     CASES += [n for n in PROBES if "_det-" in n]
+    if LINE_CONTROL:
+        REV = "ccf319d4437b0fa4c00b983b1fb611ec7b6026ea"
+        CASES = list(LINES)
+    if FAST:
+        REV = "6c9bf8f39c12939d85de65c73f5affe9a4a333dd"
+        CASES = ["pix2struct-base", "pix2struct-textcaps", *LINES, "parseq", "hmer-live",
+                 "ppformulanet-l-q4-live", "paddleocr-vl", "texo-distill"]
 
 # Leave empty unless the operator has accepted the specific terms for this replay.
 ACCEPTED = {}
@@ -189,6 +203,13 @@ if SHARD == "aliases":
              "ppocrv6-medium", "smoldocling", "granite-vision", *ALIASES]
 
 
+if SHARD == "extended":
+    REV = "ccf319d4437b0fa4c00b983b1fb611ec7b6026ea"
+    CASES = """surya-det pplcnet-textline-ori oxr-1.0-dfine-layout teleocr-f16 teleocr-q8_0
+    teleocr-q4_k-m teleocr-q4_k-mix oxr-1.0-f16 oxr-1.0-q8_0 oxr-1.0-q4_k-head
+    nanonets-ocr-s lfm2-vl jina-ocr-v1""".split()
+
+
 def alias_probe(name, scratch):
     import gguf
     from huggingface_hub import hf_hub_download
@@ -200,9 +221,28 @@ def alias_probe(name, scratch):
     image = {"smt-fp": "page_transcoda.png", "german-ocr-3.1": "cc0/german_official_print.jpg",
              "qari-ocr": "cc0/arabic_printed_line.png"}.get(name, "fox.png")
     sample = "tests/regression/images/" + image
+    if name == "surya-det":
+        return sp.call(["build/test-surya-det", path, sample])
+    if name == "pplcnet-textline-ori":
+        return sp.call(["build/test-pplcnet-orientation", path, sample],
+                       env=dict(os.environ, PPLCNET_ORIENTATION_GRAPH_PARITY="1"))
+    if name.startswith("oxr-"):
+        os.environ.update(CRISPEMBED_OXR="1", CRISPEMBED_OXR_FORCE_CPU="1")
+        if name.endswith("-layout"):
+            return sp.call(["build/test-oxr-dfine-diff", "--model", path, "--image", sample,
+                            "--repeat", "2", "--threads", "4"])
     args = ["-m", path, "--ocr", sample, "--ocr-max-tokens", "512"]
     engine = None
-    if name.startswith("pix2struct"):
+    if name.startswith("teleocr-"):
+        os.environ["CRISPEMBED_TELEOCR"] = "1"
+        engine = "teleocr"
+    elif name.startswith("oxr-"):
+        engine = "oxr"
+    elif name == "lfm2-vl":
+        hf_hub_download(entry["repo"], "mmproj-LFM2.5-VL-3B-F16.gguf",
+                        revision=entry["revision"], cache_dir=scratch)
+        engine = name
+    elif name.startswith("pix2struct"):
         args = ["-m", path, "--pix2struct", sample]
     elif name.startswith("mineru"):
         engine = "mineru25-pro"
@@ -222,6 +262,17 @@ def alias_probe(name, scratch):
     if engine:
         args = ["--ocr-pipeline", sample, "--ocr-engine", engine, "--ocr-rec", path,
                 "--ocr-max-tokens", "512", "--json"]
+    if FAST and name.startswith("pix2struct"):
+        from PIL import Image
+        os.environ["CRISPEMBED_PIX2STRUCT_BENCH"] = "1"
+        for mode in ["RGB", "RGBA", "L"]:
+            pic = Path(scratch) / f"{mode}.png"
+            Image.open(sample).convert(mode).save(pic)
+            for dec in ("0", "1"):
+                r = sp.run(["build/crispembed", "-m", path, "--pix2struct", pic, "-t", "4",
+                            "--pix2struct-max-tokens", "16"], capture_output=True, text=True,
+                           errors="replace", env=dict(os.environ, CRISPEMBED_PIX2STRUCT_GGML_DECODE=dec))
+                print(mode, dec, r.returncode, r.stdout[:80], r.stderr[-1600:], flush=True)
     proc = sp.run(["build/crispembed", *args, "-t", "4"], stdout=sp.PIPE, text=True, errors="replace")
     text = proc.stdout.strip()
     if engine and text:
@@ -242,9 +293,12 @@ def line_cases(name, scratch):
     def get(repo, file, revision):
         return hf_hub_download("cstr/" + repo, file, revision=revision, cache_dir=scratch)
 
-    def cli(cmd, truth, variant):
-        r = sp.run(["build/crispembed", *cmd, "-t", "4"], text=True, errors="replace", capture_output=True)
+    def cli(cmd, truth, variant, **env):
+        r = sp.run(["build/crispembed", *cmd, "-t", "4"], text=True, errors="replace",
+                   capture_output=True, env=dict(os.environ, **env))
         text = r.stdout.strip()
+        if "--ocr-pipeline" in cmd and text.startswith("regions="):
+            text = " ".join(text.partition("\n")[2].split())
         row = dict(name=name, variant=variant, rc=r.returncode, truth=truth, text=text,
                    distance=Levenshtein.distance(truth, text), error=r.stderr[-350:] if not text else None)
         with (OUT / (name + ".jsonl")).open("a") as summary:
@@ -268,7 +322,10 @@ def line_cases(name, scratch):
 
     src = "e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
     trained = Path(scratch) / (name + ".traineddata")
-    urllib.request.urlretrieve(f"https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/{src}/{trained.name}",
+    dataset = "tessdata_best"
+    if FAST:
+        dataset, src = "tessdata_fast", "87416418657359cb625c412a48b6e1d6d41c29bd"
+    urllib.request.urlretrieve(f"https://raw.githubusercontent.com/tesseract-ocr/{dataset}/{src}/{trained.name}",
                                trained)
     print("traineddata", hashlib.sha256(trained.read_bytes()).hexdigest())
     face = {"ara": "Noto Sans Arabic", "jpn": "Noto Sans CJK JP", "chi_sim": "Noto Sans CJK SC",
@@ -298,22 +355,99 @@ def line_cases(name, scratch):
                 code = sp.call(["build/test-tesseract-lstm-diff", model, ref, image], stdout=log, stderr=sp.STDOUT)
                 print(q, "diff", code)
         cli(["-m", model, "--ocr", image], text, q)
+        if LINE_CONTROL:
+            cli(["-m", model, "--ocr", image], text, q + "-order", CRISPEMBED_TESSERACT_ARABIC_ORDER="1")
+            cli(["-m", model, "--ocr", image], text, q + "-beam", CRISPEMBED_TESSERACT_RECODE_BEAM_WIDTH="8")
     return bake or conv
 
 
+if SHARD == "mixed":
+    REV = "9c85a16e1184ca6ed7dc38374eb61ac7340ea481"
+    CASES = ["trocr-small-printed-q8_0", "qari-ocr-2b-q8_0", "granite-vision-3.3-2b-q8_0",
+             "h2ovl-mississippi-2b-q8_0"]
+
+
+def mixed(name, scratch):
+    """Replace selected Q8 matrices with the corresponding original F16 weights."""
+    import gguf
+    import re
+    from huggingface_hub import hf_hub_download
+    p = PROBES[name]
+    params = dict(repo_id=p["repo"], revision=p["revision"], cache_dir=scratch)
+    base = hf_hub_download(filename=p["file"], **params)
+    full = hf_hub_download(filename=p["file"].replace("q8_0", "f16"), **params)
+    ref = hf_hub_download(filename=p["reference"], **params)
+    source = {t.name: t for t in gguf.GGUFReader(full).tensors}
+    reader = gguf.GGUFReader(base)
+    output = Path(scratch) / "mixed.gguf"
+    patterns = {
+        "trocr": {"position": r"enc\.embeddings", "attention": r"enc\..*attention",
+                  "early": r"enc\.encoder\.layer\.[0-5]\.", "all-vision": r"enc\."},
+        "qari": {"attn": r"v\..*attn", "ffn": r"v\..*ffn", "late": r"v\.blk\.(2[4-9]|3[01])\.",
+                 "last": r"v\.blk\.31\.", "all-vision": r"v\."},
+        "granite": {"attn": r"vis\..*attn", "ffn": r"vis\..*ffn", "late": r"vis\.layer\.2[0-6]\.",
+                    "all-vision": r"vis\.", "all-image": r"(?!llm\.)"},
+        "h2ovl": {"head": r"l\.lm_head", "embed": r"l\.embed_tokens", "first": r"l\.blk\.[0-3]\.",
+                  "attention": r"l\..*attn"},
+    }
+    settings = next(v for k, v in patterns.items() if name.startswith(k))
+    summary = {}
+    for label, pattern in settings.items():
+        writer = gguf.GGUFWriter(output, arch=reader.fields["general.architecture"].contents())
+        for field in reader.fields.values():
+            if field.name.startswith("GGUF.") or field.name == "general.architecture":
+                continue
+            kind = field.types[0]
+            sub = field.types[-1] if kind == gguf.GGUFValueType.ARRAY else None
+            writer.add_key_value(field.name, field.contents(), kind, sub_type=sub)
+        replaced = []
+        for t in reader.tensors:
+            if re.match(pattern, t.name) and t.tensor_type.name == "Q8_0":
+                replaced.append(t.name)
+                t = source[t.name]
+                assert t.tensor_type.name in ("F16", "F32")
+            writer.add_tensor(t.name, t.data, raw_dtype=t.tensor_type)
+        writer.write_header_to_file()
+        writer.write_kv_data_to_file()
+        writer.write_tensors_to_file()
+        writer.close()
+        if not replaced:
+            continue
+        cmd = ["build/" + p["target"], output, ref]
+        if name.startswith("trocr"):
+            os.environ["MATH_OCR_DIFF_REF"] = ref
+            enc = next(x for x in gguf.GGUFReader(ref).tensors if x.name == "enc_output")
+            cmd[-1] = str(Path(scratch) / "encoder.bin")
+            enc.data.astype("float32").tofile(cmd[-1])
+        with (OUT / f"{name}-{label}.log").open("w") as log:
+            rc = sp.call(cmd, stdout=log, stderr=sp.STDOUT)
+        summary[label] = dict(tensors=replaced, rc=rc, bytes_added=output.stat().st_size - Path(base).stat().st_size)
+        (OUT / (name + ".json")).write_text(json.dumps(summary))
+    return int(not summary)
+
+
 def worker(name, scratch):
+    if SHARD == "mixed":
+        return mixed(name, scratch)
     if SHARD == "aliases" and name in ALIASES:
         return alias_probe(name, scratch)
-    if SHARD == "lines":
+    if FAST and name.startswith("pix2struct"):
+        return alias_probe(name, scratch)
+    if SHARD == "lines" and (not FAST or name in LINES):
         if name in PROBES:
             os.environ["CRISPEMBED_PPOCRV6_DET_GRAPH_COMPARE"] = "1"
             return precision(name, scratch)
         return line_cases(name, scratch)
     if name in ACCEPTED:
-        load_flags = {"tongyi-qianwen-research": "CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE",
+        load_flags = {"qwen-research": "CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE",
+                      "lfm1.0": "CRISPEMBED_ACCEPT_LFM_LICENSE",
+                      "oxr": "CRISPEMBED_ACCEPT_OXR_LICENSE",
+                      "tongyi-qianwen-research": "CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE",
                       "cc-by-nc-4.0": "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE",
                       "cc-by-nc-sa-3.0": "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE"}
         os.environ[load_flags[ACCEPTED[name]]] = "1"
+    if SHARD == "extended":
+        return alias_probe(name, scratch)
     if name in PROBES:
         return precision(name, scratch)
     if SHARD == "pages":
@@ -398,12 +532,14 @@ def main():
             run(["apt-get", "install", "-y", "fontconfig", "fonts-noto-core", "fonts-noto-cjk", "tesseract-ocr"])
     entries = json.loads(Path("tests/regression/manifest.json").read_bytes())["models"]
     targets = {x["diff"]["binary"] for x in entries if x["name"] in CASES and x.get("diff")}
-    if SHARD == "precision":
+    if SHARD in ("precision", "mixed"):
         targets = {PROBES[x]["target"] for x in CASES}
+    elif SHARD == "extended":
+        targets = {"test-surya-det", "test-pplcnet-orientation", "test-oxr-dfine-diff"}
     elif SHARD == "pages":
         targets = set()
     elif SHARD == "lines":
-        targets = {"test-tesseract-lstm-diff", "test-ppocrv6-det-diff"}
+        targets.update({"test-tesseract-lstm-diff", "test-ppocrv6-det-diff"})
     elif SHARD == "recheck":
         targets.update(PROBES[n]["target"] for n in CASES if n in PROBES)
     else:

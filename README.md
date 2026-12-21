@@ -24,6 +24,12 @@ separate experiment. Its current patch limit excludes all five demo pages
 at their original size. A [larger test configuration](docs/ovisocr3-parity.md#native-replay-at-4032-patches)
 matched Python's text on two real pages and passed 79 of 80 layer checks.
 
+The [CPU audit by model and precision](docs/ocr-portfolio-status.md)
+shows which outputs matched original Python runs, where quantization
+changed a result and which reference files need replacing. For example,
+Qwen3-VL 2B Q8 reproduced the entire short transcript despite missing
+55 of 58 strict stage checks. Q4 added ten tokens before the text.
+
 Three details matter when choosing a model.
 
 - **Availability.** Some engines require an explicit [environment setting](docs/environment-variables.md).

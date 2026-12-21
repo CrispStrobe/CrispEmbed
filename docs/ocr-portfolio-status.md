@@ -1,0 +1,200 @@
+# OCR CPU audit, 21 December 2026
+
+For full pages, start with PaddleOCR-VL 1.8 F16, MiniCPM-OCR Q8 or F16,
+MinerU2.5-Pro F16 and GLM-OCR Q8. They averaged 0.82%, 1.29%, 1.32%,
+1.72% and 1.85% character error respectively on the [first six-page
+panel](../tests/results/vlm-runtime-panel-20261220.json). Only Paddle 1.8
+kept all six pages below 3%. These small development sets cannot estimate
+production error rates. They do show why the input type and precision matter.
+
+## Reading the evidence
+
+- **Transcript** measures output on a particular image. The regression
+  driver folds case, punctuation and whitespace. The page panel preserves
+  case and punctuation. A process exit of zero can mean only that text was
+  produced. For formulae even one changed character can change the answer.
+- **Stage** means one named comparison emitted by a native harness.
+  The [scorecards](../tests/results/ocr-portfolio/) keep the worst observed
+  cosine per label, the reported verdict and available absolute errors.
+  A harness can return zero after printing failures. Empty stage lists
+  establish no parity. Labels vary in coverage, shape and reduction.
+  The [precision policy](precision-acceptance.md) uses final per-position
+  logits on matched inputs. An intermediate cosine or one next-token
+  vector cannot qualify a quantization.
+- **Source** distinguishes fresh upstream execution from mirrors and
+  archived dumps. Different processors, prompt IDs, input pixels, network
+  sizes or decoder positions invalidate attribution to weight precision.
+  The hosted tests ran CPU only. CUDA, Vulkan and on-device performance
+  remain separate checks.
+
+The [alias inventory](../tests/results/ocr-portfolio/registry.json) records
+96 CLI aliases. 93 primary files were listed at their pinned revisions.
+EasyOCR English and Latin G2 and MixTex have local conversion entries.
+MixTex also has a separately distributed regression weight. These counts
+include duplicate files and precision choices. They are not success rates.
+
+The [fixture repository at the audited revision](https://huggingface.co/datasets/cstr/crispembed-regression-fixtures/tree/3528982465132c835ea0fc7c0b8b4b90ea99ecae)
+has two H2OVL references, two LFM2-VL page references, three OvisOCR2
+archives and the prepared quality set. OvisOCR3 has separate CI evidence.
+For TrOCR, Qari, Granite, GOT, GLM, PP-OCRv6, FireRed, Qwen3-VL and
+H2OVL-2B the [precision probes](../tools/kaggle/ocr-portfolio-cpu/portfolio.py)
+pin files in model repositories. A matching filename does not establish
+provenance. DeepSeek-OCR2 and Unlimited also list candidate references.
+A capture script alone does not count as a saved dump.
+
+### Replay sequence
+
+1. [35 original cases](../tests/results/ocr-portfolio/portfolio.json) and
+   [37 storage and stage probes](../tests/results/ocr-portfolio/precision.json)
+   established the baseline. Three manifest references were unavailable
+   at preflight, for InternVL2-1B, Qwen2.5-VL-3B and PaddleOCR-VL 0.9.
+   Earlier independent replays are linked in [PLAN](../PLAN.md).
+2. The [first retry](../tests/results/ocr-portfolio/recheck.json) exposed
+   a CLI region header in the transcript. Its private license mapping also
+   failed to render. Those loader rejections are setup results. The
+   [scoped retry](../tests/results/ocr-portfolio/consent.json) ran all nine
+   requested cases. The driver now reads JSON for detected regions and
+   extracts visible text only for declared document formats.
+3. Tests below distinguish old measurements from new references.
+   See the [replay guide](../tools/kaggle/ocr-portfolio-cpu/README.md).
+   No reference, model or release default was published by the audit.
+
+## Which results changed with fresh references?
+
+### PP-OCRv6
+
+The [fresh replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50773536837)
+uses the pinned PaddleX detector and a PyTorch recognizer mirror with
+official safetensors. [Stage data](../tests/results/ocr-portfolio/ppocrv6.json)
+cover the detector in F16 and recognizer in F32, F16 and Q8-head.
+The diagnostic whole-image recognizer input deliberately compresses two
+lines. Use the detected crops to judge actual reading.
+
+| Size | Old detector probability cosine | Fresh detector cosine and checks | Fresh recognizer logits F32 / F16 / Q8-head | Checks per variant |
+|---|---:|---|---|---:|
+| Tiny | 0.236 | 0.999946 · 20/20 | 0.999998 / 0.999988 / 0.999998 | 15/15 |
+| Small | 0.242 | 0.999883 · 20/20 | 0.999932 / 0.999893 / 0.999945 | 3/3 |
+| Medium | 0.250 | 0.999980 · 44/44 | 0.999971 / 0.999950 / 0.999822 | 3/3 |
+
+Old recognizer F32 logits were also poor (0.669, 0.156 and 0.070).
+Rebake with image hashes, crop metadata, source revisions and expected
+tap lists before replacing those archives. Keep the receipt and detector
+scoring controls in PLAN. Two correct boxes on the fox image cannot
+establish small-print recall on receipts.
+
+### Qwen3-VL 2B
+
+The old archive placed DeepStack additions one block early and could
+label a two-block projection as final logits. The new [original Transformers
+4.57.6 replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50772877055)
+captures the full prefill with a 12 by 50 patch grid and 164 input IDs.
+The native harness consumes the reference inputs. This isolates the graph
+from the CLI prompt. [58 distinct taps and completions](../tests/results/ocr-portfolio/qwen3vl.json)
+show a real precision problem even after correcting the reference.
+
+| Weights | Strict checks passed | First miss | Vision 22 | Merger | Final token logits | Generated IDs including EOS |
+|---|---:|---|---:|---:|---:|---|
+| F16 | 52/58 | Vision 17 | 0.988813 | 0.999888 | 1.000000 | 17/17 exact |
+| Q8 | 3/58 | Vision 3 | 0.398091 | 0.940831 | 0.998640 | 17/17 exact |
+| Q4_K | 3/58 | Vision 3 | 0.398091 | 0.940831 | 0.818595 | 10 extra preamble tokens before the 17 |
+
+Both quantized files store vision position and block matrices in Q8.
+Their matching vision drift warrants an F16 tower control. Q4 also needs
+a decoder control before attributing the preamble to a particular matrix.
+
+### SmolDocling
+
+[Baseline](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50768078261),
+[pixel injection](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50770538241)
+and [position control](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50772226826)
+used the same fox image and [model prompt](https://huggingface.co/docling-project/SmolDocling-256M-preview).
+All 347 prompt IDs matched. With five tiles, F16 had minimum vision
+cosine 0.508617, connector 0.896494 and logits 0.981005. Matching the
+Pillow resize exactly reduced maximum pixel error from 0.199083 to zero.
+F32 still had 0.509775 vision cosine.
+
+The [4.55.4 implementation](https://github.com/huggingface/transformers/blob/v4.55.4/src/transformers/models/idefics3/modeling_idefics3.py)
+moves positive patch coordinates below their bucket boundaries. Reproducing
+that convention on the 32 by 32 grid with both
+`CRISPEMBED_SMOLDOCLING_PILLOW=1` and `CRISPEMBED_SMOLDOCLING_HF455_POS=1`
+matched F16 and F32 generated IDs and all three minima rounded to 1.000000.
+[Q8 and Q4](../tests/results/ocr-portfolio/smoldocling.json) still differed
+at zero-based token 6 and 7 respectively. A visible-text match can conceal
+incorrect boxes. Both settings remain opt-in.
+
+## Line recognition and forms
+
+The [12-language comparison](../tests/results/ocr-portfolio/lines.json)
+used one rendered line per language and a fresh conversion from
+[tessdata_best](https://github.com/tesseract-ocr/tessdata_best/tree/e12c65a915945e4c28e237a9b52bc4a8f39a0cec).
+Tesseract CLI is the independent transcript control. The intermediate
+reference is the project's NumPy reimplementation. Across fresh conversions
+all 108 reported stages passed. Character errors remained.
+
+| Language | Edits on fresh / published F32 / F16 / Q8 / Q4 | Interpretation |
+|---|---|---|
+| English, French, Italian, Dutch, Portuguese, simplified Chinese | 0 / 0 / 0 / 0 / 0 | This short line was exact in all five arms |
+| German | 1 / 0 / 0 / 0 / 1 | Extra punctuation on fresh conversion |
+| Russian, Spanish, Korean | 1 / 0 / 0 / 1 / 1 | Inspect start-of-line punctuation and beam decoding |
+| Arabic | 10 / 10 / 10 / 10 / 10 | Native emitted visual order. Tesseract CLI emitted logical order |
+| Japanese | 0 / 21 / 21 / 0 / 0 | Three literal `<class>` markers replaced one character on F32 and F16 |
+
+Only Chinese had the same F32 network description as the fresh source.
+For German even the Q8 model uses a different final layer and input height.
+Comparing those dumps across architectures cannot diagnose quantization.
+
+- **DBNet and PARSeq.** A direct two-line input to PARSeq produced
+  `Gooducalicanos.com`. Detecting ten words first gave exact text for
+  both full and tiny Q8. On the CC0 OCR document, full PARSeq still made
+  2,370 edits. The form returned zero regions for both PARSeq variants
+  and TrOCR. Inspect detector recall and reading order before recognition.
+- **TrOCR small printed.** F32 and F16 passed 14/14 archived encoder
+  stages. Q8 and Q4 each missed 13 starting in layer 0. Encoder output
+  cosine was 0.634605 and −0.150944 respectively. The Q8 word pipeline
+  also emitted uppercase text and read “lazy” as “IAZY”.
+- **EasyOCR.** [Original Python replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50770829502)
+  matched the same crops. Default F16 and F32 each agreed with Python
+  on 2/2 fox lines, 11/11 strip lines and 36/37 page lines. Maximum
+  page confidence difference was 0.15167. This leaves one line and
+  confidence calibration open. No separate Latin G2 qualification.
+
+## Formulae and scores
+
+- BTTR, HMER and PosFormer matched their individual handwritten fixtures.
+  On the printed quadratic, BTTR and PosFormer matched, HMER replaced
+  the radical with an ellipsis and other symbols (36.67% normalized CER).
+  Texo-Distill Q4 changed `4 a c` to `4 \partial C`, exactly at its 20%
+  tolerance. Treat that result as mathematically wrong. PP-FormulaNet-L
+  Q8 matched the pinned output and Q4 differed in formatting (1.52%).
+  The updated manifest scores the previously unscored live cases.
+- MixTex, pix2tex, TexTeller and TrOMR matched their individual fixtures.
+  Transcoda Q8 matched the pinned notation. Capture teacher-forced decoder
+  scores and token IDs on harder samples before recommending lower precision.
+- [Flova and SMT](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50768873363)
+  have fresh Python references with 12 and 18 tensors. The [controlled
+  substitutions](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50771856674)
+  failed the workflow's strict aggregate gate. All 19 arms still produced
+  exact manifest notation. [Individual controls](../tests/results/ocr-portfolio/omr.json)
+  distinguish those outcomes.
+
+| Model | Baseline | Best tested restoration | Remaining cost |
+|---|---|---|---|
+| Flova | F32 10/10, Q8 7/10, Q4_K 0/10 | Q8 with original encoder 10/10 | 371 MB vs 162 MB Q8. Neither attention nor FFN alone cleared all stages |
+| SMT GrandStaff | F32 15/15, Q8 10/15 starting at decoder layer 0 | Restore everything except the head, 15/15 | 72 MB vs 25 MB Q8. Restoring decoder alone reached 14/15 |
+
+## Other vision-language evidence
+
+| Family | What the CPU evidence supports | What still needs work |
+|---|---|---|
+| OvisOCR3 | At 4,032 patches the [test-only Markdown replay](ovisocr3-parity.md#native-replay-at-4032-patches) matched 689 and 1,543 completion IDs through EOS | 39/40 and 40/40 prefill checks. One final norm max error missed by 6.9%. Shipping plain mode caps at 1,024 patches. Full Space geometry and BF16 remain unverified |
+| OvisOCR2 | F16 is suitable for testing small crops | Poor full-page results, especially the form. Keep independent of OvisOCR3 |
+| InternVL2-1B | Exact short fixture, earlier corrected F16 replay 163/163 | 104 Q4_K misses on that replay. Prefer Q8 on pages, still 11.43% CER |
+| H2OVL 2B | F16 54/54. Q8 preserved last argmax | 12 Q8 misses starting at decoder layer 7, last logits 0.998037 |
+| Granite Vision | F16 7/7. Q8 visible text exact after extracting document markup | Q8 missed 3/7, Q4 missed 6/7. Q4 feature concatenation 0.089840 and projector 0.189584 |
+| Qari | F16 6/6 | Q8 and Q4 both reached only 0.694397 at the merger despite F16 merger weights |
+| GOT-OCR2 | F16-r2 19/19, Q4 normalized text exact | Q8-r2, Q4 and mixed missed 10, 16 and 11 strict comparisons. The looser manifest threshold passes Q4 |
+| Jina OCR | Q8 normalized text exact | Need original multimodal prefill and generation on long pages |
+| PaddleOCR-VL 0.9 | Q8 reads the sentence | Drops the digits. Corrected oracle gives 12.24% CER against a 12% limit |
+| LightOnOCR-2 | Exact short fixture | 28.01% CER on the form at 1,024 tokens. Repeat with a longer budget |
+| DeepSeek-OCR2 and Unlimited | DeepSeek split and stacked matched short text. Unlimited stacked CER 2.20% | Check layout coordinates, truncation and long-page repeats separately |
+| Qwen2.5-VL-3B | [Separate research replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669436634) | Loader rejection in the baseline is excluded from accuracy. Keep this archive separate from Qwen3 |

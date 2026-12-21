@@ -1,0 +1,732 @@
+{
+ "eng": {
+  "code": 0,
+  "seconds": 8.1,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "deu": {
+  "code": 0,
+  "seconds": 6.29,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "fra": {
+  "code": 0,
+  "seconds": 7.04,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "spa": {
+  "code": 0,
+  "seconds": 7.9,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "ita": {
+  "code": 0,
+  "seconds": 7.65,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "por": {
+  "code": 0,
+  "seconds": 6.69,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "nld": {
+  "code": 0,
+  "seconds": 7.5,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "rus": {
+  "code": 0,
+  "seconds": 7.44,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "ara": {
+  "code": 0,
+  "seconds": 7.34,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "chi_sim": {
+  "code": 0,
+  "seconds": 9.75,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "jpn": {
+  "code": 0,
+  "seconds": 10.06,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "kor": {
+  "code": 0,
+  "seconds": 8.75,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "dbnet_trocr": {
+  "code": 0,
+  "seconds": 349.13,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "parseq": {
+  "code": 0,
+  "seconds": 84.11,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "parseq-tiny": {
+  "code": 0,
+  "seconds": 41.99,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "PP-OCRv6_tiny_det-f16": {
+  "code": 1,
+  "seconds": 3.13,
+  "storage": {
+   "F32": 77,
+   "F16": 85
+  },
+  "selected": {},
+  "counts": {
+   "FAIL": 18,
+   "PASS": 2
+  },
+  "first_failure": "stem1",
+  "stages": {
+   "stem1": {
+    "status": "FAIL",
+    "cos": 0.462455034,
+    "|mine|": 1516.17334,
+    "|ref|": 1158.54028,
+    "max_abs": 11.5208683,
+    "rms": 1.81157851
+   },
+   "stem2b": {
+    "status": "FAIL",
+    "cos": 0.112848528,
+    "|mine|": 757.527893,
+    "|ref|": 640.223206,
+    "max_abs": 13.3863373,
+    "rms": 1.19288397
+   },
+   "stem_pooled": {
+    "status": "FAIL",
+    "cos": 0.462067991,
+    "|mine|": 1661.2229,
+    "|ref|": 1325.2301,
+    "max_abs": 11.5208683,
+    "rms": 2.0096643
+   },
+   "stem3": {
+    "status": "FAIL",
+    "cos": 0.2262097,
+    "|mine|": 1045.24878,
+    "|ref|": 1108.59644,
+    "max_abs": 16.3385849,
+    "rms": 3.42068434
+   },
+   "stem4": {
+    "status": "FAIL",
+    "cos": 0.337206185,
+    "|mine|": 846.694946,
+    "|ref|": 862.565125,
+    "max_abs": 20.6831818,
+    "rms": 1.7754544
+   },
+   "block0_dw": {
+    "status": "FAIL",
+    "cos": 0.08176963,
+    "|mine|": 587.92218,
+    "|ref|": 554.587097,
+    "max_abs": 12.6073065,
+    "rms": 1.39742219
+   },
+   "block0_pool": {
+    "status": "PASS",
+    "cos": 0.999828517,
+    "|mine|": 3.65083766,
+    "|ref|": 3.64216781,
+    "max_abs": 0.0355912894,
+    "rms": 0.0120354295
+   },
+   "block0_gate": {
+    "status": "PASS",
+    "cos": 0.99997443,
+    "|mine|": 2.57030535,
+    "|ref|": 2.61067677,
+    "max_abs": 0.0137981176,
+    "rms": 0.00785204582
+   },
+   "block0_se": {
+    "status": "FAIL",
+    "cos": 0.072218463,
+    "|mine|": 276.798004,
+    "|ref|": 251.981796,
+    "max_abs": 6.33431482,
+    "rms": 0.650615096
+   },
+   "block0_cm1": {
+    "status": "FAIL",
+    "cos": 0.152564347,
+    "|mine|": 521.695801,
+    "|ref|": 515.954834,
+    "max_abs": 12.1242981,
+    "rms": 0.861733496
+   },
+   "block0_out": {
+    "status": "FAIL",
+    "cos": 0.070190266,
+    "|mine|": 1107.17505,
+    "|ref|": 1147.28027,
+    "max_abs": 15.5497465,
+    "rms": 2.77390862
+   },
+   "head_down": {
+    "status": "FAIL",
+    "cos": 0.386337757,
+    "|mine|": 228.422424,
+    "|ref|": 238.369858,
+    "max_abs": 3.4322927,
+    "rms": 0.660085857
+   },
+   "head_up": {
+    "status": "FAIL",
+    "cos": 0.340226859,
+    "|mine|": 1956.72278,
+    "|ref|": 2026.11548,
+    "max_abs": 22.41819,
+    "rms": 2.91933036
+   },
+   "head_final": {
+    "status": "FAIL",
+    "cos": 0.835829377,
+    "|mine|": 5815.0708,
+    "|ref|": 5765.76904,
+    "max_abs": 39.3187866,
+    "rms": 8.46683598
+   },
+   "backbone_stage0": {
+    "status": "FAIL",
+    "cos": 0.016729154,
+    "|mine|": 908.180176,
+    "|ref|": 880.447815,
+    "max_abs": 27.8286839,
+    "rms": 2.26300216
+   },
+   "backbone_stage1": {
+    "status": "FAIL",
+    "cos": -0.004612568,
+    "|mine|": 425.495056,
+    "|ref|": 407.347229,
+    "max_abs": 13.3611393,
+    "rms": 1.73949409
+   },
+   "backbone_stage2": {
+    "status": "FAIL",
+    "cos": 0.003078189,
+    "|mine|": 213.225266,
+    "|ref|": 206.679077,
+    "max_abs": 8.03526115,
+    "rms": 1.51305044
+   },
+   "backbone_stage3": {
+    "status": "FAIL",
+    "cos": -0.052932821,
+    "|mine|": 84.31987,
+    "|ref|": 82.9559097,
+    "max_abs": 4.27870655,
+    "rms": 0.783476114
+   },
+   "neck_output": {
+    "status": "FAIL",
+    "cos": -0.081092618,
+    "|mine|": 9149.48926,
+    "|ref|": 8044.59082,
+    "max_abs": 141.615387,
+    "rms": 16.15588
+   },
+   "prob_map_sigmoid": {
+    "status": "FAIL",
+    "cos": 0.235537067,
+    "|mine|": 115.979111,
+    "|ref|": 122.61438,
+    "max_abs": 0.999724746,
+    "rms": 0.376614869
+   }
+  }
+ },
+ "PP-OCRv6_small_det-f16": {
+  "code": 1,
+  "seconds": 4.23,
+  "storage": {
+   "F32": 77,
+   "F16": 85
+  },
+  "selected": {},
+  "counts": {
+   "FAIL": 18,
+   "PASS": 2
+  },
+  "first_failure": "stem1",
+  "stages": {
+   "stem1": {
+    "status": "FAIL",
+    "cos": 0.388910085,
+    "|mine|": 933.737854,
+    "|ref|": 922.592896,
+    "max_abs": 12.2357702,
+    "rms": 1.06890595
+   },
+   "stem2b": {
+    "status": "FAIL",
+    "cos": 0.306876451,
+    "|mine|": 847.286926,
+    "|ref|": 876.921082,
+    "max_abs": 15.0799837,
+    "rms": 1.05762005
+   },
+   "stem_pooled": {
+    "status": "FAIL",
+    "cos": 0.37560302,
+    "|mine|": 1170.39868,
+    "|ref|": 1120.87158,
+    "max_abs": 12.2357702,
+    "rms": 1.33427048
+   },
+   "stem3": {
+    "status": "FAIL",
+    "cos": 0.460816622,
+    "|mine|": 529.016663,
+    "|ref|": 511.614288,
+    "max_abs": 9.83567715,
+    "rms": 1.12609029
+   },
+   "stem4": {
+    "status": "FAIL",
+    "cos": 0.305989474,
+    "|mine|": 870.252625,
+    "|ref|": 863.958252,
+    "max_abs": 18.213644,
+    "rms": 1.50493968
+   },
+   "block0_dw": {
+    "status": "FAIL",
+    "cos": -0.026052745,
+    "|mine|": 668.085022,
+    "|ref|": 658.015503,
+    "max_abs": 13.729845,
+    "rms": 1.39927137
+   },
+   "block0_pool": {
+    "status": "PASS",
+    "cos": 0.999454021,
+    "|mine|": 3.03099966,
+    "|ref|": 3.0496304,
+    "max_abs": 0.0475130379,
+    "rms": 0.0147479866
+   },
+   "block0_gate": {
+    "status": "PASS",
+    "cos": 0.999978542,
+    "|mine|": 2.99225831,
+    "|ref|": 3.01942158,
+    "max_abs": 0.00928908587,
+    "rms": 0.00484211324
+   },
+   "block0_se": {
+    "status": "FAIL",
+    "cos": 0.003340421,
+    "|mine|": 273.890106,
+    "|ref|": 271.35733,
+    "max_abs": 5.18827963,
+    "rms": 0.5670228
+   },
+   "block0_cm1": {
+    "status": "FAIL",
+    "cos": 0.074425511,
+    "|mine|": 465.710449,
+    "|ref|": 456.877563,
+    "max_abs": 11.5904493,
+    "rms": 0.653808236
+   },
+   "block0_out": {
+    "status": "FAIL",
+    "cos": -0.002766232,
+    "|mine|": 594.626587,
+    "|ref|": 590.525513,
+    "max_abs": 10.0275497,
+    "rms": 1.23624718
+   },
+   "head_down": {
+    "status": "FAIL",
+    "cos": 0.349906147,
+    "|mine|": 234.146088,
+    "|ref|": 237.938965,
+    "max_abs": 3.91359377,
+    "rms": 0.560765326
+   },
+   "head_up": {
+    "status": "FAIL",
+    "cos": 0.305054754,
+    "|mine|": 1458.49731,
+    "|ref|": 1491.76453,
+    "max_abs": 10.6141853,
+    "rms": 1.81176341
+   },
+   "head_final": {
+    "status": "FAIL",
+    "cos": 0.874922931,
+    "|mine|": 4748.89648,
+    "|ref|": 4711.8374,
+    "max_abs": 20.1931648,
+    "rms": 6.03744268
+   },
+   "backbone_stage0": {
+    "status": "FAIL",
+    "cos": 0.036164075,
+    "|mine|": 800.426025,
+    "|ref|": 775.817322,
+    "max_abs": 16.6291275,
+    "rms": 1.61216867
+   },
+   "backbone_stage1": {
+    "status": "FAIL",
+    "cos": 0.009182825,
+    "|mine|": 433.178711,
+    "|ref|": 427.614044,
+    "max_abs": 11.1121769,
+    "rms": 1.26225865
+   },
+   "backbone_stage2": {
+    "status": "FAIL",
+    "cos": 0.023383174,
+    "|mine|": 235.684494,
+    "|ref|": 233.272415,
+    "max_abs": 7.31125498,
+    "rms": 0.965516746
+   },
+   "backbone_stage3": {
+    "status": "FAIL",
+    "cos": -0.019909697,
+    "|mine|": 91.241127,
+    "|ref|": 88.7324982,
+    "max_abs": 5.17017317,
+    "rms": 0.535554945
+   },
+   "neck_output": {
+    "status": "FAIL",
+    "cos": 0.106815323,
+    "|mine|": 2245.00806,
+    "|ref|": 1900.88953,
+    "max_abs": 34.673317,
+    "rms": 2.89833713
+   },
+   "prob_map_sigmoid": {
+    "status": "FAIL",
+    "cos": 0.242185175,
+    "|mine|": 114.157494,
+    "|ref|": 122.74469,
+    "max_abs": 0.999751866,
+    "rms": 0.372483611
+   }
+  }
+ },
+ "PP-OCRv6_medium_det-f16": {
+  "code": 1,
+  "seconds": 14.62,
+  "storage": {
+   "F32": 109,
+   "F16": 116
+  },
+  "selected": {},
+  "counts": {
+   "unavailable": 24,
+   "FAIL": 18,
+   "PASS": 2
+  },
+  "first_failure": "stem1",
+  "stages": {
+   "med_adjust0": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_adjust1": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_adjust2": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_adjust3": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_top0": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_top1": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_top2": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_top3": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_project0": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_project1": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_project2": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_project3": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_bottom0": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_bottom1": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_bottom2": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_bottom3": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_lateral0": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_lateral1": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_lateral2": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_lateral3": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_refined0": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_refined1": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_refined2": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "med_refined3": {
+    "status": "unavailable",
+    "cos": null
+   },
+   "stem1": {
+    "status": "FAIL",
+    "cos": 0.326843292,
+    "|mine|": 1144.62317,
+    "|ref|": 1132.5697,
+    "max_abs": 13.7649431,
+    "rms": 0.842751026
+   },
+   "stem2b": {
+    "status": "FAIL",
+    "cos": 0.107711069,
+    "|mine|": 1361.81067,
+    "|ref|": 1244.01074,
+    "max_abs": 21.8787117,
+    "rms": 1.11167288
+   },
+   "stem_pooled": {
+    "status": "FAIL",
+    "cos": 0.279243946,
+    "|mine|": 1509.10132,
+    "|ref|": 1461.30969,
+    "max_abs": 13.7649431,
+    "rms": 1.13773167
+   },
+   "stem3": {
+    "status": "FAIL",
+    "cos": 0.515237391,
+    "|mine|": 857.19281,
+    "|ref|": 857.648621,
+    "max_abs": 10.663826,
+    "rms": 1.07708001
+   },
+   "stem4": {
+    "status": "FAIL",
+    "cos": 0.257770866,
+    "|mine|": 1199.07117,
+    "|ref|": 1188.99304,
+    "max_abs": 25.1766987,
+    "rms": 1.31239927
+   },
+   "block0_dw": {
+    "status": "FAIL",
+    "cos": -0.004593782,
+    "|mine|": 981.207092,
+    "|ref|": 965.371826,
+    "max_abs": 21.5027733,
+    "rms": 1.24458885
+   },
+   "block0_pool": {
+    "status": "PASS",
+    "cos": 0.999037445,
+    "|mine|": 3.77875829,
+    "|ref|": 3.74972296,
+    "max_abs": 0.0673289374,
+    "rms": 0.0148221822
+   },
+   "block0_gate": {
+    "status": "PASS",
+    "cos": 0.99977392,
+    "|mine|": 4.60784578,
+    "|ref|": 4.68518114,
+    "max_abs": 0.0281298161,
+    "rms": 0.0110896342
+   },
+   "block0_se": {
+    "status": "FAIL",
+    "cos": -0.010625943,
+    "|mine|": 327.356812,
+    "|ref|": 326.851593,
+    "max_abs": 4.92451477,
+    "rms": 0.41952309
+   },
+   "block0_cm1": {
+    "status": "FAIL",
+    "cos": 0.016741144,
+    "|mine|": 405.670685,
+    "|ref|": 406.022736,
+    "max_abs": 7.89552832,
+    "rms": 0.363040775
+   },
+   "block0_out": {
+    "status": "FAIL",
+    "cos": 0.011035907,
+    "|mine|": 759.22052,
+    "|ref|": 737.594788,
+    "max_abs": 12.8529062,
+    "rms": 0.949618578
+   },
+   "head_down": {
+    "status": "FAIL",
+    "cos": 0.163441211,
+    "|mine|": 194.509491,
+    "|ref|": 200.650986,
+    "max_abs": 2.77780366,
+    "rms": 0.326102436
+   },
+   "head_up": {
+    "status": "FAIL",
+    "cos": 0.270331711,
+    "|mine|": 1639.18018,
+    "|ref|": 1641.45593,
+    "max_abs": 10.3831234,
+    "rms": 1.26400959
+   },
+   "head_final": {
+    "status": "FAIL",
+    "cos": 0.843855262,
+    "|mine|": 4665.01514,
+    "|ref|": 4613.15283,
+    "max_abs": 21.3654213,
+    "rms": 6.61599874
+   },
+   "backbone_stage0": {
+    "status": "FAIL",
+    "cos": 0.006217001,
+    "|mine|": 939.006897,
+    "|ref|": 901.814209,
+    "max_abs": 18.0905514,
+    "rms": 1.17082369
+   },
+   "backbone_stage1": {
+    "status": "FAIL",
+    "cos": 0.016790593,
+    "|mine|": 481.329865,
+    "|ref|": 478.383698,
+    "max_abs": 13.2028532,
+    "rms": 0.858472049
+   },
+   "backbone_stage2": {
+    "status": "FAIL",
+    "cos": -0.006899417,
+    "|mine|": 251.521301,
+    "|ref|": 253.175842,
+    "max_abs": 7.2277298,
+    "rms": 0.646101236
+   },
+   "backbone_stage3": {
+    "status": "FAIL",
+    "cos": -0.005771878,
+    "|mine|": 70.0211487,
+    "|ref|": 70.4896622,
+    "max_abs": 7.31858826,
+    "rms": 0.271798611
+   },
+   "neck_output": {
+    "status": "FAIL",
+    "cos": 0.083024345,
+    "|mine|": 303.170197,
+    "|ref|": 249.894363,
+    "max_abs": 2.82730293,
+    "rms": 0.240187824
+   },
+   "prob_map_sigmoid": {
+    "status": "FAIL",
+    "cos": 0.250055581,
+    "|mine|": 119.068298,
+    "|ref|": 126.74041,
+    "max_abs": 0.999935329,
+    "rms": 0.384373575
+   }
+  }
+ }
+}

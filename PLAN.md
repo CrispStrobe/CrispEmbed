@@ -2,6 +2,17 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
+## Hosted OCR CPU sweep (21 December 2026)
+
+The [model-by-model report](docs/ocr-portfolio-status.md) links the
+[scorecards](tests/results/ocr-portfolio/) and [replay instructions](tools/kaggle/ocr-portfolio-cpu/README.md).
+Keep the original archives for negative controls. Refresh PP-OCRv6 and
+Qwen3-VL fixtures with source and processor pins, then qualify candidate
+mixed precisions on independent pages. Restore numeric and formula
+accuracy on the newly scored cases. Test detector recall on the blank
+form result before tuning line decoders. CPU evidence leaves CUDA and
+Vulkan verification open. No model or runtime default promotion.
+
 ## Windows RTX A1000 OCR verification (20-21 December 2026)
 
 ### Original-reference replays and regression coverage

@@ -1,0 +1,661 @@
+{
+ "transcoda": {
+  "code": 0,
+  "seconds": 34.64,
+  "model": "transcoda-q8_0.gguf",
+  "has_expected": true,
+  "output_length": 460,
+  "cer": 0.0,
+  "revision": "c955dcdfdceb1915b237cb6dcf0b3a08dcbd2411",
+  "storage": {
+   "F32": 279,
+   "Q8_0": 104
+  },
+  "selected": {
+   "dec.lm_head.weight": "Q8_0"
+  },
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "posformer": {
+  "code": 0,
+  "seconds": 5.9,
+  "model": "posformer-crohme-q8_0.gguf",
+  "has_expected": true,
+  "output_length": 23,
+  "cer": 0.0,
+  "revision": "c955dcdfdceb1915b237cb6dcf0b3a08dcbd2411",
+  "storage": {
+   "F32": 192,
+   "Q8_0": 78
+  },
+  "selected": {},
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "posformer-live": {
+  "code": 0,
+  "seconds": 2.78,
+  "model": "posformer-hw-q4_k.gguf",
+  "has_expected": false,
+  "output_length": 57,
+  "revision": "c955dcdfdceb1915b237cb6dcf0b3a08dcbd2411",
+  "storage": {
+   "F32": 192,
+   "Q4_0": 57,
+   "Q8_0": 1,
+   "Q4_K": 20
+  },
+  "selected": {},
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "got-ocr2": {
+  "code": 0,
+  "seconds": 72.32,
+  "model": "got-ocr2-q4_k.gguf",
+  "has_expected": true,
+  "diff_configured": true,
+  "output_length": 50,
+  "cer": 0.0,
+  "revision": "c955dcdfdceb1915b237cb6dcf0b3a08dcbd2411",
+  "exit": 0,
+  "storage": {
+   "F16": 27,
+   "F32": 197,
+   "Q8_0": 79,
+   "Q4_K": 168
+  },
+  "selected": {
+   "v.patch_embed.weight": "F16",
+   "l.embed_tokens.weight": "Q8_0"
+  },
+  "counts": {
+   "PASS": 3,
+   "FAIL": 16
+  },
+  "first_failure": "vis_layer_3",
+  "stages": {
+   "vis_layer_0": {
+    "status": "PASS",
+    "cos": 0.999213,
+    "max_abs": 0.765869
+   },
+   "vis_layer_1": {
+    "status": "PASS",
+    "cos": 0.999664,
+    "max_abs": 0.364634
+   },
+   "vis_layer_2": {
+    "status": "PASS",
+    "cos": 0.999214,
+    "max_abs": 0.462508
+   },
+   "vis_layer_3": {
+    "status": "FAIL",
+    "cos": 0.998375,
+    "max_abs": 0.675903
+   },
+   "vis_layer_4": {
+    "status": "FAIL",
+    "cos": 0.997706,
+    "max_abs": 1.560944
+   },
+   "vis_layer_5": {
+    "status": "FAIL",
+    "cos": 0.997534,
+    "max_abs": 2.461182
+   },
+   "vis_layer_6": {
+    "status": "FAIL",
+    "cos": 0.998076,
+    "max_abs": 2.231377
+   },
+   "vis_layer_7": {
+    "status": "FAIL",
+    "cos": 0.998073,
+    "max_abs": 2.287514
+   },
+   "vis_layer_8": {
+    "status": "FAIL",
+    "cos": 0.998488,
+    "max_abs": 1.266815
+   },
+   "vis_layer_9": {
+    "status": "FAIL",
+    "cos": 0.99837,
+    "max_abs": 1.323445
+   },
+   "vis_layer_10": {
+    "status": "FAIL",
+    "cos": 0.998438,
+    "max_abs": 1.598755
+   },
+   "vis_layer_11": {
+    "status": "FAIL",
+    "cos": 0.99788,
+    "max_abs": 2.951851
+   },
+   "vis_proj_output": {
+    "status": "FAIL",
+    "cos": 0.99899,
+    "max_abs": 0.406937
+   },
+   "llm_layer_0": {
+    "status": "FAIL",
+    "cos": 0.995236,
+    "max_abs": 0.900103
+   },
+   "llm_layer_1": {
+    "status": "FAIL",
+    "cos": 0.997244,
+    "max_abs": 1.615433
+   },
+   "llm_layer_2": {
+    "status": "FAIL",
+    "cos": 0.996799,
+    "max_abs": 2.790386
+   },
+   "llm_layer_3": {
+    "status": "FAIL",
+    "cos": 0.995157,
+    "max_abs": 3.765446
+   },
+   "llm_layer_4": {
+    "status": "FAIL",
+    "cos": 0.998004,
+    "max_abs": 38.642395
+   },
+   "llm_layer_5": {
+    "status": "FAIL",
+    "cos": 0.998764,
+    "max_abs": 197.183838
+   }
+  }
+ },
+ "jina-ocr-v1": {
+  "code": 0,
+  "seconds": 128.22,
+  "model": "jina-ocr-v1-q8_0.gguf",
+  "has_expected": true,
+  "output_length": 52,
+  "cer": 0.0,
+  "revision": "c955dcdfdceb1915b237cb6dcf0b3a08dcbd2411",
+  "storage": {
+   "Q8_0": 304,
+   "F16": 327
+  },
+  "selected": {
+   "l.lm_head.weight": "Q8_0",
+   "l.embed_tokens.weight": "Q8_0",
+   "v.patch_embed.weight": "F16",
+   "c.patch_embed.weight": "F16"
+  },
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "got-ocr2-f16-r2": {
+  "code": 0,
+  "seconds": 54.42,
+  "storage": {
+   "F16": 248,
+   "F32": 223
+  },
+  "selected": {
+   "v.patch_embed.weight": "F16",
+   "l.embed_tokens.weight": "F32"
+  },
+  "counts": {
+   "PASS": 19
+  },
+  "first_failure": null,
+  "stages": {
+   "vis_layer_0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.007332
+   },
+   "vis_layer_1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00592
+   },
+   "vis_layer_2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.006302
+   },
+   "vis_layer_3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.008705
+   },
+   "vis_layer_4": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.019867
+   },
+   "vis_layer_5": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.030575
+   },
+   "vis_layer_6": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.035431
+   },
+   "vis_layer_7": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.038605
+   },
+   "vis_layer_8": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.024315
+   },
+   "vis_layer_9": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.020579
+   },
+   "vis_layer_10": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.022388
+   },
+   "vis_layer_11": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.030724
+   },
+   "vis_proj_output": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.003662
+   },
+   "llm_layer_0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 5.1e-05
+   },
+   "llm_layer_1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 8.4e-05
+   },
+   "llm_layer_2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 8.8e-05
+   },
+   "llm_layer_3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 8e-05
+   },
+   "llm_layer_4": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00061
+   },
+   "llm_layer_5": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.009277
+   }
+  }
+ },
+ "got-ocr2-q8_0-r2": {
+  "code": 0,
+  "seconds": 41.51,
+  "storage": {
+   "F16": 27,
+   "F32": 197,
+   "Q8_0": 247
+  },
+  "selected": {
+   "v.patch_embed.weight": "F16",
+   "l.embed_tokens.weight": "Q8_0"
+  },
+  "counts": {
+   "PASS": 9,
+   "FAIL": 10
+  },
+  "first_failure": "vis_layer_3",
+  "stages": {
+   "vis_layer_0": {
+    "status": "PASS",
+    "cos": 0.999213,
+    "max_abs": 0.765869
+   },
+   "vis_layer_1": {
+    "status": "PASS",
+    "cos": 0.999664,
+    "max_abs": 0.364634
+   },
+   "vis_layer_2": {
+    "status": "PASS",
+    "cos": 0.999214,
+    "max_abs": 0.462508
+   },
+   "vis_layer_3": {
+    "status": "FAIL",
+    "cos": 0.998375,
+    "max_abs": 0.675903
+   },
+   "vis_layer_4": {
+    "status": "FAIL",
+    "cos": 0.997706,
+    "max_abs": 1.560944
+   },
+   "vis_layer_5": {
+    "status": "FAIL",
+    "cos": 0.997534,
+    "max_abs": 2.461182
+   },
+   "vis_layer_6": {
+    "status": "FAIL",
+    "cos": 0.998076,
+    "max_abs": 2.231377
+   },
+   "vis_layer_7": {
+    "status": "FAIL",
+    "cos": 0.998073,
+    "max_abs": 2.287514
+   },
+   "vis_layer_8": {
+    "status": "FAIL",
+    "cos": 0.998488,
+    "max_abs": 1.266815
+   },
+   "vis_layer_9": {
+    "status": "FAIL",
+    "cos": 0.99837,
+    "max_abs": 1.323445
+   },
+   "vis_layer_10": {
+    "status": "FAIL",
+    "cos": 0.998438,
+    "max_abs": 1.598755
+   },
+   "vis_layer_11": {
+    "status": "FAIL",
+    "cos": 0.99788,
+    "max_abs": 2.951851
+   },
+   "vis_proj_output": {
+    "status": "FAIL",
+    "cos": 0.99899,
+    "max_abs": 0.406937
+   },
+   "llm_layer_0": {
+    "status": "PASS",
+    "cos": 0.999835,
+    "max_abs": 0.137505
+   },
+   "llm_layer_1": {
+    "status": "PASS",
+    "cos": 0.999781,
+    "max_abs": 0.260551
+   },
+   "llm_layer_2": {
+    "status": "PASS",
+    "cos": 0.999829,
+    "max_abs": 0.175587
+   },
+   "llm_layer_3": {
+    "status": "PASS",
+    "cos": 0.99984,
+    "max_abs": 0.428509
+   },
+   "llm_layer_4": {
+    "status": "PASS",
+    "cos": 0.999973,
+    "max_abs": 8.151031
+   },
+   "llm_layer_5": {
+    "status": "PASS",
+    "cos": 0.999993,
+    "max_abs": 13.01709
+   }
+  }
+ },
+ "got-ocr2-q4_k": {
+  "code": 0,
+  "seconds": 38.01,
+  "storage": {
+   "F16": 27,
+   "F32": 197,
+   "Q8_0": 79,
+   "Q4_K": 168
+  },
+  "selected": {
+   "v.patch_embed.weight": "F16",
+   "l.embed_tokens.weight": "Q8_0"
+  },
+  "counts": {
+   "PASS": 3,
+   "FAIL": 16
+  },
+  "first_failure": "vis_layer_3",
+  "stages": {
+   "vis_layer_0": {
+    "status": "PASS",
+    "cos": 0.999213,
+    "max_abs": 0.765869
+   },
+   "vis_layer_1": {
+    "status": "PASS",
+    "cos": 0.999664,
+    "max_abs": 0.364634
+   },
+   "vis_layer_2": {
+    "status": "PASS",
+    "cos": 0.999214,
+    "max_abs": 0.462508
+   },
+   "vis_layer_3": {
+    "status": "FAIL",
+    "cos": 0.998375,
+    "max_abs": 0.675903
+   },
+   "vis_layer_4": {
+    "status": "FAIL",
+    "cos": 0.997706,
+    "max_abs": 1.560944
+   },
+   "vis_layer_5": {
+    "status": "FAIL",
+    "cos": 0.997534,
+    "max_abs": 2.461182
+   },
+   "vis_layer_6": {
+    "status": "FAIL",
+    "cos": 0.998076,
+    "max_abs": 2.231377
+   },
+   "vis_layer_7": {
+    "status": "FAIL",
+    "cos": 0.998073,
+    "max_abs": 2.287514
+   },
+   "vis_layer_8": {
+    "status": "FAIL",
+    "cos": 0.998488,
+    "max_abs": 1.266815
+   },
+   "vis_layer_9": {
+    "status": "FAIL",
+    "cos": 0.99837,
+    "max_abs": 1.323445
+   },
+   "vis_layer_10": {
+    "status": "FAIL",
+    "cos": 0.998438,
+    "max_abs": 1.598755
+   },
+   "vis_layer_11": {
+    "status": "FAIL",
+    "cos": 0.99788,
+    "max_abs": 2.951851
+   },
+   "vis_proj_output": {
+    "status": "FAIL",
+    "cos": 0.99899,
+    "max_abs": 0.406937
+   },
+   "llm_layer_0": {
+    "status": "FAIL",
+    "cos": 0.995236,
+    "max_abs": 0.900103
+   },
+   "llm_layer_1": {
+    "status": "FAIL",
+    "cos": 0.997244,
+    "max_abs": 1.615433
+   },
+   "llm_layer_2": {
+    "status": "FAIL",
+    "cos": 0.996799,
+    "max_abs": 2.790386
+   },
+   "llm_layer_3": {
+    "status": "FAIL",
+    "cos": 0.995157,
+    "max_abs": 3.765446
+   },
+   "llm_layer_4": {
+    "status": "FAIL",
+    "cos": 0.998004,
+    "max_abs": 38.642395
+   },
+   "llm_layer_5": {
+    "status": "FAIL",
+    "cos": 0.998764,
+    "max_abs": 197.183838
+   }
+  }
+ },
+ "got-ocr2-q8-q4k-mix": {
+  "code": 0,
+  "seconds": 41.52,
+  "storage": {
+   "F16": 27,
+   "F32": 197,
+   "Q8_0": 199,
+   "Q4_K": 48
+  },
+  "selected": {
+   "v.patch_embed.weight": "F16",
+   "l.embed_tokens.weight": "Q8_0"
+  },
+  "counts": {
+   "PASS": 8,
+   "FAIL": 11
+  },
+  "first_failure": "vis_layer_3",
+  "stages": {
+   "vis_layer_0": {
+    "status": "PASS",
+    "cos": 0.999213,
+    "max_abs": 0.765869
+   },
+   "vis_layer_1": {
+    "status": "PASS",
+    "cos": 0.999664,
+    "max_abs": 0.364634
+   },
+   "vis_layer_2": {
+    "status": "PASS",
+    "cos": 0.999214,
+    "max_abs": 0.462508
+   },
+   "vis_layer_3": {
+    "status": "FAIL",
+    "cos": 0.998375,
+    "max_abs": 0.675903
+   },
+   "vis_layer_4": {
+    "status": "FAIL",
+    "cos": 0.997706,
+    "max_abs": 1.560944
+   },
+   "vis_layer_5": {
+    "status": "FAIL",
+    "cos": 0.997534,
+    "max_abs": 2.461182
+   },
+   "vis_layer_6": {
+    "status": "FAIL",
+    "cos": 0.998076,
+    "max_abs": 2.231377
+   },
+   "vis_layer_7": {
+    "status": "FAIL",
+    "cos": 0.998073,
+    "max_abs": 2.287514
+   },
+   "vis_layer_8": {
+    "status": "FAIL",
+    "cos": 0.998488,
+    "max_abs": 1.266815
+   },
+   "vis_layer_9": {
+    "status": "FAIL",
+    "cos": 0.99837,
+    "max_abs": 1.323445
+   },
+   "vis_layer_10": {
+    "status": "FAIL",
+    "cos": 0.998438,
+    "max_abs": 1.598755
+   },
+   "vis_layer_11": {
+    "status": "FAIL",
+    "cos": 0.99788,
+    "max_abs": 2.951851
+   },
+   "vis_proj_output": {
+    "status": "FAIL",
+    "cos": 0.99899,
+    "max_abs": 0.406937
+   },
+   "llm_layer_0": {
+    "status": "FAIL",
+    "cos": 0.998903,
+    "max_abs": 0.339752
+   },
+   "llm_layer_1": {
+    "status": "PASS",
+    "cos": 0.999313,
+    "max_abs": 1.217514
+   },
+   "llm_layer_2": {
+    "status": "PASS",
+    "cos": 0.99927,
+    "max_abs": 2.745285
+   },
+   "llm_layer_3": {
+    "status": "PASS",
+    "cos": 0.999341,
+    "max_abs": 2.960617
+   },
+   "llm_layer_4": {
+    "status": "PASS",
+    "cos": 0.999934,
+    "max_abs": 12.39209
+   },
+   "llm_layer_5": {
+    "status": "PASS",
+    "cos": 0.999974,
+    "max_abs": 161.875732
+   }
+  }
+ }
+}
