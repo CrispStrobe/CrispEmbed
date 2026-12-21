@@ -11,6 +11,8 @@ def stages(log):
     """Keep the worst repeated comparison, and record absent data independently."""
     taps = {}
     pending = ""
+    # stderr can interrupt a buffered stdout verdict in a combined job log.
+    log = re.sub(r"crispembed_diff: loaded \d+ tensors from [^\n]*\n", "", log)
     for line in log.splitlines():
         if " FAIL diff " in line:
             continue
@@ -71,7 +73,7 @@ def controls(folder):
                 metadata[name] = dict(exact=tokens == expected, first_token_difference=d,
                                       token_count=len(tokens), reference_count=len(expected),
                                       source=gold["source"], weights=gold["weights"])
-                for key in ("rc", "bytes", "eos", "prompt_match", "taps", "promoted"):
+                for key in ("rc", "bytes", "eos", "prompt_match", "taps", "promoted", "cli_rc", "cli_exact"):
                     if key in run:
                         metadata[name][key] = run[key]
         elif "results" in data and "tensors" in data:
@@ -107,6 +109,8 @@ def samples(folder):
             r = json.loads(line)
             if "truth" not in r:
                 if "page" in r:
+                    if r["page"] in results.get(path.stem, {}):
+                        raise ValueError(f"duplicate page {path.stem}/{r['page']}")
                     results.setdefault(path.stem, {})[r["page"]] = {
                         k: v for k, v in r.items() if k not in ("error", "page", "model")}
                 continue
@@ -116,6 +120,8 @@ def samples(folder):
                 text = re.sub(r"^regions=\d+\s+mean_conf=\S+[^\n]*(?:\n|$)", "", text)
                 text, truth = (" ".join(v.split()) for v in (text, truth))
             key = r["variant"]
+            if key in results.get(path.stem, {}):
+                raise ValueError(f"duplicate case {path.stem}/{key}")
             row = dict(rc=r["rc"], length=len(text), gold=len(truth),
                        edits=Levenshtein.distance(truth, text) if not r["rc"] and text else None)
             log = folder / f"{path.stem}-{key}.log"
@@ -135,6 +141,8 @@ def summarize(directory):
     for line in (directory / "index.jsonl").read_text().splitlines():
         row = json.loads(line)
         name = row.pop("name")
+        if name in records:
+            raise ValueError(f"duplicate case {name}")
         log = (directory / (name + ".log")).read_text(encoding="utf-8", errors="replace")
         meta = directory / (name + ".json")
         if meta.exists():
@@ -167,6 +175,16 @@ def summarize(directory):
             row["blocked"] = "reference"
         if "TypeError: string indices" in log:
             row["blocked"] = "detector schema"
+        if "IncompleteRead" in log and row["code"]:
+            row["blocked"] = "incomplete download"
+        if "GGML_ASSERT(" in log and row["code"]:
+            row["blocked"] = "GGML assertion"
+        if row["code"] == 124:
+            row["blocked"] = "timeout"
+        if name.startswith("pix2struct"):
+            row["decode_controls"] = {
+                mode + "-graph" + arm: int(rc)
+                for mode, arm, rc in re.findall(r"^(RGBA?|L) ([01]) (-?\d+) ", log, re.M)}
         if "No vision tensors" in log and "LLM decoder test" not in log:
             row["blocked"] = "unsupported reference"
         row.update(describe(log))

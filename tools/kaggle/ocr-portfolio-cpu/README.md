@@ -19,7 +19,9 @@ from the array when unavailable. The page shard needs the
 | recheck / consent | Historical detector retry / nine restricted probes |
 | aliases / extended | Corrected pipeline, auxiliary models and additional VLMs |
 | lines / recoder / fast | Best source, controlled decoder settings, fast source and selected corrected cases |
+| recoded / repaired | CJK code composition and TeleOCR retry / Pix2Struct input and decoder controls and German short line |
 | mixed | Restore selected original matrices in Q8 files, never publish the products |
+| paired | Compare Q8, the restored group and original F16 on two inputs each |
 | pages | Six fixed pages per model, four CPU threads, 1,024 generated tokens, 1,000 seconds per page |
 
 The runner checks out a specific code revision per experiment. The

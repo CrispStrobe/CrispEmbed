@@ -103,6 +103,10 @@ LINES = {
 
 LINE_CONTROL = SHARD == "recoder"
 FAST = SHARD == "fast"
+REPAIRED = SHARD == "repaired"
+RECODED = SHARD == "recoded"
+if RECODED:
+    SHARD = "lines"
 if LINE_CONTROL or FAST:
     SHARD = "lines"
 if SHARD == "lines":
@@ -116,6 +120,9 @@ if SHARD == "lines":
         REV = "6c9bf8f39c12939d85de65c73f5affe9a4a333dd"
         CASES = ["pix2struct-base", "pix2struct-textcaps", *LINES, "parseq", "hmer-live",
                  "ppformulanet-l-q4-live", "paddleocr-vl", "texo-distill"]
+    if RECODED:
+        REV = "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c"
+        CASES = ["chi_sim", "jpn", "kor", "fast-chi_sim", "fast-jpn", "fast-kor", "teleocr-q4_k-mix"]
 
 # Leave empty unless the operator has accepted the specific terms for this replay.
 ACCEPTED = {}
@@ -202,6 +209,11 @@ if SHARD == "aliases":
     CASES = ["tesseract-lstm", "tesseract-lstm-deu", "ppocrv6-tiny", "ppocrv6-small",
              "ppocrv6-medium", "smoldocling", "granite-vision", *ALIASES]
 
+if REPAIRED:
+    REV = "8d2a582759253749065c4ebc9462002ec5c7513b"
+    SHARD = "aliases"
+    CASES = ["pix2struct-base", "pix2struct-textcaps", "german-ocr-3.1"]
+
 
 if SHARD == "extended":
     REV = "ccf319d4437b0fa4c00b983b1fb611ec7b6026ea"
@@ -215,12 +227,26 @@ def alias_probe(name, scratch):
     from huggingface_hub import hf_hub_download
     registry = json.loads(Path("tests/results/ocr-portfolio/registry.json").read_bytes())["registry"]
     entry = registry[name]
-    path = hf_hub_download(entry["repo"], entry["path"], revision=entry["revision"], cache_dir=scratch)
+    for attempt in range(3):
+        try:
+            path = hf_hub_download(entry["repo"], entry["path"], revision=entry["revision"], cache_dir=scratch)
+            break
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
     types = {x.name: x.tensor_type.name for x in gguf.GGUFReader(path).tensors}
     (OUT / (name + ".types.json")).write_text(json.dumps(types))
     image = {"smt-fp": "page_transcoda.png", "german-ocr-3.1": "cc0/german_official_print.jpg",
              "qari-ocr": "cc0/arabic_printed_line.png"}.get(name, "fox.png")
     sample = "tests/regression/images/" + image
+    if REPAIRED and name == "german-ocr-3.1":
+        from PIL import Image, ImageDraw, ImageFont
+        line = Image.new("RGB", (580, 112), "white")
+        font = ImageFont.truetype("DejaVuSans.ttf", 46)
+        ImageDraw.Draw(line).text((12, 21), "Grüße aus München 123", font=font, fill="black")
+        sample = "german-line.png"
+        line.save(sample)
     if name == "surya-det":
         return sp.call(["build/test-surya-det", path, sample])
     if name == "pplcnet-textline-ori":
@@ -262,7 +288,7 @@ def alias_probe(name, scratch):
     if engine:
         args = ["--ocr-pipeline", sample, "--ocr-engine", engine, "--ocr-rec", path,
                 "--ocr-max-tokens", "512", "--json"]
-    if FAST and name.startswith("pix2struct"):
+    if (FAST or REPAIRED) and name.startswith("pix2struct"):
         from PIL import Image
         os.environ["CRISPEMBED_PIX2STRUCT_BENCH"] = "1"
         for mode in ["RGB", "RGBA", "L"]:
@@ -272,7 +298,7 @@ def alias_probe(name, scratch):
                 r = sp.run(["build/crispembed", "-m", path, "--pix2struct", pic, "-t", "4",
                             "--pix2struct-max-tokens", "16"], capture_output=True, text=True,
                            errors="replace", env=dict(os.environ, CRISPEMBED_PIX2STRUCT_GGML_DECODE=dec))
-                print(mode, dec, r.returncode, r.stdout[:80], r.stderr[-1600:], flush=True)
+                print(mode, dec, r.returncode, repr(r.stdout[:80]), r.stderr[-1600:], flush=True)
     proc = sp.run(["build/crispembed", *args, "-t", "4"], stdout=sp.PIPE, text=True, errors="replace")
     text = proc.stdout.strip()
     if engine and text:
@@ -304,7 +330,8 @@ def line_cases(name, scratch):
         with (OUT / (name + ".jsonl")).open("a") as summary:
             print(json.dumps(row), file=summary)
 
-    if name not in LINES:
+    lang = name.removeprefix("fast-")
+    if lang not in LINES:
         det = get("dbnet-ic15-GGUF", "dbnet-ic15-f16.gguf", "980de5fa2523c5b8257fca82f51a5b5de13c9716")
         if name == "dbnet_trocr":
             model = get("trocr-small-printed-GGUF", "trocr-small-printed-q8_0.gguf",
@@ -321,18 +348,18 @@ def line_cases(name, scratch):
         return 0
 
     src = "e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
-    trained = Path(scratch) / (name + ".traineddata")
+    trained = Path(scratch) / (lang + ".traineddata")
     dataset = "tessdata_best"
-    if FAST:
+    if FAST or name.startswith("fast-"):
         dataset, src = "tessdata_fast", "87416418657359cb625c412a48b6e1d6d41c29bd"
     urllib.request.urlretrieve(f"https://raw.githubusercontent.com/tesseract-ocr/{dataset}/{src}/{trained.name}",
                                trained)
     print("traineddata", hashlib.sha256(trained.read_bytes()).hexdigest())
     face = {"ara": "Noto Sans Arabic", "jpn": "Noto Sans CJK JP", "chi_sim": "Noto Sans CJK SC",
-            "kor": "Noto Sans CJK KR"}.get(name, "DejaVu Sans")
+            "kor": "Noto Sans CJK KR"}.get(lang, "DejaVu Sans")
     filename, index = sp.check_output(["fc-match", "-f", "%{file}|%{index}", face], text=True).split("|")
     font = ImageFont.truetype(filename, 40, index=int(index))
-    text = LINES[name]
+    text = LINES[lang]
     x, y, w, h = font.getbbox(text)
     im = Image.new("L", (w-x+24, h-y+20), 255)
     ImageDraw.Draw(im).text((12-x, 10-y), text, font=font, fill=0)
@@ -347,7 +374,7 @@ def line_cases(name, scratch):
     for q in ["source", "f32", "f16", "q8_0", "q4_k"]:
         if q == "source" and conv:
             continue
-        model = fresh if q == "source" else get("tesseract-lstm-GGUF", f"tesseract-{name}-{q}.gguf",
+        model = fresh if q == "source" else get("tesseract-lstm-GGUF", f"tesseract-{lang}-{q}.gguf",
                                                  "e5ec90633b66bc683cb18d941d4f9816ac51127a")
         print(q, {t.name: t.tensor_type.name for t in gguf.GGUFReader(model).tensors}, flush=True)
         if not bake:
@@ -361,10 +388,49 @@ def line_cases(name, scratch):
     return bake or conv
 
 
-if SHARD == "mixed":
+if SHARD in ("mixed", "paired"):
     REV = "9c85a16e1184ca6ed7dc38374eb61ac7340ea481"
     CASES = ["trocr-small-printed-q8_0", "qari-ocr-2b-q8_0", "granite-vision-3.3-2b-q8_0",
              "h2ovl-mississippi-2b-q8_0"]
+
+
+def paired(name, scratch, variants):
+    """Test decoded quality of the best stage controls on two fixed inputs."""
+    import re
+    import unicodedata
+    from huggingface_hub import hf_hub_download
+    from rapidfuzz.distance import Levenshtein
+    folder = Path("tests/regression/images")
+    receipt = next(r for r in json.loads((folder / "cc0/ground_truth.json").read_bytes())["records"]
+                   if r["file"] == "commons_example_receipt.png")
+    cases = {"fox.png": "The quick brown fox jumps over the lazy dog. 12345",
+             "cc0/" + receipt["file"]: receipt["text"]}
+    if name.startswith("qari"):
+        cases = {"cc0/arabic_printed_line.png": "أبجدية عربية", "fox.png": cases["fox.png"]}
+    if name.startswith("trocr"):
+        det = hf_hub_download("cstr/dbnet-ic15-GGUF", "dbnet-ic15-f16.gguf",
+                              revision="980de5fa2523c5b8257fca82f51a5b5de13c9716", cache_dir=scratch)
+    for sample, gold in cases.items():
+        for label, model in variants.items():
+            args = ["-m", model, "--ocr", folder / sample, "--ocr-max-tokens", "512"]
+            if name.startswith("trocr"):
+                args = ["--ocr-pipeline", folder / sample, "--ocr-engine", "dbnet_trocr",
+                        "--ocr-det", det, "--ocr-rec", model, "--json"]
+            try:
+                r = sp.run(["build/crispembed", *args, "-t", "4"], text=True, capture_output=True,
+                           errors="replace", timeout=600)
+                code, text = r.returncode, r.stdout.strip()
+                if "--json" in args and text:
+                    text = json.loads(text)["full_text"]
+                if name.startswith("granite"):
+                    text = re.sub(r"</?doc>", "", text)
+            except sp.TimeoutExpired:
+                code, text = 124, ""
+            truth, text = (" ".join(unicodedata.normalize("NFC", t).split()) for t in (gold, text))
+            row = dict(variant=label + "/" + sample, text=text, truth=truth, rc=code,
+                       distance=Levenshtein.distance(truth, text))
+            with (OUT / (name + ".jsonl")).open("a") as f:
+                print(json.dumps(row), file=f)
 
 
 def mixed(name, scratch):
@@ -393,6 +459,8 @@ def mixed(name, scratch):
     settings = next(v for k, v in patterns.items() if name.startswith(k))
     summary = {}
     for label, pattern in settings.items():
+        if SHARD == "paired" and label != ("attention" if name.startswith("h2ovl") else "all-vision"):
+            continue
         writer = gguf.GGUFWriter(output, arch=reader.fields["general.architecture"].contents())
         for field in reader.fields.values():
             if field.name.startswith("GGUF.") or field.name == "general.architecture":
@@ -423,17 +491,19 @@ def mixed(name, scratch):
             rc = sp.call(cmd, stdout=log, stderr=sp.STDOUT)
         summary[label] = dict(tensors=replaced, rc=rc, bytes_added=output.stat().st_size - Path(base).stat().st_size)
         (OUT / (name + ".json")).write_text(json.dumps(summary))
+        if SHARD == "paired":
+            paired(name, scratch, {"q8": base, label: output, "f16": full})
     return int(not summary)
 
 
 def worker(name, scratch):
-    if SHARD == "mixed":
+    if SHARD in ("mixed", "paired"):
         return mixed(name, scratch)
     if SHARD == "aliases" and name in ALIASES:
         return alias_probe(name, scratch)
     if FAST and name.startswith("pix2struct"):
         return alias_probe(name, scratch)
-    if SHARD == "lines" and (not FAST or name in LINES):
+    if SHARD == "lines" and (not FAST or name in LINES) and not name.startswith("teleocr-"):
         if name in PROBES:
             os.environ["CRISPEMBED_PPOCRV6_DET_GRAPH_COMPARE"] = "1"
             return precision(name, scratch)
@@ -446,7 +516,7 @@ def worker(name, scratch):
                       "cc-by-nc-4.0": "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE",
                       "cc-by-nc-sa-3.0": "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE"}
         os.environ[load_flags[ACCEPTED[name]]] = "1"
-    if SHARD == "extended":
+    if SHARD == "extended" or RECODED:
         return alias_probe(name, scratch)
     if name in PROBES:
         return precision(name, scratch)
@@ -528,11 +598,13 @@ def main():
         run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub==0.36.0",
              "gguf==0.17.1", "rapidfuzz==3.14.3"])
         h.install_build_toolchain()
+        if REPAIRED:
+            run(["apt-get", "install", "-y", "fonts-dejavu-core"])
         if SHARD == "lines":
             run(["apt-get", "install", "-y", "fontconfig", "fonts-noto-core", "fonts-noto-cjk", "tesseract-ocr"])
     entries = json.loads(Path("tests/regression/manifest.json").read_bytes())["models"]
     targets = {x["diff"]["binary"] for x in entries if x["name"] in CASES and x.get("diff")}
-    if SHARD in ("precision", "mixed"):
+    if SHARD in ("precision", "mixed", "paired"):
         targets = {PROBES[x]["target"] for x in CASES}
     elif SHARD == "extended":
         targets = {"test-surya-det", "test-pplcnet-orientation", "test-oxr-dfine-diff"}
@@ -558,7 +630,7 @@ def main():
                 proc = sp.Popen([sys.executable, str(SCRIPT), name, tmp],
                                 stdout=log, stderr=sp.STDOUT, start_new_session=True)
                 try:
-                    code = proc.wait(timeout=6600 if SHARD == "pages" else 1200)
+                    code = proc.wait(timeout=6600 if SHARD in ("pages", "paired") else 1200)
                 except sp.TimeoutExpired:
                     os.killpg(proc.pid, 9)
                     proc.wait()

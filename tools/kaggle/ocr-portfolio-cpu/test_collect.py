@@ -7,6 +7,10 @@ import collect
 
 
 class TestReduction(unittest.TestCase):
+    def test_interleaved_loader(self):
+        log = "layer: cos=1.0 cos_globcrispembed_diff: loaded 45 tensors from ref.gguf\n=1.0 PASS"
+        self.assertEqual(collect.describe(log)["counts"], {"PASS": 1})
+
     def test_strict_stage_status_survives_repeat(self):
         log = """[a] FAIL diff logits cos=0.1 FAIL
         diff logits: cos_min=0.91 max_abs=3.0 FAIL

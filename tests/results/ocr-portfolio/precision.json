@@ -1407,7 +1407,7 @@
    "l.lm_head.weight": "F32"
   },
   "counts": {
-   "PASS": 27,
+   "PASS": 28,
    "FAIL": 2
   },
   "first_failure": "llm_layer_0",
@@ -1580,6 +1580,13 @@
     "|mine|": 86003.6797,
     "|ref|": 86006.2188
    },
+   "vis_patch_embed": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 1.1e-05,
+    "|mine|": 295.11,
+    "|ref|": 295.11
+   },
    "vis_post_norm": {
     "status": "PASS",
     "cos": 0.999981,
@@ -1631,7 +1638,7 @@
    "l.lm_head.weight": "Q8_0"
   },
   "counts": {
-   "PASS": 15,
+   "PASS": 16,
    "FAIL": 14
   },
   "first_failure": "vis_layer_14",
@@ -1803,6 +1810,13 @@
     "max_abs": 217.526489,
     "|mine|": 85834.7656,
     "|ref|": 86006.2188
+   },
+   "vis_patch_embed": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 1.1e-05,
+    "|mine|": 295.11,
+    "|ref|": 295.11
    },
    "vis_post_norm": {
     "status": "FAIL",
@@ -1856,7 +1870,7 @@
    "l.lm_head.weight": "Q4_K"
   },
   "counts": {
-   "PASS": 15,
+   "PASS": 16,
    "FAIL": 14
   },
   "first_failure": "vis_layer_14",
@@ -2028,6 +2042,13 @@
     "max_abs": 217.526489,
     "|mine|": 85834.7656,
     "|ref|": 86006.2188
+   },
+   "vis_patch_embed": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 1.1e-05,
+    "|mine|": 295.11,
+    "|ref|": 295.11
    },
    "vis_post_norm": {
     "status": "FAIL",
