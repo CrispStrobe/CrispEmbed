@@ -517,7 +517,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-572 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+573 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -798,6 +798,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_GRANITE_BICUBIC` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_CPU` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_LLM_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` | last token's per-layer hidden states — the gv_llm_decode_step scalar path does NOT exercise the graph, so this is the only way to diff it. |
 | `CRISPEMBED_GRANITE_LLM_SCALAR` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |

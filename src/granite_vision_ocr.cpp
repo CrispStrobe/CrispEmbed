@@ -17,6 +17,7 @@
 // The key differences are documented inline.
 
 #include "granite_vision_ocr.h"
+#include "image_preprocess.h"
 #include "core/sched_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
@@ -1313,7 +1314,8 @@ void granite_vision_dump_llm(granite_vision_context * ctx, const int * tokens, i
 
 const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_t * pixels, int width, int height,
                                       int channels, const char * prompt, int * out_len) {
-    if (!ctx || !pixels || width <= 0 || height <= 0) return nullptr;
+    if (!ctx || !pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4))
+        return nullptr;
 
     int img_size = ctx->vis_image_size;
     int ps = ctx->vis_patch_size;
@@ -1329,6 +1331,12 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
     // already-ranged reference, so this step is not exercised there.
     // (single tile; LLaVA-Next anyres tiling not yet implemented)
     std::vector<float> image(3 * img_size * img_size);
+    // Isolate resampling from any-resolution tiling on the same single tile.
+    std::vector<float> resized;
+    if (core_env::on("CRISPEMBED_GRANITE_BICUBIC")) {
+        resized.resize((size_t)img_size * img_size * channels);
+        image_preproc::resize_bicubic_u8_hwc(pixels, height, width, resized.data(), img_size, img_size, channels);
+    }
     for (int c = 0; c < 3; c++)
         for (int y = 0; y < img_size; y++)
             for (int x = 0; x < img_size; x++) {
@@ -1336,8 +1344,10 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
                 float sx = (x + 0.5f) * width / img_size - 0.5f;
                 int iy = std::max(0, std::min(height - 1, (int)(sy + 0.5f)));
                 int ix = std::max(0, std::min(width - 1, (int)(sx + 0.5f)));
-                int src_idx = channels > 1 ? (iy * width + ix) * channels + c : iy * width + ix;
-                image[c * img_size * img_size + y * img_size + x] = (pixels[src_idx] / 255.0f - 0.5f) / 0.5f;
+                const int ch = channels == 1 ? 0 : c;
+                const float value = resized.empty() ? pixels[((size_t)iy * width + ix) * channels + ch]
+                                                    : resized[((size_t)y * img_size + x) * channels + ch];
+                image[c * img_size * img_size + y * img_size + x] = (value / 255.0f - 0.5f) / 0.5f;
             }
 
     const bool bench = ctx->bench;
