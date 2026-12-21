@@ -132,6 +132,15 @@ GGUFs at `6b24bd0a` omit BPE data and the normal CLI can fall back to
 comma-separated IDs. The converter now uses the canonical Qwen3-VL
 layout and requires vocabulary and merges.
 
+The [actual CLI control](../tests/results/ocr-portfolio/ovis.json)
+confirmed that both published quantized aliases returned comma-separated
+IDs. The [fresh conversion](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50780365718)
+loaded 151,669 tokens and 151,387 merges. With the upstream instruction
+passed via `--ocr-prompt`, the CLI read the complete sentence and digits.
+The [fresh F16 diff](../tests/results/ocr-portfolio/firered-fresh.json)
+matched all 17 completion IDs. It passed 39/58 intermediate checks.
+Use a new conversion for text. The existing Hub files have not changed.
+
 ### GLM-OCR
 
 The [upstream Transformers 5.4.0 replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50776972841)
@@ -199,6 +208,10 @@ also reproduced the Japanese error. The initial NumPy text decoder
 only mapped single output classes, so its CJK transcript mismatches are
 separate from its numerical checks. The corrected dumper composes
 complete unichar codes and keeps unknown classes visible.
+On the [six new bakes](../tests/results/ocr-portfolio/recoded.json)
+all 54 fresh stages and six native versus NumPy decodes agreed, including
+the failed fast Japanese recognition. The system Tesseract executable
+read the same Japanese line correctly.
 
 The [controlled retry](../tests/results/ocr-portfolio/recoder.json)
 recovered exact Arabic on all five variants with
@@ -220,11 +233,34 @@ failures, but introduced an Italian error on four variants. Keep it opt-in.
   matched the same crops. Default F16 and F32 each agreed with Python
   on 2/2 fox lines, 11/11 strip lines and 36/37 page lines. Maximum
   page confidence difference was 0.15167. This leaves one line and
-  confidence calibration open. No separate Latin G2 qualification.
+  confidence calibration open. The [English scorecard](../tests/results/ocr-portfolio/easyocr.json)
+  also shows the full pipeline found no regions on the simple form.
+- **EasyOCR Latin G2.** [Original Reader with English and German](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50784172101)
+  matched F16 and F32 on 2/2, 9/11 and 29/37 identical crops.
+  [Restricting native CTC classes](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50787580860)
+  to the reader's alphabet raised agreement from 40/50 to 48/50
+  for each precision. Set `CRISPEMBED_EASYOCR_ALLOWLIST` to the actual
+  UTF-8 character set including required punctuation and spaces. Unset
+  keeps the full alphabet. On the German page CER fell from 41.33%
+  to 40.34%. Compare [default](../tests/results/ocr-portfolio/latin.json)
+  and [filtered](../tests/results/ocr-portfolio/latin-filter.json)
+  scores before applying language restrictions.
 - **Surya, PP-LCNet and D-FINE.** Surya found both lines at confidence
   0.996 and 1.000. PP-LCNet selected 0 degrees and matched scalar and
   graph logits to six decimals. OXR D-FINE completed two calls. There
   was no external layout reference in this smoke test.
+- **Pix2Struct.** The [negative controls](../tests/results/ocr-portfolio/corrected.json)
+  reproduced a GGML assertion on both models in RGB, RGBA and grayscale
+  with both decoders. The computed patch and position sum had been marked
+  as a graph input. Removing that declaration and loading RGB consistently
+  [restored all twelve calls](../tests/results/ocr-portfolio/repaired.json).
+  Base emitted an image tag and TextCaps generated a caption omitting the
+  digits. Reserve these for structured extraction and captioning.
+- **German.** German-OCR 3.1 Q4 timed out after 1,200 seconds on the
+  24,840-patch historical page. It read “Grüße aus München 123” exactly
+  on the small control. Tesseract German with DBNet made 181 edits on
+  1,009 reference characters on that historical page after collapsing
+  whitespace. The driver had no pinned answer for that case.
 
 ## Formulae and scores
 
@@ -232,7 +268,8 @@ failures, but introduced an Italian error on four variants. Keep it opt-in.
   On the printed quadratic, BTTR and PosFormer matched, HMER replaced
   the radical with an ellipsis and other symbols (36.67% normalized CER).
   Texo-Distill Q4 changed `4 a c` to `4 \partial C`, exactly at its 20%
-  tolerance. Treat that result as mathematically wrong. PP-FormulaNet-L
+  tolerance. Q8 repeated the same substitution with array markup.
+  Treat both results as mathematically wrong. PP-FormulaNet-L
   Q8 matched the pinned output and Q4 differed in formatting (1.52%).
   The updated manifest scores the previously unscored live cases.
 - MixTex, pix2tex, TexTeller and TrOMR matched their individual fixtures.
@@ -267,6 +304,26 @@ H2OVL output-head restoration alone added 240.7 MB and fixed zero
 misses. Qari FFN-only restoration improved the minimum to 0.991414
 but left two misses. These findings prioritize which groups to test.
 
+The [paired CLI test](../tests/results/ocr-portfolio/paired.json)
+then ran each original Q8 file, restored candidate and F16 file on the same
+two images. Whitespace was collapsed and case was preserved. Each row
+below gives the harder input. All three variants read the 50-character
+fox sentence exactly except TrOCR, which made 34 edits in all three arms,
+mostly capitalization.
+
+| Model and input | Reference characters | Q8 edits | Restored edits | F16 edits |
+|---|---:|---:|---:|---:|
+| Granite, receipt | 407 | 32 | 31 | 27 |
+| H2OVL 2B, receipt | 407 | 253 | 253 | 253 |
+| DBNet and TrOCR, receipt | 407 | 345 | 345 | 345 |
+| Qari, Arabic line | 12 | 4 | 4 | 4 |
+
+H2OVL consistently omitted the middle of the receipt. Qari returned
+“جريدة عربية” in all three arms. Revisit crop size, language prompts,
+line segmentation and the original decoded outputs before spending the
+extra memory. None of these four substitutions demonstrated a substantial
+reading improvement.
+
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|
 | OvisOCR3 | At 4,032 patches the [test-only Markdown replay](ovisocr3-parity.md#native-replay-at-4032-patches) matched 689 and 1,543 completion IDs through EOS | 39/40 and 40/40 prefill checks. One final norm max error missed by 6.9%. Shipping plain mode caps at 1,024 patches. Full Space geometry and BF16 remain unverified |
@@ -277,10 +334,40 @@ but left two misses. These findings prioritize which groups to test.
 | Qari | F16 6/6 | Q8 and Q4 both reached only 0.694397 at the merger despite F16 merger weights |
 | GOT-OCR2 | F16-r2 19/19, Q4 normalized text exact | Q8-r2, Q4 and mixed missed 10, 16 and 11 strict comparisons. The looser manifest threshold passes Q4 |
 | Jina OCR | Q8 and Q4 normalized text exact | Need original multimodal prefill and generation on long pages |
-| TeleOCR | F16, Q8 and Q4_K-M matched the short transcript | First mixed Q4 download was incomplete |
+| TeleOCR | F16, Q8, Q4_K-M and mixed Q4 matched the short transcript | Incomplete mixed download resolved on [retry](../tests/results/ocr-portfolio/retry.json) |
 | OXR-1.0 | F16, Q8 and Q4-head matched the short transcript | Exercise document layout, reading order and EOS on full pages |
 | Nanonets-OCR-s and LFM2.5-VL | Both matched the short transcript in the [extended replay](../tests/results/ocr-portfolio/extended.json) | Replay LFM2.5-VL with the two paired processor references, and capture Nanonets prefill |
 | PaddleOCR-VL 0.9 | Q8 reads the sentence | Drops the digits. Corrected oracle gives 12.24% CER against a 12% limit |
 | LightOnOCR-2 | Exact short fixture | 28.01% CER on the form at 1,024 tokens. Repeat with a longer budget |
 | DeepSeek-OCR2 and Unlimited | DeepSeek split and stacked matched short text. Unlimited stacked CER 2.20% | Check layout coordinates, truncation and long-page repeats separately |
-| Qwen2.5-VL-3B | [Separate research replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669436634) | Loader rejection in the baseline is excluded from accuracy. Keep this archive separate from Qwen3 |
+| Qwen2.5-VL-3B | [Separate research replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669436634) reached EOS with a newline replacing a space | 18/35 below 0.995, first at vision 14. Loader rejection in the new baseline is excluded from accuracy |
+
+### Additional alias checks
+
+The [29-case replay](../tests/results/ocr-portfolio/aliases.json)
+confirmed exact visible text for all three PP-OCRv6 tiers, Tesseract
+English, Granite Q8 and SmolDocling after the parsing repairs.
+The old stage checks still fail on PP small and medium and Granite Q8.
+
+- PaddleOCR-VL 0.9 Q4 returned only the first line. Both 1.6 Q8 and Q4
+  dropped “over” and all five digits. 1.8 F16 was exact.
+- H2OVL 800M and 2B, InternVL2.5 2B, Nanonets-OCR2 1.5B,
+  MiniCPM mixed Q4 and MinerU Q8 and mixed Q4 matched the short text.
+  Granite Q4 substituted a comma for the period. Qari Q4 read the
+  Arabic line as “جريدة العربية” instead of “أبجدية عربية”.
+- Unlimited-OCR-2 Q8-sh16 and mixed Q4 matched the text after the
+  layout prefix. Their bottom coordinates differed by 12 units.
+  The [standard F16 and Q8 files](../tests/results/ocr-portfolio/remaining.json)
+  both matched the text and Q8-sh16 coordinates. InternVL2-1B Q8
+  also read the short fixture exactly.
+  SMT-FP produced notation on a score with no pinned SMT-FP answer.
+- The initial OvisOCR2 alias call omitted the master engine switch.
+  The [three-gate replay](../tests/results/ocr-portfolio/ovis.json)
+  read the entire short text. This does not resolve its long-page errors.
+- OvisOCR3 was reconstructed from the pinned checkpoint after running the
+  Transformers 5.16.1 dual-EOS probe. The first attempt stopped before
+  fetching weights because the installed-runtime proof was absent.
+  The [retry](../tests/results/ocr-portfolio/ovis3.json) matched the
+  [reviewed F16 file hash](../tests/results/qwen35-ocr/ovisocr3-native-model.json)
+  and produced exact text in the plain CLI pipeline. The larger Markdown
+  experiment still has separate limits.

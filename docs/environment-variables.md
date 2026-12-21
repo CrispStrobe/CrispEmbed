@@ -517,7 +517,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-568 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+572 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -716,6 +716,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_EASYOCR_ALLOWLIST` | value | unset | value | tuning / config | `src/easyocr_ocr.cpp` | EasyOCR Reader excludes characters outside its language set and renormalizes the remaining probabilities. Keep the CTC blank at 0. |
 | `CRISPEMBED_EASYOCR_CONTRAST_RETRY` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/easyocr_ocr.cpp` | strictly more confident. Default on; CRISPEMBED_EASYOCR_CONTRAST_RETRY=0 keeps the single pass. |
 | `CRISPEMBED_EASYOCR_FLOOR_WIDTH` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/easyocr_ocr.cpp` | matched Python on only 1/2, 6/11 and 21/36 page lines (fox, scan_strip, scan_page_pd) against 2/2, 11/11 and 36/36 with truncation. |
 | `CRISPEMBED_EASYOCR_LIBPNG_GREY` | on | off | bool | default-off experimental / opt-in | `src/easyocr_ocr.cpp` | Python's readtext(<png path>); it differs by -1 on ~half the pixels of a scan and is only meaningful when the pixels came from a PNG file. |
@@ -1624,6 +1625,8 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_SMOLDOCLING_BENCH` | on | off | bool | debug | `src/smoldocling_ocr.cpp` |  |
+| `CRISPEMBED_SMOLDOCLING_HF455_POS` | on | off | bool | default-off experimental / opt-in | `src/smoldocling_ocr.cpp` | positive index lands in the preceding bucket. 4.51.3 and the newer clamped implementation keep the identity mapping. |
+| `CRISPEMBED_SMOLDOCLING_PILLOW` | on | off | bool | default-off experimental / opt-in | `src/smoldocling_ocr.cpp` |  |
 | `CRISPEMBED_SMOLDOCLING_SCALAR_PATCH` | on | off | bool | default-off experimental / opt-in | `src/smoldocling_ocr.cpp` |  |
 
 ### spacy_pipeline
@@ -1674,6 +1677,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_TESSERACT_ARABIC_ORDER` | on | off | bool | default-off experimental / opt-in | `src/tesseract_lstm.cpp` | The LSTM emits visual order. Restrict this diagnostic to unmarked basic Arabic letters and spaces. Mixed runs need a bidi implementation. |
 | `CRISPEMBED_TESSERACT_BEAM_WIDTH` | value | unset | int | tuning / config | `src/tesseract_lstm.cpp` |  |
 | `CRISPEMBED_TESSERACT_DAWG_LOAD` | on | off | bool | default-off experimental / opt-in | `src/tesseract_lstm.cpp` | DAWG payloads are opt-in. Existing GGUFs do not contain them, and loading them must not alter the default recognition path. |
 | `CRISPEMBED_TESSERACT_DAWG_PREFIX_SCORE` | on | off | bool | default-off experimental / opt-in | `src/tesseract_lstm.cpp` |  |

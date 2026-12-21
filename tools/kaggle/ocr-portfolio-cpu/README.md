@@ -18,6 +18,9 @@ from the array when unavailable. The page shard needs the
 | precision | Archived references and tensor storage, 37 variants |
 | recheck / consent | Historical detector retry / nine restricted probes |
 | aliases / extended | Corrected pipeline, auxiliary models and additional VLMs |
+| remaining | Texo-Distill Q8, InternVL2-1B Q8 and two Unlimited-OCR-2 variants |
+| paddle | Default, position-only and four combined compatibility switches on five files |
+| ovis / ovis3 | Plain Ovis pipeline and old FireRed files / OvisOCR3 reconstruction only |
 | lines / recoder / fast | Best source, controlled decoder settings, fast source and selected corrected cases |
 | recoded / repaired | CJK code composition and TeleOCR retry / Pix2Struct input and decoder controls and German short line |
 | mixed | Restore selected original matrices in Q8 files, never publish the products |
@@ -52,6 +55,7 @@ python collect.py portfolio portfolio.json
 python collect.py lines lines.json --mode samples
 python collect.py pages pages.json --mode samples
 python collect.py mixed mixed.json --mode controls
+python collect.py english easyocr.json --mode easyocr
 ```
 
 Use the default mode for indexed case logs. Use samples for page and

@@ -56,6 +56,19 @@ def describe(log):
     return dict(counts=counts, first_failure=first, stages=taps)
 
 
+def fox(alias, text):
+    """Keep structural payload differences separate from visible fox text."""
+    truth = "The quick brown fox jumps over the lazy dog. 12345"
+    raw = " ".join(text.split())
+    if alias.startswith("unlimited-ocr2"):
+        text = re.sub(r"^<PAGE><BLOCK>text\[\d+, \d+, \d+, \d+\]<FORK>", "", text)
+    if alias.startswith("granite-vision"):
+        text = re.sub(r"</?doc>", "", text)
+    return dict(raw_exact=raw == truth, fox_exact=" ".join(text.split()) == truth,
+                token_id_fallback=bool(re.fullmatch(r"\d+(,\d+){5,}", raw)),
+                has_digits="12345" in text)
+
+
 def controls(folder):
     results = {}
     metadata = {}
@@ -97,6 +110,15 @@ def controls(folder):
                 if match:
                     row["argmax"] = match[0]
     return results
+
+
+def easyocr(folder):
+    report = json.loads((folder / "report.json").read_bytes())
+    return dict(model=report.get("model", "english_g2"), source=report["source"],
+                lines={k: v for k, v in report["verdict"].items() if k.startswith("lines.")},
+                pages={name: {arm: dict(rc=run["rc"], regions=run["json"].get("n_regions"),
+                                       cer=run.get("cer")) for arm, run in variants.items()}
+                       for name, variants in report["page"].items()})
 
 
 def samples(folder):
@@ -157,9 +179,11 @@ def summarize(directory):
             if "text" in result:
                 row["output_length"] = len(result["text"])
                 if result.get("sample", "").endswith("/fox.png") and result.get("alias"):
-                    text = " ".join(result["text"].split())
-                    row["fox_exact"] = text == "The quick brown fox jumps over the lazy dog. 12345"
-                    row["has_digits"] = "12345" in text
+                    row.update(fox(result["alias"], result["text"]))
+                elif result.get("sample") == "german-line.png":
+                    row["line_exact"] = result["text"] == "Grüße aus München 123"
+                elif result.get("alias") == "qari-ocr":
+                    row["line_exact"] = result["text"] == "أبجدية عربية"
             for key in ["cer", "sample", "revision", "exit"]:
                 if key in result:
                     row[key] = result[key]
@@ -181,6 +205,12 @@ def summarize(directory):
             row["blocked"] = "GGML assertion"
         if row["code"] == 124:
             row["blocked"] = "timeout"
+        if row.get("token_id_fallback"):
+            row["blocked"] = "raw IDs"
+        if "needs --ocr-rec FILE, an empty custom prompt, and all three gates" in log:
+            row["blocked"] = "missing engine gate"
+        if "installed HF EOS runtime proof absent" in log:
+            row["blocked"] = "missing EOS proof"
         if name.startswith("pix2struct"):
             row["decode_controls"] = {
                 mode + "-graph" + arm: int(rc)
@@ -196,7 +226,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--mode", choices=["controls", "samples", "summarize"], default="summarize")
+    parser.add_argument("--mode", choices=["controls", "samples", "summarize", "easyocr"], default="summarize")
     args = parser.parse_args()
-    reduce = {"controls": controls, "samples": samples, "summarize": summarize}[args.mode]
+    reduce = {"controls": controls, "samples": samples, "summarize": summarize, "easyocr": easyocr}[args.mode]
     args.output.write_text(json.dumps(reduce(args.folder), indent=1, allow_nan=False) + "\n")

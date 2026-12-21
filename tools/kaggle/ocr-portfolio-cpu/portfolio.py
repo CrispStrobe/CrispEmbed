@@ -215,6 +215,28 @@ if REPAIRED:
     CASES = ["pix2struct-base", "pix2struct-textcaps", "german-ocr-3.1"]
 
 
+PADDLE = SHARD == "paddle"
+if PADDLE:
+    REV = "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c"
+    SHARD = "aliases"
+    CASES = ["paddleocr-vl", "paddleocr-vl-q4k", "paddleocr-vl-1.6", "paddleocr-vl-1.6-q4k", "paddleocr-vl-1.8"]
+    ALIASES.append("paddleocr-vl")
+
+if SHARD == "remaining":
+    REV = "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c"
+    SHARD = "aliases"
+    CASES = ["texo-distill", "internvl2-1b", "unlimited-ocr2-q8", "unlimited-ocr2"]
+    ALIASES.extend(CASES)
+
+if SHARD in ("ovis", "ovis3"):
+    solo = SHARD == "ovis3"
+    REV = "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c"
+    SHARD = "aliases"
+    ALIASES.append("ovisocr3-f16")
+    CASES = ["ovisocr2-f16", "ovisocr3-f16", "firered-ocr", "firered-ocr-q4k"]
+    if solo:
+        CASES = ["ovisocr3-f16"]
+
 if SHARD == "extended":
     REV = "ccf319d4437b0fa4c00b983b1fb611ec7b6026ea"
     CASES = """surya-det pplcnet-textline-ori oxr-1.0-dfine-layout teleocr-f16 teleocr-q8_0
@@ -223,21 +245,53 @@ if SHARD == "extended":
 
 
 def alias_probe(name, scratch):
-    import gguf
-    from huggingface_hub import hf_hub_download
     registry = json.loads(Path("tests/results/ocr-portfolio/registry.json").read_bytes())["registry"]
-    entry = registry[name]
+    if name == "ovisocr3-f16":
+        import hashlib
+        deps = Path(scratch) / "deps"
+        sp.check_call([sys.executable, "-m", "pip", "install", "-q", "--target", deps,
+                       "transformers==5.16.1", "tokenizers==0.23.3", "numpy==2.2.6",
+                       "huggingface-hub==1.33.0", "gguf==0.19.0", "safetensors==0.8.0"])
+        env = dict(os.environ, HF_HOME=scratch, PYTHONPATH=str(deps))
+        sp.check_call([sys.executable, "-c",
+                       "import runpy,sys; from pathlib import Path; "
+                       "runpy.run_path('tools/ci-heavy/ovisocr3_native14.py')"
+                       "['installed_hf_stop_probe'](Path(sys.argv[1]))", scratch], env=env)
+        env["CRISPEMBED_OVISOCR3_HF_STOP_PROOF"] = str(Path(scratch) / "ovisocr3-hf-stop-runtime.json")
+        path = Path(scratch) / "ovisocr3-f16.gguf"
+        sp.check_call([sys.executable, "models/convert-qwen35-ocr-to-gguf.py",
+                       "--model", "ATH-MaaS/OvisOCR3", "--revision", "5f6ce6932efee9ec10c30746db55bd780214b7fd",
+                       "--profile", "ovisocr3-hf-reference", "--dtype", "f16", "--output", path],
+                      env=env)
+        proof = json.loads(Path("tests/results/qwen35-ocr/ovisocr3-native-model.json").read_bytes())
+        with path.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        print("F16", digest)
+        assert digest == proof["producer"]["exports"]["f16"]["model_sha256"]
+    else:
+        path = download_alias(registry[name], scratch)
+    return run_alias(name, path, scratch)
+
+
+def download_alias(entry, scratch):
+    from huggingface_hub import hf_hub_download
     for attempt in range(3):
         try:
             path = hf_hub_download(entry["repo"], entry["path"], revision=entry["revision"], cache_dir=scratch)
-            break
+            return path
         except OSError:
             if attempt == 2:
                 raise
             time.sleep(5 * (attempt + 1))
+
+
+def run_alias(name, path, scratch):
+    import gguf
+    from huggingface_hub import hf_hub_download
     types = {x.name: x.tensor_type.name for x in gguf.GGUFReader(path).tensors}
     (OUT / (name + ".types.json")).write_text(json.dumps(types))
-    image = {"smt-fp": "page_transcoda.png", "german-ocr-3.1": "cc0/german_official_print.jpg",
+    image = {"smt-fp": "page_transcoda.png", "texo-distill": "formula_quadratic.png",
+             "german-ocr-3.1": "cc0/german_official_print.jpg",
              "qari-ocr": "cc0/arabic_printed_line.png"}.get(name, "fox.png")
     sample = "tests/regression/images/" + image
     if REPAIRED and name == "german-ocr-3.1":
@@ -258,6 +312,18 @@ def alias_probe(name, scratch):
             return sp.call(["build/test-oxr-dfine-diff", "--model", path, "--image", sample,
                             "--repeat", "2", "--threads", "4"])
     args = ["-m", path, "--ocr", sample, "--ocr-max-tokens", "512"]
+    if PADDLE:
+        gold = "The quick brown fox jumps over the lazy dog. 12345"
+        keys = ["INTERP_POS", "PREPROC", "EXACT_OPS", "NO_DUMMY_PREFIX"]
+        for variant, options in [("default", []), ("positions", keys[:1]), ("all", keys)]:
+            overrides = {"CRISPEMBED_PADDLEOCR_VL_" + k: "1" for k in options}
+            result = sp.run(["build/crispembed", *args, "-t", "4"], capture_output=True, text=True,
+                            errors="replace", env=dict(os.environ, **overrides))
+            print(variant, result.stderr[-400:], flush=True)
+            row = dict(variant=variant, truth=gold, text=" ".join(result.stdout.split()), rc=result.returncode)
+            with (OUT / (name + ".jsonl")).open("a") as summary:
+                print(json.dumps(row), file=summary)
+        return 0
     engine = None
     if name.startswith("teleocr-"):
         os.environ["CRISPEMBED_TELEOCR"] = "1"
@@ -265,6 +331,7 @@ def alias_probe(name, scratch):
     elif name.startswith("oxr-"):
         engine = "oxr"
     elif name == "lfm2-vl":
+        entry = json.loads(Path("tests/results/ocr-portfolio/registry.json").read_bytes())["registry"][name]
         hf_hub_download(entry["repo"], "mmproj-LFM2.5-VL-3B-F16.gguf",
                         revision=entry["revision"], cache_dir=scratch)
         engine = name
@@ -280,9 +347,11 @@ def alias_probe(name, scratch):
         engine = "minicpm-ocr"
         os.environ.update(CRISPEMBED_MINICPM_OCR="1", CRISPEMBED_QWEN35_OCR="1",
                           CRISPEMBED_QWEN35_QUANT="1")
-    elif name.startswith("ovisocr2"):
-        engine = "ovisocr2"
-        os.environ.update(CRISPEMBED_OVISOCR2_FRONTEND="1", CRISPEMBED_OVISOCR2_INFERENCE="1",
+    elif name.startswith("ovisocr"):
+        engine = name.split("-")[0]
+        os.environ["CRISPEMBED_" + engine.upper() + "_FRONTEND"] = "1"
+        os.environ["CRISPEMBED_" + engine.upper() + "_INFERENCE"] = "1"
+        os.environ.update(CRISPEMBED_QWEN35_OCR="1",
                           CRISPEMBED_QWEN35_VISION_PRECISE_NORM="1", CRISPEMBED_QWEN35_VISION_PRECISE_ATTN="1",
                           CRISPEMBED_QWEN35_VISION_CASCADE_NORM="0")
     if engine:

@@ -7,6 +7,11 @@ import collect
 
 
 class TestReduction(unittest.TestCase):
+    def test_scoped_text_extraction(self):
+        tagged = "<PAGE><BLOCK>text[33, 196, 636, 740]<FORK>The quick brown fox jumps over the lazy dog. 12345"
+        self.assertTrue(collect.fox("unlimited-ocr2", tagged)["fox_exact"])
+        self.assertFalse(collect.fox("other", tagged)["fox_exact"])
+        self.assertTrue(collect.fox("firered-ocr", "785,3974,13876,38835,34208,916")["token_id_fallback"])
     def test_interleaved_loader(self):
         log = "layer: cos=1.0 cos_globcrispembed_diff: loaded 45 tensors from ref.gguf\n=1.0 PASS"
         self.assertEqual(collect.describe(log)["counts"], {"PASS": 1})
