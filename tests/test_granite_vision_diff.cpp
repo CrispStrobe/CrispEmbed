@@ -17,7 +17,7 @@
 #include <fstream>
 
 #ifdef GRANITE_REFERENCE_TEST
-const char * granite_vision_replay(granite_vision_context *, const uint8_t *, int, int, gv_dump_cb, void *);
+const char * granite_vision_replay(granite_vision_context *, const uint8_t *, int, int, gv_dump_cb, void *, bool);
 #endif
 
 static crispembed_diff::Ref * g_ref = nullptr;
@@ -112,7 +112,7 @@ static int crispembed_test_main(int argc, char ** argv) {
     int threads = 2;
 #ifdef GRANITE_REFERENCE_TEST
     if (argc == 5) {
-        if (std::strcmp(argv[4], "--page")) return 2;
+        if (std::strcmp(argv[4], "--page") && std::strcmp(argv[4], "--fallback")) return 2;
         threads = 4;
     }
 #endif
@@ -132,8 +132,9 @@ static int crispembed_test_main(int argc, char ** argv) {
         std::vector<uint8_t> rgb(size_t(w) * h * 3);
         if (!input.read(reinterpret_cast<char *>(rgb.data()), rgb.size())) return 2;
         Replay state;
-        granite_vision_set_max_tokens(ctx, argc == 5 ? 1024 : 48);
-        const char * text = granite_vision_replay(ctx, rgb.data(), w, h, replay_cb, &state);
+        const bool fallback = argc == 5 && !std::strcmp(argv[4], "--fallback");
+        granite_vision_set_max_tokens(ctx, argc == 5 && !fallback ? 1024 : 48);
+        const char * text = granite_vision_replay(ctx, rgb.data(), w, h, replay_cb, &state, fallback);
         if (!text || state.ids.empty()) return 2;
         replay_cb("generated_ids", state.ids.data(), int(state.ids.size()), &state);
         for (const auto & key : ref.tensor_names()) {

@@ -229,6 +229,9 @@ struct granite_vision_context {
     // "persistent decode graph" question is answerable from a run's stderr.
     double o5_build_ms = 0.0, o5_compute_ms = 0.0;
     int o5_steps = 0;
+#ifdef GRANITE_REFERENCE_TEST
+    bool force_fallback = false;
+#endif
 
     // Weight storage
     core_gguf::WeightLoad wl;
@@ -628,6 +631,36 @@ static void gv_free_kv_cache(granite_vision_context * ctx) {
     ctx->kvc_max_seq = 0;
 }
 
+// An allocation failure happens before the new token writes any K/V. Copy
+// only completed positions, including visual tokens and earlier decode steps.
+// Graph tensors are [layer, head, position, channel]. The scalar attention
+// helper indexes [layer, K or V, position, head, channel].
+static bool gv_restore_scalar_cache(granite_vision_context * ctx) {
+    const int past = ctx->n_past, capacity = ctx->kvc_max_seq;
+    if (!ctx->kvc_buf || past <= 0 || past >= capacity) return false;
+    const int hd = ctx->llm_dim / ctx->llm_heads, heads = ctx->llm_kv_heads, layers = ctx->llm_layers;
+    const int width = hd * heads;
+    ctx->kv_cache = core_vlm::alloc_kv_cache(layers, capacity, heads, hd);
+    std::vector<ggml_fp16_t> row(size_t(past) * hd);
+    for (auto * tensor : { ctx->kvc_k, ctx->kvc_v }) {
+        for (int layer = 0; layer < layers; ++layer) {
+            const size_t base = tensor == ctx->kvc_k ? core_vlm::kv_k_offset(layer, 0, width, capacity, layers)
+                                                     : core_vlm::kv_v_offset(layer, 0, width, capacity, layers);
+            for (int head = 0; head < heads; ++head) {
+                ggml_backend_tensor_get(tensor, row.data(), layer * tensor->nb[3] + head * tensor->nb[2],
+                                        row.size() * sizeof(ggml_fp16_t));
+                for (int pos = 0; pos < past; ++pos) {
+                    float * dst = ctx->kv_cache.data() + base + size_t(pos) * width + head * hd;
+                    ggml_fp16_to_fp32_row(row.data() + size_t(pos) * hd, dst, hd);
+                }
+            }
+        }
+    }
+    ctx->kv_allocated = capacity;
+    gv_free_kv_cache(ctx);
+    return true;
+}
+
 static bool gv_alloc_kv_cache(granite_vision_context * ctx, int max_seq) {
     gv_free_kv_cache(ctx);
     const int hd = ctx->llm_dim / ctx->llm_heads;
@@ -723,7 +756,8 @@ static bool gv_run_projector_graph(granite_vision_context * ctx, const float * v
 //     path) to keep just hidden_out and apply the LM head on CPU.
 // Returns false on error.
 static bool gv_run_llm_body(granite_vision_context * ctx, const float * embeds, int T, int n_past, float * hidden_out,
-                            gv_dump_cb dump_cb = nullptr, void * dump_ud = nullptr, float * logits_out = nullptr) {
+                            gv_dump_cb dump_cb = nullptr, void * dump_ud = nullptr, float * logits_out = nullptr,
+                            bool * allocation_failed = nullptr) {
     if (!ctx->vis_sched || !ctx->kvc_buf) return false;
     // Per-layer last-token capture for crispembed-diff (only when dumping).
     std::vector<std::pair<std::string, ggml_tensor *>> dbg_dumps;
@@ -916,7 +950,12 @@ static bool gv_run_llm_body(granite_vision_context * ctx, const float * embeds, 
 
     // ── Schedule + compute ──
     ggml_backend_sched_reset(ctx->vis_sched);
-    if (!core_sched::alloc_graph(ctx->vis_sched, gf, "granite_vision")) {
+    bool inject_failure = false;
+#ifdef GRANITE_REFERENCE_TEST
+    inject_failure = ctx->force_fallback && allocation_failed && ctx->o5_steps == 4;
+#endif
+    if (inject_failure || !core_sched::alloc_graph(ctx->vis_sched, gf, "granite_vision")) {
+        if (allocation_failed) *allocation_failed = true;
         fprintf(stderr, "granite_vision: LLM graph alloc failed (T=%d, Lk=%d)\n", T, Lk);
         ggml_free(g);
         return false;
@@ -1555,14 +1594,18 @@ static const char * gv_recognize(granite_vision_context * ctx, const uint8_t * p
 
         if (use_graph) {
             std::vector<float> hidden(D);
-            if (!gv_run_llm_body(ctx, emb.data(), 1, ctx->n_past, hidden.data(), nullptr, nullptr, logits.data())) {
+            bool allocation_failed = false;
+            if (!gv_run_llm_body(ctx, emb.data(), 1, ctx->n_past, hidden.data(), nullptr, nullptr, logits.data(),
+                                 &allocation_failed)) {
+                if (!allocation_failed || !gv_restore_scalar_cache(ctx)) {
+                    fprintf(stderr, "granite_vision: decode stopped at step %d, no usable attention history\n", step);
+                    ctx->output_text.clear();
+                    ctx->char_confidences.clear();
+                    if (out_len) *out_len = 0;
+                    return nullptr;
+                }
+                fprintf(stderr, "granite_vision: restored %d cached positions at decode step %d\n", ctx->n_past, step);
                 use_graph = false;
-                // fall back to scalar for remaining steps
-                ctx->kv_cache.assign((size_t)2 * ctx->llm_layers * max_seq * ctx->llm_kv_heads * (D / ctx->llm_heads),
-                                     0.0f);
-                ctx->kv_allocated = max_seq;
-                // Note: n_past is already correct; scalar cache starts cold but
-                // worst case is slightly wrong KV — acceptable for a mid-run fallback.
                 gv_llm_decode_step(ctx, emb.data(), ctx->n_past, logits.data());
             }
             // else: logits filled in-graph by the LM head
@@ -1602,7 +1645,8 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
 
 #ifdef GRANITE_REFERENCE_TEST
 const char * granite_vision_replay(granite_vision_context * ctx, const uint8_t * pixels, int width, int height,
-                                   gv_dump_cb cb, void * ud) {
+                                   gv_dump_cb cb, void * ud, bool force_fallback) {
+    ctx->force_fallback = force_fallback;
     int len = 0;
     return gv_recognize(ctx, pixels, width, height, 3, nullptr, &len, cb, ud);
 }
