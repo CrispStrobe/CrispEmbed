@@ -53,7 +53,12 @@ decoded text, generated IDs and EOS. Over 65 column and 125 structure steps
 the minimum logit cosines were 0.99999999991 and 0.99999999591, with maximum
 absolute errors 0.000186 and 0.01012 or less. All argmax IDs agreed.
 The reading-order and structure problems are shared by both implementations.
-The Markdown executable is test-only. Full document qualification remains open.
+The Markdown executable is test-only. The [stage comparison](docs/ovisocr3-parity.md#markdown-layer-comparison)
+passed 40/40 columns and 31/40 structure checks with each decoder.
+The [resolution study](docs/ovisocr3-parity.md#how-much-resolution-matters)
+found original two-column CER of 10.84% at 1,008 patches versus 0.64%
+at 4,032 and 18,720. The Space paper still differed at 4,032 patches.
+Keep full document qualification open.
 
 ### Hosted fox reference checks (21 December 2026)
 

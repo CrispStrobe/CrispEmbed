@@ -97,3 +97,48 @@ For the independent Markdown comparison see the [replay guide](../tests/regressi
 The original paired run checked inputs, completions and every generated
 logit vector. The plain OCR layer figures above cannot be transferred to
 Markdown or to a different resolution.
+
+## Markdown layer comparison
+
+The [40-stage replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50736616422)
+used the Space processor call with the original snapshot. Both cases
+matched the separate Transformers processor invocation on prompt, IDs,
+attention mask, modality IDs, pixels and grid. The graph and scalar F16
+decoders produced the same completion IDs and EOS as F32 on both cases.
+The numerical gate failed on structure. The [160 measurements](../tests/results/qwen35-ocr/ovisocr3-markdown-stages.csv)
+include the original CPU variation and calibrated limits.
+
+| Case and decoder | Passed | Vision layer 11 max error | Merger max error | Final norm max error | Worst generated logit error |
+|---|---:|---:|---:|---:|---:|
+| Columns, graph | 40/40 | 0.07117 | 0.00001156 | 0.001182 | 0.000523 |
+| Columns, scalar | 40/40 | 0.07117 | 0.00001156 | 0.001179 | 0.000774 |
+| Structure, graph | 31/40 | 0.16534 | 0.00003815 | 0.057207 | 0.008272 |
+| Structure, scalar | 31/40 | 0.16534 | 0.00003815 | 0.057147 | 0.032584 |
+
+Both structure runs failed vision block 11, decoder layers 14, 17, 18,
+20 through 23 and the final norm. Vision block 11 exceeded its calibrated
+limit by 20%. The merger reduced the absolute error considerably. The
+first differing boundary above tolerance does not establish a root cause.
+
+## How much resolution matters
+
+The [resolution experiment](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50734675754)
+used the original Transformers model, CPU F32, SDPA and the Space Markdown
+processor call. The generation limit stayed at 4,096 and all six runs
+ended at EOS 248046. The live Space uses CUDA BF16. No live GPU result
+is included.
+
+| Page | Patches | Prompt tokens | Output IDs | Character error or disagreement |
+|---|---:|---:|---:|---:|
+| Two-column, against independent gold | 1,008 | 378 | 672 | 10.84% |
+| Same | 4,032 | 1,134 | 689 | 0.64% |
+| Same | 18,720 | 4,806 | 689 | 0.64% |
+| Space paper, against full-resolution Markdown | 1,008 | 378 | 1,432 | 34.26% |
+| Same | 4,032 | 1,134 | 1,543 | 9.06% |
+| Same | 14,628 | 3,783 | 1,679 | baseline |
+
+The two-column output at 4,032 patches was token-identical to full
+resolution. The paper has no independent gold. Its percentages measure
+whitespace-normalized edit distance to the full-resolution Markdown.
+Use these results to choose a starting budget for testing. They cover
+two pages and cannot define a universal minimum.

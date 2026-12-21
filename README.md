@@ -531,7 +531,7 @@ same incorrect column order.
 
 | Check | Result and limit |
 |---|---|
-| [OvisOCR3 Markdown](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669847394) | Native F16 matched Transformers F32 on both inputs, all 190 generated IDs and both stops. Column order still caused 40.65% CER. [The test executable and the Space use different runtimes and page limits](docs/ovisocr3-parity.md). |
+| [OvisOCR3 Markdown](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669847394) | Native F16 matched Transformers F32 on both inputs, all 190 generated IDs and both stops. Column order still caused 40.65% CER. A [layer comparison](docs/ovisocr3-parity.md#markdown-layer-comparison) passed 40/40 checks on columns and 31/40 on structure. |
 | [InternVL2-1B](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669433168) | All four configurations read the fox image exactly. Only F16 with `CRISPEMBED_INTERNVL2_GELU_ERF=1` cleared 0.995 cosine at all 163 stages. |
 | [Qwen2.5-VL-3B Q4_K](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669436634) | The fox transcript differed by a line break. 18 of 35 stages fell below 0.995 cosine. |
 | [PaddleOCR-VL 0.9B Q8_0](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669434820) | This older export dropped the final five digits on the fox image. [Opt-in settings](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50731297668) restored exact inputs and text. F32 still missed 20 of 54 numerical checks. The 1.8 results use different weights. |
