@@ -81,13 +81,14 @@ PANEL = {
     "olmocr-2-7b-q4_k": ("olmOCR-2-7B-1025-GGUF", "87c42a706d14c3eb424c3bcea3c9b81bf202284f"),
 }
 PANEL_MODE = SHARD
-if SHARD == "dash":
+if SHARD in ("dash", "dashprint", "dashlayout"):
     REV = "9f5b9b53aeab3d23e4c0fde74b9efd1e594d19a8"
     PANEL = {"unlimited-ocr-2-q8_0-sh16": PANEL["unlimited-ocr-2-q8_0-sh16"]}
     SHARD = "pages"
-if SHARD in ("internchat", "internpages"):
+if SHARD in ("internchat", "internpages", "intern4"):
     REV = "7a3e6759683a6eed7052ec5b4a6d95bcf1ea1384"
-    PANEL = {"internvl2.5-2b-q8_0": PANEL["internvl2.5-2b-q8_0"]}
+    suffix = "q4_k" if SHARD == "intern4" else "q8_0"
+    PANEL = {"internvl2.5-2b-" + suffix: PANEL["internvl2.5-2b-q8_0"]}
     SHARD = "pages"
 if SHARD in ("grid8", "grid4", "grid16", "gridprint", "gridlayout"):
     REV = "949f40e6dad6cc7d9a890ae69af493d56cf78f86"
@@ -190,15 +191,23 @@ def pages(name, scratch):
         assert len(truth) == 4
         hashes = {f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in truth}
         trials = [(f, mode) for f in truth for mode in ("original", "interp")]
-    if PANEL_MODE == "dash":
+    if PANEL_MODE.startswith("dash"):
         os.environ.update(CRISPEMBED_UNLIMITED_OCR_BENCH="1", UOCR_DBG="1")
         trials = [("en_prose.png", m) for m in ("fast", "exact16", "fast16", "clean")]
+        if PANEL_MODE == "dashprint":
+            trials = [(f, "clean") for f in hashes if f.startswith(("de_", "real_de-"))]
+            assert len(trials) == 3
+        elif PANEL_MODE == "dashlayout":
+            trials = [(f, "clean") for f in hashes if "form" in f or f == "table.png"]
+            assert len(trials) == 2
     if PANEL_MODE == "internchat":
         trials = [(f, m) for f in ("en_prose.png", "real_de-antiqua-kafka-schloss-211.jpg")
                   for m in ("chat", "chat-pil", "chat-pil-greedy")]
     if PANEL_MODE == "internpages":
         trials = [(f, "chat-pil-greedy") for f in hashes if f != "en_prose.png" and "antiqua" not in f]
         assert len(trials) == 4
+    if PANEL_MODE == "intern4":
+        trials = [(f, "chat-pil-greedy") for f in hashes]
     if PANEL_MODE.startswith("grid"):
         os.environ.update(CRISPEMBED_GRANITE_ANYRES="1", CRISPEMBED_GRANITE_OCR_BENCH="1")
         trials = [(f, "anyres") for f in ("en_prose.png", "de_prose.png")]
@@ -213,7 +222,7 @@ def pages(name, scratch):
         digest = hashes[filename]
         if PANEL_MODE == "holdout":
             os.environ["CRISPEMBED_PADDLEOCR_VL_INTERP_POS"] = str(int(mode == "interp"))
-        elif PANEL_MODE in ("internchat", "internpages"):
+        elif PANEL_MODE in ("internchat", "internpages", "intern4"):
             os.environ.update(CRISPEMBED_INTERNVL25_2B_PROMPT="1",
                               CRISPEMBED_INTERNVL2_PIL_RESIZE=str(int("pil" in mode)),
                               CRISPEMBED_INTERNVL2_GREEDY=str(int("greedy" in mode)))
@@ -223,7 +232,7 @@ def pages(name, scratch):
         assert hashlib.sha256(page.read_bytes()).hexdigest() == digest
         gold = normalize(truth[filename] if PANEL_MODE == "holdout" else page.with_suffix(".txt").read_text())
         cmd = ["build/crispembed", "-m", model, "--ocr", str(page), "--ocr-max-tokens", "1024", "-t", "4"]
-        if PANEL_MODE == "dash":
+        if PANEL_MODE.startswith("dash"):
             os.environ["CRISPEMBED_UNLIMITED_OCR2_FAST"] = str(int(mode != "exact16"))
             os.environ["CRISPEMBED_UNLIMITED_OCR2_OUTPUT"] = "clean" if mode == "clean" else "raw"
             if mode.endswith("16"):
@@ -241,7 +250,7 @@ def pages(name, scratch):
                    repeat="repetition" in err.lower())
         print(row, flush=True)
         case = name
-        if PANEL_MODE in ("gridprint", "gridlayout", "internpages") and actual and not code:
+        if PANEL_MODE in ("gridprint", "gridlayout", "internpages", "intern4", "dashprint", "dashlayout") and actual and not code:
             expected_words = collections.Counter(re.findall(r"\w+", gold))
             found_words = collections.Counter(re.findall(r"\w+", actual))
             row.update(expected_words=sum(expected_words.values()), found_words=sum(found_words.values()),
@@ -251,13 +260,13 @@ def pages(name, scratch):
             digits = lambda s: "".join(c for c in s if c.isdecimal())
             row["gold_digits"] = len(digits(gold))
             row["digit_edits"] = Levenshtein.distance(digits(gold), digits(actual)) if actual and not code else None
-        if PANEL_MODE == "dash":
+        if PANEL_MODE.startswith("dash"):
             ids = re.search(r"gen_ids \(\d+\):([ \d]+)", err)
             row["ids"] = list(map(int, ids[1].split())) if ids else []
             row["bench"] = re.findall(r"\[(?:unlimited_ocr-bench|uocr2-fast)\] ([^\n]*ms[^\n]*)", err)
             if mode.endswith("16"):
                 row["cer"] = None
-        if PANEL_MODE in ("internchat", "internpages"):
+        if PANEL_MODE in ("internchat", "internpages", "intern4"):
             row["matched_chat"] = "internvl2_5 prompt" in err
             row["tiles"] = [int(x) for x in re.findall(r"(\d+) tiles \(", err)]
         if mode:

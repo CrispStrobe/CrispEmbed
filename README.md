@@ -37,10 +37,20 @@ show where the short tests miss problems. olmOCR-2 7B Q4_K stayed below
 prose with the default single tile. With `CRISPEMBED_GRANITE_ANYRES=1`,
 F16 made just one edit across two prose pages, and Q8 and Q4_K read both
 exactly. The [Python replay](docs/ocr-portfolio-status.md#granite-multi-tile-python-replay)
-still found significant Q4_K drift. Allow several minutes per page on CPU.
-Unlimited OCR 2 Q8 timed out on all six pages. Check the
+still found significant Q4_K drift. F16 averaged 7.33% across six pages,
+including 39.38% on degraded print. Allow several minutes per page on CPU.
+
+**For plain text from Unlimited OCR 2 Q8-sh16**, the
+[fast decoder with clean output](docs/ocr-portfolio-status.md#unlimited-ocr-2-fast-decoder)
+finished all six pages at 3.27% mean character error. The default decoder
+timed out on every page. Clean output removes coordinates. Check the
 [alias and file table](tests/results/ocr-portfolio/coverage.csv) for the
 exact weights and available measurements.
+
+**InternVL2.5 2B** averaged 8.21% error with Q8 and 23.26% with the
+`internvl2-2b` Q4_K alias using the [same prompt, resize and greedy
+decoding settings](docs/ocr-portfolio-status.md#internvl25-2b-q8).
+Q4_K repeated text on the form even though it read English prose exactly.
 
 **Using older PaddleOCR-VL 0.9B or 1.6 weights?** Try
 `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1`. On the

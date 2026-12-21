@@ -8,7 +8,8 @@ give each shard a distinct ID and title. Keep `code_file` as `portfolio.py`
 and `enable_gpu` false. Set `SHARD` in the copy, then use
 `kaggle kernels push -p <folder>`. No credentials belong in the source.
 The first two runs used the optional compiler cache dataset. Remove it
-from the array when unavailable. The pages, legacy, upstream, granite*, grid*, internchat, internpages and dash shards need the
+from the array when unavailable. The `pages`, `legacy`, `upstream`,
+`granite*`, `grid*`, `intern*` and `dash*` shards need the
 `crispembed-vlm-parity-pages` dataset with the six hashes in
 [the original panel](../../../tests/results/vlm-runtime-panel-20261220.json).
 
@@ -34,9 +35,11 @@ from the array when unavailable. The pages, legacy, upstream, granite*, grid*, i
 | gridprint / gridlayout | Granite F16 on German Antiqua and degraded print / English form and table. Record ordered CER and word counts with multiplicity |
 | internchat | InternVL2.5 2B Q8 on English prose and German Antiqua. Add the source chat prompt, then Pillow resizing, then greedy decoding |
 | internpages | Apply all three switches to the four remaining pages |
+| intern4 | Apply all three switches to the six-page Q4_K alias |
 | requant | Build Q4_K from original F16 with the current quantizer and again with F16 encoder overrides. Record tensor types, hashes, stage results and paired decodes |
 | holdout | Published PaddleOCR-VL Q8 and Q4_K on two additional language samples, a form and a receipt. Compare default and interpolated positions |
 | dash | Unlimited OCR 2 Q8-sh16 on English prose. Compare 16-token prefixes, full fast output and the clean output mode |
+| dashprint / dashlayout | Fast decoder with clean output on the three German pages / form and table |
 
 The runner checks out a specific code revision per experiment. The
 historical shards intentionally preserve old failures. Set the revision
@@ -73,19 +76,21 @@ python collect.py restore40 restore40.json --mode controls
 python collect.py restore40 paired40.json --mode samples
 python collect.py requant requant.json --mode controls
 python collect.py requant requant-text.json --mode samples
-python collect.py grid8 grid8.json --mode samples
-python collect.py internchat internchat.json --mode samples
-python collect.py internpages internpages.json --mode samples
-python collect.py holdout holdout.json --mode samples
-python collect.py dash dash.json --mode samples
+for s in grid8 grid4 grid16 gridprint gridlayout internchat internpages intern4 holdout dash dashprint dashlayout; do
+    python collect.py "$s" "$s.json" --mode samples
+done
 python collect.py mixed mixed.json --mode controls
 python collect.py english easyocr.json --mode easyocr
 python coverage.py
+python test_profiles.py
 ```
 
 Run `coverage.py` after saving the reduced scorecards under
 `tests/results/ocr-portfolio/`. It joins the checked-in series by exact
 GGUF filename, keeping default and interpolated results separate.
+It also writes `profiles.json` for the opt-in page tests. These require
+matching filenames and revisions across shards. The mean is blank for
+partial panels, timeouts and missing outputs.
 Use the default mode for indexed case logs. Use samples for page and
 line JSONL records, and controls for individual stage logs from mixed
 or extracted CI artifacts. Zero regions and empty text have no scored

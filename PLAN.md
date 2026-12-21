@@ -10,12 +10,14 @@ lines, form and receipt. Resolve the 1.6 Q4_K table regression and the
 three form digit regressions before changing legacy defaults.
 
 The [additional page tests](docs/ocr-portfolio-status.md#additional-six-page-cpu-results)
-scored 48 of 54 outputs. All six Unlimited OCR 2 pages timed out at
-1,000 seconds each. Profile prefill and generation separately. For
-Granite Vision the multi-tile input recovered both prose pages on Q8
-and Q4_K. [InternVL2.5 2B](docs/ocr-portfolio-status.md#internvl25-2b-q8)
-used seven tiles on English and Antiqua. Replaying the original chat
-tokens, Pillow resize and greedy decode reduced CER to 0% and 2.46%.
+scored 48 of 54 default outputs. Unlimited OCR 2 timed out six times,
+then finished all six with the fast decoder and clean text at 3.27%
+mean CER. Verify longer sequences against the slow decoder beyond the
+16 matching IDs. Granite Vision multi-tile F16 averaged 7.33%, with
+39.38% on degraded print. [InternVL2.5 2B](docs/ocr-portfolio-status.md#internvl25-2b-q8)
+Q8 improved from 58.59% to 8.21% using the original chat tokens,
+Pillow resize and greedy decode. The Q4_K alias averaged 23.26%.
+Check vision taps and teacher-forced logits where form text repeats.
 Use a layout-aware oracle for forms and tables.
 
 The [precision controls](docs/ocr-portfolio-status.md#precision-controls)
@@ -27,18 +29,19 @@ TrOCR encoder recovered all 14 checks. The two blank outputs were
 loader refusals. The [line replay](docs/ocr-portfolio-status.md#trocr-isolated-line-replay)
 also identified preprocessing drift with F16 weights. Granite
 vision and projector restoration reached 7/7, but vision alone made one
-fewer receipt error. Compare a fresh conversion with the current Q8
-vision floor and the restored variants on independent crops. Granite
-F16 still failed on single-tile pages. The [multi-tile replay](docs/ocr-portfolio-status.md#granite-multi-tile-python-replay)
-passed 72/72 F16 checks and matched all 33 IDs on F16 and Q8.
+fewer receipt error. The [multi-tile replay](docs/ocr-portfolio-status.md#granite-multi-tile-python-replay)
+passed 72/72 checks for F16 and protected Q8. Test the
+[mixed Q4_K decoder](docs/ocr-portfolio-status.md#granite-conversions-with-the-full-processor)
+on independent crops. It matched 33 IDs but missed block 39.
 
 The [model-by-model report](docs/ocr-portfolio-status.md) links the
 [scorecards](tests/results/ocr-portfolio/) and [replay instructions](tools/kaggle/ocr-portfolio-cpu/README.md).
 Keep the original archives for negative controls. Refresh PP-OCRv6 and
 Qwen3-VL fixtures with source and processor pins, then qualify candidate
 mixed precisions on independent pages. Restore numeric and formula
-accuracy on the newly scored cases. Test detector recall on the blank
-form result before tuning line decoders. CPU evidence leaves CUDA and
+accuracy on the newly scored cases. DBNet at 2× upscale recovered 14
+form regions but left 216 edits. Measure recall against annotated
+boxes before tuning line decoders. CPU evidence leaves CUDA and physical
 Vulkan verification open. No model or runtime default promotion.
 
 ## Windows RTX A1000 OCR verification (20-21 December 2026)

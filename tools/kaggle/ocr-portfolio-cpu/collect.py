@@ -89,6 +89,11 @@ def controls(folder):
                 metadata[name] = dict(exact=tokens == expected, first_token_difference=d,
                                       token_count=len(tokens), reference_count=len(expected),
                                       source=gold["source"], weights=gold["weights"])
+                recipe = folder / (name + ".types.json")
+                if recipe.is_file():
+                    types = json.loads(recipe.read_bytes())
+                    if all(key in types for key in ("base", "flags", "storage")):
+                        metadata[name]["recipe"] = {key: types[key] for key in ("base", "flags", "storage")}
                 for key in ("rc", "bytes", "eos", "prompt_match", "taps", "promoted", "cli_rc", "cli_exact"):
                     if key in run:
                         metadata[name][key] = run[key]

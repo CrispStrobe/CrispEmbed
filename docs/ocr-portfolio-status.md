@@ -11,7 +11,10 @@ Use the [coverage table](../tests/results/ocr-portfolio/coverage.csv) to
 look up an alias, file, transcript test, stage run and page score. Blank
 cells mean no matched measurement for that file in the indexed series.
 Several aliases select the same weights. The table stores CER as a
-fraction. The tables below show percentages.
+fraction. The tables below show percentages. The [opt-in results](../tests/results/ocr-portfolio/profiles.json)
+include non-alias weights and per-page scores. Only complete panels
+receive a mean. See the [runtime switches](#internvl25-2b-q8) before
+comparing the two InternVL files.
 
 ## Additional six-page CPU results
 
@@ -35,11 +38,34 @@ layout-aware scoring. The mean gives each page equal weight.
 | InternVL2.5 2B Q8_0 | 7.64 | 44.31 | 96.23 | 25.98 | 96.65 | 80.74 | 58.59 |
 | Granite Vision 3.3 2B Q8_0 | 73.24 | 592.08 | 90.70 | 93.20 | 97.06 | 66.52 | 168.80 |
 
-Unlimited OCR 2 Q8_0-sh16 timed out on all six pages. It has no score.
+Unlimited OCR 2 Q8_0-sh16 timed out on all six pages with the default
+decoder. The fast decoder is scored separately below.
 The [worker index](../tests/results/ocr-portfolio/page-status.json) alone
 cannot establish completion of individual pages. Granite generated 5,437
 normalized characters against 808 on English prose. Insertions can push
 CER above 100%. The original panel retained lengths and scores only.
+
+### Unlimited OCR 2 fast decoder
+
+For plain text from Q8_0-sh16, set `CRISPEMBED_UNLIMITED_OCR2=1`,
+`CRISPEMBED_UNLIMITED_OCR2_FAST=1` and
+`CRISPEMBED_UNLIMITED_OCR2_OUTPUT=clean`. Preserve raw output when
+coordinates matter.
+
+On [English prose](../tests/results/ocr-portfolio/dash.json), cold CLI
+time for the first 16 tokens fell from 731.41 to 84.86 seconds. The
+reference decoder took 645.26 seconds. The fast path reported 12.64
+seconds for prefill and 14.60 for generation. All 16 IDs agreed.
+Full fast runs emitted identical 185-ID sequences in raw and clean
+mode. Removing coordinates reduced measured text CER from 5.57% to 0%.
+Only the prefix was compared against the reference decoder.
+
+The [German pages](../tests/results/ocr-portfolio/dashprint.json)
+scored 0% on prose, 0.61% on Antiqua and 5.15% on degraded print.
+The [form and table](../tests/results/ocr-portfolio/dashlayout.json)
+scored 4.87% and 8.97%. All six clean runs finished in 127–285 seconds
+per page, averaging 3.27% CER. This measures text only. Evaluate box
+coordinates and cell assignments independently.
 
 ### PaddleOCR-VL position interpolation
 
@@ -105,8 +131,8 @@ extraction. Three of the four form runs introduced more digit errors.
 - **Source** distinguishes fresh upstream execution from mirrors and
   archived dumps. Different processors, prompt IDs, input pixels, network
   sizes or decoder positions invalidate attribution to weight precision.
-  The hosted tests ran CPU only. CUDA, Vulkan and on-device performance
-  remain separate checks.
+  The hosted tests used CPU workers, including software Vulkan for a
+  fallback check. Physical GPU correctness and speed remain separate checks.
 
 The [alias inventory](../tests/results/ocr-portfolio/registry.json) records
 96 CLI aliases. 93 primary files were listed at their pinned revisions.
@@ -196,6 +222,21 @@ recovered merger cosine 0.999888 but the preamble returned. This
 non-monotonic behavior makes a one-image fix unsafe to generalize.
 [Both controls and their tensor lists](../tests/results/ocr-portfolio/qwen3vl-mixed.json)
 are available for testing on harder pages.
+
+### Software Vulkan fallback
+
+On a CPU worker, [unguarded Qwen3-VL 2B Q4_K](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50834198779)
+returned a single character on the table through Mesa llvmpipe.
+With `CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN=1`, the
+[fallback rerun](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50844897418)
+selected CPU and matched all 136 output bytes from forced CPU
+with F16 KV and a 64-token cap. This tests device selection only.
+Physical Vulkan and CUDA need separate replays.
+
+The same job passed the Granite grid and OCR pool tests and 133
+orchestrator checks. Model-directory checks were skipped. Missing model
+paths and a refused TrOCR Q4_K filename each produced a distinct error,
+nonzero exit and empty stdout.
 
 ### FireRed-OCR
 
@@ -442,6 +483,14 @@ exactly, down from 592.08% and 73.24%. These six calls took 461–619
 seconds each. Scores use normalized text, so they
 cannot establish exact Markdown or token agreement.
 
+On [Antiqua and degraded German](../tests/results/ocr-portfolio/gridprint.json)
+the F16 grid scored 1.84% and 39.38% CER respectively. Degraded print
+accounted for most of the remaining error, with only 29 of 79 expected
+word occurrences recovered. The [form and table](../tests/results/ocr-portfolio/gridlayout.json)
+scored 2.43% and 0.22%, with 389/400 and 88/88 word occurrences.
+These counts ignore placement. Five pages scored below 3%, but the
+six-page mean was 7.33%.
+
 ### Granite single-tile resize replay
 
 | File | English default CER | English bicubic | German default CER | German bicubic |
@@ -481,6 +530,25 @@ row, set `CRISPEMBED_INTERNVL25_2B_PROMPT=1`,
 `CRISPEMBED_INTERNVL2_PIL_RESIZE=1` and `CRISPEMBED_INTERNVL2_GREEDY=1`.
 These comparisons use printed text as gold. The source tokenizer check
 does not establish intermediate parity for the vision tower or decoder.
+
+The [other four pages](../tests/results/ocr-portfolio/internpages.json)
+also used seven tiles. All three switches together gave 2.96% CER on
+German prose, 17.53% on degraded print, 4.41% on the form and 21.88% on
+the table. The six-page mean fell from 58.59% to 8.21%. The table
+retained 87 of 88 expected word occurrences when order and punctuation
+were ignored. That count cannot tell whether values landed in the right
+cells. The `internvl2-2b` alias selects Q4_K, a different file.
+
+The [Q4_K alias replay](../tests/results/ocr-portfolio/intern4.json)
+confirmed the same prompt and seven tiles on all six pages. It averaged
+23.26% CER. English prose was exact. German prose, Antiqua and degraded
+print scored 5.30%, 2.72% and 16.70%. The largest gap was on the form,
+where Q4_K scored 76.12% against 4.41% for Q8. It recovered 392 of 400
+word occurrences but emitted 3,783 characters against 2,178 expected.
+The closing question appeared twice despite no repetition warning.
+Table CER was 38.73% with 87 of 88 word occurrences recovered.
+Prefer Q8 for this panel. Compare teacher-forced logits around the
+first repeated span before attributing the drift to specific tensors.
 
 ### Precision controls
 
@@ -582,6 +650,15 @@ confirm that the blocked file now returns exit code 1 and no JSON. F16
 and the explicitly enabled diagnostic Q4_K file each returned ten regions
 on the fox image, 21 on the receipt and zero on the 452 × 317 form.
 
+The [DBNet resolution test](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50840120932)
+isolated candidates before recognition. [Raw detector and pipeline counts](../tests/results/ocr-portfolio/dbnet.json)
+show one candidate but zero returned form regions with the default 1×
+upscale limit. `CRISPEMBED_OCR_DET_MAX_UPSCALE=2` gave 26 candidates
+and 14 returned regions. The form still had 216 edits. The receipt went
+from 21 to 39 returned regions and 345 to 313 edits. The fox image
+regressed by one edit. More regions alone do not qualify a detector
+setting, and box-level recall needs annotated boxes.
+
 The [new encoder reference](../tests/results/ocr-portfolio/trocr-lines.json)
 uses Microsoft TrOCR small printed revision `04e994ab`. The first
 rendered line runs all 14 stages from image bytes. Default F16 missed
@@ -636,6 +713,22 @@ either protected variant from the pinned F16 source, add
 `--tensor-type 'vis.*=f16' --tensor-type 'proj.*=f16'` to
 `crispembed-quantize`. The two clean prose pages above used the
 published files. They do not qualify these new conversions.
+
+The [decoder experiment](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50841232519)
+kept vision and projector in F16. The [stage results and tensor counts](../tests/results/ocr-portfolio/granite-decoder.json)
+show a benefit from protecting the feed-forward down projections.
+
+| Decoder | Bytes | Passed | Last block cosine | Logits cosine | Generated sequence |
+|---|---:|---:|---:|---:|---|
+| Q4_K with Q8 attention and final block | 2,660,913,984 | 60/72 | 0.966288 | 0.994744 | Exact |
+| Same plus 39 Q6_K down projections | 2,829,603,648 | 71/72 | 0.982249 | 0.997017 | Exact |
+| Q6_K throughout | 3,053,212,480 | 71/72 | 0.995312 | 0.999228 | 31 IDs instead of 33 |
+
+The second recipe missed only block 39. The third passed every numeric
+check but diverged at token index 12, so the length mismatch excluded
+the final sequence from the numeric counts. All three failed the strict
+job. Retain the protected Q8 run as the passing control. Test the second
+recipe on independent pages before considering its memory savings.
 
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|

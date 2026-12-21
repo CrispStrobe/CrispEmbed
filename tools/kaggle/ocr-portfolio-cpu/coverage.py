@@ -11,6 +11,42 @@ def read(stem):
     return json.loads((ROOT / (stem + ".json")).read_bytes())
 
 
+def profiles():
+    """Keep distinct pins, files, opt-in settings and partial panels separate."""
+    plan = [
+        ("anyres", "grid16 gridprint gridlayout", 6),
+        ("anyres", "grid8", 2),
+        ("anyres", "grid4", 2),
+        ("chat-pil-greedy", "internchat internpages", 6),
+        ("chat-pil-greedy", "intern4", 6),
+        ("clean", "dash dashprint dashlayout", 6),
+    ]
+    result = {}
+    panel = set(read("../vlm-runtime-panel-20261220")["pages"])
+    for mode, sources, count in plan:
+        pages = {}
+        pins = set()
+        for source in sources.split():
+            matches = [(k, v) for k, v in read(source).items() if k.endswith("-" + mode)]
+            if len(matches) != 1:
+                raise ValueError(f"Expected one {mode} run in {source}")
+            name, runs = matches[0]
+            for page, data in runs.items():
+                if page in pages or page not in panel:
+                    raise ValueError(f"Duplicate or unknown page {source}/{page}")
+                if mode == "chat-pil-greedy" and data["code"] == 0 and not data.get("matched_chat"):
+                    raise ValueError(f"Source prompt was not active for {source}/{page}")
+                pins.add((name.removesuffix("-" + mode) + ".gguf", data["revision"]))
+                pages[page] = data["cer"] if data["code"] == 0 and data["length"] else None
+        if len(pins) != 1 or len(pages) != count:
+            raise ValueError(f"Mixed pins or incomplete set in {sources}")
+        file, revision = pins.pop()
+        valid = [v for v in pages.values() if v is not None]
+        result[file] = dict(profile=mode, revision=revision, sources=sources.split(), cer=pages,
+                            scored_pages=len(valid), mean_cer=mean(valid) if len(valid) == 6 else None)
+    return result
+
+
 def index():
     registry = read("registry")["registry"]
     files = {r["file"]: {} for r in registry.values()}
@@ -75,15 +111,23 @@ def index():
                 files[file].update(interp_pages=len(values), interp_mean_cer=score)
             else:
                 files[file].update(panel=series, scored_pages=len(values), mean_cer=score)
+    results = profiles()
     for name, entry in registry.items():
-        yield dict(alias=name, file=entry["file"], **files[entry["file"]])
+        file = entry["file"]
+        row = dict(alias=name, file=file, **files[file])
+        run = results.get(file)
+        if run and run["revision"] == entry.get("revision"):
+            row.update(profile=run["profile"], profile_pages=run["scored_pages"],
+                       profile_mean_cer=round(run["mean_cer"], 5) if run["mean_cer"] is not None else "")
+        yield row
 
 
 if __name__ == "__main__":
+    (ROOT / "profiles.json").write_bytes((json.dumps(profiles(), indent=1) + "\n").encode())
     with (ROOT / "coverage.csv").open("w", newline="", encoding="utf-8") as f:
         keys = ("alias file component transcript output_chars manifest_cer fox_exact line_edits "
                 "stages PASS FAIL unavailable first_failure sequence_exact panel scored_pages mean_cer "
-                "interp_pages interp_mean_cer last_blocker")
+                "interp_pages interp_mean_cer profile profile_pages profile_mean_cer last_blocker")
         writer = csv.DictWriter(f, fieldnames=keys.split(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(index())
