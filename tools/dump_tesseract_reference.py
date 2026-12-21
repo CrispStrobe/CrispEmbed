@@ -823,18 +823,19 @@ def main():
     try:
         tess_result = subprocess.run(
             ["tesseract", args.image, "stdout", "--oem", "1", "--psm", "7",
-             "--tessdata-dir", str(Path(args.model).parent)],
-            capture_output=True, text=True, timeout=10
+             "-l", Path(args.model).stem, "--tessdata-dir", str(Path(args.model).parent)],
+            capture_output=True, text=True, timeout=30, check=True
         )
         tess_text = tess_result.stdout.strip()
         print(f"Tesseract decode: '{tess_text}'")
-
-        # Character error rate
         if tess_text:
-            matches = sum(1 for a, b in zip(result_text, tess_text) if a == b)
-            max_len = max(len(result_text), len(tess_text))
-            cer = 1.0 - matches / max_len if max_len > 0 else 0.0
-            print(f"CER vs Tesseract: {cer:.3f} ({matches}/{max_len} chars match)")
+            # Raw character edits, including spaces, punctuation and case.
+            row = list(range(len(result_text) + 1))
+            for i, left in enumerate(tess_text, 1):
+                prev, row = row, [i]
+                for j, right in enumerate(result_text, 1):
+                    row.append(min(row[-1] + 1, prev[j] + 1, prev[j - 1] + (left != right)))
+            print(f"CER vs Tesseract: {row[-1] / len(tess_text):.3f} ({row[-1]} edits)")
     except Exception as e:
         print(f"Tesseract comparison skipped: {e}")
 

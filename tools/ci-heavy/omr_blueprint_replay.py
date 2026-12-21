@@ -24,6 +24,44 @@ SPECS = {
 }
 
 
+def controls(name, full, quant):
+    """Promote real source tensors only. Keep the remaining quantized bytes intact."""
+    import re
+    patterns = {
+        "flova": {"late": r"enc\.stage[23]\.", "early": r"enc\.stage[01]\.",
+                  "stage2": r"enc\.stage2\.", "stage3": r"enc\.stage3\.",
+                  "encoder": r"enc\.", "attention": r"enc\..*\.attn\.",
+                  "ffn": r"enc\..*\.ffn\."},
+        "smt": {"encoder": r"encoder\.", "embedding": r"decoder\.embedding\.",
+                "block0": r"decoder\.decoder\.layers\.0\.", "attention": r"decoder\..*attention\.",
+                "decoder": r"decoder\.decoder\.", "image-embed": r"encoder\.|decoder\.embedding\.",
+                "except-head": r"(?!decoder\.out_layer\.)"},
+    }
+    source = {t.name: t for t in gguf.GGUFReader(full).tensors}
+    reader = gguf.GGUFReader(quant)
+    for group, pattern in patterns[name].items():
+        target = WORK / f"{name}-control.gguf"
+        writer = gguf.GGUFWriter(target, arch=reader.fields["general.architecture"].contents())
+        for field in reader.fields.values():
+            if field.name.startswith("GGUF.") or field.name == "general.architecture":
+                continue
+            kind = field.types[0]
+            sub = field.types[-1] if kind == gguf.GGUFValueType.ARRAY else None
+            writer.add_key_value(field.name, field.contents(), kind, sub_type=sub)
+        replaced = []
+        for t in reader.tensors:
+            if re.match(pattern, t.name) and t.tensor_type != source[t.name].tensor_type:
+                replaced.append(t.name)
+                t = source[t.name]
+            writer.add_tensor(t.name, t.data, raw_dtype=t.tensor_type)
+        writer.write_header_to_file()
+        writer.write_kv_data_to_file()
+        writer.write_tensors_to_file()
+        writer.close()
+        if replaced:
+            yield group, target, replaced
+
+
 def replay(name):
     source, revision, repo, pin, prefix, variants = SPECS[name]
     spec = next(e for e in json.loads(Path("tests/regression/manifest.json").read_bytes())["models"]
@@ -51,14 +89,22 @@ def replay(name):
         raise RuntimeError(proc.stdout[-1500:])
     summary = dict(source=revision, weights=pin, sha256=hashlib.sha256(ref.read_bytes()).hexdigest(),
                    tensors=[t.name for t in gguf.GGUFReader(str(ref)).tensors], results={})
-    for quant in variants:
+    def cases():
+        paths = {}
+        for quant in variants:
+            paths[quant] = hf_hub_download(repo, f"{prefix}-{quant}.gguf", revision=pin)
+            yield quant, paths[quant], []
+        if "--controls" in sys.argv:
+            yield from controls(name, paths["f32"], paths["q8_0"])
+
+    for quant, weights, promoted in cases():
         case = f"{prefix}-{quant}"
-        weights = hf_hub_download(repo, f"{case}.gguf", revision=pin)
         diff = sp.run([f"build/test-{name}-diff", weights, ref], capture_output=True, timeout=600)
         (OUT / f"{case}.log").write_bytes(diff.stdout + diff.stderr)
         cli = sp.run(["build/crispembed", "-m", weights, "--ocr", spec["sample"], "-t", "4"],
                      capture_output=True, text=True, timeout=600)
-        summary["results"][case] = dict(diff=diff.returncode, cli=cli.returncode, text=cli.stdout.strip(),
+        summary["results"][case] = dict(promoted=promoted, size=Path(weights).stat().st_size,
+                                        diff=diff.returncode, cli=cli.returncode, text=cli.stdout.strip(),
                                         exact_manifest=cli.stdout.strip() == spec["expected_text"].strip())
         (OUT / f"{name}.json").write_text(json.dumps(summary, indent=1))
     return all(not r["diff"] and not r["cli"] and r["exact_manifest"]
