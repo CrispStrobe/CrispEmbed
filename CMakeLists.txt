@@ -1543,6 +1543,8 @@ target_link_libraries(test-dat-diff PRIVATE crispembed)
 
 add_executable(test-granite-vision-diff tests/test_granite_vision_diff.cpp)
 target_link_libraries(test-granite-vision-diff PRIVATE crispembed)
+add_executable(test-granite-anyres tests/test_granite_anyres.cpp)
+target_link_libraries(test-granite-anyres PRIVATE crispembed)
 
 add_executable(test-smoldocling-smoke tests/test_smoldocling_smoke.cpp)
 target_link_libraries(test-smoldocling-smoke PRIVATE crispembed)

@@ -651,6 +651,10 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
                 return {};
             }
             if (!ocr_pipeline::load(&ctx->dbnet, st.model_a.c_str(), st.model_b.c_str(), ctx->n_threads)) {
+                ctx->stage_error = ocr_pipeline::is_dangerous_q4_recognizer_path(st.model_b.c_str()) &&
+                                           !ocr_pipeline::dangerous_q4_override_enabled()
+                                       ? "TrOCR Q4_K recognizer refused, use Q8_0"
+                                       : "TrOCR detector or recognizer initialization failed";
                 fprintf(stderr, "ocr_orchestrator: detect+recognize load failed\n");
                 ctx->dbnet = nullptr;
                 return {};
