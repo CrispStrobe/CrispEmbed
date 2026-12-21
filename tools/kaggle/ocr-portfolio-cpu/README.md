@@ -151,4 +151,6 @@ conversion as `tools/ci-heavy/ocr_precision_publish.py`. Set `MODEL` to
 kernel private and credential-free. Verify source revision, filenames, byte
 counts and SHA-256 against the conversion report on the receiving host before
 publication. The publisher checks the parent revision and reads back the new
-files from a fresh cache.
+files from a fresh cache. After publication, the manual
+`ocr-precision-verify.yml` workflow checks both versioned receipts against
+the public metadata, CLI pins and a fresh download. It has read access only.

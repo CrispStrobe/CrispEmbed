@@ -30,6 +30,28 @@ coordinate output remain unchanged. See [runtime controls](environment-variables
 for individual rollback settings. The following tables retain the original
 measurements to make regressions reproducible.
 
+### Published precision variants
+
+| CLI alias | Size (MiB) | CPU evidence |
+|---|---:|---|
+| `granite-vision` | 3474 | Q8 decoder, F16 vision and projector. 72/72 and exact short output |
+| `granite-vision-q4k` | 2699 | Mixed decoder, F16 vision and projector. 71/72 and exact short output. Experimental |
+| `internvl2-2b-q4k` | 1713 | F16 vision with the original Q4_K decoder. Experimental, 11.36% mean CER |
+
+The [Granite](../tests/results/ocr-portfolio/granite-published.json) and
+[InternVL](../tests/results/ocr-portfolio/internvl-published.json) receipts
+record the source, conversion commit, SHA-256, tensor inventory and public
+readback. Use `granite-vision-f16` for the source or `granite-vision-q8-legacy`
+and `granite-vision-q4k-legacy` for the earlier files. Each uses a distinct
+cache filename. The short Granite test does not measure page accuracy.
+
+The [hosted CPU CLI test](../tests/results/ocr-portfolio/registry-defaults.json)
+downloaded InternVL2.5 2B Q8 and F16, PaddleOCR-VL 0.9B Q8 and Unlimited
+OCR 2 Q8-sh16 into separate empty caches. All four hashes matched. The
+offline repeats returned identical stdout, including all fox text and
+digits. Unlimited retained the expected coordinate markup. The Paddle
+URLs now use fixed revisions with the same hashes.
+
 ## Additional six-page CPU results
 
 The [supplement](../tests/results/ocr-portfolio/pages.json) uses the same
@@ -801,7 +823,7 @@ The low additional cost of protecting TrOCR warrants further line tests.
 ### Granite conversions with the full processor
 
 The [fresh multimodal replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50835285851)
-compared the same 72 stages as the published files. Every
+compared the same 72 stages as the original files. Every
 [new conversion](../tests/results/ocr-portfolio/granite-requant.json)
 matched all 33 generated IDs including EOS. CI remains red for the
 two Q4_K variants because their intermediate checks still fail.
@@ -816,7 +838,7 @@ The protected Q4_K file first misses at decoder block 25. To build
 either protected variant from the pinned F16 source, add
 `--tensor-type 'vis.*=f16' --tensor-type 'proj.*=f16'` to
 `crispembed-quantize`. The two clean prose pages above used the
-published files. They do not qualify these new conversions.
+original files. They do not qualify these new conversions.
 
 The [decoder experiment](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50841232519)
 kept vision and projector in F16. The [stage results and tensor counts](../tests/results/ocr-portfolio/granite-decoder.json)

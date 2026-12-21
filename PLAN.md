@@ -4,6 +4,11 @@
 
 ## Hosted OCR CPU sweep (21 December 2026)
 
+[Published precision variants](docs/ocr-portfolio-status.md#published-precision-variants)
+are pinned in the registry. Run the full six-page panel with the new
+Granite Q8 default and investigate mixed Q4_K decoder block 39. Preserve
+the strict stage threshold and check the form digits separately.
+
 [OvisOCR3 at the original paper geometry](docs/ovisocr3-parity.md#full-resolution-space-paper)
 matched 1,679 IDs through EOS and 39/40 intermediate checks. Investigate
 the final norm error and measure peak memory on more inputs before
@@ -44,7 +49,8 @@ fewer receipt error. The [multi-tile replay](docs/ocr-portfolio-status.md#granit
 passed 72/72 checks for F16 and protected Q8. The
 [mixed Q4_K decoder](docs/ocr-portfolio-status.md#granite-conversions-with-the-full-processor)
 matched 33 IDs but missed block 39. Its six-page mean was 5.15%.
-Investigate the form regression from 2.43% to 7.81% before promotion.
+Investigate the form regression from 2.43% to 7.81% before recommending
+the experimental mixed file for general use.
 
 The [model-by-model report](docs/ocr-portfolio-status.md) links the
 [scorecards](tests/results/ocr-portfolio/) and [replay instructions](tools/kaggle/ocr-portfolio-cpu/README.md).

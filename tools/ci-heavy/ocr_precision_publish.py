@@ -130,13 +130,38 @@ def publish(key):
     commit = api.create_commit(repo_id=repo, operations=ops, parent_commit=rev,
                                commit_message="Add audited vision-preserving OCR variants and conversion evidence")
     print("Published", repo, commit.oid, flush=True)
-    for filename in sorted(names):
+    readback(report, commit.oid)
+
+
+def verify(key):
+    repo, rev, stem, sha = SOURCES[key]
+    report = json.loads((REPORTS / f"{key}-published.json").read_bytes())
+    published = report["published"]
+    require((report["repository"], report["revision"], report["source_sha256"]) == (repo, rev, sha),
+            "Wrong conversion source")
+    require(set(report["files"]) == {f"{stem}-{r}.gguf" for r in NAMES[key]}, "Unexpected file list")
+    remote = hf_hub_download(repo, "precision-variants.json", revision=published, cache_dir=WORK, token=False)
+    require(json.loads(Path(remote).read_bytes()) == {k: v for k, v in report.items()
+                                                    if k not in ("published", "readback")}, "Report mismatch")
+    sys.path.insert(0, str(ROOT / "tools"))
+    from fetch_model_hashes import registry_urls
+    cli = ROOT / "examples/cli"
+    urls = registry_urls(cli / "model_mgr.cpp")
+    header = " ".join((cli / "model_hashes.h").read_text().split())
+    for filename, row in report["files"].items():
+        url = f"https://huggingface.co/{repo}/resolve/{published}/{filename}"
+        require(url in urls and f'"{url}", "{row["sha256"]}"' in header, "Missing registry pin")
+    readback(report, published)
+
+
+def readback(report, published):
+    for filename in sorted(report["files"]):
         with tempfile.TemporaryDirectory(dir=WORK) as tmp:
-            path = hf_hub_download(repo, filename, revision=commit.oid, cache_dir=tmp, token=False)
+            path = hf_hub_download(report["repository"], filename, revision=published, cache_dir=tmp, token=False)
             require(digest(path) == report["files"][filename]["sha256"], "Readback mismatch")
-    report.update(published=commit.oid, readback=True)
+    report.update(published=published, readback=True)
     (WORK / "verified.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    {"prepare": prepare, "publish": publish}[sys.argv[2]](sys.argv[1])
+    {"prepare": prepare, "publish": publish, "verify": verify}[sys.argv[2]](sys.argv[1])

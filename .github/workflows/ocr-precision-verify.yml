@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: ocr-precision-publish
+concurrency: ocr-precision-verify
 jobs:
-  publish:
+  verify:
     if: github.ref == 'refs/heads/main' && github.repository == 'CrispStrobe/CrispEmbed'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
@@ -20,7 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -29,15 +28,8 @@ jobs:
           sudo mkdir -p /mnt/ocr-precision
           sudo chown "$USER" /mnt/ocr-precision
           python -m pip install huggingface_hub==0.36.0 gguf==0.17.1 numpy==2.2.6
-      - if: matrix.model == 'granite'
-        run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
-          cmake --build build --parallel 3 --target crispembed-quantize
-      - run: python tools/ci-heavy/ocr_precision_publish.py ${{ matrix.model }} prepare
-      - name: Commit reviewed files and verify immutable readback
-        env:
-          HF_TOKEN: ${{ secrets.HF_PUBLISH_TOKEN }}
-        run: python tools/ci-heavy/ocr_precision_publish.py ${{ matrix.model }} publish
+      - name: Verify published bytes against registry and conversion receipts
+        run: python tools/ci-heavy/ocr_precision_publish.py ${{ matrix.model }} verify
       - uses: actions/upload-artifact@v4
         if: always()
         with:
