@@ -34,7 +34,7 @@ The [additional six-page tests](docs/ocr-portfolio-status.md#additional-six-page
 show where the short tests miss problems. olmOCR-2 7B Q4_K stayed below
 3% character error on four prose pages but reached 20.16% on a form and
 42.67% on a table. Granite Vision 3.3 2B struggled even on clean
-prose with the default single tile. With `CRISPEMBED_GRANITE_ANYRES=1`,
+prose with the old single tile. With the new default image grid,
 F16 made just one edit across two prose pages, and Q8 and Q4_K read both
 exactly. The [Python replay](docs/ocr-portfolio-status.md#granite-multi-tile-python-replay)
 still found significant Q4_K drift. F16 averaged 7.33% across six pages,
@@ -42,27 +42,27 @@ including 39.38% on degraded print. Allow several minutes per page on CPU.
 
 **For plain text from Unlimited OCR 2 Q8-sh16**, the
 [fast decoder with clean output](docs/ocr-portfolio-status.md#unlimited-ocr-2-fast-decoder)
-finished all six pages at 3.27% mean character error. The default decoder
-timed out on every page. Clean output removes coordinates. Check the
+finished all six pages at 3.27% mean character error. The old reference decoder
+timed out on every page. Fast decoding is now the CPU Q8-sh16 default. Clean output removes coordinates. Check the
 [alias and file table](tests/results/ocr-portfolio/coverage.csv) for the
 exact weights and available measurements.
 
 **InternVL2.5 2B** averaged 8.21% error with Q8 and 23.26% with the
-`internvl2-2b` Q4_K alias using the [same prompt, resize and greedy
+original Q4_K file using the [same prompt, resize and greedy
 decoding settings](docs/ocr-portfolio-status.md#internvl25-2b-q8).
-Q4_K repeated text on the form even though it read English prose exactly.
+The `internvl2-2b` alias now selects Q8. Use `internvl2-2b-q4k-legacy`
+for the old file, which repeated text on the form.
 A [controlled conversion](docs/ocr-portfolio-status.md#internvl25-form-and-invoice-controls)
 restoring the vision matrices to F16 brought Q4_K down to 11.36% on
 average but worsened both historical German pages. On the invoice,
 Markdown separators accounted for 175 of the 177 Q4_K character edits.
 All 101 digits matched in order.
-For F16 on CPU, add `CRISPEMBED_INTERNVL2_GELU_ERF=1` to the linked
-settings. It recovered [326 of 326 cosine checks](docs/ocr-portfolio-status.md#internvl25-2b-upstream-stage-replay)
-and matched the Python form completion and table prefix. The default
+For `internvl2-2b-f16` on CPU, exact GELU is now the default. It recovered [326 of 326 cosine checks](docs/ocr-portfolio-status.md#internvl25-2b-upstream-stage-replay)
+and matched the Python form completion and table prefix. The previous
 tanh approximation passed 176.
 
-**Using older PaddleOCR-VL 0.9B or 1.6 weights?** Try
-`CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1`. On the
+**PaddleOCR-VL 0.9B and 1.6** now use interpolated positions by default.
+Set `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=0` to restore the packing lookup. On the
 [same six pages](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation),
 changing position interpolation alone reduced mean character error
 from 112.36% to 6.50% for 0.9B Q8 and from 153.44% to 8.61% for Q4_K.

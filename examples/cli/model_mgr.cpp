@@ -1640,9 +1640,22 @@ static const ModelEntry k_registry[] = {
       "H2OVL-Mississippi-0.8B VLM OCR (InternViT-300M + Danube-3-0.5B, OCRBench 751, edge)", "644 MB", "apache-2.0",
       "https://huggingface.co/cstr/h2ovl-800m-crispembed-GGUF" },
 
-    { "internvl2-2b", "internvl2.5-2b-q4_k.gguf",
-      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/main/internvl2.5-2b-q4_k.gguf",
-      "InternVL2.5-2B VLM OCR (InternViT-300M + InternLM2.5-1.8B, EN+DE, OCRBench ~830)", "1400 MB", "mit",
+    { "internvl2-2b", "internvl2.5-2b-q8_0.gguf",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/f57a449655f31262a83db61ca62be7f69d118502/"
+      "internvl2.5-2b-q8_0.gguf",
+      "InternVL2.5-2B OCR Q8_0, recommended for pages", "2242 MB", "mit",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
+
+    { "internvl2-2b-f16", "internvl2.5-2b-f16.gguf",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/f57a449655f31262a83db61ca62be7f69d118502/"
+      "internvl2.5-2b-f16.gguf",
+      "InternVL2.5-2B OCR F16, reference CPU profile", "4935 MB", "mit",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
+
+    { "internvl2-2b-q4k-legacy", "internvl2.5-2b-q4_k.gguf",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/f57a449655f31262a83db61ca62be7f69d118502/"
+      "internvl2.5-2b-q4_k.gguf",
+      "InternVL2.5-2B legacy Q4_K, may repeat long form text", "1432 MB", "mit",
       "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
 
     { "internvl2-1b", "internvl2-1b-q8_0.gguf",

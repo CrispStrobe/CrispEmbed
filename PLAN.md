@@ -7,7 +7,7 @@
 [Paddle position interpolation](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation)
 improved 45 of 46 comparisons including the new Japanese and German
 lines, form and receipt. Resolve the 1.6 Q4_K table regression and the
-three form digit regressions before changing legacy defaults.
+three form digit regressions before expanding the rollout beyond the measured settings.
 
 The [additional page tests](docs/ocr-portfolio-status.md#additional-six-page-cpu-results)
 scored 48 of 54 default outputs. Unlimited OCR 2 timed out six times,
@@ -48,7 +48,7 @@ mixed precisions on independent pages. Restore numeric and formula
 accuracy on the newly scored cases. DBNet at 2× upscale recovered 14
 form regions but left 216 edits. Measure recall against annotated
 boxes before tuning line decoders. CPU evidence leaves CUDA and physical
-Vulkan verification open. No model or runtime default promotion.
+Vulkan verification open. The runtime defaults and rollback controls are documented in the [audit](docs/ocr-portfolio-status.md#current-defaults-and-historical-results).
 
 ## Windows RTX A1000 OCR verification (20-21 December 2026)
 

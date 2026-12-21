@@ -641,7 +641,7 @@ bool load_tensors(context & ctx, const char * path) {
     }
     ctx.paddle_interp_pos = false;
     ctx.paddle_exact_ops = m.packing_pos_embed_w && paddle_gate(ctx, "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS");
-    if (m.packing_pos_embed_w && m.position_embed_w && paddle_gate(ctx, "CRISPEMBED_PADDLEOCR_VL_INTERP_POS")) {
+    if (m.packing_pos_embed_w && m.position_embed_w && !core_env::explicitly_off("CRISPEMBED_PADDLEOCR_VL_INTERP_POS")) {
         const int64_t rows = m.position_embed_w->ne[1];
         const int64_t side = (int64_t)std::llround(std::sqrt((double)rows));
         if (side * side == rows && m.position_embed_w->ne[0] == (int64_t)m.vhp.hidden_size) {
@@ -1182,8 +1182,8 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
         x = ggml_add(g, x, ctx.m.patch_embed_b);
     }
 
-    // PaddleOCR-VL legacy default: packing position embeddings (direct lookup).
-    // The opt-in original path (paddle_interp_pos) feeds pos_embed_in below.
+    // PaddleOCR-VL legacy path: packing position embeddings (direct lookup).
+    // The upstream path (paddle_interp_pos) feeds pos_embed_in below.
     if (ctx.m.packing_pos_embed_w && !ctx.paddle_interp_pos) {
         ggml_tensor * pos_ids = ggml_new_tensor_1d(g, GGML_TYPE_I32, n_patches);
         ggml_set_name(pos_ids, "packing_pos_ids");
@@ -1707,7 +1707,7 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity, c
     if (!ctx.backend) ctx.backend = ggml_backend_cpu_init();
     // Some CPU rasterizers advertise discrete Vulkan devices and pass the
     // buffer-size checks below. Keep this policy separate from hardware routing.
-    if (ctx.backend && core_env::on("CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN") &&
+    if (ctx.backend && !core_env::explicitly_off("CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN") &&
         std::strncmp(ggml_backend_name(ctx.backend), "Vulkan", 6) == 0) {
         const auto device = ggml_backend_get_device(ctx.backend);
         const char * description = device ? ggml_backend_dev_description(device) : nullptr;

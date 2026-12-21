@@ -175,7 +175,7 @@ bounded thresholds and output fields are in [the Marker guide](marker.md#optiona
 | Variable | Default | Meaning |
 |---|---|---|
 | `CRISPEMBED_UNLIMITED_OCR2` | off | **Required.** A variant-2 GGUF refuses to decode without it (never falls back to v1 attention). |
-| `CRISPEMBED_UNLIMITED_OCR2_FAST` | off | Opt-in ggml decoder; the exact CPU/F32 reference decoder stays the default. |
+| `CRISPEMBED_UNLIMITED_OCR2_FAST` | CPU Q8-sh16 | Set to 0 for the F32 reference. Other profiles require opt-in. |
 | `CRISPEMBED_UNLIMITED_OCR2_FUSED_STEP` | on (`0`/`false`/`off`/`no` disables) | FAST decoder only: fuses graph B of layer l with graph A of layer l+1 per decode token (half the graph launches, same ops in the same order). 20 November: IDs, text, EOS and confidences bit-identical to the unfused path on CPU and T4 CUDA, original-exact on the four trial pages; CUDA decode 1.13-1.32x, CPU within noise. Default on since 21 November 2026 (exact in 21/21 pairs); `=0` keeps the unfused path. |
 | `CRISPEMBED_UNLIMITED_OCR2_FORCE_IDS` | unset | Diagnostic teacher forcing for the fast decoder: a file of whitespace-separated token IDs fed instead of the argmax (docs/unlimited-ocr2-q4k-recipes.md). |
 | `CRISPEMBED_UNLIMITED_OCR2_LOGITS_OUT` | unset | Diagnostic: write each fast-decoder step's raw lm_head logits (F32) to this file. |
@@ -312,7 +312,9 @@ instead of the legacy native approximations. Their default depends on the GGUF:
   defaults to 0 (plain greedy), preserving legitimate repeated transcription;
   set explicitly to 3 to restore the prior suppression policy.
 - Every other GGUF (including the published 0.9B and 1.6 Q8_0/Q4_K files):
-  default **off**, `=1` opts in. Their behavior is unchanged.
+  position interpolation defaults on when both tables are present. Set
+  `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=0` for the older packing lookup.
+  The other upstream settings remain opt-in.
 
 - `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` — add the 27×27 `position_embedding`
   bilinearly resized (`align_corners=False`) to the patch grid, as the original
@@ -407,6 +409,18 @@ upstream table after Unicode and whitespace normalization. The independent
 generation bound and periodic-loop guard still apply. Set
 `GLM_OCR_NO_REPEAT_NGRAM=3` for historical subtitle trigram suppression, or
 `CRISPEMBED_GLM_OCR_TORCH_RESIZE=0` to replay the old bilinear resize.
+
+For Granite Vision 3.3 files with a compatible newline vector, the default
+uses the upstream image grid. Set `CRISPEMBED_GRANITE_ANYRES=0` to use
+the single thumbnail and reduce context memory. For Qwen-family software
+Vulkan devices, CPU fallback defaults on. Set
+`CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN=0` to test the software renderer.
+
+For InternVL2.5 2B with the original InternLM token IDs, the document path
+defaults to the upstream prompt, Pillow resize and greedy decoding.
+Set `CRISPEMBED_INTERNVL25_2B_PROMPT=0`, `CRISPEMBED_INTERNVL2_PIL_RESIZE=0`
+and `CRISPEMBED_INTERNVL2_GREEDY=0` for the former behavior. F16 on CPU
+also uses exact GELU. Set `CRISPEMBED_INTERNVL2_GELU_ERF=0` for tanh.
 
 For InternVL2-1B the default document path applies the upstream Pillow raster,
 Hermes-2 OCR prompt and greedy decoding. Each of `CRISPEMBED_INTERNVL2_PIL_RESIZE`,
@@ -798,7 +812,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_GRANITE_ANYRES` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
+| `CRISPEMBED_GRANITE_ANYRES` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_BICUBIC` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_CPU` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_LLM_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` | last token's per-layer hidden states — the gv_llm_decode_step scalar path does NOT exercise the graph, so this is the only way to diff it. |
@@ -866,11 +880,11 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_INTERNVL25_2B_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
+| `CRISPEMBED_INTERNVL25_2B_PROMPT` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_ADD_BOS` | value | unset | int | tuning / config | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_BENCH` | on | off | bool | debug | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_F32_EXACT` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
-| `CRISPEMBED_INTERNVL2_GELU_ERF` | on | off | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` | approximation behind ggml_gelu. The legacy path stays default; the opt-in exact-erf arm isolates this operator in A/B replays. |
+| `CRISPEMBED_INTERNVL2_GELU_ERF` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_GREEDY` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_HERMES2_OCR_PROMPT` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/internvl2_ocr.cpp` |  |
 | `CRISPEMBED_INTERNVL2_MAX_PIXELS` | value | unset | value | tuning / config | `src/internvl2_ocr.cpp` | Allow runtime override for CPU-friendly inference (fewer tiles = faster) |
@@ -1495,7 +1509,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_OLMOCR_RAW` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | document text is what OCR callers want, so strip the block by default; CRISPEMBED_OLMOCR_RAW=1 keeps the full model output. |
 | `CRISPEMBED_PADDLEOCR_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `examples/server/paddle_worker.h`, `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
-| `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_PADDLEOCR_VL_INTERP_POS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_MMAP` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_NO_DUMMY_PREFIX` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_PADDLEOCR_VL_PREPROC` | value | unset | value | tuning / config | `src/qwen2vl_ocr.cpp` |  |
@@ -1505,7 +1519,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |
 | `CRISPEMBED_QWEN2VL_BENCH` | on | off | bool | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_MAX_PIXELS` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
-| `CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | Some CPU rasterizers advertise discrete Vulkan devices and pass the buffer-size checks below. Keep this policy separate from hardware routing. |
+| `CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/qwen2vl_ocr.cpp` | Some CPU rasterizers advertise discrete Vulkan devices and pass the buffer-size checks below. Keep this policy separate from hardware routing. |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP` | value | unset | value | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP_CALL` | value | unset | int | debug | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP_STEPS` | value | unset | int | debug | `src/qwen2vl_ocr.cpp` |  |
@@ -1760,7 +1774,7 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_UNLIMITED_OCR2` | on | off | bool | default-off experimental / opt-in | `src/unlimited_ocr.cpp` | Unlimited-OCR-2 must not silently run v1 attention: its own gate is required. |
-| `CRISPEMBED_UNLIMITED_OCR2_FAST` | on | off | bool | default-off experimental / opt-in | `src/unlimited_ocr.cpp` |  |
+| `CRISPEMBED_UNLIMITED_OCR2_FAST` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/unlimited_ocr.cpp` |  |
 | `CRISPEMBED_UNLIMITED_OCR2_FORCE_IDS` | value | unset | value | tuning / config | `src/unlimited_ocr.cpp` |  |
 | `CRISPEMBED_UNLIMITED_OCR2_FUSED_STEP` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/unlimited_ocr.cpp` | and ops run in the same order; only graph boundaries move. DASH routing stays on the host between A(l) and B(l), exactly as in forward(). Prefill (T > 1) is ... |
 | `CRISPEMBED_UNLIMITED_OCR2_LOGITS_OUT` | value | unset | path | tuning / config | `src/unlimited_ocr.cpp` |  |

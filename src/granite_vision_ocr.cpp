@@ -1329,9 +1329,12 @@ static const char * gv_recognize(granite_vision_context * ctx, const uint8_t * p
     const bool bench = ctx->bench;
     auto t_total = std::chrono::steady_clock::now();
 
-    const bool anyres = core_env::on("CRISPEMBED_GRANITE_ANYRES");
+    const auto * newline = core_gguf::try_get(ctx->wl.tensors, "image_newline");
+    const bool supported = img_size == granite_anyres::tile && ps == 14 && newline && ggml_nelements(newline) == D;
+    const bool anyres = supported ? !core_env::explicitly_off("CRISPEMBED_GRANITE_ANYRES")
+                                  : core_env::on("CRISPEMBED_GRANITE_ANYRES");
     const auto grid = granite_anyres::select(height, width);
-    if (anyres && (img_size != granite_anyres::tile || ps != 14)) return nullptr;
+    if (anyres && !supported) return nullptr;
     std::vector<float> vis_features(size_t(T_vis) * feat_dim);
     std::vector<float> projected(size_t(anyres ? grid.count() : 1) * T_vis * D);
     auto encode = [&](int i, const std::vector<float> & image) {
@@ -1355,8 +1358,6 @@ static const char * gv_recognize(granite_vision_context * ctx, const uint8_t * p
     };
     std::vector<float> proj_features;
     if (anyres) {
-        const auto * newline = core_gguf::try_get(ctx->wl.tensors, "image_newline");
-        if (!newline || ggml_nelements(newline) != D) return nullptr;
         if (!granite_anyres::images(grid, pixels, height, width, channels, encode)) return nullptr;
         if (!granite_anyres::pack(grid, projected, D, ctx->get("image_newline"), proj_features)) return nullptr;
         if (bench) fprintf(stderr, "[granite_ocr-bench] grid=%dx%d packed=%d\n", grid.rows, grid.cols, grid.packed());

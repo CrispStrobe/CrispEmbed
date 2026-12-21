@@ -16,6 +16,18 @@ include non-alias weights and per-page scores. Only complete panels
 receive a mean. See the [runtime switches](#internvl25-2b-q8) before
 comparing the two InternVL files.
 
+### Current defaults and historical results
+
+The 96-alias inventory and default scores below record the audit baseline.
+The current CLI selects Q8 for `internvl2-2b`. Use `internvl2-2b-q4k-legacy`
+for the original file. The 2B model now uses its own chat template, Pillow
+resize and greedy decoding, with exact GELU on CPU F16. Granite defaults to
+the image grid on compatible files. Paddle interpolates positions and
+Unlimited OCR 2 Q8-sh16 on CPU uses fast decoding. The engine gate and
+coordinate output remain unchanged. See [runtime controls](environment-variables.md)
+for individual rollback settings. The following tables retain the original
+measurements to make regressions reproducible.
+
 ## Additional six-page CPU results
 
 The [supplement](../tests/results/ocr-portfolio/pages.json) uses the same
@@ -38,7 +50,7 @@ layout-aware scoring. The mean gives each page equal weight.
 | InternVL2.5 2B Q8_0 | 7.64 | 44.31 | 96.23 | 25.98 | 96.65 | 80.74 | 58.59 |
 | Granite Vision 3.3 2B Q8_0 | 73.24 | 592.08 | 90.70 | 93.20 | 97.06 | 66.52 | 168.80 |
 
-Unlimited OCR 2 Q8_0-sh16 timed out on all six pages with the default
+Unlimited OCR 2 Q8_0-sh16 timed out on all six pages with the original
 decoder. The fast decoder is scored separately below.
 The [worker index](../tests/results/ocr-portfolio/page-status.json) alone
 cannot establish completion of individual pages. Granite generated 5,437
@@ -172,7 +184,7 @@ tensors, so its tensor count can exceed the number of stage comparisons.
    extracts visible text only for declared document formats.
 3. Tests below distinguish old measurements from new references.
    See the [replay guide](../tools/kaggle/ocr-portfolio-cpu/README.md).
-   No reference, model or release default was published by the audit.
+   The initial sweep left the public defaults intact. See the current defaults above.
 
 ## Which results changed with fresh references?
 
@@ -435,8 +447,8 @@ percentage of correct characters. Missing layers limit localization.
 
 Granite Q8 stayed above 0.93 on all seven checks despite its page errors.
 The stage fixture starts with prepared pixels. The
-[native image path](../src/granite_vision_ocr.cpp) uses one square tile
-and nearest-neighbor sampling by default. IBM's
+[native image path](../src/granite_vision_ocr.cpp) originally used one square tile
+and nearest-neighbor sampling. IBM's
 [processor configuration](https://huggingface.co/ibm-granite/granite-vision-3.3-2b/blob/main/preprocessor_config.json)
 specifies bicubic resampling, a 384-pixel tile and 26 grid choices.
 Rendering IBM's [chat template](https://huggingface.co/ibm-granite/granite-vision-3.3-2b/blob/main/chat_template.json)
@@ -450,7 +462,7 @@ formatting only. The multi-tile replay below also checks the actual IDs.
 Set `CRISPEMBED_GRANITE_ANYRES=1` for the experimental pipeline. It
 selects a resolution, encodes the thumbnail and local tiles, unpads the
 projected grid, appends the learned newline per row and processes long
-prefills in chunks of 512. The default still uses one tile.
+prefills in chunks of 512. Set `CRISPEMBED_GRANITE_ANYRES=0` for one tile.
 
 The [source replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50831339188)
 ran IBM revision `bf66a824` in Transformers 4.57.6 with the fast processor.
@@ -537,7 +549,7 @@ German prose, 17.53% on degraded print, 4.41% on the form and 21.88% on
 the table. The six-page mean fell from 58.59% to 8.21%. The table
 retained 87 of 88 expected word occurrences when order and punctuation
 were ignored. That count cannot tell whether values landed in the right
-cells. The `internvl2-2b` alias selects Q4_K, a different file.
+cells. The original `internvl2-2b` alias selected Q4_K, a different file.
 
 The [Q4_K alias replay](../tests/results/ocr-portfolio/intern4.json)
 confirmed the same prompt and seven tiles on all six pages. It averaged
@@ -557,7 +569,7 @@ ran OpenGVLab revision `573169ee` with Transformers 4.44.2 and CPU
 PyTorch 2.7.1. It baked the normalized tiles, prompt, completion and
 intermediate tensors for the small CC0 form and table. These images
 differ from the long form and invoice in the page panel. Native inference
-used the source inputs, greedy generation and the default tanh GELU.
+used the source inputs, greedy generation and the original tanh GELU.
 The [stage scorecard](../tests/results/ocr-portfolio/internvl25-stages.json)
 includes the reference hashes, norms, absolute errors and decoded IDs.
 The raw reference files were temporary.
