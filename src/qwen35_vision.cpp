@@ -8,6 +8,9 @@
 #include <string>
 #include <thread>
 #include <vector>
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+#include "../tests/ovisocr3_paper_attention.h"
+#endif
 
 namespace qwen35_ocr {
 static bool shape(ggml_tensor * t, int columns, int rows) {
@@ -230,6 +233,13 @@ static std::vector<float> attention(const std::vector<float> & qkv, const vision
         }
     const float scale = 1.0f / std::sqrt(float(d));
     const bool precise = core_env::on("CRISPEMBED_QWEN35_VISION_PRECISE_ATTN");
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+    if (precise && width == 768 && d == 64 && offsets.size() == 2) {
+        paper_attention(q, k, values, pooled, tokens, threads);
+        std::fprintf(stderr, "paper attention complete (%d patches)\n", tokens);
+        return pooled;
+    }
+#endif
     if (!precise && !core_env::explicitly_off("CRISPEMBED_QWEN35_VISION_THREADED_ATTN")) {
         const int workers = std::max(1, std::min(threads, tokens));
         std::vector<std::thread> pool;

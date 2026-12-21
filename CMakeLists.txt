@@ -1912,6 +1912,9 @@ add_executable(test-ovisocr3-markdown-paper EXCLUDE_FROM_ALL tests/ovisocr3_qual
 target_compile_definitions(test-ovisocr3-markdown-paper PRIVATE
     CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT=1 CRISPEMBED_OVISOCR3_AUDIT_4K=1 CRISPEMBED_OVISOCR3_AUDIT_PAPER=1)
 target_link_libraries(test-ovisocr3-markdown-paper PRIVATE crispembed-qwen35-delta crispembed-core)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(test-ovisocr3-markdown-paper PRIVATE -march=native -ffp-contract=off)
+endif()
 add_executable(test-ovisocr2-quality-run tests/ovisocr2_quality_run.cpp)
 target_link_libraries(test-ovisocr2-quality-run PRIVATE crispembed-qwen35-delta crispembed-core)
 add_executable(test-ovisocr2-image-bounds tests/test_ovisocr2_image_bounds.cpp)

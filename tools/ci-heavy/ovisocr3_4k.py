@@ -85,12 +85,13 @@ def main():
     model, env = build_native(TARGET)
     report = {}
     if FULL:
-        env.update(CRISPEMBED_QWEN35_OCR_GRAPH_DECODER="1", CRISPEMBED_QWEN35_GRAPH_DECODER="1")
+        env.update(CRISPEMBED_QWEN35_OCR_GRAPH_DECODER="1", CRISPEMBED_QWEN35_GRAPH_DECODER="1",
+                   CRISPEMBED_QWEN35_VISION_PRECISE_ATTN="1")
     for key in IDS:
         scratch = WORK / key
         log = OUT / (key + ".log")
         with log.open("wb") as stream:
-            subprocess.run([BUILD / TARGET, model, scratch / "rgb.png", "2048", "4"],
+            subprocess.run(["stdbuf", "-oL", BUILD / TARGET, model, scratch / "rgb.png", "2048", "4"],
                            cwd=scratch, env=env, check=True, stdout=stream, stderr=subprocess.STDOUT, timeout=4200 if FULL else 1800)
         text = log.read_text()
         result = json.loads(next(l.split(" ", 1)[1] for l in text.splitlines()
