@@ -72,9 +72,36 @@ def paddle():
     gguf = model("cstr/paddleocr-vl-0.9b-GGUF", "b009ad150a651289c55c455bd10aa3767c93e949",
                  "paddleocr-vl-0.9b-q8_0.gguf", "d2d8b7fd9e8b10c70c4ad225d788725ee37781b21f9b8c15260a367ec40b1522")
     build("test-paddleocr-vl-stage-diff", "test-paddleocr-vl-run")
-    return run("paddle", PY, TOOLS / "paddleocr_vl_suite.py", "--snapshot", source, "--repository", repo,
-               "--revision", rev, "--build", BUILD, "--gguf", f"q8_0={gguf}", "--evidence", OUT / "paddle",
-               "--only", "fox", "--max-tokens", "48", check=False)
+    # Published Q8 predates the source revision field. Preserve it as a
+    # decoding control. Only compare activations with a source-bound export.
+    validate = TOOLS / "paddleocr_vl_validate.py"
+    ref, tensors = OUT / "reference.json", OUT / "reference.gguf"
+    run("paddle-reference", PY, validate, "reference", "--model", source, "--repository", repo,
+        "--revision", rev, "--image", FOX, "--max-tokens", "48", "--output", ref, "--dump-reference", tensors)
+    sys.path.insert(0, str(TOOLS))
+    import paddleocr_vl_suite as suite
+    parity = {**suite.ARMS["original-exact-ops"][0], "CRISPEMBED_PADDLEOCR_VL_NO_DUMMY_PREFIX": "1"}
+    f32 = WORK / "paddle-f32.gguf"
+    passed = True
+
+    def decode(label, weights, gates):
+        report = OUT / (label + ".json")
+        run(label, PY, validate, "compare", "--reference", ref, "--native", BUILD / "test-paddleocr-vl-run",
+            "--gguf", weights, "--image", FOX, "--stage-reference", tensors, "--output", report,
+            check=False, QWEN2VL_OCR_FORCE_CPU="1", **gates)
+        result = json.loads(report.read_text())
+        print(label, result["checks"], result["preprocessing"], flush=True)
+        return all(result["checks"].values()) and result["preprocessing"]["max_abs"] == 0
+
+    decode("q8-default", gguf, {})
+    passed &= decode("q8-parity", gguf, parity)
+    run("convert", PY, ROOT / "models/convert-paddleocr-vl-to-gguf.py", "--model", source,
+        "--source", repo, "--revision", rev, "--expect-safetensors-sha256", digest(source / "model.safetensors"),
+        "--dtype", "f32", "--output", f32)
+    passed &= decode("f32-parity", f32, parity)
+    status = run("f32-stages", BUILD / "test-paddleocr-vl-stage-diff", f32, tensors, "4",
+                 check=False, QWEN2VL_OCR_FORCE_CPU="1", **parity)
+    return status or int(not passed)
 
 
 def intern():

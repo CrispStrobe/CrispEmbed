@@ -4639,9 +4639,15 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
                 }
             }
             // GPT-2 BPE for Qwen (Ġ); SentencePiece BPE + add_dummy_prefix for ERNIE.
+            // Older PaddleOCR-VL 1.0 exports omit add_space_prefix. The pinned
+            // tokenizer only replaces existing spaces. Respect explicit metadata.
+            const bool legacy_paddle_no_prefix =
+                core_env::on("CRISPEMBED_PADDLEOCR_VL_NO_DUMMY_PREFIX") &&
+                core_gguf::kv_str(g, "general.source", "") == "PaddlePaddle/PaddleOCR-VL";
             ctx->tokenizer.load(
                 vocab, merges, eos_id, pad_id, -1, -1, spm_vocab, ctx->inner.is_mineru25_pro ? 8193 : 8192,
-                /*spm_dummy_prefix=*/spm_vocab && core_gguf::kv_bool(g, "tokenizer.ggml.add_space_prefix", true));
+                /*spm_dummy_prefix=*/spm_vocab && core_gguf::kv_bool(g, "tokenizer.ggml.add_space_prefix",
+                                                                    !legacy_paddle_no_prefix));
             ctx->has_tokenizer = true;
             ctx->tokenizer_can_encode = !merges.empty();
             fprintf(stderr, "qwen2vl_ocr: loaded BPE tokenizer (%d tokens, %zu merges)\n", n, merges.size());
