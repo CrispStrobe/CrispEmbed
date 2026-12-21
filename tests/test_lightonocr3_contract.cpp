@@ -52,6 +52,15 @@ static int crispembed_test_main() {
               "Pixtral epsilon differs from source RMSNorm");
     ggml_free(gg);
     set_gate(nullptr);
+    gate = "CRISPEMBED_LIGHTONOCR2_HF_PARITY";
+    for (const char * value : { static_cast<const char *>(nullptr), "", "0" }) {
+        set_gate(value);
+        check(lightonocr3::vision_rms_epsilon(false) == 1e-6f, "legacy LightOn2 epsilon changed by default");
+    }
+    set_gate("1");
+    check(lightonocr3::vision_rms_epsilon(false) == 1e-5f, "LightOn2 HF parity epsilon gate did not apply");
+    check(lightonocr3::vision_rms_epsilon(true) == 1e-6f, "LightOn3 epsilon affected by LightOn2 gate");
+    set_gate(nullptr);
     gate = "CRISPEMBED_LIGHTONOCR3_KV_F32";
     for (const char * value : { static_cast<const char *>(nullptr), "", "0", "1" }) {
         set_gate(value);

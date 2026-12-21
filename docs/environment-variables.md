@@ -279,6 +279,15 @@ norms). Unset, empty or `0` preserves historical 1e-6. The gate never changes
 legacy LightOn profiles, the projector or text norms. This experiment remains
 default-off until retained-reference A/B review; it does not qualify publication.
 
+`CRISPEMBED_LIGHTONOCR2_HF_PARITY=1` opts the legacy LightOnOCR-2 path into the
+pinned Transformers README processor/prompt contract: the system+image-only chat
+template, floor/ceil patch-aligned torchvision uint8 antialiased bicubic resize
+without forced even patch counts, and the Pixtral vision RMSNorm epsilon 1e-5.
+Unset, empty or `0` preserves the legacy prompt, bounded-fit bilinear resize and
+1e-6 epsilon; it never changes LightOn3 profiles. This default-off experiment is
+for stage/quality attribution and does not qualify publication or become a
+default. See [gap-closure receipts](vlm-gap-closure-20261220.md).
+
 `CRISPEMBED_LIGHTONOCR3=1` admits the exact 1B LightOn3 profile; grounding also
 requires `CRISPEMBED_LIGHTONOCR3_GROUNDING=1`. Xiaomi format 4 requires
 `CRISPEMBED_QWEN35_OCR=1`, `CRISPEMBED_XIAOMI_OCR0_FRONTEND=1`, and
@@ -516,7 +525,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-566 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+567 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1113,6 +1122,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_LIGHTONOCR2_HF_PARITY` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp`, `src/lightonocr3_profile.h` |  |
 | `CRISPEMBED_LIGHTONOCR3` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR3_GROUNDING` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR_BENCH` | on | off | bool | debug | `src/lightonocr.cpp` |  |
