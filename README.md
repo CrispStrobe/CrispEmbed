@@ -30,6 +30,21 @@ changed a result and which reference files need replacing. For example,
 Qwen3-VL 2B Q8 reproduced the entire short transcript despite missing
 55 of 58 strict stage checks. Q4 added ten tokens before the text.
 
+The [additional six-page tests](docs/ocr-portfolio-status.md#additional-six-page-cpu-results)
+show where the short tests miss problems. olmOCR-2 7B Q4_K stayed below
+3% character error on four prose pages but reached 20.16% on a form and
+42.67% on a table. Granite Vision 3.3 2B Q8 struggled even on clean
+prose. Unlimited OCR 2 Q8 timed out on all six pages. Check the
+[alias and file table](tests/results/ocr-portfolio/coverage.csv) for the
+exact weights and available measurements.
+
+**Using older PaddleOCR-VL 0.9B or 1.6 weights?** Try
+`CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1`. On the
+[same six pages](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation),
+changing position interpolation alone reduced mean character error
+from 112.36% to 6.50% for 0.9B Q8 and from 153.44% to 8.61% for Q4_K.
+Newer files with the upstream runtime profile already use this setting.
+
 Three details matter when choosing a model.
 
 - **Availability.** Some engines require an explicit [environment setting](docs/environment-variables.md).

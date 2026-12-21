@@ -7,6 +7,70 @@ panel](../tests/results/vlm-runtime-panel-20261220.json). Only Paddle 1.8
 kept all six pages below 3%. These small development sets cannot estimate
 production error rates. They do show why the input type and precision matter.
 
+Use the [coverage table](../tests/results/ocr-portfolio/coverage.csv) to
+look up an alias, file, transcript test, stage run and page score. Blank
+cells mean no matched measurement for that file in the indexed series.
+Several aliases select the same weights. The table stores CER as a
+fraction. The tables below show percentages.
+
+## Additional six-page CPU results
+
+The [supplement](../tests/results/ocr-portfolio/pages.json) uses the same
+six images as the first panel. Each run used the default CLI prompt, four
+CPU threads, a requested 1,024-token limit and 1,000 seconds per page.
+Scores are character error rates after stripping HTML tags, decoding
+entities, normalizing Unicode to NFC and folding whitespace. Case,
+punctuation and coordinate strings count. Forms and tables therefore
+measure transcription and reading order together. They need additional
+layout-aware scoring. The mean gives each page equal weight.
+
+| Model | German | English | Antiqua | Degraded | Form | Table | Mean CER % |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| olmOCR-2 7B Q4_K | 0.49 | 0.00 | 2.02 | 2.89 | 20.16 | 42.67 | 11.37 |
+| DeepSeek-OCR2 Q4_K stacked | 0.25 | 0.25 | 0.53 | 10.10 | 43.89 | 30.63 | 14.28 |
+| Unlimited OCR v1 Q4_K stacked | 9.12 | 5.82 | 4.82 | 57.32 | 9.83 | 24.51 | 18.57 |
+| SmolDocling Q8_0 | 1.11 | 0.00 | 2.19 | 84.12 | 46.05 | 24.29 | 26.29 |
+| H2OVL 800M Q8_0 | 16.03 | 3.71 | 14.65 | 14.43 | 95.55 | 46.83 | 31.87 |
+| PaddleOCR-VL 1.6 F16 | 12.45 | 4.33 | 35.44 | 80.00 | 63.50 | 63.46 | 43.20 |
+| InternVL2.5 2B Q8_0 | 7.64 | 44.31 | 96.23 | 25.98 | 96.65 | 80.74 | 58.59 |
+| Granite Vision 3.3 2B Q8_0 | 73.24 | 592.08 | 90.70 | 93.20 | 97.06 | 66.52 | 168.80 |
+
+Unlimited OCR 2 Q8_0-sh16 timed out on all six pages. It has no score.
+The [worker index](../tests/results/ocr-portfolio/page-status.json) alone
+cannot establish completion of individual pages. Granite generated 5,437
+normalized characters against 808 on English prose. Insertions can push
+CER above 100%. The original panel retained lengths and scores only.
+
+### PaddleOCR-VL position interpolation
+
+The [50-character test](../tests/results/ocr-portfolio/paddle.json)
+isolates the effect of `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1`.
+It interpolates the learned 2D grid instead of indexing the packing table.
+With that switch alone, errors fell from 6 and 25 to zero for 0.9 Q8 and
+Q4_K, and from 12 and 11 to zero for 1.6 Q8 and Q4_K. Version 1.8 F16
+already read this input exactly. This is a runtime difference on identical
+weights. The combined four-switch control also read the line exactly.
+
+On the same six pages, the switch reduced CER in **29 of 30** paired
+comparisons. The only regression was the 1.6 Q4_K table, from 23.85% to
+24.29%. English prose was exact in all five interpolated runs. Forms
+and tables still accounted for the largest errors.
+
+| Published file | Default mean CER | Interpolated mean CER |
+|---|---:|---:|
+| 0.9B Q8_0 | 112.36% | 6.50% |
+| 0.9B Q4_K | 153.44% | 8.61% |
+| 1.6 F16 | 43.20% | 9.60% |
+| 1.6 Q8_0 | 38.05% | 9.24% |
+| 1.6 Q4_K | 41.09% | 11.74% |
+
+Compare [default quants](../tests/results/ocr-portfolio/legacy.json),
+[default F16](../tests/results/ocr-portfolio/pages.json) and
+[interpolated positions](../tests/results/ocr-portfolio/upstream.json).
+The latter is a native CPU run with one switch, not a Python baseline.
+The [port notes](paddleocr-vl.md) describe separate changes to processor,
+template and arithmetic in newer files.
+
 ## Reading the evidence
 
 - **Transcript** measures output on a particular image. The regression
@@ -288,6 +352,36 @@ failures, but introduced an Italian error on four variants. Keep it opt-in.
 | SMT GrandStaff | F32 15/15, Q8 10/15 starting at decoder layer 0 | Restore everything except the head, 15/15 | 72 MB vs 25 MB Q8. Restoring decoder alone reached 14/15 |
 
 ## Other vision-language evidence
+
+### Where cosine falls below 0.93
+
+The [precision replay](../tests/results/ocr-portfolio/precision.json)
+identifies the first **sampled** stage below 0.93. F16 passed all listed
+checks for these models. A cosine is a similarity between tensors, not a
+percentage of correct characters. Missing layers limit localization.
+
+| Model | Precision | First sampled stage below 0.93 | Downstream cosine |
+|---|---|---|---|
+| TrOCR small | Q8_0 | Encoder 6, 0.854365 | Encoder output 0.634605 |
+| TrOCR small | Q4_K | Encoder 3, 0.922620 | Encoder output −0.150944 |
+| Qari 2B | Q8_0 and Q4_K | Vision 31, 0.886694 | Merger 0.694397 |
+| Granite Vision 3.3 2B | Q4_K | Vision 15, 0.267137 | Projector 0.189584 |
+
+Granite Q8 stayed above 0.93 on all seven checks despite its page errors.
+The stage fixture starts with prepared pixels. The
+[native image path](../src/granite_vision_ocr.cpp) uses one square tile
+and nearest-neighbor sampling by default. IBM's
+[processor configuration](https://huggingface.co/ibm-granite/granite-vision-3.3-2b/blob/main/preprocessor_config.json)
+specifies bicubic resampling, a 384-pixel tile and 26 grid choices.
+Rendering IBM's [chat template](https://huggingface.co/ibm-granite/granite-vision-3.3-2b/blob/main/chat_template.json)
+with one image and the native instruction `Convert this image to text.`
+reproduced the native prompt string, including line breaks. This checks
+formatting only. The tokenizer and expanded image IDs still need a replay.
+`CRISPEMBED_GRANITE_BICUBIC=1` isolates the filter on the single tile.
+Full parity still requires matching tile selection, padding, feature
+packing and the resulting prompt sequence against the Python processor.
+
+### Precision controls
 
 The [Q8 substitution study](../tests/results/ocr-portfolio/mixed.json)
 restored actual F16 tensors and preserved all other stored bytes in the

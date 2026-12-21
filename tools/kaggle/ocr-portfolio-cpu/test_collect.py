@@ -1,12 +1,35 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import collect
 
 
 class TestReduction(unittest.TestCase):
+    def test_page_worker_precedes_matching_stage_probe(self):
+        with patch.dict(os.environ):
+            import portfolio
+        name = "granite-vision-3.3-2b-q8_0"
+        self.assertIn(name, portfolio.PROBES)
+        with patch.object(portfolio, "SHARD", "pages"), patch.object(portfolio, "pages") as pages, \
+                patch.object(portfolio, "precision") as precision:
+            portfolio.worker(name, "scratch")
+            pages.assert_called_once_with(name, "scratch")
+            precision.assert_not_called()
+
+    def test_q4_control_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "model-q4_k.json").write_text(json.dumps({
+                "all-vision": dict(tensors=["vis.block"], bytes_added=12, rc=0)}))
+            (root / "model-q4_k-all-vision.log").write_text("layer: cos=1.0 PASS")
+            row = collect.controls(root)["model-q4_k-all-vision"]
+            self.assertEqual(row["promoted"], ["vis.block"])
+            self.assertEqual(row["bytes_added"], 12)
+
     def test_scoped_text_extraction(self):
         tagged = "<PAGE><BLOCK>text[33, 196, 636, 740]<FORK>The quick brown fox jumps over the lazy dog. 12345"
         self.assertTrue(collect.fox("unlimited-ocr2", tagged)["fox_exact"])

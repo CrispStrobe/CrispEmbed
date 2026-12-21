@@ -93,7 +93,7 @@ def controls(folder):
             for name, run in data["results"].items():
                 metadata[name] = dict(source=data["source"], weights=data["weights"],
                                       bytes=run["size"], exact=run["exact_manifest"])
-        elif path.stem.endswith("-q8_0"):
+        elif path.stem.endswith(("-q8_0", "-q4_k")):
             for name, run in data.items():
                 metadata[path.stem + "-" + name] = dict(bytes_added=run["bytes_added"],
                                                         promoted=run["tensors"], rc=run["rc"])

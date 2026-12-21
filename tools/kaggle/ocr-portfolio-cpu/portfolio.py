@@ -80,6 +80,21 @@ PANEL = {
     "unlimited-ocr-q4_k-stacked": ("unlimited-ocr-crispembed-GGUF", "79d6658f26712df9479a77d0f0a5aaf8f807b6b5"),
     "olmocr-2-7b-q4_k": ("olmOCR-2-7B-1025-GGUF", "87c42a706d14c3eb424c3bcea3c9b81bf202284f"),
 }
+PANEL_MODE = SHARD
+if SHARD in ("granite8", "granite4", "granite16"):
+    REV = "c50b6346cb17809b2b1d14563bdbe1cb0e2c3db4"
+    suffix = {"granite8": "q8_0", "granite4": "q4_k", "granite16": "f16"}[SHARD]
+    PANEL = {"granite-vision-3.3-2b-" + suffix: PANEL["granite-vision-3.3-2b-q8_0"]}
+    SHARD = "pages"
+if SHARD in ("upstream", "legacy"):
+    SHARD = "pages"
+    PANEL = {f"paddleocr-vl-{size}-{q}": (f"paddleocr-vl-{size}-GGUF", rev)
+             for size, rev in [("1.6", "559be8dd7e4139ab1afe071a0ff24cadfc8e53a7"),
+                               ("0.9b", "b009ad150a651289c55c455bd10aa3767c93e949")]
+             for q in ["q8_0", "q4_k"]}
+    if PANEL_MODE == "upstream":
+        PANEL["paddleocr-vl-1.6-f16"] = ("paddleocr-vl-1.6-GGUF", "559be8dd7e4139ab1afe071a0ff24cadfc8e53a7")
+
 if SHARD == "precision":
     CASES = list(PROBES)
 elif SHARD == "pages":
@@ -143,10 +158,18 @@ def pages(name, scratch):
     root = next(Path("/kaggle/input").rglob("de_prose.png")).parent
     hashes = json.loads(Path("tests/results/vlm-runtime-panel-20261220.json").read_bytes())["pages"]
     repo, rev = PANEL[name]
+    if PANEL_MODE == "upstream":
+        os.environ["CRISPEMBED_PADDLEOCR_VL_INTERP_POS"] = "1"
     model = hf_hub_download("cstr/" + repo, name + ".gguf", revision=rev, cache_dir=scratch)
     if name.startswith("unlimited-ocr-2-"):
         os.environ["CRISPEMBED_UNLIMITED_OCR2"] = "1"
-    for filename, digest in hashes.items():
+    trials = [(f, "") for f in hashes]
+    if PANEL_MODE.startswith("granite"):
+        trials = [(f, mode) for f in ("en_prose.png", "de_prose.png") for mode in ("nearest", "bicubic")]
+    for filename, mode in trials:
+        digest = hashes[filename]
+        if mode:
+            os.environ["CRISPEMBED_GRANITE_BICUBIC"] = str(int(mode == "bicubic"))
         page = root / filename
         assert hashlib.sha256(page.read_bytes()).hexdigest() == digest
         gold = normalize(page.with_suffix(".txt").read_text())
@@ -163,7 +186,11 @@ def pages(name, scratch):
                    error=err[-500:] if code or not actual else None,
                    repeat="repetition" in err.lower())
         print(row, flush=True)
-        with (OUT / (name + ".jsonl")).open("a") as summary:
+        case = name
+        if mode:
+            case += "-" + mode
+            (OUT / (case + "-" + filename + ".log")).write_text(actual + "\n---\n" + err[-2000:])
+        with (OUT / (case + ".jsonl")).open("a") as summary:
             print(json.dumps(row), file=summary)
     return 0
 
@@ -457,10 +484,15 @@ def line_cases(name, scratch):
     return bake or conv
 
 
+Q4_CONTROL = SHARD == "restore4"
+if Q4_CONTROL:
+    SHARD = "paired"
 if SHARD in ("mixed", "paired"):
     REV = "9c85a16e1184ca6ed7dc38374eb61ac7340ea481"
     CASES = ["trocr-small-printed-q8_0", "qari-ocr-2b-q8_0", "granite-vision-3.3-2b-q8_0",
              "h2ovl-mississippi-2b-q8_0"]
+    if Q4_CONTROL:
+        CASES = [n.replace("q8_0", "q4_k") for n in CASES if not n.startswith("h2ovl")]
 
 
 def paired(name, scratch, variants):
@@ -503,14 +535,15 @@ def paired(name, scratch, variants):
 
 
 def mixed(name, scratch):
-    """Replace selected Q8 matrices with the corresponding original F16 weights."""
+    """Replace selected quantized matrices with the corresponding original F16 weights."""
     import gguf
     import re
     from huggingface_hub import hf_hub_download
     p = PROBES[name]
     params = dict(repo_id=p["repo"], revision=p["revision"], cache_dir=scratch)
     base = hf_hub_download(filename=p["file"], **params)
-    full = hf_hub_download(filename=p["file"].replace("q8_0", "f16"), **params)
+    quant = "q4_k" if Q4_CONTROL else "q8_0"
+    full = hf_hub_download(filename=p["file"].replace(quant, "f16"), **params)
     ref = hf_hub_download(filename=p["reference"], **params)
     source = {t.name: t for t in gguf.GGUFReader(full).tensors}
     reader = gguf.GGUFReader(base)
@@ -527,6 +560,7 @@ def mixed(name, scratch):
     }
     settings = next(v for k, v in patterns.items() if name.startswith(k))
     summary = {}
+    types = ("Q8_0", "Q4_K", "Q6_K", "Q5_K") if Q4_CONTROL else ("Q8_0",)
     for label, pattern in settings.items():
         if SHARD == "paired" and label != ("attention" if name.startswith("h2ovl") else "all-vision"):
             continue
@@ -539,8 +573,9 @@ def mixed(name, scratch):
             writer.add_key_value(field.name, field.contents(), kind, sub_type=sub)
         replaced = []
         for t in reader.tensors:
-            if re.match(pattern, t.name) and t.tensor_type.name == "Q8_0":
+            if re.match(pattern, t.name) and t.tensor_type.name in types:
                 replaced.append(t.name)
+                assert (source[t.name].shape == t.shape).all()
                 t = source[t.name]
                 assert t.tensor_type.name in ("F16", "F32")
             writer.add_tensor(t.name, t.data, raw_dtype=t.tensor_type)
@@ -561,7 +596,7 @@ def mixed(name, scratch):
         summary[label] = dict(tensors=replaced, rc=rc, bytes_added=output.stat().st_size - Path(base).stat().st_size)
         (OUT / (name + ".json")).write_text(json.dumps(summary))
         if SHARD == "paired":
-            paired(name, scratch, {"q8": base, label: output, "f16": full})
+            paired(name, scratch, {quant[:2]: base, label: output, "f16": full})
     return int(not summary)
 
 
@@ -587,10 +622,10 @@ def worker(name, scratch):
         os.environ[load_flags[ACCEPTED[name]]] = "1"
     if SHARD == "extended" or RECODED:
         return alias_probe(name, scratch)
-    if name in PROBES:
-        return precision(name, scratch)
     if SHARD == "pages":
         return pages(name, scratch)
+    if name in PROBES:
+        return precision(name, scratch)
     import gguf
     sys.path.insert(0, str(ROOT / "tests/regression"))
     import run_one as runner

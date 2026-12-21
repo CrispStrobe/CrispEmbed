@@ -1,0 +1,89 @@
+"""Join the CLI inventory to measurements by GGUF filename, keeping protocols separate."""
+import csv
+import json
+from pathlib import Path
+from statistics import mean
+
+ROOT = Path(__file__).resolve().parents[3] / "tests/results/ocr-portfolio"
+
+
+def read(stem):
+    return json.loads((ROOT / (stem + ".json")).read_bytes())
+
+
+def index():
+    registry = read("registry")["registry"]
+    files = {r["file"]: {} for r in registry.values()}
+    for series in ("portfolio", "consent", "aliases", "extended", "corrected",
+                   "repaired", "retry", "ovis", "remaining"):
+        for case, record in read(series).items():
+            file = record.get("model", registry.get(case, {}).get("file"))
+            if file not in files:
+                continue
+            row = files[file]
+            if record.get("blocked"):
+                row["last_blocker"] = record["blocked"]
+            if "output_length" not in record:
+                continue
+            row["transcript"] = series + "/" + case
+            row["output_chars"] = record["output_length"]
+            row["fox_exact"] = record.get("fox_exact", "")
+            row["manifest_cer"] = round(record["cer"], 5) if "cer" in record else ""
+            if record["output_length"] and not record.get("blocked"):
+                row.pop("last_blocker", None)
+    for alias in ("pplcnet-textline-ori", "surya-det", "oxr-1.0-dfine-layout"):
+        files[registry[alias]["file"]]["component"] = "extended/" + alias
+    for alias in ("parseq", "parseq-tiny", "trocr-printed"):
+        name = "dbnet_trocr" if alias == "trocr-printed" else alias
+        files[registry[alias]["file"]]["component"] = "lines/" + name
+    for alias in ("easyocr-english-g2", "easyocr-latin-g2", "dbnet-det"):
+        files[registry[alias]["file"]]["component"] = "latin" if "latin" in alias else "easyocr"
+    files[registry["qwen2vl-3b"]["file"]]["component"] = "prior run 50669436634"
+    for lang, runs in read("lines").items():
+        if "source" in runs:
+            row = files["tesseract-" + lang + "-q8_0.gguf"]
+            row["component"] = "lines/" + lang
+            row["line_edits"] = runs["q8_0"]["edits"]
+    for series, prefix in [("precision", ""), ("consent", ""), ("ppocrv6", ""),
+                           ("omr", ""), ("qwen3vl", "qwen3-vl-2b-"),
+                           ("glm", "glm-ocr-"), ("firered-fixed", "firered-ocr-")]:
+        for case, run in read(series).items():
+            file = prefix + case + ".gguf"
+            if file not in files or not run["counts"]:
+                continue
+            row = files[file]
+            row["stages"] = series + "/" + case
+            for status in ("PASS", "FAIL", "unavailable"):
+                row[status] = run["counts"].get(status, 0)
+            row["first_failure"] = run["first_failure"]
+            row["sequence_exact"] = run.get("exact", "")
+    prior = read("../vlm-runtime-panel-20261220")
+    for name, run in prior["summary"].items():
+        file = prior["model_pins"][name]["filename"]
+        if file in files:
+            files[file].update(panel="Dec20", scored_pages=run["pages"], mean_cer=run["mean_cer"])
+    for series in ("pages", "legacy", "upstream"):
+        for name, runs in read(series).items():
+            file = name + ".gguf"
+            if file not in files:
+                continue
+            if set(runs) != set(prior["pages"]):
+                raise ValueError(f"Incomplete panel for {series}/{name}")
+            values = [r["cer"] for r in runs.values() if r["cer"] is not None]
+            score = round(mean(values), 5) if len(values) == 6 else ""
+            if series == "upstream":
+                files[file].update(interp_pages=len(values), interp_mean_cer=score)
+            else:
+                files[file].update(panel=series, scored_pages=len(values), mean_cer=score)
+    for name, entry in registry.items():
+        yield dict(alias=name, file=entry["file"], **files[entry["file"]])
+
+
+if __name__ == "__main__":
+    with (ROOT / "coverage.csv").open("w", newline="", encoding="utf-8") as f:
+        keys = ("alias file component transcript output_chars manifest_cer fox_exact line_edits "
+                "stages PASS FAIL unavailable first_failure sequence_exact panel scored_pages mean_cer "
+                "interp_pages interp_mean_cer last_blocker")
+        writer = csv.DictWriter(f, fieldnames=keys.split(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(index())

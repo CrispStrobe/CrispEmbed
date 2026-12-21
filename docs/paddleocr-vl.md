@@ -8,6 +8,18 @@ an ERNIE-4.5-0.3B decoder (18 layers, 1024-d, head_dim 128, 16/2 GQA, MRoPE
 recognizer **weights only**; its new layout model (PP-DocLayoutV4) is a separate
 model with a [native F32 engine](pp-doclayout-v4.md).
 
+## Published 0.9B and 1.6 files on CPU, 21 December 2026
+
+For these older files, try `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1` in
+the inference process. This uses the upstream position interpolation
+without changing the file. On six fixed pages, mean CER fell from
+112.36% to 6.50% for 0.9B Q8 and 153.44% to 8.61% for Q4_K. Version
+1.6 improved at F16, Q8 and Q4_K too. The 1.6 Q4_K table regressed
+by 0.44 percentage points. See the [paired measurements](ocr-portfolio-status.md#paddleocr-vl-position-interpolation)
+for all five files. Files marked with the `upstream-1.5` runtime profile
+already enable interpolation. These measurements do not establish parity
+for other processors, template variants or GPU backends.
+
 ## 1.8 source pin
 
 | Item | Value |

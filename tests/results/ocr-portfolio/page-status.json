@@ -1,0 +1,65 @@
+{
+ "smoldocling-q8_0": {
+  "code": 0,
+  "seconds": 341.0,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "paddleocr-vl-1.6-f16": {
+  "code": 0,
+  "seconds": 664.29,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "internvl2.5-2b-q8_0": {
+  "code": 0,
+  "seconds": 970.7,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "h2ovl-800m-q8_0": {
+  "code": 0,
+  "seconds": 548.0,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "granite-vision-3.3-2b-q8_0": {
+  "code": 0,
+  "seconds": 877.42,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "unlimited-ocr-2-q8_0-sh16": {
+  "code": 0,
+  "seconds": 6037.3,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "deepseek-ocr2-q4_k-stacked": {
+  "code": 0,
+  "seconds": 1106.02,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "unlimited-ocr-q4_k-stacked": {
+  "code": 0,
+  "seconds": 629.84,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "olmocr-2-7b-q4_k": {
+  "code": 0,
+  "seconds": 3045.59,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ }
+}

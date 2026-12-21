@@ -4,6 +4,25 @@
 
 ## Hosted OCR CPU sweep (21 December 2026)
 
+[Paddle position interpolation](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation)
+improved 29 of 30 page comparisons across five published files, including
+1.6 F16. Check the 1.6 Q4_K table regression and independent layout,
+formula and multilingual crops before changing legacy defaults.
+
+The [additional page tests](docs/ocr-portfolio-status.md#additional-six-page-cpu-results)
+scored 48 of 54 outputs. All six Unlimited OCR 2 pages timed out at
+1,000 seconds each. Profile prefill and generation separately. For
+Granite Vision, compare processor pixels, any-resolution grids, unpadding,
+image newline insertion and final prompt IDs with the Python pipeline.
+Verify InternVL2.5 2B tile counts and prompts on the failing English
+and Antiqua pages. Use a layout-aware oracle for forms and tables.
+
+The [precision controls](docs/ocr-portfolio-status.md#precision-controls)
+recovered strict Q8 stage parity on four archived inputs. Only Granite
+improved on the harder decoded examples, by one edit. Require independent
+decoded wins before spending the extra memory. Keep the alias choices
+and published files unchanged while running the Q4_K controls.
+
 The [model-by-model report](docs/ocr-portfolio-status.md) links the
 [scorecards](tests/results/ocr-portfolio/) and [replay instructions](tools/kaggle/ocr-portfolio-cpu/README.md).
 Keep the original archives for negative controls. Refresh PP-OCRv6 and

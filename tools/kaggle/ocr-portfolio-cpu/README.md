@@ -8,7 +8,7 @@ give each shard a distinct ID and title. Keep `code_file` as `portfolio.py`
 and `enable_gpu` false. Set `SHARD` in the copy, then use
 `kaggle kernels push -p <folder>`. No credentials belong in the source.
 The first two runs used the optional compiler cache dataset. Remove it
-from the array when unavailable. The page shard needs the
+from the array when unavailable. The pages, legacy, upstream and Granite shards need the
 `crispembed-vlm-parity-pages` dataset with the six hashes in
 [the original panel](../../../tests/results/vlm-runtime-panel-20261220.json).
 
@@ -25,7 +25,10 @@ from the array when unavailable. The page shard needs the
 | recoded / repaired | CJK code composition and TeleOCR retry / Pix2Struct input and decoder controls and German short line |
 | mixed | Restore selected original matrices in Q8 files, never publish the products |
 | paired | Compare Q8, the restored group and original F16 on two inputs each |
+| restore4 | Restore quantized encoder matrices from F16 in TrOCR, Qari and Granite Q4_K, then repeat stage and paired tests |
 | pages | Six fixed pages per model, four CPU threads, 1,024 generated tokens, 1,000 seconds per page |
+| legacy / upstream | PaddleOCR-VL 0.9 and 1.6 Q8 and Q4_K with default positions / interpolated positions. The latter adds 1.6 F16 for comparison with pages |
+| granite8 / granite4 / granite16 | Granite Vision Q8_0 / Q4_K / F16, nearest and bicubic on English and German prose. Keep transcripts private |
 
 The runner checks out a specific code revision per experiment. The
 historical shards intentionally preserve old failures. Set the revision
@@ -54,10 +57,18 @@ python test_collect.py
 python collect.py portfolio portfolio.json
 python collect.py lines lines.json --mode samples
 python collect.py pages pages.json --mode samples
+python collect.py legacy legacy.json --mode samples
+python collect.py upstream upstream.json --mode samples
+python collect.py restore4 restore4.json --mode controls
+python collect.py restore4 paired4.json --mode samples
 python collect.py mixed mixed.json --mode controls
 python collect.py english easyocr.json --mode easyocr
+python coverage.py
 ```
 
+Run `coverage.py` after saving the reduced scorecards under
+`tests/results/ocr-portfolio/`. It joins the checked-in series by exact
+GGUF filename, keeping default and interpolated results separate.
 Use the default mode for indexed case logs. Use samples for page and
 line JSONL records, and controls for individual stage logs from mixed
 or extracted CI artifacts. Zero regions and empty text have no scored

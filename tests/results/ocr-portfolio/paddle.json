@@ -1,0 +1,102 @@
+{
+ "paddleocr-vl-1.6-q4k": {
+  "default": {
+   "rc": 0,
+   "length": 39,
+   "gold": 50,
+   "edits": 11
+  },
+  "positions": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "all": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  }
+ },
+ "paddleocr-vl-1.6": {
+  "default": {
+   "rc": 0,
+   "length": 39,
+   "gold": 50,
+   "edits": 12
+  },
+  "positions": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "all": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  }
+ },
+ "paddleocr-vl-1.8": {
+  "default": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "positions": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "all": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  }
+ },
+ "paddleocr-vl-q4k": {
+  "default": {
+   "rc": 0,
+   "length": 25,
+   "gold": 50,
+   "edits": 25
+  },
+  "positions": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "all": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  }
+ },
+ "paddleocr-vl": {
+  "default": {
+   "rc": 0,
+   "length": 44,
+   "gold": 50,
+   "edits": 6
+  },
+  "positions": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "all": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  }
+ }
+}
