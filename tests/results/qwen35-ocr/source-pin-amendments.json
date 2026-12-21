@@ -330,6 +330,17 @@
             "6c5af5e66a7c1174fb335585a82bae20c9848efa Compare OvisOCR3 Markdown inputs and matched-prefix logits against original generation"
           ],
           "reason": "OvisOCR3 Markdown test targets capture processor inputs, prefill stages and matched logits. Only the paper audit expands KV to 6144 tokens. Production keeps the 4096-token limit and frozen LightOn receipts."
+        },
+        {
+          "from_sha256": "eed7a95738d47e54c9b193ed080c83707a0c3e7f0d7d886b96b67b6ad25d96f3",
+          "to_sha256": "540289bcf0df906fd08644dc65fb0754dc2be863c00a82f2efba80e74962caf2",
+          "to_blob": "384a5c2cdd0cc709f0921d6db13f32341d1ad2ad",
+          "recorded_at_commit": "41e5ab312a7931ad63be1c8d9fb258d1c2a89fae",
+          "recorded": "2026-12-21",
+          "changed_by": [
+            "41e5ab312a7931ad63be1c8d9fb258d1c2a89fae Apply clang-format 18 to OCR changes and CLI metadata"
+          ],
+          "reason": "clang-format 18.1.8 changed whitespace only. The frozen receipts are unchanged."
         }
       ]
     },
@@ -404,6 +415,17 @@
             "d842065436fddae00a89bbc89db56b92293a1b23 Merge pull request #267 from CrispStrobe/release/v0.17.20"
           ],
           "reason": "The OvisOCR3 paper audit alone enables parallel attention and a larger vision limit. The regular vision path retains 4096 patches."
+        },
+        {
+          "from_sha256": "25a8e14e80f5651d6a51f58c1af5fdf8bab6d3105939fb4f505e4c5b5c2319c7",
+          "to_sha256": "9f7f8446a5fbf0313117bbeaefe62bc3c3bfdf1fd24121539ea9d9916527111e",
+          "to_blob": "650d12849a71de2eb545b4b2e9b4f62475d6fa7e",
+          "recorded_at_commit": "41e5ab312a7931ad63be1c8d9fb258d1c2a89fae",
+          "recorded": "2026-12-21",
+          "changed_by": [
+            "41e5ab312a7931ad63be1c8d9fb258d1c2a89fae Apply clang-format 18 to OCR changes and CLI metadata"
+          ],
+          "reason": "clang-format 18.1.8 changed whitespace only. The frozen receipts are unchanged."
         }
       ]
     },
