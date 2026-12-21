@@ -1,4 +1,5 @@
 #include "qwen35_ocr.h"
+#include "qwen35_image_bounds.h"
 #ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
 #include "../tests/qwen35_parity.h"
 #endif
@@ -175,8 +176,10 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     qwen35_ocr::image_inputs image;
     qwen35_ocr::image_config limits = c.tokenizer.image_limits();
 #ifdef CRISPEMBED_OVISOCR3_AUDIT_4K
-    if (!c.tokenizer.is_ovisocr3()) return c.fail("4K experiment expects OvisOCR3");
-    limits.fit_patches = 4096;
+    if (!c.tokenizer.is_ovisocr3()) return c.fail("Markdown experiment expects OvisOCR3");
+#ifndef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+    limits.fit_patches = qwen35_ocr::vision_token_limit;
+#endif
 #endif
     // OvisOCR2: the reference processor resizes up to 2880x2880; native
     // vision is qualified only up to its patch bound. Over it, run the
@@ -198,7 +201,8 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     if (!qwen35_ocr::preprocess_rgb(pixels, h, w, limits, image))
         return c.fail(patch_bound_message(w, h, limits).c_str());
 #ifdef CRISPEMBED_OVISOCR3_AUDIT_4K
-    if (image.patches.size() > size_t(4096) * 1536) return c.fail("4K test patch limit exceeded");
+    if (image.patches.size() > size_t(qwen35_ocr::vision_token_limit) * 1536)
+        return c.fail("Markdown test patch limit exceeded");
 #else
     // Ovis2 large-image gates must not extend the distinct Ovis3 profile.
     if (c.tokenizer.is_ovisocr3() && image.patches.size() > size_t(1024) * 1536)
@@ -336,7 +340,7 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
             c.stop = QWEN35_OCR_MAX_TOKENS;
             break;
         }
-        if (current.cache.tokens >= 4096) {
+        if (current.cache.tokens >= qwen35_ocr::kv_token_limit) {
             c.stop = QWEN35_OCR_CONTEXT_LIMIT;
             break;
         }
@@ -396,11 +400,12 @@ extern "C" qwen35_ocr_context * qwen35_ocr_init(const char * path, int threads) 
             // Default-on since 2026-11-11 (owner-approved, IDs/text/EOS-exact contract on the
             // eleven-case OvisOCR2 set); =0 restores decoder_cpu, the frozen reference path.
             // Matmul precision: CRISPEMBED_QWEN35_GRAPH_MATMUL, "native" when unset (stored F16
-            // matrices, no F32 copies). Capacity = the 4096-token context limit of the greedy loop.
+            // matrices, no F32 copies). Capacity follows the greedy loop (4096 except in the paper test).
         } else if (!core_env::explicitly_off("CRISPEMBED_QWEN35_OCR_GRAPH_DECODER") &&
                    qwen35_ocr::graph_kv_decoder::enabled()) {
             c->graph_kv = std::make_unique<qwen35_ocr::graph_kv_decoder>();
-            if (!c->graph_kv->init(c->decoder, {}, c->backend, 4096, true, "native")) return nullptr;
+            if (!c->graph_kv->init(c->decoder, {}, c->backend, qwen35_ocr::kv_token_limit, true, "native"))
+                return nullptr;
         }
         return c.release();
     } catch (...) {

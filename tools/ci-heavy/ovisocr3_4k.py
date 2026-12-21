@@ -1,8 +1,9 @@
-"""Hosted test only. Run the Space Markdown task at a 4096-patch ceiling."""
+"""Hosted test only. Run the Space Markdown task at a 4096-patch ceiling or --paper-full."""
 import hashlib
 import json
 import os
 import subprocess
+import sys
 import numpy as np
 
 from ovis_markdown_compare import (ROOT, WORK, BUILD, OUT, PY, digest, run, hf, metrics,
@@ -14,7 +15,10 @@ from ovisocr3_resolution import SPACE, PAPER
 # Pinned original completion hashes from resolution run 50734675754.
 IDS = {"paper": "d5640747de48822211da53db4f5ee2152b9a13b017480214d1cd5875d2a4bab3",
        "two-column": "71250634101dcfb26eae98850c4979512d2873f404126b8bc94fdcdd9b85746d"}
-TARGET = "test-ovisocr3-markdown-4k"
+FULL = "--paper-full" in sys.argv
+TARGET = "test-ovisocr3-markdown-paper" if FULL else "test-ovisocr3-markdown-4k"
+if FULL:
+    IDS = {"paper": "00d136548b4f8a8c6e23292881de1d8c8db9685ae460e30b708e11896ef97779"}
 
 
 def ids_digest(ids):
@@ -40,11 +44,13 @@ def reference(columns):
     ).eval()
     paper = Path(hf_hub_download("hugging-apps/ovisocr3", "examples/paper_page.png",
                                  repo_type="space", revision=SPACE, token=False))
-    budget = dict(min_pixels=448**2, max_pixels=4096 * 256)
+    budget = dict(min_pixels=448**2, max_pixels=2880**2 if FULL else 4096 * 256)
     processor = AutoProcessor.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False, **budget)
     task = (snapshot / hf.TASK_PROMPT).read_text(encoding="utf-8").strip()
     for key, path, sha in [("two-column", ROOT / columns["source"], columns["source_sha256"]),
                            ("paper", paper, PAPER)]:
+        if key not in IDS:
+            continue
         if digest(path) != sha:
             raise ValueError("Input file drift")
         with Image.open(path) as original:
@@ -55,7 +61,7 @@ def reference(columns):
                                                enable_thinking=False)
         inputs = processor.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
                                                return_dict=True, return_tensors="pt", enable_thinking=False)
-        if inputs["pixel_values"].shape[0] != 4032:
+        if inputs["pixel_values"].shape[0] != (14628 if FULL else 4032):
             raise ValueError("Processor geometry drift")
         audit_prefill(key, model, snapshot, prompt, image, inputs, budget)
         scratch = WORK / key
@@ -75,15 +81,17 @@ def main():
     if os.environ.get("OVIS_4K_REFERENCE") == "1":
         reference(columns)
         return
-    run("reference", PY, __file__, OVIS_4K_REFERENCE="1")
+    run("reference", PY, __file__, *sys.argv[1:], OVIS_4K_REFERENCE="1")
     model, env = build_native(TARGET)
     report = {}
-    for key in ("two-column", "paper"):
+    if FULL:
+        env.update(CRISPEMBED_QWEN35_OCR_GRAPH_DECODER="1", CRISPEMBED_QWEN35_GRAPH_DECODER="1")
+    for key in IDS:
         scratch = WORK / key
         log = OUT / (key + ".log")
         with log.open("wb") as stream:
             subprocess.run([BUILD / TARGET, model, scratch / "rgb.png", "2048", "4"],
-                           cwd=scratch, env=env, check=True, stdout=stream, stderr=subprocess.STDOUT, timeout=1800)
+                           cwd=scratch, env=env, check=True, stdout=stream, stderr=subprocess.STDOUT, timeout=4200 if FULL else 1800)
         text = log.read_text()
         result = json.loads(next(l.split(" ", 1)[1] for l in text.splitlines()
                                  if l.startswith("OVIS3_QUALITY_RESULT ")))
@@ -111,7 +119,7 @@ def main():
         hf.write_json(OUT / "page-report.json", report)
     if not all(row["exact_ids"] and row["prompt_equal"] and row["prefill_pass"]
                and all(v["max_abs"] == 0 for v in row["inputs"].values()) for row in report.values()):
-        raise ValueError("4K page comparison differs. Keep the existing runtime limit.")
+        raise ValueError("Markdown page comparison differs. Keep the existing runtime limit.")
 
 
 if __name__ == "__main__":

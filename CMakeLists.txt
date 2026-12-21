@@ -1905,6 +1905,13 @@ add_executable(test-ovisocr3-markdown-4k EXCLUDE_FROM_ALL tests/ovisocr3_quality
 target_compile_definitions(test-ovisocr3-markdown-4k PRIVATE
     CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT=1 CRISPEMBED_OVISOCR3_AUDIT_4K=1)
 target_link_libraries(test-ovisocr3-markdown-4k PRIVATE crispembed-qwen35-delta crispembed-core)
+# The Space paper requires 14,628 patches and 5,462 total tokens.
+# Only these translation units see the larger limits. Use the graph KV decoder.
+add_executable(test-ovisocr3-markdown-paper EXCLUDE_FROM_ALL tests/ovisocr3_quality_run.cpp
+    src/qwen35_tokenizer.cpp src/qwen35_ocr.cpp src/qwen35_image.cpp src/qwen35_vision.cpp src/qwen35_positions.cpp)
+target_compile_definitions(test-ovisocr3-markdown-paper PRIVATE
+    CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT=1 CRISPEMBED_OVISOCR3_AUDIT_4K=1 CRISPEMBED_OVISOCR3_AUDIT_PAPER=1)
+target_link_libraries(test-ovisocr3-markdown-paper PRIVATE crispembed-qwen35-delta crispembed-core)
 add_executable(test-ovisocr2-quality-run tests/ovisocr2_quality_run.cpp)
 target_link_libraries(test-ovisocr2-quality-run PRIVATE crispembed-qwen35-delta crispembed-core)
 add_executable(test-ovisocr2-image-bounds tests/test_ovisocr2_image_bounds.cpp)

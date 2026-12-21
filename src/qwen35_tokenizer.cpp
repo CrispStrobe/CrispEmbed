@@ -1,4 +1,5 @@
 #include "qwen35_frontend.h"
+#include "qwen35_image_bounds.h"
 #include "qwen35_xiaomi0.h"
 #include "core/bpe.h"
 #include "core/nfc.h"
@@ -306,7 +307,9 @@ bool frontend_tokenizer::image_prompt(const std::string & prompt, int image_toke
     ids.clear();
     modalities.clear();
     rendered.clear();
-    if (!enabled() || image_tokens < 1 || image_tokens > 1024 || ((ovis_ || ovis3_) && !prompt.empty())) return false;
+    if (!enabled() || image_tokens < 1 || image_tokens > vision_token_limit / 4 ||
+        ((ovis_ || ovis3_) && !prompt.empty()))
+        return false;
     std::string effective_prompt = prompt;
     if (xiaomi0_ && !xiaomi0_profile::task_prompt(prompt, effective_prompt)) return false;
     rendered = (ovis_ || ovis3_) ? image_template_
