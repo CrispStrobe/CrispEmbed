@@ -21,5 +21,7 @@ probe_failure() {
 }
 probe_failure unresolved missing-detector.gguf missing-recognizer.gguf 'could not resolve detector or recognizer'
 fixtures=$(mktemp -d "$HEAVY_SCRATCH/blocked.XXXXXXXX")
-touch "$fixtures/det.gguf" "$fixtures/trocr-small-printed-q4_k.gguf"
+# The CLI resolves only nonempty files. Refusal must precede GGUF parsing.
+printf 'stub' > "$fixtures/det.gguf"
+printf 'stub' > "$fixtures/trocr-small-printed-q4_k.gguf"
 probe_failure refusal "$fixtures/det.gguf" "$fixtures/trocr-small-printed-q4_k.gguf" 'TrOCR Q4_K recognizer refused'
