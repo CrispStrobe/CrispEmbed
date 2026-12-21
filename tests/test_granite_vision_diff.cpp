@@ -49,6 +49,20 @@ struct Replay {
 static void replay_cb(const char * name, const float * data, int n, void * ud) {
     auto & state = *static_cast<Replay *>(ud);
     std::string key(name);
+    if (key == "step_logits") {
+        int a = 0, b = 1;
+        if (data[b] > data[a]) std::swap(a, b);
+        for (int i = 2; i < n; ++i) {
+            if (data[i] > data[a]) {
+                b = a;
+                a = i;
+            } else if (data[i] > data[b]) {
+                b = i;
+            }
+        }
+        printf("top %d %.9g %d %.9g\n", a, data[a], b, data[b]);
+        return;
+    }
     if (key == "generated_id") {
         state.ids.push_back(*data);
         printf("generated %d\n", int(*data));
@@ -95,14 +109,21 @@ static int crispembed_test_main(int argc, char ** argv) {
         printf("]\n");
     }
 
-    granite_vision_context * ctx = granite_vision_init(argv[1], 2);
+    int threads = 2;
+#ifdef GRANITE_REFERENCE_TEST
+    if (argc == 5) {
+        if (std::strcmp(argv[4], "--page")) return 2;
+        threads = 4;
+    }
+#endif
+    granite_vision_context * ctx = granite_vision_init(argv[1], threads);
     if (!ctx) {
         printf("Failed to load model\n");
         return 1;
     }
 
 #ifdef GRANITE_REFERENCE_TEST
-    if (argc == 4) {
+    if (argc == 4 || argc == 5) {
         std::ifstream input(argv[3], std::ios::binary);
         int32_t w = 0, h = 0;
         input.read(reinterpret_cast<char *>(&w), 4);
@@ -111,7 +132,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         std::vector<uint8_t> rgb(size_t(w) * h * 3);
         if (!input.read(reinterpret_cast<char *>(rgb.data()), rgb.size())) return 2;
         Replay state;
-        granite_vision_set_max_tokens(ctx, 48);
+        granite_vision_set_max_tokens(ctx, argc == 5 ? 1024 : 48);
         const char * text = granite_vision_replay(ctx, rgb.data(), w, h, replay_cb, &state);
         if (!text || state.ids.empty()) return 2;
         replay_cb("generated_ids", state.ids.data(), int(state.ids.size()), &state);

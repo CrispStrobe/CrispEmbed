@@ -1530,6 +1530,9 @@ static const char * gv_recognize(granite_vision_context * ctx, const uint8_t * p
 
         if (cb) {
             if (step == 0) cb("prefill_logits", logits.data(), ctx->vocab_size, ud);
+#ifdef GRANITE_REFERENCE_TEST
+            cb("step_logits", logits.data(), ctx->vocab_size, ud);
+#endif
             const float token = float(best_id);
             cb("generated_id", &token, 1, ud);
         }

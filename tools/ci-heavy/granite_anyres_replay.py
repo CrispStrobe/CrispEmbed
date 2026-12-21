@@ -19,14 +19,14 @@ REF = OUT / "granite-anyres.gguf"
 RGB = OUT / "fox.rgb"
 
 
-def bake():
+def bake(image_path="tests/regression/images/fox.png", limit=48):
     import torch
     from PIL import Image
     from transformers import AutoProcessor, LlavaNextForConditionalGeneration
 
     torch.set_num_threads(4)
     proc = AutoProcessor.from_pretrained(SOURCE, revision=REV, use_fast=True)
-    image = Image.open("tests/regression/images/fox.png").convert("RGB")
+    image = Image.open(image_path).convert("RGB")
     RGB.write_bytes(struct.pack("<ii", *image.size) + image.tobytes())
     messages = [{"role": "user", "content": [{"type": "image"},
                  {"type": "text", "text": "Convert this image to text."}]}]
@@ -65,15 +65,24 @@ def bake():
     model.model.language_model.register_forward_pre_hook(language, with_kwargs=True)
     for i, layer in enumerate(model.model.language_model.layers):
         layer.register_forward_hook(observe(f"llm_layer_{i}_out"))
-    model.lm_head.register_forward_hook(observe("raw_logits"))
+    top = []
+
+    def prediction(_, args, value):
+        logits = value[0, -1].detach() / model.config.text_config.logits_scaling
+        if not top:
+            taps["prefill_logits"] = logits.clone()
+        scores, indices = logits.topk(2)
+        top.append([indices[0].item(), scores[0].item(), indices[1].item(), scores[1].item()])
+
+    model.lm_head.register_forward_hook(prediction)
     with torch.inference_mode():
-        output = model.generate(**inputs, max_new_tokens=48, do_sample=False)[0, len(ids):]
-    taps["prefill_logits"] = taps.pop("raw_logits") / model.config.text_config.logits_scaling
+        output = model.generate(**inputs, max_new_tokens=limit, do_sample=False)[0, len(ids):]
+    assert len(top) == len(output)
     taps["generated_ids"] = output
     assert taps["prefill_logits"].argmax().item() == output[0].item()
     report = dict(source=REV, weights=PIN, processor=type(proc.image_processor).__name__,
                   prompt=prompt, ids=ids.tolist(), generated=output.tolist(),
-                  text=proc.decode(output), eos=model.generation_config.eos_token_id, taps=len(taps))
+                  text=proc.decode(output), top=top, eos=model.generation_config.eos_token_id, taps=len(taps))
     (OUT / "python.json").write_text(json.dumps(report, indent=1))
     writer = gguf.GGUFWriter(str(REF), "granite_anyres_ref")
     for key, tensor in taps.items():
