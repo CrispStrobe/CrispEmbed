@@ -93,8 +93,11 @@ def replay():
                    "crispembed-quantize", "test-granite-anyres"])
     sp.check_call(["build/test-granite-anyres"])
     rows = {}
-    fresh = "--requant" in sys.argv
+    decoder = "--decoder" in sys.argv
+    fresh = "--requant" in sys.argv or decoder
     recipes = {"current-q4": "q4_k", "protected-q4": "q4_k", "protected-q8": "q8_0"}
+    if decoder:
+        recipes = {"protected-attn": "q4_k", "protected-down": "q4_k", "protected-q6": "q6_k"}
     if fresh:
         original = hf_hub_download("cstr/granite-vision-crispembed-GGUF", "granite-vision-3.3-2b-f16.gguf",
                                    revision=PIN)
@@ -103,6 +106,11 @@ def replay():
             if fresh:
                 file = Path(scratch) / f"{q}.gguf"
                 flags = ["--tensor-type", "vis.*=f16", "--tensor-type", "proj.*=f16"] if q.startswith("protected") else []
+                if decoder and q != "protected-q6":
+                    flags += ["--tensor-type", "llm.layer.*.attn.*=q8_0"]
+                    if q == "protected-down":
+                        flags += ["--tensor-type", "llm.layer.*.ffn.down.weight=q6_k"]
+                    flags += ["--tensor-type", "llm.layer.39.*=q8_0"]
                 sp.check_call(["build/crispembed-quantize", original, file, recipes[q], *flags])
             else:
                 file = hf_hub_download("cstr/granite-vision-crispembed-GGUF", f"granite-vision-3.3-2b-{q}.gguf",
@@ -117,6 +125,11 @@ def replay():
                            prompt_match="prompt_ids exact=1 " in result.stdout,
                            taps=result.stdout.count("C++ stage:"))
             (OUT / "native.json").write_text(json.dumps(rows, indent=1))
+            if fresh:
+                from collections import Counter
+                inventory = Counter(t.tensor_type.name for t in gguf.GGUFReader(file).tensors)
+                (OUT / f"{q}.types.json").write_text(json.dumps(dict(base=recipes[q], flags=flags,
+                                                                      storage=inventory), indent=1))
             print(q, rows[q], flush=True)
     assert all(r["rc"] == 0 and r["exact"] and r["prompt_match"] and r["taps"] == gold["taps"]
                for r in rows.values())
