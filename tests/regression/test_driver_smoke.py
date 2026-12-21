@@ -54,12 +54,30 @@ class TestManifest(unittest.TestCase):
     def test_tesseract_runs_detector_then_recognizer(self):
         with patch.object(run_one.subprocess, "run") as call:
             call.return_value.returncode = 0
-            call.return_value.stdout = "text"
+            call.return_value.stdout = '{"full_text":"text","n_regions":1}'
             run_one.run_ocr(Path(__file__), Path("eng"), Path("page"), ["-t", "4"],
                             detector=Path("db"), pipeline_engine="tesseract")
             self.assertEqual(call.call_args.args[0][1:], [
                 "--ocr-pipeline", "page", "--ocr-engine", "tesseract",
-                "--ocr-det", "db", "--ocr-rec", "eng", "-t", "4"])
+                "--ocr-det", "db", "--ocr-rec", "eng", "-t", "4", "--json"])
+
+    def test_detector_reports_text_without_geometry(self):
+        with patch.object(run_one.subprocess, "run") as call:
+            call.return_value.returncode = 0
+            call.return_value.stdout = '[{"text":"fox","conf":0.94},{"text":"12345"}]'
+            self.assertEqual(run_one.run_ocr(Path(__file__), Path("rec"), Path("page"), [],
+                                              detector=Path("db")), "fox\n12345")
+            call.return_value.stdout = "[]"
+            self.assertEqual(run_one.run_ocr(Path(__file__), Path("rec"), Path("page"), [],
+                                              detector=Path("db")), "")
+
+    def test_only_declared_document_markup_is_ignored(self):
+        clean = run_one.transcript
+        self.assertEqual(clean({"transcript_format": "doctags"},
+                               "<doctag><text><loc_135>fox 12345</text></doctag>"), "fox 12345")
+        self.assertEqual(clean({"transcript_format": "granite-doc"}, "<doc> fox </doc>"), "fox")
+        self.assertEqual(clean({}, "x < y > z <t>"), "x < y > z <t>")
+        self.assertEqual(clean({"transcript_format": "doctags"}, "<text>fox</text>" * 2), "foxfox")
 
     def test_empty_smoke_is_a_failure(self):
         with patch.object(run_one, "hf_download", return_value=Path("dummy")), \

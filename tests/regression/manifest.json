@@ -125,6 +125,7 @@
     },
     {
       "name": "granite-vision",
+      "transcript_format": "granite-doc",
       "engine": "granite-vision",
       "gguf": {
         "repo": "cstr/granite-vision-crispembed-GGUF",
@@ -135,7 +136,7 @@
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "match": {
-        "_note": "0.18 absorbs cross-backend OCR drift: q8_0 granite reads the fox line on Metal/CPU but ~cer 0.16 on CUDA (a few chars) — a crater still fails.",
+        "_note": "Compare the text inside the document wrapper. Keep the existing cross-backend ceiling.",
         "max_cer": 0.18
       },
       "diff": {
@@ -996,6 +997,7 @@
     },
     {
       "name": "smoldocling",
+      "transcript_format": "doctags",
       "engine": "smoldocling",
       "_comment": "Full-page DocTags OCR. Included in the engine inventory even when its GGUF is not in the local cache.",
       "gguf": {
@@ -1123,7 +1125,7 @@
     {
       "name": "tesseract-lstm-deu",
       "engine": "tesseract-lstm",
-      "_comment": "German detector + line-crop recognizer smoke/benchmark; quality is recorded without a full-page transcription oracle.",
+      "_comment": "German detector and line recognizer smoke. Separate ground truth for Fraktur is in images/cc0/ground_truth.json.",
       "gguf": {
         "repo": "cstr/tesseract-lstm-GGUF",
         "file": "tesseract-deu-q8_0.gguf",
@@ -1169,7 +1171,7 @@
       "_comment": "PP-OCRv6 tiny detector and Q8-head recognizer. Refresh the activation reference with the official asymmetric strides before restoring the diff gate.",
       "gguf": {"repo": "cstr/PP-OCRv6_tiny_rec-GGUF", "file": "PP-OCRv6_tiny_rec-q8-head.gguf", "revision": "main"},
       "detector": {"repo": "cstr/PP-OCRv6-tiny-det-GGUF", "file": "PP-OCRv6_tiny_det-f16.gguf", "revision": "main"},
-      "sample": "tests/regression/images/fox.png", "expected_text": null
+      "sample": "tests/regression/images/fox.png", "expected_text": "The quick brown fox jumps over the lazy dog. 12345"
     },
     {
       "name": "ppocrv6-small",
@@ -1177,7 +1179,7 @@
       "_comment": "PP-OCRv6 small detector + Q8-head recognizer through the native detector-to-line-crop pipeline.",
       "gguf": {"repo": "cstr/PP-OCRv6_small_rec-GGUF", "file": "PP-OCRv6_small_rec-q8-head.gguf", "revision": "main"},
       "detector": {"repo": "cstr/PP-OCRv6-small-det-GGUF", "file": "PP-OCRv6_small_det-f16.gguf", "revision": "main"},
-      "sample": "tests/regression/images/fox.png", "expected_text": null,
+      "sample": "tests/regression/images/fox.png", "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "diff": {"binary": "test-ppocrv6-rec", "ref": {"repo": "cstr/PP-OCRv6_small_rec-GGUF", "file": "PP-OCRv6_small_rec-fox-ref.gguf", "revision": "main"}, "args": ["tests/regression/images/fox.png"], "thresholds": {"*": 0.999}}
     },
     {
@@ -1186,7 +1188,7 @@
       "_comment": "PP-OCRv6 medium detector + Q8-head recognizer through the native detector-to-line-crop pipeline.",
       "gguf": {"repo": "cstr/PP-OCRv6_medium_rec-GGUF", "file": "PP-OCRv6_medium_rec-q8-head.gguf", "revision": "main"},
       "detector": {"repo": "cstr/PP-OCRv6-medium-det-GGUF", "file": "PP-OCRv6_medium_det-f16.gguf", "revision": "main"},
-      "sample": "tests/regression/images/fox.png", "expected_text": null,
+      "sample": "tests/regression/images/fox.png", "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "diff": {"binary": "test-ppocrv6-rec", "ref": {"repo": "cstr/PP-OCRv6_medium_rec-GGUF", "file": "PP-OCRv6_medium_rec-fox-ref.gguf", "revision": "main"}, "args": ["tests/regression/images/fox.png"], "thresholds": {"*": 0.999}}
     }
   ]

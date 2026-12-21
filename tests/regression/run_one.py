@@ -270,6 +270,8 @@ def run_ocr(bin_path: Path, gguf: Path, image: Path, extra_args: list[str],
         if detector is not None:
             cmd += ["--ocr-det", str(detector), "--ocr-rec", str(gguf)]
         cmd += ["--ocr", str(image), *extra_args]
+    if detector is not None:
+        cmd.append("--json")
     # OCR may emit arbitrary model-derived bytes for an invalid/untrained
     # character sequence.  The regression guard must inspect that output and
     # report it, rather than crashing while decoding the child pipe as UTF-8.
@@ -278,7 +280,32 @@ def run_ocr(bin_path: Path, gguf: Path, image: Path, extra_args: list[str],
     if proc.returncode != 0:
         die(f"crispembed --ocr exited {proc.returncode}\n"
             f"  cmd: {' '.join(cmd)}\n  stderr tail: {proc.stderr[-500:]}")
+    if detector is not None:
+        try:
+            result = json.loads(proc.stdout)
+            if pipeline_engine:
+                text = result["full_text"]
+                if not isinstance(text, str):
+                    raise TypeError("full_text must be a string")
+                return text.strip()
+            return "\n".join(region["text"] for region in result).strip()
+        except (ValueError, KeyError, TypeError) as error:
+            die(f"invalid detector/recognizer JSON output: {error}")
     return proc.stdout.strip()
+
+
+def transcript(entry: dict, raw: str) -> str:
+    """Extract only the transcription for CER. Retain the raw record for rebakes."""
+    fmt = entry.get("transcript_format")
+    if fmt == "doctags":
+        # Drop only the expected DocTags vocabulary on this plain-text fixture.
+        return re.sub(r"</?(?:doctag|text|section_header_level_\d+|loc_\d+)>", "", raw).strip()
+    if fmt == "granite-doc":
+        wrapped = re.fullmatch(r"<doc>(.*)</doc>", raw.strip(), re.DOTALL)
+        return wrapped[1].strip() if wrapped else raw
+    if fmt:
+        raise ValueError(f"unknown transcript_format {fmt}")
+    return raw
 
 
 # ── diff harness ─────────────────────────────────────────────────────
@@ -489,6 +516,7 @@ def regression_for(name: str, manifest: dict, work_dir: Path,
 
     failures = 0
 
+    text = transcript(entry, text)
     # 1) no-garbage guard
     # Every current OCR fixture contains text, including smoke cases without an oracle.
     reason = detect_garbage(text) if text.strip() else "empty OCR output"
