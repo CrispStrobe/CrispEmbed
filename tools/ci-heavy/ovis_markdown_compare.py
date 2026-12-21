@@ -176,20 +176,23 @@ def main():
     for case in gold["cases"]:
         key = case["id"]
         scratch = WORK / key
-        log = OUT / (key + ".log")
-        with log.open("wb") as stream:
-            subprocess.run([BUILD / "test-ovisocr3-markdown", model, hf.GOLD.parent / case["image"],
-                            str(hf.TOKEN_LIMIT), "2"], cwd=scratch, env=env, check=True,
-                           stdout=stream, stderr=subprocess.STDOUT, timeout=1200)
-        report[key] = compare(case, original / key, scratch, log.read_text())
-        text = log.read_text()
-        rows = [line for line in text.splitlines() if line.startswith(("PASS prefill.", "FAIL prefill."))]
-        if len(rows) != 40 or len({line.split()[1] for line in rows}) != 40:
-            raise ValueError("Incomplete native prefill")
-        report[key]["prefill_sha256"] = digest(scratch / "prefill.gguf")
-        report[key]["prefill_pass"] = "MARKDOWN_PREFILL_FAILURES 0" in text
-        report[key]["space_inputs"] = json.loads((OUT / (key + "-space-inputs.json")).read_text())
-        hf.write_json(OUT / "comparison.json", report)
+        for mode, flag in (("graph", "1"), ("scalar", "0")):
+            env["CRISPEMBED_QWEN35_OCR_GRAPH_DECODER"] = flag
+            log = OUT / (key + "-" + mode + ".log")
+            with log.open("wb") as stream:
+                subprocess.run([BUILD / "test-ovisocr3-markdown", model, hf.GOLD.parent / case["image"],
+                                str(hf.TOKEN_LIMIT), "2"], cwd=scratch, env=env, check=True,
+                               stdout=stream, stderr=subprocess.STDOUT, timeout=1200)
+            report[mode, key] = compare(case, original / key, scratch, log.read_text())
+            text = log.read_text()
+            rows = [line for line in text.splitlines() if line.startswith(("PASS prefill.", "FAIL prefill."))]
+            if len(rows) != 40 or len({line.split()[1] for line in rows}) != 40:
+                raise ValueError("Incomplete native prefill")
+            report[mode, key]["prefill_sha256"] = digest(scratch / "prefill.gguf")
+            report[mode, key]["prefill_pass"] = "MARKDOWN_PREFILL_FAILURES 0" in text
+            report[mode, key]["space_inputs"] = json.loads((OUT / (key + "-space-inputs.json")).read_text())
+            hf.write_json(OUT / ("comparison.json" if mode == "graph" else "scalar.json"),
+                          {k: v for (m, k), v in report.items() if m == mode})
     if not all(row["exact"] and row["prefill_pass"] and all(row["space_inputs"].values())
                and all(v["max_abs"] == 0 for v in row["inputs"].values())
                for row in report.values()):

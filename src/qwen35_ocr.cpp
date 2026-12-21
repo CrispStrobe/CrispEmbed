@@ -255,7 +255,13 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
             return qwen35_ocr::decoder_cpu(c.decoder, {}, input, coords, 1, count, c.threads, previous, current,
                                            weights_cache);
         current = {};
+#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+        if (!graph_kv->forward(input, count, c.threads, current.logits, previous ? nullptr : &current.hidden,
+                               previous ? nullptr : &current.norm, coords))
+            return false;
+#else
         if (!graph_kv->forward(input, count, c.threads, current.logits, nullptr, nullptr, coords)) return false;
+#endif
         current.cache.tokens = graph_kv->tokens();
         return true;
     };
