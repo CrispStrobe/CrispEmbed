@@ -814,8 +814,12 @@ bool load_tensors(context & ctx, const char * path) {
     // — same value. For quantised dtypes, ggml quantises along ne[0] and PyTorch
     // quantises along dim=-1 (in-features), so after the swap the Q-blocks are
     // also correctly aligned. Square tensors (ne[0]==ne[1]) are no-ops.
-    auto fix_ne = [](ggml_tensor * t) {
+    // GELU fc1/fc2 can alias up/down in older FireRed files. Swapping the
+    // same tensor twice leaves its output dimension on the contraction axis.
+    std::unordered_set<ggml_tensor *> fixed_ne;
+    auto fix_ne = [&fixed_ne](ggml_tensor * t) {
         if (!t || ggml_n_dims(t) != 2 || t->ne[0] == t->ne[1]) return;
+        if (!fixed_ne.insert(t).second) return;
         std::swap(t->ne[0], t->ne[1]);
         t->nb[1] = t->nb[0] * (t->ne[0] / ggml_blck_size(t->type));
         t->nb[2] = t->nb[1] * t->ne[1];
@@ -841,6 +845,8 @@ bool load_tensors(context & ctx, const char * path) {
             fix_ne(blk.ffn_fc2_w);
         }
         // patch_embed_w already re-shaped 4D→2D with correct (flat_in, out) order.
+        if (m.position_embed_w && m.position_embed_w->ne[0] != H && m.position_embed_w->ne[1] == H)
+            fix_ne(m.position_embed_w);
         fix_ne(m.merger.fc1_w);
         fix_ne(m.merger.fc2_w);
         for (auto & dm : m.deepstack_mergers) {
