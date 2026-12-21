@@ -17,7 +17,8 @@
 #include <fstream>
 
 #ifdef GRANITE_REFERENCE_TEST
-const char * granite_vision_replay(granite_vision_context *, const uint8_t *, int, int, gv_dump_cb, void *, bool);
+const char * granite_vision_replay(granite_vision_context *, const uint8_t *, int, int, gv_dump_cb, void *, bool,
+                                   const float * (*)(int, size_t));
 #endif
 
 static crispembed_diff::Ref * g_ref = nullptr;
@@ -40,6 +41,13 @@ static void dump_cb(const char * name, const float * data, int n, void * ud) {
 }
 
 #ifdef GRANITE_REFERENCE_TEST
+static const float * reference_pixels(int tile, size_t size) {
+    const std::string name = "tile_" + std::to_string(tile) + "_pixels";
+    if (!g_ref->has(name)) return nullptr;
+    auto [values, count] = g_ref->get_f32(name);
+    return count == size ? values : nullptr;
+}
+
 struct Replay {
     std::map<std::string, int> emitted;
     std::vector<float> ids;
@@ -112,7 +120,8 @@ static int crispembed_test_main(int argc, char ** argv) {
     int threads = 2;
 #ifdef GRANITE_REFERENCE_TEST
     if (argc == 5) {
-        if (std::strcmp(argv[4], "--page") && std::strcmp(argv[4], "--fallback")) return 2;
+        if (std::strcmp(argv[4], "--page") && std::strcmp(argv[4], "--fallback") && std::strcmp(argv[4], "--pixels"))
+            return 2;
         threads = 4;
     }
 #endif
@@ -134,7 +143,8 @@ static int crispembed_test_main(int argc, char ** argv) {
         Replay state;
         const bool fallback = argc == 5 && !std::strcmp(argv[4], "--fallback");
         granite_vision_set_max_tokens(ctx, argc == 5 && !fallback ? 1024 : 48);
-        const char * text = granite_vision_replay(ctx, rgb.data(), w, h, replay_cb, &state, fallback);
+        const auto pixels = argc == 5 && !std::strcmp(argv[4], "--pixels") ? reference_pixels : nullptr;
+        const char * text = granite_vision_replay(ctx, rgb.data(), w, h, replay_cb, &state, fallback, pixels);
         if (!text || state.ids.empty()) return 2;
         replay_cb("generated_ids", state.ids.data(), int(state.ids.size()), &state);
         for (const auto & key : ref.tensor_names()) {

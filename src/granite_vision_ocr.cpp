@@ -37,6 +37,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <new>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -231,6 +232,7 @@ struct granite_vision_context {
     int o5_steps = 0;
 #ifdef GRANITE_REFERENCE_TEST
     bool force_fallback = false;
+    const float * (*reference_pixels)(int, size_t) = nullptr;
 #endif
 
     // Weight storage
@@ -640,8 +642,17 @@ static bool gv_restore_scalar_cache(granite_vision_context * ctx) {
     if (!ctx->kvc_buf || past <= 0 || past >= capacity) return false;
     const int hd = ctx->llm_dim / ctx->llm_heads, heads = ctx->llm_kv_heads, layers = ctx->llm_layers;
     const int width = hd * heads;
-    ctx->kv_cache = core_vlm::alloc_kv_cache(layers, capacity, heads, hd);
-    std::vector<ggml_fp16_t> row(size_t(past) * hd);
+    std::vector<ggml_fp16_t> row;
+#if defined(__cpp_exceptions) || defined(_CPPUNWIND)
+    try {
+#endif
+        row.resize(size_t(past) * hd);
+        ctx->kv_cache.assign(size_t(2) * layers * capacity * width, 0.0f);
+#if defined(__cpp_exceptions) || defined(_CPPUNWIND)
+    } catch (const std::bad_alloc &) {
+        return false;
+    }
+#endif
     for (auto * tensor : { ctx->kvc_k, ctx->kvc_v }) {
         for (int layer = 0; layer < layers; ++layer) {
             const size_t base = tensor == ctx->kvc_k ? core_vlm::kv_k_offset(layer, 0, width, capacity, layers)
@@ -1379,8 +1390,15 @@ static const char * gv_recognize(granite_vision_context * ctx, const uint8_t * p
     auto encode = [&](int i, const std::vector<float> & image) {
         auto start = std::chrono::steady_clock::now();
         int n = 0;
-        if (cb) cb("pixels", image.data(), (int)image.size(), ud);
-        gv_vision_forward(ctx, image.data(), img_size, img_size, vis_features.data(), &n, cb, ud);
+        const float * input = image.data();
+#ifdef GRANITE_REFERENCE_TEST
+        if (ctx->reference_pixels) {
+            input = ctx->reference_pixels(i, image.size());
+            if (!input) return false;
+        }
+#endif
+        if (cb) cb("pixels", input, (int)image.size(), ud);
+        gv_vision_forward(ctx, input, img_size, img_size, vis_features.data(), &n, cb, ud);
         if (n != T_vis) return false;
         auto split = std::chrono::steady_clock::now();
         float * dst = projected.data() + size_t(i) * n * D;
@@ -1645,8 +1663,10 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
 
 #ifdef GRANITE_REFERENCE_TEST
 const char * granite_vision_replay(granite_vision_context * ctx, const uint8_t * pixels, int width, int height,
-                                   gv_dump_cb cb, void * ud, bool force_fallback) {
+                                   gv_dump_cb cb, void * ud, bool force_fallback,
+                                   const float * (*reference_pixels)(int, size_t)) {
     ctx->force_fallback = force_fallback;
+    ctx->reference_pixels = reference_pixels;
     int len = 0;
     return gv_recognize(ctx, pixels, width, height, 3, nullptr, &len, cb, ud);
 }
