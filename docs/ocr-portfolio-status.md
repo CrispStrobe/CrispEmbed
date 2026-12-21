@@ -491,7 +491,8 @@ formatting only. The multi-tile replay below also checks the actual IDs.
 
 ### Granite multi-tile Python replay
 
-Set `CRISPEMBED_GRANITE_ANYRES=1` for the experimental pipeline. It
+Granite Vision 3.3 uses the grid by default on files with a compatible
+newline vector. It
 selects a resolution, encodes the thumbnail and local tiles, unpads the
 projected grid, appends the learned newline per row and processes long
 prefills in chunks of 512. Set `CRISPEMBED_GRANITE_ANYRES=0` for one tile.
@@ -872,6 +873,21 @@ it improved from 39.38% to 21.03%, but on the
 [form](../tests/results/ocr-portfolio/gridmixlayout.json) it regressed
 from 2.43% to 7.81% despite dropping from four to two digit edits.
 Do not promote this conversion on the strength of the mean alone.
+
+### Granite decoder recovery
+
+The previous scalar fallback continued at the current position with
+an empty attention cache after a graph failure during generation.
+On graph allocation failure, the decoder now transfers completed keys
+and values from the F16 graph cache into the scalar layout. If compute
+fails or the transfer cannot be performed safely, recognition returns
+an error instead of continuing with missing history.
+
+A CPU test forced graph allocation failure after four decode steps on
+the fox fixture. The test restored 2,510 positions (2,506 prompt and
+four generated), passed all 72 checks and reproduced all 33 Python IDs
+through EOS. This tests recovery on a short input. The six-page runs
+below have no evidence of a mid-generation failure.
 
 ### Published Granite Q8 page replay
 
