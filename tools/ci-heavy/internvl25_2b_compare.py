@@ -27,6 +27,8 @@ def main():
     runner.GGUF_REVISION = "f57a449655f31262a83db61ca62be7f69d118502"
     runner.VARIANTS = {k: {"file": f"internvl2.5-2b-{k}.gguf", "sha256": sha}
                        for k, sha in HASHES.items()}
+    runner.F32_FILE = "internvl2.5-2b-f32-converted.gguf"
+    runner.VARIANTS["f32"] = {"file": runner.F32_FILE, "sha256": None}
     runner.CANDIDATE_RECIPES = {}
     runner.DUMPER = Path(__file__).resolve()
     os.environ["CRISPEMBED_INTERNVL2_GREEDY"] = "1"
