@@ -4848,11 +4848,10 @@ const char * unlimited_ocr_recognize_raw(unlimited_ocr_context * ctx, const uint
                             mdl.llm_layers[1].gate_exps && mdl.llm_layers[1].gate_exps->type == GGML_TYPE_Q8_0 &&
                             mdl.llm_layers[1].shared_gate_w && mdl.llm_layers[1].shared_gate_w->type == GGML_TYPE_F16;
         const bool fast = q8sh16 ? !core_env::explicitly_off("CRISPEMBED_UNLIMITED_OCR2_FAST")
-                                : core_env::on("CRISPEMBED_UNLIMITED_OCR2_FAST");
+                                 : core_env::on("CRISPEMBED_UNLIMITED_OCR2_FAST");
         decoded =
-            fast
-                ? run_llm_decoder_v2_fast(ctx->inner, prompt_embeds.data(), prompt_ids, max_new, gen_ids, gen_confs)
-                : run_llm_decoder_v2(ctx->inner, prompt_embeds.data(), prompt_ids, max_new, gen_ids, gen_confs);
+            fast ? run_llm_decoder_v2_fast(ctx->inner, prompt_embeds.data(), prompt_ids, max_new, gen_ids, gen_confs)
+                 : run_llm_decoder_v2(ctx->inner, prompt_embeds.data(), prompt_ids, max_new, gen_ids, gen_confs);
     } else {
         decoded = run_llm_decoder(ctx->inner, prompt_embeds.data(), n_prompt, max_new, gen_ids, gen_confs, prompt_ids);
     }

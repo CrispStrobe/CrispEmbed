@@ -16,7 +16,7 @@ constexpr int tokens = side * side;
 
 struct Grid {
     int rows = 0, cols = 0;
-    int height = 0, width = 0; // resized content, excluding black pad
+    int height = 0, width = 0;  // resized content, excluding black pad
     int trim_y = 0, trim_x = 0; // symmetric trim in feature space
 
     int count() const { return 1 + rows * cols; }
@@ -53,8 +53,7 @@ inline Grid select(int h, int w) {
 }
 
 // Emit CHW thumbnail first, then row-major crops of the aspect-preserving canvas.
-template<class Emit>
-bool images(const Grid & g, const uint8_t * pixels, int h, int w, int channels, Emit emit) {
+template <class Emit> bool images(const Grid & g, const uint8_t * pixels, int h, int w, int channels, Emit emit) {
     if (!pixels || !g.rows || (channels != 1 && channels != 3 && channels != 4)) return false;
     std::vector<float> resized, chw(3 * tile * tile);
     const int top = (g.rows * tile - g.height) / 2, left = (g.cols * tile - g.width) / 2;
@@ -70,8 +69,9 @@ bool images(const Grid & g, const uint8_t * pixels, int h, int w, int channels, 
             for (int x = 0; x < tile; ++x) {
                 const int sy = y0 + y, sx = x0 + x;
                 for (int c = 0; c < 3; ++c) {
-                    const float u = sy < 0 || sy >= rh || sx < 0 || sx >= rw ? 0.0f :
-                        resized[(size_t(sy) * rw + sx) * channels + (channels == 1 ? 0 : c)];
+                    const float u = sy < 0 || sy >= rh || sx < 0 || sx >= rw
+                                        ? 0.0f
+                                        : resized[(size_t(sy) * rw + sx) * channels + (channels == 1 ? 0 : c)];
                     chw[(c * tile + y) * tile + x] = (u - 127.5f) / 127.5f;
                 }
             }

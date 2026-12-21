@@ -5,8 +5,8 @@
 #include <cstdlib>
 
 namespace qwen35_ocr {
-static void paper_attention(const std::vector<float> & q, const std::vector<float> & k,
-                            const std::vector<float> & v, std::vector<float> & out, int tokens, int threads) {
+static void paper_attention(const std::vector<float> & q, const std::vector<float> & k, const std::vector<float> & v,
+                            std::vector<float> & out, int tokens, int threads) {
     constexpr int width = 768, d = 64, lanes = 32;
     const int workers = std::min(threads, 12);
     const int stride = (tokens + lanes - 1) / lanes * lanes;
@@ -15,8 +15,7 @@ static void paper_attention(const std::vector<float> & q, const std::vector<floa
         for (int h = worker; h < 12; h += workers) {
             for (int s = 0; s < tokens; ++s) {
                 const int base = s * width + h * d;
-                for (int i = 0; i < d; ++i)
-                    keys[(s / lanes * d + i) * lanes + s % lanes] = k[base + i];
+                for (int i = 0; i < d; ++i) keys[(s / lanes * d + i) * lanes + s % lanes] = k[base + i];
                 std::copy_n(v.data() + base, d, values.data() + s * d);
             }
             for (int t = 0; t < tokens; ++t) {
@@ -72,8 +71,7 @@ static void paper_attention(const std::vector<float> & q, const std::vector<floa
         const float inverse = 1.0f / float(sum);
         for (int i = 0; i < d; ++i) {
             double exact = 0;
-            for (int s = 0; s < tokens; ++s)
-                exact += double(scores[s] * inverse) * double(v[s * width + h * d + i]);
+            for (int s = 0; s < tokens; ++s) exact += double(scores[s] * inverse) * double(v[s * width + h * d + i]);
             if (float(exact) != out[base + i]) {
                 std::fprintf(stderr, "paper attention scalar check failed at head %d, channel %d\n", h, i);
                 std::abort();

@@ -12,7 +12,9 @@ static constexpr int kv_token_limit = 4096;
 // No image is silently downscaled to fit either bound.
 #ifdef CRISPEMBED_OVISOCR3_AUDIT_4K
 // Test-only executable, independent of the installed Ovis2 and Ovis3 limits.
-static inline int ovisocr2_patch_limit() { return vision_token_limit; }
+static inline int ovisocr2_patch_limit() {
+    return vision_token_limit;
+}
 #else
 inline int ovisocr2_patch_limit() {
     return core_env::on("CRISPEMBED_QWEN35_OCR") && core_env::on("CRISPEMBED_OVISOCR2_FRONTEND") &&

@@ -285,8 +285,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         ctx.deepstack_embeds_tmp = ds.empty() ? nullptr : ds.data();
         ctx.n_deepstack_tmp = (int)ds.size();
         bool ok = qwen2vl_ocr::generate(ctx, native_gen ? result.image_embeds : ref_merger, n_merged_ref,
-                                        result.embed_dim, grid_thw, pids.data(),
-                                        (int)pids.size(), 48, g);
+                                        result.embed_dim, grid_thw, pids.data(), (int)pids.size(), 48, g);
         ctx.deepstack_embeds_tmp = nullptr;
         ctx.n_deepstack_tmp = 0;
         if (!ok) return 1;

@@ -309,8 +309,9 @@ bool vision_host_inputs(const vision_weights & w, const vision_config & c, int t
                         std::vector<int> & offsets, std::vector<float> & position, std::vector<float> & rotary_cos,
                         std::vector<float> & rotary_sin) {
     offsets.clear();
-    if (tokens < 1 || tokens > vision_token_limit || c.width < 1 || c.heads < 1 || c.width % c.heads || (c.width / c.heads) % 4 ||
-        c.position_side < 1 || c.position_side > 128 || !shape(w.position, c.width, c.position_side * c.position_side))
+    if (tokens < 1 || tokens > vision_token_limit || c.width < 1 || c.heads < 1 || c.width % c.heads ||
+        (c.width / c.heads) % 4 || c.position_side < 1 || c.position_side > 128 ||
+        !shape(w.position, c.width, c.position_side * c.position_side))
         return false;
     const int d = c.width / c.heads;
     std::vector<int> rows, columns, heights, widths;
@@ -337,12 +338,12 @@ bool vision_host_inputs(const vision_weights & w, const vision_config & c, int t
 bool vision_cpu(const vision_weights & w, const vision_config & c, const float * patches, int tokens,
                 const std::vector<int> & grid, int threads, vision_outputs & output) {
     output = {};
-    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !patches || tokens < 1 || tokens > vision_token_limit || threads < 1 ||
-        threads > 256 || c.width < 1 || c.width > 2048 || c.heads < 1 || c.heads > 32 || c.width % c.heads ||
-        (c.width / c.heads) % 4 || c.merge < 1 || c.merge > 4 || c.patch_width < 1 || c.patch_width > 4096 ||
-        c.position_side < 1 || c.position_side > 128 || c.output < 1 || c.output > 8192 || c.intermediate < 1 ||
-        c.intermediate > 8192 || w.layers.empty() || w.layers.size() > 32 || !std::isfinite(c.eps) || c.eps <= 0 ||
-        !std::isfinite(c.theta) || c.theta <= 1)
+    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !patches || tokens < 1 || tokens > vision_token_limit ||
+        threads < 1 || threads > 256 || c.width < 1 || c.width > 2048 || c.heads < 1 || c.heads > 32 ||
+        c.width % c.heads || (c.width / c.heads) % 4 || c.merge < 1 || c.merge > 4 || c.patch_width < 1 ||
+        c.patch_width > 4096 || c.position_side < 1 || c.position_side > 128 || c.output < 1 || c.output > 8192 ||
+        c.intermediate < 1 || c.intermediate > 8192 || w.layers.empty() || w.layers.size() > 32 ||
+        !std::isfinite(c.eps) || c.eps <= 0 || !std::isfinite(c.theta) || c.theta <= 1)
         return false;
     const int width = c.width, d = width / c.heads, group = c.merge * c.merge;
     if (!shape(w.patch, c.patch_width, width) || !shape(w.position, width, c.position_side * c.position_side) ||

@@ -956,9 +956,9 @@ static void test_unified_failure_status() {
     CHECK(glm_ocr_recognize(nullptr, &gray, 1, 1, &length) == nullptr && length == 0,
           "invalid GLM-OCR grayscale context returns NULL and clears length");
 
-    for (const auto & [engine, name] : { std::pair{ 0, "TrOCR" }, std::pair{ 1, "TrOCR" },
-                                         std::pair{ 3, "GLM-OCR" }, std::pair{ 11, "LightOnOCR" },
-                                         std::pair{ 16, "PP-OCRv6 detector" }, std::pair{ 21, "OvisOCR2" } }) {
+    for (const auto & [engine, name] :
+         { std::pair{ 0, "TrOCR" }, std::pair{ 1, "TrOCR" }, std::pair{ 3, "GLM-OCR" }, std::pair{ 11, "LightOnOCR" },
+           std::pair{ 16, "PP-OCRv6 detector" }, std::pair{ 21, "OvisOCR2" } }) {
         crispembed_ocr_stage model_stage = stage;
         model_stage.engine = engine;
         if (engine == 0 || engine == 1 || engine == 16) model_stage.model_b = "missing-ocr-recognizer-fixture.gguf";

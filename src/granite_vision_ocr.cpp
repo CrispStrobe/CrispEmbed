@@ -1314,7 +1314,7 @@ void granite_vision_dump_llm(granite_vision_context * ctx, const int * tokens, i
 // ── Main recognize function ────────────────────────────────────────────
 
 static const char * gv_recognize(granite_vision_context * ctx, const uint8_t * pixels, int width, int height,
-                                      int channels, const char * prompt, int * out_len, gv_dump_cb cb, void * ud) {
+                                 int channels, const char * prompt, int * out_len, gv_dump_cb cb, void * ud) {
     if (!ctx || !pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4))
         return nullptr;
 
@@ -1331,8 +1331,8 @@ static const char * gv_recognize(granite_vision_context * ctx, const uint8_t * p
 
     const auto * newline = core_gguf::try_get(ctx->wl.tensors, "image_newline");
     const bool supported = img_size == granite_anyres::tile && ps == 14 && newline && ggml_nelements(newline) == D;
-    const bool anyres = supported ? !core_env::explicitly_off("CRISPEMBED_GRANITE_ANYRES")
-                                  : core_env::on("CRISPEMBED_GRANITE_ANYRES");
+    const bool anyres =
+        supported ? !core_env::explicitly_off("CRISPEMBED_GRANITE_ANYRES") : core_env::on("CRISPEMBED_GRANITE_ANYRES");
     const auto grid = granite_anyres::select(height, width);
     if (anyres && !supported) return nullptr;
     std::vector<float> vis_features(size_t(T_vis) * feat_dim);

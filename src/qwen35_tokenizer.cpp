@@ -317,9 +317,10 @@ bool frontend_tokenizer::image_prompt(const std::string & prompt, int image_toke
                                        "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
 #ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
     if (ovis3_)
-        rendered = "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>"
-                   R"MD(Extract all readable content from the image in natural human reading order and output the result as a single Markdown document. For charts or images, represent them using an HTML image tag: <img src="images/bbox_{left}_{top}_{right}_{bottom}.jpg" />, where left, top, right, bottom are bounding box coordinates scaled to [0, 1000). Format formulas as LaTeX. Format tables as HTML: <table>...</table>. Transcribe all other text as standard Markdown. Preserve the original text without translation or paraphrasing.)MD"
-                   "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+        rendered =
+            "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>"
+            R"MD(Extract all readable content from the image in natural human reading order and output the result as a single Markdown document. For charts or images, represent them using an HTML image tag: <img src="images/bbox_{left}_{top}_{right}_{bottom}.jpg" />, where left, top, right, bottom are bounding box coordinates scaled to [0, 1000). Format formulas as LaTeX. Format tables as HTML: <table>...</table>. Transcribe all other text as standard Markdown. Preserve the original text without translation or paraphrasing.)MD"
+            "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
 #endif
     std::vector<int> initial;
     if (!encode(rendered, initial) || std::count(initial.begin(), initial.end(), 248056) != 1 ||

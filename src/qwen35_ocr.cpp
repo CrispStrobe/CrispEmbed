@@ -288,12 +288,10 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
         if (!qwen35_compare(reference, "prefill." + name, values)) ++failures;
     };
     compare("vision.embedded", visual.embedded);
-    for (size_t i = 0; i < visual.hidden.size(); ++i)
-        compare("vision.layer." + std::to_string(i), visual.hidden[i]);
+    for (size_t i = 0; i < visual.hidden.size(); ++i) compare("vision.layer." + std::to_string(i), visual.hidden[i]);
     compare("vision.merger", visual.merged);
     compare("decoder.inputs_embeds", hidden);
-    for (size_t i = 0; i < current.hidden.size(); ++i)
-        compare("decoder.layer." + std::to_string(i), current.hidden[i]);
+    for (size_t i = 0; i < current.hidden.size(); ++i) compare("decoder.layer." + std::to_string(i), current.hidden[i]);
     compare("decoder.norm", current.norm);
     // Keep decoding to determine whether a numerical difference changes the output.
     std::printf("MARKDOWN_PREFILL_FAILURES %d\n", failures);

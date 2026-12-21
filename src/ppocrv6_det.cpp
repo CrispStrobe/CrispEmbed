@@ -34,7 +34,7 @@ using core_cpu::to_f32;
 
 static ocr_detect::score_mode box_scoring() {
     return core_env::on("CRISPEMBED_PPOCRV6_ADAPTIVE_BOXES") ? ocr_detect::score_mode::fast_adaptive
-                                                            : ocr_detect::score_mode::fast;
+                                                             : ocr_detect::score_mode::fast;
 }
 
 struct conv {

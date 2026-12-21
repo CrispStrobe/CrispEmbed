@@ -71,8 +71,8 @@ static int crispembed_test_main() {
             }
         const auto boxes = postprocess_probability_map(tilted.data(), th, tw, 0.3f, 0.6f, 1.5f, 10, 1.0f, 1.0f, 0, 1000,
                                                        score_mode::fast, false);
-        const auto adaptive = postprocess_probability_map(tilted.data(), th, tw, 0.3f, 0.6f, 1.5f, 10, 1, 1, 0,
-                                                          1000, score_mode::fast_adaptive);
+        const auto adaptive = postprocess_probability_map(tilted.data(), th, tw, 0.3f, 0.6f, 1.5f, 10, 1, 1, 0, 1000,
+                                                          score_mode::fast_adaptive);
         check(boxes.size() == 1, "tilted line: one box");
         check(adaptive.size() == 1 && boxes.size() == 1 && adaptive[0].angle == boxes[0].angle &&
                   adaptive[0].score == boxes[0].score,
