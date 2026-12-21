@@ -19,7 +19,9 @@ only one below 3% character error on every page of our [six-page CPU comparison]
 For a smaller detector and recognizer that returns text regions, start with
 PP-OCRv6. For cropped regions, [OvisOCR2](docs/ovisocr2.md) has a tested
 F16 CPU configuration. Its accuracy drops sharply when fitting large pages
-into the same image budget.
+into the same image budget. [OvisOCR3](docs/ovisocr3-parity.md) is a
+separate experiment. Its current patch limit excludes all five demo pages
+at their original size.
 
 Three details matter when choosing a model.
 
@@ -529,7 +531,7 @@ same incorrect column order.
 
 | Check | Result and limit |
 |---|---|
-| [OvisOCR3 Markdown](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669847394) | Native F16 matched Transformers F32 on both inputs, all 190 generated IDs and both stops. Column order still caused 40.65% CER. Markdown is available in the test executable only. |
+| [OvisOCR3 Markdown](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669847394) | Native F16 matched Transformers F32 on both inputs, all 190 generated IDs and both stops. Column order still caused 40.65% CER. [The test executable and the Space use different runtimes and page limits](docs/ovisocr3-parity.md). |
 | [InternVL2-1B](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669433168) | All four configurations read the fox image exactly. Only F16 with `CRISPEMBED_INTERNVL2_GELU_ERF=1` cleared 0.995 cosine at all 163 stages. |
 | [Qwen2.5-VL-3B Q4_K](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669436634) | The fox transcript differed by a line break. 18 of 35 stages fell below 0.995 cosine. |
 | [PaddleOCR-VL 0.9B Q8_0](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669434820) | This older export dropped the final five digits on the fox image. Interpolating visual positions recovered them. The 1.8 results above use different weights. |
