@@ -1,4 +1,7 @@
 #include "qwen35_ocr.h"
+#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+#include "../tests/qwen35_parity.h"
+#endif
 #include "qwen35_frontend.h"
 #include "qwen35_decoder.h"
 #include "qwen35_graph_kv_decoder.h"
@@ -259,6 +262,24 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     if (graph_kv) graph_kv->reset();
     if (pipeline) pipeline->reset();
     if (!run_decoder(hidden.data(), pos.axes.data(), int(ids.size()), nullptr)) return c.fail("decoder prefill failed");
+#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+    crispembed_diff::Ref reference;
+    if (!reference.load("prefill.gguf")) return c.fail("Missing Markdown prefill reference");
+    int failures = 0;
+    const auto compare = [&](const std::string & name, const std::vector<float> & values) {
+        if (!qwen35_compare(reference, "prefill." + name, values)) ++failures;
+    };
+    compare("vision.embedded", visual.embedded);
+    for (size_t i = 0; i < visual.hidden.size(); ++i)
+        compare("vision.layer." + std::to_string(i), visual.hidden[i]);
+    compare("vision.merger", visual.merged);
+    compare("decoder.inputs_embeds", hidden);
+    for (size_t i = 0; i < current.hidden.size(); ++i)
+        compare("decoder.layer." + std::to_string(i), current.hidden[i]);
+    compare("decoder.norm", current.norm);
+    // Keep decoding to determine whether a numerical difference changes the output.
+    std::printf("MARKDOWN_PREFILL_FAILURES %d\n", failures);
+#endif
     if (c.stage_observer) {
         const auto emit = [&](const std::string & name, const std::vector<float> & values) {
             c.stage_observer(c.stage_observer_user, name.c_str(), values.data(), int(values.size()));
