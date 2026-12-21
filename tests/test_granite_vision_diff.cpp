@@ -13,6 +13,12 @@
 #include <vector>
 #include <string>
 #include <map>
+#include <algorithm>
+#include <fstream>
+
+#ifdef GRANITE_REFERENCE_TEST
+const char * granite_vision_replay(granite_vision_context *, const uint8_t *, int, int, gv_dump_cb, void *);
+#endif
 
 static crispembed_diff::Ref * g_ref = nullptr;
 static int g_pass = 0, g_fail = 0;
@@ -32,6 +38,41 @@ static void dump_cb(const char * name, const float * data, int n, void * ud) {
         printf("    (no reference for this stage)\n");
     }
 }
+
+#ifdef GRANITE_REFERENCE_TEST
+struct Replay {
+    std::map<std::string, int> emitted;
+    std::vector<float> ids;
+    int tile = -1;
+};
+
+static void replay_cb(const char * name, const float * data, int n, void * ud) {
+    auto & state = *static_cast<Replay *>(ud);
+    std::string key(name);
+    if (key == "generated_id") {
+        state.ids.push_back(*data);
+        printf("generated %d\n", int(*data));
+        return;
+    }
+    if (key == "pixels") ++state.tile;
+    if (key == "pixels" || key == "projector" || key.rfind("vis_", 0) == 0)
+        key = "tile_" + std::to_string(state.tile) + "_" + key;
+    ++state.emitted[key];
+    if (!g_ref->has(key)) return;
+    auto [values, count] = g_ref->get_f32(key.c_str());
+    if (!values || count != size_t(n)) {
+        fprintf(stderr, "length mismatch %s (%d)\n", key.c_str(), n);
+        ++g_fail;
+        return;
+    }
+    if (key == "prompt_ids" || key == "generated_ids") {
+        const bool same = std::equal(data, data + n, values);
+        printf("%s exact=%d elements=%d\n", key.c_str(), int(same), n);
+        if (!same) ++g_fail;
+    }
+    dump_cb(key.c_str(), data, n, nullptr);
+}
+#endif
 
 static int crispembed_test_main(int argc, char ** argv) {
     if (argc < 3) {
@@ -60,6 +101,31 @@ static int crispembed_test_main(int argc, char ** argv) {
         return 1;
     }
 
+#ifdef GRANITE_REFERENCE_TEST
+    if (argc == 4) {
+        std::ifstream input(argv[3], std::ios::binary);
+        int32_t w = 0, h = 0;
+        input.read(reinterpret_cast<char *>(&w), 4);
+        input.read(reinterpret_cast<char *>(&h), 4);
+        if (!input || w <= 0 || h <= 0 || int64_t(w) * h > 32000000) return 2;
+        std::vector<uint8_t> rgb(size_t(w) * h * 3);
+        if (!input.read(reinterpret_cast<char *>(rgb.data()), rgb.size())) return 2;
+        Replay state;
+        granite_vision_set_max_tokens(ctx, 48);
+        const char * text = granite_vision_replay(ctx, rgb.data(), w, h, replay_cb, &state);
+        if (!text || state.ids.empty()) return 2;
+        replay_cb("generated_ids", state.ids.data(), int(state.ids.size()), &state);
+        for (const auto & key : ref.tensor_names()) {
+            if (state.emitted[key] != 1) {
+                fprintf(stderr, "expected exactly one %s\n", key.c_str());
+                ++g_fail;
+            }
+        }
+        printf("%d passed, %d failed\n", g_pass, g_fail);
+        granite_vision_free(ctx);
+        return g_fail || !g_pass ? 1 : 0;
+    }
+#endif
     // Vision encoder + projector parity (ref must contain "input").
     auto [ref_input, ref_n] = ref.get_f32("input");
     if (ref_input) {

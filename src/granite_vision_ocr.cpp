@@ -18,6 +18,7 @@
 
 #include "granite_vision_ocr.h"
 #include "image_preprocess.h"
+#include "granite_anyres.h"
 #include "core/sched_fit.h"
 #include "core/bpe.h"
 #include "core/gguf_loader.h"
@@ -1312,8 +1313,8 @@ void granite_vision_dump_llm(granite_vision_context * ctx, const int * tokens, i
 
 // ── Main recognize function ────────────────────────────────────────────
 
-const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_t * pixels, int width, int height,
-                                      int channels, const char * prompt, int * out_len) {
+static const char * gv_recognize(granite_vision_context * ctx, const uint8_t * pixels, int width, int height,
+                                      int channels, const char * prompt, int * out_len, gv_dump_cb cb, void * ud) {
     if (!ctx || !pixels || width <= 0 || height <= 0 || (channels != 1 && channels != 3 && channels != 4))
         return nullptr;
 
@@ -1325,54 +1326,70 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
     int n_feat = (int)ctx->feature_layers.size();
     int feat_dim = n_feat * ctx->vis_dim;
 
-    // Preprocess: resize to img_size × img_size, then SigLIP normalization
-    // (rescale 1/255 then (x-mean)/std with mean=std=0.5 → range [-1, 1]).
-    // Feeding [0,1] makes the vision tower hallucinate — the parity test fed an
-    // already-ranged reference, so this step is not exercised there.
-    // (single tile; LLaVA-Next anyres tiling not yet implemented)
-    std::vector<float> image(3 * img_size * img_size);
-    // Isolate resampling from any-resolution tiling on the same single tile.
-    std::vector<float> resized;
-    if (core_env::on("CRISPEMBED_GRANITE_BICUBIC")) {
-        resized.resize((size_t)img_size * img_size * channels);
-        image_preproc::resize_bicubic_u8_hwc(pixels, height, width, resized.data(), img_size, img_size, channels);
-    }
-    for (int c = 0; c < 3; c++)
-        for (int y = 0; y < img_size; y++)
-            for (int x = 0; x < img_size; x++) {
-                float sy = (y + 0.5f) * height / img_size - 0.5f;
-                float sx = (x + 0.5f) * width / img_size - 0.5f;
-                int iy = std::max(0, std::min(height - 1, (int)(sy + 0.5f)));
-                int ix = std::max(0, std::min(width - 1, (int)(sx + 0.5f)));
-                const int ch = channels == 1 ? 0 : c;
-                const float value = resized.empty() ? pixels[((size_t)iy * width + ix) * channels + ch]
-                                                    : resized[((size_t)y * img_size + x) * channels + ch];
-                image[c * img_size * img_size + y * img_size + x] = (value / 255.0f - 0.5f) / 0.5f;
-            }
-
     const bool bench = ctx->bench;
     auto t_total = std::chrono::steady_clock::now();
 
-    // Vision encoder
-    auto t_vis = std::chrono::steady_clock::now();
-    std::vector<float> vis_features(T_vis * feat_dim);
-    int n_vis_tokens = 0;
-    gv_vision_forward(ctx, image.data(), img_size, img_size, vis_features.data(), &n_vis_tokens);
-    if (bench) {
-        auto ms =
-            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t_vis).count();
-        fprintf(stderr, "[granite_ocr-bench] vision_encoder: %lldms\n", (long long)ms);
-    }
+    const bool anyres = core_env::on("CRISPEMBED_GRANITE_ANYRES");
+    const auto grid = granite_anyres::select(height, width);
+    if (anyres && (img_size != granite_anyres::tile || ps != 14)) return nullptr;
+    std::vector<float> vis_features(size_t(T_vis) * feat_dim);
+    std::vector<float> projected(size_t(anyres ? grid.count() : 1) * T_vis * D);
+    auto encode = [&](int i, const std::vector<float> & image) {
+        auto start = std::chrono::steady_clock::now();
+        int n = 0;
+        if (cb) cb("pixels", image.data(), (int)image.size(), ud);
+        gv_vision_forward(ctx, image.data(), img_size, img_size, vis_features.data(), &n, cb, ud);
+        if (n != T_vis) return false;
+        auto split = std::chrono::steady_clock::now();
+        float * dst = projected.data() + size_t(i) * n * D;
+        gv_projector(ctx, vis_features.data(), n, feat_dim, dst);
+        if (cb) cb("projector", dst, n * D, ud);
+        if (bench) {
+            using ms = std::chrono::milliseconds;
+            fprintf(stderr, "[granite_ocr-bench] vision_encoder: %lldms\n",
+                    (long long)std::chrono::duration_cast<ms>(split - start).count());
+            fprintf(stderr, "[granite_ocr-bench] projector: %lldms\n",
+                    (long long)std::chrono::duration_cast<ms>(std::chrono::steady_clock::now() - split).count());
+        }
+        return true;
+    };
+    std::vector<float> proj_features;
+    if (anyres) {
+        const auto * newline = core_gguf::try_get(ctx->wl.tensors, "image_newline");
+        if (!newline || ggml_nelements(newline) != D) return nullptr;
+        if (!granite_anyres::images(grid, pixels, height, width, channels, encode)) return nullptr;
+        if (!granite_anyres::pack(grid, projected, D, ctx->get("image_newline"), proj_features)) return nullptr;
+        if (bench) fprintf(stderr, "[granite_ocr-bench] grid=%dx%d packed=%d\n", grid.rows, grid.cols, grid.packed());
+    } else {
+        // Preprocess: resize to img_size × img_size, then SigLIP normalization
+        // (rescale 1/255 then (x-mean)/std with mean=std=0.5 → range [-1, 1]).
+        // Feeding [0,1] makes the vision tower hallucinate — the parity test fed an
+        // already-ranged reference, so this step is not exercised there.
+        std::vector<float> image(3 * img_size * img_size);
+        // Isolate resampling from any-resolution tiling on the same single tile.
+        std::vector<float> resized;
+        if (core_env::on("CRISPEMBED_GRANITE_BICUBIC")) {
+            resized.resize((size_t)img_size * img_size * channels);
+            image_preproc::resize_bicubic_u8_hwc(pixels, height, width, resized.data(), img_size, img_size, channels);
+        }
+        for (int c = 0; c < 3; c++)
+            for (int y = 0; y < img_size; y++)
+                for (int x = 0; x < img_size; x++) {
+                    float sy = (y + 0.5f) * height / img_size - 0.5f;
+                    float sx = (x + 0.5f) * width / img_size - 0.5f;
+                    int iy = std::max(0, std::min(height - 1, (int)(sy + 0.5f)));
+                    int ix = std::max(0, std::min(width - 1, (int)(sx + 0.5f)));
+                    const int ch = channels == 1 ? 0 : c;
+                    const float value = resized.empty() ? pixels[((size_t)iy * width + ix) * channels + ch]
+                                                        : resized[((size_t)y * img_size + x) * channels + ch];
+                    image[c * img_size * img_size + y * img_size + x] = (value / 255.0f - 0.5f) / 0.5f;
+                }
 
-    // Projector
-    auto t_proj = std::chrono::steady_clock::now();
-    std::vector<float> proj_features(n_vis_tokens * D);
-    gv_projector(ctx, vis_features.data(), n_vis_tokens, feat_dim, proj_features.data());
-    if (bench) {
-        auto ms =
-            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t_proj).count();
-        fprintf(stderr, "[granite_ocr-bench] projector: %lldms\n", (long long)ms);
+        if (!encode(0, image)) return nullptr;
+        proj_features.swap(projected);
     }
+    const int n_vis_tokens = (int)(proj_features.size() / D);
+    if (cb) cb("packed", proj_features.data(), (int)proj_features.size(), ud);
 
     const float * embed_w = ctx->get("llm.embed.weight");
     float emb_mul = ctx->embedding_multiplier;
@@ -1401,7 +1418,14 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
     for (int id : prompt_ids)
         if (id != ctx->image_token_index) n_text++;
     // prefill_len: total tokens in the prompt after image expansion
+    // A second literal image marker in a custom prompt would overflow the splice buffer.
+    if (prompt_ids.size() != size_t(n_text) + 1) return nullptr;
     int prefill_len = n_text + n_vis_tokens;
+    if (cb) {
+        std::vector<float> ids;
+        for (int id : prompt_ids) ids.insert(ids.end(), id == ctx->image_token_index ? n_vis_tokens : 1, float(id));
+        cb("prompt_ids", ids.data(), prefill_len, ud);
+    }
     int max_seq = prefill_len + ctx->max_tokens + 8;
 
     // ── Fast path: ggml batched prefill + T=1 decode ────────────────────
@@ -1436,14 +1460,19 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
             }
         }
 
-        // One ggml call for the entire prefill (replaces prefill_len serial decode
-        // steps). LM head runs in-graph → logits filled directly (no CPU matmul).
+        // Bound attention-mask and graph scratch memory on long image grids.
         std::vector<float> hidden(D);
-        if (!gv_run_llm_body(ctx, prefill_embeds.data(), prefill_len, 0, hidden.data(), nullptr, nullptr,
-                             logits.data())) {
-            use_graph = false; // fall through to scalar path
-        } else {
-            ctx->n_past = prefill_len;
+        const int chunk = anyres ? 512 : prefill_len;
+        while (ctx->n_past < prefill_len) {
+            const int count = std::min(chunk, prefill_len - ctx->n_past);
+            const bool last = ctx->n_past + count == prefill_len;
+            if (!gv_run_llm_body(ctx, prefill_embeds.data() + size_t(ctx->n_past) * D, count, ctx->n_past,
+                                 hidden.data(), last ? cb : nullptr, ud, last ? logits.data() : nullptr)) {
+                use_graph = false;
+                ctx->n_past = 0;
+                break;
+            }
+            ctx->n_past += count;
         }
     }
 
@@ -1498,6 +1527,11 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
                 best_id = v;
             }
 
+        if (cb) {
+            if (step == 0) cb("prefill_logits", logits.data(), ctx->vocab_size, ud);
+            const float token = float(best_id);
+            cb("generated_id", &token, 1, ud);
+        }
         if (best_id == ctx->eos_id) break;
 
         float sum_e = 0;
@@ -1556,6 +1590,19 @@ const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_
     if (out_len) *out_len = (int)ctx->output_text.size();
     return ctx->output_text.c_str();
 }
+
+const char * granite_vision_recognize(granite_vision_context * ctx, const uint8_t * pixels, int width, int height,
+                                      int channels, const char * prompt, int * out_len) {
+    return gv_recognize(ctx, pixels, width, height, channels, prompt, out_len, nullptr, nullptr);
+}
+
+#ifdef GRANITE_REFERENCE_TEST
+const char * granite_vision_replay(granite_vision_context * ctx, const uint8_t * pixels, int width, int height,
+                                   gv_dump_cb cb, void * ud) {
+    int len = 0;
+    return gv_recognize(ctx, pixels, width, height, 3, nullptr, &len, cb, ud);
+}
+#endif
 
 const float * granite_vision_confidences(const granite_vision_context * ctx, int * n) {
     if (!ctx || ctx->char_confidences.empty()) {
