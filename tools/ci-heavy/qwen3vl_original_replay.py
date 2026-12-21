@@ -78,6 +78,7 @@ def bake():
             hook.remove()
         output = model.generate(**inputs, max_new_tokens=48, do_sample=False)[0, len(ids):].tolist()
     report = dict(source=REV, weights=PIN, grid=inputs.image_grid_thw[0].tolist(), ids=ids.tolist(),
+                  instruction=messages[0]["content"][1]["text"], visible=proc.decode(output, skip_special_tokens=True),
                   prompt=prompt, generated=output, text=proc.decode(output), eos=model.generation_config.eos_token_id)
     (OUT / "python.json").write_text(json.dumps(report, indent=1))
     writer = gguf.GGUFWriter(str(REF), "qwen3vl_ref")
@@ -90,6 +91,17 @@ def bake():
 
 
 def variants(cache):
+    if "--fresh" in sys.argv:
+        from huggingface_hub import snapshot_download
+        assert STEM == "firered-ocr"
+        folder = snapshot_download(SOURCE, revision=REV, allow_patterns=[
+            "*.safetensors", "*.json", "merges.txt", "chat_template.jinja"])
+        target = Path(cache) / "firered-f16.gguf"
+        sp.check_call([sys.executable, "models/convert-firered-ocr-to-gguf.py",
+                       "--model", folder, "--output", target, "--fp16"])
+        yield "fresh-f16", target, []
+        return
+
     def download(q):
         return Path(hf_hub_download(REPO, f"{STEM}-{q}.gguf", revision=PIN, cache_dir=cache))
 
@@ -140,6 +152,8 @@ def replay():
     sp.check_call(["cmake", "-B", "build", "-DCMAKE_BUILD_TYPE=Release",
                    "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF"])
     sp.check_call(["cmake", "--build", "build", "-j4", "--target", "test-qwen2vl-diff"])
+    if "--fresh" in sys.argv:
+        sp.check_call(["cmake", "--build", "build", "-j4", "--target", "crispembed-cli"])
     rows = {}
     cache = tempfile.TemporaryDirectory(dir=os.environ["HEAVY_SCRATCH"])
     for q, weights, promoted in variants(cache.name):
@@ -153,6 +167,15 @@ def replay():
                        eos=bool(tokens and tokens[-1] == 151645),
                        bytes=Path(weights).stat().st_size, promoted=promoted)
         (OUT / "native.json").write_text(json.dumps(rows, indent=1))
+        if "--fresh" in sys.argv:
+            cli = sp.run(["build/crispembed", "-m", weights, "--ocr", IMAGE, "--ocr-prompt",
+                          gold["instruction"], "--ocr-max-tokens", "48", "-t", "4"],
+                         capture_output=True, text=True, errors="replace", timeout=600)
+            (OUT / "cli.log").write_text(cli.stderr)
+            rows[q].update(cli_rc=cli.returncode, cli_text=cli.stdout.strip(),
+                           cli_exact=cli.stdout.strip() == gold["visible"].strip())
+            (OUT / "native.json").write_text(json.dumps(rows, indent=1))
+            assert not cli.returncode and rows[q]["cli_exact"] and rows[q]["exact"]
     cache.cleanup()
     assert all(not row["rc"] and row["tokens"] for row in rows.values())
 
