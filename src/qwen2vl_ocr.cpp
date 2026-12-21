@@ -1705,6 +1705,18 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity, c
         fprintf(stderr, "TeleOCR: experimental non-Metal GPU path requested; its numerical and decoded-output "
                         "parity have not been qualified.\n");
     if (!ctx.backend) ctx.backend = ggml_backend_cpu_init();
+    // Some CPU rasterizers advertise discrete Vulkan devices and pass the
+    // buffer-size checks below. Keep this policy separate from hardware routing.
+    if (ctx.backend && core_env::on("CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN") &&
+        std::strncmp(ggml_backend_name(ctx.backend), "Vulkan", 6) == 0) {
+        const auto device = ggml_backend_get_device(ctx.backend);
+        const char * description = device ? ggml_backend_dev_description(device) : nullptr;
+        if (description && *description && paddle_software_device(description)) {
+            fprintf(stderr, "qwen2vl_ocr: software Vulkan device '%s'; loading on CPU\n", description);
+            ggml_backend_free(ctx.backend);
+            ctx.backend = ggml_backend_cpu_init();
+        }
+    }
     // Vulkan can allocate a buffer larger than a shader can address. Once a
     // weight is resident there the scheduler cannot move it to CPU itself.
     if (ctx.backend && std::strncmp(ggml_backend_name(ctx.backend), "Vulkan", 6) == 0) {
