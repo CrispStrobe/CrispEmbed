@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -42,6 +43,28 @@ class TestManifest(unittest.TestCase):
     def setUp(self):
         with open(MANIFEST, encoding="utf-8") as f:
             self.m = json.load(f)
+
+    def test_detector_specs_are_downloadable(self):
+        for entry in self.m["models"]:
+            if entry.get("detector") or entry.get("pipeline_engine"):
+                spec = entry["detector"]
+                self.assertIsInstance(spec, dict, entry["name"])
+                self.assertTrue(spec["repo"] and spec["file"])
+
+    def test_tesseract_runs_detector_then_recognizer(self):
+        with patch.object(run_one.subprocess, "run") as call:
+            call.return_value.returncode = 0
+            call.return_value.stdout = "text"
+            run_one.run_ocr(Path(__file__), Path("eng"), Path("page"), ["-t", "4"],
+                            detector=Path("db"), pipeline_engine="tesseract")
+            self.assertEqual(call.call_args.args[0][1:], [
+                "--ocr-pipeline", "page", "--ocr-engine", "tesseract",
+                "--ocr-det", "db", "--ocr-rec", "eng", "-t", "4"])
+
+    def test_empty_smoke_is_a_failure(self):
+        with patch.object(run_one, "hf_download", return_value=Path("dummy")), \
+                patch.object(run_one, "run_ocr", return_value="   "):
+            self.assertEqual(run_one.regression_for("parseq", self.m, HERE), 1)
 
     def test_top_level(self):
         self.assertIn("version", self.m)

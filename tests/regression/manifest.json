@@ -1106,9 +1106,13 @@
       "gguf": {
         "repo": "cstr/tesseract-lstm-GGUF",
         "file": "tesseract-eng-f16.gguf",
-        "revision": "main"
+        "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a"
       },
-      "detector": "dbnet-ic15-f16.gguf",
+      "detector": {
+        "repo": "cstr/dbnet-ic15-GGUF",
+        "file": "dbnet-ic15-f16.gguf",
+        "revision": "980de5fa2523c5b8257fca82f51a5b5de13c9716"
+      },
       "pipeline_engine": "tesseract",
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
@@ -1123,9 +1127,13 @@
       "gguf": {
         "repo": "cstr/tesseract-lstm-GGUF",
         "file": "tesseract-deu-q8_0.gguf",
-        "revision": "main"
+        "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a"
       },
-      "detector": "dbnet-ic15-f16.gguf",
+      "detector": {
+        "repo": "cstr/dbnet-ic15-GGUF",
+        "file": "dbnet-ic15-f16.gguf",
+        "revision": "980de5fa2523c5b8257fca82f51a5b5de13c9716"
+      },
       "pipeline_engine": "tesseract",
       "sample": "tests/regression/images/cc0/german_official_print.jpg",
       "expected_text": null

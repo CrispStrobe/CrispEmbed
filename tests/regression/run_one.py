@@ -256,13 +256,20 @@ def detect_garbage(text: str, min_len: int = 12) -> str | None:
 
 # ── OCR run ──────────────────────────────────────────────────────────
 def run_ocr(bin_path: Path, gguf: Path, image: Path, extra_args: list[str],
-            timeout: int = 900, detector: Path | None = None) -> str:
+            timeout: int = 900, detector: Path | None = None,
+            pipeline_engine: str | None = None) -> str:
     if not bin_path.exists():
         die(f"crispembed binary not found: {bin_path}")
-    cmd = [str(bin_path), "-m", str(gguf)]
-    if detector is not None:
-        cmd += ["--ocr-det", str(detector), "--ocr-rec", str(gguf)]
-    cmd += ["--ocr", str(image), *extra_args]
+    if pipeline_engine:
+        if detector is None:
+            die(f"pipeline {pipeline_engine} requires a detector")
+        cmd = [str(bin_path), "--ocr-pipeline", str(image), "--ocr-engine", pipeline_engine,
+               "--ocr-det", str(detector), "--ocr-rec", str(gguf), *extra_args]
+    else:
+        cmd = [str(bin_path), "-m", str(gguf)]
+        if detector is not None:
+            cmd += ["--ocr-det", str(detector), "--ocr-rec", str(gguf)]
+        cmd += ["--ocr", str(image), *extra_args]
     # OCR may emit arbitrary model-derived bytes for an invalid/untrained
     # character sequence.  The regression guard must inspect that output and
     # report it, rather than crashing while decoding the child pipe as UTF-8.
@@ -471,8 +478,10 @@ def regression_for(name: str, manifest: dict, work_dir: Path,
                 die(f"sample image missing: {sample}")
 
     extra = entry.get("ocr_args", [])
-    print(f"[{name}] running crispembed --ocr {sample.name} ...")
-    text = run_ocr(crispembed_bin(), gguf, sample, extra, detector=detector)
+    mode = "--ocr-pipeline" if entry.get("pipeline_engine") else "--ocr"
+    print(f"[{name}] running crispembed {mode} {sample.name} ...")
+    text = run_ocr(crispembed_bin(), gguf, sample, extra, detector=detector,
+                   pipeline_engine=entry.get("pipeline_engine"))
 
     if rebake:
         print(f"[{name}] CAPTURED OUTPUT:\n{text}\n")
@@ -481,7 +490,8 @@ def regression_for(name: str, manifest: dict, work_dir: Path,
     failures = 0
 
     # 1) no-garbage guard
-    reason = detect_garbage(text)
+    # Every current OCR fixture contains text, including smoke cases without an oracle.
+    reason = detect_garbage(text) if text.strip() else "empty OCR output"
     if reason:
         print(f"[{name}] FAIL garbage-guard: {reason}\n  text: {text[:200]!r}")
         failures += 1

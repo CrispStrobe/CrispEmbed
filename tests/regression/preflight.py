@@ -32,7 +32,7 @@ def head_ok(url: str) -> tuple[bool, int]:
     token = os.environ.get("HF_TOKEN")
     req = urllib.request.Request(url, method="HEAD")
     if token:
-        req.add_header("Authorization", f"Bearer {token}")
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return (200 <= r.status < 400), r.status
@@ -53,11 +53,16 @@ def main() -> int:
     unverified = []
     for m in manifest["models"]:
         g = m["gguf"]
-        url = resolve_url(g["repo"], g["file"], g.get("revision", "main"))
-        ok, code = head_ok(url)
-        print(f"[{'OK ' if ok else 'MISS'}] {m['name']} gguf {g['repo']}/{g['file']}@{g.get('revision','main')} ({code})")
-        if not ok:
-            failures += 1
+        for role in ("gguf", "detector"):
+            spec = m.get(role)
+            if not spec:
+                continue
+            rev = spec.get("revision", "main")
+            url = resolve_url(spec["repo"], spec["file"], rev)
+            ok, code = head_ok(url)
+            print(f"[{'OK ' if ok else 'MISS'}] {m['name']} {role} {spec['repo']}/{spec['file']}@{rev} ({code})")
+            if not ok:
+                failures += 1
         diff = m.get("diff")
         if diff:
             references += 1

@@ -455,7 +455,7 @@ unified `crispembed_ocr_model_*` C API. Available through CLI (`--ocr`), server
 | **SMT++ full-page** | ConvNext + Transformer | 11M | Whole pianoform *page* → bekern (no segmentation) | MIT |
 | **Polyphonic-TrOMR** | ResNetV2+ViT + 4-head decoder | ~22M | Printed music photos → symbolic | Apache-2.0 |
 | **Flova/omr_transformer** | DonutSwin + mBART-4L | 143M | Handwritten/whiteboard music → LilyPond | Apache-2.0 |
-| **Transcoda-59M** | ConvNeXt-V2 + 8L RoPE cross-attn | 59M | Zero-shot full-page score → Humdrum `**kern` (real-scan SOTA) | CC-BY-4.0 |
+| **Transcoda-59M** | ConvNeXt-V2 + 8L RoPE cross-attn | 59M | Zero-shot full-page score → Humdrum `**kern` | [CC BY-NC 4.0 for the GGUF](https://huggingface.co/cstr/transcoda-omr-GGUF/blob/5f4c34c2aff379de5c9121874c626a59598f948d/README.md) |
 | **GOT-OCR2** | SAM ViT-B + Qwen1.5-0.5B | 0.7B | Doc OCR (text+LaTeX+tables); `got-ocr2` / `got-ocr2-f16` (F16-r2, token-exact vs the original pipeline) / `got-ocr2-q8_0-experimental` / `got-ocr2-q8-q4k-mix-experimental` (gold-corpus CER on par with F16, not token-exact) / `got-ocr2-q4_k-experimental` (superseded); needs `CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE=1` | Tongyi Qianwen Research (non-commercial) |
 | **PaddleOCR-VL 1.8** | NaViT/SigLIP + ERNIE-4.5 | 0.9B | Full pages. The `paddleocr-vl-1.8` F16 download is 2.39 GB and matched the original on five fixtures | Apache-2.0 |
 | **GLM-OCR** | CogViT + GLM-0.5B | 0.9B | Clean-page doc OCR (8 langs); shared panel mean 1.85% CER, exact English prose/table; forms/degraded scans remain experimental-only | MIT |
@@ -593,7 +593,7 @@ Three permissively-licensed engines, all auto-detected via `--ocr`:
 - **Flova/omr_transformer** (Apache-2.0) — the only permissive *handwritten*
   music model; whiteboard "simple notes" → LilyPond, byte-exact incl. the native
   no-`transformers` preprocessing path.
-- **Transcoda-59M** (CC-BY-4.0, `transcoda`) — zero-shot *full-page* score →
+- **Transcoda-59M** (CC BY-NC 4.0, `transcoda`) — zero-shot *full-page* score →
   Humdrum `**kern` in one pass. ConvNeXt-V2-Tiny encoder + 8-layer RoPE
   cross-attention decoder; OMR-NED SOTA on real historical scans. Clean-room
   engine (per-stage cos = 1.0, byte-exact greedy decode vs the HF reference).
@@ -960,8 +960,9 @@ is governed by its **upstream** license. Check the **License** column in
 
 | License class | Examples | What you can do |
 |---|---|---|
-| **Permissive** (Apache-2.0 / MIT / CC-BY-4.0) | most BERT/XLM-R/MPNet, BGE, E5, Granite, MXBai, Nomic, Qwen3, Harrier, GTE-v1.5, SMT, TrOMR, Flova, Transcoda (CC-BY-4.0), LiLT | commercial use OK with normal attribution |
-| **CC BY-NC 4.0** (non-commercial) | `jina-v5-*`, `jina-reranker-v2`, `jina-ocr-v1`, PosFormer (ours) | research/eval only; commercial needs a vendor license |
+| **Permissive** (Apache-2.0 / MIT / CC-BY-4.0) | most BERT/XLM-R/MPNet, BGE, E5, Granite, MXBai, Nomic, Qwen3, Harrier, GTE-v1.5, SMT, TrOMR, Flova, LiLT | commercial use OK with normal attribution |
+| **CC BY-NC 4.0** (non-commercial) | `jina-v5-*`, `jina-reranker-v2`, `jina-ocr-v1`, Transcoda | research/eval only; commercial needs a vendor license |
+| **CC BY-NC-SA 3.0** | PosFormer | non-commercial, share alike |
 | **LFM Open License v1.0** | `lfm2-embed*`, `lfm2-colbert`, `gliner-lfm` | free under $10M annual revenue |
 | **Gemma Terms** | `embeddinggemma-300m` | commercial OK, subject to Google's Prohibited Use Policy |
 | **Research-only** | `got-ocr2*`, `teleocr-*`, `nanonets-ocr-s`, `qwen2vl-3b` (see the table below) | non-commercial; engine gates require an explicit acknowledgement |
