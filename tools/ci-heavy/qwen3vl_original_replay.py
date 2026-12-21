@@ -89,6 +89,51 @@ def bake():
     writer.close()
 
 
+def variants(cache):
+    def download(q):
+        return Path(hf_hub_download(REPO, f"{STEM}-{q}.gguf", revision=PIN, cache_dir=cache))
+
+    full = download("f16")
+    yield "f16", full, []
+    controls = "--controls" in sys.argv
+    if controls:
+        original = {t.name: t for t in gguf.GGUFReader(full).tensors}
+    for q in ["q8_0", "q4_k"]:
+        base = download(q)
+        yield q, base, []
+        if controls:
+            reader = gguf.GGUFReader(base)
+            for label, prefixes in [
+                ("pos", ("v.pos_embed.",)), ("ds", ("v.deepstack.",)),
+                ("tower", ("v.blk.", "v.pos_embed.")), ("vision", ("v.",)),
+                ("embed", ("l.embed_tokens.",)), ("both", ("v.", "l.embed_tokens.")),
+            ]:
+                target = Path(cache) / "control.gguf"
+                writer = gguf.GGUFWriter(target, arch=reader.fields["general.architecture"].contents())
+                for field in reader.fields.values():
+                    if field.name.startswith("GGUF.") or field.name == "general.architecture":
+                        continue
+                    kind = field.types[0]
+                    sub = field.types[-1] if kind == gguf.GGUFValueType.ARRAY else None
+                    writer.add_key_value(field.name, field.contents(), kind, sub_type=sub)
+                promoted = []
+                for t in reader.tensors:
+                    if t.name.startswith(prefixes) and t.tensor_type.name.startswith("Q"):
+                        promoted.append(t.name)
+                        t = original[t.name]
+                        assert t.tensor_type.name in ("F16", "F32")
+                    writer.add_tensor(t.name, t.data, raw_dtype=t.tensor_type)
+                assert promoted
+                writer.write_header_to_file()
+                writer.write_kv_data_to_file()
+                writer.write_tensors_to_file()
+                writer.close()
+                yield q + "-" + label, target, promoted
+                target.unlink()
+            del reader
+        base.unlink()
+
+
 def replay():
     sp.check_call([sys.executable, __file__, "bake", *sys.argv[1:]])
     gold = json.loads((OUT / "python.json").read_text())
@@ -96,9 +141,8 @@ def replay():
                    "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF"])
     sp.check_call(["cmake", "--build", "build", "-j4", "--target", "test-qwen2vl-diff"])
     rows = {}
-    for q in ["f16", "q8_0", "q4_k"]:
-        cache = tempfile.TemporaryDirectory(dir=os.environ["HEAVY_SCRATCH"])
-        weights = hf_hub_download(REPO, f"{STEM}-{q}.gguf", revision=PIN, cache_dir=cache.name)
+    cache = tempfile.TemporaryDirectory(dir=os.environ["HEAVY_SCRATCH"])
+    for q, weights, promoted in variants(cache.name):
         proc = sp.run(["build/test-qwen2vl-diff", weights, REF, IMAGE, "--generate-native"],
                       env=dict(os.environ, CRISPEMBED_GRID=",".join(map(str, gold["grid"]))),
                       stdout=sp.PIPE, stderr=sp.STDOUT, text=True, errors="replace", timeout=900)
@@ -107,9 +151,9 @@ def replay():
         tokens = list(map(int, found[1].split())) if found else []
         rows[q] = dict(rc=proc.returncode, tokens=tokens, exact=tokens == gold["generated"],
                        eos=bool(tokens and tokens[-1] == 151645),
-                       bytes=Path(weights).stat().st_size)
+                       bytes=Path(weights).stat().st_size, promoted=promoted)
         (OUT / "native.json").write_text(json.dumps(rows, indent=1))
-        cache.cleanup()
+    cache.cleanup()
     assert all(not row["rc"] and row["tokens"] for row in rows.values())
 
 
