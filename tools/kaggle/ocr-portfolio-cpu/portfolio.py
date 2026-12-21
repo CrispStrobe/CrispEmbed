@@ -68,8 +68,62 @@ add("h2ovl-mississippi-2b", "1c620f2ae9bf23b121613b4a350a3a7303834951",
     "internvl2-diff", "h2ovl-mississippi-2b-ref", "q8_0 f16")
 add("granite-vision-3.3-2b", "64c137eab189a949d5cb759daec363fc43807938",
     "granite-vision-diff", "granite-vision-ref", "q8_0 f16 q4_k", "granite-vision-crispembed-GGUF")
+PANEL = {
+    # Six-page supplement to the December 20 model pins. Use default prompts.
+    "smoldocling-q8_0": ("smoldocling-GGUF", "24e36e26ee3a898465861cb2f0b54e2302a8ad9a"),
+    "paddleocr-vl-1.6-f16": ("paddleocr-vl-1.6-GGUF", "559be8dd7e4139ab1afe071a0ff24cadfc8e53a7"),
+    "internvl2.5-2b-q8_0": ("internvl2.5-2b-crispembed-GGUF", "f57a449655f31262a83db61ca62be7f69d118502"),
+    "h2ovl-800m-q8_0": ("h2ovl-800m-crispembed-GGUF", "7675e98db02702f848250b4090a34f6cd48bed56"),
+    "granite-vision-3.3-2b-q8_0": ("granite-vision-crispembed-GGUF", "64c137eab189a949d5cb759daec363fc43807938"),
+    "unlimited-ocr-2-q8_0-sh16": ("Unlimited-OCR-2-GGUF", "238d25ee2f87c6587bc285c1548d77fe2edcb407"),
+    "deepseek-ocr2-q4_k-stacked": ("deepseek-ocr2-crispembed-GGUF", "731d9377ea2a2f32b663267130ded422e8fe06f2"),
+    "unlimited-ocr-q4_k-stacked": ("unlimited-ocr-crispembed-GGUF", "79d6658f26712df9479a77d0f0a5aaf8f807b6b5"),
+    "olmocr-2-7b-q4_k": ("olmOCR-2-7B-1025-GGUF", "87c42a706d14c3eb424c3bcea3c9b81bf202284f"),
+}
 if SHARD == "precision":
     CASES = list(PROBES)
+elif SHARD == "pages":
+    CASES = list(PANEL)
+
+
+def pages(name, scratch):
+    import hashlib
+    import html
+    import re
+    import unicodedata
+    from huggingface_hub import hf_hub_download
+    from rapidfuzz.distance import Levenshtein
+
+    def normalize(text):
+        text = html.unescape(re.sub(r"<[^>]*>", "", text))
+        return " ".join(unicodedata.normalize("NFC", text).split())
+
+    root = next(Path("/kaggle/input").rglob("de_prose.png")).parent
+    hashes = json.loads(Path("tests/results/vlm-runtime-panel-20261220.json").read_bytes())["pages"]
+    repo, rev = PANEL[name]
+    model = hf_hub_download("cstr/" + repo, name + ".gguf", revision=rev, cache_dir=scratch)
+    if name.startswith("unlimited-ocr-2-"):
+        os.environ["CRISPEMBED_UNLIMITED_OCR2"] = "1"
+    for filename, digest in hashes.items():
+        page = root / filename
+        assert hashlib.sha256(page.read_bytes()).hexdigest() == digest
+        gold = normalize(page.with_suffix(".txt").read_text())
+        cmd = ["build/crispembed", "-m", model, "--ocr", str(page), "--ocr-max-tokens", "1024", "-t", "4"]
+        start = time.monotonic()
+        try:
+            proc = sp.run(cmd, text=True, errors="replace", capture_output=True, timeout=1000)
+            code, actual, err = proc.returncode, normalize(proc.stdout), proc.stderr
+        except sp.TimeoutExpired:
+            code, actual, err = 124, "", "timeout"
+        row = dict(model=name, revision=rev, page=filename, seconds=round(time.monotonic()-start, 2),
+                   code=code, length=len(actual), truth_length=len(gold),
+                   cer=Levenshtein.distance(gold, actual)/len(gold) if actual and not code else None,
+                   error=err[-500:] if code or not actual else None,
+                   repeat="repetition" in err.lower())
+        print(row, flush=True)
+        with (OUT / (name + ".jsonl")).open("a") as summary:
+            print(json.dumps(row), file=summary)
+    return 0
 
 
 def precision(name, scratch):
@@ -100,6 +154,8 @@ def precision(name, scratch):
 def worker(name, scratch):
     if SHARD == "precision":
         return precision(name, scratch)
+    if SHARD == "pages":
+        return pages(name, scratch)
     import gguf
     sys.path.insert(0, str(ROOT / "tests/regression"))
     import run_one as runner
@@ -167,12 +223,14 @@ def main():
     with h.build_heartbeat("prepare"):
         run(["git", "submodule", "update", "--init", "--depth=1", "ggml"])
         run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub==0.36.0",
-             "gguf==0.17.1"])
+             "gguf==0.17.1", "rapidfuzz==3.14.3"])
         h.install_build_toolchain()
     entries = json.loads(Path("tests/regression/manifest.json").read_bytes())["models"]
     targets = {x["diff"]["binary"] for x in entries if x["name"] in CASES and x.get("diff")}
     if SHARD == "precision":
         targets = {PROBES[x]["target"] for x in CASES}
+    elif SHARD == "pages":
+        targets = set()
     else:
         assert set(CASES) <= {x["name"] for x in entries}
     with h.build_heartbeat("build"):
@@ -189,7 +247,7 @@ def main():
                 proc = sp.Popen([sys.executable, str(SCRIPT), name, tmp],
                                 stdout=log, stderr=sp.STDOUT, start_new_session=True)
                 try:
-                    code = proc.wait(timeout=1200)
+                    code = proc.wait(timeout=6600 if SHARD == "pages" else 1200)
                 except sp.TimeoutExpired:
                     os.killpg(proc.pid, 9)
                     proc.wait()
