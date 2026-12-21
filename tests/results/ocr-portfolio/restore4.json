@@ -1,0 +1,268 @@
+{
+ "qari-ocr-2b-q4_k-all-vision": {
+  "counts": {
+   "PASS": 6
+  },
+  "first_failure": null,
+  "stages": {
+   "vis_layer_0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00166
+   },
+   "vis_layer_1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00136
+   },
+   "vis_layer_2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00135
+   },
+   "vis_layer_3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00138
+   },
+   "vis_layer_31": {
+    "status": "PASS",
+    "cos": 0.999999,
+    "max_abs": 7.35
+   },
+   "vis_merger": {
+    "status": "PASS",
+    "cos": 0.999997,
+    "max_abs": 0.0221
+   }
+  },
+  "bytes_added": 589824000,
+  "promoted": [
+   "v.blk.0.attn_qkv.weight",
+   "v.blk.0.attn_proj.weight",
+   "v.blk.0.ffn_fc1.weight",
+   "v.blk.0.ffn_fc2.weight",
+   "v.blk.1.attn_qkv.weight",
+   "v.blk.1.attn_proj.weight",
+   "v.blk.1.ffn_fc1.weight",
+   "v.blk.1.ffn_fc2.weight",
+   "v.blk.2.attn_qkv.weight",
+   "v.blk.2.attn_proj.weight",
+   "v.blk.2.ffn_fc1.weight",
+   "v.blk.2.ffn_fc2.weight",
+   "v.blk.3.attn_qkv.weight",
+   "v.blk.3.attn_proj.weight",
+   "v.blk.3.ffn_fc1.weight",
+   "v.blk.3.ffn_fc2.weight",
+   "v.blk.4.attn_qkv.weight",
+   "v.blk.4.attn_proj.weight",
+   "v.blk.4.ffn_fc1.weight",
+   "v.blk.4.ffn_fc2.weight",
+   "v.blk.5.attn_qkv.weight",
+   "v.blk.5.attn_proj.weight",
+   "v.blk.5.ffn_fc1.weight",
+   "v.blk.5.ffn_fc2.weight",
+   "v.blk.6.attn_qkv.weight",
+   "v.blk.6.attn_proj.weight",
+   "v.blk.6.ffn_fc1.weight",
+   "v.blk.6.ffn_fc2.weight",
+   "v.blk.7.attn_qkv.weight",
+   "v.blk.7.attn_proj.weight",
+   "v.blk.7.ffn_fc1.weight",
+   "v.blk.7.ffn_fc2.weight",
+   "v.blk.8.attn_qkv.weight",
+   "v.blk.8.attn_proj.weight",
+   "v.blk.8.ffn_fc1.weight",
+   "v.blk.8.ffn_fc2.weight",
+   "v.blk.9.attn_qkv.weight",
+   "v.blk.9.attn_proj.weight",
+   "v.blk.9.ffn_fc1.weight",
+   "v.blk.9.ffn_fc2.weight",
+   "v.blk.10.attn_qkv.weight",
+   "v.blk.10.attn_proj.weight",
+   "v.blk.10.ffn_fc1.weight",
+   "v.blk.10.ffn_fc2.weight",
+   "v.blk.11.attn_qkv.weight",
+   "v.blk.11.attn_proj.weight",
+   "v.blk.11.ffn_fc1.weight",
+   "v.blk.11.ffn_fc2.weight",
+   "v.blk.12.attn_qkv.weight",
+   "v.blk.12.attn_proj.weight",
+   "v.blk.12.ffn_fc1.weight",
+   "v.blk.12.ffn_fc2.weight",
+   "v.blk.13.attn_qkv.weight",
+   "v.blk.13.attn_proj.weight",
+   "v.blk.13.ffn_fc1.weight",
+   "v.blk.13.ffn_fc2.weight",
+   "v.blk.14.attn_qkv.weight",
+   "v.blk.14.attn_proj.weight",
+   "v.blk.14.ffn_fc1.weight",
+   "v.blk.14.ffn_fc2.weight",
+   "v.blk.15.attn_qkv.weight",
+   "v.blk.15.attn_proj.weight",
+   "v.blk.15.ffn_fc1.weight",
+   "v.blk.15.ffn_fc2.weight",
+   "v.blk.16.attn_qkv.weight",
+   "v.blk.16.attn_proj.weight",
+   "v.blk.16.ffn_fc1.weight",
+   "v.blk.16.ffn_fc2.weight",
+   "v.blk.17.attn_qkv.weight",
+   "v.blk.17.attn_proj.weight",
+   "v.blk.17.ffn_fc1.weight",
+   "v.blk.17.ffn_fc2.weight",
+   "v.blk.18.attn_qkv.weight",
+   "v.blk.18.attn_proj.weight",
+   "v.blk.18.ffn_fc1.weight",
+   "v.blk.18.ffn_fc2.weight",
+   "v.blk.19.attn_qkv.weight",
+   "v.blk.19.attn_proj.weight",
+   "v.blk.19.ffn_fc1.weight",
+   "v.blk.19.ffn_fc2.weight",
+   "v.blk.20.attn_qkv.weight",
+   "v.blk.20.attn_proj.weight",
+   "v.blk.20.ffn_fc1.weight",
+   "v.blk.20.ffn_fc2.weight",
+   "v.blk.21.attn_qkv.weight",
+   "v.blk.21.attn_proj.weight",
+   "v.blk.21.ffn_fc1.weight",
+   "v.blk.21.ffn_fc2.weight",
+   "v.blk.22.attn_qkv.weight",
+   "v.blk.22.attn_proj.weight",
+   "v.blk.22.ffn_fc1.weight",
+   "v.blk.22.ffn_fc2.weight",
+   "v.blk.23.attn_qkv.weight",
+   "v.blk.23.attn_proj.weight",
+   "v.blk.23.ffn_fc1.weight",
+   "v.blk.23.ffn_fc2.weight",
+   "v.blk.24.attn_qkv.weight",
+   "v.blk.24.attn_proj.weight",
+   "v.blk.24.ffn_fc1.weight",
+   "v.blk.24.ffn_fc2.weight",
+   "v.blk.25.attn_qkv.weight",
+   "v.blk.25.attn_proj.weight",
+   "v.blk.25.ffn_fc1.weight",
+   "v.blk.25.ffn_fc2.weight",
+   "v.blk.26.attn_qkv.weight",
+   "v.blk.26.attn_proj.weight",
+   "v.blk.26.ffn_fc1.weight",
+   "v.blk.26.ffn_fc2.weight",
+   "v.blk.27.attn_qkv.weight",
+   "v.blk.27.attn_proj.weight",
+   "v.blk.27.ffn_fc1.weight",
+   "v.blk.27.ffn_fc2.weight",
+   "v.blk.28.attn_qkv.weight",
+   "v.blk.28.attn_proj.weight",
+   "v.blk.28.ffn_fc1.weight",
+   "v.blk.28.ffn_fc2.weight",
+   "v.blk.29.attn_qkv.weight",
+   "v.blk.29.attn_proj.weight",
+   "v.blk.29.ffn_fc1.weight",
+   "v.blk.29.ffn_fc2.weight",
+   "v.blk.30.attn_qkv.weight",
+   "v.blk.30.attn_proj.weight",
+   "v.blk.30.ffn_fc1.weight",
+   "v.blk.30.ffn_fc2.weight",
+   "v.blk.31.attn_qkv.weight",
+   "v.blk.31.attn_proj.weight",
+   "v.blk.31.ffn_fc1.weight",
+   "v.blk.31.ffn_fc2.weight"
+  ],
+  "rc": 0
+ },
+ "trocr-small-printed-q4_k-all-vision": {
+  "counts": {
+   "PASS": 1,
+   "FAIL": 13
+  },
+  "first_failure": "enc_layer_0",
+  "stages": {
+   "enc_embed": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 9.54e-07
+   },
+   "enc_layer_0": {
+    "status": "FAIL",
+    "cos": 0.987188,
+    "max_abs": 0.561
+   },
+   "enc_layer_1": {
+    "status": "FAIL",
+    "cos": 0.983665,
+    "max_abs": 0.563
+   },
+   "enc_layer_2": {
+    "status": "FAIL",
+    "cos": 0.961286,
+    "max_abs": 0.926
+   },
+   "enc_layer_3": {
+    "status": "FAIL",
+    "cos": 0.928097,
+    "max_abs": 1.21
+   },
+   "enc_layer_4": {
+    "status": "FAIL",
+    "cos": 0.929486,
+    "max_abs": 1.46
+   },
+   "enc_layer_5": {
+    "status": "FAIL",
+    "cos": 0.848941,
+    "max_abs": 2.19
+   },
+   "enc_layer_6": {
+    "status": "FAIL",
+    "cos": 0.510966,
+    "max_abs": 3.63
+   },
+   "enc_layer_7": {
+    "status": "FAIL",
+    "cos": 0.450214,
+    "max_abs": 6.32
+   },
+   "enc_layer_8": {
+    "status": "FAIL",
+    "cos": 0.233009,
+    "max_abs": 11.3
+   },
+   "enc_layer_9": {
+    "status": "FAIL",
+    "cos": -0.027231,
+    "max_abs": 24.2
+   },
+   "enc_layer_10": {
+    "status": "FAIL",
+    "cos": -0.315261,
+    "max_abs": 47.0
+   },
+   "enc_layer_11": {
+    "status": "FAIL",
+    "cos": 0.625356,
+    "max_abs": 80.2
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": -0.124664,
+    "max_abs": 5.64
+   }
+  },
+  "bytes_added": 10382528,
+  "promoted": [
+   "enc.embeddings.position_embeddings",
+   "enc.encoder.layer.0.output.dense.weight",
+   "enc.encoder.layer.1.output.dense.weight",
+   "enc.encoder.layer.10.output.dense.weight",
+   "enc.encoder.layer.11.output.dense.weight",
+   "enc.encoder.layer.2.output.dense.weight",
+   "enc.encoder.layer.3.output.dense.weight",
+   "enc.encoder.layer.4.output.dense.weight",
+   "enc.encoder.layer.5.output.dense.weight",
+   "enc.encoder.layer.6.output.dense.weight",
+   "enc.encoder.layer.7.output.dense.weight",
+   "enc.encoder.layer.8.output.dense.weight",
+   "enc.encoder.layer.9.output.dense.weight"
+  ],
+  "rc": 0
+ }
+}

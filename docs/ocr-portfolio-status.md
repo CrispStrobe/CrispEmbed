@@ -381,6 +381,21 @@ formatting only. The tokenizer and expanded image IDs still need a replay.
 Full parity still requires matching tile selection, padding, feature
 packing and the resulting prompt sequence against the Python processor.
 
+### Granite single-tile resize replay
+
+| File | English default CER | English bicubic | German default CER | German bicubic |
+|---|---:|---:|---:|---:|
+| [F16](../tests/results/ocr-portfolio/granite16.json) | 591.09% | 74.01% | 73.24% | 52.40% |
+| [Q8_0](../tests/results/ocr-portfolio/granite8.json) | 592.08% | 74.01% | 73.24% | 253.76% |
+| [Q4_K](../tests/results/ocr-portfolio/granite4.json) | 426.86% | 58.54% | 258.57% | 70.04% |
+
+F16 reproduced the severe English failure. Quantization alone cannot
+explain it. With bicubic resizing, both F16 and Q8 repeated the English
+heading 33 times. The scorecards count occurrences of the opening three
+words in normalized text. The separate `repeat` field only checks stderr
+for a repetition warning and missed both loops. Keep this switch off by
+default. German Q8 regressed sharply, and every score exceeds 50% CER.
+
 ### Precision controls
 
 The [Q8 substitution study](../tests/results/ocr-portfolio/mixed.json)
@@ -417,6 +432,53 @@ H2OVL consistently omitted the middle of the receipt. Qari returned
 line segmentation and the original decoded outputs before spending the
 extra memory. None of these four substitutions demonstrated a substantial
 reading improvement.
+
+### Q4_K file contents and restoration
+
+The file suffix describes the overall recipe. The actual vision types
+explain why the Q4_K and Q8 stage results sometimes coincide and sometimes
+diverge. Counts below cover quantized tensors under the listed prefix.
+
+| Published Q4_K file | Prefix | Actual storage |
+|---|---|---|
+| Granite | `vis.` | 135 Q4_0 |
+| TrOCR | `enc.` | 60 Q4_0, 12 Q4_K, 1 Q8_0 |
+| Qari | `v.` | 128 Q8_0 |
+
+Granite's 1,152-wide rows cannot use 256-element K blocks. The
+[current quantizer](../tools/quantize.cpp) already protects `vis.` and
+`proj.` at Q8_0 for a Q4_K target. The measured file lacks that protection.
+Rebuild from the original high-precision file and inspect the resulting
+tensor types before comparing a new conversion.
+
+The [first restoration run](../tests/results/ocr-portfolio/restore4.json)
+matched Q8_0 and K types only. Its `all-vision` label refers to the prefix
+filter. It selected zero Granite tensors and only 13 of 73 for TrOCR.
+That partial TrOCR substitution still passed just 1/14 checks but changed
+two blank DBNet pipeline outputs into text with 34 and 345 edits,
+respectively. The [paired decodes](../tests/results/ocr-portfolio/paired4.json)
+also show that restoring all 128 Qari vision matrices recovered 6/6 stages
+while leaving the Arabic line at six edits. Full F16 made four.
+
+The [second run](../tests/results/ocr-portfolio/restore40.json) included
+Q4_0 and kept the original Q4_K decoder. The [paired outputs](../tests/results/ocr-portfolio/paired40.json)
+use the same 50-character line and 407-character receipt as the Q8 study.
+Extra storage is relative to the published Q4_K file, in decimal MB.
+
+| Model and restored group | Matrices | Extra MB | Strict checks before → after | Line edits | Receipt edits |
+|---|---:|---:|---|---|---|
+| TrOCR encoder | 73 | 30.7 | 1/14 → 14/14 | blank → 34 | blank → 345 |
+| Granite vision | 135 | 398.5 | 1/7 → 6/7 | 1 → 0 | 33 → 30 |
+| Granite vision and projector | 137 | 418.1 | 1/7 → 7/7 | 1 → 0 | 33 → 31 |
+
+With Granite vision alone restored, projector cosine rose from 0.189584
+to 0.941481. Restoring both projector matrices cleared the remaining
+threshold but cost one receipt edit relative to restoring vision alone.
+Full F16 made 27 receipt edits. The TrOCR pipeline recovered the same
+edit counts as F16, which were still poor. Test isolated line crops and
+detector recall separately before selecting a TrOCR recipe. These
+substitutions used original F16 weights. Casting the published low-bit
+tensors to F16 cannot recover the missing information.
 
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|

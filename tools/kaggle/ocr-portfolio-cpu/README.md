@@ -25,7 +25,8 @@ from the array when unavailable. The pages, legacy, upstream and Granite shards 
 | recoded / repaired | CJK code composition and TeleOCR retry / Pix2Struct input and decoder controls and German short line |
 | mixed | Restore selected original matrices in Q8 files, never publish the products |
 | paired | Compare Q8, the restored group and original F16 on two inputs each |
-| restore4 | Restore quantized encoder matrices from F16 in TrOCR, Qari and Granite Q4_K, then repeat stage and paired tests |
+| restore4 | Restore Q8_0 and K types within Q4_K files. This historical control misses the Q4_0 fallback and selects zero Granite tensors |
+| restore40 | Include Q4_0 for TrOCR and Granite. Also test the Granite projector together with the vision tower |
 | pages | Six fixed pages per model, four CPU threads, 1,024 generated tokens, 1,000 seconds per page |
 | legacy / upstream | PaddleOCR-VL 0.9 and 1.6 Q8 and Q4_K with default positions / interpolated positions. The latter adds 1.6 F16 for comparison with pages |
 | granite8 / granite4 / granite16 | Granite Vision Q8_0 / Q4_K / F16, nearest and bicubic on English and German prose. Keep transcripts private |
@@ -61,6 +62,8 @@ python collect.py legacy legacy.json --mode samples
 python collect.py upstream upstream.json --mode samples
 python collect.py restore4 restore4.json --mode controls
 python collect.py restore4 paired4.json --mode samples
+python collect.py restore40 restore40.json --mode controls
+python collect.py restore40 paired40.json --mode samples
 python collect.py mixed mixed.json --mode controls
 python collect.py english easyocr.json --mode easyocr
 python coverage.py

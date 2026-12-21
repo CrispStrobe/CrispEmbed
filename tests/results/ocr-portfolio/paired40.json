@@ -1,0 +1,90 @@
+{
+ "granite-vision-3.3-2b-q4_k": {
+  "q4/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 1
+  },
+  "all-vision/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "f16/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "q4/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 402,
+   "gold": 407,
+   "edits": 33
+  },
+  "all-vision/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 404,
+   "gold": 407,
+   "edits": 30
+  },
+  "f16/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 402,
+   "gold": 407,
+   "edits": 27
+  },
+  "all-image/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "all-image/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 404,
+   "gold": 407,
+   "edits": 31
+  }
+ },
+ "trocr-small-printed-q4_k": {
+  "q4/fox.png": {
+   "rc": 0,
+   "length": 0,
+   "gold": 50,
+   "edits": null
+  },
+  "all-vision/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 34
+  },
+  "f16/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 34
+  },
+  "q4/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 0,
+   "gold": 407,
+   "edits": null
+  },
+  "all-vision/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 130,
+   "gold": 407,
+   "edits": 345
+  },
+  "f16/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 130,
+   "gold": 407,
+   "edits": 345
+  }
+ }
+}

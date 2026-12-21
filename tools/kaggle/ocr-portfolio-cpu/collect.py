@@ -133,8 +133,18 @@ def samples(folder):
                 if "page" in r:
                     if r["page"] in results.get(path.stem, {}):
                         raise ValueError(f"duplicate page {path.stem}/{r['page']}")
-                    results.setdefault(path.stem, {})[r["page"]] = {
+                    page = {
                         k: v for k, v in r.items() if k not in ("error", "page", "model")}
+                    log = folder / f"{path.stem}-{Path(r['page']).name}.log"
+                    if log.is_file():
+                        transcript = log.read_text(encoding="utf-8").partition("\n---\n")[0]
+                        if len(transcript) != r["length"]:
+                            raise ValueError(f"mismatched transcript for {log.name}")
+                        words = transcript.split()
+                        if len(words) >= 3:
+                            page["opening_trigram_count"] = sum(
+                                words[i:i+3] == words[:3] for i in range(len(words) - 2))
+                    results.setdefault(path.stem, {})[r["page"]] = page
                 continue
             text = r["text"]
             truth = r["truth"]
@@ -191,6 +201,13 @@ def summarize(directory):
         if path.exists():
             types = json.loads(path.read_bytes())
             row["storage"] = dict(Counter(types.values()))
+            groups = {}
+            for key, dtype in types.items():
+                prefix = key.partition(".")[0]
+                if prefix in {"v", "vis", "enc", "proj", "vit", "qe"}:
+                    groups.setdefault(prefix, Counter())[dtype] += 1
+            if groups:
+                row["storage_by_prefix"] = groups
             row["selected"] = {k: v for k, v in types.items() if
                                re.search(r"(?:head|patch_embed|proj\.linear_\d|merger\.fc\d|embed_tokens|llm\.embed|output)\.weight$", k)}
         if "requires acceptance" in log or "restricted licence" in log:

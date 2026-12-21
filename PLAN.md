@@ -20,8 +20,13 @@ and Antiqua pages. Use a layout-aware oracle for forms and tables.
 The [precision controls](docs/ocr-portfolio-status.md#precision-controls)
 recovered strict Q8 stage parity on four archived inputs. Only Granite
 improved on the harder decoded examples, by one edit. Require independent
-decoded wins before spending the extra memory. Keep the alias choices
-and published files unchanged while running the Q4_K controls.
+decoded wins before spending the extra memory. The [Q4_K controls](docs/ocr-portfolio-status.md#q4_k-file-contents-and-restoration)
+found Q4_0 fallback in 135 Granite and 60 TrOCR matrices. Restoring the
+TrOCR encoder recovered two blank outputs and all 14 checks. Granite
+vision and projector restoration reached 7/7, but vision alone made one
+fewer receipt error. Compare a fresh conversion with the current Q8
+vision floor and the restored variants on independent crops. Granite
+F16 still failed on full pages. Resolve image packing before promotion.
 
 The [model-by-model report](docs/ocr-portfolio-status.md) links the
 [scorecards](tests/results/ocr-portfolio/) and [replay instructions](tools/kaggle/ocr-portfolio-cpu/README.md).

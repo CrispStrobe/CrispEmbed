@@ -9,6 +9,19 @@ import collect
 
 
 class TestReduction(unittest.TestCase):
+    def test_repeated_heading_without_stderr_warning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "model.jsonl").write_text(json.dumps(dict(page="p.png", length=11, repeat=False)))
+            log = root / "model-p.png.log"
+            log.write_text("a b c a b c\n---\nlog")
+            page = collect.samples(root)["model"]["p.png"]
+            self.assertEqual(page["opening_trigram_count"], 2)
+            self.assertFalse(page["repeat"])
+            log.write_text("old\n---\nlog")
+            with self.assertRaises(ValueError):
+                collect.samples(root)
+
     def test_page_worker_precedes_matching_stage_probe(self):
         with patch.dict(os.environ):
             import portfolio

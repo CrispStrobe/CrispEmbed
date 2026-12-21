@@ -484,7 +484,8 @@ def line_cases(name, scratch):
     return bake or conv
 
 
-Q4_CONTROL = SHARD == "restore4"
+INCLUDE_Q40 = SHARD == "restore40"
+Q4_CONTROL = SHARD == "restore4" or INCLUDE_Q40
 if Q4_CONTROL:
     SHARD = "paired"
 if SHARD in ("mixed", "paired"):
@@ -493,6 +494,8 @@ if SHARD in ("mixed", "paired"):
              "h2ovl-mississippi-2b-q8_0"]
     if Q4_CONTROL:
         CASES = [n.replace("q8_0", "q4_k") for n in CASES if not n.startswith("h2ovl")]
+        if INCLUDE_Q40:
+            CASES = [n for n in CASES if not n.startswith("qari")]
 
 
 def paired(name, scratch, variants):
@@ -561,8 +564,12 @@ def mixed(name, scratch):
     settings = next(v for k, v in patterns.items() if name.startswith(k))
     summary = {}
     types = ("Q8_0", "Q4_K", "Q6_K", "Q5_K") if Q4_CONTROL else ("Q8_0",)
+    if INCLUDE_Q40:
+        types += ("Q4_0",)
     for label, pattern in settings.items():
-        if SHARD == "paired" and label != ("attention" if name.startswith("h2ovl") else "all-vision"):
+        if INCLUDE_Q40 and label == "all-image":
+            pass
+        elif SHARD == "paired" and label != ("attention" if name.startswith("h2ovl") else "all-vision"):
             continue
         writer = gguf.GGUFWriter(output, arch=reader.fields["general.architecture"].contents())
         for field in reader.fields.values():
@@ -596,7 +603,8 @@ def mixed(name, scratch):
         summary[label] = dict(tensors=replaced, rc=rc, bytes_added=output.stat().st_size - Path(base).stat().st_size)
         (OUT / (name + ".json")).write_text(json.dumps(summary))
         if SHARD == "paired":
-            paired(name, scratch, {quant[:2]: base, label: output, "f16": full})
+            variants = {label: output} if label == "all-image" else {quant[:2]: base, label: output, "f16": full}
+            paired(name, scratch, variants)
     return int(not summary)
 
 
