@@ -2316,7 +2316,7 @@ static int cli_main(int argc, char ** argv) {
             return 1;
         }
         int w, h, ch;
-        unsigned char * data = stbi_load(pix2struct_path.c_str(), &w, &h, &ch, 0);
+        unsigned char * data = stbi_load(pix2struct_path.c_str(), &w, &h, &ch, STBI_rgb);
         if (!data) {
             fprintf(stderr, "error: cannot load %s\n", pix2struct_path.c_str());
             crispembed_pix2struct_free(p2s);
