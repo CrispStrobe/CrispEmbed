@@ -1,0 +1,17 @@
+{
+ "commit": "d70cdc3dc1019d5fb268b092b2ba6b45e4ba989f",
+ "results": {
+  "internvl2-2b-q4k": {
+   "file": "internvl2.5-2b-q4_k-vis-f16.gguf",
+   "url": "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/cb71d28e4f57b22468506ff99e11b5193b17891e/internvl2.5-2b-q4_k-vis-f16.gguf",
+   "rc": 0,
+   "downloaded": true,
+   "output": "The quick brown fox jumps over the lazy dog. 12345",
+   "grid": false,
+   "chat": true,
+   "sha256": "693c9748317534062dacc41e5b463eb5ad68e27b47ca88dab3218d8dc69cb2bb",
+   "pin_match": true,
+   "offline_identical": true
+  }
+ }
+}

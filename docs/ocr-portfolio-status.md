@@ -52,6 +52,14 @@ offline repeats returned identical stdout, including all fox text and
 digits. Unlimited retained the expected coordinate markup. The Paddle
 URLs now use fixed revisions with the same hashes.
 
+The follow-up [Granite](../tests/results/ocr-portfolio/registry-granite.json)
+and [InternVL](../tests/results/ocr-portfolio/registry-internvl.json) runs
+verified all three new downloads and reproduced each output offline.
+Both Granite files used the grid and returned the same document markup.
+Their visible text matched after removing the wrapper and collapsing
+whitespace. InternVL Q4_K used the 2.5 chat template and matched the raw
+sentence. All five digits and punctuation matched in every case.
+
 ## Additional six-page CPU results
 
 The [supplement](../tests/results/ocr-portfolio/pages.json) uses the same

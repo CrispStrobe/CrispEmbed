@@ -8,10 +8,31 @@ import subprocess as sp
 import sys
 import tempfile
 
-REV = "5844a5e6de3f99cda93fdbbfdf2c30c8c274ec1e"
-ALIASES = "internvl2-2b internvl2-2b-f16 paddleocr-vl unlimited-ocr2-q8_0-experimental"
+REV = "6ae273a11b15d2874d7d30bb9d88eeab36606816"
+ALIASES = "granite-vision granite-vision-q4k internvl2-2b-q4k"
 ROOT = Path("/tmp/ocr-cli")
 OUT = Path("/kaggle/working/registry.json")
+
+
+def check_results(results):
+    """Check visible text separately from download and offline reproducibility."""
+    assert results
+    for alias, row in results.items():
+        assert row.get("pin_match") and row.get("offline_identical"), alias
+        text = row["output"]
+        if alias.startswith("granite-vision"):
+            assert row["grid"], alias
+            doc = re.fullmatch(r"<doc>(.*)</doc>", text, re.DOTALL)
+            if doc:
+                text = doc[1]
+            text = " ".join(text.split())
+        elif alias.startswith("internvl2-2b"):
+            assert row["chat"], alias
+        elif alias == "unlimited-ocr2-q8_0-experimental":
+            block = re.fullmatch(r"<PAGE><BLOCK>text\[\d+, \d+, \d+, \d+\]<FORK>(.*)", text)
+            assert block, alias
+            text = block[1]
+        assert text == "The quick brown fox jumps over the lazy dog. 12345", (alias, text)
 
 
 def main():
@@ -61,7 +82,7 @@ def main():
                 print(re.sub(r"https?://\S+", "URL", p.stderr[-500:]), flush=True)
             print(alias, p.returncode, row.get("offline_identical"), flush=True)
             OUT.write_text(json.dumps(dict(commit=REV, results=results), indent=1) + "\n")
-    assert all(r.get("offline_identical") for r in results.values())
+    check_results(results)
 
 
 if __name__ == "__main__":

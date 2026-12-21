@@ -142,8 +142,9 @@ place without extracting weight files or uploading references.
 Set `REV` to a public CrispEmbed commit and `ALIASES` to a space-separated
 list in a private copy of `registry_smoke.py`. Run with Internet enabled.
 Each alias gets an empty cache. The script checks the CLI listing, download,
-SHA-256 pin and byte-for-byte repeat of the fox output offline. Inspect
-`registry.json` separately for OCR accuracy. Identical runs can both be wrong.
+SHA-256 pin and identical fox output offline. It separately checks the
+visible sentence and five digits, allowing Granite document tags, variable whitespace and
+Unlimited OCR 2 coordinate markup. Retain the raw `registry.json` output.
 
 For an offline handoff to a publisher, `prepare_precision.py` runs the same
 conversion as `tools/ci-heavy/ocr_precision_publish.py`. Set `MODEL` to
