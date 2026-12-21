@@ -141,20 +141,7 @@ def compare(case, original, scratch, log):
                 original_border_only=hf.score(case, gold, presentation_only=True))
 
 
-def main():
-    for key in ("HF_TOKEN", "HF_TOKEN_2", "GH_TOKEN", "GITHUB_TOKEN"):
-        os.environ.pop(key, None)
-    WORK.mkdir(exist_ok=True, parents=True)
-    OUT.mkdir(exist_ok=True, parents=True)
-    _, gold = hf.validate_inputs()
-    if os.environ.get("OVIS_CAPTURE_PREFILL") == "1":
-        contract, gold = hf.validate_inputs()
-        hf.capture(contract, gold, OUT / "ovisocr3-markdown-hf-smoke", audit=audit_prefill)
-        return
-    run("original", PY, __file__, OVIS_CAPTURE_PREFILL="1")
-    original = OUT / "ovisocr3-markdown-hf-smoke"
-    if digest(original / "rendered-prompt.txt") != "890d3930713435978f292f4198aaa3ecc624dc80992647c5116fb10886633631":
-        raise ValueError("Original prompt drift")
+def build_native(target):
     # Verify the reviewed export. This run measures the current source independently.
     producer = json.loads(quality.NATIVE_MODEL_RECEIPT.read_text())["producer"]
     if quality.policy._canonical_sha256(producer) != quality.NATIVE_MODEL_PRODUCER_SHA256:
@@ -170,8 +157,26 @@ def main():
         raise ValueError("F16 bytes differ")
     run("configure", "cmake", "-S", ROOT, "-B", BUILD, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
         "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF", "-DGGML_BLAS=OFF", "-DCRISPEMBED_BUILD_SHARED=OFF")
-    run("build", "cmake", "--build", BUILD, "--target", "test-ovisocr3-markdown", "--parallel", "3")
+    run("build", "cmake", "--build", BUILD, "--target", target, "--parallel", "3")
     env = quality.native_environment(quality.vision_env.reviewed_selection(producer))
+    return model, env
+
+
+def main():
+    for key in ("HF_TOKEN", "HF_TOKEN_2", "GH_TOKEN", "GITHUB_TOKEN"):
+        os.environ.pop(key, None)
+    WORK.mkdir(exist_ok=True, parents=True)
+    OUT.mkdir(exist_ok=True, parents=True)
+    _, gold = hf.validate_inputs()
+    if os.environ.get("OVIS_CAPTURE_PREFILL") == "1":
+        contract, gold = hf.validate_inputs()
+        hf.capture(contract, gold, OUT / "ovisocr3-markdown-hf-smoke", audit=audit_prefill)
+        return
+    run("original", PY, __file__, OVIS_CAPTURE_PREFILL="1")
+    original = OUT / "ovisocr3-markdown-hf-smoke"
+    if digest(original / "rendered-prompt.txt") != "890d3930713435978f292f4198aaa3ecc624dc80992647c5116fb10886633631":
+        raise ValueError("Original prompt drift")
+    model, env = build_native("test-ovisocr3-markdown")
     report = {}
     for case in gold["cases"]:
         key = case["id"]

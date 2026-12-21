@@ -174,6 +174,10 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     }
     qwen35_ocr::image_inputs image;
     qwen35_ocr::image_config limits = c.tokenizer.image_limits();
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_4K
+    if (!c.tokenizer.is_ovisocr3()) return c.fail("4K experiment expects OvisOCR3");
+    limits.fit_patches = 4096;
+#endif
     // OvisOCR2: the reference processor resizes up to 2880x2880; native
     // vision is qualified only up to its patch bound. Over it, run the
     // processor's smart-resize at the bound (a measured fit, reported here)
@@ -193,9 +197,13 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     }
     if (!qwen35_ocr::preprocess_rgb(pixels, h, w, limits, image))
         return c.fail(patch_bound_message(w, h, limits).c_str());
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_4K
+    if (image.patches.size() > size_t(4096) * 1536) return c.fail("4K test patch limit exceeded");
+#else
     // Ovis2 large-image gates must not extend the distinct Ovis3 profile.
     if (c.tokenizer.is_ovisocr3() && image.patches.size() > size_t(1024) * 1536)
         return c.fail("OvisOCR3 image exceeds the 1024-patch qualification bound");
+#endif
     stage.next(profile_event::prompt);
     std::vector<int> ids, modalities;
     std::string rendered;
@@ -304,7 +312,7 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
         if (current.logits.size() != 248320 ||
             !std::all_of(current.logits.begin(), current.logits.end(), [](float x) { return std::isfinite(x); }))
             return c.fail("nonfinite or missing vocabulary scores");
-#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+#if defined(CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT) && !defined(CRISPEMBED_OVISOCR3_AUDIT_4K)
         if (!trace("logits.bin", current.logits, step ? "ab" : "wb")) return c.fail("Markdown logits capture failed");
 #endif
         if (c.logit_observer)
