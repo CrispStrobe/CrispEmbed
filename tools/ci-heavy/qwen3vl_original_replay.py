@@ -16,6 +16,13 @@ REV = "89644892e4d85e24eaac8bacfd4f463576704203"
 PIN = "acb20ce2bc93007925ef5369e69b36441ca551b2"
 IMAGE = "tests/regression/images/fox.png"
 REF = OUT / "qwen3vl-fox.gguf"
+REPO, STEM = "cstr/qwen3-vl-2b-crispembed-gguf", "qwen3-vl-2b"
+if "--firered" in sys.argv:
+    SOURCE = "FireRedTeam/FireRed-OCR"
+    REV = "7bf5e9d91d3bb6bf91a3b6bc66d163096b696e50"
+    PIN = "6b24bd0aeca967ba886df8ce9557e9ceabffc7fa"
+    REPO, STEM = "cstr/firered-ocr-crispembed-GGUF", "firered-ocr"
+    REF = OUT / "firered-fox.gguf"
 
 
 def bake():
@@ -28,6 +35,16 @@ def bake():
     model = Qwen3VLForConditionalGeneration.from_pretrained(
         SOURCE, revision=REV, dtype=torch.float32, attn_implementation="eager").eval()
     messages = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": "Read this text."}]}]
+    if STEM == "firered-ocr":
+        import ast
+        import urllib.request
+        url = ("https://raw.githubusercontent.com/FireRedTeam/FireRed-OCR/"
+               "9a368c297c8e54ab3c4c66f403a5d3b4e792552c/conv_for_infer.py")
+        with urllib.request.urlopen(url, timeout=30) as response:
+            tree = ast.parse(response.read())
+        messages[0]["content"][1]["text"] = next(
+            ast.literal_eval(n.value) for n in ast.walk(tree)
+            if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "PROMPT")
     prompt = proc.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = proc(images=[Image.open(IMAGE).convert("RGB")], text=prompt, return_tensors="pt")
     ids = inputs.input_ids[0]
@@ -73,7 +90,7 @@ def bake():
 
 
 def replay():
-    sp.check_call([sys.executable, __file__, "bake"])
+    sp.check_call([sys.executable, __file__, "bake", *sys.argv[1:]])
     gold = json.loads((OUT / "python.json").read_text())
     sp.check_call(["cmake", "-B", "build", "-DCMAKE_BUILD_TYPE=Release",
                    "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF"])
@@ -81,7 +98,7 @@ def replay():
     rows = {}
     for q in ["f16", "q8_0", "q4_k"]:
         cache = tempfile.TemporaryDirectory(dir=os.environ["HEAVY_SCRATCH"])
-        weights = hf_hub_download("cstr/qwen3-vl-2b-crispembed-gguf", f"qwen3-vl-2b-{q}.gguf", revision=PIN, cache_dir=cache.name)
+        weights = hf_hub_download(REPO, f"{STEM}-{q}.gguf", revision=PIN, cache_dir=cache.name)
         proc = sp.run(["build/test-qwen2vl-diff", weights, REF, IMAGE, "--generate-native"],
                       env=dict(os.environ, CRISPEMBED_GRID=",".join(map(str, gold["grid"]))),
                       stdout=sp.PIPE, stderr=sp.STDOUT, text=True, errors="replace", timeout=900)
@@ -97,7 +114,7 @@ def replay():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["bake"]:
+    if sys.argv[1:2] == ["bake"]:
         bake()
     else:
         replay()
