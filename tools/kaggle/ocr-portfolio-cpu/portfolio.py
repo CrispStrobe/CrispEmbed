@@ -84,6 +84,15 @@ if SHARD == "precision":
     CASES = list(PROBES)
 elif SHARD == "pages":
     CASES = list(PANEL)
+elif SHARD == "recheck":
+    REV = "c955dcdfdceb1915b237cb6dcf0b3a08dcbd2411"
+    CASES = ["tesseract-lstm", "tesseract-lstm-deu", "transcoda", "posformer", "posformer-live",
+             "got-ocr2", "parseq", "hmer-live", "ppformulanet-l-q4-live", "ppocrv6-tiny",
+             "ppocrv6-small", "ppocrv6-medium", "jina-ocr-v1"]
+    CASES += [n for n in PROBES if n.startswith(("got-ocr2-", "PP-OCRv6_"))]
+
+# Leave empty unless the operator has accepted the specific terms for this replay.
+ACCEPTED = {}
 
 
 def pages(name, scratch):
@@ -131,7 +140,11 @@ def precision(name, scratch):
     from huggingface_hub import hf_hub_download
     p = PROBES[name]
     repo, rev = p["repo"], p["revision"]
-    ref = hf_hub_download(repo, p["reference"], revision=rev, cache_dir=scratch)
+    filename = p["reference"]
+    if SHARD == "recheck" and p["target"] == "test-ppocrv6-rec":
+        filename = "references/" + filename.replace("-ref.gguf", "-ref-current.gguf")
+    print("Reference", repo, rev, filename, flush=True)
+    ref = hf_hub_download(repo, filename, revision=rev, cache_dir=scratch)
     repo, rev = p["weights"] or (repo, rev)
     weights = hf_hub_download(repo, p["file"], revision=rev, cache_dir=scratch)
     types = {x.name: x.tensor_type.name for x in gguf.GGUFReader(weights).tensors}
@@ -152,14 +165,25 @@ def precision(name, scratch):
 
 
 def worker(name, scratch):
-    if SHARD == "precision":
+    if name in ACCEPTED:
+        load_flags = {"tongyi-qianwen-research": "CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE",
+                      "cc-by-nc-4.0": "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE",
+                      "cc-by-nc-sa-3.0": "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE"}
+        os.environ[load_flags[ACCEPTED[name]]] = "1"
+    if name in PROBES:
         return precision(name, scratch)
     if SHARD == "pages":
         return pages(name, scratch)
     import gguf
     sys.path.insert(0, str(ROOT / "tests/regression"))
     import run_one as runner
-    entry = runner.find_model(runner.load_manifest(runner.DEFAULT_MANIFEST), name)
+    manifest = runner.load_manifest(runner.DEFAULT_MANIFEST)
+    if name == "jina-ocr-v1":
+        manifest["models"].append(dict(name=name, sample="tests/regression/images/fox.png",
+            gguf=dict(repo="cstr/jina-ocr-v1-GGUF", file="jina-ocr-v1-q8_0.gguf",
+                      revision="b27a3836fdab18dd3f1c51e1d41a5038b406a000"),
+            expected_text="The quick brown fox jumps over the lazy dog. 12345"))
+    entry = runner.find_model(manifest, name)
     data = {"entry": entry, "revision": REV}
     path = OUT / (name + ".json")
 
@@ -207,8 +231,7 @@ def worker(name, scratch):
 
     runner.hf_download, runner.run_ocr, runner.run_diff = audit, decode, compare
     save()
-    return runner.regression_for(name, runner.load_manifest(runner.DEFAULT_MANIFEST),
-                                 Path(scratch), False)
+    return runner.regression_for(name, manifest, Path(scratch), False)
 
 
 def main():
@@ -231,6 +254,8 @@ def main():
         targets = {PROBES[x]["target"] for x in CASES}
     elif SHARD == "pages":
         targets = set()
+    elif SHARD == "recheck":
+        targets.update(PROBES[n]["target"] for n in CASES if n in PROBES)
     else:
         assert set(CASES) <= {x["name"] for x in entries}
     with h.build_heartbeat("build"):

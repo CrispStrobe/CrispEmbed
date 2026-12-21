@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import subprocess as sp
+import sys
 
 import gguf
 from huggingface_hub import hf_hub_download
@@ -36,6 +37,12 @@ def bake():
         def tap(module, args, output, key=name):
             captures[key] = output.detach()
         hooks.append(module.register_forward_hook(tap))
+    vision = model.model.vision_model
+    for i, block in enumerate([vision.embeddings, *vision.encoder.layers]):
+        def tap_layer(module, args, output, key=f"block{i}"):
+            hidden = output[0] if isinstance(output, tuple) else output
+            captures[key] = hidden[:1].detach().clone()
+        hooks.append(block.register_forward_hook(tap_layer))
     logits = model(**batch).logits[0, -1]
     for hook in hooks:
         hook.remove()
@@ -81,6 +88,38 @@ def build():
         assert code.count(anchor) == 1, anchor
         replacement = anchor + extra if extra else '        fprintf(stderr, "NEXT %d\\n", best_id);\n' + anchor
         code = code.replace(anchor, replacement)
+    anchor = "    for (int li = 0; li < ctx->vis_layers; li++) {"
+    assert code.count(anchor) == 1
+    code = code.replace(anchor, "    std::vector<ggml_tensor *> probes;\n" + anchor)
+    anchor = "        x = ggml_add(g_ctx, residual, x);\n    }\n\n    // Post-layernorm"
+    assert code.count(anchor) == 1
+    code = code.replace(anchor, anchor.replace("\n    }", """
+        ggml_set_output(x);
+        probes.push_back(x);
+    }"""))
+    anchor = "    *out_tokens = T;"
+    assert code.count(anchor) == 1
+    code = code.replace(anchor, anchor + r"""
+    static bool first_tile = true;
+    if (first_tile) {
+        first_tile = false;
+        crispembed_diff::Ref gold;
+        if (!gold.load(getenv("TILED_REF"))) std::abort();
+        for (int i = 0; i <= (int)probes.size(); ++i) {
+            if (i) ggml_backend_tensor_get(probes[i-1], patch_embed.data(), 0, patch_embed.size()*sizeof(float));
+            auto r = gold.compare("block" + std::to_string(i) + "_0", patch_embed.data(), patch_embed.size(), D);
+            fprintf(stderr, "TAP block%d %d %.9g %.9g\n", i, int(r.found), r.cos_min, r.max_abs);
+        }
+    }""")
+    anchor = "        sd_vision_forward(ctx, prep.images[i].data(),"
+    assert code.count(anchor) == 1
+    code = code.replace(anchor, """
+        if (getenv("INJECT_PIXELS")) {
+            auto pixels = reference.get_f32("pixels_" + std::to_string(i));
+            if (!pixels.first || pixels.second != prep.images[i].size()) std::abort();
+            std::copy_n(pixels.first, pixels.second, prep.images[i].data());
+        }
+""" + anchor)
     try:
         source.write_text(code)
         sp.check_call(["cmake", "-B", "build", "-DCMAKE_BUILD_TYPE=Release",
@@ -95,11 +134,22 @@ def main():
     gold = bake()
     build()
     results = {}
-    for q in ["f16", "q8_0", "q4_k"]:
-        model = hf_hub_download("cstr/smoldocling-GGUF", f"smoldocling-{q}.gguf", revision=WEIGHTS)
+    full = WORK / "model-f32.gguf"
+    snapshot = Path(hf_hub_download(MODEL, "config.json", revision=REV)).parent
+    sp.check_call([sys.executable, "models/convert-smoldocling-to-gguf.py", "--model", snapshot,
+                   "--output", full, "--dtype", "f32"])
+    for q in ["f16", "f16-pillow", "f16-inject", "f32-inject", "f32-pillow", "q8_0-pillow", "q4_k-pillow"]:
+        dtype = q.split("-")[0]
+        model = full if dtype == "f32" else hf_hub_download(
+            "cstr/smoldocling-GGUF", f"smoldocling-{dtype}.gguf", revision=WEIGHTS)
+        env = dict(os.environ)
+        if q.endswith("-inject"):
+            env["INJECT_PIXELS"] = "1"
+        if q.endswith("-pillow"):
+            env["CRISPEMBED_SMOLDOCLING_PILLOW"] = "1"
         ids = WORK / f"{q}.ids"
         proc = sp.run(["build/crispembed", "-m", model, "--ocr", IMAGE, "--ocr-max-tokens", "128"],
-                      env=dict(os.environ, TILED_REF=str(OUT / "tiled.gguf"), SMOLDOCLING_DEBUG_PROMPT=str(ids)),
+                      env=dict(env, TILED_REF=str(OUT / "tiled.gguf"), SMOLDOCLING_DEBUG_PROMPT=str(ids)),
                       capture_output=True, text=True, errors="replace", timeout=600)
         (OUT / f"{q}.log").write_text(proc.stderr)
         taps = {k: [int(f), float(c), float(m)] for k, f, c, m in
@@ -111,7 +161,7 @@ def main():
         (OUT / "native.json").write_text(json.dumps(results, indent=1))
     for row in results.values():
         assert row["rc"] == 0 and row["tokens"] and row["prompt_match"]
-        assert len(row["taps"]) == 3 * gold["tiles"] + 1 and all(t[0] for t in row["taps"].values())
+        assert len(row["taps"]) == 3 * gold["tiles"] + 14 and all(t[0] for t in row["taps"].values())
 
 
 if __name__ == "__main__":

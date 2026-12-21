@@ -1036,10 +1036,49 @@ static inline float sd_lanczos3(float x) {
     return 3.0f * sinf(a) * sinf(a / 3.0f) / (a * a);
 }
 
+// Pillow processes an 8-bit RGB image. Round and saturate after each
+// separable pass, including the intermediate page and global view.
+static void sd_resample_u8_x(const float * src, int sw, int sh, float * dst, int dw) {
+    constexpr int unit = 1 << 22;
+    const double scale = double(sw) / dw;
+    const double filter = std::max(1.0, scale);
+    auto sinc = [](double x) {
+        if (x == 0) return 1.0;
+        x *= 3.14159265358979323846;
+        return std::sin(x) / x;
+    };
+    std::vector<double> raw;
+    std::vector<int> coeff;
+    for (int x = 0; x < dw; ++x) {
+        const double center = (x + 0.5) * scale;
+        const int lo = std::max(0, int(center - 3 * filter + 0.5));
+        const int hi = std::min(sw, int(center + 3 * filter + 0.5));
+        raw.clear();
+        coeff.clear();
+        double sum = 0;
+        for (int j = lo; j < hi; ++j) {
+            double d = (j - center + 0.5) / filter;
+            double w = std::abs(d) < 3.0 ? sinc(d) * sinc(d / 3.0) : 0;
+            raw.push_back(w);
+            sum += w;
+        }
+        for (double w : raw) coeff.push_back(int(std::round(w / sum * unit)));
+        for (int y = 0; y < sh; ++y) {
+            int64_t value = unit / 2;
+            for (int j = lo; j < hi; ++j) value += int64_t(src[size_t(y) * sw + j]) * coeff[j - lo];
+            dst[size_t(y) * dw + x] = float(std::max<int64_t>(0, std::min<int64_t>(255, value / unit)));
+        }
+    }
+}
+
 // One separable resampling pass along x for a single channel plane.
 // Lanczos-3 with support widened by the scale factor on downscale (the
 // convention of the reference pipeline's image library).
 static void sd_resample_pass_x(const float * src, int sw, int sh, float * dst, int dw) {
+    if (core_env::on("CRISPEMBED_SMOLDOCLING_PILLOW")) {
+        sd_resample_u8_x(src, sw, sh, dst, dw);
+        return;
+    }
     float scale = (float)sw / dw;
     float fscale = scale > 1.0f ? scale : 1.0f;
     float support = 3.0f * fscale;
