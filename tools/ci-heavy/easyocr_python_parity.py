@@ -139,6 +139,14 @@ def main():
     REPORT["cv2_hal"] = [ln.strip() for ln in cv2.getBuildInformation().splitlines() if "HAL" in ln or "IPP" in ln]
     b = build()
     dbnet, recs, md = fetch_models()
+    if MODEL == "latin_g2":
+        import easyocr
+        reader = easyocr.Reader(["en", "de"], gpu=False, detector=False, quantize=False,
+                                model_storage_directory=str(md), verbose=False)
+        alphabet = "".join(sorted(set(reader.character).intersection(reader.lang_char)))
+        assert 0 < len(alphabet) < len(reader.character)
+        ARMS["languages"] = {"CRISPEMBED_EASYOCR_ALLOWLIST": alphabet}
+        del reader
     v = REPORT["verdict"]
 
     # 1. Native manifests per arm.
@@ -183,6 +191,8 @@ def main():
         "default": {},
         "default-nocleanup": {"CRISPEMBED_EASYOCR_CLEANUP": "0"},
     }
+    if "languages" in ARMS:
+        page_arms["languages"] = ARMS["languages"]
     for img in PAGES:
         for arm, env in page_arms.items():
             r = sh([b / "crispembed", "-t", "4", "--json", "-m", rec, "--ocr-pipeline", img, "--ocr-engine", "easyocr",
