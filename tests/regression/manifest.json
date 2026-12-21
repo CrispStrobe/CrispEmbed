@@ -177,7 +177,7 @@
         "approx_size_mb": 700
       },
       "sample": "tests/regression/images/fox.png",
-      "expected_text": "The quick brown fox jumps over the lazy dog.",
+      "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "match": {
         "max_cer": 0.12
       },
@@ -1034,7 +1034,7 @@
       "engine": "hmer",
       "gguf": {"repo": "cstr/hmer-handwritten-math-gguf", "file": "hmer-hw-q4_k.gguf", "revision": "main"},
       "sample": "tests/regression/images/formula_quadratic.png",
-      "expected_text": null,
+      "expected_text": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
       "match": {"max_cer": 0.20}
     },
     {
@@ -1042,7 +1042,7 @@
       "engine": "posformer",
       "gguf": {"repo": "cstr/posformer-hw-GGUF", "file": "posformer-hw-q4_k.gguf", "revision": "main"},
       "sample": "tests/regression/images/formula_quadratic.png",
-      "expected_text": null,
+      "expected_text": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
       "match": {"max_cer": 0.20}
     },
     {
@@ -1050,7 +1050,7 @@
       "engine": "ppformulanet-l",
       "gguf": {"repo": "cstr/ppformulanet-l-GGUF", "file": "ppformulanet-l-q4_k.gguf", "revision": "main"},
       "sample": "tests/regression/images/formula_quadratic.png",
-      "expected_text": null,
+      "expected_text": "\\begin{array} { r } { { \\pmb { \\mathscr { x } } } = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c \\, } } { 2 a } } \\end{array}",
       "match": {"max_cer": 0.20}
     },
     {
@@ -1143,14 +1143,20 @@
     {
       "name": "parseq",
       "engine": "parseq",
-      "_comment": "Scene-text recognizer smoke. Quality is unscored until a line-crop fixture and transcription are added.",
+      "_comment": "Detect individual words before scene-text recognition.",
       "gguf": {
         "repo": "cstr/parseq-GGUF",
         "file": "parseq-tiny-q8_0.gguf",
         "revision": "main"
       },
+      "pipeline_engine": "parseq",
+      "detector": {
+        "repo": "cstr/dbnet-ic15-GGUF",
+        "file": "dbnet-ic15-f16.gguf",
+        "revision": "980de5fa2523c5b8257fca82f51a5b5de13c9716"
+      },
       "sample": "tests/regression/images/fox.png",
-      "expected_text": null,
+      "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "match": {
         "max_cer": 0.1
       }

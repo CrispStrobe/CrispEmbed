@@ -80,9 +80,17 @@ class TestManifest(unittest.TestCase):
         self.assertEqual(clean({"transcript_format": "doctags"}, "<text>fox</text>" * 2), "foxfox")
 
     def test_empty_smoke_is_a_failure(self):
+        run_one.find_model(self.m, "parseq")["expected_text"] = None
         with patch.object(run_one, "hf_download", return_value=Path("dummy")), \
                 patch.object(run_one, "run_ocr", return_value="   "):
             self.assertEqual(run_one.regression_for("parseq", self.m, HERE), 1)
+
+    def test_numeric_suffix_is_scored(self):
+        for name in ("paddleocr-vl", "parseq"):
+            entry = run_one.find_model(self.m, name)
+            expected = entry["expected_text"]
+            self.assertTrue(expected.endswith(" 12345"))
+            self.assertGreater(run_one.char_error_rate(expected, expected[:-6]), entry["match"]["max_cer"])
 
     def test_top_level(self):
         self.assertIn("version", self.m)
