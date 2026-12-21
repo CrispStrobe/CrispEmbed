@@ -79,6 +79,17 @@ The Markdown executable is test-only. Full document qualification remains open.
   maximum pixel error from 2 to 0. The legacy tokenizer added two unwanted
   spaces before User and OCR. The 55-tensor reference was captured, but
   the published GGUF lacks the source revision required for stage checks.
+  The [source-bound rerun](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50731297668)
+  retained that Q8_0 decode control and rebuilt F32 from the original
+  checkpoint. With `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1`,
+  `CRISPEMBED_PADDLEOCR_VL_PREPROC=1`, `CRISPEMBED_PADDLEOCR_VL_EXACT_OPS=1`
+  and `CRISPEMBED_PADDLEOCR_VL_NO_DUMMY_PREFIX=1`, both matched all
+  477,456 pixel values, prompt IDs, output IDs, text and EOS. Explicit
+  prefix metadata takes precedence. F32 passed 34 of 54 stage checks.
+  The 20 strict absolute failures started at vision layer 26 (0.015549).
+  The final logits passed (maximum error 0.00001860, same argmax).
+  Keep these options experimental. They apply to the original 0.9B
+  release and leave the 1.8 recommendation unchanged.
 
 ### Follow-up on the same device
 

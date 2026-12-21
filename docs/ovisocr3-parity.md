@@ -36,6 +36,19 @@ the same calculation gives 1,872 minimum, 14,628 median, 32,292 maximum.
 Zero pages fit. This is a geometry calculation from annotations. No OCR
 was run on those pages.
 
+The upstream pixel ceiling is a maximum, not a required input size.
+The Space paper rounds to 1,696 by 2,208 pixels, or 3.74 megapixels.
+A 4,194,304-pixel ceiling (16,384 patches) would preserve the reference
+geometry of 1,430 of the 1,651 pages. That leaves a separate context
+constraint. At four patches per visual token, the paper alone consumes
+3,657 of 4,096 current context slots before prompt text and completion.
+Increasing only the image limit would still truncate long outputs.
+
+A smaller budget may work for a particular document. Compare multiple
+resolutions on the same input with a fixed prompt and generation cap.
+Check completeness and accuracy against independent annotations. Matching
+the full-resolution transcript alone cannot prove that it is correct.
+
 [OmniDocBench](https://github.com/opendatalab/OmniDocBench#evaluation)
 averages text edit similarity, table TEDS and formula CDM for its overall
 score. Reading order is reported separately. Our column-order CER counts
