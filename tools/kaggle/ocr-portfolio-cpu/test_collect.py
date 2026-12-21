@@ -9,6 +9,19 @@ import collect
 
 
 class TestReduction(unittest.TestCase):
+    def test_invoice_separators_preserve_numbers_and_hyphens(self):
+        from layout import table_text, digits
+        text = "| 2026-0417 | Fine-grain | |---|:---:| | -12,30 | 4 |"
+        self.assertEqual(table_text(text), "2026-0417 Fine-grain -12,30 4")
+        self.assertEqual(digits(text), "2026041712304")
+
+    def test_incomplete_upstream(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "internvl2-fresh-compare.json").write_text('{"status":"failed_or_incomplete"}')
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                collect.internvl(root)
+
     def test_repeated_heading_without_stderr_warning(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

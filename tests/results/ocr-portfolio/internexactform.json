@@ -1,0 +1,21 @@
+{
+ "internvl2.5-2b-f16-chat-pil-greedy-erf-full": {
+  "real_en-form-economic-journal-67.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 309.61,
+   "code": 0,
+   "length": 2233,
+   "truth_length": 2178,
+   "cer": 0.0440771349862259,
+   "repeat": false,
+   "expected_words": 400,
+   "found_words": 404,
+   "matched_words": 390,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ }
+}

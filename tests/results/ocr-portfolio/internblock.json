@@ -1,0 +1,106 @@
+{
+ "internvl2.5-2b-q4_k-chat-pil-block": {
+  "de_prose.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 154.38,
+   "code": 0,
+   "length": 799,
+   "truth_length": 811,
+   "cer": 0.05795314426633785,
+   "repeat": false,
+   "expected_words": 116,
+   "found_words": 115,
+   "matched_words": 95,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "en_prose.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 138.57,
+   "code": 0,
+   "length": 808,
+   "truth_length": 808,
+   "cer": 0.0,
+   "repeat": false,
+   "expected_words": 126,
+   "found_words": 126,
+   "matched_words": 126,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "real_de-antiqua-kafka-schloss-211.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 165.8,
+   "code": 0,
+   "length": 1118,
+   "truth_length": 1140,
+   "cer": 0.04473684210526316,
+   "repeat": false,
+   "expected_words": 183,
+   "found_words": 178,
+   "matched_words": 157,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "real_de-degraded-freiligrath-46.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 139.97,
+   "code": 0,
+   "length": 471,
+   "truth_length": 485,
+   "cer": 0.16288659793814433,
+   "repeat": false,
+   "expected_words": 79,
+   "found_words": 81,
+   "matched_words": 45,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "real_en-form-economic-journal-67.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 194.26,
+   "code": 0,
+   "length": 2188,
+   "truth_length": 2178,
+   "cer": 0.046372819100091826,
+   "repeat": false,
+   "expected_words": 400,
+   "found_words": 399,
+   "matched_words": 379,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "table.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 156.71,
+   "code": 0,
+   "length": 643,
+   "truth_length": 457,
+   "cer": 0.4420131291028446,
+   "repeat": false,
+   "expected_words": 88,
+   "found_words": 85,
+   "matched_words": 81,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ }
+}

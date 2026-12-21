@@ -81,13 +81,19 @@ PANEL = {
     "olmocr-2-7b-q4_k": ("olmOCR-2-7B-1025-GGUF", "87c42a706d14c3eb424c3bcea3c9b81bf202284f"),
 }
 PANEL_MODE = SHARD
+INTERN_CONTROLS = ("internform", "interntable", "internvision", "internfull")
+INTERN_Q4 = ("intern4", "internblock", *INTERN_CONTROLS)
+INTERN_EXACT = ("internexactform", "internexacttable")
+INTERN_MODES = ("internchat", "internpages", *INTERN_Q4, *INTERN_EXACT)
 if SHARD in ("dash", "dashprint", "dashlayout"):
     REV = "9f5b9b53aeab3d23e4c0fde74b9efd1e594d19a8"
     PANEL = {"unlimited-ocr-2-q8_0-sh16": PANEL["unlimited-ocr-2-q8_0-sh16"]}
     SHARD = "pages"
-if SHARD in ("internchat", "internpages", "intern4", "internblock"):
+if SHARD in INTERN_MODES:
     REV = "7a3e6759683a6eed7052ec5b4a6d95bcf1ea1384"
-    suffix = "q4_k" if SHARD in ("intern4", "internblock") else "q8_0"
+    suffix = "q4_k" if SHARD in INTERN_Q4 else "q8_0"
+    if SHARD in INTERN_EXACT:
+        suffix = "f16"
     PANEL = {"internvl2.5-2b-" + suffix: PANEL["internvl2.5-2b-q8_0"]}
     SHARD = "pages"
 if SHARD in ("grid8", "grid4", "grid16", "gridprint", "gridlayout"):
@@ -95,7 +101,7 @@ if SHARD in ("grid8", "grid4", "grid16", "gridprint", "gridlayout"):
     suffix = {"grid8": "q8_0", "grid4": "q4_k"}.get(SHARD, "f16")
     PANEL = {"granite-vision-3.3-2b-" + suffix: PANEL["granite-vision-3.3-2b-q8_0"]}
     SHARD = "pages"
-if SHARD in ("gridmixprint", "gridmixlayout"):
+if SHARD in ("gridmixprint", "gridmixlayout", "gridmixprose"):
     REV = "84327da74f803db1fed9dc829e44d75f7bf2845e"
     PANEL = {"granite-vision-3.3-2b-mixed": PANEL["granite-vision-3.3-2b-q8_0"]}
     SHARD = "pages"
@@ -163,6 +169,39 @@ if SHARD == "lines":
 ACCEPTED = {}
 
 
+def intern_control(base, full, mode, scratch):
+    """Use the exact published Q4 decoder except for the indicated F16 group."""
+    import gguf
+    import re
+    patterns = {"vision": r"v[.]", "attention": r"l[.]blk[.][0-9]+[.]attn_",
+                "down": r"l[.]blk[.][0-9]+[.]ffn_down[.]"}
+    if mode == "f16":
+        return full, {}
+    reader = gguf.GGUFReader(base)
+    original = {t.name: t for t in gguf.GGUFReader(full).tensors}
+    path = Path(scratch) / ("internvl2.5-2b-" + mode + ".gguf")
+    writer = gguf.GGUFWriter(path, arch=reader.fields["general.architecture"].contents())
+    for field in reader.fields.values():
+        if field.name.startswith("GGUF.") or field.name == "general.architecture":
+            continue
+        kind = field.types[0]
+        sub = field.types[-1] if kind == gguf.GGUFValueType.ARRAY else None
+        writer.add_key_value(field.name, field.contents(), kind, sub_type=sub)
+    replaced = collections.Counter()
+    for tensor in reader.tensors:
+        if re.match(patterns[mode], tensor.name) and tensor.tensor_type.name not in ("F16", "F32"):
+            source = original[tensor.name]
+            assert (source.shape == tensor.shape).all() and source.tensor_type.name in ("F16", "F32")
+            replaced[tensor.tensor_type.name] += 1
+            tensor = source
+        writer.add_tensor(tensor.name, tensor.data, raw_dtype=tensor.tensor_type)
+    writer.write_header_to_file()
+    writer.write_kv_data_to_file()
+    writer.write_tensors_to_file()
+    writer.close()
+    return str(path), dict(replaced)
+
+
 def pages(name, scratch):
     import hashlib
     import html
@@ -214,12 +253,29 @@ def pages(name, scratch):
         elif PANEL_MODE == "dashlayout":
             trials = [(f, "clean") for f in hashes if "form" in f or f == "table.png"]
             assert len(trials) == 2
+    if PANEL_MODE in INTERN_EXACT:
+        os.environ.update(CRISPEMBED_INTERNVL2_GELU_ERF="1", CRISPEMBED_INTERNVL2_F32_EXACT="1")
+        key = next(f for f in hashes if "form" in f) if PANEL_MODE == "internexactform" else "table.png"
+        trials = [(key, "chat-pil-greedy-erf-full")]
     if PANEL_MODE == "internchat":
         trials = [(f, m) for f in ("en_prose.png", "real_de-antiqua-kafka-schloss-211.jpg")
                   for m in ("chat", "chat-pil", "chat-pil-greedy")]
     if PANEL_MODE == "internpages":
         trials = [(f, "chat-pil-greedy") for f in hashes if f != "en_prose.png" and "antiqua" not in f]
         assert len(trials) == 4
+    controls = PANEL_MODE in INTERN_CONTROLS
+    if controls:
+        assert name.endswith("q4_k")
+        base = model
+        full = hf_hub_download("cstr/" + repo, "internvl2.5-2b-f16.gguf", revision=rev, cache_dir=scratch)
+        if PANEL_MODE in ("internvision", "internfull"):
+            group = "vision" if PANEL_MODE == "internvision" else "f16"
+            trials = [(f, group) for f in hashes if "form" not in f and f != "table.png"]
+            assert len(trials) == 4
+        else:
+            filename = next(f for f in hashes if "form" in f) if PANEL_MODE == "internform" else "table.png"
+            trials = [(filename, mode) for mode in ("f16", "vision", "attention", "down")]
+        candidates = {}
     if PANEL_MODE == "internblock":
         trials = [(f, "chat-pil-block") for f in hashes]
     if PANEL_MODE == "intern4":
@@ -236,12 +292,16 @@ def pages(name, scratch):
         trials = [(f, mode) for f in ("en_prose.png", "de_prose.png") for mode in ("nearest", "bicubic")]
     for filename, mode in trials:
         digest = hashes[filename]
+        if controls:
+            if mode not in candidates:
+                candidates[mode] = intern_control(base, full, mode, scratch)
+            model, replaced = candidates[mode]
         if PANEL_MODE == "holdout":
             os.environ["CRISPEMBED_PADDLEOCR_VL_INTERP_POS"] = str(int(mode == "interp"))
-        elif PANEL_MODE in ("internchat", "internpages", "intern4", "internblock"):
+        elif PANEL_MODE in INTERN_MODES:
             os.environ.update(CRISPEMBED_INTERNVL25_2B_PROMPT="1",
-                              CRISPEMBED_INTERNVL2_PIL_RESIZE=str(int("pil" in mode)),
-                              CRISPEMBED_INTERNVL2_GREEDY=str(int("greedy" in mode)))
+                              CRISPEMBED_INTERNVL2_PIL_RESIZE=str(int(controls or "pil" in mode)),
+                              CRISPEMBED_INTERNVL2_GREEDY=str(int(controls or "greedy" in mode)))
         elif mode:
             os.environ["CRISPEMBED_GRANITE_BICUBIC"] = str(int(mode == "bicubic"))
         page = root / filename
@@ -266,7 +326,10 @@ def pages(name, scratch):
                    repeat="repetition" in err.lower())
         print(row, flush=True)
         case = name
-        if PANEL_MODE in ("gridprint", "gridlayout", "gridmixprint", "gridmixlayout", "internblock", "internpages", "intern4", "dashprint", "dashlayout") and actual and not code:
+        if controls:
+            row.update(replaced=replaced, bytes=Path(model).stat().st_size)
+        if (controls or PANEL_MODE in INTERN_EXACT or PANEL_MODE in ("gridprint", "gridlayout", "gridmixprint", "gridmixlayout",
+                                       "internblock", "internpages", "intern4", "dashprint", "dashlayout")) and actual and not code:
             expected_words = collections.Counter(re.findall(r"\w+", gold))
             found_words = collections.Counter(re.findall(r"\w+", actual))
             row.update(expected_words=sum(expected_words.values()), found_words=sum(found_words.values()),
@@ -282,7 +345,7 @@ def pages(name, scratch):
             row["bench"] = re.findall(r"\[(?:unlimited_ocr-bench|uocr2-fast)\] ([^\n]*ms[^\n]*)", err)
             if mode.endswith("16"):
                 row["cer"] = None
-        if PANEL_MODE in ("internchat", "internpages", "intern4", "internblock"):
+        if PANEL_MODE in INTERN_MODES:
             row["matched_chat"] = "internvl2_5 prompt" in err
             row["tiles"] = [int(x) for x in re.findall(r"(\d+) tiles \(", err)]
         if mode:

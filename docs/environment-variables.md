@@ -1551,7 +1551,7 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_OVISOCR2_NO_FIT` | on | off | bool | default-off experimental / opt-in | `src/qwen35_ocr.cpp` | processor's smart-resize at the bound (a measured fit, reported here) unless CRISPEMBED_OVISOCR2_NO_FIT=1 asks for the rejection instead. |
-| `CRISPEMBED_QWEN35_OCR_GRAPH_DECODER` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/qwen35_ocr.cpp` | Matmul precision: CRISPEMBED_QWEN35_GRAPH_MATMUL, "native" when unset (stored F16 matrices, no F32 copies). Capacity = the 4096-token context limit of the gr... |
+| `CRISPEMBED_QWEN35_OCR_GRAPH_DECODER` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/qwen35_ocr.cpp` | Matmul precision: CRISPEMBED_QWEN35_GRAPH_MATMUL, "native" when unset (stored F16 matrices, no F32 copies). Capacity follows the greedy loop (4096 except in ... |
 | `CRISPEMBED_XIAOMI_OCR0_FRONTEND` | on | off | bool | default-off experimental / opt-in | `src/qwen35_ocr.cpp`, `src/qwen35_tokenizer.cpp` |  |
 | `CRISPEMBED_XIAOMI_OCR0_INFERENCE` | on | off | bool | default-off experimental / opt-in | `src/qwen35_ocr.cpp` |  |
 

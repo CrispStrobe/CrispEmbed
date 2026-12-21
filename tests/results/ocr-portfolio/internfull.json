@@ -1,0 +1,80 @@
+{
+ "internvl2.5-2b-q4_k-f16": {
+  "de_prose.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 209.87,
+   "code": 0,
+   "length": 805,
+   "truth_length": 811,
+   "cer": 0.029593094944512947,
+   "repeat": false,
+   "replaced": {},
+   "bytes": 5174927392,
+   "expected_words": 116,
+   "found_words": 115,
+   "matched_words": 108,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "en_prose.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 165.21,
+   "code": 0,
+   "length": 808,
+   "truth_length": 808,
+   "cer": 0.0,
+   "repeat": false,
+   "replaced": {},
+   "bytes": 5174927392,
+   "expected_words": 126,
+   "found_words": 126,
+   "matched_words": 126,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "real_de-antiqua-kafka-schloss-211.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 213.87,
+   "code": 0,
+   "length": 1128,
+   "truth_length": 1140,
+   "cer": 0.02280701754385965,
+   "repeat": false,
+   "replaced": {},
+   "bytes": 5174927392,
+   "expected_words": 183,
+   "found_words": 183,
+   "matched_words": 173,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "real_de-degraded-freiligrath-46.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 160.66,
+   "code": 0,
+   "length": 471,
+   "truth_length": 485,
+   "cer": 0.1711340206185567,
+   "repeat": false,
+   "replaced": {},
+   "bytes": 5174927392,
+   "expected_words": 79,
+   "found_words": 81,
+   "matched_words": 45,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ }
+}

@@ -33,9 +33,15 @@ from the array when unavailable. The `pages`, `legacy`, `upstream`,
 | granite8 / granite4 / granite16 | Granite Vision Q8_0 / Q4_K / F16, nearest and bicubic on English and German prose. Keep transcripts private |
 | grid8 / grid4 / grid16 | Same files and prose inputs with the thumbnail, local tiles, feature unpadding and newline embeddings |
 | gridprint / gridlayout | Granite F16 on German Antiqua and degraded print / English form and table. Record ordered CER and word counts with multiplicity |
+| gridmixprint / gridmixlayout | Same four pages with F16 vision and projector, Q8 attention and final block, Q6_K down projections and Q4_K elsewhere |
+| gridmixprose | Same mixed decoder on German and English prose |
 | internchat | InternVL2.5 2B Q8 on English prose and German Antiqua. Add the source chat prompt, then Pillow resizing, then greedy decoding |
 | internpages | Apply all three switches to the four remaining pages |
 | intern4 | Apply all three switches to the six-page Q4_K alias |
+| internblock | Same Q4_K and preprocessing, with the three-token repetition ban enabled |
+| internform / interntable | Run F16 and three Q4_K controls with F16 vision, attention or down projections separately. Use the same greedy settings as intern4 |
+| internfull / internvision | The four prose and historical pages with F16 / Q4_K plus restored F16 vision. The final suffix identifies the arm, including full F16 |
+| internexactform / internexacttable | Published F16 with exact GELU and full F32 computation on the long form / invoice |
 | requant | Build Q4_K from original F16 with the current quantizer and again with F16 encoder overrides. Record tensor types, hashes, stage results and paired decodes |
 | holdout | Published PaddleOCR-VL Q8 and Q4_K on two additional language samples, a form and a receipt. Compare default and interpolated positions |
 | dash | Unlimited OCR 2 Q8-sh16 on English prose. Compare 16-token prefixes, full fast output and the clean output mode |
@@ -76,7 +82,9 @@ python collect.py restore40 restore40.json --mode controls
 python collect.py restore40 paired40.json --mode samples
 python collect.py requant requant.json --mode controls
 python collect.py requant requant-text.json --mode samples
-for s in grid8 grid4 grid16 gridprint gridlayout internchat internpages intern4 holdout dash dashprint dashlayout; do
+for s in grid8 grid4 grid16 gridprint gridlayout gridmixprint gridmixlayout gridmixprose \
+    internchat internpages intern4 internblock internform interntable internfull internvision \
+    internexactform internexacttable holdout dash dashprint dashlayout; do
     python collect.py "$s" "$s.json" --mode samples
 done
 python collect.py mixed mixed.json --mode controls
@@ -91,6 +99,8 @@ GGUF filename, keeping default and interpolated results separate.
 It also writes `profiles.json` for the opt-in page tests. These require
 matching filenames and revisions across shards. The mean is blank for
 partial panels, timeouts and missing outputs.
+It writes the alternatives to `control-pages.json` separately to keep
+diagnostic files and decoding settings out of the published alias index.
 Use the default mode for indexed case logs. Use samples for page and
 line JSONL records, and controls for individual stage logs from mixed
 or extracted CI artifacts. Zero regions and empty text have no scored
@@ -103,6 +113,22 @@ supports `--firered` for the upstream FireRed Markdown prompt and
 `--controls` for selective F16 substitutions. OMR supports `--controls`.
 These runs write diagnostic dumps to temporary job artifacts. Retain
 the source revisions and paired scores before those artifacts expire.
+
+Run `internvl25_2b_compare.py --max-new-tokens 96 --jobs 3` on a hosted
+CPU runner for the published files. Add `--variants f16,f32 --gelu-arms
+erf --precision-modes f32` for the conversion control. For paired F16
+comparisons on one bake add `--variants f16 --gelu-arms tanh,erf
+--precision-modes legacy,f32` to the base command. Use
+`python collect.py <artifact-directory> stages.json --mode internvl`
+on the extracted report. The reducer checks every named stage against
+the upstream tensor inventory. The large raw reference stays in scratch.
+
+For the separate page analysis, put the original `table.txt` and
+`real_en-form-economic-journal-67.txt` from the page dataset under
+`<root>/layout-gold/` alongside the downloaded shard directories.
+Run `python layout.py <root> layout.json`. This checks the original
+text hashes and CER before counting digit edits and removing Markdown
+separators on the invoice. Preserve the normalized transcript logs.
 
 For retained artifacts, place each original ZIP at
 `<root>/<run-id>/refs.zip`. Run `python reference_index.py <root>` to

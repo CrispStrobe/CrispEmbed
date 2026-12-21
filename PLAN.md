@@ -17,8 +17,13 @@ mean CER. Verify longer sequences against the slow decoder beyond the
 39.38% on degraded print. [InternVL2.5 2B](docs/ocr-portfolio-status.md#internvl25-2b-q8)
 Q8 improved from 58.59% to 8.21% using the original chat tokens,
 Pillow resize and greedy decode. The Q4_K alias averaged 23.26%.
-Check vision taps and teacher-forced logits where form text repeats.
-Use a layout-aware oracle for forms and tables.
+Restoring F16 vision reduced Q4_K mean CER to 11.36%. The
+[short source replay](docs/ocr-portfolio-status.md#internvl25-2b-upstream-stage-replay)
+matched all 326 F16 cosine checks with exact GELU alone. F32 computation
+with tanh GELU remained at 176. Verify exact GELU on the quants.
+Capture logits around the long form repetition and test an independent
+set of cell annotations. Invoice separator removal explains most of the
+apparent table error but cannot verify column assignments.
 
 The [precision controls](docs/ocr-portfolio-status.md#precision-controls)
 recovered strict Q8 stage parity on four archived inputs. Only Granite
@@ -30,9 +35,10 @@ loader refusals. The [line replay](docs/ocr-portfolio-status.md#trocr-isolated-l
 also identified preprocessing drift with F16 weights. Granite
 vision and projector restoration reached 7/7, but vision alone made one
 fewer receipt error. The [multi-tile replay](docs/ocr-portfolio-status.md#granite-multi-tile-python-replay)
-passed 72/72 checks for F16 and protected Q8. Test the
+passed 72/72 checks for F16 and protected Q8. The
 [mixed Q4_K decoder](docs/ocr-portfolio-status.md#granite-conversions-with-the-full-processor)
-on independent crops. It matched 33 IDs but missed block 39.
+matched 33 IDs but missed block 39. Its six-page mean was 5.15%.
+Investigate the form regression from 2.43% to 7.81% before promotion.
 
 The [model-by-model report](docs/ocr-portfolio-status.md) links the
 [scorecards](tests/results/ocr-portfolio/) and [replay instructions](tools/kaggle/ocr-portfolio-cpu/README.md).

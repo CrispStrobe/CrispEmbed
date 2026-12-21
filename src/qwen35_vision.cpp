@@ -240,6 +240,7 @@ static std::vector<float> attention(const std::vector<float> & qkv, const vision
         return pooled;
     }
 #endif
+
     if (!precise && !core_env::explicitly_off("CRISPEMBED_QWEN35_VISION_THREADED_ATTN")) {
         const int workers = std::max(1, std::min(threads, tokens));
         std::vector<std::thread> pool;

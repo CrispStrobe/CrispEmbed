@@ -51,6 +51,15 @@ exact weights and available measurements.
 `internvl2-2b` Q4_K alias using the [same prompt, resize and greedy
 decoding settings](docs/ocr-portfolio-status.md#internvl25-2b-q8).
 Q4_K repeated text on the form even though it read English prose exactly.
+A [controlled conversion](docs/ocr-portfolio-status.md#internvl25-form-and-invoice-controls)
+restoring the vision matrices to F16 brought Q4_K down to 11.36% on
+average but worsened both historical German pages. On the invoice,
+Markdown separators accounted for 175 of the 177 Q4_K character edits.
+All 101 digits matched in order.
+For F16 on CPU, add `CRISPEMBED_INTERNVL2_GELU_ERF=1` to the linked
+settings. It recovered [326 of 326 cosine checks](docs/ocr-portfolio-status.md#internvl25-2b-upstream-stage-replay)
+and matched the Python form completion and table prefix. The default
+tanh approximation passed 176.
 
 **Using older PaddleOCR-VL 0.9B or 1.6 weights?** Try
 `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=1`. On the

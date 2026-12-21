@@ -11,7 +11,7 @@ def read(stem):
     return json.loads((ROOT / (stem + ".json")).read_bytes())
 
 
-def profiles():
+def profiles(*, controls=False):
     """Keep distinct pins, files, opt-in settings and partial panels separate."""
     plan = [
         ("anyres", "grid16 gridprint gridlayout", 6),
@@ -21,6 +21,14 @@ def profiles():
         ("chat-pil-greedy", "intern4", 6),
         ("clean", "dash dashprint dashlayout", 6),
     ]
+    if controls:
+        # These labels are diagnostic runs, never published artifact filenames.
+        plan = [
+            ("anyres", "gridmixprose gridmixprint gridmixlayout", 6),
+            ("chat-pil-block", "internblock", 6),
+            ("vision", "internvision internform interntable", 6),
+            ("f16", "internfull internform interntable", 6),
+        ]
     result = {}
     panel = set(read("../vlm-runtime-panel-20261220")["pages"])
     for mode, sources, count in plan:
@@ -34,16 +42,24 @@ def profiles():
             for page, data in runs.items():
                 if page in pages or page not in panel:
                     raise ValueError(f"Duplicate or unknown page {source}/{page}")
-                if mode == "chat-pil-greedy" and data["code"] == 0 and not data.get("matched_chat"):
+                if name.startswith("internvl") and data["code"] == 0 and not data.get("matched_chat"):
                     raise ValueError(f"Source prompt was not active for {source}/{page}")
-                pins.add((name.removesuffix("-" + mode) + ".gguf", data["revision"]))
+                if mode == "vision" and data["replaced"] != {"Q8_0": 98}:
+                    raise ValueError(f"Unexpected vision tensors for {source}/{page}")
+                if controls:
+                    key = "internvl2.5-2b-f16" if mode == "f16" else name
+                else:
+                    key = name.removesuffix("-" + mode) + ".gguf"
+                pins.add((key, data["revision"], data.get("bytes")))
                 pages[page] = data["cer"] if data["code"] == 0 and data["length"] else None
         if len(pins) != 1 or len(pages) != count:
             raise ValueError(f"Mixed pins or incomplete set in {sources}")
-        file, revision = pins.pop()
+        file, revision, size = pins.pop()
         valid = [v for v in pages.values() if v is not None]
         result[file] = dict(profile=mode, revision=revision, sources=sources.split(), cer=pages,
                             scored_pages=len(valid), mean_cer=mean(valid) if len(valid) == 6 else None)
+        if size is not None:
+            result[file]["bytes"] = size
     return result
 
 
@@ -123,6 +139,7 @@ def index():
 
 
 if __name__ == "__main__":
+    (ROOT / "control-pages.json").write_bytes((json.dumps(profiles(controls=True), indent=1) + "\n").encode())
     (ROOT / "profiles.json").write_bytes((json.dumps(profiles(), indent=1) + "\n").encode())
     with (ROOT / "coverage.csv").open("w", newline="", encoding="utf-8") as f:
         keys = ("alias file component transcript output_chars manifest_cer fox_exact line_edits "

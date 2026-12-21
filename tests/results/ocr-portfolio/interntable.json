@@ -1,0 +1,92 @@
+{
+ "internvl2.5-2b-q4_k-attention": {
+  "table.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 158.11,
+   "code": 0,
+   "length": 557,
+   "truth_length": 457,
+   "cer": 0.22538293216630198,
+   "repeat": false,
+   "replaced": {
+    "Q4_K": 96
+   },
+   "bytes": 1935201600,
+   "expected_words": 88,
+   "found_words": 88,
+   "matched_words": 87,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ },
+ "internvl2.5-2b-q4_k-down": {
+  "table.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 178.72,
+   "code": 0,
+   "length": 632,
+   "truth_length": 457,
+   "cer": 0.387308533916849,
+   "repeat": false,
+   "replaced": {
+    "Q4_K": 24
+   },
+   "bytes": 2079905088,
+   "expected_words": 88,
+   "found_words": 88,
+   "matched_words": 87,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ },
+ "internvl2.5-2b-q4_k-f16": {
+  "table.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 196.91,
+   "code": 0,
+   "length": 555,
+   "truth_length": 457,
+   "cer": 0.2188183807439825,
+   "repeat": false,
+   "replaced": {},
+   "bytes": 5174927392,
+   "expected_words": 88,
+   "found_words": 88,
+   "matched_words": 87,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ },
+ "internvl2.5-2b-q4_k-vision": {
+  "table.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 146.03,
+   "code": 0,
+   "length": 632,
+   "truth_length": 457,
+   "cer": 0.387308533916849,
+   "repeat": false,
+   "replaced": {
+    "Q8_0": 98
+   },
+   "bytes": 1796003136,
+   "expected_words": 88,
+   "found_words": 88,
+   "matched_words": 87,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ }
+}

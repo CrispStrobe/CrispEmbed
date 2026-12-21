@@ -252,11 +252,47 @@ def summarize(directory):
     return records
 
 
+def internvl(folder):
+    """Keep distinct source taps, numerical errors and complete token comparisons."""
+    data = json.loads((folder / "internvl2-fresh-compare.json").read_bytes())
+    if data["status"] != "complete" or not data["cases"]:
+        raise ValueError("Incomplete upstream comparison")
+    result = {k: data[k] for k in ("source_commit", "upstream", "gguf_repository", "gguf_revision")}
+    cases = result["cases"] = {}
+    for name, case in data["cases"].items():
+        upstream = case["upstream"]
+        expected = set(upstream["stage_shapes"])
+        if not {"llm_logits", "llm_output_norm", "image_embeds"} <= expected:
+            raise ValueError(f"Missing upstream tensors for {name}")
+        source = {k: upstream[k] for k in ("n_tiles", "n_image_tokens", "prompt_sha256", "completion_sha256",
+                                          "reference_gguf_sha256", "packages", "completion_ids")}
+        variants = {}
+        cases[name] = dict(image_sha256=case["image_sha256"], source=source, variants=variants)
+        if not case["variants"]:
+            raise ValueError(f"No native runs for {name}")
+        for label, run in case["variants"].items():
+            native = run["native"]
+            if not native["generate_ok"] or native["n_tiles"] != source["n_tiles"]:
+                raise ValueError(f"Invalid decode for {name}/{label}")
+            taps = run["stages"]
+            stages = {s["name"]: {k: v for k, v in s.items() if k != "name"} for s in taps}
+            if len(stages) != len(taps) or set(stages) != expected:
+                raise ValueError(f"Stage mismatch for {name}/{label}: {expected ^ set(stages)}")
+            variants[label] = dict(sha256=run["gguf"]["sha256"], stages=stages,
+                                   passed=sum(s["pass_cos_0999"] for s in taps),
+                                   eos=native["generate_eos"], capped=native["generate_capped"],
+                                   ids=native["generate_ids"], exact=native["generate_ids"] == source["completion_ids"],
+                                   first_difference=run["decoded_comparison"]["first_differing_index"])
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--mode", choices=["controls", "samples", "summarize", "easyocr"], default="summarize")
+    modes = {"controls": controls, "samples": samples, "summarize": summarize, "easyocr": easyocr,
+             "internvl": internvl}
+    parser.add_argument("--mode", choices=modes, default="summarize")
     args = parser.parse_args()
-    reduce = {"controls": controls, "samples": samples, "summarize": summarize, "easyocr": easyocr}[args.mode]
+    reduce = modes[args.mode]
     args.output.write_text(json.dumps(reduce(args.folder), indent=1, allow_nan=False) + "\n")

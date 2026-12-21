@@ -1,0 +1,78 @@
+{
+ "granite-vision-3.3-2b-mixed-anyres": {
+  "profile": "anyres",
+  "revision": "64c137eab189a949d5cb759daec363fc43807938",
+  "sources": [
+   "gridmixprose",
+   "gridmixprint",
+   "gridmixlayout"
+  ],
+  "cer": {
+   "en_prose.png": 0.0,
+   "de_prose.png": 0.0,
+   "real_de-antiqua-kafka-schloss-211.jpg": 0.018421052631578946,
+   "real_de-degraded-freiligrath-46.jpg": 0.21030927835051547,
+   "real_en-form-economic-journal-67.jpg": 0.0780532598714417,
+   "table.png": 0.002188183807439825
+  },
+  "scored_pages": 6,
+  "mean_cer": 0.05149529577682932
+ },
+ "internvl2.5-2b-q4_k-chat-pil-block": {
+  "profile": "chat-pil-block",
+  "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+  "sources": [
+   "internblock"
+  ],
+  "cer": {
+   "de_prose.png": 0.05795314426633785,
+   "en_prose.png": 0.0,
+   "real_de-antiqua-kafka-schloss-211.jpg": 0.04473684210526316,
+   "real_de-degraded-freiligrath-46.jpg": 0.16288659793814433,
+   "real_en-form-economic-journal-67.jpg": 0.046372819100091826,
+   "table.png": 0.4420131291028446
+  },
+  "scored_pages": 6,
+  "mean_cer": 0.12566042208544698
+ },
+ "internvl2.5-2b-q4_k-vision": {
+  "profile": "vision",
+  "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+  "sources": [
+   "internvision",
+   "internform",
+   "interntable"
+  ],
+  "cer": {
+   "de_prose.png": 0.036991368680641186,
+   "en_prose.png": 0.0,
+   "real_de-antiqua-kafka-schloss-211.jpg": 0.0456140350877193,
+   "real_de-degraded-freiligrath-46.jpg": 0.177319587628866,
+   "real_en-form-economic-journal-67.jpg": 0.03443526170798898,
+   "table.png": 0.387308533916849
+  },
+  "scored_pages": 6,
+  "mean_cer": 0.11361146450367741,
+  "bytes": 1796003136
+ },
+ "internvl2.5-2b-f16": {
+  "profile": "f16",
+  "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+  "sources": [
+   "internfull",
+   "internform",
+   "interntable"
+  ],
+  "cer": {
+   "de_prose.png": 0.029593094944512947,
+   "en_prose.png": 0.0,
+   "real_de-antiqua-kafka-schloss-211.jpg": 0.02280701754385965,
+   "real_de-degraded-freiligrath-46.jpg": 0.1711340206185567,
+   "real_en-form-economic-journal-67.jpg": 0.0440771349862259,
+   "table.png": 0.2188183807439825
+  },
+  "scored_pages": 6,
+  "mean_cer": 0.08107160813952295,
+  "bytes": 5174927392
+ }
+}

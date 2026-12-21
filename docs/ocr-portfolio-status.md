@@ -550,6 +550,96 @@ Table CER was 38.73% with 87 of 88 word occurrences recovered.
 Prefer Q8 for this panel. Compare teacher-forced logits around the
 first repeated span before attributing the drift to specific tensors.
 
+### InternVL2.5 2B upstream stage replay
+
+The [fresh replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50849109301)
+ran OpenGVLab revision `573169ee` with Transformers 4.44.2 and CPU
+PyTorch 2.7.1. It baked the normalized tiles, prompt, completion and
+intermediate tensors for the small CC0 form and table. These images
+differ from the long form and invoice in the page panel. Native inference
+used the source inputs, greedy generation and the default tanh GELU.
+The [stage scorecard](../tests/results/ocr-portfolio/internvl25-stages.json)
+includes the reference hashes, norms, absolute errors and decoded IDs.
+The raw reference files were temporary.
+
+| Page | File | Minimum cosine ≥ 0.999 | Image embeddings min / global | Teacher-forced logits min | Free generation |
+|---|---|---:|---:|---:|---|
+| Form | F16 | 113/217 | 0.459607 / 0.998954 | 0.999936 | Diverges at index 43, 59 IDs |
+| Form | Q8 | 55/217 | 0.362665 / 0.988123 | 0.997465 | Exact 62 IDs through EOS |
+| Form | Q4_K | 55/217 | 0.362665 / 0.988123 | 0.901276 | Diverges at index 40, capped |
+| Table | F16 | 63/109 | 0.937651 / 0.999835 | 0.999996 | Exact 96-ID prefix |
+| Table | Q8 | 28/109 | 0.969479 / 0.999174 | 0.998692 | Diverges at index 7 |
+| Table | Q4_K | 28/109 | 0.969479 / 0.999174 | 0.867995 | Diverges at index 7 |
+
+The first cosine miss on tile zero was vision layer 14 for F16 and
+layer 8 for both quants on both inputs. Form maximum absolute errors
+at those first misses were 0.889748 and 0.082181 respectively. The
+table reached the 96-token cap in Python and every native run. Both
+quants omitted Markdown pipes there. Q4_K also repeated values across
+cells. Identical image-stage scores for the two quants and different
+decoder logits point to an additional decoder precision problem.
+
+The [F32 conversion control](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50855956480)
+used exact GELU and the full F32 computation mode. Both the published
+F16 weights and the new F32 conversion [passed all cosine checks](../tests/results/ocr-portfolio/internvl25-f32.json)
+and reproduced both token sequences. The reference hashes changed
+between jobs, though prompt and completion hashes matched. F16 still
+exceeded 0.002 maximum absolute error on 31 form and two table stages.
+The largest F16 error was 0.017754 at pixel unshuffle on form tile 5.
+At the logits, F16 maximum errors were 0.001163 and 0.002306.
+
+The [paired experiment](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50859734164)
+reused one bake per input for all four F16 combinations. The
+[per-stage results](../tests/results/ocr-portfolio/internvl25-gelu.json)
+isolate **exact GELU** as the change responsible for the recovery.
+
+| F16 computation | Form cosine passes | Table cosine passes | Max absolute logit error, form / table | Matching IDs |
+|---|---:|---:|---:|---|
+| tanh GELU, default or F32 | 113/217 | 63/109 | 0.124399 / 0.045805 | Form diverges at 43, table prefix exact |
+| erf GELU, default or F32 | 217/217 | 109/109 | 0.001178 / 0.002318 | Both exact to EOS or cap |
+
+With erf GELU, 28 form and five table stages exceeded 0.002 max absolute
+error. Cosine parity does not guarantee bit equality. For this F16 CPU
+path add `CRISPEMBED_INTERNVL2_GELU_ERF=1` to the three prompt, resize
+and generation switches above. The paired run did not need
+`CRISPEMBED_INTERNVL2_F32_EXACT=1`. The normalized transcripts
+for the [long form](../tests/results/ocr-portfolio/internexactform.json)
+and [invoice](../tests/results/ocr-portfolio/internexacttable.json)
+had identical hashes with and without both extra settings enabled together.
+
+### InternVL2.5 form and invoice controls
+
+The [trigram ban](../tests/results/ocr-portfolio/internblock.json)
+reduced six-page Q4_K mean CER from 23.26% to 12.57%. It also removed
+valid repeated text. The [form](../tests/results/ocr-portfolio/internform.json)
+and [invoice](../tests/results/ocr-portfolio/interntable.json) tests
+instead kept greedy decoding and substituted original F16 weights
+one group at a time. The `f16` arm uses the full F16 file.
+
+| File or substitution | Form CER | Form digit edits | Invoice edits without separators | Invoice digit edits |
+|---|---:|---:|---:|---:|
+| Q4_K | 76.12% | 39 | 2 | 0 |
+| Q4_K with trigram ban | 4.64% | 7 | 19 | 4 |
+| Q4_K with 98 Q8 vision matrices restored | 3.44% | 3 | 2 | 0 |
+| Q4_K with 96 attention matrices restored | 11.71% | 21 | 3 | 0 |
+| Q4_K with 24 down projections restored | 4.64% | 3 | 2 | 0 |
+| Q8 | 4.41% | 3 | 2 | 0 |
+| F16 | 4.41% | 3 | 2 | 0 |
+
+The [layout scores](../tests/results/ocr-portfolio/layout.json) preserve
+the raw measurements. For the invoice only, stripping pipes and standalone
+Markdown rule cells reduced Q4_K edits from 177 to 2 and Q8 from 100 to
+2 against 457 characters. The digit metric compares the ordered sequence
+of 101 invoice digits or 87 form digits. It cannot verify cell placement.
+Unlimited OCR 2 clean got both digit sequences exactly right.
+
+Across all six pages, the 1,796,003,136-byte [restored vision file](../tests/results/ocr-portfolio/internvision.json)
+averaged 11.36% versus 23.26% with the published Q4_K file and 8.11%
+with [full F16](../tests/results/ocr-portfolio/internfull.json). Its
+Antiqua and degraded German results regressed from 2.72% to 4.56%
+and from 16.70% to 17.73%. The long form accounts for most of the
+mean improvement. Keep it as a diagnostic conversion.
+
 ### Precision controls
 
 The [Q8 substitution study](../tests/results/ocr-portfolio/mixed.json)
@@ -727,8 +817,17 @@ show a benefit from protecting the feed-forward down projections.
 The second recipe missed only block 39. The third passed every numeric
 check but diverged at token index 12, so the length mismatch excluded
 the final sequence from the numeric counts. All three failed the strict
-job. Retain the protected Q8 run as the passing control. Test the second
-recipe on independent pages before considering its memory savings.
+job. Retain the protected Q8 run as the passing control.
+
+The second recipe averaged 5.15% CER across the
+[six-page controls](../tests/results/ocr-portfolio/control-pages.json)
+versus 7.33% for F16. It read [both prose pages](../tests/results/ocr-portfolio/gridmixprose.json)
+exactly and tied F16 on Antiqua (1.84%) and the invoice (0.22%).
+On [degraded print](../tests/results/ocr-portfolio/gridmixprint.json)
+it improved from 39.38% to 21.03%, but on the
+[form](../tests/results/ocr-portfolio/gridmixlayout.json) it regressed
+from 2.43% to 7.81% despite dropping from four to two digit edits.
+Do not promote this conversion on the strength of the mean alone.
 
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|

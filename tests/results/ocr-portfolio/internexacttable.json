@@ -1,0 +1,21 @@
+{
+ "internvl2.5-2b-f16-chat-pil-greedy-erf-full": {
+  "table.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 247.16,
+   "code": 0,
+   "length": 555,
+   "truth_length": 457,
+   "cer": 0.2188183807439825,
+   "repeat": false,
+   "expected_words": 88,
+   "found_words": 88,
+   "matched_words": 87,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ }
+}
