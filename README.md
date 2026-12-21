@@ -38,10 +38,17 @@ show where the short tests miss problems. olmOCR-2 7B Q4_K stayed below
 3% character error on four prose pages but reached 20.16% on a form and
 42.67% on a table. Granite Vision 3.3 2B struggled even on clean
 prose with the old single tile. With the new default image grid,
-F16 made just one edit across two prose pages, and Q8 and Q4_K read both
+F16 made just one edit across two prose pages, and the original Q8 and Q4_K read both
 exactly. The [Python replay](docs/ocr-portfolio-status.md#granite-multi-tile-python-replay)
 still found significant Q4_K drift. F16 averaged 7.33% across six pages,
 including 39.38% on degraded print. Allow several minutes per page on CPU.
+
+**Granite Vision 3.3 2B** now uses [Q8 with F16 vision and projector](https://huggingface.co/cstr/granite-vision-crispembed-GGUF/tree/1f751fe8a902bf6dd632ed967cfc80dd9114e7f5)
+under `granite-vision`. It passed [72/72 stage checks](docs/ocr-portfolio-status.md#granite-conversions-with-the-full-processor).
+The smaller `granite-vision-q4k` passed 71/72, missed decoder block 39
+and averaged 5.15% character error on six pages. Both reproduced the
+33-token reference. Use `granite-vision-q8-legacy` or `granite-vision-q4k-legacy`
+to repeat the earlier comparisons.
 
 **For plain text from Unlimited OCR 2 Q8-sh16**, the
 [fast decoder with clean output](docs/ocr-portfolio-status.md#unlimited-ocr-2-fast-decoder)
@@ -72,7 +79,7 @@ changing position interpolation alone reduced mean character error
 from 112.36% to 6.50% for 0.9B Q8 and from 153.44% to 8.61% for Q4_K.
 Newer files with the upstream runtime profile already use this setting.
 
-**Check the actual tensor types when choosing a quant.** The tested
+**Check the actual tensor types when choosing a quant.** The original
 Granite and TrOCR Q4_K files include Q4_0 vision matrices. Restoring
 original F16 weights recovered [the archived encoder or image checks](docs/ocr-portfolio-status.md#q4_k-file-contents-and-restoration).
 The [TrOCR replay](docs/ocr-portfolio-status.md#trocr-isolated-line-replay)

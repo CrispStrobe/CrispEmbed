@@ -129,9 +129,9 @@
       "engine": "granite-vision",
       "gguf": {
         "repo": "cstr/granite-vision-crispembed-GGUF",
-        "file": "granite-vision-3.3-2b-q8_0.gguf",
-        "revision": "main",
-        "approx_size_mb": 1800
+        "file": "granite-vision-3.3-2b-q8_0-vis-f16.gguf",
+        "revision": "1f751fe8a902bf6dd632ed967cfc80dd9114e7f5",
+        "approx_size_mb": 3474
       },
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
@@ -144,7 +144,7 @@
         "ref": {
           "repo": "cstr/granite-vision-crispembed-GGUF",
           "file": "granite-vision-ref.gguf",
-          "revision": "main"
+          "revision": "64c137eab189a949d5cb759daec363fc43807938"
         },
         "thresholds": {
           "*": 0.95
