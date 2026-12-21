@@ -386,8 +386,8 @@ const float * pix2struct_encode_patches(pix2struct_context * ctx, const float * 
     ggml_set_name(pe_inp, "pos_emb");
     ggml_set_input(pe_inp);
     x = ggml_add(gc, x, pe_inp);
+    // This is computed from pixels and positions. Only those leaves are inputs.
     ggml_set_name(x, "enc_input");
-    ggml_set_input(x);
 
     for (int li = 0; li < ctx->enc_layers; li++) {
         const auto & L = ctx->enc[li];
