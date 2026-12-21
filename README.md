@@ -55,7 +55,8 @@ original Q4_K file using the [same prompt, resize and greedy
 decoding settings](docs/ocr-portfolio-status.md#internvl25-2b-q8).
 The `internvl2-2b` alias now selects Q8. Use `internvl2-2b-q4k-legacy`
 for the old file, which repeated text on the form.
-A [controlled conversion](docs/ocr-portfolio-status.md#internvl25-form-and-invoice-controls)
+The experimental [`internvl2-2b-q4k`](https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/tree/cb71d28e4f57b22468506ff99e11b5193b17891e)
+[conversion](docs/ocr-portfolio-status.md#internvl25-form-and-invoice-controls)
 restoring the vision matrices to F16 brought Q4_K down to 11.36% on
 average but worsened both historical German pages. On the invoice,
 Markdown separators accounted for 175 of the 177 Q4_K character edits.
@@ -76,7 +77,7 @@ Granite and TrOCR Q4_K files include Q4_0 vision matrices. Restoring
 original F16 weights recovered [the archived encoder or image checks](docs/ocr-portfolio-status.md#q4_k-file-contents-and-restoration).
 The [TrOCR replay](docs/ocr-portfolio-status.md#trocr-isolated-line-replay)
 traced two empty outputs to loader refusals. Keep the Q4_K guard enabled.
-The audit variants are unpublished.
+The TrOCR restoration remains a diagnostic.
 
 Three details matter when choosing a model.
 

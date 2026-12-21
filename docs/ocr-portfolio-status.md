@@ -20,7 +20,9 @@ comparing the two InternVL files.
 
 The 96-alias inventory and default scores below record the audit baseline.
 The current CLI selects Q8 for `internvl2-2b`. Use `internvl2-2b-q4k-legacy`
-for the original file. The 2B model now uses its own chat template, Pillow
+for the original file. [`internvl2-2b-q4k`](https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/blob/cb71d28e4f57b22468506ff99e11b5193b17891e/precision-variants.json)
+restores 98 vision matrices from F16 and retains the Q4_K decoder.
+The 2B model now uses its own chat template, Pillow
 resize and greedy decoding, with exact GELU on CPU F16. Granite defaults to
 the image grid on compatible files. Paddle interpolates positions and
 Unlimited OCR 2 Q8-sh16 on CPU uses fast decoding. The engine gate and

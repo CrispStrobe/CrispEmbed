@@ -500,6 +500,8 @@ static const ModelHash k_model_hashes[] = {
       "818c22b2e8a9462d5e79e43ad828fab3e1c62be6c9ea0770a8fcd24c2bbb1a4b" },
     { "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/f57a449655f31262a83db61ca62be7f69d118502/internvl2.5-2b-q4_k.gguf",
       "099323e799cfd9ba0167adc8478622d06c2c89d054268fd934cdd5dd5d68dbd7" },
+    { "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/cb71d28e4f57b22468506ff99e11b5193b17891e/internvl2.5-2b-q4_k-vis-f16.gguf",
+      "693c9748317534062dacc41e5b463eb5ad68e27b47ca88dab3218d8dc69cb2bb" },
     { "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1/internvl2-1b-q8_0.gguf",
       "48984136b50afa689b725f5f895b08e7b8bf9cb165772462da2598b459148f6c" },
     { "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/main/internvl2-1b-q4_k.gguf",

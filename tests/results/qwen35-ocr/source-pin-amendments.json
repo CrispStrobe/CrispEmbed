@@ -315,6 +315,21 @@
             "3b314143547485e476295101638062d12ccf2a2f qwen35 OCR: say how to fit an image over the native patch bound"
           ],
           "reason": "The page-bound diagnostic reports fitted dimensions on rejection. The automatic patch fitting branch is restricted to OvisOCR2 and remains bypassed when CRISPEMBED_OVISOCR2_NO_FIT is set. Frozen LightOn inference and evidence are retained."
+        },
+        {
+          "from_sha256": "b32af4862281ed75c55b4fba2802ff67a5842d85e3b1a9bbaf9facb7e1b1110f",
+          "to_sha256": "eed7a95738d47e54c9b193ed080c83707a0c3e7f0d7d886b96b67b6ad25d96f3",
+          "to_blob": "06a1f5c2f076f7b7f886a63b66e040f516d103f3",
+          "recorded_at_commit": "7ac8dd5664c53be7bd9e00de2f9dfebc712adca7",
+          "recorded": "2026-12-21",
+          "changed_by": [
+            "30aa38639efe400a586f46922173591a63a2c377 Isolate full Space paper geometry and extended KV in an OvisOCR3 audit executable",
+            "dde4bf6e59ab2b41af9b21d2d2e26571137e9242 Test 4032-patch OvisOCR3 Markdown on real pages without raising production limits",
+            "5f6aeaa16016de9cb63db259d6d058322c2887fe Collect residuals and final norm on the default Ovis graph and the CPU reference decoder",
+            "b6298752fe33aa065e43e40728f3734a749fb94b Check Space processor geometry and compare forty OvisOCR3 Markdown prefill stages per case",
+            "6c5af5e66a7c1174fb335585a82bae20c9848efa Compare OvisOCR3 Markdown inputs and matched-prefix logits against original generation"
+          ],
+          "reason": "OvisOCR3 Markdown test targets capture processor inputs, prefill stages and matched logits. Only the paper audit expands KV to 6144 tokens. Production keeps the 4096-token limit and frozen LightOn receipts."
         }
       ]
     },
@@ -375,6 +390,20 @@
             "92fad739 qwen35_vision: keep vision_host_inputs out of the test-only renamed copies"
           ],
           "reason": "Additive default-off gate CRISPEMBED_QWEN35_OCR_GPU: new file src/qwen35_ocr_gpu.cpp (standard-ggml-op vision/decoder pipeline), linked into the same targets; qwen35_ocr.cpp only creates it when the gate is on (otherwise the graph decoder / decoder_cpu selection is unchanged); qwen35_vision.cpp gains vision_host_inputs(), a new function that vision_cpu does not call. Default and =0 paths unchanged."
+        },
+        {
+          "from_sha256": "2ca5622c4cac51d1d92cb033c760f135508aee0d034b8e0780fc08f07ed49875",
+          "to_sha256": "25a8e14e80f5651d6a51f58c1af5fdf8bab6d3105939fb4f505e4c5b5c2319c7",
+          "to_blob": "642e8a6c98d3e5f546d84c6b3434de1b489556ff",
+          "recorded_at_commit": "7ac8dd5664c53be7bd9e00de2f9dfebc712adca7",
+          "recorded": "2026-12-21",
+          "changed_by": [
+            "7fe3bc57af10ecaad55c0d147272757fde293ab9 Isolate InternVL GELU drift and compare mixed Granite and InternVL page quality",
+            "ac3b8c0f631132f5f2d162a830eb24dcf3c72fa8 Parallelize precise Ovis paper attention across heads and verify tail rows against scalar math",
+            "30aa38639efe400a586f46922173591a63a2c377 Isolate full Space paper geometry and extended KV in an OvisOCR3 audit executable",
+            "d842065436fddae00a89bbc89db56b92293a1b23 Merge pull request #267 from CrispStrobe/release/v0.17.20"
+          ],
+          "reason": "The OvisOCR3 paper audit alone enables parallel attention and a larger vision limit. The regular vision path retains 4096 patches."
         }
       ]
     },

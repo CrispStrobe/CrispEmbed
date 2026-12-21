@@ -1658,6 +1658,12 @@ static const ModelEntry k_registry[] = {
       "InternVL2.5-2B legacy Q4_K, may repeat long form text", "1432 MB", "mit",
       "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
 
+    { "internvl2-2b-q4k", "internvl2.5-2b-q4_k-vis-f16.gguf",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/cb71d28e4f57b22468506ff99e11b5193b17891e/"
+      "internvl2.5-2b-q4_k-vis-f16.gguf",
+      "InternVL2.5-2B Q4_K decoder with restored F16 vision (experimental)", "1713 MB", "mit",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
+
     { "internvl2-1b", "internvl2-1b-q8_0.gguf",
       "https://huggingface.co/cstr/internvl2-1b-crispembed-GGUF/resolve/3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1/"
       "internvl2-1b-q8_0.gguf",

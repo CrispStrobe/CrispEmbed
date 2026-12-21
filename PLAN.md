@@ -21,8 +21,9 @@ mean CER. Verify longer sequences against the slow decoder beyond the
 16 matching IDs. Granite Vision multi-tile F16 averaged 7.33%, with
 39.38% on degraded print. [InternVL2.5 2B](docs/ocr-portfolio-status.md#internvl25-2b-q8)
 Q8 improved from 58.59% to 8.21% using the original chat tokens,
-Pillow resize and greedy decode. The Q4_K alias averaged 23.26%.
-Restoring F16 vision reduced Q4_K mean CER to 11.36%. The
+Pillow resize and greedy decode. The legacy Q4_K file averaged 23.26%.
+Restoring F16 vision reduced Q4_K mean CER to 11.36%. The corrected
+file is available as `internvl2-2b-q4k`. The
 [short source replay](docs/ocr-portfolio-status.md#internvl25-2b-upstream-stage-replay)
 matched all 326 F16 cosine checks with exact GELU alone. F32 computation
 with tanh GELU remained at 176. Verify exact GELU on the quants.
