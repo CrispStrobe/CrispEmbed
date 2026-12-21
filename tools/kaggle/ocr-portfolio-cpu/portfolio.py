@@ -176,6 +176,61 @@ def precision(name, scratch):
     return sp.call(cmd)
 
 
+ALIASES = """
+smt-fp pix2struct-base pix2struct-textcaps paddleocr-vl-q4k paddleocr-vl-1.6 paddleocr-vl-1.6-q4k
+paddleocr-vl-1.8 h2ovl-mississippi-800m h2ovl-mississippi-2b nanonets-ocr2-1.5b german-ocr-3.1
+firered-ocr firered-ocr-q4k qari-ocr granite-vision-q4k internvl2-2b ovisocr2-f16
+minicpm-ocr-q4_k-mix-experimental mineru25-pro-q8_0 mineru25-pro-q4_k-mix
+unlimited-ocr2-q8_0-experimental unlimited-ocr2-q4_k-mix-experimental
+""".split()
+if SHARD == "aliases":
+    REV = "9c85a16e1184ca6ed7dc38374eb61ac7340ea481"
+    CASES = ["tesseract-lstm", "tesseract-lstm-deu", "ppocrv6-tiny", "ppocrv6-small",
+             "ppocrv6-medium", "smoldocling", "granite-vision", *ALIASES]
+
+
+def alias_probe(name, scratch):
+    import gguf
+    from huggingface_hub import hf_hub_download
+    registry = json.loads(Path("tests/results/ocr-portfolio/registry.json").read_bytes())["registry"]
+    entry = registry[name]
+    path = hf_hub_download(entry["repo"], entry["path"], revision=entry["revision"], cache_dir=scratch)
+    types = {x.name: x.tensor_type.name for x in gguf.GGUFReader(path).tensors}
+    (OUT / (name + ".types.json")).write_text(json.dumps(types))
+    image = {"smt-fp": "page_transcoda.png", "german-ocr-3.1": "cc0/german_official_print.jpg",
+             "qari-ocr": "cc0/arabic_printed_line.png"}.get(name, "fox.png")
+    sample = "tests/regression/images/" + image
+    args = ["-m", path, "--ocr", sample, "--ocr-max-tokens", "512"]
+    engine = None
+    if name.startswith("pix2struct"):
+        args = ["-m", path, "--pix2struct", sample]
+    elif name.startswith("mineru"):
+        engine = "mineru25-pro"
+        os.environ["CRISPEMBED_MINERU25_PRO"] = "1"
+    elif name.startswith("unlimited-ocr2"):
+        engine = "unlimited-ocr2"
+        os.environ["CRISPEMBED_UNLIMITED_OCR2"] = "1"
+    elif name.startswith("minicpm"):
+        engine = "minicpm-ocr"
+        os.environ.update(CRISPEMBED_MINICPM_OCR="1", CRISPEMBED_QWEN35_OCR="1",
+                          CRISPEMBED_QWEN35_QUANT="1")
+    elif name.startswith("ovisocr2"):
+        engine = "ovisocr2"
+        os.environ.update(CRISPEMBED_OVISOCR2_FRONTEND="1", CRISPEMBED_OVISOCR2_INFERENCE="1",
+                          CRISPEMBED_QWEN35_VISION_PRECISE_NORM="1", CRISPEMBED_QWEN35_VISION_PRECISE_ATTN="1",
+                          CRISPEMBED_QWEN35_VISION_CASCADE_NORM="0")
+    if engine:
+        args = ["--ocr-pipeline", sample, "--ocr-engine", engine, "--ocr-rec", path,
+                "--ocr-max-tokens", "512", "--json"]
+    proc = sp.run(["build/crispembed", *args, "-t", "4"], stdout=sp.PIPE, text=True, errors="replace")
+    text = proc.stdout.strip()
+    if engine and text:
+        text = json.loads(text)["full_text"]
+    data = dict(alias=name, sample=sample, text=text, rc=proc.returncode, revision=REV)
+    (OUT / (name + ".json")).write_text(json.dumps(data))
+    return proc.returncode or int(not text.strip())
+
+
 def line_cases(name, scratch):
     import hashlib
     import urllib.request
@@ -247,6 +302,8 @@ def line_cases(name, scratch):
 
 
 def worker(name, scratch):
+    if SHARD == "aliases" and name in ALIASES:
+        return alias_probe(name, scratch)
     if SHARD == "lines":
         if name in PROBES:
             os.environ["CRISPEMBED_PPOCRV6_DET_GRAPH_COMPARE"] = "1"
@@ -292,6 +349,8 @@ def worker(name, scratch):
     def decode(*args, **kw):
         text = ocr(*args, **kw)
         data["text"] = text
+        if hasattr(runner, "transcript"):
+            text = runner.transcript(entry, text)
         expected = entry.get("expected_text")
         if expected is not None:
             data["cer"] = runner.char_error_rate(expected, text)
@@ -348,7 +407,7 @@ def main():
     elif SHARD == "recheck":
         targets.update(PROBES[n]["target"] for n in CASES if n in PROBES)
     else:
-        assert set(CASES) <= {x["name"] for x in entries}
+        assert set(CASES) <= {x["name"] for x in entries} | set(ALIASES)
     with h.build_heartbeat("build"):
         run(["cmake", "-B", "build", "-DCMAKE_BUILD_TYPE=Release",
              "-DGGML_CUDA=OFF", "-DGGML_VULKAN=OFF", *h.cache_and_link_flags()])
