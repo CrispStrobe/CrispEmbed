@@ -91,6 +91,18 @@ elif SHARD == "recheck":
              "ppocrv6-small", "ppocrv6-medium", "jina-ocr-v1"]
     CASES += [n for n in PROBES if n.startswith(("got-ocr2-", "PP-OCRv6_"))]
 
+LINES = {
+    "eng": "The quick brown fox", "deu": "Grüße aus München", "fra": "École française",
+    "spa": "Buenos días", "ita": "Città di Roma", "por": "São Paulo",
+    "nld": "Een mooie dag", "rus": "Добрый день", "ara": "مرحبا بالعالم",
+    "chi_sim": "今天天气很好", "jpn": "日本語の文章", "kor": "안녕하세요",
+}
+
+if SHARD == "lines":
+    REV = "afb24ab4d60944d2213f0e14ae6013ce0ffe2950"
+    CASES = list(LINES) + ["dbnet_trocr", "parseq", "parseq-tiny"]
+    CASES += [n for n in PROBES if "_det-" in n]
+
 # Leave empty unless the operator has accepted the specific terms for this replay.
 ACCEPTED = {}
 
@@ -164,7 +176,82 @@ def precision(name, scratch):
     return sp.call(cmd)
 
 
+def line_cases(name, scratch):
+    import hashlib
+    import urllib.request
+    import gguf
+    from PIL import Image, ImageDraw, ImageFont
+    from huggingface_hub import hf_hub_download
+    from rapidfuzz.distance import Levenshtein
+
+    def get(repo, file, revision):
+        return hf_hub_download("cstr/" + repo, file, revision=revision, cache_dir=scratch)
+
+    def cli(cmd, truth, variant):
+        r = sp.run(["build/crispembed", *cmd, "-t", "4"], text=True, errors="replace", capture_output=True)
+        text = r.stdout.strip()
+        row = dict(name=name, variant=variant, rc=r.returncode, truth=truth, text=text,
+                   distance=Levenshtein.distance(truth, text), error=r.stderr[-350:] if not text else None)
+        with (OUT / (name + ".jsonl")).open("a") as summary:
+            print(json.dumps(row), file=summary)
+
+    if name not in LINES:
+        det = get("dbnet-ic15-GGUF", "dbnet-ic15-f16.gguf", "980de5fa2523c5b8257fca82f51a5b5de13c9716")
+        if name == "dbnet_trocr":
+            model = get("trocr-small-printed-GGUF", "trocr-small-printed-q8_0.gguf",
+                        "6336865663c9068c3dae952dd514f30fd76d99b1")
+        else:
+            model = get("parseq-GGUF", name + "-q8_0.gguf", "7c4a81fb963e4580aa55bc91ac5b12d48ea4617c")
+        folder = Path("tests/regression/images")
+        cases = [(folder / "fox.png", "The quick brown fox jumps over the lazy dog. 12345")]
+        cases += [(folder / "cc0" / item["file"], item["text"]) for item in
+                  json.loads((folder / "cc0/ground_truth.json").read_bytes())["records"]]
+        for image, truth in cases:
+            cli(["--ocr-pipeline", image, "--ocr-engine", name.split("-")[0],
+                 "--ocr-det", det, "--ocr-rec", model], truth, image.name)
+        return 0
+
+    src = "e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
+    trained = Path(scratch) / (name + ".traineddata")
+    urllib.request.urlretrieve(f"https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/{src}/{trained.name}",
+                               trained)
+    print("traineddata", hashlib.sha256(trained.read_bytes()).hexdigest())
+    face = {"ara": "Noto Sans Arabic", "jpn": "Noto Sans CJK JP", "chi_sim": "Noto Sans CJK SC",
+            "kor": "Noto Sans CJK KR"}.get(name, "DejaVu Sans")
+    filename, index = sp.check_output(["fc-match", "-f", "%{file}|%{index}", face], text=True).split("|")
+    font = ImageFont.truetype(filename, 40, index=int(index))
+    text = LINES[name]
+    x, y, w, h = font.getbbox(text)
+    im = Image.new("L", (w-x+24, h-y+20), 255)
+    ImageDraw.Draw(im).text((12-x, 10-y), text, font=font, fill=0)
+    image = OUT / (name + ".png")
+    im.save(image)
+    ref = OUT / (name + "-ref.gguf")
+    bake = sp.call([sys.executable, "tools/dump_tesseract_reference.py", "--model", trained,
+                    "--image", image, "--output", ref])
+    fresh = str(Path(scratch) / "source.gguf")
+    conv = sp.call([sys.executable, "models/convert-tesseract-to-gguf.py",
+                    "--model", trained, "--output", fresh])
+    for q in ["source", "f32", "f16", "q8_0", "q4_k"]:
+        if q == "source" and conv:
+            continue
+        model = fresh if q == "source" else get("tesseract-lstm-GGUF", f"tesseract-{name}-{q}.gguf",
+                                                 "e5ec90633b66bc683cb18d941d4f9816ac51127a")
+        print(q, {t.name: t.tensor_type.name for t in gguf.GGUFReader(model).tensors}, flush=True)
+        if not bake:
+            with (OUT / f"{name}-{q}.log").open("w") as log:
+                code = sp.call(["build/test-tesseract-lstm-diff", model, ref, image], stdout=log, stderr=sp.STDOUT)
+                print(q, "diff", code)
+        cli(["-m", model, "--ocr", image], text, q)
+    return bake or conv
+
+
 def worker(name, scratch):
+    if SHARD == "lines":
+        if name in PROBES:
+            os.environ["CRISPEMBED_PPOCRV6_DET_GRAPH_COMPARE"] = "1"
+            return precision(name, scratch)
+        return line_cases(name, scratch)
     if name in ACCEPTED:
         load_flags = {"tongyi-qianwen-research": "CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE",
                       "cc-by-nc-4.0": "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE",
@@ -248,12 +335,16 @@ def main():
         run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub==0.36.0",
              "gguf==0.17.1", "rapidfuzz==3.14.3"])
         h.install_build_toolchain()
+        if SHARD == "lines":
+            run(["apt-get", "install", "-y", "fontconfig", "fonts-noto-core", "fonts-noto-cjk", "tesseract-ocr"])
     entries = json.loads(Path("tests/regression/manifest.json").read_bytes())["models"]
     targets = {x["diff"]["binary"] for x in entries if x["name"] in CASES and x.get("diff")}
     if SHARD == "precision":
         targets = {PROBES[x]["target"] for x in CASES}
     elif SHARD == "pages":
         targets = set()
+    elif SHARD == "lines":
+        targets = {"test-tesseract-lstm-diff", "test-ppocrv6-det-diff"}
     elif SHARD == "recheck":
         targets.update(PROBES[n]["target"] for n in CASES if n in PROBES)
     else:
