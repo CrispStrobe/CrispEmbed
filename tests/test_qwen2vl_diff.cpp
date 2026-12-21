@@ -113,6 +113,11 @@ static int crispembed_test_main(int argc, char ** argv) {
         printf("No vision tensors in reference — LLM-only test mode\n");
     }
 
+    if (!has_vision && !ref.has("token_ids")) {
+        fprintf(stderr, "Unsupported reference: neither a patch grid nor token IDs\n");
+        return 1;
+    }
+    if (has_vision && !ref_patches) return 1;
     int n_patches = grid_thw[0] * grid_thw[1] * grid_thw[2];
     printf("\nGrid: t=%d h=%d w=%d  n_patches=%d\n", grid_thw[0], grid_thw[1], grid_thw[2], n_patches);
 
@@ -242,7 +247,8 @@ static int crispembed_test_main(int argc, char ** argv) {
                 ggml_free(llm_out.kv_graph_ctx);
             }
         } else {
-            printf("  LLM forward failed\n");
+            fprintf(stderr, "LLM forward failed\n");
+            return 1;
         }
     }
 
@@ -273,10 +279,18 @@ static int crispembed_test_main(int argc, char ** argv) {
         }
         qwen2vl_ocr::generate_result g = {};
         if (native_gen && (!result.image_embeds || result.n_merged != n_merged_ref)) return 1;
+        // Match the native Qwen3-VL decode path, including the three
+        // image feature residuals at the decoder block outputs.
+        std::vector<const float *> ds(result.deepstack_embeds.begin(), result.deepstack_embeds.end());
+        ctx.deepstack_embeds_tmp = ds.empty() ? nullptr : ds.data();
+        ctx.n_deepstack_tmp = (int)ds.size();
         bool ok = qwen2vl_ocr::generate(ctx, native_gen ? result.image_embeds : ref_merger, n_merged_ref,
                                         result.embed_dim, grid_thw, pids.data(),
                                         (int)pids.size(), 48, g);
-        if (ok) {
+        ctx.deepstack_embeds_tmp = nullptr;
+        ctx.n_deepstack_tmp = 0;
+        if (!ok) return 1;
+        {
             printf("  gen tokens: ");
             for (int id : g.token_ids) printf("%d ", id);
             printf("\n");

@@ -902,14 +902,6 @@ def run_combined_pipeline(shard_files, merger_output, deepstack_features,
 
     # 5. LLM forward with deepstack injection
     for li in range(n_layers):
-        # Deepstack injection: at layers 0, 1, 2 add deepstack features
-        if li < len(deepstack_features) and deepstack_features[li] is not None:
-            ds_feat = deepstack_features[li]  # (n_image_tokens, D)
-            for i in range(n_image_tokens):
-                x[img_start_pos + i] += ds_feat[i]
-            intermediates[f"llm_post_ds_{li}"] = x.copy()
-            print(f"  LLM L{li} post-deepstack: img_tok[0] first5={x[img_start_pos, :5]}")
-
         prefix = f"model.language_model.layers.{li}."
 
         # Pre-attn RMSNorm
@@ -988,6 +980,18 @@ def run_combined_pipeline(shard_files, merger_output, deepstack_features,
 
         intermediates[f"llm_layer_{li}"] = x.copy()
         print(f"  LLM L{li}: first5={x[0, :5]}")
+
+        # Qwen3VLTextModel adds DeepStack after the decoder block.
+        if li < len(deepstack_features) and deepstack_features[li] is not None:
+            ds_feat = deepstack_features[li]  # (n_image_tokens, D)
+            for i in range(n_image_tokens):
+                x[img_start_pos + i] += ds_feat[i]
+            intermediates[f"llm_post_ds_{li}"] = x.copy()
+            print(f"  LLM L{li} post-deepstack: img_tok[0] first5={x[img_start_pos, :5]}")
+
+    # Do not advertise a truncated hidden state as final logits.
+    if n_layers < tc["num_hidden_layers"]:
+        return intermediates
 
     # Final norm
     final_norm_w = get_tensor("model.language_model.norm.weight")
