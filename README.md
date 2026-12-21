@@ -21,7 +21,8 @@ PP-OCRv6. For cropped regions, [OvisOCR2](docs/ovisocr2.md) has a tested
 F16 CPU configuration. Its accuracy drops sharply when fitting large pages
 into the same image budget. [OvisOCR3](docs/ovisocr3-parity.md) is a
 separate experiment. Its current patch limit excludes all five demo pages
-at their original size.
+at their original size. A [larger test configuration](docs/ovisocr3-parity.md#native-replay-at-4032-patches)
+matched Python's text on two real pages and passed 79 of 80 layer checks.
 
 Three details matter when choosing a model.
 

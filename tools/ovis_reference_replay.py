@@ -144,6 +144,10 @@ def native_markdown(path):
             summary[key] = {"tokens": len(ids), "stop_id": ids[-1],
                             "min_cosine": min(x["cosine"] for x in steps),
                             "max_abs": max(x["max_abs"] for x in steps)}
+            if "prefill_pass" in row:
+                summary[key]["prefill_pass"] = row["prefill_pass"]
+                if row["prefill_pass"] is not True:
+                    raise ValueError(f"{key}: native prefill failed despite matching output IDs")
     return summary
 
 

@@ -43,6 +43,11 @@ class NativeMarkdownTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid logit"):
             self.verify()
 
+    def test_stage_failure_despite_matching_tokens(self):
+        self.row["prefill_pass"] = False
+        with self.assertRaisesRegex(ValueError, "prefill failed"):
+            self.verify()
+
     def test_pixel_error(self):
         self.row["inputs"]["pixel_values"]["max_abs"] = .01
         with self.assertRaisesRegex(ValueError, "input drift"):

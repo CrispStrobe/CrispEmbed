@@ -58,7 +58,10 @@ passed 40/40 columns and 31/40 structure checks with each decoder.
 The [resolution study](docs/ovisocr3-parity.md#how-much-resolution-matters)
 found original two-column CER of 10.84% at 1,008 patches versus 0.64%
 at 4,032 and 18,720. The Space paper still differed at 4,032 patches.
-Keep full document qualification open.
+The [4,032-patch native test](docs/ovisocr3-parity.md#native-replay-at-4032-patches)
+matched both transcripts and 2,232 output IDs. The two-column final
+decoder norm exceeded the calibrated bound. Retain the current library
+limit pending investigation and broader testing.
 
 ### Hosted fox reference checks (21 December 2026)
 

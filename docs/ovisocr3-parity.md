@@ -142,3 +142,31 @@ resolution. The paper has no independent gold. Its percentages measure
 whitespace-normalized edit distance to the full-resolution Markdown.
 Use these results to choose a starting budget for testing. They cover
 two pages and cannot define a universal minimum.
+
+## Native replay at 4,032 patches
+
+The [test-only run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50742245084)
+used the same two images and the 4,096-patch ceiling. Both resized to
+896 by 1,152 pixels. Native F16 matched the original CPU F32 processor
+on the rendered prompt, grid, pixel values, input IDs and modality IDs.
+The native output limit was 2,048 new tokens. Both implementations stopped
+at EOS 248046 before either limit. Their raw Markdown and every completion
+ID matched on each page. The live Space rejected the requested GPU duration,
+so these results cover the Space's processor call on CPU.
+
+| Page | IDs including EOS | Prefill stages passed | Minimum cosine | Final norm max error |
+|---|---:|---:|---:|---:|
+| Two-column | 689 | 39/40 | 0.999999821 | 0.00919533 |
+| Space paper | 1,543 | 40/40 | 0.999999940 | 0.00372922 |
+
+The [80 stage records](../tests/results/qwen35-ocr/ovisocr3-markdown-4032-stages.csv)
+show one failure. On the two-column input, the worst element of the
+decoder's final normalization exceeded its calibrated allowance by 6.9%.
+The ceiling remains confined to `test-ovisocr3-markdown-4k`. The current
+library still enforces the original 1,024-patch limit.
+
+For reproduction, the [original resolution sweep](../tools/ci-heavy/ovisocr3_resolution.py)
+precedes the [native replay](../tools/ci-heavy/ovisocr3_4k.py). Use the same
+two input revisions, Markdown task and generation settings. The native
+test checks completion hashes from the original sweep. Review both the
+stage verdicts and the completion identities before drawing conclusions.
