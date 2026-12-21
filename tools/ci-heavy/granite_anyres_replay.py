@@ -89,18 +89,31 @@ def replay():
     gold = json.loads((OUT / "python.json").read_bytes())
     sp.check_call(["cmake", "-B", "build", "-DCMAKE_BUILD_TYPE=Release",
                    "-DCMAKE_CXX_FLAGS=-DGRANITE_REFERENCE_TEST", "-DGGML_NATIVE=OFF", "-DCRISPEMBED_NATIVE=OFF"])
-    sp.check_call(["cmake", "--build", "build", "-j4", "--target", "test-granite-vision-diff"])
+    sp.check_call(["cmake", "--build", "build", "-j4", "--target", "test-granite-vision-diff",
+                   "crispembed-quantize", "test-granite-anyres"])
+    sp.check_call(["build/test-granite-anyres"])
     rows = {}
-    for q in ["f16", "q8_0", "q4_k"]:
+    fresh = "--requant" in sys.argv
+    recipes = {"current-q4": "q4_k", "protected-q4": "q4_k", "protected-q8": "q8_0"}
+    if fresh:
+        original = hf_hub_download("cstr/granite-vision-crispembed-GGUF", "granite-vision-3.3-2b-f16.gguf",
+                                   revision=PIN)
+    for q in (list(recipes) if fresh else ["f16", "q8_0", "q4_k"]):
         with tempfile.TemporaryDirectory(dir=os.environ["HEAVY_SCRATCH"]) as scratch:
-            file = hf_hub_download("cstr/granite-vision-crispembed-GGUF", f"granite-vision-3.3-2b-{q}.gguf",
-                                   revision=PIN, cache_dir=scratch)
+            if fresh:
+                file = Path(scratch) / f"{q}.gguf"
+                flags = ["--tensor-type", "vis.*=f16", "--tensor-type", "proj.*=f16"] if q.startswith("protected") else []
+                sp.check_call(["build/crispembed-quantize", original, file, recipes[q], *flags])
+            else:
+                file = hf_hub_download("cstr/granite-vision-crispembed-GGUF", f"granite-vision-3.3-2b-{q}.gguf",
+                                       revision=PIN, cache_dir=scratch)
             result = sp.run(["build/test-granite-vision-diff", file, REF, RGB], text=True,
                             env=dict(os.environ, CRISPEMBED_GRANITE_ANYRES="1"),
                             capture_output=True, timeout=1600, errors="replace")
             (OUT / f"{q}.log").write_text(result.stdout + "\n" + result.stderr)
             tokens = [int(x) for x in re.findall(r"^generated (\d+)$", result.stdout, re.M)]
-            rows[q] = dict(rc=result.returncode, tokens=tokens, exact=tokens == gold["generated"],
+            rows[q] = dict(rc=result.returncode, tokens=tokens, bytes=Path(file).stat().st_size,
+                           exact=tokens == gold["generated"],
                            prompt_match="prompt_ids exact=1 " in result.stdout,
                            taps=result.stdout.count("C++ stage:"))
             (OUT / "native.json").write_text(json.dumps(rows, indent=1))
