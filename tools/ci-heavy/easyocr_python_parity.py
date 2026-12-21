@@ -44,6 +44,8 @@ M = S / "models"
 M.mkdir(parents=True, exist_ok=True)
 REPORT: dict = {"source": None, "build": {}, "python": {}, "recognizer": {}, "page": {}, "verdict": {}}
 FIXTURES = ["fox", "scan_strip", "scan_page_pd"]
+MODEL = "latin_g2" if "--latin" in sys.argv else "english_g2"
+REPORT["model"] = MODEL
 PAGES = [IMG / f"{f}.png" for f in FIXTURES] + [
     IMG / "cc0" / n for n in ("commons_test_ocr_document.jpg", "receipt_historical.png", "commons_example_receipt.png",
                               "simple_form.png", "german_official_print.jpg")]
@@ -85,7 +87,9 @@ def fetch_models():
             sys.exit(f"dbnet download failed: {e[-300:]}")
     md = S / "easyocr-models"
     md.mkdir(parents=True, exist_ok=True)
-    for name, url in (("english_g2", "https://github.com/JaidedAI/EasyOCR/releases/download/v1.3/english_g2.zip"),
+    import easyocr.config as cfg
+    spec = cfg.recognition_models["gen2"][MODEL]
+    for name, url in ((MODEL, spec["url"]),
                       ("craft_mlt_25k", "https://github.com/JaidedAI/EasyOCR/releases/download/pre-v1.1.6/craft_mlt_25k.zip")):
         if not (md / f"{name}.pth").exists():
             zp = md / f"{name}.zip"
@@ -93,16 +97,14 @@ def fetch_models():
             if rc:
                 sys.exit(f"{name} download failed: {e[-300:]}")
             shutil.unpack_archive(str(zp), str(md))
-    import easyocr.config as cfg
-
-    chars = M / "english_g2_chars.txt"
-    chars.write_text(cfg.recognition_models["gen2"]["english_g2"]["characters"], encoding="utf-8")
+    chars = M / f"{MODEL}_chars.txt"
+    chars.write_text(spec["characters"], encoding="utf-8")
     recs = {}
     for prec, extra in (("f16", ["--fp16"]), ("f32", [])):
-        rec = M / f"easyocr-english-g2-{prec}.gguf"
+        rec = M / f"easyocr-{MODEL.replace('_', '-')}-{prec}.gguf"
         if not rec.exists():
             rc, o, e, _ = sh([sys.executable, ROOT / "models" / "convert-easyocr-to-gguf.py", "--checkpoint",
-                              md / "english_g2.pth", "--charset", chars, "--output", rec, *extra])
+                              md / spec["filename"], "--charset", chars, "--output", rec, *extra])
             if rc:
                 sys.exit(f"convert failed: {(o + e)[-600:]}")
         recs[prec] = rec
@@ -152,7 +154,8 @@ def main():
     for f in FIXTURES:
         dest = OUT / f"python-{f}.json"
         r = sh([sys.executable, ROOT / "tools" / "easyocr_python_parity.py", "--image", IMG / f"{f}.png", "--manifest",
-                OUT / f"manifest-{f}-f16-default.json", "--model-dir", md, "--output", dest], timeout=5400)
+                OUT / f"manifest-{f}-f16-default.json", "--model-dir", md, "--output", dest,
+                *(["--latin"] if MODEL == "latin_g2" else [])], timeout=5400)
         REPORT["python"][f] = {"rc": r[0], "seconds": r[3], "stderr": r[2][-800:] if r[0] else ""}
         if r[0]:
             continue
