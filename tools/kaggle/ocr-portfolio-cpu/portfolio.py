@@ -82,8 +82,11 @@ PANEL = {
 }
 PANEL_MODE = SHARD
 PUBLISHED_GRID = ("publicprose", "publicprint", "publiclayout")
-if SHARD in PUBLISHED_GRID:
-    REV = "8056c7412f49f807c0e7ad35bb9c78b9c40c5578"
+if SHARD in ("torchprose", "torchprint", "torchlayout"):
+    PANEL_MODE = SHARD.replace("torch", "public")
+if PANEL_MODE in PUBLISHED_GRID:
+    REV = ("8056c7412f49f807c0e7ad35bb9c78b9c40c5578" if SHARD == PANEL_MODE else
+           "d10d930ffe1f450f53a231050d1af0ca4e38e883")
     PANEL = {"granite-vision-3.3-2b-q8_0-vis-f16": (
         "granite-vision-crispembed-GGUF", "1f751fe8a902bf6dd632ed967cfc80dd9114e7f5")}
     SHARD = "pages"

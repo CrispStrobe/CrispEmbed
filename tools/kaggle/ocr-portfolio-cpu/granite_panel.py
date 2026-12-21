@@ -57,12 +57,15 @@ def form_numbers(text):
             for key, pattern in anchors.items()}
 
 
-def compare(root):
+def compare(root, *, torch_resize=False):
     panel = json.loads((RESULTS.parent / "vlm-runtime-panel-20261220.json").read_bytes())["pages"]
     receipt = json.loads((RESULTS / "granite-published.json").read_bytes())
     summary = {}
     geometry = {}
-    for model, (commit, shards) in RUNS.items():
+    runs = RUNS.copy()
+    if torch_resize:
+        runs[DEFAULT] = ("d10d930ffe1f450f53a231050d1af0ca4e38e883", "torchprose torchprint torchlayout")
+    for model, (commit, shards) in runs.items():
         rows = {}
         public = model == DEFAULT
         revision = receipt["published" if public else "revision"]
@@ -112,5 +115,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--torch", action="store_true", help="Compare native torch resize to the public Q8 baseline")
     args = parser.parse_args()
-    args.output.write_bytes((json.dumps(compare(args.root), indent=1) + "\n").encode())
+    report = compare(args.root, torch_resize=args.torch)
+    if args.torch:
+        baseline = json.loads((RESULTS / "granite-panel.json").read_bytes())
+        if report["inputs"] != baseline["inputs"]:
+            raise ValueError("Panel inputs changed")
+        for model in RUNS:
+            if model != DEFAULT and report["runs"][model] != baseline["runs"][model]:
+                raise ValueError("Historical control changed")
+        report = dict(pillow=baseline["runs"][DEFAULT], torch=report["runs"][DEFAULT])
+    args.output.write_bytes((json.dumps(report, indent=1) + "\n").encode())

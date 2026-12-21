@@ -1,4 +1,5 @@
 #include "granite_anyres.h"
+#include "core/clean_exit.h"
 #include <cstdio>
 #include <cstring>
 #include <fstream>
@@ -19,7 +20,7 @@ static int dump_tiles(const char * source, const char * dest, bool torch_resize)
     return granite_anyres::images(granite_anyres::select(h, w), rgb.data(), h, w, 3, emit, torch_resize) ? 0 : 1;
 }
 
-int main(int argc, char ** argv) {
+static int crispembed_test_main(int argc, char ** argv) {
     if (argc == 4 && (!std::strcmp(argv[1], "--torch") || !std::strcmp(argv[1], "--pillow")))
         return dump_tiles(argv[2], argv[3], !std::strcmp(argv[1], "--torch"));
     if (argc != 1) return 2;
@@ -78,4 +79,8 @@ int main(int argc, char ** argv) {
     }
     std::puts("Granite any-resolution grid, pixels, patch ordering and row delimiters passed");
     return 0;
+}
+
+int main(int argc, char ** argv) {
+    core_util::clean_exit(crispembed_test_main(argc, argv));
 }

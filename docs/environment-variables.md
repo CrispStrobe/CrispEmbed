@@ -412,7 +412,13 @@ generation bound and periodic-loop guard still apply. Set
 
 For Granite Vision 3.3 files with a compatible newline vector, the default
 uses the upstream image grid. Set `CRISPEMBED_GRANITE_ANYRES=0` to use
-the single thumbnail and reduce context memory. For Qwen-family software
+the single thumbnail and reduce context memory. On multi-tile inputs,
+`CRISPEMBED_GRANITE_TORCH_RESIZE=1` selects the fast processor's uint8
+bicubic arithmetic. The default retains Pillow rounding because the Q8
+census form lost heading order with the exact resize. See the
+[Granite source comparison](ocr-portfolio-status.md#granite-full-page-python-replay).
+
+For Qwen-family software
 Vulkan devices, CPU fallback defaults on. Set
 `CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN=0` to test the software renderer.
 
@@ -818,7 +824,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_GRANITE_LLM_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` | last token's per-layer hidden states — the gv_llm_decode_step scalar path does NOT exercise the graph, so this is the only way to diff it. |
 | `CRISPEMBED_GRANITE_LLM_SCALAR` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_OCR_BENCH` | on | off | bool | debug | `src/granite_vision_ocr.cpp` |  |
-| `CRISPEMBED_GRANITE_TORCH_RESIZE` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/granite_vision_ocr.cpp` |  |
+| `CRISPEMBED_GRANITE_TORCH_RESIZE` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` | Exact processor pixels help the F16 parity probe but regrouped census headings on Q8. |
 | `CRISPEMBED_GRANITE_VIS_DBG` | on | off | bool | debug | `src/granite_vision_ocr.cpp` |  |
 | `CRISPEMBED_GRANITE_VIS_SCALAR` | on | off | bool | default-off experimental / opt-in | `src/granite_vision_ocr.cpp` | F16-table gelu + Q8_0-quantized activations in the attn matmuls — is fixed inside gv_run_vit_graph via explicit F32 gelu + CPU F32 weight casts.) |
 

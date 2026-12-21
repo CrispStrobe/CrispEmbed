@@ -1415,7 +1415,8 @@ static const char * gv_recognize(granite_vision_context * ctx, const uint8_t * p
     };
     std::vector<float> proj_features;
     if (anyres) {
-        const bool torch_resize = !core_env::explicitly_off("CRISPEMBED_GRANITE_TORCH_RESIZE");
+        // Exact processor pixels help the F16 parity probe but regrouped census headings on Q8.
+        const bool torch_resize = core_env::on("CRISPEMBED_GRANITE_TORCH_RESIZE");
         if (!granite_anyres::images(grid, pixels, height, width, channels, encode, torch_resize)) return nullptr;
         if (!granite_anyres::pack(grid, projected, D, ctx->get("image_newline"), proj_features)) return nullptr;
         if (bench) fprintf(stderr, "[granite_ocr-bench] grid=%dx%d packed=%d\n", grid.rows, grid.cols, grid.packed());

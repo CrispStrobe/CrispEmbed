@@ -9,7 +9,7 @@ and `enable_gpu` false. Set `SHARD` in the copy, then use
 `kaggle kernels push -p <folder>`. No credentials belong in the source.
 The first two runs used the optional compiler cache dataset. Remove it
 from the array when unavailable. The `pages`, `legacy`, `upstream`,
-`granite*`, `grid*`, `intern*` and `dash*` shards need the
+`granite*`, `grid*`, `public*`, `intern*` and `dash*` shards need the
 `crispembed-vlm-parity-pages` dataset with the six hashes in
 [the original panel](../../../tests/results/vlm-runtime-panel-20261220.json).
 
@@ -34,6 +34,7 @@ from the array when unavailable. The `pages`, `legacy`, `upstream`,
 | grid8 / grid4 / grid16 | Same files and prose inputs with the thumbnail, local tiles, feature unpadding and newline embeddings |
 | gridprint / gridlayout | Granite F16 on German Antiqua and degraded print / English form and table. Record ordered CER and word counts with multiplicity |
 | gridmixprint / gridmixlayout | Same four pages with F16 vision and projector, Q8 attention and final block, Q6_K down projections and Q4_K elsewhere |
+| torchprose / torchprint / torchlayout | Published Granite Q8 with native Torch-compatible resize on the same six pages |
 | publicprose / publicprint / publiclayout | Published Granite Q8 with F16 vision and projector on the same six pages. Leave grid selection at the runtime default and check the file digest |
 | gridmixprose | Same mixed decoder on German and English prose |
 | internchat | InternVL2.5 2B Q8 on English prose and German Antiqua. Add the source chat prompt, then Pillow resizing, then greedy decoding |
@@ -146,6 +147,36 @@ stream checksums and tensor counts, or add
 `--check ../../../tests/results/ocr-portfolio/reference-index.json` to
 validate against the recorded runs. The tool reads the archives in
 place without extracting weight files or uploading references.
+
+Use `granite_panel.py ROOT granite-torch-panel.json --torch` to compare
+the three torch shards with the frozen public Q8 baseline. The pinned
+test commit enabled the new resize by default. On current main, set
+`CRISPEMBED_GRANITE_TORCH_RESIZE=1` to reproduce it. The same
+historical controls and labels are required. Run `granite_tiles.py` with
+the page dataset to compare both resize paths with the original fast
+processor on the panel and fox. This check needs no model weights.
+
+### Granite full-page source comparison
+
+Run `granite_source.py` as a private CPU script separately for
+`real_en-form-economic-journal-67.jpg` and
+`real_de-degraded-freiligrath-46.jpg`. Set `PAGE` in the submitted copies.
+Run the degraded print case again with `PIXELS = True` to inject the
+normalized reference tiles after the native resize. Use the same page
+dataset as the grid workers. For the recovery test use
+`fox.png`, which comes from Git. Keep the weights and transient reference
+GGUF on the worker. The script runs independent greedy generations. A
+completed kernel can preserve a failing native result for investigation.
+
+Save `source.json`, `native.txt` and `status.json` under `sourceform/`,
+`sourceprint/`, `sourcepixels/` and `sourcefallback/` respectively. Under that same root,
+place the original page labels in `grid-compare/` and IBM revision
+`bf66a8244401a8e26d2ff429aa82df8550a289e5`'s tokenizer in
+`granite-tokens/tokenizer.json`. With RapidFuzz and tokenizers installed,
+run `python granite_compare.py ROOT tests/results/ocr-portfolio`. Only
+compare logits through the first different token. Later predictions
+condition on different histories. Check the strict exit code separately
+from page edits.
 
 ### Checking public aliases on a CPU worker
 

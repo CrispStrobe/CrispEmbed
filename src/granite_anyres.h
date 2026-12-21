@@ -55,7 +55,7 @@ inline Grid select(int h, int w) {
 
 // Emit CHW thumbnail first, then row-major crops of the aspect-preserving canvas.
 template <class Emit>
-bool images(const Grid & g, const uint8_t * pixels, int h, int w, int channels, Emit emit, bool torch_resize = true) {
+bool images(const Grid & g, const uint8_t * pixels, int h, int w, int channels, Emit emit, bool torch_resize) {
     if (!pixels || !g.rows || (channels != 1 && channels != 3 && channels != 4)) return false;
     std::vector<uint8_t> rgb, resized;
     std::vector<float> pillow, chw(3 * tile * tile);

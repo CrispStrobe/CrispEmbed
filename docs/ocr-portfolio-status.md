@@ -874,6 +874,64 @@ it improved from 39.38% to 21.03%, but on the
 from 2.43% to 7.81% despite dropping from four to two digit edits.
 Do not promote this conversion on the strength of the mean alone.
 
+### Granite full-page Python replay
+
+The [stage measurements and output scores](../tests/results/ocr-portfolio/granite-source-pages.json)
+use IBM revision `bf66a824`, Transformers 4.57.6, the fast LLaVA-NeXT
+processor and F32 PyTorch SDPA. Each run baked reference tensors and
+passed the same decoded RGB bytes to the F16 native test. Both decoders
+generated greedily with a 1,024-token limit. The strict gate checks
+minimum row cosine at 0.99 and requires exact prompt and completion
+IDs. The two full-page tests failed that gate.
+
+| Input | Prompt IDs matched | Passed | First failure | Packed minimum cosine | Prefill logit cosine | Completion IDs |
+|---|---:|---:|---|---:|---:|---|
+| Census form | 5,404 | 104/107 | Tile 6, layer 26 | 0.983801 | 1.000000 | 794/794 exact through EOS |
+| Degraded print | 5,482 | 84/114 | Thumbnail, layer 15 | 0.049320 | 0.999994 | First 28 exact, Python 166 and native 159 through EOS |
+
+**Census form.** The three failures were vision layer 26 on tile 6
+(0.976140 cosine, 1.59 max absolute error), its projector and the packed
+features. All 40 decoder block checks passed. Both models omitted page
+47 and printed 8 and 28 for questions 3 and 23. Decoding the identical
+IDs with the same tokenizer gave 53 edits each (2.43%). IBM's processor
+removed three spaces before question marks, leaving 50 edits (2.30%).
+The shared number errors already occur in the Python blueprint.
+
+**Degraded print.** Python made 228 edits (47.01%) and native F16 made
+245 (50.52%). At zero-based index 28, Python preferred ` P` over ` und`
+by 0.001788. Native F16 preferred ` und` by 0.032349. Later logits depend
+on different histories. The 30 failed checks include a length mismatch.
+The thumbnail differed by up to 0.00784 after normalization. Layer 15
+reached 0.603546 minimum cosine with 6.10 max absolute error. This native
+transcript differs from the earlier F16 CLI run below, which loaded the
+JPEG independently.
+
+**Pixel control.** The same Python prompt and reference completion were
+reproduced on a second CPU worker. Feeding its normalized tiles to the
+F16 test recovered 114/114 checks and all 166 completion IDs. Minimum
+packed cosine rose from 0.049320 to 0.999998. Prefill logit maximum
+absolute error fell from 0.114 to 0.00435. This isolates an input
+preprocessing difference even though the source itself struggles on
+this page.
+
+The [native resize comparison](../tests/results/ocr-portfolio/granite-tiles.json)
+then tested the shared Torch uint8 bicubic implementation against the
+fast processor using the same decoded RGB input on six pages and the
+fox fixture. All 27,426,816 normalized values across 62 tiles matched
+byte for byte. The previous Pillow path differed at 15,081 values,
+including 9,090 on degraded print. These counts measure the input to
+the vision tower. The 114/114 result above used injected Python pixels.
+
+**Published Q8 comparison.** The [six-page A/B](../tests/results/ocr-portfolio/granite-torch-panel.json)
+used the same file, page hashes and grid geometry. The exact resize
+raised mean CER from 8.05% to 8.29%. The form rose from 51 to 79 edits
+(2.34% to 3.63%). It grouped A through E before the descriptions and
+kept all four digit errors. German prose gained one edit. Degraded
+print changed wording but retained 213 edits. The other three normalized
+outputs were identical. Keep Pillow rounding for normal use. Set
+`CRISPEMBED_GRANITE_TORCH_RESIZE=1` for the fast processor's arithmetic.
+The test revision `d10d930ff` selected that path by default.
+
 ### Granite decoder recovery
 
 The previous scalar fallback continued at the current position with
@@ -883,7 +941,7 @@ and values from the F16 graph cache into the scalar layout. If compute
 fails or the transfer cannot be performed safely, recognition returns
 an error instead of continuing with missing history.
 
-A CPU test forced graph allocation failure after four decode steps on
+A [CPU test](../tests/results/ocr-portfolio/granite-source-pages.json) forced graph allocation failure after four decode steps on
 the fox fixture. The test restored 2,510 positions (2,506 prompt and
 four generated), passed all 72 checks and reproduced all 33 Python IDs
 through EOS. This tests recovery on a short input. The six-page runs
@@ -915,8 +973,8 @@ F16 and Q8 kept text between successive labels but dropped page number
 47. All three read question 3 as 8 and 23 as 28. All 101 invoice digits
 matched in order. That check cannot establish cell placement. The degraded
 page alone accounts for the advantage of mixed Q4_K in the mean. Retain
-Q8 as the stage-verified default and check the source model on these
-pages before diagnosing the remaining errors.
+Q8 as the default based on the short stage replay and the form comparison.
+See the [full-page source replay](#granite-full-page-python-replay) for F16.
 
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|

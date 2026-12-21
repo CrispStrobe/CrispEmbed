@@ -6,10 +6,13 @@
 
 [Published precision variants](docs/ocr-portfolio-status.md#published-precision-variants)
 are pinned in the registry. [Granite Q8](docs/ocr-portfolio-status.md#published-granite-q8-page-replay)
-averaged 8.05% CER, including 43.92% on degraded print. Compare the
-original Python decode on that page and the census form. All three CPU
-profiles misread labels 3 and 23. Inspect the first divergent logits and
-mixed Q4_K decoder block 39 before attributing these errors to precision.
+averaged 8.05% CER, including 43.92% on degraded print. The
+[Python replay](docs/ocr-portfolio-status.md#granite-full-page-python-replay)
+reproduced the census digit errors. On degraded print, exact processor
+pixels recovered all 114 checks and 166 IDs in the F16 control. The
+native Torch resize matched all 62 tiles but regressed Q8 form layout.
+Keep it opt-in. Compare mixed Q4_K decoder block 39 and test JPEG
+decoding separately from resize before extending these conclusions.
 
 [OvisOCR3 at the original paper geometry](docs/ovisocr3-parity.md#full-resolution-space-paper)
 matched 1,679 IDs through EOS and 39/40 intermediate checks. Investigate

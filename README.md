@@ -48,6 +48,10 @@ under `granite-vision`. It passed [72/72 stage checks](docs/ocr-portfolio-status
 On the [six-page CPU panel](docs/ocr-portfolio-status.md#published-granite-q8-page-replay)
 Q8 read both clean prose pages exactly but averaged 8.05% error, including
 43.92% on degraded German print. Check form numbers manually.
+The [original Python model](docs/ocr-portfolio-status.md#granite-full-page-python-replay)
+made the same census number mistakes as F16. For processor parity use
+`CRISPEMBED_GRANITE_TORCH_RESIZE=1`. It matches Python's normalized
+pixels but worsened Q8 form layout, so the default retains Pillow rounding.
 The smaller `granite-vision-q4k` passed 71/72, missed decoder block 39
 and averaged 5.15% error but grouped the form headings together. Both reproduced the
 33-token reference. Use `granite-vision-q8-legacy` or `granite-vision-q4k-legacy`
