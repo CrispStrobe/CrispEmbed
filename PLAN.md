@@ -4,6 +4,11 @@
 
 ## Hosted OCR CPU sweep (21 December 2026)
 
+[OvisOCR3 at the original paper geometry](docs/ovisocr3-parity.md#full-resolution-space-paper)
+matched 1,679 IDs through EOS and 39/40 intermediate checks. Investigate
+the final norm error and measure peak memory on more inputs before
+extending the test target's 6,144-token cache to production.
+
 [Paddle position interpolation](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation)
 improved 45 of 46 comparisons including the new Japanese and German
 lines, form and receipt. Resolve the 1.6 Q4_K table regression and the

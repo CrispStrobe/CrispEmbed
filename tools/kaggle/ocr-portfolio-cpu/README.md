@@ -136,3 +136,19 @@ stream checksums and tensor counts, or add
 `--check ../../../tests/results/ocr-portfolio/reference-index.json` to
 validate against the recorded runs. The tool reads the archives in
 place without extracting weight files or uploading references.
+
+### Checking public aliases on a CPU worker
+
+Set `REV` to a public CrispEmbed commit and `ALIASES` to a space-separated
+list in a private copy of `registry_smoke.py`. Run with Internet enabled.
+Each alias gets an empty cache. The script checks the CLI listing, download,
+SHA-256 pin and byte-for-byte repeat of the fox output offline. Inspect
+`registry.json` separately for OCR accuracy. Identical runs can both be wrong.
+
+For an offline handoff to a publisher, `prepare_precision.py` runs the same
+conversion as `tools/ci-heavy/ocr_precision_publish.py`. Set `MODEL` to
+`granite` or `internvl` and retain the tested conversion commit. Keep the
+kernel private and credential-free. Verify source revision, filenames, byte
+counts and SHA-256 against the conversion report on the receiving host before
+publication. The publisher checks the parent revision and reads back the new
+files from a fresh cache.

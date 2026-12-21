@@ -23,6 +23,9 @@ into the same image budget. [OvisOCR3](docs/ovisocr3-parity.md) is a
 separate experiment. Its current patch limit excludes all five demo pages
 at their original size. A [larger test configuration](docs/ovisocr3-parity.md#native-replay-at-4032-patches)
 matched Python's text on two real pages and passed 79 of 80 layer checks.
+The [full-resolution paper test](docs/ovisocr3-parity.md#full-resolution-space-paper)
+also matched all 1,679 Python IDs through EOS at 14,628 patches.
+One of 40 intermediate checks exceeded its absolute tolerance.
 
 The [CPU audit by model and precision](docs/ocr-portfolio-status.md)
 shows which outputs matched original Python runs, where quantization

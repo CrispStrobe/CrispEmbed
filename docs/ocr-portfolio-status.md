@@ -843,7 +843,7 @@ Do not promote this conversion on the strength of the mean alone.
 
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|
-| OvisOCR3 | At 4,032 patches the [test-only Markdown replay](ovisocr3-parity.md#native-replay-at-4032-patches) matched 689 and 1,543 completion IDs through EOS | 39/40 and 40/40 prefill checks. One final norm max error missed by 6.9%. Shipping plain mode caps at 1,024 patches. Full Space geometry and BF16 remain unverified |
+| OvisOCR3 | At 4,032 patches the [test-only Markdown replay](ovisocr3-parity.md#native-replay-at-4032-patches) matched 689 and 1,543 completion IDs through EOS | 39/40 and 40/40 prefill checks. One final norm max error missed by 6.9%. Shipping plain mode caps at 1,024 patches. [Full paper](ovisocr3-parity.md#full-resolution-space-paper) matched 1,679 IDs and 39/40 stages. Other full-sized examples and BF16 remain unverified |
 | OvisOCR2 | F16 is suitable for testing small crops | Poor full-page results, especially the form. Keep independent of OvisOCR3 |
 | InternVL2-1B | Exact short fixture, earlier corrected F16 replay 163/163 | 104 Q4_K misses on that replay. Prefer Q8 on pages, still 11.43% CER |
 | H2OVL 2B | F16 54/54. Q8 preserved last argmax | 12 Q8 misses starting at decoder layer 7, last logits 0.998037 |

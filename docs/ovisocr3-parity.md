@@ -1,8 +1,9 @@
 # OvisOCR3 runtime comparison
 
-**The current CPU port supports a small plain-text input. It cannot run
-the Space's example pages at their original geometry.** Matching a short
-output does not establish full-page quality.
+**The shipping CPU path supports a small plain-text input.** A separate
+[full-resolution test](#full-resolution-space-paper) matched the Space
+paper's entire Python Markdown completion. The installed library retains
+its 1,024-patch limit.
 
 ## Which implementation is being compared?
 
@@ -170,3 +171,29 @@ precedes the [native replay](../tools/ci-heavy/ovisocr3_4k.py). Use the same
 two input revisions, Markdown task and generation settings. The native
 test checks completion hashes from the original sweep. Review both the
 stage verdicts and the completion identities before drawing conclusions.
+
+## Full-resolution Space paper
+
+The [hosted CPU replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50869715818)
+used the original paper at 1,696 by 2,208 processed pixels. The
+14,628 patches yielded 3,657 visual tokens and 3,783 total prompt IDs.
+The [input and completion checks](../tests/results/qwen35-ocr/ovisocr3-markdown-14628.json)
+matched the prompt, grid, modality IDs, input IDs and all 22,468,608
+pixel values exactly. Native F16 matched the original Transformers CPU
+F32 run on raw Markdown and all 1,679 generated IDs through EOS 248046.
+These 5,462 total tokens explain why raising only the patch limit fails.
+
+The first native run [timed out at 4,200 seconds](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50849778360).
+Packing keys and values by head and computing independent heads in
+parallel took 595 seconds for native inference on the retry. All 12
+vision layers checked the last query of every head against scalar
+attention. The [stage report](../tests/results/qwen35-ocr/ovisocr3-markdown-14628-stages.csv)
+passed 39/40 comparisons. Final decoder normalization had minimum cosine
+0.999999762 and maximum absolute error 0.0138526, 2.32 times its calibrated
+allowance. This kept CI red. The threshold is unchanged.
+
+Run `tools/ci-heavy/ovisocr3_4k.py --paper-full` with the original
+resolution sweep dependencies. Only `test-ovisocr3-markdown-paper`
+uses the extended 6,144-token cache and full paper geometry. This is
+one example without independent gold. Other Space inputs, GPU BF16
+and a bounded production memory policy still need validation.

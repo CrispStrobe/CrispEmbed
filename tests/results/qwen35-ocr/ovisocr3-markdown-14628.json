@@ -1,0 +1,53 @@
+{
+  "exact_ids": true,
+  "inputs": {
+    "input_ids": {
+      "count": 3783,
+      "hf_norm": 15017274.23289423,
+      "native_norm": 15017274.23289423,
+      "cosine": 1.0,
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    "mm_token_type_ids": {
+      "count": 3783,
+      "hf_norm": 60.473134530963414,
+      "native_norm": 60.473134530963414,
+      "cosine": 1.0000000000000002,
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    "image_grid_thw": {
+      "count": 3,
+      "hf_norm": 174.01436722293937,
+      "native_norm": 174.01436722293937,
+      "cosine": 1.0000000000000002,
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    "pixel_values": {
+      "count": 22468608,
+      "hf_norm": 4674.634810363046,
+      "native_norm": 4674.634810363046,
+      "cosine": 0.9999999999999998,
+      "max_abs": 0.0,
+      "rms": 0.0
+    }
+  },
+  "prompt_equal": true,
+  "prefill_pass": false,
+  "prefill_sha256": "4f1afa44b2f3b601c9f706e09392d888a529ba2b40528f6a56fcbdd0af1449c8",
+  "native_seconds": 595.093067,
+  "run": 50869715818,
+  "python_run": 50734675754,
+  "grid": [
+    1,
+    138,
+    106
+  ],
+  "tokens": 1679,
+  "eos": 248046,
+  "text_sha256": "892bf0e831dc30cc519a7026599141882019188f0bd401e8ca92459f1078952c",
+  "ids_sha256": "00d136548b4f8a8c6e23292881de1d8c8db9685ae460e30b708e11896ef97779",
+  "attention_checks": 12
+}
