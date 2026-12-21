@@ -483,7 +483,15 @@ static void sd_vision_forward(smoldocling_context * ctx, const float * image, in
     if (pos_t) {
         std::vector<float> pos_buf;
         const float * pos_w = sd_to_f32(pos_t, pos_buf);
-        for (int i = 0; i < T * D; i++) patch_embed[i] += pos_w[i];
+        // Transformers 4.55.4 Idefics3 multiplies each fractional coordinate
+        // by (1 - 1e-6) before right-bucketing. On full 32x32 tiles each
+        // positive index lands in the preceding bucket. 4.51.3 and the
+        // newer clamped implementation keep the identity mapping.
+        const bool shifted = core_env::on("CRISPEMBED_SMOLDOCLING_HF455_POS") && ph == 32 && pw == 32;
+        for (int i = 0; i < T; ++i) {
+            const int pos = shifted ? std::max(i / pw - 1, 0) * pw + std::max(i % pw - 1, 0) : i;
+            for (int d = 0; d < D; ++d) patch_embed[i * D + d] += pos_w[pos * D + d];
+        }
     }
 
     // ── Build ggml graph for transformer layers ──

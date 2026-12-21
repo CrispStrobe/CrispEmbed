@@ -22,6 +22,7 @@ IMAGE = "tests/regression/images/fox.png"
 
 @torch.inference_mode()
 def bake():
+    import transformers
     proc = AutoProcessor.from_pretrained(MODEL, revision=REV, use_fast=False)
     model = Idefics3ForConditionalGeneration.from_pretrained(
         MODEL, revision=REV, torch_dtype=torch.float32, attn_implementation="eager").eval()
@@ -58,7 +59,7 @@ def bake():
     writer.close()
     report = dict(source=REV, weights=WEIGHTS, image=IMAGE, prompt=prompt, ids=ids,
                   generated=generated, text=proc.decode(generated), tiles=len(captures["pixels"]),
-                  eos=model.generation_config.eos_token_id)
+                  eos=model.generation_config.eos_token_id, transformers=transformers.__version__)
     (OUT / "python.json").write_text(json.dumps(report, indent=1))
     print(report["text"], flush=True)
     return report
@@ -138,13 +139,14 @@ def main():
     snapshot = Path(hf_hub_download(MODEL, "config.json", revision=REV)).parent
     sp.check_call([sys.executable, "models/convert-smoldocling-to-gguf.py", "--model", snapshot,
                    "--output", full, "--dtype", "f32"])
-    for q in ["f16", "f16-pillow", "f16-inject", "f32-inject", "f32-pillow", "q8_0-pillow", "q4_k-pillow"]:
+    for q in ["f16", "f16-pillow", "f16-hf455-pillow", "f32-hf455-pillow", "f32-pillow",
+              "q8_0-hf455-pillow", "q4_k-hf455-pillow", "q8_0-pillow", "q4_k-pillow"]:
         dtype = q.split("-")[0]
         model = full if dtype == "f32" else hf_hub_download(
             "cstr/smoldocling-GGUF", f"smoldocling-{dtype}.gguf", revision=WEIGHTS)
         env = dict(os.environ)
-        if q.endswith("-inject"):
-            env["INJECT_PIXELS"] = "1"
+        if "-hf455-" in q:
+            env["CRISPEMBED_SMOLDOCLING_HF455_POS"] = "1"
         if q.endswith("-pillow"):
             env["CRISPEMBED_SMOLDOCLING_PILLOW"] = "1"
         ids = WORK / f"{q}.ids"
