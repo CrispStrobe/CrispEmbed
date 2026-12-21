@@ -91,7 +91,7 @@ def main():
                 results.append(dict(rc=r.returncode, **score(r.stdout.strip(), gold, texts[i])))
             (OUT / "lines.json").write_text(json.dumps(report, indent=1))
         for override in ("0", "1"):
-            for sample in ["fox.png", "cc0/commons_example_receipt.png"]:
+            for sample in ["fox.png", "cc0/commons_example_receipt.png", "cc0/simple_form.png"]:
                 image = Path("tests/regression/images") / sample
                 r = sp.run(["build/crispembed", "--ocr-pipeline", image, "--ocr-engine", "dbnet_trocr",
                             "--ocr-det", det, "--ocr-rec", model, "--json", "-t", "4"], text=True,
@@ -99,9 +99,14 @@ def main():
                 data = json.loads(r.stdout) if r.stdout.strip().startswith("{") else {}
                 report["pipeline"][f"{q}-{override}-{image.stem}"] = dict(
                     rc=r.returncode, refused="refusing TrOCR" in r.stderr,
-                    length=len(data.get("full_text", "")), regions=len(data.get("regions", [])))
+                    length=len(data.get("full_text", "")), regions=data.get("n_regions"))
             (OUT / "lines.json").write_text(json.dumps(report, indent=1))
     assert all(not x.get("rc") for arm in report["rows"].values() for x in arm)
+    for key, row in report["pipeline"].items():
+        if key.startswith(("q4_k-0-", "protected-0-")):
+            assert row["refused"] and row["rc"] != 0 and row["regions"] is None, (key, row)
+        else:
+            assert row["rc"] == 0 and row["regions"] is not None, (key, row)
 
 
 if __name__ == "__main__":
