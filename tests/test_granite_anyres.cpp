@@ -1,7 +1,28 @@
 #include "granite_anyres.h"
 #include <cstdio>
+#include <cstring>
+#include <fstream>
 
-int main() {
+static int dump_tiles(const char * source, const char * dest, bool torch_resize) {
+    std::ifstream input(source, std::ios::binary);
+    int32_t w = 0, h = 0;
+    input.read(reinterpret_cast<char *>(&w), 4);
+    input.read(reinterpret_cast<char *>(&h), 4);
+    if (!input || w <= 0 || h <= 0 || int64_t(w) * h > 32000000) return 2;
+    std::vector<uint8_t> rgb(size_t(w) * h * 3);
+    if (!input.read(reinterpret_cast<char *>(rgb.data()), rgb.size())) return 2;
+    std::ofstream out(dest, std::ios::binary);
+    const auto emit = [&](int, const std::vector<float> & tile) {
+        out.write(reinterpret_cast<const char *>(tile.data()), tile.size() * sizeof(float));
+        return out.good();
+    };
+    return granite_anyres::images(granite_anyres::select(h, w), rgb.data(), h, w, 3, emit, torch_resize) ? 0 : 1;
+}
+
+int main(int argc, char ** argv) {
+    if (argc == 4 && (!std::strcmp(argv[1], "--torch") || !std::strcmp(argv[1], "--pillow")))
+        return dump_tiles(argv[2], argv[3], !std::strcmp(argv[1], "--torch"));
+    if (argc != 1) return 2;
     using namespace granite_anyres;
     // Transformers 4.57.6 select_best_resolution and get_patch_output_size.
     struct Example {
@@ -34,10 +55,12 @@ int main() {
     if (pack(g, f, 1, nullptr, result)) return 7;
     f.pop_back();
     if (pack(g, f, 1, &newline, result)) return 8;
-    for (int channels : { 1, 3, 4 }) {
-        std::vector<uint8_t> image(200 * 800 * channels, 255);
-        int calls = 0;
-        if (!images(g, image.data(), 200, 800, channels,
+    for (bool torch_resize : { false, true }) {
+        for (int channels : { 1, 3, 4 }) {
+            std::vector<uint8_t> image(200 * 800 * channels, 255);
+            int calls = 0;
+            if (!images(
+                    g, image.data(), 200, 800, channels,
                     [&](int i, const std::vector<float> & tile_data) {
                         ++calls;
                         for (int c = 0; c < 3; ++c) {
@@ -47,9 +70,11 @@ int main() {
                                 return false;
                         }
                         return true;
-                    }) ||
-            calls != 4)
-            return 9;
+                    },
+                    torch_resize) ||
+                calls != 4)
+                return 9;
+        }
     }
     std::puts("Granite any-resolution grid, pixels, patch ordering and row delimiters passed");
     return 0;

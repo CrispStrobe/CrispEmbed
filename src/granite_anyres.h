@@ -1,6 +1,7 @@
 #pragma once
 
 #include "image_preprocess.h"
+#include "core/torch_bicubic_u8.h"
 
 #include <algorithm>
 #include <cmath>
@@ -53,15 +54,28 @@ inline Grid select(int h, int w) {
 }
 
 // Emit CHW thumbnail first, then row-major crops of the aspect-preserving canvas.
-template <class Emit> bool images(const Grid & g, const uint8_t * pixels, int h, int w, int channels, Emit emit) {
+template <class Emit>
+bool images(const Grid & g, const uint8_t * pixels, int h, int w, int channels, Emit emit, bool torch_resize = true) {
     if (!pixels || !g.rows || (channels != 1 && channels != 3 && channels != 4)) return false;
-    std::vector<float> resized, chw(3 * tile * tile);
+    std::vector<uint8_t> rgb, resized;
+    std::vector<float> pillow, chw(3 * tile * tile);
+    if (torch_resize && channels != 3) {
+        rgb.resize(size_t(h) * w * 3);
+        for (size_t i = 0; i < size_t(h) * w; ++i)
+            for (int c = 0; c < 3; ++c) rgb[i * 3 + c] = pixels[i * channels + (channels == 1 ? 0 : c)];
+        pixels = rgb.data();
+        channels = 3;
+    }
     const int top = (g.rows * tile - g.height) / 2, left = (g.cols * tile - g.width) / 2;
     for (int i = 0; i < g.count(); ++i) {
         const int rh = i ? g.height : tile, rw = i ? g.width : tile;
         if (i <= 1) {
-            resized.resize(size_t(rh) * rw * channels);
-            image_preproc::resize_bicubic_pil_u8_hwc(pixels, h, w, resized.data(), rh, rw, channels);
+            if (torch_resize) {
+                core_torch_resize::resize_rgb(pixels, h, w, rh, rw, resized);
+            } else {
+                pillow.resize(size_t(rh) * rw * channels);
+                image_preproc::resize_bicubic_pil_u8_hwc(pixels, h, w, pillow.data(), rh, rw, channels);
+            }
         }
         const int y0 = i ? (i - 1) / g.cols * tile - top : 0;
         const int x0 = i ? (i - 1) % g.cols * tile - left : 0;
@@ -69,9 +83,11 @@ template <class Emit> bool images(const Grid & g, const uint8_t * pixels, int h,
             for (int x = 0; x < tile; ++x) {
                 const int sy = y0 + y, sx = x0 + x;
                 for (int c = 0; c < 3; ++c) {
-                    const float u = sy < 0 || sy >= rh || sx < 0 || sx >= rw
-                                        ? 0.0f
-                                        : resized[(size_t(sy) * rw + sx) * channels + (channels == 1 ? 0 : c)];
+                    float u = 0;
+                    if (sy >= 0 && sy < rh && sx >= 0 && sx < rw) {
+                        const size_t j = (size_t(sy) * rw + sx) * channels + (channels == 1 ? 0 : c);
+                        u = torch_resize ? float(resized[j]) : pillow[j];
+                    }
                     chw[(c * tile + y) * tile + x] = (u - 127.5f) / 127.5f;
                 }
             }
