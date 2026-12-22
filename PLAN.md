@@ -31,7 +31,7 @@ Record the commit tested in the receipt even if the branch moves.
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
 | PUB-01 FireRed | Active | `audit/a1000-ocr-replay-20261220` at `d8194c18b` | `tests/firered_ocr_hosted.py`, FireRed precision checks and private candidate output | Private Kaggle CPU running | 2026-12-22 15:51 UTC. Check every position, inventory and eligible private output from 39b3a5489. Keep old aliases until Hub readback. |
-| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Offline reading-order follow-up | 2026-12-22 15:42 UTC. Test geometry-only column order on frozen regions under `dbnet/20261222/order/`. Next compare despeckle on fresh noise controls. |
+| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Table layout follow-up | 2026-12-22 15:56 UTC. Capture actual table regions under `dbnet/20261222/layout/` and verify table exclusion on the frozen counterexamples. Keep geometry-only ordering out of defaults. |
 | QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B simulation and replay tests | Native hosted CPU follow-up | 2026-12-22 14:29 UTC. Compare published Q8_0 and Q4_K on eight pages with actual generation and matched prompts. |
 | MIN-2604 | Conditional, unstarted | `feat/mineru2604-decoder-attribution-20261219`, verify base | `docs/qwen2vl-q4k-recipes.md` and new `tests/results/qwen2vl-q4k/` receipts | Respect existing reservation | Confirm ownership before dispatch |
 

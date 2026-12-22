@@ -111,5 +111,5 @@ python3 runner/followup_kaggle.py ACCOUNT FOLDER   # packs the kernel, does not 
 ## Still open
 
 - The despeckle test above. It needs new pages and a run; no runtime change is needed to measure it.
-- Column order. It hides the gain on the large page and on `columns`, and belongs to layout.
+- [Column order](order/README.md). Test table detection before changing reading order.
 - A second independent form with gold text.

@@ -17,6 +17,15 @@ all five upstream token sequences. Q4_K added a line break in one sentence.
 A synthetic probe exposed a missing second stop ID, 151643. This run
 predates the secondary-stop change and the Windows converter fixes.
 
+### DBNet column-order experiment
+
+[Offline reordering](tests/results/ocr-portfolio/dbnet/20261222/order/README.md)
+reduced edits from 3,312 to 1,162 on frozen CLI output with undilated
+scoring. Two known pages accounted for the entire improvement. In the
+holdout with simulated word boxes the rule misread a contributors table
+as side-by-side prose. It failed the preregistered criterion and remains
+outside the runtime. The rule hash and both result files were verified.
+
 ### DBNet follow-up on 29 pages
 
 The [complete CLI panel](tests/results/ocr-portfolio/dbnet/20261222/FOLLOWUP.md)
