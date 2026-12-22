@@ -1,0 +1,185 @@
+{
+ "schema": "crispembed.qwen3vl-trigram-protocol.v1",
+ "question": "Does the default trigram ban of 3 damage the published Qwen3-VL 2B Q8_0 file, and is a ban of 0 safe with the repetition guard of 200?",
+ "written": "2026-12-22, before any run of this job; receipt, table, form, de_prose, kafka and economic were already known with the default ban, the receipt also with ban 0",
+ "fixed": {
+  "quant": "q8_0",
+  "max_new_tokens": "2048, the runtime default",
+  "repetition_stop": "200, the runtime default",
+  "max_pixels": 1000000,
+  "threads": 4,
+  "prompt": "runtime default",
+  "case_timeout_seconds": 900
+ },
+ "arms": {
+  "ban3": "CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM unset, as shipped (default 3)",
+  "ban0": "CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0"
+ },
+ "controls": [
+  "receipt: both arms twice, ban3 ban0 ban0 ban3; token and text SHA-256 must repeat and must equal the previous jobs",
+  "form: an explicit ban of 3 must equal the unset default"
+ ],
+ "valid_pair": [
+  "both processes exit 0 and write a complete token log",
+  "same image bytes, arguments and environment except the ban",
+  "same KV slots and same patch grid",
+  "the tokens are equal up to the first token the ban forbids and differ there; they are equal throughout if it forbids none"
+ ],
+ "metrics": {
+  "cer": "pages.cer, the rule of the earlier runs",
+  "cer_leaders": "the same after runs of three or more leader dots are removed from both texts, because the labels omit leaders; used by the decision",
+  "numbers": "digit groups in the output that also stand in the label, counted with multiplicity; punctuation is ignored",
+  "amounts": "the same for groups that contain a decimal or thousands separator, which must match; not used for fr-table-tableau-france-2, where the page prints 3 50 and the label 3.50",
+  "loops": "guard stop with its cycle length; word trigrams repeated more often than in the label (extra) and label repeats that are missing (lost)",
+  "stop": "eos, guard, cap, timeout (900 s), error, or budget when the worker ran out of time, which counts as a missing pair",
+  "partial": "CORD labels cover only annotated fields: numbers and amounts count there, CER is shown but not used"
+ },
+ "decision": {
+  "recommend_ban0": [
+   "no page ends by guard, cap, timeout or error with ban 0 while it reaches EOS with ban 3",
+   "no page has fewer correct amounts or numbers with ban 0",
+   "no fully labelled page is worse by more than 0.005 cer_leaders with ban 0, and the mean is not worse",
+   "at least one holdout is better with ban 0",
+   "at least four holdouts give a valid pair"
+  ],
+  "otherwise": "keep 3 and name the failed conditions; no runtime change is made by this lane in either case"
+ },
+ "pages": [
+  {
+   "page": "commons_example_receipt.png",
+   "source": "existing",
+   "label": "full",
+   "seconds": 70,
+   "image_sha256": "0b9d3b590e617f331d17cf4a622f2088693ad58ac4654a9e297afc0d8881840f",
+   "label_sha256": "df23cb4002c43981827a542cef1246b3107d223518b4864e1eea1f51f90f292c"
+  },
+  {
+   "page": "receipt_historical.png",
+   "source": "cc0",
+   "label": "full",
+   "seconds": 200,
+   "image_sha256": "ee74bdb8c9c4d5f9e8d66b128041c03bcaa3acf8194448a8e0157f9478ad3d97",
+   "label_sha256": "7c697930ea9f503de94d5e2aa612f9442ccd85e5a0e8a92114c7293b8914b42c",
+   "license": "public domain / CC0 set"
+  },
+  {
+   "page": "receipt-cord-test-61",
+   "source": "cord",
+   "label": "partial",
+   "seconds": 75,
+   "image_sha256": "d353b8f5a91a1fb031bbde6b91b2143b7282067cd0f8569000b901de79487bf6",
+   "label_sha256": "15d2016e6b7c7b35a9e39703d38a03f67ca1796bab8f4a1803b55e76ee4784a9",
+   "license": "CC BY 4.0"
+  },
+  {
+   "page": "simple_form.png",
+   "source": "existing",
+   "label": "full",
+   "seconds": 30,
+   "image_sha256": "3d986ec0d131e4e429127627929e12fd4845313f43849c26bb3d1231c3b038dc",
+   "label_sha256": "6116b3880866a5083640c2c6d06f8c1debd23a6499bcbe5a8b8f9173b1ddf107"
+  },
+  {
+   "page": "receipt-cord-test-33",
+   "source": "cord",
+   "label": "partial",
+   "seconds": 75,
+   "image_sha256": "c0561fcfa9cd1aea727ae12b63aaadf6e9d721e1bc9510686b53f8622e42a1d5",
+   "label_sha256": "11558b1c206e29c5588485202a85a4f6bd9b1484b53589c2a344249f0416a9a3",
+   "license": "CC BY 4.0"
+  },
+  {
+   "page": "fr-table-tableau-france-2",
+   "source": "commons",
+   "label": "full",
+   "seconds": 190,
+   "image_sha256": "a6235a9827d20d70746a1c8205576bdca4796d6af3f669a20aa5a07697461869",
+   "label_sha256": "c50e403c1c10b118674743455642051049d0974fc5db055873a7b57354fdda60",
+   "license": "Public domain"
+  },
+  {
+   "page": "table.png",
+   "source": "existing",
+   "label": "full",
+   "seconds": 150,
+   "image_sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+   "label_sha256": "c0424473a0da92cc7d312a5c3ae90f1ebbc19fc5d7106d827bca88a382468503"
+  },
+  {
+   "page": "receipt-cord-test-41",
+   "source": "cord",
+   "label": "partial",
+   "seconds": 100,
+   "image_sha256": "994b983a7f51670ca67b35bbaf9a11c8852abf1711651448d4ce39f8f8119d6f",
+   "label_sha256": "68b1c34a8184144a0098a18b9c7acd8c69533302c66c8bdcaa011f64af7c2d76",
+   "license": "CC BY 4.0"
+  },
+  {
+   "page": "invoice_grid.png",
+   "source": "authored",
+   "label": "full",
+   "seconds": 35,
+   "image_sha256": "dd2b177b58df62a9b6534327373afff009a778a39bb18f5d49379442f715fc66",
+   "label_sha256": "93b970a48f6e9e2a3479d82db40fdc0695281f903906f3ffd3e8ce6122a8bfff",
+   "license": "MIT"
+  },
+  {
+   "page": "en-table-cakchiquels-13",
+   "source": "commons",
+   "label": "full",
+   "seconds": 160,
+   "image_sha256": "33e55011a5dee2a81e853a4388d35791bd4e915f509dc9f4e7df60cf50e4b5dd",
+   "label_sha256": "1bd76615c3eecc8ce45f3e16a60a127ba11e6889389716eb955308074e39f4f3",
+   "license": "Public domain"
+  },
+  {
+   "page": "real_en-form-economic-journal-67.jpg",
+   "source": "existing",
+   "label": "full",
+   "seconds": 225,
+   "image_sha256": "4d6e0d71fe7efdbce4947ccadc4dac2b15743026ea3bac9d84a45ef959a7051a",
+   "label_sha256": "33192eabf432ed2efb22b04d9d0e948105e6b13aded98f1afe139817f38b16f6"
+  },
+  {
+   "page": "de_prose.png",
+   "source": "existing",
+   "label": "full",
+   "seconds": 150,
+   "image_sha256": "4ab20c4c8f0586136c38254cfcbf909912a198314bf30708ab220df7925e8022",
+   "label_sha256": "18c19c62a9599ee2ce730779dc8559508833415430e9d38b58c10b2dfe87d605"
+  },
+  {
+   "page": "real_de-antiqua-kafka-schloss-211.jpg",
+   "source": "existing",
+   "label": "full",
+   "seconds": 175,
+   "image_sha256": "4758ee30dc4d6fa9766e05c81efbbc57a490f4ba0b11b8fa875ba67dfcbad593",
+   "label_sha256": "491294b7340812acdd0b8541f863adb2a436d14772b75535cd75b6e8733c2616"
+  },
+  {
+   "page": "en_prose.png",
+   "source": "existing",
+   "label": "full",
+   "seconds": 140,
+   "image_sha256": "928f721645a0057b65a35d5a3e07cc90ebc80917811edfebad1428a98423c9a0",
+   "label_sha256": "8adde9b187cdec6660efef6c556b6bf485fee398d4aec344aa2c9877592ed438"
+  },
+  {
+   "page": "real_de-degraded-freiligrath-46.jpg",
+   "source": "existing",
+   "label": "full",
+   "seconds": 135,
+   "image_sha256": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+   "label_sha256": "9012215853af8989a2542e0afd9b97fa07992eec9c71d0c5c8ec0005b6cefeb5"
+  },
+  {
+   "page": "fr-old-tachard-siam-102",
+   "source": "commons",
+   "label": "full",
+   "seconds": 190,
+   "image_sha256": "41d697a43ebda3989b485acaeffdfa5152a08db493a88977d5af1b3e1bc64c34",
+   "label_sha256": "45b4a4861d0f6a16186baa311d7fa2706bbf0ef236aca7b146b98226294b2552",
+   "license": "Public domain"
+  }
+ ]
+}
