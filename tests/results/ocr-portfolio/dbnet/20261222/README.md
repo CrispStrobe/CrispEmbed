@@ -53,7 +53,9 @@ and the labelled receipt are the pages that suggested the gate.
 - **Memory is not measured.** The peaks in the hosted files add up over all arms in one
   process, so the higher "on" values do not show a cost of the gate.
 
-### Not covered
+### Not covered in the first gate run
+
+The [29-page follow-up](FOLLOWUP.md) fills the large-page and CLI gaps below.
 
 - `commons_test_ocr_document`, the large two-column page, in every state. The time
   limit ended the run first.

@@ -40,6 +40,32 @@ class Precision(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "decode count"):
             precision.score(self.root, self.ref, self.ids)
 
+    def test_private_transfer_gate(self):
+        old = json.loads((Path(__file__).parent.parent / hosted.LANE / "hosted-ngram.json").read_text(
+            encoding="utf-8"))
+        report = dict(finished=True, build_mode="portable", source=old["source"],
+                      source_files=old["source_sha256"], models=old["models"], precision={}, steps={})
+        for kind, bar in precision.BARS.items():
+            exact = kind != "q4_k"
+            sim = 1.0 if exact else bar
+            row = dict(cases={}, bar=bar, minimum=sim, passes_cosine=exact, same_decoded_controls=exact)
+            if exact:
+                row["private_parts"] = [[f"firered-{kind}.gguf.part000", old["models"][kind]["bytes"], "00"*32]]
+            for case, ref in old["upstream"]["cases"].items():
+                n = len(ref["ids"])
+                row["cases"][case] = dict(cosines=[sim]*n, minimum=sim, positions=n, worst_index=0,
+                                          merger_cosine=1., reference_ids_exact=True)
+                report["steps"][f"precision-{kind}-{case}"] = {"rc": 0}
+            report["precision"][kind] = row
+        self.assertEqual(precision.verify_report(report, old), ["f16", "q8_0"])
+        row["passes_cosine"] = True
+        with self.assertRaisesRegex(ValueError, "decision"):
+            precision.verify_report(report, old)
+        row["passes_cosine"] = False
+        report["precision"]["q8_0"]["cases"]["table"]["cosines"].pop()
+        with self.assertRaisesRegex(ValueError, "partial logit"):
+            precision.verify_report(report, old)
+
     def test_bundle(self):
         folder = self.root / "out"
         hosted.prepare("account", folder, "precision")

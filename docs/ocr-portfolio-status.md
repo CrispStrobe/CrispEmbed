@@ -1,8 +1,8 @@
 # OCR CPU audit, 22 December 2026
 
-The [DBNet comparison](../tests/results/ocr-portfolio/dbnet/20261222/README.md)
-supports testing `CRISPEMBED_OCR_DET_SCORE_UNDILATED=1` on clean forms
-and receipts. Leave it unset for normal use. It can add fragments and
+The [29-page DBNet CLI comparison](../tests/results/ocr-portfolio/dbnet/20261222/FOLLOWUP.md)
+found fewer edits on 17 pages, ties on ten and more edits on two with
+`CRISPEMBED_OCR_DET_SCORE_UNDILATED=1`. Leave it unset for normal use. It can add fragments and
 cost recognition time. The [Qwen3-VL 2B comparison](../tests/results/ocr-portfolio/qwen3vl/20261222/HANDOFF.md)
 favors Q8_0 in simulation. The `qwen3vl-2b` CLI alias selects Q4_K.
 Native page verification remains open.

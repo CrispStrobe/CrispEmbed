@@ -10,6 +10,16 @@ all five upstream token sequences. Q4_K added a line break in one sentence.
 A synthetic probe exposed a missing second stop ID, 151643. This run
 predates the secondary-stop change and the Windows converter fixes.
 
+### DBNet follow-up on 29 pages
+
+The [complete CLI panel](tests/results/ocr-portfolio/dbnet/20261222/FOLLOWUP.md)
+includes the previously missing two-column document. With default scan
+cleanup, scoring without the dilation ring reduced edits from 3,951 to
+3,312 of 8,529 characters. Extra words rose from 246 to 478, runtime from
+801 to 1,123 seconds and maximum process memory from 1,927 to 3,165 MB.
+The option remains off. Manually reading the left column first improved
+the large-page result. This diagnostic used known layout.
+
 ### Hosted DBNet and Qwen3-VL controls
 
 [DBNet gate results](tests/results/ocr-portfolio/dbnet/20261222/hosted/gate-summary.md)

@@ -74,6 +74,48 @@ def stage_chunks(model, out):
     return parts
 
 
+def verify_report(report, old):
+    """Check all retained scores before retrieving any multi-GB private outputs."""
+    require(report.get("finished") and report.get("build_mode") == "portable", "partial or native build")
+    require(report["source"] == old["source"] and report["source_files"] == old["source_sha256"],
+            "source mismatch")
+    cases = old["upstream"]["cases"]
+    require(len(cases) == 5 and set(report["precision"]) == set(BARS), "incomplete panel")
+    eligible = []
+    for kind, bar in BARS.items():
+        row = report["precision"][kind]
+        require(set(row["cases"]) == set(cases) and row["bar"] == bar, "missing case or wrong threshold")
+        minimum = float("inf")
+        exact = report["models"][kind] == old["models"][kind]
+        for case, ref in cases.items():
+            r = row["cases"][case]
+            require(report["steps"][f"precision-{kind}-{case}"]["rc"] == 0, "CLI failure")
+            values = np.asarray(r["cosines"], dtype=float)
+            require(values.shape == (len(ref["ids"]),) and len(values) == r["positions"],
+                    "partial logit trace")
+            require(np.isfinite(values).all() and np.max(np.abs(values)) <= 1.000001,
+                    "invalid cosine")
+            require(np.isfinite(r["merger_cosine"]) and r["minimum"] == min(values)
+                    and r["worst_index"] == int(np.argmin(values)), "invalid minimum or merger")
+            minimum = min(minimum, r["minimum"])
+            control = old["cli"][f"{kind}-{case}"]
+            exact = exact and r["reference_ids_exact"] and control["ids_exact"]
+            require(control["correct"] and control["eos"] and not control["id_dump"], "bad CLI control")
+        require(minimum == row["minimum"] and row["passes_cosine"] == (minimum > bar),
+                "inconsistent decision")
+        require(row["same_decoded_controls"] == exact, "stale decoded control")
+        if minimum > bar and exact:
+            parts = row["private_parts"]
+            require(sum(p[1] for p in parts) == old["models"][kind]["bytes"], "incomplete parts")
+            for index, (name, size, digest) in enumerate(parts):
+                require(name == f"firered-{kind}.gguf.part{index:03d}" and size > 0
+                        and len(bytes.fromhex(digest)) == 32, "invalid staged part")
+            eligible.append(kind)
+        else:
+            require("private_parts" not in row, "unexpected private candidate")
+    return eligible
+
+
 def audit(h, files, report, save, need):
     runs = json.loads((h.OUT / "upstream.json").read_text())
     old = json.loads(Path(h.LANE, "hosted-ngram.json").read_text())

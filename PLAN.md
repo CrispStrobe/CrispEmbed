@@ -30,9 +30,9 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| PUB-01 FireRed | Active | `audit/a1000-ocr-replay-20261220` at `d8194c18b` | `tests/firered_ocr_hosted.py`, FireRed precision checks and private candidate output | Portable Kaggle CPU | 2026-12-22 15:34 UTC. Verify every generated position and inventory before any Hub upload. |
-| FIX-01 | Active | `audit/a1000-ocr-replay-20261220` at `105f1c37d` | FireRed converter and CLI tests, Qwen3-VL GGUF name and FireRed stop IDs | Private CPU smoke replay | 2026-12-22 15:14 UTC. Verify 151643, sibling isolation and portable conversion before PUB-01. |
-| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Private Kaggle CPU follow-up | 2026-12-22 14:29 UTC. Complete the large two-column page and CLI controls, quantify noise fragments. Keep gate off. |
+| PUB-01 FireRed | Active | `audit/a1000-ocr-replay-20261220` at `d8194c18b` | `tests/firered_ocr_hosted.py`, FireRed precision checks and private candidate output | Private Kaggle CPU retry | 2026-12-22 15:42 UTC. Worker 39b3a5489. Verify all five traces and source inventory before any transfer. |
+| FIX-01 | Active | `audit/a1000-ocr-replay-20261220` at `105f1c37d` | FireRed converter and CLI tests, Qwen3-VL GGUF name and FireRed stop IDs | Private CPU smoke replay running | 2026-12-22 15:42 UTC. Verify 151643, sibling isolation and portable conversion. |
+| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Offline reading-order follow-up | 2026-12-22 15:42 UTC. Test geometry-only column order on frozen regions under `dbnet/20261222/order/`. Next compare despeckle on fresh noise controls. |
 | QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B simulation and replay tests | Native hosted CPU follow-up | 2026-12-22 14:29 UTC. Compare published Q8_0 and Q4_K on eight pages with actual generation and matched prompts. |
 | MIN-2604 | Conditional, unstarted | `feat/mineru2604-decoder-attribution-20261219`, verify base | `docs/qwen2vl-q4k-recipes.md` and new `tests/results/qwen2vl-q4k/` receipts | Respect existing reservation | Confirm ownership before dispatch |
 
