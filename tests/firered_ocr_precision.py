@@ -45,21 +45,61 @@ def score(folder, baseline, ids):
                 cosines=[x[0] for x in rows])
 
 
+def expected_shapes(source):
+    """Translate the pinned FireRed safetensors header into GGML dimension order."""
+    keys = {"model.language_model.embed_tokens.weight": "l.embed_tokens.weight",
+            "model.language_model.norm.weight": "l.output_norm.weight",
+            "model.visual.pos_embed.weight": "v.pos_embed.weight"}
+    for suffix in ("weight", "bias"):
+        keys[f"model.visual.patch_embed.proj.{suffix}"] = f"v.patch_embed.{suffix}"
+        for i in range(24):
+            for src, dst in (("norm1", "norm1"), ("norm2", "norm2"), ("attn.proj", "attn_proj"),
+                             ("attn.qkv", "attn_qkv"), ("mlp.linear_fc1", "ffn_fc1"), ("mlp.linear_fc2", "ffn_fc2")):
+                keys[f"model.visual.blocks.{i}.{src}.{suffix}"] = f"v.blk.{i}.{dst}.{suffix}"
+        for i in range(4):
+            src = "merger" if not i else f"deepstack_merger_list.{i-1}"
+            dst = "merger" if not i else f"deepstack.{i-1}"
+            for layer in ("norm", "fc1", "fc2"):
+                name = layer if layer == "norm" else "linear_" + layer
+                keys[f"model.visual.{src}.{name}.{suffix}"] = f"v.{dst}.{layer}.{suffix}"
+    decoder = {"input_layernorm": "attn_norm", "post_attention_layernorm": "ffn_norm",
+               "self_attn.q_norm": "attn_q_norm", "self_attn.k_norm": "attn_k_norm",
+               "self_attn.o_proj": "attn_o"}
+    decoder.update({f"self_attn.{k}_proj": f"attn_{k}" for k in ("q", "k", "v")})
+    decoder.update({f"mlp.{k}_proj": f"ffn_{k}" for k in ("gate", "up", "down")})
+    for i in range(28):
+        for src, dst in decoder.items():
+            keys[f"model.language_model.layers.{i}.{src}.weight"] = f"l.blk.{i}.{dst}.weight"
+    require(set(source) == set(keys), "unexpected source tensor set")
+    shapes = {target: source[name]["shape"][::-1] for name, target in keys.items()}
+    require(len(shapes) == 625, "unexpected FireRed tensor count")
+    patch = shapes["v.patch_embed.weight"]
+    shapes["v.patch_embed.weight"] = [int(np.prod(patch[:-1])), patch[-1]]
+    return shapes
+
+
+def shape_digest(shapes):
+    return hashlib.sha256(json.dumps(shapes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def verify_layout(entries):
+    # Derived by applying expected_shapes to the upstream model.safetensors header
+    # at FireRedTeam/FireRed-OCR revision 7bf5e9d91d3bb6bf91a3b6bc66d163096b696e50.
+    shapes = {key: value[1] for key, value in entries.items()}
+    require(shape_digest(shapes) == "bbb59881ef09ae6c6bcfde707b23100b5120df9cffe8fd3da280a124ca4b305e",
+            "GGUF keys or dimensions differ from pinned source")
+    for key, (kind, _) in entries.items():
+        if "norm" in key or key.endswith(".bias"):
+            require(kind == "F32", f"unprotected norm or bias: {key}")
+
+
 def inventory(path):
     import gguf
     reader = gguf.GGUFReader(path)
     entries = {t.name: [t.tensor_type.name, list(map(int, t.shape))] for t in reader.tensors}
     require(len(entries) == len(reader.tensors), "duplicate tensor")
     require(reader.fields["general.name"].contents() == "FireRed-OCR", "model identity")
-    for group, layers, count in (("v.blk", 24, 12), ("l.blk", 28, 11)):
-        for i in range(layers):
-            require(sum(k.startswith(f"{group}.{i}.") for k in entries) == count,
-                    f"incomplete {group}.{i}")
-    for name in ("v.patch_embed.weight", "v.patch_embed.bias", "v.pos_embed.weight",
-                 "l.embed_tokens.weight", "l.output_norm.weight"):
-        require(name in entries, f"missing {name}")
-    for prefix in ("v.merger.", "v.deepstack.0.", "v.deepstack.1.", "v.deepstack.2."):
-        require(sum(k.startswith(prefix) for k in entries) == 6, f"incomplete {prefix}")
+    verify_layout(entries)
     return entries
 
 

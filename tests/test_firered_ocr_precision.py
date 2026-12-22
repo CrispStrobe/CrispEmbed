@@ -66,6 +66,12 @@ class Precision(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "partial logit"):
             precision.verify_report(report, old)
 
+    def test_incomplete_inventory(self):
+        with self.assertRaisesRegex(ValueError, "source tensor set"):
+            precision.expected_shapes({})
+        with self.assertRaisesRegex(ValueError, "keys or dimensions"):
+            precision.verify_layout({"v.patch_embed.weight": ["F16", [1536, 1024]]})
+
     def test_bundle(self):
         folder = self.root / "out"
         hosted.prepare("account", folder, "precision")
