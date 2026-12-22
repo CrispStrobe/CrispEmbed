@@ -2,6 +2,31 @@
 
 Branch `audit/ocr-firered-20261222`, based on `ada385480`. The runtime corrections landed in `d8194c18b`. See the [current publication status](../../../../../docs/ocr-portfolio-status.md#firered-ocr) for versioned replacements.
 
+## Decoder projection trial
+
+The [portable CPU receipt](decoder.json) used the same weight digests and
+upstream IDs as the earlier trial. The overlay matches `31b12cb60` with
+Windows line endings on nine text inputs. Run `python decoder_check.py`
+here to verify the retained results. Use the decoder mode of
+`tests/firered_ocr_hosted.py` to rebuild. The worker checked the full tensor
+inventory against each override before decoding.
+
+All four runs forced the same histories through EOS with a KV capacity
+of 256 on short cases and 1024 on the holdout. Compare minima within this
+run. The earlier position trial used different capacity settings.
+
+| Decoder weights | File bytes | Lowest cosine | Positions at or below 0.94 | Argmax changes |
+|---|---:|---:|---:|---:|
+| Q4_K | 1,587,736,160 | 0.783614 | 369 | 1 |
+| Q8 attention only | 1,763,896,928 | 0.814136 | 325 | 1 |
+| Q8 feed-forward only | 2,116,218,464 | 0.933788 | 1 | 0 |
+| Q8_0 | 2,292,379,232 | 0.994331 | 0 | 0 |
+
+Both mixed files reached EOS on all five free decodes. Q8 attention
+changed the sentence. Q8 feed-forward reproduced every ID but failed
+at holdout position 152 (zero-based) and saves just 7.7% against Q8_0.
+Keep the published Q8 default. These synthetic controls leave real scans open.
+
 ## Result
 
 - **FireRed tables are now correct with default settings.** The runtime banned

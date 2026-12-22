@@ -1,5 +1,12 @@
 ## OCR evidence through 22 December 2026
 
+### FireRed decoder precision
+
+The [capacity-matched CPU trial](tests/results/ocr-portfolio/firered/20261222/README.md#decoder-projection-trial)
+tested 3,008 next-token positions. Q8 feed-forward projections recovered
+five exact sequences but missed the Q4_K cosine gate once. Q8 attention
+alone missed 325 positions. Both trial files remain unpublished.
+
 ### Heron layout coordinates
 
 A [47-page CPU capture](tests/results/ocr-portfolio/dbnet/20261222/layout/README.md)

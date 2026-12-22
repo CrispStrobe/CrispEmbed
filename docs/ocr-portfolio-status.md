@@ -361,9 +361,12 @@ None clears the strict 0.002 absolute diagnostic. All three lowest
 cosines came from the long holdout. Q4_K missed 0.94 on every case.
 Only 196 tensor types differ between Q8_0 and Q4_K, the four attention
 and three feed-forward projections in each of 28 decoder blocks.
-The inventories and merger scores narrow the next comparison to those
-groups. They do not identify a single responsible tensor. Real page
-accuracy remains open.
+A [second CPU run](../tests/results/ocr-portfolio/firered/20261222/README.md#decoder-projection-trial)
+matched the decode capacity for every file. Protecting all 84 feed-forward
+projections in Q8 recovered the exact IDs on all five inputs. Its minimum
+of 0.933788 still missed the 0.94 gate. Protecting only attention reached
+0.814136 and changed a sentence token. Neither trial file was released.
+Real page accuracy remains open.
 
 The `firered-ocr` alias now selects the [verified Q8_0 conversion](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/fa262802ee549d598838a76f3f029906977b0404).
 Use `firered-ocr-f16` for the [verified F16 conversion](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/21921fd09819a1c0d1f71b2d9e185d4efeed4799).

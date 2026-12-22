@@ -39,6 +39,21 @@ class Decoder(unittest.TestCase):
             with self.assertRaises(ValueError):
                 decoder.padded(bad, 2)
 
+    def test_retained_projection_trial(self):
+        import runpy
+        lane = Path(__file__).resolve().parents[1] / hosted.LANE
+        check = runpy.run_path(str(lane / "decoder_check.py"))["check"]
+        report = json.loads((lane / "decoder.json").read_text(encoding="utf-8"))
+        results = check(report)
+        for key, misses in (("q4_k", 369), ("q8_0", 0), ("attention", 325), ("feedforward", 1)):
+            self.assertEqual(sum(v <= .94 for row in report["decoder"].values()
+                                 for v in row[key]["cosines"]), misses)
+        self.assertTrue(all(c["ids_exact"] and c["eos"] for c in results["feedforward"].values()))
+        self.assertFalse(results["attention"]["sentence"]["ids_exact"])
+        report["decoder"]["holdout"]["feedforward"]["cosines"].pop()
+        with self.assertRaisesRegex(ValueError, "length"):
+            check(report)
+
     def test_private_bundle(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / "kernel"
