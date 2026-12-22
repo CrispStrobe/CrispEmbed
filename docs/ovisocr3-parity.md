@@ -223,6 +223,33 @@ and 1,024 channels.
 At position 3,498, channel 111, Python produced -7.264069 on its own
 states and -7.275860 on native states. The native output was -7.275858.
 The final operation amplifies earlier differences. The full pipeline
-still fails the original gate. To separate vision and decoder effects,
-replay the decoder with Python input embeddings and compare the last two
-blocks before changing precision or tolerances.
+still fails the original gate. The next replay separated the decoder from its input.
+
+### Decoder replay with Python embeddings
+
+The [decoder controls](../tests/results/qwen35-ocr/ovisocr3-markdown-14628-decoder.csv)
+used the same full-resolution paper and pinned F16 export as the norm
+probe. In each control the native graph starts with an empty cache,
+the original positions and either the native or the Python hidden states.
+These are prefill comparisons. Only the ordinary native run continued
+through generation. That run reproduced the previous norm report byte
+for byte and again matched all 1,679 IDs.
+
+| Decoder input | RMS sum | Layer 22 max error | Layer 23 max error | Final norm max error | Checks passed |
+|---|---|---:|---:|---:|---:|
+| Native | F32 | 0.00036035 | 0.00136805 | 0.01439095 | 24/25 |
+| Native | F64 | 0.00036046 | 0.00134945 | 0.01440525 | 24/25 |
+| Python | F32 | 0.00001991 | 0.00011349 | 0.00059032 | 25/25 |
+| Python | F64 | 0.00001723 | 0.00009489 | 0.00056934 | 25/25 |
+
+Starting at blocks 4, 8, 12, 16, 20, 22 or 23 with the preceding Python
+block's output also passed every downstream check. Starting at block 23
+alone gave a maximum final norm error of 0.00006077. The F64 control
+changes the sum of F32 squares in decoder RMSNorm. It leaves the model
+weights, input embeddings and attention positions unchanged.
+
+Replacing the full decoder input reduced maximum final error by a factor
+of 24. This isolates an upstream contribution without distinguishing
+the image and text rows. Check each group independently, then replay
+the vision merger with Python block 11 output. The original full-page
+failure stays visible and the runtime settings remain unchanged.

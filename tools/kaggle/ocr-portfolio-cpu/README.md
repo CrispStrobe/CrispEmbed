@@ -178,6 +178,15 @@ The three comparisons use the existing elementwise budget in
 `tests/qwen35_parity.h`. The same-input control uses native layer 23
 states in the original Python module.
 
+Set `DECODER_PROBES = True` in the private copy to repeat prefill with
+Python embeddings, Python block outputs and higher-precision RMS sums.
+The temporary worker resets graph state before each run and restores
+the default settings before generation. Collect the three files above
+in one folder. Run `python ovis_probe_results.py FOLDER decoder.csv`
+from this directory. The reducer checks the original prompt, processor
+outputs and completion digest, and requires every expected control.
+Only the baseline generates text.
+
 ### Granite full-page source comparison
 
 Run `granite_source.py` as a private CPU script separately for

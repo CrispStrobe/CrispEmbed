@@ -15,10 +15,12 @@ form regression. All three JPEGs differed at decode. Replay with native
 JPEG pixels to isolate the effect on text and compare mixed Q4_K block 39.
 
 [OvisOCR3 at the original paper geometry](docs/ovisocr3-parity.md#full-resolution-space-paper)
-matched 1,679 IDs through EOS and 39/40 intermediate checks twice.
+matched 1,679 IDs through EOS and 39/40 intermediate checks on three runs.
 [Same-input RMSNorm](docs/ovisocr3-parity.md#isolating-the-last-normalization-on-22-december)
-passed every element. Replay Python embeddings through the native decoder
-to isolate upstream drift. Measure peak memory on more inputs before
+passed every element. [Python input embeddings](docs/ovisocr3-parity.md#decoder-replay-with-python-embeddings)
+recovered 25/25 decoder checks. Higher-precision RMS sums alone left
+24/25. Isolate visual and text rows, then replay the merger with Python
+vision block 11 states. Measure peak memory on more inputs before
 extending the test target's 6,144-token cache to production.
 
 [Paddle position interpolation](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation)
