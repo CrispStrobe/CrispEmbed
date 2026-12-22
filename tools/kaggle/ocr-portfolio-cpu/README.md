@@ -187,6 +187,15 @@ from this directory. The reducer checks the original prompt, processor
 outputs and completion digest, and requires every expected control.
 Only the baseline generates text.
 
+For the visual controls set `VISION_PROBES = True` and leave
+`DECODER_PROBES = False`. Keep the same three files. Run
+`python ovis_probe_results.py --vision FOLDER vision.csv`. The adjacent
+JSON file records differing scalar values by modality and the original
+normalization result. The CSV replacement labels `visual` and `text`
+indicate which rows came from Python. `blockN` starts the native vision
+tower at block N with Python states. Block 12 denotes the merger alone.
+These changes apply only to the worker's temporary checkout.
+
 ### Granite full-page source comparison
 
 Run `granite_source.py` as a private CPU script separately for

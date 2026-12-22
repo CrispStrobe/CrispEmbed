@@ -1,4 +1,4 @@
-"""Reduce OvisOCR3 decoder controls without retaining the source pages or transcripts."""
+"""Reduce OvisOCR3 prefill controls without retaining the source pages or transcripts."""
 import argparse
 import csv
 import hashlib
@@ -52,6 +52,62 @@ def parse(log):
     return rows
 
 
+VISION_STAGE = re.compile(
+    r"^(?:VISION_PROBE (\w+) )?(PASS|FAIL) prefill\.((?:vision|decoder)\.[\w.]+): "
+    r"cos_min=(\S+) cos_global=(\S+) max_abs=(\S+) mean_abs=(\S+) norms=\S+/\S+$")
+VISION_BUDGET = re.compile(
+    r"^BUDGET prefill\.((?:vision|decoder)\.[\w.]+): strict_absolute_pass=([01]) "
+    r"calibrated=([01]) self_max_abs=(\S+) max_ratio=(\S+)$")
+
+
+def parse_vision(log):
+    counts = re.findall(r"^ROW_CHECK (\d+) (\d+) (\d+) (\S+) (\d+) (\S+)$", log, re.M)
+    if len(counts) != 1 or counts[0][:2] != ("3657", "126"):
+        raise ValueError("Unexpected paper row split")
+    image, text, n_image, max_image, n_text, max_text = counts[0]
+    groups = {}
+    for kind, size, n, peak in (("image", image, n_image, max_image), ("text", text, n_text, max_text)):
+        peak, n, size = float(peak), int(n), int(size)
+        if not math.isfinite(peak) or peak < 0 or n > size * 1024 or (n == 0) != (peak == 0):
+            raise ValueError("Invalid input row measurements")
+        groups[kind] = dict(rows=size, different=n, max_abs=peak)
+    decoder = {"decoder.inputs_embeds", "decoder.norm", *(f"decoder.layer.{i}" for i in range(24))}
+    expected = {(tag, stage) for tag in ("visual", "text", "native") for stage in decoder}
+    for start in (0, 6, 11, 12):
+        vision = {"vision.merger", *(f"vision.layer.{i}" for i in range(start, 12))}
+        expected.update((f"block{start}", stage) for stage in decoder | vision)
+        if start == 0:
+            expected.update(("native", stage) for stage in vision | {"vision.embedded"})
+    records = {}
+    lines = log.splitlines()
+    for i, line in enumerate(lines):
+        match = VISION_STAGE.fullmatch(line)
+        if not match:
+            if line.startswith("VISION_PROBE "):
+                raise ValueError("Malformed vision probe")
+            continue
+        tag, status, stage, *metrics = match.groups()
+        key = (tag or "native", stage)
+        if key in records or key not in expected:
+            raise ValueError(f"Duplicate or unexpected result {key}")
+        budget = VISION_BUDGET.fullmatch(lines[i+1]) if i+1 < len(lines) else None
+        if not budget or budget[1] != stage:
+            raise ValueError(f"Missing budget for {stage}")
+        strict, calibrated, variation, ratio = budget.groups()[1:]
+        if not all(math.isfinite(float(x)) for x in [*metrics, variation, ratio]):
+            raise ValueError(f"Nonfinite comparison at {stage}")
+        if (stage.startswith("vision.") or stage == "decoder.norm") != (calibrated == "1"):
+            raise ValueError(f"Unexpected calibration at {stage}")
+        records[key] = (*key, status, *metrics, strict, calibrated, variation, ratio)
+    if set(records) != expected:
+        raise ValueError(f"Missing vision controls: {expected - records.keys()}")
+    for tag, peak in (("native", max(float(max_image), float(max_text))),
+                      ("visual", float(max_text)), ("text", float(max_image))):
+        if not math.isclose(float(records[tag, "decoder.inputs_embeds"][5]), peak, rel_tol=1e-6):
+            raise ValueError(f"Row substitution mismatch for {tag}")
+    return list(records.values()), groups
+
+
 def verify(page, norm, log):
     ids = page["output"]["token_ids"]
     digest = hashlib.sha256(json.dumps(ids, separators=(",", ":")).encode()).hexdigest()
@@ -72,6 +128,7 @@ def verify(page, norm, log):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--vision", action="store_true")
     parser.add_argument("folder", type=Path)
     parser.add_argument("csv", type=Path)
     args = parser.parse_args()
@@ -79,8 +136,14 @@ if __name__ == "__main__":
     page = json.loads((args.folder / "page-report.json").read_bytes())["paper"]
     norm = json.loads((args.folder / "norm-report.json").read_bytes())
     verify(page, norm, log)
-    records = parse(log)
+    columns = COLUMNS
+    if args.vision:
+        records, groups = parse_vision(log)
+        columns = ("replacement", *COLUMNS[3:])
+        args.csv.with_suffix(".json").write_bytes((json.dumps(dict(rows=groups, norm=norm), indent=1) + "\n").encode())
+    else:
+        records = parse(log)
     with args.csv.open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(COLUMNS)
+        writer.writerow(columns)
         writer.writerows(records)

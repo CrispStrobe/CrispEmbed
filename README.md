@@ -28,8 +28,9 @@ also matched all 1,679 Python IDs through EOS at 14,628 patches.
 Final normalization was the only failed check out of 40. A
 [controlled replay](docs/ovisocr3-parity.md#isolating-the-last-normalization-on-22-december)
 traced the discrepancy to differences already present in its inputs.
-With [Python embeddings](docs/ovisocr3-parity.md#decoder-replay-with-python-embeddings),
-all 24 native decoder layers and final normalization passed.
+Replacing [only the image embeddings](docs/ovisocr3-parity.md#visual-rows-and-vision-block-11)
+with Python values cleared all 25 decoder checks. Replacing only the text
+embeddings left the failure in place.
 
 The [CPU audit by model and precision](docs/ocr-portfolio-status.md)
 shows which outputs matched original Python runs, where quantization

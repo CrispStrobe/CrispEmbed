@@ -249,7 +249,40 @@ changes the sum of F32 squares in decoder RMSNorm. It leaves the model
 weights, input embeddings and attention positions unchanged.
 
 Replacing the full decoder input reduced maximum final error by a factor
-of 24. This isolates an upstream contribution without distinguishing
-the image and text rows. Check each group independently, then replay
-the vision merger with Python block 11 output. The original full-page
-failure stays visible and the runtime settings remain unchanged.
+of 24. The next control separated the image and text rows.
+
+### Visual rows and vision block 11
+
+The [row audit](../tests/results/qwen35-ocr/ovisocr3-markdown-14628-vision.json)
+checked that every Python merger value occupies its expected decoder
+position. Across the 3,657 image rows, 3,669,470 scalar values differed
+between native and Python, with maximum error 0.000104. Across the 126
+text rows, only 27 values differed, by at most 0.000000030.
+
+The [stage measurements](../tests/results/qwen35-ocr/ovisocr3-markdown-14628-vision.csv)
+cover six prefill controls and one ordinary replay. The native decoder
+started with a fresh cache each time. The table shows maximum absolute
+errors and the final normalization gate. Blocks are numbered from zero.
+
+| Python replacement | First native operation after replacement | Merger error | Final norm error | Final gate |
+|---|---|---:|---:|---|
+| None | Full native pipeline | 0.00010377 | 0.014391 | Fail |
+| Text rows only | Decoder | Unchanged | 0.014373 | Fail |
+| Image rows only | Decoder | Bypassed | 0.000585 | Pass |
+| Block 11 output | Merger | 0.00000191 | 0.000569 | Pass |
+| Block 10 output | Vision block 11 | 0.00001884 | 0.003536 | Fail |
+| Block 5 output | Vision block 6 | 0.00005007 | 0.006261 | Fail |
+| Embedded patches | Vision block 0 | 0.00007463 | 0.028433 | Fail |
+
+Running just the last vision block on Python states was enough to push
+the decoder norm beyond its allowance. The block itself passed its
+calibrated check with maximum error 0.005127. Earlier vision blocks
+also affect the result. Injecting the embedded patches increased final
+error and caused a second failure at decoder layer 23. These controls
+identify sensitivity to visual states on one page. They do not prove an
+implementation defect or a need for higher precision weights.
+
+Only the ordinary replay generated text. It matched all 1,679 IDs
+through EOS and reproduced the prior 39/40 result. Keep the existing
+thresholds and compare attention, residual and MLP outputs within vision
+block 11 on identical inputs before changing runtime arithmetic.

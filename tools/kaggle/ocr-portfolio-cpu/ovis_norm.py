@@ -7,6 +7,7 @@ import sys
 
 REV = "1cc35a57a2ad8cf528536bfecedee12ad1ebb601"
 DECODER_PROBES = False
+VISION_PROBES = False
 ROOT = Path("/tmp/ovis")
 WORK = Path("/tmp/replay")
 OUT = Path("/kaggle/working")
@@ -62,6 +63,96 @@ def add_decoder_probes():
 """)
 
 
+def add_vision_probes():
+    # The paper test owns both translation units. No replacement is active in the baseline.
+    insert("src/qwen35_vision.h", "namespace qwen35_ocr {", """
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+inline thread_local const float * audit_vision_input = nullptr;
+inline thread_local size_t audit_first_block = 0;
+#endif
+""")
+    insert("src/qwen35_vision.cpp", "    auto hidden = output.embedded;", """
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+    if (audit_vision_input) std::copy_n(audit_vision_input, hidden.size(), hidden.data());
+#endif
+""")
+    insert("src/qwen35_vision.cpp", "        const auto & layer = w.layers[layer_index];", """
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+        if (layer_index < audit_first_block) continue;
+#endif
+""")
+    insert("src/qwen35_ocr.cpp", "    if (graph_kv) graph_kv->reset();", r"""
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+    {
+        crispembed_diff::Ref oracle;
+        if (!graph_kv || pipeline || !oracle.load("prefill.gguf")) return c.fail("Missing probe reference");
+        const auto in = oracle.get_f32("prefill.decoder.inputs_embeds");
+        const auto merged = oracle.get_f32("prefill.vision.merger");
+        if (!in.first || in.second != hidden.size() || !merged.first || merged.second != visual.merged.size())
+            return c.fail("Probe geometry mismatch");
+        std::vector<float> visual_only = hidden, text_only = hidden;
+        size_t rows = 0, differences[2] = {};
+        float largest[2] = {};
+        for (size_t t = 0; t < ids.size(); ++t) {
+            const bool picture = modalities[t] == 1;
+            for (size_t j = 0; j < 1024; ++j) {
+                const size_t k = t * 1024 + j;
+                if (picture && in.first[k] != merged.first[rows * 1024 + j])
+                    return c.fail("Reference merger placement differs");
+                (picture ? visual_only : text_only)[k] = in.first[k];
+                differences[picture] += in.first[k] != hidden[k];
+                largest[picture] = std::max(largest[picture], std::abs(in.first[k] - hidden[k]));
+            }
+            rows += picture;
+        }
+        std::printf("ROW_CHECK %zu %zu %zu %.9g %zu %.9g\n", rows, ids.size() - rows,
+                    differences[1], largest[1], differences[0], largest[0]);
+        const auto check_probe = [&](const std::string & tag, const std::string & stage,
+                                     const std::vector<float> & values) {
+            std::printf("VISION_PROBE %s ", tag.c_str());
+            qwen35_compare(oracle, "prefill." + stage, values);
+        };
+        const auto probe = [&](const std::string & tag, const std::vector<float> & input) {
+            graph_kv->reset();
+            if (!run_decoder(input.data(), pos.axes.data(), int(ids.size()), nullptr)
+                || current.hidden.size() != 24) return false;
+            check_probe(tag, "decoder.inputs_embeds", input);
+            for (size_t i = 0; i < current.hidden.size(); ++i)
+                check_probe(tag, "decoder.layer." + std::to_string(i), current.hidden[i]);
+            check_probe(tag, "decoder.norm", current.norm);
+            return true;
+        };
+        if (!probe("visual", visual_only) || !probe("text", text_only)) return c.fail("Row replay failed");
+        for (size_t start : {12, 11, 6, 0}) {
+            const std::string tag = "block" + std::to_string(start);
+            const auto key = start ? "prefill.vision.layer." + std::to_string(start - 1)
+                                   : std::string("prefill.vision.embedded");
+            const auto state = oracle.get_f32(key);
+            if (!state.first || state.second != visual.embedded.size()) return c.fail("Missing vision state");
+            qwen35_ocr::audit_vision_input = state.first;
+            qwen35_ocr::audit_first_block = start;
+            qwen35_ocr::vision_outputs suffix;
+            const bool ok = qwen35_ocr::vision_cpu(c.vision, {}, image.patches.data(), int(image.patches.size() / 1536),
+                                                    image.grid, c.threads, suffix);
+            qwen35_ocr::audit_vision_input = nullptr;
+            qwen35_ocr::audit_first_block = 0;
+            if (!ok || suffix.hidden.size() != 12 - start || suffix.merged.size() != visual.merged.size())
+                return c.fail("Vision replay failed");
+            for (size_t i = start; i < 12; ++i)
+                check_probe(tag, "vision.layer." + std::to_string(i), suffix.hidden[i - start]);
+            check_probe(tag, "vision.merger", suffix.merged);
+            size_t row = 0;
+            for (size_t t = 0; t < ids.size(); ++t)
+                if (modalities[t] == 1)
+                    std::copy_n(suffix.merged.data() + 1024 * row++, 1024, visual_only.data() + t * 1024);
+            if (!probe(tag, visual_only)) return c.fail("Vision to decoder replay failed");
+        }
+        graph_kv->reset();
+    }
+#endif
+""")
+
+
 def main():
     os.environ.update(CUDA_VISIBLE_DEVICES="", HF_HUB_DISABLE_XET="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
                       HF_HUB_DOWNLOAD_TIMEOUT="180", USE_TF="0", USE_FLAX="0", OMP_NUM_THREADS="4",
@@ -78,6 +169,9 @@ def main():
         h.install_build_toolchain()
         sp.check_call([sys.executable, "-m", "pip", "install", "-q", "gguf==0.19.0", "transformers==5.16.1",
                        "tokenizers==0.23.3", "rapidfuzz", "ninja"])
+    if VISION_PROBES:
+        assert not DECODER_PROBES
+        add_vision_probes()
     if DECODER_PROBES:
         add_decoder_probes()
     # These taps copy tensors to temporary storage. Keep the original pass/fail gates intact.
