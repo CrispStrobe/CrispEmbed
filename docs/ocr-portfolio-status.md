@@ -318,7 +318,7 @@ recovered all nine skipped cases. Changing only the trigram ban restored
 all ten receipt amounts and all 203 upstream Q8_0 IDs. Only the small
 form was tested with the pixel limit unset.
 
-**Keep the default trigram ban of 3.** A [paired Q8_0 trial](../tests/results/ocr-portfolio/qwen3vl/20261222/trigram/trigram.json)
+**Keep the default trigram ban of 3.** A [paired Q8_0 trial](../tests/results/ocr-portfolio/qwen3vl/20261222/trigram/HANDOFF.md)
 completed 15 of 16 planned pages with equal KV capacity and pixel grids.
 Disabling the ban reduced mean character error after removing leader dots
 from 25.17% to 20.23% on 12 fully labelled pages. Five of seven valid

@@ -116,6 +116,24 @@ class Heron(unittest.TestCase):
         with self.assertRaises(ValueError):
             repair.check(rows)
 
+    def test_extra_classes_use_existing_coordinates(self):
+        from collections import Counter
+        data = json.loads((compare.HERE / "bridge.json").read_text(encoding="utf-8"))
+        extra = Counter()
+        for page in data["pages"]:
+            best = {tuple(b[2:]): b[0] for b in page["torch_best"]}
+            self.assertEqual(len(best), len(page["torch_best"]))
+            primary = []
+            for label, score, *coords in page["native"]:
+                key = tuple(coords)
+                if best[key] == label:
+                    primary.append(key)
+                else:
+                    self.assertNotIn(label, ("table", "formula"))
+                    extra[page["name"], key] += 1
+            self.assertCountEqual(primary, best.keys())
+        self.assertEqual(Counter(extra.values()), {1: 75, 2: 11, 3: 2})
+
     def test_reject_stale_or_partial(self):
         for key in ("name", "sha256"):
             data = copy.deepcopy(load())

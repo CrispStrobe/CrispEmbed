@@ -20,7 +20,9 @@ The [same-input box replay](tests/results/ocr-portfolio/dbnet/20261222/heron-ref
 isolated a 0.517 coordinate error in the inverse sigmoid. Matching the
 upstream floor and preserving unmasked features for cross-attention
 increased matched best-class regions from 367 to 435 of 435 on 18 pages.
-All 5,400 proposal indices agreed. The best-class policy is unchanged.
+All 5,400 proposal indices agreed. All 103 extra upstream labels shared
+coordinates with 88 existing boxes. None added a table or formula label.
+The best-class policy is unchanged.
 
 ### Heron decoder attribution
 

@@ -119,7 +119,11 @@ replacement source into the original probe.
 
 The upstream processor can return multiple classes per query. Selecting
 only the best class on the same native pixels removes 103 predictions.
-Measure duplicate regions and effects on routed crops before changing that policy.
+All 103 use existing coordinates at the stored four-decimal precision.
+Of 88 affected boxes, 75 have one extra label, 11 have two and two have
+three. None of the extra labels is a table or formula. Routing every label
+separately would repeat crops. Keep one box per query while measuring
+label conflicts, reading order and downstream recognition.
 
 ## Reproduce
 
