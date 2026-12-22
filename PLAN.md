@@ -30,9 +30,9 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| FIX-01 | Active | `audit/ocr-firered-20261222` at `ada385480` | `models/convert-firered-ocr-to-gguf.py` and FireRed CLI prompt tests, `tests/results/ocr-portfolio/firered/20261222/` | CPU source and fixture audit only | 2026-12-22 11:18 UTC. Reproduce numeric IDs and validate BPE export. Private Kaggle CPU if available. |
-| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet crop labels and matcher tests, `tests/results/ocr-portfolio/dbnet/20261222/` | CPU source and fixture audit only | 2026-12-22 11:18 UTC. Freeze form and receipt labels before comparing boxes. Focused CI only if queue clears. |
-| QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B vision precision analysis and tests, `tests/results/ocr-portfolio/qwen3vl/20261222/` | CPU source and fixture audit only | 2026-12-22 11:18 UTC. Trace the 58-tap baseline and first quantized loss. Bounded Colab GPU if idle. |
+| FIX-01 | Active | `audit/ocr-firered-20261222` at `ada385480` | `models/convert-firered-ocr-to-gguf.py` and FireRed CLI prompt tests, `tests/results/ocr-portfolio/firered/20261222/` | FireRed fixture and CLI runner | 2026-12-22 11:34 UTC. Local checkpoint b0b46cd05. Verify fail-closed conversion and valid upstream tokenizer. Private Kaggle CPU if available. |
+| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet crop labels and matcher tests, `tests/results/ocr-portfolio/dbnet/20261222/` | Archived boxes and frozen labels | 2026-12-22 11:34 UTC. Local checkpoint ac60c54b4. Compare rejected boxes, score masks and fixed-recognizer edits. Focused CI only if queue clears. |
+| QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B vision precision analysis and tests, `tests/results/ocr-portfolio/qwen3vl/20261222/` | Archived prefill controls | 2026-12-22 11:34 UTC. Local checkpoint 5faef0b44. Test learned positions and vision block 10 separately and together. Bounded Colab GPU if idle. |
 | MIN-2604 | Conditional, unstarted | `feat/mineru2604-decoder-attribution-20261219`, verify base | `docs/qwen2vl-q4k-recipes.md` and new `tests/results/qwen2vl-q4k/` receipts | Respect existing reservation | Confirm ownership before dispatch |
 
 At a checkpoint update only your claim. Move finished evidence to HISTORY,
