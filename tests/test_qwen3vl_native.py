@@ -16,7 +16,7 @@ import native_run  # noqa: E402
 import pages  # noqa: E402
 import replay  # noqa: E402
 
-REFS = native_run.plan()["references"]
+REFS = json.loads((LANE / "followup-cases.json").read_text(encoding="utf-8"))["references"]
 CHANGED = "table.png"  # the stand-in Q4_K file writes one other token here
 
 CLI = '''#!%s -S
@@ -25,8 +25,11 @@ refs, changed, hidden = json.loads(open(%r).read())
 page = os.path.basename(sys.argv[sys.argv.index("--ocr") + 1])
 ids, (_, h, w) = list(refs[page]["tokens"]), refs[page]["grid"]
 forced = os.environ.get("CRISPEMBED_QWEN2VL_FORCE_IDS")
+given = 1024
 if forced:
     ids = [int(i) for i in open(forced).read().split()]
+    given = len(ids)
+    ids = ids[:ids.index(151645) + 1]
 elif page == changed and "q4_k" in sys.argv[2]:
     ids[5] = 7
 dump = os.environ.get("CRISPEMBED_QWEN2VL_STAGE_DUMP")
@@ -37,6 +40,7 @@ print("qwen2vl_ocr: 10x20 \\u2192 30x40, %%d patches (%%dx%%d)" %% (h * w, h, w)
 for i, t in enumerate(ids):
     print("  gen[%%d]: token=%%d score=1.00 (cached)" %% (i, t), file=sys.stderr)
 print("  [time] generate 12ms", file=sys.stderr)
+print("  backend KV cache: 28 layers, max_seq=%%d, 1.0 MB (f16 on CPU)" %% (9 + given), file=sys.stderr)
 print("text of", len(ids), ids[5])
 '''
 
@@ -75,6 +79,7 @@ def fake_run(folder, seconds=1e6):
     return native_run.read(rows.path)
 
 
+@unittest.skipUnless(sys.platform.startswith("linux"), "Runner uses /proc, wait4 and process groups")
 class Native(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -124,7 +129,8 @@ class Native(unittest.TestCase):
     def test_reduce_keeps_hashes_not_transcripts(self):
         log = Path(self.tmp.name) / "out/native.jsonl"
         receipt = Path(self.tmp.name) / "receipt.json"
-        receipt.write_text(json.dumps(dict(base="b", outputs={"native.jsonl": pages.sha(log.read_bytes())})))
+        outputs = {str(p.relative_to(log.parent)): pages.sha(p.read_bytes()) for p in log.parent.rglob("*") if p.is_file()}
+        receipt.write_text(json.dumps(dict(base="b", outputs=outputs)))
         data = native_run.reduce(log, receipt)
         text = native_run.write(data)
         self.assertEqual(json.loads(text), json.loads(json.dumps(data)))
@@ -134,7 +140,10 @@ class Native(unittest.TestCase):
         self.assertEqual(by["q4_k", CHANGED]["first_difference"], 5)
         self.assertTrue(by["q8_0", CHANGED]["exact"])
         self.assertEqual([len(t.splitlines()) for t in native_run.tables(data)], [10, 10, 18])
-        receipt.write_text(json.dumps(dict(outputs={"native.jsonl": "0"})))
+        # A forced run must keep the cache length of the free run it is compared with.
+        shift = [r["score_shift"] for r in data["logits"] if r["source"] == "forced"]
+        self.assertEqual(shift, [dict(kv_slots=[1033, 1033], steps=5, changed=0, max=0.0)])
+        receipt.write_text(json.dumps(dict(outputs=dict(outputs, **{"native.jsonl": "0"}))))
         with self.assertRaises(ValueError):
             native_run.reduce(log, receipt)
 

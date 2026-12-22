@@ -4,8 +4,8 @@ The [29-page DBNet CLI comparison](../tests/results/ocr-portfolio/dbnet/20261222
 found fewer edits on 17 pages, ties on ten and more edits on two with
 `CRISPEMBED_OCR_DET_SCORE_UNDILATED=1`. Leave it unset for normal use. It can add fragments and
 cost recognition time. The [Qwen3-VL 2B comparison](../tests/results/ocr-portfolio/qwen3vl/20261222/HANDOFF.md)
-favors Q8_0 in simulation. The `qwen3vl-2b` CLI alias selects Q4_K.
-Native page verification remains open.
+favors Q8_0 in simulation and on the [native CPU replay](#qwen3-vl-2b).
+Both files missed their precision thresholds. The `qwen3vl-2b` CLI alias still selects Q4_K.
 
 For full pages, start with PaddleOCR-VL 1.8 F16, MiniCPM-OCR Q8 or F16,
 MinerU2.5-Pro F16 and GLM-OCR Q8. They averaged 0.82%, 1.29%, 1.32%,
@@ -283,6 +283,26 @@ recovered merger cosine 0.999888 but the preamble returned. This
 non-monotonic behavior makes a one-image fix unsafe to generalize.
 [Both controls and their tensor lists](../tests/results/ocr-portfolio/qwen3vl-mixed.json)
 are available for testing on harder pages.
+
+The [eight-page native CPU replay](../tests/results/ocr-portfolio/qwen3vl/20261222/native.json)
+used the matched prompt and pixel budget with repetition guards disabled.
+Each file had 1,977 reference positions. Exact means the entire generated
+ID sequence matched the Python reference.
+
+| Published file | Exact pages | Reached EOS | Changed top tokens | Lowest logit cosine | Pages above threshold |
+|---|---:|---:|---:|---:|---:|
+| Q8_0 | 4/8 | 8/8 | 5 | 0.938034 | 7/8 |
+| Q4_K | 0/8 | 7/8 | 38 | 0.584182 | 0/8 |
+
+Both minima came from `simple_form.png`, where Q4_K repeated text until
+the token limit. [Default decoding on the same pixels](../tests/results/ocr-portfolio/qwen3vl/20261222/NATIVE.md#decoding-defaults)
+raised Q8_0 character error on all three pages tested. A receipt amount
+changed from `48.04` to `36.04`. Each first divergence coincided with the
+trigram ban. The token cap and repetition guard also changed.
+Nine decoding controls were skipped. In ten of twelve
+teacher-forced replays, logged scores changed on the shared prefix when
+KV capacity differed from free generation. Match capacity and pixel inputs
+before attributing the full gap to weight precision.
 
 ### Software Vulkan fallback
 

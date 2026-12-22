@@ -38,7 +38,8 @@ CAP_DEFAULT = 2048
 # Default decoding on the same pixels. The two forms are below the pixel limit, so for them this is the plain default.
 SHIPPED = ("CRISPEMBED_QWEN2VL_MAX_PIXELS",)
 UNMATCHED = ["stops on 151645 only, the simulation also on 151643", "stb_image decoder and native bicubic resize instead of PIL",
-             "ggml CPU kernels and F16 KV cache instead of PyTorch float32"]
+             "ggml CPU kernels and F16 KV cache instead of PyTorch float32",
+             "forced runs of 6f39192c0 used a shorter KV cache than the free runs, which shifts their logits (score_shift)"]
 
 
 def plan():
@@ -88,6 +89,12 @@ def parse(log):
     ms = {k: int(v) for k, v in re.findall(r"^\s*\[time\] (preprocess|vision|generate) (\d+)ms", log, re.M)}
     return dict(tokens=[t for _, t in tokens], grid=[1, int(grid[6]), int(grid[7])] if grid else None, ms=ms,
                 input_size=[int(grid[1]), int(grid[2])] if grid else None, repetition_stop="repeat a" in log and "stopped after" in log)
+
+
+def scores(log):
+    """KV cache length and the score of each native choice before any forced one replaces it."""
+    slots = re.search(r"backend KV cache: .*max_seq=(\d+)", log)
+    return int(slots[1]) if slots else None, [float(s) for s in re.findall(r"^\s*gen\[\d+\]: token=-?\d+ score=(-?[\d.]+)", log, re.M)]
 
 
 def ban_step(ids, n=3):
@@ -249,7 +256,9 @@ def run(cli, folder, scratch, out, seconds, ref_python):
                     logits("free", quant, page, len(ref))
                     continue
                 forced = scratch / f"{page}.ids"
-                forced.write_text(" ".join(map(str, ref)))
+                # The runtime sizes its KV cache by the list, and the cache length changes the attention sums
+                # (see score_shift). Padding after the final stop token keeps the length of the free run.
+                forced.write_text(" ".join(map(str, ref + [IM_END] * (replay.CAP - len(ref)))))
                 case("forced", quant, page, 240, forced)
                 done = (scratch / f"forced-{quant}-{Path(page).stem}" / f"c0_decode{len(ref) - 1}_logits.f32").is_file()
                 # Without the forced run, only the shared history up to the first difference is comparable.
@@ -383,6 +392,14 @@ def reduce(log, receipt):
         raise ValueError("the rows are not the ones in the worker's receipt")
     one = {r["kind"]: r for r in rows}
     texts = {(r["mode"], r["quant"], r["page"]): r["text"] for r in rows if r["kind"] == "case"}
+
+    def log_scores(*key):
+        name = f"logs/{key[0]}-{key[1]}-{Path(key[2]).stem}.log"
+        data = (Path(log).parent / name).read_bytes()
+        if receipt["outputs"][name] != pages.sha(data):
+            raise ValueError(f"{name} is not the one in the worker's receipt")
+        return scores(data.decode(errors="replace"))
+
     against = {(r["quant"], r["page"]): r["edits"] for r in rows if r["kind"] == "decoded"}
     out = dict(schema="crispembed.qwen3vl-native-pages.v1", execution="native ggml CPU, one CLI process per page", complete=not missing,
                missing=missing, mismatches=notes, unmatched=UNMATCHED, rows_sha256=receipt["outputs"]["native.jsonl"],
@@ -400,7 +417,8 @@ def reduce(log, receipt):
         q, p = r["quant"], r["page"]
         row = {k: r[k] for k in ("mode", "quant", "page", "exact", "first_difference", "eos", "second_stop_id_at", "repetition_stop", "cer",
                                  "label_edits", "seconds", "ms", "peak_bytes")}
-        row.update(tokens=len(r["tokens"]), tokens_sha256=pages.sha(r["tokens"]), text_sha256=pages.sha(r["text"].encode()))
+        row.update(kv_slots=log_scores(r["mode"], q, p)[0], tokens=len(r["tokens"]),
+                   tokens_sha256=pages.sha(r["tokens"]), text_sha256=pages.sha(r["text"].encode()))
         if r["mode"] == "free":
             row.update(ban_step=ban_step(r["tokens"]), edits_against_original=against.get((q, p)))
             for data in (first, second):
@@ -411,6 +429,14 @@ def reduce(log, receipt):
             row["edits_against_free"] = pages.edits(r["text"], texts["free", q, p])
         out["cases"].append(row)
     out["logits"] = [{k: v for k, v in r.items() if k != "kind"} for r in rows if r["kind"] == "logits"]
+    for row in out["logits"]:
+        q, p = row["quant"], row["page"]
+        if row["source"] == "forced":
+            # Free and forced runs see the same history before the first different choice.
+            (slots, a), (short, b) = log_scores("free", q, p), log_scores("forced", q, p)
+            stop = next(c["first_difference"] for c in out["cases"] if (c["mode"], c["quant"], c["page"]) == ("free", q, p))
+            gaps = [round(abs(x - y), 2) for x, y in zip(a[:stop], b[:stop])]
+            row["score_shift"] = dict(kv_slots=[slots, short], steps=stop, changed=sum(g > 0 for g in gaps), max=max(gaps, default=0.0))
     return out
 
 

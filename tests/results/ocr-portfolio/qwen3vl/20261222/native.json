@@ -1,0 +1,127 @@
+{
+ "schema": "crispembed.qwen3vl-native-pages.v1",
+ "execution": "native ggml CPU, one CLI process per page",
+ "complete": true,
+ "missing": [],
+ "mismatches": [],
+ "unmatched": [
+  "stops on 151645 only, the simulation also on 151643",
+  "stb_image decoder and native bicubic resize instead of PIL",
+  "ggml CPU kernels and F16 KV cache instead of PyTorch float32",
+  "forced runs of 6f39192c0 used a shorter KV cache than the free runs, which shifts their logits (score_shift)"
+ ],
+ "rows_sha256": "656521e052178c7918a252306cd4eee2964dd35b6982fd5f3399a4ec5167c27f",
+ "worker": {
+  "base": "cb5f1d3b78d00725e23aa9aded27e927a0782024",
+  "overlay_commit": "6f39192c0a08280d34f6ad69cc85227d4071ce29",
+  "ggml": "78f79429f4ed1a4051ca880b0c01a543f1e7ebff",
+  "seconds": 4785.3,
+  "toolchain": {
+   "ninja": true,
+   "ccache": true,
+   "mold": true
+  },
+  "ccache": {
+   "hits": 2,
+   "misses": 201,
+   "direct_hits": 2
+  }
+ },
+ "setup": {
+  "weights": [
+   "cstr/qwen3-vl-2b-crispembed-gguf",
+   "acb20ce2bc93007925ef5369e69b36441ca551b2"
+  ],
+  "weight_files_sha256": {
+   "q8_0": "5671745822fa70fd8ded5d78226a4d2f51e4141cb97b9788bf6e9b4a4a704446",
+   "q4_k": "3651e80aa17d973fe2b12e234eba0f5e3735e2dfc9983448b9a8c4badf3c7de7"
+  },
+  "images_sha256": {
+   "de_prose.png": "4ab20c4c8f0586136c38254cfcbf909912a198314bf30708ab220df7925e8022",
+   "en_prose.png": "928f721645a0057b65a35d5a3e07cc90ebc80917811edfebad1428a98423c9a0",
+   "real_de-antiqua-kafka-schloss-211.jpg": "4758ee30dc4d6fa9766e05c81efbbc57a490f4ba0b11b8fa875ba67dfcbad593",
+   "real_de-degraded-freiligrath-46.jpg": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+   "real_en-form-economic-journal-67.jpg": "4d6e0d71fe7efdbce4947ccadc4dac2b15743026ea3bac9d84a45ef959a7051a",
+   "table.png": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+   "simple_form.png": "3d986ec0d131e4e429127627929e12fd4845313f43849c26bb3d1231c3b038dc",
+   "commons_example_receipt.png": "0b9d3b590e617f331d17cf4a622f2088693ad58ac4654a9e297afc0d8881840f"
+  },
+  "cli_sha256": "6c2fff34d22734cd1a3ac56e3f3936f348e0a45d14619dfce1ba7b0f858b9616",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "threads": 4,
+  "matched": {
+   "CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM": "0",
+   "CRISPEMBED_QWEN2VL_MAX_PIXELS": "1000000",
+   "CRISPEMBED_VLM_REPEAT_STOP": "0"
+  },
+  "prompt": "Read all the text in this image. Output the exact text content only.",
+  "cap": 1024,
+  "seconds": 17.9
+ },
+ "defaults": {
+  "CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM": "3",
+  "CRISPEMBED_QWEN2VL_MAX_PIXELS": "16777216",
+  "CRISPEMBED_VLM_REPEAT_STOP": "200"
+ },
+ "cap_default": 2048,
+ "counts": {
+  "case": 32,
+  "decoded": 16,
+  "inputs": 8,
+  "logits": 16,
+  "reference": 8,
+  "reference_exit": 1,
+  "setup": 1,
+  "skipped": 9
+ },
+ "pages": {
+  "de_prose.png": {"grid": [1, 74, 52], "prompt_tokens": 987, "pixels": {"max_levels": 13.0, "mean_levels": 0.03219, "changed_share": 0.018289}, "reference_differences": 0, "reference_seconds": 75.3},
+  "en_prose.png": {"grid": [1, 74, 52], "prompt_tokens": 987, "pixels": {"max_levels": 15.0, "mean_levels": 0.03011, "changed_share": 0.015296}, "reference_differences": 0, "reference_seconds": 81.0},
+  "real_de-antiqua-kafka-schloss-211.jpg": {"grid": [1, 78, 50], "prompt_tokens": 1000, "pixels": {"max_levels": 14.0, "mean_levels": 0.10919, "changed_share": 0.070402}, "reference_differences": 0, "reference_seconds": 81.3},
+  "real_de-degraded-freiligrath-46.jpg": {"grid": [1, 74, 52], "prompt_tokens": 987, "pixels": {"max_levels": 8.0, "mean_levels": 0.1248, "changed_share": 0.122882}, "reference_differences": 0, "reference_seconds": 74.1},
+  "real_en-form-economic-journal-67.jpg": {"grid": [1, 76, 50], "prompt_tokens": 975, "pixels": {"max_levels": 12.0, "mean_levels": 0.07404, "changed_share": 0.048833}, "reference_differences": 0, "reference_seconds": 84.3},
+  "table.png": {"grid": [1, 74, 52], "prompt_tokens": 987, "pixels": {"max_levels": 17.0, "mean_levels": 0.02197, "changed_share": 0.013675}, "reference_differences": 0, "reference_seconds": 77.7},
+  "simple_form.png": {"grid": [1, 20, 28], "prompt_tokens": 165, "pixels": {"max_levels": 12.0, "mean_levels": 0.05915, "changed_share": 0.036458}, "reference_differences": 0, "reference_seconds": 10.3},
+  "commons_example_receipt.png": {"grid": [1, 40, 32], "prompt_tokens": 345, "pixels": {"max_levels": 24.0, "mean_levels": 0.13534, "changed_share": 0.050176}, "reference_differences": 0, "reference_seconds": 26.9}
+ },
+ "cases": [
+  {"mode": "plain", "quant": "q8_0", "page": "simple_form.png", "exact": false, "first_difference": 17, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.3968, "label_edits": 6, "seconds": 22.7, "ms": {}, "peak_bytes": 4623085568, "kv_slots": 1189, "tokens": 57, "tokens_sha256": "79b0729a595a2c0793c717b82e33d58669e526550ba9f99f7dc8916d439a839b", "text_sha256": "229fcadeff7a11d4f568659eae456837d46fad1c3551df72e9ba5e15b6668f8f"},
+  {"mode": "free", "quant": "q8_0", "page": "de_prose.png", "exact": true, "first_difference": null, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0025, "label_edits": 1, "seconds": 133.9, "ms": {"preprocess": 209, "vision": 57023, "generate": 73329}, "peak_bytes": 4622884864, "kv_slots": 2011, "tokens": 220, "tokens_sha256": "0dbb72118da1538aa0189db20a1b4102e6fd2eb905c1cd5992e68df83977b7f6", "text_sha256": "ad47be669aa56518721b3cf9cc8e3662d84682a3d353149ea5b21207a5dc756e", "ban_step": 71, "edits_against_original": {"count": 0, "first": []}, "simulated": {"same_tokens": true, "cer": 0.0025, "generated": false}},
+  {"mode": "free", "quant": "q8_0", "page": "en_prose.png", "exact": true, "first_difference": null, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0, "label_edits": 0, "seconds": 127.8, "ms": {"preprocess": 170, "vision": 60749, "generate": 63571}, "peak_bytes": 4622782464, "kv_slots": 2011, "tokens": 158, "tokens_sha256": "4f97805de7f7070abce1bb2538c969b96f1564d66d6297708ce6b7be349f64cd", "text_sha256": "7111e83f3a7b10c013a7175eaa0ffecc9f2d0a8dcb21548857f0816f6005eeb9", "ban_step": null, "edits_against_original": {"count": 0, "first": []}, "simulated": {"same_tokens": true, "cer": 0.0, "generated": false}},
+  {"mode": "free", "quant": "q8_0", "page": "real_de-antiqua-kafka-schloss-211.jpg", "exact": false, "first_difference": 146, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0061, "label_edits": 2, "seconds": 153.6, "ms": {"preprocess": 151, "vision": 57726, "generate": 91609}, "peak_bytes": 4622934016, "kv_slots": 2024, "tokens": 340, "tokens_sha256": "da3d48e90a75146905acebc65c7b1c41e39a789789b869ed62bc249326c0aedd", "text_sha256": "1b472a026ea665f07779b97eb40b382b0c14f45cee7521d7cbe6de11985817ad", "ban_step": 154, "edits_against_original": {"count": 1, "first": [["ge-reizt", "gereizt"]]}, "simulated": {"same_tokens": false, "cer": 0.007, "generated": true}},
+  {"mode": "free", "quant": "q8_0", "page": "real_de-degraded-freiligrath-46.jpg", "exact": false, "first_difference": 145, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0742, "label_edits": 16, "seconds": 120.4, "ms": {"preprocess": 132, "vision": 55044, "generate": 61933}, "peak_bytes": 4622991360, "kv_slots": 2011, "tokens": 164, "tokens_sha256": "25abd77242a6f9dcadf85f02c06cf32a358c7450cb0c6580e0ac2c311a928d05", "text_sha256": "2d31980753ab7c2673e894c377a85ea33b5e788bc438a6cb6aee9d7fd26f14d0", "ban_step": null, "edits_against_original": {"count": 2, "first": [["Verfen", "Verf\u00fcn"], ["dreist", "drei\u00df"]]}, "simulated": {"same_tokens": false, "cer": 0.0619, "generated": true}},
+  {"mode": "free", "quant": "q8_0", "page": "real_en-form-economic-journal-67.jpg", "exact": true, "first_difference": null, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0188, "label_edits": 5, "seconds": 190.6, "ms": {"preprocess": 211, "vision": 52565, "generate": 134595}, "peak_bytes": 4622970880, "kv_slots": 1999, "tokens": 594, "tokens_sha256": "23c32e0e4b40c307d407f971a3614f900b51c7b6951bc608419e157b08c7eb0e", "text_sha256": "ad0b75d2ff59845be34b41139ffa9eb5250e9dbb3a36772ab25d4529168889b8", "ban_step": 46, "edits_against_original": {"count": 0, "first": []}, "simulated": {"same_tokens": true, "cer": 0.0188, "generated": true}},
+  {"mode": "free", "quant": "q8_0", "page": "table.png", "exact": false, "first_difference": 58, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0, "label_edits": 0, "seconds": 138.8, "ms": {"preprocess": 193, "vision": 55298, "generate": 80078}, "peak_bytes": 4622659584, "kv_slots": 2011, "tokens": 245, "tokens_sha256": "3944f26442ce9335c99f5ed3528a4d26e49a64c79466b8be739aee61fc687ee5", "text_sha256": "e4e47b7e429c7eb2ce1810493195d65bebceeb8aecb576b3676c02946acc748a", "ban_step": 53, "edits_against_original": {"count": 0, "first": []}, "simulated": {"same_tokens": true, "cer": 0.0, "generated": true}},
+  {"mode": "free", "quant": "q8_0", "page": "simple_form.png", "exact": false, "first_difference": 17, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.3968, "label_edits": 6, "seconds": 21.7, "ms": {"preprocess": 8, "vision": 5343, "generate": 12841}, "peak_bytes": 4622520320, "kv_slots": 1189, "tokens": 57, "tokens_sha256": "79b0729a595a2c0793c717b82e33d58669e526550ba9f99f7dc8916d439a839b", "text_sha256": "229fcadeff7a11d4f568659eae456837d46fad1c3551df72e9ba5e15b6668f8f", "ban_step": 18, "edits_against_original": {"count": 2, "first": [["", "a label"], ["", "code"]]}, "simulated": {"same_tokens": false, "cer": 0.3846, "generated": true}},
+  {"mode": "free", "quant": "q8_0", "page": "commons_example_receipt.png", "exact": true, "first_difference": null, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0, "label_edits": 0, "seconds": 57.7, "ms": {"preprocess": 29, "vision": 13841, "generate": 40789}, "peak_bytes": 4623335424, "kv_slots": 1369, "tokens": 203, "tokens_sha256": "ab452d31843e519970675402929ff6e5ed9fe27d2738c52d0456125bbf0d836a", "text_sha256": "ccc8b74638dc81a60183863057d7a05c21b0f78cf9b8966905350cfe6b16ec16", "ban_step": 80, "edits_against_original": {"count": 0, "first": []}, "simulated": {"same_tokens": true, "cer": 0.0, "generated": true}},
+  {"mode": "free", "quant": "q4_k", "page": "de_prose.png", "exact": false, "first_difference": 8, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0, "label_edits": 0, "seconds": 112.2, "ms": {"preprocess": 195, "vision": 55744, "generate": 54085}, "peak_bytes": 3213508608, "kv_slots": 2011, "tokens": 221, "tokens_sha256": "cb7782bdc8bd167e10acd6e1993fcfd8df61ba549ce2e52c9d087d904fd79845", "text_sha256": "96137bb682e5546d1f9f1e90d91a55958f978ff2ad309b39ffd92af5c730e9ea", "ban_step": 72, "edits_against_original": {"count": 1, "first": [["M\u00fchlstra\u00dfe", "M\u00fchlenstra\u00dfe"]]}, "simulated": {"same_tokens": true, "cer": 0.0, "generated": true}},
+  {"mode": "free", "quant": "q4_k", "page": "en_prose.png", "exact": false, "first_difference": 156, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0, "label_edits": 0, "seconds": 104.7, "ms": {"preprocess": 168, "vision": 55131, "generate": 45958}, "peak_bytes": 3213991936, "kv_slots": 2011, "tokens": 158, "tokens_sha256": "78918123037e1df35040857226abdbe89a80eb01385fb3b75d49bd1b4d71c66a", "text_sha256": "107b5b9cbcf120e155cbc11c521e0263f5e44d0699705a230f717682723d2164", "ban_step": null, "edits_against_original": {"count": 0, "first": []}, "simulated": {"same_tokens": true, "cer": 0.0, "generated": true}},
+  {"mode": "free", "quant": "q4_k", "page": "real_de-antiqua-kafka-schloss-211.jpg", "exact": false, "first_difference": 10, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0088, "label_edits": 4, "seconds": 132.4, "ms": {"preprocess": 151, "vision": 57943, "generate": 72045}, "peak_bytes": 3213598720, "kv_slots": 2024, "tokens": 347, "tokens_sha256": "89ee1b6758b3b54b21182e5b8c0b08e3364526ed5e27346dc8d7fab457f9586b", "text_sha256": "7eaebf44e4fc7096655b85d8aca659397c7f527bf427eabed59df54bfb8d5653", "ban_step": 128, "edits_against_original": {"count": 3, "first": [["gew\u00f6hnen", "gew\u00f6hnten"], ["Wachposten", "Wachtposten"], ["Schl\u00fcsselloch\u201c,", "Schl\u00fcssel- loch\u201c,"]]}, "simulated": {"same_tokens": true, "cer": 0.0088, "generated": true}},
+  {"mode": "free", "quant": "q4_k", "page": "real_de-degraded-freiligrath-46.jpg", "exact": false, "first_difference": 5, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0701, "label_edits": 17, "seconds": 105.2, "ms": {"preprocess": 113, "vision": 55004, "generate": 47446}, "peak_bytes": 3213819904, "kv_slots": 2011, "tokens": 161, "tokens_sha256": "a6bfffbc147dc359593d4fe29e8764e703413d7a6a1da461fd32b5d933512a67", "text_sha256": "a3cd81b41056cfe4e306ef055e86b94ab91aeae02f6acb3041487e5743b9de0f", "ban_step": null, "edits_against_original": {"count": 7, "first": [["\u201eHier", "Hier"], ["Kornen,", "Bormen,"], ["Nie-", "Nies-"], ["pre\u00dft!", "prest!"], ["manifest!\u201c", "manifest!\""], ["Ziegel", "Tiegel"], ["Fraktur Verfen", "Fratkur Werfen"]]}, "simulated": {"same_tokens": false, "cer": 0.0763, "generated": true}},
+  {"mode": "free", "quant": "q4_k", "page": "real_en-form-economic-journal-67.jpg", "exact": false, "first_difference": 89, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0331, "label_edits": 34, "seconds": 182.0, "ms": {"preprocess": 189, "vision": 63965, "generate": 115535}, "peak_bytes": 3213914112, "kv_slots": 1999, "tokens": 624, "tokens_sha256": "cfec99ecc0463abefe4f95051fa83fe1184e9ac32c212c1cc82fc39e03b5ce34", "text_sha256": "61f1aa18c8f017723e9fb435a6737340264f1959a721a317bf9360ca1c30da1e", "ban_step": 46, "edits_against_original": {"count": 31, "first": [["1", "1."], ["2", "2."], ["Conf.),", "Conf),"], ["9", "9."], ["4", "4."], ["5", "5."], ["6", "6."], ["7", "7."]]}, "simulated": {"same_tokens": true, "cer": 0.0331, "generated": true}},
+  {"mode": "free", "quant": "q4_k", "page": "table.png", "exact": false, "first_difference": 17, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0, "label_edits": 0, "seconds": 119.3, "ms": {"preprocess": 226, "vision": 57225, "generate": 59283}, "peak_bytes": 3213864960, "kv_slots": 2011, "tokens": 246, "tokens_sha256": "c9e6b79a238a9dc5488e147690f9b0409dc5e568d68efa1b7488c147df84e62a", "text_sha256": "3010f640ad90fab4c73684609f62dc9043abdc86258f1b258c2bd922b6e34596", "ban_step": 53, "edits_against_original": {"count": 0, "first": []}, "simulated": {"same_tokens": false, "cer": 0.0, "generated": true}},
+  {"mode": "free", "quant": "q4_k", "page": "simple_form.png", "exact": false, "first_difference": 33, "eos": false, "second_stop_id_at": null, "repetition_stop": false, "cer": 14.5668, "label_edits": 7, "seconds": 126.0, "ms": {"preprocess": 10, "vision": 5642, "generate": 117999}, "peak_bytes": 3213688832, "kv_slots": 1189, "tokens": 1024, "tokens_sha256": "b665f11aec73f55d0c4eeb152f2866df00e9271d842cd40da13554c0a350b2fd", "text_sha256": "afe78ee612163bffa6899282991674bb001d2915fe11b369b7b7186b0cccfdc3", "ban_step": 36, "edits_against_original": {"count": 2, "first": [["", "code code Button Resheter Editable button TEXTAREA Texto Radio Drag and drop fra"], ["Button Rechercher D\u00e9sactiver l'assistant", "lbl a label Yet another label a label Yet another label a label Yet another labe"]]}, "simulated": {"same_tokens": false, "cer": 0.3765, "generated": true}},
+  {"mode": "free", "quant": "q4_k", "page": "commons_example_receipt.png", "exact": false, "first_difference": 57, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0246, "label_edits": 1, "seconds": 49.4, "ms": {"preprocess": 30, "vision": 13611, "generate": 33388}, "peak_bytes": 3213824000, "kv_slots": 1369, "tokens": 200, "tokens_sha256": "46a92004cedda82727ed5811f91544740808d860945b0392236eeff918562411", "text_sha256": "888ec5ad096daaba676f82968eff084b48d2f1db51502d266fa482ec4162392c", "ban_step": 77, "edits_against_original": {"count": 1, "first": [["Qty Price", ""]]}, "simulated": {"same_tokens": true, "cer": 0.0246, "generated": true}},
+  {"mode": "shipped", "quant": "q8_0", "page": "simple_form.png", "exact": false, "first_difference": 17, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.4049, "label_edits": 7, "seconds": 27.1, "ms": {}, "peak_bytes": 4622811136, "kv_slots": 2213, "tokens": 59, "tokens_sha256": "4d1a2c089aab7ca1db4542010a4ff36255d8a5f43756c6c3aa969a25d6a0d1e0", "text_sha256": "58fd3a221c6b9b7689916c578af541b6c11f71154d1276e299514b7e1bbaf883", "edits_against_free": {"count": 3, "first": [["a label", "a.label"], ["code", "code1 code2 code3"], ["D\u00e9sactiver l'assistant", "Disable button"]]}},
+  {"mode": "shipped", "quant": "q8_0", "page": "commons_example_receipt.png", "exact": false, "first_difference": 80, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0221, "label_edits": 6, "seconds": 59.9, "ms": {}, "peak_bytes": 4622970880, "kv_slots": 2393, "tokens": 212, "tokens_sha256": "4d0aa33761e0e40d18dde66988750cc950ab2c3c08e034758b1c833c46fcc40d", "text_sha256": "5be6c323d658b135bc5192a3f26eb6dd5e19e4a28fe2d11f228d90b408f02f37", "edits_against_free": {"count": 6, "first": [["48.07", "$48 07"], ["$ 23.87", "$23.87"], ["48.04", "36.04"], ["$524.14", "$524 14"], ["$36.69", "$36 69"], ["$587.04", "$ 587 04"]]}},
+  {"mode": "shipped", "quant": "q8_0", "page": "de_prose.png", "exact": false, "first_difference": 71, "eos": true, "second_stop_id_at": null, "repetition_stop": false, "cer": 0.0086, "label_edits": 4, "seconds": 146.9, "ms": {}, "peak_bytes": 4622815232, "kv_slots": 3035, "tokens": 219, "tokens_sha256": "504b491df459ed4de7be2b0e36c83e916e03653727ceb1df91ff6fda5a73174c", "text_sha256": "c01fad9be13f4742ffe6f2bba589864fe37e18c27d1484dede399a882f130c7e", "edits_against_free": {"count": 3, "first": [["Anwohner", "Anwoher"], ["die", "der"], ["Gemeinde.", "Gemein."]]}}
+ ],
+ "logits": [
+  {"quant": "q8_0", "page": "simple_form.png", "source": "forced", "complete": true, "positions": 52, "cos_min": 0.938034, "cos_p05": 0.971426, "cos_mean": 0.992942, "cos_first": 0.997712, "max_abs": 8.213, "flips": 3, "first_flips": [[17, 61492, 64, 0.251], [38, 1567, 1851, 3.62], [44, 35, 25479, 0.698]], "score_shift": {"kv_slots": [1189, 217], "steps": 17, "changed": 0, "max": 0.0}},
+  {"quant": "q8_0", "page": "en_prose.png", "source": "free", "complete": true, "positions": 158, "cos_min": 0.994997, "cos_p05": 0.998592, "cos_mean": 0.999555, "cos_first": 0.99948, "max_abs": 7.171, "flips": 0, "first_flips": []},
+  {"quant": "q8_0", "page": "real_de-degraded-freiligrath-46.jpg", "source": "forced", "complete": true, "positions": 164, "cos_min": 0.99678, "cos_p05": 0.998678, "cos_mean": 0.999595, "cos_first": 0.999627, "max_abs": 1.544, "flips": 2, "first_flips": [[2, 220, 271, 0.054], [145, 268, 16074, 0.504]], "score_shift": {"kv_slots": [2011, 1151], "steps": 145, "changed": 139, "max": 0.23}},
+  {"quant": "q8_0", "page": "commons_example_receipt.png", "source": "free", "complete": true, "positions": 203, "cos_min": 0.993337, "cos_p05": 0.998058, "cos_mean": 0.999248, "cos_first": 0.99952, "max_abs": 4.05, "flips": 0, "first_flips": []},
+  {"quant": "q8_0", "page": "de_prose.png", "source": "free", "complete": true, "positions": 220, "cos_min": 0.990891, "cos_p05": 0.998834, "cos_mean": 0.999573, "cos_first": 0.999312, "max_abs": 4.314, "flips": 0, "first_flips": []},
+  {"quant": "q8_0", "page": "table.png", "source": "forced", "complete": true, "positions": 245, "cos_min": 0.997246, "cos_p05": 0.998419, "cos_mean": 0.999448, "cos_first": 0.999675, "max_abs": 1.669, "flips": 0, "first_flips": [], "score_shift": {"kv_slots": [2011, 1232], "steps": 58, "changed": 54, "max": 0.27}},
+  {"quant": "q8_0", "page": "real_de-antiqua-kafka-schloss-211.jpg", "source": "forced", "complete": true, "positions": 341, "cos_min": 0.998465, "cos_p05": 0.999544, "cos_mean": 0.999796, "cos_first": 0.999467, "max_abs": 1.378, "flips": 0, "first_flips": [], "score_shift": {"kv_slots": [2024, 1341], "steps": 146, "changed": 141, "max": 0.36}},
+  {"quant": "q8_0", "page": "real_en-form-economic-journal-67.jpg", "source": "free", "complete": true, "positions": 594, "cos_min": 0.990494, "cos_p05": 0.998079, "cos_mean": 0.999314, "cos_first": 0.999359, "max_abs": 3.078, "flips": 0, "first_flips": []},
+  {"quant": "q4_k", "page": "simple_form.png", "source": "forced", "complete": true, "positions": 52, "cos_min": 0.584182, "cos_p05": 0.660587, "cos_mean": 0.868694, "cos_first": 0.893054, "max_abs": 16.198, "flips": 5, "first_flips": [[33, 2078, 1851, 1.041], [34, 2476, 198, 2.854], [37, 198, 1034, 6.34], [38, 1567, 1192, 12.557], [40, 693, 1061, 2.653]], "score_shift": {"kv_slots": [1189, 217], "steps": 33, "changed": 0, "max": 0.0}},
+  {"quant": "q4_k", "page": "en_prose.png", "source": "forced", "complete": true, "positions": 158, "cos_min": 0.84838, "cos_p05": 0.913924, "cos_mean": 0.975937, "cos_first": 0.966784, "max_abs": 10.945, "flips": 1, "first_flips": [[156, 13, 624, 3.36]], "score_shift": {"kv_slots": [2011, 1145], "steps": 156, "changed": 151, "max": 1.12}},
+  {"quant": "q4_k", "page": "real_de-degraded-freiligrath-46.jpg", "source": "forced", "complete": true, "positions": 164, "cos_min": 0.791054, "cos_p05": 0.93017, "cos_mean": 0.976514, "cos_first": 0.97484, "max_abs": 11.631, "flips": 13, "first_flips": [[5, 271, 198, 0.801], [6, 55063, 74909, 0.657], [9, 730, 425, 0.613], [10, 1512, 493, 0.321], [16, 74947, 645, 2.313], [40, 52283, 451, 0.473]], "score_shift": {"kv_slots": [2011, 1151], "steps": 5, "changed": 4, "max": 0.26}},
+  {"quant": "q4_k", "page": "commons_example_receipt.png", "source": "forced", "complete": true, "positions": 203, "cos_min": 0.751564, "cos_p05": 0.891504, "cos_mean": 0.956898, "cos_first": 0.970114, "max_abs": 13.748, "flips": 3, "first_flips": [[57, 271, 198, 2.311], [60, 40664, 19816, 6.923], [61, 8483, 220, 0.915]], "score_shift": {"kv_slots": [1369, 548], "steps": 57, "changed": 56, "max": 0.61}},
+  {"quant": "q4_k", "page": "de_prose.png", "source": "forced", "complete": true, "positions": 220, "cos_min": 0.803911, "cos_p05": 0.96922, "cos_mean": 0.982219, "cos_first": 0.976707, "max_abs": 12.263, "flips": 4, "first_flips": [[8, 271, 198, 0.913], [27, 63630, 386, 1.31], [28, 17958, 70667, 2.056], [29, 135786, 724, 1.913]], "score_shift": {"kv_slots": [2011, 1207], "steps": 8, "changed": 7, "max": 0.49}},
+  {"quant": "q4_k", "page": "table.png", "source": "forced", "complete": true, "positions": 245, "cos_min": 0.745205, "cos_p05": 0.882819, "cos_mean": 0.959061, "cos_first": 0.970767, "max_abs": 12.447, "flips": 3, "first_flips": [[17, 271, 198, 0.47], [58, 38013, 265, 0.175], [152, 57849, 267, 0.36]], "score_shift": {"kv_slots": [2011, 1232], "steps": 17, "changed": 16, "max": 0.78}},
+  {"quant": "q4_k", "page": "real_de-antiqua-kafka-schloss-211.jpg", "source": "forced", "complete": true, "positions": 341, "cos_min": 0.837757, "cos_p05": 0.964481, "cos_mean": 0.984688, "cos_first": 0.958012, "max_abs": 13.662, "flips": 6, "first_flips": [[10, 12495, 42469, 0.822], [74, 27941, 730, 0.724], [109, 36947, 72, 4.372], [115, 610, 15938, 0.23], [146, 336, 40896, 0.107], [293, 4791, 301, 0.751]], "score_shift": {"kv_slots": [2024, 1341], "steps": 10, "changed": 9, "max": 0.42}},
+  {"quant": "q4_k", "page": "real_en-form-economic-journal-67.jpg", "source": "forced", "complete": true, "positions": 594, "cos_min": 0.597334, "cos_p05": 0.86403, "cos_mean": 0.957429, "cos_first": 0.941187, "max_abs": 15.914, "flips": 3, "first_flips": [[89, 8876, 13, 1.239], [121, 24389, 701, 1.188], [592, 13, 624, 1.299]], "score_shift": {"kv_slots": [1999, 1569], "steps": 89, "changed": 87, "max": 0.74}}
+ ]
+}

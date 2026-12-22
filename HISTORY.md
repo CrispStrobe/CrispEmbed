@@ -1,5 +1,14 @@
 ## OCR evidence through 22 December 2026
 
+### Qwen3-VL 2B native page comparison
+
+The [native CPU results](tests/results/ocr-portfolio/qwen3vl/20261222/native.json)
+cover eight pages for each published file. Q8_0 matched four Python
+sequences exactly and Q4_K matched none. Both missed the strict logit
+threshold on the simple form. The registry stayed unchanged. The
+[receipt test](tests/test_qwen3vl_receipt.py) checks matched coverage and
+records the nine skipped decoding controls separately.
+
 ### FireRed-OCR stop-token replay
 
 The [secondary EOS probe](tests/results/ocr-portfolio/firered/20261222/smoke/eos.json)
