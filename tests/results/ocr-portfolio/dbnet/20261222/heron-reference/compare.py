@@ -1,6 +1,7 @@
 """Score original Heron against the pre-fix capture and its inverse scaling."""
 import base64
 import collections
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -47,7 +48,10 @@ def decode(log):
 def score(data):
     load = lambda name: json.loads((LAYOUT / name).read_text(encoding="utf-8"))
     pages = {p["name"]: p for p in load("pages.json")["pages"] if p["set"] == "wikisource"}
-    raw = load("capture.json")
+    capture = (LAYOUT / "capture.json").read_bytes()
+    if hashlib.sha256(capture).hexdigest() != "9d1324bda7a4578900a87e0d55396080b525c0f5eef61e45b69f690cc3af003b":
+        raise ValueError("Expected the frozen 47-page capture")
+    raw = json.loads(capture)
     if raw["source"]["base"] != "cb5f1d3b78d00725e23aa9aded27e927a0782024":
         raise ValueError("Expected pre-fix capture")
     if sorted(pages) != sorted(r["name"] for r in data["pages"]):
@@ -57,6 +61,13 @@ def score(data):
         raise ValueError("Unexpected revision")
     result = dict(missing=[], pages={}, totals={})
     pooled = collections.defaultdict(list)
+    comparisons = [("captured", "original"), ("corrected", "original"),
+                   ("corrected", "native"), ("native", "original")]
+    if "onnx" in env:
+        if env["onnx"] != reference.ONNX:
+            raise ValueError("Unexpected ONNX export")
+        comparisons += [("torch_best", "native"), ("onnx", "rounded"), ("rounded", "native"), ("onnx", "torch_best"),
+                        ("corrected", "torch_best"), ("corrected", "onnx")]
     for row in data["pages"]:
         name = row["name"]
         if row.get("missing"):
@@ -69,10 +80,11 @@ def score(data):
         fixed = [[label, s, x * 640 / w, y * 640 / h, r * 640 / w, t * 640 / h]
                  for label, s, x, y, r, t in old]
         arms = dict(captured=old, corrected=fixed, original=row["original"], native=row["native"])
+        if "onnx" in env:
+            arms.update(torch_best=row["torch_best"], onnx=row["onnx"], rounded=row["rounded"])
         counts = {k: collections.Counter(b[0] for b in v) for k, v in arms.items()}
         record = result["pages"][name] = dict(labels=counts, matches={})
-        for a, b in (("captured", "original"), ("corrected", "original"),
-                     ("corrected", "native"), ("native", "original")):
+        for a, b in comparisons:
             key = a + "_vs_" + b
             hits = match(arms[a], arms[b])
             pooled[key].extend(hits)
@@ -87,9 +99,12 @@ def score(data):
 
 
 if __name__ == "__main__":
-    path = HERE / "predictions.json"
-    if len(sys.argv) > 1:
-        data = decode(Path(sys.argv[1]).read_bytes())
+    path = HERE / ("bridge.json" if "--bridge" in sys.argv else "predictions.json")
+    args = [arg for arg in sys.argv[1:] if arg != "--bridge"]
+    if args:
+        data = decode(Path(args[0]).read_bytes())
+        if ("onnx" in data["environment"]) != ("--bridge" in sys.argv):
+            raise ValueError("Select the matching processor run")
         result = score(data)
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     else:

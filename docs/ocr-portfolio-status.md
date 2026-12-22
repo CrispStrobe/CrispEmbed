@@ -4,7 +4,10 @@ Heron file and RGB inputs now return coordinates in original page pixels.
 Earlier builds scaled them twice on non-640 images, which could misplace
 table and formula crops. The [47-page study](../tests/results/ocr-portfolio/dbnet/20261222/layout/README.md)
 separates the original measurements from the post hoc correction.
-Fresh model verification is pending.
+The [upstream comparison](../tests/results/ocr-portfolio/dbnet/20261222/heron-reference/README.md)
+found 376 matching regions on 18 pages after the correction, up from one.
+Even with native pixels and the same best-class rule, 68 of 435 upstream
+regions lacked a match. The repaired C++ binary still needs a fresh replay.
 
 The [29-page DBNet CLI comparison](../tests/results/ocr-portfolio/dbnet/20261222/FOLLOWUP.md)
 found fewer edits on 17 pages, ties on ten and more edits on two with

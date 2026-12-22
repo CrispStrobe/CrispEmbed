@@ -10,6 +10,15 @@ increased on-page regions from 278 to 732 of 762. This post hoc check
 leaves the [registered result](tests/results/ocr-portfolio/dbnet/20261222/layout/SUMMARY.md)
 unchanged. The reading-order rule remains experimental.
 
+### Heron upstream comparison
+
+The [18-page reference](tests/results/ocr-portfolio/dbnet/20261222/heron-reference/README.md)
+compares the old CPU capture with Transformers on a T4 and ONNX Runtime
+on CPU. Inverting the extra scaling raised same-label matches against
+the original processor from 1 to 376. ONNX matched 537 of 539 Transformers
+detections on rounded inputs. A separate best-class control identified
+a postprocessing difference without changing the shipped policy.
+
 ### FireRed-OCR registry verification
 
 Both corrected aliases passed all [91 checks](tests/results/ocr-portfolio/firered/20261222/registry/receipt.json)
