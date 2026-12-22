@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from granite_compare import NATIVE, RESIZE, SOURCE, compare, digest
+from granite_compare import JPEG_REV, NATIVE, RESIZE, SOURCE, compare, digest
 
 
 class Tokens:
@@ -59,6 +59,28 @@ class ComparisonTests(unittest.TestCase):
     def test_injected_pixels_cannot_certify_resize(self):
         with self.assertRaisesRegex(ValueError, "cannot inject"):
             compare(self.root, self.root, self.panel, self.receipt, Tokens(), resize=True, pixels=True)
+
+    def test_jpeg_identity(self):
+        target = self.root / "stb-torch"
+        target.mkdir()
+        src = json.loads((self.root / "source.json").read_bytes())
+        src["commit"] = JPEG_REV
+        (target / "source.json").write_text(json.dumps(src))
+        (target / "native.txt").write_text(self.log)
+        status = dict(rc=1, f16="f16", decoder="stb", resize="torch", rgb_sha256="stb-digest")
+        decode = {"sample.jpg": dict(sha256="hash", stb_sha256="stb-digest")}
+
+        def run():
+            (target / "status.json").write_text(json.dumps(status))
+            return compare(target, self.root, self.panel, self.receipt, Tokens(), jpeg=decode)
+
+        self.assertEqual(run()["commit"], JPEG_REV)
+        for key in ("decoder", "resize", "rgb_sha256"):
+            saved = status[key]
+            status[key] = "wrong"
+            with self.assertRaisesRegex(ValueError, "Mismatched JPEG"):
+                run()
+            status[key] = saved
 
     def test_missing_stage(self):
         self.log = self.log.replace("tile_0_pixels", "wrong")

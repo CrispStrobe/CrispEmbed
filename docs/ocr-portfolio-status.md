@@ -952,8 +952,29 @@ changes. Both resize modes reproduced their archived Pillow-input hashes.
 | Census form | 50,841 | 1 | 8,259 | 8,262 |
 
 For a controlled comparison, save the Python RGB image as a lossless PNG
-and give both runtimes that file. These counts alone do not measure the
-effect on generated text.
+and give both runtimes that file.
+
+**JPEG and resize effects on text.** The [four-way F16 replay](../tests/results/ocr-portfolio/granite-jpeg-pages.json)
+used one CPU worker, one baked reference and the same original degraded
+print JPEG. Both decoder outputs matched their archived RGB digests.
+Every run matched all 5,482 prompt IDs and stopped at EOS. The ID
+prefix counts consecutive tokens matching Python from the start.
+
+| JPEG decoder | Resize | Checks passed | ID prefix / generated | Edits | CER |
+|---|---|---:|---:|---:|---:|
+| stb_image | Pillow (CLI default) | 81/114 | 28/184 | 191 | 39.38% |
+| stb_image | Torch | 83/114 | 28/169 | 230 | 47.42% |
+| Pillow | Pillow | 84/114 | 28/159 | 245 | 50.52% |
+| Pillow | Torch | 114/114 | 166/166 | 228 | 47.01% |
+
+With native JPEG decoding and default resizing the transcript matched
+the archived F16 CLI output exactly. Both Pillow-decoded runs reproduced
+the completion hashes from the earlier RGB comparisons. The three
+divergent runs first failed at thumbnail layer 15 and chose ` und`
+where Python chose ` P` at token index 28. Switching resize alone
+cannot reproduce Python on the original JPEG. The default made 37
+fewer edits than Python here. One degraded page cannot establish which
+decoder is more accurate in general.
 
 **Published Q8 comparison.** The [six-page A/B](../tests/results/ocr-portfolio/granite-torch-panel.json)
 used the same file, page hashes and grid geometry. The exact resize

@@ -10,6 +10,7 @@ REV = "64eab396dea8adc2ea8646619aec363fedb0e10a"
 PAGE = "real_en-form-economic-journal-67.jpg"
 PIXELS = False
 TORCH_RESIZE = False
+JPEG_PANEL = False
 FALLBACK = PAGE == "fox.png"
 if TORCH_RESIZE:
     assert not PIXELS and PAGE == "real_de-degraded-freiligrath-46.jpg"
@@ -19,9 +20,46 @@ if PIXELS:
     REV = "dc673752d1bde7064c96598c631ec2ec7dc8972b"
 if FALLBACK:
     REV = "52d4a9c057a527bcf5b3d7d8767fa819b4e8162a"
+if JPEG_PANEL:
+    assert not (PIXELS or TORCH_RESIZE) and PAGE == "real_de-degraded-freiligrath-46.jpg"
+    REV = "90052fda6364876948d74849947f3a2119ffc7ad"
 ROOT = Path("/tmp/granite")
 OUT = Path("/kaggle/working")
 WORK = Path("/tmp/bake")
+
+
+def jpeg_panel(page, model, f16):
+    import ctypes as c
+    import struct
+    sys.path.insert(0, str(ROOT / "tools/kaggle/ocr-portfolio-cpu"))
+    from granite_decode import decode, digest
+    receipt = json.loads(Path("tests/results/ocr-portfolio/granite-decode.json").read_bytes())
+    header = Path("ggml/examples/stb_image.h")
+    assert digest(header.read_bytes()) == receipt["stb_sha256"]
+    sp.check_call(["g++", "-std=c++17", "-O2", "-shared", "-fPIC", "-DSTB_IMAGE_IMPLEMENTATION",
+                   "-x", "c++", header, "-o", WORK / "stb.so"])
+    lib = c.CDLL(str(WORK / "stb.so"))
+    lib.stbi_load.restype = c.c_void_p
+    lib.stbi_load.argtypes = [c.c_char_p] + [c.POINTER(c.c_int)] * 3 + [c.c_int]
+    lib.stbi_image_free.argtypes = [c.c_void_p]
+    lib.stbi_image_free.restype = None
+    data = (WORK / "fox.rgb").read_bytes()
+    native = decode(lib, page, struct.unpack("<ii", data[:8]))
+    for decoder, rgb in (("stb", native), ("pil", data[8:])):
+        assert digest(rgb) == receipt["pages"][PAGE][decoder + "_sha256"]
+        (WORK / "page.rgb").write_bytes(data[:8] + rgb)
+        for resize in ("torch", "pillow"):
+            folder = OUT / (decoder + "-" + resize)
+            folder.mkdir()
+            env = dict(os.environ, CRISPEMBED_GRANITE_TORCH_RESIZE=str(int(resize == "torch")))
+            result = sp.run(["build/test-granite-vision-diff", model, WORK / "granite-anyres.gguf",
+                             WORK / "page.rgb", "--page"], capture_output=True, text=True, timeout=2200, env=env)
+            (folder / "native.txt").write_text(result.stdout + "\n" + result.stderr)
+            print(folder.name, result.returncode, result.stdout[-200:], flush=True)
+            assert result.returncode in (0, 1) and "generated " in result.stdout
+            (folder / "source.json").write_bytes((OUT / "source.json").read_bytes())
+            (folder / "status.json").write_text(json.dumps(dict(rc=result.returncode, f16=f16, decoder=decoder,
+                                                                resize=resize, rgb_sha256=digest(rgb))))
 
 
 def main():
@@ -74,6 +112,8 @@ print("source completion",len(data["generated"]), data["taps"],flush=True)
                                 revision=info["revision"], token=False)
         with open(model, "rb") as stream:
             assert hashlib.file_digest(stream, "sha256").hexdigest() == info["source_sha256"]
+        if JPEG_PANEL:
+            return jpeg_panel(page, model, info["source_sha256"])
         mode = "--pixels" if PIXELS else "--fallback" if FALLBACK else "--page"
         result = sp.run(["build/test-granite-vision-diff", model, WORK / "granite-anyres.gguf",
                          WORK / "fox.rgb", mode], capture_output=True, text=True, timeout=2200)

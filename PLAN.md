@@ -11,8 +11,10 @@ averaged 8.05% CER, including 43.92% on degraded print. The
 reproduced the census digit errors. On degraded print, exact processor
 pixels and native Torch resizing independently recovered all 114
 checks and 166 IDs with F16. Keep Torch resizing opt-in given the Q8
-form regression. All three JPEGs differed at decode. Replay with native
-JPEG pixels to isolate the effect on text and compare mixed Q4_K block 39.
+form regression. The [four-way JPEG replay](tests/results/ocr-portfolio/granite-jpeg-pages.json)
+reproduced the F16 CLI transcript with native JPEG decoding. It scored
+39.38% CER against Python's 47.01% on this page. Compare mixed Q4_K
+block 39 and test additional degraded pages before changing defaults.
 
 [OvisOCR3 at the original paper geometry](docs/ovisocr3-parity.md#full-resolution-space-paper)
 matched 1,679 IDs through EOS and 39/40 intermediate checks on three runs.

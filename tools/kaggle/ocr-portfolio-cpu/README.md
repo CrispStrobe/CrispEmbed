@@ -192,6 +192,14 @@ Only the baseline generates text.
 Run `granite_source.py` as a private CPU script separately for
 `real_en-form-economic-journal-67.jpg` and
 `real_de-degraded-freiligrath-46.jpg`. Set `PAGE` in the submitted copies.
+For the JPEG comparison set `JPEG_PANEL = True` on degraded print with
+`TORCH_RESIZE = False` and `PIXELS = False`. The worker runs all four
+decoder and resize combinations against a single bake. Save the four
+directories under `ROOT/granitejpeg/`. Use the same labels and tokenizer
+described below. Run `python granite_compare.py ROOT tests/results/ocr-portfolio --jpeg`
+with the archived decoder and source receipts present. The reducer checks
+each RGB digest, decoder label, prompt, source completion and EOS.
+
 Run the degraded print case again with `PIXELS = True` to inject the
 normalized reference tiles after the native resize. Run it independently
 with `TORCH_RESIZE = True` and `PIXELS = False` for the native resize

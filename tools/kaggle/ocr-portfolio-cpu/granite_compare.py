@@ -12,6 +12,7 @@ from granite_panel import form_diagnostics, form_numbers, score
 
 TOKENIZER = "b56a82c4210f65ff0eb4df4d27f927c629ff4e17ca399e49fd0172e8f988359f"
 SOURCE = "bf66a8244401a8e26d2ff429aa82df8550a289e5"
+JPEG_REV = "90052fda6364876948d74849947f3a2119ffc7ad"
 RESIZE = "cd1e91b089d7486d1e84b7319d46a8fbc4ab0c99"
 NATIVE = "64eab396dea8adc2ea8646619aec363fedb0e10a"
 
@@ -37,8 +38,8 @@ def decision(ids, top, index, tokenizer):
                 pieces=[tokenizer.decode([i], skip_special_tokens=False) for i in (a, b)])
 
 
-def compare(folder, gold_dir, panel, receipt, tokenizer, *, pixels=False, resize=False):
-    if pixels and resize:
+def compare(folder, gold_dir, panel, receipt, tokenizer, *, pixels=False, resize=False, jpeg=None):
+    if pixels and (resize or jpeg is not None):
         raise ValueError("The native resize test cannot inject tiles")
     revision = "dc673752d1bde7064c96598c631ec2ec7dc8972b" if pixels else (RESIZE if resize else NATIVE)
     src = json.loads((folder / "source.json").read_bytes())
@@ -46,6 +47,16 @@ def compare(folder, gold_dir, panel, receipt, tokenizer, *, pixels=False, resize
     raw = (folder / "native.txt").read_text()
     page = src["page"]
     info = panel["inputs"][page]
+    if jpeg is not None:
+        revision = JPEG_REV
+        decoder, mode = folder.name.split("-")
+        if decoder not in ("stb", "pil") or mode not in ("torch", "pillow") or resize:
+            raise ValueError("Invalid JPEG comparison")
+        if (status["decoder"] != decoder or status["resize"] != mode
+                or status["rgb_sha256"] != jpeg[page][decoder + "_sha256"]
+                or src["image_sha256"] != jpeg[page]["sha256"]):
+            raise ValueError("Mismatched JPEG decoder, resize or RGB digest")
+        resize = decoder == "pil" and mode == "torch"
     label = (gold_dir / Path(page).with_suffix(".txt")).read_bytes()
     if (src["source"] != SOURCE or src["commit"] != revision or src["transformers"] != "4.57.6"
             or src["weights"] != receipt["revision"] or status["f16"] != receipt["source_sha256"]
@@ -146,6 +157,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("results", type=Path)
+    parser.add_argument("--jpeg", action="store_true")
     args = parser.parse_args()
     tok = args.root / "granite-tokens/tokenizer.json"
     if digest(tok.read_bytes()) != TOKENIZER:
@@ -153,6 +165,25 @@ if __name__ == "__main__":
     tokenizer = Tokenizer.from_file(str(tok))
     panel = json.loads((args.results / "granite-panel.json").read_bytes())
     receipt = json.loads((args.results / "granite-published.json").read_bytes())
+    if args.jpeg:
+        decode = json.loads((args.results / "granite-decode.json").read_bytes())["pages"]
+        baseline = json.loads((args.results / "granite-source-pages.json").read_bytes())["native_torch_resize"]
+        cases = {}
+        for case in ("pil-pillow", "pil-torch", "stb-pillow", "stb-torch"):
+            row = compare(args.root / "granitejpeg" / case, args.root / "grid-compare",
+                          panel, receipt, tokenizer, jpeg=decode)
+            for key in ("image_sha256", "reference_ids_sha256", "prompt_sha256", "prompt_tokens",
+                        "processor", "torch", "torchvision", "transformers"):
+                if row[key] != baseline[key]:
+                    raise ValueError(f"{case} reference mismatch: {key}")
+            if not row["prompt_exact"] or not row["native"]["eos"]:
+                raise ValueError(f"{case} incomplete decode or prompt mismatch")
+            row["rgb_sha256"] = decode[row["page"]][case.split("-")[0] + "_sha256"]
+            cases[case] = row
+        report = dict(source=SOURCE, native=JPEG_REV, tokenizer_sha256=TOKENIZER,
+                      f16=receipt["source_sha256"], cases=cases)
+        (args.results / "granite-jpeg-pages.json").write_bytes((json.dumps(report, indent=1) + "\n").encode())
+        raise SystemExit(0)
     rows = [compare(args.root / name, args.root / "grid-compare", panel, receipt, tokenizer)
             for name in ("sourceform", "sourceprint")]
     if {r["page"] for r in rows} != {"real_en-form-economic-journal-67.jpg", "real_de-degraded-freiligrath-46.jpg"}:
