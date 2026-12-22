@@ -1,6 +1,6 @@
 # FIX-01 FireRed-OCR handoff, 22 December 2026
 
-Branch `audit/ocr-firered-20261222`, based on `ada385480`. Nothing was published or pushed.
+Branch `audit/ocr-firered-20261222`, based on `ada385480`. The runtime corrections landed in `d8194c18b`. Weight replacement remains open.
 
 ## Result
 
@@ -11,7 +11,7 @@ Branch `audit/ocr-firered-20261222`, based on `ada385480`. Nothing was published
   cases. Q4_K does so in four. In the sentence it adds a line break.
 - The published files are still broken. They contain no BPE data and print token IDs.
   The converter that produces correct files was already fixed on main.
-- One EOS difference from upstream remains, see below.
+- A separate replay verifies the secondary EOS correction below.
 
 | Content correct (upstream IDs exact) | F16 | Q8_0 | Q4_K |
 |---|---|---|---|
@@ -62,11 +62,15 @@ The native tokenizer returns the upstream IDs for both prompts and six other tex
 The hardcoded role markup also matches upstream, in all five cases including the image
 tokens. Unnormalised (non-NFC) prompts were not tested.
 
-**EOS differs.** Upstream stops at 151645 (`<|im_end|>`) and 151643 (`<|endoftext|>`).
-The runtime stops only at 151645. A synthetic model that emits 151643 makes the CLI
-print `A<|endoftext|>B`, where upstream's configuration would stop after `A`. None of
-the real answers contained 151643, so this has no observed effect. It is unchanged
-here, because the stop logic is shared with other models.
+**Secondary stop verified.** Upstream stops at 151645 (`<|im_end|>`) and
+151643 (`<|endoftext|>`). The initial synthetic probe printed
+`A<|endoftext|>B`. After the FireRed-specific change, the
+[real CLI probe](smoke/eos.json) generated IDs 32 and 151643 and printed only
+`A`. The [worker report](smoke/report.json) records the source revision and
+overlay digests. The 11 overlay files match `d8194c18b` with CRLF for text.
+All 22 tests passed, including the sibling and legacy controls. This run
+used the real tokenizer and synthetic weights. It did not repeat the five
+full-weight cases.
 
 Upstream's configuration also samples (temperature 0.7). Both sides were run greedily.
 

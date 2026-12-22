@@ -306,6 +306,7 @@ greedy default reproduced the upstream IDs on five synthetic cases for
 F16 and Q8_0. Q4_K matched four and added a line break to the sentence.
 The [33 CLI controls](../tests/results/ocr-portfolio/firered/20261222/README.md)
 include a 580-token page, explicit rollback and a sibling Qwen3-VL model.
+The [secondary stop check](../tests/results/ocr-portfolio/firered/20261222/smoke/eos.json) also passed.
 Both registered aliases still select older tokenizerless files at this
 checkpoint. Use a fresh conversion until the replacement is verified.
 

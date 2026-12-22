@@ -5,7 +5,7 @@
 ## OCR work lanes
 
 **22 December 2026.** Claim one ID and one model/precision where a row
-lists several. Start with **FIX-01** for distribution, **DET-01** for
+lists several. Use **PUB-01** for distribution, **DET-01** for
 missing text regions, or **QNT-01** for quantization. Those three can run
 concurrently with separate model files, reports and workers. A row is
 open unless claimed, parked or marked as waiting. Priority orders the work,
@@ -30,8 +30,7 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| PUB-01 FireRed | Active | `audit/a1000-ocr-replay-20261220` at `d8194c18b` | `tests/firered_ocr_hosted.py`, FireRed precision checks and private candidate output | Private Kaggle CPU retry | 2026-12-22 15:42 UTC. Worker 39b3a5489. Verify all five traces and source inventory before any transfer. |
-| FIX-01 | Active | `audit/a1000-ocr-replay-20261220` at `105f1c37d` | FireRed converter and CLI tests, Qwen3-VL GGUF name and FireRed stop IDs | Private CPU smoke replay running | 2026-12-22 15:42 UTC. Verify 151643, sibling isolation and portable conversion. |
+| PUB-01 FireRed | Active | `audit/a1000-ocr-replay-20261220` at `d8194c18b` | `tests/firered_ocr_hosted.py`, FireRed precision checks and private candidate output | Private Kaggle CPU running | 2026-12-22 15:51 UTC. Check every position, inventory and eligible private output from 39b3a5489. Keep old aliases until Hub readback. |
 | DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Offline reading-order follow-up | 2026-12-22 15:42 UTC. Test geometry-only column order on frozen regions under `dbnet/20261222/order/`. Next compare despeckle on fresh noise controls. |
 | QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B simulation and replay tests | Native hosted CPU follow-up | 2026-12-22 14:29 UTC. Compare published Q8_0 and Q4_K on eight pages with actual generation and matched prompts. |
 | MIN-2604 | Conditional, unstarted | `feat/mineru2604-decoder-attribution-20261219`, verify base | `docs/qwen2vl-q4k-recipes.md` and new `tests/results/qwen2vl-q4k/` receipts | Respect existing reservation | Confirm ownership before dispatch |
@@ -45,7 +44,7 @@ See the [claim and handoff example](docs/ocr-agent-protocol.md#claim-and-handoff
 
 | ID | Scope and first comparison | Deliverable and exit test |
 |---|---|---|
-| FIX-01 | FireRed-OCR. Own the converter, tokenizer metadata and CLI prompt test. Compare the old numeric ID output with the [fresh F16 conversion](docs/ocr-portfolio-status.md#firered-ocr). | Build F16, Q8 and Q4_K from the same source. Verify vocab, merges, prompt, EOS, sentence and digits through the real CLI plus a table and LaTeX holdout. Reject ID strings. Send eligible files to PUB-01 separately. |
+| FIX-01 | FireRed-OCR real-page holdouts. Coordinate with PUB-01 for the corrected files. | Freeze independent scans and handwriting. Verify decoded tables, formulas, EOS, long outputs and sibling behavior. See the [synthetic controls](tests/results/ocr-portfolio/firered/20261222/README.md). |
 | DET-01 | DBNet detection, crop geometry and reading order. Label the small form and receipt before comparing 1x and 2x scaling, thresholds and filtering. | Report candidates, rejected boxes, matched recall/precision, order and downstream edits with a fixed recognizer. Freeze matched crops for REC-01 and REC-02. Include zero-region failures. |
 | REC-01 | TrOCR small printed. Isolate Pillow preprocessing on original lines, then F16 encoder with Q8/Q4_K decoder. Inspect [loader and encoder controls](docs/ocr-portfolio-status.md#trocr-isolated-line-replay). | Reproduce 14 encoder taps and score exact and case-folded lines separately. Retain the Q4_K refusal test. Require held-out line and DET-01 page wins before promotion. |
 | REC-02 | PARSeq full/tiny and EasyOCR English/Latin G2. Use fixed word or line crops from Python first. Test alphabet masks and confidence on identical crops. | Resolve the outstanding English and Latin disagreements. Check German punctuation, confidence and allowlist rollback. Repeat on DET-01 boxes and report detection losses separately. |
@@ -97,7 +96,7 @@ blocked step. Release routing always goes through PUB-01 and INT-01.
 | DATA-01 | Frozen labels, splits and scorers. Use the [document evaluation contract](docs/ocr-document-evaluation.md). | Preserve development negatives. Freeze independent scans, cells, numeric fields and reading order before selecting recipes. Publish only redistributable examples. |
 | BAKE-01 | [Reference inventory](tests/results/ocr-portfolio/reference-index.json), fixture repository and regression manifest. One model per path. | Reconcile PP-OCRv6 and Qwen3-VL stale captures first. Check InternVL2-1B, Qwen2.5-VL and Paddle 0.9 missing or stale manifest entries. Verify every expected tap on readback. Keep old negative controls. |
 | INT-01 | Integrate shared source, quantizer, bindings, manifest and registry edits. One writer per overlapping change. | Merge model-specific patches against fresh main. Re-run affected sibling models and model-free negative tests. Update gates, listing status and rollback docs. Keep consumer pins independent. |
-| PUB-01 | Eligible HF artifacts and corrected CLI aliases. Start FireRed after FIX-01. | Check licensing, publication scope, source, digest, tensor inventory and independent outputs. Verify immutable Hub readback, empty-cache download and offline CLI. Keep old revisions reproducible. Metadata alone cannot close this lane. |
+| PUB-01 | Eligible HF artifacts and corrected CLI aliases. FireRed replacement after precision checks. | Check licensing, publication scope, source, digest, tensor inventory and independent outputs. Verify immutable Hub readback, empty-cache download and offline CLI. Keep old revisions reproducible. Metadata alone cannot close this lane. |
 | PERF-01 | [Throughput programme](OCR-THROUGHPUT-PLAN.md), Paddle scheduler, document API and server. | Check hosted CI, per-device placement, sampler, fairness, memory hysteresis, FIFO rollback, mixed-load curves and holdout quality before release. |
 | HW-01 | **Deferred** physical CUDA, Vulkan and Metal qualification by device and artifact. Use the [previous GPU evidence](HISTORY.md#windows-rtx-a1000-ocr-verification-20-21-december-2026). | Verify real placement, memory, cache types, stages and text. Include GLM Vulkan, LightOn, PP receipts and Qwen KV fallback. Keep software Vulkan labeled. |
 | PACK-01 | Desktop and release packs, Windows loader fallback and CrispSorter consumption. | Verify exact digests, loader-absent startup, slim and bundled dependency scans, device inference, release manifest and resident text-worker recovery. Consumer replay waits for the selected pack. No automatic app upgrade. |

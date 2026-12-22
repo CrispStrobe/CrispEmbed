@@ -52,6 +52,9 @@ class Evidence(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_smoke(path)
 
+    def test_retained_secondary_stop_run(self):
+        check_smoke(LANE / "smoke")
+
     def test_paired_cli_results(self):
         r = load(LANE / "hosted-ngram.json")
         self.assertEqual(r["state"], "complete")

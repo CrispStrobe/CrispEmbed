@@ -1,5 +1,12 @@
 ## OCR evidence through 22 December 2026
 
+### FireRed-OCR stop-token replay
+
+The [secondary EOS probe](tests/results/ocr-portfolio/firered/20261222/smoke/eos.json)
+returned IDs 32 and 151643 and printed only `A`. All 22 checks passed on
+the CPU worker, including sibling isolation and malformed BPE controls.
+The source overlay matches `d8194c18b` with Windows text line endings.
+
 ### FireRed-OCR CLI replay
 
 The [FireRed CPU run](tests/results/ocr-portfolio/firered/20261222/hosted-ngram.json)
