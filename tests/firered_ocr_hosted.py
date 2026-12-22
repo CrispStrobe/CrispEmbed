@@ -5,7 +5,8 @@ Append smoke to the prepare command for a tokenizer and synthetic CLI replay.
 The upload carries the lane files as a payload, because the worker clones REV.
 python tests/firered_ocr_hosted.py draw FILE draws the holdout page.
 Use precision for per-position logits and private candidate chunks. No Hub publication.
-Full and smoke runs retain only logs and JSON.
+Use decoder to compare Q8 attention and feed-forward projections separately.
+Full, decoder and smoke runs retain only logs and JSON.
 """
 import base64
 import hashlib
@@ -58,6 +59,7 @@ LIMIT, BUDGET = {"holdout": 1024}, 85 * 60
 PAYLOAD = {}
 SMOKE = False
 PRECISION = False
+DECODER = False
 SCRATCH = Path("/kaggle/temp") if Path("/kaggle/temp").is_dir() else Path("/tmp")
 OUT, ROOT = Path("/kaggle/working"), SCRATCH / "firered"
 
@@ -125,12 +127,14 @@ def draw(path):
 
 
 def prepare(account, folder, mode="full"):
-    if mode not in ("full", "smoke", "precision"):
+    if mode not in ("full", "smoke", "precision", "decoder"):
         raise ValueError(mode)
     root, folder = Path(__file__).resolve().parents[1], Path(folder)
     folder.mkdir(parents=True, exist_ok=False)
     files = list(FILES)
-    if mode == "precision":
+    if mode == "decoder":
+        files.append("tests/firered_ocr_decoder.py")
+    if mode in ("precision", "decoder"):
         files.extend(["tests/firered_ocr_precision.py", f"{LANE}/hosted-ngram.json"])
     payload = {f: base64.b64encode((root / f).read_bytes()).decode() for f in files}
     source = Path(__file__).read_text(encoding="utf-8")
@@ -138,7 +142,9 @@ def prepare(account, folder, mode="full"):
     source = source.replace("\nPAYLOAD = {}\n", f"\nPAYLOAD = {json.dumps(payload)}\n")
     if mode == "smoke":
         source = source.replace("SMOKE = False", "SMOKE = True", 1)
-    if mode == "precision":
+    if mode == "decoder":
+        source = source.replace("DECODER = False", "DECODER = True", 1)
+    if mode in ("precision", "decoder"):
         source = source.replace("PRECISION = False", "PRECISION = True", 1)
     (folder / "firered.py").write_text(source, encoding="utf-8")
     template = root / "tools/kaggle/ocr-portfolio-cpu/kernel-metadata.template.json"
@@ -150,6 +156,9 @@ def prepare(account, folder, mode="full"):
     if mode == "precision":
         meta.update(id=f"{account}/crispembed-firered-position-cpu-1222",
                     title="CrispEmbed FireRed Position CPU 1222")
+    if mode == "decoder":
+        meta.update(id=f"{account}/crispembed-firered-decoder-cpu-1222",
+                    title="CrispEmbed FireRed Decoder CPU 1222")
     assert meta["is_private"] == "true" and meta["enable_gpu"] == "false"
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=1))
 
@@ -353,7 +362,11 @@ def worker():
         sys.path.insert(0, str(ROOT / "tests"))
         import firered_ocr_precision
         report["build_mode"] = os.environ["CRISPEMBED_BUILD_MODE"]
-        firered_ocr_precision.audit(sys.modules[__name__], files, report, save, need)
+        if DECODER:
+            import firered_ocr_decoder
+            firered_ocr_decoder.audit(sys.modules[__name__], files, report, save, need, decode)
+        else:
+            firered_ocr_precision.audit(sys.modules[__name__], files, report, save, need)
         return
     prompt = json.loads((OUT / "upstream.json").read_text())["prompt"]
     options = ["--ocr-prompt", prompt]
