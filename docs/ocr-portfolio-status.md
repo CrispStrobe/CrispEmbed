@@ -363,7 +363,8 @@ groups. They do not identify a single responsible tensor. Real page
 accuracy remains open.
 
 The `firered-ocr` alias now selects the [verified Q8_0 conversion](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/fa262802ee549d598838a76f3f029906977b0404).
-Its new cache filename avoids reuse of the old tokenizerless weights.
+Use `firered-ocr-f16` for the [verified F16 conversion](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/21921fd09819a1c0d1f71b2d9e185d4efeed4799).
+Both use new cache filenames to avoid reusing the old tokenizerless weights.
 The legacy `firered-ocr-q4k` still prints token IDs. Avoid it for OCR.
 Clean-cache CLI verification is pending.
 

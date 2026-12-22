@@ -10,6 +10,12 @@ increased on-page regions from 278 to 732 of 762. This post hoc check
 leaves the [registered result](tests/results/ocr-portfolio/dbnet/20261222/layout/SUMMARY.md)
 unchanged. The reading-order rule remains experimental.
 
+### FireRed-OCR F16 publication
+
+The [versioned F16 download](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/21921fd09819a1c0d1f71b2d9e185d4efeed4799)
+is available as `firered-ocr-f16`. Full readback of all 4,888,456,736 bytes
+matched the SHA-256 of the F16 file used for the decoded controls.
+
 ### FireRed-OCR Q8_0 publication
 
 Published the [tokenizer-equipped Q8_0 file](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/fa262802ee549d598838a76f3f029906977b0404)

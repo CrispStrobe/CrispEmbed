@@ -450,6 +450,8 @@ static const ModelHash k_model_hashes[] = {
       "65fc36bf7d86a821c38445ccbcbc13a7e464085283d468af1de17e6840802f6a" },
     { "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/fa262802ee549d598838a76f3f029906977b0404/firered-ocr-q8_0-54066dbb0feb.gguf",
       "54066dbb0feb29e09d33b46266a27116b2159b7ee1818593c892c1d7c2e23899" },
+    { "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/21921fd09819a1c0d1f71b2d9e185d4efeed4799/firered-ocr-f16-a1063df80809.gguf",
+      "a1063df808090494306da81db7d558eef27c5912d431321decd3e4772cc890d9" },
     { "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/main/firered-ocr-q4_k.gguf",
       "d85072b974fbac61e937e0afb35573e4d2a60aaaaf8ef6bf5539f94c66ce04cc" },
     { "https://huggingface.co/cstr/nafnet-sidd-GGUF/resolve/main/nafnet-sidd-w32-q8_0.gguf",

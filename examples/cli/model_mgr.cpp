@@ -1509,6 +1509,12 @@ static const ModelEntry k_registry[] = {
       "FireRed-OCR Q8_0 (Qwen3-VL 2B, BPE, tables and LaTeX)", "2292 MB", "apache-2.0",
       "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF" },
 
+    { "firered-ocr-f16", "firered-ocr-f16-a1063df80809.gguf",
+      "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/"
+      "21921fd09819a1c0d1f71b2d9e185d4efeed4799/firered-ocr-f16-a1063df80809.gguf",
+      "FireRed-OCR F16 (Qwen3-VL 2B, BPE, tables and LaTeX)", "4888 MB", "apache-2.0",
+      "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF" },
+
     { "firered-ocr-q4k", "firered-ocr-q4_k.gguf",
       "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/main/firered-ocr-q4_k.gguf",
       "FireRed-OCR Q4_K (legacy, no tokenizer, emits token IDs, use firered-ocr)", "1577 MB", "apache-2.0",

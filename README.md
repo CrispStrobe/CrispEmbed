@@ -44,7 +44,7 @@ the default repeated-trigram ban changed `48.04` to `36.04`. Setting
 Keep the ban for Q4_K, where it prevented a loop on a form.
 
 [FireRed-OCR](docs/ocr-portfolio-status.md#firered-ocr) now has a corrected
-Q8 file under `firered-ocr`. It reproduced all 752 Python token choices on
+Q8 file under `firered-ocr` and F16 under `firered-ocr-f16`. Both matched all 752 Python token choices on
 five synthetic inputs. Real scans still need testing. Avoid the legacy
 `firered-ocr-q4k` weights, which can print numeric IDs instead of text.
 

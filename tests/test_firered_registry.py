@@ -26,6 +26,7 @@ class FireRedRegistry(unittest.TestCase):
         models = json.loads((LANE / "hosted-ngram.json").read_text(encoding="utf-8"))["models"]
         for alias, kind, revision in (
             ("firered-ocr", "q8_0", "fa262802ee549d598838a76f3f029906977b0404"),
+            ("firered-ocr-f16", "f16", "21921fd09819a1c0d1f71b2d9e185d4efeed4799"),
         ):
             digest = models[kind]["sha256"]
             name = f"firered-ocr-{kind}-{digest[:12]}.gguf"
