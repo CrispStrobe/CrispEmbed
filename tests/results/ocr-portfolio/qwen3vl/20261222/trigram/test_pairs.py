@@ -152,6 +152,19 @@ class Pairs(unittest.TestCase):
 
 
 class Metrics(unittest.TestCase):
+    def test_retained_decision(self):
+        data = json.loads((HERE / "trigram.json").read_text(encoding="utf-8"))
+        self.assertEqual(pages.sha((HERE / "protocol.json").read_bytes()), data["setup"]["protocol_sha256"])
+        self.assertFalse(data["complete"])
+        self.assertEqual(len(data["pairs"]), 15)
+        self.assertEqual([r["page"] for r in data["skipped"]], ["fr-old-tachard-siam-102"])
+        self.assertEqual(pairs.decide(data["pairs"]), data["decision"])
+        self.assertEqual(data["decision"]["recommend"], "keep 3")
+        self.assertEqual(data["decision"]["valid_holdouts"], 7)
+        for pair in data["pairs"]:
+            for key in ("grid", "kv_slots"):
+                self.assertEqual(pair["ban0"][key], pair["ban3"][key])
+
     def test_numbers_and_amounts(self):
         text = "GROCERY .60 CUP 1.99*TX 6 @ 6/.89 Rp 67,000 -7.200 Page ........ 39 1.234,50"
         self.assertEqual(dict(pairs.groups(text, True)), {".60": 1, "1.99": 1, ".89": 1, "67,000": 1, "7.200": 1, "1.234,50": 1})

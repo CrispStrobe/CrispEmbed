@@ -1,5 +1,12 @@
 ## OCR evidence through 22 December 2026
 
+### Qwen3-VL 2B repeated text
+
+The [controlled Q8_0 replay](tests/results/ocr-portfolio/qwen3vl/20261222/trigram/trigram.json)
+completed 15 pairs, including seven holdouts. Disabling the trigram ban
+improved five holdouts but lost numeric fields on three pages and changed
+one EOS to a guard stop. The preregistered decision retains the default of 3.
+
 ### FireRed decoder precision
 
 The [capacity-matched CPU trial](tests/results/ocr-portfolio/firered/20261222/README.md#decoder-projection-trial)

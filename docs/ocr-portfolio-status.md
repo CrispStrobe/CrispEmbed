@@ -311,10 +311,18 @@ trigram ban. The token cap and repetition guard also changed.
 
 The [42 follow-up controls](../tests/results/ocr-portfolio/qwen3vl/20261222/defaults/HANDOFF.md)
 recovered all nine skipped cases. Changing only the trigram ban restored
-all ten receipt amounts and all 203 upstream Q8_0 IDs. For Qwen3-VL 2B
-Q8_0 receipts and tables, try `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0`
-with the repetition guard enabled. Keep the ban on Q4_K, where it stopped
-the form loop. Only the small form was tested with the pixel limit unset.
+all ten receipt amounts and all 203 upstream Q8_0 IDs. Only the small
+form was tested with the pixel limit unset.
+
+**Keep the default trigram ban of 3.** A [paired Q8_0 trial](../tests/results/ocr-portfolio/qwen3vl/20261222/trigram/trigram.json)
+completed 15 of 16 planned pages with equal KV capacity and pixel grids.
+Disabling the ban reduced mean character error after removing leader dots
+from 25.17% to 20.23% on 12 fully labelled pages. Five of seven valid
+holdouts improved, but three inputs lost numbers or amounts and a French
+table hit the loop guard instead of EOS. The last scan exceeded the time
+budget. For repetitive Q8_0 receipts, compare
+`CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0` with the default and verify every
+amount. Leave repetition protection enabled on Q4_K.
 
 Nine comparisons with equal KV capacity reproduced identical logits.
 Changing capacity altered decode logits in six of six comparisons.
