@@ -6,8 +6,12 @@ table and formula crops. The [47-page study](../tests/results/ocr-portfolio/dbne
 separates the original measurements from the post hoc correction.
 The [upstream comparison](../tests/results/ocr-portfolio/dbnet/20261222/heron-reference/README.md)
 found 376 matching regions on 18 pages after the correction, up from one.
-Even with native pixels and the same best-class rule, 68 of 435 upstream
-regions lacked a match. The repaired C++ binary still needs a fresh replay.
+Two further runtime fixes preserve unmasked decoder features and match
+the upstream inverse sigmoid for saturated boxes. On identical pixels
+with the same best-class rule, the [decoder replay](../tests/results/ocr-portfolio/dbnet/20261222/heron-reference/README.md#decoder-repair-on-all-18-pages)
+improved from 367 to 435 matches out of 435, with median IoU 0.999981.
+The original processor can emit multiple labels per query. Its standard
+PIL path matched 409 of 541 regions. Downstream OCR still needs evaluation.
 
 The [29-page DBNet CLI comparison](../tests/results/ocr-portfolio/dbnet/20261222/FOLLOWUP.md)
 found fewer edits on 17 pages, ties on ten and more edits on two with

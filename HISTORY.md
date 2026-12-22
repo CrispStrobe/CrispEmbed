@@ -14,6 +14,14 @@ tested 3,008 next-token positions. Q8 feed-forward projections recovered
 five exact sequences but missed the Q4_K cosine gate once. Q8 attention
 alone missed 325 positions. Both trial files remain unpublished.
 
+### Heron decoder repair
+
+The [same-input box replay](tests/results/ocr-portfolio/dbnet/20261222/heron-reference/README.md#replaying-the-box-heads)
+isolated a 0.517 coordinate error in the inverse sigmoid. Matching the
+upstream floor and preserving unmasked features for cross-attention
+increased matched best-class regions from 367 to 435 of 435 on 18 pages.
+All 5,400 proposal indices agreed. The best-class policy is unchanged.
+
 ### Heron decoder attribution
 
 The [three-page stage comparison](tests/results/ocr-portfolio/dbnet/20261222/heron-reference/README.md#decoder-attribution-on-three-pages)

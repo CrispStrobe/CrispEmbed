@@ -67,14 +67,59 @@ cosines. To reproduce, run `python stage_report.py --bundle`, then
 `python stage_report.py stage.log`. The probe instruments a temporary
 checkout and retains only scalar comparisons.
 
+## Replaying the box heads
+
+The [same-input replay](heads.txt) passed C++ hidden states through the
+upstream head. Each line contains a page, zero-based decoder layer and
+three projections. Their four entries give peak absolute weight, bias and
+linear-output differences, then the peak absolute linear output.
+`replay` compares upstream and native refinement using the C++ hidden states
+and previous boxes. `gold` compares against the full upstream run. `direct`
+keeps the native box deltas too, isolating the inverse sigmoid and update.
+
+On all three pages the weights and biases matched exactly. Linear-output
+errors stayed under 0.00002. With identical deltas and prior boxes, layer
+1 still differed by 0.516878, 0.516667 and 0.416055. Every other layer
+differed by at most 0.00000012 on identical inputs. The first head can
+produce deltas larger than 100, saturating the sigmoid. The next update is
+sensitive to the floor used for the log odds. Transformers floors both
+terms independently at 0.00001. The old runtime clamped the coordinate
+with a floor of 0.000001.
+
+Run `python head_probe.py` and `colab run --gpu T4 --timeout 300 head.py`
+to reproduce the diagnostic. Retain the 18 lines beginning with `BOX `.
+
+## Decoder repair on all 18 pages
+
+The [repaired CPU graph](repaired.json) masks only the bias-free
+proposal projection and uses the upstream inverse sigmoid for refinement.
+All 5,400 proposal indices matched. Reconstruct the best class per query
+from the 300 final logits and boxes before any downstream crop handling.
+
+| Reference | Reference count | Matches among 435 C++ boxes | Median IoU |
+|---|---:|---:|---:|
+| Transformers, native pixels, best class | 435 | 435 | 0.999981 |
+| Transformers, native pixels, standard postprocessor | 538 | 435 | 0.999981 |
+| Transformers, PIL, standard postprocessor | 541 | 409 | 0.975430 |
+| ONNX, rounded native pixels | 537 | 431 | 0.999520 |
+
+Before the repair the coordinate-corrected capture matched only 367 of
+435 best-class boxes. The lowest matched IoU is now 0.978810. The lowest
+page cosine for final logits is 0.999986. Peak absolute errors over all
+queries still reach 0.645 for logits and 0.05945 for normalized boxes.
+These measurements cover decoder outputs. They do not establish OCR
+accuracy, final crop order or device parity.
+
+Run `python repair.py` offline. To rerun from the repair commit, execute
+`python repair.py --bundle`, `colab run --gpu T4 --timeout 300 repaired.py > repair.log`,
+then `python repair.py repair.log`. The bundle embeds the hash-checked
+replacement source into the original probe.
+
 ## What remains
 
 The upstream processor can return multiple classes per query. Selecting
-only the best class on the same native pixels removes 103 predictions
-from the Transformers result. Matching this choice still leaves 98 C++
-and 68 Transformers predictions unmatched. Resolve the layer 1 box refinement
-difference before changing postprocessing. Measure duplicate regions and effects on
-routed crops separately.
+only the best class on the same native pixels removes 103 predictions.
+Measure duplicate regions and effects on routed crops before changing that policy.
 
 ## Reproduce
 

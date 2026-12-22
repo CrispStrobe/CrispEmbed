@@ -76,6 +76,46 @@ class Heron(unittest.TestCase):
         with self.assertRaises(ValueError):
             stage_report.check(rows)
 
+    def test_same_input_refinement(self):
+        import stage_report
+        lines = (compare.HERE / "heads.txt").read_text(encoding="ascii").splitlines()
+        seen = set()
+        for line in lines:
+            tag, page, layer, rest = line.split(" ", 3)
+            self.assertEqual(tag, "BOX")
+            layers, summary = rest.split(" replay ")
+            projections = json.loads(layers)
+            self.assertEqual(len(projections), 3)
+            for weight, bias, error, peak in projections:
+                self.assertEqual((weight, bias), (0, 0))
+                self.assertLess(error, 2e-5)
+                self.assertGreater(peak, 0)
+            replay, _, gold, _, direct = summary.split()
+            self.assertLess(abs(float(replay) - float(direct)), 2e-6)
+            if int(layer) == 1:
+                self.assertGreater(float(direct), .4)
+                self.assertLess(abs(float(gold) - float(direct)), .0001)
+            else:
+                self.assertLess(float(direct), 2e-7)
+            seen.add((page, int(layer)))
+        self.assertEqual(len(lines), 18)
+        self.assertEqual(seen, {(page, i) for page in stage_report.PAGES for i in range(6)})
+
+    def test_repaired_decoder(self):
+        import repair
+        rows = json.loads((compare.HERE / "repaired.json").read_text(encoding="utf-8"))
+        scores = repair.check(rows)
+        self.assertEqual((scores["raw"], scores["upstream"], scores["matches"]), (435, 435, 435))
+        self.assertGreater(scores["median"], .99998)
+        self.assertEqual(scores["shared"], 5400)
+        for row in rows[1:]:
+            self.assertGreater(row["metrics"]["logits"]["cos"], .99998)
+        with self.assertRaises(ValueError):
+            repair.check(rows[:-1])
+        rows[1]["name"] = rows[2]["name"]
+        with self.assertRaises(ValueError):
+            repair.check(rows)
+
     def test_reject_stale_or_partial(self):
         for key in ("name", "sha256"):
             data = copy.deepcopy(load())
