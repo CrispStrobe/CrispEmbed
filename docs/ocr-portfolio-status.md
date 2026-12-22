@@ -335,6 +335,21 @@ F16 and Q8_0. Q4_K matched four and added a line break to the sentence.
 The [33 CLI controls](../tests/results/ocr-portfolio/firered/20261222/README.md)
 include a 580-token page, explicit rollback and a sibling Qwen3-VL model.
 The [secondary stop check](../tests/results/ocr-portfolio/firered/20261222/smoke/eos.json) also passed.
+
+The [per-position CPU replay](../tests/results/ocr-portfolio/firered/20261222/position/report.json)
+used base `cb5f1d3b7` with the worker files from `39b3a5489`. Each file
+had 752 positions on the same five synthetic cases. The converter restored
+BPE data. All 625 tensor shapes matched the pinned upstream inventory.
+
+| File | Lowest merger cosine | Lowest logits cosine | Changed choices |
+|---|---:|---:|---:|
+| F16 | 0.999718 | 0.999852 | 0 |
+| Q8_0 | 0.994444 | 0.995014 | 0 |
+| Q4_K | 0.994444 | 0.776086 | 1 |
+
+Q4_K missed its threshold despite the strong merger result. Real page
+accuracy remains open.
+
 Both registered aliases still select older tokenizerless files at this
 checkpoint. Use a fresh conversion until the replacement is verified.
 

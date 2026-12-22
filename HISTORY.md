@@ -1,5 +1,14 @@
 ## OCR evidence through 22 December 2026
 
+### FireRed-OCR portable precision run
+
+The [retained CPU report](tests/results/ocr-portfolio/firered/20261222/position/report.json)
+covers 752 positions per file across five upstream sequences, including
+the long table holdout. F16 and Q8_0 passed their minimum cosine thresholds
+with no changed choices. Q4_K changed a sentence token and failed at
+0.776086. The [verification test](tests/test_firered_ocr_precision.py)
+checks all 625 tensor shapes and protected types for each file.
+
 ### Qwen3-VL 2B decoding controls
 
 All [42 CPU cases](tests/results/ocr-portfolio/qwen3vl/20261222/defaults/HANDOFF.md)

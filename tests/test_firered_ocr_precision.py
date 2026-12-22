@@ -66,6 +66,22 @@ class Precision(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "partial logit"):
             precision.verify_report(report, old)
 
+    def test_retained_portable_panel(self):
+        lane = Path(__file__).resolve().parents[1] / hosted.LANE
+        old = json.loads((lane / "hosted-ngram.json").read_text(encoding="utf-8"))
+        folder = lane / "position"
+        report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+        self.assertEqual(precision.verify_report(report, old), ["f16", "q8_0"])
+        for kind, row in report["precision"].items():
+            inventory = json.loads((folder / f"{kind}-inventory.json").read_text(encoding="utf-8"))
+            precision.verify_layout(inventory)
+            self.assertEqual(len(inventory), 625)
+            self.assertEqual(row["tensors"], len(inventory))
+            cases = row["cases"].values()
+            self.assertEqual(sum(r["positions"] for r in cases), 752)
+            self.assertFalse(any(r["reference_choice_changes"] for r in cases))
+            self.assertEqual(sum(len(r["changed"]) for r in cases), int(kind == "q4_k"))
+
     def test_incomplete_inventory(self):
         with self.assertRaisesRegex(ValueError, "source tensor set"):
             precision.expected_shapes({})
