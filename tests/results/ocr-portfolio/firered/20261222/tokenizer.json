@@ -1,0 +1,102 @@
+{
+ "source": "FireRedTeam/FireRed-OCR@7bf5e9d91d3bb6bf91a3b6bc66d163096b696e50",
+ "prompt_source": "FireRedTeam/FireRed-OCR (GitHub)@9a368c297c8e54ab3c4c66f403a5d3b4e792552c conv_for_infer.py",
+ "source_sha256": {
+  "chat_template.jinja": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+  "config.json": "0daabe614f7252f63b3758778048761073f1d203469fcc9dd903fb168e6e49d0",
+  "conv_for_infer.py": "754fa424cca7abda57961523324880424d84b9edfccecef9b938115fc35611fc",
+  "generation_config.json": "7940a14042d126a31694c75bd8a020b668745a11867a394f19e9d26b5eccf2de",
+  "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+  "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+  "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+  "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "tokenizer_config.json": "81ec7bb9530159b326c0bef1d0b6c33d392090524014ea3f0123a3c1eb9c2af5",
+  "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+ },
+ "vocabulary": {
+  "base": 151643,
+  "added": 26,
+  "total": 151669,
+  "merges": 151387,
+  "eos": 151645,
+  "generation_eos": [
+   151645,
+   151643
+  ]
+ },
+ "wrapper_before": "ada385480",
+ "malformed_before": [
+  {
+   "case": "valid",
+   "exit": 0,
+   "written": true,
+   "tokens": 151669,
+   "empty_tokens": 0,
+   "merges": 16,
+   "eos": 151645
+  },
+  {
+   "case": "no merges in either file",
+   "exit": 1,
+   "written": false
+  },
+  {
+   "case": "merge outside the vocabulary in both files",
+   "exit": 0,
+   "written": true,
+   "tokens": 151936,
+   "empty_tokens": 267,
+   "merges": 17,
+   "eos": 151645
+  },
+  {
+   "case": "merge outside the vocabulary in merges.txt only",
+   "exit": 0,
+   "written": true,
+   "tokens": 151669,
+   "empty_tokens": 0,
+   "merges": 17,
+   "eos": 151645
+  },
+  {
+   "case": "merges.txt with 4 of 16 merges",
+   "exit": 0,
+   "written": true,
+   "tokens": 151669,
+   "empty_tokens": 0,
+   "merges": 4,
+   "eos": 151645
+  },
+  {
+   "case": "missing <think>, </think> moved to 151670",
+   "exit": 0,
+   "written": true,
+   "tokens": 151668,
+   "empty_tokens": 0,
+   "merges": 16,
+   "eos": 151645
+  },
+  {
+   "case": "eos_token is <|endoftext|>",
+   "exit": 0,
+   "written": true,
+   "tokens": 151669,
+   "empty_tokens": 0,
+   "merges": 16,
+   "eos": 151643
+  },
+  {
+   "case": "<|im_start|> and <|im_end|> swapped",
+   "exit": 0,
+   "note": "exit code from the regression test, contents not recorded"
+  }
+ ],
+ "wrapper_after": "b585bf61a",
+ "malformed_after": "all six regression cases exit nonzero and leave no output",
+ "upstream_round_trip": "151669 tokens, 151387 merges and EOS equal to the source after conversion with placeholder weights",
+ "cli": {
+  "binary": "older local build from August 2026, model is synthetic",
+  "with_tokenizer": "704,5",
+  "without_tokenizer": "22,15,19,11,20"
+ }
+}

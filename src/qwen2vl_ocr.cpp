@@ -3864,7 +3864,7 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     };
     auto is_eos = [&](int token) {
         if (ctx.is_mineru25_pro) return mineru25_profile::is_eos(token);
-        return token == ctx.eos_token_id || (ctx.is_teleocr && token == 151643);
+        return ctx.matches_eos(token) || (ctx.is_teleocr && token == 151643);
     };
 
     // ── Step 1: Prefill — full forward pass to get logits + KV cache ──
@@ -4757,6 +4757,18 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
                 if (ctx->inner.verbosity >= 1)
                     fprintf(stderr, "qwen2vl_ocr: detected Uni-MuMER model, using math OCR prompt\n");
             }
+            // FireRed-OCR: plain greedy like upstream. HTML tables repeat
+            // "</td><td>", so the n-gram ban corrupts them. Exact names only:
+            // the wrapper converter writes the first, the files published in
+            // 2026 carry the second. Other Qwen3-VL models keep the ban.
+            if (core_gguf::kv_str(g, "general.architecture", "") == "qwen3vl" &&
+                (name_lc == "firered-ocr" || name_lc == "firered-ocr-qwen3vl-2b")) {
+                ctx->inner.is_firered = true;
+                if (!core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")) ctx->inner.no_repeat_ngram = 0;
+                if (ctx->inner.verbosity >= 1)
+                    fprintf(stderr, "qwen2vl_ocr: detected FireRed-OCR from general.name, no-repeat n-gram %d\n",
+                            ctx->inner.no_repeat_ngram);
+            }
         }
 
         if (ctx->inner.is_teleocr) {
@@ -4991,7 +5003,7 @@ static void decode_completion(qwen2vl_ocr_context * ctx, qwen2vl_ocr::owned_resu
             if (ctx->special_tokens.count(id)) continue;
         } else if (ctx->inner.is_mineru25_pro) {
             if (mineru25_profile::is_eos(id)) continue; // only BOS/EOS/PAD, as TransformersVlmClient
-        } else if (id == ctx->im_end_id || id == ctx->im_start_id || id == ctx->inner.eos_token_id ||
+        } else if (id == ctx->im_end_id || id == ctx->im_start_id || ctx->inner.matches_eos(id) ||
                    id == ctx->begin_of_sentence_id)
             continue;
         decode_ids.push_back(id);
@@ -5135,7 +5147,7 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
     ctx->last.completion_ids = gen.token_ids;
     ctx->last.eos =
         !gen.token_ids.empty() && (ctx->inner.is_mineru25_pro ? mineru25_profile::is_eos(gen.token_ids.back())
-                                                              : gen.token_ids.back() == ctx->inner.eos_token_id);
+                                                              : ctx->inner.matches_eos(gen.token_ids.back()));
     ctx->last.capped = !ctx->last.eos && int(gen.token_ids.size()) >= max_tokens;
     decode_completion(ctx, ctx->last);
     stage_ms("decode_text");

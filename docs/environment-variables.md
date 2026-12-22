@@ -149,6 +149,11 @@ request, each of which is a full forward pass; larger requests are refused.
 
 ## OCR engines
 
+FireRed-OCR defaults to greedy decoding without the repeated trigram ban.
+Set `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=3` to reproduce the earlier output
+for comparison. This can damage HTML tables. The override does not restore
+a missing tokenizer. See the [FireRed controls](ocr-portfolio-status.md#firered-ocr).
+
 ### Glyphless searchable PDF text
 
 `CRISPEMBED_MARKER_GLYPHLESS_TEXT=1` enables the default-off correction for

@@ -30,7 +30,7 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| FIX-01 | Active | `audit/ocr-firered-20261222` at `ada385480` | FireRed converter, CLI tests and INT-01 FireRed-only decode default in `src/qwen2vl_ocr.cpp` | Private Kaggle CPU verification | 2026-12-22 14:29 UTC. Local 3203cf78b. Await patched CLI, table, override and sibling results. |
+| FIX-01 | Active | `audit/a1000-ocr-replay-20261220` at `105f1c37d` | FireRed converter and CLI tests, Qwen3-VL GGUF name and FireRed stop IDs | Private CPU smoke replay | 2026-12-22 15:14 UTC. Verify 151643, sibling isolation and portable conversion before PUB-01. |
 | DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Private Kaggle CPU follow-up | 2026-12-22 14:29 UTC. Complete the large two-column page and CLI controls, quantify noise fragments. Keep gate off. |
 | QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B simulation and replay tests | Native hosted CPU follow-up | 2026-12-22 14:29 UTC. Compare published Q8_0 and Q4_K on eight pages with actual generation and matched prompts. |
 | MIN-2604 | Conditional, unstarted | `feat/mineru2604-decoder-attribution-20261219`, verify base | `docs/qwen2vl-q4k-recipes.md` and new `tests/results/qwen2vl-q4k/` receipts | Respect existing reservation | Confirm ownership before dispatch |

@@ -211,6 +211,10 @@ struct context {
     // Generation stop token. Qwen2/2.5/3-VL use <|im_end|> (151645); ERNIE-4.5
     // (PaddleOCR-VL) uses <|end_of_sentence|> (100272). Set at load time.
     int eos_token_id = 151645;
+    // FireRed generation_config also ends on <|endoftext|>. Other Qwen3-VL
+    // models sharing the same tokenizer retain their original stop policy.
+    bool is_firered = false;
+    bool matches_eos(int id) const { return id == eos_token_id || (is_firered && id == 151643); }
 
     // Explicit GGUF profile, never inferred from a filename. The opt-in
     // MinerU contract also stops on endoftext and applies HF's ngram ban to

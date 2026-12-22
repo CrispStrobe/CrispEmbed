@@ -110,6 +110,7 @@ def main():
                         help="Export only LLM decoder")
     parser.add_argument("--max-llm-layers", type=int, default=None,
                         help="Export only first N LLM layers (for testing)")
+    parser.add_argument("--model-name", help="Explicit GGUF general.name for model-specific wrappers")
     args = parser.parse_args()
 
     if args.dtype == "q8_0":
@@ -190,7 +191,7 @@ def main():
     # ── Global metadata ──────────────────────────────────────────────
 
     model_name = args.model.split("/")[-1] if "/" in args.model else Path(args.model).name
-    writer.add_string("general.name", model_name)
+    writer.add_string("general.name", args.model_name or model_name)
 
     rc = raw_config
     tc = rc.get("text_config", rc)

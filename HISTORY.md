@@ -1,5 +1,15 @@
 ## OCR evidence through 22 December 2026
 
+### FireRed-OCR CLI replay
+
+The [FireRed CPU run](tests/results/ocr-portfolio/firered/20261222/hosted-ngram.json)
+completed 33 CLI calls and 21 tests. On newly converted files, removing
+the trigram ban recovered repeated table markup. The old setting reproduced
+the failure. A Qwen3-VL sibling retained its default. F16 and Q8_0 matched
+all five upstream token sequences. Q4_K added a line break in one sentence.
+A synthetic probe exposed a missing second stop ID, 151643. This run
+predates the secondary-stop change and the Windows converter fixes.
+
 ### Hosted DBNet and Qwen3-VL controls
 
 [DBNet gate results](tests/results/ocr-portfolio/dbnet/20261222/hosted/gate-summary.md)
