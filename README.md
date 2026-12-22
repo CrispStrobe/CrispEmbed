@@ -611,7 +611,7 @@ same incorrect column order.
 | [InternVL2-1B](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669433168) | All four configurations read the fox image exactly. Only F16 with `CRISPEMBED_INTERNVL2_GELU_ERF=1` cleared 0.995 cosine at all 163 stages. |
 | [Qwen2.5-VL-3B Q4_K](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669436634) | The fox transcript differed by a line break. 18 of 35 stages fell below 0.995 cosine. |
 | [PaddleOCR-VL 0.9B Q8_0](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50669434820) | This older export dropped the final five digits on the fox image. [Opt-in settings](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50731297668) restored exact inputs and text. F32 still missed 20 of 54 numerical checks. The 1.8 results use different weights. |
-| [Windows RTX A1000](PLAN.md#windows-rtx-a1000-ocr-verification-20-21-december-2026) | CUDA and Vulkan both read the German PP-OCRv6 line and the LightOnOCR-2 fox image exactly. On the receipt, PP-OCRv6 candidate `b8ba93a0e` missed a header on both backends. Axis-aligned boxes recovered the region, but the model read Qty as 2ty. |
+| [Windows RTX A1000](HISTORY.md#windows-rtx-a1000-ocr-verification-20-21-december-2026) | CUDA and Vulkan both read the German PP-OCRv6 line and the LightOnOCR-2 fox image exactly. On the receipt, PP-OCRv6 candidate `b8ba93a0e` missed a header on both backends. Axis-aligned boxes recovered the region, but the model read Qty as 2ty. |
 
 See the [regression guide](tests/regression/README.md) for the
 [reference fixtures](https://huggingface.co/datasets/cstr/crispembed-regression-fixtures/tree/main),

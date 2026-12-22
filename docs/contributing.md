@@ -1,6 +1,12 @@
 # Contributing: Adding a New Model to CrispEmbed
 
-This guide covers adding a new model backend (OCR, embedding, face, etc.) to CrispEmbed. Follow the same six-step pattern used for every model in the codebase.
+This guide covers adding a new model backend (OCR, embedding, face, etc.) to CrispEmbed. Use the checklist below for implementation and verification.
+
+For new and existing OCR models, first [claim a lane](../PLAN.md#ocr-claims)
+and follow the [OCR contribution and replay protocol](ocr-agent-protocol.md).
+Read the original inference path and freeze the comparison before changing
+code. When fixing a port, start with the first differing stage. A new
+converter or quantization may be unnecessary.
 
 ## Checklist Summary
 
@@ -17,7 +23,7 @@ This guide covers adding a new model backend (OCR, embedding, face, etc.) to Cri
        [`docs/environment-variables.md`](environment-variables.md) and run
        `python tools/list_env_vars.py --write`; `tests/test_env_vars_documented.py`
        (Lint) fails on an undocumented `CRISPEMBED_*` read
-10. [ ] `tools/format.sh --fix`, claim/update `PLAN.md` ownership and pending gates;
+10. [ ] `tools/format.sh --fix`, update the existing `PLAN.md` claim and pending gates,
    put completed milestones/evidence in `HISTORY.md` and measured quality/timing in `PERFORMANCE.md`
 
 ---
@@ -106,9 +112,9 @@ Create `tools/dump_yourmodel_reference.py`.
 > the dumper derives its `BertConfig` from the checkpoint's own tensor shapes
 > rather than a `config.json` (so it does not pull a 411 MB backbone just to
 > overwrite it), and the comparator takes an explicit `min-cos` instead of
-> hard-coding one — because the same 0.93 that means "structural bug" at f16
-> means "the quantiser" at q4_k, and the way you tell them apart is by running
-> the f16 arm of the same graph.
+> hard-coding one. A cosine of 0.93 alone cannot identify the cause. Run
+> the same graph at F16 against the pinned source, then compare Q4_K
+> against both controls and locate the first stage that diverges.
 >
 > That harness existed for one day before it found a bug that had shipped:
 > the model prepends `[CLS]` and appends nothing, the port appended `[SEP]`, and
@@ -408,6 +414,11 @@ and the argmax is what generation acts on. A model emitting fluent nonsense can
 show cos 0.9999 at every stage.
 
 ### Quantization matrix
+
+These example figures are illustrative. Apply the [precision acceptance
+policy](precision-acceptance.md) to actual final outputs. For OCR also
+apply the [per-class gates](../PLAN.md#compact-ocr-support-and-quality-gates).
+Record failed intermediate checks separately.
 | Format | Size | Parity (cos) | Notes |
 |--------|------|-------------|-------|
 | F32    | ~4x  | baseline    | Development only |
@@ -585,10 +596,11 @@ Utility libraries (not model backends) follow a lighter pattern.
   Anything you add that can be checked without a checkpoint belongs here rather
   than in the artifact-gated tiers — a test that only runs on an equipped runner
   gates nothing on most pushes.
-- **Coordinate through `PLAN.md`.** Several sessions run in parallel against
-  this repo. Add a row to the "Active work in flight" table before starting,
-  update it at each checkpoint, and push that file to `main` so others can see
-  what is claimed.
+- **Coordinate through [PLAN](../PLAN.md)** before starting. OCR contributors
+  use the [OCR claim table](../PLAN.md#ocr-claims) and [handoff format](ocr-agent-protocol.md#claim-and-handoff).
+  Other contributors use the applicable active work table. Make the claim
+  visible on main, update it at each checkpoint and preserve other rows.
+  Move completed evidence to [HISTORY](../HISTORY.md).
 
 ---
 

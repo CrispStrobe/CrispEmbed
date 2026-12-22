@@ -155,10 +155,14 @@ confirm it's correct, then paste it into `manifest.json` as `expected_text`
 (with an `expected_text_source` note: date/commit/backend). Thereafter the
 nightly / Kaggle run validates against it.
 
-To enable the exact diff check for a model, dump its reference GGUF
-(`tools/dump_<model>_reference.py` → a `-ref.gguf` with the captured stages) and
-upload it to the model's HF repo as `<model>-ref.gguf`. The driver picks it up
-automatically on the next run.
+For OCR, follow the [shared bake and comparison protocol](../../docs/ocr-agent-protocol.md#bake-compare-and-isolate).
+Use the original-model dumper to capture the intermediate reference GGUF.
+Check the [fixture dataset](https://huggingface.co/datasets/cstr/crispembed-regression-fixtures)
+and existing model artifacts before rebaking. For approved uploads, record
+the immutable revision and digest. Configure the manifest's `diff.ref`
+repository, file and revision for the model. Confirm the selected harness
+actually compared every expected stage. A missing optional file produces
+a skip, and a transcript rebake alone cannot establish intermediate parity.
 
 ## Running
 
