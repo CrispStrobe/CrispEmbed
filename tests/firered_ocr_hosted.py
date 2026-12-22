@@ -4,7 +4,8 @@ python tests/firered_ocr_hosted.py prepare ACCOUNT FOLDER writes the upload fold
 Append smoke to the prepare command for a tokenizer and synthetic CLI replay.
 The upload carries the lane files as a payload, because the worker clones REV.
 python tests/firered_ocr_hosted.py draw FILE draws the holdout page.
-Nothing is published. Weights stay in worker scratch, only JSON and logs are kept.
+Use precision for per-position logits and private candidate chunks. No Hub publication.
+Full and smoke runs retain only logs and JSON.
 """
 import base64
 import hashlib
@@ -56,6 +57,7 @@ FILES = ["models/convert-qwen3vl-to-gguf.py", "src/qwen2vl_ocr.cpp", "src/qwen2v
 LIMIT, BUDGET = {"holdout": 1024}, 85 * 60
 PAYLOAD = {}
 SMOKE = False
+PRECISION = False
 SCRATCH = Path("/kaggle/temp") if Path("/kaggle/temp").is_dir() else Path("/tmp")
 OUT, ROOT = Path("/kaggle/working"), SCRATCH / "firered"
 
@@ -123,16 +125,21 @@ def draw(path):
 
 
 def prepare(account, folder, mode="full"):
-    if mode not in ("full", "smoke"):
+    if mode not in ("full", "smoke", "precision"):
         raise ValueError(mode)
     root, folder = Path(__file__).resolve().parents[1], Path(folder)
     folder.mkdir(parents=True, exist_ok=False)
-    payload = {f: base64.b64encode((root / f).read_bytes()).decode() for f in FILES}
+    files = list(FILES)
+    if mode == "precision":
+        files.extend(["tests/firered_ocr_precision.py", f"{LANE}/hosted-ngram.json"])
+    payload = {f: base64.b64encode((root / f).read_bytes()).decode() for f in files}
     source = Path(__file__).read_text(encoding="utf-8")
     assert source.count("\nPAYLOAD = {}\n") == 1
     source = source.replace("\nPAYLOAD = {}\n", f"\nPAYLOAD = {json.dumps(payload)}\n")
     if mode == "smoke":
         source = source.replace("SMOKE = False", "SMOKE = True", 1)
+    if mode == "precision":
+        source = source.replace("PRECISION = False", "PRECISION = True", 1)
     (folder / "firered.py").write_text(source, encoding="utf-8")
     template = root / "tools/kaggle/ocr-portfolio-cpu/kernel-metadata.template.json"
     meta = json.loads(template.read_text().replace("${KAGGLE_ACCOUNT}", account))
@@ -140,6 +147,9 @@ def prepare(account, folder, mode="full"):
                 code_file="firered.py")
     if mode == "smoke":
         meta.update(id=f"{account}/crispembed-firered-eos-cpu-1222", title="CrispEmbed FireRed EOS CPU 1222")
+    if mode == "precision":
+        meta.update(id=f"{account}/crispembed-firered-position-cpu-1222",
+                    title="CrispEmbed FireRed Position CPU 1222")
     assert meta["is_private"] == "true" and meta["enable_gpu"] == "false"
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=1))
 
@@ -163,6 +173,11 @@ def bake(folder):
     processor = AutoProcessor.from_pretrained(folder)
     model = Qwen3VLForConditionalGeneration.from_pretrained(folder, dtype=torch.float32).eval()
     prompt, gold = upstream_prompt(), {}
+    if PRECISION:
+        import numpy as np
+        merger = []
+        model.model.visual.merger.register_forward_hook(
+            lambda module, args, output: merger.append(output.detach().float().cpu().numpy()))
     prompt_ids = processor.tokenizer(prompt).input_ids
     messages = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}]
     chat = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -171,7 +186,17 @@ def bake(folder):
         inputs = processor(images=[Image.open(image).convert("RGB")], text=[chat], return_tensors="pt")
         size = inputs.input_ids.shape[1]
         with torch.inference_mode():
-            ids = model.generate(**inputs, max_new_tokens=LIMIT.get(case, 256), do_sample=False)[0, size:].tolist()
+            result = model.generate(**inputs, max_new_tokens=LIMIT.get(case, 256), do_sample=False,
+                                    return_dict_in_generate=PRECISION, output_logits=PRECISION)
+            if PRECISION:
+                ids = result.sequences[0, size:].tolist()
+                if len(result.logits) != len(ids) or len(merger) != 1:
+                    raise RuntimeError(f"incomplete upstream trace for {case}")
+                np.save(ROOT / f"{case}.npy", torch.cat(result.logits).float().cpu().numpy())
+                np.save(ROOT / f"{case}.merger.npy", merger.pop())
+            else:
+                ids = result[0, size:].tolist()
+            del result
         text = processor.decode(ids, skip_special_tokens=True)
         chat_ids = inputs.input_ids[0].tolist()
         gold[case] = dict(ids=ids, text=text, eos=ids[-1] in (151643, 151645), prompt_tokens=size,
@@ -210,6 +235,8 @@ def worker():
     begin = time.monotonic()
     os.environ.update(CUDA_VISIBLE_DEVICES="", HF_HUB_DISABLE_XET="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
                       HF_HUB_DOWNLOAD_TIMEOUT="90", OMP_NUM_THREADS="4", PYTHONUNBUFFERED="1")
+    if PRECISION:
+        os.environ.update(CRISPEMBED_BUILD_MODE="portable", OPENBLAS_NUM_THREADS="1")
     ROOT.mkdir(parents=True)
     os.chdir(ROOT)
     for command in (["init", "-q"], ["fetch", "-q", "--depth=1", "https://github.com/CrispStrobe/CrispEmbed.git", REV],
@@ -308,7 +335,7 @@ def worker():
     report["source_files"] = {p.name: sha256(p) for p in sorted(source.iterdir()) if p.is_file()}
     save()
     os.environ["FIRERED_TOKENIZER"] = str(source)
-    stage("regression", [sys.executable, "tests/test_firered_ocr_conversion.py", "-v"], 1200)
+    need("regression", [sys.executable, "tests/test_firered_ocr_conversion.py", "-v"], 1200)
     # Upstream also stops at <|endoftext|>. Record what the CLI does with it.
     stage("eos-probe", [sys.executable, "tests/firered_ocr_hosted.py", "eos", ROOT / "eos"], 300)
     f16 = ROOT / "firered-f16.gguf"
@@ -322,6 +349,12 @@ def worker():
         report["models"][kind] = dict(sha256=sha256(path), bytes=path.stat().st_size, name=model_name(path))
     save()
     need("upstream", [sys.executable, Path(__file__).resolve(), "bake", source], 1800)
+    if PRECISION:
+        sys.path.insert(0, str(ROOT / "tests"))
+        import firered_ocr_precision
+        report["build_mode"] = os.environ["CRISPEMBED_BUILD_MODE"]
+        firered_ocr_precision.audit(sys.modules[__name__], files, report, save, need)
+        return
     prompt = json.loads((OUT / "upstream.json").read_text())["prompt"]
     options = ["--ocr-prompt", prompt]
     # Default settings first. The explicit bans are the override and the rollback.

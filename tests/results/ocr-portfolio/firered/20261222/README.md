@@ -119,6 +119,22 @@ the full weights. Check the regression log for skips and the EOS output
 for exactly `A`. Run `python tests/test_firered_ocr_receipts.py --smoke OUTPUT_DIR`
 to verify the downloaded results.
 
+### Precision before publication
+
+Run `python tests/firered_ocr_hosted.py prepare ACCOUNT FOLDER precision`
+and submit the generated private CPU kernel. The upstream greedy run
+saves its raw logits in worker scratch. The native CLI consumes that same
+prefix at every position, including the final EOS decision. Each row in
+`report.json` includes the lowest logit cosine, its position, disagreements
+and a visual merger comparison. Require five complete cases and compare
+the inventory files with the pinned source. Independent free generation
+is covered by the earlier CLI receipt only for identical weight hashes and
+unchanged reference IDs.
+
+Only files above the precision bar with those exact decoded controls
+are staged as private chunks. Verify all part hashes and the reconstructed
+digest before review. No worker credential or Hub upload is needed.
+
 The published files still need replacement and clean-cache verification.
 Keep legacy revisions reproducible. The shared converter can skip missing
 weight tensors, so audit the full tensor inventory before publication.
