@@ -15,6 +15,22 @@ REPO = "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF"
 
 
 class FireRedRegistry(unittest.TestCase):
+    def test_clean_cache_receipt(self):
+        data = json.loads((LANE / "registry/receipt.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["code"], "ef5d5f86dd8ed7e3008a97a950e105697b8633cd")
+        self.assertTrue(data["finished"])
+        self.assertFalse(data["overlay"])
+        self.assertEqual(data["failed"], [])
+        self.assertEqual((data["passed"], data["total"], len(data["checks"])), (91, 91, 91))
+        self.assertTrue(all(v is True for v in data["checks"].values()))
+        self.assertEqual(set(data["aliases"]), {"firered-ocr", "firered-ocr-f16"})
+        controls = json.loads((LANE / "hosted-ngram.json").read_text(encoding="utf-8"))["models"]
+        for alias, kind in (("firered-ocr", "q8_0"), ("firered-ocr-f16", "f16")):
+            row = data["aliases"][alias]
+            self.assertEqual(row["file"], {k: controls[kind][k] for k in ("sha256", "bytes")})
+            self.assertEqual(row["registry"]["pin"], row["file"]["sha256"])
+            self.assertEqual(row["cached"], [alias])
+
     def test_published_aliases(self):
         src = CLI / "model_mgr.cpp"
         registry = re.sub(r'"\s*"', '', src.read_text(encoding="utf-8"))

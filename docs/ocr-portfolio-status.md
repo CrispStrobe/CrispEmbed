@@ -366,7 +366,9 @@ The `firered-ocr` alias now selects the [verified Q8_0 conversion](https://huggi
 Use `firered-ocr-f16` for the [verified F16 conversion](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/21921fd09819a1c0d1f71b2d9e185d4efeed4799).
 Both use new cache filenames to avoid reusing the old tokenizerless weights.
 The legacy `firered-ocr-q4k` still prints token IDs. Avoid it for OCR.
-Clean-cache CLI verification is pending.
+Both corrected aliases passed [91 clean-cache CLI checks](../tests/results/ocr-portfolio/firered/20261222/registry/README.md)
+on Linux CPU. The CLI rejected corrupted transfers and reproduced the upstream
+digits, table and sentence offline without invoking a downloader.
 
 The published fixture used to exit successfully with no comparisons.
 The [first full replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50776775831)

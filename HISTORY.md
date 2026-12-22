@@ -10,6 +10,14 @@ increased on-page regions from 278 to 732 of 762. This post hoc check
 leaves the [registered result](tests/results/ocr-portfolio/dbnet/20261222/layout/SUMMARY.md)
 unchanged. The reading-order rule remains experimental.
 
+### FireRed-OCR registry verification
+
+Both corrected aliases passed all [91 checks](tests/results/ocr-portfolio/firered/20261222/registry/receipt.json)
+on Kaggle CPU using public commit `ef5d5f86d`. The real CLI downloaded
+both files, rejected simulated bad transfers and stale cache entries,
+and reproduced the reference IDs and text offline on three images.
+Downloader calls were tracked. Network isolation was unavailable.
+
 ### FireRed-OCR F16 publication
 
 The [versioned F16 download](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/21921fd09819a1c0d1f71b2d9e185d4efeed4799)
