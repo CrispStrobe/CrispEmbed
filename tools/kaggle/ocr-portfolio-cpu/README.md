@@ -156,20 +156,28 @@ historical controls and labels are required. Run `granite_tiles.py` with
 the page dataset to compare both resize paths with the original fast
 processor on the panel and fox. This check needs no model weights.
 
+To isolate decoding on Linux with the pinned ggml submodule, run
+`python tools/kaggle/ocr-portfolio-cpu/granite_decode.py PAGES tests/results/ocr-portfolio/granite-tiles.json decode.json`
+from the repository root with g++, NumPy and Pillow. PAGES holds the six
+original images. The script checks the input and both archived tensor
+hashes before comparing stb_image with Pillow. No weights are needed.
+
 ### Granite full-page source comparison
 
 Run `granite_source.py` as a private CPU script separately for
 `real_en-form-economic-journal-67.jpg` and
 `real_de-degraded-freiligrath-46.jpg`. Set `PAGE` in the submitted copies.
 Run the degraded print case again with `PIXELS = True` to inject the
-normalized reference tiles after the native resize. Use the same page
+normalized reference tiles after the native resize. Run it independently
+with `TORCH_RESIZE = True` and `PIXELS = False` for the native resize
+control. Use the same page
 dataset as the grid workers. For the recovery test use
 `fox.png`, which comes from Git. Keep the weights and transient reference
 GGUF on the worker. The script runs independent greedy generations. A
 completed kernel can preserve a failing native result for investigation.
 
 Save `source.json`, `native.txt` and `status.json` under `sourceform/`,
-`sourceprint/`, `sourcepixels/` and `sourcefallback/` respectively. Under that same root,
+`sourceprint/`, `sourcepixels/`, `sourcenative/` and `sourcefallback/` respectively. Under that same root,
 place the original page labels in `grid-compare/` and IBM revision
 `bf66a8244401a8e26d2ff429aa82df8550a289e5`'s tokenizer in
 `granite-tokens/tokenizer.json`. With RapidFuzz and tokenizers installed,

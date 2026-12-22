@@ -9,7 +9,11 @@ import sys
 REV = "64eab396dea8adc2ea8646619aec363fedb0e10a"
 PAGE = "real_en-form-economic-journal-67.jpg"
 PIXELS = False
+TORCH_RESIZE = False
 FALLBACK = PAGE == "fox.png"
+if TORCH_RESIZE:
+    assert not PIXELS and PAGE == "real_de-degraded-freiligrath-46.jpg"
+    REV = "cd1e91b089d7486d1e84b7319d46a8fbc4ab0c99"
 if PIXELS:
     assert PAGE == "real_de-degraded-freiligrath-46.jpg"
     REV = "dc673752d1bde7064c96598c631ec2ec7dc8972b"
@@ -24,6 +28,7 @@ def main():
     os.environ.update(CUDA_VISIBLE_DEVICES="", HF_HUB_DISABLE_XET="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
                       HF_HUB_DOWNLOAD_TIMEOUT="180", USE_TF="0", USE_FLAX="0", OMP_NUM_THREADS="4",
                       OPENBLAS_NUM_THREADS="1", HEAVY_OUT=str(WORK), HF_HOME="/tmp/hf")
+    os.environ["CRISPEMBED_GRANITE_TORCH_RESIZE"] = "1" if TORCH_RESIZE else "0"
     WORK.mkdir(exist_ok=True)
     sp.check_call(["git", "init", "-q", ROOT])
     os.chdir(ROOT)

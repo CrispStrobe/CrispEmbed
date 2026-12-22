@@ -1,0 +1,116 @@
+{
+ "pillow": "12.2.0",
+ "jpeg": "6.2",
+ "turbo": "3.1.4.1",
+ "stb_sha256": "38e08c1c5ab8869ae8d605ddaefa85ad3fea24a2964fd63a099c0c0f79c70bcc",
+ "pages": {
+  "de_prose.png": {
+   "sha256": "4ab20c4c8f0586136c38254cfcbf909912a198314bf30708ab220df7925e8022",
+   "rgb_values": 11606118,
+   "rgb_different": 0,
+   "rgb_max_abs": 0,
+   "pil_sha256": "74cf9a16f4752d2b815aca33edd9640ec7b9a14757479798b3bd93bc03f1b107",
+   "stb_sha256": "74cf9a16f4752d2b815aca33edd9640ec7b9a14757479798b3bd93bc03f1b107",
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "stb_tensor_sha256": "e69fd5643c8dab1a7a972db71a3b07c14c6207c5e4f6c2efa5852d32dfde7e6e"
+   },
+   "pillow": {
+    "different": 0,
+    "max_abs": 0.0,
+    "stb_tensor_sha256": "83ba97715fd598941d67dfc7971dcebaf1b386b5896f57e63dd892f0294247f6"
+   }
+  },
+  "en_prose.png": {
+   "sha256": "928f721645a0057b65a35d5a3e07cc90ebc80917811edfebad1428a98423c9a0",
+   "rgb_values": 11606118,
+   "rgb_different": 0,
+   "rgb_max_abs": 0,
+   "pil_sha256": "4d8f7621567ab5eef8937560e712c29c08f5488a69b338047b52f38511a8700d",
+   "stb_sha256": "4d8f7621567ab5eef8937560e712c29c08f5488a69b338047b52f38511a8700d",
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "stb_tensor_sha256": "2539e8d86bc62c3ca45af4ea0f47e257a7a95e5a1782193447093293404d9259"
+   },
+   "pillow": {
+    "different": 0,
+    "max_abs": 0.0,
+    "stb_tensor_sha256": "af92f9722b0a8390487e6e4cb82d4f18d0fdf78d36f3d589562b0682a70dcf98"
+   }
+  },
+  "real_de-antiqua-kafka-schloss-211.jpg": {
+   "sha256": "4758ee30dc4d6fa9766e05c81efbbc57a490f4ba0b11b8fa875ba67dfcbad593",
+   "rgb_values": 7642845,
+   "rgb_different": 24003,
+   "rgb_max_abs": 1,
+   "pil_sha256": "277e76b1580ef19e65a475d179a1ad4779d6239164fafbef5529d2ec0a54ce13",
+   "stb_sha256": "bfac0ff236b3d2c04bb73d19f3d93d0fdcf4e2260070bb2a32e2c493a60e1659",
+   "torch": {
+    "different": 11229,
+    "max_abs": 0.007843166589736938,
+    "stb_tensor_sha256": "2a3389bb47303f411b2660697d5d05440f00207883544f250ac5828418f01ee0"
+   },
+   "pillow": {
+    "different": 11148,
+    "max_abs": 0.007843166589736938,
+    "stb_tensor_sha256": "872797ebc5f58250d1fd5e919c69ec5aad86e5cabd1b55df3d6e3f3551e7234a"
+   }
+  },
+  "real_de-degraded-freiligrath-46.jpg": {
+   "sha256": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+   "rgb_values": 3911040,
+   "rgb_different": 49116,
+   "rgb_max_abs": 3,
+   "pil_sha256": "54c927cd6809be1f5df071a222ffc6b9fafc4c57428226ec06d84b0bc6c2b341",
+   "stb_sha256": "26dfb70577455a18402bff10fa60635cea5256115cc600c8a657b0dcc3d9eefd",
+   "torch": {
+    "different": 58279,
+    "max_abs": 0.02352944016456604,
+    "stb_tensor_sha256": "5710fe1dba52ce02918fb39b452fb26ce6c4caea2c94b0ec18255f2ff15b45a7"
+   },
+   "pillow": {
+    "different": 58359,
+    "max_abs": 0.02352944016456604,
+    "stb_tensor_sha256": "ecafc0dca5a4e3dc5c5934839f007bc6ada1ed8b2ad31cca5282839a3227de9b"
+   }
+  },
+  "real_en-form-economic-journal-67.jpg": {
+   "sha256": "4d6e0d71fe7efdbce4947ccadc4dac2b15743026ea3bac9d84a45ef959a7051a",
+   "rgb_values": 17193600,
+   "rgb_different": 50841,
+   "rgb_max_abs": 1,
+   "pil_sha256": "b07e7bca0d04f6fcda74b4ee3fbf5527d8ad8032f7da9f1c0195c7755394c7e4",
+   "stb_sha256": "5370c212cda8e174dfa189820e277e3ebd9260a451a877c9fb38c53b9e80f6b7",
+   "torch": {
+    "different": 8262,
+    "max_abs": 0.007843166589736938,
+    "stb_tensor_sha256": "28a1c9317a5fdaf123ff1fd529b0d3d18b34a53591926a601800c55b95f2af8c"
+   },
+   "pillow": {
+    "different": 8259,
+    "max_abs": 0.007843166589736938,
+    "stb_tensor_sha256": "8dcc06d3a81c97889497603a982a669dc70c68da88146a13159cd47112d73f03"
+   }
+  },
+  "table.png": {
+   "sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+   "rgb_values": 11606118,
+   "rgb_different": 0,
+   "rgb_max_abs": 0,
+   "pil_sha256": "c7e5c7db5504cea1b650441b5ec212ce3139a082eee835b7d7227723ca5a3129",
+   "stb_sha256": "c7e5c7db5504cea1b650441b5ec212ce3139a082eee835b7d7227723ca5a3129",
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "stb_tensor_sha256": "8208174856b6ecd084eea824f740b9d14f1aa055c9c1c6fe1ec938427aa6a13e"
+   },
+   "pillow": {
+    "different": 0,
+    "max_abs": 0.0,
+    "stb_tensor_sha256": "49c8ed009c325a46d5ea527b9e1638cf9ee70deb16e5327a4c4d2e74444373fb"
+   }
+  }
+ }
+}

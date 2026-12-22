@@ -922,6 +922,29 @@ byte for byte. The previous Pillow path differed at 15,081 values,
 including 9,090 on degraded print. These counts measure the input to
 the vision tower. The 114/114 result above used injected Python pixels.
 
+**Native F16 confirmation.** A separate CPU worker built revision
+`cd1e91b08` and ran degraded print with `CRISPEMBED_GRANITE_TORCH_RESIZE=1`
+on the same Pillow-decoded RGB bytes. No normalized tiles were injected.
+All 114 checks passed, including all 166 completion IDs through EOS.
+Packed minimum cosine reached 0.999998. Matching Python still leaves
+47.01% character error on this page.
+
+**File decoding.** The [six-page decoder comparison](../tests/results/ocr-portfolio/granite-decode.json)
+used the pinned stb_image header and Pillow 12.2 with libjpeg-turbo 3.1.4.1.
+All three PNGs matched exactly. For each JPEG the table counts differing
+RGB channel values and normalized tensor elements when only the decoder
+changes. Both resize modes reproduced their archived Pillow-input hashes.
+
+| JPEG | RGB differences | Largest channel difference | Pillow resize | Torch resize |
+|---|---:|---:|---:|---:|
+| German Antiqua | 24,003 | 1 | 11,148 | 11,229 |
+| Degraded print | 49,116 | 3 | 58,359 | 58,279 |
+| Census form | 50,841 | 1 | 8,259 | 8,262 |
+
+For a controlled comparison, save the Python RGB image as a lossless PNG
+and give both runtimes that file. These counts alone do not measure the
+effect on generated text.
+
 **Published Q8 comparison.** The [six-page A/B](../tests/results/ocr-portfolio/granite-torch-panel.json)
 used the same file, page hashes and grid geometry. The exact resize
 raised mean CER from 8.05% to 8.29%. The form rose from 51 to 79 edits

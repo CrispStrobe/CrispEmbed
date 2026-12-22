@@ -12,6 +12,7 @@ from granite_panel import form_diagnostics, form_numbers, score
 
 TOKENIZER = "b56a82c4210f65ff0eb4df4d27f927c629ff4e17ca399e49fd0172e8f988359f"
 SOURCE = "bf66a8244401a8e26d2ff429aa82df8550a289e5"
+RESIZE = "cd1e91b089d7486d1e84b7319d46a8fbc4ab0c99"
 NATIVE = "64eab396dea8adc2ea8646619aec363fedb0e10a"
 
 
@@ -36,8 +37,10 @@ def decision(ids, top, index, tokenizer):
                 pieces=[tokenizer.decode([i], skip_special_tokens=False) for i in (a, b)])
 
 
-def compare(folder, gold_dir, panel, receipt, tokenizer, *, pixels=False):
-    revision = "dc673752d1bde7064c96598c631ec2ec7dc8972b" if pixels else NATIVE
+def compare(folder, gold_dir, panel, receipt, tokenizer, *, pixels=False, resize=False):
+    if pixels and resize:
+        raise ValueError("The native resize test cannot inject tiles")
+    revision = "dc673752d1bde7064c96598c631ec2ec7dc8972b" if pixels else (RESIZE if resize else NATIVE)
     src = json.loads((folder / "source.json").read_bytes())
     status = json.loads((folder / "status.json").read_bytes())
     raw = (folder / "native.txt").read_text()
@@ -79,8 +82,8 @@ def compare(folder, gold_dir, panel, receipt, tokenizer, *, pixels=False):
         raise ValueError(f"Stage mismatch: {set(parity['stages']) ^ expected}")
     if any(v.get("status") == "unavailable" for v in parity["stages"].values()):
         raise ValueError("Invalid measurement")
-    if pixels and any(v["max_abs"] != 0 for k, v in parity["stages"].items() if k.endswith("_pixels")):
-        raise ValueError("Reference pixel injection was not exact")
+    if (pixels or resize) and any(v["max_abs"] != 0 for k, v in parity["stages"].items() if k.endswith("_pixels")):
+        raise ValueError("Normalized tiles differ from Python")
     i = prefix(reference, native)
     eos = src["eos"] if isinstance(src["eos"], list) else [src["eos"]]
 
@@ -155,10 +158,13 @@ if __name__ == "__main__":
     if {r["page"] for r in rows} != {"real_en-form-economic-journal-67.jpg", "real_de-degraded-freiligrath-46.jpg"}:
         raise ValueError("Unexpected pages")
     injected = compare(args.root / "sourcepixels", args.root / "grid-compare", panel, receipt, tokenizer, pixels=True)
-    for key in ("image_sha256", "reference_ids_sha256", "prompt_sha256", "prompt_tokens", "processor", "torch", "torchvision"):
-        if injected[key] != rows[1][key]:
-            raise ValueError(f"Unmatched pixel control: {key}")
+    resized = compare(args.root / "sourcenative", args.root / "grid-compare", panel, receipt, tokenizer, resize=True)
+    for control in (injected, resized):
+        for key in ("image_sha256", "reference_ids_sha256", "prompt_sha256", "prompt_tokens",
+                    "processor", "torch", "torchvision"):
+            if control[key] != rows[1][key]:
+                raise ValueError(f"Unmatched pixel control: {key}")
     report = dict(source=SOURCE, native=NATIVE, tokenizer_sha256=TOKENIZER, f16=receipt["source_sha256"],
-                  pixel_control=injected,
+                  pixel_control=injected, native_torch_resize=resized,
                   rows=rows, fallback=fallback(args.root / "sourcefallback", receipt))
     (args.results / "granite-source-pages.json").write_bytes((json.dumps(report, indent=1) + "\n").encode())

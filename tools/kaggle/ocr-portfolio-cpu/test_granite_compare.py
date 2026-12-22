@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from granite_compare import NATIVE, SOURCE, compare, digest
+from granite_compare import NATIVE, RESIZE, SOURCE, compare, digest
 
 
 class Tokens:
@@ -44,6 +44,21 @@ class ComparisonTests(unittest.TestCase):
         self.assertFalse(case["native"]["eos"])
         self.assertEqual(case["native"]["edits"], 1)
         self.assertEqual(case["python"]["edits"], 0)
+
+    def test_native_resize_requires_exact_pixels(self):
+        path = self.root / "source.json"
+        src = json.loads(path.read_bytes())
+        src["commit"] = RESIZE
+        path.write_text(json.dumps(src))
+        log = self.log.replace("tile_0_pixels (1 elements)\n cos_min=1.000000 max_abs=0.00e+00",
+                               "tile_0_pixels (1 elements)\n cos_min=1.000000 max_abs=7.84e-03")
+        (self.root / "native.txt").write_text(log)
+        with self.assertRaisesRegex(ValueError, "Normalized tiles"):
+            compare(self.root, self.root, self.panel, self.receipt, Tokens(), resize=True)
+
+    def test_injected_pixels_cannot_certify_resize(self):
+        with self.assertRaisesRegex(ValueError, "cannot inject"):
+            compare(self.root, self.root, self.panel, self.receipt, Tokens(), resize=True, pixels=True)
 
     def test_missing_stage(self):
         self.log = self.log.replace("tile_0_pixels", "wrong")
