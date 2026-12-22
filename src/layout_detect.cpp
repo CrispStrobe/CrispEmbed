@@ -2403,20 +2403,8 @@ static std::vector<region> heron_detect_rgb(context * ctx, const uint8_t * raw, 
             }
         }
     }
-    float scale_x = (float)W / img_w;
-    float scale_y = (float)H / img_h;
-
-    auto results = detect(ctx, pixels.data(), img_h, img_w, score_threshold);
-
-    // Scale coordinates back to original image
-    for (auto & r : results) {
-        r.x1 /= scale_x;
-        r.x2 /= scale_x;
-        r.y1 /= scale_y;
-        r.y2 /= scale_y;
-    }
-
-    return results;
+    // detect() maps normalized boxes directly to the original page dimensions.
+    return detect(ctx, pixels.data(), img_h, img_w, score_threshold);
 }
 
 std::vector<region> detect_file(context * ctx, const char * path, float score_threshold) {
