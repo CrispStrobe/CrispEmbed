@@ -299,10 +299,18 @@ the token limit. [Default decoding on the same pixels](../tests/results/ocr-port
 raised Q8_0 character error on all three pages tested. A receipt amount
 changed from `48.04` to `36.04`. Each first divergence coincided with the
 trigram ban. The token cap and repetition guard also changed.
-Nine decoding controls were skipped. In ten of twelve
-teacher-forced replays, logged scores changed on the shared prefix when
-KV capacity differed from free generation. Match capacity and pixel inputs
-before attributing the full gap to weight precision.
+
+The [42 follow-up controls](../tests/results/ocr-portfolio/qwen3vl/20261222/defaults/HANDOFF.md)
+recovered all nine skipped cases. Changing only the trigram ban restored
+all ten receipt amounts and all 203 upstream Q8_0 IDs. For Qwen3-VL 2B
+Q8_0 receipts and tables, try `CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0`
+with the repetition guard enabled. Keep the ban on Q4_K, where it stopped
+the form loop. Only the small form was tested with the pixel limit unset.
+
+Nine comparisons with equal KV capacity reproduced identical logits.
+Changing capacity altered decode logits in six of six comparisons.
+On the form, matching the original pixels raised the Q8_0 minimum to
+0.9661, still below 0.97. Q4_K reached only 0.5947 with those pixels.
 
 ### Software Vulkan fallback
 

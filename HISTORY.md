@@ -1,5 +1,13 @@
 ## OCR evidence through 22 December 2026
 
+### Qwen3-VL 2B decoding controls
+
+All [42 CPU cases](tests/results/ocr-portfolio/qwen3vl/20261222/defaults/HANDOFF.md)
+completed. Disabling only the trigram ban restored the Q8_0 receipt
+amounts. Equal cache capacities reproduced identical logits. Changing
+capacity altered decode scores and sometimes text. Original processor
+pixels alone did not recover the simple form precision thresholds.
+
 ### Qwen3-VL 2B native page comparison
 
 The [native CPU results](tests/results/ocr-portfolio/qwen3vl/20261222/native.json)
