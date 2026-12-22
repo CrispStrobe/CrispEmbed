@@ -1,6 +1,6 @@
 # FIX-01 FireRed-OCR handoff, 22 December 2026
 
-Branch `audit/ocr-firered-20261222`, based on `ada385480`. The runtime corrections landed in `d8194c18b`. Weight replacement remains open.
+Branch `audit/ocr-firered-20261222`, based on `ada385480`. The runtime corrections landed in `d8194c18b`. See the [current publication status](../../../../../docs/ocr-portfolio-status.md#firered-ocr) for versioned replacements.
 
 ## Result
 
@@ -9,7 +9,7 @@ Branch `audit/ocr-firered-20261222`, based on `ada385480`. The runtime correctio
   now off for FireRed only.
 - With default settings, F16 and Q8_0 reproduce every upstream token ID in all five
   cases. Q4_K does so in four. In the sentence it adds a line break.
-- The published files are still broken. They contain no BPE data and print token IDs.
+- The original unversioned files are broken. They contain no BPE data and print token IDs.
   The converter that produces correct files was already fixed on main.
 - A separate replay verifies the secondary EOS correction below.
 
@@ -139,6 +139,6 @@ Only files above the precision bar with those exact decoded controls
 are staged as private chunks. Verify all part hashes and the reconstructed
 digest before review. No worker credential or Hub upload is needed.
 
-The published files still need replacement and clean-cache verification.
+The original files remain for legacy clients. Verify the replacement aliases with an empty cache.
 Keep legacy revisions reproducible. The shared converter can skip missing
 weight tensors, so audit the full tensor inventory before publication.

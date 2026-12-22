@@ -390,7 +390,7 @@ loaded 151,669 tokens and 151,387 merges. With the upstream instruction
 passed via `--ocr-prompt`, the CLI read the complete sentence and digits.
 The [fresh F16 diff](../tests/results/ocr-portfolio/firered-fresh.json)
 matched all 17 completion IDs. It passed 39/58 intermediate checks.
-Use a new conversion for text. The existing Hub files have not changed.
+Use the versioned conversion for text. The original filenames still resolve to the older files.
 
 ### GLM-OCR
 

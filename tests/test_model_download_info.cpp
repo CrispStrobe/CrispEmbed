@@ -78,6 +78,7 @@ static int crispembed_test_main() {
         const char * filename;
     };
     const Variant variants[] = {
+        { "firered-ocr", "firered-ocr-q8_0-54066dbb0feb.gguf" },
         { "internvl2-2b", "internvl2.5-2b-q8_0.gguf" },
         { "internvl2-2b-f16", "internvl2.5-2b-f16.gguf" },
         { "internvl2-2b-q4k", "internvl2.5-2b-q4_k-vis-f16.gguf" },

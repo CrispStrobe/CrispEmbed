@@ -38,6 +38,15 @@ shows which outputs matched original Python runs, where quantization
 changed a result and which reference files need replacing. For example,
 Qwen3-VL 2B Q8 reproduced the entire short transcript despite missing
 55 of 58 strict stage checks. Q4 added ten tokens before the text.
+On a [Qwen3-VL 2B Q8 receipt](docs/ocr-portfolio-status.md#qwen3-vl-2b),
+the default repeated-trigram ban changed `48.04` to `36.04`. Setting
+`CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0` restored all ten amounts.
+Keep the ban for Q4_K, where it prevented a loop on a form.
+
+[FireRed-OCR](docs/ocr-portfolio-status.md#firered-ocr) now has a corrected
+Q8 file under `firered-ocr`. It reproduced all 752 Python token choices on
+five synthetic inputs. Real scans still need testing. Avoid the legacy
+`firered-ocr-q4k` weights, which can print numeric IDs instead of text.
 
 The [additional six-page tests](docs/ocr-portfolio-status.md#additional-six-page-cpu-results)
 show where the short tests miss problems. olmOCR-2 7B Q4_K stayed below
