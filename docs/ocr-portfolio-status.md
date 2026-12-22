@@ -1,4 +1,11 @@
-# OCR CPU audit, 21 December 2026
+# OCR CPU audit, 22 December 2026
+
+The [DBNet comparison](../tests/results/ocr-portfolio/dbnet/20261222/README.md)
+supports testing `CRISPEMBED_OCR_DET_SCORE_UNDILATED=1` on clean forms
+and receipts. Leave it unset for normal use. It can add fragments and
+cost recognition time. The [Qwen3-VL 2B comparison](../tests/results/ocr-portfolio/qwen3vl/20261222/HANDOFF.md)
+favors Q8_0 in simulation. The `qwen3vl-2b` CLI alias selects Q4_K.
+Native page verification remains open.
 
 For full pages, start with PaddleOCR-VL 1.8 F16, MiniCPM-OCR Q8 or F16,
 MinerU2.5-Pro F16 and GLM-OCR Q8. They averaged 0.82%, 1.29%, 1.32%,

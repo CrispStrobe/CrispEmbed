@@ -1,0 +1,357 @@
+{
+ "schema": "crispembed.qwen3vl-page-replay.v1",
+ "execution": "simulated in PyTorch float32, not native",
+ "complete": false,
+ "missing": [
+  "text: missing [('q8_0', 'commons_example_receipt.png'), ('q8_0', 'real_de-degraded-freiligrath-46.jpg'), ('q8_0', 'real_en-form-economic-journal-67.jpg'), ('q8_0', 'simple_form.png'), ('q8_0', 'table.png')]"
+ ],
+ "code_commit": "264345b2339c16cc75d5da6336bdc8ca1aac6080",
+ "log_sha256": "ed4c2d899778f45bca816920db6814e5219c22e1b002573e9e1f4306ef7a3997",
+ "bundle_sha256": "e34a0a9f3f1c13d9c67d4eb7f69a7e9fd3871e059f3d20eceee7f8deda316987",
+ "counts": {
+  "fox_reference": 1,
+  "fox_restored": 1,
+  "page": 45,
+  "page_reference": 8,
+  "setup": 1,
+  "skipped": 32,
+  "text": 19,
+  "weights": 1
+ },
+ "setup": {
+  "kind": "setup",
+  "seconds": 149.6,
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.6",
+  "source": [
+   "Qwen/Qwen3-VL-2B-Instruct",
+   "89644892e4d85e24eaac8bacfd4f463576704203"
+  ],
+  "weights": [
+   "cstr/qwen3-vl-2b-crispembed-gguf",
+   "acb20ce2bc93007925ef5369e69b36441ca551b2"
+  ]
+ },
+ "weights": {
+  "kind": "weights",
+  "worst_relative_error": {
+   "q8_0": [
+    0.00984,
+    "v.pos_embed.weight"
+   ],
+   "q4_k": [
+    0.07636,
+    "l.blk.20.attn_v.weight"
+   ]
+  },
+  "tensors": 300
+ },
+ "fox_reference": {
+  "kind": "fox_reference",
+  "tokens": [
+   785,
+   3974,
+   13876,
+   38835,
+   34208,
+   916,
+   279,
+   15678,
+   5562,
+   13,
+   220,
+   16,
+   17,
+   18,
+   19,
+   20,
+   151645
+  ],
+  "exact": true,
+  "grid": [
+   1,
+   12,
+   50
+  ],
+  "prompt_tokens": 164,
+  "logits": {
+   "785": 40.136810302734375,
+   "2124": 36.14609909057617
+  }
+ },
+ "seconds": 840.1,
+ "skipped": [
+  {
+   "kind": "skipped",
+   "step": "text",
+   "arm": "q8_0",
+   "page": "real_de-degraded-freiligrath-46.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "text",
+   "arm": "q8_0",
+   "page": "real_en-form-economic-journal-67.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "text",
+   "arm": "q8_0",
+   "page": "table.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "text",
+   "arm": "q8_0",
+   "page": "simple_form.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "text",
+   "arm": "q8_0",
+   "page": "commons_example_receipt.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down",
+   "page": "table.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down",
+   "page": "simple_form.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down",
+   "page": "commons_example_receipt.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-vision-down",
+   "page": "de_prose.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-vision-down",
+   "page": "en_prose.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-vision-down",
+   "page": "real_de-antiqua-kafka-schloss-211.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-vision-down",
+   "page": "real_de-degraded-freiligrath-46.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-vision-down",
+   "page": "real_en-form-economic-journal-67.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-vision-down",
+   "page": "table.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-vision-down",
+   "page": "simple_form.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-vision-down",
+   "page": "commons_example_receipt.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down-0-2",
+   "page": "de_prose.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down-0-2",
+   "page": "en_prose.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down-0-2",
+   "page": "real_de-antiqua-kafka-schloss-211.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down-0-2",
+   "page": "real_de-degraded-freiligrath-46.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down-0-2",
+   "page": "real_en-form-economic-journal-67.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down-0-2",
+   "page": "table.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down-0-2",
+   "page": "simple_form.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "mix-pos-down-0-2",
+   "page": "commons_example_receipt.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "q4_k-pos",
+   "page": "de_prose.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "q4_k-pos",
+   "page": "en_prose.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "q4_k-pos",
+   "page": "real_de-antiqua-kafka-schloss-211.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "q4_k-pos",
+   "page": "real_de-degraded-freiligrath-46.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "q4_k-pos",
+   "page": "real_en-form-economic-journal-67.jpg"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "q4_k-pos",
+   "page": "table.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "q4_k-pos",
+   "page": "simple_form.png"
+  },
+  {
+   "kind": "skipped",
+   "step": "logits",
+   "arm": "q4_k-pos",
+   "page": "commons_example_receipt.png"
+  }
+ ],
+ "truth_sha256": {
+  "commons_example_receipt.png": "df23cb4002c43981827a542cef1246b3107d223518b4864e1eea1f51f90f292c",
+  "simple_form.png": "6116b3880866a5083640c2c6d06f8c1debd23a6499bcbe5a8b8f9173b1ddf107",
+  "de_prose.png": "18c19c62a9599ee2ce730779dc8559508833415430e9d38b58c10b2dfe87d605",
+  "en_prose.png": "8adde9b187cdec6660efef6c556b6bf485fee398d4aec344aa2c9877592ed438",
+  "real_de-antiqua-kafka-schloss-211.jpg": "491294b7340812acdd0b8541f863adb2a436d14772b75535cd75b6e8733c2616",
+  "real_de-degraded-freiligrath-46.jpg": "9012215853af8989a2542e0afd9b97fa07992eec9c71d0c5c8ec0005b6cefeb5",
+  "real_en-form-economic-journal-67.jpg": "33192eabf432ed2efb22b04d9d0e948105e6b13aded98f1afe139817f38b16f6",
+  "table.png": "c0424473a0da92cc7d312a5c3ae90f1ebbc19fc5d7106d827bca88a382468503"
+ },
+ "pages": {
+  "de_prose.png": {"grid": [1, 74, 52], "tokens": 220, "tokens_sha256": "0dbb72118da1538aa0189db20a1b4102e6fd2eb905c1cd5992e68df83977b7f6", "eos": true, "rescored_differences": 0, "cer": 0.0025},
+  "en_prose.png": {"grid": [1, 74, 52], "tokens": 158, "tokens_sha256": "4f97805de7f7070abce1bb2538c969b96f1564d66d6297708ce6b7be349f64cd", "eos": true, "rescored_differences": 0, "cer": 0.0},
+  "real_de-antiqua-kafka-schloss-211.jpg": {"grid": [1, 78, 50], "tokens": 341, "tokens_sha256": "0183e1b3207d6d4d5dac23837fcea8783a7065033799dc54a51d3dbc367da8c6", "eos": true, "rescored_differences": 0, "cer": 0.007},
+  "real_de-degraded-freiligrath-46.jpg": {"grid": [1, 74, 52], "tokens": 164, "tokens_sha256": "b43089d112992db0accc7f64421cf53e0f371786cac1ee60be7c1cc5e1e28dec", "eos": true, "rescored_differences": 0, "cer": 0.068},
+  "real_en-form-economic-journal-67.jpg": {"grid": [1, 76, 50], "tokens": 594, "tokens_sha256": "23c32e0e4b40c307d407f971a3614f900b51c7b6951bc608419e157b08c7eb0e", "eos": true, "rescored_differences": 0, "cer": 0.0188},
+  "table.png": {"grid": [1, 74, 52], "tokens": 245, "tokens_sha256": "90ac719a7a21a662062f4a3e5d7c33547a79123f41ae0dc72b28f534cc4252c3", "eos": true, "rescored_differences": 0, "cer": 0.0},
+  "simple_form.png": {"grid": [1, 20, 28], "tokens": 52, "tokens_sha256": "4dbfc550fc28cb1142e7866c19868a7652aed9137c5ba7c89764c1a92a90d7ef", "eos": true, "rescored_differences": 0, "cer": 0.3846},
+  "commons_example_receipt.png": {"grid": [1, 40, 32], "tokens": 203, "tokens_sha256": "ab452d31843e519970675402929ff6e5ed9fe27d2738c52d0456125bbf0d836a", "eos": true, "rescored_differences": 0, "cer": 0.0}
+ },
+ "arms": {
+  "q4_k": {
+   "de_prose.png": {"positions": 220, "cos_min": 0.812118, "cos_p05": 0.968941, "cos_mean": 0.982361, "cos_first": 0.976984, "max_abs": 11.55, "flips": 5, "first_flips": [[8, 271, 198, 0.913], [27, 63630, 386, 1.31], [28, 17958, 70667, 2.056], [29, 135786, 724, 1.913], [87, 268, 304, 13.007]], "text": {"start": 8, "choice_repeated": true, "exact": false, "tokens": 221, "tokens_sha256": "cb7782bdc8bd167e10acd6e1993fcfd8df61ba549ce2e52c9d087d904fd79845", "eos": true, "cer": 0.0, "edits": {"count": 1, "first": [["M\u00fchlstra\u00dfe", "M\u00fchlenstra\u00dfe"]]}}},
+   "en_prose.png": {"positions": 158, "cos_min": 0.841872, "cos_p05": 0.915602, "cos_mean": 0.976073, "cos_first": 0.967614, "max_abs": 10.914, "flips": 1, "first_flips": [[156, 13, 624, 3.36]], "text": {"start": 156, "choice_repeated": true, "exact": false, "tokens": 158, "tokens_sha256": "78918123037e1df35040857226abdbe89a80eb01385fb3b75d49bd1b4d71c66a", "eos": true, "cer": 0.0, "edits": {"count": 0, "first": []}}},
+   "real_de-antiqua-kafka-schloss-211.jpg": {"positions": 341, "cos_min": 0.818038, "cos_p05": 0.964826, "cos_mean": 0.984599, "cos_first": 0.957204, "max_abs": 13.428, "flips": 6, "first_flips": [[10, 12495, 42469, 0.822], [74, 27941, 730, 0.725], [109, 36947, 72, 4.372], [115, 610, 15938, 0.23], [146, 336, 40896, 0.107], [293, 4791, 301, 0.751]], "text": {"start": 10, "choice_repeated": true, "exact": false, "tokens": 347, "tokens_sha256": "89ee1b6758b3b54b21182e5b8c0b08e3364526ed5e27346dc8d7fab457f9586b", "eos": true, "cer": 0.0088, "edits": {"count": 3, "first": [["gew\u00f6hnen", "gew\u00f6hnten"], ["Wachposten", "Wachtposten"], ["Schl\u00fcsselloch\u201c,", "Schl\u00fcssel- loch\u201c,"]]}}},
+   "real_de-degraded-freiligrath-46.jpg": {"positions": 164, "cos_min": 0.783978, "cos_p05": 0.92374, "cos_mean": 0.976183, "cos_first": 0.975104, "max_abs": 10.418, "flips": 16, "first_flips": [[5, 271, 198, 0.801], [6, 55063, 74909, 0.657], [9, 730, 425, 0.613], [10, 1512, 493, 0.321], [16, 74947, 645, 2.313], [22, 198, 282, 0.248]], "text": {"start": 5, "choice_repeated": true, "exact": false, "tokens": 161, "tokens_sha256": "cbfde2a900419fe7797da48a76ef7c92307e0b60275c51f158f93a66d72f9500", "eos": true, "cer": 0.0763, "edits": {"count": 7, "first": [["\u201eHier", "Hier"], ["Kornen,", "Bormen,"], ["Nie-", "Nies-"], ["pre\u00dft!", "prest!"], ["manifest!\u201c", "manifest!\""], ["Ziegel felscher", "Tiegel festerer"], ["Fraktur Verfen", "Fratkur Werfen"]]}}},
+   "real_en-form-economic-journal-67.jpg": {"positions": 594, "cos_min": 0.541848, "cos_p05": 0.858891, "cos_mean": 0.95559, "cos_first": 0.936037, "max_abs": 16.308, "flips": 4, "first_flips": [[35, 35902, 6913, 2.006], [89, 8876, 13, 1.239], [121, 24389, 701, 1.188], [592, 13, 624, 1.299]], "text": {"start": 35, "choice_repeated": false, "exact": false, "tokens": 624, "tokens_sha256": "cfec99ecc0463abefe4f95051fa83fe1184e9ac32c212c1cc82fc39e03b5ce34", "eos": true, "cer": 0.0331, "edits": {"count": 31, "first": [["1", "1."], ["2", "2."], ["Conf.),", "Conf),"], ["9", "9."], ["4", "4."], ["5", "5."], ["6", "6."], ["7", "7."]]}}},
+   "table.png": {"positions": 245, "cos_min": 0.735995, "cos_p05": 0.880649, "cos_mean": 0.95821, "cos_first": 0.971975, "max_abs": 12.494, "flips": 2, "first_flips": [[17, 271, 198, 0.47], [58, 38013, 265, 0.175]], "text": {"start": 17, "choice_repeated": true, "exact": false, "tokens": 245, "tokens_sha256": "ae93630f50100c88e5819f1a8f0fbd40c51937cff8d6e5e7fa0638b5d8d8a3d1", "eos": true, "cer": 0.0, "edits": {"count": 0, "first": []}}},
+   "simple_form.png": {"positions": 52, "cos_min": 0.56087, "cos_p05": 0.650874, "cos_mean": 0.865815, "cos_first": 0.893177, "max_abs": 16.119, "flips": 6, "first_flips": [[12, 198, 220, 3.159], [33, 2078, 1851, 1.041], [34, 2476, 198, 2.854], [37, 198, 1461, 7.045], [38, 1567, 3905, 6.79], [40, 693, 1061, 2.653]], "text": {"start": 12, "choice_repeated": false, "exact": false, "tokens": 85, "tokens_sha256": "3de881c79fb1bf6039f0f9cef13909d3419271bb73edb6bd261f0eeab7351c8e", "eos": true, "cer": 0.3765, "edits": {"count": 2, "first": [["", "code code fil code Button Resheter Dialable button TEXTAREA Texto Radio Drag and"], ["Button Rechercher D\u00e9sactiver l'assistant", "fil code Resheter Dialable button"]]}}},
+   "commons_example_receipt.png": {"positions": 203, "cos_min": 0.765624, "cos_p05": 0.898492, "cos_mean": 0.957905, "cos_first": 0.969191, "max_abs": 14.251, "flips": 3, "first_flips": [[57, 271, 198, 2.311], [60, 40664, 19816, 6.923], [61, 8483, 220, 0.915]], "text": {"start": 57, "choice_repeated": true, "exact": false, "tokens": 200, "tokens_sha256": "46a92004cedda82727ed5811f91544740808d860945b0392236eeff918562411", "eos": true, "cer": 0.0246, "edits": {"count": 1, "first": [["Qty Price", ""]]}}}
+  },
+  "mix-pos-0-9-down": {
+   "de_prose.png": {"positions": 220, "cos_min": 0.930105, "cos_p05": 0.989775, "cos_mean": 0.99384, "cos_first": 0.992283, "max_abs": 13.611, "flips": 0, "first_flips": [], "text": {"start": null, "choice_repeated": null, "exact": true, "tokens": 220, "tokens_sha256": "0dbb72118da1538aa0189db20a1b4102e6fd2eb905c1cd5992e68df83977b7f6", "eos": true, "cer": 0.0025, "edits": {"count": 0, "first": []}}},
+   "en_prose.png": {"positions": 158, "cos_min": 0.947349, "cos_p05": 0.981711, "cos_mean": 0.993104, "cos_first": 0.992619, "max_abs": 6.295, "flips": 1, "first_flips": [[156, 13, 624, 3.36]], "text": {"start": 156, "choice_repeated": true, "exact": false, "tokens": 158, "tokens_sha256": "78918123037e1df35040857226abdbe89a80eb01385fb3b75d49bd1b4d71c66a", "eos": true, "cer": 0.0, "edits": {"count": 0, "first": []}}},
+   "real_de-antiqua-kafka-schloss-211.jpg": {"positions": 341, "cos_min": 0.970541, "cos_p05": 0.9894, "cos_mean": 0.995116, "cos_first": 0.990539, "max_abs": 8.32, "flips": 2, "first_flips": [[74, 27941, 730, 0.725], [146, 336, 40896, 0.107]], "text": {"start": 74, "choice_repeated": true, "exact": false, "tokens": 347, "tokens_sha256": "9ad2c342e6a3e55926a1bc5240b55ffff2bdc936aaf8d9a5920cb2b587ce8faa", "eos": true, "cer": 0.0088, "edits": {"count": 1, "first": [["Schl\u00fcsselloch\u201c,", "Schl\u00fcssel- loch\u201c,"]]}}},
+   "real_de-degraded-freiligrath-46.jpg": {"positions": 164, "cos_min": 0.964838, "cos_p05": 0.979138, "cos_mean": 0.992927, "cos_first": 0.987124, "max_abs": 6.124, "flips": 12, "first_flips": [[6, 55063, 74909, 0.657], [10, 1512, 493, 0.321], [40, 52283, 451, 0.473], [47, 2082, 641, 0.402], [63, 855, 22298, 0.921], [82, 0, 17199, 0.201]], "text": {"start": 6, "choice_repeated": true, "exact": false, "tokens": 161, "tokens_sha256": "6d5e212f35b4e2d4f1689bd6412fc771644b32ac2fa312e4d644fb86419c5ce9", "eos": true, "cer": 0.0825, "edits": {"count": 10, "first": [["\u201eHier", "Hier"], ["Nie-", "Nies-"], ["An", "In"], ["pre\u00dft!", "prest!"], ["manifest!\u201c", "manifest!"], ["Gige", "Giese"], ["Brodeln", "Brodels"], ["Brodeln", "Brodels"]]}}},
+   "real_en-form-economic-journal-67.jpg": {"positions": 594, "cos_min": 0.719226, "cos_p05": 0.917604, "cos_mean": 0.973509, "cos_first": 0.989036, "max_abs": 17.941, "flips": 4, "first_flips": [[20, 16, 220, 0.578], [89, 8876, 13, 1.239], [150, 443, 1512, 0.534], [592, 13, 624, 1.299]], "text": {"start": 20, "choice_repeated": true, "exact": false, "tokens": 625, "tokens_sha256": "c3c6dcc2d96d7338571169f61b5d88b7197a9781944649c16e3208fff9d2a3dd", "eos": true, "cer": 0.0321, "edits": {"count": 32, "first": [["NO.1.\u2014POPULATION", "NO. 1.\u2014POPULATION"], ["1", "1."], ["2", "2."], ["9", "9."], ["4", "4."], ["octocon,", "octoorn,"], ["5", "5."], ["6", "6."]]}}},
+   "table.png": {"positions": 245, "cos_min": 0.936421, "cos_p05": 0.964913, "cos_mean": 0.986585, "cos_first": 0.993443, "max_abs": 7.571, "flips": 1, "first_flips": [[18, 4859, 91, 1.06]], "text": {"start": 18, "choice_repeated": true, "exact": false, "tokens": 308, "tokens_sha256": "c571251f8915bbb988d69d99e79a6f1d5303f1761278562fbf67d42fa450c31e", "eos": true, "cer": 0.2845, "edits": {"count": 43, "first": [["", "|"], ["", "|"], ["", "|"], ["", "|"], ["", "|"], ["", "| |---|---|---|---|---| |"], ["", "|"], ["", "|"]]}}},
+   "simple_form.png": {"positions": 52, "cos_min": 0.909495, "cos_p05": 0.939267, "cos_mean": 0.973038, "cos_first": 0.972019, "max_abs": 8.915, "flips": 4, "first_flips": [[17, 61492, 64, 0.252], [33, 2078, 1851, 1.041], [34, 2476, 198, 2.854], [51, 151645, 198, 2.748]], "text": {"start": 17, "choice_repeated": true, "exact": false, "tokens": 73, "tokens_sha256": "bc82c4426d5b7ef8bceef6c0808e6cfbadc455e6ddfa3f95cd8931f02a54fdc1", "eos": true, "cer": 0.247, "edits": {"count": 3, "first": [["", "a label"], ["CodeLabel", "Code code"], ["", "TEXTAREA Texto Radio Drag and drop frames Fixe frames"]]}}},
+   "commons_example_receipt.png": {"positions": 203, "cos_min": 0.73761, "cos_p05": 0.878592, "cos_mean": 0.969791, "cos_first": 0.991244, "max_abs": 12.948, "flips": 0, "first_flips": [], "text": {"start": null, "choice_repeated": null, "exact": true, "tokens": 203, "tokens_sha256": "ab452d31843e519970675402929ff6e5ed9fe27d2738c52d0456125bbf0d836a", "eos": true, "cer": 0.0, "edits": {"count": 0, "first": []}}}
+  },
+  "q8_0": {
+   "de_prose.png": {"positions": 220, "cos_min": 0.989968, "cos_p05": 0.998682, "cos_mean": 0.999536, "cos_first": 0.999488, "max_abs": 6.204, "flips": 0, "first_flips": [], "text": {"start": null, "choice_repeated": null, "exact": true, "tokens": 220, "tokens_sha256": "0dbb72118da1538aa0189db20a1b4102e6fd2eb905c1cd5992e68df83977b7f6", "eos": true, "cer": 0.0025, "edits": {"count": 0, "first": []}}},
+   "en_prose.png": {"positions": 158, "cos_min": 0.995082, "cos_p05": 0.998498, "cos_mean": 0.999512, "cos_first": 0.999521, "max_abs": 7.198, "flips": 0, "first_flips": [], "text": {"start": null, "choice_repeated": null, "exact": true, "tokens": 158, "tokens_sha256": "4f97805de7f7070abce1bb2538c969b96f1564d66d6297708ce6b7be349f64cd", "eos": true, "cer": 0.0, "edits": {"count": 0, "first": []}}},
+   "real_de-antiqua-kafka-schloss-211.jpg": {"positions": 341, "cos_min": 0.998562, "cos_p05": 0.999543, "cos_mean": 0.999792, "cos_first": 0.999543, "max_abs": 2.035, "flips": 1, "first_flips": [[146, 336, 40896, 0.107]], "text": {"start": 146, "choice_repeated": false, "exact": true, "tokens": 341, "tokens_sha256": "0183e1b3207d6d4d5dac23837fcea8783a7065033799dc54a51d3dbc367da8c6", "eos": true, "cer": 0.007, "edits": {"count": 0, "first": []}}},
+   "real_de-degraded-freiligrath-46.jpg": {"positions": 164, "cos_min": 0.998009, "cos_p05": 0.999098, "cos_mean": 0.999652, "cos_first": 0.999721, "max_abs": 2.349, "flips": 0, "first_flips": []},
+   "real_en-form-economic-journal-67.jpg": {"positions": 594, "cos_min": 0.988207, "cos_p05": 0.99779, "cos_mean": 0.999207, "cos_first": 0.999391, "max_abs": 5.024, "flips": 0, "first_flips": []},
+   "table.png": {"positions": 245, "cos_min": 0.996281, "cos_p05": 0.997826, "cos_mean": 0.999333, "cos_first": 0.999647, "max_abs": 2.337, "flips": 0, "first_flips": []},
+   "simple_form.png": {"positions": 52, "cos_min": 0.965483, "cos_p05": 0.98389, "cos_mean": 0.995653, "cos_first": 0.997918, "max_abs": 5.997, "flips": 1, "first_flips": [[17, 61492, 64, 0.252]]},
+   "commons_example_receipt.png": {"positions": 203, "cos_min": 0.993683, "cos_p05": 0.997856, "cos_mean": 0.999268, "cos_first": 0.999555, "max_abs": 4.146, "flips": 0, "first_flips": []}
+  },
+  "mix-pos-0-9": {
+   "de_prose.png": {"positions": 220, "cos_min": 0.808018, "cos_p05": 0.966198, "cos_mean": 0.982326, "cos_first": 0.975786, "max_abs": 12.286, "flips": 5, "first_flips": [[8, 271, 198, 0.913], [27, 63630, 386, 1.31], [28, 17958, 70667, 2.056], [29, 135786, 724, 1.913], [159, 267, 135522, 1.867]]},
+   "en_prose.png": {"positions": 158, "cos_min": 0.830978, "cos_p05": 0.921245, "cos_mean": 0.975865, "cos_first": 0.967526, "max_abs": 11.532, "flips": 1, "first_flips": [[156, 13, 624, 3.36]]},
+   "real_de-antiqua-kafka-schloss-211.jpg": {"positions": 341, "cos_min": 0.840791, "cos_p05": 0.963626, "cos_mean": 0.984608, "cos_first": 0.95841, "max_abs": 14.015, "flips": 5, "first_flips": [[10, 12495, 42469, 0.822], [74, 27941, 730, 0.725], [115, 610, 15938, 0.23], [146, 336, 40896, 0.107], [293, 4791, 301, 0.751]]},
+   "real_de-degraded-freiligrath-46.jpg": {"positions": 164, "cos_min": 0.773778, "cos_p05": 0.919198, "cos_mean": 0.975554, "cos_first": 0.974201, "max_abs": 11.68, "flips": 12, "first_flips": [[5, 271, 198, 0.801], [6, 55063, 74909, 0.657], [9, 730, 425, 0.613], [16, 74947, 645, 2.313], [22, 198, 282, 0.248], [40, 52283, 451, 0.473]]},
+   "real_en-form-economic-journal-67.jpg": {"positions": 594, "cos_min": 0.556812, "cos_p05": 0.87204, "cos_mean": 0.957178, "cos_first": 0.939321, "max_abs": 15.752, "flips": 4, "first_flips": [[35, 35902, 6913, 2.006], [89, 8876, 13, 1.239], [121, 24389, 701, 1.188], [592, 13, 624, 1.299]]},
+   "table.png": {"positions": 245, "cos_min": 0.768343, "cos_p05": 0.874043, "cos_mean": 0.959014, "cos_first": 0.973008, "max_abs": 12.413, "flips": 3, "first_flips": [[17, 271, 198, 0.47], [58, 38013, 265, 0.175], [152, 57849, 267, 0.36]]},
+   "simple_form.png": {"positions": 52, "cos_min": 0.583344, "cos_p05": 0.6621, "cos_mean": 0.870107, "cos_first": 0.887317, "max_abs": 15.529, "flips": 5, "first_flips": [[2, 94923, 1178, 0.405], [33, 2078, 1851, 1.041], [34, 2476, 198, 2.854], [38, 1567, 1192, 12.557], [41, 9034, 29510, 1.231]]},
+   "commons_example_receipt.png": {"positions": 203, "cos_min": 0.732989, "cos_p05": 0.884412, "cos_mean": 0.955356, "cos_first": 0.968108, "max_abs": 14.422, "flips": 3, "first_flips": [[57, 271, 198, 2.311], [60, 40664, 19816, 6.923], [61, 8483, 220, 0.915]]}
+  },
+  "mix-down": {
+   "de_prose.png": {"positions": 220, "cos_min": 0.950305, "cos_p05": 0.989565, "cos_mean": 0.993799, "cos_first": 0.992188, "max_abs": 11.94, "flips": 1, "first_flips": [[159, 267, 135522, 1.867]]},
+   "en_prose.png": {"positions": 158, "cos_min": 0.933735, "cos_p05": 0.978982, "cos_mean": 0.992362, "cos_first": 0.992646, "max_abs": 7.719, "flips": 0, "first_flips": []},
+   "real_de-antiqua-kafka-schloss-211.jpg": {"positions": 341, "cos_min": 0.973004, "cos_p05": 0.988553, "cos_mean": 0.995041, "cos_first": 0.99002, "max_abs": 8.264, "flips": 3, "first_flips": [[74, 27941, 730, 0.725], [146, 336, 40896, 0.107], [293, 4791, 301, 0.751]]},
+   "real_de-degraded-freiligrath-46.jpg": {"positions": 164, "cos_min": 0.971664, "cos_p05": 0.978058, "cos_mean": 0.992748, "cos_first": 0.982687, "max_abs": 6.351, "flips": 13, "first_flips": [[6, 55063, 74909, 0.657], [9, 730, 472, 1.671], [40, 52283, 451, 0.473], [47, 2082, 641, 0.402], [63, 855, 22298, 0.921], [82, 0, 17199, 0.201]]},
+   "real_en-form-economic-journal-67.jpg": {"positions": 594, "cos_min": 0.614029, "cos_p05": 0.883825, "cos_mean": 0.962317, "cos_first": 0.988333, "max_abs": 19.237, "flips": 3, "first_flips": [[89, 8876, 13, 1.239], [150, 443, 1512, 0.534], [592, 13, 624, 1.299]]},
+   "table.png": {"positions": 245, "cos_min": 0.944367, "cos_p05": 0.96558, "cos_mean": 0.986518, "cos_first": 0.993344, "max_abs": 8.623, "flips": 1, "first_flips": [[18, 4859, 91, 1.06]]},
+   "simple_form.png": {"positions": 52, "cos_min": 0.92247, "cos_p05": 0.93262, "cos_mean": 0.972598, "cos_first": 0.976798, "max_abs": 8.756, "flips": 3, "first_flips": [[17, 61492, 64, 0.252], [34, 2476, 198, 2.854], [46, 531, 63216, 0.644]]},
+   "commons_example_receipt.png": {"positions": 203, "cos_min": 0.740794, "cos_p05": 0.892945, "cos_mean": 0.971476, "cos_first": 0.986791, "max_abs": 13.207, "flips": 0, "first_flips": []}
+  },
+  "mix-pos-down": {
+   "de_prose.png": {"positions": 220, "cos_min": 0.9302, "cos_p05": 0.98911, "cos_mean": 0.993672, "cos_first": 0.992002, "max_abs": 13.359, "flips": 0, "first_flips": []},
+   "en_prose.png": {"positions": 158, "cos_min": 0.935143, "cos_p05": 0.978198, "cos_mean": 0.992504, "cos_first": 0.992516, "max_abs": 6.638, "flips": 1, "first_flips": [[156, 13, 624, 3.36]]},
+   "real_de-antiqua-kafka-schloss-211.jpg": {"positions": 341, "cos_min": 0.969283, "cos_p05": 0.988147, "cos_mean": 0.994932, "cos_first": 0.990643, "max_abs": 8.31, "flips": 2, "first_flips": [[74, 27941, 730, 0.725], [146, 336, 40896, 0.107]]},
+   "real_de-degraded-freiligrath-46.jpg": {"positions": 164, "cos_min": 0.96061, "cos_p05": 0.976255, "cos_mean": 0.992509, "cos_first": 0.985187, "max_abs": 6.185, "flips": 13, "first_flips": [[6, 55063, 74909, 0.657], [22, 198, 282, 0.248], [40, 52283, 451, 0.473], [47, 2082, 641, 0.402], [63, 855, 22298, 0.921], [82, 0, 17199, 0.201]]},
+   "real_en-form-economic-journal-67.jpg": {"positions": 594, "cos_min": 0.550053, "cos_p05": 0.894789, "cos_mean": 0.964584, "cos_first": 0.988897, "max_abs": 20.171, "flips": 4, "first_flips": [[20, 16, 220, 0.578], [89, 8876, 13, 1.239], [150, 443, 1512, 0.534], [592, 13, 624, 1.299]]}
+  }
+ }
+}

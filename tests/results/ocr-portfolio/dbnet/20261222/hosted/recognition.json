@@ -1,0 +1,3200 @@
+{
+ "summary": {
+  "simple_form": {
+   "gold": {
+    "crops": 36,
+    "characters": 212,
+    "edits": 181,
+    "folded": 54,
+    "empty": 0
+   },
+   "1|native": {
+    "crops": 1,
+    "characters": 11,
+    "edits": 10,
+    "folded": 1,
+    "empty": 0
+   },
+   "2|native": {
+    "crops": 26,
+    "characters": 157,
+    "edits": 149,
+    "folded": 58,
+    "empty": 0
+   },
+   "0|native": {
+    "crops": 28,
+    "characters": 175,
+    "edits": 162,
+    "folded": 59,
+    "empty": 0
+   },
+   "0|original_map+mmocr_post": {
+    "crops": 32,
+    "characters": 199,
+    "edits": 169,
+    "folded": 37,
+    "empty": 0
+   }
+  },
+  "commons_example_receipt": {
+   "gold": {
+    "crops": 70,
+    "characters": 338,
+    "edits": 164,
+    "folded": 2,
+    "empty": 0
+   },
+   "1|native": {
+    "crops": 27,
+    "characters": 154,
+    "edits": 102,
+    "folded": 2,
+    "empty": 0
+   },
+   "2|native": {
+    "crops": 39,
+    "characters": 238,
+    "edits": 138,
+    "folded": 2,
+    "empty": 0
+   },
+   "0|native": {
+    "crops": 39,
+    "characters": 238,
+    "edits": 138,
+    "folded": 2,
+    "empty": 0
+   },
+   "0|original_map+mmocr_post": {
+    "crops": 46,
+    "characters": 240,
+    "edits": 153,
+    "folded": 8,
+    "empty": 0
+   }
+  }
+ },
+ "items": {
+  "simple_form": {
+   "gold": [
+    {
+     "id": 0,
+     "text": "Input",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "INPUT"
+     }
+    },
+    {
+     "id": 1,
+     "text": "Texte",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TERTO"
+     }
+    },
+    {
+     "id": 2,
+     "text": "Number",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ROUNDER"
+     }
+    },
+    {
+     "id": 3,
+     "text": "Date",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DATE"
+     }
+    },
+    {
+     "id": 4,
+     "text": "Password",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PASSWORD"
+     }
+    },
+    {
+     "id": 5,
+     "text": "a",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "0"
+     }
+    },
+    {
+     "id": 6,
+     "text": "label",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TABLEF"
+     }
+    },
+    {
+     "id": 7,
+     "text": "ANOTHER",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ANOTHER"
+     }
+    },
+    {
+     "id": 8,
+     "text": "LABEL",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "LABEL"
+     }
+    },
+    {
+     "id": 9,
+     "text": "Yet",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "YET"
+     }
+    },
+    {
+     "id": 10,
+     "text": "another",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ANDTHER"
+     }
+    },
+    {
+     "id": 11,
+     "text": "label",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "LABEL"
+     }
+    },
+    {
+     "id": 12,
+     "text": "combo",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CONTRO"
+     }
+    },
+    {
+     "id": 13,
+     "text": "suggest",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SUGGEST"
+     }
+    },
+    {
+     "id": 14,
+     "text": "F",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "F"
+     }
+    },
+    {
+     "id": 15,
+     "text": "Finland",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FINLAND"
+     }
+    },
+    {
+     "id": 16,
+     "text": "France",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FRANCE"
+     }
+    },
+    {
+     "id": 17,
+     "text": "checkbox1",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PREVAUVAT"
+     }
+    },
+    {
+     "id": 18,
+     "text": "checkbox2",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CHECKBOX2"
+     }
+    },
+    {
+     "id": 19,
+     "text": "checkbox3",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CHECKBOX3"
+     }
+    },
+    {
+     "id": 20,
+     "text": "Code/labelle",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "COOEPTABLE"
+     }
+    },
+    {
+     "id": 21,
+     "text": "code-lib",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CODE/116"
+     }
+    },
+    {
+     "id": 22,
+     "text": "code",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CODE"
+     }
+    },
+    {
+     "id": 23,
+     "text": "Button",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "BUTTON"
+     }
+    },
+    {
+     "id": 24,
+     "text": "Rechercher",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "RECHERSHER"
+     }
+    },
+    {
+     "id": 25,
+     "text": "Disable",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TRANSSATE:"
+     }
+    },
+    {
+     "id": 26,
+     "text": "button",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "THANKS"
+     }
+    },
+    {
+     "id": 27,
+     "text": "TEXTAREA",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TEXTAREA"
+     }
+    },
+    {
+     "id": 28,
+     "text": "Texte",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TAXTO"
+     }
+    },
+    {
+     "id": 29,
+     "text": "Radio",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "RA@*"
+     }
+    },
+    {
+     "id": 30,
+     "text": "Drag",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DRAG"
+     }
+    },
+    {
+     "id": 31,
+     "text": "and",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "AND"
+     }
+    },
+    {
+     "id": 32,
+     "text": "drop",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "QPOP"
+     }
+    },
+    {
+     "id": 33,
+     "text": "frames",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "RAMES"
+     }
+    },
+    {
+     "id": 34,
+     "text": "Fixe",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FIXE"
+     }
+    },
+    {
+     "id": 35,
+     "text": "frames",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FRAMES"
+     }
+    }
+   ],
+   "1|native": [
+    {
+     "words": [34, 35],
+     "text": "Fixe frames",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "OFIXE FRAMES"
+     }
+    }
+   ],
+   "2|native": [
+    {
+     "words": [0],
+     "text": "Input",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "RPT"
+     }
+    },
+    {
+     "words": [27],
+     "text": "TEXTAREA",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TEXTUREA"
+     }
+    },
+    {
+     "words": [1],
+     "text": "Texte",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TAXTE"
+     }
+    },
+    {
+     "words": [28],
+     "text": "Texte",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TAXTO"
+     }
+    },
+    {
+     "words": [2],
+     "text": "Number",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "POUNDER"
+     }
+    },
+    {
+     "words": [3],
+     "text": "Date",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DATE"
+     }
+    },
+    {
+     "words": [4],
+     "text": "Password",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PASSWERED"
+     }
+    },
+    {
+     "words": [5, 6],
+     "text": "a label",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CLABEL"
+     }
+    },
+    {
+     "words": [7],
+     "text": "ANOTHER",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ANOTHER !"
+     }
+    },
+    {
+     "words": [8],
+     "text": "LABEL",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "RABEL"
+     }
+    },
+    {
+     "words": [29],
+     "text": "Radio",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "R&Q@"
+     }
+    },
+    {
+     "words": [12],
+     "text": "combo",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CONEO $"
+     }
+    },
+    {
+     "words": [13],
+     "text": "suggest",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "0*0995ST"
+     }
+    },
+    {
+     "words": [30],
+     "text": "Drag",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "@DRUG :"
+     }
+    },
+    {
+     "words": [31],
+     "text": "and",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "9 AND"
+     }
+    },
+    {
+     "words": [32],
+     "text": "drop",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "BI GROUP :"
+     }
+    },
+    {
+     "words": [33],
+     "text": "frames",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "NAMES"
+     }
+    },
+    {
+     "words": [34],
+     "text": "Fixe",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "OFIXET"
+     }
+    },
+    {
+     "words": [35],
+     "text": "frames",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FRAMES"
+     }
+    },
+    {
+     "words": [15],
+     "text": "Finland",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FINLAND"
+     }
+    },
+    {
+     "words": [16],
+     "text": "France",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SPANCE"
+     }
+    },
+    {
+     "words": [18],
+     "text": "checkbox2",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "JCHECKBOX2"
+     }
+    },
+    {
+     "words": [19],
+     "text": "checkbox3",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DCHECKBOX3"
+     }
+    },
+    {
+     "words": [20],
+     "text": "Code/labelle",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "COOEPTABLE"
+     }
+    },
+    {
+     "words": [22],
+     "text": "code",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CODE"
+     }
+    },
+    {
+     "words": [23],
+     "text": "Button",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "BUTTON"
+     }
+    }
+   ],
+   "0|native": [
+    {
+     "words": [0],
+     "text": "Input",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "REFICE"
+     }
+    },
+    {
+     "words": [27],
+     "text": "TEXTAREA",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TEXTUREA"
+     }
+    },
+    {
+     "words": [1],
+     "text": "Texte",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TAXTO"
+     }
+    },
+    {
+     "words": [28],
+     "text": "Texte",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TAXTE"
+     }
+    },
+    {
+     "words": [2],
+     "text": "Number",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MANDER"
+     }
+    },
+    {
+     "words": [3],
+     "text": "Date",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DATE"
+     }
+    },
+    {
+     "words": [4],
+     "text": "Password",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PASSWORD"
+     }
+    },
+    {
+     "words": [5, 6],
+     "text": "a label",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CLABEL"
+     }
+    },
+    {
+     "words": [7],
+     "text": "ANOTHER",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ANOTHER"
+     }
+    },
+    {
+     "words": [8],
+     "text": "LABEL",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ALABEL"
+     }
+    },
+    {
+     "words": [11],
+     "text": "label",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "RABEL"
+     }
+    },
+    {
+     "words": [12],
+     "text": "combo",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CONBO X"
+     }
+    },
+    {
+     "words": [13],
+     "text": "suggest",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "0*0920ST"
+     }
+    },
+    {
+     "words": [30],
+     "text": "Drag",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "@DRUG :"
+     }
+    },
+    {
+     "words": [31],
+     "text": "and",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "AND"
+     }
+    },
+    {
+     "words": [32],
+     "text": "drop",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "I DRIP"
+     }
+    },
+    {
+     "words": [33],
+     "text": "frames",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "NAMES"
+     }
+    },
+    {
+     "words": [34],
+     "text": "Fixe",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "OFIXE"
+     }
+    },
+    {
+     "words": [35],
+     "text": "frames",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "E FRAMES"
+     }
+    },
+    {
+     "words": [15],
+     "text": "Finland",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FINLAND"
+     }
+    },
+    {
+     "words": [16],
+     "text": "France",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SPANCE"
+     }
+    },
+    {
+     "words": [18],
+     "text": "checkbox2",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DCHECKBOX2"
+     }
+    },
+    {
+     "words": [19],
+     "text": "checkbox3",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DENCE(BOX)"
+     }
+    },
+    {
+     "words": [20],
+     "text": "Code/labelle",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CODE/LABELE"
+     }
+    },
+    {
+     "words": [21],
+     "text": "code-lib",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CODELING"
+     }
+    },
+    {
+     "words": [22],
+     "text": "code",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CODE"
+     }
+    },
+    {
+     "words": [23],
+     "text": "Button",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "BUTTON"
+     }
+    },
+    {
+     "words": [24],
+     "text": "Rechercher",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "RECONFERENCE:"
+     }
+    }
+   ],
+   "0|original_map+mmocr_post": [
+    {
+     "words": [0],
+     "text": "Input",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "INPUT"
+     }
+    },
+    {
+     "words": [27],
+     "text": "TEXTAREA",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TEXTAREA"
+     }
+    },
+    {
+     "words": [1],
+     "text": "Texte",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TAXTO"
+     }
+    },
+    {
+     "words": [28],
+     "text": "Texte",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TAXTE"
+     }
+    },
+    {
+     "words": [2],
+     "text": "Number",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MANBER"
+     }
+    },
+    {
+     "words": [3],
+     "text": "Date",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DATE"
+     }
+    },
+    {
+     "words": [4],
+     "text": "Password",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PASSWORD"
+     }
+    },
+    {
+     "words": [5, 6],
+     "text": "a label",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CLABEL"
+     }
+    },
+    {
+     "words": [7],
+     "text": "ANOTHER",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ANOTHER !"
+     }
+    },
+    {
+     "words": [8],
+     "text": "LABEL",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "LABEL"
+     }
+    },
+    {
+     "words": [9],
+     "text": "Yet",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "YET"
+     }
+    },
+    {
+     "words": [10],
+     "text": "another",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CANOTHER"
+     }
+    },
+    {
+     "words": [11],
+     "text": "label",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PABEL"
+     }
+    },
+    {
+     "words": [29],
+     "text": "Radio",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "RA($)"
+     }
+    },
+    {
+     "words": [12],
+     "text": "combo",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CONBO"
+     }
+    },
+    {
+     "words": [13],
+     "text": "suggest",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SUGGEST"
+     }
+    },
+    {
+     "words": [30],
+     "text": "Drag",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "@DREG"
+     }
+    },
+    {
+     "words": [31],
+     "text": "and",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "AND"
+     }
+    },
+    {
+     "words": [32],
+     "text": "drop",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DROP"
+     }
+    },
+    {
+     "words": [33],
+     "text": "frames",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "HANES"
+     }
+    },
+    {
+     "words": [34],
+     "text": "Fixe",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "OFIXE"
+     }
+    },
+    {
+     "words": [35],
+     "text": "frames",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FRAMES"
+     }
+    },
+    {
+     "words": [15],
+     "text": "Finland",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FINLAND"
+     }
+    },
+    {
+     "words": [16],
+     "text": "France",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FRANCE"
+     }
+    },
+    {
+     "words": [17],
+     "text": "checkbox1",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "FREE-ADPORT"
+     }
+    },
+    {
+     "words": [18],
+     "text": "checkbox2",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CHECKBOX2"
+     }
+    },
+    {
+     "words": [19],
+     "text": "checkbox3",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CHECKBOX3"
+     }
+    },
+    {
+     "words": [20],
+     "text": "Code/labelle",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CODE/MABELE"
+     }
+    },
+    {
+     "words": [21],
+     "text": "code-lib",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CODE/THD"
+     }
+    },
+    {
+     "words": [22],
+     "text": "code",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CODE"
+     }
+    },
+    {
+     "words": [23],
+     "text": "Button",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "BUTTON"
+     }
+    },
+    {
+     "words": [24],
+     "text": "Rechercher",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "RECHERCHER"
+     }
+    }
+   ]
+  },
+  "commons_example_receipt": {
+   "gold": [
+    {
+     "id": 0,
+     "text": "Jackson-Washington",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "JACKSON-WASHINGTON"
+     }
+    },
+    {
+     "id": 1,
+     "text": "6640",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "6640"
+     }
+    },
+    {
+     "id": 2,
+     "text": "Ortiz",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ORTIZ"
+     }
+    },
+    {
+     "id": 3,
+     "text": "Cove,",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "COVE,"
+     }
+    },
+    {
+     "id": 4,
+     "text": "Markmouth,",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MARKMOUTH,"
+     }
+    },
+    {
+     "id": 5,
+     "text": "PW",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PW"
+     }
+    },
+    {
+     "id": 6,
+     "text": "69940",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "69940"
+     }
+    },
+    {
+     "id": 7,
+     "text": "Transaction",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TRANSACTION"
+     }
+    },
+    {
+     "id": 8,
+     "text": "ID:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ID:"
+     }
+    },
+    {
+     "id": 9,
+     "text": "8F88C299",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "8F88C299"
+     }
+    },
+    {
+     "id": 10,
+     "text": "Date:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DATE:"
+     }
+    },
+    {
+     "id": 11,
+     "text": "2025-02-16",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "2025-02-16"
+     }
+    },
+    {
+     "id": 12,
+     "text": "11:25:12",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "11:25:12"
+     }
+    },
+    {
+     "id": 13,
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "id": 14,
+     "text": "Qty",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "QTY"
+     }
+    },
+    {
+     "id": 15,
+     "text": "Price",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PRICE"
+     }
+    },
+    {
+     "id": 16,
+     "text": "Strategy",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "STRATEGY"
+     }
+    },
+    {
+     "id": 17,
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "id": 18,
+     "text": "1",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "1"
+     }
+    },
+    {
+     "id": 19,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 20,
+     "text": "43.31",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "43.31"
+     }
+    },
+    {
+     "id": 21,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 22,
+     "text": "Conference",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CONFERENCE"
+     }
+    },
+    {
+     "id": 23,
+     "text": "Product",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PRODUCT"
+     }
+    },
+    {
+     "id": 24,
+     "text": "1",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "1"
+     }
+    },
+    {
+     "id": 25,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 26,
+     "text": "48.40",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "48.40"
+     }
+    },
+    {
+     "id": 27,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 28,
+     "text": "Scientist",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SCIENTIST"
+     }
+    },
+    {
+     "id": 29,
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "id": 30,
+     "text": "3",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "3"
+     }
+    },
+    {
+     "id": 31,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 32,
+     "text": "48.07",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "48.07"
+     }
+    },
+    {
+     "id": 33,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 34,
+     "text": "Situation",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SITUATION"
+     }
+    },
+    {
+     "id": 35,
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "id": 36,
+     "text": "3",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "3"
+     }
+    },
+    {
+     "id": 37,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 38,
+     "text": "23.87",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "23.87"
+     }
+    },
+    {
+     "id": 39,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 40,
+     "text": "Life",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "LIFE"
+     }
+    },
+    {
+     "id": 41,
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "id": 42,
+     "text": "4",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "4"
+     }
+    },
+    {
+     "id": 43,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 44,
+     "text": "48.04",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "48.04"
+     }
+    },
+    {
+     "id": 45,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 46,
+     "text": "Music",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MUSIC"
+     }
+    },
+    {
+     "id": 47,
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "id": 48,
+     "text": "1",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "1"
+     }
+    },
+    {
+     "id": 49,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 50,
+     "text": "24.45",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "24.45"
+     }
+    },
+    {
+     "id": 51,
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$"
+     }
+    },
+    {
+     "id": 52,
+     "text": "Subtotal:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SUBTOTAL:"
+     }
+    },
+    {
+     "id": 53,
+     "text": "$524.14",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$524.14"
+     }
+    },
+    {
+     "id": 54,
+     "text": "GST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GST"
+     }
+    },
+    {
+     "id": 55,
+     "text": "(5%):",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "(5%) :"
+     }
+    },
+    {
+     "id": 56,
+     "text": "$26.21",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$26.21"
+     }
+    },
+    {
+     "id": 57,
+     "text": "PST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PST"
+     }
+    },
+    {
+     "id": 58,
+     "text": "(7%):",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "(7%) :"
+     }
+    },
+    {
+     "id": 59,
+     "text": "$36.69",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$36.69"
+     }
+    },
+    {
+     "id": 60,
+     "text": "Total:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TOTAL:"
+     }
+    },
+    {
+     "id": 61,
+     "text": "$587.04",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$587.04"
+     }
+    },
+    {
+     "id": 62,
+     "text": "Payment:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PAYMENT:"
+     }
+    },
+    {
+     "id": 63,
+     "text": "Gift",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GIFT"
+     }
+    },
+    {
+     "id": 64,
+     "text": "Card",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CARD"
+     }
+    },
+    {
+     "id": 65,
+     "text": "(****3486)",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "(****3486)"
+     }
+    },
+    {
+     "id": 66,
+     "text": "Have",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "HAVE"
+     }
+    },
+    {
+     "id": 67,
+     "text": "a",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "A"
+     }
+    },
+    {
+     "id": 68,
+     "text": "great",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GREAT"
+     }
+    },
+    {
+     "id": 69,
+     "text": "day!",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DAY!"
+     }
+    }
+   ],
+   "1|native": [
+    {
+     "words": [1],
+     "text": "6640",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "6640"
+     }
+    },
+    {
+     "words": [2],
+     "text": "Ortiz",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ORTZ"
+     }
+    },
+    {
+     "words": [3],
+     "text": "Cove,",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "COVE,"
+     }
+    },
+    {
+     "words": [5],
+     "text": "PW",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PW"
+     }
+    },
+    {
+     "words": [6],
+     "text": "69940",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "69940"
+     }
+    },
+    {
+     "words": [8],
+     "text": "ID:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ID:"
+     }
+    },
+    {
+     "words": [13],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [22],
+     "text": "Conference",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CONFERENCE"
+     }
+    },
+    {
+     "words": [23],
+     "text": "Product",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PRODUCT"
+     }
+    },
+    {
+     "words": [28],
+     "text": "Scientist",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SCIENTIST"
+     }
+    },
+    {
+     "words": [29],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [34],
+     "text": "Situation",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SITUATION"
+     }
+    },
+    {
+     "words": [35],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [41],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [46],
+     "text": "Music",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MUSIC"
+     }
+    },
+    {
+     "words": [47],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [52],
+     "text": "Subtotal:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SUBTOTAL"
+     }
+    },
+    {
+     "words": [54],
+     "text": "GST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GST"
+     }
+    },
+    {
+     "words": [57],
+     "text": "PST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PST"
+     }
+    },
+    {
+     "words": [60],
+     "text": "Total:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TOTAL:"
+     }
+    },
+    {
+     "words": [62],
+     "text": "Payment:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PAYMENT:"
+     }
+    },
+    {
+     "words": [63],
+     "text": "Gift",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GIFT"
+     }
+    },
+    {
+     "words": [64],
+     "text": "Card",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CARD"
+     }
+    },
+    {
+     "words": [65],
+     "text": "(****3486)",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "(****3486)"
+     }
+    },
+    {
+     "words": [66],
+     "text": "Have",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "HAVE"
+     }
+    },
+    {
+     "words": [68],
+     "text": "great",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GREAT"
+     }
+    },
+    {
+     "words": [69],
+     "text": "day!",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DAY!"
+     }
+    }
+   ],
+   "2|native": [
+    {
+     "words": [1],
+     "text": "6640",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "6640"
+     }
+    },
+    {
+     "words": [2],
+     "text": "Ortiz",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ORTZ"
+     }
+    },
+    {
+     "words": [3],
+     "text": "Cove,",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "COVE,"
+     }
+    },
+    {
+     "words": [4],
+     "text": "Markmouth,",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MARKMOUTH,"
+     }
+    },
+    {
+     "words": [5],
+     "text": "PW",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PW"
+     }
+    },
+    {
+     "words": [6],
+     "text": "69940",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "69940"
+     }
+    },
+    {
+     "words": [7],
+     "text": "Transaction",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TRANSACTION"
+     }
+    },
+    {
+     "words": [8],
+     "text": "ID:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ID:"
+     }
+    },
+    {
+     "words": [9],
+     "text": "8F88C299",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "8F88C299"
+     }
+    },
+    {
+     "words": [10],
+     "text": "Date:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DATE:"
+     }
+    },
+    {
+     "words": [12],
+     "text": "11:25:12",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "11:25:12"
+     }
+    },
+    {
+     "words": [13],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [15],
+     "text": "Price",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PRICE"
+     }
+    },
+    {
+     "words": [17],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [20],
+     "text": "43.31",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "43.31"
+     }
+    },
+    {
+     "words": [22],
+     "text": "Conference",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CONFERENCE"
+     }
+    },
+    {
+     "words": [23],
+     "text": "Product",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PRODUCT"
+     }
+    },
+    {
+     "words": [28],
+     "text": "Scientist",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SCIENTIST"
+     }
+    },
+    {
+     "words": [29],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [34],
+     "text": "Situation",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SITUATION"
+     }
+    },
+    {
+     "words": [35],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [40],
+     "text": "Life",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "LIFE"
+     }
+    },
+    {
+     "words": [41],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [46],
+     "text": "Music",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MUSIC"
+     }
+    },
+    {
+     "words": [47],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [50],
+     "text": "24.45",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "24.45"
+     }
+    },
+    {
+     "words": [52],
+     "text": "Subtotal:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SUBTOTAL:"
+     }
+    },
+    {
+     "words": [53],
+     "text": "$524.14",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$524.14"
+     }
+    },
+    {
+     "words": [54],
+     "text": "GST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GST"
+     }
+    },
+    {
+     "words": [57],
+     "text": "PST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PST"
+     }
+    },
+    {
+     "words": [60],
+     "text": "Total:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TOTAL"
+     }
+    },
+    {
+     "words": [61],
+     "text": "$587.04",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$587.04"
+     }
+    },
+    {
+     "words": [62],
+     "text": "Payment:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PAYMENT:"
+     }
+    },
+    {
+     "words": [63],
+     "text": "Gift",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GIFT"
+     }
+    },
+    {
+     "words": [64],
+     "text": "Card",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CARD"
+     }
+    },
+    {
+     "words": [65],
+     "text": "(****3486)",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "(****3486)"
+     }
+    },
+    {
+     "words": [66],
+     "text": "Have",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "HAVE"
+     }
+    },
+    {
+     "words": [68],
+     "text": "great",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GREAT"
+     }
+    },
+    {
+     "words": [69],
+     "text": "day!",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DAY!"
+     }
+    }
+   ],
+   "0|native": [
+    {
+     "words": [1],
+     "text": "6640",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "6640"
+     }
+    },
+    {
+     "words": [2],
+     "text": "Ortiz",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ORTZ"
+     }
+    },
+    {
+     "words": [3],
+     "text": "Cove,",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "COVE,"
+     }
+    },
+    {
+     "words": [4],
+     "text": "Markmouth,",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MARKMOUTH,"
+     }
+    },
+    {
+     "words": [5],
+     "text": "PW",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PW"
+     }
+    },
+    {
+     "words": [6],
+     "text": "69940",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "69940"
+     }
+    },
+    {
+     "words": [7],
+     "text": "Transaction",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TRANSACTION"
+     }
+    },
+    {
+     "words": [8],
+     "text": "ID:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ID:"
+     }
+    },
+    {
+     "words": [9],
+     "text": "8F88C299",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "8F88C299"
+     }
+    },
+    {
+     "words": [10],
+     "text": "Date:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DATE:"
+     }
+    },
+    {
+     "words": [12],
+     "text": "11:25:12",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "11:25:12"
+     }
+    },
+    {
+     "words": [13],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [15],
+     "text": "Price",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PRICE"
+     }
+    },
+    {
+     "words": [17],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [20],
+     "text": "43.31",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "43.31"
+     }
+    },
+    {
+     "words": [22],
+     "text": "Conference",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CONFERENCE"
+     }
+    },
+    {
+     "words": [23],
+     "text": "Product",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PRODUCT"
+     }
+    },
+    {
+     "words": [28],
+     "text": "Scientist",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SCIENTIST"
+     }
+    },
+    {
+     "words": [29],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [34],
+     "text": "Situation",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SITUATION"
+     }
+    },
+    {
+     "words": [35],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [40],
+     "text": "Life",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "LIFE"
+     }
+    },
+    {
+     "words": [41],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [46],
+     "text": "Music",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MUSIC"
+     }
+    },
+    {
+     "words": [47],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [50],
+     "text": "24.45",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "24.45"
+     }
+    },
+    {
+     "words": [52],
+     "text": "Subtotal:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SUBTOTAL:"
+     }
+    },
+    {
+     "words": [53],
+     "text": "$524.14",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$524.14"
+     }
+    },
+    {
+     "words": [54],
+     "text": "GST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GST"
+     }
+    },
+    {
+     "words": [57],
+     "text": "PST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PST"
+     }
+    },
+    {
+     "words": [60],
+     "text": "Total:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TOTAL"
+     }
+    },
+    {
+     "words": [61],
+     "text": "$587.04",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$587.04"
+     }
+    },
+    {
+     "words": [62],
+     "text": "Payment:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PAYMENT:"
+     }
+    },
+    {
+     "words": [63],
+     "text": "Gift",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GIFT"
+     }
+    },
+    {
+     "words": [64],
+     "text": "Card",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CARD"
+     }
+    },
+    {
+     "words": [65],
+     "text": "(****3486)",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "(****3486)"
+     }
+    },
+    {
+     "words": [66],
+     "text": "Have",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "HAVE"
+     }
+    },
+    {
+     "words": [68],
+     "text": "great",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GREAT"
+     }
+    },
+    {
+     "words": [69],
+     "text": "day!",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DAY!"
+     }
+    }
+   ],
+   "0|original_map+mmocr_post": [
+    {
+     "words": [1],
+     "text": "6640",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "6640"
+     }
+    },
+    {
+     "words": [2],
+     "text": "Ortiz",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ORTZ"
+     }
+    },
+    {
+     "words": [3],
+     "text": "Cove,",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "COVE,"
+     }
+    },
+    {
+     "words": [4],
+     "text": "Markmouth,",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MARKMOUTH,"
+     }
+    },
+    {
+     "words": [5],
+     "text": "PW",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PW"
+     }
+    },
+    {
+     "words": [6],
+     "text": "69940",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "69940"
+     }
+    },
+    {
+     "words": [7],
+     "text": "Transaction",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TRANSACTION"
+     }
+    },
+    {
+     "words": [8],
+     "text": "ID:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ID:"
+     }
+    },
+    {
+     "words": [10],
+     "text": "Date:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DATE:"
+     }
+    },
+    {
+     "words": [13],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [14],
+     "text": "Qty",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "QTY"
+     }
+    },
+    {
+     "words": [15],
+     "text": "Price",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PRICE"
+     }
+    },
+    {
+     "words": [16],
+     "text": "Strategy",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "STRATEGY"
+     }
+    },
+    {
+     "words": [17],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [20],
+     "text": "43.31",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "43.31"
+     }
+    },
+    {
+     "words": [21],
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "S"
+     }
+    },
+    {
+     "words": [22],
+     "text": "Conference",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CONFERENCE"
+     }
+    },
+    {
+     "words": [23],
+     "text": "Product",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PRODUCT"
+     }
+    },
+    {
+     "words": [27],
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "S"
+     }
+    },
+    {
+     "words": [28],
+     "text": "Scientist",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SCIENTIST"
+     }
+    },
+    {
+     "words": [29],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [33],
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "S"
+     }
+    },
+    {
+     "words": [34],
+     "text": "Situation",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SITUATION"
+     }
+    },
+    {
+     "words": [35],
+     "text": "Item",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ITEM"
+     }
+    },
+    {
+     "words": [36],
+     "text": "3",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "3"
+     }
+    },
+    {
+     "words": [39],
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "S"
+     }
+    },
+    {
+     "words": [40],
+     "text": "Life",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "LIFE"
+     }
+    },
+    {
+     "words": [41],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [45],
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "S"
+     }
+    },
+    {
+     "words": [46],
+     "text": "Music",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "MUSIC"
+     }
+    },
+    {
+     "words": [47],
+     "text": "Accessory",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "ACCESSORY"
+     }
+    },
+    {
+     "words": [50],
+     "text": "24.45",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "24.45"
+     }
+    },
+    {
+     "words": [51],
+     "text": "$",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "S"
+     }
+    },
+    {
+     "words": [52],
+     "text": "Subtotal:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "SUBTOTAL"
+     }
+    },
+    {
+     "words": [53],
+     "text": "$524.14",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$524.14"
+     }
+    },
+    {
+     "words": [54],
+     "text": "GST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GST"
+     }
+    },
+    {
+     "words": [57],
+     "text": "PST",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PST"
+     }
+    },
+    {
+     "words": [60],
+     "text": "Total:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "TOTAL:"
+     }
+    },
+    {
+     "words": [61],
+     "text": "$587.04",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "$587.04"
+     }
+    },
+    {
+     "words": [62],
+     "text": "Payment:",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "PAYMENT:"
+     }
+    },
+    {
+     "words": [63],
+     "text": "Gift",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GIFT"
+     }
+    },
+    {
+     "words": [64],
+     "text": "Card",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "CARD"
+     }
+    },
+    {
+     "words": [65],
+     "text": "(****3486)",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "(****3486)"
+     }
+    },
+    {
+     "words": [66],
+     "text": "Have",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "HAVE"
+     }
+    },
+    {
+     "words": [68],
+     "text": "great",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "GREAT"
+     }
+    },
+    {
+     "words": [69],
+     "text": "day!",
+     "read": {
+      "ok": true,
+      "turned": false,
+      "text": "DAY!"
+     }
+    }
+   ]
+  }
+ }
+}

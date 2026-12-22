@@ -1,0 +1,278 @@
+{
+ "simple_form-1": {
+  "replay_matches_detect_file": true,
+  "detect_file_boxes": 1,
+  "same_input": {
+   "shapes": [
+    [
+     320,
+     480
+    ],
+    [
+     320,
+     480
+    ]
+   ],
+   "max_abs": 0.0007591843605041504,
+   "mean_abs": 5.27430390969412e-06,
+   "rmse": 3.4270205625032256e-05,
+   "cosine": 0.9999999430372423,
+   "above_0_3": [
+    3125,
+    3125
+   ],
+   "threshold_disagreements": 0
+  },
+  "mmocr_input": {
+   "shapes": [
+    [
+     320,
+     480
+    ],
+    [
+     320,
+     480
+    ]
+   ],
+   "max_abs": 0.0007591843605041504,
+   "mean_abs": 5.27430390969412e-06,
+   "rmse": 3.4270205625032256e-05,
+   "cosine": 0.9999999430372423,
+   "above_0_3": [
+    3125,
+    3125
+   ],
+   "threshold_disagreements": 0
+  }
+ },
+ "simple_form-2": {
+  "replay_matches_detect_file": true,
+  "detect_file_boxes": 26,
+  "same_input": {
+   "shapes": [
+    [
+     640,
+     928
+    ],
+    [
+     640,
+     928
+    ]
+   ],
+   "max_abs": 0.0008883476257324219,
+   "mean_abs": 2.9757907609805735e-06,
+   "rmse": 2.5570467109372826e-05,
+   "cosine": 0.9999999700403899,
+   "above_0_3": [
+    9800,
+    9800
+   ],
+   "threshold_disagreements": 2
+  },
+  "mmocr_input": {
+   "shapes": [
+    [
+     640,
+     928
+    ],
+    [
+     640,
+     928
+    ]
+   ],
+   "max_abs": 0.5096955895423889,
+   "mean_abs": 0.0026353573215225014,
+   "rmse": 0.021604984436402908,
+   "cosine": 0.9784751150401153,
+   "above_0_3": [
+    9800,
+    9983
+   ],
+   "threshold_disagreements": 1657
+  }
+ },
+ "simple_form-0": {
+  "replay_matches_detect_file": true,
+  "detect_file_boxes": 28,
+  "same_input": {
+   "shapes": [
+    [
+     736,
+     1056
+    ],
+    [
+     736,
+     1056
+    ]
+   ],
+   "max_abs": 0.0007891058921813965,
+   "mean_abs": 2.7829127107519156e-06,
+   "rmse": 2.416728814854005e-05,
+   "cosine": 0.9999999752558505,
+   "above_0_3": [
+    13285,
+    13284
+   ],
+   "threshold_disagreements": 5
+  },
+  "mmocr_input": {
+   "shapes": [
+    [
+     736,
+     1056
+    ],
+    [
+     736,
+     1056
+    ]
+   ],
+   "max_abs": 0.5233824849128723,
+   "mean_abs": 0.0027854195499348302,
+   "rmse": 0.022948178854415274,
+   "cosine": 0.9773671690738553,
+   "above_0_3": [
+    13285,
+    13472
+   ],
+   "threshold_disagreements": 2333
+  }
+ },
+ "commons_example_receipt-1": {
+  "replay_matches_detect_file": true,
+  "detect_file_boxes": 31,
+  "same_input": {
+   "shapes": [
+    [
+     672,
+     512
+    ],
+    [
+     672,
+     512
+    ]
+   ],
+   "max_abs": 0.0012905001640319824,
+   "mean_abs": 1.671518827107361e-05,
+   "rmse": 6.584781582750953e-05,
+   "cosine": 0.9999999583147643,
+   "above_0_3": [
+    27795,
+    27788
+   ],
+   "threshold_disagreements": 7
+  },
+  "mmocr_input": {
+   "shapes": [
+    [
+     672,
+     512
+    ],
+    [
+     672,
+     512
+    ]
+   ],
+   "max_abs": 0.0012905001640319824,
+   "mean_abs": 1.671518827107361e-05,
+   "rmse": 6.584781582750953e-05,
+   "cosine": 0.9999999583147643,
+   "above_0_3": [
+    27795,
+    27788
+   ],
+   "threshold_disagreements": 7
+  }
+ },
+ "commons_example_receipt-2": {
+  "replay_matches_detect_file": true,
+  "detect_file_boxes": 46,
+  "same_input": {
+   "shapes": [
+    [
+     960,
+     736
+    ],
+    [
+     960,
+     736
+    ]
+   ],
+   "max_abs": 0.0013622045516967773,
+   "mean_abs": 1.3841871660112775e-05,
+   "rmse": 6.184680358441299e-05,
+   "cosine": 0.9999999676094565,
+   "above_0_3": [
+    58628,
+    58622
+   ],
+   "threshold_disagreements": 12
+  },
+  "mmocr_input": {
+   "shapes": [
+    [
+     960,
+     736
+    ],
+    [
+     960,
+     736
+    ]
+   ],
+   "max_abs": 0.4931844025850296,
+   "mean_abs": 0.00612122946042818,
+   "rmse": 0.02664518236371339,
+   "cosine": 0.9939708171869625,
+   "above_0_3": [
+    58628,
+    58875
+   ],
+   "threshold_disagreements": 4651
+  }
+ },
+ "commons_example_receipt-0": {
+  "replay_matches_detect_file": true,
+  "detect_file_boxes": 46,
+  "same_input": {
+   "shapes": [
+    [
+     960,
+     736
+    ],
+    [
+     960,
+     736
+    ]
+   ],
+   "max_abs": 0.0013622045516967773,
+   "mean_abs": 1.3841871660112775e-05,
+   "rmse": 6.184680358441299e-05,
+   "cosine": 0.9999999676094565,
+   "above_0_3": [
+    58628,
+    58622
+   ],
+   "threshold_disagreements": 12
+  },
+  "mmocr_input": {
+   "shapes": [
+    [
+     960,
+     736
+    ],
+    [
+     960,
+     736
+    ]
+   ],
+   "max_abs": 0.4931844025850296,
+   "mean_abs": 0.00612122946042818,
+   "rmse": 0.02664518236371339,
+   "cosine": 0.9939708171869625,
+   "above_0_3": [
+    58628,
+    58875
+   ],
+   "threshold_disagreements": 4651
+  }
+ }
+}

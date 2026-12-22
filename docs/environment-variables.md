@@ -537,7 +537,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-578 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+579 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1365,6 +1365,7 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_DEBUG_ALLOW_OCR_Q4` | value | unset | string | debug | `src/ocr_pipeline.cpp` |  |
+| `CRISPEMBED_OCR_DET_SCORE_UNDILATED` | on | off | bool | default-off experimental / opt-in | `src/ocr_pipeline.cpp` | Score DB components without the dilation ring, whose low probabilities pull small text under box_threshold. Default off: it also admits more fragments. |
 | `CRISPEMBED_OCR_PIPELINE_BENCH` | on | off | bool | debug | `src/ocr_pipeline.cpp` |  |
 
 ### ocr_render

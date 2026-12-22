@@ -30,9 +30,9 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| FIX-01 | Active | `audit/ocr-firered-20261222` at `ada385480` | FireRed converter, CLI tests and INT-01 FireRed-only decode default in `src/qwen2vl_ocr.cpp` | Private Kaggle CPU verification | 2026-12-22 12:37 UTC. Local b6c7e3593. Check default table generation, override, EOS and sibling isolation. |
-| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Private Kaggle CPU verification | 2026-12-22 12:37 UTC. Local 63d4ff5f1. Compare decoded edits and false positives with undilated scoring, default off. |
-| QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B simulation and replay tests | Partial Colab run, released | 2026-12-22 12:37 UTC. Local 264345b23. Complete missing page rows with pinned controls and verify merged coverage. |
+| FIX-01 | Active | `audit/ocr-firered-20261222` at `ada385480` | FireRed converter, CLI tests and INT-01 FireRed-only decode default in `src/qwen2vl_ocr.cpp` | Private Kaggle CPU verification | 2026-12-22 14:29 UTC. Local 3203cf78b. Await patched CLI, table, override and sibling results. |
+| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Private Kaggle CPU follow-up | 2026-12-22 14:29 UTC. Complete the large two-column page and CLI controls, quantify noise fragments. Keep gate off. |
+| QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B simulation and replay tests | Native hosted CPU follow-up | 2026-12-22 14:29 UTC. Compare published Q8_0 and Q4_K on eight pages with actual generation and matched prompts. |
 | MIN-2604 | Conditional, unstarted | `feat/mineru2604-decoder-attribution-20261219`, verify base | `docs/qwen2vl-q4k-recipes.md` and new `tests/results/qwen2vl-q4k/` receipts | Respect existing reservation | Confirm ownership before dispatch |
 
 At a checkpoint update only your claim. Move finished evidence to HISTORY,

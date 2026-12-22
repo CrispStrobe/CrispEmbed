@@ -1,5 +1,23 @@
 ## OCR evidence through 22 December 2026
 
+### Hosted DBNet and Qwen3-VL controls
+
+[DBNet gate results](tests/results/ocr-portfolio/dbnet/20261222/hosted/gate-summary.md)
+cover 28 of 29 pages. Excluding the dilation ring from scoring reduced
+character edits from 1,491 to 932 across 5,548 characters. Extra words
+rose from 172 to 256 and recognition took 21% longer. Three of four noisy
+pages regressed. The OCR gate defaults off. The large two-column page and
+most CLI comparisons exceeded the run budget.
+
+[Qwen3-VL 2B simulation](tests/results/ocr-portfolio/qwen3vl/20261222/HANDOFF.md)
+combined two checked page batches with eight identical overlap rows.
+Q8_0 changed 2 of 1,977 choices, Q4_K changed 43 and the best mixed
+recipe by minimum cosine changed 24. Minimum logit cosines were 0.9655,
+0.5418 and 0.7192 respectively. Four of 24 text entries reused upstream
+text. Only 20 were generated independently. No recipe was promoted.
+
+### Earlier audit archive
+
 This archive preserves the dated results, failed controls, source pins
 and historical decisions moved from PLAN. References to pending runs,
 candidate settings or next steps describe the state at the time. For

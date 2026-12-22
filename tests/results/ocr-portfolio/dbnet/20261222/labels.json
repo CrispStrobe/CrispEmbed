@@ -1,0 +1,1404 @@
+{
+ "schema": "det01-word-boxes-v1",
+ "box": "x0,y0,x1,y1 half-open source pixels, tight ink",
+ "order": "ground_truth.json: rows, with the form's left column before its right column",
+ "transcript_sha256": "dd4ba6eff5922febe81c6ec71b6c70d1b0117d392e4ff3d581564a61caa82b4d",
+ "pages": {
+  "simple_form": {
+   "image": "tests/regression/images/cc0/simple_form.png",
+   "sha256": "3d986ec0d131e4e429127627929e12fd4845313f43849c26bb3d1231c3b038dc",
+   "rgb_sha256": "f29f48e94fd623b16bbe203f6c5918cdd5b08c9bc8926a1cc9659e5e67ff0a22",
+   "size": [
+    452,
+    317
+   ],
+   "words": [
+    {
+     "id": 0,
+     "line": 0,
+     "text": "Input",
+     "box": [
+      4,
+      6,
+      18,
+      12
+     ],
+     "occluded": false
+    },
+    {
+     "id": 1,
+     "line": 1,
+     "text": "Texte",
+     "box": [
+      8,
+      20,
+      26,
+      25
+     ],
+     "occluded": false
+    },
+    {
+     "id": 2,
+     "line": 2,
+     "text": "Number",
+     "box": [
+      8,
+      38,
+      34,
+      43
+     ],
+     "occluded": false
+    },
+    {
+     "id": 3,
+     "line": 3,
+     "text": "Date",
+     "box": [
+      8,
+      59,
+      22,
+      64
+     ],
+     "occluded": false
+    },
+    {
+     "id": 4,
+     "line": 4,
+     "text": "Password",
+     "box": [
+      8,
+      80,
+      42,
+      85
+     ],
+     "occluded": false
+    },
+    {
+     "id": 5,
+     "line": 5,
+     "text": "a",
+     "box": [
+      8,
+      102,
+      11,
+      106
+     ],
+     "occluded": false
+    },
+    {
+     "id": 6,
+     "line": 5,
+     "text": "label",
+     "box": [
+      13,
+      101,
+      29,
+      106
+     ],
+     "occluded": false
+    },
+    {
+     "id": 7,
+     "line": 6,
+     "text": "ANOTHER",
+     "box": [
+      50,
+      101,
+      87,
+      107
+     ],
+     "occluded": false
+    },
+    {
+     "id": 8,
+     "line": 6,
+     "text": "LABEL",
+     "box": [
+      90,
+      101,
+      114,
+      107
+     ],
+     "occluded": false
+    },
+    {
+     "id": 9,
+     "line": 7,
+     "text": "Yet",
+     "box": [
+      122,
+      101,
+      132,
+      106
+     ],
+     "occluded": false
+    },
+    {
+     "id": 10,
+     "line": 7,
+     "text": "another",
+     "box": [
+      134,
+      101,
+      156,
+      106
+     ],
+     "occluded": false
+    },
+    {
+     "id": 11,
+     "line": 7,
+     "text": "label",
+     "box": [
+      158,
+      101,
+      171,
+      106
+     ],
+     "occluded": false
+    },
+    {
+     "id": 12,
+     "line": 8,
+     "text": "combo",
+     "box": [
+      4,
+      120,
+      23,
+      125
+     ],
+     "occluded": false
+    },
+    {
+     "id": 13,
+     "line": 8,
+     "text": "suggest",
+     "box": [
+      25,
+      120,
+      48,
+      126
+     ],
+     "occluded": false
+    },
+    {
+     "id": 14,
+     "line": 9,
+     "text": "F",
+     "box": [
+      9,
+      132,
+      14,
+      138
+     ],
+     "occluded": false
+    },
+    {
+     "id": 15,
+     "line": 10,
+     "text": "Finland",
+     "box": [
+      10,
+      144,
+      34,
+      150
+     ],
+     "occluded": false
+    },
+    {
+     "id": 16,
+     "line": 11,
+     "text": "France",
+     "box": [
+      10,
+      158,
+      33,
+      164
+     ],
+     "occluded": false
+    },
+    {
+     "id": 17,
+     "line": 12,
+     "text": "checkbox1",
+     "box": [
+      18,
+      171,
+      55,
+      174
+     ],
+     "occluded": true
+    },
+    {
+     "id": 18,
+     "line": 13,
+     "text": "checkbox2",
+     "box": [
+      19,
+      183,
+      54,
+      189
+     ],
+     "occluded": false
+    },
+    {
+     "id": 19,
+     "line": 14,
+     "text": "checkbox3",
+     "box": [
+      19,
+      198,
+      54,
+      204
+     ],
+     "occluded": false
+    },
+    {
+     "id": 20,
+     "line": 15,
+     "text": "Code/labelle",
+     "box": [
+      4,
+      215,
+      39,
+      221
+     ],
+     "occluded": false
+    },
+    {
+     "id": 21,
+     "line": 16,
+     "text": "code-lib",
+     "box": [
+      8,
+      229,
+      34,
+      235
+     ],
+     "occluded": false
+    },
+    {
+     "id": 22,
+     "line": 17,
+     "text": "code",
+     "box": [
+      8,
+      248,
+      24,
+      253
+     ],
+     "occluded": false
+    },
+    {
+     "id": 23,
+     "line": 18,
+     "text": "Button",
+     "box": [
+      4,
+      281,
+      23,
+      287
+     ],
+     "occluded": false
+    },
+    {
+     "id": 24,
+     "line": 19,
+     "text": "Rechercher",
+     "box": [
+      39,
+      293,
+      78,
+      300
+     ],
+     "occluded": false
+    },
+    {
+     "id": 25,
+     "line": 20,
+     "text": "Disable",
+     "box": [
+      97,
+      293,
+      122,
+      300
+     ],
+     "occluded": false
+    },
+    {
+     "id": 26,
+     "line": 20,
+     "text": "button",
+     "box": [
+      123,
+      293,
+      146,
+      300
+     ],
+     "occluded": false
+    },
+    {
+     "id": 27,
+     "line": 21,
+     "text": "TEXTAREA",
+     "box": [
+      239,
+      5,
+      271,
+      11
+     ],
+     "occluded": false
+    },
+    {
+     "id": 28,
+     "line": 22,
+     "text": "Texte",
+     "box": [
+      242,
+      20,
+      260,
+      25
+     ],
+     "occluded": false
+    },
+    {
+     "id": 29,
+     "line": 23,
+     "text": "Radio",
+     "box": [
+      238,
+      107,
+      255,
+      113
+     ],
+     "occluded": false
+    },
+    {
+     "id": 30,
+     "line": 24,
+     "text": "Drag",
+     "box": [
+      254,
+      118,
+      270,
+      127
+     ],
+     "occluded": false
+    },
+    {
+     "id": 31,
+     "line": 24,
+     "text": "and",
+     "box": [
+      273,
+      118,
+      285,
+      125
+     ],
+     "occluded": false
+    },
+    {
+     "id": 32,
+     "line": 24,
+     "text": "drop",
+     "box": [
+      288,
+      118,
+      303,
+      126
+     ],
+     "occluded": false
+    },
+    {
+     "id": 33,
+     "line": 24,
+     "text": "frames",
+     "box": [
+      305,
+      118,
+      328,
+      125
+     ],
+     "occluded": false
+    },
+    {
+     "id": 34,
+     "line": 25,
+     "text": "Fixe",
+     "box": [
+      355,
+      118,
+      369,
+      125
+     ],
+     "occluded": false
+    },
+    {
+     "id": 35,
+     "line": 25,
+     "text": "frames",
+     "box": [
+      372,
+      118,
+      395,
+      125
+     ],
+     "occluded": false
+    }
+   ],
+   "ignore": [
+    {
+     "what": "required asterisk",
+     "box": [
+      45,
+      34,
+      49,
+      39
+     ]
+    },
+    {
+     "what": "help icon",
+     "box": [
+      99,
+      54,
+      113,
+      68
+     ]
+    },
+    {
+     "what": "combo arrow",
+     "box": [
+      71,
+      129,
+      81,
+      142
+     ]
+    },
+    {
+     "what": "occluded legend",
+     "box": [
+      2,
+      154,
+      9,
+      163
+     ]
+    },
+    {
+     "what": "checkbox glyph 1",
+     "box": [
+      9,
+      170,
+      18,
+      176
+     ]
+    },
+    {
+     "what": "checkbox glyph 2",
+     "box": [
+      9,
+      181,
+      18,
+      191
+     ]
+    },
+    {
+     "what": "checkbox glyph 3",
+     "box": [
+      9,
+      196,
+      18,
+      206
+     ]
+    },
+    {
+     "what": "help icon",
+     "box": [
+      69,
+      224,
+      83,
+      238
+     ]
+    },
+    {
+     "what": "help icon",
+     "box": [
+      161,
+      242,
+      175,
+      256
+     ]
+    },
+    {
+     "what": "radio glyph",
+     "box": [
+      244,
+      116,
+      254,
+      126
+     ]
+    },
+    {
+     "what": "radio glyph",
+     "box": [
+      345,
+      116,
+      355,
+      126
+     ]
+    }
+   ]
+  },
+  "commons_example_receipt": {
+   "image": "tests/regression/images/cc0/commons_example_receipt.png",
+   "sha256": "0b9d3b590e617f331d17cf4a622f2088693ad58ac4654a9e297afc0d8881840f",
+   "rgb_sha256": "f71d98ee586950bf0049cb897c728fb5e848d33e4a092d52240af835ca7ba823",
+   "size": [
+    500,
+    650
+   ],
+   "words": [
+    {
+     "id": 0,
+     "line": 0,
+     "text": "Jackson-Washington",
+     "box": [
+      21,
+      25,
+      254,
+      43
+     ],
+     "occluded": false
+    },
+    {
+     "id": 1,
+     "line": 1,
+     "text": "6640",
+     "box": [
+      23,
+      45,
+      70,
+      59
+     ],
+     "occluded": false
+    },
+    {
+     "id": 2,
+     "line": 1,
+     "text": "Ortiz",
+     "box": [
+      86,
+      45,
+      148,
+      59
+     ],
+     "occluded": false
+    },
+    {
+     "id": 3,
+     "line": 1,
+     "text": "Cove,",
+     "box": [
+      164,
+      46,
+      223,
+      62
+     ],
+     "occluded": false
+    },
+    {
+     "id": 4,
+     "line": 1,
+     "text": "Markmouth,",
+     "box": [
+      241,
+      45,
+      366,
+      62
+     ],
+     "occluded": false
+    },
+    {
+     "id": 5,
+     "line": 1,
+     "text": "PW",
+     "box": [
+      386,
+      46,
+      410,
+      59
+     ],
+     "occluded": false
+    },
+    {
+     "id": 6,
+     "line": 2,
+     "text": "69940",
+     "box": [
+      23,
+      65,
+      83,
+      79
+     ],
+     "occluded": false
+    },
+    {
+     "id": 7,
+     "line": 3,
+     "text": "Transaction",
+     "box": [
+      21,
+      95,
+      162,
+      109
+     ],
+     "occluded": false
+    },
+    {
+     "id": 8,
+     "line": 3,
+     "text": "ID:",
+     "box": [
+      178,
+      96,
+      211,
+      109
+     ],
+     "occluded": false
+    },
+    {
+     "id": 9,
+     "line": 3,
+     "text": "8F88C299",
+     "box": [
+      230,
+      95,
+      331,
+      109
+     ],
+     "occluded": false
+    },
+    {
+     "id": 10,
+     "line": 4,
+     "text": "Date:",
+     "box": [
+      21,
+      116,
+      81,
+      129
+     ],
+     "occluded": false
+    },
+    {
+     "id": 11,
+     "line": 4,
+     "text": "2025-02-16",
+     "box": [
+      99,
+      115,
+      227,
+      129
+     ],
+     "occluded": false
+    },
+    {
+     "id": 12,
+     "line": 4,
+     "text": "11:25:12",
+     "box": [
+      243,
+      115,
+      343,
+      129
+     ],
+     "occluded": false
+    },
+    {
+     "id": 13,
+     "line": 5,
+     "text": "Item",
+     "box": [
+      22,
+      156,
+      72,
+      169
+     ],
+     "occluded": false
+    },
+    {
+     "id": 14,
+     "line": 5,
+     "text": "Qty",
+     "box": [
+      294,
+      156,
+      332,
+      173
+     ],
+     "occluded": false
+    },
+    {
+     "id": 15,
+     "line": 5,
+     "text": "Price",
+     "box": [
+      412,
+      155,
+      474,
+      169
+     ],
+     "occluded": false
+    },
+    {
+     "id": 16,
+     "line": 6,
+     "text": "Strategy",
+     "box": [
+      22,
+      176,
+      124,
+      193
+     ],
+     "occluded": false
+    },
+    {
+     "id": 17,
+     "line": 6,
+     "text": "Accessory",
+     "box": [
+      137,
+      176,
+      254,
+      193
+     ],
+     "occluded": false
+    },
+    {
+     "id": 18,
+     "line": 6,
+     "text": "1",
+     "box": [
+      321,
+      175,
+      330,
+      189
+     ],
+     "occluded": false
+    },
+    {
+     "id": 19,
+     "line": 6,
+     "text": "$",
+     "box": [
+      347,
+      174,
+      356,
+      191
+     ],
+     "occluded": false
+    },
+    {
+     "id": 20,
+     "line": 6,
+     "text": "43.31",
+     "box": [
+      386,
+      175,
+      447,
+      189
+     ],
+     "occluded": false
+    },
+    {
+     "id": 21,
+     "line": 6,
+     "text": "$",
+     "box": [
+      464,
+      174,
+      473,
+      191
+     ],
+     "occluded": false
+    },
+    {
+     "id": 22,
+     "line": 7,
+     "text": "Conference",
+     "box": [
+      21,
+      200,
+      149,
+      214
+     ],
+     "occluded": false
+    },
+    {
+     "id": 23,
+     "line": 7,
+     "text": "Product",
+     "box": [
+      165,
+      200,
+      253,
+      214
+     ],
+     "occluded": false
+    },
+    {
+     "id": 24,
+     "line": 7,
+     "text": "1",
+     "box": [
+      321,
+      200,
+      330,
+      214
+     ],
+     "occluded": false
+    },
+    {
+     "id": 25,
+     "line": 7,
+     "text": "$",
+     "box": [
+      347,
+      199,
+      356,
+      216
+     ],
+     "occluded": false
+    },
+    {
+     "id": 26,
+     "line": 7,
+     "text": "48.40",
+     "box": [
+      386,
+      200,
+      447,
+      214
+     ],
+     "occluded": false
+    },
+    {
+     "id": 27,
+     "line": 7,
+     "text": "$",
+     "box": [
+      464,
+      199,
+      473,
+      216
+     ],
+     "occluded": false
+    },
+    {
+     "id": 28,
+     "line": 8,
+     "text": "Scientist",
+     "box": [
+      22,
+      225,
+      136,
+      239
+     ],
+     "occluded": false
+    },
+    {
+     "id": 29,
+     "line": 8,
+     "text": "Item",
+     "box": [
+      152,
+      226,
+      202,
+      239
+     ],
+     "occluded": false
+    },
+    {
+     "id": 30,
+     "line": 8,
+     "text": "3",
+     "box": [
+      321,
+      225,
+      330,
+      239
+     ],
+     "occluded": false
+    },
+    {
+     "id": 31,
+     "line": 8,
+     "text": "$",
+     "box": [
+      347,
+      224,
+      356,
+      241
+     ],
+     "occluded": false
+    },
+    {
+     "id": 32,
+     "line": 8,
+     "text": "48.07",
+     "box": [
+      386,
+      225,
+      447,
+      239
+     ],
+     "occluded": false
+    },
+    {
+     "id": 33,
+     "line": 8,
+     "text": "$",
+     "box": [
+      464,
+      224,
+      473,
+      241
+     ],
+     "occluded": false
+    },
+    {
+     "id": 34,
+     "line": 9,
+     "text": "Situation",
+     "box": [
+      22,
+      250,
+      136,
+      264
+     ],
+     "occluded": false
+    },
+    {
+     "id": 35,
+     "line": 9,
+     "text": "Item",
+     "box": [
+      152,
+      251,
+      202,
+      264
+     ],
+     "occluded": false
+    },
+    {
+     "id": 36,
+     "line": 9,
+     "text": "3",
+     "box": [
+      321,
+      250,
+      330,
+      264
+     ],
+     "occluded": false
+    },
+    {
+     "id": 37,
+     "line": 9,
+     "text": "$",
+     "box": [
+      347,
+      249,
+      356,
+      266
+     ],
+     "occluded": false
+    },
+    {
+     "id": 38,
+     "line": 9,
+     "text": "23.87",
+     "box": [
+      385,
+      250,
+      447,
+      264
+     ],
+     "occluded": false
+    },
+    {
+     "id": 39,
+     "line": 9,
+     "text": "$",
+     "box": [
+      464,
+      249,
+      473,
+      266
+     ],
+     "occluded": false
+    },
+    {
+     "id": 40,
+     "line": 10,
+     "text": "Life",
+     "box": [
+      21,
+      275,
+      71,
+      289
+     ],
+     "occluded": false
+    },
+    {
+     "id": 41,
+     "line": 10,
+     "text": "Accessory",
+     "box": [
+      85,
+      276,
+      202,
+      293
+     ],
+     "occluded": false
+    },
+    {
+     "id": 42,
+     "line": 10,
+     "text": "4",
+     "box": [
+      321,
+      275,
+      330,
+      289
+     ],
+     "occluded": false
+    },
+    {
+     "id": 43,
+     "line": 10,
+     "text": "$",
+     "box": [
+      347,
+      274,
+      356,
+      291
+     ],
+     "occluded": false
+    },
+    {
+     "id": 44,
+     "line": 10,
+     "text": "48.04",
+     "box": [
+      386,
+      275,
+      447,
+      289
+     ],
+     "occluded": false
+    },
+    {
+     "id": 45,
+     "line": 10,
+     "text": "$",
+     "box": [
+      464,
+      274,
+      473,
+      291
+     ],
+     "occluded": false
+    },
+    {
+     "id": 46,
+     "line": 11,
+     "text": "Music",
+     "box": [
+      20,
+      300,
+      84,
+      314
+     ],
+     "occluded": false
+    },
+    {
+     "id": 47,
+     "line": 11,
+     "text": "Accessory",
+     "box": [
+      98,
+      301,
+      215,
+      318
+     ],
+     "occluded": false
+    },
+    {
+     "id": 48,
+     "line": 11,
+     "text": "1",
+     "box": [
+      321,
+      300,
+      330,
+      314
+     ],
+     "occluded": false
+    },
+    {
+     "id": 49,
+     "line": 11,
+     "text": "$",
+     "box": [
+      347,
+      299,
+      356,
+      316
+     ],
+     "occluded": false
+    },
+    {
+     "id": 50,
+     "line": 11,
+     "text": "24.45",
+     "box": [
+      385,
+      300,
+      447,
+      314
+     ],
+     "occluded": false
+    },
+    {
+     "id": 51,
+     "line": 11,
+     "text": "$",
+     "box": [
+      464,
+      299,
+      473,
+      316
+     ],
+     "occluded": false
+    },
+    {
+     "id": 52,
+     "line": 12,
+     "text": "Subtotal:",
+     "box": [
+      199,
+      335,
+      310,
+      349
+     ],
+     "occluded": false
+    },
+    {
+     "id": 53,
+     "line": 12,
+     "text": "$524.14",
+     "box": [
+      381,
+      334,
+      468,
+      351
+     ],
+     "occluded": false
+    },
+    {
+     "id": 54,
+     "line": 13,
+     "text": "GST",
+     "box": [
+      198,
+      356,
+      235,
+      369
+     ],
+     "occluded": false
+    },
+    {
+     "id": 55,
+     "line": 13,
+     "text": "(5%):",
+     "box": [
+      255,
+      355,
+      310,
+      372
+     ],
+     "occluded": false
+    },
+    {
+     "id": 56,
+     "line": 13,
+     "text": "$26.21",
+     "box": [
+      394,
+      354,
+      468,
+      371
+     ],
+     "occluded": false
+    },
+    {
+     "id": 57,
+     "line": 14,
+     "text": "PST",
+     "box": [
+      199,
+      376,
+      235,
+      389
+     ],
+     "occluded": false
+    },
+    {
+     "id": 58,
+     "line": 14,
+     "text": "(7%):",
+     "box": [
+      255,
+      375,
+      310,
+      392
+     ],
+     "occluded": false
+    },
+    {
+     "id": 59,
+     "line": 14,
+     "text": "$36.69",
+     "box": [
+      394,
+      374,
+      469,
+      391
+     ],
+     "occluded": false
+    },
+    {
+     "id": 60,
+     "line": 15,
+     "text": "Total:",
+     "box": [
+      237,
+      395,
+      310,
+      409
+     ],
+     "occluded": false
+    },
+    {
+     "id": 61,
+     "line": 15,
+     "text": "$587.04",
+     "box": [
+      381,
+      394,
+      468,
+      411
+     ],
+     "occluded": false
+    },
+    {
+     "id": 62,
+     "line": 16,
+     "text": "Payment:",
+     "box": [
+      22,
+      436,
+      120,
+      453
+     ],
+     "occluded": false
+    },
+    {
+     "id": 63,
+     "line": 16,
+     "text": "Gift",
+     "box": [
+      138,
+      435,
+      188,
+      449
+     ],
+     "occluded": false
+    },
+    {
+     "id": 64,
+     "line": 16,
+     "text": "Card",
+     "box": [
+      203,
+      435,
+      254,
+      449
+     ],
+     "occluded": false
+    },
+    {
+     "id": 65,
+     "line": 16,
+     "text": "(****3486)",
+     "box": [
+      273,
+      435,
+      391,
+      452
+     ],
+     "occluded": false
+    },
+    {
+     "id": 66,
+     "line": 17,
+     "text": "Have",
+     "box": [
+      21,
+      456,
+      71,
+      469
+     ],
+     "occluded": false
+    },
+    {
+     "id": 67,
+     "line": 17,
+     "text": "a",
+     "box": [
+      86,
+      459,
+      97,
+      469
+     ],
+     "occluded": false
+    },
+    {
+     "id": 68,
+     "line": 17,
+     "text": "great",
+     "box": [
+      112,
+      456,
+      175,
+      473
+     ],
+     "occluded": false
+    },
+    {
+     "id": 69,
+     "line": 17,
+     "text": "day!",
+     "box": [
+      190,
+      455,
+      236,
+      473
+     ],
+     "occluded": false
+    }
+   ],
+   "ignore": []
+  }
+ }
+}

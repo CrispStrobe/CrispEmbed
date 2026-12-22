@@ -1,0 +1,331 @@
+{
+ "schema": "crispembed.qwen3vl-attribution.v1",
+ "model": "Qwen3-VL-2B-Instruct",
+ "fixture": "fox.png",
+ "run": 50777316035,
+ "limit": 0.999,
+ "metric": "worst-row cosine",
+ "stage_order": [
+  "vis_layer_0",
+  "vis_layer_1",
+  "vis_layer_2",
+  "vis_layer_3",
+  "vis_layer_4",
+  "vis_layer_5",
+  "vis_layer_6",
+  "vis_layer_7",
+  "vis_layer_8",
+  "vis_layer_9",
+  "vis_layer_10",
+  "vis_layer_11",
+  "vis_layer_12",
+  "vis_layer_13",
+  "vis_layer_14",
+  "vis_layer_15",
+  "vis_layer_16",
+  "vis_layer_17",
+  "vis_layer_18",
+  "vis_layer_19",
+  "vis_layer_20",
+  "vis_layer_21",
+  "vis_layer_22",
+  "vis_layer_23",
+  "vis_merger_output",
+  "llm_embed",
+  "llm_layer_0",
+  "llm_post_ds_0",
+  "llm_layer_1",
+  "llm_post_ds_1",
+  "llm_layer_2",
+  "llm_post_ds_2",
+  "llm_layer_3",
+  "llm_layer_4",
+  "llm_layer_5",
+  "llm_layer_6",
+  "llm_layer_7",
+  "llm_layer_8",
+  "llm_layer_9",
+  "llm_layer_10",
+  "llm_layer_11",
+  "llm_layer_12",
+  "llm_layer_13",
+  "llm_layer_14",
+  "llm_layer_15",
+  "llm_layer_16",
+  "llm_layer_17",
+  "llm_layer_18",
+  "llm_layer_19",
+  "llm_layer_20",
+  "llm_layer_21",
+  "llm_layer_22",
+  "llm_layer_23",
+  "llm_layer_24",
+  "llm_layer_25",
+  "llm_layer_26",
+  "llm_layer_27",
+  "last_logits"
+ ],
+ "vision_same_in_q8_and_q4": {
+  "plain": true,
+  "pos": true,
+  "ds": true,
+  "tower": true,
+  "vision": true,
+  "embed": true,
+  "both": true
+ },
+ "position": {
+  "restored_bytes": 6930432,
+  "loss": {
+   "vis_layer_0": {
+    "f16": 0.0,
+    "q8_0": 0.000145,
+    "q8_0-pos": 6.9e-05,
+    "q8_0-tower": 0.0
+   },
+   "vis_layer_3": {
+    "f16": 0.0,
+    "q8_0": 0.001109,
+    "q8_0-pos": 0.000338,
+    "q8_0-tower": 0.0
+   },
+   "vis_layer_9": {
+    "f16": 1e-06,
+    "q8_0": 0.009321,
+    "q8_0-pos": 0.000692,
+    "q8_0-tower": 1e-06
+   },
+   "vis_layer_10": {
+    "f16": 1.1e-05,
+    "q8_0": 0.563956,
+    "q8_0-pos": 0.025601,
+    "q8_0-tower": 1.1e-05
+   },
+   "vis_layer_17": {
+    "f16": 0.001177,
+    "q8_0": 0.335541,
+    "q8_0-pos": 0.179033,
+    "q8_0-tower": 0.001177
+   },
+   "vis_layer_19": {
+    "f16": 0.003717,
+    "q8_0": 0.571275,
+    "q8_0-pos": 0.565595,
+    "q8_0-tower": 0.003717
+   },
+   "vis_layer_22": {
+    "f16": 0.011187,
+    "q8_0": 0.601909,
+    "q8_0-pos": 0.606589,
+    "q8_0-tower": 0.011187
+   },
+   "vis_merger_output": {
+    "f16": 0.000112,
+    "q8_0": 0.059169,
+    "q8_0-pos": 0.046687,
+    "q8_0-tower": 0.000112
+   }
+  },
+  "first_below_limit": {
+   "f16": "vis_layer_17",
+   "q8_0": "vis_layer_3",
+   "q8_0-pos": "vis_layer_10",
+   "q8_0-tower": "vis_layer_17"
+  },
+  "merger_rows_below_limit": {
+   "f16": 0,
+   "q8_0": 44,
+   "q8_0-pos": 34,
+   "q8_0-tower": 0
+  }
+ },
+ "block_growth": {
+  "f16": [
+   {
+    "before": "vis_layer_9",
+    "after": "vis_layer_10",
+    "ratio": 11.0,
+    "loss": [
+     1e-06,
+     1.1e-05
+    ]
+   },
+   {
+    "before": "vis_layer_14",
+    "after": "vis_layer_15",
+    "ratio": 4.7,
+    "loss": [
+     5.2e-05,
+     0.000243
+    ]
+   },
+   {
+    "before": "vis_layer_11",
+    "after": "vis_layer_12",
+    "ratio": 4.5,
+    "loss": [
+     2e-06,
+     9e-06
+    ]
+   }
+  ],
+  "q8_0": [
+   {
+    "before": "vis_layer_9",
+    "after": "vis_layer_10",
+    "ratio": 60.5,
+    "loss": [
+     0.009321,
+     0.563956
+    ]
+   },
+   {
+    "before": "vis_layer_0",
+    "after": "vis_layer_1",
+    "ratio": 3.1,
+    "loss": [
+     0.000145,
+     0.000455
+    ]
+   },
+   {
+    "before": "vis_layer_8",
+    "after": "vis_layer_9",
+    "ratio": 3.1,
+    "loss": [
+     0.002981,
+     0.009321
+    ]
+   }
+  ],
+  "q8_0-pos": [
+   {
+    "before": "vis_layer_9",
+    "after": "vis_layer_10",
+    "ratio": 37.0,
+    "loss": [
+     0.000692,
+     0.025601
+    ]
+   },
+   {
+    "before": "vis_layer_0",
+    "after": "vis_layer_1",
+    "ratio": 3.5,
+    "loss": [
+     6.9e-05,
+     0.000243
+    ]
+   },
+   {
+    "before": "vis_layer_17",
+    "after": "vis_layer_18",
+    "ratio": 2.5,
+    "loss": [
+     0.179033,
+     0.451296
+    ]
+   }
+  ]
+ },
+ "merger": {
+  "weights_same_type_everywhere": true,
+  "equals_f16_when_tower_restored": true
+ },
+ "deepstack": {
+  "q8_0": {
+   "first_change_from_plain": "llm_post_ds_0",
+   "first_change_with_clean_tower": "llm_post_ds_0",
+   "logits_with_clean_tower": [
+    0.997322,
+    0.997028
+   ],
+   "tokens_changed": false
+  },
+  "q4_k": {
+   "first_change_from_plain": "llm_post_ds_0",
+   "first_change_with_clean_tower": "llm_post_ds_0",
+   "logits_with_clean_tower": [
+    0.827431,
+    0.836191
+   ],
+   "tokens_changed": false
+  }
+ },
+ "decoder": {
+  "q8_0": {
+   "input_equals_f16": true,
+   "first_below_limit": "llm_layer_7",
+   "layer_0": 0.999313,
+   "last_logits": 0.997028,
+   "last_logits_with_f32_embedding": 0.998268,
+   "exact_tokens": true
+  },
+  "q4_k": {
+   "input_equals_f16": true,
+   "first_below_limit": "llm_layer_0",
+   "layer_0": 0.979715,
+   "last_logits": 0.836191,
+   "last_logits_with_f32_embedding": 0.821534,
+   "exact_tokens": false
+  }
+ },
+ "kv": {
+  "prefill_reads_graph_tensors": "src/qwen2vl_ocr.cpp builds prefill attention from K and V in the graph. The cache receives copies.",
+  "taps_identical_with_and_without_cache_writes": true,
+  "can_affect_first_token": false,
+  "later_tokens_measured": false
+ },
+ "preamble": {
+  "arms": [
+   "q4_k",
+   "q4_k-both",
+   "q4_k-ds",
+   "q4_k-embed",
+   "q4_k-tower",
+   "q4_k-vision"
+  ],
+  "ids": [
+   2124,
+   3308,
+   11,
+   1588,
+   374,
+   279,
+   1467,
+   498,
+   3897,
+   1447
+  ],
+  "same_ids_everywhere": true,
+  "suffix_equals_reference": true,
+  "first_choice": [
+   785,
+   2124
+  ],
+  "q4_exact_arms": [
+   "q4_k-pos"
+  ],
+  "logits_cosine": {
+   "q4_k": 0.818595,
+   "q4_k-both": 0.821534,
+   "q4_k-ds": 0.818946,
+   "q4_k-embed": 0.823401,
+   "q4_k-pos": 0.832618,
+   "q4_k-tower": 0.827431,
+   "q4_k-vision": 0.836191
+  }
+ },
+ "missing": {
+  "reference_taps_never_compared": [
+   "llm_final_norm"
+  ],
+  "reference_taps_never_captured": [
+   "patch embedding before position",
+   "learned position",
+   "vis_layer_10 attention and FFN",
+   "DeepStack merger outputs",
+   "logits after the first generated token"
+  ]
+ }
+}
