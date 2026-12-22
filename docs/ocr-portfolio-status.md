@@ -353,7 +353,13 @@ BPE data. All 625 tensor shapes matched the pinned upstream inventory.
 | Q8_0 | 0.994444 | 0.995014 | 0 |
 | Q4_K | 0.994444 | 0.776086 | 1 |
 
-Q4_K missed its threshold despite the strong merger result. Real page
+The worst logit errors were 0.5046, 1.5025 and 12.6989 respectively.
+None clears the strict 0.002 absolute diagnostic. All three lowest
+cosines came from the long holdout. Q4_K missed 0.94 on every case.
+Only 196 tensor types differ between Q8_0 and Q4_K, the four attention
+and three feed-forward projections in each of 28 decoder blocks.
+The inventories and merger scores narrow the next comparison to those
+groups. They do not identify a single responsible tensor. Real page
 accuracy remains open.
 
 The `firered-ocr` alias now selects the [verified Q8_0 conversion](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/fa262802ee549d598838a76f3f029906977b0404).

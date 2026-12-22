@@ -82,6 +82,18 @@ class Precision(unittest.TestCase):
             self.assertFalse(any(r["reference_choice_changes"] for r in cases))
             self.assertEqual(sum(len(r["changed"]) for r in cases), int(kind == "q4_k"))
 
+    def test_quantized_panel_changes_only_decoder_projection_types(self):
+        folder = Path(__file__).resolve().parents[1] / hosted.LANE / "position"
+        q8, q4 = (json.loads((folder / f"{q}-inventory.json").read_text(encoding="utf-8"))
+                  for q in ("q8_0", "q4_k"))
+        self.assertEqual(set(q8), set(q4))
+        projections = ("attn_k", "attn_o", "attn_q", "attn_v", "ffn_down", "ffn_gate", "ffn_up")
+        changed = {f"l.blk.{i}.{p}.weight" for i in range(28) for p in projections}
+        self.assertEqual({name for name in q8 if q8[name] != q4[name]}, changed)
+        for name in changed:
+            self.assertEqual((q8[name][0], q4[name][0]), ("Q8_0", "Q4_K"))
+            self.assertEqual(q8[name][1], q4[name][1])
+
     def test_incomplete_inventory(self):
         with self.assertRaisesRegex(ValueError, "source tensor set"):
             precision.expected_shapes({})
