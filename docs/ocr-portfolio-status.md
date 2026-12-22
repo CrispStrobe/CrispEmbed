@@ -1,5 +1,11 @@
 # OCR CPU audit, 22 December 2026
 
+Heron file and RGB inputs now return coordinates in original page pixels.
+Earlier builds scaled them twice on non-640 images, which could misplace
+table and formula crops. The [47-page study](../tests/results/ocr-portfolio/dbnet/20261222/layout/README.md)
+separates the original measurements from the post hoc correction.
+Fresh model verification is pending.
+
 The [29-page DBNet CLI comparison](../tests/results/ocr-portfolio/dbnet/20261222/FOLLOWUP.md)
 found fewer edits on 17 pages, ties on ten and more edits on two with
 `CRISPEMBED_OCR_DET_SCORE_UNDILATED=1`. Leave it unset for normal use. It can add fragments and

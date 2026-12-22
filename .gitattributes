@@ -96,5 +96,6 @@ tests/results/ocr-phone-photo/camera-8021/** -text -whitespace
 tests/results/ocr-phone-photo/** -text -whitespace
 
 # Hosted OCR receipts pin the exact bytes of source and output files.
+docs/ocr-gold-corpus-v1.json text eol=lf
 tests/results/ocr-portfolio/dbnet/20261222/** text eol=lf
 tests/results/ocr-portfolio/qwen3vl/20261222/** text eol=lf

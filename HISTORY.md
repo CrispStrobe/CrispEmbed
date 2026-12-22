@@ -1,5 +1,15 @@
 ## OCR evidence through 22 December 2026
 
+### Heron layout coordinates
+
+A [47-page CPU capture](tests/results/ocr-portfolio/dbnet/20261222/layout/README.md)
+showed that the Heron RGB wrapper scaled page coordinates twice. Commit
+`c7beb95f6` removed the second transform for RGB and file input. D-FINE
+has a separate path. Applying the inverse transform to the old capture
+increased on-page regions from 278 to 732 of 762. This post hoc check
+leaves the [registered result](tests/results/ocr-portfolio/dbnet/20261222/layout/SUMMARY.md)
+unchanged. The reading-order rule remains experimental.
+
 ### FireRed-OCR Q8_0 publication
 
 Published the [tokenizer-equipped Q8_0 file](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/fa262802ee549d598838a76f3f029906977b0404)
