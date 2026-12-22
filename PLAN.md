@@ -30,9 +30,9 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| FIX-01 | Active | `audit/ocr-firered-20261222` at `ada385480` | `models/convert-firered-ocr-to-gguf.py` and FireRed CLI prompt tests, `tests/results/ocr-portfolio/firered/20261222/` | Private Kaggle CPU, started 11:51 UTC | 2026-12-22 11:52 UTC. Local b585bf61a. Check CLI outputs and isolate temporary files for concurrent conversions. |
-| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet crop labels and matcher tests, `tests/results/ocr-portfolio/dbnet/20261222/` | Private Kaggle CPU preparation while CI is queued | 2026-12-22 11:52 UTC. Local 3cec1d32a. Capture missing probability maps, rejected boxes and fixed-recognizer edits. |
-| QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B vision precision analysis and tests, `tests/results/ocr-portfolio/qwen3vl/20261222/` | Partial Colab run, released | 2026-12-22 11:52 UTC. Local 42b7e817b. Fix page decoder NameError and reject incomplete logs. Retry missing page controls after 105 short-fixture comparisons. |
+| FIX-01 | Active | `audit/ocr-firered-20261222` at `ada385480` | FireRed converter, CLI tests and INT-01 FireRed-only decode default in `src/qwen2vl_ocr.cpp` | Private Kaggle CPU verification | 2026-12-22 12:37 UTC. Local b6c7e3593. Check default table generation, override, EOS and sibling isolation. |
+| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Private Kaggle CPU verification | 2026-12-22 12:37 UTC. Local 63d4ff5f1. Compare decoded edits and false positives with undilated scoring, default off. |
+| QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B simulation and replay tests | Partial Colab run, released | 2026-12-22 12:37 UTC. Local 264345b23. Complete missing page rows with pinned controls and verify merged coverage. |
 | MIN-2604 | Conditional, unstarted | `feat/mineru2604-decoder-attribution-20261219`, verify base | `docs/qwen2vl-q4k-recipes.md` and new `tests/results/qwen2vl-q4k/` receipts | Respect existing reservation | Confirm ownership before dispatch |
 
 At a checkpoint update only your claim. Move finished evidence to HISTORY,
