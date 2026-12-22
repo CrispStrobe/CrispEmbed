@@ -32,14 +32,48 @@ index labels. Both upstream and native detectors called regions on
 `fr-table-tableau-france-2` and `en-table-cakchiquels-13` document
 indexes and emitted no table there.
 
+## Decoder attribution on three pages
+
+The [stage measurements](stages.json) use native CHW input for both
+Transformers on CUDA and the C++ F32 model on CPU. Compare by proposal
+index, irrespective of query order. Each of the 12 runs shared 300 of
+300 proposals. Peak absolute errors stayed below 0.00005 for proposal
+logits, initial queries and initial reference points after sigmoid.
+
+The [upstream decoder](https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/models/rt_detr_v2/modeling_rt_detr_v2.py)
+receives unmasked features. The C++ baseline also masks the features
+passed to cross-attention. Restoring those features after proposal
+projection gave the following results. Layers use zero-based indices.
+
+| Scan | Baseline memory cosine | Restored memory cosine | Restored layer 1 hidden cosine | Layer 1 peak box error |
+|---|---:|---:|---:|---:|
+| en-2col-eb1911-v25-5 | 0.845800 | 1.000000 | 0.999998 | 0.516903 |
+| en-2col-eb1911-v04-246 | 0.829023 | 1.000000 | 1.000000 | 0.516666 |
+| en-table-climatic-26 | 0.958223 | 1.000000 | 1.000000 | 0.416065 |
+
+Injecting upstream projected features alone or together with raw memory
+left the large box errors. The last hidden cosine after restoration ranged
+from 0.955712 to 0.989414. Global cosine can hide large local box errors.
+
+The [weight audit](audit_weights.py) matched 168 GGUF decoder tensors
+exactly by name and value after transposing matrices and packing QKV.
+It covers all six decoder blocks and their refinement heads. Run it with
+the pinned F32 GGUF and upstream `model.safetensors` as positional arguments.
+It needs gguf, numpy and safetensors. The two hashes are checked first.
+
+Run `python stage_report.py` offline to verify completeness and display
+cosines. To reproduce, run `python stage_report.py --bundle`, then
+`colab run --gpu T4 --timeout 300 heron-stage.py > stage.log` and
+`python stage_report.py stage.log`. The probe instruments a temporary
+checkout and retains only scalar comparisons.
+
 ## What remains
 
 The upstream processor can return multiple classes per query. Selecting
 only the best class on the same native pixels removes 103 predictions
 from the Transformers result. Matching this choice still leaves 98 C++
-and 68 Transformers predictions unmatched. Compare encoder proposals,
-query order, decoder reference points and class logits on identical input
-before changing postprocessing. Measure duplicate regions and effects on
+and 68 Transformers predictions unmatched. Resolve the layer 1 box refinement
+difference before changing postprocessing. Measure duplicate regions and effects on
 routed crops separately.
 
 ## Reproduce

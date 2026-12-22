@@ -54,6 +54,28 @@ class Heron(unittest.TestCase):
             stats = results["totals"][pair]
             self.assertEqual(tuple(stats[k] for k in ("left", "right", "matched")), counts)
 
+    def test_decoder_probe(self):
+        import stage_report
+        compile(stage_report.bundle(), "heron-stage.py", "exec")
+        rows = json.loads((compare.HERE / "stages.json").read_text(encoding="utf-8"))
+        index = stage_report.check(rows)
+        for page in stage_report.PAGES:
+            for mode in stage_report.MODES:
+                row = index[page, mode]
+                self.assertEqual(row["shared"], 300)
+                self.assertLess(row["metrics"]["ref_points"]["peak"], .00005)
+            native = index[page, "native"]["metrics"]
+            fixed = index[page, "unmasked"]["metrics"]
+            self.assertLess(native["raw_memory"]["cos"], .96)
+            self.assertGreater(fixed["raw_memory"]["cos"], .999999)
+            self.assertGreater(fixed["dec_1"]["cos"], .99999)
+            self.assertGreater(fixed["ref_1"]["peak"], .4)
+        with self.assertRaises(ValueError):
+            stage_report.check(rows[:-1])
+        rows[-1]["metrics"]["raw_memory"]["peak"] = 1
+        with self.assertRaises(ValueError):
+            stage_report.check(rows)
+
     def test_reject_stale_or_partial(self):
         for key in ("name", "sha256"):
             data = copy.deepcopy(load())

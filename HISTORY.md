@@ -7,6 +7,14 @@ tested 3,008 next-token positions. Q8 feed-forward projections recovered
 five exact sequences but missed the Q4_K cosine gate once. Q8 attention
 alone missed 325 positions. Both trial files remain unpublished.
 
+### Heron decoder attribution
+
+The [three-page stage comparison](tests/results/ocr-portfolio/dbnet/20261222/heron-reference/README.md#decoder-attribution-on-three-pages)
+matched all 300 selected proposals per page. Restoring unmasked
+cross-attention memory recovered the first two hidden layers, but box
+refinement still differed by up to 0.517. All 168 audited decoder tensors
+matched the upstream weights exactly.
+
 ### Heron layout coordinates
 
 A [47-page CPU capture](tests/results/ocr-portfolio/dbnet/20261222/layout/README.md)
