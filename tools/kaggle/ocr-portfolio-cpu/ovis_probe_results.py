@@ -60,7 +60,11 @@ VISION_BUDGET = re.compile(
     r"calibrated=([01]) self_max_abs=(\S+) max_ratio=(\S+)$")
 
 
-def parse_vision(log):
+FIELDS = ("norm1", "qkv", "pooled", "attention", "residual", "norm2", "up", "activation", "down")
+REPLACEMENTS = tuple(field for field in FIELDS if field != "residual")
+
+
+def parse_vision(log, *, block=False):
     counts = re.findall(r"^ROW_CHECK (\d+) (\d+) (\d+) (\S+) (\d+) (\S+)$", log, re.M)
     if len(counts) != 1 or counts[0][:2] != ("3657", "126"):
         raise ValueError("Unexpected paper row split")
@@ -72,10 +76,17 @@ def parse_vision(log):
             raise ValueError("Invalid input row measurements")
         groups[kind] = dict(rows=size, different=n, max_abs=peak)
     decoder = {"decoder.inputs_embeds", "decoder.norm", *(f"decoder.layer.{i}" for i in range(24))}
-    expected = {(tag, stage) for tag in ("visual", "text", "native") for stage in decoder}
-    for start in (0, 6, 11, 12):
+    if block:
+        probes = {f"vision.probe.11.{field}" for field in FIELDS}
+        expected = {(tag, stage) for tag in ("block11", "isolated", *REPLACEMENTS)
+                    for stage in decoder | probes | {"vision.layer.11", "vision.merger"}}
+        expected.update(("native", stage) for stage in decoder)
+    else:
+        expected = {(tag, stage) for tag in ("visual", "text", "native") for stage in decoder}
+    for start in (0,) if block else (0, 6, 11, 12):
         vision = {"vision.merger", *(f"vision.layer.{i}" for i in range(start, 12))}
-        expected.update((f"block{start}", stage) for stage in decoder | vision)
+        if not block:
+            expected.update((f"block{start}", stage) for stage in decoder | vision)
         if start == 0:
             expected.update(("native", stage) for stage in vision | {"vision.embedded"})
     records = {}
@@ -101,8 +112,18 @@ def parse_vision(log):
         records[key] = (*key, status, *metrics, strict, calibrated, variation, ratio)
     if set(records) != expected:
         raise ValueError(f"Missing vision controls: {expected - records.keys()}")
-    for tag, peak in (("native", max(float(max_image), float(max_text))),
-                      ("visual", float(max_text)), ("text", float(max_image))):
+    peaks = {"native": max(float(max_image), float(max_text))}
+    if block:
+        if float(records["isolated", "vision.layer.11"][5]) != 0:
+            raise ValueError("Reference residual and MLP output did not reconstruct block 11")
+        for tag in REPLACEMENTS:
+            for field in FIELDS[:FIELDS.index(tag) + 1]:
+                stage = "vision.probe.11." + field
+                if records[tag, stage][2:] != records["block11", stage][2:]:
+                    raise ValueError(f"{tag} changed a measurement before injection at {field}")
+    else:
+        peaks.update(visual=float(max_text), text=float(max_image))
+    for tag, peak in peaks.items():
         if not math.isclose(float(records[tag, "decoder.inputs_embeds"][5]), peak, rel_tol=1e-6):
             raise ValueError(f"Row substitution mismatch for {tag}")
     return list(records.values()), groups
@@ -128,7 +149,9 @@ def verify(page, norm, log):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--vision", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--vision", action="store_true")
+    mode.add_argument("--block", action="store_true")
     parser.add_argument("folder", type=Path)
     parser.add_argument("csv", type=Path)
     args = parser.parse_args()
@@ -137,8 +160,8 @@ if __name__ == "__main__":
     norm = json.loads((args.folder / "norm-report.json").read_bytes())
     verify(page, norm, log)
     columns = COLUMNS
-    if args.vision:
-        records, groups = parse_vision(log)
+    if args.vision or args.block:
+        records, groups = parse_vision(log, block=args.block)
         columns = ("replacement", *COLUMNS[3:])
         args.csv.with_suffix(".json").write_bytes((json.dumps(dict(rows=groups, norm=norm), indent=1) + "\n").encode())
     else:

@@ -8,6 +8,7 @@ import sys
 REV = "1cc35a57a2ad8cf528536bfecedee12ad1ebb601"
 DECODER_PROBES = False
 VISION_PROBES = False
+BLOCK_PROBES = False
 ROOT = Path("/tmp/ovis")
 WORK = Path("/tmp/replay")
 OUT = Path("/kaggle/working")
@@ -153,6 +154,82 @@ inline thread_local size_t audit_first_block = 0;
 """)
 
 
+def add_block_probes():
+    """Instrument the existing vision replay in its disposable Linux checkout."""
+    add_vision_probes()
+
+    def replace(path, key, value):
+        p = Path(path)
+        text = p.read_text()
+        assert text.count(key) == 1, key
+        p.write_text(text.replace(key, value))
+
+    bake = "tools/ci-heavy/ovis_markdown_compare.py"
+    insert(bake, '        tap(language.norm.register_forward_hook(output("decoder.norm")))', """
+        last = vision.blocks[11]
+        for field, part in (("norm1", last.norm1), ("qkv", last.attn.qkv),
+                            ("attention", last.attn), ("norm2", last.norm2),
+                            ("up", last.mlp.linear_fc1), ("activation", last.mlp.act_fn),
+                            ("down", last.mlp.linear_fc2)):
+            tap(part.register_forward_hook(output("vision.probe.11." + field)))
+        def before(field):
+            return lambda module, args: record("vision.probe.11." + field, args[0])
+        tap(last.attn.proj.register_forward_pre_hook(before("pooled")))
+        tap(last.norm2.register_forward_pre_hook(before("residual")))
+""")
+    replace(bake, "if len(arrays) != 40:", "if len(arrays) != 49:")
+    header = "src/qwen35_vision.h"
+    insert(header, "#include <vector>", "#include <functional>")
+    insert(header, "inline thread_local size_t audit_first_block = 0;",
+           "inline thread_local std::function<bool(const char *, std::vector<float> &)> audit_tap;")
+    vision = "src/qwen35_vision.cpp"
+    insert(vision, "        if (layer_index < audit_first_block) continue;", """
+        const auto tap = [&](const char * name, std::vector<float> & values) {
+            return layer_index != 11 || !audit_tap || audit_tap(name, values);
+        };
+""")
+    for field, next_op in (("norm1", "qkv"), ("norm2", "up")):
+        key = f"            !linear(layer.{next_op}, layer.{next_op}_bias, normalized, width, tokens, threads, projected))"
+        replace(vision, key, f'            !tap("{field}", normalized) ||\n' + key)
+    replace(vision, "        const auto pooled = attention(projected,",
+            '        if (!tap("qkv", projected)) return false;\n        auto pooled = attention(projected,')
+    key = "        if (!linear(layer.out, layer.out_bias, pooled, width, tokens, threads, mixed)) return false;"
+    replace(vision, key, '        if (!tap("pooled", pooled)) return false;\n' + key +
+            '\n        if (!tap("attention", mixed)) return false;')
+    key = "        if (!layer_norm(hidden, layer.norm2,"
+    replace(vision, key, '        if (!tap("residual", hidden)) return false;\n' + key)
+    key = "        for (float & x : projected)"
+    replace(vision, key, '        if (!tap("up", projected)) return false;\n' + key)
+    key = "        if (capture) probe.activation = projected;"
+    insert(vision, key, '        if (!tap("activation", projected)) return false;')
+    key = "        if (!linear(layer.down, layer.down_bias, projected, c.intermediate, tokens, threads, mixed)) return false;"
+    insert(vision, key, '        if (!tap("down", mixed)) return false;')
+    # The build also compiles a non-paper copy. Provide a no-op callback there.
+    replace(vision, "        const auto & layer = w.layers[layer_index];", """
+#ifndef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+        const auto tap = [](const char *, std::vector<float> &) { return true; };
+#endif
+        const auto & layer = w.layers[layer_index];""")
+    runtime = "src/qwen35_ocr.cpp"
+    replace(runtime, """        if (!probe("visual", visual_only) || !probe("text", text_only)) return c.fail("Row replay failed");
+        for (size_t start : {12, 11, 6, 0}) {
+            const std::string tag = "block" + std::to_string(start);""", """
+        for (const std::string tag : {"block11", "isolated", "norm1", "qkv", "pooled", "attention",
+                                      "norm2", "up", "activation", "down"}) {
+            const size_t start = 11;
+            qwen35_ocr::audit_tap = [&](const char * field, std::vector<float> & values) {
+                const std::string name = std::string("vision.probe.11.") + field;
+                const auto ref = oracle.get_f32("prefill." + name);
+                if (!ref.first || ref.second != values.size()) return false;
+                check_probe(tag, name, values);
+                if (tag == "isolated" || tag == field)
+                    std::copy_n(ref.first, values.size(), values.data());
+                return true;
+            };""")
+    insert(runtime, "            qwen35_ocr::audit_vision_input = nullptr;", "            qwen35_ocr::audit_tap = {};")
+    replace("tools/ci-heavy/ovisocr3_4k.py", "timeout=4200 if FULL", "timeout=6600 if FULL")
+
+
 def main():
     os.environ.update(CUDA_VISIBLE_DEVICES="", HF_HUB_DISABLE_XET="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
                       HF_HUB_DOWNLOAD_TIMEOUT="180", USE_TF="0", USE_FLAX="0", OMP_NUM_THREADS="4",
@@ -169,6 +246,9 @@ def main():
         h.install_build_toolchain()
         sp.check_call([sys.executable, "-m", "pip", "install", "-q", "gguf==0.19.0", "transformers==5.16.1",
                        "tokenizers==0.23.3", "rapidfuzz", "ninja"])
+    if BLOCK_PROBES:
+        assert not VISION_PROBES and not DECODER_PROBES
+        add_block_probes()
     if VISION_PROBES:
         assert not DECODER_PROBES
         add_vision_probes()

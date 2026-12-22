@@ -283,6 +283,52 @@ identify sensitivity to visual states on one page. They do not prove an
 implementation defect or a need for higher precision weights.
 
 Only the ordinary replay generated text. It matched all 1,679 IDs
-through EOS and reproduced the prior 39/40 result. Keep the existing
-thresholds and compare attention, residual and MLP outputs within vision
-block 11 on identical inputs before changing runtime arithmetic.
+through EOS and reproduced the prior 39/40 result.
+
+### Inside vision block 11
+
+The [operation replay](../tests/results/qwen35-ocr/ovisocr3-markdown-14628-block11.csv)
+starts with the original Python output of block 10. For each of nine
+operations the worker compared the native result with a Python hook
+before any replacement. The isolated run then supplied the Python
+result to the next operation. All nine comparisons passed. Replacing
+both the attention residual and the MLP output reconstructed block 11
+exactly.
+
+| Operation | Maximum error from block 10 states | Maximum error with matched operation inputs |
+|---|---:|---:|
+| First normalization | 0.00000477 | 0.00000477 |
+| Query, key and value projection | 0.00000477 | 0.00000477 |
+| Attention before output projection | 0.00001627 | 0.00001267 |
+| Attention after output projection | 0.00001526 | 0.00000393 |
+| First residual addition | 0.00001526 | 0 |
+| Second normalization | 0.00012016 | 0.00003052 |
+| MLP up projection | 0.00127792 | 0.00018311 |
+| GELU | 0.00099945 | 0.00000048 |
+| MLP down projection | 0.00512695 | 0.00073242 |
+
+The single replacements below keep every other operation native after
+the block 10 input. The first tested replacement that cleared the final
+decoder check was the attention result just before the output projection.
+This span includes rotary positions, attention scores, softmax and the
+weighted value sum. The experiment does not distinguish them.
+
+| Python replacement inside block 11 | Final decoder norm max error | Largest ratio to allowance | Result |
+|---|---:|---:|---|
+| None | 0.00353622 | 1.700 | Fail |
+| First normalization | 0.00323486 | 1.555 | Fail |
+| Query, key and value projection | 0.00250864 | 1.206 | Fail |
+| Attention before output projection | 0.00056839 | 0.204 | Pass |
+| Attention after output projection | 0.00065327 | 0.228 | Pass |
+| Second normalization | 0.00055552 | 0.250 | Pass |
+
+Each MLP replacement also passed downstream. Small differences entering
+the second normalization grow across the MLP. A large down-projection
+error alone is insufficient evidence for changing weight precision.
+
+The [unmodified baseline measurements](../tests/results/qwen35-ocr/ovisocr3-markdown-14628-block11.json)
+still show one failure at the final norm. Only that baseline generated
+text and it matched all 1,679 IDs. All 68 stages shared with the prior
+vision replay reproduced the same measurements. Adding the operation
+tensors changed the reference GGUF digest. No runtime thresholds,
+model files or defaults changed.

@@ -196,6 +196,18 @@ indicate which rows came from Python. `blockN` starts the native vision
 tower at block N with Python states. Block 12 denotes the merger alone.
 These changes apply only to the worker's temporary checkout.
 
+For the block 11 controls enable only `BLOCK_PROBES` and run
+`python ovis_probe_results.py --block FOLDER block11.csv`. The expanded
+reference includes nine additional vision tensors per Python backend.
+Each control starts from Python block 10 output. `block11` keeps native
+arithmetic throughout the block. `isolated` substitutes each Python
+result immediately after measuring the corresponding operation. Other
+labels replace one result only. `pooled` precedes the attention output
+projection and `attention` follows it. The reducer checks every stage
+through the replacement against the unmodified block and requires
+exact output reconstruction in the isolated case. `native` is the
+original full pipeline with no injected states.
+
 ### Granite full-page source comparison
 
 Run `granite_source.py` as a private CPU script separately for

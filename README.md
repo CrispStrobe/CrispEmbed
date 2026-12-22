@@ -30,7 +30,8 @@ Final normalization was the only failed check out of 40. A
 traced the discrepancy to differences already present in its inputs.
 Replacing [only the image embeddings](docs/ovisocr3-parity.md#visual-rows-and-vision-block-11)
 with Python values cleared all 25 decoder checks. Replacing only the text
-embeddings left the failure in place.
+embeddings left the failure in place. [Vision block 11 controls](docs/ovisocr3-parity.md#inside-vision-block-11)
+narrowed the discrepancy to the attention calculation on this page.
 
 The [CPU audit by model and precision](docs/ocr-portfolio-status.md)
 shows which outputs matched original Python runs, where quantization

@@ -17,14 +17,17 @@ reproduced the F16 CLI transcript with native JPEG decoding. It scored
 block 39 and test additional degraded pages before changing defaults.
 
 [OvisOCR3 at the original paper geometry](docs/ovisocr3-parity.md#full-resolution-space-paper)
-matched 1,679 IDs through EOS and 39/40 intermediate checks on four runs.
+matched 1,679 IDs through EOS and 39/40 intermediate checks on five runs.
 [Same-input RMSNorm](docs/ovisocr3-parity.md#isolating-the-last-normalization-on-22-december)
 passed every element. [Python input embeddings](docs/ovisocr3-parity.md#decoder-replay-with-python-embeddings)
 recovered 25/25 decoder checks. Higher-precision RMS sums alone left
 24/25. [Replacing only image rows](docs/ovisocr3-parity.md#visual-rows-and-vision-block-11)
 cleared the failure. Native vision block 11 alone reproduced it downstream.
-Compare attention, residuals and MLP outputs inside that block on the same
-input. Measure peak memory on more inputs before
+The [block 11 replay](docs/ovisocr3-parity.md#inside-vision-block-11)
+passed all nine operations on matched inputs. Python QKV still left a
+downstream failure. Python attention output before projection cleared it.
+Compare rotated queries and keys, scores, softmax and value accumulation
+on matched rows. Measure peak memory on more inputs before
 extending the test target's 6,144-token cache to production.
 
 [Paddle position interpolation](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation)
