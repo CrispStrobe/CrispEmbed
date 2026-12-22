@@ -197,3 +197,32 @@ resolution sweep dependencies. Only `test-ovisocr3-markdown-paper`
 uses the extended 6,144-token cache and full paper geometry. This is
 one example without independent gold. Other Space inputs, GPU BF16
 and a bounded production memory policy still need validation.
+
+### Isolating the last normalization on 22 December
+
+The [portable CPU replay](../tests/results/qwen35-ocr/ovisocr3-markdown-14628-norm-stages.csv)
+at `1cc35a57a` again matched all 1,679 generated IDs and passed 39 of
+40 prefill checks. It used the full Space paper, PyTorch 2.11.0 CPU and
+Transformers 5.16.1. The F16 export matched the reviewed digest. The
+decoder input already differed by up to 0.000104 after the vision merger.
+Maximum error reached 0.000360 at layer 22 and 0.001368 at layer 23.
+
+The [normalization probe](../tests/results/qwen35-ocr/ovisocr3-markdown-14628-norm.json)
+first reproduced the Python output byte for byte from the captured layer
+23 states and the original RMSNorm weights. It then fed the native states
+to that same Python module. Each row uses the same per-element allowance
+from the two original Python convolution backends across 3,783 positions
+and 1,024 channels.
+
+| Comparison | Maximum absolute error | Elements over allowance | Largest ratio to allowance |
+|---|---:|---:|---:|
+| Native and Python, each with its own inputs | 0.01439095 | 437 | 5.668 |
+| Python RMSNorm applied to the two different inputs | 0.01439047 | 438 | 5.669 |
+| Native and Python RMSNorm on identical native inputs | 0.00003052 | 0 | 0.0148 |
+
+At position 3,498, channel 111, Python produced -7.264069 on its own
+states and -7.275860 on native states. The native output was -7.275858.
+The final operation amplifies earlier differences. The full pipeline
+still fails the original gate. To separate vision and decoder effects,
+replay the decoder with Python input embeddings and compare the last two
+blocks before changing precision or tolerances.

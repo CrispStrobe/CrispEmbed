@@ -1,0 +1,1199 @@
+{
+ "dataset": "cstr/crispembed-regression-fixtures",
+ "revision": "3528982465132c835ea0fc7c0b8b4b90ea99ecae",
+ "paths": [
+  "internvl2/h2ovl-mississippi-2b/ref.gguf",
+  "internvl2/h2ovl-mississippi-800m/ref.gguf",
+  "lfm2_vl/commons_example_receipt/ref.gguf",
+  "lfm2_vl/commons_test_ocr_document/ref.gguf",
+  "ocr-quality-v1/prepared-38879605915/INVENTORY-LICENSE",
+  "ocr-quality-v1/prepared-38879605915/README.md",
+  "ocr-quality-v1/prepared-38879605915/prepared.zip",
+  "ocr-quality-v1/prepared-38879605915/source.json",
+  "qwen35-ovisocr2/controlled-vllm-quality-t4-4a616a8f/LICENSE",
+  "qwen35-ovisocr2/controlled-vllm-quality-t4-4a616a8f/README.md",
+  "qwen35-ovisocr2/controlled-vllm-quality-t4-4a616a8f/reference.zip",
+  "qwen35-ovisocr2/controlled-vllm-quality-t4-4a616a8f/source.json",
+  "qwen35-ovisocr2/controlled-vllm-t4-5fe3fc90/LICENSE",
+  "qwen35-ovisocr2/controlled-vllm-t4-5fe3fc90/README.md",
+  "qwen35-ovisocr2/controlled-vllm-t4-5fe3fc90/reference.zip",
+  "qwen35-ovisocr2/controlled-vllm-t4-5fe3fc90/source.json",
+  "qwen35-ovisocr2/original-processor/LICENSE",
+  "qwen35-ovisocr2/original-processor/README.md",
+  "qwen35-ovisocr2/original-processor/metadata.zip",
+  "qwen35-ovisocr2/original-processor/source.json"
+ ],
+ "registry": {
+  "hmer-hw": {
+   "file": "hmer-hw-q4_k.gguf",
+   "pin": "ca765682139cf7d7d3faf0cb56d551b5859b66b685d68788a37ef330cf32703f",
+   "hub_sha256": "ca765682139cf7d7d3faf0cb56d551b5859b66b685d68788a37ef330cf32703f",
+   "pin_status": "match",
+   "repo": "cstr/hmer-handwritten-math-gguf",
+   "revision": "4579b7e140c2c242b688790877a1ecda9ee39511",
+   "path": "hmer-hw-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "bttr-hw": {
+   "file": "bttr-hw-q4_k.gguf",
+   "pin": "2b72e66e3e838af759e72d1eb6d8d68948a344ee6b4f92474871e5153deb466e",
+   "hub_sha256": "2b72e66e3e838af759e72d1eb6d8d68948a344ee6b4f92474871e5153deb466e",
+   "pin_status": "match",
+   "repo": "cstr/bttr-handwritten-math-gguf",
+   "revision": "2576c9c43c4a58a61b4b383e4c3b4dbea96e6fbd",
+   "path": "bttr-hw-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "ppformulanet-l": {
+   "file": "ppformulanet-l-q8_0.gguf",
+   "pin": "a56093227563b800f46755beff83b13bdd61146495fd98ff83361f5fca9e6839",
+   "hub_sha256": "a56093227563b800f46755beff83b13bdd61146495fd98ff83361f5fca9e6839",
+   "pin_status": "match",
+   "repo": "cstr/ppformulanet-l-gguf",
+   "revision": "e97569b0291235cce068b23c6a6551e54849e342",
+   "path": "ppformulanet-l-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "posformer-crohme": {
+   "file": "posformer-crohme-q8_0.gguf",
+   "pin": "450211ad27ce19e2f30651e69fdc77ea76a13b66e29e045858286024864bf4a4",
+   "hub_sha256": "450211ad27ce19e2f30651e69fdc77ea76a13b66e29e045858286024864bf4a4",
+   "pin_status": "match",
+   "repo": "cstr/posformer-crohme-GGUF",
+   "revision": "75a7fc5a96dae810d8f310a1168f216d4518101d",
+   "path": "posformer-crohme-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "pix2tex-mfr": {
+   "file": "pix2tex-mfr-q4_k.gguf",
+   "pin": "8957d1ec5d1f5983fbdd5f6e819203d7c32079f379563eb61f518221c8c5bdd6",
+   "hub_sha256": "8957d1ec5d1f5983fbdd5f6e819203d7c32079f379563eb61f518221c8c5bdd6",
+   "pin_status": "match",
+   "repo": "cstr/pix2tex-mfr-gguf",
+   "revision": "e6dff316fb3394c0bebcb349b14bff657e5773c4",
+   "path": "pix2tex-mfr-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "texo-distill": {
+   "file": "texo-distill-q8_0.gguf",
+   "pin": "546cd4acad17f316566649968f50778c0aef8f8646714892cca606e49fe283f9",
+   "hub_sha256": "546cd4acad17f316566649968f50778c0aef8f8646714892cca606e49fe283f9",
+   "pin_status": "match",
+   "repo": "cstr/texo-distill-gguf",
+   "revision": "c28c64819b4ddf621d0c77c8c31c0fafb0c28b7a",
+   "path": "texo-distill-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "parseq": {
+   "file": "parseq-q8_0.gguf",
+   "pin": "d9286c1262a2d3520f1f648b569e7c7576b381b444802b095eb3ea43e8ff6da1",
+   "hub_sha256": "d9286c1262a2d3520f1f648b569e7c7576b381b444802b095eb3ea43e8ff6da1",
+   "pin_status": "match",
+   "repo": "cstr/parseq-GGUF",
+   "revision": "7c4a81fb963e4580aa55bc91ac5b12d48ea4617c",
+   "path": "parseq-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "parseq-tiny": {
+   "file": "parseq-tiny-q8_0.gguf",
+   "pin": "79f8e43c70240a7ab03c6213785fdad2fcda64c3ac5db372007ca4a49d6750d4",
+   "hub_sha256": "79f8e43c70240a7ab03c6213785fdad2fcda64c3ac5db372007ca4a49d6750d4",
+   "pin_status": "match",
+   "repo": "cstr/parseq-GGUF",
+   "revision": "7c4a81fb963e4580aa55bc91ac5b12d48ea4617c",
+   "path": "parseq-tiny-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "dbnet-det": {
+   "file": "dbnet-ic15-q8_0.gguf",
+   "pin": "163c3b3d1211fd47b4ea323e2e684287bdc75ae68f0ffea397ccfcdc29a74de2",
+   "hub_sha256": "163c3b3d1211fd47b4ea323e2e684287bdc75ae68f0ffea397ccfcdc29a74de2",
+   "pin_status": "match",
+   "repo": "cstr/dbnet-ic15-GGUF",
+   "revision": "980de5fa2523c5b8257fca82f51a5b5de13c9716",
+   "path": "dbnet-ic15-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "ppocrv6-tiny-det": {
+   "file": "PP-OCRv6_tiny_det-f16.gguf",
+   "pin": "3b165a16a33b05521a6b374837dad9beff5e8e89164e700b9abe187f9923de50",
+   "hub_sha256": "3b165a16a33b05521a6b374837dad9beff5e8e89164e700b9abe187f9923de50",
+   "pin_status": "match",
+   "repo": "cstr/PP-OCRv6-tiny-det-GGUF",
+   "revision": "ea48411f2f3ee9fc72578ddfebec57515a587ed1",
+   "path": "PP-OCRv6_tiny_det-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "ppocrv6-small-det": {
+   "file": "PP-OCRv6_small_det-f16.gguf",
+   "pin": "ccfce83cb0b360ab13e50c35c19b89e9415c69b8bf3e9fbac9dcb56f16990ca6",
+   "hub_sha256": "ccfce83cb0b360ab13e50c35c19b89e9415c69b8bf3e9fbac9dcb56f16990ca6",
+   "pin_status": "match",
+   "repo": "cstr/PP-OCRv6-small-det-GGUF",
+   "revision": "a4d2cee6b6370e6219cbccc41ca8757fd9092145",
+   "path": "PP-OCRv6_small_det-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "ppocrv6-medium-det": {
+   "file": "PP-OCRv6_medium_det-f16.gguf",
+   "pin": "39b80b016b7bc10ae3e17614ed5ebe6d58855859b88ab292127638935e673678",
+   "hub_sha256": "39b80b016b7bc10ae3e17614ed5ebe6d58855859b88ab292127638935e673678",
+   "pin_status": "match",
+   "repo": "cstr/PP-OCRv6-medium-det-GGUF",
+   "revision": "62f655124d0b0bc71c7379ae598efe7807de1b97",
+   "path": "PP-OCRv6_medium_det-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "ppocrv6-tiny-rec": {
+   "file": "PP-OCRv6_tiny_rec-q8-head.gguf",
+   "pin": "4a1243c4fe48a24153163f30c087c74c8bccba8b77df2bbf2b8c0783e48c6377",
+   "hub_sha256": "4a1243c4fe48a24153163f30c087c74c8bccba8b77df2bbf2b8c0783e48c6377",
+   "pin_status": "match",
+   "repo": "cstr/PP-OCRv6_tiny_rec-GGUF",
+   "revision": "048985e2a4d59ba3cb3387c7b6580a6e8d11886d",
+   "path": "PP-OCRv6_tiny_rec-q8-head.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "PP-OCRv6_tiny_rec-fox-ref.gguf",
+    "references/PP-OCRv6_tiny_rec-arabic-ref.gguf",
+    "references/PP-OCRv6_tiny_rec-fox-ref-current.gguf",
+    "references/PP-OCRv6_tiny_rec-fox-ref.gguf",
+    "references/PP-OCRv6_tiny_rec-hello-ref.gguf",
+    "references/PP-OCRv6_tiny_rec-line-ref.gguf",
+    "references/PP-OCRv6_tiny_rec-ref.gguf"
+   ]
+  },
+  "ppocrv6-small-rec": {
+   "file": "PP-OCRv6_small_rec-q8-head.gguf",
+   "pin": "ea9254b77ecd518601e88be0a3fb421f26239556d21dff0f8269756f78f16076",
+   "hub_sha256": "ea9254b77ecd518601e88be0a3fb421f26239556d21dff0f8269756f78f16076",
+   "pin_status": "match",
+   "repo": "cstr/PP-OCRv6_small_rec-GGUF",
+   "revision": "7bcdd84946a8046c40fab8c383b274ca2cdf04d9",
+   "path": "PP-OCRv6_small_rec-q8-head.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "PP-OCRv6_small_rec-fox-ref.gguf",
+    "references/PP-OCRv6_small_rec-arabic-ref-regenerated.gguf",
+    "references/PP-OCRv6_small_rec-fox-ref-current.gguf",
+    "references/PP-OCRv6_small_rec-fox-ref-regenerated.gguf",
+    "references/PP-OCRv6_small_rec-fox-ref.gguf",
+    "references/PP-OCRv6_small_rec-german-ref-regenerated.gguf",
+    "references/PP-OCRv6_small_rec-receipt-corrected-ref.gguf",
+    "references/PP-OCRv6_small_rec-receipt-ref-regenerated.gguf"
+   ]
+  },
+  "ppocrv6-medium-rec": {
+   "file": "PP-OCRv6_medium_rec-q8-head.gguf",
+   "pin": "0b38cfea55aaa304117b1c091f4dc2b6606fcc19b6b0d8f7eeeb638d4032796c",
+   "hub_sha256": "0b38cfea55aaa304117b1c091f4dc2b6606fcc19b6b0d8f7eeeb638d4032796c",
+   "pin_status": "match",
+   "repo": "cstr/PP-OCRv6_medium_rec-GGUF",
+   "revision": "c67c83efd46f8efc4a0183fc26afbc06b6235ae7",
+   "path": "PP-OCRv6_medium_rec-q8-head.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "PP-OCRv6_medium_rec-fox-ref.gguf",
+    "references/PP-OCRv6_medium_rec-fox-ref-current.gguf",
+    "references/PP-OCRv6_medium_rec-fox-ref-regenerated.gguf",
+    "references/PP-OCRv6_medium_rec-fox-ref.gguf"
+   ]
+  },
+  "easyocr-english-g2": {
+   "file": "easyocr-english-g2-f16.gguf",
+   "availability": "local"
+  },
+  "easyocr-latin-g2": {
+   "file": "easyocr-latin-g2-f16.gguf",
+   "availability": "local"
+  },
+  "pplcnet-textline-ori": {
+   "file": "PP-LCNet_x1_0_textline_ori-f16.gguf",
+   "pin": "4fd24a40c538c9f83d31b84b1ed8df2b73671434e76c6ba7528cbaf5b08e20b9",
+   "hub_sha256": "4fd24a40c538c9f83d31b84b1ed8df2b73671434e76c6ba7528cbaf5b08e20b9",
+   "pin_status": "match",
+   "repo": "cstr/PP-LCNet_x1_0_textline_ori-GGUF",
+   "revision": "e9cffb730bb675828874341e448d2be233ac549b",
+   "path": "PP-LCNet_x1_0_textline_ori-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "surya-det": {
+   "file": "surya-det-f16.gguf",
+   "pin": "e3f86f6bbebf7a1ae4a21fb8715e55c17403ad8bf5ac0570263802b85f113ccd",
+   "hub_sha256": "e3f86f6bbebf7a1ae4a21fb8715e55c17403ad8bf5ac0570263802b85f113ccd",
+   "pin_status": "match",
+   "repo": "cstr/surya-det-GGUF",
+   "revision": "9c4c9e74a21768060d0d90363995e75adf6bc41c",
+   "path": "surya-det-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "mixtex-zhen": {
+   "file": "mixtex-zhen-f16.gguf",
+   "availability": "local"
+  },
+  "trocr-printed": {
+   "file": "trocr-small-printed-q8_0.gguf",
+   "pin": "1aa4cdf3413539d7dbd53a565149abe4ca878f84a7ae2129e9a297f3a26b50d4",
+   "hub_sha256": "1aa4cdf3413539d7dbd53a565149abe4ca878f84a7ae2129e9a297f3a26b50d4",
+   "pin_status": "match",
+   "repo": "cstr/trocr-small-printed-GGUF",
+   "revision": "6336865663c9068c3dae952dd514f30fd76d99b1",
+   "path": "trocr-small-printed-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "references/trocr-small-printed-encoder-ref.gguf"
+   ]
+  },
+  "qari-ocr": {
+   "file": "qari-ocr-2b-q4_k.gguf",
+   "pin": "09ffa04d7876be43000faae76a4f1f99f80d09d2adbb12aa935ac232030df074",
+   "hub_sha256": "09ffa04d7876be43000faae76a4f1f99f80d09d2adbb12aa935ac232030df074",
+   "pin_status": "match",
+   "repo": "cstr/qari-ocr-crispembed-GGUF",
+   "revision": "9fde29df98b116289c0bd055d541f26c3799bb33",
+   "path": "qari-ocr-2b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "diff-harness-ref/qari-ocr-ref.gguf",
+    "qari-ocr-ref.gguf"
+   ]
+  },
+  "granite-vision": {
+   "file": "granite-vision-3.3-2b-q8_0-vis-f16.gguf",
+   "pin": "85c97effc6033003ad352b8764b03ad75e298b6bd3b0780afced5c3ef0f50c97",
+   "hub_sha256": "85c97effc6033003ad352b8764b03ad75e298b6bd3b0780afced5c3ef0f50c97",
+   "pin_status": "match",
+   "repo": "cstr/granite-vision-crispembed-GGUF",
+   "revision": "1f751fe8a902bf6dd632ed967cfc80dd9114e7f5",
+   "path": "granite-vision-3.3-2b-q8_0-vis-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "granite-llm-ref.gguf",
+    "granite-vision-ref.gguf"
+   ]
+  },
+  "granite-vision-q4k": {
+   "file": "granite-vision-3.3-2b-q4_k-mixed.gguf",
+   "pin": "3b6a5c91544ba117ce46a5c811041bbdf59100359d0d3dc24da258f9c5faad57",
+   "hub_sha256": "3b6a5c91544ba117ce46a5c811041bbdf59100359d0d3dc24da258f9c5faad57",
+   "pin_status": "match",
+   "repo": "cstr/granite-vision-crispembed-GGUF",
+   "revision": "1f751fe8a902bf6dd632ed967cfc80dd9114e7f5",
+   "path": "granite-vision-3.3-2b-q4_k-mixed.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "granite-llm-ref.gguf",
+    "granite-vision-ref.gguf"
+   ]
+  },
+  "granite-vision-f16": {
+   "file": "granite-vision-3.3-2b-f16.gguf",
+   "pin": "bd247b2f49afedfc4d4f3265f2c5506760c1b28e98814bf86e112c10e8f209d1",
+   "hub_sha256": "bd247b2f49afedfc4d4f3265f2c5506760c1b28e98814bf86e112c10e8f209d1",
+   "pin_status": "match",
+   "repo": "cstr/granite-vision-crispembed-GGUF",
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "path": "granite-vision-3.3-2b-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "granite-llm-ref.gguf",
+    "granite-vision-ref.gguf"
+   ]
+  },
+  "granite-vision-q8-legacy": {
+   "file": "granite-vision-3.3-2b-q8_0.gguf",
+   "pin": "73c9ae16931bcc96fb2708584c43143118c9e583c2d5d3ab9532f5e1c11dba71",
+   "hub_sha256": "73c9ae16931bcc96fb2708584c43143118c9e583c2d5d3ab9532f5e1c11dba71",
+   "pin_status": "match",
+   "repo": "cstr/granite-vision-crispembed-GGUF",
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "path": "granite-vision-3.3-2b-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "granite-llm-ref.gguf",
+    "granite-vision-ref.gguf"
+   ]
+  },
+  "granite-vision-q4k-legacy": {
+   "file": "granite-vision-3.3-2b-q4_k.gguf",
+   "pin": "65fc36bf7d86a821c38445ccbcbc13a7e464085283d468af1de17e6840802f6a",
+   "hub_sha256": "65fc36bf7d86a821c38445ccbcbc13a7e464085283d468af1de17e6840802f6a",
+   "pin_status": "match",
+   "repo": "cstr/granite-vision-crispembed-GGUF",
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "path": "granite-vision-3.3-2b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "granite-llm-ref.gguf",
+    "granite-vision-ref.gguf"
+   ]
+  },
+  "firered-ocr": {
+   "file": "firered-ocr-q8_0.gguf",
+   "pin": "0c5fc359576fdb2166eacdd91a986cc173beda1653cf37aa198f6a8ed594cf6b",
+   "hub_sha256": "0c5fc359576fdb2166eacdd91a986cc173beda1653cf37aa198f6a8ed594cf6b",
+   "pin_status": "match",
+   "repo": "cstr/firered-ocr-crispembed-GGUF",
+   "revision": "6b24bd0aeca967ba886df8ce9557e9ceabffc7fa",
+   "path": "firered-ocr-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "firered-ocr-ref.gguf"
+   ]
+  },
+  "firered-ocr-q4k": {
+   "file": "firered-ocr-q4_k.gguf",
+   "pin": "d85072b974fbac61e937e0afb35573e4d2a60aaaaf8ef6bf5539f94c66ce04cc",
+   "hub_sha256": "d85072b974fbac61e937e0afb35573e4d2a60aaaaf8ef6bf5539f94c66ce04cc",
+   "pin_status": "match",
+   "repo": "cstr/firered-ocr-crispembed-GGUF",
+   "revision": "6b24bd0aeca967ba886df8ce9557e9ceabffc7fa",
+   "path": "firered-ocr-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "firered-ocr-ref.gguf"
+   ]
+  },
+  "qwen2vl-3b": {
+   "file": "qwen2.5-vl-3b-q4_k.gguf",
+   "pin": "4cc16e226005a2d7ecce7749d5a876704a499ca301428167f5ceb3b75b967312",
+   "hub_sha256": "4cc16e226005a2d7ecce7749d5a876704a499ca301428167f5ceb3b75b967312",
+   "pin_status": "match",
+   "repo": "cstr/qwen2.5-vl-3b-crispembed-GGUF",
+   "revision": "6cd1ae05a3437a12a32f3d956803b28a281ac885",
+   "path": "qwen2.5-vl-3b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "olmocr-2-7b": {
+   "file": "olmocr-2-7b-q4_k.gguf",
+   "pin": "de728beec9137728f259e7129f92f6faa946687b16803b9fa0cb97f4a85d9761",
+   "hub_sha256": "de728beec9137728f259e7129f92f6faa946687b16803b9fa0cb97f4a85d9761",
+   "pin_status": "match",
+   "repo": "cstr/olmOCR-2-7B-1025-GGUF",
+   "revision": "87c42a706d14c3eb424c3bcea3c9b81bf202284f",
+   "path": "olmocr-2-7b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "smoldocling": {
+   "file": "smoldocling-q8_0.gguf",
+   "pin": "471a4a42dcc79d7322a69ba0007e541d3f0a6095e2700ba96c9f499e88555526",
+   "hub_sha256": "471a4a42dcc79d7322a69ba0007e541d3f0a6095e2700ba96c9f499e88555526",
+   "pin_status": "match",
+   "repo": "cstr/smoldocling-GGUF",
+   "revision": "24e36e26ee3a898465861cb2f0b54e2302a8ad9a",
+   "path": "smoldocling-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "qwen3vl-2b": {
+   "file": "qwen3-vl-2b-q4_k.gguf",
+   "pin": "3651e80aa17d973fe2b12e234eba0f5e3735e2dfc9983448b9a8c4badf3c7de7",
+   "hub_sha256": "3651e80aa17d973fe2b12e234eba0f5e3735e2dfc9983448b9a8c4badf3c7de7",
+   "pin_status": "match",
+   "repo": "cstr/qwen3-vl-2b-crispembed-gguf",
+   "revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
+   "path": "qwen3-vl-2b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "qwen3-vl-2b-diff-ref.gguf"
+   ]
+  },
+  "german-ocr-3.1": {
+   "file": "german-ocr-3.1-q4_k.gguf",
+   "pin": "edf288398dc3bbcb683322fa89be140c6e04c2c14d54ae79d800b842112e1650",
+   "hub_sha256": "edf288398dc3bbcb683322fa89be140c6e04c2c14d54ae79d800b842112e1650",
+   "pin_status": "match",
+   "repo": "cstr/german-ocr-3.1-crispembed-GGUF",
+   "revision": "0e5bcb0afc0385a4cd78ad61ac4ed650030580d6",
+   "path": "german-ocr-3.1-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "nanonets-ocr-s": {
+   "file": "nanonets-ocr-s-q4_k.gguf",
+   "pin": "a1da049bcf236cbce52f607de005d6f7d0c4b7f68ab27fecd8f3ba14ec74b51f",
+   "hub_sha256": "a1da049bcf236cbce52f607de005d6f7d0c4b7f68ab27fecd8f3ba14ec74b51f",
+   "pin_status": "match",
+   "repo": "cstr/nanonets-ocr-s-crispembed-GGUF",
+   "revision": "166a24025a635362033e258133eccd80e7564d10",
+   "path": "nanonets-ocr-s-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "nanonets-ocr2-1.5b": {
+   "file": "nanonets-ocr2-1.5b-q4_k.gguf",
+   "pin": "46de5cda9d225d3e963a45b9db2c9adbf03947e396086a404b1c8c9e3175eb56",
+   "hub_sha256": "46de5cda9d225d3e963a45b9db2c9adbf03947e396086a404b1c8c9e3175eb56",
+   "pin_status": "match",
+   "repo": "cstr/nanonets-ocr2-1.5b-crispembed-GGUF",
+   "revision": "8790443f0ebc939ec1d7c1cb2e0b6eac5121d5e4",
+   "path": "nanonets-ocr2-1.5b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "h2ovl-mississippi-2b": {
+   "file": "h2ovl-mississippi-2b-q8_0.gguf",
+   "pin": "497cd0471f54e41ff4649d1ebab011202547e10452ae41027948a504c11cec66",
+   "hub_sha256": "497cd0471f54e41ff4649d1ebab011202547e10452ae41027948a504c11cec66",
+   "pin_status": "match",
+   "repo": "cstr/h2ovl-mississippi-2b-crispembed-GGUF",
+   "revision": "1c620f2ae9bf23b121613b4a350a3a7303834951",
+   "path": "h2ovl-mississippi-2b-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "h2ovl-mississippi-2b-ref.gguf"
+   ]
+  },
+  "h2ovl-mississippi-800m": {
+   "file": "h2ovl-800m-q4_k.gguf",
+   "pin": "8cdd1fe5eeb314f1a34ef537c18800744ba501f67672b4b44fb3d5b23d8c67c7",
+   "hub_sha256": "8cdd1fe5eeb314f1a34ef537c18800744ba501f67672b4b44fb3d5b23d8c67c7",
+   "pin_status": "match",
+   "repo": "cstr/h2ovl-800m-crispembed-GGUF",
+   "revision": "7675e98db02702f848250b4090a34f6cd48bed56",
+   "path": "h2ovl-800m-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "internvl2-2b": {
+   "file": "internvl2.5-2b-q8_0.gguf",
+   "pin": "5f7ba2c45c217a391691678649fbcf0f7a02a895c6a99316688f911ffc80e364",
+   "hub_sha256": "5f7ba2c45c217a391691678649fbcf0f7a02a895c6a99316688f911ffc80e364",
+   "pin_status": "match",
+   "repo": "cstr/internvl2.5-2b-crispembed-GGUF",
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "path": "internvl2.5-2b-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "internvl2-2b-f16": {
+   "file": "internvl2.5-2b-f16.gguf",
+   "pin": "818c22b2e8a9462d5e79e43ad828fab3e1c62be6c9ea0770a8fcd24c2bbb1a4b",
+   "hub_sha256": "818c22b2e8a9462d5e79e43ad828fab3e1c62be6c9ea0770a8fcd24c2bbb1a4b",
+   "pin_status": "match",
+   "repo": "cstr/internvl2.5-2b-crispembed-GGUF",
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "path": "internvl2.5-2b-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "internvl2-2b-q4k-legacy": {
+   "file": "internvl2.5-2b-q4_k.gguf",
+   "pin": "099323e799cfd9ba0167adc8478622d06c2c89d054268fd934cdd5dd5d68dbd7",
+   "hub_sha256": "099323e799cfd9ba0167adc8478622d06c2c89d054268fd934cdd5dd5d68dbd7",
+   "pin_status": "match",
+   "repo": "cstr/internvl2.5-2b-crispembed-GGUF",
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "path": "internvl2.5-2b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "internvl2-2b-q4k": {
+   "file": "internvl2.5-2b-q4_k-vis-f16.gguf",
+   "pin": "693c9748317534062dacc41e5b463eb5ad68e27b47ca88dab3218d8dc69cb2bb",
+   "hub_sha256": "693c9748317534062dacc41e5b463eb5ad68e27b47ca88dab3218d8dc69cb2bb",
+   "pin_status": "match",
+   "repo": "cstr/internvl2.5-2b-crispembed-GGUF",
+   "revision": "cb71d28e4f57b22468506ff99e11b5193b17891e",
+   "path": "internvl2.5-2b-q4_k-vis-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "internvl2-1b": {
+   "file": "internvl2-1b-q8_0.gguf",
+   "pin": "48984136b50afa689b725f5f895b08e7b8bf9cb165772462da2598b459148f6c",
+   "hub_sha256": "48984136b50afa689b725f5f895b08e7b8bf9cb165772462da2598b459148f6c",
+   "pin_status": "match",
+   "repo": "cstr/internvl2-1b-crispembed-GGUF",
+   "revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+   "path": "internvl2-1b-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "internvl2-1b-q4_k": {
+   "file": "internvl2-1b-q4_k.gguf",
+   "pin": "7641ab64d307fcdc983b9d4c91d2c73700f95997a25f2b5bf7484f0129a441ba",
+   "hub_sha256": "7641ab64d307fcdc983b9d4c91d2c73700f95997a25f2b5bf7484f0129a441ba",
+   "pin_status": "match",
+   "repo": "cstr/internvl2-1b-crispembed-GGUF",
+   "revision": "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1",
+   "path": "internvl2-1b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "glm-ocr": {
+   "file": "glm-ocr-q8_0.gguf",
+   "pin": "26ce9595afa6967a20d0781c2c3e6d01a5eb9a82b7ab25786bbffc6ba9dbeab0",
+   "hub_sha256": "26ce9595afa6967a20d0781c2c3e6d01a5eb9a82b7ab25786bbffc6ba9dbeab0",
+   "pin_status": "match",
+   "repo": "cstr/glm-ocr-crispembed-GGUF",
+   "revision": "0df19adef6735c2b3fb8daa9ef1744e357e35b65",
+   "path": "glm-ocr-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "glm-ocr-layer12-ref.gguf",
+    "glm-ocr-layer14-ref.gguf",
+    "glm-ocr-ref-2026-08-07.gguf",
+    "glm-ocr-ref-4layer.gguf",
+    "glm-ocr-ref-full.gguf"
+   ]
+  },
+  "minicpm-ocr-q4_k-mix-experimental": {
+   "file": "minicpm-ocr-1.0-q4_k-mix.gguf",
+   "pin": "5ba6cd538fd166a0243f08d49101fe1d07d8f353f7b554078b42d057c5c511ed",
+   "hub_sha256": "5ba6cd538fd166a0243f08d49101fe1d07d8f353f7b554078b42d057c5c511ed",
+   "pin_status": "match",
+   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
+   "revision": "195ba6b111e8d2455fcde9c09903679317ce4e4b",
+   "path": "minicpm-ocr-1.0-q4_k-mix.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "unlimited-ocr2-q4_k-mix-experimental": {
+   "file": "unlimited-ocr-2-q4_k-mix.gguf",
+   "pin": "b71f158d36713e1c7ee39b7fb48193aa87a8592bca666f92caeae41093da493a",
+   "hub_sha256": "b71f158d36713e1c7ee39b7fb48193aa87a8592bca666f92caeae41093da493a",
+   "pin_status": "match",
+   "repo": "cstr/Unlimited-OCR-2-GGUF",
+   "revision": "7f5f82c43a38054d8f7929029c14d35e3943ea5c",
+   "path": "unlimited-ocr-2-q4_k-mix.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "unlimited-ocr2-q8_0-experimental": {
+   "file": "unlimited-ocr-2-q8_0-sh16.gguf",
+   "pin": "db317f1066a4653dfa81dc481529c3f5259ab26a612fee02a5c835cde0fd7f48",
+   "hub_sha256": "db317f1066a4653dfa81dc481529c3f5259ab26a612fee02a5c835cde0fd7f48",
+   "pin_status": "match",
+   "repo": "cstr/Unlimited-OCR-2-GGUF",
+   "revision": "238d25ee2f87c6587bc285c1548d77fe2edcb407",
+   "path": "unlimited-ocr-2-q8_0-sh16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "got-ocr2-q4_k-experimental": {
+   "file": "got-ocr2-q4_k.gguf",
+   "pin": "ba276f2e246273af7d1bcd58f35ac7bae09c30340b923ed4440effe82d5e7613",
+   "hub_sha256": "ba276f2e246273af7d1bcd58f35ac7bae09c30340b923ed4440effe82d5e7613",
+   "pin_status": "match",
+   "repo": "cstr/got-ocr2-crispembed-GGUF",
+   "revision": "f557899a7dc82b979d335406d64d9d44e54b8fbe",
+   "path": "got-ocr2-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "got-ocr2-ref-full.gguf"
+   ]
+  },
+  "got-ocr2-q8_0-experimental": {
+   "file": "got-ocr2-q8_0-r2.gguf",
+   "pin": "15920499f65b71bcfbf4d44d0e92ffbaf7f7c4523ad13f7b7bef160dc5edf098",
+   "hub_sha256": "15920499f65b71bcfbf4d44d0e92ffbaf7f7c4523ad13f7b7bef160dc5edf098",
+   "pin_status": "match",
+   "repo": "cstr/got-ocr2-crispembed-GGUF",
+   "revision": "fcd5c99c58186cf4e24e3345896e5eac12c83fdc",
+   "path": "got-ocr2-q8_0-r2.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "got-ocr2-ref-full.gguf"
+   ]
+  },
+  "got-ocr2-q8-q4k-mix-experimental": {
+   "file": "got-ocr2-q8-q4k-mix.gguf",
+   "pin": "5ccd3d291e52cb9a0f923ccd1b7f70f7c25469382bbe7492e7373ac1bd2b73b5",
+   "hub_sha256": "5ccd3d291e52cb9a0f923ccd1b7f70f7c25469382bbe7492e7373ac1bd2b73b5",
+   "pin_status": "match",
+   "repo": "cstr/got-ocr2-crispembed-GGUF",
+   "revision": "fcd5c99c58186cf4e24e3345896e5eac12c83fdc",
+   "path": "got-ocr2-q8-q4k-mix.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "got-ocr2-ref-full.gguf"
+   ]
+  },
+  "ovisocr2-f16": {
+   "file": "ovisocr2-f16.gguf",
+   "pin": "d3a733a5d5ba5d63f5275500fad4cff585b82e2fb90d1def2fe767d04edf57db",
+   "hub_sha256": "d3a733a5d5ba5d63f5275500fad4cff585b82e2fb90d1def2fe767d04edf57db",
+   "pin_status": "match",
+   "repo": "cstr/OvisOCR2-GGUF",
+   "revision": "b7229e46f31bcf342d0999966bae8a03bf02bb07",
+   "path": "ovisocr2-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "teleocr-f16": {
+   "file": "teleocr-f16.gguf",
+   "pin": "6c52a2800e313964717cf4e5d06e0392c2b5936d8adeac423d563b8a026a2780",
+   "hub_sha256": "6c52a2800e313964717cf4e5d06e0392c2b5936d8adeac423d563b8a026a2780",
+   "pin_status": "match",
+   "repo": "cstr/TeleOCR-GGUF",
+   "revision": "1de0119f27f470cfc7ef0be14327f5953730c7e8",
+   "path": "teleocr-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "teleocr-q8_0": {
+   "file": "teleocr-q8_0.gguf",
+   "pin": "9de7e45ce6c13ba03d3d2879f2a1bff9f8407e12808be588cf057cd2553f224b",
+   "hub_sha256": "9de7e45ce6c13ba03d3d2879f2a1bff9f8407e12808be588cf057cd2553f224b",
+   "pin_status": "match",
+   "repo": "cstr/TeleOCR-GGUF",
+   "revision": "1de0119f27f470cfc7ef0be14327f5953730c7e8",
+   "path": "teleocr-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "teleocr-q4_k-m": {
+   "file": "teleocr-q4_k-m.gguf",
+   "pin": "e975568f8bd069b3bc81364d10b38143a834922cdf600150e7e74084bfbce293",
+   "hub_sha256": "e975568f8bd069b3bc81364d10b38143a834922cdf600150e7e74084bfbce293",
+   "pin_status": "match",
+   "repo": "cstr/TeleOCR-GGUF",
+   "revision": "1de0119f27f470cfc7ef0be14327f5953730c7e8",
+   "path": "teleocr-q4_k-m.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "teleocr-q4_k-mix": {
+   "file": "teleocr-q4_k-mix.gguf",
+   "pin": "31219f3ac469228f13a46cbfcc6ca6afb86436f3d62b51a0ae5a4fef4ee02a35",
+   "hub_sha256": "31219f3ac469228f13a46cbfcc6ca6afb86436f3d62b51a0ae5a4fef4ee02a35",
+   "pin_status": "match",
+   "repo": "cstr/TeleOCR-GGUF",
+   "revision": "68a65df9c3035cdab6d01e59980edf0ec2b421ee",
+   "path": "teleocr-q4_k-mix.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "mineru25-pro-f16": {
+   "file": "mineru25-pro-2604-f16.gguf",
+   "pin": "7d464d375f7c20dd3e2bae7e20fed1f80485ae9ca69aaad201897652c74d746b",
+   "hub_sha256": "7d464d375f7c20dd3e2bae7e20fed1f80485ae9ca69aaad201897652c74d746b",
+   "pin_status": "match",
+   "repo": "cstr/MinerU2.5-Pro-2604-1.2B-GGUF",
+   "revision": "e63c95cfd4e9f753783f588a187b9a3b89a7c201",
+   "path": "mineru25-pro-2604-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "mineru25-pro-q8_0": {
+   "file": "mineru25-pro-2604-q8_0.gguf",
+   "pin": "0c3f9eaf0e916fe85546fac47267677502241a2b0c3ea76b5e949cfd193601f4",
+   "hub_sha256": "0c3f9eaf0e916fe85546fac47267677502241a2b0c3ea76b5e949cfd193601f4",
+   "pin_status": "match",
+   "repo": "cstr/MinerU2.5-Pro-2604-1.2B-GGUF",
+   "revision": "e63c95cfd4e9f753783f588a187b9a3b89a7c201",
+   "path": "mineru25-pro-2604-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "mineru25-pro-q4_k-mix": {
+   "file": "mineru25-pro-2604-q4_k-mix.gguf",
+   "pin": "f45e9447b78e95c9f6bcdfeb7e455ec3a498354a8b7e6bb3b8700be9512509a6",
+   "hub_sha256": "f45e9447b78e95c9f6bcdfeb7e455ec3a498354a8b7e6bb3b8700be9512509a6",
+   "pin_status": "match",
+   "repo": "cstr/MinerU2.5-Pro-2604-1.2B-GGUF",
+   "revision": "a5d0508061d28ad8e6fffe15f925856da4e4d63f",
+   "path": "mineru25-pro-2604-q4_k-mix.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "oxr-1.0-f16": {
+   "file": "oxr-1.0-f16.gguf",
+   "pin": "eac8754f4886ba4197416083d49089a3d86c8644f0e5650f44fcf69059d81a57",
+   "hub_sha256": "eac8754f4886ba4197416083d49089a3d86c8644f0e5650f44fcf69059d81a57",
+   "pin_status": "match",
+   "repo": "cstr/OXR-1.0-GGUF",
+   "revision": "f1e262e276349aa2647a85da6fc6326dd6aaf271",
+   "path": "oxr-1.0-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "oxr-1.0-q8_0": {
+   "file": "oxr-1.0-q8_0.gguf",
+   "pin": "f0a67a94b9f5416ff35e5c31b7873cea1a15b95743e09a2d032005ead44eca83",
+   "hub_sha256": "f0a67a94b9f5416ff35e5c31b7873cea1a15b95743e09a2d032005ead44eca83",
+   "pin_status": "match",
+   "repo": "cstr/OXR-1.0-GGUF",
+   "revision": "1fb6277433f0be816b2be1c165e23e0ac2ce3491",
+   "path": "oxr-1.0-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "oxr-1.0-q4_k-head": {
+   "file": "oxr-1.0-q4_k-head.gguf",
+   "pin": "037a31df623facd71ca96961e48d65d9010bd1b4b16bcd867254d68d57637709",
+   "hub_sha256": "037a31df623facd71ca96961e48d65d9010bd1b4b16bcd867254d68d57637709",
+   "pin_status": "match",
+   "repo": "cstr/OXR-1.0-GGUF",
+   "revision": "1fb6277433f0be816b2be1c165e23e0ac2ce3491",
+   "path": "oxr-1.0-q4_k-head.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "oxr-1.0-dfine-layout": {
+   "file": "oxr-1.0-dfine-layout-f32.gguf",
+   "pin": "f092601e1571c57b62e0ce8ae4e1ed8e91334405cbb8ca95e20dd5c012fbf7ef",
+   "hub_sha256": "f092601e1571c57b62e0ce8ae4e1ed8e91334405cbb8ca95e20dd5c012fbf7ef",
+   "pin_status": "match",
+   "repo": "cstr/OXR-1.0-DFINE-layout-GGUF",
+   "revision": "2f71550fab18580c09b2c48084922212343e3ebe",
+   "path": "oxr-1.0-dfine-layout-f32.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "got-ocr2": {
+   "file": "got-ocr2-f16-r2.gguf",
+   "pin": "98b431abc3e6b5715363e7296f7fc665a2eca829127ccb8693511926c4784a7f",
+   "hub_sha256": "98b431abc3e6b5715363e7296f7fc665a2eca829127ccb8693511926c4784a7f",
+   "pin_status": "match",
+   "repo": "cstr/got-ocr2-crispembed-GGUF",
+   "revision": "c0f1aa7b5b52c15002e911d5d630e6d0dcb3ba8f",
+   "path": "got-ocr2-f16-r2.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "got-ocr2-ref-full.gguf"
+   ]
+  },
+  "got-ocr2-f16": {
+   "file": "got-ocr2-f16-r2.gguf",
+   "pin": "98b431abc3e6b5715363e7296f7fc665a2eca829127ccb8693511926c4784a7f",
+   "hub_sha256": "98b431abc3e6b5715363e7296f7fc665a2eca829127ccb8693511926c4784a7f",
+   "pin_status": "match",
+   "repo": "cstr/got-ocr2-crispembed-GGUF",
+   "revision": "c0f1aa7b5b52c15002e911d5d630e6d0dcb3ba8f",
+   "path": "got-ocr2-f16-r2.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "got-ocr2-ref-full.gguf"
+   ]
+  },
+  "lfm2-vl": {
+   "file": "LFM2.5-VL-3B-Q4_K_M.gguf",
+   "pin": "83c18dfba02c75769cdd63f73e37c343400e82d434ff1b14bcc1cb02fcf2f5f2",
+   "hub_sha256": "83c18dfba02c75769cdd63f73e37c343400e82d434ff1b14bcc1cb02fcf2f5f2",
+   "pin_status": "match",
+   "repo": "LiquidAI/LFM2.5-VL-3B-GGUF",
+   "revision": "3e0e828198e2abb75a957ad823f5d691c13f0f28",
+   "path": "LFM2.5-VL-3B-Q4_K_M.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "pix2struct-base": {
+   "file": "pix2struct-base-q8_0.gguf",
+   "pin": "26e79849b1527426b9e56260c411b3ad39501a0075943e456d9790f1c25f7d2c",
+   "hub_sha256": "26e79849b1527426b9e56260c411b3ad39501a0075943e456d9790f1c25f7d2c",
+   "pin_status": "match",
+   "repo": "cstr/pix2struct-GGUF",
+   "revision": "cc1f6cd992490aaeddab56897d549a8fdfc99782",
+   "path": "pix2struct-base-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "pix2struct-textcaps": {
+   "file": "pix2struct-textcaps-q8_0.gguf",
+   "pin": "a22a344dacbf2426b62de8cb6ecc96d0094fe45eb40419c872faa17ea3f780d3",
+   "hub_sha256": "a22a344dacbf2426b62de8cb6ecc96d0094fe45eb40419c872faa17ea3f780d3",
+   "pin_status": "match",
+   "repo": "cstr/pix2struct-GGUF",
+   "revision": "cc1f6cd992490aaeddab56897d549a8fdfc99782",
+   "path": "pix2struct-textcaps-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "deepseek-ocr2": {
+   "file": "deepseek-ocr2-q4_k-stacked.gguf",
+   "pin": "d1363c88a90d43bc912a041e53534c36e55ebc0591079070e5560534631db911",
+   "hub_sha256": "d1363c88a90d43bc912a041e53534c36e55ebc0591079070e5560534631db911",
+   "pin_status": "match",
+   "repo": "cstr/deepseek-ocr2-crispembed-GGUF",
+   "revision": "731d9377ea2a2f32b663267130ded422e8fe06f2",
+   "path": "deepseek-ocr2-q4_k-stacked.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "deepseek-ocr2-ref.bin"
+   ]
+  },
+  "unlimited-ocr": {
+   "file": "unlimited-ocr-q4_k-stacked.gguf",
+   "pin": "84a9d88112d01633ba31f589ad5f73aa4bad66cb6e0c97f1188545211b0c85e8",
+   "hub_sha256": "84a9d88112d01633ba31f589ad5f73aa4bad66cb6e0c97f1188545211b0c85e8",
+   "pin_status": "match",
+   "repo": "cstr/unlimited-ocr-crispembed-GGUF",
+   "revision": "79d6658f26712df9479a77d0f0a5aaf8f807b6b5",
+   "path": "unlimited-ocr-q4_k-stacked.gguf",
+   "availability": "listed",
+   "reference_candidates": [
+    "unlimited-ocr-ref.gguf"
+   ]
+  },
+  "minicpm-ocr": {
+   "file": "minicpm-ocr-1.0-f16.gguf",
+   "pin": "e024db8b1312116f68be6318b42203a1f99db6ddcb60fb1fce672f5e8f1f0362",
+   "hub_sha256": "e024db8b1312116f68be6318b42203a1f99db6ddcb60fb1fce672f5e8f1f0362",
+   "pin_status": "match",
+   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
+   "revision": "6705b0652744a880e79c8ec856fac73ce56e1105",
+   "path": "minicpm-ocr-1.0-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "minicpm-ocr-q8": {
+   "file": "minicpm-ocr-1.0-q8_0.gguf",
+   "pin": "381065950c5cc5fa5579e7dcde2b0ba9091386732941ad555673e30064e4d412",
+   "hub_sha256": "381065950c5cc5fa5579e7dcde2b0ba9091386732941ad555673e30064e4d412",
+   "pin_status": "match",
+   "repo": "cstr/MiniCPM-OCR-1.0-GGUF",
+   "revision": "e7d49f3188e00d89b4058d0c0b12ef928a772aba",
+   "path": "minicpm-ocr-1.0-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "unlimited-ocr2": {
+   "file": "unlimited-ocr-2-f16.gguf",
+   "pin": "487b887eddaf73e070cd98c3e10d112d21749036ca06b5e7fc103c3fb4def517",
+   "hub_sha256": "487b887eddaf73e070cd98c3e10d112d21749036ca06b5e7fc103c3fb4def517",
+   "pin_status": "match",
+   "repo": "cstr/Unlimited-OCR-2-GGUF",
+   "revision": "e3af0c0c4bfa241c161db64ca36f3c63d3ca8378",
+   "path": "unlimited-ocr-2-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "unlimited-ocr2-q8": {
+   "file": "unlimited-ocr-2-q8_0.gguf",
+   "pin": "2fc126fc4508f57d409a1689e38a0506df1932d45daffaec00d6d7e0234526d7",
+   "hub_sha256": "2fc126fc4508f57d409a1689e38a0506df1932d45daffaec00d6d7e0234526d7",
+   "pin_status": "match",
+   "repo": "cstr/Unlimited-OCR-2-GGUF",
+   "revision": "e3af0c0c4bfa241c161db64ca36f3c63d3ca8378",
+   "path": "unlimited-ocr-2-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "jina-ocr-v1": {
+   "file": "jina-ocr-v1-q4_k.gguf",
+   "pin": "43eb656a033a9d67c0a3c7531130a51e56d3170c6d38d76266c3f09404cb6cd4",
+   "hub_sha256": "43eb656a033a9d67c0a3c7531130a51e56d3170c6d38d76266c3f09404cb6cd4",
+   "pin_status": "match",
+   "repo": "cstr/jina-ocr-v1-GGUF",
+   "revision": "b27a3836fdab18dd3f1c51e1d41a5038b406a000",
+   "path": "jina-ocr-v1-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "jina-ocr-v1-q8": {
+   "file": "jina-ocr-v1-q8_0.gguf",
+   "pin": "5000242c0b13be4f890172350e61d52ab3fa8351a8260319119c0ba93d382b3a",
+   "hub_sha256": "5000242c0b13be4f890172350e61d52ab3fa8351a8260319119c0ba93d382b3a",
+   "pin_status": "match",
+   "repo": "cstr/jina-ocr-v1-GGUF",
+   "revision": "b27a3836fdab18dd3f1c51e1d41a5038b406a000",
+   "path": "jina-ocr-v1-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "paddleocr-vl": {
+   "file": "paddleocr-vl-0.9b-q8_0.gguf",
+   "pin": "d2d8b7fd9e8b10c70c4ad225d788725ee37781b21f9b8c15260a367ec40b1522",
+   "hub_sha256": "d2d8b7fd9e8b10c70c4ad225d788725ee37781b21f9b8c15260a367ec40b1522",
+   "pin_status": "match",
+   "repo": "cstr/paddleocr-vl-0.9b-GGUF",
+   "revision": "b009ad150a651289c55c455bd10aa3767c93e949",
+   "path": "paddleocr-vl-0.9b-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "paddleocr-vl-q4k": {
+   "file": "paddleocr-vl-0.9b-q4_k.gguf",
+   "pin": "fc384fba96e879a0937214ec857b3b5bde281146df36b439eb19d112a3d06491",
+   "hub_sha256": "fc384fba96e879a0937214ec857b3b5bde281146df36b439eb19d112a3d06491",
+   "pin_status": "match",
+   "repo": "cstr/paddleocr-vl-0.9b-GGUF",
+   "revision": "b009ad150a651289c55c455bd10aa3767c93e949",
+   "path": "paddleocr-vl-0.9b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "paddleocr-vl-1.6": {
+   "file": "paddleocr-vl-1.6-q8_0.gguf",
+   "pin": "c391d21782656e3cede0cfd9978bb2c8ca631141cfeadd3be443c75433416944",
+   "hub_sha256": "c391d21782656e3cede0cfd9978bb2c8ca631141cfeadd3be443c75433416944",
+   "pin_status": "match",
+   "repo": "cstr/paddleocr-vl-1.6-GGUF",
+   "revision": "559be8dd7e4139ab1afe071a0ff24cadfc8e53a7",
+   "path": "paddleocr-vl-1.6-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "paddleocr-vl-1.6-q4k": {
+   "file": "paddleocr-vl-1.6-q4_k.gguf",
+   "pin": "b79cf7c5975ee41fa11ac6e0f2a704824630e4ae1c6ed7c5626bd30dbf20f969",
+   "hub_sha256": "b79cf7c5975ee41fa11ac6e0f2a704824630e4ae1c6ed7c5626bd30dbf20f969",
+   "pin_status": "match",
+   "repo": "cstr/paddleocr-vl-1.6-GGUF",
+   "revision": "559be8dd7e4139ab1afe071a0ff24cadfc8e53a7",
+   "path": "paddleocr-vl-1.6-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "paddleocr-vl-1.8": {
+   "file": "paddleocr-vl-1.8-f16.gguf",
+   "pin": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+   "hub_sha256": "fc6093699582feb01ee68851e8710a5ebc29423fe781fe50011fac70e38671b3",
+   "pin_status": "match",
+   "repo": "cstr/paddleocr-vl-1.8-GGUF",
+   "revision": "b922e8c1af97c449479d30786096c5d1362b0c13",
+   "path": "paddleocr-vl-1.8-f16.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "lightonocr": {
+   "file": "lightonocr-1b-q4_k.gguf",
+   "pin": "c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f",
+   "hub_sha256": "c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f",
+   "pin_status": "match",
+   "repo": "cstr/lightonocr-GGUF",
+   "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+   "path": "lightonocr-1b-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-eng": {
+   "file": "tesseract-eng-q8_0.gguf",
+   "pin": "dffd3f05d23d3eed979d1c4dd3b7555192c2b0e16c494e6146a9a232e9fe7e74",
+   "hub_sha256": "dffd3f05d23d3eed979d1c4dd3b7555192c2b0e16c494e6146a9a232e9fe7e74",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-eng-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-deu": {
+   "file": "tesseract-deu-q8_0.gguf",
+   "pin": "7d41b26510033db7118ecc4f5b3b0b9d7fa91a5467695d552086a6b6a98b5a23",
+   "hub_sha256": "7d41b26510033db7118ecc4f5b3b0b9d7fa91a5467695d552086a6b6a98b5a23",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-deu-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-fra": {
+   "file": "tesseract-fra-q8_0.gguf",
+   "pin": "6b1924b07f53c96602f55bd348169b3fb4c8a3eac932975bfc3d24aded6e3cec",
+   "hub_sha256": "6b1924b07f53c96602f55bd348169b3fb4c8a3eac932975bfc3d24aded6e3cec",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-fra-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-spa": {
+   "file": "tesseract-spa-q8_0.gguf",
+   "pin": "235899923a64f90404966ed2a9363b1570703f91ceaa8bec1df23883d652bcd9",
+   "hub_sha256": "235899923a64f90404966ed2a9363b1570703f91ceaa8bec1df23883d652bcd9",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-spa-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-ita": {
+   "file": "tesseract-ita-q8_0.gguf",
+   "pin": "32dfc9a9043f55e0d16ec5d34b3774f2d206e4822b6f306c4be0f58e410bd495",
+   "hub_sha256": "32dfc9a9043f55e0d16ec5d34b3774f2d206e4822b6f306c4be0f58e410bd495",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-ita-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-por": {
+   "file": "tesseract-por-q8_0.gguf",
+   "pin": "9bb273ec04180a51630259947a4775bac1548aedcd712736da1ffbed8da475da",
+   "hub_sha256": "9bb273ec04180a51630259947a4775bac1548aedcd712736da1ffbed8da475da",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-por-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-nld": {
+   "file": "tesseract-nld-q8_0.gguf",
+   "pin": "f34ffbb572bfb9e8734bf944bfebb5db7d587fd025d05812b69027826164d0fe",
+   "hub_sha256": "f34ffbb572bfb9e8734bf944bfebb5db7d587fd025d05812b69027826164d0fe",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-nld-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-rus": {
+   "file": "tesseract-rus-q8_0.gguf",
+   "pin": "a4d5d8dbe6ea617b6122771ce778cef8142e9e9d25e6da017e44c9ab88aa2073",
+   "hub_sha256": "a4d5d8dbe6ea617b6122771ce778cef8142e9e9d25e6da017e44c9ab88aa2073",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-rus-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-ara": {
+   "file": "tesseract-ara-q8_0.gguf",
+   "pin": "9fd77094214a43e0325a2f0c2c1470237cffdcef3b13efe0882c1d0ed99b3853",
+   "hub_sha256": "9fd77094214a43e0325a2f0c2c1470237cffdcef3b13efe0882c1d0ed99b3853",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-ara-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-chi-sim": {
+   "file": "tesseract-chi_sim-q8_0.gguf",
+   "pin": "32638793f3063a25e711dd1178b3af3be1a8194b415a5bd0d2754a6a50fda4be",
+   "hub_sha256": "32638793f3063a25e711dd1178b3af3be1a8194b415a5bd0d2754a6a50fda4be",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-chi_sim-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-jpn": {
+   "file": "tesseract-jpn-q8_0.gguf",
+   "pin": "82e005798c119d3ad50fd4de50bba04b6b6299db2932e48605a15b2f047e1caa",
+   "hub_sha256": "82e005798c119d3ad50fd4de50bba04b6b6299db2932e48605a15b2f047e1caa",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-jpn-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tesseract-kor": {
+   "file": "tesseract-kor-q8_0.gguf",
+   "pin": "8f0772c50281a43fa23c7049f589a0b39e137975b9a07bf372b76be27afec015",
+   "hub_sha256": "8f0772c50281a43fa23c7049f589a0b39e137975b9a07bf372b76be27afec015",
+   "pin_status": "match",
+   "repo": "cstr/tesseract-lstm-GGUF",
+   "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a",
+   "path": "tesseract-kor-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "texteller-3": {
+   "file": "texteller-3-q8_0.gguf",
+   "pin": "604f4ba6274631ca3cdaacfa68bd02e82786384b5eb91da2858d6bf11c4c7680",
+   "hub_sha256": "604f4ba6274631ca3cdaacfa68bd02e82786384b5eb91da2858d6bf11c4c7680",
+   "pin_status": "match",
+   "repo": "cstr/texteller-3-GGUF",
+   "revision": "65ae064f009ba018e3712b7e685e5e84cf9d1c7c",
+   "path": "texteller-3-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "smt-grandstaff": {
+   "file": "smt-grandstaff-q8_0.gguf",
+   "pin": "f6612885a8d7015bef5ab7f045a37a0f667575f4b65b324a353cf348d6edc752",
+   "hub_sha256": "f6612885a8d7015bef5ab7f045a37a0f667575f4b65b324a353cf348d6edc752",
+   "pin_status": "match",
+   "repo": "cstr/smt-grandstaff-GGUF",
+   "revision": "8e1595591659aa03cf1e71aab5aa03e8f3fccd7e",
+   "path": "smt-grandstaff-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "smt-fp": {
+   "file": "smt-fp-grandstaff-q8_0.gguf",
+   "pin": "2f53c0a93c0c2f7c289f69dcc10b36464a5bfed07ad2ed89df42582d5675272c",
+   "hub_sha256": "2f53c0a93c0c2f7c289f69dcc10b36464a5bfed07ad2ed89df42582d5675272c",
+   "pin_status": "match",
+   "repo": "cstr/smt-fp-grandstaff-GGUF",
+   "revision": "522e448e70c5c4b5ab4ceb793610b0aad9d27c53",
+   "path": "smt-fp-grandstaff-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "tromr": {
+   "file": "tromr-q8_0.gguf",
+   "pin": "dcefa3654290c2d0fd170cab75404b478b28ad926566c45c57dbd5bb299c105e",
+   "hub_sha256": "dcefa3654290c2d0fd170cab75404b478b28ad926566c45c57dbd5bb299c105e",
+   "pin_status": "match",
+   "repo": "cstr/tromr-GGUF",
+   "revision": "f7912e2c68d5d89c9ff2546bbbcc736268822af0",
+   "path": "tromr-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "flova": {
+   "file": "flova-q8_0.gguf",
+   "pin": "5314edac8b9a1e41a738922dcadcabd24436072648b96860635e5dce2dd9cdcc",
+   "hub_sha256": "5314edac8b9a1e41a738922dcadcabd24436072648b96860635e5dce2dd9cdcc",
+   "pin_status": "match",
+   "repo": "cstr/flova-omr-GGUF",
+   "revision": "ad76c85964cc38d376d328de66835dcf1e626469",
+   "path": "flova-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "flova-q4k": {
+   "file": "flova-q4_k.gguf",
+   "pin": "293567af52fc74d7ade7d088e274c16dafd1dc8de2636765c802a87dfe3c0480",
+   "hub_sha256": "293567af52fc74d7ade7d088e274c16dafd1dc8de2636765c802a87dfe3c0480",
+   "pin_status": "match",
+   "repo": "cstr/flova-omr-GGUF",
+   "revision": "ad76c85964cc38d376d328de66835dcf1e626469",
+   "path": "flova-q4_k.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "flova-q8": {
+   "file": "flova-q8_0.gguf",
+   "pin": "5314edac8b9a1e41a738922dcadcabd24436072648b96860635e5dce2dd9cdcc",
+   "hub_sha256": "5314edac8b9a1e41a738922dcadcabd24436072648b96860635e5dce2dd9cdcc",
+   "pin_status": "match",
+   "repo": "cstr/flova-omr-GGUF",
+   "revision": "ad76c85964cc38d376d328de66835dcf1e626469",
+   "path": "flova-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  },
+  "transcoda": {
+   "file": "transcoda-q8_0.gguf",
+   "pin": "a6a977676339a7add577aa95089c2d30fb912b185ef117b068fe826e91a8a283",
+   "hub_sha256": "a6a977676339a7add577aa95089c2d30fb912b185ef117b068fe826e91a8a283",
+   "pin_status": "match",
+   "repo": "cstr/transcoda-omr-GGUF",
+   "revision": "5f4c34c2aff379de5c9121874c626a59598f948d",
+   "path": "transcoda-q8_0.gguf",
+   "availability": "listed",
+   "reference_candidates": []
+  }
+ }
+}

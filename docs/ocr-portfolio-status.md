@@ -30,6 +30,16 @@ coordinate output remain unchanged. See [runtime controls](environment-variables
 for individual rollback settings. The following tables retain the original
 measurements to make regressions reproducible.
 
+### Registry check on 22 December
+
+The [Hub metadata audit](../tests/results/ocr-portfolio/registry-pins.json)
+at `1cc35a57a` matched all 99 hosted aliases in the OCR inventory to
+their pinned SHA-256 values across 97 distinct files. The local entries
+are `easyocr-english-g2`, `easyocr-latin-g2` and `mixtex-zhen`.
+OvisOCR3 uses a reconstructed checkpoint outside this registry.
+See the [CLI receipts](../tests/results/ocr-portfolio/registry-defaults.json)
+for a smaller set tested with real downloads and offline inference.
+
 ### Published precision variants
 
 | CLI alias | Size (MiB) | CPU evidence |
@@ -1001,7 +1011,7 @@ See the [full-page source replay](#granite-full-page-python-replay) for F16.
 
 | Family | What the CPU evidence supports | What still needs work |
 |---|---|---|
-| OvisOCR3 | At 4,032 patches the [test-only Markdown replay](ovisocr3-parity.md#native-replay-at-4032-patches) matched 689 and 1,543 completion IDs through EOS | 39/40 and 40/40 prefill checks. One final norm max error missed by 6.9%. Shipping plain mode caps at 1,024 patches. [Full paper](ovisocr3-parity.md#full-resolution-space-paper) matched 1,679 IDs and 39/40 stages. Other full-sized examples and BF16 remain unverified |
+| OvisOCR3 | At 4,032 patches the [test-only Markdown replay](ovisocr3-parity.md#native-replay-at-4032-patches) matched 689 and 1,543 completion IDs through EOS | 39/40 and 40/40 prefill checks. One final norm max error missed by 6.9%. Shipping plain mode caps at 1,024 patches. [Full paper](ovisocr3-parity.md#full-resolution-space-paper) matched 1,679 IDs and 39/40 stages. [Same-input RMSNorm](ovisocr3-parity.md#isolating-the-last-normalization-on-22-december) passed. Drift enters earlier. Other full-sized examples and BF16 remain unverified |
 | OvisOCR2 | F16 is suitable for testing small crops | Poor full-page results, especially the form. Keep independent of OvisOCR3 |
 | InternVL2-1B | Exact short fixture, earlier corrected F16 replay 163/163 | 104 Q4_K misses on that replay. Prefer Q8 on pages, still 11.43% CER |
 | H2OVL 2B | F16 54/54. Q8 preserved last argmax | 12 Q8 misses starting at decoder layer 7, last logits 0.998037 |

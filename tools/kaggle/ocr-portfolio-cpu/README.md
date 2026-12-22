@@ -54,7 +54,11 @@ historical shards intentionally preserve old failures. Set the revision
 in the relevant branch to a new public commit to test a fix. Manifest
 entries tracking main may move. Preserve the resolved model revisions
 when repeating them. Run `inventory.py` from the checkout for a fresh
-metadata-only inventory.
+metadata-only inventory. Use `python inventory.py --check > registry-pins.json`
+to compare each hosted URL in the OCR inventory with its entry in
+`model_hashes.h` and the Hub LFS SHA-256 at the requested revision.
+Local and external entries are listed separately. A missing file, digest
+or pin fails the check. This does not exercise the native loader.
 
 License settings start empty. In the private copy only, map exact case
 names in `ACCEPTED` to the corresponding loader key in `worker` after
@@ -161,6 +165,18 @@ To isolate decoding on Linux with the pinned ggml submodule, run
 from the repository root with g++, NumPy and Pillow. PAGES holds the six
 original images. The script checks the input and both archived tensor
 hashes before comparing stb_image with Pillow. No weights are needed.
+
+### OvisOCR3 final normalization
+
+Run `ovis_norm.py` as a private CPU script with internet access and no
+input datasets. The worker uses the pinned Space paper and verifies the
+F16 conversion. It writes the layer 23 and norm arrays to temporary
+storage. Retain `paper.log`, `page-report.json` and `norm-report.json`.
+Check `original_rc` and `prefill_pass` even if Kaggle marks the script
+complete. A completed diagnosis can include a failed parity check.
+The three comparisons use the existing elementwise budget in
+`tests/qwen35_parity.h`. The same-input control uses native layer 23
+states in the original Python module.
 
 ### Granite full-page source comparison
 
