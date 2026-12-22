@@ -17,7 +17,7 @@ Use the [portfolio report](docs/ocr-portfolio-status.md), [alias hashes](tests/r
 [dated results](HISTORY.md#ocr-evidence-through-22-december-2026) to select
 a control. The historical 96-alias coverage table predates registry changes.
 Verify the actual current file behind an alias. The [compact gates](#compact-ocr-support-and-quality-gates)
-below still apply. In this sweep use hosted CPU. Local A1000 and Kaggle GPU
+below still apply. Prefer hosted CPU. Coordinate any Colab GPU use in the claims table. Local A1000 and Kaggle GPU
 runs are deferred. Keep model transfers off the local connection.
 
 ### OCR claims
@@ -30,9 +30,9 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| FIX-01 | Active | `audit/ocr-firered-20261222` at `ada385480` | `models/convert-firered-ocr-to-gguf.py` and FireRed CLI prompt tests, `tests/results/ocr-portfolio/firered/20261222/` | CPU source and fixture audit only | 2026-12-22 11:18 UTC. Reproduce numeric IDs and validate BPE export. Stop before hosted replay. |
-| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet crop labels and matcher tests, `tests/results/ocr-portfolio/dbnet/20261222/` | CPU source and fixture audit only | 2026-12-22 11:18 UTC. Freeze form and receipt labels before comparing boxes. Stop before hosted replay. |
-| QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B vision precision analysis and tests, `tests/results/ocr-portfolio/qwen3vl/20261222/` | CPU source and fixture audit only | 2026-12-22 11:18 UTC. Trace the 58-tap baseline and first quantized loss. Stop before hosted replay. |
+| FIX-01 | Active | `audit/ocr-firered-20261222` at `ada385480` | `models/convert-firered-ocr-to-gguf.py` and FireRed CLI prompt tests, `tests/results/ocr-portfolio/firered/20261222/` | CPU source and fixture audit only | 2026-12-22 11:18 UTC. Reproduce numeric IDs and validate BPE export. Private Kaggle CPU if available. |
+| DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet crop labels and matcher tests, `tests/results/ocr-portfolio/dbnet/20261222/` | CPU source and fixture audit only | 2026-12-22 11:18 UTC. Freeze form and receipt labels before comparing boxes. Focused CI only if queue clears. |
+| QNT-01 | Active | `audit/ocr-qwen3vl-20261222` at `ada385480` | Qwen3-VL 2B vision precision analysis and tests, `tests/results/ocr-portfolio/qwen3vl/20261222/` | CPU source and fixture audit only | 2026-12-22 11:18 UTC. Trace the 58-tap baseline and first quantized loss. Bounded Colab GPU if idle. |
 | MIN-2604 | Conditional, unstarted | `feat/mineru2604-decoder-attribution-20261219`, verify base | `docs/qwen2vl-q4k-recipes.md` and new `tests/results/qwen2vl-q4k/` receipts | Respect existing reservation | Confirm ownership before dispatch |
 
 At a checkpoint update only your claim. Move finished evidence to HISTORY,
