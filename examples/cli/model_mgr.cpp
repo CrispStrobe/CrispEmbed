@@ -1503,14 +1503,15 @@ static const ModelEntry k_registry[] = {
     // with unilateral amendment clause, mandatory attribution, use restrictions).
     // Code kept in feat/dots-ocr branch only.
 
-    { "firered-ocr", "firered-ocr-q8_0.gguf",
-      "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/main/firered-ocr-q8_0.gguf",
-      "FireRed-OCR (Qwen3-VL 2B, GRPO, tables+LaTeX)", "2249 MB", "apache-2.0",
+    { "firered-ocr", "firered-ocr-q8_0-54066dbb0feb.gguf",
+      "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/"
+      "fa262802ee549d598838a76f3f029906977b0404/firered-ocr-q8_0-54066dbb0feb.gguf",
+      "FireRed-OCR Q8_0 (Qwen3-VL 2B, BPE, tables and LaTeX)", "2292 MB", "apache-2.0",
       "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF" },
 
     { "firered-ocr-q4k", "firered-ocr-q4_k.gguf",
       "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/main/firered-ocr-q4_k.gguf",
-      "FireRed-OCR Q4_K (Qwen3-VL 2B)", "1577 MB", "apache-2.0",
+      "FireRed-OCR Q4_K (legacy, no tokenizer, emits token IDs, use firered-ocr)", "1577 MB", "apache-2.0",
       "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF" },
 
     { "nafnet-denoise", "nafnet-sidd-w32-q8_0.gguf",

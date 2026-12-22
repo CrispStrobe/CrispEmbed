@@ -1,5 +1,12 @@
 ## OCR evidence through 22 December 2026
 
+### FireRed-OCR Q8_0 publication
+
+Published the [tokenizer-equipped Q8_0 file](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/fa262802ee549d598838a76f3f029906977b0404)
+under a new filename. Full readback matched the decoded control's
+SHA-256. The CLI registry and generated hash table pin that revision.
+Original URLs remain available for older clients.
+
 ### FireRed-OCR portable precision run
 
 The [retained CPU report](tests/results/ocr-portfolio/firered/20261222/position/report.json)

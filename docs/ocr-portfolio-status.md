@@ -350,8 +350,10 @@ BPE data. All 625 tensor shapes matched the pinned upstream inventory.
 Q4_K missed its threshold despite the strong merger result. Real page
 accuracy remains open.
 
-Both registered aliases still select older tokenizerless files at this
-checkpoint. Use a fresh conversion until the replacement is verified.
+The `firered-ocr` alias now selects the [verified Q8_0 conversion](https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/tree/fa262802ee549d598838a76f3f029906977b0404).
+Its new cache filename avoids reuse of the old tokenizerless weights.
+The legacy `firered-ocr-q4k` still prints token IDs. Avoid it for OCR.
+Clean-cache CLI verification is pending.
 
 The published fixture used to exit successfully with no comparisons.
 The [first full replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/50776775831)
