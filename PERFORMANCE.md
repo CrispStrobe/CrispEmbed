@@ -4,6 +4,29 @@ Shared Linux x86-64 cloud VM, Release build, one thread. The CLI took 0.22 to
 0.42 s for 12 pages at 150 dpi with known text, including model load and PNG
 decoding. The parity run needed 4.9 s for 1,140 generated pages with two models.
 
+## WASM matrix products (`CRISPEMBED_WASM_MATMUL`, default off) — 23 December 2026
+
+One thread, emsdk 6.0.2, shared 4-core Linux machine, so read the ratios. Time per
+1000 products in ns with `tests/wasm-matmul` in Node:
+
+| weights | rows × columns × length | ggml | kernel |
+|---|---|---:|---:|
+| Q8_0 | 1536 × 64 × 384 | 241 | 113 |
+| Q8_0 | 384 × 32 × 1536 | 160 | 74 |
+| Q8_0 | 512 × 3 × 512 | 163 | 93 |
+| Q8_0 | 2048 × 2 × 512 | 161 | 130 |
+| Q8_0 | 512 × 1 × 512 | 160 | 137 |
+| F32 | 512 × 512 × 32 | 369 | 141 |
+| F32 | 256 × 256 × 256 | 180 | 94 |
+
+multilingual-e5-small Q8_0, 36 German passages in Chromium, median of 6 runs:
+5.9 s before, 3.5 s with the gate (1.7×). With the gate unset or `0` all
+vectors are bit-identical to the previous build. With the gate they are not:
+smallest cosine to the previous build 0.99995. Mean cosine to the original F32
+model is 0.99626 before and 0.99628 with it; the nearest neighbour agrees with
+F32 for 35 and 34 of 36 passages. One model and 36 texts do not settle a new
+default, so the gate stays off.
+
 ## PP-OCRv6 tilted pages and Vulkan GPU defaults — 15 December 2026
 
 Windows laptop, RTX A1000 (4 GB) via Vulkan beside an integrated GPU, 13

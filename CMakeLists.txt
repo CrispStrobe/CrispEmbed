@@ -1654,6 +1654,8 @@ if(CRISPEMBED_WASM AND EMSCRIPTEN)
         OUTPUT_NAME  crispembed_ocr
         SUFFIX       ".js"
     )
+    include(cmake/WasmMatmul.cmake)
+    crispembed_wasm_matmul(crispembed-wasm)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -1814,6 +1816,8 @@ if(CRISPEMBED_WASM_EMBED AND EMSCRIPTEN)
         OUTPUT_NAME  crispembed_embed
         SUFFIX       ".js"
     )
+    include(cmake/WasmMatmul.cmake)
+    crispembed_wasm_matmul(crispembed-embed-wasm)
 endif()
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
 # Standalone validation executables follow the same platform rule as the CLI

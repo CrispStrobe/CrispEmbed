@@ -113,6 +113,14 @@ inventory: *production default (opt-out)*, *default-off experimental / opt-in*,
 per-backend Q8_0 activation-rounding candidate in `src/crispembed.cpp`. The
 model A/B rejected it (8/10 finals); keep it off.
 
+### WASM matrix products
+
+`CRISPEMBED_WASM_MATMUL` (default off, `core_env::on`) computes Q8_0 and F32
+matrix products four rows at a time in browser builds (`src/wasm_matmul.cpp`,
+about 1.7× for e5-small). Sums are added in another order, so results differ in
+the last bits and quantised models can round differently. Set it before the
+module starts: `preRun: [m => { m.ENV.CRISPEMBED_WASM_MATMUL = '1'; }]`.
+
 ### MoEdern (moedern-1.5m / 27m / 115m)
 
 All default off (`core_env::on`).
@@ -542,7 +550,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-580 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+581 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1813,6 +1821,12 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_VIT_EMBED_BENCH` | on | off | bool | debug | `src/vit_embed.cpp` |  |
+
+### wasm_matmul
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_WASM_MATMUL` | on | off | bool | default-off experimental / opt-in | `src/wasm_matmul.cpp` | Four rows at a time for Q8_0 and F32 matrix products in browser builds. |
 
 ### non-prefixed (legacy / third-party)
 
