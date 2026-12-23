@@ -1,3 +1,13 @@
+## Faster matrix products in browser builds, default off (23 December 2026)
+
+`src/wasm_matmul.cpp` answers ggml's calls to `llamafile_sgemm()` in both WASM
+builds, four rows at a time, for Q8_0 and F32. `CRISPEMBED_WASM_MATMUL=1`
+enables it; unset, output is bit-identical. A first version cached rearranged
+weights by address and was wrong after a model was replaced; this one keeps
+nothing between calls, and `tests/wasm-matmul` checks that. Both build scripts
+now set `GGML_LLAMAFILE=ON`, which ggml needs to make these calls. Numbers in
+[PERFORMANCE.md](PERFORMANCE.md).
+
 ## OCR evidence through 22 December 2026
 
 ### Qwen3-VL 2B repeated text

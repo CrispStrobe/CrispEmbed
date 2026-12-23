@@ -71,7 +71,7 @@ EXPORTED_FUNCS="[\
 
 EXPORTED_RUNTIME="[\
 'ccall','cwrap','FS','MEMFS','getValue','setValue','UTF8ToString','stringToUTF8','lengthBytesUTF8',\
-'HEAPU8','HEAP8','HEAPU32','HEAP32','HEAPF32'\
+'HEAPU8','HEAP8','HEAPU32','HEAP32','HEAPF32','ENV'\
 ]"
 
 # SIMD flags
@@ -91,7 +91,7 @@ emcmake cmake -S . -B "$BUILD_DIR" \
     -DGGML_METAL=OFF \
     -DGGML_VULKAN=OFF \
     -DGGML_BLAS=OFF \
-    -DGGML_LLAMAFILE=OFF \
+    -DGGML_LLAMAFILE=ON \
     -DGGML_OPENMP=OFF \
     -DCRISPEMBED_BUILD_SHARED=OFF \
     -DCRISPEMBED_WASM_EMBED=ON \
