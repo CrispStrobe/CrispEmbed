@@ -495,6 +495,7 @@ Utility libraries (not model backends) follow a lighter pattern.
 | OCR renderers (text, hOCR, ALTO, PDF) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OCR pipeline (det+rec+reading order) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OCR full pipeline (cleanup+routing) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Document splitting, standalone and as an OCR/Marker step ([`docs/doc-split.md`](doc-split.md)) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Text detection (DBNet/Surya standalone) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Layout detection (RT-DETRv2 17-class) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Punctuation restoration | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |

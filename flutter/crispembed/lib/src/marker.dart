@@ -5,6 +5,8 @@ import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
 
+import 'doc_split.dart';
+
 final class _Config extends Struct {
   @UintPtr()
   external int structSize;
@@ -315,6 +317,29 @@ class CrispMarker {
     final p = _lib.lookupFunction<_StringN, _StringD>('crispembed_marker_progress')(_ctx);
     if (p == nullptr) throw StateError(_errorText());
     return jsonDecode(p.toDartString()) as Map<String, dynamic>;
+  }
+
+  /// Split the last converted PDF into documents with a PageCleave model file.
+  /// The original file must still be readable; pages are numbered from 1 in it.
+  List<SplitDocument> splitDocuments(String modelPath, {double? cut}) {
+    _open();
+    _scalar(modelPath);
+    final limit = nativeSplitCut(cut);
+    final fn = _lib.lookupFunction<
+        Pointer<CrispembedDocSplitDocumentFFI> Function(
+            Pointer<Void>, Pointer<Utf8>, Double, Pointer<Int32>),
+        Pointer<CrispembedDocSplitDocumentFFI> Function(Pointer<Void>,
+            Pointer<Utf8>, double, Pointer<Int32>)>('crispembed_marker_split_documents');
+    final model = modelPath.toNativeUtf8();
+    final count = calloc<Int32>();
+    try {
+      final found = fn(_ctx, model, limit, count);
+      if (found == nullptr) throw StateError(_errorText());
+      return copySplitDocuments(found, count.value);
+    } finally {
+      malloc.free(model);
+      calloc.free(count);
+    }
   }
 
   String render([String format = 'markdown']) {

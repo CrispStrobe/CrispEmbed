@@ -78,6 +78,8 @@ extern "C" {
     pub fn crispembed_marker_progress(ctx: *mut CrispembedMarkerContext) -> *const c_char;
     pub fn crispembed_marker_render(ctx: *mut CrispembedMarkerContext, format: *const c_char) -> *const c_char;
     pub fn crispembed_marker_metadata(ctx: *mut CrispembedMarkerContext) -> *const c_char;
+    pub fn crispembed_marker_split_documents(ctx: *mut CrispembedMarkerContext, model_path: *const c_char,
+        cut: f64, out_n: *mut c_int) -> *const CrispembedDocSplitDocument;
     pub fn crispembed_marker_error(ctx: *const CrispembedMarkerContext) -> *const c_char;
     pub fn crispembed_marker_asset_count(ctx: *const CrispembedMarkerContext) -> c_int;
     pub fn crispembed_marker_asset_name(ctx: *const CrispembedMarkerContext, index: c_int) -> *const c_char;
@@ -221,6 +223,24 @@ pub struct CrispembedOcrResult {
     // not the recognition, which is what made it look like a model problem.
     pub orientation_angle: c_int,
     pub orientation_confidence: c_float,
+}
+
+/// Opaque document splitter (PageCleave).
+#[repr(C)]
+pub struct CrispembedDocSplitContext {
+    _private: [u8; 0],
+}
+
+/// Side of the grey page square used by document splitting, in pixels.
+pub const CRISPEMBED_DOC_SPLIT_PAGE_SIZE: usize = 224;
+
+/// One split document; page numbers start at 1 and both ends are included.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CrispembedDocSplitDocument {
+    pub first_page: c_int,
+    pub last_page: c_int,
+    pub start_probability: f64,
 }
 
 /// Flat config for the OCR pipeline orchestrator (slice A: DBNet+TrOCR).
@@ -1055,6 +1075,48 @@ extern "C" {
         ctx: *mut c_void,
         out_len: *mut c_int,
     ) -> *const c_char;
+
+    /// Optional document-splitting step; later successful runs record their page.
+    pub fn crispembed_ocr_pipeline_set_doc_split(
+        ctx: *mut c_void,
+        model_path: *const c_char,
+        cut: f64,
+    ) -> c_int;
+    /// Documents in the recorded pages. Owned by ctx until the next call.
+    pub fn crispembed_ocr_pipeline_documents(
+        ctx: *mut c_void,
+        out_n: *mut c_int,
+    ) -> *const CrispembedDocSplitDocument;
+    pub fn crispembed_ocr_pipeline_reset_pages(ctx: *mut c_void);
+
+    // ── Document splitting (PageCleave) ─────────────────────────────────
+    pub fn crispembed_doc_split_init(model_path: *const c_char) -> *mut CrispembedDocSplitContext;
+    pub fn crispembed_doc_split_free(ctx: *mut CrispembedDocSplitContext);
+    pub fn crispembed_doc_split_error(ctx: *const CrispembedDocSplitContext) -> *const c_char;
+    pub fn crispembed_doc_split_default_cut(ctx: *const CrispembedDocSplitContext) -> f64;
+    pub fn crispembed_doc_split_prepare_page(
+        pixels: *const u8,
+        width: c_int,
+        height: c_int,
+        channels: c_int,
+        out_square: *mut u8,
+    ) -> c_int;
+    pub fn crispembed_doc_split_prepare_file(
+        image_path: *const c_char,
+        out_square: *mut u8,
+    ) -> c_int;
+    pub fn crispembed_doc_split_run(
+        ctx: *mut CrispembedDocSplitContext,
+        texts: *const *const c_char,
+        squares: *const u8,
+        n_pages: c_int,
+        cut: f64,
+        out_n: *mut c_int,
+    ) -> *const CrispembedDocSplitDocument;
+    pub fn crispembed_doc_split_probabilities(
+        ctx: *const CrispembedDocSplitContext,
+        out_n: *mut c_int,
+    ) -> *const f64;
 
     pub fn crispembed_ocr_pipeline_free(ctx: *mut c_void);
 

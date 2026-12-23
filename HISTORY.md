@@ -1,3 +1,18 @@
+## PageCleave document splitting — 23 December 2026
+
+Native port of PageCleave 1.0.2 (`4fd2ae48`, Apache-2.0): where each document
+starts in one ordered page stack. It is wired through the C ABI, the OCR
+pipeline as an opt-in step, Marker PDFs, CLI, HTTP, Python, Rust, Dart and WASM.
+See the [guide](docs/doc-split.md).
+
+Against the upstream Python package on 1,204 joins, all 482,804 feature values
+are equal and probabilities differ by at most 1.1e-16. The panel is a checked-in
+fixture (31 joins), four upstream sample PDFs (186) and generated stacks (987),
+with both the upstream JSON and the GGUF conversion. The fixture replays in CI
+as `test-pagecleave`; `tests/test_doc_split.py` covers the host surfaces.
+Accuracy on labelled stacks was not measured here: the F1 figures in the guide
+are upstream's.
+
 ## Faster matrix products in browser builds, default off (23 December 2026)
 
 `src/wasm_matmul.cpp` answers ggml's calls to `llamafile_sgemm()` in both WASM

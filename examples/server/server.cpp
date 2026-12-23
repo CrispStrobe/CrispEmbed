@@ -535,15 +535,16 @@ int main(int argc, char ** argv) {
     std::string marker_model_path, marker_pdfium_path;
     int marker_mode = 0;
     bool marker_enabled = false;
-    std::string ocr_det_model_path;  // general OCR: text detection model (DBNet)
-    std::string ocr_rec_model_path;  // general OCR: text recognition model (TrOCR)
-    std::string ocr_engine_name;     // --ocr-engine: explicit orchestrator engine (CLI parity)
-    std::string ocr_cls_model_path;  // --ocr-cls: optional PP-LCNet 0/180 line-orientation classifier
-    std::string layout_model_path;   // layout detection model (RT-DETRv2)
-    std::string oxr_doc_model_path;  // --oxr-doc-model: native OXR document route (CRISPEMBED_OXR_NATIVE_DOC)
-    std::string oxr_doc_layout_path; // --oxr-doc-layout-model: native OXR D-FINE default layout provider
-    std::string table_model_path;    // table cell OCR model (Tesseract-LSTM GGUF)
-    std::string formula_model_path;  // formula OCR model (PP-FormulaNet GGUF)
+    std::string ocr_det_model_path;   // general OCR: text detection model (DBNet)
+    std::string ocr_rec_model_path;   // general OCR: text recognition model (TrOCR)
+    std::string ocr_engine_name;      // --ocr-engine: explicit orchestrator engine (CLI parity)
+    std::string ocr_cls_model_path;   // --ocr-cls: optional PP-LCNet 0/180 line-orientation classifier
+    std::string layout_model_path;    // layout detection model (RT-DETRv2)
+    std::string doc_split_model_path; // --doc-split: PageCleave model for POST /doc/split
+    std::string oxr_doc_model_path;   // --oxr-doc-model: native OXR document route (CRISPEMBED_OXR_NATIVE_DOC)
+    std::string oxr_doc_layout_path;  // --oxr-doc-layout-model: native OXR D-FINE default layout provider
+    std::string table_model_path;     // table cell OCR model (Tesseract-LSTM GGUF)
+    std::string formula_model_path;   // formula OCR model (PP-FormulaNet GGUF)
     bool route_tables = false;
     bool route_formulas = false;
     std::string text_det_model_path;   // surya text detection model
@@ -626,6 +627,8 @@ int main(int argc, char ** argv) {
             ocr_rec_model_path = argv[++i];
         else if (strcmp(argv[i], "--layout") == 0 && i + 1 < argc)
             layout_model_path = argv[++i];
+        else if (strcmp(argv[i], "--doc-split") == 0 && i + 1 < argc)
+            doc_split_model_path = argv[++i];
         else if (strcmp(argv[i], "--oxr-doc-model") == 0 && i + 1 < argc)
             oxr_doc_model_path = argv[++i];
         else if (strcmp(argv[i], "--oxr-doc-layout-model") == 0 && i + 1 < argc)
@@ -707,7 +710,7 @@ int main(int argc, char ** argv) {
         hat_model_path.empty() && dat_model_path.empty() && safmn_model_path.empty() && esrgan_model_path.empty() &&
         swinir_model_path.empty() && moedern_model_path.empty() && tbsrn_model_path.empty() &&
         restormer_model_path.empty() && scunet_model_path.empty() && instructir_model_path.empty() &&
-        adair_model_path.empty() && sam2_model_path.empty()) {
+        adair_model_path.empty() && sam2_model_path.empty() && doc_split_model_path.empty()) {
         fprintf(stderr, "Usage: crispembed-server -m MODEL [--port 8080] [--host 127.0.0.1]\n");
         fprintf(stderr, "  MODEL can be a .gguf path or a model name (auto-downloads from HuggingFace)\n");
         fprintf(stderr, "  Examples: -m all-MiniLM-L6-v2   -m octen-0.6b   -m model.gguf\n");
@@ -739,6 +742,8 @@ int main(int argc, char ** argv) {
         fprintf(stderr, "\nMath OCR (formula recognition):\n");
         fprintf(stderr, "  --ocr MODEL   math OCR model (PP-FormulaNet, HMER, BTTR GGUF)\n");
         fprintf(stderr, "\nLayout detection (document structure):\n");
+        fprintf(stderr,
+                "  --doc-split MODEL  split page stacks into documents (pagecleave); enables POST /doc/split\n");
         fprintf(stderr, "  --layout MODEL   RT-DETRv2 layout detection model GGUF\n");
         fprintf(stderr, "\nText detection:\n");
         fprintf(stderr, "  --text-det MODEL  Surya text line detection model GGUF\n");
@@ -1887,6 +1892,19 @@ int main(int argc, char ** argv) {
         if (!layout_ctx) fprintf(stderr, "Warning: failed to load layout model '%s'\n", layout_model_path.c_str());
     }
 
+    // Document splitting (PageCleave), POST /doc/split
+    crispembed_doc_split_context * doc_split_ctx = nullptr;
+    server_load::counted_mutex doc_split_mutex;
+    if (!doc_split_model_path.empty()) {
+        const std::string resolved = crispembed_mgr::resolve_model(doc_split_model_path, true);
+        doc_split_ctx = resolved.empty() ? nullptr : crispembed_doc_split_init(resolved.c_str());
+        if (!doc_split_ctx) {
+            fprintf(stderr, "error: cannot load document splitting model '%s': %s\n", doc_split_model_path.c_str(),
+                    resolved.empty() ? "not found" : crispembed_doc_split_error(nullptr));
+            return 1;
+        }
+    }
+
     // Experimental native OXR document route (explicit local GGUF, both gates).
     crispembed_oxr_context * oxr_doc_ctx = nullptr;
     server_load::counted_mutex oxr_doc_mutex;
@@ -2856,6 +2874,76 @@ int main(int argc, char ** argv) {
 
         fprintf(stderr, "crispembed-server: /ocr/pipeline in %.1f ms (%d regions, conf=%.2f)\n", ms, n_results,
                 mean_conf);
+        res.set_content(js.str(), "application/json");
+    });
+
+    // POST /doc/split — find where each document starts in one ordered page stack
+    // Request:  {"images": ["/path/p1.png", ...], "texts": ["page 1 text", ...], "cut": 0.48}
+    //           Without "texts" every image is first read by the /ocr/pipeline orchestrator.
+    //           Without "images" only the text is used, which is much less accurate.
+    // Response: {"n_pages": N, "documents": [{"first_page": 1, "last_page": 3, "start_probability": 1.0}],
+    //            "probabilities": [...], "ms": M}, plus "texts" when the server ran the OCR
+    svr.Post("/doc/split", [&](const httplib::Request & req, httplib::Response & res) {
+        auto error = [&](int status, const std::string & message) {
+            res.status = status;
+            res.set_content("{\"error\": \"" + json_escape(message) + "\"}", "application/json");
+        };
+        if (!doc_split_ctx) return error(503, "no document splitting model loaded (use --doc-split MODEL)");
+        std::vector<std::string> images, texts;
+        json_extract_strings(req.body, "images", images);
+        json_extract_strings(req.body, "texts", texts);
+        const bool ocr = texts.empty();
+        if (ocr && images.empty()) return error(400, "provide images, texts or both");
+        double cut = json_extract_number(req.body, "cut", NAN);
+        if (cut < 0 || cut > 1) return error(400, "cut must be between 0 and 1");
+        if (std::isnan(cut)) cut = -1; // not given: the model's own
+        if (!ocr && !images.empty() && images.size() != texts.size())
+            return error(400, "images and texts must have the same length");
+        if (ocr && !ocr_orch_ctx) return error(503, "texts are required: the OCR pipeline is not loaded");
+        for (const auto & path : images)
+            if (path.empty() || !path_within(path, g_image_root)) return error(400, "image path is not allowed");
+        const auto t0 = std::chrono::steady_clock::now();
+        std::vector<uint8_t> squares(images.size() * CRISPEMBED_DOC_SPLIT_SQUARE_BYTES);
+        for (size_t i = 0; i < images.size(); ++i)
+            if (!crispembed_doc_split_prepare_file(images[i].c_str(),
+                                                   squares.data() + i * CRISPEMBED_DOC_SPLIT_SQUARE_BYTES))
+                return error(400, "cannot load page image " + std::to_string(i + 1));
+        for (size_t i = 0; ocr && i < images.size(); ++i) {
+            // Locked per page, so other OCR requests are served between pages.
+            std::lock_guard<server_load::counted_mutex> lock(ocr_orch_mutex);
+            int n = 0;
+            float confidence = 0;
+            const char * text = nullptr;
+            crispembed_ocr_pipeline_run(ocr_orch_ctx, images[i].c_str(), &n, &text, &confidence);
+            if (!text)
+                return error(500, "OCR failed on page " + std::to_string(i + 1) + ": " +
+                                      crispembed_ocr_pipeline_last_error(ocr_orch_ctx));
+            texts.push_back(text);
+        }
+        std::vector<const char *> pages;
+        for (const auto & text : texts) pages.push_back(text.c_str());
+        std::lock_guard<server_load::counted_mutex> lock(doc_split_mutex);
+        int n = 0, n_p = 0;
+        const auto * docs = crispembed_doc_split_run(
+            doc_split_ctx, pages.data(), squares.empty() ? nullptr : squares.data(), (int)pages.size(), cut, &n);
+        if (!docs) return error(500, crispembed_doc_split_error(doc_split_ctx));
+        const double * p = crispembed_doc_split_probabilities(doc_split_ctx, &n_p);
+        std::ostringstream js;
+        js << std::fixed << std::setprecision(6) << "{\"n_pages\":" << n_p << ",\"documents\":[";
+        for (int i = 0; i < n; ++i)
+            js << (i ? "," : "") << "{\"first_page\":" << docs[i].first_page << ",\"last_page\":" << docs[i].last_page
+               << ",\"start_probability\":" << docs[i].start_probability << "}";
+        js << "],\"probabilities\":[";
+        for (int i = 0; i < n_p; ++i) js << (i ? "," : "") << p[i];
+        js << "]";
+        if (ocr) {
+            js << ",\"texts\":[";
+            for (size_t i = 0; i < texts.size(); ++i) js << (i ? "," : "") << "\"" << json_escape(texts[i]) << "\"";
+            js << "]";
+        }
+        const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+        js << ",\"ms\":" << std::setprecision(1) << ms << "}";
+        fprintf(stderr, "crispembed-server: /doc/split in %.1f ms (%d pages, %d documents)\n", ms, n_p, n);
         res.set_content(js.str(), "application/json");
     });
 
@@ -4749,6 +4837,7 @@ int main(int argc, char ** argv) {
         if (ner_ctx) js << ", \"ner\": true";
         if (pix2struct_ctx) js << ", \"pix2struct\": true";
         if (ocr_orch_ctx) js << ", \"ocr_orchestrator\": true";
+        if (doc_split_ctx) js << ", \"doc_split\": true";
         if (text_sr_ctx)
             js << ", \"text_sr\": true, \"text_sr_upscale\": " << crispembed_text_sr_upscale_factor(text_sr_ctx);
         if (pan_sr_ctx) js << ", \"pan_sr\": true, \"pan_sr_upscale\": " << crispembed_pan_sr_scale(pan_sr_ctx);
@@ -4931,6 +5020,7 @@ int main(int argc, char ** argv) {
 #if SERVER_HAS_LID
     if (lid_ctx) text_lid_free(lid_ctx);
 #endif
+    crispembed_doc_split_free(doc_split_ctx);
     if (layout_ctx) crispembed_layout_free(layout_ctx);
     if (text_det_ctx) crispembed_text_det_free(text_det_ctx);
     if (ocr_orch_ctx) crispembed_ocr_pipeline_free(ocr_orch_ctx);

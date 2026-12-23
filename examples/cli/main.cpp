@@ -18,6 +18,7 @@
 #include "core/provenance.h"
 #include "model_mgr.h"
 #include "inpaint_cli.h"
+#include "doc_split_cli.h"
 #include "vit_embed.h"
 #include "clip_text_embed.h"
 #include "cnn_embed.h"
@@ -254,6 +255,7 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "  uni-mumer-qwen3-vl-2b, uni-mumer-qwen2.5-vl-3b (handwritten math OCR)\n");
     fprintf(stderr, "  texteller-3 (printed+handwritten math OCR, 310M)\n");
     inpaint_cli::print_help(stderr);
+    doc_split_cli::print_help(stderr);
     fprintf(stderr, "\n");
 }
 
@@ -324,6 +326,7 @@ static int cli_main(int argc, char ** argv) {
     std::string detect_split_path;          // --detect-split FILE: report two-up page split
     std::string detect_content_path;        // --detect-content FILE: report content bbox
     std::string ocr_pipeline_path;          // --ocr-pipeline FILE: full orchestrator
+    doc_split_cli::options doc_split;       // --doc-split MODEL and its page inputs
     bool pipeline_denoise = false;          // --denoise: NAFNet tier-2 in the pipeline
     std::string sr_model;                   // --sr-model: text super-resolution GGUF
     std::string pan_model;                  // --pan-model: PAN super-resolution GGUF
@@ -523,7 +526,7 @@ static int cli_main(int argc, char ** argv) {
             handled = false;
         }
         // MSVC caps nested blocks (C1061); the option chain is split in two.
-        if (handled) continue;
+        if (handled || doc_split_cli::parse(argc, argv, i, doc_split)) continue;
         if (strcmp(argv[i], "--output-format") == 0 && i + 1 < argc) {
             output_format = argv[++i];
         } else if (strcmp(argv[i], "--cleanup-only") == 0 && i + 1 < argc) {
@@ -534,6 +537,7 @@ static int cli_main(int argc, char ** argv) {
             detect_content_path = argv[++i];
         } else if (strcmp(argv[i], "--ocr-pipeline") == 0 && i + 1 < argc) {
             ocr_pipeline_path = argv[++i];
+            doc_split.ocr.push_back(ocr_pipeline_path);
         } else if (strcmp(argv[i], "--ocr-engine") == 0 && i + 1 < argc) {
             pipeline_engine = argv[++i];
         } else if (strcmp(argv[i], "--lid-model") == 0 && i + 1 < argc) {
@@ -1314,10 +1318,24 @@ static int cli_main(int argc, char ** argv) {
     }
 
     if (model_arg.empty() && cleanup_only_path.empty() && ocr_pipeline_path.empty() && detect_split_path.empty() &&
-        detect_content_path.empty()) {
+        detect_content_path.empty() && doc_split.model.empty()) {
         fprintf(stderr, "error: no model specified (-m)\n");
         print_usage(argv[0]);
         return 1;
+    }
+
+    // Document splitting (--doc-split MODEL); with --ocr-pipeline it runs after the OCR below.
+    if (!doc_split.model.empty()) {
+        doc_split.model = crispembed_mgr::resolve_model(doc_split.model, true, accepted_license);
+        if (doc_split.model.empty()) return 1;
+        if (ocr_pipeline_path.empty()) return doc_split_cli::run(doc_split, json_output);
+        if (!output_format.empty() && output_format != "text") {
+            fprintf(stderr, "error: --doc-split writes text or --json, not --output-format %s\n",
+                    output_format.c_str());
+            return 1;
+        }
+    } else if (doc_split.ocr.size() > 1) {
+        fprintf(stderr, "warning: only the last --ocr-pipeline page is read; use --doc-split for a page stack\n");
     }
 
     // Two-up page-split detection (--detect-split FILE): prints JSON to stdout.
@@ -1727,6 +1745,11 @@ static int cli_main(int argc, char ** argv) {
         if (!pctx) {
             fprintf(stderr, "error: cannot init OCR pipeline\n");
             return 1;
+        }
+        if (!doc_split.model.empty()) {
+            const int status = doc_split_cli::run_pipeline(pctx, doc_split, json_output);
+            crispembed_ocr_pipeline_free(pctx);
+            return status;
         }
         int n_res = 0;
         const char * full_text = nullptr;

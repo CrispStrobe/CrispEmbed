@@ -271,7 +271,7 @@ jobs:
                      test-bert-norm test-spm-norm test-pair-truncation test-imatrix-alias test-no-repeat-ngram test-generation-bounds test-sched-fit test-env-gate test-env-gate-words test-ocr-detect-score test-ppocrv6-det-policy test-gpu-device-pref test-low-memory \
                      test-lfm2-tiling test-pil-resize test-server-json-input test-server-load-control test-punct-marks test-lighton4b-vision-owner test-qwen35-profile test-qwen35-materialize test-ultrabert-profile \
                      test-marker-document test-marker-api test-license-consent test-license-load-gate test-sched-alloc-failure test-marker-backend test-marker-save test-ocr-review test-ocr-orchestrator test-ocr-render test-ocr-photo test-marker-artifact test-marker-lifecycle \
-                     test-mineru25-profile test-lightonocr3-contract lightonocr3-trace test-xiaomi0-frontend test-xiaomi0-run test-xiaomi0-public test-nemotron-parse-geometry
+                     test-mineru25-profile test-lightonocr3-contract lightonocr3-trace test-xiaomi0-frontend test-xiaomi0-run test-xiaomi0-public test-nemotron-parse-geometry test-pagecleave
           ./build/test-image-provenance
           ./build/test-provenance-marking
           ./build/test-msac-tiling
@@ -308,6 +308,7 @@ jobs:
           # Xiaomi frontend needs its original-processor GGUF fixture; compiled
           # here, executed by the separately dispatched metadata/reference lane.
           ./build/test-nemotron-parse-geometry self
+          ./build/test-pagecleave tests/fixtures/pagecleave/reference.json
           ./build/test-marker-document
           ./build/test-marker-artifact
           ./build/test-marker-lifecycle
@@ -358,6 +359,16 @@ jobs:
           --lib build/libcrispembed.so
           --pdfium build/libmarker-pdfium-fixture.so
           --report build/marker-binding-lifecycle.json
+
+      - name: Document splitting through every client (toy model, Linux)
+        if: runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        timeout-minutes: 10
+        run: |
+          pdfium_library=$(python3 -c 'from pathlib import Path; import pypdfium2_raw; print(Path(pypdfium2_raw.__file__).with_name("libpdfium.so"))')
+          python3 tests/test_doc_split.py --lib "$PWD/build/libcrispembed.so" --cli build/crispembed \
+            --server build/crispembed-server --marker-cli build/crispembed-marker --pdfium "$pdfium_library" --dart
+          CRISPEMBED_SYS_LIB_DIR="$PWD/build" LD_LIBRARY_PATH="$PWD/build:$PWD/build/ggml/src" \
+            cargo test --manifest-path crispembed/Cargo.toml --test doc_split_api
 
       - name: Retain native admission and Marker client diagnostics
         if: always() && runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'

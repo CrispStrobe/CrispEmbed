@@ -4432,6 +4432,7 @@ class CrispOcrOrchestrator:
                  punct_model: Optional[str] = None,
                  n_threads: int = 4, lib_path: Optional[str] = None, stages=None):
         self._lib = _load_library(lib_path)
+        self._lib_path = lib_path
         _setup_ocr_orchestrator_signatures(self._lib)
         _setup_ocr_pipeline_signatures(self._lib)  # for _CrispOcrResult
         if stages is not None:
@@ -4517,6 +4518,42 @@ class CrispOcrOrchestrator:
             "mean_confidence": mean_conf.value,
             "regions": regions,
         }
+
+    def set_doc_split(self, model: Optional[str] = "pagecleave", *, cut: Optional[float] = None,
+                      auto_download: Optional[bool] = None) -> None:
+        """Turn on the document-splitting step, or off with ``model=None``.
+
+        Every later successful :meth:`run` also records its page. Run the pages
+        of one stack in order, then call :meth:`documents`. ``model`` is a path
+        or registry name.
+        """
+        from ._doc_split import _cut, _error, _signature
+        limit = _cut(cut)
+        path = (CrispEmbed.resolve_model(os.fspath(model), auto_download=auto_download, lib_path=self._lib_path)
+                if model else None)
+        fn = _signature(self._lib, "crispembed_ocr_pipeline_set_doc_split",
+                        [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_double], ctypes.c_int)
+        if not fn(self._ctx, path.encode("utf-8") if path else None, limit):
+            raise RuntimeError(_error(self._lib))
+
+    def documents(self) -> list:
+        """Documents in the pages recorded since the last reset (``SplitDocument``)."""
+        from ._doc_split import _Document, _documents, _signature
+        fn = _signature(self._lib, "crispembed_ocr_pipeline_documents",
+                        [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)], ctypes.POINTER(_Document))
+        count = ctypes.c_int(0)
+        found = fn(self._ctx, ctypes.byref(count))
+        if not found:
+            detail = self._lib.crispembed_ocr_pipeline_last_error(self._ctx)
+            if detail:
+                raise RuntimeError(detail.decode("utf-8", "replace"))
+            return []
+        return _documents(found, count.value)
+
+    def reset_pages(self) -> None:
+        """Forget the recorded pages before starting another stack."""
+        from ._doc_split import _signature
+        _signature(self._lib, "crispembed_ocr_pipeline_reset_pages", [ctypes.c_void_p], None)(self._ctx)
 
     def region_rec_confidence(self, region_idx: int) -> float:
         """Return the mean per-character recognition confidence for a region.

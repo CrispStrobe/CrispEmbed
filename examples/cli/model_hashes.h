@@ -6,9 +6,9 @@
 //     python tools/fetch_model_hashes.py --check
 //
 // Digests are HuggingFace LFS object IDs, which are the SHA-256 of the file
-// content. download_file() refuses to install a payload whose digest does not
-// match the pin for its URL, so a swapped re-host fails closed instead of
-// being executed as a graph.
+// content; small non-LFS files are hashed directly. download_file() refuses to
+// install a payload whose digest does not match the pin for its URL, so a
+// swapped re-host fails closed instead of being executed as a graph.
 #pragma once
 
 #include <cstring>
@@ -738,6 +738,8 @@ static const ModelHash k_model_hashes[] = {
       "226542897e246aa934689a603e24d3026e5f20b2654e1db57bcf1eb578ef2205" },
     { "https://huggingface.co/cstr/pcs-xlmr-base-GGUF/resolve/main/pcs-xlmr-base-q8_0.gguf",
       "5656dca3883fe391ddf53926cd4af89a1b5b474a5a50eb5884389fed737ca2db" },
+    { "https://huggingface.co/arbazsiddiqui/pagecleave/resolve/3173beba45314580c3bce99f68b28a13c66bd455/tiny.json",
+      "e09948b544f16b31b3713f50156c5bdecfee0c4e685be4af7a3cdb157083edb5" },
     { "https://huggingface.co/cstr/uni-mumer-qwen3-vl-2b-GGUF/resolve/07f9ae65073bcee635c563d18c694ee4d7d4dfc6/uni-mumer-qwen3-vl-2b-q4_k.gguf",
       "9bb277fb8f0a3a0e257e0922138b84058c52e3f44a610e1def3a21f366ef2b6b" },
     { "https://huggingface.co/cstr/uni-mumer-qwen2.5-vl-3b-GGUF/resolve/main/uni-mumer-qwen2.5-vl-3b-q4_k.gguf",

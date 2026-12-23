@@ -33,6 +33,7 @@ SOURCE_FILES = (
     "crispembed-sys/src/lib.rs",
     "crispembed-sys/build.rs",
     "flutter/crispembed/lib/src/marker.dart",
+    "flutter/crispembed/lib/src/doc_split.dart",
 )
 
 
@@ -167,6 +168,7 @@ def main() -> int:
             (dart / "lib").mkdir()
             # Compile the actual shipped Marker wrapper, not a handwritten FFI replica.
             shutil.copyfile(ROOT / "flutter/crispembed/lib/src/marker.dart", dart / "lib/marker.dart")
+            shutil.copyfile(ROOT / "flutter/crispembed/lib/src/doc_split.dart", dart / "lib/doc_split.dart")
             shutil.copyfile(ROOT / "tests/marker_public_bindings.dart", dart / "bin/main.dart")
             (dart / "pubspec.yaml").write_text(
                 'name: marker_binding_test\nenvironment:\n  sdk: ">=3.0.0 <4.0.0"\n'

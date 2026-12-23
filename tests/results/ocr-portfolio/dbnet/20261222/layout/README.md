@@ -79,7 +79,7 @@ Captured boxes with text, captured boxes without text and simulated boxes are ne
 |---|---|
 | Protocol, worker, correction | `5bbffbdd4`, `5d4af3497`, `a25759140` |
 | Public base and overlay | `cb5f1d3b7`, 15 files whose hashes match `5d4af3497` |
-| Kernel | `chr1s4/crispembed-dbnet-layout-cpu-1222`, version 1, private, no GPU |
+| Kernel | `${KAGGLE_ACCOUNT}/crispembed-dbnet-layout-cpu-1222`, version 1, private, no GPU |
 | Time | dispatched 16:55:44Z, last heartbeat 18:06:34Z, 4252 s in total |
 | Machine | 4 cores, Intel Xeon 2.20 GHz, 4 threads |
 | Hashes | [`receipt.json`](receipt.json): inputs, outputs, steps. Models and pages: [`pages.json`](pages.json) |

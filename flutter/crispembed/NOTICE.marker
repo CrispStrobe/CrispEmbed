@@ -75,3 +75,17 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+PageCleave document splitting
+-----------------------------
+
+src/pagecleave.cpp, src/pagecleave.h, src/doc_split.cpp and the converter and
+reference tools named pagecleave are a native port of PageCleave 1.0.2,
+licensed under the Apache License, Version 2.0:
+https://github.com/arbazsiddiqui/pagecleave
+Revision: 4fd2ae48bebedca680884c7b07c5754fe3bc4b5e (Copyright 2026 Arbaz Siddiqui)
+
+Changes: the Python feature extraction, image reduction and tree evaluation are
+rewritten in C++, the trees can also be read from GGUF, and the upstream
+package's PDF, Tesseract and download code is not included. The model file is
+Apache-2.0 as well; it is downloaded separately and not bundled here.
