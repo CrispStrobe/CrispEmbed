@@ -231,7 +231,17 @@ void * wasm_ocr_pipeline_full_init(const char * det_model,
     return crispembed_ocr_pipeline_init(&p, n_threads);
 }
 
-// Returns malloc'd JSON: {"text":"...","n_regions":N,"confidence":0.XX,"regions":[...]}
+// Appends ,"error":"..." when the last run or document split failed, so that a
+// failed page is not mistaken for a blank one.
+static void sb_append_pipeline_error(strbuf * sb, void * ctx) {
+    const char * error = crispembed_ocr_pipeline_last_error(ctx);
+    if (!error || !*error) return;
+    sb_append(sb, ",\"error\":");
+    sb_append_json_str(sb, error);
+}
+
+// Returns malloc'd JSON: {"text":"...","n_regions":N,"confidence":0.XX,"regions":[...]},
+// plus "error" when the page could not be read.
 WASM_EXPORT
 char * wasm_ocr_pipeline_full_run(void * ctx, const char * image_path) {
     const char * full_text = NULL;
@@ -255,7 +265,9 @@ char * wasm_ocr_pipeline_full_run(void * ctx, const char * image_path) {
         sb_append_json_str(&sb, results[i].text);
         sb_append(&sb, "}");
     }
-    sb_append(&sb, "]}");
+    sb_append(&sb, "]");
+    if (!full_text) sb_append_pipeline_error(&sb, ctx);
+    sb_append(&sb, "}");
     return sb.data;
 }
 
@@ -333,7 +345,8 @@ int wasm_ocr_pipeline_full_set_doc_split(void * ctx, const char * model_path, do
     return crispembed_ocr_pipeline_set_doc_split(ctx, model_path, cut);
 }
 
-// malloc'd JSON {"documents":[...]} for the recorded pages.
+// malloc'd JSON {"documents":[...]} for the recorded pages, plus "error" when
+// splitting failed.
 WASM_EXPORT
 char * wasm_ocr_pipeline_full_documents(void * ctx) {
     int n = 0;
@@ -342,6 +355,7 @@ char * wasm_ocr_pipeline_full_documents(void * ctx) {
     sb_init(&sb);
     sb_append(&sb, "{");
     sb_append_documents(&sb, docs, n);
+    if (!docs) sb_append_pipeline_error(&sb, ctx);
     sb_append(&sb, "}");
     return sb.data;
 }

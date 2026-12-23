@@ -257,6 +257,26 @@ if (!fs.existsSync(wasmJs)) {
       module.ccall('wasm_doc_split_free', null, ['number'], [split]);
       assertEqual(module.ccall('wasm_doc_split_init', 'number', ['string'], ['/missing.json']), 0, 'missing model fails');
       assert(module.ccall('wasm_doc_split_error', 'string', ['number'], [0]).length > 0, 'and says why');
+
+      // A page the pipeline cannot read is reported as such, not as blank.
+      const pipeline = module.ccall('wasm_ocr_pipeline_full_init', 'number',
+        ['string', 'string', 'string', 'string', 'number', 'number', 'number'],
+        ['/no-det.gguf', '/no-rec.gguf', '', '', 0, 0, 1]);
+      assert(pipeline !== 0, 'full pipeline context');
+      assertEqual(module.ccall('wasm_ocr_pipeline_full_set_doc_split', 'number', ['number', 'string', 'number'],
+        [pipeline, '/toy-split.json', -1]), 1, 'splitting step on');
+      const json = (fn, types, args) => {
+        const ptr = module.ccall(fn, 'number', types, args);
+        const out = JSON.parse(module.UTF8ToString(ptr));
+        module._free(ptr);
+        return out;
+      };
+      const page = json('wasm_ocr_pipeline_full_run', ['number', 'string'], [pipeline, '/missing-page.png']);
+      assert(typeof page.error === 'string' && page.error.length > 0, 'a failed page carries an error');
+      const none = json('wasm_ocr_pipeline_full_documents', ['number'], [pipeline]);
+      assertEqual(none.documents.length, 0, 'a failed page is not recorded');
+      assertEqual(none.error, undefined, 'and is not a splitting error');
+      module.ccall('wasm_ocr_pipeline_full_free', null, ['number'], [pipeline]);
     }
 
     section('Memory allocation');

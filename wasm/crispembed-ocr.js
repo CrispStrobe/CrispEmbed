@@ -496,7 +496,10 @@ class CrispEmbedOCRPipeline {
    * Run OCR on an image. Returns structured results with bounding boxes.
    *
    * For 'basic' mode: returns { regions: [{x, y, w, h, confidence, text}] }
-   * For 'full' mode:  returns { text, confidence, n_regions, regions: [...] }
+   * For 'full' mode:  returns { text, confidence, n_regions, regions: [...] };
+   * throws when the page could not be read (a blank page has empty text). With
+   * setDocSplit() a failed page is not recorded: run it again, or start over
+   * with resetPages(), before calling documents().
    *
    * @param {*} source - image source (see CrispEmbedOCRWrapper.recognize)
    * @param {Object} [options] - { maxWidth, maxHeight }
@@ -532,6 +535,7 @@ class CrispEmbedOCRPipeline {
         : { regions: [] };
 
       const parsed = JSON.parse(jsonStr);
+      if (full && parsed.error) throw new Error(`OCR failed: ${parsed.error}`);
       return full ? parsed : { regions: parsed };
     } finally {
       try { this.#module.FS.unlink(imgPath); } catch (_) {}
@@ -567,7 +571,9 @@ class CrispEmbedOCRPipeline {
     if (!ptr) return [];
     const json = this.#module.UTF8ToString(ptr);
     this.#module._free(ptr);
-    return JSON.parse(json).documents;
+    const parsed = JSON.parse(json);
+    if (parsed.error) throw new Error(`document splitting failed: ${parsed.error}`);
+    return parsed.documents;
   }
 
   /** Forget the recorded pages before starting another stack. */

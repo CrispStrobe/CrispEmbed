@@ -2894,6 +2894,9 @@ int main(int argc, char ** argv) {
         json_extract_strings(req.body, "texts", texts);
         const bool ocr = texts.empty();
         if (ocr && images.empty()) return error(400, "provide images, texts or both");
+        double cut = json_extract_number(req.body, "cut", NAN);
+        if (cut < 0 || cut > 1) return error(400, "cut must be between 0 and 1");
+        if (std::isnan(cut)) cut = -1; // not given: the model's own
         if (!ocr && !images.empty() && images.size() != texts.size())
             return error(400, "images and texts must have the same length");
         if (ocr && !ocr_orch_ctx) return error(503, "texts are required: the OCR pipeline is not loaded");
@@ -2921,9 +2924,8 @@ int main(int argc, char ** argv) {
         for (const auto & text : texts) pages.push_back(text.c_str());
         std::lock_guard<server_load::counted_mutex> lock(doc_split_mutex);
         int n = 0, n_p = 0;
-        const auto * docs =
-            crispembed_doc_split_run(doc_split_ctx, pages.data(), squares.empty() ? nullptr : squares.data(),
-                                     (int)pages.size(), json_extract_number(req.body, "cut", -1.0), &n);
+        const auto * docs = crispembed_doc_split_run(
+            doc_split_ctx, pages.data(), squares.empty() ? nullptr : squares.data(), (int)pages.size(), cut, &n);
         if (!docs) return error(500, crispembed_doc_split_error(doc_split_ctx));
         const double * p = crispembed_doc_split_probabilities(doc_split_ctx, &n_p);
         std::ostringstream js;

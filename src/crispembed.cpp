@@ -6269,6 +6269,7 @@ extern "C" const crispembed_doc_split_document * crispembed_ocr_pipeline_documen
     if (out_n) *out_n = 0;
     if (!ctx) return nullptr;
     auto * w = (ocr_pipeline_orch_wrapper *)ctx;
+    w->last.error.clear(); // so an error after NULL is this call's, not an earlier run's
     if (!w->doc_split || w->page_texts.empty()) return nullptr;
     std::vector<const char *> texts;
     texts.reserve(w->page_texts.size());

@@ -259,6 +259,8 @@ class DocSplit(unittest.TestCase):
         self.assertIn("less accurate", self.cli(*base).stderr)
         self.assertIn("error", self.cli("--doc-split", self.model, ok=False).stderr)
         self.assertIn("error", self.cli(*base, *pages[:2], ok=False).stderr)
+        for cut in ("o.6", "0.5x", "-1", "2", "nan", ""):
+            self.assertIn("between 0 and 1", self.cli(*base, "--doc-split-cut", cut, ok=False).stderr)
 
     # -- Server ---------------------------------------------------------------
     def post(self, port, body):
@@ -306,6 +308,7 @@ class DocSplit(unittest.TestCase):
         self.assertEqual(status, 200, out)
         self.assertSpans(out["documents"], [(1, 6)])
         for body, code in (({}, 400), ({"texts": TEXTS, "images": self.images[:1]}, 400),
+                           ({"texts": TEXTS, "cut": 2}, 400), ({"texts": TEXTS, "cut": -0.5}, 400),
                            ({"texts": ["a"], "images": ["/etc/hostname"]}, 400),
                            ({"texts": ["a"], "images": [str(self.dir / "missing.png")]}, 400),
                            ({"images": self.images}, 503)):

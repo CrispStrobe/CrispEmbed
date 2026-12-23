@@ -49,9 +49,15 @@ bool parse(int argc, char ** argv, int & i, options & opts) {
         opts.images.push_back(argv[++i]);
     else if (strcmp(a, "--doc-text") == 0)
         opts.texts.push_back(argv[++i]);
-    else if (strcmp(a, "--doc-split-cut") == 0)
-        opts.cut = atof(argv[++i]);
-    else
+    else if (strcmp(a, "--doc-split-cut") == 0) {
+        char * end = nullptr;
+        const char * value = argv[++i];
+        opts.cut = strtod(value, &end);
+        if (end == value || *end || !(opts.cut >= 0 && opts.cut <= 1)) {
+            fprintf(stderr, "error: --doc-split-cut must be between 0 and 1\n");
+            exit(1);
+        }
+    } else
         return false;
     return true;
 }
