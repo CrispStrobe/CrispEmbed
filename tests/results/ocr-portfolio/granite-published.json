@@ -1,0 +1,32 @@
+{
+  "repository": "cstr/granite-vision-crispembed-GGUF",
+  "revision": "64c137eab189a949d5cb759daec363fc43807938",
+  "source_sha256": "bd247b2f49afedfc4d4f3265f2c5506760c1b28e98814bf86e112c10e8f209d1",
+  "commit": "617f168734f229b87c47a760e1e23086d5d0d96e",
+  "files": {
+    "granite-vision-3.3-2b-q8_0-vis-f16.gguf": {
+      "sha256": "85c97effc6033003ad352b8764b03ad75e298b6bd3b0780afced5c3ef0f50c97",
+      "size": 3642381120,
+      "storage": {
+        "F32": 357,
+        "F16": 167,
+        "Q8_0": 280
+      },
+      "note": "F16 vision and projector. Q8_0 decoder. 72/72 stage checks with exact short output."
+    },
+    "granite-vision-3.3-2b-q4_k-mixed.gguf": {
+      "sha256": "3b6a5c91544ba117ce46a5c811041bbdf59100359d0d3dc24da258f9c5faad57",
+      "size": 2829603648,
+      "storage": {
+        "F32": 357,
+        "F16": 167,
+        "Q6_K": 39,
+        "Q4_K": 78,
+        "Q8_0": 163
+      },
+      "note": "F16 vision and projector. Experimental Q4_K with Q8 attention and final block plus Q6_K down projections. 71/72 stage checks and exact short output. Six-page CER 5.15%, including 7.81% on the form."
+    }
+  },
+  "published": "1f751fe8a902bf6dd632ed967cfc80dd9114e7f5",
+  "readback": true
+}

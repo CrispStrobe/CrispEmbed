@@ -102,12 +102,15 @@ def main():
                         help="Output GGUF path")
     parser.add_argument("--dtype", choices=["f16", "f32", "q8_0"], default="f32",
                         help="Weight dtype (f32 default, f16 for smaller, q8_0 for quantized)")
+    parser.add_argument("--require-tokenizer", action="store_true",
+                        help="Fail if the BPE vocabulary or merges are absent")
     parser.add_argument("--vision-only", action="store_true",
                         help="Export only vision encoder")
     parser.add_argument("--llm-only", action="store_true",
                         help="Export only LLM decoder")
     parser.add_argument("--max-llm-layers", type=int, default=None,
                         help="Export only first N LLM layers (for testing)")
+    parser.add_argument("--model-name", help="Explicit GGUF general.name for model-specific wrappers")
     args = parser.parse_args()
 
     if args.dtype == "q8_0":
@@ -133,7 +136,7 @@ def main():
     with open(config_json_path) as f:
         raw_config = json.load(f)
 
-    config = AutoConfig.from_pretrained(args.model, trust_remote_code=True)
+    config = AutoConfig.from_pretrained(args.model, trust_remote_code=not args.require_tokenizer)
 
     def resolve_file(filename):
         if is_local:
@@ -188,7 +191,7 @@ def main():
     # ── Global metadata ──────────────────────────────────────────────
 
     model_name = args.model.split("/")[-1] if "/" in args.model else Path(args.model).name
-    writer.add_string("general.name", model_name)
+    writer.add_string("general.name", args.model_name or model_name)
 
     rc = raw_config
     tc = rc.get("text_config", rc)
@@ -284,7 +287,7 @@ def main():
     tok_ok = False
     try:
         from transformers import AutoTokenizer
-        tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+        tok = AutoTokenizer.from_pretrained(args.model, trust_remote_code=not args.require_tokenizer)
         vocab = tok.get_vocab()
         n_vocab = len(vocab)
         tokens = [""] * n_vocab
@@ -327,8 +330,8 @@ def main():
         raw_merges = []
         try:
             merges_file = resolve_file("merges.txt")
-            with open(merges_file) as mf:
-                raw_merges = [l.strip() for l in mf if l.strip() and not l.startswith("#")]
+            with open(merges_file, encoding="utf-8") as mf:
+                raw_merges = [l.strip() for l in mf if l.strip() and not l.startswith("#version:")]
         except Exception:
             try:
                 if 'tok_json' not in dir():
@@ -364,6 +367,8 @@ def main():
 
     # ── Vision encoder tensors ───────────────────────────────────────
 
+    if args.require_tokenizer and (not tok_ok or not tokens or not raw_merges):
+        raise ValueError("A complete tokenizer is required for end-to-end OCR")
     if not args.llm_only:
         print("\nExporting vision encoder...")
         VPFX = "v."

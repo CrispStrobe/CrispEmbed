@@ -1,0 +1,91 @@
+{
+ "texo-distill": {
+  "code": 0,
+  "seconds": 4.33,
+  "output_length": 100,
+  "sample": "tests/regression/images/formula_quadratic.png",
+  "revision": "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c",
+  "storage": {
+   "F32": 152,
+   "Q8_0": 69
+  },
+  "selected": {
+   "dec.embed_tokens.weight": "Q8_0",
+   "dec.lm_head.weight": "Q8_0"
+  },
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "internvl2-1b": {
+  "code": 0,
+  "seconds": 71.97,
+  "output_length": 50,
+  "raw_exact": true,
+  "fox_exact": true,
+  "token_id_fallback": false,
+  "has_digits": true,
+  "sample": "tests/regression/images/fox.png",
+  "revision": "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c",
+  "storage": {
+   "F16": 1,
+   "F32": 368,
+   "Q8_0": 268
+  },
+  "selected": {
+   "v.patch_embed.weight": "F16",
+   "l.embed_tokens.weight": "Q8_0",
+   "l.lm_head.weight": "Q8_0"
+  },
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "unlimited-ocr2-q8": {
+  "code": 0,
+  "seconds": 620.68,
+  "output_length": 92,
+  "raw_exact": false,
+  "fox_exact": true,
+  "token_id_fallback": false,
+  "has_digits": true,
+  "sample": "tests/regression/images/fox.png",
+  "revision": "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c",
+  "storage": {
+   "Q8_0": 352,
+   "F32": 387
+  },
+  "selected": {
+   "l.lm_head.weight": "Q8_0",
+   "l.embed_tokens.weight": "Q8_0",
+   "v.patch_embed.weight": "F32",
+   "c.patch_embed.weight": "F32"
+  },
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "unlimited-ocr2": {
+  "code": 0,
+  "seconds": 686.3,
+  "output_length": 92,
+  "raw_exact": false,
+  "fox_exact": true,
+  "token_id_fallback": false,
+  "has_digits": true,
+  "sample": "tests/regression/images/fox.png",
+  "revision": "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c",
+  "storage": {
+   "F16": 739
+  },
+  "selected": {
+   "l.lm_head.weight": "F16",
+   "l.embed_tokens.weight": "F16",
+   "v.patch_embed.weight": "F16",
+   "c.patch_embed.weight": "F16"
+  },
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ }
+}

@@ -72,6 +72,35 @@ static int crispembed_test_main() {
 
     // Offline state does not hide metadata or trigger a cache/network operation.
     crispembed_mgr::set_offline(true);
+    // Precision variants must keep separate cache keys and immutable download URLs.
+    struct Variant {
+        const char * alias;
+        const char * filename;
+    };
+    const Variant variants[] = {
+        { "firered-ocr", "firered-ocr-q8_0-54066dbb0feb.gguf" },
+        { "firered-ocr-f16", "firered-ocr-f16-a1063df80809.gguf" },
+        { "internvl2-2b", "internvl2.5-2b-q8_0.gguf" },
+        { "internvl2-2b-f16", "internvl2.5-2b-f16.gguf" },
+        { "internvl2-2b-q4k", "internvl2.5-2b-q4_k-vis-f16.gguf" },
+        { "internvl2-2b-q4k-legacy", "internvl2.5-2b-q4_k.gguf" },
+        { "granite-vision", "granite-vision-3.3-2b-q8_0-vis-f16.gguf" },
+        { "granite-vision-f16", "granite-vision-3.3-2b-f16.gguf" },
+        { "granite-vision-q4k", "granite-vision-3.3-2b-q4_k-mixed.gguf" },
+        { "granite-vision-q8-legacy", "granite-vision-3.3-2b-q8_0.gguf" },
+        { "granite-vision-q4k-legacy", "granite-vision-3.3-2b-q4_k.gguf" },
+    };
+    for (const auto & variant : variants) {
+        assert(crispembed_get_model_download_info_v1(variant.alias, &info) == 1);
+        assert(std::strcmp(info.primary.filename, variant.filename) == 0);
+        check_pin(info.primary);
+        assert(info.primary.url && info.primary.sha256);
+        const char * revision = std::strstr(info.primary.url, "/resolve/");
+        assert(revision);
+        revision += std::strlen("/resolve/");
+        assert(std::strspn(revision, "0123456789abcdef") == 40);
+        assert(revision[40] == '/' && std::strcmp(revision + 41, variant.filename) == 0);
+    }
     int count = 0;
     int companion_count = 0;
     int local_only_count = 0;

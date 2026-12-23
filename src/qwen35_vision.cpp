@@ -8,6 +8,9 @@
 #include <string>
 #include <thread>
 #include <vector>
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+#include "../tests/ovisocr3_paper_attention.h"
+#endif
 
 namespace qwen35_ocr {
 static bool shape(ggml_tensor * t, int columns, int rows) {
@@ -230,6 +233,14 @@ static std::vector<float> attention(const std::vector<float> & qkv, const vision
         }
     const float scale = 1.0f / std::sqrt(float(d));
     const bool precise = core_env::on("CRISPEMBED_QWEN35_VISION_PRECISE_ATTN");
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+    if (precise && width == 768 && d == 64 && offsets.size() == 2) {
+        paper_attention(q, k, values, pooled, tokens, threads);
+        std::fprintf(stderr, "paper attention complete (%d patches)\n", tokens);
+        return pooled;
+    }
+#endif
+
     if (!precise && !core_env::explicitly_off("CRISPEMBED_QWEN35_VISION_THREADED_ATTN")) {
         const int workers = std::max(1, std::min(threads, tokens));
         std::vector<std::thread> pool;
@@ -298,8 +309,9 @@ bool vision_host_inputs(const vision_weights & w, const vision_config & c, int t
                         std::vector<int> & offsets, std::vector<float> & position, std::vector<float> & rotary_cos,
                         std::vector<float> & rotary_sin) {
     offsets.clear();
-    if (tokens < 1 || tokens > 4096 || c.width < 1 || c.heads < 1 || c.width % c.heads || (c.width / c.heads) % 4 ||
-        c.position_side < 1 || c.position_side > 128 || !shape(w.position, c.width, c.position_side * c.position_side))
+    if (tokens < 1 || tokens > vision_token_limit || c.width < 1 || c.heads < 1 || c.width % c.heads ||
+        (c.width / c.heads) % 4 || c.position_side < 1 || c.position_side > 128 ||
+        !shape(w.position, c.width, c.position_side * c.position_side))
         return false;
     const int d = c.width / c.heads;
     std::vector<int> rows, columns, heights, widths;
@@ -326,12 +338,12 @@ bool vision_host_inputs(const vision_weights & w, const vision_config & c, int t
 bool vision_cpu(const vision_weights & w, const vision_config & c, const float * patches, int tokens,
                 const std::vector<int> & grid, int threads, vision_outputs & output) {
     output = {};
-    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !patches || tokens < 1 || tokens > 4096 || threads < 1 ||
-        threads > 256 || c.width < 1 || c.width > 2048 || c.heads < 1 || c.heads > 32 || c.width % c.heads ||
-        (c.width / c.heads) % 4 || c.merge < 1 || c.merge > 4 || c.patch_width < 1 || c.patch_width > 4096 ||
-        c.position_side < 1 || c.position_side > 128 || c.output < 1 || c.output > 8192 || c.intermediate < 1 ||
-        c.intermediate > 8192 || w.layers.empty() || w.layers.size() > 32 || !std::isfinite(c.eps) || c.eps <= 0 ||
-        !std::isfinite(c.theta) || c.theta <= 1)
+    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !patches || tokens < 1 || tokens > vision_token_limit ||
+        threads < 1 || threads > 256 || c.width < 1 || c.width > 2048 || c.heads < 1 || c.heads > 32 ||
+        c.width % c.heads || (c.width / c.heads) % 4 || c.merge < 1 || c.merge > 4 || c.patch_width < 1 ||
+        c.patch_width > 4096 || c.position_side < 1 || c.position_side > 128 || c.output < 1 || c.output > 8192 ||
+        c.intermediate < 1 || c.intermediate > 8192 || w.layers.empty() || w.layers.size() > 32 ||
+        !std::isfinite(c.eps) || c.eps <= 0 || !std::isfinite(c.theta) || c.theta <= 1)
         return false;
     const int width = c.width, d = width / c.heads, group = c.merge * c.merge;
     if (!shape(w.patch, c.patch_width, width) || !shape(w.position, width, c.position_side * c.position_side) ||

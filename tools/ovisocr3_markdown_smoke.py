@@ -19,6 +19,7 @@ ELEMENT = re.compile(
     r"|(?P<formula>\$\$.*?\$\$|\\\[.*?\\\]|\\\(.*?\\\)|\$[^$\n]+\$)",
     re.DOTALL,
 )
+BORDER = re.compile(r"""<table\s+border\s*=\s*(?:1|"1"|'1')\s*>""", re.IGNORECASE)
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)\s*#*$")
 LIST_ITEM = re.compile(r"^\s*(?:\d+[.)]|[-+*])\s+(.+)$")
 
@@ -28,7 +29,7 @@ def normalized_formula(value):
     return re.sub(r"([_^])\{([A-Za-z0-9])\}", r"\1\2", compact)
 
 
-def score(case, capture):
+def score(case, capture, *, presentation_only=False):
     require(capture.get("image_sha256") == case["image_sha256"]
             and capture.get("rgb_sha256") == case["rgb_sha256"], "capture image identity differs")
     observation = observe_output(capture["raw_markdown"], capture["token_ids"],
@@ -42,7 +43,10 @@ def score(case, capture):
         end = element.end()
         if element["table"] is not None:
             try:
-                table = Table().parse(element["table"])
+                fragment = element["table"]
+                if presentation_only:
+                    fragment = BORDER.sub("<table>", fragment, count=1)
+                table = Table().parse(fragment)
             except ValueError as exc:
                 errors.append(str(exc))
                 continue
@@ -78,7 +82,7 @@ def score(case, capture):
     normalized_text = " ".join(" ".join(lines).split())
     expected_boxes = [figure["box_pixel_xyxy_half_open"] for figure in case["figures"]]
     return {
-        "policy": POLICY,
+        "policy": POLICY + "-border-only" if presentation_only else POLICY,
         "case_id": case["id"],
         "generation_complete": observation["generation_complete"],
         "terminal_eos": observation["terminal_eos"],

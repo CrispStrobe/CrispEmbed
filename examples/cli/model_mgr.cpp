@@ -1469,28 +1469,55 @@ static const ModelEntry k_registry[] = {
       "Qari Arabic OCR with diacritics (Qwen2-VL-2B fine-tune)", "1300 MB", "apache-2.0",
       "https://huggingface.co/cstr/qari-ocr-crispembed-GGUF" },
 
-    { "granite-vision", "granite-vision-3.3-2b-q8_0.gguf",
-      "https://huggingface.co/cstr/granite-vision-crispembed-GGUF/resolve/main/granite-vision-3.3-2b-q8_0.gguf",
-      "Granite Vision 3.3-2B OCR (SigLIP+Granite LLM, OCRBench 852)", "3212 MB", "apache-2.0",
+    { "granite-vision", "granite-vision-3.3-2b-q8_0-vis-f16.gguf",
+      "https://huggingface.co/cstr/granite-vision-crispembed-GGUF/resolve/1f751fe8a902bf6dd632ed967cfc80dd9114e7f5/"
+      "granite-vision-3.3-2b-q8_0-vis-f16.gguf",
+      "Granite Vision 3.3-2B OCR Q8_0, F16 vision and projector", "3474 MB", "apache-2.0",
       "https://huggingface.co/cstr/granite-vision-crispembed-GGUF" },
 
-    { "granite-vision-q4k", "granite-vision-3.3-2b-q4_k.gguf",
-      "https://huggingface.co/cstr/granite-vision-crispembed-GGUF/resolve/main/granite-vision-3.3-2b-q4_k.gguf",
-      "Granite Vision 3.3-2B OCR Q4_K (LLM Q4_K, vision F16)", "1913 MB", "apache-2.0",
+    { "granite-vision-q4k", "granite-vision-3.3-2b-q4_k-mixed.gguf",
+      "https://huggingface.co/cstr/granite-vision-crispembed-GGUF/resolve/1f751fe8a902bf6dd632ed967cfc80dd9114e7f5/"
+      "granite-vision-3.3-2b-q4_k-mixed.gguf",
+      "Granite Vision 3.3-2B mixed Q4_K, F16 vision, Q8 attention and Q6 down projections (experimental)", "2699 MB",
+      "apache-2.0", "https://huggingface.co/cstr/granite-vision-crispembed-GGUF" },
+
+    { "granite-vision-f16", "granite-vision-3.3-2b-f16.gguf",
+      "https://huggingface.co/cstr/granite-vision-crispembed-GGUF/resolve/64c137eab189a949d5cb759daec363fc43807938/"
+      "granite-vision-3.3-2b-f16.gguf",
+      "Granite Vision 3.3-2B OCR F16", "5649 MB", "apache-2.0",
+      "https://huggingface.co/cstr/granite-vision-crispembed-GGUF" },
+
+    { "granite-vision-q8-legacy", "granite-vision-3.3-2b-q8_0.gguf",
+      "https://huggingface.co/cstr/granite-vision-crispembed-GGUF/resolve/64c137eab189a949d5cb759daec363fc43807938/"
+      "granite-vision-3.3-2b-q8_0.gguf",
+      "Granite Vision 3.3-2B legacy Q8_0", "3214 MB", "apache-2.0",
+      "https://huggingface.co/cstr/granite-vision-crispembed-GGUF" },
+
+    { "granite-vision-q4k-legacy", "granite-vision-3.3-2b-q4_k.gguf",
+      "https://huggingface.co/cstr/granite-vision-crispembed-GGUF/resolve/64c137eab189a949d5cb759daec363fc43807938/"
+      "granite-vision-3.3-2b-q4_k.gguf",
+      "Granite Vision 3.3-2B legacy Q4_K with Q4_0 vision matrices", "1915 MB", "apache-2.0",
       "https://huggingface.co/cstr/granite-vision-crispembed-GGUF" },
 
     // dots.ocr removed — license is NOT pure MIT (supplemental PRC agreement
     // with unilateral amendment clause, mandatory attribution, use restrictions).
     // Code kept in feat/dots-ocr branch only.
 
-    { "firered-ocr", "firered-ocr-q8_0.gguf",
-      "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/main/firered-ocr-q8_0.gguf",
-      "FireRed-OCR (Qwen3-VL 2B, GRPO, tables+LaTeX)", "2249 MB", "apache-2.0",
+    { "firered-ocr", "firered-ocr-q8_0-54066dbb0feb.gguf",
+      "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/"
+      "fa262802ee549d598838a76f3f029906977b0404/firered-ocr-q8_0-54066dbb0feb.gguf",
+      "FireRed-OCR Q8_0 (Qwen3-VL 2B, BPE, tables and LaTeX)", "2292 MB", "apache-2.0",
+      "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF" },
+
+    { "firered-ocr-f16", "firered-ocr-f16-a1063df80809.gguf",
+      "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/"
+      "21921fd09819a1c0d1f71b2d9e185d4efeed4799/firered-ocr-f16-a1063df80809.gguf",
+      "FireRed-OCR F16 (Qwen3-VL 2B, BPE, tables and LaTeX)", "4888 MB", "apache-2.0",
       "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF" },
 
     { "firered-ocr-q4k", "firered-ocr-q4_k.gguf",
       "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/main/firered-ocr-q4_k.gguf",
-      "FireRed-OCR Q4_K (Qwen3-VL 2B)", "1577 MB", "apache-2.0",
+      "FireRed-OCR Q4_K (legacy, no tokenizer, emits token IDs, use firered-ocr)", "1577 MB", "apache-2.0",
       "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF" },
 
     { "nafnet-denoise", "nafnet-sidd-w32-q8_0.gguf",
@@ -1638,9 +1665,28 @@ static const ModelEntry k_registry[] = {
       "H2OVL-Mississippi-0.8B VLM OCR (InternViT-300M + Danube-3-0.5B, OCRBench 751, edge)", "644 MB", "apache-2.0",
       "https://huggingface.co/cstr/h2ovl-800m-crispembed-GGUF" },
 
-    { "internvl2-2b", "internvl2.5-2b-q4_k.gguf",
-      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/main/internvl2.5-2b-q4_k.gguf",
-      "InternVL2.5-2B VLM OCR (InternViT-300M + InternLM2.5-1.8B, EN+DE, OCRBench ~830)", "1400 MB", "mit",
+    { "internvl2-2b", "internvl2.5-2b-q8_0.gguf",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/f57a449655f31262a83db61ca62be7f69d118502/"
+      "internvl2.5-2b-q8_0.gguf",
+      "InternVL2.5-2B OCR Q8_0, recommended for pages", "2242 MB", "mit",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
+
+    { "internvl2-2b-f16", "internvl2.5-2b-f16.gguf",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/f57a449655f31262a83db61ca62be7f69d118502/"
+      "internvl2.5-2b-f16.gguf",
+      "InternVL2.5-2B OCR F16, reference CPU profile", "4935 MB", "mit",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
+
+    { "internvl2-2b-q4k-legacy", "internvl2.5-2b-q4_k.gguf",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/f57a449655f31262a83db61ca62be7f69d118502/"
+      "internvl2.5-2b-q4_k.gguf",
+      "InternVL2.5-2B legacy Q4_K, may repeat long form text", "1432 MB", "mit",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
+
+    { "internvl2-2b-q4k", "internvl2.5-2b-q4_k-vis-f16.gguf",
+      "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/cb71d28e4f57b22468506ff99e11b5193b17891e/"
+      "internvl2.5-2b-q4_k-vis-f16.gguf",
+      "InternVL2.5-2B Q4_K decoder with restored F16 vision (experimental)", "1713 MB", "mit",
       "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF" },
 
     { "internvl2-1b", "internvl2-1b-q8_0.gguf",
@@ -2039,23 +2085,27 @@ static const ModelEntry k_registry[] = {
     // PaddleOCR-VL-0.9B — NaViT ViT + ERNIE-4.5 LLM, 109 languages
     // License: Apache-2.0
     { "paddleocr-vl", "paddleocr-vl-0.9b-q8_0.gguf",
-      "https://huggingface.co/cstr/paddleocr-vl-0.9b-GGUF/resolve/main/paddleocr-vl-0.9b-q8_0.gguf",
+      "https://huggingface.co/cstr/paddleocr-vl-0.9b-GGUF/resolve/b009ad150a651289c55c455bd10aa3767c93e949/"
+      "paddleocr-vl-0.9b-q8_0.gguf",
       "PaddleOCR-VL 0.9B NaViT+ERNIE-4.5 109-lang OCR", "1.4 GB", "apache-2.0",
       "https://huggingface.co/PaddlePaddle/PaddleOCR-VL" },
 
     { "paddleocr-vl-q4k", "paddleocr-vl-0.9b-q4_k.gguf",
-      "https://huggingface.co/cstr/paddleocr-vl-0.9b-GGUF/resolve/main/paddleocr-vl-0.9b-q4_k.gguf",
+      "https://huggingface.co/cstr/paddleocr-vl-0.9b-GGUF/resolve/b009ad150a651289c55c455bd10aa3767c93e949/"
+      "paddleocr-vl-0.9b-q4_k.gguf",
       "PaddleOCR-VL 0.9B NaViT+ERNIE-4.5 Q4_K 109-lang OCR", "1.3 GB", "apache-2.0",
       "https://huggingface.co/PaddlePaddle/PaddleOCR-VL" },
 
     // PaddleOCR-VL-1.6 — same arch as 0.9B, improved training (96.3% OmniDocBench)
     { "paddleocr-vl-1.6", "paddleocr-vl-1.6-q8_0.gguf",
-      "https://huggingface.co/cstr/paddleocr-vl-1.6-GGUF/resolve/main/paddleocr-vl-1.6-q8_0.gguf",
+      "https://huggingface.co/cstr/paddleocr-vl-1.6-GGUF/resolve/559be8dd7e4139ab1afe071a0ff24cadfc8e53a7/"
+      "paddleocr-vl-1.6-q8_0.gguf",
       "PaddleOCR-VL 1.6 NaViT+ERNIE-4.5 SOTA 109-lang OCR", "1.4 GB", "apache-2.0",
       "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6" },
 
     { "paddleocr-vl-1.6-q4k", "paddleocr-vl-1.6-q4_k.gguf",
-      "https://huggingface.co/cstr/paddleocr-vl-1.6-GGUF/resolve/main/paddleocr-vl-1.6-q4_k.gguf",
+      "https://huggingface.co/cstr/paddleocr-vl-1.6-GGUF/resolve/559be8dd7e4139ab1afe071a0ff24cadfc8e53a7/"
+      "paddleocr-vl-1.6-q4_k.gguf",
       "PaddleOCR-VL 1.6 NaViT+ERNIE-4.5 SOTA Q4_K 109-lang OCR", "1.3 GB", "apache-2.0",
       "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6" },
 

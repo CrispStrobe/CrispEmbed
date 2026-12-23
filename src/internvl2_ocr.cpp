@@ -287,6 +287,27 @@ std::vector<int32_t> tokenizer::encode(const std::string & text) const {
 }
 
 std::vector<int32_t> tokenizer::build_prompt(const std::string & user_text, int n_image_tokens) const {
+    if ((reference_25_2b ? !core_env::explicitly_off("CRISPEMBED_INTERNVL25_2B_PROMPT")
+                         : core_env::on("CRISPEMBED_INTERNVL25_2B_PROMPT")) &&
+        user_text == kDefaultOcrPrompt && n_image_tokens > 0 && im_start_id == 92543 && im_end_id == 92542 &&
+        img_start_id == 92544 && img_end_id == 92545 && image_token_id == 92546 && bos_id == 1) {
+        // OpenGVLab/InternVL2_5-2B@573169ee, InternLM2Tokenizer with the
+        // internvl2_5 conversation template. Includes BOS, system and image delimiters.
+        static constexpr int32_t prefix[] = {
+            1,     92543, 9081,  364,   70447, 60628, 60384, 60721, 60775, 60978, 60353, 79448, 60357, 1214,
+            1070,  30924, 60353, 69643, 68589, 76659, 71581, 60359, 77859, 60543, 75438, 68558, 68542, 69504,
+            68640, 71434, 60838, 60921, 60368, 68790, 70218, 60355, 92542, 364,   92543, 1008,  364,   92544,
+        };
+        static constexpr int32_t suffix[] = {
+            92545, 364,  4580, 810,  410, 1614,  435, 550,   2321, 281,   9391, 410,
+            4896,  1614, 2364, 1317, 281, 92542, 364, 92543, 525,  11353, 364,
+        };
+        std::vector<int32_t> ids(std::begin(prefix), std::end(prefix));
+        ids.insert(ids.end(), n_image_tokens, image_token_id);
+        ids.insert(ids.end(), std::begin(suffix), std::end(suffix));
+        fprintf(stderr, "internvl2_ocr: internvl2_5 prompt, %d visual tokens\n", n_image_tokens);
+        return ids;
+    }
     if (use_hermes2_ocr_prompt && user_text == kDefaultOcrPrompt && n_image_tokens > 0) {
         // Tokenized OpenGVLab/InternVL2-1B Hermes-2 chat at 0d75ccd166b1.
         // The fixed prefix and suffix also work with released GGUFs that do
@@ -508,6 +529,9 @@ bool load_hparams(context & ctx, const char * path) {
         tok.vocab_size = n;
         tok.build_reverse_map();
     }
+    tok.reference_25_2b = !lhp.use_msac && lhp.hidden_size == 2048 && lhp.num_hidden_layers == 24 &&
+                          tok.im_start_id == 92543 && tok.im_end_id == 92542 && tok.img_start_id == 92544 &&
+                          tok.img_end_id == 92545 && tok.image_token_id == 92546 && tok.bos_id == 1;
     tok.reference_1b = lhp.hidden_size == 896 && lhp.num_hidden_layers == 24 && tok.im_start_id == 151644 &&
                        tok.im_end_id == 151645 && tok.img_start_id == 151646 && tok.img_end_id == 151647 &&
                        tok.image_token_id == 151648;
@@ -745,7 +769,7 @@ vision_graph build_vision_graph(context & ctx) {
         // Upstream InternViT uses ACT2FN["gelu"] (exact erf), not the tanh
         // approximation behind ggml_gelu. The legacy path stays default;
         // the opt-in exact-erf arm isolates this operator in A/B replays.
-        mlp = core_env::on("CRISPEMBED_INTERNVL2_GELU_ERF") ? ggml_gelu_erf(g, mlp) : ggml_gelu(g, mlp);
+        mlp = ctx.tok.gelu_erf ? ggml_gelu_erf(g, mlp) : ggml_gelu(g, mlp);
         mlp = vlm_mul_mat(ctx, g, blk.fc2_w, mlp, ctx.prec_vision_mm);
         if (blk.fc2_b) mlp = ggml_add(g, mlp, blk.fc2_b);
 
@@ -868,7 +892,7 @@ proj_graph build_proj_graph(context & ctx, int n_merged) {
     if (ctx.m.proj.fc1_b) h = ggml_add(g, h, ctx.m.proj.fc1_b);
 
     // GELU. Upstream mlp1 uses nn.GELU() (exact erf), not tanh approx.
-    h = core_env::on("CRISPEMBED_INTERNVL2_GELU_ERF") ? ggml_gelu_erf(g, h) : ggml_gelu(g, h);
+    h = ctx.tok.gelu_erf ? ggml_gelu_erf(g, h) : ggml_gelu(g, h);
 
     // Linear 2048 → 2048
     h = vlm_mul_mat(ctx, g, ctx.m.proj.fc2_w, h, ctx.prec_vision_mm);
@@ -1251,6 +1275,13 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity) {
         fprintf(stderr, "internvl2_ocr: failed to load tensors\n");
         return false;
     }
+
+    // The F16 2B CPU replay isolates exact GELU as the cause of the parity recovery.
+    const bool reference_gelu = ctx.tok.reference_25_2b && ggml_backend_is_cpu(ctx.backend) &&
+                                !ctx.m.llm_layers.empty() && ctx.m.llm_layers.front().q_w &&
+                                ctx.m.llm_layers.front().q_w->type == GGML_TYPE_F16;
+    ctx.tok.gelu_erf = reference_gelu ? !core_env::explicitly_off("CRISPEMBED_INTERNVL2_GELU_ERF")
+                                      : core_env::on("CRISPEMBED_INTERNVL2_GELU_ERF");
 
     // Init scheduler — GPU + CPU fallback when available
     std::vector<ggml_backend_t> backends;
@@ -1886,8 +1917,9 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     // no-repeat n-gram blocking. The existing policy suppresses valid repeated
     // trigrams as well as loops, so compare those decoding policies separately.
     out.token_confidences.clear();
-    const bool greedy = ctx.tok.reference_1b ? !core_env::explicitly_off("CRISPEMBED_INTERNVL2_GREEDY")
-                                             : core_env::on("CRISPEMBED_INTERNVL2_GREEDY");
+    const bool reference = ctx.tok.reference_1b || ctx.tok.reference_25_2b;
+    const bool greedy = reference ? !core_env::explicitly_off("CRISPEMBED_INTERNVL2_GREEDY")
+                                  : core_env::on("CRISPEMBED_INTERNVL2_GREEDY");
     const int no_repeat_ngram = greedy ? 0 : 3;
     int best_id = argmax_no_repeat_ngram(logits.data(), V, out.token_ids, no_repeat_ngram);
     float best_score = logits[best_id];
@@ -2074,7 +2106,7 @@ const char * internvl2_ocr_recognize_raw(internvl2_ocr_context * ctx, const uint
             cfg.max_dynamic_patch = std::max(1, std::min(cfg.max_dynamic_patch, (int)(fitted / tile_px) - 1));
         cfg.min_dynamic_patch = std::min(cfg.min_dynamic_patch, cfg.max_dynamic_patch);
     }
-    const bool reference_resize = ctx->ctx.tok.reference_1b
+    const bool reference_resize = (ctx->ctx.tok.reference_1b || ctx->ctx.tok.reference_25_2b)
                                       ? !core_env::explicitly_off("CRISPEMBED_INTERNVL2_PIL_RESIZE")
                                       : core_env::on("CRISPEMBED_INTERNVL2_PIL_RESIZE");
     cfg.reference_resize = !lhp_cfg.use_msac && reference_resize;

@@ -4,6 +4,7 @@
 // following the same pattern as crispembed.cpp's BERT encoder.
 
 #include "math_ocr.h"
+#include "image_preprocess.h"
 #include "ggml.h"
 #include "ggml-alloc.h"
 #include "ggml-backend.h"
@@ -1541,11 +1542,33 @@ static float bilerp_gray(const float * g, int sw, int sh, float fx, float fy) {
 //     torchvision transform (trim_white_border → Resize(S-1,max_size=S) →
 //     Normalize(mean,std) → pad). Pad value is 0 in normalized space == the
 //     mean grey (≈ white), exactly as v2.functional.pad(fill=0) after Normalize.
+static bool trocr_pillow(const math_ocr_hparams & hp) {
+    return hp.vocab_size == 64044 && hp.image_size == 384 && !hp.preprocess_pad &&
+           core_env::on("CRISPEMBED_TROCR_PILLOW");
+}
+
 static void preprocess_image(const math_ocr_hparams & hp, int n_channels, const float * gray, int width, int height,
-                             std::vector<float> & rgb) {
+                             std::vector<float> & rgb, const uint8_t * bytes = nullptr, int channels = 1) {
     const int S = hp.image_size;
     const float mean = hp.image_mean, std_ = hp.image_std;
     rgb.assign((size_t)n_channels * S * S, 0.0f);
+
+    if (bytes || trocr_pillow(hp)) {
+        std::vector<uint8_t> mono;
+        if (!bytes) {
+            mono.resize(size_t(width) * height);
+            for (size_t i = 0; i < mono.size(); ++i)
+                mono[i] = uint8_t(std::lround(255.0f * std::clamp(gray[i], 0.0f, 1.0f)));
+            bytes = mono.data();
+            channels = 1;
+        }
+        std::vector<float> resized(size_t(S) * S * channels);
+        image_preproc::resize_bicubic_pil_u8_hwc(bytes, height, width, resized.data(), S, S, channels);
+        for (int c = 0; c < n_channels; ++c)
+            for (int i = 0; i < S * S; ++i)
+                rgb[size_t(c) * S * S + i] = (resized[i * channels + std::min(c, channels - 1)] / 255.0f - mean) / std_;
+        return;
+    }
 
     if (!hp.preprocess_pad) {
         const float fsx = (float)width / S, fsy = (float)height / S;
@@ -1614,8 +1637,9 @@ static void preprocess_image(const math_ocr_hparams & hp, int n_channels, const 
     // right/bottom padding stays 0.0f (== mean grey after Normalize).
 }
 
-const char * math_ocr_recognize(math_ocr_context * ctx, const float * pixels, int width, int height, int * out_len) {
-    if (!ctx || !pixels) return nullptr;
+static const char * recognize_image(math_ocr_context * ctx, const float * pixels, int width, int height, int * out_len,
+                                    const uint8_t * bytes, int channels) {
+    if (!ctx || (!pixels && !bytes) || width <= 0 || height <= 0) return nullptr;
     const int S = ctx->hparams.image_size;
 
     const bool bench = ctx->bench;
@@ -1642,8 +1666,9 @@ const char * math_ocr_recognize(math_ocr_context * ctx, const float * pixels, in
             fprintf(stderr, "math_ocr: injected pixel_values from %s\n", pv);
         }
         if (fp) fclose(fp);
+        if (rgb.empty()) return nullptr;
     } else {
-        preprocess_image(ctx->hparams, n_channels, pixels, width, height, rgb);
+        preprocess_image(ctx->hparams, n_channels, pixels, width, height, rgb, bytes, channels);
     }
     if (bench)
         fprintf(stderr, "[math_ocr-bench] preprocess: %.1f ms\n",
@@ -1710,6 +1735,10 @@ const char * math_ocr_recognize(math_ocr_context * ctx, const float * pixels, in
     return ctx->result_buf.c_str();
 }
 
+const char * math_ocr_recognize(math_ocr_context * ctx, const float * pixels, int width, int height, int * out_len) {
+    return recognize_image(ctx, pixels, width, height, out_len, nullptr, 1);
+}
+
 const float * math_ocr_get_encoder_output(const math_ocr_context * ctx, int * out_n, int * out_h) {
     if (!ctx || ctx->enc_out.empty()) return nullptr;
     if (out_n) *out_n = ctx->n_enc_tokens;
@@ -1732,13 +1761,14 @@ const char * math_ocr_recognize_file(math_ocr_context * ctx, const char * path, 
 
 const char * math_ocr_recognize_raw(math_ocr_context * ctx, const uint8_t * bytes, int w, int h, int ch,
                                     int * out_len) {
-    if (!ctx || !bytes) return nullptr;
-    std::vector<float> gray(w * h);
-    for (int i = 0; i < w * h; i++) {
+    if (!ctx || !bytes || w <= 0 || h <= 0 || (ch != 1 && ch != 3 && ch != 4)) return nullptr;
+    if (trocr_pillow(ctx->hparams)) return recognize_image(ctx, nullptr, w, h, out_len, bytes, ch);
+    std::vector<float> gray(size_t(w) * h);
+    for (size_t i = 0; i < gray.size(); i++) {
         if (ch == 1)
             gray[i] = bytes[i] / 255.0f;
         else {
-            int b = i * ch;
+            size_t b = i * ch;
             gray[i] = (0.299f * bytes[b] + 0.587f * bytes[b + 1] + 0.114f * bytes[b + 2]) / 255.0f;
         }
     }

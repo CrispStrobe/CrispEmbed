@@ -46,6 +46,8 @@ GGUF_REVISION = "3c5ec35f4d92b2a9f26c65139b31ea08dfd62dc1"
 CONVERTER = ROOT / "models" / "convert-internvl2-to-gguf.py"
 F32_FILE = "internvl2-1b-f32-converted.gguf"
 VARIANTS = {
+    "q4_k": {"file": "internvl2-1b-q4_k.gguf",
+             "sha256": "7641ab64d307fcdc983b9d4c91d2c73700f95997a25f2b5bf7484f0129a441ba"},
     "f16": {"file": "internvl2-1b-f16.gguf",
             "sha256": "aef222c9d28fbe03a37c816cbeab716403363e05024d2dc7bd6c77824c9c8779"},
     "q8_0": {"file": "internvl2-1b-q8_0.gguf",
@@ -637,7 +639,7 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--limit-pages", type=int, default=0)
     ap.add_argument("--variants", default="f16,q8_0,f32",
-                    help="comma list from f16,q8_0,f32 (default all)")
+                    help="comma list from f16,q8_0,q4_k,f32 (default all)")
     ap.add_argument("--extra-variants", default="",
                     help="comma list of research candidates quantized from the pinned F16 "
                          "(choices: " + ",".join(CANDIDATE_RECIPES) + ")")
@@ -894,7 +896,7 @@ def main(argv=None):
     report["failures"] = failures
     save_report()
 
-    lines = ["### InternVL2-1B fresh hosted comparison (F32 upstream vs native variants)", "",
+    lines = [f"### {MODEL} fresh hosted comparison (F32 upstream vs native variants)", "",
              f"Source `{source_commit}`, upstream `{MODEL}@{MODEL_REVISION[:12]}`, GGUF "
              f"`{GGUF_REPO}@{GGUF_REVISION[:12]}`, build `{report['build_mode']}`, threads {args.threads}", ""]
     for pid, case in report["cases"].items():

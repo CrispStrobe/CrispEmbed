@@ -1,0 +1,628 @@
+{
+ "f16-default": {
+  "counts": {
+   "FAIL": 14
+  },
+  "first_failure": "enc_embed",
+  "stages": {
+   "enc_embed": {
+    "status": "FAIL",
+    "cos": 0.879178,
+    "max_abs": 6.51
+   },
+   "enc_layer_0": {
+    "status": "FAIL",
+    "cos": 0.912924,
+    "max_abs": 2.46
+   },
+   "enc_layer_1": {
+    "status": "FAIL",
+    "cos": 0.920356,
+    "max_abs": 1.6
+   },
+   "enc_layer_2": {
+    "status": "FAIL",
+    "cos": 0.865166,
+    "max_abs": 1.25
+   },
+   "enc_layer_3": {
+    "status": "FAIL",
+    "cos": 0.917669,
+    "max_abs": 1.39
+   },
+   "enc_layer_4": {
+    "status": "FAIL",
+    "cos": 0.879019,
+    "max_abs": 3.13
+   },
+   "enc_layer_5": {
+    "status": "FAIL",
+    "cos": 0.775744,
+    "max_abs": 2.76
+   },
+   "enc_layer_6": {
+    "status": "FAIL",
+    "cos": 0.673988,
+    "max_abs": 3.91
+   },
+   "enc_layer_7": {
+    "status": "FAIL",
+    "cos": 0.586911,
+    "max_abs": 5.21
+   },
+   "enc_layer_8": {
+    "status": "FAIL",
+    "cos": 0.078831,
+    "max_abs": 16.4
+   },
+   "enc_layer_9": {
+    "status": "FAIL",
+    "cos": -0.198729,
+    "max_abs": 21.3
+   },
+   "enc_layer_10": {
+    "status": "FAIL",
+    "cos": -0.689574,
+    "max_abs": 75.9
+   },
+   "enc_layer_11": {
+    "status": "FAIL",
+    "cos": 0.629471,
+    "max_abs": 42.8
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": -0.100708,
+    "max_abs": 6.48
+   }
+  }
+ },
+ "f16-pillow": {
+  "counts": {
+   "PASS": 14
+  },
+  "first_failure": null,
+  "stages": {
+   "enc_embed": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 9.54e-06
+   },
+   "enc_layer_0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000154
+   },
+   "enc_layer_1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000148
+   },
+   "enc_layer_2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000152
+   },
+   "enc_layer_3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000134
+   },
+   "enc_layer_4": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000189
+   },
+   "enc_layer_5": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000173
+   },
+   "enc_layer_6": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000293
+   },
+   "enc_layer_7": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000366
+   },
+   "enc_layer_8": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.0013
+   },
+   "enc_layer_9": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00243
+   },
+   "enc_layer_10": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.0125
+   },
+   "enc_layer_11": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.0126
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00135
+   }
+  }
+ },
+ "protected-default": {
+  "counts": {
+   "FAIL": 14
+  },
+  "first_failure": "enc_embed",
+  "stages": {
+   "enc_embed": {
+    "status": "FAIL",
+    "cos": 0.879178,
+    "max_abs": 6.51
+   },
+   "enc_layer_0": {
+    "status": "FAIL",
+    "cos": 0.912924,
+    "max_abs": 2.46
+   },
+   "enc_layer_1": {
+    "status": "FAIL",
+    "cos": 0.920356,
+    "max_abs": 1.6
+   },
+   "enc_layer_2": {
+    "status": "FAIL",
+    "cos": 0.865166,
+    "max_abs": 1.25
+   },
+   "enc_layer_3": {
+    "status": "FAIL",
+    "cos": 0.917669,
+    "max_abs": 1.39
+   },
+   "enc_layer_4": {
+    "status": "FAIL",
+    "cos": 0.879019,
+    "max_abs": 3.13
+   },
+   "enc_layer_5": {
+    "status": "FAIL",
+    "cos": 0.775744,
+    "max_abs": 2.76
+   },
+   "enc_layer_6": {
+    "status": "FAIL",
+    "cos": 0.673988,
+    "max_abs": 3.91
+   },
+   "enc_layer_7": {
+    "status": "FAIL",
+    "cos": 0.586911,
+    "max_abs": 5.21
+   },
+   "enc_layer_8": {
+    "status": "FAIL",
+    "cos": 0.078831,
+    "max_abs": 16.4
+   },
+   "enc_layer_9": {
+    "status": "FAIL",
+    "cos": -0.198729,
+    "max_abs": 21.3
+   },
+   "enc_layer_10": {
+    "status": "FAIL",
+    "cos": -0.689574,
+    "max_abs": 75.9
+   },
+   "enc_layer_11": {
+    "status": "FAIL",
+    "cos": 0.629471,
+    "max_abs": 42.8
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": -0.100708,
+    "max_abs": 6.48
+   }
+  }
+ },
+ "protected-pillow": {
+  "counts": {
+   "PASS": 14
+  },
+  "first_failure": null,
+  "stages": {
+   "enc_embed": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 9.54e-06
+   },
+   "enc_layer_0": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000154
+   },
+   "enc_layer_1": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000148
+   },
+   "enc_layer_2": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000152
+   },
+   "enc_layer_3": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000134
+   },
+   "enc_layer_4": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000189
+   },
+   "enc_layer_5": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000173
+   },
+   "enc_layer_6": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000293
+   },
+   "enc_layer_7": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.000366
+   },
+   "enc_layer_8": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.0013
+   },
+   "enc_layer_9": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00243
+   },
+   "enc_layer_10": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.0125
+   },
+   "enc_layer_11": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.0126
+   },
+   "enc_output": {
+    "status": "PASS",
+    "cos": 1.0,
+    "max_abs": 0.00135
+   }
+  }
+ },
+ "q4_k-default": {
+  "counts": {
+   "FAIL": 14
+  },
+  "first_failure": "enc_embed",
+  "stages": {
+   "enc_embed": {
+    "status": "FAIL",
+    "cos": 0.87917,
+    "max_abs": 6.5
+   },
+   "enc_layer_0": {
+    "status": "FAIL",
+    "cos": 0.910181,
+    "max_abs": 2.47
+   },
+   "enc_layer_1": {
+    "status": "FAIL",
+    "cos": 0.901325,
+    "max_abs": 1.41
+   },
+   "enc_layer_2": {
+    "status": "FAIL",
+    "cos": 0.849286,
+    "max_abs": 1.24
+   },
+   "enc_layer_3": {
+    "status": "FAIL",
+    "cos": 0.899092,
+    "max_abs": 1.87
+   },
+   "enc_layer_4": {
+    "status": "FAIL",
+    "cos": 0.874737,
+    "max_abs": 3.58
+   },
+   "enc_layer_5": {
+    "status": "FAIL",
+    "cos": 0.781883,
+    "max_abs": 2.49
+   },
+   "enc_layer_6": {
+    "status": "FAIL",
+    "cos": 0.57827,
+    "max_abs": 3.94
+   },
+   "enc_layer_7": {
+    "status": "FAIL",
+    "cos": 0.514347,
+    "max_abs": 5.18
+   },
+   "enc_layer_8": {
+    "status": "FAIL",
+    "cos": -0.429355,
+    "max_abs": 26.3
+   },
+   "enc_layer_9": {
+    "status": "FAIL",
+    "cos": -0.246882,
+    "max_abs": 23.3
+   },
+   "enc_layer_10": {
+    "status": "FAIL",
+    "cos": -0.674367,
+    "max_abs": 77.7
+   },
+   "enc_layer_11": {
+    "status": "FAIL",
+    "cos": 0.515415,
+    "max_abs": 58.5
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": -0.053028,
+    "max_abs": 7.27
+   }
+  }
+ },
+ "q4_k-pillow": {
+  "counts": {
+   "PASS": 1,
+   "FAIL": 13
+  },
+  "first_failure": "enc_layer_0",
+  "stages": {
+   "enc_embed": {
+    "status": "PASS",
+    "cos": 0.999964,
+    "max_abs": 0.0265
+   },
+   "enc_layer_0": {
+    "status": "FAIL",
+    "cos": 0.983845,
+    "max_abs": 0.567
+   },
+   "enc_layer_1": {
+    "status": "FAIL",
+    "cos": 0.974927,
+    "max_abs": 0.825
+   },
+   "enc_layer_2": {
+    "status": "FAIL",
+    "cos": 0.959226,
+    "max_abs": 0.902
+   },
+   "enc_layer_3": {
+    "status": "FAIL",
+    "cos": 0.94361,
+    "max_abs": 1.83
+   },
+   "enc_layer_4": {
+    "status": "FAIL",
+    "cos": 0.888154,
+    "max_abs": 3.45
+   },
+   "enc_layer_5": {
+    "status": "FAIL",
+    "cos": 0.802446,
+    "max_abs": 2.48
+   },
+   "enc_layer_6": {
+    "status": "FAIL",
+    "cos": 0.631397,
+    "max_abs": 3.74
+   },
+   "enc_layer_7": {
+    "status": "FAIL",
+    "cos": 0.583561,
+    "max_abs": 5.01
+   },
+   "enc_layer_8": {
+    "status": "FAIL",
+    "cos": -0.437258,
+    "max_abs": 26.6
+   },
+   "enc_layer_9": {
+    "status": "FAIL",
+    "cos": -0.195606,
+    "max_abs": 23.5
+   },
+   "enc_layer_10": {
+    "status": "FAIL",
+    "cos": -0.696525,
+    "max_abs": 82.7
+   },
+   "enc_layer_11": {
+    "status": "FAIL",
+    "cos": 0.502468,
+    "max_abs": 60.8
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": -0.139824,
+    "max_abs": 8.2
+   }
+  }
+ },
+ "q8_0-default": {
+  "counts": {
+   "FAIL": 14
+  },
+  "first_failure": "enc_embed",
+  "stages": {
+   "enc_embed": {
+    "status": "FAIL",
+    "cos": 0.87917,
+    "max_abs": 6.5
+   },
+   "enc_layer_0": {
+    "status": "FAIL",
+    "cos": 0.912212,
+    "max_abs": 2.44
+   },
+   "enc_layer_1": {
+    "status": "FAIL",
+    "cos": 0.920975,
+    "max_abs": 1.58
+   },
+   "enc_layer_2": {
+    "status": "FAIL",
+    "cos": 0.863951,
+    "max_abs": 1.24
+   },
+   "enc_layer_3": {
+    "status": "FAIL",
+    "cos": 0.916756,
+    "max_abs": 1.37
+   },
+   "enc_layer_4": {
+    "status": "FAIL",
+    "cos": 0.886491,
+    "max_abs": 2.92
+   },
+   "enc_layer_5": {
+    "status": "FAIL",
+    "cos": 0.792791,
+    "max_abs": 2.58
+   },
+   "enc_layer_6": {
+    "status": "FAIL",
+    "cos": 0.711832,
+    "max_abs": 3.69
+   },
+   "enc_layer_7": {
+    "status": "FAIL",
+    "cos": 0.596866,
+    "max_abs": 5.04
+   },
+   "enc_layer_8": {
+    "status": "FAIL",
+    "cos": 0.04175,
+    "max_abs": 16.1
+   },
+   "enc_layer_9": {
+    "status": "FAIL",
+    "cos": -0.206449,
+    "max_abs": 21.8
+   },
+   "enc_layer_10": {
+    "status": "FAIL",
+    "cos": -0.687835,
+    "max_abs": 75.7
+   },
+   "enc_layer_11": {
+    "status": "FAIL",
+    "cos": 0.623615,
+    "max_abs": 47.4
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": -0.106689,
+    "max_abs": 6.44
+   }
+  }
+ },
+ "q8_0-pillow": {
+  "counts": {
+   "PASS": 3,
+   "FAIL": 11
+  },
+  "first_failure": "enc_layer_2",
+  "stages": {
+   "enc_embed": {
+    "status": "PASS",
+    "cos": 0.999964,
+    "max_abs": 0.0265
+   },
+   "enc_layer_0": {
+    "status": "PASS",
+    "cos": 0.999457,
+    "max_abs": 0.145
+   },
+   "enc_layer_1": {
+    "status": "PASS",
+    "cos": 0.999225,
+    "max_abs": 0.129
+   },
+   "enc_layer_2": {
+    "status": "FAIL",
+    "cos": 0.998978,
+    "max_abs": 0.183
+   },
+   "enc_layer_3": {
+    "status": "FAIL",
+    "cos": 0.997414,
+    "max_abs": 0.317
+   },
+   "enc_layer_4": {
+    "status": "FAIL",
+    "cos": 0.990218,
+    "max_abs": 0.745
+   },
+   "enc_layer_5": {
+    "status": "FAIL",
+    "cos": 0.975017,
+    "max_abs": 0.82
+   },
+   "enc_layer_6": {
+    "status": "FAIL",
+    "cos": 0.948712,
+    "max_abs": 1.51
+   },
+   "enc_layer_7": {
+    "status": "FAIL",
+    "cos": 0.902193,
+    "max_abs": 2.19
+   },
+   "enc_layer_8": {
+    "status": "FAIL",
+    "cos": 0.48034,
+    "max_abs": 9.3
+   },
+   "enc_layer_9": {
+    "status": "FAIL",
+    "cos": 0.179488,
+    "max_abs": 21.7
+   },
+   "enc_layer_10": {
+    "status": "FAIL",
+    "cos": 0.124482,
+    "max_abs": 36.0
+   },
+   "enc_layer_11": {
+    "status": "FAIL",
+    "cos": 0.818063,
+    "max_abs": 38.8
+   },
+   "enc_output": {
+    "status": "FAIL",
+    "cos": 0.59079,
+    "max_abs": 3.59
+   }
+  }
+ }
+}

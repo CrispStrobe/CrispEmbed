@@ -96,11 +96,13 @@ def main() -> int:
     ap.add_argument("--manifest", type=Path, help="test-easyocr-pipeline manifest with recognizer_crop per record")
     ap.add_argument("--model-dir", type=Path, default=None, help="EasyOCR model_storage_directory")
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--latin", action="store_true", help="Use the Latin G2 recognizer with English and German")
     ap.add_argument("--no-readtext", action="store_true", help="skip the end-to-end readtext references")
     args = ap.parse_args()
 
     import easyocr
 
+    languages = ["en", "de"] if args.latin else ["en"]
     kw = {"gpu": False, "verbose": False}
     if args.model_dir:
         kw["model_storage_directory"] = str(args.model_dir)
@@ -108,7 +110,7 @@ def main() -> int:
 
     # 1. End to end, default parameters (quantize=True is EasyOCR's CPU default).
     for name, q in (() if args.no_readtext else (("readtext_default_int8", True), ("readtext_f32", False))):
-        r = easyocr.Reader(["en"], quantize=q, **kw)
+        r = easyocr.Reader(languages, quantize=q, **kw)
         res = r.readtext(str(args.image))
         out[name] = [{"box": [[int(v) for v in p] for p in b], "text": t, "confidence": round(float(c), 5)}
                      for b, t, c in res]
@@ -117,7 +119,7 @@ def main() -> int:
         args.output.write_text(json.dumps(out, indent=1, ensure_ascii=False))
         return 0
 
-    reader = easyocr.Reader(["en"], quantize=False, detector=False, **kw)
+    reader = easyocr.Reader(languages, quantize=False, detector=False, **kw)
     reader.recognizer.eval()
     records = json.loads(args.manifest.read_text())["records"]
     rgb = cv2.cvtColor(cv2.imread(str(args.image), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)

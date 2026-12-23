@@ -1543,6 +1543,8 @@ target_link_libraries(test-dat-diff PRIVATE crispembed)
 
 add_executable(test-granite-vision-diff tests/test_granite_vision_diff.cpp)
 target_link_libraries(test-granite-vision-diff PRIVATE crispembed)
+add_executable(test-granite-anyres tests/test_granite_anyres.cpp)
+target_link_libraries(test-granite-anyres PRIVATE crispembed)
 
 add_executable(test-smoldocling-smoke tests/test_smoldocling_smoke.cpp)
 target_link_libraries(test-smoldocling-smoke PRIVATE crispembed)
@@ -1644,6 +1646,8 @@ if(CRISPEMBED_WASM AND EMSCRIPTEN)
         OUTPUT_NAME  crispembed_ocr
         SUFFIX       ".js"
     )
+    include(cmake/WasmMatmul.cmake)
+    crispembed_wasm_matmul(crispembed-wasm)
 endif()
 
 # ---------------------------------------------------------------------------
@@ -1804,6 +1808,8 @@ if(CRISPEMBED_WASM_EMBED AND EMSCRIPTEN)
         OUTPUT_NAME  crispembed_embed
         SUFFIX       ".js"
     )
+    include(cmake/WasmMatmul.cmake)
+    crispembed_wasm_matmul(crispembed-embed-wasm)
 endif()
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
 # Standalone validation executables follow the same platform rule as the CLI
@@ -1893,6 +1899,27 @@ target_link_libraries(test-ovisocr3-context PRIVATE crispembed-qwen35-delta cris
 
 add_executable(test-ovisocr3-quality-run tests/ovisocr3_quality_run.cpp)
 target_link_libraries(test-ovisocr3-quality-run PRIVATE crispembed-qwen35-delta crispembed-core)
+# Only this isolated executable accepts the document task and writes raw traces.
+add_executable(test-ovisocr3-markdown EXCLUDE_FROM_ALL tests/ovisocr3_quality_run.cpp
+    src/qwen35_tokenizer.cpp src/qwen35_ocr.cpp)
+target_compile_definitions(test-ovisocr3-markdown PRIVATE CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT=1)
+target_link_libraries(test-ovisocr3-markdown PRIVATE crispembed-qwen35-delta crispembed-core)
+add_executable(test-ovisocr3-markdown-4k EXCLUDE_FROM_ALL tests/ovisocr3_quality_run.cpp
+    src/qwen35_tokenizer.cpp src/qwen35_ocr.cpp src/qwen35_image.cpp src/qwen35_vision.cpp)
+target_compile_definitions(test-ovisocr3-markdown-4k PRIVATE
+    CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT=1 CRISPEMBED_OVISOCR3_AUDIT_4K=1)
+target_link_libraries(test-ovisocr3-markdown-4k PRIVATE crispembed-qwen35-delta crispembed-core)
+# The Space paper requires 14,628 patches and 5,462 total tokens.
+# Only these translation units see the larger limits. Use the graph KV decoder.
+add_executable(test-ovisocr3-markdown-paper EXCLUDE_FROM_ALL tests/ovisocr3_quality_run.cpp
+    src/qwen35_tokenizer.cpp src/qwen35_ocr.cpp src/qwen35_image.cpp src/qwen35_vision.cpp src/qwen35_positions.cpp)
+target_compile_definitions(test-ovisocr3-markdown-paper PRIVATE
+    CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT=1 CRISPEMBED_OVISOCR3_AUDIT_4K=1 CRISPEMBED_OVISOCR3_AUDIT_PAPER=1)
+target_link_libraries(test-ovisocr3-markdown-paper PRIVATE crispembed-qwen35-delta crispembed-core)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    crispembed_apply_arch_flags(test-ovisocr3-markdown-paper)
+    target_compile_options(test-ovisocr3-markdown-paper PRIVATE -ffp-contract=off)
+endif()
 add_executable(test-ovisocr2-quality-run tests/ovisocr2_quality_run.cpp)
 target_link_libraries(test-ovisocr2-quality-run PRIVATE crispembed-qwen35-delta crispembed-core)
 add_executable(test-ovisocr2-image-bounds tests/test_ovisocr2_image_bounds.cpp)

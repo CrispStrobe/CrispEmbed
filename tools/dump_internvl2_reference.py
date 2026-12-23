@@ -56,7 +56,7 @@ def rms_norm(x, weight, eps=1e-5):
 
 
 def gelu(x):
-    """GELU with tanh approximation (matches PyTorch default)."""
+    """Legacy tanh approximation. The original PyTorch comparison uses erf GELU."""
     return 0.5 * x * (1.0 + np.tanh(math.sqrt(2.0 / math.pi) * (x + 0.044715 * x**3)))
 
 

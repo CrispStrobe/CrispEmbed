@@ -1,0 +1,2636 @@
+{
+ "schema": "det01-layout-corrected-report-v1",
+ "source": {
+  "commit": "5d4af3497d2e40c0292b548fe84c43a5422db255",
+  "base": "cb5f1d3b78d00725e23aa9aded27e927a0782024",
+  "models": {
+   "dbnet-ic15-f16.gguf": "079a493afb9d21df6fd1a260d3e1fe58d1d4766f38b2168fe7f550d1c384ec73",
+   "trocr-small-printed-f16.gguf": "d98dbeb390c26ee9bbcc90129a99847497dd7ea82579d8eee02118f60ced738e",
+   "layout-heron-f32.gguf": "b67d21a44de83bf63e98636b6f387b1d691577c33770d54e241d97f592bfd728"
+  },
+  "runtime_sha256": "9670cb084450253a23c0121cb376a6034da1d85f19609c80bfa7c87038ce760f",
+  "cpu": ["Intel(R) Xeon(R) CPU @ 2.20GHz"],
+  "cores": 4,
+  "threads": 4
+ },
+ "blocked": {},
+ "skipped": [],
+ "captured": {
+  "en-2col-eb1911-v25-5": {
+   "role": "counterexample",
+   "boxes": 196,
+   "tables": 1,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 171,
+    "found": 171,
+    "false": 5,
+    "share": 1.0,
+    "result": "found"
+   },
+   "characters": 3187,
+   "edits": {
+    "rows": 1870,
+    "rule": 1872,
+    "table_rule": 1870,
+    "other_layout": 1872,
+    "gold_table": 1870
+   },
+   "word_inversions": {
+    "rows": 5,
+    "rule": 5,
+    "table_rule": 5,
+    "other_layout": 5,
+    "gold_table": 5
+   },
+   "unique_words": 56,
+   "ms": 183427.3,
+   "stage_ms": 179679.3,
+   "peak_kb": 2836376
+  },
+  "fr-table-tableau-france-2": {
+   "role": "counterexample",
+   "boxes": 145,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 81,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "characters": 987,
+   "edits": {
+    "rows": 154,
+    "rule": 154,
+    "table_rule": 154,
+    "other_layout": 154,
+    "gold_table": 154
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0,
+    "gold_table": 0
+   },
+   "unique_words": 14,
+   "ms": 137300.4,
+   "stage_ms": 133497,
+   "peak_kb": 2680116
+  },
+  "en-table-cakchiquels-13": {
+   "role": "table",
+   "boxes": 86,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 85,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "characters": 572,
+   "edits": {
+    "rows": 30,
+    "rule": 30,
+    "table_rule": 30,
+    "other_layout": 30,
+    "gold_table": 30
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0,
+    "gold_table": 0
+   },
+   "unique_words": 39,
+   "ms": 83699.1,
+   "stage_ms": 79863.3,
+   "peak_kb": 2128256
+  },
+  "fr-table-sabatier-chimie-7": {
+   "role": "table",
+   "boxes": 34,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 12,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "characters": 229,
+   "edits": {
+    "rows": 43,
+    "rule": 43,
+    "table_rule": 43,
+    "other_layout": 43,
+    "gold_table": 43
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0,
+    "gold_table": 0
+   },
+   "unique_words": 16,
+   "ms": 37733.7,
+   "stage_ms": 33951.4,
+   "peak_kb": 1738524
+  },
+  "fr-table-hauy-physique-13": {
+   "role": "table",
+   "boxes": 22,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 17,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "characters": 151,
+   "edits": {
+    "rows": 83,
+    "rule": 83,
+    "table_rule": 83,
+    "other_layout": 83,
+    "gold_table": 83
+   },
+   "word_inversions": {
+    "rows": 12,
+    "rule": 12,
+    "table_rule": 12,
+    "other_layout": 12,
+    "gold_table": 12
+   },
+   "unique_words": 10,
+   "ms": 27647.9,
+   "stage_ms": 23901.7,
+   "peak_kb": 1673724
+  },
+  "en-2col-eb1911-v04-246": {
+   "role": "two_column",
+   "boxes": 431,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": false,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "characters": 3892,
+   "edits": {
+    "rows": 2582,
+    "rule": 2587,
+    "table_rule": 2587,
+    "other_layout": 2588
+   },
+   "word_inversions": {
+    "rows": 2035,
+    "rule": 2001,
+    "table_rule": 2001,
+    "other_layout": 2001
+   },
+   "unique_words": 130,
+   "ms": 390670.7,
+   "stage_ms": 386888.4,
+   "peak_kb": 5012400
+  },
+  "en-prose-constitution-81": {
+   "role": "single_column",
+   "boxes": 167,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 952,
+   "edits": {
+    "rows": 70,
+    "rule": 70,
+    "table_rule": 70,
+    "other_layout": 70
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 68,
+   "ms": 154755.6,
+   "stage_ms": 150825.9,
+   "peak_kb": 2821308
+  },
+  "en-nature-1836-12": {
+   "role": "single_column",
+   "boxes": 170,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 1000,
+   "edits": {
+    "rows": 32,
+    "rule": 32,
+    "table_rule": 32,
+    "other_layout": 32
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 71,
+   "ms": 158454.7,
+   "stage_ms": 154558.2,
+   "peak_kb": 2878076
+  },
+  "simple_form": {
+   "role": "form",
+   "boxes": 21,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 247,
+   "edits": {
+    "rows": 157,
+    "rule": 157,
+    "table_rule": 157,
+    "other_layout": 157
+   },
+   "word_inversions": {
+    "rows": 11,
+    "rule": 11,
+    "table_rule": 11,
+    "other_layout": 11
+   },
+   "unique_words": 9,
+   "without_layout": {
+    "same_boxes_and_text": true,
+    "ms": 19881.7,
+    "peak_kb": 529012
+   },
+   "ms": 23824.7,
+   "stage_ms": 19929.8,
+   "peak_kb": 1008068
+  },
+  "commons_example_receipt": {
+   "role": "receipt",
+   "boxes": 65,
+   "tables": 2,
+   "other_layout_from": "invoice_grid",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 407,
+   "edits": {
+    "rows": 58,
+    "rule": 58,
+    "table_rule": 58,
+    "other_layout": 58
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 31,
+   "ms": 62762.9,
+   "stage_ms": 59000.3,
+   "peak_kb": 1484300
+  },
+  "receipt_historical": {
+   "role": "receipt",
+   "boxes": 123,
+   "tables": 0,
+   "other_layout_from": "invoice_grid",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 768,
+   "edits": {
+    "rows": 259,
+    "rule": 259,
+    "table_rule": 259,
+    "other_layout": 259
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 36,
+   "ms": 117685.1,
+   "stage_ms": 113815.7,
+   "peak_kb": 2606232
+  },
+  "field_report": {
+   "role": "single_column",
+   "boxes": 91,
+   "tables": 0,
+   "other_layout_from": "invoice_grid",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 532,
+   "edits": {
+    "rows": 33,
+    "rule": 33,
+    "table_rule": 33,
+    "other_layout": 33
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 43,
+   "ms": 85403.4,
+   "stage_ms": 81644.2,
+   "peak_kb": 1644860
+  },
+  "invoice_grid": {
+   "role": "invoice",
+   "boxes": 44,
+   "tables": 1,
+   "other_layout_from": "structure",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 288,
+   "edits": {
+    "rows": 8,
+    "rule": 8,
+    "table_rule": 8,
+    "other_layout": 8
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 24,
+   "ms": 43777.8,
+   "stage_ms": 39994.8,
+   "peak_kb": 1237232
+  },
+  "accented_dispatch": {
+   "role": "single_column",
+   "boxes": 64,
+   "tables": 0,
+   "other_layout_from": "structure",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 434,
+   "edits": {
+    "rows": 68,
+    "rule": 68,
+    "table_rule": 68,
+    "other_layout": 68
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 24,
+   "ms": 61635.5,
+   "stage_ms": 57888.1,
+   "peak_kb": 1410616
+  },
+  "columns": {
+   "role": "two_column",
+   "boxes": 35,
+   "tables": 0,
+   "other_layout_from": "structure",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "characters": 214,
+   "edits": {
+    "rows": 130,
+    "rule": 20,
+    "table_rule": 20,
+    "other_layout": 130
+   },
+   "word_inversions": {
+    "rows": 53,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 53
+   },
+   "unique_words": 23,
+   "without_layout": {
+    "same_boxes_and_text": true,
+    "ms": 32521.1,
+    "peak_kb": 700492
+   },
+   "ms": 35738.7,
+   "stage_ms": 31969.2,
+   "peak_kb": 1180456
+  },
+  "structure": {
+   "role": "table",
+   "boxes": 17,
+   "tables": 1,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 123,
+   "edits": {
+    "rows": 17,
+    "rule": 17,
+    "table_rule": 17,
+    "other_layout": 17
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 10,
+   "without_layout": {
+    "same_boxes_and_text": true,
+    "ms": 16214.8,
+    "peak_kb": 591112
+   },
+   "ms": 19853.3,
+   "stage_ms": 16075.4,
+   "peak_kb": 1101128
+  },
+  "synth_00_blur": {
+   "role": "single_column",
+   "boxes": 23,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 122,
+   "edits": {
+    "rows": 3,
+    "rule": 3,
+    "table_rule": 3,
+    "other_layout": 3
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 16,
+   "ms": 24968.2,
+   "stage_ms": 21142.4,
+   "peak_kb": 995468
+  },
+  "synth_00_clean": {
+   "role": "single_column",
+   "boxes": 23,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 122,
+   "edits": {
+    "rows": 2,
+    "rule": 2,
+    "table_rule": 2,
+    "other_layout": 2
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 17,
+   "ms": 25030.2,
+   "stage_ms": 21166.6,
+   "peak_kb": 986332
+  },
+  "synth_00_lowdpi": {
+   "role": "single_column",
+   "boxes": 24,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 122,
+   "edits": {
+    "rows": 7,
+    "rule": 7,
+    "table_rule": 7,
+    "other_layout": 7
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 14,
+   "ms": 25654.5,
+   "stage_ms": 21822.0,
+   "peak_kb": 985300
+  },
+  "synth_00_noise": {
+   "role": "single_column",
+   "boxes": 22,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 122,
+   "edits": {
+    "rows": 12,
+    "rule": 12,
+    "table_rule": 12,
+    "other_layout": 12
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 17,
+   "ms": 23925.8,
+   "stage_ms": 20089.4,
+   "peak_kb": 989468
+  },
+  "synth_00_skew": {
+   "role": "single_column",
+   "boxes": 23,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 122,
+   "edits": {
+    "rows": 4,
+    "rule": 4,
+    "table_rule": 4,
+    "other_layout": 4
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 16,
+   "ms": 24958.3,
+   "stage_ms": 21129.6,
+   "peak_kb": 1006252
+  },
+  "synth_01_blur": {
+   "role": "single_column",
+   "boxes": 23,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 134,
+   "edits": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 16,
+   "ms": 24930.0,
+   "stage_ms": 21165.5,
+   "peak_kb": 1016148
+  },
+  "synth_01_clean": {
+   "role": "single_column",
+   "boxes": 24,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 134,
+   "edits": {
+    "rows": 3,
+    "rule": 3,
+    "table_rule": 3,
+    "other_layout": 3
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 16,
+   "ms": 25814.6,
+   "stage_ms": 21958.6,
+   "peak_kb": 1022364
+  },
+  "synth_01_lowdpi": {
+   "role": "single_column",
+   "boxes": 24,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 134,
+   "edits": {
+    "rows": 2,
+    "rule": 2,
+    "table_rule": 2,
+    "other_layout": 2
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 16,
+   "ms": 25516.2,
+   "stage_ms": 21738.6,
+   "peak_kb": 977100
+  },
+  "synth_01_noise": {
+   "role": "single_column",
+   "boxes": 26,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 134,
+   "edits": {
+    "rows": 27,
+    "rule": 27,
+    "table_rule": 27,
+    "other_layout": 27
+   },
+   "word_inversions": {
+    "rows": 1,
+    "rule": 1,
+    "table_rule": 1,
+    "other_layout": 1
+   },
+   "unique_words": 11,
+   "ms": 27723.5,
+   "stage_ms": 23807.1,
+   "peak_kb": 1064008
+  },
+  "synth_01_skew": {
+   "role": "single_column",
+   "boxes": 24,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 134,
+   "edits": {
+    "rows": 21,
+    "rule": 21,
+    "table_rule": 21,
+    "other_layout": 21
+   },
+   "word_inversions": {
+    "rows": 4,
+    "rule": 4,
+    "table_rule": 4,
+    "other_layout": 4
+   },
+   "unique_words": 16,
+   "ms": 26006.8,
+   "stage_ms": 22188.1,
+   "peak_kb": 1047236
+  },
+  "synth_02_blur": {
+   "role": "single_column",
+   "boxes": 20,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 137,
+   "edits": {
+    "rows": 9,
+    "rule": 9,
+    "table_rule": 9,
+    "other_layout": 9
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 9,
+   "ms": 22458.2,
+   "stage_ms": 18665.7,
+   "peak_kb": 1027592
+  },
+  "synth_02_clean": {
+   "role": "single_column",
+   "boxes": 19,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 137,
+   "edits": {
+    "rows": 8,
+    "rule": 8,
+    "table_rule": 8,
+    "other_layout": 8
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 9,
+   "ms": 21535.0,
+   "stage_ms": 17674.4,
+   "peak_kb": 986972
+  },
+  "synth_02_lowdpi": {
+   "role": "single_column",
+   "boxes": 19,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 137,
+   "edits": {
+    "rows": 3,
+    "rule": 3,
+    "table_rule": 3,
+    "other_layout": 3
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 11,
+   "ms": 21229.5,
+   "stage_ms": 17410.4,
+   "peak_kb": 947080
+  },
+  "synth_02_noise": {
+   "role": "single_column",
+   "boxes": 25,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 137,
+   "edits": {
+    "rows": 37,
+    "rule": 37,
+    "table_rule": 37,
+    "other_layout": 37
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 9,
+   "ms": 26593.9,
+   "stage_ms": 22741.8,
+   "peak_kb": 1007692
+  },
+  "synth_02_skew": {
+   "role": "single_column",
+   "boxes": 19,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 137,
+   "edits": {
+    "rows": 8,
+    "rule": 8,
+    "table_rule": 8,
+    "other_layout": 8
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 9,
+   "ms": 21558.1,
+   "stage_ms": 17786.3,
+   "peak_kb": 1005684
+  },
+  "synth_03_blur": {
+   "role": "single_column",
+   "boxes": 20,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 114,
+   "edits": {
+    "rows": 3,
+    "rule": 3,
+    "table_rule": 3,
+    "other_layout": 3
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 16,
+   "ms": 22180.3,
+   "stage_ms": 18352.7,
+   "peak_kb": 957552
+  },
+  "synth_03_clean": {
+   "role": "single_column",
+   "boxes": 21,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 114,
+   "edits": {
+    "rows": 2,
+    "rule": 2,
+    "table_rule": 2,
+    "other_layout": 2
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 18,
+   "ms": 23073.1,
+   "stage_ms": 19281.7,
+   "peak_kb": 994336
+  },
+  "synth_03_lowdpi": {
+   "role": "single_column",
+   "boxes": 20,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 114,
+   "edits": {
+    "rows": 6,
+    "rule": 6,
+    "table_rule": 6,
+    "other_layout": 6
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 16,
+   "ms": 22036.4,
+   "stage_ms": 18285.9,
+   "peak_kb": 936228
+  },
+  "synth_03_noise": {
+   "role": "single_column",
+   "boxes": 24,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 114,
+   "edits": {
+    "rows": 19,
+    "rule": 19,
+    "table_rule": 19,
+    "other_layout": 19
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   },
+   "unique_words": 16,
+   "ms": 25890.4,
+   "stage_ms": 22130.3,
+   "peak_kb": 991748
+  },
+  "synth_03_skew": {
+   "role": "single_column",
+   "boxes": 21,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "characters": 114,
+   "edits": {
+    "rows": 26,
+    "rule": 26,
+    "table_rule": 26,
+    "other_layout": 26
+   },
+   "word_inversions": {
+    "rows": 15,
+    "rule": 15,
+    "table_rule": 15,
+    "other_layout": 15
+   },
+   "unique_words": 18,
+   "ms": 23095.5,
+   "stage_ms": 19355.3,
+   "peak_kb": 1018036
+  },
+  "commons_test_ocr_document": {
+   "role": "two_column",
+   "boxes": 306,
+   "tables": 0,
+   "other_layout_from": "en-report-amtrak-23",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true,
+    "same_boxes_and_text_as_before": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "characters": 2981,
+   "edits": {
+    "rows": 2323,
+    "rule": 289,
+    "table_rule": 289,
+    "other_layout": 1439
+   },
+   "word_inversions": {
+    "rows": 1936,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 950
+   },
+   "unique_words": 122,
+   "ms": 280300.7,
+   "stage_ms": 276481.6,
+   "peak_kb": 3886084
+  },
+  "en-report-amtrak-23": {
+   "role": "table",
+   "boxes": 400,
+   "tables": 1,
+   "other_layout_from": "en-table-climatic-26",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 51,
+    "found": 48,
+    "false": 0,
+    "share": 0.9412,
+    "result": "found"
+   },
+   "characters": 3048,
+   "edits": {
+    "rows": 258,
+    "rule": 258,
+    "table_rule": 258,
+    "other_layout": 258,
+    "gold_table": 258
+   },
+   "word_inversions": {
+    "rows": 11,
+    "rule": 11,
+    "table_rule": 11,
+    "other_layout": 11,
+    "gold_table": 11
+   },
+   "unique_words": 130,
+   "ms": 362481.3,
+   "stage_ms": 358711.7,
+   "peak_kb": 4701956
+  },
+  "en-table-climatic-26": {
+   "role": "table",
+   "boxes": 482,
+   "tables": 1,
+   "other_layout_from": "en-2col-eb1911-v25-5",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true,
+    "runtime_order_is_rows": true,
+    "same_table_members": true,
+    "same_regions_as_layout_only": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 60,
+    "found": 60,
+    "false": 0,
+    "share": 1.0,
+    "result": "found"
+   },
+   "characters": 2878,
+   "edits": {
+    "rows": 154,
+    "rule": 154,
+    "table_rule": 154,
+    "other_layout": 154,
+    "gold_table": 154
+   },
+   "word_inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0,
+    "gold_table": 0
+   },
+   "unique_words": 119,
+   "ms": 432353.1,
+   "stage_ms": 428501.8,
+   "peak_kb": 5536520
+  }
+ },
+ "captured_boxes": {
+  "en-catalogue-library-11": {
+   "role": "table",
+   "boxes": 40,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "left_out": 14,
+   "block_inversions": {
+    "rows": 9,
+    "rule": 9,
+    "table_rule": 9,
+    "other_layout": 9
+   }
+  },
+  "de-table-rgbl-1867-403": {
+   "role": "table",
+   "boxes": 313,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 75,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "left_out": 4,
+   "block_inversions": {
+    "rows": 5623,
+    "rule": 5623,
+    "table_rule": 5623,
+    "other_layout": 5623,
+    "gold_table": 5623
+   }
+  },
+  "fr-old-tachard-siam-102": {
+   "role": "table",
+   "boxes": 107,
+   "tables": 6,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 31,
+    "found": 10,
+    "false": 0,
+    "share": 0.3226,
+    "result": "missed"
+   },
+   "left_out": 2,
+   "block_inversions": {
+    "rows": 1951,
+    "rule": 1951,
+    "table_rule": 1951,
+    "other_layout": 1951,
+    "gold_table": 1951
+   }
+  },
+  "de-2col-gartenlaube-1866-023": {
+   "role": "two_column",
+   "boxes": 647,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "left_out": 265,
+   "block_inversions": {
+    "rows": 21935,
+    "rule": 21875,
+    "table_rule": 21875,
+    "other_layout": 21935
+   }
+  },
+  "de-2col-gartenlaube-1866-007": {
+   "role": "two_column",
+   "boxes": 500,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "left_out": 1,
+   "block_inversions": {
+    "rows": 46879,
+    "rule": 46746,
+    "table_rule": 46746,
+    "other_layout": 46746
+   }
+  },
+  "de-2col-gartenlaube-1866-044": {
+   "role": "two_column",
+   "boxes": 671,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "left_out": 488,
+   "block_inversions": {
+    "rows": 5995,
+    "rule": 5995,
+    "table_rule": 5995,
+    "other_layout": 5995
+   }
+  },
+  "de-2col-meyers-b13-103": {
+   "role": "two_column",
+   "boxes": 759,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "left_out": 289,
+   "block_inversions": {
+    "rows": 21176,
+    "rule": 21176,
+    "table_rule": 21176,
+    "other_layout": 21176
+   }
+  },
+  "de-2col-amz-1823-2": {
+   "role": "two_column",
+   "boxes": 524,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "left_out": 411,
+   "block_inversions": {
+    "rows": 5617,
+    "rule": 5617,
+    "table_rule": 5617,
+    "other_layout": 5617
+   }
+  }
+ },
+ "simulated": {
+  "en-2col-eb1911-v25-5": {
+   "role": "counterexample",
+   "boxes": 477,
+   "tables": 1,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 444,
+    "found": 444,
+    "false": 12,
+    "share": 1.0,
+    "result": "found"
+   },
+   "blocks_left_out": 0,
+   "inversions": {
+    "rows": 730,
+    "rule": 14491,
+    "table_rule": 730,
+    "other_layout": 5162,
+    "gold_table": 730
+   }
+  },
+  "fr-table-tableau-france-2": {
+   "role": "counterexample",
+   "boxes": 181,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "table": {
+    "boxes_in_gold_table": 112,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "blocks_left_out": 4,
+   "inversions": {
+    "rows": 18,
+    "rule": 610,
+    "table_rule": 610,
+    "other_layout": 18,
+    "gold_table": 18
+   }
+  },
+  "en-table-cakchiquels-13": {
+   "role": "table",
+   "boxes": 93,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 93,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "blocks_left_out": 1,
+   "inversions": {
+    "rows": 9,
+    "rule": 9,
+    "table_rule": 9,
+    "other_layout": 9,
+    "gold_table": 9
+   }
+  },
+  "fr-table-sabatier-chimie-7": {
+   "role": "table",
+   "boxes": 33,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 14,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "blocks_left_out": 0,
+   "inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0,
+    "gold_table": 0
+   }
+  },
+  "fr-table-hauy-physique-13": {
+   "role": "table",
+   "boxes": 24,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 20,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "blocks_left_out": 0,
+   "inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0,
+    "gold_table": 0
+   }
+  },
+  "en-2col-eb1911-v04-246": {
+   "role": "two_column",
+   "boxes": 596,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "blocks_left_out": 3,
+   "inversions": {
+    "rows": 28518,
+    "rule": 28518,
+    "table_rule": 28518,
+    "other_layout": 28518
+   }
+  },
+  "en-prose-constitution-81": {
+   "role": "single_column",
+   "boxes": 160,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "blocks_left_out": 0,
+   "inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   }
+  },
+  "en-nature-1836-12": {
+   "role": "single_column",
+   "boxes": 177,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "blocks_left_out": 0,
+   "inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   }
+  },
+  "en-catalogue-library-11": {
+   "role": "table",
+   "boxes": 1829,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "blocks_left_out": 8,
+   "inversions": {
+    "rows": 1004,
+    "rule": 2894,
+    "table_rule": 2894,
+    "other_layout": 1004
+   }
+  },
+  "de-table-rgbl-1867-403": {
+   "role": "table",
+   "boxes": 343,
+   "tables": 0,
+   "other_layout_from": "fr-old-tachard-siam-102",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 102,
+    "found": 0,
+    "false": 0,
+    "share": 0.0,
+    "result": "missed"
+   },
+   "blocks_left_out": 0,
+   "inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0,
+    "gold_table": 0
+   }
+  },
+  "fr-old-tachard-siam-102": {
+   "role": "table",
+   "boxes": 172,
+   "tables": 6,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 84,
+    "found": 49,
+    "false": 0,
+    "share": 0.5833,
+    "result": "partial"
+   },
+   "blocks_left_out": 0,
+   "inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0,
+    "gold_table": 0
+   }
+  },
+  "de-2col-gartenlaube-1866-023": {
+   "role": "two_column",
+   "boxes": 1265,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "blocks_left_out": 0,
+   "inversions": {
+    "rows": 77306,
+    "rule": 40223,
+    "table_rule": 40223,
+    "other_layout": 56894
+   }
+  },
+  "de-2col-gartenlaube-1866-007": {
+   "role": "two_column",
+   "boxes": 1318,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "blocks_left_out": 1,
+   "inversions": {
+    "rows": 199886,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 176569
+   }
+  },
+  "de-2col-gartenlaube-1866-044": {
+   "role": "two_column",
+   "boxes": 346,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "blocks_left_out": 5,
+   "inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0
+   }
+  },
+  "de-2col-meyers-b13-103": {
+   "role": "two_column",
+   "boxes": 590,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "blocks_left_out": 18,
+   "inversions": {
+    "rows": 15626,
+    "rule": 8263,
+    "table_rule": 8263,
+    "other_layout": 8263
+   }
+  },
+  "de-2col-amz-1823-2": {
+   "role": "two_column",
+   "boxes": 668,
+   "tables": 0,
+   "other_layout_from": "commons_example_receipt",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": true,
+   "table_rule_changes_order": true,
+   "blocks_left_out": 1,
+   "inversions": {
+    "rows": 52278,
+    "rule": 49755,
+    "table_rule": 49755,
+    "other_layout": 52278
+   }
+  },
+  "en-report-amtrak-23": {
+   "role": "table",
+   "boxes": 459,
+   "tables": 1,
+   "other_layout_from": "en-table-climatic-26",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 71,
+    "found": 65,
+    "false": 0,
+    "share": 0.9155,
+    "result": "found"
+   },
+   "blocks_left_out": 0,
+   "inversions": {
+    "rows": 81,
+    "rule": 81,
+    "table_rule": 81,
+    "other_layout": 81,
+    "gold_table": 81
+   }
+  },
+  "en-table-climatic-26": {
+   "role": "table",
+   "boxes": 506,
+   "tables": 1,
+   "other_layout_from": "en-2col-eb1911-v25-5",
+   "checks": {
+    "no_table_is_rule": true,
+    "all_table_is_rows": true
+   },
+   "rule_changes_order": false,
+   "table_rule_changes_order": false,
+   "table": {
+    "boxes_in_gold_table": 76,
+    "found": 76,
+    "false": 0,
+    "share": 1.0,
+    "result": "found"
+   },
+   "blocks_left_out": 1,
+   "inversions": {
+    "rows": 0,
+    "rule": 0,
+    "table_rule": 0,
+    "other_layout": 0,
+    "gold_table": 0
+   }
+  }
+ },
+ "layout": {
+  "en-2col-eb1911-v25-5": {
+   "role": "counterexample",
+   "tables": 1,
+   "best_scores": {
+    "table": 0.7591,
+    "section_header": 0.6879,
+    "page_footer": 0.5996,
+    "list_item": 0.558,
+    "text": 0.3203,
+    "footnote": 0.2944,
+    "key_value_region": 0.1076
+   },
+   "ms": [3651.7, 3392.9],
+   "repeats_equal": true
+  },
+  "fr-table-tableau-france-2": {
+   "role": "counterexample",
+   "tables": 0,
+   "best_scores": {
+    "document_index": 0.8261,
+    "section_header": 0.7774,
+    "text": 0.7311,
+    "list_item": 0.7266,
+    "page_footer": 0.6538,
+    "picture": 0.3526,
+    "page_header": 0.3026,
+    "form": 0.2752,
+    "key_value_region": 0.1003
+   },
+   "ms": [3341.7, 3351.4],
+   "repeats_equal": true
+  },
+  "en-table-cakchiquels-13": {
+   "role": "table",
+   "tables": 0,
+   "best_scores": {
+    "document_index": 0.9784,
+    "page_footer": 0.9042,
+    "section_header": 0.8836,
+    "text": 0.1355
+   },
+   "ms": [3450.5, 3421.4],
+   "repeats_equal": true
+  },
+  "fr-table-sabatier-chimie-7": {
+   "role": "table",
+   "tables": 0,
+   "best_scores": {
+    "section_header": 0.8446,
+    "text": 0.7952,
+    "picture": 0.7594,
+    "page_footer": 0.4437,
+    "key_value_region": 0.3434,
+    "title": 0.2614,
+    "form": 0.2306
+   },
+   "ms": [3323.8, 3424.7],
+   "repeats_equal": true
+  },
+  "fr-table-hauy-physique-13": {
+   "role": "table",
+   "tables": 0,
+   "best_scores": {
+    "section_header": 0.7053,
+    "text": 0.6489,
+    "picture": 0.4044,
+    "title": 0.2281,
+    "page_footer": 0.2101,
+    "form": 0.1536,
+    "key_value_region": 0.1023,
+    "page_header": 0.0642
+   },
+   "ms": [3295.3, 3270.8],
+   "repeats_equal": true
+  },
+  "en-2col-eb1911-v04-246": {
+   "role": "two_column",
+   "tables": 0,
+   "best_scores": {
+    "picture": 0.9393,
+    "text": 0.913,
+    "page_header": 0.8934,
+    "caption": 0.8271
+   },
+   "ms": [3394.2, 3328.8],
+   "repeats_equal": true
+  },
+  "en-prose-constitution-81": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.9796,
+    "section_header": 0.8618,
+    "page_footer": 0.7826,
+    "picture": 0.46,
+    "list_item": 0.1029,
+    "title": 0.0865,
+    "key_value_region": 0.0501
+   },
+   "ms": [3366.3, 3417.9],
+   "repeats_equal": true
+  },
+  "en-nature-1836-12": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.9796,
+    "page_header": 0.8416,
+    "list_item": 0.1052
+   },
+   "ms": [3357.9, 3357.9],
+   "repeats_equal": true
+  },
+  "en-catalogue-library-11": {
+   "role": "table",
+   "tables": 0,
+   "best_scores": {
+    "document_index": 0.9558,
+    "section_header": 0.811,
+    "page_footer": 0.6963,
+    "text": 0.1751,
+    "page_header": 0.1098,
+    "picture": 0.1076
+   },
+   "ms": [3431.9, 3331.9],
+   "repeats_equal": true
+  },
+  "de-table-rgbl-1867-403": {
+   "role": "table",
+   "tables": 0,
+   "best_scores": {
+    "page_header": 0.9241,
+    "text": 0.882,
+    "list_item": 0.8815,
+    "document_index": 0.7756,
+    "form": 0.2081
+   },
+   "ms": [3351.1, 3372.8],
+   "repeats_equal": true
+  },
+  "fr-old-tachard-siam-102": {
+   "role": "table",
+   "tables": 6,
+   "best_scores": {
+    "table": 0.8599,
+    "page_header": 0.8566,
+    "text": 0.8255,
+    "section_header": 0.6122,
+    "document_index": 0.211,
+    "caption": 0.1993,
+    "picture": 0.1683,
+    "list_item": 0.115
+   },
+   "ms": [3343.7, 3357.3],
+   "repeats_equal": true
+  },
+  "de-2col-gartenlaube-1866-023": {
+   "role": "two_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.9241,
+    "section_header": 0.8088,
+    "page_footer": 0.7595,
+    "page_header": 0.4913,
+    "picture": 0.2226
+   },
+   "ms": [3538.8, 3468.5],
+   "repeats_equal": true
+  },
+  "de-2col-gartenlaube-1866-007": {
+   "role": "two_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.9729,
+    "page_footer": 0.6767,
+    "page_header": 0.4373,
+    "picture": 0.3466,
+    "list_item": 0.0807
+   },
+   "ms": [3454.5, 3529.6],
+   "repeats_equal": true
+  },
+  "de-2col-gartenlaube-1866-044": {
+   "role": "two_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.9716,
+    "section_header": 0.8485,
+    "page_header": 0.7561,
+    "picture": 0.3998,
+    "key_value_region": 0.1016,
+    "page_footer": 0.0925
+   },
+   "ms": [3434.6, 3520.1],
+   "repeats_equal": true
+  },
+  "de-2col-meyers-b13-103": {
+   "role": "two_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.9577,
+    "page_header": 0.8895
+   },
+   "ms": [3368.9, 3316.3],
+   "repeats_equal": true
+  },
+  "de-2col-amz-1823-2": {
+   "role": "two_column",
+   "tables": 0,
+   "best_scores": {
+    "page_header": 0.9228,
+    "text": 0.904,
+    "picture": 0.7733,
+    "page_footer": 0.405
+   },
+   "ms": [3311.8, 3392.0],
+   "repeats_equal": true
+  },
+  "simple_form": {
+   "role": "form",
+   "tables": 0,
+   "best_scores": {
+    "picture": 0.763,
+    "text": 0.1057
+   },
+   "ms": [3312.2, 3294.6],
+   "repeats_equal": true
+  },
+  "commons_example_receipt": {
+   "role": "receipt",
+   "tables": 2,
+   "best_scores": {
+    "text": 0.7874,
+    "key_value_region": 0.7257,
+    "table": 0.6875,
+    "section_header": 0.6496
+   },
+   "ms": [3430.9, 3270.9],
+   "repeats_equal": true
+  },
+  "receipt_historical": {
+   "role": "receipt",
+   "tables": 0,
+   "best_scores": {
+    "document_index": 0.7251,
+    "section_header": 0.5667,
+    "text": 0.5602,
+    "page_header": 0.529,
+    "picture": 0.271,
+    "key_value_region": 0.2015,
+    "list_item": 0.1724
+   },
+   "ms": [3335.4, 3442.6],
+   "repeats_equal": true
+  },
+  "field_report": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.7938,
+    "section_header": 0.5992,
+    "key_value_region": 0.1311
+   },
+   "ms": [3343.1, 3309.0],
+   "repeats_equal": true
+  },
+  "invoice_grid": {
+   "role": "invoice",
+   "tables": 1,
+   "best_scores": {
+    "table": 0.9754,
+    "text": 0.9386,
+    "key_value_region": 0.9241,
+    "section_header": 0.7377,
+    "form": 0.1052
+   },
+   "ms": [3370.3, 3305.6],
+   "repeats_equal": true
+  },
+  "accented_dispatch": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.6649,
+    "section_header": 0.64,
+    "key_value_region": 0.5217,
+    "code": 0.1416
+   },
+   "ms": [3286.0, 3339.2],
+   "repeats_equal": true
+  },
+  "columns": {
+   "role": "two_column",
+   "tables": 0,
+   "best_scores": {
+    "section_header": 0.7389,
+    "text": 0.6445,
+    "list_item": 0.641,
+    "table": 0.2871,
+    "form": 0.1588,
+    "picture": 0.0919,
+    "key_value_region": 0.0662
+   },
+   "ms": [3279.6, 3280.1],
+   "repeats_equal": true
+  },
+  "structure": {
+   "role": "table",
+   "tables": 1,
+   "best_scores": {
+    "table": 0.9693,
+    "picture": 0.9043,
+    "section_header": 0.8937,
+    "text": 0.7706,
+    "caption": 0.7221,
+    "key_value_region": 0.4756,
+    "title": 0.0596
+   },
+   "ms": [3333.1, 3279.2],
+   "repeats_equal": true
+  },
+  "synth_00_blur": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.6146,
+    "picture": 0.1275,
+    "list_item": 0.0884
+   },
+   "ms": [3276.7, 3349.8],
+   "repeats_equal": true
+  },
+  "synth_00_clean": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.7421,
+    "list_item": 0.2368,
+    "key_value_region": 0.1413,
+    "picture": 0.1099
+   },
+   "ms": [3293.2, 3287.4],
+   "repeats_equal": true
+  },
+  "synth_00_lowdpi": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.8131,
+    "list_item": 0.121,
+    "code": 0.0755
+   },
+   "ms": [3338.6, 3276.3],
+   "repeats_equal": true
+  },
+  "synth_00_noise": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "picture": 0.6565,
+    "section_header": 0.4285,
+    "text": 0.2925,
+    "list_item": 0.105
+   },
+   "ms": [3295.0, 3316.6],
+   "repeats_equal": true
+  },
+  "synth_00_skew": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "list_item": 0.6831,
+    "text": 0.5067,
+    "picture": 0.0867,
+    "form": 0.0816
+   },
+   "ms": [3303.1, 3295.2],
+   "repeats_equal": true
+  },
+  "synth_01_blur": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.7426,
+    "picture": 0.1297,
+    "list_item": 0.1244,
+    "key_value_region": 0.0746
+   },
+   "ms": [3368.1, 3297.5],
+   "repeats_equal": true
+  },
+  "synth_01_clean": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.8,
+    "section_header": 0.6124,
+    "list_item": 0.1098,
+    "key_value_region": 0.1007,
+    "picture": 0.0708
+   },
+   "ms": [3296.9, 3338.9],
+   "repeats_equal": true
+  },
+  "synth_01_lowdpi": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.7749,
+    "section_header": 0.6407,
+    "list_item": 0.1368,
+    "key_value_region": 0.1278,
+    "picture": 0.0933
+   },
+   "ms": [3275.4, 3292.1],
+   "repeats_equal": true
+  },
+  "synth_01_noise": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "picture": 0.6867,
+    "text": 0.1648,
+    "section_header": 0.1519,
+    "list_item": 0.1114
+   },
+   "ms": [3334.1, 3286.2],
+   "repeats_equal": true
+  },
+  "synth_01_skew": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "list_item": 0.6908,
+    "text": 0.6582,
+    "form": 0.1079,
+    "key_value_region": 0.0701,
+    "picture": 0.06
+   },
+   "ms": [3281.8, 3398.6],
+   "repeats_equal": true
+  },
+  "synth_02_blur": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.805,
+    "list_item": 0.1885,
+    "section_header": 0.1458,
+    "picture": 0.1185,
+    "form": 0.118
+   },
+   "ms": [3313.2, 3296.5],
+   "repeats_equal": true
+  },
+  "synth_02_clean": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.7828,
+    "section_header": 0.4705,
+    "list_item": 0.169,
+    "picture": 0.1168,
+    "form": 0.0953,
+    "key_value_region": 0.0844
+   },
+   "ms": [3359.3, 3294.7],
+   "repeats_equal": true
+  },
+  "synth_02_lowdpi": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "list_item": 0.6988,
+    "text": 0.6257,
+    "section_header": 0.5101,
+    "picture": 0.1425
+   },
+   "ms": [3299.4, 3360.4],
+   "repeats_equal": true
+  },
+  "synth_02_noise": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "picture": 0.5712,
+    "section_header": 0.4847,
+    "text": 0.445,
+    "list_item": 0.2438
+   },
+   "ms": [3315.9, 3297.8],
+   "repeats_equal": true
+  },
+  "synth_02_skew": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "list_item": 0.7593,
+    "text": 0.4353,
+    "form": 0.1413,
+    "picture": 0.0682
+   },
+   "ms": [3356.6, 3348.6],
+   "repeats_equal": true
+  },
+  "synth_03_blur": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.7057,
+    "list_item": 0.2455,
+    "picture": 0.199
+   },
+   "ms": [3286.0, 3383.0],
+   "repeats_equal": true
+  },
+  "synth_03_clean": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.7569,
+    "list_item": 0.1884,
+    "key_value_region": 0.1396,
+    "code": 0.0792
+   },
+   "ms": [3299.2, 3328.4],
+   "repeats_equal": true
+  },
+  "synth_03_lowdpi": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "text": 0.7166,
+    "list_item": 0.2416,
+    "picture": 0.0622
+   },
+   "ms": [3331.8, 3284.2],
+   "repeats_equal": true
+  },
+  "synth_03_noise": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "picture": 0.6635,
+    "section_header": 0.5295,
+    "text": 0.342,
+    "list_item": 0.1361
+   },
+   "ms": [3279.2, 3356.4],
+   "repeats_equal": true
+  },
+  "synth_03_skew": {
+   "role": "single_column",
+   "tables": 0,
+   "best_scores": {
+    "list_item": 0.7309,
+    "text": 0.5261,
+    "code": 0.0855,
+    "form": 0.0757
+   },
+   "ms": [3311.5, 3288.9],
+   "repeats_equal": true
+  },
+  "commons_test_ocr_document": {
+   "role": "two_column",
+   "tables": 0,
+   "best_scores": {
+    "section_header": 0.8665,
+    "text": 0.8082,
+    "picture": 0.0526
+   },
+   "ms": [3409.4, 3325.4],
+   "repeats_equal": true
+  },
+  "en-report-amtrak-23": {
+   "role": "table",
+   "tables": 1,
+   "best_scores": {
+    "text": 0.9896,
+    "table": 0.9859,
+    "page_footer": 0.8786,
+    "page_header": 0.8095,
+    "caption": 0.72,
+    "section_header": 0.6633
+   },
+   "ms": [3339.6, 3373.8],
+   "repeats_equal": true
+  },
+  "en-table-climatic-26": {
+   "role": "table",
+   "tables": 1,
+   "best_scores": {
+    "text": 0.9851,
+    "table": 0.9677,
+    "page_header": 0.9012,
+    "caption": 0.7428,
+    "page_footer": 0.083,
+    "section_header": 0.0578
+   },
+   "ms": [3356.6, 3322.7],
+   "repeats_equal": true
+  }
+ },
+ "missing": [],
+ "verdict": {
+  "contributor_table": "found",
+  "worse": {
+   "rule": [
+    ["en-2col-eb1911-v25-5", "edits", 1870, 1872]
+   ]
+  },
+  "refuted": false,
+  "complete": true,
+  "result": "not refuted",
+  "failed_checks": [
+   ["captured", "en-2col-eb1911-v04-246", "runtime_order_is_rows"]
+  ]
+ },
+ "post_hoc": true,
+ "placement": {
+  "as_captured": {
+   "regions": 762,
+   "regions_on_page": 278,
+   "text_boxes": 3343,
+   "text_boxes_in_a_region": 1396
+  },
+  "corrected": {
+   "regions": 762,
+   "regions_on_page": 732,
+   "text_boxes": 3343,
+   "text_boxes_in_a_region": 3336
+  }
+ },
+ "runtime_order_is_float32_rows": {
+  "en-2col-eb1911-v25-5": true,
+  "fr-table-tableau-france-2": true,
+  "en-table-cakchiquels-13": true,
+  "fr-table-sabatier-chimie-7": true,
+  "fr-table-hauy-physique-13": true,
+  "en-2col-eb1911-v04-246": true,
+  "en-prose-constitution-81": true,
+  "en-nature-1836-12": true,
+  "simple_form": true,
+  "commons_example_receipt": true,
+  "receipt_historical": true,
+  "field_report": true,
+  "invoice_grid": true,
+  "accented_dispatch": true,
+  "columns": true,
+  "structure": true,
+  "synth_00_blur": true,
+  "synth_00_clean": true,
+  "synth_00_lowdpi": true,
+  "synth_00_noise": true,
+  "synth_00_skew": true,
+  "synth_01_blur": true,
+  "synth_01_clean": true,
+  "synth_01_lowdpi": true,
+  "synth_01_noise": true,
+  "synth_01_skew": true,
+  "synth_02_blur": true,
+  "synth_02_clean": true,
+  "synth_02_lowdpi": true,
+  "synth_02_noise": true,
+  "synth_02_skew": true,
+  "synth_03_blur": true,
+  "synth_03_clean": true,
+  "synth_03_lowdpi": true,
+  "synth_03_noise": true,
+  "synth_03_skew": true,
+  "commons_test_ocr_document": true,
+  "en-report-amtrak-23": true,
+  "en-table-climatic-26": true
+ }
+}

@@ -1,0 +1,2351 @@
+{
+ "schema": "det01-gate-report-v1",
+ "source": {
+  "commit": "ab8327fa68715a314253b9adfb36dcf4488a3d30",
+  "base": "cb5f1d3b78d00725e23aa9aded27e927a0782024",
+  "detector": "980de5fa2523c5b8257fca82f51a5b5de13c9716",
+  "recognizer": "6336865663c9068c3dae952dd514f30fd76d99b1",
+  "model_sha256": {
+   "dbnet-ic15-f16.gguf": "079a493afb9d21df6fd1a260d3e1fe58d1d4766f38b2168fe7f550d1c384ec73",
+   "trocr-small-printed-f16.gguf": "d98dbeb390c26ee9bbcc90129a99847497dd7ea82579d8eee02118f60ced738e"
+  },
+  "runtime_sha256": "9670cb084450253a23c0121cb376a6034da1d85f19609c80bfa7c87038ce760f"
+ },
+ "pages": {
+  "simple_form": {
+   "kind": "form",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback", "cap1"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0, 0],
+    "on_arms": ["on", "on_again", "option", "cap1_on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0, 0, 0, 0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 1,
+     "regions": 1,
+     "text": {
+      "characters": 247,
+      "edits": 235,
+      "edits_exact_case": 240,
+      "words": 36,
+      "output_words": 2,
+      "matched": 1,
+      "extra": 1,
+      "in_order": 1
+     },
+     "words": {
+      "words": 36,
+      "strict": {
+       "matches": 0,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "coverage": {
+       "found": 2,
+       "recall": 0.0556,
+       "box_precision": 1.0,
+       "states": {
+        "single": 0,
+        "merged": 2,
+        "cross_line": 0,
+        "split": 0,
+        "clipped": 0,
+        "missed": 34
+       }
+      },
+      "box_kinds": {
+       "found": 1,
+       "duplicate": 0,
+       "fragment": 0,
+       "ignored": 0,
+       "false_positive": 0
+      },
+      "order": {
+       "emitted": {
+        "pairs": 0,
+        "inversions": 0,
+        "all_pairs": 630,
+        "correct_of_all": 0.0
+       },
+       "assembled": {
+        "pairs": 0,
+        "inversions": 0,
+        "all_pairs": 630,
+        "correct_of_all": 0.0
+       }
+      }
+     }
+    },
+    "on": {
+     "boxes": 21,
+     "regions": 21,
+     "text": {
+      "characters": 247,
+      "edits": 157,
+      "edits_exact_case": 206,
+      "words": 36,
+      "output_words": 28,
+      "matched": 12,
+      "extra": 16,
+      "in_order": 9
+     },
+     "words": {
+      "words": 36,
+      "strict": {
+       "matches": 0,
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "coverage": {
+       "found": 27,
+       "recall": 0.75,
+       "box_precision": 1.0,
+       "states": {
+        "single": 16,
+        "merged": 11,
+        "cross_line": 0,
+        "split": 0,
+        "clipped": 0,
+        "missed": 9
+       }
+      },
+      "box_kinds": {
+       "found": 21,
+       "duplicate": 0,
+       "fragment": 0,
+       "ignored": 0,
+       "false_positive": 0
+      },
+      "order": {
+       "emitted": {
+        "pairs": 344,
+        "inversions": 84,
+        "all_pairs": 630,
+        "correct_of_all": 0.4127
+       },
+       "assembled": {
+        "pairs": 344,
+        "inversions": 84,
+        "all_pairs": 630,
+        "correct_of_all": 0.4127
+       }
+      }
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "rc": 0,
+     "seconds": 1.0,
+     "regions": 0,
+     "text": {
+      "characters": 247,
+      "edits": 247,
+      "edits_exact_case": 247,
+      "words": 36,
+      "output_words": 0,
+      "matched": 0,
+      "extra": 0,
+      "in_order": 0
+     }
+    },
+    "on": {
+     "rc": 0,
+     "seconds": 16.0,
+     "regions": 13,
+     "text": {
+      "characters": 247,
+      "edits": 185,
+      "edits_exact_case": 214,
+      "words": 36,
+      "output_words": 16,
+      "matched": 3,
+      "extra": 13,
+      "in_order": 2
+     }
+    },
+    "zero": {
+     "rc": 0,
+     "seconds": 1.0,
+     "regions": 0,
+     "text": {
+      "characters": 247,
+      "edits": 247,
+      "edits_exact_case": 247,
+      "words": 36,
+      "output_words": 0,
+      "matched": 0,
+      "extra": 0,
+      "in_order": 0
+     }
+    }
+   },
+   "ms": {
+    "unset": 2045.5,
+    "on": 25010.9,
+    "zero": 1917.1,
+    "on_again": 25100.3,
+    "rollback": 1968.5,
+    "option": 25115.0,
+    "cap1": 1870.1,
+    "cap1_on": 25209.8
+   },
+   "detect_ms": {
+    "unset": [717.0, 617.3],
+    "on": [659.3, 626.3],
+    "zero": [623.3, 625.2],
+    "on_again": [624.2, 621.1],
+    "rollback": [642.5, 626.2],
+    "option": [628.9, 629.3],
+    "cap1": [698.0, 631.1],
+    "cap1_on": [621.1, 623.2]
+   },
+   "peak_mb": {
+    "unset": 420,
+    "on": 683,
+    "zero": 683,
+    "on_again": 683,
+    "rollback": 683,
+    "option": 683,
+    "cap1": 683,
+    "cap1_on": 683
+   }
+  },
+  "commons_example_receipt": {
+   "kind": "receipt",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback", "cap1"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0, 0],
+    "on_arms": ["on", "on_again", "option", "cap1_on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0, 0, 0, 0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 31,
+     "regions": 31,
+     "text": {
+      "characters": 407,
+      "edits": 208,
+      "edits_exact_case": 308,
+      "words": 70,
+      "output_words": 31,
+      "matched": 25,
+      "extra": 6,
+      "in_order": 25
+     },
+     "words": {
+      "words": 70,
+      "strict": {
+       "matches": 10,
+       "recall": 0.1429,
+       "precision": 0.3226
+      },
+      "coverage": {
+       "found": 27,
+       "recall": 0.3857,
+       "box_precision": 0.871,
+       "states": {
+        "single": 27,
+        "merged": 0,
+        "cross_line": 0,
+        "split": 0,
+        "clipped": 2,
+        "missed": 41
+       }
+      },
+      "box_kinds": {
+       "found": 27,
+       "duplicate": 0,
+       "fragment": 4,
+       "ignored": 0,
+       "false_positive": 0
+      },
+      "order": {
+       "emitted": {
+        "pairs": 351,
+        "inversions": 0,
+        "all_pairs": 2415,
+        "correct_of_all": 0.1453
+       },
+       "assembled": {
+        "pairs": 351,
+        "inversions": 0,
+        "all_pairs": 2415,
+        "correct_of_all": 0.1453
+       }
+      }
+     }
+    },
+    "on": {
+     "boxes": 65,
+     "regions": 65,
+     "text": {
+      "characters": 407,
+      "edits": 58,
+      "edits_exact_case": 218,
+      "words": 70,
+      "output_words": 65,
+      "matched": 38,
+      "extra": 27,
+      "in_order": 38
+     },
+     "words": {
+      "words": 70,
+      "strict": {
+       "matches": 23,
+       "recall": 0.3286,
+       "precision": 0.3538
+      },
+      "coverage": {
+       "found": 48,
+       "recall": 0.6857,
+       "box_precision": 0.7231,
+       "states": {
+        "single": 46,
+        "merged": 0,
+        "cross_line": 2,
+        "split": 8,
+        "clipped": 1,
+        "missed": 13
+       }
+      },
+      "box_kinds": {
+       "found": 47,
+       "duplicate": 0,
+       "fragment": 18,
+       "ignored": 0,
+       "false_positive": 0
+      },
+      "order": {
+       "emitted": {
+        "pairs": 1127,
+        "inversions": 3,
+        "all_pairs": 2415,
+        "correct_of_all": 0.4654
+       },
+       "assembled": {
+        "pairs": 1127,
+        "inversions": 3,
+        "all_pairs": 2415,
+        "correct_of_all": 0.4654
+       }
+      }
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "rc": 0,
+     "seconds": 25.9,
+     "regions": 21,
+     "text": {
+      "characters": 407,
+      "edits": 283,
+      "edits_exact_case": 345,
+      "words": 70,
+      "output_words": 21,
+      "matched": 16,
+      "extra": 5,
+      "in_order": 16
+     }
+    }
+   },
+   "ms": {
+    "unset": 37411.1,
+    "on": 76227.4,
+    "zero": 36758.1,
+    "on_again": 75696.3,
+    "rollback": 36891.2,
+    "option": 75375.2,
+    "cap1": 37011.6,
+    "cap1_on": 75707.2
+   },
+   "detect_ms": {
+    "unset": [1542.9, 1313.8],
+    "on": [1331.9, 1355.8],
+    "zero": [1276.7, 1289.1],
+    "on_again": [1296.2, 1286.0],
+    "rollback": [1327.5, 1311.4],
+    "option": [1402.1, 1317.8],
+    "cap1": [1382.5, 1291.7],
+    "cap1_on": [1282.1, 1360.1]
+   },
+   "peak_mb": {
+    "unset": 746,
+    "on": 1290,
+    "zero": 1290,
+    "on_again": 1295,
+    "rollback": 1295,
+    "option": 1295,
+    "cap1": 1295,
+    "cap1_on": 1295
+   }
+  },
+  "synth_00_blur": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 23,
+     "regions": 23,
+     "text": {
+      "characters": 122,
+      "edits": 3,
+      "edits_exact_case": 93,
+      "words": 23,
+      "output_words": 23,
+      "matched": 21,
+      "extra": 2,
+      "in_order": 21
+     }
+    },
+    "on": {
+     "boxes": 23,
+     "regions": 23,
+     "text": {
+      "characters": 122,
+      "edits": 3,
+      "edits_exact_case": 93,
+      "words": 23,
+      "output_words": 23,
+      "matched": 21,
+      "extra": 2,
+      "in_order": 21
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 26999.6,
+    "on": 26627.0,
+    "zero": 26658.7,
+    "rollback": 26744.4
+   },
+   "detect_ms": {
+    "unset": [536.8, 470.9],
+    "on": [467.6, 471.4],
+    "zero": [465.5, 471.2],
+    "rollback": [466.2, 462.6]
+   },
+   "peak_mb": {
+    "unset": 526,
+    "on": 653,
+    "zero": 653,
+    "rollback": 653
+   }
+  },
+  "synth_00_clean": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 23,
+     "regions": 23,
+     "text": {
+      "characters": 122,
+      "edits": 2,
+      "edits_exact_case": 94,
+      "words": 23,
+      "output_words": 23,
+      "matched": 22,
+      "extra": 1,
+      "in_order": 22
+     }
+    },
+    "on": {
+     "boxes": 23,
+     "regions": 23,
+     "text": {
+      "characters": 122,
+      "edits": 2,
+      "edits_exact_case": 94,
+      "words": 23,
+      "output_words": 23,
+      "matched": 22,
+      "extra": 1,
+      "in_order": 22
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 26881.5,
+    "on": 26736.2,
+    "zero": 26714.1,
+    "rollback": 26939.8
+   },
+   "detect_ms": {
+    "unset": [497.5, 420.3],
+    "on": [415.4, 421.2],
+    "zero": [422.4, 416.7],
+    "rollback": [422.8, 421.6]
+   },
+   "peak_mb": {
+    "unset": 516,
+    "on": 633,
+    "zero": 633,
+    "rollback": 633
+   }
+  },
+  "synth_00_lowdpi": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 24,
+     "regions": 24,
+     "text": {
+      "characters": 122,
+      "edits": 7,
+      "edits_exact_case": 97,
+      "words": 23,
+      "output_words": 24,
+      "matched": 19,
+      "extra": 5,
+      "in_order": 19
+     }
+    },
+    "on": {
+     "boxes": 24,
+     "regions": 24,
+     "text": {
+      "characters": 122,
+      "edits": 7,
+      "edits_exact_case": 97,
+      "words": 23,
+      "output_words": 24,
+      "matched": 19,
+      "extra": 5,
+      "in_order": 19
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 28215.7,
+    "on": 27883.5,
+    "zero": 28028.1,
+    "rollback": 27996.4
+   },
+   "detect_ms": {
+    "unset": [460.4, 392.0],
+    "on": [478.6, 394.9],
+    "zero": [394.3, 398.2],
+    "rollback": [394.0, 408.0]
+   },
+   "peak_mb": {
+    "unset": 515,
+    "on": 597,
+    "zero": 597,
+    "rollback": 597
+   }
+  },
+  "synth_00_noise": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 20,
+     "regions": 20,
+     "text": {
+      "characters": 122,
+      "edits": 5,
+      "edits_exact_case": 97,
+      "words": 23,
+      "output_words": 24,
+      "matched": 21,
+      "extra": 3,
+      "in_order": 21
+     }
+    },
+    "on": {
+     "boxes": 22,
+     "regions": 22,
+     "text": {
+      "characters": 122,
+      "edits": 12,
+      "edits_exact_case": 104,
+      "words": 23,
+      "output_words": 26,
+      "matched": 21,
+      "extra": 5,
+      "in_order": 21
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 23758.0,
+    "on": 25774.2,
+    "zero": 23324.5,
+    "rollback": 23341.4
+   },
+   "detect_ms": {
+    "unset": [544.2, 465.6],
+    "on": [467.3, 544.0],
+    "zero": [465.3, 472.0],
+    "rollback": [460.4, 462.2]
+   },
+   "peak_mb": {
+    "unset": 508,
+    "on": 644,
+    "zero": 644,
+    "rollback": 644
+   }
+  },
+  "synth_00_skew": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 23,
+     "regions": 23,
+     "text": {
+      "characters": 122,
+      "edits": 4,
+      "edits_exact_case": 93,
+      "words": 23,
+      "output_words": 23,
+      "matched": 21,
+      "extra": 2,
+      "in_order": 21
+     }
+    },
+    "on": {
+     "boxes": 23,
+     "regions": 23,
+     "text": {
+      "characters": 122,
+      "edits": 4,
+      "edits_exact_case": 93,
+      "words": 23,
+      "output_words": 23,
+      "matched": 21,
+      "extra": 2,
+      "in_order": 21
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 26970.2,
+    "on": 26736.4,
+    "zero": 26813.8,
+    "rollback": 26665.7
+   },
+   "detect_ms": {
+    "unset": [637.9, 550.3],
+    "on": [557.0, 552.0],
+    "zero": [558.5, 564.1],
+    "rollback": [637.1, 557.9]
+   },
+   "peak_mb": {
+    "unset": 536,
+    "on": 673,
+    "zero": 673,
+    "rollback": 673
+   }
+  },
+  "synth_01_blur": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 23,
+     "regions": 23,
+     "text": {
+      "characters": 134,
+      "edits": 0,
+      "edits_exact_case": 64,
+      "words": 23,
+      "output_words": 23,
+      "matched": 23,
+      "extra": 0,
+      "in_order": 23
+     }
+    },
+    "on": {
+     "boxes": 23,
+     "regions": 23,
+     "text": {
+      "characters": 134,
+      "edits": 0,
+      "edits_exact_case": 64,
+      "words": 23,
+      "output_words": 23,
+      "matched": 23,
+      "extra": 0,
+      "in_order": 23
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 27059.5,
+    "on": 26812.9,
+    "zero": 26696.7,
+    "rollback": 26639.5
+   },
+   "detect_ms": {
+    "unset": [645.4, 550.5],
+    "on": [554.1, 557.3],
+    "zero": [548.4, 553.5],
+    "rollback": [555.4, 556.5]
+   },
+   "peak_mb": {
+    "unset": 545,
+    "on": 691,
+    "zero": 691,
+    "rollback": 691
+   }
+  },
+  "synth_01_clean": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 24,
+     "regions": 24,
+     "text": {
+      "characters": 134,
+      "edits": 3,
+      "edits_exact_case": 67,
+      "words": 23,
+      "output_words": 24,
+      "matched": 22,
+      "extra": 2,
+      "in_order": 22
+     }
+    },
+    "on": {
+     "boxes": 24,
+     "regions": 24,
+     "text": {
+      "characters": 134,
+      "edits": 3,
+      "edits_exact_case": 67,
+      "words": 23,
+      "output_words": 24,
+      "matched": 22,
+      "extra": 2,
+      "in_order": 22
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 28228.3,
+    "on": 28009.8,
+    "zero": 28000.3,
+    "rollback": 27875.7
+   },
+   "detect_ms": {
+    "unset": [646.1, 553.6],
+    "on": [560.6, 557.8],
+    "zero": [638.4, 565.3],
+    "rollback": [553.0, 572.0]
+   },
+   "peak_mb": {
+    "unset": 551,
+    "on": 669,
+    "zero": 669,
+    "rollback": 669
+   }
+  },
+  "synth_01_lowdpi": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 22,
+     "regions": 22,
+     "text": {
+      "characters": 134,
+      "edits": 11,
+      "edits_exact_case": 75,
+      "words": 23,
+      "output_words": 22,
+      "matched": 20,
+      "extra": 2,
+      "in_order": 20
+     }
+    },
+    "on": {
+     "boxes": 24,
+     "regions": 24,
+     "text": {
+      "characters": 134,
+      "edits": 2,
+      "edits_exact_case": 66,
+      "words": 23,
+      "output_words": 24,
+      "matched": 22,
+      "extra": 2,
+      "in_order": 22
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 25814.9,
+    "on": 26707.6,
+    "zero": 25515.8,
+    "rollback": 25575.7
+   },
+   "detect_ms": {
+    "unset": [446.0, 383.6],
+    "on": [381.4, 382.5],
+    "zero": [446.5, 385.2],
+    "rollback": [384.0, 382.3]
+   },
+   "peak_mb": {
+    "unset": 495,
+    "on": 643,
+    "zero": 643,
+    "rollback": 643
+   }
+  },
+  "synth_01_noise": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 11,
+     "regions": 11,
+     "text": {
+      "characters": 134,
+      "edits": 72,
+      "edits_exact_case": 106,
+      "words": 23,
+      "output_words": 11,
+      "matched": 9,
+      "extra": 2,
+      "in_order": 9
+     }
+    },
+    "on": {
+     "boxes": 26,
+     "regions": 26,
+     "text": {
+      "characters": 134,
+      "edits": 27,
+      "edits_exact_case": 86,
+      "words": 23,
+      "output_words": 26,
+      "matched": 16,
+      "extra": 10,
+      "in_order": 15
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 13511.3,
+    "on": 27953.1,
+    "zero": 13277.5,
+    "rollback": 13154.6
+   },
+   "detect_ms": {
+    "unset": [797.2, 685.0],
+    "on": [695.8, 689.7],
+    "zero": [682.7, 693.5],
+    "rollback": [772.2, 691.8]
+   },
+   "peak_mb": {
+    "unset": 502,
+    "on": 741,
+    "zero": 741,
+    "rollback": 741
+   }
+  },
+  "synth_01_skew": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 24,
+     "regions": 24,
+     "text": {
+      "characters": 134,
+      "edits": 21,
+      "edits_exact_case": 78,
+      "words": 23,
+      "output_words": 24,
+      "matched": 22,
+      "extra": 2,
+      "in_order": 21
+     }
+    },
+    "on": {
+     "boxes": 24,
+     "regions": 24,
+     "text": {
+      "characters": 134,
+      "edits": 21,
+      "edits_exact_case": 78,
+      "words": 23,
+      "output_words": 24,
+      "matched": 22,
+      "extra": 2,
+      "in_order": 21
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 28310.7,
+    "on": 28043.9,
+    "zero": 28193.3,
+    "rollback": 28011.2
+   },
+   "detect_ms": {
+    "unset": [885.1, 738.0],
+    "on": [743.3, 771.3],
+    "zero": [723.4, 786.1],
+    "rollback": [721.9, 733.4]
+   },
+   "peak_mb": {
+    "unset": 575,
+    "on": 719,
+    "zero": 719,
+    "rollback": 719
+   }
+  },
+  "synth_02_blur": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 18,
+     "regions": 18,
+     "text": {
+      "characters": 137,
+      "edits": 12,
+      "edits_exact_case": 115,
+      "words": 22,
+      "output_words": 18,
+      "matched": 16,
+      "extra": 2,
+      "in_order": 16
+     }
+    },
+    "on": {
+     "boxes": 20,
+     "regions": 20,
+     "text": {
+      "characters": 137,
+      "edits": 9,
+      "edits_exact_case": 112,
+      "words": 22,
+      "output_words": 20,
+      "matched": 17,
+      "extra": 3,
+      "in_order": 17
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 21569.5,
+    "on": 23605.4,
+    "zero": 21288.2,
+    "rollback": 21281.0
+   },
+   "detect_ms": {
+    "unset": [802.5, 684.4],
+    "on": [686.5, 686.5],
+    "zero": [766.0, 697.4],
+    "rollback": [690.0, 685.2]
+   },
+   "peak_mb": {
+    "unset": 544,
+    "on": 724,
+    "zero": 724,
+    "rollback": 724
+   }
+  },
+  "synth_02_clean": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 18,
+     "regions": 18,
+     "text": {
+      "characters": 137,
+      "edits": 10,
+      "edits_exact_case": 112,
+      "words": 22,
+      "output_words": 19,
+      "matched": 17,
+      "extra": 2,
+      "in_order": 17
+     }
+    },
+    "on": {
+     "boxes": 19,
+     "regions": 19,
+     "text": {
+      "characters": 137,
+      "edits": 8,
+      "edits_exact_case": 110,
+      "words": 22,
+      "output_words": 20,
+      "matched": 18,
+      "extra": 2,
+      "in_order": 18
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 21344.1,
+    "on": 22300.0,
+    "zero": 21161.8,
+    "rollback": 21195.1
+   },
+   "detect_ms": {
+    "unset": [661.4, 573.3],
+    "on": [576.4, 629.9],
+    "zero": [571.9, 573.4],
+    "rollback": [582.1, 586.7]
+   },
+   "peak_mb": {
+    "unset": 510,
+    "on": 648,
+    "zero": 648,
+    "rollback": 648
+   }
+  },
+  "synth_02_lowdpi": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 16,
+     "regions": 16,
+     "text": {
+      "characters": 137,
+      "edits": 14,
+      "edits_exact_case": 114,
+      "words": 22,
+      "output_words": 17,
+      "matched": 17,
+      "extra": 0,
+      "in_order": 17
+     }
+    },
+    "on": {
+     "boxes": 19,
+     "regions": 19,
+     "text": {
+      "characters": 137,
+      "edits": 3,
+      "edits_exact_case": 109,
+      "words": 22,
+      "output_words": 21,
+      "matched": 21,
+      "extra": 0,
+      "in_order": 21
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 18862.4,
+    "on": 22101.2,
+    "zero": 18790.0,
+    "rollback": 18713.8
+   },
+   "detect_ms": {
+    "unset": [451.2, 396.2],
+    "on": [378.0, 381.6],
+    "zero": [381.2, 383.4],
+    "rollback": [384.3, 386.9]
+   },
+   "peak_mb": {
+    "unset": 460,
+    "on": 570,
+    "zero": 570,
+    "rollback": 570
+   }
+  },
+  "synth_02_noise": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 16,
+     "regions": 16,
+     "text": {
+      "characters": 137,
+      "edits": 25,
+      "edits_exact_case": 116,
+      "words": 22,
+      "output_words": 18,
+      "matched": 14,
+      "extra": 4,
+      "in_order": 14
+     }
+    },
+    "on": {
+     "boxes": 25,
+     "regions": 25,
+     "text": {
+      "characters": 137,
+      "edits": 37,
+      "edits_exact_case": 135,
+      "words": 22,
+      "output_words": 27,
+      "matched": 15,
+      "extra": 12,
+      "in_order": 15
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 18932.9,
+    "on": 26709.3,
+    "zero": 18745.8,
+    "rollback": 18679.0
+   },
+   "detect_ms": {
+    "unset": [541.9, 467.5],
+    "on": [465.8, 466.8],
+    "zero": [466.1, 468.0],
+    "rollback": [467.1, 468.0]
+   },
+   "peak_mb": {
+    "unset": 484,
+    "on": 637,
+    "zero": 637,
+    "rollback": 639
+   }
+  },
+  "synth_02_skew": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 18,
+     "regions": 18,
+     "text": {
+      "characters": 137,
+      "edits": 10,
+      "edits_exact_case": 112,
+      "words": 22,
+      "output_words": 19,
+      "matched": 17,
+      "extra": 2,
+      "in_order": 17
+     }
+    },
+    "on": {
+     "boxes": 19,
+     "regions": 19,
+     "text": {
+      "characters": 137,
+      "edits": 8,
+      "edits_exact_case": 110,
+      "words": 22,
+      "output_words": 20,
+      "matched": 18,
+      "extra": 2,
+      "in_order": 18
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 21526.5,
+    "on": 22500.4,
+    "zero": 21211.9,
+    "rollback": 21108.7
+   },
+   "detect_ms": {
+    "unset": [776.3, 671.5],
+    "on": [768.8, 669.6],
+    "zero": [665.7, 669.8],
+    "rollback": [666.2, 666.3]
+   },
+   "peak_mb": {
+    "unset": 529,
+    "on": 684,
+    "zero": 684,
+    "rollback": 684
+   }
+  },
+  "synth_03_blur": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 20,
+     "regions": 20,
+     "text": {
+      "characters": 114,
+      "edits": 3,
+      "edits_exact_case": 86,
+      "words": 21,
+      "output_words": 21,
+      "matched": 19,
+      "extra": 2,
+      "in_order": 19
+     }
+    },
+    "on": {
+     "boxes": 20,
+     "regions": 20,
+     "text": {
+      "characters": 114,
+      "edits": 3,
+      "edits_exact_case": 86,
+      "words": 21,
+      "output_words": 21,
+      "matched": 19,
+      "extra": 2,
+      "in_order": 19
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 23418.8,
+    "on": 23531.6,
+    "zero": 23400.5,
+    "rollback": 23608.8
+   },
+   "detect_ms": {
+    "unset": [513.6, 378.3],
+    "on": [379.4, 375.5],
+    "zero": [379.7, 384.1],
+    "rollback": [386.5, 385.4]
+   },
+   "peak_mb": {
+    "unset": 489,
+    "on": 588,
+    "zero": 588,
+    "rollback": 588
+   }
+  },
+  "synth_03_clean": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 21,
+     "regions": 21,
+     "text": {
+      "characters": 114,
+      "edits": 2,
+      "edits_exact_case": 87,
+      "words": 21,
+      "output_words": 21,
+      "matched": 19,
+      "extra": 2,
+      "in_order": 19
+     }
+    },
+    "on": {
+     "boxes": 21,
+     "regions": 21,
+     "text": {
+      "characters": 114,
+      "edits": 2,
+      "edits_exact_case": 87,
+      "words": 21,
+      "output_words": 21,
+      "matched": 19,
+      "extra": 2,
+      "in_order": 19
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 24846.7,
+    "on": 24524.3,
+    "zero": 24359.4,
+    "rollback": 24618.0
+   },
+   "detect_ms": {
+    "unset": [592.6, 516.0],
+    "on": [510.6, 506.3],
+    "zero": [595.2, 506.5],
+    "rollback": [513.4, 509.5]
+   },
+   "peak_mb": {
+    "unset": 523,
+    "on": 655,
+    "zero": 655,
+    "rollback": 655
+   }
+  },
+  "synth_03_lowdpi": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 18,
+     "regions": 18,
+     "text": {
+      "characters": 114,
+      "edits": 12,
+      "edits_exact_case": 90,
+      "words": 21,
+      "output_words": 18,
+      "matched": 16,
+      "extra": 2,
+      "in_order": 16
+     }
+    },
+    "on": {
+     "boxes": 20,
+     "regions": 20,
+     "text": {
+      "characters": 114,
+      "edits": 6,
+      "edits_exact_case": 88,
+      "words": 21,
+      "output_words": 20,
+      "matched": 18,
+      "extra": 2,
+      "in_order": 18
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 21307.4,
+    "on": 23331.2,
+    "zero": 20858.4,
+    "rollback": 20984.3
+   },
+   "detect_ms": {
+    "unset": [344.3, 300.1],
+    "on": [302.9, 301.7],
+    "zero": [305.7, 305.6],
+    "rollback": [302.7, 301.7]
+   },
+   "peak_mb": {
+    "unset": 456,
+    "on": 547,
+    "zero": 547,
+    "rollback": 547
+   }
+  },
+  "synth_03_noise": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 20,
+     "regions": 20,
+     "text": {
+      "characters": 114,
+      "edits": 14,
+      "edits_exact_case": 91,
+      "words": 21,
+      "output_words": 21,
+      "matched": 14,
+      "extra": 7,
+      "in_order": 14
+     }
+    },
+    "on": {
+     "boxes": 24,
+     "regions": 24,
+     "text": {
+      "characters": 114,
+      "edits": 19,
+      "edits_exact_case": 101,
+      "words": 21,
+      "output_words": 25,
+      "matched": 15,
+      "extra": 10,
+      "in_order": 15
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 23643.9,
+    "on": 26924.7,
+    "zero": 23397.2,
+    "rollback": 23423.9
+   },
+   "detect_ms": {
+    "unset": [562.2, 419.1],
+    "on": [421.7, 424.7],
+    "zero": [425.6, 423.3],
+    "rollback": [425.2, 423.8]
+   },
+   "peak_mb": {
+    "unset": 498,
+    "on": 673,
+    "zero": 673,
+    "rollback": 673
+   }
+  },
+  "synth_03_skew": {
+   "kind": "synthetic",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 21,
+     "regions": 21,
+     "text": {
+      "characters": 114,
+      "edits": 26,
+      "edits_exact_case": 99,
+      "words": 21,
+      "output_words": 21,
+      "matched": 19,
+      "extra": 2,
+      "in_order": 16
+     }
+    },
+    "on": {
+     "boxes": 21,
+     "regions": 21,
+     "text": {
+      "characters": 114,
+      "edits": 26,
+      "edits_exact_case": 99,
+      "words": 21,
+      "output_words": 21,
+      "matched": 19,
+      "extra": 2,
+      "in_order": 16
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 24943.2,
+    "on": 24532.8,
+    "zero": 24798.6,
+    "rollback": 24674.0
+   },
+   "detect_ms": {
+    "unset": [779.1, 675.2],
+    "on": [665.7, 673.6],
+    "zero": [676.4, 682.9],
+    "rollback": [672.4, 665.5]
+   },
+   "peak_mb": {
+    "unset": 547,
+    "on": 702,
+    "zero": 702,
+    "rollback": 702
+   }
+  },
+  "receipt_historical": {
+   "kind": "receipt",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 92,
+     "regions": 92,
+     "text": {
+      "characters": 768,
+      "edits": 348,
+      "edits_exact_case": 348,
+      "words": 144,
+      "output_words": 92,
+      "matched": 43,
+      "extra": 49,
+      "in_order": 43
+     }
+    },
+    "on": {
+     "boxes": 123,
+     "regions": 123,
+     "text": {
+      "characters": 768,
+      "edits": 259,
+      "edits_exact_case": 259,
+      "words": 144,
+      "output_words": 123,
+      "matched": 55,
+      "extra": 68,
+      "in_order": 53
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 110241.6,
+    "on": 144474.4,
+    "zero": 109364.3,
+    "rollback": 109589.9
+   },
+   "detect_ms": {
+    "unset": [5338.4, 4630.2],
+    "on": [4632.2, 4595.3],
+    "zero": [4753.9, 4648.7],
+    "rollback": [4636.0, 4704.6]
+   },
+   "peak_mb": {
+    "unset": 1831,
+    "on": 2978,
+    "zero": 2978,
+    "rollback": 2978
+   }
+  },
+  "field_report": {
+   "kind": "document",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 71,
+     "regions": 71,
+     "text": {
+      "characters": 532,
+      "edits": 137,
+      "edits_exact_case": 395,
+      "words": 95,
+      "output_words": 77,
+      "matched": 58,
+      "extra": 19,
+      "in_order": 58
+     }
+    },
+    "on": {
+     "boxes": 91,
+     "regions": 91,
+     "text": {
+      "characters": 532,
+      "edits": 33,
+      "edits_exact_case": 355,
+      "words": 95,
+      "output_words": 99,
+      "matched": 77,
+      "extra": 22,
+      "in_order": 77
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 82545.0,
+    "on": 105137.5,
+    "zero": 82116.5,
+    "rollback": 81861.6
+   },
+   "detect_ms": {
+    "unset": [1152.3, 990.2],
+    "on": [990.7, 988.8],
+    "zero": [975.1, 1051.9],
+    "rollback": [978.0, 974.3]
+   },
+   "peak_mb": {
+    "unset": 989,
+    "on": 1382,
+    "zero": 1382,
+    "rollback": 1382
+   }
+  },
+  "invoice_grid": {
+   "kind": "invoice",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 37,
+     "regions": 37,
+     "text": {
+      "characters": 288,
+      "edits": 47,
+      "edits_exact_case": 149,
+      "words": 47,
+      "output_words": 38,
+      "matched": 34,
+      "extra": 4,
+      "in_order": 34
+     }
+    },
+    "on": {
+     "boxes": 44,
+     "regions": 44,
+     "text": {
+      "characters": 288,
+      "edits": 8,
+      "edits_exact_case": 123,
+      "words": 47,
+      "output_words": 47,
+      "matched": 43,
+      "extra": 4,
+      "in_order": 43
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 43899.6,
+    "on": 51383.8,
+    "zero": 43219.4,
+    "rollback": 43257.8
+   },
+   "detect_ms": {
+    "unset": [1155.0, 1074.9],
+    "on": [985.6, 980.5],
+    "zero": [992.3, 976.3],
+    "rollback": [996.1, 990.2]
+   },
+   "peak_mb": {
+    "unset": 718,
+    "on": 989,
+    "zero": 989,
+    "rollback": 989
+   }
+  },
+  "accented_dispatch": {
+   "kind": "document",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 54,
+     "regions": 54,
+     "text": {
+      "characters": 434,
+      "edits": 112,
+      "edits_exact_case": 296,
+      "words": 69,
+      "output_words": 56,
+      "matched": 22,
+      "extra": 34,
+      "in_order": 22
+     }
+    },
+    "on": {
+     "boxes": 64,
+     "regions": 64,
+     "text": {
+      "characters": 434,
+      "edits": 68,
+      "edits_exact_case": 263,
+      "words": 69,
+      "output_words": 69,
+      "matched": 32,
+      "extra": 37,
+      "in_order": 32
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 63723.0,
+    "on": 74534.8,
+    "zero": 62905.7,
+    "rollback": 62529.5
+   },
+   "detect_ms": {
+    "unset": [1147.1, 1044.4],
+    "on": [984.3, 974.0],
+    "zero": [966.8, 971.6],
+    "rollback": [976.4, 1001.9]
+   },
+   "peak_mb": {
+    "unset": 845,
+    "on": 1156,
+    "zero": 1160,
+    "rollback": 1160
+   }
+  },
+  "columns": {
+   "kind": "document",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 34,
+     "regions": 34,
+     "text": {
+      "characters": 214,
+      "edits": 126,
+      "edits_exact_case": 192,
+      "words": 37,
+      "output_words": 35,
+      "matched": 27,
+      "extra": 8,
+      "in_order": 21
+     }
+    },
+    "on": {
+     "boxes": 35,
+     "regions": 35,
+     "text": {
+      "characters": 214,
+      "edits": 130,
+      "edits_exact_case": 192,
+      "words": 37,
+      "output_words": 36,
+      "matched": 27,
+      "extra": 9,
+      "in_order": 21
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 40208.2,
+    "on": 41138.0,
+    "zero": 39562.1,
+    "rollback": 39821.6
+   },
+   "detect_ms": {
+    "unset": [1142.7, 972.3],
+    "on": [968.1, 966.2],
+    "zero": [987.4, 979.6],
+    "rollback": [962.7, 968.2]
+   },
+   "peak_mb": {
+    "unset": 700,
+    "on": 915,
+    "zero": 915,
+    "rollback": 915
+   }
+  },
+  "structure": {
+   "kind": "document",
+   "checks": {
+    "off_arms": ["unset", "zero", "rollback"],
+    "off_identical": true,
+    "off_uses_option": true,
+    "off_regions_without_text": [0, 0, 0],
+    "on_arms": ["on"],
+    "on_identical": true,
+    "on_uses_option": true,
+    "on_regions_without_text": [0],
+    "option_changes_boxes": true
+   },
+   "arms": {
+    "unset": {
+     "boxes": 16,
+     "regions": 16,
+     "text": {
+      "characters": 123,
+      "edits": 22,
+      "edits_exact_case": 98,
+      "words": 24,
+      "output_words": 16,
+      "matched": 11,
+      "extra": 5,
+      "in_order": 11
+     }
+    },
+    "on": {
+     "boxes": 17,
+     "regions": 17,
+     "text": {
+      "characters": 123,
+      "edits": 17,
+      "edits_exact_case": 94,
+      "words": 24,
+      "output_words": 18,
+      "matched": 13,
+      "extra": 5,
+      "in_order": 13
+     }
+    }
+   },
+   "cli": {},
+   "ms": {
+    "unset": 19618.5,
+    "on": 20451.7,
+    "zero": 19190.0,
+    "rollback": 19265.0
+   },
+   "detect_ms": {
+    "unset": [1150.9, 987.4],
+    "on": [977.9, 1038.9],
+    "zero": [1057.2, 985.3],
+    "rollback": [975.9, 981.6]
+   },
+   "peak_mb": {
+    "unset": 593,
+    "on": 820,
+    "zero": 820,
+    "rollback": 820
+   }
+  }
+ },
+ "totals": {
+  "form": {
+   "pages": 1,
+   "arms": {
+    "unset": {
+     "pages": 1,
+     "regions": 1,
+     "characters": 247,
+     "edits": 235,
+     "edits_exact_case": 240,
+     "words": 36,
+     "output_words": 2,
+     "matched": 1,
+     "extra": 1,
+     "in_order": 1
+    },
+    "on": {
+     "pages": 1,
+     "regions": 21,
+     "characters": 247,
+     "edits": 157,
+     "edits_exact_case": 206,
+     "words": 36,
+     "output_words": 28,
+     "matched": 12,
+     "extra": 16,
+     "in_order": 9
+    },
+    "pages_better_equal_worse": [1, 0, 0]
+   },
+   "cli": {
+    "unset": {
+     "pages": 1,
+     "regions": 0,
+     "characters": 247,
+     "edits": 247,
+     "edits_exact_case": 247,
+     "words": 36
+    },
+    "on": {
+     "pages": 1,
+     "regions": 13,
+     "characters": 247,
+     "edits": 185,
+     "edits_exact_case": 214,
+     "words": 36,
+     "output_words": 16,
+     "matched": 3,
+     "extra": 13,
+     "in_order": 2
+    },
+    "pages_better_equal_worse": [1, 0, 0]
+   },
+   "seconds": {
+    "unset": 2.0,
+    "on": 25.0,
+    "rollback": 2.0
+   }
+  },
+  "all": {
+   "pages": 28,
+   "arms": {
+    "unset": {
+     "pages": 28,
+     "regions": 739,
+     "characters": 5548,
+     "edits": 1491,
+     "edits_exact_case": 3912,
+     "words": 967,
+     "output_words": 761,
+     "matched": 589,
+     "extra": 172,
+     "in_order": 579
+    },
+    "on": {
+     "pages": 28,
+     "regions": 904,
+     "characters": 5548,
+     "edits": 932,
+     "edits_exact_case": 3589,
+     "words": 967,
+     "output_words": 941,
+     "matched": 685,
+     "extra": 256,
+     "in_order": 669
+    },
+    "pages_better_equal_worse": [14, 10, 4]
+   },
+   "cli": {
+    "unset": {
+     "pages": 1,
+     "regions": 0,
+     "characters": 247,
+     "edits": 247,
+     "edits_exact_case": 247,
+     "words": 36
+    },
+    "on": {
+     "pages": 1,
+     "regions": 13,
+     "characters": 247,
+     "edits": 185,
+     "edits_exact_case": 214,
+     "words": 36,
+     "output_words": 16,
+     "matched": 3,
+     "extra": 13,
+     "in_order": 2
+    },
+    "pages_better_equal_worse": [1, 0, 0]
+   },
+   "seconds": {
+    "unset": 875.8,
+    "on": 1049.7,
+    "rollback": 866.4
+   }
+  },
+  "without_large_page": {
+   "pages": 28,
+   "arms": {
+    "unset": {
+     "pages": 28,
+     "regions": 739,
+     "characters": 5548,
+     "edits": 1491,
+     "edits_exact_case": 3912,
+     "words": 967,
+     "output_words": 761,
+     "matched": 589,
+     "extra": 172,
+     "in_order": 579
+    },
+    "on": {
+     "pages": 28,
+     "regions": 904,
+     "characters": 5548,
+     "edits": 932,
+     "edits_exact_case": 3589,
+     "words": 967,
+     "output_words": 941,
+     "matched": 685,
+     "extra": 256,
+     "in_order": 669
+    },
+    "pages_better_equal_worse": [14, 10, 4]
+   },
+   "cli": {
+    "unset": {
+     "pages": 1,
+     "regions": 0,
+     "characters": 247,
+     "edits": 247,
+     "edits_exact_case": 247,
+     "words": 36
+    },
+    "on": {
+     "pages": 1,
+     "regions": 13,
+     "characters": 247,
+     "edits": 185,
+     "edits_exact_case": 214,
+     "words": 36,
+     "output_words": 16,
+     "matched": 3,
+     "extra": 13,
+     "in_order": 2
+    },
+    "pages_better_equal_worse": [1, 0, 0]
+   },
+   "seconds": {
+    "unset": 875.8,
+    "on": 1049.7,
+    "rollback": 866.4
+   }
+  },
+  "receipt": {
+   "pages": 2,
+   "arms": {
+    "unset": {
+     "pages": 2,
+     "regions": 123,
+     "characters": 1175,
+     "edits": 556,
+     "edits_exact_case": 656,
+     "words": 214,
+     "output_words": 123,
+     "matched": 68,
+     "extra": 55,
+     "in_order": 68
+    },
+    "on": {
+     "pages": 2,
+     "regions": 188,
+     "characters": 1175,
+     "edits": 317,
+     "edits_exact_case": 477,
+     "words": 214,
+     "output_words": 188,
+     "matched": 93,
+     "extra": 95,
+     "in_order": 91
+    },
+    "pages_better_equal_worse": [2, 0, 0]
+   },
+   "seconds": {
+    "unset": 147.7,
+    "on": 220.7,
+    "rollback": 146.5
+   }
+  },
+  "synthetic": {
+   "pages": 20,
+   "arms": {
+    "unset": {
+     "pages": 20,
+     "regions": 403,
+     "characters": 2535,
+     "edits": 256,
+     "edits_exact_case": 1886,
+     "words": 445,
+     "output_words": 414,
+     "matched": 368,
+     "extra": 46,
+     "in_order": 364
+    },
+    "on": {
+     "pages": 20,
+     "regions": 444,
+     "characters": 2535,
+     "edits": 202,
+     "edits_exact_case": 1879,
+     "words": 445,
+     "output_words": 456,
+     "matched": 388,
+     "extra": 68,
+     "in_order": 383
+    },
+    "pages_better_equal_worse": [7, 10, 3]
+   },
+   "seconds": {
+    "unset": 476.1,
+    "on": 511.3,
+    "rollback": 471.2
+   }
+  },
+  "document": {
+   "pages": 4,
+   "arms": {
+    "unset": {
+     "pages": 4,
+     "regions": 175,
+     "characters": 1303,
+     "edits": 397,
+     "edits_exact_case": 981,
+     "words": 225,
+     "output_words": 184,
+     "matched": 118,
+     "extra": 66,
+     "in_order": 112
+    },
+    "on": {
+     "pages": 4,
+     "regions": 207,
+     "characters": 1303,
+     "edits": 248,
+     "edits_exact_case": 904,
+     "words": 225,
+     "output_words": 222,
+     "matched": 149,
+     "extra": 73,
+     "in_order": 143
+    },
+    "pages_better_equal_worse": [3, 0, 1]
+   },
+   "seconds": {
+    "unset": 206.1,
+    "on": 241.3,
+    "rollback": 203.5
+   }
+  },
+  "invoice": {
+   "pages": 1,
+   "arms": {
+    "unset": {
+     "pages": 1,
+     "regions": 37,
+     "characters": 288,
+     "edits": 47,
+     "edits_exact_case": 149,
+     "words": 47,
+     "output_words": 38,
+     "matched": 34,
+     "extra": 4,
+     "in_order": 34
+    },
+    "on": {
+     "pages": 1,
+     "regions": 44,
+     "characters": 288,
+     "edits": 8,
+     "edits_exact_case": 123,
+     "words": 47,
+     "output_words": 47,
+     "matched": 43,
+     "extra": 4,
+     "in_order": 43
+    },
+    "pages_better_equal_worse": [1, 0, 0]
+   },
+   "seconds": {
+    "unset": 43.9,
+    "on": 51.4,
+    "rollback": 43.3
+   }
+  }
+ },
+ "missing": ["commons_test_ocr_document unset", "commons_test_ocr_document on", "commons_test_ocr_document rollback"]
+}

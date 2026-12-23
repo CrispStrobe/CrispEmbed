@@ -39,7 +39,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
 
 
-def capture(contract, gold, out):
+def capture(contract, gold, out, *, audit=None):
     import numpy as np
     import torch
     import transformers
@@ -98,6 +98,8 @@ def capture(contract, gold, out):
             raise ValueError(f"{case['id']}: decoded RGB differs")
         inputs = processor(text=[prompt], images=[image], return_tensors="pt",
                            return_mm_token_type_ids=True, images_kwargs=report["pixel_budget"])
+        if audit is not None:
+            audit(case["id"], model, snapshot, prompt, image, inputs, report["pixel_budget"])
         arrays = {key: value.numpy() for key, value in inputs.items()}
         np.savez_compressed(case_dir / "inputs.npz", **arrays)
         row = {

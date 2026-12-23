@@ -1,0 +1,369 @@
+{
+ "code": "ef5d5f86dd8ed7e3008a97a950e105697b8633cd",
+ "ggml": "78f79429f4ed1a4051ca880b0c01a543f1e7ebff",
+ "base_files": {
+  "examples/cli/model_mgr.cpp": "82e75509819725bdc9f97aab338812e8b523851f6f35dcb3cf611b50388267ef",
+  "examples/cli/model_hashes.h": "aac6015011c81a8f60955368e80e7c9a01201de6b0cf75535478bf67d85ef3be"
+ },
+ "overlay": {},
+ "changed": [],
+ "receipts": {
+  "hosted-ngram.json": "cd8c923cfac56f7f9d5199c042e852c889874494ecf03d89080c4f60ba108d2c",
+  "hosted.json": "06dc7b57f95359ceee49b93d67da17f637d6c8f34faf7efaa9e9a8a2abec44bb"
+ },
+ "steps": {
+  "configure": {
+   "rc": 0,
+   "seconds": 3.4
+  },
+  "build": {
+   "rc": 0,
+   "seconds": 463.1
+  }
+ },
+ "cli_sha256": "fc594b42f066850172ad1d1610c6f33d43da151673047ac54957226b7e91f0c4",
+ "namespace": [],
+ "seconds": 1269.4,
+ "finished": true,
+ "passed": 91,
+ "total": 91,
+ "failed": [],
+ "checks": {
+  "list.rc": true,
+  "missing-alias.refused": true,
+  "missing-alias.message": true,
+  "missing-alias.network": true,
+  "missing-alias.files": true,
+  "missing-path.refused": true,
+  "missing-path.message": true,
+  "missing-path.network": true,
+  "missing-path.files": true,
+  "firered-ocr.listed": true,
+  "firered-ocr.stale.refused": true,
+  "firered-ocr.stale.message": true,
+  "firered-ocr.stale.network": true,
+  "firered-ocr.stale.files": true,
+  "firered-ocr.cold-flag.refused": true,
+  "firered-ocr.cold-flag.message": true,
+  "firered-ocr.cold-flag.network": true,
+  "firered-ocr.cold-flag.files": true,
+  "firered-ocr.cold-env.refused": true,
+  "firered-ocr.cold-env.message": true,
+  "firered-ocr.cold-env.network": true,
+  "firered-ocr.cold-env.files": true,
+  "firered-ocr.wrong.refused": true,
+  "firered-ocr.wrong.message": true,
+  "firered-ocr.wrong.files": true,
+  "firered-ocr.wrong.calls": true,
+  "firered-ocr.flipped.refused": true,
+  "firered-ocr.flipped.message": true,
+  "firered-ocr.flipped.files": true,
+  "firered-ocr.flipped.calls": true,
+  "firered-ocr.download.message": true,
+  "firered-ocr.download.network": true,
+  "firered-ocr.download.files": true,
+  "firered-ocr.download.sha256": true,
+  "firered-ocr.download.bytes": true,
+  "firered-ocr.download.decoded": true,
+  "firered-ocr.offline-digits.decoded": true,
+  "firered-ocr.offline-digits.network": true,
+  "firered-ocr.offline-digits.cache": true,
+  "firered-ocr.offline-table.decoded": true,
+  "firered-ocr.offline-table.network": true,
+  "firered-ocr.offline-table.cache": true,
+  "firered-ocr.offline-sentence.decoded": true,
+  "firered-ocr.offline-sentence.network": true,
+  "firered-ocr.offline-sentence.cache": true,
+  "firered-ocr.offline-sentence-builtin.decoded": true,
+  "firered-ocr.offline-sentence-builtin.network": true,
+  "firered-ocr.offline-sentence-builtin.cache": true,
+  "firered-ocr.unchanged": true,
+  "firered-ocr.only_cached": true,
+  "firered-ocr-f16.listed": true,
+  "firered-ocr-f16.stale.refused": true,
+  "firered-ocr-f16.stale.message": true,
+  "firered-ocr-f16.stale.network": true,
+  "firered-ocr-f16.stale.files": true,
+  "firered-ocr-f16.cold-flag.refused": true,
+  "firered-ocr-f16.cold-flag.message": true,
+  "firered-ocr-f16.cold-flag.network": true,
+  "firered-ocr-f16.cold-flag.files": true,
+  "firered-ocr-f16.cold-env.refused": true,
+  "firered-ocr-f16.cold-env.message": true,
+  "firered-ocr-f16.cold-env.network": true,
+  "firered-ocr-f16.cold-env.files": true,
+  "firered-ocr-f16.wrong.refused": true,
+  "firered-ocr-f16.wrong.message": true,
+  "firered-ocr-f16.wrong.files": true,
+  "firered-ocr-f16.wrong.calls": true,
+  "firered-ocr-f16.flipped.refused": true,
+  "firered-ocr-f16.flipped.message": true,
+  "firered-ocr-f16.flipped.files": true,
+  "firered-ocr-f16.flipped.calls": true,
+  "firered-ocr-f16.download.message": true,
+  "firered-ocr-f16.download.network": true,
+  "firered-ocr-f16.download.files": true,
+  "firered-ocr-f16.download.sha256": true,
+  "firered-ocr-f16.download.bytes": true,
+  "firered-ocr-f16.download.decoded": true,
+  "firered-ocr-f16.offline-digits.decoded": true,
+  "firered-ocr-f16.offline-digits.network": true,
+  "firered-ocr-f16.offline-digits.cache": true,
+  "firered-ocr-f16.offline-table.decoded": true,
+  "firered-ocr-f16.offline-table.network": true,
+  "firered-ocr-f16.offline-table.cache": true,
+  "firered-ocr-f16.offline-sentence.decoded": true,
+  "firered-ocr-f16.offline-sentence.network": true,
+  "firered-ocr-f16.offline-sentence.cache": true,
+  "firered-ocr-f16.offline-sentence-builtin.decoded": true,
+  "firered-ocr-f16.offline-sentence-builtin.network": true,
+  "firered-ocr-f16.offline-sentence-builtin.cache": true,
+  "firered-ocr-f16.unchanged": true,
+  "firered-ocr-f16.only_cached": true
+ },
+ "list": {
+  "rc": 0,
+  "rows": {
+   "firered-ocr": [
+    "firered-ocr apache-2.0 2292 MB FireRed-OCR Q8_0 (Qwen3-VL 2B, BPE, tables and LaTeX)"
+   ],
+   "firered-ocr-f16": [
+    "firered-ocr-f16 apache-2.0 4888 MB FireRed-OCR F16 (Qwen3-VL 2B, BPE, tables and LaTeX)"
+   ]
+  }
+ },
+ "missing": {
+  "alias": {
+   "rc": 1,
+   "downloads": [],
+   "files": []
+  },
+  "path": {
+   "rc": 1,
+   "downloads": [],
+   "files": []
+  }
+ },
+ "aliases": {
+  "firered-ocr": {
+   "registry": {
+    "file": "firered-ocr-q8_0-54066dbb0feb.gguf",
+    "url": "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/fa262802ee549d598838a76f3f029906977b0404/firered-ocr-q8_0-54066dbb0feb.gguf",
+    "size": "2292 MB",
+    "license": "apache-2.0",
+    "pin": "54066dbb0feb29e09d33b46266a27116b2159b7ee1818593c892c1d7c2e23899"
+   },
+   "file": {
+    "sha256": "54066dbb0feb29e09d33b46266a27116b2159b7ee1818593c892c1d7c2e23899",
+    "bytes": 2292379232
+   },
+   "cached": [
+    "firered-ocr"
+   ],
+   "stale": {
+    "rc": 1,
+    "downloads": [],
+    "files": [
+     "firered-ocr-q8_0.gguf"
+    ]
+   },
+   "cold-flag": {
+    "rc": 1,
+    "downloads": [],
+    "files": []
+   },
+   "cold-env": {
+    "rc": 1,
+    "downloads": [],
+    "files": []
+   },
+   "wrong": {
+    "rc": 1,
+    "mismatch": 2,
+    "downloads": [
+     "curl",
+     "wget"
+    ],
+    "files": []
+   },
+   "download": {
+    "rc": 0,
+    "prompt_tokens": 295,
+    "seconds": 57.4,
+    "downloads": [
+     "curl"
+    ],
+    "files": [
+     "firered-ocr-q8_0-54066dbb0feb.gguf"
+    ],
+    "token_count": 22,
+    "same_as_reference": true
+   },
+   "flipped": {
+    "rc": 1,
+    "mismatch": 2,
+    "seconds": 38.6,
+    "downloads": [
+     "curl",
+     "wget"
+    ],
+    "files": []
+   },
+   "replay": {
+    "digits": {
+     "rc": 0,
+     "prompt_tokens": 295,
+     "seconds": 36.0,
+     "downloads": [],
+     "files": [
+      "firered-ocr-q8_0-54066dbb0feb.gguf"
+     ],
+     "token_count": 22,
+     "same_as_reference": true
+    },
+    "table": {
+     "rc": 0,
+     "prompt_tokens": 295,
+     "seconds": 49.7,
+     "downloads": [],
+     "files": [
+      "firered-ocr-q8_0-54066dbb0feb.gguf"
+     ],
+     "token_count": 108,
+     "same_as_reference": true
+    },
+    "sentence": {
+     "rc": 0,
+     "prompt_tokens": 295,
+     "seconds": 27.8,
+     "downloads": [],
+     "files": [
+      "firered-ocr-q8_0-54066dbb0feb.gguf"
+     ],
+     "token_count": 17,
+     "same_as_reference": true
+    },
+    "sentence-builtin": {
+     "rc": 0,
+     "seconds": 17.5,
+     "downloads": [],
+     "files": [
+      "firered-ocr-q8_0-54066dbb0feb.gguf"
+     ],
+     "token_count": 18,
+     "same_as_reference": true
+    }
+   }
+  },
+  "firered-ocr-f16": {
+   "registry": {
+    "file": "firered-ocr-f16-a1063df80809.gguf",
+    "url": "https://huggingface.co/cstr/firered-ocr-crispembed-GGUF/resolve/21921fd09819a1c0d1f71b2d9e185d4efeed4799/firered-ocr-f16-a1063df80809.gguf",
+    "size": "4888 MB",
+    "license": "apache-2.0",
+    "pin": "a1063df808090494306da81db7d558eef27c5912d431321decd3e4772cc890d9"
+   },
+   "file": {
+    "sha256": "a1063df808090494306da81db7d558eef27c5912d431321decd3e4772cc890d9",
+    "bytes": 4888456736
+   },
+   "cached": [
+    "firered-ocr-f16"
+   ],
+   "stale": {
+    "rc": 1,
+    "downloads": [],
+    "files": [
+     "firered-ocr-q8_0.gguf"
+    ]
+   },
+   "cold-flag": {
+    "rc": 1,
+    "downloads": [],
+    "files": []
+   },
+   "cold-env": {
+    "rc": 1,
+    "downloads": [],
+    "files": []
+   },
+   "wrong": {
+    "rc": 1,
+    "mismatch": 2,
+    "downloads": [
+     "curl",
+     "wget"
+    ],
+    "files": []
+   },
+   "download": {
+    "rc": 0,
+    "prompt_tokens": 295,
+    "seconds": 102.7,
+    "downloads": [
+     "curl"
+    ],
+    "files": [
+     "firered-ocr-f16-a1063df80809.gguf"
+    ],
+    "token_count": 22,
+    "same_as_reference": true
+   },
+   "flipped": {
+    "rc": 1,
+    "mismatch": 2,
+    "seconds": 97.1,
+    "downloads": [
+     "curl",
+     "wget"
+    ],
+    "files": []
+   },
+   "replay": {
+    "digits": {
+     "rc": 0,
+     "prompt_tokens": 295,
+     "seconds": 27.1,
+     "downloads": [],
+     "files": [
+      "firered-ocr-f16-a1063df80809.gguf"
+     ],
+     "token_count": 22,
+     "same_as_reference": true
+    },
+    "table": {
+     "rc": 0,
+     "prompt_tokens": 295,
+     "seconds": 60.5,
+     "downloads": [],
+     "files": [
+      "firered-ocr-f16-a1063df80809.gguf"
+     ],
+     "token_count": 108,
+     "same_as_reference": true
+    },
+    "sentence": {
+     "rc": 0,
+     "prompt_tokens": 295,
+     "seconds": 30.6,
+     "downloads": [],
+     "files": [
+      "firered-ocr-f16-a1063df80809.gguf"
+     ],
+     "token_count": 17,
+     "same_as_reference": true
+    },
+    "sentence-builtin": {
+     "rc": 0,
+     "seconds": 21.1,
+     "downloads": [],
+     "files": [
+      "firered-ocr-f16-a1063df80809.gguf"
+     ],
+     "token_count": 18,
+     "same_as_reference": true
+    }
+   }
+  }
+ }
+}

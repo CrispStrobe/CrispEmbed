@@ -2870,9 +2870,9 @@ static bool run_llm_decoder_v2(uocr_ctx & ctx, const float * prompt_embeds, cons
 }
 
 // ---------------------------------------------------------------------------
-// Fast Unlimited-OCR-2 decoder (gate CRISPEMBED_UNLIMITED_OCR2_FAST, default OFF; also needs
+// Fast Unlimited-OCR-2 decoder (gate CRISPEMBED_UNLIMITED_OCR2_FAST, CPU Q8-sh16 on; also needs
 // CRISPEMBED_UNLIMITED_OCR2). Same semantics as run_llm_decoder_v2 (the exact reference,
-// still the default): projections, norms, page2d rope (precomputed cos/sin tensors,
+// used for other profiles): projections, norms, page2d rope (precomputed cos/sin tensors,
 // split-half NEOX), DASH router q/k + Gemma norm, masked attention, dense FFN / MoE
 // (ggml_mul_mat_id, v1 math) and lm_head run as ggml graphs on the model's native weight
 // types; DASH block scoring + 1.5-entmax routing stays on CPU (same uocr2:: helpers) and
@@ -4843,11 +4843,15 @@ const char * unlimited_ocr_recognize_raw(unlimited_ocr_context * ctx, const uint
             if (out_len) *out_len = 0;
             return "";
         }
-        // The fast ggml path is opt-in; the exact CPU/F32 reference decoder stays the default.
+        // The six-page CPU replay covered stacked Q8 experts and F16 shared experts only.
+        const bool q8sh16 = ggml_backend_is_cpu(ctx->inner.backend) && mdl.llm_layers.size() > 1 &&
+                            mdl.llm_layers[1].gate_exps && mdl.llm_layers[1].gate_exps->type == GGML_TYPE_Q8_0 &&
+                            mdl.llm_layers[1].shared_gate_w && mdl.llm_layers[1].shared_gate_w->type == GGML_TYPE_F16;
+        const bool fast = q8sh16 ? !core_env::explicitly_off("CRISPEMBED_UNLIMITED_OCR2_FAST")
+                                 : core_env::on("CRISPEMBED_UNLIMITED_OCR2_FAST");
         decoded =
-            core_env::on("CRISPEMBED_UNLIMITED_OCR2_FAST")
-                ? run_llm_decoder_v2_fast(ctx->inner, prompt_embeds.data(), prompt_ids, max_new, gen_ids, gen_confs)
-                : run_llm_decoder_v2(ctx->inner, prompt_embeds.data(), prompt_ids, max_new, gen_ids, gen_confs);
+            fast ? run_llm_decoder_v2_fast(ctx->inner, prompt_embeds.data(), prompt_ids, max_new, gen_ids, gen_confs)
+                 : run_llm_decoder_v2(ctx->inner, prompt_embeds.data(), prompt_ids, max_new, gen_ids, gen_confs);
     } else {
         decoded = run_llm_decoder(ctx->inner, prompt_embeds.data(), n_prompt, max_new, gen_ids, gen_confs, prompt_ids);
     }

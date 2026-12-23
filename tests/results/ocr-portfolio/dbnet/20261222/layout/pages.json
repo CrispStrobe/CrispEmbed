@@ -1,0 +1,789 @@
+{
+ "schema": "det01-layout-pages-v1",
+ "keys": [
+  "en-2col-eb1911-v25-5",
+  "fr-table-tableau-france-2"
+ ],
+ "sources": {
+  "docs/ocr-gold-corpus-v1.json": "1da42d96eed25aac6215fce60c5bcd05c8a25bbaae710081f4963f4e37fd1ed5",
+  "tests/results/ocr-portfolio/dbnet/20261222/gate_pages.json": "4bd997bfe39f7531648b62453b45f18b9c85a2453c6c730bdd95048617c9e3ae",
+  "tests/results/ocr-portfolio/dbnet/20261222/order/rule.py": "28b4c422df934092cfe42e592b140de7a0121aab046cf1938a3e9096e0fc4020",
+  "tests/results/ocr-portfolio/dbnet/20261222/order/collect.py": "fe3af767b9a3b81f942e4d041b61b1f20815fbd229a6622fdb70ac4312592d0e",
+  "tests/results/ocr-portfolio/dbnet/20261222/layout/table_rule.py": "8ee53bf190ba2cc33ff061c44739c00b503185038bca9e5e8ea4285129f4ad99"
+ },
+ "layout_model": {
+  "repo": "cstr/layout-heron-GGUF",
+  "file": "layout-heron-f32.gguf",
+  "revision": "5feaea857592aaf8da6bde611371b651010f7566",
+  "licence": "apache-2.0",
+  "sha256": "b67d21a44de83bf63e98636b6f387b1d691577c33770d54e241d97f592bfd728",
+  "label": "table",
+  "threshold": 0.3
+ },
+ "pages": [
+  {
+   "name": "en-2col-eb1911-v25-5",
+   "set": "wikisource",
+   "role": "counterexample",
+   "route": "pipeline",
+   "sha256": "de1bf2bbd75acc6f9b452c8968b9333012ec28e64400ac0656efeb471dc0c9ac",
+   "size": [
+    1920,
+    2079
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/EB1911_-_Volume_25.djvu/page5-1920px-EB1911_-_Volume_25.djvu.jpg?20150207120624",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/EB1911_-_Volume_25.djvu/page5-1920px-EB1911_-_Volume_25.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 477,
+   "tables": [
+    [
+     79,
+     335,
+     1793,
+     1987
+    ]
+   ]
+  },
+  {
+   "name": "fr-table-tableau-france-2",
+   "set": "wikisource",
+   "role": "counterexample",
+   "route": "pipeline",
+   "sha256": "a6235a9827d20d70746a1c8205576bdca4796d6af3f669a20aa5a07697461869",
+   "size": [
+    1920,
+    3311
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Tableau_de_la_france_g%C3%A9ographie_physique_politique_et_morale_1875.djvu/page2-1920px-Tableau_de_la_france_g%C3%A9ographie_physique_politique_et_morale_1875.djvu.jpg?20081129052442",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Tableau_de_la_france_g%C3%A9ographie_physique_politique_et_morale_1875.djvu/page2-1920px-Tableau_de_la_france_g%C3%A9ographie_physique_politique_et_morale_1875.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 191,
+   "tables": [
+    [
+     319,
+     1222,
+     1809,
+     2356
+    ]
+   ]
+  },
+  {
+   "name": "en-table-cakchiquels-13",
+   "set": "wikisource",
+   "role": "table",
+   "route": "pipeline",
+   "sha256": "33e55011a5dee2a81e853a4388d35791bd4e915f509dc9f4e7df60cf50e4b5dd",
+   "size": [
+    1920,
+    3154
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/The_Annals_of_the_Cakchiquels.djvu/page13-1920px-The_Annals_of_the_Cakchiquels.djvu.jpg?20150220040445",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/The_Annals_of_the_Cakchiquels.djvu/page13-1920px-The_Annals_of_the_Cakchiquels.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 94,
+   "tables": [
+    [
+     271,
+     712,
+     1633,
+     2706
+    ]
+   ]
+  },
+  {
+   "name": "fr-table-sabatier-chimie-7",
+   "set": "wikisource",
+   "role": "table",
+   "route": "pipeline",
+   "sha256": "9c04f9d497d4ab95dfe4117a1ec4bc35fabb9ddd4964924b8442f437a730eef4",
+   "size": [
+    1920,
+    3260
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Sabatier_-_Le%C3%A7ons_%C3%A9l%C3%A9mentaires_de_chimie_agricole.djvu/page7-1920px-Sabatier_-_Le%C3%A7ons_%C3%A9l%C3%A9mentaires_de_chimie_agricole.djvu.jpg?20130105003921",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Sabatier_-_Le%C3%A7ons_%C3%A9l%C3%A9mentaires_de_chimie_agricole.djvu/page7-1920px-Sabatier_-_Le%C3%A7ons_%C3%A9l%C3%A9mentaires_de_chimie_agricole.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 33,
+   "tables": [
+    [
+     224,
+     2445,
+     1440,
+     2646
+    ]
+   ]
+  },
+  {
+   "name": "fr-table-hauy-physique-13",
+   "set": "wikisource",
+   "role": "table",
+   "route": "pipeline",
+   "sha256": "de8ffa974976e53a07f21d8289812ed676c8f38b1c96d40462abd07fbd35b86f",
+   "size": [
+    1280,
+    2234
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/R.-J._Ha%C3%BCy_-_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_physique_-_1803_-_Vol_1.djvu/page13-1280px-R.-J._Ha%C3%BCy_-_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_physique_-_1803_-_Vol_1.djvu.jpg?20151108133149",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/R.-J._Ha%C3%BCy_-_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_physique_-_1803_-_Vol_1.djvu/page13-1280px-R.-J._Ha%C3%BCy_-_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_physique_-_1803_-_Vol_1.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 24,
+   "tables": [
+    [
+     483,
+     782,
+     1176,
+     966
+    ]
+   ]
+  },
+  {
+   "name": "en-2col-eb1911-v04-246",
+   "set": "wikisource",
+   "role": "two_column",
+   "route": "pipeline",
+   "sha256": "0a45ad3aa1b3585c70acb42f17b3c51bd3f507858936da5ece15e2ab06295ef3",
+   "size": [
+    1920,
+    2662
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/EB1911_-_Volume_04.djvu/page246-1920px-EB1911_-_Volume_04.djvu.jpg?20100806111840",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/EB1911_-_Volume_04.djvu/page246-1920px-EB1911_-_Volume_04.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 618,
+   "tables": []
+  },
+  {
+   "name": "en-prose-constitution-81",
+   "set": "wikisource",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "56a70bc88b80113340f92598329a816a46f584a627cc9e1343c9858de09e9a6d",
+   "size": [
+    1280,
+    2077
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/The_English_Constitution_%281894%29.djvu/page81-1280px-The_English_Constitution_%281894%29.djvu.jpg?20080713125819",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/The_English_Constitution_%281894%29.djvu/page81-1280px-The_English_Constitution_%281894%29.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 160,
+   "tables": []
+  },
+  {
+   "name": "en-nature-1836-12",
+   "set": "wikisource",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "3a42ca64c11aae2d5da3dd7464c4a2e49b82c0f4cbb2b0972a32901e83c09fed",
+   "size": [
+    1920,
+    3176
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Nature_%281836%29.djvu/page12-1920px-Nature_%281836%29.djvu.jpg?20090630030230",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Nature_%281836%29.djvu/page12-1920px-Nature_%281836%29.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 177,
+   "tables": []
+  },
+  {
+   "name": "en-catalogue-library-11",
+   "set": "wikisource",
+   "role": "table",
+   "route": "boxes",
+   "sha256": "26c0cd8e114545f2dee8ef908c6b6cfcb6b337b373df8bfce1047c3eb4249c19",
+   "size": [
+    1920,
+    3256
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Catalogue_of_books_suitable_for_a_popular_library.djvu/page11-1920px-Catalogue_of_books_suitable_for_a_popular_library.djvu.jpg?20081213203225",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Catalogue_of_books_suitable_for_a_popular_library.djvu/page11-1920px-Catalogue_of_books_suitable_for_a_popular_library.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 1000,
+   "tables": []
+  },
+  {
+   "name": "de-table-rgbl-1867-403",
+   "set": "wikisource",
+   "role": "table",
+   "route": "boxes",
+   "sha256": "ecf3f575a3589ae62e28aadd2dd5d7914e40a5c3c8e1c2287e3240918da60f42",
+   "size": [
+    1920,
+    2654
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Reichsgesetzblatt_%28Austria%29_1867_0403.jpg/1920px-Reichsgesetzblatt_%28Austria%29_1867_0403.jpg?20070729221105",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Reichsgesetzblatt_%28Austria%29_1867_0403.jpg/1920px-Reichsgesetzblatt_%28Austria%29_1867_0403.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 343,
+   "tables": [
+    [
+     128,
+     639,
+     1582,
+     1568
+    ]
+   ]
+  },
+  {
+   "name": "fr-old-tachard-siam-102",
+   "set": "wikisource",
+   "role": "table",
+   "route": "boxes",
+   "sha256": "41d697a43ebda3989b485acaeffdfa5152a08db493a88977d5af1b3e1bc64c34",
+   "size": [
+    1920,
+    2438
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tachard_-_Voyage_de_Siam%2C_des_P%C3%A8res_j%C3%A9suites%2C_1686.djvu/page102-1920px-Tachard_-_Voyage_de_Siam%2C_des_P%C3%A8res_j%C3%A9suites%2C_1686.djvu.jpg?20240709104628",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tachard_-_Voyage_de_Siam%2C_des_P%C3%A8res_j%C3%A9suites%2C_1686.djvu/page102-1920px-Tachard_-_Voyage_de_Siam%2C_des_P%C3%A8res_j%C3%A9suites%2C_1686.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 172,
+   "tables": [
+    [
+     703,
+     1100,
+     1680,
+     2045
+    ]
+   ]
+  },
+  {
+   "name": "de-2col-gartenlaube-1866-023",
+   "set": "wikisource",
+   "role": "two_column",
+   "route": "boxes",
+   "sha256": "b1b8ee568e73c3801a06d517b02afabc727019d493455a8de7abfa58db095274",
+   "size": [
+    3104,
+    4672
+   ],
+   "urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/78/Die_Gartenlaube_%281866%29_023.jpg?20110320102422",
+    "https://upload.wikimedia.org/wikipedia/commons/7/78/Die_Gartenlaube_%281866%29_023.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 1000,
+   "tables": []
+  },
+  {
+   "name": "de-2col-gartenlaube-1866-007",
+   "set": "wikisource",
+   "role": "two_column",
+   "route": "boxes",
+   "sha256": "668170b851ec25ee4ca682858a1c6fee47071105ce486da7bf16c2a12a70dd7f",
+   "size": [
+    3104,
+    4672
+   ],
+   "urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/a1/Die_Gartenlaube_%281866%29_007.jpg?20110320101230",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a1/Die_Gartenlaube_%281866%29_007.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 1000,
+   "tables": []
+  },
+  {
+   "name": "de-2col-gartenlaube-1866-044",
+   "set": "wikisource",
+   "role": "two_column",
+   "route": "boxes",
+   "sha256": "cbb7c8cbf2674ff40b858dea6b1111291693cf8fc0aa1f1ed4593340dbbf8cf7",
+   "size": [
+    3104,
+    4672
+   ],
+   "urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/11/Die_Gartenlaube_%281866%29_044.jpg?20110320103852",
+    "https://upload.wikimedia.org/wikipedia/commons/1/11/Die_Gartenlaube_%281866%29_044.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 1000,
+   "tables": []
+  },
+  {
+   "name": "de-2col-meyers-b13-103",
+   "set": "wikisource",
+   "role": "two_column",
+   "route": "boxes",
+   "sha256": "65adda61b339c48c5b8992e63ac3069bf0deae467fcfa07518a39fb33e080dad",
+   "size": [
+    800,
+    1275
+   ],
+   "urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/5/59/Meyers_b13_s0103.jpg?20060828190923",
+    "https://upload.wikimedia.org/wikipedia/commons/5/59/Meyers_b13_s0103.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 876,
+   "tables": []
+  },
+  {
+   "name": "de-2col-amz-1823-2",
+   "set": "wikisource",
+   "role": "two_column",
+   "route": "boxes",
+   "sha256": "c09d69b8f14086f11ce643debdea8ec4c2e9aeb72c5def5869f5d6a724b1d358",
+   "size": [
+    960,
+    1204
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/ALLGEMEINE_MUSIKALISCHE_ZEITUNG-92-94%2C97-98%2C159%2C168-169.pdf/page2-960px-ALLGEMEINE_MUSIKALISCHE_ZEITUNG-92-94%2C97-98%2C159%2C168-169.pdf.jpg?20110505080325",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/ALLGEMEINE_MUSIKALISCHE_ZEITUNG-92-94%2C97-98%2C159%2C168-169.pdf/page2-960px-ALLGEMEINE_MUSIKALISCHE_ZEITUNG-92-94%2C97-98%2C159%2C168-169.pdf.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 671,
+   "tables": []
+  },
+  {
+   "name": "simple_form",
+   "set": "frozen",
+   "role": "form",
+   "route": "pipeline",
+   "sha256": "3d986ec0d131e4e429127627929e12fd4845313f43849c26bb3d1231c3b038dc",
+   "size": [
+    452,
+    317
+   ],
+   "expected_regions": 21,
+   "tables": null
+  },
+  {
+   "name": "commons_example_receipt",
+   "set": "frozen",
+   "role": "receipt",
+   "route": "pipeline",
+   "sha256": "0b9d3b590e617f331d17cf4a622f2088693ad58ac4654a9e297afc0d8881840f",
+   "size": [
+    500,
+    650
+   ],
+   "expected_regions": 65,
+   "tables": null
+  },
+  {
+   "name": "receipt_historical",
+   "set": "frozen",
+   "role": "receipt",
+   "route": "pipeline",
+   "sha256": "ee74bdb8c9c4d5f9e8d66b128041c03bcaa3acf8194448a8e0157f9478ad3d97",
+   "size": [
+    768,
+    1552
+   ],
+   "expected_regions": 123,
+   "tables": null
+  },
+  {
+   "name": "field_report",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "b6c6105ebab4aac398502a374baaf981afdf31d63fe540806548fe71fdbf07ec",
+   "size": [
+    512,
+    512
+   ],
+   "expected_regions": 91,
+   "tables": null
+  },
+  {
+   "name": "invoice_grid",
+   "set": "frozen",
+   "role": "invoice",
+   "route": "pipeline",
+   "sha256": "dd2b177b58df62a9b6534327373afff009a778a39bb18f5d49379442f715fc66",
+   "size": [
+    512,
+    512
+   ],
+   "expected_regions": 44,
+   "tables": null
+  },
+  {
+   "name": "accented_dispatch",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "21e6195dc3146d1e021bd2863f2e7833c36fbf60153bbb089172b25e94661a97",
+   "size": [
+    512,
+    512
+   ],
+   "expected_regions": 64,
+   "tables": null
+  },
+  {
+   "name": "columns",
+   "set": "frozen",
+   "role": "two_column",
+   "route": "pipeline",
+   "sha256": "cb1ed70cf2b85ebf17a475fd26d18b8af02b16d63e00b8ce0b5e58ddffdc1848",
+   "size": [
+    512,
+    512
+   ],
+   "expected_regions": 35,
+   "tables": null
+  },
+  {
+   "name": "structure",
+   "set": "frozen",
+   "role": "table",
+   "route": "pipeline",
+   "sha256": "80a3c11b6cee88cde27a6f676f90d8e69d499d3aec5c2cdaf2c49f53df0ec35b",
+   "size": [
+    512,
+    512
+   ],
+   "expected_regions": 17,
+   "tables": null
+  },
+  {
+   "name": "synth_00_blur",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "56fb015a86d6b10f5efd21fe1cf8d19a6c091d31ef0dd6b01681dab49fdbcae9",
+   "size": [
+    626,
+    188
+   ],
+   "expected_regions": 23,
+   "tables": null
+  },
+  {
+   "name": "synth_00_clean",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "e39c6bd93eaa7de38060742af78d50d0258ad0834a7e7a5edb9636ab56702ea0",
+   "size": [
+    572,
+    188
+   ],
+   "expected_regions": 23,
+   "tables": null
+  },
+  {
+   "name": "synth_00_lowdpi",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "35814b64b2ae97fadf0d2c3f5d3bbf81fb45693ad3d1d25bc2e780c1a4706f4d",
+   "size": [
+    616,
+    149
+   ],
+   "expected_regions": 24,
+   "tables": null
+  },
+  {
+   "name": "synth_00_noise",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "5d0189d2a17a40b585d6c24bb3b5aa333017792dccaf27be8c064ad71452217d",
+   "size": [
+    617,
+    188
+   ],
+   "expected_regions": 22,
+   "tables": null
+  },
+  {
+   "name": "synth_00_skew",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "9297f067ac03032faff081e68c1e01ef8cef120fc4982e6237adec3be178c6dd",
+   "size": [
+    578,
+    204
+   ],
+   "expected_regions": 23,
+   "tables": null
+  },
+  {
+   "name": "synth_01_blur",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "76317ae104be49da0f1840657bc06a4cf2801e9f1d4bd1d36453e256c3ed54ce",
+   "size": [
+    751,
+    188
+   ],
+   "expected_regions": 23,
+   "tables": null
+  },
+  {
+   "name": "synth_01_clean",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "12c9a3f5eeae926675a6b3e8744a2acd65fe93be815837387ec3664be7dc4667",
+   "size": [
+    766,
+    188
+   ],
+   "expected_regions": 24,
+   "tables": null
+  },
+  {
+   "name": "synth_01_lowdpi",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "c6505839dde0d7f7125568564093cc1f644a641f3e0eef01cd864754f9533bd0",
+   "size": [
+    546,
+    149
+   ],
+   "expected_regions": 24,
+   "tables": null
+  },
+  {
+   "name": "synth_01_noise",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "d271a56da02652ff259cbea62ac7d90460224067a233d03e0cbf643e7eb0a532",
+   "size": [
+    957,
+    188
+   ],
+   "expected_regions": 26,
+   "tables": null
+  },
+  {
+   "name": "synth_01_skew",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "61d188aeebe24a67f3881f95c7863bf53f110981ecbbb612a2b96b8ba5de3062",
+   "size": [
+    772,
+    208
+   ],
+   "expected_regions": 24,
+   "tables": null
+  },
+  {
+   "name": "synth_02_blur",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "07b245d495eff02b9d2e641b2752952c6406a5069919028ee825a174ab79ba64",
+   "size": [
+    940,
+    188
+   ],
+   "expected_regions": 20,
+   "tables": null
+  },
+  {
+   "name": "synth_02_clean",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "1f51d28c3d16c2aa4a718e69b9f5f24cbbb8c399698462b69f2caa3ff4dfce61",
+   "size": [
+    715,
+    188
+   ],
+   "expected_regions": 19,
+   "tables": null
+  },
+  {
+   "name": "synth_02_lowdpi",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "e4b2c4672e2c8d89b4dec25fe6d6c0c96d06a6309210c25f6efe082d60d942ad",
+   "size": [
+    548,
+    149
+   ],
+   "expected_regions": 19,
+   "tables": null
+  },
+  {
+   "name": "synth_02_noise",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "3ec48fde68142dd92634c2e3a6d50f83626de1ae606ae37e127683966989bea9",
+   "size": [
+    638,
+    188
+   ],
+   "expected_regions": 25,
+   "tables": null
+  },
+  {
+   "name": "synth_02_skew",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "8dc340cec8bc8a06557ddba8bc7e7d56309fcd261978cecfe00c1412f84bba90",
+   "size": [
+    721,
+    208
+   ],
+   "expected_regions": 19,
+   "tables": null
+  },
+  {
+   "name": "synth_03_blur",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "71b6dccc6d3aa7f0b3aaba0b536ad6a80d3c38b2df039ec4a08ac0a8b12101cb",
+   "size": [
+    503,
+    188
+   ],
+   "expected_regions": 20,
+   "tables": null
+  },
+  {
+   "name": "synth_03_clean",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "70681997969f2eb6e23aea779d19b1a3fd2b700bc8aca0bab6bb449db82051c2",
+   "size": [
+    702,
+    188
+   ],
+   "expected_regions": 21,
+   "tables": null
+  },
+  {
+   "name": "synth_03_lowdpi",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "44f42901463639350b9202d37ea397ce0e78ea2b1e7ca8c1a863a925d6817f13",
+   "size": [
+    424,
+    149
+   ],
+   "expected_regions": 20,
+   "tables": null
+  },
+  {
+   "name": "synth_03_noise",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "3096cba2fe7930f8b79ce7159c9dd62a8bae3d9fd0a3ba6ea476c9cef9786599",
+   "size": [
+    549,
+    188
+   ],
+   "expected_regions": 24,
+   "tables": null
+  },
+  {
+   "name": "synth_03_skew",
+   "set": "frozen",
+   "role": "single_column",
+   "route": "pipeline",
+   "sha256": "b849e0b9cc68c6783509b9dbe938a26fe35889dd56f319fd5d5addc80f113c84",
+   "size": [
+    708,
+    208
+   ],
+   "expected_regions": 21,
+   "tables": null
+  },
+  {
+   "name": "commons_test_ocr_document",
+   "set": "frozen",
+   "role": "two_column",
+   "route": "pipeline",
+   "sha256": "92d117d352ed2ebe86efc72e661407761f2747bf44fe7a292facd8d75735e4be",
+   "size": [
+    1920,
+    2485
+   ],
+   "expected_regions": 306,
+   "tables": null
+  },
+  {
+   "name": "en-report-amtrak-23",
+   "set": "wikisource",
+   "role": "table",
+   "route": "pipeline",
+   "sha256": "0cdddf9600147df5ec88840dc9d8a33a2e470f27b69ae03727cfbe189ad38c13",
+   "size": [
+    1920,
+    2484
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Derailment_of_Amtrak_Passenger_Train_188_Philadelphia%2C_Pennsylvania_May_12%2C_2015.djvu/page23-1920px-Derailment_of_Amtrak_Passenger_Train_188_Philadelphia%2C_Pennsylvania_May_12%2C_2015.djvu.jpg?20171220205200",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Derailment_of_Amtrak_Passenger_Train_188_Philadelphia%2C_Pennsylvania_May_12%2C_2015.djvu/page23-1920px-Derailment_of_Amtrak_Passenger_Train_188_Philadelphia%2C_Pennsylvania_May_12%2C_2015.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 464,
+   "tables": [
+    [
+     227,
+     1361,
+     1565,
+     1842
+    ]
+   ]
+  },
+  {
+   "name": "en-table-climatic-26",
+   "set": "wikisource",
+   "role": "table",
+   "route": "pipeline",
+   "sha256": "1e72426a797315540ad1b06f52eaac948fe109c80301738b5c69aa114bda3635",
+   "size": [
+    1280,
+    2047
+   ],
+   "urls": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Climatic_Cycles_and_Tree-Growth_-_1919.djvu/page26-1280px-Climatic_Cycles_and_Tree-Growth_-_1919.djvu.jpg?20100213051223",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Climatic_Cycles_and_Tree-Growth_-_1919.djvu/page26-1280px-Climatic_Cycles_and_Tree-Growth_-_1919.djvu.jpg"
+   ],
+   "licence": "Public domain",
+   "expected_regions": 508,
+   "tables": [
+    [
+     195,
+     407,
+     1205,
+     690
+    ]
+   ]
+  }
+ ]
+}

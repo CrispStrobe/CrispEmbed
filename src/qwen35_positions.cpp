@@ -1,4 +1,5 @@
 #include "qwen35_positions.h"
+#include "qwen35_image_bounds.h"
 #include "core/env_gate.h"
 #include <algorithm>
 #include <utility>
@@ -57,8 +58,9 @@ bool image_positions(const std::vector<int> & modalities, const std::vector<int>
 
 bool cached_positions(int cache_tokens, int tokens, int rope_delta, std::vector<float> & axes) {
     axes.clear();
-    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || cache_tokens < 1 || cache_tokens > 4096 || tokens < 1 ||
-        tokens > 4096 - cache_tokens || rope_delta < -4096 || rope_delta > 4096 || cache_tokens + rope_delta < 0)
+    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || cache_tokens < 1 || cache_tokens > kv_token_limit || tokens < 1 ||
+        tokens > kv_token_limit - cache_tokens || rope_delta < -4096 || rope_delta > 4096 ||
+        cache_tokens + rope_delta < 0)
         return false;
     axes.resize(3 * size_t(tokens));
     for (int axis = 0; axis < 3; ++axis)

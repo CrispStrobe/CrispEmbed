@@ -1,0 +1,23 @@
+{
+ "ovisocr3-f16": {
+  "code": 0,
+  "seconds": 195.86,
+  "output_length": 50,
+  "raw_exact": true,
+  "fox_exact": true,
+  "token_id_fallback": false,
+  "has_digits": true,
+  "sample": "tests/regression/images/fox.png",
+  "revision": "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c",
+  "storage": {
+   "F16": 239,
+   "F32": 234
+  },
+  "selected": {
+   "l.embed_tokens.weight": "F16"
+  },
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ }
+}

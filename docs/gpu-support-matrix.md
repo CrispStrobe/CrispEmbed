@@ -1,5 +1,9 @@
 # GPU support matrix (every engine, Metal and CUDA)
 
+The Granite and InternVL2.5 GPU measurements below predate the
+[December CPU and registry changes](ocr-portfolio-status.md#published-precision-variants).
+Use the legacy aliases for comparisons. GPU parity on the new files remains open.
+
 Branch `feat/metal-audit`, audit started 2026-11-01 on an Apple M1 (16 GiB,
 8-core GPU). This is the inventory step: every cell below was read from `src/`
 and from committed receipts **before** any new run. Rows that this audit later

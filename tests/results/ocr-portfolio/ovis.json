@@ -1,0 +1,80 @@
+{
+ "ovisocr2-f16": {
+  "code": 0,
+  "seconds": 109.49,
+  "output_length": 50,
+  "raw_exact": true,
+  "fox_exact": true,
+  "token_id_fallback": false,
+  "has_digits": true,
+  "sample": "tests/regression/images/fox.png",
+  "revision": "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c",
+  "storage": {
+   "F16": 239,
+   "F32": 234
+  },
+  "selected": {
+   "l.embed_tokens.weight": "F16"
+  },
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "ovisocr3-f16": {
+  "code": 1,
+  "seconds": 2.98,
+  "blocked": "missing EOS proof",
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "firered-ocr": {
+  "code": 0,
+  "seconds": 42.4,
+  "output_length": 48,
+  "raw_exact": false,
+  "fox_exact": false,
+  "token_id_fallback": true,
+  "has_digits": false,
+  "sample": "tests/regression/images/fox.png",
+  "revision": "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c",
+  "storage": {
+   "Q8_0": 294,
+   "F32": 322,
+   "F16": 9
+  },
+  "selected": {
+   "llm.embed.weight": "Q8_0",
+   "v.patch_embed.weight": "F16"
+  },
+  "blocked": "raw IDs",
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "firered-ocr-q4k": {
+  "code": 0,
+  "seconds": 37.52,
+  "output_length": 48,
+  "raw_exact": false,
+  "fox_exact": false,
+  "token_id_fallback": true,
+  "has_digits": false,
+  "sample": "tests/regression/images/fox.png",
+  "revision": "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c",
+  "storage": {
+   "Q8_0": 98,
+   "F32": 322,
+   "Q4_K": 196,
+   "F16": 9
+  },
+  "selected": {
+   "llm.embed.weight": "Q8_0",
+   "v.patch_embed.weight": "F16"
+  },
+  "blocked": "raw IDs",
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ }
+}

@@ -339,7 +339,7 @@ def main(argv=None):
 
         args.output.parent.mkdir(parents=True, exist_ok=True)
         writer = gguf.GGUFWriter(str(args.output), "internvl2_ref")
-        writer.add_string("general.name", "internvl2_1b_upstream_reference")
+        writer.add_string("general.name", MODEL_REPO.split("/")[-1].lower().replace("-", "_") + "_upstream_reference")
         writer.add_string("internvl2.reference.model", MODEL_REPO)
         writer.add_string("internvl2.reference.revision", MODEL_REVISION)
         writer.add_string("internvl2.reference.weights_sha256", weights_sha)

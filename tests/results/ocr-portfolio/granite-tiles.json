@@ -1,0 +1,122 @@
+{
+ "commit": "d10d930ffe1f450f53a231050d1af0ca4e38e883",
+ "source": "bf66a8244401a8e26d2ff429aa82df8550a289e5",
+ "processor": "LlavaNextImageProcessorFast",
+ "torch": "2.11.0+cpu",
+ "torchvision": "0.26.0+cpu",
+ "transformers": "4.57.6",
+ "pages": {
+  "de_prose.png": {
+   "sha256": "4ab20c4c8f0586136c38254cfcbf909912a198314bf30708ab220df7925e8022",
+   "tiles": 10,
+   "elements": 4423680,
+   "tensor_sha256": "e69fd5643c8dab1a7a972db71a3b07c14c6207c5e4f6c2efa5852d32dfde7e6e",
+   "pillow": {
+    "different": 357,
+    "max_abs": 0.00784314051270485,
+    "tensor_sha256": "83ba97715fd598941d67dfc7971dcebaf1b386b5896f57e63dd892f0294247f6"
+   },
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "tensor_sha256": "e69fd5643c8dab1a7a972db71a3b07c14c6207c5e4f6c2efa5852d32dfde7e6e"
+   }
+  },
+  "en_prose.png": {
+   "sha256": "928f721645a0057b65a35d5a3e07cc90ebc80917811edfebad1428a98423c9a0",
+   "tiles": 10,
+   "elements": 4423680,
+   "tensor_sha256": "2539e8d86bc62c3ca45af4ea0f47e257a7a95e5a1782193447093293404d9259",
+   "pillow": {
+    "different": 462,
+    "max_abs": 0.007843166589736938,
+    "tensor_sha256": "af92f9722b0a8390487e6e4cb82d4f18d0fdf78d36f3d589562b0682a70dcf98"
+   },
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "tensor_sha256": "2539e8d86bc62c3ca45af4ea0f47e257a7a95e5a1782193447093293404d9259"
+   }
+  },
+  "real_de-antiqua-kafka-schloss-211.jpg": {
+   "sha256": "4758ee30dc4d6fa9766e05c81efbbc57a490f4ba0b11b8fa875ba67dfcbad593",
+   "tiles": 9,
+   "elements": 3981312,
+   "tensor_sha256": "8e05ca596f83793d450b9d5d8434661d0fb092c3b8fbe123dbcdfdb7802f4c83",
+   "pillow": {
+    "different": 3657,
+    "max_abs": 0.007843166589736938,
+    "tensor_sha256": "e3af1779c78e2d576cb1b94be5a4f15c22d2b880d591898ebb63006559b3fa45"
+   },
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "tensor_sha256": "8e05ca596f83793d450b9d5d8434661d0fb092c3b8fbe123dbcdfdb7802f4c83"
+   }
+  },
+  "real_de-degraded-freiligrath-46.jpg": {
+   "sha256": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+   "tiles": 10,
+   "elements": 4423680,
+   "tensor_sha256": "18b6496249119181841b396e256d058b05398f40deaeeb75da35ec39e6525434",
+   "pillow": {
+    "different": 9090,
+    "max_abs": 0.0156862735748291,
+    "tensor_sha256": "48a26849b94e447e2a7c508e6e4ad435ce51492c5acfe8d19235e6f59882f6fb"
+   },
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "tensor_sha256": "18b6496249119181841b396e256d058b05398f40deaeeb75da35ec39e6525434"
+   }
+  },
+  "real_en-form-economic-journal-67.jpg": {
+   "sha256": "4d6e0d71fe7efdbce4947ccadc4dac2b15743026ea3bac9d84a45ef959a7051a",
+   "tiles": 9,
+   "elements": 3981312,
+   "tensor_sha256": "3b5c7533b241910403be8d47a01b058b20494d4b25e7735f9d4d745492e546e2",
+   "pillow": {
+    "different": 834,
+    "max_abs": 0.007843166589736938,
+    "tensor_sha256": "0e89a267521ab903753eb76f935634424f4b016e9a4cd63575daf8cb7f861829"
+   },
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "tensor_sha256": "3b5c7533b241910403be8d47a01b058b20494d4b25e7735f9d4d745492e546e2"
+   }
+  },
+  "table.png": {
+   "sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+   "tiles": 10,
+   "elements": 4423680,
+   "tensor_sha256": "8208174856b6ecd084eea824f740b9d14f1aa055c9c1c6fe1ec938427aa6a13e",
+   "pillow": {
+    "different": 192,
+    "max_abs": 0.007843151688575745,
+    "tensor_sha256": "49c8ed009c325a46d5ea527b9e1638cf9ee70deb16e5327a4c4d2e74444373fb"
+   },
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "tensor_sha256": "8208174856b6ecd084eea824f740b9d14f1aa055c9c1c6fe1ec938427aa6a13e"
+   }
+  },
+  "fox.png": {
+   "sha256": "d139a96e514217e63970cea943e93b82a02521108ce2a2367069a14d57c87f39",
+   "tiles": 4,
+   "elements": 1769472,
+   "tensor_sha256": "119ffde594ab06ef50de4ef6f1a8eed5e303e9f885be0b9bd5a619f66318fc39",
+   "pillow": {
+    "different": 489,
+    "max_abs": 0.007843151688575745,
+    "tensor_sha256": "f3c8584599ca9b37ecff91d97882d6869e570bf0d9bbad08b97c0a00b2de281d"
+   },
+   "torch": {
+    "different": 0,
+    "max_abs": 0.0,
+    "tensor_sha256": "119ffde594ab06ef50de4ef6f1a8eed5e303e9f885be0b9bd5a619f66318fc39"
+   }
+  }
+ }
+}

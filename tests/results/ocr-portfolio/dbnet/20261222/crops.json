@@ -1,0 +1,2606 @@
+{
+ "schema": "det01-crops-v1",
+ "source": {
+  "run": 50840120932,
+  "artifact": 17455562108,
+  "artifact_sha256": "927197e957b6f79c63bca63a52c844e493c7b870a0877f2d4cfd3ed63f8cbb78",
+  "artifact_expires": "2027-01-04T16:10:00Z",
+  "commit": "71754dffa2ae9e872abcf5c5de12311698574b4e",
+  "script": "tools/ci-heavy/dbnet_resolution.py",
+  "build_mode": "portable",
+  "detector": "980de5fa2523c5b8257fca82f51a5b5de13c9716",
+  "recognizer": "6336865663c9068c3dae952dd514f30fd76d99b1"
+ },
+ "rect": "x0,y0,x1,y1 half-open source pixels, 2 px padding as in src/ocr_pipeline.cpp; rgb_sha256 is over the row-major RGB crop",
+ "note": "gold rects come from labels only. detected rects use coordinates rounded in the log, so each edge may differ from the runtime crop by one pixel. The CLI pipeline crops its cleaned page, not this image.",
+ "pages": {
+  "simple_form": {
+   "gold": [
+    {
+     "id": 0,
+     "line": 0,
+     "text": "Input",
+     "occluded": false,
+     "rect": [2, 4, 20, 14],
+     "rgb_sha256": "bc05a8808f49af03981c16c99e0bc8401789c457b7aec4c9bd98f2eb7fce99a5"
+    },
+    {
+     "id": 1,
+     "line": 1,
+     "text": "Texte",
+     "occluded": false,
+     "rect": [6, 18, 28, 27],
+     "rgb_sha256": "d541ef948a0689f60ef4eab39a847c68adae7fad09aa63def2476c608c556747"
+    },
+    {
+     "id": 2,
+     "line": 2,
+     "text": "Number",
+     "occluded": false,
+     "rect": [6, 36, 36, 45],
+     "rgb_sha256": "3d1f7df1cd7019b7c9918eb7ee0724be75f79de29c9823220e8e8ca60f2605b8"
+    },
+    {
+     "id": 3,
+     "line": 3,
+     "text": "Date",
+     "occluded": false,
+     "rect": [6, 57, 24, 66],
+     "rgb_sha256": "92bb209430edfe3c11c7c257da8c34c5a63e4e41586a4dbc4ea1286582fbe956"
+    },
+    {
+     "id": 4,
+     "line": 4,
+     "text": "Password",
+     "occluded": false,
+     "rect": [6, 78, 44, 87],
+     "rgb_sha256": "f40fccf52d01b3d4ed905e34ab112133d0ec119430d42519facc5dbbe047d6a7"
+    },
+    {
+     "id": 5,
+     "line": 5,
+     "text": "a",
+     "occluded": false,
+     "rect": [6, 100, 13, 108],
+     "rgb_sha256": "a3431612e0c73501b9659798ddb60dc482158536bf7dfd9d5057158d44da3182"
+    },
+    {
+     "id": 6,
+     "line": 5,
+     "text": "label",
+     "occluded": false,
+     "rect": [11, 99, 31, 108],
+     "rgb_sha256": "e1e9772191b37d4f279f18985de2214ee64213f26f39317c36155e19c718aa51"
+    },
+    {
+     "id": 7,
+     "line": 6,
+     "text": "ANOTHER",
+     "occluded": false,
+     "rect": [48, 99, 89, 109],
+     "rgb_sha256": "093c4569aeb25c40c6b6bdd9c27d346a1e70370513143792d2347863fff55808"
+    },
+    {
+     "id": 8,
+     "line": 6,
+     "text": "LABEL",
+     "occluded": false,
+     "rect": [88, 99, 116, 109],
+     "rgb_sha256": "680bf8e637dac90d34cbf93a4f6f8639f6c325be5f2314ebf17c9f0aa0d07dd4"
+    },
+    {
+     "id": 9,
+     "line": 7,
+     "text": "Yet",
+     "occluded": false,
+     "rect": [120, 99, 134, 108],
+     "rgb_sha256": "92ba2e6f4f9c56f7c5b0a4f237a6a3e8bf7ea71c080808d38c5d072e3692944e"
+    },
+    {
+     "id": 10,
+     "line": 7,
+     "text": "another",
+     "occluded": false,
+     "rect": [132, 99, 158, 108],
+     "rgb_sha256": "e1e5a144c189b20a51936ff1f527894dca0a0392f00e01fb1f999996f7560f86"
+    },
+    {
+     "id": 11,
+     "line": 7,
+     "text": "label",
+     "occluded": false,
+     "rect": [156, 99, 173, 108],
+     "rgb_sha256": "108f8da2de4f0f69ede71c2398e3ccd53be4e5f9630526d179398ea2e5699b3c"
+    },
+    {
+     "id": 12,
+     "line": 8,
+     "text": "combo",
+     "occluded": false,
+     "rect": [2, 118, 25, 127],
+     "rgb_sha256": "4a91527478e2d70e195dc40aa69b126da8ec5a93f29a916d1d23448a3aa94313"
+    },
+    {
+     "id": 13,
+     "line": 8,
+     "text": "suggest",
+     "occluded": false,
+     "rect": [23, 118, 50, 128],
+     "rgb_sha256": "542a33cd26d0f82d0802f32e223bd32cb5641da5b0dd222d6e9de67bc2862981"
+    },
+    {
+     "id": 14,
+     "line": 9,
+     "text": "F",
+     "occluded": false,
+     "rect": [7, 130, 16, 140],
+     "rgb_sha256": "0ed628ccd1f9c86077c6fe7f62343425c023807c5a7663b072611c9e0ea46c5e"
+    },
+    {
+     "id": 15,
+     "line": 10,
+     "text": "Finland",
+     "occluded": false,
+     "rect": [8, 142, 36, 152],
+     "rgb_sha256": "f2176f611880b76461612fec1c4fc6d4055a453bd97bba158af4bbf2ddc512f4"
+    },
+    {
+     "id": 16,
+     "line": 11,
+     "text": "France",
+     "occluded": false,
+     "rect": [8, 156, 35, 166],
+     "rgb_sha256": "40ed076b367a12e890f004717f36099921e651d800871b0b0d91f124551b24b9"
+    },
+    {
+     "id": 17,
+     "line": 12,
+     "text": "checkbox1",
+     "occluded": true,
+     "rect": [16, 169, 57, 176],
+     "rgb_sha256": "272d93b55787f5328ff5b4d235fd276f702ab4e5026d2ec7d508d94b3cbccca6"
+    },
+    {
+     "id": 18,
+     "line": 13,
+     "text": "checkbox2",
+     "occluded": false,
+     "rect": [17, 181, 56, 191],
+     "rgb_sha256": "a99c7f65eed27cd44fe037190044ff9c53c02906ae3d6957a908dff9d0c3d4b7"
+    },
+    {
+     "id": 19,
+     "line": 14,
+     "text": "checkbox3",
+     "occluded": false,
+     "rect": [17, 196, 56, 206],
+     "rgb_sha256": "0cdef76818114e9b2d5e0ba2639da2b98bb44f42b1f526247375358f3b2dc6d1"
+    },
+    {
+     "id": 20,
+     "line": 15,
+     "text": "Code/labelle",
+     "occluded": false,
+     "rect": [2, 213, 41, 223],
+     "rgb_sha256": "a0479e28748375cbf7c428bc716a488fdc5293e157ce8f8e7dfe59b29243e868"
+    },
+    {
+     "id": 21,
+     "line": 16,
+     "text": "code-lib",
+     "occluded": false,
+     "rect": [6, 227, 36, 237],
+     "rgb_sha256": "7a567356b85a1ba0cf78cb80a313c22fa4d615ec407ff7ddebcf17ae7e56602d"
+    },
+    {
+     "id": 22,
+     "line": 17,
+     "text": "code",
+     "occluded": false,
+     "rect": [6, 246, 26, 255],
+     "rgb_sha256": "0fde3461ae422599c9b071c4ee15d4713813cac27f108aa7ee1aeb8044e54f3b"
+    },
+    {
+     "id": 23,
+     "line": 18,
+     "text": "Button",
+     "occluded": false,
+     "rect": [2, 279, 25, 289],
+     "rgb_sha256": "e3c4bf1fad342d765583167fa9489a301b142c87af0b92e42f57798500c7c42f"
+    },
+    {
+     "id": 24,
+     "line": 19,
+     "text": "Rechercher",
+     "occluded": false,
+     "rect": [37, 291, 80, 302],
+     "rgb_sha256": "a23a07c2d80e4d4a8ff470a4838b409e204a5e73439653a6d5c10b677df8004b"
+    },
+    {
+     "id": 25,
+     "line": 20,
+     "text": "Disable",
+     "occluded": false,
+     "rect": [95, 291, 124, 302],
+     "rgb_sha256": "1d13942a4eecc544d7e2e8cec20e76681953cd9c9ff81a84492bc28096b1fd49"
+    },
+    {
+     "id": 26,
+     "line": 20,
+     "text": "button",
+     "occluded": false,
+     "rect": [121, 291, 148, 302],
+     "rgb_sha256": "20a92b524187b3b5be11ea2c172098f1f83c2140982c7f764361dcbe9895e2a0"
+    },
+    {
+     "id": 27,
+     "line": 21,
+     "text": "TEXTAREA",
+     "occluded": false,
+     "rect": [237, 3, 273, 13],
+     "rgb_sha256": "d7f05c8a4d1d18038124cb5539c43f00b4084345ebf61c879e3b150ee8c81484"
+    },
+    {
+     "id": 28,
+     "line": 22,
+     "text": "Texte",
+     "occluded": false,
+     "rect": [240, 18, 262, 27],
+     "rgb_sha256": "0d91dcedb7299c71fa207290e0df7c7388d7e911462d494ac208673bc07b98a2"
+    },
+    {
+     "id": 29,
+     "line": 23,
+     "text": "Radio",
+     "occluded": false,
+     "rect": [236, 105, 257, 115],
+     "rgb_sha256": "833daeb10adf4eaadab65004468589e42d0fd510f52995d3b331a122e9594c75"
+    },
+    {
+     "id": 30,
+     "line": 24,
+     "text": "Drag",
+     "occluded": false,
+     "rect": [252, 116, 272, 129],
+     "rgb_sha256": "c49a883aeae3f8957f76087698f3d66b452ab0682460d9937fde15bbb0150447"
+    },
+    {
+     "id": 31,
+     "line": 24,
+     "text": "and",
+     "occluded": false,
+     "rect": [271, 116, 287, 127],
+     "rgb_sha256": "cebc42bd35b7bc2c6753bc024994e3baaec7385ca57e3784bdb6fe1ac9374899"
+    },
+    {
+     "id": 32,
+     "line": 24,
+     "text": "drop",
+     "occluded": false,
+     "rect": [286, 116, 305, 128],
+     "rgb_sha256": "bd2db5e639901d6b9c68b8e9f66173121d661d96261e227448c220a555982c48"
+    },
+    {
+     "id": 33,
+     "line": 24,
+     "text": "frames",
+     "occluded": false,
+     "rect": [303, 116, 330, 127],
+     "rgb_sha256": "160029516a4e47b3c7c4bb28a1a53c5420a1e32825502b84b2c062c1b005f3c4"
+    },
+    {
+     "id": 34,
+     "line": 25,
+     "text": "Fixe",
+     "occluded": false,
+     "rect": [353, 116, 371, 127],
+     "rgb_sha256": "2f83121144b5efe12c06321d4788e02f681346db216490c44539a8e55b7dc6d9"
+    },
+    {
+     "id": 35,
+     "line": 25,
+     "text": "frames",
+     "occluded": false,
+     "rect": [370, 116, 397, 127],
+     "rgb_sha256": "3ff1690f532e35e9f94f6eb07dbe7f72dfaba29313f05fcd8446237e2c9982f5"
+    }
+   ],
+   "detected": {
+    "1": [
+     {
+      "box": 0,
+      "words": [34, 35],
+      "text": "Fixe frames",
+      "state": "merged",
+      "rect": [339, 110, 401, 131],
+      "rgb_sha256": "f92357258e9746bd044bd6f97b2913fad49d5351ac6ff634abe534c735471f21"
+     }
+    ],
+    "1.5": [
+     {
+      "box": 0,
+      "words": [27],
+      "text": "TEXTAREA",
+      "state": "single",
+      "rect": [232, 0, 275, 17],
+      "rgb_sha256": "ddc986e74b8798694f1519f954553b68cfd99087a40f5bc2c3e63b4f73031dcd"
+     },
+     {
+      "box": 1,
+      "words": [1],
+      "text": "Texte",
+      "state": "single",
+      "rect": [3, 13, 31, 30],
+      "rgb_sha256": "92d41553a85e8f6410daa0e311a61070204e45e1fbff847e92b0485a64ed5eae"
+     },
+     {
+      "box": 2,
+      "words": [2],
+      "text": "Number",
+      "state": "single",
+      "rect": [2, 31, 38, 48],
+      "rgb_sha256": "bf5b7d7b66c890b51156ae1fbda4c4baa22cd88ba4fdaab3a31843bb11f9b6f6"
+     },
+     {
+      "box": 3,
+      "words": [4],
+      "text": "Password",
+      "state": "single",
+      "rect": [2, 74, 45, 89],
+      "rgb_sha256": "a1e570d8e7cdb2569692da117670f49a8e867f021c8688c1428de4b9a3e80133"
+     },
+     {
+      "box": 4,
+      "words": [7, 8],
+      "text": "ANOTHER LABEL",
+      "state": "merged",
+      "rect": [44, 95, 119, 111],
+      "rgb_sha256": "eeb4b1aaca1b3d78088ea325e3e854a97ae017fd7e9c9acf8f5e6468f17e4fd1"
+     },
+     {
+      "box": 5,
+      "words": [12, 13],
+      "text": "combo suggest",
+      "state": "merged",
+      "rect": [0, 112, 56, 131],
+      "rgb_sha256": "60f0ef377fe1e27c73bf536d5e231c99ab846c6985571319ee33d6d2a7f9c348"
+     },
+     {
+      "box": 6,
+      "words": [30],
+      "text": "Drag",
+      "state": "single",
+      "rect": [239, 111, 276, 130],
+      "rgb_sha256": "227d5b6bfb0e33b164b9b48d9c4efcb2405af35ca1d8900fc77d1e7a358c009d"
+     },
+     {
+      "box": 7,
+      "words": [33],
+      "text": "frames",
+      "state": "single",
+      "rect": [300, 113, 333, 129],
+      "rgb_sha256": "13cc64f9eb21da25d74c1d8ffea5489f909e95221fed4659c36c0968f134e006"
+     },
+     {
+      "box": 8,
+      "words": [34],
+      "text": "Fixe",
+      "state": "single",
+      "rect": [341, 112, 374, 128],
+      "rgb_sha256": "0e21db4e11a2a0bc84661c077e631c655010c4731e6e13b45482d0f329ec1a07"
+     },
+     {
+      "box": 9,
+      "words": [35],
+      "text": "frames",
+      "state": "single",
+      "rect": [366, 113, 399, 129],
+      "rgb_sha256": "96c6381245707c3cda39ac14ba8298be0a83b109ac16c219c78f18480f2b1d95"
+     },
+     {
+      "box": 10,
+      "words": [15],
+      "text": "Finland",
+      "state": "single",
+      "rect": [4, 137, 40, 156],
+      "rgb_sha256": "6dcc0fe360f3a9eb1f945de831eebd214e197c8f9da2b2fa4c781c574dc226b9"
+     },
+     {
+      "box": 11,
+      "words": [19],
+      "text": "checkbox3",
+      "state": "single",
+      "rect": [4, 192, 58, 208],
+      "rgb_sha256": "7866f3e569570342349aa5ff202001e2286cbc836a5d3a44c83856bade5297fe"
+     },
+     {
+      "box": 12,
+      "words": [20],
+      "text": "Code/labelle",
+      "state": "single",
+      "rect": [0, 209, 46, 225],
+      "rgb_sha256": "a6fe52d937ed542a81c0968961c8105506eae68dd75fc7be25fc8f12b2f7b314"
+     },
+     {
+      "box": 13,
+      "words": [22],
+      "text": "code",
+      "state": "single",
+      "rect": [2, 242, 28, 257],
+      "rgb_sha256": "d2c135ff07cd5b4966f4c6cc851eb151b3a0ed111ee5e6a0e582ad55c54a3131"
+     }
+    ],
+    "2": [
+     {
+      "box": 0,
+      "words": [0],
+      "text": "Input",
+      "state": "single",
+      "rect": [0, 0, 23, 15],
+      "rgb_sha256": "278302166c608bb0ae02580feed13f700acda6d8fae7ec275e5c37370dc38ca5"
+     },
+     {
+      "box": 1,
+      "words": [27],
+      "text": "TEXTAREA",
+      "state": "single",
+      "rect": [234, 0, 275, 15],
+      "rgb_sha256": "056b3cfe2b6b8498465921d33baa3da8a892d6bf9b4edf454c0aeb3d98670cb4"
+     },
+     {
+      "box": 2,
+      "words": [1],
+      "text": "Texte",
+      "state": "single",
+      "rect": [4, 15, 30, 29],
+      "rgb_sha256": "19c77cdd9fff612654c713cf59bd5cc9a2ea1fae2dd04f9459b404bc00647bde"
+     },
+     {
+      "box": 3,
+      "words": [28],
+      "text": "Texte",
+      "state": "single",
+      "rect": [237, 15, 264, 29],
+      "rgb_sha256": "540d6357f4b974e3756933775234e6853030a480bab7d21cc0edf3e7550f9938"
+     },
+     {
+      "box": 4,
+      "words": [2],
+      "text": "Number",
+      "state": "single",
+      "rect": [2, 32, 38, 48],
+      "rgb_sha256": "9541a78dcd5c217d2b0345b0eeed520d98bf0dd1dd24f7a20fe002b2a449cd96"
+     },
+     {
+      "box": 5,
+      "words": [3],
+      "text": "Date",
+      "state": "single",
+      "rect": [2, 53, 27, 69],
+      "rgb_sha256": "7d2778fab400321191a82f58e18080751eb3ae867bcfcd29aea89318a949d1ab"
+     },
+     {
+      "box": 6,
+      "words": [4],
+      "text": "Password",
+      "state": "single",
+      "rect": [2, 74, 46, 90],
+      "rgb_sha256": "782d6326310de4774eb861b4c9fec385f19b02b91fbc80ca5aaeaf42795cae53"
+     },
+     {
+      "box": 7,
+      "words": [5, 6],
+      "text": "a label",
+      "state": "merged",
+      "rect": [3, 96, 34, 110],
+      "rgb_sha256": "085f56a9881938194aab205e4fd502515adc454e70d0eb15fa68edc546317587"
+     },
+     {
+      "box": 8,
+      "words": [7],
+      "text": "ANOTHER",
+      "state": "single",
+      "rect": [44, 96, 92, 111],
+      "rgb_sha256": "0ea16e064d7724899954519efa75efaade15576d9be0b51d1b701b487b3e32bb"
+     },
+     {
+      "box": 9,
+      "words": [8],
+      "text": "LABEL",
+      "state": "single",
+      "rect": [85, 96, 118, 110],
+      "rgb_sha256": "bfb1319ad25e1495b51f4870a3d5da1a99437c2a111c93c6adc4afbb071f6246"
+     },
+     {
+      "box": 10,
+      "words": [29],
+      "text": "Radio",
+      "state": "single",
+      "rect": [233, 102, 259, 116],
+      "rgb_sha256": "31ded347744d66f7cf3e19ec65e2896e260e6795a763c61ffab2c472a1d0cc66"
+     },
+     {
+      "box": 11,
+      "words": [12],
+      "text": "combo",
+      "state": "single",
+      "rect": [0, 115, 29, 129],
+      "rgb_sha256": "a778e620dd6eb9da51bdef7c7531f3ba34ddbdb1e32fbf87845c0152b63712fe"
+     },
+     {
+      "box": 12,
+      "words": [13],
+      "text": "suggest",
+      "state": "single",
+      "rect": [21, 115, 53, 129],
+      "rgb_sha256": "daf0b73e5f59d54c50d0b0c93fe0e151216bc26dcfbd20e968ca200a69f97dc5"
+     },
+     {
+      "box": 13,
+      "words": [30],
+      "text": "Drag",
+      "state": "single",
+      "rect": [240, 112, 275, 129],
+      "rgb_sha256": "80c6834dc1219afd478b6edda843556803ac76e9041fe9d0c9d5ec0919fd0fda"
+     },
+     {
+      "box": 14,
+      "words": [31],
+      "text": "and",
+      "state": "single",
+      "rect": [268, 114, 290, 128],
+      "rgb_sha256": "0a6b30034cba3c707d64a8c38aff44f91cca97b2235ebc396a9e613babf6a042"
+     },
+     {
+      "box": 15,
+      "words": [32],
+      "text": "drop",
+      "state": "single",
+      "rect": [282, 113, 307, 129],
+      "rgb_sha256": "524b0da70f2f517feb7967f6110dd947c6950b9d967579d55b3f988a3bd796b0"
+     },
+     {
+      "box": 16,
+      "words": [33],
+      "text": "frames",
+      "state": "single",
+      "rect": [301, 114, 332, 128],
+      "rgb_sha256": "29c6e81e6e49a41bbf6e6e5cf4ad7f8ebe6a00be1787a668419c3a89895af903"
+     },
+     {
+      "box": 17,
+      "words": [34],
+      "text": "Fixe",
+      "state": "single",
+      "rect": [340, 112, 374, 128],
+      "rgb_sha256": "0ca9dd7959843110cb2be7fafed080d3a4c193b7b85569891155c243e0758635"
+     },
+     {
+      "box": 18,
+      "words": [35],
+      "text": "frames",
+      "state": "single",
+      "rect": [366, 113, 400, 129],
+      "rgb_sha256": "f932bc2e626614af018ea2b5c966034d90225d4f8e663a5edb48eb75767485b2"
+     },
+     {
+      "box": 19,
+      "words": [15],
+      "text": "Finland",
+      "state": "single",
+      "rect": [5, 139, 38, 154],
+      "rgb_sha256": "bcb1e024c9230384e9c74eef4045cf98805c55ced481ce69b2cd111870b94995"
+     },
+     {
+      "box": 20,
+      "words": [16],
+      "text": "France",
+      "state": "single",
+      "rect": [4, 151, 38, 169],
+      "rgb_sha256": "1484750be3d64c7f6fbc1fb946a524c7cdca9e19975205d3870b4c90f9fc5d9a"
+     },
+     {
+      "box": 21,
+      "words": [18],
+      "text": "checkbox2",
+      "state": "single",
+      "rect": [14, 178, 58, 193],
+      "rgb_sha256": "fc38a4cafada753737085d8a829273ed0a5cb338d1a29083d5675141c0f99640"
+     },
+     {
+      "box": 22,
+      "words": [19],
+      "text": "checkbox3",
+      "state": "single",
+      "rect": [6, 193, 57, 207],
+      "rgb_sha256": "5be57ee0045e9763fd33e900cb07f1069c829cb4c565668b97ea8145b81723b4"
+     },
+     {
+      "box": 23,
+      "words": [20],
+      "text": "Code/labelle",
+      "state": "single",
+      "rect": [0, 210, 43, 224],
+      "rgb_sha256": "d8c58db5590c508da8dd9e770eff522c5d7d5d443bb57dc8669d61a42af1bfd8"
+     },
+     {
+      "box": 24,
+      "words": [22],
+      "text": "code",
+      "state": "single",
+      "rect": [3, 243, 28, 257],
+      "rgb_sha256": "ec1faa3c07d36ce86ba17ce3c231d2d8f7767380012f2a3af4845af9c7aed7de"
+     },
+     {
+      "box": 25,
+      "words": [23],
+      "text": "Button",
+      "state": "single",
+      "rect": [0, 276, 28, 290],
+      "rgb_sha256": "364f31a22f2fcfef93459851ed417b9631559e2b404eaccbbfce4d6f56d15b6e"
+     }
+    ],
+    "0": [
+     {
+      "box": 0,
+      "words": [0],
+      "text": "Input",
+      "state": "single",
+      "rect": [0, 0, 22, 15],
+      "rgb_sha256": "920e2401111d54386c1e38ee399f5c980ef9545bb9230a121d7929481e3f2487"
+     },
+     {
+      "box": 1,
+      "words": [27],
+      "text": "TEXTAREA",
+      "state": "single",
+      "rect": [234, 0, 275, 15],
+      "rgb_sha256": "056b3cfe2b6b8498465921d33baa3da8a892d6bf9b4edf454c0aeb3d98670cb4"
+     },
+     {
+      "box": 2,
+      "words": [1],
+      "text": "Texte",
+      "state": "single",
+      "rect": [4, 15, 31, 30],
+      "rgb_sha256": "87ee0a07d6d2b56a64cbb080a947f3a60bbd77064d148b8a2802609c08b8d162"
+     },
+     {
+      "box": 3,
+      "words": [28],
+      "text": "Texte",
+      "state": "single",
+      "rect": [238, 15, 264, 29],
+      "rgb_sha256": "da5e93d123550cabe673e361477818ca838094b1367cd581b02acf8112a7dfe3"
+     },
+     {
+      "box": 4,
+      "words": [2],
+      "text": "Number",
+      "state": "single",
+      "rect": [3, 32, 38, 47],
+      "rgb_sha256": "082af48ff4f93710f3f0f6c525854391b44428791c918b32ca2ab919eb057e7c"
+     },
+     {
+      "box": 5,
+      "words": [3],
+      "text": "Date",
+      "state": "single",
+      "rect": [2, 53, 26, 69],
+      "rgb_sha256": "d8294006d7b63ff16029d20908029775cfeb3566b8c9cb04e0ec385a22476f21"
+     },
+     {
+      "box": 6,
+      "words": [4],
+      "text": "Password",
+      "state": "single",
+      "rect": [3, 74, 45, 89],
+      "rgb_sha256": "3f0b6ba1145c04193e90ba1fe35e26414643661c60c42c5a9248cd0edd67144c"
+     },
+     {
+      "box": 7,
+      "words": [5, 6],
+      "text": "a label",
+      "state": "merged",
+      "rect": [4, 96, 33, 110],
+      "rgb_sha256": "86be185284bfdf97d5f50fa95d530a08c69e995e877a8cef5a16855354321ca6"
+     },
+     {
+      "box": 8,
+      "words": [7],
+      "text": "ANOTHER",
+      "state": "single",
+      "rect": [45, 96, 91, 110],
+      "rgb_sha256": "0fcf40da79b6c370c74de96c87d984f886b3f5c0df0867671b0d31b6ea6e87b9"
+     },
+     {
+      "box": 9,
+      "words": [8],
+      "text": "LABEL",
+      "state": "single",
+      "rect": [85, 96, 117, 110],
+      "rgb_sha256": "e3b4dee5a505355e3ce0a4f73598c4965600526ba702d6a5d5bc29d41ceb79d6"
+     },
+     {
+      "box": 10,
+      "words": [11],
+      "text": "label",
+      "state": "single",
+      "rect": [154, 97, 175, 109],
+      "rgb_sha256": "8d46655f57d2dc33786453ba350a8122fabbcf2e4a35a750d24d45e7d2366a23"
+     },
+     {
+      "box": 11,
+      "words": [12],
+      "text": "combo",
+      "state": "single",
+      "rect": [0, 115, 28, 128],
+      "rgb_sha256": "eec243784f1169b443a7a58116d552f10bb4242af1f2a732232f4e1a31031cc7"
+     },
+     {
+      "box": 12,
+      "words": [13],
+      "text": "suggest",
+      "state": "single",
+      "rect": [20, 115, 52, 129],
+      "rgb_sha256": "971d8c48865277f0843fbeeb26df5757325289c601da5111575a2febceb03858"
+     },
+     {
+      "box": 13,
+      "words": [30],
+      "text": "Drag",
+      "state": "single",
+      "rect": [241, 113, 275, 129],
+      "rgb_sha256": "ca6693e3af11ab863fdfdfb54474bd710e655f32d7ea17b3b4d5a75ddeed249f"
+     },
+     {
+      "box": 14,
+      "words": [31],
+      "text": "and",
+      "state": "single",
+      "rect": [268, 114, 289, 128],
+      "rgb_sha256": "9f89b1238e3c056a66f7251133b1b74a36aa55ac8c7bc8229fca0689c4e34fad"
+     },
+     {
+      "box": 15,
+      "words": [32],
+      "text": "drop",
+      "state": "single",
+      "rect": [283, 114, 306, 128],
+      "rgb_sha256": "d8cb908f4ee2426a5c2e7bebe30525b376513fe0b64207fb51bd5b2748d5c62b"
+     },
+     {
+      "box": 16,
+      "words": [33],
+      "text": "frames",
+      "state": "single",
+      "rect": [300, 113, 332, 129],
+      "rgb_sha256": "53a862d6d39782a9f9502c3a8d2883a4bef6240740808c3880f4f970d4fd7308"
+     },
+     {
+      "box": 17,
+      "words": [34],
+      "text": "Fixe",
+      "state": "single",
+      "rect": [340, 113, 373, 128],
+      "rgb_sha256": "d399c8ca96b87d282fd2c3d77f87cc0cbd5569dadde4f8e8e9196c487114d821"
+     },
+     {
+      "box": 18,
+      "words": [35],
+      "text": "frames",
+      "state": "single",
+      "rect": [367, 113, 399, 128],
+      "rgb_sha256": "883d88c372a06138d2716aaa7f0189395ce709d770f4fef518cfaa889561c9b8"
+     },
+     {
+      "box": 19,
+      "words": [15],
+      "text": "Finland",
+      "state": "single",
+      "rect": [5, 139, 38, 154],
+      "rgb_sha256": "bcb1e024c9230384e9c74eef4045cf98805c55ced481ce69b2cd111870b94995"
+     },
+     {
+      "box": 20,
+      "words": [16],
+      "text": "France",
+      "state": "single",
+      "rect": [4, 152, 37, 169],
+      "rgb_sha256": "32b00258cc6cb6c18c1fe4a31c67db6a5b398891e8305b77a9919c72df836af3"
+     },
+     {
+      "box": 21,
+      "words": [18],
+      "text": "checkbox2",
+      "state": "single",
+      "rect": [5, 178, 58, 192],
+      "rgb_sha256": "73dd57dded43c09b1a60cce3ea35bfbb08a0eb840eba681ac3fb3bdc9be7a652"
+     },
+     {
+      "box": 22,
+      "words": [19],
+      "text": "checkbox3",
+      "state": "single",
+      "rect": [5, 193, 57, 207],
+      "rgb_sha256": "cca8d3ea637eb708bca2151b4a42046caf2ba33f92fab10ba14fc4f875cc865f"
+     },
+     {
+      "box": 23,
+      "words": [20],
+      "text": "Code/labelle",
+      "state": "single",
+      "rect": [0, 210, 44, 224],
+      "rgb_sha256": "19fdec0dec89825036e1774735d9d977ec8a1ac3d8584352f22c3ff2592b96bb"
+     },
+     {
+      "box": 24,
+      "words": [21],
+      "text": "code-lib",
+      "state": "single",
+      "rect": [3, 223, 38, 240],
+      "rgb_sha256": "9d205516df8a152ef7d42edf2c3a5f9e6ea82cc950e6b69f9872a37f90036210"
+     },
+     {
+      "box": 25,
+      "words": [22],
+      "text": "code",
+      "state": "single",
+      "rect": [3, 243, 28, 257],
+      "rgb_sha256": "ec1faa3c07d36ce86ba17ce3c231d2d8f7767380012f2a3af4845af9c7aed7de"
+     },
+     {
+      "box": 26,
+      "words": [23],
+      "text": "Button",
+      "state": "single",
+      "rect": [0, 277, 27, 290],
+      "rgb_sha256": "32cd9d72528019381d55dbb195763dcf1261392b40e459ca267b7359ee3b5f69"
+     },
+     {
+      "box": 27,
+      "words": [24],
+      "text": "Rechercher",
+      "state": "single",
+      "rect": [35, 289, 82, 303],
+      "rgb_sha256": "42c06537497002c84be1e822721b692aac0269720a9bc7474e1347c230eaf159"
+     }
+    ]
+   }
+  },
+  "commons_example_receipt": {
+   "gold": [
+    {
+     "id": 0,
+     "line": 0,
+     "text": "Jackson-Washington",
+     "occluded": false,
+     "rect": [19, 23, 256, 45],
+     "rgb_sha256": "7557194b5e7a1bbd9a97218c3ad7c8b43d8deb09d6a86f46e47bedecac87daaf"
+    },
+    {
+     "id": 1,
+     "line": 1,
+     "text": "6640",
+     "occluded": false,
+     "rect": [21, 43, 72, 61],
+     "rgb_sha256": "1e6c59f799047e771364d74f6f10c7a08dc9747b8f5ae14e5ca51723543a1dc5"
+    },
+    {
+     "id": 2,
+     "line": 1,
+     "text": "Ortiz",
+     "occluded": false,
+     "rect": [84, 43, 150, 61],
+     "rgb_sha256": "9d186fa01c27781dbea0c29a1b3745521b9369a9ca7a82163f0dbbbd72188358"
+    },
+    {
+     "id": 3,
+     "line": 1,
+     "text": "Cove,",
+     "occluded": false,
+     "rect": [162, 44, 225, 64],
+     "rgb_sha256": "9481d5ed114b9c435d3c62b11eabe8d88923ac0e01342f5b27245fc00c525c63"
+    },
+    {
+     "id": 4,
+     "line": 1,
+     "text": "Markmouth,",
+     "occluded": false,
+     "rect": [239, 43, 368, 64],
+     "rgb_sha256": "bcedb9d76f1e5ec5a15835a945ea6835e98a612dcf5239d47beee30d4bfaf174"
+    },
+    {
+     "id": 5,
+     "line": 1,
+     "text": "PW",
+     "occluded": false,
+     "rect": [384, 44, 412, 61],
+     "rgb_sha256": "eb7712edd680f38f470d060d274cf91ccc6c643dbba1661170f04b5a6e1d3eb0"
+    },
+    {
+     "id": 6,
+     "line": 2,
+     "text": "69940",
+     "occluded": false,
+     "rect": [21, 63, 85, 81],
+     "rgb_sha256": "e13921c2295817a3548d511e07cc90ff20801a9cddf5a82ca03c33d7e32d0319"
+    },
+    {
+     "id": 7,
+     "line": 3,
+     "text": "Transaction",
+     "occluded": false,
+     "rect": [19, 93, 164, 111],
+     "rgb_sha256": "e1052747c0e121c04a32d263eecba05b6b74ab8a6835e09eaf83de0f91ba03c4"
+    },
+    {
+     "id": 8,
+     "line": 3,
+     "text": "ID:",
+     "occluded": false,
+     "rect": [176, 94, 213, 111],
+     "rgb_sha256": "92510ad55d3a6ad8499dd08eec356e72a6cb22b232f3f49c2fbb899528dc714e"
+    },
+    {
+     "id": 9,
+     "line": 3,
+     "text": "8F88C299",
+     "occluded": false,
+     "rect": [228, 93, 333, 111],
+     "rgb_sha256": "28e3c600df14f2a3f3b80d57860e910f3fda5eea7230e2c3eb07a6d2f6758d29"
+    },
+    {
+     "id": 10,
+     "line": 4,
+     "text": "Date:",
+     "occluded": false,
+     "rect": [19, 114, 83, 131],
+     "rgb_sha256": "011f0120104e35881c2417e06d59867b53dc80450d8996ead7fdf2d7a2c9966e"
+    },
+    {
+     "id": 11,
+     "line": 4,
+     "text": "2025-02-16",
+     "occluded": false,
+     "rect": [97, 113, 229, 131],
+     "rgb_sha256": "43eab15d78736c154b43000c705a6c79015f3692cfd14138902e31d47551961f"
+    },
+    {
+     "id": 12,
+     "line": 4,
+     "text": "11:25:12",
+     "occluded": false,
+     "rect": [241, 113, 345, 131],
+     "rgb_sha256": "759eba199bff818512b73ff15861290a6a301833123eb9fc62f37a5ca6bbdffd"
+    },
+    {
+     "id": 13,
+     "line": 5,
+     "text": "Item",
+     "occluded": false,
+     "rect": [20, 154, 74, 171],
+     "rgb_sha256": "452800e250cb2e3fce986364f36f1e025e4e1b919c58a539d42843a9bfbbd444"
+    },
+    {
+     "id": 14,
+     "line": 5,
+     "text": "Qty",
+     "occluded": false,
+     "rect": [292, 154, 334, 175],
+     "rgb_sha256": "debe2083257750eab14e528d8a0ace7023bbaf3911a7e6b8751ea1d5b17d17ab"
+    },
+    {
+     "id": 15,
+     "line": 5,
+     "text": "Price",
+     "occluded": false,
+     "rect": [410, 153, 476, 171],
+     "rgb_sha256": "a229fedeeab25433a78f44be08a9626e54d7839665cdd85311276f233e6467b2"
+    },
+    {
+     "id": 16,
+     "line": 6,
+     "text": "Strategy",
+     "occluded": false,
+     "rect": [20, 174, 126, 195],
+     "rgb_sha256": "7661454a4588303a9aea5e27febe2e3673bf4ea9d1ae394528f368539c24c70e"
+    },
+    {
+     "id": 17,
+     "line": 6,
+     "text": "Accessory",
+     "occluded": false,
+     "rect": [135, 174, 256, 195],
+     "rgb_sha256": "db50c6ef91b5fd21b7c03d2ea38044bcf5683de11bb0ef3d8e20ecf83a6817a6"
+    },
+    {
+     "id": 18,
+     "line": 6,
+     "text": "1",
+     "occluded": false,
+     "rect": [319, 173, 332, 191],
+     "rgb_sha256": "bf061865d35fd4614d0861ff97e6467147342e9fecf27c0892e180df188a641f"
+    },
+    {
+     "id": 19,
+     "line": 6,
+     "text": "$",
+     "occluded": false,
+     "rect": [345, 172, 358, 193],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 20,
+     "line": 6,
+     "text": "43.31",
+     "occluded": false,
+     "rect": [384, 173, 449, 191],
+     "rgb_sha256": "53b8571c5b7a5ede401f8f7230b904ab696cf8c2b8e65defaa8f4d9714621c73"
+    },
+    {
+     "id": 21,
+     "line": 6,
+     "text": "$",
+     "occluded": false,
+     "rect": [462, 172, 475, 193],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 22,
+     "line": 7,
+     "text": "Conference",
+     "occluded": false,
+     "rect": [19, 198, 151, 216],
+     "rgb_sha256": "f18ecd9f52d9fea00f45ad11f7db75245db0069c1afb233a19260f43213e4f48"
+    },
+    {
+     "id": 23,
+     "line": 7,
+     "text": "Product",
+     "occluded": false,
+     "rect": [163, 198, 255, 216],
+     "rgb_sha256": "430ed2dd7e9bae37252d9157c0a3886f4fb90d6a8d738caa18acf02c91966b18"
+    },
+    {
+     "id": 24,
+     "line": 7,
+     "text": "1",
+     "occluded": false,
+     "rect": [319, 198, 332, 216],
+     "rgb_sha256": "bf061865d35fd4614d0861ff97e6467147342e9fecf27c0892e180df188a641f"
+    },
+    {
+     "id": 25,
+     "line": 7,
+     "text": "$",
+     "occluded": false,
+     "rect": [345, 197, 358, 218],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 26,
+     "line": 7,
+     "text": "48.40",
+     "occluded": false,
+     "rect": [384, 198, 449, 216],
+     "rgb_sha256": "209dbb95e884ee020792bd95d48be81e95f05f3d1d7ad0e0d3c6d76b1bcfc59d"
+    },
+    {
+     "id": 27,
+     "line": 7,
+     "text": "$",
+     "occluded": false,
+     "rect": [462, 197, 475, 218],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 28,
+     "line": 8,
+     "text": "Scientist",
+     "occluded": false,
+     "rect": [20, 223, 138, 241],
+     "rgb_sha256": "029ae8a186168c9e0696f21acc08821f80484f597a3f287747cc110003a3a9bc"
+    },
+    {
+     "id": 29,
+     "line": 8,
+     "text": "Item",
+     "occluded": false,
+     "rect": [150, 224, 204, 241],
+     "rgb_sha256": "452800e250cb2e3fce986364f36f1e025e4e1b919c58a539d42843a9bfbbd444"
+    },
+    {
+     "id": 30,
+     "line": 8,
+     "text": "3",
+     "occluded": false,
+     "rect": [319, 223, 332, 241],
+     "rgb_sha256": "da49f6b1e8f0a84a9663866e7f9ef6c19b6be8cd7aab4295ed42b73bb737a273"
+    },
+    {
+     "id": 31,
+     "line": 8,
+     "text": "$",
+     "occluded": false,
+     "rect": [345, 222, 358, 243],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 32,
+     "line": 8,
+     "text": "48.07",
+     "occluded": false,
+     "rect": [384, 223, 449, 241],
+     "rgb_sha256": "73e9c89de8320cf1558a5f49f2aa6b981a4aaf3663e33eb64a5e91d96a31ab40"
+    },
+    {
+     "id": 33,
+     "line": 8,
+     "text": "$",
+     "occluded": false,
+     "rect": [462, 222, 475, 243],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 34,
+     "line": 9,
+     "text": "Situation",
+     "occluded": false,
+     "rect": [20, 248, 138, 266],
+     "rgb_sha256": "d16c45a25b99d6b38ff1394b3bf602b6a284cd7709b3aee3fa389e192ca71661"
+    },
+    {
+     "id": 35,
+     "line": 9,
+     "text": "Item",
+     "occluded": false,
+     "rect": [150, 249, 204, 266],
+     "rgb_sha256": "452800e250cb2e3fce986364f36f1e025e4e1b919c58a539d42843a9bfbbd444"
+    },
+    {
+     "id": 36,
+     "line": 9,
+     "text": "3",
+     "occluded": false,
+     "rect": [319, 248, 332, 266],
+     "rgb_sha256": "da49f6b1e8f0a84a9663866e7f9ef6c19b6be8cd7aab4295ed42b73bb737a273"
+    },
+    {
+     "id": 37,
+     "line": 9,
+     "text": "$",
+     "occluded": false,
+     "rect": [345, 247, 358, 268],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 38,
+     "line": 9,
+     "text": "23.87",
+     "occluded": false,
+     "rect": [383, 248, 449, 266],
+     "rgb_sha256": "c7f650c50ec87673785155116cc133782fe93563cb40520353f89c7c99f0bb43"
+    },
+    {
+     "id": 39,
+     "line": 9,
+     "text": "$",
+     "occluded": false,
+     "rect": [462, 247, 475, 268],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 40,
+     "line": 10,
+     "text": "Life",
+     "occluded": false,
+     "rect": [19, 273, 73, 291],
+     "rgb_sha256": "f8def9976c64a48ee67542b04b22af709eae599dea9ef172c8d29d92c3c407a2"
+    },
+    {
+     "id": 41,
+     "line": 10,
+     "text": "Accessory",
+     "occluded": false,
+     "rect": [83, 274, 204, 295],
+     "rgb_sha256": "db50c6ef91b5fd21b7c03d2ea38044bcf5683de11bb0ef3d8e20ecf83a6817a6"
+    },
+    {
+     "id": 42,
+     "line": 10,
+     "text": "4",
+     "occluded": false,
+     "rect": [319, 273, 332, 291],
+     "rgb_sha256": "64e2ff2cf24a0f847d8bc8d4f9b6ba1287ba39f058e233712929087cb9e9b4fc"
+    },
+    {
+     "id": 43,
+     "line": 10,
+     "text": "$",
+     "occluded": false,
+     "rect": [345, 272, 358, 293],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 44,
+     "line": 10,
+     "text": "48.04",
+     "occluded": false,
+     "rect": [384, 273, 449, 291],
+     "rgb_sha256": "903aa86f1c6fec52621b8f0af9849beba3a6a6963932e73812449e2c262ad0cc"
+    },
+    {
+     "id": 45,
+     "line": 10,
+     "text": "$",
+     "occluded": false,
+     "rect": [462, 272, 475, 293],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 46,
+     "line": 11,
+     "text": "Music",
+     "occluded": false,
+     "rect": [18, 298, 86, 316],
+     "rgb_sha256": "4c5ab419241de8054ed7acd29878800a00e348ee909983dafed03db011dea3ec"
+    },
+    {
+     "id": 47,
+     "line": 11,
+     "text": "Accessory",
+     "occluded": false,
+     "rect": [96, 299, 217, 320],
+     "rgb_sha256": "db50c6ef91b5fd21b7c03d2ea38044bcf5683de11bb0ef3d8e20ecf83a6817a6"
+    },
+    {
+     "id": 48,
+     "line": 11,
+     "text": "1",
+     "occluded": false,
+     "rect": [319, 298, 332, 316],
+     "rgb_sha256": "bf061865d35fd4614d0861ff97e6467147342e9fecf27c0892e180df188a641f"
+    },
+    {
+     "id": 49,
+     "line": 11,
+     "text": "$",
+     "occluded": false,
+     "rect": [345, 297, 358, 318],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 50,
+     "line": 11,
+     "text": "24.45",
+     "occluded": false,
+     "rect": [383, 298, 449, 316],
+     "rgb_sha256": "d072dc42e3915e18a30de5d08c5e858981612ad19981de6e4f644eec147c73a0"
+    },
+    {
+     "id": 51,
+     "line": 11,
+     "text": "$",
+     "occluded": false,
+     "rect": [462, 297, 475, 318],
+     "rgb_sha256": "22b7acb0885743ec8ac0fb1844b39373c8e434585d4d224f424b2baa3691c9ed"
+    },
+    {
+     "id": 52,
+     "line": 12,
+     "text": "Subtotal:",
+     "occluded": false,
+     "rect": [197, 333, 312, 351],
+     "rgb_sha256": "7431c5fc0260bb2d7351de1ecf640a40370c80ffaba0ab310a2dbbd9c5a3b39e"
+    },
+    {
+     "id": 53,
+     "line": 12,
+     "text": "$524.14",
+     "occluded": false,
+     "rect": [379, 332, 470, 353],
+     "rgb_sha256": "e9a21757fd67a69030f938364054e04535332a36e62ecacbdaebbc12e90a6eff"
+    },
+    {
+     "id": 54,
+     "line": 13,
+     "text": "GST",
+     "occluded": false,
+     "rect": [196, 354, 237, 371],
+     "rgb_sha256": "21857e3f368bdbd3e0cf37df3fdb088e4d513485981cbcdc4640ecd676a84e10"
+    },
+    {
+     "id": 55,
+     "line": 13,
+     "text": "(5%):",
+     "occluded": false,
+     "rect": [253, 353, 312, 374],
+     "rgb_sha256": "b785a899d1d986a2972e01fb067c6c2ffa5aaf73d3f6dc984cee76358938e053"
+    },
+    {
+     "id": 56,
+     "line": 13,
+     "text": "$26.21",
+     "occluded": false,
+     "rect": [392, 352, 470, 373],
+     "rgb_sha256": "c93f71a01d72cc4629170f3435ffc61d5b1764f635b4712f63895a988d9c5747"
+    },
+    {
+     "id": 57,
+     "line": 14,
+     "text": "PST",
+     "occluded": false,
+     "rect": [197, 374, 237, 391],
+     "rgb_sha256": "d41757106462883369bc5a95318b90da7aa3fc2710323f18ccaed083a647665e"
+    },
+    {
+     "id": 58,
+     "line": 14,
+     "text": "(7%):",
+     "occluded": false,
+     "rect": [253, 373, 312, 394],
+     "rgb_sha256": "88d0f7e6976a3a17cc759bd972a0f08c8e959775fefcbf169214629d0875209c"
+    },
+    {
+     "id": 59,
+     "line": 14,
+     "text": "$36.69",
+     "occluded": false,
+     "rect": [392, 372, 471, 393],
+     "rgb_sha256": "c28f554cd432c026cf088d45d621f9b69c02d81f8bcb6adfcd0fe35b4c493902"
+    },
+    {
+     "id": 60,
+     "line": 15,
+     "text": "Total:",
+     "occluded": false,
+     "rect": [235, 393, 312, 411],
+     "rgb_sha256": "6d9ecbec310cd170f65ae0a04920203ad5a55c4ea26ed7bb392bbd52745ab931"
+    },
+    {
+     "id": 61,
+     "line": 15,
+     "text": "$587.04",
+     "occluded": false,
+     "rect": [379, 392, 470, 413],
+     "rgb_sha256": "14bed541f282a23c594a5eacdbb50ec07efae7bd4329b0d65ba54cf70e2ce083"
+    },
+    {
+     "id": 62,
+     "line": 16,
+     "text": "Payment:",
+     "occluded": false,
+     "rect": [20, 434, 122, 455],
+     "rgb_sha256": "0a2d525ad82c8aed1897ccb8441a2013c4664f96d30e0aa21b629470092ce1ed"
+    },
+    {
+     "id": 63,
+     "line": 16,
+     "text": "Gift",
+     "occluded": false,
+     "rect": [136, 433, 190, 451],
+     "rgb_sha256": "db4d5c1401dad4cf69b17309362b3e8c7bdb5814e41c72f8d0ac198e75a1b668"
+    },
+    {
+     "id": 64,
+     "line": 16,
+     "text": "Card",
+     "occluded": false,
+     "rect": [201, 433, 256, 451],
+     "rgb_sha256": "e3bdb4731598ebad97f1709cccf24ed6b18c3b7aa7f4984d7f0335af78d86592"
+    },
+    {
+     "id": 65,
+     "line": 16,
+     "text": "(****3486)",
+     "occluded": false,
+     "rect": [271, 433, 393, 454],
+     "rgb_sha256": "c67a49a2ea6533613499a8bc0293798c68dae1ae69a65816599fa2468a5efdab"
+    },
+    {
+     "id": 66,
+     "line": 17,
+     "text": "Have",
+     "occluded": false,
+     "rect": [19, 454, 73, 471],
+     "rgb_sha256": "24903eb2b7ae34f1dc9873e207bd950a703f67c5d8b24259047e51a84570276f"
+    },
+    {
+     "id": 67,
+     "line": 17,
+     "text": "a",
+     "occluded": false,
+     "rect": [84, 457, 99, 471],
+     "rgb_sha256": "ae2b473fea6287787f9b1081465ea123b01a82b75777635760f8650a00b76448"
+    },
+    {
+     "id": 68,
+     "line": 17,
+     "text": "great",
+     "occluded": false,
+     "rect": [110, 454, 177, 475],
+     "rgb_sha256": "3a5b50e9c7855a582dfb1255577896c8faaccabba87edb8e13db311d97f88ba3"
+    },
+    {
+     "id": 69,
+     "line": 17,
+     "text": "day!",
+     "occluded": false,
+     "rect": [188, 453, 238, 475],
+     "rgb_sha256": "b58f16e2fa7629c796d6c9b76c0d21b3a5bb6c3244400e1c64db9e7e273bf1d2"
+    }
+   ],
+   "detected": {
+    "1": [
+     {
+      "box": 0,
+      "words": [1],
+      "text": "6640",
+      "state": "single",
+      "rect": [17, 38, 77, 66],
+      "rgb_sha256": "ef5db0a9d83f2e9217d782a3b51cc8cbd86b0294723097e9240b809d83f7a26a"
+     },
+     {
+      "box": 1,
+      "words": [2],
+      "text": "Ortiz",
+      "state": "single",
+      "rect": [77, 36, 156, 66],
+      "rgb_sha256": "b81483f7a3efe52e05857698e3ceb88183ed268f6740bc60158a4cb3401b2730"
+     },
+     {
+      "box": 2,
+      "words": [3],
+      "text": "Cove,",
+      "state": "single",
+      "rect": [157, 40, 228, 67],
+      "rgb_sha256": "2ff5e2d59436884fe5c57858d1501cbd760a2af44c9695b8c1fa7f0e3f5ad16b"
+     },
+     {
+      "box": 3,
+      "words": [5],
+      "text": "PW",
+      "state": "single",
+      "rect": [377, 37, 416, 65],
+      "rgb_sha256": "2b461cae11d42379c08c1f206a6205d43f9d22fffde81efc8709fd94f32d191f"
+     },
+     {
+      "box": 4,
+      "words": [6],
+      "text": "69940",
+      "state": "single",
+      "rect": [17, 55, 89, 85],
+      "rgb_sha256": "7b2e22e98fba0f046532775c971f6b16e5a19f2d523946d84a14cedd901849c0"
+     },
+     {
+      "box": 5,
+      "words": [8],
+      "text": "ID:",
+      "state": "single",
+      "rect": [173, 92, 217, 115],
+      "rgb_sha256": "1f2ca19e6f3cc2f791e54a83e3196f667cb79a26e6f0df308938a67224d1183c"
+     },
+     {
+      "box": 7,
+      "words": [12],
+      "text": "11:25:12",
+      "state": "single",
+      "rect": [261, 106, 350, 135],
+      "rgb_sha256": "c4353c6843c76a7ceaa3386330dffe1ebab5314d106210bf0b5a3fce86e8d213"
+     },
+     {
+      "box": 8,
+      "words": [13],
+      "text": "Item",
+      "state": "single",
+      "rect": [16, 150, 78, 176],
+      "rgb_sha256": "1b014855ebb5022fd292aff8fafabd6b14b627ee1c03de990aa50037b9f14108"
+     },
+     {
+      "box": 9,
+      "words": [22],
+      "text": "Conference",
+      "state": "single",
+      "rect": [16, 193, 155, 222],
+      "rgb_sha256": "75d9328e83db13561c2c6427d90e8c8adb156110ec95d349b266010b8ff8f147"
+     },
+     {
+      "box": 10,
+      "words": [23],
+      "text": "Product",
+      "state": "single",
+      "rect": [159, 190, 256, 220],
+      "rgb_sha256": "d7633f739766f53d5d38085fbf7af5316eb9719bb1689cac939f17eb219144dd"
+     },
+     {
+      "box": 11,
+      "words": [28],
+      "text": "Scientist",
+      "state": "single",
+      "rect": [14, 215, 144, 248],
+      "rgb_sha256": "732f6528f87311fd87786ea862f4b39b427e5ddbea322e6c29c9a730413fea1a"
+     },
+     {
+      "box": 12,
+      "words": [29],
+      "text": "Item",
+      "state": "single",
+      "rect": [145, 216, 209, 247],
+      "rgb_sha256": "eaacc1e3b94fb2bb2fba112bb593609158033d650b16c93fa08d8b77123f32c8"
+     },
+     {
+      "box": 13,
+      "words": [34],
+      "text": "Situation",
+      "state": "single",
+      "rect": [12, 238, 143, 274],
+      "rgb_sha256": "3af553c92ca858f649471527f00df5b5b32214bfd92a33ffc518d87d104fb65b"
+     },
+     {
+      "box": 14,
+      "words": [35],
+      "text": "Item",
+      "state": "single",
+      "rect": [143, 239, 210, 276],
+      "rgb_sha256": "973f8cd2e66bbc73770cd952c9c7de242ccf05cadc6f5270cc4181bd1d365ca4"
+     },
+     {
+      "box": 15,
+      "words": [41],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [78, 266, 207, 302],
+      "rgb_sha256": "2553650825b61ef16b5e523e46bc1aea971c089b4bb6e2673061471cf4541ce5"
+     },
+     {
+      "box": 16,
+      "words": [46],
+      "text": "Music",
+      "state": "single",
+      "rect": [12, 292, 92, 321],
+      "rgb_sha256": "51387aac4ce580a128f76813528ee43cb7707a0ccfc4339c8096a8ba2c8bc174"
+     },
+     {
+      "box": 17,
+      "words": [47],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [92, 291, 219, 324],
+      "rgb_sha256": "c5fc4b25ac2982529abbb9a9db98cb4d44049fd2e6d9b8a14bc0d992e240b54e"
+     },
+     {
+      "box": 19,
+      "words": [52],
+      "text": "Subtotal:",
+      "state": "single",
+      "rect": [193, 329, 305, 354],
+      "rgb_sha256": "6885a8caaa5d88a7772a2b245d4865f135397f62f33faf0885a3cca13d73255d"
+     },
+     {
+      "box": 20,
+      "words": [54],
+      "text": "GST",
+      "state": "single",
+      "rect": [192, 348, 241, 375],
+      "rgb_sha256": "2bb581ced7dfa49daceba1cd4f9dadd8af78df756ff6ab2942a99e51c33ee5cb"
+     },
+     {
+      "box": 21,
+      "words": [57],
+      "text": "PST",
+      "state": "single",
+      "rect": [192, 367, 241, 395],
+      "rgb_sha256": "c5998344ba6ebcc62f8c1f6af2b7e646c7f9d0647f0a5c11eac48dbd867bf89c"
+     },
+     {
+      "box": 22,
+      "words": [60],
+      "text": "Total:",
+      "state": "single",
+      "rect": [231, 389, 316, 415],
+      "rgb_sha256": "cfc3fdca636fe3dc55642d8ef6045fc864c0f81977304db2788700c1bc5fadc4"
+     },
+     {
+      "box": 24,
+      "words": [62],
+      "text": "Payment:",
+      "state": "single",
+      "rect": [15, 427, 124, 457],
+      "rgb_sha256": "14a2385024d6f0448e26eb00cbb7d5bae4184e3e94b11dcd6512eaa19969ac48"
+     },
+     {
+      "box": 25,
+      "words": [63],
+      "text": "Gift",
+      "state": "single",
+      "rect": [128, 425, 195, 457],
+      "rgb_sha256": "75421dcc26fc646dba69f77b8c1b98bd14157516a0d30b2b88659b670ea976d2"
+     },
+     {
+      "box": 26,
+      "words": [64],
+      "text": "Card",
+      "state": "single",
+      "rect": [195, 426, 262, 459],
+      "rgb_sha256": "01bd5da946583ac9af5a76a26cfec5f36cd5b5a5d68b531cc52cf372763edadb"
+     },
+     {
+      "box": 27,
+      "words": [65],
+      "text": "(****3486)",
+      "state": "single",
+      "rect": [265, 423, 399, 457],
+      "rgb_sha256": "8daf7b54a9b54b2d2581c73548fe04d1c88d6fefc8ed8fb2db2d7ee26067d128"
+     },
+     {
+      "box": 28,
+      "words": [66],
+      "text": "Have",
+      "state": "single",
+      "rect": [14, 447, 77, 477],
+      "rgb_sha256": "c0d5adbc3858c381e97206f854417314be2031a5583556bb4c27bb1b3db2619f"
+     },
+     {
+      "box": 29,
+      "words": [68],
+      "text": "great",
+      "state": "single",
+      "rect": [104, 447, 182, 477],
+      "rgb_sha256": "e486d4a6bf58366caf863b86fe05118cd591e0314fedafadba67896d2a0c3729"
+     },
+     {
+      "box": 30,
+      "words": [69],
+      "text": "day!",
+      "state": "single",
+      "rect": [180, 443, 247, 481],
+      "rgb_sha256": "b34cb2402ca4c28858076be75fd04473d1c1adcf8a6027f58c45356475aa0c49"
+     }
+    ],
+    "1.5": [
+     {
+      "box": 2,
+      "words": [1],
+      "text": "6640",
+      "state": "single",
+      "rect": [18, 39, 79, 65],
+      "rgb_sha256": "c80b963ae0bed77510cc075f598ac77a38595a3132bc5ac93941262fef918536"
+     },
+     {
+      "box": 3,
+      "words": [2],
+      "text": "Ortiz",
+      "state": "single",
+      "rect": [77, 38, 156, 65],
+      "rgb_sha256": "088a2fc69a07e7ff89a374570172b2559ff2145f7bc3dd0430b77f66f33aba9e"
+     },
+     {
+      "box": 4,
+      "words": [3],
+      "text": "Cove,",
+      "state": "single",
+      "rect": [158, 41, 226, 66],
+      "rgb_sha256": "b82d2e43af85b41ac8be46624d8416a2230db635859d561fef6c00e367900f39"
+     },
+     {
+      "box": 5,
+      "words": [4],
+      "text": "Markmouth,",
+      "state": "single",
+      "rect": [234, 38, 370, 65],
+      "rgb_sha256": "eeb98ae746e770d52c2474bc160259b4bc397e20bfc6d71280dec50c398cfdb8"
+     },
+     {
+      "box": 6,
+      "words": [5],
+      "text": "PW",
+      "state": "single",
+      "rect": [379, 38, 415, 65],
+      "rgb_sha256": "5d8028c235a5793cfdf49453274e284b2d6d8325e9fc9ef4fe7f5f597d9a3669"
+     },
+     {
+      "box": 7,
+      "words": [6],
+      "text": "69940",
+      "state": "single",
+      "rect": [17, 57, 89, 84],
+      "rgb_sha256": "e4f2d64e6528628dac8f3d3a46a5ed15c92aa3b0a8a23193223961637715c7ff"
+     },
+     {
+      "box": 8,
+      "words": [7],
+      "text": "Transaction",
+      "state": "single",
+      "rect": [16, 90, 166, 114],
+      "rgb_sha256": "86174cc82a818ff28f133666825735afc56fd8c68570a4f3959f2eabe125ee1c"
+     },
+     {
+      "box": 9,
+      "words": [8],
+      "text": "ID:",
+      "state": "single",
+      "rect": [173, 90, 217, 115],
+      "rgb_sha256": "79537ee8ed036681ab044a0b9f832579618fe046256357b9a107473ec22a8e4d"
+     },
+     {
+      "box": 10,
+      "words": [9],
+      "text": "8F88C299",
+      "state": "single",
+      "rect": [226, 88, 336, 114],
+      "rgb_sha256": "7174d37b876f48070c0093c19993c00a7749efa03fdf143efef6bf1fc0f0cc94"
+     },
+     {
+      "box": 11,
+      "words": [10],
+      "text": "Date:",
+      "state": "single",
+      "rect": [17, 111, 84, 135],
+      "rgb_sha256": "ddb4d96aee786d89db590f263b7cf4efac133648b1696d879edf6d99b8e68b91"
+     },
+     {
+      "box": 12,
+      "words": [12],
+      "text": "11:25:12",
+      "state": "single",
+      "rect": [237, 106, 348, 135],
+      "rgb_sha256": "caa6a884b8e1240d8974689d0345fb320996efc8d6381af62a11757618f63345"
+     },
+     {
+      "box": 13,
+      "words": [13],
+      "text": "Item",
+      "state": "single",
+      "rect": [16, 149, 77, 175],
+      "rgb_sha256": "55a4f4c20808c81c389cfecbbda9562fa06283c8b2a156519a49640794c18396"
+     },
+     {
+      "box": 14,
+      "words": [15],
+      "text": "Price",
+      "state": "single",
+      "rect": [405, 149, 480, 175],
+      "rgb_sha256": "f252fe95742f87240897420f012c174ad9f0b70c24122fec70faf35934138362"
+     },
+     {
+      "box": 17,
+      "words": [17],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [132, 170, 257, 198],
+      "rgb_sha256": "1c58091561c7e939ee636f0ac829d105e5b326ff608238a530e750832a7dd17b"
+     },
+     {
+      "box": 18,
+      "words": [20],
+      "text": "43.31",
+      "state": "single",
+      "rect": [379, 169, 452, 195],
+      "rgb_sha256": "27868696c4dbca797c5a99ee263988a9b5ea83a1146b19e6d90c6d0789855695"
+     },
+     {
+      "box": 19,
+      "words": [22],
+      "text": "Conference",
+      "state": "single",
+      "rect": [16, 194, 154, 222],
+      "rgb_sha256": "02404b3c62e0c266ba10d511d680a08035b76462a08e7e9d2ecb9beaac039b80"
+     },
+     {
+      "box": 20,
+      "words": [23],
+      "text": "Product",
+      "state": "single",
+      "rect": [158, 193, 257, 222],
+      "rgb_sha256": "38f997a14eccd70ac00f19a308b6fd3561fd778625dbaadf12a5f87a6f6b617a"
+     },
+     {
+      "box": 22,
+      "words": [28],
+      "text": "Scientist",
+      "state": "single",
+      "rect": [15, 217, 142, 247],
+      "rgb_sha256": "3849317940926c2ee8fdb13d911248006e2bf27bf75cf4d772aef93f9be462ca"
+     },
+     {
+      "box": 23,
+      "words": [29],
+      "text": "Item",
+      "state": "single",
+      "rect": [144, 218, 208, 246],
+      "rgb_sha256": "aa74de5c97122431bb8fbc6519d9d48ca20ee423f31e22124b9e3d0b4ab37db3"
+     },
+     {
+      "box": 24,
+      "words": [34],
+      "text": "Situation",
+      "state": "single",
+      "rect": [14, 241, 143, 273],
+      "rgb_sha256": "7d145b6932648085563bae0503444519b118fe24213597760e970a4e328140f5"
+     },
+     {
+      "box": 25,
+      "words": [35],
+      "text": "Item",
+      "state": "single",
+      "rect": [143, 241, 209, 275],
+      "rgb_sha256": "996d0137dfa70dd4023c2c443b3c47ad8c8a22e7f28af95164d36dee0623c36a"
+     },
+     {
+      "box": 27,
+      "words": [40],
+      "text": "Life",
+      "state": "single",
+      "rect": [15, 266, 77, 296],
+      "rgb_sha256": "3c7af968f83db5f1813c29b84ba6e70b68fbde00cb210f3695ee78b4079d256b"
+     },
+     {
+      "box": 28,
+      "words": [41],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [77, 268, 205, 300],
+      "rgb_sha256": "d0488075eab0fe8ff8c86c011bd3509c4831f6c0ba6a61b03c3de7fa63e0f403"
+     },
+     {
+      "box": 30,
+      "words": [46],
+      "text": "Music",
+      "state": "single",
+      "rect": [14, 293, 90, 321],
+      "rgb_sha256": "4188e1acbdb4df42271d9b69dd4919216bd1c06f76bf2c635dc4cbf0ab07cb47"
+     },
+     {
+      "box": 31,
+      "words": [47],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [93, 294, 218, 322],
+      "rgb_sha256": "ea0cf14055d09b83e77bf629dce1ae122fcf9abda51400a6ab96003586e3ad48"
+     },
+     {
+      "box": 32,
+      "words": [50],
+      "text": "24.45",
+      "state": "single",
+      "rect": [379, 295, 454, 319],
+      "rgb_sha256": "95e47055700b626a7853f91bcf81c94ef39ca82c50e688cf79f53ede7cf2a490"
+     },
+     {
+      "box": 33,
+      "words": [52],
+      "text": "Subtotal:",
+      "state": "single",
+      "rect": [194, 330, 308, 353],
+      "rgb_sha256": "b925bf757623bf9eb955e9b0f9623767b4cc26721e5668270f389c2c36c80edc"
+     },
+     {
+      "box": 34,
+      "words": [53],
+      "text": "$524.14",
+      "state": "single",
+      "rect": [376, 328, 473, 356],
+      "rgb_sha256": "35ea419bb13b227c9046656be3622fd40acd4ac6ea5593135efacd6bb83f4837"
+     },
+     {
+      "box": 35,
+      "words": [54],
+      "text": "GST",
+      "state": "single",
+      "rect": [192, 349, 240, 375],
+      "rgb_sha256": "90f1eb90df9a31d9d3a32d3d7043084ace740590e3a6a78530e08f1ae19144bc"
+     },
+     {
+      "box": 36,
+      "words": [57],
+      "text": "PST",
+      "state": "single",
+      "rect": [193, 368, 239, 394],
+      "rgb_sha256": "6a055ca289dab3e952cdce6a36012e1994a5b202d2fffe2ab1ff61cfa653f198"
+     },
+     {
+      "box": 37,
+      "words": [60],
+      "text": "Total:",
+      "state": "single",
+      "rect": [233, 390, 307, 413],
+      "rgb_sha256": "cca7f3ec6d3bb1682f6f7622fccc1393b1e06acfbf2a8e3c51774bb810d67170"
+     },
+     {
+      "box": 38,
+      "words": [61],
+      "text": "$587.04",
+      "state": "single",
+      "rect": [376, 387, 473, 414],
+      "rgb_sha256": "a1c1325d57078e96e8d3b2d2eba04f36a44f460e5f013e666c73edc56b135992"
+     },
+     {
+      "box": 39,
+      "words": [62],
+      "text": "Payment:",
+      "state": "single",
+      "rect": [15, 429, 124, 457],
+      "rgb_sha256": "b6de1e07b09b75980b4dcd03e1834923b645210cb9eaa5f2b13f839278b81a59"
+     },
+     {
+      "box": 40,
+      "words": [63],
+      "text": "Gift",
+      "state": "single",
+      "rect": [130, 426, 194, 458],
+      "rgb_sha256": "b16734333f7d94d609d80ed879baa038ea2e1650a4463e1e3f9b9722baabeea9"
+     },
+     {
+      "box": 41,
+      "words": [64],
+      "text": "Card",
+      "state": "single",
+      "rect": [195, 427, 260, 457],
+      "rgb_sha256": "de1e197a1a1f317a9146a5f6b3d56967b192c8ebd755bfb82761b28d267aff19"
+     },
+     {
+      "box": 42,
+      "words": [65],
+      "text": "(****3486)",
+      "state": "single",
+      "rect": [265, 427, 397, 456],
+      "rgb_sha256": "db7c6d662dda9fe95a5ec64f0441f02c51eb11ee73a66eb3d067799da3231819"
+     },
+     {
+      "box": 43,
+      "words": [66],
+      "text": "Have",
+      "state": "single",
+      "rect": [15, 449, 76, 475],
+      "rgb_sha256": "7c478d30e2b9993f746910c61892c585de268ad145e6aa1cc8439c076753a97c"
+     },
+     {
+      "box": 44,
+      "words": [68],
+      "text": "great",
+      "state": "single",
+      "rect": [106, 448, 181, 479],
+      "rgb_sha256": "4f4a1bd5ffc115ca52c9016e98d97c92916f09847fe8c28a9749391a96da155b"
+     },
+     {
+      "box": 45,
+      "words": [69],
+      "text": "day!",
+      "state": "single",
+      "rect": [182, 448, 246, 478],
+      "rgb_sha256": "7ec6a849656892141efca37481a6b1c372da52d2796da84c150924a1e34d2f84"
+     }
+    ],
+    "2": [
+     {
+      "box": 2,
+      "words": [1],
+      "text": "6640",
+      "state": "single",
+      "rect": [18, 39, 79, 65],
+      "rgb_sha256": "c80b963ae0bed77510cc075f598ac77a38595a3132bc5ac93941262fef918536"
+     },
+     {
+      "box": 3,
+      "words": [2],
+      "text": "Ortiz",
+      "state": "single",
+      "rect": [77, 38, 156, 65],
+      "rgb_sha256": "088a2fc69a07e7ff89a374570172b2559ff2145f7bc3dd0430b77f66f33aba9e"
+     },
+     {
+      "box": 4,
+      "words": [3],
+      "text": "Cove,",
+      "state": "single",
+      "rect": [158, 41, 226, 66],
+      "rgb_sha256": "b82d2e43af85b41ac8be46624d8416a2230db635859d561fef6c00e367900f39"
+     },
+     {
+      "box": 5,
+      "words": [4],
+      "text": "Markmouth,",
+      "state": "single",
+      "rect": [234, 38, 370, 65],
+      "rgb_sha256": "eeb98ae746e770d52c2474bc160259b4bc397e20bfc6d71280dec50c398cfdb8"
+     },
+     {
+      "box": 6,
+      "words": [5],
+      "text": "PW",
+      "state": "single",
+      "rect": [379, 38, 415, 65],
+      "rgb_sha256": "5d8028c235a5793cfdf49453274e284b2d6d8325e9fc9ef4fe7f5f597d9a3669"
+     },
+     {
+      "box": 7,
+      "words": [6],
+      "text": "69940",
+      "state": "single",
+      "rect": [17, 57, 89, 84],
+      "rgb_sha256": "e4f2d64e6528628dac8f3d3a46a5ed15c92aa3b0a8a23193223961637715c7ff"
+     },
+     {
+      "box": 8,
+      "words": [7],
+      "text": "Transaction",
+      "state": "single",
+      "rect": [16, 90, 166, 114],
+      "rgb_sha256": "86174cc82a818ff28f133666825735afc56fd8c68570a4f3959f2eabe125ee1c"
+     },
+     {
+      "box": 9,
+      "words": [8],
+      "text": "ID:",
+      "state": "single",
+      "rect": [173, 90, 217, 115],
+      "rgb_sha256": "79537ee8ed036681ab044a0b9f832579618fe046256357b9a107473ec22a8e4d"
+     },
+     {
+      "box": 10,
+      "words": [9],
+      "text": "8F88C299",
+      "state": "single",
+      "rect": [226, 88, 336, 114],
+      "rgb_sha256": "7174d37b876f48070c0093c19993c00a7749efa03fdf143efef6bf1fc0f0cc94"
+     },
+     {
+      "box": 11,
+      "words": [10],
+      "text": "Date:",
+      "state": "single",
+      "rect": [17, 111, 84, 135],
+      "rgb_sha256": "ddb4d96aee786d89db590f263b7cf4efac133648b1696d879edf6d99b8e68b91"
+     },
+     {
+      "box": 12,
+      "words": [12],
+      "text": "11:25:12",
+      "state": "single",
+      "rect": [237, 106, 348, 135],
+      "rgb_sha256": "caa6a884b8e1240d8974689d0345fb320996efc8d6381af62a11757618f63345"
+     },
+     {
+      "box": 13,
+      "words": [13],
+      "text": "Item",
+      "state": "single",
+      "rect": [16, 149, 77, 175],
+      "rgb_sha256": "55a4f4c20808c81c389cfecbbda9562fa06283c8b2a156519a49640794c18396"
+     },
+     {
+      "box": 14,
+      "words": [15],
+      "text": "Price",
+      "state": "single",
+      "rect": [405, 149, 480, 175],
+      "rgb_sha256": "f252fe95742f87240897420f012c174ad9f0b70c24122fec70faf35934138362"
+     },
+     {
+      "box": 17,
+      "words": [17],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [132, 170, 257, 198],
+      "rgb_sha256": "1c58091561c7e939ee636f0ac829d105e5b326ff608238a530e750832a7dd17b"
+     },
+     {
+      "box": 18,
+      "words": [20],
+      "text": "43.31",
+      "state": "single",
+      "rect": [379, 169, 452, 195],
+      "rgb_sha256": "27868696c4dbca797c5a99ee263988a9b5ea83a1146b19e6d90c6d0789855695"
+     },
+     {
+      "box": 19,
+      "words": [22],
+      "text": "Conference",
+      "state": "single",
+      "rect": [16, 194, 154, 222],
+      "rgb_sha256": "02404b3c62e0c266ba10d511d680a08035b76462a08e7e9d2ecb9beaac039b80"
+     },
+     {
+      "box": 20,
+      "words": [23],
+      "text": "Product",
+      "state": "single",
+      "rect": [158, 193, 257, 222],
+      "rgb_sha256": "38f997a14eccd70ac00f19a308b6fd3561fd778625dbaadf12a5f87a6f6b617a"
+     },
+     {
+      "box": 22,
+      "words": [28],
+      "text": "Scientist",
+      "state": "single",
+      "rect": [15, 217, 142, 247],
+      "rgb_sha256": "3849317940926c2ee8fdb13d911248006e2bf27bf75cf4d772aef93f9be462ca"
+     },
+     {
+      "box": 23,
+      "words": [29],
+      "text": "Item",
+      "state": "single",
+      "rect": [144, 218, 208, 246],
+      "rgb_sha256": "aa74de5c97122431bb8fbc6519d9d48ca20ee423f31e22124b9e3d0b4ab37db3"
+     },
+     {
+      "box": 24,
+      "words": [34],
+      "text": "Situation",
+      "state": "single",
+      "rect": [14, 241, 143, 273],
+      "rgb_sha256": "7d145b6932648085563bae0503444519b118fe24213597760e970a4e328140f5"
+     },
+     {
+      "box": 25,
+      "words": [35],
+      "text": "Item",
+      "state": "single",
+      "rect": [143, 241, 209, 275],
+      "rgb_sha256": "996d0137dfa70dd4023c2c443b3c47ad8c8a22e7f28af95164d36dee0623c36a"
+     },
+     {
+      "box": 27,
+      "words": [40],
+      "text": "Life",
+      "state": "single",
+      "rect": [15, 266, 77, 296],
+      "rgb_sha256": "3c7af968f83db5f1813c29b84ba6e70b68fbde00cb210f3695ee78b4079d256b"
+     },
+     {
+      "box": 28,
+      "words": [41],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [77, 268, 205, 300],
+      "rgb_sha256": "d0488075eab0fe8ff8c86c011bd3509c4831f6c0ba6a61b03c3de7fa63e0f403"
+     },
+     {
+      "box": 30,
+      "words": [46],
+      "text": "Music",
+      "state": "single",
+      "rect": [14, 293, 90, 321],
+      "rgb_sha256": "4188e1acbdb4df42271d9b69dd4919216bd1c06f76bf2c635dc4cbf0ab07cb47"
+     },
+     {
+      "box": 31,
+      "words": [47],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [93, 294, 218, 322],
+      "rgb_sha256": "ea0cf14055d09b83e77bf629dce1ae122fcf9abda51400a6ab96003586e3ad48"
+     },
+     {
+      "box": 32,
+      "words": [50],
+      "text": "24.45",
+      "state": "single",
+      "rect": [379, 295, 454, 319],
+      "rgb_sha256": "95e47055700b626a7853f91bcf81c94ef39ca82c50e688cf79f53ede7cf2a490"
+     },
+     {
+      "box": 33,
+      "words": [52],
+      "text": "Subtotal:",
+      "state": "single",
+      "rect": [194, 330, 308, 353],
+      "rgb_sha256": "b925bf757623bf9eb955e9b0f9623767b4cc26721e5668270f389c2c36c80edc"
+     },
+     {
+      "box": 34,
+      "words": [53],
+      "text": "$524.14",
+      "state": "single",
+      "rect": [376, 328, 473, 356],
+      "rgb_sha256": "35ea419bb13b227c9046656be3622fd40acd4ac6ea5593135efacd6bb83f4837"
+     },
+     {
+      "box": 35,
+      "words": [54],
+      "text": "GST",
+      "state": "single",
+      "rect": [192, 349, 240, 375],
+      "rgb_sha256": "90f1eb90df9a31d9d3a32d3d7043084ace740590e3a6a78530e08f1ae19144bc"
+     },
+     {
+      "box": 36,
+      "words": [57],
+      "text": "PST",
+      "state": "single",
+      "rect": [193, 368, 239, 394],
+      "rgb_sha256": "6a055ca289dab3e952cdce6a36012e1994a5b202d2fffe2ab1ff61cfa653f198"
+     },
+     {
+      "box": 37,
+      "words": [60],
+      "text": "Total:",
+      "state": "single",
+      "rect": [233, 390, 307, 413],
+      "rgb_sha256": "cca7f3ec6d3bb1682f6f7622fccc1393b1e06acfbf2a8e3c51774bb810d67170"
+     },
+     {
+      "box": 38,
+      "words": [61],
+      "text": "$587.04",
+      "state": "single",
+      "rect": [376, 387, 473, 414],
+      "rgb_sha256": "a1c1325d57078e96e8d3b2d2eba04f36a44f460e5f013e666c73edc56b135992"
+     },
+     {
+      "box": 39,
+      "words": [62],
+      "text": "Payment:",
+      "state": "single",
+      "rect": [15, 429, 124, 457],
+      "rgb_sha256": "b6de1e07b09b75980b4dcd03e1834923b645210cb9eaa5f2b13f839278b81a59"
+     },
+     {
+      "box": 40,
+      "words": [63],
+      "text": "Gift",
+      "state": "single",
+      "rect": [130, 426, 194, 458],
+      "rgb_sha256": "b16734333f7d94d609d80ed879baa038ea2e1650a4463e1e3f9b9722baabeea9"
+     },
+     {
+      "box": 41,
+      "words": [64],
+      "text": "Card",
+      "state": "single",
+      "rect": [195, 427, 260, 457],
+      "rgb_sha256": "de1e197a1a1f317a9146a5f6b3d56967b192c8ebd755bfb82761b28d267aff19"
+     },
+     {
+      "box": 42,
+      "words": [65],
+      "text": "(****3486)",
+      "state": "single",
+      "rect": [265, 427, 397, 456],
+      "rgb_sha256": "db7c6d662dda9fe95a5ec64f0441f02c51eb11ee73a66eb3d067799da3231819"
+     },
+     {
+      "box": 43,
+      "words": [66],
+      "text": "Have",
+      "state": "single",
+      "rect": [15, 449, 76, 475],
+      "rgb_sha256": "7c478d30e2b9993f746910c61892c585de268ad145e6aa1cc8439c076753a97c"
+     },
+     {
+      "box": 44,
+      "words": [68],
+      "text": "great",
+      "state": "single",
+      "rect": [106, 448, 181, 479],
+      "rgb_sha256": "4f4a1bd5ffc115ca52c9016e98d97c92916f09847fe8c28a9749391a96da155b"
+     },
+     {
+      "box": 45,
+      "words": [69],
+      "text": "day!",
+      "state": "single",
+      "rect": [182, 448, 246, 478],
+      "rgb_sha256": "7ec6a849656892141efca37481a6b1c372da52d2796da84c150924a1e34d2f84"
+     }
+    ],
+    "0": [
+     {
+      "box": 2,
+      "words": [1],
+      "text": "6640",
+      "state": "single",
+      "rect": [18, 39, 79, 65],
+      "rgb_sha256": "c80b963ae0bed77510cc075f598ac77a38595a3132bc5ac93941262fef918536"
+     },
+     {
+      "box": 3,
+      "words": [2],
+      "text": "Ortiz",
+      "state": "single",
+      "rect": [77, 38, 156, 65],
+      "rgb_sha256": "088a2fc69a07e7ff89a374570172b2559ff2145f7bc3dd0430b77f66f33aba9e"
+     },
+     {
+      "box": 4,
+      "words": [3],
+      "text": "Cove,",
+      "state": "single",
+      "rect": [158, 41, 226, 66],
+      "rgb_sha256": "b82d2e43af85b41ac8be46624d8416a2230db635859d561fef6c00e367900f39"
+     },
+     {
+      "box": 5,
+      "words": [4],
+      "text": "Markmouth,",
+      "state": "single",
+      "rect": [234, 38, 370, 65],
+      "rgb_sha256": "eeb98ae746e770d52c2474bc160259b4bc397e20bfc6d71280dec50c398cfdb8"
+     },
+     {
+      "box": 6,
+      "words": [5],
+      "text": "PW",
+      "state": "single",
+      "rect": [379, 38, 415, 65],
+      "rgb_sha256": "5d8028c235a5793cfdf49453274e284b2d6d8325e9fc9ef4fe7f5f597d9a3669"
+     },
+     {
+      "box": 7,
+      "words": [6],
+      "text": "69940",
+      "state": "single",
+      "rect": [17, 57, 89, 84],
+      "rgb_sha256": "e4f2d64e6528628dac8f3d3a46a5ed15c92aa3b0a8a23193223961637715c7ff"
+     },
+     {
+      "box": 8,
+      "words": [7],
+      "text": "Transaction",
+      "state": "single",
+      "rect": [16, 90, 166, 114],
+      "rgb_sha256": "86174cc82a818ff28f133666825735afc56fd8c68570a4f3959f2eabe125ee1c"
+     },
+     {
+      "box": 9,
+      "words": [8],
+      "text": "ID:",
+      "state": "single",
+      "rect": [173, 90, 217, 115],
+      "rgb_sha256": "79537ee8ed036681ab044a0b9f832579618fe046256357b9a107473ec22a8e4d"
+     },
+     {
+      "box": 10,
+      "words": [9],
+      "text": "8F88C299",
+      "state": "single",
+      "rect": [226, 88, 336, 114],
+      "rgb_sha256": "7174d37b876f48070c0093c19993c00a7749efa03fdf143efef6bf1fc0f0cc94"
+     },
+     {
+      "box": 11,
+      "words": [10],
+      "text": "Date:",
+      "state": "single",
+      "rect": [17, 111, 84, 135],
+      "rgb_sha256": "ddb4d96aee786d89db590f263b7cf4efac133648b1696d879edf6d99b8e68b91"
+     },
+     {
+      "box": 12,
+      "words": [12],
+      "text": "11:25:12",
+      "state": "single",
+      "rect": [237, 106, 348, 135],
+      "rgb_sha256": "caa6a884b8e1240d8974689d0345fb320996efc8d6381af62a11757618f63345"
+     },
+     {
+      "box": 13,
+      "words": [13],
+      "text": "Item",
+      "state": "single",
+      "rect": [16, 149, 77, 175],
+      "rgb_sha256": "55a4f4c20808c81c389cfecbbda9562fa06283c8b2a156519a49640794c18396"
+     },
+     {
+      "box": 14,
+      "words": [15],
+      "text": "Price",
+      "state": "single",
+      "rect": [405, 149, 480, 175],
+      "rgb_sha256": "f252fe95742f87240897420f012c174ad9f0b70c24122fec70faf35934138362"
+     },
+     {
+      "box": 17,
+      "words": [17],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [132, 170, 257, 198],
+      "rgb_sha256": "1c58091561c7e939ee636f0ac829d105e5b326ff608238a530e750832a7dd17b"
+     },
+     {
+      "box": 18,
+      "words": [20],
+      "text": "43.31",
+      "state": "single",
+      "rect": [379, 169, 452, 195],
+      "rgb_sha256": "27868696c4dbca797c5a99ee263988a9b5ea83a1146b19e6d90c6d0789855695"
+     },
+     {
+      "box": 19,
+      "words": [22],
+      "text": "Conference",
+      "state": "single",
+      "rect": [16, 194, 154, 222],
+      "rgb_sha256": "02404b3c62e0c266ba10d511d680a08035b76462a08e7e9d2ecb9beaac039b80"
+     },
+     {
+      "box": 20,
+      "words": [23],
+      "text": "Product",
+      "state": "single",
+      "rect": [158, 193, 257, 222],
+      "rgb_sha256": "38f997a14eccd70ac00f19a308b6fd3561fd778625dbaadf12a5f87a6f6b617a"
+     },
+     {
+      "box": 22,
+      "words": [28],
+      "text": "Scientist",
+      "state": "single",
+      "rect": [15, 217, 142, 247],
+      "rgb_sha256": "3849317940926c2ee8fdb13d911248006e2bf27bf75cf4d772aef93f9be462ca"
+     },
+     {
+      "box": 23,
+      "words": [29],
+      "text": "Item",
+      "state": "single",
+      "rect": [144, 218, 208, 246],
+      "rgb_sha256": "aa74de5c97122431bb8fbc6519d9d48ca20ee423f31e22124b9e3d0b4ab37db3"
+     },
+     {
+      "box": 24,
+      "words": [34],
+      "text": "Situation",
+      "state": "single",
+      "rect": [14, 241, 143, 273],
+      "rgb_sha256": "7d145b6932648085563bae0503444519b118fe24213597760e970a4e328140f5"
+     },
+     {
+      "box": 25,
+      "words": [35],
+      "text": "Item",
+      "state": "single",
+      "rect": [143, 241, 209, 275],
+      "rgb_sha256": "996d0137dfa70dd4023c2c443b3c47ad8c8a22e7f28af95164d36dee0623c36a"
+     },
+     {
+      "box": 27,
+      "words": [40],
+      "text": "Life",
+      "state": "single",
+      "rect": [15, 266, 77, 296],
+      "rgb_sha256": "3c7af968f83db5f1813c29b84ba6e70b68fbde00cb210f3695ee78b4079d256b"
+     },
+     {
+      "box": 28,
+      "words": [41],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [77, 268, 205, 300],
+      "rgb_sha256": "d0488075eab0fe8ff8c86c011bd3509c4831f6c0ba6a61b03c3de7fa63e0f403"
+     },
+     {
+      "box": 30,
+      "words": [46],
+      "text": "Music",
+      "state": "single",
+      "rect": [14, 293, 90, 321],
+      "rgb_sha256": "4188e1acbdb4df42271d9b69dd4919216bd1c06f76bf2c635dc4cbf0ab07cb47"
+     },
+     {
+      "box": 31,
+      "words": [47],
+      "text": "Accessory",
+      "state": "single",
+      "rect": [93, 294, 218, 322],
+      "rgb_sha256": "ea0cf14055d09b83e77bf629dce1ae122fcf9abda51400a6ab96003586e3ad48"
+     },
+     {
+      "box": 32,
+      "words": [50],
+      "text": "24.45",
+      "state": "single",
+      "rect": [379, 295, 454, 319],
+      "rgb_sha256": "95e47055700b626a7853f91bcf81c94ef39ca82c50e688cf79f53ede7cf2a490"
+     },
+     {
+      "box": 33,
+      "words": [52],
+      "text": "Subtotal:",
+      "state": "single",
+      "rect": [194, 330, 308, 353],
+      "rgb_sha256": "b925bf757623bf9eb955e9b0f9623767b4cc26721e5668270f389c2c36c80edc"
+     },
+     {
+      "box": 34,
+      "words": [53],
+      "text": "$524.14",
+      "state": "single",
+      "rect": [376, 328, 473, 356],
+      "rgb_sha256": "35ea419bb13b227c9046656be3622fd40acd4ac6ea5593135efacd6bb83f4837"
+     },
+     {
+      "box": 35,
+      "words": [54],
+      "text": "GST",
+      "state": "single",
+      "rect": [192, 349, 240, 375],
+      "rgb_sha256": "90f1eb90df9a31d9d3a32d3d7043084ace740590e3a6a78530e08f1ae19144bc"
+     },
+     {
+      "box": 36,
+      "words": [57],
+      "text": "PST",
+      "state": "single",
+      "rect": [193, 368, 239, 394],
+      "rgb_sha256": "6a055ca289dab3e952cdce6a36012e1994a5b202d2fffe2ab1ff61cfa653f198"
+     },
+     {
+      "box": 37,
+      "words": [60],
+      "text": "Total:",
+      "state": "single",
+      "rect": [233, 390, 307, 413],
+      "rgb_sha256": "cca7f3ec6d3bb1682f6f7622fccc1393b1e06acfbf2a8e3c51774bb810d67170"
+     },
+     {
+      "box": 38,
+      "words": [61],
+      "text": "$587.04",
+      "state": "single",
+      "rect": [376, 387, 473, 414],
+      "rgb_sha256": "a1c1325d57078e96e8d3b2d2eba04f36a44f460e5f013e666c73edc56b135992"
+     },
+     {
+      "box": 39,
+      "words": [62],
+      "text": "Payment:",
+      "state": "single",
+      "rect": [15, 429, 124, 457],
+      "rgb_sha256": "b6de1e07b09b75980b4dcd03e1834923b645210cb9eaa5f2b13f839278b81a59"
+     },
+     {
+      "box": 40,
+      "words": [63],
+      "text": "Gift",
+      "state": "single",
+      "rect": [130, 426, 194, 458],
+      "rgb_sha256": "b16734333f7d94d609d80ed879baa038ea2e1650a4463e1e3f9b9722baabeea9"
+     },
+     {
+      "box": 41,
+      "words": [64],
+      "text": "Card",
+      "state": "single",
+      "rect": [195, 427, 260, 457],
+      "rgb_sha256": "de1e197a1a1f317a9146a5f6b3d56967b192c8ebd755bfb82761b28d267aff19"
+     },
+     {
+      "box": 42,
+      "words": [65],
+      "text": "(****3486)",
+      "state": "single",
+      "rect": [265, 427, 397, 456],
+      "rgb_sha256": "db7c6d662dda9fe95a5ec64f0441f02c51eb11ee73a66eb3d067799da3231819"
+     },
+     {
+      "box": 43,
+      "words": [66],
+      "text": "Have",
+      "state": "single",
+      "rect": [15, 449, 76, 475],
+      "rgb_sha256": "7c478d30e2b9993f746910c61892c585de268ad145e6aa1cc8439c076753a97c"
+     },
+     {
+      "box": 44,
+      "words": [68],
+      "text": "great",
+      "state": "single",
+      "rect": [106, 448, 181, 479],
+      "rgb_sha256": "4f4a1bd5ffc115ca52c9016e98d97c92916f09847fe8c28a9749391a96da155b"
+     },
+     {
+      "box": 45,
+      "words": [69],
+      "text": "day!",
+      "state": "single",
+      "rect": [182, 448, 246, 478],
+      "rgb_sha256": "7ec6a849656892141efca37481a6b1c372da52d2796da84c150924a1e34d2f84"
+     }
+    ]
+   }
+  }
+ }
+}

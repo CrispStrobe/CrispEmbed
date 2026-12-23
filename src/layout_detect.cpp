@@ -1560,13 +1560,18 @@ std::vector<region> detect(context * ctx, const float * pixels, int orig_h, int 
 
     // CPU LayerNorm
 
-    // Apply valid_mask to memory (zeros out padding positions)
+    // --- Query initialization: select top-K from encoder output ---
+    // 1. Project memory through enc_output: linear + norm
+    std::vector<float> enc_proj(D * total_tokens);
+    cpu_linear(memory.data(), enc_proj.data(), D, D, total_tokens, ctx->decoder.enc_proj_w, nullptr);
+    // RT-DETRv2 masks only the proposal input. Zeroing the bias-free
+    // projection is equivalent and keeps memory intact for cross-attention.
     if (ctx->decoder.valid_mask) {
         // valid_mask is [1, N_total, 1] — broadcast over channels
         auto mask = tensor_to_f32(ctx->decoder.valid_mask);
         for (int n = 0; n < total_tokens; n++)
             if (mask[n] == 0.0f)
-                for (int d = 0; d < D; d++) memory[d * total_tokens + n] = 0.0f;
+                for (int d = 0; d < D; d++) enc_proj[d * total_tokens + n] = 0.0f;
         if (core_env::on("LAYOUT_DEBUG")) {
             int n_valid = 0;
             for (auto v : mask)
@@ -1575,10 +1580,6 @@ std::vector<region> detect(context * ctx, const float * pixels, int orig_h, int 
         }
     }
 
-    // --- Query initialization: select top-K from encoder output ---
-    // 1. Project memory through enc_output: linear + norm
-    std::vector<float> enc_proj(D * total_tokens);
-    cpu_linear(memory.data(), enc_proj.data(), D, D, total_tokens, ctx->decoder.enc_proj_w, nullptr);
     // Add enc_output.proj.bias if exists
     {
         ggml_tensor * proj_b = ctx->wl.tensors.count("model.decoder.enc_output.proj.bias")
@@ -2259,10 +2260,10 @@ std::vector<region> detect(context * ctx, const float * pixels, int orig_h, int 
         // Refine reference points: sigmoid(inverse_sigmoid(ref) + delta)
         for (int q = 0; q < N_queries; q++) {
             for (int d = 0; d < 4; d++) {
-                float r = ref_points[q * 4 + d];
-                // inverse sigmoid: log(r / (1 - r))
-                r = std::max(1e-6f, std::min(r, 1.0f - 1e-6f));
-                float inv_sig = logf(r / (1.0f - r));
+                // Match RT-DETRv2 inverse_sigmoid at saturated box edges.
+                constexpr float eps = 1e-5f;
+                const float r = ref_points[q * 4 + d]; // previous sigmoid, in [0, 1]
+                const float inv_sig = logf(std::max(r, eps) / std::max(1.0f - r, eps));
                 float refined = 1.0f / (1.0f + expf(-(inv_sig + bbox_delta[d * N_queries + q])));
                 ref_points[q * 4 + d] = refined;
             }
@@ -2403,20 +2404,8 @@ static std::vector<region> heron_detect_rgb(context * ctx, const uint8_t * raw, 
             }
         }
     }
-    float scale_x = (float)W / img_w;
-    float scale_y = (float)H / img_h;
-
-    auto results = detect(ctx, pixels.data(), img_h, img_w, score_threshold);
-
-    // Scale coordinates back to original image
-    for (auto & r : results) {
-        r.x1 /= scale_x;
-        r.x2 /= scale_x;
-        r.y1 /= scale_y;
-        r.y2 /= scale_y;
-    }
-
-    return results;
+    // detect() maps normalized boxes directly to the original page dimensions.
+    return detect(ctx, pixels.data(), img_h, img_w, score_threshold);
 }
 
 std::vector<region> detect_file(context * ctx, const char * path, float score_threshold) {

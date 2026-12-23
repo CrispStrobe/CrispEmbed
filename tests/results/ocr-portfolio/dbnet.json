@@ -1,0 +1,132 @@
+{
+ "det": "980de5fa2523c5b8257fca82f51a5b5de13c9716",
+ "rec": "6336865663c9068c3dae952dd514f30fd76d99b1",
+ "cases": {
+  "cc0/commons_example_receipt.png": {
+   "1": {
+    "boxes": 31,
+    "peak": 0.9993,
+    "above": 27795,
+    "regions": 21,
+    "chars": 130,
+    "gold": 407,
+    "edits": 345,
+    "folded": 283
+   },
+   "1.5": {
+    "boxes": 46,
+    "peak": 0.9998,
+    "above": 58628,
+    "regions": 39,
+    "chars": 229,
+    "gold": 407,
+    "edits": 313,
+    "folded": 196
+   },
+   "2": {
+    "boxes": 46,
+    "peak": 0.9998,
+    "above": 58628,
+    "regions": 39,
+    "chars": 229,
+    "gold": 407,
+    "edits": 313,
+    "folded": 196
+   },
+   "0": {
+    "boxes": 46,
+    "peak": 0.9998,
+    "above": 58628,
+    "regions": 39,
+    "chars": 229,
+    "gold": 407,
+    "edits": 313,
+    "folded": 196
+   }
+  },
+  "cc0/simple_form.png": {
+   "1": {
+    "boxes": 1,
+    "peak": 0.9795,
+    "above": 3125,
+    "regions": 0,
+    "chars": 0,
+    "gold": 247,
+    "edits": null,
+    "folded": null
+   },
+   "1.5": {
+    "boxes": 14,
+    "peak": 0.9948,
+    "above": 6313,
+    "regions": 2,
+    "chars": 17,
+    "gold": 247,
+    "edits": 238,
+    "folded": 231
+   },
+   "2": {
+    "boxes": 26,
+    "peak": 0.998,
+    "above": 9800,
+    "regions": 14,
+    "chars": 90,
+    "gold": 247,
+    "edits": 216,
+    "folded": 192
+   },
+   "0": {
+    "boxes": 28,
+    "peak": 0.9986,
+    "above": 13285,
+    "regions": 10,
+    "chars": 71,
+    "gold": 247,
+    "edits": 220,
+    "folded": 197
+   }
+  },
+  "fox.png": {
+   "1": {
+    "boxes": 10,
+    "peak": 1.0,
+    "above": 10509,
+    "regions": 10,
+    "chars": 50,
+    "gold": 50,
+    "edits": 34,
+    "folded": 1
+   },
+   "1.5": {
+    "boxes": 10,
+    "peak": 1.0,
+    "above": 23375,
+    "regions": 10,
+    "chars": 50,
+    "gold": 50,
+    "edits": 34,
+    "folded": 1
+   },
+   "2": {
+    "boxes": 10,
+    "peak": 0.9999,
+    "above": 39574,
+    "regions": 10,
+    "chars": 49,
+    "gold": 50,
+    "edits": 35,
+    "folded": 2
+   },
+   "0": {
+    "boxes": 10,
+    "peak": 0.9999,
+    "above": 61451,
+    "regions": 10,
+    "chars": 49,
+    "gold": 50,
+    "edits": 35,
+    "folded": 2
+   }
+  }
+ }
+}

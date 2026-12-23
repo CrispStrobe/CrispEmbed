@@ -1,0 +1,40 @@
+{
+ "granite-vision-3.3-2b-mixed-anyres": {
+  "real_en-form-economic-journal-67.jpg": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 693.04,
+   "code": 0,
+   "length": 2147,
+   "truth_length": 2178,
+   "cer": 0.0780532598714417,
+   "repeat": false,
+   "expected_words": 400,
+   "found_words": 394,
+   "matched_words": 381,
+   "opening_trigram_count": 1,
+   "grid": [
+    4,
+    2
+   ],
+   "packed": 5349
+  },
+  "table.png": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 584.96,
+   "code": 0,
+   "length": 457,
+   "truth_length": 457,
+   "cer": 0.002188183807439825,
+   "repeat": false,
+   "expected_words": 88,
+   "found_words": 88,
+   "matched_words": 88,
+   "opening_trigram_count": 1,
+   "grid": [
+    3,
+    3
+   ],
+   "packed": 5427
+  }
+ }
+}

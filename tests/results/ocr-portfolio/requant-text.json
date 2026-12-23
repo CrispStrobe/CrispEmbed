@@ -1,0 +1,80 @@
+{
+ "granite-vision-3.3-2b-f16": {
+  "current/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "current/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 404,
+   "gold": 407,
+   "edits": 30
+  },
+  "protected/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "protected/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 404,
+   "gold": 407,
+   "edits": 31
+  }
+ },
+ "qari-ocr-2b-f16": {
+  "current/cc0/arabic_printed_line.png": {
+   "rc": 0,
+   "length": 13,
+   "gold": 12,
+   "edits": 6
+  },
+  "current/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "protected/cc0/arabic_printed_line.png": {
+   "rc": 0,
+   "length": 13,
+   "gold": 12,
+   "edits": 6
+  },
+  "protected/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  }
+ },
+ "trocr-small-printed-f16": {
+  "current/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 34
+  },
+  "current/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 130,
+   "gold": 407,
+   "edits": 345
+  },
+  "protected/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 34
+  },
+  "protected/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 130,
+   "gold": 407,
+   "edits": 345
+  }
+ }
+}

@@ -18,7 +18,9 @@ class OvisAdapterContract(unittest.TestCase):
         self.assertRegex(cxx, r"case 21:\s*return E::ovisocr2;")
         self.assertIn("21=ovisocr2", (ROOT / "src/crispembed.h").read_text())
         self.assertIn("21=ovisocr2", (ROOT / "crispembed-sys/src/lib.rs").read_text())
-        self.assertIn("21=ovisocr2", (ROOT / "crispembed/src/lib.rs").read_text())
+        self.assertIn("CRISPEMBED_OCR_ENGINE_OVISOCR2: c_int = 21;", (ROOT / "crispembed-sys/src/lib.rs").read_text())
+        self.assertIn("OCR_ENGINE_OVISOCR2: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_OVISOCR2;",
+                      (ROOT / "crispembed/src/lib.rs").read_text())
 
     def test_pipeline_selector_rejects_other_profiles_and_missing_gates(self):
         source = (ROOT / "src/ocr_orchestrator.cpp").read_text()

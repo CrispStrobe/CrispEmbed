@@ -34,6 +34,7 @@ struct context;
 enum class score_mode {
     fast,
     accurate,
+    fast_adaptive, // PP-OCRv6 opt-in: component scoring for pixel-aligned boxes
 };
 
 // Geometry and DB post-processing controls shared by routed detector callers.

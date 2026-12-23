@@ -1,4 +1,8 @@
 #include "qwen35_ocr.h"
+#include "qwen35_image_bounds.h"
+#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+#include "../tests/qwen35_parity.h"
+#endif
 #include "qwen35_frontend.h"
 #include "qwen35_decoder.h"
 #include "qwen35_graph_kv_decoder.h"
@@ -171,6 +175,12 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     }
     qwen35_ocr::image_inputs image;
     qwen35_ocr::image_config limits = c.tokenizer.image_limits();
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_4K
+    if (!c.tokenizer.is_ovisocr3()) return c.fail("Markdown experiment expects OvisOCR3");
+#ifndef CRISPEMBED_OVISOCR3_AUDIT_PAPER
+    limits.fit_patches = qwen35_ocr::vision_token_limit;
+#endif
+#endif
     // OvisOCR2: the reference processor resizes up to 2880x2880; native
     // vision is qualified only up to its patch bound. Over it, run the
     // processor's smart-resize at the bound (a measured fit, reported here)
@@ -190,15 +200,32 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     }
     if (!qwen35_ocr::preprocess_rgb(pixels, h, w, limits, image))
         return c.fail(patch_bound_message(w, h, limits).c_str());
+#ifdef CRISPEMBED_OVISOCR3_AUDIT_4K
+    if (image.patches.size() > size_t(qwen35_ocr::vision_token_limit) * 1536)
+        return c.fail("Markdown test patch limit exceeded");
+#else
     // Ovis2 large-image gates must not extend the distinct Ovis3 profile.
     if (c.tokenizer.is_ovisocr3() && image.patches.size() > size_t(1024) * 1536)
         return c.fail("OvisOCR3 image exceeds the 1024-patch qualification bound");
+#endif
     stage.next(profile_event::prompt);
     std::vector<int> ids, modalities;
     std::string rendered;
     if (!c.tokenizer.image_prompt(prompt ? std::string(prompt, length) : "", int(image.patches.size() / 1536 / 4), ids,
                                   modalities, rendered))
         return c.fail("invalid or oversized image prompt");
+#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+    const auto trace = [](const char * name, const auto & values, const char * mode = "wb") {
+        auto * file = std::fopen(name, mode);
+        if (!file) return false;
+        const auto count = std::fwrite(values.data(), sizeof(values[0]), values.size(), file);
+        return std::fclose(file) == 0 && count == values.size();
+    };
+    if (!c.tokenizer.is_ovisocr3() || !trace("input_ids.bin", ids) || !trace("mm_token_type_ids.bin", modalities) ||
+        !trace("pixel_values.bin", image.patches) || !trace("prompt.bin", rendered) ||
+        !trace("image_grid_thw.bin", image.grid))
+        return c.fail("Markdown input capture failed");
+#endif
     qwen35_ocr::position_outputs pos;
     if (!qwen35_ocr::image_positions(modalities, image.grid, 2, pos)) return c.fail("invalid multimodal positions");
     stage.next(profile_event::vision, profile_phase::vision);
@@ -240,13 +267,35 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
             return qwen35_ocr::decoder_cpu(c.decoder, {}, input, coords, 1, count, c.threads, previous, current,
                                            weights_cache);
         current = {};
+#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+        if (!graph_kv->forward(input, count, c.threads, current.logits, previous ? nullptr : &current.hidden,
+                               previous ? nullptr : &current.norm, coords))
+            return false;
+#else
         if (!graph_kv->forward(input, count, c.threads, current.logits, nullptr, nullptr, coords)) return false;
+#endif
         current.cache.tokens = graph_kv->tokens();
         return true;
     };
     if (graph_kv) graph_kv->reset();
     if (pipeline) pipeline->reset();
     if (!run_decoder(hidden.data(), pos.axes.data(), int(ids.size()), nullptr)) return c.fail("decoder prefill failed");
+#ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
+    crispembed_diff::Ref reference;
+    if (!reference.load("prefill.gguf")) return c.fail("Missing Markdown prefill reference");
+    int failures = 0;
+    const auto compare = [&](const std::string & name, const std::vector<float> & values) {
+        if (!qwen35_compare(reference, "prefill." + name, values)) ++failures;
+    };
+    compare("vision.embedded", visual.embedded);
+    for (size_t i = 0; i < visual.hidden.size(); ++i) compare("vision.layer." + std::to_string(i), visual.hidden[i]);
+    compare("vision.merger", visual.merged);
+    compare("decoder.inputs_embeds", hidden);
+    for (size_t i = 0; i < current.hidden.size(); ++i) compare("decoder.layer." + std::to_string(i), current.hidden[i]);
+    compare("decoder.norm", current.norm);
+    // Keep decoding to determine whether a numerical difference changes the output.
+    std::printf("MARKDOWN_PREFILL_FAILURES %d\n", failures);
+#endif
     if (c.stage_observer) {
         const auto emit = [&](const std::string & name, const std::vector<float> & values) {
             c.stage_observer(c.stage_observer_user, name.c_str(), values.data(), int(values.size()));
@@ -265,6 +314,9 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
         if (current.logits.size() != 248320 ||
             !std::all_of(current.logits.begin(), current.logits.end(), [](float x) { return std::isfinite(x); }))
             return c.fail("nonfinite or missing vocabulary scores");
+#if defined(CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT) && !defined(CRISPEMBED_OVISOCR3_AUDIT_4K)
+        if (!trace("logits.bin", current.logits, step ? "ab" : "wb")) return c.fail("Markdown logits capture failed");
+#endif
         if (c.logit_observer)
             c.logit_observer(c.logit_observer_user, step, current.logits.data(), int(current.logits.size()));
         const auto best = std::max_element(current.logits.begin(), current.logits.end());
@@ -286,7 +338,7 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
             c.stop = QWEN35_OCR_MAX_TOKENS;
             break;
         }
-        if (current.cache.tokens >= 4096) {
+        if (current.cache.tokens >= qwen35_ocr::kv_token_limit) {
             c.stop = QWEN35_OCR_CONTEXT_LIMIT;
             break;
         }
@@ -346,11 +398,12 @@ extern "C" qwen35_ocr_context * qwen35_ocr_init(const char * path, int threads) 
             // Default-on since 2026-11-11 (owner-approved, IDs/text/EOS-exact contract on the
             // eleven-case OvisOCR2 set); =0 restores decoder_cpu, the frozen reference path.
             // Matmul precision: CRISPEMBED_QWEN35_GRAPH_MATMUL, "native" when unset (stored F16
-            // matrices, no F32 copies). Capacity = the 4096-token context limit of the greedy loop.
+            // matrices, no F32 copies). Capacity follows the greedy loop (4096 except in the paper test).
         } else if (!core_env::explicitly_off("CRISPEMBED_QWEN35_OCR_GRAPH_DECODER") &&
                    qwen35_ocr::graph_kv_decoder::enabled()) {
             c->graph_kv = std::make_unique<qwen35_ocr::graph_kv_decoder>();
-            if (!c->graph_kv->init(c->decoder, {}, c->backend, 4096, true, "native")) return nullptr;
+            if (!c->graph_kv->init(c->decoder, {}, c->backend, qwen35_ocr::kv_token_limit, true, "native"))
+                return nullptr;
         }
         return c.release();
     } catch (...) {

@@ -1617,6 +1617,10 @@ static int cli_main(int argc, char ** argv) {
                                      : (eid == 17) ? "easyocr-english-g2"
                                                    : "qwen2vl-ocr";
                 mb = resolve(ocr_rec_path.empty() ? rdflt : ocr_rec_path);
+                if ((eid == 0 || eid == 1) && (ma.empty() || mb.empty())) {
+                    fprintf(stderr, "error: OCR pipeline could not resolve detector or recognizer\n");
+                    return 1;
+                }
                 // Optional PP-LCNet 0/180 line-orientation classifier. Without
                 // it the ppocrv6 stage falls back to its heuristic orientation
                 // check, which is a different (weaker) decision, not a no-op.
@@ -2316,7 +2320,7 @@ static int cli_main(int argc, char ** argv) {
             return 1;
         }
         int w, h, ch;
-        unsigned char * data = stbi_load(pix2struct_path.c_str(), &w, &h, &ch, 0);
+        unsigned char * data = stbi_load(pix2struct_path.c_str(), &w, &h, &ch, STBI_rgb);
         if (!data) {
             fprintf(stderr, "error: cannot load %s\n", pix2struct_path.c_str());
             crispembed_pix2struct_free(p2s);

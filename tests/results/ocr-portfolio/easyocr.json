@@ -1,0 +1,244 @@
+{
+ "model": "english_g2",
+ "source": "8d7f4e296732b30700514565e78b2e3460caea12",
+ "lines": {
+  "lines.fox.f16.legacy.vs_python_rgb_array": "2/2 max_dconf=0.19042 same_crops=True",
+  "lines.fox.f16.legacy.vs_python_path": "2/2 max_dconf=0.19042 same_crops=True",
+  "lines.fox.f16.floor.vs_python_rgb_array": "2/2 max_dconf=0.00213 same_crops=True",
+  "lines.fox.f16.floor.vs_python_path": "2/2 max_dconf=0.00213 same_crops=True",
+  "lines.fox.f16.retry.vs_python_rgb_array": "2/2 max_dconf=0.19042 same_crops=True",
+  "lines.fox.f16.retry.vs_python_path": "2/2 max_dconf=0.19042 same_crops=True",
+  "lines.fox.f16.default.vs_python_rgb_array": "2/2 max_dconf=0.00213 same_crops=True",
+  "lines.fox.f16.default.vs_python_path": "2/2 max_dconf=0.00213 same_crops=True",
+  "lines.fox.f16.libpng.vs_python_rgb_array": "2/2 max_dconf=0.00213 same_crops=True",
+  "lines.fox.f16.libpng.vs_python_path": "2/2 max_dconf=0.00213 same_crops=True",
+  "lines.fox.f32.legacy.vs_python_rgb_array": "2/2 max_dconf=0.19037 same_crops=True",
+  "lines.fox.f32.legacy.vs_python_path": "2/2 max_dconf=0.19037 same_crops=True",
+  "lines.fox.f32.floor.vs_python_rgb_array": "2/2 max_dconf=0.00244 same_crops=True",
+  "lines.fox.f32.floor.vs_python_path": "2/2 max_dconf=0.00244 same_crops=True",
+  "lines.fox.f32.retry.vs_python_rgb_array": "2/2 max_dconf=0.19037 same_crops=True",
+  "lines.fox.f32.retry.vs_python_path": "2/2 max_dconf=0.19037 same_crops=True",
+  "lines.fox.f32.default.vs_python_rgb_array": "2/2 max_dconf=0.00244 same_crops=True",
+  "lines.fox.f32.default.vs_python_path": "2/2 max_dconf=0.00244 same_crops=True",
+  "lines.fox.f32.libpng.vs_python_rgb_array": "2/2 max_dconf=0.00244 same_crops=True",
+  "lines.fox.f32.libpng.vs_python_path": "2/2 max_dconf=0.00244 same_crops=True",
+  "lines.scan_strip.f16.legacy.vs_python_rgb_array": "5/11 max_dconf=0.17510 same_crops=True",
+  "lines.scan_strip.f16.legacy.vs_python_path": "5/11 max_dconf=0.23156 same_crops=True",
+  "lines.scan_strip.f16.floor.vs_python_rgb_array": "11/11 max_dconf=0.09597 same_crops=True",
+  "lines.scan_strip.f16.floor.vs_python_path": "11/11 max_dconf=0.06770 same_crops=True",
+  "lines.scan_strip.f16.retry.vs_python_rgb_array": "5/11 max_dconf=0.17510 same_crops=True",
+  "lines.scan_strip.f16.retry.vs_python_path": "5/11 max_dconf=0.23156 same_crops=True",
+  "lines.scan_strip.f16.default.vs_python_rgb_array": "11/11 max_dconf=0.09597 same_crops=True",
+  "lines.scan_strip.f16.default.vs_python_path": "11/11 max_dconf=0.06770 same_crops=True",
+  "lines.scan_strip.f16.libpng.vs_python_rgb_array": "10/11 max_dconf=0.15020 same_crops=True",
+  "lines.scan_strip.f16.libpng.vs_python_path": "10/11 max_dconf=0.10990 same_crops=True",
+  "lines.scan_strip.f32.legacy.vs_python_rgb_array": "5/11 max_dconf=0.17499 same_crops=True",
+  "lines.scan_strip.f32.legacy.vs_python_path": "5/11 max_dconf=0.23145 same_crops=True",
+  "lines.scan_strip.f32.floor.vs_python_rgb_array": "11/11 max_dconf=0.06176 same_crops=True",
+  "lines.scan_strip.f32.floor.vs_python_path": "11/11 max_dconf=0.08884 same_crops=True",
+  "lines.scan_strip.f32.retry.vs_python_rgb_array": "5/11 max_dconf=0.17499 same_crops=True",
+  "lines.scan_strip.f32.retry.vs_python_path": "5/11 max_dconf=0.23145 same_crops=True",
+  "lines.scan_strip.f32.default.vs_python_rgb_array": "11/11 max_dconf=0.06176 same_crops=True",
+  "lines.scan_strip.f32.default.vs_python_path": "11/11 max_dconf=0.08884 same_crops=True",
+  "lines.scan_strip.f32.libpng.vs_python_rgb_array": "10/11 max_dconf=0.14916 same_crops=True",
+  "lines.scan_strip.f32.libpng.vs_python_path": "10/11 max_dconf=0.11016 same_crops=True",
+  "lines.scan_page_pd.f16.legacy.vs_python_rgb_array": "18/37 max_dconf=0.23302 same_crops=True",
+  "lines.scan_page_pd.f16.legacy.vs_python_path": "17/37 max_dconf=0.23156 same_crops=True",
+  "lines.scan_page_pd.f16.floor.vs_python_rgb_array": "37/37 max_dconf=0.11928 same_crops=True",
+  "lines.scan_page_pd.f16.floor.vs_python_path": "36/37 max_dconf=0.15167 same_crops=True",
+  "lines.scan_page_pd.f16.retry.vs_python_rgb_array": "18/37 max_dconf=0.23302 same_crops=True",
+  "lines.scan_page_pd.f16.retry.vs_python_path": "17/37 max_dconf=0.23156 same_crops=True",
+  "lines.scan_page_pd.f16.default.vs_python_rgb_array": "37/37 max_dconf=0.11928 same_crops=True",
+  "lines.scan_page_pd.f16.default.vs_python_path": "36/37 max_dconf=0.15167 same_crops=True",
+  "lines.scan_page_pd.f16.libpng.vs_python_rgb_array": "35/37 max_dconf=0.14498 same_crops=True",
+  "lines.scan_page_pd.f16.libpng.vs_python_path": "36/37 max_dconf=0.11838 same_crops=True",
+  "lines.scan_page_pd.f32.legacy.vs_python_rgb_array": "18/37 max_dconf=0.23295 same_crops=True",
+  "lines.scan_page_pd.f32.legacy.vs_python_path": "17/37 max_dconf=0.23145 same_crops=True",
+  "lines.scan_page_pd.f32.floor.vs_python_rgb_array": "37/37 max_dconf=0.11930 same_crops=True",
+  "lines.scan_page_pd.f32.floor.vs_python_path": "36/37 max_dconf=0.15167 same_crops=True",
+  "lines.scan_page_pd.f32.retry.vs_python_rgb_array": "18/37 max_dconf=0.23295 same_crops=True",
+  "lines.scan_page_pd.f32.retry.vs_python_path": "17/37 max_dconf=0.23145 same_crops=True",
+  "lines.scan_page_pd.f32.default.vs_python_rgb_array": "37/37 max_dconf=0.11930 same_crops=True",
+  "lines.scan_page_pd.f32.default.vs_python_path": "36/37 max_dconf=0.15167 same_crops=True",
+  "lines.scan_page_pd.f32.libpng.vs_python_rgb_array": "35/37 max_dconf=0.14454 same_crops=True",
+  "lines.scan_page_pd.f32.libpng.vs_python_path": "36/37 max_dconf=0.11838 same_crops=True"
+ },
+ "pages": {
+  "fox.png": {
+   "legacy-all": {
+    "rc": 0,
+    "regions": 2,
+    "cer": null
+   },
+   "rows-only": {
+    "rc": 0,
+    "regions": 2,
+    "cer": null
+   },
+   "default": {
+    "rc": 0,
+    "regions": 2,
+    "cer": null
+   },
+   "default-nocleanup": {
+    "rc": 0,
+    "regions": 2,
+    "cer": null
+   }
+  },
+  "scan_strip.png": {
+   "legacy-all": {
+    "rc": 0,
+    "regions": 9,
+    "cer": null
+   },
+   "rows-only": {
+    "rc": 0,
+    "regions": 9,
+    "cer": null
+   },
+   "default": {
+    "rc": 0,
+    "regions": 9,
+    "cer": null
+   },
+   "default-nocleanup": {
+    "rc": 0,
+    "regions": 11,
+    "cer": null
+   }
+  },
+  "scan_page_pd.png": {
+   "legacy-all": {
+    "rc": 0,
+    "regions": 35,
+    "cer": null
+   },
+   "rows-only": {
+    "rc": 0,
+    "regions": 35,
+    "cer": null
+   },
+   "default": {
+    "rc": 0,
+    "regions": 35,
+    "cer": null
+   },
+   "default-nocleanup": {
+    "rc": 0,
+    "regions": 37,
+    "cer": null
+   }
+  },
+  "commons_test_ocr_document.jpg": {
+   "legacy-all": {
+    "rc": 0,
+    "regions": 36,
+    "cer": 0.7246
+   },
+   "rows-only": {
+    "rc": 0,
+    "regions": 36,
+    "cer": 0.7253
+   },
+   "default": {
+    "rc": 0,
+    "regions": 36,
+    "cer": 0.7253
+   },
+   "default-nocleanup": {
+    "rc": 0,
+    "regions": 38,
+    "cer": 0.729
+   }
+  },
+  "receipt_historical.png": {
+   "legacy-all": {
+    "rc": 0,
+    "regions": 40,
+    "cer": 0.3555
+   },
+   "rows-only": {
+    "rc": 0,
+    "regions": 40,
+    "cer": 0.3555
+   },
+   "default": {
+    "rc": 0,
+    "regions": 40,
+    "cer": 0.3581
+   },
+   "default-nocleanup": {
+    "rc": 0,
+    "regions": 40,
+    "cer": 0.4427
+   }
+  },
+  "commons_example_receipt.png": {
+   "legacy-all": {
+    "rc": 0,
+    "regions": 13,
+    "cer": 0.7052
+   },
+   "rows-only": {
+    "rc": 0,
+    "regions": 13,
+    "cer": 0.7002
+   },
+   "default": {
+    "rc": 0,
+    "regions": 13,
+    "cer": 0.7027
+   },
+   "default-nocleanup": {
+    "rc": 0,
+    "regions": 16,
+    "cer": 0.4693
+   }
+  },
+  "simple_form.png": {
+   "legacy-all": {
+    "rc": 0,
+    "regions": 0,
+    "cer": 1.0
+   },
+   "rows-only": {
+    "rc": 0,
+    "regions": 0,
+    "cer": 1.0
+   },
+   "default": {
+    "rc": 0,
+    "regions": 0,
+    "cer": 1.0
+   },
+   "default-nocleanup": {
+    "rc": 0,
+    "regions": 1,
+    "cer": 0.9514
+   }
+  },
+  "german_official_print.jpg": {
+   "legacy-all": {
+    "rc": 0,
+    "regions": 21,
+    "cer": 0.552
+   },
+   "rows-only": {
+    "rc": 0,
+    "regions": 21,
+    "cer": 0.3647
+   },
+   "default": {
+    "rc": 0,
+    "regions": 21,
+    "cer": 0.3667
+   },
+   "default-nocleanup": {
+    "rc": 0,
+    "regions": 20,
+    "cer": 0.4192
+   }
+  }
+ }
+}

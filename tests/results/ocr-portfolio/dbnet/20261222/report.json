@@ -1,0 +1,1556 @@
+{
+ "schema": "det01-report-v1",
+ "source": {
+  "run": 50840120932,
+  "artifact": 17455562108,
+  "artifact_sha256": "927197e957b6f79c63bca63a52c844e493c7b870a0877f2d4cfd3ed63f8cbb78",
+  "artifact_expires": "2027-01-04T16:10:00Z",
+  "commit": "71754dffa2ae9e872abcf5c5de12311698574b4e",
+  "script": "tools/ci-heavy/dbnet_resolution.py",
+  "build_mode": "portable",
+  "detector": "980de5fa2523c5b8257fca82f51a5b5de13c9716",
+  "recognizer": "6336865663c9068c3dae952dd514f30fd76d99b1"
+ },
+ "note": "separate_cleaned_input_pipeline ran detection again after scan cleanup (deskew, border crop, whitening, despeckle), so its regions and edits do not belong to the boxes scored here.",
+ "thresholds": {
+  "iou": 0.5,
+  "cover": 0.8,
+  "clip": 0.5,
+  "ignore": 0.5
+ },
+ "pages": {
+  "simple_form": {
+   "1": {
+    "words": 36,
+    "boxes": 1,
+    "empty_page": false,
+    "strict": {
+     "matches": 0,
+     "recall": 0.0,
+     "precision": 0.0
+    },
+    "coverage": {
+     "found": 2,
+     "recall": 0.0556,
+     "box_precision": 1.0,
+     "states": {
+      "single": 0,
+      "merged": 2,
+      "cross_line": 0,
+      "split": 0,
+      "clipped": 0,
+      "missed": 34
+     }
+    },
+    "box_kinds": {
+     "found": 1,
+     "duplicate": 0,
+     "fragment": 0,
+     "ignored": 0,
+     "false_positive": 0
+    },
+    "word_characters": {
+     "total": 212,
+     "not_found": 202
+    },
+    "not_found": [
+     {
+      "id": 0,
+      "text": "Input",
+      "state": "missed"
+     },
+     {
+      "id": 1,
+      "text": "Texte",
+      "state": "missed"
+     },
+     {
+      "id": 2,
+      "text": "Number",
+      "state": "missed"
+     },
+     {
+      "id": 3,
+      "text": "Date",
+      "state": "missed"
+     },
+     {
+      "id": 4,
+      "text": "Password",
+      "state": "missed"
+     },
+     {
+      "id": 5,
+      "text": "a",
+      "state": "missed"
+     },
+     {
+      "id": 6,
+      "text": "label",
+      "state": "missed"
+     },
+     {
+      "id": 7,
+      "text": "ANOTHER",
+      "state": "missed"
+     },
+     {
+      "id": 8,
+      "text": "LABEL",
+      "state": "missed"
+     },
+     {
+      "id": 9,
+      "text": "Yet",
+      "state": "missed"
+     },
+     {
+      "id": 10,
+      "text": "another",
+      "state": "missed"
+     },
+     {
+      "id": 11,
+      "text": "label",
+      "state": "missed"
+     },
+     {
+      "id": 12,
+      "text": "combo",
+      "state": "missed"
+     },
+     {
+      "id": 13,
+      "text": "suggest",
+      "state": "missed"
+     },
+     {
+      "id": 14,
+      "text": "F",
+      "state": "missed"
+     },
+     {
+      "id": 15,
+      "text": "Finland",
+      "state": "missed"
+     },
+     {
+      "id": 16,
+      "text": "France",
+      "state": "missed"
+     },
+     {
+      "id": 17,
+      "text": "checkbox1",
+      "state": "missed"
+     },
+     {
+      "id": 18,
+      "text": "checkbox2",
+      "state": "missed"
+     },
+     {
+      "id": 19,
+      "text": "checkbox3",
+      "state": "missed"
+     },
+     {
+      "id": 20,
+      "text": "Code/labelle",
+      "state": "missed"
+     },
+     {
+      "id": 21,
+      "text": "code-lib",
+      "state": "missed"
+     },
+     {
+      "id": 22,
+      "text": "code",
+      "state": "missed"
+     },
+     {
+      "id": 23,
+      "text": "Button",
+      "state": "missed"
+     },
+     {
+      "id": 24,
+      "text": "Rechercher",
+      "state": "missed"
+     },
+     {
+      "id": 25,
+      "text": "Disable",
+      "state": "missed"
+     },
+     {
+      "id": 26,
+      "text": "button",
+      "state": "missed"
+     },
+     {
+      "id": 27,
+      "text": "TEXTAREA",
+      "state": "missed"
+     },
+     {
+      "id": 28,
+      "text": "Texte",
+      "state": "missed"
+     },
+     {
+      "id": 29,
+      "text": "Radio",
+      "state": "missed"
+     },
+     {
+      "id": 30,
+      "text": "Drag",
+      "state": "missed"
+     },
+     {
+      "id": 31,
+      "text": "and",
+      "state": "missed"
+     },
+     {
+      "id": 32,
+      "text": "drop",
+      "state": "missed"
+     },
+     {
+      "id": 33,
+      "text": "frames",
+      "state": "missed"
+     }
+    ],
+    "order": {
+     "emitted": {
+      "pairs": 0,
+      "inversions": 0,
+      "all_pairs": 630,
+      "correct_of_all": 0.0
+     },
+     "assembled": {
+      "pairs": 0,
+      "inversions": 0,
+      "all_pairs": 630,
+      "correct_of_all": 0.0
+     }
+    },
+    "rejected": "not_captured",
+    "scale": 1.0,
+    "found_with_rounding": [2, 2],
+    "pixels_above_0_3": 3125,
+    "pixels_above_0_3_per_source_pixel": 3125.0,
+    "rejected_pixels_at_least": 1739,
+    "separate_cleaned_input_pipeline": {
+     "regions": 0,
+     "chars": 0,
+     "gold": 247,
+     "edits": null,
+     "folded": null
+    }
+   },
+   "1.5": {
+    "words": 36,
+    "boxes": 14,
+    "empty_page": false,
+    "strict": {
+     "matches": 0,
+     "recall": 0.0,
+     "precision": 0.0
+    },
+    "coverage": {
+     "found": 16,
+     "recall": 0.4444,
+     "box_precision": 1.0,
+     "states": {
+      "single": 12,
+      "merged": 4,
+      "cross_line": 0,
+      "split": 0,
+      "clipped": 0,
+      "missed": 20
+     }
+    },
+    "box_kinds": {
+     "found": 14,
+     "duplicate": 0,
+     "fragment": 0,
+     "ignored": 0,
+     "false_positive": 0
+    },
+    "word_characters": {
+     "total": 212,
+     "not_found": 109
+    },
+    "not_found": [
+     {
+      "id": 0,
+      "text": "Input",
+      "state": "missed"
+     },
+     {
+      "id": 3,
+      "text": "Date",
+      "state": "missed"
+     },
+     {
+      "id": 5,
+      "text": "a",
+      "state": "missed"
+     },
+     {
+      "id": 6,
+      "text": "label",
+      "state": "missed"
+     },
+     {
+      "id": 9,
+      "text": "Yet",
+      "state": "missed"
+     },
+     {
+      "id": 10,
+      "text": "another",
+      "state": "missed"
+     },
+     {
+      "id": 11,
+      "text": "label",
+      "state": "missed"
+     },
+     {
+      "id": 14,
+      "text": "F",
+      "state": "missed"
+     },
+     {
+      "id": 16,
+      "text": "France",
+      "state": "missed"
+     },
+     {
+      "id": 17,
+      "text": "checkbox1",
+      "state": "missed"
+     },
+     {
+      "id": 18,
+      "text": "checkbox2",
+      "state": "missed"
+     },
+     {
+      "id": 21,
+      "text": "code-lib",
+      "state": "missed"
+     },
+     {
+      "id": 23,
+      "text": "Button",
+      "state": "missed"
+     },
+     {
+      "id": 24,
+      "text": "Rechercher",
+      "state": "missed"
+     },
+     {
+      "id": 25,
+      "text": "Disable",
+      "state": "missed"
+     },
+     {
+      "id": 26,
+      "text": "button",
+      "state": "missed"
+     },
+     {
+      "id": 28,
+      "text": "Texte",
+      "state": "missed"
+     },
+     {
+      "id": 29,
+      "text": "Radio",
+      "state": "missed"
+     },
+     {
+      "id": 31,
+      "text": "and",
+      "state": "missed"
+     },
+     {
+      "id": 32,
+      "text": "drop",
+      "state": "missed"
+     }
+    ],
+    "order": {
+     "emitted": {
+      "pairs": 118,
+      "inversions": 27,
+      "all_pairs": 630,
+      "correct_of_all": 0.1444
+     },
+     "assembled": {
+      "pairs": 118,
+      "inversions": 27,
+      "all_pairs": 630,
+      "correct_of_all": 0.1444
+     }
+    },
+    "rejected": "not_captured",
+    "scale": 1.5,
+    "found_with_rounding": [16, 16],
+    "pixels_above_0_3": 6313,
+    "pixels_above_0_3_per_source_pixel": 2805.8,
+    "rejected_pixels_at_least": 0,
+    "separate_cleaned_input_pipeline": {
+     "regions": 2,
+     "chars": 17,
+     "gold": 247,
+     "edits": 238,
+     "folded": 231
+    }
+   },
+   "2": {
+    "words": 36,
+    "boxes": 26,
+    "empty_page": false,
+    "strict": {
+     "matches": 2,
+     "recall": 0.0556,
+     "precision": 0.0769
+    },
+    "coverage": {
+     "found": 27,
+     "recall": 0.75,
+     "box_precision": 1.0,
+     "states": {
+      "single": 25,
+      "merged": 2,
+      "cross_line": 0,
+      "split": 0,
+      "clipped": 0,
+      "missed": 9
+     }
+    },
+    "box_kinds": {
+     "found": 26,
+     "duplicate": 0,
+     "fragment": 0,
+     "ignored": 0,
+     "false_positive": 0
+    },
+    "word_characters": {
+     "total": 212,
+     "not_found": 56
+    },
+    "not_found": [
+     {
+      "id": 9,
+      "text": "Yet",
+      "state": "missed"
+     },
+     {
+      "id": 10,
+      "text": "another",
+      "state": "missed"
+     },
+     {
+      "id": 11,
+      "text": "label",
+      "state": "missed"
+     },
+     {
+      "id": 14,
+      "text": "F",
+      "state": "missed"
+     },
+     {
+      "id": 17,
+      "text": "checkbox1",
+      "state": "missed"
+     },
+     {
+      "id": 21,
+      "text": "code-lib",
+      "state": "missed"
+     },
+     {
+      "id": 24,
+      "text": "Rechercher",
+      "state": "missed"
+     },
+     {
+      "id": 25,
+      "text": "Disable",
+      "state": "missed"
+     },
+     {
+      "id": 26,
+      "text": "button",
+      "state": "missed"
+     }
+    ],
+    "order": {
+     "emitted": {
+      "pairs": 350,
+      "inversions": 84,
+      "all_pairs": 630,
+      "correct_of_all": 0.4222
+     },
+     "assembled": {
+      "pairs": 350,
+      "inversions": 84,
+      "all_pairs": 630,
+      "correct_of_all": 0.4222
+     }
+    },
+    "rejected": "not_captured",
+    "scale": 2.0,
+    "found_with_rounding": [27, 27],
+    "pixels_above_0_3": 9800,
+    "pixels_above_0_3_per_source_pixel": 2450.0,
+    "rejected_pixels_at_least": 0,
+    "separate_cleaned_input_pipeline": {
+     "regions": 14,
+     "chars": 90,
+     "gold": 247,
+     "edits": 216,
+     "folded": 192
+    }
+   },
+   "0": {
+    "words": 36,
+    "boxes": 28,
+    "empty_page": false,
+    "strict": {
+     "matches": 7,
+     "recall": 0.1944,
+     "precision": 0.25
+    },
+    "coverage": {
+     "found": 29,
+     "recall": 0.8056,
+     "box_precision": 1.0,
+     "states": {
+      "single": 27,
+      "merged": 2,
+      "cross_line": 0,
+      "split": 0,
+      "clipped": 0,
+      "missed": 7
+     }
+    },
+    "box_kinds": {
+     "found": 28,
+     "duplicate": 0,
+     "fragment": 0,
+     "ignored": 0,
+     "false_positive": 0
+    },
+    "word_characters": {
+     "total": 212,
+     "not_found": 38
+    },
+    "not_found": [
+     {
+      "id": 9,
+      "text": "Yet",
+      "state": "missed"
+     },
+     {
+      "id": 10,
+      "text": "another",
+      "state": "missed"
+     },
+     {
+      "id": 14,
+      "text": "F",
+      "state": "missed"
+     },
+     {
+      "id": 17,
+      "text": "checkbox1",
+      "state": "missed"
+     },
+     {
+      "id": 25,
+      "text": "Disable",
+      "state": "missed"
+     },
+     {
+      "id": 26,
+      "text": "button",
+      "state": "missed"
+     },
+     {
+      "id": 29,
+      "text": "Radio",
+      "state": "missed"
+     }
+    ],
+    "order": {
+     "emitted": {
+      "pairs": 405,
+      "inversions": 93,
+      "all_pairs": 630,
+      "correct_of_all": 0.4952
+     },
+     "assembled": {
+      "pairs": 405,
+      "inversions": 93,
+      "all_pairs": 630,
+      "correct_of_all": 0.4952
+     }
+    },
+    "rejected": "not_captured",
+    "scale": 2.3218,
+    "found_with_rounding": [29, 29],
+    "pixels_above_0_3": 13285,
+    "pixels_above_0_3_per_source_pixel": 2464.5,
+    "rejected_pixels_at_least": 0,
+    "separate_cleaned_input_pipeline": {
+     "regions": 10,
+     "chars": 71,
+     "gold": 247,
+     "edits": 220,
+     "folded": 197
+    }
+   }
+  },
+  "commons_example_receipt": {
+   "1": {
+    "words": 70,
+    "boxes": 31,
+    "empty_page": false,
+    "strict": {
+     "matches": 11,
+     "recall": 0.1571,
+     "precision": 0.3548
+    },
+    "coverage": {
+     "found": 28,
+     "recall": 0.4,
+     "box_precision": 0.9032,
+     "states": {
+      "single": 28,
+      "merged": 0,
+      "cross_line": 0,
+      "split": 0,
+      "clipped": 1,
+      "missed": 41
+     }
+    },
+    "box_kinds": {
+     "found": 28,
+     "duplicate": 0,
+     "fragment": 3,
+     "ignored": 0,
+     "false_positive": 0
+    },
+    "word_characters": {
+     "total": 338,
+     "not_found": 176
+    },
+    "not_found": [
+     {
+      "id": 0,
+      "text": "Jackson-Washington",
+      "state": "missed"
+     },
+     {
+      "id": 4,
+      "text": "Markmouth,",
+      "state": "missed"
+     },
+     {
+      "id": 7,
+      "text": "Transaction",
+      "state": "missed"
+     },
+     {
+      "id": 9,
+      "text": "8F88C299",
+      "state": "missed"
+     },
+     {
+      "id": 10,
+      "text": "Date:",
+      "state": "missed"
+     },
+     {
+      "id": 11,
+      "text": "2025-02-16",
+      "state": "clipped"
+     },
+     {
+      "id": 14,
+      "text": "Qty",
+      "state": "missed"
+     },
+     {
+      "id": 15,
+      "text": "Price",
+      "state": "missed"
+     },
+     {
+      "id": 16,
+      "text": "Strategy",
+      "state": "missed"
+     },
+     {
+      "id": 17,
+      "text": "Accessory",
+      "state": "missed"
+     },
+     {
+      "id": 18,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 19,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 20,
+      "text": "43.31",
+      "state": "missed"
+     },
+     {
+      "id": 21,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 24,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 25,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 26,
+      "text": "48.40",
+      "state": "missed"
+     },
+     {
+      "id": 27,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 30,
+      "text": "3",
+      "state": "missed"
+     },
+     {
+      "id": 31,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 32,
+      "text": "48.07",
+      "state": "missed"
+     },
+     {
+      "id": 33,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 36,
+      "text": "3",
+      "state": "missed"
+     },
+     {
+      "id": 37,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 38,
+      "text": "23.87",
+      "state": "missed"
+     },
+     {
+      "id": 39,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 40,
+      "text": "Life",
+      "state": "missed"
+     },
+     {
+      "id": 42,
+      "text": "4",
+      "state": "missed"
+     },
+     {
+      "id": 43,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 44,
+      "text": "48.04",
+      "state": "missed"
+     },
+     {
+      "id": 45,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 48,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 49,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 50,
+      "text": "24.45",
+      "state": "missed"
+     },
+     {
+      "id": 51,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 53,
+      "text": "$524.14",
+      "state": "missed"
+     },
+     {
+      "id": 55,
+      "text": "(5%):",
+      "state": "missed"
+     },
+     {
+      "id": 56,
+      "text": "$26.21",
+      "state": "missed"
+     },
+     {
+      "id": 58,
+      "text": "(7%):",
+      "state": "missed"
+     },
+     {
+      "id": 59,
+      "text": "$36.69",
+      "state": "missed"
+     },
+     {
+      "id": 61,
+      "text": "$587.04",
+      "state": "missed"
+     },
+     {
+      "id": 67,
+      "text": "a",
+      "state": "missed"
+     }
+    ],
+    "order": {
+     "emitted": {
+      "pairs": 378,
+      "inversions": 0,
+      "all_pairs": 2415,
+      "correct_of_all": 0.1565
+     },
+     "assembled": {
+      "pairs": 378,
+      "inversions": 0,
+      "all_pairs": 2415,
+      "correct_of_all": 0.1565
+     }
+    },
+    "rejected": "not_captured",
+    "scale": 1.0,
+    "found_with_rounding": [27, 28],
+    "pixels_above_0_3": 27795,
+    "pixels_above_0_3_per_source_pixel": 27795.0,
+    "rejected_pixels_at_least": 0,
+    "separate_cleaned_input_pipeline": {
+     "regions": 21,
+     "chars": 130,
+     "gold": 407,
+     "edits": 345,
+     "folded": 283
+    }
+   },
+   "1.5": {
+    "words": 70,
+    "boxes": 46,
+    "empty_page": false,
+    "strict": {
+     "matches": 31,
+     "recall": 0.4429,
+     "precision": 0.6739
+    },
+    "coverage": {
+     "found": 39,
+     "recall": 0.5571,
+     "box_precision": 0.8478,
+     "states": {
+      "single": 39,
+      "merged": 0,
+      "cross_line": 0,
+      "split": 2,
+      "clipped": 1,
+      "missed": 28
+     }
+    },
+    "box_kinds": {
+     "found": 39,
+     "duplicate": 0,
+     "fragment": 7,
+     "ignored": 0,
+     "false_positive": 0
+    },
+    "word_characters": {
+     "total": 338,
+     "not_found": 100
+    },
+    "not_found": [
+     {
+      "id": 0,
+      "text": "Jackson-Washington",
+      "state": "split"
+     },
+     {
+      "id": 11,
+      "text": "2025-02-16",
+      "state": "missed"
+     },
+     {
+      "id": 14,
+      "text": "Qty",
+      "state": "missed"
+     },
+     {
+      "id": 16,
+      "text": "Strategy",
+      "state": "split"
+     },
+     {
+      "id": 18,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 19,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 21,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 24,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 25,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 26,
+      "text": "48.40",
+      "state": "missed"
+     },
+     {
+      "id": 27,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 30,
+      "text": "3",
+      "state": "missed"
+     },
+     {
+      "id": 31,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 32,
+      "text": "48.07",
+      "state": "missed"
+     },
+     {
+      "id": 33,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 36,
+      "text": "3",
+      "state": "missed"
+     },
+     {
+      "id": 37,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 38,
+      "text": "23.87",
+      "state": "missed"
+     },
+     {
+      "id": 39,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 42,
+      "text": "4",
+      "state": "missed"
+     },
+     {
+      "id": 43,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 44,
+      "text": "48.04",
+      "state": "clipped"
+     },
+     {
+      "id": 45,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 48,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 49,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 51,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 55,
+      "text": "(5%):",
+      "state": "missed"
+     },
+     {
+      "id": 56,
+      "text": "$26.21",
+      "state": "missed"
+     },
+     {
+      "id": 58,
+      "text": "(7%):",
+      "state": "missed"
+     },
+     {
+      "id": 59,
+      "text": "$36.69",
+      "state": "missed"
+     },
+     {
+      "id": 67,
+      "text": "a",
+      "state": "missed"
+     }
+    ],
+    "order": {
+     "emitted": {
+      "pairs": 741,
+      "inversions": 0,
+      "all_pairs": 2415,
+      "correct_of_all": 0.3068
+     },
+     "assembled": {
+      "pairs": 741,
+      "inversions": 0,
+      "all_pairs": 2415,
+      "correct_of_all": 0.3068
+     }
+    },
+    "rejected": "not_captured",
+    "scale": 1.472,
+    "found_with_rounding": [39, 39],
+    "pixels_above_0_3": 58628,
+    "pixels_above_0_3_per_source_pixel": 27057.6,
+    "rejected_pixels_at_least": 0,
+    "separate_cleaned_input_pipeline": {
+     "regions": 39,
+     "chars": 229,
+     "gold": 407,
+     "edits": 313,
+     "folded": 196
+    }
+   },
+   "2": {
+    "words": 70,
+    "boxes": 46,
+    "empty_page": false,
+    "strict": {
+     "matches": 31,
+     "recall": 0.4429,
+     "precision": 0.6739
+    },
+    "coverage": {
+     "found": 39,
+     "recall": 0.5571,
+     "box_precision": 0.8478,
+     "states": {
+      "single": 39,
+      "merged": 0,
+      "cross_line": 0,
+      "split": 2,
+      "clipped": 1,
+      "missed": 28
+     }
+    },
+    "box_kinds": {
+     "found": 39,
+     "duplicate": 0,
+     "fragment": 7,
+     "ignored": 0,
+     "false_positive": 0
+    },
+    "word_characters": {
+     "total": 338,
+     "not_found": 100
+    },
+    "not_found": [
+     {
+      "id": 0,
+      "text": "Jackson-Washington",
+      "state": "split"
+     },
+     {
+      "id": 11,
+      "text": "2025-02-16",
+      "state": "missed"
+     },
+     {
+      "id": 14,
+      "text": "Qty",
+      "state": "missed"
+     },
+     {
+      "id": 16,
+      "text": "Strategy",
+      "state": "split"
+     },
+     {
+      "id": 18,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 19,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 21,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 24,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 25,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 26,
+      "text": "48.40",
+      "state": "missed"
+     },
+     {
+      "id": 27,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 30,
+      "text": "3",
+      "state": "missed"
+     },
+     {
+      "id": 31,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 32,
+      "text": "48.07",
+      "state": "missed"
+     },
+     {
+      "id": 33,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 36,
+      "text": "3",
+      "state": "missed"
+     },
+     {
+      "id": 37,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 38,
+      "text": "23.87",
+      "state": "missed"
+     },
+     {
+      "id": 39,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 42,
+      "text": "4",
+      "state": "missed"
+     },
+     {
+      "id": 43,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 44,
+      "text": "48.04",
+      "state": "clipped"
+     },
+     {
+      "id": 45,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 48,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 49,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 51,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 55,
+      "text": "(5%):",
+      "state": "missed"
+     },
+     {
+      "id": 56,
+      "text": "$26.21",
+      "state": "missed"
+     },
+     {
+      "id": 58,
+      "text": "(7%):",
+      "state": "missed"
+     },
+     {
+      "id": 59,
+      "text": "$36.69",
+      "state": "missed"
+     },
+     {
+      "id": 67,
+      "text": "a",
+      "state": "missed"
+     }
+    ],
+    "order": {
+     "emitted": {
+      "pairs": 741,
+      "inversions": 0,
+      "all_pairs": 2415,
+      "correct_of_all": 0.3068
+     },
+     "assembled": {
+      "pairs": 741,
+      "inversions": 0,
+      "all_pairs": 2415,
+      "correct_of_all": 0.3068
+     }
+    },
+    "rejected": "not_captured",
+    "scale": 1.472,
+    "found_with_rounding": [39, 39],
+    "pixels_above_0_3": 58628,
+    "pixels_above_0_3_per_source_pixel": 27057.6,
+    "rejected_pixels_at_least": 0,
+    "separate_cleaned_input_pipeline": {
+     "regions": 39,
+     "chars": 229,
+     "gold": 407,
+     "edits": 313,
+     "folded": 196
+    }
+   },
+   "0": {
+    "words": 70,
+    "boxes": 46,
+    "empty_page": false,
+    "strict": {
+     "matches": 31,
+     "recall": 0.4429,
+     "precision": 0.6739
+    },
+    "coverage": {
+     "found": 39,
+     "recall": 0.5571,
+     "box_precision": 0.8478,
+     "states": {
+      "single": 39,
+      "merged": 0,
+      "cross_line": 0,
+      "split": 2,
+      "clipped": 1,
+      "missed": 28
+     }
+    },
+    "box_kinds": {
+     "found": 39,
+     "duplicate": 0,
+     "fragment": 7,
+     "ignored": 0,
+     "false_positive": 0
+    },
+    "word_characters": {
+     "total": 338,
+     "not_found": 100
+    },
+    "not_found": [
+     {
+      "id": 0,
+      "text": "Jackson-Washington",
+      "state": "split"
+     },
+     {
+      "id": 11,
+      "text": "2025-02-16",
+      "state": "missed"
+     },
+     {
+      "id": 14,
+      "text": "Qty",
+      "state": "missed"
+     },
+     {
+      "id": 16,
+      "text": "Strategy",
+      "state": "split"
+     },
+     {
+      "id": 18,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 19,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 21,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 24,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 25,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 26,
+      "text": "48.40",
+      "state": "missed"
+     },
+     {
+      "id": 27,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 30,
+      "text": "3",
+      "state": "missed"
+     },
+     {
+      "id": 31,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 32,
+      "text": "48.07",
+      "state": "missed"
+     },
+     {
+      "id": 33,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 36,
+      "text": "3",
+      "state": "missed"
+     },
+     {
+      "id": 37,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 38,
+      "text": "23.87",
+      "state": "missed"
+     },
+     {
+      "id": 39,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 42,
+      "text": "4",
+      "state": "missed"
+     },
+     {
+      "id": 43,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 44,
+      "text": "48.04",
+      "state": "clipped"
+     },
+     {
+      "id": 45,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 48,
+      "text": "1",
+      "state": "missed"
+     },
+     {
+      "id": 49,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 51,
+      "text": "$",
+      "state": "missed"
+     },
+     {
+      "id": 55,
+      "text": "(5%):",
+      "state": "missed"
+     },
+     {
+      "id": 56,
+      "text": "$26.21",
+      "state": "missed"
+     },
+     {
+      "id": 58,
+      "text": "(7%):",
+      "state": "missed"
+     },
+     {
+      "id": 59,
+      "text": "$36.69",
+      "state": "missed"
+     },
+     {
+      "id": 67,
+      "text": "a",
+      "state": "missed"
+     }
+    ],
+    "order": {
+     "emitted": {
+      "pairs": 741,
+      "inversions": 0,
+      "all_pairs": 2415,
+      "correct_of_all": 0.3068
+     },
+     "assembled": {
+      "pairs": 741,
+      "inversions": 0,
+      "all_pairs": 2415,
+      "correct_of_all": 0.3068
+     }
+    },
+    "rejected": "not_captured",
+    "scale": 1.472,
+    "found_with_rounding": [39, 39],
+    "pixels_above_0_3": 58628,
+    "pixels_above_0_3_per_source_pixel": 27057.6,
+    "rejected_pixels_at_least": 0,
+    "separate_cleaned_input_pipeline": {
+     "regions": 39,
+     "chars": 229,
+     "gold": 407,
+     "edits": 313,
+     "folded": 196
+    }
+   }
+  }
+ }
+}

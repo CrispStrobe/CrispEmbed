@@ -1,5 +1,9 @@
 # CrispMath and CrispEmbed: current state and executable lanes
 
+For OCR, use the [22 December work lanes](../PLAN.md#ocr-work-lanes),
+[shared protocol](ocr-agent-protocol.md) and [evidence archive](../HISTORY.md#ocr-evidence-through-22-december-2026).
+Check the [claims](../PLAN.md#ocr-claims) before resuming an older task.
+
 ## Current entry — 3 December 2026
 
 See the [actual-results and resumption handoff](validation/qualification-20261203/STATUS.md)

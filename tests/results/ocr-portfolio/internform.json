@@ -1,0 +1,92 @@
+{
+ "internvl2.5-2b-q4_k-attention": {
+  "real_en-form-economic-journal-67.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 228.86,
+   "code": 0,
+   "length": 2253,
+   "truth_length": 2178,
+   "cer": 0.11707988980716254,
+   "repeat": false,
+   "replaced": {
+    "Q4_K": 96
+   },
+   "bytes": 1935201600,
+   "expected_words": 400,
+   "found_words": 413,
+   "matched_words": 387,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ },
+ "internvl2.5-2b-q4_k-down": {
+  "real_en-form-economic-journal-67.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 227.33,
+   "code": 0,
+   "length": 2216,
+   "truth_length": 2178,
+   "cer": 0.046372819100091826,
+   "repeat": false,
+   "replaced": {
+    "Q4_K": 24
+   },
+   "bytes": 2079905088,
+   "expected_words": 400,
+   "found_words": 401,
+   "matched_words": 389,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ },
+ "internvl2.5-2b-q4_k-f16": {
+  "real_en-form-economic-journal-67.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 295.56,
+   "code": 0,
+   "length": 2233,
+   "truth_length": 2178,
+   "cer": 0.0440771349862259,
+   "repeat": false,
+   "replaced": {},
+   "bytes": 5174927392,
+   "expected_words": 400,
+   "found_words": 404,
+   "matched_words": 390,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ },
+ "internvl2.5-2b-q4_k-vision": {
+  "real_en-form-economic-journal-67.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 200.43,
+   "code": 0,
+   "length": 2215,
+   "truth_length": 2178,
+   "cer": 0.03443526170798898,
+   "repeat": false,
+   "replaced": {
+    "Q8_0": 98
+   },
+   "bytes": 1796003136,
+   "expected_words": 400,
+   "found_words": 401,
+   "matched_words": 392,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ }
+}

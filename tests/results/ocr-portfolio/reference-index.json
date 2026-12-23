@@ -1,0 +1,122 @@
+{
+ "firered": {
+  "files": {
+   "firered-fox.gguf": {
+    "bytes": 187513280,
+    "sha256": "3b041fdc3f758b36f0714bc4eeffea739617a93746870bc0a6cb1b3ee83dee96",
+    "tensors": 61
+   }
+  },
+  "run": 50780365718
+ },
+ "flova-smt": {
+  "files": {
+   "flova-ref.gguf": {
+    "bytes": 12422080,
+    "sha256": "ab9def4e0eca0ee7c79eb2cb5bc80e52a7314be1878ad7ccec99f8ca9cc991b9",
+    "tensors": 12
+   },
+   "smt-ref.gguf": {
+    "bytes": 23314592,
+    "sha256": "7af99fac2aafaf333d62245274d542e7499b0923ac6cc3af0e13bd3c8731d308",
+    "tensors": 18
+   }
+  },
+  "run": 50771856674
+ },
+ "glm": {
+  "files": {
+   "glm-gradient.gguf": {
+    "bytes": 63938912,
+    "sha256": "09602f18b9356510c2569d23f37908ce34e9c94aea492aeaa1cb4efa03f69054",
+    "tensors": 45
+   }
+  },
+  "run": 50776972841
+ },
+ "granite": {
+  "files": {
+   "granite-anyres.gguf": {
+    "bytes": 118767360,
+    "sha256": "93d5ab5db74edebfef0e25178c0501a71eb15e5539885ce1ff38332847fb9a12",
+    "tensors": 72
+   }
+  },
+  "run": 50831339188
+ },
+ "ppocrv6": {
+  "files": {
+   "PP-OCRv6_medium_det.gguf": {
+    "bytes": 145386144,
+    "sha256": "a19925edf3c3193033aac8b20d7e3b541aa66c41c86ff699b2a670795cd5f64b",
+    "tensors": 47
+   },
+   "PP-OCRv6_medium_rec.gguf": {
+    "bytes": 14514688,
+    "sha256": "900e073ff6314bc4a63be0744673c5fa1cb530f0e180942fac620a8e5063bf90",
+    "tensors": 17
+   },
+   "PP-OCRv6_small_det.gguf": {
+    "bytes": 42165056,
+    "sha256": "e8b7a0e5ab046611101f36d3c9f614941985db5cae466da317606ce89cf0b236",
+    "tensors": 23
+   },
+   "PP-OCRv6_small_rec.gguf": {
+    "bytes": 10755328,
+    "sha256": "090d1060b62268cd3ea1867332ae8a1d2d09b18799ec9bcbd358ba99a6b882e1",
+    "tensors": 17
+   },
+   "PP-OCRv6_tiny_det.gguf": {
+    "bytes": 28974528,
+    "sha256": "c3d7abafc4b5844120b62f2620a4c52fec6330f3d6d26f12daf78a0c288e7d2a",
+    "tensors": 23
+   },
+   "PP-OCRv6_tiny_rec.gguf": {
+    "bytes": 3758144,
+    "sha256": "378192c77c27ae5a8ebafa2ffd0d1b07694bb936c99f650ec2bab465f40947e9",
+    "tensors": 16
+   }
+  },
+  "run": 50773536837
+ },
+ "qwen3vl": {
+  "files": {
+   "qwen3vl-fox.gguf": {
+    "bytes": 108844352,
+    "sha256": "97f2c86f67490256501b5b23925a2fa721926fe28ae6242d23ec6ccc1403131c",
+    "tensors": 61
+   }
+  },
+  "run": 50777316035
+ },
+ "smoldocling-451": {
+  "files": {
+   "tiled.gguf": {
+    "bytes": 73287424,
+    "sha256": "51992b9fb2f844e5cba6f2d19fdf1c8b41ad04ceb4a7445b98bbc45cbc0f49f0",
+    "tensors": 29
+   }
+  },
+  "run": 50774799960
+ },
+ "smoldocling-455": {
+  "files": {
+   "tiled.gguf": {
+    "bytes": 73287424,
+    "sha256": "f330dab530a878b8e94fce9baefb9b57bc8239bf02eaaf34846d714f13a0e4ec",
+    "tensors": 29
+   }
+  },
+  "run": 50772226826
+ },
+ "trocr": {
+  "files": {
+   "trocr.gguf": {
+    "bytes": 12430112,
+    "sha256": "fc68f82f7aeb553911715c8b869552db002e6c4733ced18513e11abccf305275",
+    "tensors": 14
+   }
+  },
+  "run": 50832459743
+ }
+}
