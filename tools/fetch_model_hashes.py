@@ -15,8 +15,9 @@ LFS-backed file without transferring it:
         -> [{"path": ..., "lfs": {"oid": "<sha256>"}}, ...]
 
 Only `lfs.oid` is a SHA-256. A non-LFS file's `oid` is a git blob SHA-1 and is
-NOT interchangeable — such files are reported as unpinnable rather than pinned
-with the wrong digest.
+NOT interchangeable. Such a file is downloaded and hashed when its URL names a
+full commit and it is small; otherwise it is reported as unpinnable rather than
+pinned with the wrong digest.
 
 Usage:
     python tools/fetch_model_hashes.py              # rewrite the header
@@ -33,6 +34,7 @@ of the four the pinning audit had already found by hand.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -247,6 +249,34 @@ def fetch_tree(owner: str, repo: str, rev: str, attempts: int = 4) -> dict:
     }
 
 
+# Small non-LFS model files (PageCleave's tiny.json) carry no SHA-256 in the tree.
+_PLAIN_LIMIT = 16 * 1024 * 1024
+
+
+def hash_plain_file(url: str, rev: str, attempts: int = 4) -> str | None:
+    """SHA-256 of a small file at an immutable commit, or None if not eligible."""
+    if not re.fullmatch(r"[0-9a-f]{40}", rev) or not _is_hub_https(url):
+        return None
+    delay = 2.0
+    for attempt in range(1, attempts + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "crispembed-hash-pin"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = resp.read(_PLAIN_LIMIT + 1)
+            return hashlib.sha256(data).hexdigest() if 0 < len(data) <= _PLAIN_LIMIT else None
+        except urllib.error.HTTPError as exc:
+            if exc.code not in _TRANSIENT_STATUS:
+                return None
+            reason = f"HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError) as exc:
+            reason = str(exc)
+        if attempt == attempts:
+            raise TransientFetchError(f"{reason} after {attempts} attempts")
+        time.sleep(delay)
+        delay *= 2
+    return None
+
+
 def resolve(urls: "OrderedDict[str, dict]", verbose: bool = True):
     """Returns (pins, unpinned, unreachable).
 
@@ -280,6 +310,11 @@ def resolve(urls: "OrderedDict[str, dict]", verbose: bool = True):
 
         entry = trees[key].get(parts["path"])
         sha = entry[0] if entry else None
+        if not sha and key not in unreachable:
+            try:
+                sha = hash_plain_file(url, parts["rev"])
+            except TransientFetchError:
+                unreachable.add(key)
         if sha:
             pins[url] = sha
         elif key in unreachable:
@@ -299,9 +334,9 @@ def render_header(pins: "OrderedDict[str, str]", unpinned: list) -> str:
         "//     python tools/fetch_model_hashes.py --check",
         "//",
         "// Digests are HuggingFace LFS object IDs, which are the SHA-256 of the file",
-        "// content. download_file() refuses to install a payload whose digest does not",
-        "// match the pin for its URL, so a swapped re-host fails closed instead of",
-        "// being executed as a graph.",
+        "// content; small non-LFS files are hashed directly. download_file() refuses to",
+        "// install a payload whose digest does not match the pin for its URL, so a",
+        "// swapped re-host fails closed instead of being executed as a graph.",
         "#pragma once",
         "",
         "#include <cstring>",

@@ -1,3 +1,9 @@
+## PageCleave document splitting on CPU — 23 December 2026
+
+Shared Linux x86-64 cloud VM, Release build, one thread. The CLI took 0.22 to
+0.42 s for 12 pages at 150 dpi with known text, including model load and PNG
+decoding. The parity run needed 4.9 s for 1,140 generated pages with two models.
+
 ## PP-OCRv6 tilted pages and Vulkan GPU defaults — 15 December 2026
 
 Windows laptop, RTX A1000 (4 GB) via Vulkan beside an integrated GPU, 13

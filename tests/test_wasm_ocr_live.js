@@ -110,6 +110,15 @@ if (!fs.existsSync(wasmJs)) {
       'wasm_layout_init',
       'wasm_layout_detect',
       'wasm_layout_free',
+      // Document splitting
+      'wasm_doc_split_init',
+      'wasm_doc_split_error',
+      'wasm_doc_split_prepare',
+      'wasm_doc_split_run',
+      'wasm_doc_split_free',
+      'wasm_ocr_pipeline_full_set_doc_split',
+      'wasm_ocr_pipeline_full_documents',
+      'wasm_ocr_pipeline_full_reset_pages',
     ];
 
     for (const fn of expectedFunctions) {
@@ -218,6 +227,38 @@ if (!fs.existsSync(wasmJs)) {
     console.log('  MEMFS cleanup succeeded');
 
     // ── Test 6: Memory allocation ───────────────────────────────────
+    section('Document splitting');
+    {
+      // Toy model: "Page 1 of N" (feature 360) starts a document.
+      const model = { format: 'pagecleave-trees-2', n_features: 401, baseline: 0, decision_cut: 0.48, trees: [{
+        feature: [360, -1, -1], threshold: [0.5, 0, 0], missing_left: [1, 0, 0],
+        left: [1, -1, -1], right: [2, -1, -1], value: [0, -3, 2] }] };
+      module.FS.writeFile('/toy-split.json', JSON.stringify(model));
+      const split = module.ccall('wasm_doc_split_init', 'number', ['string'], ['/toy-split.json']);
+      assert(split !== 0, 'wasm_doc_split_init loads a model');
+      const text = new TextEncoder().encode('a\nPage 1 of 2\0a\nPage 2 of 2\0b\nPage 1 of 1\0');
+      const textPtr = module._malloc(text.length);
+      module.HEAPU8.set(text, textPtr);
+      const pagePtr = module._malloc(255 * 330), squarePtr = module._malloc(3 * 224 * 224);
+      module.HEAPU8.fill(250, pagePtr, pagePtr + 255 * 330);
+      for (let i = 0; i < 3; i++)
+        assertEqual(module.ccall('wasm_doc_split_prepare', 'number', ['number', 'number', 'number', 'number', 'number'],
+          [pagePtr, 255, 330, 1, squarePtr + i * 224 * 224]), 1, `prepared page ${i + 1}`);
+      for (const [images, cut, want] of [[0, -1, '1-2,3-3'], [squarePtr, -1, '1-2,3-3'], [0, 1, '1-3']]) {
+        const ptr = module.ccall('wasm_doc_split_run', 'number', ['number', 'number', 'number', 'number', 'number'],
+          [split, textPtr, images, 3, cut]);
+        assert(ptr !== 0, 'wasm_doc_split_run returns JSON');
+        const out = JSON.parse(module.UTF8ToString(ptr));
+        module._free(ptr);
+        assertEqual(out.documents.map((d) => `${d.first_page}-${d.last_page}`).join(','), want, `documents at cut ${cut}`);
+        assertEqual(out.probabilities.length, 3, 'one probability per page');
+      }
+      for (const p of [textPtr, pagePtr, squarePtr]) module._free(p);
+      module.ccall('wasm_doc_split_free', null, ['number'], [split]);
+      assertEqual(module.ccall('wasm_doc_split_init', 'number', ['string'], ['/missing.json']), 0, 'missing model fails');
+      assert(module.ccall('wasm_doc_split_error', 'string', ['number'], [0]).length > 0, 'and says why');
+    }
+
     section('Memory allocation');
 
     // Allocate 1MB — should work with ALLOW_MEMORY_GROWTH

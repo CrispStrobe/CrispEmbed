@@ -539,6 +539,44 @@ class CrispEmbedOCRPipeline {
   }
 
   /**
+   * Turn on the optional document-splitting step ('full' mode only). Every later
+   * successful run() also records its page: run one stack in page order, then
+   * call documents(). Pass no modelUrl to turn the step off.
+   * @param {Object} options
+   * @param {string} [options.modelUrl] - PageCleave tiny.json or its GGUF
+   * @param {number} [options.cut] - start threshold 0..1 (default: the model's)
+   */
+  async setDocSplit({ modelUrl, cut } = {}) {
+    if (this.#mode !== 'full') throw new Error('document splitting needs a full pipeline');
+    const limit = _splitCut(cut);
+    const path = modelUrl ? '/models/pagecleave.model' : '';
+    if (path) _writeToMemfs(this.#module, path, await _fetchModel(modelUrl));
+    try {
+      const ok = this.#module.ccall('wasm_ocr_pipeline_full_set_doc_split', 'number',
+        ['number', 'string', 'number'], [this.#ctxPtr, path, limit]);
+      if (!ok) throw new Error(this.#module.ccall('wasm_doc_split_error', 'string', ['number'], [0]));
+    } finally {
+      if (path) try { this.#module.FS.unlink(path); } catch (_) {}
+    }
+  }
+
+  /** @returns {Array<{first_page, last_page, start_probability}>} pages count from 1 */
+  documents() {
+    if (this.#mode !== 'full') return [];
+    const ptr = this.#module.ccall('wasm_ocr_pipeline_full_documents', 'number', ['number'], [this.#ctxPtr]);
+    if (!ptr) return [];
+    const json = this.#module.UTF8ToString(ptr);
+    this.#module._free(ptr);
+    return JSON.parse(json).documents;
+  }
+
+  /** Forget the recorded pages before starting another stack. */
+  resetPages() {
+    if (this.#mode === 'full')
+      this.#module.ccall('wasm_ocr_pipeline_full_reset_pages', null, ['number'], [this.#ctxPtr]);
+  }
+
+  /**
    * Render the last pipeline results to a format string.
    * Only works with 'basic' mode pipeline.
    * @param {string} format - "text", "hocr", or "alto"
@@ -565,6 +603,107 @@ class CrispEmbedOCRPipeline {
     const fn = this.#mode === 'full' ? 'wasm_ocr_pipeline_full_free' : 'wasm_ocr_pipeline_free';
     _acall(this.#module, fn, null, ['number'], [this.#ctxPtr])
       .catch((e) => console.warn('[CrispEmbedOCR] dispose error:', e));
+    this.#ctxPtr = 0;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CrispEmbedDocSplitter — split an ordered page stack into documents
+// ═══════════════════════════════════════════════════════════════════════════
+
+/** @private The C API selects the model's own threshold with a negative cut. */
+function _splitCut(cut) {
+  if (cut === undefined || cut === null) return -1;
+  if (!(cut >= 0 && cut <= 1)) throw new RangeError('cut must be between 0 and 1');
+  return cut;
+}
+
+class CrispEmbedDocSplitter {
+  #module = null;
+  #ctxPtr = 0;
+  static SQUARE_BYTES = 224 * 224;
+
+  constructor(module, ctxPtr) {
+    this.#module = module;
+    this.#ctxPtr = ctxPtr;
+  }
+
+  /**
+   * @param {Object} options
+   * @param {string} options.modelUrl - PageCleave tiny.json or its GGUF
+   * @param {function} [options.onProgress]
+   */
+  static async create({ modelUrl, onProgress } = {}) {
+    if (!modelUrl) throw new Error('modelUrl is required');
+    const module = await _initModule();
+    const path = '/models/pagecleave.model';
+    _writeToMemfs(module, path, await _fetchModel(modelUrl, onProgress, 0.1, 0.9));
+    let ctxPtr;
+    try {
+      ctxPtr = module.ccall('wasm_doc_split_init', 'number', ['string'], [path]);
+      if (!ctxPtr) throw new Error(module.ccall('wasm_doc_split_error', 'string', ['number'], [0]));
+    } finally {
+      try { module.FS.unlink(path); } catch (_) {}
+    }
+    onProgress?.(1.0);
+    return new CrispEmbedDocSplitter(module, ctxPtr);
+  }
+
+  /** Reduce one page image to the grey square the model reads. */
+  async prepare(source) {
+    if (!this.#ctxPtr) throw new Error('disposed');
+    const imageData = await _toImageData(source);
+    const module = this.#module;
+    const out = module._malloc(CrispEmbedDocSplitter.SQUARE_BYTES);
+    try {
+      const ok = await _withPixels(module, imageData, (ptr, w, h, ch) =>
+        module.ccall('wasm_doc_split_prepare', 'number',
+          ['number', 'number', 'number', 'number', 'number'], [ptr, w, h, ch, out]));
+      if (!ok) throw new Error('invalid page image');
+      return _heapU8(module).slice(out, out + CrispEmbedDocSplitter.SQUARE_BYTES);
+    } finally {
+      module._free(out);
+    }
+  }
+
+  /**
+   * @param {string[]} texts - each page's text, one line per newline
+   * @param {Uint8Array[]} [squares] - one prepare() result per page; without
+   *   them the result is much less accurate
+   * @param {Object} [options] - { cut }: lower finds more documents
+   * @returns {{documents: Array, probabilities: number[]}}
+   */
+  split(texts, squares, { cut } = {}) {
+    if (!this.#ctxPtr) throw new Error('disposed');
+    const limit = _splitCut(cut);
+    if (!texts.length) return { documents: [], probabilities: [] };
+    const size = CrispEmbedDocSplitter.SQUARE_BYTES;
+    if (squares && (squares.length !== texts.length || squares.some((s) => s.length !== size)))
+      throw new Error('squares must hold one prepared square per page');
+    const module = this.#module;
+    const bytes = new TextEncoder().encode(texts.map((t) => t.replaceAll('\0', ' ') + '\0').join(''));
+    const textPtr = module._malloc(bytes.length);
+    const imagePtr = squares ? module._malloc(texts.length * size) : 0;
+    try {
+      const heap = _heapU8(module);
+      heap.set(bytes, textPtr);
+      squares?.forEach((s, i) => heap.set(s, imagePtr + i * size));
+      const ptr = module.ccall('wasm_doc_split_run', 'number',
+        ['number', 'number', 'number', 'number', 'number'],
+        [this.#ctxPtr, textPtr, imagePtr, texts.length, limit]);
+      if (!ptr) throw new Error(module.ccall('wasm_doc_split_error', 'string', ['number'], [this.#ctxPtr]));
+      const json = module.UTF8ToString(ptr);
+      module._free(ptr);
+      return JSON.parse(json);
+    } finally {
+      module._free(textPtr);
+      if (imagePtr) module._free(imagePtr);
+    }
+  }
+
+  dispose() {
+    if (!this.#ctxPtr) return;
+    this.#module.ccall('wasm_doc_split_free', null, ['number'], [this.#ctxPtr]);
     this.#ctxPtr = 0;
   }
 }
@@ -980,6 +1119,7 @@ if (typeof module !== 'undefined' && module.exports) {
     CrispEmbedOCRWrapper,
     CrispEmbedOCRPipeline,
     CrispEmbedScanCleanup,
+    CrispEmbedDocSplitter,
     CrispEmbedTextDetector,
     CrispEmbedLayoutDetector,
     CrispEmbedModelCache,

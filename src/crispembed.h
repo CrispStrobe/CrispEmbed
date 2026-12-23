@@ -978,6 +978,47 @@ CRISPEMBED_API const crispembed_ocr_result * crispembed_ocr(void * ctx, const ch
 CRISPEMBED_API const char * crispembed_ocr_recognize(void * ctx, const char * image_path, int * out_len);
 
 // ---------------------------------------------------------------------------
+// Document splitting (PageCleave) - find where each document starts in one
+// ordered stack of pages. Native port of github.com/arbazsiddiqui/pagecleave;
+// model: registry name "pagecleave", the upstream tiny.json, or its GGUF.
+// No GPU and no network. CRISPEMBED_DOC_SPLIT=0 disables it. docs/doc-split.md.
+// ---------------------------------------------------------------------------
+#define CRISPEMBED_DOC_SPLIT_PAGE_SIZE 224
+#define CRISPEMBED_DOC_SPLIT_SQUARE_BYTES (224 * 224)
+typedef struct crispembed_doc_split_context crispembed_doc_split_context;
+
+typedef struct crispembed_doc_split_document {
+    int first_page; // 1-based, inclusive
+    int last_page;  // 1-based, inclusive
+    double start_probability;
+} crispembed_doc_split_document;
+
+/// Local model path. NULL on failure; crispembed_doc_split_error(NULL) then has
+/// this thread's reason.
+CRISPEMBED_API crispembed_doc_split_context * crispembed_doc_split_init(const char * model_path);
+CRISPEMBED_API void crispembed_doc_split_free(crispembed_doc_split_context * ctx);
+CRISPEMBED_API const char * crispembed_doc_split_error(const crispembed_doc_split_context * ctx);
+/// Threshold stored in the model (0.48 for the published one).
+CRISPEMBED_API double crispembed_doc_split_default_cut(const crispembed_doc_split_context * ctx);
+/// Reduce one page image to the CRISPEMBED_DOC_SPLIT_SQUARE_BYTES grey square the
+/// model reads. Tightly packed uint8, 1-4 channels, alpha ignored. 1=success.
+CRISPEMBED_API int crispembed_doc_split_prepare_page(const uint8_t * pixels, int width, int height, int channels,
+                                                     uint8_t * out_square);
+CRISPEMBED_API int crispembed_doc_split_prepare_file(const char * image_path, uint8_t * out_square);
+/// Split n_pages. texts[i] is the page's UTF-8 text, lines separated by newlines
+/// (NULL = empty). `squares` is n_pages consecutive prepared squares, or NULL to
+/// use text only, which is much less accurate. `cut` < 0 uses the model's own
+/// threshold; a lower cut finds more documents. Returns at least one document,
+/// owned by ctx and valid until the next run/free, or NULL on failure.
+CRISPEMBED_API const crispembed_doc_split_document * crispembed_doc_split_run(crispembed_doc_split_context * ctx,
+                                                                              const char * const * texts,
+                                                                              const uint8_t * squares, int n_pages,
+                                                                              double cut, int * out_n);
+/// Per page, the probability that it starts a document (page 1 is always 1).
+/// From the last successful run; same lifetime.
+CRISPEMBED_API const double * crispembed_doc_split_probabilities(const crispembed_doc_split_context * ctx, int * out_n);
+
+// ---------------------------------------------------------------------------
 // OCR Pipeline (orchestrator) — source-type routing + per-stage image cleanup
 // (classical + NAFNet) + engine + text-yield/confidence accept-gate escalation.
 // Composes scan_cleanup + the ggml OCR engines; see ocr_orchestrator.h.
@@ -1083,6 +1124,23 @@ CRISPEMBED_API float crispembed_ocr_pipeline_region_rec_confidence(void * ctx, i
 /// `*out_len` floats (owned by ctx, valid until the next run/free), or NULL when
 /// the recognizer doesn't expose sequence confidence.
 CRISPEMBED_API const float * crispembed_ocr_pipeline_region_char_conf(void * ctx, int region_idx, int * out_len);
+
+// Optional document-splitting step for multi-page stacks. Off until a model is
+// set. Each successful crispembed_ocr_pipeline_run then also records its page
+// (final full_text plus a 224 x 224 grey thumbnail), so the caller keeps running
+// one image at a time, in page order, and asks for the documents at the end.
+/// Load a PageCleave model into this pipeline and start with no pages. `cut` < 0
+/// uses the model's own threshold. NULL/"" model_path turns the step off.
+/// 1=success, 0=failure (crispembed_doc_split_error(NULL) has the reason; the
+/// previous setting is kept).
+CRISPEMBED_API int crispembed_ocr_pipeline_set_doc_split(void * ctx, const char * model_path, double cut);
+/// Documents in the pages recorded so far; page numbers count successful runs
+/// from 1. Owned by ctx, valid until the next run/documents/reset/free. NULL
+/// when the step is off, no page was recorded, or splitting failed (then
+/// crispembed_ocr_pipeline_last_error has the reason).
+CRISPEMBED_API const crispembed_doc_split_document * crispembed_ocr_pipeline_documents(void * ctx, int * out_n);
+/// Forget the recorded pages before starting another stack.
+CRISPEMBED_API void crispembed_ocr_pipeline_reset_pages(void * ctx);
 
 CRISPEMBED_API void crispembed_ocr_pipeline_free(void * ctx);
 
@@ -1885,6 +1943,16 @@ CRISPEMBED_API const char * crispembed_marker_progress(crispembed_marker_context
 /// warnings and block geometry.
 CRISPEMBED_API const char * crispembed_marker_render(crispembed_marker_context * ctx, const char * format);
 CRISPEMBED_API const char * crispembed_marker_metadata(crispembed_marker_context * ctx);
+/// Optional step after a successful conversion: split the converted pages into
+/// documents with a PageCleave model (see crispembed_doc_split_*). Uses the
+/// extracted page text and renders the pages of the original file again, so that
+/// file must still be readable. Pages are numbered from 1 in the original file.
+/// `cut` < 0 uses the model's threshold. Owned by ctx, valid until the next
+/// split/convert/start/step/open_extraction or free. NULL on failure
+/// (crispembed_marker_error).
+CRISPEMBED_API const crispembed_doc_split_document * crispembed_marker_split_documents(crispembed_marker_context * ctx,
+                                                                                       const char * model_path,
+                                                                                       double cut, int * out_n);
 /// NULL ctx returns this thread's last initialization/invalid-handle error.
 CRISPEMBED_API const char * crispembed_marker_error(const crispembed_marker_context * ctx);
 /// Image assets use safe generated basenames. Borrowed pointers remain valid

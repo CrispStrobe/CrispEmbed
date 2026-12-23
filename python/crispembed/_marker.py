@@ -157,6 +157,7 @@ class CrispMarker:
         if mode not in ("auto", "text", "ocr"):
             raise ValueError("mode must be auto, text or ocr")
         lib = self._lib = _load_library(lib_path)
+        self._lib_path = lib_path
         try:
             lib.crispembed_marker_default_config.restype = _Config
         except AttributeError as exc:
@@ -315,6 +316,30 @@ class CrispMarker:
             if data is None:
                 raise RuntimeError(self._error())
             return data.decode("utf-8")
+
+    def split_documents(self, model="pagecleave", *, cut=None, auto_download=None):
+        """Split the last converted PDF into documents (list of ``SplitDocument``).
+
+        ``model`` is a PageCleave path or registry name. The original file must
+        still be readable; page numbers start at 1 in that file.
+        """
+        from ._binding import CrispEmbed
+        from ._doc_split import _Document, _cut, _documents
+        limit = _cut(cut)
+        path = CrispEmbed.resolve_model(os.fspath(model), auto_download=auto_download, lib_path=self._lib_path)
+        with self._lock:
+            self._require_open()
+            try:
+                fn = self._lib.crispembed_marker_split_documents
+            except AttributeError as exc:
+                raise RuntimeError("Native library does not provide document splitting") from exc
+            fn.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_double, ctypes.POINTER(ctypes.c_int)]
+            fn.restype = ctypes.POINTER(_Document)
+            count = ctypes.c_int(0)
+            found = fn(self._ctx, _encode(path, "model"), limit, ctypes.byref(count))
+            if not found:
+                raise RuntimeError(self._error())
+            return _documents(found, count.value)
 
     @property
     def metadata(self):

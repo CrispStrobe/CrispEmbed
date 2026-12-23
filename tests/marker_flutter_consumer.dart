@@ -20,7 +20,7 @@ const _labels = ['iv', '章-2', '📖-3'];
 const _formats = ['markdown', 'html', 'json', 'chunks'];
 const _noticeHashes = {
   'NOTICE.marker':
-      'f4bb1277697be95bac2ded2126f1a89e13c9c1b12db71d9549f3f00fe9c05d50',
+      '226e39965cecc481898f0d4ac889ad5b8371966fee2af73ca3f9a920d31b1724',
   'NOTICE.teleocr':
       '839a413b743d1aa53e415774982065c1c195db1c96d82265f76dd5395970af1b',
   'Apache-2.0.txt':

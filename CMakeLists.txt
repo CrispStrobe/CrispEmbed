@@ -397,6 +397,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     set_source_files_properties(src/mineru_document.cpp src/mineru_postprocess.cpp src/mineru_table_image.cpp
                                 PROPERTIES COMPILE_OPTIONS -ffp-contract=off)
 endif()
+list(APPEND CRISPEMBED_SOURCES src/pagecleave.cpp src/doc_split.cpp)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang") # numpy/Pillow arithmetic: never fuse mul+add
+    set_source_files_properties(src/pagecleave.cpp PROPERTIES COMPILE_OPTIONS -ffp-contract=off)
+endif()
 list(APPEND CRISPEMBED_SOURCES src/oxr_ocr.cpp src/oxr_api.cpp src/oxr_layout_api.cpp)
 # Native OXR document route (CRISPEMBED_OXR_NATIVE_DOC=1) and its generic parts.
 list(APPEND CRISPEMBED_SOURCES src/oxr_document.cpp src/oxr_document_text.cpp src/oxr_document_api.cpp
@@ -593,6 +597,7 @@ endif()
 add_executable(crispembed-cli
     examples/cli/main.cpp
     examples/cli/inpaint_cli.cpp
+    examples/cli/doc_split_cli.cpp
 )
 target_include_directories(crispembed-cli PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/examples/cli
@@ -1134,6 +1139,9 @@ target_link_libraries(test-qwen2vl PRIVATE crispembed)
 add_executable(test-mineru-doc tests/test_mineru_doc.cpp)
 target_link_libraries(test-mineru-doc PRIVATE crispembed)
 target_include_directories(test-mineru-doc PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+add_executable(test-pagecleave tests/test_pagecleave.cpp)
+target_link_libraries(test-pagecleave PRIVATE crispembed)
+target_include_directories(test-pagecleave PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 add_executable(test-otsl-table tests/test_otsl_table.cpp)
 target_link_libraries(test-otsl-table PRIVATE crispembed)
 target_include_directories(test-otsl-table PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

@@ -1,3 +1,9 @@
+## Unreleased
+
+- Add `CrispDocSplit`, `CrispOcrOrchestrator.setDocSplit`/`documents`/`resetPages`
+  and `CrispMarker.splitDocuments`: split a page stack into documents. Needs a
+  native library newer than 0.17.21.
+
 ## 0.17.21
 
 - Restore PP-OCRv6 recognition on Vulkan for individual lines and batches.

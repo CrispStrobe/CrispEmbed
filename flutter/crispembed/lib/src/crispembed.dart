@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:ffi/ffi.dart';
 
 import 'crispembed_bindings.dart';
+import 'doc_split.dart';
 
 /// Open the CrispEmbed native library for the current platform.
 ///
@@ -4352,6 +4353,60 @@ class CrispOcrOrchestrator {
 
     if (failed) throw StateError(error);
     return (text: text, nRegions: n, meanConfidence: conf);
+  }
+
+  /// Turn on the optional document-splitting step (null turns it off). Every
+  /// later successful [run] also records its page: run one stack in page order,
+  /// then call [documents]. [modelPath] is a PageCleave JSON or GGUF file.
+  void setDocSplit(String? modelPath, {double? cut}) {
+    if (_disposed) throw StateError('OCR orchestrator is disposed');
+    final limit = nativeSplitCut(cut);
+    final set = _lib.lookupFunction<
+        Int32 Function(Pointer<Void>, Pointer<Utf8>, Double),
+        int Function(Pointer<Void>, Pointer<Utf8>,
+            double)>('crispembed_ocr_pipeline_set_doc_split');
+    final path = modelPath?.toNativeUtf8() ?? nullptr.cast<Utf8>();
+    try {
+      if (set(_ctx, path, limit) == 0) {
+        final error = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Void>),
+            Pointer<Utf8> Function(Pointer<Void>)>('crispembed_doc_split_error');
+        throw StateError(error(nullptr).toDartString());
+      }
+    } finally {
+      if (modelPath != null) malloc.free(path);
+    }
+  }
+
+  /// Documents in the pages recorded since the last [resetPages].
+  List<SplitDocument> documents() {
+    if (_disposed) return const [];
+    final get = _lib.lookupFunction<
+        Pointer<CrispembedDocSplitDocumentFFI> Function(
+            Pointer<Void>, Pointer<Int32>),
+        Pointer<CrispembedDocSplitDocumentFFI> Function(Pointer<Void>,
+            Pointer<Int32>)>('crispembed_ocr_pipeline_documents');
+    final count = calloc<Int32>();
+    try {
+      final found = get(_ctx, count);
+      if (found == nullptr) {
+        final error = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Void>),
+                Pointer<Utf8> Function(Pointer<Void>)>(
+            'crispembed_ocr_pipeline_last_error')(_ctx);
+        if (error != nullptr && error.toDartString().isNotEmpty) {
+          throw StateError(error.toDartString());
+        }
+      }
+      return copySplitDocuments(found, count.value);
+    } finally {
+      calloc.free(count);
+    }
+  }
+
+  /// Forget the recorded pages before starting another stack.
+  void resetPages() {
+    if (_disposed) return;
+    _lib.lookupFunction<Void Function(Pointer<Void>),
+        void Function(Pointer<Void>)>('crispembed_ocr_pipeline_reset_pages')(_ctx);
   }
 
   /// Copy the versioned review snapshot after run(). Returns null before a run,

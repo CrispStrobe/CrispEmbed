@@ -21,8 +21,11 @@ from ._oxr_layout import CrispOXRLayout
 
 from ._systemone import CrispSystemOne
 from ._marker import CrispMarker
+from ._doc_split import CrispDocSplit, SplitDocument
 
 __all__ = [
+    "CrispDocSplit",
+    "SplitDocument",
     "CrispMarker",
     "CrispSystemOne",
     "CrispMoEdern",
