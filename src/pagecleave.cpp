@@ -394,7 +394,7 @@ constexpr int S = page_size;
 // Pillow ImagingResample, 8-bit, BILINEAR, whole image: s x s to 224 x 224.
 std::vector<uint8_t> resize_square(const std::vector<uint8_t> & src, int s) {
     if (s == S) return src;
-    constexpr int bits = 22;
+    static constexpr int bits = 22; // static: MSVC does not let the lambda below read an automatic one
     const double scale = double(s) / S, filter = std::max(1.0, scale), inv = 1.0 / filter;
     std::vector<int> begin(S);
     std::vector<std::vector<int32_t>> k(S);
