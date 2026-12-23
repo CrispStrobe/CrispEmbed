@@ -11,6 +11,7 @@
 #include "core/sha256.h"
 #include "pagecleave.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
