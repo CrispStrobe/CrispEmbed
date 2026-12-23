@@ -1,0 +1,40 @@
+{
+ "granite-vision-3.3-2b-f16-anyres": {
+  "real_de-antiqua-kafka-schloss-211.jpg": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 668.84,
+   "code": 0,
+   "length": 1141,
+   "truth_length": 1140,
+   "cer": 0.018421052631578946,
+   "repeat": false,
+   "expected_words": 183,
+   "found_words": 188,
+   "matched_words": 174,
+   "opening_trigram_count": 1,
+   "grid": [
+    4,
+    2
+   ],
+   "packed": 5349
+  },
+  "real_de-degraded-freiligrath-46.jpg": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 565.92,
+   "code": 0,
+   "length": 359,
+   "truth_length": 485,
+   "cer": 0.3938144329896907,
+   "repeat": false,
+   "expected_words": 79,
+   "found_words": 57,
+   "matched_words": 29,
+   "opening_trigram_count": 1,
+   "grid": [
+    3,
+    3
+   ],
+   "packed": 5427
+  }
+ }
+}

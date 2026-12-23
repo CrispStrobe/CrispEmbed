@@ -1,0 +1,80 @@
+{
+ "rows": {
+  "image": {
+   "rows": 3657,
+   "different": 3669470,
+   "max_abs": 0.000103771687
+  },
+  "text": {
+   "rows": 126,
+   "different": 27,
+   "max_abs": 2.98023224e-08
+  }
+ },
+ "norm": {
+  "commit": "1cc35a57a2ad8cf528536bfecedee12ad1ebb601",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.16.1",
+  "original_rc": 1,
+  "exact_ids": true,
+  "prefill_pass": false,
+  "prefill_sha256": "1df7d5d7a34f790f86182e12c9da9ef0bf3d6aa277d202450a6da93e8213839a",
+  "module": {
+   "name": "Qwen3_5RMSNorm",
+   "eps": 1e-06
+  },
+  "source_replay_exact": true,
+  "layer23_max_abs": 0.0013680458068847656,
+  "total": {
+   "max_abs": 0.014390945434570312,
+   "mean_abs": 2.186566472651122e-05,
+   "over_budget": 437,
+   "max_ratio": 5.66787642493508,
+   "row": 3498,
+   "channel": 111,
+   "weight": 5.46875,
+   "at_worst_ratio": {
+    "python_hidden": -0.2931680977344513,
+    "native_hidden": -0.29363328218460083,
+    "python_norm": -7.264068603515625,
+    "native_norm": -7.275858402252197,
+    "python_on_native": -7.27586030960083,
+    "budget": 0.002080108642578125
+   }
+  },
+  "propagated": {
+   "max_abs": 0.01439046859741211,
+   "mean_abs": 2.182761156986645e-05,
+   "over_budget": 438,
+   "max_ratio": 5.668793371576121,
+   "row": 3498,
+   "channel": 111,
+   "weight": 5.46875,
+   "at_worst_ratio": {
+    "python_hidden": -0.2931680977344513,
+    "native_hidden": -0.29363328218460083,
+    "python_norm": -7.264068603515625,
+    "native_norm": -7.275858402252197,
+    "python_on_native": -7.27586030960083,
+    "budget": 0.002080108642578125
+   }
+  },
+  "same_input": {
+   "max_abs": 3.0517578125e-05,
+   "mean_abs": 6.984301526686099e-07,
+   "over_budget": 0,
+   "max_ratio": 0.014806917791992419,
+   "row": 465,
+   "channel": 670,
+   "weight": 3.75,
+   "at_worst_ratio": {
+    "python_hidden": 1.6818740367889404,
+    "native_hidden": 1.6818732023239136,
+    "python_norm": 38.97578811645508,
+    "native_norm": 38.97574234008789,
+    "python_on_native": 38.975772857666016,
+    "budget": 0.00206103515625
+   }
+  }
+ }
+}

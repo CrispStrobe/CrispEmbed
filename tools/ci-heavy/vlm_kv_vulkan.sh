@@ -16,6 +16,7 @@ if [[ ${1:-} == --verify-mesa-fallback ]]; then
         mesa-vulkan-drivers spirv-headers vulkan-tools
     export GGML_VK_VISIBLE_DEVICES=0
     export GGML_VK_ALLOW_GRAPHICS_QUEUE=1
+    export CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN=1
     expected_backend=CPU
     types=(f16)
     shift
@@ -52,5 +53,9 @@ for dtype in "${types[@]}"; do
     test -s "$out/$dtype.txt"
 done
 if [[ $expected_backend == CPU ]]; then
-    grep -E "Vulkan[0-9]+ cannot use model tensor '.+'; loading on CPU" "$out/f16.stderr"
+    grep -E "(Vulkan[0-9]+ cannot use model tensor|software Vulkan device) '.+'; loading on CPU" "$out/f16.stderr"
+    QWEN2VL_OCR_FORCE_CPU=1 CRISPEMBED_KV_QUANT_QWEN2VL=f16 CRISPEMBED_QWEN2VL_MAX_PIXELS=400000 \
+        timeout 650 "$build/crispembed" -m "$model" --ocr "$page" --ocr-max-tokens 64 -t 4 \
+        > "$out/forced.txt" 2> "$out/forced.stderr"
+    cmp "$out/forced.txt" "$out/f16.txt"
 fi

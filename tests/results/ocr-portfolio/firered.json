@@ -1,0 +1,44 @@
+{
+ "f16": {
+  "counts": {},
+  "first_failure": null,
+  "stages": {},
+  "exact": false,
+  "first_token_difference": 0,
+  "token_count": 0,
+  "reference_count": 17,
+  "source": "7bf5e9d91d3bb6bf91a3b6bc66d163096b696e50",
+  "weights": "6b24bd0aeca967ba886df8ce9557e9ceabffc7fa",
+  "rc": -6,
+  "bytes": 4256093472,
+  "eos": false
+ },
+ "q4_k": {
+  "counts": {},
+  "first_failure": null,
+  "stages": {},
+  "exact": false,
+  "first_token_difference": 0,
+  "token_count": 0,
+  "reference_count": 17,
+  "source": "7bf5e9d91d3bb6bf91a3b6bc66d163096b696e50",
+  "weights": "6b24bd0aeca967ba886df8ce9557e9ceabffc7fa",
+  "rc": -6,
+  "bytes": 1653200224,
+  "eos": false
+ },
+ "q8_0": {
+  "counts": {},
+  "first_failure": null,
+  "stages": {},
+  "exact": false,
+  "first_token_difference": 0,
+  "token_count": 0,
+  "reference_count": 17,
+  "source": "7bf5e9d91d3bb6bf91a3b6bc66d163096b696e50",
+  "weights": "6b24bd0aeca967ba886df8ce9557e9ceabffc7fa",
+  "rc": -6,
+  "bytes": 2357843296,
+  "eos": false
+ }
+}

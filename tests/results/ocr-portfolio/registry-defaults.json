@@ -1,0 +1,53 @@
+{
+ "commit": "5844a5e6de3f99cda93fdbbfdf2c30c8c274ec1e",
+ "results": {
+  "internvl2-2b": {
+   "file": "internvl2.5-2b-q8_0.gguf",
+   "url": "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/f57a449655f31262a83db61ca62be7f69d118502/internvl2.5-2b-q8_0.gguf",
+   "rc": 0,
+   "downloaded": true,
+   "output": "The quick brown fox jumps over the lazy dog. 12345",
+   "grid": false,
+   "chat": true,
+   "sha256": "5f7ba2c45c217a391691678649fbcf0f7a02a895c6a99316688f911ffc80e364",
+   "pin_match": true,
+   "offline_identical": true
+  },
+  "internvl2-2b-f16": {
+   "file": "internvl2.5-2b-f16.gguf",
+   "url": "https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/resolve/f57a449655f31262a83db61ca62be7f69d118502/internvl2.5-2b-f16.gguf",
+   "rc": 0,
+   "downloaded": true,
+   "output": "The quick brown fox jumps over the lazy dog. 12345",
+   "grid": false,
+   "chat": true,
+   "sha256": "818c22b2e8a9462d5e79e43ad828fab3e1c62be6c9ea0770a8fcd24c2bbb1a4b",
+   "pin_match": true,
+   "offline_identical": true
+  },
+  "paddleocr-vl": {
+   "file": "paddleocr-vl-0.9b-q8_0.gguf",
+   "url": "https://huggingface.co/cstr/paddleocr-vl-0.9b-GGUF/resolve/main/paddleocr-vl-0.9b-q8_0.gguf",
+   "rc": 0,
+   "downloaded": true,
+   "output": "The quick brown fox jumps over the lazy dog. 12345",
+   "grid": false,
+   "chat": false,
+   "sha256": "d2d8b7fd9e8b10c70c4ad225d788725ee37781b21f9b8c15260a367ec40b1522",
+   "pin_match": true,
+   "offline_identical": true
+  },
+  "unlimited-ocr2-q8_0-experimental": {
+   "file": "unlimited-ocr-2-q8_0-sh16.gguf",
+   "url": "https://huggingface.co/cstr/Unlimited-OCR-2-GGUF/resolve/238d25ee2f87c6587bc285c1548d77fe2edcb407/unlimited-ocr-2-q8_0-sh16.gguf",
+   "rc": 0,
+   "downloaded": true,
+   "output": "<PAGE><BLOCK>text[33, 196, 636, 740]<FORK>The quick brown fox jumps over the lazy dog. 12345",
+   "grid": false,
+   "chat": false,
+   "sha256": "db317f1066a4653dfa81dc481529c3f5259ab26a612fee02a5c835cde0fd7f48",
+   "pin_match": true,
+   "offline_identical": true
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "granite-vision-3.3-2b-q4_k-bicubic": {
+  "en_prose.png": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 60.56,
+   "code": 0,
+   "length": 350,
+   "truth_length": 808,
+   "cer": 0.5853960396039604,
+   "repeat": false,
+   "opening_trigram_count": 1
+  },
+  "de_prose.png": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 83.62,
+   "code": 0,
+   "length": 642,
+   "truth_length": 811,
+   "cer": 0.7003699136868065,
+   "repeat": false,
+   "opening_trigram_count": 1
+  }
+ },
+ "granite-vision-3.3-2b-q4_k-nearest": {
+  "en_prose.png": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 191.36,
+   "code": 0,
+   "length": 4050,
+   "truth_length": 808,
+   "cer": 4.268564356435643,
+   "repeat": false,
+   "opening_trigram_count": 1
+  },
+  "de_prose.png": {
+   "revision": "64c137eab189a949d5cb759daec363fc43807938",
+   "seconds": 192.3,
+   "code": 0,
+   "length": 2620,
+   "truth_length": 811,
+   "cer": 2.5856966707768185,
+   "repeat": false,
+   "opening_trigram_count": 1
+  }
+ }
+}

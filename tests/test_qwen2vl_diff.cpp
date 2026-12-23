@@ -113,6 +113,11 @@ static int crispembed_test_main(int argc, char ** argv) {
         printf("No vision tensors in reference — LLM-only test mode\n");
     }
 
+    if (!has_vision && !ref.has("token_ids")) {
+        fprintf(stderr, "Unsupported reference: neither a patch grid nor token IDs\n");
+        return 1;
+    }
+    if (has_vision && !ref_patches) return 1;
     int n_patches = grid_thw[0] * grid_thw[1] * grid_thw[2];
     printf("\nGrid: t=%d h=%d w=%d  n_patches=%d\n", grid_thw[0], grid_thw[1], grid_thw[2], n_patches);
 
@@ -242,14 +247,16 @@ static int crispembed_test_main(int argc, char ** argv) {
                 ggml_free(llm_out.kv_graph_ctx);
             }
         } else {
-            printf("  LLM forward failed\n");
+            fprintf(stderr, "LLM forward failed\n");
+            return 1;
         }
     }
 
     // ── Decisive: generate using REFERENCE (ground-truth) merger embeds ──
     // If this OCRs correctly, our vision fidelity is the limiter, not the LLM.
-    if (getenv("GEN_FROM_REF") && ref.has(merger_name) && ref.has("token_ids")) {
-        printf("\n=== GENERATE from REFERENCE merger embeds ===\n");
+    const bool native_gen = argc > 4 && std::string(argv[4]) == "--generate-native";
+    if ((native_gen || getenv("GEN_FROM_REF")) && ref.has(merger_name) && ref.has("token_ids")) {
+        printf("\n=== GENERATE from %s merger embeds ===\n", native_gen ? "NATIVE" : "REFERENCE");
         auto [ref_merger, n_merger] = ref.get_f32(merger_name);
         auto [ids_f, n_ids] = ref.get_f32("token_ids");
         int n_merged_ref = (int)(n_merger / (size_t)result.embed_dim);
@@ -271,9 +278,18 @@ static int crispembed_test_main(int argc, char ** argv) {
             for (size_t i = 0; i < n_ids; i++) pids[i] = (int32_t)ids_f[i];
         }
         qwen2vl_ocr::generate_result g = {};
-        bool ok = qwen2vl_ocr::generate(ctx, ref_merger, n_merged_ref, result.embed_dim, grid_thw, pids.data(),
-                                        (int)pids.size(), 48, g);
-        if (ok) {
+        if (native_gen && (!result.image_embeds || result.n_merged != n_merged_ref)) return 1;
+        // Match the native Qwen3-VL decode path, including the three
+        // image feature residuals at the decoder block outputs.
+        std::vector<const float *> ds(result.deepstack_embeds.begin(), result.deepstack_embeds.end());
+        ctx.deepstack_embeds_tmp = ds.empty() ? nullptr : ds.data();
+        ctx.n_deepstack_tmp = (int)ds.size();
+        bool ok = qwen2vl_ocr::generate(ctx, native_gen ? result.image_embeds : ref_merger, n_merged_ref,
+                                        result.embed_dim, grid_thw, pids.data(), (int)pids.size(), 48, g);
+        ctx.deepstack_embeds_tmp = nullptr;
+        ctx.n_deepstack_tmp = 0;
+        if (!ok) return 1;
+        {
             printf("  gen tokens: ");
             for (int id : g.token_ids) printf("%d ", id);
             printf("\n");

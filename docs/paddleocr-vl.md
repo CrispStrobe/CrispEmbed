@@ -8,6 +8,21 @@ an ERNIE-4.5-0.3B decoder (18 layers, 1024-d, head_dim 128, 16/2 GQA, MRoPE
 recognizer **weights only**; its new layout model (PP-DocLayoutV4) is a separate
 model with a [native F32 engine](pp-doclayout-v4.md).
 
+## Published 0.9B and 1.6 files on CPU, 21 December 2026
+
+These older files now use upstream position interpolation by default.
+Set `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=0` to restore the older lookup
+without changing the file. On six fixed pages, mean CER fell from
+112.36% to 6.50% for 0.9B Q8 and 153.44% to 8.61% for Q4_K. Version
+1.6 improved at F16, Q8 and Q4_K too. The 1.6 Q4_K table regressed
+by 0.44 percentage points. See the [paired measurements](ocr-portfolio-status.md#paddleocr-vl-position-interpolation)
+for all five files. All 16 additional comparisons improved on total
+character error, but three of four form runs increased digit errors.
+Validate amounts and identifiers separately before using extracted
+values. Files marked with the `upstream-1.5` runtime profile
+already enable interpolation. These measurements do not establish parity
+for other processors, template variants or GPU backends.
+
 ## 1.8 source pin
 
 | Item | Value |
@@ -76,7 +91,7 @@ Read from the pinned `modeling_paddleocr_vl.py` / `image_processing_paddleocr_vl
    checkpoints now default to 0. The suite measures actual default and explicitly
    forced 0, 3 and 8 separately.
 
-All three gates are default-off. Nothing has been promoted; see
+The measurements below predate the change to interpolated positions. See
 [environment variables](environment-variables.md#paddleocr-vl-original-fidelity-gates-qwen2vl_ocr).
 
 ## Validation protocol

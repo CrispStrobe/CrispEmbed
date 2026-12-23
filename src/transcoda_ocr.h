@@ -14,7 +14,7 @@
 //             ffn 1024 (GELU-erf). Self-attn RoPE (torchtune, θ=1e4, interleaved
 //             pairs), causal, scale 1/√64. Untied LM head (vocab_projection).
 //
-// Weights are cc-by-4.0 (btrkeks/transcoda-59M-zeroshot-v1); attribution required.
+// CrispEmbed GGUF uses cc-by-nc-4.0 (see cstr/transcoda-omr-GGUF and the loader gate).
 // Loaded from a GGUF produced by models/convert-transcoda-to-gguf.py.
 
 #pragma once

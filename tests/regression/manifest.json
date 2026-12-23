@@ -125,17 +125,18 @@
     },
     {
       "name": "granite-vision",
+      "transcript_format": "granite-doc",
       "engine": "granite-vision",
       "gguf": {
         "repo": "cstr/granite-vision-crispembed-GGUF",
-        "file": "granite-vision-3.3-2b-q8_0.gguf",
-        "revision": "main",
-        "approx_size_mb": 1800
+        "file": "granite-vision-3.3-2b-q8_0-vis-f16.gguf",
+        "revision": "1f751fe8a902bf6dd632ed967cfc80dd9114e7f5",
+        "approx_size_mb": 3474
       },
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "match": {
-        "_note": "0.18 absorbs cross-backend OCR drift: q8_0 granite reads the fox line on Metal/CPU but ~cer 0.16 on CUDA (a few chars) — a crater still fails.",
+        "_note": "Compare the text inside the document wrapper. Keep the existing cross-backend ceiling.",
         "max_cer": 0.18
       },
       "diff": {
@@ -143,7 +144,7 @@
         "ref": {
           "repo": "cstr/granite-vision-crispembed-GGUF",
           "file": "granite-vision-ref.gguf",
-          "revision": "main"
+          "revision": "64c137eab189a949d5cb759daec363fc43807938"
         },
         "thresholds": {
           "*": 0.95
@@ -156,11 +157,12 @@
       "gguf": {
         "repo": "cstr/lightonocr-GGUF",
         "file": "lightonocr-1b-q4_k.gguf",
-        "revision": "main",
+        "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
         "approx_size_mb": 622
       },
       "sample": "tests/regression/images/fox.png",
-      "expected_text": null,
+      "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
+      "expected_text_source": "Frozen fox transcription. Exact after whitespace normalization on v0.17.21 Windows CUDA and hosted CPU run 50600093852.",
       "match": {
         "max_cer": 0.12
       }
@@ -175,7 +177,7 @@
         "approx_size_mb": 700
       },
       "sample": "tests/regression/images/fox.png",
-      "expected_text": "The quick brown fox jumps over the lazy dog.",
+      "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "match": {
         "max_cer": 0.12
       },
@@ -995,6 +997,7 @@
     },
     {
       "name": "smoldocling",
+      "transcript_format": "doctags",
       "engine": "smoldocling",
       "_comment": "Full-page DocTags OCR. Included in the engine inventory even when its GGUF is not in the local cache.",
       "gguf": {
@@ -1031,7 +1034,7 @@
       "engine": "hmer",
       "gguf": {"repo": "cstr/hmer-handwritten-math-gguf", "file": "hmer-hw-q4_k.gguf", "revision": "main"},
       "sample": "tests/regression/images/formula_quadratic.png",
-      "expected_text": null,
+      "expected_text": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
       "match": {"max_cer": 0.20}
     },
     {
@@ -1039,7 +1042,7 @@
       "engine": "posformer",
       "gguf": {"repo": "cstr/posformer-hw-GGUF", "file": "posformer-hw-q4_k.gguf", "revision": "main"},
       "sample": "tests/regression/images/formula_quadratic.png",
-      "expected_text": null,
+      "expected_text": "x = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c } } { 2 a }",
       "match": {"max_cer": 0.20}
     },
     {
@@ -1047,7 +1050,7 @@
       "engine": "ppformulanet-l",
       "gguf": {"repo": "cstr/ppformulanet-l-GGUF", "file": "ppformulanet-l-q4_k.gguf", "revision": "main"},
       "sample": "tests/regression/images/formula_quadratic.png",
-      "expected_text": null,
+      "expected_text": "\\begin{array} { r } { { \\pmb { \\mathscr { x } } } = \\frac { - b \\pm \\sqrt { b ^ { 2 } - 4 a c \\, } } { 2 a } } \\end{array}",
       "match": {"max_cer": 0.20}
     },
     {
@@ -1105,9 +1108,13 @@
       "gguf": {
         "repo": "cstr/tesseract-lstm-GGUF",
         "file": "tesseract-eng-f16.gguf",
-        "revision": "main"
+        "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a"
       },
-      "detector": "dbnet-ic15-f16.gguf",
+      "detector": {
+        "repo": "cstr/dbnet-ic15-GGUF",
+        "file": "dbnet-ic15-f16.gguf",
+        "revision": "980de5fa2523c5b8257fca82f51a5b5de13c9716"
+      },
       "pipeline_engine": "tesseract",
       "sample": "tests/regression/images/fox.png",
       "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
@@ -1118,13 +1125,17 @@
     {
       "name": "tesseract-lstm-deu",
       "engine": "tesseract-lstm",
-      "_comment": "German detector + line-crop recognizer smoke/benchmark; quality is recorded without a full-page transcription oracle.",
+      "_comment": "German detector and line recognizer smoke. Separate ground truth for Fraktur is in images/cc0/ground_truth.json.",
       "gguf": {
         "repo": "cstr/tesseract-lstm-GGUF",
         "file": "tesseract-deu-q8_0.gguf",
-        "revision": "main"
+        "revision": "e5ec90633b66bc683cb18d941d4f9816ac51127a"
       },
-      "detector": "dbnet-ic15-f16.gguf",
+      "detector": {
+        "repo": "cstr/dbnet-ic15-GGUF",
+        "file": "dbnet-ic15-f16.gguf",
+        "revision": "980de5fa2523c5b8257fca82f51a5b5de13c9716"
+      },
       "pipeline_engine": "tesseract",
       "sample": "tests/regression/images/cc0/german_official_print.jpg",
       "expected_text": null
@@ -1132,14 +1143,20 @@
     {
       "name": "parseq",
       "engine": "parseq",
-      "_comment": "Scene-text recognizer smoke. Quality is unscored until a line-crop fixture and transcription are added.",
+      "_comment": "Detect individual words before scene-text recognition.",
       "gguf": {
         "repo": "cstr/parseq-GGUF",
         "file": "parseq-tiny-q8_0.gguf",
         "revision": "main"
       },
+      "pipeline_engine": "parseq",
+      "detector": {
+        "repo": "cstr/dbnet-ic15-GGUF",
+        "file": "dbnet-ic15-f16.gguf",
+        "revision": "980de5fa2523c5b8257fca82f51a5b5de13c9716"
+      },
       "sample": "tests/regression/images/fox.png",
-      "expected_text": null,
+      "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "match": {
         "max_cer": 0.1
       }
@@ -1160,7 +1177,7 @@
       "_comment": "PP-OCRv6 tiny detector and Q8-head recognizer. Refresh the activation reference with the official asymmetric strides before restoring the diff gate.",
       "gguf": {"repo": "cstr/PP-OCRv6_tiny_rec-GGUF", "file": "PP-OCRv6_tiny_rec-q8-head.gguf", "revision": "main"},
       "detector": {"repo": "cstr/PP-OCRv6-tiny-det-GGUF", "file": "PP-OCRv6_tiny_det-f16.gguf", "revision": "main"},
-      "sample": "tests/regression/images/fox.png", "expected_text": null
+      "sample": "tests/regression/images/fox.png", "expected_text": "The quick brown fox jumps over the lazy dog. 12345"
     },
     {
       "name": "ppocrv6-small",
@@ -1168,7 +1185,7 @@
       "_comment": "PP-OCRv6 small detector + Q8-head recognizer through the native detector-to-line-crop pipeline.",
       "gguf": {"repo": "cstr/PP-OCRv6_small_rec-GGUF", "file": "PP-OCRv6_small_rec-q8-head.gguf", "revision": "main"},
       "detector": {"repo": "cstr/PP-OCRv6-small-det-GGUF", "file": "PP-OCRv6_small_det-f16.gguf", "revision": "main"},
-      "sample": "tests/regression/images/fox.png", "expected_text": null,
+      "sample": "tests/regression/images/fox.png", "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "diff": {"binary": "test-ppocrv6-rec", "ref": {"repo": "cstr/PP-OCRv6_small_rec-GGUF", "file": "PP-OCRv6_small_rec-fox-ref.gguf", "revision": "main"}, "args": ["tests/regression/images/fox.png"], "thresholds": {"*": 0.999}}
     },
     {
@@ -1177,7 +1194,7 @@
       "_comment": "PP-OCRv6 medium detector + Q8-head recognizer through the native detector-to-line-crop pipeline.",
       "gguf": {"repo": "cstr/PP-OCRv6_medium_rec-GGUF", "file": "PP-OCRv6_medium_rec-q8-head.gguf", "revision": "main"},
       "detector": {"repo": "cstr/PP-OCRv6-medium-det-GGUF", "file": "PP-OCRv6_medium_det-f16.gguf", "revision": "main"},
-      "sample": "tests/regression/images/fox.png", "expected_text": null,
+      "sample": "tests/regression/images/fox.png", "expected_text": "The quick brown fox jumps over the lazy dog. 12345",
       "diff": {"binary": "test-ppocrv6-rec", "ref": {"repo": "cstr/PP-OCRv6_medium_rec-GGUF", "file": "PP-OCRv6_medium_rec-fox-ref.gguf", "revision": "main"}, "args": ["tests/regression/images/fox.png"], "thresholds": {"*": 0.999}}
     }
   ]

@@ -981,7 +981,7 @@ static std::vector<text_box> extract_boxes(const float * prob_map, int map_w, in
                     // Boundary pixels (a 4-neighbour outside the bitmap) carry
                     // the component's convex hull, which is all minAreaRect
                     // depends on.
-                    if (scoring == score_mode::fast &&
+                    if (scoring != score_mode::accurate &&
                         (cx == 0 || cy == 0 || cx == map_w - 1 || cy == map_h - 1 || !binary[cur - 1] ||
                          !binary[cur + 1] || !binary[cur - map_w] || !binary[cur + map_w]))
                         boundary.push_back({ cx, cy });
@@ -1049,14 +1049,23 @@ static std::vector<text_box> extract_boxes(const float * prob_map, int map_w, in
                 // extent and mean probability rather than discarding it.
                 const bool degenerate_contour = contour.size() < 3;
                 min_rect mr;
-                if (degenerate_contour) {
+                if (!degenerate_contour) mr = min_area_rect(contour);
+                // A fitted edge that moves by at most one pixel at either end
+                // has little evidence for rotation. Keep the inclusive pixel
+                // extent and component score together, as in the axis control.
+                // Long lines retain even small tilts when the drift is resolved.
+                bool use_extent = degenerate_contour;
+                if (!use_extent && scoring == score_mode::fast_adaptive) {
+                    const float rad = mr.angle * 3.14159265f / 180.0f;
+                    const float drift = mr.w * std::min(fabsf(sinf(rad)), fabsf(cosf(rad)));
+                    use_extent = drift <= 2.0f;
+                }
+                if (use_extent) {
                     mr.cx = (min_x + max_x) * 0.5f;
                     mr.cy = (min_y + max_y) * 0.5f;
                     mr.w = (float)(max_x - min_x + 1);
                     mr.h = (float)(max_y - min_y + 1);
                     mr.angle = 0.0f;
-                } else {
-                    mr = min_area_rect(contour);
                 }
 
                 // Score against probability map.
@@ -1068,7 +1077,7 @@ static std::vector<text_box> extract_boxes(const float * prob_map, int map_w, in
                 // the component's bounding box. score_undilated keeps its
                 // thresholded-pixel mean (see the seed note above).
                 float poly_score = mean_score;
-                if (scoring == score_mode::fast && !degenerate_contour && !score_undilated) {
+                if (scoring != score_mode::accurate && !use_extent && !score_undilated) {
                     const float rad = mr.angle * 3.14159265f / 180.0f;
                     const float ca = cosf(rad), sa = sinf(rad);
                     const float hw = mr.w * 0.5f + 0.5f, hh = mr.h * 0.5f + 0.5f;

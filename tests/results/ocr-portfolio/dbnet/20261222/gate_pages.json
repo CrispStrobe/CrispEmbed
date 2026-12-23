@@ -1,0 +1,428 @@
+{
+ "schema": "det01-gate-pages-v1",
+ "omitted": {
+  "receipt_example.png": "same file as commons_example_receipt.png",
+  "receipt_historical.tif, historical-receipt": "same scan as receipt_historical.png",
+  "two-column-page": "same scan as commons_test_ocr_document.jpg",
+  "derived/receipt_example__*": "altered copies of the labelled receipt",
+  "german_official_print.jpg": "Fraktur, which the printed-text recognizer was not trained to read",
+  "inventory.svg": "needs a render that is not frozen in the repository",
+  "simple_table.jpg": "its cells cannot be read, so it has no gold text",
+  "independent form": "no second form with gold text is in the repository; invoice_grid is the closest page"
+ },
+ "pages": [
+  {
+   "name": "simple_form",
+   "kind": "form",
+   "image": "tests/regression/images/cc0/simple_form.png",
+   "size": [452, 317],
+   "sha256": "3d986ec0d131e4e429127627929e12fd4845313f43849c26bb3d1231c3b038dc",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "on_again:1:-",
+    "rollback:-:-",
+    "option:0:-",
+    "cap1:-:1",
+    "cap1_on:1:1"
+   ],
+   "text": "Input\nTexte\nNumber\nDate\nPassword\na label\nANOTHER LABEL\nYet another label\ncombo suggest\nF\nFinland\nFrance\ncheckbox1\ncheckbox2\ncheckbox3\nCode/labelle\ncode-lib\ncode\nButton\nRechercher\nDisable button\nTEXTAREA\nTexte\nRadio\nDrag and drop frames\nFixe frames"
+  },
+  {
+   "name": "commons_example_receipt",
+   "kind": "receipt",
+   "image": "tests/regression/images/cc0/commons_example_receipt.png",
+   "size": [500, 650],
+   "sha256": "0b9d3b590e617f331d17cf4a622f2088693ad58ac4654a9e297afc0d8881840f",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "on_again:1:-",
+    "rollback:-:-",
+    "option:0:-",
+    "cap1:-:1",
+    "cap1_on:1:1"
+   ],
+   "text": "Jackson-Washington\n6640 Ortiz Cove, Markmouth, PW\n69940\nTransaction ID: 8F88C299\nDate: 2025-02-16 11:25:12\nItem Qty Price\nStrategy Accessory 1 $ 43.31 $\nConference Product 1 $ 48.40 $\nScientist Item 3 $ 48.07 $\nSituation Item 3 $ 23.87 $\nLife Accessory 4 $ 48.04 $\nMusic Accessory 1 $ 24.45 $\nSubtotal: $524.14\nGST (5%): $26.21\nPST (7%): $36.69\nTotal: $587.04\nPayment: Gift Card (****3486)\nHave a great day!"
+  },
+  {
+   "name": "synth_00_blur",
+   "kind": "synthetic",
+   "synth": "synth_00_blur.png",
+   "size": [626, 188],
+   "sha256": "56fb015a86d6b10f5efd21fe1cf8d19a6c091d31ef0dd6b01681dab49fdbcae9",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.\nHow vexingly quick daft zebras jump!"
+  },
+  {
+   "name": "synth_00_clean",
+   "kind": "synthetic",
+   "synth": "synth_00_clean.png",
+   "size": [572, 188],
+   "sha256": "e39c6bd93eaa7de38060742af78d50d0258ad0834a7e7a5edb9636ab56702ea0",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.\nHow vexingly quick daft zebras jump!"
+  },
+  {
+   "name": "synth_00_lowdpi",
+   "kind": "synthetic",
+   "synth": "synth_00_lowdpi.png",
+   "size": [616, 149],
+   "sha256": "35814b64b2ae97fadf0d2c3f5d3bbf81fb45693ad3d1d25bc2e780c1a4706f4d",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.\nHow vexingly quick daft zebras jump!"
+  },
+  {
+   "name": "synth_00_noise",
+   "kind": "synthetic",
+   "synth": "synth_00_noise.png",
+   "size": [617, 188],
+   "sha256": "5d0189d2a17a40b585d6c24bb3b5aa333017792dccaf27be8c064ad71452217d",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.\nHow vexingly quick daft zebras jump!"
+  },
+  {
+   "name": "synth_00_skew",
+   "kind": "synthetic",
+   "synth": "synth_00_skew.png",
+   "size": [578, 204],
+   "sha256": "9297f067ac03032faff081e68c1e01ef8cef120fc4982e6237adec3be178c6dd",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "The quick brown fox jumps over the lazy dog.\nPack my box with five dozen liquor jugs.\nHow vexingly quick daft zebras jump!"
+  },
+  {
+   "name": "synth_01_blur",
+   "kind": "synthetic",
+   "synth": "synth_01_blur.png",
+   "size": [751, 188],
+   "sha256": "76317ae104be49da0f1840657bc06a4cf2801e9f1d4bd1d36453e256c3ed54ce",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Invoice number 48127 dated 14 March 2024.\nSubtotal 129.95 EUR, tax 24.69 EUR, total 154.64 EUR.\nPayment due within 30 days of receipt."
+  },
+  {
+   "name": "synth_01_clean",
+   "kind": "synthetic",
+   "synth": "synth_01_clean.png",
+   "size": [766, 188],
+   "sha256": "12c9a3f5eeae926675a6b3e8744a2acd65fe93be815837387ec3664be7dc4667",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Invoice number 48127 dated 14 March 2024.\nSubtotal 129.95 EUR, tax 24.69 EUR, total 154.64 EUR.\nPayment due within 30 days of receipt."
+  },
+  {
+   "name": "synth_01_lowdpi",
+   "kind": "synthetic",
+   "synth": "synth_01_lowdpi.png",
+   "size": [546, 149],
+   "sha256": "c6505839dde0d7f7125568564093cc1f644a641f3e0eef01cd864754f9533bd0",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Invoice number 48127 dated 14 March 2024.\nSubtotal 129.95 EUR, tax 24.69 EUR, total 154.64 EUR.\nPayment due within 30 days of receipt."
+  },
+  {
+   "name": "synth_01_noise",
+   "kind": "synthetic",
+   "synth": "synth_01_noise.png",
+   "size": [957, 188],
+   "sha256": "d271a56da02652ff259cbea62ac7d90460224067a233d03e0cbf643e7eb0a532",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Invoice number 48127 dated 14 March 2024.\nSubtotal 129.95 EUR, tax 24.69 EUR, total 154.64 EUR.\nPayment due within 30 days of receipt."
+  },
+  {
+   "name": "synth_01_skew",
+   "kind": "synthetic",
+   "synth": "synth_01_skew.png",
+   "size": [772, 208],
+   "sha256": "61d188aeebe24a67f3881f95c7863bf53f110981ecbbb612a2b96b8ba5de3062",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Invoice number 48127 dated 14 March 2024.\nSubtotal 129.95 EUR, tax 24.69 EUR, total 154.64 EUR.\nPayment due within 30 days of receipt."
+  },
+  {
+   "name": "synth_02_blur",
+   "kind": "synthetic",
+   "synth": "synth_02_blur.png",
+   "size": [940, 188],
+   "sha256": "07b245d495eff02b9d2e641b2752952c6406a5069919028ee825a174ab79ba64",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Chapter 7. Measurement and error.\nEvery instrument reports a value and an uncertainty.\nA number without an interval is not a measurement."
+  },
+  {
+   "name": "synth_02_clean",
+   "kind": "synthetic",
+   "synth": "synth_02_clean.png",
+   "size": [715, 188],
+   "sha256": "1f51d28c3d16c2aa4a718e69b9f5f24cbbb8c399698462b69f2caa3ff4dfce61",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Chapter 7. Measurement and error.\nEvery instrument reports a value and an uncertainty.\nA number without an interval is not a measurement."
+  },
+  {
+   "name": "synth_02_lowdpi",
+   "kind": "synthetic",
+   "synth": "synth_02_lowdpi.png",
+   "size": [548, 149],
+   "sha256": "e4b2c4672e2c8d89b4dec25fe6d6c0c96d06a6309210c25f6efe082d60d942ad",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Chapter 7. Measurement and error.\nEvery instrument reports a value and an uncertainty.\nA number without an interval is not a measurement."
+  },
+  {
+   "name": "synth_02_noise",
+   "kind": "synthetic",
+   "synth": "synth_02_noise.png",
+   "size": [638, 188],
+   "sha256": "3ec48fde68142dd92634c2e3a6d50f83626de1ae606ae37e127683966989bea9",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Chapter 7. Measurement and error.\nEvery instrument reports a value and an uncertainty.\nA number without an interval is not a measurement."
+  },
+  {
+   "name": "synth_02_skew",
+   "kind": "synthetic",
+   "synth": "synth_02_skew.png",
+   "size": [721, 208],
+   "sha256": "8dc340cec8bc8a06557ddba8bc7e7d56309fcd261978cecfe00c1412f84bba90",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Chapter 7. Measurement and error.\nEvery instrument reports a value and an uncertainty.\nA number without an interval is not a measurement."
+  },
+  {
+   "name": "synth_03_blur",
+   "kind": "synthetic",
+   "synth": "synth_03_blur.png",
+   "size": [503, 188],
+   "sha256": "71b6dccc6d3aa7f0b3aaba0b536ad6a80d3c38b2df039ec4a08ac0a8b12101cb",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Sphinx of black quartz, judge my vow.\nWaltz, bad nymph, for quick jigs vex.\nFive quacking zephyrs jolt my wax bed."
+  },
+  {
+   "name": "synth_03_clean",
+   "kind": "synthetic",
+   "synth": "synth_03_clean.png",
+   "size": [702, 188],
+   "sha256": "70681997969f2eb6e23aea779d19b1a3fd2b700bc8aca0bab6bb449db82051c2",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Sphinx of black quartz, judge my vow.\nWaltz, bad nymph, for quick jigs vex.\nFive quacking zephyrs jolt my wax bed."
+  },
+  {
+   "name": "synth_03_lowdpi",
+   "kind": "synthetic",
+   "synth": "synth_03_lowdpi.png",
+   "size": [424, 149],
+   "sha256": "44f42901463639350b9202d37ea397ce0e78ea2b1e7ca8c1a863a925d6817f13",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Sphinx of black quartz, judge my vow.\nWaltz, bad nymph, for quick jigs vex.\nFive quacking zephyrs jolt my wax bed."
+  },
+  {
+   "name": "synth_03_noise",
+   "kind": "synthetic",
+   "synth": "synth_03_noise.png",
+   "size": [549, 188],
+   "sha256": "3096cba2fe7930f8b79ce7159c9dd62a8bae3d9fd0a3ba6ea476c9cef9786599",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Sphinx of black quartz, judge my vow.\nWaltz, bad nymph, for quick jigs vex.\nFive quacking zephyrs jolt my wax bed."
+  },
+  {
+   "name": "synth_03_skew",
+   "kind": "synthetic",
+   "synth": "synth_03_skew.png",
+   "size": [708, 208],
+   "sha256": "b849e0b9cc68c6783509b9dbe938a26fe35889dd56f319fd5d5addc80f113c84",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Sphinx of black quartz, judge my vow.\nWaltz, bad nymph, for quick jigs vex.\nFive quacking zephyrs jolt my wax bed."
+  },
+  {
+   "name": "receipt_historical",
+   "kind": "receipt",
+   "image": "tests/regression/images/cc0/receipt_historical.png",
+   "size": [768, 1552],
+   "sha256": "ee74bdb8c9c4d5f9e8d66b128041c03bcaa3acf8194448a8e0157f9478ad3d97",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "ALEXANDER'S HANOVER ST.\nTHE \"SUPER\" MARKET\n11/18 12:21PM STORE 10\nCUST 94 REG 8 OPR 171\nGROCERY .60\nHOOD HOODSIE CUP 1.99\nHOOD HOODSIE CUP 1.99\nHF ORANGE JC 64Z 1.29\nBC WHITE CAKE 18 .73\nBC WHITE CAKE 18 .73\nSLICE D/MAN OR2L .89\nS/K NAPKINS 140 .63\nSLICE CHR COLA2L 1.39\n6 @ 6/.89\nLOOSE BULKY RLS .89\nTUNA SALAD SAND 1.99*TX\nWHITE MT. BREAD .99\nFLEX STRAWS .89*\nSWTHR PLATES7\"48 1.63*\nFRT WRNKLS LEMON 1.79\nBEEF PATTIES 75% 2.21\nSNK FRT/S CHRY8 1.89\n.30 LB @ 1/.59\nCARTWHEELS .18\nBALOONS 14CT 1.25*\nLGE BRWN 8PK .65\nKLEENEX POCKET 1.29*\nM&M 15%FREE 18&4 1.99\n1 @ 2/1.00\nDOMINO CONFECT. .50\n1 @ 2/1.00\nDOMINO CONFECT. .50\nKBLR. T/HOUSE16BN 1.69\nBAKERY 4.99\nCHEER 96ZPP499 4.29\nTOTAL $ 39.99\nCASH TEND 40.00\nSUBTOTAL 39.85\nTAX PAID .14\n.01 CHANGE\nSTEP IN SHOES NOW OPEN!"
+  },
+  {
+   "name": "field_report",
+   "kind": "document",
+   "image": "tools/full-q6-authored-quality/field_report.png",
+   "size": [512, 512],
+   "sha256": "b6c6105ebab4aac398502a374baaf981afdf31d63fe540806548fe71fdbf07ec",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "FIELD REPORT 47\nStation: North Quay    Date: 13 November 2026\n\nAt 07:35 the survey team opened the east gate.\nThree blue crates stood beside the loading ramp.\nCrate A17 held 24 brass fittings; crate B09 held 18.\nThe final crate was empty and its seal was intact.\n\nMira checked the gauge twice: 12.8 kPa at 08:10\nand 12.6 kPa at 08:25. No leak was observed.\nThe team replaced one worn washer, tightened\nfour bolts, and marked the panel READY.\n\nNext inspection: 20 November 2026 at 09:00.\nKeep the west door closed during the pressure test."
+  },
+  {
+   "name": "invoice_grid",
+   "kind": "invoice",
+   "image": "tools/full-q6-authored-quality/invoice_grid.png",
+   "size": [512, 512],
+   "sha256": "dd2b177b58df62a9b6534327373afff009a778a39bb18f5d49379442f715fc66",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "HARBOUR SUPPLY INVOICE\nInvoice: HS-0719    Date: 13 November 2026\nCustomer: North Quay Workshop\nItem Qty Unit EUR Total EUR\nBrass fitting 24 3.50 84.00\nSteel washer 18 0.25 4.50\nSafety label 6 1.20 7.20\nSubtotal: EUR 95.70\nDelivery: EUR 4.30\nAmount due: EUR 100.00\nPayment reference: HS-0719"
+  },
+  {
+   "name": "accented_dispatch",
+   "kind": "document",
+   "image": "tools/full-q6-authored-quality/accented_dispatch.png",
+   "size": [512, 512],
+   "sha256": "21e6195dc3146d1e021bd2863f2e7833c36fbf60153bbb089172b25e94661a97",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "EXPÉDITION 28\nDestinataire: Chloé Martin\nAdresse: 18 rue des Érables, 69002 Lyon\nRéférence: FR-028-731\n\nContenu: café moulu, thé vert et cacao.\nQuantité: 12 boîtes; poids net: 8,75 kg.\nDépart prévu: 16 novembre 2026 à 14 h 30.\n\nEmpfänger: Jürgen Weiß\nStraße: Große Allee 7, 10115 Berlin\nHinweis: Kühl und trocken lagern.\nPrüfung: Größe M; Stückzahl 12; Maß 30 cm.\n\nEntrega: São Luís, código BR-024.\nObservação: açúcar, limão e maçã."
+  },
+  {
+   "name": "columns",
+   "kind": "document",
+   "image": "tests/fixtures/ovisocr3-markdown-authored/columns.png",
+   "size": [512, 512],
+   "sha256": "cb1ed70cf2b85ebf17a475fd26d18b8af02b16d63e00b8ce0b5e58ddffdc1848",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Workshop notes\nMorning\nWe marked the north wall.\nThe red flag stayed down.\nChecklist\n1. Count the blue boxes.\n2. Lock the side door.\nAbend\nDie Tür bleibt offen.\nDer Schlüssel liegt hier.\nMorgen\nBitte zuerst lüften."
+  },
+  {
+   "name": "structure",
+   "kind": "document",
+   "image": "tests/fixtures/ovisocr3-markdown-authored/structure.png",
+   "size": [512, 512],
+   "sha256": "80a3c11b6cee88cde27a6f676f90d8e69d499d3aec5c2cdaf2c49f53df0ec35b",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "zero:0:-",
+    "rollback:-:-"
+   ],
+   "text": "Measurement log\nThe two samples were weighed.\nMass readings\nSample\nMass\nA\n12 g\nB\n15 g\nE = mc²\nFigure 1. Calibration target."
+  },
+  {
+   "name": "commons_test_ocr_document",
+   "kind": "document",
+   "image": "tests/regression/images/cc0/commons_test_ocr_document.jpg",
+   "size": [1920, 2485],
+   "sha256": "92d117d352ed2ebe86efc72e661407761f2747bf44fe7a292facd8d75735e4be",
+   "arms": [
+    "unset:-:-",
+    "on:1:-",
+    "rollback:-:-"
+   ],
+   "text": "Lorem Ipsum\nAlice was beginning to get very tired of\nsitting by her sister in the café, and of having\nnothing to do: once or twice she had peeped\ninto the book her sister was reading, but it\nhad no pictures or conversations in it, “and\nwhat is the use of a book,” thought Alice,\n“without pictures or conversations?”\nSo she was considering in her own mind, (as\nwell as she could, for the hot day made her\nfeel very sleepy and stupid,) whether the\npleasure of making a daisy-chain would be\nworth the trouble of getting up and picking\nthe daisies, when suddenly a white rabbit with\npink eyes ran close by her.\nThere was nothing so very remarkable in that;\nnor did Alice think it so very much out of the\nway to hear the Rabbit say to itself, “Oh\ndear! Oh dear! I shall be too late!” (when she\nthought it over afterwards, it occurred to her\nthat she ought to have wondered at this, but\nat the time it all seemed quite natural;) but\nwhen the Rabbit actually took a watch out of its\nwaistcoat-pocket, and looked at it, and then\nhurried on, Alice started to her feet, for it\nflashed across her mind that she had never\nbefore seen a rabbit with either a\nwaistcoat-pocket, or a watch to take out of it,\nand, burning with curiosity, she ran across the\nfield after it, and was just in time to see it pop\ndown a large rabbit-hole under the hedge.\nIn another moment down went Alice after it,\nnever once considering how in the world she\nwas to get out again.\nThe rabbit-hole went straight on like a\ntunnel for some way, and then dipped\nsuddenly down, so suddenly that Alice had\nnot a moment to think about stopping herself\nbefore she found herself falling down what\nseemed to be a very deep well.\nEither the well was very deep, or she fell very\nslowly, for she had plenty of time as she went\ndown to look about her, and to wonder what\nwas going to happen next. First, she tried to\nlook down and make out what she was\ncoming to, but it was too dark to see\nanything: then she looked at the sides of the\nwell, and noticed that they were filled with\ncupboards and book-shelves: here and there\nshe saw maps and pictures hung upon pegs.\nShe took down a jar from one of the shelves\nas she passed; it was labelled “ORANGE\nMARMALADE,” but to her great\ndisappointment it was empty: she did not like\nto drop the jar for fear of killing somebody\nunderneath, so managed to put it into one of\nthe cupboards as she fell past it.\nJ’ajoute que le fait d’avoir été, durant plus de\ndeux ans, le directeur de l’hôpital du camp et\nd’avoir, pendant toute la durée de mon\ninternement, donné régulièrement des cours\nde français, d’histoire de la littérature\nfrançaise et d’histoire de la philosophie, m’a\npermis d’avoir des relations suivies et intimes\navec presque tous mes compagnons de\nl’aventure. Ces relations et cette intimité\nm’ont permis de les connaître, un par un, de\nvoir non seulement leur corps nu, lorsqu’ils se\nprésentaient à la visite médicale, mais aussi\nleur âme à nu aux heures de confidences.\nTHE END"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "qari-ocr-2b-q4_k": {
+  "q4/cc0/arabic_printed_line.png": {
+   "rc": 0,
+   "length": 13,
+   "gold": 12,
+   "edits": 6
+  },
+  "all-vision/cc0/arabic_printed_line.png": {
+   "rc": 0,
+   "length": 13,
+   "gold": 12,
+   "edits": 6
+  },
+  "f16/cc0/arabic_printed_line.png": {
+   "rc": 0,
+   "length": 11,
+   "gold": 12,
+   "edits": 4
+  },
+  "q4/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "all-vision/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  },
+  "f16/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 0
+  }
+ },
+ "trocr-small-printed-q4_k": {
+  "q4/fox.png": {
+   "rc": 0,
+   "length": 0,
+   "gold": 50,
+   "edits": null
+  },
+  "all-vision/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 34
+  },
+  "f16/fox.png": {
+   "rc": 0,
+   "length": 50,
+   "gold": 50,
+   "edits": 34
+  },
+  "q4/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 0,
+   "gold": 407,
+   "edits": null
+  },
+  "all-vision/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 130,
+   "gold": 407,
+   "edits": 345
+  },
+  "f16/cc0/commons_example_receipt.png": {
+   "rc": 0,
+   "length": 130,
+   "gold": 407,
+   "edits": 345
+  }
+ }
+}

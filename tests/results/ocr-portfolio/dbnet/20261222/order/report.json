@@ -1,0 +1,2520 @@
+{
+ "schema": "det01-order-report-v1",
+ "constants": {
+  "gap": 1.0,
+  "min_rows": 4,
+  "overlap": 0.5,
+  "run": 5.0
+ },
+ "totals": {
+  "frozen": {
+   "pipeline unset": {
+    "pages": 29,
+    "rows": 3759,
+    "rule": 3759,
+    "marker": 5247,
+    "left_half_first": 4901,
+    "rule_changed": 0,
+    "better_equal_worse": {
+     "rule": [0, 29, 0],
+     "marker": [2, 1, 26],
+     "left_half_first": [2, 1, 26]
+    }
+   },
+   "pipeline on": {
+    "pages": 29,
+    "rows": 3255,
+    "rule": 1111,
+    "marker": 4584,
+    "left_half_first": 3201,
+    "rule_changed": 2,
+    "better_equal_worse": {
+     "rule": [2, 27, 0],
+     "marker": [3, 0, 26],
+     "left_half_first": [3, 0, 26]
+    }
+   },
+   "cli unset": {
+    "pages": 29,
+    "rows": 3951,
+    "rule": 3951,
+    "marker": 5344,
+    "left_half_first": 5248,
+    "rule_changed": 0,
+    "better_equal_worse": {
+     "rule": [0, 29, 0],
+     "marker": [2, 1, 26],
+     "left_half_first": [2, 1, 26]
+    }
+   },
+   "cli on": {
+    "pages": 29,
+    "rows": 3312,
+    "rule": 1162,
+    "marker": 4313,
+    "left_half_first": 3249,
+    "rule_changed": 2,
+    "better_equal_worse": {
+     "rule": [2, 27, 0],
+     "marker": [2, 0, 27],
+     "left_half_first": [3, 0, 26]
+    }
+   }
+  },
+  "holdout": {
+   "cord": {
+    "pages": 15,
+    "rows": 28,
+    "rule": 28,
+    "marker": 287,
+    "left_half_first": 726,
+    "rule_changed": 0,
+    "better_equal_worse": {
+     "rule": [0, 15, 0],
+     "marker": [2, 3, 10],
+     "left_half_first": [0, 0, 15]
+    }
+   },
+   "wikisource": {
+    "pages": 17,
+    "rows": 78174,
+    "rule": 54852,
+    "marker": 62531,
+    "left_half_first": 245067,
+    "rule_changed": 2,
+    "better_equal_worse": {
+     "rule": [1, 15, 1],
+     "marker": [1, 3, 13],
+     "left_half_first": [0, 0, 17]
+    }
+   },
+   "wikisource_partial": {
+    "pages": 23,
+    "rows": 297339,
+    "rule": 90049,
+    "marker": 165694,
+    "left_half_first": 211828,
+    "rule_changed": 5,
+    "better_equal_worse": {
+     "rule": [3, 18, 2],
+     "marker": [4, 1, 18],
+     "left_half_first": [4, 0, 19]
+    }
+   },
+   "marker": {
+    "pages": 9,
+    "rows": 7,
+    "rule": 1,
+    "marker": 7,
+    "left_half_first": 1,
+    "rule_changed": 1,
+    "better_equal_worse": {
+     "rule": [1, 8, 0],
+     "marker": [0, 9, 0],
+     "left_half_first": [1, 8, 0]
+    }
+   }
+  }
+ },
+ "frozen": {
+  "simple_form": {
+   "kind": "form",
+   "pipeline": {
+    "unset": {
+     "regions": 1,
+     "characters": 247,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 235,
+      "rule": 235,
+      "marker": 235,
+      "left_half_first": 235
+     }
+    },
+    "on": {
+     "regions": 21,
+     "characters": 247,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 157,
+      "rule": 157,
+      "marker": 106,
+      "left_half_first": 96
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 0,
+     "characters": 247,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 247,
+      "rule": 247,
+      "marker": 247,
+      "left_half_first": 247
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 13,
+     "characters": 247,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 185,
+      "rule": 185,
+      "marker": 187,
+      "left_half_first": 182
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "commons_example_receipt": {
+   "kind": "receipt",
+   "pipeline": {
+    "unset": {
+     "regions": 31,
+     "characters": 407,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 208,
+      "rule": 208,
+      "marker": 254,
+      "left_half_first": 266
+     }
+    },
+    "on": {
+     "regions": 65,
+     "characters": 407,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 58,
+      "rule": 58,
+      "marker": 254,
+      "left_half_first": 264
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 21,
+     "characters": 407,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 283,
+      "rule": 283,
+      "marker": 292,
+      "left_half_first": 323
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 64,
+     "characters": 407,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 116,
+      "rule": 116,
+      "marker": 233,
+      "left_half_first": 248
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_00_blur": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 75,
+      "left_half_first": 71
+     }
+    },
+    "on": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 75,
+      "left_half_first": 71
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 4,
+      "rule": 4,
+      "marker": 77,
+      "left_half_first": 70
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 4,
+      "rule": 4,
+      "marker": 77,
+      "left_half_first": 70
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_00_clean": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 77,
+      "left_half_first": 71
+     }
+    },
+    "on": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 77,
+      "left_half_first": 71
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 72,
+      "left_half_first": 71
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 72,
+      "left_half_first": 71
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_00_lowdpi": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 24,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 7,
+      "rule": 7,
+      "marker": 87,
+      "left_half_first": 76
+     }
+    },
+    "on": {
+     "regions": 24,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 7,
+      "rule": 7,
+      "marker": 87,
+      "left_half_first": 76
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 24,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 6,
+      "rule": 6,
+      "marker": 82,
+      "left_half_first": 73
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 24,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 6,
+      "rule": 6,
+      "marker": 82,
+      "left_half_first": 73
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_00_noise": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 20,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 5,
+      "rule": 5,
+      "marker": 65,
+      "left_half_first": 66
+     }
+    },
+    "on": {
+     "regions": 22,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 12,
+      "rule": 12,
+      "marker": 65,
+      "left_half_first": 73
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 76,
+      "left_half_first": 72
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 76,
+      "left_half_first": 72
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_00_skew": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 4,
+      "rule": 4,
+      "marker": 82,
+      "left_half_first": 71
+     }
+    },
+    "on": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 4,
+      "rule": 4,
+      "marker": 82,
+      "left_half_first": 71
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 64,
+      "left_half_first": 71
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 23,
+     "characters": 122,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 64,
+      "left_half_first": 71
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_01_blur": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 23,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 0,
+      "rule": 0,
+      "marker": 73,
+      "left_half_first": 72
+     }
+    },
+    "on": {
+     "regions": 23,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 0,
+      "rule": 0,
+      "marker": 73,
+      "left_half_first": 72
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 23,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 1,
+      "rule": 1,
+      "marker": 81,
+      "left_half_first": 73
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 23,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 1,
+      "rule": 1,
+      "marker": 81,
+      "left_half_first": 73
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_01_clean": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 24,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 87,
+      "left_half_first": 74
+     }
+    },
+    "on": {
+     "regions": 24,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 87,
+      "left_half_first": 74
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 24,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 8,
+      "rule": 8,
+      "marker": 92,
+      "left_half_first": 69
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 25,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 81,
+      "left_half_first": 73
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_01_lowdpi": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 22,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 11,
+      "rule": 11,
+      "marker": 94,
+      "left_half_first": 67
+     }
+    },
+    "on": {
+     "regions": 24,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 78,
+      "left_half_first": 73
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 21,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 14,
+      "rule": 14,
+      "marker": 93,
+      "left_half_first": 68
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 24,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 5,
+      "rule": 5,
+      "marker": 80,
+      "left_half_first": 75
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_01_noise": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 11,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 72,
+      "rule": 72,
+      "marker": 86,
+      "left_half_first": 76
+     }
+    },
+    "on": {
+     "regions": 26,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 27,
+      "rule": 27,
+      "marker": 84,
+      "left_half_first": 75
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 23,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 10,
+      "rule": 10,
+      "marker": 92,
+      "left_half_first": 71
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 25,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 6,
+      "rule": 6,
+      "marker": 63,
+      "left_half_first": 75
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_01_skew": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 24,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 21,
+      "rule": 21,
+      "marker": 92,
+      "left_half_first": 74
+     }
+    },
+    "on": {
+     "regions": 24,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 21,
+      "rule": 21,
+      "marker": 92,
+      "left_half_first": 74
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 26,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 5,
+      "rule": 5,
+      "marker": 83,
+      "left_half_first": 73
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 26,
+     "characters": 134,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 5,
+      "rule": 5,
+      "marker": 83,
+      "left_half_first": 73
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_02_blur": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 18,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 12,
+      "rule": 12,
+      "marker": 56,
+      "left_half_first": 57
+     }
+    },
+    "on": {
+     "regions": 20,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 9,
+      "rule": 9,
+      "marker": 63,
+      "left_half_first": 57
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 18,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 11,
+      "rule": 11,
+      "marker": 54,
+      "left_half_first": 58
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 20,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 8,
+      "rule": 8,
+      "marker": 60,
+      "left_half_first": 58
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_02_clean": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 18,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 10,
+      "rule": 10,
+      "marker": 58,
+      "left_half_first": 61
+     }
+    },
+    "on": {
+     "regions": 19,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 8,
+      "rule": 8,
+      "marker": 60,
+      "left_half_first": 59
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 18,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 10,
+      "rule": 10,
+      "marker": 53,
+      "left_half_first": 61
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 20,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 6,
+      "rule": 6,
+      "marker": 72,
+      "left_half_first": 60
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_02_lowdpi": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 16,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 14,
+      "rule": 14,
+      "marker": 67,
+      "left_half_first": 60
+     }
+    },
+    "on": {
+     "regions": 19,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 67,
+      "left_half_first": 59
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 16,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 17,
+      "rule": 17,
+      "marker": 55,
+      "left_half_first": 62
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 18,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 8,
+      "rule": 8,
+      "marker": 71,
+      "left_half_first": 59
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_02_noise": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 16,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 25,
+      "rule": 25,
+      "marker": 61,
+      "left_half_first": 58
+     }
+    },
+    "on": {
+     "regions": 25,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 37,
+      "rule": 37,
+      "marker": 84,
+      "left_half_first": 79
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 18,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 11,
+      "rule": 11,
+      "marker": 70,
+      "left_half_first": 60
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 21,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 6,
+      "rule": 6,
+      "marker": 74,
+      "left_half_first": 58
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_02_skew": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 18,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 10,
+      "rule": 10,
+      "marker": 88,
+      "left_half_first": 61
+     }
+    },
+    "on": {
+     "regions": 19,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 8,
+      "rule": 8,
+      "marker": 88,
+      "left_half_first": 59
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 18,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 10,
+      "rule": 10,
+      "marker": 56,
+      "left_half_first": 61
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 20,
+     "characters": 137,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 6,
+      "rule": 6,
+      "marker": 61,
+      "left_half_first": 60
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_03_blur": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 20,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 48,
+      "left_half_first": 53
+     }
+    },
+    "on": {
+     "regions": 20,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 48,
+      "left_half_first": 53
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 20,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 46,
+      "left_half_first": 53
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 20,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 3,
+      "rule": 3,
+      "marker": 46,
+      "left_half_first": 53
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_03_clean": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 21,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 67,
+      "left_half_first": 61
+     }
+    },
+    "on": {
+     "regions": 21,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 67,
+      "left_half_first": 61
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 20,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 5,
+      "rule": 5,
+      "marker": 53,
+      "left_half_first": 63
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 21,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 73,
+      "left_half_first": 60
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_03_lowdpi": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 18,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 12,
+      "rule": 12,
+      "marker": 59,
+      "left_half_first": 63
+     }
+    },
+    "on": {
+     "regions": 20,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 6,
+      "rule": 6,
+      "marker": 62,
+      "left_half_first": 63
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 19,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 5,
+      "rule": 5,
+      "marker": 43,
+      "left_half_first": 50
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 20,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 0,
+      "rule": 0,
+      "marker": 48,
+      "left_half_first": 51
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_03_noise": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 20,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 14,
+      "rule": 14,
+      "marker": 80,
+      "left_half_first": 56
+     }
+    },
+    "on": {
+     "regions": 24,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 19,
+      "rule": 19,
+      "marker": 88,
+      "left_half_first": 69
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 21,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 62,
+      "left_half_first": 53
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 21,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2,
+      "rule": 2,
+      "marker": 62,
+      "left_half_first": 53
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "synth_03_skew": {
+   "kind": "synthetic",
+   "pipeline": {
+    "unset": {
+     "regions": 21,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 26,
+      "rule": 26,
+      "marker": 74,
+      "left_half_first": 61
+     }
+    },
+    "on": {
+     "regions": 21,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 26,
+      "rule": 26,
+      "marker": 74,
+      "left_half_first": 61
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 20,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 4,
+      "rule": 4,
+      "marker": 58,
+      "left_half_first": 64
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 21,
+     "characters": 114,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 1,
+      "rule": 1,
+      "marker": 56,
+      "left_half_first": 61
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "receipt_historical": {
+   "kind": "receipt",
+   "pipeline": {
+    "unset": {
+     "regions": 92,
+     "characters": 768,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 348,
+      "rule": 348,
+      "marker": 427,
+      "left_half_first": 527
+     }
+    },
+    "on": {
+     "regions": 123,
+     "characters": 768,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 259,
+      "rule": 259,
+      "marker": 372,
+      "left_half_first": 494
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 105,
+     "characters": 768,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 288,
+      "rule": 288,
+      "marker": 391,
+      "left_half_first": 479
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 121,
+     "characters": 768,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 244,
+      "rule": 244,
+      "marker": 369,
+      "left_half_first": 475
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "field_report": {
+   "kind": "document",
+   "pipeline": {
+    "unset": {
+     "regions": 71,
+     "characters": 532,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 137,
+      "rule": 137,
+      "marker": 306,
+      "left_half_first": 316
+     }
+    },
+    "on": {
+     "regions": 91,
+     "characters": 532,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 33,
+      "rule": 33,
+      "marker": 317,
+      "left_half_first": 322
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 51,
+     "characters": 532,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 245,
+      "rule": 245,
+      "marker": 329,
+      "left_half_first": 330
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 86,
+     "characters": 532,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 76,
+      "rule": 76,
+      "marker": 315,
+      "left_half_first": 338
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "invoice_grid": {
+   "kind": "invoice",
+   "pipeline": {
+    "unset": {
+     "regions": 37,
+     "characters": 288,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 47,
+      "rule": 47,
+      "marker": 174,
+      "left_half_first": 164
+     }
+    },
+    "on": {
+     "regions": 44,
+     "characters": 288,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 8,
+      "rule": 8,
+      "marker": 177,
+      "left_half_first": 152
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 31,
+     "characters": 288,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 94,
+      "rule": 94,
+      "marker": 191,
+      "left_half_first": 168
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 47,
+     "characters": 288,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 28,
+      "rule": 28,
+      "marker": 204,
+      "left_half_first": 174
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "accented_dispatch": {
+   "kind": "document",
+   "pipeline": {
+    "unset": {
+     "regions": 54,
+     "characters": 434,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 112,
+      "rule": 112,
+      "marker": 226,
+      "left_half_first": 155
+     }
+    },
+    "on": {
+     "regions": 64,
+     "characters": 434,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 68,
+      "rule": 68,
+      "marker": 238,
+      "left_half_first": 170
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 47,
+     "characters": 434,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 173,
+      "rule": 173,
+      "marker": 246,
+      "left_half_first": 187
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 63,
+     "characters": 434,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 95,
+      "rule": 95,
+      "marker": 257,
+      "left_half_first": 171
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "columns": {
+   "kind": "document",
+   "pipeline": {
+    "unset": {
+     "regions": 34,
+     "characters": 214,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 126,
+      "rule": 126,
+      "marker": 85,
+      "left_half_first": 23
+     }
+    },
+    "on": {
+     "regions": 35,
+     "characters": 214,
+     "rule_changes_order": true,
+     "edits": {
+      "rows": 130,
+      "rule": 20,
+      "marker": 83,
+      "left_half_first": 20
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 31,
+     "characters": 214,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 133,
+      "rule": 133,
+      "marker": 69,
+      "left_half_first": 46
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 35,
+     "characters": 214,
+     "rule_changes_order": true,
+     "edits": {
+      "rows": 133,
+      "rule": 26,
+      "marker": 63,
+      "left_half_first": 26
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "structure": {
+   "kind": "document",
+   "pipeline": {
+    "unset": {
+     "regions": 16,
+     "characters": 123,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 22,
+      "rule": 22,
+      "marker": 57,
+      "left_half_first": 39
+     }
+    },
+    "on": {
+     "regions": 17,
+     "characters": 123,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 17,
+      "rule": 17,
+      "marker": 52,
+      "left_half_first": 44
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 16,
+     "characters": 123,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 24,
+      "rule": 24,
+      "marker": 50,
+      "left_half_first": 40
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 18,
+     "characters": 123,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 25,
+      "rule": 25,
+      "marker": 48,
+      "left_half_first": 48
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  },
+  "commons_test_ocr_document": {
+   "kind": "document",
+   "pipeline": {
+    "unset": {
+     "regions": 138,
+     "characters": 2981,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2268,
+      "rule": 2268,
+      "marker": 2007,
+      "left_half_first": 1867
+     }
+    },
+    "on": {
+     "regions": 306,
+     "characters": 2981,
+     "rule_changes_order": true,
+     "edits": {
+      "rows": 2323,
+      "rule": 289,
+      "marker": 1484,
+      "left_half_first": 289
+     }
+    }
+   },
+   "cli": {
+    "unset": {
+     "regions": 105,
+     "characters": 2981,
+     "rule_changes_order": false,
+     "edits": {
+      "rows": 2330,
+      "rule": 2330,
+      "marker": 2167,
+      "left_half_first": 2132
+     },
+     "rows_equal_printed_text": true
+    },
+    "on": {
+     "regions": 286,
+     "characters": 2981,
+     "rule_changes_order": true,
+     "edits": {
+      "rows": 2331,
+      "rule": 288,
+      "marker": 1255,
+      "left_half_first": 288
+     },
+     "rows_equal_printed_text": true
+    }
+   }
+  }
+ },
+ "holdout": {
+  "cord": {
+   "receipt-cord-test-29": {
+    "boxes": 26,
+    "pairs": 325,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 1,
+     "rule": 1,
+     "marker": 58,
+     "left_half_first": 74
+    }
+   },
+   "receipt-cord-test-4": {
+    "boxes": 11,
+    "pairs": 55,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 6
+    }
+   },
+   "receipt-cord-test-16": {
+    "boxes": 17,
+    "pairs": 136,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 23,
+     "left_half_first": 30
+    }
+   },
+   "receipt-cord-test-20": {
+    "boxes": 17,
+    "pairs": 136,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 15,
+     "left_half_first": 20
+    }
+   },
+   "receipt-cord-test-14": {
+    "boxes": 20,
+    "pairs": 190,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 2,
+     "left_half_first": 30
+    }
+   },
+   "receipt-cord-test-17": {
+    "boxes": 20,
+    "pairs": 190,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 8,
+     "rule": 8,
+     "marker": 7,
+     "left_half_first": 46
+    }
+   },
+   "receipt-cord-test-26": {
+    "boxes": 16,
+    "pairs": 120,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 2,
+     "rule": 2,
+     "marker": 7,
+     "left_half_first": 12
+    }
+   },
+   "receipt-cord-test-28": {
+    "boxes": 11,
+    "pairs": 55,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 6,
+     "left_half_first": 18
+    }
+   },
+   "receipt-cord-test-33": {
+    "boxes": 12,
+    "pairs": 66,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 8,
+     "left_half_first": 15
+    }
+   },
+   "receipt-cord-test-38": {
+    "boxes": 29,
+    "pairs": 406,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 1,
+     "rule": 1,
+     "marker": 78,
+     "left_half_first": 91
+    }
+   },
+   "receipt-cord-test-41": {
+    "boxes": 22,
+    "pairs": 231,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 45,
+     "left_half_first": 55
+    }
+   },
+   "receipt-cord-test-51": {
+    "boxes": 14,
+    "pairs": 91,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 7,
+     "rule": 7,
+     "marker": 7,
+     "left_half_first": 13
+    }
+   },
+   "receipt-cord-test-59": {
+    "boxes": 29,
+    "pairs": 406,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 9,
+     "rule": 9,
+     "marker": 4,
+     "left_half_first": 99
+    }
+   },
+   "receipt-cord-test-61": {
+    "boxes": 29,
+    "pairs": 406,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 103
+    }
+   },
+   "receipt-cord-test-70": {
+    "boxes": 38,
+    "pairs": 703,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 27,
+     "left_half_first": 114
+    }
+   }
+  },
+  "wikisource": {
+   "de-degraded-freiligrath-46": {
+    "columns": false,
+    "blocks": 2,
+    "dropped_blocks": 0,
+    "boxes": 78,
+    "pairs": 3003,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 638
+    }
+   },
+   "en-report-amtrak-23": {
+    "columns": false,
+    "blocks": 9,
+    "dropped_blocks": 0,
+    "boxes": 459,
+    "pairs": 105111,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 81,
+     "rule": 81,
+     "marker": 2678,
+     "left_half_first": 24740
+    }
+   },
+   "de-table-rgbl-1867-403": {
+    "columns": false,
+    "blocks": 13,
+    "dropped_blocks": 0,
+    "boxes": 343,
+    "pairs": 58653,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 1186,
+     "left_half_first": 11591
+    }
+   },
+   "de-antiqua-kafka-betrachtung-94": {
+    "columns": false,
+    "blocks": 10,
+    "dropped_blocks": 0,
+    "boxes": 313,
+    "pairs": 48828,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 877,
+     "left_half_first": 11287
+    }
+   },
+   "de-mixed-welzheim-188": {
+    "columns": false,
+    "blocks": 2,
+    "dropped_blocks": 0,
+    "boxes": 393,
+    "pairs": 77028,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 793,
+     "left_half_first": 17362
+    }
+   },
+   "en-2col-eb1911-v25-5": {
+    "columns": true,
+    "blocks": 4,
+    "dropped_blocks": 0,
+    "boxes": 477,
+    "pairs": 113526,
+    "rule_changes_order": true,
+    "inversions": {
+     "rows": 730,
+     "rule": 14491,
+     "marker": 14978,
+     "left_half_first": 16071
+    },
+    "read_as_columns": {
+     "boxes": 464,
+     "in_labelled_table": 444
+    }
+   },
+   "en-psm-v2-13": {
+    "columns": false,
+    "blocks": 10,
+    "dropped_blocks": 0,
+    "boxes": 335,
+    "pairs": 55945,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 1040,
+     "left_half_first": 11976
+    }
+   },
+   "en-report-delhi-agra-26": {
+    "columns": false,
+    "blocks": 9,
+    "dropped_blocks": 0,
+    "boxes": 330,
+    "pairs": 54285,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 57,
+     "rule": 57,
+     "marker": 905,
+     "left_half_first": 12325
+    }
+   },
+   "en-nature-1836-12": {
+    "columns": false,
+    "blocks": 5,
+    "dropped_blocks": 0,
+    "boxes": 177,
+    "pairs": 15576,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 252,
+     "left_half_first": 3805
+    }
+   },
+   "en-list-geolsoc-v2-176": {
+    "columns": false,
+    "blocks": 5,
+    "dropped_blocks": 0,
+    "boxes": 210,
+    "pairs": 21945,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 397,
+     "left_half_first": 5231
+    }
+   },
+   "de-2col-gartenlaube-1866-023": {
+    "columns": true,
+    "blocks": 9,
+    "dropped_blocks": 0,
+    "boxes": 1265,
+    "pairs": 799480,
+    "rule_changes_order": true,
+    "inversions": {
+     "rows": 77306,
+     "rule": 40223,
+     "marker": 38070,
+     "left_half_first": 118105
+    },
+    "read_as_columns": {
+     "boxes": 557,
+     "in_labelled_table": 0
+    }
+   },
+   "de-fraktur-kant-himmel-12": {
+    "columns": false,
+    "blocks": 2,
+    "dropped_blocks": 0,
+    "boxes": 126,
+    "pairs": 7875,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 1976
+    }
+   },
+   "fr-table-hauy-physique-13": {
+    "columns": false,
+    "blocks": 2,
+    "dropped_blocks": 0,
+    "boxes": 24,
+    "pairs": 276,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 3
+    }
+   },
+   "fr-table-sabatier-chimie-7": {
+    "columns": false,
+    "blocks": 8,
+    "dropped_blocks": 0,
+    "boxes": 33,
+    "pairs": 528,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 39,
+     "left_half_first": 56
+    }
+   },
+   "fr-old-tachard-siam-102": {
+    "columns": false,
+    "blocks": 5,
+    "dropped_blocks": 0,
+    "boxes": 172,
+    "pairs": 14706,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 484,
+     "left_half_first": 3018
+    }
+   },
+   "fr-footnote-vallat-rabelais-13": {
+    "columns": false,
+    "blocks": 3,
+    "dropped_blocks": 0,
+    "boxes": 222,
+    "pairs": 24531,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 695,
+     "left_half_first": 5821
+    }
+   },
+   "fr-prose-dupin-droit-108": {
+    "columns": false,
+    "blocks": 11,
+    "dropped_blocks": 0,
+    "boxes": 102,
+    "pairs": 5151,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 137,
+     "left_half_first": 1062
+    }
+   }
+  },
+  "wikisource_partial": {
+   "en-prose-constitution-13": {
+    "columns": false,
+    "blocks": 4,
+    "dropped_blocks": 0,
+    "boxes": 171,
+    "pairs": 14535,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 593,
+     "left_half_first": 3552
+    }
+   },
+   "de-fraktur-grimm-319": {
+    "columns": false,
+    "blocks": 3,
+    "dropped_blocks": 1,
+    "boxes": 148,
+    "pairs": 10878,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 306,
+     "left_half_first": 2672
+    }
+   },
+   "en-table-climatic-26": {
+    "columns": false,
+    "blocks": 7,
+    "dropped_blocks": 1,
+    "boxes": 506,
+    "pairs": 127765,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 1798,
+     "left_half_first": 32792
+    }
+   },
+   "de-antiqua-kafka-schloss-211": {
+    "columns": false,
+    "blocks": 2,
+    "dropped_blocks": 1,
+    "boxes": 182,
+    "pairs": 16471,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 296,
+     "left_half_first": 3818
+    }
+   },
+   "de-2col-meyers-b13-103": {
+    "columns": true,
+    "blocks": 33,
+    "dropped_blocks": 18,
+    "boxes": 590,
+    "pairs": 173755,
+    "rule_changes_order": true,
+    "inversions": {
+     "rows": 15626,
+     "rule": 8263,
+     "marker": 9031,
+     "left_half_first": 11389
+    },
+    "read_as_columns": {
+     "boxes": 274,
+     "in_labelled_table": 0
+    }
+   },
+   "en-2col-eb1911-v04-246": {
+    "columns": true,
+    "blocks": 8,
+    "dropped_blocks": 3,
+    "boxes": 596,
+    "pairs": 177310,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 28518,
+     "rule": 28518,
+     "marker": 26086,
+     "left_half_first": 14152
+    }
+   },
+   "en-old-statutes-v1-772": {
+    "columns": false,
+    "blocks": 10,
+    "dropped_blocks": 2,
+    "boxes": 532,
+    "pairs": 141246,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 1516,
+     "left_half_first": 27032
+    }
+   },
+   "en-prose-constitution-81": {
+    "columns": false,
+    "blocks": 5,
+    "dropped_blocks": 0,
+    "boxes": 160,
+    "pairs": 12720,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 253,
+     "left_half_first": 2655
+    }
+   },
+   "en-register-1775-606": {
+    "columns": false,
+    "blocks": 12,
+    "dropped_blocks": 5,
+    "boxes": 360,
+    "pairs": 64620,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 920,
+     "left_half_first": 15428
+    }
+   },
+   "en-catalogue-library-11": {
+    "columns": false,
+    "blocks": 30,
+    "dropped_blocks": 8,
+    "boxes": 1829,
+    "pairs": 1671706,
+    "rule_changes_order": true,
+    "inversions": {
+     "rows": 1004,
+     "rule": 2894,
+     "marker": 69648,
+     "left_half_first": 13600
+    },
+    "read_as_columns": {
+     "boxes": 915,
+     "in_labelled_table": 0
+    }
+   },
+   "en-list-geolsoc-v2-183": {
+    "columns": false,
+    "blocks": 8,
+    "dropped_blocks": 1,
+    "boxes": 270,
+    "pairs": 36315,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 693,
+     "left_half_first": 8028
+    }
+   },
+   "en-table-cakchiquels-13": {
+    "columns": false,
+    "blocks": 2,
+    "dropped_blocks": 1,
+    "boxes": 93,
+    "pairs": 4278,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 9,
+     "rule": 9,
+     "marker": 327,
+     "left_half_first": 1060
+    }
+   },
+   "de-2col-gartenlaube-1866-007": {
+    "columns": true,
+    "blocks": 17,
+    "dropped_blocks": 1,
+    "boxes": 1318,
+    "pairs": 867903,
+    "rule_changes_order": true,
+    "inversions": {
+     "rows": 199886,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 0
+    },
+    "read_as_columns": {
+     "boxes": 1318,
+     "in_labelled_table": 0
+    }
+   },
+   "de-2col-gartenlaube-1866-044": {
+    "columns": true,
+    "blocks": 11,
+    "dropped_blocks": 5,
+    "boxes": 346,
+    "pairs": 59685,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 587,
+     "left_half_first": 138
+    }
+   },
+   "de-table-meyers-b1-168": {
+    "columns": true,
+    "blocks": 5,
+    "dropped_blocks": 3,
+    "boxes": 506,
+    "pairs": 127765,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 767,
+     "left_half_first": 5557
+    }
+   },
+   "de-2col-amz-1823-2": {
+    "columns": true,
+    "blocks": 10,
+    "dropped_blocks": 1,
+    "boxes": 668,
+    "pairs": 222778,
+    "rule_changes_order": true,
+    "inversions": {
+     "rows": 52278,
+     "rule": 49755,
+     "marker": 48101,
+     "left_half_first": 17993
+    },
+    "read_as_columns": {
+     "boxes": 200,
+     "in_labelled_table": 0
+    }
+   },
+   "fr-footnote-tableau-france-20": {
+    "columns": false,
+    "blocks": 5,
+    "dropped_blocks": 2,
+    "boxes": 337,
+    "pairs": 56616,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 859,
+     "left_half_first": 13659
+    }
+   },
+   "fr-table-tableau-france-2": {
+    "columns": false,
+    "blocks": 17,
+    "dropped_blocks": 4,
+    "boxes": 181,
+    "pairs": 16290,
+    "rule_changes_order": true,
+    "inversions": {
+     "rows": 18,
+     "rule": 610,
+     "marker": 1273,
+     "left_half_first": 2516
+    },
+    "read_as_columns": {
+     "boxes": 114,
+     "in_labelled_table": 112
+    }
+   },
+   "fr-footnote-caboul-19": {
+    "columns": false,
+    "blocks": 5,
+    "dropped_blocks": 1,
+    "boxes": 167,
+    "pairs": 13861,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 311,
+     "left_half_first": 2817
+    }
+   },
+   "fr-footnote-maccarthy-coree-17": {
+    "columns": false,
+    "blocks": 5,
+    "dropped_blocks": 1,
+    "boxes": 398,
+    "pairs": 79003,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 1295,
+     "left_half_first": 17715
+    }
+   },
+   "fr-figure-tour-france-117": {
+    "columns": false,
+    "blocks": 9,
+    "dropped_blocks": 1,
+    "boxes": 286,
+    "pairs": 40755,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 671,
+     "left_half_first": 7878
+    }
+   },
+   "fr-footnote-sable-maximes-20": {
+    "columns": false,
+    "blocks": 3,
+    "dropped_blocks": 1,
+    "boxes": 191,
+    "pairs": 18145,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 363,
+     "left_half_first": 3927
+    }
+   },
+   "fr-prose-rabaut-cevenol-20": {
+    "columns": false,
+    "blocks": 4,
+    "dropped_blocks": 1,
+    "boxes": 174,
+    "pairs": 15051,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 3450
+    }
+   }
+  },
+  "marker": {
+   "simpledigital-1": {
+    "boxes": 3,
+    "pairs": 3,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 0
+    }
+   },
+   "unicode-1": {
+    "boxes": 4,
+    "pairs": 6,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 0
+    }
+   },
+   "structure-1": {
+    "boxes": 9,
+    "pairs": 36,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 0
+    }
+   },
+   "multicolumn-1": {
+    "boxes": 9,
+    "pairs": 36,
+    "rule_changes_order": true,
+    "inversions": {
+     "rows": 6,
+     "rule": 0,
+     "marker": 6,
+     "left_half_first": 0
+    }
+   },
+   "table-1": {
+    "boxes": 6,
+    "pairs": 15,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 0
+    }
+   },
+   "multipage-1": {
+    "boxes": 5,
+    "pairs": 10,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 0
+    }
+   },
+   "multipage-2": {
+    "boxes": 5,
+    "pairs": 10,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 0
+    }
+   },
+   "multipage-3": {
+    "boxes": 5,
+    "pairs": 10,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 0,
+     "rule": 0,
+     "marker": 0,
+     "left_half_first": 0
+    }
+   },
+   "rotated-1": {
+    "boxes": 2,
+    "pairs": 1,
+    "rule_changes_order": false,
+    "inversions": {
+     "rows": 1,
+     "rule": 1,
+     "marker": 1,
+     "left_half_first": 1
+    }
+   }
+  }
+ }
+}

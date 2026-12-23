@@ -617,6 +617,47 @@ def _pack_lstm_weights(wm, ns):
     return W_ih, W_hh, bias
 
 
+def decode_recoded_classes(labels, recoder, tokens):
+    """Partition CTC labels into complete unichar codes, including CJK."""
+    reverse = {}
+    for uid, code in enumerate(recoder):
+        if code and uid < len(tokens):
+            reverse.setdefault(tuple(code), tokens[uid])
+    lengths = sorted({len(code) for code in reverse}, reverse=True)
+    labels = tuple(labels)
+    # Prefer the longest valid final code, with a fully decodable prefix.
+    previous = {0: None}
+    for end in range(1, len(labels) + 1):
+        for width in lengths:
+            start = end - width
+            if start in previous and labels[start:end] in reverse:
+                previous[end] = start
+                break
+    if len(labels) in previous:
+        end = len(labels)
+        chars = []
+        while end:
+            start = previous[end]
+            chars.append(reverse[labels[start:end]])
+            end = start
+        return "".join(reversed(chars))
+
+    # An unrecognized class must stay visible. Keep complete neighboring codes.
+    chars = []
+    start = 0
+    while start < len(labels):
+        for width in lengths:
+            end = start + width
+            if end <= len(labels) and labels[start:end] in reverse:
+                chars.append(reverse[labels[start:end]])
+                start = end
+                break
+        else:
+            chars.append("<class>")
+            start += 1
+    return "".join(chars)
+
+
 def ctc_greedy_decode(logits, null_char):
     """CTC greedy decode: collapse repeats, remove blanks.
 
@@ -800,41 +841,26 @@ def main():
 
     # ── CTC decode ────────────────────────────────────────────────────
     decoded = ctc_greedy_decode(logits, null_char)
-    # Build reverse recoder: output_class → unichar_id
-    # recoder[unichar_id] = [output_class, ...] (encoder direction)
-    # We need: output_class → unichar_id
-    rev_recoder = {}
-    for uid, codes in enumerate(recoder):
-        if len(codes) == 1 and codes[0] not in rev_recoder:
-            rev_recoder[codes[0]] = uid
-
-    text_chars = []
-    for class_id, conf in decoded:
-        uid = rev_recoder.get(class_id, -1)
-        if 0 <= uid < len(tokens):
-            text_chars.append(tokens[uid])
-        else:
-            text_chars.append(f"<{class_id}>")
-
-    result_text = "".join(text_chars)
+    result_text = decode_recoded_classes([label for label, _ in decoded], recoder, tokens)
     print(f"\nCrispEmbed decode: '{result_text}'")
 
     # ── Run Tesseract for ground truth ────────────────────────────────
     try:
         tess_result = subprocess.run(
             ["tesseract", args.image, "stdout", "--oem", "1", "--psm", "7",
-             "--tessdata-dir", str(Path(args.model).parent)],
-            capture_output=True, text=True, timeout=10
+             "-l", Path(args.model).stem, "--tessdata-dir", str(Path(args.model).parent)],
+            capture_output=True, text=True, timeout=30, check=True
         )
         tess_text = tess_result.stdout.strip()
         print(f"Tesseract decode: '{tess_text}'")
-
-        # Character error rate
         if tess_text:
-            matches = sum(1 for a, b in zip(result_text, tess_text) if a == b)
-            max_len = max(len(result_text), len(tess_text))
-            cer = 1.0 - matches / max_len if max_len > 0 else 0.0
-            print(f"CER vs Tesseract: {cer:.3f} ({matches}/{max_len} chars match)")
+            # Raw character edits, including spaces, punctuation and case.
+            row = list(range(len(result_text) + 1))
+            for i, left in enumerate(tess_text, 1):
+                prev, row = row, [i]
+                for j, right in enumerate(result_text, 1):
+                    row.append(min(row[-1] + 1, prev[j] + 1, prev[j - 1] + (left != right)))
+            print(f"CER vs Tesseract: {row[-1] / len(tess_text):.3f} ({row[-1]} edits)")
     except Exception as e:
         print(f"Tesseract comparison skipped: {e}")
 

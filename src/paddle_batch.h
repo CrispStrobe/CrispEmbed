@@ -100,8 +100,9 @@ typedef enum {
     CRISPEMBED_PADDLE_MEMORY_RECOVERED = 4
 } crispembed_paddle_memory_state;
 
-// Caller-reported device memory snapshot. Waiting/active counters and policy
-// config are reported; available memory itself is never sampled by the engine.
+// Memory policy snapshot: its configuration and counters. The available bytes
+// it acts on come from the caller, or from the device when sampling is enabled
+// (see crispembed_paddle_batch_sample_device_memory below).
 typedef struct {
     uint64_t reserve_bytes, recover_bytes;
     uint32_t recover_samples;

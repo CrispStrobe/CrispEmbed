@@ -105,6 +105,9 @@ std::vector<ocr_result> run_raw(context * ctx, const uint8_t * raw, int img_w, i
     detector_options.prob_threshold = prob_threshold;
     detector_options.box_threshold = box_threshold;
     detector_options.target_short_side = target_short_side;
+    // Score DB components without the dilation ring, whose low probabilities pull
+    // small text under box_threshold. Default off: it also admits more fragments.
+    if (core_env::on("CRISPEMBED_OCR_DET_SCORE_UNDILATED")) detector_options.score_undilated = true;
     auto boxes = ocr_detect::detect_rgb_ex(ctx->det, raw, img_w, img_h, img_c, detector_options);
     if (bench) {
         double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t_detect).count();

@@ -76,18 +76,24 @@ def build_dir() -> Path:
 def crispembed_bin() -> Path:
     if os.environ.get("CRISPEMBED_BIN"):
         return Path(os.environ["CRISPEMBED_BIN"])
-    b = build_dir() / "crispembed"
-    if not b.exists():
-        b = build_dir() / "bin" / "crispembed"
-    return b
+    return _binary_path(build_dir(), "crispembed")
+
+
+def _binary_path(directory: Path, name: str) -> Path:
+    names = [name]
+    if os.name == "nt" and not name.lower().endswith(".exe"):
+        names.insert(0, name + ".exe")
+    for folder in (directory, directory / "bin"):
+        for filename in names:
+            candidate = folder / filename
+            if candidate.is_file():
+                return candidate
+    return directory / names[0]
 
 
 def diff_bin(binary_name: str) -> Path:
     d = Path(os.environ.get("DIFF_BIN_DIR", str(build_dir())))
-    p = d / binary_name
-    if not p.exists():
-        p = d / "bin" / binary_name
-    return p
+    return _binary_path(d, binary_name)
 
 
 def hf_download(repo: str, file_in_repo: str, revision: str, dest_dir: Path,
@@ -250,22 +256,56 @@ def detect_garbage(text: str, min_len: int = 12) -> str | None:
 
 # ── OCR run ──────────────────────────────────────────────────────────
 def run_ocr(bin_path: Path, gguf: Path, image: Path, extra_args: list[str],
-            timeout: int = 900, detector: Path | None = None) -> str:
+            timeout: int = 900, detector: Path | None = None,
+            pipeline_engine: str | None = None) -> str:
     if not bin_path.exists():
         die(f"crispembed binary not found: {bin_path}")
-    cmd = [str(bin_path), "-m", str(gguf)]
+    if pipeline_engine:
+        if detector is None:
+            die(f"pipeline {pipeline_engine} requires a detector")
+        cmd = [str(bin_path), "--ocr-pipeline", str(image), "--ocr-engine", pipeline_engine,
+               "--ocr-det", str(detector), "--ocr-rec", str(gguf), *extra_args]
+    else:
+        cmd = [str(bin_path), "-m", str(gguf)]
+        if detector is not None:
+            cmd += ["--ocr-det", str(detector), "--ocr-rec", str(gguf)]
+        cmd += ["--ocr", str(image), *extra_args]
     if detector is not None:
-        cmd += ["--ocr-det", str(detector), "--ocr-rec", str(gguf)]
-    cmd += ["--ocr", str(image), *extra_args]
+        cmd.append("--json")
     # OCR may emit arbitrary model-derived bytes for an invalid/untrained
     # character sequence.  The regression guard must inspect that output and
     # report it, rather than crashing while decoding the child pipe as UTF-8.
-    proc = subprocess.run(cmd, capture_output=True, text=True, errors="replace",
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                           check=False, timeout=timeout)
     if proc.returncode != 0:
         die(f"crispembed --ocr exited {proc.returncode}\n"
             f"  cmd: {' '.join(cmd)}\n  stderr tail: {proc.stderr[-500:]}")
+    if detector is not None:
+        try:
+            result = json.loads(proc.stdout)
+            if pipeline_engine:
+                text = result["full_text"]
+                if not isinstance(text, str):
+                    raise TypeError("full_text must be a string")
+                return text.strip()
+            return "\n".join(region["text"] for region in result).strip()
+        except (ValueError, KeyError, TypeError) as error:
+            die(f"invalid detector/recognizer JSON output: {error}")
     return proc.stdout.strip()
+
+
+def transcript(entry: dict, raw: str) -> str:
+    """Extract only the transcription for CER. Retain the raw record for rebakes."""
+    fmt = entry.get("transcript_format")
+    if fmt == "doctags":
+        # Drop only the expected DocTags vocabulary on this plain-text fixture.
+        return re.sub(r"</?(?:doctag|text|section_header_level_\d+|loc_\d+)>", "", raw).strip()
+    if fmt == "granite-doc":
+        wrapped = re.fullmatch(r"<doc>(.*)</doc>", raw.strip(), re.DOTALL)
+        return wrapped[1].strip() if wrapped else raw
+    if fmt:
+        raise ValueError(f"unknown transcript_format {fmt}")
+    return raw
 
 
 # ── diff harness ─────────────────────────────────────────────────────
@@ -280,11 +320,16 @@ def run_ocr(bin_path: Path, gguf: Path, image: Path, extra_args: list[str],
 _ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 _DIFF_PATTERNS = [
-    # PP-OCRv6 native activation harness: "[ppocrv6-diff] stage cos=…".
-    re.compile(r"^\s*\[ppocrv6-diff\]\s+(\S+)\s+cos=([-+0-9.eE]+)"),
+    # Keep both the legacy scalar lines and current crispembed_diff output.
+    re.compile(r"^\s*\[ppocrv6-diff\]\s+(\S+)\s+(?:n=\d+\s+)?cos(?:_min)?=([-+0-9.eE]+)\b"),
+    # Preserve graph tap identities, including both backbone layout probes.
+    re.compile(r"^\s*\[ppocrv6-graph-diff\]\s+(.+?)\s+cos=([-+0-9.eE]+)\b"),
     # got-ocr "stage: cos_min=…" AND hat/pan/tbsrn "output   cos_min=…" (the colon
     # is optional — the SR binaries pad the name with spaces, no colon).
-    re.compile(r"^\s*([^\s:]+):?\s+cos(?:_min)?=([-+0-9.eE]+)\s+max_abs="),
+    # Qwen prefixes intermediate rows with "diff". InternVL adds global
+    # cosine before max_abs. Gate on the minimum even when the global score passes.
+    re.compile(r"^\s*(?:diff\s+)?([^\s:]+):?\s+cos(?:_min)?=([-+0-9.eE]+)\s+"
+               r"(?:cos_glob(?:al)?=[-+0-9.eE]+\s+)?max_abs="),
     # swinir / dat:                  "output   cos=0.998  cos_ch_min=... max_abs=..."
     re.compile(r"^\s*(\S+)\s+cos=([-+0-9.eE]+)\s+cos_ch_min="),
     # lfm2 (assertion form):         "[PASS] layer_15    cos=0.999714  (thr=0.999)"
@@ -318,7 +363,9 @@ def parse_diff_stdout(stdout: str) -> dict[str, float]:
             m = pat.match(line)
             if m:
                 try:
-                    stages[m.group(1)] = float(m.group(2))
+                    name, value = m.group(1), float(m.group(2))
+                    # A later clean invocation must not hide an earlier mismatch.
+                    stages[name] = min(stages.get(name, value), value)
                 except ValueError:
                     pass
                 matched = True
@@ -365,16 +412,16 @@ def run_diff(diff_binary: Path, gguf: Path, ref: Path,
     # PP-OCRv6's native diff harness takes MODEL + IMAGE and receives the
     # Python activation fixture through PPOCRV6_REF; other diff binaries use
     # the conventional MODEL + REF argv shape.
-    if diff_binary.name == "test-ppocrv6-rec":
+    if diff_binary.stem == "test-ppocrv6-rec":
         cmd = [str(diff_binary), str(gguf), *extra_args]
     else:
         cmd = [str(diff_binary), str(gguf), str(ref), *extra_args]
     env = dict(os.environ)
-    if diff_binary.name == "test-ppocrv6-rec":
+    if diff_binary.stem == "test-ppocrv6-rec":
         env["PPOCRV6_REF"] = str(ref)
     env.setdefault("DYLD_LIBRARY_PATH", str(diff_binary.parent))
     env.setdefault("LD_LIBRARY_PATH", str(diff_binary.parent))
-    proc = subprocess.run(cmd, capture_output=True, text=True,
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
                           check=False, timeout=timeout, env=env)
     # Parse the per-stage cosines BEFORE reacting to the exit code. A
     # teardown/atexit crash (common on CUDA: the GPU device is freed by a C++
@@ -383,6 +430,8 @@ def run_diff(diff_binary: Path, gguf: Path, ref: Path,
     # forward. If we parsed complete stage lines, judge by them and only WARN on
     # the signal; die only when the process crashed before producing any output.
     stages = parse_diff_stdout(proc.stdout + "\n" + proc.stderr)
+    if proc.returncode > 0:
+        die(f"diff harness failed with exit {proc.returncode}\n  stderr tail: {proc.stderr[-400:]}")
     if proc.returncode < 0:
         if stages:
             print(f"[warn] diff harness exited on signal {-proc.returncode} "
@@ -456,8 +505,10 @@ def regression_for(name: str, manifest: dict, work_dir: Path,
                 die(f"sample image missing: {sample}")
 
     extra = entry.get("ocr_args", [])
-    print(f"[{name}] running crispembed --ocr {sample.name} ...")
-    text = run_ocr(crispembed_bin(), gguf, sample, extra, detector=detector)
+    mode = "--ocr-pipeline" if entry.get("pipeline_engine") else "--ocr"
+    print(f"[{name}] running crispembed {mode} {sample.name} ...")
+    text = run_ocr(crispembed_bin(), gguf, sample, extra, detector=detector,
+                   pipeline_engine=entry.get("pipeline_engine"))
 
     if rebake:
         print(f"[{name}] CAPTURED OUTPUT:\n{text}\n")
@@ -465,8 +516,10 @@ def regression_for(name: str, manifest: dict, work_dir: Path,
 
     failures = 0
 
+    text = transcript(entry, text)
     # 1) no-garbage guard
-    reason = detect_garbage(text)
+    # Every current OCR fixture contains text, including smoke cases without an oracle.
+    reason = detect_garbage(text) if text.strip() else "empty OCR output"
     if reason:
         print(f"[{name}] FAIL garbage-guard: {reason}\n  text: {text[:200]!r}")
         failures += 1

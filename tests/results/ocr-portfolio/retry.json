@@ -1,0 +1,71 @@
+{
+ "chi_sim": {
+  "code": 0,
+  "seconds": 9.2,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "jpn": {
+  "code": 0,
+  "seconds": 8.05,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "kor": {
+  "code": 0,
+  "seconds": 6.04,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "fast-chi_sim": {
+  "code": 0,
+  "seconds": 8.0,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "fast-jpn": {
+  "code": 0,
+  "seconds": 7.1,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "fast-kor": {
+  "code": 0,
+  "seconds": 5.24,
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ },
+ "teleocr-q4_k-mix": {
+  "code": 0,
+  "seconds": 73.2,
+  "output_length": 50,
+  "raw_exact": true,
+  "fox_exact": true,
+  "token_id_fallback": false,
+  "has_digits": true,
+  "sample": "tests/regression/images/fox.png",
+  "revision": "1778b22ff556e5d0ed1db66f70cdeed3e9e5907c",
+  "storage": {
+   "Q4_K": 121,
+   "F32": 340,
+   "Q8_0": 140,
+   "Q6_K": 64,
+   "F16": 35
+  },
+  "selected": {
+   "l.embed_tokens.weight": "Q4_K",
+   "v.merger.fc1.weight": "F16",
+   "v.merger.fc2.weight": "F16",
+   "v.patch_embed.weight": "F16"
+  },
+  "counts": {},
+  "first_failure": null,
+  "stages": {}
+ }
+}

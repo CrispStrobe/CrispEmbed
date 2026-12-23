@@ -1,0 +1,29 @@
+{
+ "commit": "6ae273a11b15d2874d7d30bb9d88eeab36606816",
+ "results": {
+  "granite-vision": {
+   "file": "granite-vision-3.3-2b-q8_0-vis-f16.gguf",
+   "url": "https://huggingface.co/cstr/granite-vision-crispembed-GGUF/resolve/1f751fe8a902bf6dd632ed967cfc80dd9114e7f5/granite-vision-3.3-2b-q8_0-vis-f16.gguf",
+   "rc": 0,
+   "downloaded": true,
+   "output": "<doc>  The  quick  brown    fox  jumps \n  over  the  lazy dog.  12345 </doc>",
+   "grid": true,
+   "chat": false,
+   "sha256": "85c97effc6033003ad352b8764b03ad75e298b6bd3b0780afced5c3ef0f50c97",
+   "pin_match": true,
+   "offline_identical": true
+  },
+  "granite-vision-q4k": {
+   "file": "granite-vision-3.3-2b-q4_k-mixed.gguf",
+   "url": "https://huggingface.co/cstr/granite-vision-crispembed-GGUF/resolve/1f751fe8a902bf6dd632ed967cfc80dd9114e7f5/granite-vision-3.3-2b-q4_k-mixed.gguf",
+   "rc": 0,
+   "downloaded": true,
+   "output": "<doc>  The  quick  brown    fox  jumps \n  over  the  lazy dog.  12345 </doc>",
+   "grid": true,
+   "chat": false,
+   "sha256": "3b6a5c91544ba117ce46a5c811041bbdf59100359d0d3dc24da258f9c5faad57",
+   "pin_match": true,
+   "offline_identical": true
+  }
+ }
+}

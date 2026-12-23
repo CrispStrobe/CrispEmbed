@@ -1102,6 +1102,29 @@ static void forward(tesseract_lstm_context * ctx,
             }
         }
     }
+    // The LSTM emits visual order. Restrict this diagnostic to unmarked
+    // basic Arabic letters and spaces. Mixed runs need a bidi implementation.
+    if (core_env::on("CRISPEMBED_TESSERACT_ARABIC_ORDER")) {
+        std::string logical;
+        const auto & s = ctx->result_buf;
+        size_t end = s.size();
+        while (end) {
+            if (s[end - 1] == ' ') {
+                logical += ' ';
+                --end;
+                continue;
+            }
+            if (end < 2) break;
+            const unsigned char a = s[end - 2], b = s[end - 1];
+            if (!((a == 0xd8 && b >= 0xa1 && b <= 0xba) || (a == 0xd9 && b >= 0x81 && b <= 0x8a))) break;
+            logical.append(s, end - 2, 2);
+            end -= 2;
+        }
+        if (!end) {
+            ctx->result_buf.swap(logical);
+            std::reverse(ctx->char_confs.begin(), ctx->char_confs.end());
+        }
+    }
     if (beam_decoded && std::isfinite(beam_log_score)) {
         // A CTC beam score is a sequence probability, not a character
         // probability. Normalize by timesteps to avoid length-dependent

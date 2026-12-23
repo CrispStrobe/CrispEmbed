@@ -1,0 +1,92 @@
+{
+ "internvl2.5-2b-q8_0-chat-pil-greedy": {
+  "en_prose.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 158.97,
+   "code": 0,
+   "length": 808,
+   "truth_length": 808,
+   "cer": 0.0,
+   "repeat": false,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "real_de-antiqua-kafka-schloss-211.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 197.76,
+   "code": 0,
+   "length": 1128,
+   "truth_length": 1140,
+   "cer": 0.02456140350877193,
+   "repeat": false,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ },
+ "internvl2.5-2b-q8_0-chat-pil": {
+  "en_prose.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 150.86,
+   "code": 0,
+   "length": 808,
+   "truth_length": 808,
+   "cer": 0.0,
+   "repeat": false,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "real_de-antiqua-kafka-schloss-211.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 198.2,
+   "code": 0,
+   "length": 1128,
+   "truth_length": 1140,
+   "cer": 0.04912280701754386,
+   "repeat": false,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ },
+ "internvl2.5-2b-q8_0-chat": {
+  "en_prose.png": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 149.49,
+   "code": 0,
+   "length": 786,
+   "truth_length": 808,
+   "cer": 0.027227722772277228,
+   "repeat": false,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  },
+  "real_de-antiqua-kafka-schloss-211.jpg": {
+   "revision": "f57a449655f31262a83db61ca62be7f69d118502",
+   "seconds": 192.31,
+   "code": 0,
+   "length": 1118,
+   "truth_length": 1140,
+   "cer": 0.07192982456140351,
+   "repeat": false,
+   "matched_chat": true,
+   "tiles": [
+    7
+   ],
+   "opening_trigram_count": 1
+  }
+ }
+}

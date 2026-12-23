@@ -74,6 +74,11 @@ static int crispembed_test_main(int argc, char ** argv) {
             return 1;
         }
         printf("LLM output: %d tokens, %d dim\n", lr.n_tokens, lr.hidden_dim);
+        if (ref.has("logits") && lr.logits && lr.vocab_size > 0) {
+            auto r = ref.compare("logits", lr.logits, (size_t)lr.n_tokens * lr.vocab_size);
+            printf("  logits: cos_min=%.6f max_abs=%.6f %s\n", r.cos_min, r.max_abs,
+                   r.cos_min >= 0.999 ? "PASS" : "FAIL");
+        }
         free(lr.hidden);
         free(lr.logits);
     }

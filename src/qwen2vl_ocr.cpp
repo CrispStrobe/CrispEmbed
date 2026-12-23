@@ -641,7 +641,8 @@ bool load_tensors(context & ctx, const char * path) {
     }
     ctx.paddle_interp_pos = false;
     ctx.paddle_exact_ops = m.packing_pos_embed_w && paddle_gate(ctx, "CRISPEMBED_PADDLEOCR_VL_EXACT_OPS");
-    if (m.packing_pos_embed_w && m.position_embed_w && paddle_gate(ctx, "CRISPEMBED_PADDLEOCR_VL_INTERP_POS")) {
+    if (m.packing_pos_embed_w && m.position_embed_w &&
+        !core_env::explicitly_off("CRISPEMBED_PADDLEOCR_VL_INTERP_POS")) {
         const int64_t rows = m.position_embed_w->ne[1];
         const int64_t side = (int64_t)std::llround(std::sqrt((double)rows));
         if (side * side == rows && m.position_embed_w->ne[0] == (int64_t)m.vhp.hidden_size) {
@@ -814,8 +815,12 @@ bool load_tensors(context & ctx, const char * path) {
     // — same value. For quantised dtypes, ggml quantises along ne[0] and PyTorch
     // quantises along dim=-1 (in-features), so after the swap the Q-blocks are
     // also correctly aligned. Square tensors (ne[0]==ne[1]) are no-ops.
-    auto fix_ne = [](ggml_tensor * t) {
+    // GELU fc1/fc2 can alias up/down in older FireRed files. Swapping the
+    // same tensor twice leaves its output dimension on the contraction axis.
+    std::unordered_set<ggml_tensor *> fixed_ne;
+    auto fix_ne = [&fixed_ne](ggml_tensor * t) {
         if (!t || ggml_n_dims(t) != 2 || t->ne[0] == t->ne[1]) return;
+        if (!fixed_ne.insert(t).second) return;
         std::swap(t->ne[0], t->ne[1]);
         t->nb[1] = t->nb[0] * (t->ne[0] / ggml_blck_size(t->type));
         t->nb[2] = t->nb[1] * t->ne[1];
@@ -841,6 +846,8 @@ bool load_tensors(context & ctx, const char * path) {
             fix_ne(blk.ffn_fc2_w);
         }
         // patch_embed_w already re-shaped 4D→2D with correct (flat_in, out) order.
+        if (m.position_embed_w && m.position_embed_w->ne[0] != H && m.position_embed_w->ne[1] == H)
+            fix_ne(m.position_embed_w);
         fix_ne(m.merger.fc1_w);
         fix_ne(m.merger.fc2_w);
         for (auto & dm : m.deepstack_mergers) {
@@ -1176,8 +1183,8 @@ vision_graph_result build_vision_graph(context & ctx, int n_patches, const int32
         x = ggml_add(g, x, ctx.m.patch_embed_b);
     }
 
-    // PaddleOCR-VL legacy default: packing position embeddings (direct lookup).
-    // The opt-in original path (paddle_interp_pos) feeds pos_embed_in below.
+    // PaddleOCR-VL legacy path: packing position embeddings (direct lookup).
+    // The upstream path (paddle_interp_pos) feeds pos_embed_in below.
     if (ctx.m.packing_pos_embed_w && !ctx.paddle_interp_pos) {
         ggml_tensor * pos_ids = ggml_new_tensor_1d(g, GGML_TYPE_I32, n_patches);
         ggml_set_name(pos_ids, "packing_pos_ids");
@@ -1699,6 +1706,18 @@ bool load(context & ctx, const char * gguf_path, int n_threads, int verbosity, c
         fprintf(stderr, "TeleOCR: experimental non-Metal GPU path requested; its numerical and decoded-output "
                         "parity have not been qualified.\n");
     if (!ctx.backend) ctx.backend = ggml_backend_cpu_init();
+    // Some CPU rasterizers advertise discrete Vulkan devices and pass the
+    // buffer-size checks below. Keep this policy separate from hardware routing.
+    if (ctx.backend && !core_env::explicitly_off("CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN") &&
+        std::strncmp(ggml_backend_name(ctx.backend), "Vulkan", 6) == 0) {
+        const auto device = ggml_backend_get_device(ctx.backend);
+        const char * description = device ? ggml_backend_dev_description(device) : nullptr;
+        if (description && *description && paddle_software_device(description)) {
+            fprintf(stderr, "qwen2vl_ocr: software Vulkan device '%s'; loading on CPU\n", description);
+            ggml_backend_free(ctx.backend);
+            ctx.backend = ggml_backend_cpu_init();
+        }
+    }
     // Vulkan can allocate a buffer larger than a shader can address. Once a
     // weight is resident there the scheduler cannot move it to CPU itself.
     if (ctx.backend && std::strncmp(ggml_backend_name(ctx.backend), "Vulkan", 6) == 0) {
@@ -3845,7 +3864,7 @@ bool generate(context & ctx, const float * image_embeds, int n_image_tokens, int
     };
     auto is_eos = [&](int token) {
         if (ctx.is_mineru25_pro) return mineru25_profile::is_eos(token);
-        return token == ctx.eos_token_id || (ctx.is_teleocr && token == 151643);
+        return ctx.matches_eos(token) || (ctx.is_teleocr && token == 151643);
     };
 
     // ── Step 1: Prefill — full forward pass to get logits + KV cache ──
@@ -4639,9 +4658,15 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
                 }
             }
             // GPT-2 BPE for Qwen (Ġ); SentencePiece BPE + add_dummy_prefix for ERNIE.
-            ctx->tokenizer.load(
-                vocab, merges, eos_id, pad_id, -1, -1, spm_vocab, ctx->inner.is_mineru25_pro ? 8193 : 8192,
-                /*spm_dummy_prefix=*/spm_vocab && core_gguf::kv_bool(g, "tokenizer.ggml.add_space_prefix", true));
+            // Older PaddleOCR-VL 1.0 exports omit add_space_prefix. The pinned
+            // tokenizer only replaces existing spaces. Respect explicit metadata.
+            const bool legacy_paddle_no_prefix =
+                core_env::on("CRISPEMBED_PADDLEOCR_VL_NO_DUMMY_PREFIX") &&
+                core_gguf::kv_str(g, "general.source", "") == "PaddlePaddle/PaddleOCR-VL";
+            ctx->tokenizer.load(vocab, merges, eos_id, pad_id, -1, -1, spm_vocab,
+                                ctx->inner.is_mineru25_pro ? 8193 : 8192,
+                                /*spm_dummy_prefix=*/spm_vocab &&
+                                    core_gguf::kv_bool(g, "tokenizer.ggml.add_space_prefix", !legacy_paddle_no_prefix));
             ctx->has_tokenizer = true;
             ctx->tokenizer_can_encode = !merges.empty();
             fprintf(stderr, "qwen2vl_ocr: loaded BPE tokenizer (%d tokens, %zu merges)\n", n, merges.size());
@@ -4731,6 +4756,18 @@ static bool post_load_init(qwen2vl_ocr_context * ctx, const char * gguf_path) {
                 ctx->max_tokens = 2048;
                 if (ctx->inner.verbosity >= 1)
                     fprintf(stderr, "qwen2vl_ocr: detected Uni-MuMER model, using math OCR prompt\n");
+            }
+            // FireRed-OCR: plain greedy like upstream. HTML tables repeat
+            // "</td><td>", so the n-gram ban corrupts them. Exact names only:
+            // the wrapper converter writes the first, the files published in
+            // 2026 carry the second. Other Qwen3-VL models keep the ban.
+            if (core_gguf::kv_str(g, "general.architecture", "") == "qwen3vl" &&
+                (name_lc == "firered-ocr" || name_lc == "firered-ocr-qwen3vl-2b")) {
+                ctx->inner.is_firered = true;
+                if (!core_env::value("CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM")) ctx->inner.no_repeat_ngram = 0;
+                if (ctx->inner.verbosity >= 1)
+                    fprintf(stderr, "qwen2vl_ocr: detected FireRed-OCR from general.name, no-repeat n-gram %d\n",
+                            ctx->inner.no_repeat_ngram);
             }
         }
 
@@ -4966,7 +5003,7 @@ static void decode_completion(qwen2vl_ocr_context * ctx, qwen2vl_ocr::owned_resu
             if (ctx->special_tokens.count(id)) continue;
         } else if (ctx->inner.is_mineru25_pro) {
             if (mineru25_profile::is_eos(id)) continue; // only BOS/EOS/PAD, as TransformersVlmClient
-        } else if (id == ctx->im_end_id || id == ctx->im_start_id || id == ctx->inner.eos_token_id ||
+        } else if (id == ctx->im_end_id || id == ctx->im_start_id || ctx->inner.matches_eos(id) ||
                    id == ctx->begin_of_sentence_id)
             continue;
         decode_ids.push_back(id);
@@ -5110,7 +5147,7 @@ static const char * run_generation(qwen2vl_ocr_context * ctx, qwen2vl_ocr::visio
     ctx->last.completion_ids = gen.token_ids;
     ctx->last.eos =
         !gen.token_ids.empty() && (ctx->inner.is_mineru25_pro ? mineru25_profile::is_eos(gen.token_ids.back())
-                                                              : gen.token_ids.back() == ctx->inner.eos_token_id);
+                                                              : ctx->inner.matches_eos(gen.token_ids.back()));
     ctx->last.capped = !ctx->last.eos && int(gen.token_ids.size()) >= max_tokens;
     decode_completion(ctx, ctx->last);
     stage_ms("decode_text");

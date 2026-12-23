@@ -1,0 +1,137 @@
+{
+ "table.png": {
+  "sha256": "61ece41fa81d2e0ba1939d19cd281da9a6e2e82b842d17f9c30cafeab7ba1daf",
+  "length": 457,
+  "digits": 101,
+  "runs": {
+   "internvl2.5-2b-q4_k-chat-pil-greedy": {
+    "edits": 177,
+    "digit_edits": 0,
+    "sha256": "a0e2ce2bd87cd8fa21753204eca0bae50c4cbd81ba58e2962748e63428c1e9cb",
+    "without_separators": 2
+   },
+   "internvl2.5-2b-q8_0-chat-pil-greedy": {
+    "edits": 100,
+    "digit_edits": 0,
+    "sha256": "a5054898b4545b844dea649227e6906e6a7a12f509c7f2157d567835395221b6",
+    "without_separators": 2
+   },
+   "internvl2.5-2b-q4_k-chat-pil-block": {
+    "edits": 202,
+    "digit_edits": 4,
+    "sha256": "be6c9f8c972c388cf6081483f9cc972925edf7abd8ea804e4f9cd8808aea17ee",
+    "without_separators": 19
+   },
+   "internvl2.5-2b-q4_k-attention": {
+    "edits": 103,
+    "digit_edits": 0,
+    "sha256": "d84cf976ebf68913d2b9902942552d9fa7b76f3546806f235c4fb239abef528f",
+    "without_separators": 3
+   },
+   "internvl2.5-2b-q4_k-down": {
+    "edits": 177,
+    "digit_edits": 0,
+    "sha256": "a0e2ce2bd87cd8fa21753204eca0bae50c4cbd81ba58e2962748e63428c1e9cb",
+    "without_separators": 2
+   },
+   "internvl2.5-2b-q4_k-f16": {
+    "edits": 100,
+    "digit_edits": 0,
+    "sha256": "a5054898b4545b844dea649227e6906e6a7a12f509c7f2157d567835395221b6",
+    "without_separators": 2
+   },
+   "internvl2.5-2b-q4_k-vision": {
+    "edits": 177,
+    "digit_edits": 0,
+    "sha256": "a0e2ce2bd87cd8fa21753204eca0bae50c4cbd81ba58e2962748e63428c1e9cb",
+    "without_separators": 2
+   },
+   "internvl2.5-2b-f16-chat-pil-greedy-erf-full": {
+    "edits": 100,
+    "digit_edits": 0,
+    "sha256": "a5054898b4545b844dea649227e6906e6a7a12f509c7f2157d567835395221b6",
+    "without_separators": 2
+   },
+   "granite-vision-3.3-2b-f16-anyres": {
+    "edits": 1,
+    "digit_edits": 0,
+    "sha256": "1bcceabab3689ed1a727c5e9c84d1dcf5f3b00d6877d5ad3538e35e32c6f9eb7",
+    "without_separators": 1
+   },
+   "granite-vision-3.3-2b-mixed-anyres": {
+    "edits": 1,
+    "digit_edits": 0,
+    "sha256": "1bcceabab3689ed1a727c5e9c84d1dcf5f3b00d6877d5ad3538e35e32c6f9eb7",
+    "without_separators": 1
+   },
+   "unlimited-ocr-2-q8_0-sh16-clean": {
+    "edits": 41,
+    "digit_edits": 0,
+    "sha256": "2f6a776b10f22d8c18bbed7c871f0855a0ad4c68b2100ecbe84e10e1004370cd",
+    "without_separators": 41
+   }
+  }
+ },
+ "real_en-form-economic-journal-67.jpg": {
+  "sha256": "6fecae0410b382e416dcf12400290f5278afc8431eb7533ef1bfab572c8f896d",
+  "length": 2178,
+  "digits": 87,
+  "runs": {
+   "internvl2.5-2b-q4_k-chat-pil-greedy": {
+    "edits": 1658,
+    "digit_edits": 39,
+    "sha256": "d1d89544ecaac5f6192647533e3ab80732bfba29e0afe479e3ba78109e2f8b55"
+   },
+   "internvl2.5-2b-q8_0-chat-pil-greedy": {
+    "edits": 96,
+    "digit_edits": 3,
+    "sha256": "c47746625dda292e6d0bff91bdb008d457cad6638d58e5ef1ae4dd14f6671947"
+   },
+   "internvl2.5-2b-q4_k-chat-pil-block": {
+    "edits": 101,
+    "digit_edits": 7,
+    "sha256": "c238f7371e2bc2a3d3a05e1a681d84c45d720151948a3049421eab2c228b511e"
+   },
+   "internvl2.5-2b-q4_k-attention": {
+    "edits": 255,
+    "digit_edits": 21,
+    "sha256": "b60c4dcbf54452df5e3bbca65c3b8d0ac6a319adcb7810d12e006b926e94c88a"
+   },
+   "internvl2.5-2b-q4_k-down": {
+    "edits": 101,
+    "digit_edits": 3,
+    "sha256": "3367d3fde603012ae1d09e02655ec088e2b0fd5eb100d1d7b3908d55cdbc83c4"
+   },
+   "internvl2.5-2b-q4_k-f16": {
+    "edits": 96,
+    "digit_edits": 3,
+    "sha256": "c47746625dda292e6d0bff91bdb008d457cad6638d58e5ef1ae4dd14f6671947"
+   },
+   "internvl2.5-2b-q4_k-vision": {
+    "edits": 75,
+    "digit_edits": 3,
+    "sha256": "56037c8ded77f5177adee831a924202c22f26d238d74bb1cbd80f116e9aca7d1"
+   },
+   "internvl2.5-2b-f16-chat-pil-greedy-erf-full": {
+    "edits": 96,
+    "digit_edits": 3,
+    "sha256": "c47746625dda292e6d0bff91bdb008d457cad6638d58e5ef1ae4dd14f6671947"
+   },
+   "granite-vision-3.3-2b-f16-anyres": {
+    "edits": 53,
+    "digit_edits": 4,
+    "sha256": "09c30d8f12042c533ca6fc44647259f75465f2e63e013ade941f729682ec824b"
+   },
+   "granite-vision-3.3-2b-mixed-anyres": {
+    "edits": 170,
+    "digit_edits": 2,
+    "sha256": "a260b0b7277fe8e1b93efe712a6bbb2de4cba5c846efd1ed6fee134872bfb012"
+   },
+   "unlimited-ocr-2-q8_0-sh16-clean": {
+    "edits": 106,
+    "digit_edits": 0,
+    "sha256": "394921cf71139dc1e823f73e2b6f51afaf1cd2ce15133862dc96913d90f71d5d"
+   }
+  }
+ }
+}

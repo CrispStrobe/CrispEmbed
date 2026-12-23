@@ -1,0 +1,30 @@
+test_printed_digits_and_id_dump (__main__.CommandLine.test_printed_digits_and_id_dump) ... ok
+test_repeats_are_allowed_for_firered_only (__main__.CommandLine.test_repeats_are_allowed_for_firered_only)
+The model repeats <td> forever. A trigram ban breaks the second <td>. ... ok
+test_secondary_stop_is_firered_only (__main__.CommandLine.test_secondary_stop_is_firered_only) ... ok
+test_printed_digits_are_not_an_id_dump (__main__.HostedScoring.test_printed_digits_are_not_an_id_dump) ... ok
+test_table_and_formula_content (__main__.HostedScoring.test_table_and_formula_content) ... ok
+test_hole_in_token_ids (__main__.Malformed.test_hole_in_token_ids) ... ok
+test_merge_outside_vocabulary (__main__.Malformed.test_merge_outside_vocabulary) ... ok
+test_missing_merges (__main__.Malformed.test_missing_merges) ... ok
+test_moved_special_token (__main__.Malformed.test_moved_special_token) ... ok
+test_truncated_merges_file (__main__.Malformed.test_truncated_merges_file) ... ok
+test_wrong_eos (__main__.Malformed.test_wrong_eos) ... ok
+test_failed_shared_converter_keeps_the_output (__main__.OutputSafety.test_failed_shared_converter_keeps_the_output) ... ok
+test_failed_validation_keeps_the_output (__main__.OutputSafety.test_failed_validation_keeps_the_output) ... ok
+test_overlapping_conversions_do_not_share_files (__main__.OutputSafety.test_overlapping_conversions_do_not_share_files) ... ok
+test_rejected_tokenizer_keeps_the_output (__main__.OutputSafety.test_rejected_tokenizer_keeps_the_output) ... ok
+test_success_replaces_only_the_output (__main__.OutputSafety.test_success_replaces_only_the_output) ... ok
+test_symlinked_output_stays_a_link (__main__.OutputSafety.test_symlinked_output_stays_a_link) ... ok
+test_wrong_model_name_keeps_the_output (__main__.OutputSafety.test_wrong_model_name_keeps_the_output) ... ok
+test_native_encoder_matches_upstream (__main__.Serialization.test_native_encoder_matches_upstream)
+Encode with the runtime's own tokenizer source, compiled alone, and with the upstream file. ... <unknown>:14: SyntaxWarning: invalid escape sequence '\['
+ok
+test_other_model_id_is_rejected (__main__.Serialization.test_other_model_id_is_rejected) ... ok
+test_tokens_merges_and_eos_survive (__main__.Serialization.test_tokens_merges_and_eos_survive) ... ok
+test_upstream_tokenizer_survives (__main__.Serialization.test_upstream_tokenizer_survives) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 224.397s
+
+OK

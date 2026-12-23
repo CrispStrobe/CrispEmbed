@@ -414,6 +414,16 @@ static bool easyocr_predict(easyocr_ocr_context * c, const std::vector<float> & 
 
     std::vector<float> logits((size_t)c->classes * c->time_steps);
     ggml_backend_tensor_get(c->logits, logits.data(), 0, logits.size() * sizeof(float));
+    // EasyOCR Reader excludes characters outside its language set and
+    // renormalizes the remaining probabilities. Keep the CTC blank at 0.
+    const char * allowed = std::getenv("CRISPEMBED_EASYOCR_ALLOWLIST");
+    if (allowed && *allowed && c->tokens.size() == (size_t)c->classes) {
+        const std::string alphabet(allowed);
+        for (int k = 1; k < c->classes; ++k) {
+            if (alphabet.find(c->tokens[k]) != std::string::npos) continue;
+            for (int t = 0; t < c->time_steps; ++t) logits[(size_t)t * c->classes + k] = -INFINITY;
+        }
+    }
     std::vector<int> best_tokens;
     std::vector<float> nonblank_probabilities;
     best_tokens.reserve(c->time_steps);

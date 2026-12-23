@@ -1,0 +1,50 @@
+{
+ "code": "cb5f1d3b78d00725e23aa9aded27e927a0782024",
+ "source": [
+  "FireRedTeam/FireRed-OCR",
+  "7bf5e9d91d3bb6bf91a3b6bc66d163096b696e50"
+ ],
+ "overlay": {
+  "models/convert-qwen3vl-to-gguf.py": "9bce808b040649c9ebacd6de6e16907953aa98e165f1366d37991f722a027231",
+  "src/qwen2vl_ocr.cpp": "f542fd5d2a829490e4cd8ff9331c959716af50633823507b77da92cc79108836",
+  "src/qwen2vl_ocr.h": "4fa32687fbc3a7f3aea88a4a2f78630d00dc373f15e349169c1fe2c41a1c2e49",
+  "tests/firered_ocr_encode.cpp": "3517cf54c5b623340ebe31280027e0ad237cb7c3ac82a785c12d230617f1d164",
+  "tests/results/ocr-portfolio/firered/20261222/holdout.png": "68ffb6a991b96336a6f032cb384242f3290df99d9390a585a4dd003f30c3ba9d",
+  "models/convert-firered-ocr-to-gguf.py": "0b74c0e54ad58f635f2ddcad4d1055167318caff42a66e29ca266098504af2f5",
+  "tests/firered_ocr_fixture.py": "efee08d091ea4ed87e8bee702e6e16f65865d44ca1e8265e3cf95d205ef63ee8",
+  "tests/firered_ocr_hosted.py": "21d724973114c32191886dc961929376d7aeb9330c9a067655ccb6a69f07b330",
+  "tests/test_firered_ocr_conversion.py": "881617230029996d59a1f9d632f056a350221ae673385588664cde15b8aa75ff",
+  "tests/results/ocr-portfolio/firered/20261222/digits.png": "7aa646f25dd785ec68f55249ce221adbb1dd981187a09c62b2a079fd2d56a220",
+  "tests/results/ocr-portfolio/firered/20261222/table.png": "37e63f34b21a6706c2f83d7740276f65cf311a5b81f2452bcb3b23f06501566a"
+ },
+ "models": {},
+ "cli": {},
+ "steps": {
+  "pip": {
+   "rc": 0,
+   "seconds": 20.9
+  },
+  "configure": {
+   "rc": 0,
+   "seconds": 3.5
+  },
+  "build": {
+   "rc": 0,
+   "seconds": 511.5
+  },
+  "tokenizer": {
+   "rc": 0,
+   "seconds": 2.6
+  },
+  "regression": {
+   "rc": 0,
+   "seconds": 225.2
+  },
+  "eos-probe": {
+   "rc": 0,
+   "seconds": 16.4
+  }
+ },
+ "finished": true,
+ "seconds": 921.9
+}
