@@ -112,6 +112,20 @@ and 64 GiB disk. Preserve the separate non-OCR work and older source-bound
 qualification records below. Check live job and branch state before resuming
 any dated dispatch.
 
+### Release v0.17.22
+
+Prepared 24 December 2026: versions, [notes](RELEASE_NOTES_v0.17.22.md) and Dart changelog.
+Remaining, in order:
+
+1. Done: [dry run 51517054950](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51517054950)
+   built every archive from `424d19687`, including Linux Vulkan, both CUDA backend packs,
+   Android and iOS.
+2. Push tag `v0.17.22` on the merge commit. The tag publishes the GitHub
+   release and its files. It does not publish to pub.dev, crates.io or PyPI.
+3. Verify the published files, then move the CrispSorter pin. The app must pass its stored
+   PosFormer consent to `crispembed_accept_model_license` first, accept `libggml*.so.1`, and
+   can then enable `doc-split` in release builds.
+
 ## Diacritic restoration — 24 December 2026
 
 Add vowel points and accents to Hebrew, Arabic and Ancient Greek as character
