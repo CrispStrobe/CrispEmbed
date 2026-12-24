@@ -71,9 +71,6 @@ public:
     // Tokenize a single text: [CLS] + tokens + [SEP], padded to max_length.
     embed_tokens encode(const std::string & text) const;
 
-    // Subword ids of `text` alone: no special tokens, padding or truncation.
-    std::vector<int32_t> pieces(const std::string & text) const;
-
     // Tokenize a sentence pair for cross-encoders/rerankers:
     // [CLS] text_a [SEP] text_b [SEP], type_ids 0/1, padded to max_length.
     embed_tokens encode_pair(const std::string & text_a, const std::string & text_b) const;
@@ -144,9 +141,6 @@ public:
 
     embed_tokens encode(const std::string & text) const;
 
-    // Subword ids of `text` alone: no special tokens, padding or truncation.
-    std::vector<int32_t> pieces(const std::string & text) const;
-
     // Tokenize a sentence pair: <s> text_a </s> text_b </s>, type_ids all 0.
     // With set_pair_double_sep(true): <s> text_a </s></s> text_b </s>, the
     // XLM-R/RoBERTa layout (HF XLMRobertaTokenizer build_inputs_with_special_tokens).
@@ -160,8 +154,6 @@ public:
         add_bos_ = add_bos;
         add_eos_ = add_eos;
     }
-    bool add_bos() const { return add_bos_; }
-    bool add_eos() const { return add_eos_; }
 
     // Select the segmentation algorithm and space handling.
     //   bpe_merge=false (default): Unigram / Viterbi max-score path — correct

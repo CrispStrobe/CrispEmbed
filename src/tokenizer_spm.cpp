@@ -250,7 +250,7 @@ std::vector<int> SentencePieceTokenizer::tokenize_bpe(const std::string & text) 
     return out;
 }
 
-std::vector<int32_t> SentencePieceTokenizer::pieces(const std::string & text) const {
+embed_tokens SentencePieceTokenizer::encode(const std::string & text) const {
     const std::string src = hf_normalize_text(text);
     // SentencePiece: optionally prepend a dummy leading space (XLM-R / Llama
     // add_space_prefix=true), then replace all spaces with ▁ (U+2581). Gemma
@@ -267,12 +267,7 @@ std::vector<int32_t> SentencePieceTokenizer::pieces(const std::string & text) co
     }
     processed = with_marker;
 
-    const std::vector<int> ids = bpe_merge_ ? tokenize_bpe(processed) : tokenize_text(processed);
-    return std::vector<int32_t>(ids.begin(), ids.end());
-}
-
-embed_tokens SentencePieceTokenizer::encode(const std::string & text) const {
-    const std::vector<int32_t> token_ids = pieces(text);
+    auto token_ids = bpe_merge_ ? tokenize_bpe(processed) : tokenize_text(processed);
 
     // Build result: <s> + tokens + </s> (each wrap gated by the C2
     // add_bos/add_eos behavior flags; both default true)

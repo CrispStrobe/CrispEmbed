@@ -3744,30 +3744,33 @@ struct word_hidden {
 static bool encode_words(crispembed_context * ctx, const char * const * words, int n_words, int layer,
                          word_hidden & out) {
     const bool spm = ctx->use_sentencepiece;
-    const bool bos = !spm || ctx->sp_tokenizer.add_bos(), eos = !spm || ctx->sp_tokenizer.add_eos();
-    const int budget = (spm ? ctx->sp_tokenizer.max_length() : ctx->wp_tokenizer.max_length()) - bos - eos;
+    auto encode = [&](const char * text) {
+        return spm ? ctx->sp_tokenizer.encode(text) : ctx->wp_tokenizer.encode(text);
+    };
+    // The ids of blank text show how the tokenizer wraps its output. Our
+    // SentencePiece also keeps a lone word marker; upstream's tokenizer returns
+    // nothing, so blank words get no row.
+    const std::vector<int32_t> blank = encode("").ids;
+    const size_t bos = blank.front() == ctx->special_ids[0];
+    const size_t eos = blank.size() > bos && blank.back() == ctx->special_ids[1];
+    const int budget = (spm ? ctx->sp_tokenizer.max_length() : ctx->wp_tokenizer.max_length()) - (int)(bos + eos);
 
     embed_tokens tokens;
     if (bos) tokens.ids.push_back(ctx->special_ids[0]);
-    // Our SentencePiece keeps a lone word marker for blank text; upstream's
-    // tokenizer returns nothing, so blank words get no row.
-    std::vector<int32_t> blank;
-    if (spm) blank = ctx->sp_tokenizer.pieces("");
     int dropped = 0;
     for (int w = 0; w < n_words; w++) {
         if (!words[w]) {
             ctx->last_word_align_error = "a word is NULL";
             return false;
         }
-        const std::vector<int32_t> pieces =
-            spm ? ctx->sp_tokenizer.pieces(words[w]) : ctx->wp_tokenizer.pieces(words[w]);
-        if (pieces == blank) continue;
-        for (int32_t id : pieces) {
+        const std::vector<int32_t> ids = encode(words[w]).ids;
+        if (ids == blank) continue;
+        for (size_t i = bos; i + eos < ids.size(); i++) {
             if ((int)out.word_ids.size() >= budget) {
                 dropped++;
                 continue;
             }
-            tokens.ids.push_back(id);
+            tokens.ids.push_back(ids[i]);
             out.word_ids.push_back(w);
         }
     }

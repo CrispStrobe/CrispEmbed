@@ -10,7 +10,7 @@ Against the original Python code, F32 on CPU:
 - awesome-align, softmax: 1,726 of 1,727 pairs with identical links, one of
   32,323 links missing at a probability of 0.00099989 against a cutoff of 0.001.
   Hidden states differ by at most 3e-6 at a magnitude of 12.8.
-- SimAlign, `itermax` on mBERT: 1,225 of 1,225 pairs identical. All ten
+- SimAlign, `itermax` on mBERT: 1,265 of 1,265 pairs identical. All ten
   combinations of matching and word averaging: 40 of 40 pairs each.
 - SimAlign on XLM-R: 120 French-English and 60 Chinese-English pairs identical,
   three methods each.
