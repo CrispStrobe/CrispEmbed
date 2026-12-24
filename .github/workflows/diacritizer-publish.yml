@@ -1,0 +1,40 @@
+name: Diacritizer GGUF publication
+
+# Converts Nakdimon or Ichkil from its pinned original and uploads the files
+# with their card and licence. tools/diacritics/publish.py refuses a file that
+# is not byte for byte the one that was measured.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        type: choice
+        options: [nakdimon, ichkil]
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diacritizer-publish-${{ inputs.model }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q numpy==2.5.5 onnx==1.24.0 gguf==0.19.0 "huggingface_hub>=0.36,<2"
+      - name: Convert and compare with the measured files
+        run: python tools/diacritics/publish.py "$MODEL" "$RUNNER_TEMP/check"
+      - name: Upload and read back
+        env:
+          HF_TOKEN: ${{ secrets.HF_PUBLISH_TOKEN }}
+          HF_HUB_DISABLE_XET: '1'
+        run: python tools/diacritics/publish.py "$MODEL" "$RUNNER_TEMP/publish" --upload

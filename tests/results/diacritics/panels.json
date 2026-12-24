@@ -1,0 +1,62 @@
+{
+  "arabic-classical": {
+    "passages": 600,
+    "words": 29205,
+    "sha256": "c3b8ef48c3a201ea600491018b6094aba1995065ba0b882189ddf2bcd2ed5396"
+  },
+  "arabic-news": {
+    "passages": 743,
+    "words": 11236,
+    "sha256": "a69df58a2097cb744213ee0076306822ef1e6f7840db0f3955ecfd91c9955d7b"
+  },
+  "arabic-quran": {
+    "passages": 500,
+    "words": 5398,
+    "sha256": "01fd4295f9d46ed282d847b9a37341acf4f5a9a5228e5ff938f1c7c224327675"
+  },
+  "arabic-wikinews": {
+    "passages": 400,
+    "words": 17001,
+    "sha256": "8767370c93e7ace040085770758f48b90ddcd3c82796c9e5c6a07af80d84fa4a"
+  },
+  "greek-test": {
+    "passages": 53799,
+    "words": 752317,
+    "sha256": "ffb5d9b1b56c285ae49d51b960a211953a16b2a9fedb3aacd16471b2aaef756e"
+  },
+  "greek-train": {
+    "passages": 263681,
+    "words": 9217351,
+    "sha256": "e31fcaf179c6f4a18753af24554d6f451661ff87ed652d11d7b825570d7909b4"
+  },
+  "hebrew-bible-dev": {
+    "passages": 1249,
+    "words": 17560,
+    "sha256": "4aa619cb84d99dcc3f908c28272bac9998f34958189b075c5d7cbb9eec45c7c9"
+  },
+  "hebrew-bible-test": {
+    "passages": 1701,
+    "words": 22779,
+    "sha256": "9a6a6bd522582a2e320ecbeff0b0180edff1d4e67d89f3e10898a7907dcfc6a8"
+  },
+  "hebrew-bible-train": {
+    "passages": 20263,
+    "words": 265178,
+    "sha256": "5e242a929fe53c47b770e1900bb893fae3d6b9953bdecb6ed3f712262d36f4d2"
+  },
+  "hebrew-mishnah-dev": {
+    "passages": 135,
+    "words": 6371,
+    "sha256": "3707c1cca4ed1875a32ad2b4db41339634bc71e3a7d1e6a29ae972c41a843a7d"
+  },
+  "hebrew-mishnah-test": {
+    "passages": 267,
+    "words": 14085,
+    "sha256": "b647b86f1cf663e7b253eb5e2baf2700a65cba95385fb84df9ad4058d43325ec"
+  },
+  "hebrew-mishnah-train": {
+    "passages": 3789,
+    "words": 169823,
+    "sha256": "717328614d3029b73af120b46f1bce4f473409c74de6894926eb807c26ef46ed"
+  }
+}

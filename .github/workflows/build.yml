@@ -381,6 +381,14 @@ jobs:
           CRISPEMBED_SYS_LIB_DIR="$PWD/build" LD_LIBRARY_PATH="$PWD/build:$PWD/build/ggml/src" \
             cargo test --manifest-path crispembed/Cargo.toml --test doc_split_api
 
+      - name: Diacritizer through every client (toy model, Linux)
+        if: runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        timeout-minutes: 10
+        run: |
+          python3 tests/test_diacritizer_clients.py --lib "$PWD/build/libcrispembed.so" --cli build/crispembed --dart
+          CRISPEMBED_SYS_LIB_DIR="$PWD/build" LD_LIBRARY_PATH="$PWD/build:$PWD/build/ggml/src" \
+            cargo test --manifest-path crispembed/Cargo.toml --test diacritizer_api
+
       - name: Retain native admission and Marker client diagnostics
         if: always() && runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
         uses: actions/upload-artifact@v4

@@ -1,0 +1,151 @@
+{
+  "what": "DIA-04: trained on the Leningrad Codex alone. Not published: no clear win over lookup and Nakdimon.",
+  "training": {
+    "epochs": 16,
+    "minutes": 1000000000.0,
+    "width": 384,
+    "dropout": 0.3,
+    "rate": 0.002,
+    "letters": 6144,
+    "seed": 1,
+    "train_sha256": "5e242a929fe53c47b770e1900bb893fae3d6b9953bdecb6ed3f712262d36f4d2",
+    "gguf_sha256": "26f38bf777e40723451f7a83bfb4ee9b62db550606f2df3866763e2c835635a8",
+    "best_dev_words_right": 75.04,
+    "epochs_run": [
+      {
+        "epoch": 1,
+        "loss": 1.4233,
+        "dev_words_right": 55.34
+      },
+      {
+        "epoch": 2,
+        "loss": 0.5447,
+        "dev_words_right": 61.77
+      },
+      {
+        "epoch": 3,
+        "loss": 0.4248,
+        "dev_words_right": 67.38
+      },
+      {
+        "epoch": 4,
+        "loss": 0.3651,
+        "dev_words_right": 69.97
+      },
+      {
+        "epoch": 5,
+        "loss": 0.3256,
+        "dev_words_right": 71.59
+      },
+      {
+        "epoch": 6,
+        "loss": 0.2948,
+        "dev_words_right": 72.48
+      },
+      {
+        "epoch": 7,
+        "loss": 0.2668,
+        "dev_words_right": 73.04
+      },
+      {
+        "epoch": 8,
+        "loss": 0.2482,
+        "dev_words_right": 73.36
+      },
+      {
+        "epoch": 9,
+        "loss": 0.2291,
+        "dev_words_right": 73.58
+      },
+      {
+        "epoch": 10,
+        "loss": 0.2122,
+        "dev_words_right": 74.03
+      },
+      {
+        "epoch": 11,
+        "loss": 0.1975,
+        "dev_words_right": 74.29
+      },
+      {
+        "epoch": 12,
+        "loss": 0.1869,
+        "dev_words_right": 74.59
+      },
+      {
+        "epoch": 13,
+        "loss": 0.1779,
+        "dev_words_right": 74.7
+      },
+      {
+        "epoch": 14,
+        "loss": 0.1719,
+        "dev_words_right": 74.84
+      },
+      {
+        "epoch": 15,
+        "loss": 0.1659,
+        "dev_words_right": 74.94
+      },
+      {
+        "epoch": 16,
+        "loss": 0.1665,
+        "dev_words_right": 75.04
+      }
+    ]
+  },
+  "panels": {
+    "hebrew-bible-test": {
+      "engine:hbo": {
+        "model_sha256": "26f38bf777e40723451f7a83bfb4ee9b62db550606f2df3866763e2c835635a8",
+        "words": 22779,
+        "words_right": 68.96,
+        "words_right_without_endings": 70.25,
+        "marks_wrong": 13.79,
+        "lines_not_comparable": 0,
+        "unknown": 14.76,
+        "unknown_right": 30.84,
+        "possible": 78.85,
+        "seconds": 64.4
+      },
+      "known+hbo": {
+        "model_sha256": "26f38bf777e40723451f7a83bfb4ee9b62db550606f2df3866763e2c835635a8",
+        "words": 22779,
+        "words_right": 69.86,
+        "words_right_without_endings": 70.39,
+        "marks_wrong": 13.59,
+        "lines_not_comparable": 0,
+        "unknown": 14.76,
+        "unknown_right": 30.84,
+        "possible": 78.85,
+        "seconds": 67.1
+      }
+    },
+    "hebrew-mishnah-test": {
+      "engine:hbo": {
+        "model_sha256": "26f38bf777e40723451f7a83bfb4ee9b62db550606f2df3866763e2c835635a8",
+        "words": 14085,
+        "words_right": 57.32,
+        "words_right_without_endings": 58.46,
+        "marks_wrong": 19.24,
+        "lines_not_comparable": 0,
+        "unknown": 13.48,
+        "unknown_right": 39.39,
+        "possible": 82.63,
+        "seconds": 37.5
+      },
+      "known+hbo": {
+        "model_sha256": "26f38bf777e40723451f7a83bfb4ee9b62db550606f2df3866763e2c835635a8",
+        "words": 14085,
+        "words_right": 79.05,
+        "words_right_without_endings": 79.38,
+        "marks_wrong": 9.23,
+        "lines_not_comparable": 0,
+        "unknown": 13.48,
+        "unknown_right": 39.39,
+        "possible": 82.63,
+        "seconds": 34.7
+      }
+    }
+  }
+}
