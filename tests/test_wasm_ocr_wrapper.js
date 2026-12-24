@@ -147,6 +147,8 @@ const subsystems = {
   'text detection': ['wasm_text_det_init', 'wasm_text_det_run', 'wasm_text_det_free'],
   'layout detection': ['wasm_layout_init', 'wasm_layout_detect', 'wasm_layout_free'],
   'rendering': ['wasm_ocr_render'],
+  'document splitting': ['wasm_doc_split_init', 'wasm_doc_split_prepare', 'wasm_doc_split_run', 'wasm_doc_split_free',
+    'wasm_ocr_pipeline_full_set_doc_split', 'wasm_ocr_pipeline_full_documents', 'wasm_ocr_pipeline_full_reset_pages'],
   'confidence': ['wasm_ocr_confidences', 'wasm_ocr_mean_confidence'],
 };
 
@@ -191,7 +193,8 @@ section('JS wrapper API surface');
 // Verify key methods exist on each class
 const classChecks = {
   'CrispEmbedOCRWrapper': ['create', 'recognize', 'dispose'],
-  'CrispEmbedOCRPipeline': ['create', 'createFull', 'run', 'render', 'dispose'],
+  'CrispEmbedOCRPipeline': ['create', 'createFull', 'run', 'render', 'setDocSplit', 'documents', 'resetPages', 'dispose'],
+  'CrispEmbedDocSplitter': ['create', 'prepare', 'split', 'dispose'],
   'CrispEmbedScanCleanup': ['create', 'process', 'detectPageSplit', 'contentBbox', 'dispose'],
   'CrispEmbedTextDetector': ['create', 'detect', 'dispose'],
   'CrispEmbedLayoutDetector': ['create', 'detect', 'dispose'],

@@ -70,6 +70,7 @@ NATIVE_PYTHON = (
     "tests/test_marker_glyphless.py",
     "tests/test_marker_installed_wheel.py",
     "tests/run_marker_binding_lifecycle.py",
+    "tests/test_doc_split.py", "tests/fixtures/pagecleave/*.json",
     "kaggle_harness.py", "tools/kaggle/*/kaggle_harness.py",
     "tests/test_ultrabert_*.py", "tools/ultrabert*.py", "tools/dump_ultrabert*.py", "tools/ci-heavy/*ultrabert*.py",
     "models/convert-ultrabert-to-gguf.py", "tests/results/ultrabert/*.json",

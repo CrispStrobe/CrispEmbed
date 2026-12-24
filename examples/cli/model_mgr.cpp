@@ -2385,6 +2385,13 @@ static const ModelEntry k_registry[] = {
       "PCS punct+caps+segmentation (XLM-R-base, q8_0 — exact ONNX parity)", "287 MB", "apache-2.0",
       "https://huggingface.co/cstr/pcs-xlmr-base-GGUF" },
 
+    // PageCleave: gradient-boosted trees that split a page stack into documents.
+    // Upstream's own file at an immutable commit; the engine reads this JSON directly.
+    { "pagecleave", "pagecleave-tiny.json",
+      "https://huggingface.co/arbazsiddiqui/pagecleave/resolve/3173beba45314580c3bce99f68b28a13c66bd455/tiny.json",
+      "PageCleave 1.0.2 document splitting (300 trees, page text + thumbnail)", "1.4 MB", "apache-2.0",
+      "https://huggingface.co/arbazsiddiqui/pagecleave" },
+
     // Uni-MuMER handwritten math OCR (Qwen3-VL / Qwen2.5-VL fine-tunes)
     { "uni-mumer-qwen3-vl-2b", "uni-mumer-qwen3-vl-2b-q4_k.gguf",
       "https://huggingface.co/cstr/uni-mumer-qwen3-vl-2b-GGUF/resolve/07f9ae65073bcee635c563d18c694ee4d7d4dfc6/"

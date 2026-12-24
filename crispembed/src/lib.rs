@@ -34,6 +34,8 @@ pub use oxr::Oxr;
 mod oxr_layout;
 pub use oxr_layout::OxrLayout;
 pub mod paddle_batch;
+pub mod doc_split;
+pub use doc_split::{DocSplitter, SplitDocument};
 pub mod marker;
 pub use marker::{Marker, MarkerJobStatus, MarkerMode, MarkerOptions};
 pub mod photo;
@@ -3481,6 +3483,47 @@ impl CrispOcrPipeline {
         }
         let bytes = unsafe { std::slice::from_raw_parts(ptr.cast::<u8>(), length as usize) };
         std::str::from_utf8(bytes).ok().map(str::to_owned)
+    }
+
+    /// Turn on the optional document-splitting step (`None` turns it off).
+    /// Every later successful `run()` also records its page; run one stack in
+    /// page order, then call [`Self::documents`]. `cut = None` uses the model's
+    /// threshold. `model` is a path or registry name such as `"pagecleave"`.
+    pub fn set_doc_split(&mut self, model: Option<&str>, cut: Option<f64>) -> Result<(), String> {
+        let path = match model {
+            Some(m) => Some(
+                CString::new(CrispEmbed::resolve_model(m, None)?)
+                    .map_err(|e| format!("model: {e}"))?,
+            ),
+            None => None,
+        };
+        let raw = path.as_ref().map_or(std::ptr::null(), |p| p.as_ptr());
+        let cut = doc_split::checked_cut(cut)?;
+        if unsafe { crispembed_sys::crispembed_ocr_pipeline_set_doc_split(self.ctx, raw, cut) } == 0
+        {
+            return Err(doc_split::error(std::ptr::null()));
+        }
+        Ok(())
+    }
+
+    /// Documents in the pages recorded since the last reset; empty when the
+    /// step is off or no page was recorded.
+    pub fn documents(&mut self) -> Result<Vec<SplitDocument>, String> {
+        let mut n: std::os::raw::c_int = 0;
+        let ptr =
+            unsafe { crispembed_sys::crispembed_ocr_pipeline_documents(self.ctx, &mut n) };
+        if ptr.is_null() {
+            let error = unsafe { crispembed_sys::crispembed_ocr_pipeline_last_error(self.ctx) };
+            if !error.is_null() && unsafe { *error } != 0 {
+                return Err(unsafe { CStr::from_ptr(error) }.to_string_lossy().into_owned());
+            }
+        }
+        Ok(unsafe { doc_split::copy(ptr, n) })
+    }
+
+    /// Forget the recorded pages before starting another stack.
+    pub fn reset_pages(&mut self) {
+        unsafe { crispembed_sys::crispembed_ocr_pipeline_reset_pages(self.ctx) }
     }
 
     /// Return the ISO 639-1 language code detected by the LID model after the

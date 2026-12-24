@@ -5764,6 +5764,11 @@ struct ocr_pipeline_orch_wrapper {
     bool has_run = false;
     bool punctuation_configured = false;
     void * punct = nullptr; // optional post-OCR punctuation/spacing restorer
+    // Optional document-splitting step: pages recorded by successful runs.
+    crispembed_doc_split_context * doc_split = nullptr;
+    double doc_split_cut = -1.0;
+    std::vector<std::string> page_texts;
+    std::vector<uint8_t> page_squares;
 };
 
 extern "C" crispembed_ocr_pipeline_params crispembed_ocr_pipeline_defaults(void) {
@@ -5917,6 +5922,17 @@ extern "C" const crispembed_ocr_result * crispembed_ocr_pipeline_run(void * ctx,
         c.orientation_corrected = r.orientation_corrected ? 1 : 0;
         c.orientation_angle = r.orientation_angle;
         c.orientation_confidence = r.orientation_confidence;
+    }
+    if (w->doc_split) {
+        std::vector<uint8_t> square(CRISPEMBED_DOC_SPLIT_SQUARE_BYTES);
+        if (!crispembed_doc_split_prepare_file(image_path, square.data())) {
+            w->last.error = "document splitting could not read the page image";
+            w->has_run = false;
+            w->c_results.clear();
+            return nullptr;
+        }
+        w->page_texts.push_back(w->full_text);
+        w->page_squares.insert(w->page_squares.end(), square.begin(), square.end());
     }
     if (out_n) *out_n = (int)w->c_results.size();
     if (out_full_text) *out_full_text = w->full_text.c_str();
@@ -6234,9 +6250,47 @@ extern "C" const float * crispembed_ocr_pipeline_region_char_conf(void * ctx, in
     return cc.data();
 }
 
+extern "C" int crispembed_ocr_pipeline_set_doc_split(void * ctx, const char * model_path, double cut) {
+    if (!ctx) return 0;
+    auto * w = (ocr_pipeline_orch_wrapper *)ctx;
+    crispembed_doc_split_context * next = nullptr;
+    if (model_path && *model_path) {
+        next = crispembed_doc_split_init(model_path);
+        if (!next) return 0;
+    }
+    crispembed_doc_split_free(w->doc_split);
+    w->doc_split = next;
+    w->doc_split_cut = cut;
+    crispembed_ocr_pipeline_reset_pages(ctx);
+    return 1;
+}
+
+extern "C" const crispembed_doc_split_document * crispembed_ocr_pipeline_documents(void * ctx, int * out_n) {
+    if (out_n) *out_n = 0;
+    if (!ctx) return nullptr;
+    auto * w = (ocr_pipeline_orch_wrapper *)ctx;
+    w->last.error.clear(); // so an error after NULL is this call's, not an earlier run's
+    if (!w->doc_split || w->page_texts.empty()) return nullptr;
+    std::vector<const char *> texts;
+    texts.reserve(w->page_texts.size());
+    for (const auto & text : w->page_texts) texts.push_back(text.c_str());
+    const auto * documents = crispembed_doc_split_run(w->doc_split, texts.data(), w->page_squares.data(),
+                                                      (int)texts.size(), w->doc_split_cut, out_n);
+    if (!documents) w->last.error = crispembed_doc_split_error(w->doc_split);
+    return documents;
+}
+
+extern "C" void crispembed_ocr_pipeline_reset_pages(void * ctx) {
+    if (!ctx) return;
+    auto * w = (ocr_pipeline_orch_wrapper *)ctx;
+    w->page_texts.clear();
+    w->page_squares.clear();
+}
+
 extern "C" void crispembed_ocr_pipeline_free(void * ctx) {
     if (!ctx) return;
     auto * w = (ocr_pipeline_orch_wrapper *)ctx;
+    crispembed_doc_split_free(w->doc_split);
     if (w->ctx) ocr_orchestrator::free(w->ctx);
     if (w->punct) crispembed_punct_free(w->punct);
     delete w;

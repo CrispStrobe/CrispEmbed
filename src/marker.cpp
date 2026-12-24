@@ -52,6 +52,7 @@ struct crispembed_marker_context {
     std::map<std::string, std::string> extraction_identity;
     int extraction_first = 0, extraction_last = -1, extraction_next = 0;
     bool extraction_complete = false;
+    std::vector<crispembed_doc_split_document> split;
     std::mutex mutex;
 };
 
@@ -65,6 +66,7 @@ void clear_result(crispembed_marker_context & ctx) {
     ctx.metadata.clear();
     ctx.error.clear();
     ctx.converted = false;
+    ctx.split.clear();
     ctx.extraction_identity.clear();
     ctx.source_path.clear();
     ctx.extraction_first = ctx.extraction_next = 0;
@@ -350,6 +352,14 @@ void extract_page(crispembed_marker_context & ctx, page & p, const image * raste
     p.extraction_method = used_ocr ? (used_pdf ? "pdftext+teleocr" : "teleocr") : "pdftext";
 }
 
+bool file_is_pdf(const std::string & file) {
+    std::ifstream input(std::filesystem::u8path(file), std::ios::binary);
+    if (!input) throw std::runtime_error("cannot open input file");
+    char signature[1024]{};
+    input.read(signature, sizeof(signature));
+    return std::string(signature, static_cast<size_t>(input.gcount())).find("%PDF-") != std::string::npos;
+}
+
 void extraction_provenance(document & doc, const options & opts) {
     doc.metadata["implementation"] = "crispembed-marker-native";
     doc.metadata["software_version"] = CRISPEMBED_VERSION_STR;
@@ -460,14 +470,9 @@ extern "C" int crispembed_marker_convert(crispembed_marker_context * ctx, const 
         if (!file_path || !*file_path) throw std::runtime_error("input file path is required");
         c.source_path = file_path;
         if (core_env::on("CRISPEMBED_MARKER_ARTIFACTS")) c.extraction_identity = identity_for(c, file_path);
-        const auto path = std::filesystem::u8path(file_path);
-        std::ifstream input(path, std::ios::binary);
-        if (!input) throw std::runtime_error("cannot open input file");
-        char signature[1024]{};
-        input.read(signature, sizeof(signature));
-        const std::string prefix(signature, static_cast<size_t>(input.gcount()));
-        c.doc.source_name = path.filename().u8string();
-        if (prefix.find("%PDF-") != std::string::npos) {
+        const bool is_pdf = file_is_pdf(file_path);
+        c.doc.source_name = std::filesystem::u8path(file_path).filename().u8string();
+        if (is_pdf) {
             pdf_provider pdf(c.opts.pdfium_path, file_path, c.opts.password);
             if (!c.extraction_identity.empty() && pdf.library_sha256() != c.extraction_identity.at("pdfium_sha256"))
                 throw std::runtime_error("loaded PDFium identity differs from the extraction identity");
@@ -594,11 +599,7 @@ extern "C" int crispembed_marker_start(crispembed_marker_context * ctx, const ch
         next->input_path = file_path;
         next->checkpoint_path = checkpoint_path;
         const auto identity = identity_for(*ctx, next->input_path);
-        std::ifstream input(std::filesystem::u8path(file_path), std::ios::binary);
-        char signature[1024]{};
-        input.read(signature, sizeof(signature));
-        const bool is_pdf =
-            std::string(signature, static_cast<size_t>(input.gcount())).find("%PDF-") != std::string::npos;
+        const bool is_pdf = file_is_pdf(file_path);
         int last = 0;
         if (is_pdf) {
             if (ctx->opts.pdfium_path.empty())
@@ -886,6 +887,65 @@ extern "C" const char * crispembed_marker_metadata(crispembed_marker_context * c
         return nullptr;
     }
     return ctx->metadata.c_str();
+}
+extern "C" const crispembed_doc_split_document * crispembed_marker_split_documents(crispembed_marker_context * ctx,
+                                                                                   const char * model_path, double cut,
+                                                                                   int * out_n) {
+    if (out_n) *out_n = 0;
+    if (!ctx) {
+        init_error = "invalid Marker context";
+        return nullptr;
+    }
+    std::lock_guard<std::mutex> lock(ctx->mutex);
+    ctx->error.clear();
+    ctx->split.clear();
+    try {
+        if (!ctx->converted || ctx->doc.pages.empty()) throw std::runtime_error("no successful Marker conversion");
+        if (ctx->source_path.empty()) throw std::runtime_error("document splitting needs the original input file");
+        std::unique_ptr<crispembed_doc_split_context, decltype(&crispembed_doc_split_free)> splitter(
+            crispembed_doc_split_init(model_path), crispembed_doc_split_free);
+        if (!splitter) throw std::runtime_error(crispembed_doc_split_error(nullptr));
+        const auto & pages = ctx->doc.pages;
+        std::vector<std::string> texts;
+        std::vector<uint8_t> squares(pages.size() * CRISPEMBED_DOC_SPLIT_SQUARE_BYTES);
+        std::unique_ptr<pdf_provider> pdf;
+        const bool is_pdf = file_is_pdf(ctx->source_path);
+        if (is_pdf) pdf = std::make_unique<pdf_provider>(ctx->opts.pdfium_path, ctx->source_path, ctx->opts.password);
+        for (size_t i = 0; i < pages.size(); ++i) {
+            // Prefer whole visual lines: that is what the model was trained on.
+            std::string text;
+            for (const auto & l : pages[i].text_lines) text += text_of(l) + '\n';
+            if (!text_is_usable(text)) {
+                text.clear();
+                for (const auto & b : pages[i].blocks) text += b.text + '\n';
+            }
+            texts.push_back(std::move(text));
+            // 150 dpi is the resolution PageCleave was trained at.
+            const image raster = is_pdf ? pdf->render_page(pages[i].index, 150, ctx->opts.max_pixels)
+                                        : load_image(ctx->source_path, ctx->opts.max_pixels);
+            if (!crispembed_doc_split_prepare_page(raster.rgb.data(), raster.width, raster.height, 3,
+                                                   squares.data() + i * CRISPEMBED_DOC_SPLIT_SQUARE_BYTES))
+                throw std::runtime_error("cannot prepare a page image for document splitting");
+        }
+        std::vector<const char *> raw;
+        for (const auto & text : texts) raw.push_back(text.c_str());
+        int n = 0;
+        const auto * found =
+            crispembed_doc_split_run(splitter.get(), raw.data(), squares.data(), static_cast<int>(raw.size()), cut, &n);
+        if (!found) throw std::runtime_error(crispembed_doc_split_error(splitter.get()));
+        for (int i = 0; i < n; ++i)
+            ctx->split.push_back({ pages[static_cast<size_t>(found[i].first_page - 1)].index + 1,
+                                   pages[static_cast<size_t>(found[i].last_page - 1)].index + 1,
+                                   found[i].start_probability });
+        if (out_n) *out_n = n;
+        return ctx->split.data();
+    } catch (const std::exception & e) {
+        ctx->error = e.what();
+    } catch (...) {
+        ctx->error = "unexpected Marker document splitting failure";
+    }
+    ctx->split.clear();
+    return nullptr;
 }
 extern "C" const char * crispembed_marker_error(const crispembed_marker_context * ctx) {
     return ctx ? ctx->error.c_str() : init_error.c_str();

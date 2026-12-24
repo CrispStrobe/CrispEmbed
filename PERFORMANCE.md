@@ -1,3 +1,9 @@
+## PageCleave document splitting on CPU — 23 December 2026
+
+Shared Linux x86-64 cloud VM, Release build, one thread. The CLI took 0.22 to
+0.42 s for 12 pages at 150 dpi with known text, including model load and PNG
+decoding. The parity run needed 4.9 s for 1,140 generated pages with two models.
+
 ## WASM matrix products (`CRISPEMBED_WASM_MATMUL`, default off) — 23 December 2026
 
 One thread, emsdk 6.0.2, shared 4-core Linux machine, so read the ratios. Time per

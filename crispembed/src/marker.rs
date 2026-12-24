@@ -192,6 +192,26 @@ impl Marker {
         let format = CString::new(format).map_err(|_| "format contains NUL")?;
         self.string(unsafe { ffi::crispembed_marker_render(self.ctx, format.as_ptr()) })
     }
+    /// Split the last converted PDF into documents with a PageCleave model
+    /// (path or registry name). The original file must still be readable; page
+    /// numbers start at 1 in that file. `cut = None` uses the model's threshold.
+    pub fn split_documents(
+        &mut self,
+        model: &str,
+        cut: Option<f64>,
+    ) -> Result<Vec<crate::SplitDocument>, String> {
+        let path = CString::new(crate::CrispEmbed::resolve_model(model, None)?)
+            .map_err(|_| "model path contains NUL")?;
+        let cut = crate::doc_split::checked_cut(cut)?;
+        let mut n = 0;
+        let ptr = unsafe {
+            ffi::crispembed_marker_split_documents(self.ctx, path.as_ptr(), cut, &mut n)
+        };
+        if ptr.is_null() {
+            return Err(Self::error(self.ctx));
+        }
+        Ok(unsafe { crate::doc_split::copy(ptr, n) })
+    }
     pub fn metadata_json(&mut self) -> Result<String, String> {
         self.string(unsafe { ffi::crispembed_marker_metadata(self.ctx) })
     }
