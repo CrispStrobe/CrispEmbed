@@ -33,7 +33,9 @@ The converted files are not published yet (lane DIA-03 in PLAN.md).
    Without it, the text is cut after a sentence, else after a word.
 3. Each head gives a label to each of its letters. A label is a set of marks.
    Labels that contradict the marks that are already there are left out; if none
-   is left, the letter stays as it is.
+   is left, the letter stays as it is. Holam haser (U+05BA) counts as holam and
+   qamats qatan (U+05C7) as qamats if the model does not have them, and a letter
+   with rafe (U+05BF) gets no dagesh.
 4. New marks are put in canonical order around those that are there. Nothing
    else changes: the table of letters in the result is enough to get the input
    back.
@@ -42,6 +44,12 @@ This differs from the original programs in two ways. Nakdimon reads a Hebrew
 accent as a foreign letter and so predicts something else around it; here the
 model does not see accents. Ichkil writes shadda before the vowel; here the
 order is canonical.
+
+A letter may be written in parts, such as alif and hamza above, also with a vowel
+between them as in NFD. The precomposed Hebrew and Arabic letters of the
+presentation forms (U+FB1D to U+FDFF, U+FE70 to U+FEFC) are not in the
+vocabularies: they stay as they are, and the model sees an unknown character.
+Normalise such text first: NFC is enough for Hebrew, Arabic needs NFKC.
 
 ## Metadata
 

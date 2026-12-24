@@ -58,6 +58,20 @@ std::vector<unsigned char> changed(std::vector<unsigned char> bytes, const std::
     return bytes;
 }
 
+// Replaces one of the 32-bit numbers after `name`: a value, or the type of a tensor.
+std::vector<unsigned char> with_number(std::vector<unsigned char> bytes, const std::string & name, size_t offset,
+                                       uint32_t value) {
+    const auto at = std::search(bytes.begin(), bytes.end(), name.begin(), name.end());
+    check(at != bytes.end(), "the fixture has " + name);
+    if (at != bytes.end()) std::memcpy(&*at + name.size() + offset, &value, sizeof value);
+    return bytes;
+}
+
+// A code point of the lists in the metadata.
+std::string number(uint32_t value) {
+    return std::string(reinterpret_cast<const char *>(&value), sizeof value);
+}
+
 std::string without_marks(const std::string & s) {
     std::string out;
     for (size_t i = 0; i < s.size(); ++i) {
@@ -178,6 +192,83 @@ void model(const char * name, const unsigned char (&data)[N], const int32_t (&id
     set_gate("1");
 }
 
+// Existing marks that a model knows under another name, or whose letter is written in parts.
+void existing_marks() {
+    const std::vector<unsigned char> lstm(std::begin(lstm_model), std::end(lstm_model));
+    const std::string acute = "\xCC\x81", words = "ab cab bca. acb bac cba abc aab bcc";
+    std::string error;
+    // The acute of the model becomes `mark`, and the joiner another mark that it does not know.
+    const auto renamed = [&](const std::string & mark, uint32_t mark_number, uint32_t other) {
+        auto bytes = changed(changed(lstm, acute, mark), number(0x301), number(mark_number));
+        return open(changed(bytes, number(0x200D), number(other)), error);
+    };
+    const auto each_added = [&](crispembed_diacritizer * m, const std::string & mark, const auto & use) {
+        int found = 0;
+        for (size_t i = 0; i < words.size(); ++i) {
+            const std::string head = words.substr(0, i + 1), tail = words.substr(i + 1);
+            std::vector<crispembed_diacritizer_letter> letters;
+            const std::string out = restore(m, words, 0, &letters);
+            for (const auto & l : letters)
+                if (l.input_offset == i &&
+                    out.substr(l.output_offset, l.output_length).find(mark) != std::string::npos) {
+                    ++found;
+                    use(head, tail);
+                }
+        }
+        check(found > 0, "the fixture adds the mark");
+    };
+    const auto count = [](const std::string & s, const std::string & part) {
+        size_t n = 0;
+        for (size_t at = s.find(part); at != std::string::npos; at = s.find(part, at + part.size())) ++n;
+        return n;
+    };
+
+    const std::string holam = "\xD6\xB9", haser = "\xD6\xBA", dagesh = "\xD6\xBC", rafe = "\xD6\xBF";
+    if (auto * m = renamed(holam, 0x5B9, 0x5BA)) {
+        const size_t all = count(restore(m, words), holam);
+        each_added(m, holam, [&](const std::string & head, const std::string & tail) {
+            check(count(restore(m, head + haser + tail), holam) == all - 1, "holam haser is a holam");
+        });
+        const std::string marked = "ab" + haser + "c";
+        check(restore(m, marked, CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS) == marked, "holam haser marks a word");
+        crispembed_diacritizer_close(m);
+    } else {
+        check(false, "opens with holam: " + error);
+    }
+    if (auto * m = renamed(dagesh, 0x5BC, 0x5BF)) {
+        const size_t all = count(restore(m, words), dagesh);
+        each_added(m, dagesh, [&](const std::string & head, const std::string & tail) {
+            check(count(restore(m, head + rafe + tail), dagesh) == all - 1, "no dagesh beside rafe");
+        });
+        crispembed_diacritizer_close(m);
+    } else {
+        check(false, "opens with dagesh: " + error);
+    }
+
+    // The vocabulary has a letter with breve in place of c. A dot below comes before the breve.
+    const std::string breve = "\xCC\x86", dot = "\xCC\xA3";
+    auto bytes = changed(changed(lstm, number(0x200D), number(0x306)), number('c'), number(0x103));
+    if (auto * m = open(bytes, error)) {
+        for (const std::string around : { "b", "ab", "ba", "bab", "aa" }) {
+            std::string parts = restore(m, around + "a" + dot + breve + around);
+            std::string whole = restore(m, around + "\xC4\x83" + dot + around);
+            const size_t at = parts.find(breve), letter = whole.find("\xC4\x83");
+            check(at != std::string::npos && letter != std::string::npos, "the letter with breve stays");
+            if (at == std::string::npos || letter == std::string::npos) continue;
+            check(parts.erase(at, 2) == whole.replace(letter, 2, "a"), "a letter in parts is the whole letter");
+        }
+        crispembed_diacritizer_close(m);
+    } else {
+        check(false, "opens with breve: " + error);
+    }
+
+    check(!open(with_number(lstm, "diacritizer.unknown_id", 4, 0xFFFFFFFFu), error) && !error.empty(),
+          "an unknown character with a negative number");
+    for (uint32_t type : { 26u, 36u }) // i32 and one that this ggml does not have
+        check(!open(with_number(lstm, "rnn.0.fwd.wx", 4 + 2 * 8, type), error) && !error.empty(),
+              "a matrix of whole numbers");
+}
+
 } // namespace
 
 int main() {
@@ -188,6 +279,7 @@ int main() {
     crispembed_diacritizer_result_free(nullptr);
     model("lstm", lstm_model, lstm_ids, lstm_scores, lstm_text, lstm_marked);
     model("gru", gru_model, gru_ids, gru_scores, gru_text, gru_marked);
+    existing_marks();
     if (failures == 0) std::puts("ok");
     return failures == 0 ? 0 : 1;
 }

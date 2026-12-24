@@ -35,6 +35,7 @@ void main(List<String> a) {
     'letters': [for (final l in r.letters) [l.text, l.inputOffset, l.added]],
     'kept': kept.text,
     'empty': d.restore('').text,
+    'bom': d.restore('\\uFEFF\\uFEFF.').text.codeUnits,
   };
   d..dispose()..dispose();
   var errors = 0;
@@ -143,6 +144,7 @@ class Clients(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         out = json.loads(run.stdout.splitlines()[-1])
         self.assertEqual((out["text"], out["empty"], out["errors"]), (self.marked, "", 2))
+        self.assertEqual(out["bom"], [0xFEFF, 0xFEFF, ord(".")])
         self.letters(out["letters"])
         self.assertEqual(out["kept"].split(" ")[0], self.partly.split(" ")[0])
 

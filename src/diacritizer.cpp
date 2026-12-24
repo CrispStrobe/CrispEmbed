@@ -302,6 +302,7 @@ struct crispembed_diacritizer {
     ggml_tensor * graph(ggml_context * ctx, ggml_tensor * input) const;
     void run(const int32_t * input, size_t time, size_t batch, float * scores);
     std::vector<float> score(const std::vector<token> & tokens);
+    uint32_t read_as(uint32_t mark) const;
     std::vector<token> tokenise(const std::vector<code_point> & text) const;
     void restore(const char * text, const std::vector<code_point> & input, size_t length, uint32_t flags,
                  crispembed_diacritizer_result & result);
@@ -332,6 +333,7 @@ void crispembed_diacritizer::read_metadata(const char * path, uint32_t & rnn_lay
     window = number("window", 0);
     overlap = number("overlap", 0);
     unknown_id = static_cast<int32_t>(number("unknown_id", 0));
+    if (unknown_id < 0) fail("invalid number of the unknown character");
     if (rnn_layers == 0 || rnn_layers > max_layers || attention_layers > max_layers) fail("invalid number of layers");
     if (window == 0 || window > max_window || overlap >= window) fail("invalid window");
 
@@ -372,6 +374,8 @@ ggml_tensor * crispembed_diacritizer::tensor(const std::string & name, int64_t n
     if (t->ne[0] != ne0 || t->ne[1] != ne1 || t->ne[2] != 1 || t->ne[3] != 1)
         fail("tensor " + name + " has a wrong shape");
     if (!matrix && t->type != GGML_TYPE_F32) fail("tensor " + name + " must have 32 bits");
+    if (matrix && t->type != GGML_TYPE_F32 && t->type != GGML_TYPE_F16 && t->type != GGML_TYPE_Q8_0)
+        fail("tensor " + name + " must be f32, f16 or q8_0");
     return t;
 }
 
@@ -595,6 +599,13 @@ std::vector<float> crispembed_diacritizer::score(const std::vector<token> & toke
     return scores;
 }
 
+// Two Hebrew points have a second form for some words: holam haser for vav and
+// qamats qatan. For a model that has only the common form they are the same.
+uint32_t crispembed_diacritizer::read_as(uint32_t mark) const {
+    if (known_marks.count(mark)) return mark;
+    return mark == 0x5BA ? 0x5B9 : mark == 0x5C7 ? 0x5B8 : mark;
+}
+
 std::vector<token> crispembed_diacritizer::tokenise(const std::vector<code_point> & text) const {
     std::vector<token> out;
     const auto sentence_end = [](uint32_t c) {
@@ -605,8 +616,14 @@ std::vector<token> crispembed_diacritizer::tokenise(const std::vector<code_point
         if (skip.count(c)) {
             if (out.empty()) continue;
             token & last = out.back();
-            // A letter whose hamza or madda is a mark of its own.
-            if (last.last == i && i == last.first + 1)
+            // A letter whose hamza or madda is a mark of its own. In canonical
+            // order, vowels stand between the two.
+            bool joins = last.last == i;
+            for (uint32_t k = last.first + 1; joins && k < i; ++k) {
+                const unsigned order = core_nfc::combining_class(text[k].value);
+                joins = order != 0 && order < core_nfc::combining_class(c);
+            }
+            if (joins)
                 if (const uint32_t joined = core_nfc::compose(last.letter, c)) {
                     const auto known = ids.find(joined);
                     if (known != ids.end()) {
@@ -650,7 +667,7 @@ void crispembed_diacritizer::restore(const char * text, const std::vector<code_p
             bool marked = false;
             for (; end < tokens.size() && is_letter(tokens[end]); ++end)
                 for (uint32_t i = tokens[end].first + 1; i < tokens[end].last; ++i)
-                    marked |= known_marks.count(input[i].value) != 0;
+                    marked |= known_marks.count(read_as(input[i].value)) != 0;
             std::fill(closed.begin() + begin, closed.begin() + end, marked);
             begin = std::max(end, begin + 1);
         }
@@ -665,7 +682,9 @@ void crispembed_diacritizer::restore(const char * text, const std::vector<code_p
         if (closed[t] || !is_letter(at)) continue;
         present.clear();
         added.clear();
-        for (uint32_t i = at.first + 1; i < at.last; ++i) present.push_back(input[i].value);
+        for (uint32_t i = at.first + 1; i < at.last; ++i) present.push_back(read_as(input[i].value));
+        // Rafe says that a letter has no dagesh.
+        const bool no_dagesh = contains(present, 0x5BF) && !contains(present, 0x5BC);
         float probability = 1.0f;
         for (const head & h : heads) {
             if (!h.letters.count(at.letter)) continue;
@@ -673,9 +692,10 @@ void crispembed_diacritizer::restore(const char * text, const std::vector<code_p
             size_t best = h.labels.size();
             for (size_t l = 0; l < h.labels.size(); ++l) {
                 const auto & marks = h.labels[l];
-                const bool fits = std::all_of(present.begin(), present.end(), [&](uint32_t mark) {
-                    return !h.own_marks.count(mark) || contains(marks, mark);
-                });
+                const bool fits = !(no_dagesh && contains(marks, 0x5BC)) &&
+                                  std::all_of(present.begin(), present.end(), [&](uint32_t mark) {
+                                      return !h.own_marks.count(mark) || contains(marks, mark);
+                                  });
                 if (fits && (best == h.labels.size() || s[l] > s[best])) best = l;
             }
             if (best == h.labels.size()) continue; // Marks that no label has together stay as they are.

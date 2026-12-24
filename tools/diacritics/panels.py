@@ -11,7 +11,7 @@ hash is an error. --freeze writes that file. Sources are cloned into FOLDER
   hebrew-bible-{train,dev,test}   Leningrad Codex, qere read, no accents or meteg
   hebrew-mishnah-{train,dev,test} the edition after the Kaufmann manuscript, public domain
   arabic-{news,wikinews,classical,quran}
-  greek-{train,test}              Perseus; the test authors are not in train
+  greek-{train,test}              Perseus (CC BY-SA 4.0); the test authors are not in train
 
 Do not train on arabic-classical: it comes from Tashkeela (GPL-2.0).
 """

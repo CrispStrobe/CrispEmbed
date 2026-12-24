@@ -15,8 +15,9 @@ checked against the hashes in `tests/results/diacritics/panels.json`.
 `tools/diacritics/score.py` scores any system on them. All results, with the
 hashes of the models, are in
 [baselines-20261224.json](../tests/results/diacritics/baselines-20261224.json).
-They replace the first figures of this assessment, which differed by at most
-half a point.
+They replace the first figures of this assessment, which differed by up to 0.7
+points (WikiNews: 12.3 % wrong words then, 11.7 % now), partly because the
+Arabic texts were cut into words in another way.
 
 A word is right if all its marks are. "Unknown" are words whose letters do not
 occur in the training text.
@@ -84,7 +85,8 @@ checked. The Qur'an figure includes differences of spelling. CATT and Shakkala
 were not measured on classical text.
 
 **Ancient Greek.** 752,317 words by 12 authors, learnt from 9.2 million words by
-other authors (Perseus). Case is ignored and the grave counts as an acute.
+other authors ([Perseus](https://github.com/PerseusDL/canonical-greekLit),
+CC BY-SA 4.0). Case is ignored and the grave counts as an acute.
 
 | Method | Words right |
 |---|---:|

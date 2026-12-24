@@ -130,7 +130,7 @@ class CrispDiacritizer {
       }
       final r = result.ref;
       final bytes = Uint8List.fromList(r.text.asTypedList(r.textLength));
-      return MarkedText(utf8.decode(bytes), [
+      return MarkedText(_decode(bytes), [
         for (var i = 0; i < r.letterCount; i++)
           _letter(bytes, (r.letters + i).ref),
       ]);
@@ -140,6 +140,19 @@ class CrispDiacritizer {
       calloc.free(result);
       malloc.free(input);
     }
+  }
+
+  /// Like [utf8.decode], which leaves out a byte order mark at the beginning.
+  static String _decode(Uint8List bytes) {
+    var marks = 0;
+    while (bytes.length >= marks * 3 + 3 &&
+        bytes[marks * 3] == 0xEF &&
+        bytes[marks * 3 + 1] == 0xBB &&
+        bytes[marks * 3 + 2] == 0xBF) {
+      marks++;
+    }
+    return '\uFEFF' * marks +
+        utf8.decode(Uint8List.sublistView(bytes, marks * 3));
   }
 
   static MarkedLetter _letter(Uint8List bytes, _Letter l) => MarkedLetter(
