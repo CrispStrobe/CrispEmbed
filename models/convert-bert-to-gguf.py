@@ -13,6 +13,7 @@ Supports two output modes:
 
 import argparse
 import json
+import pickle
 import sys
 from pathlib import Path
 
@@ -201,9 +202,13 @@ def main():
                         keys = list(f.keys())
                 else:
                     import torch
-                    keys = list(torch.load(str(p), map_location="cpu", weights_only=False).keys())
+                    keys = list(torch.load(str(p), map_location="cpu", weights_only=True).keys())
                 if any(any(m in k for m in markers) for k in keys):
                     return True
+            except pickle.UnpicklingError:
+                # Guessing "no head" here would write a wrong model without a word.
+                raise SystemExit(f"{p.name} can only be loaded by running its pickle. If it was saved before "
+                                 "PyTorch 1.6, re-save it with models/legacy-bin-to-safetensors.py first.")
             except Exception:
                 pass
         return False
@@ -280,7 +285,7 @@ def main():
             except Exception:
                 _pt_path = None
         if _pt_path:
-            _weights = torch.load(_pt_path, map_location="cpu", weights_only=False)
+            _weights = torch.load(_pt_path, map_location="cpu", weights_only=True)
             for _k, _v in _weights.items():
                 sd[f"{_head}.{_k}"] = _v
             print(f"  loaded {_head}.pt ({list(_weights.keys())})")
@@ -588,8 +593,6 @@ def main():
     # (0/20 HF token-id parity: SPM routing wrapped with bos=0/eos=2 instead
     # of [CLS]/[SEP] and emitted the literal "▁" vocab token for every space).
     if tj_model_type == "BPE":
-        if args.word_align:
-            parser.error("--word-align needs a WordPiece or SentencePiece tokenizer, this model has BPE")
         is_sentencepiece = False
         print("  tokenizer.json declares model.type=BPE (overrides the vocab-size heuristic)")
     elif tj_model_type == "WordPiece":

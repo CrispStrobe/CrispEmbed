@@ -618,7 +618,7 @@ class CrispEmbed {
   /// For paragraphs set [window] to 128: they are divided at sentence ends that
   /// belong together, looked for in windows of that many subwords, and each part
   /// is aligned alone. 0 aligns the texts as a whole unless they are too long.
-  /// Needs a multilingual WordPiece or SentencePiece encoder.
+  /// Needs an encoder that knows both languages.
   List<WordLink> alignWords(List<String> srcWords, List<String> tgtWords,
       {WordAlignMethod method = WordAlignMethod.auto,
       int? layer,

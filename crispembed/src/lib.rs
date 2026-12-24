@@ -781,9 +781,9 @@ impl CrispEmbed {
     /// punctuation separate; link indices refer to these slices. Links are
     /// ordered by `(src, tgt)`. No query/document prefix is applied.
     ///
-    /// Needs a multilingual WordPiece or SentencePiece encoder (mBERT, XLM-R
-    /// or a model derived from them). Words past the encoder's length limit
-    /// (510 subwords for mBERT and XLM-R) get no links.
+    /// Needs an encoder that knows both languages (mBERT, XLM-R, RoBERTa or a
+    /// model derived from them). Texts past its length limit (510 subwords for
+    /// mBERT and XLM-R) are divided, see [`WordAlignOptions`].
     pub fn align_words<S: AsRef<str>, T: AsRef<str>>(
         &mut self,
         src_words: &[S],

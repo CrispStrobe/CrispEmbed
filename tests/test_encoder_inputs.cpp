@@ -7,6 +7,7 @@
 //   MPNet  relative position bias; </s> and [UNK] away from BERT's 102 and 100,
 //          named as the converters for Ollama and llama.cpp do
 //   RoPE   no position table, so the embedding layer needs no positions
+//   BPE    byte-level vocabulary, where the blank before a word belongs to it
 //
 // The mean of the raw token vectors must be the pooled embedding: the two come
 // from different paths (run_encoder_raw and encode_tokens).
@@ -16,6 +17,7 @@
 #include "ggml.h"
 #include "gguf.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -38,6 +40,7 @@ void check(bool ok, const std::string & what) {
 
 struct options {
     bool rope = false;
+    bool bpe = false; // byte-level, "Ġ" before a word
     bool vocabulary = true;
     const char * separator = "tokenizer.ggml.separator_token_id";
     bool names_unknown = false;
@@ -45,10 +48,36 @@ struct options {
     float first_weight = 0.0f; // of the output projection; NaN makes a broken model
 };
 
+// Letters only: byte-level BPE cuts between letters and digits.
+std::string filler(int i) {
+    return { 'w', (char)('a' + i / 26), (char)('a' + i % 26) };
+}
+
 void write_model(const options & o) {
     std::vector<std::string> words = { "<s>", "<pad>", "</s>", "red", "green", "blue", "house" };
-    while (words.size() < 104) words.push_back("w" + std::to_string(words.size()));
+    while (words.size() < 104) words.push_back(filler((int)words.size()));
     words.push_back("[UNK]");
+    std::vector<std::string> merges;
+    if (o.bpe) {
+        // Each word grows letter by letter from the blank before it.
+        const auto piece = [&](const std::string & p) {
+            const bool isnew = std::find(words.begin(), words.end(), p) == words.end();
+            if (isnew) words.push_back(p);
+            return isnew;
+        };
+        const std::string blank = "\xc4\xa0"; // "Ġ"
+        piece(blank);
+        for (size_t i = 3; i < 104; ++i) words[i] = blank + words[i];
+        for (size_t i = 3; i < 104; ++i) {
+            const std::string word = words[i];
+            for (size_t n = blank.size(); n < word.size(); ++n) {
+                const std::string merge = word.substr(0, n) + " " + word[n];
+                if (std::find(merges.begin(), merges.end(), merge) == merges.end()) merges.push_back(merge);
+                piece(word.substr(n, 1));
+                piece(word.substr(0, n + 1));
+            }
+        }
+    }
     std::vector<const char *> tokens;
     for (const auto & w : words) tokens.push_back(w.c_str());
 
@@ -79,7 +108,10 @@ void write_model(const options & o) {
     if (o.rope) gguf_set_val_f32(g, "bert.rope_theta", 10000.0f);
     if (o.vocabulary) {
         gguf_set_arr_str(g, "tokenizer.ggml.tokens", tokens.data(), tokens.size());
-        gguf_set_val_str(g, "tokenizer.ggml.model", "bert");
+        gguf_set_val_str(g, "tokenizer.ggml.model", o.bpe ? "gpt2" : "bert");
+        std::vector<const char *> list;
+        for (const auto & m : merges) list.push_back(m.c_str());
+        if (o.bpe) gguf_set_arr_str(g, "tokenizer.ggml.merges", list.data(), list.size());
         gguf_set_val_u32(g, "tokenizer.ggml.cls_token_id", 0);
         gguf_set_val_u32(g, o.separator, 2);
         if (o.names_unknown) gguf_set_val_u32(g, "tokenizer.ggml.unknown_token_id", 104);
@@ -171,6 +203,29 @@ void word_vectors(crispembed_context * ctx, const std::string & label) {
     check(crispembed_word_align(ctx, words, 2, words, 2, nullptr, nullptr) >= 2, label + "align a text with itself");
 }
 
+// Byte-level BPE: a word is cut as it stands in a sentence, after a blank.
+void bpe_words(crispembed_context * ctx) {
+    const char * const words[] = { "redw", "", "red", " " };
+    const int32_t * ids = nullptr;
+    int n = 0, dim = 0;
+    const float * rows = crispembed_encode_words(ctx, words, 4, 1, &ids, &n, &dim);
+    check(rows && n == 3 && ids[0] == 0 && ids[1] == 0 && ids[2] == 2,
+          "BPE: \"red\" and \"w\", \"red\", no rows for blanks, got " + std::to_string(n));
+    if (!rows || n != 3) return;
+    const std::vector<float> got(rows, rows + (size_t)n * dim);
+    // Layer 2 is the last one, so the plain call gives the same with its wrap.
+    rows = crispembed_encode_words(ctx, words, 4, 2, &ids, &n, &dim);
+    check(rows && n == 3, "BPE: last layer");
+    if (!rows || n != 3) return;
+    const std::vector<float> last(rows, rows + (size_t)n * dim);
+    int whole = 0;
+    rows = crispembed_encode_tokens_raw(ctx, " redw red", &whole, &dim);
+    check(rows && whole == 5, "BPE: a sentence has the same pieces and <s> </s>, got " + std::to_string(whole));
+    if (!rows || whole != 5) return;
+    const float d = distance(last, std::vector<float>(rows + dim, rows + (size_t)4 * dim));
+    check(d < 1e-5f, "BPE: words and sentence differ by " + std::to_string(d));
+}
+
 void set_env(const char * name, const char * value) {
 #ifdef _WIN32
     _putenv_s(name, value);
@@ -182,7 +237,7 @@ void set_env(const char * name, const char * value) {
 // 96 different words against themselves, with room for fewer than 40 at once.
 void long_text(crispembed_context * ctx) {
     std::vector<std::string> words;
-    for (int i = 8; i < 104; ++i) words.push_back("w" + std::to_string(i));
+    for (int i = 8; i < 104; ++i) words.push_back(filler(i));
     std::vector<const char *> list;
     for (const auto & w : words) list.push_back(w.c_str());
     crispembed_word_align_params p = crispembed_word_align_default_params();
@@ -243,6 +298,14 @@ int main() {
     ctx = open(rope);
     same_on_both_paths(ctx, "RoPE: ");
     word_vectors(ctx, "RoPE: ");
+    long_text(ctx);
+    crispembed_free(ctx);
+
+    options bpe = rope;
+    bpe.bpe = true;
+    ctx = open(bpe);
+    word_vectors(ctx, "BPE: ");
+    bpe_words(ctx);
     long_text(ctx);
     crispembed_free(ctx);
 

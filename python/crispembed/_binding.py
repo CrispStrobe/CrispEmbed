@@ -576,7 +576,7 @@ class CrispEmbed:
         extraction and softmax_threshold), "simalign" (uses matching,
         average_words and distortion) or "auto" (what the GGUF was converted
         for, else SimAlign). matching is "inter", "itermax", "mwmf", "fwd" or
-        "rev". Needs a multilingual WordPiece or SentencePiece encoder.
+        "rev". Needs an encoder that knows both languages.
 
         For paragraphs set window=128: they are divided at sentence ends that
         belong together, looked for in windows of that many subwords, and each

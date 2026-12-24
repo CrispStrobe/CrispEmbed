@@ -1,3 +1,36 @@
+## Faster CPU encoders, unknown characters, entity offsets — 24 December 2026
+
+- **Faster Q8_0 and Q4_K encoders on x86-64 CPUs.** The matrices of the encoder layers
+  are loaded in the layout of ggml's multi-row kernels (`src/core/repack_weights.h`).
+  Results are as close to F32 as before. `CRISPEMBED_ENCODER_REPACK=0` restores the
+  former path.
+- **ggml: VNNI kernels in portable builds, chosen at run time**, new Q8_0 and Q4_K
+  kernels, and a vectorized exact GELU (one `erff` call per value before; at most
+  1.7e-7 of the input off, for every model that uses it).
+- **ggml: attention over fewer than 64 tokens, or a number that is no multiple of 64**,
+  computes only what is there. Same bits from 64 tokens on, within 7e-7 below.
+- **SentencePiece (Unigram) tokenizers** skip lengths that no token has
+  (`src/core/prefix_filter.h`): 0.024 ms per text instead of 0.75, same ids.
+- Together, portable builds take 0.3 to 0.6 of the former time, depending on model and
+  CPU. Numbers in [PERFORMANCE.md](PERFORMANCE.md).
+- **ggml: the AMX path** read and wrote out of bounds when a 2-D matrix met input with
+  a batch dimension. Fixed, with a test (`tests/test-extra-buft-mul-mat.cpp` in ggml).
+- **Unknown characters in SentencePiece models** give one `<unk>` per run, as in Hugging
+  Face, not one per byte. multilingual-e5-small now equals the original on 28 texts with
+  such characters (smallest cosine 0.924 before). `CRISPEMBED_SPM_FUSE_UNK=0` restores
+  the former ids.
+- **Entity offsets** (`crispembed_ner_extract`) came from adding up token lengths, so
+  every `[UNK]` and every stripped accent moved the entities after it. Tokens are now
+  matched against the text (`src/core/token_offsets.h`). bert-base-NER at F32 gives the
+  entities and offsets of the original on five texts with rare scripts and odd blanks.
+  A word after an unknown one is looked for at a word start, so "Ƣanna anna" gives
+  the second "anna".
+- **BPE models**: `crispembed_token_str` returned an empty string for every token, and
+  entity extraction with RoBERTa-style models found nothing. Both work.
+- **`convert-bert-to-gguf.py` no longer runs code from a checkpoint.** Files that need
+  their pickle run are refused with a pointer to `legacy-bin-to-safetensors.py`.
+- A file with Q in F32 but K or V quantized was read past its end at load.
+
 ## MPNet embeddings corrected — 24 December 2026
 
 Two faults, both also in v0.17.21. The published GGUF files are right and need no
@@ -65,6 +98,11 @@ Against the original Python code, F32 on CPU:
 `encode`, `encode_tokens` and batch outputs are bit-identical to the build
 before the change on an mBERT and an XLM-R model. `test-word-align` replays the
 extraction in CI without a model. No converted model is published.
+
+Byte-level BPE models work as well: PhilBerta-WordAlignment and UGARIT/grc-alignment
+give the token ids and links of the PyTorch originals on 102 sentence pairs each.
+`models/legacy-bin-to-safetensors.py` re-saves checkpoints from before PyTorch 1.6
+without running their pickle.
 
 The converter now reads the tokenizer class of checkpoints that have only a
 `vocab.txt`. Before, vocabularies above 100,000 entries such as mBERT's were

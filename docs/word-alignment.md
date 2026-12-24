@@ -37,10 +37,38 @@ For SimAlign, use `--model google-bert/bert-base-multilingual-cased` or
 used: both projects align on layer 8 of 12, so a third of the encoder is left
 out. `--align-layer` picks another one.
 
-You can also align with a multilingual WordPiece or SentencePiece encoder you
-already have as a GGUF. It then uses SimAlign on layer 8 unless you say
-otherwise, and stops the forward pass there. Byte-level BPE and decoder models are
-refused.
+You can also align with a multilingual encoder you already have as a GGUF. It
+then uses SimAlign on layer 8 unless you say otherwise, and stops the forward pass
+there. Decoder models are refused.
+
+Checkpoints from before PyTorch 1.6, such as awesome-align's, are read without
+running their pickle.
+
+### Ancient Greek
+
+Two models trained for alignment work with `--word-align awesome` as well:
+
+| Model | For | Tokenizer | F32 | Q8_0 | Q4_K | compact |
+|---|---|---|--:|--:|--:|--:|
+| `UGARIT/grc-alignment` | Ancient Greek with many languages | SentencePiece | 958 MB | 259 MB | 232 MB | 140 MB |
+| `PhilBerta-WordAlignment` (GLAUx) | Ancient Greek with English and Latin | byte-level BPE | 410 MB | 111 MB | 84 MB | 60 MB |
+
+"Compact" is Q4_K with the vocabulary table, most of a small file, in Q4_K too:
+
+```bash
+crispembed-quantize model-f32.gguf model-compact.gguf q4_k --tensor-type token_embd.weight=q4_k
+```
+
+Alignment error rate on the Ugarit gold standards, 374 pairs, punctuation left out:
+
+| Model | Greek–English F32 / Q8_0 / Q4_K / compact | Greek–Latin F32 / Q8_0 / Q4_K / compact |
+|---|---|---|
+| PhilBerta-WordAlignment | 20.1 / 20.1 / 20.4 / 20.4 | 8.2 / 8.1 / 8.5 / 8.6 |
+| UGARIT/grc-alignment | 21.4 / 21.4 / 21.3 / 21.5 | 10.6 / 10.6 / 10.6 / 10.2 |
+| awesome-align, never trained on Ancient Greek | 64.2 / 64.2 / 64.3 / 64.4 | 42.7 / 42.6 / 43.2 / 43.0 |
+
+At F32 both gave the token ids and links of the PyTorch originals on 102 sentence
+pairs; hidden states differed by at most 9.5e-5.
 
 ## Input
 
@@ -171,6 +199,9 @@ Time per sentence pair, 30 words on average, both sides, four threads on a
 | Q8_0 | 160 MB | 33 ms |
 | Q4_K | 132 MB | 25 ms |
 | PyTorch, encoder only, 8 layers | | 44 ms |
+
+On x86-64 the quantized files have become faster since: Q8_0 takes 0.3 to 0.4 of the
+time on a CPU with AVX-512 ([measurements](../PERFORMANCE.md)).
 
 Only CPU was tested. German-English was not scored: its gold set is not in the
 awesome-align repository.

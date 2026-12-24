@@ -890,6 +890,19 @@ target_include_directories(test-bpe-pretokenize PRIVATE src)
 add_executable(test-bert-pretokenize tests/test_bert_pretokenize.cpp)
 target_include_directories(test-bert-pretokenize PRIVATE src)
 
+# Hermetic: runs of unknown characters in SentencePiece, token strings of BPE.
+add_executable(test-tokenizer-unknown tests/test_tokenizer_unknown.cpp src/tokenizer_spm.cpp src/tokenizer_bpe.cpp)
+target_include_directories(test-tokenizer-unknown PRIVATE src)
+
+# Hermetic: core/token_offsets.h, places of tokens in the text.
+add_executable(test-token-offsets tests/test_token_offsets.cpp)
+target_include_directories(test-token-offsets PRIVATE src)
+
+# Hermetic: core/repack_weights.h, on a small file it writes itself.
+add_executable(test-repack-weights tests/test_repack_weights.cpp src/core/gguf_loader.cpp)
+target_include_directories(test-repack-weights PRIVATE src)
+target_link_libraries(test-repack-weights PRIVATE ggml ggml-cpu)
+
 # Hermetic: core/bert_norm.h — HF BertNormalizer's strip_accents+lowercase for
 # uncased WordPiece models (the accented-Latin [UNK] fix). Goldens captured
 # from HF's own Rust normalizer; also pins the ASCII invariant that makes the

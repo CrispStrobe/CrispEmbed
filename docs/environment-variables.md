@@ -96,6 +96,7 @@ inventory: *production default (opt-out)*, *default-off experimental / opt-in*,
 | Variable | Default | Meaning |
 |---|---|---|
 | `CRISPEMBED_ENCODER_PACKED`, `CRISPEMBED_ENCODER_PACK_MAXTOK`, `CRISPEMBED_ENCODER_4D`, `CRISPEMBED_ENCODER_4D_GROUP`, `CRISPEMBED_ENCODER_NO_SWA` | unset | Encoder batching layout (packed sequences, 4-D attention) and sliding-window override. |
+| `CRISPEMBED_ENCODER_REPACK` | on (x86-64), off elsewhere | Q8_0 and Q4_K encoder matrices in the layout of ggml's multi-row CPU kernels; `=0` restores the plain layout and its exact output, `=1` turns it on for Arm. |
 | `CRISPEMBED_DECODER_PREFIX_CACHE` | unset | Decoder-embedding prompt-prefix KV cache. |
 | `CRISPEMBED_EMBED_RAW_NORM`, `CRISPEMBED_DECODER_EMBED_RAW_NORM` | unset | Print the pre-normalisation norm (debug). |
 | `CRISPEMBED_SPARSE_KEEP_SPECIAL` | off | Keep special tokens in SPLADE/BGE-M3 sparse output. |
@@ -561,7 +562,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-587 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+589 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -651,7 +652,7 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_CLIP_TEXT_BENCH` | on | off | bool | debug | `src/clip_text_embed.cpp` |  |
 | `CRISPEMBED_CLIP_TEXT_KEEP_EOS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/clip_text_embed.cpp` |  |
-| `CRISPEMBED_IMATRIX_OUT` | value | unset | path | tuning / config | `src/clip_text_embed.cpp`, `src/gliner_ner.cpp`, `src/imatrix.cpp` | When calibrating an imatrix, build a scheduler so the collector can hook the per-node eval callback (the fast gallocr path below has no such hook). |
+| `CRISPEMBED_IMATRIX_OUT` | value | unset | path | tuning / config | `src/clip_text_embed.cpp`, `src/crispembed.cpp`, `src/gliner_ner.cpp` +1 | The matrices of the encoder layers only ever stand first in a mul_mat. The imatrix collector works on plain buffers. |
 
 ### cnn_embed
 
@@ -688,6 +689,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_ENCODER_NO_SWA` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_ENCODER_PACKED` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_ENCODER_PACK_MAXTOK` | value | unset | int | tuning / config | `src/crispembed.cpp` |  |
+| `CRISPEMBED_ENCODER_REPACK` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/crispembed.cpp` | else |
 | `CRISPEMBED_FOO_REF` | value | unset | path | tuning / config | `src/core/env_value.h` | if (const char * ref = core_env::value("CRISPEMBED_FOO_REF")) { ... } |
 | `CRISPEMBED_GGUF_REPARSE` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_GPU_DEVICE` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |
@@ -709,6 +711,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_SERVER_LEGACY_JSON` | value | unset | value | tuning / config | `src/core/json.h` |  |
 | `CRISPEMBED_SHARED_GPU_BACKEND` | on | off | bool | default-off experimental / opt-in | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_SPARSE_KEEP_SPECIAL` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | (below-bar panel: 0/77 identical term sets, min cosine 0.675 on "hello"). Default on; CRISPEMBED_SPARSE_KEEP_SPECIAL=1 restores the old output. |
+| `CRISPEMBED_SPM_FUSE_UNK` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` | Unknown characters: one <unk> per run like HF. Every byte used to be an <unk> of its own; CRISPEMBED_SPM_FUSE_UNK=0 restores that. |
 | `CRISPEMBED_STRICT_HPARAMS` | value | unset | value | tuning / config | `src/core/hparam_keys.h` |  |
 | `CRISPEMBED_VERBOSE_OCR` | value | unset | value | debug | `src/crispembed.cpp` | Enable verbose logging via environment variable |
 | `CRISPEMBED_VLM_FIT_MEMORY` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/core/vlm_fit.h` |  |

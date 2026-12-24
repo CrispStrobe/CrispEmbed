@@ -447,16 +447,15 @@ CRISPEMBED_API const char * crispembed_token_str(const crispembed_context * ctx,
 // Tokenizer family. Callers use this to interpret subword markers:
 //   1 = WordPiece (## prefix continues a word)
 //   2 = SentencePiece (U+2581 ▁ prefix starts a new word)
-//   3 = BPE (no SimAlign support — for decoder models)
+//   3 = BPE (a word start is "Ġ" in byte-level vocabularies, "▁" in SentencePiece-style ones)
 //   0 = unknown
 CRISPEMBED_API int crispembed_tokenizer_kind(const crispembed_context * ctx);
 
 // ---------------------------------------------------------------------------
 // Word alignment (awesome-align, SimAlign)
 // ---------------------------------------------------------------------------
-// Links the words of a sentence to the words of its translation with a
-// multilingual WordPiece or SentencePiece encoder (mBERT, XLM-R and models
-// derived from them). The caller splits both sentences into words, punctuation
+// Links the words of a sentence to the words of its translation with an encoder
+// that knows both languages (mBERT, XLM-R, RoBERTa and models derived from them). The caller splits both sentences into words, punctuation
 // separated; link indices refer to those arrays. The context's text prefix is
 // not applied. See docs/word-alignment.md.
 
