@@ -2462,6 +2462,12 @@ static const ModelEntry k_registry[] = {
       "Transcoda-59M zero-shot OMR: full-page score→Humdrum **kern (59M; non-commercial)", "69 MB", "cc-by-nc-4.0",
       "https://huggingface.co/btrkeks/transcoda-59M-zeroshot-v1" },
 
+    // Vowel points and signs for --diacritize. The letters stay as they are.
+    { "nakdimon", "nakdimon-f16.gguf",
+      "https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf",
+      "Nakdimon 2.0.0: vowel points for modern Hebrew (--diacritize)", "16 MB", "mit",
+      "https://github.com/elazarg/nakdimon" },
+
     { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr }
 };
 

@@ -758,6 +758,8 @@ static const ModelHash k_model_hashes[] = {
       "293567af52fc74d7ade7d088e274c16dafd1dc8de2636765c802a87dfe3c0480" },
     { "https://huggingface.co/cstr/transcoda-omr-GGUF/resolve/main/transcoda-q8_0.gguf",
       "a6a977676339a7add577aa95089c2d30fb912b185ef117b068fe826e91a8a283" },
+    { "https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf",
+      "1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef" },
     { nullptr, nullptr },
 };
 // clang-format on

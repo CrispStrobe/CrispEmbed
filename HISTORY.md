@@ -1,3 +1,11 @@
+## 24 December 2026 — Nakdimon published for `--diacritize` (part of DIA-03)
+
+`diacritizer-publish.yml` converted Nakdimon 2.0.0 from its pinned original,
+found the files to be those that were measured, uploaded them to
+[cstr/nakdimon-GGUF](https://huggingface.co/cstr/nakdimon-GGUF) and read them back
+([run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51652422421)).
+`crispembed --diacritize nakdimon` takes the F16 file from the commit `0d2ec27d`.
+
 ## 24 December 2026 — scorer, panels and clients for diacritics (DIA-01, part of DIA-03)
 
 `tools/diacritics/panels.py` writes twelve test and training texts from pinned
