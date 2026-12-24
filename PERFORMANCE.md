@@ -30,6 +30,11 @@ of four runs in turn:
 - An exponential function without calls or branches, which compilers compute
   eight values at a time, for the gates and the GELU.
 
+**One thread is the default of every client.** 25 short passages took 0.8 s with one
+thread, 5.6 s with two, 27 s with three and 40 s with four while other programs
+used the four cores, because the threads of ggml wait busily for each other. On an
+idle machine four threads had saved less than half of the time.
+
 ONNX Runtime is still 1.1 times (Nakdimon) and 1.7 to 2.3 times (Ichkil) as fast.
 Tried and not kept, since the difference was within the noise of about 10 %: tiles
 of the recurrent weights, the wide layer in pieces that fit the cache, ggml built

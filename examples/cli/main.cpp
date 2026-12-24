@@ -1325,7 +1325,8 @@ static int cli_main(int argc, char ** argv) {
     if (!diacritize.model.empty()) {
         diacritize.model = crispembed_mgr::resolve_model(diacritize.model, true, accepted_license);
         if (diacritize.model.empty()) return 1;
-        return diacritize_cli::run(diacritize, texts, file_path, n_threads, json_output);
+        // One thread by default: more are hardly faster, and much slower on a busy computer.
+        return diacritize_cli::run(diacritize, texts, file_path, threads_set ? n_threads : 1, json_output);
     }
 
     if (model_arg.empty() && cleanup_only_path.empty() && ocr_pipeline_path.empty() && detect_split_path.empty() &&

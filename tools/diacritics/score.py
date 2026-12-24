@@ -118,7 +118,7 @@ def main() -> int:
     p.add_argument("system", nargs="+")
     p.add_argument("--train", type=Path)
     p.add_argument("--library")
-    p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--threads", type=int, default=1)
     p.add_argument("--json", type=Path, help="add the results to this file")
     a = p.parse_args()
     marks = marks_of(a.panel)

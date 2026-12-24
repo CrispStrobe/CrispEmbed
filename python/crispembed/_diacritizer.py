@@ -54,7 +54,7 @@ class CrispDiacritizer:
             print(marks.restore("ذهب الولد إلى المدرسة").text)
     """
 
-    def __init__(self, model: str, *, n_threads: int = 2, auto_download: Optional[bool] = None,
+    def __init__(self, model: str, *, n_threads: int = 1, auto_download: Optional[bool] = None,
                  lib_path: Optional[str] = None):
         self._ctx = None
         lib = self._lib = _load_library(lib_path)

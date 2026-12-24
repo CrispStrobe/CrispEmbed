@@ -72,7 +72,9 @@ typedef struct crispembed_diacritizer_result {
 
 CRISPEMBED_DIACRITIZER_API uint32_t crispembed_diacritizer_abi_version(void);
 
-// Opens a model. Returns null on failure, with a NUL-terminated reason in error
+// Opens a model. One thread is best for most uses: more save less than half of the
+// time, and ggml waits busily, so on a computer that has other work they can take
+// dozens of times as long. Returns null on failure, with a NUL-terminated reason in error
 // when error_capacity is not zero. CRISPEMBED_DIACRITIZER=0 turns the service off.
 CRISPEMBED_DIACRITIZER_API crispembed_diacritizer * crispembed_diacritizer_open(const char * model_path, int n_threads,
                                                                                 char * error, size_t error_capacity);

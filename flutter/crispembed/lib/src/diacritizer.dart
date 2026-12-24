@@ -73,7 +73,7 @@ class CrispDiacritizer {
   Pointer<Void> _ctx = nullptr;
 
   /// [modelPath] is a GGUF file from `models/convert-diacritizer-to-gguf.py`.
-  CrispDiacritizer(String modelPath, {int threads = 2, String? libPath}) {
+  CrispDiacritizer(String modelPath, {int threads = 1, String? libPath}) {
     _lib = libPath != null
         ? DynamicLibrary.open(libPath)
         : Platform.isIOS
