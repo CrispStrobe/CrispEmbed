@@ -1,0 +1,226 @@
+{
+  "hebrew-bible-test": {
+    "lookup": {
+      "words": 22779,
+      "words_right": 65.31,
+      "words_right_without_endings": 65.56,
+      "marks_wrong": 22.89,
+      "lines_not_comparable": 0,
+      "unknown": 14.76,
+      "unknown_right": 0.0,
+      "possible": 78.85,
+      "seconds": 0.2
+    },
+    "previous": {
+      "words": 22779,
+      "words_right": 67.0,
+      "words_right_without_endings": 67.26,
+      "marks_wrong": 22.27,
+      "lines_not_comparable": 0,
+      "unknown": 14.76,
+      "unknown_right": 0.0,
+      "possible": 78.85,
+      "seconds": 0.2
+    },
+    "known+nakdimon-f32": {
+      "model_sha256": "990f5c9da15fbf82c7a6357e63fda5b58c7e3de82da1569abc1aa8338b0c9dda",
+      "words": 22779,
+      "words_right": 69.78,
+      "words_right_without_endings": 70.22,
+      "marks_wrong": 13.88,
+      "lines_not_comparable": 0,
+      "unknown": 14.76,
+      "unknown_right": 30.3,
+      "possible": 78.85,
+      "seconds": 34.7
+    },
+    "engine:nakdimon-f32": {
+      "model_sha256": "990f5c9da15fbf82c7a6357e63fda5b58c7e3de82da1569abc1aa8338b0c9dda",
+      "words": 22779,
+      "words_right": 58.13,
+      "words_right_without_endings": 58.98,
+      "marks_wrong": 19.0,
+      "lines_not_comparable": 0,
+      "unknown": 14.76,
+      "unknown_right": 30.3,
+      "possible": 78.85,
+      "seconds": 35.4
+    }
+  },
+  "arabic-news": {
+    "engine:ichkil-f32": {
+      "model_sha256": "c19e049de757595c867d9ea84f18218c0c20f07452b6fd62f0ca0b93e1c5ec86",
+      "words": 11236,
+      "words_right": 88.94,
+      "words_right_without_endings": 93.55,
+      "marks_wrong": 3.86,
+      "lines_not_comparable": 0,
+      "seconds": 27.9
+    },
+    "engine:ichkil-q8_0": {
+      "model_sha256": "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd",
+      "words": 11236,
+      "words_right": 88.91,
+      "words_right_without_endings": 93.54,
+      "marks_wrong": 3.87,
+      "lines_not_comparable": 0,
+      "seconds": 31.2
+    },
+    "CATT_data_ed_mlm_ns_epoch_178.txt": {
+      "words": 11236,
+      "words_right": 82.46,
+      "words_right_without_endings": 89.62,
+      "marks_wrong": 6.74,
+      "lines_not_comparable": 0,
+      "seconds": 0.1
+    },
+    "CATT_data_eo_mlm_ns_epoch_193.txt": {
+      "words": 11236,
+      "words_right": 80.8,
+      "words_right_without_endings": 88.31,
+      "marks_wrong": 7.09,
+      "lines_not_comparable": 0,
+      "seconds": 0.1
+    },
+    "CATT_data_Shakkala_output.txt": {
+      "words": 11236,
+      "words_right": 63.14,
+      "words_right_without_endings": 75.61,
+      "marks_wrong": 14.55,
+      "lines_not_comparable": 0,
+      "seconds": 0.1
+    }
+  },
+  "arabic-wikinews": {
+    "engine:ichkil-f32": {
+      "model_sha256": "c19e049de757595c867d9ea84f18218c0c20f07452b6fd62f0ca0b93e1c5ec86",
+      "words": 17001,
+      "words_right": 88.28,
+      "words_right_without_endings": 94.33,
+      "marks_wrong": 4.03,
+      "lines_not_comparable": 0,
+      "seconds": 35.0
+    },
+    "engine:ichkil-q8_0": {
+      "model_sha256": "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd",
+      "words": 17001,
+      "words_right": 88.24,
+      "words_right_without_endings": 94.31,
+      "marks_wrong": 4.04,
+      "lines_not_comparable": 0,
+      "seconds": 95.0
+    }
+  },
+  "arabic-classical": {
+    "engine:ichkil-f32": {
+      "model_sha256": "c19e049de757595c867d9ea84f18218c0c20f07452b6fd62f0ca0b93e1c5ec86",
+      "words": 29205,
+      "words_right": 96.27,
+      "words_right_without_endings": 97.86,
+      "marks_wrong": 1.7,
+      "lines_not_comparable": 0,
+      "seconds": 46.5
+    },
+    "engine:ichkil-q8_0": {
+      "model_sha256": "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd",
+      "words": 29205,
+      "words_right": 96.28,
+      "words_right_without_endings": 97.85,
+      "marks_wrong": 1.7,
+      "lines_not_comparable": 0,
+      "seconds": 59.1
+    }
+  },
+  "arabic-quran": {
+    "engine:ichkil-f32": {
+      "model_sha256": "c19e049de757595c867d9ea84f18218c0c20f07452b6fd62f0ca0b93e1c5ec86",
+      "words": 5398,
+      "words_right": 78.9,
+      "words_right_without_endings": 84.4,
+      "marks_wrong": 10.81,
+      "lines_not_comparable": 0,
+      "seconds": 24.6
+    },
+    "engine:ichkil-q8_0": {
+      "model_sha256": "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd",
+      "words": 5398,
+      "words_right": 78.97,
+      "words_right_without_endings": 84.44,
+      "marks_wrong": 10.78,
+      "lines_not_comparable": 0,
+      "seconds": 55.3
+    }
+  },
+  "greek-test": {
+    "lookup": {
+      "words": 752317,
+      "words_right": 90.35,
+      "words_right_without_endings": 93.4,
+      "marks_wrong": 10.54,
+      "lines_not_comparable": 0,
+      "unknown": 3.89,
+      "unknown_right": 1.16,
+      "possible": 95.51,
+      "seconds": 6.6
+    },
+    "previous": {
+      "words": 752317,
+      "words_right": 91.44,
+      "words_right_without_endings": 93.84,
+      "marks_wrong": 9.49,
+      "lines_not_comparable": 0,
+      "unknown": 3.89,
+      "unknown_right": 1.16,
+      "possible": 95.51,
+      "seconds": 7.2
+    }
+  },
+  "hebrew-mishnah-test": {
+    "lookup": {
+      "words": 14085,
+      "words_right": 73.89,
+      "words_right_without_endings": 74.09,
+      "marks_wrong": 17.45,
+      "lines_not_comparable": 0,
+      "unknown": 13.48,
+      "unknown_right": 1.16,
+      "possible": 82.63,
+      "seconds": 0.2
+    },
+    "previous": {
+      "words": 14085,
+      "words_right": 75.62,
+      "words_right_without_endings": 75.84,
+      "marks_wrong": 16.79,
+      "lines_not_comparable": 0,
+      "unknown": 13.48,
+      "unknown_right": 1.16,
+      "possible": 82.63,
+      "seconds": 0.2
+    },
+    "known+nakdimon-f32": {
+      "model_sha256": "990f5c9da15fbf82c7a6357e63fda5b58c7e3de82da1569abc1aa8338b0c9dda",
+      "words": 14085,
+      "words_right": 79.42,
+      "words_right_without_endings": 79.77,
+      "marks_wrong": 8.57,
+      "lines_not_comparable": 0,
+      "unknown": 13.48,
+      "unknown_right": 42.18,
+      "possible": 82.63,
+      "seconds": 48.3
+    },
+    "engine:nakdimon-f32": {
+      "model_sha256": "990f5c9da15fbf82c7a6357e63fda5b58c7e3de82da1569abc1aa8338b0c9dda",
+      "words": 14085,
+      "words_right": 67.94,
+      "words_right_without_endings": 69.13,
+      "marks_wrong": 13.11,
+      "lines_not_comparable": 0,
+      "unknown": 13.48,
+      "unknown_right": 42.18,
+      "possible": 82.63,
+      "seconds": 41.2
+    }
+  }
+}

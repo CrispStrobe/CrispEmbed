@@ -538,6 +538,7 @@ CONSUMERS = {
     "tests/test_flutter_pod_resources.py": ("native", "native_macos", "native_tests", "mobile"),
     "tests/run_marker_binding_lifecycle.py": ("native", "native_tests"),
     "tests/test_doc_split.py": ("native", "native_tests"),
+    "tests/test_diacritizer_clients.py": ("native", "native_tests"),
     "tools/wasm_size_report.py": ("wasm_ocr",),
     "scripts/check-cpu-baseline.py": ("native", "native_windows", "native_macos"),
 }

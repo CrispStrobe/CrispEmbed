@@ -1,3 +1,38 @@
+## 24 December 2026 — scorer, panels and clients for diacritics (DIA-01, part of DIA-03)
+
+`tools/diacritics/panels.py` writes twelve test and training texts from pinned
+sources; their hashes are in `tests/results/diacritics/panels.json`.
+`tools/diacritics/score.py` scores a model, a word list or the output of any
+other program on them. The new figures replace the first assessment in
+[docs/diacritics.md](docs/diacritics.md). They differ by up to 0.7 points, partly
+because the Arabic texts are cut into words in another way.
+The Mishnah after the Kaufmann manuscript turned out to be fully pointed and in
+the public domain; it is a panel of its own.
+
+`crispembed --diacritize`, `CrispDiacritizer` in Python and Dart and
+`Diacritizer` in Rust give access to the engine. One test runs the same tiny
+model through each of them.
+
+The eight experts of Ichkil became one wide layer in the file. Together with a
+faster exponential function this saves a quarter of the time
+([measurements](PERFORMANCE.md)). No file in the earlier
+layout was published.
+
+## Engine for Hebrew and Arabic vowel points — 24 December 2026
+
+`src/diacritizer.cpp` runs Nakdimon 2.0.0 and Ichkil 0.3.0 from GGUF files, with
+its own C interface (`src/diacritizer.h`). The letters of the text cannot
+change, marks that are there are kept, and every mark comes with a probability.
+See the [format](docs/diacritizer-format.md) and the
+[assessment](docs/diacritics.md).
+
+At F32 no label differs from ONNX Runtime over 117,907 characters. Whole texts
+come out as from Nakdimon's own package (84 passages and one text of 40,000
+characters), and all 37 test vectors of Ichkil match after canonical ordering.
+The contract test needs no published weights and passes on Linux, also with
+address and undefined-behaviour sanitizers. macOS and Windows have not run yet.
+No model file is published yet. Numbers in [PERFORMANCE.md](PERFORMANCE.md).
+
 ## PageCleave document splitting — 23 December 2026
 
 Native port of PageCleave 1.0.2 (`4fd2ae48`, Apache-2.0): where each document

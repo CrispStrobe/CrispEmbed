@@ -1,0 +1,62 @@
+name: Diacritizer
+
+# Builds the diacritizer alone, with only ggml, and runs its contract test on
+# two tiny random models. The published weights are not needed; parity with
+# ONNX Runtime on them is in PERFORMANCE.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/diacritizer.*'
+      - 'src/core/gguf_loader.*'
+      - 'src/core/ggml_cpu_backend.h'
+      - 'src/core/env_gate.h'
+      - 'src/core/nfc.h'
+      - 'tests/test_diacritizer.cpp'
+      - 'tests/diacritizer_fixture.h'
+      - 'tools/diacritics/CMakeLists.txt'
+      - 'ggml'
+      - '.github/workflows/diacritizer.yml'
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+    paths:
+      - 'src/diacritizer.*'
+      - 'src/core/gguf_loader.*'
+      - 'src/core/ggml_cpu_backend.h'
+      - 'src/core/env_gate.h'
+      - 'src/core/nfc.h'
+      - 'tests/test_diacritizer.cpp'
+      - 'tests/diacritizer_fixture.h'
+      - 'tools/diacritics/CMakeLists.txt'
+      - '.github/workflows/diacritizer.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    # macOS runners are scarce here: only on main and by hand (see arabic-morph.yml).
+    if: github.event.pull_request.draft != true
+    name: build + contract (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest","macos-latest","windows-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get ggml
+        run: git submodule update --init --depth 1 ggml
+      - name: Configure
+        run: cmake -S tools/diacritics -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Contract test
+        run: ctest --test-dir build -C Release --output-on-failure

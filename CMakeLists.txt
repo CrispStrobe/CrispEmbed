@@ -445,6 +445,12 @@ list(APPEND CRISPEMBED_SOURCES src/pix2struct.cpp)
 list(APPEND CRISPEMBED_SOURCES src/parseq_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/glm_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/bert_ner.cpp)
+# Vowel points and accents for Hebrew and Arabic; also built alone by tools/diacritics.
+list(APPEND CRISPEMBED_SOURCES src/diacritizer.cpp)
+if(NOT MSVC)
+    # GCC computes the gates several at a time only if comparisons may raise no exceptions.
+    set_source_files_properties(src/diacritizer.cpp PROPERTIES COMPILE_OPTIONS -fno-trapping-math)
+endif()
 list(APPEND CRISPEMBED_SOURCES src/got_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lfm2_vl_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lightonocr.cpp)
@@ -598,6 +604,7 @@ add_executable(crispembed-cli
     examples/cli/main.cpp
     examples/cli/inpaint_cli.cpp
     examples/cli/doc_split_cli.cpp
+    examples/cli/diacritize_cli.cpp
 )
 target_include_directories(crispembed-cli PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/examples/cli
@@ -831,6 +838,9 @@ target_link_libraries(test-kie-pipeline PRIVATE crispembed)
 
 add_executable(test-bert-ner tests/test_bert_ner.cpp)
 target_link_libraries(test-bert-ner PRIVATE crispembed)
+
+add_executable(test-diacritizer tests/test_diacritizer.cpp)
+target_link_libraries(test-diacritizer PRIVATE crispembed)
 
 add_executable(test-lightonocr tests/test_lightonocr.cpp)
 target_link_libraries(test-lightonocr PRIVATE crispembed)
