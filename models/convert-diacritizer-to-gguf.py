@@ -137,6 +137,15 @@ def linear(w: Writer, graph, weights, name: str, bias: str, matrix: bool = True)
     w.tensor(f"{name}.bias", weights[bias])
 
 
+def feed_forward(w: Writer, experts) -> None:
+    """Experts are down(gelu(up(gate * x))), and their mean is taken. That is one wide layer."""
+    gates, ups, up_biases, downs, down_biases = zip(*experts)
+    w.tensor("ff.up.weight", np.concatenate([g * u for g, u in zip(gates, ups)]), matrix=True)
+    w.tensor("ff.up.bias", np.concatenate(up_biases))
+    w.tensor("ff.down.weight", np.concatenate(downs, axis=1) / len(experts), matrix=True)
+    w.tensor("ff.down.bias", sum(down_biases) / len(experts))
+
+
 def nakdimon(a) -> None:
     graph, weights = load(a.model)
     spec = json.loads(Path(a.config).read_text(encoding="utf-8"))
@@ -197,7 +206,7 @@ def ichkil(a) -> None:
         url="https://huggingface.co/ichkil/ichkil", language="ar", source=a.model,
         **{"rnn.kind": "gru", "rnn.layers": len(rnn), "rnn.merge": "concat"},
         residual=True, window=config["max_seq_len"], overlap=0, unknown_id=config["sym2id"]["<unk>"],
-        attention_layers=count("attn_blocks"), attention_heads=attention_heads(graph), experts=count("experts"),
+        attention_layers=count("attn_blocks"), attention_heads=attention_heads(graph),
     )
     letters = "".join(map(chr, [*range(0x621, 0x63B), *range(0x641, 0x64B)]))
     ids = {c: i for c, i in config["sym2id"].items() if len(c) == 1}
@@ -231,10 +240,10 @@ def ichkil(a) -> None:
         linear(w, graph, weights, f"{to}.down", f"model.{of}.ff.3.bias")
         w.tensor(f"{to}.scale1", weights[f"model.{of}.scale1"])
         w.tensor(f"{to}.scale2", weights[f"model.{of}.scale2"])
-    for i in range(count("experts")):
-        w.tensor(f"expert.{i}.gate", weights[f"model.experts.{i}.gate"])
-        linear(w, graph, weights, f"expert.{i}.up", f"model.experts.{i}.fc1.bias")
-        linear(w, graph, weights, f"expert.{i}.down", f"model.experts.{i}.fc2.bias")
+    feed_forward(w, [
+        (weights[f"{e}.gate"], *(x for fc in ("fc1", "fc2") for x in (matrix_of(graph, weights, f"{e}.{fc}.bias"), weights[f"{e}.{fc}.bias"])))
+        for e in (f"model.experts.{i}" for i in range(count("experts")))
+    ])
     norm("head_norm", "feature_norm")
     linear(w, graph, weights, "head.marks", "model.classifier.bias", matrix=False)
     w.close()

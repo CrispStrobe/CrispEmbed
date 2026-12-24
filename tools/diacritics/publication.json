@@ -47,9 +47,9 @@
     "model": "model.onnx",
     "config": "config.json",
     "files": {
-      "ichkil-f32.gguf": "fc03e8847ae585b4c8a501fb6d4093aaaad900018182a1f9b36c0f714d572875",
-      "ichkil-f16.gguf": "70f8cc982f999138386b740032f7634bd0ca9bd89a403bac95e220908bce0f9f",
-      "ichkil-q8_0.gguf": "118d92d5eb8dd1d90622181ff22b01d4407fc6c9ba0fa326a74c6a80ecbd4aac"
+      "ichkil-f32.gguf": "c19e049de757595c867d9ea84f18218c0c20f07452b6fd62f0ca0b93e1c5ec86",
+      "ichkil-f16.gguf": "4cb46996f00654a475cf0796c3a5b070d695546942884ea5b6c4707843ca3c9f",
+      "ichkil-q8_0.gguf": "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd"
     }
   }
 }

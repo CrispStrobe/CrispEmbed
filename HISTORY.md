@@ -12,6 +12,10 @@ the public domain; it is a panel of its own.
 `Diacritizer` in Rust give access to the engine. One test runs the same tiny
 model through each of them.
 
+The eight experts of Ichkil became one wide layer in the file, which saves a
+quarter of the time ([measurements](PERFORMANCE.md)). No file in the earlier
+layout was published.
+
 ## Engine for Hebrew and Arabic vowel points — 24 December 2026
 
 `src/diacritizer.cpp` runs Nakdimon 2.0.0 and Ichkil 0.3.0 from GGUF files, with

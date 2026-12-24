@@ -104,11 +104,11 @@ class Tagger(nn.Module):
             w.tensor("attn.0.scale2", self.scale2.detach().numpy())
         if self.dense:
             pair("dense", self.dense)
-        for i in range(self.experts):
-            w.tensor(f"expert.{i}.gate", self.gates[i].detach().numpy())
-            pair(f"expert.{i}.up", self.eup[i])
-            pair(f"expert.{i}.down", self.edown[i])
         if self.experts:
+            convert.feed_forward(w, [
+                (g.detach().numpy(), *(t.detach().numpy() for m in (u, d) for t in (m.weight, m.bias)))
+                for g, u, d in zip(self.gates, self.eup, self.edown)
+            ])
             pair("head_norm", self.last)
 
 
@@ -206,7 +206,7 @@ def main():
     heads = [("marks", ["", ACUTE, DIAERESIS, DOT, DOT + ACUTE, CEDILLA + DIAERESIS], "abc")]
     model = Tagger("gru", 6, 8, 4, 2, 2, 0, [6])
     header = {"rnn.kind": "gru", "rnn.layers": 2, "rnn.merge": "concat", "residual": True,
-              "attention_layers": 1, "attention_heads": 2, "experts": 2}
+              "attention_layers": 1, "attention_heads": 2}
     emit(out, "gru", model, header, " \n", heads, 16, 0, 0, ids, "  " + text + "\n\nabc ")
     out[-1] = "// clang-format on"
     (ROOT / "tests/diacritizer_fixture.h").write_text("\n".join(out) + "\n", encoding="utf-8")

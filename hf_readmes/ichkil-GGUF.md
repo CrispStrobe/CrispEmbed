@@ -23,9 +23,9 @@ them with ggml, without Python or ONNX Runtime.
 
 | File | Size | Difference to the original |
 |---|---:|---|
-| `ichkil-f32.gguf` | 22.2 MB | none: the same labels for 45,553 letters, scores within 0.00003 |
+| `ichkil-f32.gguf` | 22.2 MB | none: the same labels for 24,276 letters, scores within 0.00003 |
 | `ichkil-f16.gguf` | 12.2 MB | no word differs on the same texts |
-| `ichkil-q8_0.gguf` | 7.5 MB | 1 word of 3,179 differs |
+| `ichkil-q8_0.gguf` | 7.5 MB | 3 words of 2,641 differ |
 
 ## Use
 

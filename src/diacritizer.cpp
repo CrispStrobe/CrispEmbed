@@ -1,7 +1,7 @@
 // diacritizer.cpp — character tagger for vowel points and accents.
 //
 // embedding -> bidirectional LSTM or GRU layers -> [residual, norm]
-//   -> [pre-norm attention blocks] -> [dense] or [experts, norm] -> heads
+//   -> [pre-norm attention blocks] -> [dense] -> [up, GELU, down] -> [norm] -> heads
 //
 // Everything is one ggml graph. ggml has no recurrent operator, so the scan
 // over time is a custom operator. The products with the layer input need no
@@ -58,11 +58,6 @@ struct attention_weights {
     ggml_tensor * scale2 = nullptr;
 };
 
-struct expert_weights {
-    ggml_tensor * gate = nullptr;
-    linear_weights up, down;
-};
-
 struct head {
     std::vector<std::vector<uint32_t>> labels; // marks of each label
     std::unordered_set<uint32_t> letters;
@@ -84,13 +79,60 @@ struct backend_closer {
     void operator()(ggml_backend * p) const { ggml_backend_free(p); }
 };
 
-float sigmoid(float x) {
-    return 1.0f / (1.0f + std::exp(-x));
+// Within 2e-7 of the exact value, relative. Without a call or a branch, so that
+// compilers compute several at a time.
+inline float exponential(float x) {
+    x = x < -87.0f ? -87.0f : x;
+    x = x > 87.0f ? 87.0f : x;
+    const float shifted = x * 1.44269504f + 12582912.0f; // The nearest whole number is in its lowest bits.
+    const float n = shifted - 12582912.0f;
+    const float r = (x - n * 0.693359375f) + n * 2.12194440e-4f;
+    float p = 1.9875691500e-4f;
+    p = p * r + 1.3981999507e-3f;
+    p = p * r + 8.3334519073e-3f;
+    p = p * r + 4.1665795894e-2f;
+    p = p * r + 1.6666665459e-1f;
+    p = p * r + 5.0000001201e-1f;
+    p = p * r * r + r + 1.0f;
+    uint32_t bits;
+    std::memcpy(&bits, &shifted, sizeof(bits));
+    bits = (bits << 23) + 0x3f800000u;
+    float power;
+    std::memcpy(&power, &bits, sizeof(power));
+    return p * power;
 }
 
-// Right to about 1e-7, and several times faster than std::tanh.
-float hyperbolic_tangent(float x) {
+inline float sigmoid(float x) {
+    return 1.0f / (1.0f + exponential(-x));
+}
+
+inline float hyperbolic_tangent(float x) {
     return 2.0f * sigmoid(2.0f * x) - 1.0f;
+}
+
+// x times the normal distribution function. The error function is the Chebyshev
+// fit from Numerical Recipes, right to 1.2e-7.
+inline float gelu(float x) {
+    const float z = std::fabs(x) * 0.70710678f, t = 1.0f / (1.0f + 0.5f * z);
+    float p = 0.17087277f;
+    p = p * t - 0.82215223f;
+    p = p * t + 1.48851587f;
+    p = p * t - 1.13520398f;
+    p = p * t + 0.27886807f;
+    p = p * t - 0.18628806f;
+    p = p * t + 0.09678418f;
+    p = p * t + 0.37409196f;
+    p = p * t + 1.00002368f;
+    p = p * t - 1.26551223f;
+    const float tail = 0.5f * t * exponential(p - z * z);
+    return x * (x < 0.0f ? tail : 1.0f - tail);
+}
+
+void apply_gelu(ggml_tensor * dst, const ggml_tensor * x, int ith, int nth, void *) {
+    const int64_t n = ggml_nelements(dst), from = n * ith / nth, to = n * (ith + 1) / nth;
+    const auto * in = static_cast<const float *>(x->data);
+    auto * out = static_cast<float *>(dst->data);
+    for (int64_t i = from; i < to; ++i) out[i] = gelu(in[i]);
 }
 
 constexpr int64_t block = 8;
@@ -244,9 +286,8 @@ struct crispembed_diacritizer {
 
     ggml_tensor * embedding = nullptr;
     std::vector<std::pair<direction_weights, direction_weights>> layers;
-    linear_weights norm, dense, head_norm;
+    linear_weights norm, dense, up, down, head_norm;
     std::vector<attention_weights> attention;
-    std::vector<expert_weights> experts;
 
     ~crispembed_diacritizer() {
         allocator.reset();
@@ -254,7 +295,7 @@ struct crispembed_diacritizer {
     }
 
     void open(const char * path, int threads);
-    void read_metadata(const char * path, uint32_t & rnn_layers, uint32_t & attention_layers, uint32_t & n_experts);
+    void read_metadata(const char * path, uint32_t & rnn_layers, uint32_t & attention_layers);
     ggml_tensor * tensor(const std::string & name, int64_t ne0, int64_t ne1 = 1, bool matrix = false);
     linear_weights linear(const std::string & name, int64_t in, int64_t out);
     linear_weights layer_norm(const std::string & name, int64_t width);
@@ -266,8 +307,7 @@ struct crispembed_diacritizer {
                  crispembed_diacritizer_result & result);
 };
 
-void crispembed_diacritizer::read_metadata(const char * path, uint32_t & rnn_layers, uint32_t & attention_layers,
-                                           uint32_t & n_experts) {
+void crispembed_diacritizer::read_metadata(const char * path, uint32_t & rnn_layers, uint32_t & attention_layers) {
     std::unique_ptr<gguf_context, metadata_closer> file(core_gguf::open_metadata(path));
     auto * meta = file.get();
     if (!meta) fail("cannot read the model file");
@@ -289,12 +329,10 @@ void crispembed_diacritizer::read_metadata(const char * path, uint32_t & rnn_lay
     rnn_layers = number("rnn.layers", 0);
     attention_layers = number("attention_layers", 0);
     attention_heads = number("attention_heads", 0);
-    n_experts = number("experts", 0);
     window = number("window", 0);
     overlap = number("overlap", 0);
     unknown_id = static_cast<int32_t>(number("unknown_id", 0));
-    if (rnn_layers == 0 || rnn_layers > max_layers || attention_layers > max_layers || n_experts > max_layers)
-        fail("invalid number of layers");
+    if (rnn_layers == 0 || rnn_layers > max_layers || attention_layers > max_layers) fail("invalid number of layers");
     if (window == 0 || window > max_window || overlap >= window) fail("invalid window");
 
     const auto list = [&](const std::string & name) { return core_gguf::kv_i32_array(meta, key(name).c_str()); };
@@ -346,8 +384,8 @@ linear_weights crispembed_diacritizer::layer_norm(const std::string & name, int6
 }
 
 void crispembed_diacritizer::open(const char * path, int threads) {
-    uint32_t rnn_layers = 0, attention_layers = 0, n_experts = 0;
-    read_metadata(path, rnn_layers, attention_layers, n_experts);
+    uint32_t rnn_layers = 0, attention_layers = 0;
+    read_metadata(path, rnn_layers, attention_layers);
 
     backend.reset(core_cpu_backend::init());
     if (!backend) fail("no CPU backend");
@@ -399,16 +437,11 @@ void crispembed_diacritizer::open(const char * path, int threads) {
         dense = linear("dense", width, d->ne[1]);
         width = d->ne[1];
     }
-    int64_t expert_width = 0;
-    for (uint32_t i = 0; i < n_experts; ++i) {
-        const std::string prefix = "expert." + std::to_string(i) + ".";
-        ggml_tensor * down = core_gguf::try_get(weights.tensors, (prefix + "down.weight").c_str());
-        if (!down) fail("tensors are missing");
-        if (i == 0) expert_width = down->ne[1];
-        experts.push_back({ tensor(prefix + "gate", 1), linear(prefix + "up", width, down->ne[0]),
-                            linear(prefix + "down", down->ne[0], expert_width) });
+    if (ggml_tensor * d = core_gguf::try_get(weights.tensors, "ff.down.weight")) {
+        up = linear("ff.up", width, d->ne[0]);
+        down = linear("ff.down", d->ne[0], d->ne[1]);
+        width = d->ne[1];
     }
-    if (n_experts) width = expert_width;
     if (core_gguf::try_get(weights.tensors, "head_norm.weight")) head_norm = layer_norm("head_norm", width);
 
     std::unique_ptr<gguf_context, metadata_closer> file(core_gguf::open_metadata(path));
@@ -421,6 +454,10 @@ namespace {
 
 ggml_tensor * apply(ggml_context * ctx, const linear_weights & w, ggml_tensor * x) {
     return ggml_add(ctx, ggml_mul_mat(ctx, w.weight, x), w.bias);
+}
+
+ggml_tensor * gelu(ggml_context * ctx, ggml_tensor * x) {
+    return ggml_map_custom1(ctx, x, apply_gelu, GGML_N_TASKS_MAX, nullptr);
 }
 
 ggml_tensor * normalise(ggml_context * ctx, const linear_weights & w, ggml_tensor * x) {
@@ -467,20 +504,12 @@ ggml_tensor * crispembed_diacritizer::graph(ggml_context * ctx, ggml_tensor * in
         ggml_tensor * mixed = ggml_mul_mat(ctx, ggml_cont(ctx, ggml_transpose(ctx, v)), match);
         mixed = ggml_cont_3d(ctx, ggml_permute(ctx, mixed, 0, 2, 1, 3), width, time, batch);
         x = ggml_add(ctx, x, ggml_mul(ctx, apply(ctx, a.out, mixed), a.scale1));
-        ggml_tensor * f = ggml_gelu_erf(ctx, apply(ctx, a.up, normalise(ctx, a.norm2, x)));
+        ggml_tensor * f = gelu(ctx, apply(ctx, a.up, normalise(ctx, a.norm2, x)));
         x = ggml_add(ctx, x, ggml_mul(ctx, apply(ctx, a.down, f), a.scale2));
     }
 
     if (dense.weight) x = apply(ctx, dense, x);
-    if (!experts.empty()) {
-        ggml_tensor * total = nullptr;
-        for (const auto & e : experts) {
-            ggml_tensor * y = ggml_gelu_erf(ctx, apply(ctx, e.up, ggml_mul(ctx, x, e.gate)));
-            y = apply(ctx, e.down, y);
-            total = total ? ggml_add(ctx, total, y) : y;
-        }
-        x = ggml_scale(ctx, total, 1.0f / static_cast<float>(experts.size()));
-    }
+    if (up.weight) x = apply(ctx, down, gelu(ctx, apply(ctx, up, x)));
     if (head_norm.weight) x = normalise(ctx, head_norm, x);
 
     ggml_tensor * scores = nullptr;
@@ -493,7 +522,7 @@ ggml_tensor * crispembed_diacritizer::graph(ggml_context * ctx, ggml_tensor * in
 
 // scores: [labels, time, batch]
 void crispembed_diacritizer::run(const int32_t * input, size_t time, size_t batch, float * scores) {
-    const size_t nodes = 256 + 32 * layers.size() + 64 * attention.size() + 16 * experts.size() + 8 * heads.size();
+    const size_t nodes = 256 + 32 * layers.size() + 64 * attention.size() + 8 * heads.size();
     std::unique_ptr<ggml_context, context_closer> ctx(
         ggml_init({ nodes * ggml_tensor_overhead() + ggml_graph_overhead_custom(nodes, false), nullptr, true }));
     if (!ctx) fail("out of memory");

@@ -42,7 +42,7 @@ if(MSVC)
     # windows.h would replace std::numeric_limits<T>::max() in the GGUF loader.
     target_compile_definitions(crispembed-diacritizer PRIVATE NOMINMAX)
 else()
-    target_compile_options(crispembed-diacritizer PRIVATE -Wall -Wextra)
+    target_compile_options(crispembed-diacritizer PRIVATE -Wall -Wextra -fno-trapping-math)
 endif()
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND GGML_AVX2)
     if(MSVC)

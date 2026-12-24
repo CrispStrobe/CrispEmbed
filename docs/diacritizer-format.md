@@ -54,7 +54,7 @@ All keys start with `diacritizer.`.
 | `language` | BCP 47 code |
 | `rnn.kind`, `rnn.layers`, `rnn.merge` | `lstm` or `gru`; number; `sum` or `concat` of the two directions |
 | `residual` | the embedding is added to the last recurrent layer |
-| `attention_layers`, `attention_heads`, `experts` | 0 if there are none |
+| `attention_layers`, `attention_heads` | 0 if there are none |
 | `window`, `overlap` | in characters |
 | `unknown_id` | number of a character that is not in the vocabulary |
 | `char.codepoints`, `char.ids` | the vocabulary, with every variant that is read as another character |
@@ -77,7 +77,7 @@ number of hidden units.
 | `norm.{weight,bias}` | width | after the recurrent layers |
 | `attn.N.{norm1,norm2,qkv,out,up,down}.{weight,bias}`, `.scale1`, `.scale2` | | blocks with the norm first |
 | `dense.{weight,bias}` | | |
-| `expert.N.gate`, `.up.*`, `.down.*` | | their mean is taken |
+| `ff.{up,down}.{weight,bias}` | | with a GELU between them. The converter makes one such layer of the experts of Ichkil, whose mean it is |
 | `head_norm.{weight,bias}` | | |
 | `head.NAME.{weight,bias}` | labels, width | |
 

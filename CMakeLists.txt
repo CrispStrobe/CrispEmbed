@@ -447,6 +447,10 @@ list(APPEND CRISPEMBED_SOURCES src/glm_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/bert_ner.cpp)
 # Vowel points and accents for Hebrew and Arabic; also built alone by tools/diacritics.
 list(APPEND CRISPEMBED_SOURCES src/diacritizer.cpp)
+if(NOT MSVC)
+    # GCC computes the gates several at a time only if comparisons may raise no exceptions.
+    set_source_files_properties(src/diacritizer.cpp PROPERTIES COMPILE_OPTIONS -fno-trapping-math)
+endif()
 list(APPEND CRISPEMBED_SOURCES src/got_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lfm2_vl_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lightonocr.cpp)

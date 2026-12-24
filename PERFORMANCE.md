@@ -12,8 +12,30 @@ machine; read the ratios.
 | Seconds, one thread, engine and ONNX Runtime | 4.6 and 3.8 (10,025 characters) | 7.6 and 2.9 (17,026 characters) |
 | Seconds, whole text with windows, engine and the original program | 21.0 and 9.1 (40,000 characters) | 22.5 (36,324 characters) |
 
-The engine is slower than ONNX Runtime by 1.2 to 2.6 times. Four threads help
+The engine was slower than ONNX Runtime by 1.2 to 2.6 times. Four threads help
 Ichkil (4.3 s) but not single short texts with Nakdimon (6.7 s).
+
+Changes after that, one thread, the same machine while it did other work, best
+of four runs in turn:
+
+| | Before | After |
+|---|---:|---:|
+| Ichkil `f32`, 12 passages, 2,714 characters | 1.25 s | 0.94 s |
+| Ichkil `q8_0`, the same | 1.38 s | 1.00 s |
+| Nakdimon, one text in windows, 3,000 characters | 1.64 s | 1.38 s |
+| Nakdimon, 30 verses, 2,135 characters | 1.03 s | 0.96 s |
+
+- The eight experts of Ichkil are one wide layer in the file. The scores stay
+  within 2.4e-5 of ONNX Runtime and the accuracy on all four panels is the same.
+- An exponential function without calls or branches, which compilers compute
+  eight values at a time, for the gates and the GELU.
+
+ONNX Runtime is still 1.1 times (Nakdimon) and 1.7 to 2.3 times (Ichkil) as fast.
+Tried and not kept, since the difference was within the noise of about 10 %: tiles
+of the recurrent weights, the wide layer in pieces that fit the cache, ggml built
+for AVX-512. Nakdimon reads 2.5 MB of recurrent weights for each character, layer
+and direction, more than the second cache holds, so memory probably limits it; longer texts run in batches and are twice as fast
+for each character that is computed.
 
 Smaller weights, words that differ from F32: Nakdimon `f16` 0 of 2,465; Ichkil
 `f16` 0 and `q8_0` 1 of 3,179. This is not an accuracy measurement; that is
