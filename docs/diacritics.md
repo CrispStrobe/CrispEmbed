@@ -52,6 +52,24 @@ the same books have 72.2 % (own model), 65.8 % (Nakdimon) and 68.8 % (no model) 
 the words right. This was measured after the goal was missed, with another scorer,
 so it is a hint for the next model and not a pass.
 
+**The next model**, of the same size, learnt from the Bible and the Mishnah
+together for 16 epochs
+([record](../tests/results/diacritics/older-hebrew-model-20261224.json)):
+
+| Words right | Bible | Mishnah |
+|---|---:|---:|
+| Lookup, and Nakdimon for unknown words | 69.8 % | 79.4 % |
+| This model alone | 70.5 % | 80.7 % |
+| Lookup, and this model for unknown words | 70.3 % | 80.7 % |
+
+By this measure the win on the Bible is small. Together with the readings by
+neighbouring words of CrispFolio it is not: 76.0 % of the words of the test books
+are right, and 72.0 % without a model. The model decides there where the texts are
+in doubt and it is surer than they are. That rule was chosen on the books for
+tuning (81.1 against 78.6 % if the model always decides), and the test books were
+scored once with it. `f16` and `q8_0` have the same share of words right as F32 to
+within 0.01 points. The model is not published yet.
+
 **Mishnah.** 14,085 words of six tractates, one of each order, from the edition
 after the Kaufmann manuscript (Dan Be'eri; public domain, from Sefaria). The
 other vocalised Mishnah there, Torat Emet, is CC BY-NC and not used.

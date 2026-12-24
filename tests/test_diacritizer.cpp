@@ -2,6 +2,7 @@
 // weights: two tiny random models, one of each supported architecture, against
 // PyTorch (tools/diacritics/make_fixture.py). Parity on the published models is
 // measured with tools/diacritics/parity.py.
+#include "core/clean_exit.h"
 #include "diacritizer.h"
 #include "diacritizer_fixture.h"
 
@@ -271,7 +272,7 @@ void existing_marks() {
 
 } // namespace
 
-int main() {
+static int crispembed_test_main() {
     check(crispembed_diacritizer_abi_version() == CRISPEMBED_DIACRITIZER_ABI_VERSION, "ABI version");
     check(!crispembed_diacritizer_open("missing.gguf", 1, nullptr, 0), "a missing file");
     check(!crispembed_diacritizer_open(nullptr, 1, nullptr, 0), "no path");
@@ -282,4 +283,8 @@ int main() {
     existing_marks();
     if (failures == 0) std::puts("ok");
     return failures == 0 ? 0 : 1;
+}
+
+int main() {
+    core_util::clean_exit(crispembed_test_main());
 }

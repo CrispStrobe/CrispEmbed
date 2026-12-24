@@ -177,6 +177,7 @@ def main() -> None:
     p.add_argument("--epochs", type=int, default=30)
     p.add_argument("--minutes", type=float, default=1e9, help="stop after this time and keep the best epoch")
     p.add_argument("--width", type=int, default=384, help="a multiple of 32 can be stored as q8_0")
+    p.add_argument("--smaller", default="", help="also write these types: f16, q8_0, with commas. Works after the training too")
     p.add_argument("--dropout", type=float, default=0.3)
     p.add_argument("--rate", type=float, default=2e-3)
     p.add_argument("--letters", type=int, default=8192, help="in a batch")
@@ -198,6 +199,7 @@ def main() -> None:
     curve = lambda s: min((s + 1) / (0.05 * steps), 0.5 + 0.5 * math.cos(math.pi * s / steps)) + 0.01  # noqa: E731
     schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, curve)
     print("labels", [len(x) for x in train.labels], "weights", sum(p.numel() for p in model.parameters()), "steps", steps, flush=True)
+    name = "Biblical Hebrew points" if texts == ["bible"] else "Older Hebrew points"
     start, best, log = time.time(), -1.0, []
     stored = Path(a.out + ".state")
     if stored.exists():
@@ -231,7 +233,7 @@ def main() -> None:
         print(json.dumps(log[-1]), f"{time.time() - start:.0f} s", flush=True)
         if right > best:
             best = right
-            write(average, train.labels, a.out, "f32", sources[0], "Biblical Hebrew points" if texts == ["bible"] else "Older Hebrew points")
+            write(average, train.labels, a.out, "f32", sources[0], name)
             torch.save({"model": average.state_dict(), "labels": train.labels, "width": a.width}, a.out + ".pt")
         state = {"steps": steps, "parts": [x.state_dict() for x in (model, average, optimizer, schedule)],
                  "rng": rng.getstate(), "torch": torch.get_rng_state(), "best": best, "log": log}  # fmt: skip
@@ -239,7 +241,11 @@ def main() -> None:
         Path(str(stored) + ".new").replace(stored)
         if time.time() - start > a.minutes * 60:
             break
-    card = {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items() if k not in ("panels", "out", "threads")}
+    kept = torch.load(a.out + ".pt", weights_only=False)
+    average.load_state_dict(kept["model"])
+    for kind in filter(None, a.smaller.split(",")):
+        write(average, kept["labels"], f"{a.out.removesuffix('.gguf')}-{kind}.gguf", kind, sources[0], name)
+    card = {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items() if k not in ("panels", "out", "threads", "smaller")}
     card |= {"train_sha256": {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sources}, "gguf_sha256": hashlib.sha256(Path(a.out).read_bytes()).hexdigest()}
     Path(a.out + ".json").write_text(json.dumps(card | {"best_dev_words_right": round(best, 2), "epochs_run": log}, indent=2) + "\n")
 

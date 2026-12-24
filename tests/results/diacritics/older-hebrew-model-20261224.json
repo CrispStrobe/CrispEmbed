@@ -1,0 +1,246 @@
+{
+  "what": "DIA-06: trained on the Leningrad Codex and the Mishnah after the Kaufmann manuscript.",
+  "training": {
+    "texts": "bible,mishnah",
+    "epochs": 16,
+    "minutes": 1000000000.0,
+    "width": 384,
+    "dropout": 0.3,
+    "rate": 0.002,
+    "letters": 6144,
+    "seed": 1,
+    "train_sha256": {
+      "hebrew-bible-train.txt": "5e242a929fe53c47b770e1900bb893fae3d6b9953bdecb6ed3f712262d36f4d2",
+      "hebrew-mishnah-train.txt": "717328614d3029b73af120b46f1bce4f473409c74de6894926eb807c26ef46ed"
+    },
+    "gguf_sha256": "a447a3d4a98f8adc7e4d65421eb99c380c407658a60e03c219168f41acc851c5",
+    "best_dev_words_right": 79.45,
+    "epochs_run": [
+      {
+        "epoch": 1,
+        "loss": 1.2181,
+        "dev_words_right": 60.81,
+        "bible": 60.24,
+        "mishnah": 61.37
+      },
+      {
+        "epoch": 2,
+        "loss": 0.4822,
+        "dev_words_right": 68.07,
+        "bible": 66.75,
+        "mishnah": 69.38
+      },
+      {
+        "epoch": 3,
+        "loss": 0.3876,
+        "dev_words_right": 72.95,
+        "bible": 70.71,
+        "mishnah": 75.18
+      },
+      {
+        "epoch": 4,
+        "loss": 0.3347,
+        "dev_words_right": 75.3,
+        "bible": 72.26,
+        "mishnah": 78.34
+      },
+      {
+        "epoch": 5,
+        "loss": 0.2999,
+        "dev_words_right": 76.32,
+        "bible": 73.09,
+        "mishnah": 79.55
+      },
+      {
+        "epoch": 6,
+        "loss": 0.2716,
+        "dev_words_right": 76.8,
+        "bible": 73.93,
+        "mishnah": 79.67
+      },
+      {
+        "epoch": 7,
+        "loss": 0.2481,
+        "dev_words_right": 77.47,
+        "bible": 74.46,
+        "mishnah": 80.49
+      },
+      {
+        "epoch": 8,
+        "loss": 0.2293,
+        "dev_words_right": 78.03,
+        "bible": 74.69,
+        "mishnah": 81.37
+      },
+      {
+        "epoch": 9,
+        "loss": 0.2111,
+        "dev_words_right": 78.49,
+        "bible": 74.86,
+        "mishnah": 82.12
+      },
+      {
+        "epoch": 10,
+        "loss": 0.1949,
+        "dev_words_right": 78.55,
+        "bible": 75.03,
+        "mishnah": 82.08
+      },
+      {
+        "epoch": 11,
+        "loss": 0.1822,
+        "dev_words_right": 79.08,
+        "bible": 75.18,
+        "mishnah": 82.97
+      },
+      {
+        "epoch": 12,
+        "loss": 0.1704,
+        "dev_words_right": 79.25,
+        "bible": 75.25,
+        "mishnah": 83.25
+      },
+      {
+        "epoch": 13,
+        "loss": 0.1626,
+        "dev_words_right": 79.27,
+        "bible": 75.47,
+        "mishnah": 83.08
+      },
+      {
+        "epoch": 14,
+        "loss": 0.157,
+        "dev_words_right": 79.31,
+        "bible": 75.52,
+        "mishnah": 83.1
+      },
+      {
+        "epoch": 15,
+        "loss": 0.153,
+        "dev_words_right": 79.36,
+        "bible": 75.55,
+        "mishnah": 83.17
+      },
+      {
+        "epoch": 16,
+        "loss": 0.1521,
+        "dev_words_right": 79.45,
+        "bible": 75.63,
+        "mishnah": 83.27
+      }
+    ]
+  },
+  "panels": {
+    "hebrew-bible-test": {
+      "engine:older": {
+        "model_sha256": "a447a3d4a98f8adc7e4d65421eb99c380c407658a60e03c219168f41acc851c5",
+        "words": 22779,
+        "words_right": 70.52,
+        "words_right_without_endings": 71.57,
+        "marks_wrong": 13.16,
+        "lines_not_comparable": 0,
+        "unknown": 14.76,
+        "unknown_right": 33.51,
+        "possible": 78.85,
+        "seconds": 47.2
+      },
+      "known+older": {
+        "model_sha256": "a447a3d4a98f8adc7e4d65421eb99c380c407658a60e03c219168f41acc851c5",
+        "words": 22779,
+        "words_right": 70.26,
+        "words_right_without_endings": 70.74,
+        "marks_wrong": 13.34,
+        "lines_not_comparable": 0,
+        "unknown": 14.76,
+        "unknown_right": 33.51,
+        "possible": 78.85,
+        "seconds": 47.2
+      },
+      "engine:older-f16": {
+        "model_sha256": "03d3bcf416b0c71ce0074ba592e6114cb447aa74d7f4e2f71745da3df94825dd",
+        "words": 22779,
+        "words_right": 70.53,
+        "words_right_without_endings": 71.57,
+        "marks_wrong": 13.16,
+        "lines_not_comparable": 0,
+        "unknown": 14.76,
+        "unknown_right": 33.51,
+        "possible": 78.85,
+        "seconds": 47.8
+      },
+      "engine:older-q8_0": {
+        "model_sha256": "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b",
+        "words": 22779,
+        "words_right": 70.53,
+        "words_right_without_endings": 71.57,
+        "marks_wrong": 13.17,
+        "lines_not_comparable": 0,
+        "unknown": 14.76,
+        "unknown_right": 33.57,
+        "possible": 78.85,
+        "seconds": 47.7
+      }
+    },
+    "hebrew-mishnah-test": {
+      "engine:older": {
+        "model_sha256": "a447a3d4a98f8adc7e4d65421eb99c380c407658a60e03c219168f41acc851c5",
+        "words": 14085,
+        "words_right": 80.66,
+        "words_right_without_endings": 81.36,
+        "marks_wrong": 7.64,
+        "lines_not_comparable": 0,
+        "unknown": 13.48,
+        "unknown_right": 51.45,
+        "possible": 82.63,
+        "seconds": 31.1
+      },
+      "known+older": {
+        "model_sha256": "a447a3d4a98f8adc7e4d65421eb99c380c407658a60e03c219168f41acc851c5",
+        "words": 14085,
+        "words_right": 80.67,
+        "words_right_without_endings": 81.02,
+        "marks_wrong": 7.85,
+        "lines_not_comparable": 0,
+        "unknown": 13.48,
+        "unknown_right": 51.45,
+        "possible": 82.63,
+        "seconds": 33.6
+      },
+      "engine:older-f16": {
+        "model_sha256": "03d3bcf416b0c71ce0074ba592e6114cb447aa74d7f4e2f71745da3df94825dd",
+        "words": 14085,
+        "words_right": 80.66,
+        "words_right_without_endings": 81.36,
+        "marks_wrong": 7.64,
+        "lines_not_comparable": 0,
+        "unknown": 13.48,
+        "unknown_right": 51.45,
+        "possible": 82.63,
+        "seconds": 33.2
+      },
+      "engine:older-q8_0": {
+        "model_sha256": "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b",
+        "words": 14085,
+        "words_right": 80.66,
+        "words_right_without_endings": 81.36,
+        "marks_wrong": 7.64,
+        "lines_not_comparable": 0,
+        "unknown": 13.48,
+        "unknown_right": 51.45,
+        "possible": 82.63,
+        "seconds": 34.7
+      }
+    }
+  },
+  "crispfolio": {
+    "what": "With the texts, by CrispFolio: folio_tools/tool/marks.dart, commit e0e5c34. The model decides words whose best reading has a share below 0.9, where it is surer. Chosen on the books for tuning, then measured once on the test books.",
+    "words": 22950,
+    "texts_alone": 71.99,
+    "with_model": 76.02,
+    "tuning_books": {
+      "texts_alone": 78.15,
+      "model_always": 78.62,
+      "model_where_surer": 81.06
+    }
+  }
+}
