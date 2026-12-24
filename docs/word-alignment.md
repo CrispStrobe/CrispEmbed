@@ -39,8 +39,8 @@ out. `--align-layer` picks another one.
 
 You can also align with a multilingual WordPiece or SentencePiece encoder you
 already have as a GGUF. It then uses SimAlign on layer 8 unless you say
-otherwise, and stops the forward pass there. MPNet, byte-level BPE and decoder
-models are refused.
+otherwise, and stops the forward pass there. Byte-level BPE and decoder models are
+refused.
 
 ## Input
 
@@ -82,7 +82,7 @@ for link in links {
 | Option | Applies to | Default | Meaning |
 |---|---|---|---|
 | `method` | | from the GGUF, else SimAlign | `awesome` or `simalign` |
-| `layer` | both | from the GGUF, else 8 | Hidden state to align on; 0 is the embedding layer |
+| `layer` | both | from the GGUF, else 8 or the last layer | Hidden state to align on; 0 is the embedding layer |
 | `extraction` | awesome-align | `softmax` | `softmax` or `entmax15` |
 | `softmax_threshold` | awesome-align, softmax | 0.001 | Minimum probability in both directions |
 | `matching` | SimAlign | `itermax` | See below |
@@ -95,7 +95,7 @@ one-to-one assignment). `fwd` and `rev` take the best match per source or target
 word.
 
 `score` is 0 to 1. For awesome-align it is the link probability, for SimAlign
-`(cosine + 1) / 2`; do not compare one with the other. The original SimAlign
+`(cosine + 1) / 2`, reduced by `distortion` if you set it; do not compare one with the other. The original SimAlign
 returns no scores.
 
 `CRISPEMBED_WORD_ALIGN=0` disables word alignment on every surface.

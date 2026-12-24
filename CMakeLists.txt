@@ -902,6 +902,12 @@ target_include_directories(test-bert-norm PRIVATE src)
 add_executable(test-word-align tests/test_word_align.cpp src/word_align.cpp)
 target_include_directories(test-word-align PRIVATE src tests)
 
+# Tiny random encoders: the dense and the per-token path have to agree, with the
+# model's own special tokens (MPNet relative positions, RoPE).
+add_executable(test-encoder-inputs tests/test_encoder_inputs.cpp)
+target_include_directories(test-encoder-inputs PRIVATE src)
+target_link_libraries(test-encoder-inputs PRIVATE crispembed)
+
 # Hermetic: position-table truncation limit and the RoBERTa cross-encoder pair
 # layout (<s> a </s></s> b </s>) — the 512-token abort and reranker score fixes.
 add_executable(test-pair-truncation tests/test_pair_truncation.cpp src/tokenizer.cpp src/tokenizer_spm.cpp)

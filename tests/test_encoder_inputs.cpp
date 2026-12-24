@@ -1,0 +1,228 @@
+// SPDX-License-Identifier: MIT
+//
+// Every way through a BERT-style encoder has to fill the same graph inputs and
+// wrap the text in the model's own special tokens. Tiny random models with
+// known vocabularies show both without published weights:
+//
+//   MPNet  relative position bias; </s> and [UNK] away from BERT's 102 and 100,
+//          named as the converters for Ollama and llama.cpp do
+//   RoPE   no position table, so the embedding layer needs no positions
+//
+// The mean of the raw token vectors must be the pooled embedding: the two come
+// from different paths (run_encoder_raw and encode_tokens).
+#include "core/clean_exit.h"
+#include "crispembed.h"
+#include "ggml-cpu.h"
+#include "ggml.h"
+#include "gguf.h"
+
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <limits>
+#include <random>
+#include <string>
+#include <vector>
+
+namespace {
+
+constexpr int width = 16, heads = 2, buckets = 32, positions = 40, inner = 24;
+const char * const path = "test-encoder-inputs.gguf";
+int failures = 0;
+
+void check(bool ok, const std::string & what) {
+    if (ok) return;
+    std::fprintf(stderr, "FAIL: %s\n", what.c_str());
+    ++failures;
+}
+
+struct options {
+    bool rope = false;
+    bool vocabulary = true;
+    const char * separator = "tokenizer.ggml.separator_token_id";
+    bool names_unknown = false;
+    float bias_scale = 4.0f;
+    float first_weight = 0.0f; // of the output projection; NaN makes a broken model
+};
+
+void write_model(const options & o) {
+    std::vector<std::string> words = { "<s>", "<pad>", "</s>", "red", "green", "blue", "house" };
+    while (words.size() < 104) words.push_back("[unused" + std::to_string(words.size()) + "]");
+    words.push_back("[UNK]");
+    std::vector<const char *> tokens;
+    for (const auto & w : words) tokens.push_back(w.c_str());
+
+    ggml_context * ctx = ggml_init({ 1 << 20, nullptr, false });
+    gguf_context * g = gguf_init_empty();
+    std::mt19937 random(7);
+    const auto add = [&](const std::string & name, int64_t ne0, int64_t ne1, float scale, float offset = 0.0f) {
+        ggml_tensor * t =
+            ne1 ? ggml_new_tensor_2d(ctx, GGML_TYPE_F32, ne0, ne1) : ggml_new_tensor_1d(ctx, GGML_TYPE_F32, ne0);
+        ggml_set_name(t, name.c_str());
+        auto * data = static_cast<float *>(t->data);
+        // Not std::normal_distribution, whose numbers depend on the library.
+        for (int64_t i = 0; i < ggml_nelements(t); ++i)
+            data[i] = offset + scale * (float)((double)random() / 4294967295.0 * 2.0 - 1.0);
+        gguf_add_tensor(g, t);
+        return data;
+    };
+    gguf_set_val_str(g, "general.architecture", "bert");
+    gguf_set_val_u32(g, "bert.vocab_size", (uint32_t)words.size());
+    gguf_set_val_u32(g, "bert.embedding_length", width);
+    gguf_set_val_u32(g, "bert.block_count", 2);
+    gguf_set_val_u32(g, "bert.attention.head_count", heads);
+    gguf_set_val_u32(g, "bert.feed_forward_length", inner);
+    gguf_set_val_u32(g, "bert.context_length", positions);
+    gguf_set_val_f32(g, "bert.attention.layer_norm_epsilon", 1e-5f);
+    gguf_set_val_u32(g, "bert.pooling_type", 1); // mean
+    gguf_set_val_u32(g, "bert.position_offset", o.rope ? 0 : 2);
+    if (o.rope) gguf_set_val_f32(g, "bert.rope_theta", 10000.0f);
+    if (o.vocabulary) {
+        gguf_set_arr_str(g, "tokenizer.ggml.tokens", tokens.data(), tokens.size());
+        gguf_set_val_str(g, "tokenizer.ggml.model", "bert");
+        gguf_set_val_u32(g, "tokenizer.ggml.cls_token_id", 0);
+        gguf_set_val_u32(g, o.separator, 2);
+        if (o.names_unknown) gguf_set_val_u32(g, "tokenizer.ggml.unknown_token_id", 104);
+    }
+    add("token_embd.weight", width, (int64_t)words.size(), 1.0f);
+    if (!o.rope) {
+        add("position_embd.weight", width, positions, 0.3f);
+        add("rel_attn_bias.weight", heads, buckets, o.bias_scale);
+    }
+    add("token_embd_norm.weight", width, 0, 0.1f, 1.0f);
+    add("token_embd_norm.bias", width, 0, 0.1f);
+    for (int i = 0; i < 2; ++i) {
+        const std::string blk = "blk." + std::to_string(i) + ".";
+        for (const char * part : { "attn_q", "attn_k", "attn_v", "attn_output" }) {
+            float * data = add(blk + part + ".weight", width, width, 0.6f);
+            if (o.first_weight != 0.0f && i == 0 && !std::strcmp(part, "attn_output")) data[0] = o.first_weight;
+            add(blk + part + ".bias", width, 0, 0.1f);
+        }
+        add(blk + "ffn_up.weight", width, inner, 0.5f);
+        add(blk + "ffn_up.bias", inner, 0, 0.1f);
+        add(blk + "ffn_down.weight", inner, width, 0.5f);
+        add(blk + "ffn_down.bias", width, 0, 0.1f);
+        for (const char * part : { "attn_output_norm", "layer_output_norm" }) {
+            add(blk + part + ".weight", width, 0, 0.1f, 1.0f);
+            add(blk + part + ".bias", width, 0, 0.1f);
+        }
+    }
+    check(gguf_write_to_file(g, path, false), "write the model");
+    gguf_free(g);
+    ggml_free(ctx);
+}
+
+crispembed_context * open(const options & o) {
+    write_model(o);
+    crispembed_context * ctx = crispembed_init(path, 2);
+    std::remove(path);
+    check(ctx != nullptr, "open the model");
+    if (!ctx) core_util::clean_exit(1);
+    return ctx;
+}
+
+std::vector<float> embedding(crispembed_context * ctx, const char * text) {
+    int n = 0;
+    const float * v = crispembed_encode(ctx, text, &n);
+    return v ? std::vector<float>(v, v + n) : std::vector<float>();
+}
+
+float distance(const std::vector<float> & a, const std::vector<float> & b) {
+    if (a.empty() || a.size() != b.size()) return std::numeric_limits<float>::infinity();
+    float largest = 0.0f;
+    for (size_t i = 0; i < a.size(); ++i) {
+        const float d = std::fabs(a[i] - b[i]);
+        if (!(d <= largest)) largest = d; // also takes NaN, which stays
+        if (std::isnan(d)) return std::numeric_limits<float>::infinity();
+    }
+    return largest;
+}
+
+void same_on_both_paths(crispembed_context * ctx, const std::string & label) {
+    for (const char * text : { "red", "red green blue", "the red house house blue green red green blue house" }) {
+        const auto pooled = embedding(ctx, text);
+        // The per-token path has to be right as the first call and after others.
+        for (int round = 0; round < 2; ++round) {
+            int n = 0, dim = 0;
+            const float * rows = crispembed_encode_tokens_raw(ctx, text, &n, &dim);
+            check(rows && dim == width, label + "token vectors");
+            if (!rows) continue;
+            std::vector<float> mean(dim, 0.0f);
+            for (int t = 0; t < n; ++t)
+                for (int d = 0; d < dim; ++d) mean[d] += rows[t * dim + d];
+            float norm = 0.0f;
+            for (float x : mean) norm += x * x;
+            for (float & x : mean) x /= std::sqrt(norm);
+            const float d = distance(mean, pooled);
+            check(d < 1e-5f, label + "mean of the token vectors of '" + text + "' is off by " + std::to_string(d));
+        }
+    }
+}
+
+void word_vectors(crispembed_context * ctx, const std::string & label) {
+    const char * const words[] = { "red", "house" };
+    for (int layer = 0; layer <= 2; ++layer) {
+        const int32_t * ids = nullptr;
+        int n = 0, dim = 0;
+        const float * rows = crispembed_encode_words(ctx, words, 2, layer, &ids, &n, &dim);
+        check(rows && n == 2 && ids[1] == 1,
+              label + "words on layer " + std::to_string(layer) + ": " + crispembed_word_align_error(ctx));
+    }
+    check(crispembed_word_align(ctx, words, 2, words, 2, nullptr, nullptr) >= 2, label + "align a text with itself");
+}
+
+} // namespace
+
+int main() {
+    // The reference has every key; the others must come to the same tokens.
+    options full;
+    full.separator = "tokenizer.ggml.sep_token_id";
+    full.names_unknown = true;
+    crispembed_context * ctx = open(full);
+    same_on_both_paths(ctx, "MPNet: ");
+    word_vectors(ctx, "MPNet: ");
+    const char * const unknown = "red zebra";
+    const auto expected = embedding(ctx, "red blue"), expected_unknown = embedding(ctx, unknown);
+    crispembed_free(ctx);
+
+    options flat = full;
+    flat.bias_scale = 0.0f;
+    ctx = open(flat);
+    check(distance(embedding(ctx, "red blue"), expected) > 1e-3f, "the position bias changes the result");
+    crispembed_free(ctx);
+
+    for (const char * key : { "tokenizer.ggml.separator_token_id", "tokenizer.ggml.seperator_token_id" }) {
+        options o;
+        o.separator = key;
+        ctx = open(o);
+        check(distance(embedding(ctx, "red blue"), expected) < 1e-6f, std::string("end token from ") + key);
+        check(distance(embedding(ctx, unknown), expected_unknown) < 1e-6f, "unknown token from the vocabulary");
+        crispembed_free(ctx);
+    }
+
+    options rope = full;
+    rope.rope = true;
+    ctx = open(rope);
+    same_on_both_paths(ctx, "RoPE: ");
+    word_vectors(ctx, "RoPE: ");
+    crispembed_free(ctx);
+
+    // Alignment has to give an error, not hang or crash.
+    const char * const words[] = { "red", "house" };
+    options broken = rope;
+    broken.first_weight = std::numeric_limits<float>::quiet_NaN();
+    ctx = open(broken);
+    crispembed_word_align_params mwmf = crispembed_word_align_default_params();
+    mwmf.matching = CRISPEMBED_WORD_ALIGN_MWMF;
+    check(crispembed_word_align(ctx, words, 2, words, 2, &mwmf, nullptr) == -1, "NaN is an error");
+    crispembed_free(ctx);
+
+    options bare = rope;
+    bare.vocabulary = false;
+    ctx = open(bare);
+    check(crispembed_word_align(ctx, words, 2, words, 2, nullptr, nullptr) == -1, "no vocabulary is an error");
+    crispembed_free(ctx);
+
+    std::printf("encoder inputs: %d failures\n", failures);
+    core_util::clean_exit(failures ? 1 : 0);
+}

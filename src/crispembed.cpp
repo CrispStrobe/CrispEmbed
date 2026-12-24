@@ -693,8 +693,16 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
         } else {
             // WordPiece / BERT
             int cls_id = u32("tokenizer.ggml.cls_token_id", 101);
-            int sep_id = u32("tokenizer.ggml.sep_token_id", 102);
-            int unk_id = u32("tokenizer.ggml.unknown_token_id", 100);
+            // Files for Ollama name this key separator_token_id, those of llama.cpp
+            // seperator_token_id, and neither has to name the unknown token. MPNet
+            // does not have them at BERT's 102 and 100.
+            int sep_id = u32("tokenizer.ggml.sep_token_id",
+                             u32("tokenizer.ggml.separator_token_id", u32("tokenizer.ggml.seperator_token_id", 102)));
+            int unk_id = u32("tokenizer.ggml.unknown_token_id", -1);
+            if (unk_id < 0) {
+                const auto unk = std::find(vocab.begin(), vocab.end(), "[UNK]");
+                unk_id = unk != vocab.end() ? (int)(unk - vocab.begin()) : 100;
+            }
             int pad_id = u32("tokenizer.ggml.padding_token_id", 0);
             // Detect casing: if vocab contains uppercase letters like "A", it's cased
             bool do_lower_case = true;
@@ -1600,6 +1608,19 @@ static int bucket_seq_len(int T) {
     return T;
 }
 
+// MPNet relative position bias. Fills the "rel_pos_bias" input (F16) if the graph
+// has one. Every path that computes an encoder graph has to call this: without it
+// the attention mask is whatever the buffer held before.
+static void fill_rel_pos_bias(crispembed_context * ctx, ggml_cgraph * gf, int T) {
+    if (!ctx->model.rel_attn_bias) return;
+    ggml_tensor * bias = ggml_graph_get_tensor(gf, "rel_pos_bias");
+    if (!bias) return;
+    const auto values = compute_rel_pos_bias(ctx->model.rel_attn_bias, T, ctx->model.hparams.n_head);
+    std::vector<ggml_fp16_t> half(values.size());
+    for (size_t i = 0; i < values.size(); i++) half[i] = ggml_fp32_to_fp16(values[i]);
+    ggml_backend_tensor_set(bias, half.data(), 0, half.size() * sizeof(ggml_fp16_t));
+}
+
 // ModernBERT sliding-window (local attention) mask. Fills the "swa_mask" input if
 // the graph has one: mask[i][j] = 0 iff |i-j| <= local_attention/2, else -inf (F16).
 // No-op unless the model defines a local window with alternating global layers.
@@ -1691,18 +1712,7 @@ static std::vector<float> encode_tokens(crispembed_context * ctx, const embed_to
         ggml_backend_tensor_set(type_ids, type_data.data(), 0, T * sizeof(int32_t));
     }
 
-    // MPNet relative position bias (precomputed for this sequence length, F16)
-    if (ctx->model.rel_attn_bias) {
-        ggml_tensor * bias_t = ggml_graph_get_tensor(gf, "rel_pos_bias");
-        if (bias_t) {
-            debug_encode_stage("encode_tokens:set-rel-bias", T, 1, 0);
-            auto bias_f32 = compute_rel_pos_bias(ctx->model.rel_attn_bias, T, ctx->model.hparams.n_head);
-            // Convert to F16 for flash attention mask
-            std::vector<ggml_fp16_t> bias_f16(bias_f32.size());
-            for (size_t i = 0; i < bias_f32.size(); i++) bias_f16[i] = ggml_fp32_to_fp16(bias_f32[i]);
-            ggml_backend_tensor_set(bias_t, bias_f16.data(), 0, bias_f16.size() * sizeof(ggml_fp16_t));
-        }
-    }
+    fill_rel_pos_bias(ctx, gf, T);
 
     // DeBERTa: expand position embeddings on CPU using bucket indices
     if (ctx->model.rel_embd) {
@@ -2371,7 +2381,7 @@ static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_
     // pos_ids is only wired into the graph when pos_embd or RoPE is active.
     // DeBERTa models use rel_embd instead, so pos_ids won't be in the graph.
     ggml_tensor * pos_ids = ggml_graph_get_tensor(gf, "pos_ids");
-    if (!pos_ids && (ctx->model.pos_embd || ctx->use_rope)) {
+    if (!pos_ids && (ctx->model.pos_embd || (ctx->use_rope && n_layers != 0))) {
         fprintf(stderr, "crispembed: missing graph tensor 'pos_ids'\n");
         return {};
     }
@@ -2386,6 +2396,8 @@ static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_
         debug_encode_stage("run_encoder_raw:set-type", T, 1, mode);
         ggml_backend_tensor_set(type_ids, type_data.data(), 0, T * sizeof(int32_t));
     }
+
+    fill_rel_pos_bias(ctx, gf, T);
 
     // DeBERTa: expand position embeddings on CPU using bucket indices
     if (ctx->model.rel_embd) {
@@ -3788,6 +3800,11 @@ static bool encode_words(crispembed_context * ctx, const char * const * words, i
         ctx->last_word_align_error = "encoder forward failed";
         return false;
     }
+    // The link extraction relies on ordered numbers and would not end on NaN.
+    if (!std::all_of(out.hidden.begin(), out.hidden.end(), [](float x) { return std::isfinite(x); })) {
+        ctx->last_word_align_error = "the encoder returned values that are not finite";
+        return false;
+    }
     const size_t dim = ctx->model.hparams.n_embd;
     if (bos) out.hidden.erase(out.hidden.begin(), out.hidden.begin() + dim);
     out.hidden.resize(out.word_ids.size() * dim);
@@ -3801,10 +3818,12 @@ static int resolve_align_layer(crispembed_context * ctx, int layer) {
         ctx->last_word_align_error = "disabled by CRISPEMBED_WORD_ALIGN=0";
         return -1;
     }
-    // MPNet's relative-position input is only filled on the dense path.
-    if (ctx->is_decoder || ctx->is_lfm2 || ctx->ultrabert_ctx || ctx->decision_ctx || ctx->use_bpe ||
-        ctx->model.rel_attn_bias) {
+    if (ctx->is_decoder || ctx->is_lfm2 || ctx->ultrabert_ctx || ctx->decision_ctx || ctx->use_bpe) {
         ctx->last_word_align_error = "word alignment needs a WordPiece or SentencePiece encoder (BERT / XLM-R family)";
+        return -1;
+    }
+    if (ctx->special_ids.size() < 2) {
+        ctx->last_word_align_error = "the model file has no vocabulary";
         return -1;
     }
     const int n_layer = ctx->model.hparams.n_layer;
@@ -3855,17 +3874,26 @@ extern "C" int crispembed_word_align(crispembed_context * ctx, const char * cons
     const int layer = resolve_align_layer(ctx, p.layer);
     if (layer < 0) return -1;
 
-    word_hidden src, tgt;
-    if (!encode_words(ctx, src_words, n_src, layer, src) || !encode_words(ctx, tgt_words, n_tgt, layer, tgt)) return -1;
-    const int dim = ctx->model.hparams.n_embd;
-    const std::vector<word_align::link> links =
-        p.method == CRISPEMBED_WORD_ALIGN_AWESOME
-            ? word_align::awesome(src.view(dim), tgt.view(dim), (word_align::extraction)p.extraction,
-                                  p.softmax_threshold)
-            : word_align::simalign(src.view(dim), tgt.view(dim), (word_align::matching)p.matching, p.average_words != 0,
-                                   p.distortion);
-    ctx->last_word_links.reserve(links.size());
-    for (const auto & l : links) ctx->last_word_links.push_back({ l.src, l.tgt, l.score });
+    try {
+        word_hidden src, tgt;
+        if (!encode_words(ctx, src_words, n_src, layer, src) || !encode_words(ctx, tgt_words, n_tgt, layer, tgt))
+            return -1;
+        const int dim = ctx->model.hparams.n_embd;
+        const std::vector<word_align::link> links =
+            p.method == CRISPEMBED_WORD_ALIGN_AWESOME
+                ? word_align::awesome(src.view(dim), tgt.view(dim), (word_align::extraction)p.extraction,
+                                      p.softmax_threshold)
+                : word_align::simalign(src.view(dim), tgt.view(dim), (word_align::matching)p.matching,
+                                       p.average_words != 0, p.distortion);
+        ctx->last_word_links.reserve(links.size());
+        for (const auto & l : links) ctx->last_word_links.push_back({ l.src, l.tgt, l.score });
+    } catch (const std::bad_alloc &) {
+        // The similarity matrices grow with the product of both lengths, and some
+        // models take 8,192 subwords per side.
+        ctx->last_word_links.clear();
+        ctx->last_word_align_error = "not enough memory for texts of this length";
+        return -1;
+    }
     if (out_links) *out_links = ctx->last_word_links.data();
     return (int)ctx->last_word_links.size();
 }

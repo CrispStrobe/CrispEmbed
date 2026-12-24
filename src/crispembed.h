@@ -476,7 +476,7 @@ enum {
 
 typedef struct crispembed_word_align_params {
     int method;              // CRISPEMBED_WORD_ALIGN_AUTO / _AWESOME / _SIMALIGN
-    int layer;               // hidden state to align on; -1 = the GGUF's layer, else 8 (0 = embeddings)
+    int layer;               // hidden state to align on; -1 = the GGUF's layer, else 8 or the last (0 = embeddings)
     int extraction;          // awesome: _SOFTMAX (default) or _ENTMAX15
     float softmax_threshold; // awesome + softmax: minimum probability in both directions, default 0.001
     int matching;            // simalign: _INTER / _ITERMAX (default) / _MWMF / _FWD / _REV
@@ -487,7 +487,7 @@ typedef struct crispembed_word_align_params {
 typedef struct crispembed_word_link {
     int32_t src; // index into src_words
     int32_t tgt; // index into tgt_words
-    float score; // 0..1; awesome: link probability, simalign: (cosine + 1) / 2
+    float score; // 0..1; awesome: link probability, simalign: (cosine + 1) / 2, times the distortion penalty
 } crispembed_word_link;
 
 CRISPEMBED_API crispembed_word_align_params crispembed_word_align_default_params(void);

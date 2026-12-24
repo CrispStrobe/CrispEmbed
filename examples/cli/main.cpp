@@ -119,7 +119,7 @@ static void print_usage(const char * prog) {
                     "                   prints i-j links (Pharaoh format), or scored links with --json\n");
     fprintf(stderr, "  --align-method M awesome or simalign (default: what the model was converted for)\n");
     fprintf(stderr, "  --align-matching M  simalign: inter, itermax (default), mwmf, fwd or rev\n");
-    fprintf(stderr, "  --align-layer N  hidden state to align on (default: the model's, else 8)\n");
+    fprintf(stderr, "  --align-layer N  hidden state to align on (default: the model's, else 8 or the last)\n");
     fprintf(stderr, "  --tokens-raw     encode unnormalized per-token encoder features\n");
     fprintf(stderr, "  --decide JSON    typed choices/scores/booleans: {state,questions,workflow?}\n");
     fprintf(stderr, "  --systemone JSON full joint-schema request: {model,state,questions,id?}\n");
@@ -444,7 +444,13 @@ static int cli_main(int argc, char ** argv) {
             }
             align_params.matching = (int)(it - std::begin(names));
         } else if (strcmp(argv[i], "--align-layer") == 0 && i + 1 < argc) {
-            align_params.layer = atoi(argv[++i]);
+            char * end = nullptr;
+            const long layer = std::strtol(argv[++i], &end, 10);
+            if (end == argv[i] || *end || layer < 0 || layer > 1000) {
+                fprintf(stderr, "error: --align-layer must be a number from 0\n");
+                return 1;
+            }
+            align_params.layer = (int)layer;
         } else if (strcmp(argv[i], "--tokens-raw") == 0) {
             tokens_raw_mode = true;
         } else if (strcmp(argv[i], "--systemone") == 0 && i + 1 < argc) {

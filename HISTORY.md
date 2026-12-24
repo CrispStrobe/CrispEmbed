@@ -1,3 +1,32 @@
+## MPNet embeddings corrected — 24 December 2026
+
+Two faults, both also in v0.17.21. The published GGUF files are right and need no
+new conversion.
+
+- MPNet texts ended with token 102 instead of `</s>` (2), and unknown characters
+  became token 100 instead of `[UNK]` (104). The converter writes
+  `separator_token_id`, the runtime only read `sep_token_id` and fell back to the
+  ids of BERT. This changed every MPNet embedding, short texts most.
+- `encode_tokens` and everything else on `run_encoder_raw` never filled MPNet's
+  relative position bias. Token vectors were random or NaN.
+
+Cosine to Transformers 5.27 on five texts, before and after:
+
+| | Embedding | Worst token vector |
+|---|---|---|
+| `all-mpnet-base-v2`, published Q8_0 | 0.192 to 0.9995, now 0.99964 to 0.99979 | NaN, now 0.9987 |
+| `multi-qa-mpnet-base-dot-v1`, F32 | 0.469 to 0.9998, now 1.000000 | NaN, now 0.999999 |
+
+The lowest value is the text "hi". **Stored MPNet vectors have to be computed
+again.** Embeddings and token vectors of mBERT, XLM-R, MiniLM and an
+awesome-align model are bit-identical to before. `test-encoder-inputs` compares
+both paths on tiny random models in CI.
+
+Word alignment now takes MPNet and got these corrections: `--word-align` lost the
+embedding norm of NomicBERT models (largest error 3.9 in the embedding output,
+now 4.8e-7), layer 0 failed on RoPE encoders, values that are not finite made
+`mwmf` run forever, and a file without a vocabulary crashed.
+
 ## Word alignment: awesome-align and SimAlign — 24 December 2026
 
 Native ports of awesome-align (`5f150d45`, BSD-3-Clause) and SimAlign

@@ -44,7 +44,7 @@ pub enum WordAlignMatching {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct WordAlignOptions {
     pub method: WordAlignMethod,
-    /// Hidden state to align on; `None` = the GGUF's layer, else 8.
+    /// Hidden state to align on; `None` = the GGUF's layer, else 8 or the last.
     pub layer: Option<u32>,
     /// awesome-align only.
     pub extraction: WordAlignExtraction,
@@ -92,7 +92,8 @@ impl WordAlignOptions {
 pub struct WordLink {
     pub src: usize,
     pub tgt: usize,
-    /// 0 to 1. awesome-align: link probability; SimAlign: `(cosine + 1) / 2`.
+    /// 0 to 1. awesome-align: link probability; SimAlign: `(cosine + 1) / 2`,
+    /// times the distortion penalty.
     pub score: f32,
 }
 

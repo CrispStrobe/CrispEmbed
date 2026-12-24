@@ -407,7 +407,8 @@ def main():
     if args.word_align:
         # Alignment reads hidden states only. Heads must go: a pooler missing from
         # the checkpoint would otherwise be written with random weights.
-        sd = {k: v for k, v in sd.items() if k.startswith(("embeddings.", "encoder."))}
+        heads = ("pooler.", "classifier.", "cls.", "lm_head.", "sparse_linear.", "colbert_linear.")
+        sd = {k: v for k, v in sd.items() if not k.startswith(heads)}
 
     print(f"Config: hidden={config.hidden_size} layers={config.num_hidden_layers} "
           f"heads={config.num_attention_heads} intermediate={config.intermediate_size} "
@@ -587,6 +588,8 @@ def main():
     # (0/20 HF token-id parity: SPM routing wrapped with bos=0/eos=2 instead
     # of [CLS]/[SEP] and emitted the literal "▁" vocab token for every space).
     if tj_model_type == "BPE":
+        if args.word_align:
+            parser.error("--word-align needs a WordPiece or SentencePiece tokenizer, this model has BPE")
         is_sentencepiece = False
         print("  tokenizer.json declares model.type=BPE (overrides the vocab-size heuristic)")
     elif tj_model_type == "WordPiece":
@@ -638,11 +641,8 @@ def main():
         # Method 2: from tokenizer.json Unigram vocab (HF fast tokenizer)
         if not scores_loaded:
             try:
-                tok_json_path = _resolve_file(args.model, "tokenizer.json")
-                if tok_json_path is None:
+                if not tok_json:
                     raise FileNotFoundError("tokenizer.json not found")
-                with open(tok_json_path, encoding="utf-8") as f:
-                    tok_json = json.load(f)
                 tj_vocab = tok_json.get("model", {}).get("vocab", [])
                 if tj_vocab and isinstance(tj_vocab[0], list) and len(tj_vocab[0]) == 2:
                     scores = [0.0] * config.vocab_size
@@ -678,6 +678,10 @@ def main():
             writer.add_string("tokenizer.ggml.model", "bert")
             writer.add_uint32("tokenizer.ggml.cls_token_id", tokenizer.cls_token_id if tokenizer.cls_token_id is not None else 101)
             writer.add_uint32("tokenizer.ggml.separator_token_id", tokenizer.sep_token_id if tokenizer.sep_token_id is not None else 102)
+            # The runtime of this repository reads sep_token_id up to 0.17.21.
+            writer.add_uint32("tokenizer.ggml.sep_token_id", tokenizer.sep_token_id if tokenizer.sep_token_id is not None else 102)
+            writer.add_uint32("tokenizer.ggml.unknown_token_id", tokenizer.unk_token_id if tokenizer.unk_token_id is not None else 100)
+            writer.add_uint32("tokenizer.ggml.padding_token_id", tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 0)
             writer.add_bool("tokenizer.ggml.add_bos_token", True)
             writer.add_bool("tokenizer.ggml.add_eos_token", True)
             # Token types for WordPiece

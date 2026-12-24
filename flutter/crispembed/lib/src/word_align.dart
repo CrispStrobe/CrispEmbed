@@ -28,7 +28,8 @@ class WordLink {
   final int src;
   final int tgt;
 
-  /// 0 to 1: link probability (awesome-align) or `(cosine + 1) / 2` (SimAlign).
+  /// 0 to 1: link probability (awesome-align) or `(cosine + 1) / 2` times
+  /// the distortion penalty (SimAlign).
   final double score;
   const WordLink(this.src, this.tgt, this.score);
 

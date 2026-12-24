@@ -316,10 +316,12 @@ awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
 
 - Publish `awesome-align-with-co` as Q8_0 and F16 (BSD-3-Clause) and add registry
   aliases with their hashes.
-- `encode_tokens` never fills MPNet's relative-position input
-  (`rel_pos_bias` in `run_encoder_raw`), so its per-token output looks undefined (found by reading the code).
-  Compare with Transformers, fix it, then allow MPNet in `crispembed_word_align`.
 - Run word alignment on a GPU backend; only CPU was tested.
+- Texts past 510 subwords per side get no links after the limit. Align long
+  paragraphs in overlapping parts if a consumer needs it.
+- Vectors that applications stored with `all-mpnet-base-v2` before the MPNet fix
+  ([record](HISTORY.md)) do not match new ones and have to be computed again. Say
+  so in the notes of the release that contains the fix.
 
 ## MoGe-3 native geometry runtime — 20 November 2026
 
