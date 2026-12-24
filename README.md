@@ -377,6 +377,11 @@ archive never shipped, so `crispembed-server` died in the dynamic loader with
 | `crispembed-linux-x86_64-cuda.tar.gz` | small | NVIDIA driver **and** the CUDA 12.x toolkit runtime (`libcudart`, `libcublas`) |
 | `crispembed-linux-x86_64-cuda-bundled.tar.gz` | large | NVIDIA driver only (`libcuda.so.1`) |
 
+From v0.17.22 there is also `crispembed-linux-x86_64-vulkan.tar.gz` (glibc ≥ 2.35 and the
+system Vulkan loader) and `crispembed-cuda-backend-<platform>`, a CUDA 13 module that adds
+CUDA to the CPU or Vulkan build of the same release through `CRISPEMBED_BACKEND_PATH`.
+It needs an NVIDIA driver R580 or newer.
+
 The slim archive is the original and keeps its name so existing pins stay
 valid — but note its requirement is the **toolkit**, not merely a driver. A
 driver alone provides `libcuda.so.1`; `libcudart`/`libcublas` come from the

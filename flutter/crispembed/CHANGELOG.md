@@ -1,10 +1,15 @@
 ## Unreleased
 
-- Add `CrispDocSplit`, `CrispOcrOrchestrator.setDocSplit`/`documents`/`resetPages`
-  and `CrispMarker.splitDocuments`: split a page stack into documents. Needs a
-  native library newer than 0.17.21.
 - Add `CrispEmbed.alignWords`: awesome-align and SimAlign word alignment. Needs
-  a native library newer than 0.17.21.
+  a native library newer than 0.17.22.
+
+## 0.17.22
+
+- Add `CrispDocSplit`, `CrispOcrOrchestrator.setDocSplit`/`documents`/`resetPages`
+  and `CrispMarker.splitDocuments`: split a page stack into documents. Needs the
+  0.17.22 native library.
+- Native library update: ggml 1.0, corrected OCR defaults and load-time licence
+  checks for PosFormer and Transcoda. See the 0.17.22 release notes.
 
 ## 0.17.21
 
