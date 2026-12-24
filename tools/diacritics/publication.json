@@ -1,0 +1,55 @@
+{
+  "nakdimon": {
+    "repo": "cstr/nakdimon-GGUF",
+    "card": "hf_readmes/nakdimon-GGUF.md",
+    "sources": {
+      "Nakdimon.onnx": [
+        "https://raw.githubusercontent.com/elazarg/nakdimon/66ec5b615b448f442565bf8b13320ae8565f9c4b/packages/nakdimon/src/nakdimon/data/Nakdimon.onnx",
+        "8e5a1c6793319ba2624995e9317b638f4b0a95d6caf334df64c1881de20081f5"
+      ],
+      "Nakdimon.onnx.json": [
+        "https://raw.githubusercontent.com/elazarg/nakdimon/66ec5b615b448f442565bf8b13320ae8565f9c4b/packages/nakdimon/src/nakdimon/data/Nakdimon.onnx.json",
+        "0b9691e6d708df1e60e853b5ee213fe4debca2ce6b597212c7588fc8147daa1d"
+      ],
+      "hebrew.json": [
+        "https://raw.githubusercontent.com/elazarg/nakdimon/66ec5b615b448f442565bf8b13320ae8565f9c4b/packages/nakdimon/src/nakdimon/data/hebrew.json",
+        "f305bdeb03d7d0e85d46e52e7b11e09f672afe1f7996ff33202aebc79a242e0b"
+      ],
+      "LICENSE": [
+        "https://raw.githubusercontent.com/elazarg/nakdimon/66ec5b615b448f442565bf8b13320ae8565f9c4b/LICENSE",
+        "c1003f4bcecf823d0604dc4454119a8235fda0d7560e25cde445862253477985"
+      ]
+    },
+    "model": "Nakdimon.onnx",
+    "config": "hebrew.json",
+    "files": {
+      "nakdimon-f32.gguf": "990f5c9da15fbf82c7a6357e63fda5b58c7e3de82da1569abc1aa8338b0c9dda",
+      "nakdimon-f16.gguf": "1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef"
+    }
+  },
+  "ichkil": {
+    "repo": "cstr/ichkil-GGUF",
+    "card": "hf_readmes/ichkil-GGUF.md",
+    "sources": {
+      "model.onnx": [
+        "https://huggingface.co/ichkil/ichkil/resolve/ff8783fff6f6986929d8986983279d2f307d7bed/model.onnx",
+        "9779e1aca89cebc77a9b92037b7d700c422cdf6c3774d4883f4652f641f3f705"
+      ],
+      "config.json": [
+        "https://huggingface.co/ichkil/ichkil/resolve/ff8783fff6f6986929d8986983279d2f307d7bed/config.json",
+        "3d2621240e612d86cc483edeb84340f681b626b52eb992435e61b43e2b26731d"
+      ],
+      "LICENSE": [
+        "https://raw.githubusercontent.com/Ichkil/ichkil-python/380cf89465fafa6341ab007532101e299d20bb53/LICENSE",
+        "fb11861d5f487c3630478d3707248bac5ef96968709261f8d123b65a09ce8ccb"
+      ]
+    },
+    "model": "model.onnx",
+    "config": "config.json",
+    "files": {
+      "ichkil-f32.gguf": "fc03e8847ae585b4c8a501fb6d4093aaaad900018182a1f9b36c0f714d572875",
+      "ichkil-f16.gguf": "70f8cc982f999138386b740032f7634bd0ca9bd89a403bac95e220908bce0f9f",
+      "ichkil-q8_0.gguf": "118d92d5eb8dd1d90622181ff22b01d4407fc6c9ba0fa326a74c6a80ecbd4aac"
+    }
+  }
+}
