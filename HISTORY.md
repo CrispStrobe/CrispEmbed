@@ -1,3 +1,18 @@
+## Word alignment — 24 December 2026
+
+The link rule of awesome-align over encoder hidden states: `align_words`,
+`encode_words` (a sentence given as words, with the word of every token) and
+`set_token_layer` (output of a middle layer, later ones skipped) in C, the CLI,
+Python, Rust and Dart. The converter's `--layers N` cuts a model after layer N, and
+`models/legacy-bin-to-safetensors.py` reads checkpoints from before PyTorch 1.6
+without running their pickle. See the [guide](docs/word-alignment.md).
+
+awesome-align, PhilBerta-WordAlignment and UGARIT/grc-alignment give the token ids and
+links of the PyTorch originals on 102 sentence pairs each at F32; hidden states differ
+by at most 9.5e-5. Sizes and error rates of the quantized files are in the guide. CPU
+only; GPU was not tested. Dense results of a context are bit-identical before and after
+a middle layer was read.
+
 ## PageCleave document splitting — 23 December 2026
 
 Native port of PageCleave 1.0.2 (`4fd2ae48`, Apache-2.0): where each document

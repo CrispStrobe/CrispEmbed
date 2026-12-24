@@ -174,6 +174,16 @@ pub fn reset_model_license_acceptance() {
 }
 
 /// The calling thread's most recent licence load refusal, if any.
+/// Words as C strings, and the pointers to them, which live as long as the first.
+fn c_words<S: AsRef<str>>(words: &[S]) -> Result<(Vec<CString>, Vec<*const c_char>), String> {
+    let owned = words
+        .iter()
+        .map(|w| CString::new(w.as_ref()).map_err(|e| e.to_string()))
+        .collect::<Result<Vec<_>, _>>()?;
+    let pointers = owned.iter().map(|w| w.as_ptr()).collect();
+    Ok((owned, pointers))
+}
+
 fn last_license_refusal() -> Option<String> {
     let ptr = unsafe { crispembed_sys::crispembed_model_license_last_refusal() };
     if ptr.is_null() {
@@ -769,6 +779,88 @@ impl CrispEmbed {
             unsafe { std::slice::from_raw_parts(ids, n as usize) }.to_vec(),
             features,
         ))
+    }
+
+    /// Let the per-token and word calls return the output of this layer (HF
+    /// `hidden_states[layer]`); 0 is the last one. Other results of the model
+    /// do not change. Fails when the model cannot stop there.
+    pub fn set_token_layer(&mut self, layer: i32) -> Result<(), String> {
+        match unsafe { crispembed_sys::crispembed_set_token_layer(self.ctx, layer) } {
+            1 => Ok(()),
+            _ => Err(format!("This model cannot stop after layer {layer}")),
+        }
+    }
+
+    /// Raw hidden states of a sentence given as words: for every token the
+    /// index of its word (-1 for the special tokens) and its vector.
+    pub fn encode_words<S: AsRef<str>>(
+        &mut self,
+        words: &[S],
+    ) -> Result<(Vec<i32>, Vec<Vec<f32>>), String> {
+        let (_owned, pointers) = c_words(words)?;
+        let (mut n, mut dim) = (0, 0);
+        let ptr = unsafe {
+            crispembed_sys::crispembed_encode_words(
+                self.ctx,
+                pointers.as_ptr(),
+                pointers.len() as i32,
+                &mut n,
+                &mut dim,
+            )
+        };
+        let owner = unsafe { crispembed_sys::crispembed_last_token_words(self.ctx) };
+        if ptr.is_null() || owner.is_null() || n <= 0 || dim <= 0 {
+            return Err("Encoding words failed or is unsupported".into());
+        }
+        let features = unsafe { std::slice::from_raw_parts(ptr, n as usize * dim as usize) }
+            .chunks(dim as usize)
+            .map(|row| row.to_vec())
+            .collect();
+        Ok((
+            unsafe { std::slice::from_raw_parts(owner, n as usize) }.to_vec(),
+            features,
+        ))
+    }
+
+    /// Link the words of two sentences by the rule of awesome-align. Returns
+    /// (source index, target index, score) in order. `threshold` 0 means the
+    /// published 0.001. Meant for models trained for it.
+    pub fn align_words<S: AsRef<str>, T: AsRef<str>>(
+        &mut self,
+        source: &[S],
+        target: &[T],
+        threshold: f32,
+    ) -> Result<Vec<(usize, usize, f32)>, String> {
+        if source.is_empty() || target.is_empty() {
+            return Ok(vec![]);
+        }
+        let (_source, source) = c_words(source)?;
+        let (_target, target) = c_words(target)?;
+        let mut n = -1;
+        let mut scores = std::ptr::null();
+        let pairs = unsafe {
+            crispembed_sys::crispembed_align_words(
+                self.ctx,
+                source.as_ptr(),
+                source.len() as i32,
+                target.as_ptr(),
+                target.len() as i32,
+                threshold,
+                &mut n,
+                &mut scores,
+            )
+        };
+        if pairs.is_null() || scores.is_null() || n < 0 {
+            return Err("Word alignment failed or is unsupported".into());
+        }
+        let n = n as usize;
+        let pairs = unsafe { std::slice::from_raw_parts(pairs, n * 2) };
+        let scores = unsafe { std::slice::from_raw_parts(scores, n) };
+        Ok(pairs
+            .chunks(2)
+            .zip(scores)
+            .map(|(p, &score)| (p[0] as usize, p[1] as usize, score))
+            .collect())
     }
 
     pub fn has_masked_lm(&self) -> bool {

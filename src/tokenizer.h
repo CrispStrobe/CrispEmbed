@@ -147,6 +147,15 @@ public:
     embed_tokens encode_pair(const std::string & text_a, const std::string & text_b) const;
     void set_pair_double_sep(bool on) { pair_double_sep_ = on; }
 
+    // The pieces of one word, without <s> and </s>. Unknown characters follow
+    // SentencePiece whatever set_fuse_unk says.
+    std::vector<int> encode_word(const std::string & word) const;
+
+    // Unknown characters the way SentencePiece and HF handle them: one <unk> for
+    // a run of characters. Off, every BYTE of such a character is an <unk> of its
+    // own ("ᾷ" gives three), which is what the shipped embedders have done.
+    void set_fuse_unk(bool on) { fuse_unk_ = on; }
+
     // C2 behavior flags (tokenizer.ggml.add_bos_token / add_eos_token):
     // gate the <s>/</s> wrap in encode(). encode_pair() keeps the canonical
     // cross-encoder layout regardless — separators are structural there.
@@ -154,6 +163,8 @@ public:
         add_bos_ = add_bos;
         add_eos_ = add_eos;
     }
+    bool add_bos() const { return add_bos_; }
+    bool add_eos() const { return add_eos_; }
 
     // Select the segmentation algorithm and space handling.
     //   bpe_merge=false (default): Unigram / Viterbi max-score path — correct
@@ -226,9 +237,12 @@ private:
     bool hf_normalize_ = false;     // HF Precompiled/nmt_nfkc charsmap (opt-in per consumer)
     bool siglip_normalize_ = false; // ...wrapped in SigLIP's Lowercase/Strip sequence
     bool pair_double_sep_ = false;  // encode_pair: </s></s> between segments (XLM-R)
+    bool fuse_unk_ = false;         // one <unk> per run of unknown characters, not per byte
+    float unk_score_ = -100.0f;     // SentencePiece: lowest score in the vocab - 10
 
-    std::vector<int> tokenize_text(const std::string & text) const; // Unigram / Viterbi
-    std::vector<int> tokenize_bpe(const std::string & text) const;  // SentencePiece-BPE merge
+    std::vector<int> tokenize_text(const std::string & text, bool fuse_unk) const; // Unigram / Viterbi
+    std::string mark_spaces(const std::string & text) const;       // normalize, dummy prefix, space -> U+2581
+    std::vector<int> tokenize_bpe(const std::string & text) const; // SentencePiece-BPE merge
 };
 
 // BPE tokenizer for decoder embedding models.

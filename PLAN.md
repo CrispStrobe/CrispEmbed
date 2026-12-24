@@ -2,6 +2,19 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
+## Word alignment — open work, 24 December 2026
+
+The calls and the converter are done ([guide](docs/word-alignment.md), HISTORY). Open:
+
+- Publish Q8_0 and Q4_K files of the three aligners with their licences and source
+  revisions, then add registry entries with SHA pins (`tools/fetch_model_hashes.py`).
+- Run `tests/word_align_parity.py` on Metal, CUDA and Vulkan before claiming GPU support.
+- `CRISPEMBED_SPM_FUSE_UNK`: decide the default. On, unknown characters give the token
+  ids of the original XLM-R tokenizer (132 of 132 texts, 108 without). It changes the
+  embeddings of texts with such characters, so measure the registered XLM-R embedders
+  and rerankers first.
+- Encode many sentence pairs per graph; every sentence is one graph now.
+
 ## OCR work lanes
 
 **22 December 2026.** Claim one ID and one model/precision where a row

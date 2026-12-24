@@ -140,6 +140,16 @@ typedef CrispembedEncodeTokens = Pointer<Float> Function(
     Pointer<CrispembedContext>, Pointer<Utf8>, Pointer<Int32>, Pointer<Int32>);
 typedef CrispembedTokenIdsNative = Pointer<Int32> Function(Pointer<CrispembedContext>);
 typedef CrispembedTokenIds = Pointer<Int32> Function(Pointer<CrispembedContext>);
+typedef CrispembedSetTokenLayerNative = Int32 Function(Pointer<CrispembedContext>, Int32);
+typedef CrispembedSetTokenLayer = int Function(Pointer<CrispembedContext>, int);
+typedef CrispembedEncodeWordsNative = Pointer<Float> Function(
+    Pointer<CrispembedContext>, Pointer<Pointer<Utf8>>, Int32, Pointer<Int32>, Pointer<Int32>);
+typedef CrispembedEncodeWords = Pointer<Float> Function(
+    Pointer<CrispembedContext>, Pointer<Pointer<Utf8>>, int, Pointer<Int32>, Pointer<Int32>);
+typedef CrispembedAlignWordsNative = Pointer<Int32> Function(Pointer<CrispembedContext>, Pointer<Pointer<Utf8>>, Int32,
+    Pointer<Pointer<Utf8>>, Int32, Float, Pointer<Int32>, Pointer<Pointer<Float>>);
+typedef CrispembedAlignWords = Pointer<Int32> Function(Pointer<CrispembedContext>, Pointer<Pointer<Utf8>>, int,
+    Pointer<Pointer<Utf8>>, int, double, Pointer<Int32>, Pointer<Pointer<Float>>);
 typedef CrispembedMaskedLogitsNative = Pointer<Float> Function(
     Pointer<CrispembedContext>, Pointer<Utf8>, Pointer<Int32>, Pointer<Int32>, Pointer<Pointer<Int32>>);
 typedef CrispembedMaskedLogits = Pointer<Float> Function(

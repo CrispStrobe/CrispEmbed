@@ -89,7 +89,13 @@ def main():
                            help="CrispEmbed-native naming")
     parser.add_argument("--allow-shape-mismatch", action="store_true",
                         help="Skip projection shape validation (for experimental heads)")
+    parser.add_argument("--layers", type=int, default=0, metavar="N",
+                        help="Keep only the first N encoder layers and no head. crispembed_encode_tokens then "
+                             "returns what HF calls hidden_states[N]; word aligners use N=8 "
+                             "(awesome-align, PhilBerta-WordAlignment, UGARIT/grc-alignment)")
     args = parser.parse_args()
+    if args.layers < 0:
+        parser.error("--layers must be positive")
 
     ollama_mode = not args.crisp
 
@@ -175,8 +181,10 @@ def main():
     # A real fine-tuned classifier head wins (reranker / NER); else a real MLM head
     # means SPLADE; else it's a plain embedder. This ordering is what stops SPLADE
     # (config num_labels=2, no real classifier) being mis-read as a 2-label NER.
-    has_real_classifier = _checkpoint_has(args.model, ("classifier.weight", "classifier.out_proj.weight"))
-    has_mlm = _checkpoint_has(args.model, ("cls.predictions.", "lm_head."))
+    # With --layers there is no head: it would read the last layer, which is cut off.
+    has_real_classifier = not args.layers and _checkpoint_has(
+        args.model, ("classifier.weight", "classifier.out_proj.weight"))
+    has_mlm = not args.layers and _checkpoint_has(args.model, ("cls.predictions.", "lm_head."))
 
     if has_real_classifier:
         try:
@@ -357,6 +365,12 @@ def main():
     if not hasattr(config, "num_attention_heads"): config.num_attention_heads = _heads
     if not hasattr(config, "vocab_size"):          config.vocab_size = _vocab
 
+    if args.layers:
+        if args.layers > config.num_hidden_layers:
+            parser.error(f"--layers {args.layers}: the model has only {config.num_hidden_layers}")
+        print(f"  layers: the first {args.layers} of {config.num_hidden_layers}")
+        config.num_hidden_layers = args.layers
+
     print(f"Config: hidden={config.hidden_size} layers={config.num_hidden_layers} "
           f"heads={config.num_attention_heads} intermediate={config.intermediate_size} "
           f"vocab={config.vocab_size}")
@@ -513,6 +527,11 @@ def main():
                 tok_json = json.load(f)
     except Exception as e:
         print(f"  tokenizer.json: not available ({e})")
+    if tok_json is None and args.layers and getattr(tokenizer, "backend_tokenizer", None) is not None:
+        # Aligner repositories often ship only vocab.txt or sentencepiece.bpe.model.
+        # The fast tokenizer that transformers builds from those declares the same.
+        tok_json = json.loads(tokenizer.backend_tokenizer.to_str())
+        print("  tokenizer.json: rebuilt from the fast tokenizer")
     tj_model_type = (tok_json or {}).get("model", {}).get("type")
 
     # Detect tokenizer type.
@@ -576,11 +595,8 @@ def main():
         # Method 2: from tokenizer.json Unigram vocab (HF fast tokenizer)
         if not scores_loaded:
             try:
-                tok_json_path = _resolve_file(args.model, "tokenizer.json")
-                if tok_json_path is None:
+                if tok_json is None:
                     raise FileNotFoundError("tokenizer.json not found")
-                with open(tok_json_path, encoding="utf-8") as f:
-                    tok_json = json.load(f)
                 tj_vocab = tok_json.get("model", {}).get("vocab", [])
                 if tj_vocab and isinstance(tj_vocab[0], list) and len(tj_vocab[0]) == 2:
                     scores = [0.0] * config.vocab_size

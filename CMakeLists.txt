@@ -889,6 +889,10 @@ target_include_directories(test-bpe-pretokenize PRIVATE src)
 add_executable(test-bert-pretokenize tests/test_bert_pretokenize.cpp)
 target_include_directories(test-bert-pretokenize PRIVATE src)
 
+# Hermetic: core/word_align.h, the link rule of awesome-align.
+add_executable(test-word-align tests/test_word_align.cpp)
+target_include_directories(test-word-align PRIVATE src)
+
 # Hermetic: core/bert_norm.h — HF BertNormalizer's strip_accents+lowercase for
 # uncased WordPiece models (the accented-Latin [UNK] fix). Goldens captured
 # from HF's own Rust normalizer; also pins the ASCII invariant that makes the

@@ -561,7 +561,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-585 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+586 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -709,6 +709,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_SERVER_LEGACY_JSON` | value | unset | value | tuning / config | `src/core/json.h` |  |
 | `CRISPEMBED_SHARED_GPU_BACKEND` | on | off | bool | default-off experimental / opt-in | `src/core/gpu_backend_pref.h` |  |
 | `CRISPEMBED_SPARSE_KEEP_SPECIAL` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | (below-bar panel: 0/77 identical term sets, min cosine 0.675 on "hello"). Default on; CRISPEMBED_SPARSE_KEEP_SPECIAL=1 restores the old output. |
+| `CRISPEMBED_SPM_FUSE_UNK` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | Unknown characters: every byte its own <unk> (as shipped), or one <unk> per run like HF. Off until measured on the embedders. |
 | `CRISPEMBED_STRICT_HPARAMS` | value | unset | value | tuning / config | `src/core/hparam_keys.h` |  |
 | `CRISPEMBED_VERBOSE_OCR` | value | unset | value | debug | `src/crispembed.cpp` | Enable verbose logging via environment variable |
 | `CRISPEMBED_VLM_FIT_MEMORY` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/core/vlm_fit.h` |  |

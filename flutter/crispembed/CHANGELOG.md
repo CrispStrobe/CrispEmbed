@@ -3,6 +3,8 @@
 - Add `CrispDocSplit`, `CrispOcrOrchestrator.setDocSplit`/`documents`/`resetPages`
   and `CrispMarker.splitDocuments`: split a page stack into documents. Needs a
   native library newer than 0.17.21.
+- Add `CrispEmbed.alignWords`, `encodeWords` and `setTokenLayer`: link the words of
+  two sentences, or read a middle layer. Needs a native library newer than 0.17.21.
 
 ## 0.17.21
 

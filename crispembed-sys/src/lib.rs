@@ -678,6 +678,40 @@ extern "C" {
     pub fn crispembed_tokenizer_kind(ctx: *const CrispembedContext) -> c_int;
 
     // ------------------------------------------------------------------
+    // Word alignment (encoder models)
+    // ------------------------------------------------------------------
+
+    /// Layer whose output the per-token and word calls return (HF
+    /// `hidden_states[layer]`); 0 = the last one. Returns 1, or 0 when the
+    /// model cannot stop there.
+    pub fn crispembed_set_token_layer(ctx: *mut CrispembedContext, layer: c_int) -> c_int;
+
+    /// Raw hidden states `[n_tokens x dim]` of a sentence given as words.
+    pub fn crispembed_encode_words(
+        ctx: *mut CrispembedContext,
+        words: *const *const c_char,
+        n_words: c_int,
+        out_n_tokens: *mut c_int,
+        out_dim: *mut c_int,
+    ) -> *const c_float;
+
+    /// Word index of every token of the last `encode_words`, -1 for specials.
+    pub fn crispembed_last_token_words(ctx: *const CrispembedContext) -> *const i32;
+
+    /// Pairs (source word, target word) by the rule of awesome-align.
+    /// `NULL` with `*out_n_links == -1` on failure.
+    pub fn crispembed_align_words(
+        ctx: *mut CrispembedContext,
+        source: *const *const c_char,
+        n_source: c_int,
+        target: *const *const c_char,
+        n_target: c_int,
+        threshold: c_float,
+        out_n_links: *mut c_int,
+        out_scores: *mut *const c_float,
+    ) -> *const i32;
+
+    // ------------------------------------------------------------------
     // Reranker
     // ------------------------------------------------------------------
 

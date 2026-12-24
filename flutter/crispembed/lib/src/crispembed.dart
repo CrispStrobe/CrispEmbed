@@ -110,6 +110,10 @@ class CrispEmbed {
   CrispembedEncodeTokens? _encodeTokensFn;
   CrispembedEncodeTokens? _encodeTokensRawFn;
   CrispembedTokenIds? _tokenIdsFn;
+  CrispembedSetTokenLayer? _setTokenLayerFn;
+  CrispembedEncodeWords? _encodeWordsFn;
+  CrispembedTokenIds? _tokenWordsFn;
+  CrispembedAlignWords? _alignWordsFn;
   CrispembedHasColbert? _hasDecisionFn;
   CrispembedDecideJson? _decideJsonFn;
   CrispembedDecisionScores? _decisionScoresFn;
@@ -263,6 +267,12 @@ class CrispEmbed {
       _encodeTokensFn = _lib.lookupFunction<CrispembedEncodeTokensNative, CrispembedEncodeTokens>('crispembed_encode_tokens');
       _encodeTokensRawFn = _lib.lookupFunction<CrispembedEncodeTokensNative, CrispembedEncodeTokens>('crispembed_encode_tokens_raw');
       _tokenIdsFn = _lib.lookupFunction<CrispembedTokenIdsNative, CrispembedTokenIds>('crispembed_last_token_ids');
+    }
+    if (_lib.providesSymbol('crispembed_align_words')) {
+      _setTokenLayerFn = _lib.lookupFunction<CrispembedSetTokenLayerNative, CrispembedSetTokenLayer>('crispembed_set_token_layer');
+      _encodeWordsFn = _lib.lookupFunction<CrispembedEncodeWordsNative, CrispembedEncodeWords>('crispembed_encode_words');
+      _tokenWordsFn = _lib.lookupFunction<CrispembedTokenIdsNative, CrispembedTokenIds>('crispembed_last_token_words');
+      _alignWordsFn = _lib.lookupFunction<CrispembedAlignWordsNative, CrispembedAlignWords>('crispembed_align_words');
     }
     if (_lib.providesSymbol('crispembed_has_decision')) {
       _hasDecisionFn =
@@ -606,6 +616,60 @@ class CrispEmbed {
     } finally {
       calloc.free(input); calloc.free(rows); calloc.free(dim);
     }
+  }
+
+  /// Lets the per-token and word calls return the output of this layer (HF
+  /// `hidden_states[layer]`); 0 is the last one. Other results do not change.
+  void setTokenLayer(int layer) {
+    _checkDisposed();
+    final fn = _setTokenLayerFn;
+    if (fn == null) throw StateError('Word alignment is unavailable');
+    if (fn(_ctx, layer) != 1) throw ArgumentError.value(layer, 'layer', 'This model cannot stop there');
+  }
+
+  /// Raw hidden states of a sentence given as words; `wordIndex` holds for every
+  /// token the index of its word, -1 for the special tokens.
+  ({Int32List wordIndex, List<Float32List> features}) encodeWords(List<String> words) {
+    _checkDisposed();
+    final fn = _encodeWordsFn;
+    if (fn == null) throw StateError('Word alignment is unavailable');
+    return using((arena) {
+      final rows = arena<Int32>();
+      final dim = arena<Int32>();
+      final ptr = fn(_ctx, _nativeWords(words, arena), words.length, rows, dim);
+      final owner = _tokenWordsFn!(_ctx);
+      if (ptr == nullptr || owner == nullptr) throw StateError('Encoding words failed or is unsupported');
+      return (wordIndex: Int32List.fromList(owner.asTypedList(rows.value)),
+        features: List.generate(rows.value, (i) => Float32List.fromList((ptr + i * dim.value).asTypedList(dim.value))));
+    });
+  }
+
+  /// Links the words of two sentences by the rule of awesome-align. Meant for
+  /// models trained for it, see docs/word-alignment.md.
+  List<({int source, int target, double score})> alignWords(List<String> source, List<String> target,
+      {double threshold = 0.001}) {
+    _checkDisposed();
+    final fn = _alignWordsFn;
+    if (fn == null) throw StateError('Word alignment is unavailable');
+    if (source.isEmpty || target.isEmpty) return const [];
+    return using((arena) {
+      final count = arena<Int32>();
+      final scores = arena<Pointer<Float>>();
+      final pairs = fn(_ctx, _nativeWords(source, arena), source.length, _nativeWords(target, arena), target.length,
+          threshold, count, scores);
+      if (pairs == nullptr || count.value < 0) throw StateError('Word alignment failed or is unsupported');
+      return [
+        for (var i = 0; i < count.value; i++) (source: pairs[2 * i], target: pairs[2 * i + 1], score: scores.value[i])
+      ];
+    });
+  }
+
+  static Pointer<Pointer<Utf8>> _nativeWords(List<String> words, Arena arena) {
+    final list = arena<Pointer<Utf8>>(words.isEmpty ? 1 : words.length);
+    for (var i = 0; i < words.length; i++) {
+      list[i] = words[i].toNativeUtf8(allocator: arena);
+    }
+    return list;
   }
 
   bool get hasMaskedLm {

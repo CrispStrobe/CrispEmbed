@@ -444,10 +444,50 @@ CRISPEMBED_API const int32_t * crispembed_last_token_ids(const crispembed_contex
 // out-of-range ids. Pointer is owned by the context.
 CRISPEMBED_API const char * crispembed_token_str(const crispembed_context * ctx, int32_t id);
 
+// ---------------------------------------------------------------------------
+// Word alignment (encoder models)
+// ---------------------------------------------------------------------------
+
+// Choose the layer whose output encode_tokens, encode_tokens_raw, encode_words
+// and align_words return: N = the output of the N-th layer, HF hidden_states[N];
+// 0 (default) = the last layer with its final norm. Word aligners are trained on
+// a middle layer (8 of 12). Later layers are not computed. Dense, sparse, ColBERT
+// and reranker results do not change. A GGUF converted with `--layers 8` already
+// ends there and needs no call. Returns 1, or 0 (setting unchanged) when the
+// model has no such layer or its backend cannot stop early.
+CRISPEMBED_API int crispembed_set_token_layer(crispembed_context * ctx, int layer);
+
+// Encode a sentence given as words. Every word is tokenized on its own, so it is
+// known for every token which word it came from; that works for WordPiece,
+// SentencePiece and byte-level BPE alike, where markers in the token strings do
+// not ("don't" is three WordPiece tokens without a ##). The configured prefix is
+// not applied. Words beyond the model's token limit are left out.
+// Returns RAW hidden states [*out_n_tokens x *out_dim], special tokens included,
+// valid until the next encode_* call; NULL on failure or on models without
+// per-word support (decoders, LFM2, UltraBERT, GemmaDecision).
+CRISPEMBED_API const float * crispembed_encode_words(crispembed_context * ctx, const char * const * words, int n_words,
+                                                     int * out_n_tokens, int * out_dim);
+
+// After encode_words: the word index of each token, -1 for special tokens.
+// NULL after encode_tokens or a failure. crispembed_last_token_ids works as well.
+CRISPEMBED_API const int32_t * crispembed_last_token_words(const crispembed_context * ctx);
+
+// Link the words of two sentences by the rule of awesome-align: softmax over the
+// dot products of all token pairs, along both sentences; a pair counts when both
+// probabilities exceed `threshold` (<= 0: 0.001, the published value).
+// Returns *out_n_links pairs (source word, target word) as [2 * *out_n_links]
+// indices ordered by source, target; *out_scores (optional) the smaller of the
+// two probabilities per pair. Both are context-owned, valid until the next call.
+// NULL with *out_n_links = -1 on failure; no links is a non-NULL result with 0.
+// Meant for models trained for it (awesome-align and its relatives).
+CRISPEMBED_API const int32_t * crispembed_align_words(crispembed_context * ctx, const char * const * source,
+                                                      int n_source, const char * const * target, int n_target,
+                                                      float threshold, int * out_n_links, const float ** out_scores);
+
 // Tokenizer family. Callers use this to interpret subword markers:
 //   1 = WordPiece (## prefix continues a word)
 //   2 = SentencePiece (U+2581 ▁ prefix starts a new word)
-//   3 = BPE (no SimAlign support — for decoder models)
+//   3 = BPE (no marker in crispembed_token_str; use crispembed_encode_words)
 //   0 = unknown
 CRISPEMBED_API int crispembed_tokenizer_kind(const crispembed_context * ctx);
 

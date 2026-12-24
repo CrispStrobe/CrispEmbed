@@ -115,6 +115,8 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "  --sparse         encode sparse term-weight vectors\n");
     fprintf(stderr, "  --colbert        encode ColBERT per-token vectors\n");
     fprintf(stderr, "  --tokens-raw     encode unnormalized per-token encoder features\n");
+    fprintf(stderr, "  --align-words    link the words of two texts, split at blanks (awesome-align models)\n");
+    fprintf(stderr, "  --token-layer N  layer read by --tokens-raw and --align-words (default: the last)\n");
     fprintf(stderr, "  --decide JSON    typed choices/scores/booleans: {state,questions,workflow?}\n");
     fprintf(stderr, "  --systemone JSON full joint-schema request: {model,state,questions,id?}\n");
     fprintf(stderr, "  --moedern ROLE   MoEdern raw-text multivectors for TEXT, ROLE=query|document (gated)\n");
@@ -285,6 +287,8 @@ static int cli_main(int argc, char ** argv) {
     bool sparse_mode = false;
     bool colbert_mode = false;
     bool tokens_raw_mode = false;
+    bool align_words_mode = false;
+    int token_layer = 0;
     bool fill_mask_mode = false;
     std::string decision_request;
     bool systemone_mode = false;
@@ -420,6 +424,10 @@ static int cli_main(int argc, char ** argv) {
             colbert_mode = true;
         } else if (strcmp(argv[i], "--tokens-raw") == 0) {
             tokens_raw_mode = true;
+        } else if (strcmp(argv[i], "--align-words") == 0) {
+            align_words_mode = true;
+        } else if (strcmp(argv[i], "--token-layer") == 0 && i + 1 < argc) {
+            token_layer = atoi(argv[++i]);
         } else if (strcmp(argv[i], "--systemone") == 0 && i + 1 < argc) {
             systemone_mode = true;
             systemone_request = argv[++i];
@@ -1379,6 +1387,7 @@ static int cli_main(int argc, char ** argv) {
     mode_count += sparse_mode ? 1 : 0;
     mode_count += colbert_mode ? 1 : 0;
     mode_count += tokens_raw_mode ? 1 : 0;
+    mode_count += align_words_mode ? 1 : 0;
     mode_count += fill_mask_mode ? 1 : 0;
     mode_count += !rerank_query.empty() ? 1 : 0;
     mode_count += !biencoder_query.empty() ? 1 : 0;
@@ -1386,10 +1395,10 @@ static int cli_main(int argc, char ** argv) {
     mode_count += !image_raw_path.empty() ? 1 : 0;
     mode_count += !image_path.empty() ? 1 : 0;
     if (mode_count > 1) {
-        fprintf(stderr,
-                "error: choose only one encoding mode "
-                "(--sparse/--colbert/--tokens-raw/--fill-mask/--decide/--systemone/--moedern/--moedern-score/--rerank/"
-                "--biencoder/--audio/--image/--image-raw)\n");
+        fprintf(stderr, "error: choose only one encoding mode "
+                        "(--sparse/--colbert/--tokens-raw/--align-words/--fill-mask/--decide/--systemone/--moedern/"
+                        "--moedern-score/--rerank/"
+                        "--biencoder/--audio/--image/--image-raw)\n");
         return 1;
     }
 
@@ -2955,6 +2964,51 @@ static int cli_main(int argc, char ** argv) {
         fprintf(stderr, "error: no texts provided\n");
         crispembed_free(ctx);
         return 1;
+    }
+
+    if (token_layer != 0 && !crispembed_set_token_layer(ctx, token_layer)) {
+        fprintf(stderr, "error: this model cannot stop after layer %d\n", token_layer);
+        crispembed_free(ctx);
+        return 1;
+    }
+
+    if (align_words_mode) {
+        if (texts.size() != 2) {
+            fprintf(stderr, "error: --align-words needs exactly two texts\n");
+            crispembed_free(ctx);
+            return 1;
+        }
+        std::vector<std::string> words[2];
+        std::vector<const char *> pointers[2];
+        for (int side = 0; side < 2; ++side) {
+            std::istringstream in(texts[side]);
+            for (std::string w; in >> w;) words[side].push_back(w);
+            for (const auto & w : words[side]) pointers[side].push_back(w.c_str());
+        }
+        int n_links = 0;
+        const float * scores = nullptr;
+        const int32_t * links =
+            crispembed_align_words(ctx, pointers[0].data(), (int)pointers[0].size(), pointers[1].data(),
+                                   (int)pointers[1].size(), 0.0f, &n_links, &scores);
+        if (!links) {
+            fprintf(stderr, "error: word alignment failed or is unsupported by this model\n");
+            crispembed_free(ctx);
+            return 1;
+        }
+        if (json_output) printf("{\"links\": [");
+        for (int i = 0; i < n_links; ++i) {
+            const int s = links[2 * i], t = links[2 * i + 1];
+            const std::string &a = words[0][s], &b = words[1][t];
+            if (json_output)
+                printf("%s{\"source\": %d, \"target\": %d, \"source_word\": \"%s\", \"target_word\": \"%s\", "
+                       "\"score\": %.6f}",
+                       i ? ", " : "", s, t, json_escape(a).c_str(), json_escape(b).c_str(), scores[i]);
+            else
+                printf("%d-%d\t%s\t%s\t%.4f\n", s, t, a.c_str(), b.c_str(), scores[i]);
+        }
+        if (json_output) printf("]}\n");
+        crispembed_free(ctx);
+        return 0;
     }
 
     if (tokens_raw_mode || fill_mask_mode) {

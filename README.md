@@ -469,6 +469,14 @@ head in with `models/add-st-dense-to-gguf.py` for HF-compatible embeddings
 
 Gate details: [environment variables](docs/environment-variables.md).
 
+### Word alignment
+
+`crispembed --align-words "der Hund schläft" "the dog sleeps"` or
+`model.align_words(words_a, words_b)` links the words of two sentences with
+awesome-align, PhilBerta-WordAlignment or Ugarit's Greek model. Convert them as
+described in [word alignment](docs/word-alignment.md); on CPU they give the links of
+the original PyTorch models.
+
 ### Sparse, ColBERT & reranking (BGE-M3)
 
 ```python

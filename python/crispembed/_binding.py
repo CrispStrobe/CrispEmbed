@@ -11,7 +11,7 @@ import os
 import platform
 import numpy as np
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Union
+from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 
 def _find_lib():
@@ -270,6 +270,19 @@ class CrispEmbed:
         if hasattr(lib, "crispembed_last_token_ids"):
             lib.crispembed_last_token_ids.argtypes = [ctypes.c_void_p]
             lib.crispembed_last_token_ids.restype = ctypes.POINTER(ctypes.c_int32)
+        if hasattr(lib, "crispembed_align_words"):
+            lib.crispembed_set_token_layer.argtypes = [ctypes.c_void_p, ctypes.c_int]
+            lib.crispembed_set_token_layer.restype = ctypes.c_int
+            lib.crispembed_encode_words.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_char_p), ctypes.c_int,
+                                                    ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)]
+            lib.crispembed_encode_words.restype = ctypes.POINTER(ctypes.c_float)
+            lib.crispembed_last_token_words.argtypes = [ctypes.c_void_p]
+            lib.crispembed_last_token_words.restype = ctypes.POINTER(ctypes.c_int32)
+            lib.crispembed_align_words.argtypes = [
+                ctypes.c_void_p, ctypes.POINTER(ctypes.c_char_p), ctypes.c_int,
+                ctypes.POINTER(ctypes.c_char_p), ctypes.c_int, ctypes.c_float,
+                ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.POINTER(ctypes.c_float))]
+            lib.crispembed_align_words.restype = ctypes.POINTER(ctypes.c_int32)
         if hasattr(lib, "crispembed_has_masked_lm"):
             lib.crispembed_has_masked_lm.argtypes = [ctypes.c_void_p]
             lib.crispembed_has_masked_lm.restype = ctypes.c_int
@@ -516,6 +529,55 @@ class CrispEmbed:
             raise RuntimeError("Per-token encoding returned no token IDs")
         ids = np.ctypeslib.as_array(ids_ptr, shape=(n.value,)).copy()
         return ids, features
+
+    def _word_api(self):
+        if not hasattr(self._lib, "crispembed_align_words"):
+            raise RuntimeError("This library has no word alignment API")
+        return self._lib
+
+    @staticmethod
+    def _c_words(words: Sequence[str]):
+        if isinstance(words, str):
+            raise TypeError("words must be a list of words, not one string")
+        return (ctypes.c_char_p * len(words))(*[w.encode("utf-8") for w in words])
+
+    def set_token_layer(self, layer: int) -> None:
+        """Let the per-token and word calls return the output of this layer
+        (HF ``hidden_states[layer]``); 0 is the last one. Other results of the
+        model do not change."""
+        if not self._word_api().crispembed_set_token_layer(self._ctx, layer):
+            raise ValueError(f"This model cannot stop after layer {layer}")
+
+    def encode_words(self, words: Sequence[str]) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Return (token_ids, word_index, raw features) of a sentence given as
+        words. ``word_index`` is -1 for the special tokens around the sentence."""
+        lib = self._word_api()
+        n, dim = ctypes.c_int(), ctypes.c_int()
+        ptr = lib.crispembed_encode_words(self._ctx, self._c_words(words), len(words),
+                                          ctypes.byref(n), ctypes.byref(dim))
+        if not ptr:
+            raise RuntimeError("Encoding words failed or is unsupported")
+        features = np.ctypeslib.as_array(ptr, shape=(n.value * dim.value,)).copy().reshape(n.value, dim.value)
+        ids = np.ctypeslib.as_array(lib.crispembed_last_token_ids(self._ctx), shape=(n.value,)).copy()
+        owner = np.ctypeslib.as_array(lib.crispembed_last_token_words(self._ctx), shape=(n.value,)).copy()
+        return ids, owner, features
+
+    def align_words(self, source: Sequence[str], target: Sequence[str],
+                    threshold: float = 1e-3) -> List[Tuple[int, int, float]]:
+        """Link the words of two sentences by the rule of awesome-align.
+
+        Returns (source index, target index, score) in order. Meant for models
+        trained for it; see docs/word-alignment.md.
+        """
+        lib = self._word_api()
+        if not source or not target:
+            return []
+        n, scores = ctypes.c_int(), ctypes.POINTER(ctypes.c_float)()
+        ptr = lib.crispembed_align_words(self._ctx, self._c_words(source), len(source), self._c_words(target),
+                                         len(target), threshold, ctypes.byref(n), ctypes.byref(scores))
+        if not ptr or n.value < 0:
+            raise RuntimeError("Word alignment failed or is unsupported")
+        return [(ptr[2 * i], ptr[2 * i + 1], scores[i]) for i in range(n.value)]
 
     @property
     def has_masked_lm(self) -> bool:
