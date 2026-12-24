@@ -5461,6 +5461,20 @@ const char * paddle_device_description(const qwen2vl_ocr_context * engine) {
     return device ? ggml_backend_dev_description(device) : nullptr;
 }
 
+bool paddle_device_memory(const qwen2vl_ocr_context * engine, uint64_t * free_bytes, uint64_t * total_bytes) {
+    if (free_bytes) *free_bytes = 0;
+    if (total_bytes) *total_bytes = 0;
+    if (!engine || !engine->inner.backend) return false;
+    const auto device = ggml_backend_get_device(engine->inner.backend);
+    if (!device) return false;
+    size_t free_b = 0, total_b = 0;
+    ggml_backend_dev_memory(device, &free_b, &total_b);
+    if (!total_b) return false;
+    if (free_bytes) *free_bytes = uint64_t(free_b);
+    if (total_bytes) *total_bytes = uint64_t(total_b);
+    return true;
+}
+
 bool paddle_software_device(const char * description) {
     // Software Vulkan implementations can advertise a GPU device type.
     // Unknown/empty descriptions cannot substantiate a hardware run.

@@ -2,7 +2,7 @@
 //! Submit images to one batch and call step until idle. Requests can outlive
 //! the driver. Dropping the driver cancels all remaining requests.
 use crispembed_sys::paddle_batch as ffi;
-pub use ffi::{PaddleSchedule, PaddleStats};
+pub use ffi::{PaddleMemory, PaddleSchedule, PaddleStats};
 use std::ffi::{CStr, CString};
 use std::ptr::NonNull;
 
@@ -27,6 +27,15 @@ impl PaddlePriority {
             PaddlePriority::Interactive => ffi::PADDLE_INTERACTIVE,
         }
     }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PaddleMemoryState {
+    Disabled,
+    WithinBudget,
+    Constrained,
+    Recovering,
+    Recovered,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -134,6 +143,44 @@ impl PaddleBatch {
 
     pub fn schedule(&self) -> PaddleSchedule {
         unsafe { ffi::crispembed_paddle_batch_schedule_v1(self.0.as_ptr()) }
+    }
+
+    /// Report measured free device bytes to the admission memory policy.
+    pub fn observe_memory(&mut self, available_bytes: u64) -> PaddleMemoryState {
+        match unsafe {
+            ffi::crispembed_paddle_batch_observe_memory(self.0.as_ptr(), available_bytes)
+        } {
+            ffi::PADDLE_MEMORY_WITHIN_BUDGET => PaddleMemoryState::WithinBudget,
+            ffi::PADDLE_MEMORY_CONSTRAINED => PaddleMemoryState::Constrained,
+            ffi::PADDLE_MEMORY_RECOVERING => PaddleMemoryState::Recovering,
+            ffi::PADDLE_MEMORY_RECOVERED => PaddleMemoryState::Recovered,
+            _ => PaddleMemoryState::Disabled,
+        }
+    }
+
+    pub fn memory(&self) -> PaddleMemory {
+        unsafe { ffi::crispembed_paddle_batch_memory_v1(self.0.as_ptr()) }
+    }
+
+    /// Query the selected backend device memory and feed its free bytes to
+    /// the admission memory policy.
+    pub fn sample_device_memory(&mut self) -> PaddleMemoryState {
+        match unsafe { ffi::crispembed_paddle_batch_sample_device_memory(self.0.as_ptr()) } {
+            ffi::PADDLE_MEMORY_WITHIN_BUDGET => PaddleMemoryState::WithinBudget,
+            ffi::PADDLE_MEMORY_CONSTRAINED => PaddleMemoryState::Constrained,
+            ffi::PADDLE_MEMORY_RECOVERING => PaddleMemoryState::Recovering,
+            ffi::PADDLE_MEMORY_RECOVERED => PaddleMemoryState::Recovered,
+            _ => PaddleMemoryState::Disabled,
+        }
+    }
+
+    /// Backend-reported (free, total) device memory in bytes, when available.
+    pub fn device_memory(&self) -> Option<(u64, u64)> {
+        let (mut free, mut total) = (0u64, 0u64);
+        let ok = unsafe {
+            ffi::crispembed_paddle_batch_device_memory(self.0.as_ptr(), &mut free, &mut total)
+        };
+        (ok == 1).then_some((free, total))
     }
 
     pub fn backend(&self) -> Option<String> {

@@ -32,6 +32,23 @@ pub struct PaddleSchedule {
     pub contention_admissions: u64,
 }
 
+pub const PADDLE_MEMORY_DISABLED: c_int = 0;
+pub const PADDLE_MEMORY_WITHIN_BUDGET: c_int = 1;
+pub const PADDLE_MEMORY_CONSTRAINED: c_int = 2;
+pub const PADDLE_MEMORY_RECOVERING: c_int = 3;
+pub const PADDLE_MEMORY_RECOVERED: c_int = 4;
+
+#[derive(Clone, Copy, Debug, Default)]
+#[repr(C)]
+pub struct PaddleMemory {
+    pub reserve_bytes: u64,
+    pub recover_bytes: u64,
+    pub recover_samples: u32,
+    pub constrained: u32,
+    pub backoffs: u64,
+    pub rejections: u64,
+}
+
 extern "C" {
     pub fn crispembed_paddle_batch_init(
         model_path: *const c_char,
@@ -60,6 +77,17 @@ extern "C" {
     pub fn crispembed_paddle_step(batch: *mut PaddleBatch) -> c_int;
     pub fn crispembed_paddle_batch_stats(batch: *const PaddleBatch) -> PaddleStats;
     pub fn crispembed_paddle_batch_schedule_v1(batch: *const PaddleBatch) -> PaddleSchedule;
+    pub fn crispembed_paddle_batch_observe_memory(
+        batch: *mut PaddleBatch,
+        available_bytes: u64,
+    ) -> c_int;
+    pub fn crispembed_paddle_batch_memory_v1(batch: *const PaddleBatch) -> PaddleMemory;
+    pub fn crispembed_paddle_batch_sample_device_memory(batch: *mut PaddleBatch) -> c_int;
+    pub fn crispembed_paddle_batch_device_memory(
+        batch: *const PaddleBatch,
+        free_bytes: *mut u64,
+        total_bytes: *mut u64,
+    ) -> c_int;
     pub fn crispembed_paddle_batch_backend(batch: *const PaddleBatch) -> *const c_char;
     pub fn crispembed_paddle_batch_free(batch: *mut PaddleBatch);
     pub fn crispembed_paddle_cancel(request: *mut PaddleRequest) -> c_int;

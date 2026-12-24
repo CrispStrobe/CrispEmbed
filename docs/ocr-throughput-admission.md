@@ -145,6 +145,24 @@ reports `memory_constrained`, `memory_backoffs` and `memory_rejections`.
 This is deterministic policy only; wiring a real RAM/VRAM sampler into the
 native batch scheduler and measuring real loads remain open.
 
+The native [continuous batch](paddleocr-vl.md#continuous-batching) wires the
+hook: with `CRISPEMBED_PADDLE_ADMISSION=1`, the three environment settings
+select the reserve, recover threshold and recovery samples when a batch
+initializes. Callers report measured free device bytes through
+`crispembed_paddle_batch_observe_memory`, and
+`crispembed_paddle_batch_memory_v1` returns the configured thresholds plus
+`constrained`, `backoffs` and `rejections`. While constrained, a turn admits
+no queued work but already active requests finish; `deferred_turns` counts the
+memory rejections at step time. Rust and Dart batch bindings expose the memory
+configuration and device-query calls.
+`crispembed_paddle_batch_sample_device_memory` (and
+`crispembed_paddle_batch_device_memory`) query the selected backend device via
+`ggml_backend_dev_memory`; with `CRISPEMBED_PADDLE_MEMORY_SAMPLE_DEVICE=1` the
+driver feeds that free value before each step's admissions. The CPU backend
+reports total system pages as free by ggml convention, so only GPU backends
+report a device budget; a GPU load curve, a server-side sampler cadence and
+real-device measurements remain open.
+
 ## Evidence and remaining checks
 
 The host-only controls check all resource dimensions, concurrency, overflow,

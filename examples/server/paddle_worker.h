@@ -256,6 +256,10 @@ public:
            << ",\"interactive_queued\":" << sc.interactive_queued << ",\"bulk_admitted\":" << sc.bulk_admitted
            << ",\"interactive_admitted\":" << sc.interactive_admitted
            << ",\"contention_admissions\":" << sc.contention_admissions << "}";
+        const auto mm = crispembed_paddle_batch_memory_v1(batch.get());
+        js << ",\"memory\":{\"reserve_bytes\":" << mm.reserve_bytes << ",\"recover_bytes\":" << mm.recover_bytes
+           << ",\"recover_samples\":" << mm.recover_samples << ",\"constrained\":" << mm.constrained
+           << ",\"backoffs\":" << mm.backoffs << ",\"rejections\":" << mm.rejections << "}";
         js << "}";
     }
 };
