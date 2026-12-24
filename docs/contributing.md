@@ -615,7 +615,14 @@ run the gate:
 cmake -S . -B build -DGGML_NATIVE=OFF <backend flags>
 python scripts/check-cpu-baseline.py build     # fails the job if not portable
 cmake --build build --config Release -j4
+python scripts/check-cpu-baseline.py build --built   # x86-64 Linux legs
 ```
+
+`--built` is for ggml's two VNNI files (`repack-avx512vnni.cpp`,
+`repack-avxvnni.cpp`). They are the only ones that may use instructions above
+the baseline, because ggml calls them only after a CPU check at run time. The
+script reads the built objects and fails if anything in them could replace
+ordinary code, such as a weak symbol.
 
 `GGML_NATIVE` defaults to ON and **executes probe programs on the build
 machine** — `check_c_source_runs` with an AVX-512 binary on MSVC, `-march=native`

@@ -36,9 +36,25 @@ Two independent checks
    shadows the cache entry: with NATIVE on, the cache can read `OFF` while the
    compile line says `/arch:AVX512`. This check sees the real flags.
 
+One exception
+-------------
+ggml compiles `repack.cpp` a second and third time with VNNI instructions
+(`repack-avx512vnni.cpp`, `repack-avxvnni.cpp`) and calls these copies only
+after a CPU check at run time. Exactly these two files may have exactly the
+flags listed in GUARDED_OBJECTS, with GCC or Clang. Every other file, and every
+other flag on these two, is still refused.
+
+That is safe only while nothing in the two objects can be used by the ordinary
+code. A weak symbol is the danger: the linker keeps one copy of an inline or
+template function for the whole library, and it may keep the AVX-512 one. So
+run the script again with `--built` after the build. It reads the two objects
+and fails unless every symbol they offer carries the suffix of its variant,
+none is weak, and nothing in them runs when the library is loaded.
+
 Usage
 -----
-    python scripts/check-cpu-baseline.py build
+    python scripts/check-cpu-baseline.py build            # after configuring
+    python scripts/check-cpu-baseline.py build --built    # after building
     python scripts/check-cpu-baseline.py build --arch x86_64
 """
 
@@ -47,6 +63,7 @@ from __future__ import annotations
 import argparse
 import platform
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -93,6 +110,19 @@ BANNED_FLAGS_X86 = [
     "-mavxvnni",
 ]
 
+# Objects that may use instructions above the baseline, because ggml calls them
+# only after a CPU check at run time (see "One exception" above): the end of the
+# object's path -> the suffix of its public functions and the flags it may have.
+# GCC and Clang on ELF only. MSVC writes `.obj` and other flags, so it stays
+# refused: --built cannot read its objects.
+GUARDED_OBJECTS = {
+    "/ggml-cpu/arch/x86/repack-avx512vnni.cpp.o": (
+        "_avx512vnni",
+        {"-mavx512f", "-mavx512cd", "-mavx512vl", "-mavx512dq", "-mavx512bw", "-mavx512vnni"},
+    ),
+    "/ggml-cpu/arch/x86/repack-avxvnni.cpp.o": ("_avxvnni", {"-mavxvnni"}),
+}
+
 # Where CMake records the actual compile lines, per generator.
 # Ninja Multi-Config keeps its real compiler flags in CMakeFiles/impl-*.ninja;
 # the top-level build.ninja only includes those files. Scan both generators.
@@ -134,8 +164,36 @@ def is_x86(arch: str) -> bool:
     return arch.lower() in X86_ALIASES
 
 
-def scan_generated_flags(build_dir: Path, banned: list[str]) -> list[str]:
-    """Return "<file>: <token>" for every banned token found in a build file."""
+def flags_by_object(text: str):
+    """Yield (object or None, line) for every line of a generated build file.
+
+    Ninja names the object in the `build` line above its flags. The Makefile
+    generator lists the options of a single file in flags.make as
+    `# Custom options: <object>_OPTIONS = ...`. Every other line belongs to the
+    whole target and yields None.
+    """
+    current = None
+    for line in text.splitlines():
+        if line.startswith("build "):
+            outputs = line[len("build ") :].split(": ", 1)[0].split()
+            current = outputs[0] if len(outputs) == 1 else None
+        elif not line.startswith(" "):
+            current = None
+        custom = re.match(r"# Custom (?:options|flags): (\S+)_(?:OPTIONS|FLAGS) = ", line)
+        if custom:
+            yield custom.group(1), line[custom.end() :]
+        elif line.startswith("  FLAGS = "):
+            yield current, line
+        else:
+            yield None, line
+
+
+def scan_generated_flags(build_dir: Path, banned: list[str], guarded: set[str] | None = None) -> list[str]:
+    """Return "<file>: <token>" for every banned token found in a build file.
+
+    The flags in GUARDED_OBJECTS do not count on those objects. The keys of the
+    objects that have them are added to `guarded`.
+    """
     hits: list[str] = []
     seen: set[tuple[str, str]] = set()
     for pattern in FLAG_FILE_GLOBS:
@@ -146,11 +204,75 @@ def scan_generated_flags(build_dir: Path, banned: list[str]) -> list[str]:
                 text = path.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
-            for token in banned:
-                if token in text and (path.name, token) not in seen:
-                    seen.add((path.name, token))
-                    hits.append(f"{path.relative_to(build_dir).as_posix()}: {token}")
+            if not any(token in text for token in banned):
+                continue
+            for obj, line in flags_by_object(text):
+                if not any(token in line for token in banned):
+                    continue
+                for ending, (_, allowed) in GUARDED_OBJECTS.items():
+                    if obj is not None and obj.endswith(ending):
+                        words = re.split(r"[;\s]+", line)
+                        line = " ".join(w for w in words if w not in allowed)
+                        if guarded is not None and len(allowed.intersection(words)) > 0:
+                            guarded.add(ending)
+                for token in banned:
+                    if token in line and (path.name, token) not in seen:
+                        seen.add((path.name, token))
+                        hits.append(f"{path.relative_to(build_dir).as_posix()}: {token}")
     return sorted(hits)
+
+
+def object_faults(listing: str, suffix: str) -> list[str]:
+    """What `readelf -SsW` shows in a guarded object that ordinary code could pick up."""
+    faults = []
+    offered = 0
+    for line in listing.splitlines():
+        section = re.match(r"\s*\[\s*\d+\]\s+(\S+)\s+(\S+)", line)
+        if section:
+            name, kind = section.groups()
+            if kind in ("INIT_ARRAY", "PREINIT_ARRAY", "FINI_ARRAY") or re.match(r"\.(ctors|dtors|init|fini)\b", name):
+                faults.append(f"section {name} runs when the library is loaded or unloaded")
+            continue
+        fields = line.split()
+        # Num: Value Size Type Bind Vis Ndx Name
+        if len(fields) < 8 or not re.fullmatch(r"\d+:", fields[0]) or fields[6] == "UND":
+            continue
+        kind, bind, name = fields[3], fields[4], fields[7]
+        if bind == "LOCAL":
+            continue
+        offered += 1
+        if bind != "GLOBAL" or kind == "IFUNC":
+            faults.append(f"{name} is {bind} {kind}: the linker may use it in place of the ordinary code")
+        elif not name.endswith(suffix):
+            faults.append(f"{name} does not end in {suffix}")
+    if not offered:
+        faults.append(f"no function ending in {suffix} found")
+    return faults
+
+
+def check_objects(build_dir: Path, guarded: set[str]) -> list[str]:
+    """Check the built objects behind GUARDED_OBJECTS. Returns the faults."""
+    faults = []
+    for ending in sorted(guarded):
+        suffix = GUARDED_OBJECTS[ending][0]
+        objects = [p for p in sorted(build_dir.glob("**/" + ending.rsplit("/", 1)[1])) if p.as_posix().endswith(ending)]
+        if not objects:
+            faults.append(f"{ending}: not built yet, run this after the build")
+        for obj in objects:
+            name = obj.relative_to(build_dir).as_posix()
+            if obj.read_bytes()[:4] != b"\x7fELF":
+                faults.append(f"{name}: not an ELF object, so it cannot be checked")
+                continue
+            try:
+                run = subprocess.run(["readelf", "-SsW", str(obj)], capture_output=True, text=True, check=True)
+            except (OSError, subprocess.CalledProcessError) as error:
+                faults.append(f"{name}: readelf failed: {error}")
+                continue
+            found = object_faults(run.stdout, suffix)
+            faults += [f"{name}: {fault}" for fault in found]
+            if not found:
+                print(f"  {name}: only functions ending in {suffix}")
+    return faults
 
 
 def main() -> int:
@@ -160,6 +282,11 @@ def main() -> int:
         "--arch",
         default=None,
         help="target architecture (default: CMAKE_SYSTEM_PROCESSOR from the build tree)",
+    )
+    ap.add_argument(
+        "--built",
+        action="store_true",
+        help="after the build: also check the objects that may use newer instructions",
     )
     args = ap.parse_args()
 
@@ -206,7 +333,8 @@ def main() -> int:
 
     # ── 2. generated compile lines (authoritative) ──────────────────────
     banned = list(BANNED_FLAGS_ANY_ARCH) + (BANNED_FLAGS_X86 if x86 else [])
-    flag_hits = scan_generated_flags(build_dir, banned)
+    guarded: set[str] = set()
+    flag_hits = scan_generated_flags(build_dir, banned, guarded)
 
     if failures or flag_hits:
         msg = ["\nERROR: this build is NOT redistributable."]
@@ -220,6 +348,20 @@ def main() -> int:
         msg.append("See issue #41 and the CPU baseline notes in release.yml.")
         print("\n\n".join(msg), file=sys.stderr)
         return 1
+
+    if args.built:
+        faults = check_objects(build_dir, guarded)
+        if faults:
+            print(
+                "\nERROR: this build is NOT redistributable. Code for newer CPUs could reach "
+                "the ordinary code:\n" + "\n".join(f"  {f}" for f in faults),
+                file=sys.stderr,
+            )
+            return 1
+    elif guarded:
+        print("\nChosen at run time, run this script with --built after the build to check them:")
+        for ending in sorted(guarded):
+            print(f"  {ending.lstrip('/')}")
 
     print(f"\nOK: portable CPU baseline (scanned generated flags for {len(banned)} banned tokens).")
     return 0

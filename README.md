@@ -338,6 +338,8 @@ extension the build machine had:
 ```bash
 cmake -S . -B build -DGGML_NATIVE=OFF     # portable; CRISPEMBED_NATIVE follows it
 python scripts/check-cpu-baseline.py build   # fails the build if it isn't portable
+cmake --build build --config Release -j4
+python scripts/check-cpu-baseline.py build --built   # x86-64 Linux: also checks the VNNI kernels
 ```
 
 The prebuilt release archives and wheels are all built this way. Their floor is:

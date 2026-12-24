@@ -7,6 +7,10 @@
 - **ggml: VNNI kernels in portable builds, chosen at run time**, new Q8_0 and Q4_K
   kernels, and a vectorized exact GELU (one `erff` call per value before; at most
   1.7e-7 of the input off, for every model that uses it).
+- **`scripts/check-cpu-baseline.py` accepts these two files, and only these.** It refused
+  every AVX-512 flag, so no x86-64 Linux build passed. With `--built` it also reads the
+  finished objects and fails if anything in them could replace ordinary code. Not on
+  Windows: there the files are not part of the build.
 - **ggml: attention over fewer than 64 tokens, or a number that is no multiple of 64**,
   computes only what is there. Same bits from 64 tokens on, within 7e-7 below.
 - **SentencePiece (Unigram) tokenizers** skip lengths that no token has

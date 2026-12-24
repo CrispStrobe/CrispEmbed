@@ -890,6 +890,74 @@ class WorkflowInvariantTests(unittest.TestCase):
             flags.write_text("FLAGS = /O2 /arch:AVX2\n")
             self.assertEqual(baseline.scan_generated_flags(build, baseline.BANNED_FLAGS_X86), [])
 
+    def cpu_baseline(self):
+        spec = importlib.util.spec_from_file_location("cpu_baseline", ROOT / "scripts/check-cpu-baseline.py")
+        baseline = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(baseline)
+        return baseline
+
+    def test_portable_cpu_guard_excepts_only_the_two_run_time_files(self):
+        baseline = self.cpu_baseline()
+        vnni512 = "ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack-avx512vnni.cpp.o"
+        vnni = "ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack-avxvnni.cpp.o"
+        other = "ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o"
+
+        def ninja(obj, flags):
+            return f"build {obj}: CXX_COMPILER x.cpp\n  DEFINES = -DA\n  FLAGS = -O3 {flags}\n\n"
+
+        def make(obj, flags):
+            return f"CXX_FLAGS = -O3 -mavx2\n\n# Custom options: {obj}_OPTIONS = {flags.replace(' ', ';')}\n"
+
+        for name, write in (("build.ninja", ninja), ("flags.make", make)):
+            cases = [
+                (write(vnni512, "-mavx512f -mavx512bw -mavx512vnni") + write(vnni, "-mavxvnni"), [], 2),
+                (write(other, "-mavx512f"), ["-mavx512"], 0),
+                (write(vnni, "-mavx512f"), ["-mavx512"], 0),
+                (write(vnni512, "-mavx512f -mavx512bf16"), ["-mavx512"], 1),
+                (write(vnni512, "-mavx512f -march=native"), ["-march=native"], 1),
+                (write(vnni512, "-mavx512f") + write(other, "-mavxvnni"), ["-mavxvnni"], 1),
+                ("CXX_FLAGS = -O3 -mavx512f\n" + write(vnni512, "-mavx512f"), ["-mavx512"], 1),
+                (write(vnni512 + "bj", "/arch:AVX512"), ["/arch:AVX512"], 0),
+            ]
+            for text, tokens, count in cases:
+                with self.subTest(file=name, text=text), tempfile.TemporaryDirectory() as directory:
+                    (Path(directory) / name).write_text(text)
+                    guarded = set()
+                    banned = baseline.BANNED_FLAGS_ANY_ARCH + baseline.BANNED_FLAGS_X86
+                    hits = baseline.scan_generated_flags(Path(directory), banned, guarded)
+                    self.assertEqual(hits, [f"{name}: {token}" for token in tokens])
+                    self.assertEqual(len(guarded), count)
+
+    def test_portable_cpu_guard_reads_the_symbols_of_the_run_time_files(self):
+        baseline = self.cpu_baseline()
+        good = "\n".join((
+            "  [ 1] .text             PROGBITS        0000000000000000 000040 000000 00  AX  0   0  1",
+            "   Num:    Value          Size Type    Bind   Vis      Ndx Name",
+            "     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS repack-avx512vnni.cpp",
+            "     2: 0000000000000000    64 FUNC    LOCAL  DEFAULT    1 helper",
+            "     3: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND ggml_abort",
+            "     4: 0000000000000000    64 FUNC    GLOBAL DEFAULT    1 ggml_gemv_avx512vnni",
+        ))
+        self.assertEqual(baseline.object_faults(good, "_avx512vnni"), [])
+        self.assertEqual(len(baseline.object_faults(good, "_avxvnni")), 1)
+        self.assertEqual(len(baseline.object_faults("", "_avx512vnni")), 1)
+        for line in (
+            "     5: 0000000000000000    64 FUNC    WEAK   DEFAULT    1 _ZSt3maxIiERKT_S2_S2_",
+            "     5: 0000000000000000    64 FUNC    WEAK   DEFAULT    1 inline_avx512vnni",
+            "     5: 0000000000000000     8 OBJECT  UNIQUE DEFAULT    1 table_avx512vnni",
+            "     5: 0000000000000000    64 FUNC    GLOBAL DEFAULT    1 ggml_gemv",
+            "  [ 7] .init_array       INIT_ARRAY      0000000000000000 000040 000008 08  WA  0   0  8",
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(len(baseline.object_faults(good + "\n" + line, "_avx512vnni")), 1)
+
+    def test_shipped_linux_builds_check_the_run_time_files_after_building(self):
+        # Without --built, nobody would notice AVX-512 code in the ordinary code.
+        for workflow, count in (("build.yml", 1), ("release.yml", 3), ("python-wheels.yml", 1)):
+            text = (ROOT / ".github/workflows" / workflow).read_text(encoding="utf-8")
+            with self.subTest(workflow=workflow):
+                self.assertEqual(text.count("scripts/check-cpu-baseline.py build --built"), count)
+
 
 if __name__ == "__main__":
     unittest.main()

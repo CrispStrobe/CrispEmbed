@@ -251,6 +251,12 @@ jobs:
           --target crispembed-cli crispembed-marker crispembed-server
           crispembed-quantize crispembed-shared test-backend-smoke
 
+      # ggml's VNNI kernels are chosen at run time. Now that they are built, make
+      # sure nothing in them can replace ordinary code.
+      - name: Verify the kernels chosen at run time
+        if: runner.os == 'Linux'
+        run: python3 scripts/check-cpu-baseline.py build --built
+
       - name: Smoke test (Unix)
         if: runner.os != 'Windows'
         run: |
