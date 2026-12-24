@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include "core/prefix_filter.h"
+
 #include <cstdint>
 #include <string>
 #include <unordered_map>
@@ -231,7 +233,8 @@ private:
     bool add_bos_ = true; // wrap encode() with <s> (default = historical behavior)
     bool add_eos_ = true; // wrap encode() with </s>
     int max_length_ = 512;
-    int max_token_len_ = 64;        // max byte length of any vocab token
+    int max_token_len_ = 64; // max byte length of any vocab token
+    core_prefix_filter::filter prefixes_;
     bool bpe_merge_ = false;        // SentencePiece-BPE bigram merge (Gemma/Llama)
     bool add_space_prefix_ = true;  // prepend leading ▁ dummy prefix (XLM-R)
     bool hf_normalize_ = false;     // HF Precompiled/nmt_nfkc charsmap (opt-in per consumer)

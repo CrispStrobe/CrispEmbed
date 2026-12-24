@@ -40,12 +40,36 @@ static int run() {
     expect("the former rule", ids(spm, "a\u1FB7b"), { 0, 7, 3, 3, 3, 6, 2 });
     expect("known text, former rule", ids(spm, "a ab"), { 0, 7, 7, 6, 2 });
 
+    // A long piece whose beginnings are no pieces themselves
+    SentencePieceTokenizer gaps;
+    gaps.load({ "<s>", "<pad>", "</s>", "<unk>", "\u2581", "\u2581abcdef", "a", "\u03B1\u03B2\u03B3" },
+              { 0, 0, 0, 0, -2, -1, -3, -1 }, 0, 2, 3, 1);
+    expect("a piece behind a gap", ids(gaps, "abcdef a"), { 0, 5, 4, 6, 2 });
+    expect("the same with two-byte letters", ids(gaps, "\u03B1\u03B2\u03B3a"), { 0, 4, 7, 6, 2 });
+    core_prefix_filter::filter filter;
+    std::vector<std::string> many;
+    for (int i = 0; i < 5000; i++) many.push_back("piece " + std::to_string(i * 7919));
+    filter.build(many);
+    int missed = 0, extra = 0;
+    for (int i = 0; i < 5000; i++) {
+        core_prefix_filter::filter::cursor at, other;
+        for (char c : many[i]) {
+            at.read(c);
+            missed += !filter.may_go_on(at);
+        }
+        missed += !filter.may_be_token(at);
+        for (char c : "other " + std::to_string(i)) other.read(c);
+        extra += filter.may_be_token(other);
+    }
+
     BPETokenizer bpe;
     bpe.load({ "<s>", "</s>", "\u0120in", "\u00CE\u00B1" }, {}, 1, 0, -1);
     const auto check = [](bool ok, const char * what) {
         if (!ok) fprintf(stderr, "FAILED %s\n", what);
         failures += !ok;
     };
+    check(missed == 0, "the prefix filter must not miss a token");
+    check(extra < 1000, "the prefix filter must tell most other strings");
     check(bpe.token_str(2) == "\u0120in", "BPE entry as stored");
     check(core_bpe::unicode_to_bytes(bpe.token_str(2)) == " in", "BPE leading blank");
     check(core_bpe::unicode_to_bytes(bpe.token_str(3)) == "\u03B1", "BPE bytes");

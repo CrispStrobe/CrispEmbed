@@ -4,11 +4,15 @@
   are loaded in the layout of ggml's multi-row kernels (`src/core/repack_weights.h`).
   Results are as close to F32 as before. `CRISPEMBED_ENCODER_REPACK=0` restores the
   former path.
-- **ggml: VNNI kernels in portable builds, chosen at run time**, a new AVX-512 VNNI
-  kernel for Q8_0, and a vectorized exact GELU (one `erff` call per value before; at most
-  1.7e-7 of the input off, for every model that uses it). With the layout above,
-  portable builds take 0.4 to 0.7 of the former time, depending on model and CPU.
-  Numbers in [PERFORMANCE.md](PERFORMANCE.md).
+- **ggml: VNNI kernels in portable builds, chosen at run time**, new Q8_0 and Q4_K
+  kernels, and a vectorized exact GELU (one `erff` call per value before; at most
+  1.7e-7 of the input off, for every model that uses it).
+- **ggml: attention over fewer than 64 tokens, or a number that is no multiple of 64**,
+  computes only what is there. Same bits from 64 tokens on, within 7e-7 below.
+- **SentencePiece (Unigram) tokenizers** skip lengths that no token has
+  (`src/core/prefix_filter.h`): 0.024 ms per text instead of 0.75, same ids.
+- Together, portable builds take 0.3 to 0.6 of the former time, depending on model and
+  CPU. Numbers in [PERFORMANCE.md](PERFORMANCE.md).
 - **ggml: the AMX path** read and wrote out of bounds when a 2-D matrix met input with
   a batch dimension. Fixed, with a test (`tests/test-extra-buft-mul-mat.cpp` in ggml).
 - **Unknown characters in SentencePiece models** give one `<unk>` per run, as in Hugging

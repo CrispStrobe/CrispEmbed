@@ -41,6 +41,7 @@ bool SentencePieceTokenizer::load(const std::vector<std::string> & vocab, const 
     if (scores_.size() < vocab.size()) {
         scores_.resize(vocab.size(), 0.0f);
     }
+    prefixes_.build(vocab);
     if (!scores.empty()) unk_score_ = *std::min_element(scores.begin(), scores.end()) - 10.0f;
     // Find max token length for Viterbi window
     max_token_len_ = 0;
@@ -104,13 +105,19 @@ std::vector<int> SentencePieceTokenizer::tokenize_text(const std::string & text,
     std::vector<float> best(n + 1, -1e30f);
     std::vector<std::pair<int, int>> back(n + 1, { -1, -1 });
     best[0] = 0.0f;
+    std::string piece;
 
     for (int i = 0; i < n; i++) {
         if (best[i] <= -1e29f) continue; // unreachable position
 
         // Try all tokens starting at position i
         int max_len = std::min(max_token_len_, n - i);
+        core_prefix_filter::filter::cursor at;
         for (int len = 1; len <= max_len; len++) {
+            at.read(text[i + len - 1]);
+            if (!prefixes_.may_go_on(at)) break;
+            if (!prefixes_.may_be_token(at)) continue;
+
             // Only try lengths that end on UTF-8 character boundaries
             // (avoid splitting mid-character)
             int end = i + len;
@@ -119,7 +126,7 @@ std::vector<int> SentencePieceTokenizer::tokenize_text(const std::string & text,
                 if ((c & 0xC0) == 0x80) continue; // mid-sequence byte
             }
 
-            std::string piece = text.substr(i, len);
+            piece.assign(text, i, len);
             auto it = token_to_id_.find(piece);
             if (it == token_to_id_.end()) continue;
 

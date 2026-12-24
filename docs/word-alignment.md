@@ -85,12 +85,12 @@ machine with AVX-512. "Before" is the version without the faster kernels of 24 D
 
 | Model | File | Portable build, before → now | Native build (AMX), before → now |
 |---|---|---|---|
-| PhilBerta-WordAlignment | Q8_0 | 42 → 16 | 40 → 15 |
-| | compact | 46 → 23 | 33 → 18 |
-| UGARIT/grc-alignment | Q8_0 | 66 → 26 | 60 → 22 |
-| | compact | 67 → 35 | 48 → 26 |
-| awesome-align | Q8_0 | 56 → 22 | 49 → 20 |
-| | compact | 57 → 29 | 40 → 24 |
+| PhilBerta-WordAlignment | Q8_0 | 38 → 14 | 31 → 13 |
+| | compact | 39 → 14 | 27 → 14 |
+| UGARIT/grc-alignment | Q8_0 | 61 → 21 | 52 → 19 |
+| | compact | 57 → 21 | 40 → 21 |
+| awesome-align | Q8_0 | 51 → 18 | 43 → 17 |
+| | compact | 49 → 18 | 35 → 19 |
 
 ## Unknown characters
 
