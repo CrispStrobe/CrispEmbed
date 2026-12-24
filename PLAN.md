@@ -9,10 +9,13 @@ The calls and the converter are done ([guide](docs/word-alignment.md), HISTORY).
 - Publish Q8_0 and Q4_K files of the three aligners with their licences and source
   revisions, then add registry entries with SHA pins (`tools/fetch_model_hashes.py`).
 - Run `tests/word_align_parity.py` on Metal, CUDA and Vulkan before claiming GPU support.
-- `CRISPEMBED_SPM_FUSE_UNK`: decide the default. On, unknown characters give the token
-  ids of the original XLM-R tokenizer (132 of 132 texts, 108 without). It changes the
-  embeddings of texts with such characters, so measure the registered XLM-R embedders
-  and rerankers first.
+- `CRISPEMBED_ENCODER_REPACK` on Arm: ggml has kernels there too. Measure speed and
+  cosine to F32 as in PERFORMANCE.md, then decide the default. Q8_0 kernels for
+  AVX-512 without AMX would help x86.
+- ggml bug, not reached by our encoders: `ggml_backend_amx_mul_mat` with a 2-D matrix
+  and `[width, rows, batch]` input offsets the matrix by batch and adds the byte offset
+  of `dst` to a float pointer. Fix in the ggml fork, then drop `flat_input_only` in
+  `src/core/repack_weights.h`.
 - Encode many sentence pairs per graph; every sentence is one graph now.
 
 ## OCR work lanes

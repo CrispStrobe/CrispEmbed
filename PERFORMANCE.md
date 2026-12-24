@@ -1,3 +1,41 @@
+## Encoder matrices in ggml's multi-row layout (`CRISPEMBED_ENCODER_REPACK`) — 24 December 2026
+
+ggml has kernels that multiply Q8_0 and Q4_K matrices several rows at a time, but only
+for tensors in its "extra" buffer types. Encoders now load their layer matrices there.
+Shared 4-core Linux x86-64 cloud machine with AVX-512 and AMX, both arms interleaved,
+medians. Portable means `CRISPEMBED_BUILD_MODE=portable` (AVX2 kernels, `CPU_REPACK`);
+the native build used `AMX`. Milliseconds before → now:
+
+| Model | Work, threads | Portable | Native |
+|---|---|---|---|
+| PhilBerta-WordAlignment Q8_0 | sentence pair, 4 | 40 → 31 | 35 → 19 |
+| UGARIT/grc-alignment Q8_0 | sentence pair, 4 | 64 → 50 | 57 → 31 |
+| awesome-align Q8_0 | sentence pair, 4 | 55 → 42 | 48 → 25 |
+| multilingual-e5-small Q8_0 | text, 2 | 41 → 32 | 38 → 23 |
+| multilingual-e5-small Q4_K | text, 2 | 47 → 38 | 38 → 24 |
+
+The e5 rows are one run, the two arms one after the other. More rows for the aligners
+are in the [guide](docs/word-alignment.md). Loading UGARIT/grc-alignment takes 0.22 s
+instead of 0.17 s; its peak memory falls from 614 to 518 MB, because the file is read
+matrix by matrix.
+
+Output is not bit-identical; the kernels round activations differently. Against F32:
+
+| Model | Measure | Portable, before / now | Native, before / now |
+|---|---|---|---|
+| multilingual-e5-small Q8_0 | smallest cosine | 0.99976 / 0.99979 | 0.99976 / 0.99978 |
+| multilingual-e5-small Q4_K | smallest cosine | 0.98568 / 0.98572 | 0.98569 / 0.98560 |
+| granite-embedding-small-english-r2 Q8_0 | smallest cosine | 0.99974 / 0.99975 | 0.99974 / 0.99974 |
+| granite-embedding-small-english-r2 Q4_K | smallest cosine | 0.98196 / 0.98217 | 0.98215 / 0.98200 |
+| ms-marco-MiniLM-L6-v2 Q8_0 | largest score difference | 0.085 / 0.077 | 0.085 / 0.071 |
+| ms-marco-MiniLM-L6-v2 Q4_K | largest score difference | 0.519 / 0.553 | 0.526 / 0.542 |
+
+Alignment error rates move by at most 0.1 points (all three aligners at Q8_0,
+PhilBerta-WordAlignment also at Q4_K).
+Batches agree with single texts, packed and rectangular. On by default on x86-64; Arm
+and WASM were not measured and need `CRISPEMBED_ENCODER_REPACK=1`. F32 and F16 files and
+GPU backends are unaffected.
+
 ## PageCleave document splitting on CPU — 23 December 2026
 
 Shared Linux x86-64 cloud VM, Release build, one thread. The CLI took 0.22 to

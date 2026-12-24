@@ -1,3 +1,24 @@
+## Faster CPU encoders, unknown characters, entity offsets — 24 December 2026
+
+- **Faster Q8_0 and Q4_K encoders on x86-64 CPUs.** The matrices of the encoder layers
+  are loaded in the layout of ggml's multi-row kernels (`src/core/repack_weights.h`):
+  1.2 to 1.3 times faster in portable builds, 1.3 to 1.9 times in a native build with
+  AMX. Results are as close to F32 as before. `CRISPEMBED_ENCODER_REPACK=0` restores
+  the former path. Numbers in [PERFORMANCE.md](PERFORMANCE.md).
+- **Unknown characters in SentencePiece models** give one `<unk>` per run, as in Hugging
+  Face, not one per byte. multilingual-e5-small now equals the original on 28 texts with
+  such characters (smallest cosine 0.924 before). `CRISPEMBED_SPM_FUSE_UNK=0` restores
+  the former ids.
+- **Entity offsets** (`crispembed_ner_extract`) came from adding up token lengths, so
+  every `[UNK]` and every stripped accent moved the entities after it. Tokens are now
+  matched against the text (`src/core/token_offsets.h`). bert-base-NER at F32 gives the
+  entities and offsets of the original on five texts with rare scripts and odd blanks.
+- **BPE models**: `crispembed_token_str` returned an empty string for every token, and
+  entity extraction with RoBERTa-style models found nothing. Both work.
+- **`convert-bert-to-gguf.py` no longer runs code from a checkpoint.** Files that need
+  their pickle run are refused with a pointer to `legacy-bin-to-safetensors.py`.
+- A file with Q in F32 but K or V quantized was read past its end at load.
+
 ## Word alignment — 24 December 2026
 
 The link rule of awesome-align over encoder hidden states: `align_words`,

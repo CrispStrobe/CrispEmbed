@@ -459,8 +459,8 @@ CRISPEMBED_API int crispembed_set_token_layer(crispembed_context * ctx, int laye
 
 // Encode a sentence given as words. Every word is tokenized on its own, so it is
 // known for every token which word it came from; that works for WordPiece,
-// SentencePiece and byte-level BPE alike, where markers in the token strings do
-// not ("don't" is three WordPiece tokens without a ##). The configured prefix is
+// SentencePiece and byte-level BPE alike, where markers in the token strings are
+// not enough ("don't" is three WordPiece tokens without a ##). The configured prefix is
 // not applied. Words beyond the model's token limit are left out.
 // Returns RAW hidden states [*out_n_tokens x *out_dim], special tokens included,
 // valid until the next encode_* call; NULL on failure or on models without
@@ -487,7 +487,7 @@ CRISPEMBED_API const int32_t * crispembed_align_words(crispembed_context * ctx, 
 // Tokenizer family. Callers use this to interpret subword markers:
 //   1 = WordPiece (## prefix continues a word)
 //   2 = SentencePiece (U+2581 ▁ prefix starts a new word)
-//   3 = BPE (no marker in crispembed_token_str; use crispembed_encode_words)
+//   3 = BPE (a word start is "Ġ" in byte-level vocabularies, "▁" in SentencePiece-style ones)
 //   0 = unknown
 CRISPEMBED_API int crispembed_tokenizer_kind(const crispembed_context * ctx);
 

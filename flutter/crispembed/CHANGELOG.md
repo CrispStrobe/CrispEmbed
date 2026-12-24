@@ -5,6 +5,9 @@
   native library newer than 0.17.21.
 - Add `CrispEmbed.alignWords`, `encodeWords` and `setTokenLayer`: link the words of
   two sentences, or read a middle layer. Needs a native library newer than 0.17.21.
+- With such a library, texts with characters unknown to an XLM-R model (such as
+  multilingual-e5) get other vectors than before, equal to the original's. Recompute
+  stored vectors of such texts.
 
 ## 0.17.21
 

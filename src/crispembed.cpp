@@ -20,7 +20,9 @@
 #include "core/backend_modules.h"
 #include "ocr_pipeline.h"
 #include "core/env_gate.h"
+#include "core/env_value.h"
 #include "core/license_gate.h"
+#include "core/repack_weights.h"
 #include "core/word_align.h"
 
 #include <algorithm>
@@ -276,6 +278,7 @@ struct crispembed_context {
     bool use_sentencepiece = false;
     bool use_bpe = false;
     core_gguf::WeightLoad wl;
+    core_repack::weights repacked; // encoder matrices in the layout of the fast CPU kernels
     ggml_backend_t backend = nullptr;
     std::vector<ggml_backend_t> backends;
     ggml_backend_sched_t sched = nullptr;
@@ -381,6 +384,16 @@ struct crispembed_context {
 // multilingual-e5-small (250k-entry vocab KV array) — 23% of the whole CPU-path
 // init (T18). When pre_g is given we borrow it and the caller keeps ownership.
 // CRISPEMBED_GGUF_REPARSE=1 restores the pre-T18 second parse for A/B.
+// Q8_0 and Q4_K encoder matrices in the layout of ggml's multi-row CPU kernels.
+// On by default where it has been measured; elsewhere CRISPEMBED_ENCODER_REPACK=1.
+static bool encoder_repack_enabled() {
+#if defined(__x86_64__) || defined(_M_X64)
+    return !core_env::explicitly_off("CRISPEMBED_ENCODER_REPACK");
+#else
+    return core_env::on("CRISPEMBED_ENCODER_REPACK");
+#endif
+}
+
 static bool load_model(crispembed_context * ctx, const char * path, gguf_context * pre_g = nullptr) {
     auto & m = ctx->model;
     auto & hp = m.hparams;
@@ -648,9 +661,9 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
             // re-converting. Measured in tests/embed_tokenizer_parity.py;
             // CRISPEMBED_SPM_HF_NORM=0 restores the historical path.
             ctx->sp_tokenizer.set_hf_normalize(true);
-            // Unknown characters: every byte its own <unk> (as shipped), or one
-            // <unk> per run like HF. Off until measured on the embedders.
-            ctx->sp_tokenizer.set_fuse_unk(core_env::on("CRISPEMBED_SPM_FUSE_UNK"));
+            // Unknown characters: one <unk> per run like HF. Every byte used to be
+            // an <unk> of its own; CRISPEMBED_SPM_FUSE_UNK=0 restores that.
+            ctx->sp_tokenizer.set_fuse_unk(!core_env::explicitly_off("CRISPEMBED_SPM_FUSE_UNK"));
             ctx->use_sentencepiece = true;
             fprintf(stderr, "crispembed: using SentencePiece tokenizer (%d tokens, %zu scores)\n", n, scores.size());
         } else if (tokenizer_type == 1) {
@@ -768,10 +781,22 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
     ctx->compute_meta.resize(ggml_tensor_overhead() * graph_nodes + ggml_graph_overhead_custom(graph_nodes, false));
     ib.mark("sched+meta");
 
-    if (!core_gguf::load_weights(path, ctx->backend, "crispembed", ctx->wl)) {
+    // The matrices of the encoder layers only ever stand first in a mul_mat. The
+    // imatrix collector works on plain buffers.
+    const bool repack = encoder_repack_enabled() && !core_env::value("CRISPEMBED_IMATRIX_OUT");
+    const auto layer_matrix = [](const char * name) {
+        const size_t n = std::strlen(name);
+        return (std::strncmp(name, "enc.", 4) == 0 || std::strncmp(name, "blk.", 4) == 0) && n > 7 &&
+               std::strcmp(name + n - 7, ".weight") == 0;
+    };
+    if (!(repack ? core_repack::load(path, ctx->backend, "crispembed", layer_matrix, ctx->wl, ctx->repacked)
+                 : core_gguf::load_weights(path, ctx->backend, "crispembed", ctx->wl))) {
         fprintf(stderr, "crispembed: failed to load weights\n");
         return false;
     }
+    if (ctx->repacked.tensors)
+        fprintf(stderr, "crispembed: %zu encoder matrices (%.0f MB) in %s layout\n", ctx->repacked.tensors,
+                ctx->repacked.bytes / 1048576.0, ctx->repacked.kinds.c_str());
     ib.mark("weights_load");
 
     auto get = [&](const std::string & n) -> ggml_tensor * {
@@ -949,7 +974,8 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
         for (int i = 0; i < hp.n_layer; i++) {
             auto & L = m.layers[i];
             if (!L.q_w || !L.k_w || !L.v_w) continue;
-            if (L.q_w->type != GGML_TYPE_F32) continue; // skip quantized
+            // All three: a mixed recipe can leave one of them unquantized.
+            if (L.q_w->type != GGML_TYPE_F32 || L.k_w->type != GGML_TYPE_F32 || L.v_w->type != GGML_TYPE_F32) continue;
             L.qkv_w = ggml_new_tensor_2d(ctx->qkv_ctx, GGML_TYPE_F32, H, 3 * H);
             // Name the merged tensor so the imatrix collector files its matmul
             // statistics under a stable per-layer key instead of ggml's auto
@@ -3851,8 +3877,9 @@ extern "C" const char * crispembed_token_str(const crispembed_context * ctx, int
 
     if (!ctx || ctx->is_decoder) return nullptr;
     if (ctx->is_lfm2) return lfm2_embed_token_str(ctx->lfm2_ctx, id);
-    const std::string & s =
-        ctx->use_sentencepiece ? ctx->sp_tokenizer.token_str((int)id) : ctx->wp_tokenizer.token_str((int)id);
+    const std::string & s = ctx->use_bpe             ? ctx->bpe_tokenizer.token_str((int)id)
+                            : ctx->use_sentencepiece ? ctx->sp_tokenizer.token_str((int)id)
+                                                     : ctx->wp_tokenizer.token_str((int)id);
     return s.c_str();
 }
 
@@ -5753,6 +5780,7 @@ extern "C" void crispembed_free(crispembed_context * ctx) {
         ctx->qkv_ctx = nullptr;
     }
     core_gguf::free_weights(ctx->wl);
+    ctx->repacked.clear();
     if (ctx->sched) {
         ggml_backend_sched_free(ctx->sched);
         ctx->sched = nullptr;

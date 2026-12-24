@@ -153,7 +153,7 @@ public:
 
     // Unknown characters the way SentencePiece and HF handle them: one <unk> for
     // a run of characters. Off, every BYTE of such a character is an <unk> of its
-    // own ("ᾷ" gives three), which is what the shipped embedders have done.
+    // own ("ᾷ" gives three).
     void set_fuse_unk(bool on) { fuse_unk_ = on; }
 
     // C2 behavior flags (tokenizer.ggml.add_bos_token / add_eos_token):
@@ -305,6 +305,13 @@ public:
     int eos_id() const { return eos_id_; }
     int pad_id() const { return pad_id_; }
     const std::vector<std::string> & get_vocab() const { return id_to_token_; }
+    // The vocabulary entry as it is stored: byte-level vocabularies write a
+    // leading blank as "Ġ", SentencePiece-style ones as "▁". Empty out of range.
+    const std::string & token_str(int id) const {
+        static const std::string empty;
+        if (id < 0 || (size_t)id >= id_to_token_.size()) return empty;
+        return id_to_token_[(size_t)id];
+    }
 
 private:
     bool stable_spm_ties_ = false;
