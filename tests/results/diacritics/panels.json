@@ -19,10 +19,20 @@
     "words": 17001,
     "sha256": "8767370c93e7ace040085770758f48b90ddcd3c82796c9e5c6a07af80d84fa4a"
   },
+  "greek-dev": {
+    "passages": 50527,
+    "words": 915336,
+    "sha256": "c4d739d3b9dfaed39b3927dc5664bd736db7e36fd663e205d287b1ba400cb0d9"
+  },
   "greek-test": {
     "passages": 53799,
     "words": 752317,
     "sha256": "ffb5d9b1b56c285ae49d51b960a211953a16b2a9fedb3aacd16471b2aaef756e"
+  },
+  "greek-text": {
+    "passages": 213154,
+    "words": 8302015,
+    "sha256": "f41eed92ed2cf0533b92ee36bd71ee214b385e7b1a9d12009a44a190030b74b0"
   },
   "greek-train": {
     "passages": 263681,

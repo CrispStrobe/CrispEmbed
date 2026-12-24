@@ -21,19 +21,19 @@ Mishnah**. It runs in [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed)
 with ggml. For modern Hebrew, use
 [Nakdimon](https://huggingface.co/cstr/nakdimon-GGUF).
 
-| File | Size |
-|---|---:|
-| `older-hebrew-points-q8_0.gguf` | 12.2 MB |
-| `older-hebrew-points-f16.gguf` | 14.6 MB |
-| `older-hebrew-points-f32.gguf` | 19.6 MB |
+| File | Size | SHA-256 |
+|---|---:|---|
+| `older-hebrew-points-q8_0.gguf` | 12.2 MB | `d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b` |
 
-All three have the same share of words right to within 0.01 points.
+It has the same share of words right as the unreduced weights to within 0.01 points.
 
 ## Use
 
 ```bash
 crispembed --diacritize older-hebrew-points-q8_0.gguf 'בראשית ברא אלהים'
 ```
+
+This needs a CrispEmbed newer than version 0.17.22.
 
 The letters cannot change, and points that are already there stay. Accents
 (cantillation) and meteg are not added.

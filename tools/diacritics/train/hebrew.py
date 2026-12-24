@@ -12,32 +12,20 @@ heads. The labels are the sets of marks that occur in the training text.
 """
 
 import argparse
-import copy
-import hashlib
-import importlib.util
-import json
-import math
 import random
-import time
 import unicodedata
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 import torch
-from torch import nn
-
-ROOT = Path(__file__).resolve().parents[3]
-spec = importlib.util.spec_from_file_location("convert", ROOT / "models/convert-diacritizer-to-gguf.py")
-convert = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(convert)
+from common import OVERLAP, WINDOW, Tagger, arguments, convert, finish, fit, write_tensors
 
 LETTERS = [chr(c) for c in range(0x5D0, 0x5EB)]
 PUNCTUATION = [" ", "-", ",", ".", ":", ";", "?", "!", '"', "'", "(", ")"]
 ALPHABET = ["", "O", "5", *PUNCTUATION, *LETTERS]  # nothing, unknown, digit
 IDS = {c: i for i, c in enumerate(ALPHABET)}
 DAGESH, SIN = {"\u05bc"}, {"\u05c1", "\u05c2"}
-WINDOW, OVERLAP = 128, 64
 
 
 def split(text: str):
@@ -49,24 +37,6 @@ def split(text: str):
         else:
             out.append([c, "", "", ""])
     return out
-
-
-class Tagger(nn.Module):
-    def __init__(self, width: int, labels: list[int], dropout: float) -> None:
-        super().__init__()
-        self.embed = nn.Embedding(len(ALPHABET), width)
-        self.rnn = nn.ModuleList(nn.LSTM(width, width, batch_first=True, bidirectional=True) for _ in range(2))
-        self.dense = nn.Linear(width, width)
-        self.heads = nn.ModuleList(nn.Linear(width, n) for n in labels)
-        self.drop = nn.Dropout(dropout)
-
-    def forward(self, ids):
-        x = self.drop(self.embed(ids))
-        for layer in self.rnn:
-            y = layer(x)[0]
-            x = self.drop(y[..., : y.shape[-1] // 2] + y[..., y.shape[-1] // 2 :])
-        x = self.drop(self.dense(x))
-        return [h(x) for h in self.heads]
 
 
 class Corpus:
@@ -153,36 +123,15 @@ def write(model: Tagger, labels, out: str, kind: str, source: Path, name: str = 
     # A head is asked only for letters that had one of its marks in the training text.
     letters = "".join(LETTERS)
     w.heads(list(zip(("niqqud", "dagesh", "sin"), labels, (letters, letters, "\u05e9"))))
-    array = lambda t: t.detach().numpy()  # noqa: E731
-    w.tensor("embed.weight", array(model.embed.weight))
-    for i, layer in enumerate(model.rnn):
-        for name, suffix in (("fwd", ""), ("bwd", "_reverse")):
-            x, h, bx, bh = (array(getattr(layer, f"{p}_l0{suffix}")) for p in ("weight_ih", "weight_hh", "bias_ih", "bias_hh"))
-            w.tensor(f"rnn.{i}.{name}.wx", x, matrix=True)
-            w.tensor(f"rnn.{i}.{name}.wh", h.T)
-            w.tensor(f"rnn.{i}.{name}.bx", bx + bh)
-    w.tensor("dense.weight", array(model.dense.weight), matrix=True)
-    w.tensor("dense.bias", array(model.dense.bias))
-    for name, head in zip(("niqqud", "dagesh", "sin"), model.heads):
-        w.tensor(f"head.{name}.weight", array(head.weight))
-        w.tensor(f"head.{name}.bias", array(head.bias))
-    w.close()
+    write_tensors(w, model, ("niqqud", "dagesh", "sin"))
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("panels", type=Path)
-    p.add_argument("out")
+    arguments(p)
     p.add_argument("--texts", default="bible", help="of bible and mishnah, with commas")
     p.add_argument("--epochs", type=int, default=30)
-    p.add_argument("--minutes", type=float, default=1e9, help="stop after this time and keep the best epoch")
-    p.add_argument("--width", type=int, default=384, help="a multiple of 32 can be stored as q8_0")
-    p.add_argument("--smaller", default="", help="also write these types: f16, q8_0, with commas. Works after the training too")
     p.add_argument("--dropout", type=float, default=0.3)
-    p.add_argument("--rate", type=float, default=2e-3)
-    p.add_argument("--letters", type=int, default=8192, help="in a batch")
-    p.add_argument("--threads", type=int, default=torch.get_num_threads())
-    p.add_argument("--seed", type=int, default=1)
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     torch.manual_seed(a.seed)
@@ -191,63 +140,19 @@ def main() -> None:
     sources = [a.panels / f"hebrew-{t}-train.txt" for t in texts]
     train = Corpus(sources)
     dev = [Corpus([a.panels / f"hebrew-{t}-dev.txt"], train.labels) for t in texts]
-    model = Tagger(a.width, [len(x) for x in train.labels], a.dropout)
-    average = copy.deepcopy(model)
-    each = sum(len(v[0]) for v in train.verses) // a.letters
-    steps = each * a.epochs
-    optimizer = torch.optim.AdamW(model.parameters(), a.rate, weight_decay=0.01)
-    curve = lambda s: min((s + 1) / (0.05 * steps), 0.5 + 0.5 * math.cos(math.pi * s / steps)) + 0.01  # noqa: E731
-    schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, curve)
-    print("labels", [len(x) for x in train.labels], "weights", sum(p.numel() for p in model.parameters()), "steps", steps, flush=True)
+    model = Tagger(len(ALPHABET), a.width, [len(x) for x in train.labels], a.dropout)
     name = "Biblical Hebrew points" if texts == ["bible"] else "Older Hebrew points"
-    start, best, log = time.time(), -1.0, []
-    stored = Path(a.out + ".state")
-    if stored.exists():
-        state = torch.load(stored, weights_only=False)
-        assert state["steps"] == steps, f"{stored} is from a run with other settings"
-        for part, value in zip((model, average, optimizer, schedule), state["parts"]):
-            part.load_state_dict(value)
-        rng.setstate(state["rng"])
-        torch.set_rng_state(state["torch"])
-        best, log = state["best"], state["log"]
-        print("continues after epoch", len(log), flush=True)
-    for epoch in range(len(log), a.epochs):
-        total = n = 0
-        for x, y in train.batches(rng, a.letters):
-            loss = sum(nn.functional.cross_entropy(h.flatten(0, 1), y[..., i].flatten(), ignore_index=-1) for i, h in enumerate(model(x)))
-            optimizer.zero_grad()
-            loss.backward()
-            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            optimizer.step()
-            schedule.step()
-            with torch.no_grad():
-                keep = min(0.995, n / (n + 10) if not epoch else 1)
-                for e, m in zip(average.parameters(), model.parameters()):
-                    e.lerp_(m, 1 - keep)
-            total, n = total + loss.item(), n + 1
-        each_right = [words_right(average, d) for d in dev]
-        right = sum(each_right) / len(each_right)
-        log.append({"epoch": epoch + 1, "loss": round(total / n, 4), "dev_words_right": round(right, 2)})
-        if len(dev) > 1:
-            log[-1] |= {t: round(x, 2) for t, x in zip(texts, each_right)}
-        print(json.dumps(log[-1]), f"{time.time() - start:.0f} s", flush=True)
-        if right > best:
-            best = right
-            write(average, train.labels, a.out, "f32", sources[0], name)
-            torch.save({"model": average.state_dict(), "labels": train.labels, "width": a.width}, a.out + ".pt")
-        state = {"steps": steps, "parts": [x.state_dict() for x in (model, average, optimizer, schedule)],
-                 "rng": rng.getstate(), "torch": torch.get_rng_state(), "best": best, "log": log}  # fmt: skip
-        torch.save(state, str(stored) + ".new")
-        Path(str(stored) + ".new").replace(stored)
-        if time.time() - start > a.minutes * 60:
-            break
-    kept = torch.load(a.out + ".pt", weights_only=False)
-    average.load_state_dict(kept["model"])
-    for kind in filter(None, a.smaller.split(",")):
-        write(average, kept["labels"], f"{a.out.removesuffix('.gguf')}-{kind}.gguf", kind, sources[0], name)
-    card = {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items() if k not in ("panels", "out", "threads", "smaller")}
-    card |= {"train_sha256": {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sources}, "gguf_sha256": hashlib.sha256(Path(a.out).read_bytes()).hexdigest()}
-    Path(a.out + ".json").write_text(json.dumps(card | {"best_dev_words_right": round(best, 2), "epochs_run": log}, indent=2) + "\n")
+    each = sum(len(v[0]) for v in train.verses) // a.letters
+
+    def score(m):
+        each_right = [words_right(m, d) for d in dev]
+        return sum(each_right) / len(each_right), {t: round(x, 2) for t, x in zip(texts, each_right)} if len(dev) > 1 else {}
+
+    average, best, log = fit(
+        model, a, each, lambda: train.batches(rng, a.letters), score, rng, {"labels": train.labels, "width": a.width},
+        lambda m, out, kind: write(m, train.labels, out, kind, sources[0], name),
+    )  # fmt: skip
+    finish(average, a, best, log, sources, lambda m, labels, out, kind: write(m, labels, out, kind, sources[0], name))
 
 
 if __name__ == "__main__":

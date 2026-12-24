@@ -12,6 +12,8 @@ hash is an error. --freeze writes that file. Sources are cloned into FOLDER
   hebrew-mishnah-{train,dev,test} the edition after the Kaufmann manuscript, public domain
   arabic-{news,wikinews,classical,quran}
   greek-{train,test}              Perseus (CC BY-SA 4.0); the test authors are not in train
+  greek-dev                       small authors in Perseus that are not in greek-test
+  greek-text                      Perseus with punctuation, without the authors of both
 
 Do not train on arabic-classical: it comes from Tashkeela (GPL-2.0).
 """
@@ -145,6 +147,7 @@ def arabic(folder: Path):
 
 
 GREEK = re.compile("[\u0370-\u03ff\u1f00-\u1fff\u0300-\u0345]+[\u2019\u02bc'\u1fbd]?")
+GREEK_TEXT = re.compile(GREEK.pattern + "[,.\u00b7\u0387;:]?")
 
 
 def greek(folder: Path):
@@ -152,13 +155,15 @@ def greek(folder: Path):
     authors = sorted({f.parts[-3] for f in files})
     random.Random(1).shuffle(authors)
     held = set(authors[:12])
+    small = [a for a in authors[12:] if sum(f.parts[-3] == a for f in files) <= 6]
+    dev = set(small[:20])
 
-    def passages(path):
+    def passages(path, pattern=GREEK):
         text = path.read_text(encoding="utf-8", errors="ignore")
         text = text[max(0, text.find("<text")) :]
         text = re.sub(r"<(note|bibl|head|speaker|foreign)\b.*?</\1>", " ", text, flags=re.S)
         for part in re.split(r"</(?:p|div|l|sp|lg)>", text):
-            words = [nfc(w) for w in GREEK.findall(nfd(re.sub("<[^>]+>", "", part)))]
+            words = [nfc(w) for w in pattern.findall(nfd(re.sub("<[^>]+>", "", part)))]
             if words:
                 yield " ".join(words)
 
@@ -172,6 +177,9 @@ def greek(folder: Path):
                     left -= len(p.split())
     yield "greek-test", test
     yield "greek-train", [p for f in files if f.parts[-3] not in held for p in passages(f)]
+    # For training: other authors choose the settings, and the text keeps its punctuation.
+    yield "greek-dev", [p for f in files if f.parts[-3] in dev for p in passages(f)]
+    yield "greek-text", [p for f in files if f.parts[-3] not in held | dev for p in passages(f, GREEK_TEXT)]
 
 
 def main() -> int:
