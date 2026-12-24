@@ -1,10 +1,16 @@
 ## Faster CPU encoders, unknown characters, entity offsets — 24 December 2026
 
 - **Faster Q8_0 and Q4_K encoders on x86-64 CPUs.** The matrices of the encoder layers
-  are loaded in the layout of ggml's multi-row kernels (`src/core/repack_weights.h`):
-  1.2 to 1.3 times faster in portable builds, 1.3 to 1.9 times in a native build with
-  AMX. Results are as close to F32 as before. `CRISPEMBED_ENCODER_REPACK=0` restores
-  the former path. Numbers in [PERFORMANCE.md](PERFORMANCE.md).
+  are loaded in the layout of ggml's multi-row kernels (`src/core/repack_weights.h`).
+  Results are as close to F32 as before. `CRISPEMBED_ENCODER_REPACK=0` restores the
+  former path.
+- **ggml: VNNI kernels in portable builds, chosen at run time**, a new AVX-512 VNNI
+  kernel for Q8_0, and a vectorized exact GELU (one `erff` call per value before; at most
+  1.7e-7 of the input off, for every model that uses it). With the layout above,
+  portable builds take 0.4 to 0.7 of the former time, depending on model and CPU.
+  Numbers in [PERFORMANCE.md](PERFORMANCE.md).
+- **ggml: the AMX path** read and wrote out of bounds when a 2-D matrix met input with
+  a batch dimension. Fixed, with a test (`tests/test-extra-buft-mul-mat.cpp` in ggml).
 - **Unknown characters in SentencePiece models** give one `<unk>` per run, as in Hugging
   Face, not one per byte. multilingual-e5-small now equals the original on 28 texts with
   such characters (smallest cosine 0.924 before). `CRISPEMBED_SPM_FUSE_UNK=0` restores

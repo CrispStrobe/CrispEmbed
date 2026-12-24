@@ -10,10 +10,6 @@
 //
 // A tensor in an extra buffer can only be the first operand of ggml_mul_mat. It
 // cannot be read back, viewed or copied.
-//
-// Give the matrices 2-D input, [width, rows]. ggml's AMX path (native builds on
-// newer Intel servers) reads and writes out of bounds with [width, rows, batch],
-// and its supports_op does not say so. `flat_input_only` tells when that applies.
 
 #pragma once
 
@@ -38,7 +34,6 @@ struct weights {
     std::vector<ggml_context *> contexts;
     std::vector<ggml_backend_buffer_t> buffers;
     size_t tensors = 0, bytes = 0;
-    bool flat_input_only = false;
     std::string kinds; // buffer types in use, for the log
 
     void clear() {
@@ -47,7 +42,6 @@ struct weights {
         buffers.clear();
         contexts.clear();
         tensors = bytes = 0;
-        flat_input_only = false;
         kinds.clear();
     }
 };
@@ -176,7 +170,6 @@ inline bool load(const char * path, ggml_backend_t backend, const char * tag, bo
             packed.tensors++;
             packed.bytes += data.size();
         }
-        packed.flat_input_only |= std::strcmp(ggml_backend_buft_name(types[i]), "AMX") == 0;
         packed.kinds += (packed.kinds.empty() ? "" : ", ") + std::string(ggml_backend_buft_name(types[i]));
     }
     return true;

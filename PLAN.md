@@ -10,12 +10,10 @@ The calls and the converter are done ([guide](docs/word-alignment.md), HISTORY).
   revisions, then add registry entries with SHA pins (`tools/fetch_model_hashes.py`).
 - Run `tests/word_align_parity.py` on Metal, CUDA and Vulkan before claiming GPU support.
 - `CRISPEMBED_ENCODER_REPACK` on Arm: ggml has kernels there too. Measure speed and
-  cosine to F32 as in PERFORMANCE.md, then decide the default. Q8_0 kernels for
-  AVX-512 without AMX would help x86.
-- ggml bug, not reached by our encoders: `ggml_backend_amx_mul_mat` with a 2-D matrix
-  and `[width, rows, batch]` input offsets the matrix by batch and adds the byte offset
-  of `dst` to a float pointer. Fix in the ggml fork, then drop `flat_input_only` in
-  `src/core/repack_weights.h`.
+  cosine to F32 as in PERFORMANCE.md, then decide the default.
+- Merge the ggml commits this repository now points to into `crispstrobe-ops`.
+- Q4_K and Q4_0 kernels reach 78 and 68 GMAC/s per thread with AVX-512 VNNI, Q8_0 130.
+  A persistent thread pool was tried and changed nothing at 4 threads.
 - Encode many sentence pairs per graph; every sentence is one graph now.
 
 ## OCR work lanes

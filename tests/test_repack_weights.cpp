@@ -87,7 +87,6 @@ static int run() {
         for (const char * name : { "enc.0.attn.q.weight", "enc.0.ffn.fc1.weight", "enc.0.odd.weight" }) {
             for (int64_t rows : { 1, 4, 13 }) {
                 for (int64_t batch : { 1, 3 }) {
-                    if (batch > 1 && packed.flat_input_only) continue;
                     const auto x = values(256 * rows * batch, 9);
                     const auto a = multiply(cpu, plain.tensors[name], x, rows, batch);
                     const auto b = multiply(cpu, fast.tensors[name], x, rows, batch);

@@ -347,7 +347,8 @@ The prebuilt release archives and wheels are all built this way. Their floor is:
 | aarch64 (Linux) | `armv8.2-a+fp16+dotprod` | Neoverse N1/V1, Cortex-A76 and newer |
 | arm64 (macOS) | Apple clang default for arm64 | Apple Silicon (M1 and newer) |
 
-No release artifact uses AVX-512 or AMX: no current Intel consumer CPU has
+No release artifact requires AVX-512 or AMX: no current Intel consumer CPU has
+them. Encoders with quantized weights use VNNI instructions where the CPU has
 them. On a pre-AVX2 CPU, build from source with `-DGGML_NATIVE=OFF
 -DGGML_AVX2=OFF -DGGML_AVX=OFF` (much slower, but it runs).
 

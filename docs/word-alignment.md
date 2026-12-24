@@ -80,17 +80,17 @@ awesome-align never saw Ancient Greek. Its row shows the effect of quantization,
 quality on modern languages, which was not measured here. GPU backends were not tested.
 
 Time per sentence pair in ms, 4 threads, medians on a shared 4-core Linux x86-64 cloud
-machine. "Before" is the same build with `CRISPEMBED_ENCODER_REPACK=0`
-([details](../PERFORMANCE.md)):
+machine with AVX-512. "Before" is the version without the faster kernels of 24 December
+2026; CPUs with fewer instructions gain less ([details](../PERFORMANCE.md)):
 
 | Model | File | Portable build, before → now | Native build (AMX), before → now |
 |---|---|---|---|
-| PhilBerta-WordAlignment | Q8_0 | 40 → 31 | 35 → 19 |
-| | compact | 41 → 32 | 30 → 21 |
-| UGARIT/grc-alignment | Q8_0 | 64 → 50 | 57 → 31 |
-| | compact | 59 → 51 | 44 → 33 |
-| awesome-align | Q8_0 | 55 → 42 | 48 → 25 |
-| | compact | 52 → 43 | 37 → 27 |
+| PhilBerta-WordAlignment | Q8_0 | 42 → 16 | 40 → 15 |
+| | compact | 46 → 23 | 33 → 18 |
+| UGARIT/grc-alignment | Q8_0 | 66 → 26 | 60 → 22 |
+| | compact | 67 → 35 | 48 → 26 |
+| awesome-align | Q8_0 | 56 → 22 | 49 → 20 |
+| | compact | 57 → 29 | 40 → 24 |
 
 ## Unknown characters
 

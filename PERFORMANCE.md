@@ -1,40 +1,57 @@
-## Encoder matrices in ggml's multi-row layout (`CRISPEMBED_ENCODER_REPACK`) — 24 December 2026
+## Quantized encoders on x86-64 CPUs — 24 December 2026
 
-ggml has kernels that multiply Q8_0 and Q4_K matrices several rows at a time, but only
-for tensors in its "extra" buffer types. Encoders now load their layer matrices there.
-Shared 4-core Linux x86-64 cloud machine with AVX-512 and AMX, both arms interleaved,
-medians. Portable means `CRISPEMBED_BUILD_MODE=portable` (AVX2 kernels, `CPU_REPACK`);
-the native build used `AMX`. Milliseconds before → now:
+Three changes: encoder matrices are loaded in the layout of ggml's multi-row kernels
+(`CRISPEMBED_ENCODER_REPACK`), portable builds use VNNI kernels where the CPU has them,
+and the exact GELU is vectorized. Shared 4-core Linux x86-64 cloud machine with AVX-512
+and AMX, 4 threads, both arms interleaved, medians of 3 runs. "Before" is the former ggml
+with the former layout. Milliseconds per sentence pair (aligners) or text (e5):
 
-| Model | Work, threads | Portable | Native |
+| Model | Portable, before → now | Native (AMX), before → now |
+|---|---|---|
+| PhilBerta-WordAlignment Q8_0 | 42 → 16 | 40 → 15 |
+| UGARIT/grc-alignment Q8_0 | 66 → 26 | 60 → 22 |
+| awesome-align Q8_0 | 56 → 22 | 49 → 20 |
+| multilingual-e5-small Q8_0 | 36 → 16 | 34 → 17 |
+| multilingual-e5-small Q4_K | 38 → 21 | 33 → 20 |
+
+Portable means `CRISPEMBED_BUILD_MODE=portable`. The gain there depends on the CPU. The
+same machine held to lower levels with `GGML_REPACK_X86_LEVEL`, so these are not timings
+of such CPUs:
+
+| Kernels | PhilBerta Q8_0 | e5-small Q8_0 | e5-small Q4_K |
 |---|---|---|---|
-| PhilBerta-WordAlignment Q8_0 | sentence pair, 4 | 40 → 31 | 35 → 19 |
-| UGARIT/grc-alignment Q8_0 | sentence pair, 4 | 64 → 50 | 57 → 31 |
-| awesome-align Q8_0 | sentence pair, 4 | 55 → 42 | 48 → 25 |
-| multilingual-e5-small Q8_0 | text, 2 | 41 → 32 | 38 → 23 |
-| multilingual-e5-small Q4_K | text, 2 | 47 → 38 | 38 → 24 |
+| AVX-512 VNNI | 42 → 16 | 36 → 16 | 38 → 21 |
+| AVX-VNNI | 42 → 21 | 36 → 18 | 38 → 24 |
+| AVX2 only | 45 → 29 | 34 → 23 | 37 → 27 |
 
-The e5 rows are one run, the two arms one after the other. More rows for the aligners
-are in the [guide](docs/word-alignment.md). Loading UGARIT/grc-alignment takes 0.22 s
-instead of 0.17 s; its peak memory falls from 614 to 518 MB, because the file is read
-matrix by matrix.
+One thread, Q8_0 products alone: 50 GMAC/s before, 76 with AVX-VNNI, 130 with AVX-512
+VNNI, 148 to 249 with AMX. More rows for the aligners are in the
+[guide](docs/word-alignment.md). Loading UGARIT/grc-alignment takes 0.22 s instead of
+0.17 s; its peak memory falls from 614 to 518 MB, because the file is read matrix by
+matrix.
 
-Output is not bit-identical; the kernels round activations differently. Against F32:
+Tried and dropped: a persistent thread pool changed nothing at 4 threads with any of
+four polling levels. Splitting the products into cache-sized blocks saved 7 to 15 % with
+one thread and nothing with four, measured before the present Q8_0 kernel.
 
-| Model | Measure | Portable, before / now | Native, before / now |
+Output is not bit-identical; the kernels round activations differently. Against F32,
+with the layout off and on:
+
+| Model | Measure | Portable, off / on | Native, off / on |
 |---|---|---|---|
-| multilingual-e5-small Q8_0 | smallest cosine | 0.99976 / 0.99979 | 0.99976 / 0.99978 |
-| multilingual-e5-small Q4_K | smallest cosine | 0.98568 / 0.98572 | 0.98569 / 0.98560 |
-| granite-embedding-small-english-r2 Q8_0 | smallest cosine | 0.99974 / 0.99975 | 0.99974 / 0.99974 |
-| granite-embedding-small-english-r2 Q4_K | smallest cosine | 0.98196 / 0.98217 | 0.98215 / 0.98200 |
-| ms-marco-MiniLM-L6-v2 Q8_0 | largest score difference | 0.085 / 0.077 | 0.085 / 0.071 |
-| ms-marco-MiniLM-L6-v2 Q4_K | largest score difference | 0.519 / 0.553 | 0.526 / 0.542 |
+| multilingual-e5-small Q8_0 | smallest cosine | 0.99976 / 0.99978 | 0.99978 / 0.99977 |
+| multilingual-e5-small Q4_K | smallest cosine | 0.98582 / 0.98567 | 0.98569 / 0.98567 |
+| granite-embedding-small-english-r2 Q8_0 | smallest cosine | 0.99976 / 0.99973 | 0.99975 / 0.99975 |
+| granite-embedding-small-english-r2 Q4_K | smallest cosine | 0.98194 / 0.98212 | 0.98210 / 0.98206 |
+| ms-marco-MiniLM-L6-v2 Q8_0 | largest score difference | 0.079 / 0.077 | 0.080 / 0.080 |
+| ms-marco-MiniLM-L6-v2 Q4_K | largest score difference | 0.542 / 0.538 | 0.521 / 0.552 |
 
 Alignment error rates move by at most 0.1 points (all three aligners at Q8_0,
 PhilBerta-WordAlignment also at Q4_K).
 Batches agree with single texts, packed and rectangular. On by default on x86-64; Arm
-and WASM were not measured and need `CRISPEMBED_ENCODER_REPACK=1`. F32 and F16 files and
-GPU backends are unaffected.
+and WASM were not measured and need `CRISPEMBED_ENCODER_REPACK=1`. F32 files gain only
+from GELU: 38 → 32 ms for e5-small, 45 → 39 for PhilBerta (portable, 4 threads). GPU
+backends are unaffected.
 
 ## PageCleave document splitting on CPU — 23 December 2026
 
