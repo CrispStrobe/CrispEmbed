@@ -53,6 +53,8 @@ final class CrispembedWordAlignParamsFFI extends Struct {
   external int averageWords;
   @Float()
   external double distortion;
+  @Int32()
+  external int window;
 }
 
 /// `crispembed_word_link` in the C header.
@@ -96,7 +98,8 @@ List<WordLink> alignWordsNative(
     double? softmaxThreshold,
     WordAlignMatching matching,
     bool averageWords,
-    double distortion) {
+    double distortion,
+    int window) {
   if (!lib.providesSymbol('crispembed_word_align')) {
     throw StateError('Word alignment needs a newer CrispEmbed library');
   }
@@ -127,6 +130,7 @@ List<WordLink> alignWordsNative(
     params.ref.matching = matching.index;
     params.ref.averageWords = averageWords ? 1 : 0;
     params.ref.distortion = distortion;
+    params.ref.window = window;
 
     final links = arena<Pointer<CrispembedWordLinkFFI>>();
     final n = align(ctx, strings(srcWords), srcWords.length, strings(tgtWords),

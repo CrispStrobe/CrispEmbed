@@ -137,7 +137,7 @@ class _CrispEmbedHparams(ctypes.Structure):
 class _WordAlignParams(ctypes.Structure):
     _fields_ = [("method", ctypes.c_int), ("layer", ctypes.c_int), ("extraction", ctypes.c_int),
                 ("softmax_threshold", ctypes.c_float), ("matching", ctypes.c_int),
-                ("average_words", ctypes.c_int), ("distortion", ctypes.c_float)]
+                ("average_words", ctypes.c_int), ("distortion", ctypes.c_float), ("window", ctypes.c_int)]
 
 
 class _WordLink(ctypes.Structure):
@@ -568,7 +568,7 @@ class CrispEmbed:
     def align_words(self, src_words: Sequence[str], tgt_words: Sequence[str], *, method: str = "auto",
                     layer: Optional[int] = None, extraction: str = "softmax",
                     softmax_threshold: Optional[float] = None, matching: str = "itermax",
-                    average_words: bool = False, distortion: float = 0.0) -> List[WordLink]:
+                    average_words: bool = False, distortion: float = 0.0, window: int = 0) -> List[WordLink]:
         """Link the words of a sentence to the words of its translation.
 
         Both sides are lists of words with punctuation separate; the links'
@@ -576,8 +576,12 @@ class CrispEmbed:
         extraction and softmax_threshold), "simalign" (uses matching,
         average_words and distortion) or "auto" (what the GGUF was converted
         for, else SimAlign). matching is "inter", "itermax", "mwmf", "fwd" or
-        "rev". Needs a multilingual WordPiece or SentencePiece encoder; words
-        past its length limit (510 subwords for mBERT and XLM-R) get no links.
+        "rev". Needs a multilingual WordPiece or SentencePiece encoder.
+
+        For paragraphs set window=128: they are divided at sentence ends that
+        belong together, looked for in windows of that many subwords, and each
+        part is aligned alone. 0 aligns the texts as a whole, like upstream,
+        unless they are too long for the encoder.
         """
         self._require_word_align()
         params = self._lib.crispembed_word_align_default_params()
@@ -592,6 +596,7 @@ class CrispEmbed:
             params.softmax_threshold = softmax_threshold
         params.average_words = int(average_words)
         params.distortion = distortion
+        params.window = window
         src, tgt = self._word_array(src_words), self._word_array(tgt_words)
         links = ctypes.POINTER(_WordLink)()
         n = self._lib.crispembed_word_align(self._ctx, src, len(src), tgt, len(tgt),

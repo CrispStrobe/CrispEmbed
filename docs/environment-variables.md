@@ -561,7 +561,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-586 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+587 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -718,6 +718,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_WARN_UNK` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` |  |
 | `CRISPEMBED_WASM_Q8_0_ROUND` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | value-parsed opt-in is enabled. Settings belong to this backend/context; changing another context's environment cannot rewrite an existing plan. |
 | `CRISPEMBED_WORD_ALIGN` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` | CRISPEMBED_WORD_ALIGN=0 disables word alignment on every surface. |
+| `CRISPEMBED_WORD_ALIGN_WINDOW` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` | CRISPEMBED_WORD_ALIGN_WINDOW=0 always aligns texts as a whole, and drops what is too long for the encoder. |
 
 ### crispembed_diff
 

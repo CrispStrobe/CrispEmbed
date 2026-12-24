@@ -49,4 +49,24 @@ std::vector<link> awesome(const sentence & src, const sentence & tgt, extraction
 std::vector<link> simalign(const sentence & src, const sentence & tgt, matching mode, bool average_words,
                            float distortion);
 
+// Not from upstream, which aligns single sentences: the longer a text, the more
+// words find a wrong partner far away. These two find where to divide a pair of
+// texts, given the links of a first pass. *_ends[k] says that a sentence can end
+// after word k, and sizes the texts. A cut is the number of words before it.
+struct cut {
+    int src = 0;
+    int tgt = 0;
+};
+// Sentence ends that belong together, in order. A sentence without a partner stays
+// together with the next one.
+std::vector<cut> sentence_cuts(const std::vector<link> & links, const std::vector<char> & src_ends,
+                               const std::vector<char> & tgt_ends);
+// A late place that few links cross, for a part without such sentence ends.
+// Without links, in proportion to the words left: rest_* follow after this part.
+cut any_cut(const std::vector<link> & links, int n_src, int n_tgt, int rest_src, int rest_tgt);
+
+// Whether a sentence can end after word k, for each word: it closes with . ! ? or
+// a similar mark, or it is a quote or bracket after such a word.
+std::vector<char> sentence_ends(const char * const * words, int n_words);
+
 } // namespace word_align

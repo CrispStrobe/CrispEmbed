@@ -47,8 +47,45 @@ refused.
 Both sides are lists of words, with punctuation as separate words. Links refer
 to positions in these lists. An empty word is allowed and gets no link.
 
-Align sentence by sentence. mBERT and XLM-R take 510 subwords per side; words
-after that get no links, and a warning goes to stderr.
+Align sentence by sentence if you can: both methods were made for that, and the
+longer a text is, the more words find a wrong partner. If you have whole
+paragraphs, set `window` to 128.
+
+### Paragraphs
+
+With `window` set, sentence ends that belong together are looked for in windows
+of that many subwords, and each part between them is aligned alone. The number of
+sentences may differ between the two sides. A text without `.`, `!`, `?` or
+similar marks is divided where few links cross.
+
+Without `window`, texts are aligned as a whole like in the original projects. Only
+texts beyond the encoder's limit (510 subwords per side for mBERT and XLM-R) are
+divided anyway. `CRISPEMBED_WORD_ALIGN_WINDOW=0` turns every division off; words
+beyond the limit then get no links, and a warning goes to stderr.
+
+Alignment error rate on joined sentence pairs, lower is better. "Whole" is
+`CRISPEMBED_WORD_ALIGN_WINDOW=0`, so the 500 to 750-word texts are also cut off:
+
+| Model | Text | Sentence by sentence | Whole | `window` 128 |
+|---|---|---|---|---|
+| awesome-align Q8_0 | fr-en, 61 words | 4.0 | 4.6 | 4.0 |
+| | fr-en, 152 words | 4.0 | 7.6 | 4.0 |
+| | fr-en, 610 words | 4.0 | 50.9 | 4.0 |
+| | same, every seventh sentence not translated | 4.5 | 29.2 | 6.4 |
+| | same as 610 words, without `.` `!` `?` | 4.7 | 47.0 | 10.1 |
+| | ro-en, 663 words | 18.6 | 63.3 | 22.2 |
+| | zh-en, 761 words | 13.0 | 53.7 | 13.0 |
+| | ja-en, 502 words | 36.4 | 67.8 | 36.7 |
+| SimAlign, multilingual MiniLM | fr-en, 64 words | 11.7 | 11.4 | 12.2 |
+| | fr-en, 163 words | 11.6 | 31.8 | 13.4 |
+| | fr-en, 660 words | 13.1 | 65.9 | 13.8 |
+| | same, without `.` `!` `?` | 12.1 | 66.8 | 34.0 |
+| | zh-en, 746 words | 29.4 | 79.8 | 64.5 |
+
+These are small samples, 20 to 80 sentence pairs per row. A model that is weak on
+a language pair also finds the sentence ends less often, as the last row shows.
+Dividing takes two to seven times as long, because most words go through the
+encoder at least twice.
 
 ## Interfaces
 
@@ -58,7 +95,7 @@ after that get no links, and a warning goes to stderr.
 | Rust | `CrispEmbed::align_words(&src, &tgt, &WordAlignOptions::default())` |
 | Python | `CrispEmbed.align_words(src, tgt)` |
 | Dart | `CrispEmbed.alignWords(src, tgt)` |
-| CLI | `--align "source \|\|\| target"`, or `--align -f FILE` with one pair per line; `--json` adds scores |
+| CLI | `--align "source \|\|\| target"`, or `--align -f FILE` with one pair per line; `--json` adds scores, `--align-window 128` divides paragraphs |
 
 `crispembed_encode_words` (Rust and Python: `encode_words`) returns the hidden
 states and the word index of each row, for your own matching.
@@ -88,6 +125,7 @@ for link in links {
 | `matching` | SimAlign | `itermax` | See below |
 | `average_words` | SimAlign | off | Match averaged word vectors instead of subwords |
 | `distortion` | SimAlign | 0 | Penalty for links far from the diagonal, 0 to 1 |
+| `window` | both | 0, off | Divide paragraphs, looking for sentence ends in windows of this many subwords; see [Paragraphs](#paragraphs) |
 
 SimAlign matchings, from few and reliable links to many: `inter` (both words
 prefer each other), `itermax` (`inter` plus a second round), `mwmf` (best
@@ -153,4 +191,5 @@ python tests/word_align_parity.py --model awesome-align-co-f32.gguf \
   --reference enfr.jsonl --gold awesome-align/examples/enfr.gold --one-based
 ```
 
-`test-word-align` replays the extraction rules alone in CI, without a model.
+`test-word-align` replays the extraction rules alone in CI, without a model, and
+checks where paragraphs are divided.

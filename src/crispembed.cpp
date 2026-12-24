@@ -3750,11 +3750,22 @@ struct word_hidden {
 
 } // namespace
 
-// Tokenize each word on its own (both upstreams do), run one sentence through
-// the first `layer` layers and drop the special-token rows. False on failure;
-// a sentence without any subword succeeds with no rows.
-static bool encode_words(crispembed_context * ctx, const char * const * words, int n_words, int layer,
-                         word_hidden & out) {
+// The subwords of a list of words, without special tokens.
+struct word_tokens {
+    std::vector<int32_t> ids;
+    std::vector<int> start; // of each word in ids, and the end
+    bool bos = false, eos = false;
+    int budget = 0; // subwords the encoder takes at once
+
+    // The word behind the last one that still fits into `size` subwords from `first`.
+    int window_end(int first, int size) const {
+        const auto it = std::upper_bound(start.begin() + first + 1, start.end(), start[first] + std::min(size, budget));
+        return std::max((int)(it - start.begin()) - 1, first + 1);
+    }
+};
+
+// Tokenize each word on its own (both upstreams do). False if a word is NULL.
+static bool tokenize_words(crispembed_context * ctx, const char * const * words, int n_words, word_tokens & out) {
     const bool spm = ctx->use_sentencepiece;
     auto encode = [&](const char * text) {
         return spm ? ctx->sp_tokenizer.encode(text) : ctx->wp_tokenizer.encode(text);
@@ -3763,37 +3774,37 @@ static bool encode_words(crispembed_context * ctx, const char * const * words, i
     // SentencePiece also keeps a lone word marker; upstream's tokenizer returns
     // nothing, so blank words get no row.
     const std::vector<int32_t> blank = encode("").ids;
-    const size_t bos = blank.front() == ctx->special_ids[0];
-    const size_t eos = blank.size() > bos && blank.back() == ctx->special_ids[1];
-    const int budget = (spm ? ctx->sp_tokenizer.max_length() : ctx->wp_tokenizer.max_length()) - (int)(bos + eos);
-
-    embed_tokens tokens;
-    if (bos) tokens.ids.push_back(ctx->special_ids[0]);
-    int dropped = 0;
+    out.bos = blank.front() == ctx->special_ids[0];
+    out.eos = blank.size() > (size_t)out.bos && blank.back() == ctx->special_ids[1];
+    out.budget = (spm ? ctx->sp_tokenizer.max_length() : ctx->wp_tokenizer.max_length()) - (int)(out.bos + out.eos);
+    out.start = { 0 };
     for (int w = 0; w < n_words; w++) {
         if (!words[w]) {
             ctx->last_word_align_error = "a word is NULL";
             return false;
         }
         const std::vector<int32_t> ids = encode(words[w]).ids;
-        if (ids == blank) continue;
-        for (size_t i = bos; i + eos < ids.size(); i++) {
-            if ((int)out.word_ids.size() >= budget) {
-                dropped++;
-                continue;
-            }
-            tokens.ids.push_back(ids[i]);
-            out.word_ids.push_back(w);
-        }
+        if (ids != blank) out.ids.insert(out.ids.end(), ids.begin() + out.bos, ids.end() - out.eos);
+        out.start.push_back((int)out.ids.size());
     }
-    if (dropped)
-        fprintf(stderr,
-                "crispembed: word alignment input exceeds %d subwords; the words behind the last %d get no links\n",
-                budget, dropped);
-    if (out.word_ids.empty()) return true;
-    if (eos) tokens.ids.push_back(ctx->special_ids[1]);
+    return true;
+}
+
+// Run the words [first, last) through the first `layer` layers and drop the
+// special-token rows. word_ids count from `first`. Subwords past the budget are
+// left out. False on failure; words without any subword succeed with no rows.
+static bool encode_words(crispembed_context * ctx, const word_tokens & words, int first, int last, int layer,
+                         word_hidden & out) {
+    const int begin = words.start[first], end = std::min(words.start[last], begin + words.budget);
+    if (begin == end) return true;
+    embed_tokens tokens;
+    if (words.bos) tokens.ids.push_back(ctx->special_ids[0]);
+    tokens.ids.insert(tokens.ids.end(), words.ids.begin() + begin, words.ids.begin() + end);
+    if (words.eos) tokens.ids.push_back(ctx->special_ids[1]);
     tokens.type_ids.assign(tokens.ids.size(), 0);
     tokens.attn_mask.assign(tokens.ids.size(), 1);
+    for (int w = first; w < last; w++)
+        for (int t = words.start[w]; t < std::min(words.start[w + 1], end); t++) out.word_ids.push_back(w - first);
 
     out.hidden = run_encoder_raw(ctx, tokens, 0, nullptr, layer);
     if (out.hidden.empty()) {
@@ -3806,9 +3817,16 @@ static bool encode_words(crispembed_context * ctx, const char * const * words, i
         return false;
     }
     const size_t dim = ctx->model.hparams.n_embd;
-    if (bos) out.hidden.erase(out.hidden.begin(), out.hidden.begin() + dim);
+    if (words.bos) out.hidden.erase(out.hidden.begin(), out.hidden.begin() + dim);
     out.hidden.resize(out.word_ids.size() * dim);
     return true;
+}
+
+static void warn_dropped_subwords(const word_tokens & words) {
+    const int dropped = (int)words.ids.size() - words.budget;
+    if (dropped > 0)
+        fprintf(stderr, "crispembed: the words exceed %d subwords; the last %d subwords are left out\n", words.budget,
+                dropped);
 }
 
 // Checks model support and resolves the layer; -1 with an error message on failure.
@@ -3845,6 +3863,7 @@ extern "C" crispembed_word_align_params crispembed_word_align_default_params(voi
     p.matching = CRISPEMBED_WORD_ALIGN_ITERMAX;
     p.average_words = 0;
     p.distortion = 0.0f;
+    p.window = 0;
     return p;
 }
 
@@ -3867,7 +3886,7 @@ extern "C" int crispembed_word_align(crispembed_context * ctx, const char * cons
         p.extraction < CRISPEMBED_WORD_ALIGN_SOFTMAX || p.extraction > CRISPEMBED_WORD_ALIGN_ENTMAX15 ||
         p.matching < CRISPEMBED_WORD_ALIGN_INTER || p.matching > CRISPEMBED_WORD_ALIGN_REV ||
         !(p.softmax_threshold >= 0.0f && p.softmax_threshold < 1.0f) ||
-        !(p.distortion >= 0.0f && p.distortion <= 1.0f)) {
+        !(p.distortion >= 0.0f && p.distortion <= 1.0f) || p.window < 0) {
         ctx->last_word_align_error = "invalid alignment parameters";
         return -1;
     }
@@ -3875,18 +3894,83 @@ extern "C" int crispembed_word_align(crispembed_context * ctx, const char * cons
     if (layer < 0) return -1;
 
     try {
-        word_hidden src, tgt;
-        if (!encode_words(ctx, src_words, n_src, layer, src) || !encode_words(ctx, tgt_words, n_tgt, layer, tgt))
-            return -1;
+        word_tokens src, tgt;
+        if (!tokenize_words(ctx, src_words, n_src, src) || !tokenize_words(ctx, tgt_words, n_tgt, tgt)) return -1;
         const int dim = ctx->model.hparams.n_embd;
-        const std::vector<word_align::link> links =
-            p.method == CRISPEMBED_WORD_ALIGN_AWESOME
-                ? word_align::awesome(src.view(dim), tgt.view(dim), (word_align::extraction)p.extraction,
-                                      p.softmax_threshold)
-                : word_align::simalign(src.view(dim), tgt.view(dim), (word_align::matching)p.matching,
-                                       p.average_words != 0, p.distortion);
-        ctx->last_word_links.reserve(links.size());
-        for (const auto & l : links) ctx->last_word_links.push_back({ l.src, l.tgt, l.score });
+        using links = std::vector<word_align::link>;
+        // The links between the words [s0, s1) and [t0, t1), counted from s0 and t0.
+        const auto align = [&](int s0, int s1, int t0, int t1, links & out) {
+            word_hidden a, b;
+            if (!encode_words(ctx, src, s0, s1, layer, a) || !encode_words(ctx, tgt, t0, t1, layer, b)) return false;
+            out = p.method == CRISPEMBED_WORD_ALIGN_AWESOME
+                      ? word_align::awesome(a.view(dim), b.view(dim), (word_align::extraction)p.extraction,
+                                            p.softmax_threshold)
+                      : word_align::simalign(a.view(dim), b.view(dim), (word_align::matching)p.matching,
+                                             p.average_words != 0, p.distortion);
+            return true;
+        };
+        const auto keep = [&](const links & part, int s0, int t0) {
+            for (const auto & l : part) ctx->last_word_links.push_back({ s0 + l.src, t0 + l.tgt, l.score });
+        };
+        const bool too_long = (int)src.ids.size() > src.budget || (int)tgt.ids.size() > tgt.budget;
+        // CRISPEMBED_WORD_ALIGN_WINDOW=0 always aligns texts as a whole, and drops
+        // what is too long for the encoder.
+        const bool divide = (p.window > 0 || too_long) && !core_env::explicitly_off("CRISPEMBED_WORD_ALIGN_WINDOW");
+        links found;
+        if (!divide) {
+            warn_dropped_subwords(src);
+            warn_dropped_subwords(tgt);
+            if (!align(0, n_src, 0, n_tgt, found)) return -1;
+            keep(found, 0, 0);
+        } else {
+            const std::vector<char> src_ends = word_align::sentence_ends(src_words, n_src);
+            const std::vector<char> tgt_ends = word_align::sentence_ends(tgt_words, n_tgt);
+            const int longest = std::max(src.budget, tgt.budget);
+            const int first_size = std::min(p.window > 0 ? p.window : 128, longest);
+            for (int s0 = 0, t0 = 0, size = first_size; s0 < n_src && t0 < n_tgt;) {
+                const int s1 = src.window_end(s0, size), t1 = tgt.window_end(t0, size);
+                const bool last = s1 == n_src && t1 == n_tgt;
+                if (!align(s0, s1, t0, t1, found)) {
+                    ctx->last_word_links.clear();
+                    return -1;
+                }
+                auto cuts = word_align::sentence_cuts(found, { src_ends.begin() + s0, src_ends.begin() + s1 },
+                                                      { tgt_ends.begin() + t0, tgt_ends.begin() + t1 });
+                if (last) {
+                    if (cuts.empty()) {
+                        keep(found, s0, t0);
+                        break;
+                    }
+                    if (cuts.back().src < s1 - s0 && cuts.back().tgt < t1 - t0) cuts.push_back({ s1 - s0, t1 - t0 });
+                } else if (cuts.empty()) {
+                    // A long sentence, or text without a counterpart on one side: look
+                    // further, but not far if there are no sentence ends to find.
+                    const bool ends = std::count(src_ends.begin() + s0, src_ends.begin() + s1, 1) > 0 &&
+                                      std::count(tgt_ends.begin() + t0, tgt_ends.begin() + t1, 1) > 0;
+                    const int limit = std::min(ends ? 4 * first_size : 2 * first_size, longest);
+                    if (size < limit) {
+                        size *= 2;
+                        continue;
+                    }
+                    cuts.push_back(word_align::any_cut(found, s1 - s0, t1 - t0, n_src - s1, n_tgt - t1));
+                }
+                // Once more without the words around, which only distract.
+                word_align::cut from;
+                const bool whole = cuts[0].src == s1 - s0 && cuts[0].tgt == t1 - t0;
+                for (const auto & to : cuts) {
+                    if (!whole && !align(s0 + from.src, s0 + to.src, t0 + from.tgt, t0 + to.tgt, found)) {
+                        ctx->last_word_links.clear();
+                        return -1;
+                    }
+                    keep(found, s0 + from.src, t0 + from.tgt);
+                    from = to;
+                }
+                if (last) break;
+                s0 += from.src;
+                t0 += from.tgt;
+                size = first_size;
+            }
+        }
     } catch (const std::bad_alloc &) {
         // The similarity matrices grow with the product of both lengths, and some
         // models take 8,192 subwords per side.
@@ -3913,8 +3997,11 @@ extern "C" const float * crispembed_encode_words(crispembed_context * ctx, const
         return nullptr;
     }
     layer = resolve_align_layer(ctx, layer);
+    word_tokens tokens;
     word_hidden out;
-    if (layer < 0 || !encode_words(ctx, words, n_words, layer, out)) return nullptr;
+    if (layer < 0 || !tokenize_words(ctx, words, n_words, tokens)) return nullptr;
+    warn_dropped_subwords(tokens);
+    if (!encode_words(ctx, tokens, 0, n_words, layer, out)) return nullptr;
     if (out.word_ids.empty()) {
         ctx->last_word_align_error = "the words contain no tokens";
         return nullptr;

@@ -614,6 +614,10 @@ class CrispEmbed {
   /// Both sides are lists of words with punctuation separate; the links refer
   /// to their indices. [extraction] and [softmaxThreshold] apply to
   /// awesome-align, [matching], [averageWords] and [distortion] to SimAlign.
+  ///
+  /// For paragraphs set [window] to 128: they are divided at sentence ends that
+  /// belong together, looked for in windows of that many subwords, and each part
+  /// is aligned alone. 0 aligns the texts as a whole unless they are too long.
   /// Needs a multilingual WordPiece or SentencePiece encoder.
   List<WordLink> alignWords(List<String> srcWords, List<String> tgtWords,
       {WordAlignMethod method = WordAlignMethod.auto,
@@ -622,10 +626,12 @@ class CrispEmbed {
       double? softmaxThreshold,
       WordAlignMatching matching = WordAlignMatching.itermax,
       bool averageWords = false,
-      double distortion = 0}) {
+      double distortion = 0,
+      int window = 0}) {
     _checkDisposed();
     return alignWordsNative(_lib, _ctx, srcWords, tgtWords, method, layer,
-        extraction, softmaxThreshold, matching, averageWords, distortion);
+        extraction, softmaxThreshold, matching, averageWords, distortion,
+        window);
   }
 
   bool get hasMaskedLm {

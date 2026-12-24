@@ -47,6 +47,7 @@ pub struct CrispembedWordAlignParams {
     pub matching: c_int,
     pub average_words: c_int,
     pub distortion: c_float,
+    pub window: c_int,
 }
 
 /// Mirror of crispembed_word_link.

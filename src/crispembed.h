@@ -482,6 +482,7 @@ typedef struct crispembed_word_align_params {
     int matching;            // simalign: _INTER / _ITERMAX (default) / _MWMF / _FWD / _REV
     int average_words;       // simalign: 0 = match subwords (default), 1 = match averaged word vectors
     float distortion;        // simalign: penalty for links far from the diagonal, 0 (default) to 1
+    int window;              // > 0: divide texts of several sentences, see below; 0 (default): only if too long
 } crispembed_word_align_params;
 
 typedef struct crispembed_word_link {
@@ -494,8 +495,13 @@ CRISPEMBED_API crispembed_word_align_params crispembed_word_align_default_params
 
 // Returns the number of links, ordered by (src, tgt), or -1 on failure (see
 // crispembed_word_align_error). params may be NULL for the defaults. *out_links
-// is owned by ctx and valid until the next crispembed_word_align call. Words
-// beyond the encoder's length limit (510 subwords for mBERT and XLM-R) get no links.
+// is owned by ctx and valid until the next crispembed_word_align call.
+//
+// Both methods were made for single sentences and link more words wrongly the
+// longer a text is. For paragraphs set `window`: the texts are divided at sentence
+// ends that belong together, which are looked for in windows of that many subwords
+// (128 is a good value), and each part is aligned alone. Texts beyond the encoder's
+// limit (510 subwords for mBERT and XLM-R) are always divided.
 CRISPEMBED_API int crispembed_word_align(crispembed_context * ctx, const char * const * src_words, int n_src,
                                          const char * const * tgt_words, int n_tgt,
                                          const crispembed_word_align_params * params,

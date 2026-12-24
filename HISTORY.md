@@ -27,6 +27,24 @@ embedding norm of NomicBERT models (largest error 3.9 in the embedding output,
 now 4.8e-7), layer 0 failed on RoPE encoders, values that are not finite made
 `mwmf` run forever, and a file without a vocabulary crashed.
 
+## Word alignment of paragraphs — 24 December 2026
+
+Words past the encoder's limit (510 subwords) got no links, and long texts below
+it were already linked badly. The new `window` option divides both texts at
+sentence ends that belong together and aligns each part alone; texts beyond the
+limit are always divided. Alignment error rate of awesome-align Q8_0 on French-English
+texts of 610 words: 50.9 before, 4.0 now, the same as sentence by sentence.
+[All measurements](docs/word-alignment.md#paragraphs), also the weak cases.
+
+In crisp-docx, which carries a bold span over to the translation, the character F1
+on 24 paragraphs of 25 sentences rises from 60.3 to 77.8 with awesome-align Q8_0
+and from 25.9 to 78.8 with multilingual MiniLM. On 60 paragraphs of 5 sentences it
+is 77.2 to 79.4 and 71.3 to 72.6. Single sentences stay the same.
+
+The default stays off, so shorter texts are aligned as a whole as in the original
+projects. `CRISPEMBED_WORD_ALIGN_WINDOW=0` brings the length limit back.
+`window` is new in `crispembed_word_align_params`, which no release contains yet.
+
 ## Word alignment: awesome-align and SimAlign — 24 December 2026
 
 Native ports of awesome-align (`5f150d45`, BSD-3-Clause) and SimAlign

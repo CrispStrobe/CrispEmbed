@@ -120,6 +120,8 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "  --align-method M awesome or simalign (default: what the model was converted for)\n");
     fprintf(stderr, "  --align-matching M  simalign: inter, itermax (default), mwmf, fwd or rev\n");
     fprintf(stderr, "  --align-layer N  hidden state to align on (default: the model's, else 8 or the last)\n");
+    fprintf(stderr, "  --align-window N for paragraphs: divide them at sentence ends, looked for in windows\n"
+                    "                   of N subwords, and align the parts (128 is good; default: 0, as a whole)\n");
     fprintf(stderr, "  --tokens-raw     encode unnormalized per-token encoder features\n");
     fprintf(stderr, "  --decide JSON    typed choices/scores/booleans: {state,questions,workflow?}\n");
     fprintf(stderr, "  --systemone JSON full joint-schema request: {model,state,questions,id?}\n");
@@ -443,14 +445,15 @@ static int cli_main(int argc, char ** argv) {
                 return 1;
             }
             align_params.matching = (int)(it - std::begin(names));
-        } else if (strcmp(argv[i], "--align-layer") == 0 && i + 1 < argc) {
+        } else if ((strcmp(argv[i], "--align-layer") == 0 || strcmp(argv[i], "--align-window") == 0) && i + 1 < argc) {
+            const char * const name = argv[i];
             char * end = nullptr;
-            const long layer = std::strtol(argv[++i], &end, 10);
-            if (end == argv[i] || *end || layer < 0 || layer > 1000) {
-                fprintf(stderr, "error: --align-layer must be a number from 0\n");
+            const long value = std::strtol(argv[++i], &end, 10);
+            if (end == argv[i] || *end || value < 0 || value > 1000000) {
+                fprintf(stderr, "error: %s must be a number from 0\n", name);
                 return 1;
             }
-            align_params.layer = (int)layer;
+            (strcmp(name, "--align-layer") == 0 ? align_params.layer : align_params.window) = (int)value;
         } else if (strcmp(argv[i], "--tokens-raw") == 0) {
             tokens_raw_mode = true;
         } else if (strcmp(argv[i], "--systemone") == 0 && i + 1 < argc) {

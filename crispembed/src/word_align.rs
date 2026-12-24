@@ -56,6 +56,11 @@ pub struct WordAlignOptions {
     pub average_words: bool,
     /// SimAlign only: penalty for links far from the diagonal, 0 to 1.
     pub distortion: f32,
+    /// For paragraphs: divide them at sentence ends that belong together, looked
+    /// for in windows of this many subwords (128 is a good value), and align each
+    /// part alone. `None` aligns the texts as a whole, like upstream, unless they
+    /// are too long for the encoder.
+    pub window: Option<u32>,
 }
 
 impl Default for WordAlignOptions {
@@ -69,6 +74,7 @@ impl Default for WordAlignOptions {
             matching: WordAlignMatching::default(),
             average_words: c.average_words != 0,
             distortion: c.distortion,
+            window: None,
         }
     }
 }
@@ -83,6 +89,7 @@ impl WordAlignOptions {
             matching: self.matching as c_int,
             average_words: self.average_words as c_int,
             distortion: self.distortion,
+            window: c_int::try_from(self.window.unwrap_or(0)).map_err(|_| "window is too large")?,
         })
     }
 }
@@ -98,9 +105,7 @@ pub struct WordLink {
 }
 
 pub(crate) fn layer_to_c(layer: Option<u32>) -> Result<c_int, String> {
-    layer.map_or(Ok(-1), |l| {
-        c_int::try_from(l).map_err(|e| e.to_string())
-    })
+    layer.map_or(Ok(-1), |l| c_int::try_from(l).map_err(|e| e.to_string()))
 }
 
 /// NUL-terminated copies of `words` with the pointer array C expects.
@@ -116,7 +121,10 @@ impl CStringArray {
             .map(|w| CString::new(w.as_ref()).map_err(|e| e.to_string()))
             .collect::<Result<Vec<_>, _>>()?;
         let ptrs = owned.iter().map(|w| w.as_ptr()).collect();
-        Ok(Self { _owned: owned, ptrs })
+        Ok(Self {
+            _owned: owned,
+            ptrs,
+        })
     }
 
     pub fn len(&self) -> Result<c_int, String> {

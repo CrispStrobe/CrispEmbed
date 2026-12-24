@@ -5,9 +5,12 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstring>
 #include <functional>
+#include <iterator>
 #include <limits>
 #include <map>
+#include <string>
 #include <utility>
 
 namespace word_align {
@@ -328,6 +331,106 @@ std::vector<link> simalign(const sentence & src, const sentence & tgt, matching 
         break;
     }
     return to_words(linked, sim, src_ids.data(), tgt_ids.data());
+}
+
+// Links on the wrong side of a cut count this often against those before it.
+static constexpr long cross_penalty = 3;
+
+std::vector<cut> sentence_cuts(const std::vector<link> & links, const std::vector<char> & src_ends,
+                               const std::vector<char> & tgt_ends) {
+    // Shorter parts have too little context, and abbreviations look like them.
+    constexpr int min_words = 5;
+    std::vector<cut> out;
+    cut last;
+    std::vector<long> before(tgt_ends.size() + 1), all(tgt_ends.size() + 1);
+    for (int i = 1; i <= (int)src_ends.size(); i++) {
+        if (!src_ends[i - 1] || i - last.src < min_words) continue;
+        // Links behind the last cut: to the first j target words, from the
+        // source words before i and from all.
+        std::fill(before.begin(), before.end(), 0);
+        std::fill(all.begin(), all.end(), 0);
+        for (const link & l : links) {
+            if (l.src < last.src || l.tgt < last.tgt) continue;
+            all[l.tgt + 1]++;
+            if (l.src < i) before[l.tgt + 1]++;
+        }
+        for (size_t j = 1; j < all.size(); j++) {
+            all[j] += all[j - 1];
+            before[j] += before[j - 1];
+        }
+        long best = 0;
+        cut found;
+        for (int j = last.tgt + min_words; j <= (int)tgt_ends.size(); j++) {
+            if (!tgt_ends[j - 1]) continue;
+            const long crossing = before.back() + all[j] - 2 * before[j];
+            const long score = before[j] - cross_penalty * crossing;
+            if (score > best) {
+                best = score;
+                found = { i, j };
+            }
+        }
+        // Enough links have to speak for it, against chance.
+        if (10 * best >= 3 * std::min(found.src - last.src, found.tgt - last.tgt) && best > 0) {
+            out.push_back(found);
+            last = found;
+        }
+    }
+    return out;
+}
+
+cut any_cut(const std::vector<link> & links, int n_src, int n_tgt, int rest_src, int rest_tgt) {
+    std::vector<std::vector<int>> of_src(n_src);
+    std::vector<long> all(n_tgt + 1, 0); // links to the first j target words
+    for (const link & l : links) {
+        of_src[l.src].push_back(l.tgt);
+        all[l.tgt + 1]++;
+    }
+    for (int j = 0; j < n_tgt; j++) all[j + 1] += all[j];
+    // Words near an edge may have their partner behind it.
+    const int max_src = n_src - n_src / 3, max_tgt = n_tgt - n_tgt / 3;
+    long best = 0, from_src = 0;
+    cut found;
+    std::vector<int> at_tgt(n_tgt, 0); // links from the first i source words
+    for (int i = 1; i <= n_src; i++) {
+        for (int j : of_src[i - 1]) at_tgt[j]++;
+        from_src += (long)of_src[i - 1].size();
+        long before = 0;
+        for (int j = 1; j <= n_tgt; j++) {
+            before += at_tgt[j - 1];
+            const long score = before - cross_penalty * (from_src + all[j] - 2 * before);
+            if (score > best && (i <= max_src || rest_src == 0) && (j <= max_tgt || rest_tgt == 0)) {
+                best = score;
+                found = { i, j };
+            }
+        }
+    }
+    if (best > 0) return found;
+    const double ratio = (double)(n_tgt + rest_tgt) / (n_src + rest_src);
+    found = { n_src, (int)std::lround(n_src * ratio) };
+    if (found.tgt > n_tgt) found = { (int)std::lround(n_tgt / ratio), n_tgt };
+    return { std::min(std::max(found.src, 1), n_src), std::min(std::max(found.tgt, 1), n_tgt) };
+}
+
+std::vector<char> sentence_ends(const char * const * words, int n_words) {
+    static const char * const marks[] = { ".",      "!",      "?",      "\u2026", "\u3002", "\uFF01",
+                                          "\uFF1F", "\uFF0E", "\u061F", "\u06D4", "\u0964" };
+    static const char * const closers[] = { "\"",     "'",      ")",      "]",      "\u201C", "\u201D",
+                                            "\u2019", "\u00BB", "\u00AB", "\u300D", "\u300F", "\uFF09" };
+    std::vector<char> out(n_words, 0);
+    for (int w = 0; w < n_words; w++) {
+        std::string s = words[w] ? words[w] : "";
+        const auto strip = [&](const char * end) {
+            const size_t k = std::strlen(end);
+            if (s.size() < k || s.compare(s.size() - k, k, end) != 0) return false;
+            s.resize(s.size() - k);
+            return true;
+        };
+        const auto strip_any = [&](const auto & list) { return std::any_of(std::begin(list), std::end(list), strip); };
+        while (strip_any(closers)) {
+        }
+        out[w] = s.empty() ? (w > 0 && out[w - 1]) : strip_any(marks);
+    }
+    return out;
 }
 
 } // namespace word_align

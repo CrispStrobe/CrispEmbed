@@ -47,7 +47,7 @@ struct options {
 
 void write_model(const options & o) {
     std::vector<std::string> words = { "<s>", "<pad>", "</s>", "red", "green", "blue", "house" };
-    while (words.size() < 104) words.push_back("[unused" + std::to_string(words.size()) + "]");
+    while (words.size() < 104) words.push_back("w" + std::to_string(words.size()));
     words.push_back("[UNK]");
     std::vector<const char *> tokens;
     for (const auto & w : words) tokens.push_back(w.c_str());
@@ -171,6 +171,44 @@ void word_vectors(crispembed_context * ctx, const std::string & label) {
     check(crispembed_word_align(ctx, words, 2, words, 2, nullptr, nullptr) >= 2, label + "align a text with itself");
 }
 
+void set_env(const char * name, const char * value) {
+#ifdef _WIN32
+    _putenv_s(name, value);
+#else
+    setenv(name, value, 1);
+#endif
+}
+
+// 96 different words against themselves, with room for fewer than 40 at once.
+void long_text(crispembed_context * ctx) {
+    std::vector<std::string> words;
+    for (int i = 8; i < 104; ++i) words.push_back("w" + std::to_string(i));
+    std::vector<const char *> list;
+    for (const auto & w : words) list.push_back(w.c_str());
+    crispembed_word_align_params p = crispembed_word_align_default_params();
+    p.layer = 0; // equal words have equal vectors
+    const auto diagonal = [&](int n_words, const std::string & label) {
+        const crispembed_word_link * links = nullptr;
+        const int n = crispembed_word_align(ctx, list.data(), n_words, list.data(), n_words, &p, &links);
+        bool same = n >= 0;
+        for (int i = 0; i < n; ++i) same = same && links[i].src == i && links[i].tgt == i && links[i].score > 0.999f;
+        check(same, label + ": each word is linked to itself, in order");
+        return n;
+    };
+    for (int window : { 0, 1, 8, 1 << 30 }) {
+        p.window = window;
+        check(diagonal(96, "long text") == 96, "all words of a long text, window " + std::to_string(window));
+        check(diagonal(20, "short text") == 20, "all words of a short text, window " + std::to_string(window));
+    }
+    p.window = 0;
+    set_env("CRISPEMBED_WORD_ALIGN_WINDOW", "0");
+    const int cut = diagonal(96, "gate off");
+    check(cut > 20 && cut < 40, "the gate restores the length limit, got " + std::to_string(cut));
+    set_env("CRISPEMBED_WORD_ALIGN_WINDOW", "1");
+    p.window = -1;
+    check(crispembed_word_align(ctx, list.data(), 2, list.data(), 2, &p, nullptr) == -1, "negative window");
+}
+
 } // namespace
 
 int main() {
@@ -205,6 +243,7 @@ int main() {
     ctx = open(rope);
     same_on_both_paths(ctx, "RoPE: ");
     word_vectors(ctx, "RoPE: ");
+    long_text(ctx);
     crispembed_free(ctx);
 
     // Alignment has to give an error, not hang or crash.

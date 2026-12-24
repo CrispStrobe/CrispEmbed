@@ -1,6 +1,7 @@
 // Replays tests/regression/word-align/heads.h: links and scores produced by the
 // original awesome-align and SimAlign code on random hidden states. No model.
 // Regenerate with tools/dump_word_align_reference.py heads.
+// Also checks where long texts are divided, which upstream does not do.
 
 #include "word_align.h"
 #include "regression/word-align/heads.h"
@@ -23,6 +24,62 @@ static std::vector<link> run(const head_case & c, const head_result & r) {
                           : name == "fwd"     ? matching::fwd
                                               : matching::rev;
     return simalign(src, tgt, mode, r.words, r.distortion);
+}
+
+// Two sentences of `len` words each, translated word by word; `noise` adds links
+// from the start of one text to the end of the other.
+static std::vector<link> two_sentences(int len, int noise) {
+    std::vector<link> out;
+    for (int i = 0; i < 2 * len; i++) out.push_back({ i, i, 1.0f });
+    for (int i = 0; i < noise; i++) out.push_back({ i, 2 * len - 1 - i, 1.0f });
+    return out;
+}
+
+static std::vector<char> ends_at(int n, std::vector<int> words) {
+    std::vector<char> out(n, 0);
+    for (int w : words) out[w] = 1;
+    return out;
+}
+
+static std::string show(const std::vector<cut> & cuts) {
+    std::string out;
+    for (const cut & c : cuts) out += std::to_string(c.src) + "/" + std::to_string(c.tgt) + " ";
+    return out;
+}
+
+static int check_division(int & checks) {
+    int failures = 0;
+    const auto same = [&](const std::string & got, const std::string & want, const char * what) {
+        checks++;
+        if (got == want) return;
+        failures++;
+        printf("FAIL %s: %s, expected %s\n", what, got.c_str(), want.c_str());
+    };
+    const char * const words[] = { "One",    ".",   "Two!", "\"",    "\"", "three",  "\u3002",
+                                   "\u300D", "3.5", "",     nullptr, ")",  "\u0964", "Hm\u2026\u201D" };
+    std::string got;
+    for (char e : sentence_ends(words, 14)) got += e ? '1' : '0';
+    same(got, "01111011000011", "sentence ends");
+
+    const std::vector<char> both = ends_at(20, { 9, 19 });
+    same(show(sentence_cuts(two_sentences(10, 0), both, both)), "10/10 20/20 ", "two sentences");
+    same(show(sentence_cuts(two_sentences(10, 3), both, both)), "20/20 ", "links that contradict the first end");
+    same(show(sentence_cuts({}, both, both)), "", "no links");
+    same(show(sentence_cuts(two_sentences(10, 0), ends_at(20, {}), both)), "", "no end in the source");
+    // "Dr." in the source only, then a sentence that only the source has.
+    std::vector<link> gap;
+    for (int i = 0; i < 10; i++) gap.push_back({ i, i, 1.0f });
+    for (int i = 20; i < 30; i++) gap.push_back({ i, i - 10, 1.0f });
+    same(show(sentence_cuts(gap, ends_at(30, { 5, 9, 19, 29 }), both)), "10/10 30/20 ",
+         "a sentence without counterpart");
+
+    // The edge of an unfinished window is left to the next one.
+    same(show({ any_cut(two_sentences(15, 0), 30, 30, 50, 50) }), "20/20 ", "no sentence ends");
+    same(show({ any_cut(two_sentences(15, 0), 30, 30, 0, 50) }), "20/20 ", "one text ends here");
+    same(show({ any_cut({}, 30, 30, 30, 90) }), "15/30 ", "in proportion, long target");
+    same(show({ any_cut({}, 30, 30, 90, 30) }), "30/15 ", "in proportion, long source");
+    same(show({ any_cut({}, 1, 30, 5000, 0) }), "1/1 ", "always goes on");
+    return failures;
 }
 
 int main() {
@@ -59,6 +116,7 @@ int main() {
             printf("FAIL: links from an unusable sentence\n");
         }
     }
+    failures += check_division(checks);
     printf("word-align heads: %d/%d checks, max score error %.2e\n", checks - failures, checks, worst);
     return failures ? 1 : 0;
 }
