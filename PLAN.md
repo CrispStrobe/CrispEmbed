@@ -286,6 +286,17 @@ activation archive and bounded CTC probability evidence are already retained
 above; do not regenerate consumed references. Independent Paddle-backbone,
 broader corpus/backend quality and calibration remain separate.
 
+## Word alignment follow-ups — 24 December 2026
+
+awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
+
+- Publish `awesome-align-with-co` as Q8_0 and F16 (BSD-3-Clause) and add registry
+  aliases with their hashes.
+- `encode_tokens` never fills MPNet's relative-position input
+  (`rel_pos_bias` in `run_encoder_raw`), so its per-token output looks undefined (found by reading the code).
+  Compare with Transformers, fix it, then allow MPNet in `crispembed_word_align`.
+- Run word alignment on a GPU backend; only CPU was tested.
+
 ## MoGe-3 native geometry runtime — 20 November 2026
 
 Bounded M0 complete-model execution now passes on actual Apple MPS at the

@@ -445,6 +445,7 @@ list(APPEND CRISPEMBED_SOURCES src/pix2struct.cpp)
 list(APPEND CRISPEMBED_SOURCES src/parseq_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/glm_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/bert_ner.cpp)
+list(APPEND CRISPEMBED_SOURCES src/word_align.cpp)
 list(APPEND CRISPEMBED_SOURCES src/got_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lfm2_vl_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lightonocr.cpp)
@@ -895,6 +896,11 @@ target_include_directories(test-bert-pretokenize PRIVATE src)
 # default safe. Links tokenizer.cpp for the end-to-end WordPiece cases.
 add_executable(test-bert-norm tests/test_bert_norm.cpp src/tokenizer.cpp)
 target_include_directories(test-bert-norm PRIVATE src)
+
+# Hermetic: awesome-align / SimAlign link extraction against outputs of the
+# original implementations (src/word_align.cpp).
+add_executable(test-word-align tests/test_word_align.cpp src/word_align.cpp)
+target_include_directories(test-word-align PRIVATE src tests)
 
 # Hermetic: position-table truncation limit and the RoBERTa cross-encoder pair
 # layout (<s> a </s></s> b </s>) — the 512-token abort and reranker score fixes.

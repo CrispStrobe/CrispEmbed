@@ -38,6 +38,7 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <iterator>
 #include <limits>
 #include <sstream>
 #include <string>
@@ -114,6 +115,11 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "  --capabilities   print model capability flags and exit\n");
     fprintf(stderr, "  --sparse         encode sparse term-weight vectors\n");
     fprintf(stderr, "  --colbert        encode ColBERT per-token vectors\n");
+    fprintf(stderr, "  --align          word-align \"source ||| target\" pairs of space-separated words;\n"
+                    "                   prints i-j links (Pharaoh format), or scored links with --json\n");
+    fprintf(stderr, "  --align-method M awesome or simalign (default: what the model was converted for)\n");
+    fprintf(stderr, "  --align-matching M  simalign: inter, itermax (default), mwmf, fwd or rev\n");
+    fprintf(stderr, "  --align-layer N  hidden state to align on (default: the model's, else 8)\n");
     fprintf(stderr, "  --tokens-raw     encode unnormalized per-token encoder features\n");
     fprintf(stderr, "  --decide JSON    typed choices/scores/booleans: {state,questions,workflow?}\n");
     fprintf(stderr, "  --systemone JSON full joint-schema request: {model,state,questions,id?}\n");
@@ -285,6 +291,8 @@ static int cli_main(int argc, char ** argv) {
     bool sparse_mode = false;
     bool colbert_mode = false;
     bool tokens_raw_mode = false;
+    bool align_mode = false;
+    crispembed_word_align_params align_params = crispembed_word_align_default_params();
     bool fill_mask_mode = false;
     std::string decision_request;
     bool systemone_mode = false;
@@ -418,6 +426,25 @@ static int cli_main(int argc, char ** argv) {
             sparse_mode = true;
         } else if (strcmp(argv[i], "--colbert") == 0) {
             colbert_mode = true;
+        } else if (strcmp(argv[i], "--align") == 0) {
+            align_mode = true;
+        } else if (strcmp(argv[i], "--align-method") == 0 && i + 1 < argc) {
+            const std::string v = argv[++i];
+            if (v != "awesome" && v != "simalign") {
+                fprintf(stderr, "error: --align-method must be awesome or simalign\n");
+                return 1;
+            }
+            align_params.method = v == "awesome" ? CRISPEMBED_WORD_ALIGN_AWESOME : CRISPEMBED_WORD_ALIGN_SIMALIGN;
+        } else if (strcmp(argv[i], "--align-matching") == 0 && i + 1 < argc) {
+            static const char * const names[] = { "inter", "itermax", "mwmf", "fwd", "rev" }; // enum order
+            const auto it = std::find(std::begin(names), std::end(names), std::string(argv[++i]));
+            if (it == std::end(names)) {
+                fprintf(stderr, "error: --align-matching must be inter, itermax, mwmf, fwd or rev\n");
+                return 1;
+            }
+            align_params.matching = (int)(it - std::begin(names));
+        } else if (strcmp(argv[i], "--align-layer") == 0 && i + 1 < argc) {
+            align_params.layer = atoi(argv[++i]);
         } else if (strcmp(argv[i], "--tokens-raw") == 0) {
             tokens_raw_mode = true;
         } else if (strcmp(argv[i], "--systemone") == 0 && i + 1 < argc) {
@@ -1379,6 +1406,7 @@ static int cli_main(int argc, char ** argv) {
     mode_count += sparse_mode ? 1 : 0;
     mode_count += colbert_mode ? 1 : 0;
     mode_count += tokens_raw_mode ? 1 : 0;
+    mode_count += align_mode ? 1 : 0;
     mode_count += fill_mask_mode ? 1 : 0;
     mode_count += !rerank_query.empty() ? 1 : 0;
     mode_count += !biencoder_query.empty() ? 1 : 0;
@@ -1389,7 +1417,7 @@ static int cli_main(int argc, char ** argv) {
         fprintf(stderr,
                 "error: choose only one encoding mode "
                 "(--sparse/--colbert/--tokens-raw/--fill-mask/--decide/--systemone/--moedern/--moedern-score/--rerank/"
-                "--biencoder/--audio/--image/--image-raw)\n");
+                "--align/--biencoder/--audio/--image/--image-raw)\n");
         return 1;
     }
 
@@ -2955,6 +2983,49 @@ static int cli_main(int argc, char ** argv) {
         fprintf(stderr, "error: no texts provided\n");
         crispembed_free(ctx);
         return 1;
+    }
+
+    if (align_mode) {
+        auto split = [](const std::string & s) {
+            std::istringstream in(s);
+            return std::vector<std::string>(std::istream_iterator<std::string>(in), {});
+        };
+        auto pointers = [](const std::vector<std::string> & words) {
+            std::vector<const char *> out;
+            for (const auto & w : words) out.push_back(w.c_str());
+            return out;
+        };
+        if (json_output) printf("[\n");
+        for (size_t i = 0; i < texts.size(); ++i) {
+            const size_t bar = texts[i].find(" ||| ");
+            if (bar == std::string::npos) {
+                fprintf(stderr, "error: text %zu is not \"source ||| target\"\n", i);
+                crispembed_free(ctx);
+                return 1;
+            }
+            const auto src = split(texts[i].substr(0, bar)), tgt = split(texts[i].substr(bar + 5));
+            const crispembed_word_link * links = nullptr;
+            const int n = crispembed_word_align(ctx, pointers(src).data(), (int)src.size(), pointers(tgt).data(),
+                                                (int)tgt.size(), &align_params, &links);
+            if (n < 0) {
+                fprintf(stderr, "error: word alignment failed for text %zu: %s\n", i, crispembed_word_align_error(ctx));
+                crispembed_free(ctx);
+                return 1;
+            }
+            if (json_output) printf("  {\"text\": \"%s\", \"links\": [", json_escape(texts[i]).c_str());
+            for (int k = 0; k < n; ++k) {
+                if (json_output)
+                    printf("%s{\"src\": %d, \"tgt\": %d, \"score\": %.6f}", k ? ", " : "", links[k].src, links[k].tgt,
+                           links[k].score);
+                else
+                    printf("%s%d-%d", k ? " " : "", links[k].src, links[k].tgt);
+            }
+            if (json_output) printf("]}%s", i + 1 < texts.size() ? "," : "");
+            printf("\n");
+        }
+        if (json_output) printf("]\n");
+        crispembed_free(ctx);
+        return 0;
     }
 
     if (tokens_raw_mode || fill_mask_mode) {

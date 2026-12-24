@@ -255,18 +255,19 @@ std::vector<std::string> WordPieceTokenizer::split_words(const std::string & tex
     return words;
 }
 
-embed_tokens WordPieceTokenizer::encode(const std::string & text) const {
-    std::vector<std::string> words = split_words(text);
+std::vector<int32_t> WordPieceTokenizer::pieces(const std::string & text) const {
+    std::vector<int32_t> ids;
+    for (const auto & w : split_words(text))
+        for (int id : wordpiece(w)) ids.push_back(id);
+    return ids;
+}
 
-    // Tokenize each word via WordPiece
+embed_tokens WordPieceTokenizer::encode(const std::string & text) const {
     std::vector<int32_t> ids;
     ids.push_back(cls_id_);
-    for (const auto & w : words) {
-        auto wp = wordpiece(w);
-        for (int id : wp) {
-            if ((int)ids.size() >= max_length_ - 1) break; // leave room for [SEP]
-            ids.push_back(id);
-        }
+    for (int32_t id : pieces(text)) {
+        if ((int)ids.size() >= max_length_ - 1) break; // leave room for [SEP]
+        ids.push_back(id);
     }
     ids.push_back(sep_id_);
 
@@ -288,16 +289,8 @@ embed_tokens WordPieceTokenizer::encode(const std::string & text) const {
 }
 
 embed_tokens WordPieceTokenizer::encode_pair(const std::string & text_a, const std::string & text_b) const {
-    // Tokenize a string to raw subword ids (no special tokens, no padding)
-    auto tokenize_raw = [&](const std::string & text) -> std::vector<int32_t> {
-        std::vector<int32_t> ids;
-        for (const auto & w : split_words(text))
-            for (int id : wordpiece(w)) ids.push_back(id);
-        return ids;
-    };
-
-    auto ids_a = tokenize_raw(text_a);
-    auto ids_b = tokenize_raw(text_b);
+    auto ids_a = pieces(text_a);
+    auto ids_b = pieces(text_b);
 
     // Truncate longest-first to fit: [CLS] a [SEP] b [SEP] = n_a + n_b + 3 tokens
     int budget = max_length_ - 3;

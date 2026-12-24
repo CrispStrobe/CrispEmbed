@@ -36,6 +36,28 @@ extern "C" {
     ) -> c_int;
 }
 
+/// Mirror of crispembed_word_align_params; obtain defaults from C.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CrispembedWordAlignParams {
+    pub method: c_int,
+    pub layer: c_int,
+    pub extraction: c_int,
+    pub softmax_threshold: c_float,
+    pub matching: c_int,
+    pub average_words: c_int,
+    pub distortion: c_float,
+}
+
+/// Mirror of crispembed_word_link.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CrispembedWordLink {
+    pub src: i32,
+    pub tgt: i32,
+    pub score: c_float,
+}
+
 #[repr(C)]
 pub struct CrispembedMarkerContext(c_void);
 
@@ -676,6 +698,40 @@ extern "C" {
     /// Tokenizer family: 1=WordPiece, 2=SentencePiece, 3=BPE, 0=unknown.
     /// Callers use this to interpret subword markers (`##` vs `▁`).
     pub fn crispembed_tokenizer_kind(ctx: *const CrispembedContext) -> c_int;
+
+    // ------------------------------------------------------------------
+    // Word alignment (awesome-align, SimAlign)
+    // ------------------------------------------------------------------
+
+    pub fn crispembed_word_align_default_params() -> CrispembedWordAlignParams;
+
+    /// Links between two pre-split sentences, ordered by (src, tgt). Returns
+    /// the count, or -1 on failure. `out_links` is owned by the context and
+    /// valid until the next call. `params` may be NULL.
+    pub fn crispembed_word_align(
+        ctx: *mut CrispembedContext,
+        src_words: *const *const c_char,
+        n_src: c_int,
+        tgt_words: *const *const c_char,
+        n_tgt: c_int,
+        params: *const CrispembedWordAlignParams,
+        out_links: *mut *const CrispembedWordLink,
+    ) -> c_int;
+
+    /// Unnormalized hidden states of pre-split words at `layer`, without
+    /// special tokens, and the word index of each row. NULL on failure.
+    pub fn crispembed_encode_words(
+        ctx: *mut CrispembedContext,
+        words: *const *const c_char,
+        n_words: c_int,
+        layer: c_int,
+        out_word_ids: *mut *const i32,
+        out_n_tokens: *mut c_int,
+        out_dim: *mut c_int,
+    ) -> *const c_float;
+
+    /// Reason for the last word-alignment failure; empty when there is none.
+    pub fn crispembed_word_align_error(ctx: *const CrispembedContext) -> *const c_char;
 
     // ------------------------------------------------------------------
     // Reranker

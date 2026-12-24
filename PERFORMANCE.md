@@ -1,3 +1,18 @@
+## Word alignment on CPU — 24 December 2026
+
+Shared Linux x86-64 cloud VM (2.1 GHz Xeon), Release build, four threads, 60
+French-English pairs of 30 words, both sides, best of three rounds each:
+
+| awesome-align model | Size | Time per pair |
+|---|---|---|
+| F32 | 597 MB | 31 ms |
+| F16 | 300 MB | 30 ms |
+| Q8_0 | 160 MB | 33 ms |
+| Q4_K | 132 MB | 25 ms |
+| PyTorch F32, encoder only, 8 layers | | 44 ms |
+
+Stopping a 12-layer mBERT at layer 8 took 30 ms per pair instead of 46 ms.
+
 ## PageCleave document splitting on CPU — 23 December 2026
 
 Shared Linux x86-64 cloud VM, Release build, one thread. The CLI took 0.22 to

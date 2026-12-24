@@ -8,6 +8,7 @@ import 'package:ffi/ffi.dart';
 
 import 'crispembed_bindings.dart';
 import 'doc_split.dart';
+import 'word_align.dart';
 
 /// Open the CrispEmbed native library for the current platform.
 ///
@@ -606,6 +607,25 @@ class CrispEmbed {
     } finally {
       calloc.free(input); calloc.free(rows); calloc.free(dim);
     }
+  }
+
+  /// Link the words of a sentence to the words of its translation.
+  ///
+  /// Both sides are lists of words with punctuation separate; the links refer
+  /// to their indices. [extraction] and [softmaxThreshold] apply to
+  /// awesome-align, [matching], [averageWords] and [distortion] to SimAlign.
+  /// Needs a multilingual WordPiece or SentencePiece encoder.
+  List<WordLink> alignWords(List<String> srcWords, List<String> tgtWords,
+      {WordAlignMethod method = WordAlignMethod.auto,
+      int? layer,
+      WordAlignExtraction extraction = WordAlignExtraction.softmax,
+      double? softmaxThreshold,
+      WordAlignMatching matching = WordAlignMatching.itermax,
+      bool averageWords = false,
+      double distortion = 0}) {
+    _checkDisposed();
+    return alignWordsNative(_lib, _ctx, srcWords, tgtWords, method, layer,
+        extraction, softmaxThreshold, matching, averageWords, distortion);
   }
 
   bool get hasMaskedLm {

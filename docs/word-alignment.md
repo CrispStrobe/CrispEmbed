@@ -1,0 +1,156 @@
+# Word alignment
+
+Links the words of a sentence to the words of its translation, for example to
+carry bold text, links or footnotes from a source document into the translated
+one. Two methods run on the encoder's hidden states, both ported from the
+original projects:
+
+- [awesome-align](https://github.com/neulab/awesome-align) (BSD-3-Clause): a
+  link needs a probability above 0.001 in both directions. It is meant for mBERT
+  models fine-tuned for alignment.
+- [SimAlign](https://github.com/cisnlp/simalign) (MIT): matching on cosine
+  similarity. It needs no fine-tuning, so plain mBERT or XLM-R will do.
+
+```bash
+crispembed -m awesome-align-co-q8_0.gguf \
+  --align "Das ist ein gutes Haus . ||| This is a good house ."
+# 0-0 1-1 2-2 3-3 4-4 5-5
+```
+
+## Getting a model
+
+No converted file is published yet. Convert one from Hugging Face:
+
+```bash
+python models/convert-bert-to-gguf.py --model aneuraz/awesome-align-with-co \
+  --output awesome-align-co-f32.gguf --word-align awesome
+```
+
+```bash
+crispembed-quantize awesome-align-co-f32.gguf awesome-align-co-q8_0.gguf q8_0
+```
+
+For SimAlign, use `--model google-bert/bert-base-multilingual-cased` or
+`--model FacebookAI/xlm-roberta-base` with `--word-align simalign`.
+
+`--word-align` stores the method in the file and keeps only the layers that are
+used: both projects align on layer 8 of 12, so a third of the encoder is left
+out. `--align-layer` picks another one.
+
+You can also align with a multilingual WordPiece or SentencePiece encoder you
+already have as a GGUF. It then uses SimAlign on layer 8 unless you say
+otherwise, and stops the forward pass there. MPNet, byte-level BPE and decoder
+models are refused.
+
+## Input
+
+Both sides are lists of words, with punctuation as separate words. Links refer
+to positions in these lists. An empty word is allowed and gets no link.
+
+Align sentence by sentence. mBERT and XLM-R take 510 subwords per side; words
+after that get no links, and a warning goes to stderr.
+
+## Interfaces
+
+| Interface | Call |
+|---|---|
+| C | `crispembed_word_align` with `crispembed_word_align_params` |
+| Rust | `CrispEmbed::align_words(&src, &tgt, &WordAlignOptions::default())` |
+| Python | `CrispEmbed.align_words(src, tgt)` |
+| Dart | `CrispEmbed.alignWords(src, tgt)` |
+| CLI | `--align "source \|\|\| target"`, or `--align -f FILE` with one pair per line; `--json` adds scores |
+
+`crispembed_encode_words` (Rust and Python: `encode_words`) returns the hidden
+states and the word index of each row, for your own matching.
+
+```rust
+use crispembed::{CrispEmbed, WordAlignOptions};
+
+let mut model = CrispEmbed::new("awesome-align-co-q8_0.gguf", 4)?;
+let links = model.align_words(
+    &["Das", "ist", "gut", "."],
+    &["This", "is", "good", "."],
+    &WordAlignOptions::default(),
+)?;
+for link in links {
+    println!("{} {} {:.3}", link.src, link.tgt, link.score);
+}
+```
+
+## Options
+
+| Option | Applies to | Default | Meaning |
+|---|---|---|---|
+| `method` | | from the GGUF, else SimAlign | `awesome` or `simalign` |
+| `layer` | both | from the GGUF, else 8 | Hidden state to align on; 0 is the embedding layer |
+| `extraction` | awesome-align | `softmax` | `softmax` or `entmax15` |
+| `softmax_threshold` | awesome-align, softmax | 0.001 | Minimum probability in both directions |
+| `matching` | SimAlign | `itermax` | See below |
+| `average_words` | SimAlign | off | Match averaged word vectors instead of subwords |
+| `distortion` | SimAlign | 0 | Penalty for links far from the diagonal, 0 to 1 |
+
+SimAlign matchings, from few and reliable links to many: `inter` (both words
+prefer each other), `itermax` (`inter` plus a second round), `mwmf` (best
+one-to-one assignment). `fwd` and `rev` take the best match per source or target
+word.
+
+`score` is 0 to 1. For awesome-align it is the link probability, for SimAlign
+`(cosine + 1) / 2`; do not compare one with the other. The original SimAlign
+returns no scores.
+
+`CRISPEMBED_WORD_ALIGN=0` disables word alignment on every surface.
+
+## Quality and speed
+
+Alignment error rate (AER, lower is better) on the gold sets that ship with
+awesome-align, with the original Python code beside this port. These are the
+settings that `aneuraz/awesome-align-with-co` and plain mBERT were run with:
+softmax for awesome-align, `itermax` for SimAlign.
+
+| Pairs | awesome-align | Port, F32 | Port, Q8_0 | Port, Q4_K | SimAlign, mBERT | Port, F32 |
+|---|---|---|---|---|---|---|
+| French-English (447) | 4.07 | 4.06 | 4.01 | 4.20 | 7.57 | 7.57 |
+| Romanian-English (248) | 22.58 | 22.58 | 22.59 | 22.74 | 27.23 | 27.23 |
+| Chinese-English (450) | 13.31 | 13.31 | 13.25 | 13.20 | 21.56 | 21.56 |
+| Japanese-English (582) | 37.36 | 37.36 | 37.30 | 37.45 | not run in full | |
+
+The fine-tuned model is clearly better than SimAlign on plain mBERT, so use it
+where its languages fit. F32 returns the same links as the original on 1,726 of
+1,727 pairs; the one missing link has a probability of 0.00099989, next to the
+cutoff. Q8_0 changes 0.6% of the links and moves the AER by less than 0.1.
+
+The awesome-align numbers match the README row of awesome-align for the model
+trained *without* `--train_co` (4.1, 22.6, 13.4, 37.4), although the Hugging Face
+copy is named `with-co`.
+
+Time per sentence pair, 30 words on average, both sides, four threads on a
+2.1 GHz Xeon VM:
+
+| | Size | Time |
+|---|---|---|
+| F32 | 597 MB | 31 ms |
+| F16 | 300 MB | 30 ms |
+| Q8_0 | 160 MB | 33 ms |
+| Q4_K | 132 MB | 25 ms |
+| PyTorch, encoder only, 8 layers | | 44 ms |
+
+Only CPU was tested. German-English was not scored: its gold set is not in the
+awesome-align repository.
+
+## Checking against the originals
+
+`tools/dump_word_align_reference.py` runs the original Python code, and
+`tests/word_align_parity.py` compares a GGUF with its output:
+
+```bash
+python tools/dump_word_align_reference.py pairs --awesome ./awesome-align --simalign ./simalign \
+  --method awesome --model aneuraz/awesome-align-with-co \
+  --pairs awesome-align/examples/enfr.src-tgt --hidden 3 --output enfr.jsonl
+```
+
+```bash
+python tests/word_align_parity.py --model awesome-align-co-f32.gguf \
+  --reference enfr.jsonl --gold awesome-align/examples/enfr.gold --one-based
+```
+
+`test-word-align` replays the extraction rules alone in CI, without a model.
