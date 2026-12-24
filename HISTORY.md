@@ -1,10 +1,13 @@
-## 24 December 2026 — Nakdimon published for `--diacritize` (part of DIA-03)
+## 24 December 2026 — Nakdimon and Ichkil published for `--diacritize` (DIA-03)
 
-`diacritizer-publish.yml` converted Nakdimon 2.0.0 from its pinned original,
+`diacritizer-publish.yml` converted Nakdimon 2.0.0 and Ichkil 0.3.0 from their pinned originals,
 found the files to be those that were measured, uploaded them to
-[cstr/nakdimon-GGUF](https://huggingface.co/cstr/nakdimon-GGUF) and read them back
-([run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51652422421)).
-`crispembed --diacritize nakdimon` takes the F16 file from the commit `0d2ec27d`.
+[cstr/nakdimon-GGUF](https://huggingface.co/cstr/nakdimon-GGUF) and
+[cstr/ichkil-GGUF](https://huggingface.co/cstr/ichkil-GGUF), and read them back
+([Nakdimon](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51652422421),
+[Ichkil](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51652426224)).
+`crispembed --diacritize nakdimon` takes the F16 file from the commit `0d2ec27d`,
+`ichkil` the Q8 file from `e34a516c`.
 
 ## 24 December 2026 — scorer, panels and clients for diacritics (DIA-01, part of DIA-03)
 
