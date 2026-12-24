@@ -1,3 +1,11 @@
+## 24 December 2026 — a model for Ancient Greek accents (DIA-05)
+
+`tools/diacritics/train/greek.py` trained 4.9M weights on Perseus without the
+authors for tuning and test. On 752,317 words by twelve unseen authors 92.7 % are
+right, against 90.4 and 91.4 % for lookups, and 96.9 % in CrispFolio together with
+its texts, against 84.8 % ([record](tests/results/diacritics/greek-model-20261224.json)).
+The comparison with Stoicheia was left out: this tagger already beats the lookup.
+
 ## 24 December 2026 — Nakdimon and Ichkil published for `--diacritize` (DIA-03)
 
 `diacritizer-publish.yml` converted Nakdimon 2.0.0 and Ichkil 0.3.0 from their pinned originals,

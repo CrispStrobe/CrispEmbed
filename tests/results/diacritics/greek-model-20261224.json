@@ -1,0 +1,174 @@
+{
+  "what": "DIA-05: trained on Greek works of the Perseus Digital Library (CC BY-SA 4.0) without the authors of greek-dev and greek-test.",
+  "training": {
+    "minutes": 1000000000.0,
+    "width": 384,
+    "rate": 0.002,
+    "letters": 8192,
+    "seed": 1,
+    "epochs": 14,
+    "round": 4.0,
+    "dropout": 0.1,
+    "train_sha256": {
+      "greek-text.txt": "f41eed92ed2cf0533b92ee36bd71ee214b385e7b1a9d12009a44a190030b74b0"
+    },
+    "gguf_sha256": "0f53254a084dd399ea9b6dc977e24de054d2d57bce853b614506c09c1cabee15",
+    "best_dev_words_right": 92.45,
+    "epochs_run": [
+      {
+        "epoch": 1,
+        "loss": 0.4534,
+        "dev_words_right": 85.28
+      },
+      {
+        "epoch": 2,
+        "loss": 0.1137,
+        "dev_words_right": 88.45
+      },
+      {
+        "epoch": 3,
+        "loss": 0.0877,
+        "dev_words_right": 89.94
+      },
+      {
+        "epoch": 4,
+        "loss": 0.0742,
+        "dev_words_right": 90.47
+      },
+      {
+        "epoch": 5,
+        "loss": 0.0673,
+        "dev_words_right": 91.17
+      },
+      {
+        "epoch": 6,
+        "loss": 0.0606,
+        "dev_words_right": 91.2
+      },
+      {
+        "epoch": 7,
+        "loss": 0.055,
+        "dev_words_right": 91.65
+      },
+      {
+        "epoch": 8,
+        "loss": 0.0507,
+        "dev_words_right": 91.95
+      },
+      {
+        "epoch": 9,
+        "loss": 0.0468,
+        "dev_words_right": 91.9
+      },
+      {
+        "epoch": 10,
+        "loss": 0.0441,
+        "dev_words_right": 92.25
+      },
+      {
+        "epoch": 11,
+        "loss": 0.0414,
+        "dev_words_right": 92.25
+      },
+      {
+        "epoch": 12,
+        "loss": 0.0396,
+        "dev_words_right": 92.39
+      },
+      {
+        "epoch": 13,
+        "loss": 0.0376,
+        "dev_words_right": 92.45
+      },
+      {
+        "epoch": 14,
+        "loss": 0.0371,
+        "dev_words_right": 92.43
+      }
+    ]
+  },
+  "files": {
+    "ancient-greek-accents-q8_0.gguf": "35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad"
+  },
+  "greek-test": {
+    "grc (F32)": {
+      "words": 752317,
+      "words_right": 92.66,
+      "words_right_without_endings": 94.21,
+      "marks_wrong": 7.79,
+      "lines_not_comparable": 0,
+      "unknown": 3.89,
+      "unknown_right": 77.04,
+      "possible": 95.51
+    },
+    "grc-q8_0": {
+      "words": 752317,
+      "words_right": 92.66,
+      "words_right_without_endings": 94.21,
+      "marks_wrong": 7.79,
+      "lines_not_comparable": 0,
+      "unknown": 3.89,
+      "unknown_right": 77.04,
+      "possible": 95.51
+    },
+    "known+grc-q8_0": {
+      "words": 752317,
+      "words_right": 93.3,
+      "words_right_without_endings": 96.33,
+      "marks_wrong": 6.87,
+      "lines_not_comparable": 0,
+      "unknown": 3.89,
+      "unknown_right": 77.04,
+      "possible": 95.51
+    },
+    "previous+grc-q8_0": {
+      "words": 752317,
+      "words_right": 94.39,
+      "words_right_without_endings": 96.77,
+      "marks_wrong": 5.82,
+      "lines_not_comparable": 0,
+      "unknown": 3.89,
+      "unknown_right": 77.04,
+      "possible": 95.51
+    }
+  },
+  "words_alike_f32_q8_0": 751965,
+  "crispfolio": {
+    "what": "Words with every mark right in CrispFolio (packages/folio_tools/tool/marks.dart), a grave apart from an acute. Learnt from 16 works, 710,100 words. The model decides words whose reading has a share below 0.9 where it is surer.",
+    "tuning": {
+      "works": [
+        "tlg0641.tlg001",
+        "tlg0027.tlg001",
+        "tlg0058.tlg001"
+      ],
+      "words": 40500,
+      "texts_only": 83.7,
+      "model_always_below_0.9": 96.58,
+      "model_if_surer": 96.6,
+      "model_if_surer_below_0.97": 96.7
+    },
+    "test": {
+      "tlg0028.tlg001+tlg002 (Antiphon)": {
+        "words": 4279,
+        "texts_only": 87.99,
+        "with_model": 97.27
+      },
+      "tlg0006.tlg003 (Euripides, Medea)": {
+        "words": 8229,
+        "texts_only": 68.64,
+        "with_model": 89.34
+      },
+      "tlg0032.tlg006 (Xenophon, Anabasis)": {
+        "words": 56525,
+        "texts_only": 88.4,
+        "with_model": 97.95
+      },
+      "tlg0638.tlg001 (Philostratus)": {
+        "words": 83864,
+        "texts_only": 83.85,
+        "with_model": 96.86
+      }
+    },
+    "note": "The first run on the tuning works gave 94.78: CrispFolio did not yet write a grave where the model writes an acute. The test works were run once, after that was fixed."
+  }
+}

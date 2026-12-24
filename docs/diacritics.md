@@ -105,18 +105,39 @@ were not measured on classical text.
 **Ancient Greek.** 752,317 words by 12 authors, learnt from 9.2 million words by
 other authors ([Perseus](https://github.com/PerseusDL/canonical-greekLit),
 CC BY-SA 4.0). Case is ignored and the grave counts as an acute.
+The test authors are Antiphon, Bacchylides, Barnabas, Callimachus, Euripides, Homer,
+Parthenius, Philostratus, Polybius, Ptolemy, Xenophon and the New Testament.
 
 | Method | Words right |
 |---|---:|
 | Most frequent form of the same letters | 90.4 % |
 | The same, given the previous word | 91.4 % |
+| A model of our own alone | 92.7 % |
+| Given the previous word, and the model for unknown words | 94.4 % |
 | Upper bound of a lookup: the right form is among those seen | 95.5 % |
+
+The model has the layout of those for older Hebrew (4.9M weights) and learnt for 14
+epochs from Perseus without the authors for tuning and test
+([record](../tests/results/diacritics/greek-model-20261224.json)). It gets 77.0 % of
+the words right that the lookup does not know. `q8_0` (12.3 MB) differs from F32 in
+352 of the 752,317 words and has the same share right. The panel has no punctuation,
+which the model knows from half of its training text.
+
+It writes a grave as an acute, since that depends only on what follows. CrispFolio
+puts the grave back, and lets the model decide words that its texts leave in doubt.
+There, with a grave apart from an acute, 96.9 % of 152,897 words in five works by four
+of the test authors are right, and 84.8 % without a model: Antiphon 97.3, Xenophon 98.0,
+Philostratus 96.9, Euripides 89.3 %. The rule was chosen on three works by authors for
+tuning, and these works were run once.
+
+Stoicheia was not measured. With 405M weights it would have to be much better to be
+worth its size.
 
 ## Corrections to the first proposal
 
 | Proposal | Finding |
 |---|---|
-| Greek is not covered | It needs a lane of its own. [Stoicheia](https://arxiv.org/abs/2608.07249) (405M parameters, [Apache-2.0](https://huggingface.co/Ericu950/Stoicheia-fold-0)) has a separate plane for diacritics and can fill it. Lookup is a strong baseline. |
+| Greek is not covered | It needs a lane of its own. [Stoicheia](https://arxiv.org/abs/2608.07249) (405M parameters, [Apache-2.0](https://huggingface.co/Ericu950/Stoicheia-fold-0)) has a separate plane for diacritics and can fill it. A model of our own with 4.9M weights does it now, see above. |
 | CATT first | Ichkil first. It is more accurate on CATT's own benchmark, has 5.6M parameters, and reads digits and punctuation, which CATT's vocabulary lacks. CATT stays as a comparison. |
 | Ichkil is mainly for modern Arabic | Tashkeela, Shamela and Hadith are among its training data. Its authors report 2.32 % wrong marks on the classical Fadel test and 2.14 % on news. |
 | Shakkala may be better on historical texts | It is far behind on news. On classical text it is unmeasured here. A TensorFlow model of 2017 gets no port without a measured win. |
