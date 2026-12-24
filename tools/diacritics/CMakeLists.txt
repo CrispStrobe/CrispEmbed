@@ -39,6 +39,8 @@ endif()
 # The same instructions as ggml, whose portable x86 build needs AVX2 as well.
 if(MSVC)
     target_compile_options(crispembed-diacritizer PRIVATE /W3 /utf-8)
+    # windows.h would replace std::numeric_limits<T>::max() in the GGUF loader.
+    target_compile_definitions(crispembed-diacritizer PRIVATE NOMINMAX)
 else()
     target_compile_options(crispembed-diacritizer PRIVATE -Wall -Wextra)
 endif()
