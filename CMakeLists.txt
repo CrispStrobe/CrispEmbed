@@ -600,6 +600,7 @@ add_executable(crispembed-cli
     examples/cli/main.cpp
     examples/cli/inpaint_cli.cpp
     examples/cli/doc_split_cli.cpp
+    examples/cli/diacritize_cli.cpp
 )
 target_include_directories(crispembed-cli PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/examples/cli

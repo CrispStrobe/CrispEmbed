@@ -30,7 +30,6 @@ on:
       - 'tests/test_diacritizer.cpp'
       - 'tests/diacritizer_fixture.h'
       - 'tools/diacritics/CMakeLists.txt'
-      - 'ggml'
       - '.github/workflows/diacritizer.yml'
   workflow_dispatch:
 

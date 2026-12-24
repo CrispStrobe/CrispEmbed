@@ -10,52 +10,74 @@ language models do not guarantee that, so they serve as references at most.
 
 ## Measurements
 
-Scored with throwaway scripts on one CPU core, with the published weights. The
-receipt lane DIA-01 replaces them with a committed scorer before any number
-here is used as a gate.
+The texts are written by `tools/diacritics/panels.py` from pinned sources and
+checked against the hashes in `tests/results/diacritics/panels.json`.
+`tools/diacritics/score.py` scores any system on them. All results, with the
+hashes of the models, are in
+[baselines-20261224.json](../tests/results/diacritics/baselines-20261224.json).
+They replace the first figures of this assessment, which differed by at most
+half a point.
+
+A word is right if all its marks are. "Unknown" are words whose letters do not
+occur in the training text.
 
 **Biblical Hebrew.** 22,779 words of Ruth, Jonah, Malachi, Ecclesiastes and
 Isaiah (Westminster Leningrad Codex, qere read, accents and meteg removed,
-qamats qatan folded). The lookup learnt from the other 34 books.
+qamats qatan folded). The lookup learnt from 30 other books; four more are kept
+to choose settings.
 
-| Method | Words fully right |
+| Method | Words right |
 |---|---:|
 | Nakdimon v2 alone | 58.1 % |
-| Most frequent pointing of the same letters | 65.7 % |
-| Lookup, and Nakdimon for unknown words | 70.1 % |
-| Upper bound: the right pointing is among those seen | 79.3 % |
+| Most frequent pointing of the same letters | 65.3 % |
+| The same, given the previous word | 67.0 % |
+| Lookup, and Nakdimon for unknown words | 69.8 % |
+| Upper bound of a lookup: the right pointing is among those seen | 78.9 % |
 
-14.4 % of the words are unknown to the lookup and 63.4 % have several pointings.
-Of the unknown words Nakdimon gets 30.3 % right. No existing model is good
-enough for Biblical Hebrew, so one has to be trained.
+14.8 % of the words are unknown to the lookup. Nakdimon gets 30.3 % of them
+right. No existing model is good enough for Biblical Hebrew, so one has to be
+trained.
+
+**Mishnah.** 14,085 words of six tractates, one of each order, from the edition
+after the Kaufmann manuscript (Dan Be'eri; public domain, from Sefaria). The
+other vocalised Mishnah there, Torat Emet, is CC BY-NC and not used.
+
+| Method | Words right |
+|---|---:|
+| Nakdimon v2 alone | 67.9 % |
+| Most frequent pointing in the other tractates | 73.9 % |
+| The same, given the previous word | 75.6 % |
+| Lookup, and Nakdimon for unknown words | 79.4 % |
+| Upper bound of a lookup | 82.6 % |
 
 **Arabic.** Only letters that carry a mark in the reference are scored, so the
-figures are not comparable with published ones. "Inside" leaves out the last
-letter of each word, where most case endings stand.
+figures are not comparable with published ones. "Without endings" leaves out the
+last letter of each word, where most case endings stand.
 
-| Text | Model | Marks wrong | Words wrong | Words wrong inside |
+| Text | Model | Marks wrong | Words right | Without endings |
 |---|---|---:|---:|---:|
-| CATT benchmark (news, 11,236 words) | Ichkil 0.3 | 3.9 % | 11.1 % | 6.5 % |
-| | CATT encoder-decoder | 6.7 % | 17.5 % | 10.4 % |
-| | CATT encoder-only | 7.1 % | 19.2 % | 11.7 % |
-| | Shakkala | 14.6 % | 36.9 % | 24.4 % |
-| WikiNews (16,216 words) | Ichkil 0.3 | 4.1 % | 12.3 % | 5.6 % |
-| Fadel test, first 600 lines (classical, 24,918 words) | Ichkil 0.3 | 1.7 % | 4.4 % | 2.5 % |
-| Qur'an, 500 verses, Uthmani spelling | Ichkil 0.3 | 10.8 % | 21.1 % | 15.6 % |
+| CATT benchmark (news, 11,236 words) | Ichkil 0.3 | 3.9 % | 88.9 % | 93.6 % |
+| | CATT encoder-decoder | 6.7 % | 82.5 % | 89.6 % |
+| | CATT encoder-only | 7.1 % | 80.8 % | 88.3 % |
+| | Shakkala | 14.6 % | 63.1 % | 75.6 % |
+| WikiNews (17,001 words) | Ichkil 0.3 | 4.0 % | 88.3 % | 94.3 % |
+| Fadel test, first 600 lines (classical, 29,205 words) | Ichkil 0.3 | 1.7 % | 96.3 % | 97.9 % |
+| Qur'an, 500 verses, Uthmani spelling (5,398 words) | Ichkil 0.3 | 10.8 % | 78.9 % | 84.4 % |
 
-CATT and Shakkala figures come from the outputs in CATT's own repository. The
-authors of Ichkil removed the test sets from its training data by an 8-gram
-filter; this was not checked. The Qur'an figure includes differences of spelling.
-CATT and Shakkala were not measured on classical text.
+`q8_0` changes no figure for Ichkil by more than 0.07 points. CATT and Shakkala
+figures come from the outputs in CATT's own repository. The authors of Ichkil
+removed the test sets from its training data by an 8-gram filter; this was not
+checked. The Qur'an figure includes differences of spelling. CATT and Shakkala
+were not measured on classical text.
 
-**Ancient Greek.** 752,314 words by 12 authors, learnt from 9.2 million words by
+**Ancient Greek.** 752,317 words by 12 authors, learnt from 9.2 million words by
 other authors (Perseus). Case is ignored and the grave counts as an acute.
 
-| Method | Words fully right |
+| Method | Words right |
 |---|---:|
-| Most frequent form of the same letters | 90.3 % |
-| The same, given the previous word | 91.3 % |
-| Upper bound: the right form is among those seen | 95.5 % |
+| Most frequent form of the same letters | 90.4 % |
+| The same, given the previous word | 91.4 % |
+| Upper bound of a lookup: the right form is among those seen | 95.5 % |
 
 ## Corrections to the first proposal
 

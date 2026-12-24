@@ -225,6 +225,32 @@ pub struct CrispembedOcrResult {
     pub orientation_confidence: c_float,
 }
 
+/// Opaque diacritizer (Nakdimon, Ichkil); see src/diacritizer.h.
+#[repr(C)]
+pub struct CrispembedDiacritizer {
+    _private: [u8; 0],
+}
+
+/// One labelled letter; offsets and lengths count bytes.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CrispembedDiacritizerLetter {
+    pub input_offset: u32,
+    pub input_length: u32,
+    pub output_offset: u32,
+    pub output_length: u32,
+    pub probability: c_float,
+    pub added: u32,
+}
+
+#[repr(C)]
+pub struct CrispembedDiacritizerResult {
+    pub text: *mut c_char,
+    pub text_length: usize,
+    pub letters: *mut CrispembedDiacritizerLetter,
+    pub letter_count: usize,
+}
+
 /// Opaque document splitter (PageCleave).
 #[repr(C)]
 pub struct CrispembedDocSplitContext {
@@ -1088,6 +1114,24 @@ extern "C" {
         out_n: *mut c_int,
     ) -> *const CrispembedDocSplitDocument;
     pub fn crispembed_ocr_pipeline_reset_pages(ctx: *mut c_void);
+
+    // ── Vowel points and accents ────────────────────────────────────────
+    pub fn crispembed_diacritizer_open(
+        model_path: *const c_char,
+        n_threads: c_int,
+        error: *mut c_char,
+        error_capacity: usize,
+    ) -> *mut CrispembedDiacritizer;
+    pub fn crispembed_diacritizer_close(model: *mut CrispembedDiacritizer);
+    pub fn crispembed_diacritizer_language(model: *const CrispembedDiacritizer) -> *const c_char;
+    pub fn crispembed_diacritizer_restore(
+        model: *mut CrispembedDiacritizer,
+        text: *const c_char,
+        length: usize,
+        flags: u32,
+        result: *mut CrispembedDiacritizerResult,
+    ) -> c_int;
+    pub fn crispembed_diacritizer_result_free(result: *mut CrispembedDiacritizerResult);
 
     // ── Document splitting (PageCleave) ─────────────────────────────────
     pub fn crispembed_doc_split_init(model_path: *const c_char) -> *mut CrispembedDocSplitContext;

@@ -95,6 +95,10 @@ ggml:
 cmake -S tools/diacritics -B build-diacritics && cmake --build build-diacritics && ctest --test-dir build-diacritics
 ```
 
+`tests/test_diacritizer_clients.py` runs the same tiny model through the
+command line (`--diacritize`), Python and Dart, and
+`crispembed/tests/diacritizer_api.rs` through Rust.
+
 `tools/diacritics/parity.py` compares a converted model with ONNX Runtime.
 Results are in PERFORMANCE.md.
 

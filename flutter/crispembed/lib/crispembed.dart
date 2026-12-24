@@ -20,4 +20,5 @@ export 'src/oxr.dart';
 export 'src/oxr_layout.dart';
 export 'src/marker.dart';
 export 'src/paddle_batch.dart';
+export 'src/diacritizer.dart' show CrispDiacritizer, MarkedLetter, MarkedText;
 export 'src/doc_split.dart' show CrispDocSplit, SplitDocument;

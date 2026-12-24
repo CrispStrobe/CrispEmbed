@@ -1,3 +1,17 @@
+## 24 December 2026 — scorer, panels and clients for diacritics (DIA-01, part of DIA-03)
+
+`tools/diacritics/panels.py` writes twelve test and training texts from pinned
+sources; their hashes are in `tests/results/diacritics/panels.json`.
+`tools/diacritics/score.py` scores a model, a word list or the output of any
+other program on them. The new figures differ from the first assessment by at
+most half a point and replace it in [docs/diacritics.md](docs/diacritics.md).
+The Mishnah after the Kaufmann manuscript turned out to be fully pointed and in
+the public domain; it is a panel of its own.
+
+`crispembed --diacritize`, `CrispDiacritizer` in Python and Dart and
+`Diacritizer` in Rust give access to the engine. One test runs the same tiny
+model through each of them.
+
 ## Engine for Hebrew and Arabic vowel points — 24 December 2026
 
 `src/diacritizer.cpp` runs Nakdimon 2.0.0 and Ichkil 0.3.0 from GGUF files, with

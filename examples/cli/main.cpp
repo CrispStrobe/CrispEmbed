@@ -18,6 +18,7 @@
 #include "core/provenance.h"
 #include "model_mgr.h"
 #include "inpaint_cli.h"
+#include "diacritize_cli.h"
 #include "doc_split_cli.h"
 #include "vit_embed.h"
 #include "clip_text_embed.h"
@@ -256,6 +257,7 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "  texteller-3 (printed+handwritten math OCR, 310M)\n");
     inpaint_cli::print_help(stderr);
     doc_split_cli::print_help(stderr);
+    diacritize_cli::print_help(stderr);
     fprintf(stderr, "\n");
 }
 
@@ -326,6 +328,7 @@ static int cli_main(int argc, char ** argv) {
     std::string detect_split_path;          // --detect-split FILE: report two-up page split
     std::string detect_content_path;        // --detect-content FILE: report content bbox
     std::string ocr_pipeline_path;          // --ocr-pipeline FILE: full orchestrator
+    diacritize_cli::options diacritize;     // --diacritize MODEL
     doc_split_cli::options doc_split;       // --doc-split MODEL and its page inputs
     bool pipeline_denoise = false;          // --denoise: NAFNet tier-2 in the pipeline
     std::string sr_model;                   // --sr-model: text super-resolution GGUF
@@ -526,7 +529,9 @@ static int cli_main(int argc, char ** argv) {
             handled = false;
         }
         // MSVC caps nested blocks (C1061); the option chain is split in two.
-        if (handled || doc_split_cli::parse(argc, argv, i, doc_split)) continue;
+        if (handled || doc_split_cli::parse(argc, argv, i, doc_split) ||
+            diacritize_cli::parse(argc, argv, i, diacritize))
+            continue;
         if (strcmp(argv[i], "--output-format") == 0 && i + 1 < argc) {
             output_format = argv[++i];
         } else if (strcmp(argv[i], "--cleanup-only") == 0 && i + 1 < argc) {
@@ -1315,6 +1320,12 @@ static int cli_main(int argc, char ** argv) {
         core_imgout::emit(stdout, out, w, h, 3, "adair");
         crispembed_adair_free_image(out);
         return 0;
+    }
+
+    if (!diacritize.model.empty()) {
+        diacritize.model = crispembed_mgr::resolve_model(diacritize.model, true, accepted_license);
+        if (diacritize.model.empty()) return 1;
+        return diacritize_cli::run(diacritize, texts, file_path, n_threads, json_output);
     }
 
     if (model_arg.empty() && cleanup_only_path.empty() && ocr_pipeline_path.empty() && detect_split_path.empty() &&
