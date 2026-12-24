@@ -445,6 +445,8 @@ list(APPEND CRISPEMBED_SOURCES src/pix2struct.cpp)
 list(APPEND CRISPEMBED_SOURCES src/parseq_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/glm_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/bert_ner.cpp)
+# Vowel points and accents for Hebrew and Arabic; also built alone by tools/diacritics.
+list(APPEND CRISPEMBED_SOURCES src/diacritizer.cpp)
 list(APPEND CRISPEMBED_SOURCES src/got_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lfm2_vl_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/lightonocr.cpp)
@@ -831,6 +833,9 @@ target_link_libraries(test-kie-pipeline PRIVATE crispembed)
 
 add_executable(test-bert-ner tests/test_bert_ner.cpp)
 target_link_libraries(test-bert-ner PRIVATE crispembed)
+
+add_executable(test-diacritizer tests/test_diacritizer.cpp)
+target_link_libraries(test-diacritizer PRIVATE crispembed)
 
 add_executable(test-lightonocr tests/test_lightonocr.cpp)
 target_link_libraries(test-lightonocr PRIVATE crispembed)

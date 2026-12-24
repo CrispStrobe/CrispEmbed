@@ -1,3 +1,24 @@
+## Diacritizer on CPU — 24 December 2026
+
+Shared 4-core Linux VM with AVX2, F32 weights, against ONNX Runtime 1.32 on the
+same input (`tools/diacritics/parity.py`). Timings vary with the load of the
+machine; read the ratios.
+
+| | Nakdimon 2.0.0 | Ichkil 0.3.0 |
+|---|---:|---:|
+| Characters compared | 72,354 | 45,553 |
+| Characters with another label | 0 | 0 |
+| Largest difference of a score | 2.1e-5 | 2.0e-5 |
+| Seconds, one thread, engine and ONNX Runtime | 4.6 and 3.8 (10,025 characters) | 7.6 and 2.9 (17,026 characters) |
+| Seconds, whole text with windows, engine and the original program | 21.0 and 9.1 (40,000 characters) | 22.5 (36,324 characters) |
+
+The engine is slower than ONNX Runtime by 1.2 to 2.6 times. Four threads help
+Ichkil (4.3 s) but not single short texts with Nakdimon (6.7 s).
+
+Smaller weights, words that differ from F32: Nakdimon `f16` 0 of 2,465; Ichkil
+`f16` 0 and `q8_0` 1 of 3,179. This is not an accuracy measurement; that is
+lane DIA-01.
+
 ## PageCleave document splitting on CPU — 23 December 2026
 
 Shared Linux x86-64 cloud VM, Release build, one thread. The CLI took 0.22 to
