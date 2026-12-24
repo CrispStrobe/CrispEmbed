@@ -112,6 +112,30 @@ and 64 GiB disk. Preserve the separate non-OCR work and older source-bound
 qualification records below. Check live job and branch state before resuming
 any dated dispatch.
 
+## Diacritic restoration — 24 December 2026
+
+Add vowel points and accents to Hebrew, Arabic and Ancient Greek as character
+labelling, so that no letter can change. CrispFolio is the first consumer
+([its lanes](https://github.com/CrispStrobe/CrispFolio/blob/main/docs/PLAN.md)),
+CrispOffice follows. [Measurements, corrections and rules](docs/diacritics.md)
+apply to every lane. Claim one ID in the state column before starting.
+
+| ID | State | Bounded scope | Files | Exit evidence |
+|---|---|---|---|---|
+| DIA-01 | Open | Committed scorer and frozen panels: held-out biblical books, Mishnah, classical Arabic prose, Greek by unseen authors. | `tools/diacritics/`, `tests/results/diacritics/` | Marks, words, words without endings, unknown words, letters preserved. Source revisions and hashes. Reproduces the tables of the assessment or corrects them. |
+| DIA-02 | Active, `claude/amazing-darwin-j4gmep` | Shared ggml engine for character taggers: embedding, bidirectional LSTM or GRU, attention, experts, label heads. Converters for Nakdimon v2 and Ichkil 0.3. C ABI with labels and probabilities. | `src/diacritizer.{h,cpp}`, `models/convert-diacritizer-to-gguf.py`, `tests/test_diacritizer.cpp`, `tools/diacritics/` | Same labels as ONNX Runtime on frozen inputs at F32, largest logit difference reported. Contract test without weights on Linux, macOS and Windows. |
+| DIA-03 | After 02 | Q8 and F16 files, CLI, Python, Rust and Dart wrappers, registry entries with hashes, publication with cards that name the training data. | Registry, wrappers, `hf_readmes/` | Panel scores per precision from DIA-01. Published files read back and hashed. |
+| DIA-04 | After 01, 02 | Train a Biblical Hebrew and Aramaic model on the Leningrad Codex in the public domain, with the Nakdimon layout so that DIA-02 runs it. Whole books held out. | `tools/diacritics/train/` | Clear win over lookup plus Nakdimon (70.1 % of words) on held-out books. Otherwise record the result and publish nothing. |
+| DIA-05 | After 01 | Ancient Greek. Compare Stoicheia (Apache-2.0, 405M) with only the diacritic plane masked, a small tagger in the DIA-02 layout, and lookup by the previous word (91.3 %). Use a Stoicheia fold that has not read the test texts. | `tools/diacritics/greek/` | Words right on the same unseen authors, with size and time. Decides whether Stoicheia is ported (new lane). |
+| DIA-06 | After 04 | Rabbinic and medieval Hebrew. Find vocalised texts with a clear licence first, Sefaria's Mishnah among them, then fine-tune DIA-04. | `tools/diacritics/train/` | Licence table, then scores on held-out tractates. |
+| DIA-07 | After 02 | Arabic comparisons: CATT encoder-only, Shakkala and Shakkelha on classical prose, hadith and poetry not in Tashkeela. | Receipts only | A port follows only if one beats Ichkil on unseen classical text. |
+| DIA-08 | After 02 | Top readings per word with calibrated probabilities. Arabic candidates restricted by the Camel Morph analyser in `src/arabic_morph.*`, which knows MSA only. | `src/diacritizer.*` | Calibration on the DIA-01 panels. Default off until words improve. |
+| DIA-09 | After 03 | DictaBERT-large-char-menaked (CC BY 4.0, 1.2 GB) on the existing BERT encoder, for modern Hebrew only, keeping all vowel letters. | Converter and heads | Parity with the original, win over Nakdimon v2 on its test set. |
+| DIA-10 | After Folio release | CrispOffice: selection or document as one undoable edit that keeps formatting, using the package layout of `quds_arabic_morph`. | CrispOffice | Specified there when claimed. |
+
+Not planned: seq2seq or general language models as the engine, ONNX Runtime in
+an app, training on Tashkeela, predicted cantillation or recitation marks.
+
 ## Compact OCR support and quality gates
 
 This plan governs new OCR adoption and promotion of existing models and
