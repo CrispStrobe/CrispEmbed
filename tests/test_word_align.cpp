@@ -3,6 +3,7 @@
 // Regenerate with tools/dump_word_align_reference.py heads.
 // Also checks where long texts are divided, which upstream does not do.
 
+#include "core/clean_exit.h"
 #include "word_align.h"
 #include "regression/word-align/heads.h"
 
@@ -82,7 +83,7 @@ static int check_division(int & checks) {
     return failures;
 }
 
-int main() {
+static int crispembed_test_main() {
     int failures = 0, checks = 0;
     double worst = 0.0;
     for (const head_case & c : k_head_cases) {
@@ -119,4 +120,8 @@ int main() {
     failures += check_division(checks);
     printf("word-align heads: %d/%d checks, max score error %.2e\n", checks - failures, checks, worst);
     return failures ? 1 : 0;
+}
+
+int main() {
+    core_util::clean_exit(crispembed_test_main());
 }
