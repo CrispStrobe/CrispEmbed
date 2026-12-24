@@ -38,6 +38,19 @@ to choose settings.
 right. No existing model is good enough for Biblical Hebrew, so one has to be
 trained.
 
+A model of our own (4.9M weights in the layout of Nakdimon, trained for 16 epochs
+on the other books of the Leningrad Codex alone) did not reach the goal of a clear
+win: 69.0 % alone, and 69.9 % for the words that the lookup does not know, where
+Nakdimon gives 69.8 %. It had 75.0 % on the four books by which the epoch was
+chosen, which are easier. It is not published
+([record](../tests/results/diacritics/hebrew-bible-model-20261224.json)).
+
+It is of more use where it also decides words that the texts leave in doubt. With
+the readings by neighbouring words in CrispFolio, and a model for those below 90 %,
+the same books have 72.2 % (own model), 65.8 % (Nakdimon) and 68.8 % (no model) of
+the words right. This was measured after the goal was missed, with another scorer,
+so it is a hint for the next model and not a pass.
+
 **Mishnah.** 14,085 words of six tractates, one of each order, from the edition
 after the Kaufmann manuscript (Dan Be'eri; public domain, from Sefaria). The
 other vocalised Mishnah there, Torat Emet, is CC BY-NC and not used.
