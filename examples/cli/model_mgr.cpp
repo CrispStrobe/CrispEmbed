@@ -2469,8 +2469,7 @@ static const ModelEntry k_registry[] = {
       "https://github.com/elazarg/nakdimon" },
     { "ichkil", "ichkil-q8_0.gguf",
       "https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",
-      "Ichkil 0.3.0: vowel signs for Arabic (--diacritize)", "8 MB", "mit",
-      "https://huggingface.co/ichkil/ichkil" },
+      "Ichkil 0.3.0: vowel signs for Arabic (--diacritize)", "8 MB", "mit", "https://huggingface.co/ichkil/ichkil" },
 
     { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr }
 };
