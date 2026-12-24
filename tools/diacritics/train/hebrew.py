@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Train vowel points for Biblical Hebrew and Aramaic, and write a GGUF.
+"""Train vowel points for older Hebrew, and write a GGUF.
 
   python tools/diacritics/panels.py PANELS --only hebrew
-  python tools/diacritics/train/hebrew_bible.py PANELS OUT.gguf [--epochs 30] [--width 384] [--minutes 60]
+  python tools/diacritics/train/hebrew.py PANELS OUT.gguf [--texts bible,mishnah] [--epochs 30] [--width 384] [--minutes 60]
 
-Reads hebrew-bible-train.txt and, to choose the epoch, hebrew-bible-dev.txt.
-It never opens the test panel. After every epoch the state is stored beside OUT;
+Reads hebrew-bible-train.txt and, to choose the epoch, hebrew-bible-dev.txt, or
+those of the other texts. It never opens a test panel. After every epoch the state is stored beside OUT;
 the same command goes on from there. The network is the one of Nakdimon 2: two
 bidirectional LSTM layers, the directions added up, a dense layer and three
 heads. The labels are the sets of marks that occur in the training text.
@@ -70,8 +70,8 @@ class Tagger(nn.Module):
 
 
 class Corpus:
-    def __init__(self, path: Path, labels=None) -> None:
-        verses = [split(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    def __init__(self, paths: list[Path], labels=None) -> None:
+        verses = [split(line) for path in paths for line in path.read_text(encoding="utf-8").splitlines()]
         if labels is None:
             seen = [Counter(l[1 + h] for v in verses for l in v) for h in range(3)]
             labels = [["", *sorted(m for m, n in s.items() if m and n >= 20)] for s in seen]
@@ -136,10 +136,10 @@ def words_right(model, corpus: Corpus) -> float:
     return 100 * right / words
 
 
-def write(model: Tagger, labels, out: str, kind: str, source: Path) -> None:
+def write(model: Tagger, labels, out: str, kind: str, source: Path, name: str = "Biblical Hebrew points") -> None:
     w = convert.Writer(out, kind)
     w.header(
-        name="Biblical Hebrew points", author="CrispStrobe", licence="MIT",
+        name=name, author="CrispStrobe", licence="MIT",
         url="https://github.com/CrispStrobe/CrispEmbed", language="hbo", source=source,
         **{"rnn.kind": "lstm", "rnn.layers": len(model.rnn), "rnn.merge": "sum"},
         window=WINDOW, overlap=OVERLAP, unknown_id=IDS["O"],
@@ -173,6 +173,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("panels", type=Path)
     p.add_argument("out")
+    p.add_argument("--texts", default="bible", help="of bible and mishnah, with commas")
     p.add_argument("--epochs", type=int, default=30)
     p.add_argument("--minutes", type=float, default=1e9, help="stop after this time and keep the best epoch")
     p.add_argument("--width", type=int, default=384, help="a multiple of 32 can be stored as q8_0")
@@ -185,9 +186,10 @@ def main() -> None:
     torch.set_num_threads(a.threads)
     torch.manual_seed(a.seed)
     rng = random.Random(a.seed)
-    source = a.panels / "hebrew-bible-train.txt"
-    train = Corpus(source)
-    dev = Corpus(a.panels / "hebrew-bible-dev.txt", train.labels)
+    texts = a.texts.split(",")
+    sources = [a.panels / f"hebrew-{t}-train.txt" for t in texts]
+    train = Corpus(sources)
+    dev = [Corpus([a.panels / f"hebrew-{t}-dev.txt"], train.labels) for t in texts]
     model = Tagger(a.width, [len(x) for x in train.labels], a.dropout)
     average = copy.deepcopy(model)
     each = sum(len(v[0]) for v in train.verses) // a.letters
@@ -221,12 +223,15 @@ def main() -> None:
                 for e, m in zip(average.parameters(), model.parameters()):
                     e.lerp_(m, 1 - keep)
             total, n = total + loss.item(), n + 1
-        right = words_right(average, dev)
+        each_right = [words_right(average, d) for d in dev]
+        right = sum(each_right) / len(each_right)
         log.append({"epoch": epoch + 1, "loss": round(total / n, 4), "dev_words_right": round(right, 2)})
+        if len(dev) > 1:
+            log[-1] |= {t: round(x, 2) for t, x in zip(texts, each_right)}
         print(json.dumps(log[-1]), f"{time.time() - start:.0f} s", flush=True)
         if right > best:
             best = right
-            write(average, train.labels, a.out, "f32", source)
+            write(average, train.labels, a.out, "f32", sources[0], "Biblical Hebrew points" if texts == ["bible"] else "Older Hebrew points")
             torch.save({"model": average.state_dict(), "labels": train.labels, "width": a.width}, a.out + ".pt")
         state = {"steps": steps, "parts": [x.state_dict() for x in (model, average, optimizer, schedule)],
                  "rng": rng.getstate(), "torch": torch.get_rng_state(), "best": best, "log": log}  # fmt: skip
@@ -235,7 +240,7 @@ def main() -> None:
         if time.time() - start > a.minutes * 60:
             break
     card = {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items() if k not in ("panels", "out", "threads")}
-    card |= {"train_sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "gguf_sha256": hashlib.sha256(Path(a.out).read_bytes()).hexdigest()}
+    card |= {"train_sha256": {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sources}, "gguf_sha256": hashlib.sha256(Path(a.out).read_bytes()).hexdigest()}
     Path(a.out + ".json").write_text(json.dumps(card | {"best_dev_words_right": round(best, 2), "epochs_run": log}, indent=2) + "\n")
 
 
