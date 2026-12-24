@@ -1,5 +1,6 @@
 // Encode texts with the runtime BPE tokenizer, without a model. Used by test_firered_ocr_conversion.py.
 // Input on stdin, NUL-terminated: token count, merge count, tokens, merges, texts. One line of IDs per text.
+#include "core/clean_exit.h"
 #include "tokenizer.h"
 
 #include <iostream>
@@ -7,7 +8,7 @@
 #include <string>
 #include <vector>
 
-int main() {
+static int crispembed_test_main() {
     std::vector<std::string> parts;
     for (std::string part; std::getline(std::cin, part, '\0');) parts.push_back(part);
     if (parts.size() < 2) return 2;
@@ -22,4 +23,9 @@ int main() {
         for (int id : tokenizer.encode(parts[i]).ids) std::cout << id << ' ';
         std::cout << '\n';
     }
+    return 0;
+}
+
+int main() {
+    core_util::clean_exit(crispembed_test_main());
 }

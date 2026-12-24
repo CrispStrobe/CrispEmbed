@@ -958,7 +958,7 @@ static void test_unified_failure_status() {
 
     for (const auto & [engine, name] :
          { std::pair{ 0, "TrOCR" }, std::pair{ 1, "TrOCR" }, std::pair{ 3, "GLM-OCR" }, std::pair{ 11, "LightOnOCR" },
-           std::pair{ 16, "PP-OCRv6 detector" }, std::pair{ 21, "OvisOCR2" } }) {
+           std::pair{ 16, "PP-OCRv6 detector" }, std::pair{ 21, "OvisOCR2" }, std::pair{ 23, "MiniCPM-OCR" } }) {
         crispembed_ocr_stage model_stage = stage;
         model_stage.engine = engine;
         if (engine == 0 || engine == 1 || engine == 16) model_stage.model_b = "missing-ocr-recognizer-fixture.gguf";

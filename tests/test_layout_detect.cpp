@@ -23,8 +23,8 @@ static bool check_heron_coordinates(layout_detect::context * ctx) {
         const auto & a = raw[i];
         const auto & b = page[i];
         auto near = [](float x, float y) { return std::abs(x - y) < 0.01f; };
-        if (a.label != b.label || !near(a.x1 * 2, b.x1) || !near(a.x2 * 2, b.x2) ||
-            !near(a.y1 * 0.5f, b.y1) || !near(a.y2 * 0.5f, b.y2)) {
+        if (a.label != b.label || !near(a.x1 * 2, b.x1) || !near(a.x2 * 2, b.x2) || !near(a.y1 * 0.5f, b.y1) ||
+            !near(a.y2 * 0.5f, b.y2)) {
             fprintf(stderr, "Heron page-coordinate mismatch at region %zu\n", i);
             return false;
         }

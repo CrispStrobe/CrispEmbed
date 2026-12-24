@@ -1847,7 +1847,10 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         return out;
     }
     case engine::minicpm_ocr: {
-        if (!core_env::on("CRISPEMBED_MINICPM_OCR") || !core_env::on("CRISPEMBED_QWEN35_OCR")) return {};
+        if (!core_env::on("CRISPEMBED_MINICPM_OCR") || !core_env::on("CRISPEMBED_QWEN35_OCR")) {
+            ctx->stage_error = "MiniCPM-OCR needs CRISPEMBED_MINICPM_OCR=1 and CRISPEMBED_QWEN35_OCR=1";
+            return {};
+        }
         if (st.model_a != ctx->minicpm_model_path) {
             if (ctx->minicpm) minicpm_ocr_free(ctx->minicpm);
             ctx->minicpm = nullptr;
@@ -1855,20 +1858,22 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         }
         if (!ctx->minicpm) {
             if (st.model_a.empty()) {
-                fprintf(stderr, "ocr_orchestrator: minicpm-ocr stage missing model_a\n");
+                ctx->stage_error = "MiniCPM-OCR stage missing model_a";
                 return {};
             }
             ctx->minicpm = minicpm_ocr_init(st.model_a.c_str(), ctx->n_threads);
             if (!ctx->minicpm) {
-                fprintf(stderr, "ocr_orchestrator: minicpm-ocr load failed\n");
+                ctx->stage_error = "MiniCPM-OCR model initialization failed";
                 return {};
             }
             ctx->minicpm_model_path = st.model_a;
         }
-        if (!minicpm_ocr_set_max_tokens(ctx->minicpm, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : 1024) ||
-            !minicpm_ocr_set_prompt(ctx->minicpm,
-                                    st.params.vlm_prompt.empty() ? nullptr : st.params.vlm_prompt.c_str()))
+        const int max_tokens = st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : 1024;
+        const char * prompt = st.params.vlm_prompt.empty() ? nullptr : st.params.vlm_prompt.c_str();
+        if (!minicpm_ocr_set_max_tokens(ctx->minicpm, max_tokens) || !minicpm_ocr_set_prompt(ctx->minicpm, prompt)) {
+            ctx->stage_error = "MiniCPM-OCR rejected the token limit or prompt";
             return {};
+        }
         int w = pw, h = ph;
         unsigned char * loaded = nullptr;
         const unsigned char * img = px;
@@ -1877,17 +1882,28 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             loaded = stbi_load(path, &w, &h, &c, 3);
             img = loaded;
         }
-        if (!img) return {};
+        if (!img) {
+            ctx->stage_error = "MiniCPM-OCR could not decode the OCR image";
+            return {};
+        }
         int len = 0;
         const char * t = minicpm_ocr_recognize_raw(ctx->minicpm, img, w, h, 3, &len);
-        if (!t) fprintf(stderr, "ocr_orchestrator: minicpm-ocr: %s\n", minicpm_ocr_last_error(ctx->minicpm));
+        if (loaded) stbi_image_free(loaded);
+        if (!t || len < 0) {
+            const char * error = minicpm_ocr_last_error(ctx->minicpm);
+            ctx->stage_error = "MiniCPM-OCR recognition failed";
+            if (error && *error) {
+                ctx->stage_error += ": ";
+                ctx->stage_error += error;
+            }
+            return {};
+        }
+        ctx->stage_outcome = recognition_outcome::success;
         int nconf = 0;
         const float * conf = minicpm_ocr_confidences(ctx->minicpm, &nconf);
         double mean = 0;
         for (int i = 0; i < nconf; ++i) mean += conf[i];
-        auto out = wrap_fulltext(t, w, h, conf, nconf, nconf ? float(mean / nconf) : 0.0f);
-        if (loaded) stbi_image_free(loaded);
-        return out;
+        return wrap_fulltext(t, w, h, conf, nconf, nconf ? float(mean / nconf) : 0.0f);
     }
     case engine::ovisocr3: {
         if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !core_env::on("CRISPEMBED_OVISOCR3_FRONTEND") ||
