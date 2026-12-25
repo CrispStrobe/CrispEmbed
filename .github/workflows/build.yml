@@ -199,9 +199,12 @@ jobs:
       - name: OCR review client copying and older-library fallback
         run: python3 tests/test_ocr_review_binding.py
 
+  # The jobs below run unless the selector says exactly 'false', so a lost output
+  # builds instead of passing. No job at the end sums them up: it waited for a
+  # machine once more, often an hour, to repeat what the checks already say.
   build:
     needs: guards
-    if: "${{ (needs.guards.outputs.native == 'true') && github.event.pull_request.draft != true }}"
+    if: "${{ (needs.guards.outputs.native != 'false') && github.event.pull_request.draft != true }}"
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     strategy:
@@ -232,7 +235,7 @@ jobs:
         run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} scripts/check-cpu-baseline.py build
 
       - name: Validate Xcode configuration and CocoaPods syntax
-        if: runner.os == 'macOS' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'macOS' && needs.guards.outputs.native_tests != 'false'
         run: |
           cmake -S . -B build-xcode-check -G Xcode \
             -DCMAKE_BUILD_TYPE=Release -DCRISPEMBED_BUILD_SHARED=ON \
@@ -241,11 +244,11 @@ jobs:
           ruby -c flutter/crispembed/macos/crispembed.podspec
 
       - name: Build all native targets
-        if: needs.guards.outputs.native_tests == 'true'
+        if: needs.guards.outputs.native_tests != 'false'
         run: cmake --build build --config Release -j4
 
       - name: Build delivered native targets for isolated CLI changes
-        if: needs.guards.outputs.native_tests != 'true'
+        if: needs.guards.outputs.native_tests == 'false'
         run: >-
           cmake --build build --config Release -j4
           --target crispembed-cli crispembed-marker crispembed-server
@@ -269,7 +272,7 @@ jobs:
       # that every emitted image is marked, that the marking is a structurally
       # valid PNG chunk, and that we never assert wholly-synthetic media.
       - name: Model-free tests (Unix)
-        if: runner.os != 'Windows' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os != 'Windows' && needs.guards.outputs.native_tests != 'false'
         run: |
           cmake --build build --config Release -j4 \
             --target test-image-provenance test-provenance-marking test-msac-tiling test-temp-file test-render-provenance \
@@ -339,7 +342,7 @@ jobs:
           python3 tests/test_vendored_kaggle_harness.py
 
       - name: Native OCR admission and Python Marker lifecycle (model-free, Linux)
-        if: runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'Linux' && needs.guards.outputs.native_tests != 'false'
         timeout-minutes: 5
         run: |
           python3 -m pip install numpy==2.3.5 gguf==0.19.0 pypdfium2==5.10.1 setuptools wheel
@@ -351,19 +354,19 @@ jobs:
           python3 tests/test_marker_real_pdf.py --lib build/libcrispembed.so --pdfium "$pdfium_library" --out build/marker-real-pdf
 
       - name: Rust toolchain for actual Marker consumer
-        if: runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'Linux' && needs.guards.outputs.native_tests != 'false'
         uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.95.0
 
       - name: Dart toolchain for actual Marker consumer
-        if: runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'Linux' && needs.guards.outputs.native_tests != 'false'
         uses: dart-lang/setup-dart@v1
         with:
           sdk: 3.13.7
 
       - name: Actual Rust and Dart Marker lifecycle (model-free, Linux)
-        if: runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'Linux' && needs.guards.outputs.native_tests != 'false'
         timeout-minutes: 20
         run: >-
           python3 tests/run_marker_binding_lifecycle.py
@@ -372,7 +375,7 @@ jobs:
           --report build/marker-binding-lifecycle.json
 
       - name: Document splitting through every client (toy model, Linux)
-        if: runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'Linux' && needs.guards.outputs.native_tests != 'false'
         timeout-minutes: 10
         run: |
           pdfium_library=$(python3 -c 'from pathlib import Path; import pypdfium2_raw; print(Path(pypdfium2_raw.__file__).with_name("libpdfium.so"))')
@@ -382,7 +385,7 @@ jobs:
             cargo test --manifest-path crispembed/Cargo.toml --test doc_split_api
 
       - name: Diacritizer through every client (toy model, Linux)
-        if: runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'Linux' && needs.guards.outputs.native_tests != 'false'
         timeout-minutes: 10
         run: |
           python3 tests/test_diacritizer_clients.py --lib "$PWD/build/libcrispembed.so" --cli build/crispembed --dart
@@ -390,7 +393,7 @@ jobs:
             cargo test --manifest-path crispembed/Cargo.toml --test diacritizer_api
 
       - name: Retain native admission and Marker client diagnostics
-        if: always() && runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        if: always() && runner.os == 'Linux' && needs.guards.outputs.native_tests != 'false'
         uses: actions/upload-artifact@v4
         with:
           name: teleocr-loader-${{ github.sha }}
@@ -427,7 +430,7 @@ jobs:
         run: ./build/test-backend-smoke metal
 
       - name: Marker document, artifact and lifecycle controls (Windows)
-        if: runner.os == 'Windows' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'Windows' && needs.guards.outputs.native_tests != 'false'
         shell: pwsh
         run: |
           $runtimeDirs = @(
@@ -450,7 +453,7 @@ jobs:
         run: cmake --install build --config Release --prefix dist
 
       - name: Actual installed Python wheel and Marker lifecycle (Linux)
-        if: runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'Linux' && needs.guards.outputs.native_tests != 'false'
         timeout-minutes: 5
         run: |
           pdfium_library=$(python3 -c 'from pathlib import Path; import pypdfium2_raw; print(Path(pypdfium2_raw.__file__).with_name("libpdfium.so"))')
@@ -458,7 +461,7 @@ jobs:
             --work-dir "$RUNNER_TEMP/marker-wheel-work" --output build/marker-wheel
 
       - name: Retain installed Python wheel diagnostics
-        if: always() && runner.os == 'Linux' && needs.guards.outputs.native_tests == 'true'
+        if: always() && runner.os == 'Linux' && needs.guards.outputs.native_tests != 'false'
         uses: actions/upload-artifact@v4
         with:
           name: marker-installed-wheel-${{ github.sha }}
@@ -502,14 +505,14 @@ jobs:
               "$PWD/dist/lib/libcrispembed.dylib"
 
       - name: Actual macOS CocoaPods path consumer and notice bundle
-        if: runner.os == 'macOS' && needs.guards.outputs.native_tests == 'true'
+        if: runner.os == 'macOS' && needs.guards.outputs.native_tests != 'false'
         timeout-minutes: 8
         run: >-
           python3 tests/test_flutter_pod_resources.py --platform macos
           --native-dir dist/lib --out build/cocoapods-macos
 
       - name: Retain macOS CocoaPods consumer diagnostics
-        if: always() && runner.os == 'macOS' && needs.guards.outputs.native_tests == 'true'
+        if: always() && runner.os == 'macOS' && needs.guards.outputs.native_tests != 'false'
         uses: actions/upload-artifact@v4
         with:
           name: cocoapods-macos-${{ github.sha }}
@@ -532,7 +535,7 @@ jobs:
 
   sibling-crispasr:
     needs: guards
-    if: "${{ (needs.guards.outputs.sibling == 'true') && github.event.pull_request.draft != true }}"
+    if: "${{ (needs.guards.outputs.sibling != 'false') && github.event.pull_request.draft != true }}"
     name: sibling-crispasr (shared libs)
     runs-on: ubuntu-latest
     # Issue #50. CrispEmbed's CMakeLists defaults CRISP_AUDIO_DIR /
@@ -595,7 +598,7 @@ jobs:
 
   build-android:
     needs: guards
-    if: "${{ (needs.guards.outputs.mobile == 'true') && github.event.pull_request.draft != true }}"
+    if: "${{ (needs.guards.outputs.mobile != 'false') && github.event.pull_request.draft != true }}"
     name: android-${{ matrix.abi }}
     runs-on: ubuntu-latest
     strategy:
@@ -650,7 +653,7 @@ jobs:
 
   build-ios:
     needs: guards
-    if: "${{ (needs.guards.outputs.mobile == 'true') && github.event.pull_request.draft != true }}"
+    if: "${{ (needs.guards.outputs.mobile != 'false') && github.event.pull_request.draft != true }}"
     name: ios-arm64
     runs-on: macos-latest
     steps:
@@ -738,7 +741,7 @@ jobs:
     name: Bundle Flutter plugin
     runs-on: ubuntu-latest
     needs: [guards, build, build-android, build-ios]
-    if: "${{ (needs.guards.outputs.bundle == 'true') && github.event.pull_request.draft != true }}"
+    if: "${{ (needs.guards.outputs.bundle != 'false') && github.event.pull_request.draft != true }}"
     steps:
       - uses: actions/checkout@v4
 
@@ -796,21 +799,3 @@ jobs:
         with:
           name: flutter-plugin-bundled
           path: flutter/crispembed/
-
-  result:
-    name: Build result
-    # Skipped (which counts as passing) only when the selector succeeded and
-    # selected none of this workflow's lanes; otherwise it checks every job.
-    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') && (needs.guards.result != 'success' || needs.guards.outputs.native == 'true' || needs.guards.outputs.sibling == 'true' || needs.guards.outputs.mobile == 'true') }}"
-    needs: [guards, build, sibling-crispasr, build-android, build-ios, bundle-flutter]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - name: Require every selected build and reject unexpected skips
-        env:
-          CI_NEEDS: ${{ toJSON(needs) }}
-        run: >-
-          python3 tools/ci_selection.py check --selector guards
-          build=native sibling-crispasr=sibling build-android=mobile
-          build-ios=mobile bundle-flutter=bundle

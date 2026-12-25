@@ -146,13 +146,15 @@ jobs:
       - id: select
         uses: ./.github/actions/ci-select
 
+  # Runs unless the selector says exactly 'false'; so do its native steps. A lost
+  # output builds instead of passing, and no further job has to check that.
   contracts:
     # macOS runners are the scarcest on this account (a few concurrent jobs
     # shared by every repo), so on pull requests this leg waited for hours and
     # was then cancelled by the next push. PRs run Linux/Windows; main pushes
     # and manual dispatch (workflow_dispatch on the PR branch) add macOS.
     needs: changes
-    if: "${{ (needs.changes.outputs.inpaint_python == 'true') && github.event.pull_request.draft != true }}"
+    if: "${{ (needs.changes.outputs.inpaint_python != 'false') && github.event.pull_request.draft != true }}"
     strategy:
       fail-fast: false
       matrix:
@@ -183,26 +185,26 @@ jobs:
           python tests/test_inpaint_gguf_publish.py -v
           python tests/test_inpaint_video_quality.py -v
       - name: Fetch native dependencies only for native changes
-        if: needs.changes.outputs.inpaint_native == 'true'
+        if: needs.changes.outputs.inpaint_native != 'false'
         run: git submodule update --init --recursive
       - uses: ./.github/actions/compiler-cache
-        if: needs.changes.outputs.inpaint_native == 'true'
+        if: needs.changes.outputs.inpaint_native != 'false'
         with:
           namespace: inpaint-release-portable-cpu
       - name: Configure portable CPU build
-        if: needs.changes.outputs.inpaint_native == 'true'
+        if: needs.changes.outputs.inpaint_native != 'false'
         run: >-
           cmake -S . -B build-inpaint -DCMAKE_BUILD_TYPE=Release
           -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DBUILD_SHARED_LIBS=OFF
           -DGGML_BLAS=OFF -DGGML_METAL=OFF -DGGML_CUDA=OFF -DGGML_VULKAN=OFF
           -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF -DCRISPEMBED_BUILD_SHARED=OFF
       - name: Build the small temporal and CLI driver targets first
-        if: needs.changes.outputs.inpaint_native == 'true'
+        if: needs.changes.outputs.inpaint_native != 'false'
         run: >-
           cmake --build build-inpaint --config Release --parallel 2
           --target test-inpaint-temporal test-inpaint-cli-driver
       - name: Fast temporal, stream and synthetic video controls
-        if: needs.changes.outputs.inpaint_native == 'true'
+        if: needs.changes.outputs.inpaint_native != 'false'
         run: |
           bin=build-inpaint
           suffix=
@@ -215,7 +217,7 @@ jobs:
           python tests/inpaint_video_quality.py --binary "$bin/test-inpaint-cli-driver$suffix" \
             --fake-engine --output-dir "$RUNNER_TEMP/inpaint-video-synthetic"
       - name: Retain synthetic video regression reports
-        if: always() && needs.changes.outputs.inpaint_native == 'true'
+        if: always() && needs.changes.outputs.inpaint_native != 'false'
         uses: actions/upload-artifact@v4
         with:
           name: inpaint-video-synthetic-${{ matrix.os }}-${{ github.run_id }}
@@ -223,14 +225,14 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
       - name: Build production CLI and remaining image contracts
-        if: needs.changes.outputs.inpaint_native == 'true'
+        if: needs.changes.outputs.inpaint_native != 'false'
         run: >-
           cmake --build build-inpaint --config Release --parallel 2
           --target crispembed-cli test-inpaint test-migan-diff test-migan512-diff
           test-latent-inpaint-attention test-latent-inpaint-pipeline test-latent-inpaint
           test-latent-inpaint-ops
       - name: Native contracts and production CLI routing
-        if: needs.changes.outputs.inpaint_native == 'true'
+        if: needs.changes.outputs.inpaint_native != 'false'
         run: |
           bin=build-inpaint
           suffix=
@@ -271,20 +273,3 @@ jobs:
             ${{ runner.temp }}/migan-inpaint-model/licenses/
           if-no-files-found: warn
           retention-days: 30
-
-  result:
-    name: Inpainting result
-    # Skipped (which counts as passing) only when the selector succeeded and
-    # selected none of this workflow's lanes; otherwise it checks every job.
-    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') && (needs.changes.result != 'success' || needs.changes.outputs.inpaint_python == 'true') }}"
-    needs: [changes, contracts]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - name: Require selected jobs and reject unexpected skips
-        env:
-          CI_NEEDS: ${{ toJSON(needs) }}
-        run: >-
-          python3 tools/ci_selection.py check --selector changes
-          contracts=inpaint_python

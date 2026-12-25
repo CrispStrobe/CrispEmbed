@@ -115,45 +115,29 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci:full' && format('-label-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
+# One job selects, builds and reports: as three jobs in a row, each waited for a
+# machine of its own, often an hour for seconds of work. Steps run unless the
+# selector says exactly 'false', so a lost output builds instead of passing.
 jobs:
-  changes:
+  build-wasm:
+    name: OCR WASM result
     if: github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full')
-    name: Select necessary CI
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      native: ${{ steps.select.outputs.native }}
-      native_windows: ${{ steps.select.outputs.native_windows }}
-      native_macos: ${{ steps.select.outputs.native_macos }}
-      native_tests: ${{ steps.select.outputs.native_tests }}
-      mobile: ${{ steps.select.outputs.mobile }}
-      sibling: ${{ steps.select.outputs.sibling }}
-      wasm_ocr: ${{ steps.select.outputs.wasm_ocr }}
-      wasm_embed: ${{ steps.select.outputs.wasm_embed }}
-      rust: ${{ steps.select.outputs.rust }}
-      inpaint_python: ${{ steps.select.outputs.inpaint_python }}
-      inpaint_native: ${{ steps.select.outputs.inpaint_native }}
-      bundle: ${{ steps.select.outputs.bundle }}
-      desktop: ${{ steps.select.outputs.desktop }}
-      full: ${{ steps.select.outputs.full }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Selection and aggregate-gate controls
         run: python3 tests/test_ci_selection.py -v
       - id: select
         uses: ./.github/actions/ci-select
-
-  build-wasm:
-    needs: changes
-    if: "${{ (needs.changes.outputs.wasm_ocr == 'true') && github.event.pull_request.draft != true }}"
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
+      - name: Checkout with submodules
+        if: steps.select.outputs.wasm_ocr != 'false'
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
       - name: Setup emsdk
+        if: steps.select.outputs.wasm_ocr != 'false'
         uses: mymindstorm/setup-emsdk@v14
         with:
           # Pin to 6.0.2 — the last emsdk that built this repo green (CI was
@@ -164,14 +148,17 @@ jobs:
           version: '6.0.2'
 
       - name: Build WASM
+        if: steps.select.outputs.wasm_ocr != 'false'
         run: ./build-wasm.sh --clean
 
       - name: Size report (largest sections, owners and functions)
+        if: steps.select.outputs.wasm_ocr != 'false'
         run: |
           python3 tools/wasm_size_report.py build-wasm/crispembed_ocr.wasm \
             build-wasm/crispembed_ocr.js.symbols --top=80
 
       - name: Verify output
+        if: steps.select.outputs.wasm_ocr != 'false'
         run: |
           ls -lh build-wasm/crispembed_ocr.js build-wasm/crispembed_ocr.wasm
           echo "JS size: $(wc -c < build-wasm/crispembed_ocr.js) bytes"
@@ -180,11 +167,13 @@ jobs:
           [ $(wc -c < build-wasm/crispembed_ocr.wasm) -lt 4194304 ] || (echo "WASM too large" && exit 1)
 
       - name: Node smoke + wrapper unit tests (real WASM module)
+        if: steps.select.outputs.wasm_ocr != 'false'
         run: |
           node tests/test_wasm_ocr_live.js
           node tests/test_wasm_ocr_wrapper.js
 
       - name: Browser end-to-end test (headless Chromium, real model)
+        if: steps.select.outputs.wasm_ocr != 'false'
         run: |
           mkdir -p /tmp/wasm-models
           curl -sL "https://huggingface.co/cstr/pix2tex-mfr-gguf/resolve/main/pix2tex-mfr-q4_k.gguf" \
@@ -195,6 +184,7 @@ jobs:
           CRISPEMBED_MODELS_DIR=/tmp/wasm-models node e2e.test.js
 
       - name: Upload artifacts
+        if: steps.select.outputs.wasm_ocr != 'false'
         uses: actions/upload-artifact@v4
         with:
           name: crispembed-wasm
@@ -203,20 +193,3 @@ jobs:
             build-wasm/crispembed_ocr.wasm
             wasm/crispembed-ocr.js
           retention-days: 30
-
-  result:
-    name: OCR WASM result
-    # Skipped (which counts as passing) only when the selector succeeded and
-    # selected none of this workflow's lanes; otherwise it checks every job.
-    if: "${{ (always()) && github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full') && (needs.changes.result != 'success' || needs.changes.outputs.wasm_ocr == 'true') }}"
-    needs: [changes, build-wasm]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - name: Require selected jobs and reject unexpected skips
-        env:
-          CI_NEEDS: ${{ toJSON(needs) }}
-        run: >-
-          python3 tools/ci_selection.py check --selector changes
-          build-wasm=wasm_ocr
