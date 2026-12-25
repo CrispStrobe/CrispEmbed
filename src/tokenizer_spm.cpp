@@ -41,6 +41,8 @@ bool SentencePieceTokenizer::load(const std::vector<std::string> & vocab, const 
     if (scores_.size() < vocab.size()) {
         scores_.resize(vocab.size(), 0.0f);
     }
+    prefixes_.build(vocab);
+    if (!scores.empty()) unk_score_ = *std::min_element(scores.begin(), scores.end()) - 10.0f;
     // Find max token length for Viterbi window
     max_token_len_ = 0;
     for (const auto & t : vocab) {
@@ -93,7 +95,7 @@ std::string SentencePieceTokenizer::hf_normalize_text(const std::string & text) 
 
 // Viterbi dynamic programming: find optimal segmentation of text
 // into tokens that maximizes total score.
-std::vector<int> SentencePieceTokenizer::tokenize_text(const std::string & text) const {
+std::vector<int> SentencePieceTokenizer::tokenize_text(const std::string & text, bool fuse_unk) const {
     if (text.empty()) return {};
 
     const int n = (int)text.size();
@@ -103,13 +105,19 @@ std::vector<int> SentencePieceTokenizer::tokenize_text(const std::string & text)
     std::vector<float> best(n + 1, -1e30f);
     std::vector<std::pair<int, int>> back(n + 1, { -1, -1 });
     best[0] = 0.0f;
+    std::string piece;
 
     for (int i = 0; i < n; i++) {
         if (best[i] <= -1e29f) continue; // unreachable position
 
         // Try all tokens starting at position i
         int max_len = std::min(max_token_len_, n - i);
+        core_prefix_filter::filter::cursor at;
         for (int len = 1; len <= max_len; len++) {
+            at.read(text[i + len - 1]);
+            if (!prefixes_.may_go_on(at)) break;
+            if (!prefixes_.may_be_token(at)) continue;
+
             // Only try lengths that end on UTF-8 character boundaries
             // (avoid splitting mid-character)
             int end = i + len;
@@ -118,7 +126,7 @@ std::vector<int> SentencePieceTokenizer::tokenize_text(const std::string & text)
                 if ((c & 0xC0) == 0x80) continue; // mid-sequence byte
             }
 
-            std::string piece = text.substr(i, len);
+            piece.assign(text, i, len);
             auto it = token_to_id_.find(piece);
             if (it == token_to_id_.end()) continue;
 
@@ -130,6 +138,19 @@ std::vector<int> SentencePieceTokenizer::tokenize_text(const std::string & text)
                 best[end] = candidate;
                 back[end] = { tid, i };
             }
+        }
+
+        if (fuse_unk) {
+            // SentencePiece: a character without a piece of its own can always
+            // be passed as <unk>, at a cost below any piece.
+            int len = 1;
+            while (i + len < n && ((unsigned char)text[i + len] & 0xC0) == 0x80) len++;
+            const float candidate = best[i] + unk_score_;
+            if (candidate > best[i + len] && !token_to_id_.count(text.substr(i, len))) {
+                best[i + len] = candidate;
+                back[i + len] = { unk_id_, i };
+            }
+            continue;
         }
 
         // Byte fallback: if no token starts here, try single-byte fallback
@@ -159,7 +180,7 @@ std::vector<int> SentencePieceTokenizer::tokenize_text(const std::string & text)
             pos--;
             continue;
         }
-        tokens.push_back(tid);
+        if (!(fuse_unk && tid == unk_id_ && !tokens.empty() && tokens.back() == unk_id_)) tokens.push_back(tid);
         pos = start;
     }
     std::reverse(tokens.begin(), tokens.end());
@@ -250,24 +271,30 @@ std::vector<int> SentencePieceTokenizer::tokenize_bpe(const std::string & text) 
     return out;
 }
 
-embed_tokens SentencePieceTokenizer::encode(const std::string & text) const {
+std::string SentencePieceTokenizer::mark_spaces(const std::string & text) const {
     const std::string src = hf_normalize_text(text);
     // SentencePiece: optionally prepend a dummy leading space (XLM-R / Llama
     // add_space_prefix=true), then replace all spaces with ▁ (U+2581). Gemma
     // sets add_space_prefix=false → no leading ▁ (its first word matches the
     // bare vocab token, e.g. "hello" not "▁hello").
-    std::string processed = add_space_prefix_ ? (" " + src) : src;
-    std::string with_marker;
-    for (char c : processed) {
-        if (c == ' ') {
-            with_marker += "\xe2\x96\x81"; // ▁
-        } else {
-            with_marker += c;
-        }
+    std::string out;
+    for (char c : add_space_prefix_ ? (" " + src) : src) {
+        if (c == ' ')
+            out += "\xe2\x96\x81"; // ▁
+        else
+            out += c;
     }
-    processed = with_marker;
+    return out;
+}
 
-    auto token_ids = bpe_merge_ ? tokenize_bpe(processed) : tokenize_text(processed);
+std::vector<int> SentencePieceTokenizer::encode_word(const std::string & word) const {
+    const std::string marked = mark_spaces(word);
+    return bpe_merge_ ? tokenize_bpe(marked) : tokenize_text(marked, true);
+}
+
+embed_tokens SentencePieceTokenizer::encode(const std::string & text) const {
+    const std::string processed = mark_spaces(text);
+    auto token_ids = bpe_merge_ ? tokenize_bpe(processed) : tokenize_text(processed, fuse_unk_);
 
     // Build result: <s> + tokens + </s> (each wrap gated by the C2
     // add_bos/add_eos behavior flags; both default true)
@@ -311,8 +338,8 @@ embed_tokens SentencePieceTokenizer::encode_pair(const std::string & text_a, con
         return out;
     };
 
-    auto ids_a = tokenize_text(to_marked(text_a));
-    auto ids_b = tokenize_text(to_marked(text_b));
+    auto ids_a = tokenize_text(to_marked(text_a), fuse_unk_);
+    auto ids_b = tokenize_text(to_marked(text_b), fuse_unk_);
 
     // <s> a </s> b </s> = n_a + n_b + 3 tokens (+1 with the XLM-R double separator)
     int budget = max_length_ - (pair_double_sep_ ? 4 : 3);

@@ -1,7 +1,7 @@
 # CrispEmbed v0.17.22
 
 Patch release, 24 December 2026. Changes since [v0.17.21](https://github.com/CrispStrobe/CrispEmbed/releases/tag/v0.17.21),
-PRs #276-#344.
+PRs #276-#349.
 
 ## Before you upgrade
 
@@ -14,6 +14,13 @@ PRs #276-#344.
   `CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE=1`. `--accept-license` covers the download only.
   Restricted embedders, rerankers and GLiNER models only print a warning in this release;
   `CRISPEMBED_ENFORCE_LICENSE_GATE=1` refuses them already.
+- **Compute stored MPNet vectors again.** Every MPNet embedding was wrong in v0.17.21 and
+  before, short texts most (see "Embeddings and entities" below). The model files are right and
+  need no new download.
+- **Texts with characters that a SentencePiece model does not know** (multilingual-e5, XLM-R and
+  others) get slightly different vectors, now as in the original. `CRISPEMBED_SPM_FUSE_UNK=0`
+  brings the former ones back. Vectors of other texts can differ in the last digits, because the
+  CPU kernels are new.
 - **Rust.** `deskew_consensus` is now a `DeskewConsensus` value (`true.into()` works), and
   `OcrStageSpec` and `OcrCleanupSpec` have new fields. End struct literals with
   `..Default::default()`.
@@ -29,6 +36,34 @@ browser build, or as an optional last step of the OCR pipeline. It is off until 
 On 1,204 page joins all feature values equal the upstream package and probabilities differ by at
 most 1.1e-16. That shows the port is faithful; accuracy on your own scans is not measured here.
 See [the guide](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/doc-split.md).
+
+## New: links between the words of two texts
+
+Word alignment says which word of a translation belongs to which word of the original
+([#348](https://github.com/CrispStrobe/CrispEmbed/pull/348)). It has the methods of awesome-align and
+SimAlign, reads BERT, XLM-R, RoBERTa and MPNet encoders, and works from the CLI (`--align`), the
+C API, Python, Rust and Dart. The option `window` keeps long paragraphs right. Links equal the
+original Python code on 1,726 of 1,727 sentence pairs with awesome-align and on all 1,265 with
+SimAlign. See [the guide](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/word-alignment.md).
+
+## New: vowel points for Hebrew and Arabic
+
+`--diacritize` adds vowel points and accents to Hebrew and Arabic text
+([#347](https://github.com/CrispStrobe/CrispEmbed/pull/347)), also from C, Python, Rust and Dart. It
+runs Nakdimon 2.0.0 and Ichkil 0.3.0 with the same labels as the originals on 117,907 characters.
+Letters never change, and marks that are there stay. `--diacritize nakdimon` and
+`--diacritize ichkil` download them. See [the assessment](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/diacritics.md).
+
+## Embeddings and entities
+
+- **MPNet:** a wrong end token and a missing position term are corrected. Cosine to the original
+  on five texts was 0.19 to 0.9995 for `all-mpnet-base-v2` Q8_0 and is now 0.9996 or better.
+- **Faster on x86-64 CPUs:** the quantized encoders we measured (Q8_0 and Q4_K) take 0.3 to 0.6 of
+  the former time ([#349](https://github.com/CrispStrobe/CrispEmbed/pull/349)). On Linux, CPUs with
+  VNNI gain most, through code that is chosen when the program runs; Windows has the AVX2 version.
+  `CRISPEMBED_ENCODER_REPACK=0` restores the former path.
+- **Entity positions** no longer shift after an unknown character or a removed accent, and entity
+  extraction with RoBERTa-style models finds entities at all.
 
 ## Changed defaults
 

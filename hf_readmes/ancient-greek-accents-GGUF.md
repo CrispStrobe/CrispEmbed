@@ -30,7 +30,7 @@ It has the same share of words right as the unreduced weights.
 crispembed --diacritize ancient-greek-accents-q8_0.gguf 'μηνιν αειδε θεα'
 ```
 
-This needs a CrispEmbed newer than version 0.17.22.
+This needs CrispEmbed 0.17.22 or later.
 
 The letters cannot change, and marks that are already there stay.
 

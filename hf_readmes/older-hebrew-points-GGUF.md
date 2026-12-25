@@ -33,7 +33,7 @@ It has the same share of words right as the unreduced weights to within 0.01 poi
 crispembed --diacritize older-hebrew-points-q8_0.gguf 'בראשית ברא אלהים'
 ```
 
-This needs a CrispEmbed newer than version 0.17.22.
+This needs CrispEmbed 0.17.22 or later.
 
 The letters cannot change, and points that are already there stay. Accents
 (cantillation) and meteg are not added.

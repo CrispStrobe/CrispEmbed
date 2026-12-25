@@ -447,9 +447,73 @@ CRISPEMBED_API const char * crispembed_token_str(const crispembed_context * ctx,
 // Tokenizer family. Callers use this to interpret subword markers:
 //   1 = WordPiece (## prefix continues a word)
 //   2 = SentencePiece (U+2581 ▁ prefix starts a new word)
-//   3 = BPE (no SimAlign support — for decoder models)
+//   3 = BPE (a word start is "Ġ" in byte-level vocabularies, "▁" in SentencePiece-style ones)
 //   0 = unknown
 CRISPEMBED_API int crispembed_tokenizer_kind(const crispembed_context * ctx);
+
+// ---------------------------------------------------------------------------
+// Word alignment (awesome-align, SimAlign)
+// ---------------------------------------------------------------------------
+// Links the words of a sentence to the words of its translation with an encoder
+// that knows both languages (mBERT, XLM-R, RoBERTa and models derived from them). The caller splits both sentences into words, punctuation
+// separated; link indices refer to those arrays. The context's text prefix is
+// not applied. See docs/word-alignment.md.
+
+enum {
+    CRISPEMBED_WORD_ALIGN_AUTO = 0,     // the GGUF's crispembed.word_align.method, else SimAlign
+    CRISPEMBED_WORD_ALIGN_AWESOME = 1,  // bidirectional softmax/entmax over raw dot products
+    CRISPEMBED_WORD_ALIGN_SIMALIGN = 2, // matching on cosine similarity
+};
+enum { CRISPEMBED_WORD_ALIGN_SOFTMAX = 0, CRISPEMBED_WORD_ALIGN_ENTMAX15 = 1 };
+enum {
+    CRISPEMBED_WORD_ALIGN_INTER = 0,   // mutual argmax: highest precision
+    CRISPEMBED_WORD_ALIGN_ITERMAX = 1, // mutual argmax plus one damped round: balanced
+    CRISPEMBED_WORD_ALIGN_MWMF = 2,    // maximum-weight matching: highest recall
+    CRISPEMBED_WORD_ALIGN_FWD = 3,     // argmax per source token
+    CRISPEMBED_WORD_ALIGN_REV = 4,     // argmax per target token
+};
+
+typedef struct crispembed_word_align_params {
+    int method;              // CRISPEMBED_WORD_ALIGN_AUTO / _AWESOME / _SIMALIGN
+    int layer;               // hidden state to align on; -1 = the GGUF's layer, else 8 or the last (0 = embeddings)
+    int extraction;          // awesome: _SOFTMAX (default) or _ENTMAX15
+    float softmax_threshold; // awesome + softmax: minimum probability in both directions, default 0.001
+    int matching;            // simalign: _INTER / _ITERMAX (default) / _MWMF / _FWD / _REV
+    int average_words;       // simalign: 0 = match subwords (default), 1 = match averaged word vectors
+    float distortion;        // simalign: penalty for links far from the diagonal, 0 (default) to 1
+    int window;              // > 0: divide texts of several sentences, see below; 0 (default): only if too long
+} crispembed_word_align_params;
+
+typedef struct crispembed_word_link {
+    int32_t src; // index into src_words
+    int32_t tgt; // index into tgt_words
+    float score; // 0..1; awesome: link probability, simalign: (cosine + 1) / 2, times the distortion penalty
+} crispembed_word_link;
+
+CRISPEMBED_API crispembed_word_align_params crispembed_word_align_default_params(void);
+
+// Returns the number of links, ordered by (src, tgt), or -1 on failure (see
+// crispembed_word_align_error). params may be NULL for the defaults. *out_links
+// is owned by ctx and valid until the next crispembed_word_align call.
+//
+// Both methods were made for single sentences and link more words wrongly the
+// longer a text is. For paragraphs set `window`: the texts are divided at sentence
+// ends that belong together, which are looked for in windows of that many subwords
+// (128 is a good value), and each part is aligned alone. Texts beyond the encoder's
+// limit (510 subwords for mBERT and XLM-R) are always divided.
+CRISPEMBED_API int crispembed_word_align(crispembed_context * ctx, const char * const * src_words, int n_src,
+                                         const char * const * tgt_words, int n_tgt,
+                                         const crispembed_word_align_params * params,
+                                         const crispembed_word_link ** out_links);
+
+// The unnormalized hidden states alignment runs on, for callers with their own
+// matching: row-major [*out_n_tokens, *out_dim] without special tokens, plus the
+// word index of each row. layer as in crispembed_word_align_params. NULL on
+// failure. Owned by ctx and valid until the next encode call.
+CRISPEMBED_API const float * crispembed_encode_words(crispembed_context * ctx, const char * const * words, int n_words,
+                                                     int layer, const int32_t ** out_word_ids, int * out_n_tokens,
+                                                     int * out_dim);
+CRISPEMBED_API const char * crispembed_word_align_error(const crispembed_context * ctx);
 
 // Typed schema decisions (choice, score, noul). Opt-in CPU backend:
 // CRISPEMBED_GEMMA_DECISION=1. JSON request: {state,questions,workflow?}.

@@ -3,6 +3,7 @@
 #include "crispembed.h"
 #include "model_mgr.h"
 #include "tokenizer.h"
+#include "word_align.h"
 #include "core/cpu_ops.h"
 #include "core/gguf_loader.h"
 
@@ -20,7 +21,9 @@
 #include "core/backend_modules.h"
 #include "ocr_pipeline.h"
 #include "core/env_gate.h"
+#include "core/env_value.h"
 #include "core/license_gate.h"
+#include "core/repack_weights.h"
 
 #include <algorithm>
 #include <atomic>
@@ -275,6 +278,7 @@ struct crispembed_context {
     bool use_sentencepiece = false;
     bool use_bpe = false;
     core_gguf::WeightLoad wl;
+    core_repack::weights repacked; // encoder matrices in the layout of the fast CPU kernels
     ggml_backend_t backend = nullptr;
     std::vector<ggml_backend_t> backends;
     ggml_backend_sched_t sched = nullptr;
@@ -328,6 +332,12 @@ struct crispembed_context {
     std::vector<int32_t> last_token_ids;
     int last_token_n = 0;
     int last_token_dim = 0;
+    // Word alignment: GGUF defaults (empty / -1 = not declared) and last result.
+    std::string align_method;
+    int align_layer = -1;
+    int word_bos = -1, word_eos = -1; // ids that wrap a sentence, -1 = none
+    std::vector<crispembed_word_link> last_word_links;
+    std::string last_word_align_error;
     // Per-mode scheduler reservation buckets
     int reserved_T_sparse = 0;
     int reserved_T_colbert = 0;
@@ -366,6 +376,16 @@ struct crispembed_context {
 // ---------------------------------------------------------------------------
 // Loading
 // ---------------------------------------------------------------------------
+
+// Q8_0 and Q4_K encoder matrices in the layout of ggml's multi-row CPU kernels.
+// On by default where it has been measured; elsewhere CRISPEMBED_ENCODER_REPACK=1.
+static bool encoder_repack_enabled() {
+#if defined(__x86_64__) || defined(_M_X64)
+    return !core_env::explicitly_off("CRISPEMBED_ENCODER_REPACK");
+#else
+    return core_env::on("CRISPEMBED_ENCODER_REPACK");
+#endif
+}
 
 // `pre_g` (optional): a gguf_context the CALLER already parsed for this exact
 // path. crispembed_init() has to open the GGUF once anyway to tell an encoder
@@ -494,6 +514,9 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
     ctx->colbert_query_prefix = strv("colbert.query_prefix");
     ctx->colbert_doc_prefix = strv("colbert.document_prefix");
     ctx->colbert_similarity_fn = strv("colbert.similarity_fn_name");
+    // Written by convert-bert-to-gguf.py --word-align
+    ctx->align_method = strv("crispembed.word_align.method");
+    ctx->align_layer = (int)u32("crispembed.word_align.layer", (uint32_t)-1);
     ctx->colbert_query_length = u32("colbert.query_length", 0);
     // RoPE and pre-LN flags — MUST be read before gguf_free(g)
     // Community GGUFs write the RoPE base as <arch>.rope.freq_base.
@@ -640,6 +663,9 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
             // re-converting. Measured in tests/embed_tokenizer_parity.py;
             // CRISPEMBED_SPM_HF_NORM=0 restores the historical path.
             ctx->sp_tokenizer.set_hf_normalize(true);
+            // Unknown characters: one <unk> per run like HF. Every byte used to be
+            // an <unk> of its own; CRISPEMBED_SPM_FUSE_UNK=0 restores that.
+            ctx->sp_tokenizer.set_fuse_unk(!core_env::explicitly_off("CRISPEMBED_SPM_FUSE_UNK"));
             ctx->use_sentencepiece = true;
             fprintf(stderr, "crispembed: using SentencePiece tokenizer (%d tokens, %zu scores)\n", n, scores.size());
         } else if (tokenizer_type == 1) {
@@ -684,8 +710,16 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
         } else {
             // WordPiece / BERT
             int cls_id = u32("tokenizer.ggml.cls_token_id", 101);
-            int sep_id = u32("tokenizer.ggml.sep_token_id", 102);
-            int unk_id = u32("tokenizer.ggml.unknown_token_id", 100);
+            // Files for Ollama name this key separator_token_id, those of llama.cpp
+            // seperator_token_id, and neither has to name the unknown token. MPNet
+            // does not have them at BERT's 102 and 100.
+            int sep_id = u32("tokenizer.ggml.sep_token_id",
+                             u32("tokenizer.ggml.separator_token_id", u32("tokenizer.ggml.seperator_token_id", 102)));
+            int unk_id = u32("tokenizer.ggml.unknown_token_id", -1);
+            if (unk_id < 0) {
+                const auto unk = std::find(vocab.begin(), vocab.end(), "[UNK]");
+                unk_id = unk != vocab.end() ? (int)(unk - vocab.begin()) : 100;
+            }
             int pad_id = u32("tokenizer.ggml.padding_token_id", 0);
             // Detect casing: if vocab contains uppercase letters like "A", it's cased
             bool do_lower_case = true;
@@ -757,10 +791,22 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
     ctx->compute_meta.resize(ggml_tensor_overhead() * graph_nodes + ggml_graph_overhead_custom(graph_nodes, false));
     ib.mark("sched+meta");
 
-    if (!core_gguf::load_weights(path, ctx->backend, "crispembed", ctx->wl)) {
+    // The matrices of the encoder layers only ever stand first in a mul_mat. The
+    // imatrix collector works on plain buffers.
+    const bool repack = encoder_repack_enabled() && !core_env::value("CRISPEMBED_IMATRIX_OUT");
+    const auto layer_matrix = [](const char * name) {
+        const size_t n = std::strlen(name);
+        return (std::strncmp(name, "enc.", 4) == 0 || std::strncmp(name, "blk.", 4) == 0) && n > 7 &&
+               std::strcmp(name + n - 7, ".weight") == 0;
+    };
+    if (!(repack ? core_repack::load(path, ctx->backend, "crispembed", layer_matrix, ctx->wl, ctx->repacked)
+                 : core_gguf::load_weights(path, ctx->backend, "crispembed", ctx->wl))) {
         fprintf(stderr, "crispembed: failed to load weights\n");
         return false;
     }
+    if (ctx->repacked.tensors)
+        fprintf(stderr, "crispembed: %zu encoder matrices (%.0f MB) in %s layout\n", ctx->repacked.tensors,
+                ctx->repacked.bytes / 1048576.0, ctx->repacked.kinds.c_str());
     ib.mark("weights_load");
 
     auto get = [&](const std::string & n) -> ggml_tensor * {
@@ -938,7 +984,8 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
         for (int i = 0; i < hp.n_layer; i++) {
             auto & L = m.layers[i];
             if (!L.q_w || !L.k_w || !L.v_w) continue;
-            if (L.q_w->type != GGML_TYPE_F32) continue; // skip quantized
+            // All three: a mixed recipe can leave one of them unquantized.
+            if (L.q_w->type != GGML_TYPE_F32 || L.k_w->type != GGML_TYPE_F32 || L.v_w->type != GGML_TYPE_F32) continue;
             L.qkv_w = ggml_new_tensor_2d(ctx->qkv_ctx, GGML_TYPE_F32, H, 3 * H);
             // Name the merged tensor so the imatrix collector files its matmul
             // statistics under a stable per-layer key instead of ggml's auto
@@ -1073,6 +1120,16 @@ static bool load_model(crispembed_context * ctx, const char * path, gguf_context
         }
     }
 
+    // What the tokenizer puts around a sentence, for word alignment, which builds
+    // the sentence from single words.
+    if (ctx->use_bpe) {
+        ctx->word_bos = ctx->bpe_tokenizer.bos_id();
+        ctx->word_eos = ctx->word_bos >= 0 ? ctx->bpe_tokenizer.eos_id() : -1;
+    } else if (ctx->special_ids.size() >= 2) {
+        ctx->word_bos = (!ctx->use_sentencepiece || ctx->sp_tokenizer.add_bos()) ? ctx->special_ids[0] : -1;
+        ctx->word_eos = (!ctx->use_sentencepiece || ctx->sp_tokenizer.add_eos()) ? ctx->special_ids[1] : -1;
+    }
+
     fprintf(stderr, "crispembed: loaded %d layers, %d dims, %d vocab\n",
             // Temp debug: will be removed
             hp.n_layer, hp.n_embd, hp.n_vocab);
@@ -1113,9 +1170,12 @@ static bool modernbert_swa_enabled(const crispembed_context * ctx) {
 //   (−inf on padded key columns per item). Attention is O(B·T²) not O((B·T)²), so it
 //   scales far better than packing for many short sequences. ggml flash_attn_ext accepts
 //   the per-batch mask (q->ne[3] % mask->ne[3] == 0) and Metal indexes it per iq3.
+// n_layers (word alignment): stop after that many layers, so encoder_out is
+//   HF's hidden_states[n_layers] (0 = the embedding output) and the layers above
+//   it never enter the graph. Negative = all layers.
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 static ggml_cgraph * build_encoder_graph(crispembed_context * ctx, int T, int B = 1, int mode = 0,
-                                         bool packed_mask = false, bool item_mask = false) {
+                                         bool packed_mask = false, bool item_mask = false, int n_layers = -1) {
     const auto & m = ctx->model;
     const auto & hp = m.hparams;
     const int H = hp.n_embd;
@@ -1219,7 +1279,8 @@ static ggml_cgraph * build_encoder_graph(crispembed_context * ctx, int T, int B 
         ggml_set_output(cur);
     }
 
-    for (int il = 0; il < hp.n_layer; il++) {
+    const int last_layer = n_layers < 0 ? hp.n_layer : std::min(n_layers, hp.n_layer);
+    for (int il = 0; il < last_layer; il++) {
         const auto & L = m.layers[il];
         ggml_tensor * inp = cur; // save for residual connection
 
@@ -1529,7 +1590,7 @@ static ggml_cgraph * build_encoder_graph(crispembed_context * ctx, int T, int B 
         ggml_build_forward_expand(gf, cv);
     } else {
         // Apply final norm for pre-LN models (ModernBERT)
-        if (m.final_norm_w) {
+        if (m.final_norm_w && last_layer == hp.n_layer) {
             cur = ggml_norm(gctx, cur, ln_eps);
             cur = ggml_mul(gctx, cur, m.final_norm_w);
         }
@@ -1585,6 +1646,19 @@ static int bucket_seq_len(int T) {
     if (T <= 256) return 256;
     if (T <= 512) return 512;
     return T;
+}
+
+// MPNet relative position bias. Fills the "rel_pos_bias" input (F16) if the graph
+// has one. Every path that computes an encoder graph has to call this: without it
+// the attention mask is whatever the buffer held before.
+static void fill_rel_pos_bias(crispembed_context * ctx, ggml_cgraph * gf, int T) {
+    if (!ctx->model.rel_attn_bias) return;
+    ggml_tensor * bias = ggml_graph_get_tensor(gf, "rel_pos_bias");
+    if (!bias) return;
+    const auto values = compute_rel_pos_bias(ctx->model.rel_attn_bias, T, ctx->model.hparams.n_head);
+    std::vector<ggml_fp16_t> half(values.size());
+    for (size_t i = 0; i < values.size(); i++) half[i] = ggml_fp32_to_fp16(values[i]);
+    ggml_backend_tensor_set(bias, half.data(), 0, half.size() * sizeof(ggml_fp16_t));
 }
 
 // ModernBERT sliding-window (local attention) mask. Fills the "swa_mask" input if
@@ -1678,18 +1752,7 @@ static std::vector<float> encode_tokens(crispembed_context * ctx, const embed_to
         ggml_backend_tensor_set(type_ids, type_data.data(), 0, T * sizeof(int32_t));
     }
 
-    // MPNet relative position bias (precomputed for this sequence length, F16)
-    if (ctx->model.rel_attn_bias) {
-        ggml_tensor * bias_t = ggml_graph_get_tensor(gf, "rel_pos_bias");
-        if (bias_t) {
-            debug_encode_stage("encode_tokens:set-rel-bias", T, 1, 0);
-            auto bias_f32 = compute_rel_pos_bias(ctx->model.rel_attn_bias, T, ctx->model.hparams.n_head);
-            // Convert to F16 for flash attention mask
-            std::vector<ggml_fp16_t> bias_f16(bias_f32.size());
-            for (size_t i = 0; i < bias_f32.size(); i++) bias_f16[i] = ggml_fp32_to_fp16(bias_f32[i]);
-            ggml_backend_tensor_set(bias_t, bias_f16.data(), 0, bias_f16.size() * sizeof(ggml_fp16_t));
-        }
-    }
+    fill_rel_pos_bias(ctx, gf, T);
 
     // DeBERTa: expand position embeddings on CPU using bucket indices
     if (ctx->model.rel_embd) {
@@ -2315,8 +2378,10 @@ static std::vector<std::vector<float>> encode_tokens_batch(crispembed_context * 
 
 // Run the encoder for a single embed_tokens, returning raw [H * T] output.
 // Handles scheduler reservation using a separate bucket tracking field.
-static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_tokens & tokens, int mode,
-                                          int * out_T) {
+// n_layers: see build_encoder_graph. A cut graph is smaller than the full one,
+// so it is left to the scheduler's own allocation instead of a reservation.
+static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_tokens & tokens, int mode, int * out_T,
+                                          int n_layers = -1) {
     const int T = (int)tokens.ids.size();
     if (out_T) *out_T = T;
 
@@ -2324,7 +2389,7 @@ static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_
     int & reserved = (mode == 1) ? ctx->reserved_T_sparse : (mode == 2) ? ctx->reserved_T_colbert : ctx->reserved_T;
     debug_encode_stage("run_encoder_raw:start", T, 1, mode);
 
-    if (reserved != T_bucket) {
+    if (n_layers < 0 && reserved != T_bucket) {
         debug_encode_stage("run_encoder_raw:reserve-build", T_bucket, 1, mode);
         ggml_cgraph * measure_gf = build_encoder_graph(ctx, T_bucket, 1, mode);
         debug_encode_stage("run_encoder_raw:reserve", T_bucket, 1, mode);
@@ -2337,7 +2402,7 @@ static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_
     }
 
     debug_encode_stage("run_encoder_raw:graph-build", T, 1, mode);
-    ggml_cgraph * gf = build_encoder_graph(ctx, T, 1, mode);
+    ggml_cgraph * gf = build_encoder_graph(ctx, T, 1, mode, false, false, n_layers);
     debug_encode_stage("run_encoder_raw:alloc-reset", T, 1, mode);
     ggml_backend_sched_reset(ctx->sched);
     debug_encode_stage("run_encoder_raw:alloc", T, 1, mode);
@@ -2356,7 +2421,7 @@ static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_
     // pos_ids is only wired into the graph when pos_embd or RoPE is active.
     // DeBERTa models use rel_embd instead, so pos_ids won't be in the graph.
     ggml_tensor * pos_ids = ggml_graph_get_tensor(gf, "pos_ids");
-    if (!pos_ids && (ctx->model.pos_embd || ctx->use_rope)) {
+    if (!pos_ids && (ctx->model.pos_embd || (ctx->use_rope && n_layers != 0))) {
         fprintf(stderr, "crispembed: missing graph tensor 'pos_ids'\n");
         return {};
     }
@@ -2371,6 +2436,8 @@ static std::vector<float> run_encoder_raw(crispembed_context * ctx, const embed_
         debug_encode_stage("run_encoder_raw:set-type", T, 1, mode);
         ggml_backend_tensor_set(type_ids, type_data.data(), 0, T * sizeof(int32_t));
     }
+
+    fill_rel_pos_bias(ctx, gf, T);
 
     // DeBERTa: expand position embeddings on CPU using bucket indices
     if (ctx->model.rel_embd) {
@@ -3692,8 +3759,9 @@ extern "C" const char * crispembed_token_str(const crispembed_context * ctx, int
 
     if (!ctx || ctx->is_decoder) return nullptr;
     if (ctx->is_lfm2) return lfm2_embed_token_str(ctx->lfm2_ctx, id);
-    const std::string & s =
-        ctx->use_sentencepiece ? ctx->sp_tokenizer.token_str((int)id) : ctx->wp_tokenizer.token_str((int)id);
+    const std::string & s = ctx->use_bpe             ? ctx->bpe_tokenizer.token_str((int)id)
+                            : ctx->use_sentencepiece ? ctx->sp_tokenizer.token_str((int)id)
+                                                     : ctx->wp_tokenizer.token_str((int)id);
     return s.c_str();
 }
 
@@ -3707,6 +3775,305 @@ extern "C" int crispembed_tokenizer_kind(const crispembed_context * ctx) {
     if (ctx->use_bpe) return 3;
     if (ctx->use_sentencepiece) return 2;
     return 1;
+}
+
+// ---------------------------------------------------------------------------
+// Word alignment (awesome-align / SimAlign)
+// ---------------------------------------------------------------------------
+
+namespace {
+
+struct word_hidden {
+    std::vector<float> hidden; // [n_tokens, dim], special tokens removed
+    std::vector<int32_t> word_ids;
+    word_align::sentence view(int dim) const { return { hidden.data(), (int)word_ids.size(), dim, word_ids.data() }; }
+};
+
+} // namespace
+
+// The subwords of a list of words, without special tokens.
+struct word_tokens {
+    std::vector<int32_t> ids;
+    std::vector<int> start; // of each word in ids, and the end
+    bool bos = false, eos = false;
+    int budget = 0; // subwords the encoder takes at once
+
+    // The word behind the last one that still fits into `size` subwords from `first`.
+    int window_end(int first, int size) const {
+        const auto it = std::upper_bound(start.begin() + first + 1, start.end(), start[first] + std::min(size, budget));
+        return std::max((int)(it - start.begin()) - 1, first + 1);
+    }
+};
+
+// The subword ids of one word as it stands inside a sentence, without the
+// special tokens encode() wraps around them.
+static std::vector<int32_t> word_pieces(const crispembed_context * ctx, const std::string & word) {
+    if (ctx->use_sentencepiece) return ctx->sp_tokenizer.encode_word(word);
+    // Byte-level BPE marks a word start by the one blank before it and would make
+    // tokens of others; WordPiece does without a mark.
+    const char * const blanks = " \t\r\n";
+    const size_t begin = word.find_first_not_of(blanks);
+    const std::string bare =
+        begin == std::string::npos ? "" : word.substr(begin, word.find_last_not_of(blanks) + 1 - begin);
+    const embed_tokens t = ctx->use_bpe ? ctx->bpe_tokenizer.encode(" " + bare) : ctx->wp_tokenizer.encode(word);
+    std::vector<int32_t> ids;
+    for (size_t i = 0; i < t.ids.size(); i++)
+        if (t.attn_mask[i]) ids.push_back(t.ids[i]);
+    if (!ids.empty() && ids.front() == ctx->word_bos) ids.erase(ids.begin());
+    if (!ids.empty() && ids.back() == ctx->word_eos) ids.pop_back();
+    return ids;
+}
+
+// Tokenize each word on its own (both upstreams do). False if a word is NULL.
+static bool tokenize_words(crispembed_context * ctx, const char * const * words, int n_words, word_tokens & out) {
+    out.bos = ctx->word_bos >= 0;
+    out.eos = ctx->word_eos >= 0;
+    const int limit = ctx->use_bpe             ? ctx->bpe_tokenizer.max_length()
+                      : ctx->use_sentencepiece ? ctx->sp_tokenizer.max_length()
+                                               : ctx->wp_tokenizer.max_length();
+    out.budget = limit - (int)(out.bos + out.eos);
+    // SentencePiece and byte-level BPE keep a lone word marker for blank text.
+    // Upstream's tokenizers return nothing, so blank words get no row.
+    const std::vector<int32_t> blank = word_pieces(ctx, "");
+    out.start = { 0 };
+    for (int w = 0; w < n_words; w++) {
+        if (!words[w]) {
+            ctx->last_word_align_error = "a word is NULL";
+            return false;
+        }
+        const std::vector<int32_t> ids = word_pieces(ctx, words[w]);
+        if (ids != blank) out.ids.insert(out.ids.end(), ids.begin(), ids.end());
+        out.start.push_back((int)out.ids.size());
+    }
+    return true;
+}
+
+// Run the words [first, last) through the first `layer` layers and drop the
+// special-token rows. word_ids count from `first`. Subwords past the budget are
+// left out. False on failure; words without any subword succeed with no rows.
+static bool encode_words(crispembed_context * ctx, const word_tokens & words, int first, int last, int layer,
+                         word_hidden & out) {
+    const int begin = words.start[first], end = std::min(words.start[last], begin + words.budget);
+    if (begin == end) return true;
+    embed_tokens tokens;
+    if (words.bos) tokens.ids.push_back(ctx->word_bos);
+    tokens.ids.insert(tokens.ids.end(), words.ids.begin() + begin, words.ids.begin() + end);
+    if (words.eos) tokens.ids.push_back(ctx->word_eos);
+    tokens.type_ids.assign(tokens.ids.size(), 0);
+    tokens.attn_mask.assign(tokens.ids.size(), 1);
+    for (int w = first; w < last; w++)
+        for (int t = words.start[w]; t < std::min(words.start[w + 1], end); t++) out.word_ids.push_back(w - first);
+
+    out.hidden = run_encoder_raw(ctx, tokens, 0, nullptr, layer);
+    if (out.hidden.empty()) {
+        ctx->last_word_align_error = "encoder forward failed";
+        return false;
+    }
+    // The link extraction relies on ordered numbers and would not end on NaN.
+    if (!std::all_of(out.hidden.begin(), out.hidden.end(), [](float x) { return std::isfinite(x); })) {
+        ctx->last_word_align_error = "the encoder returned values that are not finite";
+        return false;
+    }
+    const size_t dim = ctx->model.hparams.n_embd;
+    if (words.bos) out.hidden.erase(out.hidden.begin(), out.hidden.begin() + dim);
+    out.hidden.resize(out.word_ids.size() * dim);
+    return true;
+}
+
+static void warn_dropped_subwords(const word_tokens & words) {
+    const int dropped = (int)words.ids.size() - words.budget;
+    if (dropped > 0)
+        fprintf(stderr, "crispembed: the words exceed %d subwords; the last %d subwords are left out\n", words.budget,
+                dropped);
+}
+
+// Checks model support and resolves the layer; -1 with an error message on failure.
+static int resolve_align_layer(crispembed_context * ctx, int layer) {
+    // CRISPEMBED_WORD_ALIGN=0 disables word alignment on every surface.
+    if (core_env::explicitly_off("CRISPEMBED_WORD_ALIGN")) {
+        ctx->last_word_align_error = "disabled by CRISPEMBED_WORD_ALIGN=0";
+        return -1;
+    }
+    if (ctx->is_decoder || ctx->is_lfm2 || ctx->ultrabert_ctx || ctx->decision_ctx) {
+        ctx->last_word_align_error = "word alignment needs an encoder (BERT / RoBERTa / XLM-R family)";
+        return -1;
+    }
+    if (!ctx->use_bpe && ctx->special_ids.size() < 2) {
+        ctx->last_word_align_error = "the model file has no vocabulary";
+        return -1;
+    }
+    const int n_layer = ctx->model.hparams.n_layer;
+    if (layer < 0) layer = ctx->align_layer >= 0 ? ctx->align_layer : std::min(8, n_layer);
+    if (layer > n_layer) {
+        ctx->last_word_align_error =
+            "layer " + std::to_string(layer) + " requested, but the model has " + std::to_string(n_layer);
+        return -1;
+    }
+    return layer;
+}
+
+extern "C" crispembed_word_align_params crispembed_word_align_default_params(void) {
+    crispembed_word_align_params p;
+    p.method = CRISPEMBED_WORD_ALIGN_AUTO;
+    p.layer = -1;
+    p.extraction = CRISPEMBED_WORD_ALIGN_SOFTMAX;
+    p.softmax_threshold = 0.001f;
+    p.matching = CRISPEMBED_WORD_ALIGN_ITERMAX;
+    p.average_words = 0;
+    p.distortion = 0.0f;
+    p.window = 0;
+    return p;
+}
+
+extern "C" int crispembed_word_align(crispembed_context * ctx, const char * const * src_words, int n_src,
+                                     const char * const * tgt_words, int n_tgt,
+                                     const crispembed_word_align_params * params,
+                                     const crispembed_word_link ** out_links) {
+    if (out_links) *out_links = nullptr;
+    if (!ctx) return -1;
+    ctx->last_word_links.clear();
+    ctx->last_word_align_error.clear();
+    if (n_src < 0 || n_tgt < 0 || (n_src && !src_words) || (n_tgt && !tgt_words)) {
+        ctx->last_word_align_error = "invalid word list";
+        return -1;
+    }
+    crispembed_word_align_params p = params ? *params : crispembed_word_align_default_params();
+    if (p.method == CRISPEMBED_WORD_ALIGN_AUTO)
+        p.method = ctx->align_method == "awesome" ? CRISPEMBED_WORD_ALIGN_AWESOME : CRISPEMBED_WORD_ALIGN_SIMALIGN;
+    if ((p.method != CRISPEMBED_WORD_ALIGN_AWESOME && p.method != CRISPEMBED_WORD_ALIGN_SIMALIGN) ||
+        p.extraction < CRISPEMBED_WORD_ALIGN_SOFTMAX || p.extraction > CRISPEMBED_WORD_ALIGN_ENTMAX15 ||
+        p.matching < CRISPEMBED_WORD_ALIGN_INTER || p.matching > CRISPEMBED_WORD_ALIGN_REV ||
+        !(p.softmax_threshold >= 0.0f && p.softmax_threshold < 1.0f) ||
+        !(p.distortion >= 0.0f && p.distortion <= 1.0f) || p.window < 0) {
+        ctx->last_word_align_error = "invalid alignment parameters";
+        return -1;
+    }
+    const int layer = resolve_align_layer(ctx, p.layer);
+    if (layer < 0) return -1;
+
+    try {
+        word_tokens src, tgt;
+        if (!tokenize_words(ctx, src_words, n_src, src) || !tokenize_words(ctx, tgt_words, n_tgt, tgt)) return -1;
+        const int dim = ctx->model.hparams.n_embd;
+        using links = std::vector<word_align::link>;
+        // The links between the words [s0, s1) and [t0, t1), counted from s0 and t0.
+        const auto align = [&](int s0, int s1, int t0, int t1, links & out) {
+            word_hidden a, b;
+            if (!encode_words(ctx, src, s0, s1, layer, a) || !encode_words(ctx, tgt, t0, t1, layer, b)) return false;
+            out = p.method == CRISPEMBED_WORD_ALIGN_AWESOME
+                      ? word_align::awesome(a.view(dim), b.view(dim), (word_align::extraction)p.extraction,
+                                            p.softmax_threshold)
+                      : word_align::simalign(a.view(dim), b.view(dim), (word_align::matching)p.matching,
+                                             p.average_words != 0, p.distortion);
+            return true;
+        };
+        const auto keep = [&](const links & part, int s0, int t0) {
+            for (const auto & l : part) ctx->last_word_links.push_back({ s0 + l.src, t0 + l.tgt, l.score });
+        };
+        const bool too_long = (int)src.ids.size() > src.budget || (int)tgt.ids.size() > tgt.budget;
+        // CRISPEMBED_WORD_ALIGN_WINDOW=0 always aligns texts as a whole, and drops
+        // what is too long for the encoder.
+        const bool divide = (p.window > 0 || too_long) && !core_env::explicitly_off("CRISPEMBED_WORD_ALIGN_WINDOW");
+        links found;
+        if (!divide) {
+            warn_dropped_subwords(src);
+            warn_dropped_subwords(tgt);
+            if (!align(0, n_src, 0, n_tgt, found)) return -1;
+            keep(found, 0, 0);
+        } else {
+            const std::vector<char> src_ends = word_align::sentence_ends(src_words, n_src);
+            const std::vector<char> tgt_ends = word_align::sentence_ends(tgt_words, n_tgt);
+            const int longest = std::max(src.budget, tgt.budget);
+            const int first_size = std::min(p.window > 0 ? p.window : 128, longest);
+            for (int s0 = 0, t0 = 0, size = first_size; s0 < n_src && t0 < n_tgt;) {
+                const int s1 = src.window_end(s0, size), t1 = tgt.window_end(t0, size);
+                const bool last = s1 == n_src && t1 == n_tgt;
+                if (!align(s0, s1, t0, t1, found)) {
+                    ctx->last_word_links.clear();
+                    return -1;
+                }
+                auto cuts = word_align::sentence_cuts(found, { src_ends.begin() + s0, src_ends.begin() + s1 },
+                                                      { tgt_ends.begin() + t0, tgt_ends.begin() + t1 });
+                if (last) {
+                    if (cuts.empty()) {
+                        keep(found, s0, t0);
+                        break;
+                    }
+                    if (cuts.back().src < s1 - s0 && cuts.back().tgt < t1 - t0) cuts.push_back({ s1 - s0, t1 - t0 });
+                } else if (cuts.empty()) {
+                    // A long sentence, or text without a counterpart on one side: look
+                    // further, but not far if there are no sentence ends to find.
+                    const bool ends = std::count(src_ends.begin() + s0, src_ends.begin() + s1, 1) > 0 &&
+                                      std::count(tgt_ends.begin() + t0, tgt_ends.begin() + t1, 1) > 0;
+                    const int limit = std::min(ends ? 4 * first_size : 2 * first_size, longest);
+                    if (size < limit) {
+                        size *= 2;
+                        continue;
+                    }
+                    cuts.push_back(word_align::any_cut(found, s1 - s0, t1 - t0, n_src - s1, n_tgt - t1));
+                }
+                // Once more without the words around, which only distract.
+                word_align::cut from;
+                const bool whole = cuts[0].src == s1 - s0 && cuts[0].tgt == t1 - t0;
+                for (const auto & to : cuts) {
+                    if (!whole && !align(s0 + from.src, s0 + to.src, t0 + from.tgt, t0 + to.tgt, found)) {
+                        ctx->last_word_links.clear();
+                        return -1;
+                    }
+                    keep(found, s0 + from.src, t0 + from.tgt);
+                    from = to;
+                }
+                if (last) break;
+                s0 += from.src;
+                t0 += from.tgt;
+                size = first_size;
+            }
+        }
+    } catch (const std::bad_alloc &) {
+        // The similarity matrices grow with the product of both lengths, and some
+        // models take 8,192 subwords per side.
+        ctx->last_word_links.clear();
+        ctx->last_word_align_error = "not enough memory for texts of this length";
+        return -1;
+    }
+    if (out_links) *out_links = ctx->last_word_links.data();
+    return (int)ctx->last_word_links.size();
+}
+
+extern "C" const float * crispembed_encode_words(crispembed_context * ctx, const char * const * words, int n_words,
+                                                 int layer, const int32_t ** out_word_ids, int * out_n_tokens,
+                                                 int * out_dim) {
+    if (out_word_ids) *out_word_ids = nullptr;
+    if (out_n_tokens) *out_n_tokens = 0;
+    if (out_dim) *out_dim = 0;
+    if (!ctx) return nullptr;
+    ctx->last_word_align_error.clear();
+    // Shares encode_tokens' buffers, but last_token_ids would hold word indices.
+    ctx->last_token_n = ctx->last_token_dim = 0;
+    if (!words || n_words <= 0) {
+        ctx->last_word_align_error = "invalid word list";
+        return nullptr;
+    }
+    layer = resolve_align_layer(ctx, layer);
+    word_tokens tokens;
+    word_hidden out;
+    if (layer < 0 || !tokenize_words(ctx, words, n_words, tokens)) return nullptr;
+    warn_dropped_subwords(tokens);
+    if (!encode_words(ctx, tokens, 0, n_words, layer, out)) return nullptr;
+    if (out.word_ids.empty()) {
+        ctx->last_word_align_error = "the words contain no tokens";
+        return nullptr;
+    }
+    ctx->last_token_embeddings = std::move(out.hidden);
+    ctx->last_token_ids = std::move(out.word_ids);
+    if (out_word_ids) *out_word_ids = ctx->last_token_ids.data();
+    if (out_n_tokens) *out_n_tokens = (int)ctx->last_token_ids.size();
+    if (out_dim) *out_dim = ctx->model.hparams.n_embd;
+    return ctx->last_token_embeddings.data();
+}
+
+extern "C" const char * crispembed_word_align_error(const crispembed_context * ctx) {
+    return ctx ? ctx->last_word_align_error.c_str() : "no context";
 }
 
 extern "C" int crispembed_has_masked_lm(const crispembed_context * ctx) {
@@ -5594,6 +5961,7 @@ extern "C" void crispembed_free(crispembed_context * ctx) {
         ctx->qkv_ctx = nullptr;
     }
     core_gguf::free_weights(ctx->wl);
+    ctx->repacked.clear();
     if (ctx->sched) {
         ggml_backend_sched_free(ctx->sched);
         ctx->sched = nullptr;

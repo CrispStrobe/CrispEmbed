@@ -445,6 +445,7 @@ list(APPEND CRISPEMBED_SOURCES src/pix2struct.cpp)
 list(APPEND CRISPEMBED_SOURCES src/parseq_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/glm_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/bert_ner.cpp)
+list(APPEND CRISPEMBED_SOURCES src/word_align.cpp)
 # Vowel points and accents for Hebrew and Arabic; also built alone by tools/diacritics.
 list(APPEND CRISPEMBED_SOURCES src/diacritizer.cpp)
 if(NOT MSVC)
@@ -899,12 +900,36 @@ target_include_directories(test-bpe-pretokenize PRIVATE src)
 add_executable(test-bert-pretokenize tests/test_bert_pretokenize.cpp)
 target_include_directories(test-bert-pretokenize PRIVATE src)
 
+# Hermetic: runs of unknown characters in SentencePiece, token strings of BPE.
+add_executable(test-tokenizer-unknown tests/test_tokenizer_unknown.cpp src/tokenizer_spm.cpp src/tokenizer_bpe.cpp)
+target_include_directories(test-tokenizer-unknown PRIVATE src)
+
+# Hermetic: core/token_offsets.h, places of tokens in the text.
+add_executable(test-token-offsets tests/test_token_offsets.cpp)
+target_include_directories(test-token-offsets PRIVATE src)
+
+# Hermetic: core/repack_weights.h, on a small file it writes itself.
+add_executable(test-repack-weights tests/test_repack_weights.cpp src/core/gguf_loader.cpp)
+target_include_directories(test-repack-weights PRIVATE src)
+target_link_libraries(test-repack-weights PRIVATE ggml ggml-cpu)
+
 # Hermetic: core/bert_norm.h — HF BertNormalizer's strip_accents+lowercase for
 # uncased WordPiece models (the accented-Latin [UNK] fix). Goldens captured
 # from HF's own Rust normalizer; also pins the ASCII invariant that makes the
 # default safe. Links tokenizer.cpp for the end-to-end WordPiece cases.
 add_executable(test-bert-norm tests/test_bert_norm.cpp src/tokenizer.cpp)
 target_include_directories(test-bert-norm PRIVATE src)
+
+# Hermetic: awesome-align / SimAlign link extraction against outputs of the
+# original implementations (src/word_align.cpp).
+add_executable(test-word-align tests/test_word_align.cpp src/word_align.cpp)
+target_include_directories(test-word-align PRIVATE src tests)
+
+# Tiny random encoders: the dense and the per-token path have to agree, with the
+# model's own special tokens (MPNet relative positions, RoPE).
+add_executable(test-encoder-inputs tests/test_encoder_inputs.cpp)
+target_include_directories(test-encoder-inputs PRIVATE src)
+target_link_libraries(test-encoder-inputs PRIVATE crispembed)
 
 # Hermetic: position-table truncation limit and the RoBERTa cross-encoder pair
 # layout (<s> a </s></s> b </s>) — the 512-token abort and reranker score fixes.

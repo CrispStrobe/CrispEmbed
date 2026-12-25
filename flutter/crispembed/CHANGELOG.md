@@ -1,3 +1,11 @@
+## Unreleased
+
+- Add `CrispEmbed.alignWords`: awesome-align and SimAlign word alignment. Needs
+  a native library newer than 0.17.22.
+- With such a library, texts with characters unknown to an XLM-R model (such as
+  multilingual-e5) and all texts with an MPNet model get other vectors than before,
+  equal to the original's. Recompute stored vectors of such texts.
+
 ## 0.17.22
 
 - Add `CrispDocSplit`, `CrispOcrOrchestrator.setDocSplit`/`documents`/`resetPages`

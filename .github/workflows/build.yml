@@ -251,6 +251,12 @@ jobs:
           --target crispembed-cli crispembed-marker crispembed-server
           crispembed-quantize crispembed-shared test-backend-smoke
 
+      # ggml's VNNI kernels are chosen at run time. Now that they are built, make
+      # sure nothing in them can replace ordinary code.
+      - name: Verify the kernels chosen at run time
+        if: runner.os == 'Linux'
+        run: python3 scripts/check-cpu-baseline.py build --built
+
       - name: Smoke test (Unix)
         if: runner.os != 'Windows'
         run: |
@@ -267,8 +273,8 @@ jobs:
         run: |
           cmake --build build --config Release -j4 \
             --target test-image-provenance test-provenance-marking test-msac-tiling test-temp-file test-render-provenance \
-                     test-qwen-pretokenize test-o200k-pretokenize test-bpe-pretokenize test-bert-pretokenize \
-                     test-bert-norm test-spm-norm test-pair-truncation test-imatrix-alias test-no-repeat-ngram test-generation-bounds test-sched-fit test-env-gate test-env-gate-words test-ocr-detect-score test-ppocrv6-det-policy test-gpu-device-pref test-low-memory \
+                     test-qwen-pretokenize test-o200k-pretokenize test-bpe-pretokenize test-bert-pretokenize test-tokenizer-unknown test-token-offsets test-repack-weights \
+                     test-bert-norm test-word-align test-encoder-inputs test-spm-norm test-pair-truncation test-imatrix-alias test-no-repeat-ngram test-generation-bounds test-sched-fit test-env-gate test-env-gate-words test-ocr-detect-score test-ppocrv6-det-policy test-gpu-device-pref test-low-memory \
                      test-lfm2-tiling test-pil-resize test-server-json-input test-server-load-control test-punct-marks test-lighton4b-vision-owner test-qwen35-profile test-qwen35-materialize test-ultrabert-profile \
                      test-marker-document test-marker-api test-license-consent test-license-load-gate test-sched-alloc-failure test-marker-backend test-marker-save test-ocr-review test-ocr-orchestrator test-ocr-render test-ocr-photo test-marker-artifact test-marker-lifecycle \
                      test-mineru25-profile test-lightonocr3-contract lightonocr3-trace test-xiaomi0-frontend test-xiaomi0-run test-xiaomi0-public test-nemotron-parse-geometry test-pagecleave
@@ -281,7 +287,12 @@ jobs:
           ./build/test-o200k-pretokenize
           ./build/test-bpe-pretokenize
           ./build/test-bert-pretokenize
+          ./build/test-tokenizer-unknown
+          ./build/test-token-offsets
+          ./build/test-repack-weights
           ./build/test-bert-norm
+          ./build/test-word-align
+          ./build/test-encoder-inputs
           ./build/test-spm-norm
           ./build/test-pair-truncation
           ./build/test-imatrix-alias

@@ -25,6 +25,11 @@ use std::ffi::{c_char, CStr, CString};
 use std::path::Path;
 
 pub use crispembed_sys::CrispembedHparams;
+mod word_align;
+use word_align::{layer_to_c, CStringArray};
+pub use word_align::{
+    WordAlignExtraction, WordAlignMatching, WordAlignMethod, WordAlignOptions, WordLink,
+};
 mod systemone;
 pub use systemone::SystemOne;
 mod mineru;
@@ -771,6 +776,102 @@ impl CrispEmbed {
             unsafe { std::slice::from_raw_parts(ids, n as usize) }.to_vec(),
             features,
         ))
+    }
+
+    /// Link the words of a sentence to the words of its translation with
+    /// awesome-align or SimAlign. Both sides are pre-split into words, with
+    /// punctuation separate; link indices refer to these slices. Links are
+    /// ordered by `(src, tgt)`. No query/document prefix is applied.
+    ///
+    /// Needs an encoder that knows both languages (mBERT, XLM-R, RoBERTa or a
+    /// model derived from them). Texts past its length limit (510 subwords for
+    /// mBERT and XLM-R) are divided, see [`WordAlignOptions`].
+    pub fn align_words<S: AsRef<str>, T: AsRef<str>>(
+        &mut self,
+        src_words: &[S],
+        tgt_words: &[T],
+        options: &WordAlignOptions,
+    ) -> Result<Vec<WordLink>, String> {
+        let src = CStringArray::new(src_words)?;
+        let tgt = CStringArray::new(tgt_words)?;
+        let params = options.to_c()?;
+        let mut links = std::ptr::null();
+        let n = unsafe {
+            crispembed_sys::crispembed_word_align(
+                self.ctx,
+                src.ptrs.as_ptr(),
+                src.len()?,
+                tgt.ptrs.as_ptr(),
+                tgt.len()?,
+                &params,
+                &mut links,
+            )
+        };
+        if n < 0 {
+            return Err(self.word_align_error());
+        }
+        if n == 0 {
+            return Ok(vec![]);
+        }
+        Ok(unsafe { std::slice::from_raw_parts(links, n as usize) }
+            .iter()
+            .map(|l| WordLink {
+                src: l.src as usize,
+                tgt: l.tgt as usize,
+                score: l.score,
+            })
+            .collect())
+    }
+
+    /// The unnormalized hidden states [`align_words`](Self::align_words) runs
+    /// on, for callers with their own matching: one `(word index, vector)` per
+    /// subword, without special tokens. `layer` as in [`WordAlignOptions`].
+    pub fn encode_words<S: AsRef<str>>(
+        &mut self,
+        words: &[S],
+        layer: Option<u32>,
+    ) -> Result<Vec<(usize, Vec<f32>)>, String> {
+        let words = CStringArray::new(words)?;
+        let (mut n, mut dim) = (0, 0);
+        let mut ids = std::ptr::null();
+        let ptr = unsafe {
+            crispembed_sys::crispembed_encode_words(
+                self.ctx,
+                words.ptrs.as_ptr(),
+                words.len()?,
+                layer_to_c(layer)?,
+                &mut ids,
+                &mut n,
+                &mut dim,
+            )
+        };
+        if ptr.is_null() || ids.is_null() || n <= 0 || dim <= 0 {
+            return Err(self.word_align_error());
+        }
+        let (n, dim) = (n as usize, dim as usize);
+        let ids = unsafe { std::slice::from_raw_parts(ids, n) };
+        let rows = unsafe { std::slice::from_raw_parts(ptr, n * dim) };
+        Ok(ids
+            .iter()
+            .zip(rows.chunks(dim))
+            .map(|(&w, row)| (w as usize, row.to_vec()))
+            .collect())
+    }
+
+    fn word_align_error(&self) -> String {
+        let ptr = unsafe { crispembed_sys::crispembed_word_align_error(self.ctx) };
+        let reason = if ptr.is_null() {
+            String::new()
+        } else {
+            unsafe { std::ffi::CStr::from_ptr(ptr) }
+                .to_string_lossy()
+                .into_owned()
+        };
+        if reason.is_empty() {
+            "Word alignment failed".into()
+        } else {
+            reason
+        }
     }
 
     pub fn has_masked_lm(&self) -> bool {

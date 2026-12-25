@@ -13,6 +13,7 @@ Supports two output modes:
 
 import argparse
 import json
+import pickle
 import sys
 from pathlib import Path
 
@@ -57,6 +58,38 @@ def _resolve_file(model_id: str, filename: str):
         return None
 
 
+def _load_legacy_encoder(model_id: str, config):
+    """Encoder from a pre-1.6 torch pickle, which torch refuses to open with
+    weights_only=True (awesome-align-with-co ships only this). The unpickler
+    accepts tensors and nothing else, so the file cannot run code."""
+    import pickle
+    import types
+
+    class TensorUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if (module, name) in {("collections", "OrderedDict"), ("torch._utils", "_rebuild_tensor_v2")} \
+                    or (module == "torch" and name.endswith("Storage")):
+                return super().find_class(module, name)
+            raise pickle.UnpicklingError(f"checkpoint refers to {module}.{name}")
+
+    reader = types.ModuleType("tensor_pickle")
+    reader.Unpickler = TensorUnpickler
+    reader.load = lambda f, **kw: TensorUnpickler(f, **kw).load()
+    path = _resolve_file(model_id, "pytorch_model.bin")
+    if path is None:
+        raise FileNotFoundError(f"{model_id}: no model.safetensors or pytorch_model.bin")
+    sd = torch.load(path, map_location="cpu", pickle_module=reader, weights_only=False)
+    prefix = f"{config.model_type.replace('-', '_')}."
+    if config.model_type == "xlm-roberta":
+        prefix = "roberta."
+    sd = {k[len(prefix):] if k.startswith(prefix) else k: v for k, v in sd.items()}
+    model = AutoModel.from_config(config)
+    missing = [k for k in model.load_state_dict(sd, strict=False).missing_keys if not k.startswith("pooler.")]
+    if missing:
+        raise RuntimeError(f"{path} lacks encoder weights: {missing[:5]}")
+    return model
+
+
 def f32(t: torch.Tensor) -> np.ndarray:
     return t.detach().float().cpu().numpy().astype(np.float32)
 
@@ -89,9 +122,14 @@ def main():
                            help="CrispEmbed-native naming")
     parser.add_argument("--allow-shape-mismatch", action="store_true",
                         help="Skip projection shape validation (for experimental heads)")
+    parser.add_argument("--word-align", choices=["awesome", "simalign"],
+                        help="Write a word aligner: only the encoder layers up to --align-layer, no task "
+                             "head, and this method as the default (implies --crisp). See docs/word-alignment.md")
+    parser.add_argument("--align-layer", type=int, default=8,
+                        help="Hidden state to align on (default: 8, as in both upstream projects)")
     args = parser.parse_args()
 
-    ollama_mode = not args.crisp
+    ollama_mode = not args.crisp and not args.word_align
 
     if args.dtype == "q8_0":
         wt = q8_0
@@ -164,9 +202,13 @@ def main():
                         keys = list(f.keys())
                 else:
                     import torch
-                    keys = list(torch.load(str(p), map_location="cpu", weights_only=False).keys())
+                    keys = list(torch.load(str(p), map_location="cpu", weights_only=True).keys())
                 if any(any(m in k for m in markers) for k in keys):
                     return True
+            except pickle.UnpicklingError:
+                # Guessing "no head" here would write a wrong model without a word.
+                raise SystemExit(f"{p.name} can only be loaded by running its pickle. If it was saved before "
+                                 "PyTorch 1.6, re-save it with models/legacy-bin-to-safetensors.py first.")
             except Exception:
                 pass
         return False
@@ -175,10 +217,20 @@ def main():
     # A real fine-tuned classifier head wins (reranker / NER); else a real MLM head
     # means SPLADE; else it's a plain embedder. This ordering is what stops SPLADE
     # (config num_labels=2, no real classifier) being mis-read as a 2-label NER.
-    has_real_classifier = _checkpoint_has(args.model, ("classifier.weight", "classifier.out_proj.weight"))
-    has_mlm = _checkpoint_has(args.model, ("cls.predictions.", "lm_head."))
+    has_real_classifier = not args.word_align and _checkpoint_has(args.model, ("classifier.weight", "classifier.out_proj.weight"))
+    has_mlm = not args.word_align and _checkpoint_has(args.model, ("cls.predictions.", "lm_head."))
 
-    if has_real_classifier:
+    if args.word_align:
+        try:
+            model = AutoModel.from_pretrained(args.model, trust_remote_code=True, weights_only=True)
+        except Exception as e:
+            print(f"  from_pretrained failed ({type(e).__name__}); reading pytorch_model.bin as tensors only")
+            model = _load_legacy_encoder(args.model, config)
+        if not 1 <= args.align_layer <= config.num_hidden_layers:
+            parser.error(f"--align-layer must be between 1 and {config.num_hidden_layers}")
+        print(f"  word aligner: {args.word_align}, keeping layers 1-{args.align_layer} of {config.num_hidden_layers}")
+        config.num_hidden_layers = args.align_layer
+    elif has_real_classifier:
         try:
             model = _load(AutoModelForSequenceClassification)
             if not (hasattr(model.config, "num_labels") and model.config.num_labels == 1):
@@ -233,7 +285,7 @@ def main():
             except Exception:
                 _pt_path = None
         if _pt_path:
-            _weights = torch.load(_pt_path, map_location="cpu", weights_only=False)
+            _weights = torch.load(_pt_path, map_location="cpu", weights_only=True)
             for _k, _v in _weights.items():
                 sd[f"{_head}.{_k}"] = _v
             print(f"  loaded {_head}.pt ({list(_weights.keys())})")
@@ -357,6 +409,12 @@ def main():
     if not hasattr(config, "num_attention_heads"): config.num_attention_heads = _heads
     if not hasattr(config, "vocab_size"):          config.vocab_size = _vocab
 
+    if args.word_align:
+        # Alignment reads hidden states only. Heads must go: a pooler missing from
+        # the checkpoint would otherwise be written with random weights.
+        heads = ("pooler.", "classifier.", "cls.", "lm_head.", "sparse_linear.", "colbert_linear.")
+        sd = {k: v for k, v in sd.items() if not k.startswith(heads)}
+
     print(f"Config: hidden={config.hidden_size} layers={config.num_hidden_layers} "
           f"heads={config.num_attention_heads} intermediate={config.intermediate_size} "
           f"vocab={config.vocab_size}")
@@ -467,6 +525,9 @@ def main():
         writer.add_uint32("bert.position_offset", pos_offset)
         writer.add_uint32("bert.pooling_method", pool_method_crisp)
         writer.add_string("bert.model_type", model_type_str)
+        if args.word_align:
+            writer.add_string("crispembed.word_align.method", args.word_align)
+            writer.add_uint32("crispembed.word_align.layer", args.align_layer)
         if has_colbert_head:
             colbert_out_dim = sd["colbert_linear.weight"].shape[0]
             writer.add_uint32("bert.colbert_dim", colbert_out_dim)
@@ -513,6 +574,13 @@ def main():
                 tok_json = json.load(f)
     except Exception as e:
         print(f"  tokenizer.json: not available ({e})")
+    # No tokenizer.json (awesome-align's checkpoints ship only vocab.txt), or an
+    # early one without model.type (bert-base-multilingual-cased): take the family
+    # from the fast tokenizer transformers built. The vocab-size heuristic below
+    # would label these 119k WordPiece vocabs SentencePiece.
+    if not (tok_json or {}).get("model", {}).get("type") and getattr(tokenizer, "backend_tokenizer", None) is not None:
+        tok_json = json.loads(tokenizer.backend_tokenizer.to_str())
+        print("  tokenizer.json: absent or without model.type, using the loaded fast tokenizer")
     tj_model_type = (tok_json or {}).get("model", {}).get("type")
 
     # Detect tokenizer type.
@@ -576,11 +644,8 @@ def main():
         # Method 2: from tokenizer.json Unigram vocab (HF fast tokenizer)
         if not scores_loaded:
             try:
-                tok_json_path = _resolve_file(args.model, "tokenizer.json")
-                if tok_json_path is None:
+                if not tok_json:
                     raise FileNotFoundError("tokenizer.json not found")
-                with open(tok_json_path, encoding="utf-8") as f:
-                    tok_json = json.load(f)
                 tj_vocab = tok_json.get("model", {}).get("vocab", [])
                 if tj_vocab and isinstance(tj_vocab[0], list) and len(tj_vocab[0]) == 2:
                     scores = [0.0] * config.vocab_size
@@ -616,6 +681,10 @@ def main():
             writer.add_string("tokenizer.ggml.model", "bert")
             writer.add_uint32("tokenizer.ggml.cls_token_id", tokenizer.cls_token_id if tokenizer.cls_token_id is not None else 101)
             writer.add_uint32("tokenizer.ggml.separator_token_id", tokenizer.sep_token_id if tokenizer.sep_token_id is not None else 102)
+            # The runtime of this repository reads sep_token_id up to 0.17.21.
+            writer.add_uint32("tokenizer.ggml.sep_token_id", tokenizer.sep_token_id if tokenizer.sep_token_id is not None else 102)
+            writer.add_uint32("tokenizer.ggml.unknown_token_id", tokenizer.unk_token_id if tokenizer.unk_token_id is not None else 100)
+            writer.add_uint32("tokenizer.ggml.padding_token_id", tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 0)
             writer.add_bool("tokenizer.ggml.add_bos_token", True)
             writer.add_bool("tokenizer.ggml.add_eos_token", True)
             # Token types for WordPiece
