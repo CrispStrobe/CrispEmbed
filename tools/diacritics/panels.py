@@ -10,6 +10,7 @@ hash is an error. --freeze writes that file. Sources are cloned into FOLDER
 
   hebrew-bible-{train,dev,test}   Leningrad Codex, qere read, no accents or meteg
   hebrew-mishnah-{train,dev,test} the edition after the Kaufmann manuscript, public domain
+  hebrew-rashi, hebrew-yerushalmi commentary and Talmud, for tests only: no line of them is trained on
   arabic-{news,wikinews,classical,quran}
   greek-{train,test}              Perseus (CC BY-SA 4.0); the test authors are not in train
   greek-dev                       small authors in Perseus that are not in greek-test
@@ -46,6 +47,7 @@ HEBREW_TEST = ("Ruth", "Jonah", "Mal", "Eccl", "Isa")
 HEBREW_DEV = ("Judg", "Hos", "Lam", "Ezra")
 # One tractate of each order.
 MISHNAH = FROZEN.with_name("mishnah-sources.json")
+RABBINIC = FROZEN.with_name("rabbinic-sources.json")
 MISHNAH_TEST = ("Berakhot", "Sukkah", "Sotah", "Makkot", "Tamid", "Yadayim")
 MISHNAH_DEV = ("Bikkurim", "Megillah", "Horayot", "Keritot")
 
@@ -114,12 +116,7 @@ def hebrew(folder: Path):
     for name, md5 in source["md5"].items():
         tractate, order = name.split(" | ")
         path = folder / "mishnah" / f"{tractate}.json"
-        if not path.exists():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            url = source["bucket"] + urllib.parse.quote(source["path"].format(order=order, tractate=tractate))
-            with urllib.request.urlopen(url) as r:
-                path.write_bytes(r.read())
-        assert hashlib.md5(path.read_bytes()).hexdigest() == md5, f"{path} has another hash"
+        sefaria(source["bucket"] + urllib.parse.quote(source["path"].format(order=order, tractate=tractate)), path, md5)
         short = tractate.removeprefix("Mishnah ")
         part = "test" if short in MISHNAH_TEST else "dev" if short in MISHNAH_DEV else "train"
         for chapter in json.loads(path.read_text(encoding="utf-8"))["text"]:
@@ -133,6 +130,57 @@ def hebrew(folder: Path):
                     parts[part].append(" ".join(words))
     for part, lines in parts.items():
         yield f"hebrew-mishnah-{part}", lines
+    yield from rabbinic(folder)
+
+
+def rabbinic(folder: Path):
+    """About 6,000 words of each text, in runs of three or more pointed words."""
+    source = json.loads(RABBINIC.read_text(encoding="utf-8"))
+    for panel in ("hebrew-rashi", "hebrew-yerushalmi"):
+        runs = []
+        for name, md5 in source[panel]["md5"].items():
+            path = folder / "rabbinic" / f"{name.split('/')[-3]}.json"
+            sefaria(source["bucket"] + urllib.parse.quote(name), path, md5)
+            for text in passages(json.loads(path.read_text(encoding="utf-8"))["text"]):
+                # Rashi quotes the Bible in bold, and the Talmud the Mishnah.
+                if panel == "hebrew-yerushalmi" and re.match(r"\s*(<[^>]+>\s*)*משנה", text):
+                    continue
+                text = re.sub(r"<b>.*?</b>|<sup.*?</sup>|<i class=.footnote.>.*?</i>|<small>.*?</small>", " ", text, flags=re.S)
+                text = re.sub(r"\([^)]*\)|\[[^\]]*\]|<[^>]+>|&\w+;", " ", text, flags=re.S)
+                for sentence in re.split(r"[.:?!;]\s", text):
+                    run = []
+                    for w in re.findall("[\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c7\u05d0-\u05ea\"'\u05f3\u05f4]+", nfd(sentence)):
+                        w = hebrew_word(w)
+                        # Abbreviations and words without points say nothing.
+                        if re.search("[\"'\u05f3\u05f4]", w) or not re.search("[\u05b0-\u05bc]", w) and len(w) > 1:
+                            runs.append(run)
+                            run = []
+                        elif re.search("[\u05d0-\u05ea]", w):
+                            run.append(w)
+                    runs.append(run)
+        runs = [" ".join(r) for r in runs if len(r) > 2]
+        random.Random(1).shuffle(runs)
+        lines, words = [], 0
+        while words < 6000:
+            lines.append(runs[len(lines)])
+            words += len(lines[-1].split())
+        yield panel, lines
+
+
+def passages(text):
+    if isinstance(text, list):
+        for t in text:
+            yield from passages(t)
+    elif text:
+        yield text
+
+
+def sefaria(url: str, path: Path, md5: str):
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(url) as r:
+            path.write_bytes(r.read())
+    assert hashlib.md5(path.read_bytes()).hexdigest() == md5, f"{path} has another hash"
 
 
 def arabic(folder: Path):
