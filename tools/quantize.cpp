@@ -20,16 +20,18 @@
 #include "../src/core/sha256.h"
 #include "../src/core/env_gate.h"
 
-#include <cstdio>
-#include <filesystem>
-#include <cstdlib>
-#include <cstring>
-#include <set>
-#include <string>
-#include <vector>
-#include <map>
+#include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <filesystem>
+#include <map>
+#include <set>
+#include <string>
+#include <thread>
+#include <vector>
 
 static const std::map<std::string, enum ggml_ftype> FTYPE_MAP = {
     { "f16", GGML_FTYPE_MOSTLY_F16 },       { "q4_0", GGML_FTYPE_MOSTLY_Q4_0 }, { "q4_1", GGML_FTYPE_MOSTLY_Q4_1 },
@@ -55,6 +57,75 @@ static bool g_decoder_f16 = false;
 static bool g_decoder_attn_q8 = false;
 static bool g_ppocrv6_q8_head = false;
 static bool g_lighton_q4km_style = false;
+// Opt-in row-parallel quantization thread count (--threads N / -j N or
+// CRISPEMBED_QUANTIZE_THREADS=N|auto). Default 1 keeps existing pipelines unchanged;
+// N > 1 partitions rows across threads and produces byte-identical output.
+static int g_n_threads = 1;
+
+static int parse_quantize_threads(const char * spec, bool allow_off_spellings) {
+    if (!spec || !*spec) return -1;
+    if (allow_off_spellings && core_env::spells_off(spec)) return 1;
+    if (std::strcmp(spec, "auto") == 0 || std::strcmp(spec, "AUTO") == 0) {
+        const unsigned hw = std::thread::hardware_concurrency();
+        return (int)std::max(1u, std::min(hw == 0 ? 1u : hw, 256u));
+    }
+    char * end = nullptr;
+    const long val = std::strtol(spec, &end, 10);
+    if (!end || *end != '\0') return -1;
+    if (val == 0) {
+        const unsigned hw = std::thread::hardware_concurrency();
+        return (int)std::max(1u, std::min(hw == 0 ? 1u : hw, 256u));
+    }
+    if (val < 1 || val > 256) return -1;
+    return (int)val;
+}
+
+static void f16_to_f32_parallel(const ggml_fp16_t * src, float * dst, int64_t n) {
+    const int n_threads = std::max(1, g_n_threads);
+    if (n_threads <= 1 || n < 262144) {
+        for (int64_t j = 0; j < n; j++) dst[j] = ggml_fp16_to_fp32(src[j]);
+        return;
+    }
+    std::vector<std::thread> workers;
+    workers.reserve((size_t)n_threads);
+    for (int t = 0; t < n_threads; ++t) {
+        const int64_t j0 = (n * t) / n_threads;
+        const int64_t j1 = (n * (t + 1)) / n_threads;
+        workers.emplace_back([src, dst, j0, j1]() {
+            for (int64_t j = j0; j < j1; ++j) dst[j] = ggml_fp16_to_fp32(src[j]);
+        });
+    }
+    for (auto & w : workers) w.join();
+}
+
+static size_t quantize_chunk_parallel(enum ggml_type type, const float * src, void * dst, int64_t nrows,
+                                      int64_t n_per_row, const float * imatrix) {
+    if (nrows <= 0 || n_per_row <= 0) return 0;
+    const int n_threads = std::max(1, g_n_threads);
+    const int64_t blck = ggml_blck_size(type);
+    if (n_threads <= 1 || nrows < (int64_t)n_threads * 2 || nrows * n_per_row < 65536 ||
+        (blck > 1 && (n_per_row % blck) != 0)) {
+        return ggml_quantize_chunk(type, src, dst, 0, nrows, n_per_row, imatrix);
+    }
+    // Initialize any type-specific lookup tables once on the main thread before spawning workers.
+    ggml_quantize_init(type);
+    std::vector<std::thread> workers;
+    std::vector<size_t> written((size_t)n_threads, 0);
+    workers.reserve((size_t)n_threads);
+    for (int t = 0; t < n_threads; ++t) {
+        const int64_t r0 = (nrows * t) / n_threads;
+        const int64_t r1 = (nrows * (t + 1)) / n_threads;
+        workers.emplace_back([type, src, dst, n_per_row, imatrix, &written, t, r0, r1]() {
+            if (r1 > r0) {
+                written[(size_t)t] = ggml_quantize_chunk(type, src, dst, r0 * n_per_row, r1 - r0, n_per_row, imatrix);
+            }
+        });
+    }
+    for (auto & w : workers) w.join();
+    size_t total = 0;
+    for (size_t s : written) total += s;
+    return total;
+}
 
 struct TensorTypeOverride {
     std::string pattern;
@@ -117,11 +188,8 @@ static const std::vector<Internvl2Policy> & internvl2_policies() {
     static const std::vector<Internvl2Policy> policies = {
         { "internvl2_q8_lmhead_v1",
           GGML_FTYPE_MOSTLY_Q8_0,
-          { { "v.*", GGML_TYPE_F16 },
-            { "l.lm_head.weight", GGML_TYPE_F16 } } },
-        { "internvl2_q8_v1",
-          GGML_FTYPE_MOSTLY_Q8_0,
-          { { "v.*", GGML_TYPE_F16 } } },
+          { { "v.*", GGML_TYPE_F16 }, { "l.lm_head.weight", GGML_TYPE_F16 } } },
+        { "internvl2_q8_v1", GGML_FTYPE_MOSTLY_Q8_0, { { "v.*", GGML_TYPE_F16 } } },
         { "internvl2_compact_v1",
           GGML_FTYPE_MOSTLY_Q4_K,
           { { "v.*", GGML_TYPE_F16 },
@@ -379,7 +447,8 @@ static bool load_imatrix(const std::string & path) {
     }
     const auto adapted = gguf_find_key(g, "crispembed.imatrix.profile");
     if (adapted >= 0) {
-        gguf_free(g); ggml_free(ctx);
+        gguf_free(g);
+        ggml_free(ctx);
         g_lighton_imatrix = lighton4b_imatrix::load(path, g_imatrix);
         if (!g_lighton_imatrix) fprintf(stderr, "adapted LightOn4B imatrix domain/coverage rejected\n");
         return g_lighton_imatrix;
@@ -708,12 +777,17 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
 
     if (g_lighton_imatrix && !lighton4b_imatrix::target(ctx_in, ctx_in_ggml)) {
         fprintf(stderr, "adapted imatrix target tensor domain/coverage rejected\n");
-        gguf_free(ctx_in); ggml_free(ctx_in_ggml); return false;
+        gguf_free(ctx_in);
+        ggml_free(ctx_in_ggml);
+        return false;
     }
-    if (g_lighton_q4km_style && (!g_lighton_imatrix || qtype != GGML_TYPE_Q4_K ||
-        !lighton4b_imatrix_q4km::manifest_valid() || core_sha256::file(fname_inp) != lighton4b_imatrix_q4km::source_sha)) {
+    if (g_lighton_q4km_style &&
+        (!g_lighton_imatrix || qtype != GGML_TYPE_Q4_K || !lighton4b_imatrix_q4km::manifest_valid() ||
+         core_sha256::file(fname_inp) != lighton4b_imatrix_q4km::source_sha)) {
         fprintf(stderr, "closed LightOn4B Q4KM-style original source/profile rejected\n");
-        gguf_free(ctx_in); ggml_free(ctx_in_ggml); return false;
+        gguf_free(ctx_in);
+        ggml_free(ctx_in_ggml);
+        return false;
     }
 
     // Build output GGUF with same metadata
@@ -745,8 +819,9 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
     }
     // This closed216-Q4/33-Q6 schedule uses the standard mixed type bucket.
     // Its custom recipe/coordinate tag remains mandatory; never an upstream-byte alias.
-    const auto file_type = g_lighton_q4km_style ? uint32_t(15) :
-                           standard_header ? core_gguf_file_type::standard(ftype) : uint32_t(ftype);
+    const auto file_type = g_lighton_q4km_style ? uint32_t(15)
+                           : standard_header    ? core_gguf_file_type::standard(ftype)
+                                                : uint32_t(ftype);
     if (file_type == core_gguf_file_type::unknown) {
         fprintf(stderr, "no standard GGUF file type for this method\n");
         gguf_free(ctx_out);
@@ -805,12 +880,9 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
     if (g_internvl2_policy) {
         // A policy measured on InternVL2-1B never applies to another model or base type.
         const int ak = gguf_find_key(ctx_in, "general.architecture");
-        if (ak < 0 || std::string(gguf_get_val_str(ctx_in, ak)) != "internvl2" ||
-            ftype != g_internvl2_policy->base) {
-            fprintf(stderr,
-                    "CRISPEMBED_QUANTIZE_INTERNVL2_POLICY=%s needs an internvl2 source and the %s base type\n",
-                    g_internvl2_policy->name,
-                    g_internvl2_policy->base == GGML_FTYPE_MOSTLY_Q8_0 ? "q8_0" : "q4_k");
+        if (ak < 0 || std::string(gguf_get_val_str(ctx_in, ak)) != "internvl2" || ftype != g_internvl2_policy->base) {
+            fprintf(stderr, "CRISPEMBED_QUANTIZE_INTERNVL2_POLICY=%s needs an internvl2 source and the %s base type\n",
+                    g_internvl2_policy->name, g_internvl2_policy->base == GGML_FTYPE_MOSTLY_Q8_0 ? "q8_0" : "q4_k");
             gguf_free(ctx_out);
             gguf_free(ctx_in);
             ggml_free(ctx_in_ggml);
@@ -1139,8 +1211,8 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
                 printf("(inpaint-v1 F32) copy %.1f MB\n", size / 1048576.0);
             } else {
                 q_data.resize(ggml_row_size(plan.type, plan.rows) * (nelements / plan.rows));
-                written = ggml_quantize_chunk(plan.type, f32_data.data(), q_data.data(), 0, nelements / plan.rows,
-                                              plan.rows, nullptr);
+                written = quantize_chunk_parallel(plan.type, f32_data.data(), q_data.data(), nelements / plan.rows,
+                                                  plan.rows, nullptr);
                 fwrite(q_data.data(), 1, written, fout);
                 gguf_set_tensor_type(ctx_out, name, plan.type);
                 n_quantized++;
@@ -1719,8 +1791,13 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
 
         if (g_lighton_imatrix && sname.rfind("v.", 0) == 0) quantize = false;
         if (g_lighton_imatrix && lighton4b_imatrix::expected().count(sname) && !quantize) {
-            fprintf(stderr, "adapted imatrix target was skipped: %s\n", name); fclose(fin); fclose(fout);
-            gguf_free(ctx_in); gguf_free(ctx_out); ggml_free(ctx_in_ggml); return false;
+            fprintf(stderr, "adapted imatrix target was skipped: %s\n", name);
+            fclose(fin);
+            fclose(fout);
+            gguf_free(ctx_in);
+            gguf_free(ctx_out);
+            ggml_free(ctx_in_ggml);
+            return false;
         }
         if (quantize) {
             printf("quantizing to %s... ", ggml_type_name(qtype_used));
@@ -1743,9 +1820,7 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
                     fclose(fout);
                     return false;
                 }
-                for (int64_t j = 0; j < nelements; j++) {
-                    f32_data[j] = ggml_fp16_to_fp32(f16_data[j]);
-                }
+                f16_to_f32_parallel(f16_data.data(), f32_data.data(), nelements);
             } else {
                 // Quantized source: read the raw quantized bytes and dequantize to
                 // F32 via the type's traits, then re-quantize to the target below.
@@ -1809,11 +1884,16 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
             }
 
             if (g_lighton_imatrix && lighton4b_imatrix::expected().count(sname) && !imatrix) {
-                fprintf(stderr, "adapted imatrix vector was not applied: %s\n", name); fclose(fin); fclose(fout);
-                gguf_free(ctx_in); gguf_free(ctx_out); ggml_free(ctx_in_ggml); return false;
+                fprintf(stderr, "adapted imatrix vector was not applied: %s\n", name);
+                fclose(fin);
+                fclose(fout);
+                gguf_free(ctx_in);
+                gguf_free(ctx_out);
+                ggml_free(ctx_in_ggml);
+                return false;
             }
-            size_t q_size = ggml_quantize_chunk(qtype_used, f32_data.data(), q_data.data(), 0, nelements / t->ne[0],
-                                                t->ne[0], imatrix);
+            size_t q_size = quantize_chunk_parallel(qtype_used, f32_data.data(), q_data.data(), nelements / t->ne[0],
+                                                    t->ne[0], imatrix);
 
             fwrite(q_data.data(), 1, q_size, fout);
             gguf_set_tensor_type(ctx_out, name, qtype_used);
@@ -1857,21 +1937,37 @@ static bool quantize_model(const std::string & fname_inp, const std::string & fn
     }
 
     if (g_lighton_imatrix && n_imatrix != 248) {
-        fprintf(stderr, "adapted imatrix applied coverage differs from248\n"); fclose(fin); fclose(fout);
-        gguf_free(ctx_in); gguf_free(ctx_out); ggml_free(ctx_in_ggml); return false;
+        fprintf(stderr, "adapted imatrix applied coverage differs from248\n");
+        fclose(fin);
+        fclose(fout);
+        gguf_free(ctx_in);
+        gguf_free(ctx_out);
+        ggml_free(ctx_in_ggml);
+        return false;
     }
     if (g_lighton_q4km_style) {
-        int counts[3] = {0, 0, 0}; bool exact = n_tensors == 723;
-        for (int i=0;i<n_tensors;++i) {
-            const auto actual=gguf_get_tensor_type(ctx_out,i);
-            exact = exact && actual == lighton4b_imatrix_q4km::type(gguf_get_tensor_name(ctx_out,i));
-            if(actual==GGML_TYPE_F32)++counts[0]; else if(actual==GGML_TYPE_Q4_K)++counts[1]; else if(actual==GGML_TYPE_Q6_K)++counts[2];
+        int counts[3] = { 0, 0, 0 };
+        bool exact = n_tensors == 723;
+        for (int i = 0; i < n_tensors; ++i) {
+            const auto actual = gguf_get_tensor_type(ctx_out, i);
+            exact = exact && actual == lighton4b_imatrix_q4km::type(gguf_get_tensor_name(ctx_out, i));
+            if (actual == GGML_TYPE_F32)
+                ++counts[0];
+            else if (actual == GGML_TYPE_Q4_K)
+                ++counts[1];
+            else if (actual == GGML_TYPE_Q6_K)
+                ++counts[2];
         }
-        if (!exact || counts[0]!=474 || counts[1]!=216 || counts[2]!=33) {
-            fprintf(stderr,"closed LightOn4B Q4KM-style named type schedule rejected\n");fclose(fin);fclose(fout);
-            gguf_free(ctx_in);gguf_free(ctx_out);ggml_free(ctx_in_ggml);return false;
+        if (!exact || counts[0] != 474 || counts[1] != 216 || counts[2] != 33) {
+            fprintf(stderr, "closed LightOn4B Q4KM-style named type schedule rejected\n");
+            fclose(fin);
+            fclose(fout);
+            gguf_free(ctx_in);
+            gguf_free(ctx_out);
+            ggml_free(ctx_in_ggml);
+            return false;
         }
-        gguf_set_val_u32(ctx_out,"crispembed.quantization.imatrix_applied_entries",uint32_t(n_imatrix));
+        gguf_set_val_u32(ctx_out, "crispembed.quantization.imatrix_applied_entries", uint32_t(n_imatrix));
     }
     // Rewrite metadata header now that tensor types/offsets are final
     rewind(fout);
@@ -1898,17 +1994,21 @@ int main(int argc, char ** argv) {
     if (argc == 4 && std::string(argv[1]) == "--check-lighton4b-imatrix") {
         std::map<std::string, std::vector<float>> means;
         if (!lighton4b_imatrix::load(argv[2], means)) return 1;
-        ggml_context * ctx = nullptr; gguf_init_params p{true, &ctx};
+        ggml_context * ctx = nullptr;
+        gguf_init_params p{ true, &ctx };
         auto * g = gguf_init_from_file(argv[3], p);
         const bool ok = lighton4b_imatrix::target(g, ctx);
-        if (g) gguf_free(g); if (ctx) ggml_free(ctx);
+        if (g) gguf_free(g);
+        if (ctx) ggml_free(ctx);
         if (!ok) return 1;
-        printf("%s\n", lighton4b_imatrix::audit(means).c_str()); return 0;
+        printf("%s\n", lighton4b_imatrix::audit(means).c_str());
+        return 0;
     }
 
     // Collect positional args, allowing policy flags anywhere.
     std::vector<std::string> pos;
     std::string imatrix_path;
+    bool threads_from_cli = false;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
         if (a == "--legacy-file-type-header")
@@ -1923,7 +2023,19 @@ int main(int argc, char ** argv) {
             g_ppocrv6_q8_head = true;
         else if (a == "--lighton4b-imatrix-q4km-style")
             g_lighton_q4km_style = true;
-        else if (a == "--metadata-string") {
+        else if (a == "--threads" || a == "-j") {
+            if (i + 1 >= argc) {
+                fprintf(stderr, "%s requires a thread count (1..256, 0, or auto)\n", a.c_str());
+                return 1;
+            }
+            const int parsed = parse_quantize_threads(argv[++i], false);
+            if (parsed < 1) {
+                fprintf(stderr, "Invalid thread count '%s' (expected 1..256, 0, or auto)\n", argv[i]);
+                return 1;
+            }
+            g_n_threads = parsed;
+            threads_from_cli = true;
+        } else if (a == "--metadata-string") {
             if (i + 1 >= argc) {
                 fprintf(stderr, "--metadata-string requires KEY=VALUE\n");
                 return 1;
@@ -1972,18 +2084,31 @@ int main(int argc, char ** argv) {
         } else
             pos.push_back(a);
     }
+    if (!threads_from_cli) {
+        if (const char * env_t = getenv("CRISPEMBED_QUANTIZE_THREADS"); env_t && *env_t) {
+            const int parsed = parse_quantize_threads(env_t, true);
+            if (parsed < 1) {
+                fprintf(stderr, "Invalid CRISPEMBED_QUANTIZE_THREADS '%s' (expected 1..256, 0/off, or auto)\n", env_t);
+                return 1;
+            }
+            g_n_threads = parsed;
+        }
+    }
     if (pos.size() != 3) {
         fprintf(stderr,
-                "usage: %s <input.gguf> <output.gguf> <type> [--decoder-f16] [--decoder-attn-q8] "
+                "usage: %s <input.gguf> <output.gguf> <type> [--threads N] [--decoder-f16] [--decoder-attn-q8] "
                 "[--ppocrv6-q8-head] [--imatrix <file>] [--tensor-type GLOB=TYPE]... [--metadata-string KEY=VALUE]... "
                 "[--standard-file-type | --legacy-file-type-header]\n\n",
                 argv[0]);
+        fprintf(stderr, "  --threads N, -j N     row-parallel quantization threads (1..256, 0 or auto; default 1;\n"
+                        "                        also CRISPEMBED_QUANTIZE_THREADS); output is byte-identical\n");
         fprintf(stderr, "  --standard-file-type  write the standardized GGUF general.file_type label (opt-in;\n"
                         "                        also CRISPEMBED_QUANTIZE_STANDARD_FTYPE=1); tensor bytes unchanged\n");
         fprintf(stderr, "  --legacy-file-type-header  explicit internal-enum header (the default)\n");
         fprintf(stderr,
                 "  --metadata-string KEY=VALUE  replace an existing string profile key; tensor policy unchanged\n"
-                "  --lighton4b-imatrix-q4km-style  closed native-HF216Q4/33Q6 schedule; original source/adapted stats required\n");
+                "  --lighton4b-imatrix-q4km-style  closed native-HF216Q4/33Q6 schedule; original source/adapted stats "
+                "required\n");
         fprintf(stderr, "  --imatrix <f> use a CrispEmbed importance matrix (from a calibration run\n");
         fprintf(stderr, "                with CRISPEMBED_IMATRIX_OUT set) to improve k-quant/IQ accuracy\n");
         fprintf(stderr, "  --tensor-type GLOB=TYPE  override eligible matrix precision\n"
@@ -2104,13 +2229,17 @@ int main(int argc, char ** argv) {
         fprintf(stderr, "josev quantization policy %s (%zu rules)\n", g_josev_policy->name, rules.size());
     }
     if (!imatrix_path.empty()) {
-        if (!load_imatrix(imatrix_path)) { fprintf(stderr, "requested imatrix contains no usable vectors\n"); return 1; }
+        if (!load_imatrix(imatrix_path)) {
+            fprintf(stderr, "requested imatrix contains no usable vectors\n");
+            return 1;
+        }
         init_qkv_imatrix_mode();
     }
     if (g_lighton_q4km_style) {
-        if (!g_lighton_imatrix || it->second != GGML_FTYPE_MOSTLY_Q4_K || g_legacy_file_type_header ||
-            g_decoder_f16 || g_decoder_attn_q8 || g_ppocrv6_q8_head || !g_tensor_types.empty() || !g_metadata_strings.empty()) {
-            fprintf(stderr,"closed LightOn4B Q4KM-style requires adapted imatrix and unmodified q4_k policy\n");return 1;
+        if (!g_lighton_imatrix || it->second != GGML_FTYPE_MOSTLY_Q4_K || g_legacy_file_type_header || g_decoder_f16 ||
+            g_decoder_attn_q8 || g_ppocrv6_q8_head || !g_tensor_types.empty() || !g_metadata_strings.empty()) {
+            fprintf(stderr, "closed LightOn4B Q4KM-style requires adapted imatrix and unmodified q4_k policy\n");
+            return 1;
         }
         g_standard_file_type_header = true;
     }
@@ -2119,14 +2248,17 @@ int main(int argc, char ** argv) {
     const std::string target = g_lighton_imatrix ? fname_out + ".partial" : fname_out;
     if (g_lighton_imatrix && (std::filesystem::exists(fname_out) || std::filesystem::exists(target) ||
                               std::filesystem::is_symlink(fname_out) || std::filesystem::is_symlink(target))) {
-        fprintf(stderr, "adapted imatrix output/partial already exists\n"); return 1;
+        fprintf(stderr, "adapted imatrix output/partial already exists\n");
+        return 1;
     }
     if (!quantize_model(fname_inp, target, it->second)) {
         if (g_lighton_imatrix) std::remove(target.c_str());
-        fprintf(stderr, "Failed to quantize model\n"); return 1;
+        fprintf(stderr, "Failed to quantize model\n");
+        return 1;
     }
     if (g_lighton_imatrix && std::rename(target.c_str(), fname_out.c_str()) != 0) {
-        fprintf(stderr, "failed to publish validated adapted-profile output\n"); return 1;
+        fprintf(stderr, "failed to publish validated adapted-profile output\n");
+        return 1;
     }
 
     return 0;

@@ -643,7 +643,7 @@ add_executable(crispembed-quantize
 target_include_directories(crispembed-quantize PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/ggml/include
 )
-target_link_libraries(crispembed-quantize PRIVATE ggml ggml-base ggml-cpu)
+target_link_libraries(crispembed-quantize PRIVATE ggml ggml-base ggml-cpu Threads::Threads)
 set_target_properties(crispembed-quantize PROPERTIES
     OUTPUT_NAME  crispembed-quantize
     INSTALL_RPATH "${CRISPEMBED_BIN_INSTALL_RPATH}"

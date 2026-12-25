@@ -623,6 +623,17 @@
             "93c38e58227d3e10c9d6c0888531fc090b942193 oxr: let explicit tensor overrides protect large tables; add mixed-recipe Kaggle lane"
           ],
           "reason": "Merging the OXR mixed-recipe explicit-override order (93c38e582) with the Unlimited-OCR-2 Q8 policy preserves both default-off additions in tools/quantize.cpp; existing policies, default quantizer output, qwen35_ocr policy and frozen receipts are unchanged."
+        },
+        {
+          "from_sha256": "ec1ba235256abe9b1600908af1e90b1f5477301034b6fb788f07ad35ef125794",
+          "to_sha256": "6a6c54de32a94157a7793692fae93b6590f68d15299774d40f2b07619fa435ed",
+          "to_blob": "31b804df3b026d1202c41bbaf6e0267601beb13a",
+          "recorded_at_commit": "429a63d20925f628ef29354a0c7b393134d1a050",
+          "recorded": "2026-12-25",
+          "changed_by": [
+            "4651fb005150d2d0639d64af06405774388609c8 Record paired CPU decodes, language filters and full alias smoke outcomes"
+          ],
+          "reason": "Add opt-in row-parallel quantization (--threads / CRISPEMBED_QUANTIZE_THREADS, default 1, byte-identical output)"
         }
       ]
     }
