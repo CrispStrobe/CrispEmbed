@@ -5,12 +5,11 @@ workflows share [`tools/ci_selection.py`](../tools/ci_selection.py). Every PR to
 `main` and every push to `main` selects first. Only selected builds run or fetch
 their native dependencies.
 
-Build and inpainting have several lanes: a small selection job, the selected
-jobs, and a final result job that checks that every selected job succeeded and
-that every skipped job was explicitly unselected. The two WASM workflows and
-Rust crates have one lane each, so one job selects, builds and reports. Three
-jobs in a row waited for a machine three times, often an hour each, for seconds
-of work. Their steps run unless the selector says exactly `false`. The ARM64
+Build and inpainting have several lanes: a small selection job and the selected
+jobs. The two WASM workflows and Rust crates have one lane each, so one job
+selects, builds and reports. Each job in a row waits for a machine again, often
+an hour, so there is no last job that sums up the others. Instead, jobs and steps
+run unless the selector says exactly `false`: a lost output builds. The ARM64
 signature check of the Rust wrapper is a type check for that target in the same
 job; it needs no ARM machine.
 
@@ -30,7 +29,7 @@ guard test checks every tracked file that the filter drops selects no lane.
 | Changes | Selected expensive work |
 | --- | --- |
 | Markdown, evidence receipts, other workflows, heavy/Kaggle/converter tooling | No run |
-| Other Python tooling and tests not run by these lanes | Selector and result checks only |
+| Other Python tooling and tests not run by these lanes | Selector checks only |
 | Reviewed inpaint Python helpers, controls or JSON contracts | Python contracts on Linux and Windows (macOS too on `main` and dispatch); no submodules, CMake or native build |
 | `src/inpaint*`, `src/migan.*`, `src/latent_inpaint*`, inpaint CLI source | Linux desktop build plus inpaint native/CLI contracts (Linux and Windows on PRs, plus macOS on `main` and dispatch); no mobile, sibling, WASM or Rust package builds |
 | Inpaint native/CLI tests or the synthetic video harness | Inpaint native/CLI contracts (Linux and Windows on PRs, plus macOS on `main` and dispatch) |
@@ -129,28 +128,23 @@ selects the baseline, sibling and Rust crate unless its changed lines name a
 platform or backend (see above); label the PR `ci:full` when a CMake change
 affects a leg the PR tier does not build in a way those markers miss.
 
-## Stable result checks and cancellation
+## Check names and cancellation
 
 These result names are stable. They are suitable for required status checks
 only after the workflow-level `paths:` filter is removed; with it, a docs-only
 PR starts no run and a required check would never report:
 
-- `Build result`
 - `OCR WASM result`
 - `Embedding WASM result`
 - `Rust crates result`
-- `Inpainting result`
 
-The jobs of the WASM and Rust workflows carry the name themselves. Each result
-job of the other two uses `if: always()` and verifies the selector plus all its conditional dependencies.
-A failed/cancelled selector, missing output, selected job that was skipped,
-failed/cancelled job, or unchecked dependency fails the result. This avoids
-treating a skipped required job as proof that its work succeeded. When the selector succeeded and
-selected none of a workflow's lanes, its result job is skipped rather than run
-(a skipped check counts as passing), which saves an idle runner job on every
-PR that does not touch that workflow's lanes. Repository
-branch-protection settings are a separate configuration; this change does not
-modify them. GitHub documents
+Build and inpainting have no such name. Their first job (`Static guards`, `Select
+necessary CI`) fails if the selection fails, and each selected job is a check of its
+own. A skipped job counts as passing, and is skipped only if the selector says
+`false` or a job that it needs has failed. `tools/ci_selection.py check` can verify all
+of them in an `always()` job, should branch protection need one name; that job costs
+another wait. Repository branch-protection settings are a separate configuration.
+GitHub documents
 [job-level skips](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions)
 and [required-check behavior](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/troubleshooting-required-status-checks).
 
