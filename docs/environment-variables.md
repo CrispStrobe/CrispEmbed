@@ -571,7 +571,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-601 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+602 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -777,6 +777,7 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_DIACRITIZER` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/diacritizer.cpp` | CRISPEMBED_DIACRITIZER=0 turns off the engine for Hebrew and Arabic marks. |
+| `CRISPEMBED_DIACRITIZER_GREEK` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/diacritizer.cpp` | CRISPEMBED_DIACRITIZER_GREEK=0 leaves out what makes Greek look as it is printed (grave, one accent, NFC). |
 
 ### doc_split
 

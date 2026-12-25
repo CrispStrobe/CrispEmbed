@@ -74,12 +74,18 @@ impl Diacritizer {
             letters: std::ptr::null_mut(),
             letter_count: 0,
         };
+        // Greek as it is printed: grave accents, one accent in a word, NFC.
+        let greek = if self.language().starts_with("grc") {
+            2
+        } else {
+            0
+        };
         let status = unsafe {
             ffi::crispembed_diacritizer_restore(
                 self.ctx,
                 text.as_ptr().cast(),
                 text.len(),
-                u32::from(skip_marked_words),
+                u32::from(skip_marked_words) | greek,
                 &mut raw,
             )
         };

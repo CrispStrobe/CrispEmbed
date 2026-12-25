@@ -158,6 +158,19 @@ Rules and model err in different words. In 9,029 words of the Mishnah they agree
 9,005 words of the Greek works they agree on 88.8 %, 95.8 % of those are right, and one of
 the two is right in 94.8 %. Where they disagree, a reader should look.
 
+### Greek as it is printed
+
+The scores above count a grave as an acute, as the model has no grave. The engine can add what
+is missing by rule ([what it does](diacritizer-format.md#what-the-engine-does)). Words that are
+exactly those of the two works of Euripides and Xenophon (15,604 words, ancient-greek-accents Q8):
+
+| Text to mark | Marks of the model only | Greek as it is printed |
+|---|---:|---:|
+| without marks | 72.1 % | 91.0 % |
+| 30 % of the words have their marks, in composed letters | 68.2 % | 93.6 % |
+
+Where the edition itself gives the accents, the rule for the grave is right for 99.5 % of them.
+
 ### How sure a model is
 
 What a model says of itself is not how often it is right. `tools/diacritics/certainty.py` measures it

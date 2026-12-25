@@ -117,6 +117,9 @@ class CrispDiacritizer {
   /// are.
   MarkedText restore(String text, {bool skipMarkedWords = false}) {
     _requireOpen();
+    // Greek as it is printed: grave accents, one accent in a word, NFC.
+    final flags =
+        (skipMarkedWords ? 1 : 0) | (language.startsWith('grc') ? 2 : 0);
     final data = utf8.encode(text);
     final input = malloc<Uint8>(data.length + 1);
     final result = calloc<_Result>();
@@ -124,7 +127,7 @@ class CrispDiacritizer {
       input.asTypedList(data.length).setAll(0, data);
       final status = _lib.lookupFunction<_RestoreNative, _RestoreDart>(
               'crispembed_diacritizer_restore')(
-          _ctx, input, data.length, skipMarkedWords ? 1 : 0, result);
+          _ctx, input, data.length, flags, result);
       if (status != 0) {
         throw StateError('the diacritizer failed (status $status)');
       }

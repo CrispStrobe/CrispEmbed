@@ -46,7 +46,13 @@ enum crispembed_diacritizer_status {
 enum crispembed_diacritizer_flags {
     // Leaves words alone that already have a mark the model knows. Without it
     // such words are completed.
-    CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS = 1
+    CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS = 1,
+    // Models for Ancient Greek (language grc) only; others ignore it. Greek as
+    // it is printed: an acute on the last syllable is a grave before another
+    // word, letters that the text has with marks are read, a word gets no second
+    // accent, and what changes is in composed form (NFC). Without it the
+    // model's marks are only appended. CRISPEMBED_DIACRITIZER_GREEK=0 turns it off.
+    CRISPEMBED_DIACRITIZER_GREEK_SPELLING = 2
 };
 
 // One letter that the model labelled. Offsets and lengths count bytes and cover
@@ -59,7 +65,8 @@ typedef struct crispembed_diacritizer_letter {
     // Probability of the chosen labels, multiplied over the heads. It has not
     // been calibrated.
     float probability;
-    // How many marks were added.
+    // How many marks were added. With GREEK_SPELLING, letter and marks may be one
+    // character.
     uint32_t added;
 } crispembed_diacritizer_letter;
 

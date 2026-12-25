@@ -41,6 +41,18 @@ Converted files are published, and `crispembed --diacritize` downloads them by n
    else changes: the table of letters in the result is enough to get the input
    back.
 
+With `CRISPEMBED_DIACRITIZER_GREEK_SPELLING`, which the command line, Python, Rust
+and Dart set for models of language `grc`, Greek comes out as it is printed:
+
+- An acute on the last syllable is a grave before another word. It stays before a
+  pause, before an enclitic without an accent, and on τίς and τί.
+- Letters that the text has with marks (ά, ὁ) are read as letter and marks.
+- A word that has an accent gets no second one.
+- What changes is in composed form (NFC); all else stays byte for byte.
+
+Without the flag the marks of the model are appended to letters without marks, and
+nothing else. `CRISPEMBED_DIACRITIZER_GREEK=0` turns the flag off.
+
 This differs from the original programs in two ways. Nakdimon reads a Hebrew
 accent as a foreign letter and so predicts something else around it; here the
 model does not see accents. Ichkil writes shadda before the vowel; here the
@@ -111,4 +123,5 @@ command line (`--diacritize`), Python and Dart, and
 `tools/diacritics/parity.py` compares a converted model with ONNX Runtime.
 Results are in PERFORMANCE.md.
 
-`CRISPEMBED_DIACRITIZER=0` turns the engine off.
+`CRISPEMBED_DIACRITIZER=0` turns the engine off, `CRISPEMBED_DIACRITIZER_GREEK=0` only
+what it does beyond the model for Greek.

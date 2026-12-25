@@ -3,6 +3,7 @@
 // PyTorch (tools/diacritics/make_fixture.py). Parity on the published models is
 // measured with tools/diacritics/parity.py.
 #include "core/clean_exit.h"
+#include "core/greek_accents.h"
 #include "diacritizer.h"
 #include "diacritizer_fixture.h"
 
@@ -25,11 +26,11 @@ void check(bool ok, const std::string & what) {
     }
 }
 
-void set_gate(const char * value) {
+void set_gate(const char * value, const char * name = "CRISPEMBED_DIACRITIZER") {
 #ifdef _WIN32
-    _putenv_s("CRISPEMBED_DIACRITIZER", value);
+    _putenv_s(name, value);
 #else
-    setenv("CRISPEMBED_DIACRITIZER", value, 1);
+    setenv(name, value, 1);
 #endif
 }
 
@@ -103,7 +104,8 @@ std::string restore(crispembed_diacritizer * model, const std::string & text, ui
         rebuilt += text.substr(l.input_offset, l.input_length);
         at = l.output_offset + l.output_length;
         check(l.probability > 0.0f && l.probability <= 1.0f, "probability of a letter");
-        check(l.output_length == l.input_length + 2 * l.added, "marks of a letter");
+        if (!(flags & CRISPEMBED_DIACRITIZER_GREEK_SPELLING))
+            check(l.output_length == l.input_length + 2 * l.added, "marks of a letter");
     }
     check(rebuilt + out.substr(at) == text, "the input can be rebuilt");
     if (letters) letters->assign(r.letters, r.letters + r.letter_count);
@@ -140,6 +142,7 @@ void model(const char * name, const unsigned char (&data)[N], const int32_t (&id
     check(restore(m, text) == marked, label + "marks of a long text");
     check(without_marks(marked) == text, label + "the fixture has the same letters");
     check(restore(m, marked) == marked, label + "a marked text stays the same");
+    check(restore(m, text, CRISPEMBED_DIACRITIZER_GREEK_SPELLING) == marked, label + "other languages have no grave");
     check(restore(m, "").empty(), label + "empty text");
     check(restore(m, "\n .\t") == "\n .\t", label + "text without letters");
     const std::string zero("ab\0ca", 5);
@@ -167,7 +170,7 @@ void model(const char * name, const unsigned char (&data)[N], const int32_t (&id
         check(crispembed_diacritizer_restore(m, bad.data(), bad.size(), 0, &r) == CRISPEMBED_DIACRITIZER_INPUT_ERROR &&
                   !r.text,
               label + "invalid UTF-8");
-    check(crispembed_diacritizer_restore(m, "a", 1, 2, &r) == CRISPEMBED_DIACRITIZER_INVALID_ARGUMENT,
+    check(crispembed_diacritizer_restore(m, "a", 1, 4, &r) == CRISPEMBED_DIACRITIZER_INVALID_ARGUMENT,
           label + "unknown flag");
     check(crispembed_diacritizer_restore(nullptr, "a", 1, 0, &r) == CRISPEMBED_DIACRITIZER_INVALID_ARGUMENT,
           label + "no model");
@@ -270,6 +273,127 @@ void existing_marks() {
               "a matrix of whole numbers");
 }
 
+std::vector<uint32_t> code_points(const std::string & s) {
+    std::vector<uint32_t> out;
+    for (size_t i = 0; i < s.size();) {
+        size_t length = 0;
+        core_nfc::decompose(core_bpe::utf8_decode_at(s, i, length), out);
+        i += length;
+    }
+    return out;
+}
+
+std::string utf8(const std::vector<uint32_t> & text) {
+    std::string out;
+    for (const uint32_t c : text) core_bpe::utf8_encode(c, out);
+    return out;
+}
+
+// The acute of the tiny model on alpha, omicron and eta. It knows no other letters.
+void greek() {
+    const uint32_t flag = CRISPEMBED_DIACRITIZER_GREEK_SPELLING;
+    std::vector<unsigned char> bytes(std::begin(lstm_model), std::end(lstm_model));
+    bytes = changed(changed(changed(bytes, number('a'), number(0x3B1)), number('b'), number(0x3BF)), number('c'),
+                    number(0x3B7));
+    // Models for Greek do not see a grave; this one has the cedilla in its place.
+    bytes = changed(bytes, number(0x327), number(0x300));
+    // A longer name of the language, which leaves the tensors aligned.
+    const std::string key = "diacritizer.language", more = "grc-x-for-the-test-of-diacritizer.";
+    const auto at = std::search(bytes.begin(), bytes.end(), key.begin(), key.end());
+    check(at != bytes.end() && more.size() == 34, "the fixture has a language");
+    if (at == bytes.end()) return;
+    const size_t length = static_cast<size_t>(at - bytes.begin()) + key.size() + 4;
+    bytes[length] = 34;
+    bytes.erase(bytes.begin() + length + 8, bytes.begin() + length + 10);
+    bytes.insert(bytes.begin() + length + 8, more.begin(), more.end());
+    std::string error;
+    auto * m = open(bytes, error);
+    check(m != nullptr, "opens with Greek letters: " + error);
+    if (!m) return;
+
+    // a, o and h are vowels; t, d and e have no marks in this model.
+    const auto greek_text = [](const std::string & s) {
+        std::vector<uint32_t> out;
+        for (const char c : s)
+            out.push_back(c == 'a'   ? 0x3B1
+                          : c == 'o' ? 0x3BF
+                          : c == 'h' ? 0x3B7
+                          : c == 't' ? 0x3C4
+                          : c == 'd' ? 0x3B4
+                          : c == 'e' ? 0x3B5
+                                     : static_cast<unsigned char>(c));
+        return utf8(out);
+    };
+    const std::string words = "ao ha. ohao ato aah ahoo, hao  aoh toto. ahho a hao oha oao";
+    const std::string text = greek_text(words);
+    const auto plain = code_points(restore(m, text)), out = code_points(restore(m, text, flag));
+    check(plain.size() == out.size(), "Greek has the same marks");
+    if (plain.size() != out.size()) return;
+    int graves = 0, acutes = 0;
+    for (size_t i = 0; i < out.size(); ++i) {
+        // Marks may stand in another order.
+        size_t k = i + 1;
+        while (k < out.size() && core_nfc::combining_class(out[k])) ++k;
+        if (core_nfc::combining_class(out[i])) continue;
+        auto a = std::vector<uint32_t>(out.begin() + i, out.begin() + k),
+             b = std::vector<uint32_t>(plain.begin() + i, plain.begin() + k);
+        const bool grave = std::count(a.begin(), a.end(), core_greek::grave) != 0;
+        std::replace(a.begin(), a.end(), core_greek::grave, core_greek::acute);
+        std::sort(a.begin(), a.end());
+        std::sort(b.begin(), b.end());
+        check(a == b, "only acutes turn");
+        if (!std::count(a.begin(), a.end(), core_greek::acute)) continue;
+        // The last vowel of a word, with only spaces before the next one.
+        bool last = true, space = false;
+        for (; k < out.size() && (out[k] == ' ' || !space) && last; ++k) {
+            space |= out[k] == ' ';
+            last = !core_greek::is_vowel(out[k]) && (space || core_greek::beta(out[k]) || out[k] >= 0x300);
+        }
+        const bool turns = last && space && k < out.size() && core_greek::is_letter(out[k]);
+        check(grave == turns, "a grave stands before another word");
+        ++(grave ? graves : acutes);
+    }
+    check(graves > 0 && acutes > 0, "the fixture has both accents");
+
+    const std::string composed = restore(m, text, flag);
+    check(composed == core_nfc::normalize(composed), "Greek is composed");
+    check(restore(m, composed, flag) == composed, "composed letters are read");
+    check(restore(m, utf8(out), flag) == utf8(out), "letters and marks apart stay so");
+
+    // Before an enclitic without an accent the acute stays; what is left of de is none.
+    size_t found = 0;
+    for (size_t i = 0; i + 2 <= words.size(); ++i) {
+        const std::string word = words.substr(i, 2);
+        if (word.find_first_not_of("aoh") != std::string::npos) continue;
+        const auto has = [&](const std::string & after, uint32_t mark) {
+            auto all = code_points(restore(m, greek_text(word) + " " + after + " " + greek_text("ao"), flag));
+            all.resize(std::find(all.begin(), all.end(), uint32_t(' ')) - all.begin());
+            return std::count(all.begin(), all.end(), mark);
+        };
+        const std::string te = greek_text("te"), d = greek_text("d") + "\xE2\x80\x99";
+        check(has(te, core_greek::grave) == 0, "an enclitic keeps the acute");
+        found += has(d, core_greek::grave);
+    }
+    check(found > 0, "a word that lost its vowel is a word");
+
+    // Alpha with an acute, in one character: no other letter gets one.
+    for (const std::string rest : { "o", "oh", "tao", "hoa" }) {
+        const auto all = code_points(restore(m, "\xCE\xAC" + greek_text(rest), flag));
+        check(std::count_if(all.begin(), all.end(), core_greek::is_tone) == 1, "one accent in a word");
+        const std::string marked = greek_text("ot") + "\xCE\xAC" + greek_text(rest) + ".";
+        check(restore(m, marked, flag | CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS) == marked,
+              "a consonant does not end a marked word");
+    }
+    set_gate("0", "CRISPEMBED_DIACRITIZER_GREEK");
+    check(restore(m, text, flag) == restore(m, text), "Greek spelling turned off");
+    set_gate("1", "CRISPEMBED_DIACRITIZER_GREEK");
+    crispembed_diacritizer_close(m);
+
+    check(core_greek::spell(0x3B1, { 0x345, 0x301, 0x313 }) == std::vector<uint32_t>{ 0x1F84 }, "marks in order");
+    check(core_greek::spell(0x3B1, { 0x301, 0x313, 0x323 }) == std::vector<uint32_t>{ 0x1F04, 0x323 }, "a dot below");
+    check(core_greek::spell(0x3B1, { 0x301, 0x304 }) == std::vector<uint32_t>{ 0x1FB1, 0x301 }, "a long alpha");
+}
+
 } // namespace
 
 static int crispembed_test_main() {
@@ -281,6 +405,7 @@ static int crispembed_test_main() {
     model("lstm", lstm_model, lstm_ids, lstm_scores, lstm_text, lstm_marked);
     model("gru", gru_model, gru_ids, gru_scores, gru_text, gru_marked);
     existing_marks();
+    greek();
     if (failures == 0) std::puts("ok");
     return failures == 0 ? 0 : 1;
 }

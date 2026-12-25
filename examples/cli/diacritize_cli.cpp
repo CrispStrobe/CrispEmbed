@@ -60,12 +60,12 @@ int run(const options & opts, const std::vector<std::string> & texts, const std:
         fprintf(stderr, "error: %s\n", error);
         return 1;
     }
+    const uint32_t flags =
+        CRISPEMBED_DIACRITIZER_GREEK_SPELLING | (opts.skip_marked ? CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS : 0);
     for (size_t t = 0; t < inputs.size(); ++t) {
         const std::string & input = inputs[t];
         crispembed_diacritizer_result result = {};
-        const int status =
-            crispembed_diacritizer_restore(model.get(), input.data(), input.size(),
-                                           opts.skip_marked ? CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS : 0, &result);
+        const int status = crispembed_diacritizer_restore(model.get(), input.data(), input.size(), flags, &result);
         const std::unique_ptr<crispembed_diacritizer_result, decltype(&crispembed_diacritizer_result_free)> release(
             &result, crispembed_diacritizer_result_free);
         if (status != CRISPEMBED_DIACRITIZER_OK) {

@@ -99,6 +99,16 @@ sentence ends still use it. The original projects' output is not affected.
   refusal behind after a good load. `test-license-load-gate`: 115 checks pass.
 - `restormer-denoise` is MIT, not Apache-2.0.
 
+## 25 December 2026 — Greek as it is printed (DIA-05)
+
+The engine turns the last acute of a word into a grave before another word, reads letters that
+the text has with marks, gives no word a second accent and writes composed letters:
+`CRISPEMBED_DIACRITIZER_GREEK_SPELLING` in the C interface, on in the command line, Python, Rust
+and Dart for models of language `grc`, off with `CRISPEMBED_DIACRITIZER_GREEK=0`. 91.0 instead
+of 72.1 % of the words of two unseen works are exactly those of the edition
+([record](docs/diacritics.md#greek-as-it-is-printed)). Hebrew and Arabic are byte for byte the
+same. `--skip-marked-words` no longer takes a Greek consonant for the end of a word.
+
 ## 25 December 2026 — how sure Ichkil and Nakdimon are of a word (part of DIA-08)
 
 `tools/diacritics/certainty.py` turns the certainty of a model into the share of words that

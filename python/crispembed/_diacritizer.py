@@ -34,6 +34,11 @@ class _Result(ctypes.Structure):
                 ("letters", ctypes.POINTER(_Letter)), ("letter_count", ctypes.c_size_t)]
 
 
+def _flags(language, skip_marked_words):
+    # Greek as it is printed: grave accents, one accent in a word, NFC.
+    return int(skip_marked_words) | (2 if language.startswith("grc") else 0)
+
+
 def _signature(lib, name, args, result):
     try:
         fn = getattr(lib, "crispembed_diacritizer_" + name)
@@ -44,7 +49,7 @@ def _signature(lib, name, args, result):
 
 
 class CrispDiacritizer:
-    """Adds marks to Hebrew or Arabic text; which of them depends on the model.
+    """Adds marks to Hebrew, Arabic or Ancient Greek text; which of them depends on the model.
 
     The letters never change: without the added marks, the result is the input.
     ``model`` is a GGUF file from ``models/convert-diacritizer-to-gguf.py``.
@@ -76,7 +81,7 @@ class CrispDiacritizer:
         ctx, data, result = self._handle(), text.encode("utf-8"), _Result()
         run = _signature(self._lib, "restore", [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_uint32,
                                                 ctypes.POINTER(_Result)], ctypes.c_int)
-        status = run(ctx, data, len(data), int(skip_marked_words), ctypes.byref(result))
+        status = run(ctx, data, len(data), _flags(self.language, skip_marked_words), ctypes.byref(result))
         try:
             if status:
                 raise RuntimeError(f"the diacritizer failed (status {status})")
