@@ -54,7 +54,7 @@ concurrency:
 jobs:
   clang-format:
     if: github.event.pull_request.draft != true
-    name: clang-format (style)
+    name: clang-format (style), environment variables
     # On Linux, because Mac runners are the scarcest ones in the shared pool and
     # this job waited over an hour for one. The Linux and macOS builds of 18.1.8
     # once wrapped a few long lines in examples/server/server.cpp differently;
@@ -82,14 +82,11 @@ jobs:
         # prints file:line locations if any in-scope file would be reformatted.
         run: ./tools/format.sh --check
 
-  env-vars-documented:
-    if: github.event.pull_request.draft != true
-    # Every CRISPEMBED_* variable read by code must be in
-    # docs/environment-variables.md and its generated inventory must be fresh.
-    # Fix locally with: python tools/list_env_vars.py --write
-    name: environment variables documented
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 tests/test_env_vars_documented.py
+      - name: Environment variables documented
+        # Every CRISPEMBED_* variable read by code must be in
+        # docs/environment-variables.md and its generated inventory must be fresh.
+        # Fix locally with: python tools/list_env_vars.py --write
+        # A step here rather than a job, which would wait for its own runner to
+        # work for ten seconds. It also runs when the formatting check fails.
+        if: ${{ !cancelled() }}
+        run: python3 tests/test_env_vars_documented.py
