@@ -120,8 +120,11 @@ Remaining, in order:
 1. Done: [dry run 51517054950](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51517054950)
    built every archive from `424d19687`, including Linux Vulkan, both CUDA backend packs,
    Android and iOS.
-2. Push tag `v0.17.22` on the merge commit. The tag publishes the GitHub
-   release and its files. It does not publish to pub.dev, crates.io or PyPI.
+   Since then the bundled ggml has changed: x86-64 Linux builds contain VNNI kernels that are
+   chosen at run time, and `scripts/check-cpu-baseline.py build --built` checks them.
+2. Push tag `v0.17.22` on the merge commit of #348 or a later one, not on `875bd88db`, which has
+   wrong MPNet embeddings. The tag publishes the GitHub release and its files. It does not
+   publish to pub.dev, crates.io or PyPI.
 3. Verify the published files, then move the CrispSorter pin. The app must pass its stored
    PosFormer consent to `crispembed_accept_model_license` first, accept `libggml*.so.1`, and
    can then enable `doc-split` in release builds.
@@ -323,6 +326,25 @@ as the crop baseline for full-page qualification. The corrected tiny
 activation archive and bounded CTC probability evidence are already retained
 above; do not regenerate consumed references. Independent Paddle-backbone,
 broader corpus/backend quality and calibration remain separate.
+
+## Word alignment follow-ups — 24 December 2026
+
+awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
+
+- Publish `awesome-align-with-co` (BSD-3-Clause), `UGARIT/grc-alignment` and
+  PhilBerta-WordAlignment as Q8_0 and Q4_K with their licences and source revisions,
+  and add registry aliases with their hashes.
+- Run `tests/word_align_parity.py` on Metal, CUDA and Vulkan; only CPU was tested.
+- `CRISPEMBED_ENCODER_REPACK` on Arm: ggml has kernels there too. Measure speed and
+  cosine to F32 as in PERFORMANCE.md, then decide the default.
+- Encode many sentence pairs per graph; every sentence is one graph now, and threads
+  waiting for each other take about 16 % of the CPU time at 4 threads.
+- Dividing paragraphs (`window`) is weak where the model is: MiniLM on
+  Chinese-English has 64.5 AER on 746-word texts, against 29.4 sentence by
+  sentence. Sentence lengths as a second signal could help.
+- Vectors that applications stored with `all-mpnet-base-v2` before the MPNet fix
+  ([record](HISTORY.md)) do not match new ones and have to be computed again. Say
+  so in the notes of the release that contains the fix.
 
 ## MoGe-3 native geometry runtime — 20 November 2026
 

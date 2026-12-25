@@ -5,6 +5,8 @@
 
 #pragma once
 
+#include "core/prefix_filter.h"
+
 #include <cstdint>
 #include <string>
 #include <unordered_map>
@@ -147,6 +149,15 @@ public:
     embed_tokens encode_pair(const std::string & text_a, const std::string & text_b) const;
     void set_pair_double_sep(bool on) { pair_double_sep_ = on; }
 
+    // The pieces of one word, without <s> and </s>. Unknown characters follow
+    // SentencePiece whatever set_fuse_unk says.
+    std::vector<int> encode_word(const std::string & word) const;
+
+    // Unknown characters the way SentencePiece and HF handle them: one <unk> for
+    // a run of characters. Off, every BYTE of such a character is an <unk> of its
+    // own ("ᾷ" gives three).
+    void set_fuse_unk(bool on) { fuse_unk_ = on; }
+
     // C2 behavior flags (tokenizer.ggml.add_bos_token / add_eos_token):
     // gate the <s>/</s> wrap in encode(). encode_pair() keeps the canonical
     // cross-encoder layout regardless — separators are structural there.
@@ -154,6 +165,8 @@ public:
         add_bos_ = add_bos;
         add_eos_ = add_eos;
     }
+    bool add_bos() const { return add_bos_; }
+    bool add_eos() const { return add_eos_; }
 
     // Select the segmentation algorithm and space handling.
     //   bpe_merge=false (default): Unigram / Viterbi max-score path — correct
@@ -220,15 +233,19 @@ private:
     bool add_bos_ = true; // wrap encode() with <s> (default = historical behavior)
     bool add_eos_ = true; // wrap encode() with </s>
     int max_length_ = 512;
-    int max_token_len_ = 64;        // max byte length of any vocab token
+    int max_token_len_ = 64; // max byte length of any vocab token
+    core_prefix_filter::filter prefixes_;
     bool bpe_merge_ = false;        // SentencePiece-BPE bigram merge (Gemma/Llama)
     bool add_space_prefix_ = true;  // prepend leading ▁ dummy prefix (XLM-R)
     bool hf_normalize_ = false;     // HF Precompiled/nmt_nfkc charsmap (opt-in per consumer)
     bool siglip_normalize_ = false; // ...wrapped in SigLIP's Lowercase/Strip sequence
     bool pair_double_sep_ = false;  // encode_pair: </s></s> between segments (XLM-R)
+    bool fuse_unk_ = false;         // one <unk> per run of unknown characters, not per byte
+    float unk_score_ = -100.0f;     // SentencePiece: lowest score in the vocab - 10
 
-    std::vector<int> tokenize_text(const std::string & text) const; // Unigram / Viterbi
-    std::vector<int> tokenize_bpe(const std::string & text) const;  // SentencePiece-BPE merge
+    std::vector<int> tokenize_text(const std::string & text, bool fuse_unk) const; // Unigram / Viterbi
+    std::string mark_spaces(const std::string & text) const;       // normalize, dummy prefix, space -> U+2581
+    std::vector<int> tokenize_bpe(const std::string & text) const; // SentencePiece-BPE merge
 };
 
 // BPE tokenizer for decoder embedding models.
@@ -291,6 +308,13 @@ public:
     int eos_id() const { return eos_id_; }
     int pad_id() const { return pad_id_; }
     const std::vector<std::string> & get_vocab() const { return id_to_token_; }
+    // The vocabulary entry as it is stored: byte-level vocabularies write a
+    // leading blank as "Ġ", SentencePiece-style ones as "▁". Empty out of range.
+    const std::string & token_str(int id) const {
+        static const std::string empty;
+        if (id < 0 || (size_t)id >= id_to_token_.size()) return empty;
+        return id_to_token_[(size_t)id];
+    }
 
 private:
     bool stable_spm_ties_ = false;

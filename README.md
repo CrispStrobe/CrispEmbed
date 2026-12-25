@@ -133,6 +133,7 @@ Three details matter when choosing a model.
 | **OCR** | 15+ engines, image → text/LaTeX/notation | Printed pages, scene text, formulas, music scores, document VLMs and 12-language Tesseract-LSTM |
 | **Document AI** | Understand page structure | RT-DETRv2 layout (17 classes), Surya text detection, LiLT layout-aware KIE, hOCR/ALTO/searchable-PDF output; [native Marker-style PDF/image conversion](docs/marker.md) to Markdown/HTML/JSON/chunks (experimental, opt-in, TeleOCR backend); [splitting a scanned stack into documents](docs/doc-split.md) |
 | **NER / KIE / LID** | Extract structured info | Zero-shot (GLiNER) + fixed-label (BERT/XLM-R) NER, receipt/form KIE, CLD3/GlotLID language ID |
+| **Word alignment** | Link the words of a sentence to its translation | awesome-align and SimAlign on mBERT / XLM-R; [guide](docs/word-alignment.md). No converted model published yet |
 | **Vision & face** | Cross-modal + biometrics | CLIP/SigLIP text-image search, YuNet/SCRFD detect, ArcFace/SFace/AuraFace recognize |
 | **Preprocessing** | Clean & upscale before OCR | Classical deskew/binarize/dewarp, NAFNet denoise, TPS dewarp, 8 super-resolution engines, PDF-DPI auto-tuning |
 | **Inpainting** (experimental) | Remove masked regions, e.g. burned-in subtitles | MI-GAN256/512, Moebius and PixelHacker (+ SDXL VAE), DBNet text masks, `--inpaint-stream` video mode; default-off |
@@ -337,6 +338,8 @@ extension the build machine had:
 ```bash
 cmake -S . -B build -DGGML_NATIVE=OFF     # portable; CRISPEMBED_NATIVE follows it
 python scripts/check-cpu-baseline.py build   # fails the build if it isn't portable
+cmake --build build --config Release -j4
+python scripts/check-cpu-baseline.py build --built   # x86-64 Linux: also checks the VNNI kernels
 ```
 
 The prebuilt release archives and wheels are all built this way. Their floor is:
@@ -347,7 +350,8 @@ The prebuilt release archives and wheels are all built this way. Their floor is:
 | aarch64 (Linux) | `armv8.2-a+fp16+dotprod` | Neoverse N1/V1, Cortex-A76 and newer |
 | arm64 (macOS) | Apple clang default for arm64 | Apple Silicon (M1 and newer) |
 
-No release artifact uses AVX-512 or AMX: no current Intel consumer CPU has
+No release artifact requires AVX-512 or AMX: no current Intel consumer CPU has
+them. Encoders with quantized weights use VNNI instructions where the CPU has
 them. On a pre-AVX2 CPU, build from source with `-DGGML_NATIVE=OFF
 -DGGML_AVX2=OFF -DGGML_AVX=OFF` (much slower, but it runs).
 
@@ -473,6 +477,14 @@ head in with `models/add-st-dense-to-gguf.py` for HF-compatible embeddings
 | Josev-2B SystemOne | `josev2b-systemone` | Joint-schema text decisions (`--systemone`, `POST /systemone`, `CrispSystemOne`) | `CRISPEMBED_JOSEV_*` + `CRISPEMBED_QWEN35_OCR` | Apache-2.0 |
 
 Gate details: [environment variables](docs/environment-variables.md).
+
+### Word alignment
+
+`crispembed --align "der Hund schläft ||| the dog sleeps"` or
+`model.align_words(words_a, words_b)` links the words of two sentences with
+awesome-align, SimAlign, PhilBerta-WordAlignment or Ugarit's Greek model. Convert them as
+described in [word alignment](docs/word-alignment.md); on CPU they give the links of
+the original PyTorch models.
 
 ### Sparse, ColBERT & reranking (BGE-M3)
 

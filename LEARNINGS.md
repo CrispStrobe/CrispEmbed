@@ -3442,7 +3442,10 @@ Two traps that made this hard to see:
 
 **The rule:** every workflow producing a redistributable artifact passes
 `-DGGML_NATIVE=OFF` and then runs `scripts/check-cpu-baseline.py build`, which
-checks both the cache options and the generated compile lines.
+checks both the cache options and the generated compile lines. x86-64 Linux legs
+run it again with `--built` after the build, for the two VNNI files that ggml
+chooses at run time: a compile line cannot show whether the linker may take a
+weak function out of them for the ordinary code, the object can.
 `CRISPEMBED_NATIVE` (which drives `-march=native` on CrispEmbed's own targets,
 for the `cpu_ops.h` intrinsics) defaults to `GGML_NATIVE`, so one flag makes the
 whole tree portable — setting only one of the two leaves half the binary tuned

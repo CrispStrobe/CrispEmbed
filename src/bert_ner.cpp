@@ -5,7 +5,9 @@
 #include "core/gguf_loader.h"
 #include "ggml-cpu.h"
 #include "core/gpu_backend_pref.h"
+#include "core/bpe.h"
 #include "core/env_gate.h"
+#include "core/token_offsets.h"
 
 #include <algorithm>
 #include <cassert>
@@ -235,51 +237,31 @@ std::vector<entity> extract(context * ctx, const char * text) {
     // Step 4: BIO decode — merge consecutive B-X / I-X tokens into spans.
     // Get token-to-character mapping from the tokenizer.
     const int32_t * token_ids = crispembed_last_token_ids(ctx->enc);
-    int tok_kind = crispembed_tokenizer_kind(ctx->enc); // 1=WordPiece, 2=SentencePiece
+    int tok_kind = crispembed_tokenizer_kind(ctx->enc); // 1=WordPiece, 2=SentencePiece, 3=BPE
 
-    // Reconstruct character offsets from tokens.
-    // For WordPiece: tokens starting with "##" continue the previous word.
-    // For SentencePiece: tokens starting with "▁" start a new word.
+    // Tokens without their word-start markers, then their places in the text.
     std::string input_text(text);
-    std::vector<int> tok_char_start(n_tokens, -1);
-    std::vector<int> tok_char_end(n_tokens, -1);
-
-    int char_pos = 0;
+    std::vector<core_offsets::piece> pieces(n_tokens);
     for (int t = 0; t < n_tokens; t++) {
         const char * tok_str = crispembed_token_str(ctx->enc, token_ids[t]);
-        if (!tok_str || !tok_str[0]) continue;
-
-        std::string ts(tok_str);
-        // Skip special tokens ([CLS], [SEP], <s>, </s>)
-        if (ts == "[CLS]" || ts == "[SEP]" || ts == "<s>" || ts == "</s>" || ts == "[PAD]" || ts == "<pad>") continue;
-
-        // WordPiece: strip "##" prefix
-        bool is_continuation = false;
-        if (tok_kind == 1 && ts.size() > 2 && ts[0] == '#' && ts[1] == '#') {
-            ts = ts.substr(2);
-            is_continuation = true;
+        std::string ts(tok_str ? tok_str : "");
+        auto & p = pieces[t];
+        p.special = ts.empty() || ts == "[CLS]" || ts == "[SEP]" || ts == "<s>" || ts == "</s>" || ts == "[PAD]" ||
+                    ts == "<pad>";
+        p.unknown = ts == "[UNK]" || ts == "<unk>";
+        if (tok_kind == 1) {
+            p.starts_word = ts.size() <= 2 || ts.compare(0, 2, "##") != 0;
+            if (!p.starts_word) ts.erase(0, 2);
+        } else if (ts.compare(0, 3, "\xe2\x96\x81") == 0) { // "▁"
+            p.starts_word = true;
+            ts.erase(0, 3);
+        } else if (tok_kind == 3) {
+            ts = core_bpe::unicode_to_bytes(ts); // "Ġ" is a blank
+            p.starts_word = ts[0] == ' ';
         }
-        // SentencePiece: strip "▁" prefix (U+2581, 3 bytes in UTF-8)
-        if (tok_kind == 2 && ts.size() >= 3 && (uint8_t)ts[0] == 0xE2 && (uint8_t)ts[1] == 0x96 &&
-            (uint8_t)ts[2] == 0x81) {
-            ts = ts.substr(3);
-            is_continuation = false;
-        }
-
-        // Find this token's text in the input, starting from char_pos
-        if (!is_continuation) {
-            // Skip whitespace to find next word start
-            while (char_pos < (int)input_text.size() && input_text[char_pos] == ' ') char_pos++;
-        }
-
-        // Match the token text (case-insensitive for BERT uncased models)
-        size_t match_len = ts.size();
-        if (char_pos + (int)match_len <= (int)input_text.size()) {
-            tok_char_start[t] = char_pos;
-            tok_char_end[t] = char_pos + (int)match_len;
-            char_pos += (int)match_len;
-        }
+        p.text = std::move(ts);
     }
+    const auto places = core_offsets::locate(input_text, pieces);
 
     // Step 5: Group B-X / I-X sequences into entity spans
     int span_start_tok = -1;
@@ -301,7 +283,7 @@ std::vector<entity> extract(context * ctx, const char * text) {
     };
 
     for (int t = 0; t < n_tokens; t++) {
-        if (tok_char_start[t] < 0) continue; // skip special tokens
+        if (places[t].start < 0) continue; // skip special tokens
 
         const std::string & label = ctx->labels[preds[t].label_id];
 
@@ -312,13 +294,13 @@ std::vector<entity> extract(context * ctx, const char * text) {
         if (is_begin) {
             flush_span();
             span_label = base_label;
-            span_start_char = tok_char_start[t];
-            span_end_char = tok_char_end[t];
+            span_start_char = places[t].start;
+            span_end_char = places[t].end;
             span_score_sum = preds[t].score;
             span_count = 1;
         } else if (is_inside && !span_label.empty() && base_label == span_label) {
             // Extend current span
-            span_end_char = tok_char_end[t];
+            span_end_char = places[t].end;
             span_score_sum += preds[t].score;
             span_count++;
         } else {

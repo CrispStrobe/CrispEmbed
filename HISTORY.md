@@ -1,3 +1,117 @@
+## Faster CPU encoders, unknown characters, entity offsets — 24 December 2026
+
+- **Faster Q8_0 and Q4_K encoders on x86-64 CPUs.** The matrices of the encoder layers
+  are loaded in the layout of ggml's multi-row kernels (`src/core/repack_weights.h`).
+  Results are as close to F32 as before. `CRISPEMBED_ENCODER_REPACK=0` restores the
+  former path.
+- **ggml: VNNI kernels in portable builds, chosen at run time**, new Q8_0 and Q4_K
+  kernels, and a vectorized exact GELU (one `erff` call per value before; at most
+  1.7e-7 of the input off, for every model that uses it).
+- **`scripts/check-cpu-baseline.py` accepts these two files, and only these.** It refused
+  every AVX-512 flag, so no x86-64 Linux build passed. With `--built` it also reads the
+  finished objects and fails if anything in them could replace ordinary code. Not on
+  Windows: there the files are not part of the build.
+- **ggml: attention over fewer than 64 tokens, or a number that is no multiple of 64**,
+  computes only what is there. Same bits from 64 tokens on, within 7e-7 below.
+- **SentencePiece (Unigram) tokenizers** skip lengths that no token has
+  (`src/core/prefix_filter.h`): 0.024 ms per text instead of 0.75, same ids.
+- Together, portable builds take 0.3 to 0.6 of the former time, depending on model and
+  CPU. Numbers in [PERFORMANCE.md](PERFORMANCE.md).
+- **ggml: the AMX path** read and wrote out of bounds when a 2-D matrix met input with
+  a batch dimension. Fixed, with a test (`tests/test-extra-buft-mul-mat.cpp` in ggml).
+- **Unknown characters in SentencePiece models** give one `<unk>` per run, as in Hugging
+  Face, not one per byte. multilingual-e5-small now equals the original on 28 texts with
+  such characters (smallest cosine 0.924 before). `CRISPEMBED_SPM_FUSE_UNK=0` restores
+  the former ids.
+- **Entity offsets** (`crispembed_ner_extract`) came from adding up token lengths, so
+  every `[UNK]` and every stripped accent moved the entities after it. Tokens are now
+  matched against the text (`src/core/token_offsets.h`). bert-base-NER at F32 gives the
+  entities and offsets of the original on five texts with rare scripts and odd blanks.
+  A word after an unknown one is looked for at a word start, so "Ƣanna anna" gives
+  the second "anna".
+- **BPE models**: `crispembed_token_str` returned an empty string for every token, and
+  entity extraction with RoBERTa-style models found nothing. Both work.
+- **`convert-bert-to-gguf.py` no longer runs code from a checkpoint.** Files that need
+  their pickle run are refused with a pointer to `legacy-bin-to-safetensors.py`.
+- A file with Q in F32 but K or V quantized was read past its end at load.
+
+## MPNet embeddings corrected — 24 December 2026
+
+Two faults, both also in v0.17.21. The published GGUF files are right and need no
+new conversion.
+
+- MPNet texts ended with token 102 instead of `</s>` (2), and unknown characters
+  became token 100 instead of `[UNK]` (104). The converter writes
+  `separator_token_id`, the runtime only read `sep_token_id` and fell back to the
+  ids of BERT. This changed every MPNet embedding, short texts most.
+- `encode_tokens` and everything else on `run_encoder_raw` never filled MPNet's
+  relative position bias. Token vectors were random or NaN.
+
+Cosine to Transformers 5.27 on five texts, before and after:
+
+| | Embedding | Worst token vector |
+|---|---|---|
+| `all-mpnet-base-v2`, published Q8_0 | 0.192 to 0.9995, now 0.99964 to 0.99979 | NaN, now 0.9987 |
+| `multi-qa-mpnet-base-dot-v1`, F32 | 0.469 to 0.9998, now 1.000000 | NaN, now 0.999999 |
+
+The lowest value is the text "hi". **Stored MPNet vectors have to be computed
+again.** Embeddings and token vectors of mBERT, XLM-R, MiniLM and an
+awesome-align model are bit-identical to before. `test-encoder-inputs` compares
+both paths on tiny random models in CI.
+
+Word alignment now takes MPNet and got these corrections: `--word-align` lost the
+embedding norm of NomicBERT models (largest error 3.9 in the embedding output,
+now 4.8e-7), layer 0 failed on RoPE encoders, values that are not finite made
+`mwmf` run forever, and a file without a vocabulary crashed.
+
+## Word alignment of paragraphs — 24 December 2026
+
+Words past the encoder's limit (510 subwords) got no links, and long texts below
+it were already linked badly. The new `window` option divides both texts at
+sentence ends that belong together and aligns each part alone; texts beyond the
+limit are always divided. Alignment error rate of awesome-align Q8_0 on French-English
+texts of 610 words: 50.9 before, 4.0 now, the same as sentence by sentence.
+[All measurements](docs/word-alignment.md#paragraphs), also the weak cases.
+
+In crisp-docx, which carries a bold span over to the translation, the character F1
+on 24 paragraphs of 25 sentences rises from 60.3 to 77.8 with awesome-align Q8_0
+and from 25.9 to 78.8 with multilingual MiniLM. On 60 paragraphs of 5 sentences it
+is 77.2 to 79.4 and 71.3 to 72.6. Single sentences stay the same.
+
+The default stays off, so shorter texts are aligned as a whole as in the original
+projects. `CRISPEMBED_WORD_ALIGN_WINDOW=0` brings the length limit back.
+`window` is new in `crispembed_word_align_params`, which no release contains yet.
+
+## Word alignment: awesome-align and SimAlign — 24 December 2026
+
+Native ports of awesome-align (`5f150d45`, BSD-3-Clause) and SimAlign
+(`ca1932a3`, MIT): one ggml encoder forward per side that stops at the alignment
+layer, then the original link extraction in C++. C ABI, Rust, Python, Dart and
+CLI. See the [guide](docs/word-alignment.md).
+
+Against the original Python code, F32 on CPU:
+
+- awesome-align, softmax: 1,726 of 1,727 pairs with identical links, one of
+  32,323 links missing at a probability of 0.00099989 against a cutoff of 0.001.
+  Hidden states differ by at most 3e-6 at a magnitude of 12.8.
+- SimAlign, `itermax` on mBERT: 1,265 of 1,265 pairs identical. All ten
+  combinations of matching and word averaging: 40 of 40 pairs each.
+- SimAlign on XLM-R: 120 French-English and 60 Chinese-English pairs identical,
+  three methods each.
+
+`encode`, `encode_tokens` and batch outputs are bit-identical to the build
+before the change on an mBERT and an XLM-R model. `test-word-align` replays the
+extraction in CI without a model. No converted model is published.
+
+Byte-level BPE models work as well: PhilBerta-WordAlignment and UGARIT/grc-alignment
+give the token ids and links of the PyTorch originals on 102 sentence pairs each.
+`models/legacy-bin-to-safetensors.py` re-saves checkpoints from before PyTorch 1.6
+without running their pickle.
+
+The converter now reads the tokenizer class of checkpoints that have only a
+`vocab.txt`. Before, vocabularies above 100,000 entries such as mBERT's were
+labelled SentencePiece.
+
 ## 24 December 2026 — scorer, panels and clients for diacritics (DIA-01, part of DIA-03)
 
 `tools/diacritics/panels.py` writes twelve test and training texts from pinned
