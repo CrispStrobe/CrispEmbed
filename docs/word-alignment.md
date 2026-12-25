@@ -131,6 +131,7 @@ which looks for sentence ends in the links between words and is still there with
 | | zh-en, added | 30.0 | 41.8 | 31.4 |
 | | ja-en | 60.7 | 82.6 | 74.2 |
 | | ja-en, not translated | 61.7 | 84.3 | 75.9 |
+| | ja-en, added | 61.7 | 82.4 | 73.4 |
 
 The default is a little worse for awesome-align on complete zh-en and ja-en texts,
 and better in all other rows. MiniLM is too weak for ja-en either way. The penalties
