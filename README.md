@@ -12,115 +12,6 @@ or open the [embedding and math OCR demo](https://huggingface.co/spaces/cstr/Cri
 See [platform support](#platform-and-backend-status) for CPU, CUDA, Metal,
 Vulkan and WebAssembly coverage.
 
-## Experimental status
-
-**For full-page OCR, try `paddleocr-vl-1.8` first.** Its F16 model was the
-only one below 3% character error on every page of our [six-page CPU comparison](#document-ocr-quality).
-For a smaller detector and recognizer that returns text regions, start with
-PP-OCRv6. For cropped regions, [OvisOCR2](docs/ovisocr2.md) has a tested
-F16 CPU configuration. Its accuracy drops sharply when fitting large pages
-into the same image budget. [OvisOCR3](docs/ovisocr3-parity.md) is a
-separate experiment. Its current patch limit excludes all five demo pages
-at their original size. A [larger test configuration](docs/ovisocr3-parity.md#native-replay-at-4032-patches)
-matched Python's text on two real pages and passed 79 of 80 layer checks.
-The [full-resolution paper test](docs/ovisocr3-parity.md#full-resolution-space-paper)
-also matched all 1,679 Python IDs through EOS at 14,628 patches.
-Final normalization was the only failed check out of 40. A
-[controlled replay](docs/ovisocr3-parity.md#isolating-the-last-normalization-on-22-december)
-traced the discrepancy to differences already present in its inputs.
-Replacing [only the image embeddings](docs/ovisocr3-parity.md#visual-rows-and-vision-block-11)
-with Python values cleared all 25 decoder checks. Replacing only the text
-embeddings left the failure in place. [Vision block 11 controls](docs/ovisocr3-parity.md#inside-vision-block-11)
-narrowed the discrepancy to the attention calculation on this page.
-
-The [CPU audit by model and precision](docs/ocr-portfolio-status.md)
-shows which outputs matched original Python runs, where quantization
-changed a result and which reference files need replacing. For example,
-Qwen3-VL 2B Q8 reproduced the entire short transcript despite missing
-55 of 58 strict stage checks. Q4 added ten tokens before the text.
-On a [Qwen3-VL 2B Q8 receipt](docs/ocr-portfolio-status.md#qwen3-vl-2b),
-the default repeated-trigram ban changed `48.04` to `36.04`. Setting
-`CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0` restored all ten amounts.
-Keep the ban for Q4_K, where it prevented a loop on a form.
-
-[FireRed-OCR](docs/ocr-portfolio-status.md#firered-ocr) now has a corrected
-Q8 file under `firered-ocr` and F16 under `firered-ocr-f16`. Both matched all 752 Python token choices on
-five synthetic inputs. Real scans still need testing. Avoid the legacy
-`firered-ocr-q4k` weights, which can print numeric IDs instead of text.
-
-The [additional six-page tests](docs/ocr-portfolio-status.md#additional-six-page-cpu-results)
-show where the short tests miss problems. olmOCR-2 7B Q4_K stayed below
-3% character error on four prose pages but reached 20.16% on a form and
-42.67% on a table. Granite Vision 3.3 2B struggled even on clean
-prose with the old single tile. With the new default image grid,
-F16 made just one edit across two prose pages, and the original Q8 and Q4_K read both
-exactly. The [Python replay](docs/ocr-portfolio-status.md#granite-multi-tile-python-replay)
-still found significant Q4_K drift. F16 averaged 7.33% across six pages,
-including 39.38% on degraded print. Allow several minutes per page on CPU.
-
-**Granite Vision 3.3 2B** now uses [Q8 with F16 vision and projector](https://huggingface.co/cstr/granite-vision-crispembed-GGUF/tree/1f751fe8a902bf6dd632ed967cfc80dd9114e7f5)
-under `granite-vision`. It passed [72/72 stage checks](docs/ocr-portfolio-status.md#granite-conversions-with-the-full-processor).
-On the [six-page CPU panel](docs/ocr-portfolio-status.md#published-granite-q8-page-replay)
-Q8 read both clean prose pages exactly but averaged 8.05% error, including
-43.92% on degraded German print. Check form numbers manually.
-The [original Python model](docs/ocr-portfolio-status.md#granite-full-page-python-replay)
-made the same census number mistakes as F16. For processor parity use
-`CRISPEMBED_GRANITE_TORCH_RESIZE=1`. It matches Python's normalized
-pixels but worsened Q8 form layout, so the default retains Pillow rounding.
-The smaller `granite-vision-q4k` passed 71/72, missed decoder block 39
-and averaged 5.15% error but grouped the form headings together. Both reproduced the
-33-token reference. Use `granite-vision-q8-legacy` or `granite-vision-q4k-legacy`
-to repeat the earlier comparisons.
-
-**For plain text from Unlimited OCR 2 Q8-sh16**, the
-[fast decoder with clean output](docs/ocr-portfolio-status.md#unlimited-ocr-2-fast-decoder)
-finished all six pages at 3.27% mean character error. The old reference decoder
-timed out on every page. Fast decoding is now the CPU Q8-sh16 default. Clean output removes coordinates. Check the
-[alias and file table](tests/results/ocr-portfolio/coverage.csv) for the
-exact weights and available measurements.
-
-**InternVL2.5 2B** averaged 8.21% error with Q8 and 23.26% with the
-original Q4_K file using the [same prompt, resize and greedy
-decoding settings](docs/ocr-portfolio-status.md#internvl25-2b-q8).
-The `internvl2-2b` alias now selects Q8. Use `internvl2-2b-q4k-legacy`
-for the old file, which repeated text on the form.
-The experimental [`internvl2-2b-q4k`](https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/tree/cb71d28e4f57b22468506ff99e11b5193b17891e)
-[conversion](docs/ocr-portfolio-status.md#internvl25-form-and-invoice-controls)
-restoring the vision matrices to F16 brought Q4_K down to 11.36% on
-average but worsened both historical German pages. On the invoice,
-Markdown separators accounted for 175 of the 177 Q4_K character edits.
-All 101 digits matched in order.
-For `internvl2-2b-f16` on CPU, exact GELU is now the default. It recovered [326 of 326 cosine checks](docs/ocr-portfolio-status.md#internvl25-2b-upstream-stage-replay)
-and matched the Python form completion and table prefix. The previous
-tanh approximation passed 176.
-
-**PaddleOCR-VL 0.9B and 1.6** now use interpolated positions by default.
-Set `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=0` to restore the packing lookup. On the
-[same six pages](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation),
-changing position interpolation alone reduced mean character error
-from 112.36% to 6.50% for 0.9B Q8 and from 153.44% to 8.61% for Q4_K.
-Newer files with the upstream runtime profile already use this setting.
-
-**Check the actual tensor types when choosing a quant.** The original
-Granite and TrOCR Q4_K files include Q4_0 vision matrices. Restoring
-original F16 weights recovered [the archived encoder or image checks](docs/ocr-portfolio-status.md#q4_k-file-contents-and-restoration).
-The [TrOCR replay](docs/ocr-portfolio-status.md#trocr-isolated-line-replay)
-traced two empty outputs to loader refusals. Keep the Q4_K guard enabled.
-The TrOCR restoration remains a diagnostic.
-
-Three details matter when choosing a model.
-
-- **Availability.** Some engines require an explicit [environment setting](docs/environment-variables.md).
-  These include MiniCPM-OCR, OvisOCR2, MinerU2.5-Pro, Unlimited-OCR-2,
-  TeleOCR, OXR, MoEdernColBERT, Josev SystemOne and the inpainting engines.
-  Check the [model license](#model-licenses) separately.
-- **Quality.** The same model can work well on clean prose and miss entire
-  fields on forms. Check the [results by document type](#document-ocr-quality)
-  and test your own inputs with the same weights and token limit.
-- **Precision and hardware.** A smaller GGUF can change the output.
-  Check [quantized variants](#quantized-and-experimental-variants) and
-  [backend measurements](#ocr-reference-and-gpu-checks) before switching.
-
 ---
 
 ## Capabilities at a glance
@@ -603,6 +494,115 @@ and a 1,024-token limit. PaddleOCR-VL 1.8 averaged 121.6 seconds per page.
 The [3% target](PLAN.md#compact-ocr-support-and-quality-gates) applies
 to each document class. A larger independent sample is needed to estimate
 accuracy on a new collection.
+
+#### Experimental models
+
+**For full-page OCR, try `paddleocr-vl-1.8` first.** Its F16 model was the
+only one below 3% character error on every page of our [six-page CPU comparison](#document-ocr-quality).
+For a smaller detector and recognizer that returns text regions, start with
+PP-OCRv6. For cropped regions, [OvisOCR2](docs/ovisocr2.md) has a tested
+F16 CPU configuration. Its accuracy drops sharply when fitting large pages
+into the same image budget. [OvisOCR3](docs/ovisocr3-parity.md) is a
+separate experiment. Its current patch limit excludes all five demo pages
+at their original size. A [larger test configuration](docs/ovisocr3-parity.md#native-replay-at-4032-patches)
+matched Python's text on two real pages and passed 79 of 80 layer checks.
+The [full-resolution paper test](docs/ovisocr3-parity.md#full-resolution-space-paper)
+also matched all 1,679 Python IDs through EOS at 14,628 patches.
+Final normalization was the only failed check out of 40. A
+[controlled replay](docs/ovisocr3-parity.md#isolating-the-last-normalization-on-22-december)
+traced the discrepancy to differences already present in its inputs.
+Replacing [only the image embeddings](docs/ovisocr3-parity.md#visual-rows-and-vision-block-11)
+with Python values cleared all 25 decoder checks. Replacing only the text
+embeddings left the failure in place. [Vision block 11 controls](docs/ovisocr3-parity.md#inside-vision-block-11)
+narrowed the discrepancy to the attention calculation on this page.
+
+The [CPU audit by model and precision](docs/ocr-portfolio-status.md)
+shows which outputs matched original Python runs, where quantization
+changed a result and which reference files need replacing. For example,
+Qwen3-VL 2B Q8 reproduced the entire short transcript despite missing
+55 of 58 strict stage checks. Q4 added ten tokens before the text.
+On a [Qwen3-VL 2B Q8 receipt](docs/ocr-portfolio-status.md#qwen3-vl-2b),
+the default repeated-trigram ban changed `48.04` to `36.04`. Setting
+`CRISPEMBED_QWEN2VL_NO_REPEAT_NGRAM=0` restored all ten amounts.
+Keep the ban for Q4_K, where it prevented a loop on a form.
+
+[FireRed-OCR](docs/ocr-portfolio-status.md#firered-ocr) now has a corrected
+Q8 file under `firered-ocr` and F16 under `firered-ocr-f16`. Both matched all 752 Python token choices on
+five synthetic inputs. Real scans still need testing. Avoid the legacy
+`firered-ocr-q4k` weights, which can print numeric IDs instead of text.
+
+The [additional six-page tests](docs/ocr-portfolio-status.md#additional-six-page-cpu-results)
+show where the short tests miss problems. olmOCR-2 7B Q4_K stayed below
+3% character error on four prose pages but reached 20.16% on a form and
+42.67% on a table. Granite Vision 3.3 2B struggled even on clean
+prose with the old single tile. With the new default image grid,
+F16 made just one edit across two prose pages, and the original Q8 and Q4_K read both
+exactly. The [Python replay](docs/ocr-portfolio-status.md#granite-multi-tile-python-replay)
+still found significant Q4_K drift. F16 averaged 7.33% across six pages,
+including 39.38% on degraded print. Allow several minutes per page on CPU.
+
+**Granite Vision 3.3 2B** now uses [Q8 with F16 vision and projector](https://huggingface.co/cstr/granite-vision-crispembed-GGUF/tree/1f751fe8a902bf6dd632ed967cfc80dd9114e7f5)
+under `granite-vision`. It passed [72/72 stage checks](docs/ocr-portfolio-status.md#granite-conversions-with-the-full-processor).
+On the [six-page CPU panel](docs/ocr-portfolio-status.md#published-granite-q8-page-replay)
+Q8 read both clean prose pages exactly but averaged 8.05% error, including
+43.92% on degraded German print. Check form numbers manually.
+The [original Python model](docs/ocr-portfolio-status.md#granite-full-page-python-replay)
+made the same census number mistakes as F16. For processor parity use
+`CRISPEMBED_GRANITE_TORCH_RESIZE=1`. It matches Python's normalized
+pixels but worsened Q8 form layout, so the default retains Pillow rounding.
+The smaller `granite-vision-q4k` passed 71/72, missed decoder block 39
+and averaged 5.15% error but grouped the form headings together. Both reproduced the
+33-token reference. Use `granite-vision-q8-legacy` or `granite-vision-q4k-legacy`
+to repeat the earlier comparisons.
+
+**For plain text from Unlimited OCR 2 Q8-sh16**, the
+[fast decoder with clean output](docs/ocr-portfolio-status.md#unlimited-ocr-2-fast-decoder)
+finished all six pages at 3.27% mean character error. The old reference decoder
+timed out on every page. Fast decoding is now the CPU Q8-sh16 default. Clean output removes coordinates. Check the
+[alias and file table](tests/results/ocr-portfolio/coverage.csv) for the
+exact weights and available measurements.
+
+**InternVL2.5 2B** averaged 8.21% error with Q8 and 23.26% with the
+original Q4_K file using the [same prompt, resize and greedy
+decoding settings](docs/ocr-portfolio-status.md#internvl25-2b-q8).
+The `internvl2-2b` alias now selects Q8. Use `internvl2-2b-q4k-legacy`
+for the old file, which repeated text on the form.
+The experimental [`internvl2-2b-q4k`](https://huggingface.co/cstr/internvl2.5-2b-crispembed-GGUF/tree/cb71d28e4f57b22468506ff99e11b5193b17891e)
+[conversion](docs/ocr-portfolio-status.md#internvl25-form-and-invoice-controls)
+restoring the vision matrices to F16 brought Q4_K down to 11.36% on
+average but worsened both historical German pages. On the invoice,
+Markdown separators accounted for 175 of the 177 Q4_K character edits.
+All 101 digits matched in order.
+For `internvl2-2b-f16` on CPU, exact GELU is now the default. It recovered [326 of 326 cosine checks](docs/ocr-portfolio-status.md#internvl25-2b-upstream-stage-replay)
+and matched the Python form completion and table prefix. The previous
+tanh approximation passed 176.
+
+**PaddleOCR-VL 0.9B and 1.6** now use interpolated positions by default.
+Set `CRISPEMBED_PADDLEOCR_VL_INTERP_POS=0` to restore the packing lookup. On the
+[same six pages](docs/ocr-portfolio-status.md#paddleocr-vl-position-interpolation),
+changing position interpolation alone reduced mean character error
+from 112.36% to 6.50% for 0.9B Q8 and from 153.44% to 8.61% for Q4_K.
+Newer files with the upstream runtime profile already use this setting.
+
+**Check the actual tensor types when choosing a quant.** The original
+Granite and TrOCR Q4_K files include Q4_0 vision matrices. Restoring
+original F16 weights recovered [the archived encoder or image checks](docs/ocr-portfolio-status.md#q4_k-file-contents-and-restoration).
+The [TrOCR replay](docs/ocr-portfolio-status.md#trocr-isolated-line-replay)
+traced two empty outputs to loader refusals. Keep the Q4_K guard enabled.
+The TrOCR restoration remains a diagnostic.
+
+Three details matter when choosing a model.
+
+- **Availability.** Some engines require an explicit [environment setting](docs/environment-variables.md).
+  These include MiniCPM-OCR, OvisOCR2, MinerU2.5-Pro, Unlimited-OCR-2,
+  TeleOCR, OXR, MoEdernColBERT, Josev SystemOne and the inpainting engines.
+  Check the [model license](#model-licenses) separately.
+- **Quality.** The same model can work well on clean prose and miss entire
+  fields on forms. Check the [results by document type](#document-ocr-quality)
+  and test your own inputs with the same weights and token limit.
+- **Precision and hardware.** A smaller GGUF can change the output.
+  Check [quantized variants](#quantized-and-experimental-variants) and
+  [backend measurements](#ocr-reference-and-gpu-checks) before switching.
 
 #### Choosing an experimental model
 
