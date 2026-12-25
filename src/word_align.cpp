@@ -411,6 +411,170 @@ cut any_cut(const std::vector<link> & links, int n_src, int n_tgt, int rest_src,
     return { std::min(std::max(found.src, 1), n_src), std::min(std::max(found.tgt, 1), n_tgt) };
 }
 
+namespace {
+
+// How well each token fits each sentence of the other text: its best cosine
+// there, less the average over all sentences. [n_tokens, n_sentences]
+void subtract_mean(std::vector<float> & fit, int n_sentences) {
+    for (size_t at = 0; at < fit.size(); at += n_sentences) {
+        float sum = 0.0f;
+        for (int k = 0; k < n_sentences; k++) sum += fit[at + k];
+        for (int k = 0; k < n_sentences; k++) fit[at + k] -= sum / n_sentences;
+    }
+}
+
+// Sum over the tokens of the first i sentences of the best fit among `width`
+// sentences from j on: [i * n_other + j].
+std::vector<double> fit_sums(const std::vector<float> & fit, const std::vector<int> & at, int n_other, int width) {
+    std::vector<double> out(at.size() * n_other, 0.0);
+    for (size_t i = 1; i < at.size(); i++) {
+        double * row = &out[i * n_other];
+        std::copy(row - n_other, row, row);
+        for (int t = at[i - 1]; t < at[i]; t++) {
+            const float * f = &fit[(size_t)t * n_other];
+            for (int j = 0; j + width <= n_other; j++) row[j] += *std::max_element(f + j, f + j + width);
+        }
+    }
+    return out;
+}
+
+float dot(const float * a, const float * b, int n) {
+    float lanes[8] = {};
+    int d = 0;
+    for (; d + 8 <= n; d += 8)
+        for (int k = 0; k < 8; k++) lanes[k] += a[d + k] * b[d + k];
+    float sum = 0.0f;
+    for (; d < n; d++) sum += a[d] * b[d];
+    for (float x : lanes) sum += x;
+    return sum;
+}
+
+std::vector<float> unit_rows(const sentence & s) {
+    std::vector<float> out(s.hidden, s.hidden + (size_t)s.n_tokens * s.dim);
+    for (int t = 0; t < s.n_tokens; t++) {
+        float * row = &out[(size_t)t * s.dim];
+        const float norm = std::sqrt(dot(row, row, s.dim));
+        if (norm > 0.0f)
+            for (int d = 0; d < s.dim; d++) row[d] /= norm;
+    }
+    return out;
+}
+
+// match_sentences for texts of moderate length
+std::vector<block> match_stretch(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
+                                 const std::vector<int> & tgt_at) {
+    const int m = (int)src_at.size() - 1, n = (int)tgt_at.size() - 1;
+
+    std::vector<float> src_fit((size_t)src.n_tokens * n, -1.0f), tgt_fit((size_t)tgt.n_tokens * m, -1.0f);
+    {
+        const std::vector<float> a = unit_rows(src), b = unit_rows(tgt);
+        for (int i = 0; i < m; i++)
+            for (int t = src_at[i]; t < src_at[i + 1]; t++)
+                for (int j = 0; j < n; j++) {
+                    float & best = src_fit[(size_t)t * n + j];
+                    for (int u = tgt_at[j]; u < tgt_at[j + 1]; u++) {
+                        const float cosine = dot(&a[(size_t)t * src.dim], &b[(size_t)u * src.dim], src.dim);
+                        best = std::max(best, cosine);
+                        float & back = tgt_fit[(size_t)u * m + i];
+                        back = std::max(back, cosine);
+                    }
+                }
+    }
+    subtract_mean(src_fit, n);
+    subtract_mean(tgt_fit, m);
+
+    // Penalties per token, found on joined gold sentences in four language pairs:
+    // for sides of different length, and for each sentence beyond one to one.
+    constexpr double uneven = 0.05, merged = 0.03;
+    constexpr int widest = 3;
+    std::vector<std::vector<double>> src_sum, tgt_sum;
+    for (int width = 1; width <= widest; width++) {
+        src_sum.push_back(fit_sums(src_fit, src_at, n, width));
+        tgt_sum.push_back(fit_sums(tgt_fit, tgt_at, m, width));
+    }
+    const double ratio = (double)src.n_tokens / tgt.n_tokens;
+    const auto score = [&](int i, int j, int a, int b) { // the last a and b of the first i and j sentences
+        const double p = src_at[i] - src_at[i - a], q = tgt_at[j] - tgt_at[j - b];
+        if (p == 0 || q == 0) return -1.0;
+        const std::vector<double> &x = src_sum[b - 1], &y = tgt_sum[a - 1];
+        const double fit = x[(size_t)i * n + j - b] - x[(size_t)(i - a) * n + j - b] +
+                           ratio * (y[(size_t)j * m + i - a] - y[(size_t)(j - b) * m + i - a]);
+        const double gap = std::fabs(std::log((p + 3) / (q * ratio + 3)));
+        return (fit - (uneven * gap + merged * (a + b - 2)) * (p + q * ratio)) / 2;
+    };
+
+    static const int shapes[][2] = { { 1, 1 }, { 1, 2 }, { 2, 1 }, { 1, 3 }, { 3, 1 }, { 2, 2 }, { 1, 0 }, { 0, 1 } };
+    std::vector<double> best((size_t)(m + 1) * (n + 1), -1.0);
+    std::vector<int> shape(best.size(), -1);
+    best[0] = 0.0;
+    for (int i = 0; i <= m; i++) {
+        for (int j = 0; j <= n; j++) {
+            const size_t at = (size_t)i * (n + 1) + j;
+            for (int k = 0; k < (int)(sizeof(shapes) / sizeof(shapes[0])); k++) {
+                const int a = shapes[k][0], b = shapes[k][1];
+                if (a > i || b > j) continue;
+                const double total = best[at - (size_t)a * (n + 1) - b] + (a && b ? score(i, j, a, b) : 0.0);
+                if (total > best[at] || shape[at] < 0) {
+                    best[at] = total;
+                    shape[at] = k;
+                }
+            }
+        }
+    }
+    std::vector<block> out;
+    for (int i = m, j = n; i > 0 || j > 0;) {
+        const int * s = shapes[shape[(size_t)i * (n + 1) + j]];
+        if (s[0] && s[1]) out.push_back({ { i - s[0], j - s[1] }, { i, j } });
+        i -= s[0];
+        j -= s[1];
+    }
+    std::reverse(out.begin(), out.end());
+    return out;
+}
+
+} // namespace
+
+std::vector<block> match_sentences(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
+                                   const std::vector<int> & tgt_at, int longest) {
+    if (!src.hidden || !tgt.hidden || src.dim <= 0 || src.dim != tgt.dim) return {};
+    if (src_at.size() < 2 || tgt_at.size() < 2) return {};
+    if (src_at.back() != src.n_tokens || tgt_at.back() != tgt.n_tokens) return {};
+
+    // The sentences from `first` on that fit into `size` tokens, at least one.
+    const auto take = [](const std::vector<int> & at, int first, int size) {
+        const auto it = std::upper_bound(at.begin() + first + 1, at.end(), at[first] + size);
+        return std::max((int)(it - at.begin()) - 1, first + 1);
+    };
+    const auto part = [](const sentence & s, const std::vector<int> & at, int first, int last, std::vector<int> & out) {
+        out.assign(at.begin() + first, at.begin() + last + 1);
+        for (int & x : out) x -= at[first];
+        return sentence{ s.hidden + (size_t)at[first] * s.dim, out.back(), s.dim, nullptr };
+    };
+    const int m = (int)src_at.size() - 1, n = (int)tgt_at.size() - 1;
+    std::vector<block> out;
+    std::vector<int> a_at, b_at;
+    for (cut from; from.src < m && from.tgt < n;) {
+        const cut to{ take(src_at, from.src, longest), take(tgt_at, from.tgt, longest) };
+        const bool last = to.src == m && to.tgt == n;
+        const sentence a = part(src, src_at, from.src, to.src, a_at), b = part(tgt, tgt_at, from.tgt, to.tgt, b_at);
+        // The partners of the last sentences may lie behind this stretch, so they are
+        // matched again with the next one.
+        const cut sure{ last ? m : take(src_at, from.src, longest * 3 / 4),
+                        last ? n : take(tgt_at, from.tgt, longest * 3 / 4) };
+        cut next = from;
+        for (const block & k : match_stretch(a, a_at, b, b_at)) {
+            const block whole{ { from.src + k.from.src, from.tgt + k.from.tgt },
+                               { from.src + k.to.src, from.tgt + k.to.tgt } };
+            if (whole.to.src > sure.src || whole.to.tgt > sure.tgt) break;
+            out.push_back(whole);
+            next = whole.to;
+        }
+        if (next.src == from.src) break;
+        from = next;
+    }
+    return out;
+}
+
 std::vector<char> sentence_ends(const char * const * words, int n_words) {
     static const char * const marks[] = { ".",      "!",      "?",      "\u2026", "\u3002", "\uFF01",
                                           "\uFF1F", "\uFF0E", "\u061F", "\u06D4", "\u0964" };

@@ -65,6 +65,20 @@ std::vector<cut> sentence_cuts(const std::vector<link> & links, const std::vecto
 // Without links, in proportion to the words left: rest_* follow after this part.
 cut any_cut(const std::vector<link> & links, int n_src, int n_tgt, int rest_src, int rest_tgt);
 
+// Which sentences of two texts belong together, from the hidden states of both:
+// a sentence matches where its tokens find closer partners than in the others.
+// Unlike sentence_cuts this compares all sentences with each other, so it works
+// with models whose word links are poor. *_at[i] is the first token of sentence i,
+// and the last entry the number of tokens. The blocks rise on both sides; one has
+// up to three sentences on a side, and a sentence in no block has no partner.
+// Texts of more than `longest` tokens are compared stretch by stretch, up to one
+// without any match.
+struct block {
+    cut from, to; // sentences [from, to)
+};
+std::vector<block> match_sentences(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
+                                   const std::vector<int> & tgt_at, int longest = 2048);
+
 // Whether a sentence can end after word k, for each word: it closes with . ! ? or
 // a similar mark, or it is a quote or bracket after such a word.
 std::vector<char> sentence_ends(const char * const * words, int n_words);
