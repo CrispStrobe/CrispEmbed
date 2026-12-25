@@ -1,5 +1,7 @@
 name: Lector GGUF conversion and publication
 on:
+  push:
+    branches: [publish/lector-57b50e0e]
   workflow_dispatch:
     inputs:
       publish:
@@ -59,7 +61,7 @@ jobs:
             --quantizer "$(find build -type f -name crispembed-quantize -print -quit)" \
             --library "$(find build -name libcrispembed.so -print -quit)"
       - name: Publish to empty repositories and verify anonymous immutable readback
-        if: inputs.publish
+        if: github.event_name == 'push' || inputs.publish
         env:
           HF_TOKEN: ${{ secrets.HF_PUBLISH_TOKEN || secrets.HF_TOKEN }}
         run: |
@@ -75,7 +77,7 @@ jobs:
           if-no-files-found: warn
   registry:
     needs: lector
-    if: inputs.publish
+    if: github.event_name == 'push' || inputs.publish
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
