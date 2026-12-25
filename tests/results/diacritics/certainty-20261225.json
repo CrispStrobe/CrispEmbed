@@ -1,0 +1,313 @@
+{
+ "what": "tools/diacritics/certainty.py: how often a word is right by how sure the model is. Up to 9,000 words of each text. hebrew-nakdimon and hebrew-dicta are the test texts of Nakdimon and Dicta, whose files are not in panels.json.",
+ "ichkil": {
+  "model": "ichkil-q8_0.gguf",
+  "fitted_on": [
+   "arabic-wikinews"
+  ],
+  "limit": 0.9,
+  "product": {
+   "measured": [
+    [
+     0.146,
+     0.14
+    ],
+    [
+     0.242,
+     0.41
+    ],
+    [
+     0.32,
+     0.56
+    ],
+    [
+     0.414,
+     0.75
+    ],
+    [
+     0.482,
+     0.87
+    ],
+    [
+     0.532,
+     0.94
+    ],
+    [
+     0.596,
+     0.95
+    ],
+    [
+     0.675,
+     0.97
+    ],
+    [
+     0.786,
+     0.97
+    ]
+   ],
+   "arabic-news": {
+    "words": 9009,
+    "right": 88.7,
+    "ranked": 0.827,
+    "raw": {
+     "shown": 99.8,
+     "wrong": 11.3,
+     "caught": 100.0,
+     "off": 31.9
+    },
+    "fitted": {
+     "shown": 34.2,
+     "wrong": 24.6,
+     "caught": 75.0,
+     "off": 1.7
+    }
+   },
+   "arabic-classical": {
+    "words": 9034,
+    "right": 95.6,
+    "ranked": 0.889,
+    "raw": {
+     "shown": 99.7,
+     "wrong": 4.5,
+     "caught": 100.0,
+     "off": 30.4
+    },
+    "fitted": {
+     "shown": 13.6,
+     "wrong": 22.8,
+     "caught": 69.7,
+     "off": 2.8
+    }
+   },
+   "arabic-quran": {
+    "words": 5381,
+    "right": 79.0,
+    "ranked": 0.768,
+    "raw": {
+     "shown": 100.0,
+     "wrong": 21.0,
+     "caught": 100.0,
+     "off": 20.1
+    },
+    "fitted": {
+     "shown": 26.2,
+     "wrong": 46.1,
+     "caught": 57.7,
+     "off": 8.2
+    }
+   }
+  },
+  "weakest": {
+   "measured": [
+    [
+     0.406,
+     0.26
+    ],
+    [
+     0.49,
+     0.35
+    ],
+    [
+     0.583,
+     0.48
+    ],
+    [
+     0.732,
+     0.67
+    ],
+    [
+     0.844,
+     0.87
+    ],
+    [
+     0.885,
+     0.93
+    ],
+    [
+     0.899,
+     0.94
+    ],
+    [
+     0.904,
+     0.98
+    ],
+    [
+     0.906,
+     1.0
+    ]
+   ],
+   "arabic-news": {
+    "words": 9009,
+    "right": 88.7,
+    "ranked": 0.869,
+    "raw": {
+     "shown": 53.3,
+     "wrong": 19.9,
+     "caught": 94.1,
+     "off": 5.9
+    },
+    "fitted": {
+     "shown": 27.5,
+     "wrong": 32.9,
+     "caught": 80.3,
+     "off": 1.3
+    }
+   },
+   "arabic-classical": {
+    "words": 9034,
+    "right": 95.6,
+    "ranked": 0.94,
+    "raw": {
+     "shown": 32.9,
+     "wrong": 13.1,
+     "caught": 97.0,
+     "off": 8.6
+    },
+    "fitted": {
+     "shown": 15.9,
+     "wrong": 24.7,
+     "caught": 88.3,
+     "off": 3.2
+    }
+   },
+   "arabic-quran": {
+    "words": 5381,
+    "right": 79.0,
+    "ranked": 0.774,
+    "raw": {
+     "shown": 70.5,
+     "wrong": 27.2,
+     "caught": 91.4,
+     "off": 4.4
+    },
+    "fitted": {
+     "shown": 41.2,
+     "wrong": 36.8,
+     "caught": 72.4,
+     "off": 4.9
+    }
+   }
+  }
+ },
+ "nakdimon": {
+  "model": "nakdimon-f16.gguf",
+  "fitted_on": [
+   "hebrew-nakdimon"
+  ],
+  "limit": 0.9,
+  "product": {
+   "measured": [
+    [
+     0.185,
+     0.15
+    ],
+    [
+     0.349,
+     0.36
+    ],
+    [
+     0.51,
+     0.51
+    ],
+    [
+     0.729,
+     0.77
+    ],
+    [
+     0.894,
+     0.92
+    ],
+    [
+     0.965,
+     0.98
+    ],
+    [
+     0.99,
+     0.99
+    ],
+    [
+     0.998,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "hebrew-dicta": {
+    "words": 5849,
+    "right": 91.2,
+    "ranked": 0.924,
+    "raw": {
+     "shown": 28.3,
+     "wrong": 28.3,
+     "caught": 90.9,
+     "off": 2.9
+    },
+    "fitted": {
+     "shown": 24.6,
+     "wrong": 31.9,
+     "caught": 89.0,
+     "off": 1.9
+    }
+   }
+  },
+  "weakest": {
+   "measured": [
+    [
+     0.39,
+     0.25
+    ],
+    [
+     0.517,
+     0.37
+    ],
+    [
+     0.615,
+     0.5
+    ],
+    [
+     0.791,
+     0.75
+    ],
+    [
+     0.923,
+     0.93
+    ],
+    [
+     0.975,
+     0.98
+    ],
+    [
+     0.993,
+     0.99
+    ],
+    [
+     0.998,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "hebrew-dicta": {
+    "words": 5849,
+    "right": 91.2,
+    "ranked": 0.927,
+    "raw": {
+     "shown": 23.9,
+     "wrong": 33.1,
+     "caught": 89.5,
+     "off": 1.4
+    },
+    "fitted": {
+     "shown": 24.2,
+     "wrong": 32.8,
+     "caught": 89.9,
+     "off": 1.5
+    }
+   }
+  }
+ }
+}

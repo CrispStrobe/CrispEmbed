@@ -158,6 +158,24 @@ Rules and model err in different words. In 9,029 words of the Mishnah they agree
 9,005 words of the Greek works they agree on 88.8 %, 95.8 % of those are right, and one of
 the two is right in 94.8 %. Where they disagree, a reader should look.
 
+### How sure a model is
+
+What a model says of itself is not how often it is right. `tools/diacritics/certainty.py` measures it
+([record](../tests/results/diacritics/certainty-20261225.json)); words are "shown" below 0.9:
+
+| Text | Measure | Shown | Wrong among them | Of all wrong words |
+|---|---|---:|---:|---:|
+| Arabic news, Ichkil Q8 | product over the letters, as it is | 99.8 % | 11.3 % | 100 % |
+| | product, fitted on WikiNews | 34.2 % | 24.6 % | 75.0 % |
+| | least certain letter, fitted on WikiNews | 27.5 % | 32.9 % | 80.3 % |
+| Classical Arabic, Ichkil Q8 | least certain letter, fitted on WikiNews | 15.9 % | 24.7 % | 88.3 % |
+| Dicta test texts, Nakdimon F16 | product, as it is | 28.3 % | 28.3 % | 90.9 % |
+| | least certain letter, fitted | 24.2 % | 32.8 % | 89.9 % |
+
+Ichkil gives no letter more than about 0.9, so a limit for the product cannot work for it. For Greek
+and older Hebrew the two measures rank words about equally well (0.945 both, 0.906 and 0.902). There CrispFolio compares the product with the
+shares of its texts, and the fitted values made that worse: 88.9 instead of 89.1 % of the Medea.
+
 ## Corrections to the first proposal
 
 | Proposal | Finding |

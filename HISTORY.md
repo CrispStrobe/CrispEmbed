@@ -99,6 +99,13 @@ sentence ends still use it. The original projects' output is not affected.
   refusal behind after a good load. `test-license-load-gate`: 115 checks pass.
 - `restormer-denoise` is MIT, not Apache-2.0.
 
+## 25 December 2026 — how sure Ichkil and Nakdimon are of a word (part of DIA-08)
+
+`tools/diacritics/certainty.py` turns the certainty of a model into the share of words that
+were right. The product over the letters, which CrispFolio used, called 99.8 % of the Arabic
+news words doubtful. The least certain letter, fitted on WikiNews, calls 27.5 % doubtful and
+has 80.3 % of the errors among them ([record](tests/results/diacritics/certainty-20261225.json)).
+
 ## 24 December 2026 — a model for Ancient Greek accents (DIA-05)
 
 `tools/diacritics/train/greek.py` trained 4.9M weights on Perseus without the

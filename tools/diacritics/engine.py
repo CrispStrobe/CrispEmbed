@@ -36,14 +36,19 @@ class Diacritizer:
         self.lib.crispembed_diacritizer_close(self.model)
         self.model = None
 
-    def restore(self, text: str, flags: int = 0) -> str:
+    def read(self, text: str, flags: int = 0):
+        """The marked text, and for each letter that was read its place there in UTF-8 and its probability."""
         data, result = text.encode(), Result()
         status = self.lib.crispembed_diacritizer_restore(self.model, data, len(data), flags, C.byref(result))
         if status:
             raise RuntimeError(f"diacritizer status {status}")
         out = C.string_at(result.text, result.text_length).decode()
+        letters = [(x.output_offset, x.probability) for x in result.letters[: result.letter_count]]
         self.lib.crispembed_diacritizer_result_free(C.byref(result))
-        return out
+        return out, letters
+
+    def restore(self, text: str, flags: int = 0) -> str:
+        return self.read(text, flags)[0]
 
     def scores(self, ids):
         """ids: numpy int32 of at most one window. Returns [characters, labels]."""
