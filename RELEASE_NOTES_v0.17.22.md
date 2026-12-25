@@ -46,13 +46,15 @@ C API, Python, Rust and Dart. The option `window` keeps long paragraphs right. L
 original Python code on 1,726 of 1,727 sentence pairs with awesome-align and on all 1,265 with
 SimAlign. See [the guide](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/word-alignment.md).
 
-## New: vowel points for Hebrew and Arabic
+## New: vowel points and accents for Hebrew, Arabic and Ancient Greek
 
-`--diacritize` adds vowel points and accents to Hebrew and Arabic text
+`--diacritize` adds vowel points and accents to Hebrew, Arabic and Ancient Greek text
 ([#347](https://github.com/CrispStrobe/CrispEmbed/pull/347)), also from C, Python, Rust and Dart. It
 runs Nakdimon 2.0.0 and Ichkil 0.3.0 with the same labels as the originals on 117,907 characters.
-Letters never change, and marks that are there stay. `--diacritize nakdimon` and
-`--diacritize ichkil` download them. See [the assessment](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/diacritics.md).
+Two models of our own are for the Hebrew of the Bible and the Mishnah, and for Ancient Greek, where
+every grave is written as an acute. `--diacritize nakdimon`, `ichkil`, `older-hebrew-points` and
+`ancient-greek-accents` download the models. Letters never change, and marks that are there stay.
+See [the assessment](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/diacritics.md).
 
 ## Embeddings and entities
 

@@ -762,6 +762,10 @@ static const ModelHash k_model_hashes[] = {
       "1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef" },
     { "https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",
       "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd" },
+    { "https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/f44e8a5d7c8bd292678ea368f148bf9b946cb379/older-hebrew-points-q8_0.gguf",
+      "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b" },
+    { "https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/9a29d948430c5230a50f5dfeb956c0ff7f11bdea/ancient-greek-accents-q8_0.gguf",
+      "35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad" },
     { nullptr, nullptr },
 };
 // clang-format on

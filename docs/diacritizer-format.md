@@ -21,7 +21,8 @@ python models/convert-diacritizer-to-gguf.py nakdimon Nakdimon.onnx hebrew.json 
 python models/convert-diacritizer-to-gguf.py ichkil model.onnx config.json ichkil.gguf --type q8_0
 ```
 
-The converted files are not published yet (lane DIA-03 in PLAN.md).
+Converted files are published, and `crispembed --diacritize` downloads them by name:
+`nakdimon`, `ichkil`, `older-hebrew-points` and `ancient-greek-accents`.
 
 ## What the engine does
 

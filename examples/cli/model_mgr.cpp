@@ -2470,6 +2470,16 @@ static const ModelEntry k_registry[] = {
     { "ichkil", "ichkil-q8_0.gguf",
       "https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",
       "Ichkil 0.3.0: vowel signs for Arabic (--diacritize)", "8 MB", "mit", "https://huggingface.co/ichkil/ichkil" },
+    { "older-hebrew-points", "older-hebrew-points-q8_0.gguf",
+      "https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/f44e8a5d7c8bd292678ea368f148bf9b946cb379/"
+      "older-hebrew-points-q8_0.gguf",
+      "Vowel points for the Hebrew of the Bible and the Mishnah (--diacritize)", "12 MB", "mit",
+      "https://huggingface.co/cstr/older-hebrew-points-GGUF" },
+    { "ancient-greek-accents", "ancient-greek-accents-q8_0.gguf",
+      "https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/9a29d948430c5230a50f5dfeb956c0ff7f11bdea/"
+      "ancient-greek-accents-q8_0.gguf",
+      "Accents and breathings for Ancient Greek, every grave as an acute (--diacritize)", "12 MB", "cc-by-sa-4.0",
+      "https://huggingface.co/cstr/ancient-greek-accents-GGUF" },
 
     { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr }
 };

@@ -49,6 +49,11 @@ right, against 90.4 and 91.4 % for lookups, and 96.9 % in CrispFolio together wi
 its texts, against 84.8 % ([record](tests/results/diacritics/greek-model-20261224.json)).
 The comparison with Stoicheia was left out: this tagger already beats the lookup.
 
+It and the model for older Hebrew (DIA-06) were published on 25 December as
+[cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF) and
+[cstr/older-hebrew-points-GGUF](https://huggingface.co/cstr/older-hebrew-points-GGUF), read
+back with the right hashes, and entered in the registry with their commits.
+
 ## 24 December 2026 — Nakdimon and Ichkil published for `--diacritize` (DIA-03)
 
 `diacritizer-publish.yml` converted Nakdimon 2.0.0 and Ichkil 0.3.0 from their pinned originals,

@@ -68,7 +68,8 @@ are right, and 72.0 % without a model. The model decides there where the texts a
 in doubt and it is surer than they are. That rule was chosen on the books for
 tuning (81.1 against 78.6 % if the model always decides), and the test books were
 scored once with it. `f16` and `q8_0` have the same share of words right as F32 to
-within 0.01 points. The model is not published yet.
+within 0.01 points. The model is
+[published](https://huggingface.co/cstr/older-hebrew-points-GGUF).
 
 **Mishnah.** 14,085 words of six tractates, one of each order, from the edition
 after the Kaufmann manuscript (Dan Be'eri; public domain, from Sefaria). The
@@ -121,7 +122,8 @@ epochs from Perseus without the authors for tuning and test
 ([record](../tests/results/diacritics/greek-model-20261224.json)). It gets 77.0 % of
 the words right that the lookup does not know. `q8_0` (12.3 MB) differs from F32 in
 352 of the 752,317 words and has the same share right. The panel has no punctuation,
-which the model knows from half of its training text.
+which the model knows from half of its training text. The model is
+[published](https://huggingface.co/cstr/ancient-greek-accents-GGUF).
 
 It writes a grave as an acute, since that depends only on what follows. CrispFolio
 puts the grave back, and lets the model decide words that its texts leave in doubt.
