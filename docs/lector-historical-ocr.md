@@ -122,6 +122,31 @@ This stages six explicit aliases named after the profile and precision, e.g.
 `lector-4b-v2-q4_k`. It rechecks immutable Hub sizes and LFS digests and preserves
 the existing pins. Consumer catalogs require an independently qualified runtime.
 
+## Published checkpoints
+
+Immutable files from [the publication run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51859321073)
+are available for [2B v1](https://huggingface.co/cstr/lector-2b-v1-GGUF/tree/56f7ad470f46edc6b16382bdd7317a7f28df2129)
+and [4B v2](https://huggingface.co/cstr/lector-4b-v2-GGUF/tree/581c2ec364a32b1a98cd2e459a415a77734e10cf).
+
+| Registry alias | Bytes | SHA-256 |
+|---|---:|---|
+| `lector-2b-v1-f16` | 4438235072 | `5337ce713a6cf7184218077889fccd10156531a834ddf654b862039bf76fe01b` |
+| `lector-2b-v1-q8_0` | 2389211104 | `d59474030c091dc5a51bf97a460f75041a99640d2aeaaf038a9cdc44dc43b1e7` |
+| `lector-2b-v1-q4_k` | 1448572896 | `cf7659c1689d3b7ccdf76ad8287c1969d046b851100d749466ec023950ebc5c6` |
+| `lector-4b-v2-f16` | 9091117408 | `f4fc2cf89720bf84de70df693401323c33e14e668d9cfa6905caf47fdd47af19` |
+| `lector-4b-v2-q8_0` | 4863799680 | `5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f` |
+| `lector-4b-v2-q4_k` | 2761404800 | `a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69` |
+
+Use an explicit alias with the gates shown above, for example
+
+```sh
+build/crispembed --ocr-pipeline page.png --ocr-engine lector --ocr-rec lector-4b-v2-q4_k
+build/crispembed --offline --ocr-pipeline page.png --ocr-engine lector --ocr-rec lector-4b-v2-q4_k
+```
+
+The first invocation can download several GB. The second requires the cached file.
+The digital text is a candidate reading. Check against the page before citing it.
+
 ## Verify the registered native CLI
 
 Keep each `page.png` next to the corresponding `verified.json`. The

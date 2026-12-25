@@ -1,4 +1,5 @@
 """Exercise registration before and after the six production aliases land."""
+import json
 import re
 from pathlib import Path
 import shutil
@@ -11,6 +12,22 @@ import register_lector as registry
 
 
 class Registry(unittest.TestCase):
+    def test_published_receipts_match_registry(self):
+        root = Path(__file__).parent / "results" / "lector"
+        reports = [json.loads((root / name / "verified.json").read_text())
+                   for name in registry.pub["SOURCES"]]
+        # Offline regression check. Publication and replay also query the live Hub.
+        trees = {(*r["destination"].split("/"), r["hub_revision"]): {
+            f["filename"]: (f["sha256"], f["bytes"]) for f in r["files"].values()
+        } for r in reports}
+        rows, pins = registry.entries(reports, lambda *args: trees[args])
+        self.assertEqual(registry.hashes.REGISTRY_CPP.read_text().count(rows), 1)
+        self.assertEqual(len(pins), 6)
+        header = registry.hashes.HEADER_OUT.read_text()
+        installed = dict(re.findall(r'\{ "([^"]+)",\s*"([0-9a-f]{64})" \}', header))
+        for url, digest in pins.items():
+            self.assertEqual(installed.get(url), digest, url)
+
     def test_six_entries(self):
         pub, hashes = registry.pub, registry.hashes
         receipts, trees = [], {}

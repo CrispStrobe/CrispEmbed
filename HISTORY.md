@@ -1,3 +1,16 @@
+## Lector F16, Q8_0 and Q4_K publication — 25 December 2026 UTC
+
+Both [publication jobs](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51859321073)
+passed anonymous, empty-cache SHA-256 readback for all six files and companion metadata.
+The [2B receipt](tests/results/lector/lector-2b-v1/verified.json) and
+[4B receipt](tests/results/lector/lector-4b-v2/verified.json) pin the source, converter
+commit, quantizer, fixture, Hub revisions, sizes and digests. Both quantized variants
+came from the same F16 per profile via crispembed-quantize. All six read
+“In principio erat Verbum.” through EOS. Registered the [six explicit aliases](docs/lector-historical-ocr.md#published-checkpoints)
+after a separate check against immutable Hub LFS metadata. The compiled C++ manager
+matched all six names, card URLs, licences and offline miss/hit paths with temporary
+cache placeholders. Full CLI replay and app runtime qualification are separate.
+
 ## Lector F16 smoke results and registration checks — 25 December 2026 UTC
 
 Both original [publication audit artifacts](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51841324709)

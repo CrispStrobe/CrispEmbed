@@ -2511,6 +2511,37 @@ static const ModelEntry k_registry[] = {
       "Ugarit: word alignment of Ancient Greek with many languages, Q4_K (--align)", "242 MB", "cc-by-4.0",
       "https://huggingface.co/UGARIT/grc-alignment" },
 
+    { "lector-2b-v1-f16", "lector-2b-v1-f16.gguf",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/"
+      "lector-2b-v1-f16.gguf",
+      "Lector 2B-V1 F16 Latin print (experimental, --ocr-engine lector)", "4.44 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF" },
+    { "lector-2b-v1-q8_0", "lector-2b-v1-q8_0.gguf",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/"
+      "lector-2b-v1-q8_0.gguf",
+      "Lector 2B-V1 Q8_0 Latin print (experimental, --ocr-engine lector)", "2.39 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF" },
+    { "lector-2b-v1-q4_k", "lector-2b-v1-q4_k.gguf",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/"
+      "lector-2b-v1-q4_k.gguf",
+      "Lector 2B-V1 Q4_K Latin print (experimental, --ocr-engine lector)", "1.45 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF" },
+    { "lector-4b-v2-f16", "lector-4b-v2-f16.gguf",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/"
+      "lector-4b-v2-f16.gguf",
+      "Lector 4B-V2 F16 Latin print (experimental, --ocr-engine lector)", "9.09 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF" },
+    { "lector-4b-v2-q8_0", "lector-4b-v2-q8_0.gguf",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/"
+      "lector-4b-v2-q8_0.gguf",
+      "Lector 4B-V2 Q8_0 Latin print (experimental, --ocr-engine lector)", "4.86 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF" },
+    { "lector-4b-v2-q4_k", "lector-4b-v2-q4_k.gguf",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/"
+      "lector-4b-v2-q4_k.gguf",
+      "Lector 4B-V2 Q4_K Latin print (experimental, --ocr-engine lector)", "2.76 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF" },
+
     { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr }
 };
 
