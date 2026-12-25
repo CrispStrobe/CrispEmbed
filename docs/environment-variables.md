@@ -722,6 +722,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_WARN_UNK` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` |  |
 | `CRISPEMBED_WASM_Q8_0_ROUND` | on | off | bool | default-off experimental / opt-in | `src/crispembed.cpp` | value-parsed opt-in is enabled. Settings belong to this backend/context; changing another context's environment cannot rewrite an existing plan. |
 | `CRISPEMBED_WORD_ALIGN` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` | CRISPEMBED_WORD_ALIGN=0 disables word alignment on every surface. |
+| `CRISPEMBED_WORD_ALIGN_SENTENCES` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` | CRISPEMBED_WORD_ALIGN_SENTENCES=0 finds sentences that belong together by the links between their words, window by window, not by comparing all. |
 | `CRISPEMBED_WORD_ALIGN_WINDOW` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/crispembed.cpp` | CRISPEMBED_WORD_ALIGN_WINDOW=0 always aligns texts as a whole, and drops what is too long for the encoder. |
 
 ### crispembed_diff

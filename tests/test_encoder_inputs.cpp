@@ -255,6 +255,21 @@ void long_text(crispembed_context * ctx) {
         check(diagonal(96, "long text") == 96, "all words of a long text, window " + std::to_string(window));
         check(diagonal(20, "short text") == 20, "all words of a short text, window " + std::to_string(window));
     }
+    // Sentences are matched by comparing all, or with the gate off by their links.
+    // The full stops are all alike, so only the words between them count.
+    std::vector<const char *> sentences = list;
+    for (size_t i = 5; i < sentences.size(); i += 6) sentences[i] = ".";
+    p.window = 32;
+    for (const char * gate : { "0", "1" }) {
+        set_env("CRISPEMBED_WORD_ALIGN_SENTENCES", gate);
+        const crispembed_word_link * links = nullptr;
+        const int n = crispembed_word_align(ctx, sentences.data(), 96, sentences.data(), 96, &p, &links);
+        int right = 0, wrong = 0;
+        for (int i = 0; i < n; ++i)
+            if (links[i].src % 6 != 5 && links[i].tgt % 6 != 5) (links[i].src == links[i].tgt ? right : wrong)++;
+        check(right == 80 && wrong == 0, std::string("words of 16 sentences, gate ") + gate + ": " +
+                                             std::to_string(right) + " right, " + std::to_string(wrong) + " wrong");
+    }
     p.window = 0;
     set_env("CRISPEMBED_WORD_ALIGN_WINDOW", "0");
     const int cut = diagonal(96, "gate off");

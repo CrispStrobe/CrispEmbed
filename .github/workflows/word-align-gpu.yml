@@ -1,0 +1,62 @@
+# Word alignment on Apple's GPU, compared with the CPU: links, error rate, time.
+# GitHub's macOS machines are virtual, so the times say little about a real Mac.
+name: Word alignment on a GPU
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - .github/workflows/word-align-gpu.yml
+      - tests/word_align_backends.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  metal:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      MODEL: https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/main
+      EXAMPLES: https://raw.githubusercontent.com/neulab/awesome-align/5f150d45bbe51e167daf0a84abebaeb07c3323d1/examples
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON
+          cmake --build build -j4 --target crispembed-cli
+
+      - name: Download the model and the sentence pairs
+        run: |
+          mkdir data && cd data
+          for f in awesome-align-co-q8_0.gguf awesome-align-co-q4_k.gguf; do
+            curl -sSfL --retry 3 -o "$f" "$MODEL/$f"
+          done
+          shasum -a 256 -c <<'SUMS'
+          865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109  awesome-align-co-q8_0.gguf
+          71c441b46fc8c52354f2d1a2f24e48867e39a781831ff73c14ed5b549a1dbad0  awesome-align-co-q4_k.gguf
+          SUMS
+          for f in enfr.src-tgt enfr.gold zhen.src-tgt zhen.gold; do
+            curl -sSfL --retry 3 -o "$f" "$EXAMPLES/$f"
+          done
+
+      - name: Compare
+        run: |
+          failed=0
+          for model in q8_0 q4_k; do
+            for pairs in enfr zhen; do
+              echo "== $model $pairs"
+              python3 tests/word_align_backends.py --cli build/crispembed --backend metal \
+                --model "data/awesome-align-co-$model.gguf" \
+                --pairs "data/$pairs.src-tgt" --gold "data/$pairs.gold" || failed=1
+            done
+          done
+          exit $failed

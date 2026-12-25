@@ -3880,6 +3880,50 @@ static bool encode_words(crispembed_context * ctx, const word_tokens & words, in
     return true;
 }
 
+// The hidden states of a text, encoded a few sentences at a time.
+struct sentence_states {
+    std::vector<int> words;  // first word of each sentence, and the number of words
+    std::vector<int> tokens; // the same in rows of `all`
+    word_hidden all;         // word_ids are not used
+};
+
+// The first word of each sentence, and the number of words. Very short ones, such
+// as abbreviations, belong to the next one, and at the end to the one before.
+static std::vector<int> sentence_starts(const std::vector<char> & ends) {
+    constexpr int min_words = 3;
+    const int n = (int)ends.size();
+    std::vector<int> out = { 0 };
+    for (int w = 1; w <= n; w++)
+        if (ends[w - 1] && w - out.back() >= min_words && (w == n || !ends[w])) out.push_back(w);
+    if (out.back() < n) {
+        if (n - out.back() < min_words && out.size() > 1) out.pop_back();
+        out.push_back(n);
+    }
+    return out;
+}
+
+static bool encode_sentences(crispembed_context * ctx, const word_tokens & words, int size, int layer,
+                             sentence_states & out) {
+    const int n = (int)out.words.size() - 1;
+    out.tokens = { 0 };
+    for (int i = 0; i < n;) {
+        // As many as fit, for context.
+        int last = i + 1;
+        const int begin = words.start[out.words[i]];
+        while (last < n && words.start[out.words[last + 1]] - begin <= std::min(size, words.budget)) last++;
+        word_hidden part;
+        if (!encode_words(ctx, words, out.words[i], out.words[last], layer, part)) return false;
+        const int before = (int)out.all.word_ids.size();
+        for (int first = out.words[i]; i < last; i++) {
+            const auto end = std::lower_bound(part.word_ids.begin(), part.word_ids.end(), out.words[i + 1] - first);
+            out.tokens.push_back(before + (int)(end - part.word_ids.begin()));
+        }
+        out.all.word_ids.insert(out.all.word_ids.end(), part.word_ids.begin(), part.word_ids.end());
+        out.all.hidden.insert(out.all.hidden.end(), part.hidden.begin(), part.hidden.end());
+    }
+    return true;
+}
+
 static void warn_dropped_subwords(const word_tokens & words) {
     const int dropped = (int)words.ids.size() - words.budget;
     if (dropped > 0)
@@ -3985,48 +4029,97 @@ extern "C" int crispembed_word_align(crispembed_context * ctx, const char * cons
             const std::vector<char> tgt_ends = word_align::sentence_ends(tgt_words, n_tgt);
             const int longest = std::max(src.budget, tgt.budget);
             const int first_size = std::min(p.window > 0 ? p.window : 128, longest);
-            for (int s0 = 0, t0 = 0, size = first_size; s0 < n_src && t0 < n_tgt;) {
-                const int s1 = src.window_end(s0, size), t1 = tgt.window_end(t0, size);
-                const bool last = s1 == n_src && t1 == n_tgt;
-                if (!align(s0, s1, t0, t1, found)) {
-                    ctx->last_word_links.clear();
-                    return -1;
-                }
-                auto cuts = word_align::sentence_cuts(found, { src_ends.begin() + s0, src_ends.begin() + s1 },
-                                                      { tgt_ends.begin() + t0, tgt_ends.begin() + t1 });
-                if (last) {
-                    if (cuts.empty()) {
-                        keep(found, s0, t0);
-                        break;
+            // Divide the words [s0, s_end) and [t0, t_end) where the links of a first
+            // pass over windows allow it, and align the parts.
+            const auto align_by_links = [&](int s0, int s_end, int t0, int t_end) {
+                for (int size = first_size; s0 < s_end && t0 < t_end;) {
+                    const int s1 = std::min(src.window_end(s0, size), s_end);
+                    const int t1 = std::min(tgt.window_end(t0, size), t_end);
+                    const bool last = s1 == s_end && t1 == t_end;
+                    if (!align(s0, s1, t0, t1, found)) return false;
+                    auto cuts = word_align::sentence_cuts(found, { src_ends.begin() + s0, src_ends.begin() + s1 },
+                                                          { tgt_ends.begin() + t0, tgt_ends.begin() + t1 });
+                    if (last) {
+                        if (cuts.empty()) {
+                            keep(found, s0, t0);
+                            break;
+                        }
+                        if (cuts.back().src < s1 - s0 && cuts.back().tgt < t1 - t0)
+                            cuts.push_back({ s1 - s0, t1 - t0 });
+                    } else if (cuts.empty()) {
+                        // A long sentence, or text without a counterpart on one side: look
+                        // further, but not far if there are no sentence ends to find.
+                        const bool ends = std::count(src_ends.begin() + s0, src_ends.begin() + s1, 1) > 0 &&
+                                          std::count(tgt_ends.begin() + t0, tgt_ends.begin() + t1, 1) > 0;
+                        const int limit = std::min(ends ? 4 * first_size : 2 * first_size, longest);
+                        if (size < limit) {
+                            size *= 2;
+                            continue;
+                        }
+                        cuts.push_back(word_align::any_cut(found, s1 - s0, t1 - t0, s_end - s1, t_end - t1));
                     }
-                    if (cuts.back().src < s1 - s0 && cuts.back().tgt < t1 - t0) cuts.push_back({ s1 - s0, t1 - t0 });
-                } else if (cuts.empty()) {
-                    // A long sentence, or text without a counterpart on one side: look
-                    // further, but not far if there are no sentence ends to find.
-                    const bool ends = std::count(src_ends.begin() + s0, src_ends.begin() + s1, 1) > 0 &&
-                                      std::count(tgt_ends.begin() + t0, tgt_ends.begin() + t1, 1) > 0;
-                    const int limit = std::min(ends ? 4 * first_size : 2 * first_size, longest);
-                    if (size < limit) {
-                        size *= 2;
-                        continue;
+                    // Once more without the words around, which only distract.
+                    word_align::cut from;
+                    const bool whole = cuts[0].src == s1 - s0 && cuts[0].tgt == t1 - t0;
+                    for (const auto & to : cuts) {
+                        if (!whole && !align(s0 + from.src, s0 + to.src, t0 + from.tgt, t0 + to.tgt, found))
+                            return false;
+                        keep(found, s0 + from.src, t0 + from.tgt);
+                        from = to;
                     }
-                    cuts.push_back(word_align::any_cut(found, s1 - s0, t1 - t0, n_src - s1, n_tgt - t1));
+                    if (last) break;
+                    s0 += from.src;
+                    t0 += from.tgt;
+                    size = first_size;
                 }
-                // Once more without the words around, which only distract.
+                return true;
+            };
+            const auto align_part = [&](int s0, int s1, int t0, int t1) {
+                const int size = std::max(src.start[s1] - src.start[s0], tgt.start[t1] - tgt.start[t0]);
+                if (size > std::min({ 2 * first_size, src.budget, tgt.budget })) return align_by_links(s0, s1, t0, t1);
+                if (!align(s0, s1, t0, t1, found)) return false;
+                keep(found, s0, t0);
+                return true;
+            };
+
+            sentence_states a, b;
+            // CRISPEMBED_WORD_ALIGN_SENTENCES=0 finds sentences that belong together by
+            // the links between their words, window by window, not by comparing all.
+            const bool by_sentences = !core_env::explicitly_off("CRISPEMBED_WORD_ALIGN_SENTENCES");
+            if (by_sentences) {
+                a.words = sentence_starts(src_ends);
+                b.words = sentence_starts(tgt_ends);
+            }
+            // Few ends in a long text are abbreviations in one without punctuation.
+            const auto divided = [](const sentence_states & x, const word_tokens & words) {
+                const size_t n = x.words.size() < 2 ? 0 : x.words.size() - 1;
+                return n >= 2 && words.ids.size() <= 80 * n;
+            };
+            bool ok = true;
+            if (divided(a, src) && divided(b, tgt)) {
+                ok = encode_sentences(ctx, src, first_size, layer, a) &&
+                     encode_sentences(ctx, tgt, first_size, layer, b);
                 word_align::cut from;
-                const bool whole = cuts[0].src == s1 - s0 && cuts[0].tgt == t1 - t0;
-                for (const auto & to : cuts) {
-                    if (!whole && !align(s0 + from.src, s0 + to.src, t0 + from.tgt, t0 + to.tgt, found)) {
-                        ctx->last_word_links.clear();
-                        return -1;
+                const auto next = [&](int s1, int t1) {
+                    // Sentences without a clear partner on both sides, if any.
+                    if (ok && s1 > from.src && t1 > from.tgt)
+                        ok = align_part(a.words[from.src], a.words[s1], b.words[from.tgt], b.words[t1]);
+                    from = { s1, t1 };
+                };
+                if (ok) {
+                    for (const auto & k :
+                         word_align::match_sentences(a.all.view(dim), a.tokens, b.all.view(dim), b.tokens)) {
+                        next(k.from.src, k.from.tgt);
+                        next(k.to.src, k.to.tgt);
                     }
-                    keep(found, s0 + from.src, t0 + from.tgt);
-                    from = to;
+                    next((int)a.words.size() - 1, (int)b.words.size() - 1);
                 }
-                if (last) break;
-                s0 += from.src;
-                t0 += from.tgt;
-                size = first_size;
+            } else {
+                ok = align_by_links(0, n_src, 0, n_tgt);
+            }
+            if (!ok) {
+                ctx->last_word_links.clear();
+                return -1;
             }
         }
     } catch (const std::bad_alloc &) {

@@ -19,7 +19,15 @@ crispembed -m awesome-align-co-q8_0.gguf \
 
 ## Getting a model
 
-No converted file is published yet. Convert one from Hugging Face:
+Converted files are on Hugging Face:
+
+| Repository | For |
+|---|---|
+| [cstr/awesome-align-co-GGUF](https://huggingface.co/cstr/awesome-align-co-GGUF) | German, French, Romanian and Chinese with English |
+| [cstr/philberta-word-alignment-GGUF](https://huggingface.co/cstr/philberta-word-alignment-GGUF) | Ancient Greek with English and Latin |
+| [cstr/ugarit-grc-alignment-GGUF](https://huggingface.co/cstr/ugarit-grc-alignment-GGUF) | Ancient Greek with many languages |
+
+To convert one yourself:
 
 ```bash
 python models/convert-bert-to-gguf.py --model aneuraz/awesome-align-with-co \
@@ -81,39 +89,60 @@ paragraphs, set `window` to 128.
 
 ### Paragraphs
 
-With `window` set, sentence ends that belong together are looked for in windows
-of that many subwords, and each part between them is aligned alone. The number of
-sentences may differ between the two sides. A text without `.`, `!`, `?` or
-similar marks is divided where few links cross.
+With `window` set, both texts are cut into sentences, and each sentence is compared
+with all sentences of the other text by the vectors of its subwords. Sentences that
+belong together are then aligned alone. One sentence may correspond to up to three,
+and a sentence without a counterpart gets no links. A part that is still longer than
+two windows, or a text without `.`, `!`, `?` or similar marks, is divided where few
+links cross, looking at windows of that many subwords.
 
 Without `window`, texts are aligned as a whole like in the original projects. Only
 texts beyond the encoder's limit (510 subwords per side for mBERT and XLM-R) are
 divided anyway. `CRISPEMBED_WORD_ALIGN_WINDOW=0` turns every division off; words
 beyond the limit then get no links, and a warning goes to stderr.
 
-Alignment error rate on joined sentence pairs, lower is better. "Whole" is
-`CRISPEMBED_WORD_ALIGN_WINDOW=0`, so the 500 to 750-word texts are also cut off:
+Alignment error rate with `window` 128, lower is better. Each row is ten texts of
+20 joined sentence pairs, about 300 to 500 words. "By links" is the older method,
+which looks for sentence ends in the links between words and is still there with
+`CRISPEMBED_WORD_ALIGN_SENTENCES=0`:
 
-| Model | Text | Sentence by sentence | Whole | `window` 128 |
+| Model | Text | Sentence by sentence | By links | Default |
 |---|---|---|---|---|
-| awesome-align Q8_0 | fr-en, 61 words | 4.0 | 4.6 | 4.0 |
-| | fr-en, 152 words | 4.0 | 7.6 | 4.0 |
-| | fr-en, 610 words | 4.0 | 50.9 | 4.0 |
-| | same, every seventh sentence not translated | 4.5 | 29.2 | 6.4 |
-| | same as 610 words, without `.` `!` `?` | 4.7 | 47.0 | 10.1 |
-| | ro-en, 663 words | 18.6 | 63.3 | 22.2 |
-| | zh-en, 761 words | 13.0 | 53.7 | 13.0 |
-| | ja-en, 502 words | 36.4 | 67.8 | 36.7 |
-| SimAlign, multilingual MiniLM | fr-en, 64 words | 11.7 | 11.4 | 12.2 |
-| | fr-en, 163 words | 11.6 | 31.8 | 13.4 |
-| | fr-en, 660 words | 13.1 | 65.9 | 13.8 |
-| | same, without `.` `!` `?` | 12.1 | 66.8 | 34.0 |
-| | zh-en, 746 words | 29.4 | 79.8 | 64.5 |
+| awesome-align Q8_0 | fr-en | 3.5 | 5.5 | 4.3 |
+| | fr-en, every seventh sentence not translated | 3.5 | 6.1 | 5.1 |
+| | fr-en, every seventh sentence added | 3.5 | 18.2 | 4.4 |
+| | ro-en | 23.4 | 27.6 | 23.5 |
+| | ro-en, not translated | 23.5 | 42.7 | 24.4 |
+| | ro-en, added | 23.5 | 26.4 | 23.6 |
+| | zh-en | 13.3 | 13.4 | 14.3 |
+| | zh-en, not translated | 13.6 | 17.5 | 15.5 |
+| | zh-en, added | 13.6 | 17.3 | 15.0 |
+| | ja-en | 38.1 | 38.8 | 40.7 |
+| | ja-en, not translated | 39.1 | 43.9 | 42.3 |
+| | ja-en, added | 39.1 | 43.9 | 42.0 |
+| SimAlign, multilingual MiniLM | fr-en | 11.6 | 15.6 | 12.6 |
+| | fr-en, not translated | 11.5 | 14.9 | 12.5 |
+| | fr-en, added | 11.5 | 34.9 | 12.5 |
+| | ro-en | 30.0 | 34.7 | 30.0 |
+| | ro-en, not translated | 30.1 | 57.0 | 31.0 |
+| | ro-en, added | 30.1 | 46.9 | 30.7 |
+| | zh-en | 30.1 | 46.3 | 30.9 |
+| | zh-en, not translated | 30.0 | 65.9 | 31.7 |
+| | zh-en, added | 30.0 | 41.8 | 31.4 |
+| | ja-en | 60.7 | 82.6 | 74.2 |
+| | ja-en, not translated | 61.7 | 84.3 | 75.9 |
+| | ja-en, added | 61.7 | 82.4 | 73.4 |
 
-These are small samples, 20 to 80 sentence pairs per row. A model that is weak on
-a language pair also finds the sentence ends less often, as the last row shows.
-Dividing takes two to seven times as long, because most words go through the
-encoder at least twice.
+The default is a little worse for awesome-align on complete zh-en and ja-en texts,
+and better in all other rows. MiniLM is too weak for ja-en either way. The penalties
+of the method were chosen on the first five texts of each language; on the other
+five it gains as much. Without any `.`, `!` or `?` both methods are the same, and
+further from sentence by sentence: 8.8 against 4.1 for awesome-align on fr-en (four
+texts), 41.1 against 30.2 for MiniLM on zh-en.
+
+Aligned as a whole, texts of this length are of little use: 50.9 for awesome-align
+on a fr-en text of 610 words. The default takes 10 to 40 % less time than the older
+method, but the words still go through the encoder twice.
 
 ## Interfaces
 

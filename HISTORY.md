@@ -1,3 +1,18 @@
+## Word alignment of long texts: sentences compared directly — 25 December 2026
+
+The `window` option looked for sentence ends in the links between words, which
+failed where a model links words poorly or a text has sentences the other lacks. It
+now compares the subword vectors of all sentences and finds the best order-preserving
+assignment. Alignment error rate on ten texts of 300 to 500 words each: multilingual
+MiniLM on zh-en 46.3 before, 30.9 now, 30.1 sentence by sentence; with every seventh
+sentence untranslated 65.9 before, 31.7 now. awesome-align Q8_0 on ro-en 27.6 before,
+23.5 now. Slightly worse are awesome-align on zh-en (13.4, now 14.3) and ja-en (38.8,
+now 40.7). Time falls by about a fifth.
+[All rows](docs/word-alignment.md#paragraphs).
+
+`CRISPEMBED_WORD_ALIGN_SENTENCES=0` brings the older method back. Texts without
+sentence ends still use it. The original projects' output is not affected.
+
 ## Medieval manuscript HTR — 25 December 2026
 
 - **HTR-01 (`kraken-ppocrv6-{tiny,small,medium}`, Apache-2.0):** Extended

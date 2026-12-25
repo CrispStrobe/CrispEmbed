@@ -48,6 +48,33 @@ static std::string show(const std::vector<cut> & cuts) {
     return out;
 }
 
+// Matches texts whose tokens are given as one letter each: equal letters have
+// equal vectors, all others are orthogonal.
+static std::string match(const std::vector<std::string> & src, const std::vector<std::string> & tgt,
+                         int longest = 2048) {
+    constexpr int dim = 128;
+    const auto states = [](const std::vector<std::string> & text, std::vector<float> & hidden, std::vector<int> & at) {
+        at = { 0 };
+        for (const std::string & one : text) {
+            for (char c : one) {
+                hidden.resize(hidden.size() + dim, 0.0f);
+                hidden[hidden.size() - dim + (unsigned char)c] = 2.0f; // the length must not matter
+            }
+            at.push_back((int)(hidden.size() / dim));
+        }
+    };
+    std::vector<float> a, b;
+    std::vector<int> a_at, b_at;
+    states(src, a, a_at);
+    states(tgt, b, b_at);
+    std::string out;
+    for (const block & k : match_sentences({ a.data(), a_at.back(), dim, nullptr }, a_at,
+                                           { b.data(), b_at.back(), dim, nullptr }, b_at, longest))
+        out += std::to_string(k.from.src) + "-" + std::to_string(k.to.src) + "/" + std::to_string(k.from.tgt) + "-" +
+               std::to_string(k.to.tgt) + " ";
+    return out;
+}
+
 static int check_division(int & checks) {
     int failures = 0;
     const auto same = [&](const std::string & got, const std::string & want, const char * what) {
@@ -80,6 +107,22 @@ static int check_division(int & checks) {
     same(show({ any_cut({}, 30, 30, 30, 90) }), "15/30 ", "in proportion, long target");
     same(show({ any_cut({}, 30, 30, 90, 30) }), "30/15 ", "in proportion, long source");
     same(show({ any_cut({}, 1, 30, 5000, 0) }), "1/1 ", "always goes on");
+
+    same(match({ "abcd", "efgh", "ijkl" }, { "badc", "fehg", "lkji" }), "0-1/0-1 1-2/1-2 2-3/2-3 ", "same sentences");
+    same(match({ "abcd", "efghijkl", "mnop" }, { "abcd", "efgh", "ijkl", "mnop" }), "0-1/0-1 1-2/1-3 2-3/3-4 ",
+         "one sentence translated as two");
+    same(match({ "abcd", "efgh", "ijkl", "mnop" }, { "abcd", "ijkl", "mnop" }), "0-1/0-1 2-3/1-2 3-4/2-3 ",
+         "a sentence that was not translated");
+    same(match({ "abcd", "mnop" }, { "abcd", "qrstuvwx", "mnop" }), "0-1/0-1 1-2/2-3 ", "an added sentence");
+    same(match({ "abcd", "", "mnop" }, { "abcd", "mnop" }), "0-1/0-1 2-3/1-2 ", "a sentence without tokens");
+    same(match({ "abcd" }, {}), "", "no target");
+    const std::vector<std::string> many = { "abcd", "efgh", "ijkl", "mnop", "qrst", "uvwx", "ABCD", "EFGH" };
+    const std::string pairs = match(many, many);
+    same(pairs, "0-1/0-1 1-2/1-2 2-3/2-3 3-4/3-4 4-5/4-5 5-6/5-6 6-7/6-7 7-8/7-8 ", "many sentences");
+    same(match(many, many, 16), pairs, "in stretches of four sentences");
+    same(match(many, many, 1), pairs, "sentences longer than a stretch");
+    same(match({ "abcd", "efgh", "ijkl" }, { "abcd", "....", ",,,,", "::::", ";;;;", "efgh", "ijkl" }, 16), "0-1/0-1 ",
+         "partners behind the next stretch");
     return failures;
 }
 
