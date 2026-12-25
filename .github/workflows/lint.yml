@@ -55,28 +55,27 @@ jobs:
   clang-format:
     if: github.event.pull_request.draft != true
     name: clang-format (style)
-    # Run on macOS, NOT ubuntu. clang-format's line-wrapping for a few long
-    # lines in examples/server/server.cpp differs between the LINUX and macOS
-    # builds of the SAME version (18.1.8) — pinning the patch level (tried apt
-    # 18.1.3 and pip 18.1.8) does not close it. This project's dev environment
-    # is macOS (`brew install llvm@18` per the dev guide), so the tree is
-    # macOS-formatted; matching the runner to the dev platform is the only way
-    # CI and `tools/format.sh` agree exactly. The job is tiny (checkout + pip +
-    # check), so the macOS-runner cost is negligible.
-    runs-on: macos-latest
+    # On Linux, because Mac runners are the scarcest ones in the shared pool and
+    # this job waited over an hour for one. The Linux and macOS builds of 18.1.8
+    # once wrapped a few long lines in examples/server/server.cpp differently;
+    # since December 2026 the whole tree passes with both. If that comes back,
+    # reword the line so that both builds agree instead of moving this job.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         # No submodules: the format scope never touches ggml/, so skip the
         # (slow) recursive checkout.
 
-      - name: Install clang-format 18.1.8 (pinned, macOS wheel)
-        # The macOS clang-format wheel matches `brew install llvm@18` (18.1.8),
-        # which is what format.sh uses locally — verified identical output.
+      - name: Install clang-format 18.1.8 (pinned)
+        # Linked under the name tools/format.sh looks for first, so that a
+        # clang-format-18 of the runner image is not used instead.
         run: |
-          python3 -m pip install --quiet --user --break-system-packages 'clang-format==18.1.8'
-          CF_BIN="$(python3 -m site --user-base)/bin"
-          echo "$CF_BIN" >> "$GITHUB_PATH"   # for the next step
-          "$CF_BIN/clang-format" --version    # $GITHUB_PATH isn't live in THIS step
+          python3 -m venv "$RUNNER_TEMP/clang-format"
+          "$RUNNER_TEMP/clang-format/bin/pip" install --quiet 'clang-format==18.1.8'
+          mkdir -p "$RUNNER_TEMP/bin"
+          ln -s "$RUNNER_TEMP/clang-format/bin/clang-format" "$RUNNER_TEMP/bin/clang-format-18"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/clang-format-18" --version
 
       - name: Check formatting (tools/format.sh --check)
         # Single source of truth for scope + version pinning. Exits non-zero and
