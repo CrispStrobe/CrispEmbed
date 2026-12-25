@@ -562,7 +562,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-590 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+596 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -976,6 +976,13 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_KIE_PIPELINE_BENCH` | on | off | bool | debug | `src/kie_pipeline.cpp` |  |
 
+### kraken_blla
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_BLLA_MAX_HEIGHT` | value | unset | int | tuning / config | `src/kraken_blla.cpp` |  |
+| `CRISPEMBED_KRAKEN_BLLA` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/kraken_blla.cpp` |  |
+
 ### latent_inpaint
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
@@ -1235,7 +1242,9 @@ operator candidate has no decoded-quality or release qualification.
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_MATH_OCR_BENCH` | on | off | bool | debug | `src/math_ocr.cpp` |  |
+| `CRISPEMBED_TROCR_BYTE_LEVEL_BPE` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/math_ocr.cpp` |  |
 | `CRISPEMBED_TROCR_PILLOW` | on | off | bool | default-off experimental / opt-in | `src/math_ocr.cpp` |  |
+| `CRISPEMBED_TROCR_RGB` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/math_ocr.cpp` |  |
 
 ### migan
 
@@ -1544,6 +1553,8 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_PPOCRV6_GRAPH_DEQUANT` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_F16` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_STOP` | value | unset | string | tuning / config | `src/ppocrv6_ocr.cpp` | graph after the backbone so [ppocrv6-graph-bench] attributes compute to backbone vs neck/decoder/head. CRISPEMBED_PPOCRV6_GRAPH_STOP=backbone. |
+| `CRISPEMBED_PPOCRV6_KRAKEN` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ppocrv6_ocr.cpp` |  |
+| `CRISPEMBED_PPOCRV6_KRAKEN_PAD_X` | value | unset | int | tuning / config | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_NO_BATCH_GRAPH` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_NO_GRAPH` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_RGB` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` | explicit diagnostic switch so the two source formats can be compared without rebuilding the runtime. |

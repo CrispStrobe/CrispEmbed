@@ -128,7 +128,11 @@ struct math_ocr_context {
     std::vector<float> char_confidences; // per-token softmax probabilities
 
     bool scale_embedding = true; // TrOCR: scale tok embed by sqrt(d_model)
-    bool ffn_gelu = false;       // decoder FFN activation: false=ReLU (pix2tex), true=GELU (TexTeller)
+    bool ffn_gelu = false;       // decoder FFN activation: false=ReLU (pix2tex), true=GELU (TexTeller/medieval TrOCR)
+    bool byte_level_bpe = false; // RoBERTa/GPT-2 ByteLevel BPE UTF-8 detokenizer (trocr.byte_level_bpe / gpt2)
+    bool rgb_input = false;      // ViTImageProcessor 3-channel RGB + PIL bicubic resize (encoder.rgb_input)
+    float enc_ln_eps = 1e-6f;    // encoder LayerNorm epsilon (1e-12 for ViT, 1e-6 legacy default)
+    float dec_ln_eps = 1e-6f;    // decoder LayerNorm epsilon (1e-5 for HF TrOCRDecoder, 1e-6 legacy default)
 
     // Cached encoder output + cross-attention K/V (precomputed once)
     std::vector<float> enc_out;
@@ -301,9 +305,9 @@ static ggml_tensor * ensure_f32(ggml_context * g, ggml_tensor * t) {
     return ggml_cast(g, t, GGML_TYPE_F32);
 }
 
-static ggml_tensor * g_ln(ggml_context * g, ggml_tensor * x, ggml_tensor * w, ggml_tensor * b) {
+static ggml_tensor * g_ln(ggml_context * g, ggml_tensor * x, ggml_tensor * w, ggml_tensor * b, float eps = 1e-6f) {
     if (!w) return x;
-    x = ggml_norm(g, x, 1e-6f);
+    x = ggml_norm(g, x, eps);
     x = ggml_mul(g, x, ensure_f32(g, w));
     if (b) x = ggml_add(g, x, ensure_f32(g, b));
     return x;
@@ -382,7 +386,7 @@ static ggml_cgraph * build_encoder_graph_batch(math_ocr_context * ctx, ggml_cont
         if (!L.q_w) continue;
 
         ggml_tensor * residual = cur;
-        cur = g_ln(g, cur, L.ln1_w, L.ln1_b);
+        cur = g_ln(g, cur, L.ln1_w, L.ln1_b, ctx->enc_ln_eps);
 
         ggml_tensor * Q = g_linear(g, cur, L.q_w, L.q_b);
         ggml_tensor * K = g_linear(g, cur, L.k_w, L.k_b);
@@ -392,14 +396,14 @@ static ggml_cgraph * build_encoder_graph_batch(math_ocr_context * ctx, ggml_cont
         cur = ggml_add(g, residual, attn);
 
         residual = cur;
-        cur = g_ln(g, cur, L.ln2_w, L.ln2_b);
+        cur = g_ln(g, cur, L.ln2_w, L.ln2_b, ctx->enc_ln_eps);
         ggml_tensor * up = g_linear(g, cur, L.ff_up_w, L.ff_up_b);
         up = ggml_gelu_erf(g, up); // DeiT encoder: exact GELU (hidden_act="gelu")
         cur = g_linear(g, up, L.ff_down_w, L.ff_down_b);
         cur = ggml_add(g, residual, cur);
     }
 
-    if (ctx->enc_ln_w) cur = g_ln(g, cur, ctx->enc_ln_w, ctx->enc_ln_b);
+    if (ctx->enc_ln_w) cur = g_ln(g, cur, ctx->enc_ln_w, ctx->enc_ln_b, ctx->enc_ln_eps);
 
     ggml_set_name(cur, "enc_batch_output");
     ggml_set_output(cur);
@@ -471,7 +475,7 @@ static ggml_cgraph * build_encoder_graph(math_ocr_context * ctx, ggml_context * 
         ggml_tensor * residual = cur;
 
         // Pre-LN
-        cur = g_ln(g, cur, L.ln1_w, L.ln1_b);
+        cur = g_ln(g, cur, L.ln1_w, L.ln1_b, ctx->enc_ln_eps);
 
         // Self-attention
         if (il == 0 && L.q_w) {
@@ -487,7 +491,7 @@ static ggml_cgraph * build_encoder_graph(math_ocr_context * ctx, ggml_context * 
 
         // Post-LN + FFN
         residual = cur;
-        cur = g_ln(g, cur, L.ln2_w, L.ln2_b);
+        cur = g_ln(g, cur, L.ln2_w, L.ln2_b, ctx->enc_ln_eps);
         ggml_tensor * up = g_linear(g, cur, L.ff_up_w, L.ff_up_b);
         up = ggml_gelu_erf(g, up); // DeiT uses exact GELU (hidden_act="gelu"), not the tanh approx
         cur = g_linear(g, up, L.ff_down_w, L.ff_down_b);
@@ -502,7 +506,7 @@ static ggml_cgraph * build_encoder_graph(math_ocr_context * ctx, ggml_context * 
     }
 
     // Final LN
-    if (ctx->enc_ln_w) cur = g_ln(g, cur, ctx->enc_ln_w, ctx->enc_ln_b);
+    if (ctx->enc_ln_w) cur = g_ln(g, cur, ctx->enc_ln_w, ctx->enc_ln_b, ctx->enc_ln_eps);
 
     ggml_set_name(cur, "enc_output");
     ggml_set_output(cur);
@@ -748,7 +752,7 @@ static const float * cached_f32(math_ocr_context * ctx, const ggml_tensor * t) {
 }
 
 static void layernorm_cpu(math_ocr_context * ctx, const float * x, float * y, int D, const ggml_tensor * w,
-                          const ggml_tensor * b) {
+                          const ggml_tensor * b, float eps = 1e-6f) {
     if (!w || !b) {
         if (x != y) memcpy(y, x, D * sizeof(float));
         return;
@@ -762,7 +766,7 @@ static void layernorm_cpu(math_ocr_context * ctx, const float * x, float * y, in
         float d = x[i] - mean;
         var += d * d;
     }
-    float inv = 1.0f / sqrtf(var / D + 1e-6f);
+    float inv = 1.0f / sqrtf(var / D + eps);
     for (int i = 0; i < D; i++) y[i] = (x[i] - mean) * inv * W[i] + B[i];
 }
 
@@ -911,7 +915,7 @@ static std::vector<float> decoder_step_scalar(math_ocr_context * ctx, int tok, i
         if (pos < hp.max_seq_len)
             for (int i = 0; i < D && pos * D + i < (int)pe.size(); i++) ds.x[i] += pe[pos * D + i];
     }
-    layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, ctx->dec_embed_ln_w, ctx->dec_embed_ln_b);
+    layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, ctx->dec_embed_ln_w, ctx->dec_embed_ln_b, ctx->dec_ln_eps);
     if (step == 0) {
         fprintf(stderr, "math_ocr: dec embed+pos+ln x[:5]=[%.4f %.4f %.4f %.4f %.4f]\n", ds.x[0], ds.x[1], ds.x[2],
                 ds.x[3], ds.x[4]);
@@ -932,7 +936,7 @@ static std::vector<float> decoder_step_scalar(math_ocr_context * ctx, int tok, i
                ds.scores.data());
         linear_cpu(ctx, ds.sa.data(), ds.sa_proj.data(), D, D, l.self_out_w, l.self_out_b);
         for (int i = 0; i < D; i++) ds.x[i] += ds.sa_proj[i];
-        layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, l.self_ln_w, l.self_ln_b);
+        layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, l.self_ln_w, l.self_ln_b, ctx->dec_ln_eps);
 
         // Cross-attention
         if (l.cross_q_w && !ctx->enc_out.empty()) {
@@ -945,7 +949,7 @@ static std::vector<float> decoder_step_scalar(math_ocr_context * ctx, int tok, i
             mha_1q(ds.cq.data(), ck, cv, ds.ca.data(), n_enc, D, hp.dec_heads, ds.scores.data());
             linear_cpu(ctx, ds.ca.data(), ds.ca_proj.data(), D, D, l.cross_out_w, l.cross_out_b);
             for (int i = 0; i < D; i++) ds.x[i] += ds.ca_proj[i];
-            layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, l.cross_ln_w, l.cross_ln_b);
+            layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, l.cross_ln_w, l.cross_ln_b, ctx->dec_ln_eps);
         }
 
         // FFN
@@ -961,7 +965,7 @@ static std::vector<float> decoder_step_scalar(math_ocr_context * ctx, int tok, i
                 for (int i = 0; i < FF; i++) ds.inter[i] = ds.inter[i] > 0 ? ds.inter[i] : 0;
             linear_cpu(ctx, ds.inter.data(), ds.ffn.data(), FF, D, l.ff_down_w, l.ff_down_b);
             for (int i = 0; i < D; i++) ds.x[i] += ds.ffn[i];
-            layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, l.ff_ln_w, l.ff_ln_b);
+            layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, l.ff_ln_w, l.ff_ln_b, ctx->dec_ln_eps);
         }
         if (step == 0 && li < 3) {
             fprintf(stderr, "math_ocr: dec L%d end x[:5]=[%.4f %.4f %.4f %.4f %.4f]\n", li, ds.x[0], ds.x[1], ds.x[2],
@@ -969,7 +973,7 @@ static std::vector<float> decoder_step_scalar(math_ocr_context * ctx, int tok, i
         }
     }
 
-    layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, ctx->dec_final_ln_w, ctx->dec_final_ln_b);
+    layernorm_cpu(ctx, ds.x.data(), ds.x.data(), D, ctx->dec_final_ln_w, ctx->dec_final_ln_b, ctx->dec_ln_eps);
     if (step == 0) {
         fprintf(stderr, "math_ocr: dec final x[:5]=[%.4f %.4f %.4f %.4f %.4f]\n", ds.x[0], ds.x[1], ds.x[2], ds.x[3],
                 ds.x[4]);
@@ -1146,7 +1150,7 @@ static ggml_cgraph * build_decoder_step_graph(math_ocr_context * ctx, ggml_conte
         sa = g_linear(g, sa, l.self_out_w, l.self_out_b);
 
         cur = ggml_add(g, residual, sa);
-        cur = g_ln(g, cur, l.self_ln_w, l.self_ln_b);
+        cur = g_ln(g, cur, l.self_ln_w, l.self_ln_b, ctx->dec_ln_eps);
 
         // ---- Cross-attention (from persistent device cache) ----
         if (l.cross_q_w) {
@@ -1160,7 +1164,7 @@ static ggml_cgraph * build_decoder_step_graph(math_ocr_context * ctx, ggml_conte
             ca = g_linear(g, ca, l.cross_out_w, l.cross_out_b);
 
             cur = ggml_add(g, residual, ca);
-            cur = g_ln(g, cur, l.cross_ln_w, l.cross_ln_b);
+            cur = g_ln(g, cur, l.cross_ln_w, l.cross_ln_b, ctx->dec_ln_eps);
         }
 
         // ---- FFN ----
@@ -1171,11 +1175,11 @@ static ggml_cgraph * build_decoder_step_graph(math_ocr_context * ctx, ggml_conte
             ggml_tensor * down = g_linear(g, up, l.ff_down_w, l.ff_down_b);
 
             cur = ggml_add(g, residual, down);
-            cur = g_ln(g, cur, l.ff_ln_w, l.ff_ln_b);
+            cur = g_ln(g, cur, l.ff_ln_w, l.ff_ln_b, ctx->dec_ln_eps);
         }
     }
 
-    if (ctx->dec_final_ln_w) cur = g_ln(g, cur, ctx->dec_final_ln_w, ctx->dec_final_ln_b);
+    if (ctx->dec_final_ln_w) cur = g_ln(g, cur, ctx->dec_final_ln_w, ctx->dec_final_ln_b, ctx->dec_ln_eps);
 
     cur = g_linear(g, cur, ctx->lm_head_w, ctx->lm_head_b);
     ggml_set_name(cur, "logits");
@@ -1280,7 +1284,7 @@ static std::vector<int> run_decoder_graph(math_ocr_context * ctx) {
             if (pos < hp.max_seq_len)
                 for (int i = 0; i < D && pos * D + i < (int)pos_emb_f32.size(); i++) emb[i] += pos_emb_f32[pos * D + i];
         }
-        layernorm_cpu(ctx, emb.data(), emb.data(), D, ctx->dec_embed_ln_w, ctx->dec_embed_ln_b);
+        layernorm_cpu(ctx, emb.data(), emb.data(), D, ctx->dec_embed_ln_w, ctx->dec_embed_ln_b, ctx->dec_ln_eps);
 
         if (step == 0) {
             fprintf(stderr, "math_ocr: [graph] dec embed+pos+ln x[:5]=[%.4f %.4f %.4f %.4f %.4f]\n", emb[0], emb[1],
@@ -1434,11 +1438,22 @@ math_ocr_context * math_ocr_init(const char * model_path, int n_threads) {
         ctx->ffn_gelu = (act.find("gelu") != std::string::npos);
         if (const char * e = std::getenv("MATH_OCR_FFN_GELU")) ctx->ffn_gelu = atoi(e) != 0;
     }
+    ctx->enc_ln_eps = core_gguf::kv_f32(gctx, "encoder.layer_norm_eps", 1e-6f);
+    ctx->dec_ln_eps = core_gguf::kv_f32(gctx, "decoder.layer_norm_eps", 1e-6f);
+    {
+        const bool gguf_bpe = core_gguf::kv_bool(gctx, "trocr.byte_level_bpe", false) ||
+                              core_gguf::kv_str(gctx, "tokenizer.ggml.model", "") == "gpt2";
+        ctx->byte_level_bpe = gguf_bpe && !core_env::explicitly_off("CRISPEMBED_TROCR_BYTE_LEVEL_BPE");
+    }
+    ctx->rgb_input =
+        core_gguf::kv_bool(gctx, "encoder.rgb_input", false) && !core_env::explicitly_off("CRISPEMBED_TROCR_RGB");
     ctx->vocab = core_gguf::kv_str_array(gctx, "tokenizer.tokens");
+    if (ctx->vocab.empty()) ctx->vocab = core_gguf::kv_str_array(gctx, "tokenizer.ggml.tokens");
     core_gguf::free_metadata(gctx);
 
-    fprintf(stderr, "math_ocr: enc=%dL/%dH/%d dec=%dL/%dH/%d vocab=%d(%zu)\n", hp.enc_layers, hp.enc_heads,
-            hp.enc_hidden, hp.dec_layers, hp.dec_heads, hp.dec_d_model, hp.vocab_size, ctx->vocab.size());
+    fprintf(stderr, "math_ocr: enc=%dL/%dH/%d dec=%dL/%dH/%d vocab=%d(%zu) bpe=%d rgb=%d\n", hp.enc_layers,
+            hp.enc_heads, hp.enc_hidden, hp.dec_layers, hp.dec_heads, hp.dec_d_model, hp.vocab_size, ctx->vocab.size(),
+            (int)ctx->byte_level_bpe, (int)ctx->rgb_input);
 
     // Init backend — prefer GPU when available
     fprintf(stderr, "math_ocr: init backend...\n");
@@ -1637,6 +1652,96 @@ static void preprocess_image(const math_ocr_hparams & hp, int n_channels, const 
     // right/bottom padding stays 0.0f (== mean grey after Normalize).
 }
 
+// Exact inverse of OpenAI GPT-2 / HuggingFace RoBERTa `bytes_to_unicode()`.
+// Maps Unicode codepoints U+0000..U+0143 back to their original raw bytes
+// (0..255), or -1 if outside the GPT-2 byte-level alphabet.
+static const int16_t * gpt2_unicode_to_byte() {
+    static int16_t table[324];
+    static bool initialized = false;
+    if (!initialized) {
+        for (int i = 0; i < 324; i++) table[i] = -1;
+        int n = 0;
+        for (int b = 0; b < 256; b++) {
+            const bool direct = (b >= 0x21 && b <= 0x7E) || (b >= 0xA1 && b <= 0xAC) || (b >= 0xAE && b <= 0xFF);
+            const int cp = direct ? b : (256 + n++);
+            table[cp] = (int16_t)b;
+        }
+        initialized = true;
+    }
+    return table;
+}
+
+static void detokenize_tokens(const math_ocr_context * ctx, const std::vector<int> & tokens, size_t start_idx,
+                              std::string & out) {
+    out.clear();
+    const auto & hp = ctx->hparams;
+    if (ctx->byte_level_bpe) {
+        const int16_t * inv = gpt2_unicode_to_byte();
+        for (size_t i = start_idx; i < tokens.size(); i++) {
+            const int tok = tokens[i];
+            if (tok < 0 || tok >= (int)ctx->vocab.size()) continue;
+            if (tok == hp.bos_token || tok == hp.eos_token || tok == hp.pad_token) continue;
+            const auto & piece = ctx->vocab[tok];
+            for (size_t j = 0; j < piece.size();) {
+                const uint8_t c0 = (uint8_t)piece[j];
+                uint32_t cp = 0;
+                size_t len = 1;
+                if (c0 < 0x80) {
+                    cp = c0;
+                    len = 1;
+                } else if ((c0 & 0xE0) == 0xC0 && j + 1 < piece.size()) {
+                    cp = ((uint32_t)(c0 & 0x1F) << 6) | (uint32_t)((uint8_t)piece[j + 1] & 0x3F);
+                    len = 2;
+                } else if ((c0 & 0xF0) == 0xE0 && j + 2 < piece.size()) {
+                    cp = ((uint32_t)(c0 & 0x0F) << 12) | ((uint32_t)((uint8_t)piece[j + 1] & 0x3F) << 6) |
+                         (uint32_t)((uint8_t)piece[j + 2] & 0x3F);
+                    len = 3;
+                } else if ((c0 & 0xF8) == 0xF0 && j + 3 < piece.size()) {
+                    cp = ((uint32_t)(c0 & 0x07) << 18) | ((uint32_t)((uint8_t)piece[j + 1] & 0x3F) << 12) |
+                         ((uint32_t)((uint8_t)piece[j + 2] & 0x3F) << 6) | (uint32_t)((uint8_t)piece[j + 3] & 0x3F);
+                    len = 4;
+                } else {
+                    out += (char)c0;
+                    j += 1;
+                    continue;
+                }
+                if (cp < 324 && inv[cp] >= 0) {
+                    out += (char)(uint8_t)inv[cp];
+                } else {
+                    out.append(piece, j, len);
+                }
+                j += len;
+            }
+        }
+    } else {
+        for (size_t i = start_idx; i < tokens.size(); i++) {
+            const int tok = tokens[i];
+            if (tok >= 0 && tok < (int)ctx->vocab.size()) {
+                const auto & piece = ctx->vocab[tok];
+                // Replace word-boundary markers with space:
+                //   SentencePiece ▁ (U+2581) = 3 bytes: 0xE2 0x96 0x81
+                //   GPT-2 BPE Ġ (U+0120) = 2 bytes: 0xC4 0xA0
+                for (size_t j = 0; j < piece.size();) {
+                    if (j + 2 < piece.size() && (uint8_t)piece[j] == 0xE2 && (uint8_t)piece[j + 1] == 0x96 &&
+                        (uint8_t)piece[j + 2] == 0x81) {
+                        out += ' ';
+                        j += 3;
+                    } else if (j + 1 < piece.size() && (uint8_t)piece[j] == 0xC4 && (uint8_t)piece[j + 1] == 0xA0) {
+                        out += ' ';
+                        j += 2;
+                    } else {
+                        out += piece[j];
+                        j++;
+                    }
+                }
+            }
+        }
+    }
+    // Trim leading/trailing ASCII spaces
+    while (!out.empty() && out.front() == ' ') out.erase(out.begin());
+    while (!out.empty() && out.back() == ' ') out.pop_back();
+}
+
 static const char * recognize_image(math_ocr_context * ctx, const float * pixels, int width, int height, int * out_len,
                                     const uint8_t * bytes, int channels) {
     if (!ctx || (!pixels && !bytes) || width <= 0 || height <= 0) return nullptr;
@@ -1700,32 +1805,7 @@ static const char * recognize_image(math_ocr_context * ctx, const float * pixels
     fprintf(stderr, "math_ocr: decoder done in %.1f ms (%zu tokens)\n", dec_ms, tokens.size());
     if (bench) fprintf(stderr, "[math_ocr-bench] decoder: %.1f ms\n", dec_ms);
 
-    ctx->result_buf.clear();
-    for (size_t i = 1; i < tokens.size(); i++) {
-        int tok = tokens[i];
-        if (tok >= 0 && tok < (int)ctx->vocab.size()) {
-            const auto & piece = ctx->vocab[tok];
-            // Replace word-boundary markers with space:
-            //   SentencePiece ▁ (U+2581) = 3 bytes: 0xE2 0x96 0x81
-            //   GPT-2 BPE Ġ (U+0120) = 2 bytes: 0xC4 0xA0
-            for (size_t j = 0; j < piece.size();) {
-                if (j + 2 < piece.size() && (uint8_t)piece[j] == 0xE2 && (uint8_t)piece[j + 1] == 0x96 &&
-                    (uint8_t)piece[j + 2] == 0x81) {
-                    ctx->result_buf += ' ';
-                    j += 3;
-                } else if (j + 1 < piece.size() && (uint8_t)piece[j] == 0xC4 && (uint8_t)piece[j + 1] == 0xA0) {
-                    ctx->result_buf += ' ';
-                    j += 2;
-                } else {
-                    ctx->result_buf += piece[j];
-                    j++;
-                }
-            }
-        }
-    }
-    // Trim leading/trailing whitespace
-    while (!ctx->result_buf.empty() && ctx->result_buf.front() == ' ') ctx->result_buf.erase(ctx->result_buf.begin());
-    while (!ctx->result_buf.empty() && ctx->result_buf.back() == ' ') ctx->result_buf.pop_back();
+    detokenize_tokens(ctx, tokens, 1, ctx->result_buf);
 
     if (bench)
         fprintf(stderr, "[math_ocr-bench] total: %.1f ms\n",
@@ -1762,7 +1842,7 @@ const char * math_ocr_recognize_file(math_ocr_context * ctx, const char * path, 
 const char * math_ocr_recognize_raw(math_ocr_context * ctx, const uint8_t * bytes, int w, int h, int ch,
                                     int * out_len) {
     if (!ctx || !bytes || w <= 0 || h <= 0 || (ch != 1 && ch != 3 && ch != 4)) return nullptr;
-    if (trocr_pillow(ctx->hparams)) return recognize_image(ctx, nullptr, w, h, out_len, bytes, ch);
+    if (trocr_pillow(ctx->hparams) || ctx->rgb_input) return recognize_image(ctx, nullptr, w, h, out_len, bytes, ch);
     std::vector<float> gray(size_t(w) * h);
     for (size_t i = 0; i < gray.size(); i++) {
         if (ch == 1)
@@ -1796,28 +1876,7 @@ const char * math_ocr_recognize_beam(math_ocr_context * ctx, const float * pixel
 
     std::vector<int> tokens = run_decoder_beam_scalar(ctx, beam_width);
 
-    ctx->result_buf.clear();
-    for (size_t i = 1; i < tokens.size(); i++) {
-        int tok = tokens[i];
-        if (tok >= 0 && tok < (int)ctx->vocab.size()) {
-            const auto & piece = ctx->vocab[tok];
-            for (size_t j = 0; j < piece.size();) {
-                if (j + 2 < piece.size() && (uint8_t)piece[j] == 0xE2 && (uint8_t)piece[j + 1] == 0x96 &&
-                    (uint8_t)piece[j + 2] == 0x81) {
-                    ctx->result_buf += ' ';
-                    j += 3;
-                } else if (j + 1 < piece.size() && (uint8_t)piece[j] == 0xC4 && (uint8_t)piece[j + 1] == 0xA0) {
-                    ctx->result_buf += ' ';
-                    j += 2;
-                } else {
-                    ctx->result_buf += piece[j];
-                    j++;
-                }
-            }
-        }
-    }
-    while (!ctx->result_buf.empty() && ctx->result_buf.front() == ' ') ctx->result_buf.erase(ctx->result_buf.begin());
-    while (!ctx->result_buf.empty() && ctx->result_buf.back() == ' ') ctx->result_buf.pop_back();
+    detokenize_tokens(ctx, tokens, 1, ctx->result_buf);
 
     if (out_len) *out_len = (int)ctx->result_buf.size();
     return ctx->result_buf.c_str();
@@ -1867,8 +1926,12 @@ bool math_ocr_encode_batch_raw(math_ocr_context * ctx, const uint8_t * const * c
     const int H = ctx->hparams.enc_hidden;
     const int npw = S / P, nph = S / P;
     const int n_patches = npw * nph;
-    const int T = n_patches + 2; // patches + CLS + dist tokens
+    // DeiT has CLS + distillation = +2; ViT (medieval TrOCR, TexTeller) has only CLS = +1
+    const int n_special = (ctx->dist_token != nullptr) ? 2 : 1;
+    const int T = n_patches + n_special;
     const int B = n_crops;
+    const float mean = ctx->hparams.image_mean;
+    const float std_ = ctx->hparams.image_std;
 
     // --- Step 1: preprocess all crops and compute patch embeddings ---
     // Stacked layout: embedded[b * T * H + t * H + h]  (batch-major)
@@ -1877,40 +1940,51 @@ bool math_ocr_encode_batch_raw(math_ocr_context * ctx, const uint8_t * const * c
     auto cls_f32 = to_f32(ctx->cls_token);
     auto dist_f32 = to_f32(ctx->dist_token);
     auto pe_f32 = to_f32(ctx->pos_embed);
+    auto W_buf = to_f32(ctx->patch_proj_w);
+    auto B_buf = to_f32(ctx->patch_proj_b);
 
     std::vector<float> rgb(3 * S * S);
+    std::vector<float> resized;
     for (int b = 0; b < B; b++) {
         const uint8_t * src = crops[b];
         int sw = widths[b], sh = heights[b];
 
-        // Bilinear resize + gray→3ch CHW + normalize (mean=0.5, std=0.5)
-        float fsx = (float)sw / S, fsy = (float)sh / S;
-        for (int y = 0; y < S; y++) {
-            float fy = y * fsy;
-            int y0 = (int)fy, y1 = std::min(y0 + 1, sh - 1);
-            float wy = fy - y0;
-            for (int x = 0; x < S; x++) {
-                float fx = x * fsx;
-                int x0 = (int)fx, x1 = std::min(x0 + 1, sw - 1);
-                float wx = fx - x0;
-                // Assume 3-channel RGB; convert to grayscale-replicated CHW
-                int p00 = (y0 * sw + x0) * 3, p01 = (y0 * sw + x1) * 3;
-                int p10 = (y1 * sw + x0) * 3, p11 = (y1 * sw + x1) * 3;
-                auto luma = [&](int p) {
-                    return (0.299f * src[p] + 0.587f * src[p + 1] + 0.114f * src[p + 2]) / 255.0f;
-                };
-                float v =
-                    (1 - wy) * ((1 - wx) * luma(p00) + wx * luma(p01)) + wy * ((1 - wx) * luma(p10) + wx * luma(p11));
-                v = (v - 0.5f) / 0.5f;
-                rgb[0 * S * S + y * S + x] = v;
-                rgb[1 * S * S + y * S + x] = v;
-                rgb[2 * S * S + y * S + x] = v;
+        if (ctx->rgb_input) {
+            resized.resize((size_t)S * S * 3);
+            image_preproc::resize_bicubic_pil_u8_hwc(src, sh, sw, resized.data(), S, S, 3);
+            for (int c = 0; c < 3; c++)
+                for (int i = 0; i < S * S; i++)
+                    rgb[(size_t)c * S * S + i] = (resized[i * 3 + c] / 255.0f - mean) / std_;
+        } else {
+            // Bilinear resize + gray→3ch CHW + normalize
+            float fsx = (float)sw / S, fsy = (float)sh / S;
+            for (int y = 0; y < S; y++) {
+                float fy = y * fsy;
+                int y0 = (int)fy, y1 = std::min(y0 + 1, sh - 1);
+                float wy = fy - y0;
+                for (int x = 0; x < S; x++) {
+                    float fx = x * fsx;
+                    int x0 = (int)fx, x1 = std::min(x0 + 1, sw - 1);
+                    float wx = fx - x0;
+                    // Assume 3-channel RGB; convert to grayscale-replicated CHW
+                    int p00 = (y0 * sw + x0) * 3, p01 = (y0 * sw + x1) * 3;
+                    int p10 = (y1 * sw + x0) * 3, p11 = (y1 * sw + x1) * 3;
+                    auto luma = [&](int p) {
+                        return (0.299f * src[p] + 0.587f * src[p + 1] + 0.114f * src[p + 2]) / 255.0f;
+                    };
+                    float v = (1 - wy) * ((1 - wx) * luma(p00) + wx * luma(p01)) +
+                              wy * ((1 - wx) * luma(p10) + wx * luma(p11));
+                    v = (v - mean) / std_;
+                    rgb[0 * S * S + y * S + x] = v;
+                    rgb[1 * S * S + y * S + x] = v;
+                    rgb[2 * S * S + y * S + x] = v;
+                }
             }
         }
 
         float * emb = embedded.data() + b * T * H;
 
-        // CLS + dist tokens
+        // CLS + optional dist token
         if (!cls_f32.empty())
             for (int h = 0; h < H && h < (int)cls_f32.size(); h++) emb[0 * H + h] = cls_f32[h];
         if (!dist_f32.empty())
@@ -1919,13 +1993,11 @@ bool math_ocr_encode_batch_raw(math_ocr_context * ctx, const uint8_t * const * c
         // Patch embeddings
         if (ctx->patch_proj_w) {
             const int patch_dim = 3 * P * P;
-            auto W_buf = to_f32(ctx->patch_proj_w);
-            auto B_buf = to_f32(ctx->patch_proj_b);
             const float * W = W_buf.data();
             const float * Bv = B_buf.empty() ? nullptr : B_buf.data();
             for (int py = 0; py < nph; py++) {
                 for (int px = 0; px < npw; px++) {
-                    int t = py * npw + px + 2;
+                    int t = py * npw + px + n_special;
                     for (int h = 0; h < H; h++) {
                         float sum = Bv ? Bv[h] : 0.0f;
                         for (int c = 0; c < 3; c++)
@@ -2026,28 +2098,7 @@ const char * math_ocr_decode_batch_crop(math_ocr_context * ctx, int crop_idx, in
     // Run decoder
     std::vector<int> tokens = run_decoder_graph(ctx);
 
-    ctx->result_buf.clear();
-    for (size_t i = 1; i < tokens.size(); i++) {
-        int tok = tokens[i];
-        if (tok >= 0 && tok < (int)ctx->vocab.size()) {
-            const auto & piece = ctx->vocab[tok];
-            for (size_t j = 0; j < piece.size();) {
-                if (j + 2 < piece.size() && (uint8_t)piece[j] == 0xE2 && (uint8_t)piece[j + 1] == 0x96 &&
-                    (uint8_t)piece[j + 2] == 0x81) {
-                    ctx->result_buf += ' ';
-                    j += 3;
-                } else if (j + 1 < piece.size() && (uint8_t)piece[j] == 0xC4 && (uint8_t)piece[j + 1] == 0xA0) {
-                    ctx->result_buf += ' ';
-                    j += 2;
-                } else {
-                    ctx->result_buf += piece[j];
-                    j++;
-                }
-            }
-        }
-    }
-    while (!ctx->result_buf.empty() && ctx->result_buf.front() == ' ') ctx->result_buf.erase(ctx->result_buf.begin());
-    while (!ctx->result_buf.empty() && ctx->result_buf.back() == ' ') ctx->result_buf.pop_back();
+    detokenize_tokens(ctx, tokens, 1, ctx->result_buf);
 
     if (out_len) *out_len = (int)ctx->result_buf.size();
     return ctx->result_buf.c_str();

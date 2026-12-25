@@ -1,3 +1,46 @@
+## Medieval manuscript HTR — 25 December 2026
+
+- **HTR-01 (`kraken-ppocrv6-{tiny,small,medium}`, Apache-2.0):** Extended
+  `models/convert-ppocrv6-to-gguf.py` to auto-detect Kraken `.safetensors`
+  checkpoints (`kraken_meta` UUID prefix, `codec`, `height`, `variant`),
+  algebraically fuse `RepDWConv` (`bn(conv_bn(x) + conv1(x) + x)`) and 1-D guide
+  BatchNorms into CrispEmbed's `rec.*` GGUF tensor layout (F16 backbone, F32 head),
+  and emit Kraken metadata (`ppocrv6.source_format=kraken`, `ppocrv6.input_height`,
+  `ppocrv6.right_context=56`, `ppocrv6.padding_x=16`, `ppocrv6.svtr_norm_eps=1e-6`).
+- Extended `src/ppocrv6_ocr.cpp` with metadata-dispatched Kraken inference
+  (`resize_normalize_kraken` with RGB `tensor_invert`, dynamic `input_height`,
+  `avg_pool2d((h, 2))`, valid-column SE pooling, masked `LightSVTRNeck` `local_conv`
+  and attention truncation, exact `erff` GELU, and `CRISPEMBED_PPOCRV6_KRAKEN=0` /
+  `CRISPEMBED_PPOCRV6_KRAKEN_PAD_X` gates). Existing Paddle `H=48` BGR paths are
+  untouched.
+- **Parity evidence (`tests/test_ppocrv6_kraken.py` against unfused NumPy reference of
+  `mittagessen/kraken`):**
+  - Synthetic `tiny` F32: `logits_cos=1.000000`, `max_abs=4.768e-7`; F16: `1.000000`, `max_abs=1.066e-4`.
+  - Real `small-models-for-glam/kraken-ppocrv6-tiny` (1,623 classes, `H=96`, 1.7 MiB F16 / 2.6 MiB F32): F32 `logits_cos=1.000000`, `max_abs=5.579e-5`; F16 `logits_cos=0.999962`.
+  - Real `small-models-for-glam/kraken-ppocrv6-small` (1,623 classes, `H=96`, 7.2 MiB F16 / 12.2 MiB F32): F32 `logits_cos=1.000000`, F16 `logits_cos=0.999999`.
+  - Both real F16 GGUFs decode a rendered Latin line (`In principio erat uerbum`) verbatim in scalar and batch modes (`parity=PASS`).
+- **HTR-03 (`kraken-blla-base`, Apache-2.0):** Added zero-dependency CoreML-to-GGUF
+  converter `models/convert-kraken-blla-to-gguf.py` (`blla.mlmodel` → GGUF
+  `arch="kraken_blla"`, 50 tensors, 17 VGSL layers, 2.42 MiB F16 / 4.81 MiB F32),
+  native runtime `src/kraken_blla.{h,cpp}` (`5×Conv+ReLU+GroupNorm(32)` + separable
+  horizontal/vertical `BiLSTM(32)` + `1×1` sigmoid head + separator-aware baseline &
+  region vectorization, RDP simplification, bounding-band polygon synthesis, and
+  column-aware reading order), public C ABI (`crispembed_blla_{init,free,segment,heatmap,last_error}`),
+  and gates `CRISPEMBED_KRAKEN_BLLA=0` / `CRISPEMBED_BLLA_MAX_HEIGHT`.
+- **Parity & pipeline evidence (`tests/test_kraken_blla.cpp`, `tests/test_kraken_blla_parity.py`):**
+  - Model-free C++ unit tests pass (3 regions, 7 reading-ordered lines across two columns + marginalia, separator-split bridged line, blank page).
+  - Synthetic BLLA F32 heatmap parity: `cos=1.0000000`, `max_abs=8.941e-8`.
+  - Real `small-models-for-glam/kraken-blla-base` (`blla.mlmodel`) heatmap parity: F32 `cos=1.0000000`, `max_abs=8.345e-7`; F16 `cos=0.9999937`, `max_abs=1.034e-3`.
+  - End-to-end native smoke test on a rendered two-column Latin folio (`1200×900`): `blla-f16.gguf` segmented all 6 lines in column reading order (`col=0` lines 0–2, `col=1` lines 3–5, 3.08 s on 4 CPU threads) and `kraken-ppocrv6-small` F16 transcribed all 6 lines.
+- **HTR-02 (medieval TrOCR: `LaMOP/TrOCR_Manicule_2026_Latin_Medieval` diplomatic Latin & `magistermilitum/tridis_v2_HTR_historical_manuscripts` semi-diplomatic, MIT):**
+  - Extended `models/convert-trocr-to-gguf.py` with zero-PyTorch `safetensors` loading (`model.safetensors` / sharded index), HuggingFace `VisionEncoderDecoderModel` special-token precedence (`config` → `decoder` → `generation_config`, fixing `decoder_start_token_id=0` on medieval fine-tunes while keeping `2` on Microsoft TrOCR), `processor_config.json` / `preprocessor_config.json` extraction, emission of missing critical metadata (`decoder.scale_embedding`, `decoder.activation_function`, `encoder.layer_norm_eps`, `decoder.layer_norm_eps`, `encoder.rgb_input`, `trocr.byte_level_bpe`, `tokenizer.ggml.model`, `general.license`, `general.source`), resolution of `tridis_v2`'s dual `embed_tokens.weight` collision (skipping the stale 50,265-row table in favor of the active 8,000-row table), tied `lm_head` deduplication (saving ~103 MB F16 / ~206 MB F32 on 50k-vocab models), and keeping 1D norms/biases in F32 under `--fp16`.
+  - Extended `src/math_ocr.cpp` with an exact inverse GPT-2/RoBERTa Byte-Level BPE UTF-8 detokenizer (`detokenize_tokens`, shared across single/beam/batch paths, gated by `CRISPEMBED_TROCR_BYTE_LEVEL_BPE=0`), ViT 3-channel RGB PIL-resize dispatch (`encoder.rgb_input`, gated by `CRISPEMBED_TROCR_RGB=0`, preserving rubrication and parchment contrast), ViT single-CLS `n_special` fix in `math_ocr_encode_batch_raw`, and metadata-driven encoder/decoder LayerNorm epsilons (`1e-6` default preserves legacy DeiT/pix2tex/TrOCR-small behavior bit-identically).
+  - **Parity & real-model evidence (`tests/test_trocr_medieval.py`):**
+    - Synthetic `Manicule`-shaped (ViT `qkv_bias=False`, asymmetric `48→64` cross-attn, tied `lm_head`, `decoder_start_token_id=0`): F32 encoder `cos=0.9999999`, `max_abs=1.67e-6`; F16 `cos=0.9999999`; exact medieval UTF-8 (`In p̃ncipio ſcriptū æternū ꝑ`).
+    - Synthetic `tridis_v2`-shaped (stale `embed_tokens` collision, explicit `output_projection.{weight,bias}`): F32 encoder `cos=1.0000000`, `max_abs=1.67e-6`; F16 `cos=1.0000000`; exact medieval UTF-8.
+    - Verified iso-luminant RGB preservation (`max_abs(rgb - gray) > 2.6`) and both kill-switches (`CRISPEMBED_TROCR_BYTE_LEVEL_BPE=0`, `CRISPEMBED_TROCR_RGB=0`).
+    - Real `LaMOP/TrOCR_Manicule_2026_Latin_Medieval` converted to F16 GGUF (480 tensors, 333.9M params, 638.3 MB): 12-layer ViT F16 encoder parity vs NumPy reference `cos=0.9999997` (`max_abs=1.37e-2`), verbatim Latin line decode (`"In principio erat uerbum."`), and clean accented UTF-8 decode (`"A la mêmoire de l'église"`, zero mojibake).
+
 ## 24 December 2026 — a model for Ancient Greek accents (DIA-05)
 
 `tools/diacritics/train/greek.py` trained 4.9M weights on Perseus without the

@@ -6782,6 +6782,50 @@ extern "C" const crispembed_layout_region * crispembed_layout_detect(void * ctx,
     return w->c_results.empty() ? nullptr : w->c_results.data();
 }
 
+#include "kraken_blla.h"
+
+struct crispembed_blla_context {
+    kraken_blla_context * inner = nullptr;
+};
+
+extern "C" crispembed_blla_context * crispembed_blla_init(const char * model_path, int n_threads) {
+    n_threads = ce_resolve_threads(n_threads);
+    kraken_blla_context * inner = kraken_blla_init(model_path, n_threads);
+    if (!inner) return nullptr;
+    auto * ctx = new crispembed_blla_context();
+    ctx->inner = inner;
+    return ctx;
+}
+
+extern "C" void crispembed_blla_free(crispembed_blla_context * ctx) {
+    if (!ctx) return;
+    kraken_blla_free(ctx->inner);
+    delete ctx;
+}
+
+extern "C" const char * crispembed_blla_segment(crispembed_blla_context * ctx, const uint8_t * pixels, int width,
+                                                int height, int channels, float baseline_threshold,
+                                                float region_threshold) {
+    if (!ctx || !ctx->inner) return nullptr;
+    return kraken_blla_segment(ctx->inner, pixels, width, height, channels, baseline_threshold, region_threshold);
+}
+
+extern "C" const float * crispembed_blla_heatmap(const crispembed_blla_context * ctx, int * out_c, int * out_h,
+                                                 int * out_w) {
+    if (!ctx || !ctx->inner) {
+        if (out_c) *out_c = 0;
+        if (out_h) *out_h = 0;
+        if (out_w) *out_w = 0;
+        return nullptr;
+    }
+    return kraken_blla_heatmap(ctx->inner, out_c, out_h, out_w);
+}
+
+extern "C" const char * crispembed_blla_last_error(const crispembed_blla_context * ctx) {
+    if (!ctx || !ctx->inner) return "null context";
+    return kraken_blla_last_error(ctx->inner);
+}
+
 // ---------------------------------------------------------------------------
 // Surya Text Detection (EfficientViT segformer)
 // ---------------------------------------------------------------------------

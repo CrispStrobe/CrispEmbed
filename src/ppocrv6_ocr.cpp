@@ -98,6 +98,11 @@ struct ppocrv6_ocr_context {
     std::vector<float> scratch;
     std::string variant;
     bool large_stem = false;
+    bool kraken_mode = false;
+    int input_height = 48;
+    int right_context = 0;
+    int padding_x = 0;
+    float svtr_norm_eps = 1e-5f;
     int hidden = 0;
     int vocab_size = 0;
     int graph_accept_override = -1;
@@ -215,9 +220,11 @@ static bool apply_conv(const pp_conv & c, const std::vector<float> & in, int h, 
     return true;
 }
 
-static void activate(std::vector<float> & x, bool hs) {
+static void activate(std::vector<float> & x, bool hs, bool exact_gelu = false) {
     if (hs)
         hardswish_inplace(x.data(), (int)x.size());
+    else if (exact_gelu)
+        for (float & v : x) v = 0.5f * v * (1.0f + std::erff(v * 0.7071067811865475244f));
     else
         for (float & v : x) v = gelu(v);
 }
@@ -272,7 +279,7 @@ static void layernorm_tokens(std::vector<float> & x, int tokens, int channels, g
 }
 
 static void layernorm_tokens(std::vector<float> & x, int tokens, int channels, const std::vector<float> & w,
-                             const std::vector<float> & b) {
+                             const std::vector<float> & b, float eps = 1e-5f) {
     for (int t = 0; t < tokens; ++t) {
         float mean = 0.0f;
         for (int c = 0; c < channels; ++c) mean += x[t * channels + c];
@@ -284,7 +291,7 @@ static void layernorm_tokens(std::vector<float> & x, int tokens, int channels, c
         }
         var /= channels;
         for (int c = 0; c < channels; ++c)
-            x[t * channels + c] = (x[t * channels + c] - mean) / std::sqrt(var + 1e-5f) * w[c] + b[c];
+            x[t * channels + c] = (x[t * channels + c] - mean) / std::sqrt(var + eps) * w[c] + b[c];
     }
 }
 
@@ -313,7 +320,7 @@ static void bn1d(std::vector<float> & x, int channels, int length, ggml_tensor *
 }
 
 static bool run_block(pp_block & b, std::vector<float> & x, int & h, int & w, std::vector<float> * tap_dw = nullptr,
-                      std::vector<float> * tap_cm1 = nullptr) {
+                      std::vector<float> * tap_cm1 = nullptr, int valid_cols = -1, bool exact_gelu = false) {
     std::vector<float> y, z;
     int oh, ow;
     if (!apply_conv(b.dw, x, h, w, y, oh, ow)) return false;
@@ -321,10 +328,13 @@ static bool run_block(pp_block & b, std::vector<float> & x, int & h, int & w, st
     if (b.se) {
         // The SE convolutions operate on the global average, then scale the
         // depthwise output. Both gates are kept at F16/F32 by the quantizer.
+        // Kraken restricts the squeeze average to unpadded columns (valid_cols).
+        const int se_w = (valid_cols > 0 && valid_cols < ow) ? valid_cols : ow;
         std::vector<float> pooled(b.dw.out_ch, 0.0f);
         for (int c = 0; c < b.dw.out_ch; ++c)
-            for (int i = 0; i < oh * ow; ++i) pooled[c] += y[c * oh * ow + i];
-        for (float & v : pooled) v /= float(oh * ow);
+            for (int yy = 0; yy < oh; ++yy)
+                for (int xx = 0; xx < se_w; ++xx) pooled[c] += y[(size_t)c * oh * ow + yy * ow + xx];
+        for (float & v : pooled) v /= float(oh * se_w);
         std::vector<float> gate;
         int gh, gw;
         if (!apply_conv(b.se1, pooled, 1, 1, gate, gh, gw)) return false;
@@ -338,7 +348,7 @@ static bool run_block(pp_block & b, std::vector<float> & x, int & h, int & w, st
     if (b.silu_act)
         silu(z);
     else
-        activate(z, false);
+        activate(z, false, exact_gelu);
     if (tap_cm1) *tap_cm1 = z;
     std::vector<float> out;
     int nh, nw;
@@ -1401,9 +1411,64 @@ static int resize_normalize(const uint8_t * px, int w, int h, int ch, std::vecto
     return W;
 }
 
+// Kraken PP-OCRv6 preprocessing (ImageInputTransforms + PPOCRv6Recognizer.forward):
+// RGB input resized to fixed height H preserving aspect ratio, optional horizontal
+// white padding (pad_x pixels on both sides), scaled to [0, 1], inverted via
+// tensor_invert(im) = im.max() - im (so white padding becomes 0.0f), and right-padded
+// with right_context zeros so line outputs do not depend on trailing context.
+static int resize_normalize_kraken(const ppocrv6_ocr_context * ctx, const uint8_t * px, int w, int h, int ch,
+                                   std::vector<float> & out, int & out_seq_len) {
+    const int H = std::max(16, ctx->input_height);
+    int pad_x = std::max(0, ctx->padding_x);
+    if (const char * pad_env = std::getenv("CRISPEMBED_PPOCRV6_KRAKEN_PAD_X")) pad_x = std::max(0, std::atoi(pad_env));
+    const int rw = std::max(1, (int)((int64_t)w * H / std::max(1, h)));
+    const int seq_len = rw + 2 * pad_x;
+    const int W = std::max(8, seq_len + std::max(0, ctx->right_context));
+    std::vector<float> resized((size_t)3 * H * rw, 0.0f);
+    float max_val = pad_x > 0 ? 1.0f : 0.0f;
+    if (w == rw && h == H) {
+        for (int y = 0; y < H; ++y)
+            for (int x = 0; x < rw; ++x)
+                for (int c = 0; c < 3; ++c) {
+                    const int sc = ch == 1 ? 0 : std::min(c, ch - 1);
+                    const float v = px[(size_t)(y * w + x) * ch + sc] / 255.0f;
+                    resized[(size_t)c * H * rw + (size_t)y * rw + x] = v;
+                    if (v > max_val) max_val = v;
+                }
+    } else {
+        for (int y = 0; y < H; ++y)
+            for (int x = 0; x < rw; ++x) {
+                const float fy = std::max(0.0f, (y + 0.5f) * h / float(H) - 0.5f);
+                const float fx = std::max(0.0f, (x + 0.5f) * w / float(rw) - 0.5f);
+                const int y0 = std::clamp((int)std::floor(fy), 0, h - 1), y1 = std::clamp(y0 + 1, 0, h - 1);
+                const int x0 = std::clamp((int)std::floor(fx), 0, w - 1), x1 = std::clamp(x0 + 1, 0, w - 1);
+                const float wy = std::clamp(fy - std::floor(fy), 0.0f, 1.0f);
+                const float wx = std::clamp(fx - std::floor(fx), 0.0f, 1.0f);
+                for (int c = 0; c < 3; ++c) {
+                    const int sc = ch == 1 ? 0 : std::min(c, ch - 1);
+                    const float a = px[(size_t)(y0 * w + x0) * ch + sc] * (1.0f - wx) +
+                                    px[(size_t)(y0 * w + x1) * ch + sc] * wx;
+                    const float b = px[(size_t)(y1 * w + x0) * ch + sc] * (1.0f - wx) +
+                                    px[(size_t)(y1 * w + x1) * ch + sc] * wx;
+                    const float v = (a * (1.0f - wy) + b * wy) / 255.0f;
+                    resized[(size_t)c * H * rw + (size_t)y * rw + x] = v;
+                    if (v > max_val) max_val = v;
+                }
+            }
+    }
+    out.assign((size_t)3 * H * W, 0.0f);
+    for (int c = 0; c < 3; ++c)
+        for (int y = 0; y < H; ++y)
+            for (int x = 0; x < rw; ++x)
+                out[(size_t)c * H * W + (size_t)y * W + (size_t)(pad_x + x)] =
+                    max_val - resized[(size_t)c * H * rw + (size_t)y * rw + x];
+    out_seq_len = seq_len;
+    return W;
+}
+
 static const char * recognize_svtr(ppocrv6_ocr_context * c, std::vector<float> & x, int h, int w, int * out_len,
                                    bool prefix_encoded = false, bool decoder_encoded = false,
-                                   float * mean_confidence = nullptr) {
+                                   float * mean_confidence = nullptr, int seq_len = 0) {
     const int in_ch = c->stages.back().back().cm2.out_ch;
     int ow = 0;
     std::vector<float> tok;
@@ -1415,15 +1480,18 @@ static const char * recognize_svtr(ppocrv6_ocr_context * c, std::vector<float> &
         tok = x;
         skip_tokens = c->graph.svtr_skip_host;
     } else {
-        const int ph = std::max(1, h / 3), pw = std::max(1, w / 2);
+        const int pool_kh = c->kraken_mode ? std::max(1, h) : 3;
+        const int ph = std::max(1, h / pool_kh), pw = std::max(1, w / 2);
+        const float pool_div = float(pool_kh * 2);
         std::vector<float> pooled((size_t)in_ch * ph * pw, 0.0f);
         for (int cc = 0; cc < in_ch; ++cc)
             for (int yy = 0; yy < ph; ++yy)
                 for (int xx = 0; xx < pw; ++xx) {
                     float sum = 0.0f;
-                    for (int ky = 0; ky < 3; ++ky)
-                        for (int kx = 0; kx < 2; ++kx) sum += x[(size_t)cc * h * w + (yy * 3 + ky) * w + xx * 2 + kx];
-                    pooled[(size_t)cc * ph * pw + yy * pw + xx] = sum / 6.0f;
+                    for (int ky = 0; ky < pool_kh; ++ky)
+                        for (int kx = 0; kx < 2; ++kx)
+                            sum += x[(size_t)cc * h * w + (size_t)(yy * pool_kh + ky) * w + xx * 2 + kx];
+                    pooled[(size_t)cc * ph * pw + yy * pw + xx] = sum / pool_div;
                 }
         int oh, ow_full;
         std::vector<float> y, residual;
@@ -1444,17 +1512,31 @@ static const char * recognize_svtr(ppocrv6_ocr_context * c, std::vector<float> &
         silu(residual);
         if (!apply_conv(c1, pooled, ph, pw, y, oh, ow_full)) return nullptr;
         silu(y);
+        const int valid_tokens =
+            (c->kraken_mode && seq_len > 0) ? std::clamp(seq_len / 8, 1, ow_full) : ow_full;
+        if (c->kraken_mode && valid_tokens < ow_full) {
+            // Kraken LightSVTRNeck zeros padded columns before and after
+            // local_conv so the 1x7 depthwise kernel does not mix right-context
+            // columns into valid timesteps.
+            for (int cc = 0; cc < c->hidden; ++cc)
+                for (int yy = 0; yy < oh; ++yy)
+                    for (int xx = valid_tokens; xx < ow_full; ++xx)
+                        y[(size_t)cc * oh * ow_full + (size_t)yy * ow_full + xx] = 0.0f;
+        }
         std::vector<float> z;
         if (!apply_conv(c2, y, ph, pw, z, oh, ow_full)) return nullptr;
         silu(z);
         for (size_t i = 0; i < z.size() && i < y.size(); ++i) z[i] += y[i];
-        ow = ow_full;
+        // Since SVTR attention forbids attending to padded keys >= valid_tokens,
+        // truncating to valid_tokens here is exact for all valid queries
+        // 0..valid_tokens-1 and avoids computing attention on padded tails.
+        ow = valid_tokens;
         tok.resize((size_t)ow * c->hidden);
         skip_tokens.resize((size_t)ow * c->hidden);
         for (int t = 0; t < ow; ++t)
             for (int cc = 0; cc < c->hidden; ++cc) {
-                tok[(size_t)t * c->hidden + cc] = z[(size_t)cc * oh * ow + t];
-                skip_tokens[(size_t)t * c->hidden + cc] = residual[(size_t)cc * oh * ow + t];
+                tok[(size_t)t * c->hidden + cc] = z[(size_t)cc * oh * ow_full + t];
+                skip_tokens[(size_t)t * c->hidden + cc] = residual[(size_t)cc * oh * ow_full + t];
             }
     }
     if (core_env::on("CRISPEMBED_PPOCRV6_GRAPH_DEBUG"))
@@ -1505,7 +1587,7 @@ static const char * recognize_svtr(ppocrv6_ocr_context * c, std::vector<float> &
                 for (int k = 0; k < c->hidden; ++k) tok[(size_t)t * c->hidden + k] += out[k];
             }
         }
-    if (!decoder_encoded) layernorm_tokens(tok, ow, c->hidden, c->svtr_norm_wf, c->svtr_norm_bf);
+    if (!decoder_encoded) layernorm_tokens(tok, ow, c->hidden, c->svtr_norm_wf, c->svtr_norm_bf, c->svtr_norm_eps);
     // z = z + skip, after the blocks and the neck norm (rnn.py). Only the CPU
     // neck fills skip_tokens; the graph prefix paths still fold it in-graph.
     if (!skip_tokens.empty() && skip_tokens.size() == tok.size())
@@ -1542,7 +1624,7 @@ static const char * recognize_svtr(ppocrv6_ocr_context * c, std::vector<float> &
 }
 
 static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<float> & input, int * out_len,
-                                   int input_w, float * mean_confidence = nullptr) {
+                                   int input_w, float * mean_confidence = nullptr, int seq_len = 0) {
     // O7 adoption (issue #45): the medium/large recognizer has no GGML graph
     // (`graph unavailable large_stem=1`), so every crop runs these scalar
     // reference convs — adopt the R6 im2col+mk consume like ppocrv6_det did.
@@ -1552,9 +1634,9 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
     // directions (CRISPEMBED_CONV2D_MK=0 restores the reference loop here).
     core_cpu::conv2d_prefs_scope conv_prefs(/*mk=*/true, c->n_threads);
     std::vector<float> x = input, y;
-    int h = 48, w = input_w;
+    int h = c->input_height, w = input_w;
     std::vector<float> graph_out;
-    const bool graph_allowed = c->graph_accept_override < 0 || c->graph_accept_override != 0;
+    const bool graph_allowed = !c->kraken_mode && (c->graph_accept_override < 0 || c->graph_accept_override != 0);
     bool graph_done = graph_allowed && pp_graph_run(c, input, graph_out, h, w);
     if (graph_done && c->graph.logits_output && core_env::on("CRISPEMBED_PPOCRV6_GRAPH_DEBUG")) {
         const int tokens = h;
@@ -1661,19 +1743,20 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
             int oh, ow;
             if (!apply_conv(s, x, h, w, y, oh, ow)) return nullptr;
             if (s.w == c->stem.front().w) pp_diff_report(c, "ppocrv6.stem1_pre", y.data(), y.size());
-            if (s.w == c->stem.front().w) activate(y, false);
+            if (s.w == c->stem.front().w) activate(y, false, c->kraken_mode);
             x.swap(y);
             h = oh;
             w = ow;
             pp_diff_report(c, s.w == c->stem.front().w ? "ppocrv6.stem1" : "ppocrv6.stem2", x.data(), x.size());
         }
     }
-    if (!graph_done)
+    if (!graph_done) {
+        const int valid_cols = (c->kraken_mode && seq_len > 0) ? std::clamp((seq_len + 3) / 4, 1, w) : -1;
         for (size_t si = 0; si < c->stages.size(); ++si) {
             for (size_t bi = 0; bi < c->stages[si].size(); ++bi) {
                 std::vector<float> tap_dw, tap_cm1;
                 if (!run_block(c->stages[si][bi], x, h, w, si == 0 && bi == 0 ? &tap_dw : nullptr,
-                               si == 0 && bi == 0 ? &tap_cm1 : nullptr))
+                               si == 0 && bi == 0 ? &tap_cm1 : nullptr, valid_cols, c->kraken_mode))
                     return nullptr;
                 if (c->diff && si == 0 && bi == 0) {
                     for (auto pair :
@@ -1685,22 +1768,26 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
             }
             if (c->diff) pp_diff_report(c, ("ppocrv6.stage" + std::to_string(si + 1)).c_str(), x.data(), x.size());
         }
+    }
     if (c->large_stem)
         return recognize_svtr(c, x, h, w, out_len, graph_done && c->graph.svtr_prefix_output,
-                              graph_done && c->graph.svtr_decoder_output, mean_confidence);
+                              graph_done && c->graph.svtr_decoder_output, mean_confidence, seq_len);
     if (core_env::on("CRISPEMBED_PPOCRV6_GRAPH_DEBUG"))
         fprintf(stderr, "[ppocrv6-cpu-tap] backbone shape=%dx%d first=%.7g %.7g %.7g %.7g\n", h, w,
                 x.size() > 0 ? x[0] : 0.0f, x.size() > 1 ? x[1] : 0.0f, x.size() > 2 ? x[2] : 0.0f,
                 x.size() > 3 ? x[3] : 0.0f);
-    const int pooled_h = std::max(1, h / 3), pooled_w = std::max(1, w / 2);
+    const int pool_kh = c->kraken_mode ? std::max(1, h) : 3;
+    const int pooled_h = std::max(1, h / pool_kh), pooled_w = std::max(1, w / 2);
+    const float pool_div = float(pool_kh * 2);
     std::vector<float> pooled((size_t)c->head_dw.in_ch * pooled_h * pooled_w, 0.0f);
     for (int cc = 0; cc < c->head_dw.in_ch; ++cc)
         for (int yy = 0; yy < pooled_h; ++yy)
             for (int xx = 0; xx < pooled_w; ++xx) {
                 float sum = 0.0f;
-                for (int ky = 0; ky < 3; ++ky)
-                    for (int kx = 0; kx < 2; ++kx) sum += x[cc * h * w + (yy * 3 + ky) * w + xx * 2 + kx];
-                pooled[cc * pooled_h * pooled_w + yy * pooled_w + xx] = sum / 6.0f;
+                for (int ky = 0; ky < pool_kh; ++ky)
+                    for (int kx = 0; kx < 2; ++kx)
+                        sum += x[(size_t)cc * h * w + (size_t)(yy * pool_kh + ky) * w + xx * 2 + kx];
+                pooled[(size_t)cc * pooled_h * pooled_w + yy * pooled_w + xx] = sum / pool_div;
             }
     x.swap(pooled);
     h = pooled_h;
@@ -1738,10 +1825,10 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
         fprintf(stderr, "[ppocrv6-cpu-tap] head_act2 shape=%dx%d first=%.7g %.7g %.7g %.7g\n", h, w,
                 x.size() > 0 ? x[0] : 0.0f, x.size() > 1 ? x[1] : 0.0f, x.size() > 2 ? x[2] : 0.0f,
                 x.size() > 3 ? x[3] : 0.0f);
-    const int pw = w;
+    const int pw = (c->kraken_mode && seq_len > 0) ? std::clamp(seq_len / 8, 1, w) : w;
     std::vector<float> seq((size_t)pw * c->head_dw.in_ch);
     for (int t = 0; t < pw; ++t)
-        for (int cc = 0; cc < c->head_dw.in_ch; ++cc) seq[t * c->head_dw.in_ch + cc] = x[cc * h * w + t];
+        for (int cc = 0; cc < c->head_dw.in_ch; ++cc) seq[(size_t)t * c->head_dw.in_ch + cc] = x[(size_t)cc * h * w + t];
     pp_diff_report(c, "ppocrv6.head_input", seq.data(), seq.size());
     c->result.clear();
     std::vector<float> all_logits;
@@ -1796,15 +1883,28 @@ extern "C" ppocrv6_ocr_context * ppocrv6_ocr_init(const char * path, int n_threa
         delete c;
         return nullptr;
     }
+    const std::string source_format = core_gguf::kv_str(meta, "ppocrv6.source_format", "paddle");
+    c->kraken_mode = (source_format == "kraken");
+    if (c->kraken_mode && core_env::explicitly_off("CRISPEMBED_PPOCRV6_KRAKEN")) {
+        fprintf(stderr, "ppocrv6: Kraken PP-OCRv6 runtime disabled via CRISPEMBED_PPOCRV6_KRAKEN=0\n");
+        core_gguf::free_metadata(meta);
+        ppocrv6_ocr_free(c);
+        return nullptr;
+    }
     c->variant = core_gguf::kv_str(meta, "ppocrv6.variant", "tiny");
+    const uint32_t meta_h = core_gguf::kv_u32(meta, "ppocrv6.input_height", c->kraken_mode ? 96 : 48);
+    c->input_height = meta_h > 0 ? (int)meta_h : (c->kraken_mode ? 96 : 48);
+    c->right_context = (int)core_gguf::kv_u32(meta, "ppocrv6.right_context", c->kraken_mode ? 56 : 0);
+    c->padding_x = (int)core_gguf::kv_u32(meta, "ppocrv6.padding_x", c->kraken_mode ? 16 : 0);
+    c->svtr_norm_eps = core_gguf::kv_f32(meta, "ppocrv6.svtr_norm_eps", c->kraken_mode ? 1e-6f : 1e-5f);
     c->vocab = core_gguf::kv_str_array(meta, "tokenizer.ggml.tokens");
     c->vocab_size = (int)core_gguf::kv_u32(meta, "ppocrv6.vocab_size", 0);
     // The PP-OCRv6 configs set use_space_char, so PaddleOCR's label list is
     // blank + the dict + ' ' -- which is where vocab_size (18710) gets its two
     // extra classes over the 18708-entry dict the converter emits. Without the
     // trailing space every inter-word class decodes to nothing and the output
-    // is one run-on token.
-    if (c->vocab_size == (int)c->vocab.size() + 2) c->vocab.push_back(" ");
+    // is one run-on token. Kraken codecs include space explicitly.
+    if (!c->kraken_mode && c->vocab_size == (int)c->vocab.size() + 2) c->vocab.push_back(" ");
     if (const char * ref = std::getenv("PPOCRV6_REF")) {
         c->diff = std::make_unique<crispembed_diff::Ref>();
         if (!c->diff->load(ref)) c->diff.reset();
@@ -1848,9 +1948,11 @@ static const char * recognize_raw_impl(ppocrv6_ocr_context * c, const uint8_t * 
     if (mean_confidence) *mean_confidence = -1.0f;
     if (!c || !px || w <= 0 || h <= 0 || (ch != 1 && ch != 3 && ch != 4)) return nullptr;
     std::vector<float> input;
-    const int input_w = resize_normalize(px, w, h, ch, input);
+    int seq_len = 0;
+    const int input_w = c->kraken_mode ? resize_normalize_kraken(c, px, w, h, ch, input, seq_len)
+                                       : resize_normalize(px, w, h, ch, input);
     pp_diff_report(c, "ppocrv6.input", input.data(), input.size());
-    return recognize_nchw(c, input, out_len, input_w, mean_confidence);
+    return recognize_nchw(c, input, out_len, input_w, mean_confidence, seq_len);
 }
 
 extern "C" const char * ppocrv6_ocr_recognize_raw(ppocrv6_ocr_context * c, const uint8_t * px, int w, int h, int ch,
@@ -1875,6 +1977,31 @@ static int recognize_raw_batch_impl(ppocrv6_ocr_context * c, const uint8_t * con
         lengths[i] = 0;
         if (outputs[i] && capacities[i] > 0) outputs[i][0] = '\0';
     }
+    auto copy_output = [&](int i, const char * text, int len) {
+        if (!text || !outputs[i] || capacities[i] <= 0) return false;
+        const int copied = std::min(std::max(0, len), capacities[i] - 1);
+        if (copied > 0) std::memcpy(outputs[i], text, (size_t)copied);
+        outputs[i][copied] = '\0';
+        lengths[i] = copied;
+        return true;
+    };
+    if (c->kraken_mode) {
+        int completed = 0;
+        for (int i = 0; i < count; ++i) {
+            if (!pixels[i] || widths[i] <= 0 || heights[i] <= 0 ||
+                (channels[i] != 1 && channels[i] != 3 && channels[i] != 4))
+                continue;
+            int len = 0;
+            float mean_confidence = -1.0f;
+            float * mean = mean_confidences ? &mean_confidence : nullptr;
+            const char * text = recognize_raw_impl(c, pixels[i], widths[i], heights[i], channels[i], &len, mean);
+            if (text && copy_output(i, text, len)) {
+                ++completed;
+                if (mean_confidences && lengths[i] == len) mean_confidences[i] = mean_confidence;
+            }
+        }
+        return completed;
+    }
     struct prepared_crop {
         int model_width = 0;
         std::vector<float> input;
@@ -1893,14 +2020,6 @@ static int recognize_raw_batch_impl(ppocrv6_ocr_context * c, const uint8_t * con
     // parity-tested scalar path; the first fused lane is tiny's logits graph.
     std::stable_sort(order.begin(), order.end(),
                      [&](int lhs, int rhs) { return model_widths[lhs] < model_widths[rhs]; });
-    auto copy_output = [&](int i, const char * text, int len) {
-        if (!text || !outputs[i] || capacities[i] <= 0) return false;
-        const int copied = std::min(std::max(0, len), capacities[i] - 1);
-        if (copied > 0) std::memcpy(outputs[i], text, (size_t)copied);
-        outputs[i][copied] = '\0';
-        lengths[i] = copied;
-        return true;
-    };
     auto graph_text = [&](const float * logits, int tokens, int classes, float * mean_confidence) {
         std::string text;
         int last = -1;
