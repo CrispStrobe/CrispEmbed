@@ -12,7 +12,7 @@ import struct
 from pathlib import Path
 from typing import TYPE_CHECKING, Iterator
 
-if TYPE_CHECKING:
+if TYPE_CHECKING:  # Metadata checks run without numpy; only the tensor reader needs it.
     import numpy as np
 
 MODEL = "ENC-PSL/Medusa0.2Line-4B"
@@ -253,7 +253,6 @@ def read_safetensors_header(path: Path) -> tuple[dict, int]:
 
 def iter_safetensors_f32(path: Path) -> Iterator[tuple[str, str, list[int], np.ndarray]]:
     """Stream tensors from a safetensors file as contiguous float32 numpy arrays (supports BF16/F16/F32)."""
-    # The metadata checks, which import this module, run without numpy.
     import numpy as np
 
     hdr, data_start = read_safetensors_header(path)
