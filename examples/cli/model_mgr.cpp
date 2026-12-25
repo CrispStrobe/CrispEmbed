@@ -1579,7 +1579,7 @@ static const ModelEntry k_registry[] = {
 
     { "restormer-denoise", "restormer-denoise-f16.gguf",
       "https://huggingface.co/cstr/text-super-resolution-gguf/resolve/main/restormer-denoise-f16.gguf",
-      "Restormer image restoration (26M params, CVPR 2022)", "50 MB", "Apache-2.0",
+      "Restormer image restoration (26M params, CVPR 2022)", "50 MB", "mit",
       "https://huggingface.co/cstr/text-super-resolution-gguf" },
 
     { "scunet-color", "scunet-color-f32.gguf",
@@ -2769,14 +2769,6 @@ static const char * license_notice(const std::string & spdx) {
     return nullptr;
 }
 
-// Warn once per licence tag per process, not on every load.
-static bool first_load_warning(const std::string & spdx) {
-    static std::mutex mutex;
-    static std::set<std::string> warned;
-    std::lock_guard<std::mutex> lock(mutex);
-    return warned.insert(spdx).second;
-}
-
 bool require_license_for_load(const char * path, const char * gguf_license, const char * what) {
     if (!path || !*path) return true;
     const std::string base = std::filesystem::path(path).filename().string();
@@ -2803,16 +2795,7 @@ bool require_license_for_load(const char * path, const char * gguf_license, cons
     std::string label = what && *what ? what : "this model";
     if (entry) label += std::string(" (") + entry->name + ")";
     const char * notice = license_notice(spdx);
-    if (core_env::on("CRISPEMBED_ENFORCE_LICENSE_GATE"))
-        return core_license::require_load(spdx.c_str(), label.c_str(), notice);
-
-    if (first_load_warning(spdx)) {
-        fprintf(stderr,
-                "warning: %s. Loading continues in this release; a later release will refuse it, as "
-                "CRISPEMBED_ENFORCE_LICENSE_GATE=1 does now.\n",
-                core_license::refusal_message(spdx.c_str(), label.c_str(), notice).c_str());
-    }
-    return true;
+    return core_license::warn_or_require_load(spdx.c_str(), label.c_str(), notice);
 }
 
 // Install an entry's companion file (an mmproj vision tower, say) next to the

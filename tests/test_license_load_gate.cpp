@@ -56,6 +56,7 @@ const char * kLicenceEnvs[] = { "CRISPEMBED_ACCEPT_LICENSE",
                                 "CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE",
                                 "CRISPEMBED_ACCEPT_LFM_LICENSE",
                                 "CRISPEMBED_ACCEPT_OXR_LICENSE",
+                                "CRISPEMBED_ACCEPT_OPENRAIL_M_LICENSE",
                                 "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE" };
 void clear_acceptance() {
     for (const char * name : kLicenceEnvs) set_env(name, nullptr);
@@ -129,6 +130,7 @@ static int crispembed_test_main(int, char **) {
         { "tongyi-qianwen-research", "CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE" },
         { "lfm1.0", "CRISPEMBED_ACCEPT_LFM_LICENSE" },
         { "oxr", "CRISPEMBED_ACCEPT_OXR_LICENSE" },
+        { "openrail-m", "CRISPEMBED_ACCEPT_OPENRAIL_M_LICENSE" },
         { "cc-by-nc-4.0", "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE" },
         { "cc-by-nc-sa-3.0", "CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE" },
     };
@@ -324,6 +326,33 @@ static int crispembed_test_main(int, char **) {
         ner = crispembed_ner_init(gliner.c_str(), 1);
         check(not_refused(), "5: default mode warns for GLiNER too");
         if (ner) crispembed_ner_free(ner);
+    }
+
+    // 6. HMER, BTTR and Surya warn as those of 5 do, whatever the file is called.
+    {
+        const std::string any = write_gguf(dir / "any.gguf", { str_kv("general.architecture", "none") });
+        const struct {
+            const char * name;
+            void * (*init)(const char *, int);
+            const char * tag;
+        } engines[] = {
+            { "hmer", crispembed_hmer_ocr_init, "cc-by-nc-sa-3.0" },
+            { "bttr", crispembed_bttr_ocr_init, "cc-by-nc-sa-3.0" },
+            { "surya", crispembed_text_det_init, "openrail-m" },
+        };
+        for (const auto & e : engines) {
+            clear_acceptance();
+            set_env("CRISPEMBED_ENFORCE_LICENSE_GATE", nullptr);
+            e.init(any.c_str(), 1);
+            check(std::strlen(crispembed_model_license_last_refusal()) == 0, "6: default mode warns only");
+            set_env("CRISPEMBED_ENFORCE_LICENSE_GATE", "1");
+            check(e.init(any.c_str(), 1) == nullptr && refusal_names(e.tag), "6: enforced: refused with its licence");
+            check(crispembed_accept_model_license(e.tag) == 1, "6: accept");
+            e.init(any.c_str(), 1);
+            check(std::strlen(crispembed_model_license_last_refusal()) == 0, "6: accepted licence is not refused");
+        }
+        clear_acceptance();
+        set_env("CRISPEMBED_ENFORCE_LICENSE_GATE", nullptr);
     }
 
     // The ABI probe agrees with this translation unit's view of the struct.

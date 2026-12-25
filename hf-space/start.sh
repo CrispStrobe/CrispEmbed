@@ -8,7 +8,8 @@ OCR_MODEL="${CRISPEMBED_OCR_MODEL:-hmer-hw}"
 # The weights of hmer-hw are CC BY-NC-SA 3.0 (trained on CROHME). This demo is not
 # commercial. Choose another model, such as pix2tex-mfr (MIT), if yours is.
 if [ "$OCR_MODEL" = hmer-hw ]; then
-  export CRISPEMBED_ACCEPT_LICENSE="${CRISPEMBED_ACCEPT_LICENSE:-cc-by-nc-sa-3.0}"
+  export CRISPEMBED_ACCEPT_LICENSE="${CRISPEMBED_ACCEPT_LICENSE:-cc-by-nc-sa-3.0}"  # to download
+  export CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE="${CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE:-1}"  # to load
 fi
 SERVER_HOST="${CRISPEMBED_SERVER_HOST:-127.0.0.1}"
 SERVER_PORT="${CRISPEMBED_SERVER_PORT:-8090}"

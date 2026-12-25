@@ -562,7 +562,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-596 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+597 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -573,7 +573,6 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_BACKEND_PATH` | value | unset | path | tuning / config | `examples/cli/main.cpp`, `examples/server/server.cpp` | Optional out-of-tree backend modules (e.g. the CUDA backend archive). |
 | `CRISPEMBED_BIENCODER_ROLES` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/main.cpp` |  |
 | `CRISPEMBED_CACHE_DIR` | set/value | unset | path | tuning / config | `examples/cli/main.cpp`, `examples/cli/model_mgr.cpp` | else |
-| `CRISPEMBED_ENFORCE_LICENSE_GATE` | on | off | bool | default-off experimental / opt-in | `examples/cli/model_mgr.cpp` |  |
 | `CRISPEMBED_INPAINT_STREAM` | on | off | bool | default-off experimental / opt-in | `examples/cli/inpaint_cli.cpp` |  |
 | `CRISPEMBED_INPAINT_TEXT_MASK_SCORE_UNDILATED` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/cli/inpaint_cli.cpp` | one-pixel dilation ring and drop out of the mask (issue 71 owner review, still-street-dbnet). =0 restores the shared OCR scoring. |
 | `CRISPEMBED_LAYOUT_REPEAT` | value | unset | int | tuning / config | `examples/cli/main.cpp` |  |
@@ -666,6 +665,7 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
 | `CRISPEMBED_ACCEPT_LFM_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
+| `CRISPEMBED_ACCEPT_OPENRAIL_M_LICENSE` | value | unset | string | tuning / config | `src/core/license_gate.h` |  |
 | `CRISPEMBED_ACCEPT_OXR_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
 | `CRISPEMBED_ACCEPT_QWEN_RESEARCH_LICENSE` | on/value | off | string | default-off experimental / opt-in | `crispembed/tests/ocr_stage_api.rs`, `examples/server/server.cpp`, `src/core/license_gate.h` |  |
 | `CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE` | value | unset | string | tuning / config | `crispembed/tests/ocr_stage_api.rs`, `src/core/license_gate.h` |  |
@@ -690,6 +690,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_ENCODER_PACKED` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_ENCODER_PACK_MAXTOK` | value | unset | int | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_ENCODER_REPACK` | off/on | mixed (see code) | bool | default-off experimental / opt-in | `src/crispembed.cpp` | else |
+| `CRISPEMBED_ENFORCE_LICENSE_GATE` | on | off | bool | default-off experimental / opt-in | `src/core/license_gate.h` |  |
 | `CRISPEMBED_FOO_REF` | value | unset | path | tuning / config | `src/core/env_value.h` | if (const char * ref = core_env::value("CRISPEMBED_FOO_REF")) { ... } |
 | `CRISPEMBED_GGUF_REPARSE` | value | unset | string | tuning / config | `src/crispembed.cpp` |  |
 | `CRISPEMBED_GPU_DEVICE` | value | unset | value | tuning / config | `src/core/gpu_backend_pref.h` |  |

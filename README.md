@@ -1104,12 +1104,15 @@ licence through `crispembed_ocr_pipeline_last_error`;
 calling thread. Engine feature gates (`CRISPEMBED_TELEOCR=1`, `CRISPEMBED_OXR=1`,
 ...) still apply separately.
 
-**Restricted embedders, rerankers and GLiNER models warn at load, for now.**
+**Restricted embedders, rerankers, GLiNER models, HMER, BTTR and Surya detection
+warn at load, for now.**
 `crispembed_init` and `crispembed_ner_init` serve permissive and restricted
 weights alike, so they take the licence from the registry entry matching the
 file name, or else from the file's own `general.license` (for example
 `jina-v5-*` and `cc-by-nc-*` rerankers, EmbeddingGemma's `gemma`, the LFM2
-embedders and `gliner-lfm` under `lfm1.0`). The acceptance rule is the one
+embedders and `gliner-lfm` under `lfm1.0`). HMER and BTTR are always
+`cc-by-nc-sa-3.0`, and Surya detection `openrail-m`
+(`CRISPEMBED_ACCEPT_OPENRAIL_M_LICENSE=1`). The acceptance rule is the one
 above; download acceptance does not count. In this release an unacknowledged
 load prints one warning per licence and continues. A later release will refuse
 it; set `CRISPEMBED_ENFORCE_LICENSE_GATE=1` to refuse it now. Applications

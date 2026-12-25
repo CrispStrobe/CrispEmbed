@@ -19,6 +19,7 @@
 #include "ggml-backend.h"
 #include "ggml-cpu.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 
 #include <algorithm>
 #include <cassert>
@@ -251,6 +252,10 @@ static bool map_tensors(hmer_ocr_context * ctx) {
 // ---------------------------------------------------------------------------
 
 hmer_ocr_context * hmer_ocr_init(const char * model_path, int n_threads) {
+    // The published weights are trained on CROHME: CC BY-NC-SA 3.0 (registry entry hmer-hw).
+    if (!core_license::warn_or_require_load("cc-by-nc-sa-3.0", "hmer_ocr: HMER (CROHME weights)",
+                                            "non-commercial, share-alike"))
+        return nullptr;
     auto ctx = std::make_unique<hmer_ocr_context>();
     ctx->n_threads = n_threads > 0 ? n_threads : 1;
 

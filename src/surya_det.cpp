@@ -12,6 +12,7 @@
 #include "ggml-cpu.h"
 #include "core/gpu_backend_pref.h"
 #include "core/env_gate.h"
+#include "core/license_gate.h"
 
 #include <chrono>
 #include <cmath>
@@ -188,6 +189,10 @@ static ggml_tensor * find(const std::unordered_map<std::string, ggml_tensor *> &
 }
 
 surya_det_context * surya_det_init(const char * model_path, int n_threads) {
+    // Datalab's modified OpenRAIL-M (registry entry surya-det).
+    if (!core_license::warn_or_require_load("openrail-m", "surya_det: Surya text detection",
+                                            "no use above USD 5M revenue or funding, nor for competing products"))
+        return nullptr;
     auto * ctx = new surya_det_context{};
     ctx->n_threads = n_threads > 0 ? n_threads : 1;
     ctx->dump = core_env::on("SURYA_DET_DUMP");

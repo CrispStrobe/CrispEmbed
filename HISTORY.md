@@ -56,6 +56,12 @@
   417 entries and still passed, which hid all this. It now asks once per repository, waits and
   repeats, and fails if more than 5 % stay unanswered. It also fails if a restricted model
   downloads without consent, or upstream changes a licence after the converted revision.
+- `hmer-hw`, `bttr-hw` and `surya-det` now also check consent when they load, whatever the file is
+  called (`core_license::warn_or_require_load`). They loaded without a word before, so this release
+  warns once, and `CRISPEMBED_ENFORCE_LICENSE_GATE=1` refuses, as for the restricted embedders.
+  `CRISPEMBED_ACCEPT_OPENRAIL_M_LICENSE` is new. Their C entry points no longer leave an older
+  refusal behind after a good load. `test-license-load-gate`: 115 checks pass.
+- `restormer-denoise` is MIT, not Apache-2.0.
 
 ## 24 December 2026 — a model for Ancient Greek accents (DIA-05)
 

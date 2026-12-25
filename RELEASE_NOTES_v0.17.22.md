@@ -12,8 +12,8 @@ PRs #276-#349.
   load until their licence is accepted, like GOT-OCR2, LFM2-VL, TeleOCR, OXR and Jina OCR
   already did. Accept with `crispembed_accept_model_license(tag)` or
   `CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE=1`. `--accept-license` covers the download only.
-  Restricted embedders, rerankers and GLiNER models only print a warning in this release;
-  `CRISPEMBED_ENFORCE_LICENSE_GATE=1` refuses them already.
+  Restricted embedders, rerankers and GLiNER models, `hmer-hw`, `bttr-hw` and `surya-det` only
+  print a warning in this release; `CRISPEMBED_ENFORCE_LICENSE_GATE=1` refuses them already.
 - **Compute stored MPNet vectors again.** Every MPNet embedding was wrong in v0.17.21 and
   before, short texts most (see "Embeddings and entities" below). The model files are right and
   need no new download.
