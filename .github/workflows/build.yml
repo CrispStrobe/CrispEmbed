@@ -176,7 +176,7 @@ jobs:
       - name: pub.dev release preflight contracts (model-free)
         run: python3 tests/test_pubdev_release_gate.py -v
       # NumPy 2.2.6 predates Python 3.14; do not use the moving runner Python.
-      # Only for the next step: the build below keeps the Python of the runner.
+      # Only for the next two steps: the build below keeps the Python of the runner.
       - id: numpy-python
         uses: actions/setup-python@v5
         with:
@@ -189,7 +189,10 @@ jobs:
           "$PYTHON" -m pip install -q numpy==2.2.6
           "$PYTHON" tests/test_unlimited_ocr2_quant_policy.py
       - name: OCR review client copying and older-library fallback
-        run: python3 tests/test_ocr_review_binding.py
+        env:
+          PYTHON: ${{ steps.numpy-python.outputs.python-path }}
+        run: |
+          "$PYTHON" tests/test_ocr_review_binding.py
 
       - &submodules
         name: Fetch native dependencies

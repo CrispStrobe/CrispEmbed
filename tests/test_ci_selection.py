@@ -772,6 +772,15 @@ class LeanPullRequestWorkflowTests(unittest.TestCase):
                     else:
                         self.assertRegex(head, r"(?m)^    needs: (linux$|\[linux, )", f"{job} must depend on the selector")
 
+    def test_checks_that_need_numpy_run_with_the_python_that_has_it(self) -> None:
+        # The build keeps the runner's own python3, which has no packages.
+        steps = workflow_jobs("build.yml")["linux"][1]
+        for script in ("test_unlimited_ocr2_quant_policy.py", "test_ocr_review_binding.py"):
+            own = [step for step in steps if script in step]
+            self.assertEqual(len(own), 1, script)
+            self.assertIn(f'"$PYTHON" tests/{script}', own[0])
+            self.assertIn("steps.numpy-python.outputs.python-path", own[0])
+
     def test_jobs_and_steps_run_unless_the_selector_says_false(self):
         # Nothing sums the jobs up at the end, because such a job waits for a
         # machine once more. So a lost output must build, and a failed selector
