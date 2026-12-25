@@ -1,0 +1,117 @@
+{
+  "hebrew-rashi": {
+    "crisp-diacritics rules": {
+      "words": 6033,
+      "words_right": 83.42,
+      "words_right_without_endings": 83.71,
+      "marks_wrong": 6.91,
+      "lines_not_comparable": 0,
+      "unknown": 13.74,
+      "unknown_right": 61.76,
+      "possible": 80.61
+    },
+    "engine:marks-older-hebrew": {
+      "model_sha256": "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b",
+      "words": 6033,
+      "words_right": 69.65,
+      "words_right_without_endings": 71.03,
+      "marks_wrong": 12.74,
+      "lines_not_comparable": 0,
+      "unknown": 13.74,
+      "unknown_right": 34.5,
+      "possible": 80.61
+    },
+    "engine:marks-hebrew": {
+      "model_sha256": "1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef",
+      "words": 6033,
+      "words_right": 71.57,
+      "words_right_without_endings": 72.25,
+      "marks_wrong": 11.98,
+      "lines_not_comparable": 0,
+      "unknown": 13.74,
+      "unknown_right": 50.06,
+      "possible": 80.61
+    },
+    "previous": {
+      "words": 6033,
+      "words_right": 70.41,
+      "words_right_without_endings": 70.94,
+      "marks_wrong": 20.26,
+      "lines_not_comparable": 0,
+      "unknown": 13.74,
+      "unknown_right": 0.0,
+      "possible": 80.61
+    },
+    "known+marks-older-hebrew": {
+      "model_sha256": "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b",
+      "words": 6033,
+      "words_right": 73.83,
+      "words_right_without_endings": 74.51,
+      "marks_wrong": 11.27,
+      "lines_not_comparable": 0,
+      "unknown": 13.74,
+      "unknown_right": 34.5,
+      "possible": 80.61
+    }
+  },
+  "hebrew-yerushalmi": {
+    "crisp-diacritics rules": {
+      "words": 6007,
+      "words_right": 68.45,
+      "words_right_without_endings": 69.0,
+      "marks_wrong": 12.97,
+      "lines_not_comparable": 0,
+      "unknown": 21.72,
+      "unknown_right": 37.16,
+      "possible": 69.54
+    },
+    "engine:marks-older-hebrew": {
+      "model_sha256": "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b",
+      "words": 6007,
+      "words_right": 56.92,
+      "words_right_without_endings": 58.68,
+      "marks_wrong": 18.5,
+      "lines_not_comparable": 0,
+      "unknown": 21.72,
+      "unknown_right": 19.16,
+      "possible": 69.54
+    },
+    "engine:marks-hebrew": {
+      "model_sha256": "1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef",
+      "words": 6007,
+      "words_right": 59.06,
+      "words_right_without_endings": 59.85,
+      "marks_wrong": 16.54,
+      "lines_not_comparable": 0,
+      "unknown": 21.72,
+      "unknown_right": 30.96,
+      "possible": 69.54
+    },
+    "previous": {
+      "words": 6007,
+      "words_right": 58.6,
+      "words_right_without_endings": 59.38,
+      "marks_wrong": 25.24,
+      "lines_not_comparable": 0,
+      "unknown": 21.72,
+      "unknown_right": 0.0,
+      "possible": 69.54
+    },
+    "known+marks-older-hebrew": {
+      "model_sha256": "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b",
+      "words": 6007,
+      "words_right": 62.33,
+      "words_right_without_endings": 63.34,
+      "marks_wrong": 16.36,
+      "lines_not_comparable": 0,
+      "unknown": 21.72,
+      "unknown_right": 19.16,
+      "possible": 69.54
+    }
+  },
+  "rules": {
+    "package": "crisp-diacritics d19409a8f9e0325ba2dcc65668b1d812cf904c49",
+    "file": "hebrew.cdr",
+    "sha256": "6471536a1d8a7fbc2967e982f88529c56ebea9fcaff9cf32bed74e4c071b1f0f"
+  }
+}
