@@ -439,6 +439,19 @@ activation archive and bounded CTC probability evidence are already retained
 above; do not regenerate consumed references. Independent Paddle-backbone,
 broader corpus/backend quality and calibration remain separate.
 
+## Fewer CI jobs — 25 December 2026
+
+A job waited 60 to 110 minutes for a machine and then ran for 0 to 5. The two WASM
+workflows and Rust crates now have one job each ([guide](docs/ci-selection.md)), 3
+instead of 10 for a change of the library, and none of them waits for another. Next:
+
+- Build and inpainting: the selector and the result job are two more waits around the
+  builds. Move the checks of the selector that need no other job into the Linux build.
+- Lint (documented variables), Secret scan, Model-free controls and Model download
+  metadata are jobs of seconds on Linux. Run them as steps of one job, each reported.
+- A push to `main` repeats what the pull request ran on the same tree. Let the selector
+  skip a lane whose run on the identical tree has passed.
+
 ## Word alignment follow-ups — 24 December 2026
 
 awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:

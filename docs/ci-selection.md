@@ -2,10 +2,17 @@
 
 The ordinary Build, OCR WASM, embedding WASM, Rust crates and inpainting CLI
 workflows share [`tools/ci_selection.py`](../tools/ci_selection.py). Every PR to
-`main` and every push to `main` starts a small selection job. Only selected
-builds start runners or fetch their native dependencies. A final result job
-checks that every selected job succeeded and that every skipped job was
-explicitly unselected.
+`main` and every push to `main` selects first. Only selected builds run or fetch
+their native dependencies.
+
+Build and inpainting have several lanes: a small selection job, the selected
+jobs, and a final result job that checks that every selected job succeeded and
+that every skipped job was explicitly unselected. The two WASM workflows and
+Rust crates have one lane each, so one job selects, builds and reports. Three
+jobs in a row waited for a machine three times, often an hour each, for seconds
+of work. Their steps run unless the selector says exactly `false`. The ARM64
+signature check of the Rust wrapper is a type check for that target in the same
+job; it needs no ARM machine.
 
 This routing does not change the source-pinned model qualification, evidence,
 publication, release or preservation workflows. Their existing triggers and
@@ -134,8 +141,8 @@ PR starts no run and a required check would never report:
 - `Rust crates result`
 - `Inpainting result`
 
-Each result job uses
-`if: always()` and verifies the selector plus all its conditional dependencies.
+The jobs of the WASM and Rust workflows carry the name themselves. Each result
+job of the other two uses `if: always()` and verifies the selector plus all its conditional dependencies.
 A failed/cancelled selector, missing output, selected job that was skipped,
 failed/cancelled job, or unchecked dependency fails the result. This avoids
 treating a skipped required job as proof that its work succeeded. When the selector succeeded and

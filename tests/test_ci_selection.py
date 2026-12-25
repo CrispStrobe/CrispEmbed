@@ -551,6 +551,12 @@ ALWAYS_RUN = {
     "tests/test_ocr_review_binding.py",
 }
 ORDINARY = ("build.yml", "build-wasm.yml", "build-wasm-embed.yml", "rust-crates.yml", "inpaint-cli.yml")
+# These have one lane, so one job selects, builds and reports (its lane, and its
+# stable check name). The others share a selector and end with a result job.
+SINGLE = {"build-wasm.yml": ("wasm_ocr", "OCR WASM result"),
+          "build-wasm-embed.yml": ("wasm_embed", "Embedding WASM result"),
+          "rust-crates.yml": ("rust", "Rust crates result")}
+FANOUT = tuple(name for name in ORDINARY if name not in SINGLE)
 # Label events other than ci:full get their own concurrency group, so they
 # cannot cancel the PR's real run (their jobs skip).
 LABEL_ONLY_FULL = "(github.event.action != 'labeled' || github.event.label.name == 'ci:full')"
@@ -742,6 +748,9 @@ class LeanPullRequestWorkflowTests(unittest.TestCase):
                 # skips with it.
                 selector = jobs.split("\n    steps:", 1)[0]
                 self.assertIn(f"if: github.event.pull_request.draft != true && {LABEL_ONLY_FULL}", selector)
+                if filename in SINGLE:
+                    self.assertEqual(len(re.findall(r"(?m)^  ([\w-]+):\n", jobs)), 1)
+                    continue
                 result = jobs.split("\n  result:\n", 1)[1].split("\n    needs:", 1)[0]
                 self.assertIn(LABEL_ONLY_FULL, result)
                 for job in re.findall(r"(?m)^  ([\w-]+):\n", jobs)[1:]:
@@ -752,7 +761,7 @@ class LeanPullRequestWorkflowTests(unittest.TestCase):
         # An idle result job is skipped (GitHub counts that as passing). It must
         # still run when the selector did not succeed or when any lane its
         # check command verifies was selected ("bundle" implies "mobile").
-        for filename in ORDINARY:
+        for filename in FANOUT:
             workflow = (ROOT / ".github/workflows" / filename).read_text()
             with self.subTest(workflow=filename):
                 result = workflow.split("\n  result:\n", 1)[1]
@@ -767,6 +776,33 @@ class LeanPullRequestWorkflowTests(unittest.TestCase):
                     self.assertIn("mobile", skip_lanes)
                     self.assertTrue(all(ci.selection(["flutter/x"], event_name=e)["lanes"]["mobile"]
                                         for e in ("push", "pull_request")))
+
+    def test_single_job_builds_unless_its_selector_says_false(self):
+        # The job cannot be skipped apart from drafts and labels, so its result
+        # is that of the workflow. After the selection, every step has to run
+        # unless the lane is exactly 'false': a lost output must build.
+        for filename, (lane, name) in SINGLE.items():
+            workflow = (ROOT / ".github/workflows" / filename).read_text()
+            job, steps = workflow.split("\njobs:\n", 1)[1].split("\n    steps:\n", 1)
+            with self.subTest(workflow=filename):
+                self.assertIn(f"\n    name: {name}\n", job)
+                self.assertNotIn("continue-on-error", workflow)
+                self.assertIn(lane, ci.LANES)
+                self.assertEqual(ci.WORKFLOW_LANES[".github/workflows/" + filename], (lane,))
+                steps = re.split(r"(?m)^      - ", steps)[1:]
+                select = next(i for i, step in enumerate(steps) if "uses: ./.github/actions/ci-select" in step)
+                self.assertIn("run: python3 tests/test_ci_selection.py -v", steps[select - 1])
+                for step in steps[:select + 1]:
+                    self.assertNotRegex(step, r"(?m)^        if:")
+                self.assertGreater(len(steps), select + 3)
+                for step in steps[select + 1:]:
+                    conditions = re.findall(r"(?m)^        if: (.*)$", step)
+                    self.assertEqual(conditions, [f"steps.select.outputs.{lane} != 'false'"], step.splitlines()[0])
+
+    def test_rust_job_checks_the_arm64_signatures(self):
+        workflow = (ROOT / ".github/workflows/rust-crates.yml").read_text()
+        self.assertIn("          targets: aarch64-unknown-linux-gnu\n", workflow)
+        self.assertIn("cargo check --workspace --target aarch64-unknown-linux-gnu\n", workflow)
 
     def test_label_condition_and_group_evaluate_as_intended(self):
         def evaluate(expression, action, label):
@@ -839,6 +875,8 @@ class WorkflowInvariantTests(unittest.TestCase):
                             self.assertEqual(eval(expression, {"__builtins__": {}}),
                                              ref_type != "tag" and event in ("push", "pull_request"))
                 self.assertNotIn("paths-ignore:", workflow)
+                if filename in SINGLE:
+                    continue
                 result = workflow.split("\n  result:\n", 1)[1]
                 self.assertRegex(result.split("\n    needs:", 1)[0], r"\n    if: .*\balways\(\)")
 
