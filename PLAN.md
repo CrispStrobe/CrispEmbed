@@ -153,6 +153,22 @@ apply to every lane. Claim one ID in the state column before starting.
 Not planned: seq2seq or general language models as the engine, ONNX Runtime in
 an app, training on Tashkeela, predicted cantillation or recitation marks.
 
+## Medieval manuscript HTR — 25 December 2026
+
+Handwritten text recognition and layout segmentation for medieval manuscripts
+(targeting diplomatic transcription of sources such as `manuscripta.at`).
+CrispFolio is the first consumer ([its lanes](https://github.com/CrispStrobe/CrispFolio/blob/main/docs/PLAN.md)).
+Only permissive/redistributable weights (Apache-2.0, MIT, CC-BY-4.0) are
+eligible; non-commercial research weights (such as `stanford-oval/churro-3B`,
+Qwen Research License) are excluded.
+
+| ID | State | Bounded scope | Files | Exit evidence |
+|---|---|---|---|---|
+| HTR-01 | Done ([record](HISTORY.md#medieval-manuscript-htr--25-december-2026)) | Kraken PP-OCRv6 recognizers (`small-models-for-glam/kraken-ppocrv6-{tiny,small,medium}`, Apache-2.0): extend converter (`RepDWConv` algebraic fusion, UUID-prefixed safetensors, `kraken_meta` codec/height) and `src/ppocrv6_ocr.cpp` (`input_height` from metadata, `invert_rgb` normalization, right-context padding, masked SE/SVTR attention, NFD CTC decode). Preserve Paddle `H=48` BGR path bit-identically. | `models/convert-ppocrv6-to-gguf.py`, `src/ppocrv6_ocr.cpp`, `tests/test_ppocrv6_kraken.py` | Exact Python↔C++ numerical parity (logit max abs < `1e-4`, cosine `1.000000`, identical decoded text) on synthetic and real `tiny`/`small` checkpoints; Paddle `H=48` BGR path untouched. |
+| HTR-02 | Open | Medieval TrOCR recognizers (`LaMOP/TrOCR_Manicule_2026_Latin_Medieval`, `magistermilitum/tridis_v2_HTR_historical_manuscripts`, MIT) on existing `src/trocr.cpp` after verifying tokenizer/decoder compatibility. | `models/convert-trocr-to-gguf.py`, `src/trocr.cpp` | Exact greedy decode parity against Transformers on held-out medieval line crops; F16/Q8_0 comparison. |
+| HTR-03 | Open (next after HTR-01) | Kraken BLLA baseline/region layout segmenter (`small-models-for-glam/kraken-blla-base`, Apache-2.0, ~1.3M VGSL CNN+BiLSTM): converter (`blla.mlmodel` protobuf / safetensors → GGUF `kraken_blla`), native runtime (`5×Conv+ReLU+GN(32)` + separable horizontal/vertical `BiLSTM(32)` + `1×1` sigmoid head + baseline/region vectorization + column reading order), C ABI (`crispembed_blla_*`). | `models/convert-kraken-blla-to-gguf.py`, `src/kraken_blla.{h,cpp}`, `src/crispembed.{h,cpp}`, `CMakeLists.txt`, `tests/test_kraken_blla.cpp` | Exact forward-pass parity against Python VGSL on synthetic and real weights + baseline/region vectorization unit tests on two-column and marginalia layouts. |
+| HTR-04 | Open | `ENC-PSL/Medusa0.2Line-4B` (CC-BY-4.0, Qwen3.5-4B fine-tune) optional high-tier diplomatic VLM recognizer for hard cursive/abbreviated lines. | Qwen3.5-VL converter/runtime lane | Parity against Transformers on held-out medieval lines; sub-3 GB Q4_K qualification check. |
+
 ## Compact OCR support and quality gates
 
 This plan governs new OCR adoption and promotion of existing models and

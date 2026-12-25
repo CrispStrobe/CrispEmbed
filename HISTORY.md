@@ -1,3 +1,25 @@
+## Medieval manuscript HTR — 25 December 2026
+
+- **HTR-01 (`kraken-ppocrv6-{tiny,small,medium}`, Apache-2.0):** Extended
+  `models/convert-ppocrv6-to-gguf.py` to auto-detect Kraken `.safetensors`
+  checkpoints (`kraken_meta` UUID prefix, `codec`, `height`, `variant`),
+  algebraically fuse `RepDWConv` (`bn(conv_bn(x) + conv1(x) + x)`) and 1-D guide
+  BatchNorms into CrispEmbed's `rec.*` GGUF tensor layout (F16 backbone, F32 head),
+  and emit Kraken metadata (`ppocrv6.source_format=kraken`, `ppocrv6.input_height`,
+  `ppocrv6.right_context=56`, `ppocrv6.padding_x=16`, `ppocrv6.svtr_norm_eps=1e-6`).
+- Extended `src/ppocrv6_ocr.cpp` with metadata-dispatched Kraken inference
+  (`resize_normalize_kraken` with RGB `tensor_invert`, dynamic `input_height`,
+  `avg_pool2d((h, 2))`, valid-column SE pooling, masked `LightSVTRNeck` `local_conv`
+  and attention truncation, exact `erff` GELU, and `CRISPEMBED_PPOCRV6_KRAKEN=0` /
+  `CRISPEMBED_PPOCRV6_KRAKEN_PAD_X` gates). Existing Paddle `H=48` BGR paths are
+  untouched.
+- **Parity evidence (`tests/test_ppocrv6_kraken.py` against unfused NumPy reference of
+  `mittagessen/kraken`):**
+  - Synthetic `tiny` F32: `logits_cos=1.000000`, `max_abs=4.768e-7`; F16: `1.000000`, `max_abs=1.066e-4`.
+  - Real `small-models-for-glam/kraken-ppocrv6-tiny` (1,623 classes, `H=96`, 1.7 MiB F16 / 2.6 MiB F32): F32 `logits_cos=1.000000`, `max_abs=5.579e-5`; F16 `logits_cos=0.999962`.
+  - Real `small-models-for-glam/kraken-ppocrv6-small` (1,623 classes, `H=96`, 7.2 MiB F16 / 12.2 MiB F32): F32 `logits_cos=1.000000`, F16 `logits_cos=0.999999`.
+  - Both real F16 GGUFs decode a rendered Latin line (`In principio erat uerbum`) verbatim in scalar and batch modes (`parity=PASS`).
+
 ## Faster CPU encoders, unknown characters, entity offsets — 24 December 2026
 
 - **Faster Q8_0 and Q4_K encoders on x86-64 CPUs.** The matrices of the encoder layers
