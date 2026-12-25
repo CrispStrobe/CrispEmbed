@@ -19,7 +19,15 @@ crispembed -m awesome-align-co-q8_0.gguf \
 
 ## Getting a model
 
-No converted file is published yet. Convert one from Hugging Face:
+Converted files are on Hugging Face:
+
+| Repository | For |
+|---|---|
+| [cstr/awesome-align-co-GGUF](https://huggingface.co/cstr/awesome-align-co-GGUF) | German, French, Romanian and Chinese with English |
+| [cstr/philberta-word-alignment-GGUF](https://huggingface.co/cstr/philberta-word-alignment-GGUF) | Ancient Greek with English and Latin |
+| [cstr/ugarit-grc-alignment-GGUF](https://huggingface.co/cstr/ugarit-grc-alignment-GGUF) | Ancient Greek with many languages |
+
+To convert one yourself:
 
 ```bash
 python models/convert-bert-to-gguf.py --model aneuraz/awesome-align-with-co \
