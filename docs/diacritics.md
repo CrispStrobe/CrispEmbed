@@ -206,6 +206,23 @@ with the words that stand alone in up to 6,300 words of each text:
 The last two columns are shares of the doubtful words that are wrong. The probability is not fitted as
 above, and the marked text is the same with and without the readings.
 
+### Does an Arabic word analyser help to choose?
+
+No. [Camel Morph](https://huggingface.co/cstr/camel-morph-msa-v1.0) knows which marks a word of today's
+Arabic can have, apart from its context. `tools/diacritics/analyser.py` asks it about the doubtful words
+of Ichkil Q8 (below 0.8, up to four other readings, endings left out of the comparison), in some 3,000
+words of each text:
+
+| Text | Doubtful, wrong | Another reading that the analyser knows: gained, lost | Right among the first two others: by the model, known ones first | Unknown readings left out: others kept, right ones kept |
+|---|---:|---:|---:|---:|
+| Arabic news | 231 | 12, 14 | 144, 145 | 50 %, 75 % |
+| Classical Arabic | 111 | 9, 6 | 87, 86 | 55 %, 83 % |
+| WikiNews | 284 | 21, 12 | 183, 185 | 53 %, 79 % |
+
+Taking a known reading instead of an unknown one changes the words by 0.1 % in sum, and most of what it
+spoils are names (السُّعُودِيَّة). Leaving out unknown readings loses a fifth of the right ones. So the
+engine does not use the 12 MB of the database, and the order of the model stays.
+
 ## Corrections to the first proposal
 
 | Proposal | Finding |
