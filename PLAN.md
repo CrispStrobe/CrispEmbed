@@ -129,6 +129,102 @@ Remaining, in order:
    PosFormer consent to `crispembed_accept_model_license` first, accept `libggml*.so.1`, and
    can then enable `doc-split` in release builds.
 
+## Document-VLM gap closure — 20 December 2026 (active continuation)
+
+The 20 December follow-up lane is extended by
+[docs/vlm-gap-closure-20261220.md](docs/vlm-gap-closure-20261220.md) and
+[`tests/results/vlm-gap-closure-20261220/`](tests/results/vlm-gap-closure-20261220/README.md)
+to close the remaining backend, upstream-parity, stage-intermediate,
+quantization-loss and performance-evidence gaps. Acceptance gates: native CER within
+2 percentage points of matched upstream, quantized CER within 5 percentage points
+(and 5% relative where meaningful) of F16 with `crispembed-diff` attribution, and
+all captured stages at cosine >= 0.97. Compact receipts stay in
+`tests/results/vlm-gap-closure-20261220/`; full raw dumps remain in hosted
+Kaggle/Colab/GitHub artifacts with hashes in the receipts. Completed in this pass: a Hub-verified 25-entry
+`tools/vlm_gap_closure/` manifest and panel runner; complete CUDA-T4 and Vulkan-T4
+six-page panels for GLM-OCR, PaddleOCR-VL, OvisOCR2 and LightOnOCR-2 (all 24 runs
+rc 0, CER matching CPU except one PaddleOCR Kafka char on CUDA); Qwen3-VL
+fine-stage diff (398 stages/image: fox control all stages >=0.97, strict 92
+failures; alpha/omega pre-resize mismatch explained separately); and the real
+Transformers-hooked LightOnOCR-2 degraded-page diff with opt-in
+`CRISPEMBED_LIGHTONOCR2_HF_PARITY=1` (legacy 16.29% CER -> parity 4.33% vs
+upstream 3.51%; Q4_K parity 5.77%, relative loss 33.26% rejected; final
+norm/logits stage parity remains open). Raw LightOnOCR-2 reference/F16 dumps are
+retained in a private Kaggle dataset with SHA-256 manifests. Remaining work:
+other models' six-page backend panels and all-stage/quant receipts, warm timing
+and peak-memory capture, MiniCPM/GLM/Unlimited stage and GPU paths, and local
+Metal-M1/RTX-A1000 measurements. No default, alias, published artifact, quantizer
+policy or app pin changed.
+
+## Document-VLM pipeline follow-ups and stage-diff audit — 20 December 2026
+
+Lane `feat/vlm-pipeline-diff-audit-20261220` (completed; claim released) audited
+why the 20 December non-qualifying document-VLM panel entries failed, extended
+missing stage capture opt-in, and separated fixable pipeline setup from model
+limits. Evidence: [follow-up receipt](tests/results/vlm-followup-20261220.json),
+[matched upstream runtime receipt](tests/results/vlm-upstream-matched-20261220.json),
+[stage-diff coverage audit](docs/vlm-stage-diff-audit.md), and
+[MinerU fine-stage receipt](tests/results/mineru25/fine-stage-validation-20261220.json).
+The matched upstream receipt records OvisOCR2 through vLLM 0.22.1 README code,
+LightOnOCR-2 through the Transformers README (`bf16`/`sdpa`/default sampling),
+and Qwen3-VL through the Transformers quickstart (`dtype=auto`→bf16/`sdpa`);
+the earlier initial upstream arms in the follow-up receipt were not runtime-matched
+and are superseded for those comparisons.
+No runtime default, alias, published artifact, quantizer policy or app pin changed.
+
+- **Opt-in fine stages (source `313997405`):** `src/qwen2vl_ocr.h`/`src/qwen2vl_ocr.cpp`
+  emit per-block vision `norm1/qkv/attn/post_attn/norm2/mlp` and per-layer decoder
+  `attn_norm/attn/post_attn/ffn_norm/ffn_gate/ffn_up/ffn` only when requested.
+  `tools/mineru25_validate.py reference --fine-stages` writes 360 extra real-HF
+  stages (424 total) with `mineru25.fine_stages=1`; `tests/mineru25_diff.cpp`
+  automatically requires all 424 for new references and keeps old 64-stage
+  references unchanged. `tools/ci-heavy/qwen3vl_stage_diff.py --fine-stages` adds
+  340 stages plus `llm_logits_last`; the default-off `CRISPEMBED_QWEN2VL_FINE_STAGES=1`
+  flag is documented in `docs/environment-variables.md`. On the hosted formula
+  case all 424 stages were observed once and finite; strict v1 failed 89 stages
+  with first `vis_layer_19`, and v2 failed `vis_layer_18.mlp` and `vis_layer_24.mlp`
+  that the coarse 64-stage v2 gate passed. Existing gates/receipts are unchanged.
+- **MinerU pipeline vs model:** the six-page panel used generic single-image
+  recognition at 1024 cap, not MinerU's native full-document layout/crop route.
+  The native route at 2048 cap measures 0.85% mean / 2.68% max text CER (form
+  1.88%, degraded 2.68%; all six under 3%). Independent layout/table/reading-order
+  gold remains open, so document parsing is still not promotion-ready.
+- **LightOnOCR-2 cap vs degraded gap:** form 28.01% at 1024 cap was truncation;
+  Q4_K 4096 scored 2.85% and F16 4096 scored 1.84%, normalized-equal to matched
+  upstream. The matched Transformers README run (pinned revision, bf16 CUDA,
+  default `sdpa`, processor `longest_edge=1540`, official sampling `do_sample=true,
+  T=0.2, top_p=0.9`) at 4096 scored 1.12% mean / 3.30% max (seed 0), 1.08% / 3.09%
+  (seed 1) and 1.15% / 3.51% greedy; degraded 3.09–3.51% still misses 3% upstream,
+  while native degraded is materially worse (Q4_K 13.20%, F16 16.29%). Seeded form
+  at 1024 cap was 30.76% truncated. Clean/table pages are strong. A real pinned
+  all-stage LightOnOCR-2 trace is still required (legacy dumper warns it is partial
+  vision-only).
+- **OvisOCR2 full-page fit:** the native panel forced-fit 22,320→912 patches and
+  capped at 1024. The matched vLLM 0.22.1 README path (verified source/prompt,
+  full-grid T4, FP16 auto-fallback and TRITON_ATTN compatibility fallback because
+  unmodified default FLASHINFER fails head_dim-256 warmup on T4) scored 2.83%
+  mean / 12.58% max at the official 16,384 cap, and 4.53% / 12.58% at panel 1024
+  cap; table 0%, English 0.37%, Kafka 0.79%, German 1.36%, form 1.88%, degraded
+  12.58%. Degraded remains 12.58% at full resolution (native fitted 28.25%), so
+  the bounded ≤1024-patch crop profile stays the only qualified profile. An opt-in
+  larger-page/tiled path and its numerical/gate/memory evidence remain open;
+  2048-patch numerical gate still fails and Q8/Q4 stay rejected.
+- **Qwen3-VL current-source gap:** fresh F16 (4.79% mean; form 8.08%, degraded
+  6.80%, table 10.72%) and Q8_0 (table 10.72%, same text as F16) fail much worse
+  than the matched Transformers quickstart/bf16 1 MP run (1.61% mean / 6.80% max
+  greedy, 1.50% / 6.19% official sample seed 0; table 0.0%, form 1.84–1.88%,
+  degraded 6.19–6.80%). F16 and Q8_0 diverge from upstream identically at table
+  token 53 (and earlier on form/degraded/German/Kafka), so weight precision is not
+  the explanation; degraded matches upstream at 6.80% and misses 3% upstream too.
+  Run the opt-in fine-stage trace on the current source and freeze a receipt
+  before any parity or promotion claim; the processor-default 16M cap OOMed on T4
+  form (29.70 GiB allocation), leaving a larger-GPU default-resolution reference
+  open.
+- **Unchanged limits:** InternVL2 and Unlimited-OCR-2 upstream-model/receipt
+  failures remain model/document-quality limits as recorded; #287 remains blocked
+  on Paddle checkpoint identity; #297 awaits owner review; no blocked/failing PR is
+  merged. All hosted follow-ups cover only the frozen six development pages.
+
 ## Diacritic restoration — 24 December 2026
 
 Add vowel points and accents to Hebrew, Arabic and Ancient Greek as character

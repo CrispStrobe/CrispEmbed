@@ -15,6 +15,11 @@ Examples (see docs/mineru25-pro.md for installation):
   python tools/mineru25_validate.py compare --reference reference.json \
     --native build/test-mineru25-run --gguf mineru25-f32.gguf \
     --image page.png --output comparison.json
+
+Pass ``reference --fine-stages`` with ``--dump-reference`` to capture the 360
+additional per-layer norm/QKV/attention/post-attn/MLP stages (424 total) and
+write ``mineru25.fine_stages=1``; tests/mineru25_diff.cpp then requires them
+automatically while old 64-stage references keep their original contract.
 """
 
 from __future__ import annotations
@@ -268,13 +273,20 @@ def reference(args):
 
         if args.dump_reference:
             handles = []
+            def stage_value(output):
+                return output[0] if isinstance(output, tuple) else output
             def output_hook(name):
                 def hook(_module, _args, output):
                     if name not in stage:
-                        value = output[0] if isinstance(output, tuple) else output
+                        value = stage_value(output)
                         if name == "llm_logits_last":
                             value = value[:, -1:, :]
                         stage[name] = value.detach().float().cpu().squeeze(0).numpy().copy()
+                return hook
+            def input_hook(name):
+                def hook(_module, args):
+                    if name not in stage and args and isinstance(args[0], torch.Tensor):
+                        stage[name] = args[0].detach().float().cpu().squeeze(0).numpy().copy()
                 return hook
             visual = model.model.visual
             language = model.model.language_model
@@ -284,6 +296,26 @@ def reference(args):
             handles.extend(block.register_forward_hook(output_hook(f"llm_layer_{i}")) for i, block in enumerate(language.layers))
             handles.append(language.norm.register_forward_hook(output_hook("llm_final_norm")))
             handles.append(model.lm_head.register_forward_hook(output_hook("llm_logits_last")))
+            if args.fine_stages:
+                for i, block in enumerate(visual.blocks):
+                    prefix = f"vis_layer_{i}."
+                    handles.append(block.norm1.register_forward_hook(output_hook(prefix + "norm1")))
+                    handles.append(block.attn.qkv.register_forward_hook(output_hook(prefix + "qkv")))
+                    handles.append(block.attn.register_forward_hook(output_hook(prefix + "attn")))
+                    handles.append(block.norm2.register_forward_pre_hook(input_hook(prefix + "post_attn")))
+                    handles.append(block.norm2.register_forward_hook(output_hook(prefix + "norm2")))
+                    handles.append(block.mlp.register_forward_hook(output_hook(prefix + "mlp")))
+                for i, block in enumerate(language.layers):
+                    prefix = f"llm_layer_{i}."
+                    handles.append(block.input_layernorm.register_forward_hook(output_hook(prefix + "attn_norm")))
+                    handles.append(block.self_attn.register_forward_hook(output_hook(prefix + "attn")))
+                    handles.append(block.post_attention_layernorm.register_forward_pre_hook(
+                        input_hook(prefix + "post_attn")))
+                    handles.append(block.post_attention_layernorm.register_forward_hook(
+                        output_hook(prefix + "ffn_norm")))
+                    handles.append(block.mlp.gate_proj.register_forward_hook(output_hook(prefix + "ffn_gate")))
+                    handles.append(block.mlp.up_proj.register_forward_hook(output_hook(prefix + "ffn_up")))
+                    handles.append(block.mlp.register_forward_hook(output_hook(prefix + "ffn")))
             def language_input(_module, _args, kwargs):
                 if "llm_embed" not in stage:
                     stage["llm_embed"] = kwargs["inputs_embeds"].detach().float().cpu()[0].numpy().copy()
@@ -320,6 +352,8 @@ def reference(args):
             writer.add_string("mineru25.task", args.task)
             writer.add_string("mineru25.dtype", args.dtype)
             writer.add_string("mineru25.image_sha256", sha256(args.image))
+            if args.fine_stages:
+                writer.add_string("mineru25.fine_stages", "1")
             for index, axis in enumerate("thw"):
                 writer.add_uint32("qwen2vl.grid_" + axis, captures[0]["grid_thw"][index])
             stage["input_ids"] = np.asarray(captures[0]["input_ids"], dtype=np.float32)
@@ -353,6 +387,7 @@ def reference(args):
         "text": texts[0], "eos": eos, "capped": not eos and len(output) >= effective_max_tokens,
         "timing": {"load_ms": load_ms, "runs_ms": runs,
                    "scope": "resident helper resize+processor+input transfer+vision+prefill+decode+output transfer+detokenize"},
+        "fine_stages": args.fine_stages,
         "stages": sorted(stage), "stage_reference_sha256": sha256(args.dump_reference) if args.dump_reference else None,
         "vision_weights_gguf": ({"sha256": sha256(args.vision_weights_gguf), "replaced": replaced}
                                 if args.vision_weights_gguf else None),
@@ -436,6 +471,8 @@ def main(argv=None):
     ref.add_argument("--attention", choices=["eager", "sdpa", "flash_attention_2"], default="sdpa")
     ref.add_argument("--output", type=Path, required=True)
     ref.add_argument("--dump-reference", type=Path)
+    ref.add_argument("--fine-stages", action="store_true",
+                     help="capture per-layer norm/QKV/attention/post-attn/MLP stages (360 extra stages)")
     ref.add_argument("--vision-weights-gguf", type=Path,
                      help="diagnostic: replace quantized vision matrices with this GGUF's exact dequantized weights")
     ref.set_defaults(run=reference)

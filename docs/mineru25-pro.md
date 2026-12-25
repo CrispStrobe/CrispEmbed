@@ -254,6 +254,37 @@ max(0.002, 0.005 x reference RMS). Replayed on all retained reports it passes
 every stage on the exact-GELU path and rejects the fp16-table path from vision
 layer 0. Both verdicts are retained in every receipt.
 
+**Extended stage capture (opt-in, 2026-12-20).** `tools/mineru25_validate.py
+reference --fine-stages --dump-reference REF.gguf` hooks the actual pinned
+Transformers modules and writes 360 additional per-layer stages
+(`norm1`/`qkv`/`attn`/`post_attn`/`norm2`/`mlp` for each of the 32 vision
+blocks and `attn_norm`/`attn`/`post_attn`/`ffn_norm`/`ffn_gate`/`ffn_up`/`ffn`
+for each of the 24 decoder blocks), with `mineru25.fine_stages=1` metadata.
+`test-mineru25-diff` automatically requires all 424 stages when that metadata
+is present; old references retain the original 64-stage contract. The hosted
+formula-case validation (source `313997405`, F32 GGUF `ef6ea875…`,
+Transformers 4.57.3, grid `[1,10,30]`) observed every one of the 424 stages
+exactly once and finite. Strict v1 failed 89 stages with first `vis_layer_19`
+(max abs `0.0020198822`); v2 failed `vis_layer_18.mlp` (relative RMS
+`1.01189631e-5`, max abs `0.00153303146`) and `vis_layer_24.mlp` (relative RMS
+`1.06465145e-5`, max abs `0.000788807869`). These finer exceedances are newly
+visible relative to the coarse 64-stage v2 pass on the same formula case; they
+do not change any prior receipt or qualification claim. The compact evidence is
+[`tests/results/mineru25/fine-stage-validation-20261220.json`](../tests/results/mineru25/fine-stage-validation-20261220.json).
+
+**Full-document route panel follow-up (20 December 2026).** The initial
+six-page panel used generic single-image `-m … --ocr` recognition at a
+1,024-token cap, not MinerU's two-step layout/crop document route. A hosted
+portable CPU kernel at source `e7b348299` reran the six pages through the
+native CLI full-document route (`--ocr-pipeline … --ocr-engine mineru25-pro
+--ocr-rec … --ocr-max-tokens 2048 --json -t 4`, `CRISPEMBED_MINERU25_PRO=1`)
+with the pinned F16 artifact. All six returned one region and passed the 3%
+text-CER gate: **0.85% mean / 2.68% max** (German 0%, English 0%, Kafka 0.53%,
+degraded 2.68%, form 1.88%, table 0%; form improved from the panel's 4.91% and
+degraded from 4.74%). Layout/table structural and reading-order gold remains
+unscored, and no default, alias or artifact changed. The full receipt is
+[`tests/results/vlm-followup-20261220.json`](../tests/results/vlm-followup-20261220.json).
+
 ## Conversion and build
 
 Conversion uses NumPy, safetensors, Hugging Face Hub and gguf; it does not need

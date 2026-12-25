@@ -899,6 +899,8 @@ static bool run_projection(context & ctx, const std::vector<float> & vis_out, in
         }
     }
 
+    test_emit(ctx, "proj_norm", vis_normed);
+
     // Spatial merge on CPU: group 2×2 patches → concat features.
     // Mistral3PatchMerger uses F.unfold, which orders the merge_dim vector
     // CHANNEL-major: [c0·(k00,k01,k10,k11), c1·(...), ...] — i.e. for each of
@@ -1012,6 +1014,13 @@ static bool run_decoder_prefill(context & ctx, const std::vector<float> & image_
         151645, 198,             // <|im_end|> \n
         151644, 77091, 198       // <|im_start|> assistant \n
     };
+    if (!m.profile3 && core_env::on("CRISPEMBED_LIGHTONOCR2_HF_PARITY")) {
+        // Opt-in exact match of the pinned Transformers README processor
+        // template (system + image-only user turn). Default legacy behavior is
+        // left untouched.
+        prefix_ids = { 151644, 8948, 151645, 198, 151644, 872, 198 };
+        suffix_ids = { 151645, 198, 151644, 77091, 198 };
+    }
 
     if (m.profile3) {
         const bool grounding = core_env::on("CRISPEMBED_LIGHTONOCR3_GROUNDING");
@@ -1613,6 +1622,16 @@ std::string recognize_raw(context & ctx, const uint8_t * pixels, int width, int 
             fprintf(stderr, "lightonocr: unset CRISPEMBED_MAX_PIXELS for the pinned LightOnOCR-3 profile\n");
             return "";
         }
+        try {
+            img = lightonocr3::preprocess(rgb_data, height, width, ph, pw);
+        } catch (const std::exception & e) {
+            fprintf(stderr, "lightonocr: %s\n", e.what());
+            return "";
+        }
+    } else if (core_env::on("CRISPEMBED_LIGHTONOCR2_HF_PARITY")) {
+        // Opt-in pinned Pixtral/LightOnOCR-2 processor geometry and torchvision
+        // uint8 antialiased bicubic resize: floor downscale, ceil to 14, no
+        // forced even patch count (unfold drops the unmatched edge patch).
         try {
             img = lightonocr3::preprocess(rgb_data, height, width, ph, pw);
         } catch (const std::exception & e) {

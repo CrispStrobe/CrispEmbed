@@ -1,0 +1,1256 @@
+{
+ "schema": "crispembed.vlm-followup-20261220.v1",
+ "date": "2026-12-20",
+ "base_panel": "tests/results/vlm-runtime-panel-20261220.json",
+ "source_commit": "e7b348299028f7f3cc67b08c38d7a15b3bea3e99",
+ "fine_stage_source_commit": "313997405a1e0652dc105236908432665a1129c8",
+ "fine_stage_receipt": "tests/results/mineru25/fine-stage-validation-20261220.json",
+ "normalization": "Unicode NFC, HTML tags stripped, HTML entities unescaped, whitespace collapsed; CER is Levenshtein over reference characters",
+ "pages": {
+  "de_prose.png": "4ab20c4c8f0586136c38254cfcbf909912a198314bf30708ab220df7925e8022",
+  "en_prose.png": "928f721645a0057b65a35d5a3e07cc90ebc80917811edfebad1428a98423c9a0",
+  "real_de-antiqua-kafka-schloss-211.jpg": "4758ee30dc4d6fa9766e05c81efbbc57a490f4ba0b11b8fa875ba67dfcbad593",
+  "real_de-degraded-freiligrath-46.jpg": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+  "real_en-form-economic-journal-67.jpg": "4d6e0d71fe7efdbce4947ccadc4dac2b15743026ea3bac9d84a45ef959a7051a",
+  "table.png": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b"
+ },
+ "base_panel_summary": {
+  "glm-ocr": {
+   "mean_cer": 0.0185,
+   "max_cer": 0.0639,
+   "per_page": {
+    "de_prose.png": 0.0012,
+    "en_prose.png": 0.0,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0105,
+    "real_de-degraded-freiligrath-46.jpg": 0.0639,
+    "real_en-form-economic-journal-67.jpg": 0.0354,
+    "table.png": 0.0
+   },
+   "cases_over_3pct": [
+    "real_de-degraded-freiligrath-46.jpg",
+    "real_en-form-economic-journal-67.jpg"
+   ]
+  },
+  "paddleocr-vl-1.8": {
+   "mean_cer": 0.0082,
+   "max_cer": 0.0227,
+   "per_page": {
+    "de_prose.png": 0.0,
+    "en_prose.png": 0.0,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.007,
+    "real_de-degraded-freiligrath-46.jpg": 0.0227,
+    "real_en-form-economic-journal-67.jpg": 0.0193,
+    "table.png": 0.0
+   },
+   "cases_over_3pct": []
+  },
+  "ovisocr2-f16": {
+   "mean_cer": 0.1828,
+   "max_cer": 0.725,
+   "per_page": {
+    "de_prose.png": 0.0345,
+    "en_prose.png": 0.0037,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0246,
+    "real_de-degraded-freiligrath-46.jpg": 0.2825,
+    "real_en-form-economic-journal-67.jpg": 0.725,
+    "table.png": 0.0263
+   },
+   "cases_over_3pct": [
+    "de_prose.png",
+    "real_de-degraded-freiligrath-46.jpg",
+    "real_en-form-economic-journal-67.jpg"
+   ]
+  },
+  "minicpm-ocr-f16": {
+   "mean_cer": 0.0132,
+   "max_cer": 0.0536,
+   "per_page": {
+    "de_prose.png": 0.0012,
+    "en_prose.png": 0.0,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.007,
+    "real_de-degraded-freiligrath-46.jpg": 0.0536,
+    "real_en-form-economic-journal-67.jpg": 0.0174,
+    "table.png": 0.0
+   },
+   "cases_over_3pct": [
+    "real_de-degraded-freiligrath-46.jpg"
+   ]
+  },
+  "mineru25-pro-f16": {
+   "mean_cer": 0.0172,
+   "max_cer": 0.0491,
+   "per_page": {
+    "de_prose.png": 0.0,
+    "en_prose.png": 0.0012,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0053,
+    "real_de-degraded-freiligrath-46.jpg": 0.0474,
+    "real_en-form-economic-journal-67.jpg": 0.0491,
+    "table.png": 0.0
+   },
+   "cases_over_3pct": [
+    "real_de-degraded-freiligrath-46.jpg",
+    "real_en-form-economic-journal-67.jpg"
+   ]
+  },
+  "lightonocr": {
+   "mean_cer": 0.0734,
+   "max_cer": 0.2801,
+   "per_page": {
+    "de_prose.png": 0.016,
+    "en_prose.png": 0.0025,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0053,
+    "real_de-degraded-freiligrath-46.jpg": 0.132,
+    "real_en-form-economic-journal-67.jpg": 0.2801,
+    "table.png": 0.0044
+   },
+   "cases_over_3pct": [
+    "real_de-degraded-freiligrath-46.jpg",
+    "real_en-form-economic-journal-67.jpg"
+   ]
+  },
+  "minicpm-ocr-q8": {
+   "mean_cer": 0.0129,
+   "max_cer": 0.0515,
+   "per_page": {
+    "de_prose.png": 0.0012,
+    "en_prose.png": 0.0,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.007,
+    "real_de-degraded-freiligrath-46.jpg": 0.0515,
+    "real_en-form-economic-journal-67.jpg": 0.0174,
+    "table.png": 0.0
+   },
+   "cases_over_3pct": [
+    "real_de-degraded-freiligrath-46.jpg"
+   ]
+  }
+ },
+ "arms": {
+  "mineru25-pro-full-doc": {
+   "source_commit": "e7b348299028f7f3cc67b08c38d7a15b3bea3e99",
+   "pipeline": "native full document route via CLI --ocr-pipeline --ocr-engine mineru25-pro",
+   "model": {
+    "repo": "cstr/MinerU2.5-Pro-2604-1.2B-GGUF",
+    "filename": "mineru25-pro-2604-f16.gguf",
+    "revision": "e63c95cfd4e9f753783f588a187b9a3b89a7c201",
+    "sha256": "7d464d375f7c20dd3e2bae7e20fed1f80485ae9ca69aaad201897652c74d746b",
+    "bytes": 2591511520
+   },
+   "build_seconds": 414.4,
+   "elapsed_seconds": 2542.2,
+   "cases": [
+    {
+     "page": "real_en-form-economic-journal-67.jpg",
+     "rc": 0,
+     "seconds": 542.4,
+     "error": null,
+     "args": [
+      "--ocr-pipeline",
+      "/kaggle/input/crispembed-vlm-parity-pages/real_en-form-economic-journal-67.jpg",
+      "--ocr-engine",
+      "mineru25-pro",
+      "--ocr-rec",
+      "/kaggle/temp/models/mineru/mineru25-pro-2604-f16.gguf",
+      "--ocr-max-tokens",
+      "2048",
+      "--json",
+      "-t",
+      "4"
+     ],
+     "env": {
+      "CRISPEMBED_MINERU25_PRO": "1"
+     },
+     "n_regions": 1,
+     "mean_confidence": 0.996,
+     "cer": 0.0188,
+     "text_chars": 2176,
+     "reference_chars": 2178,
+     "text_sha256": "2b9050da28aee716919deba6b5e5b0c7446791155dca3604e208863d6f4824b4"
+    },
+    {
+     "page": "real_de-degraded-freiligrath-46.jpg",
+     "rc": 0,
+     "seconds": 250.1,
+     "error": null,
+     "args": [
+      "--ocr-pipeline",
+      "/kaggle/input/crispembed-vlm-parity-pages/real_de-degraded-freiligrath-46.jpg",
+      "--ocr-engine",
+      "mineru25-pro",
+      "--ocr-rec",
+      "/kaggle/temp/models/mineru/mineru25-pro-2604-f16.gguf",
+      "--ocr-max-tokens",
+      "2048",
+      "--json",
+      "-t",
+      "4"
+     ],
+     "env": {
+      "CRISPEMBED_MINERU25_PRO": "1"
+     },
+     "n_regions": 1,
+     "mean_confidence": 0.904,
+     "cer": 0.0268,
+     "text_chars": 486,
+     "reference_chars": 485,
+     "text_sha256": "9768486ff27e0519eeb19c7a24440248600d95b2caa18b2cbe2f1aca06427b31"
+    },
+    {
+     "page": "de_prose.png",
+     "rc": 0,
+     "seconds": 258.9,
+     "error": null,
+     "args": [
+      "--ocr-pipeline",
+      "/kaggle/input/crispembed-vlm-parity-pages/de_prose.png",
+      "--ocr-engine",
+      "mineru25-pro",
+      "--ocr-rec",
+      "/kaggle/temp/models/mineru/mineru25-pro-2604-f16.gguf",
+      "--ocr-max-tokens",
+      "2048",
+      "--json",
+      "-t",
+      "4"
+     ],
+     "env": {
+      "CRISPEMBED_MINERU25_PRO": "1"
+     },
+     "n_regions": 1,
+     "mean_confidence": 1.0,
+     "cer": 0.0,
+     "text_chars": 811,
+     "reference_chars": 811,
+     "text_sha256": "dbe241d6be776258181a4e4c46599d0f4ba5c521b8a25bab5ffe371b5372e291"
+    },
+    {
+     "page": "en_prose.png",
+     "rc": 0,
+     "seconds": 242.1,
+     "error": null,
+     "args": [
+      "--ocr-pipeline",
+      "/kaggle/input/crispembed-vlm-parity-pages/en_prose.png",
+      "--ocr-engine",
+      "mineru25-pro",
+      "--ocr-rec",
+      "/kaggle/temp/models/mineru/mineru25-pro-2604-f16.gguf",
+      "--ocr-max-tokens",
+      "2048",
+      "--json",
+      "-t",
+      "4"
+     ],
+     "env": {
+      "CRISPEMBED_MINERU25_PRO": "1"
+     },
+     "n_regions": 1,
+     "mean_confidence": 1.0,
+     "cer": 0.0,
+     "text_chars": 808,
+     "reference_chars": 808,
+     "text_sha256": "563ea3e83bf208f4ec09ca96a05242d010085a84ed0699ee3eb8aac44cc541be"
+    },
+    {
+     "page": "real_de-antiqua-kafka-schloss-211.jpg",
+     "rc": 0,
+     "seconds": 424.0,
+     "error": null,
+     "args": [
+      "--ocr-pipeline",
+      "/kaggle/input/crispembed-vlm-parity-pages/real_de-antiqua-kafka-schloss-211.jpg",
+      "--ocr-engine",
+      "mineru25-pro",
+      "--ocr-rec",
+      "/kaggle/temp/models/mineru/mineru25-pro-2604-f16.gguf",
+      "--ocr-max-tokens",
+      "2048",
+      "--json",
+      "-t",
+      "4"
+     ],
+     "env": {
+      "CRISPEMBED_MINERU25_PRO": "1"
+     },
+     "n_regions": 1,
+     "mean_confidence": 0.996,
+     "cer": 0.0053,
+     "text_chars": 1135,
+     "reference_chars": 1140,
+     "text_sha256": "04476faf7517b1196b3d2126f27e5006a29d70b7507e27f1e6789c9831c3d688"
+    },
+    {
+     "page": "table.png",
+     "rc": 0,
+     "seconds": 355.2,
+     "error": null,
+     "args": [
+      "--ocr-pipeline",
+      "/kaggle/input/crispembed-vlm-parity-pages/table.png",
+      "--ocr-engine",
+      "mineru25-pro",
+      "--ocr-rec",
+      "/kaggle/temp/models/mineru/mineru25-pro-2604-f16.gguf",
+      "--ocr-max-tokens",
+      "2048",
+      "--json",
+      "-t",
+      "4"
+     ],
+     "env": {
+      "CRISPEMBED_MINERU25_PRO": "1"
+     },
+     "n_regions": 1,
+     "mean_confidence": 1.0,
+     "cer": 0.0,
+     "text_chars": 457,
+     "reference_chars": 457,
+     "text_sha256": "96a44292df69471c8d906c7c57bc0b56be937eef9c07ef3f9bad8c3052569622"
+    }
+   ],
+   "mean_cer": 0.0085,
+   "max_cer": 0.0268,
+   "cases_over_3pct": [],
+   "panel_single_image_reference": {
+    "mean_cer": 0.0172,
+    "per_page": {
+     "de_prose.png": 0.0,
+     "en_prose.png": 0.0012,
+     "real_de-antiqua-kafka-schloss-211.jpg": 0.0053,
+     "real_de-degraded-freiligrath-46.jpg": 0.0474,
+     "real_en-form-economic-journal-67.jpg": 0.0491,
+     "table.png": 0.0
+    },
+    "cases_over_3pct": [
+     "real_de-degraded-freiligrath-46.jpg",
+     "real_en-form-economic-journal-67.jpg"
+    ]
+   },
+   "interpretation": "The six-page panel ran generic single-image recognition at 1024 cap; the native full document route at 2048 cap clears the 3% text-CER gate on all six pages (form 4.91%->1.88%, degraded 4.74%->2.68%)."
+  },
+  "lightonocr-q4_k-4096": {
+   "source_commit": "e7b348299028f7f3cc67b08c38d7a15b3bea3e99",
+   "model": {
+    "repo": "cstr/lightonocr-GGUF",
+    "filename": "lightonocr-1b-q4_k.gguf",
+    "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+    "sha256": "c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f",
+    "bytes": 654593120
+   },
+   "build_seconds": 427.9,
+   "elapsed_seconds": 2696.5,
+   "cases": [
+    {
+     "engine": "lightonocr-q4_k",
+     "page": "real_en-form-economic-journal-67.jpg",
+     "cap": 4096,
+     "rc": 0,
+     "seconds": 310.8,
+     "error": null,
+     "cer": 0.0285,
+     "text_chars": 2180,
+     "reference_chars": 2178,
+     "text_sha256": "19e44ec13c70b7e1c6e9787275f78285bd14822bae81af7f4f61e725d560858f"
+    },
+    {
+     "engine": "lightonocr-q4_k",
+     "page": "real_de-degraded-freiligrath-46.jpg",
+     "cap": 4096,
+     "rc": 0,
+     "seconds": 163.1,
+     "error": null,
+     "cer": 0.132,
+     "text_chars": 538,
+     "reference_chars": 485,
+     "text_sha256": "295cbc799604019a3c6b520d47b3b3943405811328d115c8d452df6b64f0b770"
+    },
+    {
+     "engine": "lightonocr-q4_k",
+     "page": "de_prose.png",
+     "cap": 4096,
+     "rc": 0,
+     "seconds": 224.2,
+     "error": null,
+     "cer": 0.016,
+     "text_chars": 813,
+     "reference_chars": 811,
+     "text_sha256": "f045bf807344a9cbbeb30f8efc86cb9218e7767bcc5addf7d8355dff4876d86c"
+    },
+    {
+     "engine": "lightonocr-q4_k",
+     "page": "en_prose.png",
+     "cap": 4096,
+     "rc": 0,
+     "seconds": 216.4,
+     "error": null,
+     "cer": 0.0025,
+     "text_chars": 810,
+     "reference_chars": 808,
+     "text_sha256": "4214af5715f9c79a2418aff0f9060873d2a6873e6268f5cffb9204b25956f960"
+    },
+    {
+     "engine": "lightonocr-q4_k",
+     "page": "real_de-antiqua-kafka-schloss-211.jpg",
+     "cap": 4096,
+     "rc": 0,
+     "seconds": 207.6,
+     "error": null,
+     "cer": 0.0053,
+     "text_chars": 1135,
+     "reference_chars": 1140,
+     "text_sha256": "7a5dae4e78b34e15e63b8c305aa6c76b4bc46a00aef0531637e9ffb643e14815"
+    },
+    {
+     "engine": "lightonocr-q4_k",
+     "page": "table.png",
+     "cap": 4096,
+     "rc": 0,
+     "seconds": 262.8,
+     "error": null,
+     "cer": 0.0044,
+     "text_chars": 459,
+     "reference_chars": 457,
+     "text_sha256": "6d4e4359357983fdab8b4609ec8253612bb6f7b7dab8ef9e93adc77586c1b5c7"
+    }
+   ],
+   "mean_cer": 0.0314,
+   "max_cer": 0.132,
+   "cases_over_3pct": [
+    "real_de-degraded-freiligrath-46.jpg"
+   ],
+   "panel_reference": {
+    "de_prose.png": 0.016,
+    "en_prose.png": 0.0025,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0053,
+    "real_de-degraded-freiligrath-46.jpg": 0.132,
+    "real_en-form-economic-journal-67.jpg": 0.2801,
+    "table.png": 0.0044
+   }
+  },
+  "lightonocr-f16-4096": {
+   "source_commit": "e7b348299028f7f3cc67b08c38d7a15b3bea3e99",
+   "model": {
+    "repo": "cstr/lightonocr-GGUF",
+    "filename": "lightonocr-1b-f16.gguf",
+    "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+    "sha256": "3b3ee7fa3545ef5c5053dfb16f5a99f878c024edffdf66cba0470c76396cd7a9",
+    "bytes": 2326522944
+   },
+   "build_seconds": 427.9,
+   "elapsed_seconds": 2696.5,
+   "cases": [
+    {
+     "engine": "lightonocr-f16",
+     "page": "real_en-form-economic-journal-67.jpg",
+     "cap": 4096,
+     "rc": 0,
+     "seconds": 372.5,
+     "error": null,
+     "cer": 0.0184,
+     "text_chars": 2182,
+     "reference_chars": 2178,
+     "text_sha256": "84fa5e4f9fc954f7cc957674a05e10b6b7ac084000865af18ec25ad665e385c2"
+    },
+    {
+     "engine": "lightonocr-f16",
+     "page": "real_de-degraded-freiligrath-46.jpg",
+     "cap": 4096,
+     "rc": 0,
+     "seconds": 184.2,
+     "error": null,
+     "cer": 0.1629,
+     "text_chars": 555,
+     "reference_chars": 485,
+     "text_sha256": "031bf11400be889114504bfcbab6e9985f599be08aa831e28e1e6da915a388ed"
+    }
+   ],
+   "mean_cer": 0.0906,
+   "max_cer": 0.1629,
+   "cases_over_3pct": [
+    "real_de-degraded-freiligrath-46.jpg"
+   ],
+   "panel_reference": {
+    "de_prose.png": 0.016,
+    "en_prose.png": 0.0025,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0053,
+    "real_de-degraded-freiligrath-46.jpg": 0.132,
+    "real_en-form-economic-journal-67.jpg": 0.2801,
+    "table.png": 0.0044
+   }
+  },
+  "lightonocr-q4_k-1024": {
+   "source_commit": "e7b348299028f7f3cc67b08c38d7a15b3bea3e99",
+   "model": {
+    "repo": "cstr/lightonocr-GGUF",
+    "filename": "lightonocr-1b-q4_k.gguf",
+    "revision": "f7c097777d5e971df3813e6b28a4ab5647553ffd",
+    "sha256": "c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f",
+    "bytes": 654593120
+   },
+   "build_seconds": 427.9,
+   "elapsed_seconds": 2696.5,
+   "cases": [
+    {
+     "engine": "lightonocr-q4_k",
+     "page": "real_en-form-economic-journal-67.jpg",
+     "cap": 1024,
+     "rc": 0,
+     "seconds": 276.7,
+     "error": null,
+     "cer": 0.2801,
+     "text_chars": 1632,
+     "reference_chars": 2178,
+     "text_sha256": "c7cd8a65e618e8a9b8b84e3917fb3e9dc315f755c9b0eb7c2f487e44754d40a9"
+    }
+   ],
+   "mean_cer": 0.2801,
+   "max_cer": 0.2801,
+   "cases_over_3pct": [
+    "real_en-form-economic-journal-67.jpg"
+   ],
+   "panel_reference": {
+    "de_prose.png": 0.016,
+    "en_prose.png": 0.0025,
+    "real_de-antiqua-kafka-schloss-211.jpg": 0.0053,
+    "real_de-degraded-freiligrath-46.jpg": 0.132,
+    "real_en-form-economic-journal-67.jpg": 0.2801,
+    "table.png": 0.0044
+   }
+  },
+  "lightonocr-upstream-f32": {
+   "model": {
+    "repo": "lightonai/LightOnOCR-2-1B",
+    "revision": "be7c41313c30e940fe5571de59e5fabc779e00c8",
+    "config_sha256": "43b62f9ec0a7207f67fd032f7ef9719fa8b6b44d7b3cf20fbc2346329493ff3a",
+    "checkpoint_sha256": "cbe12d0831cca119facce91268fc7c5fb72babdf919a6e352e3131bda85c8fbb",
+    "checkpoint_bytes": 2011367489
+   },
+   "gpu": "Tesla T4, 7.5, 580.82.07, 15360",
+   "versions": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "transformers": "5.5.4",
+    "tokenizers": "0.22.2",
+    "numpy": "2.3.5",
+    "Pillow": "12.0.0",
+    "huggingface-hub": "1.31.0"
+   },
+   "cases": [
+    {
+     "page": "real_en-form-economic-journal-67.jpg",
+     "cap": 4096,
+     "attention": "eager",
+     "prompt_tokens": 1937,
+     "generated_tokens": 1366,
+     "reached_eos": true,
+     "wall_seconds": 83.05898671099976,
+     "image_size": [
+      1920,
+      2985
+     ],
+     "page_sha256": "4d6e0d71fe7efdbce4947ccadc4dac2b15743026ea3bac9d84a45ef959a7051a",
+     "cer": 0.0184,
+     "text_chars": 2182,
+     "reference_chars": 2178,
+     "text_sha256": "677bbc247dccc67df9107bf4a6b0c20bba16f98b4375c41ed33697a652ded546",
+     "raw_text_sha256": "677bbc247dccc67df9107bf4a6b0c20bba16f98b4375c41ed33697a652ded546"
+    },
+    {
+     "page": "real_de-degraded-freiligrath-46.jpg",
+     "cap": 4096,
+     "attention": "eager",
+     "prompt_tokens": 1644,
+     "generated_tokens": 149,
+     "reached_eos": true,
+     "wall_seconds": 14.609352515999944,
+     "image_size": [
+      960,
+      1358
+     ],
+     "page_sha256": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+     "cer": 0.0351,
+     "text_chars": 483,
+     "reference_chars": 485,
+     "text_sha256": "46c3ae51074de0fa2dd733c7ed6a0f34ceb20647ed23fe46067c1986eba38150",
+     "raw_text_sha256": "46c3ae51074de0fa2dd733c7ed6a0f34ceb20647ed23fe46067c1986eba38150"
+    },
+    {
+     "page": "table.png",
+     "cap": 4096,
+     "attention": "eager",
+     "prompt_tokens": 2157,
+     "generated_tokens": 626,
+     "reached_eos": true,
+     "wall_seconds": 45.88757980799983,
+     "image_size": [
+      1654,
+      2339
+     ],
+     "page_sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+     "cer": 0.0044,
+     "text_chars": 459,
+     "reference_chars": 457,
+     "text_sha256": "a184f2a786e6f91954f1130af83c2b9ae309e8f7eb1e387c024b8ce178c2a1b8",
+     "raw_text_sha256": "a184f2a786e6f91954f1130af83c2b9ae309e8f7eb1e387c024b8ce178c2a1b8"
+    },
+    {
+     "page": "de_prose.png",
+     "cap": 4096,
+     "attention": "eager",
+     "prompt_tokens": 2157,
+     "generated_tokens": 221,
+     "reached_eos": true,
+     "wall_seconds": 22.32614860099966,
+     "image_size": [
+      1654,
+      2339
+     ],
+     "page_sha256": "4ab20c4c8f0586136c38254cfcbf909912a198314bf30708ab220df7925e8022",
+     "cer": 0.0025,
+     "text_chars": 813,
+     "reference_chars": 811,
+     "text_sha256": "19688f110561ec92fe38e02d116e005deb154260308f7824d046989de007227e",
+     "raw_text_sha256": "19688f110561ec92fe38e02d116e005deb154260308f7824d046989de007227e"
+    },
+    {
+     "page": "en_prose.png",
+     "cap": 4096,
+     "attention": "eager",
+     "prompt_tokens": 2157,
+     "generated_tokens": 159,
+     "reached_eos": true,
+     "wall_seconds": 20.839481954999883,
+     "image_size": [
+      1654,
+      2339
+     ],
+     "page_sha256": "928f721645a0057b65a35d5a3e07cc90ebc80917811edfebad1428a98423c9a0",
+     "cer": 0.0025,
+     "text_chars": 810,
+     "reference_chars": 808,
+     "text_sha256": "fe4cffe3a9b26124915c9968a2e8f7c0568c14b90c6af27f266a1dc9d026d802",
+     "raw_text_sha256": "fe4cffe3a9b26124915c9968a2e8f7c0568c14b90c6af27f266a1dc9d026d802"
+    },
+    {
+     "page": "real_de-antiqua-kafka-schloss-211.jpg",
+     "cap": 4096,
+     "attention": "eager",
+     "prompt_tokens": 1937,
+     "generated_tokens": 340,
+     "reached_eos": true,
+     "wall_seconds": 27.040131997000117,
+     "image_size": [
+      1277,
+      1995
+     ],
+     "page_sha256": "4758ee30dc4d6fa9766e05c81efbbc57a490f4ba0b11b8fa875ba67dfcbad593",
+     "cer": 0.0061,
+     "text_chars": 1134,
+     "reference_chars": 1140,
+     "text_sha256": "736e09eb513247e8def2f737a000ed4e2b00a49611caf1a990de13df14fce29c",
+     "raw_text_sha256": "736e09eb513247e8def2f737a000ed4e2b00a49611caf1a990de13df14fce29c"
+    }
+   ],
+   "mean_cer": 0.0115,
+   "max_cer": 0.0351,
+   "cases_over_3pct": [
+    "real_de-degraded-freiligrath-46.jpg"
+   ]
+  },
+  "qwen3vl-f16": {
+   "source_commit": "e7b348299028f7f3cc67b08c38d7a15b3bea3e99",
+   "model": {
+    "repo": "cstr/qwen3-vl-2b-crispembed-gguf",
+    "filename": "qwen3-vl-2b-f16.gguf",
+    "revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
+    "sha256": "246021eb1719c13c25e2c5c851c82155f5d14f4b687610d7516aa9ea431d700c",
+    "bytes": 4888454560
+   },
+   "build_seconds": 409.5,
+   "elapsed_seconds": 1733.0,
+   "cases": [
+    {
+     "engine": "qwen3vl-f16",
+     "page": "real_en-form-economic-journal-67.jpg",
+     "cap": null,
+     "rc": 0,
+     "seconds": 208.4,
+     "error": null,
+     "cer": 0.0808,
+     "text_chars": 2080,
+     "reference_chars": 2178,
+     "text_sha256": "35c0e628cc241260fc11f01f8ccb48cbdc5245f04e7eaf71d999c5a42e1e6111"
+    },
+    {
+     "engine": "qwen3vl-f16",
+     "page": "real_de-degraded-freiligrath-46.jpg",
+     "cap": null,
+     "rc": 0,
+     "seconds": 110.8,
+     "error": null,
+     "cer": 0.068,
+     "text_chars": 489,
+     "reference_chars": 485,
+     "text_sha256": "88e70b2902f5d1499655a299ace6877308c1d84529f2300ce93bb2387061f148"
+    },
+    {
+     "engine": "qwen3vl-f16",
+     "page": "table.png",
+     "cap": null,
+     "rc": 0,
+     "seconds": 121.7,
+     "error": null,
+     "cer": 0.1072,
+     "text_chars": 420,
+     "reference_chars": 457,
+     "text_sha256": "18722fb242fc28366da3923b8037fe031707ed05698a9359652f7da3fc12c32f"
+    },
+    {
+     "engine": "qwen3vl-f16",
+     "page": "de_prose.png",
+     "cap": null,
+     "rc": 0,
+     "seconds": 125.8,
+     "error": null,
+     "cer": 0.0173,
+     "text_chars": 810,
+     "reference_chars": 811,
+     "text_sha256": "cd230112cdaa65f572b51041f5a43e3af28202845f27d5ac13028f516f4aab16"
+    },
+    {
+     "engine": "qwen3vl-f16",
+     "page": "en_prose.png",
+     "cap": null,
+     "rc": 0,
+     "seconds": 119.2,
+     "error": null,
+     "cer": 0.0,
+     "text_chars": 808,
+     "reference_chars": 808,
+     "text_sha256": "107b5b9cbcf120e155cbc11c521e0263f5e44d0699705a230f717682723d2164"
+    },
+    {
+     "engine": "qwen3vl-f16",
+     "page": "real_de-antiqua-kafka-schloss-211.jpg",
+     "cap": null,
+     "rc": 0,
+     "seconds": 153.8,
+     "error": null,
+     "cer": 0.014,
+     "text_chars": 1135,
+     "reference_chars": 1140,
+     "text_sha256": "749ce3d396b03896ecccd2a2221ff2d25acd2ae5d560136036829405fc2cda85"
+    }
+   ],
+   "mean_cer": 0.0479,
+   "max_cer": 0.1072,
+   "cases_over_3pct": [
+    "real_en-form-economic-journal-67.jpg",
+    "real_de-degraded-freiligrath-46.jpg",
+    "table.png"
+   ]
+  },
+  "qwen3vl-q8_0": {
+   "source_commit": "e7b348299028f7f3cc67b08c38d7a15b3bea3e99",
+   "model": {
+    "repo": "cstr/qwen3-vl-2b-crispembed-gguf",
+    "filename": "qwen3-vl-2b-q8_0.gguf",
+    "revision": "acb20ce2bc93007925ef5369e69b36441ca551b2",
+    "sha256": "5671745822fa70fd8ded5d78226a4d2f51e4141cb97b9788bf6e9b4a4a704446",
+    "bytes": 2292377056
+   },
+   "build_seconds": 409.5,
+   "elapsed_seconds": 1733.0,
+   "cases": [
+    {
+     "engine": "qwen3vl-q8_0",
+     "page": "real_en-form-economic-journal-67.jpg",
+     "cap": null,
+     "rc": 0,
+     "seconds": 166.8,
+     "error": null,
+     "cer": 0.0803,
+     "text_chars": 2083,
+     "reference_chars": 2178,
+     "text_sha256": "cbd82b878503d907b6d329d979c72ddc076013ebc12ef0aa9f395784b7921b25"
+    },
+    {
+     "engine": "qwen3vl-q8_0",
+     "page": "real_de-degraded-freiligrath-46.jpg",
+     "cap": null,
+     "rc": 0,
+     "seconds": 102.8,
+     "error": null,
+     "cer": 0.0742,
+     "text_chars": 488,
+     "reference_chars": 485,
+     "text_sha256": "47f25c2e16f2b0426569b4c85f6d91e15ca4c4cc58f1446ceb61e87ad4a9a3b8"
+    },
+    {
+     "engine": "qwen3vl-q8_0",
+     "page": "table.png",
+     "cap": null,
+     "rc": 0,
+     "seconds": 116.0,
+     "error": null,
+     "cer": 0.1072,
+     "text_chars": 420,
+     "reference_chars": 457,
+     "text_sha256": "18722fb242fc28366da3923b8037fe031707ed05698a9359652f7da3fc12c32f"
+    }
+   ],
+   "mean_cer": 0.0872,
+   "max_cer": 0.1072,
+   "cases_over_3pct": [
+    "real_en-form-economic-journal-67.jpg",
+    "real_de-degraded-freiligrath-46.jpg",
+    "table.png"
+   ]
+  },
+  "qwen3vl-upstream-f32-table-reference": {
+   "source_receipt": "tests/results/vlm-runtime-audit-20261216.json",
+   "model": {
+    "repo": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "dtype": "float32",
+    "backend": "portable CPU"
+   },
+   "table_rows": [
+    {
+     "spatial_cap": 1000000,
+     "grid_thw": [
+      1,
+      74,
+      52
+     ],
+     "tokens": 245,
+     "cer": 0.0
+    },
+    {
+     "spatial_cap": 16777216,
+     "grid_thw": [
+      1,
+      146,
+      104
+     ],
+     "tokens": 310,
+     "cer": 0.284
+    }
+   ]
+  },
+  "ovisocr2-upstream-fullpage-f16": {
+   "model": {
+    "repo": "ATH-MaaS/OvisOCR2",
+    "revision": "cbdede82e048659b83310476ff807da825f8fe78",
+    "checkpoint_sha256": "9270560288656ece5cb3a6989001afcf5af8d223bceed4a423c33a008861d009",
+    "rendered_prompt_sha256": "7129d6509af6850cb0a8d438d3a47330c289862e773d11134fb38964347048a9",
+    "source_verified": true
+   },
+   "gpu": "Tesla T4, 7.5, 580.82.07, 15360",
+   "versions": {
+    "torch": "2.11.0+cu129",
+    "torchvision": "0.26.0+cu129",
+    "transformers": "5.16.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.2.6",
+    "Pillow": "12.1.0",
+    "huggingface-hub": "1.33.0",
+    "vllm": "0.22.1+cu129"
+   },
+   "resolved": {
+    "dtype": "torch.float16",
+    "decoder_attention": "TRITON_ATTN",
+    "gdn_prefill_backend": "triton",
+    "vision_attention": "auto unchanged"
+   },
+   "arms": {
+    "1024": {
+     "cases": [
+      {
+       "page": "real_en-form-economic-journal-67.jpg",
+       "cap": 1024,
+       "generated_tokens": 1024,
+       "finish_reason": "length",
+       "stop_reason": null,
+       "wall_seconds": 44.13739399699989,
+       "image_grid_thw": [
+        [
+         1,
+         186,
+         120
+        ]
+       ],
+       "image_size": [
+        1920,
+        2985
+       ],
+       "page_sha256": "4d6e0d71fe7efdbce4947ccadc4dac2b15743026ea3bac9d84a45ef959a7051a",
+       "cer": 0.1208,
+       "text_chars": 1954,
+       "reference_chars": 2178,
+       "text_sha256": "699e0ba86d0500894b8152191fb96c29f448fb00981cc3cca94abd357b07782c",
+       "raw_text_sha256": "699e0ba86d0500894b8152191fb96c29f448fb00981cc3cca94abd357b07782c"
+      },
+      {
+       "page": "real_de-degraded-freiligrath-46.jpg",
+       "cap": 1024,
+       "generated_tokens": 174,
+       "finish_reason": "stop",
+       "stop_reason": null,
+       "wall_seconds": 2.0824580429998605,
+       "image_grid_thw": [
+        [
+         1,
+         84,
+         60
+        ]
+       ],
+       "image_size": [
+        960,
+        1358
+       ],
+       "page_sha256": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+       "cer": 0.1237,
+       "text_chars": 490,
+       "reference_chars": 485,
+       "text_sha256": "3489dc8ed696525411cd1c104af2754e20de9fdeaaad705abe43d12b560ce6a1",
+       "raw_text_sha256": "3489dc8ed696525411cd1c104af2754e20de9fdeaaad705abe43d12b560ce6a1"
+      },
+      {
+       "page": "de_prose.png",
+       "cap": 1024,
+       "generated_tokens": 187,
+       "finish_reason": "stop",
+       "stop_reason": null,
+       "wall_seconds": 4.382966124000177,
+       "image_grid_thw": [
+        [
+         1,
+         146,
+         104
+        ]
+       ],
+       "image_size": [
+        1654,
+        2339
+       ],
+       "page_sha256": "4ab20c4c8f0586136c38254cfcbf909912a198314bf30708ab220df7925e8022",
+       "cer": 0.0136,
+       "text_chars": 809,
+       "reference_chars": 811,
+       "text_sha256": "f08fc8940a66c1858dd3b95f7513dda374eaa73ea2337c3b3d524f23c56d2489",
+       "raw_text_sha256": "f08fc8940a66c1858dd3b95f7513dda374eaa73ea2337c3b3d524f23c56d2489"
+      },
+      {
+       "page": "en_prose.png",
+       "cap": 1024,
+       "generated_tokens": 159,
+       "finish_reason": "stop",
+       "stop_reason": null,
+       "wall_seconds": 4.037819773999672,
+       "image_grid_thw": [
+        [
+         1,
+         146,
+         104
+        ]
+       ],
+       "image_size": [
+        1654,
+        2339
+       ],
+       "page_sha256": "928f721645a0057b65a35d5a3e07cc90ebc80917811edfebad1428a98423c9a0",
+       "cer": 0.0037,
+       "text_chars": 811,
+       "reference_chars": 808,
+       "text_sha256": "8afa58f0e3b380a99af7eddb580a6215e7d4de3c9f6d29b9fcb007b1fc39380e",
+       "raw_text_sha256": "8afa58f0e3b380a99af7eddb580a6215e7d4de3c9f6d29b9fcb007b1fc39380e"
+      },
+      {
+       "page": "real_de-antiqua-kafka-schloss-211.jpg",
+       "cap": 1024,
+       "generated_tokens": 309,
+       "finish_reason": "stop",
+       "stop_reason": null,
+       "wall_seconds": 4.446728059999714,
+       "image_grid_thw": [
+        [
+         1,
+         124,
+         80
+        ]
+       ],
+       "image_size": [
+        1277,
+        1995
+       ],
+       "page_sha256": "4758ee30dc4d6fa9766e05c81efbbc57a490f4ba0b11b8fa875ba67dfcbad593",
+       "cer": 0.0079,
+       "text_chars": 1137,
+       "reference_chars": 1140,
+       "text_sha256": "b55f6754f8dc4f7d6dd9b56c0ab04a4cf7eecca45fb187430b47728789b72b4c",
+       "raw_text_sha256": "b55f6754f8dc4f7d6dd9b56c0ab04a4cf7eecca45fb187430b47728789b72b4c"
+      },
+      {
+       "page": "table.png",
+       "cap": 1024,
+       "generated_tokens": 473,
+       "finish_reason": "stop",
+       "stop_reason": null,
+       "wall_seconds": 7.364350608000223,
+       "image_grid_thw": [
+        [
+         1,
+         146,
+         104
+        ]
+       ],
+       "image_size": [
+        1654,
+        2339
+       ],
+       "page_sha256": "bd11dadfad37e79d5da1f3ff7e9ae7bcdd303ef749e091910bee9d0e947f7d4b",
+       "cer": 0.0,
+       "text_chars": 457,
+       "reference_chars": 457,
+       "text_sha256": "1f423c6c9636bd17e735cdb97a8831764e5b653d067cdd2d030d8b1fc5dbce6c",
+       "raw_text_sha256": "1f423c6c9636bd17e735cdb97a8831764e5b653d067cdd2d030d8b1fc5dbce6c"
+      }
+     ],
+     "mean_cer": 0.0449,
+     "max_cer": 0.1237,
+     "cases_over_3pct": [
+      "real_en-form-economic-journal-67.jpg",
+      "real_de-degraded-freiligrath-46.jpg"
+     ]
+    },
+    "4096": {
+     "cases": [
+      {
+       "page": "real_en-form-economic-journal-67.jpg",
+       "cap": 4096,
+       "generated_tokens": 1119,
+       "finish_reason": "stop",
+       "stop_reason": null,
+       "wall_seconds": 16.60957811099979,
+       "image_grid_thw": [
+        [
+         1,
+         186,
+         120
+        ]
+       ],
+       "image_size": [
+        1920,
+        2985
+       ],
+       "page_sha256": "4d6e0d71fe7efdbce4947ccadc4dac2b15743026ea3bac9d84a45ef959a7051a",
+       "cer": 0.0188,
+       "text_chars": 2176,
+       "reference_chars": 2178,
+       "text_sha256": "645814df4b9315941c5d855dd5bd94a59617471c1f5af020cbe51350ad41653e",
+       "raw_text_sha256": "645814df4b9315941c5d855dd5bd94a59617471c1f5af020cbe51350ad41653e"
+      },
+      {
+       "page": "real_de-degraded-freiligrath-46.jpg",
+       "cap": 4096,
+       "generated_tokens": 174,
+       "finish_reason": "stop",
+       "stop_reason": null,
+       "wall_seconds": 2.1251970770003936,
+       "image_grid_thw": [
+        [
+         1,
+         84,
+         60
+        ]
+       ],
+       "image_size": [
+        960,
+        1358
+       ],
+       "page_sha256": "1673be87eec8e4dac9d5d2f7a0341e88e6e0498b8044e10dd282220773603bfd",
+       "cer": 0.1237,
+       "text_chars": 490,
+       "reference_chars": 485,
+       "text_sha256": "3489dc8ed696525411cd1c104af2754e20de9fdeaaad705abe43d12b560ce6a1",
+       "raw_text_sha256": "3489dc8ed696525411cd1c104af2754e20de9fdeaaad705abe43d12b560ce6a1"
+      }
+     ],
+     "mean_cer": 0.0713,
+     "max_cer": 0.1237,
+     "cases_over_3pct": [
+      "real_de-degraded-freiligrath-46.jpg"
+     ]
+    }
+   }
+  },
+  "mineru25-fine-stage-formula": {
+   "receipt": "tests/results/mineru25/fine-stage-validation-20261220.json",
+   "source_commit": "313997405a1e0652dc105236908432665a1129c8",
+   "compared_stages": 424,
+   "observed_once_and_finite": true,
+   "pass_v1": false,
+   "pass_v2": false,
+   "first_failed_stage": "vis_layer_19",
+   "first_failed_stage_v2": "vis_layer_18.mlp",
+   "fail_v1_count": 89,
+   "fail_v2_count": 2,
+   "fail_v2_stages": [
+    {
+     "name": "vis_layer_18.mlp",
+     "max_abs": 0.00153303146,
+     "cos_min": 0.999999642,
+     "rel_rms": 1.01189631e-05,
+     "pass": true,
+     "pass_v2": false
+    },
+    {
+     "name": "vis_layer_24.mlp",
+     "max_abs": 0.000788807869,
+     "cos_min": 0.999999881,
+     "rel_rms": 1.06465145e-05,
+     "pass": true,
+     "pass_v2": false
+    }
+   ]
+  }
+ },
+ "findings": {
+  "lightonocr": {
+   "native_vs_upstream_normalized": {
+    "q4_k-4096-real_en-form-economic-journal-67.jpg": {
+     "normalized_equal": false,
+     "diff_chars": 26,
+     "upstream_chars": 2182,
+     "native_chars": 2180
+    },
+    "q4_k-4096-real_de-degraded-freiligrath-46.jpg": {
+     "normalized_equal": false,
+     "diff_chars": 68,
+     "upstream_chars": 483,
+     "native_chars": 538
+    },
+    "q4_k-4096-de_prose.png": {
+     "normalized_equal": false,
+     "diff_chars": 11,
+     "upstream_chars": 813,
+     "native_chars": 813
+    },
+    "q4_k-4096-en_prose.png": {
+     "normalized_equal": true,
+     "diff_chars": 0,
+     "upstream_chars": 810,
+     "native_chars": 810
+    },
+    "q4_k-4096-real_de-antiqua-kafka-schloss-211.jpg": {
+     "normalized_equal": false,
+     "diff_chars": 1,
+     "upstream_chars": 1134,
+     "native_chars": 1135
+    },
+    "q4_k-4096-table.png": {
+     "normalized_equal": true,
+     "diff_chars": 0,
+     "upstream_chars": 459,
+     "native_chars": 459
+    },
+    "f16-4096-real_en-form-economic-journal-67.jpg": {
+     "normalized_equal": true,
+     "diff_chars": 0,
+     "upstream_chars": 2182,
+     "native_chars": 2182
+    },
+    "f16-4096-real_de-degraded-freiligrath-46.jpg": {
+     "normalized_equal": false,
+     "diff_chars": 84,
+     "upstream_chars": 483,
+     "native_chars": 555
+    }
+   },
+   "form": "Q4_K 1024 control 28.01% vs Q4_K 4096 2.85% vs F16 4096 1.84% (normalized equal to upstream F32 1.84%); the panel form failure was the 1024-token cap.",
+   "degraded": "Upstream F32 3.51% still misses the 3% gate; native Q4_K 13.20% and F16 16.29% are materially worse (68/84 normalized chars different from upstream), so model/domain sensitivity and an additional native gap remain.",
+   "clean_pages": "Q4_K and F16 remain <=1.6% on clean prose/Kafka and <=0.44% on table; Q4_K matches upstream normalized text exactly on English prose and table."
+  },
+  "qwen3vl": {
+   "fresh_f16_mean_cer": 0.0479,
+   "fresh_f16_table_cer": 0.1072,
+   "fresh_q8_0_table_cer": 0.1072,
+   "upstream_1mp_table_cer": 0.0,
+   "table_first_diverging_generated_token_index": 53,
+   "table_upstream_tokens": [
+    23,
+    11,
+    15,
+    15,
+    12984,
+    198,
+    17,
+    5016
+   ],
+   "table_native_f16_tokens": [
+    23,
+    11,
+    15,
+    15056,
+    198,
+    17,
+    5016,
+    38013
+   ],
+   "table_native_q8_0_tokens": [
+    23,
+    11,
+    15,
+    15056,
+    198,
+    17,
+    5016,
+    38013
+   ],
+   "interpretation": "Fresh F16 (4.79% six-page mean; form 8.08%, degraded 6.80%, table 10.72%) and Q8_0 (same table text as F16, 10.72%) do not clear the failing classes despite the earlier Q4_K panel table 3.50%; the committed upstream F32 1MP reference scores table 0.0%. F16 and Q8_0 share the same divergence from upstream at generated token 53, so weight quantization alone is not the explanation; a current-source prompt/preprocessing/numeric parity gap remains open."
+  },
+  "ovisocr2": {
+   "per_page_panel_vs_fullpage": {
+    "real_en-form-economic-journal-67.jpg": {
+     "native_panel_fitted_cer": 0.725,
+     "upstream_1024_cer": 0.1208,
+     "upstream_4096_cer": 0.0188
+    },
+    "real_de-degraded-freiligrath-46.jpg": {
+     "native_panel_fitted_cer": 0.2825,
+     "upstream_1024_cer": 0.1237,
+     "upstream_4096_cer": 0.1237
+    },
+    "de_prose.png": {
+     "native_panel_fitted_cer": 0.0345,
+     "upstream_1024_cer": 0.0136
+    },
+    "en_prose.png": {
+     "native_panel_fitted_cer": 0.0037,
+     "upstream_1024_cer": 0.0037
+    },
+    "real_de-antiqua-kafka-schloss-211.jpg": {
+     "native_panel_fitted_cer": 0.0246,
+     "upstream_1024_cer": 0.0079
+    },
+    "table.png": {
+     "native_panel_fitted_cer": 0.0263,
+     "upstream_1024_cer": 0.0
+    }
+   },
+   "form": "Native panel forced-fit grid reduced 22,320 patches to 912 and capped at 1024 tokens (72.5% CER). Upstream full-patch grid [1,186,120]=22,320 patches at 1024 cap hit length (12.08%); at 4096 cap it stopped at 1,119 tokens with 1.88% CER.",
+   "degraded": "Upstream full-patch 1024/4096 cap produced identical 174-token EOS output with 12.37% CER; native fitted panel scored 28.25%. The degraded scan remains above the 3% gate even in upstream full-page mode, while fitting materially worsens it.",
+   "other_pages": "Upstream full-page improves table 0.0% vs native 2.63%, Kafka 0.79% vs 2.46%, German 1.36% vs 3.45%; English is 0.37% on both."
+  }
+ },
+ "limits": [
+  "Same six development pages as the 20 December base panel; not a hidden benchmark or OmniDocBench reproduction.",
+  "Hosted CPU follow-ups use the portable build at source e7b348299, four threads and the recorded caps; hardware differs from the upstream GPU references and is not a latency comparison.",
+  "Upstream LightOnOCR-2 worker ran F32 eager attention on T4; the first attempt OOMed on table.png, and the resumed run used eager attention with torch.cuda.empty_cache() before each remaining page. Completed first two pages were preserved.",
+  "Upstream OvisOCR2 ran pinned vLLM 0.22.1+cu129 on T4 with FP16 fallback from bfloat16, TRITON_ATTN decoder attention and Triton GDN prefill; it is the true full-patch reference, not the native <=1024-patch bound.",
+  "MinerU full-document scores use only the returned full_text CER; layout/table structural/reading-order gold remains unscored.",
+  "Qwen3-VL upstream table reference is the earlier committed CPU F32 replay in vlm-runtime-audit-20261216.json, not a fresh six-page GPU run; fresh native arms cover F16 six pages and Q8_0 three failing pages.",
+  "No runtime default, alias, published artifact, quantizer policy or app pin changed."
+ ],
+ "upstream_comparison_note": "Initial upstream LightOnOCR-2/OvisOCR2/Qwen3-VL arms in this receipt used earlier F32/eager/forced-backend or F32 CPU setups; the properly matched upstream runtime evidence is in tests/results/vlm-upstream-matched-20261220.json. Native arms above remain valid."
+}
