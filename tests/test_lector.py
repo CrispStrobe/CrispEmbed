@@ -56,3 +56,7 @@ class Lector(unittest.TestCase):
         for box in ([-1, 0, 3, 5], [0, 0, 8, 1], [1, 1, 1, 2]):
             with self.assertRaises(ValueError):
                 ocr["regions"]((5, 6), [box])
+
+
+if __name__ == "__main__":
+    unittest.main()

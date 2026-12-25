@@ -87,8 +87,8 @@ def lector_profile(root, name, model, revision):
     if model != "julioalonzom/" + name or revision != pin:
         raise ValueError(f"Expected julioalonzom/{name}@{pin}")
     prompt = (root / "prompt.txt").read_text(encoding="utf-8").strip()
-    digest = {8: "63ebce9a014f0c31e7d09ff093433b016f9466be32e5bfda697997be7b5a89b7",
-              9: "8ac63611423db1b1c8e4e66eafa977616bc41a5c2cd07221013bdb58d66b9293"}
+    digest = {8: "06142fcbd9e010f34de15384b5ea9d979b5513cfa570d05bc1d9f8135be70c97",
+              9: "75d73cbc5cc7e35e4aea9072d1e5007f816183712df6bb2214eaa40e3e508155"}
     if hashlib.sha256(prompt.encode()).hexdigest() != digest[version]:
         raise ValueError("Invalid Lector prompt for this revision")
     generation = json.loads((root / "generation_config.json").read_text())
