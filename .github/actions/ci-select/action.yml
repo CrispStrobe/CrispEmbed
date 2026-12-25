@@ -48,4 +48,5 @@ runs:
   steps:
     - id: select
       shell: bash
-      run: python3 tools/ci_selection.py select
+      # Windows runners have no python3 of their own.
+      run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} tools/ci_selection.py select

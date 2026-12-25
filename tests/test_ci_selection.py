@@ -547,16 +547,34 @@ ALWAYS_RUN = {
     "tests/test_wait_required_checks.py",
     "tests/test_kpush.py",
     "tests/test_pubdev_release_gate.py", "tests/test_unlimited_ocr2_quant_policy.py",
-    # Model-free ctypes controls run unconditionally in build.yml's guards job.
+    # Model-free ctypes controls run unconditionally in build.yml's Linux job.
     "tests/test_ocr_review_binding.py",
 }
 ORDINARY = ("build.yml", "build-wasm.yml", "build-wasm-embed.yml", "rust-crates.yml", "inpaint-cli.yml")
 # These have one lane, so one job selects, builds and reports (its lane, and its
-# stable check name). In the others every job depends on a first one that selects.
+# stable check name).
 SINGLE = {"build-wasm.yml": ("wasm_ocr", "OCR WASM result"),
           "build-wasm-embed.yml": ("wasm_embed", "Embedding WASM result"),
           "rust-crates.yml": ("rust", "Rust crates result")}
-FANOUT = tuple(name for name in ORDINARY if name not in SINGLE)
+# The others: jobs that select for themselves, with the lane that builds them, and
+# jobs that wait for the first one, with the lane that starts them.
+FANOUT = {
+    "build.yml": ({"linux": "native", "windows": "native_windows"},
+                  {"macos": "native_macos", "sibling-crispasr": "sibling", "build-android": "mobile",
+                   "build-ios": "mobile", "bundle-flutter": "bundle"}),
+    "inpaint-cli.yml": ({"linux": "inpaint_python"}, {"contracts": "inpaint_python"}),
+}
+
+
+def workflow_jobs(filename: str) -> dict:
+    """The text of each job, as (head, [step, ...])."""
+    text = (ROOT / ".github/workflows" / filename).read_text(encoding="utf-8").split("\njobs:\n", 1)[1]
+    parts = re.split(r"(?m)^  ([\w-]+):\n", text)[1:]
+    jobs = {}
+    for name, body in zip(parts[::2], parts[1::2]):
+        head, steps = body.split("\n    steps:\n", 1)
+        jobs[name] = (head + "\n", re.split(r"(?m)^      - ", steps)[1:])
+    return jobs
 # Label events other than ci:full get their own concurrency group, so they
 # cannot cancel the PR's real run (their jobs skip).
 LABEL_ONLY_FULL = "(github.event.action != 'labeled' || github.event.label.name == 'ci:full')"
@@ -742,44 +760,79 @@ class LeanPullRequestWorkflowTests(unittest.TestCase):
             workflow = (ROOT / ".github/workflows" / filename).read_text()
             with self.subTest(workflow=filename):
                 self.assertIn("    types: [opened, synchronize, reopened, ready_for_review, labeled]\n", workflow)
-                jobs = workflow.split("\njobs:\n", 1)[1]
-                # The selector (first job) carries the label filter; every other
-                # job needs the selector, so it skips with it.
-                selector = jobs.split("\n    steps:", 1)[0]
-                self.assertIn(f"if: github.event.pull_request.draft != true && {LABEL_ONLY_FULL}", selector)
+                # A job carries the label filter itself or skips with the one it needs.
+                jobs = workflow_jobs(filename)
+                selecting = {next(iter(jobs))} if filename in SINGLE else set(FANOUT[filename][0])
                 if filename in SINGLE:
-                    self.assertEqual(len(re.findall(r"(?m)^  ([\w-]+):\n", jobs)), 1)
-                    continue
-                for job in re.findall(r"(?m)^  ([\w-]+):\n", jobs)[1:]:
-                    body = jobs.split(f"\n  {job}:\n", 1)[1].split("\n    steps:", 1)[0]
-                    self.assertRegex(body, r"(?m)^    needs: ", f"{job} must depend on the selector")
+                    self.assertEqual(len(jobs), 1)
+                for job, (head, _) in jobs.items():
+                    if job in selecting:
+                        self.assertIn(f"    if: github.event.pull_request.draft != true && {LABEL_ONLY_FULL}\n", head, job)
+                        self.assertNotIn("    needs:", head, f"{job} selects for itself and must not wait")
+                    else:
+                        self.assertRegex(head, r"(?m)^    needs: (linux$|\[linux, )", f"{job} must depend on the selector")
 
     def test_jobs_and_steps_run_unless_the_selector_says_false(self):
         # Nothing sums the jobs up at the end, because such a job waits for a
         # machine once more. So a lost output must build, and a failed selector
         # is itself the failing check: no job may hide it with always().
-        for filename, lanes in (("build.yml", {"build": "native", "sibling-crispasr": "sibling",
-                                               "build-android": "mobile", "build-ios": "mobile",
-                                               "bundle-flutter": "bundle"}),
-                                ("inpaint-cli.yml", {"contracts": "inpaint_python"})):
+        self.assertEqual(set(ORDINARY), set(SINGLE) | set(FANOUT))
+        for filename, (_, waiting) in FANOUT.items():
             workflow = (ROOT / ".github/workflows" / filename).read_text()
+            jobs = workflow_jobs(filename)
             with self.subTest(workflow=filename):
                 self.assertNotIn("continue-on-error", workflow)
-                jobs = workflow.split("\njobs:\n", 1)[1]
-                names = re.findall(r"(?m)^  ([\w-]+):\n", jobs)
-                self.assertEqual(names[1:], list(lanes))
-                selector = names[0]
-                for job, lane in lanes.items():
-                    head = jobs.split(f"\n  {job}:\n", 1)[1].split("\n    steps:", 1)[0]
-                    self.assertIn(f"    if: \"${{{{ (needs.{selector}.outputs.{lane} != 'false')"
-                                  " && github.event.pull_request.draft != true }}\"\n", head + "\n")
-                # Expressions of steps, too, treat a lost output as selected.
-                used = re.findall(rf"needs\.{selector}\.outputs\.(\w+) (\S+ '\w+')", jobs)
-                self.assertGreaterEqual(len(used), len(lanes))
-                for lane, comparison in used:
-                    self.assertIn(lane, ci.LANES)
-                    self.assertIn(comparison, ("!= 'false'", "== 'false'"), lane)
-            self.assertEqual(set(FANOUT), {"build.yml", "inpaint-cli.yml"})
+                self.assertEqual(set(jobs), set(FANOUT[filename][0]) | set(waiting))
+                for job, lane in waiting.items():
+                    self.assertIn(f"    if: \"${{{{ (needs.linux.outputs.{lane} != 'false')"
+                                  " && github.event.pull_request.draft != true }}\"\n", jobs[job][0])
+                # A job that waits can only read what the first one passes on.
+                passed = set(re.findall(r"(?m)^      (\w+): \$\{\{ steps\.select\.outputs\.(\w+) \}\}$", jobs["linux"][0]))
+                read = set(re.findall(r"needs\.linux\.outputs\.(\w+)", workflow))
+                self.assertEqual(passed, {(lane, lane) for lane in read})
+                self.assertLessEqual(read, set(ci.LANES))
+                # Every comparison, also those of steps, treats a lost output as selected.
+                used = re.findall(r"(?:needs\.linux|steps\.select)\.outputs\.\w+ ([!=]= '\w+')", workflow)
+                used += re.findall(r"\benv\.\w+ ([!=]= '\w+')", workflow)
+                self.assertGreater(len(used), len(waiting))
+                self.assertLessEqual(set(used), {"!= 'false'", "== 'false'"})
+
+    def test_self_selecting_jobs_do_nothing_expensive_unselected(self):
+        # They start without knowing whether they are needed. After the selection
+        # every step asks for the lane, except the static checks of the Linux job.
+        static = {"Pinned-head merge polling controls (model-free)", "Kaggle submission metadata controls (model-free)",
+                  "Test mains route through clean_exit", "Workflow toolchains are version-pinned", "Pin guard self-test",
+                  "GPU recipe process deadline controls (model-free)", "pub.dev release preflight contracts (model-free)",
+                  "Unlimited-OCR-2 quantizer policy equals its measured recipe (model-free)",
+                  "OCR review client copying and older-library fallback", "id: numpy-python"}
+        for filename, (selecting, waiting) in FANOUT.items():
+            jobs = workflow_jobs(filename)
+            anchors = {re.match(r"&([\w-]+)\n", step).group(1): step for _, steps in jobs.values()
+                       for step in steps if step.startswith("&")}
+            variable = {"build.yml": "NATIVE", "inpaint-cli.yml": "INPAINT"}[filename]
+            for job, (head, steps) in jobs.items():
+                if job in waiting:
+                    if any(step.startswith("*") for step in steps):
+                        self.assertIn(f"      {variable}: ${{{{ needs.linux.outputs.{waiting[job]} }}}}\n", head)
+                        self.assertIn("      NATIVE" + ("_TESTS" if variable == "NATIVE" else "") + ": ${{ needs.linux.outputs.", head)
+                    continue
+                steps = [anchors[step[1:].split("\n", 1)[0].strip()] if step.startswith("*") else step for step in steps]
+                select = next(i for i, step in enumerate(steps) if "uses: ./.github/actions/ci-select" in step)
+                self.assertIn("name: Selected lanes\n", steps[select + 1])
+                self.assertIn(f"          SELECTED_{variable}: ${{{{ steps.select.outputs.{selecting[job]} }}}}\n", steps[select + 1])
+                self.assertIn(f'echo "{variable}=$SELECTED_{variable}" >> "$GITHUB_ENV"', steps[select + 1])
+                for step in steps[select + 2:]:
+                    first = step.splitlines()[1].strip() if step.startswith("&") else step.splitlines()[0]
+                    with self.subTest(workflow=filename, job=job, step=first):
+                        if first.removeprefix("name: ") in static:
+                            self.assertEqual((filename, job), ("build.yml", "linux"))
+                            continue
+                        conditions = re.findall(r"(?m)^        if: (.*)$", step)
+                        self.assertEqual(len(conditions), 1)
+                        if "model_smoke" in conditions[0]:
+                            self.assertIn("github.event_name == 'workflow_dispatch'", conditions[0])
+                        else:
+                            self.assertIn(f"env.{variable} != 'false'", conditions[0])
 
     def test_single_job_builds_unless_its_selector_says_false(self):
         # The job cannot be skipped apart from drafts and labels, so its result
@@ -852,7 +905,7 @@ class WorkflowInvariantTests(unittest.TestCase):
         cmake = (ROOT / "CMakeLists.txt").read_text()
         installed = set(re.findall(r"install\(TARGETS\s+(crispembed[^\s)]+)", cmake))
         workflow = (ROOT / ".github/workflows/build.yml").read_text()
-        targeted = workflow.split("- name: Build delivered native targets for isolated CLI changes", 1)[1].split("- name:", 1)[0]
+        targeted = workflow.split("name: Build delivered native targets for isolated CLI changes", 1)[1].split("\n\n", 1)[0]
         for target in installed:
             with self.subTest(target=target):
                 self.assertIn(target, targeted.split())
