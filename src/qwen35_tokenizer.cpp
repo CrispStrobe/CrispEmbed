@@ -84,6 +84,7 @@ bool frontend_tokenizer::enabled() const {
     return core_env::on("CRISPEMBED_QWEN35_OCR") && (!ovis_ || core_env::on("CRISPEMBED_OVISOCR2_FRONTEND")) &&
            (!ovis3_ || core_env::on("CRISPEMBED_OVISOCR3_FRONTEND")) &&
            (!xiaomi0_ || core_env::on("CRISPEMBED_XIAOMI_OCR0_FRONTEND")) &&
+           (!lector_ || core_env::on("CRISPEMBED_LECTOR_OCR")) &&
            (!medusa02_ || core_env::on("CRISPEMBED_MEDUSA_HTR"));
 }
 bool frontend_tokenizer::is_stop(int id) const {
@@ -103,7 +104,22 @@ bool frontend_tokenizer::load(gguf_context * meta) {
     const bool xiaomi0 = source == xiaomi0_profile::model && revision == xiaomi0_profile::revision;
     const bool medusa02 =
         source == "ENC-PSL/Medusa0.2Line-4B" && revision == "2e891246c709976eb8fd90274932d1f08debcb15";
-    if (!lighton && !ovis && !ovis3 && !xiaomi0 && !medusa02) return false;
+    const bool page4 = source == "julioalonzom/lector-4b-v2" && revision == "bb88fba590026c62d2c3e1f601b7028f633361bc";
+    const bool page2 = source == "julioalonzom/lector-2b-v1" && revision == "b9cae26117e5c0571820f8d9251735d1ad6cd35e";
+    const bool lector = page4 || page2;
+    if (!lighton && !ovis && !ovis3 && !xiaomi0 && !medusa02 && !lector) return false;
+    if (lector &&
+        (!core_env::on("CRISPEMBED_LECTOR_OCR") ||
+         core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) != (page4 ? 8u : 9u) ||
+         core_gguf::kv_str(meta, "qwen35_ocr.profile", "") != (page4 ? "lector-4b-v2" : "lector-2b-v1") ||
+         core_gguf::kv_str(meta, "qwen35_ocr.profile.prompt_order", "") != "image-first" ||
+         core_gguf::kv_u32(meta, "qwen35_ocr.image_min_pixels", 0) != 262144 ||
+         core_gguf::kv_u32(meta, "qwen35_ocr.image_max_pixels", 0) != (page4 ? 2560000u : 1638400u) ||
+         core_gguf::kv_u32(meta, "qwen35_ocr.native_patch_limit", 0) != 4096 ||
+         core_gguf::kv_u32(meta, "qwen35_ocr.primary_eos_id", 0) != 248046 ||
+         core_gguf::kv_u32(meta, "tokenizer.ggml.eos_token_id", 0) != 248046 ||
+         core_gguf::kv_i32_array(meta, "qwen35_ocr.stop_token_ids") != std::vector<int>{ 248046 }))
+        return false;
     if (xiaomi0 && (!core_env::on("CRISPEMBED_XIAOMI_OCR0_FRONTEND") || !xiaomi0_profile::metadata(meta))) return false;
     if (medusa02 &&
         (!core_env::on("CRISPEMBED_MEDUSA_HTR") || core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) != 7 ||
@@ -161,7 +177,7 @@ bool frontend_tokenizer::load(gguf_context * meta) {
          core_gguf::kv_str_array(meta, "qwen35_ocr.missing_source_files") !=
              std::vector<std::string>{ "processor_config.json" }))
         return false;
-    const bool marks_pattern = ovis || ovis3 || medusa02;
+    const bool marks_pattern = ovis || ovis3 || medusa02 || lector;
     const std::string actual_pattern =
         marks_pattern
             ? R"((?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?[\p{L}\p{M}]+|\p{N}| ?[^\s\p{L}\p{M}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+)"
@@ -174,14 +190,21 @@ bool frontend_tokenizer::load(gguf_context * meta) {
     result.ovis3_ = ovis3;
     result.xiaomi0_ = xiaomi0;
     result.medusa02_ = medusa02;
+    if (lector) {
+        result.lector_ = page4 ? 4 : 2;
+        auto & prompt = result.lector_prompt_;
+        prompt = core_gguf::kv_str(meta, "qwen35_ocr.profile.default_prompt", "");
+        if (prompt.size() != (page4 ? 615u : 789u) || prompt.find("<|") != std::string::npos ||
+            (prompt.find("ſ") != std::string::npos) != page4) return false;
+    }
     if (ovis || ovis3) result.image_template_ = ovis ? ovis_template : ovis3_rendered_template;
     result.vocab_ = core_gguf::kv_str_array(meta, "tokenizer.ggml.tokens");
     result.added_ = core_gguf::kv_i32_array(meta, "qwen35_ocr.added_token_ids");
     result.special_ = core_gguf::kv_i32_array(meta, "qwen35_ocr.special_token_ids");
     const int generation_eos = int(core_gguf::kv_u32(meta, "qwen35_ocr.generation_eos_id", 0));
-    if (generation_eos != (marks_pattern ? 248044 : 248046)) return false;
+    if (generation_eos != (marks_pattern && !lector ? 248044 : 248046)) return false;
     result.eos_ = 248046;
-    result.stops_ = marks_pattern ? std::vector<int>{ 248044, 248046 } : std::vector<int>{ 248046 };
+    result.stops_ = marks_pattern && !lector ? std::vector<int>{ 248044, 248046 } : std::vector<int>{ 248046 };
     const auto merges = core_gguf::kv_str_array(meta, "tokenizer.ggml.merges");
     if (result.vocab_.size() != 248320 || merges.empty() || result.added_.empty() || result.added_.size() > 256 ||
         result.special_.size() > result.added_.size())
@@ -293,7 +316,7 @@ bool frontend_tokenizer::encode(const std::string & text, std::vector<int> & ids
             tokens_, merges_,
             core_bpe::bytelevel_pretokenize(
                 core_nfc::normalize(replace_invalid_utf8(text.substr(start, next - start))), 1,
-                ovis_ || ovis3_ || medusa02_ || (!xiaomi0_ && core_env::on("CRISPEMBED_QWEN35_TOKENIZER_MARKS"))));
+                ovis_ || ovis3_ || medusa02_ || lector_ || (!xiaomi0_ && core_env::on("CRISPEMBED_QWEN35_TOKENIZER_MARKS"))));
         ids.insert(ids.end(), ordinary.begin(), ordinary.end());
         if (added < 0) break;
         ids.push_back(added);
@@ -325,9 +348,9 @@ bool frontend_tokenizer::image_prompt(const std::string & prompt, int image_toke
     modalities.clear();
     rendered.clear();
     if (!enabled() || image_tokens < 1 || image_tokens > vision_token_limit / 4 ||
-        ((ovis_ || ovis3_) && !prompt.empty()))
+        ((ovis_ || ovis3_ || lector_) && !prompt.empty()))
         return false;
-    std::string effective_prompt = prompt;
+    std::string effective_prompt = lector_ ? lector_prompt_ : prompt;
     if (xiaomi0_ && !xiaomi0_profile::task_prompt(prompt, effective_prompt)) return false;
     if (medusa02_) {
         if (effective_prompt.empty()) effective_prompt = medusa02_default_prompt;

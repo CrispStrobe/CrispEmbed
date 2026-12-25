@@ -33,6 +33,7 @@ bool planned_size(int height, int width, const image_config & config, int & resi
     resized_h = rh;
     resized_w = rw;
     bound = config.min_pixels == 448 * 448 && config.max_pixels == 2880 * 2880 ? ovisocr2_patch_limit() : 1024;
+    if (config.lector_page && core_env::on("CRISPEMBED_LECTOR_OCR")) bound = 4096;
     return true;
 }
 

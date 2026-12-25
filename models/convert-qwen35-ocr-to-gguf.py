@@ -75,6 +75,31 @@ def _lighton4b_profile():
 
 MEDUSA02_PROFILE = "medusa02-4b"
 MEDUSA02_FORMAT = 7
+# Model revision, format, upstream longest side. Both are Apache-2.0.
+LECTOR = {
+    "lector-4b-v2": ("bb88fba590026c62d2c3e1f601b7028f633361bc", 8, 1600),
+    "lector-2b-v1": ("b9cae26117e5c0571820f8d9251735d1ad6cd35e", 9, 1280),
+}
+
+
+def lector_profile(root, name, model, revision):
+    pin, version, side = LECTOR[name]
+    if model != "julioalonzom/" + name or revision != pin:
+        raise ValueError(f"Expected julioalonzom/{name}@{pin}")
+    prompt = (root / "prompt.txt").read_text(encoding="utf-8").strip()
+    digest = {8: "63ebce9a014f0c31e7d09ff093433b016f9466be32e5bfda697997be7b5a89b7",
+              9: "8ac63611423db1b1c8e4e66eafa977616bc41a5c2cd07221013bdb58d66b9293"}
+    if hashlib.sha256(prompt.encode()).hexdigest() != digest[version]:
+        raise ValueError("Invalid Lector prompt for this revision")
+    generation = json.loads((root / "generation_config.json").read_text())
+    if generation.get("eos_token_id") != [248046, 248046]:
+        raise ValueError("Unexpected Lector generation EOS")
+    return dict(name=name, format_version=version, license="Apache-2.0", prompt_order="image-first",
+                source_model=model, source_revision=pin, default_prompt=prompt,
+                primary_eos=248046, stop_ids=[248046], missing_source_files=["preprocessor_config.json"],
+                image_min_pixels=262144, image_max_pixels=side**2, native_patch_limit=4096,
+                native_context_limit=4096, longest_side=side, max_new_tokens=3500)
+
 
 
 @lru_cache(maxsize=1)
@@ -359,6 +384,13 @@ def validate_config(config, profile=None):
                     or profile.get("source_audit_sha256") != _lighton4b_profile().AUDIT_SHA256):
                 raise ValueError("LightOnOCR-3-4B export profile identity differs")
             _lighton4b_profile().validate_config(config)
+        elif profile.get("name") in LECTOR:
+            name = profile["name"]
+            revision, version, _ = LECTOR[name]
+            if (profile.get("source_model") != "julioalonzom/" + name
+                    or profile.get("source_revision") != revision or profile.get("format_version") != version):
+                raise ValueError("Lector identity differs")
+            _medusa02_profile().validate_dense(config, small=version == 9)
         elif profile.get("name") == MEDUSA02_PROFILE:
             _medusa02_profile().validate_config(config, profile)
         elif profile.get("name") == "xiaomi-ocr-0":
@@ -398,16 +430,21 @@ def tensor_name(name):
 
 def convert_medusa02(root, output, source_model, source_revision, dtype="f16", keep_f32=()):
     """Zero-PyTorch streaming conversion for ENC-PSL/Medusa0.2Line-4B (format 7)."""
+    pinned = _medusa02_profile().load_profile(root, source_model, source_revision)
+    return convert_dense(root, output, source_model, source_revision, dtype, keep_f32, pinned)
+
+
+def convert_dense(root, output, source_model, source_revision, dtype, keep_f32, pinned):
     import gguf
     import numpy as np
 
     policy = _medusa02_profile()
-    pinned = policy.load_profile(root, source_model, source_revision)
+    lector = pinned["name"] in LECTOR
     config = json.loads((root / "config.json").read_text())
     text, vision = validate_config(config, pinned)
     if dtype not in {"f32", "f16"}:
         raise ValueError("Establish F32/F16 export before quantizing with crispembed-quantize")
-    expected = policy.expected_tensor_schema(config)
+    expected = policy.dense_schema(text, vision)
     index = root / "model.safetensors.index.json"
     if index.exists():
         mapping = json.loads(index.read_text())["weight_map"]
@@ -435,7 +472,7 @@ def convert_medusa02(root, output, source_model, source_revision, dtype="f16", k
         extra.clear()
     mismatched = [name for name in actual if name in expected and actual[name][1] != expected[name]]
     if missing or extra or mismatched:
-        raise ValueError(f"Medusa0.2Line-4B tensor schema mismatch: missing={sorted(missing)}, "
+        raise ValueError(f"Dense Qwen3.5 tensor schema mismatch: missing={sorted(missing)}, "
                          f"extra={sorted(extra)}, shape={mismatched}")
     names = [tensor_name(name) for name in actual if not (tied and name == "lm_head.weight")]
     if len(names) != len(set(names)):
@@ -443,11 +480,12 @@ def convert_medusa02(root, output, source_model, source_revision, dtype="f16", k
     keep_f32 = frozenset(keep_f32)
     if keep_f32 - set(names):
         raise ValueError(f"Unknown F32 retention tensors: {sorted(keep_f32 - set(names))}")
-    tokenizer_data = read_tokenizer_metadata(root, text["vocab_size"])
+    generation = {"eos_token_id": 248046} if lector else None
+    tokenizer_data = read_tokenizer_metadata(root, text["vocab_size"], generation)
     if tokenizer_data["pattern"] != policy.EXPECTED_PRETOKENIZER_PATTERN:
-        raise ValueError("Medusa0.2Line-4B pretokenizer pattern differs")
-    if tokenizer_data["generation_eos"] != policy.GENERATION_EOS_ID or tokenizer_data["tokenizer_eos"] != policy.PRIMARY_EOS_ID:
-        raise ValueError("Medusa0.2Line-4B EOS token IDs differ")
+        raise ValueError("Dense Qwen3.5 pretokenizer pattern differs")
+    if tokenizer_data["generation_eos"] != (248046 if lector else policy.GENERATION_EOS_ID) or tokenizer_data["tokenizer_eos"] != policy.PRIMARY_EOS_ID:
+        raise ValueError("Dense Qwen3.5 EOS token IDs differ")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     pending = output.with_name(output.name + ".partial")
@@ -457,9 +495,9 @@ def convert_medusa02(root, output, source_model, source_revision, dtype="f16", k
     writer.add_string("general.source.huggingface.repository", source_model)
     writer.add_string("general.source.huggingface.revision", source_revision)
     writer.add_uint32("general.file_type", 0 if dtype == "f32" else 1)
-    writer.add_string(f"{ARCH}.status", "medusa02-4b-htr-export")
-    writer.add_uint32(f"{ARCH}.format_version", MEDUSA02_FORMAT)
-    writer.add_string(f"{ARCH}.profile", MEDUSA02_PROFILE)
+    writer.add_string(f"{ARCH}.status", "lector-page-export" if lector else "medusa02-4b-htr-export")
+    writer.add_uint32(f"{ARCH}.format_version", pinned["format_version"])
+    writer.add_string(f"{ARCH}.profile", pinned["name"])
     writer.add_string(f"{ARCH}.profile.prompt_order", pinned["prompt_order"])
     writer.add_string(f"{ARCH}.profile.default_prompt", pinned["default_prompt"])
     writer.add_bool(f"{ARCH}.tie_word_embeddings", tied)
@@ -570,7 +608,7 @@ def convert_medusa02(root, output, source_model, source_revision, dtype="f16", k
         "license": pinned["license"],
         "architecture": ARCH,
         "profile": pinned,
-        "format_version": MEDUSA02_FORMAT,
+        "format_version": pinned["format_version"],
         "dtype": dtype,
         "keep_f32": sorted(keep_f32),
         "tie_word_embeddings": tied,
@@ -589,6 +627,11 @@ def convert(model_dir, output, source_model, source_revision, dtype="f16", keep_
     output = Path(output)
     if not re.fullmatch(r"[0-9a-f]{40}", source_revision):
         raise ValueError("An immutable 40-hex source revision is required")
+    if profile in LECTOR:
+        if recipe != "original-f16":
+            raise ValueError("Lector requires the original precision recipe")
+        pinned = lector_profile(root, profile, source_model, source_revision)
+        return convert_dense(root, output, source_model, source_revision, dtype, keep_f32, pinned)
     if profile == MEDUSA02_PROFILE:
         return convert_medusa02(root, output, source_model, source_revision, dtype=dtype, keep_f32=keep_f32)
     is_lighton4b = lighton4b_request(source_model, source_revision, profile, recipe)
@@ -904,7 +947,7 @@ def main():
     parser.add_argument("--model", default=LIGHTON_MODEL)
     parser.add_argument("--profile",
                         choices=["ovisocr2", "ovisocr3", "ovisocr3-hf-reference", "xiaomi-ocr-0",
-                                 LIGHTON4B_PROFILE, MEDUSA02_PROFILE],
+                                 LIGHTON4B_PROFILE, MEDUSA02_PROFILE, *LECTOR],
                         help="Pinned experimental checkpoint profile; not a published model alias")
     parser.add_argument("--revision", required=True)
     parser.add_argument("--local-dir", default=None,
@@ -918,6 +961,17 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9a-f]{40}", args.revision):
         parser.error("--revision must be an immutable 40-hex commit")
+    if args.profile in LECTOR:
+        if args.model != "julioalonzom/" + args.profile or args.revision != LECTOR[args.profile][0]:
+            parser.error("Lector model/profile/revision mismatch")
+        directory = args.local_dir
+        if not directory:
+            from huggingface_hub import snapshot_download
+            directory = snapshot_download(args.model, revision=args.revision,
+                                          allow_patterns=["*.json", "*.jinja", "prompt.txt", "*.safetensors"])
+        convert(directory, args.output, args.model, args.revision, args.dtype, args.keep_f32,
+                args.profile, args.precision_recipe)
+        return
     if args.profile == MEDUSA02_PROFILE or args.model == _medusa02_profile().MODEL:
         policy = _medusa02_profile()
         if args.profile != MEDUSA02_PROFILE or args.model != policy.MODEL or args.revision != policy.REVISION:

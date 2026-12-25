@@ -32,6 +32,7 @@ struct vision_config {
     int width = 768, heads = 12, intermediate = 3072, output = 1024;
     int patch_width = 1536, merge = 2, position_side = 48;
     float eps = 1e-6f, theta = 10000.0f;
+    bool lector_page = false;
 };
 struct vision_layer_outputs {
     std::vector<float> norm1, qkv, pooled, attention, norm2, up, activation, down;

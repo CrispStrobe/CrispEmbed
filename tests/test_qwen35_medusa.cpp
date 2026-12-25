@@ -359,6 +359,40 @@ bool test_medusa_frontend_and_fence() {
         return false;
     }
 
+    // Reuse the synthetic byte vocabulary, but switch to Lector page metadata.
+    gguf_set_val_str(meta, "qwen35_ocr.profile.prompt_order", "image-first");
+    gguf_set_val_u32(meta, "qwen35_ocr.image_min_pixels", 262144);
+    gguf_set_val_u32(meta, "qwen35_ocr.native_patch_limit", 4096);
+    gguf_set_val_u32(meta, "qwen35_ocr.generation_eos_id", 248046);
+    const int32_t page_stop = 248046;
+    gguf_set_arr_data(meta, "qwen35_ocr.stop_token_ids", GGUF_TYPE_INT32, &page_stop, 1);
+    set_env("CRISPEMBED_MEDUSA_HTR", "0");
+    for (bool small : {false, true}) {
+        const std::string name = small ? "lector-2b-v1" : "lector-4b-v2";
+        const std::string prompt = small ? std::string(789, 'a') : std::string(613, 'a') + "ſ";
+        gguf_set_val_str(meta, "general.source.huggingface.repository", ("julioalonzom/" + name).c_str());
+        gguf_set_val_str(meta, "general.source.huggingface.revision",
+                         small ? "b9cae26117e5c0571820f8d9251735d1ad6cd35e" : "bb88fba590026c62d2c3e1f601b7028f633361bc");
+        gguf_set_val_u32(meta, "qwen35_ocr.format_version", small ? 9 : 8);
+        gguf_set_val_str(meta, "qwen35_ocr.profile", name.c_str());
+        gguf_set_val_str(meta, "qwen35_ocr.profile.default_prompt", prompt.c_str());
+        gguf_set_val_u32(meta, "qwen35_ocr.image_max_pixels", small ? 1638400 : 2560000);
+        set_env("CRISPEMBED_LECTOR_OCR", "0");
+        const bool disabled = !tok.load(meta);
+        set_env("CRISPEMBED_LECTOR_OCR", "1");
+        int h, w, limit;
+        if (!disabled || !tok.load(meta) || tok.lector_size() != (small ? 2 : 4) || tok.is_medusa02() ||
+            tok.is_stop(248044) || !tok.is_stop(248046) || tok.image_prompt("override", 4, ids, mods, rendered) ||
+            !tok.image_prompt("", 1024, ids, mods, rendered) || std::count(mods.begin(), mods.end(), 1) != 1024 ||
+            rendered.find("<|vision_end|>" + prompt + "<|im_end|>") == std::string::npos ||
+            !qwen35_ocr::planned_size(1600, 1200, tok.image_limits(), h, w, limit) ||
+            limit != 4096 || h * w > 4096 * 256 || h * w <= 1024 * 256) {
+            std::fprintf(stderr, "FAIL: %s page frontend\n", name.c_str());
+            gguf_free(meta);
+            return false;
+        }
+    }
+    set_env("CRISPEMBED_LECTOR_OCR", "0");
     gguf_free(meta);
     std::printf("PASS MEDUSA_FRONTEND_AND_FENCE\n");
     return true;

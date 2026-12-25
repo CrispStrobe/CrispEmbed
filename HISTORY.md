@@ -1,3 +1,15 @@
+## Lector Latin print profiles and historical line comparisons — 25 December 2026
+
+[Reproduction commands and scope](docs/lector-historical-ocr.md). Based on
+`c13a825a53`. Both published config and generation layouts were checked.
+A local synthetic shape harness passed 723 and 617 mapped tensor headers
+respectively and rejected corrupted embedding widths. The changed translation
+units and frontend test passed C++17 syntax checks with current ggml headers.
+The focused Python suites (test_lector and test_qwen35_medusa) passed seven
+tests with the linked Medusa executable skipped. Mock C ABI checks covered
+line comparisons and a page context stop. No checkpoint conversion, page
+inference, benchmark or consumer release was executed. No weights bundled.
+
 ## Word alignment on Apple's GPU, and the aligners by name — 25 December 2026
 
 Metal gives the same error rate as the CPU to within 0.1 points: 4.01 against 4.03 on
