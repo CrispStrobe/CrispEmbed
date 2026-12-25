@@ -41,7 +41,7 @@ See [the guide](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/doc
 
 Word alignment says which word of a translation belongs to which word of the original
 ([#348](https://github.com/CrispStrobe/CrispEmbed/pull/348)). It has the methods of awesome-align and
-SimAlign, reads BERT, XLM-R, RoBERTa and MPNet encoders, and works from the CLI (`--word-align`), the
+SimAlign, reads BERT, XLM-R, RoBERTa and MPNet encoders, and works from the CLI (`--align`), the
 C API, Python, Rust and Dart. The option `window` keeps long paragraphs right. Links equal the
 original Python code on 1,726 of 1,727 sentence pairs with awesome-align and on all 1,265 with
 SimAlign. See [the guide](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/word-alignment.md).
