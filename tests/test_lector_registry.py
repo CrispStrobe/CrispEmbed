@@ -1,4 +1,5 @@
-"""Exercise both verified receipts against an isolated copy of the real registry."""
+"""Exercise registration before and after the six production aliases land."""
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -33,6 +34,25 @@ class Registry(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             cpp = Path(shutil.copy(hashes.REGISTRY_CPP, d))
             header = Path(shutil.copy(hashes.HEADER_OUT, d))
+            # Remove only the generated Lector entries from the temporary copy.
+            # Keep unrelated pins intact so drift still fails registration.
+            src = cpp.read_text()
+            urls = hashes.registry_sizes(cpp)
+            aliases = {f"{p}-{k}" for p in pub["SOURCES"] for k in pub["RECIPES"]}
+            installed = {url: row[0] for url, row in urls.items() if row[0] in aliases}
+            if installed:
+                self.assertEqual(len(installed), 6)
+                self.assertEqual(set(installed.values()), aliases)
+                pins = dict(re.findall(r'\{ "([^"]+)",\s*"([0-9a-f]{64})" \}', header.read_text()))
+                self.assertEqual(header.read_text(), hashes.render_header(pins, []))
+                for url, alias in installed.items():
+                    self.assertRegex(url, rf"^https://huggingface\.co/cstr/{alias.rsplit('-', 1)[0]}-GGUF/"
+                                          rf"resolve/[0-9a-f]{{40}}/{alias}\.gguf$")
+                    pins.pop(url)
+                    src, removed = re.subn(rf'\{{\s*"{alias}",[^}}]*\}},', '', src)
+                    self.assertEqual(removed, 1)
+                cpp.write_text(src)
+                header.write_text(hashes.render_header(pins, []))
             count = len(hashes.registry_urls(cpp))
             registry.update(receipts, fetch, cpp, header)
             registry.update(receipts, fetch, cpp, header)

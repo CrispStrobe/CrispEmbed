@@ -1,3 +1,13 @@
+## Lector F16 smoke results and registration checks — 25 December 2026 UTC
+
+Both original [publication audit artifacts](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51841324709)
+recorded the full 512 × 512 Latin fixture with exact text and EOS for F16 before
+the quantized inventory check stopped the run. This does not measure historical accuracy.
+The registry test now exercises an isolated installation even after production entries
+land. Generated rows passed clang-format 18.1.8 on synthetic receipts. A mock CLI
+checked the replay harness and rejection of an incorrect digest. Native replay still
+requires two verified reports and the production pins.
+
 ## Lector publication retry — 25 December 2026
 
 Both converters and both quantization recipes ran in [the first attempt](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51841324709). The inventory check incorrectly required Q8_0 for host-side patch and merger projections. These three matrices retain F16 in both quantized variants. The [retry](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51859321073) checks their exact types. Added the missing WebAssembly exclusion stub and recorded formatting-only source changes.

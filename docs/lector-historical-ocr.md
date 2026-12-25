@@ -105,7 +105,7 @@ Set model_a to the page GGUF, leave the prompt empty and disable scan cleanup.
 The [publication workflow](../.github/workflows/lector-publish.yml) checks the source
 weight hash, converts the checkpoint, checks both quantized inventories and requires
 the Latin fixture to decode through EOS in all three precisions. Manual dispatch
-defaults to validation only. Publication requires the repository's HF_PUBLISH_TOKEN,
+defaults to validation only. Publication requires the repository's HF_PUBLISH_TOKEN or HF_TOKEN,
 an empty public destination and anonymous SHA-256 readback at the resulting commit.
 Destinations are `cstr/lector-2b-v1-GGUF` and `cstr/lector-4b-v2-GGUF`.
 
@@ -121,3 +121,24 @@ python tests/check_registry_licenses.py
 This stages six explicit aliases named after the profile and precision, e.g.
 `lector-4b-v2-q4_k`. It rechecks immutable Hub sizes and LFS digests and preserves
 the existing pins. Consumer catalogs require an independently qualified runtime.
+
+## Verify the registered native CLI
+
+Keep each `page.png` next to the corresponding `verified.json`. The
+[replay workflow](../.github/workflows/lector-replay.yml) accepts the publication
+run ID and requires the checked-in aliases and pins to match both receipts.
+To run locally with Python 3.11 or newer, from the repository root:
+
+```sh
+cmake --build build --target crispembed-cli
+python tools/ci-heavy/lector_replay.py --cli build/crispembed --work /tmp/lector-check \
+  2b/verified.json 4b/verified.json
+```
+
+This downloads all six models sequentially into separate temporary caches.
+For each alias, it checks that missing gates and custom prompts are rejected,
+an offline miss identifies the pinned URL, and the download matches the receipt
+size and digest. It compares the online and offline readings of the same fixture
+and tests a one-token cap. The resulting `replay.json` identifies the CLI by
+SHA-256. This checks integration on a synthetic page. Historical accuracy still
+requires independent scans and transcriptions.

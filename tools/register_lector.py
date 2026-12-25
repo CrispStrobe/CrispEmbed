@@ -39,8 +39,9 @@ def entries(reports, fetch):
             rows.append(f'    {{ "{alias}", "{filename}",\n'
                         f'      "{card}/resolve/{rev}/"\n'
                         f'      "{filename}",\n'
-                        f'      "Lector {name[7:].upper()} {kind.upper()} Latin print (experimental, --ocr-engine lector)",\n'
-                        f'      "{item["bytes"] / 1e9:.2f} GB", "apache-2.0", "{card}" }},\n')
+                        f'      "Lector {name[7:].upper()} {kind.upper()} Latin print (experimental, --ocr-engine lector)", '
+                        f'"{item["bytes"] / 1e9:.2f} GB", "apache-2.0",\n'
+                        f'      "{card}" }},\n')
     return "".join(rows), pins
 
 
