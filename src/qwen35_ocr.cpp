@@ -33,6 +33,8 @@ struct qwen35_ocr_context {
     qwen35_ocr::frontend_tokenizer tokenizer;
     qwen35_ocr::decoder_weights decoder;
     qwen35_ocr::vision_weights vision;
+    qwen35_ocr::attention_config attention_cfg;
+    qwen35_ocr::vision_config vision_cfg;
     qwen35_ocr::converted_weight_cache weights_cache;
     // Default-on CRISPEMBED_QWEN35_OCR_GRAPH_DECODER (bound at init; =0 off): one ggml graph per call
     // with persistent KV / delta-net state instead of decoder_cpu's per-step conversion.
@@ -75,6 +77,8 @@ struct qwen35_ocr_context {
 };
 namespace {
 bool inference_enabled(const qwen35_ocr_context & c) {
+    if (c.tokenizer.is_medusa02())
+        return core_env::on("CRISPEMBED_QWEN35_OCR") && core_env::on("CRISPEMBED_MEDUSA_HTR");
     if (c.tokenizer.is_xiaomi0())
         return core_env::on("CRISPEMBED_QWEN35_OCR") && core_env::on("CRISPEMBED_XIAOMI_OCR0_FRONTEND") &&
                core_env::on("CRISPEMBED_XIAOMI_OCR0_INFERENCE");
@@ -90,7 +94,107 @@ bool shape(ggml_tensor * t, int x, int y = 1, int z = 1) {
            ((t->type == GGML_TYPE_F32 || t->type == GGML_TYPE_F16) ||
             (y > 1 && z == 1 && qwen35_ocr::matrix_type_supported(t)));
 }
+bool map_medusa02_weights(const core_gguf::tensor_map & tensors, qwen35_ocr_context & c) {
+    c.decoder = {};
+    c.vision = {};
+    c.attention_cfg = {};
+    c.vision_cfg = {};
+    auto get = [&](const std::string & name) { return core_gguf::try_get(tensors, name.c_str()); };
+    c.decoder.embedding = get("l.embed_tokens.weight");
+    c.decoder.norm = get("l.norm.weight");
+    c.decoder.head = get("lm_head.weight");
+    if (!c.decoder.head) c.decoder.head = c.decoder.embedding;
+    for (int i = 0; i < 32; ++i) {
+        const auto prefix = "l.layers." + std::to_string(i) + ".";
+        auto field = [&](const char * name) { return get(prefix + name); };
+        qwen35_ocr::decoder_layer_weights w;
+        w.full_attention = i % 4 == 3;
+        w.input_norm = field("input_layernorm.weight");
+        w.post_norm = field("post_attention_layernorm.weight");
+        w.gate = field("mlp.gate_proj.weight");
+        w.up = field("mlp.up_proj.weight");
+        w.down = field("mlp.down_proj.weight");
+        if (w.full_attention) {
+            w.attention = { field("self_attn.q_proj.weight"), field("self_attn.k_proj.weight"),
+                            field("self_attn.v_proj.weight"), field("self_attn.o_proj.weight"),
+                            field("self_attn.q_norm.weight"), field("self_attn.k_norm.weight") };
+        } else {
+            w.linear = { field("linear_attn.in_proj_qkv.weight"),
+                         field("linear_attn.in_proj_z.weight"),
+                         field("linear_attn.in_proj_a.weight"),
+                         field("linear_attn.in_proj_b.weight"),
+                         field("linear_attn.out_proj.weight"),
+                         field("linear_attn.conv1d.weight"),
+                         field("linear_attn.A_log"),
+                         field("linear_attn.dt_bias"),
+                         field("linear_attn.norm.weight") };
+        }
+        c.decoder.layers.push_back(w);
+    }
+    c.attention_cfg.query_heads = 16;
+    c.attention_cfg.kv_heads = 4;
+    c.attention_cfg.head_dim = 256;
+    c.attention_cfg.rotary_dim = 64;
+
+    c.vision.patch = get("v.patch_embed.proj.weight");
+    c.vision.patch_bias = get("v.patch_embed.proj.bias");
+    c.vision.position = get("v.pos_embed.weight");
+    c.vision.merger_norm = get("v.merger.norm.weight");
+    c.vision.merger_norm_bias = get("v.merger.norm.bias");
+    c.vision.merger_up = get("v.merger.linear_fc1.weight");
+    c.vision.merger_up_bias = get("v.merger.linear_fc1.bias");
+    c.vision.merger_down = get("v.merger.linear_fc2.weight");
+    c.vision.merger_down_bias = get("v.merger.linear_fc2.bias");
+    for (int i = 0; i < 24; ++i) {
+        const auto prefix = "v.blocks." + std::to_string(i) + ".";
+        auto field = [&](const char * name) { return get(prefix + name); };
+        c.vision.layers.push_back({ field("norm1.weight"), field("norm1.bias"), field("norm2.weight"),
+                                    field("norm2.bias"), field("attn.qkv.weight"), field("attn.qkv.bias"),
+                                    field("attn.proj.weight"), field("attn.proj.bias"), field("mlp.linear_fc1.weight"),
+                                    field("mlp.linear_fc1.bias"), field("mlp.linear_fc2.weight"),
+                                    field("mlp.linear_fc2.bias") });
+    }
+    c.vision_cfg.width = 1024;
+    c.vision_cfg.heads = 16;
+    c.vision_cfg.intermediate = 4096;
+    c.vision_cfg.output = 2560;
+    return true;
+}
 bool valid_weights(const qwen35_ocr_context & c) {
+    if (c.tokenizer.is_medusa02()) {
+        const auto & d = c.decoder;
+        const auto & v = c.vision;
+        if (c.loaded.tensors.size() != 723 || d.layers.size() != 32 || v.layers.size() != 24 ||
+            !shape(d.embedding, 2560, 248320) || d.head != d.embedding || !shape(d.norm, 2560) ||
+            !shape(v.patch, 1536, 1024) || !shape(v.patch_bias, 1024) || !shape(v.position, 1024, 2304) ||
+            !shape(v.merger_norm, 1024) || !shape(v.merger_norm_bias, 1024) || !shape(v.merger_up, 4096, 4096) ||
+            !shape(v.merger_up_bias, 4096) || !shape(v.merger_down, 4096, 2560) || !shape(v.merger_down_bias, 2560))
+            return false;
+        for (const auto & l : d.layers) {
+            if (!shape(l.input_norm, 2560) || !shape(l.post_norm, 2560) || !shape(l.gate, 2560, 9216) ||
+                !shape(l.up, 2560, 9216) || !shape(l.down, 9216, 2560))
+                return false;
+            if (l.full_attention) {
+                const auto & a = l.attention;
+                if (!shape(a.q, 2560, 8192) || !shape(a.k, 2560, 1024) || !shape(a.v, 2560, 1024) ||
+                    !shape(a.out, 4096, 2560) || !shape(a.q_norm, 256) || !shape(a.k_norm, 256))
+                    return false;
+            } else {
+                const auto & a = l.linear;
+                if (!shape(a.qkv, 2560, 8192) || !shape(a.z, 2560, 4096) || !shape(a.a, 2560, 32) ||
+                    !shape(a.b, 2560, 32) || !shape(a.out, 4096, 2560) || !shape(a.conv, 4, 1, 8192) ||
+                    !shape(a.a_log, 32) || !shape(a.dt_bias, 32) || !shape(a.norm, 128))
+                    return false;
+            }
+        }
+        for (const auto & a : v.layers)
+            if (!shape(a.norm1, 1024) || !shape(a.norm1_bias, 1024) || !shape(a.norm2, 1024) ||
+                !shape(a.norm2_bias, 1024) || !shape(a.qkv, 1024, 3072) || !shape(a.qkv_bias, 3072) ||
+                !shape(a.out, 1024, 1024) || !shape(a.out_bias, 1024) || !shape(a.up, 1024, 4096) ||
+                !shape(a.up_bias, 4096) || !shape(a.down, 4096, 1024) || !shape(a.down_bias, 1024))
+                return false;
+        return true;
+    }
     if (c.tokenizer.is_xiaomi0())
         for (const auto & item : c.loaded.tensors)
             if (item.second->type != GGML_TYPE_F32 && item.second->type != GGML_TYPE_F16) return false;
@@ -198,6 +302,11 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
                          w, h, rw, rh, (long long)rw * rh / 256, bound, fw, fh, (long long)fw * fh / 256);
         }
     }
+    if (c.tokenizer.is_medusa02()) {
+        int rh = 0, rw = 0, bound = 0;
+        if (qwen35_ocr::planned_size(h, w, limits, rh, rw, bound) && int64_t(rh) * rw / 256 > bound)
+            limits.fit_patches = bound;
+    }
     if (!qwen35_ocr::preprocess_rgb(pixels, h, w, limits, image))
         return c.fail(patch_bound_message(w, h, limits).c_str());
 #ifdef CRISPEMBED_OVISOCR3_AUDIT_4K
@@ -235,20 +344,21 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
     if (pipeline) {
         if (!pipeline->vision(image.patches.data(), int(image.patches.size() / 1536), image.grid, visual.merged))
             return c.fail("vision inference failed");
-    } else if (!qwen35_ocr::vision_cpu(c.vision, {}, image.patches.data(), int(image.patches.size() / 1536), image.grid,
-                                       c.threads, visual))
+    } else if (!qwen35_ocr::vision_cpu(c.vision, c.vision_cfg, image.patches.data(), int(image.patches.size() / 1536),
+                                       image.grid, c.threads, visual))
         return c.fail("vision inference failed");
     stage.next(profile_event::embedding, profile_phase::other);
     std::vector<float> hidden;
     if (!qwen35_ocr::embed_cpu(c.decoder.embedding, ids, hidden)) return c.fail("embedding failed");
+    const size_t width = size_t(c.decoder.embedding->ne[0]);
     size_t image_token = 0;
     for (size_t i = 0; i < ids.size(); ++i)
         if (modalities[i] == 1) {
-            if ((image_token + 1) * 1024 > visual.merged.size()) return c.fail("image embedding count mismatch");
-            std::copy_n(visual.merged.data() + image_token * 1024, 1024, hidden.data() + i * 1024);
+            if ((image_token + 1) * width > visual.merged.size()) return c.fail("image embedding count mismatch");
+            std::copy_n(visual.merged.data() + image_token * width, width, hidden.data() + i * width);
             ++image_token;
         }
-    if (image_token * 1024 != visual.merged.size()) return c.fail("image embedding count mismatch");
+    if (image_token * width != visual.merged.size()) return c.fail("image embedding count mismatch");
     // Carried activations/KV state remain local to this recognition. Only
     // immutable converted weights can persist in the opt-in owning cache.
     stage.next(profile_event::prefill, profile_phase::prefill);
@@ -264,8 +374,8 @@ const char * recognize(qwen35_ocr_context & c, const uint8_t * pixels, int w, in
             return true;
         }
         if (!graph_kv)
-            return qwen35_ocr::decoder_cpu(c.decoder, {}, input, coords, 1, count, c.threads, previous, current,
-                                           weights_cache);
+            return qwen35_ocr::decoder_cpu(c.decoder, c.attention_cfg, input, coords, 1, count, c.threads, previous,
+                                           current, weights_cache);
         current = {};
 #ifdef CRISPEMBED_OVISOCR3_MARKDOWN_AUDIT
         if (!graph_kv->forward(input, count, c.threads, current.logits, previous ? nullptr : &current.hidden,
@@ -372,26 +482,32 @@ extern "C" qwen35_ocr_context * qwen35_ocr_init(const char * path, int threads) 
                                     (format == 3 && core_env::on("CRISPEMBED_OVISOCR3_INFERENCE") &&
                                      core_env::on("CRISPEMBED_OVISOCR3_FRONTEND")) ||
                                     (format == 4 && core_env::on("CRISPEMBED_XIAOMI_OCR0_INFERENCE") &&
-                                     core_env::on("CRISPEMBED_XIAOMI_OCR0_FRONTEND"));
+                                     core_env::on("CRISPEMBED_XIAOMI_OCR0_FRONTEND")) ||
+                                    (format == 7 && core_env::on("CRISPEMBED_MEDUSA_HTR"));
         const bool ready = allowed_format && core_gguf::kv_str(meta, "general.architecture", "") == "qwen35_ocr" &&
                            core_gguf::kv_bool(meta, "qwen35_ocr.tie_word_embeddings", false) &&
                            core_gguf::kv_bool(meta, "qwen35_ocr.zero_centered_text_norm", false) &&
                            c->tokenizer.load(meta) && ((format == 2) == c->tokenizer.is_ovisocr2()) &&
                            ((format == 3) == c->tokenizer.is_ovisocr3()) &&
-                           ((format == 4) == c->tokenizer.is_xiaomi0());
+                           ((format == 4) == c->tokenizer.is_xiaomi0()) &&
+                           ((format == 7) == c->tokenizer.is_medusa02());
         metadata.reset();
         if (!ready) return nullptr;
         c->backend = ggml_backend_cpu_init();
-        if (!c->backend || !core_gguf::load_weights(path, c->backend, "qwen35-ocr", c->loaded) ||
-            !qwen35_ocr::map_small_decoder(c->loaded.tensors, c->decoder) ||
-            !qwen35_ocr::map_small_vision(c->loaded.tensors, c->vision) || !valid_weights(*c))
-            return nullptr;
+        const bool mapped = c->backend && core_gguf::load_weights(path, c->backend, "qwen35-ocr", c->loaded) &&
+                            (c->tokenizer.is_medusa02()
+                                 ? map_medusa02_weights(c->loaded.tensors, *c)
+                                 : (qwen35_ocr::map_small_decoder(c->loaded.tensors, c->decoder) &&
+                                    qwen35_ocr::map_small_vision(c->loaded.tensors, c->vision))) &&
+                            valid_weights(*c);
+        if (!mapped) return nullptr;
         if (c->tokenizer.is_xiaomi0()) c->max_tokens = 4096;
+        if (c->tokenizer.is_medusa02()) c->max_tokens = 512;
         // Opt-in CRISPEMBED_QWEN35_OCR_GPU: standard-ggml-op vision + decoder graphs on the
         // preferred backend; takes precedence over the CPU graph decoder below.
         if (qwen35_ocr::ggml_pipeline::enabled()) {
             c->pipeline = std::make_unique<qwen35_ocr::ggml_pipeline>();
-            if (!c->pipeline->init(c->decoder, c->vision, {}, {}, 4096, threads)) {
+            if (!c->pipeline->init(c->decoder, c->vision, c->attention_cfg, c->vision_cfg, 4096, threads)) {
                 std::fprintf(stderr, "qwen35_ocr: CRISPEMBED_QWEN35_OCR_GPU pipeline init failed\n");
                 return nullptr;
             }
@@ -402,7 +518,8 @@ extern "C" qwen35_ocr_context * qwen35_ocr_init(const char * path, int threads) 
         } else if (!core_env::explicitly_off("CRISPEMBED_QWEN35_OCR_GRAPH_DECODER") &&
                    qwen35_ocr::graph_kv_decoder::enabled()) {
             c->graph_kv = std::make_unique<qwen35_ocr::graph_kv_decoder>();
-            if (!c->graph_kv->init(c->decoder, {}, c->backend, qwen35_ocr::kv_token_limit, true, "native"))
+            if (!c->graph_kv->init(c->decoder, c->attention_cfg, c->backend, qwen35_ocr::kv_token_limit, true,
+                                   "native"))
                 return nullptr;
         }
         return c.release();
@@ -426,6 +543,9 @@ extern "C" int qwen35_ocr_is_ovisocr3(const qwen35_ocr_context * c) {
 }
 extern "C" int qwen35_ocr_is_xiaomi0(const qwen35_ocr_context * c) {
     return c && c->tokenizer.is_xiaomi0();
+}
+extern "C" int qwen35_ocr_is_medusa02(const qwen35_ocr_context * c) {
+    return c && c->tokenizer.is_medusa02();
 }
 extern "C" int qwen35_ocr_set_xiaomi0_logit_observer(qwen35_ocr_context * c, qwen35_ocr_logit_observer observer,
                                                      void * user) {

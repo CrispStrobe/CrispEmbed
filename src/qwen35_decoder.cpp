@@ -135,17 +135,25 @@ static bool decoder_impl(const decoder_weights & w, const attention_config & c, 
             next.attention = std::move(attention.cache);
         } else {
             projected_linear_outputs linear;
+            if (!layer.linear.a_log || !layer.linear.norm || !layer.linear.conv) return false;
+            const int64_t v_heads = layer.linear.a_log->ne[0];
+            const int64_t hw = layer.linear.norm->ne[0];
+            const int64_t channels = layer.linear.conv->ne[2];
+            const int64_t v_group = v_heads * hw;
+            if (v_heads < 1 || hw < 1 || channels <= v_group || (channels - v_group) % (2 * hw) != 0) return false;
+            const int64_t key_heads = (channels - v_group) / (2 * hw);
             if (cache &&
-                (!layer.linear.a_log || !layer.linear.norm || !layer.linear.conv ||
-                 cache->conv.size() != size_t(batch) * size_t(3 * layer.linear.a_log->ne[0] * layer.linear.norm->ne[0] *
-                                                              layer.linear.conv->ne[0]) ||
-                 cache->recurrent.size() !=
-                     size_t(batch) * layer.linear.a_log->ne[0] * layer.linear.norm->ne[0] * layer.linear.norm->ne[0]))
+                (cache->conv.size() != size_t(batch) * size_t(channels * layer.linear.conv->ne[0]) ||
+                 cache->recurrent.size() != size_t(batch) * size_t(v_heads * hw * hw)))
                 return false;
-            if (!linear_cpu(layer.linear, normalized.data(), batch, tokens, threads,
-                            cache ? cache->conv.data() : nullptr, cache ? cache->recurrent.data() : nullptr, linear,
-                            weights_cache))
-                return false;
+            const bool ok = key_heads == v_heads
+                                ? linear_cpu(layer.linear, normalized.data(), batch, tokens, threads,
+                                             cache ? cache->conv.data() : nullptr,
+                                             cache ? cache->recurrent.data() : nullptr, linear, weights_cache)
+                                : linear_grouped_cpu(layer.linear, int(key_heads), normalized.data(), batch, tokens,
+                                                     threads, cache ? cache->conv.data() : nullptr,
+                                                     cache ? cache->recurrent.data() : nullptr, linear, weights_cache);
+            if (!ok) return false;
             mixed = std::move(linear.attention);
             next.conv = std::move(linear.core.conv_history);
             next.recurrent = std::move(linear.core.state);

@@ -73,6 +73,19 @@ def _lighton4b_profile():
     return module
 
 
+MEDUSA02_PROFILE = "medusa02-4b"
+MEDUSA02_FORMAT = 7
+
+
+@lru_cache(maxsize=1)
+def _medusa02_profile():
+    spec = importlib.util.spec_from_file_location(
+        "qwen35_medusa02_profile", Path(__file__).with_name("qwen35_medusa02_profile.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def precision_recipe(name):
     if name == "original-f16":
         return []
@@ -346,6 +359,8 @@ def validate_config(config, profile=None):
                     or profile.get("source_audit_sha256") != _lighton4b_profile().AUDIT_SHA256):
                 raise ValueError("LightOnOCR-3-4B export profile identity differs")
             _lighton4b_profile().validate_config(config)
+        elif profile.get("name") == MEDUSA02_PROFILE:
+            _medusa02_profile().validate_config(config, profile)
         elif profile.get("name") == "xiaomi-ocr-0":
             _xiaomi0_profile().validate_config(config, profile)
         elif profile.get("qualification_kind") == "hf5.16.1-original-reference":
@@ -381,12 +396,201 @@ def tensor_name(name):
     return result
 
 
+def convert_medusa02(root, output, source_model, source_revision, dtype="f16", keep_f32=()):
+    """Zero-PyTorch streaming conversion for ENC-PSL/Medusa0.2Line-4B (format 7)."""
+    import gguf
+    import numpy as np
+
+    policy = _medusa02_profile()
+    pinned = policy.load_profile(root, source_model, source_revision)
+    config = json.loads((root / "config.json").read_text())
+    text, vision = validate_config(config, pinned)
+    if dtype not in {"f32", "f16"}:
+        raise ValueError("Establish F32/F16 export before quantizing with crispembed-quantize")
+    expected = policy.expected_tensor_schema(config)
+    index = root / "model.safetensors.index.json"
+    if index.exists():
+        mapping = json.loads(index.read_text())["weight_map"]
+        shards = sorted(set(mapping.values()))
+    else:
+        shards = ["model.safetensors"]
+        mapping = None
+    actual = {}
+    for shard in shards:
+        if Path(shard).name != shard:
+            raise ValueError("Shard paths must be plain file names")
+        hdr, _ = policy.read_safetensors_header(root / shard)
+        for name, info in hdr.items():
+            if name in actual:
+                raise ValueError(f"Duplicate tensor: {name}")
+            if mapping is not None and mapping.get(name) != shard:
+                raise ValueError(f"Shard/index mismatch: {name}")
+            actual[name] = (shard, list(info["shape"]))
+    if mapping is not None and set(actual) != set(mapping):
+        raise ValueError("Checkpoint index has missing or extra tensors")
+    tied = bool(config.get("tie_word_embeddings", text.get("tie_word_embeddings", False)))
+    missing = set(expected) - set(actual)
+    extra = set(actual) - set(expected)
+    if tied and extra == {"lm_head.weight"}:
+        extra.clear()
+    mismatched = [name for name in actual if name in expected and actual[name][1] != expected[name]]
+    if missing or extra or mismatched:
+        raise ValueError(f"Medusa0.2Line-4B tensor schema mismatch: missing={sorted(missing)}, "
+                         f"extra={sorted(extra)}, shape={mismatched}")
+    names = [tensor_name(name) for name in actual if not (tied and name == "lm_head.weight")]
+    if len(names) != len(set(names)):
+        raise ValueError("Export tensor names collide")
+    keep_f32 = frozenset(keep_f32)
+    if keep_f32 - set(names):
+        raise ValueError(f"Unknown F32 retention tensors: {sorted(keep_f32 - set(names))}")
+    tokenizer_data = read_tokenizer_metadata(root, text["vocab_size"])
+    if tokenizer_data["pattern"] != policy.EXPECTED_PRETOKENIZER_PATTERN:
+        raise ValueError("Medusa0.2Line-4B pretokenizer pattern differs")
+    if tokenizer_data["generation_eos"] != policy.GENERATION_EOS_ID or tokenizer_data["tokenizer_eos"] != policy.PRIMARY_EOS_ID:
+        raise ValueError("Medusa0.2Line-4B EOS token IDs differ")
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    pending = output.with_name(output.name + ".partial")
+    writer = gguf.GGUFWriter(str(pending), ARCH, use_temp_file=False)
+    writer.add_string("general.name", source_model)
+    writer.add_string("general.license", pinned["license"])
+    writer.add_string("general.source.huggingface.repository", source_model)
+    writer.add_string("general.source.huggingface.revision", source_revision)
+    writer.add_uint32("general.file_type", 0 if dtype == "f32" else 1)
+    writer.add_string(f"{ARCH}.status", "medusa02-4b-htr-export")
+    writer.add_uint32(f"{ARCH}.format_version", MEDUSA02_FORMAT)
+    writer.add_string(f"{ARCH}.profile", MEDUSA02_PROFILE)
+    writer.add_string(f"{ARCH}.profile.prompt_order", pinned["prompt_order"])
+    writer.add_string(f"{ARCH}.profile.default_prompt", pinned["default_prompt"])
+    writer.add_bool(f"{ARCH}.tie_word_embeddings", tied)
+    writer.add_bool(f"{ARCH}.zero_centered_text_norm", True)
+    for filename in ["config.json", "processor_config.json", "tokenizer_config.json", "generation_config.json"]:
+        writer.add_string(f"{ARCH}.{filename.removesuffix('.json')}", (root / filename).read_text())
+    writer.add_string("tokenizer.chat_template", (root / "chat_template.jinja").read_text())
+    write_tokenizer_metadata(writer, tokenizer_data)
+    integers = {
+        "context_length": text.get("max_position_embeddings", 262144),
+        "embedding_length": text["hidden_size"],
+        "feed_forward_length": text["intermediate_size"],
+        "block_count": text["num_hidden_layers"],
+        "vocab_size": text["vocab_size"],
+        "attention.head_count": text["num_attention_heads"],
+        "attention.head_count_kv": text["num_key_value_heads"],
+        "attention.key_length": text["head_dim"],
+        "attention.value_length": text["head_dim"],
+        "attention.full_attention_interval": text["full_attention_interval"],
+        "rope.dimension_count": int(text["head_dim"] * text["rope_parameters"]["partial_rotary_factor"]),
+        "linear_attention.key_head_count": text["linear_num_key_heads"],
+        "linear_attention.value_head_count": text["linear_num_value_heads"],
+        "linear_attention.key_length": text["linear_key_head_dim"],
+        "linear_attention.value_length": text["linear_value_head_dim"],
+        "linear_attention.conv_kernel": text["linear_conv_kernel_dim"],
+        "vision.block_count": vision["depth"],
+        "vision.embedding_length": vision["hidden_size"],
+        "vision.feed_forward_length": vision["intermediate_size"],
+        "vision.attention.head_count": vision["num_heads"],
+        "vision.patch_size": vision["patch_size"],
+        "vision.temporal_patch_size": vision["temporal_patch_size"],
+        "vision.spatial_merge_size": vision["spatial_merge_size"],
+        "vision.position_embedding_count": vision["num_position_embeddings"],
+        "vision.projection_dim": vision["out_hidden_size"],
+        "primary_eos_id": pinned["primary_eos"],
+        "image_min_pixels": pinned["image_min_pixels"],
+        "image_max_pixels": pinned["image_max_pixels"],
+        "native_patch_limit": pinned["native_patch_limit"],
+    }
+    for key, value in integers.items():
+        writer.add_uint32(f"{ARCH}.{key}", int(value))
+    writer.add_float32(f"{ARCH}.attention.layer_norm_rms_epsilon", float(text["rms_norm_eps"]))
+    writer.add_float32(f"{ARCH}.rope.freq_base", float(text["rope_parameters"]["rope_theta"]))
+    writer.add_float32(f"{ARCH}.rope.partial_factor", float(text["rope_parameters"]["partial_rotary_factor"]))
+    writer.add_bool(f"{ARCH}.rope.interleaved", bool(text["rope_parameters"]["mrope_interleaved"]))
+    writer.add_array(f"{ARCH}.layer_types", text["layer_types"])
+    writer.add_array(f"{ARCH}.missing_source_files", pinned["missing_source_files"])
+    for key, values in (("rope.dimension_sections", text["rope_parameters"]["mrope_section"]),
+                        ("stop_token_ids", pinned["stop_ids"])):
+        writer.add_key_value(f"{ARCH}.{key}", values, gguf.GGUFValueType.ARRAY, gguf.GGUFValueType.INT32)
+
+    records = []
+    plan = []
+    for shard in shards:
+        hdr, _ = policy.read_safetensors_header(root / shard)
+        for source in sorted(hdr.keys()):
+            if tied and source == "lm_head.weight":
+                continue
+            name = tensor_name(source)
+            src_shape = list(hdr[source]["shape"])
+            exp_shape = [src_shape[0], math.prod(src_shape[1:])] if name == "v.patch_embed.proj.weight" else src_shape
+            target = (np.float16 if dtype == "f16" and name not in keep_f32
+                      and len(exp_shape) == 2 and "norm" not in name else np.float32)
+            nbytes = math.prod(exp_shape) * np.dtype(target).itemsize
+            writer.add_tensor_info(name, exp_shape, np.dtype(target), nbytes)
+            plan.append((source, name, exp_shape, target))
+    try:
+        writer.write_header_to_file()
+        writer.write_kv_data_to_file()
+        writer.write_ti_data_to_file()
+        plan_idx = 0
+        for shard in shards:
+            for source, source_dtype, source_shape, tensor in policy.iter_safetensors_f32(root / shard):
+                if tied and source == "lm_head.weight":
+                    continue
+                exp_source, name, exp_shape, target = plan[plan_idx]
+                if source != exp_source:
+                    raise ValueError(f"Tensor order mismatch: {source} != {exp_source}")
+                if name == "v.patch_embed.proj.weight":
+                    tensor = tensor.reshape(tensor.shape[0], -1)
+                array = np.ascontiguousarray(tensor, dtype=target)
+                del tensor
+                if list(array.shape) != exp_shape:
+                    raise ValueError(f"Shape mismatch for {source}: {list(array.shape)} != {exp_shape}")
+                if not np.isfinite(array).all():
+                    raise ValueError(f"Non-finite or overflowing export: {source}")
+                writer.write_tensor_data(array)
+                records.append({
+                    "source": source,
+                    "name": name,
+                    "shape": list(array.shape),
+                    "source_shape": source_shape,
+                    "source_dtype": source_dtype,
+                    "dtype": str(array.dtype),
+                })
+                del array
+                plan_idx += 1
+        writer.flush()
+    except BaseException:
+        writer.close()
+        pending.unlink(missing_ok=True)
+        raise
+    writer.close()
+    pending.replace(output)
+    manifest = {
+        "source_model": source_model,
+        "source_revision": source_revision,
+        "license": pinned["license"],
+        "architecture": ARCH,
+        "profile": pinned,
+        "format_version": MEDUSA02_FORMAT,
+        "dtype": dtype,
+        "keep_f32": sorted(keep_f32),
+        "tie_word_embeddings": tied,
+        "checkpoint_tensor_count": len(actual),
+        "export_tensor_count": len(records),
+        "records": records,
+        "bytes": output.stat().st_size,
+    }
+    output.with_suffix(output.suffix + ".manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return manifest
+
+
 def convert(model_dir, output, source_model, source_revision, dtype="f16", keep_f32=(), profile=None,
             recipe="original-f16"):
     root = Path(model_dir)
     output = Path(output)
     if not re.fullmatch(r"[0-9a-f]{40}", source_revision):
         raise ValueError("An immutable 40-hex source revision is required")
+    if profile == MEDUSA02_PROFILE:
+        return convert_medusa02(root, output, source_model, source_revision, dtype=dtype, keep_f32=keep_f32)
     is_lighton4b = lighton4b_request(source_model, source_revision, profile, recipe)
     if profile not in (None,"ovisocr2","ovisocr3","ovisocr3-hf-reference","xiaomi-ocr-0",LIGHTON4B_PROFILE):
         raise ValueError("Unknown export profile")
@@ -673,14 +877,38 @@ def write_xiaomi0_metadata(writer, pinned):
         writer.add_bool(f"{ARCH}.{key}", False)
 
 
-def main():
-    from huggingface_hub import snapshot_download
+def _download_medusa02_direct(model_id, revision, dest_dir):
+    """Download Medusa0.2Line-4B files via HTTPS when huggingface_hub is unavailable."""
+    import urllib.request
+    policy = _medusa02_profile()
+    dest = Path(dest_dir)
+    dest.mkdir(parents=True, exist_ok=True)
+    base = f"https://huggingface.co/{model_id}/resolve/{revision}"
+    for name in list(policy.METADATA_FILES) + ["model.safetensors"]:
+        target = dest / name
+        if target.exists() and target.stat().st_size > 0:
+            continue
+        tmp = dest / (name + ".part")
+        with urllib.request.urlopen(f"{base}/{name}") as resp, tmp.open("wb") as out:
+            while True:
+                chunk = resp.read(8 * 1024 * 1024)
+                if not chunk:
+                    break
+                out.write(chunk)
+        tmp.replace(target)
+    return str(dest)
 
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default=LIGHTON_MODEL)
-    parser.add_argument("--profile",choices=["ovisocr2","ovisocr3","ovisocr3-hf-reference","xiaomi-ocr-0",LIGHTON4B_PROFILE],
+    parser.add_argument("--profile",
+                        choices=["ovisocr2", "ovisocr3", "ovisocr3-hf-reference", "xiaomi-ocr-0",
+                                 LIGHTON4B_PROFILE, MEDUSA02_PROFILE],
                         help="Pinned experimental checkpoint profile; not a published model alias")
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--local-dir", default=None,
+                        help="Convert from an existing local model directory without downloading")
     parser.add_argument("--output", required=True)
     parser.add_argument("--dtype", choices=["f32", "f16"], default="f16")
     parser.add_argument("--precision-recipe", choices=["original-f16", "vision-f32", LIGHTON4B_VISION_RECIPE], default="original-f16",
@@ -690,20 +918,44 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9a-f]{40}", args.revision):
         parser.error("--revision must be an immutable 40-hex commit")
+    if args.profile == MEDUSA02_PROFILE or args.model == _medusa02_profile().MODEL:
+        policy = _medusa02_profile()
+        if args.profile != MEDUSA02_PROFILE or args.model != policy.MODEL or args.revision != policy.REVISION:
+            parser.error(f"Medusa export requires {policy.MODEL}@{policy.REVISION} and --profile {MEDUSA02_PROFILE}")
+        if args.local_dir:
+            directory = args.local_dir
+        else:
+            try:
+                from huggingface_hub import snapshot_download
+                directory = snapshot_download(
+                    args.model, revision=args.revision,
+                    allow_patterns=list(policy.METADATA_FILES) + ["model.safetensors"])
+            except ImportError:
+                directory = _download_medusa02_direct(args.model, args.revision,
+                                                      Path(args.output).parent / ".medusa02_cache")
+        retained = sorted(set(args.keep_f32))
+        manifest = convert(directory, args.output, args.model, args.revision, args.dtype, retained,
+                           profile=args.profile, recipe=args.precision_recipe)
+        print(json.dumps({key: value for key, value in manifest.items() if key != "records"}, indent=2))
+        return
+
+    from huggingface_hub import snapshot_download
+
     try:
         is_lighton4b = lighton4b_request(args.model, args.revision, args.profile, args.precision_recipe)
     except ValueError as error:
         parser.error(str(error))
     if is_lighton4b:
-        metadata = snapshot_download(args.model, revision=args.revision,
-                                     allow_patterns=list(lighton4b_metadata_files()))
+        metadata = args.local_dir or snapshot_download(args.model, revision=args.revision,
+                                                       allow_patterns=list(lighton4b_metadata_files()))
         _, config = load_lighton4b_export_source(metadata, args.model, args.revision)
         lighton4b_tensor_plan(config, args.dtype, args.keep_f32, args.precision_recipe)  # Before the checkpoint download.
     elif args.profile == "xiaomi-ocr-0" or args.model == _xiaomi0_profile().MODEL:
         policy = _xiaomi0_profile()
         if args.profile != "xiaomi-ocr-0" or args.model != policy.MODEL or args.revision != policy.REVISION:
             parser.error("Xiaomi export requires its exact source/revision and --profile xiaomi-ocr-0")
-        metadata = snapshot_download(args.model, revision=args.revision, allow_patterns=list(policy.metadata_files()))
+        metadata = args.local_dir or snapshot_download(args.model, revision=args.revision,
+                                                       allow_patterns=list(policy.metadata_files()))
         policy.load_profile(metadata, args.model, args.revision)
         policy.validate_runtime_metadata(metadata)  # Before any checkpoint download.
     elif args.profile or args.model in ("ATH-MaaS/OvisOCR2", "ATH-MaaS/OvisOCR3"):
@@ -711,17 +963,17 @@ def main():
                 _ovis3_profile() if args.profile=="ovisocr3" else _ovis_profiles())
         if args.profile not in ("ovisocr2","ovisocr3","ovisocr3-hf-reference") or args.model!=policy.MODEL or args.revision!=policy.REVISION:
             parser.error("Ovis export requires its exact source/revision and matching --profile")
-        metadata=snapshot_download(args.model,revision=args.revision,
-                                  allow_patterns=list(policy.metadata_files()))
+        metadata = args.local_dir or snapshot_download(args.model, revision=args.revision,
+                                                       allow_patterns=list(policy.metadata_files()))
         policy.load_profile(metadata,args.model,args.revision)  # Before any weight download.
-    directory = snapshot_download(args.model, revision=args.revision,
-                                  allow_patterns=(list(lighton4b_metadata_files()) + ["model.safetensors"]
-                                                  if is_lighton4b else
-                                                  list(_xiaomi0_profile().metadata_files()) + ["model.safetensors"]
-                                                  if args.profile == "xiaomi-ocr-0" else
-                                                  list(_ovis3_profile().metadata_files())+["*.safetensors"]
-                                                  if args.profile in ("ovisocr3","ovisocr3-hf-reference") else
-                                                  ["*.json", "*.jinja", "*.safetensors", "LICENSE*"]))
+    directory = args.local_dir or snapshot_download(args.model, revision=args.revision,
+                                                    allow_patterns=(list(lighton4b_metadata_files()) + ["model.safetensors"]
+                                                                    if is_lighton4b else
+                                                                    list(_xiaomi0_profile().metadata_files()) + ["model.safetensors"]
+                                                                    if args.profile == "xiaomi-ocr-0" else
+                                                                    list(_ovis3_profile().metadata_files())+["*.safetensors"]
+                                                                    if args.profile in ("ovisocr3","ovisocr3-hf-reference") else
+                                                                    ["*.json", "*.jinja", "*.safetensors", "LICENSE*"]))
     retained = sorted(set(precision_recipe(args.precision_recipe) + args.keep_f32))
     manifest = convert(directory, args.output, args.model, args.revision, args.dtype, retained,
                        profile=args.profile, recipe=args.precision_recipe)

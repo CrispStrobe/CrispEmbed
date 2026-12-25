@@ -2135,6 +2135,9 @@ target_link_libraries(test-lighton4b-q6-tied-head PRIVATE crispembed-qwen35-delt
 add_executable(test-lighton4b-release-fence tests/test_lighton4b_release_fence.cpp)
 target_link_libraries(test-lighton4b-release-fence PRIVATE crispembed-qwen35-delta crispembed-core)
 
+add_executable(test-qwen35-medusa tests/test_qwen35_medusa.cpp)
+target_link_libraries(test-qwen35-medusa PRIVATE crispembed-qwen35-delta crispembed-core)
+
 # Closed physical-weight audit only; never linked into production libraries.
 add_executable(lighton4b-upstream-dequant-audit EXCLUDE_FROM_ALL tools/lighton4b_upstream_dequant_audit.cpp)
 target_include_directories(lighton4b-upstream-dequant-audit PRIVATE src)

@@ -32,6 +32,7 @@ class frontend_tokenizer {
     bool ovis_ = false;
     bool ovis3_ = false;
     bool xiaomi0_ = false;
+    bool medusa02_ = false;
     std::string image_template_;
     std::vector<int> stops_;
     bool enabled() const;
@@ -52,8 +53,10 @@ public:
     bool is_ovisocr2() const { return ovis_; }
     bool is_ovisocr3() const { return ovis3_; }
     bool is_xiaomi0() const { return xiaomi0_; }
+    bool is_medusa02() const { return medusa02_; }
     bool is_stop(int id) const;
     image_config image_limits() const {
+        if (medusa02_) return image_config{ 65536, 401408 };
         return (ovis_ || ovis3_) ? image_config{ 448 * 448, 2880 * 2880 } : image_config{};
     }
 };

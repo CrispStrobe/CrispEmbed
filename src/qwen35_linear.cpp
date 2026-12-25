@@ -526,7 +526,9 @@ bool linear_grouped_cpu(const linear_weights & weights, int key_heads, const flo
                         int threads, const float * conv_history, const float * state, projected_linear_outputs & output,
                         converted_weight_cache * weights_cache) {
     output = {};
-    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !core_env::on("CRISPEMBED_QWEN35_GDN_GROUPED_HEADS") || !hidden ||
+    const bool medusa = core_env::on("CRISPEMBED_MEDUSA_HTR");
+    if (!core_env::on("CRISPEMBED_QWEN35_OCR") ||
+        (!core_env::on("CRISPEMBED_QWEN35_GDN_GROUPED_HEADS") && !medusa) || !hidden ||
         key_heads < 1 || key_heads > 128 || batch < 1 || batch > 4 || tokens < 1 || tokens > 4096 || threads < 1 ||
         threads > 256)
         return false;
@@ -534,11 +536,15 @@ bool linear_grouped_cpu(const linear_weights & weights, int key_heads, const flo
                            weights.dt_bias, weights.norm }) {
         const bool projection = tensor == weights.qkv || tensor == weights.z || tensor == weights.a ||
                                 tensor == weights.b || tensor == weights.out;
-        const bool quant = projection && core_env::on("CRISPEMBED_LIGHTON4B_QUANT") && tensor &&
-                           (tensor->type == GGML_TYPE_Q8_0 || tensor->type == GGML_TYPE_Q4_K ||
-                            (tensor->type == GGML_TYPE_Q6_K && lighton4b_q6_enabled() &&
-                             core_env::on("CRISPEMBED_LIGHTON4B_NATIVE_CONTEXT"))) &&
-                           matrix_type_supported(tensor);
+        const bool quant =
+            projection && tensor &&
+            ((core_env::on("CRISPEMBED_LIGHTON4B_QUANT") &&
+              (tensor->type == GGML_TYPE_Q8_0 || tensor->type == GGML_TYPE_Q4_K ||
+               (tensor->type == GGML_TYPE_Q6_K && lighton4b_q6_enabled() &&
+                core_env::on("CRISPEMBED_LIGHTON4B_NATIVE_CONTEXT")))) ||
+             (medusa && (tensor->type == GGML_TYPE_Q8_0 || tensor->type == GGML_TYPE_Q4_K ||
+                         tensor->type == GGML_TYPE_Q6_K))) &&
+            matrix_type_supported(tensor);
         if (!tensor || (!quant && tensor->type != GGML_TYPE_F32 && tensor->type != GGML_TYPE_F16) ||
             !ggml_is_contiguous(tensor))
             return false;

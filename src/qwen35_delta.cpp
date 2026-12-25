@@ -96,7 +96,8 @@ bool linear_grouped_core_cpu(const linear_inputs & in, int key_heads, linear_out
     if (in.a_is_pretransformed && (!lighton4b_upstream_physical_mode_valid(true) || key_heads != 16 || in.heads != 32 ||
                                    in.width != 128 || in.batch != 1 || in.tokens < 1 || in.tokens > 16))
         return false;
-    if (!core_env::on("CRISPEMBED_QWEN35_OCR") || !core_env::on("CRISPEMBED_QWEN35_GDN_GROUPED_HEADS") ||
+    if (!core_env::on("CRISPEMBED_QWEN35_OCR") ||
+        (!core_env::on("CRISPEMBED_QWEN35_GDN_GROUPED_HEADS") && !core_env::on("CRISPEMBED_MEDUSA_HTR")) ||
         key_heads < 1 || key_heads > 128 || in.heads < key_heads || in.heads > 128 || in.heads % key_heads)
         return false;
     if (key_heads == in.heads) {

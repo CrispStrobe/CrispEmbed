@@ -219,6 +219,17 @@
             "d8fe993ca09f693dd5c659e0d9e47ee98e1b9b02 Fix PR199 static guards, formatting and heavy-CPU workflow"
           ],
           "reason": "ggml crispstrobe-ops API migration (7cf6f40d3) renames ggml_mul_mat_set_prec(result, GGML_PREC_F32) to ggml_prec_set_acc(result, GGML_PREC_F32) on the same result tensor. Precision request and arithmetic selection are unchanged; no model, knob, receipt or numerical result changed."
+        },
+        {
+          "from_sha256": "26040b72c64bc43d68b4d8644d676b29f35d17092753ece903d8ac09644bdc14",
+          "to_sha256": "650bcdf7fa365c8a8308bbb3f143e5da52c618c7131a07799f962acc53d0dab1",
+          "to_blob": "02c43c9c6c35aa2fa71dc6417aeb82e54213b228",
+          "recorded_at_commit": "196fd68d36e80e3e313050764138c650e4721371",
+          "recorded": "2026-12-25",
+          "changed_by": [
+            "4651fb005150d2d0639d64af06405774388609c8 Record paired CPU decodes, language filters and full alias smoke outcomes"
+          ],
+          "reason": "HTR-04: allow default-off CRISPEMBED_MEDUSA_HTR=1 in linear_grouped_cpu; formats 1-6 and default paths unchanged"
         }
       ]
     },
@@ -341,6 +352,15 @@
             "41e5ab312a7931ad63be1c8d9fb258d1c2a89fae Apply clang-format 18 to OCR changes and CLI metadata"
           ],
           "reason": "clang-format 18.1.8 changed whitespace only. The frozen receipts are unchanged."
+        },
+        {
+          "from_sha256": "540289bcf0df906fd08644dc65fb0754dc2be863c00a82f2efba80e74962caf2",
+          "to_sha256": "70174b181ec0309d6cd81ade0c74c4ad024498027fc45a8bffeb7ee097ee0d7f",
+          "to_blob": "98199836a76931e5d5d5a410ef8b1a75127cf184",
+          "recorded_at_commit": "196fd68d36e80e3e313050764138c650e4721371",
+          "recorded": "2026-12-25",
+          "changed_by": [],
+          "reason": "HTR-04: add default-off format-7 Medusa0.2Line-4B (CRISPEMBED_MEDUSA_HTR=1) mapper and dynamic hidden width; formats 1-6 unchanged"
         }
       ]
     },

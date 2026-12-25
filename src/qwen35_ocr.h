@@ -11,6 +11,9 @@ extern "C" {
 // Experimental Xiaomi-OCR-0 format4 requires XIAOMI_OCR0_FRONTEND and
 // XIAOMI_OCR0_INFERENCE. HF image-first prompts, F32/F16 only; PP-DocLayoutV3
 // and full-document qualification are separate. Native limit: 1024 patches.
+// Experimental Medusa0.2Line-4B format7 (Qwen3.5-4B line-level medieval HTR,
+// CC-BY-4.0) requires CRISPEMBED_MEDUSA_HTR=1 (and CRISPEMBED_QWEN35_QUANT=1
+// for Q4_K/Q8_0/Q6_K weights). Text-before-image line prompt, native 1024-patch fit.
 // Q8_0/Q4_K/Q6_K matrices additionally
 // require CRISPEMBED_QWEN35_QUANT=1; small vectors/convolutions remain F32/F16.
 // One context is not reentrant; independent contexts own independent state.
@@ -30,6 +33,7 @@ void qwen35_ocr_free(qwen35_ocr_context * ctx);
 int qwen35_ocr_is_ovisocr2(const qwen35_ocr_context * ctx);
 int qwen35_ocr_is_ovisocr3(const qwen35_ocr_context * ctx);
 int qwen35_ocr_is_xiaomi0(const qwen35_ocr_context * ctx);
+int qwen35_ocr_is_medusa02(const qwen35_ocr_context * ctx);
 // Test/diagnostic observer for the experimental Xiaomi path only. Receives
 // read-only actual logits before each greedy selection; no reference inputs.
 // Null detaches. The callback and user data must outlive recognition.
