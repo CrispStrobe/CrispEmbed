@@ -445,9 +445,8 @@ broader corpus/backend quality and calibration remain separate.
 
 awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
 
-- The three aligners are published as Q8_0 and Q4_K (links in the guide). Add
-  registry aliases with their hashes.
-- Run `tests/word_align_parity.py` on Metal, CUDA and Vulkan; only CPU was tested.
+- Run `tests/word_align_backends.py` on CUDA and Vulkan. Metal has the CPU's error
+  rate, but took 4 to 8 times as long on GitHub's virtual Mac: time it on a real one.
 - `CRISPEMBED_ENCODER_REPACK` on Arm: ggml has kernels there too. Measure speed and
   cosine to F32 as in PERFORMANCE.md, then decide the default.
 - Encode many sentence pairs per graph; every sentence is one graph now, and threads

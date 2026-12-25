@@ -766,6 +766,18 @@ static const ModelHash k_model_hashes[] = {
       "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b" },
     { "https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/9a29d948430c5230a50f5dfeb956c0ff7f11bdea/ancient-greek-accents-q8_0.gguf",
       "35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad" },
+    { "https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/awesome-align-co-q8_0.gguf",
+      "865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109" },
+    { "https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/awesome-align-co-q4_k.gguf",
+      "71c441b46fc8c52354f2d1a2f24e48867e39a781831ff73c14ed5b549a1dbad0" },
+    { "https://huggingface.co/cstr/philberta-word-alignment-GGUF/resolve/26539443cd8dd5b0129656a319282e1a05446668/philberta-word-alignment-q8_0.gguf",
+      "504102a8bfc141aea1e94ae36892defa809b2e13a34db38ad368856d98de471c" },
+    { "https://huggingface.co/cstr/philberta-word-alignment-GGUF/resolve/26539443cd8dd5b0129656a319282e1a05446668/philberta-word-alignment-q4_k.gguf",
+      "b9a20725193b20d7adb2478bd78fc49f6f7db0d3113a6cd31979231596cf4f87" },
+    { "https://huggingface.co/cstr/ugarit-grc-alignment-GGUF/resolve/e864213737ddabf964d75f20ede080ee8ef9ee5b/ugarit-grc-alignment-q8_0.gguf",
+      "021729056d2364a2ec7fd714e4323db8faf8abaf262d82d5d311009eb9019e2d" },
+    { "https://huggingface.co/cstr/ugarit-grc-alignment-GGUF/resolve/e864213737ddabf964d75f20ede080ee8ef9ee5b/ugarit-grc-alignment-q4_k.gguf",
+      "48c3308f46624c43446199a06d0762195dad47d2a5bb1f4b05d5ef574e9112be" },
     { nullptr, nullptr },
 };
 // clang-format on

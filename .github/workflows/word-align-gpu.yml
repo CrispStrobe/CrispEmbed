@@ -52,10 +52,12 @@ jobs:
         run: |
           failed=0
           for model in q8_0 q4_k; do
+            # Why Q4_K may change more links: see tests/word_align_backends.py.
+            changed=0.5; if [ "$model" = q4_k ]; then changed=1.5; fi
             for pairs in enfr zhen; do
               echo "== $model $pairs"
               python3 tests/word_align_backends.py --cli build/crispembed --backend metal \
-                --model "data/awesome-align-co-$model.gguf" \
+                --model "data/awesome-align-co-$model.gguf" --max-changed "$changed" \
                 --pairs "data/$pairs.src-tgt" --gold "data/$pairs.gold" || failed=1
             done
           done

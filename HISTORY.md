@@ -1,3 +1,16 @@
+## Word alignment on Apple's GPU, and the aligners by name — 25 December 2026
+
+Metal gives the same error rate as the CPU to within 0.1 points: 4.01 against 4.03 on
+French-English and 13.26 against 13.27 on Chinese-English with Q8_0, 4.16 against 4.17
+and 13.29 against 13.21 with Q4_K. The [run](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51756483070)
+itself is red: with Q4_K 0.68 and 1.12 % of the links differ, and the limit was 0.5 %.
+The cause is on the CPU, which rounds activations to 8 bits for quantized weights.
+Running the same Q4_K weights unpacked to F32 on one CPU changes 0.79 and 1.06 %. The
+limit for Q4_K is 1.5 % now; the one for the error rate stays at 0.1 points.
+
+`awesome-align-co`, `philberta-word-alignment` and `ugarit-grc-alignment`, each also
+with `-q4_k`, are in the model registry with commit and SHA-256.
+
 ## Word alignment of long texts: sentences compared directly — 25 December 2026
 
 The `window` option looked for sentence ends in the links between words, which
