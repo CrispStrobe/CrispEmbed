@@ -99,6 +99,19 @@ sentence ends still use it. The original projects' output is not affected.
   refusal behind after a good load. `test-license-load-gate`: 115 checks pass.
 - `restormer-denoise` is MIT, not Apache-2.0.
 
+## 25 December 2026 — other readings of doubtful words (DIA-08)
+
+`crispembed_diacritizer_read_words` tells of each word how sure the model is, and gives doubtful
+words other readings, in one run of the model. 9 to 24 % of the words are doubtful and hold 59 to
+78 % of the wrong ones; the second or third reading is right for 38 to 82 % of those
+([table](docs/diacritics.md#other-readings-of-doubtful-words)). Also in the command line (`--json`),
+Python, Rust and Dart. Marked texts do not change. Compared with the separate implementation in
+CrispOffice on 8,361 words of nine texts: the same words and certainties, and the same readings
+except for 12 near ties in quantized models.
+
+Letters without labels, such as Hebrew final letters, no longer end a word for
+`--skip-marked-words`: a word with a point on its final kaf only is now left alone.
+
 ## 25 December 2026 — Greek as it is printed (DIA-05)
 
 The engine turns the last acute of a word into a grave before another word, reads letters that

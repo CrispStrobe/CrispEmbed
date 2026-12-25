@@ -23,6 +23,24 @@ class MarkedText(NamedTuple):
     letters: List[MarkedLetter]
 
 
+class MarkedWord(NamedTuple):
+    """A word as the model read it."""
+    #: With its marks.
+    text: str
+    #: Bytes in the UTF-8 of the input and of the result: (offset, length).
+    input: tuple
+    output: tuple
+    #: Probability of the choice where the model is least sure.
+    certainty: float
+    #: Other readings of a doubtful word, the likeliest first.
+    readings: List[str]
+
+
+class MarkedWords(NamedTuple):
+    text: str
+    words: List[MarkedWord]
+
+
 class _Letter(ctypes.Structure):
     _fields_ = [("input_offset", ctypes.c_uint32), ("input_length", ctypes.c_uint32),
                 ("output_offset", ctypes.c_uint32), ("output_length", ctypes.c_uint32),
@@ -37,6 +55,17 @@ class _Result(ctypes.Structure):
 def _flags(language, skip_marked_words):
     # Greek as it is printed: grave accents, one accent in a word, NFC.
     return int(skip_marked_words) | (2 if language.startswith("grc") else 0)
+
+
+class _Word(ctypes.Structure):
+    _fields_ = [("input_offset", ctypes.c_uint32), ("input_length", ctypes.c_uint32),
+                ("output_offset", ctypes.c_uint32), ("output_length", ctypes.c_uint32),
+                ("certainty", ctypes.c_float), ("reading_offset", ctypes.c_uint32), ("reading_count", ctypes.c_uint32)]
+
+
+class _Words(ctypes.Structure):
+    _fields_ = [("marked", _Result), ("words", ctypes.POINTER(_Word)), ("word_count", ctypes.c_size_t),
+                ("readings", ctypes.c_void_p), ("readings_length", ctypes.c_size_t)]
 
 
 def _signature(lib, name, args, result):
@@ -92,6 +121,34 @@ class CrispDiacritizer:
             return MarkedText(out.decode("utf-8"), letters)
         finally:
             _signature(self._lib, "result_free", [ctypes.POINTER(_Result)], None)(ctypes.byref(result))
+
+    def read_words(self, text: str, *, skip_marked_words: bool = False, doubtful: float = 0.8,
+                   max_readings: int = 2) -> MarkedWords:
+        """Like :meth:`restore`, but tells of each word how sure the model is.
+        Words below ``doubtful`` get up to ``max_readings`` other readings."""
+        ctx, data, result = self._handle(), text.encode("utf-8"), _Words()
+        run = _signature(self._lib, "read_words", [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_uint32,
+                                                   ctypes.c_float, ctypes.c_uint32, ctypes.POINTER(_Words)], ctypes.c_int)
+        status = run(ctx, data, len(data), _flags(self.language, skip_marked_words), doubtful, max_readings,
+                     ctypes.byref(result))
+        try:
+            if status:
+                raise RuntimeError(f"the diacritizer failed (status {status})")
+            out = ctypes.string_at(result.marked.text, result.marked.text_length)
+            others = ctypes.string_at(result.readings, result.readings_length) if result.readings else b""
+
+            def readings(word):
+                if not word.reading_count:
+                    return []
+                parts = others[word.reading_offset:].split(b"\0", word.reading_count)
+                return [part.decode("utf-8") for part in parts[:word.reading_count]]
+
+            return MarkedWords(out.decode("utf-8"), [
+                MarkedWord(out[w.output_offset:w.output_offset + w.output_length].decode("utf-8"),
+                           (w.input_offset, w.input_length), (w.output_offset, w.output_length), w.certainty,
+                           readings(w)) for w in result.words[:result.word_count]])
+        finally:
+            _signature(self._lib, "words_free", [ctypes.POINTER(_Words)], None)(ctypes.byref(result))
 
     def _handle(self):
         if not self._ctx:

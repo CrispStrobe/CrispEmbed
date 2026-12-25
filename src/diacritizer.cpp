@@ -14,6 +14,7 @@
 #include "core/gguf_loader.h"
 #include "core/greek_accents.h"
 #include "core/nfc.h"
+#include "core/unicode_categ.h"
 #include "ggml-alloc.h"
 #include "ggml-backend.h"
 #include "ggml.h"
@@ -272,10 +273,31 @@ struct token {
 struct reading {
     std::vector<uint32_t> added; // marks
     float probability = 1.0f;
-    bool letter = false;   // that has a label and may change
-    bool no_tone = false;  // Greek: another letter of the word has the accent
-    bool to_grave = false; // Greek: an acute is a grave here
+    float certainty = 1.0f; // of the least sure head, among the labels that fit
+    bool letter = false;    // that has a label and may change
+    bool no_tone = false;   // Greek: another letter of the word has the accent
+    bool to_grave = false;  // Greek: an acute is a grave here
 };
+
+// Other marks for a letter, and how much lower their score is.
+struct option {
+    float loss;
+    std::vector<uint32_t> marks;
+};
+
+struct word_request {
+    float doubtful;
+    uint32_t max_readings;
+    crispembed_diacritizer_words & result;
+};
+
+// For the C interface, which frees it.
+template <typename T> T * copy(const T * from, size_t count) {
+    T * out = static_cast<T *>(std::malloc(count * sizeof(T)));
+    if (!out) throw std::bad_alloc();
+    std::memcpy(out, from, count * sizeof(T));
+    return out;
+}
 
 } // namespace
 
@@ -314,10 +336,18 @@ struct crispembed_diacritizer {
     std::vector<float> score(const std::vector<token> & tokens);
     uint32_t read_as(uint32_t mark) const;
     bool has_label(uint32_t letter) const;
-    std::vector<std::pair<size_t, size_t>> words(const std::vector<token> & tokens, bool greek) const;
+    std::vector<std::pair<size_t, size_t>> words(const std::vector<token> & tokens) const;
     std::vector<token> tokenise(const std::vector<code_point> & text) const;
+    bool fits(const head & h, const std::vector<uint32_t> & label, const std::vector<uint32_t> & present,
+              bool no_tone) const;
+    std::vector<option> options(const token & at, const reading & read, const std::vector<code_point> & input,
+                                const float * scores) const;
+    std::vector<std::string> other_readings(const char * text, const std::vector<code_point> & input,
+                                            const std::vector<token> & tokens, const std::vector<reading> & readings,
+                                            const std::vector<float> & scores, size_t begin, size_t end, bool greek,
+                                            const std::string & chosen, uint32_t count) const;
     void restore(const char * text, const std::vector<code_point> & input, size_t length, uint32_t flags,
-                 crispembed_diacritizer_result & result);
+                 crispembed_diacritizer_result & result, word_request * request);
 };
 
 void crispembed_diacritizer::read_metadata(const char * path, uint32_t & rnn_layers, uint32_t & attention_layers) {
@@ -623,16 +653,17 @@ bool crispembed_diacritizer::has_label(uint32_t letter) const {
     return std::any_of(heads.begin(), heads.end(), [&](const head & h) { return h.letters.count(letter) != 0; });
 }
 
-// Ranges of tokens. In Greek only vowels and rho have labels, so that other
-// letters do not end a word.
-std::vector<std::pair<size_t, size_t>> crispembed_diacritizer::words(const std::vector<token> & tokens,
-                                                                     bool greek) const {
+// Ranges of tokens. Not every letter has labels: Greek consonants and Hebrew
+// final letters have none, and do not end a word.
+std::vector<std::pair<size_t, size_t>> crispembed_diacritizer::words(const std::vector<token> & tokens) const {
+    const auto is_letter = [&](uint32_t c) {
+        // Some apostrophes are letters in Unicode.
+        return has_label(c) || (core_unicode::is_letter(core_unicode::category(c)) && !core_greek::is_apostrophe(c));
+    };
     std::vector<std::pair<size_t, size_t>> out;
     for (size_t begin = 0; begin < tokens.size();) {
         size_t end = begin;
-        while (end < tokens.size() &&
-               (has_label(tokens[end].letter) || (greek && core_greek::is_letter(tokens[end].letter))))
-            ++end;
+        while (end < tokens.size() && is_letter(tokens[end].letter)) ++end;
         if (end > begin) out.emplace_back(begin, end);
         begin = std::max(end, begin + 1);
     }
@@ -696,8 +727,148 @@ static std::vector<code_point> decomposed(const std::vector<code_point> & text) 
     return out;
 }
 
+// Whether a label agrees with the marks that the letter has.
+bool crispembed_diacritizer::fits(const head & h, const std::vector<uint32_t> & label,
+                                  const std::vector<uint32_t> & present, bool no_tone) const {
+    // Rafe says that a letter has no dagesh.
+    if (contains(label, 0x5BC) && contains(present, 0x5BF) && !contains(present, 0x5BC)) return false;
+    if (no_tone && std::any_of(label.begin(), label.end(), core_greek::is_tone)) return false;
+    return std::all_of(present.begin(), present.end(),
+                       [&](uint32_t mark) { return !h.own_marks.count(mark) || contains(label, mark); });
+}
+
+// What one letter could have instead, if one head chose another label.
+std::vector<option> crispembed_diacritizer::options(const token & at, const reading & read,
+                                                    const std::vector<code_point> & input, const float * scores) const {
+    std::vector<uint32_t> present;
+    for (uint32_t i = at.first + 1; i < at.last; ++i) present.push_back(read_as(input[i].value));
+    // The labels that fit, the best first.
+    struct choice {
+        float loss;
+        const std::vector<uint32_t> * label;
+    };
+    std::vector<std::vector<choice>> choices;
+    for (const head & h : heads) {
+        if (!h.letters.count(at.letter)) continue;
+        std::vector<choice> those;
+        for (size_t l = 0; l < h.labels.size(); ++l)
+            if (fits(h, h.labels[l], present, read.no_tone)) those.push_back({ -scores[h.offset + l], &h.labels[l] });
+        if (those.empty()) continue;
+        std::stable_sort(those.begin(), those.end(),
+                         [](const choice & a, const choice & b) { return a.loss < b.loss; });
+        const float best = those[0].loss;
+        for (choice & c : those) c.loss -= best;
+        choices.push_back(std::move(those));
+    }
+    std::vector<option> out;
+    for (size_t i = 0; i < choices.size(); ++i)
+        for (size_t c = 1; c < choices[i].size(); ++c) {
+            option other{ choices[i][c].loss, {} };
+            for (size_t j = 0; j < choices.size(); ++j)
+                for (const uint32_t mark : *choices[j][i == j ? c : 0].label)
+                    if (!contains(present, mark) && !contains(other.marks, mark)) other.marks.push_back(mark);
+            out.push_back(std::move(other));
+        }
+    std::stable_sort(out.begin(), out.end(), [](const option & a, const option & b) { return a.loss < b.loss; });
+    return out;
+}
+
+// Writes a letter with the marks that it has and those added. Returns the first
+// code point after them.
+static uint32_t write_letter(std::string & out, const char * text, const std::vector<code_point> & input,
+                             const token & at, std::vector<uint32_t> added, bool greek, bool to_grave) {
+    const code_point & letter = input[at.first];
+    uint32_t i = at.first + 1;
+    if (greek) {
+        while (i < at.last && core_nfc::combining_class(input[i].value) != 0) ++i;
+        if (added.empty()) {
+            out.append(text + letter.offset, input[i - 1].offset + input[i - 1].length - letter.offset);
+            return i;
+        }
+        std::vector<uint32_t> marks;
+        for (uint32_t k = at.first + 1; k < i; ++k) marks.push_back(input[k].value);
+        for (const uint32_t mark : added)
+            marks.push_back(mark == core_greek::acute && to_grave ? core_greek::grave : mark);
+        for (const uint32_t c : core_greek::spell(letter.value, marks)) core_bpe::utf8_encode(c, out);
+        return i;
+    }
+    out.append(text + letter.offset, letter.length);
+    // Canonical order, without moving the marks that are there.
+    std::stable_sort(added.begin(), added.end(), [](uint32_t a, uint32_t b) {
+        return core_nfc::combining_class(a) < core_nfc::combining_class(b);
+    });
+    size_t next = 0;
+    for (; i < at.last; ++i) {
+        const unsigned order = core_nfc::combining_class(input[i].value);
+        if (order == 0) break;
+        while (next < added.size() && core_nfc::combining_class(added[next]) < order)
+            core_bpe::utf8_encode(added[next++], out);
+        out.append(text + input[i].offset, input[i].length);
+    }
+    while (next < added.size()) core_bpe::utf8_encode(added[next++], out);
+    return i;
+}
+
+// The likeliest readings of a word after the chosen one. One letter has other
+// marks, or in Greek the accent is on another letter.
+std::vector<std::string> crispembed_diacritizer::other_readings(
+    const char * text, const std::vector<code_point> & input, const std::vector<token> & tokens,
+    const std::vector<reading> & readings, const std::vector<float> & scores, size_t begin, size_t end, bool greek,
+    const std::string & chosen, uint32_t count) const {
+    struct change {
+        float loss;
+        std::vector<std::pair<size_t, std::vector<uint32_t>>> marks; // of these tokens
+    };
+    const auto toned = [](const std::vector<uint32_t> & marks) {
+        return std::any_of(marks.begin(), marks.end(), core_greek::is_tone);
+    };
+    bool has_tone = false;
+    for (size_t t = begin; t < end; ++t) has_tone |= toned(readings[t].added);
+    std::vector<change> changes, gains, losses; // an accent, by one letter
+    for (size_t t = begin; t < end; ++t) {
+        if (!readings[t].letter) continue;
+        const auto all = options(tokens[t], readings[t], input, scores.data() + t * labels);
+        const bool has = toned(readings[t].added);
+        // Of each kind, more than are asked for cannot be needed.
+        uint32_t seen[2] = {};
+        for (const option & o : all) {
+            const bool tone = greek && toned(o.marks);
+            const uint32_t before = seen[tone]++;
+            if (before > count) continue;
+            // An accent only moves, unless the word has none or loses it.
+            if (!greek || tone == has || !tone || !has_tone) changes.push_back({ o.loss, { { t, o.marks } } });
+            if (greek && tone != has && before == 0) (tone ? gains : losses).push_back({ o.loss, { { t, o.marks } } });
+        }
+    }
+    // More than one letter has lost its accent only where there were two.
+    if (losses.size() == 1)
+        for (const change & to : gains)
+            changes.push_back({ losses[0].loss + to.loss, { losses[0].marks[0], to.marks[0] } });
+    std::stable_sort(changes.begin(), changes.end(),
+                     [](const change & a, const change & b) { return a.loss < b.loss; });
+
+    std::vector<std::string> out;
+    for (const change & c : changes) {
+        if (out.size() == count) break;
+        std::string word;
+        for (size_t t = begin; t < end; ++t) {
+            const token & at = tokens[t];
+            const auto * marks = &readings[t].added;
+            for (const auto & [letter, other] : c.marks)
+                if (letter == t) marks = &other;
+            uint32_t rest = at.first;
+            if (readings[t].letter) rest = write_letter(word, text, input, at, *marks, greek, readings[t].to_grave);
+            if (rest == at.last) continue;
+            const size_t from = input[rest].offset;
+            word.append(text + from, input[at.last - 1].offset + input[at.last - 1].length - from);
+        }
+        if (word != chosen && std::find(out.begin(), out.end(), word) == out.end()) out.push_back(std::move(word));
+    }
+    return out;
+}
+
 void crispembed_diacritizer::restore(const char * text, const std::vector<code_point> & characters, size_t length,
-                                     uint32_t flags, crispembed_diacritizer_result & result) {
+                                     uint32_t flags, crispembed_diacritizer_result & result, word_request * request) {
     // CRISPEMBED_DIACRITIZER_GREEK=0 leaves out what makes Greek look as it is printed (grave, one accent, NFC).
     const bool wanted = !core_env::explicitly_off("CRISPEMBED_DIACRITIZER_GREEK");
     const bool greek = wanted && (flags & CRISPEMBED_DIACRITIZER_GREEK_SPELLING) != 0 && language.rfind("grc", 0) == 0;
@@ -714,7 +885,7 @@ void crispembed_diacritizer::restore(const char * text, const std::vector<code_p
         return false;
     };
     std::vector<std::pair<size_t, size_t>> ranges;
-    if (greek || (flags & CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS)) ranges = words(tokens, greek);
+    if (greek || request || (flags & CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS)) ranges = words(tokens);
     if (flags & CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS)
         for (const auto & [begin, end] : ranges) {
             bool marked = false;
@@ -738,26 +909,24 @@ void crispembed_diacritizer::restore(const char * text, const std::vector<code_p
         if (!read.letter) continue;
         present.clear();
         for (uint32_t i = at.first + 1; i < at.last; ++i) present.push_back(read_as(input[i].value));
-        // Rafe says that a letter has no dagesh.
-        const bool no_dagesh = contains(present, 0x5BF) && !contains(present, 0x5BC);
         for (const head & h : heads) {
             if (!h.letters.count(at.letter)) continue;
             const float * s = scores.data() + t * labels + h.offset;
+            const float top = *std::max_element(s, s + h.labels.size());
             size_t best = h.labels.size();
+            float fitting = 0.0f, total = 0.0f;
             for (size_t l = 0; l < h.labels.size(); ++l) {
-                const auto & marks = h.labels[l];
-                const bool fits = !(no_dagesh && contains(marks, 0x5BC)) &&
-                                  !(read.no_tone && std::any_of(marks.begin(), marks.end(), core_greek::is_tone)) &&
-                                  std::all_of(present.begin(), present.end(), [&](uint32_t mark) {
-                                      return !h.own_marks.count(mark) || contains(marks, mark);
-                                  });
-                if (fits && (best == h.labels.size() || s[l] > s[best])) best = l;
+                const float share = std::exp(s[l] - top);
+                total += share;
+                if (!fits(h, h.labels[l], present, read.no_tone)) continue;
+                fitting += share;
+                if (best == h.labels.size() || s[l] > s[best]) best = l;
             }
             if (best == h.labels.size()) continue; // Marks that no label has together stay as they are.
-            const float top = *std::max_element(s, s + h.labels.size());
-            float total = 0.0f;
-            for (size_t l = 0; l < h.labels.size(); ++l) total += std::exp(s[l] - top);
-            read.probability *= std::exp(s[best] - top) / total;
+            const float share = std::exp(s[best] - top);
+            read.probability *= share / total;
+            // All that fit may be so unlikely that nothing is left of them.
+            read.certainty = std::min(read.certainty, fitting > 0.0f ? share / fitting : 0.0f);
             for (uint32_t mark : h.labels[best])
                 if (!contains(present, mark) && !contains(read.added, mark)) read.added.push_back(mark);
         }
@@ -804,40 +973,12 @@ void crispembed_diacritizer::restore(const char * text, const std::vector<code_p
     for (size_t t = 0; t < tokens.size(); ++t) {
         const token & at = tokens[t];
         if (!readings[t].letter) continue;
-        auto & added = readings[t].added;
+        const auto & added = readings[t].added;
         const code_point & letter = input[at.first];
         out.append(text + copied, letter.offset - copied);
         const size_t output_offset = out.size();
-        uint32_t i = at.first + 1;
-        if (greek) {
-            while (i < at.last && core_nfc::combining_class(input[i].value) != 0) ++i;
-            copied = input[i - 1].offset + input[i - 1].length;
-            if (added.empty()) {
-                out.append(text + letter.offset, copied - letter.offset);
-            } else {
-                std::vector<uint32_t> marks;
-                for (uint32_t k = at.first + 1; k < i; ++k) marks.push_back(input[k].value);
-                for (const uint32_t mark : added)
-                    marks.push_back(mark == core_greek::acute && readings[t].to_grave ? core_greek::grave : mark);
-                for (const uint32_t c : core_greek::spell(letter.value, marks)) core_bpe::utf8_encode(c, out);
-            }
-        } else {
-            out.append(text + letter.offset, letter.length);
-            // Canonical order, without moving the marks that are there.
-            std::stable_sort(added.begin(), added.end(), [](uint32_t a, uint32_t b) {
-                return core_nfc::combining_class(a) < core_nfc::combining_class(b);
-            });
-            size_t next = 0;
-            for (; i < at.last; ++i) {
-                const unsigned order = core_nfc::combining_class(input[i].value);
-                if (order == 0) break;
-                while (next < added.size() && core_nfc::combining_class(added[next]) < order)
-                    core_bpe::utf8_encode(added[next++], out);
-                out.append(text + input[i].offset, input[i].length);
-            }
-            while (next < added.size()) core_bpe::utf8_encode(added[next++], out);
-            copied = input[i - 1].offset + input[i - 1].length;
-        }
+        const uint32_t end = write_letter(out, text, input, at, added, greek, readings[t].to_grave);
+        copied = input[end - 1].offset + input[end - 1].length;
         letters.push_back({ letter.offset, static_cast<uint32_t>(copied - letter.offset),
                             static_cast<uint32_t>(output_offset), static_cast<uint32_t>(out.size() - output_offset),
                             readings[t].probability, static_cast<uint32_t>(added.size()) });
@@ -845,16 +986,73 @@ void crispembed_diacritizer::restore(const char * text, const std::vector<code_p
     out.append(text + copied, length - copied);
     if (out.size() > UINT32_MAX) fail("the text is too long");
 
-    result.text = static_cast<char *>(std::malloc(out.size() + 1));
-    if (!result.text) throw std::bad_alloc();
-    std::memcpy(result.text, out.c_str(), out.size() + 1);
+    result.text = copy(out.c_str(), out.size() + 1);
     result.text_length = out.size();
     if (!letters.empty()) {
-        const size_t bytes = letters.size() * sizeof(letters[0]);
-        result.letters = static_cast<crispembed_diacritizer_letter *>(std::malloc(bytes));
-        if (!result.letters) throw std::bad_alloc();
-        std::memcpy(result.letters, letters.data(), bytes);
+        result.letters = copy(letters.data(), letters.size());
         result.letter_count = letters.size();
+    }
+    if (!request) return;
+
+    std::vector<crispembed_diacritizer_word> found;
+    std::string others;
+    size_t next_letter = 0;
+    int64_t shift = 0; // of the output against the input
+    // Where a place between letters is in the output.
+    const auto moved = [&](uint32_t place) {
+        for (; next_letter < letters.size(); ++next_letter) {
+            const auto & l = letters[next_letter];
+            if (l.input_offset + l.input_length > place) break;
+            shift = int64_t(l.output_offset) + l.output_length - l.input_offset - l.input_length;
+        }
+        return static_cast<uint32_t>(place + shift);
+    };
+    for (const auto & [begin, end] : ranges) {
+        // Words of consonants only, such as the Greek for "but" before a vowel.
+        if (std::none_of(tokens.begin() + begin, tokens.begin() + end,
+                         [&](const token & t) { return has_label(t.letter); }))
+            continue;
+        crispembed_diacritizer_word word = {};
+        const code_point & last = input[tokens[end - 1].last - 1];
+        word.input_offset = input[tokens[begin].first].offset;
+        word.input_length = last.offset + last.length - word.input_offset;
+        word.output_offset = moved(word.input_offset);
+        word.output_length = moved(word.input_offset + word.input_length) - word.output_offset;
+        word.certainty = 1.0f;
+        for (size_t t = begin; t < end; ++t) word.certainty = std::min(word.certainty, readings[t].certainty);
+        if (word.certainty < request->doubtful && request->max_readings) {
+            word.reading_offset = static_cast<uint32_t>(others.size());
+            const std::string chosen = out.substr(word.output_offset, word.output_length);
+            for (const std::string & other : other_readings(text, input, tokens, readings, scores, begin, end, greek,
+                                                            chosen, request->max_readings)) {
+                others.append(other.c_str(), other.size() + 1);
+                ++word.reading_count;
+            }
+            if (others.size() > UINT32_MAX) fail("the text is too long");
+        }
+        found.push_back(word);
+    }
+    crispembed_diacritizer_words & all = request->result;
+    if (!found.empty()) {
+        all.words = copy(found.data(), found.size());
+        all.word_count = found.size();
+    }
+    all.readings = copy(others.c_str(), others.size() + 1);
+    all.readings_length = others.size();
+}
+
+static int restore(crispembed_diacritizer * model, const char * text, size_t length, uint32_t flags,
+                   crispembed_diacritizer_result & result, word_request * request) {
+    if (!model || (!text && length) || length > UINT32_MAX ||
+        (flags & ~(CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS | CRISPEMBED_DIACRITIZER_GREEK_SPELLING)))
+        return CRISPEMBED_DIACRITIZER_INVALID_ARGUMENT;
+    try {
+        std::vector<code_point> input;
+        if (!decode_utf8(text, length, input)) return CRISPEMBED_DIACRITIZER_INPUT_ERROR;
+        model->restore(text, input, length, flags, result, request);
+        return CRISPEMBED_DIACRITIZER_OK;
+    } catch (const std::exception &) {
+        return CRISPEMBED_DIACRITIZER_RUNTIME_ERROR;
     }
 }
 
@@ -901,18 +1099,27 @@ int crispembed_diacritizer_restore(crispembed_diacritizer * model, const char * 
                                    crispembed_diacritizer_result * result) {
     if (!result) return CRISPEMBED_DIACRITIZER_INVALID_ARGUMENT;
     *result = {};
-    if (!model || (!text && length) || length > UINT32_MAX ||
-        (flags & ~(CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS | CRISPEMBED_DIACRITIZER_GREEK_SPELLING)))
-        return CRISPEMBED_DIACRITIZER_INVALID_ARGUMENT;
-    try {
-        std::vector<code_point> input;
-        if (!decode_utf8(text, length, input)) return CRISPEMBED_DIACRITIZER_INPUT_ERROR;
-        model->restore(text, input, length, flags, *result);
-        return CRISPEMBED_DIACRITIZER_OK;
-    } catch (const std::exception &) {
-        crispembed_diacritizer_result_free(result);
-        return CRISPEMBED_DIACRITIZER_RUNTIME_ERROR;
-    }
+    const int status = restore(model, text, length, flags, *result, nullptr);
+    if (status != CRISPEMBED_DIACRITIZER_OK) crispembed_diacritizer_result_free(result);
+    return status;
+}
+
+int crispembed_diacritizer_read_words(crispembed_diacritizer * model, const char * text, size_t length, uint32_t flags,
+                                      float doubtful, uint32_t max_readings, crispembed_diacritizer_words * result) {
+    if (!result) return CRISPEMBED_DIACRITIZER_INVALID_ARGUMENT;
+    *result = {};
+    word_request request{ doubtful, max_readings, *result };
+    const int status = restore(model, text, length, flags, result->marked, &request);
+    if (status != CRISPEMBED_DIACRITIZER_OK) crispembed_diacritizer_words_free(result);
+    return status;
+}
+
+void crispembed_diacritizer_words_free(crispembed_diacritizer_words * result) {
+    if (!result) return;
+    crispembed_diacritizer_result_free(&result->marked);
+    std::free(result->words);
+    std::free(result->readings);
+    *result = {};
 }
 
 void crispembed_diacritizer_result_free(crispembed_diacritizer_result * result) {

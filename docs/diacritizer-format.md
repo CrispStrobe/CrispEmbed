@@ -123,5 +123,12 @@ command line (`--diacritize`), Python and Dart, and
 `tools/diacritics/parity.py` compares a converted model with ONNX Runtime.
 Results are in PERFORMANCE.md.
 
+`crispembed_diacritizer_read_words` does the same and also returns the words. A word is a run of
+letters with at least one that the model has marks for. Its certainty is the probability of the label
+where the model is least sure, among the labels that agree with the marks in the text. Other readings
+of a word change the label of one letter; in Greek the accent may also move from one letter to another.
+They are sorted by the scores that they lose. The command line has them with `--json`, Python, Rust and
+Dart as `read_words` and `readWords`.
+
 `CRISPEMBED_DIACRITIZER=0` turns the engine off, `CRISPEMBED_DIACRITIZER_GREEK=0` only
 what it does beyond the model for Greek.

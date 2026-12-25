@@ -30,6 +30,7 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
+| HTR-Lector | Active | `feat/lector-historical` at c82798a52a | Lector 4b-v2/2b-v1 profiles, qwen35 OCR loader/frontend, models/*lector*, tests/*lector*, historical OCR tooling, lector/ | Local contract checks | 2026-12-25 UTC. Stop before qualification without checkpoint replay. |
 | DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Layout follow-up | 2026-12-22 20:26 UTC. Preserve registered and corrected scores separately under `dbnet/20261222/layout/`. Replay fixed coordinates on the pinned pages in `layout-replay/`. Keep ordering unchanged. |
 | INT-01 Heron | Active | `audit/a1000-ocr-replay-20261220` at `73f7d3367` | `src/layout_detect.cpp` Heron RGB coordinates, `tests/test_layout_detect.cpp` | DET-01 | 2026-12-22 20:31 UTC. Verify `c7beb95f6` on rectangular RGB vs CHW and frozen pages. Compare with upstream coordinates and check routed crops separately. |
 | QNT-01 dot leaders | Active | `audit/ocr-qwen3vl-20261222` at `1d02d7aec` | `qwen3vl/20261222/leaders/` | Upstream attribution | 2026-12-22 21:54 UTC. Compare both loop pages and one receipt in original Transformers with the same pixels, prompts and token budgets. Record the first divergent token and repeated-dot behavior. No production changes. |
@@ -242,7 +243,7 @@ apply to every lane. Claim one ID in the state column before starting.
 | DIA-05 | Tagger trained and measured ([record](docs/diacritics.md#measurements)): 92.7 % alone against 91.4 %, and 96.9 % in CrispFolio against 84.8 %. [Published](https://huggingface.co/cstr/ancient-greek-accents-GGUF) and in the registry. The engine writes graves and reads letters that have marks ([measured](docs/diacritics.md#greek-as-it-is-printed)). Stoicheia was not compared | Ancient Greek. Compare Stoicheia (Apache-2.0, 405M) with only the diacritic plane masked, a small tagger in the DIA-02 layout, and lookup by the previous word (91.4 %). Use a Stoicheia fold that has not read the test texts. | `tools/diacritics/greek/` | Words right on the same unseen authors, with size and time. Decides whether Stoicheia is ported (new lane). |
 | DIA-06 | Trained and measured ([record](docs/diacritics.md#measurements)): 76.0 % of the Bible words in CrispFolio, 72.0 % without a model. [Published](https://huggingface.co/cstr/older-hebrew-points-GGUF) (Q8, 12 MB) and in the registry. Open: medieval Hebrew | Rabbinic and medieval Hebrew. The Mishnah after the Kaufmann manuscript is in the public domain and frozen as a panel in DIA-01. Train on it with DIA-04 and look for more texts with a clear licence. | `tools/diacritics/train/` | Licence table, then scores on held-out tractates. |
 | DIA-07 | After 02 | Arabic comparisons: CATT encoder-only, Shakkala and Shakkelha on classical prose, hadith and poetry not in Tashkeela. | Receipts only | A port follows only if one beats Ichkil on unseen classical text. |
-| DIA-08 | How sure Ichkil and Nakdimon are is measured and fitted ([record](docs/diacritics.md#how-sure-a-model-is)); CrispFolio shows it. Open: more than one reading per word from the engine, and the Arabic analyser | Top readings per word with calibrated probabilities. Arabic candidates restricted by the Camel Morph analyser in `src/arabic_morph.*`, which knows MSA only. | `src/diacritizer.*` | Calibration on the DIA-01 panels. Default off until words improve. |
+| DIA-08 | How sure Ichkil and Nakdimon are is measured and fitted ([record](docs/diacritics.md#how-sure-a-model-is)); CrispFolio shows it. The engine gives doubtful words [other readings](docs/diacritics.md#other-readings-of-doubtful-words). Open: the Arabic analyser, and one reading by the words around it | Top readings per word with calibrated probabilities. Arabic candidates restricted by the Camel Morph analyser in `src/arabic_morph.*`, which knows MSA only. | `src/diacritizer.*` | Calibration on the DIA-01 panels. Default off until words improve. |
 | DIA-09 | After 03 | DictaBERT-large-char-menaked (CC BY 4.0, 1.2 GB) on the existing BERT encoder, for modern Hebrew only, keeping all vowel letters. | Converter and heads | Parity with the original, win over Nakdimon v2 on its test set. |
 | DIA-10 | Built, in review ([CrispOffice PR 585](https://github.com/CrispStrobe/CrispOffice/pull/585)): Ichkil and Nakdimon in Studio, selection or document as one undo step that keeps formatting, in pure Dart (`packages/crisp_marker`). Older Hebrew stays with the rules there, which are [as good](docs/diacritics.md#measurements). It lists the words where the model is not sure, with up to two other readings: 9 to 18 % of the words hold 59 to 77 % of all wrong ones ([measured](https://github.com/CrispStrobe/CrispOffice/blob/claude/amazing-darwin-j4gmep/packages/crisp_marker/README.md#doubtful-words)). Also for Greek, where the model is only as good as the rules but shows its doubts: 8.9 % of the words with 59.6 % of its errors, and the second or third reading is right for 77 % of those. (An earlier figure here, 83 % of the errors, came from a sample that cut words at consonants.) Which acutes are graves is a rule in Dart there. Open: the Mishnah | For Arabic and modern Hebrew the model's own doubt finds more wrong words than its disagreement with the rules. For Greek and the Mishnah, agreement of both tells which words are right: 94.5 to 95.8 %. | CrispOffice | Share of wrong words among those shown, and of all wrong words that are shown, on the Mishnah and Greek panels. |
 
@@ -438,6 +439,20 @@ as the crop baseline for full-page qualification. The corrected tiny
 activation archive and bounded CTC probability evidence are already retained
 above; do not regenerate consumed references. Independent Paddle-backbone,
 broader corpus/backend quality and calibration remain separate.
+
+## Fewer CI jobs — 25 December 2026
+
+A job waited 60 to 110 minutes for a machine and then ran for 0 to 5. The two WASM
+workflows and Rust crates now have one job each ([guide](docs/ci-selection.md)), 3
+instead of 10 for a change of the library, and none of them waits for another. Next:
+
+- Build and inpainting no longer end with a job that only sums up the others. The
+  selector is still one wait before the builds. Let the Linux build select, too, and
+  start the other systems from it.
+- Lint (documented variables), Secret scan, Model-free controls and Model download
+  metadata are jobs of seconds on Linux. Run them as steps of one job, each reported.
+- A push to `main` repeats what the pull request ran on the same tree. Let the selector
+  skip a lane whose run on the identical tree has passed.
 
 ## Word alignment follow-ups — 24 December 2026
 

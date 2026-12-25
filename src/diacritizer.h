@@ -98,6 +98,42 @@ CRISPEMBED_DIACRITIZER_API int crispembed_diacritizer_restore(crispembed_diacrit
                                                               crispembed_diacritizer_result * result);
 CRISPEMBED_DIACRITIZER_API void crispembed_diacritizer_result_free(crispembed_diacritizer_result * result);
 
+// A word with a letter that the model has marks for. Offsets and lengths count
+// bytes, and the output is marked.text below.
+typedef struct crispembed_diacritizer_word {
+    uint32_t input_offset;
+    uint32_t input_length;
+    uint32_t output_offset;
+    uint32_t output_length;
+    // Probability of the choice where the model is least sure, among the choices
+    // that agree with the marks in the text. This tells wrong words better than
+    // the product over the letters (docs/diacritics.md).
+    float certainty;
+    // Other readings of the word, the likeliest first: so many NUL-terminated
+    // strings, one directly after the other, from readings + reading_offset.
+    uint32_t reading_offset;
+    uint32_t reading_count;
+} crispembed_diacritizer_word;
+
+typedef struct crispembed_diacritizer_words {
+    crispembed_diacritizer_result marked;
+    crispembed_diacritizer_word * words;
+    size_t word_count;
+    char * readings;
+    size_t readings_length;
+} crispembed_diacritizer_words;
+
+// Like restore, and tells how sure the model is of each word. Words with a
+// certainty below doubtful get up to max_readings other readings. In these, one
+// letter has other marks, or in Greek the accent stands elsewhere. A good value
+// for doubtful is 0.8. Release the result with crispembed_diacritizer_words_free,
+// also after an error.
+CRISPEMBED_DIACRITIZER_API int crispembed_diacritizer_read_words(crispembed_diacritizer * model, const char * text,
+                                                                 size_t length, uint32_t flags, float doubtful,
+                                                                 uint32_t max_readings,
+                                                                 crispembed_diacritizer_words * result);
+CRISPEMBED_DIACRITIZER_API void crispembed_diacritizer_words_free(crispembed_diacritizer_words * result);
+
 // For comparisons with the original: number of labels of all heads together,
 // and the raw scores of one sequence, row by row (count * labels values).
 CRISPEMBED_DIACRITIZER_API size_t crispembed_diacritizer_label_count(const crispembed_diacritizer * model);

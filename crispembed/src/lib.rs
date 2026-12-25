@@ -40,7 +40,7 @@ mod oxr_layout;
 pub use oxr_layout::OxrLayout;
 pub mod diacritizer;
 pub mod paddle_batch;
-pub use diacritizer::{Diacritizer, MarkedLetter, MarkedText};
+pub use diacritizer::{Diacritizer, MarkedLetter, MarkedText, MarkedWord, MarkedWords};
 pub mod doc_split;
 pub use doc_split::{DocSplitter, SplitDocument};
 pub mod marker;

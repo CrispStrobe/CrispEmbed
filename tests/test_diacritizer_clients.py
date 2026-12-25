@@ -29,11 +29,14 @@ import 'package:diacritizer_test/src/diacritizer.dart';
 void main(List<String> a) {
   final d = CrispDiacritizer(a[1], libPath: a[0]);
   final r = d.restore(a[2]), kept = d.restore(a[3], skipMarkedWords: true);
+  final read = d.readWords(a[2], doubtful: 2);
   final result = {
     'text': r.text,
     'language': d.language,
     'letters': [for (final l in r.letters) [l.text, l.inputOffset, l.added]],
     'kept': kept.text,
+    'read': read.text,
+    'words': [for (final w in read.words) [w.text, w.inputOffset, w.inputLength, w.certainty, w.readings]],
     'empty': d.restore('').text,
     'bom': d.restore('\\uFEFF\\uFEFF.').text.codeUnits,
   };
@@ -91,6 +94,18 @@ class Clients(unittest.TestCase):
             self.assertTrue(data[offset:].startswith(base.encode()))
             self.assertEqual(added, len(text) - len(base))
 
+    def words(self, found, doubtful):
+        """Every word: text, offset and length in the input, certainty, other readings."""
+        bare = lambda s: "".join(c for c in s if not unicodedata.combining(c))  # noqa: E731
+        data = self.text.encode()
+        # Runs of letters, also with a joiner inside. The model has marks for a, b and c.
+        expected = [w for w in re.findall("[a-z\u200d]+", self.text) if re.search("[abc]", w)]
+        self.assertEqual([data[at:at + length].decode() for _, at, length, _, _ in found], expected)
+        for text, at, length, certainty, readings in found:
+            self.assertTrue(0 < certainty <= 1)
+            self.assertEqual(len(set(readings) - {text}), 2 if certainty < doubtful else 0)
+            self.assertEqual({bare(r) for r in [text, *readings]}, {data[at:at + length].decode()})
+
     def test_python(self):
         from crispembed import CrispDiacritizer
         lib = self.need("lib")
@@ -99,6 +114,11 @@ class Clients(unittest.TestCase):
             self.assertEqual(result.text, self.marked)
             self.letters([(m.text, m.input[0], m.added) for m in result.letters])
             self.assertTrue(all(0 < m.probability <= 1 for m in result.letters))
+            for doubtful in (2, 0.4, 0):
+                read = d.read_words(self.text, doubtful=doubtful)
+                self.assertEqual(read.text, self.marked)
+                self.words([(w.text, *w.input, w.certainty, w.readings) for w in read.words], doubtful)
+            self.assertEqual(d.read_words(""), ("", []))
             kept = d.restore(self.partly, skip_marked_words=True).text
             self.assertEqual(kept.split(" ")[0], self.partly.split(" ")[0])
             self.assertNotEqual(d.restore(self.partly).text.split(" ")[0], self.partly.split(" ")[0])
@@ -124,6 +144,7 @@ class Clients(unittest.TestCase):
         out = json.loads(self.cli("--json", self.text).stdout)
         self.assertEqual(out["text"], self.marked)
         self.letters([(m["text"], m["input"][0], m["added"]) for m in out["letters"]])
+        self.words([(w["text"], *w["input"], w["certainty"], w["readings"]) for w in out["words"]], 0.8)
         kept = self.cli("--skip-marked-words", self.partly).stdout.decode()
         self.assertEqual(kept.split(" ")[0], self.partly.split(" ")[0])
         self.assertEqual(self.cli(data=b"\xff").returncode, 1)
@@ -146,6 +167,8 @@ class Clients(unittest.TestCase):
         self.assertEqual((out["text"], out["empty"], out["errors"]), (self.marked, "", 2))
         self.assertEqual(out["bom"], [0xFEFF, 0xFEFF, ord(".")])
         self.letters(out["letters"])
+        self.assertEqual(out["read"], self.marked)
+        self.words(out["words"], 2)
         self.assertEqual(out["kept"].split(" ")[0], self.partly.split(" ")[0])
 
 

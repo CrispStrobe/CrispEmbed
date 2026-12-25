@@ -32,7 +32,8 @@ void print_help(std::FILE * out) {
                  "                   nakdimon: modern Hebrew, older-hebrew-points: Bible and Mishnah,\n"
                  "                   ichkil: Arabic, ancient-greek-accents)\n"
                  "       --skip-marked-words  leave words alone that already have some\n"
-                 "       --json          also every letter with its probability\n");
+                 "       --json          also every letter and word with its probability, and\n"
+                 "                   up to two other readings of doubtful words\n");
 }
 
 int run(const options & opts, const std::vector<std::string> & texts, const std::string & file, int n_threads,
@@ -64,10 +65,13 @@ int run(const options & opts, const std::vector<std::string> & texts, const std:
         CRISPEMBED_DIACRITIZER_GREEK_SPELLING | (opts.skip_marked ? CRISPEMBED_DIACRITIZER_SKIP_MARKED_WORDS : 0);
     for (size_t t = 0; t < inputs.size(); ++t) {
         const std::string & input = inputs[t];
-        crispembed_diacritizer_result result = {};
-        const int status = crispembed_diacritizer_restore(model.get(), input.data(), input.size(), flags, &result);
-        const std::unique_ptr<crispembed_diacritizer_result, decltype(&crispembed_diacritizer_result_free)> release(
-            &result, crispembed_diacritizer_result_free);
+        crispembed_diacritizer_words all = {};
+        const int status =
+            json ? crispembed_diacritizer_read_words(model.get(), input.data(), input.size(), flags, 0.8f, 2, &all)
+                 : crispembed_diacritizer_restore(model.get(), input.data(), input.size(), flags, &all.marked);
+        const std::unique_ptr<crispembed_diacritizer_words, decltype(&crispembed_diacritizer_words_free)> release(
+            &all, crispembed_diacritizer_words_free);
+        const crispembed_diacritizer_result & result = all.marked;
         if (status != CRISPEMBED_DIACRITIZER_OK) {
             fprintf(stderr, "error: %s\n",
                     status == CRISPEMBED_DIACRITIZER_INPUT_ERROR ? "the text is not valid UTF-8"
@@ -84,6 +88,17 @@ int run(const options & opts, const std::vector<std::string> & texts, const std:
                 printf("%s{\"text\":\"%s\",\"input\":[%u,%u],\"output\":[%u,%u],\"probability\":%.6f,\"added\":%u}",
                        i ? "," : "", core_json::json_escape(text.substr(l.output_offset, l.output_length)).c_str(),
                        l.input_offset, l.input_length, l.output_offset, l.output_length, l.probability, l.added);
+            }
+            printf("],\"words\":[");
+            for (size_t i = 0; i < all.word_count; ++i) {
+                const auto & w = all.words[i];
+                printf("%s{\"text\":\"%s\",\"input\":[%u,%u],\"output\":[%u,%u],\"certainty\":%.6f,\"readings\":[",
+                       i ? "," : "", core_json::json_escape(text.substr(w.output_offset, w.output_length)).c_str(),
+                       w.input_offset, w.input_length, w.output_offset, w.output_length, w.certainty);
+                const char * reading = all.readings + w.reading_offset;
+                for (uint32_t k = 0; k < w.reading_count; ++k, reading += strlen(reading) + 1)
+                    printf("%s\"%s\"", k ? "," : "", core_json::json_escape(reading).c_str());
+                printf("]}");
             }
             printf("]}\n");
         } else {
