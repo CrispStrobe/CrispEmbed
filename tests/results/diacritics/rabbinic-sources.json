@@ -1,0 +1,19 @@
+{
+ "bucket": "https://storage.googleapis.com/sefaria-export/",
+ "hebrew-rashi": {
+  "licence": "Public domain, as stated by Sefaria",
+  "edition": "Rosenbaum and Silbermann, London 1929-1934",
+  "md5": {
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Genesis/Hebrew/Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934.json": "823c8ae441a7dfec7cf2d3a4ab02324e",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Leviticus/Hebrew/Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934.json": "76b8f86ee1267e33d449fc4c55a25f6e"
+  }
+ },
+ "hebrew-yerushalmi": {
+  "licence": "CC BY, as stated by Sefaria",
+  "edition": "Heinrich W. Guggenheimer, Berlin 1999-2015",
+  "md5": {
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Berakhot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "a851f445f6cc58c9c885ae68e36ce586",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Peah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "234930e5e1aca9daf626cce474f7dd98"
+  }
+ }
+}

@@ -158,6 +158,26 @@ Rules and model err in different words. In 9,029 words of the Mishnah they agree
 9,005 words of the Greek works they agree on 88.8 %, 95.8 % of those are right, and one of
 the two is right in 94.8 %. Where they disagree, a reader should look.
 
+**Rabbinic and medieval Hebrew.** Two more texts that no model here was trained on, about 6,000
+words each, frozen as panels: Rashi on Genesis and Leviticus (London 1929-1934, public domain)
+without the words that he quotes in bold, and Berakhot and Peah of the Jerusalem Talmud
+(Guggenheimer, CC BY) without the Mishnah. Licences as stated by Sefaria. Words right:
+
+| Method | Rashi | Jerusalem Talmud |
+|---|---:|---:|
+| Rules of Crisp Diacritics | **83.4 %** | **68.5 %** |
+| older-hebrew-points Q8 | 69.7 % | 56.9 % |
+| Nakdimon v2 | 71.6 % | 59.1 % |
+| Most frequent pointing in Bible and Mishnah, given the previous word | 70.4 % | 58.6 % |
+| Lookup there, and older-hebrew-points for unknown words | 73.8 % | 62.3 % |
+
+The model has read too little: the Bible and the Mishnah lack 14 and 22 % of these words, and it
+points only 35 and 19 % of those as printed (rules: 62 and 37 %). The rules have also read
+literature of Project Ben-Yehuda and six rabbinic works. As far as their documentation says,
+neither text is among them. The Kuzari of Project Ben-Yehuda may be, so it is no test. Editors
+differ in what they point, above all in the Aramaic of the Talmud, so 100 % cannot be reached.
+[Receipt](../tests/results/diacritics/older-hebrew-rules-20261225.json).
+
 ### Greek as it is printed
 
 The scores above count a grave as an acute, as the model has no grave. The engine can add what
