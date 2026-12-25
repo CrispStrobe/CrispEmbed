@@ -1,15 +1,26 @@
-# CrispEmbed — Python wheel
+# CrispEmbed for Python
 
-Lightweight ggml-based text embedding inference. **23+ verified models**,
-~9× faster than FastEmbed (ONNX) on the standard MiniLM-L6 benchmark.
+Embeddings, reranking, OCR, document analysis and more with ggml, without PyTorch or
+ONNX. Text embedding is ~9× faster than FastEmbed (ONNX) on the standard MiniLM-L6
+benchmark.
 
-Supports BERT, XLM-R, MPNet, NomicBERT, ModernBERT, DeBERTa-v2, Qwen3,
+Text models: BERT, XLM-R, MPNet, NomicBERT, ModernBERT, DeBERTa-v2, Qwen3,
 Gemma3, and BidirLM-Omni — including SPLADE sparse, ColBERT multi-vector,
 and cross-encoder reranking through the same shared library.
 
-This package bundles the native `libcrispembed.{so,dylib,dll}` plus its
-ggml backend siblings, so a plain `pip install crispembed` works without
-needing CMake on the user's machine.
+## Install
+
+The package is **not on PyPI**. Use it from a clone of the repository:
+
+```bash
+git clone --recursive https://github.com/CrispStrobe/CrispEmbed
+cd CrispEmbed
+cmake -S . -B build -DCRISPEMBED_BUILD_SHARED=ON && cmake --build build -j
+pip install numpy
+export PYTHONPATH=$PWD/python        # finds the library in build/
+```
+
+Every class also takes the path of the library as `lib_path`.
 
 ## Quick start
 
@@ -27,11 +38,49 @@ batch = ce.encode(["hello", "world"])   # numpy float32 [2, 384]
 ```python
 ce = CrispEmbed("bidirlm-omni-2.5b")
 text_vec  = ce.encode("a cat on a mat")
-image_vec = ce.encode_image("cat.jpg")     # needs `pip install crispembed[image]`
+image_vec = ce.encode_image("cat.jpg")     # needs `pip install transformers pillow`
 # text_vec @ image_vec.T is a meaningful cross-modal similarity score.
 ```
 
-## Building from source
+## Words of a translation
+
+```python
+aligner = CrispEmbed("awesome-align-co")
+links = aligner.align_words("Das ist ein gutes Haus .".split(), "This is a good house .".split())
+```
+
+Each link has the index of a source word, that of a target word and a score. For
+paragraphs set `window=128`
+([guide](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/word-alignment.md)).
+
+## Vowel points and accents
+
+```python
+from crispembed import CrispDiacritizer
+
+with CrispDiacritizer("nakdimon") as marks:   # or ichkil, older-hebrew-points, ancient-greek-accents
+    print(marks.restore("שלום עולם").text)
+    for word in marks.read_words("שלום עולם").words:
+        print(word.text, word.certainty, word.readings)
+```
+
+The letters never change
+([guide](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md)).
+
+## What else there is
+
+| Task | Classes |
+|---|---|
+| OCR | `CrispOcrModel`, `CrispOcrPipeline`, `CrispOcrOrchestrator`, `CrispMathOcr` |
+| Pages | `CrispLayout`, `CrispTextDetect`, `CrispTableParse`, `CrispScanCleanup`, `CrispPreprocess`, `CrispDocSplit`, `CrispMarker` |
+| Facts in text | `CrispNER`, `CrispKIE`, `CrispLiLT`, `CrispTextLID`, `CrispTruecaser` |
+| Images | `CrispVit`, `CrispClipText`, `CrispFace`, `CrispFacePipeline`, `CrispSam2` |
+| Better images | `CrispTextSr`, `CrispHatSr`, `CrispSwinirSr`, `CrispEsrganSr`, `CrispScunet`, `CrispRestormer` and others |
+
+`help(crispembed.CrispNER)` and so on explain them; the
+[main README](https://github.com/CrispStrobe/CrispEmbed#readme) describes the models.
+
+## Building wheels
 
 Wheels are built by CI from the parent `CrispEmbed` repo via CMake. To
 build locally, see the parent project's `README.md` and `build-macos.sh`
