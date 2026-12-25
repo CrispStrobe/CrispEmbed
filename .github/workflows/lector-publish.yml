@@ -61,7 +61,7 @@ jobs:
       - name: Publish to empty repositories and verify anonymous immutable readback
         if: inputs.publish
         env:
-          HF_TOKEN: ${{ secrets.HF_PUBLISH_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_PUBLISH_TOKEN || secrets.HF_TOKEN }}
         run: |
           test -n "$HF_TOKEN" || { echo "::error::HF_PUBLISH_TOKEN is not configured"; exit 1; }
           python tools/ci-heavy/lector_publish.py publish "$PROFILE" /mnt/lector

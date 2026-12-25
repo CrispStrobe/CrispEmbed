@@ -172,11 +172,12 @@ bool valid_weights(const qwen35_ocr_context & c) {
         const int heads = small ? 16 : 32, channels = 4096 + heads * 128;
         const auto & d = c.decoder;
         const auto & v = c.vision;
-        if (c.loaded.tensors.size() != (small ? 617u : 723u) || d.layers.size() != (small ? 24u : 32u) || v.layers.size() != 24 ||
-            !shape(d.embedding, width, 248320) || d.head != d.embedding || !shape(d.norm, width) ||
-            !shape(v.patch, 1536, 1024) || !shape(v.patch_bias, 1024) || !shape(v.position, 1024, 2304) ||
-            !shape(v.merger_norm, 1024) || !shape(v.merger_norm_bias, 1024) || !shape(v.merger_up, 4096, 4096) ||
-            !shape(v.merger_up_bias, 4096) || !shape(v.merger_down, 4096, width) || !shape(v.merger_down_bias, width))
+        if (c.loaded.tensors.size() != (small ? 617u : 723u) || d.layers.size() != (small ? 24u : 32u) ||
+            v.layers.size() != 24 || !shape(d.embedding, width, 248320) || d.head != d.embedding ||
+            !shape(d.norm, width) || !shape(v.patch, 1536, 1024) || !shape(v.patch_bias, 1024) ||
+            !shape(v.position, 1024, 2304) || !shape(v.merger_norm, 1024) || !shape(v.merger_norm_bias, 1024) ||
+            !shape(v.merger_up, 4096, 4096) || !shape(v.merger_up_bias, 4096) || !shape(v.merger_down, 4096, width) ||
+            !shape(v.merger_down_bias, width))
             return false;
         for (const auto & l : d.layers) {
             if (!shape(l.input_norm, width) || !shape(l.post_norm, width) || !shape(l.gate, width, ffn) ||
@@ -503,12 +504,12 @@ extern "C" qwen35_ocr_context * qwen35_ocr_init(const char * path, int threads) 
         metadata.reset();
         if (!ready) return nullptr;
         c->backend = ggml_backend_cpu_init();
-        const bool mapped =
-            c->backend && core_gguf::load_weights(path, c->backend, "qwen35-ocr", c->loaded) &&
-            ((c->tokenizer.is_medusa02() || c->tokenizer.lector_size()) ? map_dense_weights(c->loaded.tensors, *c)
-                                        : (qwen35_ocr::map_small_decoder(c->loaded.tensors, c->decoder) &&
-                                           qwen35_ocr::map_small_vision(c->loaded.tensors, c->vision))) &&
-            valid_weights(*c);
+        const bool mapped = c->backend && core_gguf::load_weights(path, c->backend, "qwen35-ocr", c->loaded) &&
+                            ((c->tokenizer.is_medusa02() || c->tokenizer.lector_size())
+                                 ? map_dense_weights(c->loaded.tensors, *c)
+                                 : (qwen35_ocr::map_small_decoder(c->loaded.tensors, c->decoder) &&
+                                    qwen35_ocr::map_small_vision(c->loaded.tensors, c->vision))) &&
+                            valid_weights(*c);
         if (!mapped) return nullptr;
         if (c->tokenizer.is_xiaomi0()) c->max_tokens = 4096;
         if (c->tokenizer.lector_size()) c->max_tokens = 3500;

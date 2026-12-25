@@ -21,11 +21,15 @@ class Publication(unittest.TestCase):
 
     def test_types(self):
         base = {"v.proj": ([256, 256], "F16"), "l.proj": ([256, 256], "F16"), "norm": ([256], "F32")}
+        for key in ("v.merger.linear_fc1.weight", "v.merger.linear_fc2.weight", "v.patch_embed.proj.weight"):
+            base[key] = ([256, 256], "F16")
         quant = dict(base)
         quant["v.proj"] = ([256, 256], "Q8_0")
         quant["l.proj"] = ([256, 256], "Q4_K")
         pub["check_types"](base, quant, "q4_k")
-        for bad in (base, {}, dict(quant, norm=([256], "Q8_0"))):
+        changed = dict(quant)
+        changed["v.merger.linear_fc1.weight"] = ([256, 256], "Q8_0")
+        for bad in (base, {}, changed, dict(quant, norm=([256], "Q8_0"))):
             with self.assertRaises(ValueError):
                 pub["check_types"](base, bad, "q4_k")
 

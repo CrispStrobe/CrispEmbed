@@ -58,7 +58,10 @@ def check_types(base, candidate, kind):
     for key, (shape, dtype) in candidate.items():
         if shape != base[key][0]:
             raise ValueError(f"Shape changed for {key}")
-        if len(shape) != 2:
+        if key in {"v.merger.linear_fc1.weight", "v.merger.linear_fc2.weight", "v.patch_embed.proj.weight"}:
+            # The quantizer copies the host-side merger and patch projections verbatim.
+            expected = "F16"
+        elif len(shape) != 2:
             expected = base[key][1]
         elif key.startswith("v."):
             expected = "Q8_0"
@@ -131,7 +134,7 @@ tags: [ocr, gguf, crispembed, historical-documents]
 Experimental conversion of [{upstream}](https://huggingface.co/{upstream}/tree/{revision}).
 Original weights and prompt by julioalonzom. See UPSTREAM.md for provenance and limitations.
 CrispEmbed converted BF16 to mixed F16/F32 and applied crispembed-quantize independently
-for Q8_0 and Q4_K. Q4_K retains Q8_0 vision matrices.
+for Q8_0 and Q4_K. Q4_K retains Q8_0 vision blocks. Both quants retain F16 patch and merger projections.
 
 Use [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/tree/{report['commit']})
 engine lector with the fixed built-in prompt. Set CRISPEMBED_QWEN35_OCR=1,
