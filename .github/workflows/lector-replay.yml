@@ -1,5 +1,7 @@
 name: Lector native registry replay
 on:
+  push:
+    branches: [verify/lector-2f4c5154]
   workflow_dispatch:
     inputs:
       publication:
@@ -17,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 2f4c51547666c8d9bae65bc89963a1f27f373c1b
           submodules: recursive
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -25,8 +28,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ inputs.publication }}
-          pattern: lector-*-checks-${{ inputs.publication }}
+          run-id: 51859321073
+          pattern: lector-*-checks-51859321073
           path: receipts
       - name: Require both receipts and matching checked-in pins
         run: |
@@ -41,7 +44,7 @@ jobs:
         run: |
           sudo mkdir -p /mnt/lector-replay
           sudo chown "$USER" /mnt/lector-replay
-          python tools/ci-heavy/lector_replay.py --cli "$(find build -type f -name crispembed -print -quit)" \
+          GITHUB_SHA="$(git rev-parse HEAD)" python tools/ci-heavy/lector_replay.py --cli "$(find build -type f -name crispembed -print -quit)" \
             --work /mnt/lector-replay receipts/*/verified.json
       - uses: actions/upload-artifact@v4
         with:
