@@ -294,6 +294,15 @@ norms). Unset, empty or `0` preserves historical 1e-6. The gate never changes
 legacy LightOn profiles, the projector or text norms. This experiment remains
 default-off until retained-reference A/B review; it does not qualify publication.
 
+`CRISPEMBED_LIGHTONOCR2_HF_PARITY=1` opts the legacy LightOnOCR-2 path into the
+pinned Transformers README processor/prompt contract: the system+image-only chat
+template, floor/ceil patch-aligned torchvision uint8 antialiased bicubic resize
+without forced even patch counts, and the Pixtral vision RMSNorm epsilon 1e-5.
+Unset, empty or `0` preserves the legacy prompt, bounded-fit bilinear resize and
+1e-6 epsilon; it never changes LightOn3 profiles. This default-off experiment is
+for stage/quality attribution and does not qualify publication or become a
+default. See [gap-closure receipts](vlm-gap-closure-20261220.md).
+
 `CRISPEMBED_LIGHTONOCR3=1` admits the exact 1B LightOn3 profile; grounding also
 requires `CRISPEMBED_LIGHTONOCR3_GROUNDING=1`. Xiaomi format 4 requires
 `CRISPEMBED_QWEN35_OCR=1`, `CRISPEMBED_XIAOMI_OCR0_FRONTEND=1`, and
@@ -562,7 +571,7 @@ operator candidate has no decoded-quality or release qualification.
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-599 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+601 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1190,6 +1199,7 @@ operator candidate has no decoded-quality or release qualification.
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
+| `CRISPEMBED_LIGHTONOCR2_HF_PARITY` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp`, `src/lightonocr3_profile.h` |  |
 | `CRISPEMBED_LIGHTONOCR3` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR3_GROUNDING` | on | off | bool | default-off experimental / opt-in | `src/lightonocr.cpp` |  |
 | `CRISPEMBED_LIGHTONOCR_BENCH` | on | off | bool | debug | `src/lightonocr.cpp` |  |
@@ -1584,6 +1594,7 @@ operator candidate has no decoded-quality or release qualification.
 | `CRISPEMBED_QARI_NO_SYSTEM` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QARI_STD_PROMPT` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | preamble. Set CRISPEMBED_QARI_STD_PROMPT=1 for the generic "Describe this image." fallback instead. |
 | `CRISPEMBED_QWEN2VL_BENCH` | on | off | bool | debug | `src/qwen2vl_ocr.cpp` |  |
+| `CRISPEMBED_QWEN2VL_FINE_STAGES` | on | off | bool | default-off experimental / opt-in | `src/qwen2vl_ocr.cpp` | Opt-in only: emit per-layer norm/QKV/attention/post-attn/MLP boundaries for reference diffs; default-off leaves the production graph unchanged. |
 | `CRISPEMBED_QWEN2VL_MAX_PIXELS` | value | unset | int | tuning / config | `src/qwen2vl_ocr.cpp` |  |
 | `CRISPEMBED_QWEN2VL_SKIP_SOFTWARE_VULKAN` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/qwen2vl_ocr.cpp` | Some CPU rasterizers advertise discrete Vulkan devices and pass the buffer-size checks below. Keep this policy separate from hardware routing. |
 | `CRISPEMBED_QWEN2VL_STAGE_DUMP` | value | unset | value | debug | `src/qwen2vl_ocr.cpp` |  |

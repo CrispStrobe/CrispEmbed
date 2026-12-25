@@ -614,10 +614,15 @@ accuracy on a new collection.
   The Q8_0 alias `minicpm-ocr-q8` needs `CRISPEMBED_QWEN35_QUANT=1`
   in addition to the two [engine settings](#quick-start).
   [MinerU2.5-Pro](docs/mineru25-pro.md) matched the original on eight
-  inputs. Evaluate layout, merged cells and reading order on your documents.
+  inputs. Run full pages with `--ocr-pipeline --ocr-engine mineru25-pro`:
+  the six pages then averaged [0.85% CER, 2.68% at worst](tests/results/vlm-followup-20261220.json),
+  with a limit of 2,048 tokens.
+  Evaluate layout, merged cells and reading order on your documents.
 - **Long forms.** LightOnOCR-2 stopped at the token limit. An earlier
   4,096-token run scored 2.85% on the form. Check the end of the output
-  for missing rows. [Unlimited-OCR-2](docs/unlimited-ocr2-inference-spec.md)
+  for missing rows. On degraded scans try `CRISPEMBED_LIGHTONOCR2_HF_PARITY=1`,
+  which prepares the image as the original does: F16 fell
+  [from 16.29% to 4.33% CER](docs/vlm-gap-closure-20261220.md) on the one page tested. [Unlimited-OCR-2](docs/unlimited-ocr2-inference-spec.md)
   also had severe errors on three receipts.
 - **Other VLMs.** On the [earlier six-page comparison](tests/results/ocr-shared-page-panel-20261217.json),
   Qwen3-VL-2B Q4_K averaged 3.37% CER and [InternVL2-1B Q8_0](tests/results/vlm-runtime-defaults-20261217.json) averaged

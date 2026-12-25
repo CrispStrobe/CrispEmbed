@@ -15,6 +15,9 @@ compares when CRISPEMBED_QWEN2VL_REF is set:
   llm_layer_i     (T, D)    decoder layer outputs (before deepstack add)
   llm_post_ds_i   (T, D)    after the deepstack add = input of layer i+1
   llm_final_norm  (T, D)
+  llm_logits_last (V)       last prompt-position logits
+  --fine-stages additionally captures per vision block norm1/qkv/attn/post_attn/norm2/mlp
+  and per decoder layer attn_norm/attn/post_attn/ffn_norm/ffn_gate/ffn_up/ffn.
 Plus input pixels: C++ CRISPEMBED_DUMP_PATCHES vs the processor's pixel_values.
 
 The C++ side runs the F16 GGUF on CPU. fox.png is the control arm: every stage
@@ -23,6 +26,8 @@ is expected to pass there. Exit 0 only if both images pass every stage.
     gh workflow run heavy-cpu.yml -f script=tools/ci-heavy/qwen3vl_stage_diff.py \\
         -f pip="torch torchvision transformers>=4.57 accelerate pillow gguf"
 """
+import hashlib
+import importlib.metadata
 import json
 import os
 import re
@@ -45,7 +50,9 @@ REPO = HERE.parents[1]
 PROFILES = {
     "qwen3vl": dict(
         model="Qwen/Qwen3-VL-2B-Instruct",
+        model_revision="89644892e4d85e24eaac8bacfd4f463576704203",
         gguf=("cstr/qwen3-vl-2b-crispembed-gguf", "qwen3-vl-2b-f16.gguf"),
+        gguf_revision="acb20ce2bc93007925ef5369e69b36441ca551b2",
         prompt="Read all the text in this image. Output the exact text content only.",  # qwen2vl_ocr.cpp default
         images={"fox": REPO / "tests/regression/images/fox.png",
                 "alpha_omega_1000x420": HERE / "fixtures/alpha_omega_1000x420.png"},
@@ -62,7 +69,9 @@ PROFILES = {
 }
 _prof = PROFILES[sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else "qwen3vl"]
 MODEL = _prof["model"]
+MODEL_REV = _prof.get("model_revision")
 GGUF_REPO, GGUF_FILE = _prof["gguf"]
+GGUF_REV = _prof.get("gguf_revision")
 if "--gguf-file" in sys.argv:  # e.g. a q8_0 file of the same repo, to separate precision from logic
     GGUF_FILE = sys.argv[sys.argv.index("--gguf-file") + 1]
 GGUF_LOCAL = sys.argv[sys.argv.index("--gguf-local") + 1] if "--gguf-local" in sys.argv else None  # freshly converted
@@ -74,7 +83,12 @@ IMAGES = _prof["images"]
 # text edges, which alone moves later stages).
 STRICT_STAGES = _prof["strict"]
 MAX_NEW = 64
-res = {"images": {}, "errors": []}
+FINE_STAGES = "--fine-stages" in sys.argv
+res = {"model": MODEL, "model_revision": MODEL_REV, "gguf_repo": GGUF_REPO, "gguf_file": GGUF_FILE,
+       "gguf_revision": GGUF_REV, "prompt": PROMPT, "max_new_tokens": MAX_NEW,
+       "transformers": importlib.metadata.version("transformers"),
+       "torch": importlib.metadata.version("torch"),
+       "images": {}, "errors": [], "fine_stages": FINE_STAGES}
 
 
 def save():
@@ -120,8 +134,26 @@ def dump_reference(model, proc, img_path, out_gguf):
         lambda m, a, o: cap.__setitem__("vis_patch_embed_nopos", arr(o))))
     hooks.append(vis.blocks[0].register_forward_pre_hook(
         lambda m, a, k: cap.__setitem__("vis_patch_embed", arr(first_arg(a, k))), with_kwargs=True))
+    def hook_out(name):
+        return lambda m, a, o: cap.__setitem__(name, arr(o)) if name not in cap else None
+
+    def hook_pre_in(name):
+        return lambda m, a: cap.__setitem__(name, arr(a[0])) if name not in cap and a else None
+
     for i, blk in enumerate(vis.blocks):
         hooks.append(blk.register_forward_hook(lambda m, a, o, i=i: cap.__setitem__(f"vis_layer_{i}", arr(o))))
+        if FINE_STAGES:
+            prefix = f"vis_layer_{i}."
+            for attr, suffix in (("norm1", "norm1"), ("attn", "attn"), ("norm2", "norm2"), ("mlp", "mlp")):
+                sub = getattr(blk, attr, None)
+                if sub is None:
+                    raise RuntimeError(f"Qwen3-VL vision block missing {attr}")
+                hooks.append(sub.register_forward_hook(hook_out(prefix + suffix)))
+            qkv = getattr(getattr(blk, "attn", None), "qkv", None)
+            if qkv is None:
+                raise RuntimeError("Qwen3-VL vision attention missing qkv")
+            hooks.append(qkv.register_forward_hook(hook_out(prefix + "qkv")))
+            hooks.append(blk.norm2.register_forward_pre_hook(hook_pre_in(prefix + "post_attn")))
     hooks.append(txt.layers[0].register_forward_pre_hook(
         lambda m, a, k: cap.__setitem__("llm_embed", arr(first_arg(a, k))), with_kwargs=True))
     n_ds = len(getattr(vis, "deepstack_visual_indexes", [5, 11, 17]))
@@ -130,6 +162,21 @@ def dump_reference(model, proc, img_path, out_gguf):
         if 1 <= i <= n_ds:  # input of layer i = output of layer i-1 after its deepstack add
             hooks.append(lyr.register_forward_pre_hook(
                 lambda m, a, k, i=i: cap.__setitem__(f"llm_post_ds_{i - 1}", arr(first_arg(a, k))), with_kwargs=True))
+        if FINE_STAGES:
+            prefix = f"llm_layer_{i}."
+            for attr, suffix in (("input_layernorm", "attn_norm"), ("self_attn", "attn"),
+                                  ("post_attention_layernorm", "ffn_norm"), ("mlp", "ffn")):
+                sub = getattr(lyr, attr, None)
+                if sub is None:
+                    raise RuntimeError(f"Qwen3-VL decoder layer missing {attr}")
+                hooks.append(sub.register_forward_hook(hook_out(prefix + suffix)))
+            hooks.append(lyr.post_attention_layernorm.register_forward_pre_hook(
+                hook_pre_in(prefix + "post_attn")))
+            for attr, suffix in (("gate_proj", "ffn_gate"), ("up_proj", "ffn_up")):
+                sub = getattr(lyr.mlp, attr, None)
+                if sub is None:
+                    raise RuntimeError(f"Qwen3-VL MLP missing {attr}")
+                hooks.append(sub.register_forward_hook(hook_out(prefix + suffix)))
     hooks.append(txt.norm.register_forward_hook(lambda m, a, o: cap.__setitem__("llm_final_norm", arr(o))))
     # The mRoPE ids the text model actually receives (get_rope_index's
     # signature differs between transformers versions; this does not).
@@ -137,7 +184,9 @@ def dump_reference(model, proc, img_path, out_gguf):
     hooks.append(txt.register_forward_pre_hook(
         lambda m, a, k: pos_cap.__setitem__("p", k.get("position_ids")), with_kwargs=True))
     with torch.no_grad():
-        model(**inputs)
+        model_output = model(**inputs)
+    if getattr(model_output, "logits", None) is not None:
+        cap["llm_logits_last"] = model_output.logits[0, -1].detach().float().cpu().numpy().copy()
     for h in hooks:
         h.remove()
     pos = pos_cap.get("p")
@@ -151,6 +200,8 @@ def dump_reference(model, proc, img_path, out_gguf):
 
     w = gguf.GGUFWriter(str(out_gguf), "qwen3vl_ref")
     w.add_string("general.name", "qwen3vl_reference_transformers")
+    if FINE_STAGES:
+        w.add_string("qwen3vl.fine_stages", "1")
     for name, a in cap.items():
         w.add_tensor(name, np.ascontiguousarray(a, dtype=np.float32), raw_dtype=gguf.GGMLQuantizationType.F32)
     w.write_header_to_file()
@@ -167,6 +218,8 @@ def run_cpp(exe, gguf_path, img, ref, patches_out, dump_dir):
     dump_dir.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, CRISPEMBED_QWEN2VL_REF=str(ref), CRISPEMBED_DUMP_PATCHES=str(patches_out),
                CRISPEMBED_DIFF_DUMP_DIR=str(dump_dir))
+    if FINE_STAGES:
+        env["CRISPEMBED_QWEN2VL_FINE_STAGES"] = "1"
     r = subprocess.run([str(exe), "-m", str(gguf_path), "--ocr", str(img), "--ocr-max-tokens", "4",
                         "-t", str(os.cpu_count() or 4)], capture_output=True, text=True, env=env, timeout=3600)
     stages = {}
@@ -254,9 +307,18 @@ try:
     log("building crispembed-cli")
     exe = build_cpp()
     log(f"built {exe}")
-    gg = GGUF_LOCAL or hf_hub_download(GGUF_REPO, GGUF_FILE)
-    model = Qwen3VLForConditionalGeneration.from_pretrained(MODEL, torch_dtype=torch.float32).eval()
-    proc = AutoProcessor.from_pretrained(MODEL)
+    gg = GGUF_LOCAL or hf_hub_download(GGUF_REPO, GGUF_FILE, revision=GGUF_REV)
+    h = hashlib.sha256()
+    with open(gg, "rb") as stream:
+        for block in iter(lambda: stream.read(8 << 20), b""):
+            h.update(block)
+    res["gguf_path"] = str(gg)
+    res["gguf_bytes"] = Path(gg).stat().st_size
+    res["gguf_sha256"] = h.hexdigest()
+    log(f"GGUF {res['gguf_bytes']} bytes sha256={res['gguf_sha256']}")
+    model = Qwen3VLForConditionalGeneration.from_pretrained(
+        MODEL, revision=MODEL_REV, torch_dtype=torch.float32).eval()
+    proc = AutoProcessor.from_pretrained(MODEL, revision=MODEL_REV)
     for name, img in IMAGES.items():
         log(f"reference: {name}")
         ref = SCR / f"ref_{name}.gguf"

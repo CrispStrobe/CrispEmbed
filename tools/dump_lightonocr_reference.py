@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
-"""Dump LightOnOCR-2-1B per-layer activations for crispembed-diff parity testing.
+"""Legacy partial LightOnOCR-2-1B vision activation dumper.
+
+WARNING: this is not a complete original-model stage-diff harness. It
+reimplements a small vision-only forward pass manually and defaults to two
+vision layers (``--max-vis-layers 2``); it does not instantiate the pinned
+Transformers model/processor, capture decoder/attention/FFN/norm/KV states or
+write logits. No committed original-vs-native LightOnOCR-2 crispembed-diff
+receipt uses it. For new parity work, use real Transformers hooks on a pinned
+checkpoint/processor and a separate observer-only native trace (see the
+LightOnOCR-3-1B reference pattern in ``tools/dump_lightonocr3_reference.py``).
 
 Loads weights via safetensors (no full model load — fits 8GB RAM).
-Runs vision encoder manually layer by layer, dumps intermediates.
+Runs a manual vision encoder layer by layer and dumps intermediates.
 
 Usage:
     PYTHONNOUSERSITE=1 python3 tools/dump_lightonocr_reference.py \

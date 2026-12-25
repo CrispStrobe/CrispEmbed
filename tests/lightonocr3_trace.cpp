@@ -34,7 +34,7 @@ static int crispembed_test_main(int argc, char ** argv) {
     }
     size_t parsed = 0;
     const int cap = std::stoi(argv[4], &parsed);
-    if (parsed != std::string(argv[4]).size() || cap <= 0 || cap > 256) return 2;
+    if (parsed != std::string(argv[4]).size() || cap <= 0) return 2;
     const std::string arm = argc < 7 ? "observe" : argv[6];
     if (arm != "observe" && arm != "plain") return 2;
     capture c{ argv[3] };
@@ -51,10 +51,14 @@ static int crispembed_test_main(int argc, char ** argv) {
     }
     auto * ctx = lightonocr_init(argv[1], 4);
     if (!ctx) return 1;
-    if (!lightonocr_test_is_profile3(ctx)) {
+    // Separate observer build supports both the legacy LightOnOCR-2 profile and
+    // the pinned LightOnOCR-3-1B candidate; profile3 keeps its historical 256 cap.
+    const bool profile3 = lightonocr_test_is_profile3(ctx);
+    if (cap > (profile3 ? 256 : 2048)) {
         lightonocr_free(ctx);
         return 2;
     }
+    const char * profile = profile3 ? "lightonocr3-1b" : "lightonocr2-1b";
     if (arm == "observe") lightonocr_test_set_observer(ctx, observe, &c);
     if (!forced.empty()) lightonocr_test_force_tokens(ctx, forced.data(), forced.size());
     lightonocr_set_max_tokens(ctx, cap);
@@ -76,7 +80,7 @@ static int crispembed_test_main(int argc, char ** argv) {
     decoded.close();
     std::ofstream(c.path / "seconds.txt") << seconds << '\n';
     std::ofstream receipt(c.path / "trace.json");
-    receipt << "{\"schema_version\":2,\"profile\":\"lightonocr3-1b\",\"image_sha256\":\"" << image_sha
+    receipt << "{\"schema_version\":2,\"profile\":\"" << profile << "\",\"image_sha256\":\"" << image_sha
             << "\",\"mode\":\"" << (core_env::on("CRISPEMBED_LIGHTONOCR3_GROUNDING") ? "grounding" : "transcription")
             << "\",\"observed\":" << (arm == "observe" ? "true" : "false")
             << ",\"model_bytes\":" << std::filesystem::file_size(argv[1]) << ",\"max_new_tokens\":" << cap
