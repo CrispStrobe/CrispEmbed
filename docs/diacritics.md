@@ -135,6 +135,29 @@ tuning, and these works were run once.
 Stoicheia was not measured. With 405M weights it would have to be much better to be
 worth its size.
 
+**Rules instead of a model.** [Crisp Diacritics](https://github.com/CrispStrobe/crisp-diacritics)
+0.2.0 marks texts with the substitution rules of fonts, learnt from the same kind of
+texts. It needs no model and is far faster. Same scoring, 25 December 2026:
+
+| Text | Words | Rules | Model |
+|---|---:|---:|---:|
+| CATT benchmark (Arabic news) | 11,236 | 74.6 % | 88.9 % (Ichkil) |
+| WikiNews (Arabic) | 17,001 | 78.9 % | 88.2 % (Ichkil) |
+| Fadel test, first 600 lines (classical Arabic) | 29,205 | 78.1 % | 96.3 % (Ichkil) |
+| Dicta test texts (modern Hebrew) | 6,123 | 76.9 % | 91.3 % (Nakdimon) |
+| Nakdimon test texts (modern Hebrew) | 20,816 | 83.7 % | 90.5 % (Nakdimon) |
+| Mishnah | 14,085 | 79.2 % | 80.7 % (older-hebrew-points) |
+| Euripides (tlg015) and Xenophon (tlg008) | 15,604 | 92.4 % | 92.2 % (ancient-greek-accents) |
+
+Both Greek works are held out from both. The rules contain the whole Bible, so that it
+is no test of them, and they may have seen parts of the Mishnah. In the Qur'an 111 lines
+of theirs could not be compared.
+
+Rules and model err in different words. In 9,029 words of the Mishnah they agree on
+74.5 %, and 94.5 % of those are right; one of the two is right in 90.2 % of all words. In
+9,005 words of the Greek works they agree on 88.8 %, 95.8 % of those are right, and one of
+the two is right in 94.8 %. Where they disagree, a reader should look.
+
 ## Corrections to the first proposal
 
 | Proposal | Finding |
