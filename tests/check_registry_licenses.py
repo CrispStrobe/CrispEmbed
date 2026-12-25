@@ -197,7 +197,8 @@ _MAX_WAIT = 600.0
 
 
 def is_transient(status: str) -> bool:
-    return status.startswith(_TRANSIENT)
+    # A base_model that is a description and no repository name stays invalid.
+    return status.startswith(_TRANSIENT) and status != "ERROR_HFValidationError"
 
 
 def fetch_hf_license(api, repo_id: str, revision: Optional[str] = None) -> Tuple[str, str]:

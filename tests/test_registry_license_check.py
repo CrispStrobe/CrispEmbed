@@ -59,6 +59,11 @@ class ExitCode(unittest.TestCase):
 
 
 class Requests(unittest.TestCase):
+    def test_only_passing_failures_are_repeated(self):
+        for status, again in (("HTTP_429", True), ("HTTP_503", True), ("ERROR_ReadTimeout", True),
+                              ("ERROR_HFValidationError", False), ("NOT_FOUND", False), ("OK", False)):
+            self.assertEqual(check.is_transient(status), again, status)
+
     def test_one_question_per_repository_and_again_after_a_refusal(self):
         answers = [("", "HTTP_429"), ("mit", "OK")]
         with mock.patch.object(check, "_ask_hf_license", side_effect=answers) as ask, \
