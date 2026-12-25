@@ -19,6 +19,19 @@
   - Real `small-models-for-glam/kraken-ppocrv6-tiny` (1,623 classes, `H=96`, 1.7 MiB F16 / 2.6 MiB F32): F32 `logits_cos=1.000000`, `max_abs=5.579e-5`; F16 `logits_cos=0.999962`.
   - Real `small-models-for-glam/kraken-ppocrv6-small` (1,623 classes, `H=96`, 7.2 MiB F16 / 12.2 MiB F32): F32 `logits_cos=1.000000`, F16 `logits_cos=0.999999`.
   - Both real F16 GGUFs decode a rendered Latin line (`In principio erat uerbum`) verbatim in scalar and batch modes (`parity=PASS`).
+- **HTR-03 (`kraken-blla-base`, Apache-2.0):** Added zero-dependency CoreML-to-GGUF
+  converter `models/convert-kraken-blla-to-gguf.py` (`blla.mlmodel` → GGUF
+  `arch="kraken_blla"`, 50 tensors, 17 VGSL layers, 2.42 MiB F16 / 4.81 MiB F32),
+  native runtime `src/kraken_blla.{h,cpp}` (`5×Conv+ReLU+GroupNorm(32)` + separable
+  horizontal/vertical `BiLSTM(32)` + `1×1` sigmoid head + separator-aware baseline &
+  region vectorization, RDP simplification, bounding-band polygon synthesis, and
+  column-aware reading order), public C ABI (`crispembed_blla_{init,free,segment,heatmap,last_error}`),
+  and gates `CRISPEMBED_KRAKEN_BLLA=0` / `CRISPEMBED_BLLA_MAX_HEIGHT`.
+- **Parity & pipeline evidence (`tests/test_kraken_blla.cpp`, `tests/test_kraken_blla_parity.py`):**
+  - Model-free C++ unit tests pass (3 regions, 7 reading-ordered lines across two columns + marginalia, separator-split bridged line, blank page).
+  - Synthetic BLLA F32 heatmap parity: `cos=1.0000000`, `max_abs=8.941e-8`.
+  - Real `small-models-for-glam/kraken-blla-base` (`blla.mlmodel`) heatmap parity: F32 `cos=1.0000000`, `max_abs=8.345e-7`; F16 `cos=0.9999937`, `max_abs=1.034e-3`.
+  - End-to-end native smoke test on a rendered two-column Latin folio (`1200×900`): `blla-f16.gguf` segmented all 6 lines in column reading order (`col=0` lines 0–2, `col=1` lines 3–5, 3.08 s on 4 CPU threads) and `kraken-ppocrv6-small` F16 transcribed all 6 lines.
 
 ## Faster CPU encoders, unknown characters, entity offsets — 24 December 2026
 

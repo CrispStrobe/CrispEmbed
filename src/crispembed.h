@@ -1280,6 +1280,31 @@ CRISPEMBED_API const crispembed_text_det_result * crispembed_text_det(void * ctx
 CRISPEMBED_API const float * crispembed_text_det_heatmap(void * ctx, int * out_h, int * out_w);
 
 // ---------------------------------------------------------------------------
+// Kraken BLLA — Baseline & Region Layout Analysis for historical manuscripts
+// (small-models-for-glam/kraken-blla-base, Apache-2.0, GGUF arch="kraken_blla").
+// Disabled cleanly if CRISPEMBED_KRAKEN_BLLA=0.
+// ---------------------------------------------------------------------------
+
+typedef struct crispembed_blla_context crispembed_blla_context;
+
+CRISPEMBED_API crispembed_blla_context * crispembed_blla_init(const char * model_path, int n_threads);
+CRISPEMBED_API void crispembed_blla_free(crispembed_blla_context * ctx);
+
+/// Segment an RGB, RGBA, or grayscale uint8 page image into regions and
+/// reading-ordered baseline/boundary polygons. Returns an owned JSON string
+/// (valid until the next call or crispembed_blla_free), or NULL on error.
+/// Pass <= 0 for baseline_threshold or region_threshold to use defaults (0.30 / 0.50).
+CRISPEMBED_API const char * crispembed_blla_segment(crispembed_blla_context * ctx, const uint8_t * pixels, int width,
+                                                    int height, int channels, float baseline_threshold,
+                                                    float region_threshold);
+
+/// Get the raw [out_c, out_h, out_w] float32 sigmoid heatmap from the last segment call.
+CRISPEMBED_API const float * crispembed_blla_heatmap(const crispembed_blla_context * ctx, int * out_c, int * out_h,
+                                                     int * out_w);
+
+CRISPEMBED_API const char * crispembed_blla_last_error(const crispembed_blla_context * ctx);
+
+// ---------------------------------------------------------------------------
 // Named Entity Recognition — GLiNER zero-shot NER.
 // Detects arbitrary entity types specified at inference time.
 // Currently supports GLiNER-LFM (LFM2.5 bidirectional backbone).
