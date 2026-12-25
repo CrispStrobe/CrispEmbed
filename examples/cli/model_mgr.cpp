@@ -2480,6 +2480,36 @@ static const ModelEntry k_registry[] = {
       "ancient-greek-accents-q8_0.gguf",
       "Accents and breathings for Ancient Greek, every grave as an acute (--diacritize)", "12 MB", "cc-by-sa-4.0",
       "https://huggingface.co/cstr/ancient-greek-accents-GGUF" },
+    { "awesome-align-co", "awesome-align-co-q8_0.gguf",
+      "https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/"
+      "awesome-align-co-q8_0.gguf",
+      "awesome-align: word alignment of German, French, Romanian and Chinese with English (--align)", "160 MB",
+      "bsd-3-clause", "https://huggingface.co/aneuraz/awesome-align-with-co" },
+    { "awesome-align-co-q4_k", "awesome-align-co-q4_k.gguf",
+      "https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/"
+      "awesome-align-co-q4_k.gguf",
+      "awesome-align: word alignment of German, French, Romanian and Chinese with English, Q4_K (--align)", "132 MB",
+      "bsd-3-clause", "https://huggingface.co/aneuraz/awesome-align-with-co" },
+    { "philberta-word-alignment", "philberta-word-alignment-q8_0.gguf",
+      "https://huggingface.co/cstr/philberta-word-alignment-GGUF/resolve/26539443cd8dd5b0129656a319282e1a05446668/"
+      "philberta-word-alignment-q8_0.gguf",
+      "PhilBerta: word alignment of Ancient Greek with English and Latin (--align)", "116 MB", "apache-2.0",
+      "https://huggingface.co/glaux-nlp/PhilBerta-WordAlignment" },
+    { "philberta-word-alignment-q4_k", "philberta-word-alignment-q4_k.gguf",
+      "https://huggingface.co/cstr/philberta-word-alignment-GGUF/resolve/26539443cd8dd5b0129656a319282e1a05446668/"
+      "philberta-word-alignment-q4_k.gguf",
+      "PhilBerta: word alignment of Ancient Greek with English and Latin, Q4_K (--align)", "87 MB", "apache-2.0",
+      "https://huggingface.co/glaux-nlp/PhilBerta-WordAlignment" },
+    { "ugarit-grc-alignment", "ugarit-grc-alignment-q8_0.gguf",
+      "https://huggingface.co/cstr/ugarit-grc-alignment-GGUF/resolve/e864213737ddabf964d75f20ede080ee8ef9ee5b/"
+      "ugarit-grc-alignment-q8_0.gguf",
+      "Ugarit: word alignment of Ancient Greek with many languages (--align)", "272 MB", "cc-by-4.0",
+      "https://huggingface.co/UGARIT/grc-alignment" },
+    { "ugarit-grc-alignment-q4_k", "ugarit-grc-alignment-q4_k.gguf",
+      "https://huggingface.co/cstr/ugarit-grc-alignment-GGUF/resolve/e864213737ddabf964d75f20ede080ee8ef9ee5b/"
+      "ugarit-grc-alignment-q4_k.gguf",
+      "Ugarit: word alignment of Ancient Greek with many languages, Q4_K (--align)", "242 MB", "cc-by-4.0",
+      "https://huggingface.co/UGARIT/grc-alignment" },
 
     { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr }
 };

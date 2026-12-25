@@ -19,13 +19,19 @@ crispembed -m awesome-align-co-q8_0.gguf \
 
 ## Getting a model
 
-Converted files are on Hugging Face:
+Converted files are on Hugging Face, and `-m` takes their names. Each name is the
+Q8_0 file; add `-q4_k` for the smaller one:
 
-| Repository | For |
-|---|---|
-| [cstr/awesome-align-co-GGUF](https://huggingface.co/cstr/awesome-align-co-GGUF) | German, French, Romanian and Chinese with English |
-| [cstr/philberta-word-alignment-GGUF](https://huggingface.co/cstr/philberta-word-alignment-GGUF) | Ancient Greek with English and Latin |
-| [cstr/ugarit-grc-alignment-GGUF](https://huggingface.co/cstr/ugarit-grc-alignment-GGUF) | Ancient Greek with many languages |
+```bash
+crispembed -m awesome-align-co --auto-download \
+  --align "Das ist ein gutes Haus . ||| This is a good house ."
+```
+
+| Name | Repository | For |
+|---|---|---|
+| `awesome-align-co` | [cstr/awesome-align-co-GGUF](https://huggingface.co/cstr/awesome-align-co-GGUF) | German, French, Romanian and Chinese with English |
+| `philberta-word-alignment` | [cstr/philberta-word-alignment-GGUF](https://huggingface.co/cstr/philberta-word-alignment-GGUF) | Ancient Greek with English and Latin |
+| `ugarit-grc-alignment` | [cstr/ugarit-grc-alignment-GGUF](https://huggingface.co/cstr/ugarit-grc-alignment-GGUF) | Ancient Greek with many languages |
 
 To convert one yourself:
 
@@ -232,7 +238,22 @@ Time per sentence pair, 30 words on average, both sides, four threads on a
 On x86-64 the quantized files have become faster since: Q8_0 takes 0.3 to 0.4 of the
 time on a CPU with AVX-512 ([measurements](../PERFORMANCE.md)).
 
-Only CPU was tested. German-English was not scored: its gold set is not in the
+The table is for a CPU. On Apple's GPU the error rate is the same:
+
+| | Error rate, CPU | Error rate, Metal | Links that differ |
+|---|---|---|---|
+| Q8_0, French-English | 4.03 | 4.01 | 0.15 % |
+| Q8_0, Chinese-English | 13.27 | 13.26 | 0.39 % |
+| Q4_K, French-English | 4.17 | 4.16 | 0.68 % |
+| Q4_K, Chinese-English | 13.21 | 13.29 | 1.12 % |
+
+The links differ because the CPU rounds activations to 8 bits for quantized weights
+and the GPU does not. On a CPU alone, unpacking the Q4_K weights to F32 changes as
+many (0.79 and 1.06 %). Metal took 4 to 8 times as long as the CPU there, but that was
+a [virtual machine of GitHub](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51756483070),
+so measure on your own Mac before you choose. CUDA and Vulkan were not tested.
+
+German-English was not scored: its gold set is not in the
 awesome-align repository.
 
 ## Checking against the originals

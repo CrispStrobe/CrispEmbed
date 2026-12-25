@@ -6,6 +6,10 @@
 
 Fails if the GPU was not used, if more than --max-changed percent of the links
 differ, or if the alignment error rate moves by more than --max-aer.
+
+For quantized weights the CPU also rounds the activations to 8 bits and a GPU does
+not. That alone changes 0.2 to 0.4 % of the links with Q8_0 and 0.8 to 1.1 % with
+Q4_K, measured on one CPU with the weights unpacked to F32, so allow Q4_K more.
 """
 
 import argparse

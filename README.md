@@ -133,7 +133,7 @@ Three details matter when choosing a model.
 | **OCR** | 15+ engines, image → text/LaTeX/notation | Printed pages, scene text, formulas, music scores, document VLMs and 12-language Tesseract-LSTM |
 | **Document AI** | Understand page structure | RT-DETRv2 layout (17 classes), Surya text detection, LiLT layout-aware KIE, hOCR/ALTO/searchable-PDF output; [native Marker-style PDF/image conversion](docs/marker.md) to Markdown/HTML/JSON/chunks (experimental, opt-in, TeleOCR backend); [splitting a scanned stack into documents](docs/doc-split.md) |
 | **NER / KIE / LID** | Extract structured info | Zero-shot (GLiNER) + fixed-label (BERT/XLM-R) NER, receipt/form KIE, CLD3/GlotLID language ID |
-| **Word alignment** | Link the words of a sentence to its translation | awesome-align and SimAlign on mBERT / XLM-R; [guide](docs/word-alignment.md). No converted model published yet |
+| **Word alignment** | Link the words of a sentence to its translation | awesome-align and SimAlign on mBERT / XLM-R; [guide](docs/word-alignment.md). `awesome-align-co`, `philberta-word-alignment`, `ugarit-grc-alignment` |
 | **Vision & face** | Cross-modal + biometrics | CLIP/SigLIP text-image search, YuNet/SCRFD detect, ArcFace/SFace/AuraFace recognize |
 | **Preprocessing** | Clean & upscale before OCR | Classical deskew/binarize/dewarp, NAFNet denoise, TPS dewarp, 8 super-resolution engines, PDF-DPI auto-tuning |
 | **Inpainting** (experimental) | Remove masked regions, e.g. burned-in subtitles | MI-GAN256/512, Moebius and PixelHacker (+ SDXL VAE), DBNet text masks, `--inpaint-stream` video mode; default-off |
@@ -480,11 +480,11 @@ Gate details: [environment variables](docs/environment-variables.md).
 
 ### Word alignment
 
-`crispembed --align "der Hund schläft ||| the dog sleeps"` or
+`crispembed -m awesome-align-co --align "der Hund schläft ||| the dog sleeps"` or
 `model.align_words(words_a, words_b)` links the words of two sentences with
-awesome-align, SimAlign, PhilBerta-WordAlignment or Ugarit's Greek model. Convert them as
-described in [word alignment](docs/word-alignment.md); on CPU they give the links of
-the original PyTorch models.
+awesome-align, SimAlign, PhilBerta-WordAlignment or Ugarit's Greek model. Names and
+conversion are described in [word alignment](docs/word-alignment.md); on CPU they give
+the links of the original PyTorch models.
 
 ### Sparse, ColBERT & reranking (BGE-M3)
 
@@ -614,10 +614,15 @@ accuracy on a new collection.
   The Q8_0 alias `minicpm-ocr-q8` needs `CRISPEMBED_QWEN35_QUANT=1`
   in addition to the two [engine settings](#quick-start).
   [MinerU2.5-Pro](docs/mineru25-pro.md) matched the original on eight
-  inputs. Evaluate layout, merged cells and reading order on your documents.
+  inputs. Run full pages with `--ocr-pipeline --ocr-engine mineru25-pro`:
+  the six pages then averaged [0.85% CER, 2.68% at worst](tests/results/vlm-followup-20261220.json),
+  with a limit of 2,048 tokens.
+  Evaluate layout, merged cells and reading order on your documents.
 - **Long forms.** LightOnOCR-2 stopped at the token limit. An earlier
   4,096-token run scored 2.85% on the form. Check the end of the output
-  for missing rows. [Unlimited-OCR-2](docs/unlimited-ocr2-inference-spec.md)
+  for missing rows. On degraded scans try `CRISPEMBED_LIGHTONOCR2_HF_PARITY=1`,
+  which prepares the image as the original does: F16 fell
+  [from 16.29% to 4.33% CER](docs/vlm-gap-closure-20261220.md) on the one page tested. [Unlimited-OCR-2](docs/unlimited-ocr2-inference-spec.md)
   also had severe errors on three receipts.
 - **Other VLMs.** On the [earlier six-page comparison](tests/results/ocr-shared-page-panel-20261217.json),
   Qwen3-VL-2B Q4_K averaged 3.37% CER and [InternVL2-1B Q8_0](tests/results/vlm-runtime-defaults-20261217.json) averaged
