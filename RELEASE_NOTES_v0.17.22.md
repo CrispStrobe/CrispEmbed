@@ -12,8 +12,8 @@ PRs #276-#349.
   load until their licence is accepted, like GOT-OCR2, LFM2-VL, TeleOCR, OXR and Jina OCR
   already did. Accept with `crispembed_accept_model_license(tag)` or
   `CRISPEMBED_ACCEPT_CC_BY_NC_LICENSE=1`. `--accept-license` covers the download only.
-  Restricted embedders, rerankers and GLiNER models only print a warning in this release;
-  `CRISPEMBED_ENFORCE_LICENSE_GATE=1` refuses them already.
+  Restricted embedders, rerankers and GLiNER models, `hmer-hw`, `bttr-hw` and `surya-det` only
+  print a warning in this release; `CRISPEMBED_ENFORCE_LICENSE_GATE=1` refuses them already.
 - **Compute stored MPNet vectors again.** Every MPNet embedding was wrong in v0.17.21 and
   before, short texts most (see "Embeddings and entities" below). The model files are right and
   need no new download.
@@ -24,6 +24,10 @@ PRs #276-#349.
 - **Rust.** `deskew_consensus` is now a `DeskewConsensus` value (`true.into()` works), and
   `OcrStageSpec` and `OcrCleanupSpec` have new fields. End struct literals with
   `..Default::default()`.
+- **Three more models ask for consent before the download.** `hmer-hw` and `bttr-hw` were listed as
+  MIT, but their weights are CC BY-NC-SA 3.0: pass `--accept-license cc-by-nc-sa-3.0`. `surya-det`
+  may not be used by companies above USD 5 million in revenue or funding, nor for products that
+  compete with Datalab's: `--accept-license openrail-m`.
 - The C API only gained functions and constants.
 
 ## New: split a page stack into documents
@@ -46,13 +50,15 @@ C API, Python, Rust and Dart. The option `window` keeps long paragraphs right. L
 original Python code on 1,726 of 1,727 sentence pairs with awesome-align and on all 1,265 with
 SimAlign. See [the guide](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/word-alignment.md).
 
-## New: vowel points for Hebrew and Arabic
+## New: vowel points and accents for Hebrew, Arabic and Ancient Greek
 
-`--diacritize` adds vowel points and accents to Hebrew and Arabic text
+`--diacritize` adds vowel points and accents to Hebrew, Arabic and Ancient Greek text
 ([#347](https://github.com/CrispStrobe/CrispEmbed/pull/347)), also from C, Python, Rust and Dart. It
 runs Nakdimon 2.0.0 and Ichkil 0.3.0 with the same labels as the originals on 117,907 characters.
-Letters never change, and marks that are there stay. No model file is published yet; you convert
-one yourself. See [the assessment](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/diacritics.md).
+Two models of our own are for the Hebrew of the Bible and the Mishnah, and for Ancient Greek, where
+every grave is written as an acute. `--diacritize nakdimon`, `ichkil`, `older-hebrew-points` and
+`ancient-greek-accents` download the models. Letters never change, and marks that are there stay.
+See [the assessment](https://github.com/CrispStrobe/CrispEmbed/blob/v0.17.22/docs/diacritics.md).
 
 ## Embeddings and entities
 

@@ -5821,6 +5821,7 @@ extern "C" float crispembed_math_ocr_mean_confidence(const void * ctx) {
 
 // Also expose individual APIs for direct use
 extern "C" void * crispembed_hmer_ocr_init(const char * p, int t) {
+    core_license::take_last_refusal(); // report only this load's refusal
     return hmer_ocr_init(p, ce_resolve_threads(t));
 }
 extern "C" void crispembed_hmer_ocr_free(void * c) {
@@ -5834,6 +5835,7 @@ extern "C" const char * crispembed_hmer_ocr_recognize_gray(void * c, const float
 }
 
 extern "C" void * crispembed_bttr_ocr_init(const char * p, int t) {
+    core_license::take_last_refusal(); // report only this load's refusal
     return bttr_ocr_init(p, ce_resolve_threads(t));
 }
 extern "C" void crispembed_bttr_ocr_free(void * c) {
@@ -6838,6 +6840,7 @@ struct surya_det_wrapper {
 };
 
 extern "C" void * crispembed_text_det_init(const char * model_path, int n_threads) {
+    core_license::take_last_refusal(); // report only this load's refusal
     n_threads = ce_resolve_threads(n_threads);
     auto * w = new surya_det_wrapper();
     w->ctx = surya_det_init(model_path, n_threads);

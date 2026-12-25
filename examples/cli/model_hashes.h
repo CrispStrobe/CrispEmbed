@@ -758,6 +758,14 @@ static const ModelHash k_model_hashes[] = {
       "293567af52fc74d7ade7d088e274c16dafd1dc8de2636765c802a87dfe3c0480" },
     { "https://huggingface.co/cstr/transcoda-omr-GGUF/resolve/main/transcoda-q8_0.gguf",
       "a6a977676339a7add577aa95089c2d30fb912b185ef117b068fe826e91a8a283" },
+    { "https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf",
+      "1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef" },
+    { "https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",
+      "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd" },
+    { "https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/f44e8a5d7c8bd292678ea368f148bf9b946cb379/older-hebrew-points-q8_0.gguf",
+      "d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b" },
+    { "https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/9a29d948430c5230a50f5dfeb956c0ff7f11bdea/ancient-greek-accents-q8_0.gguf",
+      "35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad" },
     { nullptr, nullptr },
 };
 // clang-format on

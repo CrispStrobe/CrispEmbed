@@ -28,7 +28,9 @@ bool parse(int argc, char ** argv, int & i, options & opts) {
 }
 
 void print_help(std::FILE * out) {
-    fprintf(out, "  --diacritize M   add vowel points to TEXT, -f FILE or standard input (Hebrew, Arabic; M = a file)\n"
+    fprintf(out, "  --diacritize M   add vowel points to TEXT, -f FILE or standard input (M = a file or\n"
+                 "                   nakdimon: modern Hebrew, older-hebrew-points: Bible and Mishnah,\n"
+                 "                   ichkil: Arabic, ancient-greek-accents)\n"
                  "       --skip-marked-words  leave words alone that already have some\n"
                  "       --json          also every letter with its probability\n");
 }

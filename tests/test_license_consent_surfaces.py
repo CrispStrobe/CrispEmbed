@@ -115,6 +115,14 @@ for engine, tag in (
     ("examples/cli/main.cpp", '"qwen-research"'),
 ):
     require(engine, ["core_license::require_load(" + tag])
+# These loaded without a word before, so for one release they warn.
+for engine, tag in (
+    ("src/hmer_ocr.cpp", '"cc-by-nc-sa-3.0"'),
+    ("src/bttr_ocr.cpp", '"cc-by-nc-sa-3.0"'),
+    ("src/surya_det.cpp", '"openrail-m"'),
+    ("examples/cli/model_mgr.cpp", "spdx.c_str()"),
+):
+    require(engine, ["core_license::warn_or_require_load(" + tag])
 require("crispembed-sys/src/lib.rs", ["pub fn crispembed_accept_model_license("])
 require("crispembed/src/lib.rs", ["pub fn accept_model_license(", "pub fn model_license_load_accepted("])
 require("python/crispembed/_binding.py", ["def accept_model_license(", "crispembed_accept_model_license"])

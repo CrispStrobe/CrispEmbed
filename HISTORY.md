@@ -49,6 +49,52 @@
     - Real `ENC-PSL/Medusa0.2Line-4B` F16 GGUF (723 tensors, `8.5 GiB` / `9,091,116,704` bytes): 0.00% CER on medieval Latin (`"In principio erat uerbum et uerbum erat apud deum."`, `mean_conf=0.9936`, `stop=1`, `36.9s` on 4 CPU threads) and Old French (`"Ci commence li liures de la uie des sains."`, `mean_conf=0.9763`, `stop=1`, `32.7s`).
     - Real `ENC-PSL/Medusa0.2Line-4B` sub-3 GB `Q4_K` GGUF (`2.6 GiB` / `2.728 GB`, `v.*=Q8_0`, decoder+embed=`Q4_K`, norms/convs/patch/pos preserved): **0.00% CER** exact match to F16 on both lines (`mean_conf=0.9752`, `12.0s` Latin; `mean_conf=0.9576`, `13.7s` Old French; 3× faster than F16).
 
+## 25 December 2026 — licences of the registry compared with their sources
+
+- `hmer-hw` and `bttr-hw` were listed as MIT, but their weights are CC BY-NC-SA 3.0 (trained on
+  CROHME). `surya-det` limits commercial use. All three were downloaded without consent and now
+  ask for it.
+- `hat-sr-x4` is Apache-2.0, not MIT; SmolDocling is CDLA-Permissive-2.0; `xlmr-ner-hrl` is
+  AFL-3.0 (the entry said `other*`).
+- PixelHacker and Moebius stay MIT: the files were converted from revisions under MIT. On 10
+  December the authors put later copies of the same files under the HUSTVL License 1.0. It also
+  allows conversion and commercial use, if the licence is passed on and closed products name the
+  model and its address. The entries now link the revision that was converted.
+- `tests/check_registry_licenses.py` had stopped at Hugging Face's request limit after about 300 of
+  417 entries and still passed, which hid all this. It now asks once per repository, waits and
+  repeats, and fails if more than 5 % stay unanswered. It also fails if a restricted model
+  downloads without consent, or upstream changes a licence after the converted revision.
+- `hmer-hw`, `bttr-hw` and `surya-det` now also check consent when they load, whatever the file is
+  called (`core_license::warn_or_require_load`). They loaded without a word before, so this release
+  warns once, and `CRISPEMBED_ENFORCE_LICENSE_GATE=1` refuses, as for the restricted embedders.
+  `CRISPEMBED_ACCEPT_OPENRAIL_M_LICENSE` is new. Their C entry points no longer leave an older
+  refusal behind after a good load. `test-license-load-gate`: 115 checks pass.
+- `restormer-denoise` is MIT, not Apache-2.0.
+
+## 24 December 2026 — a model for Ancient Greek accents (DIA-05)
+
+`tools/diacritics/train/greek.py` trained 4.9M weights on Perseus without the
+authors for tuning and test. On 752,317 words by twelve unseen authors 92.7 % are
+right, against 90.4 and 91.4 % for lookups, and 96.9 % in CrispFolio together with
+its texts, against 84.8 % ([record](tests/results/diacritics/greek-model-20261224.json)).
+The comparison with Stoicheia was left out: this tagger already beats the lookup.
+
+It and the model for older Hebrew (DIA-06) were published on 25 December as
+[cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF) and
+[cstr/older-hebrew-points-GGUF](https://huggingface.co/cstr/older-hebrew-points-GGUF), read
+back with the right hashes, and entered in the registry with their commits.
+
+## 24 December 2026 — Nakdimon and Ichkil published for `--diacritize` (DIA-03)
+
+`diacritizer-publish.yml` converted Nakdimon 2.0.0 and Ichkil 0.3.0 from their pinned originals,
+found the files to be those that were measured, uploaded them to
+[cstr/nakdimon-GGUF](https://huggingface.co/cstr/nakdimon-GGUF) and
+[cstr/ichkil-GGUF](https://huggingface.co/cstr/ichkil-GGUF), and read them back
+([Nakdimon](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51652422421),
+[Ichkil](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51652426224)).
+`crispembed --diacritize nakdimon` takes the F16 file from the commit `0d2ec27d`,
+`ichkil` the Q8 file from `e34a516c`.
+
 ## Faster CPU encoders, unknown characters, entity offsets — 24 December 2026
 
 - **Faster Q8_0 and Q4_K encoders on x86-64 CPUs.** The matrices of the encoder layers

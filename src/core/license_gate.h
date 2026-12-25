@@ -79,6 +79,7 @@ inline const char * legacy_load_env(const char * spdx) {
         return "CRISPEMBED_ACCEPT_TONGYI_QIANWEN_LICENSE";
     if (std::strcmp(spdx, "lfm1.0") == 0) return "CRISPEMBED_ACCEPT_LFM_LICENSE";
     if (std::strcmp(spdx, "oxr") == 0) return "CRISPEMBED_ACCEPT_OXR_LICENSE";
+    if (std::strcmp(spdx, "openrail-m") == 0) return "CRISPEMBED_ACCEPT_OPENRAIL_M_LICENSE";
     return nullptr;
 }
 
@@ -159,6 +160,24 @@ inline bool require_load(const char * spdx, const char * what, const char * noti
     last_refusal_slot() = refusal_message(spdx, what, notice);
     std::fprintf(stderr, "error: %s\n", last_refusal_slot().c_str());
     return false;
+}
+
+// Gate for a loader that refused nothing before: an unacknowledged load warns
+// once per licence and process and goes on. CRISPEMBED_ENFORCE_LICENSE_GATE=1
+// refuses it already, as require_load() does.
+inline bool warn_or_require_load(const char * spdx, const char * what, const char * notice = nullptr) {
+    if (load_accepted(spdx)) return true;
+    if (core_env::on("CRISPEMBED_ENFORCE_LICENSE_GATE")) return require_load(spdx, what, notice);
+    static std::set<std::string> warned;
+    {
+        std::lock_guard<std::mutex> lock(accepted_mutex());
+        if (!warned.insert(spdx ? spdx : "").second) return true;
+    }
+    std::fprintf(stderr,
+                 "warning: %s. Loading continues in this release; a later release will refuse it, as "
+                 "CRISPEMBED_ENFORCE_LICENSE_GATE=1 does now.\n",
+                 refusal_message(spdx, what, notice).c_str());
+    return true;
 }
 
 } // namespace core_license

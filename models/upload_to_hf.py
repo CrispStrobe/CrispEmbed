@@ -873,6 +873,10 @@ MODELS = {
     },
     "Moebius-inpaint": {  # license lineage only; published by tools/ci-heavy/inpaint_gguf_publish.py
         "base_model": "hustvl/Moebius",
+        # Converted from this revision, under MIT. The authors adopted the HUSTVL License 1.0 on
+        # 2026-12-10 for later copies of the same files.
+        "base_model_revision": "cd01f47fb648219d3fa605806c5ce00b713faa5e",
+        "later_license_reviewed": "hustvl-license-1.0",
         "arch": "Moebius latent inpainting denoiser (ft_places2) + SDXL VAE",
         "dim": 0, "layers": 0, "params": "0.2B", "pooling": "n/a (inpainting)", "tokenizer": "n/a",
         "license": "mit",  # author HF card; the pinned README states Apache-2.0 (both records re-hosted, no dual licence)
@@ -883,6 +887,10 @@ MODELS = {
     },
     "PixelHacker": {  # license lineage only; published by tools/ci-heavy/inpaint_gguf_publish.py
         "base_model": "hustvl/PixelHacker",
+        # Converted from this revision, under MIT. The authors adopted the HUSTVL License 1.0 on
+        # 2026-12-10 for later copies of the same files.
+        "base_model_revision": "012fd343158936a265b8a0ee38a791a7a2841f45",
+        "later_license_reviewed": "hustvl-license-1.0",
         "arch": "PixelHacker latent inpainting denoiser (ft_places2, gated linear attention) + SDXL VAE",
         "dim": 0, "layers": 0, "params": "0.9B", "pooling": "n/a (inpainting)", "tokenizer": "n/a",
         "license": "mit",

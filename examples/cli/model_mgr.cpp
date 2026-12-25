@@ -1364,13 +1364,13 @@ static const ModelEntry k_registry[] = {
 
     { "hmer-hw", "hmer-hw-q4_k.gguf",
       "https://huggingface.co/cstr/hmer-handwritten-math-gguf/resolve/main/hmer-hw-q4_k.gguf",
-      "HMER handwritten math OCR (DenseNet-121+GRU, 112 tokens)", "5 MB", "mit",
-      "https://huggingface.co/cstr/hmer-handwritten-math-gguf" },
+      "HMER handwritten math OCR (DenseNet-121+GRU, 112 tokens; CROHME weights, non-commercial)", "5 MB",
+      "cc-by-nc-sa-3.0", "https://huggingface.co/cstr/hmer-handwritten-math-gguf" },
 
     { "bttr-hw", "bttr-hw-q4_k.gguf",
       "https://huggingface.co/cstr/bttr-handwritten-math-gguf/resolve/main/bttr-hw-q4_k.gguf",
-      "BTTR handwritten math OCR (DenseNet+Transformer, 113 tokens)", "11 MB", "mit",
-      "https://huggingface.co/cstr/bttr-handwritten-math-gguf" },
+      "BTTR handwritten math OCR (DenseNet+Transformer, 113 tokens; CROHME weights, non-commercial)", "11 MB",
+      "cc-by-nc-sa-3.0", "https://huggingface.co/cstr/bttr-handwritten-math-gguf" },
 
     { "ppformulanet-l", "ppformulanet-l-q8_0.gguf",
       "https://huggingface.co/cstr/ppformulanet-l-gguf/resolve/main/ppformulanet-l-q8_0.gguf",
@@ -1448,8 +1448,8 @@ static const ModelEntry k_registry[] = {
       "apache-2.0", "https://huggingface.co/cstr/PP-LCNet_x1_0_textline_ori-GGUF" },
 
     { "surya-det", "surya-det-f16.gguf", "https://huggingface.co/cstr/surya-det-GGUF/resolve/main/surya-det-f16.gguf",
-      "surya-ocr-2 text detection (EfficientViT segformer, 38M, 91 langs)", "73 MB", "openrail-m",
-      "https://huggingface.co/cstr/surya-det-GGUF" },
+      "surya-ocr-2 text detection (EfficientViT segformer, 38M, 91 langs; commercial use limited)", "73 MB",
+      "openrail-m", "https://huggingface.co/cstr/surya-det-GGUF" },
 
     { "mixtex-zhen", "mixtex-zhen-f16.gguf", "", "MixTex Chinese+English LaTeX OCR (Swin-Tiny+RoBERTa, 86M)", "165 MB",
       "apache-2.0", "" },
@@ -1564,7 +1564,7 @@ static const ModelEntry k_registry[] = {
 
     { "hat-sr-x4", "hat-sr-x4-f16.gguf",
       "https://huggingface.co/cstr/text-super-resolution-gguf/resolve/main/hat-sr-x4-f16.gguf",
-      "HAT 4x SR (21M params, CVPR 2023 SOTA)", "40 MB", "MIT",
+      "HAT 4x SR (21M params, CVPR 2023 SOTA)", "40 MB", "apache-2.0",
       "https://huggingface.co/cstr/text-super-resolution-gguf" },
 
     { "swinir-sr-x4", "swinir-light-x4-f16.gguf",
@@ -1579,7 +1579,7 @@ static const ModelEntry k_registry[] = {
 
     { "restormer-denoise", "restormer-denoise-f16.gguf",
       "https://huggingface.co/cstr/text-super-resolution-gguf/resolve/main/restormer-denoise-f16.gguf",
-      "Restormer image restoration (26M params, CVPR 2022)", "50 MB", "Apache-2.0",
+      "Restormer image restoration (26M params, CVPR 2022)", "50 MB", "mit",
       "https://huggingface.co/cstr/text-super-resolution-gguf" },
 
     { "scunet-color", "scunet-color-f32.gguf",
@@ -1624,7 +1624,7 @@ static const ModelEntry k_registry[] = {
     { "smoldocling", "smoldocling-q8_0.gguf",
       "https://huggingface.co/cstr/smoldocling-GGUF/resolve/main/smoldocling-q8_0.gguf",
       "SmolDocling-256M Q8_0 DocTags (experimental-only for general page OCR; can repeat on degraded scans)", "261 MB",
-      "apache-2.0", "https://huggingface.co/ds4sd/SmolDocling-256M-preview" },
+      "cdla-permissive-2.0", "https://huggingface.co/ds4sd/SmolDocling-256M-preview" },
 
     { "qwen3vl-2b", "qwen3-vl-2b-q4_k.gguf",
       "https://huggingface.co/cstr/qwen3-vl-2b-crispembed-gguf/resolve/main/qwen3-vl-2b-q4_k.gguf",
@@ -1913,49 +1913,49 @@ static const ModelEntry k_registry[] = {
       "moebius-f32.gguf",
       "Moebius latent inpainting denoiser (f32; pair with sdxl-vae-inpaint-f32; weights MIT per HF card, Apache-2.0 "
       "per README; gated CRISPEMBED_MOEBIUS)",
-      "905 MB", "mit", "https://huggingface.co/hustvl/Moebius" },
+      "905 MB", "mit", "https://huggingface.co/hustvl/Moebius/tree/cd01f47fb648219d3fa605806c5ce00b713faa5e" },
     { "moebius-f16", "moebius-f16.gguf",
       "https://huggingface.co/cstr/Moebius-inpaint-GGUF/resolve/1b2d16923233a71d59b494d4a74b5d12067acfa5/"
       "moebius-f16.gguf",
       "Moebius latent inpainting denoiser (f16; pair with sdxl-vae-inpaint-f16; weights MIT per HF card, Apache-2.0 "
       "per README; gated CRISPEMBED_MOEBIUS)",
-      "485 MB", "mit", "https://huggingface.co/hustvl/Moebius" },
+      "485 MB", "mit", "https://huggingface.co/hustvl/Moebius/tree/cd01f47fb648219d3fa605806c5ce00b713faa5e" },
     { "moebius-q8_0", "moebius-q8_0.gguf",
       "https://huggingface.co/cstr/Moebius-inpaint-GGUF/resolve/1b2d16923233a71d59b494d4a74b5d12067acfa5/"
       "moebius-q8_0.gguf",
       "Moebius latent inpainting denoiser (q8_0; pair with sdxl-vae-inpaint-q8_0; weights MIT per HF card, Apache-2.0 "
       "per README; gated CRISPEMBED_MOEBIUS)",
-      "288 MB", "mit", "https://huggingface.co/hustvl/Moebius" },
+      "288 MB", "mit", "https://huggingface.co/hustvl/Moebius/tree/cd01f47fb648219d3fa605806c5ce00b713faa5e" },
     { "moebius-q4_k-mix", "moebius-q4_k-mix.gguf",
       "https://huggingface.co/cstr/Moebius-inpaint-GGUF/resolve/1b2d16923233a71d59b494d4a74b5d12067acfa5/"
       "moebius-q4_k-mix.gguf",
       "Moebius latent inpainting denoiser (q4_k-mix; pair with sdxl-vae-inpaint-q8_0; weights MIT per HF card, "
       "Apache-2.0 per README; gated CRISPEMBED_MOEBIUS)",
-      "247 MB", "mit", "https://huggingface.co/hustvl/Moebius" },
+      "247 MB", "mit", "https://huggingface.co/hustvl/Moebius/tree/cd01f47fb648219d3fa605806c5ce00b713faa5e" },
     { "pixelhacker-f32", "pixelhacker-f32.gguf",
       "https://huggingface.co/cstr/PixelHacker-GGUF/resolve/c93816db102ab6ee037ff7314a4b7be3474baadb/"
       "pixelhacker-f32.gguf",
       "PixelHacker latent inpainting denoiser (f32; pair with sdxl-vae-inpaint-f32; MIT weights; gated "
       "CRISPEMBED_PIXELHACKER)",
-      "3.45 GB", "mit", "https://huggingface.co/hustvl/PixelHacker" },
+      "3.45 GB", "mit", "https://huggingface.co/hustvl/PixelHacker/tree/012fd343158936a265b8a0ee38a791a7a2841f45" },
     { "pixelhacker-f16", "pixelhacker-f16.gguf",
       "https://huggingface.co/cstr/PixelHacker-GGUF/resolve/c93816db102ab6ee037ff7314a4b7be3474baadb/"
       "pixelhacker-f16.gguf",
       "PixelHacker latent inpainting denoiser (f16; pair with sdxl-vae-inpaint-f16; MIT weights; gated "
       "CRISPEMBED_PIXELHACKER)",
-      "1.73 GB", "mit", "https://huggingface.co/hustvl/PixelHacker" },
+      "1.73 GB", "mit", "https://huggingface.co/hustvl/PixelHacker/tree/012fd343158936a265b8a0ee38a791a7a2841f45" },
     { "pixelhacker-q8_0", "pixelhacker-q8_0.gguf",
       "https://huggingface.co/cstr/PixelHacker-GGUF/resolve/c93816db102ab6ee037ff7314a4b7be3474baadb/"
       "pixelhacker-q8_0.gguf",
       "PixelHacker latent inpainting denoiser (q8_0; pair with sdxl-vae-inpaint-q8_0; MIT weights; gated "
       "CRISPEMBED_PIXELHACKER)",
-      "918 MB", "mit", "https://huggingface.co/hustvl/PixelHacker" },
+      "918 MB", "mit", "https://huggingface.co/hustvl/PixelHacker/tree/012fd343158936a265b8a0ee38a791a7a2841f45" },
     { "pixelhacker-q4_k", "pixelhacker-q4_k.gguf",
       "https://huggingface.co/cstr/PixelHacker-GGUF/resolve/c93816db102ab6ee037ff7314a4b7be3474baadb/"
       "pixelhacker-q4_k.gguf",
       "PixelHacker latent inpainting denoiser (q4_k; pair with sdxl-vae-inpaint-q4_k; MIT weights; gated "
       "CRISPEMBED_PIXELHACKER)",
-      "487 MB", "mit", "https://huggingface.co/hustvl/PixelHacker" },
+      "487 MB", "mit", "https://huggingface.co/hustvl/PixelHacker/tree/012fd343158936a265b8a0ee38a791a7a2841f45" },
     { "sdxl-vae-inpaint-f32", "sdxl-vae-f32.gguf",
       "https://huggingface.co/cstr/SDXL-VAE-inpaint-GGUF/resolve/ea6a2363528798c1da19e549f7cdf2b93d9a9525/"
       "sdxl-vae-f32.gguf",
@@ -2237,7 +2237,7 @@ static const ModelEntry k_registry[] = {
 
     { "xlmr-ner-hrl", "xlmr-ner-hrl-iq4_xs.gguf",
       "https://huggingface.co/cstr/xlmr-ner-hrl-GGUF/resolve/main/xlmr-ner-hrl-iq4_xs.gguf",
-      "XLM-R multilingual NER 278M 10 langs 9 labels (IQ4_XS+imatrix, span-F1 1.0)", "256 MB", "other*",
+      "XLM-R multilingual NER 278M 10 langs 9 labels (IQ4_XS+imatrix, span-F1 1.0)", "256 MB", "afl-3.0",
       "https://huggingface.co/cstr/xlmr-ner-hrl-GGUF" },
 
     // Text language identification
@@ -2462,6 +2462,25 @@ static const ModelEntry k_registry[] = {
       "Transcoda-59M zero-shot OMR: full-page score→Humdrum **kern (59M; non-commercial)", "69 MB", "cc-by-nc-4.0",
       "https://huggingface.co/btrkeks/transcoda-59M-zeroshot-v1" },
 
+    // Vowel points and signs for --diacritize. The letters stay as they are.
+    { "nakdimon", "nakdimon-f16.gguf",
+      "https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf",
+      "Nakdimon 2.0.0: vowel points for modern Hebrew (--diacritize)", "16 MB", "mit",
+      "https://github.com/elazarg/nakdimon" },
+    { "ichkil", "ichkil-q8_0.gguf",
+      "https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",
+      "Ichkil 0.3.0: vowel signs for Arabic (--diacritize)", "8 MB", "mit", "https://huggingface.co/ichkil/ichkil" },
+    { "older-hebrew-points", "older-hebrew-points-q8_0.gguf",
+      "https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/f44e8a5d7c8bd292678ea368f148bf9b946cb379/"
+      "older-hebrew-points-q8_0.gguf",
+      "Vowel points for the Hebrew of the Bible and the Mishnah (--diacritize)", "12 MB", "mit",
+      "https://huggingface.co/cstr/older-hebrew-points-GGUF" },
+    { "ancient-greek-accents", "ancient-greek-accents-q8_0.gguf",
+      "https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/9a29d948430c5230a50f5dfeb956c0ff7f11bdea/"
+      "ancient-greek-accents-q8_0.gguf",
+      "Accents and breathings for Ancient Greek, every grave as an acute (--diacritize)", "12 MB", "cc-by-sa-4.0",
+      "https://huggingface.co/cstr/ancient-greek-accents-GGUF" },
+
     { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr }
 };
 
@@ -2683,6 +2702,9 @@ bool license_requires_acceptance(const char * spdx) {
         // OXR License: Apache-2.0 plus USD 2M commercial thresholds, SoMark attribution
         // for online services, no competing hosted API (licenses/oxr-LICENSE).
         "oxr",
+        // Modified AI Pubs OpenRAIL-M of Datalab (Surya): no use by companies with more than
+        // USD 5M revenue or funding, nor for products that compete with theirs.
+        "openrail-m",
         "other",
         nullptr,
     };
@@ -2747,14 +2769,6 @@ static const char * license_notice(const std::string & spdx) {
     return nullptr;
 }
 
-// Warn once per licence tag per process, not on every load.
-static bool first_load_warning(const std::string & spdx) {
-    static std::mutex mutex;
-    static std::set<std::string> warned;
-    std::lock_guard<std::mutex> lock(mutex);
-    return warned.insert(spdx).second;
-}
-
 bool require_license_for_load(const char * path, const char * gguf_license, const char * what) {
     if (!path || !*path) return true;
     const std::string base = std::filesystem::path(path).filename().string();
@@ -2781,16 +2795,7 @@ bool require_license_for_load(const char * path, const char * gguf_license, cons
     std::string label = what && *what ? what : "this model";
     if (entry) label += std::string(" (") + entry->name + ")";
     const char * notice = license_notice(spdx);
-    if (core_env::on("CRISPEMBED_ENFORCE_LICENSE_GATE"))
-        return core_license::require_load(spdx.c_str(), label.c_str(), notice);
-
-    if (first_load_warning(spdx)) {
-        fprintf(stderr,
-                "warning: %s. Loading continues in this release; a later release will refuse it, as "
-                "CRISPEMBED_ENFORCE_LICENSE_GATE=1 does now.\n",
-                core_license::refusal_message(spdx.c_str(), label.c_str(), notice).c_str());
-    }
-    return true;
+    return core_license::warn_or_require_load(spdx.c_str(), label.c_str(), notice);
 }
 
 // Install an entry's companion file (an mmproj vision tower, say) next to the

@@ -298,7 +298,7 @@ Three CI checks then hold the entry honest, all in `main-health.yml`:
 |---|---|
 | `fetch_model_hashes.py --check` | pin missing, or the re-host re-uploaded different bytes |
 | `fetch_model_hashes.py --check-sizes` | `"SIZE MB"` not matching the real file (4 entries were wrong when this landed) |
-| `tests/check_registry_licenses.py` | `"license"` not matching the upstream card |
+| `tests/check_registry_licenses.py` | `"license"` not matching the upstream card, a restricted card whose entry downloads without consent, or a licence that upstream changed later |
 
 For the licence, check the **base model**, not just the fine-tune's tag — and
 read `license_name` as well as `license`. Qwen2.5-VL-3B is `qwen-research`

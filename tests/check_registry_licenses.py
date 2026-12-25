@@ -38,6 +38,7 @@ import argparse
 import json
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -56,6 +57,26 @@ def parse_cpp_registry(path: Path) -> List[Tuple[str, str, str]]:
         re.MULTILINE,
     )
     return [(m.group(1), m.group(3), m.group(2)) for m in pattern.finditer(text)]
+
+
+def parse_registry_licenses(path: Path) -> Dict[str, str]:
+    """Return {name: license} from the registry itself: the tag that ships, and
+    that decides whether a download asks for consent."""
+    text = re.sub(r"(?m)^\s*//.*$", "", path.read_text())
+    text = re.sub(r'"\s*\n\s*"', "", text)
+    string = r'"((?:[^"\\]|\\.)*)"'
+    entry = re.compile(r"\{\s*" + r"\s*,\s*".join([string] * 5) + r"\s*,\s*(?:" + string + r"|nullptr)")
+    return {m.group(1): m.group(6) or "" for m in entry.finditer(text)
+            if m.group(3).startswith("http")}
+
+
+def parse_gated_tags(path: Path) -> List[str]:
+    """The tags for which license_requires_acceptance() in model_mgr.cpp is true,
+    besides those that start with cc-by-nc."""
+    text = path.read_text()
+    body = text[text.index("bool license_requires_acceptance("):]
+    body = re.sub(r"(?m)//.*$", "", body[body.index("restricted[] = {"):body.index("nullptr")])
+    return re.findall(r'"([^"]+)"', body)
 
 
 def parse_upload_to_hf(path: Path) -> Dict[str, Dict[str, str]]:
@@ -93,6 +114,10 @@ def parse_upload_to_hf(path: Path) -> Dict[str, Dict[str, str]]:
                 out[name] = {
                     "base_model": fields["base_model"],
                     "license": fields.get("license", ""),
+                    # The revision the published files were converted from, and a
+                    # licence of later revisions that a person has looked at.
+                    "revision": fields.get("base_model_revision", ""),
+                    "later": fields.get("later_license_reviewed", ""),
                 }
         break
     return out
@@ -112,8 +137,8 @@ def derive_rehost_repo(url: str) -> Optional[str]:
 PERMISSIVE = {
     "apache-2.0", "mit", "bsd", "bsd-2-clause", "bsd-3-clause",
     "bsd-3-clause-clear", "cc0-1.0", "cc-by-4.0", "cc-by-3.0",
-    "cdla-permissive-1.0", "cdla-permissive-2.0", "cdla-sharing-1.0",
-    "openrail", "openrail++", "bigscience-openrail-m",
+    "afl-3.0", "cdla-permissive-1.0", "cdla-permissive-2.0", "cdla-sharing-1.0",
+    "cc-by-sa-3.0", "cc-by-sa-4.0", "openrail", "openrail++", "bigscience-openrail-m",
     "bigscience-bloom-rail-1.0", "creativeml-openrail-m",
     "unlicense", "wtfpl", "isc", "lgpl-3.0", "agpl-3.0", "gpl-3.0",
     "mpl-2.0", "epl-2.0", "artistic-2.0",
@@ -138,6 +163,7 @@ GEMMA_LIKE = {
 
 VENDOR_RESTRICTED = {
     "lfm1.0",
+    "openrail-m",  # Datalab's modified OpenRAIL-M: limits by revenue, funding and competition
     "oxr",  # Apache-2.0 + additional commercial/attribution/hosted-API terms
 }
 
@@ -163,14 +189,45 @@ def classify(license_tag: str) -> str:
 # HuggingFace fetch
 # ────────────────────────────────────────────────────────────────────────
 
-def fetch_hf_license(api, repo_id: str) -> Tuple[str, str]:
+_TRANSIENT = ("HTTP_408", "HTTP_425", "HTTP_429", "HTTP_5", "ERROR_")
+_answers: Dict[Tuple[str, str], Tuple[str, str]] = {}
+_waited = 0.0
+# Together for all requests, so that a refusing server cannot hold the job for hours.
+_MAX_WAIT = 600.0
+
+
+def is_transient(status: str) -> bool:
+    # A base_model that is a description and no repository name stays invalid.
+    return status.startswith(_TRANSIENT) and status != "ERROR_HFValidationError"
+
+
+def fetch_hf_license(api, repo_id: str, revision: Optional[str] = None) -> Tuple[str, str]:
+    """As _ask_hf_license(), but each repository is asked once, and again after a
+    pause when the server refuses. Several precisions share one repository, and
+    asking for each of them ran into the limit after about 300 entries."""
+    global _waited
+    key = (repo_id, revision or "")
+    if key in _answers:
+        return _answers[key]
+    delay = 5.0
+    while True:
+        answer = _ask_hf_license(api, repo_id, revision)
+        if not is_transient(answer[1]) or _waited + delay > _MAX_WAIT:
+            _answers[key] = answer
+            return answer
+        time.sleep(delay)
+        _waited += delay
+        delay = min(delay * 2, 120.0)
+
+
+def _ask_hf_license(api, repo_id: str, revision: Optional[str]) -> Tuple[str, str]:
     """Return (license_tag, status). license_tag is "" if the repo exists
     but has no `license:` in its card metadata."""
     from huggingface_hub.errors import (
         RepositoryNotFoundError, GatedRepoError, HfHubHTTPError,
     )
     try:
-        info = api.model_info(repo_id)
+        info = api.model_info(repo_id, revision=revision)
     except GatedRepoError:
         return "", "GATED"
     except RepositoryNotFoundError:
@@ -232,6 +289,8 @@ def main() -> int:
               file=sys.stderr)
 
     cpp_entries = parse_cpp_registry(REPO / "examples/cli/model_mgr.cpp")
+    registry_licenses = parse_registry_licenses(REPO / "examples/cli/model_mgr.cpp")
+    gated_tags = parse_gated_tags(REPO / "examples/cli/model_mgr.cpp")
     upload_map = parse_upload_to_hf(REPO / "models/upload_to_hf.py")
 
     rows: List[Dict[str, str]] = []
@@ -264,7 +323,15 @@ def main() -> int:
 
         upstream_lic, upstream_status = ("", "")
         if upstream:
-            upstream_lic, upstream_status = fetch_hf_license(api, upstream)
+            upstream_lic, upstream_status = fetch_hf_license(
+                api, upstream, upload.get("revision") or None)
+        # What was granted for the converted revision stays; a later change must
+        # still be seen by a person once.
+        later_lic = ""
+        if upstream and upload.get("revision"):
+            later_lic, _ = fetch_hf_license(api, upstream)
+            if later_lic.lower() == upstream_lic.lower():
+                later_lic = ""
 
         cls = classify(upstream_lic) if upstream_lic else classify(declared)
         if name in STRICTER_THAN_UPSTREAM and classify(declared) in ("NC", "GEMMA", "OTHER"):
@@ -281,6 +348,10 @@ def main() -> int:
             "upstream_lic": upstream_lic,
             "upstream_status": upstream_status,
             "class": cls,
+            "registry_lic": registry_licenses.get(name, ""),
+            "gated": is_gated(registry_licenses.get(name, ""), gated_tags),
+            "later_lic": later_lic,
+            "later_reviewed": upload.get("later", ""),
         })
 
     # ── JSON output ────────────────────────────────────────────────────
@@ -372,6 +443,25 @@ def main() -> int:
             print(f"    - {r['name']:<40s}  ours={r['declared'] or r['rehost_lic']}  "
                   f"upstream={r['upstream_lic']}  ({STRICTER_THAN_UPSTREAM[r['name']]})")
 
+    ungated = [r for r in rows if _ships_ungated(r)]
+    if ungated:
+        print("")
+        print(f"  ⚠  {len(ungated)} entries download WITHOUT asking for consent, "
+              "although a model card restricts them — fix the licence in model_mgr.cpp "
+              "or the card:")
+        for r in ungated:
+            print(f"    - {r['name']:<40s}  registry={r['registry_lic'] or '(none)'}  "
+                  f"rehost={r['rehost_lic'] or '?'}  upstream={r['upstream_lic'] or '?'}")
+
+    later = [r for r in rows if r["later_lic"]]
+    if later:
+        print("")
+        print(f"  {len(later)} entries whose authors changed the licence after the "
+              "revision that was converted:")
+        for r in later:
+            print(f"    - {r['name']:<40s}  ours={r['upstream_lic']}  later={r['later_lic']}  "
+                  f"{'reviewed' if not _unreviewed_change(r) else 'NOT REVIEWED'}")
+
     declared_misses = [r for r in rows if _declared_mismatch(r)]
     if declared_misses:
         print("")
@@ -458,13 +548,45 @@ def _rehost_more_permissive_than_upstream(r: Dict[str, str]) -> bool:
             and classify(r["upstream_lic"]) in ("NC", "GEMMA", "OTHER"))
 
 
+def is_gated(tag: str, gated_tags: List[str]) -> bool:
+    """license_requires_acceptance() of model_mgr.cpp."""
+    return tag.startswith("cc-by-nc") or tag in gated_tags
+
+
+def _ships_ungated(r: Dict[str, str]) -> bool:
+    """A card says the weights are restricted, but the registry does not ask."""
+    if r["gated"]:
+        return False
+    # Moebius: conflicting records upstream, both permissive (see above).
+    if (r["name"] in STRICTER_THAN_UPSTREAM
+            and classify(r["upstream_lic"]) == "PERMISSIVE"):
+        return False
+    return any(classify(r[k]) in ("NC", "GEMMA", "OTHER")
+               for k in ("rehost_lic", "upstream_lic"))
+
+
+def _unreviewed_change(r: Dict[str, str]) -> bool:
+    return bool(r["later_lic"]) and r["later_lic"] != r["later_reviewed"]
+
+
 def _exit_code(rows: List[Dict[str, str]]) -> int:
     """Nonzero on any of:
       - rehost claims more permissive license than upstream (legal exposure)
       - rehost != upstream
       - declared != upstream for restricted-license rows
+      - the registry does not ask for consent although a card restricts the model
+      - upstream changed its licence after our revision, and nobody has looked
+      - more than 5 % of the entries could not be checked: such a run says nothing,
+        and it was green for weeks while a third of the registry went unseen
     """
     bad = 0
+    unseen = [r for r in rows
+              if is_transient(r["rehost_status"]) or is_transient(r["upstream_status"])]
+    if unseen:
+        print(f"INCONCLUSIVE: no answer for {len(unseen)} of {len(rows)} entries, "
+              f"from {unseen[0]['name']} on", file=sys.stderr)
+        if len(unseen) > 0.05 * len(rows):
+            bad += 1
     for r in rows:
         if _rehost_more_permissive_than_upstream(r):
             bad += 1
@@ -473,6 +595,9 @@ def _exit_code(rows: List[Dict[str, str]]) -> int:
             bad += 1
             continue
         if r["class"] in ("NC", "OTHER", "GEMMA") and _declared_mismatch(r):
+            bad += 1
+            continue
+        if _ships_ungated(r) or _unreviewed_change(r):
             bad += 1
     return bad
 
