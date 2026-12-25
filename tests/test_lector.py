@@ -51,6 +51,19 @@ class Lector(unittest.TestCase):
         self.assertTrue(result["search"].startswith("saeculum oe ẽ"))
         self.assertTrue(result["review"])
 
+    def test_stage_selector(self):
+        for path, snippet in {
+            "src/crispembed.h": "#define CRISPEMBED_OCR_ENGINE_LECTOR 27",
+            "crispembed-sys/src/lib.rs": "CRISPEMBED_OCR_ENGINE_LECTOR: c_int = 27;",
+            "crispembed/src/lib.rs": "OCR_ENGINE_LECTOR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_LECTOR;",
+            "python/crispembed/_binding.py": "OCR_ENGINE_LECTOR = 27",
+            "python/crispembed/__init__.py": '"OCR_ENGINE_LECTOR"',
+            "flutter/crispembed/lib/src/crispembed.dart": "crispOcrEngineLector = 27;",
+            "examples/cli/main.cpp": 'if (n == "lector") return 27;',
+            "examples/server/server.cpp": 'if (n == "lector") return 27;',
+        }.items():
+            self.assertIn(snippet, (ROOT / path).read_text(), path)
+
     def test_regions(self):
         self.assertEqual(ocr["regions"]((5, 6), None), [[0, 0, 5, 6]])
         for box in ([-1, 0, 3, 5], [0, 0, 8, 1], [1, 1, 1, 2]):

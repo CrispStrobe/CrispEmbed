@@ -2027,7 +2027,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             }
             selected_path = st.model_a;
         }
-        if (!qwen35_ocr_set_max_tokens(selected, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : (lector ? 3500 : 2048))) {
+        if (!qwen35_ocr_set_max_tokens(selected, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens
+                                                                              : (lector ? 3500 : 2048))) {
             ctx->stage_error = "Qwen3.5/OvisOCR2 rejected the OCR token limit";
             return {};
         }

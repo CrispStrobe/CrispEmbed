@@ -6,13 +6,11 @@ on:
         type: boolean
         default: false
         description: Publish verified files to the two empty cstr model repositories
-  push:
-    branches: [publish/lector-57b50e0e]
 permissions:
   contents: read
 jobs:
   lector:
-    if: github.repository == 'CrispStrobe/CrispEmbed' && (github.event_name == 'workflow_dispatch' || github.event.created)
+    if: github.repository == 'CrispStrobe/CrispEmbed'
     strategy:
       fail-fast: false
       matrix:
@@ -49,6 +47,7 @@ jobs:
         run: |
           python tests/test_lector.py
           python tests/test_lector_publish.py
+          python tests/test_lector_registry.py
           python tests/test_cli_engine_names.py
           python tests/test_ocr_max_tokens_surfaces.py
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DGGML_CUDA=OFF -DCRISPEMBED_BUILD_SHARED=ON
@@ -60,7 +59,7 @@ jobs:
             --quantizer "$(find build -type f -name crispembed-quantize -print -quit)" \
             --library "$(find build -name libcrispembed.so -print -quit)"
       - name: Publish to empty repositories and verify anonymous immutable readback
-        if: github.event_name == 'push' || inputs.publish
+        if: inputs.publish
         env:
           HF_TOKEN: ${{ secrets.HF_PUBLISH_TOKEN }}
         run: |
@@ -74,3 +73,27 @@ jobs:
             /mnt/lector/*.json
             /mnt/lector/page.png
           if-no-files-found: warn
+  registry:
+    needs: lector
+    if: inputs.publish
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lector-*-checks-${{ github.run_id }}
+          path: receipts
+      - name: Generate the registry diff only from immutable readbacks
+        run: |
+          python tools/register_lector.py receipts/*/verified.json
+          python tools/fetch_model_hashes.py --check
+          python tools/fetch_model_hashes.py --check-sizes
+          python tests/check_registry_licenses.py
+          git diff --check
+          git diff -- examples/cli/model_mgr.cpp examples/cli/model_hashes.h > lector-registry.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lector-registry-${{ github.run_id }}
+          path: lector-registry.patch

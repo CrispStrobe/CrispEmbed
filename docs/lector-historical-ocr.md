@@ -74,3 +74,50 @@ a separate case-folded search field, coordinates, disagreements and stop flags.
 Lector also returns a loop-filtered variant. Inspect every changed passage because
 repetition can be genuine. No automatic substitution, abbreviation expansion or
 confidence-based choice between engines is performed.
+
+## Quantized models and stage 27
+
+Use the same F16 export as input to each quantization. The Q4_K recipe retains Q8_0
+vision matrices and explicitly quantizes the tied token table to Q4_K.
+
+```sh
+for base in lector2 lector4; do
+  build/crispembed-quantize "$base.gguf" "$base-q8_0.gguf" q8_0
+  build/crispembed-quantize "$base.gguf" "$base-q4_k.gguf" q4_k \
+    --tensor-type 'v.*=q8_0' --tensor-type 'l.embed_tokens.weight=q4_k'
+done
+
+export CRISPEMBED_QWEN35_OCR=1 CRISPEMBED_LECTOR_OCR=1 CRISPEMBED_QWEN35_QUANT=1
+build/crispembed --ocr-pipeline page.png --ocr-engine lector --ocr-rec lector4-q4_k.gguf --ocr-max-tokens 3500
+python tools/historical_ocr.py page.png --lib "$LIB" --trace --reference lector-2b-v1 \
+  --model lector-2b-v1=lector2.gguf --model lector-2b-v1=lector2-q8_0.gguf \
+  --model lector-2b-v1=lector2-q4_k.gguf > comparison.jsonl
+```
+
+The trace includes generated token IDs through the stopping token for each page
+reader and the reference prompt IDs and image grid. Compare matching profiles
+on a grid within the native budget before trying full pages. Keep the trace
+private for restricted material. The CLI and HTTP server accept `--ocr-engine lector`
+with an explicit `--ocr-rec`. In stage builders use `CRISPEMBED_OCR_ENGINE_LECTOR`
+(C), `OCR_ENGINE_LECTOR` (Python or Rust) or `crispOcrEngineLector` (Dart).
+Set model_a to the page GGUF, leave the prompt empty and disable scan cleanup.
+
+The [publication workflow](../.github/workflows/lector-publish.yml) checks the source
+weight hash, converts the checkpoint, checks both quantized inventories and requires
+the Latin fixture to decode through EOS in all three precisions. Manual dispatch
+defaults to validation only. Publication requires the repository's HF_PUBLISH_TOKEN,
+an empty public destination and anonymous SHA-256 readback at the resulting commit.
+Destinations are `cstr/lector-2b-v1-GGUF` and `cstr/lector-4b-v2-GGUF`.
+
+Only after both verified reports exist, run the following in a clean checkout.
+
+```sh
+python tools/register_lector.py 2b/verified.json 4b/verified.json
+python tools/fetch_model_hashes.py --check
+python tools/fetch_model_hashes.py --check-sizes
+python tests/check_registry_licenses.py
+```
+
+This stages six explicit aliases named after the profile and precision, e.g.
+`lector-4b-v2-q4_k`. It rechecks immutable Hub sizes and LFS digests and preserves
+the existing pins. Consumer catalogs require an independently qualified runtime.

@@ -1566,8 +1566,8 @@ static int cli_main(int argc, char ** argv) {
                         "(custom prompts: qwen2vl, qwen3vl, olmocr, teleocr, internvl2, lfm2-vl, granite-vision)\n",
                         pipeline_engine.c_str());
             }
-            if (eid == 27 && (ocr_rec_path.empty() || !ocr_prompt.empty() ||
-                              !core_env::on("CRISPEMBED_QWEN35_OCR") || !core_env::on("CRISPEMBED_LECTOR_OCR"))) {
+            if (eid == 27 && (ocr_rec_path.empty() || !ocr_prompt.empty() || !core_env::on("CRISPEMBED_QWEN35_OCR") ||
+                              !core_env::on("CRISPEMBED_LECTOR_OCR"))) {
                 fprintf(stderr, "error: lector needs --ocr-rec FILE, its fixed prompt and both OCR gates\n");
                 return 1;
             }
@@ -1640,8 +1640,8 @@ static int cli_main(int argc, char ** argv) {
                 auto * meta = core_gguf::open_metadata(ocr_rec_path.c_str());
                 const bool profile =
                     meta && ((eid == 27 && (core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 8 ||
-                                        core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 9)) ||
-                           (eid == 20 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 1) ||
+                                            core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 9)) ||
+                             (eid == 20 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 1) ||
                              (eid == 21 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 2 &&
                               core_gguf::kv_str(meta, "qwen35_ocr.profile", "") == "ovisocr2") ||
                              (eid == 22 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 3 &&

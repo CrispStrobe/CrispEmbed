@@ -1,3 +1,21 @@
+## Lector quantization and application surfaces — 25 December 2026
+
+[Hosted conversion and publication attempt](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51841324709)
+at `ca43f36c040305a45792e329cd3a9a6d2711a572`. The two upstream safetensors headers
+matched all 617 and 723 tensor names and dimensions. Checked raw prompt digests,
+tokenizers and GGUF metadata export, without reading the full weight payloads.
+Fixed the grouped CPU path and added stage 27 across CLI, server, C, Python,
+Rust and Dart. The original run uses the explicit one-time publication branch.
+Subsequent dispatches default to validation and can generate a registry patch.
+
+Nine Lector tests passed including a temporary six-entry registry, changed-digest
+rejection and binding selectors. The engine name and VLM cap checks passed.
+The prior Qwen quality controls passed 12 tests locally with the checkout-history
+case skipped. Separately verified the 15 frozen blobs against their original GitHub
+revisions and the five current blob IDs against the amendment chain. No old
+benchmark was changed. The linked Medusa executable and Lector model replay
+require hosted execution. [Commands and scope](docs/lector-historical-ocr.md).
+
 ## Lector Latin print profiles and historical line comparisons — 25 December 2026
 
 [Reproduction commands and scope](docs/lector-historical-ocr.md). Based on

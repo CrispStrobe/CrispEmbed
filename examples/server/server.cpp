@@ -1679,8 +1679,8 @@ int main(int argc, char ** argv) {
             fprintf(stderr, "error: --ocr-engine %s needs the model via --ocr-rec FILE\n", ocr_engine_name.c_str());
             return 1;
         }
-        if (eid == 27 && (ocr_rec_model_path.empty() || !ocr_prompt.empty() ||
-                          !core_env::on("CRISPEMBED_QWEN35_OCR") || !core_env::on("CRISPEMBED_LECTOR_OCR"))) {
+        if (eid == 27 && (ocr_rec_model_path.empty() || !ocr_prompt.empty() || !core_env::on("CRISPEMBED_QWEN35_OCR") ||
+                          !core_env::on("CRISPEMBED_LECTOR_OCR"))) {
             fprintf(stderr, "error: lector needs --ocr-rec FILE, its fixed prompt and both OCR gates\n");
             return 1;
         }
@@ -1744,13 +1744,14 @@ int main(int argc, char ** argv) {
         }
         if (eid == 20 || eid == 21 || eid == 22 || eid == 27) {
             auto * meta = core_gguf::open_metadata(ocr_rec_model_path.c_str());
-            const bool profile = meta && ((eid == 27 && (core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 8 ||
-                                    core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 9)) ||
-                       (eid == 20 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 1) ||
-                                          (eid == 21 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 2 &&
-                                           core_gguf::kv_str(meta, "qwen35_ocr.profile", "") == "ovisocr2") ||
-                                          (eid == 22 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 3 &&
-                                           core_gguf::kv_str(meta, "qwen35_ocr.profile", "") == "ovisocr3"));
+            const bool profile =
+                meta && ((eid == 27 && (core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 8 ||
+                                        core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 9)) ||
+                         (eid == 20 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 1) ||
+                         (eid == 21 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 2 &&
+                          core_gguf::kv_str(meta, "qwen35_ocr.profile", "") == "ovisocr2") ||
+                         (eid == 22 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 3 &&
+                          core_gguf::kv_str(meta, "qwen35_ocr.profile", "") == "ovisocr3"));
             if (meta) core_gguf::free_metadata(meta);
             if (!profile) {
                 fprintf(stderr, "error: qwen35/ovis selector requires its exact model profile\n");

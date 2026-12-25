@@ -5727,8 +5727,10 @@ extern "C" void crispembed_ocr_model_set_max_tokens(void * ctx, int max_tokens) 
         break;
     case OCR_MODEL_QWEN35_OCR: {
         auto * c = (qwen35_ocr_context *)u->ctx;
-        const int default_cap = qwen35_ocr_lector_size(c) ? 3500 : qwen35_ocr_is_medusa02(c) ? 512 :
-                                qwen35_ocr_is_xiaomi0(c) ? 4096 : 2048;
+        const int default_cap = qwen35_ocr_lector_size(c)   ? 3500
+                                : qwen35_ocr_is_medusa02(c) ? 512
+                                : qwen35_ocr_is_xiaomi0(c)  ? 4096
+                                                            : 2048;
         qwen35_ocr_set_max_tokens(c, max_tokens > 0 ? max_tokens : default_cap);
         break;
     }
