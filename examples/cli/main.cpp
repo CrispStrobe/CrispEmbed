@@ -194,7 +194,7 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "       --output-format review-json  versioned geometry/confidence/layout review snapshot\n");
     fprintf(stderr, "       --ocr-engine N  primary engine "
                     "(dbnet_trocr|ppocrv6|easyocr|surya|tesseract|got|glm|qwen2vl|internvl2|lightonocr|qwen35-ocr|"
-                    "ovisocr2|ovisocr3|minicpm-ocr|teleocr|mineru25-pro|oxr|qwen3vl|"
+                    "ovisocr2|ovisocr3|lector|minicpm-ocr|teleocr|mineru25-pro|oxr|qwen3vl|"
                     "unlimited_ocr|unlimited-ocr2|olmocr|lfm2-vl)\n");
     fprintf(stderr, "       --denoise       NAFNet pre-processor; --punct-model M  post-OCR punctuation/spacing\n");
     fprintf(stderr, "       --lid-model M   text LID for language detection + Tesseract auto-select\n");
@@ -1523,6 +1523,7 @@ static int cli_main(int argc, char ** argv) {
             if (n == "olmocr") return 18;
             if (n == "mineru25-pro" || n == "mineru25_pro") return 25;
             if (n == "oxr" || n == "oxr-1.0") return 26;
+            if (n == "lector") return 27;
             if (n == "lfm2-vl" || n == "lfm2_vl") return 19;
             return 0; // dbnet_trocr
         };
@@ -1553,7 +1554,7 @@ static int cli_main(int argc, char ** argv) {
             // graph rather than at load.
             const bool is_vlm = (eid >= 2 && eid <= 5) || (eid >= 8 && eid <= 13) || eid == 14 || eid == 18 ||
                                 eid == 19 || eid == 20 || eid == 21 || eid == 22 || eid == 23 || eid == 24 ||
-                                eid == 25 || eid == 26;
+                                eid == 25 || eid == 26 || eid == 27;
             // Engines whose orchestrator stage forwards vlm_prompt: qwen2vl,
             // internvl2, granite-vision, qwen3vl, unified (model-dependent),
             // olmocr, lfm2-vl. Everywhere else the prompt cannot take effect.
@@ -1564,6 +1565,11 @@ static int cli_main(int argc, char ** argv) {
                         "warning: --ocr-prompt ignored: --ocr-engine %s runs a fixed task prompt "
                         "(custom prompts: qwen2vl, qwen3vl, olmocr, teleocr, internvl2, lfm2-vl, granite-vision)\n",
                         pipeline_engine.c_str());
+            }
+            if (eid == 27 && (ocr_rec_path.empty() || !ocr_prompt.empty() ||
+                              !core_env::on("CRISPEMBED_QWEN35_OCR") || !core_env::on("CRISPEMBED_LECTOR_OCR"))) {
+                fprintf(stderr, "error: lector needs --ocr-rec FILE, its fixed prompt and both OCR gates\n");
+                return 1;
             }
             if (eid == 24) {
                 if (ocr_rec_path.empty() || !core_env::on("CRISPEMBED_TELEOCR")) {
@@ -1626,14 +1632,16 @@ static int cli_main(int argc, char ** argv) {
                 return 1;
             }
             // Resolve the qualified Ovis alias before checking its exact profile.
-            if (eid == 21 || eid == 22) {
+            if (eid == 21 || eid == 22 || eid == 27) {
                 ocr_rec_path = resolve(ocr_rec_path);
                 if (ocr_rec_path.empty()) return 1;
             }
-            if (eid == 20 || eid == 21 || eid == 22) {
+            if (eid == 20 || eid == 21 || eid == 22 || eid == 27) {
                 auto * meta = core_gguf::open_metadata(ocr_rec_path.c_str());
                 const bool profile =
-                    meta && ((eid == 20 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 1) ||
+                    meta && ((eid == 27 && (core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 8 ||
+                                        core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 9)) ||
+                           (eid == 20 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 1) ||
                              (eid == 21 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 2 &&
                               core_gguf::kv_str(meta, "qwen35_ocr.profile", "") == "ovisocr2") ||
                              (eid == 22 && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 3 &&

@@ -360,6 +360,8 @@ struct context {
     deepseek_ocr2_context * dsocr2 = nullptr; // DeepSeek-OCR-2 (MoE VLM)
     pix2struct_context * p2s = nullptr;       // Pix2Struct (doc/chart understanding)
     granite_vision_context * gv = nullptr;    // Granite Vision (LLaVA-Next)
+    qwen35_ocr_context * lector = nullptr;
+    std::string lector_path;
     qwen35_ocr_context * qwen35 = nullptr;
     qwen35_ocr_context * ovis = nullptr; // separate from a LightOn stage in the same pipeline
     std::string qwen35_model_path;
@@ -1958,8 +1960,15 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         if (loaded) stbi_image_free(loaded);
         return out;
     }
+    case engine::lector:
     case engine::qwen35_ocr:
     case engine::ovisocr2: {
+        const bool lector = st.eng == engine::lector;
+        if (lector && (!core_env::on("CRISPEMBED_LECTOR_OCR") || !core_env::on("CRISPEMBED_QWEN35_OCR") ||
+                       !st.params.vlm_prompt.empty())) {
+            ctx->stage_error = "Lector needs both OCR gates and its built-in prompt";
+            return {};
+        }
         const bool ovis = st.eng == engine::ovisocr2;
         if (st.model_a.empty()) {
             ctx->stage_error = ovis ? "OvisOCR2 stage missing model_a" : "Qwen3.5 OCR stage missing model_a";
@@ -1984,7 +1993,16 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
                 return {};
             }
         }
-        if (!ovis) {
+        if (lector && (!ctx->lector || ctx->lector_path != st.model_a)) {
+            auto * meta = core_gguf::open_metadata(st.model_a.c_str());
+            const auto version = meta ? core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) : 0;
+            if (meta) core_gguf::free_metadata(meta);
+            if (version != 8 && version != 9) {
+                ctx->stage_error = "Lector requires a format 8 or 9 GGUF";
+                return {};
+            }
+        }
+        if (!ovis && !lector) {
             auto * meta = core_gguf::open_metadata(st.model_a.c_str());
             const bool legacy_profile = meta && core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) == 1;
             if (meta) core_gguf::free_metadata(meta);
@@ -1993,8 +2011,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
                 return {};
             }
         }
-        auto *& selected = ovis ? ctx->ovis : ctx->qwen35;
-        auto & selected_path = ovis ? ctx->ovis_model_path : ctx->qwen35_model_path;
+        auto *& selected = lector ? ctx->lector : ovis ? ctx->ovis : ctx->qwen35;
+        auto & selected_path = lector ? ctx->lector_path : ovis ? ctx->ovis_model_path : ctx->qwen35_model_path;
         if (selected && st.model_a != selected_path) {
             qwen35_ocr_free(selected);
             selected = nullptr;
@@ -2009,7 +2027,7 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             }
             selected_path = st.model_a;
         }
-        if (!qwen35_ocr_set_max_tokens(selected, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : 2048)) {
+        if (!qwen35_ocr_set_max_tokens(selected, st.params.vlm_max_tokens > 0 ? st.params.vlm_max_tokens : (lector ? 3500 : 2048))) {
             ctx->stage_error = "Qwen3.5/OvisOCR2 rejected the OCR token limit";
             return {};
         }
@@ -2578,6 +2596,8 @@ static const char * engine_name(engine e) {
         return "qwen2vl";
     case engine::mineru25_pro:
         return "mineru25-pro";
+    case engine::lector:
+        return "lector";
     case engine::oxr:
         return "oxr";
     case engine::qwen3vl:
@@ -2638,6 +2658,7 @@ static const char * source_type_name(source_type t) {
 
 static bool is_vlm_engine(engine e) {
     switch (e) {
+    case engine::lector:
     case engine::oxr:
     case engine::mineru25_pro:
     case engine::olmocr:
@@ -2984,6 +3005,7 @@ void free(context * ctx) {
     if (ctx->dsocr2) deepseek_ocr2_free(ctx->dsocr2);
     if (ctx->p2s) pix2struct_free(ctx->p2s);
     if (ctx->gv) granite_vision_free(ctx->gv);
+    if (ctx->lector) qwen35_ocr_free(ctx->lector);
     if (ctx->qwen35) qwen35_ocr_free(ctx->qwen35);
     if (ctx->ovis) qwen35_ocr_free(ctx->ovis);
     if (ctx->ovis3) qwen35_ocr_free(ctx->ovis3);

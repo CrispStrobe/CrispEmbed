@@ -144,6 +144,7 @@ def main():
         record(0, args.reference + ":reference", *reference(args.reference, image.crop(boxes[0]), args.device))
     if models:
         os.environ["CRISPEMBED_QWEN35_OCR"] = "1"
+        os.environ["CRISPEMBED_QWEN35_QUANT"] = "1"
         for kind, path in models:
             if kind != "tess":
                 os.environ["CRISPEMBED_MEDUSA_HTR" if kind == "medusa" else "CRISPEMBED_LECTOR_OCR"] = "1"

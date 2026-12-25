@@ -569,9 +569,11 @@ boundaries and position axes are unchanged. Linear, attention and outer decoder
 caches reject mixed aligned modes. The original planner remains default; this
 operator candidate has no decoded-quality or release qualification.
 
+Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEMBED_QWEN35_OCR=1`. Enable `CRISPEMBED_QWEN35_QUANT=1` for Q8_0 and Q4_K. All three are opt-in.
+
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-602 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+603 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1388,6 +1390,7 @@ operator candidate has no decoded-quality or release qualification.
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_EASYOCR_BENCH` | on | off | bool | debug | `src/ocr_orchestrator.cpp` | easyocr_pipeline already validates against the Python reference. 'model_a' is therefore the DBNet GGUF, not a CRAFT one. |
 | `CRISPEMBED_EASYOCR_CLEANUP` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ocr_orchestrator.cpp` |  |
+| `CRISPEMBED_LECTOR_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` +6 |  |
 | `CRISPEMBED_OCR_ORCH_BENCH` | on | off | bool | debug | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_OCR_READING_ORDER_ROWS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_OVISOCR2_FRONTEND` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` +3 |  |

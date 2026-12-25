@@ -5727,7 +5727,9 @@ extern "C" void crispembed_ocr_model_set_max_tokens(void * ctx, int max_tokens) 
         break;
     case OCR_MODEL_QWEN35_OCR: {
         auto * c = (qwen35_ocr_context *)u->ctx;
-        qwen35_ocr_set_max_tokens(c, max_tokens > 0 ? max_tokens : (qwen35_ocr_is_xiaomi0(c) ? 4096 : 2048));
+        const int default_cap = qwen35_ocr_lector_size(c) ? 3500 : qwen35_ocr_is_medusa02(c) ? 512 :
+                                qwen35_ocr_is_xiaomi0(c) ? 4096 : 2048;
+        qwen35_ocr_set_max_tokens(c, max_tokens > 0 ? max_tokens : default_cap);
         break;
     }
     case OCR_MODEL_MINICPM_OCR:
@@ -5861,7 +5863,8 @@ extern "C" int crispembed_ocr_model_set_prompt(void * ctx, const char * prompt) 
         });
     }
     case OCR_MODEL_QWEN35_OCR:
-        if (!reset && (qwen35_ocr_is_ovisocr2((const qwen35_ocr_context *)u->ctx) ||
+        if (!reset && (qwen35_ocr_lector_size((const qwen35_ocr_context *)u->ctx) ||
+                       qwen35_ocr_is_ovisocr2((const qwen35_ocr_context *)u->ctx) ||
                        qwen35_ocr_is_ovisocr3((const qwen35_ocr_context *)u->ctx)))
             return 0;
         if (!reset && strlen(prompt) > 65536) return 0;
@@ -6518,6 +6521,8 @@ static ocr_orchestrator::engine map_engine(int e) {
         return E::mineru25_pro;
     case 26:
         return E::oxr;
+    case 27:
+        return E::lector;
     default:
         return E::dbnet_trocr;
     }
