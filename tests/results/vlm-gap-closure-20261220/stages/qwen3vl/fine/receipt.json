@@ -2,7 +2,7 @@
  "schema": "crispembed.vlm-gap-closure.qwen3vl-fine-receipt.v1",
  "date": "2026-12-20",
  "source_commit": "a628f0cc8ffe5f1b90d575210f592c47eafa8142",
- "host": "Kaggle CPU kernel chr1s4/crispembed-qwen3vl-fine-stage-20261220",
+ "host": "Kaggle CPU kernel ${KAGGLE_ACCOUNT}/crispembed-qwen3vl-fine-stage-20261220",
  "tool": "tools/ci-heavy/qwen3vl_stage_diff.py --fine-stages",
  "model": "Qwen/Qwen3-VL-2B-Instruct",
  "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
