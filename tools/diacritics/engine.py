@@ -15,6 +15,19 @@ class Result(C.Structure):
     _fields_ = [("text", C.c_void_p), ("text_length", C.c_size_t), ("letters", C.POINTER(Letter)), ("letter_count", C.c_size_t)]
 
 
+class Word(C.Structure):
+    _fields_ = [
+        ("input_offset", C.c_uint32), ("input_length", C.c_uint32),
+        ("output_offset", C.c_uint32), ("output_length", C.c_uint32),
+        ("certainty", C.c_float), ("reading_offset", C.c_uint32), ("reading_count", C.c_uint32),
+    ]  # fmt: skip
+
+
+class Words(C.Structure):
+    _fields_ = [("marked", Result), ("words", C.POINTER(Word)), ("word_count", C.c_size_t),
+                ("readings", C.c_void_p), ("readings_length", C.c_size_t)]  # fmt: skip
+
+
 class Diacritizer:
     def __init__(self, library: str, model: str, threads: int = 1) -> None:
         lib = self.lib = C.CDLL(library)
@@ -49,6 +62,24 @@ class Diacritizer:
 
     def restore(self, text: str, flags: int = 0) -> str:
         return self.read(text, flags)[0]
+
+    def words(self, text: str, flags: int = 0, doubtful: float = 0.8, others: int = 2):
+        """The marked text, and for each word its place in the input in UTF-8, its certainty, itself, and other readings."""
+        data, result, f = text.encode(), Words(), self.lib.crispembed_diacritizer_read_words
+        f.argtypes = [C.c_void_p, C.c_char_p, C.c_size_t, C.c_uint32, C.c_float, C.c_uint32, C.POINTER(Words)]
+        self.lib.crispembed_diacritizer_words_free.argtypes = [C.POINTER(Words)]
+        status = f(self.model, data, len(data), flags, doubtful, others, C.byref(result))
+        if status:
+            raise RuntimeError(f"diacritizer status {status}")
+        out, pool = C.string_at(result.marked.text, result.marked.text_length), C.string_at(result.readings, result.readings_length)
+        words = [
+            ((w.input_offset, w.input_offset + w.input_length), w.certainty,
+             out[w.output_offset : w.output_offset + w.output_length].decode(),
+             [r.decode() for r in pool[w.reading_offset :].split(b"\0")[: w.reading_count]])
+            for w in result.words[: result.word_count]
+        ]  # fmt: skip
+        self.lib.crispembed_diacritizer_words_free(C.byref(result))
+        return out.decode(), words
 
     def scores(self, ids):
         """ids: numpy int32 of at most one window. Returns [characters, labels]."""

@@ -189,6 +189,23 @@ Ichkil gives no letter more than about 0.9, so a limit for the product cannot wo
 and older Hebrew the two measures rank words about equally well (0.945 both, 0.906 and 0.902). There CrispFolio compares the product with the
 shares of its texts, and the fitted values made that worse: 88.9 instead of 89.1 % of the Medea.
 
+### Other readings of doubtful words
+
+`crispembed_diacritizer_read_words` gives each word the probability of the choice where the model is
+least sure, and words below a limit get other readings, the likeliest first. Here for the limit 0.8,
+with the words that stand alone in up to 6,300 words of each text:
+
+| Text | Words right | Doubtful | Of all wrong words | Second reading right | Second or third |
+|---|---:|---:|---:|---:|---:|
+| Arabic news, Ichkil Q8 | 88.5 % | 18.1 % | 66.5 % | 47 % | 63 % |
+| Classical Arabic, Ichkil Q8 | 95.4 % | 10.5 % | 78.1 % | 63 % | 73 % |
+| Dicta test texts, Nakdimon F16 | 91.6 % | 14.7 % | 76.9 % | 38 % | 48 % |
+| Euripides and Xenophon, ancient-greek-accents Q8 | 91.8 % | 9.0 % | 59.2 % | 49 % | 82 % |
+| Mishnah, older-hebrew-points Q8 | 79.9 % | 23.9 % | 73.1 % | 28 % | 38 % |
+
+The last two columns are shares of the doubtful words that are wrong. The probability is not fitted as
+above, and the marked text is the same with and without the readings.
+
 ## Corrections to the first proposal
 
 | Proposal | Finding |

@@ -22,7 +22,7 @@ from ._oxr_layout import CrispOXRLayout
 from ._systemone import CrispSystemOne
 from ._marker import CrispMarker
 from ._doc_split import CrispDocSplit, SplitDocument
-from ._diacritizer import CrispDiacritizer, MarkedLetter, MarkedText
+from ._diacritizer import CrispDiacritizer, MarkedLetter, MarkedText, MarkedWord, MarkedWords
 
 __all__ = [
     "CrispDiacritizer",

@@ -115,6 +115,88 @@ std::string restore(crispembed_diacritizer * model, const std::string & text, ui
     return out;
 }
 
+struct word {
+    std::string input, output;
+    float certainty;
+    std::vector<std::string> readings;
+};
+
+std::vector<word> read_words(crispembed_diacritizer * model, const std::string & text, uint32_t flags = 0,
+                             float doubtful = 2.0f, uint32_t max_readings = 3) {
+    crispembed_diacritizer_words r;
+    const int status =
+        crispembed_diacritizer_read_words(model, text.data(), text.size(), flags, doubtful, max_readings, &r);
+    check(status == CRISPEMBED_DIACRITIZER_OK, "read_words " + text);
+    if (status != CRISPEMBED_DIACRITIZER_OK) return {};
+    const std::string marked(r.marked.text, r.marked.text_length);
+    std::vector<crispembed_diacritizer_letter> letters;
+    check(marked == restore(model, text, flags, &letters), "read_words marks like restore");
+    check(letters.size() == r.marked.letter_count, "read_words has the letters");
+    std::vector<word> out;
+    size_t from = 0, to = 0, others = 0;
+    for (size_t i = 0; i < r.word_count; ++i) {
+        const auto & w = r.words[i];
+        check(w.input_offset >= from && w.output_offset >= to, "words are in order");
+        // Between words nothing changes.
+        check(text.substr(from, w.input_offset - from) == marked.substr(to, w.output_offset - to), "between words");
+        from = w.input_offset + w.input_length;
+        to = w.output_offset + w.output_length;
+        check(w.certainty >= 0.0f && w.certainty <= 1.0f, "certainty of a word");
+        check(w.reading_count <= (w.certainty < doubtful ? max_readings : 0), "how many readings");
+        out.push_back({ text.substr(w.input_offset, w.input_length),
+                        marked.substr(w.output_offset, w.output_length),
+                        w.certainty,
+                        {} });
+        size_t at = w.reading_offset;
+        for (uint32_t k = 0; k < w.reading_count; ++k) {
+            const std::string other(r.readings + at);
+            at += other.size() + 1;
+            check(other != out.back().output, "another reading is another");
+            check(std::find(out.back().readings.begin(), out.back().readings.end(), other) == out.back().readings.end(),
+                  "a reading comes once");
+            out.back().readings.push_back(other);
+            ++others;
+        }
+        check(at <= r.readings_length || w.reading_count == 0, "readings are inside");
+    }
+    check(text.substr(from) == marked.substr(to), "after the last word");
+    check(max_readings == 0 || r.word_count == 0 || doubtful < 1.0f || others > 0, "there are other readings");
+    crispembed_diacritizer_words_free(&r);
+    check(!r.marked.text && !r.words && !r.readings, "freed words are empty");
+    crispembed_diacritizer_words_free(&r);
+    return out;
+}
+
+void words(crispembed_diacritizer * m, const std::string & text, const std::string & label) {
+    size_t count = 0;
+    for (const word & w : read_words(m, text)) {
+        ++count;
+        check(w.input.find_first_of(" .\n") == std::string::npos, label + "a word has no spaces");
+        for (const auto & other : w.readings)
+            check(without_marks(other) == without_marks(w.input), label + "other readings have the same letters");
+        // A marked word is still one word.
+        if (!w.readings.empty() && !w.output.empty())
+            check(read_words(m, w.output, 0, 2.0f, 0).size() == 1, label + "one word");
+    }
+    check(count > 3, label + "words of the text");
+    check(read_words(m, text, 0, 0.0f).size() == count, label + "words without doubts");
+    check(read_words(m, "").empty() && read_words(m, " . ").empty(), label + "no words");
+    // A letter that the model has no labels for does not end a word, but a digit does.
+    const auto mixed = read_words(m, "a\xCE\xB2"
+                                     "b a1b \xCE\xB2");
+    check(mixed.size() == 3 &&
+              mixed[0].input == "a\xCE\xB2"
+                                "b" &&
+              mixed[1].input == "a",
+          label + "foreign letters");
+    crispembed_diacritizer_words r;
+    check(crispembed_diacritizer_read_words(m, "\xFF", 1, 0, 0.8f, 2, &r) == CRISPEMBED_DIACRITIZER_INPUT_ERROR &&
+              !r.words && !r.marked.text,
+          label + "words of invalid text");
+    check(crispembed_diacritizer_read_words(m, "a", 1, 0, 0.8f, 2, nullptr) == CRISPEMBED_DIACRITIZER_INVALID_ARGUMENT,
+          label + "no room for words");
+}
+
 template <size_t N, size_t I, size_t S>
 void model(const char * name, const unsigned char (&data)[N], const int32_t (&ids)[I], const float (&expected)[S],
            const std::string & text, const std::string & marked) {
@@ -143,6 +225,7 @@ void model(const char * name, const unsigned char (&data)[N], const int32_t (&id
     check(without_marks(marked) == text, label + "the fixture has the same letters");
     check(restore(m, marked) == marked, label + "a marked text stays the same");
     check(restore(m, text, CRISPEMBED_DIACRITIZER_GREEK_SPELLING) == marked, label + "other languages have no grave");
+    words(m, text, label);
     check(restore(m, "").empty(), label + "empty text");
     check(restore(m, "\n .\t") == "\n .\t", label + "text without letters");
     const std::string zero("ab\0ca", 5);
@@ -360,6 +443,22 @@ void greek() {
     check(restore(m, composed, flag) == composed, "composed letters are read");
     check(restore(m, utf8(out), flag) == utf8(out), "letters and marks apart stay so");
 
+    // Other readings are Greek as well, and an accent moves instead of being doubled.
+    size_t several = 0;
+    for (const word & w : read_words(m, text, flag)) {
+        const auto tones = [](const std::string & s) {
+            const auto all = code_points(s);
+            return std::count_if(all.begin(), all.end(), core_greek::is_tone);
+        };
+        for (const auto & other : w.readings) {
+            check(other == core_nfc::normalize(other), "another reading is composed");
+            check(tones(other) <= std::max<std::ptrdiff_t>(1, tones(w.output)), "another reading has one accent");
+            several += tones(other) == 1 && tones(w.output) == 1;
+        }
+    }
+    check(several > 0, "the accent stands elsewhere in another reading");
+    check(read_words(m, greek_text("te d ao"), flag).size() == 1, "words without vowels have no readings");
+
     // Before an enclitic without an accent the acute stays; what is left of de is none.
     size_t found = 0;
     for (size_t i = 0; i + 2 <= words.size(); ++i) {
@@ -402,6 +501,7 @@ static int crispembed_test_main() {
     check(!crispembed_diacritizer_open(nullptr, 1, nullptr, 0), "no path");
     crispembed_diacritizer_close(nullptr);
     crispembed_diacritizer_result_free(nullptr);
+    crispembed_diacritizer_words_free(nullptr);
     model("lstm", lstm_model, lstm_ids, lstm_scores, lstm_text, lstm_marked);
     model("gru", gru_model, gru_ids, gru_scores, gru_text, gru_marked);
     existing_marks();

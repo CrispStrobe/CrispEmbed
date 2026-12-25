@@ -49,5 +49,28 @@ fn restores_marks_and_keeps_the_letters() {
     let kept = marks.restore("a\u{323}b cab", true).unwrap().text;
     assert!(kept.starts_with("a\u{323}b "));
     assert_eq!(marks.restore("", false).unwrap().text, "");
+
+    let read = marks.read_words(&input, false, 2.0, 2).unwrap();
+    assert_eq!(read.text, text("lstm_marked"));
+    assert_eq!(
+        read.words.len(),
+        input
+            .split(|c: char| !c.is_alphabetic() && c != '\u{200d}')
+            .filter(|w| w.contains(['a', 'b', 'c']))
+            .count()
+    );
+    for w in &read.words {
+        assert_eq!(w.text, read.text[w.output.clone()]);
+        assert!(input[w.input.clone()].contains(['a', 'b', 'c']));
+        assert!(w.certainty > 0.0 && w.certainty <= 1.0);
+        assert!(!w.readings.is_empty() && w.readings.len() <= 2 && !w.readings.contains(&w.text));
+    }
+    let sure = marks.read_words(&input, false, 0.0, 2).unwrap();
+    assert!(sure.words.iter().all(|w| w.readings.is_empty()));
+    assert!(marks
+        .read_words("", false, 0.8, 2)
+        .unwrap()
+        .words
+        .is_empty());
     assert!(Diacritizer::new("missing.gguf", 1).is_err());
 }

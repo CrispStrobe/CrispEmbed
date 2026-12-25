@@ -274,6 +274,28 @@ pub struct CrispembedDiacritizerResult {
     pub letter_count: usize,
 }
 
+/// One word; its other readings are NUL-terminated and follow each other.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CrispembedDiacritizerWord {
+    pub input_offset: u32,
+    pub input_length: u32,
+    pub output_offset: u32,
+    pub output_length: u32,
+    pub certainty: c_float,
+    pub reading_offset: u32,
+    pub reading_count: u32,
+}
+
+#[repr(C)]
+pub struct CrispembedDiacritizerWords {
+    pub marked: CrispembedDiacritizerResult,
+    pub words: *mut CrispembedDiacritizerWord,
+    pub word_count: usize,
+    pub readings: *mut c_char,
+    pub readings_length: usize,
+}
+
 /// Opaque document splitter (PageCleave).
 #[repr(C)]
 pub struct CrispembedDocSplitContext {
@@ -1189,6 +1211,16 @@ extern "C" {
         result: *mut CrispembedDiacritizerResult,
     ) -> c_int;
     pub fn crispembed_diacritizer_result_free(result: *mut CrispembedDiacritizerResult);
+    pub fn crispembed_diacritizer_read_words(
+        model: *mut CrispembedDiacritizer,
+        text: *const c_char,
+        length: usize,
+        flags: u32,
+        doubtful: c_float,
+        max_readings: u32,
+        result: *mut CrispembedDiacritizerWords,
+    ) -> c_int;
+    pub fn crispembed_diacritizer_words_free(result: *mut CrispembedDiacritizerWords);
 
     // ── Document splitting (PageCleave) ─────────────────────────────────
     pub fn crispembed_doc_split_init(model_path: *const c_char) -> *mut CrispembedDocSplitContext;
