@@ -1,3 +1,7 @@
+## Lector publication retry — 25 December 2026
+
+Both converters and both quantization recipes ran in [the first attempt](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51841324709). The inventory check incorrectly required Q8_0 for host-side patch and merger projections. These three matrices retain F16 in both quantized variants. The [retry](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51859321073) checks their exact types. Added the missing WebAssembly exclusion stub and recorded formatting-only source changes.
+
 ## Lector quantization and application surfaces — 25 December 2026
 
 [Hosted conversion and publication attempt](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51841324709)
@@ -128,6 +132,13 @@ sentence ends still use it. The original projects' output is not affected.
   `CRISPEMBED_ACCEPT_OPENRAIL_M_LICENSE` is new. Their C entry points no longer leave an older
   refusal behind after a good load. `test-license-load-gate`: 115 checks pass.
 - `restormer-denoise` is MIT, not Apache-2.0.
+
+## 25 December 2026 — no gain from an Arabic word analyser (DIA-08)
+
+Camel Morph was asked about the doubtful words of Ichkil Q8 in three texts (9,082 words). Taking a
+reading that it knows instead of one that it does not know gains 42 words and loses 32. Its order is
+no better than that of the model. Nothing changes in the engine
+([table](docs/diacritics.md#does-an-arabic-word-analyser-help-to-choose), `tools/diacritics/analyser.py`).
 
 ## 25 December 2026 — other readings of doubtful words (DIA-08)
 

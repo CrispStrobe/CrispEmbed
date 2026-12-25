@@ -78,7 +78,7 @@ confidence-based choice between engines is performed.
 ## Quantized models and stage 27
 
 Use the same F16 export as input to each quantization. The Q4_K recipe retains Q8_0
-vision matrices and explicitly quantizes the tied token table to Q4_K.
+vision blocks. Both recipes keep F16 patch and merger projections. Q4_K explicitly quantizes the tied token table to Q4_K.
 
 ```sh
 for base in lector2 lector4; do

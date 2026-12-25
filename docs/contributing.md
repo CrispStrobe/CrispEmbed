@@ -853,6 +853,5 @@ The repository has well over a hundred workflows; keep the Actions queue short.
   `worksheet-cleanup`, `spacy-linux-package`). macOS still runs on the merge to
   `main` and on `workflow_dispatch`, so dispatch the workflow on the branch when
   a PR changes Apple-specific behaviour. The selector-driven Build macOS lane
-  and the macOS clang-format check in `lint.yml` are unchanged: the first is
-  already selected only for Apple/Metal-marked or shared sources, and the
-  second needs the macOS build of clang-format.
+  is unchanged: it is already selected only for Apple/Metal-marked or shared
+  sources. The format check in `lint.yml` runs on Linux since December 2026.

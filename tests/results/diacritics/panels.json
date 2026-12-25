@@ -68,5 +68,15 @@
     "passages": 3789,
     "words": 169823,
     "sha256": "717328614d3029b73af120b46f1bce4f473409c74de6894926eb807c26ef46ed"
+  },
+  "hebrew-rashi": {
+    "passages": 551,
+    "words": 6033,
+    "sha256": "843a8b90aba069e0ad32f07f6d1d9a60a9df1f73b6ab9f62f4e5af7b22b13aea"
+  },
+  "hebrew-yerushalmi": {
+    "passages": 616,
+    "words": 6007,
+    "sha256": "3fd5b120bf102bc0db7505bd0e0418c22eed4b0b3ade8d51136ccf2850bc0370"
   }
 }

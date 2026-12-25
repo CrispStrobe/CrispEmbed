@@ -252,6 +252,17 @@
             "0b1bab873e66685800f51f9e2f25d7f7a88dfd6f Wire Lector stage 27 across APIs and enable grouped Q8_0 and Q4_K CPU inference"
           ],
           "reason": "Explicit Lector gate admits grouped quantized projections alongside Medusa."
+        },
+        {
+          "from_sha256": "7d7a70ca8b96a82bcd58cc8213dc82312fe93ba31dd44c6c3aee0d3abdeb8461",
+          "to_sha256": "86fa4d6e738e334c39846c15bcbf0aad872a557250603fcb3ee6be9e639eb36a",
+          "to_blob": "984026fc6118103fd17b8a6bddb157c33a8b7eeb",
+          "recorded_at_commit": "69021a107721d19ad547efb790e358f7f3084e82",
+          "recorded": "2026-12-25",
+          "changed_by": [
+            "69021a107721d19ad547efb790e358f7f3084e82 Check protected Lector F16 projections, supply WASM stub and format native changes"
+          ],
+          "reason": "clang-format 18 whitespace changes only in the Lector source."
         }
       ]
     },
@@ -405,6 +416,17 @@
             "57b50e0e2099d91fadd6f6bea0b0d0b5c8a90e93 Add gated Lector 4B v2 and 2B v1 page OCR and historical line comparisons"
           ],
           "reason": "Add default-off Lector formats 8 and 9 with separate dense shape checks. Retain the existing format-1 path."
+        },
+        {
+          "from_sha256": "ac20a376caac2530c9e5f35e480f27a6c212a0be1e2a3e4ae2837ee3e51fbc1b",
+          "to_sha256": "5f31916652299577211a470e6bf09006e5c63683ee270fceff43545d793bae82",
+          "to_blob": "8cde07dfa7b227f215e7e179cc41b6d259a09542",
+          "recorded_at_commit": "69021a107721d19ad547efb790e358f7f3084e82",
+          "recorded": "2026-12-25",
+          "changed_by": [
+            "69021a107721d19ad547efb790e358f7f3084e82 Check protected Lector F16 projections, supply WASM stub and format native changes"
+          ],
+          "reason": "clang-format 18 whitespace changes only in the Lector source."
         }
       ]
     },
