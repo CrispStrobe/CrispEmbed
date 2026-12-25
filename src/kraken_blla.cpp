@@ -133,10 +133,10 @@ static void preprocess_blla(const uint8_t * px, int w, int h, int ch, int target
                 const float wx = std::clamp(fx - std::floor(fx), 0.0f, 1.0f);
                 for (int c = 0; c < target_c; ++c) {
                     const int sc = (ch == 1) ? 0 : std::min(c, ch - 1);
-                    const float a = px[(size_t)(y0 * w + x0) * ch + sc] * (1.0f - wx) +
-                                    px[(size_t)(y0 * w + x1) * ch + sc] * wx;
-                    const float b = px[(size_t)(y1 * w + x0) * ch + sc] * (1.0f - wx) +
-                                    px[(size_t)(y1 * w + x1) * ch + sc] * wx;
+                    const float a =
+                        px[(size_t)(y0 * w + x0) * ch + sc] * (1.0f - wx) + px[(size_t)(y0 * w + x1) * ch + sc] * wx;
+                    const float b =
+                        px[(size_t)(y1 * w + x0) * ch + sc] * (1.0f - wx) + px[(size_t)(y1 * w + x1) * ch + sc] * wx;
                     const float v = (a * (1.0f - wy) + b * wy) / 255.0f;
                     out[(size_t)c * out_h * out_w + (size_t)y * out_w + x] = v;
                     if (v > max_val) max_val = v;
@@ -327,9 +327,8 @@ static std::vector<Point2f> rdp_simplify(const std::vector<Point2f> & pts, float
 
 static std::vector<Point2f> convex_hull(std::vector<Point2f> pts) {
     if (pts.size() <= 3) return pts;
-    std::sort(pts.begin(), pts.end(), [](const Point2f & a, const Point2f & b) {
-        return a.x < b.x || (a.x == b.x && a.y < b.y);
-    });
+    std::sort(pts.begin(), pts.end(),
+              [](const Point2f & a, const Point2f & b) { return a.x < b.x || (a.x == b.x && a.y < b.y); });
     auto cross = [](const Point2f & o, const Point2f & a, const Point2f & b) {
         return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
     };
@@ -421,11 +420,10 @@ static std::string vectorize_to_json(const float * heatmap, int channels, int hm
                 a.max_x = std::max(a.max_x, x);
                 a.max_y = std::max(a.max_y, y);
                 // Keep perimeter pixels for compact convex hull
-                const bool edge = (x == 0 || x == hm_w - 1 || y == 0 || y == hm_h - 1 ||
-                                   rlabels[(size_t)y * hm_w + (x - 1)] != lbl ||
-                                   rlabels[(size_t)y * hm_w + (x + 1)] != lbl ||
-                                   rlabels[(size_t)(y - 1) * hm_w + x] != lbl ||
-                                   rlabels[(size_t)(y + 1) * hm_w + x] != lbl);
+                const bool edge =
+                    (x == 0 || x == hm_w - 1 || y == 0 || y == hm_h - 1 || rlabels[(size_t)y * hm_w + (x - 1)] != lbl ||
+                     rlabels[(size_t)y * hm_w + (x + 1)] != lbl || rlabels[(size_t)(y - 1) * hm_w + x] != lbl ||
+                     rlabels[(size_t)(y + 1) * hm_w + x] != lbl);
                 if (edge) a.boundary_pts.push_back({ (x + 0.5f) * sx, (y + 0.5f) * sy });
             }
         }
@@ -460,11 +458,10 @@ static std::string vectorize_to_json(const float * heatmap, int channels, int hm
     std::vector<LineOut> lines;
     if (baseline_idx >= 0 && baseline_idx < channels) {
         const float * bl_map = heatmap + (size_t)baseline_idx * plane;
-        const float * st_map = (start_sep_idx >= 0 && start_sep_idx < channels)
-                                   ? heatmap + (size_t)start_sep_idx * plane
-                                   : nullptr;
-        const float * en_map = (end_sep_idx >= 0 && end_sep_idx < channels) ? heatmap + (size_t)end_sep_idx * plane
-                                                                            : nullptr;
+        const float * st_map =
+            (start_sep_idx >= 0 && start_sep_idx < channels) ? heatmap + (size_t)start_sep_idx * plane : nullptr;
+        const float * en_map =
+            (end_sep_idx >= 0 && end_sep_idx < channels) ? heatmap + (size_t)end_sep_idx * plane : nullptr;
 
         std::vector<uint8_t> bmask(plane, 0);
         for (size_t i = 0; i < plane; ++i) {
@@ -551,9 +548,8 @@ static std::string vectorize_to_json(const float * heatmap, int channels, int hm
         // Seed columns in order of horizontal start
         std::vector<size_t> x_order(lines.size());
         std::iota(x_order.begin(), x_order.end(), 0);
-        std::sort(x_order.begin(), x_order.end(), [&](size_t a, size_t b) {
-            return lines[a].baseline.front().x < lines[b].baseline.front().x;
-        });
+        std::sort(x_order.begin(), x_order.end(),
+                  [&](size_t a, size_t b) { return lines[a].baseline.front().x < lines[b].baseline.front().x; });
         for (size_t idx : x_order) {
             const float lx0 = lines[idx].baseline.front().x;
             const float lx1 = lines[idx].baseline.back().x;
@@ -930,9 +926,8 @@ extern "C" const char * kraken_blla_segment(kraken_blla_context * ctx, const uin
 
     const float bl_t = baseline_threshold > 0.0f ? baseline_threshold : 0.30f;
     const float rg_t = region_threshold > 0.0f ? region_threshold : 0.50f;
-    ctx->last_json = vectorize_to_json(ctx->last_heatmap.data(), cur_c, cur_h, cur_w, width, height,
-                                       ctx->start_sep_idx, ctx->end_sep_idx, ctx->baseline_idx, ctx->region_idx, bl_t,
-                                       rg_t);
+    ctx->last_json = vectorize_to_json(ctx->last_heatmap.data(), cur_c, cur_h, cur_w, width, height, ctx->start_sep_idx,
+                                       ctx->end_sep_idx, ctx->baseline_idx, ctx->region_idx, bl_t, rg_t);
     return ctx->last_json.c_str();
 }
 

@@ -1446,10 +1446,10 @@ static int resize_normalize_kraken(const ppocrv6_ocr_context * ctx, const uint8_
                 const float wx = std::clamp(fx - std::floor(fx), 0.0f, 1.0f);
                 for (int c = 0; c < 3; ++c) {
                     const int sc = ch == 1 ? 0 : std::min(c, ch - 1);
-                    const float a = px[(size_t)(y0 * w + x0) * ch + sc] * (1.0f - wx) +
-                                    px[(size_t)(y0 * w + x1) * ch + sc] * wx;
-                    const float b = px[(size_t)(y1 * w + x0) * ch + sc] * (1.0f - wx) +
-                                    px[(size_t)(y1 * w + x1) * ch + sc] * wx;
+                    const float a =
+                        px[(size_t)(y0 * w + x0) * ch + sc] * (1.0f - wx) + px[(size_t)(y0 * w + x1) * ch + sc] * wx;
+                    const float b =
+                        px[(size_t)(y1 * w + x0) * ch + sc] * (1.0f - wx) + px[(size_t)(y1 * w + x1) * ch + sc] * wx;
                     const float v = (a * (1.0f - wy) + b * wy) / 255.0f;
                     resized[(size_t)c * H * rw + (size_t)y * rw + x] = v;
                     if (v > max_val) max_val = v;
@@ -1512,8 +1512,7 @@ static const char * recognize_svtr(ppocrv6_ocr_context * c, std::vector<float> &
         silu(residual);
         if (!apply_conv(c1, pooled, ph, pw, y, oh, ow_full)) return nullptr;
         silu(y);
-        const int valid_tokens =
-            (c->kraken_mode && seq_len > 0) ? std::clamp(seq_len / 8, 1, ow_full) : ow_full;
+        const int valid_tokens = (c->kraken_mode && seq_len > 0) ? std::clamp(seq_len / 8, 1, ow_full) : ow_full;
         if (c->kraken_mode && valid_tokens < ow_full) {
             // Kraken LightSVTRNeck zeros padded columns before and after
             // local_conv so the 1x7 depthwise kernel does not mix right-context
@@ -1828,7 +1827,8 @@ static const char * recognize_nchw(ppocrv6_ocr_context * c, const std::vector<fl
     const int pw = (c->kraken_mode && seq_len > 0) ? std::clamp(seq_len / 8, 1, w) : w;
     std::vector<float> seq((size_t)pw * c->head_dw.in_ch);
     for (int t = 0; t < pw; ++t)
-        for (int cc = 0; cc < c->head_dw.in_ch; ++cc) seq[(size_t)t * c->head_dw.in_ch + cc] = x[(size_t)cc * h * w + t];
+        for (int cc = 0; cc < c->head_dw.in_ch; ++cc)
+            seq[(size_t)t * c->head_dw.in_ch + cc] = x[(size_t)cc * h * w + t];
     pp_diff_report(c, "ppocrv6.head_input", seq.data(), seq.size());
     c->result.clear();
     std::vector<float> all_logits;
