@@ -41,6 +41,22 @@
     - Verified iso-luminant RGB preservation (`max_abs(rgb - gray) > 2.6`) and both kill-switches (`CRISPEMBED_TROCR_BYTE_LEVEL_BPE=0`, `CRISPEMBED_TROCR_RGB=0`).
     - Real `LaMOP/TrOCR_Manicule_2026_Latin_Medieval` converted to F16 GGUF (480 tensors, 333.9M params, 638.3 MB): 12-layer ViT F16 encoder parity vs NumPy reference `cos=0.9999997` (`max_abs=1.37e-2`), verbatim Latin line decode (`"In principio erat uerbum."`), and clean accented UTF-8 decode (`"A la mêmoire de l'église"`, zero mojibake).
 
+## 25 December 2026 — licences of the registry compared with their sources
+
+- `hmer-hw` and `bttr-hw` were listed as MIT, but their weights are CC BY-NC-SA 3.0 (trained on
+  CROHME). `surya-det` limits commercial use. All three were downloaded without consent and now
+  ask for it.
+- `hat-sr-x4` is Apache-2.0, not MIT; SmolDocling is CDLA-Permissive-2.0; `xlmr-ner-hrl` is
+  AFL-3.0 (the entry said `other*`).
+- PixelHacker and Moebius stay MIT: the files were converted from revisions under MIT. On 10
+  December the authors put later copies of the same files under the HUSTVL License 1.0. It also
+  allows conversion and commercial use, if the licence is passed on and closed products name the
+  model and its address. The entries now link the revision that was converted.
+- `tests/check_registry_licenses.py` had stopped at Hugging Face's request limit after about 300 of
+  417 entries and still passed, which hid all this. It now asks once per repository, waits and
+  repeats, and fails if more than 5 % stay unanswered. It also fails if a restricted model
+  downloads without consent, or upstream changes a licence after the converted revision.
+
 ## 24 December 2026 — a model for Ancient Greek accents (DIA-05)
 
 `tools/diacritics/train/greek.py` trained 4.9M weights on Perseus without the

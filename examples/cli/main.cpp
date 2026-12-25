@@ -1489,7 +1489,7 @@ static int cli_main(int argc, char ** argv) {
 
     // Full OCR pipeline orchestrator (--ocr-pipeline FILE): source-type
     // routing + per-stage cleanup (classical + optional NAFNet denoise) +
-    // accept-gate escalation. Models default to surya-det + qwen2vl-ocr.
+    // accept-gate escalation. The detector defaults to dbnet-det.
     if (!ocr_pipeline_path.empty()) {
         auto resolve = [&](const std::string & n) { return crispembed_mgr::resolve_model(n, true, accepted_license); };
         // T11: every ocr_orchestrator::engine value must have a CLI name —

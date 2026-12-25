@@ -222,7 +222,8 @@ with gr.Blocks(title="CrispEmbed", theme=gr.themes.Soft()) as demo:
 
     with gr.Tab("Math OCR"):
         gr.Markdown("Upload an image of a math equation. "
-                     "Returns LaTeX via on-device neural OCR (HMER).")
+                     "Returns LaTeX via on-device neural OCR (HMER). "
+                     "The model weights are CC BY-NC-SA 3.0, for non-commercial use only.")
         image_in = gr.Image(label="Math equation image", type="numpy")
         ocr_btn = gr.Button("Recognize", variant="primary")
         ocr_out = gr.Textbox(label="Result", lines=4)

@@ -24,6 +24,10 @@ PRs #276-#349.
 - **Rust.** `deskew_consensus` is now a `DeskewConsensus` value (`true.into()` works), and
   `OcrStageSpec` and `OcrCleanupSpec` have new fields. End struct literals with
   `..Default::default()`.
+- **Three more models ask for consent before the download.** `hmer-hw` and `bttr-hw` were listed as
+  MIT, but their weights are CC BY-NC-SA 3.0: pass `--accept-license cc-by-nc-sa-3.0`. `surya-det`
+  may not be used by companies above USD 5 million in revenue or funding, nor for products that
+  compete with Datalab's: `--accept-license openrail-m`.
 - The C API only gained functions and constants.
 
 ## New: split a page stack into documents

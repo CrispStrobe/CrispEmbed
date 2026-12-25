@@ -92,8 +92,9 @@ jobs:
       # is the same "breaks with no commit of ours" class main-health exists
       # for, and it would be pure flake on every push.
       #
-      # Transient HF failures degrade to "?" rows rather than "✗": a mismatch
-      # needs both sides non-empty, so a 429 or a timeout cannot fail this.
+      # Each repository is asked once, and again after a pause when HF refuses.
+      # Rows without an answer are "?" and not "✗", but if more than 5 % of the
+      # entries stay without one, the check fails: it has not looked at them.
       - name: Cross-check registry licences against upstream model cards
         run: python tests/check_registry_licenses.py
 

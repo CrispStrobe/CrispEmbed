@@ -70,6 +70,8 @@ on:
       - 'tests/test_ocr_max_tokens_surfaces.py'
       - 'tests/test_ocr_prompt_surfaces.py'
       - 'tests/test_registry_pin_contract.py'
+      - 'tests/test_registry_license_check.py'
+      - 'tests/check_registry_licenses.py'
       - 'tests/test_registry_prefixes.py'
       - 'examples/cli/model_mgr.cpp'
       - 'tools/fetch_model_hashes.py'
@@ -107,6 +109,8 @@ on:
       - 'tests/test_ocr_max_tokens_surfaces.py'
       - 'tests/test_ocr_prompt_surfaces.py'
       - 'tests/test_registry_pin_contract.py'
+      - 'tests/test_registry_license_check.py'
+      - 'tests/check_registry_licenses.py'
       - 'tests/test_registry_prefixes.py'
       - 'examples/cli/model_mgr.cpp'
       - 'tools/fetch_model_hashes.py'
@@ -206,7 +210,9 @@ jobs:
       - name: VLM custom prompt reaches every surface
         run: python tests/test_ocr_prompt_surfaces.py
       - name: Registry hash and size coverage
-        run: python tests/test_registry_pin_contract.py -v
+        run: |
+          python tests/test_registry_pin_contract.py -v
+          python tests/test_registry_license_check.py -v
       - name: Prompt prefixes by registry name and by file
         run: python tests/test_registry_prefixes.py -v
       - name: Offline mode reaches every surface
