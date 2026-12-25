@@ -41,7 +41,7 @@ GGUF = {
              "sha256": "c162d1af62d24db1228fcbc3344e8aa3b572361240a5be741c738014e994536f",
              "bytes": 654593120},
 }
-PANEL_DATASET = "crispembed-vlm-parity-pages"
+PANEL_DATASET = "crispembed-vlm-parity-pages"  # of the account in KAGGLE_ACCOUNT
 
 
 def sha256(path: Path) -> str:
@@ -96,7 +96,7 @@ def find_page(search_roots, scratch: Path) -> Path:
     env = dict(os.environ)
     account = env.get("KAGGLE_ACCOUNT", "").strip()
     if not account:
-        raise RuntimeError("panel page download needs KAGGLE_ACCOUNT, the owner of the dataset")
+        raise RuntimeError("panel page not found; set KAGGLE_ACCOUNT to download it")
     rc = subprocess.run([sys.executable, "-m", "kaggle", "datasets", "download", f"{account}/{PANEL_DATASET}",
                          "-p", str(pages), "--unzip"], env=env, stdout=subprocess.PIPE,
                         stderr=subprocess.STDOUT, text=True, timeout=300)
