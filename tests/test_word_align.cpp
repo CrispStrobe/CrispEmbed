@@ -52,7 +52,7 @@ static std::string show(const std::vector<cut> & cuts) {
 // equal vectors, all others are orthogonal.
 static std::string match(const std::vector<std::string> & src, const std::vector<std::string> & tgt,
                          int longest = 2048) {
-    constexpr int dim = 128;
+    static constexpr int dim = 128;
     const auto states = [](const std::vector<std::string> & text, std::vector<float> & hidden, std::vector<int> & at) {
         at = { 0 };
         for (const std::string & one : text) {
@@ -83,8 +83,10 @@ static int check_division(int & checks) {
         failures++;
         printf("FAIL %s: %s, expected %s\n", what, got.c_str(), want.c_str());
     };
-    const char * const words[] = { "One",    ".",   "Two!", "\"",    "\"", "three",  "\u3002",
-                                   "\u300D", "3.5", "",     nullptr, ")",  "\u0964", "Hm\u2026\u201D" };
+    const char * const words[] = {
+        "One",          ".",   "Two!", "\"",    "\"", "three",        "\xe3\x80\x82",
+        "\xe3\x80\x8d", "3.5", "",     nullptr, ")",  "\xe0\xa5\xa4", "Hm\xe2\x80\xa6\xe2\x80\x9d"
+    };
     std::string got;
     for (char e : sentence_ends(words, 14)) got += e ? '1' : '0';
     same(got, "01111011000011", "sentence ends");
@@ -116,6 +118,7 @@ static int check_division(int & checks) {
     same(match({ "abcd", "mnop" }, { "abcd", "qrstuvwx", "mnop" }), "0-1/0-1 1-2/2-3 ", "an added sentence");
     same(match({ "abcd", "", "mnop" }, { "abcd", "mnop" }), "0-1/0-1 2-3/1-2 ", "a sentence without tokens");
     same(match({ "abcd" }, {}), "", "no target");
+    same(match({ "abcd" }, { "" }), "", "empty-token target sentence");
     const std::vector<std::string> many = { "abcd", "efgh", "ijkl", "mnop", "qrst", "uvwx", "ABCD", "EFGH" };
     const std::string pairs = match(many, many);
     same(pairs, "0-1/0-1 1-2/1-2 2-3/2-3 3-4/3-4 4-5/4-5 5-6/5-6 6-7/6-7 7-8/7-8 ", "many sentences");

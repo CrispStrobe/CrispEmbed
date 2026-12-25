@@ -189,8 +189,7 @@ bool test_grouped_gdn_parity() {
     qwen35_ocr::decoder_outputs ref0;
     std::vector<float> gkv0, pipe0;
     if (!qwen35_ocr::decoder_cpu(dw, ac, h0.data(), pos0, 1, T0, 2, nullptr, ref0) ||
-        !gkv.forward(h0.data(), T0, 2, gkv0, nullptr, nullptr, pos0) ||
-        !pipe.forward(h0.data(), T0, pos0, pipe0)) {
+        !gkv.forward(h0.data(), T0, 2, gkv0, nullptr, nullptr, pos0) || !pipe.forward(h0.data(), T0, pos0, pipe0)) {
         std::fprintf(stderr, "FAIL: prefill forward failed\n");
         return false;
     }
@@ -199,8 +198,8 @@ bool test_grouped_gdn_parity() {
     const float max_gkv0 = max_abs_diff(ref0.logits, gkv0);
     const double cos_pipe0 = cosine_sim(ref0.logits, pipe0);
     const float max_pipe0 = max_abs_diff(ref0.logits, pipe0);
-    std::printf("PREFILL T=4: graph_kv cos=%.9f max=%.3e | pipeline cos=%.9f max=%.3e\n", cos_gkv0, max_gkv0,
-                cos_pipe0, max_pipe0);
+    std::printf("PREFILL T=4: graph_kv cos=%.9f max=%.3e | pipeline cos=%.9f max=%.3e\n", cos_gkv0, max_gkv0, cos_pipe0,
+                max_pipe0);
     if (cos_gkv0 < 0.999999 || max_gkv0 > 1e-4f || cos_pipe0 < 0.999999 || max_pipe0 > 1e-4f) {
         std::fprintf(stderr, "FAIL: prefill grouped-GDN parity mismatch\n");
         return false;
@@ -215,8 +214,7 @@ bool test_grouped_gdn_parity() {
         qwen35_ocr::decoder_outputs refs;
         std::vector<float> gkvs, pipes;
         if (!qwen35_ocr::decoder_cpu(dw, ac, hs.data(), poss, 1, 1, 2, &cache, refs) ||
-            !gkv.forward(hs.data(), 1, 2, gkvs, nullptr, nullptr, poss) ||
-            !pipe.forward(hs.data(), 1, poss, pipes)) {
+            !gkv.forward(hs.data(), 1, 2, gkvs, nullptr, nullptr, poss) || !pipe.forward(hs.data(), 1, poss, pipes)) {
             std::fprintf(stderr, "FAIL: decode step %d forward failed\n", step);
             return false;
         }
@@ -350,7 +348,9 @@ bool test_medusa_frontend_and_fence() {
     }
 
     // Combining marks / medieval UTF-8 round-trip through byte-level BPE.
-    const std::string medieval = "In p\xcc\x83" "ncipio \xc5\xbf" "cript\xc5\xab";
+    const std::string medieval = "In p\xcc\x83"
+                                 "ncipio \xc5\xbf"
+                                 "cript\xc5\xab";
     std::vector<int> enc;
     std::string dec;
     if (!tok.encode(medieval, enc) || !tok.decode(enc, dec) || dec != medieval) {

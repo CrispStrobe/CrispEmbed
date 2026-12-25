@@ -539,10 +539,10 @@ bool ggml_pipeline::forward(const float * hidden, int tokens, const float * posi
             const auto & lw = l.linear;
             const int KH = p.KH, key_group = KH * W;
             const int64_t channels = 2 * int64_t(key_group) + group;
-            ggml_tensor * qkv = p.mm(g, lw.qkv, xn); // [channels, T]
-            ggml_tensor * z = p.mm(g, lw.z, xn);     // [group, T]
-            ggml_tensor * av = p.mm(g, lw.a, xn);    // [H, T]
-            ggml_tensor * bv = p.mm(g, lw.b, xn);    // [H, T]
+            ggml_tensor * qkv = p.mm(g, lw.qkv, xn);                                                  // [channels, T]
+            ggml_tensor * z = p.mm(g, lw.z, xn);                                                      // [group, T]
+            ggml_tensor * av = p.mm(g, lw.a, xn);                                                     // [H, T]
+            ggml_tensor * bv = p.mm(g, lw.b, xn);                                                     // [H, T]
             ggml_tensor * sx = ggml_concat(g, s.conv_state, ggml_cont(g, ggml_transpose(g, qkv)), 0); // [K-1+T, ch]
             ggml_build_forward_expand(
                 gf, ggml_cpy(g, ggml_view_2d(g, sx, K - 1, channels, sx->nb[1], size_t(T) * ggml_element_size(sx)),

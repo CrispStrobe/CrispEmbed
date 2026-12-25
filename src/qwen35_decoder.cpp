@@ -142,9 +142,8 @@ static bool decoder_impl(const decoder_weights & w, const attention_config & c, 
             const int64_t v_group = v_heads * hw;
             if (v_heads < 1 || hw < 1 || channels <= v_group || (channels - v_group) % (2 * hw) != 0) return false;
             const int64_t key_heads = (channels - v_group) / (2 * hw);
-            if (cache &&
-                (cache->conv.size() != size_t(batch) * size_t(channels * layer.linear.conv->ne[0]) ||
-                 cache->recurrent.size() != size_t(batch) * size_t(v_heads * hw * hw)))
+            if (cache && (cache->conv.size() != size_t(batch) * size_t(channels * layer.linear.conv->ne[0]) ||
+                          cache->recurrent.size() != size_t(batch) * size_t(v_heads * hw * hw)))
                 return false;
             const bool ok = key_heads == v_heads
                                 ? linear_cpu(layer.linear, normalized.data(), batch, tokens, threads,

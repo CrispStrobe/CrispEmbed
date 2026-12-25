@@ -484,22 +484,21 @@ extern "C" qwen35_ocr_context * qwen35_ocr_init(const char * path, int threads) 
                                     (format == 4 && core_env::on("CRISPEMBED_XIAOMI_OCR0_INFERENCE") &&
                                      core_env::on("CRISPEMBED_XIAOMI_OCR0_FRONTEND")) ||
                                     (format == 7 && core_env::on("CRISPEMBED_MEDUSA_HTR"));
-        const bool ready = allowed_format && core_gguf::kv_str(meta, "general.architecture", "") == "qwen35_ocr" &&
-                           core_gguf::kv_bool(meta, "qwen35_ocr.tie_word_embeddings", false) &&
-                           core_gguf::kv_bool(meta, "qwen35_ocr.zero_centered_text_norm", false) &&
-                           c->tokenizer.load(meta) && ((format == 2) == c->tokenizer.is_ovisocr2()) &&
-                           ((format == 3) == c->tokenizer.is_ovisocr3()) &&
-                           ((format == 4) == c->tokenizer.is_xiaomi0()) &&
-                           ((format == 7) == c->tokenizer.is_medusa02());
+        const bool ready =
+            allowed_format && core_gguf::kv_str(meta, "general.architecture", "") == "qwen35_ocr" &&
+            core_gguf::kv_bool(meta, "qwen35_ocr.tie_word_embeddings", false) &&
+            core_gguf::kv_bool(meta, "qwen35_ocr.zero_centered_text_norm", false) && c->tokenizer.load(meta) &&
+            ((format == 2) == c->tokenizer.is_ovisocr2()) && ((format == 3) == c->tokenizer.is_ovisocr3()) &&
+            ((format == 4) == c->tokenizer.is_xiaomi0()) && ((format == 7) == c->tokenizer.is_medusa02());
         metadata.reset();
         if (!ready) return nullptr;
         c->backend = ggml_backend_cpu_init();
-        const bool mapped = c->backend && core_gguf::load_weights(path, c->backend, "qwen35-ocr", c->loaded) &&
-                            (c->tokenizer.is_medusa02()
-                                 ? map_medusa02_weights(c->loaded.tensors, *c)
-                                 : (qwen35_ocr::map_small_decoder(c->loaded.tensors, c->decoder) &&
-                                    qwen35_ocr::map_small_vision(c->loaded.tensors, c->vision))) &&
-                            valid_weights(*c);
+        const bool mapped =
+            c->backend && core_gguf::load_weights(path, c->backend, "qwen35-ocr", c->loaded) &&
+            (c->tokenizer.is_medusa02() ? map_medusa02_weights(c->loaded.tensors, *c)
+                                        : (qwen35_ocr::map_small_decoder(c->loaded.tensors, c->decoder) &&
+                                           qwen35_ocr::map_small_vision(c->loaded.tensors, c->vision))) &&
+            valid_weights(*c);
         if (!mapped) return nullptr;
         if (c->tokenizer.is_xiaomi0()) c->max_tokens = 4096;
         if (c->tokenizer.is_medusa02()) c->max_tokens = 512;

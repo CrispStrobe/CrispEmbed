@@ -230,6 +230,17 @@
             "4651fb005150d2d0639d64af06405774388609c8 Record paired CPU decodes, language filters and full alias smoke outcomes"
           ],
           "reason": "HTR-04: allow default-off CRISPEMBED_MEDUSA_HTR=1 in linear_grouped_cpu; formats 1-6 and default paths unchanged"
+        },
+        {
+          "from_sha256": "650bcdf7fa365c8a8308bbb3f143e5da52c618c7131a07799f962acc53d0dab1",
+          "to_sha256": "4dcce2642d97e74f2a483bd539d7159e09228a83f2b2293f91681ed055128325",
+          "to_blob": "4ca96759bb1a735a1b16f3a9cc58cb9fc4ea03a9",
+          "recorded_at_commit": "93ea9af94973f7ab65099891a543900755c14249",
+          "recorded": "2026-12-25",
+          "changed_by": [
+            "dc63184030359675629ed740bc6dc8e3c9f7e36e feat(htr): HTR-04 ENC-PSL/Medusa0.2Line-4B converter, grouped-GDN runtime, and Q4_K qualification"
+          ],
+          "reason": "clang-format HTR-04 Medusa0.2Line-4B gate lines; behavior unchanged"
         }
       ]
     },
@@ -361,6 +372,17 @@
           "recorded": "2026-12-25",
           "changed_by": [],
           "reason": "HTR-04: add default-off format-7 Medusa0.2Line-4B (CRISPEMBED_MEDUSA_HTR=1) mapper and dynamic hidden width; formats 1-6 unchanged"
+        },
+        {
+          "from_sha256": "70174b181ec0309d6cd81ade0c74c4ad024498027fc45a8bffeb7ee097ee0d7f",
+          "to_sha256": "39c5d2f38094fdeb5dcb2c4708751b01165b912715956cc892411f4a4e23e062",
+          "to_blob": "acd82b92673f9bd16b028e6f85b15261e2d46e4f",
+          "recorded_at_commit": "93ea9af94973f7ab65099891a543900755c14249",
+          "recorded": "2026-12-25",
+          "changed_by": [
+            "dc63184030359675629ed740bc6dc8e3c9f7e36e feat(htr): HTR-04 ENC-PSL/Medusa0.2Line-4B converter, grouped-GDN runtime, and Q4_K qualification"
+          ],
+          "reason": "clang-format HTR-04 Medusa0.2Line-4B mapper lines; behavior unchanged"
         }
       ]
     },

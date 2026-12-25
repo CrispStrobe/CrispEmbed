@@ -105,15 +105,15 @@ bool frontend_tokenizer::load(gguf_context * meta) {
         source == "ENC-PSL/Medusa0.2Line-4B" && revision == "2e891246c709976eb8fd90274932d1f08debcb15";
     if (!lighton && !ovis && !ovis3 && !xiaomi0 && !medusa02) return false;
     if (xiaomi0 && (!core_env::on("CRISPEMBED_XIAOMI_OCR0_FRONTEND") || !xiaomi0_profile::metadata(meta))) return false;
-    if (medusa02 && (!core_env::on("CRISPEMBED_MEDUSA_HTR") ||
-                     core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) != 7 ||
-                     core_gguf::kv_str(meta, "qwen35_ocr.profile", "") != "medusa02-4b" ||
-                     core_gguf::kv_str(meta, "qwen35_ocr.profile.prompt_order", "") != "text-first" ||
-                     core_gguf::kv_u32(meta, "qwen35_ocr.image_min_pixels", 0) != 65536 ||
-                     core_gguf::kv_u32(meta, "qwen35_ocr.image_max_pixels", 0) != 401408 ||
-                     core_gguf::kv_u32(meta, "qwen35_ocr.primary_eos_id", 0) != 248046 ||
-                     core_gguf::kv_u32(meta, "tokenizer.ggml.eos_token_id", 0) != 248046 ||
-                     core_gguf::kv_i32_array(meta, "qwen35_ocr.stop_token_ids") != std::vector<int>{ 248044, 248046 }))
+    if (medusa02 &&
+        (!core_env::on("CRISPEMBED_MEDUSA_HTR") || core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) != 7 ||
+         core_gguf::kv_str(meta, "qwen35_ocr.profile", "") != "medusa02-4b" ||
+         core_gguf::kv_str(meta, "qwen35_ocr.profile.prompt_order", "") != "text-first" ||
+         core_gguf::kv_u32(meta, "qwen35_ocr.image_min_pixels", 0) != 65536 ||
+         core_gguf::kv_u32(meta, "qwen35_ocr.image_max_pixels", 0) != 401408 ||
+         core_gguf::kv_u32(meta, "qwen35_ocr.primary_eos_id", 0) != 248046 ||
+         core_gguf::kv_u32(meta, "tokenizer.ggml.eos_token_id", 0) != 248046 ||
+         core_gguf::kv_i32_array(meta, "qwen35_ocr.stop_token_ids") != std::vector<int>{ 248044, 248046 }))
         return false;
     if (ovis && (!core_env::on("CRISPEMBED_OVISOCR2_FRONTEND") ||
                  core_gguf::kv_u32(meta, "qwen35_ocr.format_version", 0) != 2 ||
@@ -331,8 +331,9 @@ bool frontend_tokenizer::image_prompt(const std::string & prompt, int image_toke
     if (xiaomi0_ && !xiaomi0_profile::task_prompt(prompt, effective_prompt)) return false;
     if (medusa02_) {
         if (effective_prompt.empty()) effective_prompt = medusa02_default_prompt;
-        rendered = "<|im_start|>user\n" + effective_prompt +
-                   "<|vision_start|><|image_pad|><|vision_end|><|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+        rendered =
+            "<|im_start|>user\n" + effective_prompt +
+            "<|vision_start|><|image_pad|><|vision_end|><|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
     } else {
         rendered = (ovis_ || ovis3_)
                        ? image_template_

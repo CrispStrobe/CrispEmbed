@@ -463,6 +463,7 @@ std::vector<float> unit_rows(const sentence & s) {
 // match_sentences for texts of moderate length
 std::vector<block> match_stretch(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
                                  const std::vector<int> & tgt_at) {
+    if (src.n_tokens <= 0 || tgt.n_tokens <= 0) return {};
     const int m = (int)src_at.size() - 1, n = (int)tgt_at.size() - 1;
 
     std::vector<float> src_fit((size_t)src.n_tokens * n, -1.0f), tgt_fit((size_t)tgt.n_tokens * m, -1.0f);
@@ -536,7 +537,8 @@ std::vector<block> match_stretch(const sentence & src, const std::vector<int> & 
 
 std::vector<block> match_sentences(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
                                    const std::vector<int> & tgt_at, int longest) {
-    if (!src.hidden || !tgt.hidden || src.dim <= 0 || src.dim != tgt.dim) return {};
+    if (!src.hidden || !tgt.hidden || src.n_tokens <= 0 || tgt.n_tokens <= 0 || src.dim <= 0 || src.dim != tgt.dim)
+        return {};
     if (src_at.size() < 2 || tgt_at.size() < 2) return {};
     if (src_at.back() != src.n_tokens || tgt_at.back() != tgt.n_tokens) return {};
 
