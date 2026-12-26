@@ -96,12 +96,22 @@ last letter of each word, where most case endings stand.
 | WikiNews (17,001 words) | Ichkil 0.3 | 4.0 % | 88.3 % | 94.3 % |
 | Fadel test, first 600 lines (classical, 29,205 words) | Ichkil 0.3 | 1.7 % | 96.3 % | 97.9 % |
 | Qur'an, 500 verses, Uthmani spelling (5,398 words) | Ichkil 0.3 | 10.8 % | 78.9 % | 84.4 % |
+| Van Dyck's Bible, five books (20,419 words) | Ichkil 0.3, Q8 | 4.9 % | 87.3 % | 90.7 % |
+| | CATT encoder-only | 6.7 % | 81.8 % | 86.1 % |
 
 `q8_0` changes no figure for Ichkil by more than 0.07 points. CATT and Shakkala
 figures come from the outputs in CATT's own repository. The authors of Ichkil
 removed the test sets from its training data by an 8-gram filter; this was not
-checked. The Qur'an figure includes differences of spelling. CATT and Shakkala
-were not measured on classical text.
+checked. The Qur'an figure includes differences of spelling.
+
+Van Dyck's Bible of 1865 is in the public domain and not from Tashkeela: Ruth,
+Proverbs, Jonah, Mark and Ephesians, from [eBible.org](https://ebible.org/arb-vd),
+with a plain alif for one with wasla. There Ichkil has 9 points fewer than on the
+Fadel test, which is from Tashkeela, so expect about one word in eight to be wrong
+in literary prose that it has not learnt from. On every other verse, 1.1 of these
+12.7 points are the vowel on an alif that begins a sentence (اَلْحِكْمَةُ), which
+Ichkil leaves out; the others are other readings. CATT was run with its own code by
+`tools/diacritics/catt.py`. Shakkala was not, as it is far behind on news.
 
 **Ancient Greek.** 752,317 words by 12 authors, learnt from 9.2 million words by
 other authors ([Perseus](https://github.com/PerseusDL/canonical-greekLit),

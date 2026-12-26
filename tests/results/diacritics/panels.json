@@ -14,6 +14,11 @@
     "words": 5398,
     "sha256": "01fd4295f9d46ed282d847b9a37341acf4f5a9a5228e5ff938f1c7c224327675"
   },
+  "arabic-vandyck": {
+    "passages": 1881,
+    "words": 20419,
+    "sha256": "f44e6b79f5cf561d41a1963fdc7681f19d8714e5c0d0beb42c31f1ca42c2f52d"
+  },
   "arabic-wikinews": {
     "passages": 400,
     "words": 17001,

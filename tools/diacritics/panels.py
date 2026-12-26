@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the texts that diacritics are measured on, from pinned sources.
 
-  python tools/diacritics/panels.py OUT [--sources FOLDER] [--only hebrew,arabic,greek] [--freeze]
+  python tools/diacritics/panels.py OUT [--sources FOLDER] [--only hebrew,arabic,van-dyck,greek] [--freeze]
 
 One passage a line, with its marks. The texts are not in this repository; their
 hashes are, in tests/results/diacritics/panels.json, and a panel with another
@@ -14,6 +14,7 @@ hash is an error. --freeze writes that file. Sources are cloned into FOLDER
   hebrew-rashi-{train,dev}, hebrew-yerushalmi-{train,dev}  the other books and tractates of these editions
   hebrew-{aggadah,legends}-{train,dev}  pointed prose, only with --only ben-yehuda; needs pyarrow
   arabic-{news,wikinews,classical,quran}
+  arabic-vandyck                  Ruth, Proverbs, Jonah, Mark and Ephesians of 1865, public domain, not from Tashkeela
   greek-{train,test}              Perseus (CC BY-SA 4.0); the test authors are not in train
   greek-dev                       small authors in Perseus that are not in greek-test
   greek-text                      Perseus with punctuation, without the authors of both
@@ -32,6 +33,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 FROZEN = Path(__file__).resolve().parents[2] / "tests/results/diacritics/panels.json"
@@ -48,6 +50,14 @@ FILES = {
 HEBREW_TEST = ("Ruth", "Jonah", "Mal", "Eccl", "Isa")
 HEBREW_DEV = ("Judg", "Hos", "Lam", "Ezra")
 # One tractate of each order.
+# eBible.org builds its archive anew from time to time, so each book has its hash.
+VAN_DYCK = ("https://ebible.org/Scriptures/arb-vd_usfm.zip", {
+    "09-RUTarb-vd.usfm": "d65cf85f07373c951ac42f61282cffd54fb90247133605d509ad08c25c24f42f",
+    "21-PROarb-vd.usfm": "35b97766ecd7a7eba3c4e2ec27037fafbbc02c63ffe6d0d9e8c935c48bcb0a4c",
+    "33-JONarb-vd.usfm": "8d401e2755fc1012895f9c0072e58ad4114bab222cf3e65dda7ef7f9cd57b9ad",
+    "71-MRKarb-vd.usfm": "8246b899fcd2ec22de1211533a7a8d5308554fdec013e58ead30b52d69a7a4a6",
+    "79-EPHarb-vd.usfm": "d9c8d418371e8fedca4529ad39b7b065415c27eaaea6bb21912dcf51873ac529",
+})  # fmt: skip
 MISHNAH = FROZEN.with_name("mishnah-sources.json")
 RABBINIC = FROZEN.with_name("rabbinic-sources.json")
 MISHNAH_TEST = ("Berakhot", "Sukkah", "Sotah", "Makkot", "Tamid", "Yadayim")
@@ -285,6 +295,25 @@ def arabic(folder: Path):
     yield "arabic-quran", [clean(v["text"]) for c in chapters[::9] for v in c["verses"]][:500]
 
 
+def van_dyck(folder: Path):
+    url, books = VAN_DYCK
+    path = folder / url.rpartition("/")[2]
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(url) as r:
+            path.write_bytes(r.read())
+    lines = []
+    with zipfile.ZipFile(path) as archive:
+        for name, sha256 in books.items():
+            data = archive.read(name)
+            assert hashlib.sha256(data).hexdigest() == sha256, f"{name} in {path} has another hash"
+            # Verses, without headings. Prints without marks have a plain alif for one with wasla.
+            for verse in re.findall(r"^\\v \S+ (.*?)(?=^\\(?!nb\b|p\b)|\Z)", data.decode("utf-8-sig"), re.M | re.S):
+                text = re.sub(r"\\\w+", " ", verse).replace("\u0671", "\u0627")
+                lines.append(" ".join(nfc(text).split()))
+    yield "arabic-vandyck", lines
+
+
 GREEK = re.compile("[\u0370-\u03ff\u1f00-\u1fff\u0300-\u0345]+[\u2019\u02bc'\u1fbd]?")
 GREEK_TEXT = re.compile(GREEK.pattern + "[,.\u00b7\u0387;:]?")
 
@@ -325,7 +354,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("out", type=Path)
     p.add_argument("--sources", type=Path)
-    p.add_argument("--only", default="hebrew,arabic,greek")
+    p.add_argument("--only", default="hebrew,arabic,van-dyck,greek")
     p.add_argument("--freeze", action="store_true")
     a = p.parse_args()
     sources = a.sources or a.out / "sources"
@@ -333,7 +362,7 @@ def main() -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     wrong = 0
     for language in a.only.split(","):
-        for name, lines in {"hebrew": hebrew, "ben-yehuda": ben_yehuda, "arabic": arabic, "greek": greek}[language](sources):
+        for name, lines in {"hebrew": hebrew, "ben-yehuda": ben_yehuda, "arabic": arabic, "van-dyck": van_dyck, "greek": greek}[language](sources):
             data = ("\n".join(lines) + "\n").encode()
             (a.out / f"{name}.txt").write_bytes(data)
             entry = {"passages": len(lines), "words": sum(len(s.split()) for s in lines), "sha256": hashlib.sha256(data).hexdigest()}
