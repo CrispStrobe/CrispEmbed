@@ -13,11 +13,30 @@ LECTOR = CONVERTER["LECTOR"]
 STOP = {1: "eos", 2: "token_limit", 3: "context_limit", 4: "error", 5: "repetition"}
 
 
-def reading(label, raw, stop, box):
+def repeated_passage(raw):
+    """Flag adjacent copies, including the two-copy failure missed by unlooping."""
+    words = raw.split()
+    for width in range(6, min(32, len(words) // 2) + 1):
+        for start in range(len(words) - 2 * width + 1):
+            mid = start + width
+            if words[start] == words[mid] and words[start:mid] == words[mid:mid + width]:
+                return True
+    return False
+
+
+def reading(label, raw, stop, box, expected_lines=None):
     # A separate retrieval field never replaces the source or silently expands abbreviations.
     search = unicodedata.normalize("NFC", raw).casefold().replace("æ", "ae").replace("œ", "oe")
-    return dict(model=label, box=box, raw=raw, search=search, stop=stop,
-                review=stop not in ("eos", "line") or not raw.strip())
+    row = dict(model=label, box=box, raw=raw, search=search, stop=stop,
+               review=stop not in ("eos", "line") or not raw.strip())
+    if label.startswith("lector-"):
+        row["repeated_passage"] = repeated_passage(raw)
+        row["review"] |= row["repeated_passage"]
+        if expected_lines is not None:
+            count = sum(bool(line.strip()) for line in raw.splitlines())
+            row.update(expected_lines=expected_lines, observed_lines=count)
+            row["review"] |= count != expected_lines
+    return row
 
 
 def page_image(image, side):
@@ -122,6 +141,7 @@ def main():
     p.add_argument("--model", action="append", default=[], metavar="KIND=GGUF")
     p.add_argument("--box", nargs=4, type=int, action="append", metavar=("X", "Y", "RIGHT", "BOTTOM"))
     p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--expected-lines", type=int, help="Expected nonblank lines per Lector crop")
     args = p.parse_args()
     if not args.reference and not args.model:
         p.error("Supply --reference or --model")
@@ -135,6 +155,8 @@ def main():
         models.append((kind, path))
     if (args.reference or any(k in LECTOR for k, _ in models)) and any(k not in LECTOR for k, _ in models):
         p.error("Run page and line models separately")
+    if args.expected_lines is not None and (args.expected_lines < 1 or any(k not in LECTOR for k, _ in models)):
+        p.error("--expected-lines needs a positive count and Lector page models")
     with Image.open(args.image) as source:
         image = ImageOps.exif_transpose(source)
     boxes = regions(image.size, args.box)
@@ -146,7 +168,7 @@ def main():
 
     def record(index, label, raw, stop):
 
-        row = reading(label, raw, stop, boxes[index])
+        row = reading(label, raw, stop, boxes[index], args.expected_lines)
         if trace is not None:
             row.update(trace)
             trace.clear()

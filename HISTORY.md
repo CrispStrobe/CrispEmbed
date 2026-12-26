@@ -9,6 +9,16 @@ It is published under the same name, was read back with the right hash, and is i
 Arabic has a test text that is not from Tashkeela (DIA-07): five books of Van Dyck's Bible, 20,419 words, in
 the public domain. Ichkil has 87.3 % of the words right, CATT 82.0 %, so CATT is not ported.
 
+## CrispEmbed builds next to the current CrispASR again — 26 December 2026
+
+CrispASR's language detection calls `core_cpu_backend::round_activations()` since its pull
+request 784, and CrispEmbed compiles that library against its own copy of the header, so every
+build with both repositories side by side stopped. The copy now has the same code. It changes
+browser builds only, and there only CPU backends made with `core_cpu_backend::init()`: the
+diacritizer, inpainting and the Josev head, none of which the browser builds export. The text
+encoder keeps `CRISPEMBED_WASM_Q8_0_ROUND`, off by default. `test_cross_repo_sync` passes its 21
+checks against CrispASR `3537271`, and the sources of all four shared libraries compile.
+
 ## Points for the Talmud and rabbinic Hebrew, and fewer empty CI runs — 26 December 2026
 
 `older-hebrew-points` went on for four epochs with Rashi on three books and 37 tractates
@@ -27,6 +37,14 @@ no lane. The 32 that build are selected as before; `tests/test_ci_selection.py` 
 excluded file selects a lane. A pull request that is merged before its checks end left them in the
 queue although `main` starts the same ones: [cancel_merged_runs.py](tools/ci/cancel_merged_runs.py),
 run after the merge, cancels those (nine for the pull request of this change).
+
+## Lector 4B on Fraktur newspaper excerpts — 26 December 2026
+
+[Three scans and nine readings](docs/lector-precision.md#mannheim-fraktur-scans)
+showed omissions and duplicated words even with EOS. Q8_0, Q4_K and mixed
+attention scored 339, 342 and 340 edits on 852 characters. The historical
+OCR client flags adjacent repeated passages and checks nonblank lines
+when given `--expected-lines`. No weight or production gate changed.
 
 ## Lector stage comparison and mixed precision — 26 December 2026 UTC
 
