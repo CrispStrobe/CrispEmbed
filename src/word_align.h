@@ -79,6 +79,12 @@ struct block {
 std::vector<block> match_sentences(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
                                    const std::vector<int> & tgt_at, int longest = 2048);
 
+// The same question for texts without sentence ends, cut into pieces of a few words
+// anywhere: a path of pieces {i, j} that belong together. It rises on both sides, a
+// piece may appear several times, and one without a clear partner is not in it.
+std::vector<cut> match_pieces(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
+                              const std::vector<int> & tgt_at, int longest = 2048);
+
 // Whether a sentence can end after word k, for each word: it closes with . ! ? or
 // a similar mark, or it is a quote or bracket after such a word.
 std::vector<char> sentence_ends(const char * const * words, int n_words);

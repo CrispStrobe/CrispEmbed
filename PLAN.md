@@ -464,8 +464,10 @@ awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
   cosine to F32 as in PERFORMANCE.md, then decide the default.
 - Encode many sentence pairs per graph; every sentence is one graph now, and threads
   waiting for each other take about 16 % of the CPU time at 4 threads.
-- Dividing paragraphs (`window`) compares sentences now. Still weak: texts without
-  `.`, `!` or `?`, and MiniLM on ja-en (74.2 against 60.7 sentence by sentence).
+- `window` compares sentences, or pieces of four words where a text has no `.`, `!` or
+  `?`. MiniLM on ja-en gets 74.2 with sentences, but 61.7 on such texts by pieces: try
+  pieces where the sentences match poorly. The other way round, awesome-align is up to
+  two points worse by pieces than by links on zh-en and ja-en.
 - Vectors that applications stored with `all-mpnet-base-v2` before the MPNet fix
   ([record](HISTORY.md)) do not match new ones and have to be computed again. Say
   so in the notes of the release that contains the fix.
