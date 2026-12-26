@@ -460,29 +460,39 @@ std::vector<float> unit_rows(const sentence & s) {
     return out;
 }
 
+struct fits {
+    std::vector<float> src, tgt; // of the tokens on this side to the sentences of the other
+};
+
+fits compare(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
+             const std::vector<int> & tgt_at) {
+    const int m = (int)src_at.size() - 1, n = (int)tgt_at.size() - 1;
+    fits out;
+    out.src.assign((size_t)src.n_tokens * n, -1.0f);
+    out.tgt.assign((size_t)tgt.n_tokens * m, -1.0f);
+    const std::vector<float> a = unit_rows(src), b = unit_rows(tgt);
+    for (int i = 0; i < m; i++)
+        for (int t = src_at[i]; t < src_at[i + 1]; t++)
+            for (int j = 0; j < n; j++) {
+                float & best = out.src[(size_t)t * n + j];
+                for (int u = tgt_at[j]; u < tgt_at[j + 1]; u++) {
+                    const float cosine = dot(&a[(size_t)t * src.dim], &b[(size_t)u * src.dim], src.dim);
+                    best = std::max(best, cosine);
+                    float & back = out.tgt[(size_t)u * m + i];
+                    back = std::max(back, cosine);
+                }
+            }
+    subtract_mean(out.src, n);
+    subtract_mean(out.tgt, m);
+    return out;
+}
+
 // match_sentences for texts of moderate length
 std::vector<block> match_stretch(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
                                  const std::vector<int> & tgt_at) {
     if (src.n_tokens <= 0 || tgt.n_tokens <= 0) return {};
     const int m = (int)src_at.size() - 1, n = (int)tgt_at.size() - 1;
-
-    std::vector<float> src_fit((size_t)src.n_tokens * n, -1.0f), tgt_fit((size_t)tgt.n_tokens * m, -1.0f);
-    {
-        const std::vector<float> a = unit_rows(src), b = unit_rows(tgt);
-        for (int i = 0; i < m; i++)
-            for (int t = src_at[i]; t < src_at[i + 1]; t++)
-                for (int j = 0; j < n; j++) {
-                    float & best = src_fit[(size_t)t * n + j];
-                    for (int u = tgt_at[j]; u < tgt_at[j + 1]; u++) {
-                        const float cosine = dot(&a[(size_t)t * src.dim], &b[(size_t)u * src.dim], src.dim);
-                        best = std::max(best, cosine);
-                        float & back = tgt_fit[(size_t)u * m + i];
-                        back = std::max(back, cosine);
-                    }
-                }
-    }
-    subtract_mean(src_fit, n);
-    subtract_mean(tgt_fit, m);
+    const fits fit = compare(src, src_at, tgt, tgt_at);
 
     // Penalties per token, found on joined gold sentences in four language pairs:
     // for sides of different length, and for each sentence beyond one to one.
@@ -490,18 +500,18 @@ std::vector<block> match_stretch(const sentence & src, const std::vector<int> & 
     constexpr int widest = 3;
     std::vector<std::vector<double>> src_sum, tgt_sum;
     for (int width = 1; width <= widest; width++) {
-        src_sum.push_back(fit_sums(src_fit, src_at, n, width));
-        tgt_sum.push_back(fit_sums(tgt_fit, tgt_at, m, width));
+        src_sum.push_back(fit_sums(fit.src, src_at, n, width));
+        tgt_sum.push_back(fit_sums(fit.tgt, tgt_at, m, width));
     }
     const double ratio = (double)src.n_tokens / tgt.n_tokens;
     const auto score = [&](int i, int j, int a, int b) { // the last a and b of the first i and j sentences
         const double p = src_at[i] - src_at[i - a], q = tgt_at[j] - tgt_at[j - b];
         if (p == 0 || q == 0) return -1.0;
         const std::vector<double> &x = src_sum[b - 1], &y = tgt_sum[a - 1];
-        const double fit = x[(size_t)i * n + j - b] - x[(size_t)(i - a) * n + j - b] +
+        const double sum = x[(size_t)i * n + j - b] - x[(size_t)(i - a) * n + j - b] +
                            ratio * (y[(size_t)j * m + i - a] - y[(size_t)(j - b) * m + i - a]);
         const double gap = std::fabs(std::log((p + 3) / (q * ratio + 3)));
-        return (fit - (uneven * gap + merged * (a + b - 2)) * (p + q * ratio)) / 2;
+        return (sum - (uneven * gap + merged * (a + b - 2)) * (p + q * ratio)) / 2;
     };
 
     static const int shapes[][2] = { { 1, 1 }, { 1, 2 }, { 2, 1 }, { 1, 3 }, { 3, 1 }, { 2, 2 }, { 1, 0 }, { 0, 1 } };
@@ -533,25 +543,105 @@ std::vector<block> match_stretch(const sentence & src, const std::vector<int> & 
     return out;
 }
 
+// match_pieces for texts of moderate length
+std::vector<cut> path_stretch(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
+                              const std::vector<int> & tgt_at) {
+    if (src.n_tokens <= 0 || tgt.n_tokens <= 0) return {};
+    const int m = (int)src_at.size() - 1, n = (int)tgt_at.size() - 1;
+    // How well each pair of pieces fits, less what pairs have to exceed to count.
+    constexpr float least = 0.03f;
+    std::vector<float> pair((size_t)m * n, -least);
+    {
+        const fits fit = compare(src, src_at, tgt, tgt_at);
+        for (int i = 0; i < m; i++)
+            for (int t = src_at[i]; t < src_at[i + 1]; t++)
+                for (int j = 0; j < n; j++)
+                    pair[(size_t)i * n + j] += fit.src[(size_t)t * n + j] / (2 * (src_at[i + 1] - src_at[i]));
+        for (int j = 0; j < n; j++)
+            for (int u = tgt_at[j]; u < tgt_at[j + 1]; u++)
+                for (int i = 0; i < m; i++)
+                    pair[(size_t)i * n + j] += fit.tgt[(size_t)u * m + i] / (2 * (tgt_at[j + 1] - tgt_at[j]));
+    }
+    // A step on both sides counts fully, one on a single side half, and passing over
+    // a piece costs nothing.
+    std::vector<double> best((size_t)(m + 1) * (n + 1), 0.0);
+    std::vector<char> step(best.size(), 0);
+    static const int moves[][2] = { { 1, 1 }, { 1, 0 }, { 0, 1 }, { 1, 0 }, { 0, 1 } };
+    static const double weight[] = { 1.0, 0.5, 0.5, 0.0, 0.0 };
+    for (int i = 1; i <= m; i++)
+        for (int j = 1; j <= n; j++) {
+            const size_t at = (size_t)i * (n + 1) + j;
+            best[at] = -std::numeric_limits<double>::infinity();
+            for (int k = 0; k < 5; k++) {
+                const double total = best[at - (size_t)moves[k][0] * (n + 1) - moves[k][1]] +
+                                     weight[k] * pair[(size_t)(i - 1) * n + j - 1];
+                if (total > best[at]) {
+                    best[at] = total;
+                    step[at] = (char)k;
+                }
+            }
+        }
+    std::vector<cut> out;
+    for (int i = m, j = n; i > 0 && j > 0;) {
+        const int k = step[(size_t)i * (n + 1) + j];
+        if (weight[k] > 0.0) out.push_back({ i - 1, j - 1 });
+        i -= moves[k][0];
+        j -= moves[k][1];
+    }
+    std::reverse(out.begin(), out.end());
+    return out;
+}
+
+bool comparable(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
+                const std::vector<int> & tgt_at) {
+    return src.hidden && tgt.hidden && src.n_tokens > 0 && tgt.n_tokens > 0 && src.dim > 0 && src.dim == tgt.dim &&
+           src_at.size() >= 2 && tgt_at.size() >= 2 && src_at.back() == src.n_tokens && tgt_at.back() == tgt.n_tokens;
+}
+
+// The sentences from `first` on that fit into `size` tokens, at least one.
+int take(const std::vector<int> & at, int first, int size) {
+    const auto it = std::upper_bound(at.begin() + first + 1, at.end(), at[first] + size);
+    return std::max((int)(it - at.begin()) - 1, first + 1);
+}
+
+// The sentences [first, last) alone, and where their tokens start.
+sentence part(const sentence & s, const std::vector<int> & at, int first, int last, std::vector<int> & out) {
+    out.assign(at.begin() + first, at.begin() + last + 1);
+    for (int & x : out) x -= at[first];
+    return sentence{ s.hidden + (size_t)at[first] * s.dim, out.back(), s.dim, nullptr };
+}
+
 } // namespace
+
+std::vector<cut> match_pieces(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
+                              const std::vector<int> & tgt_at, int longest) {
+    if (!comparable(src, src_at, tgt, tgt_at)) return {};
+    const int m = (int)src_at.size() - 1, n = (int)tgt_at.size() - 1;
+    std::vector<cut> out;
+    std::vector<int> a_at, b_at;
+    for (cut from; from.src < m && from.tgt < n;) {
+        const cut to{ take(src_at, from.src, longest), take(tgt_at, from.tgt, longest) };
+        const bool last = to.src == m && to.tgt == n;
+        const sentence a = part(src, src_at, from.src, to.src, a_at), b = part(tgt, tgt_at, from.tgt, to.tgt, b_at);
+        // As in match_sentences, the end of a stretch is matched again with the next.
+        const cut sure{ last ? m : take(src_at, from.src, longest * 3 / 4),
+                        last ? n : take(tgt_at, from.tgt, longest * 3 / 4) };
+        cut next = from;
+        for (const cut & k : path_stretch(a, a_at, b, b_at)) {
+            const cut whole{ from.src + k.src, from.tgt + k.tgt };
+            if (whole.src >= sure.src || whole.tgt >= sure.tgt) break;
+            out.push_back(whole);
+            next = { whole.src + 1, whole.tgt + 1 };
+        }
+        if (last || next.src == from.src) break;
+        from = next;
+    }
+    return out;
+}
 
 std::vector<block> match_sentences(const sentence & src, const std::vector<int> & src_at, const sentence & tgt,
                                    const std::vector<int> & tgt_at, int longest) {
-    if (!src.hidden || !tgt.hidden || src.n_tokens <= 0 || tgt.n_tokens <= 0 || src.dim <= 0 || src.dim != tgt.dim)
-        return {};
-    if (src_at.size() < 2 || tgt_at.size() < 2) return {};
-    if (src_at.back() != src.n_tokens || tgt_at.back() != tgt.n_tokens) return {};
-
-    // The sentences from `first` on that fit into `size` tokens, at least one.
-    const auto take = [](const std::vector<int> & at, int first, int size) {
-        const auto it = std::upper_bound(at.begin() + first + 1, at.end(), at[first] + size);
-        return std::max((int)(it - at.begin()) - 1, first + 1);
-    };
-    const auto part = [](const sentence & s, const std::vector<int> & at, int first, int last, std::vector<int> & out) {
-        out.assign(at.begin() + first, at.begin() + last + 1);
-        for (int & x : out) x -= at[first];
-        return sentence{ s.hidden + (size_t)at[first] * s.dim, out.back(), s.dim, nullptr };
-    };
+    if (!comparable(src, src_at, tgt, tgt_at)) return {};
     const int m = (int)src_at.size() - 1, n = (int)tgt_at.size() - 1;
     std::vector<block> out;
     std::vector<int> a_at, b_at;

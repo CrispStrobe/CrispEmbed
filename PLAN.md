@@ -466,6 +466,21 @@ instead of 10 for a change of the library, and none of them waits for another. N
 - A push to `main` repeats what the pull request ran on the same tree. Let the selector
   skip a lane whose run on the identical tree has passed.
 
+## Fewer jobs in the GitHub queue — 26 December 2026
+
+Jobs of about a minute wait 10 to 35 minutes for a machine, so what counts is how many
+there are ([rules](docs/ci-selection.md)). One job now builds all three Android ABIs, one
+runs the small OCR regression checks, and changes to Python tests that no lane runs start
+none of the ordinary workflows. Open:
+
+- Leaving out all Python tests and tools for WASM and Rust would save their runs for only 4
+  of the last 150 merges, too few for a second set of rules.
+- Compare the waits over a week before and after, not single runs.
+- The workflow path filters cannot follow the lanes more closely: they apply to the
+  `ci:full` label as well, which has to start everything.
+- 11 of the last 25 merges had the same tree as the tested pull request. Their runs on
+  main stay, since they fill the caches and main must be checked completely.
+
 ## Word alignment follow-ups — 24 December 2026
 
 awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
@@ -476,8 +491,13 @@ awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
   cosine to F32 as in PERFORMANCE.md, then decide the default.
 - Encode many sentence pairs per graph; every sentence is one graph now, and threads
   waiting for each other take about 16 % of the CPU time at 4 threads.
-- Dividing paragraphs (`window`) compares sentences now. Still weak: texts without
-  `.`, `!` or `?`, and MiniLM on ja-en (74.2 against 60.7 sentence by sentence).
+- `window` compares sentences, or pieces of four words where a text has no `.`, `!` or
+  `?`. On long ja-en texts with marks, MiniLM is better by pieces (74.2 to 61.7), at 400
+  words hardly (64.9 to 63.0), and the other pairs are better by sentences. Neither the
+  number of links nor their scores show which way is better, so both would need another
+  sign, such as how well the sentences match.
+- Without marks, awesome-align is up to two points worse by pieces than by links on zh-en
+  and ja-en.
 - Vectors that applications stored with `all-mpnet-base-v2` before the MPNet fix
   ([record](HISTORY.md)) do not match new ones and have to be computed again. Say
   so in the notes of the release that contains the fix.
