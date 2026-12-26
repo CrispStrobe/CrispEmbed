@@ -4074,18 +4074,67 @@ extern "C" int crispembed_word_align(crispembed_context * ctx, const char * cons
                 }
                 return true;
             };
+            // CRISPEMBED_WORD_ALIGN_SENTENCES=0 finds sentences that belong together by
+            // the links between their words, window by window, not by comparing all.
+            const bool by_sentences = !core_env::explicitly_off("CRISPEMBED_WORD_ALIGN_SENTENCES");
+            // Text without sentence ends: find the way through both by comparing pieces
+            // of a few words, and align overlapping windows along it. Words near the
+            // edge of a window have their partners in it, so nothing has to be cut.
+            const auto align_along = [&](int s0, int s_end, int t0, int t_end) {
+                static constexpr int piece = 4, margin = 10; // static for MSVC, which does not see them in lambdas
+                const auto pieces = [](int first, int last) {
+                    std::vector<int> out;
+                    for (int w = first; w < last; w += piece) out.push_back(w);
+                    out.push_back(last);
+                    return out;
+                };
+                sentence_states a, b;
+                a.words = pieces(s0, s_end);
+                b.words = pieces(t0, t_end);
+                // Half windows, since hidden states also tell where a token stands in one.
+                const int size = std::max(first_size / 2, 1), step = std::max(first_size / 4, 1);
+                if (!encode_sentences(ctx, src, size, layer, a) || !encode_sentences(ctx, tgt, size, layer, b))
+                    return false;
+                const auto path = word_align::match_pieces(a.all.view(dim), a.tokens, b.all.view(dim), b.tokens);
+                if (path.empty()) return align_by_links(s0, s_end, t0, t_end);
+                std::vector<word_align::cut> range(a.words.size() - 1, { -1, -1 }); // first and last partner
+                for (const auto & k : path) {
+                    if (range[k.src].src < 0) range[k.src].src = k.tgt;
+                    range[k.src].tgt = k.tgt;
+                }
+                for (int from = s0; from < s_end;) {
+                    const int to = std::min(src.window_end(from, step), s_end);
+                    int first = -1, last = -1;
+                    for (int i = (from - s0) / piece; i <= (to - 1 - s0) / piece; i++) {
+                        if (range[i].src < 0) continue;
+                        if (first < 0) first = range[i].src;
+                        last = range[i].tgt;
+                    }
+                    if (first >= 0) {
+                        const int s1 = std::max(from - margin, s0), t1 = std::max(b.words[first] - margin, t0);
+                        const int s2 = std::min({ to + margin, s_end, src.window_end(s1, src.budget) });
+                        const int t2 = std::min({ b.words[last + 1] + margin, t_end, tgt.window_end(t1, tgt.budget) });
+                        if (!align(s1, s2, t1, t2, found)) return false;
+                        for (const auto & l : found)
+                            if (s1 + l.src >= from && s1 + l.src < to)
+                                ctx->last_word_links.push_back({ s1 + l.src, t1 + l.tgt, l.score });
+                    }
+                    from = to;
+                }
+                return true;
+            };
+            const auto align_long = [&](int s0, int s1, int t0, int t1) {
+                return by_sentences ? align_along(s0, s1, t0, t1) : align_by_links(s0, s1, t0, t1);
+            };
             const auto align_part = [&](int s0, int s1, int t0, int t1) {
                 const int size = std::max(src.start[s1] - src.start[s0], tgt.start[t1] - tgt.start[t0]);
-                if (size > std::min({ 2 * first_size, src.budget, tgt.budget })) return align_by_links(s0, s1, t0, t1);
+                if (size > std::min({ 2 * first_size, src.budget, tgt.budget })) return align_long(s0, s1, t0, t1);
                 if (!align(s0, s1, t0, t1, found)) return false;
                 keep(found, s0, t0);
                 return true;
             };
 
             sentence_states a, b;
-            // CRISPEMBED_WORD_ALIGN_SENTENCES=0 finds sentences that belong together by
-            // the links between their words, window by window, not by comparing all.
-            const bool by_sentences = !core_env::explicitly_off("CRISPEMBED_WORD_ALIGN_SENTENCES");
             if (by_sentences) {
                 a.words = sentence_starts(src_ends);
                 b.words = sentence_starts(tgt_ends);
@@ -4115,7 +4164,8 @@ extern "C" int crispembed_word_align(crispembed_context * ctx, const char * cons
                     next((int)a.words.size() - 1, (int)b.words.size() - 1);
                 }
             } else {
-                ok = align_by_links(0, n_src, 0, n_tgt);
+                const bool fits = std::max(src.ids.size(), tgt.ids.size()) <= (size_t)first_size;
+                ok = fits ? align_by_links(0, n_src, 0, n_tgt) : align_long(0, n_src, 0, n_tgt);
             }
             if (!ok) {
                 ctx->last_word_links.clear();

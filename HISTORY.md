@@ -37,6 +37,17 @@ separate from published files and require independent scans before promotion.
 merged after [all 46 checks and workflow results settled](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51905972413)
 on `0a2cd6b66ad928c3c1115cb148cc5176a4543bef`. The presets remain opt-in.
 
+## Word alignment of long texts without sentence marks — 26 December 2026
+
+Verse, lists and other text without `.`, `!` or `?` was divided where few links between
+words cross, which works poorly if these links are poor. The `window` option now finds
+the path through both texts by comparing pieces of four words, and aligns overlapping
+windows along it. Alignment error rate on texts of about 300 to 500 words that were not
+used for tuning: multilingual MiniLM on fr-en 29.8 before, 13.6 now, on zh-en 42.8 and
+33.4; awesome-align Q8_0 on fr-en 10.1 and 7.0. awesome-align loses 0.6 points on zh-en
+and 1.9 on ja-en. Texts with sentence marks have the same error rates as before.
+[All rows](docs/word-alignment.md#paragraphs).
+
 ## Lector consumer checks and precision audit — 26 December 2026 UTC
 
 [CrispFolio #31](https://github.com/CrispStrobe/CrispFolio/pull/31) pins

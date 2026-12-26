@@ -499,8 +499,9 @@ CRISPEMBED_API crispembed_word_align_params crispembed_word_align_default_params
 // Both methods were made for single sentences and link more words wrongly the
 // longer a text is. For paragraphs set `window`: the texts are divided at sentence
 // ends that belong together, which are looked for in windows of that many subwords
-// (128 is a good value), and each part is aligned alone. Texts beyond the encoder's
-// limit (510 subwords for mBERT and XLM-R) are always divided.
+// (128 is a good value), and each part is aligned alone. Without sentence ends,
+// overlapping windows are aligned. Texts beyond the encoder's limit (510 subwords for
+// mBERT and XLM-R) are always divided.
 CRISPEMBED_API int crispembed_word_align(crispembed_context * ctx, const char * const * src_words, int n_src,
                                          const char * const * tgt_words, int n_tgt,
                                          const crispembed_word_align_params * params,

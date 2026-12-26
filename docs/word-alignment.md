@@ -98,9 +98,12 @@ paragraphs, set `window` to 128.
 With `window` set, both texts are cut into sentences, and each sentence is compared
 with all sentences of the other text by the vectors of its subwords. Sentences that
 belong together are then aligned alone. One sentence may correspond to up to three,
-and a sentence without a counterpart gets no links. A part that is still longer than
-two windows, or a text without `.`, `!`, `?` or similar marks, is divided where few
-links cross, looking at windows of that many subwords.
+and a sentence without a counterpart gets no links.
+
+A text without `.`, `!`, `?` or similar marks that is longer than one window, and a
+part still longer than two, is not divided. Pieces of four words are compared in the
+same way to find the path through both texts, and overlapping windows along it are
+aligned, so words near the edge of a window still have their partners in it.
 
 Without `window`, texts are aligned as a whole like in the original projects. Only
 texts beyond the encoder's limit (510 subwords per side for mBERT and XLM-R) are
@@ -109,7 +112,7 @@ beyond the limit then get no links, and a warning goes to stderr.
 
 Alignment error rate with `window` 128, lower is better. Each row is ten texts of
 20 joined sentence pairs, about 300 to 500 words. "By links" is the older method,
-which looks for sentence ends in the links between words and is still there with
+which divides texts by the links between words and is still there with
 `CRISPEMBED_WORD_ALIGN_SENTENCES=0`:
 
 | Model | Text | Sentence by sentence | By links | Default |
@@ -142,9 +145,28 @@ which looks for sentence ends in the links between words and is still there with
 The default is a little worse for awesome-align on complete zh-en and ja-en texts,
 and better in all other rows. MiniLM is too weak for ja-en either way. The penalties
 of the method were chosen on the first five texts of each language; on the other
-five it gains as much. Without any `.`, `!` or `?` both methods are the same, and
-further from sentence by sentence: 8.8 against 4.1 for awesome-align on fr-en (four
-texts), 41.1 against 30.2 for MiniLM on zh-en.
+five it gains as much.
+
+The same texts without any `.`, `!` and `?`, three or four of each language that were
+not used to choose the sizes:
+
+| Model | Text | By links | Default |
+|---|---|---|---|
+| awesome-align Q8_0 | fr-en | 10.1 | 7.0 |
+| | fr-en, not translated | 12.4 | 10.3 |
+| | ro-en | 25.9 | 24.6 |
+| | zh-en | 17.3 | 17.9 |
+| | zh-en, not translated | 20.5 | 20.8 |
+| | ja-en | 44.4 | 46.3 |
+| SimAlign, multilingual MiniLM | fr-en | 29.8 | 13.6 |
+| | ro-en | 43.2 | 32.5 |
+| | ro-en, not translated | 47.6 | 35.4 |
+| | zh-en | 42.8 | 33.4 |
+| | zh-en, not translated | 48.3 | 36.4 |
+| | ja-en | 74.6 | 61.7 |
+
+SimAlign gains in every row. awesome-align gains on fr-en and ro-en and loses up to two
+points on zh-en and ja-en.
 
 Aligned as a whole, texts of this length are of little use: 50.9 for awesome-align
 on a fr-en text of 610 words. The default takes 10 to 40 % less time than the older

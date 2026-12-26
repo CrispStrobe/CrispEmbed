@@ -2,6 +2,7 @@
 """Model-free regression tests for CI routing and its required result checks."""
 
 import ast
+import functools
 import importlib.util
 import contextlib
 import io
@@ -392,6 +393,54 @@ class GitDiffTests(unittest.TestCase):
         self.git("commit", "-qm", "fixture change")
         return self.git("rev-parse", "HEAD")
 
+    def shallow(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        target = Path(directory.name) / "checkout"
+        self.git("clone", "--no-local", "--depth=1", "-q", self.repo.as_uri(), str(target))
+        return target
+
+    def test_shallow_merge_fetches_both_parents_once(self):
+        self.git("checkout", "-qb", "feature")
+        self.commit_file("src/word_align.cpp", "// native\\n")
+        head = self.commit_file("docs/guide.md", "notes\\n")
+        self.git("checkout", "-qb", "base", self.base)
+        base = self.commit_file("src/new-unrelated.cpp", "// base\\n")
+        self.git("merge", "--no-ff", "-qm", "merge fixture", head)
+        checkout = self.shallow()
+        event = {"pull_request": {"base": {"sha": base}, "head": {"sha": head}}}
+        with patch.object(ci, "git", wraps=ci.git) as calls:
+            result = ci.select_event("pull_request", event, checkout)
+            again = ci.select_event("pull_request", event, checkout)
+        fetches = [call.args for call in calls.call_args_list if call.args[1] == "fetch"]
+        self.assertEqual(fetches, [(checkout, "fetch", "--no-tags", "--no-recurse-submodules",
+                                    "--depth=64", "origin", base, head)])
+        self.assertEqual(result, again)
+        self.assertFalse(result["full"])
+        self.assertEqual(result["paths"], ["docs/guide.md", "src/word_align.cpp"])
+        self.assertTrue(result["lanes"]["native_windows"])
+
+    def test_push_fetches_only_endpoint_trees(self):
+        middle = self.commit_file("src/word_align.cpp", "// native\\n")
+        head = self.commit_file("docs/guide.md", "notes\\n")
+        checkout = self.shallow()
+        result = ci.select_event("push", {"before": self.base, "after": head}, checkout)
+        self.assertEqual(result["paths"], ["docs/guide.md", "src/word_align.cpp"])
+        self.assertTrue(result["lanes"]["native"])
+        with self.assertRaises(subprocess.CalledProcessError):
+            ci.git(checkout, "cat-file", "-e", middle + "^{commit}")
+
+    def test_batched_fetch_fails_closed(self):
+        checkout = self.shallow()
+        event = {"pull_request": {"base": {"sha": self.base}, "head": {"sha": "1" * 40}}}
+        report = ci.select_event("pull_request", event, checkout)
+        self.assertTrue(report["full"])
+        self.assertTrue(all(report["lanes"].values()))
+        event["pull_request"]["head"]["sha"] = "--upload-pack=bad"
+        with patch.object(ci, "git") as calls:
+            self.assertTrue(ci.select_event("pull_request", event, checkout)["full"])
+        calls.assert_not_called()
+
     def test_pr_uses_cumulative_diff_even_when_last_commit_is_docs(self):
         self.commit_file("src/inpaint_temporal.cpp", "int temporal;\n")
         head = self.commit_file("docs/note.md", "later docs\n")
@@ -641,6 +690,8 @@ class DependencyClosureTests(unittest.TestCase):
                 self.assertTrue(ci.selection([path])["lanes"]["native_tests"])
 
 
+# Five jobs check every tracked path against the same finite set of globs.
+@functools.lru_cache(maxsize=512)
 def github_glob(pattern: str):
     """GitHub Actions path glob: * stops at /, ** crosses it, ? is one char."""
     out, i = "", 0
@@ -845,6 +896,30 @@ class LeanPullRequestWorkflowTests(unittest.TestCase):
                             self.assertIn("github.event_name == 'workflow_dispatch'", conditions[0])
                         else:
                             self.assertIn(f"env.{variable} != 'false'", conditions[0])
+
+    def test_android_builds_and_uploads_every_abi_the_bundle_places(self):
+        # One job for all processors: a failed one must fail it, and the bundle and
+        # the release scripts keep finding one artifact for each.
+        jobs = workflow_jobs("build.yml")
+        head, steps = jobs["build-android"]
+        abis = re.search(r"(?m)^      ABIS: (.+)$", head).group(1).split()
+        uploads = [step for step in steps if "uses: actions/upload-artifact" in step]
+        self.assertEqual([re.findall(r"(?m)^          (?:name|path): (\S+)$", step) for step in uploads],
+                         [[f"android-{abi}", f"android-package/{abi}/"] for abi in abis])
+        self.assertIn(f"for abi in {' '.join(abis)}; do", "".join(jobs["bundle-flutter"][1]))
+        build = next(step for step in steps if step.startswith("name: Build\n"))
+        self.assertIn('|| failed="$failed $abi"', build)
+        self.assertRegex(build, r'if \[ -n "\$failed" \]; then .*exit 1; fi')
+
+    def test_single_job_keeps_the_checkout_it_selected(self):
+        for filename, (lane, _) in SINGLE.items():
+            text = (ROOT / ".github/workflows" / filename).read_text()
+            with self.subTest(filename=filename):
+                self.assertEqual(text.count("uses: actions/checkout@"), 1)
+                recursive = "" if lane == "rust" else " --recursive"
+                expected = "git submodule update --init" + recursive + " --depth 1"
+                self.assertIn(expected, text)
+                self.assertLess(text.index("uses: ./.github/actions/ci-select"), text.index(expected))
 
     def test_single_job_builds_unless_its_selector_says_false(self):
         # The job cannot be skipped apart from drafts and labels, so its result

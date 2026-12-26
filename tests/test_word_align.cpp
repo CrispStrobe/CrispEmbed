@@ -48,13 +48,13 @@ static std::string show(const std::vector<cut> & cuts) {
     return out;
 }
 
-// Matches texts whose tokens are given as one letter each: equal letters have
-// equal vectors, all others are orthogonal.
-static std::string match(const std::vector<std::string> & src, const std::vector<std::string> & tgt,
-                         int longest = 2048) {
+// Texts whose tokens are given as one letter each: equal letters have equal
+// vectors, all others are orthogonal.
+struct lettered {
     static constexpr int dim = 128;
-    const auto states = [](const std::vector<std::string> & text, std::vector<float> & hidden, std::vector<int> & at) {
-        at = { 0 };
+    std::vector<float> hidden;
+    std::vector<int> at = { 0 };
+    explicit lettered(const std::vector<std::string> & text) {
         for (const std::string & one : text) {
             for (char c : one) {
                 hidden.resize(hidden.size() + dim, 0.0f);
@@ -62,17 +62,24 @@ static std::string match(const std::vector<std::string> & src, const std::vector
             }
             at.push_back((int)(hidden.size() / dim));
         }
-    };
-    std::vector<float> a, b;
-    std::vector<int> a_at, b_at;
-    states(src, a, a_at);
-    states(tgt, b, b_at);
+    }
+    sentence view() const { return { hidden.data(), at.back(), dim, nullptr }; }
+};
+
+static std::string match(const std::vector<std::string> & src, const std::vector<std::string> & tgt,
+                         int longest = 2048) {
+    const lettered a(src), b(tgt);
     std::string out;
-    for (const block & k : match_sentences({ a.data(), a_at.back(), dim, nullptr }, a_at,
-                                           { b.data(), b_at.back(), dim, nullptr }, b_at, longest))
+    for (const block & k : match_sentences(a.view(), a.at, b.view(), b.at, longest))
         out += std::to_string(k.from.src) + "-" + std::to_string(k.to.src) + "/" + std::to_string(k.from.tgt) + "-" +
                std::to_string(k.to.tgt) + " ";
     return out;
+}
+
+static std::string path(const std::vector<std::string> & src, const std::vector<std::string> & tgt,
+                        int longest = 2048) {
+    const lettered a(src), b(tgt);
+    return show(match_pieces(a.view(), a.at, b.view(), b.at, longest));
 }
 
 static int check_division(int & checks) {
@@ -126,6 +133,18 @@ static int check_division(int & checks) {
     same(match(many, many, 1), pairs, "sentences longer than a stretch");
     same(match({ "abcd", "efgh", "ijkl" }, { "abcd", "....", ",,,,", "::::", ";;;;", "efgh", "ijkl" }, 16), "0-1/0-1 ",
          "partners behind the next stretch");
+
+    same(path({ "abcd", "efgh", "ijkl" }, { "abcd", "efgh", "ijkl" }), "0/0 1/1 2/2 ", "pieces one to one");
+    same(path({ "abcd", "efgh", "ijkl" }, { "abcd", "qrst", "uvwx", "efgh", "ijkl" }), "0/0 1/3 2/4 ",
+         "added pieces are passed over");
+    same(path({ "abcd", "qrst", "uvwx", "efgh" }, { "abcd", "efgh" }), "0/0 3/1 ", "pieces that were not translated");
+    same(path({ "abcdefgh", "ijkl" }, { "abcd", "efgh", "ijkl" }), "0/0 0/1 1/2 ", "one piece translated as two");
+    same(path({ "abcd", "", "mnop" }, { "abcd", "mnop" }), "0/0 2/1 ", "a piece without tokens");
+    same(path({ "abcd" }, {}), "", "no target pieces");
+    const std::string steps = path(many, many);
+    same(steps, "0/0 1/1 2/2 3/3 4/4 5/5 6/6 7/7 ", "many pieces");
+    same(path(many, many, 16), steps, "pieces in stretches of four");
+    same(path(many, many, 1), "", "stretches of one piece have nothing to compare");
     return failures;
 }
 

@@ -153,35 +153,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
-  # llama.cpp <-> CrispEmbed VL-model interop merges. Pure Python, no binary,
-  # no network: synthesizes tiny fixtures and drives the real merge/export
-  # scripts. Guards the silent 2026-07-12 interop bugs (Qwen2-VL: identity
-  # naming, special-token injection, temporal-patch concat, merge<->export
-  # inverse; SmolVLM: q/k un-permute, fc1/fc2 inversion, patch flatten).
-  mmproj-interop:
-    if: "${{ (inputs.pcs_capture != true) && github.event.pull_request.draft != true }}"
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - name: Install deps
-        run: python -m pip install --quiet numpy gguf
-      - name: Qwen2-VL mmproj interop round-trip
-        run: python tests/test_mmproj_interop.py
-      - name: SmolVLM merge structure + un-permute
-        run: python tests/test_mmproj_smolvlm.py
-      - name: InternVL merge structure (QKV fuse, arch-conditional un-permute)
-        run: python tests/test_mmproj_internvl.py
-      - name: Unified merge dispatcher (projector_type routing)
-        run: python tests/test_mmproj_dispatch.py
-
-  # Tier 0: schema + parser + guard unit tests. No binary, no network.
+  # Tiers 0 and 1 in one job: each check takes seconds, but every job waits for a
+  # machine, and the preflight waited for a second one after the first.
+  # Tier 0: schema + parser + guard unit tests. No binary, no network, no packages.
   smoke:
     if: "${{ (inputs.pcs_capture != true) && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -247,27 +225,40 @@ jobs:
           CRISPEMBED_GGUF_DIR: ${{ vars.CRISPEMBED_GGUF_DIR }}
         run: python tests/test_image_root.py
 
-  # Tier 1: HEAD-check every pinned HF artifact the manifest references.
-  preflight:
-    if: "${{ (inputs.pcs_capture != true) && github.event.pull_request.draft != true }}"
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    needs: smoke
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
+      # Tier 1: HEAD-check every pinned HF artifact the manifest references.
       - name: Preflight pinned artifacts
+        if: ${{ !cancelled() }}
         # Every manifest artifact is public. Do not inject an expired token:
         # huggingface_hub rejects it with 401 instead of falling back anonymously.
         run: env -u HF_TOKEN -u HUGGING_FACE_HUB_TOKEN python tests/regression/preflight.py
+
+      # llama.cpp <-> CrispEmbed VL-model interop merges. Pure Python, no binary,
+      # no network: synthesizes tiny fixtures and drives the real merge/export
+      # scripts. Guards the silent 2026-07-12 interop bugs (Qwen2-VL: identity
+      # naming, special-token injection, temporal-patch concat, merge<->export
+      # inverse; SmolVLM: q/k un-permute, fc1/fc2 inversion, patch flatten).
+      - name: Install deps
+        if: ${{ !cancelled() }}
+        run: python -m pip install --quiet numpy gguf
+      - name: Qwen2-VL mmproj interop round-trip
+        if: ${{ !cancelled() }}
+        run: python tests/test_mmproj_interop.py
+      - name: SmolVLM merge structure + un-permute
+        if: ${{ !cancelled() }}
+        run: python tests/test_mmproj_smolvlm.py
+      - name: InternVL merge structure (QKV fuse, arch-conditional un-permute)
+        if: ${{ !cancelled() }}
+        run: python tests/test_mmproj_internvl.py
+      - name: Unified merge dispatcher (projector_type routing)
+        if: ${{ !cancelled() }}
+        run: python tests/test_mmproj_dispatch.py
 
   # Tier 2: full end-to-end on the CPU backend. Nightly / manual only —
   # PRs stop at smoke + preflight so they don't burn build+download time.
   full-cpu:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    needs: preflight
+    needs: smoke
     if: "${{ (inputs.pcs_capture != true && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) && github.event.pull_request.draft != true }}"
     steps:
       - uses: actions/checkout@v4
@@ -463,10 +454,9 @@ jobs:
   # worse than the degraded input (measured with tesseract). See
   # tools/scan_cleanup_bench.py --fail-on-harm.
   scan-cleanup-noharm:
-    if: github.event.pull_request.draft != true
+    if: "${{ (inputs.pcs_capture != true) && github.event.pull_request.draft != true }}"
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    needs: smoke
     steps:
       - uses: actions/checkout@v4
         with: { submodules: recursive }
