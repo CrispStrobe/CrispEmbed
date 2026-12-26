@@ -324,7 +324,11 @@ exact commit whose checks you watched:
 ```bash
 python3 tools/ci/wait_required_checks.py --pr <N> [--repo owner/name] [--sha <reviewed head>]
 gh pr merge <N> --merge --match-head-commit <that sha>
+python3 tools/ci/cancel_merged_runs.py --pr <N> [--repo owner/name]
 ```
+
+The last line cancels what is still queued for the pull request and what `main` runs again
+anyway. It leaves alone the workflows that `main` does not run.
 
 The helper pins the head SHA, re-reads the PR head on every poll and before it
 exits (exit 3 if it moved), reads check runs, statuses and Actions workflow runs

@@ -64,6 +64,6 @@ of Nakdimon 2, trained from scratch for 16 epochs by
 - the Westminster Leningrad Codex, public domain, without nine books for tuning and test;
 - the Mishnah after the Kaufmann manuscript, edited by Dan Be'eri, from Sefaria,
   without the tractates for tuning and test. Sefaria states public domain for 61 of
-  the 63 tractates and nothing for Ta'anit and Avot.
+  the 63 tractates and "unknown" for Ta'anit and Avot, which are of the same edition.
 
 Licence: MIT.

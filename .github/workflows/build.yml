@@ -190,7 +190,7 @@ jobs:
           echo "NATIVE_TESTS=$SELECTED_TESTS" >> "$GITHUB_ENV"
 
       - name: Pinned-head merge polling controls (model-free)
-        run: python3 tests/test_wait_required_checks.py -v
+        run: python3 tests/test_wait_required_checks.py -v && python3 tests/test_cancel_merged_runs.py -v
       - name: Kaggle submission metadata controls (model-free)
         run: python3 tests/test_kpush.py -v
       - name: Test mains route through clean_exit

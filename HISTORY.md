@@ -13,7 +13,9 @@ The five ordinary workflows no longer start for changes that only touch Python t
 lane runs, or the Python of `tools/diacritics` and `tools/arabic_morph`. Of the last 150 merges to
 `main`, 15 started all five on a pull request and again on `main` although the selector then chose
 no lane. The 32 that build are selected as before; `tests/test_ci_selection.py` proves that no
-excluded file selects a lane.
+excluded file selects a lane. A pull request that is merged before its checks end left them in the
+queue although `main` starts the same ones: [cancel_merged_runs.py](tools/ci/cancel_merged_runs.py),
+run after the merge, cancels those (nine for the pull request of this change).
 
 ## Lector consumer checks and precision audit — 26 December 2026 UTC
 
