@@ -65,7 +65,8 @@ Nakdimon 2. It goes on from older-hebrew-points for four epochs, by
 test:
 
 - the Westminster Leningrad Codex, public domain;
-- the Mishnah after the Kaufmann manuscript, edited by Dan Be'eri, public domain;
+- the Mishnah after the Kaufmann manuscript, edited by Dan Be'eri. Sefaria
+  states public domain for 61 of the 63 tractates and nothing for Ta'anit and Avot;
 - Rashi on Exodus, Numbers and Deuteronomy, edited by M. Rosenbaum and A. M.
   Silbermann, London 1929-1934, public domain. Numbers has the points as corrected at
   Sefaria, which does not say by whom;

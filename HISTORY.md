@@ -1,3 +1,20 @@
+## Points for the Talmud and rabbinic Hebrew, and fewer empty CI runs — 26 December 2026
+
+`older-hebrew-points` went on for four epochs with Rashi on three books and 37 tractates
+of the Jerusalem Talmud (DIA-06). Alone the result has 76.8 % of the words of two other
+tractates right, where the rules have 68.5 and the older model 56.9 %, and 76.5 % of Rashi,
+where the rules have 83.4 %. Beside the rules it is better than either
+([measurements](docs/diacritics.md#measurements)). It is published as
+[cstr/rabbinic-hebrew-points-GGUF](https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF),
+was read back with the right hash, and is in the registry with its commit. The older model
+stays: it is better for the Bible and the Mishnah.
+
+The five ordinary workflows no longer start for changes that only touch Python tests which no
+lane runs, or the Python of `tools/diacritics` and `tools/arabic_morph`. Of the last 150 merges to
+`main`, 15 started all five on a pull request and again on `main` although the selector then chose
+no lane. The 32 that build are selected as before; `tests/test_ci_selection.py` proves that no
+excluded file selects a lane.
+
 ## Lector stage comparison and mixed precision — 26 December 2026 UTC
 
 The [portable audit](docs/lector-precision.md) records 48 model/page

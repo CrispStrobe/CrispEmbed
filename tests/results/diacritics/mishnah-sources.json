@@ -1,7 +1,7 @@
 {
  "bucket": "https://storage.googleapis.com/sefaria-export/",
  "path": "json/Mishnah/{order}/{tractate}/Hebrew/Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri.json",
- "licence": "Public domain, as stated by Sefaria",
+ "licence": "Public domain, as stated by Sefaria for 61 tractates; 'unknown' for Ta'anit and Pirkei Avot of the same edition",
  "md5": {
   "Mishnah Arakhin | Seder Kodashim": "aee5e0e9720e8ba760b8eab17b51e90d",
   "Mishnah Avodah Zarah | Seder Nezikin": "95fcccda08ceaae03101991444d10876",
