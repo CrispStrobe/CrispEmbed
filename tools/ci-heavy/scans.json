@@ -1,0 +1,41 @@
+[
+  {
+    "name": "1820_84_0220",
+    "scan": "002-9883/0220.jp2&CVT=jpeg",
+    "image_sha": "b3ceb620a0d5a9a8dda842d8e2c289d9448f369a7ebaba798ef6fadc932132de",
+    "xml_sha": "e8a0a6eabb1730918db29422285430a2b04c697ba58d83b0d081f6b4b87d5942",
+    "lines": [
+      "r1l1",
+      "r1l2",
+      "r1l3",
+      "r1l4",
+      "r1l5"
+    ]
+  },
+  {
+    "name": "1829_73_0295",
+    "scan": "013-9894/0295.jp2&CVT=jpeg",
+    "image_sha": "c067a2cb38ef33697fb7f96bd96567bb04979a318ac73a7c7d7b1b7479dc5c01",
+    "xml_sha": "d94098924fe6da9274862e25412f8bf6ce7fb359a0a16c3afd33bfcf0572730a",
+    "lines": [
+      "r1l1",
+      "r1l2",
+      "r1l3",
+      "r1l4",
+      "r1l5"
+    ]
+  },
+  {
+    "name": "1841_81_0181",
+    "scan": "029-9910/0181.jp2&CVT=jpeg",
+    "image_sha": "98ba7b586a6234b29629baf745038b76b80885a7d8a578c6e85dcf7d297062bd",
+    "xml_sha": "1ea3877311c49f238482e0880ea97caf17c2bc63a70b7ccdf5bbc37e1f49241c",
+    "lines": [
+      "r2l1",
+      "r2l2",
+      "r2l3",
+      "r2l4",
+      "r2l5"
+    ]
+  }
+]
