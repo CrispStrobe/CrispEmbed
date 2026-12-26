@@ -1,0 +1,50 @@
+{
+  "files": {
+    "corpus/pes-pesOPV.txt": {
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/corpus/pes-pesOPV.txt",
+      "sha256": "6e3cfa649c93211948c6212b505f51792782d73b7eafee48f1576bef6bebd652",
+      "revision": "c37eba77fe6a9d88db1792b16d1523ba105c702e"
+    },
+    "metadata/vref.txt": {
+      "url": "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/vref.txt",
+      "sha256": "a7575f550dd2260cf707f98c909a551f5b1ef9c0b52e1e3ccce96df1f2dba845",
+      "revision": "93eeaf7efa57b877a3ed2be5de3fa595a99e069f"
+    },
+    "pes_sentences_detailed.tsv.bz2": {
+      "url": "https://downloads.tatoeba.org/exports/per_language/pes/pes_sentences_detailed.tsv.bz2",
+      "sha256": "b00b0ece608da03b30cf1e0a9bf88d9d3c03256c4c9e068c0335cf0578c5dd90",
+      "revision": "6b2f6087-ab400"
+    },
+    "pes_sentences_base.tsv.bz2": {
+      "url": "https://downloads.tatoeba.org/exports/per_language/pes/pes_sentences_base.tsv.bz2",
+      "sha256": "66072ac034677fee1f2b0b3f2c9c3e2a39b5f666e66821e9c8fbe118012a6f2d",
+      "revision": "6b2f665f-3015a"
+    },
+    "pes-pes_links.tsv.bz2": {
+      "url": "https://downloads.tatoeba.org/exports/per_language/pes/pes-pes_links.tsv.bz2",
+      "sha256": "2b2f6c3bff941fb4ffb6187c03e8c653e2d2d6a3c8ae09469ec0437775ac512c",
+      "revision": "6b2f646b-3d2"
+    },
+    "pes-eng_links.tsv.bz2": {
+      "url": "https://downloads.tatoeba.org/exports/per_language/pes/pes-eng_links.tsv.bz2",
+      "sha256": "7670879bec1bea939054c48cf0f261322b456c9909aa92f3b9bcd410cbcffb64",
+      "revision": "6b2f648d-d170"
+    }
+  },
+  "domains": {
+    "tatoeba": {
+      "credit": "Tatoeba contributors (individual names and sentence IDs in fa.credits.jsonl)",
+      "source": "https://tatoeba.org/en/downloads",
+      "sentence": "https://tatoeba.org/en/sentences/show/{id}",
+      "license": "CC BY 2.0 FR",
+      "terms": "https://creativecommons.org/licenses/by/2.0/fr/"
+    },
+    "pesOPV": {
+      "credit": "The Old Persian Version of the Holy Bible, eBible.org via BibleNLP/ebible",
+      "source": "https://github.com/BibleNLP/ebible/tree/2bde52b4c2cfd7056cf4ed07c48969647df79744",
+      "license": "Public domain",
+      "terms": "https://ebible.org/pesOPV/copyright.htm"
+    }
+  },
+  "changes": "Sentence splitting, surface tokenization, filtering, deduplication and sampling"
+}

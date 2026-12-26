@@ -1,5 +1,14 @@
 # Five-language document pipeline
 
+## Sentence taggers
+
+- [x] Train five compact POS models and three clitic splitters on permitted material. Keep the converted upstream weights for local comparisons.
+- [x] Check the native graph on the hosted worker, compare four precisions per language and family, and [evaluate the Q8 files](validation/nlp/v3/README.md) with both supplied boundaries and raw-text tokenization.
+- [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
+- [ ] Obtain independent, adjudicated historical genre tests and validate the merged application before considering a public release.
+
+## Previous v2 models
+
 The scope is three independent contextual models per language and four GGUF storage formats per model. The pipeline predicts coarse POS, dependencies and token entities. [Usage examples](multilingual-corpora.md) cover the standalone CLI, CrispEmbed, the server and bindings. The [training recipe](../tools/nlp/README.md) includes source pins, split rules and teacher details.
 
 ## Delivery checklist

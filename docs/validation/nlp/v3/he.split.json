@@ -1,0 +1,38 @@
+{
+  "epoch": 3,
+  "margin": 0.0,
+  "dev": {
+    "tokens": 18494,
+    "correct": 17081,
+    "expanded": 6476,
+    "predicted": 6236,
+    "matched": 5305,
+    "same_parts": 17499,
+    "unseen_expanded": 2123,
+    "unseen_predicted": 1916,
+    "unseen_matched": 1375,
+    "accuracy": 0.9235968422190981,
+    "precision": 0.8507055805003207,
+    "recall": 0.8191785052501545,
+    "unseen_precision": 0.7176409185803758,
+    "unseen_recall": 0.6476683937823834
+  },
+  "data_sha256": "a032921f93186ce7bc2ab9e8240320121c45a39c49bb8ea9ca103fcf0ee9dc5e",
+  "classes": 183,
+  "test": {
+    "tokens": 14016,
+    "correct": 12872,
+    "expanded": 4481,
+    "predicted": 4403,
+    "matched": 3610,
+    "same_parts": 13201,
+    "unseen_expanded": 1649,
+    "unseen_predicted": 1567,
+    "unseen_matched": 1075,
+    "accuracy": 0.91837899543379,
+    "precision": 0.8198955257778787,
+    "recall": 0.8056237446998438,
+    "unseen_precision": 0.6860242501595405,
+    "unseen_recall": 0.6519102486355367
+  }
+}

@@ -1,3 +1,7 @@
+## Experimental multilingual sentence POS models — 26 December 2026
+
+Added character and bidirectional sentence LSTMs, clitic splitting and surface projection to the optional C++ ggml pipeline. Trained five compact POS checkpoints from scratch and compared them with five local conversions. The [validation report](docs/validation/nlp/v3/README.md) records the source receipts, precision comparisons and held-out results. Latin clears 95% for compact POS. The other four compact models remain below target. The public registry and existing default files are unchanged.
+
 ## Shared document models — 26 December 2026
 
 Extended the optional C++ and ggml pipeline to [five languages](docs/multilingual-corpora.md). Added a language-selecting C initializer, Python, Rust and Dart entry points, `--nlp LANG MODEL` and `/nlp/analyze`. Preserved the Arabic API. Fit three widths each for Latin, Ancient Greek, Hebrew and Persian. The [evaluation receipts](docs/validation/nlp/README.md) include fine-grained comparisons with F32 and scores on human-annotated treebanks.

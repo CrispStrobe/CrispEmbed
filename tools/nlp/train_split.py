@@ -82,11 +82,14 @@ class Classifier(nn.Module):
         with torch.no_grad():
             self.lookup.weight[0].zero_()
         self.output = nn.Linear(WIDTH, count)
+        self.register_buffer("dropout", torch.full((16,), 0.1), persistent=False)
 
     def forward(self, ids):
         if self.training:
             # Drop lexical and context cues often enough to learn productive affixes.
-            ids = ids.masked_fill(torch.rand(ids.shape, device=ids.device) < 0.1, 0)
+            ids = ids.masked_fill(
+                torch.rand(ids.shape, device=ids.device) < self.dropout, 0
+            )
         return self.output(self.lookup(ids).sum(1).tanh())
 
 
@@ -244,6 +247,14 @@ def train(args):
         raise ValueError("development split required")
     dx = inputs(dev, device)
     model = Classifier(len(rules)).to(device)
+    if args.affix:
+        # Keep productive word boundaries when the lexical/context cues disappear.
+        model.dropout.copy_(
+            torch.tensor(
+                [0.25, 0.04, 0.48, 0.48, 0.38, 0.38, 0.12, 0.12] + [0.04] * 8,
+                device=device,
+            )
+        )
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.008)
     best = None
     for epoch in range(args.epochs if len(rules) > 1 else 1):
@@ -292,6 +303,11 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument(
         "--device", default="cuda" if torch.cuda.is_available() else "cpu"
+    )
+    parser.add_argument(
+        "--affix",
+        action="store_true",
+        help="Drop lexical/context cues more often than affix cues",
     )
     parser.add_argument("--epochs", type=int, default=14)
     parser.add_argument("--seed", type=int, default=261226)

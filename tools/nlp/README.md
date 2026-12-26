@@ -172,3 +172,5 @@ For Dart, put `check_nlp.dart` in the Dart package root and run
 After collecting the results into `docs/validation/nlp/`, run
 `python tools/nlp/report.py`. It checks filenames, hashes, tensor
 thresholds and test denominators before regenerating the table.
+
+See [experimental sentence taggers](V3.md) for v3 training, native evaluation and precision checks.

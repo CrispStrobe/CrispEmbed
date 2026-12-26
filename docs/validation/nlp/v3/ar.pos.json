@@ -1,0 +1,67 @@
+{
+  "language": "ar",
+  "source": "7a23030debd3ffec16a58f503215350d787df91cfb30f3601c2ace1994c4e7f4",
+  "seed": 261226,
+  "dev": [
+    {
+      "epoch": 1,
+      "correct": 23355,
+      "total": 28012
+    },
+    {
+      "epoch": 2,
+      "correct": 24399,
+      "total": 28012
+    },
+    {
+      "epoch": 3,
+      "correct": 24569,
+      "total": 28012
+    },
+    {
+      "epoch": 4,
+      "correct": 24740,
+      "total": 28012
+    },
+    {
+      "epoch": 5,
+      "correct": 25031,
+      "total": 28012
+    },
+    {
+      "epoch": 6,
+      "correct": 25097,
+      "total": 28012
+    },
+    {
+      "epoch": 7,
+      "correct": 25126,
+      "total": 28012
+    },
+    {
+      "epoch": 8,
+      "correct": 25225,
+      "total": 28012
+    },
+    {
+      "epoch": 9,
+      "correct": 25236,
+      "total": 28012
+    },
+    {
+      "epoch": 10,
+      "correct": 25259,
+      "total": 28012
+    },
+    {
+      "epoch": 11,
+      "correct": 25245,
+      "total": 28012
+    },
+    {
+      "epoch": 12,
+      "correct": 25285,
+      "total": 28012
+    }
+  ]
+}
