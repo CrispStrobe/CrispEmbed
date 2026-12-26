@@ -50,6 +50,8 @@ jobs:
             echo "::error::A failing process was hidden by log capture"
             exit 1
           fi
+      - name: Exercise pinned Lector transfers when the embedding host reaps the child
+        run: python3 tests/test_model_download_info_lector.py
       - name: Exercise actual C registry metadata and C-compatible header
         run: |
           mkdir -p build-model-metadata/artifacts
