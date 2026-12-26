@@ -17,6 +17,14 @@ excluded file selects a lane. A pull request that is merged before its checks en
 queue although `main` starts the same ones: [cancel_merged_runs.py](tools/ci/cancel_merged_runs.py),
 run after the merge, cancels those (nine for the pull request of this change).
 
+## Lector 4B on Fraktur newspaper excerpts — 26 December 2026
+
+[Three scans and nine readings](docs/lector-precision.md#mannheim-fraktur-scans)
+showed omissions and duplicated words even with EOS. Q8_0, Q4_K and mixed
+attention scored 339, 342 and 340 edits on 852 characters. The historical
+OCR client flags adjacent repeated passages and checks nonblank lines
+when given `--expected-lines`. No weight or production gate changed.
+
 ## Lector stage comparison and mixed precision — 26 December 2026 UTC
 
 The [portable audit](docs/lector-precision.md) records 48 model/page
