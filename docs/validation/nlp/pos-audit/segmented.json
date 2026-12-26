@@ -1,0 +1,221 @@
+{
+  "ar": {
+    "processors": {
+      "tokenize": "padt",
+      "mwt": "padt",
+      "pos": "padt_nocharlm",
+      "lemma": "padt_nocharlm",
+      "depparse": "padt_nocharlm"
+    },
+    "version": "1.11.0",
+    "fallback_sentences": 0,
+    "surface": {
+      "counts": {
+        "all": 23537,
+        "all_hits": 22473,
+        "single": 20337,
+        "single_hits": 19427,
+        "lexical": 21485,
+        "lexical_hits": 20423,
+        "punct": 2052,
+        "punct_hits": 2050,
+        "multi": 3200,
+        "multi_hits": 3046
+      },
+      "accuracy": {
+        "all": 0.9547945787483536,
+        "single": 0.9552539705954664,
+        "multi": 0.951875,
+        "lexical": 0.9505701652315569
+      },
+      "errors": [
+        [
+          "X→NOUN",
+          259
+        ],
+        [
+          "NOUN→X",
+          111
+        ],
+        [
+          "NOUN→ADJ",
+          100
+        ],
+        [
+          "ADJ→NOUN",
+          91
+        ],
+        [
+          "X→ADJ",
+          73
+        ],
+        [
+          "X→VERB",
+          40
+        ],
+        [
+          "NOUN→ADP",
+          38
+        ],
+        [
+          "VERB→NOUN",
+          33
+        ],
+        [
+          "ADP→NOUN",
+          31
+        ],
+        [
+          "X→DET",
+          30
+        ]
+      ]
+    }
+  },
+  "he": {
+    "processors": {
+      "tokenize": "combined_nocharlm",
+      "mwt": "combined",
+      "pos": "iahltknesset_nocharlm",
+      "lemma": "combined_nocharlm",
+      "depparse": "combined_nocharlm"
+    },
+    "version": "1.11.0",
+    "fallback_sentences": 0,
+    "surface": {
+      "counts": {
+        "all": 1844,
+        "all_hits": 1796,
+        "single": 1356,
+        "single_hits": 1327,
+        "lexical": 1577,
+        "lexical_hits": 1529,
+        "multi": 488,
+        "multi_hits": 469,
+        "punct": 267,
+        "punct_hits": 267
+      },
+      "accuracy": {
+        "all": 0.9739696312364425,
+        "single": 0.9786135693215339,
+        "multi": 0.9610655737704918,
+        "lexical": 0.9695624603677869
+      },
+      "errors": [
+        [
+          "VERB→NOUN",
+          5
+        ],
+        [
+          "NOUN→VERB",
+          4
+        ],
+        [
+          "ADV→CCONJ",
+          3
+        ],
+        [
+          "ADV→NOUN",
+          3
+        ],
+        [
+          "ADJ→VERB",
+          3
+        ],
+        [
+          "NOUN→PROPN",
+          3
+        ],
+        [
+          "NOUN→ADJ",
+          2
+        ],
+        [
+          "PRON→ADP",
+          2
+        ],
+        [
+          "ADV→ADJ",
+          2
+        ],
+        [
+          "ADP→PROPN",
+          2
+        ]
+      ]
+    }
+  },
+  "fa": {
+    "processors": {
+      "tokenize": "perdt",
+      "mwt": "perdt",
+      "pos": "perdt_nocharlm",
+      "lemma": "perdt_nocharlm",
+      "depparse": "perdt_nocharlm"
+    },
+    "version": "1.11.0",
+    "fallback_sentences": 0,
+    "surface": {
+      "counts": {
+        "all": 23770,
+        "all_hits": 23090,
+        "single": 23502,
+        "single_hits": 22834,
+        "lexical": 21641,
+        "lexical_hits": 20961,
+        "punct": 2129,
+        "punct_hits": 2129,
+        "multi": 268,
+        "multi_hits": 256
+      },
+      "accuracy": {
+        "all": 0.9713925115692049,
+        "single": 0.9715768870734406,
+        "multi": 0.9552238805970149,
+        "lexical": 0.9685781618224666
+      },
+      "errors": [
+        [
+          "NOUN→PROPN",
+          126
+        ],
+        [
+          "NOUN→ADJ",
+          103
+        ],
+        [
+          "PROPN→NOUN",
+          103
+        ],
+        [
+          "ADJ→NOUN",
+          92
+        ],
+        [
+          "PROPN→ADJ",
+          26
+        ],
+        [
+          "ADJ→PROPN",
+          22
+        ],
+        [
+          "ADP→NOUN",
+          21
+        ],
+        [
+          "NOUN→ADP",
+          19
+        ],
+        [
+          "PRON→DET",
+          15
+        ],
+        [
+          "ADV→NOUN",
+          14
+        ]
+      ]
+    }
+  }
+}
