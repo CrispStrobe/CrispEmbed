@@ -778,6 +778,18 @@ static const ModelHash k_model_hashes[] = {
       "021729056d2364a2ec7fd714e4323db8faf8abaf262d82d5d311009eb9019e2d" },
     { "https://huggingface.co/cstr/ugarit-grc-alignment-GGUF/resolve/e864213737ddabf964d75f20ede080ee8ef9ee5b/ugarit-grc-alignment-q4_k.gguf",
       "48c3308f46624c43446199a06d0762195dad47d2a5bb1f4b05d5ef574e9112be" },
+    { "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/lector-2b-v1-f16.gguf",
+      "5337ce713a6cf7184218077889fccd10156531a834ddf654b862039bf76fe01b" },
+    { "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/lector-2b-v1-q8_0.gguf",
+      "d59474030c091dc5a51bf97a460f75041a99640d2aeaaf038a9cdc44dc43b1e7" },
+    { "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/lector-2b-v1-q4_k.gguf",
+      "cf7659c1689d3b7ccdf76ad8287c1969d046b851100d749466ec023950ebc5c6" },
+    { "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/lector-4b-v2-f16.gguf",
+      "f4fc2cf89720bf84de70df693401323c33e14e668d9cfa6905caf47fdd47af19" },
+    { "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/lector-4b-v2-q8_0.gguf",
+      "5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f" },
+    { "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/lector-4b-v2-q4_k.gguf",
+      "a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69" },
     { nullptr, nullptr },
 };
 // clang-format on

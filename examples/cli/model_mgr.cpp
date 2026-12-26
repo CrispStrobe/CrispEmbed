@@ -9,6 +9,7 @@
 #include "model_hashes.h" // model_pinned_sha256 (generated)
 
 #include <algorithm>
+#include <cerrno>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -2511,6 +2512,37 @@ static const ModelEntry k_registry[] = {
       "Ugarit: word alignment of Ancient Greek with many languages, Q4_K (--align)", "242 MB", "cc-by-4.0",
       "https://huggingface.co/UGARIT/grc-alignment" },
 
+    { "lector-2b-v1-f16", "lector-2b-v1-f16.gguf",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/"
+      "lector-2b-v1-f16.gguf",
+      "Lector 2B-V1 F16 Latin print (experimental, --ocr-engine lector)", "4.44 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF" },
+    { "lector-2b-v1-q8_0", "lector-2b-v1-q8_0.gguf",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/"
+      "lector-2b-v1-q8_0.gguf",
+      "Lector 2B-V1 Q8_0 Latin print (experimental, --ocr-engine lector)", "2.39 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF" },
+    { "lector-2b-v1-q4_k", "lector-2b-v1-q4_k.gguf",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/"
+      "lector-2b-v1-q4_k.gguf",
+      "Lector 2B-V1 Q4_K Latin print (experimental, --ocr-engine lector)", "1.45 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-2b-v1-GGUF" },
+    { "lector-4b-v2-f16", "lector-4b-v2-f16.gguf",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/"
+      "lector-4b-v2-f16.gguf",
+      "Lector 4B-V2 F16 Latin print (experimental, --ocr-engine lector)", "9.09 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF" },
+    { "lector-4b-v2-q8_0", "lector-4b-v2-q8_0.gguf",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/"
+      "lector-4b-v2-q8_0.gguf",
+      "Lector 4B-V2 Q8_0 Latin print (experimental, --ocr-engine lector)", "4.86 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF" },
+    { "lector-4b-v2-q4_k", "lector-4b-v2-q4_k.gguf",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/"
+      "lector-4b-v2-q4_k.gguf",
+      "Lector 4B-V2 Q4_K Latin print (experimental, --ocr-engine lector)", "2.76 GB", "apache-2.0",
+      "https://huggingface.co/cstr/lector-4b-v2-GGUF" },
+
     { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr }
 };
 
@@ -2655,9 +2687,19 @@ static bool download_file(const std::string & source_url, const std::string & de
 #endif
     // Hash the .tmp before it is renamed into the cache, so a payload that
     // fails the pin never occupies the path a later run would treat as a
-    // valid cache hit. A mismatch deletes the .tmp rather than keeping it for
+    // valid cache hit. On a clean exit a mismatch deletes the .tmp rather than keeping it for
     // resume: resuming onto wrong bytes only produces more wrong bytes.
-    auto install_if_verified = [&]() -> bool {
+    // An embedding host (e.g. the Dart VM in CrispFolio) can reap the
+    // shell before system() waits for it. Only a pinned digest can prove
+    // completion in that case. Never override an observed nonzero exit.
+    auto install_if_verified = [&](int status) -> bool {
+        if (status != 0) {
+#ifdef _WIN32
+            return false;
+#else
+            if (status != -1 || errno != ECHILD || !expected_sha) return false;
+#endif
+        }
         if (!file_exists(tmp)) return false;
         if (!expected_sha) { // only reachable with CRISPEMBED_ALLOW_UNPINNED_MODEL=1
             fprintf(stderr, "crispembed: WARNING — installing UNVERIFIED model payload from %s\n", source_url.c_str());
@@ -2671,6 +2713,12 @@ static bool download_file(const std::string & source_url, const std::string & de
             return false;
         }
         if (actual != expected_sha) {
+            if (status != 0) {
+                // With no exit status the transfer may be partial. Keep it
+                // outside the cache entry for the usual resume path.
+                fprintf(stderr, "crispembed: missing child status and incomplete or invalid payload.\n");
+                return false;
+            }
             fprintf(stderr,
                     "crispembed: SHA-256 MISMATCH for\n  %s\n"
                     "  expected %s\n"
@@ -2682,20 +2730,19 @@ static bool download_file(const std::string & source_url, const std::string & de
             std::remove(tmp.c_str());
             return false;
         }
-        rename(tmp.c_str(), dest_path.c_str());
-        return true;
+        return rename(tmp.c_str(), dest_path.c_str()) == 0;
     };
 
     // NOLINTNEXTLINE(bugprone-command-processor)
     int ret = system(cmd.c_str());
-    if (ret == 0 && install_if_verified()) return true;
+    if (install_if_verified(ret)) return true;
 
 #ifndef _WIN32
     // wget fallback (Linux/macOS only). `-c` resumes the partial .tmp.
     cmd = "wget -c -q --show-progress -O \"" + tmp + "\" \"" + source_url + "\"";
     // NOLINTNEXTLINE(bugprone-command-processor)
     ret = system(cmd.c_str());
-    if (ret == 0 && install_if_verified()) return true;
+    if (install_if_verified(ret)) return true;
 #endif
 
     // Both attempts failed. Keep the .tmp so the next invocation can

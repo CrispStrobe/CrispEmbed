@@ -33,6 +33,10 @@ void qwen35_ocr_free(qwen35_ocr_context * ctx);
 int qwen35_ocr_is_ovisocr2(const qwen35_ocr_context * ctx);
 int qwen35_ocr_is_ovisocr3(const qwen35_ocr_context * ctx);
 int qwen35_ocr_is_xiaomi0(const qwen35_ocr_context * ctx);
+// Experimental Lector page OCR. Requires CRISPEMBED_QWEN35_OCR=1 and
+// CRISPEMBED_LECTOR_OCR=1. Use a null prompt and inspect last_stop.
+// Returns 4 for v2, 2 for v1 or zero for unrelated/null contexts.
+int qwen35_ocr_lector_size(const qwen35_ocr_context * ctx);
 int qwen35_ocr_is_medusa02(const qwen35_ocr_context * ctx);
 // Test/diagnostic observer for the experimental Xiaomi path only. Receives
 // read-only actual logits before each greedy selection; no reference inputs.

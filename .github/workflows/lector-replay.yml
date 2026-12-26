@@ -1,0 +1,50 @@
+name: Lector native registry replay
+on:
+  workflow_dispatch:
+    inputs:
+      publication:
+        description: Run ID of the two verified publication receipts
+        type: string
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'CrispStrobe/CrispEmbed'
+    timeout-minutes: 150
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.publication }}
+          pattern: lector-*-checks-${{ inputs.publication }}
+          path: receipts
+      - name: Require both receipts and matching checked-in pins
+        run: |
+          python tests/test_lector_registry.py
+          python tools/register_lector.py receipts/*/verified.json
+          git diff --exit-code -- examples/cli/model_mgr.cpp examples/cli/model_hashes.h
+      - name: Build native CLI
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DGGML_CUDA=OFF
+          cmake --build build --parallel 3 --target crispembed-cli
+      - name: Exercise all six aliases, offline cache, token cap and prompt controls
+        run: |
+          sudo mkdir -p /mnt/lector-replay
+          sudo chown "$USER" /mnt/lector-replay
+          python tools/ci-heavy/lector_replay.py --cli "$(find build -type f -name crispembed -print -quit)" \
+            --work /mnt/lector-replay receipts/*/verified.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lector-native-replay-${{ github.sha }}
+          path: /mnt/lector-replay/replay.json
+          if-no-files-found: error

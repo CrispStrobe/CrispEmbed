@@ -198,16 +198,13 @@ struct range {
     uint8_t  cat;
 };
 
-// Sorted, disjoint, non-ASCII only. Gaps mean CAT_LO. The table (33 KB) sits in an
-// inline function so that the program holds it once: a namespace-level `static`
-// array is copied into every source file that uses it.
+// Sorted, disjoint, non-ASCII only. Gaps mean CAT_LO.
+// Function-local statics in inline functions share the tables across translation units.
 inline const range * ranges(size_t & n) {
-    // clang-format off
     static const range table[] = {
 """
 
 MID = """    };
-    // clang-format on
     n = sizeof(table) / sizeof(table[0]);
     return table;
 }
@@ -224,12 +221,10 @@ struct cp_range {
 };
 
 inline const cp_range * punct_ranges(size_t & n) {
-    // clang-format off
     static const cp_range table[] = {
 """
 
 FOOTER = """    };
-    // clang-format on
     n = sizeof(table) / sizeof(table[0]);
     return table;
 }
@@ -312,14 +307,6 @@ inline uint32_t utf8_next(const char * s, size_t n, size_t & i) {
 } // namespace core_unicode"""
 
 
-def rows(cells, per_line, width):
-    """Table rows, several cells a line; clang-format leaves the tables alone."""
-    lines = (cells[i : i + per_line] for i in range(0, len(cells), per_line))
-    return "\n".join(
-        "    " + "".join(cell.ljust(width) for cell in line).rstrip() for line in lines
-    )
-
-
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "--python-printable-only":
         sys.stdout.write(
@@ -329,8 +316,10 @@ def main():
     rs = ranges()
     ps = punct_ranges()
     sys.stderr.write("ranges: %d, punct ranges: %d\n" % (len(rs), len(ps)))
-    body = rows(["{0x%04X, 0x%04X, %s}," % (lo, hi, NAMES[c]) for lo, hi, c in rs], 4, 28)
-    pbody = rows(["{0x%04X, 0x%04X}," % (lo, hi) for lo, hi in ps], 5, 20)
+    body = "\n".join(
+        "    { 0x%04X, 0x%04X, %s }," % (lo, hi, NAMES[c]) for lo, hi, c in rs
+    )
+    pbody = "\n".join("    { 0x%04X, 0x%04X }," % (lo, hi) for lo, hi in ps)
     sys.stdout.write(
         HEADER % unicodedata.unidata_version
         + body

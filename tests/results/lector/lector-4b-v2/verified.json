@@ -1,0 +1,76 @@
+{
+  "profile": "lector-4b-v2",
+  "upstream": "julioalonzom/lector-4b-v2",
+  "revision": "bb88fba590026c62d2c3e1f601b7028f633361bc",
+  "source_sha256": "19193c3664e7b7b963da62625bf74dda224ef6cad2ddf579d9db2aec4f681914",
+  "destination": "cstr/lector-4b-v2-GGUF",
+  "quantizer_sha256": "eb68fabe9b9f6bb2f28a8557039ce8239cb7b254107223b5febdd96ed4a9676c",
+  "commit": "63e21e1d6dabed248b409ac69c8f139a23ea9e85",
+  "fixture_sha256": "4c0650cbbe11607f531412004af5315c19d4b908200b29326b0ea88d048c5a6d",
+  "files": {
+    "f16": {
+      "filename": "lector-4b-v2-f16.gguf",
+      "bytes": 9091117408,
+      "sha256": "f4fc2cf89720bf84de70df693401323c33e14e668d9cfa6905caf47fdd47af19",
+      "overrides": [],
+      "reading": {
+        "model": "lector-4b-v2:lector-4b-v2-f16.gguf",
+        "box": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "raw": "In principio erat Verbum.",
+        "search": "in principio erat verbum.",
+        "stop": "eos",
+        "review": false,
+        "unlooped": "In principio erat Verbum."
+      }
+    },
+    "q8_0": {
+      "filename": "lector-4b-v2-q8_0.gguf",
+      "bytes": 4863799680,
+      "sha256": "5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f",
+      "overrides": [],
+      "reading": {
+        "model": "lector-4b-v2:lector-4b-v2-q8_0.gguf",
+        "box": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "raw": "In principio erat Verbum.",
+        "search": "in principio erat verbum.",
+        "stop": "eos",
+        "review": false,
+        "unlooped": "In principio erat Verbum."
+      }
+    },
+    "q4_k": {
+      "filename": "lector-4b-v2-q4_k.gguf",
+      "bytes": 2761404800,
+      "sha256": "a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69",
+      "overrides": [
+        "v.*=q8_0",
+        "l.embed_tokens.weight=q4_k"
+      ],
+      "reading": {
+        "model": "lector-4b-v2:lector-4b-v2-q4_k.gguf",
+        "box": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "raw": "In principio erat Verbum.",
+        "search": "in principio erat verbum.",
+        "stop": "eos",
+        "review": false,
+        "unlooped": "In principio erat Verbum."
+      }
+    }
+  },
+  "hub_revision": "581c2ec364a32b1a98cd2e459a415a77734e10cf"
+}
