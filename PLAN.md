@@ -465,9 +465,12 @@ awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
 - Encode many sentence pairs per graph; every sentence is one graph now, and threads
   waiting for each other take about 16 % of the CPU time at 4 threads.
 - `window` compares sentences, or pieces of four words where a text has no `.`, `!` or
-  `?`. MiniLM on ja-en gets 74.2 with sentences, but 61.7 on such texts by pieces: try
-  pieces where the sentences match poorly. The other way round, awesome-align is up to
-  two points worse by pieces than by links on zh-en and ja-en.
+  `?`. On long ja-en texts with marks, MiniLM is better by pieces (74.2 to 61.7), at 400
+  words hardly (64.9 to 63.0), and the other pairs are better by sentences. Neither the
+  number of links nor their scores show which way is better, so both would need another
+  sign, such as how well the sentences match.
+- Without marks, awesome-align is up to two points worse by pieces than by links on zh-en
+  and ja-en.
 - Vectors that applications stored with `all-mpnet-base-v2` before the MPNet fix
   ([record](HISTORY.md)) do not match new ones and have to be computed again. Say
   so in the notes of the release that contains the fix.
