@@ -14,6 +14,7 @@ from ._binding import (
     CrispRestormer, CrispScunet, CrispAdaIR, CrispInstructIR,
     CrispPix2Struct, CrispGraniteVision, CrispLightOnOCR, CrispSam2,
 )
+from ._arabic import CrispArabic
 from ._moedern_text import CrispMoEdern
 from ._mineru import CrispMinerU
 from ._oxr import CrispOXR
@@ -25,6 +26,7 @@ from ._doc_split import CrispDocSplit, SplitDocument
 from ._diacritizer import CrispDiacritizer, MarkedLetter, MarkedText, MarkedWord, MarkedWords
 
 __all__ = [
+    "CrispArabic",
     "CrispDiacritizer",
     "MarkedLetter",
     "MarkedText",
@@ -51,4 +53,4 @@ __all__ = [
 ]
 # Tracks /VERSION (the C library version). Wheel CI copies the freshly built
 # libcrispembed.{so,dylib,dll} + ggml siblings alongside this file.
-__version__ = "0.17.22"
+__version__ = "0.17.23"

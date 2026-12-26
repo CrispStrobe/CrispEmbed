@@ -2130,3 +2130,25 @@ extern "C" {
     pub fn ocr_render_output_size(r: *const c_void) -> c_int;
     pub fn ocr_render_free(r: *mut c_void);
 }
+
+#[cfg(feature = "arabic")]
+extern "C" {
+    pub fn crispembed_arabic_init(
+        model: *const c_char,
+        manifest: *const c_char,
+        sha256: *const c_char,
+        diacritizer: *const c_char,
+        encoder: *const c_char,
+        ner: *const c_char,
+        threads: c_int,
+        error: *mut c_char,
+        capacity: usize,
+    ) -> *mut c_void;
+    pub fn crispembed_arabic_process(
+        ctx: *mut c_void,
+        text: *const c_char,
+        error: *mut c_char,
+        capacity: usize,
+    ) -> *const c_char;
+    pub fn crispembed_arabic_free(ctx: *mut c_void);
+}

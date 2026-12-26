@@ -1,3 +1,47 @@
+## CrispArabic precision
+
+26 December 2026. Portable Linux x86-64 CPU, one thread, ggml
+`1954f130d2ba20a40cd026b321edb61603b67906`, PyTorch 2.14.1 CPU and gguf 0.17.1.
+The standalone build has GGML_NATIVE disabled and no host-specific CrispEmbed flags.
+The reference is the F32 model in PyTorch. The frozen inputs are the 20 training
+examples followed by 16 [probes](tools/arabic_nlp/panel.txt). Agreement measures
+the implementation. It cannot establish Arabic accuracy.
+
+The final column of scores takes the lowest row cosine across the POS, relation,
+entity and attachment heads. Hidden is the intermediate minimum. The diagnostic
+requires every stage to have cosine at least 0.99999 and absolute error at most
+0.002. The [full report](docs/validation/crisparabic/precision.json) includes
+all recipes, worst cases, vector norms, tensor types and SHA-256 values.
+
+| Model | Hidden | Final | Largest absolute error | Strict | Exact tokens | Exact sentences |
+|---|---:|---:|---:|---|---:|---:|
+| ar_core_sm-f32 | 1.00000000 | 1.00000000 | 7.62939e-06 | pass | 171/171 | 36/36 |
+| ar_core_sm-f16 | 0.99999994 | 1.00000000 | 0.0037365 | fail | 171/171 | 36/36 |
+| ar_core_sm-q8_0 | 0.99998170 | 0.99998033 | 0.0934906 | fail | 171/171 | 36/36 |
+| ar_core_sm-q4_k | 0.99659926 | 0.99409515 | 0.953056 | fail | 170/171 | 35/36 |
+| ar_core_md-f32 | 1.00000000 | 1.00000000 | 3.05176e-05 | pass | 171/171 | 36/36 |
+| ar_core_md-f16 | 1.00000000 | 0.99999994 | 0.0055542 | fail | 171/171 | 36/36 |
+| ar_core_md-q8_0 | 0.99997979 | 0.99998218 | 0.208557 | fail | 171/171 | 36/36 |
+| ar_core_md-q4_k | 0.99679929 | 0.99834889 | 1.1857 | fail | 171/171 | 36/36 |
+| ar_core_lg-f32 | 1.00000000 | 1.00000000 | 4.57764e-05 | pass | 171/171 | 36/36 |
+| ar_core_lg-f16 | 1.00000000 | 1.00000000 | 0.00646973 | fail | 171/171 | 36/36 |
+| ar_core_lg-q8_0 | 0.99997288 | 0.99999189 | 0.189041 | fail | 171/171 | 36/36 |
+| ar_core_lg-q4_k | 0.99627149 | 0.99741954 | 2.21057 | fail | 171/171 | 36/36 |
+
+Plain medium Q4_K changed decisions on cases 5 and 22. Keeping labels.weight in
+F16 and arc.weight in Q8_0 restored both, with encoder.weight in Q4_K. This costs
+72,032 bytes. For small Q4_K, أمه in case 22 changes from ADV to NOUN. Keeping
+the encoder in F16 eliminated that change but left no Q4_K tensor. The
+recommended small Q8_0 matches every reference decision. Bias stays F32.
+The narrow heads otherwise fall back to Q4_0. All files meet the
+[precision policy](docs/precision-acceptance.md).
+
+A separate timing check measured a warm Python call including JSON decoding
+on a shared Linux CPU during a concurrent build. The median for small Q8_0
+was 0.865 ms over 100 calls after five warmups on سافر أحمد إلى القاهرة.
+It excludes model loading, morphology, diacritization and external encoders.
+The timing build used native CPU flags and is unsuitable for precision comparisons.
+
 ## Quantized encoders on x86-64 CPUs — 24 December 2026
 
 Encoder matrices are loaded in the layout of ggml's multi-row kernels

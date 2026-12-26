@@ -1,3 +1,30 @@
+## CrispArabic experimental pipeline — 26 December 2026
+
+The [native pipeline](docs/arabic-nlp.md) combines surface-preserving tokenization,
+optional Camel Morph MSA, Ichkil and contextual ggml heads. The full build also
+supports existing embedding and entity backends. Runtime and build gates remain
+off by default. These changes are staged for 0.17.23 without a release tag.
+
+On the first morphology probe an unvocalized literal match selected ذهبة for
+ذهب. Matching supplied marks and POS fixed the category, but rewarding only
+overlap still selected ذَهَّب. Penalizing extra marks recovered ذَهَب and the
+test now checks both root and lemma. The full database also returned four D3
+segments for وَبِكُتُبِهِمْ. These checks cover individual examples only.
+
+A portable Linux CPU build at base `bd96e5ffd` plus this change loaded all
+[twelve frozen models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/192061afe17e17893450e14dc17910299bd55737)
+from fresh caches and repeated each read offline. The server readiness check,
+valid JSON response and invalid text rejection passed. E5-small Q8_0 returned
+384 dimensions and XLM-R NER IQ4_XS returned PER at bytes [9,17) and LOC at
+[25,39) for سافر أحمد إلى القاهرة. Linux Python, Rust and Dart smoke tests
+called the C ABI through a test shared object linked with the native static
+libraries. The tests did not qualify Apple, Android, Windows or accelerator builds.
+
+The [precision results](PERFORMANCE.md#crisparabic-precision) retain the
+unprotected alternatives and strict failures. A second portable run reproduced
+the entire precision report byte for byte. Training used only the original
+[seed sentences](tools/arabic_nlp/seed.txt). No Arabic treebank was imported.
+
 ## Lector consumer checks and precision audit — 26 December 2026 UTC
 
 [CrispFolio #31](https://github.com/CrispStrobe/CrispFolio/pull/31) pins

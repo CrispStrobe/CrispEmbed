@@ -130,6 +130,11 @@ fn configure_and_build(src_root: &Path) -> PathBuf {
         .arg("-DGGML_BLAS=OFF")
         .arg("-DCMAKE_BUILD_TYPE=Release");
 
+    configure.arg(if cfg!(feature = "arabic") {
+        "-DCRISPEMBED_ARABIC_NLP=ON"
+    } else {
+        "-DCRISPEMBED_ARABIC_NLP=OFF"
+    });
     if cfg!(feature = "cuda") {
         configure.arg("-DGGML_CUDA=ON");
     }

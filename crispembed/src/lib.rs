@@ -5275,3 +5275,8 @@ impl Drop for CrispLightOnOcr {
         unsafe { crispembed_sys::crispembed_lightonocr_free(self.ctx) }
     }
 }
+
+#[cfg(feature = "arabic")]
+mod arabic;
+#[cfg(feature = "arabic")]
+pub use arabic::{Arabic, ArabicOptions};

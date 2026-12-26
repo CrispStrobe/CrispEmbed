@@ -4872,3 +4872,56 @@ String? ocrRender(DynamicLibrary lib, List<OcrResult> results, int pageWidth,
     calloc.free(arr);
   }
 }
+
+/// Optional Arabic document pipeline. Offsets count UTF-8 bytes.
+class CrispArabic {
+  late final ArabicProcess _process;
+  late final ArabicFree _free;
+  Pointer<Void> _context = nullptr;
+
+  CrispArabic({
+    String model = '',
+    String manifest = '',
+    String sha256 = '',
+    String diacritizer = '',
+    String encoder = '',
+    String ner = '',
+    int threads = 1,
+    String? libPath,
+  }) {
+    final lib = _openNativeLib(libPath);
+    final open = lib.lookupFunction<ArabicInitNative, ArabicInit>(
+        'crispembed_arabic_init');
+    _process = lib.lookupFunction<ArabicProcessNative, ArabicProcess>(
+        'crispembed_arabic_process');
+    _free = lib.lookupFunction<ArabicFreeNative, ArabicFree>(
+        'crispembed_arabic_free');
+    using((arena) {
+      final error = arena<Uint8>(1024).cast<Utf8>();
+      Pointer<Utf8> path(String value) {
+        if (value.contains('\x00')) throw ArgumentError('Embedded NUL');
+        return value.toNativeUtf8(allocator: arena);
+      }
+      _context = open(path(model), path(manifest), path(sha256),
+          path(diacritizer), path(encoder), path(ner), threads, error, 1024);
+      if (_context == nullptr) throw StateError(error.toDartString());
+    });
+  }
+
+  Map<String, dynamic> process(String text) {
+    if (_context == nullptr) throw StateError('Closed Arabic pipeline');
+    if (text.contains('\x00')) throw ArgumentError('Embedded NUL');
+    return using((arena) {
+      final error = arena<Uint8>(1024).cast<Utf8>();
+      final result = _process(
+          _context, text.toNativeUtf8(allocator: arena), error, 1024);
+      if (result == nullptr) throw StateError(error.toDartString());
+      return jsonDecode(result.toDartString()) as Map<String, dynamic>;
+    });
+  }
+
+  void dispose() {
+    if (_context != nullptr) _free(_context);
+    _context = nullptr;
+  }
+}

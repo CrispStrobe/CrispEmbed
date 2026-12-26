@@ -1440,3 +1440,17 @@ typedef CrispembedOcrConfidenceDart = Pointer<Float> Function(
     Pointer<Void>, Pointer<Int32>);
 typedef CrispembedOcrMeanNative = Float Function(Pointer<Void>);
 typedef CrispembedOcrMeanDart = double Function(Pointer<Void>);
+
+// Arabic document pipeline (optional native module).
+typedef ArabicInitNative = Pointer<Void> Function(
+    Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>,
+    Pointer<Utf8>, Pointer<Utf8>, Int32, Pointer<Utf8>, Size);
+typedef ArabicInit = Pointer<Void> Function(
+    Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>,
+    Pointer<Utf8>, Pointer<Utf8>, int, Pointer<Utf8>, int);
+typedef ArabicProcessNative = Pointer<Utf8> Function(
+    Pointer<Void>, Pointer<Utf8>, Pointer<Utf8>, Size);
+typedef ArabicProcess = Pointer<Utf8> Function(
+    Pointer<Void>, Pointer<Utf8>, Pointer<Utf8>, int);
+typedef ArabicFreeNative = Void Function(Pointer<Void>);
+typedef ArabicFree = void Function(Pointer<Void>);

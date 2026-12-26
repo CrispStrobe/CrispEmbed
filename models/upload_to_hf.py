@@ -18,6 +18,14 @@ from huggingface_hub import HfApi, create_repo
 
 # Model registry: maps GGUF base name -> metadata
 MODELS = {
+    "CrispArabic": {
+        "base_model": "cstr/CrispArabic-GGUF",
+        "base_model_revision": "192061afe17e17893450e14dc17910299bd55737",
+        "license": "mit",
+        "dedicated_publisher": "tools/arabic_nlp/publish.py",
+        "card_file": "hf_readmes/CrispArabic-GGUF.md",
+        "publish_files": [],
+    },
     "embeddinggemma-2-ft-typed-decision": {
         "base_model": "mrm8488/embeddinggemma-2-ft-typed-decision",
         "arch": "EmbeddingGemma 2 encoder plus GemmaDecision head",

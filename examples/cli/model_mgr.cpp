@@ -311,6 +311,67 @@ static const char * passage_prefix(const char * model) {
 }
 
 static const ModelEntry k_registry[] = {
+    // Experimental Arabic NLP heads. See docs/arabic-nlp.md for accuracy limits.
+    { "ar-core-sm-f32", "ar_core_sm-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_sm-f32.gguf",
+      "CrispArabic experimental surface-token heads (f32)", "140 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-sm-f16", "ar_core_sm-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_sm-f16.gguf",
+      "CrispArabic experimental surface-token heads (f16)", "70 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-sm-q8_0", "ar_core_sm-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_sm-q8_0.gguf",
+      "CrispArabic experimental surface-token heads (q8_0)", "38 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-sm-q4_k", "ar_core_sm-q4_k.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_sm-q4_k.gguf",
+      "CrispArabic experimental surface-token heads (q4_k)", "20 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-md-f32", "ar_core_md-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_md-f32.gguf",
+      "CrispArabic experimental surface-token heads (f32)", "443 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-md-f16", "ar_core_md-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_md-f16.gguf",
+      "CrispArabic experimental surface-token heads (f16)", "222 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-md-q8_0", "ar_core_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_md-q8_0.gguf",
+      "CrispArabic experimental surface-token heads (q8_0)", "118 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-md-q4_k", "ar_core_md-q4_k.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_md-q4_k.gguf",
+      "CrispArabic experimental surface-token heads (q4_k)", "72 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-lg-f32", "ar_core_lg-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_lg-f32.gguf",
+      "CrispArabic experimental surface-token heads (f32)", "960 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-lg-f16", "ar_core_lg-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_lg-f16.gguf",
+      "CrispArabic experimental surface-token heads (f16)", "480 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-lg-q8_0", "ar_core_lg-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_lg-q8_0.gguf",
+      "CrispArabic experimental surface-token heads (q8_0)", "256 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-lg-q4_k", "ar_core_lg-q4_k.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_lg-q4_k.gguf",
+      "CrispArabic experimental surface-token heads (q4_k)", "136 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
     { "all-MiniLM-L6-v2", "all-MiniLM-L6-v2-iq4_xs.gguf",
       "https://huggingface.co/cstr/all-MiniLM-L6-v2-GGUF/resolve/main/all-MiniLM-L6-v2-iq4_xs.gguf",
       "BERT 384d English (IQ4_XS+imatrix)", "19 MB", "apache-2.0",
