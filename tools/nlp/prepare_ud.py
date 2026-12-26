@@ -36,6 +36,17 @@ def blocks(text):
         yield rows
 
 
+def verify_pin(path, data, expected):
+    if expected.startswith("git-blob:"):
+        header = f"blob {len(data)}\0".encode("ascii")
+        if hashlib.sha1(header + data).hexdigest() != expected.removeprefix(
+            "git-blob:"
+        ):
+            raise ValueError(f"{path}: Git blob hash does not match the pinned split")
+    elif hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError(f"{path}: SHA-256 does not match the pinned split")
+
+
 def read_pinned(directory, files):
     contents = {}
     for name, expected in files.items():
@@ -43,8 +54,7 @@ def read_pinned(directory, files):
         if path.suffix not in {".conllu", ".biose"} or path.suffix in contents:
             raise ValueError(f"{path}: unexpected or repeated split format")
         data = path.read_bytes()
-        if hashlib.sha256(data).hexdigest() != expected:
-            raise ValueError(f"{path}: SHA-256 does not match the pinned split")
+        verify_pin(path, data, expected)
         contents[path.suffix] = data.decode("utf-8")
     return contents
 

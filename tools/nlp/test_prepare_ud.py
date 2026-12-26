@@ -59,12 +59,20 @@ class ProjectionTest(unittest.TestCase):
 
 class SourceGuardTest(unittest.TestCase):
     def test_rejects_restricted_unknown_and_unlisted_splits(self):
-        with self.assertRaisesRegex(ValueError, "evaluation-only"):
-            adapter.prepare("train", "padt", Path("."))
+        sources = json.loads(adapter.MANIFEST.read_text(encoding="utf-8"))
+        for name in ("padt", "ittb", "perseus", "perdt"):
+            with self.subTest(name=name):
+                self.assertEqual(set(sources[name]["splits"]), {"test"})
+                with self.assertRaisesRegex(ValueError, "evaluation-only"):
+                    adapter.prepare("train", name, Path("."))
         with self.assertRaisesRegex(ValueError, "unknown source"):
             adapter.prepare("train", "ud-hebrew-repack", Path("."))
-        padt = json.loads(adapter.MANIFEST.read_text(encoding="utf-8"))["padt"]
-        self.assertEqual(set(padt["splits"]), {"test"})
+
+    def test_git_pin_is_checked_over_the_full_blob(self):
+        pin = "git-blob:e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        adapter.verify_pin("empty", b"", pin)
+        with self.assertRaisesRegex(ValueError, "Git blob"):
+            adapter.verify_pin("empty", b"\n", pin)
 
     def test_reads_only_pinned_bytes_for_the_requested_mode(self):
         with TemporaryDirectory() as name:

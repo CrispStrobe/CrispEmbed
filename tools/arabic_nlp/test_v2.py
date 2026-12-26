@@ -8,7 +8,7 @@ import tempfile
 import torch
 
 from fit import Model, features, losses, export
-from precision import compare, dump
+from precision import HERE, compare, dump
 
 
 def main():
@@ -53,6 +53,30 @@ def main():
             )
             assert len(result.split()) == 512 and result.count("/root/") == 1
             print(size, "passed", flush=True)
+
+        for lang in ("la", "he", "fa", "grc"):
+            panel = [
+                line.split()
+                for line in (HERE / f"panel-{lang}.txt").read_text().splitlines()
+                if line.strip()
+            ]
+            for ner in (True, False):
+                export(model_path, model.state_dict(), size, "fixture", lang, ner)
+                gold = dump(ref, model_path, panel, lang)
+                fidelity = compare(args.build, model_path, ref, panel, gold, lang)
+                assert fidelity["strict"] and fidelity["exact_sentences"] == len(
+                    panel
+                ), (lang, ner, fidelity)
+                if not ner:
+                    assert all(t[-1] == "O" for sent in gold for t in sent)
+                incompatible = sp.run(
+                    [args.build / "eval-crisp-ar", model_path, "ar"],
+                    capture_output=True,
+                )
+                assert (
+                    incompatible.returncode > 0 and b"language" in incompatible.stderr
+                )
+            print(lang, "passed", flush=True)
 
 
 if __name__ == "__main__":

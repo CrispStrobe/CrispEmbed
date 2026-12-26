@@ -33,5 +33,44 @@
         "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
       }
     }
+  },
+  "ittb": {
+    "language": "la",
+    "license": "CC-BY-NC-SA-3.0",
+    "credit": "Index Thomisticus Treebank and Universal Dependencies Latin ITTB contributors",
+    "repository": "UniversalDependencies/UD_Latin-ITTB",
+    "revision": "9d01db4e4d9b194ab1421a0a6fd4fa5b052c640f",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "la_ittb-ud-test.conllu": "git-blob:7ba93a3ad5bcdce33846e8f075fbbbaf247e23c5"
+      }
+    }
+  },
+  "perseus": {
+    "language": "grc",
+    "license": "CC-BY-NC-SA-2.5",
+    "credit": "Perseus Ancient Greek and Latin Dependency Treebank and Universal Dependencies Ancient Greek Perseus contributors",
+    "repository": "UniversalDependencies/UD_Ancient_Greek-Perseus",
+    "revision": "37837c7a3c592c9563f8c51cc63344b87247f8a5",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "grc_perseus-ud-test.conllu": "git-blob:95d33279aeeb22ce21faf33e7aaa9e42b573083d"
+      }
+    }
+  },
+  "perdt": {
+    "language": "fa",
+    "license": "CC-BY-SA-4.0",
+    "credit": "Persian Dependency Treebank and Universal Dependencies Persian PerDT contributors",
+    "repository": "UniversalDependencies/UD_Persian-PerDT",
+    "revision": "18153f51de8f0ee44c81c930d2c5e678ae82db44",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "fa_perdt-ud-test.conllu": "git-blob:7a9d95f7cf61b96a33811060642e84be5d414605"
+      }
+    }
   }
 }

@@ -1,12 +1,12 @@
 """Measure v2 conversion fidelity. CPU backend with ggml's row-aligned types."""
 
+import argparse
 import hashlib
 import itertools
 import json
 from pathlib import Path
 import shutil
 import subprocess as sp
-import sys
 import tempfile
 
 import torch
@@ -88,4 +88,12 @@ def sweep(build, src, out, language="ar", sizes=("sm", "md", "lg")):
 
 
 if __name__ == "__main__":
-    sweep(*map(Path, sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("build", type=Path)
+    parser.add_argument("src", type=Path)
+    parser.add_argument("out", type=Path)
+    parser.add_argument(
+        "--language", choices=("ar", "he", "grc", "la", "fa"), default="ar"
+    )
+    args = parser.parse_args()
+    sweep(args.build, args.src, args.out, args.language)

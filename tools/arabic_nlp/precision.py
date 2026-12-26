@@ -17,7 +17,7 @@ HERE = Path(__file__).parent
 BARS = {"f32": 0.99, "f16": 0.98, "q8_0": 0.97, "q4_k": 0.94}
 
 
-def decode(labels, arcs, words):
+def decode(labels, arcs, words, language="ar", has_ner=True):
     n = len(words)
     root = int((labels[:, 16] - labels[:, 17:28].max(axis=1)).argmax())
     heads = [-1] * n
@@ -33,20 +33,26 @@ def decode(labels, arcs, words):
     result = []
     for i, (scores, w) in enumerate(zip(labels, words)):
         pos = POS[scores[:16].argmax()]
-        if w in ".؟":
+        punctuation = '.!?؟۔…»”’")]},،؛:«([{-;'
+        if language == "grc":
+            punctuation += "··;"
+        elif language == "he":
+            punctuation += "׃־"
+        if len(w) == 1 and w in punctuation:
             pos = "PUNCT"
         if w[0].isdecimal():
             pos = "NUM"
-        ner = NER[scores[28:].argmax()] if pos != "PUNCT" else "O"
+        ner = NER[scores[28:].argmax()] if has_ner and pos != "PUNCT" else "O"
         rel = "root" if i == root else REL[1 + scores[17:28].argmax()]
         result.append((pos, rel, heads[i], ner))
     return result
 
 
 def dump(path, source, words, language="ar"):
-    weights = {
-        p.name: torch.from_numpy(p.data.copy()) for p in GGUFReader(str(source)).tensors
-    }
+    reader = GGUFReader(str(source))
+    ner_field = reader.get_field("crisp_nlp_v2.ner")
+    has_ner = ner_field is None or bool(ner_field.parts[ner_field.data[0]][0])
+    weights = {p.name: torch.from_numpy(p.data.copy()) for p in reader.tensors}
     v2 = "mixer.weight" in weights
     if v2:
         import fit
@@ -66,7 +72,7 @@ def dump(path, source, words, language="ar"):
                 h, y, a = [v[0].numpy() for v in values]
             else:
                 h, y, a = [v.numpy() for v in net(features(row))]
-        gold.append(decode(y, a, row))
+        gold.append(decode(y, a, row, language, has_ner))
         for key, data in {
             "hidden": h,
             "arcs": a,
