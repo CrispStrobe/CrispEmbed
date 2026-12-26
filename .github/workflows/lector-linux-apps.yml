@@ -10,7 +10,7 @@ jobs:
   qualify:
     if: github.repository == 'CrispStrobe/CrispEmbed'
     timeout-minutes: 165
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04  # Match Linux artifact 17884049982 (GLIBC_2.43).
     env:
       EMBED_SHA: fc3e467152e7d69ac827480e7731e3ecb1aa16dc
       SORTER_SHA: 63ddf38c76b29086f64b1f3edcf6ce8941ee09f7
