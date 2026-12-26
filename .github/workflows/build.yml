@@ -662,12 +662,11 @@ jobs:
   build-android:
     needs: linux
     if: "${{ (needs.linux.outputs.mobile != 'false') && github.event.pull_request.draft != true }}"
-    name: android-${{ matrix.abi }}
+    name: android (arm64-v8a, armeabi-v7a, x86_64)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        abi: [arm64-v8a, armeabi-v7a, x86_64]
+    # One job for all: each builds in about a minute, but waits for a machine much longer.
+    env:
+      ABIS: arm64-v8a armeabi-v7a x86_64
     steps:
       - uses: actions/checkout@v4
         with:
@@ -675,24 +674,33 @@ jobs:
 
       - uses: ./.github/actions/compiler-cache
         with:
-          namespace: android-${{ matrix.abi }}-release
+          namespace: android-release
 
       - name: Build
         run: |
-          cmake -S . -B build \
-            -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake \
-            -DANDROID_ABI=${{ matrix.abi }} \
-            -DANDROID_NATIVE_API_LEVEL=24 \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCRISPEMBED_BUILD_SHARED=ON \
-            -DGGML_LLAMAFILE=OFF
-          cmake --build build -j4 --target crispembed-shared
+          failed=
+          for abi in $ABIS; do
+            echo "::group::$abi"
+            cmake -S . -B "build/$abi" \
+              -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake \
+              -DANDROID_ABI="$abi" \
+              -DANDROID_NATIVE_API_LEVEL=24 \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCRISPEMBED_BUILD_SHARED=ON \
+              -DGGML_LLAMAFILE=OFF &&
+              cmake --build "build/$abi" -j4 --target crispembed-shared || failed="$failed $abi"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "::error::Android build failed:$failed"; exit 1; fi
 
       - name: Package Android library with exact native notices
         run: |
-          mkdir -p android-package
-          cp -L build/libcrispembed.so android-package/libcrispembed.so
+          for abi in $ABIS; do
+            mkdir -p "android-package/$abi"
+            cp -L "build/$abi/libcrispembed.so" "android-package/$abi/libcrispembed.so"
+          done
           python3 - <<'PY'
+          import os
           from pathlib import Path
           sources = {
               'LICENSE': 'LICENSE', 'NOTICE.marker': 'NOTICE.marker',
@@ -700,19 +708,34 @@ jobs:
               'oxr-NOTICE': 'licenses/oxr-NOTICE',
               'Apache-2.0.txt': 'models/licenses/apache-2.0/LICENSE',
           }
-          for name, source in sources.items():
-              data = Path(source).read_bytes()
-              target = Path('android-package') / name
-              target.write_bytes(data)
-              assert target.read_bytes() == data, name
+          for abi in os.environ['ABIS'].split():
+              for name, source in sources.items():
+                  data = Path(source).read_bytes()
+                  target = Path('android-package') / abi / name
+                  target.write_bytes(data)
+                  assert target.read_bytes() == data, name
           PY
 
-      - name: Upload
+      - name: Upload arm64-v8a
         uses: actions/upload-artifact@v4
         with:
-          name: android-${{ matrix.abi }}
-          path: android-package/
-          if-no-files-found: warn
+          name: android-arm64-v8a
+          path: android-package/arm64-v8a/
+          if-no-files-found: error
+
+      - name: Upload armeabi-v7a
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-armeabi-v7a
+          path: android-package/armeabi-v7a/
+          if-no-files-found: error
+
+      - name: Upload x86_64
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-x86_64
+          path: android-package/x86_64/
+          if-no-files-found: error
 
   build-ios:
     needs: linux

@@ -843,6 +843,20 @@ class LeanPullRequestWorkflowTests(unittest.TestCase):
                         else:
                             self.assertIn(f"env.{variable} != 'false'", conditions[0])
 
+    def test_android_builds_and_uploads_every_abi_the_bundle_places(self):
+        # One job for all processors: a failed one must fail it, and the bundle and
+        # the release scripts keep finding one artifact for each.
+        jobs = workflow_jobs("build.yml")
+        head, steps = jobs["build-android"]
+        abis = re.search(r"(?m)^      ABIS: (.+)$", head).group(1).split()
+        uploads = [step for step in steps if "uses: actions/upload-artifact" in step]
+        self.assertEqual([re.findall(r"(?m)^          (?:name|path): (\S+)$", step) for step in uploads],
+                         [[f"android-{abi}", f"android-package/{abi}/"] for abi in abis])
+        self.assertIn(f"for abi in {' '.join(abis)}; do", "".join(jobs["bundle-flutter"][1]))
+        build = next(step for step in steps if step.startswith("name: Build\n"))
+        self.assertIn('|| failed="$failed $abi"', build)
+        self.assertRegex(build, r'if \[ -n "\$failed" \]; then .*exit 1; fi')
+
     def test_single_job_builds_unless_its_selector_says_false(self):
         # The job cannot be skipped apart from drafts and labels, so its result
         # is that of the workflow. After the selection, every step has to run
