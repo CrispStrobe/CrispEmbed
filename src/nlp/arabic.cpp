@@ -113,7 +113,7 @@ struct Arabic::Impl {
     explicit Impl(const Options & o) : threads(o.threads), language(o.language) {
         if (!supported_language(language)) throw std::invalid_argument("unsupported language");
         if (language != "ar" && !o.manifest.empty()) throw std::invalid_argument("Camel Morph requires Arabic");
-        // CRISPEMBED_ARABIC_NLP=1 enables the experimental Arabic document pipeline.
+        // CRISPEMBED_ARABIC_NLP=1 enables the experimental document pipeline for Arabic, Ancient Greek, Hebrew, Persian and Latin.
         if (!core_env::on("CRISPEMBED_ARABIC_NLP"))
             throw std::runtime_error("set CRISPEMBED_ARABIC_NLP=1 to enable Arabic NLP");
         if (threads < 1 || threads > 64) throw std::invalid_argument("threads outside 1..64");

@@ -1,0 +1,73 @@
+"""Verify the compact release using pinned bytes and optional CLI and HTTP replay."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess as sp
+import tempfile
+from urllib.request import urlopen
+
+from check_models import SAMPLES, check, http
+
+ROOT = Path(__file__).resolve().parents[2]
+REPORT = ROOT / "docs/validation/nlp/v3"
+REVISION = "87678f0c067aca28ae0e8730777e9a775290ea35"
+URL = f"https://huggingface.co/cstr/CrispNLP-GGUF/resolve/{REVISION}/"
+
+
+def weights():
+    scores = json.loads((REPORT / "scorecard.json").read_text())
+    for lang in SAMPLES:
+        name = f"{lang}_v3_md-q8_0.gguf"
+        panel = scores[lang]["compact"]["panel"][f"compact/{lang}/{name}"]
+        yield lang, f"nlp-{lang}-v3", name, panel["sha256"]
+    yield (
+        "la",
+        "nlp-la-v3-mixed",
+        "la_v3_md-mixed.gguf",
+        (REPORT / "la.mixed.sha256").read_text().split()[0],
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("standalone", type=Path)
+    parser.add_argument(
+        "--full", type=Path, help="Directory with crispembed and crispembed-server"
+    )
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("checks require Python assertions")
+    os.environ["CRISPEMBED_ARABIC_NLP"] = "1"
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
+        for lang, alias, filename, digest in weights():
+            model = Path(tmp) / filename
+            with urlopen(URL + filename, timeout=90) as response:
+                data = response.read(16 * 1024 * 1024)
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError(f"{filename} differs from the measured file")
+            model.write_bytes(data)
+            text = SAMPLES[lang]
+            doc = json.loads(
+                sp.check_output(
+                    [args.standalone, "--language", lang, "--model", model, text],
+                    timeout=30,
+                )
+            )
+            check(doc, text)
+            if args.full:
+                for flags in ([], ["--offline"]):
+                    result = sp.check_output(
+                        [args.full / "crispembed", *flags, "--nlp", lang, alias, text],
+                        timeout=150,
+                    )
+                    assert json.loads(result) == doc
+                http(args.full / "crispembed-server", lang, alias, doc)
+            print(alias, digest, "passed", flush=True)
+
+
+if __name__ == "__main__":
+    main()

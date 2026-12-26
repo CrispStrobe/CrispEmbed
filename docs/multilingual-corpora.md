@@ -1,6 +1,49 @@
 # Arabic, Latin, Ancient Greek, Hebrew and Persian in CrispEmbed
 
-The five languages use the same ggml graph for POS tagging, dependency trees and token entity labels. See the [verification checklist and measured limits](nlp-tasklist.md), [Arabic training guide](arabic-training.md) and [multilingual training guide](../tools/nlp/README.md). These are experimental models. The Arabic registry aliases are public. The other four languages use local files in this checkout.
+## Compact v3 downloads
+
+[GitHub release](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-compact) · [Hugging Face](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35) · [Validation](validation/nlp/v3/README.md) · [Training](../tools/nlp/V3.md) · [Next corpus priorities](nlp-source-priorities.md)
+
+These experimental models run on CPU with C++17 and ggml. Use the same language code for the model and the runtime. The main CLI and server resolve the aliases below and verify SHA-256 before installing. The standalone executable and bindings take a file path.
+
+| Language | Alias | File | Surface POS |
+| --- | --- | --- | ---: |
+| Arabic | `nlp-ar-v3` | `ar_v3_md-q8_0.gguf` | 85.58% |
+| Ancient Greek | `nlp-grc-v3` | `grc_v3_md-q8_0.gguf` | 85.25% |
+| Hebrew | `nlp-he-v3` | `he_v3_md-q8_0.gguf` | 90.62% |
+| Persian | `nlp-fa-v3` | `fa_v3_md-q8_0.gguf` | 92.46% |
+| Latin | `nlp-la-v3` | `la_v3_md-q8_0.gguf` | 95.72% |
+| Latin with F16 character matrices | `nlp-la-v3-mixed` | `la_v3_md-mixed.gguf` | 95.70% |
+
+The published models use project-trained POS and syntax weights. Only the compact rows of the scorecard describe this download. Original surfaces and UTF-8 byte ranges stay intact when Arabic, Hebrew or Persian clitics split. These scores use supplied boundaries and punctuation on one test corpus per language. Review analyses of historical genres manually.
+
+### Standalone and desktop applications
+
+From a recursive checkout of the `crispnlp-v3-compact` tag, build the local helper. For a manual install, verify the release checksums before use.
+
+```sh
+cmake -S tools/arabic_nlp -B build-lite -DCMAKE_BUILD_TYPE=Release
+cmake --build build-lite --config Release --target crisp-ar
+gh release download crispnlp-v3-compact -R CrispStrobe/CrispEmbed -D models-v3 -p '*.gguf' -p SHA256SUMS
+(cd models-v3 && shasum -a 256 -c SHA256SUMS)
+export CRISPEMBED_ARABIC_NLP=1
+export CRISPNLP_EXECUTABLE="$PWD/build-lite/crisp-ar"
+export CRISPOFFICE_CRISP_AR="$CRISPNLP_EXECUTABLE"
+export CRISPOFFICE_CRISPNLP_MODELS="$PWD/models-v3"
+```
+
+Install the helper beside the desktop executable or set its absolute path as above. Processing stays local. Both apps support explicit downloads and check the files before use.
+
+| Application | Desktop UI | Terminal |
+| --- | --- | --- |
+| [CrispFolio](https://github.com/CrispStrobe/CrispFolio/tree/feature/crispnlp-v3) | Use passage predictions in the reader or open **Dictionaries → On this device → Analyse text without a book**. | `folio get nlp-ar-v3` then `printf 'أين الكتاب؟' \| folio nlp ar` |
+| [CrispOffice](https://github.com/CrispStrobe/CrispOffice/blob/feat/crispnlp-v3/docs/crispnlp.md) | Select text in Word and open **Review → Language analysis → CrispNLP**. | `crispoffice nlp install -l ar` then `crispoffice --json nlp analyze -l ar --document sample.docx` |
+
+For text on stdin use `crispoffice --json nlp analyze -l ar -`. Substitute `grc`, `he`, `fa` or `la` in the commands and model IDs. CrispFolio reports native UTF-8 byte ranges. CrispOffice converts them to UTF-16 code units for Word. The [cross-application check](../tools/nlp/check_apps.py) compares both CLIs to the standalone output for all five languages, including converted boundaries.
+
+```sh
+python tools/nlp/check_apps.py build-lite/crisp-ar models-v3 /path/to/folio /path/to/crispoffice
+```
 
 ## Shared runtime
 
@@ -8,22 +51,22 @@ Follow the [build instructions](arabic-nlp.md). The original build option and ru
 
 ```sh
 export CRISPEMBED_ARABIC_NLP=1
-build-ar/crispembed --nlp ar ar-v2-md-q8_0 'أين الكتاب؟'
-build-ar/crispembed --nlp la models/nlp/la_v2_md-q8_0.gguf 'Arma virumque cano.'
-build-ar/crispembed --nlp grc models/nlp/grc_v2_md-q8_0.gguf 'τί ἐστιν ἀλήθεια;'
-build-ar/crispembed --nlp he models/nlp/he_v2_md-q8_0.gguf 'הכנסת דנה בהצעה.'
-build-ar/crispembed --nlp fa models/nlp/fa_v2_md-q8_0.gguf 'می‌نویسم.'
-build-lite/crisp-ar --language fa --model models/nlp/fa_v2_md-q8_0.gguf 'می‌نویسم.'
+build-ar/crispembed --nlp ar nlp-ar-v3 'أين الكتاب؟'
+build-ar/crispembed --nlp la nlp-la-v3 'Arma virumque cano.'
+build-ar/crispembed --nlp grc nlp-grc-v3 'τί ἐστιν ἀλήθεια;'
+build-ar/crispembed --nlp he nlp-he-v3 'הכנסת דנה בהצעה.'
+build-ar/crispembed --nlp fa nlp-fa-v3 'می‌نویسم.'
+build-lite/crisp-ar --language fa --model models-v3/fa_v3_md-q8_0.gguf 'می‌نویسم.'
 ```
 
-Run `build-ar/crispembed-server --nlp la models/nlp/la_v2_md-q8_0.gguf --host 127.0.0.1 --port 8080` and POST `{"text":"Arma virumque cano."}` to `/nlp/analyze`. One server instance holds one language. The original `--arabic-nlp MODEL` option and `/arabic/analyze` route remain available for Arabic.
+Run `build-ar/crispembed-server --nlp la nlp-la-v3 --host 127.0.0.1 --port 8080` and POST `{"text":"Arma virumque cano."}` to `/nlp/analyze`. One server instance holds one language. The original `--arabic-nlp MODEL` option and `/arabic/analyze` route remain available for Arabic.
 
 ```cpp
 #include "nlp/pipeline.h"
 
 crispnlp::Options options;
 options.language = "la";
-options.model = "models/nlp/la_v2_md-q8_0.gguf";
+options.model = "models-v3/la_v3_md-q8_0.gguf";
 crispnlp::Pipeline pipeline(options);
 auto doc = pipeline.process("Arma virumque cano.");
 ```
@@ -33,7 +76,7 @@ The C entry point `crispembed_nlp_init` takes a language code followed by the ex
 ```python
 from crispembed import CrispNLP
 
-with CrispNLP("models/nlp/grc_v2_md-q8_0.gguf", language="grc") as nlp:
+with CrispNLP("models-v3/grc_v3_md-q8_0.gguf", language="grc") as nlp:
     for doc in nlp.pipe(["Τί ἐστιν ἀλήθεια;", "Ὁ παῖς γράφει."]):
         print([(t["text"], t["pos"], t["head"]) for t in doc["tokens"]])
 ```
@@ -42,7 +85,7 @@ Rust uses `CrispNLP::for_language(lang, options, threads)` under the existing `a
 
 Tokens retain their original UTF-8 byte ranges. Latin lookup removes combining marks, expands ligatures and folds v/u and j/i. The reader retains the unsplit surface and exposes a possible -que split in `segments` using [LatinCy exceptions](../NOTICE.latincy). Greek and Hebrew lookup keeps NFC marks. A Greek question mark or Hebrew sof pasuq ends a sentence. Persian preserves the zero-width non-joiner and maps Arabic yeh and kaf to their Persian forms. A diacritizer must match the requested language. Camel Morph is Arabic-only.
 
-The contextual graph is shared. The existing Arabic v1 and v2 architectures are Arabic-only. Other checkpoints identify their language in `crisp_nlp_v2.language` and declare entity supervision in `crisp_nlp_v2.ner`. A checkpoint with no positive entity labels cannot emit learned entities.
+The contextual graph is shared. The existing Arabic v1 and v2 architectures are Arabic-only. Multilingual checkpoints use the architecture prefix `crisp_nlp_v2` or `crisp_nlp_v3` with the metadata suffixes `.language` and `.ner`. A checkpoint with no positive entity labels cannot emit learned entities.
 
 ## Hebrew medium baseline
 

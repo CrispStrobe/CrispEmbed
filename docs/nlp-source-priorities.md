@@ -4,6 +4,29 @@ Start with **reviewed grammatical labels** for Ancient Greek, Arabic and Hebrew.
 
 This is an acquisition and evaluation plan. The [v3 scorecard](validation/nlp/v3/scorecard.json) describes the actual run. The inventory below uses the [CrispFolio source register at 67258dd1](https://github.com/CrispStrobe/CrispFolio/blob/67258dd12c311f6de6493500d57eb04d08845bfd/docs/SOURCES.md) and [HF audit manifests at 367369bf](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6/audit). The counts describe collections. They overlap across editions and with v3.
 
+## Where labels would help most
+
+These counts use [the compact Q8 evaluation](validation/nlp/v3/scorecard.json), supplied token boundaries and the original 16-tag masks. The gap is the minimum **net** number of additional correct tags needed to reach 95% on the same denominator. Use the patterns to design annotation guidelines and select independent training material. Keep the benchmark sentences out of training and model selection.
+
+| Language | Wrong tags | Net gap | Frequent confusions from gold to prediction |
+| --- | ---: | ---: | --- |
+| [Ancient Greek](validation/nlp/v3/grc.test.json) | 3,086 | 2,040 | 620 adverbs became coordinating conjunctions, 547 nouns became proper nouns, 682 noun/adjective swaps |
+| [Arabic](validation/nlp/v3/ar.test.json) | 3,394 | 2,218 | 769 X/noun swaps, 639 noun/adjective swaps, 289 numerals became nouns |
+| [Hebrew](validation/nlp/v3/he.test.json) | 173 | 81 | 33 noun/verb swaps and 32 common/proper noun swaps |
+| [Persian](validation/nlp/v3/fa.test.json) | 1,792 | 604 | 605 proper nouns became nouns, 145 went the other way and 521 noun/adjective swaps occurred |
+| [Latin](validation/nlp/v3/la.test.json) | 1,278 | 0 | 240 noun/verb swaps and 117 pronouns became determiners |
+
+For Persian, better name recognition can address a third of all errors, but reversing every NOUN decision would create false positives. Annotate ambiguous common words and names in context. For Greek, even correcting all three groups above without any regressions would still leave a gap. Review conflicting tag conventions across the biblical and prose sources before pooling labels. For Arabic, separate genuine foreign or unclassifiable text from missing labels. Apply a loss mask to unknown targets and retain legitimate X annotations.
+
+## Training experiments
+
+1. Establish one reviewed development set per genre. Measure split boundaries, representative selection and POS separately on the same surfaces. Compare oracle expansions with predicted ones only on those development sets.
+2. Keep the current compact network as a control. Compare character features plus joint morphology and lemma prediction with the POS-only network. Use source-specific heads for incompatible stem and surface inventories. Mix predicted and supplied expansions during training to reduce the change in inputs at inference.
+3. On permissive texts, compare hard teacher tags against temperature-calibrated probability targets. Retain the supplied gold labels, review high-disagreement cases and record the origin of each training label. Evaluate the teacher separately. Require gains on held-out works before spending time on quantization.
+4. Pretrain a shared encoder on deduplicated permitted text only if the annotation and segmentation experiments leave large unseen-word gaps. Compare languages separately and retain language-specific normalization. A shared architecture alone does not demonstrate transfer.
+
+## Source shortlist
+
 | Priority | Language and compact v3 POS | First experiment |
 | --- | --- | --- |
 | 1 | Ancient Greek 85.25% | V3 used 89,550 supplied labels and 133,878 teacher labels. Align CC0 `nestle1904` lemma and form fields to CC BY 4.0 `sblgnt` MACULA labels by verse. Keep all versions of a verse together. Review particles, adverbs and conjunctions in the CC0 Greek of Plato and Aristotle separately. For patristic language, sample corrected volume 9 of `patrologia-graeca-works` first. The wider 1,985-work CC BY 4.0 collection has 21.9 million OCR words and needs transcription checks. |
@@ -14,7 +37,9 @@ This is an acquisition and evaluation plan. The [v3 scorecard](validation/nlp/v3
 
 For hadith, use the seven Arabic-text collections identified in [the vocalized source manifest](https://github.com/CrispStrobe/CrispFolio/blob/67258dd1/tool/arabic_vocalized_sources.json) under the Unlicense declaration. Preserve v2 chapter reservations, cluster parallel narrations across collections and review isnād and matn separately. The origin of the vowel marks is undocumented. Treat them as input features. ClArTTS al-Māwardī text (CC BY 4.0) is another candidate for the effect of pointing. Keep the separate ODbL/DbCL hadith database out of training.
 
-## Pending changes and exclusions
+## Merged CrispFolio changes and exclusions
+
+- [Greek column recovery at 28497c26](https://github.com/CrispStrobe/CrispFolio/blob/28497c26/docs/GREEK_OCR.md) has read volume 142. The 40 further volumes are a processing queue. Sample pages from different typefaces and damage levels, compare against manual transcriptions and measure errors separately for base letters, breathing marks, accents, and word boundaries. Exclude Latin columns, running headers and apparatus. Group parallel editions by work before splitting. Verify each edition's reuse terms before training.
 
 - [PR 75](https://github.com/CrispStrobe/CrispFolio/pull/75) covers 53 Arabic and 156 Latin TEI editions at the pinned HF revision. The headers specify CC BY-SA 4.0. Use only for permitted cross-checks, along with the Wikisource Migne additions in [PR 76](https://github.com/CrispStrobe/CrispFolio/pull/76), Diorisis, and the restricted UD form inventories. Exclude these from vocabulary fitting, pseudo-label generation for training and development selection.
 - [PR 77](https://github.com/CrispStrobe/CrispFolio/pull/77) adds Greek variant search by morphology. Use this to locate disagreements for review. Variants from the same passage share a split. [PR 74](https://github.com/CrispStrobe/CrispFolio/pull/74) adds speaker context that can help separate dialogue from narration.

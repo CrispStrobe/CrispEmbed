@@ -2261,7 +2261,7 @@ target_link_libraries(test-lighton4b-physical-rope PRIVATE crispembed-qwen35-del
 
 endif() # NOT iOS: LightOn4B/Qwen3.5 validation executables
 
-option(CRISPEMBED_ARABIC_NLP "Build the optional Arabic document pipeline and CLI" OFF)
+option(CRISPEMBED_ARABIC_NLP "Build the optional multilingual document pipeline and CLI" OFF)
 if(CRISPEMBED_ARABIC_NLP)
     set_source_files_properties(src/nlp/arabic.cpp PROPERTIES COMPILE_DEFINITIONS CRISP_AR_FULL)
     foreach(target crispembed crispembed-shared)

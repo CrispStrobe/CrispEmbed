@@ -37,4 +37,12 @@ The same 559 surface tokens per family were compared with PyTorch. F32 and F16 r
 
 ## Scope
 
-All ten Q8 files passed a native CLI smoke test. The regression checks covered v2, a synthetic v3 forced split, the 512-token boundary, wrong-language rejection and the six existing Python source checks. The workflow is manual. No GitHub Actions run or public model publication was triggered. Additional validation is needed for the full merged application, other hardware backends, independent historical-domain test sets, lemma and morphology quality, and dependency and entity performance.
+All ten Q8 files passed a native CLI smoke test. The regression checks covered v2, a synthetic v3 forced split, the 512-token boundary, wrong-language rejection and the six existing Python source checks. The workflow is manual. The [compact prerelease](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-compact) contains five Q8 files and one Latin mixed file. Reference conversions remain local. The [six published files](release-full.json) passed standalone, main CLI and HTTP comparisons on Colab CPU, including language mismatch rejection. A second [registry replay](../../../../tools/nlp/check_release.py) resolved all aliases into an empty cache, repeated inference offline and compared server responses. Python, Rust and Dart loaded all six files through the native library. See [measurements](../../../../PERFORMANCE.md) for standalone startup times.
+
+Additional validation is needed for packaged applications, other hardware backends, independent historical-domain test sets, lemma and morphology quality, and dependency and entity performance.
+
+## Desktop integration
+
+The compiled CrispFolio and CrispOffice commands used the five Q8 models on the same two sentences per language. Across 37 tokens, both returned the standalone token texts, POS, grammatical splits, heads and relations. CrispOffice's UTF-16 indices matched the converted native UTF-8 byte ranges. See [check_apps.py](../../../../tools/nlp/check_apps.py) for the comparison. The additional Latin mixed model is available directly in CrispEmbed.
+
+Separate Flutter tests exercised passage selection, text entry, stale results and navigation. The Office command also analyzed an extracted DOCX paragraph. These checks cover Linux CPU and Flutter test hosts. Signed installers, mobile devices and web deployment were outside the run.

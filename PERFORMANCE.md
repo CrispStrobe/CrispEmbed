@@ -1,3 +1,17 @@
+## Compact v3 sentence taggers
+
+The [held-out comparison](docs/validation/nlp/v3/README.md) scores 99,914 tokens in five treebanks using supplied token boundaries and a 16-tag inventory including punctuation. The raw comparison requires both the correct span and POS tag.
+
+| Language | Q8 POS | Q8 raw F1 | Median CLI time |
+| --- | ---: | ---: | ---: |
+| Arabic | 85.58% | 85.55% | 33.3 ms |
+| Ancient Greek | 85.25% | 85.20% | 30.1 ms |
+| Hebrew | 90.62% | 89.74% | 26.1 ms |
+| Persian | 92.46% | 92.38% | 35.3 ms |
+| Latin | 95.72% | 95.18% | 37.4 ms |
+
+The [timings](docs/validation/nlp/v3/cli-times.json) cover ten standalone Release CLI invocations after one warm-up per model on a shared Colab Linux x86_64 Xeon CPU at 2.20 GHz. Each process loaded its GGUF, analyzed [two short sentences](tools/nlp/check_models.py) and returned JSON. These samples include startup and scheduling noise. Latin with F16 character matrices took 30.2 ms and scored 95.70% POS. The samples are too small to rank speeds or estimate continuous throughput.
+
 ## Multilingual document models
 
 [All 60 results](docs/validation/nlp/README.md) include POS accuracy, attachment scores, available entity scores, file sizes and mixed-precision choices. Across 5,673 treebank sentences at three widths, Q8_0 changed 0.896% of native F32 token predictions and Q4_0 changed 8.262%. The [test protocol](docs/nlp-tasklist.md) separates conversion fidelity, teacher agreement and human annotations.

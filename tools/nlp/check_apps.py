@@ -1,0 +1,59 @@
+"""Compare installed desktop command-line adapters with native GGUF output."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+from check_models import SAMPLES, check
+
+
+def run(cmd, text, env):
+    return json.loads(
+        subprocess.check_output(cmd, input=text.encode(), env=env, timeout=60)
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("standalone", "models", "folio", "office"):
+        parser.add_argument(name, type=Path)
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("checks require Python assertions")
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp) / "models"
+        folder.mkdir()
+        helper = str(args.standalone.resolve(strict=True))
+        env = dict(
+            os.environ,
+            FOLIO_HOME=tmp,
+            CRISPEMBED_ARABIC_NLP="1",
+            CRISPNLP_EXECUTABLE=helper,
+            CRISPOFFICE_CRISP_AR=helper,
+            CRISPOFFICE_CRISPNLP_MODELS=str(args.models.resolve(strict=True)),
+        )
+        for lang, text in SAMPLES.items():
+            model = args.models / f"{lang}_v3_md-q8_0.gguf"
+            shutil.copyfile(model, folder / f"nlp-{lang}-v3.gguf")
+            doc = run([helper, "--model", model, "--language", lang, text], "", env)
+            check(doc, text)
+            assert run([args.folio, "nlp", lang], text, env) == doc
+            result = run(
+                [args.office, "--json", "nlp", "analyze", "-l", lang, "-"], text, env
+            )
+            assert result["text"] == text and result["offsetUnit"] == "utf16"
+            for native, office in zip(doc["tokens"], result["tokens"], strict=True):
+                for key in ("text", "pos", "head", "dep", "segments"):
+                    assert office[key] == native[key], (lang, key, native, office)
+                for key in ("start", "end"):
+                    prefix = text.encode()[: native[key]].decode()
+                    assert office[key] == len(prefix.encode("utf-16-le")) // 2
+            print(lang, len(doc["tokens"]), "tokens passed", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -9,10 +9,11 @@ void main(List<String> args) {
     'fa': 'کتاب را می‌خوانم.',
     'grc': 'Ὁ παῖς γράφει.',
   };
+  final v3 = args.contains('--v3');
   var count = 0;
-  for (final file in Directory(args.last).listSync()) {
+  for (final file in Directory(args[1]).listSync()) {
     final name = file.uri.pathSegments.last;
-    if (!name.contains('_v2_') || !name.endsWith('.gguf')) continue;
+    if (!name.contains(v3 ? '_v3_' : '_v2_') || !name.endsWith('.gguf')) continue;
     final lang = name.split('_').first;
     final pipeline = CrispNLP(
         language: lang, libPath: args.first, model: file.absolute.path);
@@ -27,6 +28,6 @@ void main(List<String> args) {
       pipeline.dispose();
     }
   }
-  if (count != 60) throw StateError('Only $count models');
+  if (count != (v3 ? 6 : 60)) throw StateError('Only $count models');
   print('Dart passed $count');
 }

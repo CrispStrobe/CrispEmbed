@@ -1,4 +1,4 @@
-"""Check an entire local v2 grid, optionally through the main CLI and HTTP server."""
+"""Check an entire local v2 grid or published v3 collection, optionally through the main CLI and HTTP server."""
 
 import argparse
 import hashlib
@@ -99,15 +99,28 @@ def main():
     parser.add_argument(
         "--languages", nargs="+", choices=SAMPLES, default=list(SAMPLES)
     )
+    parser.add_argument(
+        "--v3", action="store_true", help="Verify all six compact v3 files"
+    )
     args = parser.parse_args()
     if not __debug__:
         parser.error("checks require Python assertions")
     os.environ["CRISPEMBED_ARABIC_NLP"] = "1"
     report = {}
-    for lang, size, kind in itertools.product(
-        args.languages, ("sm", "md", "lg"), ("f32", "f16", "q8_0", "q4_0")
-    ):
-        path = (args.models / f"{lang}_v2_{size}-{kind}.gguf").resolve(strict=True)
+    if args.v3:
+        names = [f"{lang}_v3_md-q8_0.gguf" for lang in args.languages]
+        if "la" in args.languages:
+            names.append("la_v3_md-mixed.gguf")
+    else:
+        names = [
+            f"{lang}_v2_{size}-{kind}.gguf"
+            for lang, size, kind in itertools.product(
+                args.languages, ("sm", "md", "lg"), ("f32", "f16", "q8_0", "q4_0")
+            )
+        ]
+    for name in names:
+        lang = name.partition("_")[0]
+        path = (args.models / name).resolve(strict=True)
         text = SAMPLES[lang]
         cmd = [args.standalone, "--language", lang, "--model", path, text]
         doc = json.loads(sp.check_output(cmd, timeout=30))

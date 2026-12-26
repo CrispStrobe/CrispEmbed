@@ -9,9 +9,10 @@ from check_models import SAMPLES, check
 
 
 def main():
-    library, directory, standalone = map(Path, sys.argv[1:])
-    models = sorted(directory.glob("*_v2_*.gguf"))
-    assert len(models) == 60
+    library, directory, standalone = map(Path, sys.argv[1:4])
+    v3 = sys.argv[4:] == ["--v3"]
+    models = sorted(directory.glob("*_v3_*.gguf" if v3 else "*_v2_*.gguf"))
+    assert len(models) == (6 if v3 else 60)
     for model in models:
         lang = model.name.split("_")[0]
         text = SAMPLES[lang]

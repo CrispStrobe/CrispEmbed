@@ -5,7 +5,8 @@
 - [x] Train five compact POS models and three clitic splitters on permitted material. Keep the converted upstream weights for local comparisons.
 - [x] Check the native graph on the hosted worker, compare four precisions per language and family, and [evaluate the Q8 files](validation/nlp/v3/README.md) with both supplied boundaries and raw-text tokenization.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
-- [ ] Obtain independent, adjudicated historical genre tests and validate the merged application before considering a public release.
+- [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
+- [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.
 
 ## Previous v2 models
 
