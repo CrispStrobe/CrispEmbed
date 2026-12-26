@@ -113,6 +113,9 @@ inventory: *production default (opt-out)*, *default-off experimental / opt-in*,
 `CRISPEMBED_WASM_Q8_0_ROUND` (default off, `core_env::on`) enables the
 per-backend Q8_0 activation-rounding candidate in `src/crispembed.cpp`. The
 model A/B rejected it (8/10 finals); keep it off.
+CPU backends that are made with `core_cpu_backend::init()` round in browser builds
+without this variable, as in CrispASR, whose header `src/core/ggml_cpu_backend.h` has to
+match. None of the functions that the browser builds export uses one.
 
 ### WASM matrix products
 
