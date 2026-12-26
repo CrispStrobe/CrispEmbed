@@ -58,7 +58,8 @@ paragraphs set `window=128`
 ```python
 from crispembed import CrispDiacritizer
 
-with CrispDiacritizer("nakdimon") as marks:   # or ichkil, older-hebrew-points, ancient-greek-accents
+# Others: ichkil, older-hebrew-points, rabbinic-hebrew-points, ancient-greek-accents
+with CrispDiacritizer("nakdimon") as marks:
     print(marks.restore("שלום עולם").text)
     for word in marks.read_words("שלום עולם").words:
         print(word.text, word.certainty, word.readings)

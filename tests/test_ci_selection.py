@@ -566,12 +566,6 @@ FANOUT = {
 }
 
 
-# What the workflows in SINGLE add to the shared path filter: they neither run nor
-# package Python tests and tools, except those that decide what is built.
-PYTHON_FILTER = ["!tests/**.py", "!tools/**.py", "tests/test_ci_selection.py", "tools/ci_selection.py",
-                 "tools/ci_cpu_signature.py", "tools/wasm_size_report.py"]
-
-
 def workflow_jobs(filename: str) -> dict:
     """The text of each job, as (head, [step, ...])."""
     text = (ROOT / ".github/workflows" / filename).read_text(encoding="utf-8").split("\njobs:\n", 1)[1]
@@ -725,10 +719,8 @@ class WorkflowFilterTests(unittest.TestCase):
             filters = workflow_paths(filename)
             with self.subTest(workflow=filename):
                 self.assertEqual(set(filters), {"push", "pull_request"})
-                self.assertEqual(filters["push"], filters["pull_request"])
-                self.assertEqual([p for p in filters["push"] if p not in PYTHON_FILTER], reference)
-                own = [p for p in filters["push"] if p in PYTHON_FILTER]
-                self.assertEqual(own[:2], PYTHON_FILTER[:2] if filename in SINGLE else [])
+                self.assertEqual(filters["push"], reference)
+                self.assertEqual(filters["pull_request"], reference)
                 self.assertTrue(workflow_filter_includes(reference, ".github/workflows/" + filename))
 
     def test_every_tracked_file_the_filter_excludes_selects_nothing(self):
@@ -749,26 +741,16 @@ class WorkflowFilterTests(unittest.TestCase):
                     self.fail(f"{path} is filtered out of the ordinary workflows but selects {report['reason']}")
         self.assertGreater(excluded, 100)
 
-    def test_python_that_wasm_and_rust_leave_out_selects_none_of_their_builds(self):
-        tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z", "*.py"], check=True, capture_output=True).stdout.decode().split("\0")
-        samples = [p for p in tracked if p] + ["tests/new/test_x.py", "tools/new/x.py"]
-        for filename, (lane, _) in SINGLE.items():
-            patterns = workflow_paths(filename)["push"]
-            excluded = [p for p in samples if not workflow_filter_includes(patterns, p)]
-            self.assertGreater(len(excluded), 100)
-            for path in excluded:
-                for event_name in ("pull_request", "push"):
-                    if ci.selection([path], event_name=event_name)["lanes"][lane]:
-                        self.fail(f"{path} is filtered out of {filename} but selects it")
-
     def test_filter_keeps_code_and_consumed_receipts(self):
         patterns = workflow_paths("build.yml")["push"]
         for path in ("src/glm_ocr.cpp", "CMakeLists.txt", "ggml", "tools/new_tool.py", "docs/inpaint-publication-v1.json",
                      "docs/teleocr-publication-v1.json", "tests/results/migan/original-reference.json",
-                     "tests/results/ultrabert/source-audit.json", "tests/results/x/src/y.cpp", ".github/workflows/rust-crates.yml"):
+                     "tests/results/ultrabert/source-audit.json", "tests/results/x/src/y.cpp", ".github/workflows/rust-crates.yml",
+                     "tests/test_inpaint_new.py", "tests/test_marker_new.py", "tests/test_new.cpp", "tools/diacritics/CMakeLists.txt"):
             with self.subTest(path=path):
                 self.assertTrue(workflow_filter_includes(patterns, path))
-        for path in ("README.md", "docs/a/b.md", "docs/inpainting-cli.md", "docs/migan-reference.md", "PLAN.md", "docs/x.json", "tests/results/x/RUN.txt", ".github/workflows/ocr-quality.yml", "tools/ci-heavy/x.py", "tools/kaggle/k/run.sh", "models/convert-x-to-gguf.py"):
+        for path in ("README.md", "docs/a/b.md", "docs/inpainting-cli.md", "docs/migan-reference.md", "PLAN.md", "docs/x.json", "tests/results/x/RUN.txt", ".github/workflows/ocr-quality.yml", "tools/ci-heavy/x.py", "tools/kaggle/k/run.sh", "models/convert-x-to-gguf.py",
+                     "tests/test_new_reference.py", "tools/diacritics/train/hebrew.py"):
             with self.subTest(path=path):
                 self.assertFalse(workflow_filter_includes(patterns, path))
 

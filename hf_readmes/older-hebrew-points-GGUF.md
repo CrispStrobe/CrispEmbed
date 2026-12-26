@@ -59,10 +59,11 @@ Other kinds of text, such as medieval prose or poetry, were not measured.
 
 Two bidirectional LSTM layers over characters, 4.9 million weights, in the layout
 of Nakdimon 2, trained from scratch for 16 epochs by
-`tools/diacritics/train/hebrew.py`. Training text, both in the public domain:
+`tools/diacritics/train/hebrew.py`. Training text:
 
-- the Westminster Leningrad Codex, without nine books for tuning and test;
+- the Westminster Leningrad Codex, public domain, without nine books for tuning and test;
 - the Mishnah after the Kaufmann manuscript, edited by Dan Be'eri, from Sefaria,
-  without the tractates for tuning and test.
+  without the tractates for tuning and test. Sefaria states public domain for 61 of
+  the 63 tractates and nothing for Ta'anit and Avot.
 
 Licence: MIT.

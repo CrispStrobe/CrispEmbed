@@ -10,11 +10,10 @@ name: Build WASM (text embeddings)
 on:
   push:
     branches: [main]
-    # Pure documentation/evidence changes start no run at all. Everything
+    # Documentation, evidence and Python tests of no lane start no run. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
     # tests/test_ci_selection.py proves every file excluded here selects no
-    # lane. The same in all five ordinary workflows, apart from the Python lines
-    # at the end.
+    # lane. Identical in all five ordinary workflows, for push and PR.
     paths:
       - '**'
       - '!**.md'
@@ -27,6 +26,20 @@ on:
       - '!tools/kaggle/**'
       - '!tools/colab/**'
       - '!models/**'
+      - '!tests/*.py'
+      - '!tools/diacritics/**.py'
+      - '!tools/arabic_morph/**.py'
+      - 'tests/*inpaint*.py'
+      - 'tests/*migan*.py'
+      - 'tests/*marker*.py'
+      - 'tests/test_ultrabert_*.py'
+      - 'tests/test_ci_selection.py'
+      - 'tests/test_diacritizer_clients.py'
+      - 'tests/test_doc_split.py'
+      - 'tests/test_flutter_pod_resources.py'
+      - 'tests/test_teleocr_loader.py'
+      - 'tests/test_unlimited_ocr_license.py'
+      - 'tests/test_vendored_kaggle_harness.py'
       - 'docs/*inpaint*'
       - 'docs/migan*'
       - 'docs/teleocr-publication-v1.json'
@@ -55,24 +68,16 @@ on:
       - '.github/workflows/build-wasm-embed.yml'
       - '.github/workflows/rust-crates.yml'
       - '.github/workflows/inpaint-cli.yml'
-      # This workflow neither runs nor packages Python tests and tools, apart from
-      # those that decide what is built.
-      - '!tests/**.py'
-      - '!tools/**.py'
-      - 'tests/test_ci_selection.py'
-      - 'tools/ci_selection.py'
-      - 'tools/ci_cpu_signature.py'
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   pull_request:
     # labeled: adding the ci:full label reruns this with every lane selected.
     types: [opened, synchronize, reopened, ready_for_review, labeled]
     branches: [main]
-    # Pure documentation/evidence changes start no run at all. Everything
+    # Documentation, evidence and Python tests of no lane start no run. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
     # tests/test_ci_selection.py proves every file excluded here selects no
-    # lane. The same in all five ordinary workflows, apart from the Python lines
-    # at the end.
+    # lane. Identical in all five ordinary workflows, for push and PR.
     paths:
       - '**'
       - '!**.md'
@@ -85,6 +90,20 @@ on:
       - '!tools/kaggle/**'
       - '!tools/colab/**'
       - '!models/**'
+      - '!tests/*.py'
+      - '!tools/diacritics/**.py'
+      - '!tools/arabic_morph/**.py'
+      - 'tests/*inpaint*.py'
+      - 'tests/*migan*.py'
+      - 'tests/*marker*.py'
+      - 'tests/test_ultrabert_*.py'
+      - 'tests/test_ci_selection.py'
+      - 'tests/test_diacritizer_clients.py'
+      - 'tests/test_doc_split.py'
+      - 'tests/test_flutter_pod_resources.py'
+      - 'tests/test_teleocr_loader.py'
+      - 'tests/test_unlimited_ocr_license.py'
+      - 'tests/test_vendored_kaggle_harness.py'
       - 'docs/*inpaint*'
       - 'docs/migan*'
       - 'docs/teleocr-publication-v1.json'
@@ -113,13 +132,6 @@ on:
       - '.github/workflows/build-wasm-embed.yml'
       - '.github/workflows/rust-crates.yml'
       - '.github/workflows/inpaint-cli.yml'
-      # This workflow neither runs nor packages Python tests and tools, apart from
-      # those that decide what is built.
-      - '!tests/**.py'
-      - '!tools/**.py'
-      - 'tests/test_ci_selection.py'
-      - 'tools/ci_selection.py'
-      - 'tools/ci_cpu_signature.py'
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   workflow_dispatch:
