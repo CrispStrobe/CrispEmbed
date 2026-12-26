@@ -1,0 +1,47 @@
+{
+  "sm": {
+    "trials": [
+      {
+        "lr": 0.0025,
+        "best_epoch": 4,
+        "dev_loss": 2.568424567580223
+      },
+      {
+        "lr": 0.0015,
+        "best_epoch": 7,
+        "dev_loss": 2.5949911884963512
+      }
+    ],
+    "winner": 0
+  },
+  "md": {
+    "trials": [
+      {
+        "lr": 0.0025,
+        "best_epoch": 3,
+        "dev_loss": 2.437304995022714
+      },
+      {
+        "lr": 0.0015,
+        "best_epoch": 3,
+        "dev_loss": 2.445028705522418
+      }
+    ],
+    "winner": 0
+  },
+  "lg": {
+    "trials": [
+      {
+        "lr": 0.0025,
+        "best_epoch": 2,
+        "dev_loss": 2.441689937841147
+      },
+      {
+        "lr": 0.0015,
+        "best_epoch": 3,
+        "dev_loss": 2.4024685923941433
+      }
+    ],
+    "winner": 1
+  }
+}

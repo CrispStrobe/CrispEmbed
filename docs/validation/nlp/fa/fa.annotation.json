@@ -1,0 +1,31 @@
+{
+  "stanza": "1.11.0",
+  "processors": {
+    "pos": "perdt_nocharlm",
+    "lemma": "perdt_nocharlm",
+    "depparse": "perdt_nocharlm",
+    "tokenize": "perdt",
+    "ner": "arman"
+  },
+  "counts": {
+    "test/tatoeba": 11581,
+    "test/LOC": 70,
+    "test/PER": 143,
+    "test/ORG": 37,
+    "test/pesOPV": 4879,
+    "dev/tatoeba": 13033,
+    "dev/PER": 130,
+    "dev/LOC": 94,
+    "train/tatoeba": 95389,
+    "train/PER": 1146,
+    "train/ORG": 298,
+    "train/LOC": 683,
+    "train/pesOPV": 50558,
+    "dev/ORG": 34,
+    "dev/pesOPV": 4576
+  },
+  "sha256": {
+    "fa.raw": "697fc9258a8daca14070e9c8761097af77aca2f1a6c0e748c4f7311f882fbbd0",
+    "fa.jsonl": "389cf5dadfd266867bd80048467b81772cb2b1c48f0fd80fa24b6fe8fc7b64ae"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "stanza": "1.11.0",
+  "processors": {
+    "pos": "perseus_nocharlm",
+    "lemma": "perseus_nocharlm",
+    "depparse": "perseus_nocharlm",
+    "tokenize": "perseus"
+  },
+  "counts": {
+    "test/plato": 8310,
+    "test/aristotle": 8095,
+    "test/sblgnt": 11622,
+    "test/gold_pos": 11312,
+    "test/PER": 230,
+    "dev/plato": 8399,
+    "dev/aristotle": 8704,
+    "dev/sblgnt": 11538,
+    "dev/gold_pos": 11346,
+    "train/plato": 65971,
+    "train/aristotle": 65529,
+    "train/sblgnt": 91928,
+    "train/gold_pos": 89541,
+    "train/PER": 1051,
+    "train/LOC": 246,
+    "dev/PER": 162,
+    "test/LOC": 24,
+    "dev/LOC": 28,
+    "train/ORG": 16,
+    "test/ORG": 1
+  },
+  "sha256": {
+    "grc.raw": "d985094ab195da4e6ab6b2f559343bfabada6c0f802367ef6ac69c993020796b",
+    "grc.jsonl": "ca4b5cdbc4b34611d8e57b3dedd913b1c4984372d9b41e4daffd6b699623b3c9"
+  }
+}

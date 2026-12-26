@@ -2,6 +2,1068 @@
   "sentences": 10,
   "tokens": 45,
   "trials": {
+    "he_v2_sm-f32": [
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 1.0,
+            "max_abs": 2.682209015e-07,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07102203,
+            "worst_row_case": 0
+          },
+          "arcs": {
+            "min_cos": 1.0,
+            "max_abs": 1.907348633e-06,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.40506744,
+            "worst_row_case": 0
+          },
+          "pos": {
+            "min_cos": 1.0,
+            "max_abs": 9.536743164e-07,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.19864845,
+            "worst_row_case": 0
+          },
+          "relation": {
+            "min_cos": 1.0,
+            "max_abs": 9.536743164e-07,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.11316204,
+            "worst_row_case": 0
+          },
+          "ner": {
+            "min_cos": 1.0,
+            "max_abs": 9.536743164e-07,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03107643,
+            "worst_row_case": 0
+          }
+        },
+        "minimum": 1.0,
+        "strict": true,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "F32",
+          "mixer.weight": "F32",
+          "labels.weight": "F32",
+          "arc.weight": "F32",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [],
+        "bytes": 4215808,
+        "sha256": "c4dd5f47ca5e7ea8ee47c4761cfeabd0d9a862f9588ffbf53bcc2be888e76697"
+      }
+    ],
+    "he_v2_sm-f16": [
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999999404,
+            "max_abs": 0.0003166496754,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07091236,
+            "worst_row_case": 8
+          },
+          "arcs": {
+            "min_cos": 0.9999998212,
+            "max_abs": 0.002212524414,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.40492249,
+            "worst_row_case": 8
+          },
+          "pos": {
+            "min_cos": 1.0,
+            "max_abs": 0.000669836998,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.19805336,
+            "worst_row_case": 0
+          },
+          "relation": {
+            "min_cos": 0.9999999404,
+            "max_abs": 0.00057554245,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.11371136,
+            "worst_row_case": 8
+          },
+          "ner": {
+            "min_cos": 1.0,
+            "max_abs": 0.0005279779434,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03086567,
+            "worst_row_case": 0
+          }
+        },
+        "minimum": 0.9999998212,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "F16",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [],
+        "bytes": 2108512,
+        "sha256": "79412040a17d8ca90b5e52cba6ac7b41032dc862aeff4d2b6488482b0a90701f"
+      }
+    ],
+    "he_v2_sm-q8_0": [
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999824166,
+            "max_abs": 0.008760854602,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07018185,
+            "worst_row_case": 9
+          },
+          "arcs": {
+            "min_cos": 0.9998809695,
+            "max_abs": 0.03861188889,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.3990593,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999885559,
+            "max_abs": 0.01735663414,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.19477654,
+            "worst_row_case": 7
+          },
+          "relation": {
+            "min_cos": 0.999979198,
+            "max_abs": 0.01970803738,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.12108898,
+            "worst_row_case": 7
+          },
+          "ner": {
+            "min_cos": 0.9999977946,
+            "max_abs": 0.01227092743,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03209686,
+            "worst_row_case": 0
+          }
+        },
+        "minimum": 0.9998809695,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "Q8_0",
+          "labels.weight": "Q8_0",
+          "arc.weight": "Q8_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [],
+        "bytes": 1120672,
+        "sha256": "e6ab83a223df49ccdc34c318d0ec205235f9868b30988949eae4877a7a9d9641"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999824166,
+            "max_abs": 0.008760854602,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07018185,
+            "worst_row_case": 9
+          },
+          "arcs": {
+            "min_cos": 0.9999520183,
+            "max_abs": 0.03827190399,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.39499474,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999885559,
+            "max_abs": 0.01735663414,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.19477654,
+            "worst_row_case": 7
+          },
+          "relation": {
+            "min_cos": 0.999979198,
+            "max_abs": 0.01970803738,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.12108898,
+            "worst_row_case": 7
+          },
+          "ner": {
+            "min_cos": 0.9999977946,
+            "max_abs": 0.01227092743,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03209686,
+            "worst_row_case": 0
+          }
+        },
+        "minimum": 0.9999520183,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "Q8_0",
+          "labels.weight": "Q8_0",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "arc.weight"
+        ],
+        "bytes": 1121632,
+        "sha256": "b0cc80ad5159e6b2eb346e1acd0235d595d0898b92fdf9af5386d25d86a69a45"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999824166,
+            "max_abs": 0.008760854602,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07018185,
+            "worst_row_case": 9
+          },
+          "arcs": {
+            "min_cos": 0.9998809695,
+            "max_abs": 0.03861188889,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.3990593,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999954104,
+            "max_abs": 0.01263451576,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.19662857,
+            "worst_row_case": 7
+          },
+          "relation": {
+            "min_cos": 0.9999884367,
+            "max_abs": 0.01131463051,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.11753082,
+            "worst_row_case": 8
+          },
+          "ner": {
+            "min_cos": 0.9999971986,
+            "max_abs": 0.007972002029,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03695393,
+            "worst_row_case": 7
+          }
+        },
+        "minimum": 0.9998809695,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "Q8_0",
+          "labels.weight": "F16",
+          "arc.weight": "Q8_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "labels.weight"
+        ],
+        "bytes": 1121632,
+        "sha256": "c25f37da3113d3bfe1e8c9f47182984feb926773d5d4ede1a79aabd9a0367b42"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999824166,
+            "max_abs": 0.008760854602,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07018185,
+            "worst_row_case": 9
+          },
+          "arcs": {
+            "min_cos": 0.9999520183,
+            "max_abs": 0.03827190399,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.39499474,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999954104,
+            "max_abs": 0.01263451576,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.19662857,
+            "worst_row_case": 7
+          },
+          "relation": {
+            "min_cos": 0.9999884367,
+            "max_abs": 0.01131463051,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.11753082,
+            "worst_row_case": 8
+          },
+          "ner": {
+            "min_cos": 0.9999971986,
+            "max_abs": 0.007972002029,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03695393,
+            "worst_row_case": 7
+          }
+        },
+        "minimum": 0.9999520183,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "Q8_0",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "labels.weight",
+          "arc.weight"
+        ],
+        "bytes": 1122592,
+        "sha256": "2eff81cd19a0a021a349f2f6774b04371f0658e916100f477c43fd6be4862080"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.999992609,
+            "max_abs": 0.00572450459,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07147503,
+            "worst_row_case": 7
+          },
+          "arcs": {
+            "min_cos": 0.999891758,
+            "max_abs": 0.03994679451,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.40312958,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999921322,
+            "max_abs": 0.01773262024,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.19318771,
+            "worst_row_case": 8
+          },
+          "relation": {
+            "min_cos": 0.9999889731,
+            "max_abs": 0.01699829102,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.12218952,
+            "worst_row_case": 9
+          },
+          "ner": {
+            "min_cos": 0.9999964237,
+            "max_abs": 0.01411318779,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03070354,
+            "worst_row_case": 5
+          }
+        },
+        "minimum": 0.999891758,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "F16",
+          "labels.weight": "Q8_0",
+          "arc.weight": "Q8_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight"
+        ],
+        "bytes": 1123552,
+        "sha256": "f53c4384b3bf9d8b64b90bf83bfd511fc494c0e680a03a0e6a71a96442c30e8e"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.999992609,
+            "max_abs": 0.00572450459,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07147503,
+            "worst_row_case": 7
+          },
+          "arcs": {
+            "min_cos": 0.9999600053,
+            "max_abs": 0.02546215057,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.4017086,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999921322,
+            "max_abs": 0.01773262024,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.19318771,
+            "worst_row_case": 8
+          },
+          "relation": {
+            "min_cos": 0.9999889731,
+            "max_abs": 0.01699829102,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.12218952,
+            "worst_row_case": 9
+          },
+          "ner": {
+            "min_cos": 0.9999964237,
+            "max_abs": 0.01411318779,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03070354,
+            "worst_row_case": 5
+          }
+        },
+        "minimum": 0.9999600053,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "F16",
+          "labels.weight": "Q8_0",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "arc.weight"
+        ],
+        "bytes": 1124512,
+        "sha256": "69aa4507874342f374552f9c27705e05023c258eab084a52252afd142e917e5b"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.999992609,
+            "max_abs": 0.00572450459,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07147503,
+            "worst_row_case": 7
+          },
+          "arcs": {
+            "min_cos": 0.999891758,
+            "max_abs": 0.03994679451,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.40312958,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999969602,
+            "max_abs": 0.01023161411,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.20206261,
+            "worst_row_case": 7
+          },
+          "relation": {
+            "min_cos": 0.9999947548,
+            "max_abs": 0.007297218777,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.11602974,
+            "worst_row_case": 7
+          },
+          "ner": {
+            "min_cos": 0.9999989271,
+            "max_abs": 0.006862044334,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03350067,
+            "worst_row_case": 7
+          }
+        },
+        "minimum": 0.999891758,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "Q8_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "labels.weight"
+        ],
+        "bytes": 1124512,
+        "sha256": "0a44c988dfa19bfca0ddfb27c79ff2bb896b0cc7554d2b5a8722e93f21749a08"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.999992609,
+            "max_abs": 0.00572450459,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.07147503,
+            "worst_row_case": 7
+          },
+          "arcs": {
+            "min_cos": 0.9999600053,
+            "max_abs": 0.02546215057,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.4017086,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999969602,
+            "max_abs": 0.01023161411,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.20206261,
+            "worst_row_case": 7
+          },
+          "relation": {
+            "min_cos": 0.9999947548,
+            "max_abs": 0.007297218777,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.11602974,
+            "worst_row_case": 7
+          },
+          "ner": {
+            "min_cos": 0.9999989271,
+            "max_abs": 0.006862044334,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.03350067,
+            "worst_row_case": 7
+          }
+        },
+        "minimum": 0.9999600053,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "labels.weight",
+          "arc.weight"
+        ],
+        "bytes": 1125472,
+        "sha256": "b2a9a46b82a5e2226589af747be2770f9292128f7b2fe69d2488ff7c3e6e95e3"
+      }
+    ],
+    "he_v2_sm-q4_0": [
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9978545904,
+            "max_abs": 0.1181412414,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.04069328,
+            "worst_row_case": 6
+          },
+          "arcs": {
+            "min_cos": 0.9894827008,
+            "max_abs": 0.7615790367,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.38000679,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9984378815,
+            "max_abs": 0.2862163782,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 18.96783447,
+            "worst_row_case": 5
+          },
+          "relation": {
+            "min_cos": 0.993660748,
+            "max_abs": 0.2472543716,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.12788391,
+            "worst_row_case": 5
+          },
+          "ner": {
+            "min_cos": 0.998952806,
+            "max_abs": 0.2030558586,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 11.92439175,
+            "worst_row_case": 5
+          }
+        },
+        "minimum": 0.9894827008,
+        "strict": false,
+        "exact_sentences": 6,
+        "exact_tokens": 39,
+        "changed": [
+          2,
+          6,
+          7,
+          9
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "Q4_0",
+          "labels.weight": "Q4_0",
+          "arc.weight": "Q4_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [],
+        "bytes": 593824,
+        "sha256": "555cd5551c13c8c386ba5a0628625c452ed0a23b33b0de44568d6da8517de357"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9978545904,
+            "max_abs": 0.1181412414,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.04069328,
+            "worst_row_case": 6
+          },
+          "arcs": {
+            "min_cos": 0.9973434806,
+            "max_abs": 0.4524321556,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.44201851,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9984378815,
+            "max_abs": 0.2862163782,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 18.96783447,
+            "worst_row_case": 5
+          },
+          "relation": {
+            "min_cos": 0.993660748,
+            "max_abs": 0.2472543716,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.12788391,
+            "worst_row_case": 5
+          },
+          "ner": {
+            "min_cos": 0.998952806,
+            "max_abs": 0.2030558586,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 11.92439175,
+            "worst_row_case": 5
+          }
+        },
+        "minimum": 0.993660748,
+        "strict": false,
+        "exact_sentences": 6,
+        "exact_tokens": 39,
+        "changed": [
+          2,
+          6,
+          7,
+          9
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "Q4_0",
+          "labels.weight": "Q4_0",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "arc.weight"
+        ],
+        "bytes": 595296,
+        "sha256": "b64b0d2dfa80fcca5a6d6284c3a404c169754429bf5c30aa954525ec2b9c07c1"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9978545904,
+            "max_abs": 0.1181412414,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.04069328,
+            "worst_row_case": 6
+          },
+          "arcs": {
+            "min_cos": 0.9894827008,
+            "max_abs": 0.7615790367,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.38000679,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9992650747,
+            "max_abs": 0.149531886,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.06260681,
+            "worst_row_case": 6
+          },
+          "relation": {
+            "min_cos": 0.9975259304,
+            "max_abs": 0.1682100296,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.07066059,
+            "worst_row_case": 5
+          },
+          "ner": {
+            "min_cos": 0.9999267459,
+            "max_abs": 0.1188077927,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 11.96190357,
+            "worst_row_case": 4
+          }
+        },
+        "minimum": 0.9894827008,
+        "strict": false,
+        "exact_sentences": 9,
+        "exact_tokens": 43,
+        "changed": [
+          9
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "Q4_0",
+          "labels.weight": "F16",
+          "arc.weight": "Q4_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "labels.weight"
+        ],
+        "bytes": 595296,
+        "sha256": "d2546db225f4932f2022bc4b6189aaa800287d6edbf02d26f0053fa678643607"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9978545904,
+            "max_abs": 0.1181412414,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.04069328,
+            "worst_row_case": 6
+          },
+          "arcs": {
+            "min_cos": 0.9973434806,
+            "max_abs": 0.4524321556,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.44201851,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9992650747,
+            "max_abs": 0.149531886,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.06260681,
+            "worst_row_case": 6
+          },
+          "relation": {
+            "min_cos": 0.9975259304,
+            "max_abs": 0.1682100296,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.07066059,
+            "worst_row_case": 5
+          },
+          "ner": {
+            "min_cos": 0.9999267459,
+            "max_abs": 0.1188077927,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 11.96190357,
+            "worst_row_case": 4
+          }
+        },
+        "minimum": 0.9973434806,
+        "strict": false,
+        "exact_sentences": 9,
+        "exact_tokens": 43,
+        "changed": [
+          9
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "Q4_0",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "labels.weight",
+          "arc.weight"
+        ],
+        "bytes": 596768,
+        "sha256": "86eeee30a551388a7ed6f377166905fbfa05b22a4a4611ce3540b718d22625d8"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.998522222,
+            "max_abs": 0.07676365227,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.06166363,
+            "worst_row_case": 8
+          },
+          "arcs": {
+            "min_cos": 0.9870296121,
+            "max_abs": 0.5950467587,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.42869377,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.998827219,
+            "max_abs": 0.2406996489,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.07139015,
+            "worst_row_case": 4
+          },
+          "relation": {
+            "min_cos": 0.9945405126,
+            "max_abs": 0.2419729233,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.11907673,
+            "worst_row_case": 8
+          },
+          "ner": {
+            "min_cos": 0.99884516,
+            "max_abs": 0.1913657188,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.02335835,
+            "worst_row_case": 5
+          }
+        },
+        "minimum": 0.9870296121,
+        "strict": false,
+        "exact_sentences": 7,
+        "exact_tokens": 41,
+        "changed": [
+          6,
+          7,
+          9
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "F16",
+          "labels.weight": "Q4_0",
+          "arc.weight": "Q4_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight"
+        ],
+        "bytes": 598240,
+        "sha256": "bd5987d4e5dc05052f398cf0391bb63ea87074a0c7254197074c8d1dac9eaa2d"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.998522222,
+            "max_abs": 0.07676365227,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.06166363,
+            "worst_row_case": 8
+          },
+          "arcs": {
+            "min_cos": 0.9965890646,
+            "max_abs": 0.3873503208,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.47646523,
+            "worst_row_case": 8
+          },
+          "pos": {
+            "min_cos": 0.998827219,
+            "max_abs": 0.2406996489,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.07139015,
+            "worst_row_case": 4
+          },
+          "relation": {
+            "min_cos": 0.9945405126,
+            "max_abs": 0.2419729233,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.11907673,
+            "worst_row_case": 8
+          },
+          "ner": {
+            "min_cos": 0.99884516,
+            "max_abs": 0.1913657188,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.02335835,
+            "worst_row_case": 5
+          }
+        },
+        "minimum": 0.9945405126,
+        "strict": false,
+        "exact_sentences": 7,
+        "exact_tokens": 41,
+        "changed": [
+          6,
+          7,
+          9
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "F16",
+          "labels.weight": "Q4_0",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "arc.weight"
+        ],
+        "bytes": 599712,
+        "sha256": "a43b23fce5492132fb997e5ee3e2ebf23c7309056506b2a155d4dfe8f998aab6"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.998522222,
+            "max_abs": 0.07676365227,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.06166363,
+            "worst_row_case": 8
+          },
+          "arcs": {
+            "min_cos": 0.9870296121,
+            "max_abs": 0.5950467587,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.42869377,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9993217587,
+            "max_abs": 0.1733050346,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.17985916,
+            "worst_row_case": 8
+          },
+          "relation": {
+            "min_cos": 0.9984378219,
+            "max_abs": 0.112737298,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.06942749,
+            "worst_row_case": 8
+          },
+          "ner": {
+            "min_cos": 0.9999195337,
+            "max_abs": 0.1177017689,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.0588274,
+            "worst_row_case": 8
+          }
+        },
+        "minimum": 0.9870296121,
+        "strict": false,
+        "exact_sentences": 9,
+        "exact_tokens": 43,
+        "changed": [
+          9
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "Q4_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "labels.weight"
+        ],
+        "bytes": 599712,
+        "sha256": "74b2af2b2459b0202d357793dd6a6bc8e8e023fa73dbe1c2c6af702ddcf67349"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.998522222,
+            "max_abs": 0.07676365227,
+            "max_ref_norm": 10.07102203,
+            "max_native_norm": 10.06166363,
+            "worst_row_case": 8
+          },
+          "arcs": {
+            "min_cos": 0.9965890646,
+            "max_abs": 0.3873503208,
+            "max_ref_norm": 25.40506744,
+            "max_native_norm": 25.47646523,
+            "worst_row_case": 8
+          },
+          "pos": {
+            "min_cos": 0.9993217587,
+            "max_abs": 0.1733050346,
+            "max_ref_norm": 19.19864845,
+            "max_native_norm": 19.17985916,
+            "worst_row_case": 8
+          },
+          "relation": {
+            "min_cos": 0.9984378219,
+            "max_abs": 0.112737298,
+            "max_ref_norm": 15.11316204,
+            "max_native_norm": 15.06942749,
+            "worst_row_case": 8
+          },
+          "ner": {
+            "min_cos": 0.9999195337,
+            "max_abs": 0.1177017689,
+            "max_ref_norm": 12.03107643,
+            "max_native_norm": 12.0588274,
+            "worst_row_case": 8
+          }
+        },
+        "minimum": 0.9965890646,
+        "strict": false,
+        "exact_sentences": 9,
+        "exact_tokens": 43,
+        "changed": [
+          9
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "labels.weight",
+          "arc.weight"
+        ],
+        "bytes": 601184,
+        "sha256": "e543c3467e02bbc240bc3d2880c342a3da1386958d40521a6a312ecd7379f020"
+      }
+    ],
     "he_v2_md-f32": [
       {
         "stages": {
@@ -1055,12 +2117,1076 @@
         "bytes": 1850720,
         "sha256": "ab916aca0e68623b652d7ce8165051a1bb027dc031f20f21a979e4b314bf5df2"
       }
+    ],
+    "he_v2_lg-f32": [
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 1.0,
+            "max_abs": 1.937150955e-07,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67744637,
+            "worst_row_case": 0
+          },
+          "arcs": {
+            "min_cos": 1.0,
+            "max_abs": 2.861022949e-06,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.49136353,
+            "worst_row_case": 0
+          },
+          "pos": {
+            "min_cos": 1.0,
+            "max_abs": 9.536743164e-07,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.73661995,
+            "worst_row_case": 0
+          },
+          "relation": {
+            "min_cos": 1.0,
+            "max_abs": 9.536743164e-07,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.15623665,
+            "worst_row_case": 0
+          },
+          "ner": {
+            "min_cos": 1.0,
+            "max_abs": 4.768371582e-07,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.25128555,
+            "worst_row_case": 0
+          }
+        },
+        "minimum": 1.0,
+        "strict": true,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "F32",
+          "mixer.weight": "F32",
+          "labels.weight": "F32",
+          "arc.weight": "F32",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [],
+        "bytes": 25781888,
+        "sha256": "f815332bfc45d92d6ff2492c413aefcce533778f1177a9c260aca0d924c58b71"
+      }
+    ],
+    "he_v2_lg-f16": [
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 1.0,
+            "max_abs": 0.0002827495337,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67745781,
+            "worst_row_case": 0
+          },
+          "arcs": {
+            "min_cos": 0.9999999404,
+            "max_abs": 0.002688407898,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.49129868,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 1.0,
+            "max_abs": 0.0008294582367,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.73671722,
+            "worst_row_case": 0
+          },
+          "relation": {
+            "min_cos": 0.9999999404,
+            "max_abs": 0.0006240606308,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.1564846,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9999997616,
+            "max_abs": 0.0004374980927,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.25084114,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9999997616,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "F16",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [],
+        "bytes": 12891872,
+        "sha256": "284f6294afbca1975287da5d771c01588aff95321afb591e9af4b5aaecf496d1"
+      }
+    ],
+    "he_v2_lg-q8_0": [
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999829531,
+            "max_abs": 0.007597148418,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67884827,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9999809265,
+            "max_abs": 0.07628822327,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.53926849,
+            "worst_row_case": 5
+          },
+          "pos": {
+            "min_cos": 0.9999864697,
+            "max_abs": 0.02213823795,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.74308205,
+            "worst_row_case": 0
+          },
+          "relation": {
+            "min_cos": 0.9999762774,
+            "max_abs": 0.01807618141,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.14933586,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9995564222,
+            "max_abs": 0.01465272903,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.27635002,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9995564222,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "Q8_0",
+          "labels.weight": "Q8_0",
+          "arc.weight": "Q8_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [],
+        "bytes": 6849632,
+        "sha256": "aa00c04079d790a95b408b06246ccf2f3bebbe403ad6ee15d63d8ef32683797e"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999829531,
+            "max_abs": 0.007597148418,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67884827,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9999853373,
+            "max_abs": 0.05993843079,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.54193497,
+            "worst_row_case": 0
+          },
+          "pos": {
+            "min_cos": 0.9999864697,
+            "max_abs": 0.02213823795,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.74308205,
+            "worst_row_case": 0
+          },
+          "relation": {
+            "min_cos": 0.9999762774,
+            "max_abs": 0.01807618141,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.14933586,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9995564222,
+            "max_abs": 0.01465272903,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.27635002,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9995564222,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "Q8_0",
+          "labels.weight": "Q8_0",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "arc.weight"
+        ],
+        "bytes": 6884192,
+        "sha256": "7b38ab3a55a9e90d863b6c76db689ca956debde29dfb31c4f7e841f2f39ebe50"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999829531,
+            "max_abs": 0.007597148418,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67884827,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9999809265,
+            "max_abs": 0.07628822327,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.53926849,
+            "worst_row_case": 5
+          },
+          "pos": {
+            "min_cos": 0.9999908209,
+            "max_abs": 0.02061909437,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.73508835,
+            "worst_row_case": 0
+          },
+          "relation": {
+            "min_cos": 0.9999817014,
+            "max_abs": 0.01482057571,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.14978218,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9997404218,
+            "max_abs": 0.01101446152,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.26140213,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9997404218,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "Q8_0",
+          "labels.weight": "F16",
+          "arc.weight": "Q8_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "labels.weight"
+        ],
+        "bytes": 6855392,
+        "sha256": "856de2d02cb8e5b166c70c9d80e2f77c43fb7eeca40d36fe29a8c46229749f41"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999829531,
+            "max_abs": 0.007597148418,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67884827,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9999853373,
+            "max_abs": 0.05993843079,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.54193497,
+            "worst_row_case": 0
+          },
+          "pos": {
+            "min_cos": 0.9999908209,
+            "max_abs": 0.02061909437,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.73508835,
+            "worst_row_case": 0
+          },
+          "relation": {
+            "min_cos": 0.9999817014,
+            "max_abs": 0.01482057571,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.14978218,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9997404218,
+            "max_abs": 0.01101446152,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.26140213,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9997404218,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "Q8_0",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "labels.weight",
+          "arc.weight"
+        ],
+        "bytes": 6889952,
+        "sha256": "ec9138d28beeec73c8e780f0e096a3a505194cb2c3d8ae3275b93ab2eae286c8"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999949336,
+            "max_abs": 0.004707731307,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67914581,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9999756813,
+            "max_abs": 0.05556702614,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.50516129,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999918938,
+            "max_abs": 0.01801407337,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.74403954,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9999833703,
+            "max_abs": 0.01738071442,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.15727997,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9999015927,
+            "max_abs": 0.01544332504,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.27179718,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9999015927,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "F16",
+          "labels.weight": "Q8_0",
+          "arc.weight": "Q8_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight"
+        ],
+        "bytes": 6953312,
+        "sha256": "34baa8510b8ea664bf3ec1ba38ea2aaba4727416bb7e173235bf6c3a4f7a9c03"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999949336,
+            "max_abs": 0.004707731307,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67914581,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9999885559,
+            "max_abs": 0.03611946106,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.51198959,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999918938,
+            "max_abs": 0.01801407337,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.74403954,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9999833703,
+            "max_abs": 0.01738071442,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.15727997,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9999015927,
+            "max_abs": 0.01544332504,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.27179718,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9999015927,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "F16",
+          "labels.weight": "Q8_0",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "arc.weight"
+        ],
+        "bytes": 6987872,
+        "sha256": "88ddbb553ce92169e545397cbb52424adb90894c0289cded650c1f4fe3215c95"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999949336,
+            "max_abs": 0.004707731307,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67914581,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9999756813,
+            "max_abs": 0.05556702614,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.50516129,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999964237,
+            "max_abs": 0.01460492611,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.7377224,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9999910593,
+            "max_abs": 0.01169896126,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.15725899,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.999992013,
+            "max_abs": 0.005240440369,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.2626667,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9999756813,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "Q8_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "labels.weight"
+        ],
+        "bytes": 6959072,
+        "sha256": "3632841b0f19d5f9b3295368b102198b1e892135cf7dd5fc05b2dcb88af7d32a"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9999949336,
+            "max_abs": 0.004707731307,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.67914581,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9999885559,
+            "max_abs": 0.03611946106,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.51198959,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9999964237,
+            "max_abs": 0.01460492611,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.7377224,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9999910593,
+            "max_abs": 0.01169896126,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.15725899,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.999992013,
+            "max_abs": 0.005240440369,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.2626667,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9999885559,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q8_0",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "labels.weight",
+          "arc.weight"
+        ],
+        "bytes": 6993632,
+        "sha256": "108d5b990be0925eabb06dbf1fe2d311a10f88d586efe967d8638bf8d7fc5e99"
+      }
+    ],
+    "he_v2_lg-q4_0": [
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9970427752,
+            "max_abs": 0.1252563745,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.72239876,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9967386127,
+            "max_abs": 0.7836067677,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.36158752,
+            "worst_row_case": 6
+          },
+          "pos": {
+            "min_cos": 0.9978711009,
+            "max_abs": 0.3165369034,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.74379539,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9961053729,
+            "max_abs": 0.2857784033,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.14031792,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9413231611,
+            "max_abs": 0.2047939301,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.57232094,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9413231611,
+        "strict": false,
+        "exact_sentences": 9,
+        "exact_tokens": 44,
+        "changed": [
+          5
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "Q4_0",
+          "labels.weight": "Q4_0",
+          "arc.weight": "Q4_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [],
+        "bytes": 3627104,
+        "sha256": "bd9200e8ca1bc302f82dd448bfd205baa1b5db1774ac66ce36ae73b2b544fbc0"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9970427752,
+            "max_abs": 0.1252563745,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.72239876,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9977443814,
+            "max_abs": 0.886800766,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.15434265,
+            "worst_row_case": 0
+          },
+          "pos": {
+            "min_cos": 0.9978711009,
+            "max_abs": 0.3165369034,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.74379539,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9961053729,
+            "max_abs": 0.2857784033,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.14031792,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9413231611,
+            "max_abs": 0.2047939301,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.57232094,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9413231611,
+        "strict": false,
+        "exact_sentences": 9,
+        "exact_tokens": 44,
+        "changed": [
+          5
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "Q4_0",
+          "labels.weight": "Q4_0",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "arc.weight"
+        ],
+        "bytes": 3680096,
+        "sha256": "f56df33d338b1a8c378933ca40b4a214ad7d53f6fa69ac9c2a57b46ea6d31de8"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9970427752,
+            "max_abs": 0.1252563745,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.72239876,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9967386127,
+            "max_abs": 0.7836067677,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.36158752,
+            "worst_row_case": 6
+          },
+          "pos": {
+            "min_cos": 0.9980592132,
+            "max_abs": 0.2601666451,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.80352211,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9972345233,
+            "max_abs": 0.1959187984,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.19029236,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9459993243,
+            "max_abs": 0.1927919388,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.59519958,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9459993243,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "Q4_0",
+          "labels.weight": "F16",
+          "arc.weight": "Q4_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "labels.weight"
+        ],
+        "bytes": 3635936,
+        "sha256": "ed035faef7ca3a0ef74621cb01d2ec25aabb50cb96a5e6797514d2b78a3bb1ec"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9970427752,
+            "max_abs": 0.1252563745,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.72239876,
+            "worst_row_case": 1
+          },
+          "arcs": {
+            "min_cos": 0.9977443814,
+            "max_abs": 0.886800766,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.15434265,
+            "worst_row_case": 0
+          },
+          "pos": {
+            "min_cos": 0.9980592132,
+            "max_abs": 0.2601666451,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.80352211,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9972345233,
+            "max_abs": 0.1959187984,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.19029236,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9459993243,
+            "max_abs": 0.1927919388,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.59519958,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9459993243,
+        "strict": false,
+        "exact_sentences": 10,
+        "exact_tokens": 45,
+        "changed": [],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "Q4_0",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "labels.weight",
+          "arc.weight"
+        ],
+        "bytes": 3688928,
+        "sha256": "45ec45717774814e6efa9288c4d3fbb377d7d499a8df1481b9462f2f603d62ef"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9982899427,
+            "max_abs": 0.09668949246,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.73782158,
+            "worst_row_case": 6
+          },
+          "arcs": {
+            "min_cos": 0.9982827902,
+            "max_abs": 0.8086957932,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.18381882,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9976964593,
+            "max_abs": 0.2874016762,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.76787758,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9961386323,
+            "max_abs": 0.2600876093,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.17594337,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9661899805,
+            "max_abs": 0.1751713753,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.53541946,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9661899805,
+        "strict": false,
+        "exact_sentences": 7,
+        "exact_tokens": 42,
+        "changed": [
+          4,
+          5,
+          6
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "F16",
+          "labels.weight": "Q4_0",
+          "arc.weight": "Q4_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight"
+        ],
+        "bytes": 3786080,
+        "sha256": "d01c97de4713ef3fd3578cbaacbb0dd54305cbf0654f4e9639599d7e1599dbc5"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9982899427,
+            "max_abs": 0.09668949246,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.73782158,
+            "worst_row_case": 6
+          },
+          "arcs": {
+            "min_cos": 0.9985913634,
+            "max_abs": 0.90346241,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.00378799,
+            "worst_row_case": 0
+          },
+          "pos": {
+            "min_cos": 0.9976964593,
+            "max_abs": 0.2874016762,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.76787758,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9961386323,
+            "max_abs": 0.2600876093,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.17594337,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9661899805,
+            "max_abs": 0.1751713753,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.53541946,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9661899805,
+        "strict": false,
+        "exact_sentences": 7,
+        "exact_tokens": 42,
+        "changed": [
+          4,
+          5,
+          6
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "F16",
+          "labels.weight": "Q4_0",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "arc.weight"
+        ],
+        "bytes": 3839072,
+        "sha256": "13f0cbc93f080e9eab98f9fbade06945049002731eef0d71691b12669e7fa8c6"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9982899427,
+            "max_abs": 0.09668949246,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.73782158,
+            "worst_row_case": 6
+          },
+          "arcs": {
+            "min_cos": 0.9982827902,
+            "max_abs": 0.8086957932,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.18381882,
+            "worst_row_case": 9
+          },
+          "pos": {
+            "min_cos": 0.9979313612,
+            "max_abs": 0.2252817154,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.82588577,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9973599315,
+            "max_abs": 0.1823086739,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.22384071,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9732199907,
+            "max_abs": 0.1699028015,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.56055069,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9732199907,
+        "strict": false,
+        "exact_sentences": 7,
+        "exact_tokens": 42,
+        "changed": [
+          2,
+          4,
+          6
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "Q4_0",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "labels.weight"
+        ],
+        "bytes": 3794912,
+        "sha256": "f7af0c2ab220890619072559924ed08b7a427dd2e9eef22ef020ad7e84f7be7a"
+      },
+      {
+        "stages": {
+          "hidden": {
+            "min_cos": 0.9982899427,
+            "max_abs": 0.09668949246,
+            "max_ref_norm": 18.67744637,
+            "max_native_norm": 18.73782158,
+            "worst_row_case": 6
+          },
+          "arcs": {
+            "min_cos": 0.9985913634,
+            "max_abs": 0.90346241,
+            "max_ref_norm": 41.49136353,
+            "max_native_norm": 41.00378799,
+            "worst_row_case": 0
+          },
+          "pos": {
+            "min_cos": 0.9979313612,
+            "max_abs": 0.2252817154,
+            "max_ref_norm": 25.73661995,
+            "max_native_norm": 25.82588577,
+            "worst_row_case": 1
+          },
+          "relation": {
+            "min_cos": 0.9973599315,
+            "max_abs": 0.1823086739,
+            "max_ref_norm": 21.15623665,
+            "max_native_norm": 21.22384071,
+            "worst_row_case": 1
+          },
+          "ner": {
+            "min_cos": 0.9732199907,
+            "max_abs": 0.1699028015,
+            "max_ref_norm": 16.25128555,
+            "max_native_norm": 16.56055069,
+            "worst_row_case": 9
+          }
+        },
+        "minimum": 0.9732199907,
+        "strict": false,
+        "exact_sentences": 7,
+        "exact_tokens": 42,
+        "changed": [
+          2,
+          4,
+          6
+        ],
+        "types": {
+          "encoder.weight": "Q4_0",
+          "mixer.weight": "F16",
+          "labels.weight": "F16",
+          "arc.weight": "F16",
+          "arc.bias": "F32",
+          "distance.bias": "F32"
+        },
+        "keep": [
+          "mixer.weight",
+          "labels.weight",
+          "arc.weight"
+        ],
+        "bytes": 3847904,
+        "sha256": "6bc4c481bf199fb3e38343b024640dfa9426a715738410fea2893acd6427e56e"
+      }
     ]
   },
   "published": {
+    "he_v2_sm-f32": 0,
+    "he_v2_sm-f16": 0,
+    "he_v2_sm-q8_0": 0,
+    "he_v2_sm-q4_0": 2,
     "he_v2_md-f32": 0,
     "he_v2_md-f16": 0,
     "he_v2_md-q8_0": 0,
-    "he_v2_md-q4_0": 0
+    "he_v2_md-q4_0": 0,
+    "he_v2_lg-f32": 0,
+    "he_v2_lg-f16": 0,
+    "he_v2_lg-q8_0": 0,
+    "he_v2_lg-q4_0": 2
   }
 }

@@ -1,0 +1,78 @@
+{
+  "sentences": 1306,
+  "tokens": 20959,
+  "changed": {
+    "grc_v2_sm-f16.gguf": {
+      "sentences": 4,
+      "tokens": 5,
+      "pos": 0,
+      "relation": 0,
+      "entity": 0,
+      "head": 5
+    },
+    "grc_v2_sm-q8_0.gguf": {
+      "sentences": 136,
+      "tokens": 160,
+      "pos": 34,
+      "relation": 37,
+      "entity": 0,
+      "head": 95
+    },
+    "grc_v2_sm-q4_0.gguf": {
+      "sentences": 685,
+      "tokens": 1463,
+      "pos": 236,
+      "relation": 358,
+      "entity": 1,
+      "head": 977
+    },
+    "grc_v2_md-f16.gguf": {
+      "sentences": 6,
+      "tokens": 14,
+      "pos": 1,
+      "relation": 4,
+      "entity": 0,
+      "head": 11
+    },
+    "grc_v2_md-q8_0.gguf": {
+      "sentences": 101,
+      "tokens": 137,
+      "pos": 14,
+      "relation": 27,
+      "entity": 1,
+      "head": 99
+    },
+    "grc_v2_md-q4_0.gguf": {
+      "sentences": 584,
+      "tokens": 1033,
+      "pos": 173,
+      "relation": 236,
+      "entity": 1,
+      "head": 677
+    },
+    "grc_v2_lg-f16.gguf": {
+      "sentences": 0,
+      "tokens": 0,
+      "pos": 0,
+      "relation": 0,
+      "entity": 0,
+      "head": 0
+    },
+    "grc_v2_lg-q8_0.gguf": {
+      "sentences": 93,
+      "tokens": 125,
+      "pos": 19,
+      "relation": 25,
+      "entity": 0,
+      "head": 89
+    },
+    "grc_v2_lg-q4_0.gguf": {
+      "sentences": 727,
+      "tokens": 1568,
+      "pos": 161,
+      "relation": 236,
+      "entity": 2,
+      "head": 1254
+    }
+  }
+}

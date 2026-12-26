@@ -1,0 +1,34 @@
+name: Multilingual document pipeline
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CRISPEMBED_ARABIC_NLP: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify source guards
+        run: |
+          python -m unittest discover -s tools/nlp
+          python tools/nlp/report.py
+          git diff --exit-code -- docs/validation/nlp/README.md
+      - name: Build standalone ggml pipeline
+        run: |
+          cmake -S tools/arabic_nlp -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 3 --target crisp-ar test-crisp-ar eval-crisp-ar crispembed-quantize crispembed-diff-arabic
+          ctest --test-dir build --output-on-failure
+      - name: Test synthetic reference tensors
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install gguf==0.17.1
+          python tools/arabic_nlp/test_v2.py build

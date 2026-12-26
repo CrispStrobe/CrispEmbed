@@ -24,7 +24,7 @@ Vulkan and WebAssembly coverage.
 | **OCR** | 15+ engines, image → text/LaTeX/notation | Printed pages, scene text, formulas, music scores, document VLMs and 12-language Tesseract-LSTM |
 | **Document AI** | Understand page structure | RT-DETRv2 layout (17 classes), Surya text detection, LiLT layout-aware KIE, hOCR/ALTO/searchable-PDF output; [native Marker-style PDF/image conversion](docs/marker.md) to Markdown/HTML/JSON/chunks (experimental, opt-in, TeleOCR backend); [splitting a scanned stack into documents](docs/doc-split.md) |
 | **[CrispArabic](docs/arabic-nlp.md)** | Arabic documents | Camel Morph, Ichkil, corpus-trained GGUF tagging, entity labeling and parsing |
-| **[Shared document pipeline](docs/multilingual-corpora.md)** | Latin, Hebrew, Ancient Greek, Persian | Language-specific tokenization and normalization, Latin enclitics, optional diacritizers and a local Hebrew tagging pilot |
+| **[Shared document pipeline](docs/multilingual-corpora.md)** | Latin, Hebrew, Ancient Greek, Persian | Local ggml checkpoints for POS, dependencies and token entities, with script-specific normalization and Latin enclitics |
 | **NER / KIE / LID** | Extract structured info | Zero-shot (GLiNER) + fixed-label (BERT/XLM-R) NER, receipt/form KIE, CLD3/GlotLID language ID |
 | **Diacritics** | Add vowel points, vowel signs or accents to text | Hebrew (modern, Bible and Mishnah), Arabic and Ancient Greek. The letters never change, and each word says how sure the model is; [guide](docs/diacritics.md) |
 | **Word alignment** | Link the words of a sentence to its translation | awesome-align and SimAlign on mBERT / XLM-R; [guide](docs/word-alignment.md). `awesome-align-co`, `philberta-word-alignment`, `ugarit-grc-alignment` |

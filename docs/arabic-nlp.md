@@ -2,7 +2,7 @@
 
 CrispArabic adds a C++17 Arabic document pipeline to CrispEmbed. The tokenizer runs without weights. Add local GGUF heads, Camel Morph, Ichkil, or a full CrispEmbed encoder independently. Python is only needed to train, download through the helper, or run the Python binding.
 
-Start with `ar-v2-md-q8_0` for corpus-trained POS, entity and dependency predictions. The [v2 models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) use a shared contextual layer and distance-sensitive head scoring. See [training data and limitations](arabic-training.md), [held-out scores](../PERFORMANCE.md) and [the other language candidates](multilingual-corpora.md). Check ambiguous analyses manually, especially for Classical Arabic. The original `ar-core-*` fixtures trained on 20 examples remain available for integration testing.
+Start with `ar-v2-md-q8_0` for corpus-trained POS, entity and dependency predictions. The [v2 models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) use a shared contextual layer and distance-sensitive head scoring. See [training data and limitations](arabic-training.md), [held-out scores](../PERFORMANCE.md) and [the other four languages](multilingual-corpora.md). Check ambiguous analyses manually, especially for Classical Arabic. The original `ar-core-*` fixtures trained on 20 examples remain available for integration testing.
 
 ## Build and run
 

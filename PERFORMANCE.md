@@ -1,3 +1,7 @@
+## Multilingual document models
+
+[All 60 results](docs/validation/nlp/README.md) include POS accuracy, attachment scores, available entity scores, file sizes and mixed-precision choices. Across 5,673 treebank sentences at three widths, Q8_0 changed 0.896% of native F32 token predictions and Q4_0 changed 8.262%. The [test protocol](docs/nlp-tasklist.md) separates conversion fidelity, teacher agreement and human annotations.
+
 ## CrispArabic v2
 
 The three v2 widths trained on 1,436,233 surface tokens. Development used 272,184 tokens and the held-out splits contained 256,256 tokens before the separate PADT evaluation. These datasets supply different labels. The counts below include punctuation and tokens with some missing labels.

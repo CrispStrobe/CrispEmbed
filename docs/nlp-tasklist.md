@@ -1,0 +1,54 @@
+# Five-language document pipeline
+
+The scope is three independent contextual models per language and four GGUF storage formats per model. The pipeline predicts coarse POS, dependencies and token entities. [Usage examples](multilingual-corpora.md) cover the standalone CLI, CrispEmbed, the server and bindings. The [training recipe](../tools/nlp/README.md) includes source pins, split rules and teacher details.
+
+## Delivery checklist
+
+- [x] Record source revisions, credits, licenses and allowed uses. Keep noncommercial and share-alike treebank files out of training. Train the four new languages on public-domain, CC0 or attribution-only material.
+- [x] Train small, medium and large widths of 32, 96 and 192. Select epochs and learning rates using development loss. Keep Arabic's [original training receipts](validation/crisparabic/v2).
+- [x] Compare hidden vectors, arcs and all three label projections with PyTorch using the ggml diff harness. Sweep eight F16 retention choices for each quantization. Compare decoded trees as well as tensor errors.
+- [x] Exercise all 60 GGUFs with the C++ tokenizer, decoder and a deliberate language mismatch. Verify byte ranges, two-sentence boundaries, entity offsets, one root per sentence and acyclic heads. Run masked-loss, disabled-entity and 512-token boundary tests.
+- [x] Score every file on the appropriate human-annotated test split. Separate the [Greek](validation/nlp/grc/held.json), [Latin](validation/nlp/la/held.json) and [Persian](validation/nlp/fa/held.json) in-domain checks from gold treebank results.
+- [x] Exercise Python, Rust and Dart against the shared C interface for every file. Compare Python JSON to the native CLI. Check root counts in Rust and Dart.
+- [x] Compare the main CLI and HTTP responses against standalone inference for every file and exercise the legacy Arabic entry points. All 12 Arabic aliases also passed fresh download and offline cache tests.
+- [x] Prepare the [manual CI workflow](../.github/workflows/nlp-contract.yml). Validation ran on Colab. No GitHub Actions job was requested.
+
+See the [60-file results](validation/nlp/README.md) and [SHA-256 inventory](validation/nlp/complete.json).
+
+## Corpus integration
+
+CrispFolio integration head `2fc0d04` includes the IAHLT import, 13 pinned pointed Hebrew editions, Arabic reading changes and Latin manuscript navigation. The source catalogue contains material outside the training allowlist. On the remote worker 297 core, 269 import, 272 tools and 29 targeted Python tests passed. These checks cover packages and import logic. Flutter UI and live facsimile navigation were outside the run.
+
+## Model locations
+
+| Language | Folder | Training coverage | External test |
+|---|---|---|---|
+| Arabic | `models/arabic` | [Qurʾanic POS, hadith, logic, theology, dialogue and entities](arabic-training.md) | PADT |
+| Ancient Greek | `models/nlp` | [Plato, Aristotle, SBLGNT](validation/nlp/grc/grc.raw.receipt.json) | Perseus |
+| Hebrew | `models/nlp` | [IAHLT parliamentary speech](validation/nlp/he/he-train.jsonl.receipt.json) | IAHLT Knesset |
+| Persian | `models/nlp` | [Tatoeba and pesOPV](validation/nlp/fa/fa.sources.json) | PerDT |
+| Latin | `models/nlp` | [Classical, poetic, philosophical, patristic and medieval texts](validation/nlp/la/la.raw.receipt.json) | ITTB |
+
+Use `<language>_v2_<sm|md|lg>-<f32|f16|q8_0|q4_0>.gguf`. The [Arabic repository](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) supplies the twelve Arabic files. Re-downloading them and comparing SHA-256 confirmed their identity. The other 48 files are local artifacts, excluded from Git. A fresh checkout needs those files or a training run. Keep the credits with any future distribution.
+
+## Reading the results
+
+The following scores use medium Q8_0 to give one consistent comparison. UAS counts correct governors. LAS also requires the correct coarse relation. Punctuation is included and masked labels are skipped. The evaluator takes the treebank's surface token boundaries, so these numbers do not measure end-to-end segmentation. They are percentages.
+
+| Test set | Sentences | POS | UAS | LAS |
+|---|---:|---:|---:|---:|
+| Arabic PADT | 680 | 67.47 | 39.46 | 27.70 |
+| Greek Perseus | 1,306 | 83.12 | 49.58 | 40.96 |
+| Hebrew Knesset | 131 | 87.42 | 59.85 | 50.54 |
+| Persian PerDT | 1,455 | 91.13 | 60.20 | 53.30 |
+| Latin ITTB | 2,101 | 92.55 | 52.82 | 46.31 |
+
+The official Hebrew splits [repeat two short test sentences](validation/nlp/he/he.overlap.json) in the training and development material. [Removing both](validation/nlp/he/unseen.json) gives 87.39% POS, 59.74% UAS and 50.46% LAS. Token entity F1 is 46.55% in both cases. A second run reproduced all twelve Hebrew files byte for byte. No exact normalized train or development sentence appeared in the Greek, Persian or Latin external tests. This check does not cover paraphrases or the Arabic training corpus.
+
+### Precision choice
+
+Start with Q8_0. Across the per-language precision panels, F32, F16 and Q8_0 each reproduced all 1,953 PyTorch token decisions across the three widths. Q4_0 changed 37. The medium Q8_0 models keep the arc projection in F16 for Arabic and Greek and the label projection in F16 for Persian. Hebrew and Latin medium Q8_0 needed no projection overrides on those panels. The full UD runs compared 100,777 tokens at each of three widths against native F32. Of 302,331 token comparisons per precision, F16 changed 96 (0.032%), Q8_0 changed 2,709 (0.896%) and Q4_0 changed 24,978 (8.262%). A changed token differs in one or more of POS, relation, head or entity. This measures numerical sensitivity. A changed prediction may be correct or incorrect.
+
+### Limits
+
+The 16 POS tags, 12 relations and three positive entity types cover only a subset of full linguistic annotation. Greek and Latin entity labels come from small name lists. Treat their in-domain entity scores as weak-label agreement. Persian supervision comes from a teacher. Hebrew coverage is modern parliamentary speech. No accuracy claim extends to Biblical or Rabbinic Hebrew. Arabic attachment scores on news are low. Grammar, morphology and multiword entities still need human review before editorial use. No new standalone lemmatizer, coreference model or diacritizer was trained.

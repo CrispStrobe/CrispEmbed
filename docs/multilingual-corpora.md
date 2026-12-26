@@ -1,33 +1,50 @@
 # Arabic, Latin, Ancient Greek, Hebrew and Persian in CrispEmbed
 
-The [Arabic training guide](arabic-training.md) documents the three Arabic models. A separate Hebrew pilot uses parliamentary speech. Latin, Ancient Greek and Persian have tokenization and normalization support and source inventories. None has a trained contextual head in this release.
+The five languages use the same ggml graph for POS tagging, dependency trees and token entity labels. See the [verification checklist and measured limits](nlp-tasklist.md), [Arabic training guide](arabic-training.md) and [multilingual training guide](../tools/nlp/README.md). These are experimental models. The Arabic registry aliases are public. The other four languages use local files in this checkout.
 
 ## Shared runtime
 
-Build [the optional document pipeline](arabic-nlp.md) and enable its existing runtime gate. The standalone CLI defaults to Arabic. Supply a local, matching GGUF to enable contextual tagging. The C ABI and HTTP route remain Arabic-specific.
+Follow the [build instructions](arabic-nlp.md). The original build option and runtime gate enable all five languages. The standalone CLI defaults to Arabic. Without a checkpoint it offers tokenization and normalization.
 
 ```sh
 export CRISPEMBED_ARABIC_NLP=1
-build-lite/crisp-ar --language la 'Arma virumque cano.'
-build-lite/crisp-ar --language grc 'τί ἐστιν ἀλήθεια;'
-build-lite/crisp-ar --language he --model models/nlp/he_v2_md-f32.gguf 'הכנסת דנה בהצעה.'
-build-lite/crisp-ar --language fa 'می‌نویسم.'
+build-ar/crispembed --nlp ar ar-v2-md-q8_0 'أين الكتاب؟'
+build-ar/crispembed --nlp la models/nlp/la_v2_md-q8_0.gguf 'Arma virumque cano.'
+build-ar/crispembed --nlp grc models/nlp/grc_v2_md-q8_0.gguf 'τί ἐστιν ἀλήθεια;'
+build-ar/crispembed --nlp he models/nlp/he_v2_md-q8_0.gguf 'הכנסת דנה בהצעה.'
+build-ar/crispembed --nlp fa models/nlp/fa_v2_md-q8_0.gguf 'می‌نویسم.'
+build-lite/crisp-ar --language fa --model models/nlp/fa_v2_md-q8_0.gguf 'می‌نویسم.'
 ```
+
+Run `build-ar/crispembed-server --nlp la models/nlp/la_v2_md-q8_0.gguf --host 127.0.0.1 --port 8080` and POST `{"text":"Arma virumque cano."}` to `/nlp/analyze`. One server instance holds one language. The original `--arabic-nlp MODEL` option and `/arabic/analyze` route remain available for Arabic.
 
 ```cpp
 #include "nlp/pipeline.h"
 
 crispnlp::Options options;
 options.language = "la";
+options.model = "models/nlp/la_v2_md-q8_0.gguf";
 crispnlp::Pipeline pipeline(options);
 auto doc = pipeline.process("Arma virumque cano.");
 ```
+
+The C entry point `crispembed_nlp_init` takes a language code followed by the existing Arabic initialization parameters. Use `crispembed_arabic_process` and `crispembed_arabic_free` on its handle. With an enabled shared library, Python exposes a reusable pipeline.
+
+```python
+from crispembed import CrispNLP
+
+with CrispNLP("models/nlp/grc_v2_md-q8_0.gguf", language="grc") as nlp:
+    for doc in nlp.pipe(["Τί ἐστιν ἀλήθεια;", "Ὁ παῖς γράφει."]):
+        print([(t["text"], t["pos"], t["head"]) for t in doc["tokens"]])
+```
+
+Rust uses `CrispNLP::for_language(lang, options, threads)` under the existing `arabic` Cargo feature. Dart uses `CrispNLP(language: lang, model: path)`. See the [Rust](../tools/nlp/check_nlp.rs) and [Dart](../tools/nlp/check_nlp.dart) examples for resource handling.
 
 Tokens retain their original UTF-8 byte ranges. Latin lookup removes combining marks, expands ligatures and folds v/u and j/i. The reader retains the unsplit surface and exposes a possible -que split in `segments` using [LatinCy exceptions](../NOTICE.latincy). Greek and Hebrew lookup keeps NFC marks. A Greek question mark or Hebrew sof pasuq ends a sentence. Persian preserves the zero-width non-joiner and maps Arabic yeh and kaf to their Persian forms. A diacritizer must match the requested language. Camel Morph is Arabic-only.
 
 The contextual graph is shared. The existing Arabic v1 and v2 architectures are Arabic-only. Other checkpoints identify their language in `crisp_nlp_v2.language` and declare entity supervision in `crisp_nlp_v2.ner`. A checkpoint with no positive entity labels cannot emit learned entities.
 
-## Hebrew pilot
+## Hebrew medium baseline
 
 The [source adapter](../tools/nlp/README.md) consumes **only the named-entity subset** of the first-party IAHLT treebank. It aligned 996 training, 268 development and 131 test sentences. CrispFolio imports the same six files under `iahlt-knesset`. Source counts include separate syntactic words. The training pipeline collapses clitics back to surface tokens.
 
@@ -51,7 +68,7 @@ These models remain local under `models/nlp`. The [precision report](validation/
 | he_v2_md-q4_0.gguf | 87.80% | 59.63% | 50.16% | 50.00% |
 | he_v2_md-q8_0.gguf | 87.42% | 59.85% | 50.54% | 46.55% |
 
-## Training candidates
+## Source inventory and possible extensions
 
 The working filter accepts public domain, CC0 and attribution-only sources.
 The links below identify specific editions or fields. CrispFolio catalogue
@@ -135,7 +152,7 @@ Skip any benchmark whose terms do not cover the intended evaluation.
   noncommercial terms. CrispFolio's form tables and externally tagged
   GLAUx and Diorisis editions stay outside the training set.
 
-## First experiments
+## Further validation
 
 1. Record the source revision, file digest, applicable license, credits, field
    selection, transformation and split for every input. Preserve the original

@@ -1,5 +1,6 @@
 {
   "language": "he",
+  "lr": 0.004,
   "ner": true,
   "size": "md",
   "seed": 261226,

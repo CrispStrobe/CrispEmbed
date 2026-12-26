@@ -1,3 +1,7 @@
+## Shared document models — 26 December 2026
+
+Extended the optional C++ and ggml pipeline to [five languages](docs/multilingual-corpora.md). Added a language-selecting C initializer, Python, Rust and Dart entry points, `--nlp LANG MODEL` and `/nlp/analyze`. Preserved the Arabic API. Fit three widths each for Latin, Ancient Greek, Hebrew and Persian. The [evaluation receipts](docs/validation/nlp/README.md) include fine-grained comparisons with F32 and scores on human-annotated treebanks.
+
 ## CrispArabic v2 — 26 December 2026
 
 Added a sparse ggml encoder, a contextual projection and learned relative distances for dependency scoring. Trained three widths on [Arabic corpora](docs/arabic-training.md). Checked native outputs against PyTorch and measured [held-out scores](PERFORMANCE.md). The [model registry](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) adds 12 versioned files and retains the original v1 pins. No change to the public C ABI.

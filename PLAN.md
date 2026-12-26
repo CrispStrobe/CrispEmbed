@@ -566,7 +566,7 @@ current work. Model/platform/consumer qualification remains separately scoped.
 
 ## Arabic language support
 
-The [optional CrispArabic pipeline](docs/arabic-nlp.md) needs a broader license-compatible corpus and independent Arabic evaluation before promotion. Measure POS, labeled attachment and entity F1 separately from the [conversion checks](PERFORMANCE.md#crisparabic-precision). Keep the experimental model opt-in. The small Q4_K tag change on case 22 remains open.
+Keep the [five-language pipeline](docs/nlp-tasklist.md) opt-in. Before promotion, expand independent Classical Arabic evaluation and review low attachment scores on PADT. Obtain adjudicated multiword entity spans for Greek, Latin and Persian. Qualify Biblical and Rabbinic Hebrew separately. The original Arabic v1 small Q4_K tag change on case 22 remains open.
 
 ### Data constraints from 19 November 2026
 

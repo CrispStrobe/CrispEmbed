@@ -1,0 +1,39 @@
+{
+  "stanza": "1.11.0",
+  "processors": {
+    "pos": "ittb_nocharlm",
+    "lemma": "ittb_nocharlm",
+    "depparse": "ittb_nocharlm",
+    "tokenize": "ittb"
+  },
+  "counts": {
+    "test/classical": 7674,
+    "test/PER": 162,
+    "test/philosophy": 6852,
+    "test/patristic": 5631,
+    "test/medieval": 6698,
+    "test/poetry": 5527,
+    "dev/classical": 6324,
+    "dev/philosophy": 6720,
+    "dev/patristic": 7095,
+    "dev/medieval": 6673,
+    "dev/poetry": 5693,
+    "train/classical": 56020,
+    "train/PER": 1043,
+    "train/philosophy": 44711,
+    "train/ORG": 58,
+    "train/patristic": 50617,
+    "train/medieval": 51479,
+    "train/poetry": 55319,
+    "train/LOC": 507,
+    "dev/LOC": 48,
+    "test/LOC": 40,
+    "dev/PER": 69,
+    "test/ORG": 22,
+    "dev/ORG": 1
+  },
+  "sha256": {
+    "la.raw": "71a76e43dead3175db79d51cac7d412ff3ed0cc12121d81a7b2163941965b3ff",
+    "la.jsonl": "e86ace38bb017d91229e0e46d7d142218460f4bfeed5cea4dd38ab7ef1ae672d"
+  }
+}
