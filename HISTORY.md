@@ -1,3 +1,13 @@
+## CrispEmbed builds next to the current CrispASR again — 26 December 2026
+
+CrispASR's language detection calls `core_cpu_backend::round_activations()` since its pull
+request 784, and CrispEmbed compiles that library against its own copy of the header, so every
+build with both repositories side by side stopped. The copy now has the same code. It changes
+browser builds only, and there only CPU backends made with `core_cpu_backend::init()`: the
+diacritizer, inpainting and the Josev head, none of which the browser builds export. The text
+encoder keeps `CRISPEMBED_WASM_Q8_0_ROUND`, off by default. `test_cross_repo_sync` passes its 21
+checks against CrispASR `3537271`, and the sources of all four shared libraries compile.
+
 ## Points for the Talmud and rabbinic Hebrew, and fewer empty CI runs — 26 December 2026
 
 `older-hebrew-points` went on for four epochs with Rashi on three books and 37 tractates
