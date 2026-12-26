@@ -17,6 +17,25 @@ These experimental models run on CPU with C++17 and ggml. Use the same language 
 
 The published models use project-trained POS and syntax weights. Only the compact rows of the scorecard describe this download. Original surfaces and UTF-8 byte ranges stay intact when Arabic, Hebrew or Persian clitics split. These scores use supplied boundaries and punctuation on one test corpus per language. Review analyses of historical genres manually.
 
+### Distilled variants
+
+Use the [distilled release](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-distilled) with the same runtime. [Measurements](validation/nlp/distilled/README.md) cover supplied tokens, raw text, precision panels and the additional Arabic overlap test.
+
+| Registry ID | POS | Raw span and POS F1 |
+| --- | ---: | ---: |
+| `nlp-ar-v3-distilled` | 93.97% | 93.93% |
+| `nlp-he-v3-distilled` | 91.81% | 90.82% |
+| `nlp-fa-v3-distilled` | 93.10% | 93.04% |
+| `nlp-la-v3-distilled` | 96.07% | 95.50% |
+| `nlp-la-v3-distilled-mixed` | 96.08% | 95.50% |
+
+```sh
+export CRISPEMBED_ARABIC_NLP=1
+build-ar/crispembed --nlp ar nlp-ar-v3-distilled 'وقال الفيلسوف إن العقل جوهر.'
+```
+
+CrispFolio and CrispOffice select the four distilled Q8 downloads and expanded Greek when launched with `CRISPNLP_REFINED=2`. Original IDs remain unchanged. Downloads are [pinned by revision](https://huggingface.co/cstr/CrispNLP-GGUF/tree/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled).
+
 ### Optional Greek and Hebrew refinements
 
 Use these separate IDs with an enabled v3 runtime. The [paired results](validation/nlp/refinement/README.md) include confidence intervals and the Greek precision sweep.

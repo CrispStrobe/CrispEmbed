@@ -1,0 +1,40 @@
+{
+  "language": "ar",
+  "input_sha256": "2755e27343f726c7f3892a5c81941beb962f059c6d795537cfc64c3edda242b2",
+  "external_exclusions": [
+    {
+      "path": "padt.jsonl",
+      "sha256": "490276a4a3b3ad842c950420e55037fa20e009cec893cc2e5ef2e61eea5e9c29"
+    }
+  ],
+  "stanza_version": "1.11.0",
+  "processors": {
+    "tokenize": "padt",
+    "mwt": "padt",
+    "pos": "padt_nocharlm",
+    "lemma": "padt_nocharlm",
+    "depparse": "padt_nocharlm"
+  },
+  "counts": {
+    "test": {
+      "input": 1496,
+      "silver": 1496,
+      "surfaces": 28018,
+      "split_surfaces": 7238
+    },
+    "dev": {
+      "input": 2591,
+      "silver": 2591,
+      "surfaces": 28012,
+      "split_surfaces": 6897
+    },
+    "train": {
+      "input": 58097,
+      "silver": 58097,
+      "surfaces": 1101297,
+      "split_surfaces": 203472,
+      "component_labels": 1321530
+    }
+  },
+  "output_sha256": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116"
+}

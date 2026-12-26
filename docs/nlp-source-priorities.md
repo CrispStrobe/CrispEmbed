@@ -4,6 +4,22 @@ Start with **reviewed grammatical labels** for Ancient Greek, Arabic and Hebrew.
 
 This is an acquisition and evaluation plan. The [v3 scorecard](validation/nlp/v3/scorecard.json) describes the actual run. The inventory below uses the [CrispFolio source register at 67258dd1](https://github.com/CrispStrobe/CrispFolio/blob/67258dd12c311f6de6493500d57eb04d08845bfd/docs/SOURCES.md) and [HF audit manifests at 367369bf](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6/audit). The counts describe collections. They overlap across editions and with v3.
 
+## Remaining gaps with distilled models
+
+The [latest paired comparison](validation/nlp/distilled/README.md) changes the priorities for training data. The following counts are minimum net improvements for 95% on the existing test denominators. They should guide independent annotation projects. Keep the tests reserved for evaluation.
+
+| Language | Active Q8 POS | Net gap | Annotation priorities |
+| --- | ---: | ---: | --- |
+| Arabic | 93.97% | 244 | Resolve the boundary between X and nouns in unrelated modern prose. The new model makes 498 swaps between these labels. Review 257 noun/adjective swaps separately. |
+| Ancient Greek | 87.50% | 1,569 | Retain expanded Greek and prioritize independent particle and proper-name labels. The six-epoch follow-up lost 91 correct tags on Perseus. |
+| Hebrew | 91.81% | 59 | Collect human labels outside Knesset. Review construct forms, common and proper nouns and the 25 noun/verb swaps. |
+| Persian | 93.10% | 452 | Add independent name-rich prose. The student still labelled 592 proper nouns as common nouns. |
+| Latin | 96.07% | 0 | Measure transfer to new authors and review the 210 noun/verb swaps. |
+
+The extended Arabic experiment used 27 training books plus the Arabic IAHLT training text. Further comparisons should hold the data constant and vary the loss, then hold the loss constant and vary the ratio of modern and historical texts. Score each genre on independent labels.
+
+CrispFolio added [1,541 Arabic reports from al-Ṭūsī](https://github.com/CrispStrobe/CrispFolio/blob/021815de/docs/ARABIC_TUSI.md) during the run. The Tier A snapshot is a candidate for an independent hadith panel after screening parallels against the previous collections. It carries no reviewed POS labels. Keep the [20-page al-Āǧurrūmiyya witness](https://github.com/CrispStrobe/CrispFolio/blob/50bf53f8/docs/ARABIC_WIKISOURCE_AJURRUMIYYA.md) in the evaluation-only tier because of its CC BY-SA terms. Neither collection entered this training run.
+
 ## What changed after the first comparison
 
 Using the full pinned Greek training works and a fresh 14-epoch run closed 471 of the 2,040 missing correct tags on Perseus. This leaves 1,569. At 14 epochs the expanded sample scored 344 more tokens correctly than the capped sample. More training examples also mean more optimizer updates per epoch. Hebrew component labels closed 12 of 81 on Knesset, with an interval spanning zero. Persian gained 19 correct tags with similarly uncertain evidence. Neither Arabic component training nor the additional unvocalized copies improved PADT. Prioritize reviewed annotations and genre coverage over further automatic copies. The [follow-up report](validation/nlp/refinement/README.md) keeps these experiments separate from the original counts below.

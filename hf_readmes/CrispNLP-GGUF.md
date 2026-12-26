@@ -44,3 +44,7 @@ Restricted treebanks were used for evaluation only in our training pipeline. Ups
 ## Optional refinements
 
 The [refinement folder](refinement) contains separate experimental Greek and Hebrew checkpoints. Expanded Greek Q8 scored 87.50% POS on Perseus. Hebrew with component supervision scored 91.27% on Knesset, with a confidence interval for the gain that includes zero. See the [paired comparisons and source notes](refinement/README.md). The root files remain unchanged.
+
+## Distilled taggers
+
+The [distilled release](distilled/README.md) adds Arabic (93.97% on PADT), Hebrew (91.81% on Knesset), Persian (93.10% on PerDT) and Latin (96.07% on ITTB, 96.08% mixed). For Greek keep the expanded model above. See the [distilled checksums](distilled/SHA256SUMS). Training drew on the sources listed above and additional Arabic training text from the Israeli Association of Human Language Technologies [Arabic IAHLT NER](https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER), CC BY 4.0. The [expanded Arabic credits](distilled/ar.sources.json) record the Hindawi titles, source hashes and processing. The supplied-token scores do not establish accuracy on unseen genres.

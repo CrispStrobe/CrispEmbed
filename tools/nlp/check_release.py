@@ -46,10 +46,35 @@ def refinements():
         )
 
 
+def distilled():
+    root = REPORT.parent / "distilled"
+    report = json.loads((root / "distillation.json").read_text())
+    for line in (root / "SHA256SUMS").read_text().splitlines():
+        digest, filename = line.split()
+        lang = filename.split("_")[0]
+        if filename == "la_v3_distilled-mixed.gguf":
+            variant = "distilled-mixed"
+            result = json.loads((root / "la.mixed.json").read_text())
+        elif filename == f"{lang}_v3_distilled-q8_0.gguf":
+            variant = "distilled"
+            run = report[lang]
+            if lang == "la":
+                run = run["continuation"]
+            result = run["evaluation"]
+        else:
+            raise ValueError(f"unknown filename {filename}")
+        measured = result["paired"]["sha256"]["candidate"]
+        if measured != digest:
+            raise ValueError(f"{filename} differs from the measured checkpoint")
+        yield lang, f"nlp-{lang}-v3-{variant}", filename, digest
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("standalone", type=Path)
-    parser.add_argument("--refined", action="store_true")
+    family = parser.add_mutually_exclusive_group()
+    family.add_argument("--refined", action="store_true")
+    family.add_argument("--distilled", action="store_true")
     parser.add_argument(
         "--full", type=Path, help="Directory with crispembed and crispembed-server"
     )
@@ -60,17 +85,23 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
-        if args.refined:
+        selection = weights()
+        if args.distilled:
+            selection = distilled()
+            url = (
+                URL.replace(REVISION, "934d40a24a42e39d5a577bf756dae58f9e01f211")
+                + "distilled/"
+            )
+        elif args.refined:
+            selection = refinements()
             url = (
                 URL.replace(REVISION, "b077e72a6a20e0814ed8a4982213e0e1cd4d6127")
                 + "refinement/"
             )
-        for lang, alias, filename, digest in (
-            refinements() if args.refined else weights()
-        ):
+        for lang, alias, filename, digest in selection:
             model = Path(tmp) / filename
             with urlopen(url + filename, timeout=90) as response:
-                data = response.read(16 * 1024 * 1024)
+                data = response.read(32 * 1024 * 1024)
             if hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(f"{filename} differs from the measured file")
             model.write_bytes(data)

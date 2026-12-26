@@ -1,3 +1,7 @@
+## Distilled sentence taggers — 26 December 2026
+
+Expanded the Arabic input to 1,101,297 training surfaces. Added a teacher distribution and hidden activation objective to the compact POS trainer. Registered experimental Q8 models for Arabic, Persian, Hebrew and Latin and a mixed Latin file. The [experiment report](docs/validation/nlp/distilled/README.md) includes the Greek regression and the Arabic phrase overlap check.
+
 ## Experimental Greek and Hebrew POS variants — 26 December 2026
 
 Added three separately named GGUFs with pinned downloads. Expanded Ancient Greek training to 505,609 words and supplied Hebrew component labels to the sentence tagger. The [comparison](docs/validation/nlp/refinement/README.md) includes paired sentence intervals, rejected experiments and a Greek mixed precision check. Existing model names still load the original weights.

@@ -322,6 +322,31 @@ static const ModelEntry k_registry[] = {
       "fa_v3_md-q8_0.gguf",
       "CrispNLP v3 compact Persian POS, entities and parsing (Q8_0)", "9.4 MB", "mit",
       "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-he-v3-distilled", "he_v3_distilled-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/he_v3_distilled-q8_0.gguf",
+      "CrispNLP v3 Hebrew distilled POS (Q8_0)", "9.3 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-fa-v3-distilled", "fa_v3_distilled-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/fa_v3_distilled-q8_0.gguf",
+      "CrispNLP v3 Persian distilled POS (Q8_0)", "9.4 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3-distilled", "la_v3_distilled-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/la_v3_distilled-q8_0.gguf",
+      "CrispNLP v3 Latin distilled POS (Q8_0)", "6.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-ar-v3-distilled", "ar_v3_distilled-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/ar_v3_distilled-q8_0.gguf",
+      "CrispNLP v3 Arabic distilled POS (Q8_0)", "13.0 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3-distilled-mixed", "la_v3_distilled-mixed.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/la_v3_distilled-mixed.gguf",
+      "CrispNLP v3 Latin distilled POS (mixed Q8/F16)", "6.2 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-grc-v3-expanded", "grc_v3_expanded-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/"
       "refinement/grc_v3_expanded-q8_0.gguf",
