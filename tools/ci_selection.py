@@ -332,15 +332,39 @@ def git(repo: Path, *args: str) -> bytes:
     ).stdout
 
 
-def commit(repo: Path, value: str) -> str:
+def require_commit_id(value: str) -> None:
     if not isinstance(value, str) or not SHA.fullmatch(value) or value == "0" * 40:
         raise ValueError("missing or invalid comparison commit")
-    try:
-        git(repo, "cat-file", "-e", value + "^{commit}")
-    except subprocess.CalledProcessError:
-        git(repo, "fetch", "--no-tags", "--no-recurse-submodules", "--depth=64", "origin", value)
-        git(repo, "cat-file", "-e", value + "^{commit}")
+
+
+def commit(repo: Path, value: str) -> str:
+    require_commit_id(value)
+    git(repo, "cat-file", "-e", value + "^{commit}")
     return value
+
+
+def comparison(repo: Path, base: str, head: str, *, pull_request: bool) -> str:
+    """Resolve both endpoints together, even on a depth-one merge checkout."""
+    # Reject the entire pair before using either value as a fetch argument.
+    require_commit_id(base)
+    require_commit_id(head)
+
+    def verify():
+        commit(repo, base)
+        commit(repo, head)
+        if pull_request:
+            git(repo, "merge-base", base, head)
+
+    try:
+        verify()
+    except subprocess.CalledProcessError:
+        # A PR needs ancestry on both sides. A push compares two trees, even
+        # across a force push, and needs no intervening history. Never assume
+        # success from fetch alone. select_event requests full CI on failure.
+        depth = "--depth=64" if pull_request else "--depth=1"
+        git(repo, "fetch", "--no-tags", "--no-recurse-submodules", depth, "origin", base, head)
+        verify()
+    return base + ("..." if pull_request else "..") + head
 
 
 def parse_name_status(data: bytes) -> list[str]:
@@ -371,23 +395,12 @@ def parse_name_status(data: bytes) -> list[str]:
 def changed_paths(event_name: str, event: dict, repo: Path) -> list[str]:
     if event_name == "pull_request":
         pr = event["pull_request"]
-        base = commit(repo, pr["base"]["sha"])
-        head = commit(repo, pr["head"]["sha"])
-        try:
-            git(repo, "merge-base", base, head)
-        except subprocess.CalledProcessError:
-            # A shallow merge checkout often lacks both parent histories. One
-            # bounded fetch suffices for ordinary PRs; older branches fall back
-            # to full CI if their merge base still cannot be established.
-            git(repo, "fetch", "--no-tags", "--no-recurse-submodules", "--depth=64", "origin", base, head)
-            git(repo, "merge-base", base, head)
-        comparison = base + "..." + head
+        spec = comparison(repo, pr["base"]["sha"], pr["head"]["sha"], pull_request=True)
     elif event_name == "push":
-        # Use the whole push, not HEAD^; a push can contain several commits.
-        comparison = commit(repo, event["before"]) + ".." + commit(repo, event["after"])
+        spec = comparison(repo, event["before"], event["after"], pull_request=False)
     else:
         raise ValueError("event has no reviewed incremental comparison")
-    return parse_name_status(git(repo, "diff", "--no-ext-diff", "--name-status", "-z", "--find-renames", comparison, "--"))
+    return parse_name_status(git(repo, "diff", "--no-ext-diff", "--name-status", "-z", "--find-renames", spec, "--"))
 
 
 def pr_labels(event: dict) -> set[str]:

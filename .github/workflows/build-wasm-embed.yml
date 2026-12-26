@@ -133,11 +133,9 @@ jobs:
         run: python3 tests/test_ci_selection.py -v
       - id: select
         uses: ./.github/actions/ci-select
-      - name: Checkout with submodules
+      - name: Fetch pinned submodules in the selected checkout
         if: steps.select.outputs.wasm_embed != 'false'
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
+        run: git submodule update --init --recursive --depth 1
 
       - name: Set up Emscripten
         if: steps.select.outputs.wasm_embed != 'false'
