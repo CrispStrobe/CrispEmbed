@@ -24,6 +24,7 @@ Vulkan and WebAssembly coverage.
 | **OCR** | 15+ engines, image → text/LaTeX/notation | Printed pages, scene text, formulas, music scores, document VLMs and 12-language Tesseract-LSTM |
 | **Document AI** | Understand page structure | RT-DETRv2 layout (17 classes), Surya text detection, LiLT layout-aware KIE, hOCR/ALTO/searchable-PDF output; [native Marker-style PDF/image conversion](docs/marker.md) to Markdown/HTML/JSON/chunks (experimental, opt-in, TeleOCR backend); [splitting a scanned stack into documents](docs/doc-split.md) |
 | **NER / KIE / LID** | Extract structured info | Zero-shot (GLiNER) + fixed-label (BERT/XLM-R) NER, receipt/form KIE, CLD3/GlotLID language ID |
+| **Diacritics** | Add vowel points, vowel signs or accents to text | Hebrew (modern, Bible and Mishnah), Arabic and Ancient Greek. The letters never change, and each word says how sure the model is; [guide](docs/diacritics.md) |
 | **Word alignment** | Link the words of a sentence to its translation | awesome-align and SimAlign on mBERT / XLM-R; [guide](docs/word-alignment.md). `awesome-align-co`, `philberta-word-alignment`, `ugarit-grc-alignment` |
 | **Vision & face** | Cross-modal + biometrics | CLIP/SigLIP text-image search, YuNet/SCRFD detect, ArcFace/SFace/AuraFace recognize |
 | **Preprocessing** | Clean & upscale before OCR | Classical deskew/binarize/dewarp, NAFNet denoise, TPS dewarp, 8 super-resolution engines, PDF-DPI auto-tuning |
@@ -69,6 +70,13 @@ CRISPEMBED_MINICPM_OCR=1 CRISPEMBED_QWEN35_OCR=1 \
   ./build/crispembed --ocr-pipeline page.png --ocr-engine minicpm-ocr
 CRISPEMBED_MINERU25_PRO=1 \
   ./build/crispembed --ocr-pipeline page.png --ocr-engine mineru25-pro --ocr-rec mineru25-pro-f16
+
+# Vowel points and accents: Hebrew, Arabic, Ancient Greek
+./build/crispembed --auto-download --diacritize nakdimon "שלום עולם"    # שְׁלוֹם עוֹלָם
+
+# Which word of a translation belongs to which word of the source
+./build/crispembed -m awesome-align-co --auto-download \
+    --align "Das ist ein gutes Haus . ||| This is a good house ."
 
 # Cross-modal & face
 ./build/crispembed -m clip-vit-base-patch16 --image photo.jpg
@@ -424,6 +432,34 @@ currency) tokenized differently from the reference. Set
 
 ---
 
+## Diacritics
+
+`--diacritize` adds the marks that Hebrew, Arabic and Ancient Greek texts often leave
+out. A model only chooses marks for each letter, so the text itself cannot change. Marks
+that are there already stay.
+
+| Name | For | Size | License |
+|---|---|---:|---|
+| `nakdimon` | modern Hebrew | 16 MB | MIT |
+| `older-hebrew-points` | the Hebrew of the Bible and the Mishnah | 12 MB | MIT |
+| `ichkil` | Arabic | 8 MB | MIT |
+| `ancient-greek-accents` | accents and breathings of Ancient Greek | 12 MB | CC BY-SA 4.0 |
+
+```bash
+./build/crispembed --auto-download --diacritize ichkil "ذهب الولد إلى المدرسة"
+# ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ
+./build/crispembed --auto-download --diacritize nakdimon -f text.txt --skip-marked-words
+```
+
+In our tests about nine of ten words were right in modern Hebrew (90.5–91.3 %), Arabic
+news (88.2–88.9 %) and Ancient Greek (91.0 % as printed); texts from the Bible and the
+Mishnah are harder. So check the result where it matters: `--json` gives each letter its
+probability, and the [library](docs/diacritizer-format.md) also the certainty of
+each word and other readings. The [guide](docs/diacritics.md) has the test texts, a
+comparison with a rule-based tool and the limits.
+
+---
+
 ## OCR & document AI
 
 15+ engines for image → text, most auto-detected from GGUF metadata via the
@@ -463,6 +499,7 @@ unified `crispembed_ocr_model_*` C API. Available through CLI (`--ocr`), server
 | **MiniCPM-OCR 1.0 (experimental)** | SigLIP + MiniCPM resampler + Qwen3.5 decoder | 1.3B | Default-off (`CRISPEMBED_MINICPM_OCR=1` + `CRISPEMBED_QWEN35_OCR=1`; Q8_0 also needs `CRISPEMBED_QWEN35_QUANT=1`); registry `minicpm-ocr` (F16) / `minicpm-ocr-q8` (Q8_0); engine 23; graph decoder + F32 vision by default (6.2x the old path, token-identical on 20 real pages), low-memory fallback `CRISPEMBED_MINICPM_OCR_LOW_MEMORY`; [spec](docs/minicpm-ocr-inference-spec.md) | Apache-2.0 |
 | **jina-ocr-v1** | SAM + CLIP-L + DeepSeek-V2 MoE (Unlimited-OCR engine) | 3.4B (570M active) | Doc OCR → Markdown; text exact vs transformers | CC BY-NC 4.0 |
 | **Qari-OCR** | Qwen2-VL-2B + LoRA | 2B | Arabic OCR with diacritics | Apache-2.0 |
+| **Medieval manuscripts (convert it yourself)** | Kraken PP-OCRv6 lines + BLLA line finding, or TrOCR for Latin | 2–640 MB | No download by name yet; output matches the originals, but only rendered text was read so far. See the [record](HISTORY.md#medieval-manuscript-htr--25-december-2026) | Apache-2.0 / MIT |
 | **LFM2.5-VL** | SigLIP2 NaFlex 400M + LFM2 hybrid conv/attn 3B | 3.4B | Doc OCR (VLM); needs `CRISPEMBED_ACCEPT_LFM_LICENSE=1` | LFM-1.0 (revenue-capped) |
 
 <a id="document-vlm-qualification-status-20-december-2026"></a>
@@ -810,12 +847,29 @@ with DeepStack). Q4_K verified locally across all three modalities.
 Python, Rust, Dart, and the CLI expose the same core inference features from the
 shared C ABI (dense/batch encode, Matryoshka, prefix, sparse, ColBERT, rerank).
 
+| | Python | Rust | Dart | C |
+|---|---|---|---|---|
+| Word alignment | `CrispEmbed.align_words` | `CrispEmbed::align_words` | `CrispEmbed.alignWords` | `crispembed_word_align` |
+| Diacritics | `CrispDiacritizer` | `Diacritizer` | `CrispDiacritizer` | `crispembed_diacritizer_*` |
+| Splitting scans into documents | `CrispDocSplit` | `DocSplitter` | `CrispDocSplit` | `crispembed_doc_split_*` |
+
+These three are newer than the latest release (v0.17.21) and the published Rust and Dart
+packages (0.16.1): build them from this repository.
+
 ```python
 # Python  (needs the shared lib: --shared or -DCRISPEMBED_BUILD_SHARED=ON)
 from crispembed import CrispEmbed
 model = CrispEmbed("all-MiniLM-L6-v2.gguf")
 vecs = model.encode(["Hello world", "Goodbye world"])   # (2, 384), one batched GPU call
 model.set_dim(128); model.set_prefix("query: ")
+```
+
+The Python package is not on PyPI. Use it from a clone:
+
+```bash
+cmake -S . -B build -DCRISPEMBED_BUILD_SHARED=ON && cmake --build build -j
+pip install numpy
+export PYTHONPATH=$PWD/python        # finds the library in build/
 ```
 
 ```rust
@@ -844,7 +898,7 @@ wrappers yet. The HTTP server's routes are covered above: embeddings in four dia
 `/metrics` and `/v1/chat/completions`.
 
 Per-language parity scripts (`tests/feature_parity.py`, the Rust/Dart
-`feature_parity` examples) verify the wrappers against the CLI. All 45+ registry
+`feature_parity` examples) verify the wrappers against the CLI. Embedding
 models also export as **Ollama-compatible** GGUFs (`--ollama` converter flag).
 
 ### Rust crate
@@ -892,6 +946,9 @@ source build. Cross builds require a separately prepared target library.
 
 GPU backends are cargo features: `metal`, `cuda`, `vulkan`.
 
+For what is newer than 0.16.1, use a clone with the ggml submodule:
+`crispembed = { path = "../CrispEmbed/crispembed" }`.
+
 ---
 
 ## Converting & quantizing models
@@ -904,6 +961,7 @@ python models/convert-decoder-embed-to-gguf.py --model Octen/Octen-Embedding-0.6
 
 # Quantize (Q8_0 recommended; Q4_K for max compression)
 ./build/crispembed-quantize model.gguf model-q8_0.gguf q8_0
+./build/crispembed-quantize model.gguf model-q4_k.gguf q4_k --threads 8   # same file, sooner
 
 # Import a stock llama.cpp VL model (LLM GGUF + mmproj) byte-for-byte, no re-quant
 python models/merge-llamacpp-gguf.py --llm InternVL2_5-1B-Q8_0.gguf \
@@ -1000,9 +1058,13 @@ Delete the archive to reclaim the disk — nothing depends on it.
 - [Current state and next steps](docs/current-state-and-next-steps.md) and the latest
   [handoff](docs/handoff-2026-11-03.md); open work in [PLAN.md](PLAN.md), completed work in
   [HISTORY.md](HISTORY.md), numbers in [PERFORMANCE.md](PERFORMANCE.md).
+- Guides: [word alignment](docs/word-alignment.md), [diacritics](docs/diacritics.md),
+  [splitting scans into documents](docs/doc-split.md), [Marker-style conversion](docs/marker.md),
+  [inpainting](docs/inpainting-engines.md), [languages of the OCR models](docs/LANGUAGES.md).
 - [Environment variables](docs/environment-variables.md) — every `CRISPEMBED_*` gate.
 - [Wiring audit](docs/wiring-audit-20261102.md) — which engine is reachable from which surface.
-- [Contributing](docs/contributing.md) — how a model is added and qualified.
+- [Contributing](docs/contributing.md) — how a model is added and qualified; [CI selection](docs/ci-selection.md) —
+  which checks run for which change.
 - [Precision acceptance](docs/precision-acceptance.md) — the Q8_0/Q4_K bars.
 
 ## Where CrispEmbed fits

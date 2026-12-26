@@ -5,11 +5,22 @@ workflows share [`tools/ci_selection.py`](../tools/ci_selection.py). Every PR to
 `main` and every push to `main` selects first. Only selected builds run or fetch
 their native dependencies.
 
-Build and inpainting have several lanes: a small selection job and the selected
-jobs. The two WASM workflows and Rust crates have one lane each, so one job
-selects, builds and reports. Each job in a row waits for a machine again, often
-an hour, so there is no last job that sums up the others. Instead, jobs and steps
-run unless the selector says exactly `false`: a lost output builds. The ARM64
+Each job that needs another one waits for a machine again, often an hour, so
+there are as few in a row as possible:
+
+- The two WASM workflows and Rust crates have one lane each: one job selects,
+  builds and reports.
+- In Build, the Linux and the Windows job start at once and select for themselves.
+  If Windows is not needed, its job ends after half a minute. The static checks are
+  the first steps of the Linux job. macOS, mobile and sibling builds follow Linux,
+  so they do not take the scarce machines while Linux fails.
+- In inpainting, the Linux job selects for itself and the other systems follow if
+  they are needed.
+
+No last job sums up the others. Instead, jobs and steps run unless the selector says
+exactly `false`: a lost output builds. The jobs of a workflow share their steps
+through YAML anchors: change a step where it is defined (`&name`), and every job that
+reuses it (`*name`) follows. The ARM64
 signature check of the Rust wrapper is a type check for that target in the same
 job; it needs no ARM machine.
 

@@ -31,6 +31,21 @@ reranking, face pipelines, OCR engines, OMR, layout detection, scan cleanup,
 PDF DPI analysis and image restoration models, depending on which symbols are
 available in the native library you bundle.
 
+Newer than 0.16.1 are:
+
+- `alignWords` links the words of a sentence to those of its translation
+  ([guide](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/word-alignment.md)).
+- `CrispDiacritizer` adds vowel points and accents to Hebrew, Arabic and Ancient Greek
+  ([guide](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md)).
+- `CrispDocSplit` finds where each document starts in a stack of scanned pages
+  ([guide](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/doc-split.md)).
+
+```dart
+final marks = CrispDiacritizer('/path/to/ichkil-q8_0.gguf');
+print(marks.restore('ذهب الولد إلى المدرسة').text);
+marks.dispose();
+```
+
 ## Intended purpose & acceptable use
 
 CrispEmbed is a **software component**, not a finished AI system: it returns

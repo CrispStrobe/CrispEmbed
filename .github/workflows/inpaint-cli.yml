@@ -119,46 +119,17 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}${{ github.event.action == 'labeled' && github.event.label.name != 'ci:full' && format('-label-{0}', github.run_id) || '' }}
   cancel-in-progress: ${{ github.ref_type != 'tag' && (github.event_name == 'push' || github.event_name == 'pull_request') }}
 jobs:
-  changes:
+  # Linux selects for itself, because a job before it would wait for a machine first,
+  # often an hour, and most changes need none of this. The other systems follow if
+  # they are needed. Jobs and steps run unless the selector says exactly 'false': a
+  # lost output builds instead of passing, and no further job has to check that.
+  # The jobs share steps through YAML anchors (&name defines, *name reuses).
+  linux:
     if: github.event.pull_request.draft != true && (github.event.action != 'labeled' || github.event.label.name == 'ci:full')
-    name: Select necessary CI
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      native: ${{ steps.select.outputs.native }}
-      native_windows: ${{ steps.select.outputs.native_windows }}
-      native_macos: ${{ steps.select.outputs.native_macos }}
-      native_tests: ${{ steps.select.outputs.native_tests }}
-      mobile: ${{ steps.select.outputs.mobile }}
-      sibling: ${{ steps.select.outputs.sibling }}
-      wasm_ocr: ${{ steps.select.outputs.wasm_ocr }}
-      wasm_embed: ${{ steps.select.outputs.wasm_embed }}
-      rust: ${{ steps.select.outputs.rust }}
-      inpaint_python: ${{ steps.select.outputs.inpaint_python }}
-      inpaint_native: ${{ steps.select.outputs.inpaint_native }}
-      bundle: ${{ steps.select.outputs.bundle }}
-      desktop: ${{ steps.select.outputs.desktop }}
-      full: ${{ steps.select.outputs.full }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Selection and aggregate-gate controls
-        run: python3 tests/test_ci_selection.py -v
-      - id: select
-        uses: ./.github/actions/ci-select
-
-  # Runs unless the selector says exactly 'false'; so do its native steps. A lost
-  # output builds instead of passing, and no further job has to check that.
-  contracts:
-    # macOS runners are the scarcest on this account (a few concurrent jobs
-    # shared by every repo), so on pull requests this leg waited for hours and
-    # was then cancelled by the next push. PRs run Linux/Windows; main pushes
-    # and manual dispatch (workflow_dispatch on the PR branch) add macOS.
-    needs: changes
-    if: "${{ (needs.changes.outputs.inpaint_python != 'false') && github.event.pull_request.draft != true }}"
+    name: contracts (ubuntu-24.04)
     strategy:
-      fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-24.04","windows-2022"]' || '["ubuntu-24.04","macos-15","windows-2022"]') }}
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults:
@@ -167,12 +138,31 @@ jobs:
     env:
       OMP_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '2'
+    outputs:
+      inpaint_python: ${{ steps.select.outputs.inpaint_python }}
+      inpaint_native: ${{ steps.select.outputs.inpaint_native }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - &checkout
+        uses: actions/checkout@v4
+      - name: Selection and aggregate-gate controls
+        run: python3 tests/test_ci_selection.py -v
+      - id: select
+        uses: ./.github/actions/ci-select
+      - name: Selected lanes
+        env:
+          SELECTED_INPAINT: ${{ steps.select.outputs.inpaint_python }}
+          SELECTED_NATIVE: ${{ steps.select.outputs.inpaint_native }}
+        run: |
+          echo "INPAINT=$SELECTED_INPAINT" >> "$GITHUB_ENV"
+          echo "NATIVE=$SELECTED_NATIVE" >> "$GITHUB_ENV"
+      - &python
+        uses: actions/setup-python@v5
+        if: env.INPAINT != 'false'
         with:
           python-version: '3.12'
-      - name: Model preparation and independent PNG controls
+      - &python-contracts
+        name: Model preparation and independent PNG controls
+        if: env.INPAINT != 'false'
         run: |
           python tests/test_prepare_migan_inpaint.py -v
           python tests/test_inpaint_png.py -v
@@ -184,27 +174,32 @@ jobs:
           python tests/test_latent_inpaint_original_import.py -v
           python tests/test_inpaint_gguf_publish.py -v
           python tests/test_inpaint_video_quality.py -v
-      - name: Fetch native dependencies only for native changes
-        if: needs.changes.outputs.inpaint_native != 'false'
+      - &submodules
+        name: Fetch native dependencies only for native changes
+        if: env.INPAINT != 'false' && env.NATIVE != 'false'
         run: git submodule update --init --recursive
-      - uses: ./.github/actions/compiler-cache
-        if: needs.changes.outputs.inpaint_native != 'false'
+      - &cache
+        uses: ./.github/actions/compiler-cache
+        if: env.INPAINT != 'false' && env.NATIVE != 'false'
         with:
           namespace: inpaint-release-portable-cpu
-      - name: Configure portable CPU build
-        if: needs.changes.outputs.inpaint_native != 'false'
+      - &configure
+        name: Configure portable CPU build
+        if: env.INPAINT != 'false' && env.NATIVE != 'false'
         run: >-
           cmake -S . -B build-inpaint -DCMAKE_BUILD_TYPE=Release
           -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DBUILD_SHARED_LIBS=OFF
           -DGGML_BLAS=OFF -DGGML_METAL=OFF -DGGML_CUDA=OFF -DGGML_VULKAN=OFF
           -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF -DCRISPEMBED_BUILD_SHARED=OFF
-      - name: Build the small temporal and CLI driver targets first
-        if: needs.changes.outputs.inpaint_native != 'false'
+      - &build-driver
+        name: Build the small temporal and CLI driver targets first
+        if: env.INPAINT != 'false' && env.NATIVE != 'false'
         run: >-
           cmake --build build-inpaint --config Release --parallel 2
           --target test-inpaint-temporal test-inpaint-cli-driver
-      - name: Fast temporal, stream and synthetic video controls
-        if: needs.changes.outputs.inpaint_native != 'false'
+      - &fast-controls
+        name: Fast temporal, stream and synthetic video controls
+        if: env.INPAINT != 'false' && env.NATIVE != 'false'
         run: |
           bin=build-inpaint
           suffix=
@@ -216,23 +211,26 @@ jobs:
           python tests/test_inpaint_cli.py --binary "$bin/test-inpaint-cli-driver$suffix" -v
           python tests/inpaint_video_quality.py --binary "$bin/test-inpaint-cli-driver$suffix" \
             --fake-engine --output-dir "$RUNNER_TEMP/inpaint-video-synthetic"
-      - name: Retain synthetic video regression reports
-        if: always() && needs.changes.outputs.inpaint_native != 'false'
+      - &video-reports
+        name: Retain synthetic video regression reports
+        if: always() && env.INPAINT != 'false' && env.NATIVE != 'false'
         uses: actions/upload-artifact@v4
         with:
           name: inpaint-video-synthetic-${{ matrix.os }}-${{ github.run_id }}
           path: ${{ runner.temp }}/inpaint-video-synthetic/
           if-no-files-found: warn
           retention-days: 30
-      - name: Build production CLI and remaining image contracts
-        if: needs.changes.outputs.inpaint_native != 'false'
+      - &build-cli
+        name: Build production CLI and remaining image contracts
+        if: env.INPAINT != 'false' && env.NATIVE != 'false'
         run: >-
           cmake --build build-inpaint --config Release --parallel 2
           --target crispembed-cli test-inpaint test-migan-diff test-migan512-diff
           test-latent-inpaint-attention test-latent-inpaint-pipeline test-latent-inpaint
           test-latent-inpaint-ops
-      - name: Native contracts and production CLI routing
-        if: needs.changes.outputs.inpaint_native != 'false'
+      - &native-contracts
+        name: Native contracts and production CLI routing
+        if: env.INPAINT != 'false' && env.NATIVE != 'false'
         run: |
           bin=build-inpaint
           suffix=
@@ -254,16 +252,16 @@ jobs:
           python tests/test_inpaint_cli.py --binary "$bin/test-inpaint-cli-driver$suffix" \
             --real-binary "$bin/crispembed$suffix" -k test_real_binary -v
       - name: Reproduce the reviewed model without framework dependencies
-        if: github.event_name == 'workflow_dispatch' && inputs.model_smoke && matrix.os == 'ubuntu-24.04'
+        if: github.event_name == 'workflow_dispatch' && inputs.model_smoke
         run: python tools/prepare_migan_inpaint.py --download --output-dir "$RUNNER_TEMP/migan-inpaint-model"
       - name: Production CLI synthetic model smoke
-        if: github.event_name == 'workflow_dispatch' && inputs.model_smoke && matrix.os == 'ubuntu-24.04'
+        if: github.event_name == 'workflow_dispatch' && inputs.model_smoke
         run: >-
           python tests/test_inpaint_model.py --binary build-inpaint/crispembed
           --model "$RUNNER_TEMP/migan-inpaint-model/migan-256-places2-f32-experimental.gguf"
           --output-dir "$RUNNER_TEMP/inpaint-model-smoke"
       - name: Retain synthetic smoke evidence
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.model_smoke && matrix.os == 'ubuntu-24.04'
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.model_smoke
         uses: actions/upload-artifact@v4
         with:
           name: inpaint-cli-smoke-${{ github.run_id }}
@@ -273,3 +271,37 @@ jobs:
             ${{ runner.temp }}/migan-inpaint-model/licenses/
           if-no-files-found: warn
           retention-days: 30
+
+  contracts:
+    # macOS runners are the scarcest on this account (a few concurrent jobs
+    # shared by every repo), so on pull requests this leg waited for hours and
+    # was then cancelled by the next push. PRs run Linux/Windows; main pushes
+    # and manual dispatch (workflow_dispatch on the PR branch) add macOS.
+    needs: linux
+    if: "${{ (needs.linux.outputs.inpaint_python != 'false') && github.event.pull_request.draft != true }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["windows-2022"]' || '["macos-15","windows-2022"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      INPAINT: ${{ needs.linux.outputs.inpaint_python }}
+      NATIVE: ${{ needs.linux.outputs.inpaint_native }}
+    steps:
+      - *checkout
+      - *python
+      - *python-contracts
+      - *submodules
+      - *cache
+      - *configure
+      - *build-driver
+      - *fast-controls
+      - *video-reports
+      - *build-cli
+      - *native-contracts
