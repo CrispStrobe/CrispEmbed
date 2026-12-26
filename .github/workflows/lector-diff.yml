@@ -1,0 +1,93 @@
+name: Lector Python and native stage comparisons
+on:
+  push:
+    branches: ['verify/lector-diff-3ab2ee0e']
+permissions:
+  contents: read
+concurrency:
+  group: lector-diff-3ab2ee0e
+  cancel-in-progress: false
+env:
+  CRISPEMBED_BUILD_MODE: portable
+jobs:
+  portable:
+    if: github.repository == 'CrispStrobe/CrispEmbed'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Build once for both checkpoints
+        run: |
+          set -euo pipefail
+          cat >> CMakeLists.txt <<'CMAKE'
+
+          add_executable(test-lector-diff tests/lector_diff.cpp)
+          target_link_libraries(test-lector-diff PRIVATE crispembed-qwen35-delta crispembed-core)
+          CMAKE
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DGGML_CUDA=OFF -DBUILD_SHARED_LIBS=OFF
+          cmake --build build --parallel 3 --target crispembed-quantize test-lector-diff
+          mkdir -p bin
+          cp build/{crispembed-quantize,test-lector-diff} bin/
+          find build -name '*.so*' -exec cp -L '{}' bin/ \;
+          { echo "portable $GITHUB_SHA $RUNNER_OS $RUNNER_ARCH"; lscpu; grep -E '^(GGML_NATIVE|CRISPEMBED_NATIVE):.*=OFF' build/CMakeCache.txt; } > bin/build-mode.txt
+          tar czf portable.tar.gz bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lector-portable
+          path: portable.tar.gz
+          retention-days: 1
+  compare:
+    needs: portable
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [lector-2b-v1, lector-4b-v2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      PROFILE: ${{ matrix.profile }}
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DOWNLOAD_TIMEOUT: '180'
+      HF_HOME: /mnt/lector/hf
+      HF_XET_CHUNK_CACHE_SIZE_BYTES: '0'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lector-portable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original CPU inference and check binary dependencies
+        run: |
+          set -euo pipefail
+          tar xzf portable.tar.gz
+          echo "LD_LIBRARY_PATH=$PWD/bin" >> "$GITHUB_ENV"
+          sudo mkdir -p /mnt/lector
+          sudo chown "$USER" /mnt/lector
+          mkdir /mnt/lector/receipts
+          cp bin/build-mode.txt /mnt/lector/receipts/
+          lscpu > /mnt/lector/receipts/cpu.txt
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf || sudo apt-get install -y fonts-dejavu-core
+          python -m pip install --no-cache-dir torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-cache-dir transformers==5.5.4 tokenizers==0.22.2 numpy==2.2.6 gguf==0.19.0 huggingface-hub==1.33.0 pillow==11.3.0
+          python -m pip check
+          df -h /mnt
+      - name: Capture original BF16 forwards, replay native stages and compare mixed recipes
+        run: python tools/ci-heavy/lector_diff.py "$PROFILE" /mnt/lector
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diff-${{ matrix.profile }}
+          path: /mnt/lector/receipts
+          retention-days: 7
+          if-no-files-found: error

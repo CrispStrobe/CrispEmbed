@@ -18,7 +18,7 @@ def validate_token_cap(cap, long_document=False):
 
 def dump_reference(model_dir, image_path, output, max_new_tokens=64, anchor=None, prefill_controls=False,
                    vision_probes=False, norm_statistics=False, native_geometry=None, attention_trace=False,
-                   prompt="", long_document=False, decode_probe_steps=()):
+                   prompt="", long_document=False, decode_probe_steps=(), lector_side=None):
     import gguf
     import numpy as np
     import torch
@@ -40,11 +40,17 @@ def dump_reference(model_dir, image_path, output, max_new_tokens=64, anchor=None
     root, output = Path(model_dir), Path(output)
     output.mkdir(parents=True, exist_ok=True)
     processor = AutoProcessor.from_pretrained(root, local_files_only=True, trust_remote_code=False)
+    if lector_side:
+        if lector_side not in (1280, 1600) or not prompt or vision_probes:
+            raise ValueError("Invalid Lector profile")
+        processor.image_processor.min_pixels = 262144
+        processor.image_processor.max_pixels = lector_side ** 2
     image = Image.open(image_path).convert("RGB")
     messages = [{"role": "user", "content": [{"type": "image", "image": image}]}]
     if prompt:
         messages[0]["content"].append({"type": "text", "text": prompt})
-    rendered = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    rendered = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True,
+                                             **({"enable_thinking": False} if lector_side else {}))
     inputs = processor(text=[rendered], images=[image], return_tensors="pt", return_mm_token_type_ids=True)
     if inputs["mm_token_type_ids"].shape != inputs["input_ids"].shape:
         raise ValueError("Unaligned official modality labels")
@@ -70,7 +76,9 @@ def dump_reference(model_dir, image_path, output, max_new_tokens=64, anchor=None
         geometry = [np.fromfile(output / ("native-rotary-" + name + ".bin"), dtype=np.float32) for name in ("cos","sin")]
     model = Qwen3_5ForConditionalGeneration.from_pretrained(
         root, local_files_only=True, trust_remote_code=False,
-        dtype=torch.float32, attn_implementation="eager").eval()
+        dtype=torch.bfloat16 if lector_side else torch.float32, attn_implementation="eager").eval()
+    if lector_side:
+        model.generation_config.repetition_penalty = 1.0
     arrays = {}
     phase = ["prefill"]
 
@@ -103,6 +111,12 @@ def dump_reference(model_dir, image_path, output, max_new_tokens=64, anchor=None
     # twelve blocks for localization. Hooks observe original calls; no native
     # values or reconstructed reference arithmetic enter this capture.
     visual = model.model.visual
+    if lector_side:
+        def embedded(module, args):
+            save("prefill.vision.embedded", args[0])
+        handles.append(visual.blocks[0].register_forward_pre_hook(embedded))
+        for index, block in enumerate(visual.blocks):
+            handles.append(block.register_forward_hook(hook(f"prefill.vision.layer.{index}")))
     original_position = visual.fast_pos_embed_interpolate
     statistics_controls = {}
     if vision_probes:
@@ -236,7 +250,7 @@ def dump_reference(model_dir, image_path, output, max_new_tokens=64, anchor=None
             probe_report = finish_probes(len(generated.scores))
             for step in decode_probe_steps:
                 prefix = f'generated.probe.{step}.'
-                if (sum(name.startswith(prefix) for name in arrays) != 75
+                if (sum(name.startswith(prefix) for name in arrays) != probe_report["fields_per_step"]
                         or not np.array_equal(arrays[prefix + 'logits'], arrays[f'generated.scores.{step}'])):
                     raise ValueError('Original decode probe fields/logits differ from actual generate scores')
             replay = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False,
@@ -281,7 +295,7 @@ def dump_reference(model_dir, image_path, output, max_new_tokens=64, anchor=None
     eos = model.generation_config.eos_token_id
     eos = eos if isinstance(eos, list) else [eos]
     result = {"transformers": transformers.__version__, "tokenizers": tokenizers.__version__,
-              "torch": torch.__version__, "dtype": "float32", "attention": "eager",
+              "torch": torch.__version__, "dtype": "bfloat16" if lector_side else "float32", "attention": "eager",
               "image_sha256": hashlib.sha256(Path(image_path).read_bytes()).hexdigest(),
               "image_size": list(image.size), "grid": inputs["image_grid_thw"].tolist(), "patches": patches,
               "prompt": prompt, "rendered_prompt": rendered, "max_new_tokens": max_new_tokens,

@@ -51,7 +51,7 @@ def install(model, steps, save):
     def finish(count):
         if seen != list(steps) or active[0] + 1 != count:
             raise ValueError('Original generate probe steps missing or misaligned')
-        return dict(steps=list(steps), forward_calls=count, fields_per_step=75,
+        return dict(steps=list(steps), forward_calls=count, fields_per_step=3 + 3 * len(language.layers),
                     scope='Unchanged original generate forwards; observers removed for exact ID/score replay')
 
     return remove, finish

@@ -1,0 +1,70 @@
+{
+  "lector-2b-v1": {
+    "profile": "lector-2b-v1",
+    "upstream": "julioalonzom/lector-2b-v1",
+    "revision": "b9cae26117e5c0571820f8d9251735d1ad6cd35e",
+    "source_sha256": "7f03b82103f807dcc853bf2e463083620e4ba1679caecb50eea4aad9aebef209",
+    "destination": "cstr/lector-2b-v1-GGUF",
+    "quantizer_sha256": "eb68fabe9b9f6bb2f28a8557039ce8239cb7b254107223b5febdd96ed4a9676c",
+    "commit": "63e21e1d6dabed248b409ac69c8f139a23ea9e85",
+    "fixture_sha256": "4c0650cbbe11607f531412004af5315c19d4b908200b29326b0ea88d048c5a6d",
+    "files": {
+      "f16": {
+        "filename": "lector-2b-v1-f16.gguf",
+        "bytes": 4438235072,
+        "sha256": "5337ce713a6cf7184218077889fccd10156531a834ddf654b862039bf76fe01b",
+        "overrides": []
+      },
+      "q8_0": {
+        "filename": "lector-2b-v1-q8_0.gguf",
+        "bytes": 2389211104,
+        "sha256": "d59474030c091dc5a51bf97a460f75041a99640d2aeaaf038a9cdc44dc43b1e7",
+        "overrides": []
+      },
+      "q4_k": {
+        "filename": "lector-2b-v1-q4_k.gguf",
+        "bytes": 1448572896,
+        "sha256": "cf7659c1689d3b7ccdf76ad8287c1969d046b851100d749466ec023950ebc5c6",
+        "overrides": [
+          "v.*=q8_0",
+          "l.embed_tokens.weight=q4_k"
+        ]
+      }
+    },
+    "hub_revision": "56f7ad470f46edc6b16382bdd7317a7f28df2129"
+  },
+  "lector-4b-v2": {
+    "profile": "lector-4b-v2",
+    "upstream": "julioalonzom/lector-4b-v2",
+    "revision": "bb88fba590026c62d2c3e1f601b7028f633361bc",
+    "source_sha256": "19193c3664e7b7b963da62625bf74dda224ef6cad2ddf579d9db2aec4f681914",
+    "destination": "cstr/lector-4b-v2-GGUF",
+    "quantizer_sha256": "eb68fabe9b9f6bb2f28a8557039ce8239cb7b254107223b5febdd96ed4a9676c",
+    "commit": "63e21e1d6dabed248b409ac69c8f139a23ea9e85",
+    "fixture_sha256": "4c0650cbbe11607f531412004af5315c19d4b908200b29326b0ea88d048c5a6d",
+    "files": {
+      "f16": {
+        "filename": "lector-4b-v2-f16.gguf",
+        "bytes": 9091117408,
+        "sha256": "f4fc2cf89720bf84de70df693401323c33e14e668d9cfa6905caf47fdd47af19",
+        "overrides": []
+      },
+      "q8_0": {
+        "filename": "lector-4b-v2-q8_0.gguf",
+        "bytes": 4863799680,
+        "sha256": "5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f",
+        "overrides": []
+      },
+      "q4_k": {
+        "filename": "lector-4b-v2-q4_k.gguf",
+        "bytes": 2761404800,
+        "sha256": "a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69",
+        "overrides": [
+          "v.*=q8_0",
+          "l.embed_tokens.weight=q4_k"
+        ]
+      }
+    },
+    "hub_revision": "581c2ec364a32b1a98cd2e459a415a77734e10cf"
+  }
+}
