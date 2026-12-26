@@ -97,6 +97,7 @@ last letter of each word, where most case endings stand.
 | Fadel test, first 600 lines (classical, 29,205 words) | Ichkil 0.3 | 1.7 % | 96.3 % | 97.9 % |
 | Qur'an, 500 verses, Uthmani spelling (5,398 words) | Ichkil 0.3 | 10.8 % | 78.9 % | 84.4 % |
 | Van Dyck's Bible, five books (20,419 words) | Ichkil 0.3, Q8 | 4.9 % | 87.3 % | 90.7 % |
+| | CATT encoder-decoder | 7.0 % | 82.0 % | 86.6 % |
 | | CATT encoder-only | 6.7 % | 81.8 % | 86.1 % |
 
 `q8_0` changes no figure for Ichkil by more than 0.07 points. CATT and Shakkala
@@ -111,7 +112,7 @@ Fadel test, which is from Tashkeela, so expect about one word in eight to be wro
 in literary prose that it has not learnt from. On every other verse, 1.1 of these
 12.7 points are the vowel on an alif that begins a sentence (اَلْحِكْمَةُ), which
 Ichkil leaves out; the others are other readings. CATT was run with its own code by
-`tools/diacritics/catt.py`. Shakkala was not, as it is far behind on news.
+`tools/diacritics/catt.py` ([record](../tests/results/diacritics/arabic-vandyck-20261226.json)). Shakkala was not, as it is far behind on news.
 
 **Ancient Greek.** 752,317 words by 12 authors, learnt from 9.2 million words by
 other authors ([Perseus](https://github.com/PerseusDL/canonical-greekLit),
