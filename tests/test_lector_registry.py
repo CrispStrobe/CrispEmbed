@@ -28,6 +28,25 @@ class Registry(unittest.TestCase):
         for url, digest in pins.items():
             self.assertEqual(installed.get(url), digest, url)
 
+    def test_native_replay_matches_publication(self):
+        root = Path(__file__).parent / "results" / "lector"
+        replay = json.loads((root / "replay.json").read_text())
+        self.assertRegex(replay["cli_sha256"], r"^[0-9a-f]{64}$")
+        self.assertRegex(replay["commit"], r"^[0-9a-f]{40}$")
+        expected = {}
+        for profile in registry.pub["SOURCES"]:
+            report = json.loads((root / profile / "verified.json").read_text())
+            prefix = f'https://huggingface.co/{report["destination"]}/resolve/{report["hub_revision"]}/'
+            for item in report["files"].values():
+                expected[Path(item["filename"]).stem] = (
+                    prefix + item["filename"], item["bytes"], item["sha256"])
+        self.assertCountEqual([row["alias"] for row in replay["checks"]], list(expected))
+        for row in replay["checks"]:
+            self.assertEqual((row["url"], row["bytes"], row["sha256"]), expected[row["alias"]])
+            self.assertEqual(row["online"], registry.pub["TEXT"])
+            self.assertEqual(row["offline"], row["online"])
+            self.assertEqual(row["capped"], "In")
+
     def test_six_entries(self):
         pub, hashes = registry.pub, registry.hashes
         receipts, trees = [], {}

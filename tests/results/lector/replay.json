@@ -1,0 +1,60 @@
+{
+  "cli_sha256": "72194eef0e3e73ed15d58e614357cc2f03912c97551793a8b0c72d146bdaea7f",
+  "commit": "2f4c51547666c8d9bae65bc89963a1f27f373c1b",
+  "checks": [
+    {
+      "alias": "lector-2b-v1-f16",
+      "url": "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/lector-2b-v1-f16.gguf",
+      "sha256": "5337ce713a6cf7184218077889fccd10156531a834ddf654b862039bf76fe01b",
+      "bytes": 4438235072,
+      "online": "In principio erat Verbum.",
+      "offline": "In principio erat Verbum.",
+      "capped": "In"
+    },
+    {
+      "alias": "lector-2b-v1-q8_0",
+      "url": "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/lector-2b-v1-q8_0.gguf",
+      "sha256": "d59474030c091dc5a51bf97a460f75041a99640d2aeaaf038a9cdc44dc43b1e7",
+      "bytes": 2389211104,
+      "online": "In principio erat Verbum.",
+      "offline": "In principio erat Verbum.",
+      "capped": "In"
+    },
+    {
+      "alias": "lector-2b-v1-q4_k",
+      "url": "https://huggingface.co/cstr/lector-2b-v1-GGUF/resolve/56f7ad470f46edc6b16382bdd7317a7f28df2129/lector-2b-v1-q4_k.gguf",
+      "sha256": "cf7659c1689d3b7ccdf76ad8287c1969d046b851100d749466ec023950ebc5c6",
+      "bytes": 1448572896,
+      "online": "In principio erat Verbum.",
+      "offline": "In principio erat Verbum.",
+      "capped": "In"
+    },
+    {
+      "alias": "lector-4b-v2-f16",
+      "url": "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/lector-4b-v2-f16.gguf",
+      "sha256": "f4fc2cf89720bf84de70df693401323c33e14e668d9cfa6905caf47fdd47af19",
+      "bytes": 9091117408,
+      "online": "In principio erat Verbum.",
+      "offline": "In principio erat Verbum.",
+      "capped": "In"
+    },
+    {
+      "alias": "lector-4b-v2-q8_0",
+      "url": "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/lector-4b-v2-q8_0.gguf",
+      "sha256": "5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f",
+      "bytes": 4863799680,
+      "online": "In principio erat Verbum.",
+      "offline": "In principio erat Verbum.",
+      "capped": "In"
+    },
+    {
+      "alias": "lector-4b-v2-q4_k",
+      "url": "https://huggingface.co/cstr/lector-4b-v2-GGUF/resolve/581c2ec364a32b1a98cd2e459a415a77734e10cf/lector-4b-v2-q4_k.gguf",
+      "sha256": "a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69",
+      "bytes": 2761404800,
+      "online": "In principio erat Verbum.",
+      "offline": "In principio erat Verbum.",
+      "capped": "In"
+    }
+  ]
+}

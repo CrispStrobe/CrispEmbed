@@ -1,3 +1,19 @@
+## Lector CLI registry replay — 26 December 2026 UTC
+
+[Native replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51864057052)
+on `2f4c51547666c8d9bae65bc89963a1f27f373c1b` passed for all six registered
+aliases. Each empty cache rejected offline resolution, custom prompts and missing
+OCR gates. Each fresh download matched the published size and digest. Offline
+replay returned the same Latin text without replacing the file. The one-token
+cap returned “In” in all cases. The [receipt](tests/results/lector/replay.json)
+records the CLI hash and readings. This is a synthetic integration test.
+
+The original post-publication job checked 384 pins, then its license step
+failed on a missing Python dependency. The registry runner now installs
+the same pinned Hugging Face client as the conversion jobs. The
+[read-only retry](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51868702000)
+uses the two original verified reports. No model was rebuilt or republished.
+
 ## Lector F16, Q8_0 and Q4_K publication — 25 December 2026 UTC
 
 Both [publication jobs](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51859321073)
