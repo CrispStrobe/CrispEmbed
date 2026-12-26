@@ -2,6 +2,18 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
+## Shorter waits for ordinary CI — 26 December 2026
+
+- Verify [#365](https://github.com/CrispStrobe/CrispEmbed/pull/365) on
+  the hosted runners. Check the selected Rust and both WASM builds,
+  shallow PR comparison, pinned submodules and the slim runner scan.
+  Keep all build targets and full validation on uncertainty.
+- Separate queue delay from job duration. Measure the effect of one
+  checkout, a single comparison fetch and reuse of compiled test globs.
+  Compare several runs before generalizing. Preserve release, publication
+  and research runs. Keep [Lector](https://github.com/CrispStrobe/CrispEmbed/pull/363)
+  and [alignment](https://github.com/CrispStrobe/CrispEmbed/pull/362) separate.
+
 ## OCR work lanes
 
 **22 December 2026.** Claim one ID and one model/precision where a row
@@ -30,7 +42,7 @@ Record the commit tested in the receipt even if the branch moves.
 
 | ID and variant | State | Branch and base SHA | Files, symbols and artifact prefix | Job or dependency | UTC checkpoint and next action |
 |---|---|---|---|---|---|
-| HTR-Lector | Quantization audit | `verify/lector-diff-3ab2ee0e` at `3ab2ee0e` | `tests/lector_diff.cpp`, Lector-only probes in `tools/dump_qwen35_ocr_page_reference.py`, `tools/qwen35_decode_reference.py`, `tools/ci-heavy/lector_diff*`, `diff-lector-*` | [Portable BF16 comparison](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51904515258) | 2026-12-26 UTC. Compare published F16, Q8_0 and Q4_K against both upstream checkpoints. Keep strict diagnostics and separate final logit scores. Measure tied weights, recurrent gates, attention, delta QKV and vision individually before considering a recipe change. Keep apps gated pending independent historical scans and platform-specific package checks. |
+| HTR-Lector | Next comparison | `feat/lector-fraktur-review` at `4564030b` | [Scan comparison](docs/lector-precision.md#mannheim-fraktur-scans) | [Nine native readings](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51942593411) | Compare separate line crops with the five-line crops and a Fraktur line model. Check Latin and earlier types on independent pages. Investigate 2B step 6 and BF16 differences across workers. Keep gates, pins and published recipes unchanged. |
 | DET-01 | Active | `audit/ocr-dbnet-20261222` at `ada385480` | DBNet tests and INT-01 OCR score gate in `src/ocr_pipeline.cpp` | Layout follow-up | 2026-12-22 20:26 UTC. Preserve registered and corrected scores separately under `dbnet/20261222/layout/`. Replay fixed coordinates on the pinned pages in `layout-replay/`. Keep ordering unchanged. |
 | INT-01 Heron | Active | `audit/a1000-ocr-replay-20261220` at `73f7d3367` | `src/layout_detect.cpp` Heron RGB coordinates, `tests/test_layout_detect.cpp` | DET-01 | 2026-12-22 20:31 UTC. Verify `c7beb95f6` on rectangular RGB vs CHW and frozen pages. Compare with upstream coordinates and check routed crops separately. |
 | QNT-01 dot leaders | Active | `audit/ocr-qwen3vl-20261222` at `1d02d7aec` | `qwen3vl/20261222/leaders/` | Upstream attribution | 2026-12-22 21:54 UTC. Compare both loop pages and one receipt in original Transformers with the same pixels, prompts and token budgets. Record the first divergent token and repeated-dot behavior. No production changes. |
@@ -236,16 +248,16 @@ apply to every lane. Claim one ID in the state column before starting.
 
 | ID | State | Bounded scope | Files | Exit evidence |
 |---|---|---|---|---|
-| DIA-01 | Done ([record](HISTORY.md)) | Committed scorer and frozen panels: held-out biblical books, Mishnah, Arabic news, classical prose and Qur'an, Greek by unseen authors. | `tools/diacritics/{panels,score}.py`, `tests/results/diacritics/` | [Tables](docs/diacritics.md#measurements). Open: classical Arabic that is not in Tashkeela (DIA-07 needs it). |
+| DIA-01 | Done ([record](HISTORY.md)) | Committed scorer and frozen panels: held-out biblical books, Mishnah, Arabic news, classical prose and Qur'an, Greek by unseen authors. | `tools/diacritics/{panels,score}.py`, `tests/results/diacritics/` | [Tables](docs/diacritics.md#measurements). |
 | DIA-02 | Merged; full parity on Linux, contract test also on Windows ([record](HISTORY.md)). Open: the contract test on macOS, which runs on `main` only | Shared ggml engine for character taggers: embedding, bidirectional LSTM or GRU, attention, experts, label heads. Converters for Nakdimon v2 and Ichkil 0.3. C ABI with labels and probabilities. | `src/diacritizer.{h,cpp}`, `models/convert-diacritizer-to-gguf.py`, `tests/test_diacritizer.cpp`, `tools/diacritics/` | Same labels as ONNX Runtime on frozen inputs at F32, largest logit difference reported. Contract test without weights on Linux, macOS and Windows. |
 | DIA-03 | Done: [Nakdimon](https://huggingface.co/cstr/nakdimon-GGUF) and [Ichkil](https://huggingface.co/cstr/ichkil-GGUF) are published and in the registry ([record](HISTORY.md)) | Q8 and F16 files, CLI, Python, Rust and Dart wrappers, registry entries with hashes, publication with cards that name the training data. | Registry, wrappers, `hf_readmes/` | Panel scores per precision from DIA-01. Published files read back and hashed. |
 | DIA-04 | Bible alone: goal missed, 69.9 against 69.8 % ([record](docs/diacritics.md#measurements)). Next with the Mishnah: DIA-06 | Train a Biblical Hebrew and Aramaic model on the Leningrad Codex in the public domain, with the Nakdimon layout so that DIA-02 runs it. Whole books held out. | `tools/diacritics/train/` | Clear win over lookup plus Nakdimon (69.8 % of words) on held-out books. Otherwise record the result and publish nothing. |
 | DIA-05 | Tagger trained and measured ([record](docs/diacritics.md#measurements)): 92.7 % alone against 91.4 %, and 96.9 % in CrispFolio against 84.8 %. [Published](https://huggingface.co/cstr/ancient-greek-accents-GGUF) and in the registry. The engine writes graves and reads letters that have marks ([measured](docs/diacritics.md#greek-as-it-is-printed)). Stoicheia was not compared | Ancient Greek. Compare Stoicheia (Apache-2.0, 405M) with only the diacritic plane masked, a small tagger in the DIA-02 layout, and lookup by the previous word (91.4 %). Use a Stoicheia fold that has not read the test texts. | `tools/diacritics/greek/` | Words right on the same unseen authors, with size and time. Decides whether Stoicheia is ported (new lane). |
-| DIA-06 | Trained and measured ([record](docs/diacritics.md#measurements)): 76.0 % of the Bible words in CrispFolio, 72.0 % without a model. [Published](https://huggingface.co/cstr/older-hebrew-points-GGUF) (Q8, 12 MB) and in the registry. On Rashi and the Jerusalem Talmud, [rules are better](docs/diacritics.md#measurements) by 12 to 14 points. Next: train on more, the pointed works of Project Ben-Yehuda in the public domain, Rashi on the other three books and other tractates; the goal is more than 83.4 and 68.5 % | Rabbinic and medieval Hebrew. The Mishnah after the Kaufmann manuscript is in the public domain and frozen as a panel in DIA-01. Train on it with DIA-04 and look for more texts with a clear licence. | `tools/diacritics/train/` | Licence table, then scores on held-out tractates. |
-| DIA-07 | Next | Arabic comparisons: CATT encoder-only, Shakkala and Shakkelha on classical prose, hadith and poetry not in Tashkeela. | Receipts only | A port follows only if one beats Ichkil on unseen classical text. |
+| DIA-06 | Trained and measured ([record](docs/diacritics.md#measurements)): 76.0 % of the Bible words in CrispFolio, 72.0 % without a model. [Published](https://huggingface.co/cstr/older-hebrew-points-GGUF) (Q8, 12 MB) and in the registry. On Rashi and the Jerusalem Talmud, [rules are better](docs/diacritics.md#measurements) by 12 to 14 points. Trained on Rashi and the Jerusalem Talmud as well: 76.5 and 76.8 % alone, against 83.4 and 68.5 % of the rules, and better than the rules alone when both are used. [Published](https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF) beside the older one and in the registry; CrispFolio uses both (FD-22 there). Sifrei Devarim (82,158 words, CC0 at Sefaria) is not used: it is one of the "Sefaria Vocalized Editions", and what its notes ascribe to Dan Beeri is the punctuation, so nobody says who or what pointed it. Second version, also trained on 628,118 words of pointed legends from Project Ben-Yehuda ([a dataset](https://huggingface.co/datasets/NHLOCAL/project-ben-yehuda), CC0): 79.6 % of Rashi, 77.6 % of the Jerusalem Talmud, 81.4 % of the Mishnah and 70.9 % of the Bible alone, better than both earlier models on all four; published under the same name and in the registry. Open: more of the 10.8 million pointed words there, by authors who died by 1955. Medieval poetry there needs a look at who pointed each edition, and when they died | Rabbinic and medieval Hebrew. The Mishnah after the Kaufmann manuscript is in the public domain and frozen as a panel in DIA-01. Train on it with DIA-04 and look for more texts with a clear licence. | `tools/diacritics/train/` | Licence table, then scores on held-out tractates. |
+| DIA-07 | Panel frozen: five books of Van Dyck's Bible (1865, public domain, 20,419 words). Ichkil has 87.3 % of the words right, CATT 82.0 %, its encoder alone 81.8 % ([record](docs/diacritics.md#measurements)), so nothing is ported. Open: poetry, and older prose than this | A panel of pointed classical poetry or prose that is not in Tashkeela and has a clear licence. Looked at on 26 December: [hadith-data](https://huggingface.co/datasets/fawazahmed0/hadith-data) (CC0, seven collections, 2.6 million words, over 80 % of them pointed) names nobody for the points and is no test for Ichkil, which learnt from hadith; [SadeedDiac-25](https://huggingface.co/datasets/Misraj/SadeedDiac-25) is CC BY-NC-SA, so at most for measuring, once its overlap with Tashkeela is known; [Arabic-Poetry-Scansion](https://huggingface.co/datasets/nizarun/Arabic-Poetry-Scansion) is CC BY-NC-SA too; [arabic-poetry-diacritized](https://huggingface.co/datasets/fuaf24/arabic-poetry-diacritized) names no licence; [hadith-kg](https://huggingface.co/datasets/emadjumaah/hadith-kg) (CC BY) describes its text as plain Arabic. Pointed works on Arabic Wikisource are still to be looked at. | Receipts only | A port follows only if one beats Ichkil on unseen classical text. |
 | DIA-08 | How sure Ichkil and Nakdimon are is measured and fitted ([record](docs/diacritics.md#how-sure-a-model-is)); CrispFolio shows it, and its readers choose among the readings. The engine gives doubtful words [other readings](docs/diacritics.md#other-readings-of-doubtful-words). The Arabic analyser does [not help](docs/diacritics.md#does-an-arabic-word-analyser-help-to-choose) to choose among them. Open: one reading by the words around it | Top readings per word with calibrated probabilities. Arabic candidates restricted by the Camel Morph analyser in `src/arabic_morph.*`, which knows MSA only. | `src/diacritizer.*` | Calibration on the DIA-01 panels. Default off until words improve. |
 | DIA-09 | After 03 | DictaBERT-large-char-menaked (CC BY 4.0, 1.2 GB) on the existing BERT encoder, for modern Hebrew only, keeping all vowel letters. | Converter and heads | Parity with the original, win over Nakdimon v2 on its test set. |
-| DIA-10 | Built, in review ([CrispOffice PR 585](https://github.com/CrispStrobe/CrispOffice/pull/585)): Ichkil and Nakdimon in Studio, selection or document as one undo step that keeps formatting, in pure Dart (`packages/crisp_marker`). Older Hebrew stays with the rules there, which are [as good](docs/diacritics.md#measurements). It lists the words where the model is not sure, with up to two other readings: 9 to 18 % of the words hold 59 to 77 % of all wrong ones ([measured](https://github.com/CrispStrobe/CrispOffice/blob/claude/amazing-darwin-j4gmep/packages/crisp_marker/README.md#doubtful-words)). Also for Greek, where the model is only as good as the rules but shows its doubts: 8.9 % of the words with 59.6 % of its errors, and the second or third reading is right for 77 % of those. (An earlier figure here, 83 % of the errors, came from a sample that cut words at consonants.) Which acutes are graves is a rule in Dart there. Open: the Mishnah | For Arabic and modern Hebrew the model's own doubt finds more wrong words than its disagreement with the rules. For Greek and the Mishnah, agreement of both tells which words are right: 94.5 to 95.8 %. | CrispOffice | Share of wrong words among those shown, and of all wrong words that are shown, on the Mishnah and Greek panels. |
+| DIA-10 | Done ([CrispOffice PR 585](https://github.com/CrispStrobe/CrispOffice/pull/585)): Ichkil and Nakdimon in Studio, selection or document as one undo step that keeps formatting, in pure Dart (`packages/crisp_marker`). Older Hebrew stays with the rules there, which are [as good](docs/diacritics.md#measurements). It lists the words where the model is not sure, with up to two other readings: 9 to 18 % of the words hold 59 to 77 % of all wrong ones ([measured](https://github.com/CrispStrobe/CrispOffice/blob/claude/amazing-darwin-j4gmep/packages/crisp_marker/README.md#doubtful-words)). Also for Greek, where the model is only as good as the rules but shows its doubts: 8.9 % of the words with 59.6 % of its errors, and the second or third reading is right for 77 % of those. (An earlier figure here, 83 % of the errors, came from a sample that cut words at consonants.) Which acutes are graves is a rule in Dart there. Open: the Mishnah | For Arabic and modern Hebrew the model's own doubt finds more wrong words than its disagreement with the rules. For Greek and the Mishnah, agreement of both tells which words are right: 94.5 to 95.8 %. | CrispOffice | Share of wrong words among those shown, and of all wrong words that are shown, on the Mishnah and Greek panels. |
 
 Not planned: seq2seq or general language models as the engine, ONNX Runtime in
 an app, training on Tashkeela, predicted cantillation or recitation marks.
@@ -454,6 +466,21 @@ instead of 10 for a change of the library, and none of them waits for another. N
 - A push to `main` repeats what the pull request ran on the same tree. Let the selector
   skip a lane whose run on the identical tree has passed.
 
+## Fewer jobs in the GitHub queue — 26 December 2026
+
+Jobs of about a minute wait 10 to 35 minutes for a machine, so what counts is how many
+there are ([rules](docs/ci-selection.md)). One job now builds all three Android ABIs, one
+runs the small OCR regression checks, and changes to Python tests that no lane runs start
+none of the ordinary workflows. Open:
+
+- Leaving out all Python tests and tools for WASM and Rust would save their runs for only 4
+  of the last 150 merges, too few for a second set of rules.
+- Compare the waits over a week before and after, not single runs.
+- The workflow path filters cannot follow the lanes more closely: they apply to the
+  `ci:full` label as well, which has to start everything.
+- 11 of the last 25 merges had the same tree as the tested pull request. Their runs on
+  main stay, since they fill the caches and main must be checked completely.
+
 ## Word alignment follow-ups — 24 December 2026
 
 awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
@@ -465,9 +492,12 @@ awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
 - Encode many sentence pairs per graph; every sentence is one graph now, and threads
   waiting for each other take about 16 % of the CPU time at 4 threads.
 - `window` compares sentences, or pieces of four words where a text has no `.`, `!` or
-  `?`. MiniLM on ja-en gets 74.2 with sentences, but 61.7 on such texts by pieces: try
-  pieces where the sentences match poorly. The other way round, awesome-align is up to
-  two points worse by pieces than by links on zh-en and ja-en.
+  `?`. On long ja-en texts with marks, MiniLM is better by pieces (74.2 to 61.7), at 400
+  words hardly (64.9 to 63.0), and the other pairs are better by sentences. Neither the
+  number of links nor their scores show which way is better, so both would need another
+  sign, such as how well the sentences match.
+- Without marks, awesome-align is up to two points worse by pieces than by links on zh-en
+  and ja-en.
 - Vectors that applications stored with `all-mpnet-base-v2` before the MPNet fix
   ([record](HISTORY.md)) do not match new ones and have to be computed again. Say
   so in the notes of the release that contains the fix.

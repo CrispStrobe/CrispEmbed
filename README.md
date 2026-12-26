@@ -444,6 +444,7 @@ that are there already stay.
 |---|---|---:|---|
 | `nakdimon` | modern Hebrew | 16 MB | MIT |
 | `older-hebrew-points` | the Hebrew of the Bible and the Mishnah | 12 MB | MIT |
+| `rabbinic-hebrew-points` | the Hebrew and Aramaic of the Talmud and rabbinic texts | 12 MB | CC BY 4.0 |
 | `ichkil` | Arabic | 8 MB | MIT |
 | `ancient-greek-accents` | accents and breathings of Ancient Greek | 12 MB | CC BY-SA 4.0 |
 

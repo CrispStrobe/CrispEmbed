@@ -22,7 +22,7 @@ python models/convert-diacritizer-to-gguf.py ichkil model.onnx config.json ichki
 ```
 
 Converted files are published, and `crispembed --diacritize` downloads them by name:
-`nakdimon`, `ichkil`, `older-hebrew-points` and `ancient-greek-accents`.
+`nakdimon`, `ichkil`, `older-hebrew-points`, `rabbinic-hebrew-points` and `ancient-greek-accents`.
 
 ## What the engine does
 

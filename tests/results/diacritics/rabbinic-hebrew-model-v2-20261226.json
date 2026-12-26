@@ -1,0 +1,256 @@
+{
+  "what": "DIA-06: the second version of rabbinic-hebrew-points, also trained on Sefer HaAggadah and other pointed legends of Project Ben-Yehuda.",
+  "training": {
+    "minutes": 1000000000.0,
+    "width": 384,
+    "rate": 0.001,
+    "letters": 6144,
+    "seed": 1,
+    "texts": "bible,mishnah,rashi,yerushalmi,aggadah,legends",
+    "start": "older.gguf.pt",
+    "epochs": 4,
+    "dropout": 0.3,
+    "train_sha256": {
+      "hebrew-bible-train.txt": "5e242a929fe53c47b770e1900bb893fae3d6b9953bdecb6ed3f712262d36f4d2",
+      "hebrew-mishnah-train.txt": "717328614d3029b73af120b46f1bce4f473409c74de6894926eb807c26ef46ed",
+      "hebrew-rashi-train.txt": "197feba4a7c67bdb943271a6570d5854c459f0accf56102697982df11d78d276",
+      "hebrew-yerushalmi-train.txt": "34f4d527876dad547f1bb17d669c6df0c99f77045e70319ab23f404d74a119c7",
+      "hebrew-aggadah-train.txt": "7c1fb66cc1a78703dd346f5003662ed70cfac5710dbbd640750c89afc427e1f4",
+      "hebrew-legends-train.txt": "1f51a20d0fe39d5e84dfc679a9c162f0dae3da02f9dec6df07ab23ad39a23679"
+    },
+    "gguf_sha256": "fbab358f0ca70f1625e12aac306371eb24b144fdeff578c31dbcbb4aa4f239a6",
+    "best_dev_words_right": 77.77,
+    "epochs_run": [
+      {
+        "epoch": 1,
+        "loss": 0.2603,
+        "dev_words_right": 76.48,
+        "bible": 74.41,
+        "mishnah": 81.34,
+        "rashi": 80.61,
+        "yerushalmi": 77.28,
+        "aggadah": 73.58,
+        "legends": 71.65
+      },
+      {
+        "epoch": 2,
+        "loss": 0.2322,
+        "dev_words_right": 77.24,
+        "bible": 74.93,
+        "mishnah": 81.71,
+        "rashi": 81.17,
+        "yerushalmi": 77.81,
+        "aggadah": 74.87,
+        "legends": 72.96
+      },
+      {
+        "epoch": 3,
+        "loss": 0.2122,
+        "dev_words_right": 77.64,
+        "bible": 75.2,
+        "mishnah": 81.9,
+        "rashi": 81.95,
+        "yerushalmi": 78.36,
+        "aggadah": 75.51,
+        "legends": 72.89
+      },
+      {
+        "epoch": 4,
+        "loss": 0.2024,
+        "dev_words_right": 77.77,
+        "bible": 75.35,
+        "mishnah": 81.82,
+        "rashi": 82.17,
+        "yerushalmi": 78.41,
+        "aggadah": 75.91,
+        "legends": 72.98
+      }
+    ]
+  },
+  "alone": {
+    "hebrew-rashi": {
+      "version 1": {
+        "model_sha256": "db43926454551da9a6a372b9d5ce012041816432b484da08c537a2bd92285837",
+        "words": 6033,
+        "words_right": 76.51,
+        "words_right_without_endings": 77.39,
+        "marks_wrong": 9.83,
+        "lines_not_comparable": 0,
+        "seconds": 10.7
+      },
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 6033,
+        "words_right": 79.55,
+        "words_right_without_endings": 80.52,
+        "marks_wrong": 8.26,
+        "lines_not_comparable": 0,
+        "seconds": 9.9
+      }
+    },
+    "hebrew-yerushalmi": {
+      "version 1": {
+        "model_sha256": "db43926454551da9a6a372b9d5ce012041816432b484da08c537a2bd92285837",
+        "words": 6007,
+        "words_right": 76.83,
+        "words_right_without_endings": 78.33,
+        "marks_wrong": 8.85,
+        "lines_not_comparable": 0,
+        "seconds": 10.1
+      },
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 6007,
+        "words_right": 77.56,
+        "words_right_without_endings": 79.04,
+        "marks_wrong": 8.44,
+        "lines_not_comparable": 0,
+        "seconds": 9.3
+      }
+    },
+    "hebrew-mishnah-test": {
+      "version 1": {
+        "model_sha256": "db43926454551da9a6a372b9d5ce012041816432b484da08c537a2bd92285837",
+        "words": 14085,
+        "words_right": 79.88,
+        "words_right_without_endings": 80.93,
+        "marks_wrong": 7.6,
+        "lines_not_comparable": 0,
+        "seconds": 29.0
+      },
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 14085,
+        "words_right": 81.36,
+        "words_right_without_endings": 82.52,
+        "marks_wrong": 7.14,
+        "lines_not_comparable": 0,
+        "seconds": 28.4
+      }
+    },
+    "hebrew-bible-test": {
+      "version 1": {
+        "model_sha256": "db43926454551da9a6a372b9d5ce012041816432b484da08c537a2bd92285837",
+        "words": 22779,
+        "words_right": 68.4,
+        "words_right_without_endings": 69.57,
+        "marks_wrong": 14.16,
+        "lines_not_comparable": 0,
+        "seconds": 34.7
+      },
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 22779,
+        "words_right": 70.88,
+        "words_right_without_endings": 72.0,
+        "marks_wrong": 12.87,
+        "lines_not_comparable": 0,
+        "seconds": 33.7
+      }
+    },
+    "hebrew-yerushalmi, passages without runs of three words of the other tractates": {
+      "version 1": {
+        "model_sha256": "db43926454551da9a6a372b9d5ce012041816432b484da08c537a2bd92285837",
+        "words": 1552,
+        "words_right": 70.55,
+        "words_right_without_endings": 73.0,
+        "marks_wrong": 11.2,
+        "lines_not_comparable": 0,
+        "seconds": 2.6
+      },
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 1552,
+        "words_right": 72.04,
+        "words_right_without_endings": 74.42,
+        "marks_wrong": 10.4,
+        "lines_not_comparable": 0,
+        "seconds": 2.7
+      }
+    }
+  },
+  "crispfolio": {
+    "what": "CrispFolio, words right: the installed texts alone, then with rules, with the model, with both.",
+    "wlc, mishnah: every second passage of Rashi on Leviticus": {
+      "version 1": {
+        "without": {
+          "texts": 76.69,
+          "rules": 81.65,
+          "model": 82.35,
+          "both": 83.41
+        },
+        "words": 10785,
+        "with Sefer HaChinukh": {
+          "texts": 82.83,
+          "rules": 84.72,
+          "model": 84.97,
+          "both": 85.37
+        }
+      },
+      "version 2": {
+        "without": {
+          "texts": 76.69,
+          "rules": 81.65,
+          "model": 83.67,
+          "both": 83.82
+        },
+        "words": 10785,
+        "with Sefer HaChinukh": {
+          "texts": 82.83,
+          "rules": 84.72,
+          "model": 85.81,
+          "both": 85.66
+        }
+      }
+    },
+    "wlc, mishnah, Shabbat of the Jerusalem Talmud: every fourth passage of Berakhot and Peah": {
+      "version 1": {
+        "without": {
+          "texts": 74.81,
+          "rules": 76.32,
+          "model": 81.78,
+          "both": 80.77
+        },
+        "words": 16168,
+        "with Sefer HaChinukh": {
+          "texts": 75.76,
+          "rules": 76.83,
+          "model": 81.9,
+          "both": 80.91
+        }
+      },
+      "version 2": {
+        "without": {
+          "texts": 74.81,
+          "rules": 76.32,
+          "model": 81.99,
+          "both": 81.12
+        },
+        "words": 16168,
+        "with Sefer HaChinukh": {
+          "texts": 75.76,
+          "rules": 76.83,
+          "model": 82.14,
+          "both": 81.23
+        }
+      }
+    },
+    "wlc, rashi: every twelfth passage of the Mishnah, including tractates of the training": {
+      "version 2": {
+        "without": {
+          "texts": 71.37,
+          "rules": 79.06,
+          "model": 81.09,
+          "both": 81.77
+        },
+        "words": 16508,
+        "with Sefer HaChinukh": {
+          "texts": 75.08,
+          "rules": 79.37,
+          "model": 81.48,
+          "both": 81.4
+        }
+      }
+    }
+  }
+}

@@ -36,6 +36,73 @@ The [precision results](PERFORMANCE.md#crisparabic-precision) retain the
 unprotected alternatives and strict failures. A second portable run reproduced
 the entire precision report byte for byte. Training used only the original
 [seed sentences](tools/arabic_nlp/seed.txt). No Arabic treebank was imported.
+## Second version of the points for rabbinic Hebrew, and Arabic on Van Dyck's Bible — 26 December 2026
+
+`rabbinic-hebrew-points` was trained again with 628,118 more words, *Sefer HaAggadah* and other
+pointed legends from Project Ben-Yehuda (DIA-06). It has 79.6 % of the words of Rashi right (76.5 before),
+77.6 % of the Jerusalem Talmud (76.8), 81.4 % of the Mishnah (79.9) and 70.9 % of the Bible (68.4), and is
+now at least as good as `older-hebrew-points` on all of them ([measurements](docs/diacritics.md#measurements)).
+It is published under the same name, was read back with the right hash, and is in the registry with its commit.
+
+Arabic has a test text that is not from Tashkeela (DIA-07): five books of Van Dyck's Bible, 20,419 words, in
+the public domain. Ichkil has 87.3 % of the words right, CATT 82.0 %, so CATT is not ported.
+
+## CrispEmbed builds next to the current CrispASR again — 26 December 2026
+
+CrispASR's language detection calls `core_cpu_backend::round_activations()` since its pull
+request 784, and CrispEmbed compiles that library against its own copy of the header, so every
+build with both repositories side by side stopped. The copy now has the same code. It changes
+browser builds only, and there only CPU backends made with `core_cpu_backend::init()`: the
+diacritizer, inpainting and the Josev head, none of which the browser builds export. The text
+encoder keeps `CRISPEMBED_WASM_Q8_0_ROUND`, off by default. `test_cross_repo_sync` passes its 21
+checks against CrispASR `3537271`, and the sources of all four shared libraries compile.
+
+## Points for the Talmud and rabbinic Hebrew, and fewer empty CI runs — 26 December 2026
+
+`older-hebrew-points` went on for four epochs with Rashi on three books and 37 tractates
+of the Jerusalem Talmud (DIA-06). Alone the result has 76.8 % of the words of two other
+tractates right, where the rules have 68.5 and the older model 56.9 %, and 76.5 % of Rashi,
+where the rules have 83.4 %. Beside the rules it is better than either
+([measurements](docs/diacritics.md#measurements)). It is published as
+[cstr/rabbinic-hebrew-points-GGUF](https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF),
+was read back with the right hash, and is in the registry with its commit. The older model
+stays: it is better for the Bible and the Mishnah.
+
+The five ordinary workflows no longer start for changes that only touch Python tests which no
+lane runs, or the Python of `tools/diacritics` and `tools/arabic_morph`. Of the last 150 merges to
+`main`, 15 started all five on a pull request and again on `main` although the selector then chose
+no lane. The 32 that build are selected as before; `tests/test_ci_selection.py` proves that no
+excluded file selects a lane. A pull request that is merged before its checks end left them in the
+queue although `main` starts the same ones: [cancel_merged_runs.py](tools/ci/cancel_merged_runs.py),
+run after the merge, cancels those (nine for the pull request of this change).
+
+## Lector 4B on Fraktur newspaper excerpts — 26 December 2026
+
+[Three scans and nine readings](docs/lector-precision.md#mannheim-fraktur-scans)
+showed omissions and duplicated words even with EOS. Q8_0, Q4_K and mixed
+attention scored 339, 342 and 340 edits on 852 characters. The historical
+OCR client flags adjacent repeated passages and checks nonblank lines
+when given `--expected-lines`. No weight or production gate changed.
+
+## Lector stage comparison and mixed precision — 26 December 2026 UTC
+
+The [portable audit](docs/lector-precision.md) records 48 model/page
+comparisons and retains the earlier incomplete 4B attempt. F16 and Q8_0
+matched both original outputs per model. The long-ſ example exposed a
+blank-line difference in both published Q4_K variants. All variants had
+strict intermediate failures. The 4B diagnostic now uses a bounded
+projection on its isolated test branch. No runtime limit changed.
+
+Restoring full-attention projections to Q8_0 cost 140 MiB on 4B and
+recovered both readings. The 2B combination of tied embedding and full
+attention at Q8_0 recovered the graph output but missed one teacher-forced
+token. The paired 2B worker reproduced its own reference exactly. Across
+workers the reference digests changed. Keep these experimental recipes
+separate from published files and require independent scans before promotion.
+
+[CrispSorter #144](https://github.com/CrispStrobe/CrispSorter/pull/144)
+merged after [all 46 checks and workflow results settled](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51905972413)
+on `0a2cd6b66ad928c3c1115cb148cc5176a4543bef`. The presets remain opt-in.
 
 ## Word alignment of long texts without sentence marks — 26 December 2026
 

@@ -16,6 +16,9 @@ there are as few in a row as possible:
   so they do not take the scarce machines while Linux fails.
 - In inpainting, the Linux job selects for itself and the other systems follow if
   they are needed.
+- One job builds the Android library for all three processors; each takes a minute.
+- In OCR regression, one job runs the driver checks, the preflight of the model files
+  and the mmproj round trips.
 
 No last job sums up the others. Instead, jobs and steps run unless the selector says
 exactly `false`: a lost output builds. The jobs of a workflow share their steps
