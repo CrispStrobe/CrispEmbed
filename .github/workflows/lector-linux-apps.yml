@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-26.04  # Match Linux artifact 17884049982 (GLIBC_2.43).
     env:
       EMBED_SHA: fc3e467152e7d69ac827480e7731e3ecb1aa16dc
-      SORTER_SHA: 63ddf38c76b29086f64b1f3edcf6ce8941ee09f7
+      SORTER_SHA: 107bdec5f8d81b300fe8679459d5a5bbf808f548
       MATH_SHA: 8b2992dff9ea434793b0a9174db557021e582d29
       BUILD_RUN: '51875690554'
       CARGO_NET_RETRY: '8'
@@ -147,6 +147,8 @@ jobs:
           "$exe" --list | grep '::lector_page_live: test$'
           "$exe" lector_requires_a_matching_stage_and_never_uses_escalation | tee ../evidence/policy.txt
           grep -q '1 passed; 0 failed' ../evidence/policy.txt
+          "$exe" lector_reviews_are_exact | tee ../evidence/licenses.txt
+          grep -q '1 passed; 0 failed' ../evidence/licenses.txt
           cp "$exe" ../sorter-test
           echo "SORTER_TEST=$GITHUB_WORKSPACE/sorter-test" >> "$GITHUB_ENV"
           ldd ../sorter-test | tee ../evidence/sorter-ldd.txt
@@ -227,6 +229,17 @@ jobs:
                           raise RuntimeError(errors)
           assert len(seen) == len({row['alias'] for row in seen}) == 6
           PY
+      - name: Save reusable consumer builds on failed replay
+        if: failure() && env.SORTER_TEST != ''
+        run: |
+          tar -czf paired-tests.tar.gz sorter-test CrispMath/build/linux/x64/release/bundle
+          sha256sum paired-tests.tar.gz > evidence/tests.sha256
+      - uses: actions/upload-artifact@v4
+        if: failure() && env.SORTER_TEST != ''
+        with:
+          name: paired-linux-tests
+          path: paired-tests.tar.gz
+          retention-days: 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
