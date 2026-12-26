@@ -1,3 +1,18 @@
+## Lector download recovery in Dart hosts — 26 December 2026 UTC
+
+[CrispFolio's packaged test](https://github.com/CrispStrobe/CrispFolio/actions/runs/51882567835)
+reported a partial 2B Q8_0 download after curl reached 100%. A local Dart
+3.14.5 test isolate reproduced the lost child status with the native downloader
+and a small pinned fixture. With a local curl stand-in and no wget recovery,
+128 of 200 transfers installed before the fix and 200 of 200 after it.
+This measures subprocess handling only.
+
+On POSIX, a missing child status (ECHILD) now allows verification only for a
+pinned payload. A matching SHA-256 and successful rename are required. The
+[offline test](tests/test_model_download_info_lector.py) covers observed failure,
+partial and corrupt bytes and the unpinned override. The metadata test still
+reports 433 registry entries. Packaged model replay remains separate.
+
 ## Lector desktop page verification — 26 December 2026 UTC
 
 The [registry audit](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51868702000)
