@@ -5279,4 +5279,4 @@ impl Drop for CrispLightOnOcr {
 #[cfg(feature = "arabic")]
 mod arabic;
 #[cfg(feature = "arabic")]
-pub use arabic::{Arabic, ArabicOptions};
+pub use arabic::{Arabic, Arabic as CrispNLP, ArabicOptions, ArabicOptions as NlpOptions};

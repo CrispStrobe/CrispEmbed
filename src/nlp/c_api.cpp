@@ -15,15 +15,20 @@ static void set_error(char * error, size_t n, const char * message) {
 extern "C" crispembed_arabic * crispembed_arabic_init(const char * model, const char * manifest, const char * sha256,
                                                       const char * diacritizer, const char * encoder, const char * ner,
                                                       int threads, char * error, size_t n) {
+    return crispembed_nlp_init("ar", model, manifest, sha256, diacritizer, encoder, ner, threads, error, n);
+}
+extern "C" crispembed_arabic * crispembed_nlp_init(const char * language, const char * model, const char * manifest,
+                                                   const char * sha256, const char * diacritizer, const char * encoder,
+                                                   const char * ner, int threads, char * error, size_t n) {
     try {
         auto str = [](const char * v) { return v ? v : ""; };
         set_error(error, n, "");
-        return new crispembed_arabic(
-            { str(model), str(manifest), str(sha256), str(diacritizer), str(encoder), str(ner), threads });
+        return new crispembed_arabic({ str(model), str(manifest), str(sha256), str(diacritizer), str(encoder), str(ner),
+                                       threads, str(language) });
     } catch (const std::exception & e) {
         set_error(error, n, e.what());
     } catch (...) {
-        set_error(error, n, "Arabic initialization failed");
+        set_error(error, n, "NLP initialization failed");
     }
     return nullptr;
 }
@@ -39,7 +44,7 @@ extern "C" const char * crispembed_arabic_process(crispembed_arabic * ctx, const
     } catch (const std::exception & e) {
         set_error(error, n, e.what());
     } catch (...) {
-        set_error(error, n, "Arabic processing failed");
+        set_error(error, n, "NLP processing failed");
     }
     return nullptr;
 }

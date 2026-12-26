@@ -1319,6 +1319,11 @@ CRISPEMBED_API crispembed_arabic * crispembed_arabic_init(const char * model, co
                                                           const char * sha256, const char * diacritizer,
                                                           const char * encoder, const char * ner, int threads,
                                                           char * error, size_t capacity);
+// Same ownership and process/free functions. Language is ar, he, la, grc or fa.
+CRISPEMBED_API crispembed_arabic * crispembed_nlp_init(const char * language, const char * model, const char * manifest,
+                                                       const char * sha256, const char * diacritizer,
+                                                       const char * encoder, const char * ner, int threads,
+                                                       char * error, size_t capacity);
 // Borrowed UTF-8 JSON valid until the next process call or free. Null on failure.
 CRISPEMBED_API const char * crispembed_arabic_process(crispembed_arabic * ctx, const char * text, char * error,
                                                       size_t capacity);

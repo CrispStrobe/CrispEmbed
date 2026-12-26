@@ -20,7 +20,7 @@
 #include "inpaint_cli.h"
 #include "diacritize_cli.h"
 #ifdef CRISP_AR_FULL
-#include "nlp/arabic.h"
+#include "nlp/pipeline.h"
 #include <iostream>
 #endif
 #include "doc_split_cli.h"
@@ -270,6 +270,7 @@ static void print_usage(const char * prog) {
     inpaint_cli::print_help(stderr);
     doc_split_cli::print_help(stderr);
 #ifdef CRISP_AR_FULL
+    fprintf(stderr, "  --nlp LANG MODEL  Analyze ar, he, grc, la or fa as JSON (experimental)\n");
     fprintf(stderr, "  --arabic-nlp MODEL  Analyze Arabic text as JSON (experimental)\n");
 #endif
     diacritize_cli::print_help(stderr);
@@ -346,7 +347,7 @@ static int cli_main(int argc, char ** argv) {
     std::string detect_content_path;        // --detect-content FILE: report content bbox
     std::string ocr_pipeline_path;          // --ocr-pipeline FILE: full orchestrator
 #ifdef CRISP_AR_FULL
-    std::string arabic_model;
+    std::string arabic_model, nlp_language = "ar";
 #endif
     diacritize_cli::options diacritize;     // --diacritize MODEL
     doc_split_cli::options doc_split;       // --doc-split MODEL and its page inputs
@@ -576,7 +577,10 @@ static int cli_main(int argc, char ** argv) {
         }
         // MSVC caps nested blocks (C1061); the option chain is split in two.
 #ifdef CRISP_AR_FULL
-        if (!handled && strcmp(argv[i], "--arabic-nlp") == 0 && i + 1 < argc) {
+        if (!handled && (strcmp(argv[i], "--arabic-nlp") == 0 || strcmp(argv[i], "--nlp") == 0)) {
+            const bool generic = strcmp(argv[i], "--nlp") == 0;
+            if (!arabic_model.empty() || i + (generic ? 2 : 1) >= argc) return 1;
+            if (generic) nlp_language = argv[++i];
             arabic_model = argv[++i];
             continue;
         }
@@ -1377,19 +1381,20 @@ static int cli_main(int argc, char ** argv) {
 #ifdef CRISP_AR_FULL
     if (!arabic_model.empty()) {
         if (texts.empty() || !file_path.empty()) {
-            fprintf(stderr, "--arabic-nlp expects one or more text arguments\n");
+            fprintf(stderr, "NLP expects one or more text arguments\n");
             return 1;
         }
         try {
-            crisparabic::Options options;
+            crispnlp::Options options;
+            options.language = nlp_language;
             options.model = crispembed_mgr::resolve_model(arabic_model, true, accepted_license);
             if (options.model.empty()) return 1;
             options.threads = threads_set ? n_threads : 1;
-            crisparabic::Arabic pipeline(options);
+            crispnlp::Pipeline pipeline(options);
             for (const auto & text : texts) std::cout << pipeline.process(text).json() << std::endl;
             return 0;
         } catch (const std::exception & e) {
-            fprintf(stderr, "Arabic NLP: %s\n", e.what());
+            fprintf(stderr, "NLP: %s\n", e.what());
             return 1;
         }
     }

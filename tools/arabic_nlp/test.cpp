@@ -1,4 +1,5 @@
 #include "nlp/context.h"
+#include "crispembed.h"
 #include "core/json_value.h"
 #include <iostream>
 #include <stdexcept>
@@ -17,6 +18,21 @@ int main(int argc, char ** argv) {
     check(latin.tokens[0].norm == "Iuliae" && latin.tokens[1].norm == "Uoe");
     check(latin.tokens[2].segments == std::vector<std::string>({ "uirum", "que" }));
     check(latin.tokens[3].segments.empty() && latin.tokens[4].segments.empty());
+    char error[128] = {};
+    auto init = [&](const char * lang) {
+        return crispembed_nlp_init(lang, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 1, error, sizeof(error));
+    };
+    check(!init(nullptr) && error[0]);
+    check(!init("unknown") && error[0]);
+    for (auto lang : { "he", "ar", "fa", "la", "grc" }) {
+        auto ctx = init(lang);
+        check(ctx && !error[0]);
+        const char * doc = crispembed_arabic_process(ctx, "λόγος; τίς;", error, sizeof(error));
+        check(doc && !error[0]);
+        check(std::string(doc) == tokenize("λόγος; τίς;", lang).json());
+        check(!crispembed_arabic_process(ctx, nullptr, error, sizeof(error)) && error[0]);
+        crispembed_arabic_free(ctx);
+    }
     Arabic lite;
     Doc d = lite.process("  «أَيْنَ أحمد؟»\nفي القـاهرة ١٢٫٥٠. ");
     check(d.sentences.size() == 2 && d.tokens.size() == 9);

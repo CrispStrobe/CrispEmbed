@@ -23,6 +23,12 @@ fn message(buf: &[c_char; 1024]) -> String {
 
 impl Arabic {
     pub fn new(o: ArabicOptions<'_>, threads: i32) -> Result<Self, String> {
+        Self::for_language("ar", o, threads)
+    }
+
+    /// Initialize a local ar, he, la, grc or fa pipeline.
+    pub fn for_language(language: &str, o: ArabicOptions<'_>, threads: i32) -> Result<Self, String> {
+        let language = CString::new(language).map_err(|e| e.to_string())?;
         let p = [
             o.model,
             o.manifest,
@@ -37,7 +43,8 @@ impl Arabic {
         .map_err(|e| e.to_string())?;
         let mut err = [0; 1024];
         let ctx = unsafe {
-            sys::crispembed_arabic_init(
+            sys::crispembed_nlp_init(
+                language.as_ptr(),
                 p[0].as_ptr(),
                 p[1].as_ptr(),
                 p[2].as_ptr(),

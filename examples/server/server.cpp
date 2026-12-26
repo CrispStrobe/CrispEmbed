@@ -43,6 +43,7 @@
 #include <numeric>
 #include "core/json.h"
 #ifdef CRISP_AR_FULL
+#include "nlp/pipeline.h"
 #include "core/json_value.h"
 #endif
 #include "core/env_gate.h"
@@ -551,7 +552,7 @@ int main(int argc, char ** argv) {
     bool route_tables = false;
     bool route_formulas = false;
     std::string text_det_model_path;   // surya text detection model
-    std::string arabic_model_path;
+    std::string arabic_model_path, nlp_language = "ar";
     std::string ner_model_path;        // NER model (GLiNER)
     std::string lid_model_path;        // text LID model
     bool enable_ocr_orch = false;      // --ocr-pipeline: enable orchestrator endpoint
@@ -648,8 +649,12 @@ int main(int argc, char ** argv) {
         else if (strcmp(argv[i], "--text-det") == 0 && i + 1 < argc)
             text_det_model_path = argv[++i];
 #ifdef CRISP_AR_FULL
-        else if (strcmp(argv[i], "--arabic-nlp") == 0 && i + 1 < argc)
+        else if (strcmp(argv[i], "--arabic-nlp") == 0 || strcmp(argv[i], "--nlp") == 0) {
+            const bool generic = strcmp(argv[i], "--nlp") == 0;
+            if (!arabic_model_path.empty() || i + (generic ? 2 : 1) >= argc) return 1;
+            if (generic) nlp_language = argv[++i];
             arabic_model_path = argv[++i];
+        }
 #endif
         else if (strcmp(argv[i], "--ner") == 0 && i + 1 < argc)
             ner_model_path = argv[++i];
@@ -1960,16 +1965,17 @@ int main(int argc, char ** argv) {
 
     // NER (GLiNER)
 #ifdef CRISP_AR_FULL
-    std::unique_ptr<crispembed_arabic, decltype(&crispembed_arabic_free)> arabic(nullptr, crispembed_arabic_free);
-    std::mutex arabic_lock;
+    std::unique_ptr<crispnlp::Pipeline> nlp;
+    std::mutex nlp_lock;
     if (!arabic_model_path.empty()) {
-        auto path = crispembed_mgr::resolve_model(arabic_model_path, true);
-        if (path.empty()) return 1;
-        char error[512] = {};
-        arabic.reset(
-            crispembed_arabic_init(path.c_str(), nullptr, nullptr, nullptr, nullptr, nullptr, 1, error, sizeof(error)));
-        if (!arabic) {
-            fprintf(stderr, "Arabic NLP: %s\n", error);
+        crispnlp::Options opts;
+        opts.language = nlp_language;
+        opts.model = crispembed_mgr::resolve_model(arabic_model_path, true);
+        if (opts.model.empty()) return 1;
+        try {
+            nlp = std::make_unique<crispnlp::Pipeline>(opts);
+        } catch (const std::exception & e) {
+            fprintf(stderr, "NLP: %s\n", e.what());
             return 1;
         }
     }
@@ -3206,24 +3212,24 @@ int main(int argc, char ** argv) {
     });
 
 #ifdef CRISP_AR_FULL
-    if (arabic)
-        svr.Post("/arabic/analyze", [&](const httplib::Request & req, httplib::Response & res) {
+    if (nlp) {
+        auto analyze = [&](const httplib::Request & req, httplib::Response & res) {
             try {
                 const auto body = core_json_value::parse(req.body);
                 const auto * text = body.get("text");
                 if (text && text->kind == core_json_value::value::string_t && text->s.find('\0') == std::string::npos) {
-                    std::lock_guard<std::mutex> guard(arabic_lock);
-                    char error[512] = {};
-                    if (auto * json = crispembed_arabic_process(arabic.get(), text->s.c_str(), error, sizeof(error))) {
-                        res.set_content(json, "application/json");
-                        return;
-                    }
+                    std::lock_guard<std::mutex> guard(nlp_lock);
+                    res.set_content(nlp->process(text->s).json(), "application/json");
+                    return;
                 }
             } catch (const std::exception &) {
             }
             res.status = 400;
-            res.set_content(R"({"error":"invalid Arabic input"})", "application/json");
-        });
+            res.set_content(R"({"error":"invalid NLP input"})", "application/json");
+        };
+        svr.Post("/nlp/analyze", analyze);
+        if (nlp_language == "ar") svr.Post("/arabic/analyze", analyze);
+    }
 #endif
     // POST /ner/extract — zero-shot named entity recognition
     // Request:  {"text": "Barack Obama was born in Hawaii", "labels": ["person", "location"], "threshold": 0.5}
@@ -4888,7 +4894,8 @@ int main(int argc, char ** argv) {
         if (layout_ctx) js << ", \"layout\": true";
         if (text_det_ctx) js << ", \"text_detection\": true";
 #ifdef CRISP_AR_FULL
-        if (arabic) js << ", \"arabic_nlp\": true";
+        if (nlp) js << ", \"nlp_language\": \"" << nlp_language << "\"";
+        if (nlp && nlp_language == "ar") js << ", \"arabic_nlp\": true";
 #endif
         if (ner_ctx) js << ", \"ner\": true";
         if (pix2struct_ctx) js << ", \"pix2struct\": true";
@@ -4990,7 +4997,8 @@ int main(int argc, char ** argv) {
     fprintf(stderr, "  POST /table/parse     — {\"image\": \"table.png\"} → {\"html\": \"<table>...\"}\n");
     if (text_det_ctx) fprintf(stderr, "  POST /text/detect     — {\"image\": \"page.png\"}\n");
 #ifdef CRISP_AR_FULL
-    if (arabic) fprintf(stderr, "  POST /arabic/analyze  — Arabic document JSON\n");
+    if (nlp) fprintf(stderr, "  POST /nlp/analyze  — document JSON (%s)\n", nlp_language.c_str());
+    if (nlp && nlp_language == "ar") fprintf(stderr, "  POST /arabic/analyze  — Arabic document JSON\n");
 #endif
     if (ner_ctx) fprintf(stderr, "  POST /ner/extract     — {\"text\": \"...\", \"labels\": [\"person\", ...]}\n");
 #if SERVER_HAS_LID

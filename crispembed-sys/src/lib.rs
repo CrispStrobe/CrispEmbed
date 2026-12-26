@@ -2144,6 +2144,18 @@ extern "C" {
         error: *mut c_char,
         capacity: usize,
     ) -> *mut c_void;
+    pub fn crispembed_nlp_init(
+        language: *const c_char,
+        model: *const c_char,
+        manifest: *const c_char,
+        sha256: *const c_char,
+        diacritizer: *const c_char,
+        encoder: *const c_char,
+        ner: *const c_char,
+        threads: c_int,
+        error: *mut c_char,
+        capacity: usize,
+    ) -> *mut c_void;
     pub fn crispembed_arabic_process(
         ctx: *mut c_void,
         text: *const c_char,

@@ -14,7 +14,7 @@ from ._binding import (
     CrispRestormer, CrispScunet, CrispAdaIR, CrispInstructIR,
     CrispPix2Struct, CrispGraniteVision, CrispLightOnOCR, CrispSam2,
 )
-from ._arabic import CrispArabic
+from ._arabic import CrispArabic, CrispNLP
 from ._moedern_text import CrispMoEdern
 from ._mineru import CrispMinerU
 from ._oxr import CrispOXR
@@ -27,6 +27,7 @@ from ._diacritizer import CrispDiacritizer, MarkedLetter, MarkedText, MarkedWord
 
 __all__ = [
     "CrispArabic",
+    "CrispNLP",
     "CrispDiacritizer",
     "MarkedLetter",
     "MarkedText",
