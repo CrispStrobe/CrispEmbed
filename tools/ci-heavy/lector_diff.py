@@ -34,12 +34,23 @@ def capture(case):
     profile = runpy.run_path(str(PUB['EXPORT']))['lector_profile'](src, NAME, PIN['upstream'], PIN['revision'])
     dest = WORK / case
     dump = runpy.run_path(str(TOOLS / 'dump_qwen35_ocr_page_reference.py'))['dump_reference']
+    # A different hosted CPU changed even BF16 reference confidence. Establish an
+    # untouched step-1 control on this exact worker before expanding the taps.
+    control = WORK / (case + '-control')
+    plain = dump(src, OUT / (case + '.png'), control, prompt=profile['default_prompt'],
+                 lector_side=side, max_new_tokens=64, decode_probe_steps=(1,))
+    plain['reference_sha256'] = sha(control / 'official-delta.gguf')
+    write(OUT / (case + '-control.json'), plain)
+    shutil.copyfile(control / 'taps.json', OUT / (case + '-control-taps.json'))
+    shutil.rmtree(control)
     result = dump(src, OUT / (case + '.png'), dest, prompt=profile['default_prompt'],
                   lector_side=side, max_new_tokens=64, decode_probe_steps=(1, 6))
     for component in ('taps', 'top'):
         shutil.copyfile(dest / (component + '.json'), OUT / (case + '-' + component + '.json'))
     result['anchor_sha256'] = sha(dest / 'anchor.gguf')
     result['anchor_exact'] = result['anchor_sha256'] == ANCHORS[case]
+    result['same_worker_exact'] = result['anchor_sha256'] == plain['reference_sha256']
+    result['original_baseline_sha256'] = ANCHORS[case]
     (dest / 'anchor.gguf').unlink()
     result.update(upstream=PIN['upstream'], revision=PIN['revision'], source_sha256=PIN['source_sha256'],
                   reference_sha256=sha(dest / 'official-delta.gguf'))
@@ -47,8 +58,10 @@ def capture(case):
     print('BLUEPRINT', case, result['grid'], result['decoded'], result['stop'], result['captured_arrays'])
     if case == 'latin' and result['decoded'] != PUB['TEXT']:
         print('Original transcription differs from typeset target', flush=True)
+    if not result['same_worker_exact']:
+        raise ValueError('Step 6 instrumentation changed the same-worker original')
     if not result['anchor_exact']:
-        raise ValueError('Earlier reference bytes changed. Keep this control separate.')
+        print('FAIL cross-worker anchor', case, 'separate within-worker study only', flush=True)
     if not result['reached_eos'] or result['generated_ids'][-1] != 248046:
         raise ValueError('Reference did not reach expected EOS')
 
@@ -170,7 +183,7 @@ def main():
     base = published('f16')
     inventory = PUB['inventory'](base)
     q4 = None
-    for label in ('q8_0', 'q4_k', *TRIALS):
+    for label in ('f16', 'q8_0', 'q4_k', *TRIALS):
         try:
             if label in TRIALS:
                 path = ablate(label, base, q4)
@@ -197,7 +210,9 @@ def main():
     for row in results:
         if not row['final_pass']:
             print('OUTPUT DIFFERENCE', row['variant'], row['case'], row['free'], flush=True)
-    if errors or len(results) != (2 + len(TRIALS)) * len(CASES):
+    if any(not json.loads((OUT / (case + '.json')).read_text())['anchor_exact'] for case in CASES):
+        raise SystemExit('FAIL cross-worker anchor. Separate same-worker measurements only. See summary.json.')
+    if errors or len(results) != (3 + len(TRIALS)) * len(CASES):
         raise SystemExit('Incomplete measurements: ' + str(errors))
     if any(not r['final_pass'] for r in results):
         raise SystemExit('Measured output mismatch. See individual OUTPUT DIFFERENCE rows.')

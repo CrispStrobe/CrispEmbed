@@ -1,4 +1,4 @@
-name: Lector 2B step 6 differential controls
+name: Lector 2B paired worker and cross-worker controls
 on:
   push:
     branches: ['verify/lector-2b-step6-e798619f']
