@@ -11,6 +11,7 @@ hash is an error. --freeze writes that file. Sources are cloned into FOLDER
   hebrew-bible-{train,dev,test}   Leningrad Codex, qere read, no accents or meteg
   hebrew-mishnah-{train,dev,test} the edition after the Kaufmann manuscript, public domain
   hebrew-rashi, hebrew-yerushalmi commentary and Talmud, for tests only: no line of them is trained on
+  hebrew-rashi-{train,dev}, hebrew-yerushalmi-{train,dev}  the other books and tractates of these editions
   arabic-{news,wikinews,classical,quran}
   greek-{train,test}              Perseus (CC BY-SA 4.0); the test authors are not in train
   greek-dev                       small authors in Perseus that are not in greek-test
@@ -133,46 +134,59 @@ def hebrew(folder: Path):
     yield from rabbinic(folder)
 
 
+def pointed_runs(folder: Path, source: dict, panel: str) -> dict[str, list[str]]:
+    """The runs of three or more pointed words in each work of `panel`."""
+    works = {}
+    for name, md5 in source[panel]["md5"].items():
+        path = folder / "rabbinic" / f"{name.split('/')[-3]}.json"
+        sefaria(source["bucket"] + urllib.parse.quote(name), path, md5)
+        runs = []
+        for text in passages(json.loads(path.read_text(encoding="utf-8"))["text"]):
+            # Rashi quotes the Bible in bold, and the Talmud the Mishnah.
+            if panel.startswith("hebrew-yerushalmi") and re.match(r"\s*(<[^>]+>\s*)*משנה", text):
+                continue
+            text = re.sub(r"<b>.*?</b>|<sup.*?</sup>|<i class=.footnote.>.*?</i>|<small>.*?</small>", " ", text, flags=re.S)
+            text = re.sub(r"\([^)]*\)|\[[^\]]*\]|<[^>]+>|&\w+;", " ", text, flags=re.S)
+            for sentence in re.split(r"[.:?!;]\s", text):
+                run = []
+                for w in re.findall("[\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c7\u05d0-\u05ea\"'\u05f3\u05f4]+", nfd(sentence)):
+                    w = hebrew_word(w)
+                    # Abbreviations and words without points say nothing.
+                    if re.search("[\"'\u05f3\u05f4]", w) or not re.search("[\u05b0-\u05bc]", w) and len(w) > 1:
+                        runs.append(run)
+                        run = []
+                    elif re.search("[\u05d0-\u05ea]", w):
+                        run.append(w)
+                runs.append(run)
+        works[name] = [" ".join(r) for r in runs if len(r) > 2]
+    return works
+
+
 def rabbinic(folder: Path):
-    """About 6,000 words of each text, in runs of three or more pointed words."""
+    """About 6,000 words of each text to test, and to train on the other books
+    and tractates, but for the last fiftieth of each, which chooses the epoch."""
     source = json.loads(RABBINIC.read_text(encoding="utf-8"))
     for panel in ("hebrew-rashi", "hebrew-yerushalmi"):
-        runs = []
-        for name, md5 in source[panel]["md5"].items():
-            path = folder / "rabbinic" / f"{name.split('/')[-3]}.json"
-            sefaria(source["bucket"] + urllib.parse.quote(name), path, md5)
-            for text in passages(json.loads(path.read_text(encoding="utf-8"))["text"]):
-                # Rashi quotes the Bible in bold, and the Talmud the Mishnah.
-                if panel == "hebrew-yerushalmi" and re.match(r"\s*(<[^>]+>\s*)*משנה", text):
-                    continue
-                text = re.sub(r"<b>.*?</b>|<sup.*?</sup>|<i class=.footnote.>.*?</i>|<small>.*?</small>", " ", text, flags=re.S)
-                text = re.sub(r"\([^)]*\)|\[[^\]]*\]|<[^>]+>|&\w+;", " ", text, flags=re.S)
-                for sentence in re.split(r"[.:?!;]\s", text):
-                    run = []
-                    for w in re.findall("[\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c7\u05d0-\u05ea\"'\u05f3\u05f4]+", nfd(sentence)):
-                        w = hebrew_word(w)
-                        # Abbreviations and words without points say nothing.
-                        if re.search("[\"'\u05f3\u05f4]", w) or not re.search("[\u05b0-\u05bc]", w) and len(w) > 1:
-                            runs.append(run)
-                            run = []
-                        elif re.search("[\u05d0-\u05ea]", w):
-                            run.append(w)
-                    runs.append(run)
-        runs = [" ".join(r) for r in runs if len(r) > 2]
+        runs = [r for work in pointed_runs(folder, source, panel).values() for r in work]
         random.Random(1).shuffle(runs)
         lines, words = [], 0
         while words < 6000:
             lines.append(runs[len(lines)])
             words += len(lines[-1].split())
         yield panel, lines
+    for panel in ("hebrew-rashi", "hebrew-yerushalmi"):
+        works = list(pointed_runs(folder, source, f"{panel}-train").values())
+        yield f"{panel}-train", [r for w in works for r in w[: -(len(w) // 50)]]
+        yield f"{panel}-dev", [r for w in works for r in w[-(len(w) // 50) :]]
 
 
 def passages(text):
-    if isinstance(text, list):
-        for t in text:
-            yield from passages(t)
-    elif text:
+    """The passages of a work: a text, a list, or named parts."""
+    if isinstance(text, str):
         yield text
+    else:
+        for part in text.values() if isinstance(text, dict) else text:
+            yield from passages(part)
 
 
 def sefaria(url: str, path: Path, md5: str):
