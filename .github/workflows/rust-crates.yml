@@ -166,11 +166,9 @@ jobs:
         run: python3 tests/test_ci_selection.py -v
       - id: select
         uses: ./.github/actions/ci-select
-      - name: Checkout with submodules
+      - name: Fetch pinned submodules in the selected checkout
         if: steps.select.outputs.rust != 'false'
-        uses: actions/checkout@v4
-        with:
-          submodules: true
+        run: git submodule update --init --depth 1
 
       - uses: dtolnay/rust-toolchain@stable
         if: steps.select.outputs.rust != 'false'
