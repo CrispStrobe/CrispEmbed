@@ -1,3 +1,68 @@
+## CrispArabic v2
+
+The three v2 widths trained on 1,436,233 surface tokens. Development used 272,184 tokens and the held-out splits contained 256,256 tokens before the separate PADT evaluation. These datasets supply different labels. The counts below include punctuation and tokens with some missing labels.
+
+| Training source | Tokens |
+|---|---:|
+| abudawud | 51,867 |
+| bukhari | 47,814 |
+| iahlt | 768,373 |
+| ibnmajah | 60,953 |
+| logic | 7,261 |
+| malik | 47,587 |
+| muslim | 56,134 |
+| nasai | 58,737 |
+| philosophy | 4,667 |
+| quran | 64,628 |
+| tatoeba | 220,082 |
+| theology | 6,101 |
+| tirmidhi | 42,029 |
+
+### Held-out scores (%)
+
+The native decoder receives pretokenized sentences. MASAQ measures supported stem categories. IAHLT measures token micro-F1 over PER, LOC and ORG. PADT measures surface POS, unlabeled attachment and coarse labeled attachment. All 680 test sentences are used with ambiguous projections masked. Results on hadith and book passages measure agreement with the teacher, with no independent gold syntax for those domains.
+
+| GGUF | MASAQ POS | IAHLT F1 | PADT POS | PADT UAS | PADT LAS |
+|---|---:|---:|---:|---:|---:|
+| ar_core_sm-f32 | 31.65 | 8.30 | 37.18 | 6.81 | 3.07 |
+| ar_core_md-f32 | 31.79 | 8.37 | 36.12 | 7.66 | 3.51 |
+| ar_core_lg-f32 | 33.48 | 8.13 | 36.67 | 7.63 | 3.85 |
+| ar_v2_sm-f32 | 68.16 | 79.54 | 62.47 | 40.04 | 26.27 |
+| ar_v2_sm-f16 | 68.16 | 79.54 | 62.48 | 40.03 | 26.27 |
+| ar_v2_sm-q8_0 | 68.16 | 79.53 | 62.51 | 39.90 | 26.17 |
+| ar_v2_sm-q4_0 | 68.38 | 79.32 | 61.64 | 39.81 | 25.91 |
+| ar_v2_md-f32 | 71.24 | 80.38 | 67.43 | 39.42 | 27.70 |
+| ar_v2_md-f16 | 71.26 | 80.38 | 67.43 | 39.44 | 27.71 |
+| ar_v2_md-q8_0 | 71.21 | 80.34 | 67.47 | 39.46 | 27.70 |
+| ar_v2_md-q4_0 | 70.66 | 80.27 | 67.06 | 39.02 | 27.43 |
+| ar_v2_lg-f32 | 65.03 | 80.59 | 64.09 | 37.59 | 25.33 |
+| ar_v2_lg-f16 | 65.02 | 80.60 | 64.09 | 37.58 | 25.33 |
+| ar_v2_lg-q8_0 | 65.15 | 80.61 | 64.12 | 37.57 | 25.32 |
+| ar_v2_lg-q4_0 | 64.62 | 80.54 | 63.66 | 36.78 | 24.83 |
+
+For `سافر أحمد إلى القاهرة.` the medium Q8_0 runtime finds the person and place, but assigns X to أحمد and NOUN to القاهرة. Dependency accuracy remains limited even on newswire. The hadith and historical book scores should not be used as evidence of scholarly reliability.
+
+### Conversion fidelity
+
+Minimum output cosine across POS, relations, entities and arcs on a separate 36-sentence panel. Exact tokens require all four decoded decisions to match. Biases stay F32. Only the listed matrices receive explicit F16 overrides in the quantized variants.
+
+| GGUF | Bytes | Minimum cosine | Exact tokens | F16 overrides |
+|---|---:|---:|---:|---|
+| ar_v2_sm-f32 | 4,215,744 | 1.000000 | 171/171 | none |
+| ar_v2_sm-f16 | 2,108,416 | 1.000000 | 171/171 | none |
+| ar_v2_sm-q8_0 | 1,120,576 | 0.999796 | 171/171 | none |
+| ar_v2_sm-q4_0 | 599,616 | 0.974921 | 167/171 | mixer, arc |
+| ar_v2_md-f32 | 12,743,872 | 1.000000 | 171/171 | none |
+| ar_v2_md-f16 | 6,372,608 | 1.000000 | 171/171 | none |
+| ar_v2_md-q8_0 | 3,394,688 | 0.999824 | 171/171 | arc |
+| ar_v2_md-q4_0 | 1,837,376 | 0.991883 | 165/171 | mixer, labels |
+| ar_v2_lg-f32 | 25,781,824 | 1.000000 | 171/171 | none |
+| ar_v2_lg-f16 | 12,891,776 | 1.000000 | 171/171 | none |
+| ar_v2_lg-q8_0 | 6,849,536 | 0.999910 | 171/171 | none |
+| ar_v2_lg-q4_0 | 3,635,840 | 0.984755 | 169/171 | labels |
+
+[Data and protocol](docs/arabic-training.md) · [Native results](docs/validation/crisparabic/v2/metrics.json) · [Precision sweep](docs/validation/crisparabic/v2/precision.json)
+
 ## CrispArabic precision
 
 26 December 2026. Portable Linux x86-64 CPU, one thread, ggml

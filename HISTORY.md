@@ -1,3 +1,11 @@
+## CrispArabic v2 — 26 December 2026
+
+Added a sparse ggml encoder, a contextual projection and learned relative distances for dependency scoring. Trained three widths on [Arabic corpora](docs/arabic-training.md). Checked native outputs against PyTorch and measured [held-out scores](PERFORMANCE.md). The [model registry](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) adds 12 versioned files and retains the original v1 pins. No change to the public C ABI.
+
+On a hosted Linux CPU, all twelve v2 registry names passed a fresh download, SHA-256 verification and offline replay. The server accepted a valid request and rejected invalid input. A v1 F32 file still loaded. An initial incremental build reused a CLI object compiled with the previous C++ options layout and rejected the default language. Recompiling the callers and library together resolved it. Rebuild consumers of the C++ headers when updating. All 188 word-alignment checks passed.
+
+The [shared pipeline](docs/multilingual-corpora.md) adds Latin lookup and enclitics, Ancient Greek and Hebrew sentence boundaries, Persian lookup, and a local Knesset Hebrew pilot with a distinct model language. The Hebrew checkpoints are experimental and have no public alias.
+
 ## CrispArabic experimental pipeline — 26 December 2026
 
 The [native pipeline](docs/arabic-nlp.md) combines surface-preserving tokenization,

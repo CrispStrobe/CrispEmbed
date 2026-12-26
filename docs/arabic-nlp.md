@@ -2,7 +2,7 @@
 
 CrispArabic adds a C++17 Arabic document pipeline to CrispEmbed. The tokenizer runs without weights. Add local GGUF heads, Camel Morph, Ichkil, or a full CrispEmbed encoder independently. Python is only needed to train, download through the helper, or run the Python binding.
 
-**The three new taggers are experimental.** Each learned from the same 20 original examples. They exercise inference, entity extraction and parsing, and they make errors on ordinary unseen text. The 36-sentence precision panel measures conversion fidelity. It includes the training examples. For example, the small F32 model assigns NOUN to يكتب in يكتب الطفل رسالة إلى أمه. Review ambiguous readings before using them.
+Start with `ar-v2-md-q8_0` for corpus-trained POS, entity and dependency predictions. The [v2 models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) use a shared contextual layer and distance-sensitive head scoring. See [training data and limitations](arabic-training.md), [held-out scores](../PERFORMANCE.md) and [the other language candidates](multilingual-corpora.md). Check ambiguous analyses manually, especially for Classical Arabic. The original `ar-core-*` fixtures trained on 20 examples remain available for integration testing.
 
 ## Build and run
 
@@ -13,11 +13,11 @@ git submodule update --init ggml
 cmake -S . -B build-ar -DCRISPEMBED_ARABIC_NLP=ON -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
 cmake --build build-ar --target crisp-ar crispembed-cli crispembed-server crispembed-shared
 export CRISPEMBED_ARABIC_NLP=1
-build-ar/crispembed --arabic-nlp ar-core-sm-q8_0 'سافر أحمد إلى القاهرة.'
-build-ar/crispembed-server --arabic-nlp ar-core-sm-q8_0 --host 127.0.0.1 --port 8080
+build-ar/crispembed --arabic-nlp ar-v2-md-q8_0 'سافر أحمد إلى القاهرة.'
+build-ar/crispembed-server --arabic-nlp ar-v2-md-q8_0 --host 127.0.0.1 --port 8080
 ```
 
-The main CLI and server resolve all twelve [published models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/192061afe17e17893450e14dc17910299bd55737) by registry name. Substitute sm, md or lg and f32, f16, q8_0 or q4_k. Use `--offline` to require cached models. POST a JSON object such as `{"text":"سافر أحمد إلى القاهرة."}` to `/arabic/analyze`. The server serializes calls on its context. Check `arabic_nlp` in `/health`.
+The main CLI and server accept the new `ar-v2-{sm,md,lg}-{precision}` names listed in the [precision table](../PERFORMANCE.md) and all twelve [v1 fixtures](https://huggingface.co/cstr/CrispArabic-GGUF/tree/192061afe17e17893450e14dc17910299bd55737) by registry name. Q4_K applies only to the v1 series. Use `--offline` to require cached models. POST a JSON object such as `{"text":"سافر أحمد إلى القاهرة."}` to `/arabic/analyze`. The server serializes calls on its context. Check `arabic_nlp` in `/health`.
 
 For a smaller build with the same tagger, parser, Camel Morph and Ichkil, use
 
@@ -48,7 +48,7 @@ Add `--model FILE` for context scores. In the full build, `build-ar/tools/arabic
 
 int main() {
     crisparabic::Options options;
-    options.model = "ar_core_sm-q8_0.gguf";
+    options.model = "ar_v2_md-q8_0.gguf";
     crisparabic::Arabic pipeline(options);
     auto doc = pipeline.process("سافر أحمد إلى القاهرة.");
     for (const auto & token : doc)
@@ -70,7 +70,7 @@ The search key applies NFC, removes Arabic combining marks and tatweel, expands 
 
 The analyzer retains alternate string-valued morphology features. Ranking compares supplied marks, predicted POS and predicted vocalization, with database order breaking ties. This is a heuristic. The raw D3 pattern and segments come from the selected analysis. For وَبِكُتُبِهِمْ the noprob database yields كِتَاب, root ك.ت.ب, and four segments وَ, بِ, كُتُبِ, هِم. The diacritized document remains separate from the source.
 
-## Reproduce the precision check
+## Reproduce the v1 precision check
 
 Use Python with NumPy, PyTorch and gguf 0.17.1. The native reference run used PyTorch 2.14.1 CPU. The standalone build uses portable ggml with no architecture-specific CrispEmbed compile flags. Use one inference thread.
 
@@ -88,6 +88,8 @@ python3 tools/arabic_nlp/precision.py build-lite experiments experiments/variant
 For custom training data, pass `--data` in the [seed file format](../tools/arabic_nlp/seed.txt). The reference decoder and frozen panel are specific to the three supplied models. The [precision receipt](validation/crisparabic/precision.json) includes the plain and protected alternatives, actual tensor types, strict diagnostics, norms, differences and selected trial indices. The reference dumper reconstructs the PyTorch module from F32 weights. A separate export-time check compares the original training graph with native hidden states, labels and arcs. See [measurements](../PERFORMANCE.md#crisparabic-precision) for interpretation.
 
 ## Integration checks
+
+For the corpus-trained models, run `python3 tools/arabic_nlp/check_server.py build-ar --v2`. Training and quantization steps are in [the training guide](arabic-training.md).
 
 Run `python3 tools/arabic_nlp/check_server.py build-ar` on a networked test worker to verify registry downloads, offline reuse and the HTTP response. Run `python3 tools/arabic_nlp/check_bindings.py LIBRARY MODEL` with the checkout's Python package on PYTHONPATH. The companion Rust and Dart examples in that folder belong in the respective crate's examples directory and Dart package for execution. The Dart check used a standalone Dart SDK with the ffi package.
 

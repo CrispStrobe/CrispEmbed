@@ -311,6 +311,67 @@ static const char * passage_prefix(const char * model) {
 }
 
 static const ModelEntry k_registry[] = {
+    // Corpus-trained Arabic heads. See docs/arabic-training.md.
+    { "ar-v2-sm-f32", "ar_v2_sm-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_sm-f32.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f32)", "4.0 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-sm-f16", "ar_v2_sm-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_sm-f16.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f16)", "2.0 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-sm-q8_0", "ar_v2_sm-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_sm-q8_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q8_0)", "1.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-sm-q4_0", "ar_v2_sm-q4_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_sm-q4_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q4_0)", "586 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-md-f32", "ar_v2_md-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_md-f32.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f32)", "12.2 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-md-f16", "ar_v2_md-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_md-f16.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f16)", "6.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-md-q8_0", "ar_v2_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_md-q8_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q8_0)", "3.2 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-md-q4_0", "ar_v2_md-q4_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_md-q4_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q4_0)", "1.8 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-lg-f32", "ar_v2_lg-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_lg-f32.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f32)", "24.6 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-lg-f16", "ar_v2_lg-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_lg-f16.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f16)", "12.3 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-lg-q8_0", "ar_v2_lg-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_lg-q8_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q8_0)", "6.5 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-lg-q4_0", "ar_v2_lg-q4_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_lg-q4_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q4_0)", "3.5 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
     // Experimental Arabic NLP heads. See docs/arabic-nlp.md for accuracy limits.
     { "ar-core-sm-f32", "ar_core_sm-f32.gguf",
       "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"

@@ -1,0 +1,323 @@
+{
+  "splits": {
+    "dev": {
+      "abudawud": {
+        "entities": 15601,
+        "nonroot_heads": 15046,
+        "pos": 15600,
+        "relations": 15601,
+        "sentences": 555,
+        "tokens": 15601
+      },
+      "bukhari": {
+        "entities": 4922,
+        "nonroot_heads": 4734,
+        "pos": 4922,
+        "relations": 4922,
+        "sentences": 188,
+        "tokens": 4922
+      },
+      "iahlt": {
+        "entities": 167054,
+        "nonroot_heads": 0,
+        "pos": 0,
+        "relations": 0,
+        "sentences": 4831,
+        "tokens": 167054
+      },
+      "ibnmajah": {
+        "entities": 12346,
+        "nonroot_heads": 11983,
+        "pos": 12346,
+        "relations": 12346,
+        "sentences": 363,
+        "tokens": 12346
+      },
+      "logic": {
+        "entities": 806,
+        "nonroot_heads": 693,
+        "pos": 806,
+        "relations": 806,
+        "sentences": 113,
+        "tokens": 806
+      },
+      "malik": {
+        "entities": 9587,
+        "nonroot_heads": 9228,
+        "pos": 9586,
+        "relations": 9587,
+        "sentences": 359,
+        "tokens": 9587
+      },
+      "muslim": {
+        "entities": 8185,
+        "nonroot_heads": 7883,
+        "pos": 8185,
+        "relations": 8185,
+        "sentences": 302,
+        "tokens": 8185
+      },
+      "nasai": {
+        "entities": 14483,
+        "nonroot_heads": 14017,
+        "pos": 14483,
+        "relations": 14483,
+        "sentences": 466,
+        "tokens": 14483
+      },
+      "philosophy": {
+        "entities": 570,
+        "nonroot_heads": 487,
+        "pos": 570,
+        "relations": 570,
+        "sentences": 83,
+        "tokens": 570
+      },
+      "quran": {
+        "entities": 5475,
+        "nonroot_heads": 4989,
+        "pos": 4854,
+        "relations": 5475,
+        "sentences": 486,
+        "tokens": 5475
+      },
+      "tatoeba": {
+        "entities": 27106,
+        "nonroot_heads": 23170,
+        "pos": 27088,
+        "relations": 27106,
+        "sentences": 3936,
+        "tokens": 27106
+      },
+      "theology": {
+        "entities": 614,
+        "nonroot_heads": 532,
+        "pos": 614,
+        "relations": 614,
+        "sentences": 82,
+        "tokens": 614
+      },
+      "tirmidhi": {
+        "entities": 5435,
+        "nonroot_heads": 5184,
+        "pos": 5435,
+        "relations": 5435,
+        "sentences": 251,
+        "tokens": 5435
+      }
+    },
+    "test": {
+      "abudawud": {
+        "entities": 5468,
+        "nonroot_heads": 5255,
+        "pos": 5468,
+        "relations": 5468,
+        "sentences": 213,
+        "tokens": 5468
+      },
+      "bukhari": {
+        "entities": 12745,
+        "nonroot_heads": 12243,
+        "pos": 12744,
+        "relations": 12745,
+        "sentences": 502,
+        "tokens": 12745
+      },
+      "iahlt": {
+        "entities": 167517,
+        "nonroot_heads": 0,
+        "pos": 0,
+        "relations": 0,
+        "sentences": 4842,
+        "tokens": 167517
+      },
+      "ibnmajah": {
+        "entities": 9026,
+        "nonroot_heads": 8734,
+        "pos": 9026,
+        "relations": 9026,
+        "sentences": 292,
+        "tokens": 9026
+      },
+      "logic": {
+        "entities": 842,
+        "nonroot_heads": 728,
+        "pos": 842,
+        "relations": 842,
+        "sentences": 114,
+        "tokens": 842
+      },
+      "malik": {
+        "entities": 12311,
+        "nonroot_heads": 11875,
+        "pos": 12311,
+        "relations": 12311,
+        "sentences": 436,
+        "tokens": 12311
+      },
+      "muslim": {
+        "entities": 4080,
+        "nonroot_heads": 3922,
+        "pos": 4080,
+        "relations": 4080,
+        "sentences": 158,
+        "tokens": 4080
+      },
+      "nasai": {
+        "entities": 6355,
+        "nonroot_heads": 6155,
+        "pos": 6355,
+        "relations": 6355,
+        "sentences": 200,
+        "tokens": 6355
+      },
+      "philosophy": {
+        "entities": 568,
+        "nonroot_heads": 491,
+        "pos": 568,
+        "relations": 568,
+        "sentences": 77,
+        "tokens": 568
+      },
+      "quran": {
+        "entities": 6451,
+        "nonroot_heads": 5884,
+        "pos": 5797,
+        "relations": 6451,
+        "sentences": 567,
+        "tokens": 6451
+      },
+      "tatoeba": {
+        "entities": 27483,
+        "nonroot_heads": 23503,
+        "pos": 27472,
+        "relations": 27483,
+        "sentences": 3980,
+        "tokens": 27483
+      },
+      "theology": {
+        "entities": 679,
+        "nonroot_heads": 587,
+        "pos": 679,
+        "relations": 679,
+        "sentences": 92,
+        "tokens": 679
+      },
+      "tirmidhi": {
+        "entities": 2731,
+        "nonroot_heads": 2595,
+        "pos": 2730,
+        "relations": 2731,
+        "sentences": 136,
+        "tokens": 2731
+      }
+    },
+    "train": {
+      "abudawud": {
+        "entities": 51867,
+        "nonroot_heads": 50041,
+        "pos": 51864,
+        "relations": 51867,
+        "sentences": 1826,
+        "tokens": 51867
+      },
+      "bukhari": {
+        "entities": 47814,
+        "nonroot_heads": 45955,
+        "pos": 47813,
+        "relations": 47814,
+        "sentences": 1859,
+        "tokens": 47814
+      },
+      "iahlt": {
+        "entities": 768373,
+        "nonroot_heads": 0,
+        "pos": 0,
+        "relations": 0,
+        "sentences": 22508,
+        "tokens": 768373
+      },
+      "ibnmajah": {
+        "entities": 60953,
+        "nonroot_heads": 59024,
+        "pos": 60952,
+        "relations": 60953,
+        "sentences": 1929,
+        "tokens": 60953
+      },
+      "logic": {
+        "entities": 7261,
+        "nonroot_heads": 6258,
+        "pos": 7259,
+        "relations": 7261,
+        "sentences": 1003,
+        "tokens": 7261
+      },
+      "malik": {
+        "entities": 47587,
+        "nonroot_heads": 45827,
+        "pos": 47585,
+        "relations": 47587,
+        "sentences": 1760,
+        "tokens": 47587
+      },
+      "muslim": {
+        "entities": 56134,
+        "nonroot_heads": 54040,
+        "pos": 56133,
+        "relations": 56134,
+        "sentences": 2094,
+        "tokens": 56134
+      },
+      "nasai": {
+        "entities": 58737,
+        "nonroot_heads": 56863,
+        "pos": 58735,
+        "relations": 58737,
+        "sentences": 1874,
+        "tokens": 58737
+      },
+      "philosophy": {
+        "entities": 4667,
+        "nonroot_heads": 4008,
+        "pos": 4666,
+        "relations": 4667,
+        "sentences": 659,
+        "tokens": 4667
+      },
+      "quran": {
+        "entities": 64628,
+        "nonroot_heads": 59637,
+        "pos": 57660,
+        "relations": 64628,
+        "sentences": 4991,
+        "tokens": 64628
+      },
+      "tatoeba": {
+        "entities": 220082,
+        "nonroot_heads": 188216,
+        "pos": 219969,
+        "relations": 220082,
+        "sentences": 31866,
+        "tokens": 220082
+      },
+      "theology": {
+        "entities": 6101,
+        "nonroot_heads": 5312,
+        "pos": 6098,
+        "relations": 6101,
+        "sentences": 789,
+        "tokens": 6101
+      },
+      "tirmidhi": {
+        "entities": 42029,
+        "nonroot_heads": 40157,
+        "pos": 42027,
+        "relations": 42029,
+        "sentences": 1872,
+        "tokens": 42029
+      }
+    }
+  },
+  "train_dev_sha256": "523490f2e294359436dac2d7ffb49e1ef1a10986eecfdbacd05d0dd127220ed7"
+}

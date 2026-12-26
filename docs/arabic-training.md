@@ -21,7 +21,7 @@ Use the native decoder with supplied token boundaries for evaluation. Report MAS
 
 ## Reproduction on a hosted machine
 
-Use the standalone build in [the Arabic guide](arabic-nlp.md) with the pinned ggml submodule. The training scripts expect an empty working directory outside the checkout. Install PyTorch with CUDA, gguf 0.17.1, stanza 1.11.0, requests, Poppler and Tesseract with Arabic data. The measured environment used Tesseract 5.3.4 and Poppler 24.02.0. Keep downloaded data and intermediates private. Upstream exports can rotate. The scripts reject changed hashes, so retain snapshots for exact reruns.
+Use a CrispEmbed checkout with the v2 runtime, the training tools and the pinned ggml submodule. Set `checkout` to its absolute path. The training scripts expect an empty working directory outside the checkout. Install PyTorch with CUDA, gguf 0.17.1, stanza 1.11.0, requests, Poppler and Tesseract with Arabic data. The measured environment used Tesseract 5.3.4 and Poppler 24.02.0. Keep downloaded data and intermediates private. Upstream exports can rotate. The scripts reject changed hashes, so retain snapshots for exact reruns.
 
 ```sh
 export CRISPEMBED_ARABIC_NLP=1 OMP_NUM_THREADS=1
