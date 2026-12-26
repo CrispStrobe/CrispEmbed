@@ -13,7 +13,29 @@ The five ordinary workflows no longer start for changes that only touch Python t
 lane runs, or the Python of `tools/diacritics` and `tools/arabic_morph`. Of the last 150 merges to
 `main`, 15 started all five on a pull request and again on `main` although the selector then chose
 no lane. The 32 that build are selected as before; `tests/test_ci_selection.py` proves that no
-excluded file selects a lane.
+excluded file selects a lane. A pull request that is merged before its checks end left them in the
+queue although `main` starts the same ones: [cancel_merged_runs.py](tools/ci/cancel_merged_runs.py),
+run after the merge, cancels those (nine for the pull request of this change).
+
+## Lector stage comparison and mixed precision — 26 December 2026 UTC
+
+The [portable audit](docs/lector-precision.md) records 48 model/page
+comparisons and retains the earlier incomplete 4B attempt. F16 and Q8_0
+matched both original outputs per model. The long-ſ example exposed a
+blank-line difference in both published Q4_K variants. All variants had
+strict intermediate failures. The 4B diagnostic now uses a bounded
+projection on its isolated test branch. No runtime limit changed.
+
+Restoring full-attention projections to Q8_0 cost 140 MiB on 4B and
+recovered both readings. The 2B combination of tied embedding and full
+attention at Q8_0 recovered the graph output but missed one teacher-forced
+token. The paired 2B worker reproduced its own reference exactly. Across
+workers the reference digests changed. Keep these experimental recipes
+separate from published files and require independent scans before promotion.
+
+[CrispSorter #144](https://github.com/CrispStrobe/CrispSorter/pull/144)
+merged after [all 46 checks and workflow results settled](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51905972413)
+on `0a2cd6b66ad928c3c1115cb148cc5176a4543bef`. The presets remain opt-in.
 
 ## Word alignment of long texts without sentence marks — 26 December 2026
 

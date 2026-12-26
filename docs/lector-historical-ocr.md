@@ -5,6 +5,10 @@ Use the full shared library with the symbols from `src/qwen35_ocr.h` and
 `src/tesseract_lstm.h`. Set `LIB` to its path. The Python client uses Pillow.
 Conversion uses NumPy, gguf and huggingface_hub.
 
+For a first long-ſ test, use 4B Q8_0. Both published Q4_K profiles added
+a blank line on the synthetic two-line page. See the [precision measurements](lector-precision.md)
+for exact outputs, mixed recipes and remaining limits.
+
 ## Choose a unit of text
 
 | Material | First comparison | What to check against the scan |
