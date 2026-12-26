@@ -1,4 +1,5 @@
 #include "context.h"
+#include "pos.h"
 #include "core/py_str.h"
 #include "ggml-cpu.h"
 #include "gguf.h"
@@ -41,6 +42,7 @@ int best(const float * p, int n) {
 } // namespace
 
 struct Context::State {
+    std::unique_ptr<crispnlp::Tagger> pos;
     std::unique_ptr<ggml_context, decltype(&ggml_free)> weights{ nullptr, ggml_free };
     ggml_tensor *encoder, *labels, *arc, *bias;
     ggml_tensor *mixer = nullptr, *distance = nullptr;
@@ -56,15 +58,16 @@ struct Context::State {
             throw std::runtime_error("missing Arabic model architecture");
         const std::string arch = gguf_get_val_str(meta.get(), key);
         if (!supported_language(language)) throw std::invalid_argument("unsupported language");
-        if (arch == "crisp_nlp_v2") {
-            auto lang = gguf_find_key(meta.get(), "crisp_nlp_v2.language");
-            auto has = gguf_find_key(meta.get(), "crisp_nlp_v2.ner");
+        if (arch == "crisp_nlp_v2" || arch == "crisp_nlp_v3") {
+            auto lang = gguf_find_key(meta.get(), (arch + ".language").c_str());
+            auto has = gguf_find_key(meta.get(), (arch + ".ner").c_str());
             if (lang < 0 || gguf_get_kv_type(meta.get(), lang) != GGUF_TYPE_STRING ||
                 language != gguf_get_val_str(meta.get(), lang))
                 throw std::runtime_error("model language mismatch");
             if (has < 0 || gguf_get_kv_type(meta.get(), has) != GGUF_TYPE_BOOL)
                 throw std::runtime_error("missing entity supervision flag");
             ner = gguf_get_val_bool(meta.get(), has);
+            if (arch == "crisp_nlp_v3") pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw);
         } else if (language != "ar" || (arch != "crisp_ar_v1" && arch != "crisp_ar_v2")) {
             throw std::runtime_error("incompatible NLP architecture or language");
         }
@@ -79,7 +82,7 @@ struct Context::State {
             return t;
         };
         int h;
-        if (arch == "crisp_ar_v2" || arch == "crisp_nlp_v2") {
+        if (arch == "crisp_ar_v2" || arch == "crisp_nlp_v2" || arch == "crisp_nlp_v3") {
             encoder = matrix("encoder.weight", 0, buckets);
             if (encoder->ne[0] != 32 && encoder->ne[0] != 96 && encoder->ne[0] != 192)
                 throw std::runtime_error("invalid Arabic embedding width");
@@ -154,7 +157,12 @@ Scores Context::predict(const Doc & doc, Sentence s, int threads) const {
             if (!std::isfinite(f)) throw std::runtime_error("nonfinite Arabic score");
         return v;
     };
-    return { read(h), read(y), read(arcs) };
+    Scores result;
+    result.hidden = read(h);
+    result.labels = read(y);
+    result.arcs = read(arcs);
+    if (state->pos) state->pos->run(doc, s, result);
+    return result;
 }
 void Context::decode(Doc & d, Sentence s, const Scores & r, bool entities) const {
     const size_t n = s.end - s.begin;
@@ -165,7 +173,11 @@ void Context::decode(Doc & d, Sentence s, const Scores & r, bool entities) const
     for (size_t i = 0; i < n; ++i) {
         auto & t = d.tokens[s.begin + i];
         const float * y = r.labels.data() + i * outputs;
-        if (t.pos.empty()) t.pos = tags[best(y, 16)];
+        if (!r.segments.empty()) t.segments = r.segments.at(i);
+        if (!r.pos_tags.empty())
+            t.pos = r.pos_tags.at(i);
+        else if (t.pos.empty())
+            t.pos = tags[best(y, 16)];
         t.dep = relations[1 + best(y + 17, 11)];
         float margin = y[16] - *std::max_element(y + 17, y + 28);
         if (margin > high) {

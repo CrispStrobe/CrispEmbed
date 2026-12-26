@@ -1,4 +1,4 @@
-// Decode pretokenized sentences without tokenizer POS overrides or morphology.
+// Pretokenized evaluation by default. --spans runs the native tokenizer on raw lines.
 #include "nlp/context.h"
 #include <iostream>
 #include <sstream>
@@ -7,8 +7,10 @@
 using namespace crisparabic;
 
 int main(int argc, char ** argv) {
-    if (argc != 2 && argc != 3) return 2;
-    const std::string language = argc == 3 ? argv[2] : "ar";
+    bool logits = argc == 4 && std::string(argv[3]) == "--logits";
+    const bool spans = argc == 4 && std::string(argv[3]) == "--spans";
+    if (!logits && !spans && argc != 2 && argc != 3) return 2;
+    const std::string language = argc >= 3 ? argv[2] : "ar";
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
     size_t number = 0;
@@ -17,6 +19,13 @@ int main(int argc, char ** argv) {
         std::string line;
         while (std::getline(std::cin, line)) {
             ++number;
+            if (spans) {
+                Doc raw = tokenize(line, language);
+                for (auto s : raw.sentences) model.decode(raw, s, model.predict(raw, s, 1), false);
+                for (const auto & t : raw.tokens) std::cout << t.start << ':' << t.end << ':' << t.pos << ' ';
+                std::cout << '\n';
+                continue;
+            }
             Doc doc;
             doc.text = line;
             std::istringstream input(line);
@@ -31,7 +40,15 @@ int main(int argc, char ** argv) {
                 t.end = offset = t.start + word.size();
             }
             Sentence sentence{ 0, doc.tokens.size() };
-            model.decode(doc, sentence, model.predict(doc, sentence, 1), true);
+            auto scores = model.predict(doc, sentence, 1);
+            if (logits) {
+                if (scores.pos_logits.empty()) throw std::runtime_error("missing v3 logits");
+                std::cout.precision(9);
+                for (float x : scores.pos_logits) std::cout << x << ' ';
+                std::cout << '\n';
+                continue;
+            }
+            model.decode(doc, sentence, scores, true);
             auto it = doc.entities.begin();
             for (const auto & t : doc.tokens) {
                 if (t.start) std::cout << ' ';

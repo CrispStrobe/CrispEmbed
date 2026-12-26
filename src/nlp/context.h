@@ -2,7 +2,9 @@
 #include "arabic.h"
 namespace crisparabic {
 struct Scores {
-    std::vector<float> hidden, labels, arcs;
+    std::vector<float> hidden, labels, arcs, pos_logits;
+    std::vector<std::string> pos_tags;
+    std::vector<std::vector<std::string>> segments;
 };
 class Context {
     struct State;

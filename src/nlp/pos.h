@@ -1,0 +1,201 @@
+#pragma once
+#include "context.h"
+#include "split.h"
+#include "ggml-cpu.h"
+#include <unordered_map>
+#include <numeric>
+
+namespace crispnlp {
+// CPU inference for character and sentence LSTMs. Recurrent state is per call.
+class Tagger {
+    using Vec = std::vector<float>;
+    using Words = std::vector<std::string>;
+    using Index = std::unordered_map<std::string, size_t>;
+    bool compact;
+    Splitter splitter;
+    Words tags;
+    Index chars, words, pre;
+    std::unordered_map<char32_t, std::string> lower;
+    std::unordered_map<std::string, ggml_tensor *> tensors;
+
+    static Words strings(gguf_context * meta, const std::string & name) {
+        auto k = gguf_find_key(meta, ("pos." + name).c_str());
+        if (k < 0 || gguf_get_kv_type(meta, k) != GGUF_TYPE_ARRAY || gguf_get_arr_type(meta, k) != GGUF_TYPE_STRING ||
+            gguf_get_arr_n(meta, k) < 5 || gguf_get_arr_n(meta, k) > 1000000)
+            throw std::runtime_error("invalid POS vocabulary " + name);
+        Words out;
+        for (size_t i = 0; i < gguf_get_arr_n(meta, k); ++i) out.emplace_back(gguf_get_arr_str(meta, k, i));
+        return out;
+    }
+    static size_t id(const Index & v, const std::string & s) {
+        auto it = v.find(s);
+        return it == v.end() ? 1 : it->second;
+    }
+    static float sigmoid(float x) { return 1.f / (1.f + std::exp(-x)); }
+    static void append(Vec & a, const Vec & b) { a.insert(a.end(), b.begin(), b.end()); }
+    Vec row(const std::string & name, size_t i = 0) const {
+        auto * t = tensors.at(name);
+        if (i >= size_t(t->ne[1])) throw std::out_of_range(name);
+        auto * p = static_cast<const uint8_t *>(t->data) + i * t->nb[1];
+        if (t->type == GGML_TYPE_F32) {
+            auto * f = reinterpret_cast<const float *>(p);
+            return Vec(f, f + t->ne[0]);
+        }
+        Vec out(t->ne[0]);
+        ggml_get_type_traits(t->type)->to_float(p, out.data(), t->ne[0]);
+        return out;
+    }
+    Vec linear(const std::string & name, Vec x) const {
+        auto * w = tensors.at(name + ".weight");
+        auto b = tensors.find(name + ".bias");
+        Vec y = b == tensors.end() ? Vec(w->ne[1]) : row(b->first);
+        x.resize(w->ne[0]);
+        auto * traits = ggml_get_type_traits_cpu(w->type);
+        auto type = traits->vec_dot_type;
+        Vec scratch;
+        const void * input = x.data();
+        if (type != GGML_TYPE_F32) {
+            scratch.resize((ggml_row_size(type, w->ne[0]) + 3) / 4);
+            ggml_get_type_traits_cpu(type)->from_float(x.data(), scratch.data(), w->ne[0]);
+            input = scratch.data();
+        }
+        for (size_t i = 0; i < y.size(); ++i) {
+            float v;
+            traits->vec_dot(int(w->ne[0]), &v, 0, static_cast<const uint8_t *>(w->data) + i * w->nb[1], 0, input, 0, 1);
+            y[i] += v;
+        }
+        return y;
+    }
+    void step(const std::string & name, Vec x, Vec & h, Vec & c) const {
+        append(x, h);
+        auto g = linear(name, std::move(x));
+        const size_t n = h.size();
+        for (size_t i = 0; i < n; ++i) {
+            c[i] = sigmoid(g[i + n]) * c[i] + sigmoid(g[i]) * std::tanh(g[i + 2 * n]);
+            h[i] = sigmoid(g[i + 3 * n]) * std::tanh(c[i]);
+        }
+    }
+    Vec embed(const std::string & s) const {
+        auto h = row("chars.h"), c = row("chars.c"), attn = row("attn");
+        Vec pool(h.size());
+        std::string key;
+        auto units = py_str::from_utf8(s);
+        if (units.size() > 512) throw std::length_error("POS word exceeds 512 characters");
+        for (auto u : units) {
+            std::string letter;
+            py_str::append_utf8(letter, u);
+            auto it = lower.find(u);
+            key += it == lower.end() ? letter : it->second;
+            auto x = row("char.weight", id(chars, letter));
+            x.resize(compact ? 32 : 100);
+            step("chars", std::move(x), h, c);
+            float a = sigmoid(std::inner_product(h.begin(), h.end(), attn.begin(), 0.f));
+            for (size_t i = 0; i < h.size(); ++i) pool[i] += a * h[i];
+        }
+        auto x = row("word.weight", id(words, key));
+        if (!compact) {
+            x.resize(75);
+            append(x, row("pre.weight", id(pre, key)));
+            x.resize(200);
+        }
+        append(x, linear("trans", std::move(pool)));
+        return x;
+    }
+
+public:
+    Tagger(gguf_context * meta, ggml_context * raw)
+        : compact(gguf_find_key(meta, "pos.training_sha256") >= 0), splitter(meta, raw), tags(strings(meta, "upos")) {
+        if (tags.size() > 64) throw std::runtime_error("invalid POS classes");
+        for (auto & s : strings(meta, "lower")) {
+            auto u = py_str::from_utf8(s);
+            if (u.size() < 2) throw std::runtime_error("invalid lowercase map");
+            lower[u.front()] = py_str::to_utf8(u.substr(1));
+        }
+        auto check = [&](std::string name, int64_t width, int64_t rows = 0) {
+            auto * t = ggml_get_tensor(raw, ("pos." + name).c_str());
+            if (!t || t->ne[0] != (rows ? (width + 31) / 32 * 32 : width) || t->ne[1] != (rows ? rows : 1) ||
+                t->ne[2] != 1 || t->ne[3] != 1 ||
+                (t->type != GGML_TYPE_F32 &&
+                 (!rows || (t->type != GGML_TYPE_F16 && t->type != GGML_TYPE_Q8_0 && t->type != GGML_TYPE_Q4_0))))
+                throw std::runtime_error("invalid POS tensor " + name);
+            auto * traits = ggml_get_type_traits_cpu(t->type);
+            if (!traits || !traits->vec_dot ||
+                (traits->vec_dot_type != GGML_TYPE_F32 &&
+                 !ggml_get_type_traits_cpu(traits->vec_dot_type)->from_float) ||
+                (t->type != GGML_TYPE_F32 && !ggml_get_type_traits(t->type)->to_float))
+                throw std::runtime_error("unsupported ggml POS kernel");
+            tensors[name] = t;
+        };
+        auto vocab = [&](Index & idx, std::string name, int width) {
+            auto list = strings(meta, name);
+            check(name + ".weight", width, list.size());
+            for (size_t i = 0; i < list.size(); ++i) idx[list[i]] = i;
+        };
+        vocab(chars, "char", compact ? 32 : 100);
+        vocab(words, "word", compact ? 64 : 75);
+        if (!compact) vocab(pre, "pre", 125);
+        auto affine = [&](std::string name, int in, int out) {
+            check(name + ".weight", in, out);
+            check(name + ".bias", out);
+        };
+        auto cell = [&](std::string name, int in, int hidden) {
+            affine(name, in + hidden, hidden * 4);
+            check(name + ".h", hidden);
+            check(name + ".c", hidden);
+        };
+        const int ch = compact ? 96 : 400, width = compact ? 256 : 400;
+        cell("chars", compact ? 32 : 100, ch);
+        check("attn", ch);
+        check("trans.weight", ch, compact ? 128 : 125);
+        for (int i = 0; i < 2; ++i) {
+            auto l = std::to_string(i);
+            int in = i ? width : (compact ? 192 : 325);
+            cell("l" + l + "_0", in, width / 2);
+            cell("l" + l + "_1", in, width / 2);
+            affine("gate" + l, in, width);
+            affine("highway" + l, in, width);
+        }
+        affine("upos_hid", width, width);
+        affine("upos_clf", width, int(tags.size()));
+    }
+    void run(const crisparabic::Doc & doc, crisparabic::Sentence s, crisparabic::Scores & out) const {
+        Words surface, expanded;
+        std::vector<size_t> indices;
+        for (size_t i = s.begin; i < s.end; ++i) surface.push_back(doc.tokens[i].text);
+        splitter.expand(surface, expanded, indices, &out.segments);
+        std::vector<Vec> x;
+        std::unordered_map<std::string, size_t> cache;
+        for (auto & word : expanded) {
+            auto hit = cache.emplace(word, x.size());
+            x.push_back(hit.second ? embed(word) : x[hit.first->second]);
+        }
+        for (int layer = 0; layer < 2; ++layer) {
+            auto l = std::to_string(layer);
+            std::vector<Vec> y(x.size());
+            for (int reverse = 0; reverse < 2; ++reverse) {
+                auto name = "l" + l + "_" + std::to_string(reverse);
+                auto h = row(name + ".h"), c = row(name + ".c");
+                for (size_t t = 0; t < x.size(); ++t) {
+                    size_t i = reverse ? x.size() - 1 - t : t;
+                    step(name, x[i], h, c);
+                    append(y[i], h);
+                }
+            }
+            for (size_t i = 0; i < x.size(); ++i) {
+                auto g = linear("gate" + l, x[i]), r = linear("highway" + l, x[i]);
+                for (size_t j = 0; j < g.size(); ++j) y[i][j] += sigmoid(g[j]) * std::tanh(r[j]);
+            }
+            x.swap(y);
+        }
+        for (auto i : indices) {
+            auto h = linear("upos_hid", x.at(i));
+            for (float & v : h) v = std::max(v, 0.f);
+            auto scores = linear("upos_clf", std::move(h));
+            for (float v : scores)
+                if (!std::isfinite(v)) throw std::runtime_error("nonfinite POS score");
+            append(out.pos_logits, scores);
+            out.pos_tags.push_back(tags[std::max_element(scores.begin() + 4, scores.end()) - scores.begin()]);
+        }
+    }
+};
+} // namespace crispnlp

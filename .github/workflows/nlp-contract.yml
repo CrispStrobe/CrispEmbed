@@ -32,3 +32,4 @@ jobs:
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install gguf==0.17.1
           python tools/arabic_nlp/test_v2.py build
+          python tools/nlp/check_v3.py build

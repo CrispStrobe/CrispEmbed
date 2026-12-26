@@ -82,7 +82,7 @@ void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked) {
     t.root = attr(a, "root");
     if (t.root == "NTWS" || t.root == "UNK") t.root.clear();
     t.pattern = attr(a, "pattern");
-    auto seg = attr(a, "d3seg");
+    auto seg = t.segments.empty() ? attr(a, "d3seg") : std::string{};
     for (size_t i = 0; i < seg.size();) {
         auto j = seg.find('_', i);
         auto part = seg.substr(i, j - i);
