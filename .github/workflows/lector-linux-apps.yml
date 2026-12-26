@@ -1,0 +1,232 @@
+name: Lector Linux app qualification
+on:
+  push:
+    branches: ['verify/lector-apps-fc3e4671']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    if: github.repository == 'CrispStrobe/CrispEmbed'
+    timeout-minutes: 165
+    runs-on: ubuntu-24.04
+    env:
+      EMBED_SHA: fc3e467152e7d69ac827480e7731e3ecb1aa16dc
+      SORTER_SHA: 63ddf38c76b29086f64b1f3edcf6ce8941ee09f7
+      MATH_SHA: 8b2992dff9ea434793b0a9174db557021e582d29
+      BUILD_RUN: '51875690554'
+      CARGO_NET_RETRY: '8'
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '2'
+      RUST_MIN_STACK: '16777216'
+    steps:
+      - name: Require pinned PR heads and the successful Linux build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/CrispStrobe/CrispEmbed/pulls/356 --jq .head.sha)" = "$EMBED_SHA"
+          test "$(gh api repos/CrispStrobe/CrispSorter/pulls/144 --jq .head.sha)" = "$SORTER_SHA"
+          test "$(gh api repos/CrispStrobe/CrispMath/pulls/33 --jq .head.sha)" = "$MATH_SHA"
+          api="repos/CrispStrobe/CrispEmbed/actions/runs/$BUILD_RUN"
+          test "$(gh api "$api" --jq .head_sha)" = "$EMBED_SHA"
+          test "$(gh api "$api/jobs" --jq '.jobs[] | select(.name=="linux-x86_64") | .conclusion')" = success
+          gh api "$api/artifacts" --jq '.artifacts[] | select(.name=="linux-x86_64" and .expired==false)' > native.json
+          test "$(jq -r .workflow_run.head_sha native.json)" = "$EMBED_SHA"
+          id=$(jq -er .id native.json)
+          digest=$(jq -er '.digest | sub("^sha256:";"")' native.json)
+          gh api "repos/CrispStrobe/CrispEmbed/actions/artifacts/$id/zip" > runtime.zip
+          echo "$digest  runtime.zip" | sha256sum --check
+          mkdir evidence
+          cp native.json evidence/
+      - uses: actions/checkout@v4
+        with:
+          path: CrispEmbed
+          ref: ${{ env.EMBED_SHA }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/CrispSorter
+          ref: ${{ env.SORTER_SHA }}
+          path: CrispSorter
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/CrispMath
+          ref: ${{ env.MATH_SHA }}
+          path: CrispMath
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/CrispASR
+          ref: 0c9a4b6d828feffddc24e13e9140fac89c785214
+          path: CrispASR
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/crisp-docx
+          ref: ddf7830d8d92e6b59b10874d144a59f163a256e1
+          path: crisp-docx
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51859321073
+          pattern: lector-*-checks-51859321073
+          path: receipts
+      - name: Verify the two receipts, registry and runtime libraries
+        run: |
+          set -euo pipefail
+          unzip -q runtime.zip -d runtime
+          chmod +x runtime/bin/crispembed
+          LD_LIBRARY_PATH="$PWD/runtime/lib" ldd runtime/lib/libcrispembed.so | tee evidence/native-ldd.txt
+          if grep -q 'not found' evidence/native-ldd.txt; then exit 1; fi
+          echo "CRISPEMBED_SYS_LIB_DIR=$PWD/runtime/lib" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$PWD/runtime/lib" >> "$GITHUB_ENV"
+          sha256sum runtime/lib/*.so* runtime/bin/crispembed > evidence/runtime.sha256
+          cd CrispEmbed
+          python tests/test_lector_registry.py
+          python tools/register_lector.py ../receipts/*/verified.json
+          git diff --exit-code -- examples/cli/model_mgr.cpp examples/cli/model_hashes.h
+      - name: Prepare desktop toolchains
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ninja-build libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf protobuf-compiler libssl-dev
+          sudo mkdir -p /mnt/lector
+          sudo chown "$USER" /mnt/lector
+          df -h /mnt .
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.0'
+          channel: stable
+      - name: Build CrispMath with the matching plugin and packaged native library
+        working-directory: CrispMath
+        run: |
+          set -euo pipefail
+          mkdir -p .ci/CrispEmbed/flutter
+          cp -a ../CrispEmbed/flutter/crispembed .ci/CrispEmbed/flutter/
+          lib=.ci/CrispEmbed/flutter/crispembed/linux/lib
+          mkdir -p "$lib"
+          cp ../runtime/lib/*.so* "$lib/"
+          flutter config --enable-linux-desktop
+          flutter pub get
+          flutter build linux --release --no-pub
+          bundle=build/linux/x64/release/bundle/lib
+          for f in ../runtime/lib/*.so*; do cmp "$f" "$bundle/$(basename "$f")"; done
+          LD_LIBRARY_PATH="$PWD/$bundle" ldd "$bundle/libcrispembed.so" | tee ../evidence/math-ldd.txt
+          if grep -q 'not found' ../evidence/math-ldd.txt; then exit 1; fi
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compile the real CrispSorter test binary with the paired 0.17.22 ABI
+        working-directory: CrispSorter
+        run: |
+          set -euo pipefail
+          mkdir -p build src-tauri/bin
+          touch src-tauri/bin/.gitkeep
+          python - <<'PY'
+          from pathlib import Path
+          lock = Path("Cargo.lock")
+          src = lock.read_text()
+          for name in ("crispembed", "crispembed-sys"):
+              needle = f'name = "{name}"\nversion = "0.17.21"'
+              assert src.count(needle) == 1
+              src = src.replace(needle, needle.replace("0.17.21", "0.17.22"))
+          lock.write_text(src)
+          PY
+          git diff -- Cargo.lock > ../evidence/paired-lock.diff
+          cargo test --locked -p crispsorter --lib --features crispembed,pdf-render,doc-split --no-run --message-format=json-render-diagnostics > ../cargo.jsonl
+          exe=$(jq -r 'select(.reason=="compiler-artifact" and .target.name=="tauri_app_lib" and .profile.test and .executable!=null) | .executable' ../cargo.jsonl)
+          test -x "$exe"
+          "$exe" --list | grep '::lector_page_live: test$'
+          "$exe" lector_requires_a_matching_stage_and_never_uses_escalation | tee ../evidence/policy.txt
+          grep -q '1 passed; 0 failed' ../evidence/policy.txt
+          cp "$exe" ../sorter-test
+          echo "SORTER_TEST=$GITHUB_WORKSPACE/sorter-test" >> "$GITHUB_ENV"
+          ldd ../sorter-test | tee ../evidence/sorter-ldd.txt
+          grep -F "$CRISPEMBED_SYS_LIB_DIR/libcrispembed" ../evidence/sorter-ldd.txt
+          cargo clean --target-dir "$PWD/target"
+          df -h /mnt .
+      - name: Require exact text on all six models with one download per alias
+        run: |
+          python - <<'PY'
+          """Exercise the published ggufs once per variant through the compiled apps."""
+          import json
+          import os
+          from pathlib import Path
+          import runpy
+          import subprocess
+          import sys
+          import tempfile
+
+          root = Path.cwd()
+          ce = root / 'CrispEmbed'
+          math = root / 'CrispMath'
+          sorter = root / 'CrispSorter'
+          sys.path.insert(0, str(ce / 'tools'))
+          api = runpy.run_path(str(ce / 'tools/ci-heavy/lector_replay.py'))
+          reg = api['registry']
+          sha = reg.pub['sha']
+          native = root / 'runtime/lib'
+          cli = root / 'runtime/bin/crispembed'
+          bundle = math / 'build/linux/x64/release/bundle'
+          library = native / 'libcrispembed.so'
+          assert sha(library) == sha(bundle / 'lib/libcrispembed.so')
+          paths = sorted((root / 'receipts').glob('*/verified.json'))
+          reports = [json.loads(p.read_bytes()) for p in paths]
+          _, pins = reg.entries(reports, reg.hashes.fetch_tree)
+          names = reg.hashes.registry_sizes(reg.hashes.REGISTRY_CPP)
+          checked = json.loads((ce / 'tests/results/lector/replay.json').read_bytes())['checks']
+          seen = []
+          output = root / 'evidence'
+          output.mkdir(exist_ok=True)
+          result = dict(embed=os.environ['EMBED_SHA'], sorter=os.environ['SORTER_SHA'],
+                        math=os.environ['MATH_SHA'], library_sha256=sha(library),
+                        cli_sha256=sha(cli), checks=seen)
+          errors = []
+          for p, report in zip(paths, reports):
+              page = p.with_name('page.png')
+              assert sha(page) == report['fixture_sha256']
+              for item in sorted(report['files'].values(), key=lambda row: row['bytes']):
+                  alias = Path(item['filename']).stem
+                  url, = [u for u in pins if u.endswith('/' + item['filename'])]
+                  assert names[url][0] == alias
+                  print('Checking', alias, flush=True)
+                  with tempfile.TemporaryDirectory(dir='/mnt/lector') as tmp:
+                      cache = Path(tmp)
+                      env = dict(os.environ, CRISPEMBED_QWEN35_OCR='1', CRISPEMBED_LECTOR_OCR='1',
+                                 CRISPEMBED_QWEN35_QUANT='1', CRISPEMBED_CACHE_DIR=tmp, CRISPEMBED_OFFLINE='1',
+                                 CRISPSORTER_LECTOR_ALIAS=alias, CRISPSORTER_LECTOR_PAGE=str(page),
+                                 CRISPMATH_LECTOR_ALIAS=alias, CRISPMATH_LECTOR_PAGE=str(page),
+                                 CRISPMATH_OCR_MODEL=str(cache / item['filename']),
+                                 CRISPMATH_OCR_APP_EXECUTABLE=str(bundle / 'crisp_math'),
+                                 CRISPMATH_OCR_LIBRARY_SHA256=result['library_sha256'])
+                      row = api['replay'](cli, cache, page, alias, item, url)
+                      assert row in checked, row
+                      seen.append(row)
+                      for label, cwd, cmd, marker in [
+                              ('sorter',sorter,[os.environ['SORTER_TEST'], '::lector_page_live', '--ignored', '--nocapture'], '1 passed; 0 failed'),
+                              ('math',math,['flutter','test','--no-pub','--reporter','expanded','native_test/lector_page_test.dart'], 'All tests passed!')]:
+                          child = dict(env)
+                          if label == 'math':
+                              child['LD_LIBRARY_PATH'] = str(bundle / 'lib')
+                          run = subprocess.run(cmd, cwd=cwd, env=child, text=True, stdout=subprocess.PIPE,
+                                               stderr=subprocess.STDOUT, timeout=1800)
+                          print(label, alias, run.stdout[-1800:], flush=True)
+                          row[label] = run.returncode == 0 and marker in run.stdout
+                          if not row[label]:
+                              errors.append([alias, label])
+                      reg.pub['write'](output / 'consumer-replay.json', result)
+                      if errors:
+                          raise RuntimeError(errors)
+          assert len(seen) == len({row['alias'] for row in seen}) == 6
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lector-linux-consumers-${{ env.EMBED_SHA }}
+          path: evidence/
+          if-no-files-found: error
