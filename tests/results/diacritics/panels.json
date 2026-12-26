@@ -74,9 +74,29 @@
     "words": 6033,
     "sha256": "843a8b90aba069e0ad32f07f6d1d9a60a9df1f73b6ab9f62f4e5af7b22b13aea"
   },
+  "hebrew-rashi-dev": {
+    "passages": 135,
+    "words": 1413,
+    "sha256": "b448b46f28eaac9de46553fb0c59aa5cc689334fd5247d920afb0feeef48643a"
+  },
+  "hebrew-rashi-train": {
+    "passages": 6708,
+    "words": 68722,
+    "sha256": "197feba4a7c67bdb943271a6570d5854c459f0accf56102697982df11d78d276"
+  },
   "hebrew-yerushalmi": {
     "passages": 616,
     "words": 6007,
     "sha256": "3fd5b120bf102bc0db7505bd0e0418c22eed4b0b3ade8d51136ccf2850bc0370"
+  },
+  "hebrew-yerushalmi-dev": {
+    "passages": 1906,
+    "words": 11944,
+    "sha256": "687896563eac46d5c8450073fc12d4899e22bd4b5ab1a37f48a15bdc0b64db52"
+  },
+  "hebrew-yerushalmi-train": {
+    "passages": 94319,
+    "words": 582707,
+    "sha256": "34f4d527876dad547f1bb17d669c6df0c99f77045e70319ab23f404d74a119c7"
   }
 }

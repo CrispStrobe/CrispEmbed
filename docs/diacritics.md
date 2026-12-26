@@ -178,6 +178,35 @@ neither text is among them. The Kuzari of Project Ben-Yehuda may be, so it is no
 differ in what they point, above all in the Aramaic of the Talmud, so 100 % cannot be reached.
 [Receipt](../tests/results/diacritics/older-hebrew-rules-20261225.json).
 
+**Trained on more** (rabbinic-hebrew-points, not published yet). The same model went on for four
+epochs with Rashi on Exodus, Numbers and Deuteronomy and 37 other tractates of the Jerusalem
+Talmud. Nobody is named for the corrected points of Rashi on Numbers. Words right, Q8, which
+equals F32 to 0.01 points:
+
+| Alone | Rashi | Jerusalem Talmud | Mishnah | Bible |
+|---|---:|---:|---:|---:|
+| older-hebrew-points | 69.7 % | 56.9 % | **80.7 %** | **70.5 %** |
+| rabbinic-hebrew-points | 76.5 % | **76.8 %** | 79.9 % | 68.4 % |
+| Rules | **83.4 %** | 68.5 % | 79.2 % | |
+
+Talmud passages without repeated runs of three words: 57.5 → 70.6 %. The model is better than
+the rules on the Talmud only, and worse than before on the Bible and the Mishnah, so it does not
+replace the older one. It is good beside the rules: CrispFolio takes the installed texts first,
+then the model where its least certain letter has 0.8 or more, else the rules.
+
+| Installed texts | Fills in | Rashi | Jerusalem Talmud | without repeated runs | Mishnah |
+|---|---|---:|---:|---:|---:|
+| Bible, Mishnah | rules | 82.6 % | 68.5 % | 70.6 % | 86.6 % |
+| | model or rules | **83.7 %** | **74.8 %** | **74.5 %** | **87.3 %** |
+| and one tractate | rules | 82.9 % | 75.6 % | 72.4 % | 86.4 % |
+| | model or rules | **84.0 %** | **79.1 %** | **75.8 %** | **86.9 %** |
+| and all texts of the training | rules | 85.4 % | 81.9 % | 77.1 % | 85.3 % |
+| | model or rules | **85.6 %** | **82.4 %** | **78.0 %** | **85.5 %** |
+
+The limit comes from the dev panels, where 0.8 loses at most 0.1 points on Rashi and gains 0.6 to
+8.4 on the Talmud. The rules contain the Bible, so it is no test here.
+[Receipt](../tests/results/diacritics/rabbinic-hebrew-model-20261226.json).
+
 ### Greek as it is printed
 
 The scores above count a grave as an acute, as the model has no grave. The engine can add what
