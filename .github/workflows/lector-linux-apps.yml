@@ -5,6 +5,7 @@ on:
 permissions:
   contents: read
   actions: read
+  pull-requests: read
 jobs:
   qualify:
     if: github.repository == 'CrispStrobe/CrispEmbed'
@@ -28,8 +29,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(gh api repos/CrispStrobe/CrispEmbed/pulls/356 --jq .head.sha)" = "$EMBED_SHA"
-          test "$(gh api repos/CrispStrobe/CrispSorter/pulls/144 --jq .head.sha)" = "$SORTER_SHA"
-          test "$(gh api repos/CrispStrobe/CrispMath/pulls/33 --jq .head.sha)" = "$MATH_SHA"
+          test "$(curl --retry 3 -fsSL https://api.github.com/repos/CrispStrobe/CrispSorter/pulls/144 | jq -er .head.sha)" = "$SORTER_SHA"
+          test "$(curl --retry 3 -fsSL https://api.github.com/repos/CrispStrobe/CrispMath/pulls/33 | jq -er .head.sha)" = "$MATH_SHA"
           api="repos/CrispStrobe/CrispEmbed/actions/runs/$BUILD_RUN"
           test "$(gh api "$api" --jq .head_sha)" = "$EMBED_SHA"
           test "$(gh api "$api/jobs" --jq '.jobs[] | select(.name=="linux-x86_64") | .conclusion')" = success
@@ -37,6 +38,8 @@ jobs:
           test "$(jq -r .workflow_run.head_sha native.json)" = "$EMBED_SHA"
           id=$(jq -er .id native.json)
           digest=$(jq -er '.digest | sub("^sha256:";"")' native.json)
+          test "$id" = 17884049982
+          test "$digest" = 5d5dcb46383b947b989d1b952c0820dabc0c70dc0fa7ccb28018a5f3f4da752d
           gh api "repos/CrispStrobe/CrispEmbed/actions/artifacts/$id/zip" > runtime.zip
           echo "$digest  runtime.zip" | sha256sum --check
           mkdir evidence
