@@ -1,89 +1,29 @@
-name: Lector GGUF conversion and publication
+name: Verify published Lector registry
 on:
-  workflow_dispatch:
-    inputs:
-      publish:
-        type: boolean
-        default: false
-        description: Publish verified files to the two empty cstr model repositories
+  push:
+    branches: [verify/lector-registry-51859321073]
 permissions:
+  actions: read
   contents: read
 jobs:
-  lector:
-    if: github.repository == 'CrispStrobe/CrispEmbed'
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [lector-2b-v1, lector-4b-v2]
-    concurrency:
-      group: publish-${{ matrix.profile }}
-      cancel-in-progress: false
+  registry:
+    timeout-minutes: 45
     runs-on: ubuntu-24.04
-    timeout-minutes: 210
-    env:
-      PROFILE: ${{ matrix.profile }}
-      HF_HUB_DISABLE_XET: '1'
-      HF_HUB_DOWNLOAD_TIMEOUT: '180'
-      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
-      OMP_NUM_THREADS: '1'
-      OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
           persist-credentials: false
+      # This job runs on a fresh machine, separate from the conversion matrix.
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install converter and publication dependencies
-        run: |
-          python -m pip install numpy==2.2.6 gguf==0.19.0 huggingface-hub==1.33.0 pillow==11.3.0
-          sudo mkdir -p /mnt/lector
-          sudo chown "$USER" /mnt/lector
-          df -h /mnt
-          test -f /usr/share/common-licenses/Apache-2.0
-          test -f /usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf || sudo apt-get install -y fonts-dejavu-core
-      - name: Check contracts and compile native CPU tools
-        run: |
-          python tests/test_lector.py
-          python tests/test_lector_publish.py
-          python tests/test_lector_registry.py
-          python tests/test_cli_engine_names.py
-          python tests/test_ocr_max_tokens_surfaces.py
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DGGML_CUDA=OFF -DCRISPEMBED_BUILD_SHARED=ON
-          cmake --build build --parallel 3 --target crispembed-quantize crispembed-shared test-qwen35-medusa
-          build/test-qwen35-medusa
-      - name: Verify source digest and compare F16, Q8_0 and Q4_K
-        run: |
-          python tools/ci-heavy/lector_publish.py prepare "$PROFILE" /mnt/lector \
-            --quantizer "$(find build -type f -name crispembed-quantize -print -quit)" \
-            --library "$(find build -name libcrispembed.so -print -quit)"
-      - name: Publish to empty repositories and verify anonymous immutable readback
-        if: inputs.publish
-        env:
-          HF_TOKEN: ${{ secrets.HF_PUBLISH_TOKEN || secrets.HF_TOKEN }}
-        run: |
-          test -n "$HF_TOKEN" || { echo "::error::HF_PUBLISH_TOKEN is not configured"; exit 1; }
-          python tools/ci-heavy/lector_publish.py publish "$PROFILE" /mnt/lector
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ${{ matrix.profile }}-checks-${{ github.run_id }}
-          path: |
-            /mnt/lector/*.json
-            /mnt/lector/page.png
-          if-no-files-found: warn
-  registry:
-    needs: lector
-    if: inputs.publish
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      - name: Install the registry license audit dependency
+        run: python -m pip install huggingface-hub==1.33.0
       - uses: actions/download-artifact@v4
         with:
-          pattern: lector-*-checks-${{ github.run_id }}
+          github-token: ${{ github.token }}
+          run-id: 51859321073
+          pattern: lector-*-checks-51859321073
           path: receipts
       - name: Generate the registry diff only from immutable readbacks
         run: |
@@ -92,6 +32,8 @@ jobs:
           python tools/fetch_model_hashes.py --check-sizes
           python tests/check_registry_licenses.py
           git diff --check
+          git diff --exit-code -- examples/cli/model_mgr.cpp examples/cli/model_hashes.h
+          python tests/test_lector_registry.py
           git diff -- examples/cli/model_mgr.cpp examples/cli/model_hashes.h > lector-registry.patch
       - uses: actions/upload-artifact@v4
         with:
