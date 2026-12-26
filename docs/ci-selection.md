@@ -33,12 +33,14 @@ acceptance rules remain in those workflows.
 
 ## What runs
 
-A shared workflow-level `paths:` filter (identical in all five workflows, for
+A shared workflow-level `paths:` filter (the same in all five workflows, for
 push and PR) starts no run at all for pure documentation/evidence changes:
 Markdown, `docs/**`, `tests/results/**`, other workflow files, `tools/ci-heavy/**`,
 `tools/kaggle/**`, `tools/colab/**` and `models/**`, with the receipts,
 contracts, converters and harness copies the lanes consume re-included. A
 guard test checks every tracked file that the filter drops selects no lane.
+The two WASM workflows and Rust crates also start no run if only Python tests and tools
+changed, which is a quarter of all code changes.
 
 | Changes | Selected expensive work |
 | --- | --- |

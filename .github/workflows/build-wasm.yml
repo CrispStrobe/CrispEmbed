@@ -10,7 +10,8 @@ on:
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
     # tests/test_ci_selection.py proves every file excluded here selects no
-    # lane. Identical in all five ordinary workflows, for push and PR.
+    # lane. The same in all five ordinary workflows, apart from the Python lines
+    # at the end.
     paths:
       - '**'
       - '!**.md'
@@ -51,6 +52,14 @@ on:
       - '.github/workflows/build-wasm-embed.yml'
       - '.github/workflows/rust-crates.yml'
       - '.github/workflows/inpaint-cli.yml'
+      # This workflow neither runs nor packages Python tests and tools, apart from
+      # those that decide what is built.
+      - '!tests/**.py'
+      - '!tools/**.py'
+      - 'tests/test_ci_selection.py'
+      - 'tools/ci_selection.py'
+      - 'tools/ci_cpu_signature.py'
+      - 'tools/wasm_size_report.py'
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   pull_request:
@@ -60,7 +69,8 @@ on:
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
     # tests/test_ci_selection.py proves every file excluded here selects no
-    # lane. Identical in all five ordinary workflows, for push and PR.
+    # lane. The same in all five ordinary workflows, apart from the Python lines
+    # at the end.
     paths:
       - '**'
       - '!**.md'
@@ -101,6 +111,14 @@ on:
       - '.github/workflows/build-wasm-embed.yml'
       - '.github/workflows/rust-crates.yml'
       - '.github/workflows/inpaint-cli.yml'
+      # This workflow neither runs nor packages Python tests and tools, apart from
+      # those that decide what is built.
+      - '!tests/**.py'
+      - '!tools/**.py'
+      - 'tests/test_ci_selection.py'
+      - 'tools/ci_selection.py'
+      - 'tools/ci_cpu_signature.py'
+      - 'tools/wasm_size_report.py'
       # Re-included contract globs must not re-enable Markdown-only runs.
       - '!**.md'
   workflow_dispatch:

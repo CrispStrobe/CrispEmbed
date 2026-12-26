@@ -10,7 +10,8 @@ on:
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
     # tests/test_ci_selection.py proves every file excluded here selects no
-    # lane. Identical in all five ordinary workflows, for push and PR.
+    # lane. The same in all five ordinary workflows; those for WASM and Rust leave
+    # out Python tests and tools as well.
     paths:
       - '**'
       - '!**.md'
@@ -58,7 +59,8 @@ on:
     # Pure documentation/evidence changes start no run at all. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
     # tests/test_ci_selection.py proves every file excluded here selects no
-    # lane. Identical in all five ordinary workflows, for push and PR.
+    # lane. The same in all five ordinary workflows; those for WASM and Rust leave
+    # out Python tests and tools as well.
     paths:
       - '**'
       - '!**.md'
