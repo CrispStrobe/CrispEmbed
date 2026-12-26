@@ -2,7 +2,7 @@
 """Train vowel points for older Hebrew, and write a GGUF.
 
   python tools/diacritics/panels.py PANELS --only hebrew
-  python tools/diacritics/train/hebrew.py PANELS OUT.gguf [--texts bible,mishnah] [--epochs 30] [--width 384] [--minutes 60]
+  python tools/diacritics/train/hebrew.py PANELS OUT.gguf [--texts bible,mishnah] [--start OLD.gguf.pt] [--epochs 30] [--width 384] [--minutes 60]
 
 Reads hebrew-bible-train.txt and, to choose the epoch, hebrew-bible-dev.txt, or
 those of the other texts. It never opens a test panel. After every epoch the state is stored beside OUT;
@@ -129,7 +129,8 @@ def write(model: Tagger, labels, out: str, kind: str, source: Path, name: str = 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     arguments(p)
-    p.add_argument("--texts", default="bible", help="of bible and mishnah, with commas")
+    p.add_argument("--texts", default="bible", help="of bible, mishnah, rashi and yerushalmi, with commas")
+    p.add_argument("--start", type=Path, help="a .gguf.pt of this program to go on from, with its labels and width")
     p.add_argument("--epochs", type=int, default=30)
     p.add_argument("--dropout", type=float, default=0.3)
     a = p.parse_args()
@@ -138,9 +139,12 @@ def main() -> None:
     rng = random.Random(a.seed)
     texts = a.texts.split(",")
     sources = [a.panels / f"hebrew-{t}-train.txt" for t in texts]
-    train = Corpus(sources)
+    start = torch.load(a.start, weights_only=False) if a.start else None
+    train = Corpus(sources, start and start["labels"])
     dev = [Corpus([a.panels / f"hebrew-{t}-dev.txt"], train.labels) for t in texts]
     model = Tagger(len(ALPHABET), a.width, [len(x) for x in train.labels], a.dropout)
+    if start:
+        model.load_state_dict(start["model"])
     name = "Biblical Hebrew points" if texts == ["bible"] else "Older Hebrew points"
     each = sum(len(v[0]) for v in train.verses) // a.letters
 
