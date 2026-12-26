@@ -1,0 +1,187 @@
+{
+  "commit": "b43360346071927c0bf3024ea1edc9651dc7924c",
+  "source": "4481981456350ae9ae93bc3eb3740ce9024a4178",
+  "revision": "581c2ec364a32b1a98cd2e459a415a77734e10cf",
+  "rows": [
+    {
+      "name": "1820_84_0220",
+      "label": "q8_0",
+      "sha256": "5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f",
+      "target": "Frankfurt a. M. Die Mainzer Unterſuchungs⸗\nKommißion beſchäftigt ſich gegenwärtig mit der de⸗\nfinitiven Regulirung der verſchiedenen Angelegenhei⸗\nten, die ihr bisher übertragen waren, und mit der\nRückſendung der ihr übermachten Akten von den ver⸗",
+      "raw": "Kommiſion beſchäftigt ſich gegenwärtig mit der de-",
+      "stop": "eos",
+      "edits": 199,
+      "chars": 247,
+      "cer": 0.805668016194332,
+      "flat_edits": 199,
+      "long_s": [
+        5,
+        3
+      ],
+      "breaks": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "1829_73_0295",
+      "label": "q8_0",
+      "sha256": "5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f",
+      "target": "hauptſaͤchlichſten zu ſeyn: die allgemeine Handels⸗Stockung,\nder große Zufluß von fremden Ausgewanderten, und endlich\ndie außerordentlich große Zahl der Brandtwein⸗Laͤden. Was\ndie fremden Ankoͤmmlinge betrifft, ſo belief ſich deren Anzahl\nim vorigen Jahre auf beinahe 19,000, wovon ein bedeuten⸗",
+      "raw": "hauptſächlichſten zu ſeyn: die allgemeine Handels-Stockung, der große Zufluß von fremden Ausgewanderten, und endlich die außerordentlich große Zahl der Brandtwein-Läden. Was die außerordentlich große Zahl der Brandtwein-Läden. Was die fremden Anſömmlinge betrifft, ſo beließ ſich deren Anzahl im vorigen Jahre auf beinahe 19,000, wovon ein bedeuten-",
+      "stop": "eos",
+      "edits": 70,
+      "chars": 295,
+      "cer": 0.23728813559322035,
+      "flat_edits": 66,
+      "long_s": [
+        5,
+        6
+      ],
+      "breaks": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "1841_81_0181",
+      "label": "q8_0",
+      "sha256": "5587d439786a56a5a9469e982324734a6def904e0822215acacee20ee2241b2f",
+      "target": "gißt, daß dieſelben gewiſſermaßen in den Traktat vom 15. Juli\nmit einbegriffen ſind. Selbſt diejenigen, gegen welche Mehmed\nAli beſonders proteſtirt, laſſen ſich aus den Artikeln 2 und 6 der\nSeparat⸗Akte vom 15 Juli ableiten. Da man dies vergeſſen zu\nhaben ſcheint, ſo wollen wir jene beiden Artikel anfuͤhren:",
+      "raw": "gibt, daß dieſelben gewiſſermaßen in den Traktat vom 15. Juli mit eingebriſſen ſind. Selbſt diejenigen, gegen welche Mehmed Ali beſonders proteſtirt, laſſen ſich aus den Artikeln 2 und 6 der Separat-Akte vom 15 Juli ableiten. Da man dies vergesſſen zu",
+      "stop": "eos",
+      "edits": 70,
+      "chars": 310,
+      "cer": 0.22580645161290322,
+      "flat_edits": 67,
+      "long_s": [
+        14,
+        14
+      ],
+      "breaks": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "1820_84_0220",
+      "label": "q4_k",
+      "sha256": "a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69",
+      "target": "Frankfurt a. M. Die Mainzer Unterſuchungs⸗\nKommißion beſchäftigt ſich gegenwärtig mit der de⸗\nfinitiven Regulirung der verſchiedenen Angelegenhei⸗\nten, die ihr bisher übertragen waren, und mit der\nRückſendung der ihr übermachten Akten von den ver⸗",
+      "raw": "Kommiſion beſchäftigt ſich gegenwärtig mit der de-",
+      "stop": "eos",
+      "edits": 199,
+      "chars": 247,
+      "cer": 0.805668016194332,
+      "flat_edits": 199,
+      "long_s": [
+        5,
+        3
+      ],
+      "breaks": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "1829_73_0295",
+      "label": "q4_k",
+      "sha256": "a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69",
+      "target": "hauptſaͤchlichſten zu ſeyn: die allgemeine Handels⸗Stockung,\nder große Zufluß von fremden Ausgewanderten, und endlich\ndie außerordentlich große Zahl der Brandtwein⸗Laͤden. Was\ndie fremden Ankoͤmmlinge betrifft, ſo belief ſich deren Anzahl\nim vorigen Jahre auf beinahe 19,000, wovon ein bedeuten⸗",
+      "raw": "hauptsächlichsten zu ſeyn: die allgemeine Handels-Stockung, der große Zufluß von fremden Ausgewanderten, und endlich die auferordentlich große Zahl der Brandtwein-Läden. Was die auferordentlich große Zahl der Brandtwein-Läden. Was die fremden Anſömmlinge betrifft, ſo beließ ſich deren Anzahl im vorigen Jahre auf beinahe 19,000, wovon ein bedeuten-",
+      "stop": "eos",
+      "edits": 73,
+      "chars": 295,
+      "cer": 0.24745762711864408,
+      "flat_edits": 69,
+      "long_s": [
+        5,
+        4
+      ],
+      "breaks": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "1841_81_0181",
+      "label": "q4_k",
+      "sha256": "a7aa551887eb30a2e764c48b8aaa91c405f7ab4a069aa28add68d0a92d851c69",
+      "target": "gißt, daß dieſelben gewiſſermaßen in den Traktat vom 15. Juli\nmit einbegriffen ſind. Selbſt diejenigen, gegen welche Mehmed\nAli beſonders proteſtirt, laſſen ſich aus den Artikeln 2 und 6 der\nSeparat⸗Akte vom 15 Juli ableiten. Da man dies vergeſſen zu\nhaben ſcheint, ſo wollen wir jene beiden Artikel anfuͤhren:",
+      "raw": "gibt, daß dieſelben gewiſſermaßen in den Traktat vom 15. Juli mit eingebriſſen ſind. Selbſt diejenigen, gegen welche Mehmed Ali beſonders proteſtirt, laſſen ſich aus den Artikeln 2 und 6 der Separat-Akte vom 15 Juli ableiten. Da man dies vergesſſen zu",
+      "stop": "eos",
+      "edits": 70,
+      "chars": 310,
+      "cer": 0.22580645161290322,
+      "flat_edits": 67,
+      "long_s": [
+        14,
+        14
+      ],
+      "breaks": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "1820_84_0220",
+      "label": "attention-q8",
+      "sha256": "aa1a29936f6c6a12614848a6fb631d6ec53f097a698c1b5905e9dcd39ffa0174",
+      "target": "Frankfurt a. M. Die Mainzer Unterſuchungs⸗\nKommißion beſchäftigt ſich gegenwärtig mit der de⸗\nfinitiven Regulirung der verſchiedenen Angelegenhei⸗\nten, die ihr bisher übertragen waren, und mit der\nRückſendung der ihr übermachten Akten von den ver⸗",
+      "raw": "Kommiſion beſchäftigt ſich gegenwärtig mit der de-",
+      "stop": "eos",
+      "edits": 199,
+      "chars": 247,
+      "cer": 0.805668016194332,
+      "flat_edits": 199,
+      "long_s": [
+        5,
+        3
+      ],
+      "breaks": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "1829_73_0295",
+      "label": "attention-q8",
+      "sha256": "aa1a29936f6c6a12614848a6fb631d6ec53f097a698c1b5905e9dcd39ffa0174",
+      "target": "hauptſaͤchlichſten zu ſeyn: die allgemeine Handels⸗Stockung,\nder große Zufluß von fremden Ausgewanderten, und endlich\ndie außerordentlich große Zahl der Brandtwein⸗Laͤden. Was\ndie fremden Ankoͤmmlinge betrifft, ſo belief ſich deren Anzahl\nim vorigen Jahre auf beinahe 19,000, wovon ein bedeuten⸗",
+      "raw": "hauptſächlichſten zu ſeyn: die allgemeine Handels-Stockung, der große Zufluß von fremden Ausgewanderten, und endlich die auferordentlich große Zahl der Brandtwein-Läden. Was die auferordentlich große Zahl der Brandtwein-Läden. Was die fremden Anſömmlinge betrifft, ſo beließ ſich deren Anzahl im vorigen Jahre auf beinahe 19,000, wovon ein bedeuten-",
+      "stop": "eos",
+      "edits": 71,
+      "chars": 295,
+      "cer": 0.24067796610169492,
+      "flat_edits": 67,
+      "long_s": [
+        5,
+        6
+      ],
+      "breaks": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "1841_81_0181",
+      "label": "attention-q8",
+      "sha256": "aa1a29936f6c6a12614848a6fb631d6ec53f097a698c1b5905e9dcd39ffa0174",
+      "target": "gißt, daß dieſelben gewiſſermaßen in den Traktat vom 15. Juli\nmit einbegriffen ſind. Selbſt diejenigen, gegen welche Mehmed\nAli beſonders proteſtirt, laſſen ſich aus den Artikeln 2 und 6 der\nSeparat⸗Akte vom 15 Juli ableiten. Da man dies vergeſſen zu\nhaben ſcheint, ſo wollen wir jene beiden Artikel anfuͤhren:",
+      "raw": "gibt, daß dieſelben gewiſſermaßen in den Traktat vom 15. Juli mit eingebriſſen ſind. Selbſt diejenigen, gegen welche Mehmed Ali beſonders proteſtirt, laſſen ſich aus den Artikeln 2 und 6 der Separat-Akte vom 15 Juli ableiten. Da man dies vergesſſen zu",
+      "stop": "eos",
+      "edits": 70,
+      "chars": 310,
+      "cer": 0.22580645161290322,
+      "flat_edits": 67,
+      "long_s": [
+        14,
+        14
+      ],
+      "breaks": [
+        4,
+        0
+      ]
+    }
+  ]
+}
