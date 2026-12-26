@@ -1,0 +1,694 @@
+{
+  "what": "DIA-06: a third version of rabbinic-hebrew-points, also trained on editions of Metsudah Publications and more prose of Project Ben-Yehuda. Not published.",
+  "q8_0_sha256": "924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5",
+  "training": {
+    "minutes": 1000000000.0,
+    "width": 384,
+    "rate": 0.001,
+    "letters": 6144,
+    "seed": 1,
+    "texts": "bible,mishnah,rashi,yerushalmi,aggadah,legends,metsudah,prose",
+    "start": "start-v2.pt",
+    "epochs": 4,
+    "dropout": 0.3,
+    "train_sha256": {
+      "hebrew-bible-train.txt": "5e242a929fe53c47b770e1900bb893fae3d6b9953bdecb6ed3f712262d36f4d2",
+      "hebrew-mishnah-train.txt": "717328614d3029b73af120b46f1bce4f473409c74de6894926eb807c26ef46ed",
+      "hebrew-rashi-train.txt": "197feba4a7c67bdb943271a6570d5854c459f0accf56102697982df11d78d276",
+      "hebrew-yerushalmi-train.txt": "34f4d527876dad547f1bb17d669c6df0c99f77045e70319ab23f404d74a119c7",
+      "hebrew-aggadah-train.txt": "7c1fb66cc1a78703dd346f5003662ed70cfac5710dbbd640750c89afc427e1f4",
+      "hebrew-legends-train.txt": "1f51a20d0fe39d5e84dfc679a9c162f0dae3da02f9dec6df07ab23ad39a23679",
+      "hebrew-metsudah-train.txt": "40ade90b9cd8b8b9f165713a6e9014230290289010f0ed34ac4ddd406c478866",
+      "hebrew-prose-train.txt": "1f0ec25da005c6e7eb4cedad0f0fc358f26243d0c8cf1249769597b7c1a90c9f"
+    },
+    "gguf_sha256": "91071a80f6906e519602958588e8e40eb335cb9ba43350a9c87dd51e175b2062",
+    "best_dev_words_right": 77.52,
+    "epochs_run": [
+      {
+        "epoch": 1,
+        "loss": 0.245,
+        "dev_words_right": 76.75,
+        "bible": 75.11,
+        "mishnah": 82.09,
+        "rashi": 81.6,
+        "yerushalmi": 77.98,
+        "aggadah": 75.51,
+        "legends": 73.99,
+        "metsudah": 76.83,
+        "prose": 70.9
+      },
+      {
+        "epoch": 2,
+        "loss": 0.2289,
+        "dev_words_right": 77.29,
+        "bible": 75.51,
+        "mishnah": 82.37,
+        "rashi": 82.09,
+        "yerushalmi": 78.13,
+        "aggadah": 76.42,
+        "legends": 74.49,
+        "metsudah": 78.03,
+        "prose": 71.25
+      },
+      {
+        "epoch": 3,
+        "loss": 0.2113,
+        "dev_words_right": 77.36,
+        "bible": 75.58,
+        "mishnah": 82.04,
+        "rashi": 82.17,
+        "yerushalmi": 77.93,
+        "aggadah": 76.74,
+        "legends": 74.55,
+        "metsudah": 78.5,
+        "prose": 71.37
+      },
+      {
+        "epoch": 4,
+        "loss": 0.2025,
+        "dev_words_right": 77.52,
+        "bible": 75.76,
+        "mishnah": 82.11,
+        "rashi": 82.31,
+        "yerushalmi": 78.23,
+        "aggadah": 76.75,
+        "legends": 74.64,
+        "metsudah": 78.7,
+        "prose": 71.65
+      }
+    ]
+  },
+  "alone": {
+    "hebrew-rashi": {
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 6033,
+        "words_right": 79.55,
+        "words_right_without_endings": 80.52,
+        "marks_wrong": 8.26,
+        "lines_not_comparable": 0,
+        "seconds": 10.5
+      },
+      "version 3": {
+        "model_sha256": "924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5",
+        "words": 6033,
+        "words_right": 80.81,
+        "words_right_without_endings": 81.93,
+        "marks_wrong": 7.69,
+        "lines_not_comparable": 0,
+        "seconds": 10.2
+      }
+    },
+    "hebrew-yerushalmi": {
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 6007,
+        "words_right": 77.56,
+        "words_right_without_endings": 79.04,
+        "marks_wrong": 8.44,
+        "lines_not_comparable": 0,
+        "seconds": 9.4
+      },
+      "version 3": {
+        "model_sha256": "924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5",
+        "words": 6007,
+        "words_right": 78.38,
+        "words_right_without_endings": 79.81,
+        "marks_wrong": 8.2,
+        "lines_not_comparable": 0,
+        "seconds": 9.1
+      }
+    },
+    "hebrew-mishnah-test": {
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 14085,
+        "words_right": 81.36,
+        "words_right_without_endings": 82.52,
+        "marks_wrong": 7.14,
+        "lines_not_comparable": 0,
+        "seconds": 28.4
+      },
+      "version 3": {
+        "model_sha256": "924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5",
+        "words": 14085,
+        "words_right": 81.69,
+        "words_right_without_endings": 82.83,
+        "marks_wrong": 7.01,
+        "lines_not_comparable": 0,
+        "seconds": 28.0
+      }
+    },
+    "hebrew-bible-test": {
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 22779,
+        "words_right": 70.88,
+        "words_right_without_endings": 72.0,
+        "marks_wrong": 12.87,
+        "lines_not_comparable": 0,
+        "seconds": 34.5
+      },
+      "version 3": {
+        "model_sha256": "924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5",
+        "words": 22779,
+        "words_right": 71.96,
+        "words_right_without_endings": 73.1,
+        "marks_wrong": 12.13,
+        "lines_not_comparable": 0,
+        "seconds": 32.5
+      }
+    },
+    "hebrew-yerushalmi without runs of three words that occur in the training": {
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 1097,
+        "words_right": 70.46,
+        "words_right_without_endings": 73.02,
+        "marks_wrong": 10.9,
+        "lines_not_comparable": 0,
+        "seconds": 1.7
+      },
+      "version 3": {
+        "model_sha256": "924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5",
+        "words": 1097,
+        "words_right": 72.01,
+        "words_right_without_endings": 74.29,
+        "marks_wrong": 10.59,
+        "lines_not_comparable": 0,
+        "seconds": 1.7
+      }
+    },
+    "hebrew-rashi without runs of three words that occur in the training": {
+      "version 2": {
+        "model_sha256": "f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f",
+        "words": 2328,
+        "words_right": 76.93,
+        "words_right_without_endings": 78.05,
+        "marks_wrong": 9.24,
+        "lines_not_comparable": 0,
+        "seconds": 3.7
+      },
+      "version 3": {
+        "model_sha256": "924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5",
+        "words": 2328,
+        "words_right": 78.61,
+        "words_right_without_endings": 79.73,
+        "marks_wrong": 8.56,
+        "lines_not_comparable": 0,
+        "seconds": 3.6
+      }
+    }
+  },
+  "in_crispfolio": {
+    "what": "Words right on samples of six works that no version was trained on, after learning the Bible, the Mishnah and the texts named; texts, rules, model, both",
+    "samples": {
+      "words": [
+        {
+          "rashi": 2018,
+          "berakhot": 2914,
+          "kuzari": 741,
+          "orchot-t": 1176,
+          "ein-yaak": 2178,
+          "sippurei": 1513
+        },
+        {
+          "rashi": 1498,
+          "berakhot": 2015,
+          "kuzari": 908,
+          "orchot-t": 926,
+          "ein-yaak": 1617,
+          "sippurei": 1495
+        }
+      ],
+      "version 2": [
+        {
+          "-": {
+            "rashi": {
+              "texts": 77.3,
+              "rules": 81.0,
+              "model": 83.6,
+              "both": 83.1
+            },
+            "berakhot": {
+              "texts": 64.0,
+              "rules": 69.5,
+              "model": 82.0,
+              "both": 80.8
+            },
+            "kuzari": {
+              "texts": 64.3,
+              "rules": 83.9,
+              "model": 76.7,
+              "both": 83.5
+            },
+            "orchot-t": {
+              "texts": 77.4,
+              "rules": 89.4,
+              "model": 85.7,
+              "both": 89.2
+            },
+            "ein-yaak": {
+              "texts": 62.7,
+              "rules": 76.5,
+              "model": 73.5,
+              "both": 76.0
+            },
+            "sippurei": {
+              "texts": 70.7,
+              "rules": 81.9,
+              "model": 77.2,
+              "both": 82.6
+            }
+          },
+          "sefer-hachinukh": {
+            "rashi": {
+              "texts": 83.3,
+              "rules": 84.3,
+              "model": 85.1,
+              "both": 85.0
+            },
+            "berakhot": {
+              "texts": 67.6,
+              "rules": 70.0,
+              "model": 81.9,
+              "both": 80.8
+            },
+            "kuzari": {
+              "texts": 70.7,
+              "rules": 84.1,
+              "model": 78.1,
+              "both": 83.7
+            },
+            "orchot-t": {
+              "texts": 86.9,
+              "rules": 90.6,
+              "model": 89.2,
+              "both": 90.1
+            },
+            "ein-yaak": {
+              "texts": 73.4,
+              "rules": 78.7,
+              "model": 76.4,
+              "both": 77.1
+            },
+            "sippurei": {
+              "texts": 76.1,
+              "rules": 83.2,
+              "model": 80.5,
+              "both": 83.4
+            }
+          },
+          "sefer-hachinukh,or-hachaim": {
+            "rashi": {
+              "texts": 85.4,
+              "rules": 85.7,
+              "model": 85.4,
+              "both": 85.9
+            },
+            "berakhot": {
+              "texts": 69.5,
+              "rules": 70.9,
+              "model": 82.2,
+              "both": 80.9
+            },
+            "kuzari": {
+              "texts": 75.9,
+              "rules": 83.0,
+              "model": 79.8,
+              "both": 82.7
+            },
+            "orchot-t": {
+              "texts": 89.9,
+              "rules": 91.8,
+              "model": 90.9,
+              "both": 91.0
+            },
+            "ein-yaak": {
+              "texts": 78.2,
+              "rules": 80.5,
+              "model": 78.4,
+              "both": 78.0
+            },
+            "sippurei": {
+              "texts": 80.1,
+              "rules": 83.8,
+              "model": 82.0,
+              "both": 83.9
+            }
+          }
+        },
+        {
+          "-": {
+            "rashi": {
+              "texts": 76.2,
+              "rules": 81.2,
+              "model": 83.7,
+              "both": 84.1
+            },
+            "berakhot": {
+              "texts": 63.2,
+              "rules": 70.8,
+              "model": 80.8,
+              "both": 81.0
+            },
+            "kuzari": {
+              "texts": 66.1,
+              "rules": 82.4,
+              "model": 74.8,
+              "both": 83.0
+            },
+            "orchot-t": {
+              "texts": 76.1,
+              "rules": 89.1,
+              "model": 85.2,
+              "both": 88.8
+            },
+            "ein-yaak": {
+              "texts": 53.1,
+              "rules": 67.3,
+              "model": 67.8,
+              "both": 68.9
+            },
+            "sippurei": {
+              "texts": 75.1,
+              "rules": 84.9,
+              "model": 81.1,
+              "both": 84.7
+            }
+          },
+          "sefer-hachinukh": {
+            "rashi": {
+              "texts": 82.7,
+              "rules": 84.5,
+              "model": 86.8,
+              "both": 86.0
+            },
+            "berakhot": {
+              "texts": 66.8,
+              "rules": 71.3,
+              "model": 81.3,
+              "both": 80.9
+            },
+            "kuzari": {
+              "texts": 71.9,
+              "rules": 82.1,
+              "model": 76.9,
+              "both": 82.2
+            },
+            "orchot-t": {
+              "texts": 85.0,
+              "rules": 90.0,
+              "model": 88.8,
+              "both": 89.2
+            },
+            "ein-yaak": {
+              "texts": 66.6,
+              "rules": 68.7,
+              "model": 70.9,
+              "both": 69.9
+            },
+            "sippurei": {
+              "texts": 82.2,
+              "rules": 86.5,
+              "model": 84.2,
+              "both": 86.0
+            }
+          },
+          "sefer-hachinukh,or-hachaim": {
+            "rashi": {
+              "texts": 84.3,
+              "rules": 85.7,
+              "model": 86.9,
+              "both": 87.0
+            },
+            "berakhot": {
+              "texts": 68.8,
+              "rules": 71.5,
+              "model": 81.3,
+              "both": 80.6
+            },
+            "kuzari": {
+              "texts": 77.1,
+              "rules": 81.7,
+              "model": 79.2,
+              "both": 81.6
+            },
+            "orchot-t": {
+              "texts": 87.2,
+              "rules": 89.9,
+              "model": 89.3,
+              "both": 89.5
+            },
+            "ein-yaak": {
+              "texts": 71.2,
+              "rules": 69.9,
+              "model": 72.5,
+              "both": 70.3
+            },
+            "sippurei": {
+              "texts": 84.5,
+              "rules": 86.5,
+              "model": 85.6,
+              "both": 86.4
+            }
+          }
+        }
+      ],
+      "version 3": [
+        {
+          "-": {
+            "rashi": {
+              "texts": 77.3,
+              "rules": 81.0,
+              "model": 83.8,
+              "both": 83.6
+            },
+            "berakhot": {
+              "texts": 64.0,
+              "rules": 69.5,
+              "model": 83.5,
+              "both": 81.3
+            },
+            "kuzari": {
+              "texts": 64.3,
+              "rules": 83.9,
+              "model": 77.7,
+              "both": 83.9
+            },
+            "orchot-t": {
+              "texts": 77.4,
+              "rules": 89.4,
+              "model": 87.2,
+              "both": 89.4
+            },
+            "ein-yaak": {
+              "texts": 62.7,
+              "rules": 76.5,
+              "model": 74.6,
+              "both": 76.4
+            },
+            "sippurei": {
+              "texts": 70.7,
+              "rules": 81.9,
+              "model": 78.6,
+              "both": 82.9
+            }
+          },
+          "sefer-hachinukh": {
+            "rashi": {
+              "texts": 83.3,
+              "rules": 84.3,
+              "model": 85.4,
+              "both": 85.3
+            },
+            "berakhot": {
+              "texts": 67.6,
+              "rules": 70.0,
+              "model": 83.2,
+              "both": 81.3
+            },
+            "kuzari": {
+              "texts": 70.7,
+              "rules": 84.1,
+              "model": 79.0,
+              "both": 83.8
+            },
+            "orchot-t": {
+              "texts": 86.9,
+              "rules": 90.6,
+              "model": 89.6,
+              "both": 90.2
+            },
+            "ein-yaak": {
+              "texts": 73.4,
+              "rules": 78.7,
+              "model": 78.1,
+              "both": 77.8
+            },
+            "sippurei": {
+              "texts": 76.1,
+              "rules": 83.2,
+              "model": 81.6,
+              "both": 83.9
+            }
+          },
+          "sefer-hachinukh,or-hachaim": {
+            "rashi": {
+              "texts": 85.4,
+              "rules": 85.7,
+              "model": 86.1,
+              "both": 86.3
+            },
+            "berakhot": {
+              "texts": 69.5,
+              "rules": 70.9,
+              "model": 83.4,
+              "both": 81.5
+            },
+            "kuzari": {
+              "texts": 75.9,
+              "rules": 83.0,
+              "model": 79.8,
+              "both": 82.7
+            },
+            "orchot-t": {
+              "texts": 89.9,
+              "rules": 91.8,
+              "model": 90.9,
+              "both": 91.1
+            },
+            "ein-yaak": {
+              "texts": 78.2,
+              "rules": 80.5,
+              "model": 79.3,
+              "both": 78.7
+            },
+            "sippurei": {
+              "texts": 80.1,
+              "rules": 83.8,
+              "model": 82.5,
+              "both": 84.2
+            }
+          }
+        },
+        {
+          "-": {
+            "rashi": {
+              "texts": 76.2,
+              "rules": 81.2,
+              "model": 84.0,
+              "both": 84.5
+            },
+            "berakhot": {
+              "texts": 63.2,
+              "rules": 70.8,
+              "model": 81.8,
+              "both": 81.3
+            },
+            "kuzari": {
+              "texts": 66.1,
+              "rules": 82.4,
+              "model": 77.5,
+              "both": 83.2
+            },
+            "orchot-t": {
+              "texts": 76.1,
+              "rules": 89.1,
+              "model": 86.2,
+              "both": 89.0
+            },
+            "ein-yaak": {
+              "texts": 53.1,
+              "rules": 67.3,
+              "model": 69.3,
+              "both": 69.9
+            },
+            "sippurei": {
+              "texts": 75.1,
+              "rules": 84.9,
+              "model": 81.9,
+              "both": 85.1
+            }
+          },
+          "sefer-hachinukh": {
+            "rashi": {
+              "texts": 82.7,
+              "rules": 84.5,
+              "model": 86.7,
+              "both": 86.0
+            },
+            "berakhot": {
+              "texts": 66.8,
+              "rules": 71.3,
+              "model": 81.8,
+              "both": 81.2
+            },
+            "kuzari": {
+              "texts": 71.9,
+              "rules": 82.1,
+              "model": 78.4,
+              "both": 82.2
+            },
+            "orchot-t": {
+              "texts": 85.0,
+              "rules": 90.0,
+              "model": 88.8,
+              "both": 89.9
+            },
+            "ein-yaak": {
+              "texts": 66.6,
+              "rules": 68.7,
+              "model": 72.4,
+              "both": 70.8
+            },
+            "sippurei": {
+              "texts": 82.2,
+              "rules": 86.5,
+              "model": 85.0,
+              "both": 86.8
+            }
+          },
+          "sefer-hachinukh,or-hachaim": {
+            "rashi": {
+              "texts": 84.3,
+              "rules": 85.7,
+              "model": 86.8,
+              "both": 86.9
+            },
+            "berakhot": {
+              "texts": 68.8,
+              "rules": 71.5,
+              "model": 81.9,
+              "both": 80.9
+            },
+            "kuzari": {
+              "texts": 77.1,
+              "rules": 81.7,
+              "model": 80.1,
+              "both": 81.8
+            },
+            "orchot-t": {
+              "texts": 87.2,
+              "rules": 89.9,
+              "model": 89.7,
+              "both": 89.9
+            },
+            "ein-yaak": {
+              "texts": 71.2,
+              "rules": 69.9,
+              "model": 73.8,
+              "both": 71.3
+            },
+            "sippurei": {
+              "texts": 84.5,
+              "rules": 86.5,
+              "model": 86.7,
+              "both": 86.9
+            }
+          }
+        }
+      ]
+    }
+  }
+}

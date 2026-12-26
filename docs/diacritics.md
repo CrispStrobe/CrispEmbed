@@ -244,6 +244,33 @@ after Sefer HaChinukh as well:
 The rules hardly help beside it any more, and not on the Talmud.
 [Receipt](../tests/results/diacritics/rabbinic-hebrew-model-v2-20261226.json).
 
+**And on Metsudah's editions and more prose** (third version, not published yet). Four more epochs
+from the second version, with 382,774 more words (`panels.py --only later`): 199,171 from
+editions of Metsudah Publications, which Sefaria lists under CC BY (*Kav HaYashar*, Rashi on eight
+books of the Prophets and Writings, five prayer books), and 183,603 of prose, fables and reference
+works from Project Ben-Yehuda, by authors and translators who died by 1955. Left out are runs that
+share five words in a row with a text for tuning or test, and runs with a misprint: a shin
+without its dot, two vowels on one letter, or a vowel without a letter. Words right, Q8:
+
+| Alone | Rashi | without repeated runs | Jerusalem Talmud | without repeated runs | Mishnah | Bible |
+|---|---:|---:|---:|---:|---:|---:|
+| Second version | 79.6 % | 76.9 % | 77.6 % | 70.5 % | 81.4 % | 70.9 % |
+| Third version | **80.8 %** | **78.6 %** | **78.4 %** | **72.0 %** | **81.7 %** | **72.0 %** |
+
+"Without repeated runs" are passages with no three words in a row from any training text of the
+third version, 2,328 words of Rashi and 1,097 of the Talmud. In CrispFolio, the mean over two samples each of
+six works that neither version learnt from (18,999 words: Rashi on Leviticus, Berakhot of the Jerusalem Talmud, Kuzari,
+Orchot Tzadikim, Ein Yaakov and Sippurei Maasiyot):
+
+| Learnt from the Bible, the Mishnah and | Texts only | Rules | Second version | Third version | Rules and second | Rules and third |
+|---|---:|---:|---:|---:|---:|---:|
+| nothing else | 68.9 % | 79.8 % | 79.3 % | 80.5 % | 82.1 % | 82.5 % |
+| Sefer HaChinukh | 76.1 % | 81.2 % | 81.7 % | 82.5 % | 82.9 % | 83.3 % |
+| and Or HaChaim | 79.3 % | 81.7 % | 82.8 % | 83.4 % | 83.1 % | 83.5 % |
+
+Of these 72 comparisons with the second version, three are worse, by 0.1 points each, all on Rashi.
+[Receipt](../tests/results/diacritics/rabbinic-hebrew-model-v3-20261226.json).
+
 ### Greek as it is printed
 
 The scores above count a grave as an acute, as the model has no grave. The engine can add what
