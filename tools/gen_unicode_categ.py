@@ -198,12 +198,19 @@ struct range {
     uint8_t  cat;
 };
 
-// Sorted, disjoint, non-ASCII only. Gaps mean CAT_LO.
-static const range k_ranges[] = {
+// Sorted, disjoint, non-ASCII only. Gaps mean CAT_LO. The table (33 KB) sits in an
+// inline function so that the program holds it once: a namespace-level `static`
+// array is copied into every source file that uses it.
+inline const range * ranges(size_t & n) {
+    // clang-format off
+    static const range table[] = {
 """
 
-MID = """};
-static const size_t k_nranges = sizeof(k_ranges) / sizeof(k_ranges[0]);
+MID = """    };
+    // clang-format on
+    n = sizeof(table) / sizeof(table[0]);
+    return table;
+}
 
 // Non-ASCII P* ranges (punctuation proper, NO symbols). CAT_P above collapses
 // P* | S* because the BPE regex pre-tokenizers never branch on the difference;
@@ -216,23 +223,29 @@ struct cp_range {
     uint32_t hi;
 };
 
-static const cp_range k_punct_nonascii[] = {
+inline const cp_range * punct_ranges(size_t & n) {
+    // clang-format off
+    static const cp_range table[] = {
 """
 
-FOOTER = """};
-static const size_t k_npunct = sizeof(k_punct_nonascii) / sizeof(k_punct_nonascii[0]);
+FOOTER = """    };
+    // clang-format on
+    n = sizeof(table) / sizeof(table[0]);
+    return table;
+}
 
 // True iff cp is a non-ASCII P* codepoint (symbols S* excluded). ASCII is the
 // caller's business — HF's BERT splitter treats ALL ASCII punctuation and
 // symbols as punctuation, which is exactly `cp < 0x80 && category(cp) == CAT_P`.
 inline bool is_punct_nonascii(uint32_t cp) {
     if (cp < 0x80) return false;
-    size_t lo = 0, hi = k_npunct;
+    size_t lo = 0, hi = 0;
+    const cp_range * table = punct_ranges(hi);
     while (lo < hi) {
         const size_t mid = (lo + hi) / 2;
-        if (cp < k_punct_nonascii[mid].lo)
+        if (cp < table[mid].lo)
             hi = mid;
-        else if (cp > k_punct_nonascii[mid].hi)
+        else if (cp > table[mid].hi)
             lo = mid + 1;
         else
             return true;
@@ -250,15 +263,16 @@ inline uint8_t category(uint32_t cp) {
         if (cp < 0x20 || cp == 0x7F) return CAT_C;
         return CAT_P;
     }
-    size_t lo = 0, hi = k_nranges;
+    size_t lo = 0, hi = 0;
+    const range * table = ranges(hi);
     while (lo < hi) {
         const size_t mid = (lo + hi) / 2;
-        if (cp < k_ranges[mid].lo)
+        if (cp < table[mid].lo)
             hi = mid;
-        else if (cp > k_ranges[mid].hi)
+        else if (cp > table[mid].hi)
             lo = mid + 1;
         else
-            return k_ranges[mid].cat;
+            return table[mid].cat;
     }
     return CAT_LO; // unlisted == caseless letter
 }
@@ -298,6 +312,14 @@ inline uint32_t utf8_next(const char * s, size_t n, size_t & i) {
 } // namespace core_unicode"""
 
 
+def rows(cells, per_line, width):
+    """Table rows, several cells a line; clang-format leaves the tables alone."""
+    lines = (cells[i : i + per_line] for i in range(0, len(cells), per_line))
+    return "\n".join(
+        "    " + "".join(cell.ljust(width) for cell in line).rstrip() for line in lines
+    )
+
+
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "--python-printable-only":
         sys.stdout.write(
@@ -307,10 +329,8 @@ def main():
     rs = ranges()
     ps = punct_ranges()
     sys.stderr.write("ranges: %d, punct ranges: %d\n" % (len(rs), len(ps)))
-    body = "\n".join(
-        "    { 0x%04X, 0x%04X, %s }," % (lo, hi, NAMES[c]) for lo, hi, c in rs
-    )
-    pbody = "\n".join("    { 0x%04X, 0x%04X }," % (lo, hi) for lo, hi in ps)
+    body = rows(["{0x%04X, 0x%04X, %s}," % (lo, hi, NAMES[c]) for lo, hi, c in rs], 4, 28)
+    pbody = rows(["{0x%04X, 0x%04X}," % (lo, hi) for lo, hi in ps], 5, 20)
     sys.stdout.write(
         HEADER % unicodedata.unidata_version
         + body
