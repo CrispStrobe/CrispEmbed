@@ -284,6 +284,28 @@ def dump_reference(model_dir, image_path, output, max_new_tokens=64, anchor=None
     arrays["input.decoded_length"] = np.asarray([len(decoded.encode("utf-8"))], dtype=np.int32)
     if not arrays["input.decoded_utf8"].size:
         arrays["input.decoded_utf8"] = np.zeros(1, dtype=np.int32)
+    if lector_side:
+        index = {name: dict(shape=list(a.shape), dtype=str(a.dtype), sha256=hashlib.sha256(a.tobytes()).hexdigest())
+                 for name, a in arrays.items()}
+        (output / 'taps.json').write_text(json.dumps(index, indent=2))
+        top = []
+        for i in range(len(generated.scores)):
+            scores = arrays[f'generated.scores.{i}'].reshape(-1)
+            ids_top = np.argsort(-scores, kind='stable')[:5]
+            top.append(dict(ids=ids_top.tolist(), scores=scores[ids_top].tolist(),
+                            margin=float(scores[ids_top[0]]-scores[ids_top[1]])))
+        (output / 'top.json').write_text(json.dumps(top, indent=2))
+        previous = gguf.GGUFWriter(str(output / 'anchor.gguf'), 'qwen35_delta_reference')
+        for name, value in arrays.items():
+            if name.startswith('generated.probe.6.'):
+                continue
+            if name == 'diagnostic.decode_probe_steps':
+                value = value[:1]
+            previous.add_tensor(name, np.ascontiguousarray(value, dtype=np.float32))
+        previous.write_header_to_file()
+        previous.write_kv_data_to_file()
+        previous.write_tensors_to_file()
+        previous.close()
     writer = gguf.GGUFWriter(str(output / "official-delta.gguf"), "qwen35_delta_reference")
     for name, value in arrays.items():
         writer.add_tensor(name, np.ascontiguousarray(value, dtype=np.float32))

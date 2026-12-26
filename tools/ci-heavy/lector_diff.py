@@ -18,13 +18,13 @@ OUT = WORK / 'receipts'
 sha = PUB['sha']
 write = PUB['write']
 CASES = ('latin', 'long-s')
+ANCHORS = {"latin":"a3e1d9ab43807c088a0647fc236373d88aff67883c3d1ea23064ea08d9d1ab06","long-s":"b8cd19e3c55e8547e97374312f87dafcc5d53c5d421f721fec8dc44c37de5f6b"}
 TRIALS = {
-    'tied-q8': ['l.embed_tokens.weight=q8_0'],
-    'gates-f16': ['l.layers.*.linear_attn.in_proj_a.weight=f16',
-                  'l.layers.*.linear_attn.in_proj_b.weight=f16'],
-    'attention-q8': ['l.layers.*.self_attn.*_proj.weight=q8_0'],
-    'delta-qkv-q8': ['l.layers.*.linear_attn.in_proj_qkv.weight=q8_0'],
-    'vision-f16': ['v.*=f16'],
+    'tied-attention-q8': ['l.embed_tokens.weight=q8_0', 'l.layers.*.self_attn.*_proj.weight=q8_0'],
+    'down-q8': ['l.layers.*.mlp.down_proj.weight=q8_0'],
+    'delta-out-q8': ['l.layers.*.linear_attn.out_proj.weight=q8_0'],
+    'mlp-q8': ['l.layers.*.mlp.*_proj.weight=q8_0'],
+    'attention-down-q8': ['l.layers.*.self_attn.*_proj.weight=q8_0', 'l.layers.*.mlp.down_proj.weight=q8_0'],
 }
 
 
@@ -35,13 +35,20 @@ def capture(case):
     dest = WORK / case
     dump = runpy.run_path(str(TOOLS / 'dump_qwen35_ocr_page_reference.py'))['dump_reference']
     result = dump(src, OUT / (case + '.png'), dest, prompt=profile['default_prompt'],
-                  lector_side=side, max_new_tokens=64, decode_probe_steps=(1,))
+                  lector_side=side, max_new_tokens=64, decode_probe_steps=(1, 6))
+    for component in ('taps', 'top'):
+        shutil.copyfile(dest / (component + '.json'), OUT / (case + '-' + component + '.json'))
+    result['anchor_sha256'] = sha(dest / 'anchor.gguf')
+    result['anchor_exact'] = result['anchor_sha256'] == ANCHORS[case]
+    (dest / 'anchor.gguf').unlink()
     result.update(upstream=PIN['upstream'], revision=PIN['revision'], source_sha256=PIN['source_sha256'],
                   reference_sha256=sha(dest / 'official-delta.gguf'))
     write(OUT / (case + '.json'), result)
     print('BLUEPRINT', case, result['grid'], result['decoded'], result['stop'], result['captured_arrays'])
     if case == 'latin' and result['decoded'] != PUB['TEXT']:
         print('Original transcription differs from typeset target', flush=True)
+    if not result['anchor_exact']:
+        raise ValueError('Earlier reference bytes changed. Keep this control separate.')
     if not result['reached_eos'] or result['generated_ids'][-1] != 248046:
         raise ValueError('Reference did not reach expected EOS')
 
@@ -109,7 +116,7 @@ def ablate(label, base, q4):
 def test(path, label, case):
     logfile = OUT / (label + '-' + case + '.log')
     with logfile.open('w') as log:
-        code = subprocess.run(['bin/test-lector-diff', path, OUT / (case + '.png'),
+        code = subprocess.run(['/usr/bin/time', '-v', 'bin/test-lector-diff', path, OUT / (case + '.png'),
                                WORK / case / 'official-delta.gguf'], stdout=log, stderr=subprocess.STDOUT).returncode
     lines = logfile.read_text().splitlines()
     if code not in (0, 1, 3) or not any(s.startswith('RESULT ') for s in lines):
@@ -153,6 +160,8 @@ def test(path, label, case):
 
 
 def main():
+    if NAME != 'lector-2b-v1':
+        raise ValueError('2B only')
     write(OUT / 'pins.json', PIN)
     write(OUT / 'build.json', dict(commit=os.environ['GITHUB_SHA'], mode='portable', threads=4,
                                   quantizer=sha(Path('bin/crispembed-quantize')), test=sha(Path('bin/test-lector-diff'))))
@@ -161,7 +170,7 @@ def main():
     base = published('f16')
     inventory = PUB['inventory'](base)
     q4 = None
-    for label in ('f16', 'q8_0', 'q4_k', *TRIALS):
+    for label in ('q8_0', 'q4_k', *TRIALS):
         try:
             if label in TRIALS:
                 path = ablate(label, base, q4)
@@ -185,8 +194,13 @@ def main():
             errors.append(label)
             traceback.print_exc()
         write(OUT / 'summary.json', dict(results=results, errors=errors))
-    if errors or len(results) != (3 + len(TRIALS)) * len(CASES) or any(not r['final_pass'] for r in results):
-        raise SystemExit('Incomplete or failed output comparisons. See receipts.')
+    for row in results:
+        if not row['final_pass']:
+            print('OUTPUT DIFFERENCE', row['variant'], row['case'], row['free'], flush=True)
+    if errors or len(results) != (2 + len(TRIALS)) * len(CASES):
+        raise SystemExit('Incomplete measurements: ' + str(errors))
+    if any(not r['final_pass'] for r in results):
+        raise SystemExit('Measured output mismatch. See individual OUTPUT DIFFERENCE rows.')
     if any(r['status'] != 0 for r in results):
         raise SystemExit('Strict diagnostic failures retained. See separate precision assessment in summary.json.')
 
