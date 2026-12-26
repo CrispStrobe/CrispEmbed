@@ -26,7 +26,7 @@ jobs:
           BASE: 8d09815fe3b9c8b7e10ad479d9c42598193c545a
         run: |
           set -euo pipefail
-          echo 'ce39159afae4b196a9d3a8de05a2afcccbe2fdc906032e7160cf358c63e30085  tools/ci/wait_required_checks.py' | sha256sum -c -
+          echo '7881a376291f087a72e8dd49cc9870ed2771cd38c292dd892c0f7737f19425e8  tools/ci/wait_required_checks.py' | sha256sum -c -
           python3 tools/ci/wait_required_checks.py --repo "$REPO" --pr 144 --sha "$SHA" --settle 60 --timeout 2190 --interval 45
           gh api "repos/$REPO/branches/main" > "$RUNNER_TEMP/base.json"
           gh api "repos/$REPO/rules/branches/main" > "$RUNNER_TEMP/rules.json"
