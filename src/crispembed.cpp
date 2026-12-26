@@ -4081,7 +4081,7 @@ extern "C" int crispembed_word_align(crispembed_context * ctx, const char * cons
             // of a few words, and align overlapping windows along it. Words near the
             // edge of a window have their partners in it, so nothing has to be cut.
             const auto align_along = [&](int s0, int s_end, int t0, int t_end) {
-                constexpr int piece = 4, margin = 10;
+                static constexpr int piece = 4, margin = 10; // static for MSVC, which does not see them in lambdas
                 const auto pieces = [](int first, int last) {
                     std::vector<int> out;
                     for (int w = first; w < last; w += piece) out.push_back(w);
