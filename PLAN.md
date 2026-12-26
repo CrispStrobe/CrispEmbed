@@ -446,9 +446,9 @@ A job waited 60 to 110 minutes for a machine and then ran for 0 to 5. The two WA
 workflows and Rust crates now have one job each ([guide](docs/ci-selection.md)), 3
 instead of 10 for a change of the library, and none of them waits for another. Next:
 
-- Build and inpainting no longer end with a job that only sums up the others. The
-  selector is still one wait before the builds. Let the Linux build select, too, and
-  start the other systems from it.
+- Build and inpainting have no job before the builds and none after them any more. A
+  pull request waits once for Linux and Windows instead of two or three times in a
+  row. macOS and mobile still wait after Linux; look at the times after some days.
 - Lint (documented variables), Secret scan, Model-free controls and Model download
   metadata are jobs of seconds on Linux. Run them as steps of one job, each reported.
 - A push to `main` repeats what the pull request ran on the same tree. Let the selector
