@@ -1,3 +1,26 @@
+## Lector consumer checks and precision audit — 26 December 2026 UTC
+
+[CrispFolio #31](https://github.com/CrispStrobe/CrispFolio/pull/31) pins
+[CrispEmbed #360](https://github.com/CrispStrobe/CrispEmbed/commit/3ab2ee0e7564c458fb1b38dcf171792e8b579608).
+The [Linux package](https://github.com/CrispStrobe/CrispFolio/actions/runs/51894255939)
+ran all six aliases from fresh caches and again offline. All 12 reads returned
+“In principio erat Verbum.” without a retry loop.
+
+The paired Linux development builds use matching bindings and libraries from
+`fc3e467152e7d69ac827480e7731e3ecb1aa16dc`, the tested tree of #356.
+[CrispSorter's Rust stage](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51888604333)
+and [CrispCalc's provider](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51894969555)
+each read all six files correctly on the same synthetic page. Shipping locks
+and experimental gates remain in place. See [CrispSorter #144](https://github.com/CrispStrobe/CrispSorter/pull/144)
+and [CrispMath #33](https://github.com/CrispStrobe/CrispMath/pull/33).
+
+The registry receipts establish file integrity and the app checks establish
+the tested download and inference paths. Neither measures layer parity or
+historical recognition accuracy. The [separate comparison](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51904515258)
+at `e798619f3964ffec28f1f5d9e7d57cee27cd896c` uses ggml
+`1954f130d2ba20a40cd026b321edb61603b67906` and two small synthetic pages.
+Its scope is numerical diagnosis. No recipe, release or Hub file changes here.
+
 ## Lector download recovery in Dart hosts — 26 December 2026 UTC
 
 [CrispFolio's packaged test](https://github.com/CrispStrobe/CrispFolio/actions/runs/51882567835)
