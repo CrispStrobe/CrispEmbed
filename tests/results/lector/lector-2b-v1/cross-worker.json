@@ -1,0 +1,2631 @@
+{
+  "run": 51910768285,
+  "artifact": 17897871413,
+  "artifact_sha256": "c30e0b24dc7cb31c14af4527412e5943aba3092c42d6400b53d08758b19b0626",
+  "status": "failed cross-worker anchor",
+  "prior": "a3e1d9ab43807c088a0647fc236373d88aff67883c3d1ea23064ea08d9d1ab06",
+  "reference": {
+    "transformers": "5.5.4",
+    "tokenizers": "0.22.2",
+    "torch": "2.10.0+cpu",
+    "dtype": "bfloat16",
+    "attention": "eager",
+    "image_sha256": "4c0650cbbe11607f531412004af5315c19d4b908200b29326b0ea88d048c5a6d",
+    "image_size": [
+      512,
+      512
+    ],
+    "grid": [
+      [
+        1,
+        32,
+        32
+      ]
+    ],
+    "patches": 1024,
+    "prompt": "Transcribe this printed page as a Markdown page file. One paragraph per block; *italic* and **bold** as printed; headings as whole-bold lines; footnotes as ^[text] right after their anchor; printed marginal notes as ^[⟦M⟧ text] at the passage they stand beside; only a confirmed summary of a whole paragraph is ^[⟦M⟧⟦R⟧ text] at its first governing anchor, keeping the print's font and words; citations and local glosses keep only ⟦M⟧; never move a marginal summary to a run-in title in the page file; a footnote continued from the previous page as a last block starting ⟦CONTINUED-NOTE⟧; never leave out a note; omit running heads, page numbers and line numbers. Copy the print: keep its spelling, æ/œ, &, accents, u/v, i/j and abbreviation marks; write long s as s.",
+    "rendered_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Transcribe this printed page as a Markdown page file. One paragraph per block; *italic* and **bold** as printed; headings as whole-bold lines; footnotes as ^[text] right after their anchor; printed marginal notes as ^[⟦M⟧ text] at the passage they stand beside; only a confirmed summary of a whole paragraph is ^[⟦M⟧⟦R⟧ text] at its first governing anchor, keeping the print's font and words; citations and local glosses keep only ⟦M⟧; never move a marginal summary to a run-in title in the page file; a footnote continued from the previous page as a last block starting ⟦CONTINUED-NOTE⟧; never leave out a note; omit running heads, page numbers and line numbers. Copy the print: keep its spelling, æ/œ, &, accents, u/v, i/j and abbreviation marks; write long s as s.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "max_new_tokens": 64,
+    "generated_ids": [
+      623,
+      88878,
+      222112,
+      6054,
+      5209,
+      13,
+      248046
+    ],
+    "decoded": "In principio erat Verbum.",
+    "eos_ids": [
+      248046,
+      248046
+    ],
+    "reached_eos": true,
+    "stop": "eos",
+    "captured_arrays": 265,
+    "anchor_arrays_exact": false,
+    "selected_token_confidences": [
+      0.9802795037170332,
+      0.9987772068841043,
+      0.9993035256970231,
+      0.999083027859494,
+      0.9999537847807398,
+      0.9932877812483052,
+      0.9973297203182501
+    ],
+    "mean_confidence": 0.9954306500721356,
+    "confidence_scope": "Original generated F32 scores, F64 exponential normalization of selected token, includes EOS; no calibration claim",
+    "generation_seconds": 4.964061768999997,
+    "decode_probes": {
+      "steps": [
+        1,
+        6
+      ],
+      "forward_calls": 7,
+      "fields_per_step": 75,
+      "scope": "Unchanged original generate forwards; observers removed for exact ID/score replay",
+      "observer_off_ids_scores_exact": true,
+      "original_modeling_sha256": "aee59d55ee4e8ce0e50bf0e279796b85c2c66a28dfae55c3fcbb62fa9bcba048"
+    },
+    "timing_scope": "official generate including vision/prefill/greedy; excludes processor/model load, includes score collection",
+    "anchor_sha256": "9f298ec6b5ddf5da305e2ff343f2a7fb1b3930c8703d44eb8ee3bf671591774a",
+    "anchor_exact": false,
+    "upstream": "julioalonzom/lector-2b-v1",
+    "revision": "b9cae26117e5c0571820f8d9251735d1ad6cd35e",
+    "source_sha256": "7f03b82103f807dcc853bf2e463083620e4ba1679caecb50eea4aad9aebef209",
+    "reference_sha256": "cb07a19ad7321b39732a8b0fdff46d311deb7956ad32444464908bbb36668eb3"
+  },
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "top5": [
+    {
+      "ids": [
+        623,
+        9,
+        332,
+        26837,
+        40
+      ],
+      "scores": [
+        22.25,
+        17.875,
+        16.75,
+        14.1875,
+        14.125
+      ],
+      "margin": 4.375
+    },
+    {
+      "ids": [
+        88878,
+        7159,
+        180774,
+        78748,
+        205358
+      ],
+      "scores": [
+        24.125,
+        17.125,
+        15.375,
+        14.0625,
+        13.4375
+      ],
+      "margin": 7.0
+    },
+    {
+      "ids": [
+        222112,
+        2627,
+        198380,
+        178584,
+        1725
+      ],
+      "scores": [
+        25.375,
+        17.875,
+        16.375,
+        12.6875,
+        12.5625
+      ],
+      "margin": 7.5
+    },
+    {
+      "ids": [
+        6054,
+        57212,
+        9840,
+        2652,
+        629
+      ],
+      "scores": [
+        26.125,
+        19.0,
+        16.25,
+        15.5,
+        14.9375
+      ],
+      "margin": 7.125
+    },
+    {
+      "ids": [
+        5209,
+        367,
+        70399,
+        65,
+        10032
+      ],
+      "scores": [
+        29.75,
+        19.375,
+        18.0,
+        16.875,
+        15.6875
+      ],
+      "margin": 10.375
+    },
+    {
+      "ids": [
+        13,
+        248046,
+        11,
+        4749,
+        26837
+      ],
+      "scores": [
+        21.375,
+        16.0,
+        14.3125,
+        12.75,
+        12.375
+      ],
+      "margin": 5.375
+    },
+    {
+      "ids": [
+        248046,
+        271,
+        220,
+        471,
+        26837
+      ],
+      "scores": [
+        21.5,
+        14.6875,
+        13.625,
+        13.25,
+        12.4375
+      ],
+      "margin": 6.8125
+    }
+  ],
+  "taps": {
+    "input.input_ids": {
+      "shape": [
+        1,
+        467
+      ],
+      "dtype": "int64",
+      "sha256": "69d7e88b5427bf520c50482cd3be2829bcab5d2c9f93de407e14899318ef1085"
+    },
+    "input.pixel_values": {
+      "shape": [
+        1024,
+        1536
+      ],
+      "dtype": "float32",
+      "sha256": "c690ec9e79fb7a84a28d87c98e0bd9585df5e4485d118f4e879fde3be46cfef8"
+    },
+    "input.image_grid_thw": {
+      "shape": [
+        1,
+        3
+      ],
+      "dtype": "int64",
+      "sha256": "b2792a6c5b2a0c672ebf7b2b54dd0d5c41f66f287722f636642e5c7b7ede5a7a"
+    },
+    "prefill.vision.embedded": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "0c27753ee8db8bc22ef0647011408eb6fa0a952b0b4b6a38564adc73bfab534b"
+    },
+    "prefill.vision.layer.0": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "ddfb127e8b130d0a5f4098d5a787bd2bf8aad9292e9df5c03ddad37eea970a0a"
+    },
+    "prefill.vision.layer.1": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "bf3175e6b65756c8f735439e20c8964a63790c03d1b62925744151a4be6ab7e9"
+    },
+    "prefill.vision.layer.2": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "bb60ab408e2a1e472f6f8f03492f605f5d9933af409c5472a5e42e448281c77f"
+    },
+    "prefill.vision.layer.3": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "9772f2a664e2631ed1ee42b46c3a624816dd5ee00beb6752b26d9597f2ce4864"
+    },
+    "prefill.vision.layer.4": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "015b72e6f77dcb0efbe13e5188c8f1382b923ddcf8144c6e7e7dab386a9a94b9"
+    },
+    "prefill.vision.layer.5": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "71b6cc66e3a7e9b32da52278999296d012de6b4977ce3eb61f453caf9a391c3a"
+    },
+    "prefill.vision.layer.6": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "70d6ba7e5d97f1c873250023d05879164cc01808609bf3c159cf6c75a6ba5c16"
+    },
+    "prefill.vision.layer.7": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "902ae83a44da38cc522e495c6299b5a25a6938c9dfdef9edb760c9c96785f115"
+    },
+    "prefill.vision.layer.8": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "93ba3a3ca837d5ed00cd9aad32184024ab69ce4f09aab1f6a04ddfd3f5f9a378"
+    },
+    "prefill.vision.layer.9": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "d06057a02930fff68a1d0058dd31d3e8a6bc96a2ebebd5a598edcf262b992a3d"
+    },
+    "prefill.vision.layer.10": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "7384cf37a380a60d743f20f69765c368fd846a170b6af08aac0cdab18a6773f9"
+    },
+    "prefill.vision.layer.11": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "3f3f389fbede8dd5603353927d39b27b8216d417fb4acbe078b10a19c3958a67"
+    },
+    "prefill.vision.layer.12": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "d855371d3bd5fd152fedb9f61dd2b0dae660fa0ac37007cfa233ddc5fa4f442a"
+    },
+    "prefill.vision.layer.13": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "0465d56f43e429b181f78c1dd8d8b0687e84832569c0c7e5ead2a4e12d2803e7"
+    },
+    "prefill.vision.layer.14": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "26c966c1d5d439c1da7ef10dc0a01b4bef24c7998d0f8882febfade1dfaa57b0"
+    },
+    "prefill.vision.layer.15": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "09fc94a76dc3fd47e114d1d758ba85b6cabc9d9bf809f38fca75c7be1edc33de"
+    },
+    "prefill.vision.layer.16": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "533e6b8dc5c954f08e2c556325de8c8ee8c176114717cb56085570710deef39b"
+    },
+    "prefill.vision.layer.17": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "2e6c049505fdbb6d14a17c15c16d14f885e11f75cd559b4f427d050979ea4cd0"
+    },
+    "prefill.vision.layer.18": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "5132ed97881dba4e95527a065b3d6446e317cf595c7db2a87edd760d5d0cc5f9"
+    },
+    "prefill.vision.layer.19": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "6c1802f2235168f51196a56a6047863404e71f178d95ab7d3f6a07566322a2f4"
+    },
+    "prefill.vision.layer.20": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "0fa49933237b5edc179fe889787f7a08204823d9bb651ebe9e0476c8d4cb55b5"
+    },
+    "prefill.vision.layer.21": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "0ffe40588ccbc50b1a64f3e1da8090c65eba14ab67321acca76d269eac55494d"
+    },
+    "prefill.vision.layer.22": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "6da0cf9e2a17a0b8fd8fd1780d5a818449f4978f3288195f22bfa10b052bbd4e"
+    },
+    "prefill.vision.layer.23": {
+      "shape": [
+        1024,
+        1024
+      ],
+      "dtype": "float32",
+      "sha256": "e69df437674681011204e768f31c011eceb57eedea4b832c15c23289919fd442"
+    },
+    "prefill.vision.merger": {
+      "shape": [
+        256,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "1fd999a58fa865817574a4fab68a0e7a44d9c1320636fafd2554ae3a0cfa48dc"
+    },
+    "prefill.decoder.inputs_embeds": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "1d2ffe0840f7b60494ac4367e846b3a18dc165bcae06c82cecf7167d657dda8c"
+    },
+    "prefill.decoder.layer.0": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "545088edb3c5f2d92c1e47eb1d4eb4b556631d2d5459c602f6291a6c82ee9f14"
+    },
+    "prefill.decoder.layer.1": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "c1988573730690f22071f7e69db28c0f31074f22c8611c10d007cdbddc2bd6cd"
+    },
+    "prefill.decoder.layer.2": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "6c92b4ecdc14b0c90bd44910ec55e9f1962ae3ead81621abb614d6a1dc6a2f26"
+    },
+    "prefill.decoder.layer.3": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "ce8ae1ce77c838bdf841792bc08c36da070bd874328f960746d9cbbc95a28adf"
+    },
+    "prefill.decoder.layer.4": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "6bb82c835778d47ccdd8721a3d6554c1e692e6fe8b8cff0a22d77acb04ccf6e4"
+    },
+    "prefill.decoder.layer.5": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "dde1e80f830bc923f89c0e6652f1bd9aa125febb40ebdd70f6fa21aa9da562be"
+    },
+    "prefill.decoder.layer.6": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "dc00abf8561f13c2b600ef2a4858339b4cf21640d6e428bc15560731ae96df1c"
+    },
+    "prefill.decoder.layer.7": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "b571669ae394dd4425966fe369c057cb8aaffc1ee6020fca0c4382ba5b6c5b27"
+    },
+    "prefill.decoder.layer.8": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "e41688fc33b3fd4b174eaeaa49cd6bb364d8f7bbe8d33e849e630bb12ee2c6f0"
+    },
+    "prefill.decoder.layer.9": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "f1bb68faa7dc4345d9ae0b5cc32712eadd1d4bf1b07a46fc87342cd1d57e1f93"
+    },
+    "prefill.decoder.layer.10": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "245f1d021c76e97d0321e68a35d2c8ad4eb75d6b5498b048f6ddbd815d24d0c9"
+    },
+    "prefill.decoder.layer.11": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "127b538d3a66779297aa518923b072ef71fdc8c64c87d48d1890622dcf8cdf49"
+    },
+    "prefill.decoder.layer.12": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "3e9a3e2fedeb5ad4e64f184d79af1d52dbc3ccb92f85d76d60eb4be55cccd13b"
+    },
+    "prefill.decoder.layer.13": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "c7090d58c7c8f7b1503d54ac9e9cb1aa4a73544c0f884bfe0bfa6dd432230ab5"
+    },
+    "prefill.decoder.layer.14": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "6f881c99cb88ab6540f3ceca51f1f24ae443f2177e82db3b8e866c9a626da64e"
+    },
+    "prefill.decoder.layer.15": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "f2501787815e59b794b7e16bdf5f561f2f81515c197774cbce3334a91babbcd8"
+    },
+    "prefill.decoder.layer.16": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "b054df38c947660f6d15e94282573ad160f7ec3908e660a95213b39726d7d417"
+    },
+    "prefill.decoder.layer.17": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "a53d67b6b517723fa109661d1335c9eccc6b444fe4324dc01c81372b8f3986fe"
+    },
+    "prefill.decoder.layer.18": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "2daa930026694cf12a5237e77087d2842bc93cf827bf5eb4b1d7b4b2af7d7d0e"
+    },
+    "prefill.decoder.layer.19": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "bc4656be14a8940a0ad8c9e26ea043b4f1480bfac81ffff56a527f65816abc70"
+    },
+    "prefill.decoder.layer.20": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "720f518fbeaffe0873dad1dcb80fc7c392ab2fbfbc6c653e22d529283fd1955b"
+    },
+    "prefill.decoder.layer.21": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "772ec404bddfeaa16e81309859c4965817ab997b5a9db8fc8af6481203e3e1f5"
+    },
+    "prefill.decoder.layer.22": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "7fa48a1b13fd388659d7f580d77ba6176a0ae0f5d035955111d9b9046c0b05fe"
+    },
+    "prefill.decoder.layer.23": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "9f9d484c0b0b5570fdb8f3b66876cc147b8f002c0727f1145ab975c2353a9f4e"
+    },
+    "prefill.decoder.norm": {
+      "shape": [
+        1,
+        467,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "81dd611bfb6da6f894d634156b249d61117f57991d152ba4e7e1cc930c107b1d"
+    },
+    "prefill.logits": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "e9658ff55934f9e6019ab55ed251bb3016ed642b71989c8c37db1275b187886d"
+    },
+    "prefill.cache.0.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "ddd9c787190d233f3e3f0bbdd37c716fd5cc4cfe34121945ff18c283b9d5f272"
+    },
+    "prefill.cache.0.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "2514216649ee4e2ba39032c9fd834a1c377291f718fc3f2aa47914d48212f685"
+    },
+    "prefill.cache.1.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "e618af204c6b8573e10212ae4a45e9602fcc421226917784cf8a740ccd983c45"
+    },
+    "prefill.cache.1.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "001814c7cca624dabe80d34046755f1f941edf60ca5c3a5f51842bdcf80a1cc3"
+    },
+    "prefill.cache.2.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "2e0cf088a31b00eaea95c91fc19ab0565457cb28721d1eb04d23637af517d932"
+    },
+    "prefill.cache.2.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "cf3b74142af4a4869468d91d3152eedbddc1afcf05b3db8331781a4df7663b24"
+    },
+    "prefill.cache.3.keys": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "e34fa24268dbdb6617b3d6dd0cb57f04ddeb273e810b955e02cd3eddec324361"
+    },
+    "prefill.cache.3.values": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "f3f205cfaea42b6567ae8b0f3120beb7bf476b1b74e11fcb00355e81eee0d6d1"
+    },
+    "prefill.cache.4.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "aaf2a3c5ae54527d2f287ea59beb5e37da7f2f4fad283acbcaa9d81bed40831e"
+    },
+    "prefill.cache.4.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "04d59b66c466d9172e1eb28a60a0344c876f743547e77a3ef57cda0e4d1d09c7"
+    },
+    "prefill.cache.5.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "9130224c37d5eb25068b8fcea9359a593cd10f14612aa45d89477e27ec6b8c22"
+    },
+    "prefill.cache.5.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "4c1f062ac06da9aee60a79b40beb5db2e55d9525fb19d798ca72a7fb9b60b4f4"
+    },
+    "prefill.cache.6.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "a4f9e0b846dd2e7b8208f616c42b13dedec9d60978650ac5ba9fb9a6c6047937"
+    },
+    "prefill.cache.6.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "163d42bdee92ad727983edd1977cadc8cfbbbc81326e9106ad492173d0dbd36e"
+    },
+    "prefill.cache.7.keys": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "d743642c01404d6a24fb356f061a9a13afa81151e127b43da093748552b75a10"
+    },
+    "prefill.cache.7.values": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "dde69ec49b8ffb444ecc639531e932236594b27b8722117f3af0f0999a0d7072"
+    },
+    "prefill.cache.8.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "71cc0d9dffe63e52132a09e883fac2b81b1b8a73571640bf1997e79464042c17"
+    },
+    "prefill.cache.8.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "a1e8f2bc40ab7e98f42fc83689bab768fcce589fb7505fdf3811507dd2430c28"
+    },
+    "prefill.cache.9.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "ced84912b5776db3e5df50444dd12bbbb502237df9b32a59a5a2cd1aa7cb658a"
+    },
+    "prefill.cache.9.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "43040f29f089ff5be65315094aa7a2ddb10442fb85fb0256926eb69825dc7da6"
+    },
+    "prefill.cache.10.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "cd40b5268afd0fe7e947733848141ae3e40077d9fb2617e5ecbb2dde7a50da00"
+    },
+    "prefill.cache.10.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "3390d1665b83a25e47dc73ad4133e72e0fb0d89c97e5e981b154311509eee4c2"
+    },
+    "prefill.cache.11.keys": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "7aa461def6e75d325172f62138766527af15a1d3a93095c279bb298c0a18ca07"
+    },
+    "prefill.cache.11.values": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "11fc9212ba51842cffc7ff98dae3483458efbf452ff32990b3e3c86bfc6ea8fd"
+    },
+    "prefill.cache.12.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "0a3b59be9797913b466641f3cbdca387a0682ec69ec6938c55e55458c33d7d5d"
+    },
+    "prefill.cache.12.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "00b56b480817528bf0fd600cf44fff2a3752adf9114d1b2419ff7971d7852abc"
+    },
+    "prefill.cache.13.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "1edf502222277d44996f81e362d2b14a5a072e81c75c117fa1f9b9a0abcf4cc9"
+    },
+    "prefill.cache.13.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "0fa1f7323018fabeb9870c0fd55c35e3b9371bca8997bcabc4f9cc2da22f22ee"
+    },
+    "prefill.cache.14.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "4ffc78fcab64a1213c415ad67f4b45955e02c916b909fd71857bd7044f77ea4b"
+    },
+    "prefill.cache.14.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "f40bf73212ad9e96492e789eed863d6936000f4184bb8a3aca9868f23fc7bbdc"
+    },
+    "prefill.cache.15.keys": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "8da5d9154eb1ff1c1249f71b57eb62666346b89d0915182eababb72b3059aa7d"
+    },
+    "prefill.cache.15.values": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "ef9255a6259ade059054b75ecb89ac0a4927b5d6503f187aa0b1d91c7ef555de"
+    },
+    "prefill.cache.16.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "98b8ad8217fb3e1463635bb509a08a378ad45eb5b3b974b132a3fdade7ddfc9c"
+    },
+    "prefill.cache.16.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "738b7e5086eafda5688c0a91d4b521b5dbd6ee614666a593d2868268d3ade744"
+    },
+    "prefill.cache.17.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "5f28cabca3c8cadfa9f72573c6faf0e76e8da1d787a4ec92b92236227b7ecc51"
+    },
+    "prefill.cache.17.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "241cef7cbf0ec1a707f42300e2f96e56bfba68777946906ad3d8c115059787e2"
+    },
+    "prefill.cache.18.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "1ea7d7e3143af7ed14cb4fe45720a7a8cdd9caa6535a714b3e70e12bc60dbd80"
+    },
+    "prefill.cache.18.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "1265ecc192a49b8cce465730a7383df8a0dfc2a5d0da3be24c24a454f754c2e3"
+    },
+    "prefill.cache.19.keys": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "2c4edcce3ce0e3ac9710578029555858395ca2dd7ce4fe1700bd60b15e32b2f9"
+    },
+    "prefill.cache.19.values": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "5db1c1bbb5a26dc410f4380b633edc3c3e00e0d56f9ebb9bda5f7288975a16df"
+    },
+    "prefill.cache.20.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "35f0985d31aad170bdf313d339af97174a0195dd0b1cd20dd62a3057ce39b50f"
+    },
+    "prefill.cache.20.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "cdaa1b49a29c74f98985bc32bd462a6f01e1ef4fdd21d1ffddecbe07b0f4ee13"
+    },
+    "prefill.cache.21.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "99950fff0384299dde996be4dfd357451d6bec535db6f76208554d09e5f89220"
+    },
+    "prefill.cache.21.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "f342185e10e21f54c1253f86a4eff910e16adec155cafb04b0921f5fd8813ede"
+    },
+    "prefill.cache.22.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "4ec8a7c167950e23133d0a68ba40c5f2adb0c49e00f707240911b1c7d21f7ef9"
+    },
+    "prefill.cache.22.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "84997da9a2db585305864a5334e1d2d10b186c3d414736528b43118c81fae424"
+    },
+    "prefill.cache.23.keys": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "f13cf32f463b68ce142b2978c979e83edcf73ed39937814e6e07575703f5ea91"
+    },
+    "prefill.cache.23.values": {
+      "shape": [
+        1,
+        2,
+        467,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "c4fa4d4c5a37790cda615ec12fde9d448f5066cb79429f40e3d36b51a06e7a0f"
+    },
+    "generated.probe.1.decoder.inputs_embeds": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "8d0536dcf13327f4f8955db61d8f459291df5d51eb16a1fa30445c79314cf2f9"
+    },
+    "generated.probe.1.decoder.layer.0": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "377ef4629627429f2de73627737832f4a2b2f92ba9881a7d77006c0e4d720d9b"
+    },
+    "generated.probe.1.decoder.layer.1": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "6aaa4f2f0d00fd2e895d76e43b7443dbc41d2cebeab818c463b7cd3b09ad1110"
+    },
+    "generated.probe.1.decoder.layer.2": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "ba6ff2767139e496ce8d7854f89eea6e214d44396b3f5bde8a6351d4dd8ddf1c"
+    },
+    "generated.probe.1.decoder.layer.3": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "9c6db18b118adbba4d67ae16bd85c2189160c4d1067765f6f3dd89cc7f22da3a"
+    },
+    "generated.probe.1.decoder.layer.4": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "fb833d9bcf6deb123d69d45262ce9db4ea71cc3fe76835d74a82aedb7ddeb854"
+    },
+    "generated.probe.1.decoder.layer.5": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "b6d7c3f9dbf2bfafa6aa00d55686cd621be8545075bf0eeef73cf94a274dff4a"
+    },
+    "generated.probe.1.decoder.layer.6": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "263cb0fbee776703e3eac173c75a91e011bcc2879772979428fc98285aca6d04"
+    },
+    "generated.probe.1.decoder.layer.7": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "0c686726c7d1bcf403d33e6a6da5238b2b5100a258fbb1d6ae1abc23cf32fecb"
+    },
+    "generated.probe.1.decoder.layer.8": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "4f776f668f041c0505e12e66325aa19eb2499f7af38d2cf8233ee8b7ca89db03"
+    },
+    "generated.probe.1.decoder.layer.9": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "7efb3a106468631ba9d0b34a329f65606fd95d91634ead0b2638726ad5b0cb7b"
+    },
+    "generated.probe.1.decoder.layer.10": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "34288160c8511cd825112c6bcdff411395b4ff41681a9a4728e709e70336ffa8"
+    },
+    "generated.probe.1.decoder.layer.11": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "70033f08baf097ab81bea84c4333b60ee1911d80d1709fc153d4271b4ffb2768"
+    },
+    "generated.probe.1.decoder.layer.12": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "d0c4bd191fbc4d62a04b8eeb7d378235a7c565979e0a9b91016d483a36ff6a5e"
+    },
+    "generated.probe.1.decoder.layer.13": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "d8042a15b0319e71c0ec68fe8311280c6de1294afc3d714f7a79e689d423c16f"
+    },
+    "generated.probe.1.decoder.layer.14": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "e47eaa64bf079fd82f8355f7cc0060ad77020c6c6f454731984e1426972c5639"
+    },
+    "generated.probe.1.decoder.layer.15": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "34ec3349411287a12f8236a750a017d2eec8d3313601f0c5877a5ae7494f2049"
+    },
+    "generated.probe.1.decoder.layer.16": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "39e2430df864564cbd96f62dea8fff7572532f040d89e9c74ceabada0597e00b"
+    },
+    "generated.probe.1.decoder.layer.17": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "fc9a69a0575859e296859701862deac6b4d69a0136a0ff47073717edbeee00ba"
+    },
+    "generated.probe.1.decoder.layer.18": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "88c5a10ac11b4c2f9124a5d9412f01192d7c5bde46295c9a3c63def06cc88726"
+    },
+    "generated.probe.1.decoder.layer.19": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "a629188fa61ca095f0935f5dcdaaa394ba34f3f51a1ecec590c537601ccb7896"
+    },
+    "generated.probe.1.decoder.layer.20": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "22046496c26723637a63ee46ecca3509b5c6a9aa75c3219a7a8a8bce73f82feb"
+    },
+    "generated.probe.1.decoder.layer.21": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "c46027e7b83b5cb0b8517cfdde9c320f27d5e1a8604e9e6f2dc4445d1a2863a2"
+    },
+    "generated.probe.1.decoder.layer.22": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "50a182368964d88dfb3e0d4e0888282bc22625081221c0e6a0ee63a23cce5c64"
+    },
+    "generated.probe.1.decoder.layer.23": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "659082c654f36e4d1cb0bc4f32958dc404bedf7214801531d51c1e8577daf69a"
+    },
+    "generated.probe.1.decoder.norm": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "65552fa0786537e81c00476f6b981f054bd299ddf84655192f511381dee37fa1"
+    },
+    "generated.probe.1.logits": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "d80451c96f1bc3697671da44d03c977aa175ac6c2effe1b6a4f18f00f966a042"
+    },
+    "generated.probe.1.cache.0.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "5438a76fb168c8de6b6867c00573c24596b10fb713271365ea1f25504074c677"
+    },
+    "generated.probe.1.cache.0.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "400452f1b254abc9b3399aabf4ac6555d2db09405538202f2f269bb3a1876c29"
+    },
+    "generated.probe.1.cache.1.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "59f2b5c4f3cdf721803c5e797d5a1d8dc4b72dd81e246a6e9f7496baf84579f3"
+    },
+    "generated.probe.1.cache.1.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "a64642e2b59c4e86033d106d9d608d68ca6217a4cfb647d69c09f3ce750a65f3"
+    },
+    "generated.probe.1.cache.2.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "970f8d7901c1ac8ccf66c530f1ecf6ac23de4bed575a9718587842d23d64cd96"
+    },
+    "generated.probe.1.cache.2.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "d83c6b6f8d991b28c7c981d70d5798d10976b9459f3b5be0bfacb839536d72c4"
+    },
+    "generated.probe.1.cache.3.keys": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "e7b2818d25790b1c9d65c2025d1946b4fe6735dab094e13b6b908fcad14fd0ae"
+    },
+    "generated.probe.1.cache.3.values": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "a6d831d9895d1a3cc3e7a7616bcc2ac78c677ef89ece0fe261ac3b9cb5c37edb"
+    },
+    "generated.probe.1.cache.4.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "4182a8f6ec5527a7d1a5a4e08e55632c419dbaa925fe53c91e16793b0ec9dd03"
+    },
+    "generated.probe.1.cache.4.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "c8e5a6078282c72ff5e18a4fac854270fe28d0a7cd3e1bf5619c0cc719ad2f6a"
+    },
+    "generated.probe.1.cache.5.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "5ee3faf23362cacb0d48556a428d4aaa2aa14d3396966576f9d5553ec35cbf61"
+    },
+    "generated.probe.1.cache.5.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "cba3837fadca26cc21fce779e5cd19521036bab7cb83473a11301baa071b2f65"
+    },
+    "generated.probe.1.cache.6.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "21d3f43a47c1252454732f59e98f9108d19381a0117d00d7c6e12708cdd1d5bb"
+    },
+    "generated.probe.1.cache.6.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "b146b78caeb958f394d992bb88743ded6c3e9af96a1d2ce6e1da95e2cb0d66c0"
+    },
+    "generated.probe.1.cache.7.keys": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "35c16eff931ec72220745fee62e56b171ece294cad88b8cb1c2bd7357f338681"
+    },
+    "generated.probe.1.cache.7.values": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "6d83d4bae74d5e11ab6e526da7023bd4b4fbc17be3a4e4f58916e778c1aa68a0"
+    },
+    "generated.probe.1.cache.8.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "75edb0a688dcf01eb380ed14008617676385b456d7bb315e5e7a722d8a618d68"
+    },
+    "generated.probe.1.cache.8.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "2148cb23afe0ae8d2305b9509e13b97ca90c5eab60e2c1f1cb2e1622c398ee91"
+    },
+    "generated.probe.1.cache.9.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "2cf0fb14e85f2fb5039846cfab6e0ec41c802ffc9ab7147c14487f650c67d95c"
+    },
+    "generated.probe.1.cache.9.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "16e1008f947c1a3ea4dc6eb5e6d34bad01189585ece6ca527e3512d6c5d411b3"
+    },
+    "generated.probe.1.cache.10.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "ec1e4fed0d47f25a5d6d456d573c5a6c68c5852bf21fef982a39c99ca2326e5e"
+    },
+    "generated.probe.1.cache.10.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "5cacf01d4a15d0408455bb9a7d86a22b9cad474f9b3da73a154fe4d0028ce340"
+    },
+    "generated.probe.1.cache.11.keys": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "abdfaf283dd5fe29f82a2358c77a7348175ab6883c1cf663141186134154b48b"
+    },
+    "generated.probe.1.cache.11.values": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "018eff86758ecc4af35adf95df3f45bbbc3676175c46be4407ad52dbf9d0ade8"
+    },
+    "generated.probe.1.cache.12.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "1586f07e7c2022bf752e215b1f0422d1ccf8c2f6f8a6ee312383981c10ae29f4"
+    },
+    "generated.probe.1.cache.12.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "35ae66afdf26d05e4a292fdb64a80438c820a9e912e5c04f0adfa638f537cff2"
+    },
+    "generated.probe.1.cache.13.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "b79c21a4ac28a076c0624479b4e1e37dc0b6d6095c969345d10469ac3a80cb29"
+    },
+    "generated.probe.1.cache.13.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "510af7f9678fd8c7c91f4519e5c611a3cfe87f168895996316242966e0e4585a"
+    },
+    "generated.probe.1.cache.14.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "726aff1055851835ab94f9d60ff4dbc837977c604e243d59d3887a76ead8a5bc"
+    },
+    "generated.probe.1.cache.14.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "9b4c3d7cd49e00dbf8dc73c2bd3a1f4ca25b9cc633603b8fef5a221570794971"
+    },
+    "generated.probe.1.cache.15.keys": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "ee598f466c128db1ddceeb2ec87b3899b421b9c9e8ef5e78cd69941b4217787f"
+    },
+    "generated.probe.1.cache.15.values": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "b3f615749d7dac1153a9a10018aa48dcd39667f9e3065100ac62e14aab862929"
+    },
+    "generated.probe.1.cache.16.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "3eb5e94717fbde9bbaacf85fb99193042f681354fd1ff0bffd7b0117961eefd2"
+    },
+    "generated.probe.1.cache.16.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "9713307af764752a928894993422e59c005794a40f949f7631e6597b4ec1ed6c"
+    },
+    "generated.probe.1.cache.17.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "5dc743eb49088284f2934185a19132912cb3b9ef4dd867436d3a85589a605579"
+    },
+    "generated.probe.1.cache.17.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "784d85a1428dab3f7709d2eb0d72a440458fce7cc68b61a74470e0e981c14c7f"
+    },
+    "generated.probe.1.cache.18.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "66fc7293782e02c2396d1fcb783cbe0e8de5acfc10db01d39d163870f55adf15"
+    },
+    "generated.probe.1.cache.18.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "102ce2bb9dcf7091e49a9653297bba562e03b740e9dfe07f9d39234692a472ad"
+    },
+    "generated.probe.1.cache.19.keys": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "c84cb22716711c5796172258f4e9ffe382cb5773f96a8c3db144719a20427ba1"
+    },
+    "generated.probe.1.cache.19.values": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "91d47ff978b0887b08cff6869141f70960cc1d67f0d90b91cd8e220af259ff49"
+    },
+    "generated.probe.1.cache.20.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "9dfd70c7c158177f5443999fa019328f00879478f7f2ca215210920aaa0597c9"
+    },
+    "generated.probe.1.cache.20.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "e87d4f953c51234efac6de889c63c4a43e7879fdc7f783ad887b5082f4e1414f"
+    },
+    "generated.probe.1.cache.21.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "b79ecb26dfbb907f9520195c85372a4ca501b3198544587732019af5d77a436d"
+    },
+    "generated.probe.1.cache.21.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "8c00099fac8a44e61af6bdccc0bc00543e1f269a705bd7d93375e9be5b9f8840"
+    },
+    "generated.probe.1.cache.22.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "eb672bd5f6320d0b81567fa46ed6a4f7194c8c2c3dfa628b592996021f232507"
+    },
+    "generated.probe.1.cache.22.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "184f073bf8863bf6cb5913d14d1fc8cbd89c0bd0496801663651e5bd5ad209e6"
+    },
+    "generated.probe.1.cache.23.keys": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "2f0d4b884f5d897d97764e427f2139185e9451692ef814aa23603e9f6c556f0b"
+    },
+    "generated.probe.1.cache.23.values": {
+      "shape": [
+        1,
+        2,
+        468,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "fafaf6fb620c89be91a21d79e165d8e1593b0c817ffff05eba4454efa6a07a1d"
+    },
+    "generated.probe.6.decoder.inputs_embeds": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "d9f1e5fefff07a437985695c9924dcf9b979df10d9466dc1c51ba25d1421017b"
+    },
+    "generated.probe.6.decoder.layer.0": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "4db374bbabb3dac88cf1f5e3c9b66651e527dde89922f89bc1e9a577879c6541"
+    },
+    "generated.probe.6.decoder.layer.1": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "e970f1c74d76a276ec5e88fac0ec1fae4a91d374afe420c306d3099994f3ca5d"
+    },
+    "generated.probe.6.decoder.layer.2": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "b2008d7795b4d0ffb5c51577540a8dabad0349e67561a7b598bd2c49a6f87aa4"
+    },
+    "generated.probe.6.decoder.layer.3": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "f0c86949b128313fed5985a78198a4018d9888cac9aa1b29f9f2f6346e8c9025"
+    },
+    "generated.probe.6.decoder.layer.4": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "6ee185b142aeba0fffa8c2108e4c95cc7d98fb1601c752dcbe19cc35f10b9bb8"
+    },
+    "generated.probe.6.decoder.layer.5": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "c2495c367dbf4a78d68c025d6d0b5b0f11db1e0c5c46b5f39fe487c9d4f723ae"
+    },
+    "generated.probe.6.decoder.layer.6": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "a6ab14bd3476dabb15e3c1f7d55bad65a3e833bc249ee77afa65930bc2ce8c60"
+    },
+    "generated.probe.6.decoder.layer.7": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "c1a2d3e1ba8f06ad13887530dd9130c0f4e3c5f0ee6bca71ef90814a36d6223c"
+    },
+    "generated.probe.6.decoder.layer.8": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "28db356d1d4f46fb252349e32e41a62a508f7a40267d34965d9a39272b99da6d"
+    },
+    "generated.probe.6.decoder.layer.9": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "b9eef0277bdb9035fb8f7a5e7f98b5ef1ca9345f1570696f8b185267e07614a4"
+    },
+    "generated.probe.6.decoder.layer.10": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "9f12a3ffea3d1e7bad3b6c3259d58a98ef470aac0555df7f1b9f2b8597c80a3d"
+    },
+    "generated.probe.6.decoder.layer.11": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "430d07a74e455a36f3417cdc9e2601cfbfcc78e783545e644f1f81e2ffae86d8"
+    },
+    "generated.probe.6.decoder.layer.12": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "52489ef7b4e639b584ecf0cf69f45aeb88593cf769ff2ef003c2a7ac9b8add93"
+    },
+    "generated.probe.6.decoder.layer.13": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "ece66ee5940e08f663fea81ec9365a67e8d2aedb8e361ca3366a5e869e58bb98"
+    },
+    "generated.probe.6.decoder.layer.14": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "dc150a8616ad1b134a6bc1b8f3d8f070b8171a8cab104afd932e3ad3656781fc"
+    },
+    "generated.probe.6.decoder.layer.15": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "caa88f764995f78f55df1d28374ba73b765b68e8c4ea9ba8563663832c845e21"
+    },
+    "generated.probe.6.decoder.layer.16": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "e2cb39553dea7055fa2e696033cb6e1af072e0ee9454ef5b5e563b14b2e7494e"
+    },
+    "generated.probe.6.decoder.layer.17": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "d1a483dcc49ff355a725391fbe5d338ea4744e963e0ade9227b86d5cb7389c1f"
+    },
+    "generated.probe.6.decoder.layer.18": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "0abe9460099d52dbf777a66039d6f14b05515beb81cf525bf2fbf149d3d99be9"
+    },
+    "generated.probe.6.decoder.layer.19": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "bfa4ad9d38a1a304bc5b0b347586df4ff3218bc55241f82d6153c839ab4d0f53"
+    },
+    "generated.probe.6.decoder.layer.20": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "47a070033805ca2ec0b6a41f6842c66d9303fcda45ecda3c5c6d333465edcff5"
+    },
+    "generated.probe.6.decoder.layer.21": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "b088764601ca921e1948d79de0cfdc9d0500a22466bdb0b180d1343c7b2fb71b"
+    },
+    "generated.probe.6.decoder.layer.22": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "5c4b82c653571dc113a363d2dfc8c4e68370667ee1ce0ff89471ebd81ae2c2a7"
+    },
+    "generated.probe.6.decoder.layer.23": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "b3437ec29788acc66f30704675949c53d312e5cc25f92fd9613db79e850853e8"
+    },
+    "generated.probe.6.decoder.norm": {
+      "shape": [
+        1,
+        1,
+        2048
+      ],
+      "dtype": "float32",
+      "sha256": "c32cfdd36868d0e0080bf66b66d25a0e71ecf1f7f6d3f56b89e86bb70dfe6123"
+    },
+    "generated.probe.6.logits": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "995115d69dd14da5f699573824d1dcd238938fa2cb7f41c0dafe5bcaa5021575"
+    },
+    "generated.probe.6.cache.0.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "c4326b48a580018c04c10d2dafd3a46499275305ce81323c5ff910f425b09f21"
+    },
+    "generated.probe.6.cache.0.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "023d7939ed1ca08c470164ccf243b560fcc3a528e196fe4494a2c037cad23782"
+    },
+    "generated.probe.6.cache.1.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "1b82c3875167808e3bb23668206579f20dfd60057f59ae65213a63fbfac77ef5"
+    },
+    "generated.probe.6.cache.1.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "584a6384a8f7ef3410fb21ba3af9151c732a40469981a59533d804c8f5cc1553"
+    },
+    "generated.probe.6.cache.2.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "2d408adcc1fd636492d6fb1189cb33bdf79cd1adc15b9b8385d92462c13cfa1b"
+    },
+    "generated.probe.6.cache.2.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "d9914c9132f1c60c4fedaf4e3fa73e3ce50e3106b3e1cb3f4b21e7a6853f5940"
+    },
+    "generated.probe.6.cache.3.keys": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "33c38f2cc57a45f29860bbd9f7ca69d2de9b9a7e052565e956ce721aa0395c29"
+    },
+    "generated.probe.6.cache.3.values": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "0992039431dc8320f6786818c3eee117e351021e2b6d4c4bfc7997fd553a6897"
+    },
+    "generated.probe.6.cache.4.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "9249df458428f008af4739d13e2899e75d234baaa481329523f314cab2573503"
+    },
+    "generated.probe.6.cache.4.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "1a2cd336f2d290c24500494fee3c0d0f66cc6665652510991f520fb5ee0a021e"
+    },
+    "generated.probe.6.cache.5.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "2dc6a36e6e41a4f424e3565bb814e4046f9877e90513196f9990b93538304174"
+    },
+    "generated.probe.6.cache.5.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "26a7151073c056f95bf689f793a53e5447de6fc8f7628b10b2c188e3db239a8c"
+    },
+    "generated.probe.6.cache.6.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "0e004a4a60729a62fc53ad263dbb03850f8fb3de1ae0dc65a9df39617718364d"
+    },
+    "generated.probe.6.cache.6.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "f39be4c6c533fa8174a3b6b939b8932e9bcc08ae146c6937a7b28d1eead0e6de"
+    },
+    "generated.probe.6.cache.7.keys": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "6860508a69c0200574fc647c62abb5d8598e9a54a19209a7932b54e309b74511"
+    },
+    "generated.probe.6.cache.7.values": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "eeeff32d6e0b9c2be7597217157e24e7afb13992618a246220017643dd8da078"
+    },
+    "generated.probe.6.cache.8.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "accc64fbb19f144d7da1dfeffcf13897ab1d89aa24fc40071ba718e7d3336b2d"
+    },
+    "generated.probe.6.cache.8.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "1ac67ec5601cf2a9d1d53d2adc1afbdfe4d1675c23dc275345cb6187f7569ff4"
+    },
+    "generated.probe.6.cache.9.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "2deee1d88e605e1022ca1f215f0b089b5a21083c1f5187eb64831b6a21e4f4cc"
+    },
+    "generated.probe.6.cache.9.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "e9cdc55292e806f82cafc55485011c8cf78f62ce4688e3085f3cf78242e483d8"
+    },
+    "generated.probe.6.cache.10.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "e7596076e2ee4fd8d5f2f5b7cfbe5fb6d429ebda4611d8acbacffe5af0dbab8c"
+    },
+    "generated.probe.6.cache.10.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "8752635a153fdbd61493d341c47f91dee84f10510caf923ab7272c96ec6d56e1"
+    },
+    "generated.probe.6.cache.11.keys": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "5b037aa5e842c56259b09137893b01938cca25445f687943843a9d8ba2608ca7"
+    },
+    "generated.probe.6.cache.11.values": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "319fc89ac4e1987d06f86d38b4942c9fed295e663800d2287a25ee6340e80372"
+    },
+    "generated.probe.6.cache.12.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "3682689c93c59553ec812fddfb842b0acea7d7dbd60c96fc4e17a3f1816db13c"
+    },
+    "generated.probe.6.cache.12.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "d16d8436e2f087f252d47c8de3903da3568366f7b1768e8847e30c62f3df3e2b"
+    },
+    "generated.probe.6.cache.13.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "63acbf82147875f928099afe5066284ec8de6afda1ffac76b682b03de7e7a673"
+    },
+    "generated.probe.6.cache.13.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "fe42aacbc06ac1bcb26ab829786d1138479864f9de7ae22a4d68b62fea7589b9"
+    },
+    "generated.probe.6.cache.14.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "1c5d949de4add09f114dc37fe0c33cbdea9e7c765c0da417a1350046ecdf70ae"
+    },
+    "generated.probe.6.cache.14.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "8a241d6669f83babc6a3e7c502a92539e0209194fbc05e63523ffc613457701d"
+    },
+    "generated.probe.6.cache.15.keys": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "daefd900ee7540f274b694bed89775b700bdb2d773e37a4ca8d9106134c70a96"
+    },
+    "generated.probe.6.cache.15.values": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "1cc8ed21f7b232e55a94ab0989a97b7c17c528761e69949a596d36a3af74f974"
+    },
+    "generated.probe.6.cache.16.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "f6f3450daff0102f5994aa2946d77378b1dc5ab7e3555c79e0e3e3ea9d12efb3"
+    },
+    "generated.probe.6.cache.16.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "9810ea6ee6c4399985918a1309ad189f6034fcb3d45e56f7bbf355f0d69e2a32"
+    },
+    "generated.probe.6.cache.17.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "635d311a9091f2c3e445fabca42fb634f7b2222d3703fc8eb72bcdad56ed4b07"
+    },
+    "generated.probe.6.cache.17.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "ba16ed013c1df15e4f78317dda30b9160352b1c4d5a3374f10a0770af2d55ad0"
+    },
+    "generated.probe.6.cache.18.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "75522c00322dd05f57b8eb10723baf8ff9cb82c427cbc9f20196691cd4257d6f"
+    },
+    "generated.probe.6.cache.18.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "8ec22fb496c7e3eb3634d1ee02782b3353a9f000c5a0b66fb863759b846496ab"
+    },
+    "generated.probe.6.cache.19.keys": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "a89b65dec3c99a36624cce0a333b7b69888c9df724f2506ed6c0632e1ab3bcbf"
+    },
+    "generated.probe.6.cache.19.values": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "fbde5340bb36efcc704d533de5fd0ea8f5608c0579b9ecdffaeadf6d56091d66"
+    },
+    "generated.probe.6.cache.20.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "a7952ad41f6f120a44f2aa280972e0c3cc0d534d05713186ca71da8e9a859d92"
+    },
+    "generated.probe.6.cache.20.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "683ba8292eb4f2a8ee98be3a95dfa19686d14af47cc20606972c62464ffe1612"
+    },
+    "generated.probe.6.cache.21.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "99be64edf20028b64b2575ce6a18aff97567436a9568a0ec52965440848b67fa"
+    },
+    "generated.probe.6.cache.21.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "6afc18b8f29890abee802a6c3b216fa835f7bde5a5625bb2076e00b74e35c54e"
+    },
+    "generated.probe.6.cache.22.conv_states": {
+      "shape": [
+        1,
+        6144,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "0c86df1cde07b3c46d92c1d80a44a98324ffed83f889e70918ad25844a76620c"
+    },
+    "generated.probe.6.cache.22.recurrent_states": {
+      "shape": [
+        1,
+        16,
+        128,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "02739d452ef162bcd8ad3caded637bcc44c33984a5827e1b2436c8d1d9a9c8eb"
+    },
+    "generated.probe.6.cache.23.keys": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "4db124abd48dd5f0d30a1c8db84e5acfef6e7f1052b2d503accf7243cea6f7c6"
+    },
+    "generated.probe.6.cache.23.values": {
+      "shape": [
+        1,
+        2,
+        473,
+        256
+      ],
+      "dtype": "float32",
+      "sha256": "fa0b81ccbda6c6fe5c602740650c6f1e75d65d4a91b6ab284e85bfdb66c7c075"
+    },
+    "generated.ids": {
+      "shape": [
+        1,
+        7
+      ],
+      "dtype": "int64",
+      "sha256": "17d62fbc689f607fc4392df040f7d9b851a12684bc6169a229ac5652abf3953b"
+    },
+    "generated.scores.0": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "e9658ff55934f9e6019ab55ed251bb3016ed642b71989c8c37db1275b187886d"
+    },
+    "generated.scores.1": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "d80451c96f1bc3697671da44d03c977aa175ac6c2effe1b6a4f18f00f966a042"
+    },
+    "generated.scores.2": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "b4e819874b19bc88399c7fb726aa342898cc4ce2066e89bba1df055239114526"
+    },
+    "generated.scores.3": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "9d1a5ee258746b6745f672deceaf654e755cd4800eb8860d63ccf764039c74c6"
+    },
+    "generated.scores.4": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "bc5153e7313832e05bf32247014b0bcca15eef7b236ea0c806d093507e54645a"
+    },
+    "generated.scores.5": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "57b7624e0f9f842289f8d2ae4974b5d07555eb55d0cc9c107d639758d585b58a"
+    },
+    "generated.scores.6": {
+      "shape": [
+        1,
+        248320
+      ],
+      "dtype": "float32",
+      "sha256": "995115d69dd14da5f699573824d1dcd238938fa2cb7f41c0dafe5bcaa5021575"
+    },
+    "diagnostic.decode_probe_steps": {
+      "shape": [
+        2
+      ],
+      "dtype": "float32",
+      "sha256": "0ca9aeb4f458fde4ea6dc5c86c4c1d6943e3b566e90c971886ca5a04b05994f8"
+    },
+    "input.decoded_utf8": {
+      "shape": [
+        25
+      ],
+      "dtype": "int32",
+      "sha256": "e8d72261ff3a9a904c23b90d4148f1a8b4d85326b311d201a77a1c8fc55eec45"
+    },
+    "input.decoded_length": {
+      "shape": [
+        1
+      ],
+      "dtype": "int32",
+      "sha256": "0623ccb9b1619bd388284a438034d8cb6431964ba727d8b1c450303105735488"
+    }
+  }
+}
