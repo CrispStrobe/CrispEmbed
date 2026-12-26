@@ -13,6 +13,7 @@ hash is an error. --freeze writes that file. Sources are cloned into FOLDER
   hebrew-rashi, hebrew-yerushalmi commentary and Talmud, for tests only: no line of them is trained on
   hebrew-rashi-{train,dev}, hebrew-yerushalmi-{train,dev}  the other books and tractates of these editions
   hebrew-{aggadah,legends}-{train,dev}  pointed prose, only with --only ben-yehuda; needs pyarrow
+  hebrew-{metsudah,prose}-{train,dev}  rabbinic and later prose and prayers, only with --only later
   arabic-{news,wikinews,classical,quran}
   arabic-vandyck                  Ruth, Proverbs, Jonah, Mark and Ephesians of 1865, public domain, not from Tashkeela
   greek-{train,test}              Perseus (CC BY-SA 4.0); the test authors are not in train
@@ -214,16 +215,14 @@ BEN_YEHUDA_WORKS = {
 ABBREVIATED = "[\"'\u05f3\u05f4]"
 
 
-def ben_yehuda(folder: Path):
-    """Pointed prose: rabbinic legends, and books that retell them or Jewish history.
-    Runs that have five words in a row in common with a text to test or to choose the
-    epoch are left out. `hebrew` has to be written into the same sources before."""
-    import pyarrow.parquet as parquet
+def fives(words) -> set[str]:
+    """Each five words in a row, without points."""
+    words = [re.sub("[\u0591-\u05c7]", "", nfd(w)) for w in words]
+    return {" ".join(words[i : i + 5]) for i in range(len(words) - 4)}
 
-    def fives(words):
-        words = [re.sub("[\u0591-\u05c7]", "", nfd(w)) for w in words]
-        return {" ".join(words[i : i + 5]) for i in range(len(words) - 4)}
 
+def held_out(folder: Path) -> set[str]:
+    """What texts to test or to choose the epoch have, so that no training text shares it."""
     held = set()
     for name, lines in hebrew(folder):
         if not name.endswith("-train"):
@@ -234,6 +233,37 @@ def ben_yehuda(folder: Path):
         for runs in pointed_runs(folder, source, panel).values():
             for run in runs:
                 held |= fives(run.split())
+    return held
+
+
+def printed_runs(text: str) -> list[list[str]]:
+    """The runs of pointed words in a text of Project Ben-Yehuda."""
+    # Digits stand for notes, and brackets have the sources.
+    text = re.sub(r"\([^()]*\)|\[[^\[\]]*\]", " ", re.sub("[0-9]+", "", text), flags=re.S).replace("\u05be", " ")
+    runs = []
+    for sentence in re.split(r"[.:?!;]\s|\n|\u2013|\u2026", text):
+        run = []
+        for w in re.findall("[\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c7\u05d0-\u05ea\"'\u05f3\u05f4]+", nfd(sentence)):
+            w = hebrew_word(w.strip('"\u05f4').lstrip("'"))
+            if not w:
+                continue
+            # Abbreviations, words without points, and points without a letter.
+            if re.search(ABBREVIATED, w) or not re.match("[\u05d0-\u05ea]", w) or not re.search("[\u05b0-\u05bc]", w) and len(w) > 1:
+                runs.append(run)
+                run = []
+            else:
+                run.append(w)
+        runs.append(run)
+    return runs
+
+
+def ben_yehuda(folder: Path):
+    """Pointed prose: rabbinic legends, and books that retell them or Jewish history.
+    Runs that have five words in a row in common with a text to test or to choose the
+    epoch are left out. `hebrew` has to be written into the same sources before."""
+    import pyarrow.parquet as parquet
+
+    held = held_out(folder)
     texts, wanted = {}, {w for works in BEN_YEHUDA_WORKS.values() for w in works}
     for name, digest in BEN_YEHUDA_FILES.items():
         path = folder / "ben-yehuda" / name
@@ -246,25 +276,40 @@ def ben_yehuda(folder: Path):
     for panel, numbers in BEN_YEHUDA_WORKS.items():
         works = []
         for work in numbers:
-            # Digits stand for notes, and brackets have the sources.
-            text = re.sub(r"\([^()]*\)|\[[^\[\]]*\]", " ", re.sub("[0-9]+", "", texts[work]), flags=re.S).replace("\u05be", " ")
-            runs = []
-            for sentence in re.split(r"[.:?!;]\s|\n|\u2013|\u2026", text):
-                run = []
-                for w in re.findall("[\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c7\u05d0-\u05ea\"'\u05f3\u05f4]+", nfd(sentence)):
-                    w = hebrew_word(w.strip('"\u05f4').lstrip("'"))
-                    if not w:
-                        continue
-                    # Abbreviations, words without points, and points without a letter.
-                    if re.search(ABBREVIATED, w) or not re.match("[\u05d0-\u05ea]", w) or not re.search("[\u05b0-\u05bc]", w) and len(w) > 1:
-                        runs.append(run)
-                        run = []
-                    else:
-                        run.append(w)
-                runs.append(run)
+            runs = printed_runs(texts[work])
             works.append([" ".join(r) for r in runs if len(r) > 2 and not fives(r) & held])
         yield f"{panel}-train", [r for w in works for r in w[: -(len(w) // 50)]]
         yield f"{panel}-dev", [r for w in works for r in w[-(len(w) // 50) :]]
+
+
+# A shin without its dot, two vowels on one letter, or one without a letter.
+MISPRINTED = "(?:^| )[\u0591-\u05c2]|\u05e9(?![\u0591-\u05c0]*[\u05c1\u05c2])|[\u05b0-\u05bb][\u05bc\u05c1\u05c2]*[\u05b0-\u05bb]"
+
+
+def later(folder: Path):
+    """Rashi on other books, Kav HaYashar and prayer books, pointed and published by
+    Metsudah; and the prose of Project Ben-Yehuda that is not in `ben_yehuda`. As there,
+    nothing that shares five words in a row with a text to test."""
+    held, source = held_out(folder), json.loads(RABBINIC.read_text(encoding="utf-8"))
+    panels = {"metsudah": list(pointed_runs(folder, source, "hebrew-metsudah-train").values()), "prose": []}
+    for work in source["hebrew-prose-train"]["works"]:
+        path = folder / "ben-yehuda" / Path(work["path"]).name
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(source["hebrew-prose-train"]["bucket"] + work["path"], path)
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == work["sha256"], f"{path} has another hash"
+        panels["prose"].append([" ".join(r) for r in printed_runs(path.read_text(encoding="utf-8")) if len(r) > 2])
+    for panel, works in panels.items():
+        parts, seen = {"train": [], "dev": []}, set()
+        for runs in works:
+            # Prayers stand in several books.
+            runs = [r for r in dict.fromkeys(runs) if r not in seen and not re.search(MISPRINTED, nfd(r)) and not fives(r.split()) & held]
+            seen.update(runs)
+            cut = len(runs) - len(runs) // 50
+            parts["train"] += runs[:cut]
+            parts["dev"] += runs[cut:]
+        for part, lines in parts.items():
+            yield f"hebrew-{panel}-{part}", lines
 
 
 def passages(text):
@@ -362,7 +407,7 @@ def main() -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     wrong = 0
     for language in a.only.split(","):
-        for name, lines in {"hebrew": hebrew, "ben-yehuda": ben_yehuda, "arabic": arabic, "van-dyck": van_dyck, "greek": greek}[language](sources):
+        for name, lines in {"hebrew": hebrew, "ben-yehuda": ben_yehuda, "later": later, "arabic": arabic, "van-dyck": van_dyck, "greek": greek}[language](sources):
             data = ("\n".join(lines) + "\n").encode()
             (a.out / f"{name}.txt").write_bytes(data)
             entry = {"passages": len(lines), "words": sum(len(s.split()) for s in lines), "sha256": hashlib.sha256(data).hexdigest()}

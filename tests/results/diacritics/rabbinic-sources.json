@@ -67,5 +67,1831 @@
    "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Sheviit/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "5a9548346fb10ead855023a93a75bb31",
    "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Terumot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "d7fa32d5461b3dac4d40af185ba49624"
   }
+ },
+ "hebrew-metsudah-train": {
+  "licence": "CC BY, as stated by Sefaria",
+  "edition": "Metsudah Publications, 1981-2007",
+  "md5": {
+   "json/Liturgy/High Holidays/Machzor Rosh Hashanah Ashkenaz/Hebrew/The Metsudah Machzor. Metsudah Publications, New York -- he paragraph ed..json": "375db6e7353d865fa5c20a57bfa3bd85",
+   "json/Liturgy/High Holidays/Machzor Yom Kippur Ashkenaz Linear/Hebrew/The Metsudah Machzor. Metsudah Publications, New York.json": "93469f40cf8e2d7c00fff38d5f32b85e",
+   "json/Liturgy/High Holidays/Selichot Nusach Lita Linear/Hebrew/The Metsudah Selichos Hebrew text, Metsudah Publications, 1986.json": "e85aec1d9bb0176e5652cb32fbff1dd4",
+   "json/Liturgy/Siddur/Shabbat Siddur Sefard Linear/Hebrew/The Metsudah Siddur, Metsudah Publications, 1981 - HE.json": "d6f4bd126a773ccd237ce22d8a3d2c59",
+   "json/Liturgy/Siddur/Weekday Siddur Sefard Linear/Hebrew/The Metsudah siddur a new linear siddur with English translation by Avrohom Davis, 1981.json": "64f10d5b5f3eb0df27017a1b0c4041e4",
+   "json/Musar/Acharonim/Kav HaYashar/Hebrew/Kav HaYashar, Metsudah Publications, 2007.json": "4efc4d47599d86b6a734396b835fd19b",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on I Kings/Hebrew/The Metsudah Tanach series, Lakewood, N.J .json": "571af99d9123646f9f9393152a8d5b78",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on II Kings/Hebrew/The Metsudah Tanach series, Lakewood, N.J.json": "91c8818cbaa105d2a314b62a548840cf",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Joshua/Hebrew/The Book of Joshua, Metsudah Publications, 1997.json": "5b06ce32fdcb2bfd6455b1819297d725",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Ecclesiastes/Hebrew/The Metsudah Five Megillot, Lakewood, N.J., 2001.json": "4065e6e5175b203184f59c1ac740688d",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Esther/Hebrew/The Metsudah Five Megillot, Lakewood, N.J., 2001.json": "ddc678f7e4253a43197ec5799676ae66",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Lamentations/Hebrew/The Metsudah Five Megillot, Lakewood, N.J., 2001.json": "883dd338d24d5e70842ae2fd518de0c6",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Ruth/Hebrew/The Metsudah Five Megillot, Lakewood, N.J., 2001.json": "9174a4ad2374a3b3b382c9b09e4d7578",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Song of Songs/Hebrew/The Metsudah Five Megillot, Lakewood, N.J., 2001.json": "407b0c5137e299ee43ed30fa4545e58f"
+  }
+ },
+ "hebrew-prose-train": {
+  "licence": "Public domain; each work by authors and translators who died by 1955",
+  "edition": "Project Ben-Yehuda",
+  "bucket": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/",
+  "works": [
+   {
+    "path": "txt/p132/m1355.txt",
+    "sha256": "74643723bcf2b0f7c4f48f70e1c234cfef8fe74e1985cd44d6dd1612b23a3886",
+    "title": "הַזַיִת וְהַחַשְׁמַל",
+    "by": [
+     "Yehuda L. Katzenelson"
+    ],
+    "deaths": [
+     1917
+    ]
+   },
+   {
+    "path": "txt/p22/m2953.txt",
+    "sha256": "0bb35ac0138e6b54b8b4a9fc0b2783eef64e3bcd39f8baca87f4ba748b854425",
+    "title": "קיצור דברי הימים לבני-ישראל בשבתם על אדמתם: תְּקוּפָה רִאשׁוֹנָה. יְמֵי הַכִּבּוּשׁ.",
+    "by": [
+     "Eliezer Ben-Yehuda"
+    ],
+    "deaths": [
+     1922
+    ]
+   },
+   {
+    "path": "txt/p22/m3080.txt",
+    "sha256": "9ae7decde5b134d7fc3b588ab563a22149882a2baef75bea1d1157fba466e1b3",
+    "title": "קצור דברי הימים לבני-ישראל בשבתם על אדמתם: תְּקוּפָה שְׁנִיָה. יְמֵי הַמְּלוּכָה.",
+    "by": [
+     "Eliezer Ben-Yehuda"
+    ],
+    "deaths": [
+     1922
+    ]
+   },
+   {
+    "path": "txt/p132/m3233.txt",
+    "sha256": "bda6ef6cf2753443d48b75b520440bd66ea14b9d84ae9887263837c188104550",
+    "title": "הָהָר וְהַיָּם",
+    "by": [
+     "Yehuda L. Katzenelson"
+    ],
+    "deaths": [
+     1917
+    ]
+   },
+   {
+    "path": "txt/p22/m4682.txt",
+    "sha256": "29e5828fa37b63e492e55b667aa089126e610b4f0805b415083ea601be79ec95",
+    "title": "קיצור דברי הימים לבני-ישראל בשבתם על אדמתם: מבוא",
+    "by": [
+     "Eliezer Ben-Yehuda"
+    ],
+    "deaths": [
+     1922
+    ]
+   },
+   {
+    "path": "txt/p68/m5016.txt",
+    "sha256": "f74f8fd07264e4f45cbf92fe8a14cf2de80eac411479877ddb9603e1108f4bcc",
+    "title": "מָשִׁיחַ בֶּן־דָוִד",
+    "by": [
+     "Simon Frug",
+     "Mordecai Zvi Mane"
+    ],
+    "deaths": [
+     1916,
+     1886
+    ]
+   },
+   {
+    "path": "txt/p166/m9682.txt",
+    "sha256": "640b9ba6f24ffdf67931164f80908b1b3f279bf89e6da3ed2905299f9311e0bd",
+    "title": "שמועות מני קדם",
+    "by": [
+     "Ze'ev Yavetz"
+    ],
+    "deaths": [
+     1924
+    ]
+   },
+   {
+    "path": "txt/p22/m13228.txt",
+    "sha256": "058c81d20a50a25a50c13521af79524fd2ec9c156704ea73ff5993da693b08b5",
+    "title": "דברי הימים לבני-ישראל בשבתם על אדמתם: חלק שני: ישראל בגלות",
+    "by": [
+     "Eliezer Ben-Yehuda"
+    ],
+    "deaths": [
+     1922
+    ]
+   },
+   {
+    "path": "txt/p631/m17457.txt",
+    "sha256": "16b5c4481a5b31c5a8912b7ddaa4d3b4750dc72912b478c85b6e4efbd44ac872",
+    "title": "אגדת ארבע כוסות",
+    "by": [
+     "Solomon Pappenheim"
+    ],
+    "deaths": [
+     1814
+    ]
+   },
+   {
+    "path": "txt/p397/m17965.txt",
+    "sha256": "3c15f38f7fc7dd000b022490bda72dbf8a7002e950056575e60da105b7eaaf24",
+    "title": "ספר הכח",
+    "by": [
+     "Yehiel Mikhal Pines"
+    ],
+    "deaths": [
+     1913
+    ]
+   },
+   {
+    "path": "txt/p22/m17967.txt",
+    "sha256": "39984db92ece2fefa88aab5b2f4bb6c4fc45e3d8ebd5390f13b2997366346f02",
+    "title": "ליל הגלות ושחר התחיה",
+    "by": [
+     "Eliezer Ben-Yehuda"
+    ],
+    "deaths": [
+     1922
+    ]
+   },
+   {
+    "path": "txt/p164/m18105.txt",
+    "sha256": "c3004290834f9816fbc72eae43d1042b7a81c4ce282fedd65f9726599ac916c0",
+    "title": "סֵפֶר בְּרֵאשִׁית",
+    "by": [
+     "Micha Josef Berdyczewski"
+    ],
+    "deaths": [
+     1921
+    ]
+   },
+   {
+    "path": "txt/p164/m18106.txt",
+    "sha256": "8bafaa825b89eafea968dd5d5d13aeff3aa2c77ce369f393830b692646c404bc",
+    "title": "יוֹמוֹ שֶׁל מָשִׁיחַ",
+    "by": [
+     "Micha Josef Berdyczewski"
+    ],
+    "deaths": [
+     1921
+    ]
+   },
+   {
+    "path": "txt/p1903/m37542.txt",
+    "sha256": "1bb0a7c6588c9ddd677b5934d22bc271d55563edd8469b05cf603929e5e444a0",
+    "title": "נְאֻם בֶּרֶכְיָה בַּ״ר נַטְרוֹנַאי הַנַּקְדָּן / אֲשֶׁר מְשָׁלִים אֵלֶּה הִצְמִיחָן וְהוֹלִידָן:",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m37543.txt",
+    "sha256": "1987c6501cbae558f1853c77d361840cfbebae64b97b8990d5e1e03ca3310a2d",
+    "title": "משל א: אַרְיֵה וְחַיּוֹת בְּהֵמוֹת",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m37544.txt",
+    "sha256": "f80174eae89add2ca8251b870ec1e2649515a65fcae59e6f0df665355e8d0baa",
+    "title": "משל ב: עַכְבָּר עִם צְפַרְדֵּעַ וָנֶשֶׁר",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m37545.txt",
+    "sha256": "dbe49a1223bca096e41c841a7ee2e6a8518dad1e31c701282fbd7bd6c4c7a9f4",
+    "title": "משל ג: זְאֵב וְשֶׂה בְנָהָר",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m37548.txt",
+    "sha256": "6aad57ccee7abc95e1f740b38971b42893dc458ef4ffab1f43da520a5a1874c7",
+    "title": "משל ו: שֻׁעָל וְדָגִים",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m37549.txt",
+    "sha256": "c22d66d4a1f02f2683cc3c53d55a084f2ac39daf30d5ccc8690bbc23b9b52541",
+    "title": "משל ז: כֶּלֶב, רְחֵלָה, אֲרִי, זְאֵב וָדֹב",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m37550.txt",
+    "sha256": "7d807a0791372b904b8c6f86bde1dcfb9cfd3550f37c8713fbe53defec2f99e9",
+    "title": "משל ח: זְאֵב וְעָגוּר",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m37551.txt",
+    "sha256": "6fa82fe24fc30f2b23e4b3bbe0a8941bae265ff473d03d917ad44c7935c36821",
+    "title": "משל ט: כַּלְבָּה הָרָה וְכַלְבָּה",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m37552.txt",
+    "sha256": "8bf071802fee05c33a3527135b980870af2f6c6f31d0df18e6fa76f906a5643d",
+    "title": "משל י: עַכְבַּר־בַּיִת וְעַכְבַּר־יַעַר",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38320.txt",
+    "sha256": "7b8864e31f3ccbc67184472638104f3119b7c46d0afc371eee367f1e1eddf1d0",
+    "title": "משל עא: זַרְזִיר וּבַת־מֶלֶךְ",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38321.txt",
+    "sha256": "d259d8bec269c8e821071731afda4dcef6c70e7fb66dfb2323bd8590c7c883e5",
+    "title": "משל עב: אַיִל וּרְחֵלִים עֲשָׂרָה",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38324.txt",
+    "sha256": "b06ef583a760a158cd5a951301b493625481f2bd7a349a08ed51b54f1f7f6b68",
+    "title": "משל עה: זְאֵב וְרֹעֶה",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38326.txt",
+    "sha256": "bd6caf31bc297eacc869c8f619789f0d8163cfa97ef48011923def3ff5b4d703",
+    "title": "משל עז: צִפְעוֹן וְאִישׁ",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38327.txt",
+    "sha256": "804ff5ef89afca0792236e3225d5853fd967d4f3309ae0364f6706389ec80df0",
+    "title": "משל עח: קוֹף וָמֶלֶךְ",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38329.txt",
+    "sha256": "1fbef27434eca7f791f6a4dd41955f85402cee05b17262070b415a9804adcc77",
+    "title": "משל פ: אִשָּׁה וּבַעֲלָהּ וּפָרַָשׁ וּמִשְׁנֶה",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38339.txt",
+    "sha256": "576d55cf6b0cd24eda210e65603b3390f1b5dac5a965cd22f1d5cc0914c1921f",
+    "title": "משל פא: חֹלֶה וּבִתּוֹ וְרֹפֵא",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38341.txt",
+    "sha256": "4cb4cb16336b2768e6e53fd4855d596a3eb1c468049b2b1193fd737013774d69",
+    "title": "משל פג: גַּנָּב וּמְכַשֵׁפָה",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38342.txt",
+    "sha256": "d37e2bd8a2c64bce84f6382d36e23c0d362784eaf74f7b3121f3eebb233d3249",
+    "title": "משל פד: סוּס וְסֹחֵר וְאִישׁ",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38343.txt",
+    "sha256": "9020df08cd5ab6279e0a79e1ec0be51c3406ff9e39010dea06ec976533e4cba2",
+    "title": "משל פה: אֲרִי וּזְאֵב וְדֹב וְשֻׁעָל",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38344.txt",
+    "sha256": "8175c6ea6f62ad97c3c66b35fc7f01d140be953cc722af5a2f06f79730f9c0cb",
+    "title": "משל פו: תַּרְנְגוֹלֶת וּגְבִרְתָּהּ",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38347.txt",
+    "sha256": "824dd0283579dfb71a3b116383c19c713d50291602ed5adf7953778407bc4072",
+    "title": "משל פט: פָּרָשׁ נוֹרָא וְאָיֹם",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38389.txt",
+    "sha256": "da3bb66400906b99e9bc63e16db60776820473ba9394cdc6d62e0ee3c73060bf",
+    "title": "משל צג: יֹדֵעַ צַיִד אִישׁ שָׂדֶה",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38390.txt",
+    "sha256": "a21545a920d7cc8a35864be559ac007ec72d23ef102a8a41416c374b8d1a0ec9",
+    "title": "משל צד: שֻׁעָל וְחָתוּל",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38391.txt",
+    "sha256": "2d4ab9eb514b2006da2de7e8a02867bf362b3d7586b26804e882047ac15d7495",
+    "title": "משל צה: פֶּסֶל וְאִישׁ",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38392.txt",
+    "sha256": "ef517b3dc9af5d2cf543d3b5c649cd53d539f5ade88fc01bd7d8444e13634e96",
+    "title": "משל צו:  שְׁפַנִּים וְשָׁפָן",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38393.txt",
+    "sha256": "23fb06121a4b6dfae9c2039ab861e9d64e17aec56845a721416934de1a71feba",
+    "title": "משל צז: שַׁחַל וְעִזִּים וְשֻׁעָל",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38394.txt",
+    "sha256": "1284fb0acef55a086e89a066e4147bd12449a680355810b4485f02c11e900b8d",
+    "title": "משל צח:  עֹרֵב וּנְבֵלָה",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38395.txt",
+    "sha256": "b1b5968876103ba81877e94c52a66368f9024c1bc7a4e4ffd169ed2e97868e05",
+    "title": "משל צט: שֻׁעָל וַעֲגָלָה וְדָגִים",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38396.txt",
+    "sha256": "5e043931e81aceb1a35ff6f40594b5436f3e94e0317b94d24e2198e6cdfedeab",
+    "title": "משל ק: שֵׁד וָאֳנִיָּה",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38560.txt",
+    "sha256": "78de239f6abd24134b01ed4921632e65bce09c22207e26fc07a8ba4e2c1b52cd",
+    "title": "משל קא: סֹחֵר וְלִסְטִים וּפָרָשׁ",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38561.txt",
+    "sha256": "5845db958318d1584b15c2e538a9a6ac9c19f106798637417bb7fa84d88ee956",
+    "title": "משל קב: גָּמָל וִיעֵל־סֶלַע",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38562.txt",
+    "sha256": "f72f0a4a7c796ba8291b70ab7fccfacb35eb95753a1ce27f4cf40a3be6a5d47f",
+    "title": "משל קג: אִישׁ חֹרֵשׁ חֲרִישׁוֹ",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38564.txt",
+    "sha256": "322dc949287069c234b35a8874742117bd4ac3fbfab5c292c0613b06fc6c89c6",
+    "title": "משל קה: חֲזִיר וַאֲרִי וְשֻׁעָל",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38565.txt",
+    "sha256": "d908e6912463736bdac54cc40b72c9af7f051ea0d33205ec2c92d2fb22e74e6a",
+    "title": "אַריֵה וּבְנוֹ",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38566.txt",
+    "sha256": "dedbad247a3a09b9870619c53c4b8b5d2640e4b5a0434475a11d02f6f1b737e9",
+    "title": "משל קז: פִּיל וְאִישׁ שָדֶה",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38567.txt",
+    "sha256": "2bab8d1d606297c3a624ee0b3b233163f7bd367ca8a01acdd7d586d3c0d28d0a",
+    "title": "משל קח: חֻלְדָּה וְעוֹף וְשֻׁעָל וְאַרְנֶבֶת",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38568.txt",
+    "sha256": "5695e265e6d74f78a5e24db53c73fc304b33352a3379d1b9e10d11dc79e5b529",
+    "title": "משל קט: סַרְטָן צְפַרְדְּעִים וְעָגוּר",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38569.txt",
+    "sha256": "767ae9482a89f56042f50a00c1cd6c21cec999c4d35f3492f84234956288c6bb",
+    "title": "משל קי: נְמָלָה וְעַכְבָּר",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1488/m38570.txt",
+    "sha256": "f45708811d00b3be66008d09b7fcab432e1a921e66531d4f56e81361fb76ca06",
+    "title": "האיה הצוֹלעת",
+    "by": [
+     "Daṿid Leṿenṭhal"
+    ],
+    "deaths": [
+     1868
+    ]
+   },
+   {
+    "path": "txt/p1903/m38581.txt",
+    "sha256": "a64748ec2db7dd959eecfabec7eb8c0e9672feffe79e66e2c2c9c61fa287220f",
+    "title": "משל קיא: שְׂמָמִית וּמֶלֶךְ וְעֶבֶד",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38582.txt",
+    "sha256": "e07b9ebb328d2bb0188cff91eff0a690c3d3fe3b135100096b998f9bdf9658bd",
+    "title": "משל קיב: אִישׁ סֶלַע וְעַכְבָּר",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38584.txt",
+    "sha256": "0b7f84ef57abdeac4b49621f162ebde4c556940edd3ae7a00a99ef91c6420d10",
+    "title": "משל קיד: תִּנְשֶׁמֶת וְרֹכְלִים",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38585.txt",
+    "sha256": "292ff938f4a8559a384d084acc96c51690f146ef9fe0c4fbb5abf719c7b9cee5",
+    "title": "משל קטו: זָקֵן וּבָנָיו וְהֶגְמוֹן וַאֲנָשָׁיו",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38586.txt",
+    "sha256": "b8b07434f9263debca7c1a15bbbf37aa6bef4176280e484f17a1183e78dda010",
+    "title": "משל קטז: זָקֵן וּבְנוֹ וְדָג וְלִוְיָתָן",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38587.txt",
+    "sha256": "4aac033bb335b581ac09b61da36d94572c8621004f135941e9250ee4c6eea525",
+    "title": "משל קיז: שֻׁעָל וּזְאֵב",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38588.txt",
+    "sha256": "6c399aa47979f39ed134234efee8a84498ce3f21450555116fea42651c28b7e0",
+    "title": "משל קיח: בָּחוּר וְרֵיקִים וְאִשָּׁה וְשֹׁפֵט",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1903/m38589.txt",
+    "sha256": "477e9f464d7146aa61a6961da295a7936b7f4b30fe42674c3804fce5d5731822",
+    "title": "משל קיט: הַקַּנַּאי וְהַחֶמְדָּן",
+    "by": [
+     "Berechiah ha-Nakdan"
+    ],
+    "deaths": [
+     1300
+    ]
+   },
+   {
+    "path": "txt/p1488/m38948.txt",
+    "sha256": "cffa4a7fcf688ec3d87fcd1a348d373550d5e7e9f297f09b1eb2307b7ed7d678",
+    "title": "חזות קשה",
+    "by": [
+     "Daṿid Leṿenṭhal"
+    ],
+    "deaths": [
+     1868
+    ]
+   },
+   {
+    "path": "txt/p1488/m38949.txt",
+    "sha256": "0a7b0b496f20b272de688825145c8f2b1149a01962f1a6ccfb6a31a0720826a3",
+    "title": "ההוה והעתיד",
+    "by": [
+     "Daṿid Leṿenṭhal"
+    ],
+    "deaths": [
+     1868
+    ]
+   },
+   {
+    "path": "txt/p1488/m38951.txt",
+    "sha256": "c05733c7af27d59e33b4fc9b9c22638eda33aa0daf3f763b32cebc359e0ad696",
+    "title": "מליצה אחת תמה זכה וברה",
+    "by": [
+     "Daṿid Leṿenṭhal"
+    ],
+    "deaths": [
+     1868
+    ]
+   },
+   {
+    "path": "txt/p117/m44548.txt",
+    "sha256": "8e620d39bebb36908ffbc0941f3c711ad5506c59ee85d990f882fb36955aab2b",
+    "title": "פְּנֵי מֹשֶׁה",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44549.txt",
+    "sha256": "b184a5b0411ccaf7db6081714c00e8c91ecdd6d4e6e3019f51d8b3e8b38d389c",
+    "title": "הַדְּרוֹר",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44550.txt",
+    "sha256": "16eaf15bda34323be9093a26cacc6df85fe39b0313e71664d64159bcdb541fe5",
+    "title": "הַגִַּלְגְּלוֹן",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44551.txt",
+    "sha256": "db9fa77e186229dac60b1371b9395dcf1f2da36f14f3d994daa30a46a3b39198",
+    "title": "ל\"ג בָּעֹמֶר",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44552.txt",
+    "sha256": "a5fc000b0bf1df0df36e48a6e5275c663e162d40d7eb4add3663e92e3ed05264",
+    "title": "הַשֶׂה הַשּׁוֹבֵב",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44562.txt",
+    "sha256": "b87c69283a31ea0c29f3229f628fb69195d29e0c8e02210a01c6e09914f814dd",
+    "title": "הָעוֹף הַנִּפְלָא",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44563.txt",
+    "sha256": "9c204c68265e404d89e093056bc6f4500ce4da792597bfdd95e09c085d5e0359",
+    "title": "מֶלֶךְ הָעוֹפוֹת",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44564.txt",
+    "sha256": "3c5745e5478ecf7282f99995b5d2f49b8823da9d6272c3daedb40c5fd5ee3f12",
+    "title": "חֶמְדָּן הַיָּפֶה",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44565.txt",
+    "sha256": "3b3628dcfe102b3dc21d523b9a467f2d65a6a4086b37a1c54cd187f0ddb5acc1",
+    "title": "מַלְאֲכֵי הָאָבִיב",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44566.txt",
+    "sha256": "0fb07b57d4d209e00a74ce13eed9e0825798519c83b9e4a088ff4ab07b020998",
+    "title": "הַתּוֹמִים",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44567.txt",
+    "sha256": "5cf510f40e3db423747d4a2722e8a132a56e67846757fc682436303fdd320cd0",
+    "title": "הָרָעָב",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44568.txt",
+    "sha256": "a3e8ccb9da45e3e20a8ffb0ff58b8d2964e45544f0732437653430fdc23196c8",
+    "title": "הַפְּרוּטָה הָאַח‎ֲּרוֹנָה",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44569.txt",
+    "sha256": "073a4dfaa9de7f58662d02bebb938da41876a668fac07967a5c382cc6f83dc02",
+    "title": "עֲבוֹדַת הָעֲנִיִּים",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44604.txt",
+    "sha256": "f545f4b6235d2018d5b911d4a1818974875f237ab2b888f9018d79dd16b3bd1f",
+    "title": "חַד גַדְיָא",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44605.txt",
+    "sha256": "922920bca759e936ed9c009a0aaa5b257a58b732ed3e97cc843e0630dc8706bb",
+    "title": "הָאֶפְרָתִים וְהָעֲבָדִים",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44606.txt",
+    "sha256": "797235be42b165e335eb29c7cffac25be53666c08ec79a656e60137abca78955",
+    "title": "הָרֵע בָּרָקִיעַ",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44607.txt",
+    "sha256": "58919e8095ff57607a9ddd3f97104730544ddd7d19495242bfe1262e5e849eef",
+    "title": "אֹרְחַת הַצִּפֳּרִים",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44608.txt",
+    "sha256": "0ed336bd3897b8f07f557471d28dd6da596f470b8d18fa16238160dcea5bcb5b",
+    "title": "הָאֶזְרָחִים וְהַנּוֹדְדִים",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44609.txt",
+    "sha256": "5e607bdd0fd776c9bb981a040dcac00b0d01eb154e5527c94b4a15b5c678fc61",
+    "title": "אַרְגַּז הַתּוֹלָדָה",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m44610.txt",
+    "sha256": "b844ae501546c33c5bc02c2e1746f9dfe931e160771e7b337833e85d18234abb",
+    "title": "עֲפַר הַקֹּדֶשׁ",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m45176.txt",
+    "sha256": "f95757b4dcf0d5111f6c1ea1f2a52175c9d40dc05ab2cf283a3f52a99e6d2275",
+    "title": "יוֹסִי פֶּתִי - אַגָּדָה",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m47258.txt",
+    "sha256": "6ba4ae8122938a49fc682e2a57b98a9405512aabe76d913acaa75c047a11aba5",
+    "title": "הַסְּבִיבוֹן",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p117/m49606.txt",
+    "sha256": "66afde3eeeb37fd38b37a841e1b1dc4705613101f1ef51ce48f9ca7ce16e2f86",
+    "title": "בָּעִיר וּבַיָּעַר",
+    "by": [
+     "Judah Steinberg"
+    ],
+    "deaths": [
+     1908
+    ]
+   },
+   {
+    "path": "txt/p712/m56423.txt",
+    "sha256": "2fea1df16b08401f14cf7aa1c95796ee8d85564f0691a565bce0091e30ab2903",
+    "title": "האדם והארי",
+    "by": [
+     "Jacob Eichenbaum"
+    ],
+    "deaths": [
+     1861
+    ]
+   },
+   {
+    "path": "txt/p142/m59067.txt",
+    "sha256": "9a2ca7ee1d2ecbcaf71c424176a574ce1257ca813166fcca3b7e0f0ebcd8d56a",
+    "title": "החידה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59068.txt",
+    "sha256": "b392a4a25d996dc327f561a6f382b6d8f45288e5ca899894c3eb89a46703b276",
+    "title": "העכבר והצפור והנקניק",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59069.txt",
+    "sha256": "30e158247cc582822bb7b05573f127682f14c2ae6eae4cfdaa3dad021f45ae9a",
+    "title": "ירקמה, האשה הממונה על השלג",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59070.txt",
+    "sha256": "2e63f519db310c2ef70a4f850d79c3f812d1a6ef59734c0a4eeef3a5985e434f",
+    "title": "שבעה הערבים",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59071.txt",
+    "sha256": "7bef8ee31b6c5f201602460578304b67e1542ccfe3c8e7c36a6939d06592630e",
+    "title": "אדמונית",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59072.txt",
+    "sha256": "ff57fb259507e36a2f26a040ea0757791f7acf5b7656b1198374d3bc05955c69",
+    "title": "מנגני עיר אלקוש",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59073.txt",
+    "sha256": "fe591994eb140c7e4c939a7d9dd76c6ceed52e7b7b9b08670dc66fdcb9d9c8ab",
+    "title": "העצם המנגנת",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59074.txt",
+    "sha256": "7fa9033f9a96a8f5a75cac5ab94b72fe2a7de89c4d522a3eacc7c3ad956db773",
+    "title": "השטן ושלש שערות הזהב",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59075.txt",
+    "sha256": "5654441cfad6cb9f9e484b944713cc0bd1ae3b03bab96a6d336cd6f806fa9ecb",
+    "title": "פרעש ויתוש",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59076.txt",
+    "sha256": "4e3830eca62a7b26a27c7098770d3cb26a9c22c9a8b6fb250292ba21e53c78ea",
+    "title": "הנערה בלי ידים",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59077.txt",
+    "sha256": "4aaa2e62cd2f91433927e057437a0e3fd36d1335edee9b33eb823c4899cd7bf0",
+    "title": "דן הפקח",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59078.txt",
+    "sha256": "df21d6eedaf91415cf6e365896e235c6baac0595cad4719602ead7716139291a",
+    "title": "שלש הלשונות",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59079.txt",
+    "sha256": "5405de19cf75840034988bdc90ea068fc6e03f3451c25424b1fd22319aa3daaa",
+    "title": "לאה החכמה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59080.txt",
+    "sha256": "6d6f7184220da9dfcb09c5bf436ec033bfe5b81ea297d4ae86fe7c1f0e0aec6f",
+    "title": "החיט בשמים",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59081.txt",
+    "sha256": "59ca5984c2d82bbfc5a8fb3f034913b8e59c7fb062c47cffad2459c5f73902d6",
+    "title": "שלחן ערוך, חמור זהב ומקל, הגלה מן השק",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59082.txt",
+    "sha256": "fb1807f09d6fd2eaeb518890263df7eafdcb88849408eb77f662dea915f1b4ff",
+    "title": "בהן יד",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59083.txt",
+    "sha256": "2e5f28fdddcf3738ac66f483b9d13aa88511b42271b0ff1e1380581f62047595",
+    "title": "חתנת אשת השועל",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59084.txt",
+    "sha256": "633d42b12c43e253f06e277775f8932e37d153740f8e476c1dd2b14dad25d96d",
+    "title": "הגמדים",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59085.txt",
+    "sha256": "6cb226b8fd37779c9a7f575f9392fbeedc39bf2d5f1c0c882e93af3fa951cd93",
+    "title": "הגזלן החתן",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59086.txt",
+    "sha256": "342c28e3c09cc5f16bfd05c909fedc8c78842eaa19219d1e49172a516e391176",
+    "title": "אליפלט הגביר",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59087.txt",
+    "sha256": "2f99fd2d2490114dc8f5124fa7c18a09bbd38fe4f619d10508ac61e36894d69b",
+    "title": "הסנדק",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59088.txt",
+    "sha256": "d84a7f4e7b04223bbb59f3ece0eab75a5ff53a08071827a8a61e962b6525bcd7",
+    "title": "עדה המכשפה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59089.txt",
+    "sha256": "bf81e494a3e89e2b0089dc62bf718a6dd39a87cc0d830f96d4fa9c1792825a40",
+    "title": "מלאך המות − סנדק",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59090.txt",
+    "sha256": "1cbe1bcc100c4ae4c62b19aa1c93f2d49fac6ec1ae5b52e81adbcda47841a9fa",
+    "title": "אצבעוני וכל המוצאות אותו",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59091.txt",
+    "sha256": "281e24fc7ab12f5394a217e4770feb6b3b12eea20005311f6e2f5dccc6969470",
+    "title": "הצפור אשר לחמור בן בעור",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59092.txt",
+    "sha256": "23f8eadbc0ddd8ae4fda9829f4f0e0084ecd261e9dcaa94333127dc22328a05f",
+    "title": "עץ הלבונה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59093.txt",
+    "sha256": "0a748c85a173e7b21dc29d6fad094e19438c8b7975fce4dc18d9261548c6d064",
+    "title": "שולטן הזקן",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59094.txt",
+    "sha256": "756f35fed56c227594b853a76f2f780b130aecc260a292c0c4fd63387b023740",
+    "title": "ששה אוזי השדה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59095.txt",
+    "sha256": "3c3555dac61bfa5bb61fac5d3f3056c3cfb553e4c8e99a95cc29f40efbdf54e5",
+    "title": "החידה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59096.txt",
+    "sha256": "d86868d9123dea602c55d53da2d190bdc8ae1a51e644f416b18ea6af36858e82",
+    "title": "העכבר והצפור והנקניק",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59097.txt",
+    "sha256": "189d5b335c77adb309a1fdb153532ec3375c6f3bd6e0512838647b04a7c2d3a5",
+    "title": "ירקמה, האשה הממונה על השלג",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59098.txt",
+    "sha256": "7fcc1fe39e7853348de413bb13e480ee0100a6e814cef65d51ecbff9b63a5dfe",
+    "title": "שבעה הערבים",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59099.txt",
+    "sha256": "afdce4800bb1494edcb175f1855eaeae373a16054280ce89735fdbc447eca8eb",
+    "title": "אדמונית",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59100.txt",
+    "sha256": "49eea992dd3a411fb3a4f859d038cabf68ebf4851f607ff94f1af917f2390bb6",
+    "title": "מנגני עיר אלקוש",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59101.txt",
+    "sha256": "5d0086dceb19c8543a9a61b5ed8bfee309837219fa7562b9711f558af98500f1",
+    "title": "העצם המנגנת",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59102.txt",
+    "sha256": "36ce13ae3cf525b93f0a80dad540c0e1a3a24e1cc2335d6c54d137e624d13489",
+    "title": "השטן ושלש שערות הזהב",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59103.txt",
+    "sha256": "3ea39f4a143c50756f022d6d5804e5799c38ac211dc16060f2538172b78441b2",
+    "title": "פרעש ויתוש",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59104.txt",
+    "sha256": "813922a89007afdced9b99766045b18713722429f21e205fa22981d6488580c9",
+    "title": "הנערה בלי ידים",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59105.txt",
+    "sha256": "de6624dc7103260db086491c3ebefa4d7700414550c3c4189a6c7a5fd6e10ac5",
+    "title": "דן הפקח",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59106.txt",
+    "sha256": "93634c86e2e161c3c68700967accbc1434c316cba2e51aad26c60f474662aa28",
+    "title": "שלש הלשונות",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59107.txt",
+    "sha256": "88b9e29d7e3efa82240c0eb5aa8261d281abf6d613a30f682175ca31b4486837",
+    "title": "לאה החכמה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59108.txt",
+    "sha256": "ab6fbaf3ecd729e023f0f9094c03fea18001bb0ca1d2f1bdc264baf7667f4ecc",
+    "title": "החיט בשמים",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59109.txt",
+    "sha256": "c1af9fba4b4c2c725b8984010726bac22b40d2e6b393a50b21886a95ae3bc706",
+    "title": "שלחן ערוך, חמור זהב ומקל, הגלה מן השק",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59110.txt",
+    "sha256": "111f1ec2ef7eccbaca67c456282c8354797ed93097b8b59547eb68843cbcb0f5",
+    "title": "בהן יד",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59111.txt",
+    "sha256": "ebf24c7819939a4c1f052e81f6f587e5ce1d77d61ebc50c736e19584e68c4b56",
+    "title": "חתנת אשת השועל",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59112.txt",
+    "sha256": "1966440344c8d71a48640c8999a2053755c4e9521ee2a7e9c702df93adc58368",
+    "title": "הגמדים",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59113.txt",
+    "sha256": "86de8bc832a1146fa108684591ba303049087081691a9d87225c27f358bf17c9",
+    "title": "הגזלן החתן",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59114.txt",
+    "sha256": "bfacd10b10073d5c7bde99456916b68c27db4f9cc35fcec9faf8d29bf0e26770",
+    "title": "אליפלט הגביר",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59115.txt",
+    "sha256": "22dfa708de46e4d09984a01bfab4316d9eab650ced4ae0ba18f53fd3839366e7",
+    "title": "הסנדק",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59116.txt",
+    "sha256": "dc56b8cad621334dbcb1f78734ba103b7c73a9db2385bd37501102eb07817294",
+    "title": "עדה המכשפה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59117.txt",
+    "sha256": "d4ee20db98b550d92283923c8c6fc920b20211dd1ca1277dce72b7e38e64e331",
+    "title": "מלאך המות − סנדק",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59118.txt",
+    "sha256": "7d91f7bec2c50852e9bb9eb28feb5f468c28e3a86401fe1de63e7d99f75dea3e",
+    "title": "אצבעוני וכל המוצאות אותו",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59119.txt",
+    "sha256": "1701545bd1ad3ec998e38ef04ed139f7d0f62c49731f9188266a7c662b876318",
+    "title": "הצפור אשר לחמור בן בעור",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59120.txt",
+    "sha256": "06fda9c67ad7d75da3707bc2ef1de42ea1214bd894f34025f84897d6779cdf4e",
+    "title": "עץ הלבונה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59121.txt",
+    "sha256": "7568bf9da975b48736ff620477050e295ac291a85c6de1370c6fc4ece9c2b988",
+    "title": "שולטן הזקן",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   },
+   {
+    "path": "txt/p142/m59122.txt",
+    "sha256": "eec2a9d62abca1fb5b548cda0c91832a219cabe86f75e452cd18369263b0333c",
+    "title": "ששה אוזי השדה",
+    "by": [
+     "Wilhelm Grimm",
+     "Jacob Grimm",
+     "David Frischmann"
+    ],
+    "deaths": [
+     1859,
+     1863,
+     1922
+    ]
+   }
+  ]
  }
 }
