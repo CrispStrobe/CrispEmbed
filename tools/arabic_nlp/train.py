@@ -1,6 +1,7 @@
 """Fit an experimental surface-token model. No corpus downloads."""
 
 import argparse
+from functools import lru_cache
 from pathlib import Path
 import unicodedata as ud
 import torch
@@ -15,6 +16,7 @@ REL = "root nsubj obj case obl amod nmod punct advmod cc conj other".split()
 NER = "O PER LOC ORG".split()
 
 
+@lru_cache(maxsize=131072)
 def norm(w):
     w = ud.normalize("NFC", w).translate(
         str.maketrans("أإآٱى٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "ااااي01234567890123456789", "ـ")

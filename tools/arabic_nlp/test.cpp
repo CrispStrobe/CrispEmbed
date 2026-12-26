@@ -8,6 +8,15 @@ void check(bool b) {
     if (!b) throw std::runtime_error("contract failed");
 }
 int main(int argc, char ** argv) {
+    check(tokenize("λόγος; τίς;", "grc").sentences.size() == 2);
+    check(tokenize("בְּרֵאשִׁית־בָּרָא׃ אָמַר", "he").sentences.size() == 2);
+    check(tokenize("مي‌كنم", "fa").tokens.at(0).norm == "می‌کنم");
+    check(tokenize("Ārma virumque.", "la").tokens.size() == 3);
+    check(normalize("A\u0304", "la") == "A");
+    auto latin = tokenize("Jūlĭæ Vœ uirumque Itaque atque", "la");
+    check(latin.tokens[0].norm == "Iuliae" && latin.tokens[1].norm == "Uoe");
+    check(latin.tokens[2].segments == std::vector<std::string>({ "uirum", "que" }));
+    check(latin.tokens[3].segments.empty() && latin.tokens[4].segments.empty());
     Arabic lite;
     Doc d = lite.process("  «أَيْنَ أحمد؟»\nفي القـاهرة ١٢٫٥٠. ");
     check(d.sentences.size() == 2 && d.tokens.size() == 9);

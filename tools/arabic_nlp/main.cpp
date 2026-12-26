@@ -1,10 +1,10 @@
-#include "nlp/arabic.h"
+#include "nlp/pipeline.h"
 #include <iostream>
 #include <iterator>
 #include <stdexcept>
 int main(int argc, char ** argv) {
     try {
-        crisparabic::Options o;
+        crispnlp::Options o;
         std::string text;
         bool provided = false;
         for (int i = 1; i < argc; ++i) {
@@ -13,7 +13,9 @@ int main(int argc, char ** argv) {
                 if (++i >= argc) throw std::invalid_argument("missing value for " + arg);
                 return argv[i];
             };
-            if (arg == "--model")
+            if (arg == "--language")
+                o.language = value();
+            else if (arg == "--model")
                 o.model = value();
             else if (arg == "--manifest")
                 o.manifest = value();
@@ -28,7 +30,8 @@ int main(int argc, char ** argv) {
             else if (arg == "--threads")
                 o.threads = std::stoi(value());
             else if (arg == "--help") {
-                std::cout << "crisp-ar [--model FILE] [--manifest FILE --sha256 HASH] [--diacritizer FILE] [--threads "
+                std::cout << "crisp-ar [--language ar|grc|he|fa|la] [--model FILE] [--manifest FILE --sha256 HASH] "
+                             "[--diacritizer FILE] [--threads "
                              "N] [--encoder FILE] [--ner FILE] [TEXT]\n";
                 return 0;
             } else if (!provided && arg.rfind("--", 0) != 0) {
@@ -38,7 +41,7 @@ int main(int argc, char ** argv) {
                 throw std::invalid_argument("unexpected argument " + arg);
         }
         if (!provided) text.assign(std::istreambuf_iterator<char>(std::cin), {});
-        crisparabic::Arabic model(o);
+        crispnlp::Pipeline model(o);
         std::cout << model.process(text).json() << '\n';
     } catch (const std::exception & e) {
         std::cerr << e.what() << '\n';

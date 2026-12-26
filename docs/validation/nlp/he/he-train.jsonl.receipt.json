@@ -1,0 +1,40 @@
+{
+  "language": "he",
+  "license": "CC-BY-4.0",
+  "credit": "Israeli Association of Human Language Technologies (IAHLT) and the Hebrew-IAHLTKnesset contributors",
+  "repository": "IAHLT/UD_Hebrew-IAHLTKnesset",
+  "revision": "604cb05eacc95e2fc83a5b7b888815f22953b829",
+  "license_file": "COPYING",
+  "source": "iahlt-knesset",
+  "mode": "train",
+  "inputs": {
+    "train": {
+      "he_iahltknesset-ne-ud-train.conllu": "bf081634dbefb2eca1cb4ed5e576f8274de923ffaa07b8e15aae33545bfb4f40",
+      "he_iahltknesset-ne-ud-train.biose": "7f5df7a4b732e2e828192444c25f4863cf6847e25f7d83f3f8ca11a11ed546bf"
+    },
+    "dev": {
+      "he_iahltknesset-ne-ud-dev.conllu": "f07b403c446f98f229246147fa79255f9f7e66aa3ae8e927e98c4d749104910b",
+      "he_iahltknesset-ne-ud-dev.biose": "d26da55b6434097b6c51da1837e59bc3c152553da6ceea3633abd8b56fd0d115"
+    }
+  },
+  "projection": "surface-v1",
+  "output_sha256": "6f6dc8869ddf464441c447eca58f18fd7d9c8a2f0667bfd5ebfad625a7fbb38f",
+  "counts": {
+    "train": {
+      "source_sentences": 996,
+      "ner_aligned": 996,
+      "emitted_sentences": 996,
+      "emitted_tokens": 17675,
+      "ner_labeled_tokens": 17298,
+      "ner_entity_tokens": 639
+    },
+    "dev": {
+      "source_sentences": 268,
+      "ner_aligned": 268,
+      "emitted_sentences": 268,
+      "emitted_tokens": 4470,
+      "ner_labeled_tokens": 4326,
+      "ner_entity_tokens": 167
+    }
+  }
+}

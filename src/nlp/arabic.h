@@ -33,12 +33,14 @@ struct Doc {
     auto end() const { return tokens.end(); }
     std::string json() const;
 };
-std::string normalize(const std::string & text);
-Doc tokenize(const std::string & text);
+bool supported_language(const std::string & language);
+std::string normalize(const std::string & text, const std::string & language = "ar");
+Doc tokenize(const std::string & text, const std::string & language = "ar");
 double similarity(const Doc & a, const Doc & b);
 struct Options {
     std::string model, manifest, sha256, diacritizer, encoder, ner;
     int threads = 1;
+    std::string language = "ar";
 };
 // Contexts own their weights. Use one instance per concurrent caller.
 class Arabic {

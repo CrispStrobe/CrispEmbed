@@ -1,0 +1,37 @@
+{
+  "iahlt-knesset": {
+    "language": "he",
+    "license": "CC-BY-4.0",
+    "credit": "Israeli Association of Human Language Technologies (IAHLT) and the Hebrew-IAHLTKnesset contributors",
+    "repository": "IAHLT/UD_Hebrew-IAHLTKnesset",
+    "revision": "604cb05eacc95e2fc83a5b7b888815f22953b829",
+    "license_file": "COPYING",
+    "splits": {
+      "train": {
+        "he_iahltknesset-ne-ud-train.conllu": "bf081634dbefb2eca1cb4ed5e576f8274de923ffaa07b8e15aae33545bfb4f40",
+        "he_iahltknesset-ne-ud-train.biose": "7f5df7a4b732e2e828192444c25f4863cf6847e25f7d83f3f8ca11a11ed546bf"
+      },
+      "dev": {
+        "he_iahltknesset-ne-ud-dev.conllu": "f07b403c446f98f229246147fa79255f9f7e66aa3ae8e927e98c4d749104910b",
+        "he_iahltknesset-ne-ud-dev.biose": "d26da55b6434097b6c51da1837e59bc3c152553da6ceea3633abd8b56fd0d115"
+      },
+      "test": {
+        "he_iahltknesset-ne-ud-test.conllu": "cf8fec44597070e54d41c5c00b5fb4eb0778d1eaee9ba7f97c06d2cfec11577d",
+        "he_iahltknesset-ne-ud-test.biose": "d68cab90e1f3ecd0b602f1badadb32689df89ba07bd0f56848cd7b84dbbfe0c0"
+      }
+    }
+  },
+  "padt": {
+    "language": "ar",
+    "license": "CC-BY-NC-SA-3.0",
+    "credit": "Prague Arabic Dependency Treebank authors and the Universal Dependencies Arabic PADT contributors",
+    "repository": "UniversalDependencies/UD_Arabic-PADT",
+    "revision": "30c8a6fc7f16adee5b2986632d3786b56aef2e6c",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+      }
+    }
+  }
+}

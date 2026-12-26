@@ -98,6 +98,7 @@ void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked) {
 
 struct Arabic::Impl {
     int threads;
+    std::string language;
     std::unique_ptr<Context> context;
     std::unique_ptr<crispembed_ar_morph, decltype(&crispembed_ar_morph_free)> morph{ nullptr,
                                                                                      crispembed_ar_morph_free };
@@ -109,13 +110,15 @@ struct Arabic::Impl {
     std::unique_ptr<void, decltype(&crispembed_ner_free)> ner{ nullptr, crispembed_ner_free };
 #endif
     bool external = false;
-    explicit Impl(const Options & o) : threads(o.threads) {
+    explicit Impl(const Options & o) : threads(o.threads), language(o.language) {
+        if (!supported_language(language)) throw std::invalid_argument("unsupported language");
+        if (language != "ar" && !o.manifest.empty()) throw std::invalid_argument("Camel Morph requires Arabic");
         // CRISPEMBED_ARABIC_NLP=1 enables the experimental Arabic document pipeline.
         if (!core_env::on("CRISPEMBED_ARABIC_NLP"))
             throw std::runtime_error("set CRISPEMBED_ARABIC_NLP=1 to enable Arabic NLP");
         if (threads < 1 || threads > 64) throw std::invalid_argument("threads outside 1..64");
         char error[512] = {};
-        if (!o.model.empty()) context = std::make_unique<Context>(o.model);
+        if (!o.model.empty()) context = std::make_unique<Context>(o.model, language);
         if (o.manifest.empty() != o.sha256.empty()) throw std::invalid_argument("provide both manifest and sha256");
         if (!o.manifest.empty()) {
             morph.reset(crispembed_ar_morph_open(o.manifest.c_str(), o.sha256.c_str(), 0, error, sizeof(error)));
@@ -124,8 +127,8 @@ struct Arabic::Impl {
         if (!o.diacritizer.empty()) {
             dia.reset(crispembed_diacritizer_open(o.diacritizer.c_str(), threads, error, sizeof(error)));
             if (!dia) throw std::runtime_error(error);
-            if (std::string(crispembed_diacritizer_language(dia.get())) != "ar")
-                throw std::invalid_argument("expected Arabic diacritizer");
+            if (std::string(crispembed_diacritizer_language(dia.get())) != language)
+                throw std::invalid_argument("diacritizer language mismatch");
         }
 #ifdef CRISP_AR_FULL
         if (!o.encoder.empty()) {
@@ -176,7 +179,7 @@ struct Arabic::Impl {
 };
 Arabic::Arabic(const Options & o) : impl(std::make_shared<Impl>(o)) {}
 Doc Arabic::process(const std::string & text) {
-    Doc d = tokenize(text);
+    Doc d = tokenize(text, impl->language);
     if (d.tokens.empty()) {
         if (impl->dia) d.diacritized = text;
         return d;
@@ -186,10 +189,11 @@ Doc Arabic::process(const std::string & text) {
         crispembed_diacritizer_result r{};
         std::unique_ptr<crispembed_diacritizer_result, decltype(&crispembed_diacritizer_result_free)> guard(
             &r, crispembed_diacritizer_result_free);
-        if (crispembed_diacritizer_restore(impl->dia.get(), text.data(), text.size(), 0, &r))
+        if (crispembed_diacritizer_restore(impl->dia.get(), text.data(), text.size(),
+                                           impl->language == "grc" ? CRISPEMBED_DIACRITIZER_GREEK_SPELLING : 0, &r))
             throw std::runtime_error("diacritization failed");
         d.diacritized.assign(r.text, r.text_length);
-        auto m = tokenize(d.diacritized);
+        auto m = tokenize(d.diacritized, impl->language);
         if (m.tokens.size() == d.tokens.size())
             for (size_t i = 0; i < m.tokens.size(); ++i)
                 if (m.tokens[i].norm == d.tokens[i].norm) marked[i] = m.tokens[i].text;

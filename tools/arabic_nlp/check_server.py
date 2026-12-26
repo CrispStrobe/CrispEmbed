@@ -15,24 +15,40 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("build", type=Path)
     parser.add_argument("--port", type=int, default=19081)
+    parser.add_argument("--v2", action="store_true")
     args = parser.parse_args()
     base = f"http://127.0.0.1:{args.port}"
     env = dict(os.environ, CRISPEMBED_ARABIC_NLP="1")
     text = "سافر أحمد إلى القاهرة."
     with tempfile.TemporaryDirectory() as home:
         env.update(HOME=home, XDG_CACHE_HOME=home, CRISPEMBED_CACHE_DIR=home)
-        for size in ("sm", "md", "lg"):
-            for quant in ("f32", "f16", "q8_0", "q4_k"):
-                alias = f"ar-core-{size}-{quant}"
-                cmd = [args.build / "crispembed", "--arabic-nlp", alias, text]
-                result = json.loads(sp.check_output(cmd, env=env))
-                offline = json.loads(
-                    sp.check_output([cmd[0], "--offline", *cmd[1:]], env=env)
-                )
-                assert result == offline
+        if args.v2:
+            receipt = (
+                Path(__file__).resolve().parents[2]
+                / "docs/validation/crisparabic/v2/precision.json"
+            )
+            aliases = [
+                key.replace("ar_v2_", "ar-v2-")
+                for key in json.loads(receipt.read_text())["published"]
+            ]
+        else:
+            aliases = [
+                f"ar-core-{size}-{quant}"
+                for size in ("sm", "md", "lg")
+                for quant in ("f32", "f16", "q8_0", "q4_k")
+            ]
+        for alias in aliases:
+            cmd = [args.build / "crispembed", "--arabic-nlp", alias, text]
+            result = json.loads(sp.check_output(cmd, env=env))
+            offline = json.loads(
+                sp.check_output([cmd[0], "--offline", *cmd[1:]], env=env)
+            )
+            assert result == offline
+            assert sum(t["dep"] == "root" for t in result["tokens"]) == 1
+            if not args.v2:
                 assert result["tokens"][0]["pos"] == "VERB"
                 assert result["entities"][0]["label"] == "PER"
-                print(alias, "fresh + offline passed", flush=True)
+            print(alias, "fresh + offline passed", flush=True)
         cmd = [
             args.build / "crispembed-server",
             "--offline",

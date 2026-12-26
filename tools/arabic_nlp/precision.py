@@ -43,17 +43,29 @@ def decode(labels, arcs, words):
     return result
 
 
-def dump(path, source, words):
+def dump(path, source, words, language="ar"):
     weights = {
         p.name: torch.from_numpy(p.data.copy()) for p in GGUFReader(str(source)).tensors
     }
-    net = Model(weights["encoder.weight"].shape[0])
+    v2 = "mixer.weight" in weights
+    if v2:
+        import fit
+
+        net = fit.Model(weights["encoder.weight"].shape[1]).eval()
+    else:
+        net = Model(weights["encoder.weight"].shape[0])
     net.load_state_dict(weights)
     writer = GGUFWriter(str(path), "crisp_ar_ref")
     gold = []
     for i, row in enumerate(words):
         with torch.no_grad():
-            h, y, a = [v.numpy() for v in net(features(row))]
+            if v2:
+                values = net(
+                    fit.features(row, language)[None], torch.tensor([len(row)])
+                )
+                h, y, a = [v[0].numpy() for v in values]
+            else:
+                h, y, a = [v.numpy() for v in net(features(row))]
         gold.append(decode(y, a, row))
         for key, data in {
             "hidden": h,
@@ -70,10 +82,10 @@ def dump(path, source, words):
     return gold
 
 
-def compare(build, path, ref, words, gold):
+def compare(build, path, ref, words, gold, language="ar"):
     text = "".join(" ".join(row) + "\n" for row in words)
     lines = sp.check_output(
-        [build / "crispembed-diff-arabic", path, ref], input=text, text=True
+        [build / "crispembed-diff-arabic", path, ref, language], input=text, text=True
     ).splitlines()
     scores = {}
     matches = []

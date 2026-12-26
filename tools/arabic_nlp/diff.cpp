@@ -4,15 +4,16 @@
 #include <stdexcept>
 using namespace crisparabic;
 int main(int argc, char ** argv) {
-    if (argc != 3) return 2;
-    Context model(argv[1]);
+    if (argc != 3 && argc != 4) return 2;
+    const std::string language = argc == 4 ? argv[3] : "ar";
+    Context model(argv[1], language);
     crispembed_diff::Ref ref;
     if (!ref.load(argv[2])) return 3;
     std::string line;
     int id = 0;
     std::cout.precision(10);
     while (std::getline(std::cin, line)) {
-        Doc doc = tokenize(line);
+        Doc doc = tokenize(line, language);
         if (doc.sentences.size() != 1) return 4;
         auto s = doc.sentences.front();
         auto r = model.predict(doc, s, 1);

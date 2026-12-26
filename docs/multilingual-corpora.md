@@ -1,0 +1,154 @@
+# Arabic, Latin, Ancient Greek, Hebrew and Persian in CrispEmbed
+
+The [Arabic training guide](arabic-training.md) documents the three Arabic models. A separate Hebrew pilot uses parliamentary speech. Latin, Ancient Greek and Persian have tokenization and normalization support and source inventories. None has a trained contextual head in this release.
+
+## Shared runtime
+
+Build [the optional document pipeline](arabic-nlp.md) and enable its existing runtime gate. The standalone CLI defaults to Arabic. Supply a local, matching GGUF to enable contextual tagging. The C ABI and HTTP route remain Arabic-specific.
+
+```sh
+export CRISPEMBED_ARABIC_NLP=1
+build-lite/crisp-ar --language la 'Arma virumque cano.'
+build-lite/crisp-ar --language grc 'τί ἐστιν ἀλήθεια;'
+build-lite/crisp-ar --language he --model models/nlp/he_v2_md-f32.gguf 'הכנסת דנה בהצעה.'
+build-lite/crisp-ar --language fa 'می‌نویسم.'
+```
+
+```cpp
+#include "nlp/pipeline.h"
+
+crispnlp::Options options;
+options.language = "la";
+crispnlp::Pipeline pipeline(options);
+auto doc = pipeline.process("Arma virumque cano.");
+```
+
+Tokens retain their original UTF-8 byte ranges. Latin lookup removes combining marks, expands ligatures and folds v/u and j/i. The reader retains the unsplit surface and exposes a possible -que split in `segments` using [LatinCy exceptions](../NOTICE.latincy). Greek and Hebrew lookup keeps NFC marks. A Greek question mark or Hebrew sof pasuq ends a sentence. Persian preserves the zero-width non-joiner and maps Arabic yeh and kaf to their Persian forms. A diacritizer must match the requested language. Camel Morph is Arabic-only.
+
+The contextual graph is shared. The existing Arabic v1 and v2 architectures are Arabic-only. Other checkpoints identify their language in `crisp_nlp_v2.language` and declare entity supervision in `crisp_nlp_v2.ner`. A checkpoint with no positive entity labels cannot emit learned entities.
+
+## Hebrew pilot
+
+The [source adapter](../tools/nlp/README.md) consumes **only the named-entity subset** of the first-party IAHLT treebank. It aligned 996 training, 268 development and 131 test sentences. CrispFolio imports the same six files under `iahlt-knesset`. Source counts include separate syntactic words. The training pipeline collapses clitics back to surface tokens.
+
+```sh
+python tools/nlp/prepare_ud.py train iahlt-knesset he he-train.jsonl
+python tools/nlp/prepare_ud.py eval iahlt-knesset he he-eval.jsonl
+python tools/arabic_nlp/fit.py he-train.jsonl hebrew --sizes md --language he
+python tools/arabic_nlp/eval_ar.py build-lite/eval-crisp-ar he-eval.jsonl metrics.json hebrew/md.gguf --language he
+```
+
+The [native test](validation/nlp/he/metrics.json) scored 87.47% POS accuracy, 60.01% UAS, 50.60% coarse LAS and 46.55% token-level entity F1. Entity recall was 27 of 84 positive tokens. This small, local F32 pilot does not establish accuracy on Biblical or Rabbinic Hebrew. [Training history](validation/nlp/he/md.json) and [input hashes](validation/nlp/he/he-train.jsonl.receipt.json) accompany it.
+
+### Local Hebrew checkpoints
+
+These models remain local under `models/nlp`. The [precision report](validation/nlp/he/precision.json) compares ten separate sentences against the F32 reference. F16 and Q8_0 match 45 of 45 decoded tokens. Q4_0 matches 44. The table gives native scores on the same held-out split for each precision.
+
+| Variant | POS | UAS | LAS | Token F1 |
+|---|---:|---:|---:|---:|
+| he_v2_md-f16.gguf | 87.47% | 60.01% | 50.60% | 46.55% |
+| he_v2_md-f32.gguf | 87.47% | 60.01% | 50.60% | 46.55% |
+| he_v2_md-q4_0.gguf | 87.80% | 59.63% | 50.16% | 50.00% |
+| he_v2_md-q8_0.gguf | 87.42% | 59.85% | 50.54% | 46.55% |
+
+## Training candidates
+
+The working filter accepts public domain, CC0 and attribution-only sources.
+The links below identify specific editions or fields. CrispFolio catalogue
+entries can combine differently licensed materials in a single reader pack.
+Use the upstream files directly. The relevant import definitions live under
+`packages/folio_import/lib/src/` in CrispFolio, in `collections.dart`,
+`catalogue/{biblical,corpora,lexicons}.dart` and `works/sefaria.g.dart`.
+
+| Domain | Source and terms | What to extract |
+| --- | --- | --- |
+| Modern Hebrew | [IAHLT Knesset, upstream release](https://github.com/IAHLT/UD_Hebrew-IAHLTKnesset/tree/604cb05eacc95e2fc83a5b7b888815f22953b829), [CC BY 4.0](https://github.com/IAHLT/UD_Hebrew-IAHLTKnesset/blob/604cb05eacc95e2fc83a5b7b888815f22953b829/COPYING) | 1,395 sentences in the paired subset. Use the `-ne-ud-` CoNLL-U files for morphology, lemmas and dependencies. Align the paired BIOSE files separately for entities. The plain UD files duplicate the underlying sentences. Retain the supplied train, dev and test boundaries. |
+| Literary Hebrew | CrispFolio `ben-yehuda`, [Project Ben-Yehuda public-domain dump](https://github.com/projectbenyehuda/public_domain_dump/tree/5e4277fead7b565f32cc4b352abd3565023a77d8) | Use the catalogue's edition and author selection. Pair upstream original and stripped text by work ID where vocalization exists. Verify alignment before deriving niqqud labels. Split by author, including translators. |
+| Biblical Hebrew | CrispFolio `wlc`, [Open Scriptures](https://github.com/openscriptures/morphhb/tree/db6c5c9b46b8f39346f10915ddb1a70dcd429901), public-domain WLC and CC BY 4.0 morphology. [MACULA Hebrew](https://github.com/Clear-Bible/macula-hebrew/blob/47db250bd55d0d8577f2a94fba114ef16c35b23c/LICENSE.md), CC BY 4.0 for the relevant layers | Use one copy of each verse. Retain `ref`, `xml:id`, text, language, lemma, POS and morphology. Multiple morphemes can share a word reference. Keep Aramaic separate. Resolve the MACULA WLC TSV via Git LFS and verify SHA-256 `965cb0599beed2fe31283b615bcc369178141c0e718a66d97518d94309cfc124`. |
+| Rabbinic Hebrew | CrispFolio `sefaria.mishnah.*`, [Romm, Vilna 1913, example tractate](https://storage.googleapis.com/sefaria-export/json/Mishnah/Seder%20Kodashim/Mishnah%20Arakhin/Hebrew/Mishnah%2C%20ed.%20Romm%2C%20Vilna%201913.json), public domain | Require the named edition and `license == "Public Domain"` on each source object. Split by tractate. Avoid merged exports and mixed-language Talmud editions. |
+| Koine Greek | CrispFolio `sblgnt`, [SBL Greek New Testament](https://github.com/Faithlife/SBLGNT) and [MACULA Greek](https://github.com/Clear-Bible/macula-greek/blob/8423afe47b9e8f24b7772e808af45c7159a6fe7e/LICENSE.md), CC BY 4.0 | Use `SBLGNT/tsv/macula-greek-SBLGNT.tsv` for word references, text, lemma, class and morphology. Omit third-party glosses and semantic domains from both MACULA imports. Syntax trees require a documented conversion to dependencies. |
+| Classical Greek philosophy | CrispFolio `plato` and `aristotle`, John H. Boyer's [Plato](https://github.com/johnhboyer-sys/plato-reader/blob/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/README.md) and [Aristotle](https://github.com/johnhboyer-sys/aristotle-reader/blob/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/README.md) readers designate `corpus/greek/` CC0 | Start with Burnet's Plato. Check edition provenance per file before adding Aristotle, especially recent critical editions. Preserve Stephanus and Bekker references. Deduplicate the two Analytics files by column. Exclude translations, lexica and separately licensed source databases. |
+| Persian religious prose | CrispFolio `persian-bible`, [pesOPV](https://ebible.org/pesOPV/), public domain | Use the Persian translation as historical prose. Split by book. The title “Old Persian Version” refers to the translation, not the ancient Iranian language. |
+| Contemporary Persian and Hebrew | [Tatoeba sentence exports](https://tatoeba.org/en/downloads), CC BY 2.0 FR or CC0 subset | Keep sentence ID, contributor and license. Group linked translations and duplicate variants before splitting. Use as supplementary dialogue, with no assumed grammatical labels. |
+
+## Latin
+
+Start with independently verified Latin prose and manually annotate a small
+author-disjoint sample for lemma, POS and features. Keep classical and
+ecclesiastical scores separate.
+
+- **Classical and later prose.** Use the [CLTK Latin Library snapshot](https://github.com/cltk/lat_text_latin_library/blob/76229acaf02efd1964ac32009408a90b6f279758/LICENSE.md)
+  (Public Domain Mark 1.0). Use CrispFolio's [`latin_library()` selection](https://github.com/CrispStrobe/CrispFolio/blob/c294433e2083867ae10913af539074edebe3cb98/tool/generate_works.py#L362)
+  as a starting list. Check the editor and transcription per file, exclude
+  modern material and the duplicate Vulgate, and record file hashes.
+- **Patristic and medieval prose.** Resolve raw `_djvu.txt` files through
+  [CrispFolio's Migne inventory](https://github.com/CrispStrobe/CrispFolio/blob/c294433e2083867ae10913af539074edebe3cb98/tool/migne_latina_volumes.json).
+  Check each scan and OCR record, including the substitute copies for volumes
+  43, 76 and 86. Keep volume, page, work and scan ID. Group all copies of a
+  work before splitting. Remove scanning boilerplate and flag mixed Greek.
+  [CrispFolio's correction run](https://github.com/CrispStrobe/CrispFolio/commit/c294433e2083867ae10913af539074edebe3cb98)
+  changed 11,473,086 of 126,245,420 words across 221 volumes and retained
+  the original readings. These are unproofread. Hold corrected packs out of
+  training pending review of every [`reference.la` input](https://github.com/CrispStrobe/CrispFolio/blob/c294433e2083867ae10913af539074edebe3cb98/tool/corrected_works.json),
+  including Wikisource transcriptions. To regenerate corrections, restrict
+  references to approved training works and compare against human readings.
+- **Morphology candidates.** [William Whitaker's WORDS](https://github.com/mk270/whitakers-words/blob/e958a5bbc17327884dacfcfe8ec5df789a30eaa4/LICENCE.txt)
+  expressly permits any use of its data. Record this custom grant separately
+  before admitting `DICTLINE.GEN`, `INFLECTS.LAT` and `UNIQUES.LAT`. Use
+  stems and inflections to propose analyses. Measure candidate recall before
+  fitting a contextual ranker on independently annotated examples.
+
+**Inference.** CrispFolio's [LatinCy adapter](https://github.com/CrispStrobe/CrispFolio/blob/c294433e2083867ae10913af539074edebe3cb98/packages/folio_analysis/lib/src/latin.dart)
+supplies spelling and enclitic rules under MIT. Preserve its notice when
+porting. Test ligatures, macrons, `v/u`, `j/i`, `armaque` and `atque`.
+Use a separate lookup string and map boundaries back to original UTF-8 bytes.
+Reuse the token span and candidate conventions in [arabic.h](../src/nlp/arabic.h)
+with the Latin language option. The [native spaCy survey](validation/native-spacy-v2-20261118/README.md)
+does not establish native LatinCy parity.
+
+**Evaluation only, where terms permit.** Keep LatinCy predictions, CrispFolio
+`latin-forms` (ITTB and PROIEL), `perseus-latin`, `csel` and the separate
+`patrologia-latina` selections outside training, including vocabulary counts,
+correction references and teacher labels. See the [catalogue terms](https://github.com/CrispStrobe/CrispFolio/blob/c294433e2083867ae10913af539074edebe3cb98/docs/SOURCES.md).
+Skip any benchmark whose terms do not cover the intended evaluation.
+
+## Gaps and exclusions
+
+- For Persian poetry, [Ganjoor](https://github.com/ganjoor/ganjoor-data#license)
+  licenses its compilation CC BY-NC-SA 4.0, including the source used by
+  CrispFolio's `masnavi-1`. Investigate an independent transcription of a
+  [Rumi manuscript](https://www.loc.gov/item/2016404248/). Verify scan rights,
+  then double-check a sample of the transcription before expanding it.
+- Exclude [PersoNER](https://github.com/HaniehP/PersianNER/tree/82160588e3f80cb0fb4809208bd28e6b20546b44).
+  The author's academic-only restriction conflicts with the
+  [dataset card](https://huggingface.co/datasets/HaniehPoostchi/persian_ner/blob/60ca359e5bd33b3ac5d0cdac8e572b6b7a853a7b/README.md).
+  [Wikidata structured data](https://www.wikidata.org/wiki/Wikidata:Licensing)
+  offers CC0 entity aliases for weak labels. A name match alone cannot
+  establish a person, organization or place in context.
+- Exclude the share-alike editions of [Seraji](https://universaldependencies.org/treebanks/fa_seraji/),
+  [PerDT](https://universaldependencies.org/treebanks/fa_perdt/) and
+  [UD's Knesset distribution](https://universaldependencies.org/treebanks/he_iahltknesset/).
+  The upstream IAHLT snapshot above carries its own license. Also exclude
+  [PROIEL](https://universaldependencies.org/treebanks/grc_proiel/),
+  [Perseus](https://universaldependencies.org/treebanks/grc_perseus/) and
+  [PTNK](https://universaldependencies.org/treebanks/hbo_ptnk/) for their
+  noncommercial terms. CrispFolio's form tables and externally tagged
+  GLAUx and Diorisis editions stay outside the training set.
+
+## First experiments
+
+1. Record the source revision, file digest, applicable license, credits, field
+   selection, transformation and split for every input. Preserve the original
+   UTF-8 bytes and offsets. Keep polytonic Greek marks, Hebrew pointing and
+   Persian zero-width non-joiners recoverable. Test script-specific normalization
+   before sharing any Arabic feature code.
+2. Keep published splits. For unsplit data target 80/10/10 by whole works
+   within each domain. Keep parallel biblical passages and alternate editions
+   together. Detect near duplicates before labeling and report overlap across
+   Knesset protocols. Test held-out philosophy separately from biblical Greek.
+3. For each domain lacking reference annotations, have two readers independently
+   tag and adjudicate a pilot of 200 held-out sentences. Preserve surface forms,
+   segmentation and span offsets. Mark missing tasks as unknown. Report POS
+   accuracy, morphological feature F1, UAS/LAS and exact entity span F1 only
+   where those labels exist. Report teacher agreement separately. Record the
+   number of entities and expand the sample if a class is rare.

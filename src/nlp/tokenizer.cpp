@@ -1,4 +1,5 @@
 #include "arabic.h"
+#include "latin.h"
 #include <string_view>
 #include "core/nfc.h"
 #include "core/py_str.h"
@@ -17,7 +18,22 @@ static bool ar(char32_t c) {
 static bool mark(char32_t c) {
     return core_unicode::category(c) == core_unicode::CAT_M;
 }
-std::string normalize(const std::string & text) {
+bool supported_language(const std::string & language) {
+    return language == "ar" || language == "grc" || language == "he" || language == "la" || language == "fa";
+}
+std::string normalize(const std::string & text, const std::string & language) {
+    if (!supported_language(language)) throw std::invalid_argument("unsupported language");
+    if (language == "la") return plain_latin(text);
+    if (language != "ar") {
+        auto nfc = core_nfc::normalize(text);
+        if (language != "fa") return nfc;
+        auto u = py_str::from_utf8(nfc);
+        for (auto & c : u) {
+            if (c == U'ي') c = U'ی';
+            if (c == U'ك') c = U'ک';
+        }
+        return py_str::to_utf8(u);
+    }
     std::string out;
     for (auto c : py_str::from_utf8(core_nfc::normalize(text))) {
         if (c == 0x640 || (ar(c) && mark(c))) continue;
@@ -34,7 +50,8 @@ std::string normalize(const std::string & text) {
     return out;
 }
 
-Doc tokenize(const std::string & text) {
+Doc tokenize(const std::string & text, const std::string & language) {
+    if (!supported_language(language)) throw std::invalid_argument("unsupported language");
     if (text.find('\0') != std::string::npos) throw std::invalid_argument("embedded NUL");
     auto s = py_str::from_utf8(text);
     Doc doc;
@@ -54,7 +71,8 @@ Doc tokenize(const std::string & text) {
             ++i;
             continue;
         }
-        bool terminal = std::u32string_view(U".!?؟۔…").find(c) != std::u32string_view::npos;
+        bool terminal = (language == "grc" && (c == U';' || c == 0x37e)) || (language == "he" && c == 0x5c3) ||
+                        std::u32string_view(U".!?؟۔…").find(c) != std::u32string_view::npos;
         bool closing = std::u32string_view(U"»”’\")]}").find(c) != std::u32string_view::npos;
         if (newline || (pending && !terminal && !closing)) finish();
         Token t;
@@ -76,14 +94,20 @@ Doc tokenize(const std::string & text) {
                     break;
             }
         } else {
-            if (terminal || closing || std::u32string_view(U"،؛:«([{-;,").find(c) != std::u32string_view::npos)
+            if (terminal || closing || (language == "he" && c == 0x5be) ||
+                (language == "grc" && (c == 0xb7 || c == 0x387)) ||
+                std::u32string_view(U"،؛:«([{-;,").find(c) != std::u32string_view::npos)
                 t.pos = "PUNCT";
             else
                 t.pos = "SYM";
             while (i < s.size() && mark(s[i])) ++i;
         }
         t.text = py_str::to_utf8(s.substr(a, i - a));
-        t.norm = normalize(t.text);
+        t.norm = normalize(t.text, language);
+        if (language == "la" && latin_enclitic(t.text)) {
+            auto start = t.text.size() - 3;
+            t.segments = { t.text.substr(0, start), t.text.substr(start) };
+        }
         t.start = byte;
         t.end = byte += t.text.size();
         pending |= terminal && !(c == '.' && first < doc.tokens.size() && doc.tokens.back().text == "د");
