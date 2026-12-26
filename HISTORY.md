@@ -1,3 +1,19 @@
+## Lector desktop page verification — 26 December 2026 UTC
+
+The [registry audit](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51868702000)
+passed using both original reports. [CrispFolio's Linux package](https://github.com/CrispStrobe/CrispFolio/actions/runs/51869314890)
+built against `2f4c51547666c8d9bae65bc89963a1f27f373c1b` decoded the synthetic
+Latin page through the Dart CLI for all six aliases. Each fresh cache and
+offline replay returned “In principio erat Verbum.” The packaged library
+SHA-256 was `96ec0f8dc9dfa5dbc8f8431ef51a339f0dc79dc4bf7643a43ea8f8573689796a`.
+
+The [sibling build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51869847553/job/160370456481)
+caught drift in the generated Unicode tables used by the shared BPE tokenizer.
+Regenerating with Unicode 14.0.0 and CrispASR's inline table storage restored
+all 21 cross-repository checks locally against [CrispASR ab680fd](https://github.com/CrispStrobe/CrispASR/commit/ab680fd2d8c42c5b27326a90d5d846521f3e7bb5).
+Category and punctuation results matched the previous header at all 1,114,112
+code points. The packaged result above predates this storage change.
+
 ## Lector CLI registry replay — 26 December 2026 UTC
 
 [Native replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51864057052)
