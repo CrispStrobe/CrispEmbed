@@ -454,6 +454,19 @@ instead of 10 for a change of the library, and none of them waits for another. N
 - A push to `main` repeats what the pull request ran on the same tree. Let the selector
   skip a lane whose run on the identical tree has passed.
 
+## Fewer jobs in the GitHub queue — 26 December 2026
+
+Jobs of about a minute wait 10 to 35 minutes for a machine, so what counts is how many
+there are ([rules](docs/ci-selection.md)). One job now builds all three Android ABIs, one
+runs the small OCR regression checks, and WASM and Rust start no run if only Python tests
+and tools changed (17 of the last 64 code changes). Open:
+
+- Compare the waits over a week before and after, not single runs.
+- The workflow path filters cannot follow the lanes more closely: they apply to the
+  `ci:full` label as well, which has to start everything.
+- 11 of the last 25 merges had the same tree as the tested pull request. Their runs on
+  main stay, since they fill the caches and main must be checked completely.
+
 ## Word alignment follow-ups — 24 December 2026
 
 awesome-align and SimAlign are ported ([guide](docs/word-alignment.md)). Open:
