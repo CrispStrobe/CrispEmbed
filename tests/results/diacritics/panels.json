@@ -39,6 +39,16 @@
     "words": 9217351,
     "sha256": "e31fcaf179c6f4a18753af24554d6f451661ff87ed652d11d7b825570d7909b4"
   },
+  "hebrew-aggadah-dev": {
+    "passages": 1119,
+    "words": 6048,
+    "sha256": "69761ada332947b8dd11203211dacfd679d356b7dd1f3a79c6da0aa31c2a19d6"
+  },
+  "hebrew-aggadah-train": {
+    "passages": 54986,
+    "words": 314819,
+    "sha256": "7c1fb66cc1a78703dd346f5003662ed70cfac5710dbbd640750c89afc427e1f4"
+  },
   "hebrew-bible-dev": {
     "passages": 1249,
     "words": 17560,
@@ -53,6 +63,16 @@
     "passages": 20263,
     "words": 265178,
     "sha256": "5e242a929fe53c47b770e1900bb893fae3d6b9953bdecb6ed3f712262d36f4d2"
+  },
+  "hebrew-legends-dev": {
+    "passages": 1025,
+    "words": 5828,
+    "sha256": "1b9e6375e785478d5ed485cae29aae68d1416f173b5dc2b5d29be3dbb579c334"
+  },
+  "hebrew-legends-train": {
+    "passages": 50648,
+    "words": 313299,
+    "sha256": "1f51a20d0fe39d5e84dfc679a9c162f0dae3da02f9dec6df07ab23ad39a23679"
   },
   "hebrew-mishnah-dev": {
     "passages": 135,

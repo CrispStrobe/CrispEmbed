@@ -12,6 +12,7 @@ hash is an error. --freeze writes that file. Sources are cloned into FOLDER
   hebrew-mishnah-{train,dev,test} the edition after the Kaufmann manuscript, public domain
   hebrew-rashi, hebrew-yerushalmi commentary and Talmud, for tests only: no line of them is trained on
   hebrew-rashi-{train,dev}, hebrew-yerushalmi-{train,dev}  the other books and tractates of these editions
+  hebrew-{aggadah,legends}-{train,dev}  pointed prose, only with --only ben-yehuda; needs pyarrow
   arabic-{news,wikinews,classical,quran}
   greek-{train,test}              Perseus (CC BY-SA 4.0); the test authors are not in train
   greek-dev                       small authors in Perseus that are not in greek-test
@@ -180,6 +181,82 @@ def rabbinic(folder: Path):
         yield f"{panel}-dev", [r for w in works for r in w[-(len(w) // 50) :]]
 
 
+BEN_YEHUDA = "https://huggingface.co/datasets/NHLOCAL/project-ben-yehuda/resolve/1cb2a55556ac26e9a8c5b71d7b569fdb50c41e7f/data/"
+BEN_YEHUDA_FILES = {
+    "pby_dataset-part-00004.parquet": "144eb36b4bec444a5eddb6d5f2ac29bf756298adc335c2d7e88154d4efe7d07f",
+    "pby_dataset-part-00005.parquet": "93aa1772fc38b95f6d72867ff5043e98d191082167d17dcb02edca7f23127eb6",
+    "pby_dataset-part-00009.parquet": "308b999660ce7602d393af82b976aa3764f1a676132976e4e40166a500b4323f",
+    "pby_dataset-part-00010.parquet": "a4658beb7ccb67c3ae5aa672e0d07ffa44e63ef09010ffbcfa90441750e974d6",
+}
+# Numbers in the catalogue of Project Ben-Yehuda. Those who edited them are named and
+# died more than seventy years ago.
+BEN_YEHUDA_WORKS = {
+    # Sefer HaAggadah by H. N. Bialik (1934) and Y. H. Ravnitzky (1944)
+    "hebrew-aggadah": ("19690", "20104", "20266", "21166", "22661", "23825"),
+    # All the legends of Israel by I. B. Levner (1916), Tales of old by Ze'ev Yavetz (1924),
+    # When Israel went out of Egypt by S. Ben-Zion (1932), Children of Arabia 1-2 by
+    # Yosef Meyuhas (1942), History of the people of Israel by A. S. Rabinovitz (1945)
+    "hebrew-legends": (
+        "21170", "22443", "50385", "11438", "11351", "11352",
+        "57642", "57643", "57644", "57646", "57653", "57654", "57655", "57656", "57657", "57658",
+    ),
+}  # fmt: skip
+ABBREVIATED = "[\"'\u05f3\u05f4]"
+
+
+def ben_yehuda(folder: Path):
+    """Pointed prose: rabbinic legends, and books that retell them or Jewish history.
+    Runs that have five words in a row in common with a text to test or to choose the
+    epoch are left out. `hebrew` has to be written into the same sources before."""
+    import pyarrow.parquet as parquet
+
+    def fives(words):
+        words = [re.sub("[\u0591-\u05c7]", "", nfd(w)) for w in words]
+        return {" ".join(words[i : i + 5]) for i in range(len(words) - 4)}
+
+    held = set()
+    for name, lines in hebrew(folder):
+        if not name.endswith("-train"):
+            for line in lines:
+                held |= fives(line.split())
+    source = json.loads(RABBINIC.read_text(encoding="utf-8"))
+    for panel in ("hebrew-rashi", "hebrew-yerushalmi"):
+        for runs in pointed_runs(folder, source, panel).values():
+            for run in runs:
+                held |= fives(run.split())
+    texts, wanted = {}, {w for works in BEN_YEHUDA_WORKS.values() for w in works}
+    for name, digest in BEN_YEHUDA_FILES.items():
+        path = folder / "ben-yehuda" / name
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(BEN_YEHUDA + name, path)
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"{path} has another hash"
+        for batch in parquet.ParquetFile(path).iter_batches(500):
+            texts |= {w["metadata"]["pby_id"]: w["text"] for w in batch.to_pylist() if w["metadata"]["pby_id"] in wanted}
+    for panel, numbers in BEN_YEHUDA_WORKS.items():
+        works = []
+        for work in numbers:
+            # Digits stand for notes, and brackets have the sources.
+            text = re.sub(r"\([^()]*\)|\[[^\[\]]*\]", " ", re.sub("[0-9]+", "", texts[work]), flags=re.S).replace("\u05be", " ")
+            runs = []
+            for sentence in re.split(r"[.:?!;]\s|\n|\u2013|\u2026", text):
+                run = []
+                for w in re.findall("[\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c7\u05d0-\u05ea\"'\u05f3\u05f4]+", nfd(sentence)):
+                    w = hebrew_word(w.strip('"\u05f4').lstrip("'"))
+                    if not w:
+                        continue
+                    # Abbreviations, words without points, and points without a letter.
+                    if re.search(ABBREVIATED, w) or not re.match("[\u05d0-\u05ea]", w) or not re.search("[\u05b0-\u05bc]", w) and len(w) > 1:
+                        runs.append(run)
+                        run = []
+                    else:
+                        run.append(w)
+                runs.append(run)
+            works.append([" ".join(r) for r in runs if len(r) > 2 and not fives(r) & held])
+        yield f"{panel}-train", [r for w in works for r in w[: -(len(w) // 50)]]
+        yield f"{panel}-dev", [r for w in works for r in w[-(len(w) // 50) :]]
+
+
 def passages(text):
     """The passages of a work: a text, a list, or named parts."""
     if isinstance(text, str):
@@ -256,7 +333,7 @@ def main() -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     wrong = 0
     for language in a.only.split(","):
-        for name, lines in {"hebrew": hebrew, "arabic": arabic, "greek": greek}[language](sources):
+        for name, lines in {"hebrew": hebrew, "ben-yehuda": ben_yehuda, "arabic": arabic, "greek": greek}[language](sources):
             data = ("\n".join(lines) + "\n").encode()
             (a.out / f"{name}.txt").write_bytes(data)
             entry = {"passages": len(lines), "words": sum(len(s.split()) for s in lines), "sha256": hashlib.sha256(data).hexdigest()}
