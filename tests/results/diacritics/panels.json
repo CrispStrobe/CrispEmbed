@@ -79,6 +79,16 @@
     "words": 313299,
     "sha256": "1f51a20d0fe39d5e84dfc679a9c162f0dae3da02f9dec6df07ab23ad39a23679"
   },
+  "hebrew-metsudah-dev": {
+    "passages": 542,
+    "words": 4437,
+    "sha256": "03827ad950cb3ad929a728381caad0d0059dd643ed8458a12979298dfee80dfd"
+  },
+  "hebrew-metsudah-train": {
+    "passages": 26902,
+    "words": 199171,
+    "sha256": "40ade90b9cd8b8b9f165713a6e9014230290289010f0ed34ac4ddd406c478866"
+  },
   "hebrew-mishnah-dev": {
     "passages": 135,
     "words": 6371,
@@ -93,6 +103,16 @@
     "passages": 3789,
     "words": 169823,
     "sha256": "717328614d3029b73af120b46f1bce4f473409c74de6894926eb807c26ef46ed"
+  },
+  "hebrew-prose-dev": {
+    "passages": 501,
+    "words": 3217,
+    "sha256": "db65349b5aacbee39ff6df78077800e2459a0c49f45d0bb472299c113f4908b8"
+  },
+  "hebrew-prose-train": {
+    "passages": 27559,
+    "words": 183603,
+    "sha256": "1f0ec25da005c6e7eb4cedad0f0fc358f26243d0c8cf1249769597b7c1a90c9f"
   },
   "hebrew-rashi": {
     "passages": 551,
