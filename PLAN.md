@@ -4,20 +4,15 @@
 
 ## Shorter waits for ordinary CI — 26 December 2026
 
-Work on `perf/ci-checkout-104b277b`, based on `104b277b`. Keep Lector
-evidence in [#363](https://github.com/CrispStrobe/CrispEmbed/pull/363)
-and the active alignment changes in [#362](https://github.com/CrispStrobe/CrispEmbed/pull/362)
-separate.
-
-- Fetch missing comparison endpoints together in the CI selector. Test a
-  shallow merge checkout, pushes with more than one commit, missing history,
-  renames and an advanced base. Keep full validation on uncertainty.
-- Reuse the initial checkout for selected WASM and Rust jobs. Fetch the
-  pinned submodules once per job. Keep all requested targets, platform
-  checks, manual runs and the full-validation label.
-- Measure checkout and queue time separately. Identify superseded heads
-  and independent checks before changing runner assignments. Preserve
-  release, publication and research runs.
+- Verify [#365](https://github.com/CrispStrobe/CrispEmbed/pull/365) on
+  the hosted runners. Check the selected Rust and both WASM builds,
+  shallow PR comparison, pinned submodules and the slim runner scan.
+  Keep all build targets and full validation on uncertainty.
+- Separate queue delay from job duration. Measure the effect of one
+  checkout, a single comparison fetch and reuse of compiled test globs.
+  Compare several runs before generalizing. Preserve release, publication
+  and research runs. Keep [Lector](https://github.com/CrispStrobe/CrispEmbed/pull/363)
+  and [alignment](https://github.com/CrispStrobe/CrispEmbed/pull/362) separate.
 
 ## OCR work lanes
 

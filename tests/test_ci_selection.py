@@ -2,6 +2,7 @@
 """Model-free regression tests for CI routing and its required result checks."""
 
 import ast
+import functools
 import importlib.util
 import contextlib
 import io
@@ -688,6 +689,8 @@ class DependencyClosureTests(unittest.TestCase):
                 self.assertTrue(ci.selection([path])["lanes"]["native_tests"])
 
 
+# Five jobs check every tracked path against the same finite set of globs.
+@functools.lru_cache(maxsize=512)
 def github_glob(pattern: str):
     """GitHub Actions path glob: * stops at /, ** crosses it, ? is one char."""
     out, i = "", 0
