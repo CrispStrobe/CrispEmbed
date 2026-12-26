@@ -22,6 +22,18 @@ struct ModelHash {
 
 // clang-format off
 static const ModelHash k_model_hashes[] = {
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/ar_v3_md-q8_0.gguf",
+      "6fcaee43103c73cae18729925a4cc54a1da41c30be8da830f411b4226d7fb737" },
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/fa_v3_md-q8_0.gguf",
+      "a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d" },
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/grc_v3_md-q8_0.gguf",
+      "db4ed959f12ca22289a5bfe1a7404a2b47ddb38e39f76b8fbb33df490f07094f" },
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/he_v3_md-q8_0.gguf",
+      "2b4762f494addf495e0811684166f119d2d0f4504a9de3ea3be0af8d7637153d" },
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/la_v3_md-mixed.gguf",
+      "0890581a31a2c358eedb87266ddb0264b16daff19e2522a2a6a3d28dce065f52" },
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/la_v3_md-q8_0.gguf",
+      "11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85" },
     { "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/ar_v2_sm-f32.gguf",
       "b99a395823f2586608269dcaf6c0a7725b8f473b17a225b6ac3911a8628ee040" },
     { "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/ar_v2_sm-f16.gguf",

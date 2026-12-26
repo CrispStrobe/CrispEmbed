@@ -311,6 +311,37 @@ static const char * passage_prefix(const char * model) {
 }
 
 static const ModelEntry k_registry[] = {
+    // CrispNLP compact POS taggers. Use --nlp LANG with the matching language.
+    { "nlp-ar-v3", "ar_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "ar_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Arabic POS, entities and parsing (Q8_0)", "10.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-fa-v3", "fa_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "fa_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Persian POS, entities and parsing (Q8_0)", "9.4 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-grc-v3", "grc_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "grc_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Ancient Greek POS, entities and parsing (Q8_0)", "5.6 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-he-v3", "he_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "he_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Hebrew POS, entities and parsing (Q8_0)", "9.3 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3-mixed", "la_v3_md-mixed.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "la_v3_md-mixed.gguf",
+      "CrispNLP v3 compact Latin POS, entities and parsing (mixed Q8/F16)", "6.2 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3", "la_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "la_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Latin POS, entities and parsing (Q8_0)", "6.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
     // Corpus-trained Arabic heads. See docs/arabic-training.md.
     { "ar-v2-sm-f32", "ar_v2_sm-f32.gguf",
       "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
