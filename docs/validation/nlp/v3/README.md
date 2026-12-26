@@ -24,6 +24,10 @@ The following check allows all 17 tags. It scores the predictions on each origin
 | Persian | 99.88% | 92.38% | 97.04% | 91.71% | 96.87% |
 | Latin | 99.997% | 95.18% | 98.11% | 95.02% | 98.65% |
 
+## Follow-up experiments
+
+See [Greek and Hebrew refinements](../refinement/README.md) for additional trained files and paired comparisons against these original checkpoints.
+
 ## What changed
 
 - Arabic gained 8.69 percentage points from the learned splitter in the frozen comparison. On 28,012 author-held-out development surfaces, the baseline splitter matched 26,028 expansions and representative indices. Adding 8,285 unvocalized training variants gave 25,873 matches. Dropping lexical and surrounding context features more frequently gave 25,991. We retained the original. These are comparisons to silver labels. The experimental Arabic material adds philosophy and theology. The compact POS training here does not cover the full Quran and hadith collections used for earlier work.

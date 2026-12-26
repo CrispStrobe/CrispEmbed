@@ -4,6 +4,9 @@
 
 - [x] Train five compact POS models and three clitic splitters on permitted material. Keep the converted upstream weights for local comparisons.
 - [x] Check the native graph on the hosted worker, compare four precisions per language and family, and [evaluate the Q8 files](validation/nlp/v3/README.md) with both supplied boundaries and raw-text tokenization.
+- [x] Compare continuation training in five languages, expanded Greek and unvocalized Arabic against the [same Q8 baselines](validation/nlp/refinement/README.md).
+- [x] Add separate Greek and Hebrew downloads and desktop selection with `CRISPNLP_REFINED=1` in CrispFolio and CrispOffice.
+- [x] Verify [all nine downloads](validation/nlp/refinement/registry-passed.txt) against standalone inference, the full CLI, offline replay and local HTTP on hosted Linux. The [desktop replay](../tools/nlp/check_apps.py) matched 37 tokens in both configurations. The focused Flutter suites passed two reader and five editor tests with the opt-in setting.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

@@ -596,7 +596,7 @@ current work. Model/platform/consumer qualification remains separately scoped.
 
 ## Arabic language support
 
-Follow the [CrispFolio source priorities](docs/nlp-source-priorities.md) for compact v3. Close the POS gap on Arabic, Ancient Greek, Hebrew and Persian with disjoint, reviewed work-level tests. Validate the Latin result on authors outside ITTB.
+Follow the [CrispFolio source priorities](docs/nlp-source-priorities.md) for compact v3. Close the POS gap on Arabic, Ancient Greek, Hebrew and Persian with disjoint, reviewed work-level tests. Validate the Latin result on authors outside ITTB. Validate expanded Greek on authors outside the training collection and repeat with equal update counts. Replicate the Hebrew component experiment across seeds and evaluate independent genres before changing defaults.
 
 Keep the [five-language pipeline](docs/nlp-tasklist.md) opt-in. Before promotion, expand independent Classical Arabic evaluation and review low attachment scores on PADT. Obtain adjudicated multiword entity spans for Greek, Latin and Persian. Qualify Biblical and Rabbinic Hebrew separately. The original Arabic v1 small Q4_K tag change on case 22 remains open.
 

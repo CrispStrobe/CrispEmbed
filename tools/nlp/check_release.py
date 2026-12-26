@@ -31,9 +31,25 @@ def weights():
     )
 
 
+def refinements():
+    report = json.loads((REPORT.parent / "refinement/candidates.json").read_text())
+    for lang, suffix, filename, key in (
+        ("grc", "expanded", "grc_v3_expanded-q8_0.gguf", "grc"),
+        ("grc", "expanded-mixed", "grc_v3_expanded-mixed.gguf", "grc-mixed"),
+        ("he", "components", "he_v3_components-q8_0.gguf", "he"),
+    ):
+        yield (
+            lang,
+            f"nlp-{lang}-v3-{suffix}",
+            filename,
+            report[key]["paired"]["sha256"]["candidate"],
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("standalone", type=Path)
+    parser.add_argument("--refined", action="store_true")
     parser.add_argument(
         "--full", type=Path, help="Directory with crispembed and crispembed-server"
     )
@@ -43,9 +59,17 @@ def main():
     os.environ["CRISPEMBED_ARABIC_NLP"] = "1"
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
-        for lang, alias, filename, digest in weights():
+        url = URL
+        if args.refined:
+            url = (
+                URL.replace(REVISION, "b077e72a6a20e0814ed8a4982213e0e1cd4d6127")
+                + "refinement/"
+            )
+        for lang, alias, filename, digest in (
+            refinements() if args.refined else weights()
+        ):
             model = Path(tmp) / filename
-            with urlopen(URL + filename, timeout=90) as response:
+            with urlopen(url + filename, timeout=90) as response:
                 data = response.read(16 * 1024 * 1024)
             if hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(f"{filename} differs from the measured file")

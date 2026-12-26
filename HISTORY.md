@@ -1,3 +1,7 @@
+## Experimental Greek and Hebrew POS variants — 26 December 2026
+
+Added three separately named GGUFs with pinned downloads. Expanded Ancient Greek training to 505,609 words and supplied Hebrew component labels to the sentence tagger. The [comparison](docs/validation/nlp/refinement/README.md) includes paired sentence intervals, rejected experiments and a Greek mixed precision check. Existing model names still load the original weights.
+
 ## Experimental multilingual sentence POS models — 26 December 2026
 
 Added character and bidirectional sentence LSTMs, clitic splitting and surface projection to the optional C++ ggml pipeline. Trained five compact POS checkpoints from scratch and compared them with five local conversions. The [validation report](docs/validation/nlp/v3/README.md) records the source receipts, precision comparisons and held-out results. Latin clears 95% for compact POS. The other four compact models remain below target. The [GitHub prerelease](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-compact) and [Hugging Face snapshot](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35) contain five Q8 models and one mixed Latin model. Added six opt-in registry aliases and retained the previous defaults.

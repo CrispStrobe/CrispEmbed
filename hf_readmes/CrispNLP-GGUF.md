@@ -40,3 +40,7 @@ CrispStrobe trained the POS weights from random initialization on permitted text
 * Persian uses pesOPV and [Tatoeba contributors](credits/fa-credits.tsv) under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Sentence links use https://tatoeba.org/en/sentences/show/ followed by the sentence ID.
 
 Restricted treebanks were used for evaluation only in our training pipeline. Upstream teachers have separate histories. Teacher errors propagate. Entity supervision varies by language, including small seed lists for Greek and Latin. Scores on news, parliament and specific classical authors do not establish accuracy on other periods or religious texts. Review output before scholarly or editorial use. No automatic corrections are intended.
+
+## Optional refinements
+
+The [refinement folder](refinement) contains separate experimental Greek and Hebrew checkpoints. Expanded Greek Q8 scored 87.50% POS on Perseus. Hebrew with component supervision scored 91.27% on Knesset, with a confidence interval for the gain that includes zero. See the [paired comparisons and source notes](refinement/README.md). The root files remain unchanged.

@@ -322,6 +322,21 @@ static const ModelEntry k_registry[] = {
       "fa_v3_md-q8_0.gguf",
       "CrispNLP v3 compact Persian POS, entities and parsing (Q8_0)", "9.4 MB", "mit",
       "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-grc-v3-expanded", "grc_v3_expanded-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/"
+      "refinement/grc_v3_expanded-q8_0.gguf",
+      "CrispNLP v3 Ancient Greek with expanded training (Q8_0)", "6.7 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-grc-v3-expanded-mixed", "grc_v3_expanded-mixed.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/"
+      "refinement/grc_v3_expanded-mixed.gguf",
+      "CrispNLP v3 Ancient Greek with expanded training (mixed Q8/F16)", "6.8 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-he-v3-components", "he_v3_components-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/"
+      "refinement/he_v3_components-q8_0.gguf",
+      "CrispNLP v3 Hebrew with component supervision (Q8_0)", "9.3 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-grc-v3", "grc_v3_md-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
       "grc_v3_md-q8_0.gguf",

@@ -8,6 +8,7 @@ Output rows are [split, domain, tokens, upos]. The receipt records the source
 URLs, licenses, edition names, downloaded digests, and selection counts.
 """
 
+import argparse
 import csv
 import hashlib
 import io
@@ -295,7 +296,7 @@ def macula_book_tokens(tsv):
     return books
 
 
-def select_rows(candidates):
+def select_rows(candidates, all_training=False):
     selected = []
     counts = defaultdict(int)
     seen = set()
@@ -320,7 +321,9 @@ def select_rows(candidates):
                 counts[split, domain] += count
                 counts[split, domain, group] += count
                 selected.append([split, domain, words, upos])
-                if counts[split, domain] >= targets[split]:
+                if counts[split, domain] >= targets[split] and not (
+                    all_training and split == "train"
+                ):
                     break
             if counts[split, domain] < targets[split] * 0.9:
                 raise ValueError(
@@ -343,6 +346,13 @@ def write_output(path, render):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--all-training",
+        action="store_true",
+        help="Lift caps only for the existing training works.",
+    )
+    args = parser.parse_args()
     sources = defaultdict(dict)
     candidates = defaultdict(list)
     with requests.Session() as session:
@@ -380,7 +390,7 @@ def main():
                 words, upos = map(list, zip(*chunk))
                 candidates[split, "sblgnt"].append((book, words, upos))
 
-    rows, counts = select_rows(candidates)
+    rows, counts = select_rows(candidates, args.all_training)
     for domain, groups in sources.items():
         for group, source in groups.items():
             source["selected_greek_words"] = counts[source["split"], domain, group]
@@ -405,6 +415,9 @@ def main():
         "line dehyphenation for philosophy, MACULA POS projection to UD, "
         "whole-work/book splits, exact row deduplication and deterministic sampling.",
     }
+
+    if args.all_training:
+        receipt["all_training"] = True
 
     def render_receipt(output):
         json.dump(receipt, output, ensure_ascii=False, indent=2)

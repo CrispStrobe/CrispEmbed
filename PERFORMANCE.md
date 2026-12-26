@@ -1,3 +1,7 @@
+## Compact v3 POS experiments
+
+Expanded Greek Q8 scored **87.50%** on Perseus, up from 85.25% on the same 20,924 scored tokens. Raw span and POS F1 rose from 85.20% to 87.44%. Preserving the character matrices in F16 restored one quantized panel decision and cost five correct predictions on the full comparison. Hebrew Q8 rose from 90.62% to 91.27% on Knesset. Its paired interval includes zero. See the [experiment report](docs/validation/nlp/refinement/README.md) for all five languages and the training conditions.
+
 ## Compact v3 sentence taggers
 
 The [held-out comparison](docs/validation/nlp/v3/README.md) scores 99,914 tokens in five treebanks using supplied token boundaries and a 16-tag inventory including punctuation. The raw comparison requires both the correct span and POS tag.

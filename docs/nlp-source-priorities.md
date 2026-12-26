@@ -4,6 +4,12 @@ Start with **reviewed grammatical labels** for Ancient Greek, Arabic and Hebrew.
 
 This is an acquisition and evaluation plan. The [v3 scorecard](validation/nlp/v3/scorecard.json) describes the actual run. The inventory below uses the [CrispFolio source register at 67258dd1](https://github.com/CrispStrobe/CrispFolio/blob/67258dd12c311f6de6493500d57eb04d08845bfd/docs/SOURCES.md) and [HF audit manifests at 367369bf](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6/audit). The counts describe collections. They overlap across editions and with v3.
 
+## What changed after the first comparison
+
+Using the full pinned Greek training works and a fresh 14-epoch run closed 471 of the 2,040 missing correct tags on Perseus. This leaves 1,569. At 14 epochs the expanded sample scored 344 more tokens correctly than the capped sample. More training examples also mean more optimizer updates per epoch. Hebrew component labels closed 12 of 81 on Knesset, with an interval spanning zero. Persian gained 19 correct tags with similarly uncertain evidence. Neither Arabic component training nor the additional unvocalized copies improved PADT. Prioritize reviewed annotations and genre coverage over further automatic copies. The [follow-up report](validation/nlp/refinement/README.md) keeps these experiments separate from the original counts below.
+
+In the expanded Greek model, 496 adverbs were labelled coordinating conjunctions and 448 common nouns became proper nouns. Prioritize particle usage in independent continuous prose and names in narrative. The experimental Hebrew model still made 31 noun/verb swaps. In the Persian continuation run 589 proper nouns became common nouns. Sample name-rich prose and review token boundaries before extending automated annotations.
+
 ## Where labels would help most
 
 These counts use [the compact Q8 evaluation](validation/nlp/v3/scorecard.json), supplied token boundaries and the original 16-tag masks. The gap is the minimum **net** number of additional correct tags needed to reach 95% on the same denominator. Use the patterns to design annotation guidelines and select independent training material. Keep the benchmark sentences out of training and model selection.

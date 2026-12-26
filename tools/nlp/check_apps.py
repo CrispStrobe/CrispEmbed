@@ -21,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("standalone", "models", "folio", "office"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--refined", action="store_true")
     args = parser.parse_args()
     if not __debug__:
         parser.error("checks require Python assertions")
@@ -31,14 +32,21 @@ def main():
         env = dict(
             os.environ,
             FOLIO_HOME=tmp,
+            CRISPNLP_REFINED="1" if args.refined else "0",
             CRISPEMBED_ARABIC_NLP="1",
             CRISPNLP_EXECUTABLE=helper,
             CRISPOFFICE_CRISP_AR=helper,
             CRISPOFFICE_CRISPNLP_MODELS=str(args.models.resolve(strict=True)),
         )
         for lang, text in SAMPLES.items():
-            model = args.models / f"{lang}_v3_md-q8_0.gguf"
-            shutil.copyfile(model, folder / f"nlp-{lang}-v3.gguf")
+            variant = (
+                {"he": "components", "grc": "expanded"}.get(lang)
+                if args.refined
+                else None
+            )
+            model = args.models / f"{lang}_v3_{variant or 'md'}-q8_0.gguf"
+            suffix = f"-{variant}" if variant else ""
+            shutil.copyfile(model, folder / f"nlp-{lang}-v3{suffix}.gguf")
             doc = run([helper, "--model", model, "--language", lang, text], "", env)
             check(doc, text)
             assert run([args.folio, "nlp", lang], text, env) == doc

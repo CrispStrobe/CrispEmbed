@@ -30,9 +30,10 @@ jobs:
       - name: Test synthetic reference tensors
         run: |
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install gguf==0.17.1
+          python -m pip install gguf==0.17.1 stanza==1.11.0
           python tools/arabic_nlp/test_v2.py build
           python tools/nlp/check_v3.py build
+          python tools/nlp/check_refinement.py
       - name: Verify the six published compact files and native token offsets
         run: python tools/nlp/check_release.py build/crisp-ar
       - name: Replay local, registry, offline and HTTP analysis
@@ -40,3 +41,4 @@ jobs:
           cmake -S . -B portable -DCRISPEMBED_ARABIC_NLP=ON -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DCRISPEMBED_BUILD_SHARED=OFF -DCMAKE_BUILD_TYPE=Release '-DCMAKE_CXX_FLAGS_RELEASE=-O0 -DNDEBUG' '-DCMAKE_C_FLAGS_RELEASE=-O0 -DNDEBUG'
           cmake --build portable --parallel 3 --target crispembed-cli crispembed-server
           python tools/nlp/check_release.py build/crisp-ar --full portable
+          python tools/nlp/check_release.py build/crisp-ar --full portable --refined

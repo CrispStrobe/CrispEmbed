@@ -1,0 +1,43 @@
+{
+  "language": "fa",
+  "input_sha256": "697fc9258a8daca14070e9c8761097af77aca2f1a6c0e748c4f7311f882fbbd0",
+  "external_exclusions": [
+    {
+      "path": "perdt.jsonl",
+      "sha256": "406c4bb0f9efde84728aab5a0c52c51e474520463149d53ec8581e1804bfbd96"
+    }
+  ],
+  "stanza_version": "1.11.0",
+  "processors": {
+    "tokenize": "perdt",
+    "mwt": "perdt",
+    "pos": "perdt_nocharlm",
+    "lemma": "perdt_nocharlm",
+    "depparse": "perdt_nocharlm"
+  },
+  "counts": {
+    "test": {
+      "input": 1639,
+      "silver": 1637,
+      "surfaces": 16437,
+      "split_surfaces": 277,
+      "unprojectable": 2
+    },
+    "dev": {
+      "input": 1774,
+      "silver": 1771,
+      "surfaces": 17552,
+      "split_surfaces": 303,
+      "unprojectable": 3
+    },
+    "train": {
+      "input": 14069,
+      "silver": 14010,
+      "surfaces": 145008,
+      "split_surfaces": 2628,
+      "component_labels": 147656,
+      "unprojectable": 59
+    }
+  },
+  "output_sha256": "8d59f6e580d632ef025927ed84ab5cd7122b96415e3c06cd25ec3b2284cc5d44"
+}

@@ -34,7 +34,11 @@ def main():
     results = {}
     best = None
     if args.repair_q8:
-        q8 = next(m for p, m in report["models"].items() if p.endswith("q8_0.gguf"))
+        q8 = next(
+            m
+            for p, m in report["models"].items()
+            if p.endswith(("-q8_0.gguf", "-q8.gguf"))
+        )
         if q8["exact_tokens"] == q8["total_tokens"]:
             return
 

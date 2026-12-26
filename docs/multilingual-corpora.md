@@ -17,6 +17,24 @@ These experimental models run on CPU with C++17 and ggml. Use the same language 
 
 The published models use project-trained POS and syntax weights. Only the compact rows of the scorecard describe this download. Original surfaces and UTF-8 byte ranges stay intact when Arabic, Hebrew or Persian clitics split. These scores use supplied boundaries and punctuation on one test corpus per language. Review analyses of historical genres manually.
 
+### Optional Greek and Hebrew refinements
+
+Use these separate IDs with an enabled v3 runtime. The [paired results](validation/nlp/refinement/README.md) include confidence intervals and the Greek precision sweep.
+
+| Registry alias | File | POS | Raw F1 |
+| --- | --- | ---: | ---: |
+| `nlp-grc-v3-expanded` | `grc_v3_expanded-q8_0.gguf` | 87.50% | 87.44% |
+| `nlp-grc-v3-expanded-mixed` | `grc_v3_expanded-mixed.gguf` | 87.48% | 87.41% |
+| `nlp-he-v3-components` | `he_v3_components-q8_0.gguf` | 91.27% | 90.28% |
+
+```sh
+export CRISPEMBED_ARABIC_NLP=1
+build-ar/crispembed --nlp grc nlp-grc-v3-expanded 'Ὁ παῖς γράφει.'
+build-ar/crispembed --nlp he nlp-he-v3-components 'הכנסת דנה בהצעה.'
+```
+
+The desktop clients can opt into the two Q8 updates with `CRISPNLP_REFINED=1`. See [Folio](https://github.com/CrispStrobe/CrispFolio/blob/feature/crispnlp-v3/docs/crispnlp.md) and [Office](https://github.com/CrispStrobe/CrispOffice/blob/feat/crispnlp-v3/docs/crispnlp.md). This setting belongs to the clients. CrispEmbed itself always follows the requested alias or file path.
+
 ### Standalone and desktop applications
 
 From a recursive checkout of the `crispnlp-v3-compact` tag, build the local helper. For a manual install, verify the release checksums before use.

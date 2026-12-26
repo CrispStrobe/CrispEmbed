@@ -2,6 +2,7 @@
 
 Rows are [split, domain, forms, expansions, indices, tags]. Each index is
 zero-based within the corresponding expansion. Use only train rows for fitting.
+--components appends per-group UPOS lists for training rows only.
 """
 
 import argparse
@@ -43,7 +44,7 @@ def select(groups):
         expansions.append([w.text for w in group])
         indices.append(representative)
         tags.append(group[representative].upos)
-    return expansions, indices, tags
+    return expansions, indices, tags, [[w.upos for w in group] for group in groups]
 
 
 def predict(doc, forms):
@@ -242,7 +243,10 @@ def run(args):
                 count["gold" if is_gold else "silver"] += 1
                 count["surfaces"] += len(forms)
                 count["split_surfaces"] += sum(len(words) > 1 for words in payload[0])
-                row = [split, domain, forms, *payload]
+                row = [split, domain, forms, *payload[:3]]
+                if args.components and split == "train":
+                    row.append(payload[3])
+                    count["component_labels"] += sum(map(len, payload[3]))
                 line = (json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8")
                 stream.write(line)
                 digest.update(line)
@@ -268,6 +272,7 @@ def main():
     parser.add_argument("language", choices=SOURCE)
     parser.add_argument("--data", type=Path, default=Path("."))
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--components", action="store_true")
     parser.add_argument(
         "--gold-he", type=Path, help="directory with pinned Knesset CoNLL-U"
     )
@@ -276,6 +281,8 @@ def main():
     )
     parser.add_argument("--batch-size", type=int, default=32)
     args = parser.parse_args()
+    if args.components and args.out is None:
+        parser.error("--components requires a separate --out path")
     if args.gold_he and args.language != "he":
         parser.error("--gold-he requires language he")
     if args.batch_size < 1:
