@@ -66,6 +66,7 @@ enum class engine {
     teleocr,           // TeleOCR Qwen2.5-VL vision + Qwen3 decoder (CRISPEMBED_TELEOCR)
     mineru25_pro,      // experimental MinerU2.5-Pro native basic two-step page extraction
     oxr,               // experimental OXR recognition/read-order model; no implicit layout detector
+    lector,            // 27, historical Latin print, fixed page prompt
 };
 
 // Image category used to pick a chain. `auto_detect` runs the classifier.

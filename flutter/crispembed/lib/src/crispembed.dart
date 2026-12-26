@@ -4197,6 +4197,9 @@ const int crispOcrEngineMineru25Pro = 25;
 /// OXR-1.0 recognition stage (CRISPEMBED_OXR=1 and CRISPEMBED_ACCEPT_OXR_LICENSE=1, local GGUF).
 const int crispOcrEngineOxr = 26;
 
+/// Historical Latin print. Supply a local page GGUF and no custom prompt.
+const int crispOcrEngineLector = 27;
+
 /// Stage selection for the native explicit builder (cleanup disabled).
 class CrispOcrStageSpec {
   final int engine, sourceType, maxTokens, minChars;

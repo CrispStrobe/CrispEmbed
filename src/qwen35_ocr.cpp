@@ -77,6 +77,8 @@ struct qwen35_ocr_context {
 };
 namespace {
 bool inference_enabled(const qwen35_ocr_context & c) {
+    if (c.tokenizer.lector_size())
+        return core_env::on("CRISPEMBED_QWEN35_OCR") && core_env::on("CRISPEMBED_LECTOR_OCR");
     if (c.tokenizer.is_medusa02())
         return core_env::on("CRISPEMBED_QWEN35_OCR") && core_env::on("CRISPEMBED_MEDUSA_HTR");
     if (c.tokenizer.is_xiaomi0())
@@ -94,7 +96,7 @@ bool shape(ggml_tensor * t, int x, int y = 1, int z = 1) {
            ((t->type == GGML_TYPE_F32 || t->type == GGML_TYPE_F16) ||
             (y > 1 && z == 1 && qwen35_ocr::matrix_type_supported(t)));
 }
-bool map_medusa02_weights(const core_gguf::tensor_map & tensors, qwen35_ocr_context & c) {
+bool map_dense_weights(const core_gguf::tensor_map & tensors, qwen35_ocr_context & c) {
     c.decoder = {};
     c.vision = {};
     c.attention_cfg = {};
@@ -104,7 +106,8 @@ bool map_medusa02_weights(const core_gguf::tensor_map & tensors, qwen35_ocr_cont
     c.decoder.norm = get("l.norm.weight");
     c.decoder.head = get("lm_head.weight");
     if (!c.decoder.head) c.decoder.head = c.decoder.embedding;
-    for (int i = 0; i < 32; ++i) {
+    const bool small = c.tokenizer.lector_size() == 2;
+    for (int i = 0; i < (small ? 24 : 32); ++i) {
         const auto prefix = "l.layers." + std::to_string(i) + ".";
         auto field = [&](const char * name) { return get(prefix + name); };
         qwen35_ocr::decoder_layer_weights w;
@@ -131,8 +134,8 @@ bool map_medusa02_weights(const core_gguf::tensor_map & tensors, qwen35_ocr_cont
         }
         c.decoder.layers.push_back(w);
     }
-    c.attention_cfg.query_heads = 16;
-    c.attention_cfg.kv_heads = 4;
+    c.attention_cfg.query_heads = small ? 8 : 16;
+    c.attention_cfg.kv_heads = small ? 2 : 4;
     c.attention_cfg.head_dim = 256;
     c.attention_cfg.rotary_dim = 64;
 
@@ -157,33 +160,39 @@ bool map_medusa02_weights(const core_gguf::tensor_map & tensors, qwen35_ocr_cont
     c.vision_cfg.width = 1024;
     c.vision_cfg.heads = 16;
     c.vision_cfg.intermediate = 4096;
-    c.vision_cfg.output = 2560;
+    c.vision_cfg.output = small ? 2048 : 2560;
+    c.vision_cfg.lector_page = c.tokenizer.lector_size() != 0;
     return true;
 }
 bool valid_weights(const qwen35_ocr_context & c) {
-    if (c.tokenizer.is_medusa02()) {
+    if (c.tokenizer.is_medusa02() || c.tokenizer.lector_size()) {
+        const bool small = c.tokenizer.lector_size() == 2;
+        const int width = small ? 2048 : 2560, ffn = small ? 6144 : 9216;
+        const int q = small ? 2048 : 4096, kv = small ? 512 : 1024;
+        const int heads = small ? 16 : 32, channels = 4096 + heads * 128;
         const auto & d = c.decoder;
         const auto & v = c.vision;
-        if (c.loaded.tensors.size() != 723 || d.layers.size() != 32 || v.layers.size() != 24 ||
-            !shape(d.embedding, 2560, 248320) || d.head != d.embedding || !shape(d.norm, 2560) ||
-            !shape(v.patch, 1536, 1024) || !shape(v.patch_bias, 1024) || !shape(v.position, 1024, 2304) ||
-            !shape(v.merger_norm, 1024) || !shape(v.merger_norm_bias, 1024) || !shape(v.merger_up, 4096, 4096) ||
-            !shape(v.merger_up_bias, 4096) || !shape(v.merger_down, 4096, 2560) || !shape(v.merger_down_bias, 2560))
+        if (c.loaded.tensors.size() != (small ? 617u : 723u) || d.layers.size() != (small ? 24u : 32u) ||
+            v.layers.size() != 24 || !shape(d.embedding, width, 248320) || d.head != d.embedding ||
+            !shape(d.norm, width) || !shape(v.patch, 1536, 1024) || !shape(v.patch_bias, 1024) ||
+            !shape(v.position, 1024, 2304) || !shape(v.merger_norm, 1024) || !shape(v.merger_norm_bias, 1024) ||
+            !shape(v.merger_up, 4096, 4096) || !shape(v.merger_up_bias, 4096) || !shape(v.merger_down, 4096, width) ||
+            !shape(v.merger_down_bias, width))
             return false;
         for (const auto & l : d.layers) {
-            if (!shape(l.input_norm, 2560) || !shape(l.post_norm, 2560) || !shape(l.gate, 2560, 9216) ||
-                !shape(l.up, 2560, 9216) || !shape(l.down, 9216, 2560))
+            if (!shape(l.input_norm, width) || !shape(l.post_norm, width) || !shape(l.gate, width, ffn) ||
+                !shape(l.up, width, ffn) || !shape(l.down, ffn, width))
                 return false;
             if (l.full_attention) {
                 const auto & a = l.attention;
-                if (!shape(a.q, 2560, 8192) || !shape(a.k, 2560, 1024) || !shape(a.v, 2560, 1024) ||
-                    !shape(a.out, 4096, 2560) || !shape(a.q_norm, 256) || !shape(a.k_norm, 256))
+                if (!shape(a.q, width, 2 * q) || !shape(a.k, width, kv) || !shape(a.v, width, kv) ||
+                    !shape(a.out, q, width) || !shape(a.q_norm, 256) || !shape(a.k_norm, 256))
                     return false;
             } else {
                 const auto & a = l.linear;
-                if (!shape(a.qkv, 2560, 8192) || !shape(a.z, 2560, 4096) || !shape(a.a, 2560, 32) ||
-                    !shape(a.b, 2560, 32) || !shape(a.out, 4096, 2560) || !shape(a.conv, 4, 1, 8192) ||
-                    !shape(a.a_log, 32) || !shape(a.dt_bias, 32) || !shape(a.norm, 128))
+                if (!shape(a.qkv, width, channels) || !shape(a.z, width, q) || !shape(a.a, width, heads) ||
+                    !shape(a.b, width, heads) || !shape(a.out, q, width) || !shape(a.conv, 4, 1, channels) ||
+                    !shape(a.a_log, heads) || !shape(a.dt_bias, heads) || !shape(a.norm, 128))
                     return false;
             }
         }
@@ -483,24 +492,27 @@ extern "C" qwen35_ocr_context * qwen35_ocr_init(const char * path, int threads) 
                                      core_env::on("CRISPEMBED_OVISOCR3_FRONTEND")) ||
                                     (format == 4 && core_env::on("CRISPEMBED_XIAOMI_OCR0_INFERENCE") &&
                                      core_env::on("CRISPEMBED_XIAOMI_OCR0_FRONTEND")) ||
+                                    ((format == 8 || format == 9) && core_env::on("CRISPEMBED_LECTOR_OCR")) ||
                                     (format == 7 && core_env::on("CRISPEMBED_MEDUSA_HTR"));
         const bool ready =
             allowed_format && core_gguf::kv_str(meta, "general.architecture", "") == "qwen35_ocr" &&
             core_gguf::kv_bool(meta, "qwen35_ocr.tie_word_embeddings", false) &&
             core_gguf::kv_bool(meta, "qwen35_ocr.zero_centered_text_norm", false) && c->tokenizer.load(meta) &&
             ((format == 2) == c->tokenizer.is_ovisocr2()) && ((format == 3) == c->tokenizer.is_ovisocr3()) &&
-            ((format == 4) == c->tokenizer.is_xiaomi0()) && ((format == 7) == c->tokenizer.is_medusa02());
+            ((format == 4) == c->tokenizer.is_xiaomi0()) && ((format == 7) == c->tokenizer.is_medusa02()) &&
+            ((format == 8 || format == 9) == bool(c->tokenizer.lector_size()));
         metadata.reset();
         if (!ready) return nullptr;
         c->backend = ggml_backend_cpu_init();
-        const bool mapped =
-            c->backend && core_gguf::load_weights(path, c->backend, "qwen35-ocr", c->loaded) &&
-            (c->tokenizer.is_medusa02() ? map_medusa02_weights(c->loaded.tensors, *c)
-                                        : (qwen35_ocr::map_small_decoder(c->loaded.tensors, c->decoder) &&
-                                           qwen35_ocr::map_small_vision(c->loaded.tensors, c->vision))) &&
-            valid_weights(*c);
+        const bool mapped = c->backend && core_gguf::load_weights(path, c->backend, "qwen35-ocr", c->loaded) &&
+                            ((c->tokenizer.is_medusa02() || c->tokenizer.lector_size())
+                                 ? map_dense_weights(c->loaded.tensors, *c)
+                                 : (qwen35_ocr::map_small_decoder(c->loaded.tensors, c->decoder) &&
+                                    qwen35_ocr::map_small_vision(c->loaded.tensors, c->vision))) &&
+                            valid_weights(*c);
         if (!mapped) return nullptr;
         if (c->tokenizer.is_xiaomi0()) c->max_tokens = 4096;
+        if (c->tokenizer.lector_size()) c->max_tokens = 3500;
         if (c->tokenizer.is_medusa02()) c->max_tokens = 512;
         // Opt-in CRISPEMBED_QWEN35_OCR_GPU: standard-ggml-op vision + decoder graphs on the
         // preferred backend; takes precedence over the CPU graph decoder below.
@@ -542,6 +554,9 @@ extern "C" int qwen35_ocr_is_ovisocr3(const qwen35_ocr_context * c) {
 }
 extern "C" int qwen35_ocr_is_xiaomi0(const qwen35_ocr_context * c) {
     return c && c->tokenizer.is_xiaomi0();
+}
+extern "C" int qwen35_ocr_lector_size(const qwen35_ocr_context * c) {
+    return c ? c->tokenizer.lector_size() : 0;
 }
 extern "C" int qwen35_ocr_is_medusa02(const qwen35_ocr_context * c) {
     return c && c->tokenizer.is_medusa02();

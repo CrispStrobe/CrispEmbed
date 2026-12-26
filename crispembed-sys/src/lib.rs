@@ -372,8 +372,9 @@ pub const CRISPEMBED_OCR_ENGINE_MINICPM_OCR: c_int = 23;
 pub const CRISPEMBED_OCR_ENGINE_TELEOCR: c_int = 24;
 pub const CRISPEMBED_OCR_ENGINE_MINERU25_PRO: c_int = 25;
 pub const CRISPEMBED_OCR_ENGINE_OXR: c_int = 26;
+pub const CRISPEMBED_OCR_ENGINE_LECTOR: c_int = 27;
 /// One past the highest assigned selector.
-pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 27;
+pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 28;
 
 /// One fully-specified OCR pipeline stage (full per-stage builder). Field order
 /// must match `crispembed_ocr_stage` in crispembed.h exactly.

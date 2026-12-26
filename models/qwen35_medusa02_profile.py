@@ -96,12 +96,16 @@ def validate_config(config: dict, profile: dict | None = None) -> tuple[dict, di
             or profile.get("source_revision") != REVISION
         ):
             raise ValueError("Medusa0.2Line-4B profile identity differs")
+    return validate_dense(config, small=False)
+
+
+def validate_dense(config: dict, *, small: bool):
     if config.get("model_type") != "qwen3_5":
-        raise ValueError("Medusa0.2Line-4B expects model_type == 'qwen3_5'")
+        raise ValueError("Dense Qwen3.5 expects model_type == 'qwen3_5'")
     text = config.get("text_config") or {}
     vision = config.get("vision_config") or {}
     if not bool(config.get("tie_word_embeddings", text.get("tie_word_embeddings", False))):
-        raise ValueError("Medusa0.2Line-4B expects tie_word_embeddings == true")
+        raise ValueError("Dense Qwen3.5 expects tie_word_embeddings == true")
     expected_text = {
         "hidden_size": 2560,
         "intermediate_size": 9216,
@@ -117,18 +121,21 @@ def validate_config(config: dict, profile: dict | None = None) -> tuple[dict, di
         "linear_value_head_dim": 128,
         "linear_conv_kernel_dim": 4,
     }
+    if small:
+        expected_text.update(hidden_size=2048, intermediate_size=6144, num_hidden_layers=24,
+                             num_attention_heads=8, num_key_value_heads=2, linear_num_value_heads=16)
     for key, val in expected_text.items():
         if text.get(key) != val:
-            raise ValueError(f"Medusa0.2Line-4B text_config.{key} mismatch: {text.get(key)!r} != {val!r}")
+            raise ValueError(f"Dense Qwen3.5 text_config.{key} mismatch: {text.get(key)!r} != {val!r}")
     if text.get("hidden_act") != "silu" or not text.get("attn_output_gate", False):
-        raise ValueError("Medusa0.2Line-4B expects SiLU MLP and gated full attention")
+        raise ValueError("Dense Qwen3.5 expects SiLU MLP and gated full attention")
     if abs(float(text.get("rms_norm_eps", 0.0)) - 1e-6) > 1e-12:
-        raise ValueError("Medusa0.2Line-4B expects rms_norm_eps == 1e-6")
+        raise ValueError("Dense Qwen3.5 expects rms_norm_eps == 1e-6")
     expected_layer_types = [
-        "full_attention" if i % 4 == 3 else "linear_attention" for i in range(32)
+        "full_attention" if i % 4 == 3 else "linear_attention" for i in range(expected_text["num_hidden_layers"])
     ]
     if text.get("layer_types") != expected_layer_types:
-        raise ValueError("Medusa0.2Line-4B layer_types schedule differs")
+        raise ValueError("Dense Qwen3.5 layer_types schedule differs")
     rope = text.get("rope_parameters") or {}
     if (
         not rope.get("mrope_interleaved", False)
@@ -136,13 +143,13 @@ def validate_config(config: dict, profile: dict | None = None) -> tuple[dict, di
         or abs(float(rope.get("partial_rotary_factor", 0.0)) - 0.25) > 1e-9
         or abs(float(rope.get("rope_theta", 0.0)) - 10000000.0) > 1e-3
     ):
-        raise ValueError("Medusa0.2Line-4B rope_parameters differ")
+        raise ValueError("Dense Qwen3.5 rope_parameters differ")
     expected_vision = {
         "depth": 24,
         "hidden_size": 1024,
         "intermediate_size": 4096,
         "num_heads": 16,
-        "out_hidden_size": 2560,
+        "out_hidden_size": expected_text["hidden_size"],
         "patch_size": 16,
         "temporal_patch_size": 2,
         "spatial_merge_size": 2,
@@ -151,15 +158,19 @@ def validate_config(config: dict, profile: dict | None = None) -> tuple[dict, di
     }
     for key, val in expected_vision.items():
         if vision.get(key) != val:
-            raise ValueError(f"Medusa0.2Line-4B vision_config.{key} mismatch: {vision.get(key)!r} != {val!r}")
+            raise ValueError(f"Dense Qwen3.5 vision_config.{key} mismatch: {vision.get(key)!r} != {val!r}")
     if vision.get("hidden_act") != "gelu_pytorch_tanh":
-        raise ValueError("Medusa0.2Line-4B expects vision hidden_act == 'gelu_pytorch_tanh'")
+        raise ValueError("Dense Qwen3.5 expects vision hidden_act == 'gelu_pytorch_tanh'")
     return text, vision
 
 
 def expected_tensor_schema(config: dict) -> dict[str, list[int]]:
     """Derive the exact 723-tensor Qwen3.5-4B checkpoint schema from config.json."""
-    text, vision = validate_config(config)
+    return dense_schema(*validate_config(config))
+
+
+def dense_schema(text, vision):
+
     h = text["hidden_size"]
     ffn = text["intermediate_size"]
     vocab = text["vocab_size"]
@@ -238,7 +249,9 @@ def expected_tensor_schema(config: dict) -> dict[str, list[int]]:
         schema[p + "mlp.linear_fc2.weight"] = [vh, vffn]
         schema[p + "mlp.linear_fc2.bias"] = [vh]
 
-    assert len(schema) == TENSOR_COUNT, f"Expected {TENSOR_COUNT} tensors, got {len(schema)}"
+    count = 617 if h == 2048 else TENSOR_COUNT
+    if len(schema) != count:
+        raise ValueError(f"Expected {count} tensors, got {len(schema)}")
     return schema
 
 

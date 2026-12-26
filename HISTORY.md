@@ -1,3 +1,92 @@
+## Lector desktop page verification — 26 December 2026 UTC
+
+The [registry audit](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51868702000)
+passed using both original reports. [CrispFolio's Linux package](https://github.com/CrispStrobe/CrispFolio/actions/runs/51869314890)
+built against `2f4c51547666c8d9bae65bc89963a1f27f373c1b` decoded the synthetic
+Latin page through the Dart CLI for all six aliases. Each fresh cache and
+offline replay returned “In principio erat Verbum.” The packaged library
+SHA-256 was `96ec0f8dc9dfa5dbc8f8431ef51a339f0dc79dc4bf7643a43ea8f8573689796a`.
+
+The [sibling build](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51869847553/job/160370456481)
+caught drift in the generated Unicode tables used by the shared BPE tokenizer.
+Regenerating with Unicode 14.0.0 and CrispASR's inline table storage restored
+all 21 cross-repository checks locally against [CrispASR ab680fd](https://github.com/CrispStrobe/CrispASR/commit/ab680fd2d8c42c5b27326a90d5d846521f3e7bb5).
+Category and punctuation results matched the previous header at all 1,114,112
+code points. The packaged result above predates this storage change.
+
+## Lector CLI registry replay — 26 December 2026 UTC
+
+[Native replay](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51864057052)
+on `2f4c51547666c8d9bae65bc89963a1f27f373c1b` passed for all six registered
+aliases. Each empty cache rejected offline resolution, custom prompts and missing
+OCR gates. Each fresh download matched the published size and digest. Offline
+replay returned the same Latin text without replacing the file. The one-token
+cap returned “In” in all cases. The [receipt](tests/results/lector/replay.json)
+records the CLI hash and readings. This is a synthetic integration test.
+
+The original post-publication job checked 384 pins, then its license step
+failed on a missing Python dependency. The registry runner now installs
+the same pinned Hugging Face client as the conversion jobs. The
+[read-only retry](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51868702000)
+uses the two original verified reports. No model was rebuilt or republished.
+
+## Lector F16, Q8_0 and Q4_K publication — 25 December 2026 UTC
+
+Both [publication jobs](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51859321073)
+passed anonymous, empty-cache SHA-256 readback for all six files and companion metadata.
+The [2B receipt](tests/results/lector/lector-2b-v1/verified.json) and
+[4B receipt](tests/results/lector/lector-4b-v2/verified.json) pin the source, converter
+commit, quantizer, fixture, Hub revisions, sizes and digests. Both quantized variants
+came from the same F16 per profile via crispembed-quantize. All six read
+“In principio erat Verbum.” through EOS. Registered the [six explicit aliases](docs/lector-historical-ocr.md#published-checkpoints)
+after a separate check against immutable Hub LFS metadata. The compiled C++ manager
+matched all six names, card URLs, licences and offline miss/hit paths with temporary
+cache placeholders. Full CLI replay and app runtime qualification are separate.
+
+## Lector F16 smoke results and registration checks — 25 December 2026 UTC
+
+Both original [publication audit artifacts](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51841324709)
+recorded the full 512 × 512 Latin fixture with exact text and EOS for F16 before
+the quantized inventory check stopped the run. This does not measure historical accuracy.
+The registry test now exercises an isolated installation even after production entries
+land. Generated rows passed clang-format 18.1.8 on synthetic receipts. A mock CLI
+checked the replay harness and rejection of an incorrect digest. Native replay still
+requires two verified reports and the production pins.
+
+## Lector publication retry — 25 December 2026
+
+Both converters and both quantization recipes ran in [the first attempt](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51841324709). The inventory check incorrectly required Q8_0 for host-side patch and merger projections. These three matrices retain F16 in both quantized variants. The [retry](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51859321073) checks their exact types. Added the missing WebAssembly exclusion stub and recorded formatting-only source changes.
+
+## Lector quantization and application surfaces — 25 December 2026
+
+[Hosted conversion and publication attempt](https://github.com/CrispStrobe/CrispEmbed/actions/runs/51841324709)
+at `ca43f36c040305a45792e329cd3a9a6d2711a572`. The two upstream safetensors headers
+matched all 617 and 723 tensor names and dimensions. Checked raw prompt digests,
+tokenizers and GGUF metadata export, without reading the full weight payloads.
+Fixed the grouped CPU path and added stage 27 across CLI, server, C, Python,
+Rust and Dart. The original run uses the explicit one-time publication branch.
+Subsequent dispatches default to validation and can generate a registry patch.
+
+Nine Lector tests passed including a temporary six-entry registry, changed-digest
+rejection and binding selectors. The engine name and VLM cap checks passed.
+The prior Qwen quality controls passed 12 tests locally with the checkout-history
+case skipped. Separately verified the 15 frozen blobs against their original GitHub
+revisions and the five current blob IDs against the amendment chain. No old
+benchmark was changed. The linked Medusa executable and Lector model replay
+require hosted execution. [Commands and scope](docs/lector-historical-ocr.md).
+
+## Lector Latin print profiles and historical line comparisons — 25 December 2026
+
+[Reproduction commands and scope](docs/lector-historical-ocr.md). Based on
+`c13a825a53`. Both published config and generation layouts were checked.
+A local synthetic shape harness passed 723 and 617 mapped tensor headers
+respectively and rejected corrupted embedding widths. The changed translation
+units and frontend test passed C++17 syntax checks with current ggml headers.
+The focused Python suites (test_lector and test_qwen35_medusa) passed seven
+tests with the linked Medusa executable skipped. Mock C ABI checks covered
+line comparisons and a page context stop. No checkpoint conversion, page
+inference, benchmark or consumer release was executed. No weights bundled.
+
 ## Word alignment on Apple's GPU, and the aligners by name — 25 December 2026
 
 Metal gives the same error rate as the CPU to within 0.1 points: 4.01 against 4.03 on

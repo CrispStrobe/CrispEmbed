@@ -3230,6 +3230,8 @@ pub const OCR_ENGINE_TELEOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_TELEOC
 pub const OCR_ENGINE_MINERU25_PRO: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_MINERU25_PRO;
 /// OXR-1.0 (`CRISPEMBED_OXR=1`; weights under the `oxr` licence).
 pub const OCR_ENGINE_OXR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_OXR;
+/// Lector Latin print, fixed page prompt. Supply a local GGUF in model_a.
+pub const OCR_ENGINE_LECTOR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_LECTOR;
 /// One past the highest stage selector this binding knows.
 pub const OCR_ENGINE_COUNT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_COUNT;
 

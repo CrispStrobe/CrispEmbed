@@ -11,6 +11,7 @@ struct image_config {
     // patches, so the processor's own smart-resize lands within the bound.
     // The bound itself still follows the profile above.
     int fit_patches = 0;
+    bool lector_page = false;
 };
 struct image_inputs {
     std::vector<uint8_t> resized_rgb;
@@ -32,6 +33,8 @@ class frontend_tokenizer {
     bool ovis_ = false;
     bool ovis3_ = false;
     bool xiaomi0_ = false;
+    int lector_ = 0;
+    std::string lector_prompt_;
     bool medusa02_ = false;
     std::string image_template_;
     std::vector<int> stops_;
@@ -53,9 +56,11 @@ public:
     bool is_ovisocr2() const { return ovis_; }
     bool is_ovisocr3() const { return ovis3_; }
     bool is_xiaomi0() const { return xiaomi0_; }
+    int lector_size() const { return lector_; }
     bool is_medusa02() const { return medusa02_; }
     bool is_stop(int id) const;
     image_config image_limits() const {
+        if (lector_) return image_config{ 262144, lector_ == 4 ? 1600 * 1600 : 1280 * 1280, 4096, true };
         if (medusa02_) return image_config{ 65536, 401408 };
         return (ovis_ || ovis3_) ? image_config{ 448 * 448, 2880 * 2880 } : image_config{};
     }
