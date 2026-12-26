@@ -15,7 +15,9 @@
 // crispembed_ar_morph_disambiguate: {"s":n,"tokens":[{"ok":..,"analyses":[...],
 // "rank":[...],"score":[...]}, ...]}. The disambiguator is default-off; the CLI
 // enables CRISPEMBED_AR_MORPH_DISAMBIG for itself unless it is set.
+// --ranking classical adds an ordinal per candidate in "classicalRank".
 #include "arabic_morph.h"
+#include "classical_rank.h"
 #include "core/json.h"
 
 #include <algorithm>
@@ -104,15 +106,19 @@ std::vector<std::string> info_keys(const std::string & info) {
 }
 
 // Decodes one compact record into [[key, value], ...] JSON lists.
-std::string compact_to_pairs(const uint8_t * p, const std::vector<std::string> & keys, size_t & n_analyses) {
+std::string compact_to_pairs(const uint8_t * p, const std::vector<std::string> & keys, size_t & n_analyses,
+                             std::vector<classical_arabic::Analysis> * analyses = nullptr) {
     const uint32_t n = rd32(p), n_strings = rd32(p + 4);
     const bool wide = p[8] != 0;
     p += 12;
     std::vector<std::string> strs(n_strings);
+    std::vector<std::string> raw_strings(analyses ? n_strings : 0);
+    if (analyses) analyses->resize(n);
     for (uint32_t i = 0; i < n_strings; ++i) {
         const uint8_t kind = p[0];
         const uint32_t len = rd32(p + 1);
         const std::string text(reinterpret_cast<const char *>(p + 5), len);
+        if (analyses) raw_strings[i] = text;
         strs[i] = kind == 1 ? text : "\"" + core_json::json_escape_strict(text) + "\"";
         p += 5 + len;
     }
@@ -133,6 +139,13 @@ std::string compact_to_pairs(const uint8_t * p, const std::vector<std::string> &
                 ref = rd16(p + 1);
                 if (ref == 0xFFFF) ref = 0xFFFFFFFFu;
                 p += 3;
+            }
+            if (analyses && ref != 0xFFFFFFFFu) {
+                const auto & name = keys.at(key);
+                if (name == "diac" || name == "cas" || name == "pos" || name == "stt" || name == "enc0" ||
+                    name == "prc3") {
+                    (*analyses)[a].emplace(name, raw_strings.at(ref));
+                }
             }
             if (f) out += ',';
             out += "[\"" + core_json::json_escape_strict(keys.at(key)) + "\",";
@@ -219,7 +232,7 @@ std::vector<std::string> split_tabs(const std::string & line) {
 // Disambiguates every line of `path` (tab-separated tokens) in batches of
 // `batch` sentences; one JSON line per sentence.
 int run_sentences(crispembed_ar_morph * m, crispembed_ar_morph_disambig * d, const std::string & path, FILE * out,
-                  size_t batch) {
+                  size_t batch, bool classical) {
     std::ifstream in(path, std::ios::binary);
     if (!in) {
         std::fprintf(stderr, "cannot read %s\n", path.c_str());
@@ -259,11 +272,14 @@ int run_sentences(crispembed_ar_morph * m, crispembed_ar_morph_disambig * d, con
         }
         // Records first, then the score section.
         std::vector<std::string> records(lens.size());
+        std::vector<std::vector<classical_arabic::Analysis>> analyses(classical ? lens.size() : 0);
         const uint8_t * p = buf + 8;
         for (size_t i = 0; i < lens.size(); ++i) {
             const uint32_t status = rd32(p), bytes = rd32(p + 4);
             p += 8;
-            records[i] = status == CRISPEMBED_AR_MORPH_OK ? compact_to_pairs(p, keys, n_analyses) : std::string();
+            if (status == CRISPEMBED_AR_MORPH_OK) {
+                records[i] = compact_to_pairs(p, keys, n_analyses, classical ? &analyses[i] : nullptr);
+            }
             p += bytes;
         }
         if (rd32(p) != CRISPEMBED_AR_MORPH_SCORES_MAGIC) {
@@ -274,11 +290,16 @@ int run_sentences(crispembed_ar_morph * m, crispembed_ar_morph_disambig * d, con
         size_t w = 0;
         for (size_t s = start; s < end; ++s) {
             std::string line_out = "{\"s\":" + std::to_string(s) + ",\"tokens\":[";
+            std::vector<uint32_t> previous_ranks;
+            const std::vector<classical_arabic::Analysis> no_analyses;
             for (size_t i = 0; i < sentences[s].size(); ++i, ++w) {
                 const uint32_t n = rd32(p);
                 p += 8;
                 std::string ranks, scores;
+                std::vector<uint32_t> native_ranks;
+                if (classical) native_ranks.reserve(n);
                 for (uint32_t a = 0; a < n; ++a) {
+                    if (classical) native_ranks.push_back(rd32(p));
                     float score;
                     std::memcpy(&score, p + 4, 4);
                     char item[48];
@@ -290,7 +311,20 @@ int run_sentences(crispembed_ar_morph * m, crispembed_ar_morph_disambig * d, con
                 if (i) line_out += ',';
                 line_out +=
                     records[w].empty() ? "{\"ok\":false,\"analyses\":[]" : "{\"ok\":true,\"analyses\":" + records[w];
-                line_out += ",\"rank\":[" + ranks + "],\"score\":[" + scores + "]}";
+                line_out += ",\"rank\":[" + ranks + "],\"score\":[" + scores + "]";
+                if (classical) {
+                    const auto ranked = classical_arabic::rank(sentences[s][i], analyses[w], native_ranks,
+                                                              i ? sentences[s][i - 1] : std::string(),
+                                                              i ? analyses[w - 1] : no_analyses, previous_ranks);
+                    line_out += ",\"classicalRank\":[";
+                    for (size_t a = 0; a < ranked.size(); ++a) {
+                        if (a) line_out += ',';
+                        line_out += std::to_string(ranked[a]);
+                    }
+                    line_out += ']';
+                    previous_ranks = std::move(native_ranks);
+                }
+                line_out += '}';
             }
             line_out += "]}\n";
             std::fputs(line_out.c_str(), out);
@@ -307,7 +341,7 @@ int run_sentences(crispembed_ar_morph * m, crispembed_ar_morph_disambig * d, con
 
 int main(int argc, char ** argv) {
     std::string manifest, db, sha, jsonl, out_path, backoff = "NONE";
-    std::string model, model_manifest, model_sha, sentences_path;
+    std::string model, model_manifest, model_sha, sentences_path, ranking = "hmm";
     std::vector<std::string> words;
     bool info = false, compact = false, dedup = false;
     int repeat = 1;
@@ -351,16 +385,19 @@ int main(int argc, char ** argv) {
             model_sha = next();
         else if (a == "--sentences")
             sentences_path = next();
+        else if (a == "--ranking")
+            ranking = next();
         else
             words.push_back(a);
     }
     const int bo = backoff_of(backoff);
-    if ((manifest.empty() == db.empty()) || sha.empty() || bo < 0) {
+    if ((manifest.empty() == db.empty()) || sha.empty() || bo < 0 ||
+        (ranking != "hmm" && (ranking != "classical" || sentences_path.empty()))) {
         std::fprintf(
             stderr,
             "usage: crispembed-ar-morph (--manifest M | --db D) --sha256 HEX [--backoff MODE] [--info]\n"
             "       [--jsonl words.jsonl --out out.jsonl [--compact [--dedup] [--batch N]] [--repeat N]]\n"
-            "       [--model F | --model-manifest M] --model-sha256 HEX --sentences tokens.tsv [--out out.jsonl]\n"
+            "       [--model F | --model-manifest M] --model-sha256 HEX --sentences tokens.tsv [--ranking hmm|classical] [--out out.jsonl]\n"
             "       [WORD...]\n");
         return 2;
     }
@@ -507,7 +544,7 @@ int main(int argc, char ** argv) {
         if (info) std::printf("%s\n", crispembed_ar_morph_disambig_info(d));
         FILE * out = out_path.empty() ? stdout : std::fopen(out_path.c_str(), "wb");
         if (!out) return 1;
-        const int rc = run_sentences(m, d, sentences_path, out, batch);
+        const int rc = run_sentences(m, d, sentences_path, out, batch, ranking == "classical");
         if (out != stdout) std::fclose(out);
         crispembed_ar_morph_disambig_free(d);
         if (rc) return rc;
