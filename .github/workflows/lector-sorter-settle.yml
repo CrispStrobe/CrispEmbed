@@ -1,0 +1,54 @@
+name: Verify Lector Sorter PR head
+on:
+  push:
+    branches: ['verify/lector-sorter-0a2cd6b6']
+permissions:
+  contents: read
+  actions: read
+  checks: read
+  pull-requests: read
+  statuses: read
+jobs:
+  settle:
+    if: github.repository == 'CrispStrobe/CrispEmbed'
+    timeout-minutes: 42
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/ci
+      - name: Require exact green PR head and settled workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: CrispStrobe/CrispSorter
+          SHA: 0a2cd6b66ad928c3c1115cb148cc5176a4543bef
+          BASE: 8d09815fe3b9c8b7e10ad479d9c42598193c545a
+        run: |
+          set -euo pipefail
+          echo 'ce39159afae4b196a9d3a8de05a2afcccbe2fdc906032e7160cf358c63e30085  tools/ci/wait_required_checks.py' | sha256sum -c -
+          python3 tools/ci/wait_required_checks.py --repo "$REPO" --pr 144 --sha "$SHA" --settle 60 --timeout 2190 --interval 45
+          gh api "repos/$REPO/branches/main" > "$RUNNER_TEMP/base.json"
+          gh api "repos/$REPO/rules/branches/main" > "$RUNNER_TEMP/rules.json"
+          gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" > "$RUNNER_TEMP/checks.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          load = lambda name: json.loads((pathlib.Path(os.environ['RUNNER_TEMP']) / (name+'.json')).read_text())
+          base, rules, checks = load('base'), load('rules'), load('checks')
+          assert base['commit']['sha'] == os.environ['BASE'] and rules == []
+          rows = checks['check_runs']
+          assert 0 < len(rows) == checks['total_count']
+          assert all(row['head_sha']==os.environ['SHA'] and row['conclusion'] in ('success','skipped') for row in rows)
+          protection = base['protection']
+          required = protection['required_status_checks']
+          assert base['protected'] == protection['enabled']
+          assert set(required['contexts']) == {rule['context'] for rule in required['checks']}
+          if base['protected']:
+              assert required['checks'] and required['enforcement_level'] in ('everyone','non_admins')
+          else:
+              assert not required['checks'] and required['enforcement_level'] == 'off'
+          for rule in required['checks']:
+              found = [row for row in rows if row['name'] == rule['context']]
+              assert found and all(row['app']['id'] == rule['app_id'] for row in found)
+          print('Verified', len(rows), 'checks and', len(required['checks']), 'branch contexts')
+          PY
