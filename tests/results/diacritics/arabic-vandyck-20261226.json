@@ -1,0 +1,28 @@
+{
+  "arabic-vandyck": {
+    "engine:ichkil-q8_0": {
+      "model_sha256": "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd",
+      "words": 20419,
+      "words_right": 87.32,
+      "words_right_without_endings": 90.73,
+      "marks_wrong": 4.93,
+      "lines_not_comparable": 0
+    },
+    "catt-encoder-decoder": {
+      "weights_sha256": "c6297ec54f9af518a59d4b9e5831d3ad4da304435b8c7fb969f6e3a16816ac23",
+      "words": 20419,
+      "words_right": 81.96,
+      "words_right_without_endings": 86.58,
+      "marks_wrong": 7.02,
+      "lines_not_comparable": 0
+    },
+    "catt-encoder-only": {
+      "weights_sha256": "4ad3e811b1bf7ecda252dc9284d2bf3087c1795add47be5ff34cb13688413322",
+      "words": 20419,
+      "words_right": 81.76,
+      "words_right_without_endings": 86.12,
+      "marks_wrong": 6.65,
+      "lines_not_comparable": 0
+    }
+  }
+}

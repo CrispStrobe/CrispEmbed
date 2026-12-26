@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the texts that diacritics are measured on, from pinned sources.
 
-  python tools/diacritics/panels.py OUT [--sources FOLDER] [--only hebrew,arabic,greek] [--freeze]
+  python tools/diacritics/panels.py OUT [--sources FOLDER] [--only hebrew,arabic,van-dyck,greek] [--freeze]
 
 One passage a line, with its marks. The texts are not in this repository; their
 hashes are, in tests/results/diacritics/panels.json, and a panel with another
@@ -12,7 +12,9 @@ hash is an error. --freeze writes that file. Sources are cloned into FOLDER
   hebrew-mishnah-{train,dev,test} the edition after the Kaufmann manuscript, public domain
   hebrew-rashi, hebrew-yerushalmi commentary and Talmud, for tests only: no line of them is trained on
   hebrew-rashi-{train,dev}, hebrew-yerushalmi-{train,dev}  the other books and tractates of these editions
+  hebrew-{aggadah,legends}-{train,dev}  pointed prose, only with --only ben-yehuda; needs pyarrow
   arabic-{news,wikinews,classical,quran}
+  arabic-vandyck                  Ruth, Proverbs, Jonah, Mark and Ephesians of 1865, public domain, not from Tashkeela
   greek-{train,test}              Perseus (CC BY-SA 4.0); the test authors are not in train
   greek-dev                       small authors in Perseus that are not in greek-test
   greek-text                      Perseus with punctuation, without the authors of both
@@ -31,6 +33,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 FROZEN = Path(__file__).resolve().parents[2] / "tests/results/diacritics/panels.json"
@@ -47,6 +50,14 @@ FILES = {
 HEBREW_TEST = ("Ruth", "Jonah", "Mal", "Eccl", "Isa")
 HEBREW_DEV = ("Judg", "Hos", "Lam", "Ezra")
 # One tractate of each order.
+# eBible.org builds its archive anew from time to time, so each book has its hash.
+VAN_DYCK = ("https://ebible.org/Scriptures/arb-vd_usfm.zip", {
+    "09-RUTarb-vd.usfm": "d65cf85f07373c951ac42f61282cffd54fb90247133605d509ad08c25c24f42f",
+    "21-PROarb-vd.usfm": "35b97766ecd7a7eba3c4e2ec27037fafbbc02c63ffe6d0d9e8c935c48bcb0a4c",
+    "33-JONarb-vd.usfm": "8d401e2755fc1012895f9c0072e58ad4114bab222cf3e65dda7ef7f9cd57b9ad",
+    "71-MRKarb-vd.usfm": "8246b899fcd2ec22de1211533a7a8d5308554fdec013e58ead30b52d69a7a4a6",
+    "79-EPHarb-vd.usfm": "d9c8d418371e8fedca4529ad39b7b065415c27eaaea6bb21912dcf51873ac529",
+})  # fmt: skip
 MISHNAH = FROZEN.with_name("mishnah-sources.json")
 RABBINIC = FROZEN.with_name("rabbinic-sources.json")
 MISHNAH_TEST = ("Berakhot", "Sukkah", "Sotah", "Makkot", "Tamid", "Yadayim")
@@ -180,6 +191,82 @@ def rabbinic(folder: Path):
         yield f"{panel}-dev", [r for w in works for r in w[-(len(w) // 50) :]]
 
 
+BEN_YEHUDA = "https://huggingface.co/datasets/NHLOCAL/project-ben-yehuda/resolve/1cb2a55556ac26e9a8c5b71d7b569fdb50c41e7f/data/"
+BEN_YEHUDA_FILES = {
+    "pby_dataset-part-00004.parquet": "144eb36b4bec444a5eddb6d5f2ac29bf756298adc335c2d7e88154d4efe7d07f",
+    "pby_dataset-part-00005.parquet": "93aa1772fc38b95f6d72867ff5043e98d191082167d17dcb02edca7f23127eb6",
+    "pby_dataset-part-00009.parquet": "308b999660ce7602d393af82b976aa3764f1a676132976e4e40166a500b4323f",
+    "pby_dataset-part-00010.parquet": "a4658beb7ccb67c3ae5aa672e0d07ffa44e63ef09010ffbcfa90441750e974d6",
+}
+# Numbers in the catalogue of Project Ben-Yehuda. Those who edited them are named and
+# died more than seventy years ago.
+BEN_YEHUDA_WORKS = {
+    # Sefer HaAggadah by H. N. Bialik (1934) and Y. H. Ravnitzky (1944)
+    "hebrew-aggadah": ("19690", "20104", "20266", "21166", "22661", "23825"),
+    # All the legends of Israel by I. B. Levner (1916), Tales of old by Ze'ev Yavetz (1924),
+    # When Israel went out of Egypt by S. Ben-Zion (1932), Children of Arabia 1-2 by
+    # Yosef Meyuhas (1942), History of the people of Israel by A. S. Rabinovitz (1945)
+    "hebrew-legends": (
+        "21170", "22443", "50385", "11438", "11351", "11352",
+        "57642", "57643", "57644", "57646", "57653", "57654", "57655", "57656", "57657", "57658",
+    ),
+}  # fmt: skip
+ABBREVIATED = "[\"'\u05f3\u05f4]"
+
+
+def ben_yehuda(folder: Path):
+    """Pointed prose: rabbinic legends, and books that retell them or Jewish history.
+    Runs that have five words in a row in common with a text to test or to choose the
+    epoch are left out. `hebrew` has to be written into the same sources before."""
+    import pyarrow.parquet as parquet
+
+    def fives(words):
+        words = [re.sub("[\u0591-\u05c7]", "", nfd(w)) for w in words]
+        return {" ".join(words[i : i + 5]) for i in range(len(words) - 4)}
+
+    held = set()
+    for name, lines in hebrew(folder):
+        if not name.endswith("-train"):
+            for line in lines:
+                held |= fives(line.split())
+    source = json.loads(RABBINIC.read_text(encoding="utf-8"))
+    for panel in ("hebrew-rashi", "hebrew-yerushalmi"):
+        for runs in pointed_runs(folder, source, panel).values():
+            for run in runs:
+                held |= fives(run.split())
+    texts, wanted = {}, {w for works in BEN_YEHUDA_WORKS.values() for w in works}
+    for name, digest in BEN_YEHUDA_FILES.items():
+        path = folder / "ben-yehuda" / name
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(BEN_YEHUDA + name, path)
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"{path} has another hash"
+        for batch in parquet.ParquetFile(path).iter_batches(500):
+            texts |= {w["metadata"]["pby_id"]: w["text"] for w in batch.to_pylist() if w["metadata"]["pby_id"] in wanted}
+    for panel, numbers in BEN_YEHUDA_WORKS.items():
+        works = []
+        for work in numbers:
+            # Digits stand for notes, and brackets have the sources.
+            text = re.sub(r"\([^()]*\)|\[[^\[\]]*\]", " ", re.sub("[0-9]+", "", texts[work]), flags=re.S).replace("\u05be", " ")
+            runs = []
+            for sentence in re.split(r"[.:?!;]\s|\n|\u2013|\u2026", text):
+                run = []
+                for w in re.findall("[\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c7\u05d0-\u05ea\"'\u05f3\u05f4]+", nfd(sentence)):
+                    w = hebrew_word(w.strip('"\u05f4').lstrip("'"))
+                    if not w:
+                        continue
+                    # Abbreviations, words without points, and points without a letter.
+                    if re.search(ABBREVIATED, w) or not re.match("[\u05d0-\u05ea]", w) or not re.search("[\u05b0-\u05bc]", w) and len(w) > 1:
+                        runs.append(run)
+                        run = []
+                    else:
+                        run.append(w)
+                runs.append(run)
+            works.append([" ".join(r) for r in runs if len(r) > 2 and not fives(r) & held])
+        yield f"{panel}-train", [r for w in works for r in w[: -(len(w) // 50)]]
+        yield f"{panel}-dev", [r for w in works for r in w[-(len(w) // 50) :]]
+
+
 def passages(text):
     """The passages of a work: a text, a list, or named parts."""
     if isinstance(text, str):
@@ -206,6 +293,25 @@ def arabic(folder: Path):
     yield "arabic-classical", [clean(s) for s in file(folder, "fadel_test.txt").read_text(encoding="utf-8").splitlines()[:600]]
     chapters = json.loads(file(folder, "quran.json").read_text(encoding="utf-8"))
     yield "arabic-quran", [clean(v["text"]) for c in chapters[::9] for v in c["verses"]][:500]
+
+
+def van_dyck(folder: Path):
+    url, books = VAN_DYCK
+    path = folder / url.rpartition("/")[2]
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(url) as r:
+            path.write_bytes(r.read())
+    lines = []
+    with zipfile.ZipFile(path) as archive:
+        for name, sha256 in books.items():
+            data = archive.read(name)
+            assert hashlib.sha256(data).hexdigest() == sha256, f"{name} in {path} has another hash"
+            # Verses, without headings. Prints without marks have a plain alif for one with wasla.
+            for verse in re.findall(r"^\\v \S+ (.*?)(?=^\\(?!nb\b|p\b)|\Z)", data.decode("utf-8-sig"), re.M | re.S):
+                text = re.sub(r"\\\w+", " ", verse).replace("\u0671", "\u0627")
+                lines.append(" ".join(nfc(text).split()))
+    yield "arabic-vandyck", lines
 
 
 GREEK = re.compile("[\u0370-\u03ff\u1f00-\u1fff\u0300-\u0345]+[\u2019\u02bc'\u1fbd]?")
@@ -248,7 +354,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("out", type=Path)
     p.add_argument("--sources", type=Path)
-    p.add_argument("--only", default="hebrew,arabic,greek")
+    p.add_argument("--only", default="hebrew,arabic,van-dyck,greek")
     p.add_argument("--freeze", action="store_true")
     a = p.parse_args()
     sources = a.sources or a.out / "sources"
@@ -256,7 +362,7 @@ def main() -> int:
     a.out.mkdir(parents=True, exist_ok=True)
     wrong = 0
     for language in a.only.split(","):
-        for name, lines in {"hebrew": hebrew, "arabic": arabic, "greek": greek}[language](sources):
+        for name, lines in {"hebrew": hebrew, "ben-yehuda": ben_yehuda, "arabic": arabic, "van-dyck": van_dyck, "greek": greek}[language](sources):
             data = ("\n".join(lines) + "\n").encode()
             (a.out / f"{name}.txt").write_bytes(data)
             entry = {"passages": len(lines), "words": sum(len(s.split()) for s in lines), "sha256": hashlib.sha256(data).hexdigest()}

@@ -1,3 +1,14 @@
+## Second version of the points for rabbinic Hebrew, and Arabic on Van Dyck's Bible — 26 December 2026
+
+`rabbinic-hebrew-points` was trained again with 628,118 more words, *Sefer HaAggadah* and other
+pointed legends from Project Ben-Yehuda (DIA-06). It has 79.6 % of the words of Rashi right (76.5 before),
+77.6 % of the Jerusalem Talmud (76.8), 81.4 % of the Mishnah (79.9) and 70.9 % of the Bible (68.4), and is
+now at least as good as `older-hebrew-points` on all of them ([measurements](docs/diacritics.md#measurements)).
+It is published under the same name, was read back with the right hash, and is in the registry with its commit.
+
+Arabic has a test text that is not from Tashkeela (DIA-07): five books of Van Dyck's Bible, 20,419 words, in
+the public domain. Ichkil has 87.3 % of the words right, CATT 82.0 %, so CATT is not ported.
+
 ## CrispEmbed builds next to the current CrispASR again — 26 December 2026
 
 CrispASR's language detection calls `core_cpu_backend::round_activations()` since its pull

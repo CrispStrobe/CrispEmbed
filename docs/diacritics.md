@@ -96,12 +96,23 @@ last letter of each word, where most case endings stand.
 | WikiNews (17,001 words) | Ichkil 0.3 | 4.0 % | 88.3 % | 94.3 % |
 | Fadel test, first 600 lines (classical, 29,205 words) | Ichkil 0.3 | 1.7 % | 96.3 % | 97.9 % |
 | Qur'an, 500 verses, Uthmani spelling (5,398 words) | Ichkil 0.3 | 10.8 % | 78.9 % | 84.4 % |
+| Van Dyck's Bible, five books (20,419 words) | Ichkil 0.3, Q8 | 4.9 % | 87.3 % | 90.7 % |
+| | CATT encoder-decoder | 7.0 % | 82.0 % | 86.6 % |
+| | CATT encoder-only | 6.7 % | 81.8 % | 86.1 % |
 
 `q8_0` changes no figure for Ichkil by more than 0.07 points. CATT and Shakkala
 figures come from the outputs in CATT's own repository. The authors of Ichkil
 removed the test sets from its training data by an 8-gram filter; this was not
-checked. The Qur'an figure includes differences of spelling. CATT and Shakkala
-were not measured on classical text.
+checked. The Qur'an figure includes differences of spelling.
+
+Van Dyck's Bible of 1865 is in the public domain and not from Tashkeela: Ruth,
+Proverbs, Jonah, Mark and Ephesians, from [eBible.org](https://ebible.org/arb-vd),
+with a plain alif for one with wasla. There Ichkil has 9 points fewer than on the
+Fadel test, which is from Tashkeela, so expect about one word in eight to be wrong
+in literary prose that it has not learnt from. On every other verse, 1.1 of these
+12.7 points are the vowel on an alif that begins a sentence (اَلْحِكْمَةُ), which
+Ichkil leaves out; the others are other readings. CATT was run with its own code by
+`tools/diacritics/catt.py` ([record](../tests/results/diacritics/arabic-vandyck-20261226.json)). Shakkala was not, as it is far behind on news.
 
 **Ancient Greek.** 752,317 words by 12 authors, learnt from 9.2 million words by
 other authors ([Perseus](https://github.com/PerseusDL/canonical-greekLit),
@@ -178,7 +189,7 @@ neither text is among them. The Kuzari of Project Ben-Yehuda may be, so it is no
 differ in what they point, above all in the Aramaic of the Talmud, so 100 % cannot be reached.
 [Receipt](../tests/results/diacritics/older-hebrew-rules-20261225.json).
 
-**Trained on more** ([rabbinic-hebrew-points](https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF)). The same model went on for four
+**Trained on more** (first version of [rabbinic-hebrew-points](https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF)). The same model went on for four
 epochs with Rashi on Exodus, Numbers and Deuteronomy and 37 other tractates of the Jerusalem
 Talmud. Nobody is named for the corrected points of Rashi on Numbers. Words right, Q8, which
 equals F32 to 0.01 points:
@@ -206,6 +217,32 @@ then the model where its least certain letter has 0.8 or more, else the rules.
 The limit comes from the dev panels, where 0.8 loses at most 0.1 points on Rashi and gains 0.6 to
 8.4 on the Talmud. The rules contain the Bible, so it is no test here.
 [Receipt](../tests/results/diacritics/rabbinic-hebrew-model-20261226.json).
+
+**And on legends** (second version, published under the same name). The same training with
+628,118 more words: *Sefer HaAggadah* by Bialik and Ravnitzky, and legends and history retold by
+Levner, Yavetz, Ben-Zion, Meyuhas and Rabinovitz, all from Project Ben-Yehuda (CC0) and by authors
+who died by 1945. Runs that share five words in a row with a text for tuning or test are left out.
+Words right, Q8, which equals F32 to 0.05 points:
+
+| Alone | Rashi | Jerusalem Talmud | without repeated runs | Mishnah | Bible |
+|---|---:|---:|---:|---:|---:|
+| older-hebrew-points | 69.7 % | 56.9 % | 57.5 % | 80.7 % | 70.5 % |
+| First version | 76.5 % | 76.8 % | 70.6 % | 79.9 % | 68.4 % |
+| Second version | **79.6 %** | **77.6 %** | **72.0 %** | **81.4 %** | **70.9 %** |
+
+So it is now at least as good as the older model everywhere. That one stays for its MIT licence.
+In CrispFolio, after the Bible and the Mishnah (for the Talmud also Shabbat), and in brackets
+after Sefer HaChinukh as well:
+
+| Fills in | Rashi on Leviticus (10,785 words) | Jerusalem Talmud, Berakhot and Peah (16,168 words) |
+|---|---:|---:|
+| nothing | 76.7 (82.8) % | 74.8 (75.8) % |
+| rules | 81.7 (84.7) % | 76.3 (76.8) % |
+| second version | 83.7 (85.8) % | 82.0 (82.1) % |
+| both | 83.8 (85.7) % | 81.1 (81.2) % |
+
+The rules hardly help beside it any more, and not on the Talmud.
+[Receipt](../tests/results/diacritics/rabbinic-hebrew-model-v2-20261226.json).
 
 ### Greek as it is printed
 
