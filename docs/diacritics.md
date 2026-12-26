@@ -189,7 +189,7 @@ neither text is among them. The Kuzari of Project Ben-Yehuda may be, so it is no
 differ in what they point, above all in the Aramaic of the Talmud, so 100 % cannot be reached.
 [Receipt](../tests/results/diacritics/older-hebrew-rules-20261225.json).
 
-**Trained on more** ([rabbinic-hebrew-points](https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF)). The same model went on for four
+**Trained on more** (first version of [rabbinic-hebrew-points](https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF)). The same model went on for four
 epochs with Rashi on Exodus, Numbers and Deuteronomy and 37 other tractates of the Jerusalem
 Talmud. Nobody is named for the corrected points of Rashi on Numbers. Words right, Q8, which
 equals F32 to 0.01 points:
@@ -217,6 +217,32 @@ then the model where its least certain letter has 0.8 or more, else the rules.
 The limit comes from the dev panels, where 0.8 loses at most 0.1 points on Rashi and gains 0.6 to
 8.4 on the Talmud. The rules contain the Bible, so it is no test here.
 [Receipt](../tests/results/diacritics/rabbinic-hebrew-model-20261226.json).
+
+**And on legends** (second version, published under the same name). The same training with
+628,118 more words: *Sefer HaAggadah* by Bialik and Ravnitzky, and legends and history retold by
+Levner, Yavetz, Ben-Zion, Meyuhas and Rabinovitz, all from Project Ben-Yehuda (CC0) and by authors
+who died by 1945. Runs that share five words in a row with a text for tuning or test are left out.
+Words right, Q8, which equals F32 to 0.05 points:
+
+| Alone | Rashi | Jerusalem Talmud | without repeated runs | Mishnah | Bible |
+|---|---:|---:|---:|---:|---:|
+| older-hebrew-points | 69.7 % | 56.9 % | 57.5 % | 80.7 % | 70.5 % |
+| First version | 76.5 % | 76.8 % | 70.6 % | 79.9 % | 68.4 % |
+| Second version | **79.6 %** | **77.6 %** | **72.0 %** | **81.4 %** | **70.9 %** |
+
+So it is now at least as good as the older model everywhere. That one stays for its MIT licence.
+In CrispFolio, after the Bible and the Mishnah (for the Talmud also Shabbat), and in brackets
+after Sefer HaChinukh as well:
+
+| Fills in | Rashi on Leviticus (10,785 words) | Jerusalem Talmud, Berakhot and Peah (16,168 words) |
+|---|---:|---:|
+| nothing | 76.7 (82.8) % | 74.8 (75.8) % |
+| rules | 81.7 (84.7) % | 76.3 (76.8) % |
+| second version | 83.7 (85.8) % | 82.0 (82.1) % |
+| both | 83.8 (85.7) % | 81.1 (81.2) % |
+
+The rules hardly help beside it any more, and not on the Talmud.
+[Receipt](../tests/results/diacritics/rabbinic-hebrew-model-v2-20261226.json).
 
 ### Greek as it is printed
 

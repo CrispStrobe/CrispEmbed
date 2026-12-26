@@ -2477,7 +2477,7 @@ static const ModelEntry k_registry[] = {
       "Vowel points for the Hebrew of the Bible and the Mishnah (--diacritize)", "12 MB", "mit",
       "https://huggingface.co/cstr/older-hebrew-points-GGUF" },
     { "rabbinic-hebrew-points", "rabbinic-hebrew-points-q8_0.gguf",
-      "https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/90a94c30265d2670880199f05a31ba7ac412e69e/"
+      "https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/961937add961b9058ac112dac48b1d6d73b493e6/"
       "rabbinic-hebrew-points-q8_0.gguf",
       "Vowel points for the Talmud and rabbinic Hebrew (--diacritize)", "12 MB", "cc-by-4.0",
       "https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF" },
