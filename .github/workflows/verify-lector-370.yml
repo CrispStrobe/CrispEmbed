@@ -1,0 +1,23 @@
+name: Check Lector review head
+on:
+  push:
+    branches: ['verify/lector-370-e75d7107']
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  checks: read
+  statuses: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/ci
+      - name: Require all checks to settle on the reviewed head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/wait_required_checks.py --repo CrispStrobe/CrispEmbed --pr 370 --sha e75d71076fdf2dc35395b1746b72578d80aa0e3a --settle 60 --interval 60 --timeout 1500
