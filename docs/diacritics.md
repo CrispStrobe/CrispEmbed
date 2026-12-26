@@ -178,7 +178,7 @@ neither text is among them. The Kuzari of Project Ben-Yehuda may be, so it is no
 differ in what they point, above all in the Aramaic of the Talmud, so 100 % cannot be reached.
 [Receipt](../tests/results/diacritics/older-hebrew-rules-20261225.json).
 
-**Trained on more** (rabbinic-hebrew-points, not published yet). The same model went on for four
+**Trained on more** ([rabbinic-hebrew-points](https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF)). The same model went on for four
 epochs with Rashi on Exodus, Numbers and Deuteronomy and 37 other tractates of the Jerusalem
 Talmud. Nobody is named for the corrected points of Rashi on Numbers. Words right, Q8, which
 equals F32 to 0.01 points:

@@ -745,10 +745,12 @@ class WorkflowFilterTests(unittest.TestCase):
         patterns = workflow_paths("build.yml")["push"]
         for path in ("src/glm_ocr.cpp", "CMakeLists.txt", "ggml", "tools/new_tool.py", "docs/inpaint-publication-v1.json",
                      "docs/teleocr-publication-v1.json", "tests/results/migan/original-reference.json",
-                     "tests/results/ultrabert/source-audit.json", "tests/results/x/src/y.cpp", ".github/workflows/rust-crates.yml"):
+                     "tests/results/ultrabert/source-audit.json", "tests/results/x/src/y.cpp", ".github/workflows/rust-crates.yml",
+                     "tests/test_inpaint_new.py", "tests/test_marker_new.py", "tests/test_new.cpp", "tools/diacritics/CMakeLists.txt"):
             with self.subTest(path=path):
                 self.assertTrue(workflow_filter_includes(patterns, path))
-        for path in ("README.md", "docs/a/b.md", "docs/inpainting-cli.md", "docs/migan-reference.md", "PLAN.md", "docs/x.json", "tests/results/x/RUN.txt", ".github/workflows/ocr-quality.yml", "tools/ci-heavy/x.py", "tools/kaggle/k/run.sh", "models/convert-x-to-gguf.py"):
+        for path in ("README.md", "docs/a/b.md", "docs/inpainting-cli.md", "docs/migan-reference.md", "PLAN.md", "docs/x.json", "tests/results/x/RUN.txt", ".github/workflows/ocr-quality.yml", "tools/ci-heavy/x.py", "tools/kaggle/k/run.sh", "models/convert-x-to-gguf.py",
+                     "tests/test_new_reference.py", "tools/diacritics/train/hebrew.py"):
             with self.subTest(path=path):
                 self.assertFalse(workflow_filter_includes(patterns, path))
 
