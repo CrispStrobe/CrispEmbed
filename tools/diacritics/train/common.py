@@ -127,6 +127,6 @@ def finish(model: Tagger, a, best: float, log: list, sources: list[Path], write)
     model.load_state_dict(kept["model"])
     for kind in filter(None, a.smaller.split(",")):
         write(model, kept["labels"], f"{a.out.removesuffix('.gguf')}-{kind}.gguf", kind)
-    card = {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items() if k not in ("panels", "out", "threads", "smaller")}
+    card = {k: v.name if isinstance(v, Path) else v for k, v in vars(a).items() if k not in ("panels", "out", "threads", "smaller")}
     card |= {"train_sha256": {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sources}, "gguf_sha256": hashlib.sha256(Path(a.out).read_bytes()).hexdigest()}
     Path(a.out + ".json").write_text(json.dumps(card | {"best_dev_words_right": round(best, 2), "epochs_run": log}, indent=2) + "\n")

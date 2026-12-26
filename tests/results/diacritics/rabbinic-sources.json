@@ -15,5 +15,57 @@
    "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Berakhot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "a851f445f6cc58c9c885ae68e36ce586",
    "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Peah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "234930e5e1aca9daf626cce474f7dd98"
   }
+ },
+ "hebrew-rashi-train": {
+  "licence": "Public domain, as stated by Sefaria",
+  "edition": "Rosenbaum and Silbermann, London 1929-1934",
+  "md5": {
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Deuteronomy/Hebrew/Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934.json": "b6e47beaa242274d516a4a4c08821eb9",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Exodus/Hebrew/Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934.json": "d72b2c2febbbdfed8b34a226133ceb15",
+   "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Numbers/Hebrew/Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann -- corrected vocalization.json": "58f759dc4ef608879880ebcac871e6ea"
+  }
+ },
+ "hebrew-yerushalmi-train": {
+  "licence": "CC BY, as stated by Sefaria",
+  "edition": "Heinrich W. Guggenheimer, Berlin 1999-2015",
+  "md5": {
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Beitzah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "a08e85c3db98a129dda5dd4b003ebb01",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Chagigah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "52e92633e7fa508cbf352793d7c86923",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Eruvin/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "3d3a8a3318807d60c1ccaade56dd2449",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Megillah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "4261572eadf27c19a06c6f1e300b0572",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Moed Katan/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "c1b8ca66f4a16878f246435ea9be0df6",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Pesachim/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "068599369ed30f154255dc51d5f66703",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Rosh Hashanah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "edb96a818efa881cee025eb7cf10f43e",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Shabbat/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "426be32c9d04be658e43a6192843ed1d",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Shekalim/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "50d385550b440c3f35efa45945f93b48",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Sukkah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "d603437a726e9ad4ef91012525b0ac06",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Taanit/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "e809f2080513e64ed74e095b4d3d8ce8",
+   "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Yoma/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "adc41ab82c07d2488a4455715aec5fae",
+   "json/Talmud/Yerushalmi/Seder Nashim/Jerusalem Talmud Gittin/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "bbad91555644d871ace3fac106eb0b44",
+   "json/Talmud/Yerushalmi/Seder Nashim/Jerusalem Talmud Ketubot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "aa4bfba8f39ba6c2039f6b37fda69953",
+   "json/Talmud/Yerushalmi/Seder Nashim/Jerusalem Talmud Kiddushin/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "e58e64924bf033a7e2bd572a965962e3",
+   "json/Talmud/Yerushalmi/Seder Nashim/Jerusalem Talmud Nazir/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "4a54126a7c764547ca255526b4d5d285",
+   "json/Talmud/Yerushalmi/Seder Nashim/Jerusalem Talmud Nedarim/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "5bfac8228254809e152f2b6f626c8827",
+   "json/Talmud/Yerushalmi/Seder Nashim/Jerusalem Talmud Sotah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "d233269bde9f950d549555a21892bab1",
+   "json/Talmud/Yerushalmi/Seder Nashim/Jerusalem Talmud Yevamot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "0265de7b0dca426361cf580680c7a669",
+   "json/Talmud/Yerushalmi/Seder Nezikin/Jerusalem Talmud Avodah Zarah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "e214db7f6313ccd7062edd5fbaa7ec70",
+   "json/Talmud/Yerushalmi/Seder Nezikin/Jerusalem Talmud Bava Batra/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "c6785041ee690bb1e96292972aaa2859",
+   "json/Talmud/Yerushalmi/Seder Nezikin/Jerusalem Talmud Bava Kamma/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "527dd3bfa019f226ccb536ca53646e94",
+   "json/Talmud/Yerushalmi/Seder Nezikin/Jerusalem Talmud Bava Metzia/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "dfd2b461325a11c5a15e3831b3ab6669",
+   "json/Talmud/Yerushalmi/Seder Nezikin/Jerusalem Talmud Horayot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "5a8ed69d0ddc99df65acaa439fbba5f3",
+   "json/Talmud/Yerushalmi/Seder Nezikin/Jerusalem Talmud Makkot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "adbd1f45c265deda14c77bf24641ecfe",
+   "json/Talmud/Yerushalmi/Seder Nezikin/Jerusalem Talmud Sanhedrin/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "5fe07b9937270da5aee60208964fd5e5",
+   "json/Talmud/Yerushalmi/Seder Nezikin/Jerusalem Talmud Shevuot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "a576a5e88b5c7845c5355b980db5a598",
+   "json/Talmud/Yerushalmi/Seder Tahorot/Jerusalem Talmud Niddah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "d9c4be03d5b7c60b46023e01546b9880",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Bikkurim/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "2926c80cb1af2f9d946451e927369777",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Challah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "66ce4993f84fe85a4b77f7fffeec6766",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Demai/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "e1c013a75cc8d8d1c267420e9fefbd4a",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Kilayim/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "af199faedcb4739492b5cb9d30818a49",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Maaser Sheni/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "43ed1c3d303ba2d83f23e64e054badd5",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Maasrot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "39bb94848066f10ad31050a0a120516c",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Orlah/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "b223ae8780b79947703d69b139f316a0",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Sheviit/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "5a9548346fb10ead855023a93a75bb31",
+   "json/Talmud/Yerushalmi/Seder Zeraim/Jerusalem Talmud Terumot/Hebrew/The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015.json": "d7fa32d5461b3dac4d40af185ba49624"
+  }
  }
 }
