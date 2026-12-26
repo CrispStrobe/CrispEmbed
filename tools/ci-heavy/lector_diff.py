@@ -36,6 +36,10 @@ def capture(case):
     dump = runpy.run_path(str(TOOLS / 'dump_qwen35_ocr_page_reference.py'))['dump_reference']
     result = dump(src, OUT / (case + '.png'), dest, prompt=profile['default_prompt'],
                   lector_side=side, max_new_tokens=64, decode_probe_steps=(1,))
+    previous = {'latin': '0b7ab460b524c40d88d8ce4871a6e109c4b7cf871d42dc2233b03d68cb9d46a6',
+                'long-s': 'eee5ed135e3380ac0562aaa9e7fac1ba46055f7b03fc6a91a786f563edde949a'}
+    result['earlier_reference_sha256'] = previous[case]
+    result['cross_worker_exact'] = previous[case] == sha(dest / 'official-delta.gguf')
     result.update(upstream=PIN['upstream'], revision=PIN['revision'], source_sha256=PIN['source_sha256'],
                   reference_sha256=sha(dest / 'official-delta.gguf'))
     write(OUT / (case + '.json'), result)
@@ -109,10 +113,10 @@ def ablate(label, base, q4):
 def test(path, label, case):
     logfile = OUT / (label + '-' + case + '.log')
     with logfile.open('w') as log:
-        code = subprocess.run(['bin/test-lector-diff', path, OUT / (case + '.png'),
+        code = subprocess.run(['/usr/bin/time', '-v', 'bin/test-lector-diff', path, OUT / (case + '.png'),
                                WORK / case / 'official-delta.gguf'], stdout=log, stderr=subprocess.STDOUT).returncode
     lines = logfile.read_text().splitlines()
-    if code not in (0, 1, 3) or not any(s.startswith('RESULT ') for s in lines):
+    if 'CONTROL native_observer_off_exact=1' not in lines or code not in (0, 1, 3) or not any(s.startswith('RESULT ') for s in lines):
         print('Incomplete comparison', label, case, code, lines[-6:])
         raise RuntimeError('Missing stage measurements')
     rows = {'teacher': {}, 'head': {}, 'free': {}}
@@ -185,8 +189,10 @@ def main():
             errors.append(label)
             traceback.print_exc()
         write(OUT / 'summary.json', dict(results=results, errors=errors))
-    if errors or len(results) != (3 + len(TRIALS)) * len(CASES) or any(not r['final_pass'] for r in results):
-        raise SystemExit('Incomplete or failed output comparisons. See receipts.')
+    if errors or len(results) != (3 + len(TRIALS)) * len(CASES):
+        raise SystemExit('Incomplete measurements: ' + str(errors))
+    if any(not r['final_pass'] for r in results):
+        raise SystemExit('Measured output mismatch. See individual JSON receipts.')
     if any(r['status'] != 0 for r in results):
         raise SystemExit('Strict diagnostic failures retained. See separate precision assessment in summary.json.')
 

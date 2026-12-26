@@ -27,6 +27,25 @@ static void gate(const char * name, const char * value) {
 // Test-only access to the actual profile mapping and the read-only logit tap.
 // No extra public ABI or changes to the production observers.
 #include "../src/qwen35_ocr.cpp"
+#include "../src/qwen35_decoder.cpp"
+
+// Only the diagnostic decoder materializes F32 weights. A 2560 x 248320
+// projection exceeds project_cpu's 512 Mi-element guard. Run the existing
+// hidden-only implementation and the existing bounded row projector.
+// Free generation below keeps the unmodified owning graph path.
+static bool diagnostic_decoder(const qwen35_ocr::decoder_weights & w, const qwen35_ocr::attention_config & c,
+                               const float * input, const float * positions, int batch, int tokens, int threads,
+                               const qwen35_ocr::decoder_cache * previous, qwen35_ocr::decoder_outputs & output) {
+    if (batch != 1 || !w.head || w.head != w.embedding || w.head->ne[0] != 2560 ||
+        w.head->ne[1] != 248320 || w.layers.size() != 32) return false;
+    if (!qwen35_ocr::decoder_impl(w, c, input, positions, batch, tokens, threads, previous, output, nullptr, true)) {
+        std::printf("INCOMPLETE hidden layers=%zu tokens=%d\\n", output.hidden.size(), tokens);
+        return false;
+    }
+    if (output.norm.size() != size_t(tokens) * 2560) return false;
+    return qwen35_ocr::project_rows_cpu(w.head, output.norm.data() + (tokens - 1) * 2560, 2560,
+                                        1, threads, 256, output.logits);
+}
 
 static int failures = 0;
 static bool measure(const crispembed_diff::Ref & ref, const std::string & name, const std::vector<float> & values) {
@@ -49,6 +68,7 @@ static int run(int argc, char ** argv) {
     if (argc != 4) return 2;
     const int token_cap = 64;
     gate("CRISPEMBED_LECTOR_OCR", "1");
+    gate("CRISPEMBED_QWEN35_STREAM_PROJECTION", "1");
     gate("CRISPEMBED_QWEN35_OCR", "1");
     gate("CRISPEMBED_QWEN35_QUANT", "1");
     crispembed_diff::Ref ref;
@@ -104,7 +124,7 @@ static int run(int argc, char ** argv) {
     if (image_token * width != vision.merged.size()) return 2;
     ok &= measure(ref, "prefill.decoder.inputs_embeds", hidden);
     qwen35_ocr::decoder_outputs current;
-    if (!qwen35_ocr::decoder_cpu(decoder, context->attention_cfg, hidden.data(), positions.axes.data(), 1, int(ids.size()), 4, nullptr,
+    if (!diagnostic_decoder(decoder, context->attention_cfg, hidden.data(), positions.axes.data(), 1, int(ids.size()), 4, nullptr,
                                  current))
         return 2;
     for (size_t i = 0; i < current.hidden.size(); ++i)
@@ -125,11 +145,11 @@ static int run(int argc, char ** argv) {
     // Replay just the tied output projection, fed the original last hidden row.
     const auto norm = ref.get_f32("prefill.decoder.norm");
     if (!norm.first || norm.second != ids.size() * width) return 2;
-    std::vector<std::vector<float>> projected;
-    if (!qwen35_ocr::project_cpu({decoder.head}, norm.first + norm.second - width,
-                                 int(width), 1, 4, projected)) return 2;
+    std::vector<float> projected;
+    if (!qwen35_ocr::project_rows_cpu(decoder.head, norm.first + norm.second - width,
+                                      int(width), 1, 4, 256, projected)) return 2;
     std::puts("BEGIN_HEAD_ONLY");
-    ok &= measure(ref, "prefill.logits", projected.at(0));
+    ok &= measure(ref, "prefill.logits", projected);
     std::puts("END_HEAD_ONLY");
     std::vector<int> probe_steps;
     const auto requested_probes = ref.get_f32("diagnostic.decode_probe_steps");
@@ -180,7 +200,7 @@ static int run(int argc, char ** argv) {
         auto cache = std::move(current.cache);
         if (!qwen35_ocr::embed_cpu(decoder.embedding, { original }, hidden) ||
             !qwen35_ocr::cached_positions(cache.tokens, 1, positions.rope_delta, coords) ||
-            !qwen35_ocr::decoder_cpu(decoder, context->attention_cfg, hidden.data(), coords.data(), 1, 1, 4, &cache, current))
+            !diagnostic_decoder(decoder, context->attention_cfg, hidden.data(), coords.data(), 1, 1, 4, &cache, current))
             return 2;
     }
     if (probe_count != (3 + 3 * decoder.layers.size()) * probe_steps.size()) return 2;
@@ -190,6 +210,8 @@ static int run(int argc, char ** argv) {
         auto & rows = *static_cast<std::vector<std::vector<float>> *>(opaque);
         if (int(rows.size()) == step && n == 248320) rows.emplace_back(values, values + n);
     };
+    gate("CRISPEMBED_QWEN35_STREAM_PROJECTION", "0");
+    if (!context->graph_kv) return 2;
     int length = 0;
     const auto started = std::chrono::steady_clock::now();
     const char * text = qwen35_ocr_recognize_file(context.get(), argv[2], nullptr, &length);
@@ -234,6 +256,17 @@ static int run(int argc, char ** argv) {
     std::puts("END_FREE");
     ok &= exact_ids && std::string(text, size_t(length)) == reference &&
           qwen35_ocr_last_stop(context.get()) == QWEN35_OCR_EOS;
+    const std::string observed(text, size_t(length));
+    const std::vector<int> observed_ids(generated, generated + count);
+    const auto observed_stop = qwen35_ocr_last_stop(context.get());
+    context->logit_observer = nullptr;
+    context->logit_observer_user = nullptr;
+    const char * plain = qwen35_ocr_recognize_file(context.get(), argv[2], nullptr, &length);
+    const auto * plain_ids = qwen35_ocr_token_ids(context.get(), &count);
+    if (!plain || length < 0 || !plain_ids || count != int(observed_ids.size()) ||
+        std::string(plain, size_t(length)) != observed || observed_stop != qwen35_ocr_last_stop(context.get()) ||
+        !std::equal(observed_ids.begin(), observed_ids.end(), plain_ids)) return 2;
+    std::puts("CONTROL native_observer_off_exact=1");
     std::printf("RESULT exact_finite=%d strict_failures=%d\n", ok, failures);
     if (!ok) return 1;
     return failures ? 3 : 0;
