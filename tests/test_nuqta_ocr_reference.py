@@ -67,6 +67,17 @@ class ReferenceTests(unittest.TestCase):
             get.assert_not_called()
             self.assertEqual((root / "decoder").read_bytes(), b"b")
 
+    @patch.object(runner, "request", return_value={"ready": True})
+    @patch.object(runner.subprocess, "Popen")
+    def test_checkpoint_diagnostic_preserves_default_command(self, popen, request):
+        popen.return_value.poll.return_value = None
+        args = (Path(__file__), ["decoder", "vision"], {"messages": []})
+        runner.complete(*args)
+        default = popen.call_args.args[0]
+        self.assertNotIn("--ctx-checkpoints", default)
+        runner.complete(*args, checkpoints=False)
+        self.assertEqual(popen.call_args.args[0][3:], default[3:] + ["--ctx-checkpoints", "0"])
+
     def test_complete_text_only(self):
         def read(text, reason="stop", **extra):
             message = {"content": text, **extra}

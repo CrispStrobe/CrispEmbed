@@ -53,7 +53,7 @@ def request(endpoint, body=None):
         connection.close()
 
 
-def complete(binary, pair, body):
+def complete(binary, pair, body, *, checkpoints=True):
     # Avoid a TCP listener, proxies and inherited model / template overrides.
     env = {k: v for k, v in os.environ.items() if not k.startswith("LLAMA_ARG_")}
     with tempfile.TemporaryDirectory(prefix="nuqta-") as work:
@@ -63,6 +63,11 @@ def complete(binary, pair, body):
                    "-ngl", "0", "-np", "1", "-c", "8192", "-t", "1", "-tb", "1",
                    "--image-min-tokens", "1", "--image-max-tokens", "4096",
                    "--reasoning", "off", "-m", str(pair[0]), "--mmproj", str(pair[1])]
+        # Server checkpoints split the prompt before its final four tokens.
+        # A single-request diagnostic can turn off that split. Preserve the
+        # default batching in the original reference as a separate control.
+        if not checkpoints:
+            command.extend(["--ctx-checkpoints", "0"])
         process = subprocess.Popen(command, env=env, stdin=subprocess.DEVNULL,
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
@@ -100,7 +105,7 @@ def transcript(result):
     return text
 
 
-def recognize(image, models, server, variant="08b"):
+def recognize(image, models, server, variant="08b", *, checkpoints=True):
     from PIL import Image
 
     model, revision, _ = profile.pins(variant)
@@ -119,9 +124,10 @@ def recognize(image, models, server, variant="08b"):
     body = {"messages": [{"role": "user", "content": content}], "max_tokens": 4096,
             "temperature": 0.0, "repeat_penalty": 1.0, "frequency_penalty": 0.0,
             "presence_penalty": 0.0, "chat_template_kwargs": {"enable_thinking": False}}
-    result = complete(server, pair, body)
+    result = complete(server, pair, body, checkpoints=checkpoints)
     return {"text": transcript(result), "model": model, "revision": revision,
             "backend": result.get("system_fingerprint"), "prepared_size": size,
+            "ctx_checkpoints": "server default" if checkpoints else 0,
             "prepared_rgb_sha256": hashlib.sha256(rgb.tobytes()).hexdigest(),
             "prompt_sha256": hashlib.sha256(profile.PROMPT.encode()).hexdigest(),
             "usage": result.get("usage")}
@@ -135,9 +141,13 @@ def main():
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--server", type=Path, required=True)
     parser.add_argument("--variant", choices=("08b", "4b"), default="08b")
+    parser.add_argument("--no-checkpoints", action="store_true",
+                        help="Disable the server prompt checkpoint split for a diagnostic replay.")
     args = parser.parse_args()
     with Image.open(args.image) as image:
-        print(json.dumps(recognize(image, args.models, args.server, args.variant), ensure_ascii=False))
+        result = recognize(image, args.models, args.server, args.variant,
+                           checkpoints=not args.no_checkpoints)
+        print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":
