@@ -19,6 +19,23 @@ python3 -m http.server 8100 --bind 127.0.0.1 --directory site
 
 Open [the local explorer](http://127.0.0.1:8100/) in a current browser with WebAssembly SIMD and module workers. Keep the terminal open. Press Ctrl+C to stop the server. Analysis uses the local model files. External reference links and the separate Arabic vowel playground need internet access.
 
+## Use the native library
+
+[CrispNLP](https://github.com/CrispStrobe/CrispNLP) builds a C++17 library
+and CLI around the standalone CrispEmbed target. It pins a runtime checkout
+with `tools/arabic_nlp` and uses the same five model hashes as this demo.
+Follow its build instructions, then run these commands from that checkout.
+
+```sh
+build/runtime/crisp-ar --language la --model inputs/la.gguf 'Marcus in horto librum legit.'
+build/crispnlp analyze la --model inputs/la.gguf --format native 'Marcus in horto librum legit.'
+```
+
+The second command requests the original CrispEmbed document. Omit
+`--format native` to see additional readings, entities and noun chunks.
+The browser uses the published WASM release and does not load native
+morphology models or CrispFolio dictionaries.
+
 ## Build from source
 
 Use the [runtime source](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v2) with Emscripten 6.0.2 activated. From its root run
