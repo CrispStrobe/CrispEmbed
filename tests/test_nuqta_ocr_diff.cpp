@@ -20,6 +20,8 @@
 #include <sys/resource.h>
 #endif
 #include "qwen35_vision.h"
+#define CRISPEMBED_QWEN35_VISION_OPERATOR_AUDIT
+#include "qwen35_vision_operators_impl.h"
 #include "qwen35_weight_cache.h"
 #include <algorithm>
 #include <memory>
@@ -217,6 +219,8 @@ struct crop {
     }
 };
 
+#include "test_nuqta_ocr_operators.h"
+
 void run(diagnostic & test, const core_gguf::tensor_map & weights, const string & mode,
          const nuqta_ocr::tokenizer * tokenizer, const crop & input, diagnostic * history) {
     auto decoder = decoder_for(weights);
@@ -401,8 +405,9 @@ int main(int argc, char ** argv) {
         const bool track = argc == 7 && string(argv[3]) == "--history";
         const bool png = track || (argc == 6 && string(argv[3]) == "--png");
         string mode = read ? "--read" : argc == 4 ? argv[3] : "full";
-        require(read || png || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger")),
-                "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--prefill|--inject-merger|--png "
+        const bool audit = mode == "--operators" || mode == "--linear";
+        require(read || png || audit || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger")),
+                "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--operators|--linear|--prefill|--inject-merger|--png "
                 "tokenizer.json crop.png|--history history.gguf tokenizer.json crop.png]}");
         crop input;
         std::unique_ptr<nuqta_ocr::tokenizer> tokenizer;
@@ -429,6 +434,10 @@ int main(int argc, char ** argv) {
         auto cleanup = std::unique_ptr<core_gguf::WeightLoad, void (*)(core_gguf::WeightLoad *)>(
             &loaded, [](auto * p) { core_gguf::free_weights(*p); });
         require(backend && core_gguf::load_weights(argv[1], backend.get(), "nuqta-probe", loaded), "load");
+        if (audit) {
+            operators(test, loaded.tensors, mode == "--operators");
+            return test.failures ? 1 : 0;
+        }
         run(test, loaded.tensors, mode, tokenizer.get(), input, track ? &history : nullptr);
         if (read) return 0;
         double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
