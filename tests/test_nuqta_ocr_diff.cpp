@@ -1,0 +1,334 @@
+// Diagnostic only. Pinned Nuqta 0.8B weights and trusted reference from nuqta_ocr_dump.py.
+// Replay prompt IDs and prepared RGB. No registry, tokenizer or app integration.
+#include "crispembed_diff.h"
+#include "ggml-cpu.h"
+#include "nuqta_ocr_profile.h"
+#include "qwen35_decoder.h"
+#include "qwen35_frontend.h"
+#include "qwen35_positions.h"
+#include "qwen35_parity.h"
+#include <chrono>
+#include <set>
+#ifdef __linux__
+#include <sys/resource.h>
+#endif
+#include "qwen35_vision.h"
+#include "qwen35_weight_cache.h"
+#include <algorithm>
+#include <memory>
+#include <stdexcept>
+#include <string>
+
+namespace {
+using namespace qwen35_ocr;
+using floats = std::vector<float>;
+using dims = std::vector<int64_t>;
+using std::string;
+constexpr int vocab = 248320, threads = 4;
+constexpr auto spec = nuqta_ocr::small;
+void require(bool ok, const string & what) {
+    if (!ok) throw std::runtime_error(what);
+}
+bool stop(int token) {
+    return token == 248044 || token == 248046;
+}
+
+decoder_weights decoder_for(const core_gguf::tensor_map & tensors) {
+    require(tensors.size() == 495, "main checkpoint tensor count");
+    decoder_weights d;
+    d.head = d.embedding = tensors.at("l.embed_tokens.weight");
+    d.norm = tensors.at("l.norm.weight");
+    require(d.head->ne[0] == 1024 && d.head->ne[1] == vocab, "tied head shape");
+    for (int i = 0; i < spec.layers(); ++i) {
+        auto field = [&](const char * name) { return tensors.at("l.layers." + std::to_string(i) + "." + name); };
+        decoder_layer_weights w;
+        w.full_attention = spec.recurrent[i] == '0';
+        w.input_norm = field("input_layernorm.weight");
+        w.post_norm = field("post_attention_layernorm.weight");
+        w.gate = field("mlp.gate_proj.weight");
+        w.up = field("mlp.up_proj.weight");
+        w.down = field("mlp.down_proj.weight");
+        if (w.full_attention)
+            w.attention = { field("self_attn.q_proj.weight"), field("self_attn.k_proj.weight"),
+                            field("self_attn.v_proj.weight"), field("self_attn.o_proj.weight"),
+                            field("self_attn.q_norm.weight"), field("self_attn.k_norm.weight") };
+        else
+            w.linear = { field("linear_attn.in_proj_qkv.weight"),
+                         field("linear_attn.in_proj_z.weight"),
+                         field("linear_attn.in_proj_a.weight"),
+                         field("linear_attn.in_proj_b.weight"),
+                         field("linear_attn.out_proj.weight"),
+                         field("linear_attn.conv1d.weight"),
+                         field("linear_attn.A_log"),
+                         field("linear_attn.dt_bias"),
+                         field("linear_attn.norm.weight") };
+        d.layers.push_back(w);
+    }
+    return d;
+}
+
+struct diagnostic {
+    crispembed_diff::Ref ref;
+    std::set<string> names;
+    int failures = 0, calibrated_failures = 0;
+    float minimum = 1;
+    floats values(const string & name, const dims & shape) const {
+        auto [p, n] = ref.get_f32(name);
+        size_t count = 1;
+        for (auto d : shape) {
+            require(d > 0 && d <= vocab && count <= 16000000 / size_t(d), name);
+            count *= d;
+        }
+        require(p && ref.shape(name) == shape && n == count &&
+                    std::all_of(p, p + n, [](float x) { return std::isfinite(x); }),
+                name);
+        return { p, p + n };
+    }
+    std::vector<int> ids(const string & name, int max_count) const {
+        auto s = ref.shape(name);
+        require(s.size() == 2 && s[0] <= max_count && s[1] == 1, name);
+        auto data = values(name, s);
+        for (float x : data) require(x >= 0 && x < vocab && x == std::floor(x), name);
+        return { data.begin(), data.end() };
+    }
+    void measure(const string & name, const floats & data, const dims & shape, bool exact = false) {
+        require(names.insert(name).second, "duplicate " + name);
+        auto original = values(name, shape);
+        require(data.size() == original.size() &&
+                    std::all_of(data.begin(), data.end(), [](float x) { return std::isfinite(x); }),
+                name);
+        auto r = ref.compare(name, data.data(), data.size());
+        require(r.found && r.n_elem == data.size() && std::isfinite(r.cos_min) && std::isfinite(r.cos_global) &&
+                    std::isfinite(r.rms) && std::isfinite(r.mean_abs) && std::isfinite(r.max_abs) && r.mine_norm > 0 &&
+                    r.ref_norm > 0 && std::isfinite(r.mine_norm) && std::isfinite(r.ref_norm),
+                name);
+        size_t argmax = 0;
+        for (size_t j = 1; j < data.size(); ++j)
+            if (std::abs(data[j] - original[j]) > std::abs(data[argmax] - original[argmax])) argmax = j;
+        bool strict = r.cos_min >= 0.99999f && r.max_abs <= 0.002f;
+        failures += !strict;
+        // The shared allowance applies only to original backend variation at named stages.
+        if (!strict && !qwen35_compare(ref, name, data, false)) ++calibrated_failures;
+        std::printf("DIFF %s %zu %.9g %.9g %.9g %.9g %.9g %.9g %.9g %zu %d\n", name.c_str(), data.size(), r.cos_min,
+                    r.cos_global, r.max_abs, r.mean_abs, r.rms, r.mine_norm, r.ref_norm, argmax / shape[0],
+                    int(strict));
+        if (exact) require(original == data, name);
+        if (name.rfind("generated.scores.", 0) == 0) minimum = std::min(minimum, r.cos_global);
+    }
+    void vision(const vision_outputs & v, int n) {
+        string p = "prefill.vision.";
+        measure(p + "patch_embed", v.patch, { 768, n });
+        measure(p + "position", v.position, { 768, n });
+        measure(p + "embedded", v.embedded, { 768, n });
+        measure(p + "rotary_cos", v.rotary_cos, { 64, n });
+        measure(p + "rotary_sin", v.rotary_sin, { 64, n });
+        require(v.hidden.size() == 12 && v.probes.size() == 12, "vision depth");
+        for (int i = 0; i < 12; ++i) {
+            if (i == 5 || i == 11) {
+                const auto & b = v.probes[i];
+                string q = p + "probe." + std::to_string(i) + ".";
+                measure(q + "norm1", b.norm1, { 768, n });
+                measure(q + "qkv", b.qkv, { 2304, n });
+                measure(q + "pooled", b.pooled, { 768, n });
+                measure(q + "attention", b.attention, { 768, n });
+                measure(q + "norm2", b.norm2, { 768, n });
+                measure(q + "up", b.up, { 3072, n });
+                measure(q + "activation", b.activation, { 3072, n });
+                measure(q + "down", b.down, { 768, n });
+            }
+            measure(p + "layer." + std::to_string(i), v.hidden[i], { 768, n });
+        }
+        measure(p + "merger.norm", v.merger_norm, { 768, n });
+        measure(p + "merger.up", v.merger_up, { 3072, n / 4 });
+        measure(p + "merger.activation", v.merger_activation, { 3072, n / 4 });
+        measure(p + "merger", v.merged, { 1024, n / 4 });
+    }
+    void decode(const string & phase, const decoder_outputs & o, int n) {
+        require(int(o.hidden.size()) == spec.layers() && o.cache.layers.size() == o.hidden.size(), phase);
+        for (int i = 0; i < spec.layers(); ++i) {
+            auto index = std::to_string(i);
+            measure(phase + ".decoder.layer." + index, o.hidden[i], { 1024, n, 1 });
+            if (phase == "full_prefix") continue;
+            const auto & c = o.cache.layers[i];
+            auto key = phase + ".cache." + index + ".";
+            if (spec.recurrent[i] == '1') {
+                measure(key + "conv_states", c.conv, { 4, 6144, 1 });
+                measure(key + "recurrent_states", c.recurrent, { 128, 128, 16, 1 });
+            } else {
+                measure(key + "keys", c.attention.keys, { 256, o.cache.tokens, 2, 1 });
+                measure(key + "values", c.attention.values, { 256, o.cache.tokens, 2, 1 });
+            }
+        }
+        measure(phase + ".decoder.norm", o.norm, { 1024, n, 1 });
+        measure(phase + ".logits", o.logits, { vocab, 1 });
+    }
+};
+
+int argmax(const floats & v) {
+    require(v.size() == vocab && std::all_of(v.begin(), v.end(), [](float x) { return std::isfinite(x); }), "logits");
+    return int(std::max_element(v.begin(), v.end()) - v.begin());
+}
+void top(const floats & v) {
+    int a = argmax(v), b = a == 0 ? 1 : 0;
+    for (int i = 0; i < vocab; ++i)
+        if (i != a && v[i] > v[b]) b = i;
+    std::printf(" %d %d %.9g", a, b, v[a] - v[b]);
+}
+
+void run(diagnostic & test, const core_gguf::tensor_map & weights, const string & mode) {
+    auto decoder = decoder_for(weights);
+    vision_weights visual;
+    auto rgb_shape = test.ref.shape("input.rgb");
+    require(rgb_shape.size() == 3 && rgb_shape[0] == 3 && rgb_shape[1] <= 32768 && rgb_shape[2] <= 32768, "RGB shape");
+    auto pixels = test.values("input.rgb", rgb_shape);
+    for (float x : pixels) require(x >= 0 && x <= 255 && x == std::floor(x), "RGB value");
+    std::vector<uint8_t> rgb(pixels.begin(), pixels.end());
+    image_inputs image;
+    require(preprocess_rgb(rgb.data(), int(rgb_shape[2]), int(rgb_shape[1]), {}, image), "preprocess");
+    int n = int(image.patches.size() / 1536);
+    test.measure("input.image_grid_thw", floats(image.grid.begin(), image.grid.end()), { 3, 1 }, true);
+    test.measure("input.pixel_values", image.patches, { 1536, n });
+    auto ids = test.ids("input.input_ids", 4096);
+    int t = int(ids.size());
+    std::vector<int> modalities;
+    for (int id : ids) modalities.push_back(id == 248056);
+    test.measure("input.mm_token_type_ids", floats(modalities.begin(), modalities.end()), { t, 1 }, true);
+    position_outputs positions;
+    require(image_positions(modalities, image.grid, 2, positions), "positions");
+    test.measure("prefill.decoder.position_ids", positions.generation, { t, 1, 4 }, true);
+    vision_outputs v;
+    require(map_small_vision(weights, visual) &&
+                vision_cpu(visual, {}, image.patches.data(), n, image.grid, threads, v),
+            "vision");
+    test.vision(v, n);
+    if (mode == "--inject-merger") v.merged = test.values("prefill.vision.merger", { 1024, n / 4 });
+    floats hidden;
+    require(embed_cpu(decoder.embedding, ids, hidden), "embedding");
+    size_t off = 0;
+    for (int i = 0; i < t; ++i)
+        if (modalities[i]) {
+            require(off + 1024 <= v.merged.size(), "merge overflow");
+            std::copy_n(v.merged.data() + off, 1024, hidden.data() + 1024 * i);
+            off += 1024;
+        }
+    require(off == v.merged.size(), "unused image tokens");
+    test.measure("prefill.decoder.inputs_embeds", hidden, { 1024, t, 1 });
+    decoder_outputs current;
+    converted_weight_cache cache(converted_weight_cache::maximum_budget);
+    cache.get(decoder.head, threads);
+    require(decoder_cpu(decoder, {}, hidden.data(), positions.axes.data(), 1, t, threads, nullptr, current, &cache),
+            "prefill");
+    test.decode("prefill", current, t);
+    if (mode != "full") {
+        require(test.names.size() == 122, "prefill coverage");
+        std::printf("PARTIAL %s strict_failures=%d\n", mode.c_str(), test.failures);
+        return;
+    }
+    auto expected = test.ids("generated.ids", 256);
+    require(expected.size() >= 2 && stop(expected.back()) && !std::any_of(expected.begin(), expected.end() - 1, stop),
+            "EOS");
+    auto advance = [&](decoder_outputs & state, int id, bool observe) {
+        floats token, axes;
+        int past = state.cache.tokens;
+        require(cached_positions(past, 1, positions.rope_delta, axes) && embed_cpu(decoder.embedding, { id }, token),
+                "cache positions");
+        if (observe) {
+            test.measure("cached.decoder.position_ids", { axes[0] }, { 1, 1, 1 }, true);
+            test.measure("cached.decoder.inputs_embeds", token, { 1024, 1, 1 });
+        }
+        decoder_outputs next;
+        require(decoder_cpu(decoder, {}, token.data(), axes.data(), 1, 1, threads, &state.cache, next, &cache),
+                "decode");
+        state = std::move(next);
+        if (observe) test.decode("cached", state, 1);
+    };
+    // Share an identical prefix. At the first disagreement, fork the untouched cache
+    // and finish independent greedy decoding without feeding it any reference IDs.
+    std::vector<int> greedy;
+    int first = -1;
+    for (int i = 0; i < int(expected.size()); ++i) {
+        string step = std::to_string(i);
+        floats pos = positions.generation;
+        if (i > 0) {
+            require(cached_positions(t + i - 1, 1, positions.rope_delta, pos), "cached positions");
+            pos.insert(pos.begin(), float(t + i - 1));
+        }
+        test.measure("generated." + step + ".decoder.position_ids", pos, { i == 0 ? t : 1, 1, 4 }, true);
+        string name = "generated.scores." + step;
+        test.measure(name, current.logits, { vocab, 1 });
+        auto original = test.values(name, { vocab, 1 });
+        require(argmax(original) == expected[i], "reference score/ID disagreement");
+        std::printf("STEP %d", i);
+        top(original);
+        top(current.logits);
+        std::puts("");
+        std::fflush(stdout);
+        if (first < 0) {
+            greedy.push_back(argmax(current.logits));
+            if (greedy.back() != expected[i]) {
+                first = i;
+                auto branch = current;
+                while (!stop(greedy.back()) && greedy.size() < 256) {
+                    advance(branch, greedy.back(), false);
+                    greedy.push_back(argmax(branch.logits));
+                }
+            }
+        }
+        if (i + 1 < int(expected.size())) advance(current, expected[i], i == 0);
+    }
+    floats last;
+    require(embed_cpu(decoder.embedding, { expected[0] }, last), "prefix embedding");
+    hidden.insert(hidden.end(), last.begin(), last.end());
+    modalities.push_back(0);
+    require(image_positions(modalities, image.grid, 2, positions), "full positions");
+    test.measure("full_prefix.decoder.position_ids", positions.generation, { t + 1, 1, 4 }, true);
+    test.measure("full_prefix.decoder.inputs_embeds", hidden, { 1024, t + 1, 1 });
+    decoder_outputs full;
+    require(decoder_cpu(decoder, {}, hidden.data(), positions.axes.data(), 1, t + 1, threads, nullptr, full, &cache),
+            "full prefix");
+    test.decode("full_prefix", full, t + 1);
+    require(test.names.size() == 234 + 2 * expected.size(), "generation coverage");
+    std::printf("GREEDY");
+    for (int token : greedy) std::printf(" %d", token);
+    std::printf("\nCOMPLETE steps=%zu min_cos=%.9g strict_failures=%d first_diff=%d eos=%d\n", expected.size(),
+                test.minimum, test.failures, first, int(stop(greedy.back())));
+    require(stop(greedy.back()), "truncated generation");
+}
+} // namespace
+
+int main(int argc, char ** argv) {
+    try {
+        auto start = std::chrono::steady_clock::now();
+        string mode = argc == 4 ? argv[3] : "full";
+        require((argc == 3 || argc == 4) && (mode == "full" || mode == "--prefill" || mode == "--inject-merger"),
+                "weights.gguf official-delta.gguf [--prefill|--inject-merger]");
+        auto meta = std::unique_ptr<gguf_context, decltype(&gguf_free)>(core_gguf::open_metadata(argv[1]), gguf_free);
+        require(meta && core_gguf::kv_str(meta.get(), "general.architecture", "") == "nuqta_ocr_probe" &&
+                    core_gguf::kv_str(meta.get(), "nuqta.recurrent", "") == spec.recurrent &&
+                    core_gguf::kv_str(meta.get(), "nuqta.source_revision", "") ==
+                        "a82bd43ace70f6bc3139a65e671541b6245a7ca6",
+                "unexpected weights");
+        diagnostic test;
+        require(test.ref.load(argv[2]), "reference");
+        auto backend =
+            std::unique_ptr<ggml_backend, decltype(&ggml_backend_free)>(ggml_backend_cpu_init(), ggml_backend_free);
+        core_gguf::WeightLoad loaded;
+        auto cleanup = std::unique_ptr<core_gguf::WeightLoad, void (*)(core_gguf::WeightLoad *)>(
+            &loaded, [](auto * p) { core_gguf::free_weights(*p); });
+        require(backend && core_gguf::load_weights(argv[1], backend.get(), "nuqta-probe", loaded), "load");
+        run(test, loaded.tensors, mode);
+        double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+        long peak_kib = -1;
+#ifdef __linux__
+        rusage usage{};
+        if (getrusage(RUSAGE_SELF, &usage) == 0) peak_kib = usage.ru_maxrss;
+#endif
+        std::printf("METRICS comparisons=%zu calibrated_failures=%d seconds=%.3f peak_kib=%ld\n", test.names.size(),
+                    test.calibrated_failures, seconds, peak_kib);
+        // Keep the strict exit status independent of calibrated or quantized decisions.
+        return test.failures ? 1 : 0;
+    } catch (const std::exception & e) {
+        std::fprintf(stderr, "Invalid or incomplete probe: %s\n", e.what());
+        return 2;
+    }
+}
