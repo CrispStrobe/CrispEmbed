@@ -12,9 +12,15 @@ case "$lang" in
     la) test_set=ittb ;;
     *) exit 2 ;;
 esac
-case "$lang" in ar|he|fa) split=(--split "$lang.split.pt");; esac
 dir=context/$lang
 model="$dir/$lang"
+case "$lang" in
+    ar|he|fa)
+        splitter="$lang.split.pt"
+        if [[ -f "$dir/split.pt" ]]; then splitter="$dir/split.pt"; fi
+        split=(--split "$splitter")
+        ;;
+esac
 python - "$dir" "$test_set.jsonl" <<'PYTHON'
 import sys
 from pathlib import Path
@@ -22,6 +28,11 @@ from report_context import baseline, check, digest, read
 folder = Path(sys.argv[1])
 run = read(folder / "dev.json")
 check(run["selected"] > 0 and run["weights"] == digest(folder/"best.pt"), "no selected checkpoint")
+splitter = folder / "split.pt"
+if not splitter.exists():
+    splitter = Path(folder.name + ".split.pt")
+if folder.name in ("ar", "fa", "he"):
+    check(run["splitter"] == digest(splitter), "wrong splitter for selected checkpoint")
 original = baseline(folder.name)
 check(digest(Path(sys.argv[2])) == original["paired"]["sha256"]["data"], "wrong test set")
 PYTHON

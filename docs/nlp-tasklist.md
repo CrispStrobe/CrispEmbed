@@ -15,6 +15,8 @@
 - [x] [Audit label confusions and test adjacent-word prediction](validation/nlp/context/README.md) in all five languages. Retain the five deployed taggers.
 - [x] Publish [Crisp Tashkeel](validation/nlp/vowels/README.md) as an optional GGUF with separate ending and whole-word results.
 - [x] [Compare complete dependency trees and calibrate Hebrew entity detection](validation/nlp/trees/README.md) with five integrated Q8 replays.
+- [x] [Compare new Arabic segmentation and Persian POS updates](validation/nlp/replay/README.md) against the shipping GGUF files. Count corrected and newly introduced errors.
+- [x] Screen [Project Ben-Yehuda books](validation/nlp/hebrew-classics.md) against reserved Hebrew material. Compare two training samples with a control across three seeds.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

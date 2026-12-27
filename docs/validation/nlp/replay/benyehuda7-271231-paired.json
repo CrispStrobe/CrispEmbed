@@ -1,0 +1,21 @@
+{
+  "scored_sentences": 131,
+  "tokens": 1844,
+  "fixed": 16,
+  "broken": 8,
+  "baseline_correct": 1691,
+  "candidate_correct": 1699,
+  "delta_points": 0.43383947939262474,
+  "seed": 261226,
+  "draws": 10000,
+  "sentence_percentile_95": [
+    -0.05394327628704765,
+    0.9408094477919721
+  ],
+  "language": "he",
+  "sha256": {
+    "data": "2042522bfadfcb5fac2bf10f9cb5bd2e0acbb94181152454bec722b2cdbd63f6",
+    "baseline": "6090be858e9cf0f866adc0ffa5484869aa72446c3a037bca15ff5a5316368d60",
+    "candidate": "a08496e3f23d058ea57487f28299bcf875f5430a7b3ab6e097ac0c49fdcddae6"
+  }
+}

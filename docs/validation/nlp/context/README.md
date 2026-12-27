@@ -91,3 +91,7 @@ python tools/nlp/report_context.py --contrast contrast.json context
 ```
 
 The [dependency and entity changes](../trees/README.md) are independent of these POS experiments and use the five original taggers.
+
+## Later splitter and Hebrew data experiments
+
+The [native replay results](../replay/README.md) measure the effect of replacing the Arabic splitter with fixed POS weights, replaying representative selection errors and extending Hebrew training with science, philosophy and religious scholarship. The five default scores above still apply.

@@ -1,0 +1,25 @@
+{
+  "language": "he",
+  "input_sha256": "14c14abec33443909666ec5aa45d4a755fa3335c0b3744d45c434f123016c1ca",
+  "external_exclusions": [],
+  "stanza_version": "1.11.0",
+  "processors": {
+    "tokenize": "combined_nocharlm",
+    "mwt": "combined",
+    "pos": "iahltknesset_nocharlm",
+    "lemma": "combined_nocharlm",
+    "depparse": "combined_nocharlm"
+  },
+  "counts": {
+    "test": {},
+    "dev": {},
+    "train": {
+      "input": 17953,
+      "silver": 17953,
+      "surfaces": 218205,
+      "split_surfaces": 71629,
+      "component_labels": 302689
+    }
+  },
+  "output_sha256": "d1dc1431f6ec646245c5a87f5d037693b46a7cc516a63da6b55d777a93a2bcfb"
+}

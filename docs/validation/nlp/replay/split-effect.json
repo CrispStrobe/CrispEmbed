@@ -1,0 +1,42 @@
+{
+  "changed_both_mismatch": {
+    "baseline_correct": 36,
+    "broken": 11,
+    "candidate_correct": 30,
+    "fixed": 5,
+    "multiword": 52,
+    "tokens": 69
+  },
+  "gained_exact": {
+    "baseline_correct": 403,
+    "broken": 5,
+    "candidate_correct": 474,
+    "fixed": 76,
+    "multiword": 375,
+    "tokens": 487
+  },
+  "lost_exact": {
+    "baseline_correct": 98,
+    "broken": 50,
+    "candidate_correct": 50,
+    "fixed": 2,
+    "multiword": 65,
+    "tokens": 120
+  },
+  "unchanged_exact": {
+    "baseline_correct": 21612,
+    "broken": 15,
+    "candidate_correct": 21613,
+    "fixed": 16,
+    "multiword": 2490,
+    "tokens": 22538
+  },
+  "unchanged_mismatch": {
+    "baseline_correct": 161,
+    "broken": 3,
+    "candidate_correct": 159,
+    "fixed": 1,
+    "multiword": 218,
+    "tokens": 323
+  }
+}

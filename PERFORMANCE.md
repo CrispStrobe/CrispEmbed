@@ -1,3 +1,7 @@
+## Arabic segmentation and Hebrew training data — 27 December 2026
+
+With POS weights fixed, replacing the Arabic splitter corrected 100 PADT tags and lost 84, moving from 94.79% to 94.85%. The paired 95% interval for the gain includes zero. See the [split analysis and matched Hebrew trials](docs/validation/nlp/replay/README.md) for the effects of adding 568,897 automatically labelled Hebrew surface tokens across two separate samples.
+
 ## Full dependency trees and Hebrew entity detection — 27 December 2026
 
 The [five-language v3 audit](docs/validation/nlp/trees/README.md) found 11,695 additional correct dependency heads on 99,980 scored positions. Hebrew token entity F1 rose from 46.55% to 54.05%, with precision falling from 84.38% to 62.50%. Set `CRISPEMBED_NLP_LEGACY_DECODE=1` for the previous decisions. The GGUF files and POS scores are unchanged.

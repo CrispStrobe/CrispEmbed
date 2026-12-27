@@ -1,0 +1,294 @@
+{
+  "language": "he",
+  "split": "train",
+  "source": "https://github.com/projectbenyehuda/public_domain_dump",
+  "revision": "5e4277fead7b565f32cc4b352abd3565023a77d8",
+  "rights_index": "https://github.com/HeOCR/htext/tree/dfd22d675b41a2f69730606c99980ed32d5d830b",
+  "rights": "Public domain per pinned CrispFolio edition selection",
+  "credit": "Project Ben-Yehuda volunteers, https://benyehuda.org",
+  "catalogs": {
+    "ben_yehuda_classics.json": {
+      "url": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/5de06b0d0f047ec4e0e5f19e2323e82b68532d78/tool/ben_yehuda_classics.json",
+      "sha256": "e20da2d724bb8ced22a546a2ea07920271c1c040db1549a9eb5705e167a28ca0"
+    },
+    "ben_yehuda_works.json": {
+      "url": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/5de06b0d0f047ec4e0e5f19e2323e82b68532d78/tool/ben_yehuda_works.json",
+      "sha256": "2ceee80b945286a418c988615b0c9054f5fbc1173ca5d546d74b2d88eb605c7c"
+    },
+    "ben_yehuda_pointed_works.json": {
+      "url": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/5de06b0d0f047ec4e0e5f19e2323e82b68532d78/tool/ben_yehuda_pointed_works.json",
+      "sha256": "49ba08d2d473187bd7bbc4c23033f8131234a7e504568df5315ca5670a58021e"
+    }
+  },
+  "earlier_catalog_ids": 1041,
+  "excluded_works": {
+    "moshe-leib-lilienblum": "reserved creator or PBY 661",
+    "pby-52398": "reserved creator or PBY 661"
+  },
+  "review_exclusions": {
+    "lilienblum_pby_661": {
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/2b3bd0b3bd6cbb8c57bfe3ec7ba4685383a8e353/authors/moshe-leib-lilienblum/works/pby-661/project-ben-yehuda/he-plain.txt",
+      "sha256": "aa50af972e6e67d3c0c97b7b6434d383613abc7ad498f3389e4d808ff3bff94e"
+    },
+    "precision_panel": {
+      "file": "panel-he.txt",
+      "sha256": "a00483788b3cbe883c5cc75819d8796a32fc8f7190476a9af8648a8b30ac8188"
+    },
+    "local_rows": [
+      {
+        "file": "he.raw",
+        "sha256": "a38ccb268b9ecf868a013055e89884e8cc717f92ef6b4b4fe7b15b36f4e5fd87",
+        "rows": {
+          "test": 588,
+          "dev": 522,
+          "train": 3568
+        }
+      },
+      {
+        "file": "iahlt-knesset.jsonl",
+        "sha256": "2042522bfadfcb5fac2bf10f9cb5bd2e0acbb94181152454bec722b2cdbd63f6",
+        "rows": {
+          "test": 131
+        }
+      },
+      {
+        "file": "he.soft.jsonl",
+        "sha256": "4fd0b4129722b873182db979cd1e339eb2852c2ae2e57f0498c6b024d564b33e",
+        "rows": {
+          "test": 588,
+          "dev": 788,
+          "train": 4556
+        }
+      }
+    ],
+    "lexical_window": 6
+  },
+  "max_works": null,
+  "counts": {
+    "rows": 17953,
+    "surface_tokens": 218205,
+    "short": 190,
+    "duplicates": 19,
+    "excluded_overlap": 10
+  },
+  "works": {
+    "pby-16404": {
+      "id": "pby-16404",
+      "title": "קורות הפילוסופיה החדשה",
+      "authors": [
+        "Fabius Mieses"
+      ],
+      "translators": [],
+      "deaths": [
+        1898
+      ],
+      "editions": [
+        "לייפציג : הוצאת מיזס פביוס"
+      ],
+      "paths": [
+        "p607/m16404"
+      ],
+      "words": 56616,
+      "bytes": 616276,
+      "sha256": "a3b71b88e90a7bfb381c69626e0cab1610f20ee6aef6e97261e4445237ef1df8",
+      "parts": [
+        {
+          "id": 16404,
+          "domain": "pby-classics/16404",
+          "path": "p607/m16404",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p607/m16404.txt",
+          "raw_sha256": "a3b71b88e90a7bfb381c69626e0cab1610f20ee6aef6e97261e4445237ef1df8",
+          "raw_bytes": 616276,
+          "rows": 5584
+        }
+      ]
+    },
+    "pby-15100": {
+      "id": "pby-15100",
+      "title": "פסוקי המקרא שבתלמוד",
+      "authors": [
+        "Israel Chaim Tawiow"
+      ],
+      "translators": [],
+      "deaths": [
+        1920
+      ],
+      "editions": [
+        "\"השלח\""
+      ],
+      "paths": [
+        "p59/m15100"
+      ],
+      "words": 6932,
+      "bytes": 64855,
+      "sha256": "5a89c286fa3c00713732394d054d799bf8a1950b0792e6b88ec062e5e51b0e88",
+      "parts": [
+        {
+          "id": 15100,
+          "domain": "pby-classics/15100",
+          "path": "p59/m15100",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p59/m15100.txt",
+          "raw_sha256": "5a89c286fa3c00713732394d054d799bf8a1950b0792e6b88ec062e5e51b0e88",
+          "raw_bytes": 64855,
+          "rows": 686
+        }
+      ]
+    },
+    "pby-17467": {
+      "id": "pby-17467",
+      "title": "התנ\"ך לפי השׁערת מבקריו",
+      "authors": [
+        "Israel Chaim Tawiow"
+      ],
+      "translators": [],
+      "deaths": [
+        1920
+      ],
+      "editions": [
+        "נדפס ב\"התקופה\", ספר שלישי"
+      ],
+      "paths": [
+        "p59/m17467"
+      ],
+      "words": 17941,
+      "bytes": 176957,
+      "sha256": "fc171e457151ab114cf0f7bedd557a41b77dc5fa53f6a1e559fab1cf4e8ab595",
+      "parts": [
+        {
+          "id": 17467,
+          "domain": "pby-classics/17467",
+          "path": "p59/m17467",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p59/m17467.txt",
+          "raw_sha256": "fc171e457151ab114cf0f7bedd557a41b77dc5fa53f6a1e559fab1cf4e8ab595",
+          "raw_bytes": 176957,
+          "rows": 1941
+        }
+      ]
+    },
+    "pby-46106": {
+      "id": "pby-46106",
+      "title": "גבעת ירושלם: חקירה על התלמוד הירושלמי ענינו ומקורו, זמנו ומחברו",
+      "authors": [
+        "Jonas Julius Wiesner"
+      ],
+      "translators": [],
+      "deaths": [
+        1889
+      ],
+      "editions": [
+        "וינה: דפוס יוזף האלצווארטה יוניאר"
+      ],
+      "paths": [
+        "p2543/m46106"
+      ],
+      "words": 32937,
+      "bytes": 289567,
+      "sha256": "ece852df4140b3b9fd4bfadb113669298d3288e12c451a41201f6ecc2a3c930c",
+      "parts": [
+        {
+          "id": 46106,
+          "domain": "pby-classics/46106",
+          "path": "p2543/m46106",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p2543/m46106.txt",
+          "raw_sha256": "ece852df4140b3b9fd4bfadb113669298d3288e12c451a41201f6ecc2a3c930c",
+          "raw_bytes": 289567,
+          "rows": 2813
+        }
+      ]
+    },
+    "pby-31623": {
+      "id": "pby-31623",
+      "title": "הגיוני שפינוזה: על האלהות התבל ונפש האדם או שיטת הפילוסופיא של שפינוזה",
+      "authors": [
+        "Solomon Rubin"
+      ],
+      "translators": [],
+      "deaths": [
+        1910
+      ],
+      "editions": [
+        "קראקוב: אהרן פויסט"
+      ],
+      "paths": [
+        "p109/m31623"
+      ],
+      "words": 8460,
+      "bytes": 79324,
+      "sha256": "89c109363822ab7d9a3b65eac654a151d6e21ed0ee1d270b873eaffc544e7591",
+      "parts": [
+        {
+          "id": 31623,
+          "domain": "pby-classics/31623",
+          "path": "p109/m31623",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p109/m31623.txt",
+          "raw_sha256": "89c109363822ab7d9a3b65eac654a151d6e21ed0ee1d270b873eaffc544e7591",
+          "raw_bytes": 79324,
+          "rows": 743
+        }
+      ]
+    },
+    "pby-52900": {
+      "id": "pby-52900",
+      "title": "האמונה וההשכלה או שלשה מאמרי בקרת בדרך ספור משני רעים אהובים מאמין ומשכיל",
+      "authors": [
+        "Yehoshua Mezah"
+      ],
+      "translators": [],
+      "deaths": [
+        1917
+      ],
+      "editions": [
+        "וילנה: דפוס ש\"י פין, א\"צ ראזענקראנץ, מ\"מ שריפטזעטצער"
+      ],
+      "paths": [
+        "p1935/m52900"
+      ],
+      "words": 15257,
+      "bytes": 139898,
+      "sha256": "e88ad95205efc7f391c7892beeb249ab49db8e496f7c94af95ed437ab3458319",
+      "parts": [
+        {
+          "id": 52900,
+          "domain": "pby-classics/52900",
+          "path": "p1935/m52900",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p1935/m52900.txt",
+          "raw_sha256": "e88ad95205efc7f391c7892beeb249ab49db8e496f7c94af95ed437ab3458319",
+          "raw_bytes": 139898,
+          "rows": 1134
+        }
+      ]
+    },
+    "pby-50385": {
+      "id": "pby-50385",
+      "title": "שיחות מני קדם: עם מאמר הגיוני על סגלת המליצה הספורית בהגדות חז\"ל בשם המקרא והאגדה",
+      "authors": [
+        "Ze'ev Yavetz"
+      ],
+      "translators": [],
+      "deaths": [
+        1924
+      ],
+      "editions": [
+        "לונדון: הספר"
+      ],
+      "paths": [
+        "p166/m50385"
+      ],
+      "words": 43101,
+      "bytes": 604418,
+      "sha256": "1ff10f6b00b992d7dbf152aa00058da8400e5d6091e6363bdd747b04dffe0223",
+      "parts": [
+        {
+          "id": 50385,
+          "domain": "pby-classics/50385",
+          "path": "p166/m50385",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p166/m50385.txt",
+          "raw_sha256": "1ff10f6b00b992d7dbf152aa00058da8400e5d6091e6363bdd747b04dffe0223",
+          "raw_bytes": 604418,
+          "rows": 5052
+        }
+      ]
+    }
+  },
+  "output_sha256": "14c14abec33443909666ec5aa45d4a755fa3335c0b3744d45c434f123016c1ca"
+}
