@@ -4,6 +4,17 @@ The [sentence tagger audit](validation/nlp/context/README.md) separates punctuat
 
 Fresh desktop CMake builds include document NLP. Selecting a language and model explicitly still controls each analysis. No activation variable is required. An older CMake cache that pins the option off needs `-DCRISPEMBED_ARABIC_NLP=ON` once. Set `-DCRISPEMBED_ARABIC_NLP=OFF` to omit it or `CRISPEMBED_ARABIC_NLP=0` to disable it at runtime. Android, iOS and WebAssembly builds keep the compile-time option off by default.
 
+## Try the released tools
+
+The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v2) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.
+
+The unsigned Linux x86-64 previews include the desktop applications, CLIs, parser and verse scanner. Each application downloads the selected models separately.
+
+* [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) offers **Predict word classes with CrispNLP** in the reader. In the terminal, run `bin/folio get nlp-ar-v3-continued` once, then use `bin/folio nlp ar` with text on standard input.
+* [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-1) offers **Review → Language analysis → CrispNLP** in the Word editor. In the terminal, run `bin/crispoffice nlp install -l ar` once, then use `bin/crispoffice --json nlp analyze -l ar -` with text on standard input.
+
+The [dependency audit](validation/nlp/trees/README.md) explains the new parser, the precision cost of the Hebrew entity setting and how to reproduce the earlier decisions.
+
 ## Default models in CrispFolio and CrispOffice
 
 | Language | Alias for the CLI and server | Supplied-token POS | Raw span and POS F1 |
@@ -70,7 +81,7 @@ The desktop clients can select the previous Greek and Hebrew pair with `CRISPNLP
 
 ### Standalone and desktop applications
 
-From a recursive checkout of the `feature/crisp-arabic` branch, build the local helper. For a manual install, verify the release checksums before use.
+From a recursive checkout of `main`, build the local helper. For a manual install, verify the release checksums before use.
 
 ```sh
 cmake -S tools/arabic_nlp -B build-lite -DCMAKE_BUILD_TYPE=Release

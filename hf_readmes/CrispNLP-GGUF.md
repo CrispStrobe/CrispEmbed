@@ -5,9 +5,25 @@ tags: [gguf, crispembed, token-classification, experimental]
 ---
 # CrispNLP v3 compact models
 
-Experimental offline document analysis for [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/tree/feature/crisp-arabic). Each GGUF contains a character LSTM, two bidirectional sentence layers, a POS classifier, and medium v2 syntax and entity heads. Arabic, Hebrew and Persian also predict clitic expansions. These files require the CrispEmbed NLP runtime. General text generation runtimes cannot run this architecture.
+Experimental offline document analysis for [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/tree/main). Each GGUF contains a character LSTM, two bidirectional sentence layers, a POS classifier, and medium v2 syntax and entity heads. Arabic, Hebrew and Persian also predict clitic expansions. These files require the CrispEmbed NLP runtime. General text generation runtimes cannot run this architecture.
 
 For Arabic use [ar_v3_continued-q8_0.gguf](followup/ar_v3_continued-q8_0.gguf). Continued training improved supplied-token POS on PADT from 93.97% to 94.79%. See the [overlap check and limitations](followup/README.md) and [SHA256SUMS](followup/SHA256SUMS). For the other languages the desktop applications use expanded Greek and distilled Hebrew, Persian and Latin.
+
+## Current defaults
+
+[Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v2). Linux previews include the CLI and desktop app for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-1).
+
+| Model | Benchmark | POS | Correct head | Correct head and relation |
+|---|---|---:|---:|---:|
+| [Arabic](followup/ar_v3_continued-q8_0.gguf) | PADT | 94.79% | 55.73% | 39.25% |
+| [Ancient Greek](refinement/grc_v3_expanded-q8_0.gguf) | Perseus | 87.50% | 58.43% | 48.92% |
+| [Hebrew](distilled/he_v3_distilled-q8_0.gguf) | IAHLT Knesset | 91.81% | 65.75% | 55.79% |
+| [Persian](distilled/fa_v3_distilled-q8_0.gguf) | PerDT | 93.10% | 71.18% | 63.50% |
+| [Latin](distilled/la_v3_distilled-q8_0.gguf) | ITTB | 96.07% | 63.84% | 56.28% |
+
+The [C++ decoder](https://github.com/CrispStrobe/CrispEmbed/blob/f27e00e5d/docs/validation/nlp/trees/README.md) chooses a complete dependency tree for the predicted root. It recovered a net 11,695 correct heads over 99,980 positions using the same weights. Hebrew entity token F1 rose from 46.55% to 54.05% while precision fell from 84.38% to 62.50%. For the previous native decisions set `CRISPEMBED_NLP_LEGACY_DECODE=1`.
+
+These [POS measurements](https://github.com/CrispStrobe/CrispEmbed/blob/f27e00e5d/docs/validation/nlp/context/README.md) use supplied surface tokens. The attachment tests score a different set of positions and use a reduced relation inventory. We have evaluated these splits repeatedly. Accuracy on historical books remains uncertain.
 
 ## Original compact files
 
@@ -23,7 +39,7 @@ The additional Latin mixed file preserves character matrices at F16 and scored 9
 
 ## Run locally
 
-Build the standalone target from the linked branch with the ggml submodule initialized. Download the matching file to your working directory and check SHA256SUMS before loading.
+Build the standalone target from a recursive checkout of main with the ggml submodule initialized. Download the matching file to your working directory and check SHA256SUMS before loading.
 
 ```sh
 cmake -S tools/arabic_nlp -B build-nlp -DCMAKE_BUILD_TYPE=Release
@@ -31,7 +47,7 @@ cmake --build build-nlp --target crisp-ar
 build-nlp/crisp-ar --language ar --model ar_v3_continued-q8_0.gguf 'وقال الفيلسوف إن العقل جوهر.'
 ```
 
-The output is document JSON with token offsets, POS, segments, heads, relations and entity spans. Supply the correct language. Use the full build with the optional NLP module for the server and bindings. The model alone does not provide complete lemmatization or diacritization.
+The output is document JSON with token offsets, POS, segments, heads, relations and entity spans. Supply the correct language. Use the default desktop build for the server and bindings. The model alone does not provide complete lemmatization or diacritization.
 
 ## Training, credits and limitations
 

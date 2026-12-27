@@ -4,7 +4,20 @@
 
 Open [Arabic](https://crispstrobe.github.io/CrispEmbed/nlp/#ar), [Ancient Greek](https://crispstrobe.github.io/CrispEmbed/nlp/#grc), [Hebrew](https://crispstrobe.github.io/CrispEmbed/nlp/#he), [Persian](https://crispstrobe.github.io/CrispEmbed/nlp/#fa) or [Latin](https://crispstrobe.github.io/CrispEmbed/nlp/#la). Each language has a separate draft in memory. Selecting a language loads one Q8 model. Click a word to inspect its tag, segments, relation and any entity. A dashed outline identifies the head. The table numbers words from one. JSON preserves the native zero-based indices, self-headed roots and UTF-8 byte ranges.
 
-A dedicated Web Worker calls the C++ and ggml pipeline through the C ABI. Text stays in the browser. The links to Crisp Diacritics select the relevant script without sending the draft. The models are experimental. Read the [evaluation and limitations](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/docs/multilingual-corpora.md) before relying on predictions.
+A dedicated Web Worker calls the C++ and ggml pipeline through the C ABI. Text stays in the browser. The links to Crisp Diacritics select the relevant script without sending the draft. The models are experimental. Read the [evaluation and limitations](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/multilingual-corpora.md) before relying on predictions.
+
+## Run all five languages offline
+
+Download [CrispNLP-offline.zip](https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v2/CrispNLP-offline.zip) and [the SHA-256 checksum](https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v2/CrispNLP-offline.zip.sha256). With Python 3 installed, run
+
+```sh
+shasum -a 256 -c CrispNLP-offline.zip.sha256
+unzip CrispNLP-offline.zip
+cd CrispNLP-offline
+python3 -m http.server 8100 --bind 127.0.0.1 --directory site
+```
+
+Open [the local explorer](http://127.0.0.1:8100/) in a current browser with WebAssembly SIMD and module workers. Keep the terminal open. Press Ctrl+C to stop the server. Analysis uses the local model files. External reference links and the separate Arabic vowel playground need internet access.
 
 ## Use the native library
 

@@ -20,7 +20,7 @@ The intervals use 10,000 paired sentence resamples with seed 261226. They descri
 
 The Greek F32 output matched all 143 reference decisions. Q8 kept the arc projection in F16 and matched 142. Preserving the character matrices in F16 restored all 143 decisions for 63,968 extra bytes. The mixed file scored five fewer correct tokens on Perseus. Hebrew Q8 matched 45 of 45 panel decisions. Panel agreement measures numerical fidelity separately from accuracy.
 
-[Training recipe](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/tools/nlp/V3.md) · [Original models and credits](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35)
+[Training recipe](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/V3.md) · [Original models and credits](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35)
 
 ## Downloads and desktop selection
 
