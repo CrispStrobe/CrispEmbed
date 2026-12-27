@@ -23,7 +23,7 @@ For closer agreement with the PyTorch checkpoint, try the [mixed GGUF](latin-edi
 
 ## Current defaults
 
-[Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3). Linux previews include the CLI and desktop app for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-1).
+[Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3). The second Linux previews include the calibrated Arabic helper by default in the CLI and desktop app for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-2) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-2).
 
 | Model | Benchmark | POS | Correct head | Correct head and relation |
 |---|---|---:|---:|---:|

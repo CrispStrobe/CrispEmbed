@@ -69,7 +69,11 @@ Control and entities use 2,572 modern and 2,272 book updates. Modern and joint u
 
 The entity loss gained 12 decisions against the control on PADT but lost 31 against the release. All four runs used `crispembed-quantize` Q8_0 with `arc.weight` in F16 and matched the reference on all 79 panel decisions through `crispembed-diff-arabic`. No candidate replaces the release. The experiments use a single seed. The two UD sets remain evaluation-only, use the [16-tag comparison](../transfer/README.md) and have been inspected before. Full results include raw POS span scores, literal component scores, screened comparisons and sentence bootstrap intervals. Arabic still needs 51 additional correct decisions on PADT to reach 95%.
 
-## Use the updated helper
+## Linux desktop and CLI
+
+Download preview 2 for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-2) or [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-2). Both launchers use the calibrated helper by default. A configured executable path takes precedence. The packages keep the original app binaries and verse scanner. On hosted Linux, both desktop apps started under Xvfb with their own packaged helper selected. Both CLIs matched native predictions on 37 tokens in five languages and recognized the three names above. The graphical check covered startup and the helper path.
+
+### Upgrade the first preview by hand
 
 The [release](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3) includes the offline browser bundle and an unsigned Linux x86-64 helper. The Linux helper needs glibc 2.38 and GLIBCXX_3.4.32 or newer. Check the release checksums before use. To use the helper with the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-1) previews, set these variables before starting the applications or CLIs from the same shell.
 
@@ -78,7 +82,7 @@ export CRISPNLP_EXECUTABLE="$PWD/crisp-ar"
 export CRISPOFFICE_CRISP_AR="$CRISPNLP_EXECUTABLE"
 ```
 
-The existing previews still contain the earlier helper. On hosted Linux their two compiled CLIs reproduced the five native samples with the new helper and returned the same three names for the Arabic example. Chromium reproduced all five native example documents, doubled inputs and Arabic entity byte offsets using the rebuilt WebAssembly module.
+The first previews contain the earlier helper. On hosted Linux their two compiled CLIs reproduced the five native samples with the new helper and returned the same three names for the Arabic example. Chromium reproduced all five native example documents, doubled inputs and Arabic entity byte offsets using the rebuilt WebAssembly module.
 
 ## Reproduce the experiments
 
