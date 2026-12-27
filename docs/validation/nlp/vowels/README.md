@@ -27,6 +27,20 @@ Q8_0 gained 4,210 whole words and 6,879 supplied endings over the font. Both vol
 
 The [GGUF writer](../../../../models/convert-diacritizer-to-gguf.py) converts the four recurrent input matrices and dense projection. It retains hidden-to-hidden matrices, embedding, heads and biases in F32. On a 42-position probe all precisions matched the reference argmax. Maximum absolute F32 logit error was 0.00000954. Q8_0 reached 0.1063. Equal probe decisions do not imply identical full outputs.
 
+## Frozen comparison on later devotional editions
+
+After publication, [CrispFolio added four Thaqalayn readers](https://github.com/CrispStrobe/CrispFolio/commit/f81cd6f5500b3812ae18c0920a4f6211b14b71bf). We froze all three systems and verified the model, font and [CC BY 4.0 source hashes and credits](../../../../tools/diacritics/train/devotional_sources.json). Of 1,489 reports, 325 survived filtering. We excluded empty reports and exact duplicates within a book, then rejected normalized full-text or eight-word matches against any retained pilot split and earlier books in the manifest. We took every fifth eligible report in each book starting at the first.
+
+The [66 sampled reports](devotional.json) contributed 6,388 scored words, 5,179 supplied endings and 18,968 marked letters. Ibn Qūlawayh’s *Kāmil al-ziyārāt* contributed 5,174 words. The remaining 1,214 came from *al-Kāfī* II.2–4. The pilot trained on other material from *al-Kāfī*. These are edition agreements on a small, uneven sample. The overlap check cannot exclude exposure in Ichkil or the font’s sources.
+
+| Model | Whole word | Before last letter | Supplied endings | Marked letters |
+|---|---:|---:|---:|---:|
+| Prose font | 4,697 (73.53%) | 5,510 (86.26%) | 3,968 (76.62%) | 16,846 (88.81%) |
+| Pilot Q8_0 | 5,151 (80.64%) | 5,590 (87.51%) | 4,535 (87.57%) | 17,370 (91.58%) |
+| Ichkil Q8_0 | 5,745 (89.93%) | 5,955 (93.22%) | 4,825 (93.16%) | 18,297 (96.46%) |
+
+Ichkil led on all four books. It matched 594 more whole words than the pilot and remains the default. The pilot gained 454 over the Prose font. Comparing these percentages with the earlier volumes mixes different texts and marking conventions.
+
 ## Additional training
 
 Adding CC BY 4.0 reports from al-Ṭūsī, *Tahḏīb al-aḥkām*, volumes 1–4, raised supplied-ending agreement to 90,610 of 110,300. Whole-word agreement fell to 79,428. We kept this model out of the downloads. Reserving volume 5 for overlap filtering also changed the development set. Absolute development hits across these two runs are incomparable. The same test volumes were reused. See [credits](../../../../tools/diacritics/train/arabic_extension.json), [training](expanded-train.json), [full Q8 comparison](expanded-native.json) and [sample](expanded-control.json). The additional Q8 weights also changed one of 42 probe decisions.
@@ -51,7 +65,7 @@ The complete hosted Linux CLI resolved the model by ID and by file with identica
 
 ## Hosted reproduction
 
-Start at the CrispEmbed root with the pinned ggml submodule, PyTorch, NumPy, gguf 0.17.1, requests, uharfbuzz and fontTools installed. Use the [font checkout](https://github.com/CrispStrobe/crisp-diacritics/tree/9caa6c5) at `dia`. Use a fresh output directory per model. Keep the aligned JSON Lines, training texts and checkpoints out of Git.
+Start at the CrispEmbed root with the pinned ggml submodule, PyTorch, NumPy, ONNX, gguf 0.17.1, requests, uharfbuzz and fontTools installed. Use the [font checkout](https://github.com/CrispStrobe/crisp-diacritics/tree/9caa6c5) at `dia`. Use a fresh output directory per model. Keep the aligned JSON Lines, training texts and checkpoints out of Git.
 
 ```bash
 cmake -S tools/diacritics -B dia-build -DCMAKE_BUILD_TYPE=Release
@@ -63,6 +77,8 @@ python "$train/eval_arabic.py" cache trained dia "$lib"
 ARABIC_TEST_GGUF=trained python "$train/test_arabic.py" -v
 curl -fLsS https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf -o ichkil-q8_0.gguf
 python "$train/arabic_control.py" cache trained "$lib" ichkil-q8_0.gguf
+curl -fLsS https://huggingface.co/cstr/CrispTashkeel-GGUF/resolve/78e7ed684af9add2dd2b4f2e60e8e5fd0ca88d77/arabic-q8_0.gguf -o pilot.gguf
+python "$train/devotional.py" cache dia pilot.gguf ichkil-q8_0.gguf "$lib" devotional.json
 python "$train/arabic.py" cache expanded --expanded
 python "$train/eval_arabic.py" cache expanded dia "$lib" --q8-only
 python "$train/arabic_control.py" cache expanded "$lib" ichkil-q8_0.gguf
