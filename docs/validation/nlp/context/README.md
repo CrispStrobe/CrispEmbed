@@ -61,3 +61,33 @@ The Persian control matched 155 of 156 probe tags after Q8 quantization. Keeping
 python tools/nlp/paired_pos.py fa build/eval-crisp-ar perdt.jsonl baseline/fa.gguf \
   control/fa/fa_v3_md-mixed.gguf fa-mixed.json
 ```
+
+## Matched-seed repeat and focused corrections
+
+The [repeat](matched.json) used seed 291226, six epochs, the same parent and training data hashes, and the same development denominators as the control. Only the adjacent-tag loss weight changed from zero to 0.25. Arabic and Hebrew selected the initial checkpoint. The three new development winners lost 4 Persian, 175 Ancient Greek and 24 Latin correct predictions on their external tests compared with the deployed Q8 files. This is one matched seed.
+
+A [separate experiment](contrast.json) froze the sentence encoder and refit the log odds of two competing tags on observed, permitted training labels. The update adds opposite shifts to the two classifier rows. It preserves their mean score and leaves every other row unchanged. [The fitter](../../../../tools/nlp/contrast_pos.py) selects the smallest scale maximizing the total number of correct development decisions, including scale zero. The pairs were motivated by earlier aggregate benchmark errors. Treat the results as exploratory.
+
+| Language | Contrast | Scale | Development gain | Test change vs deployed Q8 |
+|---|---|---:|---:|---:|
+| Arabic | X and NOUN | 0 | 0 | Unchanged |
+| Ancient Greek | ADV and CCONJ | 0.5 | 4 | −8 |
+| Hebrew | PROPN and NOUN | 0 | 0 | Unchanged |
+| Persian | PROPN and NOUN | 0.25 | 2 | +11 |
+
+Persian improved from 22,130 to 22,141 of 23,770 (93.15%). It corrected 28 decisions and lost 17. The paired 95% sentence bootstrap interval for the gain was −0.009 to +0.103 percentage points. The existing model remains the default. Neither Greek nor Latin gained from keeping additional recurrent weights in F16. This restored all probe decisions but lost 11 and 26 external decisions respectively against the defaults. See the [Greek](grc-mixed.json) and [Latin](la-mixed.json) replays. The original component scores and tensor sweeps are retained in the two reports above.
+
+To reproduce, start in independent copies of the workspace above. For the matched run use the original loop with seed 291226 and weight 0.25. Collect the results with `python tools/nlp/report_context.py matched.json context`. For the focused experiment run
+
+```bash
+export PYTHONPATH=tools/nlp:tools/arabic_nlp OMP_NUM_THREADS=1
+for lang in fa he grc ar; do
+  python tools/nlp/contrast_pos.py "$lang" || exit 1
+  if test -s "context/$lang/best.pt"; then
+    bash tools/nlp/eval_context.sh "$lang" || exit 1
+  fi
+done
+python tools/nlp/report_context.py --contrast contrast.json context
+```
+
+The [dependency and entity changes](../trees/README.md) are independent of these POS experiments and use the five original taggers.

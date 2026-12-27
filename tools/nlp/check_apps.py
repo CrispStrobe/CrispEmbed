@@ -64,7 +64,11 @@ def main():
             shutil.copyfile(model, folder / f"nlp-{lang}-v3{suffix}.gguf")
             doc = run([helper, "--model", model, "--language", lang, text], "", env)
             check(doc, text)
-            assert run([args.folio, "nlp", lang], text, env) == doc
+            folio = run([args.folio, "nlp", lang], text, env)
+            # Newer readers include the selected model ID with the native document.
+            if "model" in folio:
+                assert folio.pop("model") == f"nlp-{lang}-v3{suffix}"
+            assert folio == doc
             result = run(
                 [args.office, "--json", "nlp", "analyze", "-l", lang, "-"], text, env
             )

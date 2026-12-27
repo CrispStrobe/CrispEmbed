@@ -47,9 +47,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("runs", type=Path, nargs="*", help="one context directory per run")
+    parser.add_argument("--contrast", action="store_true", help="four preselected tag pairs")
     args = parser.parse_args()
     report = {}
     for lang in LANGUAGES:
+        if args.contrast and lang == "la":
+            continue
         original = baseline(lang)
         entry = report[lang] = dict(default=audit(original), runs=[])
         if lang == "grc":
