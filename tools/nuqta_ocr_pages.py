@@ -10,7 +10,8 @@ import unicodedata
 
 from nuqta_ocr_cross import inventory
 from nuqta_ocr_cross_report import summarize as continuation, targets
-from nuqta_ocr_dump import SOURCE, check, digest, validate_ids
+from nuqta_ocr_dump import SOURCE, STOPS, check, digest, validate_ids
+from nuqta_ocr_history import key as state_key
 from nuqta_ocr_history_report import read_states
 from nuqta_ocr_operator_report import read_log
 from nuqta_ocr_panel import PANEL, score
@@ -18,7 +19,7 @@ from nuqta_ocr_report import summarize
 
 PAGES = PANEL / "pages"
 CASES = ("dues", "order", "room", "visit")
-NUMBER = re.compile(r"\d+(?:[.,:/٫٬-]\d+)*")
+NUMBER = re.compile(r"[+−-]?\d+(?:[.,:/٫٬-]\d+)*")
 
 
 def measure(truth, text):
@@ -42,7 +43,12 @@ def check_job(root, anchor, control):
         if name in hashes:
             raise ValueError(f"Duplicate hash for {name}")
         hashes[name] = sha
-    expected = {name: sha for name, sha in anchor["hashes"].items() if not name.endswith(".gguf")}
+    # Rebuilt executables may differ between temporary build directories.
+    # Record their actual hashes and require the pinned tool sources and GGUFs.
+    binaries = {name: hashes.pop(name) for name in ("build/test-nuqta-ocr-diff", "build/crispembed-quantize")}
+    if any(not re.fullmatch("[0-9a-f]{64}", sha) for sha in binaries.values()):
+        raise ValueError("Invalid binary hashes")
+    expected = {name: sha for name, sha in anchor["hashes"].items() if name.startswith(("tests/", "tools/"))}
     if control:
         expected["f32.gguf"] = read(PANEL / "cross.json")["hashes"]["f32.gguf"]
     else:
@@ -52,6 +58,19 @@ def check_job(root, anchor, control):
             expected[model] = anchor["hashes"][model]
     if hashes != expected:
         raise ValueError(f"Different probe or weights in {root}")
+    return binaries
+
+
+def check_order(folder, variants):
+    """Match the ordered runner side log, independent of the per-variant file names."""
+    summaries = [line for line in (folder / "check.log").read_text().splitlines() if line.startswith("METRICS ")]
+    observed = []
+    for tag in variants:
+        metrics, = (line for line in (folder / (tag + ".diff")).read_text().splitlines()
+                    if line.startswith("METRICS "))
+        observed.append(metrics)
+    if observed != summaries or len(set(observed)) != len(variants):
+        raise ValueError(f"Unverified variant order for {folder}")
 
 
 def native(directory, variant, capture, tokenizer, truth):
@@ -85,8 +104,12 @@ def native(directory, variant, capture, tokenizer, truth):
         raise ValueError(f"Unpaired history or replay for {log}")
     for key, fields in rows.items():
         row = results[key]
-        if row["passed"] != bool(int(fields[-1])) or row["max_abs"] != float(fields[3]):
+        if (row["passed"] != bool(int(fields[-1])) or row["max_abs"] != float(fields[3])
+                or row["rms"] != float(fields[5])):
             raise ValueError(f"Inconsistent cross replay at {key}")
+    for i in range(steps):
+        if rows[f"cross.{i}." + ("nnn" if i else "noo")] != states[state_key(i, 1)]:
+            raise ValueError(f"Layer 1 replay differs from decoder at decision {i}")
     state = replay["continuation"]["nnn"]
     if state["negative"] != base["layers"]["1"]["negative_rows"]:
         raise ValueError("Layer 1 replay and decoder disagree")
@@ -135,18 +158,83 @@ def aggregate(cases, variant):
     return totals
 
 
-def report(slips, cards, control, model):
+def line_runs(path, case, capture, tokenizer, page):
+    """Check original behavior and strip pixels before scoring either intervention."""
+    from nuqta_ocr_lines import EXPLICIT, bands
+    from PIL import Image
+
+    record = read(path)
+    base, explicit = record["baseline"], record["explicit"]
+    if (record["script"] != digest(Path(__file__).with_name("nuqta_ocr_lines.py"))
+            or record["revision"] != capture["revision"] or record["upstream"] != capture["upstream"]
+            or record["image"] != case["image_sha256"] or record["explicit_prompt"] != EXPLICIT
+            or base["prompt_tokens"] != capture["prompt_tokens"]
+            or any(base[k] != capture["bf16"][k] for k in ("ids", "text"))):
+        raise ValueError(f"Unmatched BF16 line control in {path}")
+
+    def verify(image, run):
+        ids = run["ids"]
+        validate_ids(ids, len(ids))
+        if (len(ids) > 96 or tokenizer.decode(ids) != run["text"]
+                or list(image.size) != run["size"] or sha256(image.tobytes()).hexdigest() != run["rgb_sha256"]):
+            raise ValueError(f"Invalid source decode or pixels in {path}")
+
+    lines = record["lines"]
+    with Image.open(page) as image:
+        verify(image, base)
+        verify(image, explicit)
+        spans = bands(image)
+        if record["intervals"] != list(map(list, spans)):
+            raise ValueError("Unexpected line boundaries")
+        for (start, end), line in zip(spans, lines, strict=True):
+            verify(image.crop((0, start, image.width, end)), line)
+
+    return dict(explicit=dict(**measure(case["text"], explicit["text"]), seconds=explicit["seconds"],
+                              ids=explicit["ids"], prompt_tokens=explicit["prompt_tokens"]),
+                strips=dict(**measure(case["text"], "\n".join(line["text"] for line in lines)),
+                            seconds=round(sum(line["seconds"] for line in lines), 3),
+                            intervals=record["intervals"], lines=lines,
+                            control_seconds=base["seconds"], report_sha256=digest(path)))
+
+
+def reader_runs(path, case, capture, runs, weights):
+    """The standalone reader must reproduce the whole-page run without any reference."""
+    original = runs["first"]
+    strips = runs["strips"]
+    record = read(path)
+    page = record["page"]
+    if (record["image"] != case["image_sha256"] or record["weights"] != weights
+            or record["reader"] != digest(Path(__file__).with_name("nuqta_ocr_line_reader.py"))
+            or record["splitter"] != digest(Path(__file__).with_name("nuqta_ocr_lines.py"))
+            or not re.fullmatch("[0-9a-f]{64}", record["probe"])
+            or page["prompt_tokens"] != capture["prompt_tokens"] or page["text"] != original["text"]
+            or page["generated"] != len(original["ids"]) or page["stop"] != original["ids"][-1]):
+        raise ValueError(f"Different standalone page, model or script in {path}")
+    lines = record["lines"]
+    for row, source, interval in zip(lines, strips["lines"], strips["intervals"], strict=True):
+        if (row["interval"] != interval or row["rgb_sha256"] != source["rgb_sha256"]
+                or row["prompt_tokens"] != source["prompt_tokens"] or row["stop"] not in STOPS
+                or not 1 <= row["generated"] <= 256 or not row["text"]):
+            raise ValueError(f"Different strip or incomplete read in {path}")
+    return dict(**measure(case["text"], "\n".join(line["text"] for line in lines)),
+                page_seconds=page["seconds"], seconds=round(sum(line["seconds"] for line in lines), 3),
+                probe=record["probe"], report_sha256=digest(path), lines=lines)
+
+
+def report(slips, cards, control, model, lines=None, readers=None):
     import tokenizers
     from PIL import Image
 
+    if readers and not lines:
+        raise ValueError("Provide the original line controls for matched pixels")
     anchor = read(PANEL / "output-projection.json")
     profile = read(PANEL / "invoice-capture.json")
     if tokenizers.__version__ != anchor["versions"]["tokenizers"]:
         raise ValueError("Wrong tokenizer version")
     check(model, {"tokenizer.json": SOURCE["tokenizer.json"]})
     tokenizer = tokenizers.Tokenizer.from_file(str(model / "tokenizer.json"))
-    for job in (slips, cards, control):
-        check_job(job, anchor, job == control)
+    binaries = {name: check_job(root, anchor, name == "control")
+                for name, root in (("slips", slips), ("cards", cards), ("control", control))}
     cases = {}
     fixtures = read(PAGES / "truth.json")["pages"]
     if set(fixtures) != set(CASES):
@@ -162,6 +250,8 @@ def report(slips, cards, control, model):
         hashes = {f: digest(folder / f) for f in ("capture.json", "reference.json", "taps.json",
                                                   "cross.json", "history.json")}
         check(control / name, hashes)
+        check_order(folder, ("first", "only"))
+        check_order(control / name, ("f32",))
         capture = read(folder / "capture.json")
         keys = ("source", "revision", "upstream", "source_hashes", "upstream_hashes",
                 "threads", "stops", "enable_thinking", "rendered_prompt")
@@ -179,13 +269,19 @@ def report(slips, cards, control, model):
             runs["source_" + tag] = dict(ids=ids, **measure(truth, original["text"]))
         for tag in ("f32", "first", "only"):
             runs[tag] = native(control / name if tag == "f32" else folder, tag, capture, tokenizer, truth)
+        if lines:
+            runs.update(line_runs(lines / (name + ".json"), case, capture, tokenizer, PAGES / (name + ".png")))
+        if readers:
+            root = readers[0] if name in ("dues", "order") else readers[1]
+            runs["first_strips"] = reader_runs(root / name / (name + ".json"), case, capture, runs,
+                                               anchor["hashes"]["first.gguf"])
         change = projection(folder / "first.diff", folder / "only.diff")
         cases[name] = dict(hashes=hashes, grid=capture["grid"], prompt_tokens=capture["prompt_tokens"],
                            projection=change,
                            stages=capture["npz_stages"], reference=capture["artifacts"]["official-delta.gguf"],
                            runs=runs)
-    return dict(truth_sha256=digest(PAGES / "truth.json"),
-                totals={tag: aggregate(cases, tag) for tag in ("source_bf16", "source_f32", "f32", "first", "only")},
+    return dict(truth_sha256=digest(PAGES / "truth.json"), binaries=binaries,
+                totals={tag: aggregate(cases, tag) for tag in cases["dues"]["runs"]},
                 cases=cases)
 
 
@@ -193,5 +289,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("slips", "cards", "control", "model"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--lines", type=Path, help="additional BF16 source-only line controls")
+    parser.add_argument("--readers", nargs=2, type=Path, help="standalone slip and card result roots")
     opt = parser.parse_args()
     print(json.dumps(report(**vars(opt)), indent=2, ensure_ascii=False, allow_nan=False))

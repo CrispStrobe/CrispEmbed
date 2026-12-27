@@ -4,16 +4,34 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from nuqta_ocr_pages import CASES, PAGES, aggregate, digest, measure, projection, read
+from nuqta_ocr_line_reader import invoke
+from nuqta_ocr_lines import bands
+from nuqta_ocr_pages import CASES, PAGES, aggregate, check_order, digest, measure, projection, read
 
 
 class PageChecks(unittest.TestCase):
+    @patch("nuqta_ocr_line_reader.subprocess.run")
+    def test_standalone_read(self, runner):
+        probe, weights, tokenizer, path = map(Path, ("probe", "first.gguf", "tokenizer.json", "strip.png"))
+        runner.return_value.stdout = "رقم ١".encode()
+        valid = b"prompt=114 generated=5 eos=248046\n"
+        runner.return_value.stderr = valid
+        result = invoke(probe, weights, tokenizer, path)
+        self.assertEqual(result["text"], "رقم ١")
+        self.assertEqual(runner.call_args.args[0], [probe, weights, "--read", tokenizer, path])
+        for bad in (b"", valid + valid, valid.replace(b"248046", b"42"), valid.replace(b"=5 ", b"=257 ")):
+            runner.return_value.stderr = bad
+            with self.assertRaises(ValueError):
+                invoke(probe, weights, tokenizer, path)
+
     def test_numeric_fields(self):
         for original, altered in (
             ("٢٧٫٥٠", "٢٧.٥٠"), ("19.90", "1990"), ("٣٠٧", "307"),
             ("2026/04/12", "2026-04-12"), ("09:35", "09 35"),
+            ("-19.90", "19.90"), ("+٢٧٫٥٠", "−٢٧٫٥٠"),
             ("12 34", "1 234"), ("12 34", "34 12"), ("12", "12 12"),
         ):
             self.assertFalse(measure(original, altered)["numbers_equal"])
@@ -77,6 +95,42 @@ class PageChecks(unittest.TestCase):
                 b.write_text(invalid)
                 with self.assertRaises(ValueError):
                     projection(a, b)
+
+    def test_swapping_paired_outputs_breaks_runner_order(self):
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            first, only = "METRICS seconds=100\n", "METRICS seconds=99\n"
+            (folder / "check.log").write_text(first + only)
+            (folder / "first.diff").write_text(first)
+            (folder / "only.diff").write_text(only)
+            check_order(folder, ("first", "only"))
+            with self.assertRaises(ValueError):
+                check_order(folder, ("only", "first"))
+            (folder / "only.diff").write_text(first)
+            with self.assertRaises(ValueError):
+                check_order(folder, ("first", "only"))
+
+    def test_split_only_at_clear_gaps(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Strip replay needs Pillow")
+        white = Image.new("L", (16, 100), 255)
+        with self.assertRaises(ValueError):
+            bands(white)
+        for y in (10, 15, 50, 52):
+            white.putpixel((8, y), 0)
+        self.assertEqual(bands(white), [(0, 33), (33, 100)])
+        white = Image.new("L", (16, 100), 255)
+        for y in range(0, 100, 10):
+            white.putpixel((8, y), 0)
+        with self.assertRaises(ValueError):
+            bands(white)
+        for name in CASES:
+            with Image.open(PAGES / (name + ".png")) as page:
+                intervals = bands(page)
+                self.assertEqual(len(intervals), 3)
+                self.assertEqual(sum(b - a for a, b in intervals), page.height)
 
     def test_fixed_inputs(self):
         cases = read(PAGES / "truth.json")["pages"]
