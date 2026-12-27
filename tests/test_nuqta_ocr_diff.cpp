@@ -2,6 +2,7 @@
 // Default: replay original IDs and RGB. --png: independently compute both from
 // the file. --read: free generation with no reference loaded. No registration.
 #include "nuqta_ocr_tokenizer.h"
+#include "nuqta_ocr_history.h"
 #include "core/json.h"
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_PNG
@@ -77,6 +78,7 @@ struct diagnostic {
     crispembed_diff::Ref ref;
     std::set<string> names;
     int failures = 0, calibrated_failures = 0;
+    const char * label = "DIFF";
     float minimum = 1;
     floats values(const string & name, const dims & shape) const {
         auto [p, n] = ref.get_f32(name);
@@ -115,7 +117,7 @@ struct diagnostic {
         failures += !strict;
         // The shared allowance applies only to original backend variation at named stages.
         if (!strict && !qwen35_compare(ref, name, data, false)) ++calibrated_failures;
-        std::printf("DIFF %s %zu %.9g %.9g %.9g %.9g %.9g %.9g %.9g %zu %d\n", name.c_str(), data.size(), r.cos_min,
+        std::printf("%s %s %zu %.9g %.9g %.9g %.9g %.9g %.9g %.9g %zu %d\n", label, name.c_str(), data.size(), r.cos_min,
                     r.cos_global, r.max_abs, r.mean_abs, r.rms, r.mine_norm, r.ref_norm, argmax / shape[0],
                     int(strict));
         if (exact) require(original == data, name);
@@ -216,7 +218,7 @@ struct crop {
 };
 
 void run(diagnostic & test, const core_gguf::tensor_map & weights, const string & mode,
-         const nuqta_ocr::tokenizer * tokenizer, const crop & input) {
+         const nuqta_ocr::tokenizer * tokenizer, const crop & input, diagnostic * history) {
     auto decoder = decoder_for(weights);
     vision_weights visual;
     const bool independent = mode == "--read";
@@ -323,6 +325,15 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     int first = -1;
     for (int i = 0; i < int(expected.size()); ++i) {
         string step = std::to_string(i);
+        // State i precedes score i, after consuming exactly i original IDs.
+        // Never observe the free-running branch after a decision mismatch.
+        if (history) {
+            require(current.cache.tokens == t + i, "cache history length");
+            for (int layer : nuqta_ocr::history_layers) {
+                string key = nuqta_ocr::history_key(i, layer);
+                history->measure(key, current.cache.layers.at(layer).recurrent, { 128, 128, 16, 1 });
+            }
+        }
         floats pos = positions.generation;
         if (i > 0) {
             require(cached_positions(t + i - 1, 1, positions.rope_delta, pos), "cached positions");
@@ -363,6 +374,11 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
             "full prefix");
     test.decode("full_prefix", full, t + 1);
     require(test.names.size() == 234 + 2 * expected.size(), "generation coverage");
+    if (history) {
+        require(history->names.size() == nuqta_ocr::history_layers.size() * expected.size(), "incomplete recurrent history");
+        std::printf("HISTORY steps=%zu comparisons=%zu strict_failures=%d\n", expected.size(), history->names.size(),
+                    history->failures);
+    }
     if (tokenizer) {
         auto original = tokenizer->decode(expected);
         auto bytes = test.values("input.decoded_utf8", { int64_t(original.size()) });
@@ -382,11 +398,12 @@ int main(int argc, char ** argv) {
     try {
         auto start = std::chrono::steady_clock::now();
         const bool read = argc == 5 && string(argv[2]) == "--read";
-        const bool png = argc == 6 && string(argv[3]) == "--png";
+        const bool track = argc == 7 && string(argv[3]) == "--history";
+        const bool png = track || (argc == 6 && string(argv[3]) == "--png");
         string mode = read ? "--read" : argc == 4 ? argv[3] : "full";
         require(read || png || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger")),
                 "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--prefill|--inject-merger|--png "
-                "tokenizer.json crop.png]}");
+                "tokenizer.json crop.png|--history history.gguf tokenizer.json crop.png]}");
         crop input;
         std::unique_ptr<nuqta_ocr::tokenizer> tokenizer;
         if (read || png) {
@@ -399,15 +416,20 @@ int main(int argc, char ** argv) {
                     core_gguf::kv_str(meta.get(), "nuqta.source_revision", "") ==
                         "a82bd43ace70f6bc3139a65e671541b6245a7ca6",
                 "unexpected weights");
-        diagnostic test;
+        diagnostic test, history;
         if (!read) require(test.ref.load(argv[2]), "reference");
+        if (track) {
+            const auto steps = test.ids("generated.ids", 256).size();
+            require(nuqta_ocr::load_history(history.ref, argv[4], argv[2], steps), "history reference mismatch");
+            history.label = "STATE";
+        }
         auto backend =
             std::unique_ptr<ggml_backend, decltype(&ggml_backend_free)>(ggml_backend_cpu_init(), ggml_backend_free);
         core_gguf::WeightLoad loaded;
         auto cleanup = std::unique_ptr<core_gguf::WeightLoad, void (*)(core_gguf::WeightLoad *)>(
             &loaded, [](auto * p) { core_gguf::free_weights(*p); });
         require(backend && core_gguf::load_weights(argv[1], backend.get(), "nuqta-probe", loaded), "load");
-        run(test, loaded.tensors, mode, tokenizer.get(), input);
+        run(test, loaded.tensors, mode, tokenizer.get(), input, track ? &history : nullptr);
         if (read) return 0;
         double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
         long peak_kib = -1;
@@ -418,7 +440,7 @@ int main(int argc, char ** argv) {
         std::printf("METRICS comparisons=%zu calibrated_failures=%d seconds=%.3f peak_kib=%ld\n", test.names.size(),
                     test.calibrated_failures, seconds, peak_kib);
         // Keep the strict exit status independent of calibrated or quantized decisions.
-        return test.failures ? 1 : 0;
+        return (test.failures || history.failures) ? 1 : 0;
     } catch (const std::exception & e) {
         std::fprintf(stderr, "Invalid or incomplete probe: %s\n", e.what());
         return 2;
