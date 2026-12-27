@@ -1,3 +1,7 @@
+## Cross-corpus POS — 27 December 2026
+
+At 7,336 optimizer updates, the expanded Greek corpus gained 510 correct tags on Perseus and 16 on screened PROIEL. Arabic PUD joint span and tag F1 rose from 62.23% to 74.27% with literal clitic spans, while PADT fell from 94.75% to 79.80%. Use the [cross-corpus report](docs/validation/nlp/transfer/README.md) to choose the appropriate boundary convention.
+
 ## Arabic segmentation and Hebrew training data — 27 December 2026
 
 With POS weights fixed, replacing the Arabic splitter corrected 100 PADT tags and lost 84, moving from 94.79% to 94.85%. The paired 95% interval for the gain includes zero. See the [split analysis and matched Hebrew trials](docs/validation/nlp/replay/README.md) for the effects of adding 568,897 automatically labelled Hebrew surface tokens across two separate samples.

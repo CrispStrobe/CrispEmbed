@@ -158,7 +158,8 @@ public:
         affine("upos_hid", width, width);
         affine("upos_clf", width, int(tags.size()));
     }
-    void run(const crisparabic::Doc & doc, crisparabic::Sentence s, crisparabic::Scores & out) const {
+    void run(const crisparabic::Doc & doc, crisparabic::Sentence s, crisparabic::Scores & out,
+             std::vector<crisparabic::PosSpan> * spans = nullptr) const {
         Words surface, expanded;
         std::vector<size_t> indices;
         for (size_t i = s.begin; i < s.end; ++i) surface.push_back(doc.tokens[i].text);
@@ -187,14 +188,36 @@ public:
             }
             x.swap(y);
         }
-        for (auto i : indices) {
+        auto classify = [&](size_t i) {
             auto h = linear("upos_hid", x.at(i));
             for (float & v : h) v = std::max(v, 0.f);
             auto scores = linear("upos_clf", std::move(h));
             for (float v : scores)
                 if (!std::isfinite(v)) throw std::runtime_error("nonfinite POS score");
-            append(out.pos_logits, scores);
-            out.pos_tags.push_back(tags[std::max_element(scores.begin() + 4, scores.end()) - scores.begin()]);
+            if (!spans) append(out.pos_logits, scores);
+            return tags[std::max_element(scores.begin() + 4, scores.end()) - scores.begin()];
+        };
+        if (!spans) {
+            for (auto i : indices) out.pos_tags.push_back(classify(i));
+            return;
+        }
+        // Keep the original surface and its predicted representative for nonliteral edits.
+        size_t first = 0;
+        const Words empty;
+        for (size_t j = 0; j < indices.size(); ++j) {
+            const auto & token = doc.tokens.at(s.begin + j);
+            const auto & parts = out.segments.empty() ? empty : out.segments.at(j);
+            if (crisparabic::literal_split(token, parts)) {
+                size_t start = token.start;
+                for (size_t k = 0; k < parts.size(); ++k) {
+                    const size_t end = start + parts[k].size();
+                    spans->push_back({ start, end, classify(first + k) });
+                    start = end;
+                }
+            } else {
+                spans->push_back({ token.start, token.end, classify(indices[j]) });
+            }
+            first += parts.empty() ? 1 : parts.size();
         }
     }
 };

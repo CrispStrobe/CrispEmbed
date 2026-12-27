@@ -10,8 +10,9 @@ using namespace crisparabic;
 int main(int argc, char ** argv) {
     bool logits = argc == 4 && std::string(argv[3]) == "--logits";
     const bool spans = argc == 4 && std::string(argv[3]) == "--spans";
+    const bool components = argc == 4 && std::string(argv[3]) == "--component-spans";
     const bool audit = argc == 4 && std::string(argv[3]) == "--audit";
-    if (!logits && !spans && !audit && argc != 2 && argc != 3) return 2;
+    if (!logits && !spans && !components && !audit && argc != 2 && argc != 3) return 2;
     const std::string language = argc >= 3 ? argv[2] : "ar";
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
@@ -21,6 +22,14 @@ int main(int argc, char ** argv) {
         std::string line;
         while (std::getline(std::cin, line)) {
             ++number;
+            if (components) {
+                Doc raw = tokenize(line, language);
+                for (auto s : raw.sentences)
+                    for (const auto & t : model.component_spans(raw, s))
+                        std::cout << t.start << ':' << t.end << ':' << t.pos << ' ';
+                std::cout << '\n';
+                continue;
+            }
             if (spans) {
                 Doc raw = tokenize(line, language);
                 for (auto s : raw.sentences) model.decode(raw, s, model.predict(raw, s, 1), false);

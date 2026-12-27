@@ -105,6 +105,29 @@ struct Context::State {
 };
 Context::Context(const std::string & path, const std::string & language)
     : state(std::make_shared<State>(path, language)) {}
+bool literal_split(const Token & token, const std::vector<std::string> & parts) {
+    if (parts.size() < 2 || token.end < token.start || token.end - token.start != token.text.size()) return false;
+    size_t cursor = 0;
+    for (const auto & part : parts) {
+        if (part.empty() || (static_cast<unsigned char>(part.front()) & 0xc0) == 0x80 ||
+            token.text.compare(cursor, part.size(), part) != 0)
+            return false;
+        cursor += part.size();
+    }
+    return cursor == token.text.size();
+}
+std::vector<PosSpan> Context::component_spans(const Doc & doc, Sentence s) const {
+    if (!state->pos) throw std::runtime_error("component POS requires a v3 tagger");
+    if (s.begin >= s.end || s.end > doc.tokens.size() || s.end - s.begin > 512)
+        throw std::length_error("expected 1..512 tokens per sentence");
+    // This path skips the dependency graph, which normally initializes the
+    // CPU backend (including the fp16 tables used by the quantized kernels).
+    ggml_cpu_init();
+    Scores scratch;
+    std::vector<PosSpan> spans;
+    state->pos->run(doc, s, scratch, &spans);
+    return spans;
+}
 Scores Context::predict(const Doc & doc, Sentence s, int threads) const {
     if (s.begin >= s.end || s.end > doc.tokens.size() || s.end - s.begin > 512)
         throw std::length_error("expected 1..512 tokens per sentence");

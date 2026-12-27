@@ -12,6 +12,11 @@ from prepare_ud import MANIFEST, verify_pin, write_atomic
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sources = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    # Cross-checks stay outside the manifest used by the training readers.
+    extra = json.loads(MANIFEST.with_name("transfer_sources.json").read_text(encoding="utf-8"))
+    if sources.keys() & extra.keys() or any(set(row["splits"]) != {"test"} for row in extra.values()):
+        parser.error("transfer corpora must be distinct and test-only")
+    sources.update(extra)
     parser.add_argument("source", choices=sources)
     parser.add_argument("output_dir", type=Path)
     args = parser.parse_args()

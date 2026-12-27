@@ -1,0 +1,475 @@
+{
+  "released": "fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1",
+  "arms": {
+    "capped": {
+      "language": "grc",
+      "source": "d322549311a48a7b77fdd9d1eb1dd67e306c1f85a61bf39a5e9fdb82b2bb45c9",
+      "seed": 261226,
+      "dev": [
+        {
+          "epoch": 1,
+          "correct": 25595,
+          "total": 28641
+        },
+        {
+          "epoch": 2,
+          "correct": 26360,
+          "total": 28641
+        },
+        {
+          "epoch": 3,
+          "correct": 26510,
+          "total": 28641
+        },
+        {
+          "epoch": 4,
+          "correct": 26637,
+          "total": 28641
+        },
+        {
+          "epoch": 5,
+          "correct": 26716,
+          "total": 28641
+        },
+        {
+          "epoch": 6,
+          "correct": 26795,
+          "total": 28641
+        },
+        {
+          "epoch": 7,
+          "correct": 26794,
+          "total": 28641
+        },
+        {
+          "epoch": 8,
+          "correct": 26748,
+          "total": 28641
+        },
+        {
+          "epoch": 9,
+          "correct": 26809,
+          "total": 28641
+        },
+        {
+          "epoch": 10,
+          "correct": 26838,
+          "total": 28641
+        },
+        {
+          "epoch": 11,
+          "correct": 26839,
+          "total": 28641
+        },
+        {
+          "epoch": 12,
+          "correct": 26826,
+          "total": 28641
+        },
+        {
+          "epoch": 13,
+          "correct": 26838,
+          "total": 28641
+        },
+        {
+          "epoch": 14,
+          "correct": 26862,
+          "total": 28641
+        }
+      ],
+      "sample": "capped",
+      "steps_per_epoch": 524,
+      "total_updates": 7336,
+      "best_sha256": "67be567dd6a3447fd9ff460071dba3d3e98ec851c533c32f11cacb5123e0993b",
+      "final_sha256": "e6e4bc954b51605a64fcce0f90004e76da6687ebade761b60c66bd268edb4700",
+      "rows": 9488,
+      "precision": {
+        "f32": {
+          "min_cos": 0.9999999999999729,
+          "max_abs": 1.5245654296336397e-05,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "4ef4320e0d77b6adedced96b5849aa8a630dd3ea73104d192a7a0469a63d9ecf",
+          "size": 20357824
+        },
+        "q8": {
+          "min_cos": 0.9999808914114567,
+          "max_abs": 0.24448775283202906,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "c2c36777f866723f57dcd0a19add2cb37c13cdf36748c7bb5c24a46f3f471db6",
+          "size": 5646752
+        }
+      }
+    },
+    "full": {
+      "language": "grc",
+      "source": "c8664e5f7594d830406c25a591561aff719569c8bdc0bd67d67f9ec87123ebf0",
+      "seed": 261226,
+      "dev": [
+        {
+          "epoch": 1,
+          "correct": 25446,
+          "total": 28641
+        },
+        {
+          "epoch": 2,
+          "correct": 26272,
+          "total": 28641
+        },
+        {
+          "epoch": 3,
+          "correct": 26568,
+          "total": 28641
+        },
+        {
+          "epoch": 4,
+          "correct": 26524,
+          "total": 28641
+        },
+        {
+          "epoch": 5,
+          "correct": 26795,
+          "total": 28641
+        },
+        {
+          "epoch": 6,
+          "correct": 26826,
+          "total": 28641
+        },
+        {
+          "epoch": 7,
+          "correct": 26884,
+          "total": 28641
+        },
+        {
+          "epoch": 8,
+          "correct": 26896,
+          "total": 28641
+        },
+        {
+          "epoch": 9,
+          "correct": 26937,
+          "total": 28641
+        },
+        {
+          "epoch": 10,
+          "correct": 26949,
+          "total": 28641
+        },
+        {
+          "epoch": 11,
+          "correct": 27007,
+          "total": 28641
+        },
+        {
+          "epoch": 12,
+          "correct": 27021,
+          "total": 28641
+        },
+        {
+          "epoch": 13,
+          "correct": 27020,
+          "total": 28641
+        },
+        {
+          "epoch": 14,
+          "correct": 27030,
+          "total": 28641
+        }
+      ],
+      "sample": "full",
+      "steps_per_epoch": 524,
+      "total_updates": 7336,
+      "best_sha256": "a661993f28b982769eeff76963c352a9f6072f79b8c18a549d7440e9487892d7",
+      "final_sha256": "427574e0c193d52748c24ff69f6a8ab7680f30deb45539a249f2ae83f82182f3",
+      "rows": 25122,
+      "precision": {
+        "f32": {
+          "min_cos": 0.9999999999999735,
+          "max_abs": 1.9040087892108204e-05,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "5dad7219508de0eb2c9315cf7c3f76f0138fc7b3139a33925dc6a50141cffa2b",
+          "size": 23649664
+        },
+        "q8": {
+          "min_cos": 0.9999867393234049,
+          "max_abs": 0.26992417832030924,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "041b7cd5d21f268e7d17ca3abc3fae30bad6635fcbc03c6dd0c8f2c9a6feaac1",
+          "size": 6737024
+        }
+      },
+      "sweep": {
+        "character": {
+          "min_cos": 0.9999924447499393,
+          "max_abs": 0.25598143466796586,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*",
+            "arc.weight"
+          ],
+          "bytes": 6800992
+        },
+        "sentence": {
+          "min_cos": 0.9999914882508509,
+          "max_abs": 0.2364539739746121,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*",
+            "arc.weight"
+          ],
+          "bytes": 7627904
+        },
+        "projection": {
+          "min_cos": 0.9999928171483905,
+          "max_abs": 0.15488619926757963,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*",
+            "arc.weight"
+          ],
+          "bytes": 6803008
+        },
+        "lexical": {
+          "min_cos": 0.9999889462819816,
+          "max_abs": 0.2512092469726568,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*",
+            "arc.weight"
+          ],
+          "bytes": 8130016
+        },
+        "recurrent": {
+          "min_cos": 0.9999917459605772,
+          "max_abs": 0.25632478740234177,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*",
+            "arc.weight"
+          ],
+          "bytes": 7458944
+        }
+      }
+    },
+    "edition": {
+      "language": "grc",
+      "source": "c8664e5f7594d830406c25a591561aff719569c8bdc0bd67d67f9ec87123ebf0",
+      "seed": 261226,
+      "dev": [
+        {
+          "epoch": 1,
+          "correct": 25398,
+          "total": 28641
+        },
+        {
+          "epoch": 2,
+          "correct": 26230,
+          "total": 28641
+        },
+        {
+          "epoch": 3,
+          "correct": 26566,
+          "total": 28641
+        },
+        {
+          "epoch": 4,
+          "correct": 26601,
+          "total": 28641
+        },
+        {
+          "epoch": 5,
+          "correct": 26687,
+          "total": 28641
+        },
+        {
+          "epoch": 6,
+          "correct": 26867,
+          "total": 28641
+        },
+        {
+          "epoch": 7,
+          "correct": 26784,
+          "total": 28641
+        },
+        {
+          "epoch": 8,
+          "correct": 26928,
+          "total": 28641
+        },
+        {
+          "epoch": 9,
+          "correct": 26977,
+          "total": 28641
+        },
+        {
+          "epoch": 10,
+          "correct": 26931,
+          "total": 28641
+        },
+        {
+          "epoch": 11,
+          "correct": 26994,
+          "total": 28641
+        },
+        {
+          "epoch": 12,
+          "correct": 27062,
+          "total": 28641
+        },
+        {
+          "epoch": 13,
+          "correct": 27047,
+          "total": 28641
+        },
+        {
+          "epoch": 14,
+          "correct": 27036,
+          "total": 28641
+        }
+      ],
+      "sample": "edition",
+      "steps_per_epoch": 524,
+      "total_updates": 7336,
+      "best_sha256": "e8c6b8d6ffc85f4902803d220910d1b992c8cffba96741f64031d204a99ea70d",
+      "final_sha256": "208945ca55df925fd5a804cdaf5465df6c0c77fdbaea992b6e6cd86876a7992e",
+      "rows": 25122,
+      "precision": {
+        "f32": {
+          "min_cos": 0.9999999999999774,
+          "max_abs": 1.530131835636439e-05,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "ed55e4d4636eeb326cf3b101d3219101eb3a086cce40655de56516ed77db9881",
+          "size": 23649664
+        },
+        "q8": {
+          "min_cos": 0.9999936546951331,
+          "max_abs": 0.2900715324707015,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "2c09dd199a1edf567f33f8667853af581e074817a57091f1b5a15b3f251a0de4",
+          "size": 6737024
+        }
+      }
+    }
+  },
+  "perseus": {
+    "released_to_full": {
+      "scored_sentences": 1306,
+      "tokens": 20924,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 18309,
+      "candidate_correct": 18309,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "capped_to_full": {
+      "scored_sentences": 1306,
+      "tokens": 20924,
+      "fixed": 1091,
+      "broken": 581,
+      "baseline_correct": 17799,
+      "candidate_correct": 18309,
+      "delta_points": 2.437392467979354,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        1.954342920836102,
+        2.9060244522352874
+      ]
+    },
+    "full_to_edition": {
+      "scored_sentences": 1306,
+      "tokens": 20924,
+      "fixed": 510,
+      "broken": 535,
+      "baseline_correct": 18309,
+      "candidate_correct": 18284,
+      "delta_points": -0.11948002294016441,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -0.48018220820715823,
+        0.23636974910801167
+      ]
+    }
+  },
+  "proiel_screened": {
+    "released_to_full": {
+      "scored_sentences": 693,
+      "tokens": 8003,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 6553,
+      "candidate_correct": 6553,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "capped_to_full": {
+      "scored_sentences": 693,
+      "tokens": 8003,
+      "fixed": 285,
+      "broken": 269,
+      "baseline_correct": 6537,
+      "candidate_correct": 6553,
+      "delta_points": 0.1999250281144571,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -0.431531882741915,
+        0.8461434133061094
+      ]
+    },
+    "full_to_edition": {
+      "scored_sentences": 693,
+      "tokens": 8003,
+      "fixed": 165,
+      "broken": 239,
+      "baseline_correct": 6553,
+      "candidate_correct": 6479,
+      "delta_points": -0.924653255029364,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -1.5060400361250756,
+        -0.3652614388533285
+      ]
+    }
+  }
+}
