@@ -13,6 +13,7 @@ import nuqta_ocr_4b as large
 from nuqta_ocr_dump import original_profile
 from nuqta_ocr_grouped import LAYERS, PARAMS, stages
 from nuqta_ocr_grouped_report import shapes
+from nuqta_ocr_grouped_summary import groups
 from nuqta_ocr_operator_report import read_log
 
 
@@ -70,6 +71,26 @@ class FourBTests(unittest.TestCase):
             self.assertEqual(len(read_log(path, dims, summary_name="GROUPED", summary_fields=["mode=--carry"])), 168)
             with self.assertRaises(ValueError):
                 read_log(path, dims, summary_name="GROUPED", summary_fields=["mode=--original"])
+
+    def test_grouped_summary(self):
+        names = [f"cached.linear.{layer}.norm" for layer in LAYERS]
+        rows = {name: "4096 1 1 0 0 0 1 1 0 1".split() for name in names}
+        data = {name: dict(max_abs=0, min_cos=1, global_cos=1, passed=True, negative=0) for name in names}
+        data[names[-1]].update(max_abs=0.003, passed=False)
+        rows[names[-1]][3], rows[names[-1]][9] = "0.003", "0"
+        data[names[1]].update(min_cos=-0.1, passed=False, negative=1)
+        rows[names[1]][1], rows[names[1]][9] = "-0.1", "0"
+        stats = groups(data, rows)["cached.norm"]
+        self.assertEqual((stats["max_tap"], stats["min_tap"], stats["negative"]), (names[-1], names[1], 1))
+        for change in (dict(passed=False), dict(max_abs=1), dict(min_cos=float("nan")), dict(global_cos=0)):
+            with self.assertRaises(ValueError):
+                groups({**data, names[0]: dict(data[names[0]], **change)}, rows)
+        del data[names[0]]
+        with self.assertRaises(ValueError):
+            groups(data, rows)
+        del rows[names[0]]
+        with self.assertRaises(ValueError):
+            groups(data, rows)
 
     def test_header_layout(self):
         a = dict(shape=[3, 5], dtype="BF16", data_offsets=[0, 30])
