@@ -1311,6 +1311,24 @@ CRISPEMBED_API const char * crispembed_blla_last_error(const crispembed_blla_con
 // Currently supports GLiNER-LFM (LFM2.5 bidirectional backbone).
 // ---------------------------------------------------------------------------
 
+// Desktop builds include document NLP by default. CRISPEMBED_ARABIC_NLP=0 disables it.
+// Null paths omit a component. Supply a trusted
+// manifest digest alongside the Camel Morph manifest. One caller per context.
+typedef struct crispembed_arabic crispembed_arabic;
+CRISPEMBED_API crispembed_arabic * crispembed_arabic_init(const char * model, const char * manifest,
+                                                          const char * sha256, const char * diacritizer,
+                                                          const char * encoder, const char * ner, int threads,
+                                                          char * error, size_t capacity);
+// Same ownership and process/free functions. Language is ar, he, la, grc or fa.
+CRISPEMBED_API crispembed_arabic * crispembed_nlp_init(const char * language, const char * model, const char * manifest,
+                                                       const char * sha256, const char * diacritizer,
+                                                       const char * encoder, const char * ner, int threads,
+                                                       char * error, size_t capacity);
+// Borrowed UTF-8 JSON valid until the next process call or free. Null on failure.
+CRISPEMBED_API const char * crispembed_arabic_process(crispembed_arabic * ctx, const char * text, char * error,
+                                                      size_t capacity);
+CRISPEMBED_API void crispembed_arabic_free(crispembed_arabic * ctx);
+
 typedef struct crispembed_ner_entity {
     int start_char;     // character offset in input text
     int end_char;       // character offset (exclusive)

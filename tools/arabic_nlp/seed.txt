@@ -1,0 +1,21 @@
+# Original examples. word/UPOS/one-based-governor/relation[/entity]. 0 means root.
+سافر/VERB/0/root أحمد/PROPN/1/nsubj/PER إلى/ADP/4/case القاهرة/PROPN/1/obl/LOC ./PUNCT/1/punct
+ذهب/VERB/0/root الطلاب/NOUN/1/nsubj إلى/ADP/4/case المدرسة/NOUN/1/obl ./PUNCT/1/punct
+كتبت/VERB/0/root مريم/PROPN/1/nsubj/PER رسالة/NOUN/1/obj قصيرة/ADJ/3/amod ./PUNCT/1/punct
+قرأ/VERB/0/root الطالب/NOUN/1/nsubj الكتاب/NOUN/1/obj ./PUNCT/1/punct
+زار/VERB/0/root خالد/PROPN/1/nsubj/PER بغداد/PROPN/1/obj/LOC أمس/ADV/1/advmod ./PUNCT/1/punct
+يعمل/VERB/0/root عمر/PROPN/1/nsubj/PER في/ADP/4/case اليونسكو/PROPN/1/obl/ORG ./PUNCT/1/punct
+تقع/VERB/0/root القاهرة/PROPN/1/nsubj/LOC في/ADP/4/case مصر/PROPN/1/obl/LOC ./PUNCT/1/punct
+عاد/VERB/0/root أحمد/PROPN/1/nsubj/PER من/ADP/4/case دمشق/PROPN/1/obl/LOC اليوم/ADV/1/advmod ./PUNCT/1/punct
+فتحت/VERB/0/root ليلى/PROPN/1/nsubj/PER باب/NOUN/1/obj البيت/NOUN/3/nmod ./PUNCT/1/punct
+أين/ADV/2/advmod محمد/PROPN/0/root/PER ؟/PUNCT/2/punct
+هل/PART/2/other وصل/VERB/0/root القطار/NOUN/2/nsubj ؟/PUNCT/2/punct
+الجو/NOUN/2/nsubj جميل/ADJ/0/root اليوم/ADV/2/advmod ./PUNCT/2/punct
+هذا/PRON/2/nsubj كتاب/NOUN/0/root جديد/ADJ/2/amod ./PUNCT/2/punct
+اللغة/NOUN/3/nsubj العربية/ADJ/1/amod جميلة/ADJ/0/root ./PUNCT/3/punct
+يقرأ/VERB/0/root الأطفال/NOUN/1/nsubj قصة/NOUN/1/obj في/ADP/5/case المكتبة/NOUN/1/obl ./PUNCT/1/punct
+أعلنت/VERB/0/root اليونيسف/PROPN/1/nsubj/ORG نتائج/NOUN/1/obj الدراسة/NOUN/3/nmod ./PUNCT/1/punct
+شرب/VERB/0/root الطفل/NOUN/1/nsubj الماء/NOUN/1/obj ./PUNCT/1/punct
+وصلت/VERB/0/root فاطمة/PROPN/1/nsubj/PER إلى/ADP/4/case بيروت/PROPN/1/obl/LOC ./PUNCT/1/punct
+كتب/VERB/0/root محمد/PROPN/1/nsubj/PER الدرس/NOUN/1/obj ./PUNCT/1/punct
+هذه/PRON/2/nsubj كتب/NOUN/0/root مفيدة/ADJ/2/amod ./PUNCT/2/punct

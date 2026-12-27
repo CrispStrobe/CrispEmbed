@@ -1,0 +1,26 @@
+{
+  "language": "ar",
+  "license": "CC-BY-NC-SA-3.0",
+  "credit": "Prague Arabic Dependency Treebank authors and the Universal Dependencies Arabic PADT contributors",
+  "repository": "UniversalDependencies/UD_Arabic-PADT",
+  "revision": "30c8a6fc7f16adee5b2986632d3786b56aef2e6c",
+  "license_file": "LICENSE.txt",
+  "source": "padt",
+  "mode": "eval",
+  "inputs": {
+    "test": {
+      "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+    }
+  },
+  "projection": "surface-v1",
+  "output_sha256": "490276a4a3b3ad842c950420e55037fa20e009cec893cc2e5ef2e61eea5e9c29",
+  "counts": {
+    "test": {
+      "source_sentences": 680,
+      "emitted_sentences": 680,
+      "emitted_tokens": 24201,
+      "ner_labeled_tokens": 0,
+      "ner_entity_tokens": 0
+    }
+  }
+}

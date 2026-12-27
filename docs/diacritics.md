@@ -1,8 +1,9 @@
 # Automatic diacritics for Hebrew, Arabic and Ancient Greek
 
+The [Crisp Tashkeel neural pilot](validation/nlp/vowels/README.md) adds an experimental 3.08 MB Arabic model under `crisp-tashkeel`. Use `--skip-marked-words` to preserve partially pointed words. Its word scores require review. The preferred Arabic model remains Ichkil.
+
 Assessment and measurements of 24 December 2026. Open work is in
-[PLAN](../PLAN.md#diacritic-restoration--24-december-2026). First consumer:
-CrispFolio; CrispOffice later.
+[PLAN](../PLAN.md#diacritic-restoration--24-december-2026). The pilot is available on the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/tree/af437257) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/tree/669463f26) feature branches.
 
 The task is labelling, not rewriting. Each letter of the input gets a set of
 marks, and the letters themselves cannot change. Seq2seq models and general

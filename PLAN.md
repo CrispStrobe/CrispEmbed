@@ -595,7 +595,13 @@ pre-merge tasks have moved to [the historical record](docs/closed-worksheet-chec
 with evidence intact. Do not treat those queued checks or merge steps as
 current work. Model/platform/consumer qualification remains separately scoped.
 
-## Arabic language support — 19 November 2026
+## Arabic language support
+
+Follow the [CrispFolio source priorities](docs/nlp-source-priorities.md) for compact v3. Close the POS gap on Arabic, Ancient Greek, Hebrew and Persian with disjoint, reviewed work-level tests. Validate the Latin result on authors outside ITTB. Separate the effect of added Arabic text from distillation with a hard-label control on the expanded corpus. Validate expanded Greek on authors outside the training collection and repeat with equal update counts. Replicate the Hebrew component experiment across seeds and evaluate independent genres before changing defaults.
+
+The [five-language pipeline](docs/nlp-tasklist.md) is enabled in desktop builds. Before a stable release, expand independent Classical Arabic evaluation and review low attachment scores on PADT. Obtain adjudicated multiword entity spans for Greek, Latin and Persian. Qualify Biblical and Rabbinic Hebrew separately. The original Arabic v1 small Q4_K tag change on case 22 remains open.
+
+### Data constraints from 19 November 2026
 
 Product constraints (owner): the Quds app binary carries only MIT/MPL-compatible
 code; language resources are published by us on Hugging Face/GitHub under their

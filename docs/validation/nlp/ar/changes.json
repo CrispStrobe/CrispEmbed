@@ -1,0 +1,78 @@
+{
+  "sentences": 680,
+  "tokens": 24201,
+  "changed": {
+    "ar_v2_sm-f16.gguf": {
+      "sentences": 15,
+      "tokens": 21,
+      "pos": 5,
+      "relation": 3,
+      "entity": 1,
+      "head": 12
+    },
+    "ar_v2_sm-q8_0.gguf": {
+      "sentences": 251,
+      "tokens": 477,
+      "pos": 94,
+      "relation": 89,
+      "entity": 13,
+      "head": 292
+    },
+    "ar_v2_sm-q4_0.gguf": {
+      "sentences": 624,
+      "tokens": 4358,
+      "pos": 1104,
+      "relation": 1193,
+      "entity": 97,
+      "head": 2331
+    },
+    "ar_v2_md-f16.gguf": {
+      "sentences": 9,
+      "tokens": 15,
+      "pos": 0,
+      "relation": 2,
+      "entity": 0,
+      "head": 13
+    },
+    "ar_v2_md-q8_0.gguf": {
+      "sentences": 161,
+      "tokens": 278,
+      "pos": 43,
+      "relation": 54,
+      "entity": 9,
+      "head": 177
+    },
+    "ar_v2_md-q4_0.gguf": {
+      "sentences": 572,
+      "tokens": 3433,
+      "pos": 382,
+      "relation": 435,
+      "entity": 55,
+      "head": 2682
+    },
+    "ar_v2_lg-f16.gguf": {
+      "sentences": 7,
+      "tokens": 7,
+      "pos": 1,
+      "relation": 1,
+      "entity": 0,
+      "head": 5
+    },
+    "ar_v2_lg-q8_0.gguf": {
+      "sentences": 171,
+      "tokens": 298,
+      "pos": 30,
+      "relation": 45,
+      "entity": 3,
+      "head": 225
+    },
+    "ar_v2_lg-q4_0.gguf": {
+      "sentences": 574,
+      "tokens": 3440,
+      "pos": 373,
+      "relation": 394,
+      "entity": 43,
+      "head": 2766
+    }
+  }
+}

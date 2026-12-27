@@ -1,0 +1,77 @@
+{
+  "language": "grc",
+  "source": "c8664e5f7594d830406c25a591561aff719569c8bdc0bd67d67f9ec87123ebf0",
+  "seed": 261226,
+  "dev": [
+    {
+      "epoch": 1,
+      "correct": 25446,
+      "total": 28641
+    },
+    {
+      "epoch": 2,
+      "correct": 26272,
+      "total": 28641
+    },
+    {
+      "epoch": 3,
+      "correct": 26568,
+      "total": 28641
+    },
+    {
+      "epoch": 4,
+      "correct": 26524,
+      "total": 28641
+    },
+    {
+      "epoch": 5,
+      "correct": 26795,
+      "total": 28641
+    },
+    {
+      "epoch": 6,
+      "correct": 26826,
+      "total": 28641
+    },
+    {
+      "epoch": 7,
+      "correct": 26884,
+      "total": 28641
+    },
+    {
+      "epoch": 8,
+      "correct": 26896,
+      "total": 28641
+    },
+    {
+      "epoch": 9,
+      "correct": 26937,
+      "total": 28641
+    },
+    {
+      "epoch": 10,
+      "correct": 26949,
+      "total": 28641
+    },
+    {
+      "epoch": 11,
+      "correct": 27007,
+      "total": 28641
+    },
+    {
+      "epoch": 12,
+      "correct": 27021,
+      "total": 28641
+    },
+    {
+      "epoch": 13,
+      "correct": 27020,
+      "total": 28641
+    },
+    {
+      "epoch": 14,
+      "correct": 27030,
+      "total": 28641
+    }
+  ]
+}

@@ -42,6 +42,10 @@
 #include <cstdlib>
 #include <numeric>
 #include "core/json.h"
+#ifdef CRISP_AR_FULL
+#include "nlp/pipeline.h"
+#include "core/json_value.h"
+#endif
 #include "core/env_gate.h"
 #include "core/gguf_loader.h"
 #include "ocr_render.h"
@@ -548,6 +552,7 @@ int main(int argc, char ** argv) {
     bool route_tables = false;
     bool route_formulas = false;
     std::string text_det_model_path;   // surya text detection model
+    std::string arabic_model_path, nlp_language = "ar";
     std::string ner_model_path;        // NER model (GLiNER)
     std::string lid_model_path;        // text LID model
     bool enable_ocr_orch = false;      // --ocr-pipeline: enable orchestrator endpoint
@@ -643,6 +648,14 @@ int main(int argc, char ** argv) {
             route_formulas = true;
         else if (strcmp(argv[i], "--text-det") == 0 && i + 1 < argc)
             text_det_model_path = argv[++i];
+#ifdef CRISP_AR_FULL
+        else if (strcmp(argv[i], "--arabic-nlp") == 0 || strcmp(argv[i], "--nlp") == 0) {
+            const bool generic = strcmp(argv[i], "--nlp") == 0;
+            if (!arabic_model_path.empty() || i + (generic ? 2 : 1) >= argc) return 1;
+            if (generic) nlp_language = argv[++i];
+            arabic_model_path = argv[++i];
+        }
+#endif
         else if (strcmp(argv[i], "--ner") == 0 && i + 1 < argc)
             ner_model_path = argv[++i];
         else if (strcmp(argv[i], "--lid") == 0 && i + 1 < argc)
@@ -706,11 +719,12 @@ int main(int argc, char ** argv) {
     // OCR endpoint — noticed while smoke-testing the issue-#45 thread fix).
     if (!marker_enabled && systemone_model_path.empty() && model_path.empty() && det_model_path.empty() &&
         vit_model_path.empty() && ocr_model_path.empty() && ocr_det_model_path.empty() && ocr_engine_name.empty() &&
-        layout_model_path.empty() && ner_model_path.empty() && sr_model_path.empty() && pan_model_path.empty() &&
-        hat_model_path.empty() && dat_model_path.empty() && safmn_model_path.empty() && esrgan_model_path.empty() &&
-        swinir_model_path.empty() && moedern_model_path.empty() && tbsrn_model_path.empty() &&
-        restormer_model_path.empty() && scunet_model_path.empty() && instructir_model_path.empty() &&
-        adair_model_path.empty() && sam2_model_path.empty() && doc_split_model_path.empty()) {
+        layout_model_path.empty() && arabic_model_path.empty() && ner_model_path.empty() && sr_model_path.empty() &&
+        pan_model_path.empty() && hat_model_path.empty() && dat_model_path.empty() && safmn_model_path.empty() &&
+        esrgan_model_path.empty() && swinir_model_path.empty() && moedern_model_path.empty() &&
+        tbsrn_model_path.empty() && restormer_model_path.empty() && scunet_model_path.empty() &&
+        instructir_model_path.empty() && adair_model_path.empty() && sam2_model_path.empty() &&
+        doc_split_model_path.empty()) {
         fprintf(stderr, "Usage: crispembed-server -m MODEL [--port 8080] [--host 127.0.0.1]\n");
         fprintf(stderr, "  MODEL can be a .gguf path or a model name (auto-downloads from HuggingFace)\n");
         fprintf(stderr, "  Examples: -m all-MiniLM-L6-v2   -m octen-0.6b   -m model.gguf\n");
@@ -1950,6 +1964,22 @@ int main(int argc, char ** argv) {
     }
 
     // NER (GLiNER)
+#ifdef CRISP_AR_FULL
+    std::unique_ptr<crispnlp::Pipeline> nlp;
+    std::mutex nlp_lock;
+    if (!arabic_model_path.empty()) {
+        crispnlp::Options opts;
+        opts.language = nlp_language;
+        opts.model = crispembed_mgr::resolve_model(arabic_model_path, true);
+        if (opts.model.empty()) return 1;
+        try {
+            nlp = std::make_unique<crispnlp::Pipeline>(opts);
+        } catch (const std::exception & e) {
+            fprintf(stderr, "NLP: %s\n", e.what());
+            return 1;
+        }
+    }
+#endif
     void * ner_ctx = nullptr;
     server_load::counted_mutex ner_mutex;
 
@@ -3181,6 +3211,26 @@ int main(int argc, char ** argv) {
         res.set_content(js.str(), "application/json");
     });
 
+#ifdef CRISP_AR_FULL
+    if (nlp) {
+        auto analyze = [&](const httplib::Request & req, httplib::Response & res) {
+            try {
+                const auto body = core_json_value::parse(req.body);
+                const auto * text = body.get("text");
+                if (text && text->kind == core_json_value::value::string_t && text->s.find('\0') == std::string::npos) {
+                    std::lock_guard<std::mutex> guard(nlp_lock);
+                    res.set_content(nlp->process(text->s).json(), "application/json");
+                    return;
+                }
+            } catch (const std::exception &) {
+            }
+            res.status = 400;
+            res.set_content(R"({"error":"invalid NLP input"})", "application/json");
+        };
+        svr.Post("/nlp/analyze", analyze);
+        if (nlp_language == "ar") svr.Post("/arabic/analyze", analyze);
+    }
+#endif
     // POST /ner/extract — zero-shot named entity recognition
     // Request:  {"text": "Barack Obama was born in Hawaii", "labels": ["person", "location"], "threshold": 0.5}
     // Response: {"entities": [{"text": "Barack Obama", "label": "person", "start": 0, "end": 12, "score": 0.56}]}
@@ -4843,6 +4893,10 @@ int main(int argc, char ** argv) {
         if (ocr_pipeline_ctx) js << ", \"ocr_pipeline\": true";
         if (layout_ctx) js << ", \"layout\": true";
         if (text_det_ctx) js << ", \"text_detection\": true";
+#ifdef CRISP_AR_FULL
+        if (nlp) js << ", \"nlp_language\": \"" << nlp_language << "\"";
+        if (nlp && nlp_language == "ar") js << ", \"arabic_nlp\": true";
+#endif
         if (ner_ctx) js << ", \"ner\": true";
         if (pix2struct_ctx) js << ", \"pix2struct\": true";
         if (ocr_orch_ctx) js << ", \"ocr_orchestrator\": true";
@@ -4906,8 +4960,9 @@ int main(int argc, char ** argv) {
     });
 
     svr.Get("/health/ready", [&](const httplib::Request &, httplib::Response & res) {
-        const bool ready = systemone || moedern || ctx || face_det || vit_ctx || ocr_ready() || ocr_pipeline_ctx ||
-                           ocr_orch_ctx || layout_ctx || text_det_ctx || ner_ctx || pix2struct_ctx;
+        const bool ready = !arabic_model_path.empty() || systemone || moedern || ctx || face_det || vit_ctx ||
+                           ocr_ready() || ocr_pipeline_ctx || ocr_orch_ctx || layout_ctx || text_det_ctx || ner_ctx ||
+                           pix2struct_ctx;
         res.status = ready ? 200 : 503;
         res.set_content(ready ? "{\"status\":\"ready\"}" : "{\"status\":\"not_ready\"}", "application/json");
     });
@@ -4941,6 +4996,10 @@ int main(int argc, char ** argv) {
     if (layout_ctx) fprintf(stderr, "  POST /layout/detect   — {\"image\": \"page.png\"}\n");
     fprintf(stderr, "  POST /table/parse     — {\"image\": \"table.png\"} → {\"html\": \"<table>...\"}\n");
     if (text_det_ctx) fprintf(stderr, "  POST /text/detect     — {\"image\": \"page.png\"}\n");
+#ifdef CRISP_AR_FULL
+    if (nlp) fprintf(stderr, "  POST /nlp/analyze  — document JSON (%s)\n", nlp_language.c_str());
+    if (nlp && nlp_language == "ar") fprintf(stderr, "  POST /arabic/analyze  — Arabic document JSON\n");
+#endif
     if (ner_ctx) fprintf(stderr, "  POST /ner/extract     — {\"text\": \"...\", \"labels\": [\"person\", ...]}\n");
 #if SERVER_HAS_LID
     if (lid_ctx)

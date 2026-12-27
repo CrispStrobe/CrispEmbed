@@ -1,0 +1,66 @@
+{
+  "processors": {
+    "pos": "perseus_grc-pranaydeeps",
+    "tokenize": "perseus"
+  },
+  "version": "1.11.0",
+  "surface": {
+    "counts": {
+      "all": 20924,
+      "all_hits": 19640,
+      "single": 20924,
+      "single_hits": 19640,
+      "lexical": 18564,
+      "lexical_hits": 17283,
+      "punct": 2360,
+      "punct_hits": 2357
+    },
+    "accuracy": {
+      "all": 0.9386350602179315,
+      "single": 0.9386350602179315,
+      "lexical": 0.9309954751131222
+    },
+    "errors": [
+      [
+        "ADV→PART",
+        233
+      ],
+      [
+        "ADJ→NOUN",
+        228
+      ],
+      [
+        "ADV→CCONJ",
+        173
+      ],
+      [
+        "PRON→ADJ",
+        146
+      ],
+      [
+        "NOUN→ADJ",
+        104
+      ],
+      [
+        "ADJ→PRON",
+        70
+      ],
+      [
+        "CCONJ→ADV",
+        39
+      ],
+      [
+        "CCONJ→PART",
+        32
+      ],
+      [
+        "NOUN→VERB",
+        25
+      ],
+      [
+        "DET→PRON",
+        20
+      ]
+    ]
+  }
+}

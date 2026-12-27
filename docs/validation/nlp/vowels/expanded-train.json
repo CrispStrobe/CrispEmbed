@@ -1,0 +1,268 @@
+{
+  "counts": {
+    "uyun-akhbar-al-rida-vol-1.csv": {
+      "words": 76133,
+      "rows": 347,
+      "role": "test"
+    },
+    "uyun-akhbar-al-rida-vol-2.csv": {
+      "words": 76492,
+      "rows": 607,
+      "role": "test"
+    },
+    "nahj-al-balagha.csv": {
+      "words": 75282,
+      "rows": 2237,
+      "excluded": 22,
+      "role": "control"
+    },
+    "sifat-al-shia.csv": {
+      "words": 7370,
+      "rows": 71,
+      "role": "control"
+    },
+    "test.csv": {
+      "words": 1694,
+      "rows": 205,
+      "role": "control"
+    },
+    "tahdhib-vol-5.csv": {
+      "words": 95966,
+      "rows": 1771,
+      "role": "control"
+    },
+    "al-kafi-vol-1-book-3.csv": {
+      "excluded": 185,
+      "words": 2839,
+      "rows": 29,
+      "role": "dev"
+    },
+    "al-kafi.csv": {
+      "excluded": 506,
+      "words": 9504,
+      "rows": 85,
+      "sparse": 6,
+      "role": "train"
+    },
+    "train.csv": {
+      "words": 74026,
+      "rows": 9290,
+      "sparse": 18,
+      "excluded": 192,
+      "role": "train"
+    },
+    "al-kafi-vol-1-book-1.csv": {
+      "excluded": 30,
+      "words": 297,
+      "rows": 6,
+      "role": "train"
+    },
+    "al-kafi-vol-1-book-2.csv": {
+      "excluded": 165,
+      "words": 625,
+      "rows": 11,
+      "role": "train"
+    },
+    "tahdhib-vol-1.csv": {
+      "excluded": 1382,
+      "words": 7043,
+      "rows": 157,
+      "sparse": 2,
+      "role": "train"
+    },
+    "tahdhib-vol-2.csv": {
+      "excluded": 1379,
+      "words": 8299,
+      "rows": 203,
+      "sparse": 16,
+      "role": "train"
+    },
+    "tahdhib-vol-3.csv": {
+      "excluded": 948,
+      "words": 5288,
+      "rows": 93,
+      "sparse": 6,
+      "role": "train"
+    },
+    "tahdhib-vol-4.csv": {
+      "words": 5398,
+      "rows": 93,
+      "excluded": 954,
+      "sparse": 4,
+      "role": "train"
+    }
+  },
+  "source_manifest": "e38618cdbb3d96f97103428851f4d751543253db21e0956e79f589d21c7c6878",
+  "width": 192,
+  "history": [
+    {
+      "epoch": 1,
+      "hits": 8868,
+      "total": 10809,
+      "final_hits": 2180,
+      "final_total": 2700
+    },
+    {
+      "epoch": 2,
+      "hits": 9294,
+      "total": 10809,
+      "final_hits": 2249,
+      "final_total": 2700
+    },
+    {
+      "epoch": 3,
+      "hits": 9426,
+      "total": 10809,
+      "final_hits": 2295,
+      "final_total": 2700
+    },
+    {
+      "epoch": 4,
+      "hits": 9419,
+      "total": 10809,
+      "final_hits": 2302,
+      "final_total": 2700
+    },
+    {
+      "epoch": 5,
+      "hits": 9666,
+      "total": 10809,
+      "final_hits": 2328,
+      "final_total": 2700
+    },
+    {
+      "epoch": 6,
+      "hits": 9562,
+      "total": 10809,
+      "final_hits": 2321,
+      "final_total": 2700
+    },
+    {
+      "epoch": 7,
+      "hits": 9476,
+      "total": 10809,
+      "final_hits": 2308,
+      "final_total": 2700
+    },
+    {
+      "epoch": 8,
+      "hits": 9431,
+      "total": 10809,
+      "final_hits": 2308,
+      "final_total": 2700
+    },
+    {
+      "epoch": 9,
+      "hits": 9662,
+      "total": 10809,
+      "final_hits": 2354,
+      "final_total": 2700
+    },
+    {
+      "epoch": 10,
+      "hits": 9533,
+      "total": 10809,
+      "final_hits": 2317,
+      "final_total": 2700
+    },
+    {
+      "epoch": 11,
+      "hits": 9600,
+      "total": 10809,
+      "final_hits": 2334,
+      "final_total": 2700
+    },
+    {
+      "epoch": 12,
+      "hits": 9586,
+      "total": 10809,
+      "final_hits": 2381,
+      "final_total": 2700
+    },
+    {
+      "epoch": 13,
+      "hits": 9632,
+      "total": 10809,
+      "final_hits": 2359,
+      "final_total": 2700
+    },
+    {
+      "epoch": 14,
+      "hits": 9531,
+      "total": 10809,
+      "final_hits": 2334,
+      "final_total": 2700
+    },
+    {
+      "epoch": 15,
+      "hits": 9618,
+      "total": 10809,
+      "final_hits": 2372,
+      "final_total": 2700
+    },
+    {
+      "epoch": 16,
+      "hits": 9597,
+      "total": 10809,
+      "final_hits": 2378,
+      "final_total": 2700
+    },
+    {
+      "epoch": 17,
+      "hits": 9650,
+      "total": 10809,
+      "final_hits": 2367,
+      "final_total": 2700
+    },
+    {
+      "epoch": 18,
+      "hits": 9642,
+      "total": 10809,
+      "final_hits": 2366,
+      "final_total": 2700
+    },
+    {
+      "epoch": 19,
+      "hits": 9695,
+      "total": 10809,
+      "final_hits": 2366,
+      "final_total": 2700
+    },
+    {
+      "epoch": 20,
+      "hits": 9719,
+      "total": 10809,
+      "final_hits": 2366,
+      "final_total": 2700
+    },
+    {
+      "epoch": 21,
+      "hits": 9701,
+      "total": 10809,
+      "final_hits": 2371,
+      "final_total": 2700
+    },
+    {
+      "epoch": 22,
+      "hits": 9713,
+      "total": 10809,
+      "final_hits": 2379,
+      "final_total": 2700
+    },
+    {
+      "epoch": 23,
+      "hits": 9718,
+      "total": 10809,
+      "final_hits": 2376,
+      "final_total": 2700
+    },
+    {
+      "epoch": 24,
+      "hits": 9750,
+      "total": 10809,
+      "final_hits": 2376,
+      "final_total": 2700
+    }
+  ],
+  "extension": "606006597b59d4b3ae92df75a4bfe6e942b05cf7317b67fc4e4b659f50bf188d"
+}

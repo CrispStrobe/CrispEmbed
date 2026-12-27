@@ -12,6 +12,10 @@ or open the [embedding and math OCR demo](https://huggingface.co/spaces/cstr/Cri
 See [platform support](#platform-and-backend-status) for CPU, CUDA, Metal,
 Vulkan and WebAssembly coverage.
 
+For a small Arabic vowel model, try `crispembed --diacritize crisp-tashkeel --skip-marked-words "قَال محمد"`. The [experimental GGUF](docs/validation/nlp/vowels/README.md) runs offline. Ichkil led on the paired sample.
+
+The [v3 dependency parser](docs/validation/nlp/trees/README.md) now chooses the highest-scoring tree for each predicted root. Hebrew entity detection favors recall.
+
 Try the [CrispNLP sentence explorer](https://crispstrobe.github.io/CrispEmbed/nlp/) for Arabic, Ancient Greek, Hebrew, Persian and Latin. Select a word to inspect its part of speech, segments and grammatical head. The [Crisp Diacritics playground](https://crispstrobe.github.io/crisp-diacritics/) adds Hebrew points, Ancient Greek accents and [Arabic vowels](https://crispstrobe.github.io/crisp-diacritics/arabic.html). Both demos run locally in your browser. [Crisp Diacritics source](https://github.com/CrispStrobe/crisp-diacritics).
 
 ---
@@ -25,6 +29,9 @@ Try the [CrispNLP sentence explorer](https://crispstrobe.github.io/CrispEmbed/nl
 | **Typed decisions** | State + question schemas → choices, integer scores or booleans | [EmbeddingGemma 2 fine-tune](docs/embeddinggemma2-typed-decision.md), complete encoder/head and fitted calibration; opt-in CPU. Python-reference parity checked; independent task accuracy unmeasured |
 | **OCR** | 15+ engines, image → text/LaTeX/notation | Printed pages, scene text, formulas, music scores, document VLMs and 12-language Tesseract-LSTM |
 | **Document AI** | Understand page structure | RT-DETRv2 layout (17 classes), Surya text detection, LiLT layout-aware KIE, hOCR/ALTO/searchable-PDF output; [native Marker-style PDF/image conversion](docs/marker.md) to Markdown/HTML/JSON/chunks (experimental, opt-in, TeleOCR backend); [splitting a scanned stack into documents](docs/doc-split.md) |
+| **[CrispNLP v3](docs/multilingual-corpora.md)** | Arabic, Ancient Greek, Hebrew, Persian, Latin | Enabled on desktop by default · Offline POS, clitic splitting, dependency trees and entities · [continued Arabic training](docs/validation/nlp/followup/README.md) · [GGUF downloads](https://huggingface.co/cstr/CrispNLP-GGUF) · [distilled taggers](docs/validation/nlp/distilled/README.md) · [experimental Greek and Hebrew variants](docs/validation/nlp/refinement/README.md) |
+| **[CrispArabic](docs/arabic-nlp.md)** | Arabic documents | Camel Morph, Ichkil, corpus-trained GGUF tagging, entity labeling and parsing |
+| **[Shared document pipeline](docs/multilingual-corpora.md)** | Latin, Hebrew, Ancient Greek, Persian | Local ggml checkpoints for POS, dependencies and token entities, with script-specific normalization and Latin enclitics |
 | **NER / KIE / LID** | Extract structured info | Zero-shot (GLiNER) + fixed-label (BERT/XLM-R) NER, receipt/form KIE, CLD3/GlotLID language ID |
 | **Diacritics** | Add vowel points, vowel signs or accents to text | Hebrew (modern, Bible and Mishnah), Arabic and Ancient Greek. The letters never change, and each word says how sure the model is; [guide](docs/diacritics.md) |
 | **Word alignment** | Link the words of a sentence to its translation | awesome-align and SimAlign on mBERT / XLM-R; [guide](docs/word-alignment.md). `awesome-align-co`, `philberta-word-alignment`, `ugarit-grc-alignment` |

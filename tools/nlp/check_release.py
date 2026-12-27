@@ -1,0 +1,152 @@
+"""Verify the compact release using pinned bytes and optional CLI and HTTP replay."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess as sp
+import tempfile
+from urllib.request import urlopen
+
+from check_models import SAMPLES, check, http
+
+ROOT = Path(__file__).resolve().parents[2]
+REPORT = ROOT / "docs/validation/nlp/v3"
+REVISION = "87678f0c067aca28ae0e8730777e9a775290ea35"
+URL = f"https://huggingface.co/cstr/CrispNLP-GGUF/resolve/{REVISION}/"
+
+
+def weights():
+    scores = json.loads((REPORT / "scorecard.json").read_text())
+    for lang in SAMPLES:
+        name = f"{lang}_v3_md-q8_0.gguf"
+        panel = scores[lang]["compact"]["panel"][f"compact/{lang}/{name}"]
+        yield lang, f"nlp-{lang}-v3", name, panel["sha256"]
+    yield (
+        "la",
+        "nlp-la-v3-mixed",
+        "la_v3_md-mixed.gguf",
+        (REPORT / "la.mixed.sha256").read_text().split()[0],
+    )
+
+
+def refinements():
+    report = json.loads((REPORT.parent / "refinement/candidates.json").read_text())
+    for lang, suffix, filename, key in (
+        ("grc", "expanded", "grc_v3_expanded-q8_0.gguf", "grc"),
+        ("grc", "expanded-mixed", "grc_v3_expanded-mixed.gguf", "grc-mixed"),
+        ("he", "components", "he_v3_components-q8_0.gguf", "he"),
+    ):
+        yield (
+            lang,
+            f"nlp-{lang}-v3-{suffix}",
+            filename,
+            report[key]["paired"]["sha256"]["candidate"],
+        )
+
+
+def distilled():
+    root = REPORT.parent / "distilled"
+    report = json.loads((root / "distillation.json").read_text())
+    for line in (root / "SHA256SUMS").read_text().splitlines():
+        digest, filename = line.split()
+        lang = filename.split("_")[0]
+        if filename == "la_v3_distilled-mixed.gguf":
+            variant = "distilled-mixed"
+            result = json.loads((root / "la.mixed.json").read_text())
+        elif filename == f"{lang}_v3_distilled-q8_0.gguf":
+            variant = "distilled"
+            run = report[lang]
+            if lang == "la":
+                run = run["continuation"]
+            result = run["evaluation"]
+        else:
+            raise ValueError(f"unknown filename {filename}")
+        measured = result["paired"]["sha256"]["candidate"]
+        if measured != digest:
+            raise ValueError(f"{filename} differs from the measured checkpoint")
+        yield lang, f"nlp-{lang}-v3-{variant}", filename, digest
+
+
+def continued():
+    root = REPORT.parent / "followup"
+    report = json.loads((root / "followup.json").read_text())
+    for line in (root / "SHA256SUMS").read_text().splitlines():
+        digest, filename = line.split()
+        lang = filename.split("_")[0]
+        if filename != f"{lang}_v3_continued-q8_0.gguf":
+            raise ValueError(f"unknown filename {filename}")
+        pair = report[f"{lang}_refined"]["evaluation"]["paired"]
+        if (
+            pair["sha256"]["candidate"] != digest
+            or pair["sentence_percentile_95"][0] <= 0
+        ):
+            raise ValueError(f"{filename} did not pass the comparison")
+        yield lang, f"nlp-{lang}-v3-continued", filename, digest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("standalone", type=Path)
+    family = parser.add_mutually_exclusive_group()
+    family.add_argument("--refined", action="store_true")
+    family.add_argument("--continued", action="store_true")
+    family.add_argument("--distilled", action="store_true")
+    parser.add_argument(
+        "--full", type=Path, help="Directory with crispembed and crispembed-server"
+    )
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("checks require Python assertions")
+    os.environ.pop("CRISPEMBED_ARABIC_NLP", None)
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
+        url = URL
+        selection = weights()
+        if args.continued:
+            selection = continued()
+            url = (
+                URL.replace(REVISION, "534282385c96b41eda3925255e86c92f7f6634fc")
+                + "followup/"
+            )
+        elif args.distilled:
+            selection = distilled()
+            url = (
+                URL.replace(REVISION, "934d40a24a42e39d5a577bf756dae58f9e01f211")
+                + "distilled/"
+            )
+        elif args.refined:
+            selection = refinements()
+            url = (
+                URL.replace(REVISION, "b077e72a6a20e0814ed8a4982213e0e1cd4d6127")
+                + "refinement/"
+            )
+        for lang, alias, filename, digest in selection:
+            model = Path(tmp) / filename
+            with urlopen(url + filename, timeout=90) as response:
+                data = response.read(32 * 1024 * 1024)
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError(f"{filename} differs from the measured file")
+            model.write_bytes(data)
+            text = SAMPLES[lang]
+            doc = json.loads(
+                sp.check_output(
+                    [args.standalone, "--language", lang, "--model", model, text],
+                    timeout=30,
+                )
+            )
+            check(doc, text)
+            if args.full:
+                for flags in ([], ["--offline"]):
+                    result = sp.check_output(
+                        [args.full / "crispembed", *flags, "--nlp", lang, alias, text],
+                        timeout=150,
+                    )
+                    assert json.loads(result) == doc
+                http(args.full / "crispembed-server", lang, alias, doc)
+            print(alias, digest, "passed", flush=True)
+
+
+if __name__ == "__main__":
+    main()

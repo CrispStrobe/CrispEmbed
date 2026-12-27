@@ -1,0 +1,166 @@
+{
+  "he": {
+    "source": "iahlt-knesset",
+    "sha256": "9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a",
+    "dev": [
+      {
+        "threshold": null,
+        "gold": 167,
+        "predicted": 65,
+        "hits": 51,
+        "tokens": 4326,
+        "f1": 0.4396551724137931
+      },
+      {
+        "threshold": -0.5,
+        "gold": 167,
+        "predicted": 73,
+        "hits": 56,
+        "tokens": 4326,
+        "f1": 0.4666666666666667
+      },
+      {
+        "threshold": 0.5,
+        "gold": 167,
+        "predicted": 57,
+        "hits": 46,
+        "tokens": 4326,
+        "f1": 0.4107142857142857
+      },
+      {
+        "threshold": -1,
+        "gold": 167,
+        "predicted": 83,
+        "hits": 59,
+        "tokens": 4326,
+        "f1": 0.472
+      },
+      {
+        "threshold": 1,
+        "gold": 167,
+        "predicted": 52,
+        "hits": 44,
+        "tokens": 4326,
+        "f1": 0.4018264840182648
+      },
+      {
+        "threshold": -2,
+        "gold": 167,
+        "predicted": 117,
+        "hits": 71,
+        "tokens": 4326,
+        "f1": 0.5
+      },
+      {
+        "threshold": 2,
+        "gold": 167,
+        "predicted": 32,
+        "hits": 28,
+        "tokens": 4326,
+        "f1": 0.2814070351758794
+      },
+      {
+        "threshold": -3,
+        "gold": 167,
+        "predicted": 176,
+        "hits": 75,
+        "tokens": 4326,
+        "f1": 0.43731778425655976
+      },
+      {
+        "threshold": 3,
+        "gold": 167,
+        "predicted": 17,
+        "hits": 16,
+        "tokens": 4326,
+        "f1": 0.17391304347826086
+      }
+    ],
+    "threshold": -2,
+    "data": "2042522bfadfcb5fac2bf10f9cb5bd2e0acbb94181152454bec722b2cdbd63f6",
+    "sentences": 131,
+    "fixed": 152,
+    "broken": 43,
+    "changed": 284,
+    "uas_tokens": 1848,
+    "las_tokens": 1848,
+    "greedy_uas": 1106,
+    "greedy_las": 934,
+    "tree_uas": 1215,
+    "tree_las": 1031,
+    "default": {
+      "gold": 84,
+      "predicted": 32,
+      "hits": 27,
+      "tokens": 1919,
+      "f1": 0.46551724137931033
+    },
+    "calibrated": {
+      "gold": 84,
+      "predicted": 64,
+      "hits": 40,
+      "tokens": 1919,
+      "f1": 0.5405405405405406
+    }
+  },
+  "ar": {
+    "source": "padt",
+    "sha256": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+    "data": "490276a4a3b3ad842c950420e55037fa20e009cec893cc2e5ef2e61eea5e9c29",
+    "sentences": 680,
+    "fixed": 4920,
+    "broken": 1089,
+    "changed": 9168,
+    "uas_tokens": 23537,
+    "las_tokens": 23537,
+    "greedy_uas": 9287,
+    "greedy_las": 6519,
+    "tree_uas": 13118,
+    "tree_las": 9239
+  },
+  "fa": {
+    "source": "perdt",
+    "sha256": "b0cdc57464ef69c17ee785f33f1dbd54d79764243121352f9e8f2f2033afaec4",
+    "data": "406c4bb0f9efde84728aab5a0c52c51e474520463149d53ec8581e1804bfbd96",
+    "sentences": 1455,
+    "fixed": 3262,
+    "broken": 650,
+    "changed": 4873,
+    "uas_tokens": 23797,
+    "las_tokens": 23797,
+    "greedy_uas": 14326,
+    "greedy_las": 12684,
+    "tree_uas": 16938,
+    "tree_las": 15112
+  },
+  "grc": {
+    "source": "perseus",
+    "sha256": "fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1",
+    "data": "ff24c324916552d8a9ade6999a6da52fcf2de94a0e09794ffb810a50d817e6ad",
+    "sentences": 1306,
+    "fixed": 2401,
+    "broken": 547,
+    "changed": 4111,
+    "uas_tokens": 20959,
+    "las_tokens": 20959,
+    "greedy_uas": 10392,
+    "greedy_las": 8585,
+    "tree_uas": 12246,
+    "tree_las": 10254
+  },
+  "la": {
+    "source": "ittb",
+    "sha256": "6b52435c6663f52f38a70dbf51c921a7bac047ce29ae98a7abc1aa41cdcb63de",
+    "data": "649cc5bead60fa0554bcb05e47bcbb737ff17a00da59742a6fa0c43d89a66ba9",
+    "sentences": 2101,
+    "fixed": 4158,
+    "broken": 869,
+    "changed": 6700,
+    "uas_tokens": 29839,
+    "las_tokens": 29839,
+    "greedy_uas": 15760,
+    "greedy_las": 13817,
+    "tree_uas": 19049,
+    "tree_las": 16794
+  }
+}

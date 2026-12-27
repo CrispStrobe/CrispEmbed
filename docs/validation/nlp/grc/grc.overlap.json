@@ -1,0 +1,23 @@
+{
+  "sentences": {
+    "train": 9488,
+    "dev": 1185,
+    "test": 1206,
+    "external": 1306
+  },
+  "unique": {
+    "train": 9488,
+    "dev": 1185,
+    "test": 1206,
+    "external": 1305
+  },
+  "shared_unique": {
+    "train-dev": 0,
+    "train-test": 0,
+    "train-external": 0,
+    "dev-test": 0,
+    "dev-external": 0,
+    "test-external": 0
+  },
+  "external_seen_in_fit": 0
+}
