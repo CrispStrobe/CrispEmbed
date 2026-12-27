@@ -1,0 +1,57 @@
+{
+  "language": "he",
+  "input_sha256": "a38ccb268b9ecf868a013055e89884e8cc717f92ef6b4b4fe7b15b36f4e5fd87",
+  "gold_he": {
+    "repository": "IAHLT/UD_Hebrew-IAHLTKnesset",
+    "revision": "604cb05eacc95e2fc83a5b7b888815f22953b829",
+    "credit": "Israeli Association of Human Language Technologies (IAHLT) and the Hebrew-IAHLTKnesset contributors",
+    "license": "CC-BY-4.0",
+    "inputs_sha256": {
+      "he_iahltknesset-ne-ud-test.conllu": "cf8fec44597070e54d41c5c00b5fb4eb0778d1eaee9ba7f97c06d2cfec11577d",
+      "he_iahltknesset-ne-ud-dev.conllu": "f07b403c446f98f229246147fa79255f9f7e66aa3ae8e927e98c4d749104910b",
+      "he_iahltknesset-ne-ud-train.conllu": "bf081634dbefb2eca1cb4ed5e576f8274de923ffaa07b8e15aae33545bfb4f40"
+    },
+    "used_test_as_exclusion": true
+  },
+  "external_exclusions": [
+    {
+      "path": "iahlt-knesset.jsonl",
+      "sha256": "2042522bfadfcb5fac2bf10f9cb5bd2e0acbb94181152454bec722b2cdbd63f6"
+    }
+  ],
+  "stanza_version": "1.11.0",
+  "processors": {
+    "tokenize": "combined_nocharlm",
+    "mwt": "combined",
+    "pos": "iahltknesset_nocharlm",
+    "lemma": "combined_nocharlm",
+    "depparse": "combined_nocharlm"
+  },
+  "counts": {
+    "test": {
+      "input": 588,
+      "silver": 588,
+      "surfaces": 14016,
+      "split_surfaces": 4481
+    },
+    "dev": {
+      "input": 790,
+      "external_overlap": 2,
+      "gold": 266,
+      "surfaces": 18494,
+      "split_surfaces": 6476,
+      "silver": 522
+    },
+    "train": {
+      "input": 4564,
+      "duplicate": 3,
+      "external_overlap": 4,
+      "gold": 989,
+      "surfaces": 129664,
+      "split_surfaces": 52800,
+      "component_labels": 188277,
+      "silver": 3568
+    }
+  },
+  "output_sha256": "4fd0b4129722b873182db979cd1e339eb2852c2ae2e57f0498c6b024d564b33e"
+}

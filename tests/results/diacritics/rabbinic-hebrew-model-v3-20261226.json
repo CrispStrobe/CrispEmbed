@@ -1,5 +1,5 @@
 {
-  "what": "DIA-06: a third version of rabbinic-hebrew-points, also trained on editions of Metsudah Publications and more prose of Project Ben-Yehuda. Not published.",
+  "what": "DIA-06: a third version of rabbinic-hebrew-points, also trained on editions of Metsudah Publications and more prose of Project Ben-Yehuda. Published on 27 December 2026 as cstr/rabbinic-hebrew-points-GGUF, commit 97ed83be54c3f01ae33c7033c04687f899fcc6aa.",
   "q8_0_sha256": "924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5",
   "training": {
     "minutes": 1000000000.0,

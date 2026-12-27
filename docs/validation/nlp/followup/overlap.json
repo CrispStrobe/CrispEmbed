@@ -1,0 +1,21 @@
+{
+  "sentences": 680,
+  "too_short": 31,
+  "shared_five_gram": 13,
+  "retained": 636,
+  "paired": {
+    "scored_sentences": 636,
+    "tokens": 22889,
+    "fixed": 290,
+    "broken": 102,
+    "baseline_correct": 21498,
+    "candidate_correct": 21686,
+    "delta_points": 0.8213552361396304,
+    "seed": 261226,
+    "draws": 10000,
+    "sentence_percentile_95": [
+      0.64177771336046,
+      1.0011912803810028
+    ]
+  }
+}

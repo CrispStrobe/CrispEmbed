@@ -1,0 +1,482 @@
+{
+  "he_v2_lg-f16.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1589,
+      "uas_n": 1848,
+      "uas_hits": 1017,
+      "las_n": 1848,
+      "las_hits": 850,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 35,
+      "correct_entities": 30,
+      "pos": 0.8617136659436009,
+      "uas": 0.5503246753246753,
+      "las": 0.45995670995670995,
+      "ner_f1": 0.5042016806722689
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1589,
+        "uas_n": 1848,
+        "uas_hits": 1017,
+        "las_n": 1848,
+        "las_hits": 850,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 35,
+        "correct_entities": 30,
+        "pos": 0.8617136659436009,
+        "uas": 0.5503246753246753,
+        "las": 0.45995670995670995,
+        "ner_f1": 0.5042016806722689
+      }
+    }
+  },
+  "he_v2_lg-f32.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1589,
+      "uas_n": 1848,
+      "uas_hits": 1017,
+      "las_n": 1848,
+      "las_hits": 850,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 35,
+      "correct_entities": 30,
+      "pos": 0.8617136659436009,
+      "uas": 0.5503246753246753,
+      "las": 0.45995670995670995,
+      "ner_f1": 0.5042016806722689
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1589,
+        "uas_n": 1848,
+        "uas_hits": 1017,
+        "las_n": 1848,
+        "las_hits": 850,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 35,
+        "correct_entities": 30,
+        "pos": 0.8617136659436009,
+        "uas": 0.5503246753246753,
+        "las": 0.45995670995670995,
+        "ner_f1": 0.5042016806722689
+      }
+    }
+  },
+  "he_v2_lg-q4_0.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1588,
+      "uas_n": 1848,
+      "uas_hits": 1015,
+      "las_n": 1848,
+      "las_hits": 853,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 34,
+      "correct_entities": 30,
+      "pos": 0.8611713665943601,
+      "uas": 0.5492424242424242,
+      "las": 0.4615800865800866,
+      "ner_f1": 0.5084745762711864
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1588,
+        "uas_n": 1848,
+        "uas_hits": 1015,
+        "las_n": 1848,
+        "las_hits": 853,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 34,
+        "correct_entities": 30,
+        "pos": 0.8611713665943601,
+        "uas": 0.5492424242424242,
+        "las": 0.4615800865800866,
+        "ner_f1": 0.5084745762711864
+      }
+    }
+  },
+  "he_v2_lg-q8_0.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1591,
+      "uas_n": 1848,
+      "uas_hits": 1011,
+      "las_n": 1848,
+      "las_hits": 847,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 35,
+      "correct_entities": 30,
+      "pos": 0.8627982646420824,
+      "uas": 0.547077922077922,
+      "las": 0.4583333333333333,
+      "ner_f1": 0.5042016806722689
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1591,
+        "uas_n": 1848,
+        "uas_hits": 1011,
+        "las_n": 1848,
+        "las_hits": 847,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 35,
+        "correct_entities": 30,
+        "pos": 0.8627982646420824,
+        "uas": 0.547077922077922,
+        "las": 0.4583333333333333,
+        "ner_f1": 0.5042016806722689
+      }
+    }
+  },
+  "he_v2_md-f16.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1613,
+      "uas_n": 1848,
+      "uas_hits": 1109,
+      "las_n": 1848,
+      "las_hits": 935,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 32,
+      "correct_entities": 27,
+      "pos": 0.8747288503253796,
+      "uas": 0.6001082251082251,
+      "las": 0.5059523809523809,
+      "ner_f1": 0.46551724137931033
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1613,
+        "uas_n": 1848,
+        "uas_hits": 1109,
+        "las_n": 1848,
+        "las_hits": 935,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 32,
+        "correct_entities": 27,
+        "pos": 0.8747288503253796,
+        "uas": 0.6001082251082251,
+        "las": 0.5059523809523809,
+        "ner_f1": 0.46551724137931033
+      }
+    }
+  },
+  "he_v2_md-f32.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1613,
+      "uas_n": 1848,
+      "uas_hits": 1109,
+      "las_n": 1848,
+      "las_hits": 935,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 32,
+      "correct_entities": 27,
+      "pos": 0.8747288503253796,
+      "uas": 0.6001082251082251,
+      "las": 0.5059523809523809,
+      "ner_f1": 0.46551724137931033
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1613,
+        "uas_n": 1848,
+        "uas_hits": 1109,
+        "las_n": 1848,
+        "las_hits": 935,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 32,
+        "correct_entities": 27,
+        "pos": 0.8747288503253796,
+        "uas": 0.6001082251082251,
+        "las": 0.5059523809523809,
+        "ner_f1": 0.46551724137931033
+      }
+    }
+  },
+  "he_v2_md-q4_0.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1619,
+      "uas_n": 1848,
+      "uas_hits": 1102,
+      "las_n": 1848,
+      "las_hits": 927,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 36,
+      "correct_entities": 30,
+      "pos": 0.8779826464208242,
+      "uas": 0.5963203463203464,
+      "las": 0.5016233766233766,
+      "ner_f1": 0.5
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1619,
+        "uas_n": 1848,
+        "uas_hits": 1102,
+        "las_n": 1848,
+        "las_hits": 927,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 36,
+        "correct_entities": 30,
+        "pos": 0.8779826464208242,
+        "uas": 0.5963203463203464,
+        "las": 0.5016233766233766,
+        "ner_f1": 0.5
+      }
+    }
+  },
+  "he_v2_md-q8_0.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1612,
+      "uas_n": 1848,
+      "uas_hits": 1106,
+      "las_n": 1848,
+      "las_hits": 934,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 32,
+      "correct_entities": 27,
+      "pos": 0.8741865509761388,
+      "uas": 0.5984848484848485,
+      "las": 0.5054112554112554,
+      "ner_f1": 0.46551724137931033
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1612,
+        "uas_n": 1848,
+        "uas_hits": 1106,
+        "las_n": 1848,
+        "las_hits": 934,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 32,
+        "correct_entities": 27,
+        "pos": 0.8741865509761388,
+        "uas": 0.5984848484848485,
+        "las": 0.5054112554112554,
+        "ner_f1": 0.46551724137931033
+      }
+    }
+  },
+  "he_v2_sm-f16.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1384,
+      "uas_n": 1848,
+      "uas_hits": 909,
+      "las_n": 1848,
+      "las_hits": 600,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 22,
+      "correct_entities": 14,
+      "pos": 0.7505422993492408,
+      "uas": 0.49188311688311687,
+      "las": 0.3246753246753247,
+      "ner_f1": 0.2641509433962264
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1384,
+        "uas_n": 1848,
+        "uas_hits": 909,
+        "las_n": 1848,
+        "las_hits": 600,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 22,
+        "correct_entities": 14,
+        "pos": 0.7505422993492408,
+        "uas": 0.49188311688311687,
+        "las": 0.3246753246753247,
+        "ner_f1": 0.2641509433962264
+      }
+    }
+  },
+  "he_v2_sm-f32.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1384,
+      "uas_n": 1848,
+      "uas_hits": 909,
+      "las_n": 1848,
+      "las_hits": 600,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 22,
+      "correct_entities": 14,
+      "pos": 0.7505422993492408,
+      "uas": 0.49188311688311687,
+      "las": 0.3246753246753247,
+      "ner_f1": 0.2641509433962264
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1384,
+        "uas_n": 1848,
+        "uas_hits": 909,
+        "las_n": 1848,
+        "las_hits": 600,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 22,
+        "correct_entities": 14,
+        "pos": 0.7505422993492408,
+        "uas": 0.49188311688311687,
+        "las": 0.3246753246753247,
+        "ner_f1": 0.2641509433962264
+      }
+    }
+  },
+  "he_v2_sm-q4_0.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1384,
+      "uas_n": 1848,
+      "uas_hits": 898,
+      "las_n": 1848,
+      "las_hits": 587,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 24,
+      "correct_entities": 15,
+      "pos": 0.7505422993492408,
+      "uas": 0.48593073593073594,
+      "las": 0.31764069264069267,
+      "ner_f1": 0.2777777777777778
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1384,
+        "uas_n": 1848,
+        "uas_hits": 898,
+        "las_n": 1848,
+        "las_hits": 587,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 24,
+        "correct_entities": 15,
+        "pos": 0.7505422993492408,
+        "uas": 0.48593073593073594,
+        "las": 0.31764069264069267,
+        "ner_f1": 0.2777777777777778
+      }
+    }
+  },
+  "he_v2_sm-q8_0.gguf": {
+    "total": {
+      "sentences": 131,
+      "tokens": 1952,
+      "pos_n": 1844,
+      "pos_hits": 1386,
+      "uas_n": 1848,
+      "uas_hits": 907,
+      "las_n": 1848,
+      "las_hits": 597,
+      "ner_n": 1919,
+      "gold_entities": 84,
+      "predicted_entities": 22,
+      "correct_entities": 14,
+      "pos": 0.7516268980477223,
+      "uas": 0.4908008658008658,
+      "las": 0.32305194805194803,
+      "ner_f1": 0.2641509433962264
+    },
+    "domains": {
+      "iahlt-knesset": {
+        "sentences": 131,
+        "tokens": 1952,
+        "pos_n": 1844,
+        "pos_hits": 1386,
+        "uas_n": 1848,
+        "uas_hits": 907,
+        "las_n": 1848,
+        "las_hits": 597,
+        "ner_n": 1919,
+        "gold_entities": 84,
+        "predicted_entities": 22,
+        "correct_entities": 14,
+        "pos": 0.7516268980477223,
+        "uas": 0.4908008658008658,
+        "las": 0.32305194805194803,
+        "ner_f1": 0.2641509433962264
+      }
+    }
+  }
+}

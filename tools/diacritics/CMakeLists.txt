@@ -59,3 +59,15 @@ if(MSVC)
     target_compile_options(test-diacritizer PRIVATE /utf-8)
 endif()
 add_test(NAME diacritizer COMMAND test-diacritizer)
+
+# Run the same offline restore path inside a dedicated browser worker.
+if(EMSCRIPTEN AND CRISPEMBED_DIACRITIZER_STATIC)
+    add_executable(diacritizer-wasm wasm.cpp)
+    target_link_libraries(diacritizer-wasm PRIVATE crispembed-diacritizer)
+    set_target_properties(diacritizer-wasm PROPERTIES OUTPUT_NAME vowel SUFFIX ".mjs")
+    target_link_options(diacritizer-wasm PRIVATE
+        -O1 --no-entry -fexceptions -sGROWABLE_ARRAYBUFFERS=0 -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=worker
+        -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=67108864 -sSTACK_SIZE=4194304 -sDYNAMIC_EXECUTION=0
+        -sEXPORTED_FUNCTIONS=_vowel_open,_vowel_restore,_vowel_close
+        -sEXPORTED_RUNTIME_METHODS=FS,ccall)
+endif()

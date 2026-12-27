@@ -1,0 +1,247 @@
+{
+  "he": {
+    "paired": {
+      "scored_sentences": 131,
+      "tokens": 1844,
+      "fixed": 28,
+      "broken": 16,
+      "baseline_correct": 1671,
+      "candidate_correct": 1683,
+      "delta_points": 0.6507592190889371,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -0.05058168942842691,
+        1.3326232843252435
+      ],
+      "language": "he",
+      "sha256": {
+        "data": "2042522bfadfcb5fac2bf10f9cb5bd2e0acbb94181152454bec722b2cdbd63f6",
+        "baseline": "2b4762f494addf495e0811684166f119d2d0f4504a9de3ea3be0af8d7637153d",
+        "candidate": "cfe18de674282c349ec758fe1318f8507895106c4b077c23e524e19ff7cfc8ac"
+      }
+    },
+    "pos": 0.9126898047722343,
+    "span_pos": {
+      "precision": 0.8982324584895555,
+      "recall": 0.9074675324675324,
+      "f1": 0.9028263795423956,
+      "correct": 1677,
+      "predicted": 1867,
+      "gold": 1848,
+      "masked_predictions": 104,
+      "sentence_coverage": 1.0,
+      "token_coverage": 0.9467213114754098,
+      "skipped_sentences": 0
+    },
+    "pretokenized": {
+      "accuracy": 0.9107142857142857,
+      "correct": 1683,
+      "tokens": 1848,
+      "nonpunct_accuracy": 0.8956356736242884,
+      "nonpunct_correct": 1416,
+      "nonpunct_tokens": 1581,
+      "nonpunct_coverage": 0.9382789317507418,
+      "coverage": 0.9467213114754098
+    },
+    "panel": {
+      "refined/he/he-f32.gguf": {
+        "min_cos": 0.9999999999999942,
+        "max_abs": 3.863574217888299e-06,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "sha256": "2b4e35b4815684ee29a120b9bf35d2e0f10d22296c6a7a48d05b85d959ac66ed",
+        "bytes": 23054944
+      },
+      "refined/he/he-q8.gguf": {
+        "min_cos": 0.9999962299024407,
+        "max_abs": 0.07477954873046855,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "sha256": "cfe18de674282c349ec758fe1318f8507895106c4b077c23e524e19ff7cfc8ac",
+        "bytes": 9336480
+      }
+    },
+    "q8": "refined/he/he-q8.gguf"
+  },
+  "grc": {
+    "paired": {
+      "scored_sentences": 1306,
+      "tokens": 20924,
+      "fixed": 1083,
+      "broken": 612,
+      "baseline_correct": 17838,
+      "candidate_correct": 18309,
+      "delta_points": 2.251003632192697,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        1.7912538430711282,
+        2.695765006094513
+      ],
+      "language": "grc",
+      "sha256": {
+        "data": "ff24c324916552d8a9ade6999a6da52fcf2de94a0e09794ffb810a50d817e6ad",
+        "baseline": "db4ed959f12ca22289a5bfe1a7404a2b47ddb38e39f76b8fbb33df490f07094f",
+        "candidate": "fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1"
+      }
+    },
+    "pos": 0.8750238960045881,
+    "span_pos": {
+      "precision": 0.8741475511469312,
+      "recall": 0.8745646261749129,
+      "f1": 0.8743560389238695,
+      "correct": 18330,
+      "predicted": 20969,
+      "gold": 20959,
+      "masked_predictions": 0,
+      "sentence_coverage": 1.0,
+      "token_coverage": 1.0,
+      "skipped_sentences": 0
+    },
+    "pretokenized": {
+      "accuracy": 0.8749940359749988,
+      "correct": 18339,
+      "tokens": 20959,
+      "nonpunct_accuracy": 0.8591859777407388,
+      "nonpunct_correct": 15980,
+      "nonpunct_tokens": 18599,
+      "nonpunct_coverage": 1.0,
+      "coverage": 1.0
+    },
+    "panel": {
+      "grc-f32.gguf": {
+        "min_cos": 0.9999999999999735,
+        "max_abs": 1.9040087892108204e-05,
+        "exact_tokens": 143,
+        "total_tokens": 143,
+        "sentences": 16,
+        "sha256": "eb6abd34e6e89ca695270625240471ddbe38eb186b7335f9f8ff5341f8da463e",
+        "bytes": 23649664
+      },
+      "grc-q8.gguf": {
+        "min_cos": 0.9999867393234049,
+        "max_abs": 0.26992417832030924,
+        "exact_tokens": 142,
+        "total_tokens": 143,
+        "sentences": 16,
+        "sha256": "fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1",
+        "bytes": 6737024
+      }
+    },
+    "q8": "grc-q8.gguf"
+  },
+  "grc-mixed": {
+    "paired": {
+      "scored_sentences": 1306,
+      "tokens": 20924,
+      "fixed": 1081,
+      "broken": 615,
+      "baseline_correct": 17838,
+      "candidate_correct": 18304,
+      "delta_points": 2.2271076276046644,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        1.768942400489791,
+        2.6739572541040535
+      ],
+      "language": "grc",
+      "sha256": {
+        "data": "ff24c324916552d8a9ade6999a6da52fcf2de94a0e09794ffb810a50d817e6ad",
+        "baseline": "db4ed959f12ca22289a5bfe1a7404a2b47ddb38e39f76b8fbb33df490f07094f",
+        "candidate": "bf137b1527d87b569ed94809553b3fdb2a78d13ae24447a2b88c3e426b14dbc2"
+      }
+    },
+    "pos": 0.8747849359587077,
+    "span_pos": {
+      "precision": 0.8739091039153035,
+      "recall": 0.8743260651748652,
+      "f1": 0.8741175348215989,
+      "correct": 18325,
+      "predicted": 20969,
+      "gold": 20959,
+      "masked_predictions": 0,
+      "sentence_coverage": 1.0,
+      "token_coverage": 1.0,
+      "skipped_sentences": 0
+    },
+    "panel": {
+      "min_cos": 0.9999924447499393,
+      "max_abs": 0.25598143466796586,
+      "exact_tokens": 143,
+      "total_tokens": 143,
+      "sentences": 16
+    },
+    "bytes": 6800992,
+    "sweep": {
+      "character": {
+        "min_cos": 0.9999924447499393,
+        "max_abs": 0.25598143466796586,
+        "exact_tokens": 143,
+        "total_tokens": 143,
+        "sentences": 16,
+        "f16": [
+          "pos.chars.*",
+          "pos.char.*",
+          "pos.trans.*",
+          "arc.weight"
+        ],
+        "bytes": 6800992
+      },
+      "sentence": {
+        "min_cos": 0.9999914882508509,
+        "max_abs": 0.2364539739746121,
+        "exact_tokens": 142,
+        "total_tokens": 143,
+        "sentences": 16,
+        "f16": [
+          "pos.l*",
+          "pos.highway*",
+          "pos.gate*",
+          "arc.weight"
+        ],
+        "bytes": 7627904
+      },
+      "projection": {
+        "min_cos": 0.9999928171483905,
+        "max_abs": 0.15488619926757963,
+        "exact_tokens": 142,
+        "total_tokens": 143,
+        "sentences": 16,
+        "f16": [
+          "pos.upos*",
+          "arc.weight"
+        ],
+        "bytes": 6803008
+      },
+      "lexical": {
+        "min_cos": 0.9999889462819816,
+        "max_abs": 0.2512092469726568,
+        "exact_tokens": 142,
+        "total_tokens": 143,
+        "sentences": 16,
+        "f16": [
+          "pos.word.*",
+          "arc.weight"
+        ],
+        "bytes": 8130016
+      },
+      "recurrent": {
+        "min_cos": 0.9999917459605772,
+        "max_abs": 0.25632478740234177,
+        "exact_tokens": 143,
+        "total_tokens": 143,
+        "sentences": 16,
+        "f16": [
+          "pos.l*",
+          "pos.chars.*",
+          "arc.weight"
+        ],
+        "bytes": 7458944
+      }
+    }
+  }
+}

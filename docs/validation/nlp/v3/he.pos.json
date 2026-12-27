@@ -1,0 +1,67 @@
+{
+  "language": "he",
+  "source": "a032921f93186ce7bc2ab9e8240320121c45a39c49bb8ea9ca103fcf0ee9dc5e",
+  "seed": 261226,
+  "dev": [
+    {
+      "epoch": 1,
+      "correct": 14313,
+      "total": 18494
+    },
+    {
+      "epoch": 2,
+      "correct": 15119,
+      "total": 18494
+    },
+    {
+      "epoch": 3,
+      "correct": 15801,
+      "total": 18494
+    },
+    {
+      "epoch": 4,
+      "correct": 15944,
+      "total": 18494
+    },
+    {
+      "epoch": 5,
+      "correct": 16156,
+      "total": 18494
+    },
+    {
+      "epoch": 6,
+      "correct": 16244,
+      "total": 18494
+    },
+    {
+      "epoch": 7,
+      "correct": 16310,
+      "total": 18494
+    },
+    {
+      "epoch": 8,
+      "correct": 16414,
+      "total": 18494
+    },
+    {
+      "epoch": 9,
+      "correct": 16407,
+      "total": 18494
+    },
+    {
+      "epoch": 10,
+      "correct": 16444,
+      "total": 18494
+    },
+    {
+      "epoch": 11,
+      "correct": 16478,
+      "total": 18494
+    },
+    {
+      "epoch": 12,
+      "correct": 16483,
+      "total": 18494
+    }
+  ]
+}

@@ -95,6 +95,81 @@ c++ -std=c++17 -Iggml/include -Isrc tests/test_nuqta_ocr_profile.cpp \
 ./check-nuqta "$MODELS/nuqta-ocr-0.8b-Q4_K_M.gguf" "$MODELS/nuqta-ocr-0.8b-mmproj-f16.gguf"
 ```
 
+## Full dependency trees and Hebrew entity detection — 27 December 2026
+
+The [five-language v3 audit](docs/validation/nlp/trees/README.md) found 11,695 additional correct dependency heads on 99,980 scored positions. Hebrew token entity F1 rose from 46.55% to 54.05%, with precision falling from 84.38% to 62.50%. Set `CRISPEMBED_NLP_LEGACY_DECODE=1` for the previous decisions. The GGUF files and POS scores are unchanged.
+
+## Arabic vowels and five-language POS evaluation — 27 December 2026
+
+Added an optional [classical Arabic vowel model](docs/validation/nlp/vowels/README.md) and a browser target for the same C++ graph. Kept the original five POS defaults after [testing neighbour prediction](docs/validation/nlp/context/README.md).
+
+## Arabic and Persian continuation — 27 December 2026
+
+Added `nlp-ar-v3-continued` with a separate hash and filename. The [paired comparison](docs/validation/nlp/followup/README.md) includes Persian and a matched Arabic hard-label control. Both desktop clients use the new Arabic file by default.
+
+## Document analysis enabled on desktop — 27 December 2026
+
+Fresh desktop CMake builds include [CrispNLP](docs/multilingual-corpora.md) for all five languages. Remove the old activation flag from launch scripts. Set `CRISPEMBED_ARABIC_NLP=0` to disable analysis or configure CMake with `-DCRISPEMBED_ARABIC_NLP=OFF` to omit the pipeline. Existing model names still refer to the same files.
+
+## Distilled sentence taggers — 26 December 2026
+
+Expanded the Arabic input to 1,101,297 training surfaces. Added a teacher distribution and hidden activation objective to the compact POS trainer. Registered experimental Q8 models for Arabic, Persian, Hebrew and Latin and a mixed Latin file. The [experiment report](docs/validation/nlp/distilled/README.md) includes the Greek regression and the Arabic phrase overlap check.
+
+## Experimental Greek and Hebrew POS variants — 26 December 2026
+
+Added three separately named GGUFs with pinned downloads. Expanded Ancient Greek training to 505,609 words and supplied Hebrew component labels to the sentence tagger. The [comparison](docs/validation/nlp/refinement/README.md) includes paired sentence intervals, rejected experiments and a Greek mixed precision check. Existing model names still load the original weights.
+
+## Experimental multilingual sentence POS models — 26 December 2026
+
+Added character and bidirectional sentence LSTMs, clitic splitting and surface projection to the optional C++ ggml pipeline. Trained five compact POS checkpoints from scratch and compared them with five local conversions. The [validation report](docs/validation/nlp/v3/README.md) records the source receipts, precision comparisons and held-out results. Latin clears 95% for compact POS. The other four compact models remain below target. The [GitHub prerelease](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-compact) and [Hugging Face snapshot](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35) contain five Q8 models and one mixed Latin model. Added six opt-in registry aliases and retained the previous defaults.
+
+## Shared document models — 26 December 2026
+
+Extended the optional C++ and ggml pipeline to [five languages](docs/multilingual-corpora.md). Added a language-selecting C initializer, Python, Rust and Dart entry points, `--nlp LANG MODEL` and `/nlp/analyze`. Preserved the Arabic API. Fit three widths each for Latin, Ancient Greek, Hebrew and Persian. The [evaluation receipts](docs/validation/nlp/README.md) include fine-grained comparisons with F32 and scores on human-annotated treebanks.
+
+## CrispArabic v2 — 26 December 2026
+
+Added a sparse ggml encoder, a contextual projection and learned relative distances for dependency scoring. Trained three widths on [Arabic corpora](docs/arabic-training.md). Checked native outputs against PyTorch and measured [held-out scores](PERFORMANCE.md). The [model registry](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) adds 12 versioned files and retains the original v1 pins. No change to the public C ABI.
+
+On a hosted Linux CPU, all twelve v2 registry names passed a fresh download, SHA-256 verification and offline replay. The server accepted a valid request and rejected invalid input. A v1 F32 file still loaded. An initial incremental build reused a CLI object compiled with the previous C++ options layout and rejected the default language. Recompiling the callers and library together resolved it. Rebuild consumers of the C++ headers when updating. All 188 word-alignment checks passed.
+
+The [shared pipeline](docs/multilingual-corpora.md) adds Latin lookup and enclitics, Ancient Greek and Hebrew sentence boundaries, Persian lookup, and a local Knesset Hebrew pilot with a distinct model language. The Hebrew checkpoints are experimental and have no public alias.
+
+## CrispArabic experimental pipeline — 26 December 2026
+
+The [native pipeline](docs/arabic-nlp.md) combines surface-preserving tokenization,
+optional Camel Morph MSA, Ichkil and contextual ggml heads. The full build also
+supports existing embedding and entity backends. Runtime and build gates remain
+off by default. These changes are staged for 0.17.23 without a release tag.
+
+On the first morphology probe an unvocalized literal match selected ذهبة for
+ذهب. Matching supplied marks and POS fixed the category, but rewarding only
+overlap still selected ذَهَّب. Penalizing extra marks recovered ذَهَب and the
+test now checks both root and lemma. The full database also returned four D3
+segments for وَبِكُتُبِهِمْ. These checks cover individual examples only.
+
+A portable Linux CPU build at base `bd96e5ffd` plus this change loaded all
+[twelve frozen models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/192061afe17e17893450e14dc17910299bd55737)
+from fresh caches and repeated each read offline. The server readiness check,
+valid JSON response and invalid text rejection passed. E5-small Q8_0 returned
+384 dimensions and XLM-R NER IQ4_XS returned PER at bytes [9,17) and LOC at
+[25,39) for سافر أحمد إلى القاهرة. Linux Python, Rust and Dart smoke tests
+called the C ABI through a test shared object linked with the native static
+libraries. The tests did not qualify Apple, Android, Windows or accelerator builds.
+
+The [precision results](PERFORMANCE.md#crisparabic-precision) retain the
+unprotected alternatives and strict failures. A second portable run reproduced
+the entire precision report byte for byte. Training used only the original
+[seed sentences](tools/arabic_nlp/seed.txt). No Arabic treebank was imported.
+
+## Third version of the points for rabbinic Hebrew — 27 December 2026
+
+`rabbinic-hebrew-points` was trained again with 382,774 more words: editions of Metsudah Publications (CC BY at
+Sefaria), and prose from Project Ben-Yehuda (DIA-06). It has 80.8 % of the words of Rashi right (79.6 before), 78.4 % of
+the Jerusalem Talmud (77.6), 81.7 % of the Mishnah (81.4) and 72.0 % of the Bible (70.9)
+([measurements](docs/diacritics.md#measurements)). In CrispFolio it is worse on three of 72 samples, by 0.1 points.
+It is published under the same name, was read back with the right hash, and is in the registry with its commit.
+
 ## Second version of the points for rabbinic Hebrew, and Arabic on Van Dyck's Bible — 26 December 2026
 
 `rabbinic-hebrew-points` was trained again with 628,118 more words, *Sefer HaAggadah* and other

@@ -1,8 +1,9 @@
 # Automatic diacritics for Hebrew, Arabic and Ancient Greek
 
+The [Crisp Tashkeel neural pilot](validation/nlp/vowels/README.md) adds an experimental 3.08 MB Arabic model under `crisp-tashkeel`. Use `--skip-marked-words` to preserve partially pointed words. Its word scores require review. The preferred Arabic model remains Ichkil.
+
 Assessment and measurements of 24 December 2026. Open work is in
-[PLAN](../PLAN.md#diacritic-restoration--24-december-2026). First consumer:
-CrispFolio; CrispOffice later.
+[PLAN](../PLAN.md#diacritic-restoration--24-december-2026). The pilot is available on the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/tree/af437257) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/tree/669463f26) feature branches.
 
 The task is labelling, not rewriting. Each letter of the input gets a set of
 marks, and the letters themselves cannot change. Seq2seq models and general
@@ -218,7 +219,7 @@ The limit comes from the dev panels, where 0.8 loses at most 0.1 points on Rashi
 8.4 on the Talmud. The rules contain the Bible, so it is no test here.
 [Receipt](../tests/results/diacritics/rabbinic-hebrew-model-20261226.json).
 
-**And on legends** (second version, published under the same name). The same training with
+**And on legends** (second version). The same training with
 628,118 more words: *Sefer HaAggadah* by Bialik and Ravnitzky, and legends and history retold by
 Levner, Yavetz, Ben-Zion, Meyuhas and Rabinovitz, all from Project Ben-Yehuda (CC0) and by authors
 who died by 1945. Runs that share five words in a row with a text for tuning or test are left out.
@@ -244,7 +245,7 @@ after Sefer HaChinukh as well:
 The rules hardly help beside it any more, and not on the Talmud.
 [Receipt](../tests/results/diacritics/rabbinic-hebrew-model-v2-20261226.json).
 
-**And on Metsudah's editions and more prose** (third version, not published yet). Four more epochs
+**And on Metsudah's editions and more prose** (third version, published under the same name). Four more epochs
 from the second version, with 382,774 more words (`panels.py --only later`): 199,171 from
 editions of Metsudah Publications, which Sefaria lists under CC BY (*Kav HaYashar*, Rashi on eight
 books of the Prophets and Writings, five prayer books), and 183,603 of prose, fables and reference

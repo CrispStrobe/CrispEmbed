@@ -1,0 +1,50 @@
+{
+  "language": "he",
+  "seed": 271226,
+  "parent": "0febc93d8e5fe1133167998af4d3b44199791b9ac6c1ba0b94efa5eebef7760b",
+  "splitter": "a141e04b4ffead660bcf846c929bd6565aa60f23ac5f8c08afc54e20ec48b60d",
+  "input": "4fd0b4129722b873182db979cd1e339eb2852c2ae2e57f0498c6b024d564b33e",
+  "counts": {
+    "surfaces": 129664,
+    "extra_labels": 58613,
+    "replays": 1939
+  },
+  "dev": [
+    {
+      "epoch": 0,
+      "correct": 15606,
+      "total": 18494
+    },
+    {
+      "epoch": 1,
+      "correct": 15606,
+      "total": 18494
+    },
+    {
+      "epoch": 2,
+      "correct": 15628,
+      "total": 18494
+    },
+    {
+      "epoch": 3,
+      "correct": 15650,
+      "total": 18494
+    },
+    {
+      "epoch": 4,
+      "correct": 15654,
+      "total": 18494
+    },
+    {
+      "epoch": 5,
+      "correct": 15661,
+      "total": 18494
+    },
+    {
+      "epoch": 6,
+      "correct": 15697,
+      "total": 18494
+    }
+  ],
+  "selected": 6
+}

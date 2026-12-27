@@ -1,0 +1,44 @@
+{
+  "paired": {
+    "scored_sentences": 2101,
+    "tokens": 29839,
+    "fixed": 269,
+    "broken": 162,
+    "baseline_correct": 28561,
+    "candidate_correct": 28668,
+    "delta_points": 0.35859110560005364,
+    "seed": 261226,
+    "draws": 10000,
+    "sentence_percentile_95": [
+      0.22115980325400497,
+      0.4957456997214043
+    ],
+    "language": "la",
+    "sha256": {
+      "data": "649cc5bead60fa0554bcb05e47bcbb737ff17a00da59742a6fa0c43d89a66ba9",
+      "baseline": "11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85",
+      "candidate": "cb78871e033fa2a5a367f25cbb8f26c11cae7555496f3ab558215ea262eccff2"
+    }
+  },
+  "pos": 0.9607560575086297,
+  "span_pos": {
+    "precision": 0.9519765544343424,
+    "recall": 0.9579744629511713,
+    "f1": 0.9549660909364247,
+    "correct": 28585,
+    "predicted": 30027,
+    "gold": 29839,
+    "masked_predictions": 1,
+    "sentence_coverage": 1.0,
+    "token_coverage": 0.9999664879356568,
+    "skipped_sentences": 0
+  },
+  "panel": {
+    "min_cos": 0.9999930140744201,
+    "max_abs": 0.8616714855468786,
+    "exact_tokens": 136,
+    "total_tokens": 136,
+    "sentences": 16
+  },
+  "bytes": 6168032
+}

@@ -1,0 +1,639 @@
+{
+  "ar": {
+    "processors": {
+      "tokenize": "padt",
+      "pos": "padt_nocharlm"
+    },
+    "version": "1.11.0",
+    "surface": {
+      "counts": {
+        "all": 23537,
+        "all_hits": 20231,
+        "single": 20337,
+        "single_hits": 19511,
+        "lexical": 21485,
+        "lexical_hits": 18179,
+        "punct": 2052,
+        "punct_hits": 2052,
+        "multi": 3200,
+        "multi_hits": 720
+      },
+      "accuracy": {
+        "all": 0.8595402982538132,
+        "single": 0.959384373309731,
+        "multi": 0.225,
+        "lexical": 0.8461252036304399
+      },
+      "errors": [
+        [
+          "NOUN→X",
+          1451
+        ],
+        [
+          "VERB→X",
+          262
+        ],
+        [
+          "X→NOUN",
+          223
+        ],
+        [
+          "CCONJ→VERB",
+          139
+        ],
+        [
+          "CCONJ→X",
+          131
+        ],
+        [
+          "PRON→X",
+          120
+        ],
+        [
+          "ADJ→X",
+          115
+        ],
+        [
+          "NOUN→ADJ",
+          114
+        ],
+        [
+          "ADJ→NOUN",
+          77
+        ],
+        [
+          "NOUN→ADP",
+          76
+        ]
+      ]
+    },
+    "gold_words": {
+      "counts": {
+        "all": 28264,
+        "all_hits": 27396,
+        "single": 28264,
+        "single_hits": 27396,
+        "lexical": 26212,
+        "lexical_hits": 25344,
+        "punct": 2052,
+        "punct_hits": 2052
+      },
+      "accuracy": {
+        "all": 0.9692895556184545,
+        "single": 0.9692895556184545,
+        "lexical": 0.9668853960018312
+      },
+      "errors": [
+        [
+          "X→NOUN",
+          232
+        ],
+        [
+          "NOUN→X",
+          97
+        ],
+        [
+          "NOUN→ADJ",
+          90
+        ],
+        [
+          "ADJ→NOUN",
+          78
+        ],
+        [
+          "X→ADJ",
+          74
+        ],
+        [
+          "X→VERB",
+          31
+        ],
+        [
+          "X→DET",
+          31
+        ],
+        [
+          "VERB→NOUN",
+          26
+        ],
+        [
+          "NOUN→ADP",
+          20
+        ],
+        [
+          "AUX→VERB",
+          18
+        ]
+      ]
+    }
+  },
+  "he": {
+    "processors": {
+      "tokenize": "combined_nocharlm",
+      "pos": "iahltknesset_nocharlm"
+    },
+    "version": "1.11.0",
+    "surface": {
+      "counts": {
+        "all": 1844,
+        "all_hits": 1551,
+        "single": 1356,
+        "single_hits": 1333,
+        "lexical": 1577,
+        "lexical_hits": 1284,
+        "multi": 488,
+        "multi_hits": 218,
+        "punct": 267,
+        "punct_hits": 267
+      },
+      "accuracy": {
+        "all": 0.8411062906724512,
+        "single": 0.9830383480825958,
+        "multi": 0.44672131147540983,
+        "lexical": 0.8142041851616995
+      },
+      "errors": [
+        [
+          "NOUN→ADV",
+          47
+        ],
+        [
+          "PRON→ADV",
+          23
+        ],
+        [
+          "NOUN→ADP",
+          20
+        ],
+        [
+          "NOUN→VERB",
+          19
+        ],
+        [
+          "NOUN→PROPN",
+          18
+        ],
+        [
+          "VERB→NOUN",
+          15
+        ],
+        [
+          "NOUN→ADJ",
+          14
+        ],
+        [
+          "ADJ→NOUN",
+          14
+        ],
+        [
+          "PROPN→NOUN",
+          13
+        ],
+        [
+          "PRON→VERB",
+          9
+        ]
+      ]
+    },
+    "gold_words": {
+      "counts": {
+        "all": 2575,
+        "all_hits": 2554,
+        "single": 2575,
+        "single_hits": 2554,
+        "lexical": 2308,
+        "lexical_hits": 2287,
+        "punct": 267,
+        "punct_hits": 267
+      },
+      "accuracy": {
+        "all": 0.9918446601941747,
+        "single": 0.9918446601941747,
+        "lexical": 0.9909012131715771
+      },
+      "errors": [
+        [
+          "ADJ→VERB",
+          3
+        ],
+        [
+          "NOUN→PROPN",
+          3
+        ],
+        [
+          "PRON→DET",
+          2
+        ],
+        [
+          "ADP→PROPN",
+          2
+        ],
+        [
+          "ADV→PRON",
+          1
+        ],
+        [
+          "ADV→CCONJ",
+          1
+        ],
+        [
+          "ADV→DET",
+          1
+        ],
+        [
+          "ADJ→NOUN",
+          1
+        ],
+        [
+          "ADV→ADP",
+          1
+        ],
+        [
+          "ADV→ADJ",
+          1
+        ]
+      ]
+    }
+  },
+  "la": {
+    "processors": {
+      "tokenize": "ittb",
+      "pos": "ittb_nocharlm"
+    },
+    "version": "1.11.0",
+    "surface": {
+      "counts": {
+        "all": 29839,
+        "all_hits": 29495,
+        "single": 29838,
+        "single_hits": 29494,
+        "lexical": 25637,
+        "lexical_hits": 25293,
+        "punct": 4202,
+        "punct_hits": 4202,
+        "multi": 1,
+        "multi_hits": 1
+      },
+      "accuracy": {
+        "all": 0.9884714635208954,
+        "single": 0.988471077149943,
+        "multi": 1.0,
+        "lexical": 0.9865818933572571
+      },
+      "errors": [
+        [
+          "NOUN→ADJ",
+          65
+        ],
+        [
+          "ADJ→NOUN",
+          38
+        ],
+        [
+          "PRON→SCONJ",
+          27
+        ],
+        [
+          "VERB→NOUN",
+          20
+        ],
+        [
+          "ADV→SCONJ",
+          20
+        ],
+        [
+          "AUX→NOUN",
+          15
+        ],
+        [
+          "SCONJ→ADV",
+          14
+        ],
+        [
+          "ADJ→ADV",
+          13
+        ],
+        [
+          "ADJ→VERB",
+          12
+        ],
+        [
+          "DET→PRON",
+          12
+        ]
+      ]
+    },
+    "gold_words": {
+      "counts": {
+        "all": 29842,
+        "all_hits": 29498,
+        "single": 29842,
+        "single_hits": 29498,
+        "lexical": 25640,
+        "lexical_hits": 25296,
+        "punct": 4202,
+        "punct_hits": 4202
+      },
+      "accuracy": {
+        "all": 0.9884726224783862,
+        "single": 0.9884726224783862,
+        "lexical": 0.9865834633385335
+      },
+      "errors": [
+        [
+          "NOUN→ADJ",
+          65
+        ],
+        [
+          "ADJ→NOUN",
+          38
+        ],
+        [
+          "PRON→SCONJ",
+          27
+        ],
+        [
+          "VERB→NOUN",
+          20
+        ],
+        [
+          "ADV→SCONJ",
+          20
+        ],
+        [
+          "AUX→NOUN",
+          15
+        ],
+        [
+          "SCONJ→ADV",
+          14
+        ],
+        [
+          "ADJ→ADV",
+          13
+        ],
+        [
+          "ADJ→VERB",
+          12
+        ],
+        [
+          "DET→PRON",
+          12
+        ]
+      ]
+    }
+  },
+  "grc": {
+    "processors": {
+      "tokenize": "perseus",
+      "pos": "perseus_nocharlm"
+    },
+    "version": "1.11.0",
+    "surface": {
+      "counts": {
+        "all": 20924,
+        "all_hits": 19255,
+        "single": 20924,
+        "single_hits": 19255,
+        "lexical": 18564,
+        "lexical_hits": 16900,
+        "punct": 2360,
+        "punct_hits": 2355
+      },
+      "accuracy": {
+        "all": 0.9202351366851462,
+        "single": 0.9202351366851462,
+        "lexical": 0.9103641456582633
+      },
+      "errors": [
+        [
+          "ADV→CCONJ",
+          269
+        ],
+        [
+          "ADJ→NOUN",
+          264
+        ],
+        [
+          "ADV→PART",
+          233
+        ],
+        [
+          "NOUN→ADJ",
+          228
+        ],
+        [
+          "PRON→ADJ",
+          165
+        ],
+        [
+          "ADJ→PRON",
+          94
+        ],
+        [
+          "NOUN→VERB",
+          51
+        ],
+        [
+          "CCONJ→ADV",
+          43
+        ],
+        [
+          "ADV→SCONJ",
+          34
+        ],
+        [
+          "CCONJ→PART",
+          33
+        ]
+      ]
+    },
+    "gold_words": {
+      "counts": {
+        "all": 20924,
+        "all_hits": 19255,
+        "single": 20924,
+        "single_hits": 19255,
+        "lexical": 18564,
+        "lexical_hits": 16900,
+        "punct": 2360,
+        "punct_hits": 2355
+      },
+      "accuracy": {
+        "all": 0.9202351366851462,
+        "single": 0.9202351366851462,
+        "lexical": 0.9103641456582633
+      },
+      "errors": [
+        [
+          "ADV→CCONJ",
+          269
+        ],
+        [
+          "ADJ→NOUN",
+          264
+        ],
+        [
+          "ADV→PART",
+          233
+        ],
+        [
+          "NOUN→ADJ",
+          228
+        ],
+        [
+          "PRON→ADJ",
+          165
+        ],
+        [
+          "ADJ→PRON",
+          94
+        ],
+        [
+          "NOUN→VERB",
+          51
+        ],
+        [
+          "CCONJ→ADV",
+          43
+        ],
+        [
+          "ADV→SCONJ",
+          34
+        ],
+        [
+          "CCONJ→PART",
+          33
+        ]
+      ]
+    }
+  },
+  "fa": {
+    "processors": {
+      "tokenize": "perdt",
+      "pos": "perdt_nocharlm"
+    },
+    "version": "1.11.0",
+    "surface": {
+      "counts": {
+        "all": 23770,
+        "all_hits": 23034,
+        "single": 23502,
+        "single_hits": 22848,
+        "lexical": 21641,
+        "lexical_hits": 20905,
+        "punct": 2129,
+        "punct_hits": 2129,
+        "multi": 268,
+        "multi_hits": 186
+      },
+      "accuracy": {
+        "all": 0.9690366007572571,
+        "single": 0.9721725810569313,
+        "multi": 0.6940298507462687,
+        "lexical": 0.9659904810313756
+      },
+      "errors": [
+        [
+          "NOUN→PROPN",
+          134
+        ],
+        [
+          "NOUN→ADJ",
+          103
+        ],
+        [
+          "PROPN→NOUN",
+          99
+        ],
+        [
+          "ADJ→NOUN",
+          90
+        ],
+        [
+          "PRON→NOUN",
+          40
+        ],
+        [
+          "PROPN→ADJ",
+          25
+        ],
+        [
+          "ADP→NOUN",
+          23
+        ],
+        [
+          "ADJ→PROPN",
+          23
+        ],
+        [
+          "NOUN→ADP",
+          19
+        ],
+        [
+          "NOUN→VERB",
+          16
+        ]
+      ]
+    },
+    "gold_words": {
+      "counts": {
+        "all": 24106,
+        "all_hits": 23440,
+        "single": 24106,
+        "single_hits": 23440,
+        "lexical": 21965,
+        "lexical_hits": 21299,
+        "punct": 2141,
+        "punct_hits": 2141
+      },
+      "accuracy": {
+        "all": 0.9723720235625986,
+        "single": 0.9723720235625986,
+        "lexical": 0.9696790348281357
+      },
+      "errors": [
+        [
+          "NOUN→PROPN",
+          126
+        ],
+        [
+          "NOUN→ADJ",
+          100
+        ],
+        [
+          "PROPN→NOUN",
+          100
+        ],
+        [
+          "ADJ→NOUN",
+          92
+        ],
+        [
+          "PROPN→ADJ",
+          25
+        ],
+        [
+          "ADJ→PROPN",
+          21
+        ],
+        [
+          "ADP→NOUN",
+          21
+        ],
+        [
+          "NOUN→ADP",
+          19
+        ],
+        [
+          "PRON→DET",
+          15
+        ],
+        [
+          "ADV→NOUN",
+          14
+        ]
+      ]
+    }
+  }
+}

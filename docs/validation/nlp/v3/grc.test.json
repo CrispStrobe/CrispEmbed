@@ -1,0 +1,182 @@
+{
+  "language": "grc",
+  "data": "perseus.jsonl",
+  "sentences": 1306,
+  "tokens": 20959,
+  "baseline": "compact/grc/grc_v3_md-q8_0.gguf",
+  "models": {
+    "compact/grc/grc_v3_md-q8_0.gguf": {
+      "pos_accuracy": 0.852513859682661,
+      "pos_correct": 17838,
+      "pos_tokens": 20924,
+      "per_tag": {
+        "ADJ": {
+          "total": 1821,
+          "correct": 1219,
+          "accuracy": 0.6694124107633168,
+          "errors": {
+            "NOUN": 317,
+            "PRON": 129,
+            "PROPN": 59,
+            "VERB": 44,
+            "NUM": 30,
+            "ADV": 20,
+            "DET": 2,
+            "CCONJ": 1
+          }
+        },
+        "ADP": {
+          "total": 1441,
+          "correct": 1382,
+          "accuracy": 0.9590562109646079,
+          "errors": {
+            "ADV": 32,
+            "SCONJ": 10,
+            "CCONJ": 6,
+            "NOUN": 5,
+            "PRON": 2,
+            "ADJ": 2,
+            "NUM": 1,
+            "PART": 1
+          }
+        },
+        "ADV": {
+          "total": 2494,
+          "correct": 1612,
+          "accuracy": 0.6463512429831596,
+          "errors": {
+            "CCONJ": 620,
+            "PART": 132,
+            "SCONJ": 38,
+            "VERB": 26,
+            "ADJ": 17,
+            "NOUN": 16,
+            "ADP": 16,
+            "PRON": 14,
+            "AUX": 2,
+            "NUM": 1
+          }
+        },
+        "AUX": {
+          "total": 282,
+          "correct": 163,
+          "accuracy": 0.5780141843971631,
+          "errors": {
+            "VERB": 114,
+            "NOUN": 2,
+            "ADJ": 2,
+            "PRON": 1
+          }
+        },
+        "CCONJ": {
+          "total": 683,
+          "correct": 617,
+          "accuracy": 0.9033674963396779,
+          "errors": {
+            "ADV": 49,
+            "PART": 5,
+            "SCONJ": 4,
+            "PRON": 3,
+            "VERB": 3,
+            "ADP": 1,
+            "NOUN": 1
+          }
+        },
+        "DET": {
+          "total": 2396,
+          "correct": 2392,
+          "accuracy": 0.998330550918197,
+          "errors": {
+            "PRON": 2,
+            "NOUN": 1,
+            "ADV": 1
+          }
+        },
+        "NOUN": {
+          "total": 4547,
+          "correct": 3477,
+          "accuracy": 0.764680008797009,
+          "errors": {
+            "PROPN": 547,
+            "ADJ": 365,
+            "VERB": 135,
+            "ADV": 11,
+            "PRON": 6,
+            "DET": 2,
+            "ADP": 2,
+            "NUM": 1,
+            "PART": 1
+          }
+        },
+        "NUM": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 0.75,
+          "errors": {
+            "ADV": 1
+          }
+        },
+        "PRON": {
+          "total": 1129,
+          "correct": 1034,
+          "accuracy": 0.9158547387068202,
+          "errors": {
+            "ADJ": 80,
+            "ADV": 8,
+            "DET": 3,
+            "NOUN": 3,
+            "VERB": 1
+          }
+        },
+        "PUNCT": {
+          "total": 2360,
+          "correct": 2359,
+          "accuracy": 0.9995762711864407,
+          "errors": {
+            "ADV": 1
+          }
+        },
+        "SCONJ": {
+          "total": 320,
+          "correct": 291,
+          "accuracy": 0.909375,
+          "errors": {
+            "ADV": 19,
+            "ADP": 4,
+            "PART": 3,
+            "ADJ": 2,
+            "CCONJ": 1
+          }
+        },
+        "VERB": {
+          "total": 3446,
+          "correct": 3289,
+          "accuracy": 0.9544399303540336,
+          "errors": {
+            "NOUN": 84,
+            "ADJ": 49,
+            "ADV": 12,
+            "AUX": 9,
+            "ADP": 2,
+            "PRON": 1
+          }
+        },
+        "X": {
+          "total": 1,
+          "correct": 0,
+          "accuracy": 0.0,
+          "errors": {
+            "NOUN": 1
+          }
+        }
+      },
+      "seconds": 24.407917614000098,
+      "comparison": {
+        "changed_tokens": 0,
+        "changed_scored_tokens": 0,
+        "corrected_tokens": 0,
+        "regressed_tokens": 0
+      }
+    }
+  }
+}
