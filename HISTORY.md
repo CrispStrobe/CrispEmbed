@@ -1,3 +1,15 @@
+## Nuqta 0.8B recurrent histories and patch arithmetic — 27 December 2026
+
+NUQ-08 at `047070f22` compares [three cache layers through EOS](tests/results/ocr-portfolio/nuqta/08b/history.md).
+The F16 matrix reduced layer 0 negative rows from 1,084 to 28 over 139
+continuation steps. All 15 runs matched the original IDs. Both originals
+and every native variant missed one letter and a line break. Six calibrated
+F32 vision failures remained. All mixed histories missed strict F32 limits.
+The [patch control](tests/results/ocr-portfolio/nuqta/08b/patch.md)
+at `e833341be` found smaller native errors against float64 than in the
+original on two crops. Higher precision alone left the peak difference
+with the original unchanged. No release or precision default changed.
+
 ## Nuqta 0.8B original CPU replay and recurrent precision — 27 December 2026
 
 NUQ-08 at `6c43e601c` and `e5d498175` adds [vision boundary replay and

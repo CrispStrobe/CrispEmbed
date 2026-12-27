@@ -9,15 +9,18 @@ The [PNG and tokenizer comparison](08b/panel.md) extends that graph to
 four crops with independently generated prompt IDs and decoded output.
 The [vision replay and cache measurements](08b/isolation.md) repeat
 the F32 checks on a second CPU and test a single recurrent matrix.
+The [float64 projection control](08b/patch.md) isolates the first
+vision difference. The [recurrent history trial](08b/history.md)
+tracks three layers through EOS and adds a two-line crop.
 Both sizes remain experimental and opt-in.
 
 | Evidence | Status |
 |---|---|
 | GGUF pairing, two synthetic controls | Verified for both sizes |
 | Matched prepared pixels, short page diagnostic | Default server and worker disagree on row 150 for both sizes. Removing the server checkpoint split reproduced both worker outputs. |
-| Original checkpoint intermediates and scores | Four 0.8B crops verified. Independent pages and 4B pending. |
-| Portable native F32/F16 parity and quantized comparison | 0.8B IDs matched on all four crops. Calibrated vision failures varied by CPU and crop. |
-| Higher-precision tensor selection and held-out page quality | Q8 attention improved score minima on three additional crops. F16 on one recurrent matrix reduced negative cache rows. No text gain or accepted recipe. |
+| Original checkpoint intermediates and scores | Five 0.8B crops verified. Independent pages and 4B pending. |
+| Portable native F32/F16 parity and quantized comparison | 0.8B F32 and two mixed variants matched original IDs on five crops. Calibrated vision failures varied by CPU and crop. |
+| Higher-precision tensor selection and held-out page quality | Q8 attention improved score minima on three additional crops. F16 on one recurrent matrix reduced layer 0 negative rows from 1,084 to 28 over 139 continuation steps. No text gain or accepted recipe. |
 
 ## Extending the original capture
 
