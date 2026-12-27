@@ -464,8 +464,8 @@ instead of 10 for a change of the library, and none of them waits for another. N
   row. macOS and mobile still wait after Linux; look at the times after some days.
 - Lint (documented variables), Secret scan, Model-free controls and Model download
   metadata are jobs of seconds on Linux. Run them as steps of one job, each reported.
-- A push to `main` repeats what the pull request ran on the same tree. Let the selector
-  skip a lane whose run on the identical tree has passed.
+- The five ordinary workflows check `main` once a day. The other workflows still repeat
+  on a push to `main` what the pull request ran; look at which of them can do the same.
 
 ## Fewer jobs in the GitHub queue — 26 December 2026
 
