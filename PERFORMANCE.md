@@ -1,3 +1,7 @@
+## Latin across five collections — 27 December 2026
+
+The [Latin editions Q8](docs/validation/nlp/latin-editions/README.md) gained 33 correct tags on ITTB, 192 on LLCT, 63 on UDante, 29 on Perseus and 51 on PROIEL. ITTB joint span and POS F1 rose from 95.50% to 95.63%. The proper noun class lost two true positives on ITTB and gained 192 on LLCT. The 6,107,584-byte GGUF matched 136 of 136 reference decisions on the precision panel.
+
 ## Cross-corpus POS — 27 December 2026
 
 At 7,336 optimizer updates, the expanded Greek corpus gained 510 correct tags on Perseus and 16 on screened PROIEL. Arabic PUD joint span and tag F1 rose from 62.23% to 74.27% with literal clitic spans, while PADT fell from 94.75% to 79.80%. Use the [cross-corpus report](docs/validation/nlp/transfer/README.md) to choose the appropriate boundary convention.

@@ -337,6 +337,16 @@ static const ModelEntry k_registry[] = {
       "distilled/la_v3_distilled-q8_0.gguf",
       "CrispNLP v3 Latin distilled POS (Q8_0)", "6.1 MB", "mit",
       "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3-editions", "la_v3_editions-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/6f53dfbb99ba641626c99b7a3376b06e192d132a/"
+      "latin-editions/la_v3_editions-q8_0.gguf",
+      "CrispNLP v3 Latin charters and chronicles POS (Q8_0)", "6.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3-editions-mixed", "la_v3_editions-mixed.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/6f53dfbb99ba641626c99b7a3376b06e192d132a/"
+      "latin-editions/la_v3_editions-mixed.gguf",
+      "CrispNLP v3 Latin charters and chronicles POS (mixed Q8/F16)", "6.2 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-ar-v3-distilled", "ar_v3_distilled-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
       "distilled/ar_v3_distilled-q8_0.gguf",

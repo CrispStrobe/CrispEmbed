@@ -86,11 +86,39 @@ def continued():
         yield lang, f"nlp-{lang}-v3-continued", filename, digest
 
 
+def latin_editions():
+    root = REPORT.parent / "latin-editions"
+    report = json.loads((root / "result.json").read_text())
+    precision = json.loads((root / "precision.json").read_text())
+    run = report["training"]["names"]
+    panel = run["precision"]["q8"]
+    if (
+        run["seed"] != 271232
+        or precision["weights"] != run["weights"]
+        or precision["models"]["q8"]["sha256"] != panel["sha256"]
+        or panel["exact_tokens"] != panel["total_tokens"]
+        or panel["total_tokens"] != 136
+    ):
+        raise ValueError("unexpected Latin editions model or precision panel")
+    lines = (root / "SHA256SUMS").read_text().splitlines()
+    for line, (variant, key, suffix) in zip(
+        lines, [("q8_0", "q8", ""), ("mixed", "character", "-mixed")], strict=True
+    ):
+        digest, filename = line.split()
+        if (
+            filename != f"la_v3_editions-{variant}.gguf"
+            or precision["models"][key]["sha256"] != digest
+        ):
+            raise ValueError(f"{filename} differs from the measured checkpoint")
+        yield "la", "nlp-la-v3-editions" + suffix, filename, digest
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("standalone", type=Path)
     family = parser.add_mutually_exclusive_group()
     family.add_argument("--refined", action="store_true")
+    family.add_argument("--latin-editions", action="store_true")
     family.add_argument("--continued", action="store_true")
     family.add_argument("--distilled", action="store_true")
     parser.add_argument(
@@ -104,7 +132,13 @@ def main():
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
         selection = weights()
-        if args.continued:
+        if args.latin_editions:
+            selection = latin_editions()
+            url = (
+                URL.replace(REVISION, "6f53dfbb99ba641626c99b7a3376b06e192d132a")
+                + "latin-editions/"
+            )
+        elif args.continued:
             selection = continued()
             url = (
                 URL.replace(REVISION, "534282385c96b41eda3925255e86c92f7f6634fc")

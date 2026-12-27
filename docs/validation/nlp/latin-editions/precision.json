@@ -1,0 +1,94 @@
+{
+  "weights": "ab33684b77373968dfd2c55a381a7d262967112b0e2463bea13b9870d6334160",
+  "source": "66153d5c24323c402f2dced2e871aef0cb43e5652c0a36b3c323d45e2d07fdd0",
+  "split": "dev",
+  "sentences": 1379,
+  "torch": "2.14.1+cu130",
+  "models": {
+    "f32": {
+      "min_cos": 0.9999999999998478,
+      "max_abs": 9.579272461479604e-06,
+      "exact_tokens": 32505,
+      "total_tokens": 32505,
+      "sentences": 1379,
+      "bytes": 22083264,
+      "sha256": "01dd9087f859596d377d5bb8435496d05a7098be8c6aa04cacf436af766067f4",
+      "f16": []
+    },
+    "q8": {
+      "min_cos": 0.9997534019659986,
+      "max_abs": 0.40954203413086,
+      "exact_tokens": 32471,
+      "total_tokens": 32505,
+      "sentences": 1379,
+      "bytes": 6107584,
+      "sha256": "44abb938a9b0c3cec125308ec59954ab2467839338009721e62a54e46872296e",
+      "f16": []
+    },
+    "character": {
+      "min_cos": 0.9998725218052797,
+      "max_abs": 0.3398976345080573,
+      "exact_tokens": 32487,
+      "total_tokens": 32505,
+      "sentences": 1379,
+      "bytes": 6168032,
+      "sha256": "279cc18cad4be337eae670e40ce61e504b0417251d60b779d147d886ce95580e",
+      "f16": [
+        "pos.chars.*",
+        "pos.char.*",
+        "pos.trans.*"
+      ]
+    },
+    "sentence": {
+      "min_cos": 0.9997879679732103,
+      "max_abs": 0.34827801181640616,
+      "exact_tokens": 32478,
+      "total_tokens": 32505,
+      "sentences": 1379,
+      "bytes": 6998464,
+      "sha256": "d8563688e4093f7e2decc7ef5643a2c55522c472a41c883fb9d5d3c915802103",
+      "f16": [
+        "pos.l*",
+        "pos.highway*",
+        "pos.gate*"
+      ]
+    },
+    "projection": {
+      "min_cos": 0.9997826381271792,
+      "max_abs": 0.2265491057861322,
+      "exact_tokens": 32475,
+      "total_tokens": 32505,
+      "sentences": 1379,
+      "bytes": 6173568,
+      "sha256": "4d75b0ba2e4969666788517124a33d4a9ed66578b9548c7d99118ce9ba656117",
+      "f16": [
+        "pos.upos*"
+      ]
+    },
+    "lexical": {
+      "min_cos": 0.9997375624652413,
+      "max_abs": 0.3517036819335946,
+      "exact_tokens": 32473,
+      "total_tokens": 32505,
+      "sentences": 1379,
+      "bytes": 7202336,
+      "sha256": "0f4f3cfbb9d2d5f073fbaa37fec898bfa21d58ba93456014854ccbd2cefcf90e",
+      "f16": [
+        "pos.word.*"
+      ]
+    },
+    "recurrent": {
+      "min_cos": 0.9998305244731246,
+      "max_abs": 0.33435487450805645,
+      "exact_tokens": 32477,
+      "total_tokens": 32505,
+      "sentences": 1379,
+      "bytes": 6829504,
+      "sha256": "4d505898ee56f45588b7736ce8ce446efa498ed3e7b7191819426496ed2ee714",
+      "f16": [
+        "pos.l*",
+        "pos.chars.*"
+      ]
+    }
+  }
+}

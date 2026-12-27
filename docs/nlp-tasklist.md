@@ -18,6 +18,7 @@
 - [x] [Compare new Arabic segmentation and Persian POS updates](validation/nlp/replay/README.md) against the shipping GGUF files. Count corrected and newly introduced errors.
 - [x] Screen [Project Ben-Yehuda books](validation/nlp/hebrew-classics.md) against reserved Hebrew material. Compare two training samples with a control across three seeds.
 - [x] [Compare Greek corpora at equal update counts and check eight additional test sets](validation/nlp/transfer/README.md) across all five languages. Verify original byte offsets on literal component splits.
+- [x] [Compare four openMGH editions](validation/nlp/latin-editions/README.md) with an equal-update control and a capitalization rule over three seeds. Publish the optional Latin GGUF and repeat supplied-token and raw-text checks.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

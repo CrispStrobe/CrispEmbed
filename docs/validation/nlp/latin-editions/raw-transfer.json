@@ -1,0 +1,338 @@
+{
+  "released": "6b52435c6663f52f38a70dbf51c921a7bac047ce29ae98a7abc1aa41cdcb63de",
+  "names": "44abb938a9b0c3cec125308ec59954ab2467839338009721e62a54e46872296e",
+  "tests": {
+    "la_llct": {
+      "released": {
+        "pretokenized": {
+          "accuracy": 0.7916095534787123,
+          "correct": 19058,
+          "tokens": 24075,
+          "nonpunct_accuracy": 0.7802044161604474,
+          "nonpunct_correct": 16183,
+          "nonpunct_tokens": 20742,
+          "nonpunct_coverage": 0.9999035865792518,
+          "coverage": 0.9999169331727374
+        },
+        "span_pos": {
+          "precision": 0.788658940397351,
+          "recall": 0.7914434060228452,
+          "f1": 0.7900487198092672,
+          "correct": 19054,
+          "predicted": 24160,
+          "gold": 24075,
+          "masked_predictions": 2,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9999169331727374,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 884,
+          "single_surfaces": 24075,
+          "pretokenized_sentences": 884,
+          "pretokenized_tokens": 24077,
+          "pretokenized_labeled_tokens": 24075,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 20744,
+          "pretokenized_labeled_nonpunct_tokens": 20742,
+          "aligned_text_sentences": 884,
+          "aligned_text_tokens": 24077,
+          "aligned_text_labeled_tokens": 24075,
+          "multiword_surfaces": 2,
+          "multiple_external_heads": 2
+        }
+      },
+      "names": {
+        "pretokenized": {
+          "accuracy": 0.7995846313603323,
+          "correct": 19250,
+          "tokens": 24075,
+          "nonpunct_accuracy": 0.7894609970108958,
+          "nonpunct_correct": 16375,
+          "nonpunct_tokens": 20742,
+          "nonpunct_coverage": 0.9999035865792518,
+          "coverage": 0.9999169331727374
+        },
+        "span_pos": {
+          "precision": 0.796771523178808,
+          "recall": 0.7995846313603323,
+          "f1": 0.798175598631699,
+          "correct": 19250,
+          "predicted": 24160,
+          "gold": 24075,
+          "masked_predictions": 2,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9999169331727374,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 884,
+          "single_surfaces": 24075,
+          "pretokenized_sentences": 884,
+          "pretokenized_tokens": 24077,
+          "pretokenized_labeled_tokens": 24075,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 20744,
+          "pretokenized_labeled_nonpunct_tokens": 20742,
+          "aligned_text_sentences": 884,
+          "aligned_text_tokens": 24077,
+          "aligned_text_labeled_tokens": 24075,
+          "multiword_surfaces": 2,
+          "multiple_external_heads": 2
+        }
+      },
+      "credit": "Korkiakangas, Timo; Cecchini, Flavio Massimiliano; Passarotti, Marco",
+      "license": "CC-BY-SA-4.0",
+      "revision": "9c3ae5a1f9cae9cd4380cff7d98a34409f2a07d7",
+      "test": {
+        "la_llct-ud-test.conllu": "git-blob:a709e215181608d0a6e41d25190e0640c8ec5298"
+      }
+    },
+    "la_proiel": {
+      "released": {
+        "pretokenized": {
+          "accuracy": 0.8136399120005677,
+          "correct": 11465,
+          "tokens": 14091,
+          "nonpunct_accuracy": 0.8136399120005677,
+          "nonpunct_correct": 11465,
+          "nonpunct_tokens": 14091,
+          "nonpunct_coverage": 1.0,
+          "coverage": 1.0
+        },
+        "span_pos": {
+          "precision": 0.8116680826961201,
+          "recall": 0.8135689447164857,
+          "f1": 0.8126174020910863,
+          "correct": 11464,
+          "predicted": 14124,
+          "gold": 14091,
+          "masked_predictions": 0,
+          "sentence_coverage": 1.0,
+          "token_coverage": 1.0,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 1260,
+          "single_surfaces": 14091,
+          "pretokenized_sentences": 1260,
+          "pretokenized_tokens": 14091,
+          "pretokenized_labeled_tokens": 14091,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 14091,
+          "pretokenized_labeled_nonpunct_tokens": 14091,
+          "aligned_text_sentences": 1260,
+          "aligned_text_tokens": 14091,
+          "aligned_text_labeled_tokens": 14091
+        }
+      },
+      "names": {
+        "pretokenized": {
+          "accuracy": 0.8172592434887517,
+          "correct": 11516,
+          "tokens": 14091,
+          "nonpunct_accuracy": 0.8172592434887517,
+          "nonpunct_correct": 11516,
+          "nonpunct_tokens": 14091,
+          "nonpunct_coverage": 1.0,
+          "coverage": 1.0
+        },
+        "span_pos": {
+          "precision": 0.8152789578023223,
+          "recall": 0.8171882762046696,
+          "f1": 0.8162325004430268,
+          "correct": 11515,
+          "predicted": 14124,
+          "gold": 14091,
+          "masked_predictions": 0,
+          "sentence_coverage": 1.0,
+          "token_coverage": 1.0,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 1260,
+          "single_surfaces": 14091,
+          "pretokenized_sentences": 1260,
+          "pretokenized_tokens": 14091,
+          "pretokenized_labeled_tokens": 14091,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 14091,
+          "pretokenized_labeled_nonpunct_tokens": 14091,
+          "aligned_text_sentences": 1260,
+          "aligned_text_tokens": 14091,
+          "aligned_text_labeled_tokens": 14091
+        }
+      },
+      "credit": "Haug, Dag",
+      "license": "CC-BY-NC-SA-3.0",
+      "revision": "56e6e8c8f6b1c6388dba17c807a9da19f6141b23",
+      "test": {
+        "la_proiel-ud-test.conllu": "git-blob:8ea7220e8f2fe2a5dfdb17268a4d9c01a0066edc"
+      }
+    },
+    "la_perseus": {
+      "released": {
+        "pretokenized": {
+          "accuracy": 0.8638266207794624,
+          "correct": 9287,
+          "tokens": 10751,
+          "nonpunct_accuracy": 0.8410596026490066,
+          "nonpunct_correct": 7493,
+          "nonpunct_tokens": 8909,
+          "nonpunct_coverage": 0.9973133325870368,
+          "coverage": 0.9977726218097448
+        },
+        "span_pos": {
+          "precision": 0.8637082519304121,
+          "recall": 0.8635475769695842,
+          "f1": 0.8636279069767442,
+          "correct": 9284,
+          "predicted": 10749,
+          "gold": 10751,
+          "masked_predictions": 24,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9977726218097448,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 939,
+          "single_surfaces": 10586,
+          "pretokenized_sentences": 939,
+          "pretokenized_tokens": 10775,
+          "pretokenized_labeled_tokens": 10751,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 8933,
+          "pretokenized_labeled_nonpunct_tokens": 8909,
+          "aligned_text_sentences": 939,
+          "aligned_text_tokens": 10775,
+          "aligned_text_labeled_tokens": 10751,
+          "multiword_surfaces": 189,
+          "multiple_external_heads": 24
+        }
+      },
+      "names": {
+        "pretokenized": {
+          "accuracy": 0.8665240442749512,
+          "correct": 9316,
+          "tokens": 10751,
+          "nonpunct_accuracy": 0.8443147379054888,
+          "nonpunct_correct": 7522,
+          "nonpunct_tokens": 8909,
+          "nonpunct_coverage": 0.9973133325870368,
+          "coverage": 0.9977726218097448
+        },
+        "span_pos": {
+          "precision": 0.8663131454088753,
+          "recall": 0.8661519858617803,
+          "f1": 0.8662325581395349,
+          "correct": 9312,
+          "predicted": 10749,
+          "gold": 10751,
+          "masked_predictions": 24,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9977726218097448,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 939,
+          "single_surfaces": 10586,
+          "pretokenized_sentences": 939,
+          "pretokenized_tokens": 10775,
+          "pretokenized_labeled_tokens": 10751,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 8933,
+          "pretokenized_labeled_nonpunct_tokens": 8909,
+          "aligned_text_sentences": 939,
+          "aligned_text_tokens": 10775,
+          "aligned_text_labeled_tokens": 10751,
+          "multiword_surfaces": 189,
+          "multiple_external_heads": 24
+        }
+      },
+      "credit": "Celano, Giuseppe G. A.; Zeman, Daniel; Gamba, Federica",
+      "license": "CC-BY-NC-SA-2.5",
+      "revision": "63aba6ffd132ea5c0f453cad901bbd4547e1e70a",
+      "test": {
+        "la_perseus-ud-test.conllu": "git-blob:1d39422956aa5959d4a78c9959b6992e9f5ad24b"
+      }
+    },
+    "la_udante": {
+      "released": {
+        "pretokenized": {
+          "accuracy": 0.8524136900313855,
+          "correct": 11407,
+          "tokens": 13382,
+          "nonpunct_accuracy": 0.8335239771227453,
+          "nonpunct_correct": 9473,
+          "nonpunct_tokens": 11365,
+          "nonpunct_coverage": 0.9982433025911287,
+          "coverage": 0.9985076854200865
+        },
+        "span_pos": {
+          "precision": 0.8500074548978679,
+          "recall": 0.8520400538036168,
+          "f1": 0.8510225406777131,
+          "correct": 11402,
+          "predicted": 13414,
+          "gold": 13382,
+          "masked_predictions": 20,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9985076854200865,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 421,
+          "single_surfaces": 13328,
+          "pretokenized_sentences": 421,
+          "pretokenized_tokens": 13402,
+          "pretokenized_labeled_tokens": 13382,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 11385,
+          "pretokenized_labeled_nonpunct_tokens": 11365,
+          "aligned_text_sentences": 421,
+          "aligned_text_tokens": 13402,
+          "aligned_text_labeled_tokens": 13382,
+          "multiword_surfaces": 74,
+          "multiple_external_heads": 20
+        }
+      },
+      "names": {
+        "pretokenized": {
+          "accuracy": 0.8571215065012704,
+          "correct": 11470,
+          "tokens": 13382,
+          "nonpunct_accuracy": 0.8380114386273647,
+          "nonpunct_correct": 9524,
+          "nonpunct_tokens": 11365,
+          "nonpunct_coverage": 0.9982433025911287,
+          "coverage": 0.9985076854200865
+        },
+        "span_pos": {
+          "precision": 0.8547785895333234,
+          "recall": 0.8568225975190554,
+          "f1": 0.8557993730407524,
+          "correct": 11466,
+          "predicted": 13414,
+          "gold": 13382,
+          "masked_predictions": 20,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9985076854200865,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 421,
+          "single_surfaces": 13328,
+          "pretokenized_sentences": 421,
+          "pretokenized_tokens": 13402,
+          "pretokenized_labeled_tokens": 13382,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 11385,
+          "pretokenized_labeled_nonpunct_tokens": 11365,
+          "aligned_text_sentences": 421,
+          "aligned_text_tokens": 13402,
+          "aligned_text_labeled_tokens": 13382,
+          "multiword_surfaces": 74,
+          "multiple_external_heads": 20
+        }
+      },
+      "credit": "Cecchini, Flavio Massimiliano; Moretti, Giovanni; Passarotti, Marco; Sprugnoli, Rachele; Corbetta, Daniela; Favero, Federica; Gamba, Federica; de Laurentiis, Martina; Pedonese, Giulia; Peverelli, Andrea; Vagnoni, Elena; Tavoni, Mirko",
+      "license": "CC-BY-NC-SA-3.0",
+      "revision": "7acfe95ccff6ac8f122ba4695391ed03cfb29f89",
+      "test": {
+        "la_udante-ud-test.conllu": "git-blob:b7528a6f733ead0c133dfbed6c57de4fd502f85f"
+      }
+    }
+  }
+}

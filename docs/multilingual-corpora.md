@@ -48,6 +48,16 @@ These experimental models run on CPU with C++17 and ggml. Use the same language 
 
 The published models use project-trained POS and syntax weights. Only the compact rows of the scorecard describe this download. Original surfaces and UTF-8 byte ranges stay intact when Arabic, Hebrew or Persian clitics split. These scores use supplied boundaries and punctuation on one test corpus per language. Review analyses of historical genres manually.
 
+### Latin charters and chronicles
+
+Try the [Latin editions model](validation/nlp/latin-editions/README.md) with the same CLI and HTTP options as the distilled model. It reaches 96.18% supplied-token POS and 95.63% exact span and tag F1 on ITTB. On LLCT it reaches 79.96% supplied-token POS. The alternate alias `nlp-la-v3-editions-mixed` retains character tensors in F16 for closer agreement with PyTorch. Proper noun F1 falls on ITTB with the Q8 model, so the applications still select distilled Latin.
+
+```sh
+build-ar/crispembed --nlp la nlp-la-v3-editions 'Fredericus rex Sicilie litteras misit.'
+```
+
+[GitHub assets](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-latin-editions) · [Hugging Face](https://huggingface.co/cstr/CrispNLP-GGUF/tree/main/latin-editions)
+
 ### Distilled variants
 
 Use the [distilled release](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-distilled) with the same runtime. [Measurements](validation/nlp/distilled/README.md) cover supplied tokens, raw text, precision panels and the additional Arabic overlap test.

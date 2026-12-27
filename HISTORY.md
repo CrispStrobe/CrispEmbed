@@ -1,3 +1,7 @@
+## Latin charters and chronicles — 27 December 2026
+
+Added [an optional Latin POS model](docs/validation/nlp/latin-editions/README.md) trained with four openMGH editions from CrispFolio. The CLI and local HTTP server resolve `nlp-la-v3-editions` and `nlp-la-v3-editions-mixed` with the same ggml runtime as the distilled default. The release includes the source credits, training controls and separate proper noun results.
+
 ## Cross-corpus POS and literal clitic spans — 27 December 2026
 
 Added [eight evaluation-only tests](docs/validation/nlp/transfer/README.md) across the five languages. The C++ evaluator can emit separate POS tags for components that exactly cover a word’s original bytes with `--component-spans`. The default document format and GGUF downloads stay unchanged.
