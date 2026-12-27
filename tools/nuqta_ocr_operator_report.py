@@ -30,13 +30,13 @@ def expected_shapes(tokens, grid, vision):
     return result
 
 
-def read_log(log, shapes):
+def read_log(log, shapes, *, summary_name="OPERATORS", summary_fields=()):
     rows, summary = {}, None
     for line in log.read_text().splitlines():
         p = line.split()
         if not p:
             continue
-        if p[0] == "OPERATORS":
+        if p[0] == summary_name:
             if summary is not None:
                 raise ValueError("Repeated operator summary")
             summary = p[1:]
@@ -51,9 +51,32 @@ def read_log(log, shapes):
             raise ValueError(f"Bad operator record {name}")
         rows[name] = fields
     failures = sum(row[9] == "0" for row in rows.values())
-    if list(rows) != list(shapes) or summary != [f"comparisons={len(rows)}", f"strict_failures={failures}"]:
+    if list(rows) != list(shapes) or summary != [*summary_fields, f"comparisons={len(rows)}", f"strict_failures={failures}"]:
         raise ValueError("Wrong operator coverage")
     return rows
+
+
+def verify_rows(raw, tensors, shapes, rows):
+    import numpy as np
+    results = {}
+    for name, shape in shapes.items():
+        ref = tensors[name]
+        data = raw_tensor(raw, name, shape)
+        fields = rows[name]
+        if ref.shape != shape or not check_stats(data, ref, fields):
+            raise ValueError(f"Wrong native statistics {name}")
+        # A contiguous last-axis vector is one row in the probe, including
+        # convolution taps. Preserve the head axis on the recurrent state.
+        view = shape if len(shape) == 4 else (1, 1, -1, shape[-1])
+        stats = cache_rows(data.reshape(view), ref.reshape(view))
+        if not np.allclose([stats["min_cos"], stats["global_cos"]], list(map(float, fields[1:3])),
+                           rtol=1e-7, atol=1e-8):
+            raise ValueError(f"Wrong cosine {name}")
+        results[name] = dict(stats, sha256=hashlib.sha256(data.tobytes()).hexdigest(),
+                             max_abs=float(fields[3]), mean_abs=float(fields[4]), rms=float(fields[5]),
+                             native_norm=float(fields[6]), ref_norm=float(fields[7]), peak_row=int(fields[8]),
+                             passed=fields[9] == "1")
+    return results
 
 
 def report(directory, log, raw, vision):
@@ -91,24 +114,7 @@ def report(directory, log, raw, vision):
                 and name != "input.image_grid_thw" and sha != taps[name]["sha256"])):
             raise ValueError(f"Unverified tap {name}")
     np.testing.assert_array_equal(tensors["input.image_grid_thw"], capture["grid"])
-    results = {}
-    for name, shape in shapes.items():
-        ref = tensors[name]
-        data = raw_tensor(raw, name, shape)
-        fields = rows[name]
-        if ref.shape != shape or not check_stats(data, ref, fields):
-            raise ValueError(f"Wrong native statistics {name}")
-        # A contiguous last-axis vector is one row in the probe, including
-        # convolution taps. Preserve the head axis on the recurrent state.
-        view = shape if len(shape) == 4 else (1, 1, -1, shape[-1])
-        stats = cache_rows(data.reshape(view), ref.reshape(view))
-        if not np.allclose([stats["min_cos"], stats["global_cos"]], list(map(float, fields[1:3])),
-                           rtol=1e-7, atol=1e-8):
-            raise ValueError(f"Wrong cosine {name}")
-        results[name] = dict(stats, sha256=hashlib.sha256(data.tobytes()).hexdigest(),
-                             max_abs=float(fields[3]), mean_abs=float(fields[4]), rms=float(fields[5]),
-                             native_norm=float(fields[6]), ref_norm=float(fields[7]), peak_row=int(fields[8]),
-                             passed=fields[9] == "1")
+    results = verify_rows(raw, tensors, shapes, rows)
     return dict(reference=manifest["sha256"], log_sha256=digest(log), results=results)
 
 

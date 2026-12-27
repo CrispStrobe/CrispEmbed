@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the isolated CPU probes against the worktree ggml pin. No runtime registration.
 set -euo pipefail
-out=${1:?usage: bash tools/nuqta_ocr_probe_build.sh EMPTY_BUILD_DIRECTORY}
+out=${1:?usage: bash tools/nuqta_ocr_probe_build.sh EMPTY_BUILD_DIRECTORY [--grouped-only]}
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
 cd "$(dirname "$0")/.."
@@ -16,6 +16,10 @@ build() {
     shift
     "${CXX:-g++}" "${flags[@]}" "$@" "${link[@]}" -o "$out/$target"
 }
+if [[ ${2:-} == --grouped-only ]]; then
+    build test-nuqta-ocr-grouped tests/test_nuqta_ocr_grouped.cpp src/qwen35_delta.cpp src/lighton4b_physical_gdn_source_ops.cpp
+    exit 0
+fi
 build crispembed-quantize tools/quantize.cpp
 build test-nuqta-ocr-tokenizer tests/test_nuqta_ocr_tokenizer.cpp
 build test-qwen35-delta tests/test_qwen35_delta.cpp src/qwen35_delta.cpp src/lighton4b_physical_gdn_source_ops.cpp
