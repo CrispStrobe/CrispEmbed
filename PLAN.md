@@ -2,6 +2,13 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
+## CrispNLP document analysis
+
+- Claimed on `codex/crispnlp-pipeline` for `tools/crispnlp/` and
+  `.github/workflows/crispnlp.yml`. Extend the five-language demo runtime
+  with native lemma and feature training, entity rules and document export.
+  Check decoded output on hosted CI and preserve existing model and app pins.
+
 ## Shorter waits for ordinary CI — 26 December 2026
 
 - Verify [#365](https://github.com/CrispStrobe/CrispEmbed/pull/365) on
