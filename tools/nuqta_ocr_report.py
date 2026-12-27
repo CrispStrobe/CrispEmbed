@@ -12,12 +12,24 @@ THRESHOLDS = {"f32": 0.99, "f16": 0.98, "q8_0": 0.97, "q4_k": 0.94}
 
 def summarize(log, expected, precision):
     rows, steps, records = {}, [], {}
-    for line in log.read_text().splitlines():
+    native = {}
+    for line in log.read_text(encoding="utf-8").split("\n"):
         parts = line.split()
         if not parts:
             continue
         kind, *fields = parts
-        if kind == "DIFF":
+        if kind == "FRONTEND":
+            if ("prompt_tokens" in native or len(fields) != 3 or fields[:2] != ["rgb=exact", "prompt=exact"]
+                    or not fields[2].startswith("tokens=")):
+                raise ValueError("Invalid native input comparison")
+            native["prompt_tokens"] = int(fields[2].removeprefix("tokens="))
+        elif kind == "NATIVE_TEXT":
+            if "decoded" in native:
+                raise ValueError("Duplicate native text")
+            native["decoded"] = json.loads(line.removeprefix("NATIVE_TEXT "))
+            if not isinstance(native["decoded"], str) or not native["decoded"]:
+                raise ValueError("Missing native text")
+        elif kind == "DIFF":
             name, count, *rest = fields
             numbers = list(map(float, rest))
             if (name in rows or len(numbers) != 9 or not all(map(math.isfinite, numbers))
@@ -46,6 +58,13 @@ def summarize(log, expected, precision):
     if (expected != [s["reference"][0] for s in steps] or int(summary["steps"]) != n or summary["eos"] != "1"
             or len(rows) != 234 + 2 * n or len(rows) != int(metrics["comparisons"])):
         raise ValueError("Wrong reference IDs or coverage")
+    prompt = rows.get("input.mm_token_type_ids", {}).get("elements")
+    if not prompt or any(rows.get(f"generated.{i}.decoder.position_ids", {}).get("elements")
+                         != (4 if i else prompt * 4) for i in range(n)):
+        raise ValueError("Incomplete position history")
+    if native and (set(native) != {"prompt_tokens", "decoded"}
+                   or native["prompt_tokens"] != prompt):
+        raise ValueError("Incomplete native frontend evidence")
     scores = [rows[f"generated.scores.{i}"] for i in range(n)]
     if any(row["elements"] != 248320 for row in scores):
         raise ValueError("Incomplete vocabulary")
@@ -60,7 +79,10 @@ def summarize(log, expected, precision):
     if (len(failures) != int(summary["strict_failures"]) or minimum != float(summary["min_cos"])
             or not 0 <= int(metrics["calibrated_failures"]) <= len(failures)):
         raise ValueError("Inconsistent comparison totals")
-    return dict(log_sha256=digest(log), comparisons=len(rows), strict_failures=len(failures),
+    internal = [r for k, r in rows.items() if not k.startswith("generated.scores.") and not k.endswith(".logits")]
+    return dict(native=native, lowest_intermediate_row=min(internal, key=lambda r: r["min_cos"]),
+                lowest_intermediate_global=min(internal, key=lambda r: r["global_cos"]),
+                log_sha256=digest(log), comparisons=len(rows), strict_failures=len(failures),
                 calibrated_failures=int(metrics["calibrated_failures"]), first_failure=failures[0] if failures else None,
                 largest_error=max(rows.values(), key=lambda row: row["max_abs"]), steps=n,
                 worst_score=scores[worst], decision=steps[worst], first_difference=first,

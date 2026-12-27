@@ -17,6 +17,7 @@ build() {
     "${CXX:-g++}" "${flags[@]}" "$@" "${link[@]}" -o "$out/$target"
 }
 build crispembed-quantize tools/quantize.cpp
+build test-nuqta-ocr-tokenizer tests/test_nuqta_ocr_tokenizer.cpp
 build test-qwen35-delta tests/test_qwen35_delta.cpp src/qwen35_delta.cpp src/lighton4b_physical_gdn_source_ops.cpp
 build test-nuqta-ocr-diff tests/test_nuqta_ocr_diff.cpp \
     src/qwen35_{attention,decoder,delta,linear,vision,norm,positions,profile,image}.cpp \

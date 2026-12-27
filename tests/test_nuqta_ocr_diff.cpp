@@ -1,5 +1,11 @@
 // Diagnostic only. Pinned Nuqta 0.8B weights and trusted reference from nuqta_ocr_dump.py.
-// Replay prompt IDs and prepared RGB. No registry, tokenizer or app integration.
+// Default: replay original IDs and RGB. --png: independently compute both from
+// the file. --read: free generation with no reference loaded. No registration.
+#include "nuqta_ocr_tokenizer.h"
+#include "core/json.h"
+#define STB_IMAGE_IMPLEMENTATION
+#define STBI_ONLY_PNG
+#include "../ggml/examples/stb_image.h"
 #include "crispembed_diff.h"
 #include "ggml-cpu.h"
 #include "nuqta_ocr_profile.h"
@@ -175,32 +181,84 @@ void top(const floats & v) {
     std::printf(" %d %d %.9g", a, b, v[a] - v[b]);
 }
 
-void run(diagnostic & test, const core_gguf::tensor_map & weights, const string & mode) {
+struct crop {
+    int w = 0, h = 0;
+    std::vector<uint8_t> rgb;
+
+    void load(const char * path) {
+        // Restrict the probe to 8-bit PNG crops which Nuqta leaves at native
+        // size. Refuse pages requiring the separate Lanczos preparation step.
+        std::ifstream file(path, std::ios::binary | std::ios::ate);
+        auto length = file.tellg();
+        require(length > 0 && length <= 16 * 1024 * 1024, "PNG file size");
+        std::vector<uint8_t> bytes(static_cast<size_t>(length));
+        file.seekg(0);
+        require(bool(file.read(reinterpret_cast<char *>(bytes.data()), length)), "PNG input");
+        int channels = 0;
+        require(stbi_info_from_memory(bytes.data(), int(length), &w, &h, &channels) &&
+                    !stbi_is_16_bit_from_memory(bytes.data(), int(length)) && w > 0 && h > 0 && w <= 32768 &&
+                    h <= 32768 && w * h <= 2400000 && (std::min(w, h) < 450 || std::max(w, h) > 2 * std::min(w, h)),
+                "expected an 8-bit PNG crop");
+        int rh = 0, rw = 0, bound = 0;
+        require(planned_size(h, w, {}, rh, rw, bound) && rh >= 32 && rw >= 32 && int64_t(rh) * rw / 256 <= bound,
+                "outside native patch bound");
+        int width = 0, height = 0;
+        std::unique_ptr<unsigned char, decltype(&stbi_image_free)> rgba(
+            stbi_load_from_memory(bytes.data(), int(length), &width, &height, &channels, 4), stbi_image_free);
+        require(rgba && width == w && height == h, "PNG decode");
+        rgb.resize(size_t(w) * h * 3);
+        for (int i = 0; i < w * h; ++i) {
+            int alpha = rgba.get()[4 * i + 3];
+            for (int j = 0; j < 3; ++j)
+                rgb[3 * i + j] = uint8_t((alpha * rgba.get()[4 * i + j] + (255 - alpha) * 255 + 127) / 255);
+        }
+    }
+};
+
+void run(diagnostic & test, const core_gguf::tensor_map & weights, const string & mode,
+         const nuqta_ocr::tokenizer * tokenizer, const crop & input) {
     auto decoder = decoder_for(weights);
     vision_weights visual;
-    auto rgb_shape = test.ref.shape("input.rgb");
-    require(rgb_shape.size() == 3 && rgb_shape[0] == 3 && rgb_shape[1] <= 32768 && rgb_shape[2] <= 32768, "RGB shape");
-    auto pixels = test.values("input.rgb", rgb_shape);
-    for (float x : pixels) require(x >= 0 && x <= 255 && x == std::floor(x), "RGB value");
-    std::vector<uint8_t> rgb(pixels.begin(), pixels.end());
+    const bool independent = mode == "--read";
     image_inputs image;
-    require(preprocess_rgb(rgb.data(), int(rgb_shape[2]), int(rgb_shape[1]), {}, image), "preprocess");
+    if (tokenizer) {
+        require(preprocess_rgb(input.rgb.data(), input.h, input.w, {}, image), "native preprocess");
+        if (!independent) {
+            auto original = test.values("input.rgb", { 3, input.w, input.h });
+            require(std::equal(original.begin(), original.end(), input.rgb.begin(), input.rgb.end()),
+                    "original RGB mismatch");
+        }
+    } else {
+        auto rgb_shape = test.ref.shape("input.rgb");
+        require(rgb_shape.size() == 3 && rgb_shape[0] == 3 && rgb_shape[1] <= 32768 && rgb_shape[2] <= 32768,
+                "RGB shape");
+        auto pixels = test.values("input.rgb", rgb_shape);
+        for (float x : pixels) require(x >= 0 && x <= 255 && x == std::floor(x), "RGB value");
+        std::vector<uint8_t> rgb(pixels.begin(), pixels.end());
+        require(preprocess_rgb(rgb.data(), int(rgb_shape[2]), int(rgb_shape[1]), {}, image), "preprocess");
+    }
     int n = int(image.patches.size() / 1536);
-    test.measure("input.image_grid_thw", floats(image.grid.begin(), image.grid.end()), { 3, 1 }, true);
-    test.measure("input.pixel_values", image.patches, { 1536, n });
-    auto ids = test.ids("input.input_ids", 4096);
+    if (!independent)
+        test.measure("input.image_grid_thw", floats(image.grid.begin(), image.grid.end()), { 3, 1 }, true);
+    if (!independent) test.measure("input.pixel_values", image.patches, { 1536, n });
+    auto ids = tokenizer ? tokenizer->prompt(n / 4) : test.ids("input.input_ids", 4096);
+    if (tokenizer && !independent) {
+        require(ids == test.ids("input.input_ids", 4096), "native prompt differs from original");
+        std::printf("FRONTEND rgb=exact prompt=exact tokens=%zu\n", ids.size());
+    }
     int t = int(ids.size());
     std::vector<int> modalities;
     for (int id : ids) modalities.push_back(id == 248056);
-    test.measure("input.mm_token_type_ids", floats(modalities.begin(), modalities.end()), { t, 1 }, true);
+    if (!independent)
+        test.measure("input.mm_token_type_ids", floats(modalities.begin(), modalities.end()), { t, 1 }, true);
     position_outputs positions;
     require(image_positions(modalities, image.grid, 2, positions), "positions");
-    test.measure("prefill.decoder.position_ids", positions.generation, { t, 1, 4 }, true);
+    if (!independent) test.measure("prefill.decoder.position_ids", positions.generation, { t, 1, 4 }, true);
     vision_outputs v;
     require(map_small_vision(weights, visual) &&
                 vision_cpu(visual, {}, image.patches.data(), n, image.grid, threads, v),
             "vision");
-    test.vision(v, n);
+    if (!independent) test.vision(v, n);
     if (mode == "--inject-merger") v.merged = test.values("prefill.vision.merger", { 1024, n / 4 });
     floats hidden;
     require(embed_cpu(decoder.embedding, ids, hidden), "embedding");
@@ -212,21 +270,12 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
             off += 1024;
         }
     require(off == v.merged.size(), "unused image tokens");
-    test.measure("prefill.decoder.inputs_embeds", hidden, { 1024, t, 1 });
+    if (!independent) test.measure("prefill.decoder.inputs_embeds", hidden, { 1024, t, 1 });
     decoder_outputs current;
     converted_weight_cache cache(converted_weight_cache::maximum_budget);
     cache.get(decoder.head, threads);
     require(decoder_cpu(decoder, {}, hidden.data(), positions.axes.data(), 1, t, threads, nullptr, current, &cache),
             "prefill");
-    test.decode("prefill", current, t);
-    if (mode != "full") {
-        require(test.names.size() == 122, "prefill coverage");
-        std::printf("PARTIAL %s strict_failures=%d\n", mode.c_str(), test.failures);
-        return;
-    }
-    auto expected = test.ids("generated.ids", 256);
-    require(expected.size() >= 2 && stop(expected.back()) && !std::any_of(expected.begin(), expected.end() - 1, stop),
-            "EOS");
     auto advance = [&](decoder_outputs & state, int id, bool observe) {
         floats token, axes;
         int past = state.cache.tokens;
@@ -242,6 +291,32 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
         state = std::move(next);
         if (observe) test.decode("cached", state, 1);
     };
+    if (independent) {
+        std::vector<int> generated;
+        for (int i = 0; i < 256; ++i) {
+            int selected = argmax(current.logits);
+            generated.push_back(selected);
+            if (stop(selected)) {
+                auto text = tokenizer->decode(generated);
+                require(!text.empty(), "empty generation");
+                std::fprintf(stderr, "prompt=%zu generated=%zu eos=%d\n", ids.size(), generated.size(), selected);
+                require(std::fwrite(text.data(), 1, text.size(), stdout) == text.size() && !std::fflush(stdout),
+                        "output");
+                return;
+            }
+            advance(current, selected, false);
+        }
+        throw std::runtime_error("truncated generation");
+    }
+    test.decode("prefill", current, t);
+    if (mode != "full") {
+        require(test.names.size() == 122, "prefill coverage");
+        std::printf("PARTIAL %s strict_failures=%d\n", mode.c_str(), test.failures);
+        return;
+    }
+    auto expected = test.ids("generated.ids", 256);
+    require(expected.size() >= 2 && stop(expected.back()) && !std::any_of(expected.begin(), expected.end() - 1, stop),
+            "EOS");
     // Share an identical prefix. At the first disagreement, fork the untouched cache
     // and finish independent greedy decoding without feeding it any reference IDs.
     std::vector<int> greedy;
@@ -288,6 +363,13 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
             "full prefix");
     test.decode("full_prefix", full, t + 1);
     require(test.names.size() == 234 + 2 * expected.size(), "generation coverage");
+    if (tokenizer) {
+        auto original = tokenizer->decode(expected);
+        auto bytes = test.values("input.decoded_utf8", { int64_t(original.size()) });
+        require(std::equal(bytes.begin(), bytes.end(), reinterpret_cast<const unsigned char *>(original.data())),
+                "native decoding of original IDs differs");
+        std::printf("NATIVE_TEXT \"%s\"\n", core_json::json_escape_strict(tokenizer->decode(greedy)).c_str());
+    }
     std::printf("GREEDY");
     for (int token : greedy) std::printf(" %d", token);
     std::printf("\nCOMPLETE steps=%zu min_cos=%.9g strict_failures=%d first_diff=%d eos=%d\n", expected.size(),
@@ -299,9 +381,18 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
 int main(int argc, char ** argv) {
     try {
         auto start = std::chrono::steady_clock::now();
-        string mode = argc == 4 ? argv[3] : "full";
-        require((argc == 3 || argc == 4) && (mode == "full" || mode == "--prefill" || mode == "--inject-merger"),
-                "weights.gguf official-delta.gguf [--prefill|--inject-merger]");
+        const bool read = argc == 5 && string(argv[2]) == "--read";
+        const bool png = argc == 6 && string(argv[3]) == "--png";
+        string mode = read ? "--read" : argc == 4 ? argv[3] : "full";
+        require(read || png || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger")),
+                "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--prefill|--inject-merger|--png "
+                "tokenizer.json crop.png]}");
+        crop input;
+        std::unique_ptr<nuqta_ocr::tokenizer> tokenizer;
+        if (read || png) {
+            input.load(argv[argc - 1]);
+            tokenizer = std::make_unique<nuqta_ocr::tokenizer>(argv[argc - 2]);
+        }
         auto meta = std::unique_ptr<gguf_context, decltype(&gguf_free)>(core_gguf::open_metadata(argv[1]), gguf_free);
         require(meta && core_gguf::kv_str(meta.get(), "general.architecture", "") == "nuqta_ocr_probe" &&
                     core_gguf::kv_str(meta.get(), "nuqta.recurrent", "") == spec.recurrent &&
@@ -309,14 +400,15 @@ int main(int argc, char ** argv) {
                         "a82bd43ace70f6bc3139a65e671541b6245a7ca6",
                 "unexpected weights");
         diagnostic test;
-        require(test.ref.load(argv[2]), "reference");
+        if (!read) require(test.ref.load(argv[2]), "reference");
         auto backend =
             std::unique_ptr<ggml_backend, decltype(&ggml_backend_free)>(ggml_backend_cpu_init(), ggml_backend_free);
         core_gguf::WeightLoad loaded;
         auto cleanup = std::unique_ptr<core_gguf::WeightLoad, void (*)(core_gguf::WeightLoad *)>(
             &loaded, [](auto * p) { core_gguf::free_weights(*p); });
         require(backend && core_gguf::load_weights(argv[1], backend.get(), "nuqta-probe", loaded), "load");
-        run(test, loaded.tensors, mode);
+        run(test, loaded.tensors, mode, tokenizer.get(), input);
+        if (read) return 0;
         double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
         long peak_kib = -1;
 #ifdef __linux__
