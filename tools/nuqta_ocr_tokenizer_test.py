@@ -42,12 +42,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path)
     parser.add_argument("tokenizer", type=Path)
+    parser.add_argument("--4b", dest="large", action="store_true", help="use the pinned 4B original directory")
     args = parser.parse_args()
     if tokenizers.__version__ != "0.22.2" or args.tokenizer.name != "tokenizer.json":
         raise ValueError("Requires tokenizers 0.22.2 and original tokenizer.json")
-    check(args.tokenizer.parent, {"tokenizer.json": SOURCE["tokenizer.json"]})
+    options = ["--4b"] if args.large else []
     path = Path(__file__).resolve().parents[1] / "tests/results/ocr-portfolio/nuqta/08b/invoice-capture.json"
     anchor = json.loads(path.read_text())
+    if args.large:
+        from nuqta_ocr_4b import rendered_prompt
+        anchor["rendered_prompt"] = rendered_prompt(args.tokenizer.parent)
+    else:
+        check(args.tokenizer.parent, {"tokenizer.json": SOURCE["tokenizer.json"]})
     tokenizer = tokenizers.Tokenizer.from_file(str(args.tokenizer))
     if tokenizer.get_vocab_size() != 248077 or tokenizer.decode(anchor["f32"]["ids"]) != anchor["f32"]["text"]:
         raise ValueError("Invalid original decoder")
@@ -58,15 +64,19 @@ def main():
                 writer.write(json.dumps(case, ensure_ascii=False) + "\n")
         binary = str(args.binary.resolve())
         with cases.open("rb") as stream:
-            subprocess.run([binary, str(args.tokenizer)], stdin=stream, check=True, timeout=90)
+            subprocess.run([binary, str(args.tokenizer), *options], stdin=stream, check=True, timeout=90)
         bad = Path(work) / "bad.json"
         data = bytearray(args.tokenizer.read_bytes())
         data[-1] ^= 1
         bad.write_bytes(data)
-        probe = subprocess.run([binary, str(bad)], input=b"", capture_output=True, timeout=15)
+        probe = subprocess.run([binary, str(bad), *options], input=b"", capture_output=True, timeout=15)
         if probe.returncode != 2 or b"pin mismatch" not in probe.stderr:
             raise ValueError("Failed to reject corrupt tokenizer")
-        print("PASS tokenizer pin corruption control")
+        other = [] if args.large else ["--4b"]
+        probe = subprocess.run([binary, str(args.tokenizer), *other], input=b"", capture_output=True, timeout=15)
+        if probe.returncode != 2 or b"pin mismatch" not in probe.stderr:
+            raise ValueError("Failed to reject wrong profile")
+        print("PASS tokenizer corruption and cross-profile controls")
 
 
 if __name__ == "__main__":

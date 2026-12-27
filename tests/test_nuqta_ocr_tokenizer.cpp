@@ -5,8 +5,10 @@
 
 int main(int argc, char ** argv) {
     try {
-        if (argc != 2) throw std::runtime_error("expected original tokenizer.json");
-        nuqta_ocr::tokenizer tokenizer(argv[1]);
+        bool large = argc == 3 && std::string(argv[2]) == "--4b";
+        if (argc != 2 && !large) throw std::runtime_error("expected original tokenizer.json [--4b]");
+        using profile = nuqta_ocr::tokenizer::profile;
+        nuqta_ocr::tokenizer tokenizer(argv[1], large ? profile::large : profile::small);
         std::string line;
         int prompts = 0, texts = 0, sequences = 0;
         while (std::getline(std::cin, line)) {

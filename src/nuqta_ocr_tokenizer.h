@@ -1,6 +1,7 @@
 #pragma once
-// Isolated 0.8B original tokenizer for the diagnostic graph. Accept only the
-// reviewed snapshot. No implicit profile selection in the shared Qwen loader.
+// Original single-input diagnostic tokenizer. The reviewed 4B JSON enables
+// left padding for batches. Both profiles have the same added tokens and BPE.
+// Never infer a different profile from the supplied file.
 #include "core/bpe.h"
 #include "core/json_value.h"
 #include "core/nfc.h"
@@ -18,13 +19,17 @@ class tokenizer {
     std::vector<int> added;
 
 public:
-    explicit tokenizer(const std::string & path) {
+    enum class profile { small, large };
+
+    explicit tokenizer(const std::string & path, profile selected = profile::small) {
         std::ifstream file(path, std::ios::binary);
-        std::string bytes(19989325, '\0');
+        const auto expected = selected == profile::small
+            ? "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+            : "6f32ce20dc35f57a7f9ad1eac03525bd7d30f9df8cea6507e958279cc3657706";
+        std::string bytes(selected == profile::small ? 19989325 : 19989492, '\0');
         if (!file.read(bytes.data(), bytes.size()) || file.peek() != EOF ||
-            core_sha256::bytes(bytes.data(), bytes.size()) !=
-                "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523")
-            throw std::runtime_error("Nuqta 0.8B tokenizer pin mismatch");
+            core_sha256::bytes(bytes.data(), bytes.size()) != expected)
+            throw std::runtime_error("Nuqta tokenizer pin mismatch");
         // The digest fixes the NFC, isolated split, single-digit byte-level
         // tokenizer, no dropout and exact matching of the 33 added pieces.
         const auto root = core_json_value::parse(bytes);

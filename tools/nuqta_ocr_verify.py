@@ -6,7 +6,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from nuqta_ocr_dump import SOURCE, UPSTREAM, check, digest, profile, validate_ids
+from nuqta_ocr_dump import UPSTREAM, check, digest, original_profile, profile, validate_ids
 
 
 def restore(root):
@@ -38,12 +38,13 @@ def restore(root):
         target.hardlink_to(pending)
 
 
-def verify(root):
+def verify(root, *, large=False):
     import gguf
     import numpy as np
 
     receipt = json.loads((root / "capture.json").read_text())
-    if (receipt["revision"] != profile.SOURCE_REVISION or receipt["source_hashes"] != SOURCE
+    model_id, revision, pins, depths = original_profile(large)
+    if (receipt["source"] != model_id or receipt["revision"] != revision or receipt["source_hashes"] != pins
             or receipt["upstream_hashes"] != UPSTREAM or receipt["upstream"] != profile.PREPROCESS_REVISION):
         raise ValueError("Unexpected capture pins")
     required = {"prepared.png", "reference.json", "reference.npz", "official-delta.gguf", "bf16.npz"}
@@ -51,7 +52,8 @@ def verify(root):
         raise ValueError("Incomplete artifact hashes")
     check(root, {name: receipt["artifacts"][name] for name in required})
     report = json.loads((root / "reference.json").read_text())
-    if report["missing_stages"] or report["generated_ids"] != [receipt["f32"]["ids"]]:
+    if ((report["vision_layers"], report["decoder_layers"]) != depths
+            or report["missing_stages"] or report["generated_ids"] != [receipt["f32"]["ids"]]):
         raise ValueError("Incomplete original stages")
     reader = gguf.GGUFReader(root / "official-delta.gguf")
     tensors = {t.name: t for t in reader.tensors}
@@ -92,7 +94,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--restore", action="store_true", help="restore an absent NPZ before verification")
+    parser.add_argument("--4b", dest="large", action="store_true", help="expect the pinned 4B capture")
     args = parser.parse_args()
     if args.restore:
         restore(args.directory)
-    verify(args.directory)
+    verify(args.directory, large=args.large)

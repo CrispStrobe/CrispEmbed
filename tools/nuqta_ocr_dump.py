@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline Nuqta 0.8B original BF16 and eager F32 controls for small RGB fixtures."""
+"""Offline Nuqta 0.8B and 4B original BF16 and eager F32 controls for small RGB fixtures."""
 import argparse
 from functools import partial
 import hashlib
@@ -57,12 +57,21 @@ def validate_ids(ids, count):
         raise ValueError("Incomplete score history or wrong stop position")
 
 
-def capture(root, source, image_path, out, limit=64, threads=4):
+def original_profile(large):
+    if large:
+        from nuqta_ocr_4b import FILES, WEIGHTS, REVISION
+        pins = {**FILES, **{k: v[1] for k, v in WEIGHTS.items()}}
+        return profile.LARGE_MODEL.removesuffix("-GGUF"), REVISION, pins, (24, 34)
+    return profile.MODEL.removesuffix("-GGUF"), profile.SOURCE_REVISION, SOURCE, (12, 26)
+
+
+def capture(root, source, image_path, out, limit=64, threads=4, *, large=False):
     import numpy as np
     import torch
     from transformers import AutoProcessor
 
-    check(root, SOURCE)
+    model_id, revision, pins, depths = original_profile(large)
+    check(root, pins)
     if not 1 <= limit <= 256 or not 1 <= threads <= 8:
         raise ValueError("Diagnostic bounds exceeded")
     torch.set_num_threads(threads)
@@ -93,7 +102,7 @@ def capture(root, source, image_path, out, limit=64, threads=4):
     validate_ids(ids, sum(name.startswith("generated.scores.") for name in stages))
     if (report["rendered_prompt"] != template(messages, tokenize=False)
             or set(report["generation_config"]["eos_token_id"]) != STOPS
-            or (report["vision_layers"], report["decoder_layers"]) != (12, 26)):
+            or (report["vision_layers"], report["decoder_layers"]) != depths):
         raise ValueError("Incompatible generation profile")
     with np.load(out / "reference.npz") as data:
         for name, tensor in expected.items():
@@ -104,6 +113,10 @@ def capture(root, source, image_path, out, limit=64, threads=4):
             score = data[f"generated.scores.{i}"]
             if score.shape != (1, 248320) or score.argmax() != token:
                 raise ValueError(f"Invalid original score row {i}")
+    if large:
+        # Release eager model hooks before allocating the independent BF16 backend.
+        import gc
+        gc.collect()
     # Execute the author's own backend. Observe its unmodified greedy sequences.
     original = backend.TransformersBackend(str(root), device_map="cpu")
     captured = []
@@ -128,8 +141,8 @@ def capture(root, source, image_path, out, limit=64, threads=4):
             or scores.shape != (len(bf_ids), 248320) or scores.argmax(1).tolist() != bf_ids):
         raise ValueError("Invalid BF16 generation")
     np.savez(out / "bf16.npz", ids=bf_ids, scores=scores)
-    summary = dict(source=profile.MODEL.removesuffix("-GGUF"), revision=profile.SOURCE_REVISION,
-                   upstream=profile.PREPROCESS_REVISION, source_hashes=SOURCE, upstream_hashes=UPSTREAM,
+    summary = dict(source=model_id, revision=revision,
+                   upstream=profile.PREPROCESS_REVISION, source_hashes=pins, upstream_hashes=UPSTREAM,
                    versions={k: version(k) for k in ("torch", "torchvision", "transformers", "tokenizers",
                                                      "numpy", "pillow", "gguf", "accelerate")},
                    threads=threads, max_new_tokens=limit, stops=sorted(STOPS), enable_thinking=False,
@@ -147,5 +160,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("model", "upstream_src_nuqta", "image", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--4b", dest="large", action="store_true", help="require both original 4B shards")
     opt = parser.parse_args()
-    capture(opt.model, opt.upstream_src_nuqta, opt.image, opt.output)
+    capture(opt.model, opt.upstream_src_nuqta, opt.image, opt.output, large=opt.large)
