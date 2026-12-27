@@ -1,0 +1,62 @@
+{
+  "character": {
+    "min_cos": 0.9999956375314011,
+    "max_abs": 0.12992666325683544,
+    "exact_tokens": 136,
+    "total_tokens": 136,
+    "sentences": 16,
+    "f16": [
+      "pos.chars.*",
+      "pos.char.*",
+      "pos.trans.*"
+    ],
+    "bytes": 6168032
+  },
+  "sentence": {
+    "min_cos": 0.9999921884987253,
+    "max_abs": 0.18193533436279274,
+    "exact_tokens": 136,
+    "total_tokens": 136,
+    "sentences": 16,
+    "f16": [
+      "pos.l*",
+      "pos.highway*",
+      "pos.gate*"
+    ],
+    "bytes": 6998464
+  },
+  "projection": {
+    "min_cos": 0.9999897977303416,
+    "max_abs": 0.23546220955810604,
+    "exact_tokens": 135,
+    "total_tokens": 136,
+    "sentences": 16,
+    "f16": [
+      "pos.upos*"
+    ],
+    "bytes": 6173568
+  },
+  "lexical": {
+    "min_cos": 0.9999909562975284,
+    "max_abs": 0.2945966343627937,
+    "exact_tokens": 135,
+    "total_tokens": 136,
+    "sentences": 16,
+    "f16": [
+      "pos.word.*"
+    ],
+    "bytes": 7202336
+  },
+  "recurrent": {
+    "min_cos": 0.999991901324416,
+    "max_abs": 0.12452127517089906,
+    "exact_tokens": 136,
+    "total_tokens": 136,
+    "sentences": 16,
+    "f16": [
+      "pos.l*",
+      "pos.chars.*"
+    ],
+    "bytes": 6829504
+  }
+}

@@ -2260,3 +2260,28 @@ target_include_directories(test-lighton4b-physical-rope PRIVATE src ggml/include
 target_link_libraries(test-lighton4b-physical-rope PRIVATE crispembed-qwen35-delta crispembed-core)
 
 endif() # NOT iOS: LightOn4B/Qwen3.5 validation executables
+
+set(_crisp_nlp_default ON)
+if(EMSCRIPTEN OR ANDROID OR CMAKE_SYSTEM_NAME STREQUAL "iOS")
+    set(_crisp_nlp_default OFF)
+endif()
+option(CRISPEMBED_ARABIC_NLP "Build the multilingual document pipeline and CLI" ${_crisp_nlp_default})
+unset(_crisp_nlp_default)
+if(CRISPEMBED_ARABIC_NLP)
+    set_source_files_properties(src/nlp/arabic.cpp PROPERTIES COMPILE_DEFINITIONS CRISP_AR_FULL)
+    foreach(target crispembed crispembed-shared)
+        if(TARGET ${target})
+            target_sources(${target} PRIVATE src/nlp/arabic.cpp src/nlp/context.cpp src/nlp/tokenizer.cpp
+                src/arabic_morph.cpp src/nlp/c_api.cpp)
+            if(MSVC)
+                target_compile_options(${target} PRIVATE /utf-8)
+            endif()
+        endif()
+    endforeach()
+    foreach(target crispembed-cli crispembed-server)
+        if(TARGET ${target})
+            target_compile_definitions(${target} PRIVATE CRISP_AR_FULL)
+        endif()
+    endforeach()
+    add_subdirectory(tools/arabic_nlp)
+endif()

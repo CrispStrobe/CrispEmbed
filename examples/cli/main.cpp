@@ -19,6 +19,10 @@
 #include "model_mgr.h"
 #include "inpaint_cli.h"
 #include "diacritize_cli.h"
+#ifdef CRISP_AR_FULL
+#include "nlp/pipeline.h"
+#include <iostream>
+#endif
 #include "doc_split_cli.h"
 #include "vit_embed.h"
 #include "clip_text_embed.h"
@@ -265,6 +269,10 @@ static void print_usage(const char * prog) {
     fprintf(stderr, "  texteller-3 (printed+handwritten math OCR, 310M)\n");
     inpaint_cli::print_help(stderr);
     doc_split_cli::print_help(stderr);
+#ifdef CRISP_AR_FULL
+    fprintf(stderr, "  --nlp LANG MODEL  Analyze ar, he, grc, la or fa as JSON (experimental)\n");
+    fprintf(stderr, "  --arabic-nlp MODEL  Analyze Arabic text as JSON (experimental)\n");
+#endif
     diacritize_cli::print_help(stderr);
     fprintf(stderr, "\n");
 }
@@ -338,6 +346,9 @@ static int cli_main(int argc, char ** argv) {
     std::string detect_split_path;          // --detect-split FILE: report two-up page split
     std::string detect_content_path;        // --detect-content FILE: report content bbox
     std::string ocr_pipeline_path;          // --ocr-pipeline FILE: full orchestrator
+#ifdef CRISP_AR_FULL
+    std::string arabic_model, nlp_language = "ar";
+#endif
     diacritize_cli::options diacritize;     // --diacritize MODEL
     doc_split_cli::options doc_split;       // --doc-split MODEL and its page inputs
     bool pipeline_denoise = false;          // --denoise: NAFNet tier-2 in the pipeline
@@ -565,6 +576,15 @@ static int cli_main(int argc, char ** argv) {
             handled = false;
         }
         // MSVC caps nested blocks (C1061); the option chain is split in two.
+#ifdef CRISP_AR_FULL
+        if (!handled && (strcmp(argv[i], "--arabic-nlp") == 0 || strcmp(argv[i], "--nlp") == 0)) {
+            const bool generic = strcmp(argv[i], "--nlp") == 0;
+            if (!arabic_model.empty() || i + (generic ? 2 : 1) >= argc) return 1;
+            if (generic) nlp_language = argv[++i];
+            arabic_model = argv[++i];
+            continue;
+        }
+#endif
         if (handled || doc_split_cli::parse(argc, argv, i, doc_split) ||
             diacritize_cli::parse(argc, argv, i, diacritize))
             continue;
@@ -1358,6 +1378,27 @@ static int cli_main(int argc, char ** argv) {
         return 0;
     }
 
+#ifdef CRISP_AR_FULL
+    if (!arabic_model.empty()) {
+        if (texts.empty() || !file_path.empty()) {
+            fprintf(stderr, "NLP expects one or more text arguments\n");
+            return 1;
+        }
+        try {
+            crispnlp::Options options;
+            options.language = nlp_language;
+            options.model = crispembed_mgr::resolve_model(arabic_model, true, accepted_license);
+            if (options.model.empty()) return 1;
+            options.threads = threads_set ? n_threads : 1;
+            crispnlp::Pipeline pipeline(options);
+            for (const auto & text : texts) std::cout << pipeline.process(text).json() << std::endl;
+            return 0;
+        } catch (const std::exception & e) {
+            fprintf(stderr, "NLP: %s\n", e.what());
+            return 1;
+        }
+    }
+#endif
     if (!diacritize.model.empty()) {
         diacritize.model = crispembed_mgr::resolve_model(diacritize.model, true, accepted_license);
         if (diacritize.model.empty()) return 1;

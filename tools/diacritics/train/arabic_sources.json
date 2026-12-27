@@ -1,0 +1,82 @@
+{
+  "al-kafi.csv": {
+    "file": "authors/al-kulayni/works/al-kafi/thaqalayn/ar-vol-8-vocalized.csv",
+    "hash": "2dc4f5ae2b362af8c93ec03a4302c5b707c20534b5926f84d6c0d2cc82fd4af6",
+    "pin": "76acb123673ed714576ae4ca84b9eb70591af9f9",
+    "role": "train",
+    "licence": "CC-BY-4.0",
+    "credit": "Thaqalayn (Stichting Thaqalayn), https://thaqalayn.com/terms. Arabic text only."
+  },
+  "nahj-al-balagha.csv": {
+    "file": "authors/al-sharif-al-radi/works/nahj-al-balagha/thaqalayn/ar-vocalized.csv",
+    "hash": "5ab6eace4f79fd72a499777b869ccb5273793e0861ceb8e8a1b3d667ccece6b1",
+    "pin": "76acb123673ed714576ae4ca84b9eb70591af9f9",
+    "role": "control",
+    "licence": "CC-BY-4.0",
+    "credit": "Thaqalayn (Stichting Thaqalayn), https://thaqalayn.com/terms. Arabic text only."
+  },
+  "sifat-al-shia.csv": {
+    "file": "authors/al-saduq/works/sifat-al-shia/thaqalayn/ar-vocalized.csv",
+    "hash": "8b5599e8d226ccb9d528bc318ccd81895c0f5336ad79102422ea1e23154c82bb",
+    "pin": "76acb123673ed714576ae4ca84b9eb70591af9f9",
+    "role": "control",
+    "licence": "CC-BY-4.0",
+    "credit": "Thaqalayn (Stichting Thaqalayn), https://thaqalayn.com/terms. Arabic text only."
+  },
+  "test.csv": {
+    "file": "authors/al-mawardi/works/adab-al-dunya-wa-al-din/clartts/ar-test.csv",
+    "hash": "091e880635a4331909ed94a1dede6f65056d6c10aa7e793db318299c02f84fcd",
+    "pin": "76acb123673ed714576ae4ca84b9eb70591af9f9",
+    "role": "control",
+    "licence": "CC-BY-4.0",
+    "credit": "ClArTTS: Ajinkya Kulkarni, Atharva Kulkarni, Sara Abedalmon’em Mohammad Shatnawi and Hanan Aldarmaki (2023), doi:10.21437/Interspeech.2023-2224."
+  },
+  "train.csv": {
+    "file": "authors/al-mawardi/works/adab-al-dunya-wa-al-din/clartts/ar-train.csv",
+    "hash": "6ab79d3719bd7c84793caba93f14beee9626c44969348b15dfc91fe02fcc553f",
+    "pin": "76acb123673ed714576ae4ca84b9eb70591af9f9",
+    "role": "train",
+    "licence": "CC-BY-4.0",
+    "credit": "ClArTTS: Ajinkya Kulkarni, Atharva Kulkarni, Sara Abedalmon’em Mohammad Shatnawi and Hanan Aldarmaki (2023), doi:10.21437/Interspeech.2023-2224."
+  },
+  "al-kafi-vol-1-book-1.csv": {
+    "file": "authors/al-kulayni/works/al-kafi-vol-1-book-1/thaqalayn/ar-vocalized.csv",
+    "pin": "b4253ecdc1f70891806e56ff7956761b0461601d",
+    "hash": "2851538c6359cfe1ccd320a9fed8ed1a2be2bcb689de7cf62065cf61db124c61",
+    "licence": "CC-BY-4.0",
+    "credit": "Muḥammad ibn Yaʿqūb al-Kulaynī, al-Kāfī, vol. 1, book 1 — Kitāb al-ʿaql wa-l-ǧahl. Stichting Thaqalayn, https://thaqalayn.com/book/1, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Muhammad Sarwar excluded along with commentary and grades.",
+    "role": "train"
+  },
+  "al-kafi-vol-1-book-2.csv": {
+    "file": "authors/al-kulayni/works/al-kafi-vol-1-book-2/thaqalayn/ar-vocalized.csv",
+    "pin": "b4253ecdc1f70891806e56ff7956761b0461601d",
+    "hash": "a65719530738b42830e26f2383f7a0046d4099a356d28433aa79bc354241e774",
+    "licence": "CC-BY-4.0",
+    "credit": "Muḥammad ibn Yaʿqūb al-Kulaynī, al-Kāfī, vol. 1, book 2 — Kitāb faḍl al-ʿilm. Stichting Thaqalayn, https://thaqalayn.com/book/1, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Muhammad Sarwar excluded along with commentary and grades.",
+    "role": "train"
+  },
+  "al-kafi-vol-1-book-3.csv": {
+    "file": "authors/al-kulayni/works/al-kafi-vol-1-book-3/thaqalayn/ar-vocalized.csv",
+    "pin": "b4253ecdc1f70891806e56ff7956761b0461601d",
+    "hash": "893a8f63befd78ee8002677c4b837153159beae7db00d766edd482caaef5ffe4",
+    "licence": "CC-BY-4.0",
+    "credit": "Muḥammad ibn Yaʿqūb al-Kulaynī, al-Kāfī, vol. 1, book 3 — Kitāb al-tawḥīd. Stichting Thaqalayn, https://thaqalayn.com/book/1, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Muhammad Sarwar excluded along with commentary and grades.",
+    "role": "dev"
+  },
+  "uyun-akhbar-al-rida-vol-1.csv": {
+    "file": "authors/al-saduq/works/uyun-akhbar-al-rida-vol-1/thaqalayn/ar-vocalized.csv",
+    "pin": "b4253ecdc1f70891806e56ff7956761b0461601d",
+    "hash": "3eb69eb7d986bb425bbec8bc4237acf4434e3f764f898146a4f21f2e209f73bc",
+    "licence": "CC-BY-4.0",
+    "credit": "Ibn Bābawayh al-Ṣadūq, ʿUyūn aḫbār al-Riḍā, vol. 1 (reports). Stichting Thaqalayn, https://thaqalayn.com/book/11, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Dr. Ali Peiravi excluded along with commentary and grades.",
+    "role": "test"
+  },
+  "uyun-akhbar-al-rida-vol-2.csv": {
+    "file": "authors/al-saduq/works/uyun-akhbar-al-rida-vol-2/thaqalayn/ar-vocalized.csv",
+    "pin": "b4253ecdc1f70891806e56ff7956761b0461601d",
+    "hash": "7a0ed2f8df4104a35e0c5f8af902c8306b53d1552b347c6904e4d392a87df867",
+    "licence": "CC-BY-4.0",
+    "credit": "Ibn Bābawayh al-Ṣadūq, ʿUyūn aḫbār al-Riḍā, vol. 2 (reports). Stichting Thaqalayn, https://thaqalayn.com/book/12, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Dr. Ali Peiravi excluded along with commentary and grades.",
+    "role": "test"
+  }
+}

@@ -1,0 +1,1446 @@
+{
+  "ar": {
+    "compact": {
+      "accuracy": 0.8558015040149551,
+      "hits": 20143,
+      "scored": 23537,
+      "pretokenized": {
+        "accuracy": 0.8558015040149551,
+        "correct": 20143,
+        "tokens": 23537,
+        "nonpunct_accuracy": 0.843984175005818,
+        "nonpunct_correct": 18133,
+        "nonpunct_tokens": 21485,
+        "nonpunct_coverage": 0.9700212199196352,
+        "coverage": 0.9725631172265609
+      },
+      "span_pos": {
+        "precision": 0.8553710232340823,
+        "recall": 0.855589072524111,
+        "f1": 0.8554800339847068,
+        "correct": 20138,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "compact/ar/ar_v3_md-f32.gguf": {
+          "min_cos": 0.999999999999995,
+          "max_abs": 5.728125000104001e-06,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "sha256": "d56d995c9d3dc2a32afa72db464c638b6d095259fe3594a135b774663768a782",
+          "bytes": 25368352
+        },
+        "compact/ar/ar_v3_md-f16.gguf": {
+          "min_cos": 0.9999999976280229,
+          "max_abs": 0.0032997388183595433,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "sha256": "cd844176d87e9b82726b1150b98eee07ad97255b6df225f7138b2ee81ccb6af4",
+          "bytes": 14956288
+        },
+        "compact/ar/ar_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999908768204929,
+          "max_abs": 0.13194087452392544,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "sha256": "6fcaee43103c73cae18729925a4cc54a1da41c30be8da830f411b4226d7fb737",
+          "bytes": 10084288
+        },
+        "compact/ar/ar_v3_md-q4_0.gguf": {
+          "min_cos": 0.9989541111328655,
+          "max_abs": 1.858933425170898,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "sha256": "3125141993317cfa6b9e2e6f0259b1efb2268ccd26eff44a78e0af8f5b99d35c",
+          "bytes": 7485856
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.9995671374331687,
+          "max_abs": 1.5379352693115251,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*",
+            "arc.weight"
+          ],
+          "bytes": 7578016
+        },
+        "sentence": {
+          "min_cos": 0.9990141521906962,
+          "max_abs": 1.5221328632080073,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*",
+            "arc.weight"
+          ],
+          "bytes": 8851872
+        },
+        "projection": {
+          "min_cos": 0.9991045275149549,
+          "max_abs": 1.6183510251708988,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*",
+            "arc.weight"
+          ],
+          "bytes": 7587776
+        },
+        "lexical": {
+          "min_cos": 0.9991277677071695,
+          "max_abs": 1.3019800177661134,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*",
+            "arc.weight"
+          ],
+          "bytes": 8830048
+        },
+        "recurrent": {
+          "min_cos": 0.9995438278778584,
+          "max_abs": 1.6262245251708976,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*",
+            "arc.weight"
+          ],
+          "bytes": 8592800
+        }
+      }
+    },
+    "reference": {
+      "accuracy": 0.9463398054127544,
+      "hits": 22274,
+      "scored": 23537,
+      "pretokenized": {
+        "accuracy": 0.9463398054127544,
+        "correct": 22274,
+        "tokens": 23537,
+        "nonpunct_accuracy": 0.9412613451245054,
+        "nonpunct_correct": 20223,
+        "nonpunct_tokens": 21485,
+        "nonpunct_coverage": 0.9700212199196352,
+        "coverage": 0.9725631172265609
+      },
+      "span_pos": {
+        "precision": 0.9460986280423056,
+        "recall": 0.9463398054127544,
+        "f1": 0.9462192013593883,
+        "correct": 22274,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "v3/ar/ar_v3_md-f32.gguf": {
+          "min_cos": 0.9999999999999885,
+          "max_abs": 6.13066406458529e-05,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "sha256": "bff261ce2aebd08aff79bf7ecf874d2ceefff835f688c6d6e1038f485ed72633",
+          "bytes": 165513696
+        },
+        "v3/ar/ar_v3_md-f16.gguf": {
+          "min_cos": 0.9999999938445002,
+          "max_abs": 0.13594028222655652,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "sha256": "0fb8d93697d65c9e4455600be3c92ae2025983b92f0e72de47fcd01d2ef16a70",
+          "bytes": 87308512
+        },
+        "v3/ar/ar_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999856603750167,
+          "max_abs": 6.130843717773445,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "sha256": "eb54f8ba986c48062fe7ac19c6344a2bbe223d7bbaf9e596a6680369f7e86e5d",
+          "bytes": 50658528
+        },
+        "v3/ar/ar_v3_md-q4_0.gguf": {
+          "min_cos": 0.9989799271842632,
+          "max_abs": 9.138137840820313,
+          "exact_tokens": 78,
+          "total_tokens": 79,
+          "sentences": 16,
+          "sha256": "72d473b478bf8b8d9a830f4c4d95fa0e1c1fed331c147b6b3f15c951810238f9",
+          "bytes": 31111808
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.9997944359970832,
+          "max_abs": 9.26654061328125,
+          "exact_tokens": 78,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*",
+            "arc.weight"
+          ],
+          "bytes": 32384160
+        },
+        "sentence": {
+          "min_cos": 0.9989235442513741,
+          "max_abs": 9.56356044082031,
+          "exact_tokens": 78,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*",
+            "arc.weight"
+          ],
+          "bytes": 34644608
+        },
+        "projection": {
+          "min_cos": 0.9994983877924506,
+          "max_abs": 9.55592325878905,
+          "exact_tokens": 79,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*",
+            "arc.weight"
+          ],
+          "bytes": 31363552
+        },
+        "lexical": {
+          "min_cos": 0.999109904289689,
+          "max_abs": 8.308105624999996,
+          "exact_tokens": 78,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*",
+            "pos.pre.*",
+            "arc.weight"
+          ],
+          "bytes": 77685472
+        },
+        "recurrent": {
+          "min_cos": 0.9982191619586704,
+          "max_abs": 48.03611728222657,
+          "exact_tokens": 78,
+          "total_tokens": 79,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*",
+            "arc.weight"
+          ],
+          "bytes": 34939008
+        }
+      }
+    },
+    "reference_without_split": 0.8594553256574755,
+    "domains": {
+      "hindawi-hallberg-48375831": {
+        "tokens": 14018,
+        "correct": 12834,
+        "unseen": 2598,
+        "correct_unseen": 2018
+      },
+      "hindawi-hallberg-13068491": {
+        "tokens": 14000,
+        "correct": 12688,
+        "unseen": 2744,
+        "correct_unseen": 2059
+      }
+    },
+    "train": {
+      "input": 14098,
+      "silver": 14098,
+      "surfaces": 224001,
+      "split_surfaces": 54072
+    }
+  },
+  "grc": {
+    "compact": {
+      "accuracy": 0.852513859682661,
+      "hits": 17838,
+      "scored": 20924,
+      "pretokenized": {
+        "accuracy": 0.8524738775704948,
+        "correct": 17867,
+        "tokens": 20959,
+        "nonpunct_accuracy": 0.8338082692617883,
+        "nonpunct_correct": 15508,
+        "nonpunct_tokens": 18599,
+        "nonpunct_coverage": 1.0,
+        "coverage": 1.0
+      },
+      "span_pos": {
+        "precision": 0.8517812008202584,
+        "recall": 0.8521876043704375,
+        "f1": 0.851984354130891,
+        "correct": 17861,
+        "predicted": 20969,
+        "gold": 20959,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "compact/grc/grc_v3_md-f32.gguf": {
+          "min_cos": 0.9999999999999702,
+          "max_abs": 1.1454125974807994e-05,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "5123378340532d716319dacbcfca6682b0ffec770135e0e7c617d0025bf43974",
+          "bytes": 20357824
+        },
+        "compact/grc/grc_v3_md-f16.gguf": {
+          "min_cos": 0.9999999850318615,
+          "max_abs": 0.0035533927246085284,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "0a1d77326a4057e6dfa6b52c018b24f1feb7a5fe1d096fb6835d244bbbc58cf2",
+          "bytes": 10335904
+        },
+        "compact/grc/grc_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999946312054444,
+          "max_abs": 0.12110324567871089,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "db4ed959f12ca22289a5bfe1a7404a2b47ddb38e39f76b8fbb33df490f07094f",
+          "bytes": 5646752
+        },
+        "compact/grc/grc_v3_md-q4_0.gguf": {
+          "min_cos": 0.9980513056838501,
+          "max_abs": 1.4036169509643557,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "a1c459649cb2260216edca3f0c2827a6762750dadd6b62d2a3fc88d07527d3d0",
+          "bytes": 3145856
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.9993203511690443,
+          "max_abs": 1.0461234850585939,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*",
+            "arc.weight"
+          ],
+          "bytes": 3243744
+        },
+        "sentence": {
+          "min_cos": 0.9987299787669662,
+          "max_abs": 1.29503444038086,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*",
+            "arc.weight"
+          ],
+          "bytes": 4511872
+        },
+        "projection": {
+          "min_cos": 0.9985508146784571,
+          "max_abs": 1.0882282267822276,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*",
+            "arc.weight"
+          ],
+          "bytes": 3247040
+        },
+        "lexical": {
+          "min_cos": 0.99799681385752,
+          "max_abs": 1.275917050964356,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*",
+            "arc.weight"
+          ],
+          "bytes": 4204672
+        },
+        "recurrent": {
+          "min_cos": 0.9979338305381855,
+          "max_abs": 1.0104332292480471,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*",
+            "arc.weight"
+          ],
+          "bytes": 4252800
+        }
+      }
+    },
+    "reference": {
+      "accuracy": 0.920043968648442,
+      "hits": 19251,
+      "scored": 20924,
+      "pretokenized": {
+        "accuracy": 0.9200343527840069,
+        "correct": 19283,
+        "tokens": 20959,
+        "nonpunct_accuracy": 0.9101564600247325,
+        "nonpunct_correct": 16928,
+        "nonpunct_tokens": 18599,
+        "nonpunct_coverage": 1.0,
+        "coverage": 1.0
+      },
+      "span_pos": {
+        "precision": 0.9194048357098574,
+        "recall": 0.9198435039839687,
+        "f1": 0.9196241175348217,
+        "correct": 19279,
+        "predicted": 20969,
+        "gold": 20959,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "v3/grc/grc_v3_md-f32.gguf": {
+          "min_cos": 0.9999999999999921,
+          "max_abs": 8.389218750437522e-05,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "5320f170e583cfa5de59d35fb4bb7a6ab502a2489d5fd801afe4de442520a958",
+          "bytes": 52463520
+        },
+        "v3/grc/grc_v3_md-f16.gguf": {
+          "min_cos": 0.9999999975796685,
+          "max_abs": 0.04145049218749364,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "1a3977e2a08e6d6a1ef3a53200f6bd37335281f01810a3f2ce6fc101ecac9052",
+          "bytes": 26834016
+        },
+        "v3/grc/grc_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999962208312879,
+          "max_abs": 1.7848968183593854,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "13853c426f81442f9d716978d747254cb1cded59c8a86105813d1fbf3261d260",
+          "bytes": 14828896
+        },
+        "v3/grc/grc_v3_md-q4_0.gguf": {
+          "min_cos": 0.9989533921142836,
+          "max_abs": 19.18447874228515,
+          "exact_tokens": 140,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "caff74fd1a7d3945898e47e4b254fb9d12189f59f2a07c46df82cc98eb1604eb",
+          "bytes": 8426112
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.9989385743469282,
+          "max_abs": 13.186447191113288,
+          "exact_tokens": 139,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*",
+            "arc.weight"
+          ],
+          "bytes": 9713184
+        },
+        "sentence": {
+          "min_cos": 0.999031916668083,
+          "max_abs": 17.120925942285155,
+          "exact_tokens": 139,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*",
+            "arc.weight"
+          ],
+          "bytes": 11958912
+        },
+        "projection": {
+          "min_cos": 0.9988394494859067,
+          "max_abs": 18.306106616699225,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*",
+            "arc.weight"
+          ],
+          "bytes": 8676672
+        },
+        "lexical": {
+          "min_cos": 0.9989499160302895,
+          "max_abs": 19.11630244228516,
+          "exact_tokens": 139,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*",
+            "pos.pre.*",
+            "arc.weight"
+          ],
+          "bytes": 17197440
+        },
+        "recurrent": {
+          "min_cos": 0.999023097709128,
+          "max_abs": 15.027511235351568,
+          "exact_tokens": 139,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*",
+            "arc.weight"
+          ],
+          "bytes": 12253312
+        }
+      }
+    },
+    "reference_without_split": 0.920043968648442,
+    "domains": {
+      "sblgnt": {
+        "tokens": 11622,
+        "correct": 11383,
+        "unseen": 786,
+        "correct_unseen": 720
+      },
+      "plato": {
+        "tokens": 8310,
+        "correct": 7686,
+        "unseen": 934,
+        "correct_unseen": 796
+      },
+      "aristotle": {
+        "tokens": 8095,
+        "correct": 7550,
+        "unseen": 1144,
+        "correct_unseen": 943
+      }
+    },
+    "train": {
+      "input": 9488,
+      "gold_tokens": 89550,
+      "silver_tokens": 133878,
+      "output": 9488,
+      "surfaces": 223428
+    }
+  },
+  "he": {
+    "compact": {
+      "accuracy": 0.9061822125813449,
+      "hits": 1671,
+      "scored": 1844,
+      "pretokenized": {
+        "accuracy": 0.9042207792207793,
+        "correct": 1671,
+        "tokens": 1848,
+        "nonpunct_accuracy": 0.888045540796964,
+        "nonpunct_correct": 1404,
+        "nonpunct_tokens": 1581,
+        "nonpunct_coverage": 0.9382789317507418,
+        "coverage": 0.9467213114754098
+      },
+      "span_pos": {
+        "precision": 0.8928762720942689,
+        "recall": 0.9020562770562771,
+        "f1": 0.897442799461642,
+        "correct": 1667,
+        "predicted": 1867,
+        "gold": 1848,
+        "masked_predictions": 104,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9467213114754098,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "compact/he/he_v3_md-f32.gguf": {
+          "min_cos": 0.9999999999999931,
+          "max_abs": 3.863476560894696e-06,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "sha256": "0ab5a9f464e6db4ae484cc89063cd150804d09caf07b4128f47bab7d68a4f35a",
+          "bytes": 23054944
+        },
+        "compact/he/he_v3_md-f16.gguf": {
+          "min_cos": 0.9999999925390909,
+          "max_abs": 0.002633070104980817,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "sha256": "78440a9120f30cd42b7d18b0cbba886f9c0a10efef36a67d4d90b88cf35666b3",
+          "bytes": 13714720
+        },
+        "compact/he/he_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999878373600484,
+          "max_abs": 0.11920161765136683,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "sha256": "2b4762f494addf495e0811684166f119d2d0f4504a9de3ea3be0af8d7637153d",
+          "bytes": 9336480
+        },
+        "compact/he/he_v3_md-q4_0.gguf": {
+          "min_cos": 0.9993696042043979,
+          "max_abs": 1.1470298435546873,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "sha256": "095f20ab1ae0d5466cd852a1a5bffd048283f66ddf49434fc1bde774441d146f",
+          "bytes": 7001408
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.999445676140061,
+          "max_abs": 1.2783412435546886,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*"
+          ],
+          "bytes": 7092928
+        },
+        "sentence": {
+          "min_cos": 0.9994141982254524,
+          "max_abs": 1.166074743554688,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*"
+          ],
+          "bytes": 8367424
+        },
+        "projection": {
+          "min_cos": 0.9995503289194957,
+          "max_abs": 0.7559185307983398,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.upos*"
+          ],
+          "bytes": 7102976
+        },
+        "lexical": {
+          "min_cos": 0.9995192673606371,
+          "max_abs": 1.2387886435546882,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.word.*"
+          ],
+          "bytes": 7576224
+        },
+        "recurrent": {
+          "min_cos": 0.9995591186021392,
+          "max_abs": 1.143827443554688,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*"
+          ],
+          "bytes": 8108352
+        }
+      }
+    },
+    "reference": {
+      "accuracy": 0.9680043383947939,
+      "hits": 1785,
+      "scored": 1844,
+      "pretokenized": {
+        "accuracy": 0.9675324675324676,
+        "correct": 1788,
+        "tokens": 1848,
+        "nonpunct_accuracy": 0.9620493358633776,
+        "nonpunct_correct": 1521,
+        "nonpunct_tokens": 1581,
+        "nonpunct_coverage": 0.9382789317507418,
+        "coverage": 0.9467213114754098
+      },
+      "span_pos": {
+        "precision": 0.9523299410819497,
+        "recall": 0.9621212121212122,
+        "f1": 0.9572005383580081,
+        "correct": 1778,
+        "predicted": 1867,
+        "gold": 1848,
+        "masked_predictions": 104,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9467213114754098,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "v3/he/he_v3_md-f32.gguf": {
+          "min_cos": 0.9999999999999942,
+          "max_abs": 2.2659179691686404e-05,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "sha256": "69fa946b8b67b58a6d36395efaaee82ff0e9dfdd441b59442e5e6a7440a49913",
+          "bytes": 164153344
+        },
+        "v3/he/he_v3_md-f16.gguf": {
+          "min_cos": 0.9999999990191889,
+          "max_abs": 0.016204857421868724,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "sha256": "5109d0f0de48aae24bc7ec975f71f9a6e4113c217191c93870a581f71794cb10",
+          "bytes": 86599552
+        },
+        "v3/he/he_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999974775058385,
+          "max_abs": 0.5722656664550811,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "sha256": "73c452ded5e56849116b9e3c1c965b36f6d49185a1d461ffe5ea34a9f2f48d57",
+          "bytes": 50246240
+        },
+        "v3/he/he_v3_md-q4_0.gguf": {
+          "min_cos": 0.9998316963192826,
+          "max_abs": 4.611862224121097,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "sha256": "e564f489ba69448659a319882d40e11621d4e35f918daea565f40b1a1eee0af8",
+          "bytes": 30857792
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.9998171780852505,
+          "max_abs": 4.5613860806640645,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*"
+          ],
+          "bytes": 32126656
+        },
+        "sentence": {
+          "min_cos": 0.9998330887030429,
+          "max_abs": 3.590061156494137,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*"
+          ],
+          "bytes": 34390592
+        },
+        "projection": {
+          "min_cos": 0.9999088005445272,
+          "max_abs": 5.1952972241210915,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.upos*"
+          ],
+          "bytes": 31108928
+        },
+        "lexical": {
+          "min_cos": 0.9998229249358328,
+          "max_abs": 3.956779529785152,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.word.*",
+            "pos.pre.*"
+          ],
+          "bytes": 76967360
+        },
+        "recurrent": {
+          "min_cos": 0.9998113170173571,
+          "max_abs": 5.001556380664056,
+          "exact_tokens": 45,
+          "total_tokens": 45,
+          "sentences": 10,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*"
+          ],
+          "bytes": 34684992
+        }
+      }
+    },
+    "reference_without_split": 0.8405639913232104,
+    "domains": {
+      "hq-hebrew": {
+        "tokens": 14016,
+        "correct": 11206,
+        "unseen": 3130,
+        "correct_unseen": 1778
+      }
+    },
+    "train": {
+      "input": 4564,
+      "duplicate": 3,
+      "external_overlap": 4,
+      "gold": 989,
+      "surfaces": 129664,
+      "split_surfaces": 52800,
+      "silver": 3568
+    }
+  },
+  "fa": {
+    "compact": {
+      "accuracy": 0.9246108540176693,
+      "hits": 21978,
+      "scored": 23770,
+      "pretokenized": {
+        "accuracy": 0.924486279783166,
+        "correct": 22000,
+        "tokens": 23797,
+        "nonpunct_accuracy": 0.9170666420527968,
+        "nonpunct_correct": 19871,
+        "nonpunct_tokens": 21668,
+        "nonpunct_coverage": 0.9987094395280236,
+        "coverage": 0.9988247639034628
+      },
+      "span_pos": {
+        "precision": 0.9233740605449888,
+        "recall": 0.9241501029541539,
+        "f1": 0.9237619187633889,
+        "correct": 21992,
+        "predicted": 23817,
+        "gold": 23797,
+        "masked_predictions": 32,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9988247639034628,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "compact/fa/fa_v3_md-f32.gguf": {
+          "min_cos": 0.9999999999999605,
+          "max_abs": 1.5267236328497802e-05,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "sha256": "7924d153219b9879a8abe2f654cebbe42ada14d7f8f597d35834cdbdf6e7ced8",
+          "bytes": 23285184
+        },
+        "compact/fa/fa_v3_md-f16.gguf": {
+          "min_cos": 0.9999999968108799,
+          "max_abs": 0.004243838659668597,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "sha256": "e4725c219df6d926d7fe36c97330f3e4a1f40e1e3b570855c343053afdde9759",
+          "bytes": 13830400
+        },
+        "compact/fa/fa_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999937061945877,
+          "max_abs": 0.1287774758666984,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "sha256": "a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d",
+          "bytes": 9401376
+        },
+        "compact/fa/fa_v3_md-q4_0.gguf": {
+          "min_cos": 0.9992346493206787,
+          "max_abs": 2.8972854544433595,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "sha256": "cb8ff66c4d1d0ce3f6027be730a64640586955ff74a928b8ca8a78b9d1846ea6",
+          "bytes": 7039200
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.9995157725178971,
+          "max_abs": 2.341789254443359,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*",
+            "labels.weight"
+          ],
+          "bytes": 7133472
+        },
+        "sentence": {
+          "min_cos": 0.99943001959241,
+          "max_abs": 2.7014121544433607,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*",
+            "labels.weight"
+          ],
+          "bytes": 8405216
+        },
+        "projection": {
+          "min_cos": 0.9994847009789596,
+          "max_abs": 1.7715625808105457,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*",
+            "labels.weight"
+          ],
+          "bytes": 7140384
+        },
+        "lexical": {
+          "min_cos": 0.999231899927881,
+          "max_abs": 2.5292357995361314,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*",
+            "labels.weight"
+          ],
+          "bytes": 7693952
+        },
+        "recurrent": {
+          "min_cos": 0.9992893661163879,
+          "max_abs": 2.65361595444336,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*",
+            "labels.weight"
+          ],
+          "bytes": 8146144
+        }
+      }
+    },
+    "reference": {
+      "accuracy": 0.9716028607488431,
+      "hits": 23095,
+      "scored": 23770,
+      "pretokenized": {
+        "accuracy": 0.9714669916376014,
+        "correct": 23118,
+        "tokens": 23797,
+        "nonpunct_accuracy": 0.9686634668635776,
+        "nonpunct_correct": 20989,
+        "nonpunct_tokens": 21668,
+        "nonpunct_coverage": 0.9987094395280236,
+        "coverage": 0.9988247639034628
+      },
+      "span_pos": {
+        "precision": 0.9700214132762313,
+        "recall": 0.9708366600832038,
+        "f1": 0.9704288654597387,
+        "correct": 23103,
+        "predicted": 23817,
+        "gold": 23797,
+        "masked_predictions": 32,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9988247639034628,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "v3/fa/fa_v3_md-f32.gguf": {
+          "min_cos": 0.9999999999999936,
+          "max_abs": 3.0930664053130386e-05,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "sha256": "974297bcebf9c66da0beac676fd2218be042c91792d2fafd53d345340c06999b",
+          "bytes": 166541344
+        },
+        "v3/fa/fa_v3_md-f16.gguf": {
+          "min_cos": 0.9999999980406544,
+          "max_abs": 0.02481079589844626,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "sha256": "fd148aa103d878ef02f2d6995c57c042057b0ecf42b40d221ab1103c4f635fb3",
+          "bytes": 87801472
+        },
+        "v3/fa/fa_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999957995433416,
+          "max_abs": 1.005950725585933,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "sha256": "90731b14120bfd7caebbef4d0d2565147d63416316eaaf14ec0951810cef8487",
+          "bytes": 50895072
+        },
+        "v3/fa/fa_v3_md-q4_0.gguf": {
+          "min_cos": 0.9993926660544281,
+          "max_abs": 10.458847257812494,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "sha256": "c23e140020a67bcc2a983fe65f38fb6c4a8ca264d13da73f6e4ec0c1413215ce",
+          "bytes": 31211616
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.9993750546804622,
+          "max_abs": 9.558197257812495,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*",
+            "labels.weight"
+          ],
+          "bytes": 32490784
+        },
+        "sentence": {
+          "min_cos": 0.9994203970801144,
+          "max_abs": 10.100783871582024,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*",
+            "labels.weight"
+          ],
+          "bytes": 34744416
+        },
+        "projection": {
+          "min_cos": 0.9997469512389687,
+          "max_abs": 7.08056629492188,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*",
+            "labels.weight"
+          ],
+          "bytes": 31462752
+        },
+        "lexical": {
+          "min_cos": 0.9994201936174488,
+          "max_abs": 9.986908257812502,
+          "exact_tokens": 155,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*",
+            "pos.pre.*",
+            "labels.weight"
+          ],
+          "bytes": 78163392
+        },
+        "recurrent": {
+          "min_cos": 0.9994150603241427,
+          "max_abs": 8.90912622363281,
+          "exact_tokens": 156,
+          "total_tokens": 156,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*",
+            "labels.weight"
+          ],
+          "bytes": 35038816
+        }
+      }
+    },
+    "reference_without_split": 0.9691207404291123,
+    "domains": {
+      "tatoeba": {
+        "tokens": 11558,
+        "correct": 11131,
+        "unseen": 654,
+        "correct_unseen": 539
+      },
+      "pesOPV": {
+        "tokens": 4879,
+        "correct": 4616,
+        "unseen": 388,
+        "correct_unseen": 281
+      }
+    },
+    "train": {
+      "input": 14069,
+      "silver": 14010,
+      "surfaces": 145008,
+      "split_surfaces": 2628,
+      "unprojectable": 59
+    }
+  },
+  "la": {
+    "compact": {
+      "accuracy": 0.9571701464526291,
+      "hits": 28561,
+      "scored": 29839,
+      "pretokenized": {
+        "accuracy": 0.9571701464526291,
+        "correct": 28561,
+        "tokens": 29839,
+        "nonpunct_accuracy": 0.9501501735772516,
+        "nonpunct_correct": 24359,
+        "nonpunct_tokens": 25637,
+        "nonpunct_coverage": 0.9999609953974569,
+        "coverage": 0.9999664879356568
+      },
+      "span_pos": {
+        "precision": 0.9487794318446732,
+        "recall": 0.9547571969570026,
+        "f1": 0.9517589282731433,
+        "correct": 28489,
+        "predicted": 30027,
+        "gold": 29839,
+        "masked_predictions": 1,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9999664879356568,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "compact/la/la_v3_md-f32.gguf": {
+          "min_cos": 0.9999999999999798,
+          "max_abs": 9.562988282141305e-06,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "c850f7262126631b81a83befe66b14181ff72ce2f8d89dd81f7df1089d2e86e9",
+          "bytes": 22083264
+        },
+        "compact/la/la_v3_md-f16.gguf": {
+          "min_cos": 0.9999999813805004,
+          "max_abs": 0.004838929052734642,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "fdefe972bf5f8c8107592b010a859c09af3b787f3d82cfe46655de1a8123b065",
+          "bytes": 11206208
+        },
+        "compact/la/la_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999907643981251,
+          "max_abs": 0.2587900343627929,
+          "exact_tokens": 135,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85",
+          "bytes": 6107584
+        },
+        "compact/la/la_v3_md-q4_0.gguf": {
+          "min_cos": 0.9974949040233465,
+          "max_abs": 2.19335176689453,
+          "exact_tokens": 133,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "d6357e8253b5e247efac97d24973fa1533a6104f9e22e679ea327e0b5218d64d",
+          "bytes": 3388320
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.9993977333327355,
+          "max_abs": 1.1818599814453137,
+          "exact_tokens": 134,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*"
+          ],
+          "bytes": 3480992
+        },
+        "sentence": {
+          "min_cos": 0.997645588787719,
+          "max_abs": 2.22857096689453,
+          "exact_tokens": 133,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*"
+          ],
+          "bytes": 4754336
+        },
+        "projection": {
+          "min_cos": 0.9974833815421771,
+          "max_abs": 1.3671588668945311,
+          "exact_tokens": 132,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*"
+          ],
+          "bytes": 3489504
+        },
+        "lexical": {
+          "min_cos": 0.9978032877352885,
+          "max_abs": 1.798551566894531,
+          "exact_tokens": 133,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*"
+          ],
+          "bytes": 5066944
+        },
+        "recurrent": {
+          "min_cos": 0.9991645065103051,
+          "max_abs": 2.0745239668945317,
+          "exact_tokens": 135,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*"
+          ],
+          "bytes": 4495264
+        }
+      }
+    },
+    "reference": {
+      "accuracy": 0.988404437146017,
+      "hits": 29493,
+      "scored": 29839,
+      "pretokenized": {
+        "accuracy": 0.988404437146017,
+        "correct": 29493,
+        "tokens": 29839,
+        "nonpunct_accuracy": 0.9865038811093342,
+        "nonpunct_correct": 25291,
+        "nonpunct_tokens": 25637,
+        "nonpunct_coverage": 0.9999609953974569,
+        "coverage": 0.9999664879356568
+      },
+      "span_pos": {
+        "precision": 0.9779864788357145,
+        "recall": 0.9841482623412313,
+        "f1": 0.9810576955199947,
+        "correct": 29366,
+        "predicted": 30027,
+        "gold": 29839,
+        "masked_predictions": 1,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9999664879356568,
+        "skipped_sentences": 0
+      },
+      "panel": {
+        "v3/la/la_v3_md-f32.gguf": {
+          "min_cos": 0.9999999999999879,
+          "max_abs": 6.152929688596487e-05,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "4ed4c4c456311f4abaa61226e3705f013bcb7c3fdf83504e47468cb8ccf8d317",
+          "bytes": 160529344
+        },
+        "v3/la/la_v3_md-f16.gguf": {
+          "min_cos": 0.9999999754828554,
+          "max_abs": 0.22795082910155884,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "39a0eee62a9444b3d4d7485d4e7d773df9938b9bb60e223dfbb5667c8cba70fe",
+          "bytes": 82380192
+        },
+        "v3/la/la_v3_md-q8_0.gguf": {
+          "min_cos": 0.9999814049935073,
+          "max_abs": 4.764312615234388,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "b73113debc9ce160cf011e812168d733cf6ff392f502c76d26b6ec3ea13e190a",
+          "bytes": 45747808
+        },
+        "v3/la/la_v3_md-q4_0.gguf": {
+          "min_cos": 0.99783300970947,
+          "max_abs": 44.631324736816396,
+          "exact_tokens": 132,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "3e66f657716a603da0370c5d46dfff7cce61bbb034854bc975e21684f7603ac3",
+          "bytes": 26210496
+        }
+      },
+      "q4_variants": {
+        "character": {
+          "min_cos": 0.9978557348194602,
+          "max_abs": 16.969467062011717,
+          "exact_tokens": 132,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*"
+          ],
+          "bytes": 27471264
+        },
+        "sentence": {
+          "min_cos": 0.9978308632572542,
+          "max_abs": 37.82949073681641,
+          "exact_tokens": 132,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*"
+          ],
+          "bytes": 29743296
+        },
+        "projection": {
+          "min_cos": 0.9981553619789881,
+          "max_abs": 49.760459736816415,
+          "exact_tokens": 132,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*"
+          ],
+          "bytes": 26461056
+        },
+        "lexical": {
+          "min_cos": 0.9978118572067849,
+          "max_abs": 45.197456736816406,
+          "exact_tokens": 132,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*",
+            "pos.pre.*"
+          ],
+          "bytes": 72756672
+        },
+        "recurrent": {
+          "min_cos": 0.9981193686716442,
+          "max_abs": 33.252876736816404,
+          "exact_tokens": 132,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*"
+          ],
+          "bytes": 30037696
+        }
+      }
+    },
+    "reference_without_split": 0.988404437146017,
+    "domains": {
+      "classical": {
+        "tokens": 7674,
+        "correct": 7119,
+        "unseen": 1348,
+        "correct_unseen": 1066
+      },
+      "philosophy": {
+        "tokens": 6852,
+        "correct": 6421,
+        "unseen": 949,
+        "correct_unseen": 727
+      },
+      "patristic": {
+        "tokens": 5631,
+        "correct": 5331,
+        "unseen": 892,
+        "correct_unseen": 737
+      },
+      "medieval": {
+        "tokens": 6698,
+        "correct": 6247,
+        "unseen": 1123,
+        "correct_unseen": 843
+      },
+      "poetry": {
+        "tokens": 5527,
+        "correct": 5143,
+        "unseen": 662,
+        "correct_unseen": 498
+      }
+    },
+    "train": {
+      "input": 11531,
+      "gold_tokens": 0,
+      "silver_tokens": 258146,
+      "output": 11531,
+      "surfaces": 258146
+    }
+  }
+}

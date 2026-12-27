@@ -1,0 +1,315 @@
+{
+  "language": "grc",
+  "input_sha256": "c0fb26d3a678b95e5873ac0e5b809f4c09858f27237c94e00ae5ad151b530995",
+  "raw_source": {
+    "path": "grc.raw.receipt.json",
+    "sha256": "8a17de5a8dead8d78c8ff99541a734391054a632e1f37ce408ddafdc7ac0f74d",
+    "attribution": {
+      "output_sha256": "c0fb26d3a678b95e5873ac0e5b809f4c09858f27237c94e00ae5ad151b530995",
+      "rows": 27513,
+      "sources": {
+        "plato": {
+          "credit": "Plato, Platonis Opera, ed. John Burnet. Digital files by John H. Boyer's Plato Reader.",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "notice": "https://raw.githubusercontent.com/johnhboyer-sys/plato-reader/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/README.md",
+          "groups": {
+            "Republic": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/plato-reader/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/Republic.tsv",
+              "sha256": "7d864d323dccd7d16ad7952001a26e1775e622ffad22b457155d290a3cc577d1",
+              "split": "train",
+              "edition": "Burnet, Platonis Opera vol. 4 (OCT, 1902)",
+              "selected_greek_words": 85634
+            },
+            "Laws": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/plato-reader/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/Laws.tsv",
+              "sha256": "deb1abce817e6f1db3b940d5e5e5a37792636d7178f787feff5de8d581cd0eb9",
+              "split": "train",
+              "edition": "Burnet, Platonis Opera vol. 5 (OCT, 1907)",
+              "selected_greek_words": 101815
+            },
+            "Timaeus": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/plato-reader/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/Timaeus.tsv",
+              "sha256": "244f1d5ec2a69e1a4d6d15af72b345c9c1f081f72b557fcc2f08a4a29f9e18b0",
+              "split": "train",
+              "edition": "Burnet, Platonis Opera vol. 4 (OCT, 1902)",
+              "selected_greek_words": 23665
+            },
+            "Gorgias": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/plato-reader/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/Gorgias.tsv",
+              "sha256": "1bac6475c5b703234054269053b38bddf8988ebaaee115c57ea8a14b59412778",
+              "split": "train",
+              "edition": "Burnet, Platonis Opera vol. 3 (OCT, 1903)",
+              "selected_greek_words": 25653
+            },
+            "Phaedo": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/plato-reader/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/Phaedo.tsv",
+              "sha256": "6d7d5479f2ff66e137176f4740295b68c8cc9ad4e34ad3db8a62e7439914486c",
+              "split": "dev",
+              "edition": "Burnet, Platonis Opera vol. 1 (OCT, 1900)",
+              "selected_greek_words": 6041
+            },
+            "Euthyphro": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/plato-reader/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/Euthyphro.tsv",
+              "sha256": "df30c730dc4738841b30296ce5439ab0d7425cc081e4a4aef6180e33b0930dfe",
+              "split": "dev",
+              "edition": "Burnet, Platonis Opera vol. 1 (OCT, 1900)",
+              "selected_greek_words": 978
+            },
+            "Symposium": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/plato-reader/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/Symposium.tsv",
+              "sha256": "ec598fa1303bd929b050e2b8261d09fe262dff3511b1e8ca02a92f9d770e9076",
+              "split": "test",
+              "edition": "Burnet, Platonis Opera vol. 2 (OCT, 1901)",
+              "selected_greek_words": 4773
+            },
+            "Apology": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/plato-reader/2042e5abe12b1db32bdecd5747a51032e20e5dd3/corpus/greek/Apology.tsv",
+              "sha256": "bc349255cdad5a813d44fc1c5b21e5618ac5a28d72a6b8000f06cf4f52661d05",
+              "split": "test",
+              "edition": "Burnet, Platonis Opera vol. 1 (OCT, 1900)",
+              "selected_greek_words": 2237
+            }
+          }
+        },
+        "aristotle": {
+          "credit": "Aristotle and the Aristotelian corpus. Digital files by John H. Boyer's Aristotle Reader.",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "notice": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/README.md",
+          "groups": {
+            "EN": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/EN.tsv",
+              "sha256": "0fb084951f51800712e02ccb6992cedd34a2fc3072660510f2fb51956d66d065",
+              "split": "train",
+              "edition": "Bywater, Aristotelis Ethica Nicomachea (OCT, 1894)",
+              "selected_greek_words": 56590
+            },
+            "Prob": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/Prob.tsv",
+              "sha256": "f779d2cb1f6a7d1bb9caeee3ab92bc03740b65c2ecb9701d084d5502ca9a1688",
+              "split": "train",
+              "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+              "selected_greek_words": 73554
+            },
+            "Mech": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/Mech.tsv",
+              "sha256": "baafe9e29892fa989fa5a1b23b0bad5484f511300d4c71c11c671502461d1c12",
+              "split": "train",
+              "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+              "selected_greek_words": 8417
+            },
+            "Mete": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/Mete.tsv",
+              "sha256": "3c47785399d80199672591cfc86c5d3eec42475e83fe45e9ef9547b9fe95f181",
+              "split": "train",
+              "edition": "Fobes, Aristotelis Meteorologicorum libri quattuor (Cambridge, Mass., 1919)",
+              "selected_greek_words": 33663
+            },
+            "AthPol": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/AthPol.tsv",
+              "sha256": "65c3ea50b9e1b62b500991549e8dffacd307fc282029dd7ad4adf5df911d910d",
+              "split": "dev",
+              "edition": "H. Oppermann, Aristotelis Ἀθηναίων πολιτεία (Teubner, Leipzig 1928)",
+              "selected_greek_words": 5309
+            },
+            "Col": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/Col.tsv",
+              "sha256": "edf2f2762055beb3d0912d76351c9b25bb1a9bf2d8b39bc34f055fd6e4354213",
+              "split": "dev",
+              "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+              "selected_greek_words": 1695
+            },
+            "Mirab": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/Mirab.tsv",
+              "sha256": "dfc77e37fafeafb691a60bb6dc3a3f8ba6fe2a23c1a992daf02ae7bf425f65d1",
+              "split": "test",
+              "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+              "selected_greek_words": 2284
+            },
+            "IA": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/IA.tsv",
+              "sha256": "68a043f6635b951207b42d4e76538cda5d0edf1e51fb69e005b71e8702a4e33f",
+              "split": "test",
+              "edition": "Jaeger, Aristotelis De animalium incessu (Teubner, 1913)",
+              "selected_greek_words": 1857
+            },
+            "Phgn": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/Phgn.tsv",
+              "sha256": "e8c1b1b9326a27558e73acb52a3f0d5c6abf704219ea027ce79c9913409bc29e",
+              "split": "test",
+              "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+              "selected_greek_words": 1688
+            },
+            "MA": {
+              "url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/26b79d692332d3d4e3f96047439921c2372f5390/corpus/greek/MA.tsv",
+              "sha256": "d1ad7309a98574d54ce839abc2e229d8c7a9820b80ccf85bc34f42340df6f0e2",
+              "split": "test",
+              "edition": "Jaeger, Aristotelis De animalium motione (Teubner, 1913)",
+              "selected_greek_words": 1182
+            }
+          }
+        },
+        "sblgnt": {
+          "credit": [
+            "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/.",
+            "MACULA Greek Linguistic Datasets © 2022–2024 by Biblica, Inc.",
+            "The Greek New Testament: SBL Edition, edited by Michael W. Holmes. Copyright 2010 Society of Biblical Literature and Logos Bible Software."
+          ],
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "notice": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/LICENSE.md",
+          "text_notice": "https://raw.githubusercontent.com/LogosBible/SBLGNT/736fdc76158950c3d04b949b7e013ca14305145a/LICENSE",
+          "groups": {
+            "MAT": {
+              "split": "train",
+              "selected_greek_words": 18255
+            },
+            "MRK": {
+              "split": "train",
+              "selected_greek_words": 11243
+            },
+            "LUK": {
+              "split": "dev",
+              "selected_greek_words": 8217
+            },
+            "JHN": {
+              "split": "test",
+              "selected_greek_words": 9098
+            },
+            "ACT": {
+              "split": "train",
+              "selected_greek_words": 18408
+            },
+            "ROM": {
+              "split": "train",
+              "selected_greek_words": 7031
+            },
+            "1CO": {
+              "split": "train",
+              "selected_greek_words": 6782
+            },
+            "2CO": {
+              "split": "train",
+              "selected_greek_words": 4464
+            },
+            "GAL": {
+              "split": "train",
+              "selected_greek_words": 2226
+            },
+            "EPH": {
+              "split": "dev",
+              "selected_greek_words": 1130
+            },
+            "PHP": {
+              "split": "dev",
+              "selected_greek_words": 657
+            },
+            "COL": {
+              "split": "train",
+              "selected_greek_words": 1570
+            },
+            "1TH": {
+              "split": "train",
+              "selected_greek_words": 1464
+            },
+            "2TH": {
+              "split": "train",
+              "selected_greek_words": 820
+            },
+            "1TI": {
+              "split": "train",
+              "selected_greek_words": 1591
+            },
+            "2TI": {
+              "split": "train",
+              "selected_greek_words": 1235
+            },
+            "TIT": {
+              "split": "train",
+              "selected_greek_words": 659
+            },
+            "PHM": {
+              "split": "train",
+              "selected_greek_words": 334
+            },
+            "HEB": {
+              "split": "train",
+              "selected_greek_words": 4930
+            },
+            "JAS": {
+              "split": "test",
+              "selected_greek_words": 927
+            },
+            "1PE": {
+              "split": "train",
+              "selected_greek_words": 1678
+            },
+            "2PE": {
+              "split": "train",
+              "selected_greek_words": 1097
+            },
+            "1JN": {
+              "split": "train",
+              "selected_greek_words": 2137
+            },
+            "2JN": {
+              "split": "train",
+              "selected_greek_words": 245
+            },
+            "3JN": {
+              "split": "train",
+              "selected_greek_words": 217
+            },
+            "JUD": {
+              "split": "train",
+              "selected_greek_words": 459
+            },
+            "REV": {
+              "split": "train",
+              "selected_greek_words": 9773
+            }
+          }
+        }
+      },
+      "macula_download": {
+        "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/tsv/macula-greek-SBLGNT.tsv",
+        "sha256": "7f71504fdee8659bdd9f85342e4103d645864c2851b8205915bb298f0c004cc5"
+      },
+      "changes": "Greek-only surface extraction, NFC and punctuation tokenization, line dehyphenation for philosophy, MACULA POS projection to UD, whole-work/book splits, exact row deduplication and deterministic sampling.",
+      "all_training": true
+    }
+  },
+  "external_exclusions": [
+    {
+      "path": "../perseus.jsonl",
+      "sha256": "ff24c324916552d8a9ade6999a6da52fcf2de94a0e09794ffb810a50d817e6ad"
+    }
+  ],
+  "stanza_version": "1.11.0",
+  "processors": {
+    "tokenize": "perseus",
+    "pos": "perseus_nocharlm"
+  },
+  "counts": {
+    "test": {
+      "input": 1206,
+      "gold_tokens": 11313,
+      "silver_tokens": 16714,
+      "output": 1206,
+      "surfaces": 28027
+    },
+    "dev": {
+      "input": 1185,
+      "gold_tokens": 11347,
+      "silver_tokens": 17294,
+      "output": 1185,
+      "surfaces": 28641
+    },
+    "train": {
+      "input": 25122,
+      "gold_tokens": 108145,
+      "silver_tokens": 483102,
+      "output": 25122,
+      "surfaces": 591247
+    }
+  },
+  "output_sha256": "c8664e5f7594d830406c25a591561aff719569c8bdc0bd67d67f9ec87123ebf0"
+}

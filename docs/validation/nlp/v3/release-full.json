@@ -1,0 +1,44 @@
+{
+  "ar_v3_md-q8_0.gguf": {
+    "sha256": "6fcaee43103c73cae18729925a4cc54a1da41c30be8da830f411b4226d7fb737",
+    "tokens": 9,
+    "sentences": 2,
+    "mismatch_rejected": true,
+    "cli_and_http": true
+  },
+  "la_v3_md-q8_0.gguf": {
+    "sha256": "11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85",
+    "tokens": 7,
+    "sentences": 2,
+    "mismatch_rejected": true,
+    "cli_and_http": true
+  },
+  "grc_v3_md-q8_0.gguf": {
+    "sha256": "db4ed959f12ca22289a5bfe1a7404a2b47ddb38e39f76b8fbb33df490f07094f",
+    "tokens": 7,
+    "sentences": 2,
+    "mismatch_rejected": true,
+    "cli_and_http": true
+  },
+  "he_v3_md-q8_0.gguf": {
+    "sha256": "2b4762f494addf495e0811684166f119d2d0f4504a9de3ea3be0af8d7637153d",
+    "tokens": 7,
+    "sentences": 2,
+    "mismatch_rejected": true,
+    "cli_and_http": true
+  },
+  "fa_v3_md-q8_0.gguf": {
+    "sha256": "a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d",
+    "tokens": 7,
+    "sentences": 2,
+    "mismatch_rejected": true,
+    "cli_and_http": true
+  },
+  "la_v3_md-mixed.gguf": {
+    "sha256": "0890581a31a2c358eedb87266ddb0264b16daff19e2522a2a6a3d28dce065f52",
+    "tokens": 7,
+    "sentences": 2,
+    "mismatch_rejected": true,
+    "cli_and_http": true
+  }
+}

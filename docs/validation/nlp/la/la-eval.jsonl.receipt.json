@@ -1,0 +1,26 @@
+{
+  "language": "la",
+  "license": "CC-BY-NC-SA-3.0",
+  "credit": "Index Thomisticus Treebank and Universal Dependencies Latin ITTB contributors",
+  "repository": "UniversalDependencies/UD_Latin-ITTB",
+  "revision": "9d01db4e4d9b194ab1421a0a6fd4fa5b052c640f",
+  "license_file": "LICENSE.txt",
+  "source": "ittb",
+  "mode": "eval",
+  "inputs": {
+    "test": {
+      "la_ittb-ud-test.conllu": "git-blob:7ba93a3ad5bcdce33846e8f075fbbbaf247e23c5"
+    }
+  },
+  "projection": "surface-v1",
+  "output_sha256": "649cc5bead60fa0554bcb05e47bcbb737ff17a00da59742a6fa0c43d89a66ba9",
+  "counts": {
+    "test": {
+      "source_sentences": 2101,
+      "emitted_sentences": 2101,
+      "emitted_tokens": 29840,
+      "ner_labeled_tokens": 0,
+      "ner_entity_tokens": 0
+    }
+  }
+}

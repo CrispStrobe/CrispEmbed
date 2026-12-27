@@ -25,7 +25,7 @@ morphology models or CrispFolio dictionaries.
 
 ## Build from source
 
-Use the [runtime source](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v1) with Emscripten 6.0.2 activated. From its root run
+Use the [runtime source](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v2) with Emscripten 6.0.2 activated. From its root run
 
 ```sh
 git submodule update --init ggml
@@ -46,4 +46,4 @@ python examples/wasm-nlp/smoke.py http://127.0.0.1:8100/ build-wasm-nlp/site bui
 
 The check compares each exported document against the native helper for one and two copies of each example, exercises selection and reset, and checks narrow layouts. This measures implementation agreement. It does not measure linguistic accuracy.
 
-Pages uses the [published runtime](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v1) and checks both files against `runtime.sha256`. The [model manifest](models.json) pins the same five default downloads as the desktop tools. Staging and browser loading each verify the model hash. [Model credits and licenses](https://huggingface.co/cstr/CrispNLP-GGUF) apply. The Pages workflow can reuse a previous successful main deployment's OCR artifact for an NLP-only update. Leave the input empty when the OCR runtime changes.
+Pages uses the [published runtime](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v2) and checks both files against `runtime.sha256`. The [model manifest](models.json) pins the same five default downloads as the desktop tools. Staging and browser loading each verify the model hash. [Model credits and licenses](https://huggingface.co/cstr/CrispNLP-GGUF) apply. The Pages workflow can reuse a previous successful main deployment's OCR artifact for an NLP-only update. Leave the input empty when the OCR runtime changes.

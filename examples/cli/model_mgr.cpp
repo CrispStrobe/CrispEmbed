@@ -311,6 +311,204 @@ static const char * passage_prefix(const char * model) {
 }
 
 static const ModelEntry k_registry[] = {
+    // CrispNLP compact POS taggers. Use --nlp LANG with the matching language.
+    { "nlp-ar-v3", "ar_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "ar_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Arabic POS, entities and parsing (Q8_0)", "10.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-fa-v3", "fa_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "fa_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Persian POS, entities and parsing (Q8_0)", "9.4 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-he-v3-distilled", "he_v3_distilled-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/he_v3_distilled-q8_0.gguf",
+      "CrispNLP v3 Hebrew distilled POS (Q8_0)", "9.3 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-fa-v3-distilled", "fa_v3_distilled-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/fa_v3_distilled-q8_0.gguf",
+      "CrispNLP v3 Persian distilled POS (Q8_0)", "9.4 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3-distilled", "la_v3_distilled-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/la_v3_distilled-q8_0.gguf",
+      "CrispNLP v3 Latin distilled POS (Q8_0)", "6.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-ar-v3-distilled", "ar_v3_distilled-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/ar_v3_distilled-q8_0.gguf",
+      "CrispNLP v3 Arabic distilled POS (Q8_0)", "13.0 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3-distilled-mixed", "la_v3_distilled-mixed.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
+      "distilled/la_v3_distilled-mixed.gguf",
+      "CrispNLP v3 Latin distilled POS (mixed Q8/F16)", "6.2 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-ar-v3-continued", "ar_v3_continued-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/534282385c96b41eda3925255e86c92f7f6634fc/"
+      "followup/ar_v3_continued-q8_0.gguf",
+      "CrispNLP v3 Arabic continued POS training (Q8_0)", "13.0 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-grc-v3-expanded", "grc_v3_expanded-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/"
+      "refinement/grc_v3_expanded-q8_0.gguf",
+      "CrispNLP v3 Ancient Greek with expanded training (Q8_0)", "6.7 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-grc-v3-expanded-mixed", "grc_v3_expanded-mixed.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/"
+      "refinement/grc_v3_expanded-mixed.gguf",
+      "CrispNLP v3 Ancient Greek with expanded training (mixed Q8/F16)", "6.8 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-he-v3-components", "he_v3_components-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/"
+      "refinement/he_v3_components-q8_0.gguf",
+      "CrispNLP v3 Hebrew with component supervision (Q8_0)", "9.3 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-grc-v3", "grc_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "grc_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Ancient Greek POS, entities and parsing (Q8_0)", "5.6 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-he-v3", "he_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "he_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Hebrew POS, entities and parsing (Q8_0)", "9.3 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3-mixed", "la_v3_md-mixed.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "la_v3_md-mixed.gguf",
+      "CrispNLP v3 compact Latin POS, entities and parsing (mixed Q8/F16)", "6.2 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-la-v3", "la_v3_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
+      "la_v3_md-q8_0.gguf",
+      "CrispNLP v3 compact Latin POS, entities and parsing (Q8_0)", "6.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    // Corpus-trained Arabic heads. See docs/arabic-training.md.
+    { "ar-v2-sm-f32", "ar_v2_sm-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_sm-f32.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f32)", "4.0 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-sm-f16", "ar_v2_sm-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_sm-f16.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f16)", "2.0 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-sm-q8_0", "ar_v2_sm-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_sm-q8_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q8_0)", "1.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-sm-q4_0", "ar_v2_sm-q4_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_sm-q4_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q4_0)", "586 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-md-f32", "ar_v2_md-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_md-f32.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f32)", "12.2 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-md-f16", "ar_v2_md-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_md-f16.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f16)", "6.1 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-md-q8_0", "ar_v2_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_md-q8_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q8_0)", "3.2 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-md-q4_0", "ar_v2_md-q4_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_md-q4_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q4_0)", "1.8 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-lg-f32", "ar_v2_lg-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_lg-f32.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f32)", "24.6 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-lg-f16", "ar_v2_lg-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_lg-f16.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (f16)", "12.3 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-lg-q8_0", "ar_v2_lg-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_lg-q8_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q8_0)", "6.5 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-v2-lg-q4_0", "ar_v2_lg-q4_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/1d345ce2ce33caa2e0407d26381e6e536f4e35df/"
+      "ar_v2_lg-q4_0.gguf",
+      "CrispArabic v2 surface tagging, entities and parsing (q4_0)", "3.5 MB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    // Experimental Arabic NLP heads. See docs/arabic-nlp.md for accuracy limits.
+    { "ar-core-sm-f32", "ar_core_sm-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_sm-f32.gguf",
+      "CrispArabic experimental surface-token heads (f32)", "140 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-sm-f16", "ar_core_sm-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_sm-f16.gguf",
+      "CrispArabic experimental surface-token heads (f16)", "70 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-sm-q8_0", "ar_core_sm-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_sm-q8_0.gguf",
+      "CrispArabic experimental surface-token heads (q8_0)", "38 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-sm-q4_k", "ar_core_sm-q4_k.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_sm-q4_k.gguf",
+      "CrispArabic experimental surface-token heads (q4_k)", "20 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-md-f32", "ar_core_md-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_md-f32.gguf",
+      "CrispArabic experimental surface-token heads (f32)", "443 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-md-f16", "ar_core_md-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_md-f16.gguf",
+      "CrispArabic experimental surface-token heads (f16)", "222 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-md-q8_0", "ar_core_md-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_md-q8_0.gguf",
+      "CrispArabic experimental surface-token heads (q8_0)", "118 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-md-q4_k", "ar_core_md-q4_k.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_md-q4_k.gguf",
+      "CrispArabic experimental surface-token heads (q4_k)", "72 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-lg-f32", "ar_core_lg-f32.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_lg-f32.gguf",
+      "CrispArabic experimental surface-token heads (f32)", "960 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-lg-f16", "ar_core_lg-f16.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_lg-f16.gguf",
+      "CrispArabic experimental surface-token heads (f16)", "480 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-lg-q8_0", "ar_core_lg-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_lg-q8_0.gguf",
+      "CrispArabic experimental surface-token heads (q8_0)", "256 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
+    { "ar-core-lg-q4_k", "ar_core_lg-q4_k.gguf",
+      "https://huggingface.co/cstr/CrispArabic-GGUF/resolve/192061afe17e17893450e14dc17910299bd55737/"
+      "ar_core_lg-q4_k.gguf",
+      "CrispArabic experimental surface-token heads (q4_k)", "136 KB", "mit",
+      "https://huggingface.co/cstr/CrispArabic-GGUF" },
     { "all-MiniLM-L6-v2", "all-MiniLM-L6-v2-iq4_xs.gguf",
       "https://huggingface.co/cstr/all-MiniLM-L6-v2-GGUF/resolve/main/all-MiniLM-L6-v2-iq4_xs.gguf",
       "BERT 384d English (IQ4_XS+imatrix)", "19 MB", "apache-2.0",
@@ -2468,6 +2666,11 @@ static const ModelEntry k_registry[] = {
       "https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf",
       "Nakdimon 2.0.0: vowel points for modern Hebrew (--diacritize)", "16 MB", "mit",
       "https://github.com/elazarg/nakdimon" },
+    { "crisp-tashkeel", "arabic-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispTashkeel-GGUF/resolve/78e7ed684af9add2dd2b4f2e60e8e5fd0ca88d77/"
+      "arabic-q8_0.gguf",
+      "Crisp Tashkeel pilot for classical Arabic (--diacritize)", "3 MB", "cc-by-4.0",
+      "https://huggingface.co/cstr/CrispTashkeel-GGUF" },
     { "ichkil", "ichkil-q8_0.gguf",
       "https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",
       "Ichkil 0.3.0: vowel signs for Arabic (--diacritize)", "8 MB", "mit", "https://huggingface.co/ichkil/ichkil" },
@@ -2477,7 +2680,7 @@ static const ModelEntry k_registry[] = {
       "Vowel points for the Hebrew of the Bible and the Mishnah (--diacritize)", "12 MB", "mit",
       "https://huggingface.co/cstr/older-hebrew-points-GGUF" },
     { "rabbinic-hebrew-points", "rabbinic-hebrew-points-q8_0.gguf",
-      "https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/961937add961b9058ac112dac48b1d6d73b493e6/"
+      "https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/97ed83be54c3f01ae33c7033c04687f899fcc6aa/"
       "rabbinic-hebrew-points-q8_0.gguf",
       "Vowel points for the Talmud and rabbinic Hebrew (--diacritize)", "12 MB", "cc-by-4.0",
       "https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF" },

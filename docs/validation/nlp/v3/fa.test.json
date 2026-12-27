@@ -1,0 +1,191 @@
+{
+  "language": "fa",
+  "data": "perdt.jsonl",
+  "sentences": 1455,
+  "tokens": 23825,
+  "baseline": "compact/fa/fa_v3_md-q8_0.gguf",
+  "models": {
+    "compact/fa/fa_v3_md-q8_0.gguf": {
+      "pos_accuracy": 0.9246108540176693,
+      "pos_correct": 21978,
+      "pos_tokens": 23770,
+      "per_tag": {
+        "ADJ": {
+          "total": 1621,
+          "correct": 1228,
+          "accuracy": 0.757557063541024,
+          "errors": {
+            "NOUN": 313,
+            "PROPN": 40,
+            "VERB": 24,
+            "ADV": 11,
+            "ADP": 4,
+            "NUM": 1
+          }
+        },
+        "ADP": {
+          "total": 3387,
+          "correct": 3340,
+          "accuracy": 0.9861234130498967,
+          "errors": {
+            "NOUN": 28,
+            "SCONJ": 5,
+            "PART": 4,
+            "ADJ": 3,
+            "PRON": 3,
+            "ADV": 2,
+            "PROPN": 2
+          }
+        },
+        "ADV": {
+          "total": 383,
+          "correct": 332,
+          "accuracy": 0.8668407310704961,
+          "errors": {
+            "NOUN": 19,
+            "ADJ": 17,
+            "DET": 4,
+            "CCONJ": 4,
+            "PROPN": 3,
+            "ADP": 1,
+            "PRON": 1,
+            "SCONJ": 1,
+            "VERB": 1
+          }
+        },
+        "AUX": {
+          "total": 891,
+          "correct": 881,
+          "accuracy": 0.9887766554433222,
+          "errors": {
+            "VERB": 10
+          }
+        },
+        "CCONJ": {
+          "total": 1026,
+          "correct": 1026,
+          "accuracy": 1.0,
+          "errors": {}
+        },
+        "DET": {
+          "total": 487,
+          "correct": 480,
+          "accuracy": 0.9856262833675564,
+          "errors": {
+            "NOUN": 3,
+            "PRON": 2,
+            "ADV": 1,
+            "ADJ": 1
+          }
+        },
+        "NOUN": {
+          "total": 8215,
+          "correct": 7744,
+          "accuracy": 0.942665855143031,
+          "errors": {
+            "ADJ": 208,
+            "PROPN": 145,
+            "VERB": 32,
+            "ADP": 31,
+            "NUM": 27,
+            "DET": 9,
+            "ADV": 7,
+            "PRON": 4,
+            "SCONJ": 3,
+            "PUNCT": 2,
+            "CCONJ": 1,
+            "INTJ": 1,
+            "AUX": 1
+          }
+        },
+        "NUM": {
+          "total": 293,
+          "correct": 277,
+          "accuracy": 0.9453924914675768,
+          "errors": {
+            "NOUN": 15,
+            "ADJ": 1
+          }
+        },
+        "PART": {
+          "total": 28,
+          "correct": 24,
+          "accuracy": 0.8571428571428571,
+          "errors": {
+            "SCONJ": 4
+          }
+        },
+        "PRON": {
+          "total": 875,
+          "correct": 838,
+          "accuracy": 0.9577142857142857,
+          "errors": {
+            "DET": 20,
+            "NOUN": 10,
+            "ADV": 3,
+            "ADJ": 2,
+            "VERB": 1,
+            "SCONJ": 1
+          }
+        },
+        "PROPN": {
+          "total": 1110,
+          "correct": 386,
+          "accuracy": 0.34774774774774775,
+          "errors": {
+            "NOUN": 605,
+            "ADJ": 93,
+            "VERB": 18,
+            "ADV": 4,
+            "NUM": 1,
+            "PRON": 1,
+            "ADP": 1,
+            "AUX": 1
+          }
+        },
+        "PUNCT": {
+          "total": 2129,
+          "correct": 2129,
+          "accuracy": 1.0,
+          "errors": {}
+        },
+        "SCONJ": {
+          "total": 632,
+          "correct": 619,
+          "accuracy": 0.9794303797468354,
+          "errors": {
+            "NOUN": 4,
+            "ADV": 3,
+            "ADP": 3,
+            "INTJ": 3
+          }
+        },
+        "VERB": {
+          "total": 2692,
+          "correct": 2674,
+          "accuracy": 0.9933135215453195,
+          "errors": {
+            "NOUN": 9,
+            "ADJ": 6,
+            "AUX": 3
+          }
+        },
+        "X": {
+          "total": 1,
+          "correct": 0,
+          "accuracy": 0.0,
+          "errors": {
+            "NOUN": 1
+          }
+        }
+      },
+      "seconds": 16.35768024700019,
+      "comparison": {
+        "changed_tokens": 0,
+        "changed_scored_tokens": 0,
+        "corrected_tokens": 0,
+        "regressed_tokens": 0
+      }
+    }
+  }
+}

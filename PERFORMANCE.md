@@ -1,3 +1,150 @@
+## Full dependency trees and Hebrew entity detection — 27 December 2026
+
+The [five-language v3 audit](docs/validation/nlp/trees/README.md) found 11,695 additional correct dependency heads on 99,980 scored positions. Hebrew token entity F1 rose from 46.55% to 54.05%, with precision falling from 84.38% to 62.50%. Set `CRISPEMBED_NLP_LEGACY_DECODE=1` for the previous decisions. The GGUF files and POS scores are unchanged.
+
+## Arabic vowels and five-language POS evaluation — 27 December 2026
+
+The [Arabic Q8 pilot](docs/validation/nlp/vowels/README.md) matched 82,382 of 146,206 whole marked words in the two held-out volumes. The Prose font matched 78,172. Ichkil led on a smaller sample. [Seven POS continuations](docs/validation/nlp/context/README.md) lost accuracy on the external benchmarks. The defaults remain unchanged.
+
+## Arabic and Persian continuation — 27 December 2026
+
+Arabic Q8 improved from 93.97% to **94.79%** on supplied PADT tokens. Raw span and POS F1 reached **94.75%**. The increase persisted after excluding five-word training matches. Persian rose by 0.09 points with an interval spanning zero. See [measurements and limitations](docs/validation/nlp/followup/README.md).
+
+## Distilled compact POS
+
+On the original supplied-token comparisons, Arabic improved from 85.58% to **93.97%**, Persian from 92.46% to **93.10%**, Hebrew from 91.27% to **91.81%** and Latin from 95.72% to **96.07%**. The mixed Latin file reached 96.08%. The Hebrew interval includes zero compared with the earlier component model. Greek fell from 87.50% to 87.07%, so the expanded model remains preferred. See [raw F1 and confidence intervals](docs/validation/nlp/distilled/README.md).
+
+## Compact v3 POS experiments
+
+Expanded Greek Q8 scored **87.50%** on Perseus, up from 85.25% on the same 20,924 scored tokens. Raw span and POS F1 rose from 85.20% to 87.44%. Preserving the character matrices in F16 restored one quantized panel decision and cost five correct predictions on the full comparison. Hebrew Q8 rose from 90.62% to 91.27% on Knesset. Its paired interval includes zero. See the [experiment report](docs/validation/nlp/refinement/README.md) for all five languages and the training conditions.
+
+## Compact v3 sentence taggers
+
+The [held-out comparison](docs/validation/nlp/v3/README.md) scores 99,914 tokens in five treebanks using supplied token boundaries and a 16-tag inventory including punctuation. The raw comparison requires both the correct span and POS tag.
+
+| Language | Q8 POS | Q8 raw F1 | Median CLI time |
+| --- | ---: | ---: | ---: |
+| Arabic | 85.58% | 85.55% | 33.3 ms |
+| Ancient Greek | 85.25% | 85.20% | 30.1 ms |
+| Hebrew | 90.62% | 89.74% | 26.1 ms |
+| Persian | 92.46% | 92.38% | 35.3 ms |
+| Latin | 95.72% | 95.18% | 37.4 ms |
+
+The [timings](docs/validation/nlp/v3/cli-times.json) cover ten standalone Release CLI invocations after one warm-up per model on a shared Colab Linux x86_64 Xeon CPU at 2.20 GHz. Each process loaded its GGUF, analyzed [two short sentences](tools/nlp/check_models.py) and returned JSON. These samples include startup and scheduling noise. Latin with F16 character matrices took 30.2 ms and scored 95.70% POS. The samples are too small to rank speeds or estimate continuous throughput.
+
+## Multilingual document models
+
+[All 60 results](docs/validation/nlp/README.md) include POS accuracy, attachment scores, available entity scores, file sizes and mixed-precision choices. Across 5,673 treebank sentences at three widths, Q8_0 changed 0.896% of native F32 token predictions and Q4_0 changed 8.262%. The [test protocol](docs/nlp-tasklist.md) separates conversion fidelity, teacher agreement and human annotations.
+
+## CrispArabic v2
+
+The three v2 widths trained on 1,436,233 surface tokens. Development used 272,184 tokens and the held-out splits contained 256,256 tokens before the separate PADT evaluation. These datasets supply different labels. The counts below include punctuation and tokens with some missing labels.
+
+| Training source | Tokens |
+|---|---:|
+| abudawud | 51,867 |
+| bukhari | 47,814 |
+| iahlt | 768,373 |
+| ibnmajah | 60,953 |
+| logic | 7,261 |
+| malik | 47,587 |
+| muslim | 56,134 |
+| nasai | 58,737 |
+| philosophy | 4,667 |
+| quran | 64,628 |
+| tatoeba | 220,082 |
+| theology | 6,101 |
+| tirmidhi | 42,029 |
+
+### Held-out scores (%)
+
+The native decoder receives pretokenized sentences. MASAQ measures supported stem categories. IAHLT measures token micro-F1 over PER, LOC and ORG. PADT measures surface POS, unlabeled attachment and coarse labeled attachment. All 680 test sentences are used with ambiguous projections masked. Results on hadith and book passages measure agreement with the teacher, with no independent gold syntax for those domains.
+
+| GGUF | MASAQ POS | IAHLT F1 | PADT POS | PADT UAS | PADT LAS |
+|---|---:|---:|---:|---:|---:|
+| ar_core_sm-f32 | 31.65 | 8.30 | 37.18 | 6.81 | 3.07 |
+| ar_core_md-f32 | 31.79 | 8.37 | 36.12 | 7.66 | 3.51 |
+| ar_core_lg-f32 | 33.48 | 8.13 | 36.67 | 7.63 | 3.85 |
+| ar_v2_sm-f32 | 68.16 | 79.54 | 62.47 | 40.04 | 26.27 |
+| ar_v2_sm-f16 | 68.16 | 79.54 | 62.48 | 40.03 | 26.27 |
+| ar_v2_sm-q8_0 | 68.16 | 79.53 | 62.51 | 39.90 | 26.17 |
+| ar_v2_sm-q4_0 | 68.38 | 79.32 | 61.64 | 39.81 | 25.91 |
+| ar_v2_md-f32 | 71.24 | 80.38 | 67.43 | 39.42 | 27.70 |
+| ar_v2_md-f16 | 71.26 | 80.38 | 67.43 | 39.44 | 27.71 |
+| ar_v2_md-q8_0 | 71.21 | 80.34 | 67.47 | 39.46 | 27.70 |
+| ar_v2_md-q4_0 | 70.66 | 80.27 | 67.06 | 39.02 | 27.43 |
+| ar_v2_lg-f32 | 65.03 | 80.59 | 64.09 | 37.59 | 25.33 |
+| ar_v2_lg-f16 | 65.02 | 80.60 | 64.09 | 37.58 | 25.33 |
+| ar_v2_lg-q8_0 | 65.15 | 80.61 | 64.12 | 37.57 | 25.32 |
+| ar_v2_lg-q4_0 | 64.62 | 80.54 | 63.66 | 36.78 | 24.83 |
+
+For `سافر أحمد إلى القاهرة.` the medium Q8_0 runtime finds the person and place, but assigns X to أحمد and NOUN to القاهرة. Dependency accuracy remains limited even on newswire. The hadith and historical book scores should not be used as evidence of scholarly reliability.
+
+### Conversion fidelity
+
+Minimum output cosine across POS, relations, entities and arcs on a separate 36-sentence panel. Exact tokens require all four decoded decisions to match. Biases stay F32. Only the listed matrices receive explicit F16 overrides in the quantized variants.
+
+| GGUF | Bytes | Minimum cosine | Exact tokens | F16 overrides |
+|---|---:|---:|---:|---|
+| ar_v2_sm-f32 | 4,215,744 | 1.000000 | 171/171 | none |
+| ar_v2_sm-f16 | 2,108,416 | 1.000000 | 171/171 | none |
+| ar_v2_sm-q8_0 | 1,120,576 | 0.999796 | 171/171 | none |
+| ar_v2_sm-q4_0 | 599,616 | 0.974921 | 167/171 | mixer, arc |
+| ar_v2_md-f32 | 12,743,872 | 1.000000 | 171/171 | none |
+| ar_v2_md-f16 | 6,372,608 | 1.000000 | 171/171 | none |
+| ar_v2_md-q8_0 | 3,394,688 | 0.999824 | 171/171 | arc |
+| ar_v2_md-q4_0 | 1,837,376 | 0.991883 | 165/171 | mixer, labels |
+| ar_v2_lg-f32 | 25,781,824 | 1.000000 | 171/171 | none |
+| ar_v2_lg-f16 | 12,891,776 | 1.000000 | 171/171 | none |
+| ar_v2_lg-q8_0 | 6,849,536 | 0.999910 | 171/171 | none |
+| ar_v2_lg-q4_0 | 3,635,840 | 0.984755 | 169/171 | labels |
+
+[Data and protocol](docs/arabic-training.md) · [Native results](docs/validation/crisparabic/v2/metrics.json) · [Precision sweep](docs/validation/crisparabic/v2/precision.json)
+
+## CrispArabic precision
+
+26 December 2026. Portable Linux x86-64 CPU, one thread, ggml
+`1954f130d2ba20a40cd026b321edb61603b67906`, PyTorch 2.14.1 CPU and gguf 0.17.1.
+The standalone build has GGML_NATIVE disabled and no host-specific CrispEmbed flags.
+The reference is the F32 model in PyTorch. The frozen inputs are the 20 training
+examples followed by 16 [probes](tools/arabic_nlp/panel.txt). Agreement measures
+the implementation. It cannot establish Arabic accuracy.
+
+The final column of scores takes the lowest row cosine across the POS, relation,
+entity and attachment heads. Hidden is the intermediate minimum. The diagnostic
+requires every stage to have cosine at least 0.99999 and absolute error at most
+0.002. The [full report](docs/validation/crisparabic/precision.json) includes
+all recipes, worst cases, vector norms, tensor types and SHA-256 values.
+
+| Model | Hidden | Final | Largest absolute error | Strict | Exact tokens | Exact sentences |
+|---|---:|---:|---:|---|---:|---:|
+| ar_core_sm-f32 | 1.00000000 | 1.00000000 | 7.62939e-06 | pass | 171/171 | 36/36 |
+| ar_core_sm-f16 | 0.99999994 | 1.00000000 | 0.0037365 | fail | 171/171 | 36/36 |
+| ar_core_sm-q8_0 | 0.99998170 | 0.99998033 | 0.0934906 | fail | 171/171 | 36/36 |
+| ar_core_sm-q4_k | 0.99659926 | 0.99409515 | 0.953056 | fail | 170/171 | 35/36 |
+| ar_core_md-f32 | 1.00000000 | 1.00000000 | 3.05176e-05 | pass | 171/171 | 36/36 |
+| ar_core_md-f16 | 1.00000000 | 0.99999994 | 0.0055542 | fail | 171/171 | 36/36 |
+| ar_core_md-q8_0 | 0.99997979 | 0.99998218 | 0.208557 | fail | 171/171 | 36/36 |
+| ar_core_md-q4_k | 0.99679929 | 0.99834889 | 1.1857 | fail | 171/171 | 36/36 |
+| ar_core_lg-f32 | 1.00000000 | 1.00000000 | 4.57764e-05 | pass | 171/171 | 36/36 |
+| ar_core_lg-f16 | 1.00000000 | 1.00000000 | 0.00646973 | fail | 171/171 | 36/36 |
+| ar_core_lg-q8_0 | 0.99997288 | 0.99999189 | 0.189041 | fail | 171/171 | 36/36 |
+| ar_core_lg-q4_k | 0.99627149 | 0.99741954 | 2.21057 | fail | 171/171 | 36/36 |
+
+Plain medium Q4_K changed decisions on cases 5 and 22. Keeping labels.weight in
+F16 and arc.weight in Q8_0 restored both, with encoder.weight in Q4_K. This costs
+72,032 bytes. For small Q4_K, أمه in case 22 changes from ADV to NOUN. Keeping
+the encoder in F16 eliminated that change but left no Q4_K tensor. The
+recommended small Q8_0 matches every reference decision. Bias stays F32.
+The narrow heads otherwise fall back to Q4_0. All files meet the
+[precision policy](docs/precision-acceptance.md).
+
+A separate timing check measured a warm Python call including JSON decoding
+on a shared Linux CPU during a concurrent build. The median for small Q8_0
+was 0.865 ms over 100 calls after five warmups on سافر أحمد إلى القاهرة.
+It excludes model loading, morphology, diacritization and external encoders.
+The timing build used native CPU flags and is unsuitable for precision comparisons.
+
 ## Quantized encoders on x86-64 CPUs — 24 December 2026
 
 Encoder matrices are loaded in the layout of ggml's multi-row kernels

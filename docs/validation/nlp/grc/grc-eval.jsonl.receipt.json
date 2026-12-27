@@ -1,0 +1,26 @@
+{
+  "language": "grc",
+  "license": "CC-BY-NC-SA-2.5",
+  "credit": "Perseus Ancient Greek and Latin Dependency Treebank and Universal Dependencies Ancient Greek Perseus contributors",
+  "repository": "UniversalDependencies/UD_Ancient_Greek-Perseus",
+  "revision": "37837c7a3c592c9563f8c51cc63344b87247f8a5",
+  "license_file": "LICENSE.txt",
+  "source": "perseus",
+  "mode": "eval",
+  "inputs": {
+    "test": {
+      "grc_perseus-ud-test.conllu": "git-blob:95d33279aeeb22ce21faf33e7aaa9e42b573083d"
+    }
+  },
+  "projection": "surface-v1",
+  "output_sha256": "ff24c324916552d8a9ade6999a6da52fcf2de94a0e09794ffb810a50d817e6ad",
+  "counts": {
+    "test": {
+      "source_sentences": 1306,
+      "emitted_sentences": 1306,
+      "emitted_tokens": 20959,
+      "ner_labeled_tokens": 0,
+      "ner_entity_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "domain": "hq-hebrew",
+  "repository": "https://huggingface.co/datasets/cstr/crispfolio-sources",
+  "revision": "e5fb8b807f6e71cbb75c7d49a0fa269c519cb131",
+  "registry": {
+    "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/audit/hq_hebrew_etext_884587cf6785782e4ae83f8fd12eb07e2ffccdd66cde2df903f8e78ebf843def.json",
+    "sha256": "884587cf6785782e4ae83f8fd12eb07e2ffccdd66cde2df903f8e78ebf843def"
+  },
+  "rights_registry": "https://raw.githubusercontent.com/HeOCR/htext/dfd22d675b41a2f69730606c99980ed32d5d830b/data/sefaria/v3/sources.v3.json",
+  "works": {
+    "efodi-on-guide-for-the-perplexed": {
+      "title": "Efodi on Guide for the Perplexed",
+      "heTitle": "אפודי על מורה נבוכים",
+      "id": "efodi-on-guide-for-the-perplexed",
+      "bytes": 602413,
+      "sha256": "2531a17e705e426b0b585e3fdecd765333db74f0732351efb86bf8199d134852",
+      "same_as_prior_pin": true,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Efodi_on_Guide_for_the_Perplexed",
+      "source": {
+        "versionTitle": "Warsaw, 1872",
+        "license": "PD",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990017717720205171/NLI",
+        "role": "main",
+        "file": "versions/8fe3e722ef151b2805d993884be4a362419a4447.json",
+        "sha256": "2531a17e705e426b0b585e3fdecd765333db74f0732351efb86bf8199d134852",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Guide%20for%20the%20Perplexed/Commentary/Efodi%20on%20Guide%20for%20the%20Perplexed/Hebrew/Warsaw%2C%201872.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "all_authors:isaac-ben-moses-halevi:d1415"
+        }
+      },
+      "categories": [
+        "Jewish Thought",
+        "Guide for the Perplexed",
+        "Commentary"
+      ],
+      "author": "isaac-ben-moses-halevi",
+      "author_name": "Isaac ben Moses ha-Levi (Efodi)",
+      "work": "commentary-on-guide-for-the-perplexed",
+      "source_id": "sefaria-hq-006db4a869",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/isaac-ben-moses-halevi/works/commentary-on-guide-for-the-perplexed/sefaria-hq-006db4a869/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 60313,
+        "marked_words": 3
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/isaac-ben-moses-halevi/works/commentary-on-guide-for-the-perplexed/sefaria-hq-006db4a869/he-json.json",
+      "split": "train",
+      "family": "guide-for-the-perplexed",
+      "credit": "Isaac ben Moses ha-Levi (Efodi), Efodi on Guide for the Perplexed, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 13564
+    },
+    "crescas-on-guide-for-the-perplexed": {
+      "title": "Crescas on Guide for the Perplexed",
+      "heTitle": "קרשקש על מורה נבוכים",
+      "id": "crescas-on-guide-for-the-perplexed",
+      "bytes": 585139,
+      "sha256": "ca24f2d01ac098e1d25935bb38625edb1c6edc01df3218c8bf51566750c1930a",
+      "same_as_prior_pin": true,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Crescas_on_Guide_for_the_Perplexed",
+      "source": {
+        "versionTitle": "Warsaw, 1872",
+        "license": "PD",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990017717720205171/NLI",
+        "role": "main",
+        "file": "versions/2b4bc86867200e2967565778872536e250eebc2d.json",
+        "sha256": "ca24f2d01ac098e1d25935bb38625edb1c6edc01df3218c8bf51566750c1930a",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Guide%20for%20the%20Perplexed/Commentary/Crescas%20on%20Guide%20for%20the%20Perplexed/Hebrew/Warsaw%2C%201872.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "all_authors:asher-ben-abraham-crescas:era"
+        }
+      },
+      "categories": [
+        "Jewish Thought",
+        "Guide for the Perplexed",
+        "Commentary"
+      ],
+      "author": "asher-crescas",
+      "author_name": "Asher ben Abraham Crescas",
+      "work": "commentary-on-guide-for-the-perplexed",
+      "source_id": "sefaria-hq-006db4a869",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/asher-crescas/works/commentary-on-guide-for-the-perplexed/sefaria-hq-006db4a869/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 60069,
+        "marked_words": 0
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/asher-crescas/works/commentary-on-guide-for-the-perplexed/sefaria-hq-006db4a869/he-json.json",
+      "split": "train",
+      "family": "guide-for-the-perplexed",
+      "credit": "Asher ben Abraham Crescas, Crescas on Guide for the Perplexed, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 20868
+    },
+    "abarbanel-on-guide-for-the-perplexed": {
+      "title": "Abarbanel on Guide for the Perplexed",
+      "heTitle": "אברבנאל על מורה נבוכים",
+      "id": "abarbanel-on-guide-for-the-perplexed",
+      "bytes": 1409898,
+      "sha256": "ff6afdcb1dd0cf6dc550bfee53b2dc4a99027b990efb33a37f1b03a5feef0a6c",
+      "same_as_prior_pin": false,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Abarbanel_on_Guide_for_the_Perplexed",
+      "source": {
+        "versionTitle": "Warsaw, 1872",
+        "license": "PD",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990017717720205171/NLI",
+        "role": "main",
+        "file": "versions/71c26c0521fd5d9587cb8a833a2076b1ebc252f7.json",
+        "sha256": "d900476864ab696fc4c2ce0004a6fe846e259ded478ea19edd8e20a7f6b1522e",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Guide%20for%20the%20Perplexed/Commentary/Abarbanel%20on%20Guide%20for%20the%20Perplexed/Hebrew/Warsaw%2C%201872.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "all_authors:isaac-abarbanel:d1508"
+        }
+      },
+      "categories": [
+        "Jewish Thought",
+        "Guide for the Perplexed",
+        "Commentary"
+      ],
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "work": "commentary-on-guide-for-the-perplexed",
+      "source_id": "sefaria-hq-006db4a869",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/isaac-abarbanel/works/commentary-on-guide-for-the-perplexed/sefaria-hq-006db4a869/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 152706,
+        "marked_words": 0
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/isaac-abarbanel/works/commentary-on-guide-for-the-perplexed/sefaria-hq-006db4a869/he-json.json",
+      "split": "train",
+      "family": "guide-for-the-perplexed",
+      "credit": "Isaac Abarbanel, Abarbanel on Guide for the Perplexed, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 21553
+    },
+    "shem-tov-on-guide-for-the-perplexed": {
+      "title": "Shem Tov on Guide for the Perplexed",
+      "heTitle": "שם טוב על מורה נבוכים",
+      "id": "shem-tov-on-guide-for-the-perplexed",
+      "bytes": 1810216,
+      "sha256": "cbde12d32351e00a45b91878ea6d5706a09a8ff4377fa8d1401aea59271b3369",
+      "same_as_prior_pin": true,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Shem_Tov_on_Guide_for_the_Perplexed",
+      "source": {
+        "versionTitle": "Warsaw, 1872",
+        "license": "PD",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990017717720205171/NLI",
+        "role": "main",
+        "file": "versions/34179421da2347fd8c1e0a112cc98c57128d084e.json",
+        "sha256": "cbde12d32351e00a45b91878ea6d5706a09a8ff4377fa8d1401aea59271b3369",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Guide%20for%20the%20Perplexed/Commentary/Shem%20Tov%20on%20Guide%20for%20the%20Perplexed/Hebrew/Warsaw%2C%201872.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "all_authors:shem-tov-ibn-joseph-ibn-shem-tov:d1493"
+        }
+      },
+      "categories": [
+        "Jewish Thought",
+        "Guide for the Perplexed",
+        "Commentary"
+      ],
+      "author": "shem-tov-ibn-shem-tov",
+      "author_name": "Shem Tov ibn Joseph ibn Shem Tov",
+      "work": "commentary-on-guide-for-the-perplexed",
+      "source_id": "sefaria-hq-006db4a869",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/shem-tov-ibn-shem-tov/works/commentary-on-guide-for-the-perplexed/sefaria-hq-006db4a869/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 195126,
+        "marked_words": 6
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/shem-tov-ibn-shem-tov/works/commentary-on-guide-for-the-perplexed/sefaria-hq-006db4a869/he-json.json",
+      "split": "train",
+      "family": "guide-for-the-perplexed",
+      "credit": "Shem Tov ibn Joseph ibn Shem Tov, Shem Tov on Guide for the Perplexed, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 23656
+    },
+    "narboni-on-guide-for-the-perplexed": {
+      "title": "Narboni on Guide for the Perplexed",
+      "heTitle": "נרבוני על מורה נבוכים",
+      "id": "narboni-on-guide-for-the-perplexed",
+      "bytes": 875489,
+      "sha256": "56e13a12dd3dea85aa744e695030fb62ff5f6d558b3aa4b9313151ce7f2b5bcf",
+      "same_as_prior_pin": true,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Narboni_on_Guide_for_the_Perplexed",
+      "source": {
+        "versionTitle": "Vienna, 1852",
+        "license": "PD",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002021142/NLI",
+        "role": "main",
+        "file": "versions/4039740ec601caa844ddef20231fdaf511758e84.json",
+        "sha256": "56e13a12dd3dea85aa744e695030fb62ff5f6d558b3aa4b9313151ce7f2b5bcf",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Guide%20for%20the%20Perplexed/Commentary/Narboni%20on%20Guide%20for%20the%20Perplexed/Hebrew/Vienna%2C%201852.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "all_authors:moses-of-narbonne:d1365"
+        }
+      },
+      "categories": [
+        "Jewish Thought",
+        "Guide for the Perplexed",
+        "Commentary"
+      ],
+      "author": "moses-narboni",
+      "author_name": "Moses Narboni",
+      "work": "commentary-on-guide-for-the-perplexed",
+      "source_id": "sefaria-hq-639a97c862",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/moses-narboni/works/commentary-on-guide-for-the-perplexed/sefaria-hq-639a97c862/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 93979,
+        "marked_words": 1
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/moses-narboni/works/commentary-on-guide-for-the-perplexed/sefaria-hq-639a97c862/he-json.json",
+      "split": "train",
+      "family": "guide-for-the-perplexed",
+      "credit": "Moses Narboni, Narboni on Guide for the Perplexed, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 32367
+    },
+    "sefer-hamitzvot": {
+      "title": "Sefer HaMitzvot",
+      "heTitle": "ספר המצוות",
+      "id": "sefer-hamitzvot",
+      "bytes": 652025,
+      "sha256": "c9526fa082f91b192099afe19f90c1dd43ca9934e6cd854ad57b62fa9f047e6b",
+      "same_as_prior_pin": false,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Sefer_HaMitzvot",
+      "source": {
+        "versionTitle": "Sefer HaMitzvot, Warsaw 1883",
+        "license": "Public Domain",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001769510",
+        "role": "main",
+        "file": "versions/00231b0ba505cb63356c00883f93888b8998faa7.json",
+        "sha256": "f6ce0c23ebbe4a9070ee9b5e7bb5ab2a4031a0d5c472f38cab0eb74a79ff8eba",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Sifrei%20Mitzvot/Sefer%20HaMitzvot/Sefer%20HaMitzvot/Hebrew/Sefer%20HaMitzvot%2C%20Warsaw%201883.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "all_authors:rambam:d1204"
+        }
+      },
+      "categories": [
+        "Halakhah",
+        "Sifrei Mitzvot",
+        "Sefer HaMitzvot"
+      ],
+      "author": "moses-maimonides",
+      "author_name": "Moses Maimonides",
+      "work": "sefer-hamitzvot",
+      "source_id": "sefaria-hq-873f90e267",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/moses-maimonides/works/sefer-hamitzvot/sefaria-hq-873f90e267/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 67792,
+        "marked_words": 3
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/moses-maimonides/works/sefer-hamitzvot/sefaria-hq-873f90e267/he-json.json",
+      "split": "dev",
+      "family": "sefer-hamitzvot",
+      "credit": "Moses Maimonides, Sefer HaMitzvot, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 5418
+    },
+    "hasagot-haramban-on-sefer-hamitzvot": {
+      "title": "Hasagot HaRamban on Sefer HaMitzvot",
+      "heTitle": "השגות הרמב\"ן על ספר המצוות",
+      "id": "hasagot-haramban-on-sefer-hamitzvot",
+      "bytes": 585674,
+      "sha256": "a6fd4eee7ed33675e0b6c089a13cf1a1f17900989c5d1de86e84a267b3d5e86a",
+      "same_as_prior_pin": true,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Hasagot_HaRamban_on_Sefer_HaMitzvot",
+      "source": {
+        "versionTitle": "Sefer HaMitzvot, Warsaw 1883",
+        "license": "Public Domain",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001769510",
+        "role": "main",
+        "file": "versions/b6f67ce9c11ddba724274595c7cebf37ee36c4e4.json",
+        "sha256": "a6fd4eee7ed33675e0b6c089a13cf1a1f17900989c5d1de86e84a267b3d5e86a",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Halakhah/Sifrei%20Mitzvot/Sefer%20HaMitzvot/Commentary/Hasagot%20HaRamban%20on%20Sefer%20HaMitzvot/Hebrew/Sefer%20HaMitzvot%2C%20Warsaw%201883.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "all_authors:ramban:d1270"
+        }
+      },
+      "categories": [
+        "Halakhah",
+        "Sifrei Mitzvot",
+        "Sefer HaMitzvot",
+        "Commentary"
+      ],
+      "author": "nahmanides",
+      "author_name": "Nahmanides (Ramban)",
+      "work": "hasagot-on-sefer-hamitzvot",
+      "source_id": "sefaria-hq-873f90e267",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/nahmanides/works/hasagot-on-sefer-hamitzvot/sefaria-hq-873f90e267/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 63369,
+        "marked_words": 0
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/nahmanides/works/hasagot-on-sefer-hamitzvot/sefaria-hq-873f90e267/he-json.json",
+      "split": "dev",
+      "family": "sefer-hamitzvot",
+      "credit": "Nahmanides (Ramban), Hasagot HaRamban on Sefer HaMitzvot, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 8611
+    },
+    "sefer-yetzirah-gra-version": {
+      "title": "Sefer Yetzirah Gra Version",
+      "heTitle": "ספר יצירה נוסח הגר\"א",
+      "id": "sefer-yetzirah-gra-version",
+      "bytes": 19657,
+      "sha256": "ebfccc88ac2f72fa12c7d0d9699b8afe0bafb589255b5ee5319d46a2c2abb584",
+      "same_as_prior_pin": true,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Sefer_Yetzirah_Gra_Version",
+      "source": {
+        "versionTitle": "Sefer Yetzirah, Warsaw 1884",
+        "license": "Public Domain",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+        "role": "main",
+        "file": "versions/58c9b5c1e61baf0b00f8d59b13a1d41bc4d5c697.json",
+        "sha256": "ebfccc88ac2f72fa12c7d0d9699b8afe0bafb589255b5ee5319d46a2c2abb584",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Sefer%20Yetzirah%20Gra%20Version/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "anonymous_premodern_era:A"
+        }
+      },
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah"
+      ],
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "work": "sefer-yetzirah",
+      "source_id": "sefaria-hq-55f390f169",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/anonymous/works/sefer-yetzirah/sefaria-hq-55f390f169/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 2015,
+        "marked_words": 2
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/anonymous/works/sefer-yetzirah/sefaria-hq-55f390f169/he-json.json",
+      "split": "test",
+      "family": "sefer-yetzirah",
+      "credit": "Anonymous, Sefer Yetzirah Gra Version, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 2370
+    },
+    "ra-avad-on-sefer-yetzirah": {
+      "title": "Ra'avad on Sefer Yetzirah",
+      "heTitle": "פירוש הראב\"ד על ספר יצירה",
+      "id": "ra-avad-on-sefer-yetzirah",
+      "bytes": 616087,
+      "sha256": "5a65892bbd7d384369fc1fcd924002d4a3f438f3713ed13d2c9b34e03d6711c9",
+      "same_as_prior_pin": true,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Ra%27avad_on_Sefer_Yetzirah",
+      "source": {
+        "versionTitle": "Sefer Yetzirah, Warsaw 1884",
+        "license": "Public Domain",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+        "role": "main",
+        "file": "versions/5d40833778f0caad8f83ec83ca415a37a348ee72.json",
+        "sha256": "5a65892bbd7d384369fc1fcd924002d4a3f438f3713ed13d2c9b34e03d6711c9",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Commentary/Ra%27avad%20on%20Sefer%20Yetzirah/Hebrew/Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "all_authors:yosef-ben-sholom-ashkenazi:era"
+        }
+      },
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah",
+        "Commentary"
+      ],
+      "author": "joseph-ben-shalom-ashkenazi",
+      "author_name": "Joseph ben Shalom Ashkenazi (traditional Raavad attribution)",
+      "work": "commentary-on-sefer-yetzirah",
+      "source_id": "sefaria-hq-55f390f169",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/joseph-ben-shalom-ashkenazi/works/commentary-on-sefer-yetzirah/sefaria-hq-55f390f169/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 44017,
+        "marked_words": 1
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/joseph-ben-shalom-ashkenazi/works/commentary-on-sefer-yetzirah/sefaria-hq-55f390f169/he-json.json",
+      "split": "test",
+      "family": "sefer-yetzirah",
+      "credit": "Joseph ben Shalom Ashkenazi (traditional Raavad attribution), Ra'avad on Sefer Yetzirah, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 5587
+    },
+    "rasag-on-sefer-yetzirah": {
+      "title": "Rasag on Sefer Yetzirah",
+      "heTitle": "רס\"ג על ספר יצירה",
+      "id": "rasag-on-sefer-yetzirah",
+      "bytes": 73458,
+      "sha256": "eb9f9eb1924335596131a5213e4ca404b4a5f668136f22d203155c49fc32a560",
+      "same_as_prior_pin": true,
+      "rights_api": "https://www.sefaria.org/api/texts/versions/Rasag_on_Sefer_Yetzirah",
+      "source": {
+        "versionTitle": "Rasage on Sefer Yetzirah, Warsaw 1884",
+        "license": "Public Domain",
+        "lane": "cc0",
+        "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+        "role": "main",
+        "file": "versions/7de096ed4d299190faf8ae946addff7766708ff8.json",
+        "sha256": "eb9f9eb1924335596131a5213e4ca404b4a5f668136f22d203155c49fc32a560",
+        "url": "https://storage.googleapis.com/sefaria-export/json/Kabbalah/Sefer%20Yetzirah/Commentary/Rasag%20on%20Sefer%20Yetzirah/Hebrew/Rasage%20on%20Sefer%20Yetzirah%2C%20Warsaw%201884.json",
+        "pointing_ratio": 0.0,
+        "rights": {
+          "pass": true,
+          "basis": "all_authors:saadia-gaon:d942"
+        }
+      },
+      "categories": [
+        "Kabbalah",
+        "Sefer Yetzirah",
+        "Commentary"
+      ],
+      "author": "saadia-gaon",
+      "author_name": "Saadia Gaon",
+      "work": "commentary-on-sefer-yetzirah",
+      "source_id": "sefaria-hq-cc266ca129",
+      "language": "he",
+      "variant": "he-json",
+      "path": "authors/saadia-gaon/works/commentary-on-sefer-yetzirah/sefaria-hq-cc266ca129/he-json.json",
+      "pointing": {
+        "hebrew_script_words": 7095,
+        "marked_words": 10
+      },
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131/authors/saadia-gaon/works/commentary-on-sefer-yetzirah/sefaria-hq-cc266ca129/he-json.json",
+      "split": "test",
+      "family": "sefer-yetzirah",
+      "credit": "Saadia Gaon, Rasag on Sefer Yetzirah, via Sefaria and CrispFolio Sources",
+      "selected_tokens": 6059
+    }
+  },
+  "tokens": {
+    "train": 112008,
+    "dev": 14029,
+    "test": 14016
+  },
+  "rows": 4678,
+  "output_sha256": "a38ccb268b9ecf868a013055e89884e8cc717f92ef6b4b4fe7b15b36f4e5fd87",
+  "changes": "Select public-domain entries cataloged as Hebrew, project JSON text leaves, remove HTML and footnotes, preserve NFC pointing, split and tokenize surfaces, deduplicate across splits, and sample deterministically by work. Language classification is at work level. Embedded quotes can retain Aramaic."
+}

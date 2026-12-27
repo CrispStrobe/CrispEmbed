@@ -1,0 +1,26 @@
+{
+  "language": "fa",
+  "license": "CC-BY-SA-4.0",
+  "credit": "Persian Dependency Treebank and Universal Dependencies Persian PerDT contributors",
+  "repository": "UniversalDependencies/UD_Persian-PerDT",
+  "revision": "18153f51de8f0ee44c81c930d2c5e678ae82db44",
+  "license_file": "LICENSE.txt",
+  "source": "perdt",
+  "mode": "eval",
+  "inputs": {
+    "test": {
+      "fa_perdt-ud-test.conllu": "git-blob:7a9d95f7cf61b96a33811060642e84be5d414605"
+    }
+  },
+  "projection": "surface-v1",
+  "output_sha256": "406c4bb0f9efde84728aab5a0c52c51e474520463149d53ec8581e1804bfbd96",
+  "counts": {
+    "test": {
+      "source_sentences": 1455,
+      "emitted_sentences": 1455,
+      "emitted_tokens": 23825,
+      "ner_labeled_tokens": 0,
+      "ner_entity_tokens": 0
+    }
+  }
+}

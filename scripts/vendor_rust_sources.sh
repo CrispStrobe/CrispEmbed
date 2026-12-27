@@ -63,7 +63,7 @@ copy_tracked() {   # $1 = git dir, $2 = destination prefix, rest = pathspecs
 }
 
 copy_tracked "$repo_root" ""      CMakeLists.txt VERSION LICENSE NOTICE.marker NOTICE.teleocr NOTICE.sheenbidi \
-    models/licenses/apache-2.0/LICENSE licenses/oxr-LICENSE licenses/oxr-NOTICE cmake src examples
+    models/licenses/apache-2.0/LICENSE licenses/oxr-LICENSE licenses/oxr-NOTICE cmake src examples tools/arabic_nlp/CMakeLists.txt
 # The OCR PDF Unicode engine is compiled directly into the native target.
 copy_tracked "$repo_root" ""      vendor/sheenbidi
 # Sources only from tests/ and tools/ — their fixtures/models are the 33 MB we

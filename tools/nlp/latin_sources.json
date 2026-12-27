@@ -1,0 +1,311 @@
+{
+  "repository": "https://github.com/cltk/lat_text_latin_library",
+  "revision": "76229acaf02efd1964ac32009408a90b6f279758",
+  "rights": "Public Domain Mark 1.0",
+  "credits": "https://www.thelatinlibrary.com/cred.html",
+  "groups": [
+    {
+      "author": "Julius Caesar",
+      "split": "train",
+      "domain": "classical",
+      "max_words": 20000,
+      "edition": "Bellum Gallicum I–IV, T. Rice Holmes (1914), transcribed by Konrad Schroder",
+      "files": {
+        "caesar/gall1.txt": "701b6757f3ee9becab3ac0087affa8a242e19ecc",
+        "caesar/gall2.txt": "7d625b85b7df89d313a7c9c0657a7b84748f596c",
+        "caesar/gall3.txt": "b93a811c8d487673b800e69516217a3e5b4f267f",
+        "caesar/gall4.txt": "df28bc40c8dc6fa2903bce8a09b6fa8b0d38abe9"
+      }
+    },
+    {
+      "author": "Julius Caesar",
+      "split": "train",
+      "domain": "classical",
+      "max_words": 16000,
+      "edition": "Bellum Civile, A. G. Peskett (1914), transcribed by William L. Carey",
+      "files": {
+        "caesar/bc1.txt": "69d16bd1497fea83e02c1a6e194fa038ee846038",
+        "caesar/bc2.txt": "a5bd3d85ffbbcad2c73ecea19742baa5c9b95298",
+        "caesar/bc3.txt": "c187ba4c3c515cf74dda517289a87f4fbfe2cc4e"
+      }
+    },
+    {
+      "author": "Livy",
+      "split": "dev",
+      "domain": "classical",
+      "max_words": 5500,
+      "edition": "Ab Urbe Condita I, Conway and Walters (1914), transcribed by Konrad Schroder",
+      "files": {
+        "livy/liv.1.txt": "85718c7199b1e8fc1118d399cd2b771f10672613"
+      }
+    },
+    {
+      "author": "Tacitus",
+      "split": "test",
+      "domain": "classical",
+      "max_words": 6500,
+      "edition": "Annales I–II, C. D. Fisher (1906), posted by William Carey",
+      "files": {
+        "tacitus/tac.ann1.txt": "172fab52b151dc228f0831f8fd820a82506860c9",
+        "tacitus/tac.ann2.txt": "e5efbee516fd40c9af9654cc85126076b37be719"
+      }
+    },
+    {
+      "author": "Cicero",
+      "split": "train",
+      "domain": "classical",
+      "max_words": 12000,
+      "edition": "Selected orations, J. B. Greenough (1896), transcribed by Nicholas Koenig",
+      "files": {
+        "cicero/arch.txt": "9f66fd28cf079842676365c232ca7b52ad87149b",
+        "cicero/lig.txt": "bc7c1a696380396223e42f645b5de2055f9b90cc",
+        "cicero/imp.txt": "b5bf258083b16129faecc3350fe7e470a5ab7256",
+        "cicero/marc.txt": "95f940fc8b6c790607498e80991401f22924e8cf",
+        "cicero/ver1.txt": "8203b4f5e9e3432071666dd334835b2cb81fdfa8"
+      }
+    },
+    {
+      "author": "Cicero",
+      "split": "train",
+      "domain": "philosophy",
+      "max_words": 28000,
+      "edition": "De Officiis, W. Miller (1913), posted by William L. Carey. Latin only",
+      "files": {
+        "cicero/off1.txt": "ee0775a0b974a64db19656696233e11ddd47dd7a",
+        "cicero/off2.txt": "9ad0a018e2641fc9e68db479a359de40fc7c5ec8",
+        "cicero/off3.txt": "555238b0070d2377ddb380351eecb6a442466573"
+      }
+    },
+    {
+      "author": "Cicero",
+      "split": "train",
+      "domain": "philosophy",
+      "max_words": 12000,
+      "edition": "De Amicitia, conflation of Clifton Price (1902) and C. F. W. Mueller (1890), from the White Trash Scriptorium",
+      "files": {
+        "cicero/amic.txt": "a848ef813566d8bd67573dc68306c64eeec11f6c"
+      }
+    },
+    {
+      "author": "René Descartes",
+      "split": "dev",
+      "domain": "philosophy",
+      "max_words": 5500,
+      "edition": "Meditationes, original Latin edition (1641), David B. Manley and Charles S. Taylor",
+      "files": {
+        "descartes/des.med1.txt": "9fce8f0ced64bb1268492769cafc1c03d614c81e",
+        "descartes/des.med2.txt": "c7eb9554e55e5e77a75caf5815e4800e43af3525",
+        "descartes/des.med3.txt": "e738e2357cba5d1b31f22e6edbd4117c8553ec9f",
+        "descartes/des.med4.txt": "747dc7d9a7ddba9c06fb57dfaaa18644d7dd7f9b",
+        "descartes/des.med5.txt": "6396f88cadf843f099d1bacf870a5d86bd67b10f",
+        "descartes/des.med6.txt": "a800cbf7bdfa57cdaec319f2fa7e6b57351ba887"
+      }
+    },
+    {
+      "author": "Pseudo-Caecilius Balbus",
+      "split": "test",
+      "domain": "philosophy",
+      "max_words": 5500,
+      "edition": "De Nugis Philosophorum, Eduard Woelfflin (1855)",
+      "files": {
+        "caeciliusbalbus.txt": "cf852dd37c4e7d2f87ef1ed040e5c7c400e5e721"
+      }
+    },
+    {
+      "author": "Tertullian",
+      "split": "train",
+      "domain": "patristic",
+      "max_words": 9500,
+      "edition": "Scorpiace, Reifferscheid and Wissowa (1890), Roger Pearse",
+      "files": {
+        "tertullian/tertullian.scorpiace.txt": "cc5c6cdc6f41674e644852400abe54c4045f9065"
+      }
+    },
+    {
+      "author": "Augustine",
+      "split": "train",
+      "domain": "patristic",
+      "max_words": 8500,
+      "edition": "De Dialectica, W. Crecelius (1857), Jim Marchand and Jim O'Donnell",
+      "files": {
+        "augustine/dia.txt": "7310713963a5c5647e58aa4d01d7fd39f28330d5"
+      }
+    },
+    {
+      "author": "Sidonius Apollinaris",
+      "split": "train",
+      "domain": "patristic",
+      "max_words": 29000,
+      "edition": "Epistularum Libri Novem, C. Luetjohann (1887), posted by Joop van Waarden",
+      "files": {
+        "sidonius1.txt": "0493327d213025d7ec78484c357a1f34b7483f13",
+        "sidonius2.txt": "a9df5f8245e755405e6c2bda5211bec3f0a13076",
+        "sidonius3.txt": "5073a09b30820999fc8502bf7a00d1442b48d6ce",
+        "sidonius4.txt": "55fcc6f7bf60663ca5d8305076e964e2346b6953",
+        "sidonius5.txt": "45e9990d3dd7e44465c6aa4ccf888b830e737bb9",
+        "sidonius6.txt": "0425864f35ca226e94e7c7422841dbd048bb06dc",
+        "sidonius7.txt": "593de521a6acd90d22a0c528adbae5b0ad4469cd",
+        "sidonius8.txt": "b08ed488953ac0790bbbd9a90e8cb8854ce4430b",
+        "sidonius9.txt": "a2587807a37d27da8ccbeb8f000030880cd7dd14"
+      }
+    },
+    {
+      "author": "Egeria",
+      "split": "dev",
+      "domain": "patristic",
+      "max_words": 6000,
+      "edition": "Itinerarium, W. Heraeus (1908), Juan José Marcos",
+      "files": {
+        "egeria1.txt": "b463ce4477ae1081614cbffb1333989163a190e0",
+        "egeria2.txt": "1a5f70ec609748d7b4a748788cae7a7fade439fa"
+      }
+    },
+    {
+      "author": "Perpetua and collaborators",
+      "split": "test",
+      "domain": "patristic",
+      "max_words": 4000,
+      "edition": "Passio Sanctarum Perpetuae et Felicitatis, explicitly identified as public domain by The Latin Library, Eleanor and Peter Irwin",
+      "files": {
+        "perp.txt": "3210f2c9930e29ccc4c0244bfbcb6182eeab3cb5"
+      }
+    },
+    {
+      "author": "Anonymous author of Decretum Gelasianum",
+      "split": "test",
+      "domain": "patristic",
+      "max_words": 2000,
+      "edition": "Decretum Gelasianum, Ernst von Dobschütz (1912), Roger Pearse",
+      "files": {
+        "decretum.txt": "4708b4d275909f2b63a47bfd11eab9a579ba5155"
+      }
+    },
+    {
+      "author": "Isidore of Seville",
+      "split": "train",
+      "domain": "medieval",
+      "max_words": 23000,
+      "edition": "Etymologiae VII–XII, W. M. Lindsay (1911), Angus Graham",
+      "files": {
+        "isidore/7.txt": "180893bd22c2aecba51a91ed4830b169e03147e5",
+        "isidore/8.txt": "cc96ea43a526394e91c9f1096711fd196bc89026",
+        "isidore/9.txt": "894ae8806864d52181d3dc340933eb673ca5c697",
+        "isidore/10.txt": "92fe8a151863bb939377a2f02533946a975c30aa",
+        "isidore/11.txt": "cf173def2ccb5f8e058fb1271bc5a3d40e1d306e",
+        "isidore/12.txt": "b049284e60d12a884fdf0f7646a75cbce7043df9"
+      }
+    },
+    {
+      "author": "Bede",
+      "split": "train",
+      "domain": "medieval",
+      "max_words": 19000,
+      "edition": "Historia Ecclesiastica, Charles Plummer (1898), submitted by David Mimno. CLTK Latin Library plain text",
+      "files": {
+        "bede/bede1.txt": "aaa1e6ac8a303827965e3501223c7027880d97c4",
+        "bede/bede2.txt": "5f1112971c68d5290ded2ff2835eb7b147a37ffe",
+        "bede/bede3.txt": "98e077fcca24b89388cc90158d6a77ebc29baa1d",
+        "bede/bede4.txt": "4da130291b7f38e63587838a77a1ee6b9f23ac6b",
+        "bede/bede5.txt": "e9ed06cf898f7b1c3b1a8e9bd43ef443c9cbb3e8"
+      }
+    },
+    {
+      "author": "Paul the Deacon",
+      "split": "dev",
+      "domain": "medieval",
+      "max_words": 5500,
+      "edition": "Historia Langobardorum, G. Waitz (1878), Juan José Marcos",
+      "files": {
+        "pauldeacon/hist1.txt": "b5ef2c1086c861803b3c2e12d5dd6890ed33e8db",
+        "pauldeacon/hist2.txt": "0c72eae8298e8002082da54947f336a085083e6d",
+        "pauldeacon/hist3.txt": "663f8adccd0370a0b3cf257b0dd4f037af996055",
+        "pauldeacon/hist4.txt": "8e76be8cca6646e8dda89ecd79f2b32349780a19",
+        "pauldeacon/hist5.txt": "bd41d7cb184b723311e877726429b35223a2c3d3",
+        "pauldeacon/hist6.txt": "ffe2c61809e6e95e882259401849dbdb699099e1"
+      }
+    },
+    {
+      "author": "Petrus Alfonsi",
+      "split": "test",
+      "domain": "medieval",
+      "max_words": 5500,
+      "edition": "Disciplina Clericalis, Hilka and Söderhjelm (1911), Angus Graham",
+      "files": {
+        "alfonsi.disciplina.txt": "dd73ba8d219ca2bfad1b3ac6520962a0f41b7770"
+      }
+    },
+    {
+      "author": "Vergil",
+      "split": "train",
+      "domain": "poetry",
+      "max_words": 28000,
+      "edition": "Aeneid, J. B. Greenough (1900), Konrad Schroder",
+      "files": {
+        "vergil/aen1.txt": "886cc65b1ee68394a2aaec860c2a3e2aac44bddc",
+        "vergil/aen2.txt": "8d80e9dd8d11e888f7330e0829c39873507ee01e",
+        "vergil/aen3.txt": "42efffa94bf9fc100c664ddbdef53fd5a1c7472e",
+        "vergil/aen4.txt": "8cee3e64a8b390d030c9d997956021e960c9d94c",
+        "vergil/aen5.txt": "66bf5feab010591f87b942e89de0d730128e9daf",
+        "vergil/aen6.txt": "4336f69bc8e09365ee3eb92d4818119ad3bb1939",
+        "vergil/aen7.txt": "cd4d2c7f48af218a469a7ac73d8473c4bfe88df9",
+        "vergil/aen8.txt": "17ccf4001f54d0784c4228da31a66ecb52f16f6e",
+        "vergil/aen9.txt": "62b45e0d7d9cb3be568af239b7da7b950bfe999d",
+        "vergil/aen10.txt": "851cd43c76272a137b21e850cefc8cd7aa6dad24",
+        "vergil/aen11.txt": "7f43b8297c2e9ca43c2be922140060c7180c1441",
+        "vergil/aen12.txt": "e746c6d22bdd892c527e88d82190085b8b26a68f"
+      }
+    },
+    {
+      "author": "Manilius",
+      "split": "train",
+      "domain": "poetry",
+      "max_words": 12000,
+      "edition": "Astronomica, Jacobus van Wageningen (1915), Raymond T. Anderson",
+      "files": {
+        "manilius1.txt": "c1a4125e563c5df4f3c1f4ce93f1384115e523c1",
+        "manilius2.txt": "6e283ef4ab50f9f56fa12c2c3a4e69a0b32e1be7",
+        "manilius3.txt": "3dda069077b36248f0e330e03db50c8168f237c2",
+        "manilius4.txt": "743180822735d0f6c171d2d85bc6560d731013a7",
+        "manilius5.txt": "4ca37e45685bc7dfccfd48a0e953a08df5bc7776"
+      }
+    },
+    {
+      "author": "Horace",
+      "split": "dev",
+      "domain": "poetry",
+      "max_words": 4500,
+      "edition": "Sermones and Epodes, F. Vollmer (1912), Konrad Schroder",
+      "files": {
+        "horace/serm1.txt": "86d5f253a6a27c71b810d9bd454d293dea56a668",
+        "horace/serm2.txt": "0ebee50ecb43f1010390c4d4003a42f4732d3520",
+        "horace/ep.txt": "9586cf54d718702ba285ae488fc9b70dea15298e"
+      }
+    },
+    {
+      "author": "Propertius",
+      "split": "test",
+      "domain": "poetry",
+      "max_words": 4500,
+      "edition": "Elegiae, L. Mueller (1898), Konrad Schroder",
+      "files": {
+        "propertius1.txt": "467893b24d8f2f06a2d75bad77517517ed06e487",
+        "prop2.txt": "4d45c42074d101a8ba913c5d1b56f6ba5aefc8c5",
+        "prop3.txt": "14c7ad5e0d2019c78149853e278c99752ff98d3d",
+        "prop4.txt": "1bf0f7d33f510d156eccb7a27be873960ebbec79"
+      }
+    },
+    {
+      "author": "Sedulius",
+      "split": "train",
+      "domain": "poetry",
+      "max_words": 6000,
+      "edition": "Carmen Paschale I–IV, J. Huemer (1885), Martin Baasten",
+      "files": {
+        "sedulius1.txt": "4364427c0970555f2a6531f0b00622c755b38a48",
+        "sedulius2.txt": "b7799fef70c848cfda7c5d6f90a9c05b7834dbc4",
+        "sedulius3.txt": "c874816832d1028ba0447d7cbfc09fb0e41ca31e",
+        "sedulius4.txt": "76bb63e75b186932a4bedb4bfcb61b3d99327e47"
+      }
+    }
+  ]
+}
