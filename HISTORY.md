@@ -1,3 +1,16 @@
+## Nuqta 0.8B prefill and layer 0 output projection — 27 December 2026
+
+NUQ-08 at `e30f94bbe` compared [30 prefill traces](tests/results/ocr-portfolio/nuqta/08b/prefill.md).
+Raising the layer 0 linear attention output matrix to Q8_0 added 1 MiB
+and lowered layer 1 prefill state RMS by 36–38% on the three crops.
+In the full probe at `e18e8504d`, layer 1 negative rows fell from 1,120
+to 520 with Q8_0 layer 1 QKV. Keeping Q4_K there saved 3 MiB and gave
+the best minimum score across the panel. Both output projection trials
+lowered the invoice minimum. Higher precision for the small A and B
+projections improved isolated measurements with little effect on full
+state RMS. All twelve full runs matched the original IDs, including
+the marked-line error. No precision recipe or release change.
+
 ## Nuqta 0.8B layer 1 interventions and vision propagation — 27 December 2026
 
 NUQ-08 at `4716762b2` replayed [eight input and cache combinations](tests/results/ocr-portfolio/nuqta/08b/cross.md)
