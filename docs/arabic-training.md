@@ -50,3 +50,7 @@ Each token uses ten hashed feature slots in a 32,768-row table, including an aff
 Fit widths 32, 96 and 192 independently with AdamW and a cosine learning-rate schedule. Stop after two epochs without improvement in summed dev cross entropy, up to ten epochs. Compare initial learning rates 0.004 and 0.0015 for medium and large using the same development criterion. Small uses 0.004. Save only the best checkpoint. The GGUF records the digest of the training and development lines.
 
 The conversion sweep compares PyTorch with five native stages on the existing 36-sentence panel. This measures numeric fidelity. It is independent of task evaluation. The embedding row widths support Q4_0 and Q8_0 blocks. Q4_K requires 256 values per row. Try all F16 protection combinations for the mixer, label and arc matrices, leaving both biases F32. Reject conversions below the minimum output cosine and prefer more exactly matching decoded tokens, then smaller size.
+
+## Arabic v3 entity calibration
+
+The [IAHLT comparison](validation/nlp/arabic-registers/README.md) reuses the v2 entity head in the continued Arabic v3 file. The decoder applies validation thresholds for each predicted type and POS group. On the official test, token F1 rose from 80.03% to 81.61% while precision fell from 86.91% to 83.66%. Older Arabic v1 and v2 files keep their original decisions.

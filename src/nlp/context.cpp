@@ -48,7 +48,7 @@ struct Context::State {
     std::unique_ptr<ggml_context, decltype(&ggml_free)> weights{ nullptr, ggml_free };
     ggml_tensor *encoder, *labels, *arc, *bias;
     ggml_tensor *mixer = nullptr, *distance = nullptr;
-    bool ner = true, hebrew_v3 = false;
+    bool ner = true, hebrew_v3 = false, arabic_continued = false;
     explicit State(const std::string & path, const std::string & language) {
         ggml_context * raw = nullptr;
         std::unique_ptr<gguf_context, decltype(&gguf_free)> meta(gguf_init_from_file(path.c_str(), { false, &raw }),
@@ -72,6 +72,16 @@ struct Context::State {
             if (arch == "crisp_nlp_v3") {
                 pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw);
                 hebrew_v3 = language == "he";
+                // Restrict calibration to the POS and entity weights measured together on IAHLT.
+                const auto matches = [&](const char * name, const char * hash) {
+                    const auto id = gguf_find_key(meta.get(), name);
+                    return id >= 0 && gguf_get_kv_type(meta.get(), id) == GGUF_TYPE_STRING &&
+                           !std::strcmp(gguf_get_val_str(meta.get(), id), hash);
+                };
+                arabic_continued =
+                    language == "ar" &&
+                    matches("pos.sha256", "7528cf2fe717baf7c57f323ae331c1ae210a86e389d84300307ae1022205dea3") &&
+                    matches("base.sha256", "2c3120d4705c7c14da49a0f12c770f2af0c570670dd2e85ac68cee3e7c70a443");
             }
         } else if (language != "ar" || (arch != "crisp_ar_v1" && arch != "crisp_ar_v2")) {
             throw std::runtime_error("incompatible NLP architecture or language");
@@ -222,6 +232,11 @@ void Context::decode(Doc & d, Sentence s, const Scores & r, bool entities, bool 
             // Fixed on IAHLT development data. Only the outside-class margin changes.
             const int named = 1 + best(y + 29, 3);
             entity = y[28 + named] - y[28] > -2.0f ? named : 0;
+        } else if (!legacy && state->arabic_continued) {
+            // IAHLT validation margins for PER, LOC and ORG. Row two covers the Arabic X tag.
+            constexpr float thresholds[2][3] = { { 0.25f, -0.75f, -0.25f }, { -2.0f, -1.5f, -0.5f } };
+            const int named = 1 + best(y + 29, 3);
+            entity = y[28 + named] - y[28] > thresholds[t.pos == "X"][named - 1] ? named : 0;
         }
         if (entities && state->ner && entity && t.pos != "PUNCT")
             d.entities.push_back({ t.start, t.end, classes[entity] });

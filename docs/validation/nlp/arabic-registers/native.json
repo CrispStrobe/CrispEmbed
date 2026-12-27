@@ -1,0 +1,16 @@
+{
+  "model": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+  "calibration": "b45a5ba9c61d9455beef7a6f08c40a27af6c2d8eda7022e216e55124abd18f94",
+  "test": "e57a89390981b06634308f535d71a345546a4690eefd5c3508a490ebc364376d",
+  "checked": 178877,
+  "legacy_sentences": 64,
+  "legacy_tokens": 2771,
+  "calibrated": {
+    "gold": 19957,
+    "predicted": 19001,
+    "hits": 15897,
+    "precision": 0.8366401768327982,
+    "recall": 0.7965626096106629,
+    "f1": 0.8161096565532111
+  }
+}

@@ -1,3 +1,7 @@
+## Arabic name recognition — 27 December 2026
+
+On [178,877 IAHLT tokens](docs/validation/nlp/arabic-registers/README.md), micro entity F1 rose from 80.03% to 81.61%, recall from 74.15% to 79.66% and precision fell from 86.91% to 83.66%. Excluding shared text and document IDs left 6,799 tokens with F1 rising from 74.67% to 76.58%. These are typed token scores. Supplied-token POS stayed at 94.79% on PADT.
+
 ## Latin across five collections — 27 December 2026
 
 The [Latin editions Q8](docs/validation/nlp/latin-editions/README.md) gained 33 correct tags on ITTB, 192 on LLCT, 63 on UDante, 29 on Perseus and 51 on PROIEL. ITTB joint span and POS F1 rose from 95.50% to 95.63%. The proper noun class lost two true positives on ITTB and gained 192 on LLCT. The 6,107,584-byte GGUF matched 136 of 136 reference decisions on the precision panel.
