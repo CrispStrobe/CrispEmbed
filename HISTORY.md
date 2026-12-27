@@ -1,3 +1,64 @@
+## Nuqta split GGUF native worker — 27 December 2026
+
+NUQ-08 at `5436b0d44` adds a separate C++17 reader linked to the
+[llama.cpp b13729](https://github.com/ggml-org/llama.cpp/releases/tag/b13729)
+CPU libraries. It uses mtmd for vision and llama.cpp for the causal
+decoder. No shared ggml loader, registry, build target or release pin
+changed. The [small](tests/results/ocr-portfolio/nuqta/08b/native-cpu.json)
+and [large](tests/results/ocr-portfolio/nuqta/4b/native-cpu.json) receipts
+record the exact Q4_K_M and F16 pairs and two synthetic controls. Both
+sizes matched the pinned llama-server reference after trimming surrounding
+whitespace. Both preserved the invoice, lost the sample's line breaks and
+substituted one letter. A full-size Misraj page exceeded the 600-second
+reference timeout for 4B. See the [page measurements](tests/results/ocr-portfolio/nuqta/document-cpu.json)
+for completed outputs and failures. The same upstream backend drives both
+reference and worker. Original BF16 parity, CUDA and release readiness are
+unverified.
+
+Use verified b13729 headers and shared libraries. Run the following in a
+trusted installation with Python 3.11+ for the optional downloader and
+Pillow for the reference. The raw RGB file must contain exactly three
+bytes per pixel from the prepared image. The low-level C++ CLI checks
+structure. The caller must verify digests first. The desktop adapter
+verifies the model pair on every invocation.
+
+```sh
+python3 tests/test_nuqta_ocr_reference.py
+sh tools/nuqta_ocr_build.sh "$LLAMA_SOURCE" "$BIN"
+python3 tools/nuqta_ocr_fetch.py 4b "$MODELS"
+python3 tools/nuqta_ocr_reference.py page.png --variant 4b --models "$MODELS" --server "$BIN/llama-server"
+"$BIN/nuqta-ocr" 4b "$MODELS/nuqta-ocr-4b-Q4_K_M.gguf" \
+  "$MODELS/nuqta-ocr-4b-mmproj-f16.gguf" page.rgb "$WIDTH" "$HEIGHT" cpu
+```
+
+Use `08b` and filenames containing `0.8b` for the smaller pair. Pass the
+decoder and projector by name. An early test used a locale-dependent glob
+that reversed their order and failed the decoder check. With explicit
+arguments both profile tests and their malformed metadata controls passed.
+The native input uses an 8192-token context, greedy sampling, one image,
+no thinking and a hard stop after 4096 generated tokens. Missing EOS,
+invalid UTF-8 at the adapter and empty results fail closed.
+
+The eight fixed training-split pages at 2.4 MP returned 8/8
+complete 0.8B outputs with 2932 character edits. The 4B worker
+timed out on 8/8 pages on the shared CPU under the 600-second
+desktop limit. See the receipt for reference hashes, input geometry and
+the smaller diagnostic. These figures are specific to this workload.
+
+On the two shortest references, set `profile.PIXELS = 400000` in the
+reference process before calling `recognize` on the original PIL image.
+The compact row 25 matched the pinned server for both sizes. On row 150
+both default server transcripts differed from native on identical pixels.
+An instrumented 0.8B replay and verbose server token log agreed on the
+first 125 decoded IDs. The next ID was 17 in the worker and 21 on the
+server. The worker's top-two gap was 0.0090694. The resulting transcripts
+differed by 12 edits and disagreed on numeric fields. The server split the
+last four prompt tokens to checkpoint at token 450 of 454. Repeating the
+server comparison with `--ctx-checkpoints 0` matched the native transcript
+for both sizes. The diagnostic switch `--no-checkpoints` at `b30947f9c`
+selects that replay. Keep the default server control. Do not treat either
+setting as ground truth or assume parity with the original networks.
+
 ## Nuqta 0.8B split GGUF reference — 27 December 2026
 
 NUQ-08 at `c032996306`. The [smoke receipt](tests/results/ocr-portfolio/nuqta/08b/gguf-smoke.json)

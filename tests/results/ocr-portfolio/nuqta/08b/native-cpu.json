@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-27",
+  "scope": "NUQ-08. Two synthetic controls, offline CPU, upstream GGUF, no BF16 or shared-loader claim.",
+  "source": "5436b0d44b3791a316bdcd478050cd4be9a43a6b",
+  "worker_sha256": "5271c517935e4dfadeb3372883570c4c85ce82a3604698dcc085f1f7d47e6a43",
+  "runtime": "b13729-a7309679f",
+  "linux_x64_archive_sha256": "13beb4f4e63e957da0488131eaf19358097f2870ecb690e42eac845575c65d9e",
+  "source_archive_sha256": "2d3a11b872437100111b2fbd6c7e95aa121bd903a0a91c85dd62c7b2dd62051d",
+  "model": "SalahALHaismawi/Nuqta-Arabic-OCR-0.8B-GGUF",
+  "revision": "65f1372ac46f891145b453606af0659fd87e5913",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "name": "nuqta-ocr-0.8b-Q4_K_M.gguf",
+      "bytes": 559595520,
+      "sha256": "e68f6da1531330fa499e30f4b8d240936299ee6e1e2865dd01aa8ec482960f07"
+    },
+    {
+      "name": "nuqta-ocr-0.8b-mmproj-f16.gguf",
+      "bytes": 204986688,
+      "sha256": "ca24aaf3a572147676411ba661f754eeadb66aa1daf8d133dc001e556370ed41"
+    }
+  ],
+  "reference": "tools/nuqta_ocr_reference.py with llama-server",
+  "native": "src/nuqta_ocr.cpp with llama.cpp and mtmd",
+  "policy": {
+    "prompt_sha256": "4366dfad284c508bf89041234ee2200da7ce91290c6ff7568bd198a5edbc62b0",
+    "threads": 1,
+    "ctx": 8192,
+    "max_tokens": 4096,
+    "image_tokens": [
+      1,
+      4096
+    ],
+    "stop_ids": [
+      248044,
+      248046
+    ],
+    "greedy": true,
+    "thinking": false
+  },
+  "score": "NFC Unicode edit distance with whitespace folded. Exact digit sequence comparison, including script. Compare reference and native after trimming outer whitespace only.",
+  "controls": [
+    {
+      "row": "sample",
+      "variant": "08b",
+      "size": [
+        837,
+        392
+      ],
+      "source_sha256": "2d2833b8c9b4b36c48315621577094884a4d5bee1477e0f1356b0cc7b9c2029c",
+      "rgb_sha256": "0b52b0d81b75928b2ccb11e54c6ed23dbf2f95cc372228d35eff7cf7c215887b",
+      "truth_sha256": "bb25155218c0016f4016f5a426d89c6af110966e3c6ba8c00326e7b9ccffc7c0",
+      "characters": 84,
+      "edits": 1,
+      "numbers_exact": true,
+      "output_sha256": "512ee9ade043baaf3570001e39a12d86909bba76db7f14c757dc41fa75ba2d8b",
+      "reference_sha256": "512ee9ade043baaf3570001e39a12d86909bba76db7f14c757dc41fa75ba2d8b",
+      "reference_tokens": {
+        "completion_tokens": 45,
+        "prompt_tokens": 358,
+        "total_tokens": 403,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "trimmed_utf8_equal": true
+    },
+    {
+      "row": "invoice",
+      "variant": "08b",
+      "size": [
+        883,
+        92
+      ],
+      "source_sha256": "f5d8dd4bcc0dadd12f2eed2849789ff8a105ecacf054518ecea0386049a0d6c0",
+      "rgb_sha256": "f23b2153423d87237640622de4961070f3b0838898b1f25df73865305920b72e",
+      "truth_sha256": "651a8a93e34b34dfd3d6f2bf0b811463cbee339410330d28bb537abe7fcfc5c5",
+      "characters": 35,
+      "edits": 0,
+      "numbers_exact": true,
+      "output_sha256": "ec39237597b945609cf8a12eaf0b770db5d68469cc7bbf690b3c2e0300558757",
+      "reference_sha256": "ec39237597b945609cf8a12eaf0b770db5d68469cc7bbf690b3c2e0300558757",
+      "reference_tokens": {
+        "completion_tokens": 29,
+        "prompt_tokens": 130,
+        "total_tokens": 159,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "trimmed_utf8_equal": true
+    }
+  ],
+  "header_tests": [
+    "valid pair",
+    "swapped files",
+    "missing projector",
+    "wrong width",
+    "periodic mask",
+    "short mask",
+    "scalar mask"
+  ]
+}
