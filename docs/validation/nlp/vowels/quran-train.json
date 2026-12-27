@@ -1,0 +1,248 @@
+{
+  "counts": {
+    "uyun-akhbar-al-rida-vol-1.csv": {
+      "words": 76133,
+      "rows": 347,
+      "role": "test"
+    },
+    "uyun-akhbar-al-rida-vol-2.csv": {
+      "words": 76492,
+      "rows": 607,
+      "role": "test"
+    },
+    "nahj-al-balagha.csv": {
+      "words": 75282,
+      "rows": 2237,
+      "excluded": 22,
+      "role": "control"
+    },
+    "sifat-al-shia.csv": {
+      "words": 7370,
+      "rows": 71,
+      "role": "control"
+    },
+    "test.csv": {
+      "words": 1694,
+      "rows": 205,
+      "role": "control"
+    },
+    "al-kafi-vol-1-book-3.csv": {
+      "excluded": 128,
+      "words": 7691,
+      "rows": 86,
+      "role": "dev"
+    },
+    "al-kafi.csv": {
+      "excluded": 432,
+      "words": 20298,
+      "rows": 159,
+      "sparse": 6,
+      "role": "train"
+    },
+    "train.csv": {
+      "words": 74026,
+      "rows": 9290,
+      "sparse": 18,
+      "excluded": 192,
+      "role": "train"
+    },
+    "al-kafi-vol-1-book-1.csv": {
+      "excluded": 27,
+      "words": 669,
+      "rows": 9,
+      "role": "train"
+    },
+    "al-kafi-vol-1-book-2.csv": {
+      "excluded": 151,
+      "words": 1397,
+      "rows": 25,
+      "role": "train"
+    }
+  },
+  "source_manifest": "e38618cdbb3d96f97103428851f4d751543253db21e0956e79f589d21c7c6878",
+  "tafsir_manifest": "1a1049bcdd55065e736ce915b3384d530aa6c02d72766fe2647b518b8f224b2e",
+  "aligned": {
+    "marked": 77402,
+    "words": 77432,
+    "verses": 6236,
+    "unique_spellings": 18344
+  },
+  "extra": {
+    "overlap": 330,
+    "verses": 5334,
+    "words": 66401,
+    "unsupported": 5,
+    "reserved": 567
+  },
+  "width": 192,
+  "history": [
+    {
+      "epoch": 1,
+      "hits": 23919,
+      "total": 27873,
+      "final_hits": 5943,
+      "final_total": 7282
+    },
+    {
+      "epoch": 2,
+      "hits": 24700,
+      "total": 27873,
+      "final_hits": 6192,
+      "final_total": 7282
+    },
+    {
+      "epoch": 3,
+      "hits": 24677,
+      "total": 27873,
+      "final_hits": 6153,
+      "final_total": 7282
+    },
+    {
+      "epoch": 4,
+      "hits": 25212,
+      "total": 27873,
+      "final_hits": 6362,
+      "final_total": 7282
+    },
+    {
+      "epoch": 5,
+      "hits": 25231,
+      "total": 27873,
+      "final_hits": 6393,
+      "final_total": 7282
+    },
+    {
+      "epoch": 6,
+      "hits": 25368,
+      "total": 27873,
+      "final_hits": 6442,
+      "final_total": 7282
+    },
+    {
+      "epoch": 7,
+      "hits": 25430,
+      "total": 27873,
+      "final_hits": 6447,
+      "final_total": 7282
+    },
+    {
+      "epoch": 8,
+      "hits": 25553,
+      "total": 27873,
+      "final_hits": 6544,
+      "final_total": 7282
+    },
+    {
+      "epoch": 9,
+      "hits": 25474,
+      "total": 27873,
+      "final_hits": 6446,
+      "final_total": 7282
+    },
+    {
+      "epoch": 10,
+      "hits": 25504,
+      "total": 27873,
+      "final_hits": 6468,
+      "final_total": 7282
+    },
+    {
+      "epoch": 11,
+      "hits": 25514,
+      "total": 27873,
+      "final_hits": 6496,
+      "final_total": 7282
+    },
+    {
+      "epoch": 12,
+      "hits": 25535,
+      "total": 27873,
+      "final_hits": 6492,
+      "final_total": 7282
+    },
+    {
+      "epoch": 13,
+      "hits": 25610,
+      "total": 27873,
+      "final_hits": 6519,
+      "final_total": 7282
+    },
+    {
+      "epoch": 14,
+      "hits": 25643,
+      "total": 27873,
+      "final_hits": 6516,
+      "final_total": 7282
+    },
+    {
+      "epoch": 15,
+      "hits": 25608,
+      "total": 27873,
+      "final_hits": 6497,
+      "final_total": 7282
+    },
+    {
+      "epoch": 16,
+      "hits": 25725,
+      "total": 27873,
+      "final_hits": 6531,
+      "final_total": 7282
+    },
+    {
+      "epoch": 17,
+      "hits": 25678,
+      "total": 27873,
+      "final_hits": 6535,
+      "final_total": 7282
+    },
+    {
+      "epoch": 18,
+      "hits": 25658,
+      "total": 27873,
+      "final_hits": 6543,
+      "final_total": 7282
+    },
+    {
+      "epoch": 19,
+      "hits": 25738,
+      "total": 27873,
+      "final_hits": 6548,
+      "final_total": 7282
+    },
+    {
+      "epoch": 20,
+      "hits": 25712,
+      "total": 27873,
+      "final_hits": 6541,
+      "final_total": 7282
+    },
+    {
+      "epoch": 21,
+      "hits": 25738,
+      "total": 27873,
+      "final_hits": 6534,
+      "final_total": 7282
+    },
+    {
+      "epoch": 22,
+      "hits": 25700,
+      "total": 27873,
+      "final_hits": 6537,
+      "final_total": 7282
+    },
+    {
+      "epoch": 23,
+      "hits": 25690,
+      "total": 27873,
+      "final_hits": 6523,
+      "final_total": 7282
+    },
+    {
+      "epoch": 24,
+      "hits": 25701,
+      "total": 27873,
+      "final_hits": 6536,
+      "final_total": 7282
+    }
+  ]
+}

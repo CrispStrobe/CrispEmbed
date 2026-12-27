@@ -1,0 +1,46 @@
+{
+  "font_sha256": "b0235c5b60907f04afdc2a130c74d477d67f47c68f67e83a4ed8939ed16ca561",
+  "f32": {
+    "works": {},
+    "sha256": "4e574c399f8b823900a0d7911030605ec5f14da20dfc7ebcff60fcf00b8c91ab",
+    "bytes": 4922432,
+    "max_absolute_error": 1.1444091796875e-05,
+    "letters": 42,
+    "same_decision": 42
+  },
+  "f16": {
+    "works": {},
+    "sha256": "7fc5474afa32970efccc2f4b73e46237473901a8984eabd99cbb2af109bddb85",
+    "bytes": 3669056,
+    "max_absolute_error": 0.0033817291259765625,
+    "letters": 42,
+    "same_decision": 42
+  },
+  "q8_0": {
+    "works": {
+      "uyun-akhbar-al-rida-vol-1.csv": {
+        "words": 72517,
+        "exact": 37784,
+        "internal": 44331,
+        "marked_letters": 210101,
+        "letters_matched": 186195,
+        "supplied_endings": 54904,
+        "endings_matched": 45097
+      },
+      "uyun-akhbar-al-rida-vol-2.csv": {
+        "words": 73689,
+        "exact": 41644,
+        "internal": 48457,
+        "marked_letters": 220770,
+        "letters_matched": 196979,
+        "supplied_endings": 55396,
+        "endings_matched": 45513
+      }
+    },
+    "sha256": "9c5af4e9cd27a2f14eb3ad8ef356537b620dc9534e0227193966e5c577e4306f",
+    "bytes": 3081536,
+    "max_absolute_error": 0.12150001525878906,
+    "letters": 42,
+    "same_decision": 41
+  }
+}

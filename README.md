@@ -12,6 +12,8 @@ or open the [embedding and math OCR demo](https://huggingface.co/spaces/cstr/Cri
 See [platform support](#platform-and-backend-status) for CPU, CUDA, Metal,
 Vulkan and WebAssembly coverage.
 
+For a small Arabic vowel model, try `crispembed --diacritize crisp-tashkeel --skip-marked-words "قَال محمد"`. The [experimental GGUF](docs/validation/nlp/vowels/README.md) runs offline. Ichkil led on the paired sample.
+
 Try the [CrispNLP sentence explorer](https://crispstrobe.github.io/CrispEmbed/nlp/) for Arabic, Ancient Greek, Hebrew, Persian and Latin. Select a word to inspect its part of speech, segments and grammatical head. The [Crisp Diacritics playground](https://crispstrobe.github.io/crisp-diacritics/) adds Hebrew points, Ancient Greek accents and [Arabic vowels](https://crispstrobe.github.io/crisp-diacritics/arabic.html). Both demos run locally in your browser. [Crisp Diacritics source](https://github.com/CrispStrobe/crisp-diacritics).
 
 ---

@@ -1,5 +1,7 @@
 # CrispArabic
 
+[Arabic vowel restoration](validation/nlp/vowels/README.md) uses the separate diacritizer API. Its experimental Q8 model runs with `crispembed --diacritize crisp-tashkeel --skip-marked-words "قَال محمد"`. The linked experiments include Quranic word analyses from the Tafsir Center.
+
 CrispArabic adds a C++17 Arabic document pipeline to CrispEmbed. The tokenizer runs without weights. Add local GGUF heads, Camel Morph, Ichkil, or a full CrispEmbed encoder independently. Python is only needed to train, download through the helper, or run the Python binding.
 
 Start with [`nlp-ar-v3-continued`](multilingual-corpora.md) for corpus-trained POS, entity and dependency predictions. The [v2 models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) use a shared contextual layer and distance-sensitive head scoring. See [training data and limitations](arabic-training.md), [held-out scores](../PERFORMANCE.md) and [the other four languages](multilingual-corpora.md). Check ambiguous analyses manually, especially for Classical Arabic. The original `ar-core-*` fixtures trained on 20 examples remain available for integration testing.

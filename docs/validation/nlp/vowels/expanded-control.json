@@ -1,0 +1,48 @@
+{
+  "ichkil-q8_0.gguf": {
+    "sha256": "58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd",
+    "works": {
+      "uyun-akhbar-al-rida-vol-1.csv": {
+        "words": 2507,
+        "exact": 1526,
+        "internal": 1745,
+        "supplied_endings": 1901,
+        "endings_matched": 1633,
+        "marked_letters": 7157,
+        "letters_matched": 6679
+      },
+      "uyun-akhbar-al-rida-vol-2.csv": {
+        "words": 1648,
+        "exact": 935,
+        "internal": 1102,
+        "marked_letters": 4568,
+        "letters_matched": 4276,
+        "supplied_endings": 1206,
+        "endings_matched": 1035
+      }
+    }
+  },
+  "arabic-q8_0.gguf": {
+    "sha256": "9c5af4e9cd27a2f14eb3ad8ef356537b620dc9534e0227193966e5c577e4306f",
+    "works": {
+      "uyun-akhbar-al-rida-vol-1.csv": {
+        "words": 2507,
+        "exact": 1282,
+        "internal": 1510,
+        "supplied_endings": 1901,
+        "endings_matched": 1552,
+        "marked_letters": 7157,
+        "letters_matched": 6310
+      },
+      "uyun-akhbar-al-rida-vol-2.csv": {
+        "words": 1648,
+        "exact": 835,
+        "internal": 994,
+        "marked_letters": 4568,
+        "letters_matched": 4094,
+        "supplied_endings": 1206,
+        "endings_matched": 987
+      }
+    }
+  }
+}

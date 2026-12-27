@@ -1,5 +1,7 @@
 # Arabic, Latin, Ancient Greek, Hebrew and Persian in CrispEmbed
 
+The [sentence tagger audit](validation/nlp/context/README.md) separates punctuation, raw-text alignment and the gap to 95%. [Crisp Tashkeel](validation/nlp/vowels/README.md) is a separate Arabic vowel model.
+
 Fresh desktop CMake builds include document NLP. Selecting a language and model explicitly still controls each analysis. No activation variable is required. An older CMake cache that pins the option off needs `-DCRISPEMBED_ARABIC_NLP=ON` once. Set `-DCRISPEMBED_ARABIC_NLP=OFF` to omit it or `CRISPEMBED_ARABIC_NLP=0` to disable it at runtime. Android, iOS and WebAssembly builds keep the compile-time option off by default.
 
 ## Default models in CrispFolio and CrispOffice

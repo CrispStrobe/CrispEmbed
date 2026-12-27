@@ -1,5 +1,7 @@
 # Which CrispFolio sources could improve POS?
 
+The latest [Quranic alignment](validation/nlp/vowels/README.md#quranic-morphology-and-word-syntax) covers 77,432 words across 6,236 verses. [CrispFolio review panels](https://github.com/CrispStrobe/CrispFolio/blob/9c244458/docs/nlp-review-panels.md) add 48 passages awaiting human review across five languages.
+
 Start with **reviewed grammatical labels** for Ancient Greek, Arabic and Hebrew. Acquire **new Persian prose** in parallel. Latin already exceeds 95% on ITTB, so test generalization to other authors before expanding training.
 
 This is an acquisition and evaluation plan. The [v3 scorecard](validation/nlp/v3/scorecard.json) describes the actual run. The inventory below uses the [CrispFolio source register at 67258dd1](https://github.com/CrispStrobe/CrispFolio/blob/67258dd12c311f6de6493500d57eb04d08845bfd/docs/SOURCES.md) and [HF audit manifests at 367369bf](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6/audit). The counts describe collections. They overlap across editions and with v3.

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "tafsir-center/morphology/tafsir-center/ar",
+    "path": "authors/tafsir-center/works/morphology/tafsir-center/ar.csv",
+    "sha256": "87285dbb3d121b8dfd57cbeadc0210892f36a54851ab57b5430bed32bef75d58",
+    "bytes": 24895715,
+    "credit": "Tafsir Center for Quranic Studies, Ṣarf · Morphology and roots. Tafsir Center for Quranic Studies (https://tafsir.net). https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data. CC-BY-4.0. Layout and whitespace normalized.",
+    "notes": "21st c. · Word study. 6236/6236 verse keys. Source may include editorial notes. Vocalization unverified.",
+    "source_url": "https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data",
+    "source": "tafsir-center",
+    "licence": "CC-BY-4.0",
+    "revision": "392978d5a6ed305e36c05006584ac17292cfd388",
+    "author": "Tafsir Center for Quranic Studies",
+    "collection": "tafsir",
+    "title": "Ṣarf · Morphology and roots",
+    "edition": "21st c. · Word study · Tafsir Center"
+  },
+  {
+    "id": "tafsir-center/word-syntax/tafsir-center/ar",
+    "path": "authors/tafsir-center/works/word-syntax/tafsir-center/ar.csv",
+    "sha256": "033b490718dbbc3d5e6e1fa320315a33b5799396b1ed41a5e17a21831fbae728",
+    "bytes": 22773580,
+    "credit": "Tafsir Center for Quranic Studies, Iʿrāb · Word syntax and roots. Tafsir Center for Quranic Studies (https://tafsir.net). https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data. CC-BY-4.0. Layout and whitespace normalized.",
+    "notes": "21st c. · Word study. 6236/6236 verse keys. Source may include editorial notes. Vocalization unverified.",
+    "source_url": "https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data",
+    "source": "tafsir-center",
+    "licence": "CC-BY-4.0",
+    "revision": "392978d5a6ed305e36c05006584ac17292cfd388",
+    "author": "Tafsir Center for Quranic Studies",
+    "collection": "tafsir",
+    "title": "Iʿrāb · Word syntax and roots",
+    "edition": "21st c. · Word study · Tafsir Center"
+  }
+]

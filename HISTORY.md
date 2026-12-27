@@ -1,3 +1,7 @@
+## Arabic vowels and five-language POS evaluation — 27 December 2026
+
+Added an optional [classical Arabic vowel model](docs/validation/nlp/vowels/README.md) and a browser target for the same C++ graph. Kept the original five POS defaults after [testing neighbour prediction](docs/validation/nlp/context/README.md).
+
 ## Arabic and Persian continuation — 27 December 2026
 
 Added `nlp-ar-v3-continued` with a separate hash and filename. The [paired comparison](docs/validation/nlp/followup/README.md) includes Persian and a matched Arabic hard-label control. Both desktop clients use the new Arabic file by default.

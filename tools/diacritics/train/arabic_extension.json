@@ -1,0 +1,42 @@
+{
+  "tahdhib-vol-1.csv": {
+    "file": "authors/al-tusi/works/tahdhib-al-ahkam/thaqalayn/ar-vol-1-vocalized.csv",
+    "pin": "58f9fcc191153ff586923e3da182b943306f7add",
+    "hash": "65143f76e65918cba15fbc3de4e0016297afa67f778b674b3ff6451a249fe433",
+    "licence": "CC-BY-4.0",
+    "credit": "Abū Ǧaʿfar al-Ṭūsī, Tahḏīb al-aḥkām, vol. 1. Source: Stichting Thaqalayn, https://thaqalayn.com/book/41, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Commentary, translations and grades excluded. No inferred marks.",
+    "role": "train"
+  },
+  "tahdhib-vol-2.csv": {
+    "file": "authors/al-tusi/works/tahdhib-al-ahkam-vol-2/thaqalayn/ar-vocalized.csv",
+    "pin": "3d29bff05d3692cb4f9c7ec3587015f9fb194475",
+    "hash": "162a451590c8d79c71a80a542a5135186a392ae06b43164d220a11e912083b65",
+    "licence": "CC-BY-4.0",
+    "credit": "Abū Ǧaʿfar al-Ṭūsī, Tahḏīb al-aḥkām, vol. 2 (reports). Stichting Thaqalayn, https://thaqalayn.com/book/42, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Haydar Ali Shaykh ibn Muhammad excluded along with commentary and grades.",
+    "role": "train"
+  },
+  "tahdhib-vol-3.csv": {
+    "file": "authors/al-tusi/works/tahdhib-al-ahkam-vol-3/thaqalayn/ar-vocalized.csv",
+    "pin": "3d29bff05d3692cb4f9c7ec3587015f9fb194475",
+    "hash": "88418f309781b635f1615f18ad72cb758e946e1b0d75da1e5d0f55f35d2042d9",
+    "licence": "CC-BY-4.0",
+    "credit": "Abū Ǧaʿfar al-Ṭūsī, Tahḏīb al-aḥkām, vol. 3 (reports). Stichting Thaqalayn, https://thaqalayn.com/book/43, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Haydar Ali Shaykh ibn Muhammad excluded along with commentary and grades.",
+    "role": "train"
+  },
+  "tahdhib-vol-4.csv": {
+    "file": "authors/al-tusi/works/tahdhib-al-ahkam-vol-4/thaqalayn/ar-vocalized.csv",
+    "pin": "3d29bff05d3692cb4f9c7ec3587015f9fb194475",
+    "hash": "610a1a5016ccc8ceb15f91f532cbdb3f156cda4cc42708c708f9d2a0155b5b40",
+    "licence": "CC-BY-4.0",
+    "credit": "Abū Ǧaʿfar al-Ṭūsī, Tahḏīb al-aḥkām, vol. 4 (reports). Stichting Thaqalayn, https://thaqalayn.com/book/44, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Haydar Ali Shaykh ibn Muhammad excluded along with commentary and grades.",
+    "role": "train"
+  },
+  "tahdhib-vol-5.csv": {
+    "file": "authors/al-tusi/works/tahdhib-al-ahkam-vol-5/thaqalayn/ar-vocalized.csv",
+    "pin": "3d29bff05d3692cb4f9c7ec3587015f9fb194475",
+    "hash": "c2026ccafd435f1a6c99015ab8dfcaaab18eb147a2acbc637976aa7e783a6503",
+    "licence": "CC-BY-4.0",
+    "credit": "Abū Ǧaʿfar al-Ṭūsī, Tahḏīb al-aḥkām, vol. 5 (reports). Stichting Thaqalayn, https://thaqalayn.com/book/45, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Translation by Haydar Ali Shaykh ibn Muhammad excluded along with commentary and grades.",
+    "role": "control"
+  }
+}

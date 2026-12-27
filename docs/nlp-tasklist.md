@@ -12,6 +12,8 @@
 - [x] Verify [14 registry IDs](validation/nlp/distilled/registry-passed.txt) on hosted Linux, including online and offline CLI replay and local HTTP. The compiled Folio and Office adapters matched all 37 sample tokens for the original, refined and distilled settings. Both desktop widget suites passed with the new setting.
 - [x] [Compare continued Arabic and Persian training](validation/nlp/followup/README.md) to the distilled Q8 files, run an Arabic hard-label control and repeat the phrase overlap check. Select continued Arabic and retain distilled Persian.
 - [x] Verify [all 15 downloads](validation/nlp/followup/registry-passed.txt) on hosted Linux with activation flags unset. The compiled Folio and Office adapters reproduced all 37 native sample tokens with default settings and with each of `0`, `1` and `2`. Both desktop widget suites passed. Both CLIs respected the runtime opt-out.
+- [x] [Audit label confusions and test adjacent-word prediction](validation/nlp/context/README.md) in all five languages. Retain the five deployed taggers.
+- [x] Publish [Crisp Tashkeel](validation/nlp/vowels/README.md) as an optional GGUF with separate ending and whole-word results.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.
@@ -69,4 +71,4 @@ Start with Q8_0. Across the per-language precision panels, F32, F16 and Q8_0 eac
 
 ### Limits
 
-The 16 POS tags, 12 relations and three positive entity types cover only a subset of full linguistic annotation. Greek and Latin entity labels come from small name lists. Treat their in-domain entity scores as weak-label agreement. Persian supervision comes from a teacher. Hebrew coverage is modern parliamentary speech. No accuracy claim extends to Biblical or Rabbinic Hebrew. Arabic attachment scores on news are low. Grammar, morphology and multiword entities still need human review before editorial use. No new standalone lemmatizer, coreference model or diacritizer was trained.
+The 16 POS tags, 12 relations and three positive entity types cover only a subset of full linguistic annotation. Greek and Latin entity labels come from small name lists. Treat their in-domain entity scores as weak-label agreement. Persian supervision comes from a teacher. Hebrew coverage is modern parliamentary speech. No accuracy claim extends to Biblical or Rabbinic Hebrew. Arabic attachment scores on news are low. Grammar, morphology and multiword entities still need human review before editorial use. Standalone lemmatization and coreference remain open. See the [separate Arabic vowel model](validation/nlp/vowels/README.md).

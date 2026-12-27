@@ -1,3 +1,7 @@
+## Arabic vowels and five-language POS evaluation — 27 December 2026
+
+The [Arabic Q8 pilot](docs/validation/nlp/vowels/README.md) matched 82,382 of 146,206 whole marked words in the two held-out volumes. The Prose font matched 78,172. Ichkil led on a smaller sample. [Seven POS continuations](docs/validation/nlp/context/README.md) lost accuracy on the external benchmarks. The defaults remain unchanged.
+
 ## Arabic and Persian continuation — 27 December 2026
 
 Arabic Q8 improved from 93.97% to **94.79%** on supplied PADT tokens. Raw span and POS F1 reached **94.75%**. The increase persisted after excluding five-word training matches. Persian rose by 0.09 points with an interval spanning zero. See [measurements and limitations](docs/validation/nlp/followup/README.md).

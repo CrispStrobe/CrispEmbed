@@ -2666,6 +2666,11 @@ static const ModelEntry k_registry[] = {
       "https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf",
       "Nakdimon 2.0.0: vowel points for modern Hebrew (--diacritize)", "16 MB", "mit",
       "https://github.com/elazarg/nakdimon" },
+    { "crisp-tashkeel", "arabic-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispTashkeel-GGUF/resolve/78e7ed684af9add2dd2b4f2e60e8e5fd0ca88d77/"
+      "arabic-q8_0.gguf",
+      "Crisp Tashkeel pilot for classical Arabic (--diacritize)", "3 MB", "cc-by-4.0",
+      "https://huggingface.co/cstr/CrispTashkeel-GGUF" },
     { "ichkil", "ichkil-q8_0.gguf",
       "https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",
       "Ichkil 0.3.0: vowel signs for Arabic (--diacritize)", "8 MB", "mit", "https://huggingface.co/ichkil/ichkil" },
