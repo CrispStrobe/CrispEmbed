@@ -30,7 +30,7 @@ def expected_shapes(tokens, grid, vision):
     return result
 
 
-def read_log(log, shapes, *, summary_name="OPERATORS", summary_fields=()):
+def read_log(log, shapes, *, label="DIFF", summary_name="OPERATORS", summary_fields=()):
     rows, summary = {}, None
     for line in log.read_text().splitlines():
         p = line.split()
@@ -40,7 +40,7 @@ def read_log(log, shapes, *, summary_name="OPERATORS", summary_fields=()):
             if summary is not None:
                 raise ValueError("Repeated operator summary")
             summary = p[1:]
-        if p[0] != "DIFF":
+        if p[0] != label:
             continue
         _, name, *fields = p
         if (name in rows or name not in shapes or summary is not None or len(fields) != 10

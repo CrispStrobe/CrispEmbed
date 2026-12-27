@@ -11,6 +11,7 @@
 #include "ggml-cpu.h"
 #include "nuqta_ocr_profile.h"
 #include "qwen35_decoder.h"
+#include "qwen35_math.h"
 #include "qwen35_frontend.h"
 #include "qwen35_positions.h"
 #include "qwen35_parity.h"
@@ -101,13 +102,15 @@ struct diagnostic {
         for (float x : data) require(x >= 0 && x < vocab && x == std::floor(x), name);
         return { data.begin(), data.end() };
     }
-    void measure(const string & name, const floats & data, const dims & shape, bool exact = false) {
+    void measure(const string & name, const floats & data, const dims & shape, bool exact = false,
+                 const string & reference = {}) {
         require(names.insert(name).second, "duplicate " + name);
-        auto original = values(name, shape);
+        const string & key = reference.empty() ? name : reference;
+        auto original = values(key, shape);
         require(data.size() == original.size() &&
                     std::all_of(data.begin(), data.end(), [](float x) { return std::isfinite(x); }),
                 name);
-        auto r = ref.compare(name, data.data(), data.size());
+        auto r = ref.compare(key, data.data(), data.size());
         require(r.found && r.n_elem == data.size() && std::isfinite(r.cos_min) && std::isfinite(r.cos_global) &&
                     std::isfinite(r.rms) && std::isfinite(r.mean_abs) && std::isfinite(r.max_abs) && r.mine_norm > 0 &&
                     r.ref_norm > 0 && std::isfinite(r.mine_norm) && std::isfinite(r.ref_norm),
@@ -118,7 +121,15 @@ struct diagnostic {
         bool strict = r.cos_min >= 0.99999f && r.max_abs <= 0.002f;
         failures += !strict;
         // The shared allowance applies only to original backend variation at named stages.
-        if (!strict && !qwen35_compare(ref, name, data, false)) ++calibrated_failures;
+        if (!strict && !qwen35_compare(ref, key, data, false)) ++calibrated_failures;
+        // Ref::compare names raw dumps after the reference. Keep each intervention separately.
+        if (key != name) {
+            const char * dir = std::getenv("CRISPEMBED_DIFF_DUMP_DIR");
+            if (dir && *dir) {
+                const string root = string(dir) + "/";
+                require(std::rename((root + key + ".f32").c_str(), (root + name + ".f32").c_str()) == 0, name);
+            }
+        }
         std::printf("%s %s %zu %.9g %.9g %.9g %.9g %.9g %.9g %.9g %zu %d\n", label, name.c_str(), data.size(), r.cos_min,
                     r.cos_global, r.max_abs, r.mean_abs, r.rms, r.mine_norm, r.ref_norm, argmax / shape[0],
                     int(strict));
@@ -220,9 +231,10 @@ struct crop {
 };
 
 #include "test_nuqta_ocr_operators.h"
+#include "test_nuqta_ocr_cross.h"
 
 void run(diagnostic & test, const core_gguf::tensor_map & weights, const string & mode,
-         const nuqta_ocr::tokenizer * tokenizer, const crop & input, diagnostic * history) {
+         const nuqta_ocr::tokenizer * tokenizer, const crop & input, diagnostic * history, cross_replay * cross) {
     auto decoder = decoder_for(weights);
     vision_weights visual;
     const bool independent = mode == "--read";
@@ -333,6 +345,7 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
         // Never observe the free-running branch after a decision mismatch.
         if (history) {
             require(current.cache.tokens == t + i, "cache history length");
+            if (cross) cross->step(i, i ? 1 : t, decoder.layers.at(1), current, *history, cache);
             for (int layer : nuqta_ocr::history_layers) {
                 string key = nuqta_ocr::history_key(i, layer);
                 history->measure(key, current.cache.layers.at(layer).recurrent, { 128, 128, 16, 1 });
@@ -402,13 +415,15 @@ int main(int argc, char ** argv) {
     try {
         auto start = std::chrono::steady_clock::now();
         const bool read = argc == 5 && string(argv[2]) == "--read";
-        const bool track = argc == 7 && string(argv[3]) == "--history";
+        const bool replay = argc == 8 && string(argv[3]) == "--cross";
+        const bool track = replay || (argc == 7 && string(argv[3]) == "--history");
         const bool png = track || (argc == 6 && string(argv[3]) == "--png");
         string mode = read ? "--read" : argc == 4 ? argv[3] : "full";
         const bool audit = mode == "--operators" || mode == "--linear";
         require(read || png || audit || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger")),
                 "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--operators|--linear|--prefill|--inject-merger|--png "
-                "tokenizer.json crop.png|--history history.gguf tokenizer.json crop.png]}");
+                "tokenizer.json crop.png|--history history.gguf tokenizer.json crop.png|"
+                "--cross history.gguf cross.gguf tokenizer.json crop.png]}");
         crop input;
         std::unique_ptr<nuqta_ocr::tokenizer> tokenizer;
         if (read || png) {
@@ -422,11 +437,13 @@ int main(int argc, char ** argv) {
                         "a82bd43ace70f6bc3139a65e671541b6245a7ca6",
                 "unexpected weights");
         diagnostic test, history;
+        cross_replay cross;
         if (!read) require(test.ref.load(argv[2]), "reference");
         if (track) {
             const auto steps = test.ids("generated.ids", 256).size();
             require(nuqta_ocr::load_history(history.ref, argv[4], argv[2], steps), "history reference mismatch");
             history.label = "STATE";
+            if (replay) cross.load(argv[5], argv[4], steps);
         }
         auto backend =
             std::unique_ptr<ggml_backend, decltype(&ggml_backend_free)>(ggml_backend_cpu_init(), ggml_backend_free);
@@ -438,7 +455,11 @@ int main(int argc, char ** argv) {
             operators(test, loaded.tensors, mode == "--operators");
             return test.failures ? 1 : 0;
         }
-        run(test, loaded.tensors, mode, tokenizer.get(), input, track ? &history : nullptr);
+        run(test, loaded.tensors, mode, tokenizer.get(), input, track ? &history : nullptr, replay ? &cross : nullptr);
+        if (replay) {
+            require(cross.names.size() == 4 + 10 * (test.ids("generated.ids", 256).size() - 1), "cross coverage");
+            std::printf("CROSSED comparisons=%zu strict_failures=%d\n", cross.names.size(), cross.failures);
+        }
         if (read) return 0;
         double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
         long peak_kib = -1;
@@ -449,7 +470,7 @@ int main(int argc, char ** argv) {
         std::printf("METRICS comparisons=%zu calibrated_failures=%d seconds=%.3f peak_kib=%ld\n", test.names.size(),
                     test.calibrated_failures, seconds, peak_kib);
         // Keep the strict exit status independent of calibrated or quantized decisions.
-        return (test.failures || history.failures) ? 1 : 0;
+        return (test.failures || history.failures || cross.failures) ? 1 : 0;
     } catch (const std::exception & e) {
         std::fprintf(stderr, "Invalid or incomplete probe: %s\n", e.what());
         return 2;

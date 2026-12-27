@@ -41,7 +41,7 @@ def verify_anchors(states, ids, source):
             np.testing.assert_array_equal(states[key(step, layer)], source[f"{phase}.cache.{layer}.recurrent_states"])
 
 
-def capture(model, upstream, image, out, limit):
+def capture(model, upstream, image, out, limit, *, boundaries=None):
     import numpy as np
     import torch
     from transformers import Qwen3_5ForConditionalGeneration as Model
@@ -55,11 +55,12 @@ def capture(model, upstream, image, out, limit):
             return generate(self, *args, **kwargs)
         if states or not kwargs.get("use_cache") or not kwargs.get("return_dict_in_generate"):
             raise ValueError("Unexpected scored generation")
-        hook = self.register_forward_hook(lambda module, inputs, output: record(output, states))
-        try:
+        from contextlib import ExitStack
+        with ExitStack() as stack:
+            stack.callback(self.register_forward_hook(lambda module, inputs, output: record(output, states)).remove)
+            if boundaries is not None:
+                boundaries(self, stack)
             return generate(self, *args, **kwargs)
-        finally:
-            hook.remove()
 
     with patch.object(Model, "generate", observe):
         dump.capture(model, upstream, image, out, limit=limit)
