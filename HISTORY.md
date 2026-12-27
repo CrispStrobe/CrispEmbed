@@ -1,3 +1,20 @@
+## Nuqta 0.8B layer 1 interventions and vision propagation — 27 December 2026
+
+NUQ-08 at `4716762b2` replayed [eight input and cache combinations](tests/results/ocr-portfolio/nuqta/08b/cross.md)
+at 51 continuation steps per variant. Replacing only the incoming recurrent
+state with the original roughly halved RMS error. Replacing only convolution
+history reduced negative rows by 44–46% overall. All 522 F32 cross checks
+passed and all 1,566 mixed checks failed strict limits. All 12 complete
+decodes matched prior native histories and original IDs. Four ordinary
+calibrated failures remained on these three F32 crops.
+
+The [vision replay](tests/results/ocr-portfolio/nuqta/08b/propagation.md)
+at `d985d021f` carried the native block 0 outputs through original
+generation. Cascade normalization and precise attention both lowered
+block 11 peak error on two crops and raised it on the invoice. Merger
+peak error rose on all three crops, and all nine generations kept the
+original IDs. Defaults and registration remain unchanged.
+
 ## Nuqta 4B original and 0.8B operator comparisons — 27 December 2026
 
 NUQ-08 at `c5da8d9bb` checked the [4B printed line](tests/results/ocr-portfolio/nuqta/4b/printed.md).

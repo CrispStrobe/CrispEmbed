@@ -1,0 +1,1025 @@
+{
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu",
+    "transformers": "5.5.4",
+    "tokenizers": "0.22.2",
+    "numpy": "2.1.3",
+    "pillow": "13.0.0",
+    "gguf": "0.19.0",
+    "accelerate": "1.13.0"
+  },
+  "hashes": {
+    "build/crispembed-quantize": "cd9cd1e29445da343d7b2d69cc4c3570042c11bcc45d91a1eba9c7c3c661155c",
+    "build/test-nuqta-ocr-diff": "432623df7008fa82a63734d7399df613cc52b03a0613b63380b4b03459624fa5",
+    "tools/nuqta_ocr_dump.py": "be1a874eb0bcb44222b08ac086cf9a646989f45e5a947f8846489d441355dc54",
+    "tools/nuqta_ocr_verify.py": "d005d17584f6ca1746acdaa8ac1ad05c7a3dd492ef38002e2ac360d4b793a13c",
+    "tools/nuqta_ocr_operators.py": "b5cb64ec87bbb320cd13db3222008850e84e4af635c6e3c54569d7488a1a58aa",
+    "tools/nuqta_ocr_history.py": "52248a44e822a0d6371e84e44d3ded5c07e4072bbe69238b59ac9ca952d1007c",
+    "tools/nuqta_ocr_history_report.py": "44827241c0f0ccf77492571a43c58a34ada5d12b1daceefdc82d48264fffe593",
+    "tools/nuqta_ocr_cross.py": "41355dfa30a3bd0ff204d3eebb337cc55154641e454385c3f18451d47cfbf342",
+    "tests/test_nuqta_ocr_diff.cpp": "fba485fadc429dbca5ea3c9a271711a069fcf383d3941120e56ed6c0b71af597",
+    "tests/test_nuqta_ocr_operators.h": "a2744d308b34e4b25ac20da943069b8e61d5b3591bf156c1ec9c63f5f3bb75c1",
+    "tests/test_nuqta_ocr_cross.h": "7b98ebcdaaaa4eacc7ede8ef11ddd6ad4daf12bed41a9c747faff227139ff4dd",
+    "tests/qwen35_vision_operators_impl.h": "8c90bbd42464fb7998e4ffec251a6dc7d50839e8e05a99437a82971e3ace0723",
+    "f16.gguf": "2cd31e67b58e8cb438ac405bf766a9e5f0c3ad9b931f549878531baf7ad06f25",
+    "f32.gguf": "3b259d41a5114286a249a48441554b4535cde4fe1391273c0729da1446ca133a",
+    "first.gguf": "fa70fe530f71f07cfe681adf7f4ac5d610d48b69ec3f420be90cd3bb2969e784",
+    "next16.gguf": "1c9f2a81acc335a02bdac14226951f99c0cd050a61e86cbd54bc539cfb5ff8c5",
+    "next8.gguf": "d3263f99f9d89c43f6def503552c72bdebc7e1e738573eb1b0307f241c6f77c7"
+  },
+  "cases": {
+    "printed": {
+      "taps": "de9e723ce526deaceca17668dd1bd2f81c272b59588c92d28b076a60ef012353",
+      "history": "caa12143bcb799eac89d42c3410dada421d3b83372363402c6423596eec191c3",
+      "cross": "afd399acbec4f70336fc2c62dea069002f16d4e1fdedd2a3c2608cefc205f509",
+      "steps": 6,
+      "runs": {
+        "first": {
+          "report": "b913fa36f61c81dd81e90a29b139a457bfe2004a8992c6be630bca1a2ad509a1",
+          "log": "a94775bc6983f08d06012e9328b8c312be0b1ee767896457fe0a915844865b10",
+          "native": "99ec211f9a4b81e7c4fc5650916505680c9be47daca3cfe667b0192e3045cd06",
+          "comparisons": 54,
+          "failures": 54,
+          "strict": 231,
+          "calibrated": 231,
+          "history_strict": 18,
+          "greedy_ids_equal": true,
+          "min_score_cos": 0.98492378,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 12,
+            "noo": 35
+          },
+          "continuation_negative": {
+            "ooo": 24,
+            "oon": 35,
+            "ono": 115,
+            "onn": 127,
+            "noo": 67,
+            "non": 82,
+            "nno": 147,
+            "nnn": 162
+          },
+          "rms": {
+            "ooo": 0.00022096830849730603,
+            "oon": 0.0011604053844275503,
+            "ono": 0.0007285415384833646,
+            "onn": 0.0013588829916995932,
+            "noo": 0.0005231083404095806,
+            "non": 0.0012558279318831645,
+            "nno": 0.0008273725617518812,
+            "nnn": 0.001416194621369526
+          },
+          "inputs": "3104d41f5e8c667017f2ce92180816784e014980c0e8d07be7bd64d9463457d4"
+        },
+        "next8": {
+          "report": "5b61cc6cb0cb0cfe9f19bd13bcd40e790a243481a1f28fc81ff1d078e8697df5",
+          "log": "16341430753a5c7356cbab4f620fc3fd39c0acfb7924fefadbaab1bb25fcb16d",
+          "native": "ebec1a1461105a5343cd894994710b8892c06fc36c736953172cf58b72b42dc6",
+          "comparisons": 54,
+          "failures": 54,
+          "strict": 231,
+          "calibrated": 231,
+          "history_strict": 18,
+          "greedy_ids_equal": true,
+          "min_score_cos": 0.984687567,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 0,
+            "noo": 26
+          },
+          "continuation_negative": {
+            "ooo": 0,
+            "oon": 6,
+            "ono": 73,
+            "onn": 83,
+            "noo": 65,
+            "non": 73,
+            "nno": 126,
+            "nnn": 133
+          },
+          "rms": {
+            "ooo": 9.192062537715864e-05,
+            "oon": 0.0010288926985316763,
+            "ono": 0.0006548183177271847,
+            "onn": 0.001221838440346861,
+            "noo": 0.0004713957844194335,
+            "non": 0.0011288486260920862,
+            "nno": 0.0007718888109173562,
+            "nnn": 0.0012889520597702921
+          },
+          "inputs": "3104d41f5e8c667017f2ce92180816784e014980c0e8d07be7bd64d9463457d4"
+        },
+        "next16": {
+          "report": "f74e2b15d0d7baf11ed374c45c74b0b221168aa32c583f75b91224a3538bcae5",
+          "log": "abd55abafd7d4c836aa6258585a50744c8d93cbbbf4c8bb0c164f56651ec5ede",
+          "native": "94cc6a4bd7c825254087915df5442dd70a4f878eb12b30210a46c8d6e3f97945",
+          "comparisons": 54,
+          "failures": 54,
+          "strict": 231,
+          "calibrated": 231,
+          "history_strict": 18,
+          "greedy_ids_equal": true,
+          "min_score_cos": 0.984672189,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 0,
+            "noo": 28
+          },
+          "continuation_negative": {
+            "ooo": 0,
+            "oon": 5,
+            "ono": 74,
+            "onn": 84,
+            "noo": 67,
+            "non": 73,
+            "nno": 126,
+            "nnn": 136
+          },
+          "rms": {
+            "ooo": 9.083798069668416e-05,
+            "oon": 0.0010273022887497233,
+            "ono": 0.0006528921931409911,
+            "onn": 0.0012193614862412764,
+            "noo": 0.0004717639177443435,
+            "non": 0.001127689100326779,
+            "nno": 0.0007702861213974066,
+            "nnn": 0.0012866520294781989
+          },
+          "inputs": "3104d41f5e8c667017f2ce92180816784e014980c0e8d07be7bd64d9463457d4"
+        },
+        "f32": {
+          "report": "ba21e659ab8304f05c5cb5a4ecf041b680fd2b93fc432ac7be5185fe5cea7f0e",
+          "log": "547b8d3345c239cbe90dce2273af810eb756dcd76fce6ab0ccee0c5bfb4f8e6e",
+          "native": "9d81f4daf89754014d3697e709e64aac7d4ef1e87145cf1f93e8857c79658643",
+          "comparisons": 54,
+          "failures": 0,
+          "strict": 4,
+          "calibrated": 2,
+          "history_strict": 0,
+          "greedy_ids_equal": true,
+          "min_score_cos": 1.0,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 0,
+            "noo": 0
+          },
+          "continuation_negative": {
+            "ooo": 0,
+            "oon": 0,
+            "ono": 0,
+            "onn": 0,
+            "noo": 0,
+            "non": 0,
+            "nno": 0,
+            "nnn": 0
+          },
+          "rms": {
+            "ooo": 1.6121911625480132e-09,
+            "oon": 1.1846576708751334e-08,
+            "ono": 8.304796584353062e-09,
+            "onn": 1.4595580885265373e-08,
+            "noo": 6.883790820302004e-09,
+            "non": 1.3511693660045377e-08,
+            "nno": 1.0685063732111861e-08,
+            "nnn": 1.6012890574942897e-08
+          },
+          "inputs": "997b1cffcffbbcffac8e5e41c204867af5c7b3a94f49a5342b6647ab2adc9bb5"
+        }
+      }
+    },
+    "marks": {
+      "taps": "86c0baf300a42df5111a05275356fa368754afae8d0aa92d2d9f4c80b1243d5d",
+      "history": "2919d514ec88eaa00da25453dddf6196c0e797be3e80b4ad1f40d325870f1e93",
+      "cross": "b3821dd36568daef46b1a95bf4e21e8336ac4bfc976ead279e73eaa3254da0ef",
+      "steps": 19,
+      "runs": {
+        "first": {
+          "report": "e72575cfd6534ef7a236f7a94623cc95d3ff7cf32c2dc4863a47b5cc03e1de15",
+          "log": "996bbf2ced26ca3450e182d67579b9fc85c8e971e422d84e225f07a2093b1dc7",
+          "native": "43c5278df84daf766659db200e84f062aac3d8cbf158626caefc770bcd03f429",
+          "comparisons": 184,
+          "failures": 184,
+          "strict": 244,
+          "calibrated": 244,
+          "history_strict": 57,
+          "greedy_ids_equal": true,
+          "min_score_cos": 0.970215738,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 8,
+            "noo": 34
+          },
+          "continuation_negative": {
+            "ooo": 64,
+            "oon": 121,
+            "ono": 333,
+            "onn": 390,
+            "noo": 226,
+            "non": 281,
+            "nno": 473,
+            "nnn": 534
+          },
+          "rms": {
+            "ooo": 0.00024009480757631338,
+            "oon": 0.001333562788714556,
+            "ono": 0.0007784452221143394,
+            "onn": 0.0015315959670988634,
+            "noo": 0.0005773080075949842,
+            "non": 0.0014367117686491836,
+            "nno": 0.0009315428300961553,
+            "nnn": 0.0016178333188481774
+          },
+          "inputs": "9d9e4623cb42b3c85c33a9691b98fd2f3faef304b68e83a25ce3e5f8c0c34f32"
+        },
+        "next8": {
+          "report": "123579c1e60fb7d0486621b15e12212c9cb3c9513617cc4bcd83f34a51c3554f",
+          "log": "2a1f5c3e73e68478420aa390dd404615a4f9767a939af4bf5b62a813d564f432",
+          "native": "505a16d61790a6d3f5395b8243e6f95f79948a51450d942b1615db0a7ab19dba",
+          "comparisons": 184,
+          "failures": 184,
+          "strict": 244,
+          "calibrated": 244,
+          "history_strict": 57,
+          "greedy_ids_equal": true,
+          "min_score_cos": 0.96999836,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 0,
+            "noo": 31
+          },
+          "continuation_negative": {
+            "ooo": 1,
+            "oon": 33,
+            "ono": 259,
+            "onn": 301,
+            "noo": 190,
+            "non": 226,
+            "nno": 413,
+            "nnn": 456
+          },
+          "rms": {
+            "ooo": 0.00010264497638231075,
+            "oon": 0.0011578635365980456,
+            "ono": 0.0006733300326906206,
+            "onn": 0.0013384957847257023,
+            "noo": 0.0005393157371018974,
+            "non": 0.001278939140366726,
+            "nno": 0.0008496075097147238,
+            "nnn": 0.001440268323470945
+          },
+          "inputs": "9d9e4623cb42b3c85c33a9691b98fd2f3faef304b68e83a25ce3e5f8c0c34f32",
+          "isolated_negative": {
+            "cross.2.ooo": {
+              "rows": 2048,
+              "negative": 1,
+              "min_cos": -0.7153214640378737,
+              "global_cos": 0.9999844278346444,
+              "negative_ref_energy_fraction": 4.5004004772438364e-12,
+              "worst_head": 6,
+              "worst_row": 47,
+              "worst_native_norm": 3.389878735216722e-05,
+              "worst_ref_norm": 1.2449214289563596e-05,
+              "worst_max_abs": 1.3396998156167683e-05,
+              "sha256": "41cd5577bdfc9cb5a14bdfb0789b555508e6cf9c9bf0eec6ab40ebe525cc105b",
+              "max_abs": 0.0129961967,
+              "mean_abs": 8.8439092e-06,
+              "rms": 7.07589352e-05,
+              "native_norm": 5.85277224,
+              "ref_norm": 5.8683548,
+              "peak_row": 1745,
+              "passed": false
+            }
+          }
+        },
+        "next16": {
+          "report": "d83fedbedc31daf32b521646df356872230aa6d3e9d5c558dc0cee00eadb1f71",
+          "log": "9528e514aefbde274fe623eb9cde74e93ad53854e0779058d925355ae3d3bf3f",
+          "native": "d9c7db0157c476d272acb66ad1aedbfbc11c5cdec22a1a3336bbb2164553016d",
+          "comparisons": 184,
+          "failures": 184,
+          "strict": 244,
+          "calibrated": 244,
+          "history_strict": 57,
+          "greedy_ids_equal": true,
+          "min_score_cos": 0.969949186,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 0,
+            "noo": 32
+          },
+          "continuation_negative": {
+            "ooo": 0,
+            "oon": 32,
+            "ono": 262,
+            "onn": 305,
+            "noo": 189,
+            "non": 222,
+            "nno": 412,
+            "nnn": 454
+          },
+          "rms": {
+            "ooo": 0.00010137723604369708,
+            "oon": 0.0011565630562562455,
+            "ono": 0.0006729013813748038,
+            "onn": 0.0013373870237978788,
+            "noo": 0.000538794361159308,
+            "non": 0.001277622758729288,
+            "nno": 0.0008485902652333696,
+            "nnn": 0.0014388212132161963
+          },
+          "inputs": "9d9e4623cb42b3c85c33a9691b98fd2f3faef304b68e83a25ce3e5f8c0c34f32"
+        },
+        "f32": {
+          "report": "873e996ab795a46db1f9f1d9e6d539d9f0ca921ffb6b0f0fdbbd205835a63955",
+          "log": "01e30a65c65cd6477d5c8c292db2f348269228daa374f0c20cb7b3f3d4e65aae",
+          "native": "74c92e64050623c3dca3346cd331d5101383bd8644d6b55281a459e1ac315bce",
+          "comparisons": 184,
+          "failures": 0,
+          "strict": 4,
+          "calibrated": 0,
+          "history_strict": 0,
+          "greedy_ids_equal": true,
+          "min_score_cos": 1.0,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 0,
+            "noo": 0
+          },
+          "continuation_negative": {
+            "ooo": 0,
+            "oon": 0,
+            "ono": 0,
+            "onn": 0,
+            "noo": 0,
+            "non": 0,
+            "nno": 0,
+            "nnn": 0
+          },
+          "rms": {
+            "ooo": 1.3106994211667477e-09,
+            "oon": 1.2166606130830197e-08,
+            "ono": 7.987972082742868e-09,
+            "onn": 1.46897960057765e-08,
+            "noo": 7.1307771946443145e-09,
+            "non": 1.4106693798924258e-08,
+            "nno": 1.0841520555882759e-08,
+            "nnn": 1.6469689756153186e-08
+          },
+          "inputs": "e1f5afd9a0a7ee88a6edc4b551bc5e4dc6c8245d1a3dda728414574b70320755"
+        }
+      }
+    },
+    "invoice": {
+      "taps": "98f217f4cb47daac37bd883ad3e7f276e0b447f79a883c21fd1b39aa1fdb1f93",
+      "history": "c7750c4f8d2266630c210f0ec12aa59b9086334225fd9d753bc3e9f9d49654bc",
+      "cross": "479844e5c125bf7b25c38a379095cb228fe3e172d3f350af89181f959fe30015",
+      "steps": 29,
+      "runs": {
+        "first": {
+          "report": "b4b1613aa47526e1d25a8005e05bd47898323584a064e1f6bd4c705e49b91c0b",
+          "log": "1f74170f6245f33b9c6bca1c4796830201c30275ce72342a4cfcc93c81664a95",
+          "native": "2bc87a0c719bb4179920ca506418c6799fecaccfcaaa447b7bdb5de8956cd5bb",
+          "comparisons": 284,
+          "failures": 284,
+          "strict": 254,
+          "calibrated": 254,
+          "history_strict": 87,
+          "greedy_ids_equal": true,
+          "min_score_cos": 0.979133904,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 7,
+            "noo": 29
+          },
+          "continuation_negative": {
+            "ooo": 47,
+            "oon": 220,
+            "ono": 300,
+            "onn": 495,
+            "noo": 207,
+            "non": 392,
+            "nno": 460,
+            "nnn": 657
+          },
+          "rms": {
+            "ooo": 0.00016139385700272453,
+            "oon": 0.0014759575882498412,
+            "ono": 0.0005887483361589361,
+            "onn": 0.001594841040788984,
+            "noo": 0.00042748003389486456,
+            "non": 0.001538681290822172,
+            "nno": 0.0006853644795084776,
+            "nnn": 0.0016424857379107709
+          },
+          "inputs": "feea947a4b8284eb5dbe03bd6e8290c419403c74cf4a58ce52176812fdb7acce"
+        },
+        "next8": {
+          "report": "87ce21956a42f27bf15444698f31420e01181683d4b7012c2bb5868b15840e18",
+          "log": "e72b1375a134a88fa5664b4a050bf5f99addbc4daf8d16e6b6f0c94a1ae8e01e",
+          "native": "2e774911584aa2775e57d277ef400cae6f77c6e99326b29e88023babf3488d02",
+          "comparisons": 284,
+          "failures": 284,
+          "strict": 254,
+          "calibrated": 254,
+          "history_strict": 87,
+          "greedy_ids_equal": true,
+          "min_score_cos": 0.979682803,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 0,
+            "noo": 28
+          },
+          "continuation_negative": {
+            "ooo": 0,
+            "oon": 120,
+            "ono": 234,
+            "onn": 367,
+            "noo": 166,
+            "non": 315,
+            "nno": 384,
+            "nnn": 531
+          },
+          "rms": {
+            "ooo": 8.198697610696697e-05,
+            "oon": 0.001322647288349178,
+            "ono": 0.0005317024546154966,
+            "onn": 0.0014325167965646706,
+            "noo": 0.00040309480486510284,
+            "non": 0.0013937597381284029,
+            "nno": 0.0006331462859908245,
+            "nnn": 0.0014855383957609405
+          },
+          "inputs": "feea947a4b8284eb5dbe03bd6e8290c419403c74cf4a58ce52176812fdb7acce"
+        },
+        "next16": {
+          "report": "c422edf5e20f0cb33aed1135d285d7f4600bfb063d4503cf5b8a7516ea1adef9",
+          "log": "fb706cee22a4ec790c429a75e0c828d715c46efe9e41c06ecf48a7638e35fa58",
+          "native": "0c67388cfd7f759dc58a691cf9f162344da196f12671a98b49d029958bde6a3d",
+          "comparisons": 284,
+          "failures": 284,
+          "strict": 254,
+          "calibrated": 254,
+          "history_strict": 87,
+          "greedy_ids_equal": true,
+          "min_score_cos": 0.979681075,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 0,
+            "noo": 29
+          },
+          "continuation_negative": {
+            "ooo": 0,
+            "oon": 121,
+            "ono": 230,
+            "onn": 362,
+            "noo": 165,
+            "non": 313,
+            "nno": 382,
+            "nnn": 532
+          },
+          "rms": {
+            "ooo": 8.156186214142803e-05,
+            "oon": 0.0013201247828483493,
+            "ono": 0.0005303326853673113,
+            "onn": 0.0014298687902594474,
+            "noo": 0.0004039960757446493,
+            "non": 0.0013917132868153611,
+            "nno": 0.0006323583476114045,
+            "nnn": 0.001483207818157296
+          },
+          "inputs": "feea947a4b8284eb5dbe03bd6e8290c419403c74cf4a58ce52176812fdb7acce"
+        },
+        "f32": {
+          "report": "6ba6d5db748fc24ec457ed37bb591ef9d39bc52fdc321f0144ce30adbb372c49",
+          "log": "04101a29ea11d3c81787a2308b57e3064e5be6af4d85fc710a20a1d09ed159f0",
+          "native": "61e0b6ccfc85e50e666b30396069baefeee4e8094d7b6a20c661d67d7be5dd1a",
+          "comparisons": 284,
+          "failures": 0,
+          "strict": 4,
+          "calibrated": 2,
+          "history_strict": 0,
+          "greedy_ids_equal": true,
+          "min_score_cos": 1.0,
+          "stop": 248046,
+          "prefill": {
+            "ooo": 0,
+            "noo": 0
+          },
+          "continuation_negative": {
+            "ooo": 0,
+            "oon": 0,
+            "ono": 0,
+            "onn": 0,
+            "noo": 0,
+            "non": 0,
+            "nno": 0,
+            "nnn": 0
+          },
+          "rms": {
+            "ooo": 9.141599008281616e-10,
+            "oon": 1.3413928371682528e-08,
+            "ono": 5.989998657376966e-09,
+            "onn": 1.4902110707712957e-08,
+            "noo": 4.6176744952467415e-09,
+            "non": 1.432130471610139e-08,
+            "nno": 7.546316632834822e-09,
+            "nnn": 1.5747796613318625e-08
+          },
+          "inputs": "e45e2fa55731691ff39ab491399dabfc2cf8e28fbd381ec630be3a0e0edc6021"
+        }
+      }
+    }
+  },
+  "continuation": {
+    "first": {
+      "ooo": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 135,
+        "affected_steps": 36,
+        "max_negative_energy": 7.342011952009762e-06,
+        "min_row": -0.9999809754891816,
+        "min_global": 0.9995320065421506,
+        "max_abs": 0.0611860752,
+        "rms": 0.00019857816282224563,
+        "failures": 51
+      },
+      "oon": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 376,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0005151210170041974,
+        "min_row": -0.9999854612625942,
+        "min_global": 0.9829752681500542,
+        "max_abs": 0.148308814,
+        "rms": 0.0013984609225844331,
+        "failures": 51
+      },
+      "ono": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 748,
+        "affected_steps": 44,
+        "max_negative_energy": 0.0006418040446243792,
+        "min_row": -0.9998808853562996,
+        "min_global": 0.9942908114353015,
+        "max_abs": 0.177616596,
+        "rms": 0.0006754365053205826,
+        "failures": 51
+      },
+      "onn": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 1012,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0006452061562587407,
+        "min_row": -0.9998731603424234,
+        "min_global": 0.9818230493247875,
+        "max_abs": 0.194276303,
+        "rms": 0.001550935638620058,
+        "failures": 51
+      },
+      "noo": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 500,
+        "affected_steps": 42,
+        "max_negative_energy": 0.00017038156244285552,
+        "min_row": -0.9999839218165328,
+        "min_global": 0.9968460565609837,
+        "max_abs": 0.179922044,
+        "rms": 0.0004947574240847272,
+        "failures": 51
+      },
+      "non": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 755,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0005151210170041974,
+        "min_row": -0.9999773227896754,
+        "min_global": 0.9826786887722802,
+        "max_abs": 0.183609426,
+        "rms": 0.001477485774431196,
+        "failures": 51
+      },
+      "nno": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 1080,
+        "affected_steps": 44,
+        "max_negative_energy": 0.0006608964660282153,
+        "min_row": -0.999861544090638,
+        "min_global": 0.9924511952446293,
+        "max_abs": 0.180602312,
+        "rms": 0.0007945267271850072,
+        "failures": 51
+      },
+      "nnn": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 1353,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0006621064838361098,
+        "min_row": -0.9998439934141345,
+        "min_global": 0.9808960850228376,
+        "max_abs": 0.182831109,
+        "rms": 0.0016129270850316505,
+        "failures": 51
+      },
+      "input": {
+        "steps": 51,
+        "rows": 51,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9828499890923904,
+        "min_global": 0.9828499890923904,
+        "max_abs": 1.61707926,
+        "rms": 0.2048160572563979,
+        "failures": 51
+      },
+      "conv": {
+        "steps": 51,
+        "rows": 313344,
+        "negative": 117,
+        "affected_steps": 37,
+        "max_negative_energy": 2.517458852644906e-05,
+        "min_row": -0.9333540974268778,
+        "min_global": 0.9889386273048943,
+        "max_abs": 1.57259262,
+        "rms": 0.12362223243248406,
+        "failures": 51
+      }
+    },
+    "next8": {
+      "ooo": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 1,
+        "affected_steps": 1,
+        "max_negative_energy": 4.5004004772438364e-12,
+        "min_row": -0.7153214640378737,
+        "min_global": 0.999861454413118,
+        "max_abs": 0.0300044119,
+        "rms": 9.076008527751747e-05,
+        "failures": 51
+      },
+      "oon": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 159,
+        "affected_steps": 39,
+        "max_negative_energy": 0.00015788255038816536,
+        "min_row": -0.9899180792453838,
+        "min_global": 0.9858653612265281,
+        "max_abs": 0.142463267,
+        "rms": 0.0012399228957442185,
+        "failures": 51
+      },
+      "ono": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 566,
+        "affected_steps": 42,
+        "max_negative_energy": 0.0005711810252244575,
+        "min_row": -0.9998286632893196,
+        "min_global": 0.9952299942815039,
+        "max_abs": 0.142608225,
+        "rms": 0.0005977156702504156,
+        "failures": 51
+      },
+      "onn": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 751,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0006015275778513115,
+        "min_row": -0.9998376258706982,
+        "min_global": 0.9850373927644024,
+        "max_abs": 0.145390987,
+        "rms": 0.001380335606271427,
+        "failures": 51
+      },
+      "noo": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 421,
+        "affected_steps": 42,
+        "max_negative_energy": 0.0001541293183541079,
+        "min_row": -0.9999585277164719,
+        "min_global": 0.9969727806117613,
+        "max_abs": 0.193704724,
+        "rms": 0.0004622232737126665,
+        "failures": 51
+      },
+      "non": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 614,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0005088858809763899,
+        "min_row": -0.9999580686725142,
+        "min_global": 0.9853368910850806,
+        "max_abs": 0.208781987,
+        "rms": 0.001329939448440599,
+        "failures": 51
+      },
+      "nno": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 923,
+        "affected_steps": 43,
+        "max_negative_energy": 0.0008313186402856187,
+        "min_row": -0.9997754666531209,
+        "min_global": 0.993653052761142,
+        "max_abs": 0.163573503,
+        "rms": 0.0007302501907717915,
+        "failures": 51
+      },
+      "nnn": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 1120,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0007213361691427415,
+        "min_row": -0.9997939464437411,
+        "min_global": 0.9840942295935193,
+        "max_abs": 0.180510134,
+        "rms": 0.0014514143160221655,
+        "failures": 51
+      },
+      "input": {
+        "steps": 51,
+        "rows": 51,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9828499890923904,
+        "min_global": 0.9828499890923904,
+        "max_abs": 1.61707926,
+        "rms": 0.2048160572563979,
+        "failures": 51
+      },
+      "conv": {
+        "steps": 51,
+        "rows": 313344,
+        "negative": 93,
+        "affected_steps": 35,
+        "max_negative_energy": 1.769494921232188e-05,
+        "min_row": -0.7438935335939268,
+        "min_global": 0.9909875205599527,
+        "max_abs": 1.37543678,
+        "rms": 0.11161737036074465,
+        "failures": 51
+      }
+    },
+    "next16": {
+      "ooo": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.7154113245324821,
+        "min_global": 0.9998606620868192,
+        "max_abs": 0.0309835225,
+        "rms": 8.993628806256335e-05,
+        "failures": 51
+      },
+      "oon": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 158,
+        "affected_steps": 38,
+        "max_negative_energy": 0.00015788255038816536,
+        "min_row": -0.9899696629253443,
+        "min_global": 0.9858947068073337,
+        "max_abs": 0.144464403,
+        "rms": 0.0012378876711229283,
+        "failures": 51
+      },
+      "ono": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 566,
+        "affected_steps": 42,
+        "max_negative_energy": 0.0006015447446713411,
+        "min_row": -0.9998276467464299,
+        "min_global": 0.995282647005537,
+        "max_abs": 0.140632689,
+        "rms": 0.000596669697490304,
+        "failures": 51
+      },
+      "onn": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 751,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0006018481009968299,
+        "min_row": -0.999838338303424,
+        "min_global": 0.9850860819682483,
+        "max_abs": 0.147114858,
+        "rms": 0.001378232587319931,
+        "failures": 51
+      },
+      "noo": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 421,
+        "affected_steps": 42,
+        "max_negative_energy": 0.0001541293183541079,
+        "min_row": -0.9999604574563074,
+        "min_global": 0.997037799775072,
+        "max_abs": 0.190131545,
+        "rms": 0.00046247742358491534,
+        "failures": 51
+      },
+      "non": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 608,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0005088858809763899,
+        "min_row": -0.9999600666472586,
+        "min_global": 0.9853641875101421,
+        "max_abs": 0.211858809,
+        "rms": 0.0013282187424365733,
+        "failures": 51
+      },
+      "nno": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 920,
+        "affected_steps": 43,
+        "max_negative_energy": 0.0008518132208372219,
+        "min_row": -0.9997785654404373,
+        "min_global": 0.9936509449483322,
+        "max_abs": 0.161716461,
+        "rms": 0.0007292913518063144,
+        "failures": 51
+      },
+      "nnn": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 1122,
+        "affected_steps": 51,
+        "max_negative_energy": 0.0007212757719117391,
+        "min_row": -0.9997928598906722,
+        "min_global": 0.9841143473208243,
+        "max_abs": 0.183126003,
+        "rms": 0.001449397684376138,
+        "failures": 51
+      },
+      "input": {
+        "steps": 51,
+        "rows": 51,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9828499890923904,
+        "min_global": 0.9828499890923904,
+        "max_abs": 1.61707926,
+        "rms": 0.2048160572563979,
+        "failures": 51
+      },
+      "conv": {
+        "steps": 51,
+        "rows": 313344,
+        "negative": 91,
+        "affected_steps": 35,
+        "max_negative_energy": 1.769494921232188e-05,
+        "min_row": -0.7363228414777071,
+        "min_global": 0.9910006813081944,
+        "max_abs": 1.36155605,
+        "rms": 0.11154450217481202,
+        "failures": 51
+      }
+    },
+    "f32": {
+      "ooo": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9999999973684666,
+        "min_global": 0.9999999999999704,
+        "max_abs": 7.15255737e-07,
+        "rms": 1.1488943389917616e-09,
+        "failures": 0
+      },
+      "oon": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9999999974475201,
+        "min_global": 0.99999999999854,
+        "max_abs": 2.39163637e-06,
+        "rms": 1.2837076866309803e-08,
+        "failures": 0
+      },
+      "ono": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9999999745904657,
+        "min_global": 0.9999999999992708,
+        "max_abs": 2.59280205e-06,
+        "rms": 6.998640127115201e-09,
+        "failures": 0
+      },
+      "onn": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9999999680409694,
+        "min_global": 0.9999999999982669,
+        "max_abs": 2.83122063e-06,
+        "rms": 1.4797600578282449e-08,
+        "failures": 0
+      },
+      "noo": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9999999429885749,
+        "min_global": 0.9999999999995516,
+        "max_abs": 1.90734863e-06,
+        "rms": 5.8565168633664965e-09,
+        "failures": 0
+      },
+      "non": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9999999420687661,
+        "min_global": 0.9999999999983901,
+        "max_abs": 2.36183405e-06,
+        "rms": 1.4168178534510163e-08,
+        "failures": 0
+      },
+      "nno": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.999999916769504,
+        "min_global": 0.9999999999990306,
+        "max_abs": 3.60608101e-06,
+        "rms": 9.162006170396711e-09,
+        "failures": 0
+      },
+      "nnn": {
+        "steps": 51,
+        "rows": 104448,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9999999156590317,
+        "min_global": 0.9999999999980925,
+        "max_abs": 3.90410423e-06,
+        "rms": 1.6032064882151282e-08,
+        "failures": 0
+      },
+      "input": {
+        "steps": 51,
+        "rows": 51,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9999999999966614,
+        "min_global": 0.9999999999966614,
+        "max_abs": 3.81469727e-05,
+        "rms": 2.2207841339716276e-06,
+        "failures": 0
+      },
+      "conv": {
+        "steps": 51,
+        "rows": 313344,
+        "negative": 0,
+        "affected_steps": 0,
+        "max_negative_energy": 0.0,
+        "min_row": 0.9999999987148989,
+        "min_global": 0.9999999999987215,
+        "max_abs": 1.90734863e-05,
+        "rms": 1.2849990529601944e-06,
+        "failures": 0
+      }
+    }
+  }
+}
