@@ -13,6 +13,7 @@ except ImportError:
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from nuqta_ocr_compare_cpu import compare, KEYS
+from nuqta_ocr_patch import project
 from nuqta_ocr_isolate import cache_rows, check_stats, raw_tensor
 
 
@@ -40,6 +41,25 @@ class IsolationChecks(unittest.TestCase):
             (paths[1].parent / "capture.json").write_text(json.dumps(changed))
             with self.assertRaisesRegex(ValueError, "Different control: threads"):
                 compare(*paths)
+
+    def test_patch_layout_and_bias_rounding(self):
+        pixels = np.zeros((2, 1536), dtype="<f4")
+        weight = np.zeros((768, 3, 2, 16, 16), dtype="<f4")
+        bias = np.zeros(768, dtype="<f4")
+        weight[17, 1, 1, 3, 4:6] = 1
+        pixels[1, 820:822] = [1, 2**-24]
+        bias[17] = -1
+        original = np.zeros((2, 768), dtype="<f4")
+        original[0, 17] = -1
+        native = original.copy()
+        native[1, 17] = 2**-24
+        result = project(pixels, weight, bias, original, native)
+        self.assertEqual(result["native_vs_f64"]["max_abs"], 0)
+        self.assertEqual(result["split_vs_original"]["max_abs"], 0)
+        worst = result["original_vs_f64"]
+        self.assertEqual((worst["row"], worst["channel"], worst["max_abs"]), (1, 17, 2**-24))
+        with self.assertRaises(ValueError):
+            project(pixels, weight.reshape(768, -1), bias, original, native)
 
     def test_signed_rows_and_energy(self):
         ref = np.array([[[[100., 0.], [0., 0.]], [[0., 1.], [0., 0.]]]], dtype="<f4")
