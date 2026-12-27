@@ -1,0 +1,105 @@
+# Nuqta validation status
+
+The [0.8B](08b/native-cpu.json) and [4B](4b/native-cpu.json) checks compare a
+standalone worker with the same llama.cpp GGUF backend through llama-server.
+The [page comparison](document-cpu.json) measures recognition on a small
+development sample. Neither comparison measures precision loss against
+the original model. No CrispEmbed intermediate or mixed-precision pass
+is claimed. Keep both choices experimental and opt-in.
+
+| Evidence | Status |
+|---|---|
+| GGUF pairing, two synthetic controls | Verified for both sizes |
+| Matched prepared pixels, short page diagnostic | Default server and worker disagree on row 150 for both sizes. Removing the server checkpoint split reproduced both worker outputs. |
+| Original checkpoint intermediates and scores | Missing |
+| Portable native F32/F16 parity and quantized comparison | Missing |
+| Higher-precision tensor selection and held-out page quality | Unmeasured |
+
+## Capture the original computation
+
+Follow the [OCR protocol](../../../../docs/ocr-agent-protocol.md). Freeze
+each original model and processor revision, weights, tokenizer, exact
+rendered prompt with thinking disabled, stop IDs, resize policy, input
+hashes, library versions and decoding parameters. Obtain the author's
+original output independently of the Q4 artifacts. Separate the source
+model's BF16 behavior from the F32 eager control. Test the original
+processor and file-to-text path as well as replaying identical RGB bytes.
+
+Use [the full Qwen3.5 dumper](../../../../tools/dump_qwen35_ocr_reference.py)
+as the hook pattern. Its CLI profiles are LightOn and OvisOCR2. Neither
+is a Nuqta preset. Verify the Nuqta template, image processor and layer
+map against the actual upstream implementation. Capture RGB, normalized
+patches and grid, IDs and modality labels, vision blocks, merger, position
+IDs, decoder embeddings, every recurrent or attention block, KV and
+recurrent state, final norm and logits. Capture prefill, a cached step,
+a fresh full-prefix control and every generated score row through EOS.
+Keep generated IDs and decoded bytes. Write the tensor archive, JSON
+metadata and separate GGUF reference. Reject missing or nonfinite stages.
+The [bounded page dumper](../../../../tools/dump_qwen35_ocr_page_reference.py)
+requires a checked anchor and a compatible patch budget.
+
+The current [Qwen loader](../../../../src/qwen35_ocr.cpp) assumes a periodic
+attention map and 24 or 32 decoder layers. Nuqta uses 26 or 34 layers and
+irregular full attention. Its additional prediction block is separate.
+Count probes from the verified model configuration. Reusing the existing
+loader, tap count or tensor names without validation would invalidate a
+comparison.
+
+## Compare native intermediates and decisions
+
+Use a portable CPU build with `GGML_NATIVE=OFF` and
+`CRISPEMBED_NATIVE=OFF`. A model-specific C++ test calls
+[`crispembed_diff::Ref`](../../../../src/crispembed_diff.h) on corresponding
+named tensors. Require exact coverage, shapes, lengths and finite values.
+Record first failure, worst row, per-row minimum and whole-tensor cosine,
+maximum and mean absolute error, RMS and both norms. The existing
+[Qwen diagnostic](../../../../tests/qwen35_parity.h) uses 0.99999 minimum
+cosine and 0.002 absolute error with limited, independently measured
+backend allowances. Preserve strict diagnostics separately from the
+[precision acceptance criteria](../../../../docs/precision-acceptance.md).
+
+Follow [test-qwen35-quant](../../../../tests/test_qwen35_quant.cpp) by
+scoring each position on the original token history, then generating
+freely. Inspect strict failure counts, IDs, decoded text and stop status
+even on a successful exit. Record top candidates and margins around the
+first different ID. Reset state, inject one original boundary and check
+the unchanged prefix. Retain the untouched baseline. For compact row 150,
+the first generated difference at 0-based index 125 on 0.8B changed a
+digit. Reproduce the server split and unsplit controls before attributing
+that difference to a weight group.
+
+## Choose a precision recipe
+
+Start with the unquantized conversion from the pinned original. Establish
+F32/F16 controls and independently generate Q8_0 and Q4_K baselines. The
+published Q4_K_M split pair cannot restore lost precision. Use
+[`crispembed-quantize`](../../../../tools/quantize.cpp) on an admitted
+CrispEmbed conversion. A generic invocation for one measured group is
+
+```sh
+crispembed-quantize "$SOURCE_F16" "$TRIAL" q4_k --tensor-type "$GROUP=q8_0"
+```
+
+Select `GROUP` from the converted inventory. Generic overrides use glob
+matching and the last match wins on eligible matrices. Check built-in
+guards, aliases, tensor types and row-width fallbacks in the actual file.
+Restore one class at a time from the higher-precision source, holding the
+rest fixed. Measure the embedding and tied head if applicable, vision
+merger, GDN projections, attention projections and FFN down projections.
+Retain sensitive norms and positional parameters. Compare Q6_K, Q8_0 or
+F16 where supported. The [LightOn4B calibration](../../../../docs/lighton4b-gdn-projection-sensitivity.md)
+favored different projection classes for table and Arabic first-score
+error. Those findings suggest experiments, without establishing a Nuqta
+recipe. Record the added bytes, peak memory, speed, worst logits, free
+text, numeric fields and EOS before selecting a candidate on calibration
+data. Freeze it before testing independent pages.
+
+The minimum decisive logit cosine over all frozen cases and generated
+positions must **exceed** 0.99 for F32, 0.98 for F16, 0.97 for Q8_0
+and 0.94 for Q4_K including mixed recipes. Missing positions cannot pass.
+The [compact OCR gates](../../../../PLAN.md#compact-ocr-support-and-quality-gates)
+also require the complete package below 3,000,000,000 bytes. A held-out
+page above 3% CER or an incomplete result leaves that class experimental.
+Untested classes remain unqualified. The upstream pairs total 764,582,208
+and 3,572,099,072 bytes respectively. Only the smaller pair fits the size
+limit. Neither has a qualifying held-out page panel.
