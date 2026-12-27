@@ -1,3 +1,7 @@
+## CrispNLP training and Hebrew sources — 27 December 2026
+
+Added a [Project Ben-Yehuda extractor](docs/validation/nlp/hebrew-classics.md) for the public-domain editions in CrispFolio. The [training runs](docs/validation/nlp/replay/README.md) include repeated Hebrew comparisons, a new Arabic splitter and a check for changes to the component that carries a word’s tag. Runtime behavior and default downloads stay unchanged.
+
 ## CrispNLP native library and CLI — 27 December 2026
 
 The [native wrapper](https://github.com/CrispStrobe/CrispNLP) moved to

@@ -1,0 +1,485 @@
+{
+  "language": "he",
+  "split": "train",
+  "source": "https://github.com/projectbenyehuda/public_domain_dump",
+  "revision": "5e4277fead7b565f32cc4b352abd3565023a77d8",
+  "rights_index": "https://github.com/HeOCR/htext/tree/dfd22d675b41a2f69730606c99980ed32d5d830b",
+  "rights": "Public domain per pinned CrispFolio edition selection",
+  "credit": "Project Ben-Yehuda volunteers, https://benyehuda.org",
+  "catalogs": {
+    "ben_yehuda_classics.json": {
+      "url": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/5de06b0d0f047ec4e0e5f19e2323e82b68532d78/tool/ben_yehuda_classics.json",
+      "sha256": "e20da2d724bb8ced22a546a2ea07920271c1c040db1549a9eb5705e167a28ca0"
+    },
+    "ben_yehuda_works.json": {
+      "url": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/5de06b0d0f047ec4e0e5f19e2323e82b68532d78/tool/ben_yehuda_works.json",
+      "sha256": "2ceee80b945286a418c988615b0c9054f5fbc1173ca5d546d74b2d88eb605c7c"
+    },
+    "ben_yehuda_pointed_works.json": {
+      "url": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/5de06b0d0f047ec4e0e5f19e2323e82b68532d78/tool/ben_yehuda_pointed_works.json",
+      "sha256": "49ba08d2d473187bd7bbc4c23033f8131234a7e504568df5315ca5670a58021e"
+    }
+  },
+  "earlier_catalog_ids": 1041,
+  "excluded_works": {
+    "moshe-leib-lilienblum": "reserved creator or PBY 661",
+    "pby-52398": "reserved creator or PBY 661"
+  },
+  "review_exclusions": {
+    "lilienblum_pby_661": {
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/2b3bd0b3bd6cbb8c57bfe3ec7ba4685383a8e353/authors/moshe-leib-lilienblum/works/pby-661/project-ben-yehuda/he-plain.txt",
+      "sha256": "aa50af972e6e67d3c0c97b7b6434d383613abc7ad498f3389e4d808ff3bff94e"
+    },
+    "precision_panel": {
+      "file": "panel-he.txt",
+      "sha256": "a00483788b3cbe883c5cc75819d8796a32fc8f7190476a9af8648a8b30ac8188"
+    },
+    "local_rows": [
+      {
+        "file": "he.raw",
+        "sha256": "a38ccb268b9ecf868a013055e89884e8cc717f92ef6b4b4fe7b15b36f4e5fd87",
+        "rows": {
+          "test": 588,
+          "dev": 522,
+          "train": 3568
+        }
+      },
+      {
+        "file": "iahlt-knesset.jsonl",
+        "sha256": "2042522bfadfcb5fac2bf10f9cb5bd2e0acbb94181152454bec722b2cdbd63f6",
+        "rows": {
+          "test": 131
+        }
+      },
+      {
+        "file": "he.soft.jsonl",
+        "sha256": "4fd0b4129722b873182db979cd1e339eb2852c2ae2e57f0498c6b024d564b33e",
+        "rows": {
+          "test": 588,
+          "dev": 788,
+          "train": 4556
+        }
+      }
+    ],
+    "lexical_window": 6
+  },
+  "max_works": 12,
+  "counts": {
+    "rows": 26377,
+    "surface_tokens": 350692,
+    "short": 75,
+    "duplicates": 27,
+    "excluded_overlap": 12
+  },
+  "works": {
+    "pby-35732": {
+      "id": "pby-35732",
+      "title": "ידיעות הטבע – חלק ב",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "Pesach Ruderman"
+      ],
+      "deaths": [
+        1884,
+        1886
+      ],
+      "editions": [
+        "ורשה: נ. ג. זאקס"
+      ],
+      "paths": [
+        "p1829/m35732"
+      ],
+      "words": 29639,
+      "bytes": 283444,
+      "sha256": "86cbde5aa7d3383874389dd7dfee2238276d68de1e548cd1699f1cf3f6ed1eee",
+      "parts": [
+        {
+          "id": 35732,
+          "domain": "pby-classics/35732",
+          "path": "p1829/m35732",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p1829/m35732.txt",
+          "raw_sha256": "86cbde5aa7d3383874389dd7dfee2238276d68de1e548cd1699f1cf3f6ed1eee",
+          "raw_bytes": 283444,
+          "rows": 2801
+        }
+      ]
+    },
+    "pby-35733": {
+      "id": "pby-35733",
+      "title": "ידיעות הטבע – חלק א",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "Pesach Ruderman"
+      ],
+      "deaths": [
+        1884,
+        1886
+      ],
+      "editions": [
+        "ורשה: נ“ג זאקס"
+      ],
+      "paths": [
+        "p1829/m35733"
+      ],
+      "words": 25612,
+      "bytes": 241494,
+      "sha256": "b9868c20e41c2cfdd9f28dfc1b2c3779f28acce81397b16e7f511ee83e8837a5",
+      "parts": [
+        {
+          "id": 35733,
+          "domain": "pby-classics/35733",
+          "path": "p1829/m35733",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p1829/m35733.txt",
+          "raw_sha256": "b9868c20e41c2cfdd9f28dfc1b2c3779f28acce81397b16e7f511ee83e8837a5",
+          "raw_bytes": 241494,
+          "rows": 2475
+        }
+      ]
+    },
+    "pby-35734": {
+      "id": "pby-35734",
+      "title": "ידיעות הטבע – חלק ג",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ. ג. זאקס"
+      ],
+      "paths": [
+        "p142/m35734"
+      ],
+      "words": 29361,
+      "bytes": 268493,
+      "sha256": "a8f6d32a07bb995d15314d69667ac72572488991296e993b2f0f5a73debc027a",
+      "parts": [
+        {
+          "id": 35734,
+          "domain": "pby-classics/35734",
+          "path": "p142/m35734",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m35734.txt",
+          "raw_sha256": "a8f6d32a07bb995d15314d69667ac72572488991296e993b2f0f5a73debc027a",
+          "raw_bytes": 268493,
+          "rows": 2431
+        }
+      ]
+    },
+    "pby-35736": {
+      "id": "pby-35736",
+      "title": "ידיעות הטבע – חלק ד",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ. ג. זאקס"
+      ],
+      "paths": [
+        "p142/m35736"
+      ],
+      "words": 32397,
+      "bytes": 306319,
+      "sha256": "61bd8faa053e8dfea4f4b20a909bfa38595c06b47bbbaf7ab71260b017155e7d",
+      "parts": [
+        {
+          "id": 35736,
+          "domain": "pby-classics/35736",
+          "path": "p142/m35736",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m35736.txt",
+          "raw_sha256": "61bd8faa053e8dfea4f4b20a909bfa38595c06b47bbbaf7ab71260b017155e7d",
+          "raw_bytes": 306319,
+          "rows": 2659
+        }
+      ]
+    },
+    "pby-36136": {
+      "id": "pby-36136",
+      "title": "ידיעות הטבע – חלק ה",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ. ג. זאקס"
+      ],
+      "paths": [
+        "p142/m36136"
+      ],
+      "words": 28316,
+      "bytes": 264013,
+      "sha256": "4736d9fa3659d0e085f517e25d1a0b76f2ab7718c90dfb3241a3af117a534cbd",
+      "parts": [
+        {
+          "id": 36136,
+          "domain": "pby-classics/36136",
+          "path": "p142/m36136",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m36136.txt",
+          "raw_sha256": "4736d9fa3659d0e085f517e25d1a0b76f2ab7718c90dfb3241a3af117a534cbd",
+          "raw_bytes": 264013,
+          "rows": 2341
+        }
+      ]
+    },
+    "pby-36137": {
+      "id": "pby-36137",
+      "title": "ידיעות הטבע - חלק ו",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ“ג זאקס"
+      ],
+      "paths": [
+        "p142/m36137"
+      ],
+      "words": 24388,
+      "bytes": 227078,
+      "sha256": "3e5d725c8182dd35691235cea9b3334c0dbdc948d8458da710529547eef719cd",
+      "parts": [
+        {
+          "id": 36137,
+          "domain": "pby-classics/36137",
+          "path": "p142/m36137",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m36137.txt",
+          "raw_sha256": "3e5d725c8182dd35691235cea9b3334c0dbdc948d8458da710529547eef719cd",
+          "raw_bytes": 227078,
+          "rows": 2008
+        }
+      ]
+    },
+    "pby-36941": {
+      "id": "pby-36941",
+      "title": "ידיעות הטבע - חלק ז",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ. ג. זאקס"
+      ],
+      "paths": [
+        "p142/m36941"
+      ],
+      "words": 24631,
+      "bytes": 227343,
+      "sha256": "653d2c0a03b90396425602a7e3c76fbc4b8a8f14a34243420ba6466a161fb79d",
+      "parts": [
+        {
+          "id": 36941,
+          "domain": "pby-classics/36941",
+          "path": "p142/m36941",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m36941.txt",
+          "raw_sha256": "653d2c0a03b90396425602a7e3c76fbc4b8a8f14a34243420ba6466a161fb79d",
+          "raw_bytes": 227343,
+          "rows": 2045
+        }
+      ]
+    },
+    "pby-36942": {
+      "id": "pby-36942",
+      "title": "ידיעות הטבע – חלק ח",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ. ג. זאקס"
+      ],
+      "paths": [
+        "p142/m36942"
+      ],
+      "words": 28231,
+      "bytes": 260653,
+      "sha256": "7a4c277f99ca36d523fefd21687d56c69a1579b51ec4eab5b1a5964b1bf3d9f0",
+      "parts": [
+        {
+          "id": 36942,
+          "domain": "pby-classics/36942",
+          "path": "p142/m36942",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m36942.txt",
+          "raw_sha256": "7a4c277f99ca36d523fefd21687d56c69a1579b51ec4eab5b1a5964b1bf3d9f0",
+          "raw_bytes": 260653,
+          "rows": 2311
+        }
+      ]
+    },
+    "pby-36943": {
+      "id": "pby-36943",
+      "title": "ידיעות הטבע – חלק ט",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ“ג זאקס"
+      ],
+      "paths": [
+        "p142/m36943"
+      ],
+      "words": 19744,
+      "bytes": 180564,
+      "sha256": "a360fbb4a0e460817c82209dd517f65e0745eecf42bd5206b71d17ae047d1e14",
+      "parts": [
+        {
+          "id": 36943,
+          "domain": "pby-classics/36943",
+          "path": "p142/m36943",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m36943.txt",
+          "raw_sha256": "a360fbb4a0e460817c82209dd517f65e0745eecf42bd5206b71d17ae047d1e14",
+          "raw_bytes": 180564,
+          "rows": 1667
+        }
+      ]
+    },
+    "pby-37315": {
+      "id": "pby-37315",
+      "title": "ידיעות הטבע – חלק י",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ“ג זאקס"
+      ],
+      "paths": [
+        "p142/m37315"
+      ],
+      "words": 25773,
+      "bytes": 235936,
+      "sha256": "4ce024bf6f2b1c28eb782a98a96dcefd7d87d694ceecb253518818e617f46093",
+      "parts": [
+        {
+          "id": 37315,
+          "domain": "pby-classics/37315",
+          "path": "p142/m37315",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m37315.txt",
+          "raw_sha256": "4ce024bf6f2b1c28eb782a98a96dcefd7d87d694ceecb253518818e617f46093",
+          "raw_bytes": 235936,
+          "rows": 2098
+        }
+      ]
+    },
+    "pby-37325": {
+      "id": "pby-37325",
+      "title": "ידיעות הטבע – חלק יא",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ“ג זאקס"
+      ],
+      "paths": [
+        "p142/m37325"
+      ],
+      "words": 19135,
+      "bytes": 174237,
+      "sha256": "a607ffe9a9a97ace31101bd72be79187baeea703a1d24a9044ad1821b714e896",
+      "parts": [
+        {
+          "id": 37325,
+          "domain": "pby-classics/37325",
+          "path": "p142/m37325",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m37325.txt",
+          "raw_sha256": "a607ffe9a9a97ace31101bd72be79187baeea703a1d24a9044ad1821b714e896",
+          "raw_bytes": 174237,
+          "rows": 1541
+        }
+      ]
+    },
+    "pby-37500": {
+      "id": "pby-37500",
+      "title": "ידיעות הטבע – חלק יב",
+      "authors": [
+        "Aaron Bernstein"
+      ],
+      "translators": [
+        "David Frischmann"
+      ],
+      "deaths": [
+        1884,
+        1922
+      ],
+      "editions": [
+        "ורשה: נ“ג זאקס"
+      ],
+      "paths": [
+        "p142/m37500"
+      ],
+      "words": 24788,
+      "bytes": 223708,
+      "sha256": "67e149aceee74b4af178368cbd42ac03b9dd59c30ad49499a8e48f09dd51551b",
+      "parts": [
+        {
+          "id": 37500,
+          "domain": "pby-classics/37500",
+          "path": "p142/m37500",
+          "url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p142/m37500.txt",
+          "raw_sha256": "67e149aceee74b4af178368cbd42ac03b9dd59c30ad49499a8e48f09dd51551b",
+          "raw_bytes": 223708,
+          "rows": 2000
+        }
+      ]
+    }
+  },
+  "output_sha256": "010bbb6b9d48f7e32c2e59f44f78e9a5fe9639c63184a381880beb7c15f09fa1"
+}

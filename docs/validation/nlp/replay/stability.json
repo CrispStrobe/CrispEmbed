@@ -1,0 +1,46 @@
+{
+  "seeds": [
+    271229,
+    271230,
+    271231
+  ],
+  "data": "2042522bfadfcb5fac2bf10f9cb5bd2e0acbb94181152454bec722b2cdbd63f6",
+  "benyehuda7": {
+    "scored_sentences": 131,
+    "tokens": 5532,
+    "fixed": 47,
+    "broken": 36,
+    "baseline_correct": 5075,
+    "candidate_correct": 5086,
+    "delta_points": 0.19884309472161968,
+    "seed": 261226,
+    "draws": 10000,
+    "sentence_percentile_95": [
+      -0.23749474833167933,
+      0.6421160298930525
+    ],
+    "runs": 3,
+    "unique_positions": 1844,
+    "fixed_every_seed": 10,
+    "broken_every_seed": 7
+  },
+  "benyehuda12": {
+    "scored_sentences": 131,
+    "tokens": 5532,
+    "fixed": 62,
+    "broken": 39,
+    "baseline_correct": 5075,
+    "candidate_correct": 5098,
+    "delta_points": 0.41576283441793205,
+    "seed": 261226,
+    "draws": 10000,
+    "sentence_percentile_95": [
+      -0.12822818668142405,
+      0.9755243785954342
+    ],
+    "runs": 3,
+    "unique_positions": 1844,
+    "fixed_every_seed": 11,
+    "broken_every_seed": 7
+  }
+}
