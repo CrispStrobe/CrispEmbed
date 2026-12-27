@@ -232,12 +232,20 @@ struct crop {
 
 #include "test_nuqta_ocr_operators.h"
 #include "test_nuqta_ocr_cross.h"
+#include "test_nuqta_ocr_prefill.h"
 
 void run(diagnostic & test, const core_gguf::tensor_map & weights, const string & mode,
          const nuqta_ocr::tokenizer * tokenizer, const crop & input, diagnostic * history, cross_replay * cross) {
     auto decoder = decoder_for(weights);
     vision_weights visual;
     const bool independent = mode == "--read";
+    const bool trace = mode == "--trace-prefill";
+    if (trace) {
+        test.label = "TRACE";
+        decoder.layers.resize(2);
+        require(test.ref.meta("general.architecture") == "nuqta_ocr_prefill" &&
+                    test.ref.tensor_names().size() == 15, "prefill inventory");
+    }
     image_inputs image;
     if (tokenizer) {
         require(preprocess_rgb(input.rgb.data(), input.h, input.w, {}, image), "native preprocess");
@@ -271,12 +279,13 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
         test.measure("input.mm_token_type_ids", floats(modalities.begin(), modalities.end()), { t, 1 }, true);
     position_outputs positions;
     require(image_positions(modalities, image.grid, 2, positions), "positions");
-    if (!independent) test.measure("prefill.decoder.position_ids", positions.generation, { t, 1, 4 }, true);
+    if (!independent && !trace) test.measure("prefill.decoder.position_ids", positions.generation, { t, 1, 4 }, true);
     vision_outputs v;
     require(map_small_vision(weights, visual) &&
                 vision_cpu(visual, {}, image.patches.data(), n, image.grid, threads, v),
             "vision");
-    if (!independent) test.vision(v, n);
+    if (trace) test.measure("prefill.vision.merger", v.merged, { 1024, n / 4 });
+    else if (!independent) test.vision(v, n);
     if (mode == "--inject-merger") v.merged = test.values("prefill.vision.merger", { 1024, n / 4 });
     floats hidden;
     require(embed_cpu(decoder.embedding, ids, hidden), "embedding");
@@ -294,6 +303,12 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     cache.get(decoder.head, threads);
     require(decoder_cpu(decoder, {}, hidden.data(), positions.axes.data(), 1, t, threads, nullptr, current, &cache),
             "prefill");
+    if (trace) {
+        trace_prefill(test, decoder, current, hidden, modalities, cache);
+        require(test.names.size() == 51, "prefill trace coverage");
+        std::printf("TRACED comparisons=%zu strict_failures=%d\n", test.names.size(), test.failures);
+        return;
+    }
     auto advance = [&](decoder_outputs & state, int id, bool observe) {
         floats token, axes;
         int past = state.cache.tokens;
@@ -420,8 +435,8 @@ int main(int argc, char ** argv) {
         const bool png = track || (argc == 6 && string(argv[3]) == "--png");
         string mode = read ? "--read" : argc == 4 ? argv[3] : "full";
         const bool audit = mode == "--operators" || mode == "--linear";
-        require(read || png || audit || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger")),
-                "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--operators|--linear|--prefill|--inject-merger|--png "
+        require(read || png || audit || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger" || mode == "--trace-prefill")),
+                "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--operators|--linear|--prefill|--trace-prefill|--inject-merger|--png "
                 "tokenizer.json crop.png|--history history.gguf tokenizer.json crop.png|"
                 "--cross history.gguf cross.gguf tokenizer.json crop.png]}");
         crop input;
