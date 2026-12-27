@@ -1,3 +1,15 @@
+## Nuqta 0.8B original CPU replay and recurrent precision — 27 December 2026
+
+NUQ-08 at `6c43e601c` and `e5d498175` adds [vision boundary replay and
+CPU comparisons](tests/results/ocr-portfolio/nuqta/08b/isolation.md).
+Replaying native layer 10 through the original last block reproduced
+nearly the full peak error on both problem crops. Calibration varied
+between CPU captures. The two combined vision switches improved one
+crop and worsened another. Preserving the first recurrent QKV matrix
+at F16 cost 8.625 MiB and cut negative rows from 47 to 2 across four
+first-step snapshots. The minimum score cosine improved on three crops
+and fell on the invoice. All 14 runs preserved text. No defaults changed.
+
 ## Nuqta 0.8B native PNG and tokenizer controls — 27 December 2026
 
 NUQ-08 at `1996b3aaa` adds [file-to-text controls](tests/results/ocr-portfolio/nuqta/08b/panel.md)
