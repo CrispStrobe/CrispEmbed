@@ -108,6 +108,17 @@ c++ -std=c++17 -Iggml/include -Isrc tests/test_nuqta_ocr_profile.cpp \
 ./check-nuqta "$MODELS/nuqta-ocr-0.8b-Q4_K_M.gguf" "$MODELS/nuqta-ocr-0.8b-mmproj-f16.gguf"
 ```
 
+## CrispNLP native library and CLI — 27 December 2026
+
+The [native wrapper](https://github.com/CrispStrobe/CrispNLP) moved to
+its own repository after the
+[initial branch checkpoint](https://github.com/CrispStrobe/CrispEmbed/tree/c97c267b8d9c250cce76d7b06cc1e40c58a95723/tools/crispnlp).
+It links the [standalone runtime](https://github.com/CrispStrobe/CrispEmbed/tree/639e6d40d1c65d539fc3c35358f1fb2e495126bc/tools/arabic_nlp)
+and uses the five [sentence explorer downloads](examples/wasm-nlp/models.json).
+[Training and verification](https://github.com/CrispStrobe/CrispNLP/pull/1)
+are tracked independently. This documentation change preserves the
+browser runtime and model pins.
+
 ## Full dependency trees and Hebrew entity detection — 27 December 2026
 
 The [five-language v3 audit](docs/validation/nlp/trees/README.md) found 11,695 additional correct dependency heads on 99,980 scored positions. Hebrew token entity F1 rose from 46.55% to 54.05%, with precision falling from 84.38% to 62.50%. Set `CRISPEMBED_NLP_LEGACY_DECODE=1` for the previous decisions. The GGUF files and POS scores are unchanged.
