@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline Nuqta 0.8B GGUF reference via a private llama-server Unix socket."""
+"""Offline Nuqta 0.8B and 4B GGUF reference via a private llama-server Unix socket."""
 from __future__ import annotations
 
 import argparse
@@ -100,10 +100,11 @@ def transcript(result):
     return text
 
 
-def recognize(image, models, server):
+def recognize(image, models, server, variant="08b"):
     from PIL import Image
 
-    pair = profile.verified_pair(models)
+    model, revision, _ = profile.pins(variant)
+    pair = profile.verified_pair(models, variant)
     size = profile.target_size(*image.size)
     rgba = image.convert("RGBA")
     rgb = Image.new("RGB", image.size, "white")
@@ -119,7 +120,7 @@ def recognize(image, models, server):
             "temperature": 0.0, "repeat_penalty": 1.0, "frequency_penalty": 0.0,
             "presence_penalty": 0.0, "chat_template_kwargs": {"enable_thinking": False}}
     result = complete(server, pair, body)
-    return {"text": transcript(result), "model": profile.MODEL, "revision": profile.REVISION,
+    return {"text": transcript(result), "model": model, "revision": revision,
             "backend": result.get("system_fingerprint"), "prepared_size": size,
             "prepared_rgb_sha256": hashlib.sha256(rgb.tobytes()).hexdigest(),
             "prompt_sha256": hashlib.sha256(profile.PROMPT.encode()).hexdigest(),
@@ -133,9 +134,10 @@ def main():
     parser.add_argument("image", type=Path)
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--server", type=Path, required=True)
+    parser.add_argument("--variant", choices=("08b", "4b"), default="08b")
     args = parser.parse_args()
     with Image.open(args.image) as image:
-        print(json.dumps(recognize(image, args.models, args.server), ensure_ascii=False))
+        print(json.dumps(recognize(image, args.models, args.server, args.variant), ensure_ascii=False))
 
 
 if __name__ == "__main__":

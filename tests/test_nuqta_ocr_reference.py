@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import nuqta_ocr_reference as runner
+import nuqta_ocr_fetch as downloader
 
 profile = runner.profile
 
@@ -35,6 +36,36 @@ class ReferenceTests(unittest.TestCase):
                     profile.verified_pair(root)
             (root / "vision").write_bytes(b"a")
             self.assertEqual(profile.verified_pair(root), (root / "model", root / "vision"))
+
+    def test_distinct_pairs(self):
+        small, large = (profile.pins(size) for size in ("08b", "4b"))
+        self.assertNotEqual(small[1], large[1])
+        self.assertEqual([sum(item[1] for item in files) for files in (small[2], large[2])],
+                         [764582208, 3572099072])
+        with self.assertRaises(ValueError):
+            profile.pins("unknown")
+
+    def test_download_never_publishes_invalid_assets(self):
+        import hashlib
+        import io
+        files = (("decoder", 1, hashlib.sha256(b"a").hexdigest()),)
+        with tempfile.TemporaryDirectory() as work, patch.object(profile, "LARGE_FILES", files), \
+                patch("urllib.request.urlopen") as get:
+            root = Path(work)
+            for data in (b"", b"b", b"aa"):
+                get.return_value = io.BytesIO(data)
+                with self.assertRaises(ValueError):
+                    downloader.fetch(root, "4b")
+                self.assertEqual(list(root.iterdir()), [])
+            get.return_value = io.BytesIO(b"a")
+            downloader.fetch(root, "4b")
+            get.reset_mock()
+            downloader.fetch(root, "4b")
+            (root / "decoder").write_bytes(b"b")
+            with self.assertRaises(ValueError):
+                downloader.fetch(root, "4b")
+            get.assert_not_called()
+            self.assertEqual((root / "decoder").read_bytes(), b"b")
 
     def test_complete_text_only(self):
         def read(text, reason="stop", **extra):
