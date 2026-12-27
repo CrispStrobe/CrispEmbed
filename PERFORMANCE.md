@@ -1,3 +1,7 @@
+## Arabic and Persian continuation — 27 December 2026
+
+Arabic Q8 improved from 93.97% to **94.79%** on supplied PADT tokens. Raw span and POS F1 reached **94.75%**. The increase persisted after excluding five-word training matches. Persian rose by 0.09 points with an interval spanning zero. See [measurements and limitations](docs/validation/nlp/followup/README.md).
+
 ## Distilled compact POS
 
 On the original supplied-token comparisons, Arabic improved from 85.58% to **93.97%**, Persian from 92.46% to **93.10%**, Hebrew from 91.27% to **91.81%** and Latin from 95.72% to **96.07%**. The mixed Latin file reached 96.08%. The Hebrew interval includes zero compared with the earlier component model. Greek fell from 87.50% to 87.07%, so the expanded model remains preferred. See [raw F1 and confidence intervals](docs/validation/nlp/distilled/README.md).

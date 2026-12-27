@@ -36,6 +36,8 @@ static const ModelHash k_model_hashes[] = {
       "a6924808a59a4b6ad920eeedb60c0a0201230f3f58484a218685bb3e52d156fe" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/la_v3_distilled-mixed.gguf",
       "cb78871e033fa2a5a367f25cbb8f26c11cae7555496f3ab558215ea262eccff2" },
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/534282385c96b41eda3925255e86c92f7f6634fc/followup/ar_v3_continued-q8_0.gguf",
+      "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement/grc_v3_expanded-q8_0.gguf",
       "fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement/grc_v3_expanded-mixed.gguf",

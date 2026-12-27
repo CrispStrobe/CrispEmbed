@@ -1,3 +1,7 @@
+## Arabic and Persian continuation — 27 December 2026
+
+Added `nlp-ar-v3-continued` with a separate hash and filename. The [paired comparison](docs/validation/nlp/followup/README.md) includes Persian and a matched Arabic hard-label control. Both desktop clients use the new Arabic file by default.
+
 ## Document analysis enabled on desktop — 27 December 2026
 
 Fresh desktop CMake builds include [CrispNLP](docs/multilingual-corpora.md) for all five languages. Remove the old activation flag from launch scripts. Set `CRISPEMBED_ARABIC_NLP=0` to disable analysis or configure CMake with `-DCRISPEMBED_ARABIC_NLP=OFF` to omit the pipeline. Existing model names still refer to the same files.

@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from contextlib import nullcontext
 import json
 from pathlib import Path
 import random
@@ -172,14 +173,21 @@ def train(args):
     vocab["upos"] = SPECIAL + sorted(
         set(vocab["upos"][4:] + state["vocab"]["upos"][4:])
     )
-    teacher = targets(lang, train, vocab["upos"], 48, report)
-    data = list(zip(batches(train, vocab, "cuda"), teacher, strict=True))
+    samples = list(batches(train, vocab, "cuda"))
+    if args.hard_only:
+        report["temperature"] = None
+        data = [(batch, None) for batch in samples]
+    else:
+        teacher = targets(lang, train, vocab["upos"], 48, report)
+        data = list(zip(samples, teacher, strict=True))
     dev = list(batches(dev, vocab, "cuda"))
     torch.manual_seed(args.seed)
     random.seed(args.seed)
     model = Model(vocab).cuda()
-    bridge = nn.Linear(256, teacher[0][1].shape[-1]).cuda()
-    params = list(model.parameters()) + list(bridge.parameters())
+    params = list(model.parameters())
+    if not args.hard_only:
+        bridge = nn.Linear(256, teacher[0][1].shape[-1]).cuda()
+        params.extend(bridge.parameters())
     optimizer = torch.optim.AdamW(params, lr=0.003)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, args.epochs, eta_min=0.0002
@@ -189,29 +197,37 @@ def train(args):
     def capture(_, inputs):
         activations.append(inputs[0])
 
+    prefix = f"{lang}.hard" if args.hard_only else f"{lang}.soft"
     best = -1
     for epoch in range(1, args.epochs + 1):
         model.train()
         random.shuffle(data)
-        with model.upos_clf.register_forward_pre_hook(capture):
-            for (inputs, y), (logits, features) in data:
+        with (
+            nullcontext()
+            if args.hard_only
+            else model.upos_clf.register_forward_pre_hook(capture)
+        ):
+            for (inputs, y), supervision in data:
                 optimizer.zero_grad(set_to_none=True)
                 pred = model(*inputs)
-                hidden = activations.pop()
-                mask = y != -100
-                # Preserve supplied targets on every teacher disagreement.
-                agree = mask & (logits.argmax(-1) == y)
-                hard = F.cross_entropy(pred.transpose(1, 2), y)
-                temp = report["temperature"]
-                soft = -(
-                    F.softmax(logits / temp, -1) * F.log_softmax(pred / temp, -1)
-                ).sum(-1)
-                distance = 1 - F.cosine_similarity(
-                    bridge(hidden), features.float(), dim=-1
-                )
-                loss = (
-                    hard + ((soft * temp**2 + 2 * distance) * agree).sum() / mask.sum()
-                )
+                loss = F.cross_entropy(pred.transpose(1, 2), y)
+                if supervision is not None:
+                    logits, features = supervision
+                    hidden = activations.pop()
+                    mask = y != -100
+                    # Preserve supplied targets on every teacher disagreement.
+                    agree = mask & (logits.argmax(-1) == y)
+                    temp = report["temperature"]
+                    soft = -(
+                        F.softmax(logits / temp, -1) * F.log_softmax(pred / temp, -1)
+                    ).sum(-1)
+                    distance = 1 - F.cosine_similarity(
+                        bridge(hidden), features.float(), dim=-1
+                    )
+                    loss = (
+                        loss
+                        + ((soft * temp**2 + 2 * distance) * agree).sum() / mask.sum()
+                    )
                 loss.backward()
                 nn.utils.clip_grad_norm_(params, 3.0, error_if_nonfinite=True)
                 optimizer.step()
@@ -232,9 +248,9 @@ def train(args):
                     source=report["input"],
                     epoch=epoch,
                 ),
-                f"{lang}.soft.pt",
+                f"{prefix}.pt",
             )
-    Path(f"{lang}.soft.json").write_text(json.dumps(report, indent=2) + "\n")
+    Path(f"{prefix}.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":
@@ -242,4 +258,7 @@ if __name__ == "__main__":
     parser.add_argument("language", choices=PACKS)
     parser.add_argument("--seed", type=int, default=261226)
     parser.add_argument("--epochs", type=int, default=16)
+    parser.add_argument(
+        "--hard-only", action="store_true", help="omit both teacher objectives"
+    )
     train(parser.parse_args())

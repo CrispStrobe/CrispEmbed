@@ -1,5 +1,6 @@
 """Re-score Arabic after removing evaluation sentences with training phrase matches."""
 
+import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
@@ -17,7 +18,13 @@ def phrases(words):
 
 
 def main():
-    report = read(Path("distillation.json"))["ar"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--followup", action="store_true")
+    args = parser.parse_args()
+    if args.followup:
+        report = read(Path("followup.json"))["ar_refined"]
+    else:
+        report = read(Path("distillation.json"))["ar"]
     rows = Path("ar.soft.jsonl")
     test = Path("padt.jsonl")
     pair = report["evaluation"]["paired"]
@@ -40,7 +47,7 @@ def main():
     scores = [gold]
     for key, file in (
         ("baseline", "baseline/ar.gguf"),
-        ("candidate", "distilled/ar/ar-q8.gguf"),
+        ("candidate", report["evaluation"]["q8"]),
     ):
         path = Path(file)
         check(digest(path) == pair["sha256"][key], "wrong model")

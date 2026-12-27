@@ -2,7 +2,7 @@
 
 CrispArabic adds a C++17 Arabic document pipeline to CrispEmbed. The tokenizer runs without weights. Add local GGUF heads, Camel Morph, Ichkil, or a full CrispEmbed encoder independently. Python is only needed to train, download through the helper, or run the Python binding.
 
-Start with [`nlp-ar-v3-distilled`](multilingual-corpora.md) for corpus-trained POS, entity and dependency predictions. The [v2 models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) use a shared contextual layer and distance-sensitive head scoring. See [training data and limitations](arabic-training.md), [held-out scores](../PERFORMANCE.md) and [the other four languages](multilingual-corpora.md). Check ambiguous analyses manually, especially for Classical Arabic. The original `ar-core-*` fixtures trained on 20 examples remain available for integration testing.
+Start with [`nlp-ar-v3-continued`](multilingual-corpora.md) for corpus-trained POS, entity and dependency predictions. The [v2 models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) use a shared contextual layer and distance-sensitive head scoring. See [training data and limitations](arabic-training.md), [held-out scores](../PERFORMANCE.md) and [the other four languages](multilingual-corpora.md). Check ambiguous analyses manually, especially for Classical Arabic. The original `ar-core-*` fixtures trained on 20 examples remain available for integration testing.
 
 ## Build and run
 
@@ -14,8 +14,8 @@ From a checkout with the pinned ggml submodule, build the full integration with
 git submodule update --init ggml
 cmake -S . -B build-ar -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
 cmake --build build-ar --target crisp-ar crispembed-cli crispembed-server crispembed-shared
-build-ar/crispembed --arabic-nlp nlp-ar-v3-distilled 'سافر أحمد إلى القاهرة.'
-build-ar/crispembed-server --arabic-nlp nlp-ar-v3-distilled --host 127.0.0.1 --port 8080
+build-ar/crispembed --arabic-nlp nlp-ar-v3-continued 'سافر أحمد إلى القاهرة.'
+build-ar/crispembed-server --arabic-nlp nlp-ar-v3-continued --host 127.0.0.1 --port 8080
 ```
 
 The main CLI and server accept the new `ar-v2-{sm,md,lg}-{precision}` names listed in the [precision table](../PERFORMANCE.md) and all twelve [v1 fixtures](https://huggingface.co/cstr/CrispArabic-GGUF/tree/192061afe17e17893450e14dc17910299bd55737) by registry name. Q4_K applies only to the v1 series. Use `--offline` to require cached models. POST a JSON object such as `{"text":"سافر أحمد إلى القاهرة."}` to `/arabic/analyze`. The server serializes calls on its context. Check `arabic_nlp` in `/health`.

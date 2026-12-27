@@ -69,11 +69,29 @@ def distilled():
         yield lang, f"nlp-{lang}-v3-{variant}", filename, digest
 
 
+def continued():
+    root = REPORT.parent / "followup"
+    report = json.loads((root / "followup.json").read_text())
+    for line in (root / "SHA256SUMS").read_text().splitlines():
+        digest, filename = line.split()
+        lang = filename.split("_")[0]
+        if filename != f"{lang}_v3_continued-q8_0.gguf":
+            raise ValueError(f"unknown filename {filename}")
+        pair = report[f"{lang}_refined"]["evaluation"]["paired"]
+        if (
+            pair["sha256"]["candidate"] != digest
+            or pair["sentence_percentile_95"][0] <= 0
+        ):
+            raise ValueError(f"{filename} did not pass the comparison")
+        yield lang, f"nlp-{lang}-v3-continued", filename, digest
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("standalone", type=Path)
     family = parser.add_mutually_exclusive_group()
     family.add_argument("--refined", action="store_true")
+    family.add_argument("--continued", action="store_true")
     family.add_argument("--distilled", action="store_true")
     parser.add_argument(
         "--full", type=Path, help="Directory with crispembed and crispembed-server"
@@ -86,7 +104,13 @@ def main():
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
         selection = weights()
-        if args.distilled:
+        if args.continued:
+            selection = continued()
+            url = (
+                URL.replace(REVISION, "534282385c96b41eda3925255e86c92f7f6634fc")
+                + "followup/"
+            )
+        elif args.distilled:
             selection = distilled()
             url = (
                 URL.replace(REVISION, "934d40a24a42e39d5a577bf756dae58f9e01f211")

@@ -18,7 +18,7 @@ def check(condition, message):
         raise ValueError(message)
 
 
-def summarize(directory, lang, original):
+def summarize(directory, lang, original, *, baseline_key=None):
     test = read(directory / "test.json")
     (key,) = test["models"]
     metrics = test["models"][key]
@@ -35,7 +35,9 @@ def summarize(directory, lang, original):
         path = directory / Path(name).name
         check(digest(path) == hashes[name], f"invalid model hash {name}")
         result.update(sha256=hashes[name], bytes=path.stat().st_size)
-    published = original["panel"][f"compact/{lang}/{lang}_v3_md-q8_0.gguf"]
+    published = original["panel"][
+        baseline_key or f"compact/{lang}/{lang}_v3_md-q8_0.gguf"
+    ]
     check(paired["sha256"]["baseline"] == published["sha256"], "wrong baseline")
     check(paired["sha256"]["candidate"] == hashes[key], "wrong candidate")
     check(
@@ -115,7 +117,10 @@ def main():
         )
         evaluation = summarize(control, "grc", original["grc"]["compact"])
         coverage = read(control / "coverage.json")
-        for key, result in (("baseline", evaluation), ("candidate", expanded["evaluation"])):
+        for key, result in (
+            ("baseline", evaluation),
+            ("candidate", expanded["evaluation"]),
+        ):
             pair = result["paired"]
             check(
                 coverage["sha256"][key] == pair["sha256"]["candidate"]

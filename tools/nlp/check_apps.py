@@ -57,7 +57,7 @@ def main():
                     "he": "distilled",
                     "fa": "distilled",
                     "la": "distilled",
-                    "ar": "distilled",
+                    "ar": "distilled" if args.distilled else "continued",
                 }.get(lang)
             model = args.models / f"{lang}_v3_{variant or 'md'}-q8_0.gguf"
             suffix = f"-{variant}" if variant else ""

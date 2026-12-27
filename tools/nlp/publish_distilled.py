@@ -8,23 +8,35 @@ from pathlib import Path
 from huggingface_hub import CommitOperationAdd, HfApi
 
 ROOT = Path(__file__).resolve().parents[2]
-REPORT = ROOT / "docs/validation/nlp/distilled"
+REPORT = ROOT / "docs/validation/nlp"
 REPO = "cstr/CrispNLP-GGUF"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upload", action="store_true")
+    parser.add_argument(
+        "--continued", action="store_true", help="publish the follow-up comparison"
+    )
     args = parser.parse_args()
-    scores = json.loads((REPORT / "distillation.json").read_text())
-    folder = ROOT / "models/nlp/distilled"
+    directory = "followup" if args.continued else "distilled"
+    report = REPORT / directory
+    filename = "followup.json" if args.continued else "distillation.json"
+    scores = json.loads((report / filename).read_text())
+    folder = ROOT / "models/nlp" / directory
     hashes = {}
     paths = []
-    for line in (REPORT / "SHA256SUMS").read_text().splitlines():
+    for line in (report / "SHA256SUMS").read_text().splitlines():
         pin, name = line.split()
         lang = name.split("_")[0]
-        if name == "la_v3_distilled-mixed.gguf":
-            result = json.loads((REPORT / "la.mixed.json").read_text())
+        if args.continued:
+            if name != f"{lang}_v3_continued-q8_0.gguf":
+                raise ValueError(f"Unknown follow-up model {name}")
+            result = scores[f"{lang}_refined"]["evaluation"]
+            if result["paired"]["sentence_percentile_95"][0] <= 0:
+                raise ValueError(f"{name} has no clear improvement")
+        elif name == "la_v3_distilled-mixed.gguf":
+            result = json.loads((report / "la.mixed.json").read_text())
         elif name == f"{lang}_v3_distilled-q8_0.gguf":
             trial = scores[lang]
             if lang == "la":
@@ -38,15 +50,17 @@ def main():
         path = folder / name
         if hashlib.sha256(path.read_bytes()).hexdigest() != pin:
             raise ValueError(f"{name} checksum mismatch")
-        hashes["distilled/" + name] = pin
+        hashes[directory + "/" + name] = pin
         paths.append(path)
     if not paths:
         raise ValueError("No matching models")
     if not args.upload:
         return
-    paths.extend([REPORT / "README.md", REPORT / "SHA256SUMS", *REPORT.glob("*.json")])
+    paths.extend([report / "README.md", report / "SHA256SUMS", *report.glob("*.json")])
     ops = [
-        CommitOperationAdd(path_in_repo="distilled/" + p.name, path_or_fileobj=str(p))
+        CommitOperationAdd(
+            path_in_repo=directory + "/" + p.name, path_or_fileobj=str(p)
+        )
         for p in paths
     ]
     ops.append(
@@ -60,7 +74,7 @@ def main():
         repo_id=REPO,
         operations=ops,
         parent_commit=api.model_info(REPO).sha,
-        commit_message="Publish experimental distilled POS models and measurements",
+        commit_message=f"Publish experimental POS models and measurements in {directory}",
     ).oid
     print(rev, flush=True)
     files = api.model_info(REPO, revision=rev, files_metadata=True).siblings

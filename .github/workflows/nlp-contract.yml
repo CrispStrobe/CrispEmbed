@@ -42,3 +42,4 @@ jobs:
           python tools/nlp/check_release.py build/crisp-ar --full portable
           python tools/nlp/check_release.py build/crisp-ar --full portable --refined
           python tools/nlp/check_release.py build/crisp-ar --full portable --distilled
+          python tools/nlp/check_release.py build/crisp-ar --full portable --continued

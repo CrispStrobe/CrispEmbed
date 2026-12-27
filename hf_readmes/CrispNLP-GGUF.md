@@ -7,6 +7,10 @@ tags: [gguf, crispembed, token-classification, experimental]
 
 Experimental offline document analysis for [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/tree/feature/crisp-arabic). Each GGUF contains a character LSTM, two bidirectional sentence layers, a POS classifier, and medium v2 syntax and entity heads. Arabic, Hebrew and Persian also predict clitic expansions. These files require the CrispEmbed NLP runtime. General text generation runtimes cannot run this architecture.
 
+For Arabic use [ar_v3_continued-q8_0.gguf](followup/ar_v3_continued-q8_0.gguf). Continued training improved supplied-token POS on PADT from 93.97% to 94.79%. See the [overlap check and limitations](followup/README.md) and [SHA256SUMS](followup/SHA256SUMS). For the other languages the desktop applications use expanded Greek and distilled Hebrew, Persian and Latin.
+
+## Original compact files
+
 | Language | File | Test | POS on supplied tokens | Raw span and POS F1 |
 |---|---|---|---:|---:|
 | Arabic | ar_v3_md-q8_0.gguf | PADT | 85.58% | 85.55% |
@@ -24,7 +28,7 @@ Build the standalone target from the linked branch with the ggml submodule initi
 ```sh
 cmake -S tools/arabic_nlp -B build-nlp -DCMAKE_BUILD_TYPE=Release
 cmake --build build-nlp --target crisp-ar
-build-nlp/crisp-ar --language ar --model ar_v3_md-q8_0.gguf 'وقال الفيلسوف إن العقل جوهر.'
+build-nlp/crisp-ar --language ar --model ar_v3_continued-q8_0.gguf 'وقال الفيلسوف إن العقل جوهر.'
 ```
 
 The output is document JSON with token offsets, POS, segments, heads, relations and entity spans. Supply the correct language. Use the full build with the optional NLP module for the server and bindings. The model alone does not provide complete lemmatization or diacritization.
