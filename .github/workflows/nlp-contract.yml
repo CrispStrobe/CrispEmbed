@@ -15,6 +15,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install CPU reference dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install gguf==0.17.1 stanza==1.11.0 requests
       - name: Verify source guards
         run: |
           python -m unittest discover -s tools/nlp
@@ -27,18 +31,33 @@ jobs:
           ctest --test-dir build --output-on-failure
       - name: Test synthetic reference tensors
         run: |
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install gguf==0.17.1 stanza==1.11.0
           python tools/arabic_nlp/test_v2.py build
           python tools/nlp/check_v3.py build
           python tools/nlp/check_refinement.py
           python tools/nlp/check_distillation.py
+      - name: Verify Arabic vowel preservation and native weight loading
+        run: |
+          cmake -S tools/diacritics -B dia-build -DCMAKE_BUILD_TYPE=Release
+          cmake --build dia-build --parallel 3 --target crispembed-diacritizer test-diacritizer
+          ctest --test-dir dia-build --output-on-failure
+          mkdir neural
+          cd neural
+          for kind in f32 f16 q8_0; do
+            curl -fsSL --retry 3 "https://huggingface.co/cstr/CrispTashkeel-GGUF/resolve/78e7ed684af9add2dd2b4f2e60e8e5fd0ca88d77/arabic-$kind.gguf" -o "arabic-$kind.gguf"
+          done
+          sha256sum --check ../docs/validation/nlp/vowels/SHA256SUMS
+          cd ..
+          ARABIC_TEST_GGUF=neural python tools/diacritics/train/test_arabic.py -v
       - name: Verify the six published compact files and native token offsets
         run: python tools/nlp/check_release.py build/crisp-ar
       - name: Replay local, registry, offline and HTTP analysis
         run: |
           cmake -S . -B portable -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DCRISPEMBED_BUILD_SHARED=OFF -DCMAKE_BUILD_TYPE=Release '-DCMAKE_CXX_FLAGS_RELEASE=-O0 -DNDEBUG' '-DCMAKE_C_FLAGS_RELEASE=-O0 -DNDEBUG'
           cmake --build portable --parallel 3 --target crispembed-cli crispembed-server
+          portable/crispembed --diacritize crisp-tashkeel --skip-marked-words 'قَال محمد' > registry.txt
+          portable/crispembed --diacritize neural/arabic-q8_0.gguf --skip-marked-words 'قَال محمد' > local.txt
+          cmp registry.txt local.txt
+          grep -F 'قَال ' registry.txt
           python tools/nlp/check_release.py build/crisp-ar --full portable
           python tools/nlp/check_release.py build/crisp-ar --full portable --refined
           python tools/nlp/check_release.py build/crisp-ar --full portable --distilled
