@@ -14,7 +14,7 @@ Each comparison uses the corresponding distilled Q8 baseline, 23,537 scored Arab
 
 We continued training for six epochs on the same permitted component labels and replayed training examples where the production splitter changed the segmentation. Epoch five reached 24,928 of 28,012 on Arabic development, up from 24,832. The matched 16-epoch Arabic control started from scratch on the same rows as the original distilled student with identical seed and optimizer schedule. It retained hard targets, including predicted labels, and omitted the teacher distribution and feature objectives. This comparison does not isolate the effect of replay from additional training.
 
-The [training recipe](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/tools/nlp/V3.md#continued-arabic-and-persian-training) includes the ggml export and paired evaluation. Arabic keeps `arc.weight` in F16 and matches the reference on 79 of 79 panel tokens after Q8_0 quantization. Persian keeps `labels.weight` in F16 and matches 156 of 156.
+The [training recipe](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/V3.md#continued-arabic-and-persian-training) includes the ggml export and paired evaluation. Arabic keeps `arc.weight` in F16 and matches the reference on 79 of 79 panel tokens after Q8_0 quantization. Persian keeps `labels.weight` in F16 and matches 156 of 156.
 
 ## Overlap and limitations
 
