@@ -1,5 +1,6 @@
 // Pretokenized evaluation by default. --spans runs the native tokenizer on raw lines.
 #include "nlp/context.h"
+#include "nlp/arborescence.h"
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
@@ -9,7 +10,8 @@ using namespace crisparabic;
 int main(int argc, char ** argv) {
     bool logits = argc == 4 && std::string(argv[3]) == "--logits";
     const bool spans = argc == 4 && std::string(argv[3]) == "--spans";
-    if (!logits && !spans && argc != 2 && argc != 3) return 2;
+    const bool audit = argc == 4 && std::string(argv[3]) == "--audit";
+    if (!logits && !spans && !audit && argc != 2 && argc != 3) return 2;
     const std::string language = argc >= 3 ? argv[2] : "ar";
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
@@ -48,7 +50,15 @@ int main(int argc, char ** argv) {
                 std::cout << '\n';
                 continue;
             }
-            model.decode(doc, sentence, scores, true);
+            if (audit) model.decode(doc, sentence, scores, true, true);
+            else model.decode(doc, sentence, scores, true);
+            std::vector<size_t> heads;
+            if (audit) {
+                const auto rt = std::find_if(doc.tokens.begin(), doc.tokens.end(),
+                                             [](const Token & t) { return t.dep == "root"; });
+                heads = maximum_tree(scores.arcs, doc.tokens.size(), rt - doc.tokens.begin());
+                std::cout.precision(9);
+            }
             auto it = doc.entities.begin();
             for (const auto & t : doc.tokens) {
                 if (t.start) std::cout << ' ';
@@ -60,6 +70,12 @@ int main(int argc, char ** argv) {
                     std::cout << 'O';
                 }
                 std::cout << '/' << t.head;
+                if (audit) {
+                    const size_t i = &t - doc.tokens.data();
+                    const auto * y = scores.labels.data() + i * 32 + 28;
+                    const auto * entity = std::max_element(y + 1, y + 4);
+                    std::cout << '/' << heads[i] << '/' << (entity - y) << '/' << (*entity - y[0]);
+                }
             }
             std::cout << '\n';
         }

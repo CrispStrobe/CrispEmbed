@@ -1,3 +1,7 @@
+## Full dependency trees and Hebrew entity detection — 27 December 2026
+
+The [five-language v3 audit](docs/validation/nlp/trees/README.md) found 11,695 additional correct dependency heads on 99,980 scored positions. Hebrew token entity F1 rose from 46.55% to 54.05%, with precision falling from 84.38% to 62.50%. Set `CRISPEMBED_NLP_LEGACY_DECODE=1` for the previous decisions. The GGUF files and POS scores are unchanged.
+
 ## Arabic vowels and five-language POS evaluation — 27 December 2026
 
 The [Arabic Q8 pilot](docs/validation/nlp/vowels/README.md) matched 82,382 of 146,206 whole marked words in the two held-out volumes. The Prose font matched 78,172. Ichkil led on a smaller sample. [Seven POS continuations](docs/validation/nlp/context/README.md) lost accuracy on the external benchmarks. The defaults remain unchanged.

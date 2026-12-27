@@ -14,6 +14,7 @@
 - [x] Verify [all 15 downloads](validation/nlp/followup/registry-passed.txt) on hosted Linux with activation flags unset. The compiled Folio and Office adapters reproduced all 37 native sample tokens with default settings and with each of `0`, `1` and `2`. Both desktop widget suites passed. Both CLIs respected the runtime opt-out.
 - [x] [Audit label confusions and test adjacent-word prediction](validation/nlp/context/README.md) in all five languages. Retain the five deployed taggers.
 - [x] Publish [Crisp Tashkeel](validation/nlp/vowels/README.md) as an optional GGUF with separate ending and whole-word results.
+- [x] [Compare complete dependency trees and calibrate Hebrew entity detection](validation/nlp/trees/README.md) with five integrated Q8 replays.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

@@ -27,7 +27,7 @@ Use a CrispEmbed checkout with the v2 runtime, the training tools and the pinned
 export OMP_NUM_THREADS=1
 tools="$checkout/tools/arabic_nlp"
 cmake -S "$tools" -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target crisp-ar test-crisp-ar eval-crisp-ar crispembed-diff-arabic crispembed-quantize
+cmake --build build --target crisp-ar test-crisp-ar test-crisp-tree eval-crisp-ar crispembed-diff-arabic crispembed-quantize
 ctest --test-dir build --output-on-failure
 python -c 'import stanza; stanza.download("ar", package="default_fast")'
 python "$tools/fetch_corpora.py"

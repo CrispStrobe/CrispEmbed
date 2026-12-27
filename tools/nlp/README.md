@@ -83,7 +83,7 @@ root=$PWD
 python -m pip install gguf==0.17.1 stanza==1.11.0 requests
 python -c 'import stanza; [stanza.download(x, package="default_fast") for x in ("la", "grc", "fa")]'
 cmake -S tools/arabic_nlp -B build-lite -DGGML_NATIVE=OFF -DCMAKE_BUILD_TYPE=Release
-cmake --build build-lite --target crisp-ar test-crisp-ar eval-crisp-ar crispembed-quantize crispembed-diff-arabic
+cmake --build build-lite --target crisp-ar test-crisp-ar test-crisp-tree eval-crisp-ar crispembed-quantize crispembed-diff-arabic
 ctest --test-dir build-lite --output-on-failure
 python -m unittest discover -s tools/nlp
 python tools/arabic_nlp/test_v2.py build-lite

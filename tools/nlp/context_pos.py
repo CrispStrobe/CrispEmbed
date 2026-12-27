@@ -26,17 +26,8 @@ def adjacent_loss(hidden, labels, heads):
     ) / 2
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("lang", choices=["ar", "fa", "he", "grc", "la"])
-    parser.add_argument("--seed", type=int, default=291226)
-    parser.add_argument("--epochs", type=int, default=6)
-    parser.add_argument("--aux", type=float, default=0.25)
-    args = parser.parse_args()
-    lang = args.lang
-    torch.manual_seed(args.seed)
-    random.seed(args.seed)
-    torch.set_num_threads(1)
+def load_parent(lang):
+    """Verify every input digest before training on the permitted splits."""
     reports = Path(__file__).resolve().parents[2] / "docs/validation/nlp"
     record = json.loads((reports / "distilled/distillation.json").read_text())[lang]
     rows = Path(f"{lang}.soft.jsonl")
@@ -63,6 +54,22 @@ def main():
     vocab = state["vocab"]
     model = Model(vocab).cuda()
     model.load_state_dict(state["model"])
+    return rows, split, base, state, model
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("lang", choices=["ar", "fa", "he", "grc", "la"])
+    parser.add_argument("--seed", type=int, default=291226)
+    parser.add_argument("--epochs", type=int, default=6)
+    parser.add_argument("--aux", type=float, default=0.25)
+    args = parser.parse_args()
+    lang = args.lang
+    torch.manual_seed(args.seed)
+    random.seed(args.seed)
+    torch.set_num_threads(1)
+    rows, split, base, state, model = load_parent(lang)
+    vocab = state["vocab"]
     model.drop.p = 0.18
     heads = nn.ModuleList(nn.Linear(model.upos_clf.in_features, len(vocab["upos"]))
                           for _ in range(2)).cuda()

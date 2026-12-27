@@ -26,7 +26,7 @@ For a smaller build with the same tagger, parser, Camel Morph and Ichkil, use
 
 ```sh
 cmake -S tools/arabic_nlp -B build-lite -DGGML_NATIVE=OFF -DCMAKE_BUILD_TYPE=Release
-cmake --build build-lite --target crisp-ar test-crisp-ar
+cmake --build build-lite --target crisp-ar test-crisp-ar test-crisp-tree
 ctest --test-dir build-lite --output-on-failure
 build-lite/crisp-ar 'أَيْنَ أحمد؟ في القاهرة.'
 ```
@@ -77,7 +77,7 @@ The analyzer retains alternate string-valued morphology features. Ranking compar
 Use Python with NumPy, PyTorch and gguf 0.17.1. The native reference run used PyTorch 2.14.1 CPU. The standalone build uses portable ggml with no architecture-specific CrispEmbed compile flags. Use one inference thread.
 
 ```sh
-cmake --build build-lite --target crispembed-diff-arabic crispembed-quantize test-crisp-ar crisp-ar
+cmake --build build-lite --target crispembed-diff-arabic crispembed-quantize test-crisp-ar test-crisp-tree crisp-ar
 mkdir -p experiments
 for size in sm md lg; do
   python3 tools/arabic_nlp/train.py "experiments/ar_core_$size.gguf" --size "$size" --reference experiments/ref.npz

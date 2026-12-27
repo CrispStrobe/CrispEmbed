@@ -1,4 +1,6 @@
 #include "context.h"
+#include "arborescence.h"
+#include <cstdlib>
 #include "pos.h"
 #include "core/py_str.h"
 #include "ggml-cpu.h"
@@ -46,7 +48,7 @@ struct Context::State {
     std::unique_ptr<ggml_context, decltype(&ggml_free)> weights{ nullptr, ggml_free };
     ggml_tensor *encoder, *labels, *arc, *bias;
     ggml_tensor *mixer = nullptr, *distance = nullptr;
-    bool ner = true;
+    bool ner = true, hebrew_v3 = false;
     explicit State(const std::string & path, const std::string & language) {
         ggml_context * raw = nullptr;
         std::unique_ptr<gguf_context, decltype(&gguf_free)> meta(gguf_init_from_file(path.c_str(), { false, &raw }),
@@ -67,7 +69,10 @@ struct Context::State {
             if (has < 0 || gguf_get_kv_type(meta.get(), has) != GGUF_TYPE_BOOL)
                 throw std::runtime_error("missing entity supervision flag");
             ner = gguf_get_val_bool(meta.get(), has);
-            if (arch == "crisp_nlp_v3") pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw);
+            if (arch == "crisp_nlp_v3") {
+                pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw);
+                hebrew_v3 = language == "he";
+            }
         } else if (language != "ar" || (arch != "crisp_ar_v1" && arch != "crisp_ar_v2")) {
             throw std::runtime_error("incompatible NLP architecture or language");
         }
@@ -165,6 +170,11 @@ Scores Context::predict(const Doc & doc, Sentence s, int threads) const {
     return result;
 }
 void Context::decode(Doc & d, Sentence s, const Scores & r, bool entities) const {
+    const char * legacy = std::getenv("CRISPEMBED_NLP_LEGACY_DECODE");
+    decode(d, s, r, entities, legacy && !std::strcmp(legacy, "1"));
+}
+
+void Context::decode(Doc & d, Sentence s, const Scores & r, bool entities, bool legacy) const {
     const size_t n = s.end - s.begin;
     if (!n || n > 512 || s.end > d.tokens.size() || r.labels.size() != outputs * n || r.arcs.size() != n * n)
         throw std::invalid_argument("score dimensions");
@@ -185,10 +195,21 @@ void Context::decode(Doc & d, Sentence s, const Scores & r, bool entities) const
             root = i;
         }
         int entity = best(y + 28, 4);
+        if (!legacy && state->hebrew_v3) {
+            // Fixed on IAHLT development data. Only the outside-class margin changes.
+            const int named = 1 + best(y + 29, 3);
+            entity = y[28 + named] - y[28] > -2.0f ? named : 0;
+        }
         if (entities && state->ner && entity && t.pos != "PUNCT")
             d.entities.push_back({ t.start, t.end, classes[entity] });
     }
-    // Greedy rooted expansion. Only attach to already connected nodes.
+    if (!legacy && state->pos) {
+        const auto heads = maximum_tree(r.arcs, n, root);
+        for (size_t i = 0; i < n; ++i) d.tokens[s.begin + i].head = int(s.begin + heads[i]);
+        d.tokens[s.begin + root].dep = "root";
+        return;
+    }
+    // Preserve the v1/v2 decoder and the reproducible v3 comparison path.
     std::vector<bool> used(n);
     std::vector<float> score(n, -std::numeric_limits<float>::infinity());
     auto & rt = d.tokens[s.begin + root];
