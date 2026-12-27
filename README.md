@@ -12,7 +12,7 @@ or open the [embedding and math OCR demo](https://huggingface.co/spaces/cstr/Cri
 See [platform support](#platform-and-backend-status) for CPU, CUDA, Metal,
 Vulkan and WebAssembly coverage.
 
-Try the [CrispNLP sentence explorer](https://crispstrobe.github.io/CrispEmbed/nlp/) for Arabic, Ancient Greek, Hebrew, Persian and Latin. Select a word to inspect its part of speech, segments and grammatical head. The [Crisp Diacritics playground](https://crispstrobe.github.io/crisp-diacritics/) adds Hebrew points, Ancient Greek accents and [Arabic vowels](https://crispstrobe.github.io/crisp-diacritics/arabic.html). Both demos run locally in your browser. [Crisp Diacritics source](https://github.com/CrispStrobe/crisp-diacritics).
+Try the [CrispNLP sentence explorer](https://crispstrobe.github.io/CrispEmbed/nlp/) for Arabic, Ancient Greek, Hebrew, Persian and Latin. Select a word to inspect its part of speech, segments and grammatical head. The [CrispNLP C++ library and CLI](https://github.com/CrispStrobe/CrispNLP) use the same five model files. The [Crisp Diacritics playground](https://crispstrobe.github.io/crisp-diacritics/) adds Hebrew points, Ancient Greek accents and [Arabic vowels](https://crispstrobe.github.io/crisp-diacritics/arabic.html). Both demos run locally in your browser. [Crisp Diacritics source](https://github.com/CrispStrobe/crisp-diacritics).
 
 ---
 

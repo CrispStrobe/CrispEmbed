@@ -6,6 +6,23 @@ Open [Arabic](https://crispstrobe.github.io/CrispEmbed/nlp/#ar), [Ancient Greek]
 
 A dedicated Web Worker calls the C++ and ggml pipeline through the C ABI. Text stays in the browser. The links to Crisp Diacritics select the relevant script without sending the draft. The models are experimental. Read the [evaluation and limitations](https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/docs/multilingual-corpora.md) before relying on predictions.
 
+## Use the native library
+
+[CrispNLP](https://github.com/CrispStrobe/CrispNLP) builds a C++17 library
+and CLI around the standalone CrispEmbed target. It pins a runtime checkout
+with `tools/arabic_nlp` and uses the same five model hashes as this demo.
+Follow its build instructions, then run these commands from that checkout.
+
+```sh
+build/runtime/crisp-ar --language la --model inputs/la.gguf 'Marcus in horto librum legit.'
+build/crispnlp analyze la --model inputs/la.gguf --format native 'Marcus in horto librum legit.'
+```
+
+The second command requests the original CrispEmbed document. Omit
+`--format native` to see additional readings, entities and noun chunks.
+The browser uses the published WASM release and does not load native
+morphology models or CrispFolio dictionaries.
+
 ## Build from source
 
 Use the [runtime source](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v1) with Emscripten 6.0.2 activated. From its root run

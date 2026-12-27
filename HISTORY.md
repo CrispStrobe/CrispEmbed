@@ -1,3 +1,14 @@
+## CrispNLP native library and CLI — 27 December 2026
+
+The [five-language wrapper](https://github.com/CrispStrobe/CrispNLP/tree/a5d5da2)
+moved to its own repository after the
+[initial branch checkpoint](https://github.com/CrispStrobe/CrispEmbed/tree/c97c267b8d9c250cce76d7b06cc1e40c58a95723/tools/crispnlp).
+It links the [standalone runtime](https://github.com/CrispStrobe/CrispEmbed/tree/aaa07319c2e602ce5279d93cc890e6021ba1b510/tools/arabic_nlp)
+and uses the five [sentence explorer downloads](examples/wasm-nlp/models.json).
+[Training and verification](https://github.com/CrispStrobe/CrispNLP/pull/1)
+are tracked independently. The [initial check](https://github.com/CrispStrobe/CrispEmbed/actions/runs/52081276568)
+was queued at transfer. No WASM runtime, model, app pin or release changed.
+
 ## Second version of the points for rabbinic Hebrew, and Arabic on Van Dyck's Bible — 26 December 2026
 
 `rabbinic-hebrew-points` was trained again with 628,118 more words, *Sefer HaAggadah* and other
