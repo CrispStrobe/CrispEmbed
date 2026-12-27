@@ -45,3 +45,15 @@ if(BUILD_TESTING)
         target_link_libraries(crispembed-quantize PRIVATE ggml ggml-base ggml-cpu Threads::Threads)
     endif()
 endif()
+
+# Standalone browser build. Reuse the native C ABI, including its JSON serializer.
+if(EMSCRIPTEN AND NOT TARGET crispembed)
+    add_executable(crispnlp-wasm "${src}/nlp/c_api.cpp")
+    target_link_libraries(crispnlp-wasm PRIVATE crisparabic)
+    set_target_properties(crispnlp-wasm PROPERTIES OUTPUT_NAME crispnlp SUFFIX ".mjs")
+    target_link_options(crispnlp-wasm PRIVATE
+        -O1 --no-entry -fexceptions -sGROWABLE_ARRAYBUFFERS=0 -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=worker
+        -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=67108864 -sSTACK_SIZE=4194304
+        -sEXPORTED_FUNCTIONS=_crispembed_nlp_init,_crispembed_arabic_process,_crispembed_arabic_free,_malloc,_free
+        -sEXPORTED_RUNTIME_METHODS=FS,ccall,UTF8ToString)
+endif()

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CrispNLP · A multilingual sentence explorer</title>
+  <meta name="description" content="Explore parts of speech, word splits, grammatical dependencies and names in Arabic, Ancient Greek, Hebrew, Persian and Latin. Analysis stays in your browser.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="./"><img width="34" height="34" src="mark.svg" alt="">CrispNLP</a>
+  <nav aria-label="Related projects">
+    <a id="marks" href="https://crispstrobe.github.io/crisp-diacritics/arabic.html">Crisp Diacritics ↗</a>
+    <a href="../">OCR</a>
+    <a href="https://github.com/CrispStrobe/CrispEmbed/tree/feature/crisp-arabic/examples/wasm-nlp">GitHub</a>
+    <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Dark mode">☾</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Sentence explorer</h1>
+    <p>See how words fit together. Select a word to explore its role in the sentence.</p></div>
+    <div class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Runs in your browser</div>
+  </div>
+  <div id="languages" role="group" aria-label="Language"></div>
+  <noscript>Enable JavaScript and WebAssembly to run the models.</noscript>
+  <section class="paper" aria-label="Passage">
+    <div class="line"><label for="draft">Your text</label>
+      <div class="actions"><button id="example">Use example</button><button id="clear">Clear</button></div></div>
+    <textarea id="draft" rows="2" maxlength="4000" dir="rtl" lang="ar" placeholder="Type or paste a passage" spellcheck="false"></textarea>
+    <div class="line controls"><span id="status" role="status">Opening the playground…</span>
+      <button id="go" class="primary" disabled>Analyze <span aria-hidden="true">→</span></button></div>
+  </section>
+  <section class="paper" id="results" aria-labelledby="heading" hidden>
+    <div class="line"><h2 id="heading">Analysis</h2><span id="count"></span></div>
+    <div id="tokens" aria-label="Tagged words" role="group"></div>
+    <div id="inspect" aria-live="polite"></div>
+    <details><summary>All words and dependencies</summary>
+      <div class="scroll"><table><thead><tr><th>#</th><th>Word</th><th>Part of speech</th><th>Relation</th><th>Head</th><th>Segments</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </details>
+    <div class="line exports"><span id="filename"></span><a id="download" download>Download JSON ↓</a></div>
+  </section>
+  <p class="note">The first analysis in each language loads a verified model (6–13 MB). Your text stays on this device. Predictions can be wrong, especially on historical texts. <a href="https://github.com/CrispStrobe/CrispEmbed/blob/feature/crisp-arabic/docs/multilingual-corpora.md">Accuracy and sources</a></p>
+</main>
+<footer class="wrap"><span>Powered by <a href="https://github.com/CrispStrobe/CrispEmbed">CrispEmbed</a> · ggml · WebAssembly</span>
+<a href="https://huggingface.co/cstr/CrispNLP-GGUF">Models and credits</a>
+<a href="https://crispstrobe.github.io/impressum.html" lang="de">Impressum</a></footer>
+</body>
+</html>

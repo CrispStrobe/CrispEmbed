@@ -1,0 +1,81 @@
+"""Compare the playground's JSON downloads with the standalone C++ analyzer."""
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+
+from playwright.sync_api import sync_playwright
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url")
+    parser.add_argument("site", type=Path)
+    parser.add_argument("binary", type=Path)
+    args = parser.parse_args()
+    models = json.loads((args.site / "models.json").read_text())
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width": 1240, "height": 960})
+        page.on("pageerror", lambda e: print(e, flush=True))
+        page.on(
+            "console",
+            lambda m: print(m.text[:240], flush=True) if m.type == "error" else None,
+        )
+        page.goto(args.url)
+        try:
+            for lang, model in models.items():
+                page.locator(f'[data-code="{lang}"]').click()
+                for sample in (
+                    model["sample"],
+                    model["sample"] + " " + model["sample"],
+                ):
+                    if sample != model["sample"]:
+                        page.locator("#draft").fill(sample)
+                    page.locator("#results").wait_for(timeout=45000)
+                    with page.expect_download() as downloaded:
+                        page.locator("#download").click()
+                    doc = json.loads(downloaded.value.path().read_text())
+                    native = subprocess.check_output(
+                        [
+                            args.binary,
+                            "--language",
+                            lang,
+                            "--model",
+                            args.site / (model["sha256"] + ".gguf"),
+                            sample,
+                        ]
+                    )
+                    assert doc == json.loads(native), (lang, doc, native)
+                    assert page.locator(".word").count() == len(doc["tokens"])
+                    page.locator(".word").nth(1).click()
+                    assert (
+                        page.locator("#inspect bdi").first.inner_text()
+                        == doc["tokens"][1]["text"]
+                    )
+                    print(lang, len(doc["tokens"]), "tokens matched", flush=True)
+                    if lang == "ar" and sample == model["sample"]:
+                        page.screenshot(path="desktop.png", full_page=True)
+                page.locator("#clear").click()
+                assert not page.locator("#results").is_visible()
+                page.locator("#example").click()
+                page.locator("#results").wait_for()
+                page.set_viewport_size({"width": 360, "height": 800})
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth <= innerWidth"
+                )
+                if lang == "grc":
+                    page.screenshot(path="mobile.png", full_page=True)
+                page.set_viewport_size({"width": 1240, "height": 960})
+            page.locator("#theme").click()
+            page.locator("summary").click()
+            assert page.locator("tbody tr").count() == page.locator(".word").count()
+            print("PASS", flush=True)
+        finally:
+            print(page.locator("#status").inner_text(), flush=True)
+            browser.close()
+
+
+if __name__ == "__main__":
+    main()

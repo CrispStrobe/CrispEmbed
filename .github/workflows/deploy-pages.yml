@@ -21,13 +21,20 @@ on:
       - '.gitmodules'
       - 'wasm/**'
       - 'examples/wasm-ocr/**'
+      - 'examples/wasm-nlp/**'
       - 'CMakeLists.txt'
       - 'build-wasm.sh'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
+    inputs:
+      ocr_run:
+        description: "Optional successful main Pages run to reuse for an NLP-only update"
+        type: string
+        required: false
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -43,9 +50,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: ${{ inputs.ocr_run == '' && 'recursive' || 'false' }}
 
       - name: Setup emsdk
+        if: inputs.ocr_run == ''
         uses: mymindstorm/setup-emsdk@v14
         with:
           # Pin to 6.0.2 — the last emsdk that built this repo green (CI was
@@ -56,21 +64,27 @@ jobs:
           version: '6.0.2'
 
       - name: Build WASM (single-threaded)
+        if: inputs.ocr_run == ''
         run: ./build-wasm.sh --clean
 
       - name: Build WASM (multithreaded)
+        if: inputs.ocr_run == ''
         run: ./build-wasm.sh --clean --threads
 
       - name: Build WASM (multithreaded, PROXY_TO_PTHREAD — deadlock-free)
+        if: inputs.ocr_run == ''
         run: ./build-wasm.sh --clean --proxy-to-pthread
 
       - name: Build WASM (WebGPU, experimental)
+        if: inputs.ocr_run == ''
         run: ./build-wasm.sh --clean --webgpu
 
       - name: Build WASM (WebGPU compat/Asyncify, experimental)
+        if: inputs.ocr_run == ''
         run: ./build-wasm.sh --clean --webgpu-compat
 
       - name: Assemble site
+        if: inputs.ocr_run == ''
         run: |
           mkdir -p _site/threaded _site/proxy _site/webgpu _site/webgpu-compat
           cp examples/wasm-ocr/index.html _site/
@@ -89,6 +103,43 @@ jobs:
           cp build-wasm-webgpu-compat/crispembed_ocr.wasm _site/webgpu-compat/
           cp wasm/crispembed-ocr.js _site/
           ls -lhR _site/
+
+      - name: Validate the previous OCR deployment
+        if: inputs.ocr_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.ocr_run }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" | jq -e \
+            '.head_branch == "main" and .conclusion == "success" and .path == ".github/workflows/deploy-pages.yml" and .head_repository.full_name == .repository.full_name'
+
+      - name: Restore previously deployed OCR files
+        if: inputs.ocr_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.ocr_run }}
+          name: github-pages
+          path: restored
+
+      - name: Refresh the OCR home page
+        if: inputs.ocr_run != ''
+        run: |
+          mkdir -p _site
+          tar xf restored/artifact.tar -C _site
+          test -s _site/crispembed_ocr.wasm
+          cp examples/wasm-ocr/index.html _site/
+
+      - name: Stage verified CrispNLP runtime and language models
+        run: |
+          mkdir -p _site/nlp
+          cp examples/wasm-nlp/*.{html,css,js,json,svg} _site/nlp/
+          for file in crispnlp.mjs crispnlp.wasm; do
+            curl -fsSL --retry 4 "https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v1/$file" -o "_site/nlp/$file"
+          done
+          (cd _site/nlp && sha256sum -c ../../examples/wasm-nlp/runtime.sha256)
+          python examples/wasm-nlp/stage.py _site/nlp
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
