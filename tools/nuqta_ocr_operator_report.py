@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 
-from nuqta_ocr_dump import SOURCE, UPSTREAM, digest
+from nuqta_ocr_dump import SOURCE, UPSTREAM, digest, profile
 from nuqta_ocr_history_report import f32
 from nuqta_ocr_isolate import cache_rows, check_stats, raw_tensor
 from nuqta_ocr_operators import PREFIX, PROBE, VISION
@@ -64,7 +64,11 @@ def report(directory, log, raw, vision):
     source = directory / "taps.json"
     taps = json.loads(source.read_text())["tensors"]
     path = directory / "operators.gguf"
+    official = directory / "reference.json"
     if (capture["source_hashes"] != SOURCE or capture["upstream_hashes"] != UPSTREAM
+            or capture["revision"] != profile.SOURCE_REVISION or capture["upstream"] != profile.PREPROCESS_REVISION
+            or digest(official) != capture["artifacts"]["reference.json"]
+            or json.loads(official.read_text())["generated_ids"] != [capture["f32"]["ids"]]
             or manifest["version"] != 1 or manifest["layout"] != "numpy C" or manifest["dtype"] != "float32"
             or manifest["taps_sha256"] != digest(source) or manifest["sha256"] != digest(path)):
         raise ValueError("Unverified operator reference")
