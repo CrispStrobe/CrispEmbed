@@ -1,3 +1,16 @@
+## Nuqta 0.8B original capture and portable CPU comparison — 27 December 2026
+
+NUQ-08 at `4baec1eb2` adds [offline replay commands and an invoice
+control](tests/results/ocr-portfolio/nuqta/08b/invoice.md). Original BF16
+and F32 and all ten native runs produced the same 29 IDs through EOS.
+The F32 and F16 native controls passed the existing calibrated comparisons
+with four strict failures each in vision block 11. Q4_K's worst score
+cosine rose from 0.967956 to 0.979664 when 32 full-attention projections
+were stored at Q8_0. The recurrent QKV trial fell to 0.962945. No
+precision or application default changed. The probe consumes prepared RGB
+and original prompt IDs. Native tokenization, page quality and the 4B
+original remain open.
+
 ## Nuqta split GGUF native worker — 27 December 2026
 
 NUQ-08 at `5436b0d44` adds a separate C++17 reader linked to the

@@ -1,0 +1,128 @@
+{
+  "source": "SalahALHaismawi/Nuqta-Arabic-OCR-0.8B",
+  "revision": "a82bd43ace70f6bc3139a65e671541b6245a7ca6",
+  "upstream": "9274f2a9b2aa95cb99bb1e7b4d4cc0de90a277c6",
+  "source_hashes": {
+    "config.json": "6dd1045d27e5808bd0feb0f7afd9afa680c2520c5ad48e8c10553f95efaf9fe7",
+    "processor_config.json": "d89ef49ce9cd37fbf510158e13c1ef063d9286411c1ec9049932dbe0487143b1",
+    "generation_config.json": "e92258e3c39afbaa73fd53a98640c56f6d42fb091e1664697bd5396a1dcbb761",
+    "tokenizer_config.json": "dcb88c4a1dff8096b6fd919e458d987351b499f86db65d1b997ed515a90cc35c",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+    "model.safetensors.index.json": "d1beedff75456998c15ec7b3d6843b31dc74b8986747581834691ae711fe6b39",
+    "model.safetensors": "5a1b7aa447e4e972ad2d0e3c88cb856706b21d4ef0be0ca972cff0c756e1061b"
+  },
+  "upstream_hashes": {
+    "preprocess.py": "83136c8f5191367474db3e0a1ef1da30d16b9d8089c940e8fc481453d62733cb",
+    "backends.py": "1f2969e6f412243b41e33c3933a650460a1d09ac34c8bac6ce309fe4d16245e9"
+  },
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "transformers": "5.5.4",
+    "tokenizers": "0.22.2",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "gguf": "0.19.0",
+    "accelerate": "1.16.0"
+  },
+  "threads": 4,
+  "max_new_tokens": 64,
+  "stops": [
+    248044,
+    248046
+  ],
+  "enable_thinking": false,
+  "rendered_prompt": "<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>Transcribe the Arabic text in this image exactly as written. Include only the diacritics (tashkeel) that are visible in the image.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "image_sha256": "f5d8dd4bcc0dadd12f2eed2849789ff8a105ecacf054518ecea0386049a0d6c0",
+  "rgb_sha256": "f23b2153423d87237640622de4961070f3b0838898b1f25df73865305920b72e",
+  "size": [
+    883,
+    92
+  ],
+  "prompt_tokens": 130,
+  "grid": [
+    [
+      1,
+      6,
+      56
+    ]
+  ],
+  "npz_stages": 2167,
+  "cached_vs_full_prefix_max_abs": 2.002716064453125e-05,
+  "bf16": {
+    "ids": [
+      182565,
+      149312,
+      171319,
+      220,
+      149,
+      98,
+      149,
+      100,
+      149,
+      101,
+      149,
+      102,
+      196393,
+      220,
+      149,
+      94,
+      149,
+      97,
+      183389,
+      220,
+      149,
+      95,
+      149,
+      254,
+      149,
+      95,
+      149,
+      98,
+      248046
+    ],
+    "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+  },
+  "f32": {
+    "ids": [
+      182565,
+      149312,
+      171319,
+      220,
+      149,
+      98,
+      149,
+      100,
+      149,
+      101,
+      149,
+      102,
+      196393,
+      220,
+      149,
+      94,
+      149,
+      97,
+      183389,
+      220,
+      149,
+      95,
+      149,
+      254,
+      149,
+      95,
+      149,
+      98,
+      248046
+    ],
+    "text": "فاتورة رقم ٥٧٨٩ بتاريخ ١٤ مارس ٢٠٢٥"
+  },
+  "artifacts": {
+    "bf16.npz": "053b656327ce9ce836043455fac708c3e7ec1cdfc470959e2b9041897e83d296",
+    "official-delta.gguf": "de0d2a6d5903ce04721e657e38e27141786abc2b841d06d0c2591685d452b2a2",
+    "prepared.png": "4063a8040218c9f445c9948c81711a152cf28bace67fe8c044d8960bd0415985",
+    "reference.json": "58a0558f4c50f4a8ab19737d238b9c0812f2cb257e7ad62bb9b2b0f67e3f7919",
+    "reference.npz": "d4a50c24cea77050676a309a46efe76a10fd7bda7691810ed4afbca270f74777"
+  }
+}

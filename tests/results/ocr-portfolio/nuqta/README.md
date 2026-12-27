@@ -3,19 +3,19 @@
 The [0.8B](08b/native-cpu.json) and [4B](4b/native-cpu.json) checks compare a
 standalone worker with the same llama.cpp GGUF backend through llama-server.
 The [page comparison](document-cpu.json) measures recognition on a small
-development sample. Neither comparison measures precision loss against
-the original model. No CrispEmbed intermediate or mixed-precision pass
-is claimed. Keep both choices experimental and opt-in.
+development sample. The [0.8B original comparison](08b/invoice.md)
+tests the isolated CrispEmbed graph with original prompt IDs on one crop.
+Both sizes remain experimental and opt-in.
 
 | Evidence | Status |
 |---|---|
 | GGUF pairing, two synthetic controls | Verified for both sizes |
 | Matched prepared pixels, short page diagnostic | Default server and worker disagree on row 150 for both sizes. Removing the server checkpoint split reproduced both worker outputs. |
-| Original checkpoint intermediates and scores | Missing |
-| Portable native F32/F16 parity and quantized comparison | Missing |
-| Higher-precision tensor selection and held-out page quality | Unmeasured |
+| Original checkpoint intermediates and scores | 0.8B invoice verified. Independent pages and 4B pending. |
+| Portable native F32/F16 parity and quantized comparison | 0.8B invoice passed calibrated CPU checks with four strict failures per control. Q8 and Q4 repeated through EOS. |
+| Higher-precision tensor selection and held-out page quality | Six 0.8B single-group trials. Full-attention Q8 is a candidate for further tests. No recipe or held-out decision. |
 
-## Capture the original computation
+## Extending the original capture
 
 Follow the [OCR protocol](../../../../docs/ocr-agent-protocol.md). Freeze
 each original model and processor revision, weights, tokenizer, exact
