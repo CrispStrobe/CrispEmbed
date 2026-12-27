@@ -1,6 +1,13 @@
 #pragma once
 #include "arabic.h"
 namespace crisparabic {
+struct PosSpan {
+    size_t start, end; // original UTF-8 bytes
+    std::string pos;
+};
+// A restored letter cannot be assigned a byte range in the original text.
+bool literal_split(const Token & token, const std::vector<std::string> & parts);
+
 struct Scores {
     std::vector<float> hidden, labels, arcs, pos_logits;
     std::vector<std::string> pos_tags;
@@ -12,6 +19,7 @@ class Context {
 
 public:
     explicit Context(const std::string & path, const std::string & language = "ar");
+    std::vector<PosSpan> component_spans(const Doc & doc, Sentence sentence) const;
     Scores predict(const Doc & doc, Sentence sentence, int threads) const;
     void decode(Doc & doc, Sentence sentence, const Scores & scores, bool entities) const;
     // Keep the original decisions available for paired decoder evaluation.

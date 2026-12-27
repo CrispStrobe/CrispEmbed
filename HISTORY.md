@@ -1,3 +1,7 @@
+## Cross-corpus POS and literal clitic spans — 27 December 2026
+
+Added [eight evaluation-only tests](docs/validation/nlp/transfer/README.md) across the five languages. The C++ evaluator can emit separate POS tags for components that exactly cover a word’s original bytes with `--component-spans`. The default document format and GGUF downloads stay unchanged.
+
 ## CrispNLP training and Hebrew sources — 27 December 2026
 
 Added a [Project Ben-Yehuda extractor](docs/validation/nlp/hebrew-classics.md) for the public-domain editions in CrispFolio. The [training runs](docs/validation/nlp/replay/README.md) include repeated Hebrew comparisons, a new Arabic splitter and a check for changes to the component that carries a word’s tag. Runtime behavior and default downloads stay unchanged.

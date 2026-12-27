@@ -173,3 +173,7 @@ After collecting the results into `docs/validation/nlp/`, run
 thresholds and test denominators before regenerating the table.
 
 See [experimental sentence taggers](V3.md) for v3 training, native evaluation and precision checks.
+
+## Cross-corpus evaluation
+
+The [additional UD manifest](transfer_sources.json) contains only test files. It lists exact revisions, upstream credits, licences and Git blob identifiers. The training reader cannot select these sources. The [transfer report](../../docs/validation/nlp/transfer/README.md) includes the evaluation commands, coverage limits, overlap screening, native clitic spans and paired Greek experiments.

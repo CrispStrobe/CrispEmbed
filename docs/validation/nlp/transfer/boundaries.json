@@ -1,0 +1,153 @@
+{
+  "ar_pud": {
+    "sentences": 1000,
+    "spans": {
+      "gold": 20747,
+      "predicted": 18222,
+      "correct": 12125,
+      "boundaries": 15763,
+      "ignored": 0,
+      "boundary_f1": 0.8090020272524314,
+      "joint_f1": 0.6222895121763453
+    },
+    "component-spans": {
+      "gold": 20747,
+      "predicted": 20210,
+      "correct": 15209,
+      "boundaries": 19125,
+      "ignored": 0,
+      "boundary_f1": 0.9339062919647435,
+      "joint_f1": 0.7426813487315965
+    },
+    "model": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+    "test": {
+      "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+    }
+  },
+  "padt": {
+    "sentences": 680,
+    "spans": {
+      "gold": 23537,
+      "predicted": 23543,
+      "correct": 22303,
+      "boundaries": 23534,
+      "ignored": 664,
+      "boundary_f1": 0.9997451146983857,
+      "joint_f1": 0.9474511469838572
+    },
+    "component-spans": {
+      "gold": 23537,
+      "predicted": 26288,
+      "correct": 19881,
+      "boundaries": 20885,
+      "ignored": 1249,
+      "boundary_f1": 0.8383341695935775,
+      "joint_f1": 0.7980331159056698
+    },
+    "model": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+    "test": {
+      "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+    }
+  },
+  "he_htb": {
+    "sentences": 491,
+    "spans": {
+      "gold": 8494,
+      "predicted": 8675,
+      "correct": 6863,
+      "boundaries": 8388,
+      "ignored": 353,
+      "boundary_f1": 0.9771099073912284,
+      "joint_f1": 0.799464150503815
+    },
+    "component-spans": {
+      "gold": 8494,
+      "predicted": 11132,
+      "correct": 4989,
+      "boundaries": 6048,
+      "ignored": 708,
+      "boundary_f1": 0.6163252827881381,
+      "joint_f1": 0.508407214918985
+    },
+    "model": "9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a",
+    "test": {
+      "he_htb-ud-test.conllu": "git-blob:3d47c31db34d8bb02f31ad68c3f30d5b560a582a"
+    }
+  },
+  "iahlt-knesset": {
+    "sentences": 131,
+    "spans": {
+      "gold": 1848,
+      "predicted": 1867,
+      "correct": 1687,
+      "boundaries": 1838,
+      "ignored": 104,
+      "boundary_f1": 0.9895020188425303,
+      "joint_f1": 0.9082099596231494
+    },
+    "component-spans": {
+      "gold": 1848,
+      "predicted": 2351,
+      "correct": 1270,
+      "boundaries": 1373,
+      "ignored": 211,
+      "boundary_f1": 0.653965229816623,
+      "joint_f1": 0.6049059299833294
+    },
+    "model": "9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a",
+    "test": {
+      "he_iahltknesset-ne-ud-test.conllu": "cf8fec44597070e54d41c5c00b5fb4eb0778d1eaee9ba7f97c06d2cfec11577d",
+      "he_iahltknesset-ne-ud-test.biose": "d68cab90e1f3ecd0b602f1badadb32689df89ba07bd0f56848cd7b84dbbfe0c0"
+    }
+  },
+  "fa_seraji": {
+    "sentences": 600,
+    "spans": {
+      "gold": 15907,
+      "predicted": 15907,
+      "correct": 13511,
+      "boundaries": 15907,
+      "ignored": 18,
+      "boundary_f1": 1.0,
+      "joint_f1": 0.849374489218583
+    },
+    "component-spans": {
+      "gold": 15907,
+      "predicted": 15962,
+      "correct": 13463,
+      "boundaries": 15852,
+      "ignored": 26,
+      "boundary_f1": 0.9948225548338511,
+      "joint_f1": 0.8448962942043993
+    },
+    "model": "b0cdc57464ef69c17ee785f33f1dbd54d79764243121352f9e8f2f2033afaec4",
+    "test": {
+      "fa_seraji-ud-test.conllu": "git-blob:1d37ee46e152acecf6fd95d55791eb3a17f22412"
+    }
+  },
+  "perdt": {
+    "sentences": 1455,
+    "spans": {
+      "gold": 23797,
+      "predicted": 23817,
+      "correct": 22150,
+      "boundaries": 23781,
+      "ignored": 32,
+      "boundary_f1": 0.998907884235729,
+      "joint_f1": 0.930398622253959
+    },
+    "component-spans": {
+      "gold": 23797,
+      "predicted": 24027,
+      "correct": 21954,
+      "boundaries": 23577,
+      "ignored": 43,
+      "boundary_f1": 0.9859902977584476,
+      "joint_f1": 0.9181164268986283
+    },
+    "model": "b0cdc57464ef69c17ee785f33f1dbd54d79764243121352f9e8f2f2033afaec4",
+    "test": {
+      "fa_perdt-ud-test.conllu": "git-blob:7a9d95f7cf61b96a33811060642e84be5d414605"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Arabic, Latin, Ancient Greek, Hebrew and Persian in CrispEmbed
 
+The [cross-corpus evaluation](validation/nlp/transfer/README.md) measures the five released taggers on eight additional test sets. Latin reaches 96.07% on ITTB, 85.25% on Dante and 79.16% on charters. The report also compares Greek training at equal update counts and Arabic clitic boundaries.
+
 The [sentence tagger audit](validation/nlp/context/README.md) separates punctuation, raw-text alignment and the gap to 95%. [Crisp Tashkeel](validation/nlp/vowels/README.md) is a separate Arabic vowel model.
 
 The [Project Ben-Yehuda training guide](validation/nlp/hebrew-classics.md) explains how to select public-domain Hebrew texts from CrispFolio and exclude reserved material. The [controlled comparisons](validation/nlp/replay/README.md) measure Hebrew books, Arabic clitic splitting and Persian POS updates against the released models.
