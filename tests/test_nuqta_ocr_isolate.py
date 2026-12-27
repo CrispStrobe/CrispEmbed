@@ -1,4 +1,6 @@
 """Small diagnostic fixtures. No checkpoint, PyTorch or network required."""
+import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -10,11 +12,35 @@ except ImportError:
     np = None
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from nuqta_ocr_compare_cpu import compare, KEYS
 from nuqta_ocr_isolate import cache_rows, check_stats, raw_tensor
 
 
 @unittest.skipIf(np is None, "NumPy required for raw tensor checks")
 class IsolationChecks(unittest.TestCase):
+    def test_cross_cpu_requires_matched_inputs_and_taps(self):
+        anchor = Path(__file__).parent / "results/ocr-portfolio/nuqta/08b/invoice-capture.json"
+        with tempfile.TemporaryDirectory() as work:
+            paths = [Path(work) / label / "cpu.npz" for label in ("one", "two")]
+            for index, path in enumerate(paths):
+                path.parent.mkdir()
+                (path.parent / "capture.json").write_bytes(anchor.read_bytes())
+                values = np.array([[1.], [index]], dtype="<f4")
+                np.savez(path, **{key: values for key in KEYS})
+                spec = dict(shape=[2, 1], dtype="float32", sha256=hashlib.sha256(values.tobytes()).hexdigest())
+                manifest = dict(version=1, layout="numpy C", tensors={key: spec for key in KEYS})
+                (path.parent / "taps.json").write_text(json.dumps(manifest))
+            result = compare(*paths)
+            self.assertEqual(result["differences"][KEYS[-1]], dict(row=1, max_abs=1.0))
+            paths[1].write_bytes(paths[0].read_bytes())
+            with self.assertRaisesRegex(ValueError, "Unverified tap"):
+                compare(*paths)
+            changed = json.loads(anchor.read_text())
+            changed["threads"] += 1
+            (paths[1].parent / "capture.json").write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "Different control: threads"):
+                compare(*paths)
+
     def test_signed_rows_and_energy(self):
         ref = np.array([[[[100., 0.], [0., 0.]], [[0., 1.], [0., 0.]]]], dtype="<f4")
         native = ref.copy()
