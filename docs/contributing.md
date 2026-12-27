@@ -731,10 +731,11 @@ node tests/test_wasm_ocr_live.js
 
 The account shares a small runner pool with other repositories, so CI runs only
 what a change needs. Nothing is deleted: every check still exists and runs when
-its inputs change, on every `main` push with compiled changes, on
+its inputs change, once a day on `main`, on
 `workflow_dispatch`, and in `release.yml` on tags.
 
-**Triggers.** `push` fires only for `main` (and tags where a workflow releases);
+**Triggers.** `push` fires only for `main` (and tags where a workflow releases), and not for
+the five ordinary builds below, which check `main` once a day;
 PRs are covered by `pull_request`, so a PR update no longer runs the same
 workflow twice. `workflow_dispatch` is kept everywhere. Path-filtered
 contract workflows (`controls`, `ocr-quality`, `qwen35-decoded-audit`,
@@ -761,8 +762,7 @@ the [selector](ci-selection.md) (`tools/ci_selection.py`):
 | Inpaint Python/native, WASM wrappers, Rust crates | their own lanes only (unchanged) |
 | `ggml`, `.gitmodules`, `VERSION`, licenses, `src/crispembed.h` (public C header), compiler cache, unknown paths | everything: 3 desktops, sibling-crispasr, Android x3, iOS, Flutter bundle, both WASM, Rust, inpaint |
 | PR labelled `ci:full` | everything |
-| Push to `main` with any compiled change | everything (merged-source proof before a tag) |
-| Push to `main` with docs/evidence/tooling only | nothing beyond the PR rules above |
+| `main`, once a day | everything (merged-source proof before a tag) |
 | `workflow_dispatch` | everything in the dispatched workflow |
 
 **Want the full matrix on a PR?** Add the `ci:full` label. The five ordinary
@@ -772,8 +772,8 @@ mobile, WASM or packaging work the baseline does not build, and before a
 release-relevant merge. Other labels never start or cancel a run. Dispatching a
 workflow on the branch (`gh workflow run build.yml --ref <branch>`) still works
 too. Preview routing locally with
-`python3 tools/ci_selection.py classify <paths...>` (add `--event push` for
-what the merge to `main` will run).
+`python3 tools/ci_selection.py classify <paths...>`. `main` runs every lane once a day,
+not after each merge.
 
 **Model and contract workflows on PRs.** Path-filtered model, contract and
 evidence workflows (`controls`, `qwen35-decoded-audit`, `lfm2-arithmetic`,

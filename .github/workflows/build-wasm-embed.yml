@@ -3,73 +3,15 @@ name: Build WASM (text embeddings)
 # Builds the CrispEmbed text-embedding WASM module and uploads as artifact.
 # Triggered on changes to the WASM-relevant sources.
 
-# Push and PR use the same dependency map (tools/ci_selection.py). Pure
+# A PR runs what the dependency map selects (tools/ci_selection.py), main everything once a day. Pure
 # docs/evidence changes start no run (the paths filter below; main has no
 # required checks). Every other change runs the cheap selector, the jobs it
 # selects, and an always-run result check that rejects unexpected skips.
 on:
-  push:
-    branches: [main]
-    # Documentation, evidence and Python tests of no lane start no run. Everything
-    # else reaches the selector job, which routes it (tools/ci_selection.py);
-    # tests/test_ci_selection.py proves every file excluded here selects no
-    # lane. Identical in all five ordinary workflows, for push and PR.
-    paths:
-      - '**'
-      - '!**.md'
-      - '!docs/**'
-      - '!tests/results/**'
-      - '!handover-prompts/**'
-      - '!hf_readmes/**'
-      - '!.github/workflows/**'
-      - '!tools/ci-heavy/**'
-      - '!tools/kaggle/**'
-      - '!tools/colab/**'
-      - '!models/**'
-      - '!tests/*.py'
-      - '!tools/diacritics/**.py'
-      - '!tools/arabic_morph/**.py'
-      - 'tests/*inpaint*.py'
-      - 'tests/*migan*.py'
-      - 'tests/*marker*.py'
-      - 'tests/test_ultrabert_*.py'
-      - 'tests/test_ci_selection.py'
-      - 'tests/test_diacritizer_clients.py'
-      - 'tests/test_doc_split.py'
-      - 'tests/test_flutter_pod_resources.py'
-      - 'tests/test_teleocr_loader.py'
-      - 'tests/test_unlimited_ocr_license.py'
-      - 'tests/test_vendored_kaggle_harness.py'
-      - 'docs/*inpaint*'
-      - 'docs/migan*'
-      - 'docs/teleocr-publication-v1.json'
-      - 'tests/results/migan/**'
-      - 'tests/results/ultrabert/**'
-      - 'tools/ci-heavy/*ultrabert*'
-      - 'tools/ci-heavy/migan_native.py'
-      - 'tools/ci-heavy/inpaint_gguf_publish.py'
-      - 'tools/kaggle/*/kaggle_harness.py'
-      - 'models/convert-migan-to-gguf.py'
-      - 'models/convert-latent-inpaint-to-gguf.py'
-      - 'models/convert-ultrabert-to-gguf.py'
-      - 'models/licenses/apache-2.0/LICENSE'
-      - 'tests/results/**.c'
-      - 'tests/results/**.cc'
-      - 'tests/results/**.cpp'
-      - 'tests/results/**.h'
-      - 'tests/results/**.hpp'
-      - 'tools/**.c'
-      - 'tools/**.cc'
-      - 'tools/**.cpp'
-      - 'tools/**.h'
-      - 'tools/**.hpp'
-      - '.github/workflows/build.yml'
-      - '.github/workflows/build-wasm.yml'
-      - '.github/workflows/build-wasm-embed.yml'
-      - '.github/workflows/rust-crates.yml'
-      - '.github/workflows/inpaint-cli.yml'
-      # Re-included contract globs must not re-enable Markdown-only runs.
-      - '!**.md'
+  # Once a day instead of after each merge: machines are shared by all repositories of
+  # the account, and a merge has been checked as a pull request. Every lane runs.
+  schedule:
+    - cron: '25 2 * * *'
   pull_request:
     # labeled: adding the ci:full label reruns this with every lane selected.
     types: [opened, synchronize, reopened, ready_for_review, labeled]
@@ -77,7 +19,7 @@ on:
     # Documentation, evidence and Python tests of no lane start no run. Everything
     # else reaches the selector job, which routes it (tools/ci_selection.py);
     # tests/test_ci_selection.py proves every file excluded here selects no
-    # lane. Identical in all five ordinary workflows, for push and PR.
+    # lane. Identical in all five ordinary workflows.
     paths:
       - '**'
       - '!**.md'

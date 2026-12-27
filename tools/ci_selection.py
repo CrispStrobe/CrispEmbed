@@ -5,8 +5,8 @@ Keep the dependency map small: only explicitly isolated changes skip lanes.
 Unknown inputs or incomplete git history select every lane. This is not used by
 the source-pinned model/evidence/publication workflows.
 
-Pull requests get a lean tier (see PR_BASELINE and pr_tier_lanes); a push to
-main keeps the complete fallback, and a PR labelled `ci:full` runs every lane.
+Pull requests get a lean tier (see PR_BASELINE and pr_tier_lanes); the daily
+run of main and a PR labelled `ci:full` run every lane.
 """
 
 from __future__ import annotations
@@ -416,8 +416,8 @@ def pr_cmake_diff(event: dict, repo: Path) -> str:
 
 
 def select_event(event_name: str, event: dict, repo: Path = ROOT) -> dict:
-    if event_name in ("workflow_dispatch", "merge_group"):
-        return selection([], force_full="manual or merge-queue validation requests full CI")
+    if event_name in ("workflow_dispatch", "merge_group", "schedule"):
+        return selection([], force_full="manual, daily or merge-queue validation requests full CI")
     try:
         if event_name == "pull_request" and FULL_LABEL in pr_labels(event):
             return selection([], force_full=f"pull request labelled {FULL_LABEL}; full CI requested")
