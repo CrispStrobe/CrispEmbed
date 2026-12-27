@@ -1,3 +1,11 @@
+## Third version of the points for rabbinic Hebrew — 27 December 2026
+
+`rabbinic-hebrew-points` was trained again with 382,774 more words: editions of Metsudah Publications (CC BY at
+Sefaria), and prose from Project Ben-Yehuda (DIA-06). It has 80.8 % of the words of Rashi right (79.6 before), 78.4 % of
+the Jerusalem Talmud (77.6), 81.7 % of the Mishnah (81.4) and 72.0 % of the Bible (70.9)
+([measurements](docs/diacritics.md#measurements)). In CrispFolio it is worse on three of 72 samples, by 0.1 points.
+It is published under the same name, was read back with the right hash, and is in the registry with its commit.
+
 ## Second version of the points for rabbinic Hebrew, and Arabic on Van Dyck's Bible — 26 December 2026
 
 `rabbinic-hebrew-points` was trained again with 628,118 more words, *Sefer HaAggadah* and other

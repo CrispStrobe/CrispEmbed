@@ -218,7 +218,7 @@ The limit comes from the dev panels, where 0.8 loses at most 0.1 points on Rashi
 8.4 on the Talmud. The rules contain the Bible, so it is no test here.
 [Receipt](../tests/results/diacritics/rabbinic-hebrew-model-20261226.json).
 
-**And on legends** (second version, published under the same name). The same training with
+**And on legends** (second version). The same training with
 628,118 more words: *Sefer HaAggadah* by Bialik and Ravnitzky, and legends and history retold by
 Levner, Yavetz, Ben-Zion, Meyuhas and Rabinovitz, all from Project Ben-Yehuda (CC0) and by authors
 who died by 1945. Runs that share five words in a row with a text for tuning or test are left out.
@@ -244,7 +244,7 @@ after Sefer HaChinukh as well:
 The rules hardly help beside it any more, and not on the Talmud.
 [Receipt](../tests/results/diacritics/rabbinic-hebrew-model-v2-20261226.json).
 
-**And on Metsudah's editions and more prose** (third version, not published yet). Four more epochs
+**And on Metsudah's editions and more prose** (third version, published under the same name). Four more epochs
 from the second version, with 382,774 more words (`panels.py --only later`): 199,171 from
 editions of Metsudah Publications, which Sefaria lists under CC BY (*Kav HaYashar*, Rashi on eight
 books of the Prophets and Writings, five prayer books), and 183,603 of prose, fables and reference
