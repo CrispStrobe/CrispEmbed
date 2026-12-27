@@ -5,15 +5,17 @@ standalone worker with the same llama.cpp GGUF backend through llama-server.
 The [page comparison](document-cpu.json) measures recognition on a small
 development sample. The [0.8B original comparison](08b/invoice.md)
 tests the isolated CrispEmbed graph with original prompt IDs on one crop.
+The [PNG and tokenizer comparison](08b/panel.md) extends that graph to
+four crops with independently generated prompt IDs and decoded output.
 Both sizes remain experimental and opt-in.
 
 | Evidence | Status |
 |---|---|
 | GGUF pairing, two synthetic controls | Verified for both sizes |
 | Matched prepared pixels, short page diagnostic | Default server and worker disagree on row 150 for both sizes. Removing the server checkpoint split reproduced both worker outputs. |
-| Original checkpoint intermediates and scores | 0.8B invoice verified. Independent pages and 4B pending. |
-| Portable native F32/F16 parity and quantized comparison | 0.8B invoice passed calibrated CPU checks with four strict failures per control. Q8 and Q4 repeated through EOS. |
-| Higher-precision tensor selection and held-out page quality | Six 0.8B single-group trials. Full-attention Q8 is a candidate for further tests. No recipe or held-out decision. |
+| Original checkpoint intermediates and scores | Four 0.8B crops verified. Independent pages and 4B pending. |
+| Portable native F32/F16 parity and quantized comparison | 0.8B IDs matched on all four crops. Two exceeded calibrated vision tolerances. |
+| Higher-precision tensor selection and held-out page quality | Q8 attention improved score minima on three additional crops. No text gain or accepted recipe. |
 
 ## Extending the original capture
 

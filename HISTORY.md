@@ -1,3 +1,14 @@
+## Nuqta 0.8B native PNG and tokenizer controls — 27 December 2026
+
+NUQ-08 at `1996b3aaa` adds [file-to-text controls](tests/results/ocr-portfolio/nuqta/08b/panel.md)
+with a pinned native tokenizer. All 20 comparisons matched the original
+through EOS. Four independent reads matched the diagnostic. Both paths
+confused ث and ت on one crop. Q8 attention raised the minimum score
+cosine across three additional crops from 0.964323 to 0.970044 for
+28 MiB more. Some recurrent cache rows had negative cosine. F32 vision
+exceeded calibration on two crops. Cascade normalization resolved one
+and left three failures on the other. The probe remains isolated.
+
 ## Nuqta 0.8B original capture and portable CPU comparison — 27 December 2026
 
 NUQ-08 at `4baec1eb2` adds [offline replay commands and an invoice
