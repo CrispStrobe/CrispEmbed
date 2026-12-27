@@ -23,3 +23,9 @@ The [overlap check](overlap.json) removed 31 short sentences and 13 with a norma
 These benchmarks have been reused. Intervals describe sentence sampling within a benchmark. They do not measure variation between training runs. Both languages remain below 95%. PADT does not validate readings of Quran, hadith, theology or philosophy. Syntax and entity heads are unchanged. Only the POS task was evaluated here.
 
 The weights are MIT licensed. Retain the [original credits](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35) and [additional Arabic source credits](https://huggingface.co/cstr/CrispNLP-GGUF/blob/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/ar.sources.json). No new corpus was added for this comparison.
+
+## Projected surface targets
+
+The [next experiment](surface.json) used only labels projected through the inference splitter, dropout 0.22 and label smoothing 0.025. Run `python tools/nlp/projected_pos.py` in the continuation workspace. Use the resulting `ar.projected.pt` as the compact checkpoint in the same export and scoring steps, with the published continued Q8 file as the comparison. The script checks training and splitter digests and keeps epoch zero eligible.
+
+Epoch four gained 62 development decisions. Q8 with the arc projection in F16 matched 79 of 79 panel tokens. PADT rose to 22,313 of 23,537 (94.80%). Raw span and POS F1 reached 94.79%. The trial fixed 86 predictions and broke 83. The paired change of +0.013 points [−0.098, +0.122] does not justify replacing the published default.
