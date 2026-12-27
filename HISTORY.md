@@ -1,3 +1,18 @@
+## Nuqta 4B original and 0.8B operator comparisons — 27 December 2026
+
+NUQ-08 at `c5da8d9bb` checked the [4B printed line](tests/results/ocr-portfolio/nuqta/4b/printed.md).
+Both original precisions read it exactly. All 24 native grouped recurrent
+layers passed with original and native prefill caches on original projection
+outputs. The test stops before end-to-end native generation.
+
+The [0.8B operator trials](tests/results/ocr-portfolio/nuqta/08b/operators.md)
+at `2272e14c0` found lower vision block 0 error with precise attention on
+all three inputs. Q8 and F16 for layer 1 recurrent QKV removed negative
+rows in isolation. Across 51 continuation steps the full graph retained
+1,120 and 1,122 such rows, down from 1,353. Both reduced the minimum
+score cosine on two crops. All nine runs preserved the original text
+including a substitution. No precision default or registration changed.
+
 ## Nuqta 0.8B recurrent histories and patch arithmetic — 27 December 2026
 
 NUQ-08 at `047070f22` compares [three cache layers through EOS](tests/results/ocr-portfolio/nuqta/08b/history.md).

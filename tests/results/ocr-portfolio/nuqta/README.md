@@ -11,16 +11,20 @@ The [vision replay and cache measurements](08b/isolation.md) repeat
 the F32 checks on a second CPU and test a single recurrent matrix.
 The [float64 projection control](08b/patch.md) isolates the first
 vision difference. The [recurrent history trial](08b/history.md)
-tracks three layers through EOS and adds a two-line crop.
+tracks three layers through EOS and adds a two-line crop. The
+[operator comparison](08b/operators.md) separates local vision and
+recurrent errors from those propagated through the graph. The
+[4B original comparison](4b/printed.md) covers the original model and
+a native grouped recurrent core on the printed crop.
 Both sizes remain experimental and opt-in.
 
 | Evidence | Status |
 |---|---|
 | GGUF pairing, two synthetic controls | Verified for both sizes |
 | Matched prepared pixels, short page diagnostic | Default server and worker disagree on row 150 for both sizes. Removing the server checkpoint split reproduced both worker outputs. |
-| Original checkpoint intermediates and scores | Five 0.8B crops verified. Independent pages and 4B pending. |
-| Portable native F32/F16 parity and quantized comparison | 0.8B F32 and two mixed variants matched original IDs on five crops. Calibrated vision failures varied by CPU and crop. |
-| Higher-precision tensor selection and held-out page quality | Q8 attention improved score minima on three additional crops. F16 on one recurrent matrix reduced layer 0 negative rows from 1,084 to 28 over 139 continuation steps. No text gain or accepted recipe. |
+| Original checkpoint intermediates and scores | Five 0.8B crops and one 4B printed line verified. Independent pages pending. |
+| Portable native F32/F16 parity and quantized comparison | 0.8B F32 and two mixed variants matched original IDs on five crops. Calibrated vision failures varied by CPU and crop. The isolated 4B recurrent core passed both cache tests. Full native 4B generation is unverified. |
+| Higher-precision tensor selection and held-out page quality | Q8 attention improved score minima on three additional crops. F16 on one recurrent matrix reduced layer 0 negative rows from 1,084 to 28 over 139 continuation steps. Q8 and F16 on layer 1 eliminated negative rows in isolation but left them at every step in the complete graph. No text gain or accepted recipe. |
 
 ## Extending the original capture
 
