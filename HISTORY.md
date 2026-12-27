@@ -1,3 +1,39 @@
+## Nuqta 0.8B split GGUF reference — 27 December 2026
+
+NUQ-08 at `c032996306`. The [smoke receipt](tests/results/ocr-portfolio/nuqta/08b/gguf-smoke.json)
+records the [model and projector](https://huggingface.co/SalahALHaismawi/Nuqta-Arabic-OCR-0.8B-GGUF/tree/65f1372ac46f891145b453606af0659fd87e5913),
+source and input hashes. The native profile validates metadata, the non-periodic
+attention map and principal tensor shapes. The 27th block is NextN. Exclude it
+from the 26 decoder layers. Swapping the pair, changing the projector width,
+or replacing the layer map with a periodic, truncated or scalar value failed
+as expected. C++17 used the pinned ggml headers and llama.cpp b13729's
+libggml-base for this standalone check.
+
+The [reference runner](tools/nuqta_ocr_reference.py) uses the upstream model
+through a local llama-server socket. Nine sizing cases matched
+[upstream preprocessing](https://github.com/SalahAlHaismawi/nuqta-ocr/blob/9274f2a9b2aa95cb99bb1e7b4d4cc0de90a277c6/src/nuqta/preprocess.py).
+The image token minimum is explicitly 1 to avoid forcing small crops to the
+projector's 1,048,576 pixel minimum. The initial mtmd CLI control returned
+invalid UTF-8 despite exit 0. Its context and image limits differed. Keep
+that negative result until a matched replay isolates the cause.
+
+The CrispSorter synthetic Arabic probe preserved all numeric fields with
+llama-server. One line matched exactly. The three-line example, rendered by
+both PDFium and Poppler, lost its line breaks and had one substitution after
+whitespace folding. These are reference results only. Native decoding,
+original BF16 parity, general accuracy and release readiness remain unverified.
+
+Run the standalone checks from the repository root using a trusted local
+pair, Pillow, Python 3.11+ and the b13729 Linux release.
+
+```sh
+python3 tests/test_nuqta_ocr_reference.py
+python3 tools/nuqta_ocr_reference.py page.png --models "$MODELS" --server "$LLAMA/llama-server"
+c++ -std=c++17 -Iggml/include -Isrc tests/test_nuqta_ocr_profile.cpp \
+  -L"$LLAMA" -Wl,-rpath,"$LLAMA" -lggml-base -o check-nuqta
+./check-nuqta "$MODELS/nuqta-ocr-0.8b-Q4_K_M.gguf" "$MODELS/nuqta-ocr-0.8b-mmproj-f16.gguf"
+```
+
 ## Second version of the points for rabbinic Hebrew, and Arabic on Van Dyck's Bible — 26 December 2026
 
 `rabbinic-hebrew-points` was trained again with 628,118 more words, *Sefer HaAggadah* and other

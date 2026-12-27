@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-27",
+  "scope": "Synthetic smoke on CPU, two distinct inputs. The page has two renderings. No native decoder parity or quality qualification.",
+  "crispembed_source": "c032996306c017e6a9b2036714b61b9b804ac5cd",
+  "llama_cpp": "b13729-a7309679f",
+  "llama_cpp_archive_sha256": "13beb4f4e63e957da0488131eaf19358097f2870ecb690e42eac845575c65d9e",
+  "ggml_headers": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "ggml_library": "llama.cpp b13729 libggml-base.so.1.3.0",
+  "prompt_sha256": "4366dfad284c508bf89041234ee2200da7ce91290c6ff7568bd198a5edbc62b0",
+  "models": {
+    "nuqta-ocr-0.8b-Q4_K_M.gguf": "e68f6da1531330fa499e30f4b8d240936299ee6e1e2865dd01aa8ec482960f07",
+    "nuqta-ocr-0.8b-mmproj-f16.gguf": "ca24aaf3a572147676411ba661f754eeadb66aa1daf8d133dc001e556370ed41"
+  },
+  "reference": {
+    "threads": 1,
+    "ctx": 8192,
+    "max_tokens": 4096,
+    "image_min_tokens": 1,
+    "image_max_tokens": 4096,
+    "temperature": 0,
+    "repeat_penalty": 1,
+    "thinking": false
+  },
+  "failed_probe": {
+    "backend": "llama-mtmd-cli b13729",
+    "input": "sample.png",
+    "ctx": 4096,
+    "image_min_tokens": "model default",
+    "image_max_tokens": 2400,
+    "max_tokens": 150,
+    "exit_code": 0,
+    "stdout_sha256": "61437132c14c3b2829dea450b64cddb51f7b59ffd9b7b6769e036fc71c491049",
+    "failure": "invalid UTF-8 output. Different invocation and sizing from the server run, cause unresolved."
+  },
+  "runs": [
+    {
+      "input": "sample.png",
+      "source_sha256": "2d2833b8c9b4b36c48315621577094884a4d5bee1477e0f1356b0cc7b9c2029c",
+      "reference_sha256": "bb25155218c0016f4016f5a426d89c6af110966e3c6ba8c00326e7b9ccffc7c0",
+      "rgb_sha256": "0b52b0d81b75928b2ccb11e54c6ed23dbf2f95cc372228d35eff7cf7c215887b",
+      "size": [
+        837,
+        392
+      ],
+      "engine": "nuqta-08b",
+      "backend": "b13729-a7309679f",
+      "revision": "65f1372ac46f891145b453606af0659fd87e5913",
+      "prediction_sha256": "512ee9ade043baaf3570001e39a12d86909bba76db7f14c757dc41fa75ba2d8b",
+      "raw_record_sha256": "d19b4f19b7859d4cca7fffc0628aabc95ec71835b8f0e8fc3a5849c2c6529628",
+      "cold_seconds": 33.063,
+      "score": {
+        "exact": false,
+        "reference_characters": 84,
+        "whitespace_folded_edits": 1,
+        "whitespace_folded_cer": 0.011904761904761904,
+        "numeric_sequences_exact": true,
+        "reference_line_count": 3,
+        "output_line_count": 1
+      }
+    },
+    {
+      "input": "sample.pdf",
+      "source_sha256": "7c44767440889d7a96a1c6c66aade9ec78beb46584be71cce75e13d57ce0c39d",
+      "reference_sha256": "bb25155218c0016f4016f5a426d89c6af110966e3c6ba8c00326e7b9ccffc7c0",
+      "rgb_sha256": "850daa67e83742887376c5d37afbd5d61234676bfab96c2ec7da5a137a8c1e2f",
+      "size": [
+        837,
+        392
+      ],
+      "engine": "nuqta-08b",
+      "backend": "b13729-a7309679f",
+      "revision": "65f1372ac46f891145b453606af0659fd87e5913",
+      "prediction_sha256": "512ee9ade043baaf3570001e39a12d86909bba76db7f14c757dc41fa75ba2d8b",
+      "raw_record_sha256": "7148eb1ddc67b7c7a3cb6fd3ddb763e3eb9efb365f6e4c2b6278cde3cfe80f2f",
+      "cold_seconds": 32.199,
+      "score": {
+        "exact": false,
+        "reference_characters": 84,
+        "whitespace_folded_edits": 1,
+        "whitespace_folded_cer": 0.011904761904761904,
+        "numeric_sequences_exact": true,
+        "reference_line_count": 3,
+        "output_line_count": 1
+      }
+    },
+    {
+      "input": "invoice.png",
+      "source_sha256": "f5d8dd4bcc0dadd12f2eed2849789ff8a105ecacf054518ecea0386049a0d6c0",
+      "reference_sha256": "651a8a93e34b34dfd3d6f2bf0b811463cbee339410330d28bb537abe7fcfc5c5",
+      "rgb_sha256": "f23b2153423d87237640622de4961070f3b0838898b1f25df73865305920b72e",
+      "size": [
+        883,
+        92
+      ],
+      "engine": "nuqta-08b",
+      "backend": "b13729-a7309679f",
+      "revision": "65f1372ac46f891145b453606af0659fd87e5913",
+      "prediction_sha256": "ec39237597b945609cf8a12eaf0b770db5d68469cc7bbf690b3c2e0300558757",
+      "raw_record_sha256": "f66f9d5b45165b0acbf4659a82618e9ce5f831298f653132f76dd4f1f90f6091",
+      "cold_seconds": 16.016,
+      "score": {
+        "exact": true,
+        "reference_characters": 35,
+        "whitespace_folded_edits": 0,
+        "whitespace_folded_cer": 0.0,
+        "numeric_sequences_exact": true,
+        "reference_line_count": 1,
+        "output_line_count": 1
+      }
+    }
+  ]
+}
