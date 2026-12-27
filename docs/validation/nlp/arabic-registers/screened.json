@@ -1,0 +1,71 @@
+{
+  "excluded_sentences": {
+    "exact": 490,
+    "phrase": 1789,
+    "shared_doc": 7114
+  },
+  "rows": 7574,
+  "pins": {
+    "test": "88a9a636c966acd48ee575d20383526fc0d51611f8e329f2e078efd1895deeaf",
+    "val": "fde6df7118c13d50cb147bb0552ae509a5894e40556dd5cfb2f0c2f9b144e2b0",
+    "train": "20f7df8133499c988bd4703b6574f684198138fc3d0482c0912fd8221f5d65ee"
+  },
+  "text": {
+    "tokens": 124564,
+    "documents": 2592,
+    "original": {
+      "gold": 12717,
+      "predicted": 10628,
+      "hits": 9178,
+      "precision": 0.8635679337598796,
+      "recall": 0.7217110953841315,
+      "f1": 0.7862925680017134
+    },
+    "calibrated": {
+      "gold": 12717,
+      "predicted": 12021,
+      "hits": 9941,
+      "precision": 0.8269694700940021,
+      "recall": 0.7817095226861681,
+      "f1": 0.8037028054005982
+    },
+    "paired": {
+      "draws": 10000,
+      "seed": 271235,
+      "changed": 1455,
+      "document_percentile_95": [
+        1.3056996452248315,
+        2.1787292721280203
+      ]
+    }
+  },
+  "text_and_document": {
+    "tokens": 6799,
+    "documents": 205,
+    "original": {
+      "gold": 753,
+      "predicted": 605,
+      "hits": 507,
+      "precision": 0.8380165289256198,
+      "recall": 0.6733067729083665,
+      "f1": 0.7466863033873343
+    },
+    "calibrated": {
+      "gold": 753,
+      "predicted": 686,
+      "hits": 551,
+      "precision": 0.8032069970845481,
+      "recall": 0.7317397078353254,
+      "f1": 0.7658095899930507
+    },
+    "paired": {
+      "draws": 10000,
+      "seed": 271235,
+      "changed": 87,
+      "document_percentile_95": [
+        0.14481553586753215,
+        3.5312739226744276
+      ]
+    }
+  }
+}

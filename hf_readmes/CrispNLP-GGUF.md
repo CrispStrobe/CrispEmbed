@@ -9,6 +9,10 @@ Experimental offline document analysis for [CrispEmbed](https://github.com/Crisp
 
 For Arabic use [ar_v3_continued-q8_0.gguf](followup/ar_v3_continued-q8_0.gguf). Continued training improved supplied-token POS on PADT from 93.97% to 94.79%. See the [overlap check and limitations](followup/README.md) and [SHA256SUMS](followup/SHA256SUMS). For the other languages the desktop applications use expanded Greek and distilled Hebrew, Persian and Latin.
 
+## Arabic entity recognition
+
+The [updated CrispEmbed decoder](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3/docs/validation/nlp/arabic-registers) calibrates entity thresholds for the continued Arabic GGUF. On held-out Arabic IAHLT text, entity token F1 rose from 80.03% to 81.61%. Precision fell from 86.91% to 83.66%. The [IAHLT dataset](https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/tree/f3b43f40dcef6ea30c46aee455ede12f8333601a) is credited to the Israeli Association of Human Language Technologies under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The decoder uses thresholds fitted on validation data. No GGUF changed. Use `CRISPEMBED_NLP_LEGACY_DECODE=1` for the prior entity and dependency decisions.
+
 ## Latin charters and chronicles
 
 Try [Latin editions Q8_0](latin-editions/la_v3_editions-q8_0.gguf) with the CrispEmbed alias `nlp-la-v3-editions`. This experimental continuation uses 237,846 automatically tagged tokens from four openMGH volumes. Monumenta Germaniae Historica and Bayerische Staatsbibliothek provide the TEI editions under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We extracted, normalized, filtered and tagged passages, then applied a capitalization heuristic to possible proper names. See the [edition credits and hashes](latin-editions/la.expand.jsonl.receipt.json).
@@ -19,7 +23,7 @@ For closer agreement with the PyTorch checkpoint, try the [mixed GGUF](latin-edi
 
 ## Current defaults
 
-[Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v2). Linux previews include the CLI and desktop app for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-1).
+[Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3). Linux previews include the CLI and desktop app for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-1).
 
 | Model | Benchmark | POS | Correct head | Correct head and relation |
 |---|---|---:|---:|---:|

@@ -73,6 +73,23 @@ def main():
                 [args.office, "--json", "nlp", "analyze", "-l", lang, "-"], text, env
             )
             assert result["text"] == text and result["offsetUnit"] == "utf16"
+            expected = []
+            for item in doc["entities"]:
+                surface = text.encode()[item["start"]:item["end"]].decode()
+                expected.append(f"{surface} ({item['label']})")
+            assert result["entities"] == expected
+            if lang == "ar" and variant == "continued":
+                sample = "سافر محمد من دمشق إلى بغداد."
+                calibrated = dict(env, CRISPEMBED_NLP_LEGACY_DECODE="0")
+                reader = run([args.folio, "nlp", lang], sample, calibrated)
+                editor = run([args.office, "--json", "nlp", "analyze", "-l", lang, "-"],
+                             sample, calibrated)
+                names = ["محمد (PER)", "دمشق (LOC)", "بغداد (LOC)"]
+                assert editor["entities"] == names
+                assert [
+                    sample.encode()[e["start"]:e["end"]].decode() + f" ({e['label']})"
+                    for e in reader["entities"]
+                ] == names
             for native, office in zip(doc["tokens"], result["tokens"], strict=True):
                 for key in ("text", "pos", "head", "dep", "segments"):
                     assert office[key] == native[key], (lang, key, native, office)

@@ -113,6 +113,24 @@ def latin_editions():
         yield "la", "nlp-la-v3-editions" + suffix, filename, digest
 
 
+def check_arabic_names(binary, model):
+    text = "سافر محمد من دمشق إلى بغداد."
+    command = [binary, "--language", "ar", "--model", model, text]
+    results = []
+    for legacy in ("0", "1"):
+        env = dict(os.environ, CRISPEMBED_NLP_LEGACY_DECODE=legacy)
+        doc = json.loads(sp.check_output(command, timeout=30, env=env))
+        assert doc["text"] == text and len(doc["sentences"]) == 1
+        names = [
+            (text.encode()[e["start"]:e["end"]].decode(), e["label"])
+            for e in doc["entities"]
+        ]
+        expected = [("محمد", "PER"), ("دمشق", "LOC"), ("بغداد", "LOC")]
+        assert names == expected[int(legacy):]
+        results.append([t["pos"] for t in doc["tokens"]])
+    assert results[0] == results[1]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("standalone", type=Path)
@@ -171,6 +189,8 @@ def main():
                 )
             )
             check(doc, text)
+            if alias == "nlp-ar-v3-continued":
+                check_arabic_names(args.standalone, model)
             if args.full:
                 for flags in ([], ["--offline"]):
                     result = sp.check_output(

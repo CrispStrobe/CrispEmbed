@@ -1,0 +1,88 @@
+{
+  "url": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+  "sha256": "88a9a636c966acd48ee575d20383526fc0d51611f8e329f2e078efd1895deeaf",
+  "counts": {
+    "records": 4915,
+    "sentences": 7574,
+    "tokens": 178877,
+    "documents": 3214
+  },
+  "validation": "b45a5ba9c61d9455beef7a6f08c40a27af6c2d8eda7022e216e55124abd18f94",
+  "paired": {
+    "draws": 10000,
+    "seed": 271235,
+    "changed": 2064,
+    "document_percentile_95": [
+      1.2706767434981627,
+      1.9079582447828878
+    ]
+  },
+  "original": {
+    "gold": 19957,
+    "predicted": 17027,
+    "hits": 14799,
+    "precision": 0.8691489986492043,
+    "recall": 0.7415443202886205,
+    "f1": 0.8002920181700195,
+    "by_class": {
+      "PER": {
+        "gold": 6878,
+        "predicted": 5750,
+        "hits": 5296,
+        "precision": 0.9210434782608695,
+        "recall": 0.7699912765338761,
+        "f1": 0.8387709851124485
+      },
+      "LOC": {
+        "gold": 6418,
+        "predicted": 5801,
+        "hits": 5081,
+        "precision": 0.8758834683675228,
+        "recall": 0.7916796509816142,
+        "f1": 0.8316556182993698
+      },
+      "ORG": {
+        "gold": 6661,
+        "predicted": 5476,
+        "hits": 4422,
+        "precision": 0.8075237399561724,
+        "recall": 0.6638642846419457,
+        "f1": 0.7286808931366895
+      }
+    }
+  },
+  "calibrated": {
+    "gold": 19957,
+    "predicted": 19001,
+    "hits": 15897,
+    "precision": 0.8366401768327982,
+    "recall": 0.7965626096106629,
+    "f1": 0.8161096565532111,
+    "by_class": {
+      "PER": {
+        "gold": 6878,
+        "predicted": 6646,
+        "hits": 5880,
+        "precision": 0.8847427023773698,
+        "recall": 0.8548996801395755,
+        "f1": 0.8695652173913043
+      },
+      "LOC": {
+        "gold": 6418,
+        "predicted": 6512,
+        "hits": 5412,
+        "precision": 0.831081081081081,
+        "recall": 0.8432533499532565,
+        "f1": 0.837122969837587
+      },
+      "ORG": {
+        "gold": 6661,
+        "predicted": 5843,
+        "hits": 4605,
+        "precision": 0.7881225397912032,
+        "recall": 0.6913376369914427,
+        "f1": 0.7365642994241842
+      }
+    }
+  }
+}

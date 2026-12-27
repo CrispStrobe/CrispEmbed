@@ -1,5 +1,7 @@
 # Arabic, Latin, Ancient Greek, Hebrew and Persian in CrispEmbed
 
+The [Arabic entity decoder](validation/nlp/arabic-registers/README.md) now uses the predicted POS tag to interpret the built-in entity scores of `nlp-ar-v3-continued`. On held-out IAHLT texts, entity token F1 rose from 80.03% to 81.61% and precision fell from 86.91% to 83.66%. POS remains at 94.79% on PADT. Use `CRISPEMBED_NLP_LEGACY_DECODE=1` for the older entity and dependency decisions.
+
 The [cross-corpus evaluation](validation/nlp/transfer/README.md) measures the five released taggers on eight additional test sets. Latin reaches 96.07% on ITTB, 85.25% on Dante and 79.16% on charters. The report also compares Greek training at equal update counts and Arabic clitic boundaries.
 
 The [sentence tagger audit](validation/nlp/context/README.md) separates punctuation, raw-text alignment and the gap to 95%. [Crisp Tashkeel](validation/nlp/vowels/README.md) is a separate Arabic vowel model.
@@ -10,7 +12,7 @@ Fresh desktop CMake builds include document NLP. Selecting a language and model 
 
 ## Try the released tools
 
-The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v2) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.
+The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.
 
 The unsigned Linux x86-64 previews include the desktop applications, CLIs, parser and verse scanner. Each application downloads the selected models separately.
 

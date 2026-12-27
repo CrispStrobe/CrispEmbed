@@ -56,6 +56,11 @@ def main():
                     )
                     print(lang, len(doc["tokens"]), "tokens matched", flush=True)
                     if lang == "ar" and sample == model["sample"]:
+                        text = sample.encode("utf-8")
+                        assert [(text[e["start"]:e["end"]].decode(), e["label"])
+                                for e in doc["entities"]] == [
+                            ("محمد", "PER"), ("دمشق", "LOC"), ("بغداد", "LOC")
+                        ]
                         page.screenshot(path="desktop.png", full_page=True)
                 page.locator("#clear").click()
                 assert not page.locator("#results").is_visible()

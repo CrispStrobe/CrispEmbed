@@ -1,3 +1,7 @@
+## Arabic entity decisions in native and browser analysis — 27 December 2026
+
+The [Arabic calibration](docs/validation/nlp/arabic-registers/README.md) applies only to the continued Arabic POS and base checkpoint pair. The existing legacy decoder switch restores the previous behavior. Four matched POS training runs retained the current model. The [sentence explorer](examples/wasm-nlp/README.md) includes an Arabic name example with verified UTF-8 offsets.
+
 ## Latin charters and chronicles — 27 December 2026
 
 Added [an optional Latin POS model](docs/validation/nlp/latin-editions/README.md) trained with four openMGH editions from CrispFolio. The CLI and local HTTP server resolve `nlp-la-v3-editions` and `nlp-la-v3-editions-mixed` with the same ggml runtime as the distilled default. The release includes the source credits, training controls and separate proper noun results.
