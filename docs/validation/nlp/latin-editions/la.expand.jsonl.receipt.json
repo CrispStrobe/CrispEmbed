@@ -1,0 +1,213 @@
+{
+  "language": "la",
+  "input_sha256": "f4caddc86fc1e47e7b7a65a3231a037987cd0d01ef3a386931042512414fc95e",
+  "raw_source": {
+    "path": "latin/la.raw.receipt.json",
+    "sha256": "37437c182d0572ad258a4ffa6ce78152bb0fa9c7602be99a5a99469daad9766c",
+    "attribution": {
+      "catalog": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/139c04c372a2903989cca8385183f704f245917c/tool/medieval_etexts.json",
+      "catalog_sha256": "7f3899dcf9af96d91f002987d02291ec81e47ea05baf076580d7d94ad7ab177a",
+      "mirror": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3/",
+      "split": "train",
+      "exclusions": {
+        "la.soft.jsonl": "66153d5c24323c402f2dced2e871aef0cb43e5652c0a36b3c323d45e2d07fdd0",
+        "ittb": {
+          "la_ittb-ud-test.conllu": "git-blob:7ba93a3ad5bcdce33846e8f075fbbbaf247e23c5"
+        },
+        "la_llct": {
+          "la_llct-ud-test.conllu": "git-blob:a709e215181608d0a6e41d25190e0640c8ec5298"
+        },
+        "la_perseus": {
+          "la_perseus-ud-test.conllu": "git-blob:1d39422956aa5959d4a78c9959b6992e9f5ad24b"
+        },
+        "la_proiel": {
+          "la_proiel-ud-test.conllu": "git-blob:8ea7220e8f2fe2a5dfdb17268a4d9c01a0066edc"
+        },
+        "la_udante": {
+          "la_udante-ud-test.conllu": "git-blob:b7528a6f733ead0c133dfbed6c57de4fd502f85f"
+        },
+        "panel-la.txt": "e0191c29baa5af8c87264df3060d15647b236e5500d57b658fa952d2bb51ecc7",
+        "W0095": "fedd18f1d1f818e3caea825c545946f3fc7c4f9c125dacd0743b857c24c6e053"
+      },
+      "works": {
+        "bsb00000463": {
+          "source": {
+            "provider": "openmgh",
+            "id": "bsb00000463",
+            "title": "Die Urkunden Friedrichs II. Teil 1: Die Urkunden Friedrichs II. 1198-1212",
+            "author": "Various authors",
+            "language": "mul",
+            "edition": "MGH DD F II. 1",
+            "year": "2002",
+            "source_url": "https://data.mgh.de/openmgh/bsb00000463.zip",
+            "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+            "licence": "CC-BY-4.0",
+            "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+            "quality": "edition-tei",
+            "original_bytes": 778454,
+            "original_sha256": "61945606017d1bb3869527f04de985961a0edc2f7f2e42fb8a3d4e0ff57e20f4",
+            "author_id": "various-authors",
+            "variants": [
+              {
+                "variant": "mul-tei",
+                "path": "authors/various-authors/works/openmgh-bsb00000463/openmgh/mul-tei.xml",
+                "language": "mul",
+                "readable": true,
+                "volume": "",
+                "bytes": 778454,
+                "sha256": "61945606017d1bb3869527f04de985961a0edc2f7f2e42fb8a3d4e0ff57e20f4"
+              }
+            ]
+          },
+          "genre": "charter",
+          "counts": {
+            "blocks": 171,
+            "filtered": 106,
+            "duplicate": 181,
+            "overlap": 8,
+            "rows": 1689,
+            "tokens": 57855
+          }
+        },
+        "bsb00002026": {
+          "source": {
+            "provider": "openmgh",
+            "id": "bsb00002026",
+            "title": "Die Urkunden Friedrichs II. Teil 3: Die Urkunden Friedrichs II. 1218-1220",
+            "author": "Various authors",
+            "language": "mul",
+            "edition": "MGH DD F II. 3",
+            "year": "",
+            "source_url": "https://data.mgh.de/openmgh/bsb00002026.zip",
+            "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+            "licence": "CC-BY-4.0",
+            "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+            "quality": "edition-tei",
+            "original_bytes": 1347261,
+            "original_sha256": "ebbebc75607f5fc343db440b2c2e20466f991e7bae85e3375462d639e09f7685",
+            "author_id": "various-authors",
+            "identity_evidence": "https://www.mgh.de/mgh-digital/openmgh/verfuegbare-baende",
+            "variants": [
+              {
+                "variant": "mul-tei",
+                "path": "authors/various-authors/works/openmgh-bsb00002026/openmgh/mul-tei.xml",
+                "language": "mul",
+                "readable": true,
+                "volume": "",
+                "bytes": 1347261,
+                "sha256": "ebbebc75607f5fc343db440b2c2e20466f991e7bae85e3375462d639e09f7685"
+              }
+            ]
+          },
+          "genre": "charter",
+          "counts": {
+            "blocks": 232,
+            "filtered": 394,
+            "duplicate": 161,
+            "overlap": 9,
+            "rows": 1928,
+            "tokens": 59994
+          }
+        },
+        "bsb00000746": {
+          "source": {
+            "provider": "openmgh",
+            "id": "bsb00000746",
+            "title": "Ottonis episcopi Frisingensis Chronica sive Historia de duabus civitatibus",
+            "author": "Otto of Freising",
+            "language": "la",
+            "edition": "MGH SS rer. Germ. 45",
+            "year": "1912",
+            "source_url": "https://data.mgh.de/openmgh/bsb00000746.zip",
+            "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+            "licence": "CC-BY-4.0",
+            "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+            "quality": "edition-tei",
+            "original_bytes": 1963989,
+            "original_sha256": "c4ebe9c3917896a27c02c6a2ee46297d22666ddb08ec5d4498ad749ad964a2a7",
+            "author_id": "otto-of-freising",
+            "variants": [
+              {
+                "variant": "la-tei",
+                "path": "authors/otto-of-freising/works/openmgh-bsb00000746/openmgh/la-tei.xml",
+                "language": "la",
+                "readable": true,
+                "volume": "",
+                "bytes": 1963989,
+                "sha256": "c4ebe9c3917896a27c02c6a2ee46297d22666ddb08ec5d4498ad749ad964a2a7"
+              }
+            ]
+          },
+          "genre": "history",
+          "counts": {
+            "blocks": 35,
+            "filtered": 1113,
+            "overlap": 51,
+            "duplicate": 3,
+            "rows": 2666,
+            "tokens": 59999
+          }
+        },
+        "bsb00000654": {
+          "source": {
+            "provider": "openmgh",
+            "id": "bsb00000654",
+            "title": "Historisch-politische Schriften des Dietrich von Nieheim. Teil 2: Historie de gestis Romanorum principum. Cronica. Gesta Karoli Magni imperatoris",
+            "author": "Dietrich of Nieheim",
+            "language": "la",
+            "edition": "MGH Staatsschriften 5,2",
+            "year": "1980",
+            "source_url": "https://data.mgh.de/openmgh/bsb00000654.zip",
+            "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+            "licence": "CC-BY-4.0",
+            "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+            "quality": "edition-tei",
+            "original_bytes": 1063993,
+            "original_sha256": "ca6a0ff6e96933bf9f7568a314b85f5d0a1959cd950db22a5a1c943f47e67540",
+            "author_id": "dietrich-of-nieheim",
+            "variants": [
+              {
+                "variant": "la-tei",
+                "path": "authors/dietrich-of-nieheim/works/openmgh-bsb00000654/openmgh/la-tei.xml",
+                "language": "la",
+                "readable": true,
+                "volume": "",
+                "bytes": 1063993,
+                "sha256": "ca6a0ff6e96933bf9f7568a314b85f5d0a1959cd950db22a5a1c943f47e67540"
+              }
+            ]
+          },
+          "genre": "history",
+          "counts": {
+            "blocks": 3,
+            "filtered": 411,
+            "overlap": 7,
+            "duplicate": 1,
+            "rows": 2035,
+            "tokens": 59998
+          }
+        }
+      },
+      "budget": 60000,
+      "output_sha256": "f4caddc86fc1e47e7b7a65a3231a037987cd0d01ef3a386931042512414fc95e"
+    }
+  },
+  "external_exclusions": [],
+  "stanza_version": "1.11.0",
+  "processors": {
+    "tokenize": "ittb",
+    "pos": "ittb_nocharlm"
+  },
+  "counts": {
+    "test": {},
+    "dev": {},
+    "train": {
+      "input": 8318,
+      "gold_tokens": 0,
+      "silver_tokens": 237846,
+      "output": 8318,
+      "surfaces": 237846
+    }
+  },
+  "output_sha256": "d06976002a65e00441c766e112a0f33416514994de673221afbe774ef473aedb"
+}

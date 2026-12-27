@@ -1,0 +1,356 @@
+{
+  "q8": "44abb938a9b0c3cec125308ec59954ab2467839338009721e62a54e46872296e",
+  "mixed": "279cc18cad4be337eae670e40ce61e504b0417251d60b779d147d886ce95580e",
+  "panel": {
+    "min_cos": 0.9999226986501536,
+    "max_abs": 0.21022319651123045,
+    "exact_tokens": 136,
+    "total_tokens": 136,
+    "sentences": 16
+  },
+  "tests": {
+    "ittb": {
+      "test": {
+        "la_ittb-ud-test.conllu": "git-blob:7ba93a3ad5bcdce33846e8f075fbbbaf247e23c5"
+      },
+      "scores": {
+        "tokens": 29839,
+        "correct": 28701,
+        "proper": 49,
+        "called_proper": 40,
+        "proper_correct": 27,
+        "nonpunct": 25637,
+        "nonpunct_correct": 24499,
+        "pos": 0.9618619926941251,
+        "proper_f1": 0.6067415730337079
+      },
+      "q8_to_mixed": {
+        "scored_sentences": 2101,
+        "tokens": 29839,
+        "fixed": 4,
+        "broken": 3,
+        "baseline_correct": 28700,
+        "candidate_correct": 28701,
+        "delta_points": 0.0033513187439257346,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.013490747877968274,
+          0.02032248395174485
+        ]
+      },
+      "full_upos": {
+        "pretokenized": {
+          "accuracy": 0.9618619926941251,
+          "correct": 28701,
+          "tokens": 29839,
+          "nonpunct_accuracy": 0.9556110309318563,
+          "nonpunct_correct": 24499,
+          "nonpunct_tokens": 25637,
+          "nonpunct_coverage": 0.9999609953974569,
+          "coverage": 0.9999664879356568
+        },
+        "span_pos": {
+          "precision": 0.9533752955673227,
+          "recall": 0.9593820168236201,
+          "f1": 0.9563692246016102,
+          "correct": 28627,
+          "predicted": 30027,
+          "gold": 29839,
+          "masked_predictions": 1,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9999664879356568,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 2101,
+          "single_surfaces": 29838,
+          "multiword_surfaces": 2,
+          "pretokenized_sentences": 2101,
+          "pretokenized_tokens": 29840,
+          "pretokenized_labeled_tokens": 29839,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 25638,
+          "pretokenized_labeled_nonpunct_tokens": 25637,
+          "aligned_text_sentences": 2101,
+          "aligned_text_tokens": 29840,
+          "aligned_text_labeled_tokens": 29839,
+          "multiple_external_heads": 1
+        }
+      }
+    },
+    "la_llct": {
+      "test": {
+        "la_llct-ud-test.conllu": "git-blob:a709e215181608d0a6e41d25190e0640c8ec5298"
+      },
+      "scores": {
+        "tokens": 24075,
+        "correct": 19252,
+        "proper": 2160,
+        "called_proper": 540,
+        "proper_correct": 498,
+        "nonpunct": 20742,
+        "nonpunct_correct": 16377,
+        "pos": 0.7996677050882658,
+        "proper_f1": 0.3688888888888889
+      },
+      "q8_to_mixed": {
+        "scored_sentences": 884,
+        "tokens": 24075,
+        "fixed": 4,
+        "broken": 2,
+        "baseline_correct": 19250,
+        "candidate_correct": 19252,
+        "delta_points": 0.008307372793354102,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.011809655037276583,
+          0.029369869455971667
+        ]
+      },
+      "full_upos": {
+        "pretokenized": {
+          "accuracy": 0.7996677050882658,
+          "correct": 19252,
+          "tokens": 24075,
+          "nonpunct_accuracy": 0.7895574197280879,
+          "nonpunct_correct": 16377,
+          "nonpunct_tokens": 20742,
+          "nonpunct_coverage": 0.9999035865792518,
+          "coverage": 0.9999169331727374
+        },
+        "span_pos": {
+          "precision": 0.7968129139072848,
+          "recall": 0.7996261682242991,
+          "f1": 0.7982170622991603,
+          "correct": 19251,
+          "predicted": 24160,
+          "gold": 24075,
+          "masked_predictions": 2,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9999169331727374,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 884,
+          "single_surfaces": 24075,
+          "pretokenized_sentences": 884,
+          "pretokenized_tokens": 24077,
+          "pretokenized_labeled_tokens": 24075,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 20744,
+          "pretokenized_labeled_nonpunct_tokens": 20742,
+          "aligned_text_sentences": 884,
+          "aligned_text_tokens": 24077,
+          "aligned_text_labeled_tokens": 24075,
+          "multiword_surfaces": 2,
+          "multiple_external_heads": 2
+        }
+      }
+    },
+    "la_udante": {
+      "test": {
+        "la_udante-ud-test.conllu": "git-blob:b7528a6f733ead0c133dfbed6c57de4fd502f85f"
+      },
+      "scores": {
+        "tokens": 13380,
+        "correct": 11471,
+        "proper": 210,
+        "called_proper": 75,
+        "proper_correct": 50,
+        "nonpunct": 11363,
+        "nonpunct_correct": 9524,
+        "pos": 0.8573243647234678,
+        "proper_f1": 0.3508771929824561
+      },
+      "q8_to_mixed": {
+        "scored_sentences": 421,
+        "tokens": 13380,
+        "fixed": 4,
+        "broken": 3,
+        "baseline_correct": 11470,
+        "candidate_correct": 11471,
+        "delta_points": 0.007473841554559043,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.03020925574254279,
+          0.04621801812109644
+        ]
+      },
+      "full_upos": {
+        "pretokenized": {
+          "accuracy": 0.8571962337468241,
+          "correct": 11471,
+          "tokens": 13382,
+          "nonpunct_accuracy": 0.8380114386273647,
+          "nonpunct_correct": 9524,
+          "nonpunct_tokens": 11365,
+          "nonpunct_coverage": 0.9982433025911287,
+          "coverage": 0.9985076854200865
+        },
+        "span_pos": {
+          "precision": 0.8549276874906814,
+          "recall": 0.8569720520101629,
+          "f1": 0.8559486490520973,
+          "correct": 11468,
+          "predicted": 13414,
+          "gold": 13382,
+          "masked_predictions": 20,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9985076854200865,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 421,
+          "single_surfaces": 13328,
+          "pretokenized_sentences": 421,
+          "pretokenized_tokens": 13402,
+          "pretokenized_labeled_tokens": 13382,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 11385,
+          "pretokenized_labeled_nonpunct_tokens": 11365,
+          "aligned_text_sentences": 421,
+          "aligned_text_tokens": 13402,
+          "aligned_text_labeled_tokens": 13382,
+          "multiword_surfaces": 74,
+          "multiple_external_heads": 20
+        }
+      }
+    },
+    "la_perseus": {
+      "test": {
+        "la_perseus-ud-test.conllu": "git-blob:1d39422956aa5959d4a78c9959b6992e9f5ad24b"
+      },
+      "scores": {
+        "tokens": 10733,
+        "correct": 9320,
+        "proper": 234,
+        "called_proper": 46,
+        "proper_correct": 35,
+        "nonpunct": 8891,
+        "nonpunct_correct": 7526,
+        "pos": 0.8683499487561726,
+        "proper_f1": 0.25
+      },
+      "q8_to_mixed": {
+        "scored_sentences": 939,
+        "tokens": 10733,
+        "fixed": 7,
+        "broken": 3,
+        "baseline_correct": 9316,
+        "candidate_correct": 9320,
+        "delta_points": 0.03726823814404174,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.018674267129098768,
+          0.0952412740797253
+        ]
+      },
+      "full_upos": {
+        "pretokenized": {
+          "accuracy": 0.866896102688122,
+          "correct": 9320,
+          "tokens": 10751,
+          "nonpunct_accuracy": 0.8447637220787967,
+          "nonpunct_correct": 7526,
+          "nonpunct_tokens": 8909,
+          "nonpunct_coverage": 0.9973133325870368,
+          "coverage": 0.9977726218097448
+        },
+        "span_pos": {
+          "precision": 0.8666852730486557,
+          "recall": 0.8665240442749512,
+          "f1": 0.8666046511627907,
+          "correct": 9316,
+          "predicted": 10749,
+          "gold": 10751,
+          "masked_predictions": 24,
+          "sentence_coverage": 1.0,
+          "token_coverage": 0.9977726218097448,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 939,
+          "single_surfaces": 10586,
+          "pretokenized_sentences": 939,
+          "pretokenized_tokens": 10775,
+          "pretokenized_labeled_tokens": 10751,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 8933,
+          "pretokenized_labeled_nonpunct_tokens": 8909,
+          "aligned_text_sentences": 939,
+          "aligned_text_tokens": 10775,
+          "aligned_text_labeled_tokens": 10751,
+          "multiword_surfaces": 189,
+          "multiple_external_heads": 24
+        }
+      }
+    },
+    "la_proiel": {
+      "test": {
+        "la_proiel-ud-test.conllu": "git-blob:8ea7220e8f2fe2a5dfdb17268a4d9c01a0066edc"
+      },
+      "scores": {
+        "tokens": 14057,
+        "correct": 11518,
+        "proper": 458,
+        "called_proper": 224,
+        "proper_correct": 211,
+        "nonpunct": 14057,
+        "nonpunct_correct": 11518,
+        "pos": 0.8193782457138792,
+        "proper_f1": 0.6187683284457478
+      },
+      "q8_to_mixed": {
+        "scored_sentences": 1259,
+        "tokens": 14057,
+        "fixed": 5,
+        "broken": 3,
+        "baseline_correct": 11516,
+        "candidate_correct": 11518,
+        "delta_points": 0.014227786867752721,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.021781984221737327,
+          0.05611682119924842
+        ]
+      },
+      "full_upos": {
+        "pretokenized": {
+          "accuracy": 0.8174011780569158,
+          "correct": 11518,
+          "tokens": 14091,
+          "nonpunct_accuracy": 0.8174011780569158,
+          "nonpunct_correct": 11518,
+          "nonpunct_tokens": 14091,
+          "nonpunct_coverage": 1.0,
+          "coverage": 1.0
+        },
+        "span_pos": {
+          "precision": 0.8154205607476636,
+          "recall": 0.8173302107728337,
+          "f1": 0.816374269005848,
+          "correct": 11517,
+          "predicted": 14124,
+          "gold": 14091,
+          "masked_predictions": 0,
+          "sentence_coverage": 1.0,
+          "token_coverage": 1.0,
+          "skipped_sentences": 0
+        },
+        "coverage": {
+          "source_sentences": 1260,
+          "single_surfaces": 14091,
+          "pretokenized_sentences": 1260,
+          "pretokenized_tokens": 14091,
+          "pretokenized_labeled_tokens": 14091,
+          "pretokenized_nonpunct_or_unlabeled_tokens": 14091,
+          "pretokenized_labeled_nonpunct_tokens": 14091,
+          "aligned_text_sentences": 1260,
+          "aligned_text_tokens": 14091,
+          "aligned_text_labeled_tokens": 14091
+        }
+      }
+    }
+  }
+}

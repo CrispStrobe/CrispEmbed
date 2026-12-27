@@ -1,5 +1,7 @@
 # Which CrispFolio sources could improve POS?
 
+The [Latin editions experiment](validation/nlp/latin-editions/README.md) used 237,846 additional tokens. LLCT proper noun F1 rose from 24.80% to 36.89%, leaving 1,662 of its 2,160 proper nouns undetected. Prioritize reviewed distinctions among personal names, place names, adjectives of origin and titles. Keep separate authors for evaluation.
+
 The [cross-corpus evaluation](validation/nlp/transfer/README.md) identified a specific shortage of comparable proper-name annotations. Arabic PUD marks 1,728 proper nouns against 28 on PADT. The Persian and Latin samples also disagree on how often to distinguish proper names from common nouns.
 
 The latest [Quranic alignment](validation/nlp/vowels/README.md#quranic-morphology-and-word-syntax) covers 77,432 words across 6,236 verses. [CrispFolio review panels](https://github.com/CrispStrobe/CrispFolio/blob/9c244458/docs/nlp-review-panels.md) add 48 passages awaiting human review across five languages.

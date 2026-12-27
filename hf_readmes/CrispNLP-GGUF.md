@@ -9,6 +9,14 @@ Experimental offline document analysis for [CrispEmbed](https://github.com/Crisp
 
 For Arabic use [ar_v3_continued-q8_0.gguf](followup/ar_v3_continued-q8_0.gguf). Continued training improved supplied-token POS on PADT from 93.97% to 94.79%. See the [overlap check and limitations](followup/README.md) and [SHA256SUMS](followup/SHA256SUMS). For the other languages the desktop applications use expanded Greek and distilled Hebrew, Persian and Latin.
 
+## Latin charters and chronicles
+
+Try [Latin editions Q8_0](latin-editions/la_v3_editions-q8_0.gguf) with the CrispEmbed alias `nlp-la-v3-editions`. This experimental continuation uses 237,846 automatically tagged tokens from four openMGH volumes. Monumenta Germaniae Historica and Bayerische Staatsbibliothek provide the TEI editions under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We extracted, normalized, filtered and tagged passages, then applied a capitalization heuristic to possible proper names. See the [edition credits and hashes](latin-editions/la.expand.jsonl.receipt.json).
+
+On supplied tokens, Latin ITTB POS rose from 96.07% to 96.18% and LLCT from 79.16% to 79.96%. ITTB proper noun F1 fell from 65.91% to 60.67% on 49 gold proper nouns. Keep the distilled default for continuity. See the [controlled comparison](latin-editions/result.json) and [checksum](latin-editions/SHA256SUMS).
+
+For closer agreement with the PyTorch checkpoint, try the [mixed GGUF](latin-editions/la_v3_editions-mixed.gguf) with `nlp-la-v3-editions-mixed`. Keeping character tensors in F16 reduced disagreements from 34 to 18 on 32,505 development tokens. This [precision comparison](latin-editions/precision.json) measures agreement with the original model. It does not measure linguistic correctness.
+
 ## Current defaults
 
 [Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v2). Linux previews include the CLI and desktop app for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-1).

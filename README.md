@@ -16,6 +16,8 @@ For a small Arabic vowel model, try `crispembed --diacritize crisp-tashkeel --sk
 
 The [v3 dependency parser](docs/validation/nlp/trees/README.md) now chooses the highest-scoring tree for each predicted root. Hebrew entity detection favors recall.
 
+For Latin charters and chronicles, try the optional [Latin editions model](docs/validation/nlp/latin-editions/README.md) with `crispembed --nlp la nlp-la-v3-editions "Fredericus rex Sicilie litteras misit."`
+
 Try the [CrispNLP sentence explorer](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download it with all five models](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v2) for Arabic, Ancient Greek, Hebrew, Persian and Latin. Select a word to inspect its part of speech, segments and grammatical head. The [CrispNLP C++ library and CLI](https://github.com/CrispStrobe/CrispNLP) use the same five model files. The [Crisp Diacritics playground](https://crispstrobe.github.io/crisp-diacritics/) adds Hebrew points, Ancient Greek accents and [Arabic vowels](https://crispstrobe.github.io/crisp-diacritics/arabic.html). Both demos run locally in your browser. [Crisp Diacritics source](https://github.com/CrispStrobe/crisp-diacritics).
 
 ---

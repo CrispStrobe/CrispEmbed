@@ -1,5 +1,7 @@
 # Does the same POS model work on another collection?
 
+The [Latin follow-up](../latin-editions/README.md) repeats these comparisons with four more training volumes. Its largest gain was on LLCT, where it corrected 322 decisions and introduced 130 errors.
+
 **None of the five released taggers reached 95% on the eight additional tests.** Latin scores 96.07% on ITTB, 85.25% on Dante and 79.16% on charters. A model that tags one author's work well can still struggle with other genres and annotation conventions.
 
 ## Released GGUFs on eight additional test sets
