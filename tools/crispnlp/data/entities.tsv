@@ -1,0 +1,20 @@
+# Language, label and phrase. Original examples, tab separated.
+la	PER	Marcus
+la	PER	Marcus Tullius Cicero
+la	PER	Caesar
+la	LOC	Roma
+la	LOC	Romae
+grc	PER	Πλάτων
+grc	PER	Σωκράτης
+grc	LOC	Ἀθῆναι
+he	LOC	ירושלים
+he	LOC	תל אביב
+he	ORG	האוניברסיטה העברית
+ar	LOC	بغداد
+ar	LOC	القاهرة
+ar	PER	ابن سينا
+ar	ORG	جامعة القاهرة
+fa	LOC	تهران
+fa	LOC	شیراز
+fa	PER	ابن سینا
+fa	ORG	دانشگاه تهران
