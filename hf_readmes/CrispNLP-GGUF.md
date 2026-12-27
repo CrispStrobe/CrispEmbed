@@ -24,7 +24,6 @@ Build the standalone target from the linked branch with the ggml submodule initi
 ```sh
 cmake -S tools/arabic_nlp -B build-nlp -DCMAKE_BUILD_TYPE=Release
 cmake --build build-nlp --target crisp-ar
-export CRISPEMBED_ARABIC_NLP=1
 build-nlp/crisp-ar --language ar --model ar_v3_md-q8_0.gguf 'وقال الفيلسوف إن العقل جوهر.'
 ```
 

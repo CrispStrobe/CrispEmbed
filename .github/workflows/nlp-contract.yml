@@ -8,8 +8,6 @@ jobs:
   portable:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      CRISPEMBED_ARABIC_NLP: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +37,7 @@ jobs:
         run: python tools/nlp/check_release.py build/crisp-ar
       - name: Replay local, registry, offline and HTTP analysis
         run: |
-          cmake -S . -B portable -DCRISPEMBED_ARABIC_NLP=ON -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DCRISPEMBED_BUILD_SHARED=OFF -DCMAKE_BUILD_TYPE=Release '-DCMAKE_CXX_FLAGS_RELEASE=-O0 -DNDEBUG' '-DCMAKE_C_FLAGS_RELEASE=-O0 -DNDEBUG'
+          cmake -S . -B portable -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF -DCRISPEMBED_BUILD_SHARED=OFF -DCMAKE_BUILD_TYPE=Release '-DCMAKE_CXX_FLAGS_RELEASE=-O0 -DNDEBUG' '-DCMAKE_C_FLAGS_RELEASE=-O0 -DNDEBUG'
           cmake --build portable --parallel 3 --target crispembed-cli crispembed-server
           python tools/nlp/check_release.py build/crisp-ar --full portable
           python tools/nlp/check_release.py build/crisp-ar --full portable --refined

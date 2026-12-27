@@ -1,3 +1,7 @@
+## Document analysis enabled on desktop — 27 December 2026
+
+Fresh desktop CMake builds include [CrispNLP](docs/multilingual-corpora.md) for all five languages. Remove the old activation flag from launch scripts. Set `CRISPEMBED_ARABIC_NLP=0` to disable analysis or configure CMake with `-DCRISPEMBED_ARABIC_NLP=OFF` to omit the pipeline. Existing model names still refer to the same files.
+
 ## Distilled sentence taggers — 26 December 2026
 
 Expanded the Arabic input to 1,101,297 training surfaces. Added a teacher distribution and hidden activation objective to the compact POS trainer. Registered experimental Q8 models for Arabic, Persian, Hebrew and Latin and a mixed Latin file. The [experiment report](docs/validation/nlp/distilled/README.md) includes the Greek regression and the Arabic phrase overlap check.

@@ -625,7 +625,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
-| `CRISPEMBED_ARABIC_NLP` | on | off | bool | default-off experimental / opt-in | `src/nlp/arabic.cpp` | CRISPEMBED_ARABIC_NLP=1 enables the experimental document pipeline for Arabic, Ancient Greek, Hebrew, Persian and Latin. |
+| `CRISPEMBED_ARABIC_NLP` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/nlp/arabic.cpp` | CRISPEMBED_ARABIC_NLP=0 disables document NLP for all five languages. |
 
 ### arabic_morph
 

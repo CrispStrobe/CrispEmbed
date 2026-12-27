@@ -1311,8 +1311,8 @@ CRISPEMBED_API const char * crispembed_blla_last_error(const crispembed_blla_con
 // Currently supports GLiNER-LFM (LFM2.5 bidirectional backbone).
 // ---------------------------------------------------------------------------
 
-// Optional Arabic pipeline. Build with CRISPEMBED_ARABIC_NLP=ON and enable
-// CRISPEMBED_ARABIC_NLP=1. Null paths omit a component. Supply a trusted
+// Desktop builds include document NLP by default. CRISPEMBED_ARABIC_NLP=0 disables it.
+// Null paths omit a component. Supply a trusted
 // manifest digest alongside the Camel Morph manifest. One caller per context.
 typedef struct crispembed_arabic crispembed_arabic;
 CRISPEMBED_API crispembed_arabic * crispembed_arabic_init(const char * model, const char * manifest,

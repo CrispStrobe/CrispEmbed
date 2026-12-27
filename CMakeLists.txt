@@ -2261,7 +2261,12 @@ target_link_libraries(test-lighton4b-physical-rope PRIVATE crispembed-qwen35-del
 
 endif() # NOT iOS: LightOn4B/Qwen3.5 validation executables
 
-option(CRISPEMBED_ARABIC_NLP "Build the optional multilingual document pipeline and CLI" OFF)
+set(_crisp_nlp_default ON)
+if(EMSCRIPTEN OR ANDROID OR CMAKE_SYSTEM_NAME STREQUAL "iOS")
+    set(_crisp_nlp_default OFF)
+endif()
+option(CRISPEMBED_ARABIC_NLP "Build the multilingual document pipeline and CLI" ${_crisp_nlp_default})
+unset(_crisp_nlp_default)
 if(CRISPEMBED_ARABIC_NLP)
     set_source_files_properties(src/nlp/arabic.cpp PROPERTIES COMPILE_DEFINITIONS CRISP_AR_FULL)
     foreach(target crispembed crispembed-shared)

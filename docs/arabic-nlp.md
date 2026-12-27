@@ -2,19 +2,20 @@
 
 CrispArabic adds a C++17 Arabic document pipeline to CrispEmbed. The tokenizer runs without weights. Add local GGUF heads, Camel Morph, Ichkil, or a full CrispEmbed encoder independently. Python is only needed to train, download through the helper, or run the Python binding.
 
-Start with [`nlp-ar-v3`](multilingual-corpora.md) for corpus-trained POS, entity and dependency predictions. The [v2 models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) use a shared contextual layer and distance-sensitive head scoring. See [training data and limitations](arabic-training.md), [held-out scores](../PERFORMANCE.md) and [the other four languages](multilingual-corpora.md). Check ambiguous analyses manually, especially for Classical Arabic. The original `ar-core-*` fixtures trained on 20 examples remain available for integration testing.
+Start with [`nlp-ar-v3-distilled`](multilingual-corpora.md) for corpus-trained POS, entity and dependency predictions. The [v2 models](https://huggingface.co/cstr/CrispArabic-GGUF/tree/1d345ce2ce33caa2e0407d26381e6e536f4e35df) use a shared contextual layer and distance-sensitive head scoring. See [training data and limitations](arabic-training.md), [held-out scores](../PERFORMANCE.md) and [the other four languages](multilingual-corpora.md). Check ambiguous analyses manually, especially for Classical Arabic. The original `ar-core-*` fixtures trained on 20 examples remain available for integration testing.
 
 ## Build and run
+
+Fresh desktop builds include this pipeline by default. Set `-DCRISPEMBED_ARABIC_NLP=ON` once if an existing CMake cache still has it off. Use `-DCRISPEMBED_ARABIC_NLP=OFF` to omit the pipeline or `CRISPEMBED_ARABIC_NLP=0` to disable it at runtime.
 
 From a checkout with the pinned ggml submodule, build the full integration with
 
 ```sh
 git submodule update --init ggml
-cmake -S . -B build-ar -DCRISPEMBED_ARABIC_NLP=ON -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
+cmake -S . -B build-ar -DGGML_NATIVE=OFF -DCRISPEMBED_NATIVE=OFF
 cmake --build build-ar --target crisp-ar crispembed-cli crispembed-server crispembed-shared
-export CRISPEMBED_ARABIC_NLP=1
-build-ar/crispembed --arabic-nlp nlp-ar-v3 'سافر أحمد إلى القاهرة.'
-build-ar/crispembed-server --arabic-nlp nlp-ar-v3 --host 127.0.0.1 --port 8080
+build-ar/crispembed --arabic-nlp nlp-ar-v3-distilled 'سافر أحمد إلى القاهرة.'
+build-ar/crispembed-server --arabic-nlp nlp-ar-v3-distilled --host 127.0.0.1 --port 8080
 ```
 
 The main CLI and server accept the new `ar-v2-{sm,md,lg}-{precision}` names listed in the [precision table](../PERFORMANCE.md) and all twelve [v1 fixtures](https://huggingface.co/cstr/CrispArabic-GGUF/tree/192061afe17e17893450e14dc17910299bd55737) by registry name. Q4_K applies only to the v1 series. Use `--offline` to require cached models. POST a JSON object such as `{"text":"سافر أحمد إلى القاهرة."}` to `/arabic/analyze`. The server serializes calls on its context. Check `arabic_nlp` in `/health`.
@@ -25,7 +26,6 @@ For a smaller build with the same tagger, parser, Camel Morph and Ichkil, use
 cmake -S tools/arabic_nlp -B build-lite -DGGML_NATIVE=OFF -DCMAKE_BUILD_TYPE=Release
 cmake --build build-lite --target crisp-ar test-crisp-ar
 ctest --test-dir build-lite --output-on-failure
-export CRISPEMBED_ARABIC_NLP=1
 build-lite/crisp-ar 'أَيْنَ أحمد؟ في القاهرة.'
 ```
 
@@ -75,7 +75,6 @@ The analyzer retains alternate string-valued morphology features. Ranking compar
 Use Python with NumPy, PyTorch and gguf 0.17.1. The native reference run used PyTorch 2.14.1 CPU. The standalone build uses portable ggml with no architecture-specific CrispEmbed compile flags. Use one inference thread.
 
 ```sh
-export CRISPEMBED_ARABIC_NLP=1
 cmake --build build-lite --target crispembed-diff-arabic crispembed-quantize test-crisp-ar crisp-ar
 mkdir -p experiments
 for size in sm md lg; do

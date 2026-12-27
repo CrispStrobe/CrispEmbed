@@ -1,6 +1,8 @@
 # Arabic, Latin, Ancient Greek, Hebrew and Persian in CrispEmbed
 
-## Compact v3 downloads
+Fresh desktop CMake builds include document NLP. Selecting a language and model explicitly still controls each analysis. No activation variable is required. An older CMake cache that pins the option off needs `-DCRISPEMBED_ARABIC_NLP=ON` once. Set `-DCRISPEMBED_ARABIC_NLP=OFF` to omit it or `CRISPEMBED_ARABIC_NLP=0` to disable it at runtime. Android, iOS and WebAssembly builds keep the compile-time option off by default.
+
+## Original compact v3 downloads
 
 [GitHub release](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-compact) · [Hugging Face](https://huggingface.co/cstr/CrispNLP-GGUF/tree/87678f0c067aca28ae0e8730777e9a775290ea35) · [Validation](validation/nlp/v3/README.md) · [Training](../tools/nlp/V3.md) · [Next corpus priorities](nlp-source-priorities.md)
 
@@ -30,11 +32,10 @@ Use the [distilled release](https://github.com/CrispStrobe/CrispEmbed/releases/t
 | `nlp-la-v3-distilled-mixed` | 96.08% | 95.50% |
 
 ```sh
-export CRISPEMBED_ARABIC_NLP=1
 build-ar/crispembed --nlp ar nlp-ar-v3-distilled 'وقال الفيلسوف إن العقل جوهر.'
 ```
 
-CrispFolio and CrispOffice select the four distilled Q8 downloads and expanded Greek when launched with `CRISPNLP_REFINED=2`. Original IDs remain unchanged. Downloads are [pinned by revision](https://huggingface.co/cstr/CrispNLP-GGUF/tree/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled).
+CrispFolio and CrispOffice select the four distilled Q8 downloads and expanded Greek by default. Explicit `CRISPNLP_REFINED=2` selects the same files. Set `CRISPNLP_REFINED=0` for the original five compact models. Original IDs remain unchanged. Downloads are [pinned by revision](https://huggingface.co/cstr/CrispNLP-GGUF/tree/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled).
 
 ### Optional Greek and Hebrew refinements
 
@@ -47,23 +48,24 @@ Use these separate IDs with an enabled v3 runtime. The [paired results](validati
 | `nlp-he-v3-components` | `he_v3_components-q8_0.gguf` | 91.27% | 90.28% |
 
 ```sh
-export CRISPEMBED_ARABIC_NLP=1
 build-ar/crispembed --nlp grc nlp-grc-v3-expanded 'Ὁ παῖς γράφει.'
 build-ar/crispembed --nlp he nlp-he-v3-components 'הכנסת דנה בהצעה.'
 ```
 
-The desktop clients can opt into the two Q8 updates with `CRISPNLP_REFINED=1`. See [Folio](https://github.com/CrispStrobe/CrispFolio/blob/feature/crispnlp-v3/docs/crispnlp.md) and [Office](https://github.com/CrispStrobe/CrispOffice/blob/feat/crispnlp-v3/docs/crispnlp.md). This setting belongs to the clients. CrispEmbed itself always follows the requested alias or file path.
+The desktop clients can select the previous Greek and Hebrew pair with `CRISPNLP_REFINED=1`. See [Folio](https://github.com/CrispStrobe/CrispFolio/blob/feature/crispnlp-v3/docs/crispnlp.md) and [Office](https://github.com/CrispStrobe/CrispOffice/blob/feat/crispnlp-v3/docs/crispnlp.md). This setting belongs to the clients. CrispEmbed itself always follows the requested alias or file path.
 
 ### Standalone and desktop applications
 
-From a recursive checkout of the `crispnlp-v3-compact` tag, build the local helper. For a manual install, verify the release checksums before use.
+From a recursive checkout of the `feature/crisp-arabic` branch, build the local helper. For a manual install, verify the release checksums before use.
 
 ```sh
 cmake -S tools/arabic_nlp -B build-lite -DCMAKE_BUILD_TYPE=Release
 cmake --build build-lite --config Release --target crisp-ar
-gh release download crispnlp-v3-compact -R CrispStrobe/CrispEmbed -D models-v3 -p '*.gguf' -p SHA256SUMS
-(cd models-v3 && shasum -a 256 -c SHA256SUMS)
-export CRISPEMBED_ARABIC_NLP=1
+for release in distilled refinement; do
+    gh release download "crispnlp-v3-$release" -R CrispStrobe/CrispEmbed -D "models-v3/$release" -p '*.gguf' -p SHA256SUMS
+    (cd "models-v3/$release" && shasum -a 256 -c SHA256SUMS) || exit 1
+done
+cp models-v3/distilled/*-q8_0.gguf models-v3/refinement/grc_v3_expanded-q8_0.gguf models-v3/
 export CRISPNLP_EXECUTABLE="$PWD/build-lite/crisp-ar"
 export CRISPOFFICE_CRISP_AR="$CRISPNLP_EXECUTABLE"
 export CRISPOFFICE_CRISPNLP_MODELS="$PWD/models-v3"
@@ -73,10 +75,10 @@ Install the helper beside the desktop executable or set its absolute path as abo
 
 | Application | Desktop UI | Terminal |
 | --- | --- | --- |
-| [CrispFolio](https://github.com/CrispStrobe/CrispFolio/tree/feature/crispnlp-v3) | Use passage predictions in the reader or open **Dictionaries → On this device → Analyse text without a book**. | `folio get nlp-ar-v3` then `printf 'أين الكتاب؟' \| folio nlp ar` |
+| [CrispFolio](https://github.com/CrispStrobe/CrispFolio/tree/feature/crispnlp-v3) | Use passage predictions in the reader or open **Dictionaries → On this device → Analyse text without a book**. | `folio get nlp-ar-v3-distilled` then `printf 'أين الكتاب؟' \| folio nlp ar` |
 | [CrispOffice](https://github.com/CrispStrobe/CrispOffice/blob/feat/crispnlp-v3/docs/crispnlp.md) | Select text in Word and open **Review → Language analysis → CrispNLP**. | `crispoffice nlp install -l ar` then `crispoffice --json nlp analyze -l ar --document sample.docx` |
 
-For text on stdin use `crispoffice --json nlp analyze -l ar -`. Substitute `grc`, `he`, `fa` or `la` in the commands and model IDs. CrispFolio reports native UTF-8 byte ranges. CrispOffice converts them to UTF-16 code units for Word. The [cross-application check](../tools/nlp/check_apps.py) compares both CLIs to the standalone output for all five languages, including converted boundaries.
+For text on stdin use `crispoffice --json nlp analyze -l ar -`. For Greek use `nlp-grc-v3-expanded`. For Hebrew, Persian and Latin substitute `he`, `fa` or `la` in the commands and model IDs. CrispFolio reports native UTF-8 byte ranges. CrispOffice converts them to UTF-16 code units for Word. The [cross-application check](../tools/nlp/check_apps.py) compares both CLIs to the standalone output for all five languages, including converted boundaries.
 
 ```sh
 python tools/nlp/check_apps.py build-lite/crisp-ar models-v3 /path/to/folio /path/to/crispoffice
@@ -84,26 +86,25 @@ python tools/nlp/check_apps.py build-lite/crisp-ar models-v3 /path/to/folio /pat
 
 ## Shared runtime
 
-Follow the [build instructions](arabic-nlp.md). The original build option and runtime gate enable all five languages. The standalone CLI defaults to Arabic. Without a checkpoint it offers tokenization and normalization.
+Follow the [build instructions](arabic-nlp.md). One build includes all five languages. The standalone CLI defaults to Arabic. Without a checkpoint it offers tokenization and normalization.
 
 ```sh
-export CRISPEMBED_ARABIC_NLP=1
-build-ar/crispembed --nlp ar nlp-ar-v3 'أين الكتاب؟'
-build-ar/crispembed --nlp la nlp-la-v3 'Arma virumque cano.'
-build-ar/crispembed --nlp grc nlp-grc-v3 'τί ἐστιν ἀλήθεια;'
-build-ar/crispembed --nlp he nlp-he-v3 'הכנסת דנה בהצעה.'
-build-ar/crispembed --nlp fa nlp-fa-v3 'می‌نویسم.'
-build-lite/crisp-ar --language fa --model models-v3/fa_v3_md-q8_0.gguf 'می‌نویسم.'
+build-ar/crispembed --nlp ar nlp-ar-v3-distilled 'أين الكتاب؟'
+build-ar/crispembed --nlp la nlp-la-v3-distilled 'Arma virumque cano.'
+build-ar/crispembed --nlp grc nlp-grc-v3-expanded 'τί ἐστιν ἀλήθεια;'
+build-ar/crispembed --nlp he nlp-he-v3-distilled 'הכנסת דנה בהצעה.'
+build-ar/crispembed --nlp fa nlp-fa-v3-distilled 'می‌نویسم.'
+build-lite/crisp-ar --language fa --model models-v3/fa_v3_distilled-q8_0.gguf 'می‌نویسم.'
 ```
 
-Run `build-ar/crispembed-server --nlp la nlp-la-v3 --host 127.0.0.1 --port 8080` and POST `{"text":"Arma virumque cano."}` to `/nlp/analyze`. One server instance holds one language. The original `--arabic-nlp MODEL` option and `/arabic/analyze` route remain available for Arabic.
+Run `build-ar/crispembed-server --nlp la nlp-la-v3-distilled --host 127.0.0.1 --port 8080` and POST `{"text":"Arma virumque cano."}` to `/nlp/analyze`. One server instance holds one language. The original `--arabic-nlp MODEL` option and `/arabic/analyze` route remain available for Arabic.
 
 ```cpp
 #include "nlp/pipeline.h"
 
 crispnlp::Options options;
 options.language = "la";
-options.model = "models-v3/la_v3_md-q8_0.gguf";
+options.model = "models-v3/la_v3_distilled-q8_0.gguf";
 crispnlp::Pipeline pipeline(options);
 auto doc = pipeline.process("Arma virumque cano.");
 ```
@@ -113,7 +114,7 @@ The C entry point `crispembed_nlp_init` takes a language code followed by the ex
 ```python
 from crispembed import CrispNLP
 
-with CrispNLP("models-v3/grc_v3_md-q8_0.gguf", language="grc") as nlp:
+with CrispNLP("models-v3/grc_v3_expanded-q8_0.gguf", language="grc") as nlp:
     for doc in nlp.pipe(["Τί ἐστιν ἀλήθεια;", "Ὁ παῖς γράφει."]):
         print([(t["text"], t["pos"], t["head"]) for t in doc["tokens"]])
 ```

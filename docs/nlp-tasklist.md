@@ -2,6 +2,7 @@
 
 ## Sentence taggers
 
+- [x] Enable the shared pipeline by default on desktop and verify the build and runtime opt-outs. Keep model installation explicit in the reader and editor.
 - [x] Train five compact POS models and three clitic splitters on permitted material. Keep the converted upstream weights for local comparisons.
 - [x] Check the native graph on the hosted worker, compare four precisions per language and family, and [evaluate the Q8 files](validation/nlp/v3/README.md) with both supplied boundaries and raw-text tokenization.
 - [x] Compare continuation training in five languages, expanded Greek and unvocalized Arabic against the [same Q8 baselines](validation/nlp/refinement/README.md).

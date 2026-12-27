@@ -61,8 +61,8 @@ this projection does not deduplicate across source documents.
 
 ## Fit and verify the Hebrew pilot
 
-Use the [standalone CMake targets](../../docs/arabic-training.md) and export
-`CRISPEMBED_ARABIC_NLP=1`. The Arabic-specific CLI and script names remain
+Use the [standalone CMake targets](../../docs/arabic-training.md) with their default settings.
+The Arabic-specific CLI and script names remain
 for backwards compatibility. The Hebrew GGUF carries a mandatory language tag.
 
 ```sh
@@ -151,11 +151,10 @@ overlap occurs. It cannot detect all paraphrases or partial overlaps.
 
 Collect the 60 v2 GGUF files in one directory, or use symlinks. The test
 workers used a separate shared library linked from the position-independent
-standalone target and a full root build with the optional pipeline enabled.
+standalone target and a full desktop build with default NLP settings.
 The paths below are relative to the repository root.
 
 ```sh
-export CRISPEMBED_ARABIC_NLP=1
 python tools/nlp/check_models.py build-lite/crisp-ar "$models" complete.json --full build-ar
 PYTHONPATH=python python tools/nlp/check_bindings.py "$lib" "$models" build-lite/crisp-ar
 python tools/arabic_nlp/check_server.py build-ar --v2

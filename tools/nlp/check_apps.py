@@ -22,6 +22,7 @@ def main():
     for name in ("standalone", "models", "folio", "office"):
         parser.add_argument(name, type=Path)
     variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--original", action="store_true")
     variant.add_argument("--refined", action="store_true")
     variant.add_argument("--distilled", action="store_true")
     args = parser.parse_args()
@@ -34,19 +35,23 @@ def main():
         env = dict(
             os.environ,
             FOLIO_HOME=tmp,
-            CRISPNLP_REFINED="2" if args.distilled else "1" if args.refined else "0",
-            CRISPEMBED_ARABIC_NLP="1",
             CRISPNLP_EXECUTABLE=helper,
             CRISPOFFICE_CRISP_AR=helper,
             CRISPOFFICE_CRISPNLP_MODELS=str(args.models.resolve(strict=True)),
         )
+        env.pop("CRISPNLP_REFINED", None)
+        env.pop("CRISPEMBED_ARABIC_NLP", None)
+        if args.distilled or args.refined or args.original:
+            env["CRISPNLP_REFINED"] = (
+                "2" if args.distilled else "1" if args.refined else "0"
+            )
         for lang, text in SAMPLES.items():
             variant = (
                 {"he": "components", "grc": "expanded"}.get(lang)
                 if args.refined
                 else None
             )
-            if args.distilled:
+            if not (args.original or args.refined):
                 variant = {
                     "grc": "expanded",
                     "he": "distilled",

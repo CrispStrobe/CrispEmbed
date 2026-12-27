@@ -81,7 +81,7 @@ def main():
     args = parser.parse_args()
     if not __debug__:
         parser.error("checks require Python assertions")
-    os.environ["CRISPEMBED_ARABIC_NLP"] = "1"
+    os.environ.pop("CRISPEMBED_ARABIC_NLP", None)
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
