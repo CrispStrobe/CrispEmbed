@@ -1,0 +1,53 @@
+{
+  "pdfium_sha256": "4c90e31276e9a7121ebe4c2a36b24d24cc18fea30ea1012e42e4e07ba138a2b0",
+  "pages": {
+    "dues": {
+      "text": "إيصال رقم ٨٦٣\nالمبلغ ٢٧٫٥٠ ريال\nتم السداد",
+      "font": "DejaVu Sans 25",
+      "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "size": [
+        328,
+        225
+      ],
+      "pdf_sha256": "5997294445568ec67ecd78e44991471d8162a36f185b6206b26a9d667349cd67",
+      "image_sha256": "a8371eaa15a2cf906d090fbc2754a503a09cfd6abcb52bee3812142635478d01",
+      "rgb_sha256": "57981a7d368dac9f3362ecd9afb5c1c79943a8b56290f3186fb0708c4618dcd7"
+    },
+    "visit": {
+      "text": "موعد الزيارة\nيوم 2026/04/12\nالساعة 09:35",
+      "font": "FreeSerif 27",
+      "font_sha256": "c57bf5de095af4e070c2acb5bce634316409ed4203b5098f4fdadb691dc7b3d2",
+      "size": [
+        306,
+        214
+      ],
+      "pdf_sha256": "f4faf36215dd423fc0937887f9925a8e69c85aeb338eeec90d26c26ac3f565e3",
+      "image_sha256": "11ed0009c30ee602962195efbca8561d6ffcb5697d889c11114c42881aea482e",
+      "rgb_sha256": "05838e95d925487d46d37680c803aa5ce8050506ee5c87aaa753680d3bb9fdb5"
+    },
+    "order": {
+      "text": "طلب شراء 1048\nالكمية 12\nالسعر 19.90",
+      "font": "DejaVu Sans Bold 23",
+      "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "size": [
+        348,
+        214
+      ],
+      "pdf_sha256": "8d84f674653f2b8c1e2a0b229fa7951d825f41a5cd70a6f0a22a3124abd1b5ff",
+      "image_sha256": "c811789875bb6068827011a5265b42ad9f05bff228879b1a095eef3c87811bf9",
+      "rgb_sha256": "339b32d25caf6e34fa5c91d51292a4ed9ba04829dd6ffc2e6e40f0489ac93fee"
+    },
+    "room": {
+      "text": "بطاقة حجز\nغرفة ٣٠٧\nالطابق ٣",
+      "font": "FreeSerif 28",
+      "font_sha256": "c57bf5de095af4e070c2acb5bce634316409ed4203b5098f4fdadb691dc7b3d2",
+      "size": [
+        212,
+        219
+      ],
+      "pdf_sha256": "ed45fedb5b57a9724c6a6ca1db7347660afeb28f1e9e658b38c86ce313f50cd3",
+      "image_sha256": "49acaed15d644e24a7a21255b083033a7c25a98de1b7c2d062b1150ad0f8eb78",
+      "rgb_sha256": "ee5ba56bfd236591d2b527c7c4cf368a400cb18aeecffa05829aede1371b8a56"
+    }
+  }
+}
