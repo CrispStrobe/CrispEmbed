@@ -1,3 +1,16 @@
+## Nuqta 0.8B PDF controls and separate line reads — 27 December 2026
+
+NUQ-08 froze [four small PDFium pages](tests/results/ocr-portfolio/nuqta/08b/pages.md)
+at `49efd2824`. All 12 full native runs at `e18e8504d` matched the source
+through EOS. The 1 MiB Q8 output override reduced negative layer 1 rows
+from 2,260 to 1,158 but lowered minimum score cosine and corrected no text.
+Six calibrated F32 failures remained on the purchase order. All whole-page
+readers preserved the numbers and lost all eight line breaks. An explicit
+instruction had no effect. In follow-up tests at `7639aac27`, both the
+original BF16 model and standalone mixed reader recovered all 12 lines
+when reading strips separately. Native wall time rose 42%. Keep this
+limited to diagnostics pending independent layout tests.
+
 ## Nuqta 0.8B prefill and layer 0 output projection — 27 December 2026
 
 NUQ-08 at `e30f94bbe` compared [30 prefill traces](tests/results/ocr-portfolio/nuqta/08b/prefill.md).

@@ -18,6 +18,8 @@ recurrent errors from those propagated through the graph. The
 cache replay](08b/cross.md) follow those effects over three crops.
 The [prefill trace](08b/prefill.md) isolates the layer 0 output
 projection and tests a 1 MiB precision increase through EOS. The
+[PDFium controls](08b/pages.md) measure the same change on four small
+pages and compare whole-page and separate line reads. The
 [4B original comparison](4b/printed.md) covers the original model and
 a native grouped recurrent core on the printed crop.
 Both sizes remain experimental and opt-in.
@@ -26,9 +28,9 @@ Both sizes remain experimental and opt-in.
 |---|---|
 | GGUF pairing, two synthetic controls | Verified for both sizes |
 | Matched prepared pixels, short page diagnostic | Default server and worker disagree on row 150 for both sizes. Removing the server checkpoint split reproduced both worker outputs. |
-| Original checkpoint intermediates and scores | Five 0.8B crops and one 4B printed line verified. Independent pages pending. |
+| Original checkpoint intermediates and scores | Five 0.8B crops, four small synthetic PDF pages and one 4B printed line verified. Full-size holdouts pending. |
 | Portable native F32/F16 parity and quantized comparison | 0.8B F32 and two mixed variants matched original IDs on five crops. Calibrated vision failures varied by CPU and crop. The isolated 4B recurrent core passed both cache tests. Full native 4B generation is unverified. |
-| Higher-precision tensor selection and held-out page quality | Q8 attention improved score minima on three additional crops. F16 on one recurrent matrix reduced layer 0 negative rows from 1,084 to 28 over 139 continuation steps. On layer 1, Q8 and F16 left one and zero negative rows with original inputs and caches over 51 continuation steps. Both retained negative rows at every step in the complete graph. Q8 on layer 0 output reduced layer 1 negative rows from 1,120 to 520 with Q8 layer 1 QKV. No text gain or accepted recipe. |
+| Higher-precision tensor selection and held-out page quality | Q8 attention improved score minima on three additional crops. F16 on one recurrent matrix reduced layer 0 negative rows from 1,084 to 28 over 139 continuation steps. On layer 1, Q8 and F16 left one and zero negative rows with original inputs and caches over 51 continuation steps. Both retained negative rows at every step in the complete graph. Q8 on layer 0 output reduced layer 1 negative rows from 1,120 to 520 with Q8 layer 1 QKV. On four small pages the 1 MiB change left the transcripts unchanged. Separate strip reads recovered all 12 lines at 42% higher native wall time. No accepted recipe. |
 
 ## Extending the original capture
 
