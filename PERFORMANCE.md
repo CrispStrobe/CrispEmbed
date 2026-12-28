@@ -1,3 +1,7 @@
+## Qurʾanic Arabic contextual encoder
+
+On 8,560 pointed targets in 22 reserved surahs, [contextual adaptation](docs/validation/nlp/tafsir-encoder/README.md) scored 87.79% and 88.04% coarse agreement across two seeds. The published classifier adaptation scored 77.10%. The first-seed encoder scored 94.63% on PADT and 78.90% on PUD with supplied tokens.
+
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
 On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.

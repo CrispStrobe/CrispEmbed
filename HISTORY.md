@@ -1,3 +1,7 @@
+## Matched Qurʾanic Arabic encoder comparison
+
+The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) compares classifier, character and contextual adaptation with matched batches and a replicated contextual gain. Its mixed GGUF retains the POS linear matrices and arc projection in F16.
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
