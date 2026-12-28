@@ -161,5 +161,6 @@ if __name__ == "__main__":
     for name in ("model", "upstream_src_nuqta", "image", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--4b", dest="large", action="store_true", help="require both original 4B shards")
+    parser.add_argument("--limit", type=int, default=64, help="maximum number of generated tokens (1–256)")
     opt = parser.parse_args()
-    capture(opt.model, opt.upstream_src_nuqta, opt.image, opt.output, large=opt.large)
+    capture(opt.model, opt.upstream_src_nuqta, opt.image, opt.output, limit=opt.limit, large=opt.large)
