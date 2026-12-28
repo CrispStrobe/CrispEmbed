@@ -61,6 +61,7 @@ static int run_unit_tests() {
         return 1;
     }
     std::string js(json);
+    const std::string ltr = js;
 
     // Verify 3 regions (r0, r1, r2) and 7 lines (l0..l6) in column-major reading order:
     // col 0: l0,l1,l2 (r0); col 1: l3,l4,l5 (r1); col 2: l6 (r2 marginalia)
@@ -87,6 +88,18 @@ static int run_unit_tests() {
         ok = false;
     }
 
+    // Right to left: marginalia at the right edge first, then the right column, then the left one.
+    kraken_blla_set_right_to_left(ctx, 1);
+    js = kraken_blla_vectorize_heatmap(ctx, hm.data(), C, H, W, 600, 800, 0.30f, 0.50f);
+    ok = ok && must_contain("\"id\":\"l0\",\"type\":\"default\",\"region_id\":\"r2\",\"column\":0");
+    ok = ok && must_contain("\"id\":\"l1\",\"type\":\"default\",\"region_id\":\"r1\",\"column\":1");
+    ok = ok && must_contain("\"id\":\"l3\",\"type\":\"default\",\"region_id\":\"r1\",\"column\":1");
+    ok = ok && must_contain("\"id\":\"l4\",\"type\":\"default\",\"region_id\":\"r0\",\"column\":2");
+    ok = ok && must_contain("\"id\":\"l6\",\"type\":\"default\",\"region_id\":\"r0\",\"column\":2");
+    kraken_blla_set_right_to_left(ctx, 0);
+    ok = ok &&
+         std::strcmp(kraken_blla_vectorize_heatmap(ctx, hm.data(), C, H, W, 600, 800, 0.30f, 0.50f), ltr.c_str()) == 0;
+
     // Blank heatmap must return 0 regions and 0 lines cleanly
     std::vector<float> blank((size_t)C * plane, 0.01f);
     const char * blank_js = kraken_blla_vectorize_heatmap(ctx, blank.data(), C, H, W, 600, 800, 0.30f, 0.50f);
@@ -105,7 +118,8 @@ int main(int argc, char ** argv) {
         core_util::clean_exit(run_unit_tests());
     }
     if (argc < 3) {
-        fprintf(stderr, "Usage:\n  %s --unit\n  %s <blla.gguf> <image> [--dump-heatmap <out.bin>] [--threads N]\n",
+        fprintf(stderr,
+                "Usage:\n  %s --unit\n  %s <blla.gguf> <image> [--dump-heatmap <out.bin>] [--threads N] [--rtl]\n",
                 argv[0], argv[0]);
         core_util::clean_exit(1);
     }
@@ -114,11 +128,14 @@ int main(int argc, char ** argv) {
     const char * image_path = argv[2];
     const char * dump_path = nullptr;
     int n_threads = 2;
+    bool rtl = false;
     for (int i = 3; i < argc; ++i) {
         if (std::strcmp(argv[i], "--dump-heatmap") == 0 && i + 1 < argc) {
             dump_path = argv[++i];
         } else if (std::strcmp(argv[i], "--threads") == 0 && i + 1 < argc) {
             n_threads = std::atoi(argv[++i]);
+        } else if (std::strcmp(argv[i], "--rtl") == 0) {
+            rtl = true;
         }
     }
 
@@ -136,6 +153,7 @@ int main(int argc, char ** argv) {
         core_util::clean_exit(1);
     }
 
+    crispembed_blla_set_right_to_left(ctx, rtl ? 1 : 0);
     const auto t0 = std::chrono::steady_clock::now();
     const char * json = crispembed_blla_segment(ctx, px, w, h, 3, 0.30f, 0.50f);
     const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();

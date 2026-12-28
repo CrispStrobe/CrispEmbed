@@ -379,6 +379,7 @@ list(APPEND CRISPEMBED_SOURCES src/ocr_region_router.cpp)
 list(APPEND CRISPEMBED_SOURCES src/ocr_orchestrator.cpp)
 list(APPEND CRISPEMBED_SOURCES src/layout_detect.cpp)
 list(APPEND CRISPEMBED_SOURCES src/kraken_blla.cpp)
+list(APPEND CRISPEMBED_SOURCES src/kraken_line_image.cpp)
 list(APPEND CRISPEMBED_SOURCES src/surya_det.cpp)
 list(APPEND CRISPEMBED_SOURCES src/mixtex_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/qwen2vl_ocr.cpp)
@@ -846,6 +847,9 @@ target_link_libraries(test-diacritizer PRIVATE crispembed)
 
 add_executable(test-kraken-blla tests/test_kraken_blla.cpp)
 target_link_libraries(test-kraken-blla PRIVATE crispembed)
+
+add_executable(test-kraken-line-image tests/test_kraken_line_image.cpp src/kraken_line_image.cpp)
+target_include_directories(test-kraken-line-image PRIVATE src)
 
 add_executable(test-lightonocr tests/test_lightonocr.cpp)
 target_link_libraries(test-lightonocr PRIVATE crispembed)
@@ -1827,6 +1831,7 @@ install(FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.pp-doclayout-v4
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.marker
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.sheenbidi
+    ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.kraken-line-image
     ${CMAKE_CURRENT_SOURCE_DIR}/licenses/oxr-LICENSE
     ${CMAKE_CURRENT_SOURCE_DIR}/licenses/oxr-NOTICE
     DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/crispembed

@@ -1299,11 +1299,31 @@ CRISPEMBED_API const char * crispembed_blla_segment(crispembed_blla_context * ct
                                                     int height, int channels, float baseline_threshold,
                                                     float region_threshold);
 
+/// Order the columns of later segment calls from right to left, for Arabic, Hebrew
+/// and Persian pages. Off by default. Baselines still run left to right in the image.
+CRISPEMBED_API void crispembed_blla_set_right_to_left(crispembed_blla_context * ctx, int right_to_left);
+
 /// Get the raw [out_c, out_h, out_w] float32 sigmoid heatmap from the last segment call.
 CRISPEMBED_API const float * crispembed_blla_heatmap(const crispembed_blla_context * ctx, int * out_c, int * out_h,
                                                      int * out_w);
 
 CRISPEMBED_API const char * crispembed_blla_last_error(const crispembed_blla_context * ctx);
+
+/// Cut one text line out of a page, with everything outside its outline black
+/// and the baseline straightened. Gives the same bytes as Kraken 7.3, whose
+/// baseline recognisers were trained on such images. Use it for outlines that
+/// follow the ink (corrected by hand, or imported from PAGE or ALTO). On the
+/// estimated bands of crispembed_blla_segment a plain crop reads as well.
+/// pixels: grey (channels 1) or RGB (3). baseline_xy and boundary_xy: x,y pairs
+/// in image pixels, fractions are cut off; n_* counts points. The baseline runs
+/// left to right in the image for every script. Needs no context and is safe to
+/// call from several threads. Returns *out_width * *out_height * channels bytes
+/// for crispembed_line_image_free(), or NULL for a baseline under 5 px, fewer
+/// than 3 outline points or with CRISPEMBED_KRAKEN_LINE_IMAGE=0.
+CRISPEMBED_API uint8_t * crispembed_line_image(const uint8_t * pixels, int width, int height, int channels,
+                                               const float * baseline_xy, int n_baseline, const float * boundary_xy,
+                                               int n_boundary, int * out_width, int * out_height);
+CRISPEMBED_API void crispembed_line_image_free(uint8_t * pixels);
 
 // ---------------------------------------------------------------------------
 // Named Entity Recognition — GLiNER zero-shot NER.

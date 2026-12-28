@@ -385,9 +385,128 @@ static int connected_components_8(const std::vector<uint8_t> & mask, int h, int 
     return next_label;
 }
 
+// ---------------------------------------------------------------------------
+// Reading order of Kraken 7.3 (polygonal_reading_order): lines of a region stay
+// together, and side-by-side blocks follow the text direction unless another
+// block lies across them.
+// ---------------------------------------------------------------------------
+
+struct Extent {
+    float x0 = 0.0f, y0 = 0.0f, x1 = 0.0f, y1 = 0.0f;
+    bool operator==(const Extent & o) const { return x0 == o.x0 && y0 == o.y0 && x1 == o.x1 && y1 == o.y1; }
+};
+
+static Extent extent_of(const std::vector<Point2f> & pts) {
+    Extent e{ pts[0].x, pts[0].y, pts[0].x, pts[0].y };
+    for (const auto & p : pts) {
+        e.x0 = std::min(e.x0, p.x);
+        e.y0 = std::min(e.y0, p.y);
+        e.x1 = std::max(e.x1, p.x);
+        e.y1 = std::max(e.y1, p.y);
+    }
+    return e;
+}
+
+static std::vector<size_t> order_extents(const std::vector<Extent> & b, bool rtl) {
+    const size_t n = b.size();
+    auto separated = [&](const Extent & u, const Extent & v) {
+        for (const auto & w : b) {
+            if (w == u || w == v) continue;
+            if (w.y1 < std::min(u.y0, v.y0) || w.y0 > std::max(u.y1, v.y1)) continue;
+            if (w.x0 < std::min(u.x1, v.x1) && w.x1 > std::max(u.x0, v.x0)) return true;
+        }
+        return false;
+    };
+    auto before = [&](size_t i, size_t j) {
+        const Extent &u = b[i], &v = b[j];
+        if (u.x0 < v.x1 && u.x1 > v.x0) return u.y0 < v.y0;
+        const bool first = rtl ? v.x1 <= u.x0 : u.x1 <= v.x0;
+        return i != j && first && !separated(u, v);
+    };
+    // Depth-first topological sort with an explicit stack of (node, next predecessor).
+    std::vector<uint8_t> seen(n, 0);
+    std::vector<size_t> out;
+    out.reserve(n);
+    std::vector<std::pair<size_t, size_t>> stack;
+    for (size_t k = 0; k < n; ++k) {
+        if (seen[k]) continue;
+        seen[k] = 1;
+        stack.push_back({ k, 0 });
+        while (!stack.empty()) {
+            const size_t node = stack.back().first;
+            size_t i = stack.back().second;
+            while (i < n && (seen[i] || !before(i, node))) ++i;
+            stack.back().second = i + 1;
+            if (i < n) {
+                seen[i] = 1;
+                stack.push_back({ i, 0 });
+            } else {
+                out.push_back(node);
+                stack.pop_back();
+            }
+        }
+    }
+    return out;
+}
+
+static Point2f polyline_middle(const std::vector<Point2f> & pts) {
+    auto len = [&](size_t i) { return std::hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y); };
+    float rest = 0.0f;
+    for (size_t i = 0; i + 1 < pts.size(); ++i) rest += len(i);
+    rest *= 0.5f;
+    for (size_t i = 0; i + 1 < pts.size(); ++i) {
+        const float l = len(i);
+        if (rest <= l && l > 0.0f) {
+            const float t = rest / l;
+            return { pts[i].x + t * (pts[i + 1].x - pts[i].x), pts[i].y + t * (pts[i + 1].y - pts[i].y) };
+        }
+        rest -= l;
+    }
+    return pts.back();
+}
+
+static bool point_in_polygon(const Point2f & p, const std::vector<Point2f> & poly) {
+    bool in = false;
+    for (size_t i = 0, j = poly.size() - 1; i < poly.size(); j = i++) {
+        const Point2f &a = poly[i], &b = poly[j];
+        if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) in = !in;
+    }
+    return in;
+}
+
+static std::vector<size_t> region_reading_order(const std::vector<LineOut> & lines,
+                                                const std::vector<RegionOut> & regions, bool rtl) {
+    std::vector<std::vector<size_t>> members(regions.size());
+    std::vector<std::vector<size_t>> blocks; // what each top-level extent stands for
+    std::vector<Extent> extents;
+    for (size_t i = 0; i < lines.size(); ++i) {
+        const Point2f mid = polyline_middle(lines[i].baseline);
+        size_t r = 0;
+        while (r < regions.size() && !point_in_polygon(mid, regions[r].polygon)) ++r;
+        if (r < regions.size()) {
+            members[r].push_back(i);
+        } else {
+            blocks.push_back({ i });
+            extents.push_back(extent_of(lines[i].baseline));
+        }
+    }
+    for (size_t r = 0; r < regions.size(); ++r) {
+        if (members[r].empty()) continue;
+        std::vector<Extent> inner;
+        for (size_t i : members[r]) inner.push_back(extent_of(lines[i].baseline));
+        std::vector<size_t> block;
+        for (size_t k : order_extents(inner, rtl)) block.push_back(members[r][k]);
+        blocks.push_back(std::move(block));
+        extents.push_back(extent_of(regions[r].polygon));
+    }
+    std::vector<size_t> out;
+    for (size_t b : order_extents(extents, rtl)) out.insert(out.end(), blocks[b].begin(), blocks[b].end());
+    return out;
+}
+
 static std::string vectorize_to_json(const float * heatmap, int channels, int hm_h, int hm_w, int orig_w, int orig_h,
                                      int start_sep_idx, int end_sep_idx, int baseline_idx, int region_idx,
-                                     float baseline_thresh, float region_thresh) {
+                                     float baseline_thresh, float region_thresh, bool rtl) {
     const float sx = float(orig_w) / float(std::max(1, hm_w));
     const float sy = float(orig_h) / float(std::max(1, hm_h));
     const size_t plane = (size_t)hm_h * hm_w;
@@ -642,6 +761,18 @@ static std::string vectorize_to_json(const float * heatmap, int channels, int hm
             ln.x1 = bx1;
             ln.y1 = by1;
         }
+
+        // The column order above stays the default for left-to-right pages.
+        if (rtl || core_env::on("CRISPEMBED_BLLA_KRAKEN_ORDER")) {
+            std::vector<LineOut> ordered;
+            ordered.reserve(lines.size());
+            for (size_t i : region_reading_order(lines, regions, rtl)) ordered.push_back(std::move(lines[i]));
+            lines = std::move(ordered);
+            for (size_t i = 0; i < lines.size(); ++i) {
+                lines[i].id = "l" + std::to_string(i);
+                if (rtl) lines[i].column = (int)cols.size() - 1 - lines[i].column;
+            }
+        }
     }
 
     // 5. Serialize to JSON
@@ -699,6 +830,7 @@ struct kraken_blla_context {
     int end_sep_idx = 1;
     int baseline_idx = 2;
     int region_idx = 3;
+    bool rtl = false;
     std::vector<BllaLayer> layers;
 
     std::vector<float> last_heatmap;
@@ -927,8 +1059,12 @@ extern "C" const char * kraken_blla_segment(kraken_blla_context * ctx, const uin
     const float bl_t = baseline_threshold > 0.0f ? baseline_threshold : 0.30f;
     const float rg_t = region_threshold > 0.0f ? region_threshold : 0.50f;
     ctx->last_json = vectorize_to_json(ctx->last_heatmap.data(), cur_c, cur_h, cur_w, width, height, ctx->start_sep_idx,
-                                       ctx->end_sep_idx, ctx->baseline_idx, ctx->region_idx, bl_t, rg_t);
+                                       ctx->end_sep_idx, ctx->baseline_idx, ctx->region_idx, bl_t, rg_t, ctx->rtl);
     return ctx->last_json.c_str();
+}
+
+extern "C" void kraken_blla_set_right_to_left(kraken_blla_context * ctx, int right_to_left) {
+    if (ctx) ctx->rtl = right_to_left != 0;
 }
 
 extern "C" const float * kraken_blla_heatmap(const kraken_blla_context * ctx, int * out_c, int * out_h, int * out_w) {
@@ -951,7 +1087,7 @@ extern "C" const char * kraken_blla_vectorize_heatmap(kraken_blla_context * ctx,
     const float bl_t = baseline_threshold > 0.0f ? baseline_threshold : 0.30f;
     const float rg_t = region_threshold > 0.0f ? region_threshold : 0.50f;
     ctx->last_json = vectorize_to_json(heatmap, channels, hm_h, hm_w, orig_w, orig_h, ctx->start_sep_idx,
-                                       ctx->end_sep_idx, ctx->baseline_idx, ctx->region_idx, bl_t, rg_t);
+                                       ctx->end_sep_idx, ctx->baseline_idx, ctx->region_idx, bl_t, rg_t, ctx->rtl);
     return ctx->last_json.c_str();
 }
 

@@ -6962,6 +6962,10 @@ extern "C" const char * crispembed_blla_segment(crispembed_blla_context * ctx, c
     return kraken_blla_segment(ctx->inner, pixels, width, height, channels, baseline_threshold, region_threshold);
 }
 
+extern "C" void crispembed_blla_set_right_to_left(crispembed_blla_context * ctx, int right_to_left) {
+    if (ctx) kraken_blla_set_right_to_left(ctx->inner, right_to_left);
+}
+
 extern "C" const float * crispembed_blla_heatmap(const crispembed_blla_context * ctx, int * out_c, int * out_h,
                                                  int * out_w) {
     if (!ctx || !ctx->inner) {
@@ -6976,6 +6980,41 @@ extern "C" const float * crispembed_blla_heatmap(const crispembed_blla_context *
 extern "C" const char * crispembed_blla_last_error(const crispembed_blla_context * ctx) {
     if (!ctx || !ctx->inner) return "null context";
     return kraken_blla_last_error(ctx->inner);
+}
+
+#include "kraken_line_image.h"
+
+extern "C" uint8_t * crispembed_line_image(const uint8_t * pixels, int width, int height, int channels,
+                                           const float * baseline_xy, int n_baseline, const float * boundary_xy,
+                                           int n_boundary, int * out_width, int * out_height) {
+    if (out_width) *out_width = 0;
+    if (out_height) *out_height = 0;
+    if (!baseline_xy || !boundary_xy || n_baseline < 2 || n_boundary < 3) return nullptr;
+    if (core_env::explicitly_off("CRISPEMBED_KRAKEN_LINE_IMAGE")) return nullptr;
+    auto points = [](const float * xy, int n) {
+        std::vector<kraken_line_image::point> out((size_t)n);
+        auto coord = [](float v) { return std::isfinite(v) ? (int)std::clamp(v, -1.0e6f, 1.0e6f) : 0; };
+        for (int i = 0; i < n; ++i) out[(size_t)i] = { coord(xy[2 * i]), coord(xy[2 * i + 1]) };
+        return out;
+    };
+    try {
+        int w = 0, h = 0;
+        const auto line = kraken_line_image::extract(pixels, width, height, channels, points(baseline_xy, n_baseline),
+                                                     points(boundary_xy, n_boundary), &w, &h);
+        if (line.empty()) return nullptr;
+        auto * out = (uint8_t *)std::malloc(line.size());
+        if (!out) return nullptr;
+        std::memcpy(out, line.data(), line.size());
+        if (out_width) *out_width = w;
+        if (out_height) *out_height = h;
+        return out;
+    } catch (const std::bad_alloc &) {
+        return nullptr;
+    }
+}
+
+extern "C" void crispembed_line_image_free(uint8_t * pixels) {
+    std::free(pixels);
 }
 
 // ---------------------------------------------------------------------------

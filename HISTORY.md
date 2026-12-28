@@ -1,3 +1,18 @@
+## Kraken line images and right-to-left order — 28 December 2026
+
+`crispembed_line_image` cuts a text line out of a page as Kraken 7.3 does: black
+outside the outline, baseline straightened. It gives the same bytes on 1,769 lines
+of 12 manuscript pages and on 410 generated ones. Before the port the original
+geometry was [compared with ours](tests/results/htr/kraken-lines/README.md) using one
+recogniser. True outlines beat boxes by 4.9 CER points [2.0, 8.6]. Kraken's detected
+outlines did not beat boxes measurably, so its ridge filter, path tracing and
+seam outlines were not ported.
+
+`crispembed_blla_set_right_to_left` orders columns for Arabic, Hebrew and Persian
+pages with Kraken's rule. On a Persian page with notes in the margin the share of
+line pairs in the right order rises from 41.9 to 92.6 %. Left-to-right output is
+unchanged.
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
