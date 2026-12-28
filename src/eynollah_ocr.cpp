@@ -153,7 +153,7 @@ struct eynollah_ocr_context {
     std::string text, error;
 
     ggml_tensor * lstm(const Lstm & l, ggml_tensor * x, bool reverse) {
-        ggml_context * g = model.graph_ctx;
+        ggml_context * g = model.g;
         const int64_t T = x->ne[1], B = x->ne[2];
         // The input half of every gate at once: [4H, T, B].
         ggml_tensor * in_gates = ggml_add(g, ggml_mul_mat(g, l.input, x), l.bias);
@@ -185,28 +185,24 @@ struct eynollah_ocr_context {
     }
 
     bool build() {
-        static const int channels[] = { 3, 64, 64, 128, 128, 256, 256, 512, 512 };
-        if (!model.begin(16384)) return false;
-        ggml_context * g = model.graph_ctx;
+        static const int channels[] = { 64, 64, 128, 128, 256, 256, 512, 512 };
+        ggml_context * g = model.g;
         const auto w = [&](const std::string & name, std::vector<int64_t> ne) {
-            return model.get(name, std::move(ne), error);
+            return model.weight(name, std::move(ne));
         };
 
-        input = ggml_new_tensor_4d(g, GGML_TYPE_F32, width, height, 3, kViews);
+        input = ggml_new_tensor_4d(g, GGML_TYPE_F32, 3, width, height, kViews);
         ggml_set_input(input);
         ggml_tensor * x = input;
         for (int i = 0; i < 8; ++i) {
             const std::string n = "conv." + std::to_string(i);
-            const bool last = i == 7;
-            ggml_tensor * k = w(n + ".weight", { last ? 1 : 3, last ? height / 2 : 3, channels[i], channels[i + 1] });
-            ggml_tensor * b = w(n + ".bias", { channels[i + 1] });
-            if (!k || !b) return false;
-            x = ggml_relu(g, eynollah::conv(g, k, b, x, 1, last ? 0 : 1));
-            if (i == 1 || i == 3) x = ggml_pool_2d(g, x, GGML_OP_POOL_MAX, 2, 1, 2, 1, 0, 0);
-            if (i == 5) x = ggml_pool_2d(g, x, GGML_OP_POOL_MAX, 2, 2, 2, 2, 0, 0);
+            x = i < 7 ? model.conv(n, x, channels[i], 3, 3, 1, 1) : model.conv(n, x, channels[i], 1, height / 2, 1, 0);
+            if (!x) return false;
+            x = ggml_relu(g, x);
+            if (i == 1 || i == 3) x = model.max_pool(x, { 2, 1, 2, 1 });
+            if (i == 5) x = model.max_pool(x, { 2, 2, 2, 2 });
         }
-        // [T, 1, C, B] at three widths.
-        const int64_t T = x->ne[0], C = x->ne[2];
+        const int64_t C = x->ne[0], T = x->ne[1]; // height 1
         ggml_tensor * sum = nullptr;
         for (int i = 0; i < 4; ++i) {
             const int64_t dim = i < 3 ? C : 2 * hidden;
@@ -219,8 +215,8 @@ struct eynollah_ocr_context {
             }
             ggml_tensor * seq = sum;
             if (i < 3) {
-                if (i) x = ggml_pool_2d(g, x, GGML_OP_POOL_MAX, 2, 1, 2, 1, 0, 0);
-                seq = ggml_cont(g, ggml_permute(g, ggml_reshape_3d(g, x, x->ne[0], C, kViews), 1, 0, 2, 3));
+                if (i) x = model.max_pool(x, { 2, 1, 2, 1 });
+                seq = ggml_reshape_3d(g, x, C, x->ne[1], kViews);
             }
             ggml_tensor * y = ggml_concat(g, lstm(l[0], seq, false), lstm(l[1], seq, true), 0);
             if (i && i < 3) { // repeat each step 2 or 4 times
@@ -231,18 +227,14 @@ struct eynollah_ocr_context {
             }
             sum = i == 0 || i == 3 ? y : ggml_add(g, sum, y);
         }
-        ggml_tensor * sw = w("steps.weight", { T, steps });
-        ggml_tensor * sb = w("steps.bias", { steps });
+        x = model.dense("steps", ggml_cont(g, ggml_permute(g, sum, 1, 0, 2, 3)), steps); // over time
         ggml_tensor * scale = w("norm.scale", { 2 * hidden });
         ggml_tensor * offset = w("norm.offset", { 2 * hidden });
-        ggml_tensor * hw = w("head.weight", { 2 * hidden, classes });
-        ggml_tensor * hb = w("head.bias", { classes });
-        if (!error.empty()) return false;
-        x = ggml_cont(g, ggml_permute(g, sum, 1, 0, 2, 3)); // [T, 2H, B]
-        x = ggml_add(g, ggml_mul_mat(g, sw, x), sb);
+        if (!x || !scale || !offset) return false;
         x = ggml_cont(g, ggml_permute(g, x, 1, 0, 2, 3)); // [2H, steps, B]
-        x = ggml_relu(g, ggml_add(g, ggml_mul(g, x, scale), offset));
-        output = ggml_soft_max(g, ggml_add(g, ggml_mul_mat(g, hw, x), hb));
+        x = model.dense("head", ggml_relu(g, ggml_add(g, ggml_mul(g, x, scale), offset)), classes);
+        if (!x) return false;
+        output = ggml_soft_max(g, x);
         return model.finish(output);
     }
 
@@ -258,8 +250,8 @@ struct eynollah_ocr_context {
             for (int x = 0; x < nw; ++x) {
                 const size_t src = (size_t)ys[(size_t)y] * p.w + xs[(size_t)x], dst = (size_t)y * width + x;
                 for (int c = 0; c < 3; ++c) {
-                    in[(size_t)c * plane + dst] = p.color[src * 3 + c] / 255.0f;
-                    in[(size_t)(3 + c) * plane + dst] = p.binary[src] / 255.0f;
+                    in[dst * 3 + (size_t)c] = p.color[src * 3 + (size_t)c] / 255.0f;
+                    in[(plane + dst) * 3 + (size_t)c] = p.binary[src] / 255.0f;
                 }
             }
         ggml_backend_tensor_set(input, in.data(), 0, in.size() * sizeof(float));
@@ -302,8 +294,8 @@ extern "C" eynollah_ocr_context * eynollah_ocr_init(const char * model_path, int
         fprintf(stderr, "eynollah_ocr: %s is not an Eynollah line OCR model (arch '%s')\n", model_path, arch.c_str());
         return nullptr;
     }
-    if (!ctx->model.load(model_path, n_threads, "eynollah_ocr") || !ctx->build()) {
-        fprintf(stderr, "eynollah_ocr: failed to load %s: %s\n", model_path, ctx->error.c_str());
+    if (!ctx->model.load(model_path, n_threads, "eynollah_ocr", 16384) || !ctx->build()) {
+        fprintf(stderr, "eynollah_ocr: failed to load %s: %s\n", model_path, ctx->model.error.c_str());
         return nullptr;
     }
     return ctx.release();
