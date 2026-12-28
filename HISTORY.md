@@ -1,3 +1,14 @@
+## Nuqta 4B vision layer 23 isolation — 28 December 2026
+
+The [matched-input replay](tests/results/ocr-portfolio/nuqta/4b/vision23.md)
+covered eight operators and reproduced the ordinary last-block output
+bit for bit. F32 storage and precise attention on their own left both
+calibrated failures. Precise normalization on the same F16 weights
+cleared both. The full PNG-to-text reruns matched all 46 original
+decisions through EOS with zero calibrated failures in 696 comparisons.
+Both strict failures remained at layer 23. The room-card line breaks
+were still lost and final score errors increased slightly on both crops.
+
 ## Nuqta 4B invoice and room decoder replay — 28 December 2026
 
 The [eight additional native runs](tests/results/ocr-portfolio/nuqta/4b/full-decoder.md#invoice-and-room-card-results)

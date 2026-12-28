@@ -270,6 +270,7 @@ struct crop {
 };
 
 #include "test_nuqta_ocr_operators.h"
+#include "test_nuqta_ocr_vision23.h"
 #include "test_nuqta_ocr_cross.h"
 #include "test_nuqta_ocr_prefill.h"
 
@@ -507,13 +508,15 @@ int main(int argc, char ** argv) {
         const bool png = track || (argc == 6 && string(argv[3]) == "--png");
         string mode = read ? "--read" : argc == 4 ? argv[3] : "full";
         const bool audit = mode == "--operators" || mode == "--linear";
-        require(read || png || audit || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger" || mode == "--trace-prefill")),
-                "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--operators|--linear|--prefill|--trace-prefill|--inject-merger|--png "
+        const bool last_vision = mode == "--vision23";
+        require(read || png || audit || last_vision || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger" || mode == "--trace-prefill")),
+                "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--operators|--linear|--vision23|--prefill|--trace-prefill|--inject-merger|--png "
                 "tokenizer.json crop.png|--history history.gguf tokenizer.json crop.png|"
                 "--cross history.gguf cross.gguf tokenizer.json crop.png]}");
         crop input;
         std::unique_ptr<nuqta_ocr::tokenizer> tokenizer;
         require(!large || (!track && !audit && mode != "--trace-prefill"), "unsupported 4B diagnostic mode");
+        require(!last_vision || large, "vision23 requires the 4B probe");
         if (read || png) {
             input.load(argv[argc - 1]);
             tokenizer = std::make_unique<nuqta_ocr::tokenizer>(argv[argc - 2], large ?
@@ -541,6 +544,10 @@ int main(int argc, char ** argv) {
         auto cleanup = std::unique_ptr<core_gguf::WeightLoad, void (*)(core_gguf::WeightLoad *)>(
             &loaded, [](auto * p) { core_gguf::free_weights(*p); });
         require(backend && core_gguf::load_weights(argv[1], backend.get(), "nuqta-probe", loaded, large), "load");
+        if (last_vision) {
+            vision23(test, loaded.tensors);
+            return test.failures ? 1 : 0;
+        }
         if (audit) {
             operators(test, loaded.tensors, mode == "--operators");
             return test.failures ? 1 : 0;

@@ -18,7 +18,7 @@ PROBE = PREFIX + "probe.0."
 MATRIX = "l.layers.1.linear_attn.in_proj_qkv.weight"
 
 
-def block_capture(taps, forward, block, hidden_states, *args, **kwargs):
+def block_capture(taps, forward, block, hidden_states, *args, index=0, **kwargs):
     if taps:
         return forward(block, hidden_states, *args, **kwargs)
 
@@ -27,12 +27,12 @@ def block_capture(taps, forward, block, hidden_states, *args, **kwargs):
             raise ValueError(f"Duplicate block tap {name}")
         taps[name] = value.detach().float().cpu().numpy().copy()
 
-    # Observe just the first vision block in the original eager prefill.
-    save(PREFIX + "embedded", hidden_states)
+    probe = PREFIX + f"probe.{index}."
+    save(PREFIX + (f"layer.{index - 1}" if index else "embedded"), hidden_states)
     with ExitStack() as stack:
         def tap(module, field):
             def record(_module, _args, output):
-                save(PROBE + field, output)
+                save(probe + field, output)
             stack.callback(module.register_forward_hook(record).remove)
 
         tap(block.norm1, "norm1")
@@ -42,10 +42,10 @@ def block_capture(taps, forward, block, hidden_states, *args, **kwargs):
         tap(block.mlp.linear_fc1, "up")
         tap(block.mlp.act_fn, "activation")
         tap(block.mlp.linear_fc2, "down")
-        handle = block.attn.proj.register_forward_pre_hook(lambda module, inputs: save(PROBE + "pooled", inputs[0]))
+        handle = block.attn.proj.register_forward_pre_hook(lambda module, inputs: save(probe + "pooled", inputs[0]))
         stack.callback(handle.remove)
         result = forward(block, hidden_states, *args, **kwargs)
-    save(PREFIX + "layer.0", result)
+    save(PREFIX + f"layer.{index}", result)
     return result
 
 

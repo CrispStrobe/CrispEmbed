@@ -93,6 +93,9 @@ The two calibration misses at F16, the quantized intermediate
 differences, full-size page accuracy and the compact package target
 remain relevant to an app release.
 
+The [layer 23 replay](vision23.md) compares matched operator inputs and
+records which existing arithmetic switches clear both calibrated failures.
+
 ## Replay
 
 Use the model, processor, author source and dependency versions in
