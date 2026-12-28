@@ -6,44 +6,15 @@ import hashlib
 import io
 import json
 from pathlib import Path
-import re
 
 import requests
 import torch
 from torch.nn import functional as F
 
+from arabic_text import EXTENSION, IDS, LABELS, LETTERS, SOURCES, WINDOW, keys, words
 from common import Tagger, convert, write_tensors
 
-SOURCES = Path(__file__).with_name("arabic_sources.json")
-LETTERS = "ابتثجحخدذرزسشصضطظعغفقكلمنهوىيءآأؤإئة"
-IDS = {c: i + 1 for i, c in enumerate(" " + LETTERS)}
-VOWELS = ["", "َ", "ُ", "ِ", "ْ", "ً", "ٌ", "ٍ"]
-LABELS = VOWELS + ["ّ" + d for d in VOWELS if d != "ْ"]
-WORD = re.compile("[" + LETTERS + "ً-ْٰ]+")
-LETTER = re.compile("([" + LETTERS + "])([ً-ْٰ]*)")
 BASE = "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/"
-WINDOW = 128
-
-
-def words(text):
-    for w in WORD.findall(text.replace("ٱ", "ا")):
-        chars = LETTER.findall(w)
-        if not chars:
-            continue
-        def mark(d):
-            v = d.replace("ّ", "").replace("ٰ", "")
-            d = ("ّ" if "ّ" in d else "") + v
-            return LABELS.index(d) if d in LABELS else -100
-        yield "".join(c for c, _ in chars), [mark(d) for _, d in chars]
-
-
-def keys(row):
-    plain = " ".join(w for w, _ in row).translate(str.maketrans("أآإى", "اااي"))
-    seq = plain.split()
-    return {plain} | {" ".join(seq[i:i+8]) for i in range(len(seq)-7)}
-
-
-EXTENSION = SOURCES.with_name("arabic_extension.json")
 
 
 def prepare(folder, expanded=False):
@@ -123,35 +94,38 @@ def windows(groups):
             yield x, y, final
 
 
-def tensors(rows, device):
-    data = [v for v in windows(rows) if max(v[1]) > 0]
+def tensors(rows, device, encode=windows, minimum=1):
+    data = [v for v in encode(rows) if max(v[1]) >= minimum]
+    if not data:
+        raise ValueError("split has no usable Arabic supervision")
     return [torch.tensor([a + [pad]*(WINDOW-len(a)) for a in values], device=device)
             for values, pad in zip(zip(*data), [0, -100, False], strict=True)]
 
 
-def write(model, target, weights, dtype):
+def write(model, target, weights, dtype, ids=IDS, spaces=frozenset(), name="Crisp Arabic prose pilot"):
     w = convert.Writer(str(target), dtype)
-    w.header(name="Crisp Arabic prose pilot", author="CrispStrobe", licence="CC-BY-4.0",
+    w.header(name=name, author="CrispStrobe", licence="CC-BY-4.0",
              url="https://github.com/CrispStrobe/CrispEmbed", language="ar", source=weights,
              **{"rnn.kind": "lstm", "rnn.layers": 2, "rnn.merge": "sum"},
              window=WINDOW, overlap=64, unknown_id=0)
-    w.characters(IDS | {"ٱ": IDS["ا"]}, set(range(0x64b, 0x653)) | {0x670, 0x640})
+    w.characters(ids | {"ٱ": ids["ا"]}, set(range(0x64b, 0x653)) | {0x670, 0x640}, spaces)
     w.heads([("marks", LABELS, LETTERS + "ٱ")])
     write_tensors(w, model, ["marks"])
 
 
-def train(splits, out, epochs, width):
+def train(splits, out, epochs, width, *, encode=windows, ids=IDS, spaces=frozenset(), candidate=False):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(291226)
     torch.set_num_threads(2)
     train_x, train_y, train_end = tensors([row for role, rows in splits.values()
-                                          if role == "train" for row in rows], device)
+                                          if role == "train" for row in rows], device, encode, 0 if candidate else 1)
     dx, dy, end = tensors([row for role, rows in splits.values()
-                           if role == "dev" for row in rows], device)
-    model = Tagger(len(IDS)+1, width, [len(LABELS)], 0.18).to(device)
+                           if role == "dev" for row in rows], device, encode, 0 if candidate else 1)
+    model = Tagger(max(ids.values())+1, width, [len(LABELS)], 0.18).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.003)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, epochs, eta_min=0.00015)
     best, history = -1, []
+    end_name = "grammatical" if candidate else "final"
     weights = out / "arabic.pt"
     for epoch in range(epochs):
         model.train()
@@ -160,7 +134,7 @@ def train(splits, out, epochs, width):
             logits = model(train_x[i])[0]
             y = train_y[i]
             raw = F.cross_entropy(logits.transpose(1, 2), y, reduction="none")
-            # Account separately for the less frequent word-final decisions.
+            # Weight the positions designated by the recipe for ending decisions.
             loss = (raw * (1 + 0.5 * train_end[i])).sum() / (y >= 0).sum()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1, error_if_nonfinite=True)
@@ -171,15 +145,16 @@ def train(splits, out, epochs, width):
             pred = torch.cat([model(x)[0].argmax(-1) for x in dx.split(128)])
             hits = int((pred == dy).sum())
             history.append(dict(epoch=epoch+1, hits=hits, total=int((dy >= 0).sum()),
-                                final_hits=int(((pred == dy) & end).sum()),
-                                final_total=int(((dy >= 0) & end).sum())))
+                                **{f"{end_name}_hits": int(((pred == dy) & end).sum()),
+                                   f"{end_name}_total": int(((dy >= 0) & end).sum())}))
             print(history[-1], flush=True)
             if hits > best:
                 best = hits
                 torch.save(model.state_dict(), weights)
     model.cpu().load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
     for kind in ("f32", "f16", "q8_0"):
-        write(model, out / f"arabic-{kind}.gguf", weights, kind)
+        name = "Crisp Arabic prose candidate" if candidate else "Crisp Arabic prose pilot"
+        write(model, out / f"arabic-{kind}.gguf", weights, kind, ids, spaces, name)
     return history
 
 
