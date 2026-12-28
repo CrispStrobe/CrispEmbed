@@ -43,3 +43,9 @@ Each of the four published GGUFs reproduced the original text
 `أبجدية عربية` when opened by the native CrispEmbed CLI on the
 same verified printed crop. The [publication receipt](experimental-downloads.json)
 records the immutable revisions, hashes and explicit-path runs.
+
+Kaggle also rebuilt the registered CLI and started it with an empty
+model cache. All four aliases downloaded the pinned files and produced
+the printed reference. The two primary aliases repeated the result
+offline. The CLI rejected an unset runtime gate, a missing tokenizer,
+and the other size's tokenizer. The receipt includes all nine results.

@@ -1,3 +1,12 @@
+## Experimental native Nuqta packages and aliases — 28 December 2026
+
+The [native download receipt](tests/results/ocr-portfolio/nuqta/experimental-downloads.md)
+records four published Q4_K variants across Nuqta 0.8B and 4B.
+CrispEmbed's unified CPU OCR route installs the exact tokenizer for each
+size. All four aliases downloaded their pinned files and reproduced the
+printed Arabic reference. Both size defaults replayed offline. The
+same CLI rejected a disabled runtime and missing or wrong tokenizers.
+
 ## Nuqta 4B two-column page holdout — 28 December 2026
 
 The [independent printed form](tests/results/ocr-portfolio/nuqta/4b/delivery-page/README.md)
