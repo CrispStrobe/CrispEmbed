@@ -1,3 +1,15 @@
+## Nuqta 4B two-column page holdout — 28 December 2026
+
+The [independent printed form](tests/results/ocr-portfolio/nuqta/4b/delivery-page/README.md)
+returned identical text in the published 0.8B and 4B readers at both
+resolutions. All five label–number pairs survived in row-first order.
+Line formatting was lost. The 4B published reader took 1127 seconds
+on the full-resolution form versus 306 seconds for 0.8B on the same
+one-thread worker. On the bounded whole page, precise normalization
+reduced calibrated F16 failures from 70 to 16. Both settings matched
+all 38 original token decisions. The new holdout leaves the native
+parity and compact recipe gates open.
+
 ## Nuqta 4B vision layer 23 isolation — 28 December 2026
 
 The [matched-input replay](tests/results/ocr-portfolio/nuqta/4b/vision23.md)

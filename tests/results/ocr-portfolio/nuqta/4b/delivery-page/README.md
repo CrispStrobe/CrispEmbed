@@ -51,6 +51,34 @@ published readers. The capture verified 2,785 F32 GGUF taps and 2,787
 typed NPZ arrays. The oneDNN and other control results are in the original
 capture manifest.
 
+## Native F16 comparison on the bounded whole page
+
+Kaggle replayed the same binary, F16 checkpoint and verified reference
+with default arithmetic and with precise vision normalization. Both
+matched the prepared pixels, all 293 prompt tokens and all 38 original
+token decisions through EOS. The transcripts were identical to the
+original model's. Each run covered 378 comparisons.
+
+| Measurement | Default | Precise normalization |
+|---|---:|---:|
+| Strict failures | 75 | 31 |
+| Calibrated failures | 70 | 16 |
+| Vision layer 22 maximum absolute error | 0.008885 | 0.006409 |
+| Vision layer 23 maximum absolute error | 0.878052 | 0.290283 |
+| Vision merger maximum absolute error | 0.00018668 | 0.00009561 |
+| Maximum score error | 0.00046122 | 0.00011778 |
+| Cold wall time | 1475.5 s | 1331.3 s |
+| Peak RSS | 16.99 GiB | 16.63 GiB |
+
+Precise normalization brought layer 23 under this input's original
+CPU calibration limit of 0.341844. The layer 22 result still exceeded
+0.006349. Both runs first exceeded the strict limit at layer 10.
+The remaining failures extend into decoder hidden states and KV
+cache. Keep precise normalization in the diagnostic until further
+work explains those differences. The full-resolution results above
+measure the published pairs. The F16 native parity result applies to
+the lower-resolution input.
+
 ## Reproduction
 
 The [fixture manifest](fixtures/truth.json) records the font hash,
@@ -69,3 +97,17 @@ The [source-capture receipt](source-capture.json) pins the prepared
 image and reference files. The [runtime receipt](shipping.json) stores
 the full texts, fail/empty results, numerical fields and alternate
 order scores.
+
+For the [native replay receipt](native.json), build and convert with the
+[F16 instructions](../full-decoder.md#replay). Use the `prepared.png`
+from this source capture as the input. Run the F16 native command
+twice with the following switch and retain both verified logs.
+
+```bash
+for norm in 0 1; do
+  CRISPEMBED_QWEN35_VISION_PRECISE_NORM=$norm \
+    "$OUT/build/test-nuqta-ocr-diff" "$OUT/f16.gguf" "$OUT/page/official-delta.gguf" \
+    --png "$MODEL/tokenizer.json" "$OUT/page/prepared.png" > "$OUT/page/norm-$norm.diff" || test $? = 1
+  python3 tools/nuqta_ocr_report.py "$OUT/page/capture.json" "$OUT/page/norm-$norm.diff" f16 --4b
+done
+```
