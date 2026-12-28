@@ -1,0 +1,407 @@
+{
+  "use": "evaluation_only",
+  "status": "needs_review",
+  "language": "fa",
+  "source": {
+    "url": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+    "sha256": "506f319c606b463b557673f9afa98851489c00027ffc5fd1c12bf2d065d0d29e",
+    "license": "CC BY 4.0",
+    "credit": "Besnik Fetahu, Sudipta Kar, Zhiyu Chen, Oleg Rokhlenko and Shervin Malmasi"
+  },
+  "exclusions": {
+    "multiconer_train": "9a5f7cf628791375fce6934af48d71704cf3391e31e247760ec9b2657a7d4261",
+    "pos": "8d59f6e580d632ef025927ed84ab5cd7122b96415e3c06cd25ec3b2284cc5d44",
+    "perdt": "baf0ca4aad2197535939fb40ca07feadd61272cd8782368dc65be7c7c2f22895",
+    "seraji": "93379b9665b518ed6a384eb792d24e42ad832ff06eb15f8acdf22830d6b05417"
+  },
+  "candidates": 823,
+  "retained": 681,
+  "panels": {
+    "persian-multiconer": [
+      {
+        "id": "000bd33d5edc95f18a596a9f0d6038dba69544e48c3ee3ad57aa49680c7cd391",
+        "ref": "dev:112",
+        "segment": 0,
+        "text": "منصور یکم ( منصور بن نوح ) ، معروف به امیر سدید ( ۳۵۰ – ۳۶۵ ه . ق )",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0057557864c63f6ed56bbca3ffb016429d6d24c87b2d3aa673101eced14ed8f6",
+        "ref": "dev:150",
+        "segment": 0,
+        "text": "داعش در ۱۶ نوامبر ۲۰۱۴ ویدیویی را منتشر کرد که نشان می داد جان جهادی بالای سر یک انسان بریده ایستاده است .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "00645ca5844b27d587e9efd4efe305f9bf65e2dfe2885303b7dc68645070680f",
+        "ref": "dev:37",
+        "segment": 0,
+        "text": "در سال ۱۸۵۱ به عنوان استاد در دانشگاه ماربرگ پذیرفته شد و در ۱۸۶۵ به دانشگاه لایپزیگ فراخوانده شد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0085804aeb7e3857517a8aae66b2b97da966331dea7457b6bb4fae5a07efb05e",
+        "ref": "dev:623",
+        "segment": 0,
+        "text": "مخفیگاه های زیر زمینی کاخ توپکاپی با کمک دوستش مارک داکاسیوس می رود .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "00cd44f488abca7068de3ba3409375964ba48e85840834f742edbb07e93b73f3",
+        "ref": "dev:536",
+        "segment": 0,
+        "text": "سایچو راهب ، ساخت نیایشگاه معبد انریاکو را به پایان برد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "016f942d4a3a8ad38bde0cc41ae96505f8e755b3f764dbfe4c26cdae94893880",
+        "ref": "dev:28",
+        "segment": 0,
+        "text": "افتتاح و بهره برداری از خط سیرجان تزرج",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0174a186230aded679d923dce5d7c875964b3191edbfd9d3fcd531c189387eb6",
+        "ref": "dev:393",
+        "segment": 0,
+        "text": "بوبو استوارت در نقش پیتر دراگسولف",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "020ca0e131b5d1369b62e991beb0a87dee03f66622792e1e187f74ddf2511d5c",
+        "ref": "dev:273",
+        "segment": 0,
+        "text": "این مغز می تواند به تنهایی یا آجیل با ترکیب سایر مغزها نظیر بادام ، پسته ، فندق و …",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "02287d7085c072c96028ee752ded84471bc433b4f1bad1fb93284eebeb5ae4cd",
+        "ref": "dev:508",
+        "segment": 0,
+        "text": "آرویو در این دانشگاه با بیل کلینتون نیز آشنا شد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "022e53849fd6ddf41643a30aa364d5b41cb7ea067d75f1a289caf997827bd482",
+        "ref": "dev:486",
+        "segment": 0,
+        "text": "سومین مجمع در ژوئیه ۱۹۵۴ برگزار شد و آوتیک ایساهاکیان دوباره انتخاب شد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "02deacb9f590adf4626f213d72c668ad68d8098b7083c13578b2698dbc9fad85",
+        "ref": "dev:255",
+        "segment": 0,
+        "text": "در ۱۳۵۱ داریوش فیلم بلند « بی‌تا » را با بازیگری گوگوش و سنا ضیائیان ساخت که با استقبال بسیار تماشاگران روبرو شد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "045094a6abdc6d388d14aee9fe5e080b50a08427f0efb42c08c74dd577c66da4",
+        "ref": "dev:571",
+        "segment": 0,
+        "text": "این بازی با داستانی نامرتبط ، قبل از دراکولا ۴ : سایه اژدها می باشد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "045db08aacb7ad7480453496f1e5ab35cda3542fd065aacb4c6ebb45c9680a45",
+        "ref": "dev:577",
+        "segment": 0,
+        "text": "کروم یکی از دوازده مرورگر ارائه شده در بروزر چویس به کاربران منطقه اقتصادی اروپایی مایکروسافت ویندوز در سال ۲۰۱۰ بود .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "05069966f3adecce91f1320bfcf74048e5c41bfa6e2b654d1f08b8a521902f9b",
+        "ref": "dev:434",
+        "segment": 0,
+        "text": "در واقع تأمین کننده های قطعات بسترن بی۳۰ و فولکس واگن جتا در بسیاری از اجزا نظیر موتور و سیستم تعلیق و سیستم های برقی و …",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "05d5a6b8fefdd965ceb8ca8b745d8c2dae9544d25cf2ad1d47941056ad852844",
+        "ref": "dev:261",
+        "segment": 0,
+        "text": "او برای فیلم دی‌بولت‌ها کی هستند و از کجا نوزده فرزند آورده‌اند؟",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0654227e2fb0b5519ed865e9d7e5df0dff584960e3d61787e5e8fc4d04e061d3",
+        "ref": "dev:96",
+        "segment": 0,
+        "text": "سپس به مسجد منوفی در شرابیه رفت و در سال ۱۹۶۲ امامت و سخنرانی در مسجد عین الحیات ، در خیابان مصر و سودان در منطقه حدائق القبة قاهره را برعهده گرفت .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "066a380fd1254ef4003e73446abb98af35be4a0abe6b2145746581ac6588d9d9",
+        "ref": "dev:93",
+        "segment": 0,
+        "text": "از سال ۲۰۰۷ ، این عنوان متعلق به عراق است که احتمالاً ۱۵۰۰ سرباز خارجی را ربوده است .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "072eb9e6bab06a17e183deb4dd2e74f468b88676ec25eedd2067ad3a01e893e7",
+        "ref": "dev:660",
+        "segment": 0,
+        "text": "آن ها واکنش های بسیار زیادی را در پی انتشار آلبوم درخواست شیطانی شاهنشاهان آن‌ها در سال ۱۹۶۷ دریافت کردند .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "07328c7f3a56a5837daf2de344b3c82ce9904fa753a0eff60d3cdc7d8e2f8edf",
+        "ref": "dev:319",
+        "segment": 0,
+        "text": "یو آه-این در نقش مون جه شین ، ملقب به « گول او »",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0741d488b6fcb85302877f22f497c9c037833723e1c6dc69de744522a736c95e",
+        "ref": "dev:841",
+        "segment": 0,
+        "text": "چارلز فرزند فرد سی. کوک ، یکی از مؤسسان شرکت صنایع کوک در سال ۱۹۴۰ است .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "076421a521e355282a9b3711595c351f1417aa946a068024201ccb12149153fd",
+        "ref": "dev:358",
+        "segment": 0,
+        "text": "در مراسم تشییع پیکر بهرام زند حامد عزیزی در کنار دیگر جوانان دوبله از این استاد دوبلاژ سخن گفت",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "076ef2fc0061ab8386410f90b1b8029cc67710d261a042d5ad7a2e8bb660c83e",
+        "ref": "dev:823",
+        "segment": 0,
+        "text": "را می گذارند و اغلب با زیپ باز و بسته می شود .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "07d61d32c7f4be1f7f20380e0d7ab5f959293986b3df933534368c8f8a39ac0c",
+        "ref": "dev:196",
+        "segment": 0,
+        "text": "ریتا پارسکیل ، مادر او نیز صاحب یک کسب‌وکار کوچک بود .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "07fdeed9476295dc29906ecb3740b1790d1f50c491616ce2cb21db903618c8f2",
+        "ref": "dev:562",
+        "segment": 0,
+        "text": "پژو تیپ ۱۸۴ ( ) یک خودروی سایز بزرگ شرکتی بود که بین سالهای ۱۹۲۸ تا ۱۹۲۹ توسط خودروساز فرانسوی پژو در کارخانه ایسی لس مولینو تولید شد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "084a52ff4883765fed671eb2bd86d2c908d7642133f3a7603dbfcd7b476a17c5",
+        "ref": "dev:791",
+        "segment": 0,
+        "text": "از این رو ، چهار فروند جنگنده سوخو ۳۵ اس به پایگاه هوایی حمیمیم در ساحل مدیترانه اعزام شدند .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "08d27fdeee011107813c010872aa267c0f482637f17d208a27e37a08ee48096c",
+        "ref": "dev:321",
+        "segment": 0,
+        "text": "برایان کرانستون – ترامبو در نقش دالتون ترامبو ‡",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "09e82e3a834cdd185b046de49ef4270b0be851b272bd8ad846e4dcd91d5ce553",
+        "ref": "dev:277",
+        "segment": 0,
+        "text": "در برخی از رستوران ها با این کرم ها پیش غذا درست می کنند .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0a0182556015a07bad7b4fd303c83c8f449d0f2f77b7a80d04add821dca6743f",
+        "ref": "dev:542",
+        "segment": 0,
+        "text": "کتابخانهٔ اسناد و کتاب های نادر باینیکی ( ) یک بایگانی ادبی و کتابخانه کتب نادر در کتابخانه دانشگاه ییل در نیوهیون، کنتیکت است .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0a3de1685be26828af8bf01b1850b82085624dae75f2a84c8b60c4ecb8253c8f",
+        "ref": "dev:138",
+        "segment": 0,
+        "text": "نخستین دریافت کننده این جایزه یان هوخندایک بود .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0a7603a09b3803b86e1fe2860a33257769d0658c9f8324d46816f58446336454",
+        "ref": "dev:384",
+        "segment": 0,
+        "text": "جولیا رابرتس برای فیلم زن زیبا",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0b764e2a6db1a383f1b4a94e3795237accdb23f5333002da63309b72ec4e1d7d",
+        "ref": "dev:570",
+        "segment": 0,
+        "text": "این افزونه امکان نوشتن دستورالعمل های ساخت بیلد را بوسیله کدهای گرووی می داد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0b881f015f920b78473a1cabb4eb714581081a41e08b46643ac844df25c408a8",
+        "ref": "dev:41",
+        "segment": 0,
+        "text": "به انگلستان رفت و در آن جا اقامت کرد ، پس از مدتی دربار بریتانیا به کار وی علاقه مند شد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0b8b1c98ef4d58a3d99e383fc5c1f2e2c61ce8b34a0dc071e8a1db1ed24de520",
+        "ref": "dev:768",
+        "segment": 0,
+        "text": "دیپلمات به فردی گفته می شود که دارای یک مقام رسمی از سوی دولت خود بوده و مسئولیت اجرای تصمیمات مربوط به سیاست خارجی را بر عهده دارد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0bc66d650662529fb57219bd3703e8561f85da11246b612b4e0817c40f527385",
+        "ref": "dev:217",
+        "segment": 0,
+        "text": "او بخش عمده ای از دهه ۸۰ را به نوشتن و کارگردانی سریال عظیم در چشم باد می گذراند .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0bfe331488aba23c0a5bb21d63361cdf87415386c37b3758cef6722d3b4ea6fd",
+        "ref": "dev:177",
+        "segment": 0,
+        "text": "این امر به ایجاد چند جانبه جامعه ملل منجر شد ( که پس از ۲۶ سال با شکست منحل شد ) .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0c2a69c9f379191df57bf77ea7efa45079a377e400421892c9e7f05e68a78662",
+        "ref": "dev:129",
+        "segment": 0,
+        "text": "پروفسور روتر و هانس کلسن از طرفداران این نظریه می باشند .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0ce4718f8df3ed5480c4812eb62a2aa331badf1e691c21b79d147c73a73af808",
+        "ref": "dev:186",
+        "segment": 0,
+        "text": "حزب جمهوری‌خواهان نیز توانست با تصاحب ۱۰۰ کرسی از ۵۷۷ کرسی ، همچنان از جایگاه خود به عنوان حزب شماره دو در مجلس فرانسه محافظت کند .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0d726d8e3ebaec5a9a0007925d66574ad170f42999fb1f129062a3680c213385",
+        "ref": "dev:337",
+        "segment": 0,
+        "text": "دورتی از دسامبر سال 2016 تا اکتبر 2020 با ستاره فیلم فرزندان ( فیلم ۲۰۱۵ ) ، داو کامرون در ارتباط بوده است .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0df138807dc0c11b38ad8ceae3eb7c29567286837cf2af2797f021d57f2ccc87",
+        "ref": "dev:314",
+        "segment": 0,
+        "text": "الکساندر دارسی ، باربارا ولنتین ، هارالد مارش",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0f6b045467728f87f8f14fa40fc9a9d4666d93bb2a07b232ee158961d2565631",
+        "ref": "dev:853",
+        "segment": 0,
+        "text": "بیشتر مردم شهر بار از لباس محلی استفاده می کنند .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "0fedd4f8603a973c86a7e897ecbf18ade6125eb47f8fdda72e7badc82d275faa",
+        "ref": "dev:581",
+        "segment": 0,
+        "text": "در بریتانیا در ۱۵ ژوئن ۲۰۰۷ برای خرده فروشی عرضه شد و برای مدت محدودی شامل اولین بازی سازنده uplink بود .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "1100685f45953ebe0f44acf6f730780904211ad9942571d719ef7f92cf999c80",
+        "ref": "dev:422",
+        "segment": 0,
+        "text": "دالایی لاما با پاپ پل ششم در واتیکان در سال ۱۹۷۳ دیدار کرد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "1121862fcaa512db5611d2ea1ea5cea716201fd10e9e08a376ccfdbcdf38d342",
+        "ref": "dev:432",
+        "segment": 0,
+        "text": "تد باندی در تاریخ ۲۴ ژانویه ۱۹۸۹ ، در ساعت ۷ : ۱۶ صبح به وقت شرق آمریکا ، در زندان ریفورد با صندلی الکتریکی اعدام شد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "122894843201dbf63d5feb6ccead982d67935099d77af87e78fa98eba2bda919",
+        "ref": "dev:281",
+        "segment": 0,
+        "text": "وی در تئاتر ، نقش مادام کاملیا و پاملا را ایفا می نمود و لباس هایی را می پوشید که توسط « لوئیجی ساپلی » طراحی شده بود .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "1269e4bd39d730259e289bf7a2288b2f6b4666f98d986b02eb54b99c2bc7002e",
+        "ref": "dev:197",
+        "segment": 0,
+        "text": "دیسکو ( ) پانزدهمین آلبوم استودیویی خواننده استرالیایی کایلی مینوگ است که در ۶ نوامبر ۲۰۲۰ توسط بی‌ام‌جی رایتز منیج‌منت منتشر شد .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "12a5eb7fb2990059051e290a7fb7d51b13a98f7b687ba8a205084a86f0c3514a",
+        "ref": "dev:790",
+        "segment": 0,
+        "text": "پوینت هوپ، آلاسکا ( pho ) – فرودگاه پوینت هوپ",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "12b03737839f444a7c507365fff8bf4493df4d5cdedcc839a58fab7cd1788eb0",
+        "ref": "dev:658",
+        "segment": 0,
+        "text": "برای باس آهنگ ، او به دنبال ساخت قطعه ای مشابه ترانهٔ « بیلی جین » اما متمایز بود .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      },
+      {
+        "id": "12fa6a5274115e84bb054e660c6644f710fe2354ac2a3941f4df86fd734b8f49",
+        "ref": "dev:152",
+        "segment": 0,
+        "text": "برنارد لوئیس می گوید علی بن موسی در بخشِ بزرگی از زندگی اش ، نقشی سیاسی نداشت ، اما به خاطر علم و تقوایش معروف بود .",
+        "source": "https://huggingface.co/datasets/MultiCoNER/multiconer_v2/resolve/4be2d62c912977ee26ed14d2553a4fe17ca3d980/FA-Farsi/fa_dev.conll",
+        "genre": "persian-multiconer"
+      }
+    ]
+  }
+}

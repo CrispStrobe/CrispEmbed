@@ -1,3 +1,7 @@
+## Persian proper-noun supervision — 28 December 2026
+
+The [Persian name comparison](docs/validation/nlp/persian-names/README.md) raises proper-noun F1 from 46.53% to 51.54% on PerDT. Overall POS rises from 93.10% to 93.22% there and falls from 84.94% to 83.98% on Seraji. Keep the existing default.
+
 ## Arabic POS across clitic splits — 28 December 2026
 
 The [matched continuations](docs/validation/nlp/arabic-split-distillation/README.md) measured POS distillation between supplied and predicted splits. The distilled model scored 94.78% on PADT and 77.64% on PUD. The release scored 94.79% and 79.19%.
