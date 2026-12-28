@@ -18,6 +18,8 @@ The [contextual Qurʾanic Arabic encoder](validation/nlp/tafsir-encoder/README.m
 
 The [optional Biblical Hebrew checkpoint](validation/nlp/hebrew-biblical/README.md) uses the alias `nlp-he-v3-biblical`. Pointed Jonah stem-tag agreement rose from 32.01% to 64.38% in the first seed and reached 64.20% in the second. Modern Hebrew retains its existing default.
 
+For biblical passages try `nlp-he-v3-biblical-library`, the [31-book Hebrew model](validation/nlp/hebrew-library/README.md). Its native and browser versions use the same 10.9 MB download. Use `nlp-he-v3-distilled` for modern Hebrew.
+
 The [broader-book Biblical Hebrew checkpoint](validation/nlp/hebrew-broader-books/README.md) uses `nlp-he-v3-biblical-broader`. It reaches 75.59% coarse agreement on pointed Jonah and 70.62% on pointed Esther. The comparison uses supplied words. The standard Hebrew selection uses the general checkpoint.
 
 ## Try the released tools

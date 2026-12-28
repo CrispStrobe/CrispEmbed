@@ -84,6 +84,8 @@ CrispStrobe trained the POS weights from random initialization on permitted text
 
 Restricted treebanks were used for evaluation only in our training pipeline. Upstream teachers have separate histories. Teacher errors propagate. Entity supervision varies by language, including small seed lists for Greek and Latin. Scores on news, parliament and specific classical authors do not establish accuracy on other periods or religious texts. Review output before scholarly or editorial use. No automatic corrections are intended.
 
+The [31-book Biblical Hebrew model](hebrew-biblical-library/README.md) includes two-seed results on five held-out books and additional native precision checks on Ruth.
+
 ## Optional refinements
 
 The [refinement folder](refinement) contains separate experimental Greek and Hebrew checkpoints. Expanded Greek Q8 scored 87.50% POS on Perseus. Hebrew with component supervision scored 91.27% on Knesset, with a confidence interval for the gain that includes zero. See the [paired comparisons and source notes](refinement/README.md). The root files remain unchanged.

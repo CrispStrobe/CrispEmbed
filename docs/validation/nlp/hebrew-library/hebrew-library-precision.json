@@ -1,0 +1,46 @@
+{
+  "291229": {
+    "reference": "086de635634a0f340df05c3306d852669390f85a2ca8d90251c8540c661cbed7",
+    "release": "6f9487fd1016bd6200d93e7e9914bcbf1180fa481c4cc3f532155cd34e3ac261",
+    "bare": {
+      "words": 1295,
+      "changes": 5,
+      "scored": 984,
+      "f32_correct": 875,
+      "release_correct": 877,
+      "fixed": 3,
+      "broken": 1
+    },
+    "pointed": {
+      "words": 1295,
+      "changes": 3,
+      "scored": 984,
+      "f32_correct": 900,
+      "release_correct": 900,
+      "fixed": 0,
+      "broken": 0
+    }
+  },
+  "291230": {
+    "reference": "daf9fe48871afe4c245e62f0e1184e117004b0809dd011cf825dea1a851d7fa1",
+    "release": "88a40c0e03cfbded05c3ca14610ba0cf57881c1be6e5f197c825cc2dfa5dca79",
+    "bare": {
+      "words": 1295,
+      "changes": 2,
+      "scored": 984,
+      "f32_correct": 887,
+      "release_correct": 888,
+      "fixed": 1,
+      "broken": 0
+    },
+    "pointed": {
+      "words": 1295,
+      "changes": 2,
+      "scored": 984,
+      "f32_correct": 900,
+      "release_correct": 900,
+      "fixed": 0,
+      "broken": 0
+    }
+  }
+}
