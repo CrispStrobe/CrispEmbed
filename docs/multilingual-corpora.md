@@ -18,12 +18,14 @@ The [optional Biblical Hebrew checkpoint](validation/nlp/hebrew-biblical/README.
 
 The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.
 
-The unsigned Linux x86-64 previews include the desktop applications, CLIs, parser and verse scanner. Both launchers use the calibrated Arabic helper by default. Each application downloads the selected models separately. Use AVX2, GTK 3, libsecret, glibc 2.38+ and GLIBCXX_3.4.32+.
+The unsigned Linux x86-64 previews include the desktop applications, CLIs, parser and verse scanner. Both launchers use the calibrated Arabic helper by default. Each application downloads the selected models separately. The bundles were tested on Ubuntu 24.04 x86-64 with AVX2, GTK 3 and libsecret.
 
-* [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-2) offers **Predict word classes with CrispNLP** in the reader. In the terminal, run `bin/folio get nlp-ar-v3-continued` once, then use `bin/folio nlp ar` with text on standard input.
-* [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-2) offers **Review → Language analysis → CrispNLP** in the Word editor. In the terminal, run `bin/crispoffice nlp install -l ar` once, then use `bin/crispoffice --json nlp analyze -l ar -` with text on standard input.
+* [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-3) offers **Predict word classes with CrispNLP** in the reader. In the terminal, run `bin/folio get nlp-ar-v3-continued` once, then use `bin/folio nlp ar` with text on standard input.
+* [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-3) offers **Review → Language analysis → CrispNLP** in the Word editor. In the terminal, run `bin/crispoffice nlp install -l ar` once, then use `bin/crispoffice --json nlp analyze -l ar -` with text on standard input.
 
 The [dependency audit](validation/nlp/trees/README.md) explains the new parser, the precision cost of the Hebrew entity setting and how to reproduce the earlier decisions.
+
+Choose **CrispNLP v3 (Biblical Hebrew)** from Folio’s Hebrew model picker or **Biblical Hebrew** from the Studio dialog. In the CLI, install with `bin/folio get nlp-he-v3-biblical` or `bin/crispoffice nlp install -l he-biblical`. Pass `he-biblical` in place of the language in the corresponding command above.
 
 ## Default models in CrispFolio and CrispOffice
 
@@ -123,7 +125,7 @@ Install the helper beside the desktop executable or set its absolute path as abo
 | [CrispFolio](https://github.com/CrispStrobe/CrispFolio/tree/feature/crispnlp-v3) | Use passage predictions in the reader or open **Dictionaries → On this device → Analyse text without a book**. | `folio get nlp-ar-v3-continued` then `printf 'أين الكتاب؟' \| folio nlp ar` |
 | [CrispOffice](https://github.com/CrispStrobe/CrispOffice/blob/feat/crispnlp-v3/docs/crispnlp.md) | Select text in Word and open **Review → Language analysis → CrispNLP**. | `crispoffice nlp install -l ar` then `crispoffice --json nlp analyze -l ar --document sample.docx` |
 
-For text on stdin use `crispoffice --json nlp analyze -l ar -`. For Greek use `nlp-grc-v3-expanded`. For Hebrew, Persian and Latin use the distilled IDs in the default table above. CrispFolio reports native UTF-8 byte ranges. CrispOffice converts them to UTF-16 code units for Word. The [cross-application check](../tools/nlp/check_apps.py) compares both CLIs to the standalone output for all five languages, including converted boundaries.
+For text on stdin use `crispoffice --json nlp analyze -l ar -`. For Greek use `nlp-grc-v3-expanded`. For Hebrew, Persian and Latin use the distilled IDs in the default table above. CrispFolio reports native UTF-8 byte ranges. CrispOffice converts them to UTF-16 code units for Word. The [cross-application check](../tools/nlp/check_apps.py) compares both CLIs to the standalone output for all five default models, including converted boundaries. Add `--biblical` to check the optional Hebrew checkpoint too.
 
 ```sh
 python tools/nlp/check_apps.py build-lite/crisp-ar models-v3 /path/to/folio /path/to/crispoffice

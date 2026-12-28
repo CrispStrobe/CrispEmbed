@@ -25,6 +25,10 @@ def main():
     variant.add_argument("--original", action="store_true")
     variant.add_argument("--refined", action="store_true")
     variant.add_argument("--distilled", action="store_true")
+    parser.add_argument(
+        "--biblical", action="store_true",
+        help="Also check the optional Biblical Hebrew checkpoint in both apps.",
+    )
     args = parser.parse_args()
     if not __debug__:
         parser.error("checks require Python assertions")
@@ -45,7 +49,11 @@ def main():
             env["CRISPNLP_REFINED"] = (
                 "2" if args.distilled else "1" if args.refined else "0"
             )
-        for lang, text in SAMPLES.items():
+        samples = dict(SAMPLES)
+        if args.biblical:
+            samples["he-biblical"] = "וַיְהִי דְבַר יְהוָה אֶל יוֹנָה. וַיָּקָם יוֹנָה."
+        for lang, text in samples.items():
+            native_lang = "he" if lang == "he-biblical" else lang
             variant = (
                 {"he": "components", "grc": "expanded"}.get(lang)
                 if args.refined
@@ -59,15 +67,18 @@ def main():
                     "la": "distilled",
                     "ar": "distilled" if args.distilled else "continued",
                 }.get(lang)
-            model = args.models / f"{lang}_v3_{variant or 'md'}-q8_0.gguf"
+            if lang == "he-biblical":
+                variant = "biblical"
+            model = args.models / f"{native_lang}_v3_{variant or 'md'}-q8_0.gguf"
             suffix = f"-{variant}" if variant else ""
-            shutil.copyfile(model, folder / f"nlp-{lang}-v3{suffix}.gguf")
-            doc = run([helper, "--model", model, "--language", lang, text], "", env)
+            model_id = f"nlp-{native_lang}-v3{suffix}"
+            shutil.copyfile(model, folder / f"{model_id}.gguf")
+            doc = run([helper, "--model", model, "--language", native_lang, text], "", env)
             check(doc, text)
             folio = run([args.folio, "nlp", lang], text, env)
             # Newer readers include the selected model ID with the native document.
             if "model" in folio:
-                assert folio.pop("model") == f"nlp-{lang}-v3{suffix}"
+                assert folio.pop("model") == model_id
             assert folio == doc
             result = run(
                 [args.office, "--json", "nlp", "analyze", "-l", lang, "-"], text, env

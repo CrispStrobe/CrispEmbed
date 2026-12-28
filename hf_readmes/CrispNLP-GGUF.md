@@ -29,7 +29,7 @@ For closer agreement with the PyTorch checkpoint, try the [mixed GGUF](latin-edi
 
 ## Current defaults
 
-[Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3). The second Linux previews include the calibrated Arabic helper by default in the CLI and desktop app for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-2) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-2).
+[Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3). The Linux previews for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-3) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-3) offer the Biblical Hebrew checkpoint in the desktop model picker and via the CLI language selector `he-biblical`.
 
 | Model | Benchmark | POS | Correct head | Correct head and relation |
 |---|---|---:|---:|---:|
