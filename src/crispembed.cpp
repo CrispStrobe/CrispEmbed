@@ -5186,6 +5186,9 @@ extern "C" int crispembed_colbert_score_batch(const float * query_vecs, int n_qu
 #include "granite_vision_ocr.h"
 #include "lightonocr.h"
 #include "qwen35_ocr.h"
+#ifndef __EMSCRIPTEN__
+#include "nuqta_ocr_native.h"
+#endif
 #include "qwen35_xiaomi0.h"
 #include "minicpm_ocr.h"
 #include "deepseek_ocr2.h"
@@ -5239,6 +5242,7 @@ enum ocr_model_type {
     OCR_MODEL_PPOCRV6,
     OCR_MODEL_LFM2_VL,
     OCR_MODEL_QWEN35_OCR,
+    OCR_MODEL_NUQTA,
     OCR_MODEL_MINICPM_OCR,
     OCR_MODEL_OXR
 };
@@ -5279,6 +5283,7 @@ static ocr_model_type detect_arch(const char * path, bool & unqualified_4b) {
     if (arch == "tesseract_lstm") return OCR_MODEL_TESSERACT_LSTM;
     if (arch == "granite_vision") return OCR_MODEL_GRANITE_VISION;
     if (arch == "qwen35_ocr") return OCR_MODEL_QWEN35_OCR;
+    if (arch == "nuqta_ocr_probe") return OCR_MODEL_NUQTA;
     // Experimental, default-off (CRISPEMBED_MINICPM_OCR, see minicpm_ocr.h).
     if (arch == "minicpm_ocr") return OCR_MODEL_MINICPM_OCR;
     if (arch == "lightonocr") return OCR_MODEL_LIGHTONOCR;
@@ -5360,6 +5365,13 @@ extern "C" void * crispembed_ocr_model_init(const char * path, int n_threads) {
         break;
     case OCR_MODEL_QWEN35_OCR:
         inner = qwen35_ocr_init(path, n_threads);
+        break;
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        inner = nuqta_ocr_native_init(path, n_threads);
+#else
+        fprintf(stderr, "Nuqta native OCR is unavailable in the WASM build\n");
+#endif
         break;
     case OCR_MODEL_MINICPM_OCR:
         inner = minicpm_ocr_init(path, n_threads);
@@ -5452,6 +5464,11 @@ extern "C" void crispembed_ocr_model_free(void * ctx) {
     case OCR_MODEL_QWEN35_OCR:
         qwen35_ocr_free((qwen35_ocr_context *)u->ctx);
         break;
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        nuqta_ocr_native_free((nuqta_ocr_native_context *)u->ctx);
+#endif
+        break;
     case OCR_MODEL_MINICPM_OCR:
         minicpm_ocr_free((minicpm_ocr_context *)u->ctx);
         break;
@@ -5493,6 +5510,9 @@ extern "C" const char * crispembed_ocr_model_last_error(const void * ctx) {
     if (!ctx) return "";
     const auto * u = (const ocr_model *)ctx;
     if (u->type == OCR_MODEL_QWEN35_OCR) return qwen35_ocr_last_error((const qwen35_ocr_context *)u->ctx);
+#ifndef __EMSCRIPTEN__
+    if (u->type == OCR_MODEL_NUQTA) return nuqta_ocr_native_last_error((const nuqta_ocr_native_context *)u->ctx);
+#endif
     return "";
 }
 
@@ -5546,6 +5566,12 @@ extern "C" const char * crispembed_ocr_model_recognize(void * ctx, const uint8_t
                                         u->prompt.empty() ? nullptr : u->prompt.c_str(), ol);
     case OCR_MODEL_MINICPM_OCR:
         return minicpm_ocr_recognize_raw((minicpm_ocr_context *)u->ctx, px, w, h, ch, ol);
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        return nuqta_ocr_native_recognize_raw((nuqta_ocr_native_context *)u->ctx, px, w, h, ch, ol);
+#else
+        return nullptr;
+#endif
     case OCR_MODEL_LIGHTONOCR:
         return lightonocr_recognize_raw((lightonocr_context *)u->ctx, px, w, h, ch, ol);
     case OCR_MODEL_DEEPSEEK_OCR2:
@@ -5630,6 +5656,12 @@ extern "C" const char * crispembed_ocr_model_recognize_gray(void * ctx, const fl
         }
         return qwen35_ocr_recognize_raw(c, gray.data(), w, h, 1, u->prompt.empty() ? nullptr : u->prompt.c_str(), ol);
     }
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        return nuqta_ocr_native_recognize_gray((nuqta_ocr_native_context *)u->ctx, px, w, h, ol);
+#else
+        return nullptr;
+#endif
     case OCR_MODEL_MINICPM_OCR: {
         auto * c = (minicpm_ocr_context *)u->ctx;
         if (!px || w < 1 || h < 1 || w > 16384 || h > 16384 || int64_t(w) * h > 16777216)
@@ -5787,6 +5819,11 @@ extern "C" void crispembed_ocr_model_set_max_tokens(void * ctx, int max_tokens) 
     case OCR_MODEL_MINICPM_OCR:
         minicpm_ocr_set_max_tokens((minicpm_ocr_context *)u->ctx, max_tokens > 0 ? max_tokens : 1024);
         break;
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        nuqta_ocr_native_set_max_tokens((nuqta_ocr_native_context *)u->ctx, max_tokens);
+#endif
+        break;
     case OCR_MODEL_LIGHTONOCR:
         lightonocr_set_max_tokens((lightonocr_context *)u->ctx, max_tokens);
         break;
@@ -5835,6 +5872,12 @@ extern "C" int crispembed_ocr_model_get_max_tokens(const void * ctx) {
         return qwen35_ocr_get_max_tokens((const qwen35_ocr_context *)u->ctx);
     case OCR_MODEL_MINICPM_OCR:
         return minicpm_ocr_get_max_tokens((const minicpm_ocr_context *)u->ctx);
+    case OCR_MODEL_NUQTA:
+#ifndef __EMSCRIPTEN__
+        return nuqta_ocr_native_get_max_tokens((const nuqta_ocr_native_context *)u->ctx);
+#else
+        return 0;
+#endif
     case OCR_MODEL_LIGHTONOCR:
         return lightonocr_get_max_tokens((const lightonocr_context *)u->ctx);
     case OCR_MODEL_SMOLDOCLING:
@@ -5932,6 +5975,8 @@ extern "C" int crispembed_ocr_model_set_prompt(void * ctx, const char * prompt) 
     case OCR_MODEL_MINICPM_OCR:
         // Task prompt ("Text Recognition:", "Table Recognition:", ...); reset = default.
         return minicpm_ocr_set_prompt((minicpm_ocr_context *)u->ctx, reset ? nullptr : prompt);
+    case OCR_MODEL_NUQTA:
+        return reset ? 1 : 0;
     default:
         // Formula/line recognizers have no text prompt, and the remaining
         // document VLMs (GOT, GLM-OCR, LightOnOCR, DeepSeek-OCR2, SmolDocling,
