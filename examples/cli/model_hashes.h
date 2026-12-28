@@ -32,6 +32,8 @@ static const ModelHash k_model_hashes[] = {
       "a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical/he_v3_biblical-q8_0.gguf",
       "5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7" },
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a650cade6273683fc816c88e1c17a358e48e4afc/hebrew-biblical-broader/he_v3_biblical-broader-q8_0.gguf",
+      "00d958169c004096387721fc891222f0fb75de8507d8d6c2d05d5b2eba6d6257" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/he_v3_distilled-q8_0.gguf",
       "9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/fa_v3_distilled-q8_0.gguf",

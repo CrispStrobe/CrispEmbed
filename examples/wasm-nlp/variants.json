@@ -22,5 +22,13 @@
     "sample": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
     "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder/ar_v3_tafsir-encoder-mixed.gguf",
     "sha256": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9"
+  },
+  "he-biblical-broader": {
+    "name": "Biblical Hebrew (broader books)",
+    "language": "he",
+    "dir": "rtl",
+    "sample": "וַיְהִי דְבַר יְהוָה אֶל יוֹנָה",
+    "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a650cade6273683fc816c88e1c17a358e48e4afc/hebrew-biblical-broader/he_v3_biblical-broader-q8_0.gguf",
+    "sha256": "00d958169c004096387721fc891222f0fb75de8507d8d6c2d05d5b2eba6d6257"
   }
 }
