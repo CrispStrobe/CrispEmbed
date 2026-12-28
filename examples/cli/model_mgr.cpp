@@ -322,6 +322,11 @@ static const ModelEntry k_registry[] = {
       "fa_v3_md-q8_0.gguf",
       "CrispNLP v3 compact Persian POS, entities and parsing (Q8_0)", "9.4 MB", "mit",
       "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-he-v3-biblical", "he_v3_biblical-q8_0.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a63f88828904e1e6f10325caf844c6f6d5e92772/"
+      "hebrew-biblical/he_v3_biblical-q8_0.gguf",
+      "CrispNLP v3 Biblical Hebrew POS (Q8_0)", "9.3 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-he-v3-distilled", "he_v3_distilled-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
       "distilled/he_v3_distilled-q8_0.gguf",

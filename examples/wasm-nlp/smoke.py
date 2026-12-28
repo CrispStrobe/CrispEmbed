@@ -15,6 +15,7 @@ def main():
     parser.add_argument("binary", type=Path)
     args = parser.parse_args()
     models = json.loads((args.site / "models.json").read_text())
+    models.update(json.loads((args.site / "variants.json").read_text()))
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1240, "height": 960})
@@ -41,7 +42,7 @@ def main():
                         [
                             args.binary,
                             "--language",
-                            lang,
+                            model.get("language", lang),
                             "--model",
                             args.site / (model["sha256"] + ".gguf"),
                             sample,

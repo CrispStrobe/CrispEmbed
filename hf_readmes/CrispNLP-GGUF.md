@@ -9,6 +9,8 @@ Experimental offline document analysis for [CrispEmbed](https://github.com/Crisp
 
 For Arabic use [ar_v3_continued-q8_0.gguf](followup/ar_v3_continued-q8_0.gguf). Continued training improved supplied-token POS on PADT from 93.97% to 94.79%. See the [overlap check and limitations](followup/README.md) and [SHA256SUMS](followup/SHA256SUMS). For the other languages the desktop applications use expanded Greek and distilled Hebrew, Persian and Latin.
 
+The [optional Biblical Hebrew checkpoint](hebrew-biblical/README.md) uses the alias `nlp-he-v3-biblical`. Pointed Jonah stem-tag agreement rose from 32.01% to 64.38% in the first seed and reached 64.20% in the second. Modern Hebrew retains its existing default.
+
 ## Ancient Greek weighted POS
 
 The [optional model](greek-loss/grc_v3_weighted-q8_0.gguf) gains 1.16 percentage points on Perseus relative to the expanded Greek Q8. Its screened PROIEL score is nearly identical. The second seed lost 0.52 points on Perseus against its own control. Use the CrispEmbed alias `nlp-grc-v3-weighted`. The [training recipe and credits](greek-loss/README.md) document the loss, reports and limits.

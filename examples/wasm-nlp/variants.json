@@ -1,0 +1,10 @@
+{
+  "he-biblical": {
+    "name": "Biblical Hebrew",
+    "language": "he",
+    "dir": "rtl",
+    "sample": "וַיְהִי דְבַר יְהוָה אֶל יוֹנָה",
+    "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical/he_v3_biblical-q8_0.gguf",
+    "sha256": "5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7"
+  }
+}

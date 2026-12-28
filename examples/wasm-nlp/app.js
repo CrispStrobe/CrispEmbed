@@ -49,9 +49,9 @@ function change() {
   for (const b of $('languages').children) b.setAttribute('aria-pressed', b.dataset.code === lang);
   const model = models[lang];
   input.dir = model.dir;
-  input.lang = lang;
+  input.lang = model.language || lang;
   input.value = drafts[lang] ?? model.sample;
-  $('marks').href = 'https://crispstrobe.github.io/crisp-diacritics/' + (marks[lang] || '');
+  $('marks').href = 'https://crispstrobe.github.io/crisp-diacritics/' + (marks[input.lang] || '');
   edit();
   analyze();
 }
@@ -76,7 +76,7 @@ function analyze() {
       render(data.doc);
     };
     watchdog = setTimeout(() => fail('Timed out. Check your connection or shorten the passage.'), 90000);
-    worker.postMessage({text, lang, hash:models[lang].sha256});
+    worker.postMessage({text, lang:models[lang].language || lang, hash:models[lang].sha256});
   } catch (e) { fail(e.message); }
 }
 
@@ -154,12 +154,18 @@ theme(matchMedia('(prefers-color-scheme: dark)').matches);
 $('theme').onclick = () => theme(document.documentElement.dataset.theme !== 'dark');
 
 try {
-  models = await (await fetch('./models.json')).json();
+  const catalogues = await Promise.all(['models.json', 'variants.json'].map(async name => {
+    const response = await fetch('./' + name);
+    if (!response.ok) throw Error('Could not read the model catalogue');
+    return response.json();
+  }));
+  models = Object.assign({}, ...catalogues);
   for (const [code, model] of Object.entries(models)) {
     const button = element('button');
     button.dataset.code = code;
-    const letter = element('b', letters[code]);
-    letter.lang = code;
+    const language = model.language || code;
+    const letter = element('b', letters[language]);
+    letter.lang = language;
     letter.setAttribute('aria-hidden', 'true');
     button.append(letter, model.name);
     button.onclick = () => { location.hash = code; };

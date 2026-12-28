@@ -23,6 +23,7 @@
 - [x] [Compare Greek POS loss functions](validation/nlp/greek-loss/README.md) with held-out Perseus and screened PROIEL, and publish the optional Q8 model.
 - [x] [Compare Arabic POS distillation across clitic splits](validation/nlp/arabic-split-distillation/README.md) against a matched hard-label control and the release.
 - [x] [Compare Persian name supervision](validation/nlp/persian-names/README.md) across two annotation conventions and prepare an independent review panel.
+- [x] [Compare Biblical Hebrew supervision](validation/nlp/hebrew-biblical/README.md) over two seeds with the independent book split and modern controls.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

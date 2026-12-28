@@ -124,6 +124,17 @@ def greek_weighted():
     yield "grc", "nlp-grc-v3-weighted", filename, digest
 
 
+def hebrew_biblical():
+    root = REPORT.parent / "hebrew-biblical"
+    report = json.loads((root / "hebrew-biblical.json").read_text())
+    panel = report["training"]["biblical"]["precision"]["q8"]
+    digest, filename = (root / "SHA256SUMS").read_text().split()
+    if (filename != "he_v3_biblical-q8_0.gguf" or digest != panel["sha256"]
+            or panel["exact_tokens"] != panel["total_tokens"]):
+        raise ValueError(f"{filename} differs from the verified Biblical Hebrew checkpoint")
+    yield "he", "nlp-he-v3-biblical", filename, digest
+
+
 def check_arabic_names(binary, model):
     text = "سافر محمد من دمشق إلى بغداد."
     command = [binary, "--language", "ar", "--model", model, text]
@@ -149,6 +160,7 @@ def main():
     family.add_argument("--refined", action="store_true")
     family.add_argument("--latin-editions", action="store_true")
     family.add_argument("--greek-weighted", action="store_true")
+    family.add_argument("--hebrew-biblical", action="store_true")
     family.add_argument("--continued", action="store_true")
     family.add_argument("--distilled", action="store_true")
     parser.add_argument(
@@ -162,7 +174,10 @@ def main():
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
         selection = weights()
-        if args.greek_weighted:
+        if args.hebrew_biblical:
+            selection = hebrew_biblical()
+            url = URL.replace(REVISION, "a63f88828904e1e6f10325caf844c6f6d5e92772") + "hebrew-biblical/"
+        elif args.greek_weighted:
             selection = greek_weighted()
             url = URL.replace(REVISION, "6690e0e112cf4228cfba96f6346f5df3ed1d8814") + "greek-loss/"
         elif args.latin_editions:
