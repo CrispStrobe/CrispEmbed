@@ -30,5 +30,13 @@
     "sample": "וַיְהִי דְבַר יְהוָה אֶל יוֹנָה",
     "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a650cade6273683fc816c88e1c17a358e48e4afc/hebrew-biblical-broader/he_v3_biblical-broader-q8_0.gguf",
     "sha256": "00d958169c004096387721fc891222f0fb75de8507d8d6c2d05d5b2eba6d6257"
+  },
+  "he-biblical-library": {
+    "name": "Biblical Hebrew (31 books)",
+    "language": "he",
+    "dir": "rtl",
+    "sample": "וַיְהִי דְבַר יְהוָה אֶל יוֹנָה",
+    "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/e5bacdab0d2fed429e0c82daaf8306572384284b/hebrew-biblical-library/he_v3_biblical-library-q8_0.gguf",
+    "sha256": "6f9487fd1016bd6200d93e7e9914bcbf1180fa481c4cc3f532155cd34e3ac261"
   }
 }
