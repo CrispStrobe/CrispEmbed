@@ -41,14 +41,24 @@ struct model_profile {
 };
 
 constexpr model_profile small{
-    nuqta_ocr::small, "a82bd43ace70f6bc3139a65e671541b6245a7ca6",
-    "5a1b7aa447e4e972ad2d0e3c88cb856706b21d4ef0be0ca972cff0c756e1061b", "nuqta-08b-tokenizer.json",
-    nuqta_ocr::tokenizer::profile::small, 495, 8, 2,
+    nuqta_ocr::small,
+    "a82bd43ace70f6bc3139a65e671541b6245a7ca6",
+    "5a1b7aa447e4e972ad2d0e3c88cb856706b21d4ef0be0ca972cff0c756e1061b",
+    "nuqta-08b-tokenizer.json",
+    nuqta_ocr::tokenizer::profile::small,
+    495,
+    8,
+    2,
 };
 constexpr model_profile large{
-    nuqta_ocr::large, "fc8aea831e4280bbe6bd34418ad7d4bcd321e516",
-    "486c438b0f9c5d27d16e4a26cef91d158f22a2b7047a54d33eb068a7f2c0f38c", "nuqta-4b-tokenizer.json",
-    nuqta_ocr::tokenizer::profile::large, 745, 16, 4,
+    nuqta_ocr::large,
+    "fc8aea831e4280bbe6bd34418ad7d4bcd321e516",
+    "486c438b0f9c5d27d16e4a26cef91d158f22a2b7047a54d33eb068a7f2c0f38c",
+    "nuqta-4b-tokenizer.json",
+    nuqta_ocr::tokenizer::profile::large,
+    745,
+    16,
+    4,
 };
 
 const model_profile & select_profile(const gguf_context * metadata) {
@@ -124,7 +134,8 @@ decoder_weights map_decoder(const core_gguf::tensor_map & tensors, const model_p
             layer.attention = { get("self_attn.q_proj.weight", width, 2 * q_rows),
                                 get("self_attn.k_proj.weight", width, kv_rows),
                                 get("self_attn.v_proj.weight", width, kv_rows),
-                                get("self_attn.o_proj.weight", q_rows, width), get("self_attn.q_norm.weight", 256),
+                                get("self_attn.o_proj.weight", q_rows, width),
+                                get("self_attn.q_norm.weight", 256),
                                 get("self_attn.k_norm.weight", 256) };
         } else {
             layer.linear = { get("linear_attn.in_proj_qkv.weight", width, spec.qkv),
@@ -132,8 +143,10 @@ decoder_weights map_decoder(const core_gguf::tensor_map & tensors, const model_p
                              get("linear_attn.in_proj_a.weight", width, spec.heads),
                              get("linear_attn.in_proj_b.weight", width, spec.heads),
                              get("linear_attn.out_proj.weight", v_rows, width),
-                             get("linear_attn.conv1d.weight", 4, 1, spec.qkv), get("linear_attn.A_log", spec.heads),
-                             get("linear_attn.dt_bias", spec.heads), get("linear_attn.norm.weight", 128) };
+                             get("linear_attn.conv1d.weight", 4, 1, spec.qkv),
+                             get("linear_attn.A_log", spec.heads),
+                             get("linear_attn.dt_bias", spec.heads),
+                             get("linear_attn.norm.weight", 128) };
         }
         out.layers.push_back(layer);
     }
@@ -158,14 +171,13 @@ vision_weights map_vision(const core_gguf::tensor_map & tensors, const nuqta_ocr
         const auto get_layer = [&](const char * name, int w, int h = 1) {
             return tensor(tensors, prefix + name, w, h);
         };
-        out.layers.push_back({ get_layer("norm1.weight", width), get_layer("norm1.bias", width),
-                               get_layer("norm2.weight", width), get_layer("norm2.bias", width),
-                               get_layer("attn.qkv.weight", width, 3 * width), get_layer("attn.qkv.bias", 3 * width),
-                               get_layer("attn.proj.weight", width, width), get_layer("attn.proj.bias", width),
-                               get_layer("mlp.linear_fc1.weight", width, expanded),
-                               get_layer("mlp.linear_fc1.bias", expanded),
-                               get_layer("mlp.linear_fc2.weight", expanded, width),
-                               get_layer("mlp.linear_fc2.bias", width) });
+        out.layers.push_back(
+            { get_layer("norm1.weight", width), get_layer("norm1.bias", width), get_layer("norm2.weight", width),
+              get_layer("norm2.bias", width), get_layer("attn.qkv.weight", width, 3 * width),
+              get_layer("attn.qkv.bias", 3 * width), get_layer("attn.proj.weight", width, width),
+              get_layer("attn.proj.bias", width), get_layer("mlp.linear_fc1.weight", width, expanded),
+              get_layer("mlp.linear_fc1.bias", expanded), get_layer("mlp.linear_fc2.weight", expanded, width),
+              get_layer("mlp.linear_fc2.bias", width) });
     }
     return out;
 }
@@ -186,13 +198,13 @@ struct nuqta_ocr_native_context {
     vision_config vision_config_;
     decoder_weights decoder;
     vision_weights vision;
-    std::unique_ptr<ggml_context, decltype(&ggml_free)> head_context{nullptr, ggml_free};
+    std::unique_ptr<ggml_context, decltype(&ggml_free)> head_context{ nullptr, ggml_free };
     std::vector<ggml_tensor *> head_tiles;
     std::string text, error;
 
-    nuqta_ocr_native_context(const model_profile & profile_, bool quantized_, int threads_, const char * path) :
-        profile(profile_), quantized(quantized_), threads(threads_),
-        tokenizer((std::filesystem::path(path).parent_path() / profile.tokenizer_file).string(), profile.tokenizer) {}
+    nuqta_ocr_native_context(const model_profile & profile_, bool quantized_, int threads_, const char * path)
+        : profile(profile_), quantized(quantized_), threads(threads_),
+          tokenizer((std::filesystem::path(path).parent_path() / profile.tokenizer_file).string(), profile.tokenizer) {}
 
     ~nuqta_ocr_native_context() {
         head_context.reset();
@@ -220,9 +232,9 @@ struct nuqta_ocr_native_context {
         if (!head_context) throw std::runtime_error("failed to allocate Nuqta vocabulary tile metadata");
         auto * tied = decoder.embedding;
         for (int first = 0; first < vocab_size; first += head_tile_rows) {
-            auto * tile = ggml_view_2d(head_context.get(), tied, profile.weights.width,
-                                       std::min(head_tile_rows, vocab_size - first), tied->nb[1],
-                                       size_t(first) * tied->nb[1]);
+            auto * tile =
+                ggml_view_2d(head_context.get(), tied, profile.weights.width,
+                             std::min(head_tile_rows, vocab_size - first), tied->nb[1], size_t(first) * tied->nb[1]);
             if (!tile || ggml_backend_view_init(tile) != GGML_STATUS_SUCCESS)
                 throw std::runtime_error("failed to map a Nuqta vocabulary tile");
             head_tiles.push_back(tile);
@@ -244,8 +256,8 @@ struct nuqta_ocr_native_context {
                 output.logits.insert(output.logits.end(), logits[0].begin(), logits[0].end());
             }
         }
-        return output.logits.size() == vocab_size &&
-               std::all_of(output.logits.begin(), output.logits.end(), [](float score) { return std::isfinite(score); });
+        return output.logits.size() == vocab_size && std::all_of(output.logits.begin(), output.logits.end(),
+                                                                 [](float score) { return std::isfinite(score); });
     }
 
     const char * fail(const char * why) noexcept {
@@ -328,10 +340,9 @@ nuqta_ocr_native_context * nuqta_ocr_native_init(const char * path, int threads)
     try {
         if (!path || !*path || threads < 1 || threads > 256)
             throw std::runtime_error("invalid Nuqta model path or thread count");
-        if (!core_env::on("CRISPEMBED_QWEN35_OCR"))
-            throw std::runtime_error("Nuqta requires CRISPEMBED_QWEN35_OCR=1");
+        if (!core_env::on("CRISPEMBED_QWEN35_OCR")) throw std::runtime_error("Nuqta requires CRISPEMBED_QWEN35_OCR=1");
         std::unique_ptr<gguf_context, decltype(&core_gguf::free_metadata)> metadata(core_gguf::open_metadata(path),
-                                                                                  core_gguf::free_metadata);
+                                                                                    core_gguf::free_metadata);
         const auto & profile = select_profile(metadata.get());
         const bool quantized = check_weight_types(metadata.get());
         if (const char * error = gate_error(profile, quantized)) throw std::runtime_error(error);
@@ -350,7 +361,7 @@ void nuqta_ocr_native_free(nuqta_ocr_native_context * c) {
 }
 
 const char * nuqta_ocr_native_recognize_raw(nuqta_ocr_native_context * c, const uint8_t * pixels, int w, int h,
-                                          int channels, int * output_length) {
+                                            int channels, int * output_length) {
     if (output_length) *output_length = 0;
     if (!c) return nullptr;
     c->text.clear();
@@ -377,7 +388,7 @@ const char * nuqta_ocr_native_recognize_raw(nuqta_ocr_native_context * c, const 
 }
 
 const char * nuqta_ocr_native_recognize_gray(nuqta_ocr_native_context * c, const float * pixels, int w, int h,
-                                           int * output_length) {
+                                             int * output_length) {
     if (output_length) *output_length = 0;
     if (!c) return nullptr;
     if (!pixels || !image_bounds(w, h)) return c->fail("invalid Nuqta grayscale image");
