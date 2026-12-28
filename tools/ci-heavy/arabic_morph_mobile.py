@@ -95,7 +95,7 @@ def main():
                 env=dict(os.environ,SIMCTL_CHILD_TMPDIR=str(scratch/'test-tmp')))
             run('simulator-installed-consumer',['xcrun','simctl','spawn',device['udid'],consumer])
             assert 'arabic-morph contract: OK' in (out/'simulator-contract.stdout').read_text()
-            assert 'installed C ABI3 consumer: OK' in (out/'simulator-installed-consumer.stdout').read_text()
+            assert 'installed C ABI4 consumer: OK' in (out/'simulator-installed-consumer.stdout').read_text()
             report['execution']={'target':'iOS arm64 Simulator','runtime':runtime,'full_synthetic_contract':True,
                                  'installed_archive_C_consumer':True,'device_arm64':'build only'}
         elif a.mode == 'android-build':
@@ -136,7 +136,7 @@ def main():
         else:
             run_dir=Path(os.environ['ANDROID_RUN'])
             report['build_report']=json.loads((out/'mobile-android-build.json').read_text())
-            for name,marker in [('contract','arabic-morph contract: OK'),('consumer','installed C ABI3 consumer: OK')]:
+            for name,marker in [('contract','arabic-morph contract: OK'),('consumer','installed C ABI4 consumer: OK')]:
                 output=run_dir/(name+'.stdout')
                 assert output.is_file() and marker in output.read_text(), 'Emulator '+name+' did not pass'
                 shutil.copyfile(output,out/('android-'+name+'.stdout'))
