@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "publications": {
+    "08b": {
+      "source": "SalahALHaismawi/Nuqta-Arabic-OCR-0.8B",
+      "revision": "727e469a9f6b203221a9c148e624b5101e6ee532",
+      "artifacts": {
+        "nuqta-08b-tokenizer.json": {
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+          "bytes": 19989325
+        },
+        "nuqta-08b-q4_k-mixed.gguf": {
+          "sha256": "fa70fe530f71f07cfe681adf7f4ac5d610d48b69ec3f420be90cd3bb2969e784",
+          "bytes": 731330592
+        },
+        "nuqta-08b-q4_k-mixed-out8.gguf": {
+          "sha256": "c193047a7072b3b070775cc5db5a88c001fbe696f0857783df1f8a8dfde4da0d",
+          "bytes": 732379168
+        }
+      },
+      "repo": "cstr/nuqta-arabic-ocr-08b-crispembed-gguf"
+    },
+    "4b": {
+      "source": "SalahALHaismawi/Nuqta-Arabic-OCR-4B",
+      "revision": "ab8df11965a6b564247cca4dea6f51e7e8546e79",
+      "artifacts": {
+        "nuqta-4b-tokenizer.json": {
+          "sha256": "6f32ce20dc35f57a7f9ad1eac03525bd7d30f9df8cea6507e958279cc3657706",
+          "bytes": 19989492
+        },
+        "nuqta-4b-q4_k-position-f16.gguf": {
+          "sha256": "c3f3a418a42958ab78f1770bbf0ce6d74ef641d68e6dc3764c4e7e34e7196683",
+          "bytes": 3192471616
+        },
+        "nuqta-4b-q4_k-mixed.gguf": {
+          "sha256": "88014f2d62778766546b6ad2692b9b41a617c39d4b68f4627ce70d278fd5fd8c",
+          "bytes": 3403907136
+        }
+      },
+      "repo": "cstr/nuqta-arabic-ocr-4b-crispembed-gguf"
+    }
+  },
+  "explicit_path_smoke": [
+    {
+      "path": "nuqta-08b-q4_k-mixed-out8.gguf",
+      "code": 0,
+      "stdout": "أبجدية عربية\n",
+      "seconds": 20.142631539999968
+    },
+    {
+      "path": "nuqta-08b-q4_k-mixed.gguf",
+      "code": 0,
+      "stdout": "أبجدية عربية\n",
+      "seconds": 21.084398601999965
+    },
+    {
+      "path": "nuqta-4b-q4_k-mixed.gguf",
+      "code": 0,
+      "stdout": "أبجدية عربية\n",
+      "seconds": 133.01257517700003
+    },
+    {
+      "path": "nuqta-4b-q4_k-position-f16.gguf",
+      "code": 0,
+      "stdout": "أبجدية عربية\n",
+      "seconds": 125.80258759799995
+    }
+  ]
+}

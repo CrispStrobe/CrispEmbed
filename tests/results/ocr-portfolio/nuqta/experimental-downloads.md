@@ -38,3 +38,8 @@ The immutable [0.8B model repository](https://huggingface.co/cstr/nuqta-arabic-o
 and [4B model repository](https://huggingface.co/cstr/nuqta-arabic-ocr-4b-crispembed-gguf/tree/ab8df11965a6b564247cca4dea6f51e7e8546e79)
 list the original checkpoint, license, sizes and file SHA-256 digests.
 CrispEmbed's registry resolves the six files by exact commit and hash.
+
+Each of the four published GGUFs reproduced the original text
+`أبجدية عربية` when opened by the native CrispEmbed CLI on the
+same verified printed crop. The [publication receipt](experimental-downloads.json)
+records the immutable revisions, hashes and explicit-path runs.
