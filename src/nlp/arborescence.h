@@ -13,8 +13,7 @@ namespace crisparabic {
 // entry is indexed by dependent first. Keep original endpoints across nested
 // contractions so expansion never needs to retain old square matrices.
 inline std::vector<size_t> maximum_tree(const std::vector<float> & arcs, size_t n, size_t root) {
-    if (!n || n > 512 || arcs.size() != n * n || root >= n)
-        throw std::invalid_argument("invalid dependency graph");
+    if (!n || n > 512 || arcs.size() != n * n || root >= n) throw std::invalid_argument("invalid dependency graph");
     struct Edge {
         double score = -std::numeric_limits<double>::infinity();
         size_t dep = 0, head = 0;
@@ -27,7 +26,7 @@ inline std::vector<size_t> maximum_tree(const std::vector<float> & arcs, size_t 
     std::vector<Edge> matrix(n * n);
     for (size_t i = 0; i < arcs.size(); ++i) {
         if (!std::isfinite(arcs[i])) throw std::invalid_argument("nonfinite dependency score");
-        matrix[i] = {arcs[i], i / n, i % n};
+        matrix[i] = { arcs[i], i / n, i % n };
     }
     std::vector<size_t> owner(n);
     std::iota(owner.begin(), owner.end(), 0);
@@ -36,7 +35,7 @@ inline std::vector<size_t> maximum_tree(const std::vector<float> & arcs, size_t 
         const size_t r = owner[root];
         std::vector<Edge> chosen(m);
         std::vector<size_t> parent(m, r), visit(m, m), group(m, m);
-        chosen[r] = {0, root, root};
+        chosen[r] = { 0, root, root };
         for (size_t i = 0; i < m; ++i) {
             if (i == r) continue;
             for (size_t j = 0; j < m; ++j) {
@@ -73,7 +72,8 @@ inline std::vector<size_t> maximum_tree(const std::vector<float> & arcs, size_t 
             for (const auto & e : chosen) heads[e.dep] = e.head;
             return heads;
         }
-        for (auto & g : group) if (g == m) g = count++;
+        for (auto & g : group)
+            if (g == m) g = count++;
         std::vector<Edge> next(count * count);
         for (size_t i = 0; i < m; ++i) {
             if (i == r) continue;
@@ -86,7 +86,7 @@ inline std::vector<size_t> maximum_tree(const std::vector<float> & arcs, size_t 
                 if (edge.score > best.score) best = edge;
             }
         }
-        levels.push_back({std::move(chosen), owner});
+        levels.push_back({ std::move(chosen), owner });
         for (auto & i : owner) i = group[i];
         matrix.swap(next);
         m = count;

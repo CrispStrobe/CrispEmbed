@@ -329,23 +329,23 @@ static int cli_main(int argc, char ** argv) {
     std::string kie_path;   // image for KIE extraction
     std::string kie_labels; // comma-separated field names (defaults to ner_labels)
     float kie_threshold = 0.5f;
-    std::string lilt_path;                  // JSON file for LiLT token classification
-    std::string det_model;                  // detection model for --face-pipeline
-    bool accept_biometric = false;          // --accept-biometric: ack face-recognition use
-    std::string ocr_det_path;               // general OCR: text detection model (DBNet)
-    std::string ocr_rec_path;               // general OCR: text recognition model (TrOCR)
-    std::string ocr_cls_path;               // optional line-orientation classifier (PP-LCNet 0/180)
-    std::string ocr_layout_path;            // optional RT-DETR layout GGUF (enables region routing)
-    std::string ocr_table_path;             // optional table-cell OCR GGUF (routes layout table regions)
-    std::string ocr_formula_path;           // optional formula GGUF (routes layout formula regions)
-    bool ocr_markdown = false;              // print the assembled document markdown after regions
-    bool cleanup_mode = false;              // --cleanup: preprocess before OCR
-    cleanup_overrides cleanup_ov;           // --no-deskew / --binarize / ... recipe tweaks
-    bool image_deskew = false;              // --deskew: deskew before --image embedding
-    std::string cleanup_only_path;          // --cleanup-only FILE: standalone cleanup
-    std::string detect_split_path;          // --detect-split FILE: report two-up page split
-    std::string detect_content_path;        // --detect-content FILE: report content bbox
-    std::string ocr_pipeline_path;          // --ocr-pipeline FILE: full orchestrator
+    std::string lilt_path;           // JSON file for LiLT token classification
+    std::string det_model;           // detection model for --face-pipeline
+    bool accept_biometric = false;   // --accept-biometric: ack face-recognition use
+    std::string ocr_det_path;        // general OCR: text detection model (DBNet)
+    std::string ocr_rec_path;        // general OCR: text recognition model (TrOCR)
+    std::string ocr_cls_path;        // optional line-orientation classifier (PP-LCNet 0/180)
+    std::string ocr_layout_path;     // optional RT-DETR layout GGUF (enables region routing)
+    std::string ocr_table_path;      // optional table-cell OCR GGUF (routes layout table regions)
+    std::string ocr_formula_path;    // optional formula GGUF (routes layout formula regions)
+    bool ocr_markdown = false;       // print the assembled document markdown after regions
+    bool cleanup_mode = false;       // --cleanup: preprocess before OCR
+    cleanup_overrides cleanup_ov;    // --no-deskew / --binarize / ... recipe tweaks
+    bool image_deskew = false;       // --deskew: deskew before --image embedding
+    std::string cleanup_only_path;   // --cleanup-only FILE: standalone cleanup
+    std::string detect_split_path;   // --detect-split FILE: report two-up page split
+    std::string detect_content_path; // --detect-content FILE: report content bbox
+    std::string ocr_pipeline_path;   // --ocr-pipeline FILE: full orchestrator
 #ifdef CRISP_AR_FULL
     std::string arabic_model, nlp_language = "ar";
 #endif
