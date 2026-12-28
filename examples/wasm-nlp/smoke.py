@@ -28,10 +28,10 @@ def main():
         try:
             for lang, model in models.items():
                 page.locator(f'[data-code="{lang}"]').click()
-                for sample in (
-                    model["sample"],
-                    model["sample"] + " " + model["sample"],
-                ):
+                samples = [model["sample"], model["sample"] + " " + model["sample"]]
+                if lang == "he-biblical-library":
+                    samples.append("📜 וַיְהִ֗י ׀ דְבַר־יְהוָה֙ אֶל־יוֹנָ֣ה׃")
+                for sample in samples:
                     if sample != model["sample"]:
                         page.locator("#draft").fill(sample)
                     page.locator("#results").wait_for(timeout=45000)
@@ -49,6 +49,19 @@ def main():
                         ]
                     )
                     assert doc == json.loads(native), (lang, doc, native)
+                    if lang == "he-biblical-library" and sample.startswith("📜"):
+                        assert doc["text"] == sample
+                        raw = sample.encode()
+                        separators = []
+                        for index, token in enumerate(doc["tokens"]):
+                            assert raw[token["start"]:token["end"]].decode() == token["text"]
+                            if token["text"] in ("־", "׀", "׃"):
+                                assert token["pos"] == "PUNCT"
+                                separators.append(token["text"])
+                                if token["text"] == "־":
+                                    assert token["head"] == index + 1
+                                    assert token["dep"] == "punct"
+                        assert separators == ["׀", "־", "־", "׃"]
                     assert page.locator(".word").count() == len(doc["tokens"])
                     page.locator(".word").nth(1).click()
                     assert (

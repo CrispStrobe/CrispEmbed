@@ -1,0 +1,265 @@
+{
+  "sha256": "6f9487fd1016bd6200d93e7e9914bcbf1180fa481c4cc3f532155cd34e3ac261",
+  "source": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+  "unicode": "15.1.0",
+  "books": {
+    "ruth": {
+      "changed_from_pointed": {
+        "accented": 1036,
+        "pointed": 0,
+        "bare": 1295,
+        "nfc": 683
+      },
+      "verified_spans": 1295,
+      "scores": {
+        "accented": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 801,
+          "candidate_correct": 801,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "updated": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 126,
+          "broken": 27,
+          "baseline_correct": 801,
+          "candidate_correct": 900,
+          "delta_points": 10.060975609756097,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            7.839195979899498,
+            12.338361384566529
+          ]
+        },
+        "pointed": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 126,
+          "broken": 27,
+          "baseline_correct": 801,
+          "candidate_correct": 900,
+          "delta_points": 10.060975609756097,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            7.839195979899498,
+            12.338361384566529
+          ]
+        },
+        "bare": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 124,
+          "broken": 48,
+          "baseline_correct": 801,
+          "candidate_correct": 877,
+          "delta_points": 7.723577235772358,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            5.1462003784321215,
+            10.334127801043426
+          ]
+        },
+        "nfc": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 114,
+          "broken": 41,
+          "baseline_correct": 801,
+          "candidate_correct": 874,
+          "delta_points": 7.41869918699187,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            5.345832699330494,
+            9.575574178318318
+          ]
+        }
+      }
+    },
+    "jonah": {
+      "changed_from_pointed": {
+        "accented": 537,
+        "pointed": 0,
+        "bare": 688,
+        "nfc": 304
+      },
+      "verified_spans": 688,
+      "scores": {
+        "accented": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 497,
+          "candidate_correct": 497,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "updated": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 42,
+          "broken": 21,
+          "baseline_correct": 497,
+          "candidate_correct": 518,
+          "delta_points": 3.7974683544303796,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.3853379279679858,
+            7.097040789122897
+          ]
+        },
+        "pointed": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 42,
+          "broken": 21,
+          "baseline_correct": 497,
+          "candidate_correct": 518,
+          "delta_points": 3.7974683544303796,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.3853379279679858,
+            7.097040789122897
+          ]
+        },
+        "bare": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 41,
+          "broken": 29,
+          "baseline_correct": 497,
+          "candidate_correct": 509,
+          "delta_points": 2.1699819168173597,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.6013545309241964,
+            5.093548696348661
+          ]
+        },
+        "nfc": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 38,
+          "broken": 25,
+          "baseline_correct": 497,
+          "candidate_correct": 510,
+          "delta_points": 2.3508137432188065,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.9489480119439373,
+            5.660377358490566
+          ]
+        }
+      }
+    },
+    "esther": {
+      "changed_from_pointed": {
+        "accented": 2431,
+        "pointed": 0,
+        "bare": 3045,
+        "nfc": 1725
+      },
+      "verified_spans": 3045,
+      "scores": {
+        "accented": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 1915,
+          "candidate_correct": 1915,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "updated": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 279,
+          "broken": 59,
+          "baseline_correct": 1915,
+          "candidate_correct": 2135,
+          "delta_points": 9.090909090909092,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            7.243804200883831,
+            10.96362126216523
+          ]
+        },
+        "pointed": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 279,
+          "broken": 59,
+          "baseline_correct": 1915,
+          "candidate_correct": 2135,
+          "delta_points": 9.090909090909092,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            7.243804200883831,
+            10.96362126216523
+          ]
+        },
+        "bare": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 294,
+          "broken": 107,
+          "baseline_correct": 1915,
+          "candidate_correct": 2102,
+          "delta_points": 7.7272727272727275,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            5.777001826005987,
+            9.689163844056017
+          ]
+        },
+        "nfc": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 267,
+          "broken": 98,
+          "baseline_correct": 1915,
+          "candidate_correct": 2084,
+          "delta_points": 6.983471074380165,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            4.909978482334979,
+            9.036707176886686
+          ]
+        }
+      }
+    }
+  }
+}
