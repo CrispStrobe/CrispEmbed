@@ -53,6 +53,46 @@ breaks with spaces. The three capture manifests contain 8,237 arrays
 and 52 decisions in total. The room control uses the same PDFium
 pixels as the [0.8B test](../08b/pages.md).
 
+F16 reproduced all 29 invoice decisions and all 17 room-card
+decisions. Its maximum vocabulary score errors were 0.0000540
+and 0.0000505. Both inputs had one calibrated failure in vision
+layer 23. The invoice layer error was 0.052734 against the
+original-backend calibration budget of 0.035203. The room-card
+error was 0.040283 against 0.033738. This preserves the numerical
+failure even though F16 matched the original text. The instrumented
+invoice and room decodes took 1,013 and 621 seconds respectively.
+
+## Invoice and room-card results
+
+The eight additional native runs all reproduced the original token
+decisions through EOS. The invoice remained exact. The room-card
+transcript preserved the numeric fields and replaced the two line
+breaks with spaces. Including the printed line, all 13 native
+runs reproduced 214 decisions in 4,354 comparisons.
+
+| Storage | Invoice min score cosine | Invoice calibrated failures | Room min score cosine | Room calibrated failures |
+|---|---:|---:|---:|---:|
+| F16 | 1.000000 | 1 | 1.000000 | 1 |
+| Q4_K | 0.958112 | 322 | 0.949304 | 310 |
+| Q4_K with attention and layer 0 QKV overrides | 0.962514 | 322 | 0.959079 | 310 |
+| Q4_K with F16 vision position embedding | 0.958528 | 320 | 0.949602 | 308 |
+
+The [position-only readback](position-override.json) compares all 745
+tensor payloads against the plain Q4_K weights. Retaining
+`v.pos_embed.weight` at F16 added 2,211,840 bytes. The first changed
+comparison was the vision position embedding. Its maximum error
+fell from 0.009131 to 0.00000271 on the invoice and from 0.018686
+to 0.000000026 on the room card. It cleared two strict and calibrated
+failures per image and moved the minimum score cosine by less
+than 0.0005. The attention and recurrent QKV recipe moved the
+minimum by more at a cost of 213,647,360 bytes. The text was identical
+across all four variants on both inputs.
+
+The 4B results support further use of the isolated diagnostic.
+The two calibration misses at F16, the quantized intermediate
+differences, full-size page accuracy and the compact package target
+remain relevant to an app release.
+
 ## Replay
 
 Use the model, processor, author source and dependency versions in

@@ -1,0 +1,73 @@
+{
+  "q4_k": {
+    "bytes": 3190259776,
+    "increase": 0,
+    "changed": {}
+  },
+  "mixed": {
+    "bytes": 3403907136,
+    "increase": 213647360,
+    "changed": {
+      "l.layers.0.linear_attn.in_proj_qkv.weight": "F16",
+      "l.layers.11.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.11.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.11.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.11.self_attn.v_proj.weight": "Q8_0",
+      "l.layers.15.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.15.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.15.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.15.self_attn.v_proj.weight": "Q8_0",
+      "l.layers.16.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.16.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.16.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.16.self_attn.v_proj.weight": "Q8_0",
+      "l.layers.20.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.20.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.20.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.20.self_attn.v_proj.weight": "Q8_0",
+      "l.layers.24.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.24.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.24.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.24.self_attn.v_proj.weight": "Q8_0",
+      "l.layers.28.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.28.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.28.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.28.self_attn.v_proj.weight": "Q8_0",
+      "l.layers.3.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.3.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.3.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.3.self_attn.v_proj.weight": "Q8_0",
+      "l.layers.32.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.32.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.32.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.32.self_attn.v_proj.weight": "Q8_0",
+      "l.layers.33.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.33.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.33.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.33.self_attn.v_proj.weight": "Q8_0",
+      "l.layers.7.self_attn.k_proj.weight": "Q8_0",
+      "l.layers.7.self_attn.o_proj.weight": "Q8_0",
+      "l.layers.7.self_attn.q_proj.weight": "Q8_0",
+      "l.layers.7.self_attn.v_proj.weight": "Q8_0"
+    }
+  },
+  "position": {
+    "bytes": 3192471616,
+    "increase": 2211840,
+    "changed": {
+      "v.pos_embed.weight": "F16"
+    },
+    "cases": {
+      "invoice": {
+        "first_changed": "prefill.vision.position",
+        "base_max_abs": 0.00913095474,
+        "override_max_abs": 2.71201134e-06
+      },
+      "room": {
+        "first_changed": "prefill.vision.position",
+        "base_max_abs": 0.0186857283,
+        "override_max_abs": 2.61352398e-08
+      }
+    }
+  }
+}

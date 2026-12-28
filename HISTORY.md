@@ -1,8 +1,18 @@
+## Nuqta 4B invoice and room decoder replay — 28 December 2026
+
+The [eight additional native runs](tests/results/ocr-portfolio/nuqta/4b/full-decoder.md#invoice-and-room-card-results)
+matched all original decisions. F16 had one calibrated vision layer
+23 failure per image. The single-matrix position override added
+2,211,840 bytes and cleared two quantized failures per image.
+Tensor readback found 744 unchanged payloads. The mixed attention
+and QKV recipe improved score cosine more. The invoice stayed exact
+and the room-card transcript retained the original line-break losses.
+
 ## Arabic runtime panel — 28 December 2026
 
 The fixed Arabic panel covers two historical scan excerpts, a receipt
-and a table. Six runs each also include the separate left and right
-columns. The released Nuqta pairs preserved the ordered numeric fields
+and a table. Each engine also read the separate left and right
+columns. The aggregate counts the four non-overlapping inputs. The released Nuqta pairs preserved the ordered numeric fields
 on both forms and flattened the line breaks. The 4B worker took
 364.5 seconds and the 0.8B worker 91.5 for the four non-overlapping
 cases. The PP-OCRv6 detector with CrispEmbed Tesseract gave eight
