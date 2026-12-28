@@ -25,7 +25,8 @@ crispembed --ocr-pipeline page.png --ocr-engine eynollah --ocr-det textline.gguf
 ```
 
 Add `--output-format page` for PAGE XML with regions, reading order, line outlines,
-baselines, text and confidence. OCR-D and Kraken read these files. From C, use engine `CRISPEMBED_OCR_ENGINE_EYNOLLAH` and
+baselines, text and confidence. OCR-D and Kraken read these files. In an OCR-D
+workflow, use the [processor](../tools/ocrd/README.md). From C, use engine `CRISPEMBED_OCR_ENGINE_EYNOLLAH` and
 `crispembed_ocr_pipeline_page_xml()`.
 
 - The page is read as scanned, without cleanup.

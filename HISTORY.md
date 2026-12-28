@@ -9,6 +9,8 @@ three and a half times faster, which puts the text line model level with ONNX Ru
 
 `--output-format page` writes PAGE XML with line outlines, regions and reading order.
 Columns are read one after the other: 678 of 687 neighbouring line pairs are in order.
+With baselines in place, Kraken loads the lines too, and an
+[OCR-D processor](tools/ocrd/README.md) runs the engine inside OCR-D workflows.
 
 ## Kraken line images and right-to-left order — 28 December 2026
 

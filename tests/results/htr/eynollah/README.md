@@ -63,6 +63,10 @@ The files of 13 pages pass the 2019-07-15 schema and OCR-D's validator 3.13.3, b
 of 12 of them included. Kraken 7.3 loads 422 of the 425 lines on these 12. The other three
 are fragments too narrow for a baseline.
 
+The OCR-D processor ran in a workspace of two pages, one of them marked by hand as
+cropped and turned by 0.7°. Its files pass OCR-D's workspace check. The line outlines land
+within 4 pixels of those found on the whole scan.
+
 Baselines are straight lines fitted to the ink of each line. On two newspaper pages with
 drawn baselines, 415 lines, the largest distance along a line is under 0.08 and 0.11 of
 the line height for nine in ten lines. The median offset is 0.04 and 0.06 above.

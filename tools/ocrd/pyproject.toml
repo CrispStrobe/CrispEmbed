@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocrd-crispembed"
+version = "0.1.0"
+description = "OCR-D processor that reads historical print with CrispEmbed"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["ocrd >= 3.3", "click"]
+
+[project.scripts]
+ocrd-crispembed-recognize = "ocrd_crispembed.processor:cli"
+
+[tool.setuptools]
+packages = ["ocrd_crispembed"]
+
+[tool.setuptools.package-data]
+ocrd_crispembed = ["ocrd-tool.json"]
