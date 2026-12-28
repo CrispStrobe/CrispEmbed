@@ -1,6 +1,6 @@
 # Candidate morphology for Arabic POS
 
-This comparison uses the released continued Arabic Q8 checkpoint and the [Camel Morph MSA proofing database](../../../camel-morph-binary-20261119/README.md) from NYU Abu Dhabi under CC BY 4.0. The database omits the Penn Arabic Treebank probability tables. The standalone C++ analyzer returns candidate morphology with lexical backoff disabled.
+This comparison uses the released continued Arabic Q8 checkpoint and the [Camel Morph MSA proofing database](../../camel-morph-binary-20261119/README.md) from NYU Abu Dhabi under CC BY 4.0. The database omits the Penn Arabic Treebank probability tables. The standalone C++ analyzer returns candidate morphology with lexical backoff disabled.
 
 Use the same supplied surfaces and 16-tag mask as the [published Arabic comparison](../arabic-split-distillation/README.md). PADT and PUD are evaluation-only. We compare three fixed rules with the general model.
 
@@ -37,6 +37,7 @@ cmake -S tools/arabic_nlp -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 3 --target eval-crisp-ar
 cmake -S tools/arabic_morph -B build-morph -DCMAKE_BUILD_TYPE=Release
 cmake --build build-morph --parallel 3 --target crispembed-ar-morph-cli
+python -m pip install gguf==0.17.1
 export PYTHONPATH=tools/nlp:tools/arabic_nlp
 python tools/nlp/fetch_ud.py padt data
 python tools/nlp/fetch_ud.py ar_pud data
