@@ -1,9 +1,10 @@
 // The Lanczos resize against the output of Pillow 13.0.0, in both orders of its passes.
+#include "core/clean_exit.h"
 #include "core/pil_lanczos_u8.h"
 
 #include <cstdio>
 
-int main() {
+static int crispembed_test_main() {
     const struct {
         int w, h, dw, dh;
         std::vector<uint8_t> want;
@@ -27,4 +28,8 @@ int main() {
         }
     printf(failures ? "FAIL\n" : "PASS\n");
     return failures ? 1 : 0;
+}
+
+int main() {
+    core_util::clean_exit(crispembed_test_main());
 }

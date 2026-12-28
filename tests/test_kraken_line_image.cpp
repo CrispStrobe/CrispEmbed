@@ -3,6 +3,7 @@
 //   test-kraken-line-image page.raw W H C lines.txt out.bin
 // lines.txt holds "nb nq x y x y ..." per line. out.bin holds int32 w, h and
 // the pixels of every line in the same order.
+#include "core/clean_exit.h"
 #include "kraken_line_image.h"
 
 #include <chrono>
@@ -60,7 +61,7 @@ static int self_checks() {
     return failures ? 1 : 0;
 }
 
-int main(int argc, char ** argv) {
+static int crispembed_test_main(int argc, char ** argv) {
     if (argc == 1) return self_checks();
     if (argc != 7) {
         fprintf(stderr, "usage: %s [page.raw W H C lines.txt out.bin]\n", argv[0]);
@@ -92,4 +93,8 @@ int main(int argc, char ** argv) {
     }
     printf("%d lines in %.1f ms\n", count, ms);
     return 0;
+}
+
+int main(int argc, char ** argv) {
+    core_util::clean_exit(crispembed_test_main(argc, argv));
 }

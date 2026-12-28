@@ -1,4 +1,5 @@
 // Reading order for columns and the PAGE XML export, without a model.
+#include "core/clean_exit.h"
 #include "eynollah_seg_json.h"
 #include "ocr_reading_order.h"
 #include "page_xml.h"
@@ -36,7 +37,7 @@ static std::string read(const ocr_orchestrator::result & page) {
     return out;
 }
 
-int main() {
+static int crispembed_test_main() {
     CHECK(ocr_reading_order::columns(std::vector<ocr_pipeline::ocr_result>()).empty());
 
     // Header and page number, two columns, a heading across both, two columns.
@@ -120,4 +121,8 @@ int main() {
     CHECK(xml.find("<Unicode>e</Unicode>") < xml.find("<Unicode>g</Unicode>"));
     std::printf("%s\n", failures ? "FAILED" : "PASS");
     return failures != 0;
+}
+
+int main() {
+    core_util::clean_exit(crispembed_test_main());
 }

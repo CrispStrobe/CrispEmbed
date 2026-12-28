@@ -1,11 +1,12 @@
 // The fast 1x1 convolution and exact GELU against plain double-precision sums.
+#include "core/clean_exit.h"
 #include "core/conv1x1_gemm.h"
 #include "core/gelu_erf.h"
 
 #include <cstdio>
 #include <random>
 
-int main() {
+static int crispembed_test_main() {
     int failures = 0;
     std::mt19937 rng(1);
     std::uniform_real_distribution<float> uniform(-1, 1);
@@ -44,4 +45,8 @@ int main() {
     if (edge[0] != INFINITY || std::fabs(edge[1]) > 1e-30f || edge[2] == edge[2]) puts("FAIL gelu edges"), ++failures;
     puts(failures ? "FAIL" : "PASS");
     return failures ? 1 : 0;
+}
+
+int main() {
+    core_util::clean_exit(crispembed_test_main());
 }
