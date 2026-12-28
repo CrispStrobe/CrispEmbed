@@ -47,5 +47,5 @@ records the immutable revisions, hashes and explicit-path runs.
 Kaggle also rebuilt the registered CLI and started it with an empty
 model cache. All four aliases downloaded the pinned files and produced
 the printed reference. The two primary aliases repeated the result
-offline. The CLI rejected an unset runtime gate, a missing tokenizer,
+offline. The CLI rejected a disabled runtime gate, a missing tokenizer,
 and the other size's tokenizer. The receipt includes all nine results.
