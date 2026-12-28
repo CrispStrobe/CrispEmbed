@@ -1,0 +1,108 @@
+{
+  "revision": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+  "repository": "Clear-Bible/macula-hebrew",
+  "credit": "MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/. Biblica, Inc. and the Open Scriptures Hebrew Bible contributors.",
+  "license": "CC BY 4.0",
+  "files": {
+    "01-Gen-001-lowfat.xml": {
+      "git_blob": "08829ff09c7c6b06f2ae01bc980fc182c1d1a4b8",
+      "size": 640186,
+      "part": "train"
+    },
+    "01-Gen-002-lowfat.xml": {
+      "git_blob": "84b6d1af7732acd572ac823a2acd325707e67709",
+      "size": 460289,
+      "part": "train"
+    },
+    "01-Gen-003-lowfat.xml": {
+      "git_blob": "dbdb0402725660bca68251c6c6f92ad49f7df71a",
+      "size": 490042,
+      "part": "train"
+    },
+    "01-Gen-004-lowfat.xml": {
+      "git_blob": "75f2148528380f204b2209b30378fb0fe4745c90",
+      "size": 429369,
+      "part": "train"
+    },
+    "01-Gen-005-lowfat.xml": {
+      "git_blob": "7a3e65bdf2e3c0dc2a144b74c9141e3ce52414a1",
+      "size": 430648,
+      "part": "train"
+    },
+    "01-Gen-006-lowfat.xml": {
+      "git_blob": "387b7ad52d5a2e9d5fd87787ff3c2c3ae14d690a",
+      "size": 423934,
+      "part": "train"
+    },
+    "01-Gen-007-lowfat.xml": {
+      "git_blob": "d73339cd6794e37c6b10a0cda48a852258fcc27b",
+      "size": 475522,
+      "part": "train"
+    },
+    "01-Gen-008-lowfat.xml": {
+      "git_blob": "7e2e012e0aa153e7279fd4261c1089abeee7121c",
+      "size": 445282,
+      "part": "train"
+    },
+    "01-Gen-009-lowfat.xml": {
+      "git_blob": "11ce8e3ff0aada32791a308ccbdc3c2e0ab83204",
+      "size": 503312,
+      "part": "train"
+    },
+    "01-Gen-010-lowfat.xml": {
+      "git_blob": "c07fb103a10cb6ebb549cdb5b7d1cf8756b33e87",
+      "size": 362750,
+      "part": "train"
+    },
+    "01-Gen-011-lowfat.xml": {
+      "git_blob": "277a8bca3180a27a6707fafc76e29e845fc3a825",
+      "size": 469212,
+      "part": "train"
+    },
+    "01-Gen-012-lowfat.xml": {
+      "git_blob": "ebd08c48cf61d2e40a26c5d7b3d7c8532f2f73e1",
+      "size": 366205,
+      "part": "train"
+    },
+    "08-Rut-001-lowfat.xml": {
+      "git_blob": "f219e0f408b949a51519ec901e4d1da5f669185a",
+      "size": 427755,
+      "part": "dev"
+    },
+    "08-Rut-002-lowfat.xml": {
+      "git_blob": "b94e5eb7e75610a0b3544c382185b78f978029cf",
+      "size": 533985,
+      "part": "dev"
+    },
+    "08-Rut-003-lowfat.xml": {
+      "git_blob": "c6d4208cf3bac87924b66e1686ae4d474ca84e44",
+      "size": 341079,
+      "part": "dev"
+    },
+    "08-Rut-004-lowfat.xml": {
+      "git_blob": "f6824a39298a876e4c0c78decd38712962660f28",
+      "size": 444401,
+      "part": "dev"
+    },
+    "32-Jon-001-lowfat.xml": {
+      "git_blob": "bc7c482316f06063919075991432abcbe1b1ab5b",
+      "size": 342588,
+      "part": "test"
+    },
+    "32-Jon-002-lowfat.xml": {
+      "git_blob": "7c43c2283add7456670be84cee7724110dbe2f6e",
+      "size": 150903,
+      "part": "test"
+    },
+    "32-Jon-003-lowfat.xml": {
+      "git_blob": "d5bac6bc9454aaf0c92887b46bc429a4ffe8bbf8",
+      "size": 198164,
+      "part": "test"
+    },
+    "32-Jon-004-lowfat.xml": {
+      "git_blob": "f1c2d6243e3b83ad9201612ca6bb1ff77d9bcfca",
+      "size": 255730,
+      "part": "test"
+    }
+  }
+}

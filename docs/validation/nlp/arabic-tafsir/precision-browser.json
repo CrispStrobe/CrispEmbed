@@ -1,0 +1,62 @@
+{
+  "recurrent": {
+    "sha256": "e519d3d0c76aca4645b71bf7cb103e52f2d3c5aaff4d3ea1f55b3d0a7e428c2a",
+    "cases": [
+      {
+        "tokens": 5,
+        "identical": true,
+        "pos_differences": 0
+      },
+      {
+        "tokens": 10,
+        "identical": false,
+        "pos_differences": 1
+      },
+      {
+        "tokens": 10,
+        "identical": true,
+        "pos_differences": 0
+      },
+      {
+        "tokens": 8,
+        "identical": true,
+        "pos_differences": 0
+      },
+      {
+        "tokens": 4,
+        "identical": true,
+        "pos_differences": 0
+      }
+    ]
+  },
+  "linear": {
+    "sha256": "99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05",
+    "cases": [
+      {
+        "tokens": 5,
+        "identical": true,
+        "pos_differences": 0
+      },
+      {
+        "tokens": 10,
+        "identical": true,
+        "pos_differences": 0
+      },
+      {
+        "tokens": 10,
+        "identical": true,
+        "pos_differences": 0
+      },
+      {
+        "tokens": 8,
+        "identical": true,
+        "pos_differences": 0
+      },
+      {
+        "tokens": 4,
+        "identical": true,
+        "pos_differences": 0
+      }
+    ]
+  }
+}

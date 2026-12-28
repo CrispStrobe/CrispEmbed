@@ -1,0 +1,106 @@
+{
+  "grc_proiel": {
+    "language": "grc",
+    "license": "CC-BY-NC-SA-3.0",
+    "credit": "Haug, Dag",
+    "repository": "UniversalDependencies/UD_Ancient_Greek-PROIEL",
+    "revision": "67c85ccd0db2cf19106a20691e4475b8e1e88047",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "grc_proiel-ud-test.conllu": "git-blob:2b8317b41703e359a1803f0672592b370be8cea1"
+      }
+    }
+  },
+  "ar_pud": {
+    "language": "ar",
+    "license": "CC-BY-SA-3.0",
+    "credit": "Uszkoreit, Hans; Macketanz, Vivien; Burchardt, Aljoscha; Harris, Kim; Marheinecke, Katrin; Petrov, Slav; Kayadelen, Tolga; Attia, Mohammed; Elkahky, Ali; Yu, Zhuoran; Pitler, Emily; Lertpradit, Saran; Ateyah, Luma; Popel, Martin; Zeman, Daniel; Habash, Nizar; Taji, Dima",
+    "repository": "UniversalDependencies/UD_Arabic-PUD",
+    "revision": "c606299bc9eb8baa6c61c8dd3efc9a0fbf73aa87",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+      }
+    }
+  },
+  "he_htb": {
+    "language": "he",
+    "license": "CC-BY-NC-SA-4.0",
+    "credit": "Goldberg, Yoav; Tsarfaty, Reut; More, Amir; Sadde, Shoval; Basmov, Victoria; Pinter, Yuval",
+    "repository": "UniversalDependencies/UD_Hebrew-HTB",
+    "revision": "9c6125f816a5f94e9db7f7e700197b1362e300d0",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "he_htb-ud-test.conllu": "git-blob:3d47c31db34d8bb02f31ad68c3f30d5b560a582a"
+      }
+    }
+  },
+  "la_llct": {
+    "language": "la",
+    "license": "CC-BY-SA-4.0",
+    "credit": "Korkiakangas, Timo; Cecchini, Flavio Massimiliano; Passarotti, Marco",
+    "repository": "UniversalDependencies/UD_Latin-LLCT",
+    "revision": "9c3ae5a1f9cae9cd4380cff7d98a34409f2a07d7",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "la_llct-ud-test.conllu": "git-blob:a709e215181608d0a6e41d25190e0640c8ec5298"
+      }
+    }
+  },
+  "la_proiel": {
+    "language": "la",
+    "license": "CC-BY-NC-SA-3.0",
+    "credit": "Haug, Dag",
+    "repository": "UniversalDependencies/UD_Latin-PROIEL",
+    "revision": "56e6e8c8f6b1c6388dba17c807a9da19f6141b23",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "la_proiel-ud-test.conllu": "git-blob:8ea7220e8f2fe2a5dfdb17268a4d9c01a0066edc"
+      }
+    }
+  },
+  "la_perseus": {
+    "language": "la",
+    "license": "CC-BY-NC-SA-2.5",
+    "credit": "Celano, Giuseppe G. A.; Zeman, Daniel; Gamba, Federica",
+    "repository": "UniversalDependencies/UD_Latin-Perseus",
+    "revision": "63aba6ffd132ea5c0f453cad901bbd4547e1e70a",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "la_perseus-ud-test.conllu": "git-blob:1d39422956aa5959d4a78c9959b6992e9f5ad24b"
+      }
+    }
+  },
+  "la_udante": {
+    "language": "la",
+    "license": "CC-BY-NC-SA-3.0",
+    "credit": "Cecchini, Flavio Massimiliano; Moretti, Giovanni; Passarotti, Marco; Sprugnoli, Rachele; Corbetta, Daniela; Favero, Federica; Gamba, Federica; de Laurentiis, Martina; Pedonese, Giulia; Peverelli, Andrea; Vagnoni, Elena; Tavoni, Mirko",
+    "repository": "UniversalDependencies/UD_Latin-UDante",
+    "revision": "7acfe95ccff6ac8f122ba4695391ed03cfb29f89",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "la_udante-ud-test.conllu": "git-blob:b7528a6f733ead0c133dfbed6c57de4fd502f85f"
+      }
+    }
+  },
+  "fa_seraji": {
+    "language": "fa",
+    "license": "CC-BY-SA-4.0",
+    "credit": "Seraji, Mojgan; Ginter, Filip; Nivre, Joakim; Popel, Martin; Zeman, Daniel; Nassajian, Minoo",
+    "repository": "UniversalDependencies/UD_Persian-Seraji",
+    "revision": "5af470685991bc4669468d6e4dcfe2e097cd7ee7",
+    "license_file": "LICENSE.txt",
+    "splits": {
+      "test": {
+        "fa_seraji-ud-test.conllu": "git-blob:1d37ee46e152acecf6fd95d55791eb3a17f22412"
+      }
+    }
+  }
+}

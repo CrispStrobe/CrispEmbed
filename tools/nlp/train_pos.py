@@ -99,7 +99,16 @@ def read(path):
     return data
 
 
-def train(args):
+def batch_stream(training):
+    """Shuffle each full pass, carrying the unused tail across validation steps."""
+    if not training:
+        raise ValueError("empty training split")
+    while True:
+        random.shuffle(training)
+        yield from training
+
+
+def train(args, *, steps_per_epoch=None, alternate=None, objective=None):
     torch.manual_seed(args.seed)
     random.seed(args.seed)
     path = Path(args.lang + ".expand.jsonl")
@@ -115,20 +124,28 @@ def train(args):
         "char": SPECIAL + sorted({c for x, _ in data["train"] for w in x for c in w}),
         "upos": SPECIAL + sorted({t for _, y in data["train"] for t in y if t}),
     }
+    criterion = nn.functional.cross_entropy if objective is None else objective(vocab)
     model = Model(vocab).cuda()
     train_batches = list(batches(data["train"], vocab, "cuda"))
+    if alternate is not None:
+        train_batches = alternate(train_batches, data["train"], vocab, args.seed)
     dev = list(batches(data["dev"], vocab, "cuda"))
     opt = torch.optim.AdamW(model.parameters(), lr=0.003)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, args.epochs, eta_min=0.0003)
     best = -1
     history = []
+    stream = batch_stream(train_batches)
+    steps = len(train_batches) if steps_per_epoch is None else steps_per_epoch
+    if steps < 1:
+        raise ValueError("positive step count required")
     for epoch in range(args.epochs):
         model.train()
-        random.shuffle(train_batches)
-        for inputs, y in train_batches:
+        for _ in range(steps):
+            batch = next(stream)
+            inputs, y = batch() if alternate is not None else batch
             opt.zero_grad(set_to_none=True)
             logits = model(*inputs)
-            loss = nn.functional.cross_entropy(logits.flatten(0, 1), y.flatten())
+            loss = criterion(logits.flatten(0, 1), y.flatten())
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 3.0)
             opt.step()
@@ -142,18 +159,20 @@ def train(args):
                 total += (y != -100).sum().item()
         history.append(dict(epoch=epoch + 1, correct=correct, total=total))
         print(epoch + 1, correct / total, flush=True)
-        if correct > best:
-            best = correct
-            torch.save(
-                dict(
-                    lang=args.lang,
-                    vocab=vocab,
-                    model={k: v.cpu() for k, v in model.state_dict().items()},
-                    epoch=epoch + 1,
-                    source=sha,
-                ),
-                args.lang + ".pos.pt",
+        final = steps_per_epoch is not None and epoch + 1 == args.epochs
+        if correct > best or final:
+            checkpoint = dict(
+                lang=args.lang,
+                vocab=vocab,
+                model={k: v.cpu() for k, v in model.state_dict().items()},
+                epoch=epoch + 1,
+                source=sha,
             )
+            if correct > best:
+                best = correct
+                torch.save(checkpoint, args.lang + ".pos.pt")
+            if final:
+                torch.save(checkpoint, args.lang + ".final.pt")
     Path(args.lang + ".pos.json").write_text(
         json.dumps(
             dict(language=args.lang, source=sha, seed=args.seed, dev=history), indent=2

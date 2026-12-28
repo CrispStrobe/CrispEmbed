@@ -1,0 +1,150 @@
+{
+  "aligned_sha256": "20a911c689d2b7379a087a22d34c37ac9fead988bd51858f124c83a1d3d0e9be",
+  "baseline_sha256": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+  "train_sha256": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+  "verses": 6236,
+  "surahs": 114,
+  "coverage": {
+    "nominal": 31543,
+    "unscored": 26543,
+    "finite-verb": 19346
+  },
+  "training_overlap": {
+    "sentence": 0,
+    "phrase": 59
+  },
+  "modes": {
+    "pointed": {
+      "control": {
+        "all": {
+          "tokens": 50889,
+          "fixed": 32,
+          "broken": 76,
+          "baseline_correct": 10836,
+          "candidate_correct": 10792,
+          "delta_points": -0.0864626933128967,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 114,
+          "surah_percentile_95": [
+            -0.123258022675711,
+            -0.050133110182825756
+          ]
+        },
+        "screened": {
+          "tokens": 50244,
+          "fixed": 32,
+          "broken": 76,
+          "baseline_correct": 10695,
+          "candidate_correct": 10651,
+          "delta_points": -0.08757264549000876,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 114,
+          "surah_percentile_95": [
+            -0.1247619028041204,
+            -0.05086954692738325
+          ]
+        }
+      },
+      "sequence": {
+        "all": {
+          "tokens": 50889,
+          "fixed": 32,
+          "broken": 76,
+          "baseline_correct": 10836,
+          "candidate_correct": 10792,
+          "delta_points": -0.0864626933128967,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 114,
+          "surah_percentile_95": [
+            -0.123258022675711,
+            -0.050133110182825756
+          ]
+        },
+        "screened": {
+          "tokens": 50244,
+          "fixed": 32,
+          "broken": 76,
+          "baseline_correct": 10695,
+          "candidate_correct": 10651,
+          "delta_points": -0.08757264549000876,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 114,
+          "surah_percentile_95": [
+            -0.1247619028041204,
+            -0.05086954692738325
+          ]
+        }
+      }
+    },
+    "without-vowels": {
+      "control": {
+        "all": {
+          "tokens": 50889,
+          "fixed": 36,
+          "broken": 46,
+          "baseline_correct": 34585,
+          "candidate_correct": 34575,
+          "delta_points": -0.01965061211656743,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 114,
+          "surah_percentile_95": [
+            -0.05059452075491705,
+            0.0118725814264621
+          ]
+        },
+        "screened": {
+          "tokens": 50244,
+          "fixed": 35,
+          "broken": 46,
+          "baseline_correct": 34086,
+          "candidate_correct": 34075,
+          "delta_points": -0.02189316137250219,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 114,
+          "surah_percentile_95": [
+            -0.05328718526540865,
+            0.009288815930212697
+          ]
+        }
+      },
+      "sequence": {
+        "all": {
+          "tokens": 50889,
+          "fixed": 36,
+          "broken": 46,
+          "baseline_correct": 34585,
+          "candidate_correct": 34575,
+          "delta_points": -0.01965061211656743,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 114,
+          "surah_percentile_95": [
+            -0.05059452075491705,
+            0.0118725814264621
+          ]
+        },
+        "screened": {
+          "tokens": 50244,
+          "fixed": 35,
+          "broken": 46,
+          "baseline_correct": 34086,
+          "candidate_correct": 34075,
+          "delta_points": -0.02189316137250219,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 114,
+          "surah_percentile_95": [
+            -0.05328718526540865,
+            0.009288815930212697
+          ]
+        }
+      }
+    }
+  }
+}

@@ -15,6 +15,19 @@
 - [x] [Audit label confusions and test adjacent-word prediction](validation/nlp/context/README.md) in all five languages. Retain the five deployed taggers.
 - [x] Publish [Crisp Tashkeel](validation/nlp/vowels/README.md) as an optional GGUF with separate ending and whole-word results.
 - [x] [Compare complete dependency trees and calibrate Hebrew entity detection](validation/nlp/trees/README.md) with five integrated Q8 replays.
+- [x] [Compare new Arabic segmentation and Persian POS updates](validation/nlp/replay/README.md) against the shipping GGUF files. Count corrected and newly introduced errors.
+- [x] Screen [Project Ben-Yehuda books](validation/nlp/hebrew-classics.md) against reserved Hebrew material. Compare two training samples with a control across three seeds.
+- [x] [Compare Greek corpora at equal update counts and check eight additional test sets](validation/nlp/transfer/README.md) across all five languages. Verify original byte offsets on literal component splits.
+- [x] [Compare four openMGH editions](validation/nlp/latin-editions/README.md) with an equal-update control and a capitalization rule over three seeds. Publish the optional Latin GGUF and repeat supplied-token and raw-text checks.
+- [x] [Compare modern Arabic sampling and entity supervision](validation/nlp/arabic-registers/README.md), calibrate the released Arabic entity scores and verify native rollback and browser parity.
+- [x] [Compare Greek POS loss functions](validation/nlp/greek-loss/README.md) with held-out Perseus and screened PROIEL, and publish the optional Q8 model.
+- [x] [Compare Arabic POS distillation across clitic splits](validation/nlp/arabic-split-distillation/README.md) against a matched hard-label control and the release.
+- [x] [Compare Persian name supervision](validation/nlp/persian-names/README.md) across two annotation conventions and prepare an independent review panel.
+- [x] [Compare Biblical Hebrew supervision](validation/nlp/hebrew-biblical/README.md) over two seeds with the independent book split and modern controls.
+- [x] Offer Biblical Hebrew in the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-3) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-3) Linux previews. Check the pickers, live model installation, and 46 tokens against native inference across both CLIs, including nine pointed Biblical Hebrew tokens.
+- [x] [Compare adjacent-tag decoding](validation/nlp/sequence-pos/README.md) on Arabic and Greek with two cross-checks each.
+- [x] [Adapt the Arabic classifier with Tafsir Center annotations](validation/nlp/arabic-tafsir/README.md) on two seeds and verify the Q8 exports against native inference.
+- [x] Add Qurʾanic Arabic to the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-4) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-4) Linux previews. Both desktop suites passed. Both packaged CLIs matched native on 56 tokens across the default and optional models, with live installation of the pinned Tafsir export.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

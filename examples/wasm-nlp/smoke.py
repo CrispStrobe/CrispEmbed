@@ -15,6 +15,7 @@ def main():
     parser.add_argument("binary", type=Path)
     args = parser.parse_args()
     models = json.loads((args.site / "models.json").read_text())
+    models.update(json.loads((args.site / "variants.json").read_text()))
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page(viewport={"width": 1240, "height": 960})
@@ -41,7 +42,7 @@ def main():
                         [
                             args.binary,
                             "--language",
-                            lang,
+                            model.get("language", lang),
                             "--model",
                             args.site / (model["sha256"] + ".gguf"),
                             sample,
@@ -56,6 +57,11 @@ def main():
                     )
                     print(lang, len(doc["tokens"]), "tokens matched", flush=True)
                     if lang == "ar" and sample == model["sample"]:
+                        text = sample.encode("utf-8")
+                        assert [(text[e["start"]:e["end"]].decode(), e["label"])
+                                for e in doc["entities"]] == [
+                            ("محمد", "PER"), ("دمشق", "LOC"), ("بغداد", "LOC")
+                        ]
                         page.screenshot(path="desktop.png", full_page=True)
                 page.locator("#clear").click()
                 assert not page.locator("#results").is_visible()

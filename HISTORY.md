@@ -271,6 +271,41 @@ c++ -std=c++17 -Iggml/include -Isrc tests/test_nuqta_ocr_profile.cpp \
   -L"$LLAMA" -Wl,-rpath,"$LLAMA" -lggml-base -o check-nuqta
 ./check-nuqta "$MODELS/nuqta-ocr-0.8b-Q4_K_M.gguf" "$MODELS/nuqta-ocr-0.8b-mmproj-f16.gguf"
 ```
+## Optional Qurʾanic Arabic POS — 28 December 2026
+
+The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
+
+## Optional Biblical Hebrew POS — 28 December 2026
+
+The [biblical continuation](docs/validation/nlp/hebrew-biblical/README.md) raises pointed Jonah stem-tag agreement from 32.01% to 64.38% and reaches 64.20% on a second seed. HTB improves by 0.71 and 0.66 points. The existing Hebrew Q8 stays the default after an inconclusive Knesset comparison.
+
+## Persian proper-noun supervision — 28 December 2026
+
+The [Persian name comparison](docs/validation/nlp/persian-names/README.md) raises proper-noun F1 from 46.53% to 51.54% on PerDT. Overall POS rises from 93.10% to 93.22% there and falls from 84.94% to 83.98% on Seraji. Keep the existing default.
+
+## Arabic POS across clitic splits — 28 December 2026
+
+The [matched continuations](docs/validation/nlp/arabic-split-distillation/README.md) measured POS distillation between supplied and predicted splits. The distilled model scored 94.78% on PADT and 77.64% on PUD. The release scored 94.79% and 79.19%.
+
+## Weighted Ancient Greek POS — 28 December 2026
+
+Trained a weighted Ancient Greek POS model on the existing permitted Greek corpus. Perseus improved from 87.50% to 88.66%, and overlap-screened PROIEL fell by 0.02 points in the first run. The second seed lost 0.52 points on Perseus against its own control. See the [Greek loss comparison](docs/validation/nlp/greek-loss/README.md).
+
+## Arabic entity decisions in native and browser analysis — 27 December 2026
+
+The [Arabic calibration](docs/validation/nlp/arabic-registers/README.md) applies only to the continued Arabic POS and base checkpoint pair. The existing legacy decoder switch restores the previous behavior. Four matched POS training runs retained the current model. The [sentence explorer](examples/wasm-nlp/README.md) includes an Arabic name example with verified UTF-8 offsets.
+
+## Latin charters and chronicles — 27 December 2026
+
+Added [an optional Latin POS model](docs/validation/nlp/latin-editions/README.md) trained with four openMGH editions from CrispFolio. The CLI and local HTTP server resolve `nlp-la-v3-editions` and `nlp-la-v3-editions-mixed` with the same ggml runtime as the distilled default. The release includes the source credits, training controls and separate proper noun results.
+
+## Cross-corpus POS and literal clitic spans — 27 December 2026
+
+Added [eight evaluation-only tests](docs/validation/nlp/transfer/README.md) across the five languages. The C++ evaluator can emit separate POS tags for components that exactly cover a word’s original bytes with `--component-spans`. The default document format and GGUF downloads stay unchanged.
+
+## CrispNLP training and Hebrew sources — 27 December 2026
+
+Added a [Project Ben-Yehuda extractor](docs/validation/nlp/hebrew-classics.md) for the public-domain editions in CrispFolio. The [training runs](docs/validation/nlp/replay/README.md) include repeated Hebrew comparisons, a new Arabic splitter and a check for changes to the component that carries a word’s tag. Runtime behavior and default downloads stay unchanged.
 
 ## CrispNLP native library and CLI — 27 December 2026
 

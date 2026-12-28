@@ -1,0 +1,1096 @@
+{
+  "released": "6b52435c6663f52f38a70dbf51c921a7bac047ce29ae98a7abc1aa41cdcb63de",
+  "training": {
+    "control": {
+      "arm": "control",
+      "seed": 271233,
+      "parent": "328ff004dde7fccfb6f7efc0810478c19cfe5b1a14d781c82379199d4138e219",
+      "original": "66153d5c24323c402f2dced2e871aef0cb43e5652c0a36b3c323d45e2d07fdd0",
+      "supplement": null,
+      "name_forms": 0,
+      "changed": {},
+      "rows": 11531,
+      "dev": [
+        30221,
+        30205,
+        30216,
+        30225,
+        30222
+      ],
+      "steps": 414,
+      "epochs": 4,
+      "updates": 1656,
+      "total": 32505,
+      "weights": "0b1cc9918d5df2fa6b03474b08e5df5bdaeb281bf8713c4b5e3ff6f3bafc330d",
+      "surface_exposures": 1776541,
+      "precision": {
+        "f32": {
+          "min_cos": 0.9999999999999851,
+          "max_abs": 3.8055664077774054e-06,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "ca4323c52c41e6d74be6820adb9124c39e09d77ebabbf657ac2e83456458468e",
+          "bytes": 22083264
+        },
+        "q8": {
+          "min_cos": 0.9999105372125429,
+          "max_abs": 0.22385692426635728,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "3d472f23f77de2b6451e28de3b3f7b7de74fba4f1a76c5d0c6619c9220bcc145",
+          "bytes": 6107584
+        }
+      }
+    },
+    "editions": {
+      "arm": "editions",
+      "seed": 271233,
+      "parent": "328ff004dde7fccfb6f7efc0810478c19cfe5b1a14d781c82379199d4138e219",
+      "original": "66153d5c24323c402f2dced2e871aef0cb43e5652c0a36b3c323d45e2d07fdd0",
+      "supplement": "d06976002a65e00441c766e112a0f33416514994de673221afbe774ef473aedb",
+      "name_forms": 0,
+      "changed": {},
+      "rows": 19849,
+      "dev": [
+        30221,
+        30281,
+        30329,
+        30352,
+        30363
+      ],
+      "steps": 414,
+      "epochs": 4,
+      "updates": 1656,
+      "total": 32505,
+      "weights": "c26ecfd7a097079e2f18aebf6bd20bc9251688504a33ed869b6db0179e0c5640",
+      "surface_exposures": 1983968,
+      "precision": {
+        "f32": {
+          "min_cos": 0.9999999999999762,
+          "max_abs": 5.764160157184506e-06,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "96a7adcdcf52c318b0c8c7608594012c5103b43af2ec23a869a4cd1866c9d0e8",
+          "bytes": 22083264
+        },
+        "q8": {
+          "min_cos": 0.9999517544266419,
+          "max_abs": 0.1687655406323243,
+          "exact_tokens": 135,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "b947851bc3c2ffc93d2604970c782e494d686941c46d054d632efb57d006845d",
+          "bytes": 6107584
+        }
+      },
+      "sweep": {
+        "character": {
+          "min_cos": 0.9999540129068545,
+          "max_abs": 0.18287706063232445,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*"
+          ],
+          "bytes": 6168032
+        },
+        "sentence": {
+          "min_cos": 0.9999521974683818,
+          "max_abs": 0.1869144089111323,
+          "exact_tokens": 135,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*"
+          ],
+          "bytes": 6998464
+        },
+        "projection": {
+          "min_cos": 0.9999789554201229,
+          "max_abs": 0.14687633142333922,
+          "exact_tokens": 135,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*"
+          ],
+          "bytes": 6173568
+        },
+        "lexical": {
+          "min_cos": 0.9999528416565813,
+          "max_abs": 0.17899369700073287,
+          "exact_tokens": 135,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*"
+          ],
+          "bytes": 7202336
+        },
+        "recurrent": {
+          "min_cos": 0.99994904419853,
+          "max_abs": 0.1926784089111333,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*"
+          ],
+          "bytes": 6829504
+        }
+      }
+    },
+    "names": {
+      "arm": "names",
+      "seed": 271233,
+      "parent": "328ff004dde7fccfb6f7efc0810478c19cfe5b1a14d781c82379199d4138e219",
+      "original": "66153d5c24323c402f2dced2e871aef0cb43e5652c0a36b3c323d45e2d07fdd0",
+      "supplement": "d06976002a65e00441c766e112a0f33416514994de673221afbe774ef473aedb",
+      "name_forms": 1020,
+      "changed": {
+        "NOUN": 5102,
+        "X": 102
+      },
+      "rows": 19849,
+      "dev": [
+        30221,
+        30271,
+        30261,
+        30280,
+        30278
+      ],
+      "steps": 414,
+      "epochs": 4,
+      "updates": 1656,
+      "total": 32505,
+      "weights": "8e24e13a92eb645ef95d689fa830d5acea5a99fd4d2f702ba591fe0da5cd98bf",
+      "surface_exposures": 1983968,
+      "precision": {
+        "f32": {
+          "min_cos": 0.9999999999999803,
+          "max_abs": 3.863867188869108e-06,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "f9ad9b74a28c6a2b6eb9b87169989077bd2fb53205c06f01b4b599ac9608efae",
+          "bytes": 22083264
+        },
+        "q8": {
+          "min_cos": 0.9998458311981667,
+          "max_abs": 0.2343430469299319,
+          "exact_tokens": 136,
+          "total_tokens": 136,
+          "sentences": 16,
+          "sha256": "368d012e841bec58ced4dafe7bc20ed8e60e02c041a77c02b0d0b14e5d600a77",
+          "bytes": 6107584
+        }
+      }
+    }
+  },
+  "tests": {
+    "ittb": {
+      "scores": {
+        "released": {
+          "tokens": 29839,
+          "correct": 28667,
+          "proper": 49,
+          "called_proper": 39,
+          "proper_correct": 29,
+          "nonpunct": 25637,
+          "nonpunct_correct": 24465,
+          "pos": 0.9607225443211904,
+          "proper_f1": 0.6590909090909091
+        },
+        "control": {
+          "tokens": 29839,
+          "correct": 28681,
+          "proper": 49,
+          "called_proper": 37,
+          "proper_correct": 28,
+          "nonpunct": 25637,
+          "nonpunct_correct": 24479,
+          "pos": 0.96119172894534,
+          "proper_f1": 0.6511627906976745
+        },
+        "editions": {
+          "tokens": 29839,
+          "correct": 28710,
+          "proper": 49,
+          "called_proper": 42,
+          "proper_correct": 29,
+          "nonpunct": 25637,
+          "nonpunct_correct": 24508,
+          "pos": 0.9621636113810784,
+          "proper_f1": 0.6373626373626373
+        },
+        "names": {
+          "tokens": 29839,
+          "correct": 28700,
+          "proper": 49,
+          "called_proper": 41,
+          "proper_correct": 27,
+          "nonpunct": 25637,
+          "nonpunct_correct": 24498,
+          "pos": 0.9618284795066859,
+          "proper_f1": 0.6
+        }
+      },
+      "paired": {
+        "released_to_control": {
+          "scored_sentences": 2101,
+          "tokens": 29839,
+          "fixed": 64,
+          "broken": 50,
+          "baseline_correct": 28667,
+          "candidate_correct": 28681,
+          "delta_points": 0.04691846241496029,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.02352207895581998,
+            0.11770808992229438
+          ]
+        },
+        "control_to_editions": {
+          "scored_sentences": 2101,
+          "tokens": 29839,
+          "fixed": 95,
+          "broken": 66,
+          "baseline_correct": 28681,
+          "candidate_correct": 28710,
+          "delta_points": 0.09718824357384631,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.013310217927289973,
+            0.18001232439996817
+          ]
+        },
+        "editions_to_names": {
+          "scored_sentences": 2101,
+          "tokens": 29839,
+          "fixed": 17,
+          "broken": 27,
+          "baseline_correct": 28710,
+          "candidate_correct": 28700,
+          "delta_points": -0.033513187439257346,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.07883232201877387,
+            0.010113345991338715
+          ]
+        },
+        "released_to_editions": {
+          "scored_sentences": 2101,
+          "tokens": 29839,
+          "fixed": 120,
+          "broken": 77,
+          "baseline_correct": 28667,
+          "candidate_correct": 28710,
+          "delta_points": 0.1441067059888066,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.05089701769237258,
+            0.23555260672241873
+          ]
+        },
+        "released_to_names": {
+          "scored_sentences": 2101,
+          "tokens": 29839,
+          "fixed": 112,
+          "broken": 79,
+          "baseline_correct": 28667,
+          "candidate_correct": 28700,
+          "delta_points": 0.11059351854954924,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.017170079219352912,
+            0.20075097363192973
+          ]
+        }
+      },
+      "excluded": 0,
+      "test": {
+        "la_ittb-ud-test.conllu": "git-blob:7ba93a3ad5bcdce33846e8f075fbbbaf247e23c5"
+      }
+    },
+    "la_llct": {
+      "scores": {
+        "released": {
+          "tokens": 24075,
+          "correct": 19058,
+          "proper": 2160,
+          "called_proper": 308,
+          "proper_correct": 306,
+          "nonpunct": 20742,
+          "nonpunct_correct": 16183,
+          "pos": 0.7916095534787123,
+          "proper_f1": 0.2479740680713128
+        },
+        "control": {
+          "tokens": 24075,
+          "correct": 18997,
+          "proper": 2160,
+          "called_proper": 276,
+          "proper_correct": 274,
+          "nonpunct": 20742,
+          "nonpunct_correct": 16122,
+          "pos": 0.7890758047767393,
+          "proper_f1": 0.22495894909688013
+        },
+        "editions": {
+          "tokens": 24075,
+          "correct": 19044,
+          "proper": 2160,
+          "called_proper": 367,
+          "proper_correct": 325,
+          "nonpunct": 20742,
+          "nonpunct_correct": 16169,
+          "pos": 0.7910280373831776,
+          "proper_f1": 0.25722200237435694
+        },
+        "names": {
+          "tokens": 24075,
+          "correct": 19208,
+          "proper": 2160,
+          "called_proper": 555,
+          "proper_correct": 504,
+          "nonpunct": 20742,
+          "nonpunct_correct": 16333,
+          "pos": 0.7978400830737279,
+          "proper_f1": 0.3712707182320442
+        }
+      },
+      "paired": {
+        "released_to_control": {
+          "scored_sentences": 884,
+          "tokens": 24075,
+          "fixed": 62,
+          "broken": 123,
+          "baseline_correct": 19058,
+          "candidate_correct": 18997,
+          "delta_points": -0.2533748701973001,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.3645581036372097,
+            -0.14426880808783718
+          ]
+        },
+        "control_to_editions": {
+          "scored_sentences": 884,
+          "tokens": 24075,
+          "fixed": 193,
+          "broken": 146,
+          "baseline_correct": 18997,
+          "candidate_correct": 19044,
+          "delta_points": 0.1952232606438214,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.04636835656544237,
+            0.34078948571615864
+          ]
+        },
+        "editions_to_names": {
+          "scored_sentences": 884,
+          "tokens": 24075,
+          "fixed": 202,
+          "broken": 38,
+          "baseline_correct": 19044,
+          "candidate_correct": 19208,
+          "delta_points": 0.6812045690550363,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.5361878974746376,
+            0.8327409104760198
+          ]
+        },
+        "released_to_editions": {
+          "scored_sentences": 884,
+          "tokens": 24075,
+          "fixed": 151,
+          "broken": 165,
+          "baseline_correct": 19058,
+          "candidate_correct": 19044,
+          "delta_points": -0.058151609553478714,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.19691457578004454,
+            0.07550765416588105
+          ]
+        },
+        "released_to_names": {
+          "scored_sentences": 884,
+          "tokens": 24075,
+          "fixed": 312,
+          "broken": 162,
+          "baseline_correct": 19058,
+          "candidate_correct": 19208,
+          "delta_points": 0.6230529595015576,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.44350616631955175,
+            0.8095516080465581
+          ]
+        }
+      },
+      "excluded": 0,
+      "test": {
+        "la_llct-ud-test.conllu": "git-blob:a709e215181608d0a6e41d25190e0640c8ec5298"
+      }
+    },
+    "la_udante": {
+      "scores": {
+        "released": {
+          "tokens": 13380,
+          "correct": 11407,
+          "proper": 210,
+          "called_proper": 22,
+          "proper_correct": 21,
+          "nonpunct": 11363,
+          "nonpunct_correct": 9473,
+          "pos": 0.85254110612855,
+          "proper_f1": 0.1810344827586207
+        },
+        "control": {
+          "tokens": 13380,
+          "correct": 11405,
+          "proper": 210,
+          "called_proper": 21,
+          "proper_correct": 20,
+          "nonpunct": 11363,
+          "nonpunct_correct": 9472,
+          "pos": 0.8523916292974589,
+          "proper_f1": 0.17316017316017315
+        },
+        "editions": {
+          "tokens": 13380,
+          "correct": 11440,
+          "proper": 210,
+          "called_proper": 26,
+          "proper_correct": 24,
+          "nonpunct": 11363,
+          "nonpunct_correct": 9494,
+          "pos": 0.8550074738415545,
+          "proper_f1": 0.2033898305084746
+        },
+        "names": {
+          "tokens": 13380,
+          "correct": 11468,
+          "proper": 210,
+          "called_proper": 81,
+          "proper_correct": 55,
+          "nonpunct": 11363,
+          "nonpunct_correct": 9519,
+          "pos": 0.8571001494768311,
+          "proper_f1": 0.37800687285223367
+        }
+      },
+      "paired": {
+        "released_to_control": {
+          "scored_sentences": 421,
+          "tokens": 13380,
+          "fixed": 44,
+          "broken": 46,
+          "baseline_correct": 11407,
+          "candidate_correct": 11405,
+          "delta_points": -0.014947683109118086,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.1540783883885408,
+            0.12415690576249915
+          ]
+        },
+        "control_to_editions": {
+          "scored_sentences": 421,
+          "tokens": 13380,
+          "fixed": 107,
+          "broken": 72,
+          "baseline_correct": 11405,
+          "candidate_correct": 11440,
+          "delta_points": 0.2615844544095665,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.06694249656670498,
+            0.45052972071473096
+          ]
+        },
+        "editions_to_names": {
+          "scored_sentences": 421,
+          "tokens": 13380,
+          "fixed": 56,
+          "broken": 28,
+          "baseline_correct": 11440,
+          "candidate_correct": 11468,
+          "delta_points": 0.20926756352765322,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.06779393318240226,
+            0.35061382333774443
+          ]
+        },
+        "released_to_editions": {
+          "scored_sentences": 421,
+          "tokens": 13380,
+          "fixed": 108,
+          "broken": 75,
+          "baseline_correct": 11407,
+          "candidate_correct": 11440,
+          "delta_points": 0.24663677130044842,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.05363348019220949,
+            0.443143677096058
+          ]
+        },
+        "released_to_names": {
+          "scored_sentences": 421,
+          "tokens": 13380,
+          "fixed": 141,
+          "broken": 80,
+          "baseline_correct": 11407,
+          "candidate_correct": 11468,
+          "delta_points": 0.45590433482810166,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.23159857924502278,
+            0.6855587059322776
+          ]
+        }
+      },
+      "excluded": 0,
+      "test": {
+        "la_udante-ud-test.conllu": "git-blob:b7528a6f733ead0c133dfbed6c57de4fd502f85f"
+      }
+    },
+    "la_perseus": {
+      "scores": {
+        "released": {
+          "tokens": 10733,
+          "correct": 9287,
+          "proper": 234,
+          "called_proper": 29,
+          "proper_correct": 24,
+          "nonpunct": 8891,
+          "nonpunct_correct": 7493,
+          "pos": 0.8652753191092891,
+          "proper_f1": 0.18250950570342206
+        },
+        "control": {
+          "tokens": 10733,
+          "correct": 9292,
+          "proper": 234,
+          "called_proper": 27,
+          "proper_correct": 24,
+          "nonpunct": 8891,
+          "nonpunct_correct": 7498,
+          "pos": 0.8657411720860896,
+          "proper_f1": 0.1839080459770115
+        },
+        "editions": {
+          "tokens": 10733,
+          "correct": 9311,
+          "proper": 234,
+          "called_proper": 29,
+          "proper_correct": 25,
+          "nonpunct": 8891,
+          "nonpunct_correct": 7517,
+          "pos": 0.8675114133979316,
+          "proper_f1": 0.19011406844106463
+        },
+        "names": {
+          "tokens": 10733,
+          "correct": 9329,
+          "proper": 234,
+          "called_proper": 52,
+          "proper_correct": 40,
+          "nonpunct": 8891,
+          "nonpunct_correct": 7535,
+          "pos": 0.8691884841144135,
+          "proper_f1": 0.27972027972027974
+        }
+      },
+      "paired": {
+        "released_to_control": {
+          "scored_sentences": 939,
+          "tokens": 10733,
+          "fixed": 51,
+          "broken": 46,
+          "baseline_correct": 9287,
+          "candidate_correct": 9292,
+          "delta_points": 0.04658529768005218,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.1278883728998713,
+            0.22121905530218924
+          ]
+        },
+        "control_to_editions": {
+          "scored_sentences": 939,
+          "tokens": 10733,
+          "fixed": 65,
+          "broken": 46,
+          "baseline_correct": 9292,
+          "candidate_correct": 9311,
+          "delta_points": 0.17702413118419827,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.0092527914996546,
+            0.3603663447087246
+          ]
+        },
+        "editions_to_names": {
+          "scored_sentences": 939,
+          "tokens": 10733,
+          "fixed": 35,
+          "broken": 17,
+          "baseline_correct": 9311,
+          "candidate_correct": 9329,
+          "delta_points": 0.16770707164818782,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.035984005138116996,
+            0.3072214500487692
+          ]
+        },
+        "released_to_editions": {
+          "scored_sentences": 939,
+          "tokens": 10733,
+          "fixed": 80,
+          "broken": 56,
+          "baseline_correct": 9287,
+          "candidate_correct": 9311,
+          "delta_points": 0.22360942886425045,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.018475622605323126,
+            0.4319455932359158
+          ]
+        },
+        "released_to_names": {
+          "scored_sentences": 939,
+          "tokens": 10733,
+          "fixed": 96,
+          "broken": 54,
+          "baseline_correct": 9287,
+          "candidate_correct": 9329,
+          "delta_points": 0.39131650051243827,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.1697460649335967,
+            0.6212344230592581
+          ]
+        }
+      },
+      "screened": {
+        "scores": {
+          "released": {
+            "tokens": 10131,
+            "correct": 8776,
+            "proper": 208,
+            "called_proper": 24,
+            "proper_correct": 19,
+            "nonpunct": 8387,
+            "nonpunct_correct": 7078,
+            "pos": 0.8662520975224558,
+            "proper_f1": 0.16379310344827586
+          },
+          "control": {
+            "tokens": 10131,
+            "correct": 8782,
+            "proper": 208,
+            "called_proper": 22,
+            "proper_correct": 19,
+            "nonpunct": 8387,
+            "nonpunct_correct": 7084,
+            "pos": 0.8668443391570427,
+            "proper_f1": 0.16521739130434782
+          },
+          "editions": {
+            "tokens": 10131,
+            "correct": 8801,
+            "proper": 208,
+            "called_proper": 23,
+            "proper_correct": 19,
+            "nonpunct": 8387,
+            "nonpunct_correct": 7103,
+            "pos": 0.8687197709999013,
+            "proper_f1": 0.1645021645021645
+          },
+          "names": {
+            "tokens": 10131,
+            "correct": 8819,
+            "proper": 208,
+            "called_proper": 46,
+            "proper_correct": 34,
+            "nonpunct": 8387,
+            "nonpunct_correct": 7121,
+            "pos": 0.8704964959036621,
+            "proper_f1": 0.2677165354330709
+          }
+        },
+        "paired": {
+          "released_to_control": {
+            "scored_sentences": 893,
+            "tokens": 10131,
+            "fixed": 49,
+            "broken": 43,
+            "baseline_correct": 8776,
+            "candidate_correct": 8782,
+            "delta_points": 0.059224163458691144,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.1258839108545488,
+              0.24262275291595833
+            ]
+          },
+          "control_to_editions": {
+            "scored_sentences": 893,
+            "tokens": 10131,
+            "fixed": 63,
+            "broken": 44,
+            "baseline_correct": 8782,
+            "candidate_correct": 8801,
+            "delta_points": 0.18754318428585529,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.009547678932951201,
+              0.383368680343622
+            ]
+          },
+          "editions_to_names": {
+            "scored_sentences": 893,
+            "tokens": 10131,
+            "fixed": 35,
+            "broken": 17,
+            "baseline_correct": 8801,
+            "candidate_correct": 8819,
+            "delta_points": 0.17767249037607344,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.030412778342418924,
+              0.3283441556101674
+            ]
+          },
+          "released_to_editions": {
+            "scored_sentences": 893,
+            "tokens": 10131,
+            "fixed": 77,
+            "broken": 52,
+            "baseline_correct": 8776,
+            "candidate_correct": 8801,
+            "delta_points": 0.24676734774454645,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.029396850464421777,
+              0.4693997848448911
+            ]
+          },
+          "released_to_names": {
+            "scored_sentences": 893,
+            "tokens": 10131,
+            "fixed": 93,
+            "broken": 50,
+            "baseline_correct": 8776,
+            "candidate_correct": 8819,
+            "delta_points": 0.42443983812061986,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.18782080910758125,
+              0.6645225526898044
+            ]
+          }
+        }
+      },
+      "excluded": 46,
+      "test": {
+        "la_perseus-ud-test.conllu": "git-blob:1d39422956aa5959d4a78c9959b6992e9f5ad24b"
+      }
+    },
+    "la_proiel": {
+      "scores": {
+        "released": {
+          "tokens": 14057,
+          "correct": 11465,
+          "proper": 458,
+          "called_proper": 173,
+          "proper_correct": 173,
+          "nonpunct": 14057,
+          "nonpunct_correct": 11465,
+          "pos": 0.8156078821939248,
+          "proper_f1": 0.5483359746434231
+        },
+        "control": {
+          "tokens": 14057,
+          "correct": 11468,
+          "proper": 458,
+          "called_proper": 172,
+          "proper_correct": 170,
+          "nonpunct": 14057,
+          "nonpunct_correct": 11468,
+          "pos": 0.815821298996941,
+          "proper_f1": 0.5396825396825397
+        },
+        "editions": {
+          "tokens": 14057,
+          "correct": 11468,
+          "proper": 458,
+          "called_proper": 171,
+          "proper_correct": 170,
+          "nonpunct": 14057,
+          "nonpunct_correct": 11468,
+          "pos": 0.815821298996941,
+          "proper_f1": 0.5405405405405406
+        },
+        "names": {
+          "tokens": 14057,
+          "correct": 11515,
+          "proper": 458,
+          "called_proper": 226,
+          "proper_correct": 216,
+          "nonpunct": 14057,
+          "nonpunct_correct": 11515,
+          "pos": 0.819164828910863,
+          "proper_f1": 0.631578947368421
+        }
+      },
+      "paired": {
+        "released_to_control": {
+          "scored_sentences": 1259,
+          "tokens": 14057,
+          "fixed": 46,
+          "broken": 43,
+          "baseline_correct": 11465,
+          "candidate_correct": 11468,
+          "delta_points": 0.02134168030162908,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.12126183657065445,
+            0.1616488200717465
+          ]
+        },
+        "control_to_editions": {
+          "scored_sentences": 1259,
+          "tokens": 14057,
+          "fixed": 61,
+          "broken": 61,
+          "baseline_correct": 11468,
+          "candidate_correct": 11468,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.15863274396656157,
+            0.1576078029948228
+          ]
+        },
+        "editions_to_names": {
+          "scored_sentences": 1259,
+          "tokens": 14057,
+          "fixed": 67,
+          "broken": 20,
+          "baseline_correct": 11468,
+          "candidate_correct": 11515,
+          "delta_points": 0.33435299139218894,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.167307393644883,
+            0.5303802963831697
+          ]
+        },
+        "released_to_editions": {
+          "scored_sentences": 1259,
+          "tokens": 14057,
+          "fixed": 60,
+          "broken": 57,
+          "baseline_correct": 11465,
+          "candidate_correct": 11468,
+          "delta_points": 0.02134168030162908,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.14461499060872327,
+            0.1805218857597374
+          ]
+        },
+        "released_to_names": {
+          "scored_sentences": 1259,
+          "tokens": 14057,
+          "fixed": 98,
+          "broken": 48,
+          "baseline_correct": 11465,
+          "candidate_correct": 11515,
+          "delta_points": 0.355694671693818,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.1696202999594316,
+            0.5496902962906814
+          ]
+        }
+      },
+      "screened": {
+        "scores": {
+          "released": {
+            "tokens": 11238,
+            "correct": 9108,
+            "proper": 386,
+            "called_proper": 151,
+            "proper_correct": 151,
+            "nonpunct": 11238,
+            "nonpunct_correct": 9108,
+            "pos": 0.810464495461826,
+            "proper_f1": 0.5623836126629422
+          },
+          "control": {
+            "tokens": 11238,
+            "correct": 9112,
+            "proper": 386,
+            "called_proper": 151,
+            "proper_correct": 149,
+            "nonpunct": 11238,
+            "nonpunct_correct": 9112,
+            "pos": 0.8108204306816159,
+            "proper_f1": 0.5549348230912476
+          },
+          "editions": {
+            "tokens": 11238,
+            "correct": 9113,
+            "proper": 386,
+            "called_proper": 152,
+            "proper_correct": 151,
+            "nonpunct": 11238,
+            "nonpunct_correct": 9113,
+            "pos": 0.8109094144865634,
+            "proper_f1": 0.5613382899628253
+          },
+          "names": {
+            "tokens": 11238,
+            "correct": 9154,
+            "proper": 386,
+            "called_proper": 199,
+            "proper_correct": 192,
+            "nonpunct": 11238,
+            "nonpunct_correct": 9154,
+            "pos": 0.8145577504894109,
+            "proper_f1": 0.6564102564102564
+          }
+        },
+        "paired": {
+          "released_to_control": {
+            "scored_sentences": 1122,
+            "tokens": 11238,
+            "fixed": 41,
+            "broken": 37,
+            "baseline_correct": 9108,
+            "candidate_correct": 9112,
+            "delta_points": 0.03559352197899982,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.12427129714735793,
+              0.20274629066445488
+            ]
+          },
+          "control_to_editions": {
+            "scored_sentences": 1122,
+            "tokens": 11238,
+            "fixed": 53,
+            "broken": 52,
+            "baseline_correct": 9112,
+            "candidate_correct": 9113,
+            "delta_points": 0.008898380494749955,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.1725929354728468,
+              0.19459026486124784
+            ]
+          },
+          "editions_to_names": {
+            "scored_sentences": 1122,
+            "tokens": 11238,
+            "fixed": 56,
+            "broken": 15,
+            "baseline_correct": 9113,
+            "candidate_correct": 9154,
+            "delta_points": 0.36483360028474815,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.1692834139394686,
+              0.6006281366737648
+            ]
+          },
+          "released_to_editions": {
+            "scored_sentences": 1122,
+            "tokens": 11238,
+            "fixed": 51,
+            "broken": 46,
+            "baseline_correct": 9108,
+            "candidate_correct": 9113,
+            "delta_points": 0.044491902473749775,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.1443183736528699,
+              0.23138271445543063
+            ]
+          },
+          "released_to_names": {
+            "scored_sentences": 1122,
+            "tokens": 11238,
+            "fixed": 86,
+            "broken": 40,
+            "baseline_correct": 9108,
+            "candidate_correct": 9154,
+            "delta_points": 0.40932550275849794,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.19513468483932803,
+              0.640142562529697
+            ]
+          }
+        }
+      },
+      "excluded": 137,
+      "test": {
+        "la_proiel-ud-test.conllu": "git-blob:8ea7220e8f2fe2a5dfdb17268a4d9c01a0066edc"
+      }
+    }
+  }
+}

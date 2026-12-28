@@ -18,6 +18,13 @@ int main(int argc, char ** argv) {
     check(latin.tokens[0].norm == "Iuliae" && latin.tokens[1].norm == "Uoe");
     check(latin.tokens[2].segments == std::vector<std::string>({ "uirum", "que" }));
     check(latin.tokens[3].segments.empty() && latin.tokens[4].segments.empty());
+    const auto joined = tokenize("قال وبهم", "ar").tokens.at(1);
+    check(literal_split(joined, { "و", "ب", "هم" }));
+    check(!literal_split(joined, { "و", "ب", "هما" }));
+    check(!literal_split(joined, { "و", "ب" }));
+    check(!literal_split(joined, { "و", "", "بهم" }));
+    check(!literal_split(joined, { joined.text.substr(0, 1), joined.text.substr(1) }));
+    check(!literal_split(tokenize("للبيت", "ar").tokens.at(0), { "ل", "البيت" }));
     char error[128] = {};
     auto init = [&](const char * lang) {
         return crispembed_nlp_init(lang, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 1, error, sizeof(error));

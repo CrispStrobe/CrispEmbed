@@ -1,5 +1,7 @@
 # Multilingual GGUF results
 
+See the [eight additional test sets](transfer/README.md) for scores on the released v3 POS taggers, including separate counts after screening training overlap. The original measurements below cover earlier model families.
+
 Each row uses pretokenized surface forms from the indicated UD test split. POS accuracy and attachment scores have task-specific denominators. LAS uses the reduced relation inventory. Entity F1 is token-level. A dash means the test set supplied no corresponding labels.
 
 The panel agreement column counts tokens on a separate precision panel for which POS, relation, head and entity label all match the PyTorch F32 prediction. The UD change count measures tokens with any decoded difference against native F32 of the same size. The last column lists projections kept in F16 during quantization. Biases and distance scores use their recorded storage types. See the [verification checklist](../../nlp-tasklist.md) for limitations.

@@ -1,0 +1,76 @@
+{
+  "files": {
+    "perseus": "e18d47c395c0ec8da678fb5e315ce6d90133e88c25ed2a55bc72a2a66e6254d5",
+    "proiel": "f364f41a55018a7cc38540395b31206197d71f54eb3d3a6ab046e1bdc51cf23c"
+  },
+  "baseline/grc.gguf": {
+    "sha256": "fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1",
+    "counts": {
+      "perseus": {
+        "pos_total": 20959,
+        "pos_correct": 18339,
+        "nonpunct_total": 18599,
+        "nonpunct_correct": 15980,
+        "raw_masked_predictions": 0,
+        "raw_gold": 20959,
+        "raw_predicted": 20969,
+        "raw_correct": 18330
+      },
+      "proiel": {
+        "pos_total": 13314,
+        "pos_correct": 11407,
+        "nonpunct_total": 13314,
+        "nonpunct_correct": 11407,
+        "raw_masked_predictions": 0,
+        "raw_gold": 13314,
+        "raw_predicted": 13409,
+        "raw_correct": 11350
+      },
+      "proiel_screened": {
+        "pos_total": 8028,
+        "pos_correct": 6561,
+        "nonpunct_total": 8028,
+        "nonpunct_correct": 6561,
+        "raw_masked_predictions": 0,
+        "raw_gold": 8028,
+        "raw_predicted": 8087,
+        "raw_correct": 6526
+      }
+    }
+  },
+  "focused/grc-q8.gguf": {
+    "sha256": "b322a6deb2a2f4824a5cea09b7fb67912fc7e2550f00a319cd6435be97796e20",
+    "counts": {
+      "perseus": {
+        "pos_total": 20959,
+        "pos_correct": 18582,
+        "nonpunct_total": 18599,
+        "nonpunct_correct": 16224,
+        "raw_masked_predictions": 0,
+        "raw_gold": 20959,
+        "raw_predicted": 20969,
+        "raw_correct": 18569
+      },
+      "proiel": {
+        "pos_total": 13314,
+        "pos_correct": 11404,
+        "nonpunct_total": 13314,
+        "nonpunct_correct": 11404,
+        "raw_masked_predictions": 0,
+        "raw_gold": 13314,
+        "raw_predicted": 13409,
+        "raw_correct": 11332
+      },
+      "proiel_screened": {
+        "pos_total": 8028,
+        "pos_correct": 6559,
+        "nonpunct_total": 8028,
+        "nonpunct_correct": 6559,
+        "raw_masked_predictions": 0,
+        "raw_gold": 8028,
+        "raw_predicted": 8087,
+        "raw_correct": 6510
+      }
+    }
+  }
+}

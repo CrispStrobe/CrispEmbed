@@ -86,11 +86,96 @@ def continued():
         yield lang, f"nlp-{lang}-v3-continued", filename, digest
 
 
+def latin_editions():
+    root = REPORT.parent / "latin-editions"
+    report = json.loads((root / "result.json").read_text())
+    precision = json.loads((root / "precision.json").read_text())
+    run = report["training"]["names"]
+    panel = run["precision"]["q8"]
+    if (
+        run["seed"] != 271232
+        or precision["weights"] != run["weights"]
+        or precision["models"]["q8"]["sha256"] != panel["sha256"]
+        or panel["exact_tokens"] != panel["total_tokens"]
+        or panel["total_tokens"] != 136
+    ):
+        raise ValueError("unexpected Latin editions model or precision panel")
+    lines = (root / "SHA256SUMS").read_text().splitlines()
+    for line, (variant, key, suffix) in zip(
+        lines, [("q8_0", "q8", ""), ("mixed", "character", "-mixed")], strict=True
+    ):
+        digest, filename = line.split()
+        if (
+            filename != f"la_v3_editions-{variant}.gguf"
+            or precision["models"][key]["sha256"] != digest
+        ):
+            raise ValueError(f"{filename} differs from the measured checkpoint")
+        yield "la", "nlp-la-v3-editions" + suffix, filename, digest
+
+
+def greek_weighted():
+    root = REPORT.parent / "greek-loss"
+    report = json.loads((root / "loss.json").read_text())
+    panel = report["arms"]["focused"]["precision"]["q8"]
+    digest, filename = (root / "SHA256SUMS").read_text().split()
+    if (filename != "grc_v3_weighted-q8_0.gguf" or digest != panel["sha256"]
+            or panel["exact_tokens"] != panel["total_tokens"]):
+        raise ValueError(f"{filename} differs from the verified Greek checkpoint")
+    yield "grc", "nlp-grc-v3-weighted", filename, digest
+
+
+def hebrew_biblical():
+    root = REPORT.parent / "hebrew-biblical"
+    report = json.loads((root / "hebrew-biblical.json").read_text())
+    panel = report["training"]["biblical"]["precision"]["q8"]
+    digest, filename = (root / "SHA256SUMS").read_text().split()
+    if (filename != "he_v3_biblical-q8_0.gguf" or digest != panel["sha256"]
+            or panel["exact_tokens"] != panel["total_tokens"]):
+        raise ValueError(f"{filename} differs from the verified Biblical Hebrew checkpoint")
+    yield "he", "nlp-he-v3-biblical", filename, digest
+
+
+def arabic_tafsir():
+    root = REPORT.parent / "arabic-tafsir"
+    report = json.loads((root / "mixed.json").read_text())
+    fit = report["fits"]["tafsir"]
+    panel = fit["parity"]
+    filename = "ar_v3_tafsir-mixed.gguf"
+    checksums = dict(line.split()[::-1] for line in (root / "SHA256SUMS").read_text().splitlines())
+    digest = checksums[filename]
+    if (digest != fit["model"]
+            or panel["exact_tokens"] != panel["total_tokens"]):
+        raise ValueError(f"{filename} differs from the verified Tafsir Arabic checkpoint")
+    yield "ar", "nlp-ar-v3-tafsir", filename, digest
+
+
+def check_arabic_names(binary, model):
+    text = "سافر محمد من دمشق إلى بغداد."
+    command = [binary, "--language", "ar", "--model", model, text]
+    results = []
+    for legacy in ("0", "1"):
+        env = dict(os.environ, CRISPEMBED_NLP_LEGACY_DECODE=legacy)
+        doc = json.loads(sp.check_output(command, timeout=30, env=env))
+        assert doc["text"] == text and len(doc["sentences"]) == 1
+        names = [
+            (text.encode()[e["start"]:e["end"]].decode(), e["label"])
+            for e in doc["entities"]
+        ]
+        expected = [("محمد", "PER"), ("دمشق", "LOC"), ("بغداد", "LOC")]
+        assert names == expected[int(legacy):]
+        results.append([t["pos"] for t in doc["tokens"]])
+    assert results[0] == results[1]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("standalone", type=Path)
     family = parser.add_mutually_exclusive_group()
     family.add_argument("--refined", action="store_true")
+    family.add_argument("--latin-editions", action="store_true")
+    family.add_argument("--greek-weighted", action="store_true")
+    family.add_argument("--hebrew-biblical", action="store_true")
+    family.add_argument("--arabic-tafsir", action="store_true")
     family.add_argument("--continued", action="store_true")
     family.add_argument("--distilled", action="store_true")
     parser.add_argument(
@@ -104,7 +189,24 @@ def main():
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
         selection = weights()
-        if args.continued:
+        if args.arabic_tafsir:
+            selection = arabic_tafsir()
+            catalogue = ROOT / "examples/wasm-nlp/variants.json"
+            variant_url = json.loads(catalogue.read_text())["ar-tafsir"]["url"]
+            url = variant_url.rsplit("/", 1)[0] + "/"
+        elif args.hebrew_biblical:
+            selection = hebrew_biblical()
+            url = URL.replace(REVISION, "a63f88828904e1e6f10325caf844c6f6d5e92772") + "hebrew-biblical/"
+        elif args.greek_weighted:
+            selection = greek_weighted()
+            url = URL.replace(REVISION, "6690e0e112cf4228cfba96f6346f5df3ed1d8814") + "greek-loss/"
+        elif args.latin_editions:
+            selection = latin_editions()
+            url = (
+                URL.replace(REVISION, "6f53dfbb99ba641626c99b7a3376b06e192d132a")
+                + "latin-editions/"
+            )
+        elif args.continued:
             selection = continued()
             url = (
                 URL.replace(REVISION, "534282385c96b41eda3925255e86c92f7f6634fc")
@@ -129,7 +231,10 @@ def main():
             if hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(f"{filename} differs from the measured file")
             model.write_bytes(data)
-            text = SAMPLES[lang]
+            text = (
+                "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ. هل قرأ الكتاب؟"
+                if alias == "nlp-ar-v3-tafsir" else SAMPLES[lang]
+            )
             doc = json.loads(
                 sp.check_output(
                     [args.standalone, "--language", lang, "--model", model, text],
@@ -137,6 +242,8 @@ def main():
                 )
             )
             check(doc, text)
+            if alias == "nlp-ar-v3-continued":
+                check_arabic_names(args.standalone, model)
             if args.full:
                 for flags in ([], ["--offline"]):
                     result = sp.check_output(

@@ -229,7 +229,7 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(self.lanes("src/inpaint_temporal.cpp", "wasm/ocr_wrapper.c", "README.md"), {"native", "inpaint_python", "inpaint_native", "wasm_ocr"})
 
     def test_manual_and_missing_events_run_full(self):
-        for event_name, event in (("workflow_dispatch", {}), ("merge_group", {}), ("push", {}), ("pull_request", {}), ("future_event", {})):
+        for event_name, event in (("workflow_dispatch", {}), ("merge_group", {}), ("schedule", {}), ("push", {}), ("pull_request", {}), ("future_event", {})):
             with self.subTest(event=event_name):
                 self.assertTrue(all(ci.select_event(event_name, event)["lanes"].values()))
 
@@ -764,19 +764,21 @@ class WorkflowFilterTests(unittest.TestCase):
             r"(?m)^\s+run: python3? tests/test_lightonocr3_4b_profile\.py -v$",
         )
 
-    def test_ordinary_workflows_share_one_filter_for_push_and_pr(self):
-        reference = workflow_paths("build.yml")["push"]
+    def test_ordinary_workflows_share_one_filter_and_check_main_daily(self):
+        reference = workflow_paths("build.yml")["pull_request"]
         self.assertEqual(reference[0], "**")
         for filename in ORDINARY:
             filters = workflow_paths(filename)
             with self.subTest(workflow=filename):
-                self.assertEqual(set(filters), {"push", "pull_request"})
-                self.assertEqual(filters["push"], reference)
+                self.assertEqual(set(filters), {"pull_request"})
                 self.assertEqual(filters["pull_request"], reference)
+                on_block = (ROOT / ".github/workflows" / filename).read_text().split("\non:\n", 1)[1].split("\n\n", 1)[0]
+                self.assertRegex(on_block, r"(?m)^  schedule:\n    - cron: '\d+ \d+ \* \* \*'$")
+                self.assertNotRegex(on_block, r"(?m)^  push:")
                 self.assertTrue(workflow_filter_includes(reference, ".github/workflows/" + filename))
 
     def test_every_tracked_file_the_filter_excludes_selects_nothing(self):
-        patterns = workflow_paths("build.yml")["push"]
+        patterns = workflow_paths("build.yml")["pull_request"]
         tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], check=True, capture_output=True).stdout.decode().split("\0")
         samples = [p for p in tracked if p] + [
             "docs/new.json", "tests/results/new/snapshot/src/x.cpp", "tests/results/migan/new.json",
@@ -794,7 +796,7 @@ class WorkflowFilterTests(unittest.TestCase):
         self.assertGreater(excluded, 100)
 
     def test_filter_keeps_code_and_consumed_receipts(self):
-        patterns = workflow_paths("build.yml")["push"]
+        patterns = workflow_paths("build.yml")["pull_request"]
         for path in ("src/glm_ocr.cpp", "CMakeLists.txt", "ggml", "tools/new_tool.py", "docs/inpaint-publication-v1.json",
                      "docs/teleocr-publication-v1.json", "tests/results/migan/original-reference.json",
                      "tests/results/ultrabert/source-audit.json", "tests/results/x/src/y.cpp", ".github/workflows/rust-crates.yml",
@@ -1020,16 +1022,16 @@ class WorkflowInvariantTests(unittest.TestCase):
                                              ref_type != "tag" and event in ("push", "pull_request"))
                 self.assertNotIn("paths-ignore:", workflow)
 
-    def test_docs_only_pushes_are_filtered_before_concurrency(self):
+    def test_docs_only_changes_are_filtered_before_concurrency(self):
         # The final Markdown exclusion must beat earlier contract re-inclusions.
         docs = ("README.md", "PLAN.md", "docs/inpaint-new-contract.md", "docs/migan-new-contract.md",
                 "docs/teleocr-new-contract.md", "tests/results/migan/new.md", "nested/README.md")
         for filename in ORDINARY:
-            patterns = workflow_paths(filename)["push"]
+            patterns = workflow_paths(filename)["pull_request"]
             with self.subTest(workflow=filename):
                 self.assertEqual(patterns[-1], "!**.md")
                 self.assertFalse(any(workflow_filter_includes(patterns, path) for path in docs))
-                # A docs+code push must still start the workflow.
+                # A docs+code change must still start the workflow.
                 self.assertTrue(any(workflow_filter_includes(patterns, path) for path in (*docs, "src/glm_ocr.cpp")))
                 self.assertTrue(workflow_filter_includes(patterns, "docs/inpaint-new-contract.json"))
 

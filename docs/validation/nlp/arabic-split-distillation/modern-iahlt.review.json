@@ -1,0 +1,461 @@
+{
+  "use": "evaluation_only",
+  "status": "needs_review",
+  "language": "ar",
+  "licenses": [
+    "CC BY 4.0"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+      "sha256": "88a9a636c966acd48ee575d20383526fc0d51611f8e329f2e078efd1895deeaf",
+      "license": "CC BY 4.0",
+      "credit": "Israeli Association of Human Language Technologies"
+    }
+  ],
+  "exclusions": {
+    "iahlt_train": "20f7df8133499c988bd4703b6574f684198138fc3d0482c0912fd8221f5d65ee",
+    "iahlt_val": "fde6df7118c13d50cb147bb0552ae509a5894e40556dd5cfb2f0c2f9b144e2b0",
+    "pos": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+    "padt": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402",
+    "pud": "befc6dd18b5b8803644ae8208e2e5f52c0957a36437627c05110914ec42281a3"
+  },
+  "candidates": 364,
+  "retained": 280,
+  "panels": {
+    "modern-iahlt": [
+      {
+        "id": "0105bb5a379c5284aa54b8dfe6854fe8ccba4c996ee08aca21394c28b78300b0",
+        "ref": "test:838",
+        "doc_id": "9aadfa94ae441b3253a75b9734a5459aed3fd473ed5abac473ba5b6894019ec5",
+        "segment": 1,
+        "text": "* الحملة سارية المفعول حتى 31.01 أو حتى نفاذ المخزون.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "027b4008f7ec43fbd9af72df2b71bef5ab1274bc760651c16be7d9abf2ed1cff",
+        "ref": "test:1737",
+        "doc_id": "5f2e5725ccbb3bd54e60b2e0f03b050f6a5c85eadab3a1456bc66e183aa0af2d",
+        "segment": 2,
+        "text": "فخورة بالطاقم وانجازاتهم ومبادراتهم وعطائهم اللامحدود، شاكرة لهم هذا العطاء وفخورة بهذا الانتماء، حيث ختموا عامًا استثنائيُّا مليئًا بالتحديّات وعلى رأسها جائحة الكورونا.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "030d7b17946f217d34d33fecf087e70a9eebfa34fead369c77423d6e2d248eb0",
+        "ref": "test:2781",
+        "doc_id": "e554c9c2a6040ca8a28809d8e046b73be300e15fc77c68f2d64f72c344d46489",
+        "segment": 1,
+        "text": "أجهزة سوني بلايستيشن   ايفون 13 برو ماكس دايسون V11  جهاز نينجا جريل     قسيمة ب 2000 ش.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "03ad3eaa3214b78d8aa1135e9bf9f5598b7dd629d99d544a7b4354136b909de7",
+        "ref": "test:4747",
+        "doc_id": "8dbd2470e75bb3b84ebfecf6610a214b8f622c36c305a992ce1c5a1f3bc2cfde",
+        "segment": 1,
+        "text": "تقع جزيرة روغن الألمانية في أقصى الشمال على ساحل بحر الشرق وهي قريبة من السويد، مع ذلك، ورغم قربها من الثلاجة السويدية، فالجزيرة من أدفأ مناطق ألمانيا واستحقت عن جدارة لقب \"الجزيرة المشمسة\"، فالشمس تشرق عليها بمعدل 1920 ساعة في السنة، وهو أكبر معدل في ألمانيا بلا منازع.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "05e4b3f7e887993b6e53d4ef767de87bed6e8dd9dc4e88cecfe871353b260466",
+        "ref": "test:1848",
+        "doc_id": "a1b494b7b6426f4bca0b09f2823ed86d40854ebae638d1553aec34cb2f18474a",
+        "segment": 1,
+        "text": "اندلاع حريق في منطقة ملعب كرة القدم في كفرقرع",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "06e87144d3a77e2afb7926797f9ec7b40e96fecdecfe3ccf08fcfffb964cd092",
+        "ref": "test:2400",
+        "doc_id": "6a9c71548d1639a395391ff07f38c1cc3d7322d5fe8978a5ed1432d420ec6298",
+        "segment": 1,
+        "text": "مجد الكروم: اختتام مخيم نُط عَ الأول بمشاركة عشرات الأطفال",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "077d9dbb1a8eaf2f83f5e41a753f9628acc68f378f02508d8b18fbe56c2264b0",
+        "ref": "test:3354",
+        "doc_id": "81bed8a0f04a170cb5c3332370468a003c95fdf2bbd0d8b3106771c7fffd53e2",
+        "segment": 1,
+        "text": "بلجيكا هي إحدى الدول الصناعية الهامة في أوروباولديها كميات ضخمة من الفحم في منطقة وادي السامير –ميز",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "078d9065abbd6ae60a454dca11dc727a6b33f286c5c18f1401229d92887789f7",
+        "ref": "test:2054",
+        "doc_id": "6551538ec508afb479d7ade09ee66aae9f5c6834866111e5e064be2a85b88ffb",
+        "segment": 3,
+        "text": "تكونت هذه التشكيلات المدهشة نتيجة نحت المياه الجارية وترسيباتها الكيميائية عبر ملايين السنين.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "08586cd40a75b8d27e1aef688e303607575f8ae7997cc929c32bdc9d44f7158d",
+        "ref": "test:4656",
+        "doc_id": "26184c5145ac1c59feb8d249fef3ac85e978c932e28be033f54164fa1c6448fc",
+        "segment": 1,
+        "text": "مسك الختام كان من نصيب عريفة الحفل الطالبة ليان سلطي، الّتي تولّت إدارة الحفل ببراعة، واختتمته بكلمات معبّرة ذات مضامين نيّرة ورسائل واضحة جلية سيحملها الطلاب في جعبتهم، متوجهين نحو المستقبل بقوة وإصرار.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "097cecb7f9759793e649955e91decb6a006fb2d15df6468c8e508b86a3f2c8bd",
+        "ref": "test:3496",
+        "doc_id": "ad7a8387a3aea1a4709bb5cb16568cb61ef14e87e3a98bdd46df99e196748cc2",
+        "segment": 1,
+        "text": "وإليكم بعض المشاكل الصحيّة التي يسببها تناول الماء قبل وبعد الأكل مباشرة، وفق ما كشف في موقع \"بولد سكاي\" المعني بالصحة:",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "09e8b85f657fe6a738285da4429980d8f302080b9ff94d634c2d90246988ba06",
+        "ref": "test:4453",
+        "doc_id": "26a2478a379fcf7b51fa43a4747cc8e442a2a27bc8049f5f70838eb41068f020",
+        "segment": 3,
+        "text": "وقد تخلل الحفل العديد من الكلمات والفقرات الترفيهية  المميزة.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "0a8d35d44eb440b401243f7a89ec63f72f1249409d6b35cbd40541c2028af7fe",
+        "ref": "test:1320",
+        "doc_id": "e77e21be25e27d6d8aadd4e101cebc27e1e0d19d16ad75e7481a01cd449129ff",
+        "segment": 4,
+        "text": "ويزود الجسم بكمية جيدة من الفيتامين ب9 الذي يلعب دوراً بالغ الأهمية في حماية الجنين من الإصابة بالتشوهات الخلقية.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "0ebe440860bfed4d8cdcae2cbd6e2396e6ee7ec60afc645eab41c70879823830",
+        "ref": "test:3026",
+        "doc_id": "ae543bf40318ff791441fc9b9e8cab284d0c7d25bcb57006b92dcefcf47de8d4",
+        "segment": 1,
+        "text": "بيان اللجنة المحلية لأولياء أمور الطلاب في ام الفحم",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "10cc3fd6165b17a7f3363241fb228e0e6f9ec102560c6dfa0cfb3ed2176f470d",
+        "ref": "test:1133",
+        "doc_id": "96c03a235ae506d811c3cb616d49a498e39fcd8ea1aa9e23507695553f5f13c5",
+        "segment": 1,
+        "text": "كيف تقضي عطلة في جزر المالديف بـ100 دولار ؟",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "1142d4af2c57282aa179dd449c78861b8c5c89b29884fbbf9f4c28d90ea725b8",
+        "ref": "test:1680",
+        "doc_id": "3d377eaac830da096c965247e3f0c62e4c015e4b21703e808454224987bdc76f",
+        "segment": 1,
+        "text": "كان هذا الموسم الثاني على التوالي لصالح برانسي مع فريق رمات هشارون، فقبل ذلك لعب في الدوري الفلسطيني، وتحديدا مع فريق هلال القدس",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "1144b272fc21e4bab1a207358da8aeb1d8cbc3314f2b02e9ff38f8e5c57a054d",
+        "ref": "test:4329",
+        "doc_id": "db8ba94ad2169e7406d37f0d284095a7d7ca796565e294f20749c27a4e74aeb4",
+        "segment": 1,
+        "text": "إقليم في إيطاليا يتمتع أيضاً بمناظره الساحرة وكأنه تحفة فنية تم رسمها بإبداع لم تشاهديه من قبل، وتتميز بتراث ثقافي وفني شهده العالم على مدار السنين.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "1374da2c8db50ae95e9052599e39929bfaf942b91a9eb09880ce911e293c00df",
+        "ref": "test:1283",
+        "doc_id": "49035cbb9c9bca30f3a48e92951ec78d406ed249dd58fb179650b17d9ebd5eb7",
+        "segment": 5,
+        "text": "اسحاق العطاونة : لقد شرفني انه تم انتخابي نائبا لمدير المنتدى وساعمل كل ما بوسعي لخدمة اهلي في مافة المناطق.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "151cdbd2d52d382704de1cb6e3c86590121129cd4c3c6ba738afca0d2a9154c8",
+        "ref": "test:3891",
+        "doc_id": "d5cdb6e48629faa32ac300aee716acffe1f6a575498a404872f6d3d45d1fccb5",
+        "segment": 2,
+        "text": "تحيط بها الصين شمالاً، فيما تحيط بها الهند من الجنوب والشرق والغرب.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "158a419d3a38c75e22241aacf376108fc191e699c5d3834cdfa0fc8201e56681",
+        "ref": "test:1762",
+        "doc_id": "ec02fed1adf208ebe2c3bafcd15ecce0ad5511a77938d35c2c9f4fded2c1ecc0",
+        "segment": 1,
+        "text": "اصابة خطيرة لرجل بعد تعرضه لصعقة كهربائية قرب مجدال هعيمك",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "15fb58d6e1ebdbeb9c3e8a5f6d26ff41e909a3240e7be3df7a9125aaaf791e0f",
+        "ref": "test:4301",
+        "doc_id": "b8bc0439c2e4661584f01da92054b02fd20bbe3c9f44b66c90f8b85b376292f1",
+        "segment": 1,
+        "text": "بدت كاري مثيرة وأنيقة بفستان بطبعات جلد النمر",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "17e982631024b4aab037b076e2d489e7be73006fce4ba052a81e8a1e894b96c2",
+        "ref": "test:1593",
+        "doc_id": "9600a7870b825a08bc056f821ec3c3f4be1287d365182f668acadafdddcc7902",
+        "segment": 1,
+        "text": "صدق جورج قرداحي وزير الإعلام اللبناني السابق والمستقيل حين قال عن الحرب الدائرة ضد شعب اليمن، قبل توليه الوزارة، إنها \"حرب عبثية\".",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "188586420763f579fb45ee4df077c67a9bb8ccde7894c240ccbeea6383a28cc2",
+        "ref": "test:219",
+        "doc_id": "38936ff80dd9d751f5785cf71e855b0b0954c6465934e7cdb35d7b41f255e1c6",
+        "segment": 1,
+        "text": "أحيل رجل أربعيني من الشمال، عصر الجمعة، الى المشفى بحالة خطيرة وغير مستقرة إثر تعرضه للسعات دبابير عند مدخل منزله في مجلس إقليمي \"مروم هجاليل\" قرب صفد.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "19baa4a2ba137fc9cee6d86b86b5c729d7055c4efee5d45a602c63c801c7b9ae",
+        "ref": "test:1138",
+        "doc_id": "c51635436b49337e3a16e602218c6f39b5a2917783fd576b81ec109633809baf",
+        "segment": 1,
+        "text": "وشهد الشوط الأول سيطرة كبيرة للغاية على مجريات اللعب من الفريق اللندني تشيلسي، ولكن فشل الفريق الأزرق في اختراق خطوط دفاع فريق نيوكاسل الذي يمتلك دفاع قوي.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "1a0e36009812530fe8ec9ef85ab0117df68aee2928d06004018e30df0fd05485",
+        "ref": "test:2760",
+        "doc_id": "359b8787a6c43e8a5ddd280dc8ce589c4cbd16ecef2ea6a47ca0c810cf4f0ddc",
+        "segment": 1,
+        "text": "شبكة RENUAR للأزياء النسائية والرجّالية تخفّض الأسعار وعليكم أن تعرفوا!",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "1b92746f5383fcaed74e1466edabb54d9ef9af87b6e8f2654b236cda2ae92215",
+        "ref": "test:139",
+        "doc_id": "ace09aada0149ba05212f5c07d78e49c8d06614b6967e5ac53df98cdbcc5501e",
+        "segment": 1,
+        "text": "سانشيز ينقذ إنتر في الثواني الأخيرة أمام تورينو",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "1be8c207ebf82e494789b0a91cde2b39c17a465b943e4fe8a8390d5cf786e4f9",
+        "ref": "test:946",
+        "doc_id": "6193ceee954207a94c600790a36a131fd8dd5770a1379fc46aaebd81bbfd2f79",
+        "segment": 1,
+        "text": "يقلّل من مشاكل القلب والأوعية الدموية، ويقلّل من الكولسترول في الجسم.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "1caf80d03493f5f11b84b5224ef82cbdd8cfe440bee1a7502d903629ec093980",
+        "ref": "test:4062",
+        "doc_id": "24320d048f21d65d15125aff014f9eb01ff47c0af433103a719c7e10c8687e2d",
+        "segment": 1,
+        "text": "نقدم لكم مجموعة صور لمدينة سكيكدة الساحلية لؤلؤة البحر الأبيض المتوسط ذات المناظرالخلابة متمنون أن تنال إعجابكم ...",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "201a6a0778eb1259a9e388ab4c248e472259cf6b25f20892a23a305113245f78",
+        "ref": "test:3878",
+        "doc_id": "090afeae3cdec8b9a4c5d3ff9231d40c4c0a95b97c32a3f6f72632ec508a5b3c",
+        "segment": 1,
+        "text": "يحيي القيصر كاظم الساهر والنجمة شيرين عبد الوهاب حفلًا فنيًا من تنظيم مجموعة MBC، في صالة الاتحاد أرينا في أبوظبي يوم 4 مايو/أيار ، وذلك ضمن فعاليات سلسلة حفلات “ليالي ياس”.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "2106466e8ea304aeb82baa12854c82abd24038dbecdce02a328c2510235e8101",
+        "ref": "test:2517",
+        "doc_id": "d2eded6fff2b59292973d3d09b9e00353e2929db3cfa5187b944395799de4a01",
+        "segment": 3,
+        "text": "وأهم مدنها بعد العاصمة بلونو، مدينة فلتر) والتي يتجاوز عدد قاطنيها العشرين ألفا.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "21eb56bd8f82f912226898934b77b2d287c51fa07c8d1015ecca37b0e98db7b8",
+        "ref": "test:4150",
+        "doc_id": "6f371e2173558945cc8ee9167ab0e60cc1c5c45713cc54125079c9c361cc4fc9",
+        "segment": 1,
+        "text": "رسالة الى الاهل/ بقلم: د.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "220afc34867a4f0ad5715d063cb5e3f5a2aae465633cc51bf984a5f4091dabfc",
+        "ref": "test:1612",
+        "doc_id": "2079ac9fa9dfa563a755a2f0ada15b9ea4091f78436f5eaaf402932da8dad4d3",
+        "segment": 1,
+        "text": "ووجد الباحثون بناء على ثمانية دراسات أن استهلاك الالياف الغذائية كان مرتبط بشكل عكسي مع احتمال الاصابة بالسكتة الدماغية اللافقارية او النزيفية.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "222da8c85f43458cf0586370998856985b6d5ffd76a0a8cda2bd6e281bcfeca9",
+        "ref": "test:120",
+        "doc_id": "9b0eeacee5950de51a74b827a0c7ddd817f6c5ee9059545ae2b855d2186f4953",
+        "segment": 2,
+        "text": "مساحتها تمثل 10% من مساحة سورية, أي مايقارب 18500 كم مربع ويبلغ تعداد السكان حسب اخر الاحصائيات أربعة ملايين نسمة تقريبا.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "2283459ddefc3a59c115ea92848f67518337695aa96914b7fb8223086164ffcd",
+        "ref": "test:4325",
+        "doc_id": "460df35dcb72faf3e80ddbf40adb415e8493d419cb855baf2fff70fb2e6dcbe6",
+        "segment": 1,
+        "text": "كشف علي سلام النقاب عن حصول البلدية على 45 دونما لبناء أول جامعة عربية في البلاد",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "22d07afb821256975cb73c0642bada52e0fd70beaa2c7dd827ece2daf1e16468",
+        "ref": "test:2178",
+        "doc_id": "09f2de60b84d3b8071a1a1e9aa2a283e1e17afd9280c50ac28bf64ad9a40e551",
+        "segment": 1,
+        "text": "هناك بعض الامراض التي تسبب الإمساك، مثل: مرض القولون، وسرطان القولون.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "231cdb6c6ae87d430d68c9fb95c0f07bab069770878e4912e895def2adec6abd",
+        "ref": "test:232",
+        "doc_id": "436b63cd929a45a4da8d99ec53fc8c0387e5278d4e6b1f2c68baad14ce5f0303",
+        "segment": 1,
+        "text": "المئات يشيعون جثمان والدة الاسير كريم يونس في بلدة عرعرة",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "2337704c9996223802c05c979f7b2f0d25dd991210d4ec57b9c74bcf584d0180",
+        "ref": "test:2384",
+        "doc_id": "b8edb27ee8dc53d10abb7bc2fb8af46148ba5ac0ba43bcb17606b6e5da0a4642",
+        "segment": 1,
+        "text": "سواء كانت مرايا مربّعة، دائرية أو مرايا حائط، فجميعها أغراض ضرورية في كل بيت.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "24cbc0915ef3020f4ccb0633c5465e119f928e7f007ee93c4480eac8ca640629",
+        "ref": "test:3301",
+        "doc_id": "94aaddaf9cd9c5188dc0647215c86100f6c4b5483b0a839cef90c7515cbdaf62",
+        "segment": 1,
+        "text": "بمناسبة يوم ديزني| سوبر فارم توسع سلسلة الأفلام الجميلة التي نحبها جميعًا",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "29958226412b56d7d992a86f5a6fb3ef0a579983fd6a8e2490961879abd0f15d",
+        "ref": "test:1592",
+        "doc_id": "2acce9a7713a9798f0ffd8317b8d7bd8eaaea8a3ac67263cfe57d8104b47ffa2",
+        "segment": 2,
+        "text": "شوارع كولمار الاستوائية مليئة بالمقاهي والمطاعم..",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "29f87a5e9333d20255c7de0b367c672a0b9f40fe2f1d3f944ee556a3db2d374c",
+        "ref": "test:3851",
+        "doc_id": "57f4e847d21b42e58520603747d48082708d3da3692b274315e80ecde0e826aa",
+        "segment": 4,
+        "text": "الجدير ذكره أن الحفل أُقيم بمشاركة أهل الطلاب وطاقم الوحدة المميزين .",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "2b12daad392bd5e4f2e5dfeda89c9415db4e899be721d5bff836912000f995db",
+        "ref": "test:1814",
+        "doc_id": "7f7877cf22d79160e398f14d6ff703e433ffa379ce7a44694dd5705d54dfd2f8",
+        "segment": 1,
+        "text": "فُجعت قرية كوكب ابو الهيجاء بنبأ وفاة طيبة الذكر الحاجة \"ام طه \"آمنة علي عبد القادر علي حرم المرحوم ابراهيم نايف حسين خلال تواجدها في تركيا برفقة مجموعة  بيت المسن من كوكب .",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "2b8a4605587b09738cffb68951849643e29c814643978f312aa743e54cc0cb2a",
+        "ref": "test:3546",
+        "doc_id": "2bd4c6ca5bdee1daaae53120f944fda5106105534a7a0e75177d72dd206235f4",
+        "segment": 1,
+        "text": "تم افتتاح المعرض بحضور حشد من الفنانين وشداة الفن والثقافة من انحاء البلاد المختلفة.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "2caeaf42e18645120246f680315ebc4ab069571fde4408f1b989b0166cbbee0e",
+        "ref": "test:425",
+        "doc_id": "2ac0ed9fe89fd9b76cfa25a572a2a411eb2891bb12906658e4f1ef4344c53af5",
+        "segment": 1,
+        "text": "زار الشيخ عكرمة صبري وعدد من الوجهاء المقدسيين جريح المسجد الأقصى المبارك وليد الشريف،  حيث لا يزال في غيبوبة اثر اصابته في أحداث شهر رمضان المبارك ووصفت حالته بالحرجة.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "2d06d3707d5437aea6568f6534dc57ffb95ec7b0888f58d854cdd4fcd7978ccb",
+        "ref": "test:3595",
+        "doc_id": "2e33ef3a4ddcf82297f4155c081a1a03e34b76fb9070f87b4b544559005556ab",
+        "segment": 1,
+        "text": "يمكن أن يساعد محتوى البوتاسيوم المرتفع في البرتقال في تنظيم مستويات ضغط الدم لدى النساء الحوامل وتخفيف ارتفاع ضغط الدم.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "2f1abf79c2964a5940cf31308011b9ebf7dcc871b9ff6bb81bc8ba3381a24594",
+        "ref": "test:1782",
+        "doc_id": "faa2839a8d7325f2f801795091056582f61d6a5990cf63e6abc82fdb14418611",
+        "segment": 1,
+        "text": "الفنانة سلاف فواخرجي تعلن انفصالها عن وائل رمضان: أحبك الى ابد الآبدين",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "300e8a65140c48a303f2c8206d0052e8ac89471610456c829693fe81eb0e8710",
+        "ref": "test:4767",
+        "doc_id": "2191a5969cc835ddf432ac3705015b5880b8cea333c61016cd7a074b6caf2c49",
+        "segment": 1,
+        "text": "- لم يقتصر استعمال العسل في الأدوية على السنوات الغابرة، بل ما زالت عقاقير كثيرة تصنّع من العسل على غرار أدوية قرحة الأمعاء، الحروق، الطفح الجلدي، وأدوية مداواة جرثومة الـE- Coli.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "31061f791c052786dbe354f3acea7c57da836eec97f058a1d0fbeab6da6c0b6e",
+        "ref": "test:1136",
+        "doc_id": "edd6fcc57b3164c67fa7a45b7d757628db7921dce3d342170b7e8b8cf2f499d2",
+        "segment": 2,
+        "text": "ويقول الخبراء بأن شُرب عصير الجزر يوميا يمكن أن يزيد العبء على البنكرياس، لذا لا ينصح مرضى البنكرياس و مرضى الامعاء المزمنة بتناول عصير الجزر.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "31771d88aada10aa1b63dbc323a5f62aad6a149b6a49d5ae0d06d4129c8cfcff",
+        "ref": "test:1973",
+        "doc_id": "0ddf28e8f2da561a97fc83e17337e1e480f9163d245f1aa503b1ef5c7f78b1e4",
+        "segment": 1,
+        "text": "حذر رئيس شركة الكهرباء في اسرائيل اليوم الاربعاء خلال اجتماع لجنة القضايا الاقتصادية انهلن يكون هنالك مفر منامكانية رفع اسعار الكهرباء بنسبة 30 %إذا كان الغاز من حقل تمار في البحر المتوسطلن يأتي حتى منتصف عام 2013.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      },
+      {
+        "id": "31ea1ab4045acfdd9c21fe949b15fbf6dc161808557a24ea8c7f5f053f725da4",
+        "ref": "test:1773",
+        "doc_id": "8b818ac6905c1e25cb2fb29e4d77c13962e2b8970656e944621f4ce3785e1817",
+        "segment": 1,
+        "text": "نشرت الراقصة المصرية فيفي عبده عبر صفحتها الرسمية على تطبيق الانستجرام فيديو مصور وهي تقدّم وصلة للرقص الشرقي لمتابعيها ومحبيها، وأطلت بجلابية باللون الذهبي، ورقصت على أغنية أما براوة بصوت الفنان حسين الجسمي.",
+        "source": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_test.jsonl",
+        "genre": "modern-iahlt"
+      }
+    ]
+  }
+}

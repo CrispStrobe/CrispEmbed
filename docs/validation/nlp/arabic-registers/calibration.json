@@ -1,0 +1,79 @@
+{
+  "model": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+  "credit": "Israeli Association of Human Language Technologies",
+  "license": "CC-BY-4.0",
+  "url": "https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/resolve/f3b43f40dcef6ea30c46aee455ede12f8333601a/iahlt_ner_val.jsonl",
+  "sha256": "fde6df7118c13d50cb147bb0552ae509a5894e40556dd5cfb2f0c2f9b144e2b0",
+  "counts": {
+    "records": 4914,
+    "sentences": 7572,
+    "tokens": 180259,
+    "documents": 3187
+  },
+  "candidates": {
+    "unchanged": {
+      "thresholds": [
+        0.0
+      ],
+      "gold": 19594,
+      "predicted": 16695,
+      "hits": 14518,
+      "precision": 0.869601677148847,
+      "recall": 0.7409411044197203,
+      "f1": 0.8001322714872275
+    },
+    "global": {
+      "thresholds": [
+        -0.75
+      ],
+      "gold": 19594,
+      "predicted": 18632,
+      "hits": 15463,
+      "precision": 0.8299162730785745,
+      "recall": 0.789170154128815,
+      "f1": 0.8090305027991419
+    },
+    "x": {
+      "thresholds": [
+        -0.25,
+        -1.5
+      ],
+      "gold": 19594,
+      "predicted": 18612,
+      "hits": 15567,
+      "precision": 0.8363958736299162,
+      "recall": 0.7944779013983873,
+      "f1": 0.8148981835313825
+    },
+    "class": {
+      "thresholds": [
+        -1.0,
+        -1.25,
+        -0.25
+      ],
+      "gold": 19594,
+      "predicted": 18582,
+      "hits": 15481,
+      "precision": 0.833118071251749,
+      "recall": 0.7900888026947025,
+      "f1": 0.8110331098072087
+    },
+    "x_class": {
+      "thresholds": [
+        0.25,
+        -0.75,
+        -0.25,
+        -2.0,
+        -1.5,
+        -0.5
+      ],
+      "gold": 19594,
+      "predicted": 18686,
+      "hits": 15619,
+      "precision": 0.8358664240607941,
+      "recall": 0.7971317750331735,
+      "f1": 0.8160397074190178
+    }
+  },
+  "selected": "x_class"
+}

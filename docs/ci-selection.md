@@ -2,8 +2,12 @@
 
 The ordinary Build, OCR WASM, embedding WASM, Rust crates and inpainting CLI
 workflows share [`tools/ci_selection.py`](../tools/ci_selection.py). Every PR to
-`main` and every push to `main` selects first. Only selected builds run or fetch
-their native dependencies.
+`main` selects first. Only selected builds run or fetch their native dependencies.
+`main` itself runs every lane once a day, shortly after 2:00 UTC, and not after each
+merge: the merge was checked as a PR, and all repositories of the account share the
+same few machines. Start a workflow by hand, or label the PR `ci:full`, if a merge must
+not wait for that. Below, "pushed to `main`" tells what the selector would choose for
+such a push (`classify --event push`); the daily run includes all of it.
 
 Each job that needs another one waits for a machine again, often an hour, so
 there are as few in a row as possible:
@@ -33,8 +37,7 @@ acceptance rules remain in those workflows.
 
 ## What runs
 
-A shared workflow-level `paths:` filter (identical in all five workflows, for
-push and PR) starts no run at all for pure documentation/evidence changes:
+A shared workflow-level `paths:` filter (identical in all five workflows) starts no run at all for pure documentation/evidence changes:
 Markdown, `docs/**`, `tests/results/**`, other workflow files, `tools/ci-heavy/**`,
 `tools/kaggle/**`, `tools/colab/**` and `models/**`, with the receipts,
 contracts, converters and harness copies the lanes consume re-included. A
@@ -82,7 +85,7 @@ and fails when a new dependency would be skipped.
 
 PRs are routed for speed, `main` for completeness: a compiled source on a PR
 gets Linux, the model-free suite and MSVC (the recurring cross-platform break),
-while the same file pushed to `main` selects every lane, so mobile, sibling,
+while the daily run of `main` has every lane, so mobile, sibling,
 WASM, Rust package and macOS proof exists before the next tag. Every PR-only
 rule lives in `pr_tier_lanes()`; a guard test checks, for every tracked file,
 that the PR lanes are a subset of the lanes a push to `main` selects.
@@ -163,11 +166,9 @@ GitHub documents
 and [required-check behavior](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/troubleshooting-required-status-checks).
 
 Superseded PR runs cancel because each newer PR run rechecks the cumulative
-diff. Main pushes and manual dispatches use a unique run ID in their concurrency
-group. This is essential: a docs-only main push must not cancel the previous
-code-bearing push and then skip its still-unvalidated build. Ordinary inpaint
+diff. The daily run and manual dispatches are never cancelled. Ordinary inpaint
 and lint feature pushes no longer duplicate the validation already triggered
-by their PR; main pushes still receive independent merged-source checks.
+by their PR; the daily run checks the merged sources independently.
 
 ## Compiler cache
 

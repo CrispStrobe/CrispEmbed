@@ -1,3 +1,39 @@
+## Tafsir Arabic POS and browser precision — 28 December 2026
+
+On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.
+
+## Optional Biblical Hebrew POS — 28 December 2026
+
+The [biblical continuation](docs/validation/nlp/hebrew-biblical/README.md) raises pointed Jonah stem-tag agreement from 32.01% to 64.38% and reaches 64.20% on a second seed. HTB improves by 0.71 and 0.66 points. The existing Hebrew Q8 stays the default after an inconclusive Knesset comparison.
+
+## Persian proper-noun supervision — 28 December 2026
+
+The [Persian name comparison](docs/validation/nlp/persian-names/README.md) raises proper-noun F1 from 46.53% to 51.54% on PerDT. Overall POS rises from 93.10% to 93.22% there and falls from 84.94% to 83.98% on Seraji. Keep the existing default.
+
+## Arabic POS across clitic splits — 28 December 2026
+
+The [matched continuations](docs/validation/nlp/arabic-split-distillation/README.md) measured POS distillation between supplied and predicted splits. The distilled model scored 94.78% on PADT and 77.64% on PUD. The release scored 94.79% and 79.19%.
+
+## Weighted Ancient Greek POS — 28 December 2026
+
+The [weighted Greek POS GGUF](docs/validation/nlp/greek-loss/README.md) scores 88.66% on Perseus and 81.86% on overlap-screened PROIEL. Its Q8 export matches the 143-token native precision panel. A second seed regressed by 0.52 points on Perseus against its matched control.
+
+## Arabic name recognition — 27 December 2026
+
+On [178,877 IAHLT tokens](docs/validation/nlp/arabic-registers/README.md), micro entity F1 rose from 80.03% to 81.61%, recall from 74.15% to 79.66% and precision fell from 86.91% to 83.66%. Excluding shared text and document IDs left 6,799 tokens with F1 rising from 74.67% to 76.58%. These are typed token scores. Supplied-token POS stayed at 94.79% on PADT.
+
+## Latin across five collections — 27 December 2026
+
+The [Latin editions Q8](docs/validation/nlp/latin-editions/README.md) gained 33 correct tags on ITTB, 192 on LLCT, 63 on UDante, 29 on Perseus and 51 on PROIEL. ITTB joint span and POS F1 rose from 95.50% to 95.63%. The proper noun class lost two true positives on ITTB and gained 192 on LLCT. The 6,107,584-byte GGUF matched 136 of 136 reference decisions on the precision panel.
+
+## Cross-corpus POS — 27 December 2026
+
+At 7,336 optimizer updates, the expanded Greek corpus gained 510 correct tags on Perseus and 16 on screened PROIEL. Arabic PUD joint span and tag F1 rose from 62.23% to 74.27% with literal clitic spans, while PADT fell from 94.75% to 79.80%. Use the [cross-corpus report](docs/validation/nlp/transfer/README.md) to choose the appropriate boundary convention.
+
+## Arabic segmentation and Hebrew training data — 27 December 2026
+
+With POS weights fixed, replacing the Arabic splitter corrected 100 PADT tags and lost 84, moving from 94.79% to 94.85%. The paired 95% interval for the gain includes zero. See the [split analysis and matched Hebrew trials](docs/validation/nlp/replay/README.md) for the effects of adding 568,897 automatically labelled Hebrew surface tokens across two separate samples.
+
 ## Full dependency trees and Hebrew entity detection — 27 December 2026
 
 The [five-language v3 audit](docs/validation/nlp/trees/README.md) found 11,695 additional correct dependency heads on 99,980 scored positions. Hebrew token entity F1 rose from 46.55% to 54.05%, with precision falling from 84.38% to 62.50%. Set `CRISPEMBED_NLP_LEGACY_DECODE=1` for the previous decisions. The GGUF files and POS scores are unchanged.

@@ -9,9 +9,29 @@ Experimental offline document analysis for [CrispEmbed](https://github.com/Crisp
 
 For Arabic use [ar_v3_continued-q8_0.gguf](followup/ar_v3_continued-q8_0.gguf). Continued training improved supplied-token POS on PADT from 93.97% to 94.79%. See the [overlap check and limitations](followup/README.md) and [SHA256SUMS](followup/SHA256SUMS). For the other languages the desktop applications use expanded Greek and distilled Hebrew, Persian and Latin.
 
+The [Tafsir Arabic checkpoint](arabic-tafsir/README.md) uses the alias `nlp-ar-v3-tafsir`. Coarse agreement on pointed words from 22 reserved surahs rose from 20.30% to 77.10% with the mixed export. For modern Arabic, use the general checkpoint.
+
+The [optional Biblical Hebrew checkpoint](hebrew-biblical/README.md) uses the alias `nlp-he-v3-biblical`. Pointed Jonah stem-tag agreement rose from 32.01% to 64.38% in the first seed and reached 64.20% in the second. Modern Hebrew retains its existing default.
+
+## Ancient Greek weighted POS
+
+The [optional model](greek-loss/grc_v3_weighted-q8_0.gguf) gains 1.16 percentage points on Perseus relative to the expanded Greek Q8. Its screened PROIEL score is nearly identical. The second seed lost 0.52 points on Perseus against its own control. Use the CrispEmbed alias `nlp-grc-v3-weighted`. The [training recipe and credits](greek-loss/README.md) document the loss, reports and limits.
+
+## Arabic entity recognition
+
+The [updated CrispEmbed decoder](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3/docs/validation/nlp/arabic-registers) calibrates entity thresholds for the continued Arabic GGUF. On held-out Arabic IAHLT text, entity token F1 rose from 80.03% to 81.61%. Precision fell from 86.91% to 83.66%. The [IAHLT dataset](https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/tree/f3b43f40dcef6ea30c46aee455ede12f8333601a) is credited to the Israeli Association of Human Language Technologies under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The decoder uses thresholds fitted on validation data. No GGUF changed. Use `CRISPEMBED_NLP_LEGACY_DECODE=1` for the prior entity and dependency decisions.
+
+## Latin charters and chronicles
+
+Try [Latin editions Q8_0](latin-editions/la_v3_editions-q8_0.gguf) with the CrispEmbed alias `nlp-la-v3-editions`. This experimental continuation uses 237,846 automatically tagged tokens from four openMGH volumes. Monumenta Germaniae Historica and Bayerische Staatsbibliothek provide the TEI editions under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We extracted, normalized, filtered and tagged passages, then applied a capitalization heuristic to possible proper names. See the [edition credits and hashes](latin-editions/la.expand.jsonl.receipt.json).
+
+On supplied tokens, Latin ITTB POS rose from 96.07% to 96.18% and LLCT from 79.16% to 79.96%. ITTB proper noun F1 fell from 65.91% to 60.67% on 49 gold proper nouns. Keep the distilled default for continuity. See the [controlled comparison](latin-editions/result.json) and [checksum](latin-editions/SHA256SUMS).
+
+For closer agreement with the PyTorch checkpoint, try the [mixed GGUF](latin-editions/la_v3_editions-mixed.gguf) with `nlp-la-v3-editions-mixed`. Keeping character tensors in F16 reduced disagreements from 34 to 18 on 32,505 development tokens. This [precision comparison](latin-editions/precision.json) measures agreement with the original model. It does not measure linguistic correctness.
+
 ## Current defaults
 
-[Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v2). Linux previews include the CLI and desktop app for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-1).
+[Run in the browser](https://crispstrobe.github.io/CrispEmbed/nlp/) or [download the offline bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3). The Linux previews for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-4) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-4) offer the Qurʾanic Arabic and Biblical Hebrew checkpoints in the desktop model picker and via the CLI selectors `ar-tafsir` and `he-biblical`.
 
 | Model | Benchmark | POS | Correct head | Correct head and relation |
 |---|---|---:|---:|---:|

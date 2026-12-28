@@ -1,19 +1,35 @@
 # Arabic, Latin, Ancient Greek, Hebrew and Persian in CrispEmbed
 
+The [Arabic entity decoder](validation/nlp/arabic-registers/README.md) now uses the predicted POS tag to interpret the built-in entity scores of `nlp-ar-v3-continued`. On held-out IAHLT texts, entity token F1 rose from 80.03% to 81.61% and precision fell from 86.91% to 83.66%. POS remains at 94.79% on PADT. Use `CRISPEMBED_NLP_LEGACY_DECODE=1` for the older entity and dependency decisions.
+
+The [cross-corpus evaluation](validation/nlp/transfer/README.md) measures the five released taggers on eight additional test sets. Latin reaches 96.07% on ITTB, 85.25% on Dante and 79.16% on charters. The report also compares Greek training at equal update counts and Arabic clitic boundaries.
+
 The [sentence tagger audit](validation/nlp/context/README.md) separates punctuation, raw-text alignment and the gap to 95%. [Crisp Tashkeel](validation/nlp/vowels/README.md) is a separate Arabic vowel model.
+
+The [Project Ben-Yehuda training guide](validation/nlp/hebrew-classics.md) explains how to select public-domain Hebrew texts from CrispFolio and exclude reserved material. The [controlled comparisons](validation/nlp/replay/README.md) measure Hebrew books, Arabic clitic splitting and Persian POS updates against the released models.
 
 Fresh desktop CMake builds include document NLP. Selecting a language and model explicitly still controls each analysis. No activation variable is required. An older CMake cache that pins the option off needs `-DCRISPEMBED_ARABIC_NLP=ON` once. Set `-DCRISPEMBED_ARABIC_NLP=OFF` to omit it or `CRISPEMBED_ARABIC_NLP=0` to disable it at runtime. Android, iOS and WebAssembly builds keep the compile-time option off by default.
 
+For Ancient Greek, use `nlp-grc-v3-weighted` to reproduce the experimental Perseus comparison. It scores 88.66% on Perseus and 81.86% on overlap-screened PROIEL in the first run. A second seed regressed by 0.52 points on Perseus. See the [paired comparison and credits](validation/nlp/greek-loss/README.md).
+
+The [Tafsir Arabic checkpoint](validation/nlp/arabic-tafsir/README.md) is available as `nlp-ar-v3-tafsir` and **Qurʾanic Arabic** in the [browser demo](https://crispstrobe.github.io/CrispEmbed/nlp/#ar-tafsir). The mixed export reaches 77.10% coarse agreement on pointed words from 22 reserved surahs. For modern Arabic, use the general checkpoint.
+
+The [optional Biblical Hebrew checkpoint](validation/nlp/hebrew-biblical/README.md) uses the alias `nlp-he-v3-biblical`. Pointed Jonah stem-tag agreement rose from 32.01% to 64.38% in the first seed and reached 64.20% in the second. Modern Hebrew retains its existing default.
+
 ## Try the released tools
 
-The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v2) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.
+The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.
 
-The unsigned Linux x86-64 previews include the desktop applications, CLIs, parser and verse scanner. Each application downloads the selected models separately.
+The unsigned Linux x86-64 previews include the desktop applications, CLIs, parser and verse scanner. Both launchers use the calibrated Arabic helper by default. Each application downloads the selected models separately. The bundles were tested on Ubuntu 24.04 x86-64 with AVX2, GTK 3 and libsecret.
 
-* [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-1) offers **Predict word classes with CrispNLP** in the reader. In the terminal, run `bin/folio get nlp-ar-v3-continued` once, then use `bin/folio nlp ar` with text on standard input.
-* [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-1) offers **Review → Language analysis → CrispNLP** in the Word editor. In the terminal, run `bin/crispoffice nlp install -l ar` once, then use `bin/crispoffice --json nlp analyze -l ar -` with text on standard input.
+* [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-4) offers **Predict word classes with CrispNLP** in the reader. In the terminal, run `bin/folio get nlp-ar-v3-continued` once, then use `bin/folio nlp ar` with text on standard input.
+* [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-4) offers **Review → Language analysis → CrispNLP** in the Word editor. In the terminal, run `bin/crispoffice nlp install -l ar` once, then use `bin/crispoffice --json nlp analyze -l ar -` with text on standard input.
 
 The [dependency audit](validation/nlp/trees/README.md) explains the new parser, the precision cost of the Hebrew entity setting and how to reproduce the earlier decisions.
+
+Choose **CrispNLP v3 (Qurʾanic Arabic)** from Folio’s Arabic model picker or **Qurʾanic Arabic** in Studio. In the CLI, install it with `bin/folio get nlp-ar-v3-tafsir` or `bin/crispoffice nlp install -l ar-tafsir`. Use `ar-tafsir` as the language in the corresponding command above.
+
+Choose **CrispNLP v3 (Biblical Hebrew)** from Folio’s Hebrew model picker or **Biblical Hebrew** from the Studio dialog. In the CLI, install with `bin/folio get nlp-he-v3-biblical` or `bin/crispoffice nlp install -l he-biblical`. Pass `he-biblical` in place of the language in the corresponding command above.
 
 ## Default models in CrispFolio and CrispOffice
 
@@ -43,6 +59,16 @@ These experimental models run on CPU with C++17 and ggml. Use the same language 
 | Latin with F16 character matrices | `nlp-la-v3-mixed` | `la_v3_md-mixed.gguf` | 95.70% |
 
 The published models use project-trained POS and syntax weights. Only the compact rows of the scorecard describe this download. Original surfaces and UTF-8 byte ranges stay intact when Arabic, Hebrew or Persian clitics split. These scores use supplied boundaries and punctuation on one test corpus per language. Review analyses of historical genres manually.
+
+### Latin charters and chronicles
+
+Try the [Latin editions model](validation/nlp/latin-editions/README.md) with the same CLI and HTTP options as the distilled model. It reaches 96.18% supplied-token POS and 95.63% exact span and tag F1 on ITTB. On LLCT it reaches 79.96% supplied-token POS. The alternate alias `nlp-la-v3-editions-mixed` retains character tensors in F16 for closer agreement with PyTorch. Proper noun F1 falls on ITTB with the Q8 model, so the applications still select distilled Latin.
+
+```sh
+build-ar/crispembed --nlp la nlp-la-v3-editions 'Fredericus rex Sicilie litteras misit.'
+```
+
+[GitHub assets](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-latin-editions) · [Hugging Face](https://huggingface.co/cstr/CrispNLP-GGUF/tree/main/latin-editions)
 
 ### Distilled variants
 
@@ -103,7 +129,7 @@ Install the helper beside the desktop executable or set its absolute path as abo
 | [CrispFolio](https://github.com/CrispStrobe/CrispFolio/tree/feature/crispnlp-v3) | Use passage predictions in the reader or open **Dictionaries → On this device → Analyse text without a book**. | `folio get nlp-ar-v3-continued` then `printf 'أين الكتاب؟' \| folio nlp ar` |
 | [CrispOffice](https://github.com/CrispStrobe/CrispOffice/blob/feat/crispnlp-v3/docs/crispnlp.md) | Select text in Word and open **Review → Language analysis → CrispNLP**. | `crispoffice nlp install -l ar` then `crispoffice --json nlp analyze -l ar --document sample.docx` |
 
-For text on stdin use `crispoffice --json nlp analyze -l ar -`. For Greek use `nlp-grc-v3-expanded`. For Hebrew, Persian and Latin use the distilled IDs in the default table above. CrispFolio reports native UTF-8 byte ranges. CrispOffice converts them to UTF-16 code units for Word. The [cross-application check](../tools/nlp/check_apps.py) compares both CLIs to the standalone output for all five languages, including converted boundaries.
+For text on stdin use `crispoffice --json nlp analyze -l ar -`. For Greek use `nlp-grc-v3-expanded`. For Hebrew, Persian and Latin use the distilled IDs in the default table above. CrispFolio reports native UTF-8 byte ranges. CrispOffice converts them to UTF-16 code units for Word. The [cross-application check](../tools/nlp/check_apps.py) compares both CLIs to the standalone output for all five default models, including converted boundaries. Add `--biblical` and `--tafsir` to check the optional models.
 
 ```sh
 python tools/nlp/check_apps.py build-lite/crisp-ar models-v3 /path/to/folio /path/to/crispoffice
