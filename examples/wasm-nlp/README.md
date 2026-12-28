@@ -8,6 +8,8 @@ Open [Arabic](https://crispstrobe.github.io/CrispEmbed/nlp/#ar), [Ancient Greek]
 
 A dedicated Web Worker calls the C++ and ggml pipeline through the C ABI. Text stays in the browser. The links to Crisp Diacritics select the relevant script without sending the draft. The models are experimental. Read the [evaluation and limitations](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/multilingual-corpora.md) before relying on predictions.
 
+Choose [Qurʾanic Arabic](https://crispstrobe.github.io/CrispEmbed/nlp/#ar-tafsir) for the optional pointed-text model. See its [training and accuracy limits](../../docs/validation/nlp/arabic-tafsir/README.md).
+
 Choose [Biblical Hebrew](https://crispstrobe.github.io/CrispEmbed/nlp/#he-biblical) for the optional pointed-text checkpoint. The [training and evaluation report](../../docs/validation/nlp/hebrew-biblical/README.md) gives the limited stem-tag inventory, the two runs and the modern Hebrew checks. The browser verifies the optional checkpoint with its own hash.
 
 ## Run all five languages offline

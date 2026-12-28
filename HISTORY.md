@@ -1,3 +1,7 @@
+## Optional Qurʾanic Arabic POS — 28 December 2026
+
+The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
+
 ## Optional Biblical Hebrew POS — 28 December 2026
 
 The [biblical continuation](docs/validation/nlp/hebrew-biblical/README.md) raises pointed Jonah stem-tag agreement from 32.01% to 64.38% and reaches 64.20% on a second seed. HTB improves by 0.71 and 0.66 points. The existing Hebrew Q8 stays the default after an inconclusive Knesset comparison.

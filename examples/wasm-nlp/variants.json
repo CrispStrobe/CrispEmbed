@@ -6,5 +6,13 @@
     "sample": "וַיְהִי דְבַר יְהוָה אֶל יוֹנָה",
     "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical/he_v3_biblical-q8_0.gguf",
     "sha256": "5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7"
+  },
+  "ar-tafsir": {
+    "name": "Qurʾanic Arabic",
+    "language": "ar",
+    "dir": "rtl",
+    "sample": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+    "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/f6149b46a98e797c736fdaca165c133b1f2ba4a2/arabic-tafsir/ar_v3_tafsir-mixed.gguf",
+    "sha256": "99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05"
   }
 }

@@ -9,6 +9,8 @@ Experimental offline document analysis for [CrispEmbed](https://github.com/Crisp
 
 For Arabic use [ar_v3_continued-q8_0.gguf](followup/ar_v3_continued-q8_0.gguf). Continued training improved supplied-token POS on PADT from 93.97% to 94.79%. See the [overlap check and limitations](followup/README.md) and [SHA256SUMS](followup/SHA256SUMS). For the other languages the desktop applications use expanded Greek and distilled Hebrew, Persian and Latin.
 
+The [Tafsir Arabic checkpoint](arabic-tafsir/README.md) uses the alias `nlp-ar-v3-tafsir`. Coarse agreement on pointed words from 22 reserved surahs rose from 20.30% to 77.10% with the mixed export. For modern Arabic, use the general checkpoint.
+
 The [optional Biblical Hebrew checkpoint](hebrew-biblical/README.md) uses the alias `nlp-he-v3-biblical`. Pointed Jonah stem-tag agreement rose from 32.01% to 64.38% in the first seed and reached 64.20% in the second. Modern Hebrew retains its existing default.
 
 ## Ancient Greek weighted POS
