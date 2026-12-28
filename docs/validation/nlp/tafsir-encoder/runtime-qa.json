@@ -1,0 +1,30 @@
+{
+  "sha256": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+  "cases": [
+    {
+      "tokens": 5,
+      "native": true,
+      "browser_matches_native": true
+    },
+    {
+      "tokens": 10,
+      "native": true,
+      "browser_matches_native": true
+    },
+    {
+      "tokens": 10,
+      "native": true,
+      "browser_matches_native": true
+    },
+    {
+      "tokens": 8,
+      "native": true,
+      "browser_matches_native": true
+    },
+    {
+      "tokens": 4,
+      "native": true,
+      "browser_matches_native": true
+    }
+  ]
+}

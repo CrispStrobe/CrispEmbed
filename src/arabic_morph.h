@@ -35,7 +35,8 @@ extern "C" {
 // and binary (format_version 2) bundles; every version-1 function is unchanged.
 // Version 3 adds the context disambiguator (crispembed_ar_morph_disambig_*,
 // crispembed_ar_morph_disambiguate); every version-2 function is unchanged.
-#define CRISPEMBED_AR_MORPH_ABI_VERSION 3
+// Version 4 adds feature-constrained generation; earlier calls are unchanged.
+#define CRISPEMBED_AR_MORPH_ABI_VERSION 4
 // Largest accepted word in bytes, before stripping.
 #define CRISPEMBED_AR_MORPH_MAX_WORD_BYTES 4096u
 
@@ -94,6 +95,22 @@ CRISPEMBED_AR_MORPH_API crispembed_ar_morph * crispembed_ar_morph_open_db(const 
 CRISPEMBED_AR_MORPH_API int crispembed_ar_morph_analyze(const crispembed_ar_morph * morph, const char * word,
                                                         size_t word_len, char ** json, size_t * json_len, char * error,
                                                         size_t error_capacity);
+
+// Generate from a database lexeme (the exact vocalized `lex` returned by
+// analyze; the database's _/- suffix convention is stripped). features is a
+// UTF-8 JSON object of string-valued DB features, including mandatory pos.
+// Unspecified lexical clitics default to database values. Every returned
+// feature must match the constraints; unknown lexemes return []. No backoff,
+// guessed roots, network calls or automatic data download. Results are generated
+// forms, not corpus attestations. Available on text and binary profiles; a
+// request for a feature dropped by the profile is rejected. First call builds a
+// thread-safe lazy index. Limit errors return no partial results. Same JSON
+// ownership and statuses as analyze; results need not have analyzer ordering.
+CRISPEMBED_AR_MORPH_API int crispembed_ar_morph_generate(const crispembed_ar_morph * morph,
+                                                         const char * lemma, size_t lemma_len,
+                                                         const char * features, size_t features_len,
+                                                         char ** json, size_t * json_len,
+                                                         char * error, size_t error_capacity);
 
 CRISPEMBED_AR_MORPH_API void crispembed_ar_morph_string_free(char * text);
 

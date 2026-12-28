@@ -1,0 +1,951 @@
+{
+  "training": {
+    "genesis": {
+      "seed": 291228,
+      "batch": 16,
+      "threads": 4,
+      "torch": "2.11.0+cpu",
+      "parent": "5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7",
+      "replay": "4fd0b4129722b873182db979cd1e339eb2852c2ae2e57f0498c6b024d564b33e",
+      "splitter": "a141e04b4ffead660bcf846c929bd6565aa60f23ac5f8c08afc54e20ec48b60d",
+      "replay_batches": 200,
+      "replay_retained": 4557,
+      "sources": {
+        "train": "f038fe20ccf6b84addf40dcf7c2ae7ced3d2d179ff6fb9b73928aaf52752be8c",
+        "extra": "2c722b38c156e56749afd1222a4be2f6cb10689e37cbd511929ad274a4a85bf9",
+        "dev": "5f7ddb62a96bab95796ac28a1c0b4c8503046629a85c6451c469a88db7cbb139",
+        "test": "915da5ba83f9a5cd4b2d36278a9a529d78a5e7c9fba107f669e9649fbb177d73",
+        "esther": "bcc2a089229612b294e8f48bac71c97878a8148add3b2958a88529a9e9020ba8"
+      },
+      "arm": "genesis",
+      "steps": 192,
+      "head_rate": 0.0007,
+      "encoder_rate": 0.0002,
+      "temperature": 2.0,
+      "supplement_weight": 0.5,
+      "supplement_batches": 32,
+      "history": [
+        {
+          "modern": {
+            "correct": 15828,
+            "total": 18494
+          },
+          "bare": {
+            "correct": 633,
+            "total": 984
+          },
+          "pointed": {
+            "correct": 548,
+            "total": 984
+          }
+        },
+        {
+          "modern": {
+            "correct": 15767,
+            "total": 18494
+          },
+          "bare": {
+            "correct": 633,
+            "total": 984
+          },
+          "pointed": {
+            "correct": 585,
+            "total": 984
+          }
+        },
+        {
+          "modern": {
+            "correct": 15707,
+            "total": 18494
+          },
+          "bare": {
+            "correct": 676,
+            "total": 984
+          },
+          "pointed": {
+            "correct": 583,
+            "total": 984
+          }
+        },
+        {
+          "modern": {
+            "correct": 15756,
+            "total": 18494
+          },
+          "bare": {
+            "correct": 676,
+            "total": 984
+          },
+          "pointed": {
+            "correct": 626,
+            "total": 984
+          }
+        }
+      ],
+      "weights": "344413c0b701739230893a0dd62d32949045d5d8b376abbb51e49b8a631e2091",
+      "q8": {
+        "min_cos": 0.9999972059663962,
+        "max_abs": 0.1550674740234399,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "sha256": "a01a045b0e4ec6c4f2e79b5e9595f6ab71b7a37a3f08be734430ddfe3e782c27"
+      },
+      "selected_precision": {
+        "min_cos": 0.9999972059663962,
+        "max_abs": 0.1550674740234399,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "sha256": "a01a045b0e4ec6c4f2e79b5e9595f6ab71b7a37a3f08be734430ddfe3e782c27"
+      }
+    },
+    "broader": {
+      "seed": 291228,
+      "batch": 16,
+      "threads": 4,
+      "torch": "2.11.0+cpu",
+      "parent": "5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7",
+      "replay": "4fd0b4129722b873182db979cd1e339eb2852c2ae2e57f0498c6b024d564b33e",
+      "splitter": "a141e04b4ffead660bcf846c929bd6565aa60f23ac5f8c08afc54e20ec48b60d",
+      "replay_batches": 200,
+      "replay_retained": 4557,
+      "sources": {
+        "train": "f038fe20ccf6b84addf40dcf7c2ae7ced3d2d179ff6fb9b73928aaf52752be8c",
+        "extra": "2c722b38c156e56749afd1222a4be2f6cb10689e37cbd511929ad274a4a85bf9",
+        "dev": "5f7ddb62a96bab95796ac28a1c0b4c8503046629a85c6451c469a88db7cbb139",
+        "test": "915da5ba83f9a5cd4b2d36278a9a529d78a5e7c9fba107f669e9649fbb177d73",
+        "esther": "bcc2a089229612b294e8f48bac71c97878a8148add3b2958a88529a9e9020ba8"
+      },
+      "arm": "broader",
+      "steps": 192,
+      "head_rate": 0.0007,
+      "encoder_rate": 0.0002,
+      "temperature": 2.0,
+      "supplement_weight": 0.5,
+      "supplement_batches": 76,
+      "history": [
+        {
+          "modern": {
+            "correct": 15828,
+            "total": 18494
+          },
+          "bare": {
+            "correct": 633,
+            "total": 984
+          },
+          "pointed": {
+            "correct": 548,
+            "total": 984
+          }
+        },
+        {
+          "modern": {
+            "correct": 15805,
+            "total": 18494
+          },
+          "bare": {
+            "correct": 649,
+            "total": 984
+          },
+          "pointed": {
+            "correct": 600,
+            "total": 984
+          }
+        },
+        {
+          "modern": {
+            "correct": 15777,
+            "total": 18494
+          },
+          "bare": {
+            "correct": 673,
+            "total": 984
+          },
+          "pointed": {
+            "correct": 615,
+            "total": 984
+          }
+        },
+        {
+          "modern": {
+            "correct": 15786,
+            "total": 18494
+          },
+          "bare": {
+            "correct": 677,
+            "total": 984
+          },
+          "pointed": {
+            "correct": 650,
+            "total": 984
+          }
+        }
+      ],
+      "weights": "645e20cfd1f9380d045f6f977be794fd74f3bd4abdd2f9be5308807063e354d4",
+      "q8": {
+        "min_cos": 0.9999919980018382,
+        "max_abs": 0.19717787993164393,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "sha256": "00d958169c004096387721fc891222f0fb75de8507d8d6c2d05d5b2eba6d6257"
+      },
+      "selected_precision": {
+        "min_cos": 0.9999919980018382,
+        "max_abs": 0.19717787993164393,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "sha256": "00d958169c004096387721fc891222f0fb75de8507d8d6c2d05d5b2eba6d6257"
+      }
+    }
+  },
+  "sources": {
+    "source": {
+      "revision": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+      "repository": "Clear-Bible/macula-hebrew",
+      "credit": "MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/. Biblica, Inc. and the Open Scriptures Hebrew Bible contributors.",
+      "license": "CC BY 4.0",
+      "files": {
+        "01-Gen-001-lowfat.xml": {
+          "git_blob": "08829ff09c7c6b06f2ae01bc980fc182c1d1a4b8",
+          "size": 640186,
+          "part": "train"
+        },
+        "01-Gen-002-lowfat.xml": {
+          "git_blob": "84b6d1af7732acd572ac823a2acd325707e67709",
+          "size": 460289,
+          "part": "train"
+        },
+        "01-Gen-003-lowfat.xml": {
+          "git_blob": "dbdb0402725660bca68251c6c6f92ad49f7df71a",
+          "size": 490042,
+          "part": "train"
+        },
+        "01-Gen-004-lowfat.xml": {
+          "git_blob": "75f2148528380f204b2209b30378fb0fe4745c90",
+          "size": 429369,
+          "part": "train"
+        },
+        "01-Gen-005-lowfat.xml": {
+          "git_blob": "7a3e65bdf2e3c0dc2a144b74c9141e3ce52414a1",
+          "size": 430648,
+          "part": "train"
+        },
+        "01-Gen-006-lowfat.xml": {
+          "git_blob": "387b7ad52d5a2e9d5fd87787ff3c2c3ae14d690a",
+          "size": 423934,
+          "part": "train"
+        },
+        "01-Gen-007-lowfat.xml": {
+          "git_blob": "d73339cd6794e37c6b10a0cda48a852258fcc27b",
+          "size": 475522,
+          "part": "train"
+        },
+        "01-Gen-008-lowfat.xml": {
+          "git_blob": "7e2e012e0aa153e7279fd4261c1089abeee7121c",
+          "size": 445282,
+          "part": "train"
+        },
+        "01-Gen-009-lowfat.xml": {
+          "git_blob": "11ce8e3ff0aada32791a308ccbdc3c2e0ab83204",
+          "size": 503312,
+          "part": "train"
+        },
+        "01-Gen-010-lowfat.xml": {
+          "git_blob": "c07fb103a10cb6ebb549cdb5b7d1cf8756b33e87",
+          "size": 362750,
+          "part": "train"
+        },
+        "01-Gen-011-lowfat.xml": {
+          "git_blob": "277a8bca3180a27a6707fafc76e29e845fc3a825",
+          "size": 469212,
+          "part": "train"
+        },
+        "01-Gen-012-lowfat.xml": {
+          "git_blob": "ebd08c48cf61d2e40a26c5d7b3d7c8532f2f73e1",
+          "size": 366205,
+          "part": "train"
+        },
+        "08-Rut-001-lowfat.xml": {
+          "git_blob": "f219e0f408b949a51519ec901e4d1da5f669185a",
+          "size": 427755,
+          "part": "dev"
+        },
+        "08-Rut-002-lowfat.xml": {
+          "git_blob": "b94e5eb7e75610a0b3544c382185b78f978029cf",
+          "size": 533985,
+          "part": "dev"
+        },
+        "08-Rut-003-lowfat.xml": {
+          "git_blob": "c6d4208cf3bac87924b66e1686ae4d474ca84e44",
+          "size": 341079,
+          "part": "dev"
+        },
+        "08-Rut-004-lowfat.xml": {
+          "git_blob": "f6824a39298a876e4c0c78decd38712962660f28",
+          "size": 444401,
+          "part": "dev"
+        },
+        "32-Jon-001-lowfat.xml": {
+          "git_blob": "bc7c482316f06063919075991432abcbe1b1ab5b",
+          "size": 342588,
+          "part": "test"
+        },
+        "32-Jon-002-lowfat.xml": {
+          "git_blob": "7c43c2283add7456670be84cee7724110dbe2f6e",
+          "size": 150903,
+          "part": "test"
+        },
+        "32-Jon-003-lowfat.xml": {
+          "git_blob": "d5bac6bc9454aaf0c92887b46bc429a4ffe8bbf8",
+          "size": 198164,
+          "part": "test"
+        },
+        "32-Jon-004-lowfat.xml": {
+          "git_blob": "f1c2d6243e3b83ad9201612ca6bb1ff77d9bcfca",
+          "size": 255730,
+          "part": "test"
+        },
+        "02-Exo-001-lowfat.xml": {
+          "git_blob": "831ce6d6198e80d563ce12fbc6d91bac34f4c351",
+          "size": 319344,
+          "part": "extra"
+        },
+        "02-Exo-002-lowfat.xml": {
+          "git_blob": "6e6095f98cd2f5321794bb4257737807cca507ef",
+          "size": 466957,
+          "part": "extra"
+        },
+        "02-Exo-003-lowfat.xml": {
+          "git_blob": "ee4000bcb9bdf3fc99a3a8b1b174442af8d6bf3b",
+          "size": 540940,
+          "part": "extra"
+        },
+        "02-Exo-004-lowfat.xml": {
+          "git_blob": "58582cf1224ae3ffce6f57ab1da294785e29c24b",
+          "size": 633109,
+          "part": "extra"
+        },
+        "02-Exo-005-lowfat.xml": {
+          "git_blob": "790306e512b93db651e5460aa9eeac2f97d6f70f",
+          "size": 428376,
+          "part": "extra"
+        },
+        "02-Exo-006-lowfat.xml": {
+          "git_blob": "d5ff10a3593da67374baad852e535492cde11246",
+          "size": 499109,
+          "part": "extra"
+        },
+        "02-Exo-007-lowfat.xml": {
+          "git_blob": "6b7ff32a5f2589b29b58b92d8c496c9a757bae09",
+          "size": 570759,
+          "part": "extra"
+        },
+        "02-Exo-008-lowfat.xml": {
+          "git_blob": "ab3e85c2b9e693cafa0f77a5d249ace33ee5474a",
+          "size": 582256,
+          "part": "extra"
+        },
+        "09-1Sa-001-lowfat.xml": {
+          "git_blob": "1f1fd6fdbda51b34f8b47e1cc7bc68c47b605939",
+          "size": 559481,
+          "part": "extra"
+        },
+        "09-1Sa-002-lowfat.xml": {
+          "git_blob": "db7861d87aac4350ad751de0304d8cf33edc54f0",
+          "size": 742376,
+          "part": "extra"
+        },
+        "09-1Sa-003-lowfat.xml": {
+          "git_blob": "0fa5752a4259385e903d0a41f900d0554ae52f7e",
+          "size": 367601,
+          "part": "extra"
+        },
+        "09-1Sa-004-lowfat.xml": {
+          "git_blob": "c0d666072418b414b4e5e9f47bf56ac15e1e2c4f",
+          "size": 492575,
+          "part": "extra"
+        },
+        "09-1Sa-005-lowfat.xml": {
+          "git_blob": "ea1643c1a5f424ca6e7923e606576bfed34dbc76",
+          "size": 274936,
+          "part": "extra"
+        },
+        "09-1Sa-006-lowfat.xml": {
+          "git_blob": "3a10ad2fefd755b06dfd2e77667d8c3104e36ea9",
+          "size": 533714,
+          "part": "extra"
+        },
+        "09-1Sa-007-lowfat.xml": {
+          "git_blob": "fc53a47161bb88ffea0e5ee2bad5c030c54a690e",
+          "size": 365094,
+          "part": "extra"
+        },
+        "09-1Sa-008-lowfat.xml": {
+          "git_blob": "33098e3b5a69a31701d30a70d85d0dc175a62e04",
+          "size": 405743,
+          "part": "extra"
+        },
+        "17-Est-001-lowfat.xml": {
+          "git_blob": "a8ce0f016d08c5f5177986ac28381b5a7332403e",
+          "size": 558315,
+          "part": "esther"
+        },
+        "17-Est-002-lowfat.xml": {
+          "git_blob": "a9a6c8c7d1f35f87f182036ac01ad47210aba3e6",
+          "size": 618816,
+          "part": "esther"
+        },
+        "17-Est-003-lowfat.xml": {
+          "git_blob": "48c8582cd471feae376b73d159367981e715b84b",
+          "size": 433032,
+          "part": "esther"
+        },
+        "17-Est-004-lowfat.xml": {
+          "git_blob": "8a5befbaccec5144dadbf3014fc946f1effc2a71",
+          "size": 419930,
+          "part": "esther"
+        },
+        "17-Est-005-lowfat.xml": {
+          "git_blob": "046e3c18ad19c0a6afb642953d60334a650988f6",
+          "size": 378420,
+          "part": "esther"
+        },
+        "17-Est-006-lowfat.xml": {
+          "git_blob": "403cd64b334f64fb5102ec408a2a719b351defb3",
+          "size": 389504,
+          "part": "esther"
+        },
+        "17-Est-007-lowfat.xml": {
+          "git_blob": "6398456a95930734653d6a378ccda4f0da8528fa",
+          "size": 270646,
+          "part": "esther"
+        },
+        "17-Est-008-lowfat.xml": {
+          "git_blob": "dbd406b0db00004394625fb1935254066beb286e",
+          "size": 545507,
+          "part": "esther"
+        },
+        "17-Est-009-lowfat.xml": {
+          "git_blob": "d5e0ce561e5fd1ce4862a694a05a106a8c7e3a32",
+          "size": 806812,
+          "part": "esther"
+        },
+        "17-Est-010-lowfat.xml": {
+          "git_blob": "da59dbd45fedc09c21b768903d9d2b9f4921b2cb",
+          "size": 71304,
+          "part": "esther"
+        }
+      }
+    },
+    "sha256": {
+      "train": "f038fe20ccf6b84addf40dcf7c2ae7ced3d2d179ff6fb9b73928aaf52752be8c",
+      "extra": "2c722b38c156e56749afd1222a4be2f6cb10689e37cbd511929ad274a4a85bf9",
+      "dev": "5f7ddb62a96bab95796ac28a1c0b4c8503046629a85c6451c469a88db7cbb139",
+      "test": "915da5ba83f9a5cd4b2d36278a9a529d78a5e7c9fba107f669e9649fbb177d73",
+      "esther": "bcc2a089229612b294e8f48bac71c97878a8148add3b2958a88529a9e9020ba8"
+    },
+    "partitions": {
+      "train": {
+        "verses": 266,
+        "eligible": 317,
+        "tokens": 3314,
+        "tags": {
+          "NOUN": 1247,
+          "VERB": 661,
+          "NUM": 157,
+          "ADP": 129,
+          "ADV": 53,
+          "ADJ": 71,
+          "PRON": 74,
+          "PROPN": 389
+        }
+      },
+      "extra": {
+        "verses": 355,
+        "eligible": 389,
+        "tokens": 5171,
+        "tags": {
+          "PRON": 133,
+          "NOUN": 1460,
+          "PROPN": 750,
+          "ADP": 203,
+          "VERB": 1260,
+          "NUM": 79,
+          "ADV": 86,
+          "ADJ": 92
+        }
+      },
+      "dev": {
+        "verses": 85,
+        "eligible": 85,
+        "tokens": 1295,
+        "tags": {
+          "VERB": 372,
+          "NOUN": 308,
+          "PROPN": 144,
+          "PRON": 39,
+          "NUM": 17,
+          "ADV": 29,
+          "ADP": 52,
+          "ADJ": 23
+        }
+      },
+      "test": {
+        "verses": 48,
+        "eligible": 48,
+        "tokens": 688,
+        "tags": {
+          "VERB": 188,
+          "NOUN": 204,
+          "PROPN": 60,
+          "ADP": 43,
+          "ADJ": 26,
+          "ADV": 4,
+          "PRON": 19,
+          "NUM": 9
+        }
+      },
+      "esther": {
+        "verses": 167,
+        "eligible": 167,
+        "tokens": 3045,
+        "tags": {
+          "VERB": 533,
+          "NOUN": 1205,
+          "PROPN": 315,
+          "PRON": 64,
+          "NUM": 99,
+          "ADP": 124,
+          "ADJ": 66,
+          "ADV": 14
+        }
+      }
+    }
+  },
+  "biblical": {
+    "test-bare": {
+      "published": {
+        "general": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 42,
+          "broken": 7,
+          "baseline_correct": 390,
+          "candidate_correct": 425,
+          "delta_points": 6.329113924050633,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            3.7735849056603774,
+            9.073376948376948
+          ]
+        }
+      },
+      "genesis": {
+        "published": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 15,
+          "broken": 10,
+          "baseline_correct": 425,
+          "candidate_correct": 430,
+          "delta_points": 0.9041591320072333,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.0969927712459955,
+            2.8680688336520075
+          ]
+        }
+      },
+      "broader": {
+        "published": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 29,
+          "broken": 5,
+          "baseline_correct": 425,
+          "candidate_correct": 449,
+          "delta_points": 4.3399638336347195,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            2.4047633159109347,
+            6.39542855320777
+          ]
+        },
+        "genesis": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 22,
+          "broken": 3,
+          "baseline_correct": 430,
+          "candidate_correct": 449,
+          "delta_points": 3.4358047016274864,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.5122160002853373,
+            5.524886499049645
+          ]
+        }
+      }
+    },
+    "test-pointed": {
+      "published": {
+        "general": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 206,
+          "broken": 27,
+          "baseline_correct": 177,
+          "candidate_correct": 356,
+          "delta_points": 32.36889692585895,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            27.326676310894847,
+            37.291733318098714
+          ]
+        }
+      },
+      "genesis": {
+        "published": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 54,
+          "broken": 19,
+          "baseline_correct": 356,
+          "candidate_correct": 391,
+          "delta_points": 6.329113924050633,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            3.040419884169884,
+            9.568480300187618
+          ]
+        }
+      },
+      "broader": {
+        "published": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 72,
+          "broken": 10,
+          "baseline_correct": 356,
+          "candidate_correct": 418,
+          "delta_points": 11.211573236889693,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            7.853228329939078,
+            14.65205091937765
+          ]
+        },
+        "genesis": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 35,
+          "broken": 8,
+          "baseline_correct": 391,
+          "candidate_correct": 418,
+          "delta_points": 4.882459312839059,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            2.7881040892193307,
+            7.2184076682316105
+          ]
+        }
+      }
+    },
+    "esther-bare": {
+      "published": {
+        "general": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 92,
+          "broken": 31,
+          "baseline_correct": 1673,
+          "candidate_correct": 1734,
+          "delta_points": 2.520661157024793,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.5096840263712865,
+            3.549576902086082
+          ]
+        }
+      },
+      "genesis": {
+        "published": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 79,
+          "broken": 31,
+          "baseline_correct": 1734,
+          "candidate_correct": 1782,
+          "delta_points": 1.9834710743801653,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.0718356259352655,
+            2.9200877052462944
+          ]
+        }
+      },
+      "broader": {
+        "published": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 79,
+          "broken": 42,
+          "baseline_correct": 1734,
+          "candidate_correct": 1771,
+          "delta_points": 1.5289256198347108,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.5252331002331003,
+            2.5514665894108735
+          ]
+        },
+        "genesis": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 38,
+          "broken": 49,
+          "baseline_correct": 1782,
+          "candidate_correct": 1771,
+          "delta_points": -0.45454545454545453,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.1426213650927999,
+            0.24252468290520643
+          ]
+        }
+      }
+    },
+    "esther-pointed": {
+      "published": {
+        "general": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 799,
+          "broken": 127,
+          "baseline_correct": 849,
+          "candidate_correct": 1521,
+          "delta_points": 27.768595041322314,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            25.383006940396807,
+            30.148285473050542
+          ]
+        }
+      },
+      "genesis": {
+        "published": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 240,
+          "broken": 80,
+          "baseline_correct": 1521,
+          "candidate_correct": 1681,
+          "delta_points": 6.6115702479338845,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            5.088123509538951,
+            8.16997430039977
+          ]
+        }
+      },
+      "broader": {
+        "published": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 267,
+          "broken": 79,
+          "baseline_correct": 1521,
+          "candidate_correct": 1709,
+          "delta_points": 7.768595041322314,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            6.362535226162243,
+            9.208333333333334
+          ]
+        },
+        "genesis": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 113,
+          "broken": 85,
+          "baseline_correct": 1681,
+          "candidate_correct": 1709,
+          "delta_points": 1.1570247933884297,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.08639682689512922,
+            2.436003303055326
+          ]
+        }
+      }
+    }
+  },
+  "modern": {
+    "iahlt-knesset": {
+      "source": {
+        "he_iahltknesset-ne-ud-test.conllu": "cf8fec44597070e54d41c5c00b5fb4eb0778d1eaee9ba7f97c06d2cfec11577d",
+        "he_iahltknesset-ne-ud-test.biose": "d68cab90e1f3ecd0b602f1badadb32689df89ba07bd0f56848cd7b84dbbfe0c0"
+      },
+      "comparisons": {
+        "published": {
+          "general": {
+            "scored_sentences": 131,
+            "tokens": 1844,
+            "fixed": 13,
+            "broken": 19,
+            "baseline_correct": 1693,
+            "candidate_correct": 1687,
+            "delta_points": -0.32537960954446854,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.9857193961716841,
+              0.3100119490755861
+            ]
+          }
+        },
+        "genesis": {
+          "published": {
+            "scored_sentences": 131,
+            "tokens": 1844,
+            "fixed": 10,
+            "broken": 15,
+            "baseline_correct": 1687,
+            "candidate_correct": 1682,
+            "delta_points": -0.27114967462039047,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.7932228782409566,
+              0.22384824630302044
+            ]
+          }
+        },
+        "broader": {
+          "published": {
+            "scored_sentences": 131,
+            "tokens": 1844,
+            "fixed": 9,
+            "broken": 12,
+            "baseline_correct": 1687,
+            "candidate_correct": 1684,
+            "delta_points": -0.16268980477223427,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.7046571926787142,
+              0.3692048076323501
+            ]
+          },
+          "genesis": {
+            "scored_sentences": 131,
+            "tokens": 1844,
+            "fixed": 12,
+            "broken": 10,
+            "baseline_correct": 1682,
+            "candidate_correct": 1684,
+            "delta_points": 0.10845986984815618,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.4101002366339975,
+              0.6400085378868728
+            ]
+          }
+        }
+      }
+    },
+    "he_htb": {
+      "source": {
+        "he_htb-ud-test.conllu": "git-blob:3d47c31db34d8bb02f31ad68c3f30d5b560a582a"
+      },
+      "comparisons": {
+        "published": {
+          "general": {
+            "scored_sentences": 491,
+            "tokens": 8494,
+            "fixed": 180,
+            "broken": 120,
+            "baseline_correct": 6921,
+            "candidate_correct": 6981,
+            "delta_points": 0.7063809748057452,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.24891645740757887,
+              1.154527058458143
+            ]
+          }
+        },
+        "genesis": {
+          "published": {
+            "scored_sentences": 491,
+            "tokens": 8494,
+            "fixed": 114,
+            "broken": 145,
+            "baseline_correct": 6981,
+            "candidate_correct": 6950,
+            "delta_points": -0.36496350364963503,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.7559446283994823,
+              0.03558856271644784
+            ]
+          }
+        },
+        "broader": {
+          "published": {
+            "scored_sentences": 491,
+            "tokens": 8494,
+            "fixed": 125,
+            "broken": 120,
+            "baseline_correct": 6981,
+            "candidate_correct": 6986,
+            "delta_points": 0.0588650812338121,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.28762366280638013,
+              0.4149412505108752
+            ]
+          },
+          "genesis": {
+            "scored_sentences": 491,
+            "tokens": 8494,
+            "fixed": 127,
+            "broken": 91,
+            "baseline_correct": 6950,
+            "candidate_correct": 6986,
+            "delta_points": 0.42382858488344716,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.07341066094047718,
+              0.7698324546348169
+            ]
+          }
+        }
+      }
+    }
+  }
+}

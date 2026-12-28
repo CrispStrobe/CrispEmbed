@@ -1,0 +1,177 @@
+{
+  "model_sha256": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+  "db_sha256": "fc9d9109ddb5430da94def715df05b563cb37ffaec508f3514668ded19438909",
+  "benchmarks": {
+    "padt": {
+      "coverage": {
+        "scored": 23537,
+        "mapped": 20043,
+        "gold_supported": 16904,
+        "baseline_errors": 1227,
+        "recoverable_errors": 569,
+        "baseline_x": 1051,
+        "baseline_x_recoverable": 139
+      },
+      "native_seconds": 8.492545301000007,
+      "rules": {
+        "x-consensus": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 28,
+          "broken": 293,
+          "baseline_correct": 22310,
+          "candidate_correct": 22045,
+          "delta_points": -1.1258869014742745,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.3405660653935323,
+            -0.9268273169960973
+          ],
+          "changed": 346,
+          "x_changed": 346
+        },
+        "x-constrained": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 123,
+          "broken": 768,
+          "baseline_correct": 22310,
+          "candidate_correct": 21665,
+          "delta_points": -2.7403662318902153,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -3.1155013548762813,
+            -2.375286995179084
+          ],
+          "changed": 934,
+          "x_changed": 934
+        },
+        "all-constrained": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 280,
+          "broken": 2519,
+          "baseline_correct": 22310,
+          "candidate_correct": 20071,
+          "delta_points": -9.512682160003399,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -10.020558862907604,
+            -9.02174259375709
+          ],
+          "changed": 2995,
+          "x_changed": 934
+        }
+      },
+      "source": {
+        "language": "ar",
+        "license": "CC-BY-NC-SA-3.0",
+        "credit": "Prague Arabic Dependency Treebank authors and the Universal Dependencies Arabic PADT contributors",
+        "repository": "UniversalDependencies/UD_Arabic-PADT",
+        "revision": "30c8a6fc7f16adee5b2986632d3786b56aef2e6c",
+        "license_file": "LICENSE.txt",
+        "splits": {
+          "test": {
+            "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+          }
+        }
+      },
+      "unmapped_morph_pos_types": {
+        "part_focus": 2,
+        "part_interrog": 33,
+        "part_restrict": 6,
+        "part_voc": 9,
+        "pron_exclam": 5
+      }
+    },
+    "ar_pud": {
+      "coverage": {
+        "scored": 20747,
+        "mapped": 17021,
+        "gold_supported": 14200,
+        "baseline_errors": 4317,
+        "recoverable_errors": 2329,
+        "baseline_x": 1437,
+        "baseline_x_recoverable": 1111
+      },
+      "native_seconds": 6.666267411999968,
+      "rules": {
+        "x-consensus": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 548,
+          "broken": 0,
+          "baseline_correct": 16430,
+          "candidate_correct": 16978,
+          "delta_points": 2.6413457367330215,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            2.390745415445355,
+            2.8968277902080315
+          ],
+          "changed": 578,
+          "x_changed": 578
+        },
+        "x-constrained": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 712,
+          "broken": 0,
+          "baseline_correct": 16430,
+          "candidate_correct": 17142,
+          "delta_points": 3.4318214681640717,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            3.143108644735401,
+            3.7205138806277835
+          ],
+          "changed": 1112,
+          "x_changed": 1112
+        },
+        "all-constrained": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 1067,
+          "broken": 1284,
+          "baseline_correct": 16430,
+          "candidate_correct": 16213,
+          "delta_points": -1.0459343519544995,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.5409253522860595,
+            -0.5577578772243156
+          ],
+          "changed": 3150,
+          "x_changed": 1112
+        }
+      },
+      "source": {
+        "language": "ar",
+        "license": "CC-BY-SA-3.0",
+        "credit": "Uszkoreit, Hans; Macketanz, Vivien; Burchardt, Aljoscha; Harris, Kim; Marheinecke, Katrin; Petrov, Slav; Kayadelen, Tolga; Attia, Mohammed; Elkahky, Ali; Yu, Zhuoran; Pitler, Emily; Lertpradit, Saran; Ateyah, Luma; Popel, Martin; Zeman, Daniel; Habash, Nizar; Taji, Dima",
+        "repository": "UniversalDependencies/UD_Arabic-PUD",
+        "revision": "c606299bc9eb8baa6c61c8dd3efc9a0fbf73aa87",
+        "license_file": "LICENSE.txt",
+        "splits": {
+          "test": {
+            "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+          }
+        }
+      },
+      "unmapped_morph_pos_types": {
+        "part_connect": 1,
+        "part_focus": 2,
+        "part_interrog": 24,
+        "part_restrict": 3,
+        "part_voc": 7,
+        "pron_exclam": 3
+      }
+    }
+  }
+}

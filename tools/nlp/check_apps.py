@@ -33,6 +33,10 @@ def main():
         "--tafsir", action="store_true",
         help="Also check the optional Qurʾanic Arabic checkpoint in both apps.",
     )
+    parser.add_argument(
+        "--tafsir-encoder", action="store_true",
+        help="Also check the contextual Qurʾanic Arabic encoder in both apps.",
+    )
     args = parser.parse_args()
     if not __debug__:
         parser.error("checks require Python assertions")
@@ -58,6 +62,8 @@ def main():
             samples["he-biblical"] = "וַיְהִי דְבַר יְהוָה אֶל יוֹנָה. וַיָּקָם יוֹנָה."
         if args.tafsir:
             samples["ar-tafsir"] = "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ. هل قرأ الكتاب؟"
+        if args.tafsir_encoder:
+            samples["ar-tafsir-encoder"] = "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ. هل قرأ الكتاب؟"
         for lang, text in samples.items():
             native_lang = lang.split("-")[0]
             variant = (
@@ -77,7 +83,9 @@ def main():
                 variant = "biblical"
             if lang == "ar-tafsir":
                 variant = "tafsir"
-            precision = "mixed" if variant == "tafsir" else "q8_0"
+            if lang == "ar-tafsir-encoder":
+                variant = "tafsir-encoder"
+            precision = "mixed" if variant in ("tafsir", "tafsir-encoder") else "q8_0"
             model = args.models / f"{native_lang}_v3_{variant or 'md'}-{precision}.gguf"
             suffix = f"-{variant}" if variant else ""
             model_id = f"nlp-{native_lang}-v3{suffix}"

@@ -1,0 +1,626 @@
+{
+  "fits": {
+    "head": {
+      "seed": 281229,
+      "steps": 384,
+      "head_rate": 0.001,
+      "encoder_rate": 0.0002,
+      "temperature": 2.0,
+      "stem_weight": 0.5,
+      "batch": 16,
+      "device": "cpu",
+      "threads": 4,
+      "torch_version": "2.11.0+cpu",
+      "aligned_sha256": "20a911c689d2b7379a087a22d34c37ac9fead988bd51858f124c83a1d3d0e9be",
+      "replay_sha256": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+      "splitter_sha256": "3e3a249ce9323651d58654207eeb34bac1016a3ef7a0d1e4cd0293b5095690f1",
+      "parent_sha256": "99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05",
+      "replay_batches": 500,
+      "stem_batches": 366,
+      "fit_verses": 2919,
+      "removed_tafsir": 895,
+      "split_verses": {
+        "fit": 3817,
+        "dev": 1309,
+        "test": 1110
+      },
+      "arm": "head",
+      "trainable": 5397,
+      "checkpoint_sha256": "e63b56cb219a5f9dd0994aad444ed5c40db01f64f959d93ac8ef801b681d7696",
+      "history": [
+        {
+          "step": 0,
+          "development": {
+            "modern": {
+              "correct": 22677,
+              "tokens": 27979
+            },
+            "pointed": {
+              "correct": 6849,
+              "tokens": 9084
+            },
+            "without-vowels": {
+              "correct": 7462,
+              "tokens": 9084
+            }
+          }
+        },
+        {
+          "step": 128,
+          "development": {
+            "modern": {
+              "correct": 22321,
+              "tokens": 27979
+            },
+            "pointed": {
+              "correct": 7075,
+              "tokens": 9084
+            },
+            "without-vowels": {
+              "correct": 7620,
+              "tokens": 9084
+            }
+          }
+        },
+        {
+          "step": 256,
+          "development": {
+            "modern": {
+              "correct": 22417,
+              "tokens": 27979
+            },
+            "pointed": {
+              "correct": 7042,
+              "tokens": 9084
+            },
+            "without-vowels": {
+              "correct": 7556,
+              "tokens": 9084
+            }
+          }
+        },
+        {
+          "step": 384,
+          "development": {
+            "modern": {
+              "correct": 22689,
+              "tokens": 27979
+            },
+            "pointed": {
+              "correct": 6906,
+              "tokens": 9084
+            },
+            "without-vowels": {
+              "correct": 7519,
+              "tokens": 9084
+            }
+          }
+        }
+      ],
+      "quantized": {
+        "min_cos": 0.9999999991534418,
+        "max_abs": 0.008857705761712964,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16,
+        "sha256": "650ad85d3256af157d195c36998869f539a86fe2442f9c3a95340ddab953c432",
+        "bytes": 13985472
+      }
+    },
+    "encoder": {
+      "seed": 281229,
+      "steps": 384,
+      "head_rate": 0.001,
+      "encoder_rate": 0.0002,
+      "temperature": 2.0,
+      "stem_weight": 0.5,
+      "batch": 16,
+      "device": "cpu",
+      "threads": 4,
+      "torch_version": "2.11.0+cpu",
+      "aligned_sha256": "20a911c689d2b7379a087a22d34c37ac9fead988bd51858f124c83a1d3d0e9be",
+      "replay_sha256": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+      "splitter_sha256": "3e3a249ce9323651d58654207eeb34bac1016a3ef7a0d1e4cd0293b5095690f1",
+      "parent_sha256": "99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05",
+      "replay_batches": 500,
+      "stem_batches": 366,
+      "fit_verses": 2919,
+      "removed_tafsir": 895,
+      "split_verses": {
+        "fit": 3817,
+        "dev": 1309,
+        "test": 1110
+      },
+      "arm": "encoder",
+      "trainable": 1097781,
+      "checkpoint_sha256": "698f57fab9e68b05eef6cd09604d01357f31e43d384534579f011aeacb81c2c5",
+      "history": [
+        {
+          "step": 0,
+          "development": {
+            "modern": {
+              "correct": 22677,
+              "tokens": 27979
+            },
+            "pointed": {
+              "correct": 6849,
+              "tokens": 9084
+            },
+            "without-vowels": {
+              "correct": 7462,
+              "tokens": 9084
+            }
+          }
+        },
+        {
+          "step": 128,
+          "development": {
+            "modern": {
+              "correct": 22204,
+              "tokens": 27979
+            },
+            "pointed": {
+              "correct": 7727,
+              "tokens": 9084
+            },
+            "without-vowels": {
+              "correct": 7819,
+              "tokens": 9084
+            }
+          }
+        },
+        {
+          "step": 256,
+          "development": {
+            "modern": {
+              "correct": 22341,
+              "tokens": 27979
+            },
+            "pointed": {
+              "correct": 8008,
+              "tokens": 9084
+            },
+            "without-vowels": {
+              "correct": 7847,
+              "tokens": 9084
+            }
+          }
+        },
+        {
+          "step": 384,
+          "development": {
+            "modern": {
+              "correct": 23087,
+              "tokens": 27979
+            },
+            "pointed": {
+              "correct": 7993,
+              "tokens": 9084
+            },
+            "without-vowels": {
+              "correct": 7930,
+              "tokens": 9084
+            }
+          }
+        }
+      ],
+      "quantized": {
+        "min_cos": 0.9999999670728739,
+        "max_abs": 0.10404968037109086,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16,
+        "sha256": "010637b8a80e220b2e58e427f35151a11e508a1f88e29eb4c6bb1ae18d28c16d",
+        "bytes": 13985472
+      }
+    }
+  },
+  "selected_on_development": "encoder",
+  "syntax_sha256": "2c3120d4705c7c14da49a0f12c770f2af0c570670dd2e85ac68cee3e7c70a443",
+  "held_out": {
+    "pointed": {
+      "head": {
+        "general": {
+          "tokens": 8560,
+          "fixed": 4955,
+          "broken": 58,
+          "baseline_correct": 1738,
+          "candidate_correct": 6635,
+          "delta_points": 57.20794392523364,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            55.55896932686814,
+            59.64252651737121
+          ]
+        },
+        "published": {
+          "tokens": 8560,
+          "fixed": 138,
+          "broken": 103,
+          "baseline_correct": 6600,
+          "candidate_correct": 6635,
+          "delta_points": 0.4088785046728972,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            -0.31861354534387437,
+            1.6479032772205133
+          ]
+        }
+      },
+      "encoder": {
+        "general": {
+          "tokens": 8560,
+          "fixed": 5860,
+          "broken": 62,
+          "baseline_correct": 1738,
+          "candidate_correct": 7536,
+          "delta_points": 67.73364485981308,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            65.82538223408541,
+            70.16117238167375
+          ]
+        },
+        "published": {
+          "tokens": 8560,
+          "fixed": 1126,
+          "broken": 190,
+          "baseline_correct": 6600,
+          "candidate_correct": 7536,
+          "delta_points": 10.934579439252337,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            9.871268725079501,
+            12.100544794415597
+          ]
+        },
+        "head": {
+          "tokens": 8560,
+          "fixed": 1082,
+          "broken": 181,
+          "baseline_correct": 6635,
+          "candidate_correct": 7536,
+          "delta_points": 10.52570093457944,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            9.1741259721846,
+            11.88516886673953
+          ]
+        }
+      }
+    },
+    "without-vowels": {
+      "head": {
+        "general": {
+          "tokens": 8560,
+          "fixed": 1606,
+          "broken": 37,
+          "baseline_correct": 5581,
+          "candidate_correct": 7150,
+          "delta_points": 18.32943925233645,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            16.281197099057195,
+            22.0018917460683
+          ]
+        },
+        "published": {
+          "tokens": 8560,
+          "fixed": 149,
+          "broken": 40,
+          "baseline_correct": 7041,
+          "candidate_correct": 7150,
+          "delta_points": 1.2733644859813085,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            0.7585738270857596,
+            2.2527838878511752
+          ]
+        }
+      },
+      "encoder": {
+        "general": {
+          "tokens": 8560,
+          "fixed": 2015,
+          "broken": 38,
+          "baseline_correct": 5581,
+          "candidate_correct": 7558,
+          "delta_points": 23.095794392523363,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            21.109975250372546,
+            26.431795821672292
+          ]
+        },
+        "published": {
+          "tokens": 8560,
+          "fixed": 580,
+          "broken": 63,
+          "baseline_correct": 7041,
+          "candidate_correct": 7558,
+          "delta_points": 6.039719626168225,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            5.378114851442289,
+            6.807835398884843
+          ]
+        },
+        "head": {
+          "tokens": 8560,
+          "fixed": 474,
+          "broken": 66,
+          "baseline_correct": 7150,
+          "candidate_correct": 7558,
+          "delta_points": 4.766355140186916,
+          "seed": 261226,
+          "draws": 10000,
+          "scored_surahs": 22,
+          "surah_percentile_95": [
+            4.220645377650171,
+            5.155916085092095
+          ]
+        }
+      }
+    }
+  },
+  "treebanks": {
+    "padt": {
+      "head": {
+        "general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 73,
+          "broken": 117,
+          "baseline_correct": 22310,
+          "candidate_correct": 22266,
+          "delta_points": -0.1869397119428984,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.31228568902433473,
+            -0.06386750055228758
+          ]
+        },
+        "published": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 39,
+          "broken": 32,
+          "baseline_correct": 22259,
+          "candidate_correct": 22266,
+          "delta_points": 0.029740408718188383,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.042205267650232046,
+            0.1012332300766625
+          ]
+        }
+      },
+      "encoder": {
+        "general": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 65,
+          "broken": 103,
+          "baseline_correct": 22310,
+          "candidate_correct": 22272,
+          "delta_points": -0.16144793304159408,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.2719845477051651,
+            -0.05021377701533928
+          ]
+        },
+        "published": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 67,
+          "broken": 54,
+          "baseline_correct": 22259,
+          "candidate_correct": 22272,
+          "delta_points": 0.055232187619492716,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.03564801501544111,
+            0.14804315098452342
+          ]
+        },
+        "head": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 62,
+          "broken": 56,
+          "baseline_correct": 22266,
+          "candidate_correct": 22272,
+          "delta_points": 0.02549177890130433,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.06814926826934685,
+            0.11874550203356507
+          ]
+        }
+      }
+    },
+    "ar_pud": {
+      "head": {
+        "general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 82,
+          "broken": 137,
+          "baseline_correct": 16430,
+          "candidate_correct": 16375,
+          "delta_points": -0.2650985684677303,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.4293476132207474,
+            -0.10756803531052882
+          ]
+        },
+        "published": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 51,
+          "broken": 64,
+          "baseline_correct": 16388,
+          "candidate_correct": 16375,
+          "delta_points": -0.06265966163782716,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.1727072251812105,
+            0.04427365040640825
+          ]
+        }
+      },
+      "encoder": {
+        "general": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 75,
+          "broken": 183,
+          "baseline_correct": 16430,
+          "candidate_correct": 16322,
+          "delta_points": -0.5205571889911794,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.6853595802341218,
+            -0.36388175806997797
+          ]
+        },
+        "published": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 49,
+          "broken": 115,
+          "baseline_correct": 16388,
+          "candidate_correct": 16322,
+          "delta_points": -0.31811828216127636,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.44702377864952636,
+            -0.193591008583624
+          ]
+        },
+        "head": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 56,
+          "broken": 109,
+          "baseline_correct": 16375,
+          "candidate_correct": 16322,
+          "delta_points": -0.2554586205234492,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.378243911392785,
+            -0.1366989046747139
+          ]
+        }
+      }
+    }
+  },
+  "raw": {
+    "padt": {
+      "general": {
+        "precision": 0.9473304166843648,
+        "recall": 0.9475719080596507,
+        "f1": 0.9474511469838572,
+        "correct": 22303,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "published": {
+        "precision": 0.9452066431635731,
+        "recall": 0.9454475931512087,
+        "f1": 0.9453271028037383,
+        "correct": 22253,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      },
+      "encoder": {
+        "precision": 0.9456738733381472,
+        "recall": 0.945914942431066,
+        "f1": 0.9457943925233645,
+        "correct": 22264,
+        "predicted": 23543,
+        "gold": 23537,
+        "masked_predictions": 664,
+        "sentence_coverage": 1.0,
+        "token_coverage": 0.9725631172265609,
+        "skipped_sentences": 0
+      }
+    },
+    "ar_pud": {
+      "general": {
+        "precision": 0.6654044561519042,
+        "recall": 0.5844218441220418,
+        "f1": 0.6222895121763453,
+        "correct": 12125,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "published": {
+        "precision": 0.6674349687191308,
+        "recall": 0.5862052344917338,
+        "f1": 0.6241884574918525,
+        "correct": 12162,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      },
+      "encoder": {
+        "precision": 0.6653495774338711,
+        "recall": 0.5843736443823203,
+        "f1": 0.6222381893299802,
+        "correct": 12124,
+        "predicted": 18222,
+        "gold": 20747,
+        "masked_predictions": 0,
+        "sentence_coverage": 1.0,
+        "token_coverage": 1.0,
+        "skipped_sentences": 0
+      }
+    }
+  }
+}

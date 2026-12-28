@@ -1,3 +1,15 @@
+## Biblical Hebrew on Jonah and Esther
+
+The [broader-book comparison](docs/validation/nlp/hebrew-broader-books/README.md) raises coarse pointed agreement on Jonah from 64.38% to 75.59% in both seeds. On Esther it rises from 62.85% to 70.62% and 69.50%. Both Modern Hebrew controls retain similar scores to the published Biblical checkpoint.
+
+## Arabic POS candidate constraints
+
+On supplied words, [the X-constrained rule](docs/validation/nlp/arabic-morph-pos/README.md) raises PUD accuracy from 79.19% to 82.62% and lowers PADT accuracy from 94.79% to 92.05%. The unconstrained release retains stronger cross-panel behavior.
+
+## Qurʾanic Arabic contextual encoder
+
+On 8,560 pointed targets in 22 reserved surahs, [contextual adaptation](docs/validation/nlp/tafsir-encoder/README.md) scored 87.79% and 88.04% coarse agreement across two seeds. The published classifier adaptation scored 77.10%. The first-seed encoder scored 94.63% on PADT and 78.90% on PUD with supplied tokens.
+
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
 On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.

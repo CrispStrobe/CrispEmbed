@@ -124,15 +124,21 @@ def greek_weighted():
     yield "grc", "nlp-grc-v3-weighted", filename, digest
 
 
-def hebrew_biblical():
-    root = REPORT.parent / "hebrew-biblical"
-    report = json.loads((root / "hebrew-biblical.json").read_text())
-    panel = report["training"]["biblical"]["precision"]["q8"]
+def hebrew_biblical(broader=False):
+    if broader:
+        root = REPORT.parent / "hebrew-broader-books"
+        report = json.loads((root / "first.json").read_text())
+        panel = report["training"]["broader"]["selected_precision"]
+    else:
+        root = REPORT.parent / "hebrew-biblical"
+        report = json.loads((root / "hebrew-biblical.json").read_text())
+        panel = report["training"]["biblical"]["precision"]["q8"]
+    suffix = "biblical-broader" if broader else "biblical"
     digest, filename = (root / "SHA256SUMS").read_text().split()
-    if (filename != "he_v3_biblical-q8_0.gguf" or digest != panel["sha256"]
+    if (filename != f"he_v3_{suffix}-q8_0.gguf" or digest != panel["sha256"]
             or panel["exact_tokens"] != panel["total_tokens"]):
         raise ValueError(f"{filename} differs from the verified Biblical Hebrew checkpoint")
-    yield "he", "nlp-he-v3-biblical", filename, digest
+    yield "he", f"nlp-he-v3-{suffix}", filename, digest
 
 
 def arabic_tafsir():
@@ -147,6 +153,18 @@ def arabic_tafsir():
             or panel["exact_tokens"] != panel["total_tokens"]):
         raise ValueError(f"{filename} differs from the verified Tafsir Arabic checkpoint")
     yield "ar", "nlp-ar-v3-tafsir", filename, digest
+
+
+def arabic_tafsir_encoder():
+    root = REPORT.parent / "tafsir-encoder"
+    report = json.loads((root / "first.json").read_text())
+    panel = report["fits"]["encoder"]["quantized"]
+    filename = "ar_v3_tafsir-encoder-mixed.gguf"
+    digest, checked_name = (root / "SHA256SUMS").read_text().split()
+    if (filename != checked_name or digest != panel["sha256"]
+            or panel["exact_tokens"] != panel["total_tokens"]):
+        raise ValueError(f"{filename} differs from the verified Tafsir encoder checkpoint")
+    yield "ar", "nlp-ar-v3-tafsir-encoder", filename, digest
 
 
 def check_arabic_names(binary, model):
@@ -175,7 +193,9 @@ def main():
     family.add_argument("--latin-editions", action="store_true")
     family.add_argument("--greek-weighted", action="store_true")
     family.add_argument("--hebrew-biblical", action="store_true")
+    family.add_argument("--hebrew-biblical-broader", action="store_true")
     family.add_argument("--arabic-tafsir", action="store_true")
+    family.add_argument("--arabic-tafsir-encoder", action="store_true")
     family.add_argument("--continued", action="store_true")
     family.add_argument("--distilled", action="store_true")
     parser.add_argument(
@@ -189,11 +209,17 @@ def main():
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
         selection = weights()
-        if args.arabic_tafsir:
-            selection = arabic_tafsir()
+        if args.arabic_tafsir or args.arabic_tafsir_encoder:
+            if args.arabic_tafsir_encoder:
+                selection, key = arabic_tafsir_encoder(), "ar-tafsir-encoder"
+            else:
+                selection, key = arabic_tafsir(), "ar-tafsir"
             catalogue = ROOT / "examples/wasm-nlp/variants.json"
-            variant_url = json.loads(catalogue.read_text())["ar-tafsir"]["url"]
+            variant_url = json.loads(catalogue.read_text())[key]["url"]
             url = variant_url.rsplit("/", 1)[0] + "/"
+        elif args.hebrew_biblical_broader:
+            selection = hebrew_biblical(broader=True)
+            url = URL.replace(REVISION, "a650cade6273683fc816c88e1c17a358e48e4afc") + "hebrew-biblical-broader/"
         elif args.hebrew_biblical:
             selection = hebrew_biblical()
             url = URL.replace(REVISION, "a63f88828904e1e6f10325caf844c6f6d5e92772") + "hebrew-biblical/"
@@ -233,7 +259,8 @@ def main():
             model.write_bytes(data)
             text = (
                 "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ. هل قرأ الكتاب؟"
-                if alias == "nlp-ar-v3-tafsir" else SAMPLES[lang]
+                if alias in ("nlp-ar-v3-tafsir", "nlp-ar-v3-tafsir-encoder")
+                else SAMPLES[lang]
             )
             doc = json.loads(
                 sp.check_output(
