@@ -885,6 +885,8 @@ add_executable(test-scan-cleanup tests/test_scan_cleanup.cpp)
 target_link_libraries(test-scan-cleanup PRIVATE crispembed)
 add_executable(test-page-xml tests/test_page_xml.cpp)
 target_link_libraries(test-page-xml PRIVATE crispembed)
+add_executable(test-pil-lanczos tests/test_pil_lanczos.cpp)
+target_include_directories(test-pil-lanczos PRIVATE src)
 
 add_executable(test-ocr-orchestrator tests/test_ocr_orchestrator.cpp)
 target_link_libraries(test-ocr-orchestrator PRIVATE crispembed)

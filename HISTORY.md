@@ -1,3 +1,13 @@
+## Fine-tuned Kraken models — 28 December 2026
+
+A model trained with Kraken on 245 corrected newspaper lines reads another column with
+1.30 % character errors instead of 4.67 %. All of the gain is the transcription's rules,
+such as `ſ`; without them it is slightly worse than before. It [gives the same text](tests/results/htr/kraken-fine-tuning/README.md)
+on all 116 lines in Kraken and in CrispEmbed. The [guide](docs/kraken-fine-tuning.md) has
+the commands. To get there, lines are now scaled exactly as Kraken does it, with Pillow's
+Lanczos filter; before, 6 to 16 of 116 lines differed. `CRISPEMBED_PPOCRV6_KRAKEN_LANCZOS=0`
+brings the bilinear scaling back.
+
 ## Old printed books with Eynollah's models — 28 December 2026
 
 The text line and line OCR models of Eynollah, the segmentation and reading program of

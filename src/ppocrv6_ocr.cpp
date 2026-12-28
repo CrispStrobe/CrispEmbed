@@ -9,6 +9,7 @@
 #include "core/gpu_backend_pref.h"
 #include "crispembed_diff.h"
 #include "core/env_gate.h"
+#include "core/pil_lanczos_u8.h"
 #include "core/ctc_probability.h"
 
 #include <algorithm>
@@ -1424,6 +1425,12 @@ static int resize_normalize_kraken(const ppocrv6_ocr_context * ctx, const uint8_
     const int rw = std::max(1, (int)((int64_t)w * H / std::max(1, h)));
     const int seq_len = rw + 2 * pad_x;
     const int W = std::max(8, seq_len + std::max(0, ctx->right_context));
+    // Kraken scales with Pillow's Lanczos filter. Bilinear, the former way, reads some lines otherwise.
+    std::vector<uint8_t> scaled;
+    if ((w != rw || h != H) && !core_env::explicitly_off("CRISPEMBED_PPOCRV6_KRAKEN_LANCZOS")) {
+        scaled = core_pil::pil_resize_lanczos_u8(px, w, h, ch, rw, H);
+        px = scaled.data(), w = rw, h = H;
+    }
     std::vector<float> resized((size_t)3 * H * rw, 0.0f);
     float max_val = pad_x > 0 ? 1.0f : 0.0f;
     if (w == rw && h == H) {
