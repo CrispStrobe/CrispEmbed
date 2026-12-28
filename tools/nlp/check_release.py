@@ -149,6 +149,18 @@ def arabic_tafsir():
     yield "ar", "nlp-ar-v3-tafsir", filename, digest
 
 
+def arabic_tafsir_encoder():
+    root = REPORT.parent / "tafsir-encoder"
+    report = json.loads((root / "first.json").read_text())
+    panel = report["fits"]["encoder"]["quantized"]
+    filename = "ar_v3_tafsir-encoder-mixed.gguf"
+    digest, checked_name = (root / "SHA256SUMS").read_text().split()
+    if (filename != checked_name or digest != panel["sha256"]
+            or panel["exact_tokens"] != panel["total_tokens"]):
+        raise ValueError(f"{filename} differs from the verified Tafsir encoder checkpoint")
+    yield "ar", "nlp-ar-v3-tafsir-encoder", filename, digest
+
+
 def check_arabic_names(binary, model):
     text = "سافر محمد من دمشق إلى بغداد."
     command = [binary, "--language", "ar", "--model", model, text]
@@ -176,6 +188,7 @@ def main():
     family.add_argument("--greek-weighted", action="store_true")
     family.add_argument("--hebrew-biblical", action="store_true")
     family.add_argument("--arabic-tafsir", action="store_true")
+    family.add_argument("--arabic-tafsir-encoder", action="store_true")
     family.add_argument("--continued", action="store_true")
     family.add_argument("--distilled", action="store_true")
     parser.add_argument(
@@ -189,10 +202,13 @@ def main():
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
         selection = weights()
-        if args.arabic_tafsir:
-            selection = arabic_tafsir()
+        if args.arabic_tafsir or args.arabic_tafsir_encoder:
+            if args.arabic_tafsir_encoder:
+                selection, key = arabic_tafsir_encoder(), "ar-tafsir-encoder"
+            else:
+                selection, key = arabic_tafsir(), "ar-tafsir"
             catalogue = ROOT / "examples/wasm-nlp/variants.json"
-            variant_url = json.loads(catalogue.read_text())["ar-tafsir"]["url"]
+            variant_url = json.loads(catalogue.read_text())[key]["url"]
             url = variant_url.rsplit("/", 1)[0] + "/"
         elif args.hebrew_biblical:
             selection = hebrew_biblical()
@@ -233,7 +249,8 @@ def main():
             model.write_bytes(data)
             text = (
                 "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ. هل قرأ الكتاب؟"
-                if alias == "nlp-ar-v3-tafsir" else SAMPLES[lang]
+                if alias in ("nlp-ar-v3-tafsir", "nlp-ar-v3-tafsir-encoder")
+                else SAMPLES[lang]
             )
             doc = json.loads(
                 sp.check_output(

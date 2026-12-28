@@ -321,6 +321,11 @@ static const ModelEntry k_registry[] = {
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/f6149b46a98e797c736fdaca165c133b1f2ba4a2/"
       "arabic-tafsir/ar_v3_tafsir-mixed.gguf",
       "CrispNLP v3 Quranic Arabic POS (mixed)", "14.0 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
+    { "nlp-ar-v3-tafsir-encoder", "ar_v3_tafsir-encoder-mixed.gguf",
+      "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/"
+      "arabic-tafsir-encoder/ar_v3_tafsir-encoder-mixed.gguf",
+      "CrispNLP v3 contextual Quranic Arabic POS (mixed)", "14.0 MB", "mit",
+      "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-fa-v3", "fa_v3_md-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
       "fa_v3_md-q8_0.gguf",

@@ -1,3 +1,7 @@
+## Matched Qurʾanic Arabic encoder comparison
+
+The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) compares classifier, character and contextual adaptation with matched batches and a replicated contextual gain. Its mixed GGUF retains the POS linear matrices and arc projection in F16.
+
 ## Fine-tuned Kraken models — 28 December 2026
 
 A model trained with Kraken on 245 corrected newspaper lines reads another column with

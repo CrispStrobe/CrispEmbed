@@ -1,3 +1,7 @@
+## Qurʾanic Arabic contextual encoder
+
+On 8,560 pointed targets in 22 reserved surahs, [contextual adaptation](docs/validation/nlp/tafsir-encoder/README.md) scored 87.79% and 88.04% coarse agreement across two seeds. The published classifier adaptation scored 77.10%. The first-seed encoder scored 94.63% on PADT and 78.90% on PUD with supplied tokens.
+
 ## Eynollah models for old print — 28 December 2026
 
 F16 on a four-core x86 machine: the text line model takes 0.93 s per tile with four threads and 2.4 s with one, against 0.95 s and 3.2 s for the original in ONNX Runtime. Line OCR takes 0.23 s and 0.54 s per line. See the [measurements](tests/results/htr/eynollah/README.md).
