@@ -1,3 +1,7 @@
+## Biblical Hebrew on Jonah and Esther
+
+The [broader-book comparison](docs/validation/nlp/hebrew-broader-books/README.md) raises coarse pointed agreement on Jonah from 64.38% to 75.59% in both seeds. On Esther it rises from 62.85% to 70.62% and 69.50%. Both Modern Hebrew controls retain similar scores to the published Biblical checkpoint.
+
 ## Arabic POS candidate constraints
 
 On supplied words, [the X-constrained rule](docs/validation/nlp/arabic-morph-pos/README.md) raises PUD accuracy from 79.19% to 82.62% and lowers PADT accuracy from 94.79% to 92.05%. The unconstrained release retains stronger cross-panel behavior.

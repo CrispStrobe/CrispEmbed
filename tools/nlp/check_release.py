@@ -124,15 +124,21 @@ def greek_weighted():
     yield "grc", "nlp-grc-v3-weighted", filename, digest
 
 
-def hebrew_biblical():
-    root = REPORT.parent / "hebrew-biblical"
-    report = json.loads((root / "hebrew-biblical.json").read_text())
-    panel = report["training"]["biblical"]["precision"]["q8"]
+def hebrew_biblical(broader=False):
+    if broader:
+        root = REPORT.parent / "hebrew-broader-books"
+        report = json.loads((root / "first.json").read_text())
+        panel = report["training"]["broader"]["selected_precision"]
+    else:
+        root = REPORT.parent / "hebrew-biblical"
+        report = json.loads((root / "hebrew-biblical.json").read_text())
+        panel = report["training"]["biblical"]["precision"]["q8"]
+    suffix = "biblical-broader" if broader else "biblical"
     digest, filename = (root / "SHA256SUMS").read_text().split()
-    if (filename != "he_v3_biblical-q8_0.gguf" or digest != panel["sha256"]
+    if (filename != f"he_v3_{suffix}-q8_0.gguf" or digest != panel["sha256"]
             or panel["exact_tokens"] != panel["total_tokens"]):
         raise ValueError(f"{filename} differs from the verified Biblical Hebrew checkpoint")
-    yield "he", "nlp-he-v3-biblical", filename, digest
+    yield "he", f"nlp-he-v3-{suffix}", filename, digest
 
 
 def arabic_tafsir():
@@ -187,6 +193,7 @@ def main():
     family.add_argument("--latin-editions", action="store_true")
     family.add_argument("--greek-weighted", action="store_true")
     family.add_argument("--hebrew-biblical", action="store_true")
+    family.add_argument("--hebrew-biblical-broader", action="store_true")
     family.add_argument("--arabic-tafsir", action="store_true")
     family.add_argument("--arabic-tafsir-encoder", action="store_true")
     family.add_argument("--continued", action="store_true")
@@ -210,6 +217,9 @@ def main():
             catalogue = ROOT / "examples/wasm-nlp/variants.json"
             variant_url = json.loads(catalogue.read_text())[key]["url"]
             url = variant_url.rsplit("/", 1)[0] + "/"
+        elif args.hebrew_biblical_broader:
+            selection = hebrew_biblical(broader=True)
+            url = URL.replace(REVISION, "a650cade6273683fc816c88e1c17a358e48e4afc") + "hebrew-biblical-broader/"
         elif args.hebrew_biblical:
             selection = hebrew_biblical()
             url = URL.replace(REVISION, "a63f88828904e1e6f10325caf844c6f6d5e92772") + "hebrew-biblical/"

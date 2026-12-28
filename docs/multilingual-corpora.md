@@ -18,6 +18,8 @@ The [contextual Qurʾanic Arabic encoder](validation/nlp/tafsir-encoder/README.m
 
 The [optional Biblical Hebrew checkpoint](validation/nlp/hebrew-biblical/README.md) uses the alias `nlp-he-v3-biblical`. Pointed Jonah stem-tag agreement rose from 32.01% to 64.38% in the first seed and reached 64.20% in the second. Modern Hebrew retains its existing default.
 
+The [broader-book Biblical Hebrew checkpoint](validation/nlp/hebrew-broader-books/README.md) uses `nlp-he-v3-biblical-broader`. It reaches 75.59% coarse agreement on pointed Jonah and 70.62% on pointed Esther. The comparison uses supplied words. The standard Hebrew selection uses the general checkpoint.
+
 ## Try the released tools
 
 The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.

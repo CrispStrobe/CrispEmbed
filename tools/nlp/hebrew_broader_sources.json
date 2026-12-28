@@ -1,0 +1,238 @@
+{
+  "revision": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+  "repository": "Clear-Bible/macula-hebrew",
+  "credit": "MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/. Biblica, Inc. and the Open Scriptures Hebrew Bible contributors.",
+  "license": "CC BY 4.0",
+  "files": {
+    "01-Gen-001-lowfat.xml": {
+      "git_blob": "08829ff09c7c6b06f2ae01bc980fc182c1d1a4b8",
+      "size": 640186,
+      "part": "train"
+    },
+    "01-Gen-002-lowfat.xml": {
+      "git_blob": "84b6d1af7732acd572ac823a2acd325707e67709",
+      "size": 460289,
+      "part": "train"
+    },
+    "01-Gen-003-lowfat.xml": {
+      "git_blob": "dbdb0402725660bca68251c6c6f92ad49f7df71a",
+      "size": 490042,
+      "part": "train"
+    },
+    "01-Gen-004-lowfat.xml": {
+      "git_blob": "75f2148528380f204b2209b30378fb0fe4745c90",
+      "size": 429369,
+      "part": "train"
+    },
+    "01-Gen-005-lowfat.xml": {
+      "git_blob": "7a3e65bdf2e3c0dc2a144b74c9141e3ce52414a1",
+      "size": 430648,
+      "part": "train"
+    },
+    "01-Gen-006-lowfat.xml": {
+      "git_blob": "387b7ad52d5a2e9d5fd87787ff3c2c3ae14d690a",
+      "size": 423934,
+      "part": "train"
+    },
+    "01-Gen-007-lowfat.xml": {
+      "git_blob": "d73339cd6794e37c6b10a0cda48a852258fcc27b",
+      "size": 475522,
+      "part": "train"
+    },
+    "01-Gen-008-lowfat.xml": {
+      "git_blob": "7e2e012e0aa153e7279fd4261c1089abeee7121c",
+      "size": 445282,
+      "part": "train"
+    },
+    "01-Gen-009-lowfat.xml": {
+      "git_blob": "11ce8e3ff0aada32791a308ccbdc3c2e0ab83204",
+      "size": 503312,
+      "part": "train"
+    },
+    "01-Gen-010-lowfat.xml": {
+      "git_blob": "c07fb103a10cb6ebb549cdb5b7d1cf8756b33e87",
+      "size": 362750,
+      "part": "train"
+    },
+    "01-Gen-011-lowfat.xml": {
+      "git_blob": "277a8bca3180a27a6707fafc76e29e845fc3a825",
+      "size": 469212,
+      "part": "train"
+    },
+    "01-Gen-012-lowfat.xml": {
+      "git_blob": "ebd08c48cf61d2e40a26c5d7b3d7c8532f2f73e1",
+      "size": 366205,
+      "part": "train"
+    },
+    "08-Rut-001-lowfat.xml": {
+      "git_blob": "f219e0f408b949a51519ec901e4d1da5f669185a",
+      "size": 427755,
+      "part": "dev"
+    },
+    "08-Rut-002-lowfat.xml": {
+      "git_blob": "b94e5eb7e75610a0b3544c382185b78f978029cf",
+      "size": 533985,
+      "part": "dev"
+    },
+    "08-Rut-003-lowfat.xml": {
+      "git_blob": "c6d4208cf3bac87924b66e1686ae4d474ca84e44",
+      "size": 341079,
+      "part": "dev"
+    },
+    "08-Rut-004-lowfat.xml": {
+      "git_blob": "f6824a39298a876e4c0c78decd38712962660f28",
+      "size": 444401,
+      "part": "dev"
+    },
+    "32-Jon-001-lowfat.xml": {
+      "git_blob": "bc7c482316f06063919075991432abcbe1b1ab5b",
+      "size": 342588,
+      "part": "test"
+    },
+    "32-Jon-002-lowfat.xml": {
+      "git_blob": "7c43c2283add7456670be84cee7724110dbe2f6e",
+      "size": 150903,
+      "part": "test"
+    },
+    "32-Jon-003-lowfat.xml": {
+      "git_blob": "d5bac6bc9454aaf0c92887b46bc429a4ffe8bbf8",
+      "size": 198164,
+      "part": "test"
+    },
+    "32-Jon-004-lowfat.xml": {
+      "git_blob": "f1c2d6243e3b83ad9201612ca6bb1ff77d9bcfca",
+      "size": 255730,
+      "part": "test"
+    },
+    "02-Exo-001-lowfat.xml": {
+      "git_blob": "831ce6d6198e80d563ce12fbc6d91bac34f4c351",
+      "size": 319344,
+      "part": "extra"
+    },
+    "02-Exo-002-lowfat.xml": {
+      "git_blob": "6e6095f98cd2f5321794bb4257737807cca507ef",
+      "size": 466957,
+      "part": "extra"
+    },
+    "02-Exo-003-lowfat.xml": {
+      "git_blob": "ee4000bcb9bdf3fc99a3a8b1b174442af8d6bf3b",
+      "size": 540940,
+      "part": "extra"
+    },
+    "02-Exo-004-lowfat.xml": {
+      "git_blob": "58582cf1224ae3ffce6f57ab1da294785e29c24b",
+      "size": 633109,
+      "part": "extra"
+    },
+    "02-Exo-005-lowfat.xml": {
+      "git_blob": "790306e512b93db651e5460aa9eeac2f97d6f70f",
+      "size": 428376,
+      "part": "extra"
+    },
+    "02-Exo-006-lowfat.xml": {
+      "git_blob": "d5ff10a3593da67374baad852e535492cde11246",
+      "size": 499109,
+      "part": "extra"
+    },
+    "02-Exo-007-lowfat.xml": {
+      "git_blob": "6b7ff32a5f2589b29b58b92d8c496c9a757bae09",
+      "size": 570759,
+      "part": "extra"
+    },
+    "02-Exo-008-lowfat.xml": {
+      "git_blob": "ab3e85c2b9e693cafa0f77a5d249ace33ee5474a",
+      "size": 582256,
+      "part": "extra"
+    },
+    "09-1Sa-001-lowfat.xml": {
+      "git_blob": "1f1fd6fdbda51b34f8b47e1cc7bc68c47b605939",
+      "size": 559481,
+      "part": "extra"
+    },
+    "09-1Sa-002-lowfat.xml": {
+      "git_blob": "db7861d87aac4350ad751de0304d8cf33edc54f0",
+      "size": 742376,
+      "part": "extra"
+    },
+    "09-1Sa-003-lowfat.xml": {
+      "git_blob": "0fa5752a4259385e903d0a41f900d0554ae52f7e",
+      "size": 367601,
+      "part": "extra"
+    },
+    "09-1Sa-004-lowfat.xml": {
+      "git_blob": "c0d666072418b414b4e5e9f47bf56ac15e1e2c4f",
+      "size": 492575,
+      "part": "extra"
+    },
+    "09-1Sa-005-lowfat.xml": {
+      "git_blob": "ea1643c1a5f424ca6e7923e606576bfed34dbc76",
+      "size": 274936,
+      "part": "extra"
+    },
+    "09-1Sa-006-lowfat.xml": {
+      "git_blob": "3a10ad2fefd755b06dfd2e77667d8c3104e36ea9",
+      "size": 533714,
+      "part": "extra"
+    },
+    "09-1Sa-007-lowfat.xml": {
+      "git_blob": "fc53a47161bb88ffea0e5ee2bad5c030c54a690e",
+      "size": 365094,
+      "part": "extra"
+    },
+    "09-1Sa-008-lowfat.xml": {
+      "git_blob": "33098e3b5a69a31701d30a70d85d0dc175a62e04",
+      "size": 405743,
+      "part": "extra"
+    },
+    "17-Est-001-lowfat.xml": {
+      "git_blob": "a8ce0f016d08c5f5177986ac28381b5a7332403e",
+      "size": 558315,
+      "part": "esther"
+    },
+    "17-Est-002-lowfat.xml": {
+      "git_blob": "a9a6c8c7d1f35f87f182036ac01ad47210aba3e6",
+      "size": 618816,
+      "part": "esther"
+    },
+    "17-Est-003-lowfat.xml": {
+      "git_blob": "48c8582cd471feae376b73d159367981e715b84b",
+      "size": 433032,
+      "part": "esther"
+    },
+    "17-Est-004-lowfat.xml": {
+      "git_blob": "8a5befbaccec5144dadbf3014fc946f1effc2a71",
+      "size": 419930,
+      "part": "esther"
+    },
+    "17-Est-005-lowfat.xml": {
+      "git_blob": "046e3c18ad19c0a6afb642953d60334a650988f6",
+      "size": 378420,
+      "part": "esther"
+    },
+    "17-Est-006-lowfat.xml": {
+      "git_blob": "403cd64b334f64fb5102ec408a2a719b351defb3",
+      "size": 389504,
+      "part": "esther"
+    },
+    "17-Est-007-lowfat.xml": {
+      "git_blob": "6398456a95930734653d6a378ccda4f0da8528fa",
+      "size": 270646,
+      "part": "esther"
+    },
+    "17-Est-008-lowfat.xml": {
+      "git_blob": "dbd406b0db00004394625fb1935254066beb286e",
+      "size": 545507,
+      "part": "esther"
+    },
+    "17-Est-009-lowfat.xml": {
+      "git_blob": "d5e0ce561e5fd1ce4862a694a05a106a8c7e3a32",
+      "size": 806812,
+      "part": "esther"
+    },
+    "17-Est-010-lowfat.xml": {
+      "git_blob": "da59dbd45fedc09c21b768903d9d2b9f4921b2cb",
+      "size": 71304,
+      "part": "esther"
+    }
+  }
+}

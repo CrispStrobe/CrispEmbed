@@ -1,3 +1,7 @@
+## Biblical Hebrew across additional books
+
+The [broader-book comparison](docs/validation/nlp/hebrew-broader-books/README.md) fits two matched continuations with Genesis, Exodus and 1 Samuel and measures transfer to held-out Jonah and Esther. The optional Q8 export has its own CrispEmbed alias and hash.
+
 ## Arabic POS with native morphology candidates
 
 The [morphology comparison](docs/validation/nlp/arabic-morph-pos/README.md) applies fixed Camel Morph constraints to the released Arabic Q8. Replacing X only where morphology provides alternatives improves PUD and reduces PADT accuracy. The report records both outcomes and candidate coverage.
