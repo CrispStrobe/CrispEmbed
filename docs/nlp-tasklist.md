@@ -30,6 +30,7 @@
 - [x] [Compare classifier, character and contextual adaptation](validation/nlp/tafsir-encoder/README.md), repeat the encoder gain with a second seed, and verify the mixed exports on the native precision panel.
 - [x] Offer the contextual encoder in the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5) Linux previews. Verify each picker, packaged startup and live-model CLI output against native inference.
 - [x] Add Qurʾanic Arabic to the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-4) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-4) Linux previews. Both desktop suites passed. Both packaged CLIs matched native on 56 tokens across the default and optional models, with live installation of the pinned Tafsir export.
+- [x] [Measure native Arabic morphological candidates](validation/nlp/arabic-morph-pos/README.md) as fixed POS constraints on the evaluation-only PADT and PUD panels.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

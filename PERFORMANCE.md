@@ -1,3 +1,7 @@
+## Arabic POS candidate constraints
+
+On supplied words, [the X-constrained rule](docs/validation/nlp/arabic-morph-pos/README.md) raises PUD accuracy from 79.19% to 82.62% and lowers PADT accuracy from 94.79% to 92.05%. The unconstrained release retains stronger cross-panel behavior.
+
 ## Qurʾanic Arabic contextual encoder
 
 On 8,560 pointed targets in 22 reserved surahs, [contextual adaptation](docs/validation/nlp/tafsir-encoder/README.md) scored 87.79% and 88.04% coarse agreement across two seeds. The published classifier adaptation scored 77.10%. The first-seed encoder scored 94.63% on PADT and 78.90% on PUD with supplied tokens.

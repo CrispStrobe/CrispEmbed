@@ -1,3 +1,7 @@
+## Arabic POS with native morphology candidates
+
+The [morphology comparison](docs/validation/nlp/arabic-morph-pos/README.md) applies fixed Camel Morph constraints to the released Arabic Q8. Replacing X only where morphology provides alternatives improves PUD and reduces PADT accuracy. The report records both outcomes and candidate coverage.
+
 ## Contextual Qurʾanic Arabic in the desktop previews
 
 The Linux preview 5 editions of CrispFolio and CrispOffice offer the contextual encoder in their model pickers and through `ar-tafsir-encoder` in the CLIs. Both packages launched with their bundled helper. The packaged CLIs each matched native analysis on 22 tokens from three passages after a fresh model download. [CrispFolio preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) · [CrispOffice preview](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5)
