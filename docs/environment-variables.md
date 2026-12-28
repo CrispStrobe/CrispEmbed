@@ -576,7 +576,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-612 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+613 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1600,6 +1600,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_PPOCRV6_BATCH_GRAPH` | on/value | off | string | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ppocrv6_ocr.cpp` | An explicit accept-override of 0 (diagnostic runs demanding the scalar reference) also disables the fused lane. |
 | `CRISPEMBED_PPOCRV6_BATCH_GRAPH_CPU_ONLY` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_BATCH_MAX` | value | unset | int | tuning / config | `src/ppocrv6_ocr.cpp` |  |
+| `CRISPEMBED_PPOCRV6_FAST_CPU` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_BENCH` | on | off | bool | debug | `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_GRAPH_DEBUG` | on | off | bool | debug | `src/ppocrv6_ocr.cpp` | recognizer pools [H,W] with a 3x2 kernel and 3x2 stride. Swap the arguments here so graph pooling matches the CPU sequence contract. |
 | `CRISPEMBED_PPOCRV6_GRAPH_DEQUANT` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` |  |

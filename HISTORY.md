@@ -6,7 +6,8 @@ such as `ſ`; without them it is slightly worse than before. It [gives the same 
 on all 116 lines in Kraken and in CrispEmbed. The [guide](docs/kraken-fine-tuning.md) has
 the commands. To get there, lines are now scaled exactly as Kraken does it, with Pillow's
 Lanczos filter; before, 6 to 16 of 116 lines differed. `CRISPEMBED_PPOCRV6_KRAKEN_LANCZOS=0`
-brings the bilinear scaling back.
+brings the bilinear scaling back. Reading a line takes 0.70 instead of 2.26 s on one thread
+and 0.31 instead of 1.89 s on four; Kraken needs 0.51 and 0.17 s.
 
 ## Old printed books with Eynollah's models — 28 December 2026
 

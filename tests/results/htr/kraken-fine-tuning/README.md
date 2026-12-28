@@ -26,5 +26,22 @@ and outlines.
 - PAGE files exported by CrispFolio, after two lines were swapped, pass OCR-D's strict
   check. Kraken loads all 245 and 29 lines of two pages with the same text, baselines and
   outlines.
-- **Slower:** CrispEmbed needs about 2.4 processor seconds for a line, Kraken about 1. Both
-  were timed once on a busy machine. To do: profile the recogniser on wide lines.
+
+## Speed
+
+Seconds per line for the first 24 full lines, one after the other, median of three runs on
+an x86 processor with AVX-512, compiled for it.
+
+| Threads | Kraken | CrispEmbed before | CrispEmbed now |
+|---:|---:|---:|---:|
+| 1 | 0.51 | 2.26 | 0.70 |
+| 4 | 0.17 | 1.89 | 0.31 |
+
+The gain comes from a register-blocked kernel for 1×1 convolutions, vectorised exact GELU,
+and faster 2×2 and depthwise convolutions. `CRISPEMBED_PPOCRV6_FAST_CPU=0` brings the old
+loops back. The text is the same on all 232 readings above.
+
+PaddleOCR's tiny, small and medium recognisers share the code. On eight lines each, text
+stays the same. With `CRISPEMBED_PPOCRV6_NO_GRAPH=1` the time falls from 1.1, 5.5 and 20.4 s
+to 0.7, 2.8 and 8.5 s, less than their ggml graph needs here (1.6, 3.7 and 12.1 to 16.1 s). The
+default stays the graph until this is checked on other machines and with more threads.

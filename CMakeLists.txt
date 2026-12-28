@@ -887,6 +887,8 @@ add_executable(test-page-xml tests/test_page_xml.cpp)
 target_link_libraries(test-page-xml PRIVATE crispembed)
 add_executable(test-pil-lanczos tests/test_pil_lanczos.cpp)
 target_include_directories(test-pil-lanczos PRIVATE src)
+add_executable(test-fast-cpu-ops tests/test_fast_cpu_ops.cpp)
+target_link_libraries(test-fast-cpu-ops PRIVATE crispembed)
 
 add_executable(test-ocr-orchestrator tests/test_ocr_orchestrator.cpp)
 target_link_libraries(test-ocr-orchestrator PRIVATE crispembed)
