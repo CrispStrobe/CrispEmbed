@@ -42,7 +42,30 @@ order. Its first strict miss was vision block 11's second norm
 (maximum absolute error 0.002304). Its largest strict miss was the
 down projection (0.069656). Both final decoder norms missed the
 strict limit (0.004635). The largest score error across the four F32
-decodes was 0.000056. Keep the existing limits.
+decodes was 0.000056.
+
+### Purchase order attention replay
+
+The [six settings](order-calibration.json) use the same verified
+F32 weights and original references on the purchase order and
+receipt. The default reproduced the earlier failure counts and
+maximum score error. Enabling only
+`CRISPEMBED_QWEN35_VISION_PRECISE_ATTN=1` cleared the six calibrated
+failures on the order. The first changed comparison was vision
+block 0. The order's block 11 down-projection maximum error fell
+from 0.069656 to 0.014893, the merger error fell from 0.0000391 to
+0.0000310, and the final prefill and full-prefix norm errors fell
+from 0.004635 to 0.000656. The receipt's two final norms crossed
+the strict limit, rising from 0.001566 to 0.002316 and staying
+within the calibrated limits.
+
+Source interpolation, precise normalization and cascade
+normalization all retained six calibrated misses on the order.
+The combination of source interpolation, precise normalization and
+precise attention also retained six. All twelve runs reproduced the
+original tokens. The attention switch remains a candidate for
+replay on another CPU and additional pages. The comparison used
+the existing strict and calibrated limits.
 
 Each private CPU run used four threads on an Intel Xeon reporting
 2.20 GHz. Peak process RSS for the instrumented reader was 3,585,452

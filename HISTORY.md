@@ -1,3 +1,13 @@
+## Nuqta 0.8B purchase order attention replay — 28 December 2026
+
+The [paired F32 replay](tests/results/ocr-portfolio/nuqta/08b/pages.md#purchase-order-attention-replay)
+reproduced the six calibrated purchase-order failures. The existing
+precise-attention switch cleared them and kept the receipt within
+calibrated limits. Both receipt final norms crossed the strict limit.
+The combined interpolation, norm and attention switches kept the
+six order failures. All twelve runs matched the original IDs.
+Independent CPU and page checks remain open.
+
 ## Nuqta 4B full native printed-line replay — 28 December 2026
 
 NUQ-08 at `422ce750c` ran the

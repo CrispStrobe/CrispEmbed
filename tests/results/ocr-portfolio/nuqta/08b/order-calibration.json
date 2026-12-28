@@ -1,0 +1,1203 @@
+{
+  "hashes": [
+    "8700db2451e5d80235deabc502ca2594bedaea5c4e3861271339862553354470  build/crispembed-quantize",
+    "b3f46c0f15e174dddebc1000414c90a0f969652839b4a46be82eff8b433850f8  build/test-nuqta-ocr-diff",
+    "be1a874eb0bcb44222b08ac086cf9a646989f45e5a947f8846489d441355dc54  tools/nuqta_ocr_dump.py",
+    "d005d17584f6ca1746acdaa8ac1ad05c7a3dd492ef38002e2ac360d4b793a13c  tools/nuqta_ocr_verify.py",
+    "b5cb64ec87bbb320cd13db3222008850e84e4af635c6e3c54569d7488a1a58aa  tools/nuqta_ocr_operators.py",
+    "52248a44e822a0d6371e84e44d3ded5c07e4072bbe69238b59ac9ca952d1007c  tools/nuqta_ocr_history.py",
+    "44827241c0f0ccf77492571a43c58a34ada5d12b1daceefdc82d48264fffe593  tools/nuqta_ocr_history_report.py",
+    "41355dfa30a3bd0ff204d3eebb337cc55154641e454385c3f18451d47cfbf342  tools/nuqta_ocr_cross.py",
+    "5cc74674c0b04eab0a030194742815993556eae6ac36a169e078caf9ed129916  tools/nuqta_ocr_cross_report.py",
+    "234e474cf8c6c92830980e1ef59f5fad9101de6c61973397283f54cf569c605e  tools/nuqta_ocr_overrides.py",
+    "0990c5e178a7c08eeabeb491f6eeec0d7fe2b5d755af41ee71a16f6354baed58  tools/nuqta_ocr_operator_report.py",
+    "77c8620ad26ec94641fc1f3def66c034349b722126ce33a6b2888bce223fef1a  tools/nuqta_ocr_isolate.py",
+    "fba485fadc429dbca5ea3c9a271711a069fcf383d3941120e56ed6c0b71af597  tests/test_nuqta_ocr_diff.cpp",
+    "a2744d308b34e4b25ac20da943069b8e61d5b3591bf156c1ec9c63f5f3bb75c1  tests/test_nuqta_ocr_operators.h",
+    "7b98ebcdaaaa4eacc7ede8ef11ddd6ad4daf12bed41a9c747faff227139ff4dd  tests/test_nuqta_ocr_cross.h",
+    "8c90bbd42464fb7998e4ffec251a6dc7d50839e8e05a99437a82971e3ace0723  tests/qwen35_vision_operators_impl.h",
+    "3b259d41a5114286a249a48441554b4535cde4fe1391273c0729da1446ca133a  f32.gguf"
+  ],
+  "results": {
+    "order": {
+      "base": {
+        "native": {
+          "prompt_tokens": 123,
+          "decoded": "طلب شراء 1048 الكمية 12 السعر 19.90"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999999583,
+          "global_cos": 1.0,
+          "max_abs": 4.41074371e-06,
+          "mean_abs": 1.74993051e-08,
+          "rms": 6.10435364e-08,
+          "native_norm": 9.23407555,
+          "ref_norm": 9.23407745,
+          "name": "cached.cache.23.recurrent_states",
+          "elements": 262144,
+          "max_abs_row": 1350,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 26.0959759,
+          "ref_norm": 26.0959759,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "07bd31dae51cd91dea2f9012b78a1d4ce10262b5ed32c2416970cc89d51e87ae",
+        "comparisons": 274,
+        "strict_failures": 7,
+        "calibrated_failures": 6,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00230407715,
+          "mean_abs": 2.80365202e-05,
+          "rms": 5.6902074e-05,
+          "native_norm": 6202.35938,
+          "ref_norm": 6202.35938,
+          "name": "prefill.vision.probe.11.norm2",
+          "elements": 236544,
+          "max_abs_row": 137,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0696563721,
+          "mean_abs": 1.64005251e-05,
+          "rms": 0.00025799757,
+          "native_norm": 12819.9834,
+          "ref_norm": 12819.9736,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 236544,
+          "max_abs_row": 137,
+          "strict": false
+        },
+        "steps": 20,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.86238098e-05,
+          "mean_abs": 5.81189124e-06,
+          "rms": 7.29342446e-06,
+          "native_norm": 1519.96228,
+          "ref_norm": 1519.96313,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            152671,
+            148918
+          ],
+          "original_margin": 6.33193779,
+          "native": [
+            152671,
+            148918
+          ],
+          "native_margin": 6.33193207
+        },
+        "first_difference": null,
+        "max_score_abs": 4.62532043e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 72.467,
+        "peak_kib": 8288832
+      },
+      "interpolation": {
+        "native": {
+          "prompt_tokens": 123,
+          "decoded": "طلب شراء 1048 الكمية 12 السعر 19.90"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999999762,
+          "global_cos": 1.0,
+          "max_abs": 3.63588333e-06,
+          "mean_abs": 1.4920241e-08,
+          "rms": 5.03818427e-08,
+          "native_norm": 9.2340765,
+          "ref_norm": 9.23407745,
+          "name": "cached.cache.23.recurrent_states",
+          "elements": 262144,
+          "max_abs_row": 1365,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 26.0959759,
+          "ref_norm": 26.0959759,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "803568119434f16c2ad60e4dee91dd980c412a731f2e0e5ba301e182750f3686",
+        "comparisons": 274,
+        "strict_failures": 6,
+        "calibrated_failures": 6,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0118713379,
+          "mean_abs": 1.2763825e-05,
+          "rms": 5.78601539e-05,
+          "native_norm": 14079.001,
+          "ref_norm": 14079.001,
+          "name": "prefill.vision.probe.11.up",
+          "elements": 946176,
+          "max_abs_row": 136,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0540924072,
+          "mean_abs": 1.59179217e-05,
+          "rms": 0.000219567781,
+          "native_norm": 12819.9795,
+          "ref_norm": 12819.9736,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 236544,
+          "max_abs_row": 137,
+          "strict": false
+        },
+        "steps": 20,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.57627869e-05,
+          "mean_abs": 4.59301509e-06,
+          "rms": 5.79023117e-06,
+          "native_norm": 1519.96277,
+          "ref_norm": 1519.96313,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            152671,
+            148918
+          ],
+          "original_margin": 6.33193779,
+          "native": [
+            152671,
+            148918
+          ],
+          "native_margin": 6.3319416
+        },
+        "first_difference": null,
+        "max_score_abs": 4.22596931e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 58.03,
+        "peak_kib": 8288868
+      },
+      "norm": {
+        "native": {
+          "prompt_tokens": 123,
+          "decoded": "طلب شراء 1048 الكمية 12 السعر 19.90"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999999642,
+          "global_cos": 1.0,
+          "max_abs": 5.35696745e-06,
+          "mean_abs": 2.02198418e-08,
+          "rms": 7.14607893e-08,
+          "native_norm": 9.23407841,
+          "ref_norm": 9.23407745,
+          "name": "cached.cache.23.recurrent_states",
+          "elements": 262144,
+          "max_abs_row": 1326,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 26.0959759,
+          "ref_norm": 26.0959759,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "3a482e5515c951746efaef79cb5fcf8feb10cc2d0f3099d5c27518101ebbac8f",
+        "comparisons": 274,
+        "strict_failures": 7,
+        "calibrated_failures": 6,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.002368927,
+          "mean_abs": 2.26144075e-05,
+          "rms": 5.23485323e-05,
+          "native_norm": 6202.35938,
+          "ref_norm": 6202.35938,
+          "name": "prefill.vision.probe.11.norm2",
+          "elements": 236544,
+          "max_abs_row": 136,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0686798096,
+          "mean_abs": 1.5334188e-05,
+          "rms": 0.000269538607,
+          "native_norm": 12819.9746,
+          "ref_norm": 12819.9736,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 236544,
+          "max_abs_row": 137,
+          "strict": false
+        },
+        "steps": 20,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 4.10079956e-05,
+          "mean_abs": 5.88845114e-06,
+          "rms": 7.3947599e-06,
+          "native_norm": 1519.96228,
+          "ref_norm": 1519.96313,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            152671,
+            148918
+          ],
+          "original_margin": 6.33193779,
+          "native": [
+            152671,
+            148918
+          ],
+          "native_margin": 6.33194923
+        },
+        "first_difference": null,
+        "max_score_abs": 4.57763672e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 57.827,
+        "peak_kib": 8288824
+      },
+      "attention": {
+        "native": {
+          "prompt_tokens": 123,
+          "decoded": "طلب شراء 1048 الكمية 12 السعر 19.90"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.99999994,
+          "global_cos": 1.0,
+          "max_abs": 1.31130219e-06,
+          "mean_abs": 3.46647644e-09,
+          "rms": 1.48310546e-08,
+          "native_norm": 5.45441914,
+          "ref_norm": 5.45442009,
+          "name": "prefill.cache.2.recurrent_states",
+          "elements": 262144,
+          "max_abs_row": 1432,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 26.0959759,
+          "ref_norm": 26.0959759,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "13dff600575c15cc6f108374f251426ddb0dde8507d0e54f4a5cf3da2fc65054",
+        "comparisons": 274,
+        "strict_failures": 4,
+        "calibrated_failures": 0,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00289916992,
+          "mean_abs": 1.07887763e-05,
+          "rms": 3.10546238e-05,
+          "native_norm": 14079.002,
+          "ref_norm": 14079.001,
+          "name": "prefill.vision.probe.11.up",
+          "elements": 946176,
+          "max_abs_row": 119,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0149536133,
+          "mean_abs": 1.22945821e-05,
+          "rms": 0.000123056525,
+          "native_norm": 12843.582,
+          "ref_norm": 12843.5732,
+          "name": "prefill.vision.layer.11",
+          "elements": 236544,
+          "max_abs_row": 142,
+          "strict": false
+        },
+        "steps": 20,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 2.33650208e-05,
+          "mean_abs": 3.2848061e-06,
+          "rms": 4.1111407e-06,
+          "native_norm": 1519.9635,
+          "ref_norm": 1519.96313,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            152671,
+            148918
+          ],
+          "original_margin": 6.33193779,
+          "native": [
+            152671,
+            148918
+          ],
+          "native_margin": 6.3319397
+        },
+        "first_difference": null,
+        "max_score_abs": 3.07559967e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 61.969,
+        "peak_kib": 8288944
+      },
+      "cascade": {
+        "native": {
+          "prompt_tokens": 123,
+          "decoded": "طلب شراء 1048 الكمية 12 السعر 19.90"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999999642,
+          "global_cos": 1.0,
+          "max_abs": 4.63426113e-06,
+          "mean_abs": 2.06312709e-08,
+          "rms": 7.37244434e-08,
+          "native_norm": 9.2340765,
+          "ref_norm": 9.23407745,
+          "name": "cached.cache.23.recurrent_states",
+          "elements": 262144,
+          "max_abs_row": 1326,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 26.0959759,
+          "ref_norm": 26.0959759,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "7320f0bb3d26c101ac67f065641ee3c28aeb08fee5ce32a29a9801addccc37f9",
+        "comparisons": 274,
+        "strict_failures": 7,
+        "calibrated_failures": 6,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00263214111,
+          "mean_abs": 2.24508749e-05,
+          "rms": 5.56374471e-05,
+          "native_norm": 6202.35938,
+          "ref_norm": 6202.35938,
+          "name": "prefill.vision.probe.11.norm2",
+          "elements": 236544,
+          "max_abs_row": 136,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0762786865,
+          "mean_abs": 1.43519419e-05,
+          "rms": 0.000278990774,
+          "native_norm": 12819.9736,
+          "ref_norm": 12819.9736,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 236544,
+          "max_abs_row": 137,
+          "strict": false
+        },
+        "steps": 20,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 4.76837158e-05,
+          "mean_abs": 7.09635106e-06,
+          "rms": 8.87132592e-06,
+          "native_norm": 1519.96179,
+          "ref_norm": 1519.96313,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            152671,
+            148918
+          ],
+          "original_margin": 6.33193779,
+          "native": [
+            152671,
+            148918
+          ],
+          "native_margin": 6.33195114
+        },
+        "first_difference": null,
+        "max_score_abs": 5.05447388e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 57.754,
+        "peak_kib": 8288808
+      },
+      "combined": {
+        "native": {
+          "prompt_tokens": 123,
+          "decoded": "طلب شراء 1048 الكمية 12 السعر 19.90"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.999999881,
+          "global_cos": 1.0,
+          "max_abs": 5.78165054e-06,
+          "mean_abs": 1.63631704e-08,
+          "rms": 5.65566438e-08,
+          "native_norm": 9.23407745,
+          "ref_norm": 9.23407745,
+          "name": "cached.cache.23.recurrent_states",
+          "elements": 262144,
+          "max_abs_row": 1326,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 26.0959759,
+          "ref_norm": 26.0959759,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "7b4e01df3c415407bc8ac14d275fb6d120789a6c19a9345225595c097e1a1ed1",
+        "comparisons": 274,
+        "strict_failures": 6,
+        "calibrated_failures": 6,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0116195679,
+          "mean_abs": 9.30200531e-06,
+          "rms": 5.83994442e-05,
+          "native_norm": 14079.001,
+          "ref_norm": 14079.001,
+          "name": "prefill.vision.probe.11.up",
+          "elements": 946176,
+          "max_abs_row": 136,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0538787842,
+          "mean_abs": 1.34459524e-05,
+          "rms": 0.000227425029,
+          "native_norm": 12819.9717,
+          "ref_norm": 12819.9736,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 236544,
+          "max_abs_row": 137,
+          "strict": false
+        },
+        "steps": 20,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.14712524e-05,
+          "mean_abs": 4.89271633e-06,
+          "rms": 6.17040268e-06,
+          "native_norm": 1519.96265,
+          "ref_norm": 1519.96313,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            152671,
+            148918
+          ],
+          "original_margin": 6.33193779,
+          "native": [
+            152671,
+            148918
+          ],
+          "native_margin": 6.33196068
+        },
+        "first_difference": null,
+        "max_score_abs": 4.32729721e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 61.997,
+        "peak_kib": 8288812
+      }
+    },
+    "dues": {
+      "base": {
+        "native": {
+          "prompt_tokens": 116,
+          "decoded": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "b7d13e058e3f1f43380e55f9dddaed4153fdd064551e918cb466597262776334",
+        "comparisons": 290,
+        "strict_failures": 4,
+        "calibrated_failures": 0,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00489807129,
+          "mean_abs": 1.04160172e-05,
+          "rms": 2.8774768e-05,
+          "native_norm": 13179.9326,
+          "ref_norm": 13179.9326,
+          "name": "prefill.vision.probe.11.up",
+          "elements": 860160,
+          "max_abs_row": 258,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0247192383,
+          "mean_abs": 9.87686599e-06,
+          "rms": 0.000115353047,
+          "native_norm": 12661.3252,
+          "ref_norm": 12661.3262,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 215040,
+          "max_abs_row": 258,
+          "strict": false
+        },
+        "steps": 28,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.12328339e-05,
+          "mean_abs": 5.21416723e-06,
+          "rms": 6.52582503e-06,
+          "native_norm": 1340.81116,
+          "ref_norm": 1340.81067,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            88792,
+            36
+          ],
+          "original_margin": 6.49179649,
+          "native": [
+            88792,
+            36
+          ],
+          "native_margin": 6.49178886
+        },
+        "first_difference": null,
+        "max_score_abs": 5.57899475e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 75.766,
+        "peak_kib": 8223752
+      },
+      "interpolation": {
+        "native": {
+          "prompt_tokens": 116,
+          "decoded": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "471221e4da2f2969527c14c00894b14234d4549ee0964a2977aee9cd7f267265",
+        "comparisons": 290,
+        "strict_failures": 4,
+        "calibrated_failures": 0,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00364685059,
+          "mean_abs": 1.02643626e-05,
+          "rms": 2.68415679e-05,
+          "native_norm": 13179.9326,
+          "ref_norm": 13179.9326,
+          "name": "prefill.vision.probe.11.up",
+          "elements": 860160,
+          "max_abs_row": 258,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0184326172,
+          "mean_abs": 9.26772009e-06,
+          "rms": 0.000101437836,
+          "native_norm": 12661.3223,
+          "ref_norm": 12661.3262,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 215040,
+          "max_abs_row": 258,
+          "strict": false
+        },
+        "steps": 28,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 2.70605087e-05,
+          "mean_abs": 4.24282371e-06,
+          "rms": 5.36520974e-06,
+          "native_norm": 1340.81091,
+          "ref_norm": 1340.81067,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            88792,
+            36
+          ],
+          "original_margin": 6.49179649,
+          "native": [
+            88792,
+            36
+          ],
+          "native_margin": 6.49179268
+        },
+        "first_difference": null,
+        "max_score_abs": 5.14984131e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 72.007,
+        "peak_kib": 8224132
+      },
+      "norm": {
+        "native": {
+          "prompt_tokens": 116,
+          "decoded": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.99999994,
+          "global_cos": 1.0,
+          "max_abs": 4.61935997e-06,
+          "mean_abs": 1.16674306e-08,
+          "rms": 4.29607176e-08,
+          "native_norm": 13.2015028,
+          "ref_norm": 13.2014999,
+          "name": "prefill.cache.17.recurrent_states",
+          "elements": 262144,
+          "max_abs_row": 613,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "f4cae102702c8d060b4cbcee64d2cf1f7064e8064f9b4aa11e127bef5b1ab9aa",
+        "comparisons": 290,
+        "strict_failures": 4,
+        "calibrated_failures": 0,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00392150879,
+          "mean_abs": 8.19943671e-06,
+          "rms": 2.45603751e-05,
+          "native_norm": 13179.9336,
+          "ref_norm": 13179.9326,
+          "name": "prefill.vision.probe.11.up",
+          "elements": 860160,
+          "max_abs_row": 248,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0195922852,
+          "mean_abs": 7.24195479e-06,
+          "rms": 9.53307463e-05,
+          "native_norm": 12661.334,
+          "ref_norm": 12661.3262,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 215040,
+          "max_abs_row": 248,
+          "strict": false
+        },
+        "steps": 28,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.38554382e-05,
+          "mean_abs": 5.11023291e-06,
+          "rms": 6.4716578e-06,
+          "native_norm": 1340.81116,
+          "ref_norm": 1340.81067,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            88792,
+            36
+          ],
+          "original_margin": 6.49179649,
+          "native": [
+            88792,
+            36
+          ],
+          "native_margin": 6.49178314
+        },
+        "first_difference": null,
+        "max_score_abs": 4.00543213e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 72.164,
+        "peak_kib": 8224268
+      },
+      "attention": {
+        "native": {
+          "prompt_tokens": 116,
+          "decoded": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "970e89f7e7ef19bde00a36c444b77516463cdaf1b37f286fc95ed1c201095f1d",
+        "comparisons": 290,
+        "strict_failures": 6,
+        "calibrated_failures": 0,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00341796875,
+          "mean_abs": 1.00620446e-05,
+          "rms": 2.57537613e-05,
+          "native_norm": 13179.9326,
+          "ref_norm": 13179.9326,
+          "name": "prefill.vision.probe.11.up",
+          "elements": 860160,
+          "max_abs_row": 258,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0172119141,
+          "mean_abs": 9.44161093e-06,
+          "rms": 9.90865883e-05,
+          "native_norm": 12661.3271,
+          "ref_norm": 12661.3262,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 215040,
+          "max_abs_row": 258,
+          "strict": false
+        },
+        "steps": 28,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.71932983e-05,
+          "mean_abs": 4.89115473e-06,
+          "rms": 6.23350797e-06,
+          "native_norm": 1340.81116,
+          "ref_norm": 1340.81067,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            88792,
+            36
+          ],
+          "original_margin": 6.49179649,
+          "native": [
+            88792,
+            36
+          ],
+          "native_margin": 6.49178696
+        },
+        "first_difference": null,
+        "max_score_abs": 5.34057617e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 81.579,
+        "peak_kib": 7906472
+      },
+      "cascade": {
+        "native": {
+          "prompt_tokens": 116,
+          "decoded": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "9be88a92ade5bc3d1a1dc77d6bf1ea6340171a9455ed8fd10cae6dc28a316644",
+        "comparisons": 290,
+        "strict_failures": 4,
+        "calibrated_failures": 0,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00326538086,
+          "mean_abs": 7.96792028e-06,
+          "rms": 2.17191009e-05,
+          "native_norm": 13179.9326,
+          "ref_norm": 13179.9326,
+          "name": "prefill.vision.probe.11.up",
+          "elements": 860160,
+          "max_abs_row": 248,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0161743164,
+          "mean_abs": 6.16624538e-06,
+          "rms": 7.97496396e-05,
+          "native_norm": 12661.3311,
+          "ref_norm": 12661.3262,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 215040,
+          "max_abs_row": 248,
+          "strict": false
+        },
+        "steps": 28,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.36170197e-05,
+          "mean_abs": 5.35414119e-06,
+          "rms": 6.68802932e-06,
+          "native_norm": 1340.81128,
+          "ref_norm": 1340.81067,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            88792,
+            36
+          ],
+          "original_margin": 6.49179649,
+          "native": [
+            88792,
+            36
+          ],
+          "native_margin": 6.49179077
+        },
+        "first_difference": null,
+        "max_score_abs": 3.71932983e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 71.329,
+        "peak_kib": 8224224
+      },
+      "combined": {
+        "native": {
+          "prompt_tokens": 116,
+          "decoded": "إيصال رقم ٨٦٣ المبلغ ٢٧٫٥٠ ريال تم السداد"
+        },
+        "lowest_intermediate_row": {
+          "min_cos": 0.99999994,
+          "global_cos": 1.0,
+          "max_abs": 1.48266554e-05,
+          "mean_abs": 1.61864691e-08,
+          "rms": 7.17549469e-08,
+          "native_norm": 13.2015057,
+          "ref_norm": 13.2014999,
+          "name": "prefill.cache.17.recurrent_states",
+          "elements": 262144,
+          "max_abs_row": 613,
+          "strict": true
+        },
+        "lowest_intermediate_global": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "rms": 0.0,
+          "native_norm": 24.4335842,
+          "ref_norm": 24.4335842,
+          "name": "input.image_grid_thw",
+          "elements": 3,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "log_sha256": "acbfb59a5154b5426b4a086f2712d4ce2dd2739b48b599af605f7e89e4ca7938",
+        "comparisons": 290,
+        "strict_failures": 4,
+        "calibrated_failures": 0,
+        "first_failure": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.00407409668,
+          "mean_abs": 7.13781583e-06,
+          "rms": 2.14177398e-05,
+          "native_norm": 13179.9336,
+          "ref_norm": 13179.9326,
+          "name": "prefill.vision.probe.11.up",
+          "elements": 860160,
+          "max_abs_row": 248,
+          "strict": false
+        },
+        "largest_error": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 0.020324707,
+          "mean_abs": 6.27420332e-06,
+          "rms": 8.76515041e-05,
+          "native_norm": 12661.333,
+          "ref_norm": 12661.3262,
+          "name": "prefill.vision.probe.11.down",
+          "elements": 215040,
+          "max_abs_row": 248,
+          "strict": false
+        },
+        "steps": 28,
+        "worst_score": {
+          "min_cos": 1.0,
+          "global_cos": 1.0,
+          "max_abs": 3.79085541e-05,
+          "mean_abs": 5.25543965e-06,
+          "rms": 6.71000043e-06,
+          "native_norm": 1340.81116,
+          "ref_norm": 1340.81067,
+          "name": "generated.scores.0",
+          "elements": 248320,
+          "max_abs_row": 0,
+          "strict": true
+        },
+        "decision": {
+          "index": 0,
+          "reference": [
+            88792,
+            36
+          ],
+          "original_margin": 6.49179649,
+          "native": [
+            88792,
+            36
+          ],
+          "native_margin": 6.49178123
+        },
+        "first_difference": null,
+        "max_score_abs": 4.33921814e-05,
+        "greedy_ids_equal": true,
+        "different_ids": null,
+        "stop": 248046,
+        "threshold": 0.99,
+        "logit_gate_this_case": true,
+        "seconds": 73.618,
+        "peak_kib": 8223964
+      }
+    }
+  }
+}
