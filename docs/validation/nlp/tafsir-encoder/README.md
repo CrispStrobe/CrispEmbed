@@ -47,4 +47,6 @@ crispembed --nlp ar nlp-ar-v3-tafsir-encoder 'إِذَا جَآءَ نَصْر
 
 The [hosted runtime check](runtime-qa.json) verified the standalone Linux analyzer on five Qurʾanic and mixed-register passages, including the UTF-8 byte ranges of every output token. Chromium using the published WASM runtime produced identical JSON for all 37 tokens across those passages.
 
+The [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5) Linux previews also use this GGUF. Select the contextual model in the picker or pass `ar-tafsir-encoder` to the [app CLIs](../../../multilingual-corpora.md#try-the-released-tools).
+
 The training labels use Tafsir Center for Qurʾanic Studies [annotations](https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as detailed in the [original adaptation report](../arabic-tafsir/README.md). CrispNLP aligns and collapses the nominal and finite-verb descriptions into two coarse labels.
