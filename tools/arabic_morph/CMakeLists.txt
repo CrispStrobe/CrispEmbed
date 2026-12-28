@@ -46,6 +46,7 @@ endif()
 # Developer tool: expectation maximization for the context disambiguator
 # (driven by disambig_train.py; not installed).
 find_package(Threads REQUIRED)
+target_link_libraries(crispembed-ar-morph PRIVATE Threads::Threads)
 add_executable(ar-morph-disambig-em "${CMAKE_CURRENT_LIST_DIR}/ar_morph_disambig_em.cpp")
 target_link_libraries(ar-morph-disambig-em PRIVATE Threads::Threads)
 

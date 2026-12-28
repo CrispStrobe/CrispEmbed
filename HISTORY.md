@@ -1,3 +1,15 @@
+## Biblical Hebrew across additional books
+
+The [broader-book comparison](docs/validation/nlp/hebrew-broader-books/README.md) fits two matched continuations with Genesis, Exodus and 1 Samuel and measures transfer to held-out Jonah and Esther. The optional Q8 export has its own CrispEmbed alias and hash.
+
+## Arabic POS with native morphology candidates
+
+The [morphology comparison](docs/validation/nlp/arabic-morph-pos/README.md) applies fixed Camel Morph constraints to the released Arabic Q8. Replacing X only where morphology provides alternatives improves PUD and reduces PADT accuracy. The report records both outcomes and candidate coverage.
+
+## Contextual Qurʾanic Arabic in the desktop previews
+
+The Linux preview 5 editions of CrispFolio and CrispOffice offer the contextual encoder in their model pickers and through `ar-tafsir-encoder` in the CLIs. Both packages launched with their bundled helper. The packaged CLIs each matched native analysis on 22 tokens from three passages after a fresh model download. [CrispFolio preview](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) · [CrispOffice preview](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5)
+
 ## Matched Qurʾanic Arabic encoder comparison
 
 The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) compares classifier, character and contextual adaptation with matched batches and a replicated contextual gain. Its mixed GGUF retains the POS linear matrices and arc projection in F16.

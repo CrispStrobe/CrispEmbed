@@ -341,6 +341,7 @@ int run_sentences(crispembed_ar_morph * m, crispembed_ar_morph_disambig * d, con
 
 int main(int argc, char ** argv) {
     std::string manifest, db, sha, jsonl, out_path, backoff = "NONE";
+    std::string generate_lemma, generate_features;
     std::string model, model_manifest, model_sha, sentences_path, ranking = "hmm";
     std::vector<std::string> words;
     bool info = false, compact = false, dedup = false;
@@ -363,6 +364,10 @@ int main(int argc, char ** argv) {
             sha = next();
         else if (a == "--backoff")
             backoff = next();
+        else if (a == "--generate")
+            generate_lemma = next();
+        else if (a == "--features")
+            generate_features = next();
         else if (a == "--jsonl")
             jsonl = next();
         else if (a == "--out")
@@ -392,13 +397,16 @@ int main(int argc, char ** argv) {
     }
     const int bo = backoff_of(backoff);
     if ((manifest.empty() == db.empty()) || sha.empty() || bo < 0 ||
-        (ranking != "hmm" && (ranking != "classical" || sentences_path.empty()))) {
+        (ranking != "hmm" && (ranking != "classical" || sentences_path.empty())) ||
+        (generate_lemma.empty() != generate_features.empty()) ||
+        (!generate_lemma.empty() && (!words.empty() || !jsonl.empty() || compact || dedup ||
+         repeat != 1 || !sentences_path.empty() || !model.empty() || !model_manifest.empty() || info))) {
         std::fprintf(
             stderr,
             "usage: crispembed-ar-morph (--manifest M | --db D) --sha256 HEX [--backoff MODE] [--info]\n"
             "       [--jsonl words.jsonl --out out.jsonl [--compact [--dedup] [--batch N]] [--repeat N]]\n"
             "       [--model F | --model-manifest M] --model-sha256 HEX --sentences tokens.tsv [--ranking hmm|classical] [--out out.jsonl]\n"
-            "       [WORD...]\n");
+            "       [--generate LEMMA --features JSON] | [WORD...]\n");
         return 2;
     }
     char err[512];
@@ -413,6 +421,25 @@ int main(int argc, char ** argv) {
     }
     if (info) std::printf("%s\n", crispembed_ar_morph_info(m));
     const long rss_after_load = current_rss_kib();
+
+    if (!generate_lemma.empty()) {
+        char * json = nullptr;
+        size_t len = 0;
+        const int rc = crispembed_ar_morph_generate(m,generate_lemma.data(),generate_lemma.size(),
+                                                    generate_features.data(),generate_features.size(),
+                                                    &json,&len,err,sizeof err);
+        if (rc != CRISPEMBED_AR_MORPH_OK) {
+            std::fprintf(stderr,"generation failed %d: %s\n",rc,err);
+            crispembed_ar_morph_free(m);
+            return 1;
+        }
+        FILE * out = out_path.empty() ? stdout : std::fopen(out_path.c_str(),"wb");
+        bool wrote = out && std::fwrite(json,1,len,out) == len && std::fputc('\n',out) != EOF;
+        if (out && out != stdout) wrote = std::fclose(out) == 0 && wrote;
+        crispembed_ar_morph_string_free(json);
+        crispembed_ar_morph_free(m);
+        return wrote ? 0 : 1;
+    }
 
     for (const std::string & w : words) {
         char * json = nullptr;
