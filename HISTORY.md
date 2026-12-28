@@ -1,3 +1,18 @@
+## Arabic runtime panel — 28 December 2026
+
+The fixed Arabic panel covers two historical scan excerpts, a receipt
+and a table. Six runs each also include the separate left and right
+columns. The released Nuqta pairs preserved the ordered numeric fields
+on both forms and flattened the line breaks. The 4B worker took
+364.5 seconds and the 0.8B worker 91.5 for the four non-overlapping
+cases. The PP-OCRv6 detector with CrispEmbed Tesseract gave eight
+lines on the combined columns and 164 edits in 198 characters.
+PaddleOCR-VL had 745 edits on the combined columns and 143 with
+annotated column separation. Waraqa preserved the receipt's fields
+and lines and returned empty text on the prose excerpt. The
+CrispSorter measurements retain per-case text, timings, image hashes
+and failed reads.
+
 ## Nuqta 0.8B purchase order attention replay — 28 December 2026
 
 The [paired F32 replay](tests/results/ocr-portfolio/nuqta/08b/pages.md#purchase-order-attention-replay)
