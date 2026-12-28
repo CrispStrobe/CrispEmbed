@@ -370,10 +370,10 @@ struct context {
     std::string ovis3_model_path;
     minicpm_ocr_context * minicpm = nullptr; // experimental MiniCPM-OCR-1.0
     std::string minicpm_model_path;
-    lightonocr_context * locr = nullptr;         // LightOnOCR (Pixtral ViT + Qwen3)
-    lfm2_vl_ocr_context * lfm2vl = nullptr;      // LFM2.5-VL (SigLIP2 NaFlex multi-tile)
-    unlimited_ocr_context * uocr = nullptr;      // Unlimited-OCR (SAM + CLIP + MoE)
-    void * unified = nullptr;                    // metadata-dispatched OCR model
+    lightonocr_context * locr = nullptr;    // LightOnOCR (Pixtral ViT + Qwen3)
+    lfm2_vl_ocr_context * lfm2vl = nullptr; // LFM2.5-VL (SigLIP2 NaFlex multi-tile)
+    unlimited_ocr_context * uocr = nullptr; // Unlimited-OCR (SAM + CLIP + MoE)
+    void * unified = nullptr;               // metadata-dispatched OCR model
     std::string unified_path;
     bool unified_custom_prompt = false;
     int unified_cap = 0;
