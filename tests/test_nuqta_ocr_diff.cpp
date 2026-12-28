@@ -339,8 +339,41 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     if (!independent) test.measure("prefill.decoder.inputs_embeds", hidden, { decoder_width, t, 1 });
     decoder_outputs current;
     converted_weight_cache cache(converted_weight_cache::maximum_budget);
+    // Each vocabulary row is independent. Reuse the decoder's first tile and
+    // project the remaining tied rows from the same final normalized state.
+    constexpr int tile_rows = 32768;
+    std::unique_ptr<ggml_context, decltype(&ggml_free)> head_context(nullptr, ggml_free);
+    std::vector<ggml_tensor *> head_tiles;
+    if (large) {
+        const size_t count = (vocab + tile_rows - 1) / tile_rows;
+        head_context.reset(ggml_init({ count * ggml_tensor_overhead(), nullptr, true }));
+        require(bool(head_context), "head context");
+        const auto row_bytes = decoder.head->nb[1];
+        for (int first = 0; first < vocab; first += tile_rows) {
+            auto * tile = ggml_view_2d(head_context.get(), decoder.head, decoder_width,
+                                      std::min(tile_rows, vocab - first), row_bytes, size_t(first) * row_bytes);
+            require(tile && ggml_backend_view_init(tile) == GGML_STATUS_SUCCESS, "head tile");
+            head_tiles.push_back(tile);
+        }
+        decoder.head = head_tiles.front();
+    }
     cache.get(decoder.head, threads);
-    require(decoder_cpu(decoder, attention_profile(), hidden.data(), positions.axes.data(), 1, t, threads, nullptr, current, &cache),
+    auto decode_step = [&](const floats & values, const floats & axes, int tokens,
+                           const decoder_cache * previous, decoder_outputs & output) {
+        if (!decoder_cpu(decoder, attention_profile(), values.data(), axes.data(), 1, tokens, threads,
+                         previous, output, &cache)) return false;
+        if (large) {
+            output.logits.reserve(vocab);
+            const float * last = output.norm.data() + size_t(tokens - 1) * decoder_width;
+            for (size_t i = 1; i < head_tiles.size(); ++i) {
+                std::vector<floats> logits;
+                if (!project_cpu({ head_tiles[i] }, last, decoder_width, 1, threads, logits)) return false;
+                output.logits.insert(output.logits.end(), logits[0].begin(), logits[0].end());
+            }
+        }
+        return output.logits.size() == vocab;
+    };
+    require(decode_step(hidden, positions.axes, t, nullptr, current),
             "prefill");
     if (trace) {
         trace_prefill(test, decoder, current, hidden, modalities, cache);
@@ -358,7 +391,7 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
             test.measure("cached.decoder.inputs_embeds", token, { decoder_width, 1, 1 });
         }
         decoder_outputs next;
-        require(decoder_cpu(decoder, attention_profile(), token.data(), axes.data(), 1, 1, threads, &state.cache, next, &cache),
+        require(decode_step(token, axes, 1, &state.cache, next),
                 "decode");
         state = std::move(next);
         if (observe) test.decode("cached", state, 1);
@@ -441,7 +474,7 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     test.measure("full_prefix.decoder.position_ids", positions.generation, { t + 1, 1, 4 }, true);
     test.measure("full_prefix.decoder.inputs_embeds", hidden, { decoder_width, t + 1, 1 });
     decoder_outputs full;
-    require(decoder_cpu(decoder, attention_profile(), hidden.data(), positions.axes.data(), 1, t + 1, threads, nullptr, full, &cache),
+    require(decode_step(hidden, positions.axes, t + 1, nullptr, full),
             "full prefix");
     test.decode("full_prefix", full, t + 1);
     require(test.names.size() == compared_full + 2 * expected.size(), "generation coverage");
@@ -507,7 +540,7 @@ int main(int argc, char ** argv) {
         core_gguf::WeightLoad loaded;
         auto cleanup = std::unique_ptr<core_gguf::WeightLoad, void (*)(core_gguf::WeightLoad *)>(
             &loaded, [](auto * p) { core_gguf::free_weights(*p); });
-        require(backend && core_gguf::load_weights(argv[1], backend.get(), "nuqta-probe", loaded), "load");
+        require(backend && core_gguf::load_weights(argv[1], backend.get(), "nuqta-probe", loaded, large), "load");
         if (audit) {
             operators(test, loaded.tensors, mode == "--operators");
             return test.failures ? 1 : 0;
