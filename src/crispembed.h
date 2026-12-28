@@ -1138,6 +1138,13 @@ CRISPEMBED_API const int * crispembed_ocr_pipeline_reading_order(void * ctx, int
 /// Lightweight Markdown export from the most recent pipeline run.
 CRISPEMBED_API const char * crispembed_ocr_pipeline_markdown(void * ctx, int * out_len);
 
+/// PAGE XML (2019-07-15) of the most recent pipeline run: regions, reading order and text
+/// lines with their outlines where the engine reports them, else their boxes. image_name
+/// is written as imageFilename. Returns NULL before a successful run, and when cleanup or
+/// upscaling moved the coordinates off the input image; the eynollah engine reads the page
+/// as scanned. Owned by ctx, valid until the next page_xml/free.
+CRISPEMBED_API const char * crispembed_ocr_pipeline_page_xml(void * ctx, const char * image_name, int * out_len);
+
 /// Versioned JSON snapshot for document review. Contains geometry provenance,
 /// regions, confidence availability/units, reading order, layout, tables,
 /// formulas, language and stage metrics. See docs/ocr-review-snapshot.md.
@@ -1786,8 +1793,9 @@ CRISPEMBED_API int crispembed_scan_cleanup_process_simple(void * ctx, const uint
 #define CRISPEMBED_OCR_ENGINE_MINERU25_PRO 25
 #define CRISPEMBED_OCR_ENGINE_OXR 26
 #define CRISPEMBED_OCR_ENGINE_LECTOR 27
+#define CRISPEMBED_OCR_ENGINE_EYNOLLAH 28
 // One past the highest assigned selector (append-only; grows with new engines).
-#define CRISPEMBED_OCR_ENGINE_COUNT 28
+#define CRISPEMBED_OCR_ENGINE_COUNT 29
 
 /// One pipeline stage: engine + models + cleanup + engine params + accept-gate.
 typedef struct crispembed_ocr_stage {
@@ -1807,6 +1815,7 @@ typedef struct crispembed_ocr_stage {
                           // 25=mineru25_pro (native basic page pipeline; CRISPEMBED_MINERU25_PRO)
                           // 26=oxr (recognition/read-order only; CRISPEMBED_OXR)
                           // 27=lector (4B v2 or 2B v1 page, fixed prompt, local model_a)
+                          // 28=eynollah (historical print; text line GGUF + CNN-RNN GGUF)
     const char * model_a; // det / single-model GGUF
     const char * model_b; // rec GGUF (dbnet_trocr / surya)
     const char * model_c; // optional line-orientation GGUF (PP-LCNet 0/180)

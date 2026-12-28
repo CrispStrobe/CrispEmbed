@@ -576,7 +576,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-607 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+611 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -828,6 +828,25 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_ESRGAN_BENCH` | on | off | bool | debug | `src/esrgan_sr.cpp` |  |
 | `CRISPEMBED_ESRGAN_GPU` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/esrgan_sr.cpp` |  |
 | `CRISPEMBED_ESRGAN_TILE` | value | unset | int | tuning / config | `src/esrgan_sr.cpp` |  |
+
+### eynollah_common
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_EYNOLLAH_WINOGRAD` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/eynollah_common.h` |  |
+
+### eynollah_ocr
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_EYNOLLAH_OCR` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/eynollah_ocr.cpp` |  |
+
+### eynollah_seg
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_EYNOLLAH_COLUMNS` | value | unset | int | tuning / config | `src/eynollah_seg.cpp` |  |
+| `CRISPEMBED_EYNOLLAH_SEG` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/eynollah_seg.cpp` |  |
 
 ### face_align
 

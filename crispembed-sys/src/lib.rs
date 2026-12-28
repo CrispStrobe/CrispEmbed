@@ -374,7 +374,7 @@ pub const CRISPEMBED_OCR_ENGINE_MINERU25_PRO: c_int = 25;
 pub const CRISPEMBED_OCR_ENGINE_OXR: c_int = 26;
 pub const CRISPEMBED_OCR_ENGINE_LECTOR: c_int = 27;
 /// One past the highest assigned selector.
-pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 28;
+pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 29;
 
 /// One fully-specified OCR pipeline stage (full per-stage builder). Field order
 /// must match `crispembed_ocr_stage` in crispembed.h exactly.
@@ -1175,6 +1175,13 @@ extern "C" {
 
     pub fn crispembed_ocr_pipeline_markdown(ctx: *mut c_void, out_len: *mut c_int)
         -> *const c_char;
+
+    /// PAGE XML of the last run. Owned by ctx; copy before another call.
+    pub fn crispembed_ocr_pipeline_page_xml(
+        ctx: *mut c_void,
+        image_name: *const c_char,
+        out_len: *mut c_int,
+    ) -> *const c_char;
 
     /// Additive JSON review snapshot. Owned by ctx; copy before another call.
     pub fn crispembed_ocr_pipeline_review_json(

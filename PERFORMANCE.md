@@ -1,3 +1,7 @@
+## Eynollah models for old print — 28 December 2026
+
+F16 on a four-core x86 machine: the text line model takes 0.93 s per tile with four threads and 2.4 s with one, against 0.95 s and 3.2 s for the original in ONNX Runtime. Line OCR takes 0.23 s and 0.54 s per line. See the [measurements](tests/results/htr/eynollah/README.md).
+
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
 On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.

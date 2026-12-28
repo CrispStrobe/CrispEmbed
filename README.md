@@ -512,6 +512,7 @@ unified `crispembed_ocr_model_*` C API. Available through CLI (`--ocr`), server
 | **jina-ocr-v1** | SAM + CLIP-L + DeepSeek-V2 MoE (Unlimited-OCR engine) | 3.4B (570M active) | Doc OCR → Markdown; text exact vs transformers | CC BY-NC 4.0 |
 | **Qari-OCR** | Qwen2-VL-2B + LoRA | 2B | Arabic OCR with diacritics | Apache-2.0 |
 | **Medieval manuscripts (convert it yourself)** | Kraken PP-OCRv6 lines + BLLA line finding, or TrOCR for Latin | 2–640 MB | No download by name yet; output matches the originals, but only rendered text was read so far. See the [record](HISTORY.md#medieval-manuscript-htr--25-december-2026) | Apache-2.0 / MIT |
+| **[Old printed books (convert it yourself)](docs/eynollah.md)** | Eynollah text lines + CNN-RNN | 128 MB for both | Fraktur and other historical print, PAGE XML output. 0.7 % character errors on four pages of 1819, Tesseract 8.8 % | CC BY 4.0 |
 | **LFM2.5-VL** | SigLIP2 NaFlex 400M + LFM2 hybrid conv/attn 3B | 3.4B | Doc OCR (VLM); needs `CRISPEMBED_ACCEPT_LFM_LICENSE=1` | LFM-1.0 (revenue-capped) |
 
 <a id="document-vlm-qualification-status-20-december-2026"></a>

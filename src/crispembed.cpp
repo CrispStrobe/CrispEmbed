@@ -6131,6 +6131,7 @@ extern "C" void crispembed_free(crispembed_context * ctx) {
 #include "ocr_pipeline.h"
 #include "ocr_pipeline_pool.h"
 #include "ocr_orchestrator.h"
+#include "page_xml.h"
 #include "ocr_review.h"
 #include <limits>
 #include "layout_detect.h"
@@ -6279,6 +6280,7 @@ struct ocr_pipeline_orch_wrapper {
     std::string full_text;
     std::string markdown;
     std::string review_json;
+    std::string page_xml;
     bool has_run = false;
     bool punctuation_configured = false;
     void * punct = nullptr; // optional post-OCR punctuation/spacing restorer
@@ -6493,6 +6495,20 @@ extern "C" const char * crispembed_ocr_pipeline_markdown(void * ctx, int * out_l
     return w->markdown.empty() ? nullptr : w->markdown.c_str();
 }
 
+extern "C" const char * crispembed_ocr_pipeline_page_xml(void * ctx, const char * image_name, int * out_len) {
+    if (out_len) *out_len = 0;
+    auto * w = (ocr_pipeline_orch_wrapper *)ctx;
+    if (!w || !w->has_run) return nullptr;
+    try {
+        w->page_xml = page_xml::render(w->last, image_name ? image_name : "");
+    } catch (...) {
+        w->page_xml.clear(); // must not cross the C ABI
+    }
+    if (w->page_xml.empty() || w->page_xml.size() > (size_t)std::numeric_limits<int>::max()) return nullptr;
+    if (out_len) *out_len = (int)w->page_xml.size();
+    return w->page_xml.c_str();
+}
+
 extern "C" const char * crispembed_ocr_pipeline_review_json(void * ctx, int * out_len) {
     if (out_len) *out_len = 0;
     if (!ctx) return nullptr;
@@ -6575,6 +6591,8 @@ static ocr_orchestrator::engine map_engine(int e) {
         return E::oxr;
     case 27:
         return E::lector;
+    case 28:
+        return E::eynollah;
     default:
         return E::dbnet_trocr;
     }

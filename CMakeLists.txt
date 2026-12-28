@@ -382,6 +382,7 @@ list(APPEND CRISPEMBED_SOURCES src/kraken_blla.cpp)
 list(APPEND CRISPEMBED_SOURCES src/kraken_line_image.cpp)
 list(APPEND CRISPEMBED_SOURCES src/eynollah_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/eynollah_seg.cpp)
+list(APPEND CRISPEMBED_SOURCES src/page_xml.cpp)
 list(APPEND CRISPEMBED_SOURCES src/surya_det.cpp)
 list(APPEND CRISPEMBED_SOURCES src/mixtex_ocr.cpp)
 list(APPEND CRISPEMBED_SOURCES src/qwen2vl_ocr.cpp)
@@ -882,6 +883,9 @@ target_link_libraries(test-gliner-diff PRIVATE crispembed)
 
 add_executable(test-scan-cleanup tests/test_scan_cleanup.cpp)
 target_link_libraries(test-scan-cleanup PRIVATE crispembed)
+add_executable(test-page-xml tests/test_page_xml.cpp)
+target_link_libraries(test-page-xml PRIVATE crispembed)
+
 add_executable(test-ocr-orchestrator tests/test_ocr_orchestrator.cpp)
 target_link_libraries(test-ocr-orchestrator PRIVATE crispembed)
 
@@ -1840,6 +1844,7 @@ install(FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.marker
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.sheenbidi
     ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.kraken-line-image
+    ${CMAKE_CURRENT_SOURCE_DIR}/NOTICE.eynollah
     ${CMAKE_CURRENT_SOURCE_DIR}/licenses/oxr-LICENSE
     ${CMAKE_CURRENT_SOURCE_DIR}/licenses/oxr-NOTICE
     DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/crispembed

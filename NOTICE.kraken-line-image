@@ -1,5 +1,5 @@
-src/kraken_line_image.cpp and the right-to-left reading order in
-src/kraken_blla.cpp are C++ ports of parts of Kraken 7.3
+src/kraken_line_image.cpp and the region reading order in src/kraken_blla.cpp and
+src/ocr_reading_order.h are C++ ports of parts of Kraken 7.3
 (https://github.com/mittagessen/kraken), Copyright 2019 Benjamin Kiessling,
 Apache License 2.0. Changed: translated to C++ and reduced to what is used here.
 

@@ -1,3 +1,15 @@
+## Old printed books with Eynollah's models — 28 December 2026
+
+The text line and line OCR models of Eynollah, the segmentation and reading program of
+the OCR-D project, now [run in ggml](docs/eynollah.md) as `--ocr-engine eynollah`. On
+four pages of 1819 the character error rate is 0.72 %, against 8.84 % for Tesseract's
+`deu_latf` ([measurements](tests/results/htr/eynollah/README.md)). Line detection finds
+the same 733 of 763 lines as the original. Winograd convolutions made both models two to
+three and a half times faster, which puts the text line model level with ONNX Runtime on four threads.
+
+`--output-format page` writes PAGE XML with line outlines, regions and reading order.
+Columns are read one after the other: 678 of 687 neighbouring line pairs are in order.
+
 ## Kraken line images and right-to-left order — 28 December 2026
 
 `crispembed_line_image` cuts a text line out of a page as Kraken 7.3 does: black

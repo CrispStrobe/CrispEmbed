@@ -67,6 +67,7 @@ enum class engine {
     mineru25_pro,      // experimental MinerU2.5-Pro native basic two-step page extraction
     oxr,               // experimental OXR recognition/read-order model; no implicit layout detector
     lector,            // 27, historical Latin print, fixed page prompt
+    eynollah,          // 28, Eynollah text lines + CNN-RNN recogniser (historical print)
 };
 
 // Image category used to pick a chain. `auto_detect` runs the classifier.

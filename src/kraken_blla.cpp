@@ -1,4 +1,5 @@
 #include "kraken_blla.h"
+#include "ocr_reading_order.h"
 
 #include "core/cpu_ops.h"
 #include "core/env_gate.h"
@@ -391,10 +392,8 @@ static int connected_components_8(const std::vector<uint8_t> & mask, int h, int 
 // block lies across them.
 // ---------------------------------------------------------------------------
 
-struct Extent {
-    float x0 = 0.0f, y0 = 0.0f, x1 = 0.0f, y1 = 0.0f;
-    bool operator==(const Extent & o) const { return x0 == o.x0 && y0 == o.y0 && x1 == o.x1 && y1 == o.y1; }
-};
+using Extent = ocr_reading_order::extent;
+using ocr_reading_order::order_extents;
 
 static Extent extent_of(const std::vector<Point2f> & pts) {
     Extent e{ pts[0].x, pts[0].y, pts[0].x, pts[0].y };
@@ -405,48 +404,6 @@ static Extent extent_of(const std::vector<Point2f> & pts) {
         e.y1 = std::max(e.y1, p.y);
     }
     return e;
-}
-
-static std::vector<size_t> order_extents(const std::vector<Extent> & b, bool rtl) {
-    const size_t n = b.size();
-    auto separated = [&](const Extent & u, const Extent & v) {
-        for (const auto & w : b) {
-            if (w == u || w == v) continue;
-            if (w.y1 < std::min(u.y0, v.y0) || w.y0 > std::max(u.y1, v.y1)) continue;
-            if (w.x0 < std::min(u.x1, v.x1) && w.x1 > std::max(u.x0, v.x0)) return true;
-        }
-        return false;
-    };
-    auto before = [&](size_t i, size_t j) {
-        const Extent &u = b[i], &v = b[j];
-        if (u.x0 < v.x1 && u.x1 > v.x0) return u.y0 < v.y0;
-        const bool first = rtl ? v.x1 <= u.x0 : u.x1 <= v.x0;
-        return i != j && first && !separated(u, v);
-    };
-    // Depth-first topological sort with an explicit stack of (node, next predecessor).
-    std::vector<uint8_t> seen(n, 0);
-    std::vector<size_t> out;
-    out.reserve(n);
-    std::vector<std::pair<size_t, size_t>> stack;
-    for (size_t k = 0; k < n; ++k) {
-        if (seen[k]) continue;
-        seen[k] = 1;
-        stack.push_back({ k, 0 });
-        while (!stack.empty()) {
-            const size_t node = stack.back().first;
-            size_t i = stack.back().second;
-            while (i < n && (seen[i] || !before(i, node))) ++i;
-            stack.back().second = i + 1;
-            if (i < n) {
-                seen[i] = 1;
-                stack.push_back({ i, 0 });
-            } else {
-                out.push_back(node);
-                stack.pop_back();
-            }
-        }
-    }
-    return out;
 }
 
 static Point2f polyline_middle(const std::vector<Point2f> & pts) {

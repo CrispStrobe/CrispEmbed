@@ -777,7 +777,7 @@ int main(int argc, char ** argv) {
         fprintf(stderr, "  --ocr-det MODEL   detection model (required with --ocr-pipeline unless --ocr-engine)\n");
         fprintf(stderr, "  --ocr-rec MODEL   recognition model (required with --ocr-pipeline unless --ocr-engine)\n");
         fprintf(stderr, "  --ocr-engine NAME explicit pipeline engine (ppocrv6, tesseract, easyocr, got, glm, "
-                        "qwen35-ocr, ovisocr2, ovisocr3, lector, ...);\n");
+                        "qwen35-ocr, ovisocr2, ovisocr3, lector, eynollah, ...);\n");
         fprintf(stderr, "                    engine names and model defaults match the CLI's --ocr-engine\n");
         fprintf(stderr, "  --ocr-cls MODEL   optional PP-LCNet 0/180 line-orientation classifier\n");
         fprintf(stderr, "  --table MODEL     Tesseract-LSTM table-cell model (optional)\n");
@@ -1681,11 +1681,16 @@ int main(int argc, char ** argv) {
             if (n == "mineru25-pro" || n == "mineru25_pro") return 25;
             if (n == "oxr" || n == "oxr-1.0") return 26;
             if (n == "lector") return 27;
+            if (n == "eynollah") return 28;
             if (n == "minicpm-ocr" || n == "minicpm_ocr") return 23;
             if (n == "teleocr") return 24;
             return 0; // dbnet_trocr
         };
         const int eid = eng_id(ocr_engine_name);
+        if (eid == 28 && (ocr_det_model_path.empty() || ocr_rec_model_path.empty())) {
+            fprintf(stderr, "error: --ocr-engine eynollah needs --ocr-det (text line GGUF) and --ocr-rec\n");
+            return 1;
+        }
         const bool is_vlm = (eid >= 2 && eid <= 5) || (eid >= 8 && eid <= 13) || eid == 14 || eid == 18 || eid == 20 ||
                             eid == 21 || eid == 22 || eid == 23 || eid == 24 || eid == 25 || eid == 26 || eid == 27;
         if ((eid == 14 || eid == 15 || eid == 20 || eid == 21 || eid == 22 || eid == 24) &&

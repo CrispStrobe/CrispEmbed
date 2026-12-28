@@ -10,6 +10,7 @@
 #include "eynollah_common.h"
 
 #include <array>
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 
@@ -55,7 +56,7 @@ void thin(std::vector<uint8_t> & m, int w, int h) {
 }
 
 struct Component {
-    std::vector<std::array<int, 2>> outline;
+    std::vector<std::array<float, 2>> outline; // pixel (x, y) covers x..x+1, y..y+1
     double area = 0, score = 0;
     int x0 = 0, y0 = 0, x1 = 0, y1 = 0;
 };
@@ -94,39 +95,33 @@ std::vector<Component> components(const std::vector<uint8_t> & label, const std:
             }
         }
         c.score /= (double)pixels;
-        // Moore tracing, clockwise from the topmost-leftmost pixel, entered from the west.
+        // Walk clockwise along the pixel edges with the component on the right, and join the
+        // middles of the edges. Unlike a line through pixel centres, this never touches
+        // itself where the component is one pixel wide.
         const int sx = (int)(start % (size_t)w), sy = (int)(start / (size_t)w);
         const auto mine = [&](int x, int y) {
             return x >= 0 && y >= 0 && x < w && y < h && id[(size_t)y * w + x] == me;
         };
-        int x = sx, y = sy, from = 4, first = -1;
-        std::vector<std::array<int, 2>> pts;
-        std::vector<int> steps;
-        for (;;) {
-            int k = 0;
-            while (k < 8 && !mine(x + dx[(from + 1 + k) & 7], y + dy[(from + 1 + k) & 7])) ++k;
-            if (k == 8) { // a single pixel
-                pts.push_back({ x, y });
-                break;
-            }
-            const int dir = (from + 1 + k) & 7;
-            if (x == sx && y == sy) {
-                if (first < 0)
-                    first = dir;
-                else if (dir == first)
-                    break;
-            }
-            pts.push_back({ x, y });
-            steps.push_back(dir);
-            x += dx[dir], y += dy[dir];
-            from = (dir + 4) & 7;
-            // Start from the background pixel seen just before this move.
+        static const int ex[4] = { 1, 0, -1, 0 }, ey[4] = { 0, 1, 0, -1 };   // direction
+        static const int rx[4] = { 0, -1, -1, 0 }, ry[4] = { 0, 0, -1, -1 }; // pixel ahead right
+        static const int lx[4] = { 0, 0, -1, -1 }, ly[4] = { -1, 0, 0, -1 }; // pixel ahead left
+        int x = sx, y = sy, dir = 0;
+        std::vector<std::array<float, 2>> pts;
+        do {
+            pts.push_back({ x + 0.5f * ex[dir], y + 0.5f * ey[dir] });
+            x += ex[dir], y += ey[dir];
+            if (mine(x + lx[dir], y + ly[dir]))
+                dir = (dir + 3) & 3;
+            else if (!mine(x + rx[dir], y + ry[dir]))
+                dir = (dir + 1) & 3;
+        } while (x != sx || y != sy || dir != 0);
+        for (size_t i = 0, n = pts.size(); i < n; ++i) {
+            const auto &p = pts[(i + n - 1) % n], &q = pts[i], &r = pts[(i + 1) % n];
+            c.area += 0.5 * ((double)p[0] * q[1] - (double)q[0] * p[1]);
+            if ((q[0] - p[0]) * (r[1] - q[1]) != (q[1] - p[1]) * (r[0] - q[0])) c.outline.push_back(q); // a corner
         }
-        for (size_t i = 0, j = pts.size() - 1; i < pts.size(); j = i++)
-            c.area += 0.5 * ((double)pts[j][0] * pts[i][1] - (double)pts[i][0] * pts[j][1]);
-        c.area = std::fabs(c.area);
-        for (size_t i = 0; i < pts.size(); ++i) // keep only corners
-            if (steps.empty() || steps[i] != steps[(i + steps.size() - 1) % steps.size()]) c.outline.push_back(pts[i]);
+        // As OpenCV measures it, through the centres of the border pixels.
+        c.area = std::fabs(c.area) - 0.5 * (double)pts.size() + 1.5;
         out.push_back(std::move(c));
     }
     return out;
@@ -138,6 +133,8 @@ struct eynollah_seg_context {
     eynollah::Model model;
     int tile_h = 0, tile_w = 0, classes = 0, layers = 0, heads = 6;
     std::string role, error, json;
+    std::vector<eynollah_seg_line> lines;
+    std::vector<std::vector<float>> points;
     std::vector<std::string> names;
     ggml_tensor *input = nullptr, *output = nullptr;
     std::vector<uint8_t> label;
@@ -399,31 +396,85 @@ extern "C" const uint8_t * eynollah_seg_labels(eynollah_seg_context * ctx, const
     return ctx->label.data();
 }
 
-extern "C" const char * eynollah_seg_lines(eynollah_seg_context * ctx, const uint8_t * px, int w, int h, int channels,
-                                           int work_width) {
-    if (!ctx) return nullptr;
+// Text width of the page over the width of its typical line, weighted by line width so
+// that short lines and page numbers do not count.
+static int count_columns(const std::vector<eynollah_seg_line> & lines) {
+    if (lines.empty()) return 1;
+    std::vector<float> left, right, width;
+    double total = 0;
+    for (const auto & l : lines) {
+        left.push_back(l.x0);
+        right.push_back(l.x1);
+        width.push_back(l.x1 - l.x0);
+        total += width.back();
+    }
+    std::sort(left.begin(), left.end());
+    std::sort(right.begin(), right.end());
+    std::sort(width.begin(), width.end());
+    const size_t edge = lines.size() / 20;
+    double sum = 0;
+    size_t k = 0;
+    while (k + 1 < width.size() && (sum += width[k]) < total / 2) ++k;
+    const float extent = right[right.size() - 1 - edge] - left[edge];
+    return std::clamp((int)std::lround(extent / std::max(width[k], 1.0f)), 1, 6);
+}
+
+extern "C" const eynollah_seg_line * eynollah_seg_find_lines(eynollah_seg_context * ctx, const uint8_t * px, int w,
+                                                             int h, int channels, int work_width, int * n_lines) {
+    if (n_lines) *n_lines = -1;
+    if (!ctx || !n_lines) return nullptr;
     if (ctx->role != "textline") {
         ctx->error = "this model does not find text lines";
         return nullptr;
     }
-    if (!ctx->run(px, w, h, channels, work_width)) return nullptr;
-    auto found = components(ctx->label, ctx->score, ctx->out_w, ctx->out_h, 1);
-    const double smallest = 3e-5 * ctx->out_w * ctx->out_h, fx = (double)w / ctx->out_w, fy = (double)h / ctx->out_h;
-    found.erase(std::remove_if(found.begin(), found.end(),
-                               [&](const Component & c) { return c.area < smallest || c.outline.size() < 3; }),
-                found.end());
-    std::stable_sort(found.begin(), found.end(),
-                     [](const Component & a, const Component & b) { return a.y0 + a.y1 < b.y0 + b.y1; });
+    static const int widths[] = { 1000, 1500, 2000, 2500, 3000, 4000 };
+    const char * env = std::getenv("CRISPEMBED_EYNOLLAH_COLUMNS");
+    const int fixed = env ? std::atoi(env) : 0;
+    const bool search = work_width == 0 && (fixed < 1 || fixed > 6);
+    if (work_width == 0) work_width = widths[search ? 0 : fixed - 1];
+    for (;;) {
+        if (!ctx->run(px, w, h, channels, work_width)) return nullptr;
+        auto found = components(ctx->label, ctx->score, ctx->out_w, ctx->out_h, 1);
+        const double smallest = 3e-5 * ctx->out_w * ctx->out_h;
+        const float fx = (float)w / ctx->out_w, fy = (float)h / ctx->out_h;
+        std::stable_sort(found.begin(), found.end(),
+                         [](const Component & a, const Component & b) { return a.y0 + a.y1 < b.y0 + b.y1; });
+        ctx->lines.clear();
+        ctx->points.clear();
+        for (const Component & c : found) {
+            if (c.area < smallest || c.outline.size() < 3) continue;
+            std::vector<float> p;
+            for (const auto & o : c.outline) {
+                p.push_back(o[0] * fx);
+                p.push_back(o[1] * fy);
+            }
+            ctx->points.push_back(std::move(p));
+            ctx->lines.push_back({ ctx->points.back().data(), (int)c.outline.size(), c.x0 * fx, c.y0 * fy,
+                                   (c.x1 + 1) * fx, (c.y1 + 1) * fy, (float)c.score });
+        }
+        const int columns = search && work_width == widths[0] ? count_columns(ctx->lines) : 1;
+        if (columns == 1) break;
+        work_width = widths[columns - 1];
+    }
+    *n_lines = (int)ctx->lines.size();
+    return ctx->lines.data();
+}
+
+extern "C" const char * eynollah_seg_lines(eynollah_seg_context * ctx, const uint8_t * px, int w, int h, int channels,
+                                           int work_width) {
+    int n = 0;
+    const eynollah_seg_line * lines = eynollah_seg_find_lines(ctx, px, w, h, channels, work_width, &n);
+    if (n < 0) return nullptr;
     char buf[160];
     snprintf(buf, sizeof(buf), "{\"width\":%d,\"height\":%d,\"lines\":[", w, h);
     ctx->json = buf;
-    for (size_t i = 0; i < found.size(); ++i) {
-        const Component & c = found[i];
-        snprintf(buf, sizeof(buf), "%s{\"id\":\"l%zu\",\"score\":%.4f,\"bbox\":[%.1f,%.1f,%.1f,%.1f],\"boundary\":[",
-                 i ? "," : "", i, c.score, c.x0 * fx, c.y0 * fy, (c.x1 + 1) * fx, (c.y1 + 1) * fy);
+    for (int i = 0; i < n; ++i) {
+        const eynollah_seg_line & l = lines[i];
+        snprintf(buf, sizeof(buf), "%s{\"id\":\"l%d\",\"score\":%.4f,\"bbox\":[%.1f,%.1f,%.1f,%.1f],\"boundary\":[",
+                 i ? "," : "", i, l.score, l.x0, l.y0, l.x1, l.y1);
         ctx->json += buf;
-        for (size_t k = 0; k < c.outline.size(); ++k) {
-            snprintf(buf, sizeof(buf), "%s[%.1f,%.1f]", k ? "," : "", c.outline[k][0] * fx, c.outline[k][1] * fy);
+        for (int k = 0; k < l.n_points; ++k) {
+            snprintf(buf, sizeof(buf), "%s[%.1f,%.1f]", k ? "," : "", l.boundary[k * 2], l.boundary[k * 2 + 1]);
             ctx->json += buf;
         }
         ctx->json += "]}";
