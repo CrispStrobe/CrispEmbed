@@ -215,4 +215,27 @@ template <class Region> std::vector<int> columns(const std::vector<Region> & reg
     return line_cutter(std::move(box)).order();
 }
 
+struct line_region {
+    extent box;
+    std::vector<int> lines;
+};
+
+// Joins consecutive lines of a reading order that lie below each other in one column.
+inline std::vector<line_region> line_regions(const std::vector<int> & order, const std::vector<extent> & boxes) {
+    std::vector<line_region> regions;
+    for (int i : order) {
+        const extent & b = boxes[(size_t)i];
+        const float h = b.y1 - b.y0;
+        extent * r = regions.empty() ? nullptr : &regions.back().box;
+        // Below the last line, no more than two line heights away, and in its column.
+        if (!r || b.y0 + h / 2 <= r->y1 - h / 2 || b.y0 - r->y1 >= 2 * h || b.x0 >= r->x1 || b.x1 <= r->x0) {
+            regions.push_back({ b, { i } });
+            continue;
+        }
+        *r = { std::min(r->x0, b.x0), std::min(r->y0, b.y0), std::max(r->x1, b.x1), std::max(r->y1, b.y1) };
+        regions.back().lines.push_back(i);
+    }
+    return regions;
+}
+
 } // namespace ocr_reading_order

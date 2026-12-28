@@ -8,6 +8,7 @@
 #include "eynollah_seg.h"
 
 #include "eynollah_common.h"
+#include "eynollah_seg_json.h"
 
 #include <array>
 #include <cstdlib>
@@ -465,21 +466,10 @@ extern "C" const char * eynollah_seg_lines(eynollah_seg_context * ctx, const uin
     int n = 0;
     const eynollah_seg_line * lines = eynollah_seg_find_lines(ctx, px, w, h, channels, work_width, &n);
     if (n < 0) return nullptr;
-    char buf[160];
-    snprintf(buf, sizeof(buf), "{\"width\":%d,\"height\":%d,\"lines\":[", w, h);
-    ctx->json = buf;
-    for (int i = 0; i < n; ++i) {
-        const eynollah_seg_line & l = lines[i];
-        snprintf(buf, sizeof(buf), "%s{\"id\":\"l%d\",\"score\":%.4f,\"bbox\":[%.1f,%.1f,%.1f,%.1f],\"boundary\":[",
-                 i ? "," : "", i, l.score, l.x0, l.y0, l.x1, l.y1);
-        ctx->json += buf;
-        for (int k = 0; k < l.n_points; ++k) {
-            snprintf(buf, sizeof(buf), "%s[%.1f,%.1f]", k ? "," : "", l.boundary[k * 2], l.boundary[k * 2 + 1]);
-            ctx->json += buf;
-        }
-        ctx->json += "]}";
-    }
-    ctx->json += "]}";
+    std::vector<ocr_reading_order::extent> boxes;
+    for (int i = 0; i < n; ++i) boxes.push_back({ lines[i].x0, lines[i].y0, lines[i].x1, lines[i].y1 });
+    ctx->json = eynollah_seg_json(
+        lines, ocr_reading_order::line_regions(ocr_reading_order::line_cutter(boxes).order(), boxes), w, h);
     return ctx->json.c_str();
 }
 

@@ -28,6 +28,10 @@ const char * eynollah_ocr_line(eynollah_ocr_context * ctx, const float * boundar
 // Returns 0 if the line has no ink.
 int eynollah_ocr_baseline(const eynollah_ocr_context * ctx, float out[4]);
 
+// The same line bent where it would leave the outline that was read, as PAGE XML needs it.
+// Sets *xy to x,y pairs owned by ctx until the next line and returns their number, or 0.
+int eynollah_ocr_baseline_path(eynollah_ocr_context * ctx, const float ** xy);
+
 // Read a whole image as one line.
 const char * eynollah_ocr_recognize(eynollah_ocr_context * ctx, const uint8_t * pixels, int width, int height,
                                     int channels, float * confidence);

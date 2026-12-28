@@ -1,10 +1,17 @@
 // Reading order for columns and the PAGE XML export, without a model.
+#include "eynollah_seg_json.h"
 #include "ocr_reading_order.h"
 #include "page_xml.h"
 
+#include <clocale>
 #include <cstdio>
 #include <cstdlib>
+#include <locale>
 #include <string>
+
+struct comma : std::numpunct<char> {
+    char do_decimal_point() const override { return ','; }
+};
 
 static int failures = 0;
 #define CHECK(x)                                                                                                       \
@@ -87,6 +94,26 @@ int main() {
         const std::string points = page.substr(at + 18, page.find('"', at + 18) - at - 18);
         CHECK(points.substr(0, 5) == "1,36 ");
         CHECK(std::atoi(points.substr(points.rfind(' ') + 1).c_str()) >= 105);
+    }
+    {
+        // Two columns of two lines, then a line far below the second column.
+        const std::vector<ocr_reading_order::extent> b = {
+            { 0, 0, 100, 10 }, { 0, 12, 100, 22 }, { 120, 0, 220, 10 }, { 120, 12, 220, 22 }, { 120, 90, 220, 100 }
+        };
+        const auto regions = ocr_reading_order::line_regions({ 0, 1, 2, 3, 4 }, b);
+        CHECK(regions.size() == 3 && regions[0].lines == std::vector<int>({ 0, 1 }) && regions[1].lines.size() == 2);
+        // Coordinates survive the JSON exactly, also where the desktop writes 0,5.
+        const float outline[] = { 0.5f, 466.963f, 9.25f, 467.0f, 9.25f, 480.0f };
+        const eynollah_seg_line line = { outline, 3, 0.5f, 466.963f, 9.25f, 480.0f, 0.75f };
+        std::setlocale(LC_ALL, "de_DE.UTF-8");
+        std::locale::global(std::locale(std::locale::classic(), new comma));
+        const std::string json = eynollah_seg_json(&line, { { { 0.5f, 466.963f, 9.25f, 480.0f }, { 0 } } }, 10, 500);
+        std::locale::global(std::locale::classic());
+        std::setlocale(LC_ALL, "C");
+        CHECK(json.find("\"boundary\":[[0.5,466.963") != std::string::npos);
+        CHECK(json.find("\"score\":0.75,") != std::string::npos);
+        CHECK(std::strtof(json.c_str() + json.find("[[0.5,", json.find("boundary")) + 6, nullptr) == 466.963f);
+        CHECK(regions[1].box == (ocr_reading_order::extent{ 120, 0, 220, 22 }));
     }
     CHECK(xml.find("<Baseline") == xml.rfind("<Baseline")); // three pixels are too short for one
     CHECK(has("<Coords points=\"0,60 480,60 480,94 0,94\"/>"));

@@ -8,6 +8,7 @@
 
 #include "core/cpu_ops.h"
 #include "eynollah_common.h"
+#include "line_baseline.h"
 
 #include <cstring>
 #include <map>
@@ -152,6 +153,7 @@ struct eynollah_ocr_context {
     std::vector<uint8_t> page_bgr, page_binary;
     float baseline[4] = { 0, 0, 0, 0 };
     bool has_baseline = false;
+    std::vector<float> outline, path; // of the last line, x,y pairs
     std::string text, error;
 
     ggml_tensor * lstm(const Lstm & l, ggml_tensor * x, bool reverse) {
@@ -393,6 +395,15 @@ extern "C" int eynollah_ocr_baseline(const eynollah_ocr_context * ctx, float out
     return 1;
 }
 
+extern "C" int eynollah_ocr_baseline_path(eynollah_ocr_context * ctx, const float ** xy) {
+    if (xy) *xy = nullptr;
+    if (!ctx || !xy || !ctx->has_baseline) return 0;
+    ctx->path = line_baseline::inside({ ctx->baseline, ctx->baseline + 4 }, ctx->outline);
+    if (ctx->path.size() < 4) return 0;
+    *xy = ctx->path.data();
+    return (int)ctx->path.size() / 2;
+}
+
 extern "C" const char * eynollah_ocr_line(eynollah_ocr_context * ctx, const float * pts, int n, float * confidence) {
     if (!ctx) return nullptr;
     ctx->error.clear();
@@ -403,6 +414,7 @@ extern "C" const char * eynollah_ocr_line(eynollah_ocr_context * ctx, const floa
         ctx->error = ctx->page_bgr.empty() ? "no page set" : "a line needs at least three points";
         return nullptr;
     }
+    ctx->outline.assign(pts, pts + 2 * (size_t)n);
     std::vector<double> px((size_t)n), py((size_t)n);
     for (int i = 0; i < n; ++i) {
         if (!std::isfinite(pts[2 * i]) || !std::isfinite(pts[2 * i + 1])) {

@@ -43,9 +43,13 @@ typedef struct eynollah_seg_line {
 const eynollah_seg_line * eynollah_seg_find_lines(eynollah_seg_context * ctx, const uint8_t * pixels, int width,
                                                   int height, int channels, int work_width, int * n_lines);
 
-// The same as JSON owned by ctx:
-//   {"width": W, "height": H, "lines": [{"id": "l0", "boundary": [[x,y],...],
-//    "bbox": [x0,y0,x1,y1], "score": 0.98}]}
+// The same in reading order, column by column, as JSON owned by ctx. It has the fields of
+// crispembed_blla_segment(); lines have no baseline until they are read, see
+// eynollah_ocr_baseline_path().
+//   {"width": W, "height": H,
+//    "regions": [{"id": "r0", "type": "text", "score": 1, "bbox": [x0,y0,x1,y1], "polygon": [[x,y],...]}],
+//    "lines": [{"id": "l0", "type": "default", "region_id": "r0", "score": 0.98,
+//               "bbox": [x0,y0,x1,y1], "baseline": [], "boundary": [[x,y],...]}]}
 const char * eynollah_seg_lines(eynollah_seg_context * ctx, const uint8_t * pixels, int width, int height, int channels,
                                 int work_width);
 

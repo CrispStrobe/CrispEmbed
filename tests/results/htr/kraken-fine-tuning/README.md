@@ -45,3 +45,7 @@ PaddleOCR's tiny, small and medium recognisers share the code. On eight lines ea
 stays the same. With `CRISPEMBED_PPOCRV6_NO_GRAPH=1` the time falls from 1.1, 5.5 and 20.4 s
 to 0.7, 2.8 and 8.5 s, less than their ggml graph needs here (1.6, 3.7 and 12.1 to 16.1 s). The
 default stays the graph until this is checked on other machines and with more threads.
+
+CrispFolio reads corrected lines with the same line images: 1.30 % on the 116 test lines with
+the tuned model, against 4.55 % when it cuts the box around each line (difference 2.8 to 3.8
+points, 95 % bootstrap interval over lines).

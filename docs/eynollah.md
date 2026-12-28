@@ -29,6 +29,12 @@ baselines, text and confidence. OCR-D and Kraken read these files. In an OCR-D
 workflow, use the [processor](../tools/ocrd/README.md). From C, use engine `CRISPEMBED_OCR_ENGINE_EYNOLLAH` and
 `crispembed_ocr_pipeline_page_xml()`.
 
+To read lines one by one, for example after correcting their outlines, use
+`eynollah_seg_lines()` for lines and regions in reading order, then
+`eynollah_ocr_set_page()`, `eynollah_ocr_line()` and `eynollah_ocr_baseline_path()`
+([`eynollah_seg.h`](../src/eynollah_seg.h), [`eynollah_ocr.h`](../src/eynollah_ocr.h)).
+CrispFolio reads pages this way.
+
 - The page is read as scanned, without cleanup.
 - The number of columns is estimated from the line widths. Set
   `CRISPEMBED_EYNOLLAH_COLUMNS` to 1–6 if it is wrong.
