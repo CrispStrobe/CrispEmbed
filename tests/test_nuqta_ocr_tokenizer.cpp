@@ -1,9 +1,10 @@
 // Read JSON controls from standard input. All expected IDs and bytes must be
 // produced independently by the original tokenizer before launching this test.
+#include "core/clean_exit.h"
 #include "nuqta_ocr_tokenizer.h"
 #include <iostream>
 
-int main(int argc, char ** argv) {
+static int crispembed_test_main(int argc, char ** argv) {
     try {
         bool large = argc == 3 && std::string(argv[2]) == "--4b";
         if (argc != 2 && !large) throw std::runtime_error("expected original tokenizer.json [--4b]");
@@ -57,4 +58,8 @@ int main(int argc, char ** argv) {
         std::cerr << e.what() << '\n';
         return 2;
     }
+}
+
+int main(int argc, char ** argv) {
+    core_util::clean_exit(crispembed_test_main(argc, argv));
 }

@@ -1,6 +1,7 @@
 // Diagnostic only. Pinned Nuqta 0.8B weights and trusted reference from nuqta_ocr_dump.py.
 // Default: replay original IDs and RGB. --png: independently compute both from
 // the file. --read: free generation with no reference loaded. No registration.
+#include "core/clean_exit.h"
 #include "nuqta_ocr_tokenizer.h"
 #include "nuqta_ocr_history.h"
 #include "core/json.h"
@@ -169,8 +170,8 @@ struct diagnostic {
                 require(std::rename((root + key + ".f32").c_str(), (root + name + ".f32").c_str()) == 0, name);
             }
         }
-        std::printf("%s %s %zu %.9g %.9g %.9g %.9g %.9g %.9g %.9g %zu %d\n", label, name.c_str(), data.size(), r.cos_min,
-                    r.cos_global, r.max_abs, r.mean_abs, r.rms, r.mine_norm, r.ref_norm, argmax / shape[0],
+        std::printf("%s %s %zu %.9g %.9g %.9g %.9g %.9g %.9g %.9g %zu %d\n", label, name.c_str(), data.size(),
+                    r.cos_min, r.cos_global, r.max_abs, r.mean_abs, r.rms, r.mine_norm, r.ref_norm, argmax / shape[0],
                     int(strict));
         if (exact) require(original == data, name);
         if (name.rfind("generated.scores.", 0) == 0) minimum = std::min(minimum, r.cos_global);
@@ -283,8 +284,8 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     if (trace) {
         test.label = "TRACE";
         decoder.layers.resize(2);
-        require(test.ref.meta("general.architecture") == "nuqta_ocr_prefill" &&
-                    test.ref.tensor_names().size() == 15, "prefill inventory");
+        require(test.ref.meta("general.architecture") == "nuqta_ocr_prefill" && test.ref.tensor_names().size() == 15,
+                "prefill inventory");
     }
     image_inputs image;
     if (tokenizer) {
@@ -324,8 +325,10 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     require(map_probe_vision(weights, visual) &&
                 vision_cpu(visual, vision_profile(), image.patches.data(), n, image.grid, threads, v),
             "vision");
-    if (trace) test.measure("prefill.vision.merger", v.merged, { decoder_width, n / 4 });
-    else if (!independent) test.vision(v, n);
+    if (trace)
+        test.measure("prefill.vision.merger", v.merged, { decoder_width, n / 4 });
+    else if (!independent)
+        test.vision(v, n);
     if (mode == "--inject-merger") v.merged = test.values("prefill.vision.merger", { decoder_width, n / 4 });
     floats hidden;
     require(embed_cpu(decoder.embedding, ids, hidden), "embedding");
@@ -352,17 +355,18 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
         const auto row_bytes = decoder.head->nb[1];
         for (int first = 0; first < vocab; first += tile_rows) {
             auto * tile = ggml_view_2d(head_context.get(), decoder.head, decoder_width,
-                                      std::min(tile_rows, vocab - first), row_bytes, size_t(first) * row_bytes);
+                                       std::min(tile_rows, vocab - first), row_bytes, size_t(first) * row_bytes);
             require(tile && ggml_backend_view_init(tile) == GGML_STATUS_SUCCESS, "head tile");
             head_tiles.push_back(tile);
         }
         decoder.head = head_tiles.front();
     }
     cache.get(decoder.head, threads);
-    auto decode_step = [&](const floats & values, const floats & axes, int tokens,
-                           const decoder_cache * previous, decoder_outputs & output) {
-        if (!decoder_cpu(decoder, attention_profile(), values.data(), axes.data(), 1, tokens, threads,
-                         previous, output, &cache)) return false;
+    auto decode_step = [&](const floats & values, const floats & axes, int tokens, const decoder_cache * previous,
+                           decoder_outputs & output) {
+        if (!decoder_cpu(decoder, attention_profile(), values.data(), axes.data(), 1, tokens, threads, previous, output,
+                         &cache))
+            return false;
         if (large) {
             output.logits.reserve(vocab);
             const float * last = output.norm.data() + size_t(tokens - 1) * decoder_width;
@@ -374,8 +378,7 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
         }
         return output.logits.size() == vocab;
     };
-    require(decode_step(hidden, positions.axes, t, nullptr, current),
-            "prefill");
+    require(decode_step(hidden, positions.axes, t, nullptr, current), "prefill");
     if (trace) {
         trace_prefill(test, decoder, current, hidden, modalities, cache);
         require(test.names.size() == 51, "prefill trace coverage");
@@ -392,8 +395,7 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
             test.measure("cached.decoder.inputs_embeds", token, { decoder_width, 1, 1 });
         }
         decoder_outputs next;
-        require(decode_step(token, axes, 1, &state.cache, next),
-                "decode");
+        require(decode_step(token, axes, 1, &state.cache, next), "decode");
         state = std::move(next);
         if (observe) test.decode("cached", state, 1);
     };
@@ -475,12 +477,12 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     test.measure("full_prefix.decoder.position_ids", positions.generation, { t + 1, 1, 4 }, true);
     test.measure("full_prefix.decoder.inputs_embeds", hidden, { decoder_width, t + 1, 1 });
     decoder_outputs full;
-    require(decode_step(hidden, positions.axes, t + 1, nullptr, full),
-            "full prefix");
+    require(decode_step(hidden, positions.axes, t + 1, nullptr, full), "full prefix");
     test.decode("full_prefix", full, t + 1);
     require(test.names.size() == compared_full + 2 * expected.size(), "generation coverage");
     if (history) {
-        require(history->names.size() == nuqta_ocr::history_layers.size() * expected.size(), "incomplete recurrent history");
+        require(history->names.size() == nuqta_ocr::history_layers.size() * expected.size(),
+                "incomplete recurrent history");
         std::printf("HISTORY steps=%zu comparisons=%zu strict_failures=%d\n", expected.size(), history->names.size(),
                     history->failures);
     }
@@ -499,7 +501,7 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
 }
 } // namespace
 
-int main(int argc, char ** argv) {
+static int crispembed_test_main(int argc, char ** argv) {
     try {
         auto start = std::chrono::steady_clock::now();
         const bool read = argc == 5 && string(argv[2]) == "--read";
@@ -509,8 +511,10 @@ int main(int argc, char ** argv) {
         string mode = read ? "--read" : argc == 4 ? argv[3] : "full";
         const bool audit = mode == "--operators" || mode == "--linear";
         const bool last_vision = mode == "--vision23";
-        require(read || png || audit || last_vision || argc == 3 || (argc == 4 && (mode == "--prefill" || mode == "--inject-merger" || mode == "--trace-prefill")),
-                "weights.gguf {--read tokenizer.json crop.png | ref.gguf [--operators|--linear|--vision23|--prefill|--trace-prefill|--inject-merger|--png "
+        require(read || png || audit || last_vision || argc == 3 ||
+                    (argc == 4 && (mode == "--prefill" || mode == "--inject-merger" || mode == "--trace-prefill")),
+                "weights.gguf {--read tokenizer.json crop.png | ref.gguf "
+                "[--operators|--linear|--vision23|--prefill|--trace-prefill|--inject-merger|--png "
                 "tokenizer.json crop.png|--history history.gguf tokenizer.json crop.png|"
                 "--cross history.gguf cross.gguf tokenizer.json crop.png]}");
         crop input;
@@ -519,16 +523,16 @@ int main(int argc, char ** argv) {
         require(!last_vision || large, "vision23 requires the 4B probe");
         if (read || png) {
             input.load(argv[argc - 1]);
-            tokenizer = std::make_unique<nuqta_ocr::tokenizer>(argv[argc - 2], large ?
-                nuqta_ocr::tokenizer::profile::large : nuqta_ocr::tokenizer::profile::small);
+            tokenizer = std::make_unique<nuqta_ocr::tokenizer>(
+                argv[argc - 2], large ? nuqta_ocr::tokenizer::profile::large : nuqta_ocr::tokenizer::profile::small);
         }
         auto meta = std::unique_ptr<gguf_context, decltype(&gguf_free)>(core_gguf::open_metadata(argv[1]), gguf_free);
-        require(meta && core_gguf::kv_str(meta.get(), "general.architecture", "") == "nuqta_ocr_probe" &&
-                    core_gguf::kv_str(meta.get(), "nuqta.recurrent", "") == spec.recurrent &&
-                    core_gguf::kv_str(meta.get(), "nuqta.source_revision", "") ==
-                        (large ? "fc8aea831e4280bbe6bd34418ad7d4bcd321e516" :
-                                 "a82bd43ace70f6bc3139a65e671541b6245a7ca6"),
-                "unexpected weights");
+        require(
+            meta && core_gguf::kv_str(meta.get(), "general.architecture", "") == "nuqta_ocr_probe" &&
+                core_gguf::kv_str(meta.get(), "nuqta.recurrent", "") == spec.recurrent &&
+                core_gguf::kv_str(meta.get(), "nuqta.source_revision", "") ==
+                    (large ? "fc8aea831e4280bbe6bd34418ad7d4bcd321e516" : "a82bd43ace70f6bc3139a65e671541b6245a7ca6"),
+            "unexpected weights");
         diagnostic test, history;
         cross_replay cross;
         if (!read) require(test.ref.load(argv[2]), "reference");
@@ -572,4 +576,8 @@ int main(int argc, char ** argv) {
         std::fprintf(stderr, "Invalid or incomplete probe: %s\n", e.what());
         return 2;
     }
+}
+
+int main(int argc, char ** argv) {
+    core_util::clean_exit(crispembed_test_main(argc, argv));
 }

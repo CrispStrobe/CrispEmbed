@@ -26,8 +26,8 @@ int dimension(std::string_view arg) {
 }
 
 void inspect(const char * decoder, const char * projector, const nuqta_ocr::profile & spec) {
-    auto text = own<gguf_free>(gguf_init_from_file(decoder, {true, nullptr}));
-    auto vision = own<gguf_free>(gguf_init_from_file(projector, {true, nullptr}));
+    auto text = own<gguf_free>(gguf_init_from_file(decoder, { true, nullptr }));
+    auto vision = own<gguf_free>(gguf_init_from_file(projector, { true, nullptr }));
     const auto error = nuqta_ocr::check_pair(text.get(), vision.get(), spec);
     if (!error.empty()) throw std::runtime_error(error);
 }
@@ -52,18 +52,19 @@ std::string read_page(const char * decoder, const char * projector, bool gpu, in
     auto chunks = own<mtmd_input_chunks_free>(mtmd_input_chunks_init());
     // Frozen /apply-template output with enable_thinking=false. mtmd inserts
     // the vision boundary tokens around the single media marker.
-    const std::string chat = std::string("<|im_start|>user\n") + mtmd_default_marker() +
+    const std::string chat =
+        std::string("<|im_start|>user\n") + mtmd_default_marker() +
         "Transcribe the Arabic text in this image exactly as written. Include only the diacritics "
         "(tashkeel) that are visible in the image.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
-    const mtmd_input_text input{chat.c_str(), chat.size(), true, true};
-    const mtmd_bitmap * images[] = {bitmap.get()};
+    const mtmd_input_text input{ chat.c_str(), chat.size(), true, true };
+    const mtmd_bitmap * images[] = { bitmap.get() };
     if (mtmd_tokenize(vision.get(), chunks.get(), &input, images, 1))
         throw std::runtime_error("image tokenization failed");
     const auto tokens = mtmd_helper_get_n_tokens(chunks.get());
     if (!tokens || tokens > 4096) throw std::runtime_error("prompt outside token budget");
     llama_pos pos = 0;
-    if (mtmd_helper_eval_chunks(vision.get(), context.get(), chunks.get(), 0, 0,
-                                llama_n_batch(context.get()), true, &pos))
+    if (mtmd_helper_eval_chunks(vision.get(), context.get(), chunks.get(), 0, 0, llama_n_batch(context.get()), true,
+                                &pos))
         throw std::runtime_error("vision or prefill failed");
 
     auto sampler = own<llama_sampler_free>(llama_sampler_init_greedy());
@@ -112,8 +113,7 @@ int main(int argc, char ** argv) {
         ggml_backend_load_all_from_path(root.string().c_str());
         llama_backend_init();
         const bool gpu = device == "cuda";
-        if (gpu && !ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_GPU))
-            throw std::runtime_error("no GPU backend");
+        if (gpu && !ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_GPU)) throw std::runtime_error("no GPU backend");
         const auto text = read_page(argv[2], argv[3], gpu, w, h, data.data());
         llama_backend_free();
         return std::fwrite(text.data(), 1, text.size(), stdout) == text.size() && !std::fflush(stdout) ? 0 : 1;

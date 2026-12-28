@@ -31,7 +31,8 @@ struct cross_replay : diagnostic {
         auto native = output.hidden.at(0);
         floats weights(1024);
         require(native.size() == input.size() && layer.input_norm && ggml_nelements(layer.input_norm) == 1024 &&
-                    tensor_floats(layer.input_norm, weights.data()), "cross normalization");
+                    tensor_floats(layer.input_norm, weights.data()),
+                "cross normalization");
         for (size_t base = 0; base < native.size(); base += 1024) {
             float scale = rms_scale_cpu(native.data() + base, 1024, attention_config{}.eps);
             for (int j = 0; j < 1024; ++j) native[base + j] = (native[base + j] * scale) * (1.f + weights[j]);
@@ -45,7 +46,8 @@ struct cross_replay : diagnostic {
             const auto & s = mask & 1 ? previous.recurrent : original.recurrent;
             projected_linear_outputs o;
             require(linear_cpu(layer.linear, x.data(), 1, tokens, threads, i ? c.data() : nullptr,
-                               i ? s.data() : nullptr, o, &cache), "cross projection");
+                               i ? s.data() : nullptr, o, &cache),
+                    "cross projection");
             if (mask == (i ? 7 : 4))
                 require(o.core.state == current.recurrent && o.core.conv_history == current.conv, "native replay");
             string code;

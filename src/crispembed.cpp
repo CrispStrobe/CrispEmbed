@@ -5770,6 +5770,10 @@ extern "C" const float * crispembed_ocr_model_confidences(const void * ctx, int 
         return granite_vision_confidences((const granite_vision_context *)u->ctx, n_tokens);
     case OCR_MODEL_QWEN35_OCR:
         return qwen35_ocr_confidences((const qwen35_ocr_context *)u->ctx, n_tokens);
+#ifndef __EMSCRIPTEN__
+    case OCR_MODEL_NUQTA:
+        return nuqta_ocr_native_confidences((const nuqta_ocr_native_context *)u->ctx, n_tokens);
+#endif
     case OCR_MODEL_MINICPM_OCR:
         return minicpm_ocr_confidences((const minicpm_ocr_context *)u->ctx, n_tokens);
     case OCR_MODEL_LIGHTONOCR:

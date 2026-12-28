@@ -920,7 +920,8 @@ CRISPEMBED_API void crispembed_free(crispembed_context * ctx);
 //          HMER / BTTR / PosFormer (handwritten), MixTex (zh+en LaTeX)
 //   text:  PARSeq (scene text), Qwen2.5-VL, InternVL2.5/2-1B, GLM-OCR,
 //          GOT-OCR, Tesseract-LSTM, Granite-Vision, LightOnOCR, DeepSeek-OCR2,
-//          TeleOCR (opt-in CRISPEMBED_TELEOCR=1; explicit local GGUF)
+//          TeleOCR (opt-in CRISPEMBED_TELEOCR=1; explicit local GGUF),
+//          Nuqta (experimental CPU, sibling tokenizer, fixed prompt, 256 tokens)
 //
 // This is the single-model recognizer. For detection + recognition see the
 // crispembed_ocr_* pipeline, and for source-routing + cleanup + escalation see
@@ -945,7 +946,7 @@ CRISPEMBED_API const float * crispembed_ocr_model_confidences(const void * ctx, 
 
 /// Mean confidence across all tokens from the last recognition.
 CRISPEMBED_API float crispembed_ocr_model_mean_confidence(const void * ctx);
-/// Last Qwen3.5/Ovis recognition error; empty when unavailable or no error.
+/// Last Qwen3.5/Ovis/Nuqta recognition error; empty when unavailable or no error.
 /// Owned by ctx, valid until the next recognition/free.
 CRISPEMBED_API const char * crispembed_ocr_model_last_error(const void * ctx);
 

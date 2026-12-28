@@ -191,6 +191,7 @@ struct nuqta_ocr_native_context {
     const model_profile & profile;
     bool quantized;
     int threads, max_tokens = token_limit;
+    bool invalid_cap = false;
     nuqta_ocr::tokenizer tokenizer;
     ggml_backend_t backend = nullptr;
     core_gguf::WeightLoad weights;
@@ -200,6 +201,8 @@ struct nuqta_ocr_native_context {
     vision_weights vision;
     std::unique_ptr<ggml_context, decltype(&ggml_free)> head_context{ nullptr, ggml_free };
     std::vector<ggml_tensor *> head_tiles;
+    converted_weight_cache cache;
+    std::vector<float> confidences;
     std::string text, error;
 
     nuqta_ocr_native_context(const model_profile & profile_, bool quantized_, int threads_, const char * path)
@@ -207,6 +210,7 @@ struct nuqta_ocr_native_context {
           tokenizer((std::filesystem::path(path).parent_path() / profile.tokenizer_file).string(), profile.tokenizer) {}
 
     ~nuqta_ocr_native_context() {
+        cache.clear();
         head_context.reset();
         core_gguf::free_weights(weights);
         if (backend) ggml_backend_free(backend);
@@ -243,7 +247,7 @@ struct nuqta_ocr_native_context {
     }
 
     bool decode_step(const std::vector<float> & hidden, const std::vector<float> & axes, int tokens,
-                     const decoder_cache * previous, decoder_outputs & output, converted_weight_cache & cache) const {
+                     const decoder_cache * previous, decoder_outputs & output) {
         if (!decoder_cpu(decoder, attention, hidden.data(), axes.data(), 1, tokens, threads, previous, output, &cache))
             return false;
         if (!head_tiles.empty()) {
@@ -262,6 +266,7 @@ struct nuqta_ocr_native_context {
 
     const char * fail(const char * why) noexcept {
         text.clear();
+        confidences.clear();
         try {
             error = why;
         } catch (...) {
@@ -307,19 +312,25 @@ const char * recognize(nuqta_ocr_native_context & c, const uint8_t * rgb, int w,
     }
     if (off != visual.merged.size()) return c.fail("Nuqta image embedding count mismatch");
 
-    converted_weight_cache cache(converted_weight_cache::maximum_budget);
-    cache.get(c.decoder.head, c.threads);
+    c.cache.get(c.decoder.head, c.threads);
     decoder_outputs current;
-    if (!c.decode_step(hidden, positions.axes, int(ids.size()), nullptr, current, cache))
+    if (!c.decode_step(hidden, positions.axes, int(ids.size()), nullptr, current))
         return c.fail("Nuqta decoder prefill failed");
     std::vector<int> generated;
     generated.reserve(c.max_tokens);
     for (int i = 0; i < c.max_tokens; ++i) {
-        const int id = int(std::max_element(current.logits.begin(), current.logits.end()) - current.logits.begin());
+        // Match the shared Qwen decoder's per-decision softmax, including EOS.
+        const auto best = std::max_element(current.logits.begin(), current.logits.end());
+        const int id = int(best - current.logits.begin());
+        double total = 0;
+        for (float score : current.logits) total += std::exp(double(score) - *best);
+        c.confidences.push_back(float(1.0 / total));
         generated.push_back(id);
         if (stop(id)) {
             c.text = c.tokenizer.decode(generated);
             if (c.text.empty()) return c.fail("Nuqta produced empty text");
+            if (c.text.find('\0') != std::string::npos || c.text.find("\xef\xbf\xbd") != std::string::npos)
+                return c.fail("Nuqta produced invalid transcription bytes");
             if (output_length) *output_length = int(c.text.size());
             return c.text.c_str();
         }
@@ -327,8 +338,7 @@ const char * recognize(nuqta_ocr_native_context & c, const uint8_t * rgb, int w,
         std::vector<float> token, axes;
         decoder_outputs next;
         if (!cached_positions(current.cache.tokens, 1, positions.rope_delta, axes) ||
-            !embed_cpu(c.decoder.embedding, { id }, token) ||
-            !c.decode_step(token, axes, 1, &current.cache, next, cache))
+            !embed_cpu(c.decoder.embedding, { id }, token) || !c.decode_step(token, axes, 1, &current.cache, next))
             return c.fail("Nuqta cached decoding failed");
         current = std::move(next);
     }
@@ -365,7 +375,9 @@ const char * nuqta_ocr_native_recognize_raw(nuqta_ocr_native_context * c, const 
     if (output_length) *output_length = 0;
     if (!c) return nullptr;
     c->text.clear();
+    c->confidences.clear();
     c->error.clear();
+    if (c->invalid_cap) return c->fail("Nuqta generation limit must be at most 256 tokens");
     if (const char * error = gate_error(c->profile, c->quantized)) return c->fail(error);
     if (!pixels || !image_bounds(w, h) || (channels != 1 && channels != 3 && channels != 4))
         return c->fail("Nuqta requires a valid crop or bounded page raster in grayscale, RGB or RGBA");
@@ -405,16 +417,25 @@ const char * nuqta_ocr_native_recognize_gray(nuqta_ocr_native_context * c, const
     }
 }
 
+const float * nuqta_ocr_native_confidences(const nuqta_ocr_native_context * c, int * count) {
+    if (count) *count = c ? int(c->confidences.size()) : 0;
+    return c && !c->confidences.empty() ? c->confidences.data() : nullptr;
+}
+
 const char * nuqta_ocr_native_last_error(const nuqta_ocr_native_context * c) {
     return c ? c->error.c_str() : "";
 }
 
 int nuqta_ocr_native_set_max_tokens(nuqta_ocr_native_context * c, int limit) {
     if (!c) return 0;
-    if (limit < 0 || limit > token_limit) {
+    // The public setter returns void. Reject decoding until the caller
+    // supplies a valid limit instead of silently reusing the previous cap.
+    c->invalid_cap = limit < 0 || limit > token_limit;
+    if (c->invalid_cap) {
         c->fail("Nuqta generation limit must be at most 256 tokens");
         return 0;
     }
+    c->error.clear();
     c->max_tokens = limit == 0 ? token_limit : limit;
     return 1;
 }

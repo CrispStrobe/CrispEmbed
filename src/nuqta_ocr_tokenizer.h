@@ -24,8 +24,8 @@ public:
     explicit tokenizer(const std::string & path, profile selected = profile::small) {
         std::ifstream file(path, std::ios::binary);
         const auto expected = selected == profile::small
-            ? "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
-            : "6f32ce20dc35f57a7f9ad1eac03525bd7d30f9df8cea6507e958279cc3657706";
+                                  ? "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+                                  : "6f32ce20dc35f57a7f9ad1eac03525bd7d30f9df8cea6507e958279cc3657706";
         std::string bytes(selected == profile::small ? 19989325 : 19989492, '\0');
         if (!file.read(bytes.data(), bytes.size()) || file.peek() != EOF ||
             core_sha256::bytes(bytes.data(), bytes.size()) != expected)

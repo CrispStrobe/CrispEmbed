@@ -71,6 +71,7 @@ fn engine_selectors_cover_every_native_id() {
         OCR_ENGINE_TELEOCR,
         OCR_ENGINE_MINERU25_PRO,
         OCR_ENGINE_OXR,
+        OCR_ENGINE_LECTOR,
     ];
     for (expected, id) in ids.iter().enumerate() {
         assert_eq!(*id, expected as i32);

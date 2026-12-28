@@ -1,7 +1,7 @@
 // Replay the last 4B vision block at matched source boundaries.
 void vision23(diagnostic & test, const core_gguf::tensor_map & tensors) {
-    require(test.ref.meta("general.architecture") == "nuqta_ocr_vision23" &&
-                test.ref.tensor_names().size() == 28, "vision23 inventory");
+    require(test.ref.meta("general.architecture") == "nuqta_ocr_vision23" && test.ref.tensor_names().size() == 28,
+            "vision23 inventory");
     vision_weights weights;
     require(map_probe_vision(tensors, weights), "vision23 weights");
     const auto config = vision_profile();
@@ -19,7 +19,8 @@ void vision23(diagnostic & test, const core_gguf::tensor_map & tensors) {
     const auto cosine = test.values(p + "rotary_cos", rotary), sine = test.values(p + "rotary_sin", rotary);
     const auto pixels = test.values("input.pixel_values", shape);
     vision_outputs v;
-    require(vision_cpu(weights, config, pixels.data(), n, grid, threads, v) && v.hidden.size() == 24, "vision23 forward");
+    require(vision_cpu(weights, config, pixels.data(), n, grid, threads, v) && v.hidden.size() == 24,
+            "vision23 forward");
     test.measure(p + "layer.22", v.hidden[22], hidden);
     test.measure(p + "layer.23", v.hidden[23], hidden);
     test.measure(p + "merger", v.merged, { config.output, n / (config.merge * config.merge) });
@@ -34,7 +35,8 @@ void vision23(diagnostic & test, const core_gguf::tensor_map & tensors) {
     };
     auto op = [&](const string & name, const floats & input, const floats & cos, const floats & sin) {
         floats y;
-        require(vision_test_operator_cpu(weights, config, block, name.c_str(), input, grid, cos, sin, threads, y), name);
+        require(vision_test_operator_cpu(weights, config, block, name.c_str(), input, grid, cos, sin, threads, y),
+                name);
         return y;
     };
     auto matched = [&](const string & name, const floats & input, int width) {
@@ -73,6 +75,6 @@ void vision23(diagnostic & test, const core_gguf::tensor_map & tensors) {
     test.measure("isolated." + p + "layer.23", isolated, hidden, false, p + "layer.23");
     qwen35_compare(test.ref, p + "layer.23", isolated);
     require(test.names.size() == 22, "vision23 coverage");
-    std::printf("VISION23 comparisons=%zu strict_failures=%d calibrated_failures=%d\n",
-                test.names.size(), test.failures, test.calibrated_failures);
+    std::printf("VISION23 comparisons=%zu strict_failures=%d calibrated_failures=%d\n", test.names.size(),
+                test.failures, test.calibrated_failures);
 }

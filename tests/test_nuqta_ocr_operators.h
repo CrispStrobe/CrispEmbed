@@ -1,8 +1,8 @@
 // Operator replay uses verified original inputs at every boundary. The last
 // vision measurement also composes the block from the original embedding.
 void operators(diagnostic & test, const core_gguf::tensor_map & tensors, bool vision) {
-    require(test.ref.meta("general.architecture") == "nuqta_ocr_operators" &&
-                test.ref.tensor_names().size() == 29, "operator inventory");
+    require(test.ref.meta("general.architecture") == "nuqta_ocr_operators" && test.ref.tensor_names().size() == 29,
+            "operator inventory");
     if (vision) {
         vision_weights weights;
         require(map_small_vision(tensors, weights), "vision mapping");
@@ -56,7 +56,8 @@ void operators(diagnostic & test, const core_gguf::tensor_map & tensors, bool vi
         }
         projected_linear_outputs o;
         require(linear_cpu(linear, hidden.data(), 1, n, threads, cached ? conv.data() : nullptr,
-                           cached ? state.data() : nullptr, o), "linear replay");
+                           cached ? state.data() : nullptr, o),
+                "linear replay");
         test.measure(p + "qkv", o.qkv, { 6144, n, 1 });
         test.measure(p + "z", o.z, { 2048, n, 1 });
         test.measure(p + "a", o.a, { 16, n, 1 });

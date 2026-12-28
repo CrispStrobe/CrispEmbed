@@ -68,8 +68,7 @@ void trace_prefill(diagnostic & test, const decoder_weights & decoder, const dec
             auto input = normalize(x, zero.input_norm);
             projected_linear_outputs o;
             require(linear_cpu(zero.linear, input.data(), 1, n, threads, nullptr, nullptr, o, &cache), prefix);
-            if (mode == "native")
-                require(o.core.state == control.cache.layers.at(0).recurrent, "layer 0 control");
+            if (mode == "native") require(o.core.state == control.cache.layers.at(0).recurrent, "layer 0 control");
             mixed = std::move(o.attention);
             test.measure(prefix + "attention", mixed, rows, false, "prefill.linear.0.output");
         }
