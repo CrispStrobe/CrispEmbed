@@ -101,4 +101,3 @@ The conversion verifies both original shard hashes, writes only the
 The quantization comparison uses diagnostic files derived from the
 F16 export. The published Q4_K_M decoder and F16 projector use the
 separate llama.cpp worker. Compare their outputs in the runtime panel.
-
