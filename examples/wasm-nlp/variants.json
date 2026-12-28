@@ -14,5 +14,13 @@
     "sample": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
     "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/f6149b46a98e797c736fdaca165c133b1f2ba4a2/arabic-tafsir/ar_v3_tafsir-mixed.gguf",
     "sha256": "99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05"
+  },
+  "ar-tafsir-encoder": {
+    "name": "Qurʾanic Arabic (contextual)",
+    "language": "ar",
+    "dir": "rtl",
+    "sample": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+    "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder/ar_v3_tafsir-encoder-mixed.gguf",
+    "sha256": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9"
   }
 }

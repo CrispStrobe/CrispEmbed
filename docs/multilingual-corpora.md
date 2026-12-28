@@ -14,6 +14,8 @@ For Ancient Greek, use `nlp-grc-v3-weighted` to reproduce the experimental Perse
 
 The [Tafsir Arabic checkpoint](validation/nlp/arabic-tafsir/README.md) is available as `nlp-ar-v3-tafsir` and **Qurʾanic Arabic** in the [browser demo](https://crispstrobe.github.io/CrispEmbed/nlp/#ar-tafsir). The mixed export reaches 77.10% coarse agreement on pointed words from 22 reserved surahs. For modern Arabic, use the general checkpoint.
 
+The [contextual Qurʾanic Arabic encoder](validation/nlp/tafsir-encoder/README.md) uses `nlp-ar-v3-tafsir-encoder`. It reaches 87.79% coarse agreement on pointed words from the reserved surahs. The second seed reaches 88.04%.
+
 The [optional Biblical Hebrew checkpoint](validation/nlp/hebrew-biblical/README.md) uses the alias `nlp-he-v3-biblical`. Pointed Jonah stem-tag agreement rose from 32.01% to 64.38% in the first seed and reached 64.20% in the second. Modern Hebrew retains its existing default.
 
 ## Try the released tools

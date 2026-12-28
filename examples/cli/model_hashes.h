@@ -26,6 +26,8 @@ static const ModelHash k_model_hashes[] = {
       "6fcaee43103c73cae18729925a4cc54a1da41c30be8da830f411b4226d7fb737" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/f6149b46a98e797c736fdaca165c133b1f2ba4a2/arabic-tafsir/ar_v3_tafsir-mixed.gguf",
       "99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05" },
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder/ar_v3_tafsir-encoder-mixed.gguf",
+      "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/fa_v3_md-q8_0.gguf",
       "a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical/he_v3_biblical-q8_0.gguf",

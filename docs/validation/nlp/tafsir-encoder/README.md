@@ -38,4 +38,13 @@ The first comparison ran on Kaggle CPU with four PyTorch threads. All three GGUF
 
 The export uses the first-seed encoder selected on development and carries the SHA-256 in [SHA256SUMS](SHA256SUMS). The weight release is intended for Qurʾanic Arabic. General Arabic remains the standard model for modern text.
 
-The training labels use [Tafsir Center for Qurʾanic Studies](https://tafsir.net/) annotations under CC BY 4.0 as detailed in the [original adaptation report](../arabic-tafsir/README.md). CrispNLP aligns and collapses the nominal and finite-verb descriptions into two coarse labels.
+Try [Qurʾanic Arabic (contextual)](https://crispstrobe.github.io/CrispEmbed/nlp/#ar-tafsir-encoder) in the browser or [download the GGUF](https://huggingface.co/cstr/CrispNLP-GGUF/tree/main/arabic-tafsir-encoder) and use it with the standalone C++ analyzer or the CrispEmbed model alias.
+
+```sh
+crisp-ar --language ar --model ar_v3_tafsir-encoder-mixed.gguf 'إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ'
+crispembed --nlp ar nlp-ar-v3-tafsir-encoder 'إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ'
+```
+
+The [hosted runtime check](runtime-qa.json) verified the standalone Linux analyzer on five Qurʾanic and mixed-register passages, including the UTF-8 byte ranges of every output token. Chromium using the published WASM runtime produced identical JSON for all 37 tokens across those passages.
+
+The training labels use Tafsir Center for Qurʾanic Studies [annotations](https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) as detailed in the [original adaptation report](../arabic-tafsir/README.md). CrispNLP aligns and collapses the nominal and finite-verb descriptions into two coarse labels.
