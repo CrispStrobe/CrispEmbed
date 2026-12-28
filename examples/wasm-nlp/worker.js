@@ -1,8 +1,8 @@
 import createModule from './crispnlp.mjs';
 
-let engine, context, language;
+let engine, context, language, loadedHash;
 async function load(lang, hash) {
-  if (language === lang && context) return;
+  if (language === lang && loadedHash === hash && context) return;
   if (!engine) engine = await createModule();
   const response = await fetch('./' + hash + '.gguf');
   if (!response.ok) throw Error('Model download failed. Check your connection and retry.');
@@ -12,13 +12,14 @@ async function load(lang, hash) {
     throw Error('Model checksum mismatch. Reload the page to retry.');
   if (context) engine._crispembed_arabic_free(context);
   context = 0;
-  language = null;
+  language = loadedHash = null;
   const path = '/model.gguf';
   engine.FS.writeFile(path, bytes);
   try {
     context = call('crispembed_nlp_init', ['string', 'string', ...Array(6).fill('number')],
       [lang, path, 0, 0, 0, 0, 0, 1]);
     language = lang;
+    loadedHash = hash;
   } finally { engine.FS.unlink(path); }
 }
 

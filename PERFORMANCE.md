@@ -1,3 +1,7 @@
+## Optional Biblical Hebrew POS — 28 December 2026
+
+The [biblical continuation](docs/validation/nlp/hebrew-biblical/README.md) raises pointed Jonah stem-tag agreement from 32.01% to 64.38% and reaches 64.20% on a second seed. HTB improves by 0.71 and 0.66 points. The existing Hebrew Q8 stays the default after an inconclusive Knesset comparison.
+
 ## Persian proper-noun supervision — 28 December 2026
 
 The [Persian name comparison](docs/validation/nlp/persian-names/README.md) raises proper-noun F1 from 46.53% to 51.54% on PerDT. Overall POS rises from 93.10% to 93.22% there and falls from 84.94% to 83.98% on Seraji. Keep the existing default.

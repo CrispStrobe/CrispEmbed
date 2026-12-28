@@ -12,6 +12,8 @@ Fresh desktop CMake builds include document NLP. Selecting a language and model 
 
 For Ancient Greek, use `nlp-grc-v3-weighted` to reproduce the experimental Perseus comparison. It scores 88.66% on Perseus and 81.86% on overlap-screened PROIEL in the first run. A second seed regressed by 0.52 points on Perseus. See the [paired comparison and credits](validation/nlp/greek-loss/README.md).
 
+The [optional Biblical Hebrew checkpoint](validation/nlp/hebrew-biblical/README.md) uses the alias `nlp-he-v3-biblical`. Pointed Jonah stem-tag agreement rose from 32.01% to 64.38% in the first seed and reached 64.20% in the second. Modern Hebrew retains its existing default.
+
 ## Try the released tools
 
 The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.

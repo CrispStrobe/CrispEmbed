@@ -12,6 +12,7 @@ def main():
     site = Path(sys.argv[1])
     site.mkdir(parents=True, exist_ok=True)
     models = json.loads(Path(__file__).with_name("models.json").read_text())
+    models.update(json.loads(Path(__file__).with_name("variants.json").read_text()))
     for lang, model in models.items():
         name = model["sha256"] + ".gguf"
         target = site / name
