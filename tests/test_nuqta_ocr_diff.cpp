@@ -35,7 +35,46 @@ using floats = std::vector<float>;
 using dims = std::vector<int64_t>;
 using std::string;
 constexpr int vocab = 248320, threads = 4;
-constexpr auto spec = nuqta_ocr::small;
+#ifdef CRISPEMBED_NUQTA_4B_PROBE
+constexpr bool large = true;
+#else
+constexpr bool large = false;
+#endif
+constexpr auto spec = large ? nuqta_ocr::large : nuqta_ocr::small;
+constexpr int decoder_width = spec.width, vision_width = spec.vision_width;
+constexpr int kv_heads = large ? 4 : 2;
+constexpr int compared_prefill = 122 + (spec.vision_layers - 12) + 3 * (int(spec.recurrent.size()) - 26);
+constexpr int compared_full = compared_prefill + 112 + 4 * (int(spec.recurrent.size()) - 26);
+
+vision_config vision_profile() {
+    vision_config config;
+    config.width = vision_width;
+    config.heads = large ? 16 : 12;
+    config.intermediate = vision_width * 4;
+    config.output = decoder_width;
+    return config;
+}
+
+attention_config attention_profile() {
+    attention_config config;
+    config.query_heads = large ? 16 : 8;
+    config.kv_heads = kv_heads;
+    return config;
+}
+
+bool map_probe_vision(const core_gguf::tensor_map & tensors, vision_weights & weights) {
+    if (!map_small_vision(tensors, weights)) return false;
+    for (int i = 12; i < spec.vision_layers; ++i) {
+        const auto prefix = "v.blocks." + std::to_string(i) + ".";
+        auto field = [&](const char * name) { return tensors.at(prefix + name); };
+        weights.layers.push_back({ field("norm1.weight"), field("norm1.bias"), field("norm2.weight"),
+                                   field("norm2.bias"), field("attn.qkv.weight"), field("attn.qkv.bias"),
+                                   field("attn.proj.weight"), field("attn.proj.bias"), field("mlp.linear_fc1.weight"),
+                                   field("mlp.linear_fc1.bias"), field("mlp.linear_fc2.weight"),
+                                   field("mlp.linear_fc2.bias") });
+    }
+    return true;
+}
 void require(bool ok, const string & what) {
     if (!ok) throw std::runtime_error(what);
 }
@@ -44,11 +83,11 @@ bool stop(int token) {
 }
 
 decoder_weights decoder_for(const core_gguf::tensor_map & tensors) {
-    require(tensors.size() == 495, "main checkpoint tensor count");
+    require(tensors.size() == (large ? 745 : 495), "main checkpoint tensor count");
     decoder_weights d;
     d.head = d.embedding = tensors.at("l.embed_tokens.weight");
     d.norm = tensors.at("l.norm.weight");
-    require(d.head->ne[0] == 1024 && d.head->ne[1] == vocab, "tied head shape");
+    require(d.head->ne[0] == decoder_width && d.head->ne[1] == vocab, "tied head shape");
     for (int i = 0; i < spec.layers(); ++i) {
         auto field = [&](const char * name) { return tensors.at("l.layers." + std::to_string(i) + "." + name); };
         decoder_layer_weights w;
@@ -138,49 +177,49 @@ struct diagnostic {
     }
     void vision(const vision_outputs & v, int n) {
         string p = "prefill.vision.";
-        measure(p + "patch_embed", v.patch, { 768, n });
-        measure(p + "position", v.position, { 768, n });
-        measure(p + "embedded", v.embedded, { 768, n });
+        measure(p + "patch_embed", v.patch, { vision_width, n });
+        measure(p + "position", v.position, { vision_width, n });
+        measure(p + "embedded", v.embedded, { vision_width, n });
         measure(p + "rotary_cos", v.rotary_cos, { 64, n });
         measure(p + "rotary_sin", v.rotary_sin, { 64, n });
-        require(v.hidden.size() == 12 && v.probes.size() == 12, "vision depth");
-        for (int i = 0; i < 12; ++i) {
+        require(v.hidden.size() == spec.vision_layers && v.probes.size() == spec.vision_layers, "vision depth");
+        for (int i = 0; i < spec.vision_layers; ++i) {
             if (i == 5 || i == 11) {
                 const auto & b = v.probes[i];
                 string q = p + "probe." + std::to_string(i) + ".";
-                measure(q + "norm1", b.norm1, { 768, n });
-                measure(q + "qkv", b.qkv, { 2304, n });
-                measure(q + "pooled", b.pooled, { 768, n });
-                measure(q + "attention", b.attention, { 768, n });
-                measure(q + "norm2", b.norm2, { 768, n });
-                measure(q + "up", b.up, { 3072, n });
-                measure(q + "activation", b.activation, { 3072, n });
-                measure(q + "down", b.down, { 768, n });
+                measure(q + "norm1", b.norm1, { vision_width, n });
+                measure(q + "qkv", b.qkv, { 3 * vision_width, n });
+                measure(q + "pooled", b.pooled, { vision_width, n });
+                measure(q + "attention", b.attention, { vision_width, n });
+                measure(q + "norm2", b.norm2, { vision_width, n });
+                measure(q + "up", b.up, { 4 * vision_width, n });
+                measure(q + "activation", b.activation, { 4 * vision_width, n });
+                measure(q + "down", b.down, { vision_width, n });
             }
-            measure(p + "layer." + std::to_string(i), v.hidden[i], { 768, n });
+            measure(p + "layer." + std::to_string(i), v.hidden[i], { vision_width, n });
         }
-        measure(p + "merger.norm", v.merger_norm, { 768, n });
-        measure(p + "merger.up", v.merger_up, { 3072, n / 4 });
-        measure(p + "merger.activation", v.merger_activation, { 3072, n / 4 });
-        measure(p + "merger", v.merged, { 1024, n / 4 });
+        measure(p + "merger.norm", v.merger_norm, { vision_width, n });
+        measure(p + "merger.up", v.merger_up, { 4 * vision_width, n / 4 });
+        measure(p + "merger.activation", v.merger_activation, { 4 * vision_width, n / 4 });
+        measure(p + "merger", v.merged, { decoder_width, n / 4 });
     }
     void decode(const string & phase, const decoder_outputs & o, int n) {
         require(int(o.hidden.size()) == spec.layers() && o.cache.layers.size() == o.hidden.size(), phase);
         for (int i = 0; i < spec.layers(); ++i) {
             auto index = std::to_string(i);
-            measure(phase + ".decoder.layer." + index, o.hidden[i], { 1024, n, 1 });
+            measure(phase + ".decoder.layer." + index, o.hidden[i], { decoder_width, n, 1 });
             if (phase == "full_prefix") continue;
             const auto & c = o.cache.layers[i];
             auto key = phase + ".cache." + index + ".";
             if (spec.recurrent[i] == '1') {
-                measure(key + "conv_states", c.conv, { 4, 6144, 1 });
-                measure(key + "recurrent_states", c.recurrent, { 128, 128, 16, 1 });
+                measure(key + "conv_states", c.conv, { 4, spec.qkv, 1 });
+                measure(key + "recurrent_states", c.recurrent, { 128, 128, spec.heads, 1 });
             } else {
-                measure(key + "keys", c.attention.keys, { 256, o.cache.tokens, 2, 1 });
-                measure(key + "values", c.attention.values, { 256, o.cache.tokens, 2, 1 });
+                measure(key + "keys", c.attention.keys, { 256, o.cache.tokens, kv_heads, 1 });
+                measure(key + "values", c.attention.values, { 256, o.cache.tokens, kv_heads, 1 });
             }
         }
-        measure(phase + ".decoder.norm", o.norm, { 1024, n, 1 });
+        measure(phase + ".decoder.norm", o.norm, { decoder_width, n, 1 });
         measure(phase + ".logits", o.logits, { vocab, 1 });
     }
 };
@@ -281,27 +320,27 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     require(image_positions(modalities, image.grid, 2, positions), "positions");
     if (!independent && !trace) test.measure("prefill.decoder.position_ids", positions.generation, { t, 1, 4 }, true);
     vision_outputs v;
-    require(map_small_vision(weights, visual) &&
-                vision_cpu(visual, {}, image.patches.data(), n, image.grid, threads, v),
+    require(map_probe_vision(weights, visual) &&
+                vision_cpu(visual, vision_profile(), image.patches.data(), n, image.grid, threads, v),
             "vision");
-    if (trace) test.measure("prefill.vision.merger", v.merged, { 1024, n / 4 });
+    if (trace) test.measure("prefill.vision.merger", v.merged, { decoder_width, n / 4 });
     else if (!independent) test.vision(v, n);
-    if (mode == "--inject-merger") v.merged = test.values("prefill.vision.merger", { 1024, n / 4 });
+    if (mode == "--inject-merger") v.merged = test.values("prefill.vision.merger", { decoder_width, n / 4 });
     floats hidden;
     require(embed_cpu(decoder.embedding, ids, hidden), "embedding");
     size_t off = 0;
     for (int i = 0; i < t; ++i)
         if (modalities[i]) {
-            require(off + 1024 <= v.merged.size(), "merge overflow");
-            std::copy_n(v.merged.data() + off, 1024, hidden.data() + 1024 * i);
-            off += 1024;
+            require(off + decoder_width <= v.merged.size(), "merge overflow");
+            std::copy_n(v.merged.data() + off, decoder_width, hidden.data() + decoder_width * i);
+            off += decoder_width;
         }
     require(off == v.merged.size(), "unused image tokens");
-    if (!independent) test.measure("prefill.decoder.inputs_embeds", hidden, { 1024, t, 1 });
+    if (!independent) test.measure("prefill.decoder.inputs_embeds", hidden, { decoder_width, t, 1 });
     decoder_outputs current;
     converted_weight_cache cache(converted_weight_cache::maximum_budget);
     cache.get(decoder.head, threads);
-    require(decoder_cpu(decoder, {}, hidden.data(), positions.axes.data(), 1, t, threads, nullptr, current, &cache),
+    require(decoder_cpu(decoder, attention_profile(), hidden.data(), positions.axes.data(), 1, t, threads, nullptr, current, &cache),
             "prefill");
     if (trace) {
         trace_prefill(test, decoder, current, hidden, modalities, cache);
@@ -316,10 +355,10 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
                 "cache positions");
         if (observe) {
             test.measure("cached.decoder.position_ids", { axes[0] }, { 1, 1, 1 }, true);
-            test.measure("cached.decoder.inputs_embeds", token, { 1024, 1, 1 });
+            test.measure("cached.decoder.inputs_embeds", token, { decoder_width, 1, 1 });
         }
         decoder_outputs next;
-        require(decoder_cpu(decoder, {}, token.data(), axes.data(), 1, 1, threads, &state.cache, next, &cache),
+        require(decoder_cpu(decoder, attention_profile(), token.data(), axes.data(), 1, 1, threads, &state.cache, next, &cache),
                 "decode");
         state = std::move(next);
         if (observe) test.decode("cached", state, 1);
@@ -343,7 +382,7 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     }
     test.decode("prefill", current, t);
     if (mode != "full") {
-        require(test.names.size() == 122, "prefill coverage");
+        require(test.names.size() == compared_prefill, "prefill coverage");
         std::printf("PARTIAL %s strict_failures=%d\n", mode.c_str(), test.failures);
         return;
     }
@@ -363,7 +402,7 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
             if (cross) cross->step(i, i ? 1 : t, decoder.layers.at(1), current, *history, cache);
             for (int layer : nuqta_ocr::history_layers) {
                 string key = nuqta_ocr::history_key(i, layer);
-                history->measure(key, current.cache.layers.at(layer).recurrent, { 128, 128, 16, 1 });
+                history->measure(key, current.cache.layers.at(layer).recurrent, { 128, 128, spec.heads, 1 });
             }
         }
         floats pos = positions.generation;
@@ -400,12 +439,12 @@ void run(diagnostic & test, const core_gguf::tensor_map & weights, const string 
     modalities.push_back(0);
     require(image_positions(modalities, image.grid, 2, positions), "full positions");
     test.measure("full_prefix.decoder.position_ids", positions.generation, { t + 1, 1, 4 }, true);
-    test.measure("full_prefix.decoder.inputs_embeds", hidden, { 1024, t + 1, 1 });
+    test.measure("full_prefix.decoder.inputs_embeds", hidden, { decoder_width, t + 1, 1 });
     decoder_outputs full;
-    require(decoder_cpu(decoder, {}, hidden.data(), positions.axes.data(), 1, t + 1, threads, nullptr, full, &cache),
+    require(decoder_cpu(decoder, attention_profile(), hidden.data(), positions.axes.data(), 1, t + 1, threads, nullptr, full, &cache),
             "full prefix");
     test.decode("full_prefix", full, t + 1);
-    require(test.names.size() == 234 + 2 * expected.size(), "generation coverage");
+    require(test.names.size() == compared_full + 2 * expected.size(), "generation coverage");
     if (history) {
         require(history->names.size() == nuqta_ocr::history_layers.size() * expected.size(), "incomplete recurrent history");
         std::printf("HISTORY steps=%zu comparisons=%zu strict_failures=%d\n", expected.size(), history->names.size(),
@@ -441,15 +480,18 @@ int main(int argc, char ** argv) {
                 "--cross history.gguf cross.gguf tokenizer.json crop.png]}");
         crop input;
         std::unique_ptr<nuqta_ocr::tokenizer> tokenizer;
+        require(!large || (!track && !audit && mode != "--trace-prefill"), "unsupported 4B diagnostic mode");
         if (read || png) {
             input.load(argv[argc - 1]);
-            tokenizer = std::make_unique<nuqta_ocr::tokenizer>(argv[argc - 2]);
+            tokenizer = std::make_unique<nuqta_ocr::tokenizer>(argv[argc - 2], large ?
+                nuqta_ocr::tokenizer::profile::large : nuqta_ocr::tokenizer::profile::small);
         }
         auto meta = std::unique_ptr<gguf_context, decltype(&gguf_free)>(core_gguf::open_metadata(argv[1]), gguf_free);
         require(meta && core_gguf::kv_str(meta.get(), "general.architecture", "") == "nuqta_ocr_probe" &&
                     core_gguf::kv_str(meta.get(), "nuqta.recurrent", "") == spec.recurrent &&
                     core_gguf::kv_str(meta.get(), "nuqta.source_revision", "") ==
-                        "a82bd43ace70f6bc3139a65e671541b6245a7ca6",
+                        (large ? "fc8aea831e4280bbe6bd34418ad7d4bcd321e516" :
+                                 "a82bd43ace70f6bc3139a65e671541b6245a7ca6"),
                 "unexpected weights");
         diagnostic test, history;
         cross_replay cross;

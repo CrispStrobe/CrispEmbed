@@ -10,7 +10,7 @@ from nuqta_ocr_dump import digest, validate_ids
 THRESHOLDS = {"f32": 0.99, "f16": 0.98, "q8_0": 0.97, "q4_k": 0.94}
 
 
-def summarize(log, expected, precision):
+def summarize(log, expected, precision, *, large=False):
     rows, steps, records = {}, [], {}
     native = {}
     for line in log.read_text(encoding="utf-8").split("\n"):
@@ -56,7 +56,7 @@ def summarize(log, expected, precision):
     validate_ids(ids, len(ids))
     n = len(expected)
     if (expected != [s["reference"][0] for s in steps] or int(summary["steps"]) != n or summary["eos"] != "1"
-            or len(rows) != 234 + 2 * n or len(rows) != int(metrics["comparisons"])):
+            or len(rows) != (302 if large else 234) + 2 * n or len(rows) != int(metrics["comparisons"])):
         raise ValueError("Wrong reference IDs or coverage")
     prompt = rows.get("input.mm_token_type_ids", {}).get("elements")
     if not prompt or any(rows.get(f"generated.{i}.decoder.position_ids", {}).get("elements")
@@ -97,6 +97,7 @@ if __name__ == "__main__":
     parser.add_argument("capture", type=Path)
     parser.add_argument("log", type=Path)
     parser.add_argument("precision", choices=THRESHOLDS)
+    parser.add_argument("--4b", dest="large", action="store_true", help="check the 34-layer decoder inventory")
     args = parser.parse_args()
     expected = json.loads(args.capture.read_text())["f32"]["ids"]
-    print(json.dumps(summarize(args.log, expected, args.precision), indent=2))
+    print(json.dumps(summarize(args.log, expected, args.precision, large=args.large), indent=2))

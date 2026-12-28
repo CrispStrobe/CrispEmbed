@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the isolated CPU probes against the worktree ggml pin. No runtime registration.
 set -euo pipefail
-out=${1:?usage: bash tools/nuqta_ocr_probe_build.sh EMPTY_BUILD_DIRECTORY [--grouped-only]}
+out=${1:?usage: bash tools/nuqta_ocr_probe_build.sh EMPTY_BUILD_DIRECTORY [--grouped-only|--4b]}
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
 cd "$(dirname "$0")/.."
@@ -23,6 +23,9 @@ fi
 build crispembed-quantize tools/quantize.cpp
 build test-nuqta-ocr-tokenizer tests/test_nuqta_ocr_tokenizer.cpp
 build test-qwen35-delta tests/test_qwen35_delta.cpp src/qwen35_delta.cpp src/lighton4b_physical_gdn_source_ops.cpp
+if [[ ${2:-} == --4b ]]; then
+    flags+=(-DCRISPEMBED_NUQTA_4B_PROBE)
+fi
 build test-nuqta-ocr-diff tests/test_nuqta_ocr_diff.cpp \
     src/qwen35_{attention,decoder,delta,linear,vision,norm,positions,profile,image}.cpp \
     src/core/gguf_loader.cpp src/lighton4b_physical_{f16_attention,gdn_source_ops,q6_tiled}.cpp
