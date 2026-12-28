@@ -24,6 +24,7 @@
 - [x] [Compare Arabic POS distillation across clitic splits](validation/nlp/arabic-split-distillation/README.md) against a matched hard-label control and the release.
 - [x] [Compare Persian name supervision](validation/nlp/persian-names/README.md) across two annotation conventions and prepare an independent review panel.
 - [x] [Compare Biblical Hebrew supervision](validation/nlp/hebrew-biblical/README.md) over two seeds with the independent book split and modern controls.
+- [x] Offer Biblical Hebrew in the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-3) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-3) Linux previews. Check the pickers, live model installation, and 46 tokens against native inference across both CLIs, including nine pointed Biblical Hebrew tokens.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.
