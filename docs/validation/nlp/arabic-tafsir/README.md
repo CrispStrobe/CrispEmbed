@@ -36,6 +36,9 @@ crisp-ar --language ar --model ar_v3_tafsir-mixed.gguf 'إِذَا جَآءَ 
 
 [Browser demo](https://crispstrobe.github.io/CrispEmbed/nlp/#ar-tafsir) · [GGUF and source credits](https://huggingface.co/cstr/CrispNLP-GGUF/tree/main/arabic-tafsir)
 
+The [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-4) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-4) Linux previews offer the same model in the picker and with the CLI selector `ar-tafsir`. Both packages use the pinned mixed GGUF.
+
+
 ## Reproduce
 
 Restore the pinned Arabic training rows, splitter, shipped Q8 model and native build using the [continuation setup](../../../../tools/nlp/V3.md). Fetch PADT and PUD into `data`. On a CUDA worker, use a fresh output directory for each seed.
@@ -45,4 +48,6 @@ export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=1
 python tools/nlp/tafsir_rows.py tafsir-input --out tafsir-aligned.jsonl
 python tools/nlp/tafsir_pos_fit.py tafsir-aligned.jsonl --seed 281226
 python tools/nlp/tafsir_pos_check.py tafsir-aligned.jsonl . tafsir-check.json
+python tools/nlp/tafsir_precision.py tafsir tafsir/ar-mixed.gguf --group linear
+python tools/nlp/tafsir_pos_check.py tafsir-aligned.jsonl . tafsir-mixed.json --mixed tafsir/ar-mixed.gguf
 ```
