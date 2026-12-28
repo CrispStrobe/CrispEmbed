@@ -251,6 +251,14 @@ inline ggml_backend_t crispasr_init_gpu_backend() {
     return ggml_backend_init_best();
 }
 
+// The form that CrispASR's shared libraries call. Without a usable GPU the result is a
+// CPU backend, which gets `n_threads`; 0 leaves its number as it is.
+inline ggml_backend_t crispasr_init_gpu_backend(int n_threads) {
+    ggml_backend_t backend = crispasr_init_gpu_backend();
+    if (n_threads > 0 && backend && ggml_backend_is_cpu(backend)) ggml_backend_cpu_set_n_threads(backend, n_threads);
+    return backend;
+}
+
 // Is a discrete GPU (not an integrated one) of this kind the device that
 // crispasr_init_gpu_backend() would select? `prefix` matches the device name
 // ("CUDA", "Vulkan"). Engines use it for per-kind GPU defaults that were only
