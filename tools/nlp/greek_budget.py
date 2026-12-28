@@ -6,6 +6,9 @@ import json
 import random
 from pathlib import Path
 
+import torch
+from torch.nn import functional as F
+
 from report_refinement import V3, check, digest, read
 from train_pos import train, batches
 
@@ -56,9 +59,32 @@ def edition_batches(original, rows, vocab, seed):
     return options
 
 
+def focused_loss(vocab):
+    """Emphasize ambiguous adverbs and common nouns without changing the inputs."""
+    labels = vocab["upos"]
+    weight = torch.ones(len(labels), device="cuda")
+    for tag in ("ADV", "NOUN"):
+        weight[labels.index(tag)] = 1.5
+
+    def criterion(logits, targets):
+        return F.cross_entropy(logits, targets, weight=weight)
+
+    return criterion
+
+
+def focal_loss(_vocab):
+    """Give less weight to already confident correct tags across all classes."""
+    def criterion(logits, targets):
+        losses = F.cross_entropy(logits, targets, reduction="none")
+        return (losses * (-torch.expm1(-losses))).sum() / (targets != -100).sum().clamp_min(1)
+
+    return criterion
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("sample", choices=("capped", "full", "edition"))
+    parser.add_argument("sample", choices=("capped", "full", "edition", "focused", "focal"))
+    parser.add_argument("--seed", type=int)
     args = parser.parse_args()
     capped = read(V3 / "grc.expand.jsonl.receipt.json")
     expanded = read(V3.parent / "refinement/grc.expand.jsonl.receipt.json")
@@ -75,8 +101,9 @@ def main():
     Path(str(path) + ".receipt.json").write_text(json.dumps(receipt))
     steps = (counts["train"] + 47) // 48
     epochs = len(production["dev"])
-    train(argparse.Namespace(lang="grc", seed=production["seed"], epochs=epochs),
-          steps_per_epoch=steps, alternate=edition_batches if args.sample == "edition" else None)
+    train(argparse.Namespace(lang="grc", seed=production["seed"] if args.seed is None else args.seed, epochs=epochs),
+          steps_per_epoch=steps, alternate=edition_batches if args.sample == "edition" else None,
+          objective={"focused": focused_loss, "focal": focal_loss}.get(args.sample))
     result = read(Path("grc.pos.json"))
     result.update(sample=args.sample, steps_per_epoch=steps, total_updates=steps * epochs,
                   best_sha256=digest(Path("grc.pos.pt")), final_sha256=digest(Path("grc.final.pt")),

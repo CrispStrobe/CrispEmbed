@@ -1,3 +1,7 @@
+## Weighted Ancient Greek POS — 28 December 2026
+
+Trained a weighted Ancient Greek POS model on the existing permitted Greek corpus. Perseus improved from 87.50% to 88.66%, and overlap-screened PROIEL fell by 0.02 points in the first run. The second seed lost 0.52 points on Perseus against its own control. See the [Greek loss comparison](docs/validation/nlp/greek-loss/README.md).
+
 ## Arabic entity decisions in native and browser analysis — 27 December 2026
 
 The [Arabic calibration](docs/validation/nlp/arabic-registers/README.md) applies only to the continued Arabic POS and base checkpoint pair. The existing legacy decoder switch restores the previous behavior. Four matched POS training runs retained the current model. The [sentence explorer](examples/wasm-nlp/README.md) includes an Arabic name example with verified UTF-8 offsets.

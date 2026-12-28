@@ -9,6 +9,10 @@ Experimental offline document analysis for [CrispEmbed](https://github.com/Crisp
 
 For Arabic use [ar_v3_continued-q8_0.gguf](followup/ar_v3_continued-q8_0.gguf). Continued training improved supplied-token POS on PADT from 93.97% to 94.79%. See the [overlap check and limitations](followup/README.md) and [SHA256SUMS](followup/SHA256SUMS). For the other languages the desktop applications use expanded Greek and distilled Hebrew, Persian and Latin.
 
+## Ancient Greek weighted POS
+
+The [optional model](greek-loss/grc_v3_weighted-q8_0.gguf) gains 1.16 percentage points on Perseus relative to the expanded Greek Q8. Its screened PROIEL score is nearly identical. The second seed lost 0.52 points on Perseus against its own control. Use the CrispEmbed alias `nlp-grc-v3-weighted`. The [training recipe and credits](greek-loss/README.md) document the loss, reports and limits.
+
 ## Arabic entity recognition
 
 The [updated CrispEmbed decoder](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3/docs/validation/nlp/arabic-registers) calibrates entity thresholds for the continued Arabic GGUF. On held-out Arabic IAHLT text, entity token F1 rose from 80.03% to 81.61%. Precision fell from 86.91% to 83.66%. The [IAHLT dataset](https://huggingface.co/datasets/HebArabNlpProject/arabic-iahlt-NER/tree/f3b43f40dcef6ea30c46aee455ede12f8333601a) is credited to the Israeli Association of Human Language Technologies under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The decoder uses thresholds fitted on validation data. No GGUF changed. Use `CRISPEMBED_NLP_LEGACY_DECODE=1` for the prior entity and dependency decisions.

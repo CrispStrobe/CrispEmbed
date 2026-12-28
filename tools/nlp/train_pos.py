@@ -108,7 +108,7 @@ def batch_stream(training):
         yield from training
 
 
-def train(args, *, steps_per_epoch=None, alternate=None):
+def train(args, *, steps_per_epoch=None, alternate=None, objective=None):
     torch.manual_seed(args.seed)
     random.seed(args.seed)
     path = Path(args.lang + ".expand.jsonl")
@@ -124,6 +124,7 @@ def train(args, *, steps_per_epoch=None, alternate=None):
         "char": SPECIAL + sorted({c for x, _ in data["train"] for w in x for c in w}),
         "upos": SPECIAL + sorted({t for _, y in data["train"] for t in y if t}),
     }
+    criterion = nn.functional.cross_entropy if objective is None else objective(vocab)
     model = Model(vocab).cuda()
     train_batches = list(batches(data["train"], vocab, "cuda"))
     if alternate is not None:
@@ -144,7 +145,7 @@ def train(args, *, steps_per_epoch=None, alternate=None):
             inputs, y = batch() if alternate is not None else batch
             opt.zero_grad(set_to_none=True)
             logits = model(*inputs)
-            loss = nn.functional.cross_entropy(logits.flatten(0, 1), y.flatten())
+            loss = criterion(logits.flatten(0, 1), y.flatten())
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 3.0)
             opt.step()

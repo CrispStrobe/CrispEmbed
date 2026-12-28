@@ -1,0 +1,189 @@
+{
+  "full": {
+    "language": "grc",
+    "source": "c8664e5f7594d830406c25a591561aff719569c8bdc0bd67d67f9ec87123ebf0",
+    "seed": 261227,
+    "dev": [
+      {
+        "epoch": 1,
+        "correct": 25464,
+        "total": 28641
+      },
+      {
+        "epoch": 2,
+        "correct": 26183,
+        "total": 28641
+      },
+      {
+        "epoch": 3,
+        "correct": 26666,
+        "total": 28641
+      },
+      {
+        "epoch": 4,
+        "correct": 26674,
+        "total": 28641
+      },
+      {
+        "epoch": 5,
+        "correct": 26710,
+        "total": 28641
+      },
+      {
+        "epoch": 6,
+        "correct": 26793,
+        "total": 28641
+      },
+      {
+        "epoch": 7,
+        "correct": 26896,
+        "total": 28641
+      },
+      {
+        "epoch": 8,
+        "correct": 26920,
+        "total": 28641
+      },
+      {
+        "epoch": 9,
+        "correct": 26967,
+        "total": 28641
+      },
+      {
+        "epoch": 10,
+        "correct": 27008,
+        "total": 28641
+      },
+      {
+        "epoch": 11,
+        "correct": 27004,
+        "total": 28641
+      },
+      {
+        "epoch": 12,
+        "correct": 27012,
+        "total": 28641
+      },
+      {
+        "epoch": 13,
+        "correct": 27023,
+        "total": 28641
+      },
+      {
+        "epoch": 14,
+        "correct": 27047,
+        "total": 28641
+      }
+    ],
+    "sample": "full",
+    "steps_per_epoch": 524,
+    "total_updates": 7336,
+    "best_sha256": "71a6f97bf8d54cb859cb0122654a7f6b3f8917b13b6e128bdafdd470a9053096",
+    "final_sha256": "94b756612c2feaa5009c1d82180be6e2fe489986621656471a5d43dfecc4bef9",
+    "rows": 25122
+  },
+  "focused": {
+    "language": "grc",
+    "source": "c8664e5f7594d830406c25a591561aff719569c8bdc0bd67d67f9ec87123ebf0",
+    "seed": 261227,
+    "dev": [
+      {
+        "epoch": 1,
+        "correct": 25482,
+        "total": 28641
+      },
+      {
+        "epoch": 2,
+        "correct": 26137,
+        "total": 28641
+      },
+      {
+        "epoch": 3,
+        "correct": 26588,
+        "total": 28641
+      },
+      {
+        "epoch": 4,
+        "correct": 26611,
+        "total": 28641
+      },
+      {
+        "epoch": 5,
+        "correct": 26745,
+        "total": 28641
+      },
+      {
+        "epoch": 6,
+        "correct": 26873,
+        "total": 28641
+      },
+      {
+        "epoch": 7,
+        "correct": 26903,
+        "total": 28641
+      },
+      {
+        "epoch": 8,
+        "correct": 26913,
+        "total": 28641
+      },
+      {
+        "epoch": 9,
+        "correct": 26929,
+        "total": 28641
+      },
+      {
+        "epoch": 10,
+        "correct": 26992,
+        "total": 28641
+      },
+      {
+        "epoch": 11,
+        "correct": 27023,
+        "total": 28641
+      },
+      {
+        "epoch": 12,
+        "correct": 27035,
+        "total": 28641
+      },
+      {
+        "epoch": 13,
+        "correct": 27064,
+        "total": 28641
+      },
+      {
+        "epoch": 14,
+        "correct": 27041,
+        "total": 28641
+      }
+    ],
+    "sample": "focused",
+    "steps_per_epoch": 524,
+    "total_updates": 7336,
+    "best_sha256": "4c13c22dd5d60497bc4e69f009c8a34560d291fef0f2b85267f4d38d3bcadaef",
+    "final_sha256": "5073f6811d13f3e75f2046d998e556286df5aa3fa0122e772cfcad519c623e04",
+    "rows": 25122
+  },
+  "pair": {
+    "scored_sentences": 1306,
+    "tokens": 20924,
+    "fixed": 434,
+    "broken": 542,
+    "baseline_correct": 18405,
+    "candidate_correct": 18297,
+    "delta_points": -0.5161536991015102,
+    "seed": 261226,
+    "draws": 10000,
+    "sentence_percentile_95": [
+      -0.8614446002959705,
+      -0.1713093705145578
+    ],
+    "language": "grc",
+    "sha256": {
+      "data": "ff24c324916552d8a9ade6999a6da52fcf2de94a0e09794ffb810a50d817e6ad",
+      "baseline": "8b8175a144464c2bd1e7b6f9a27ab8a137fed88186328ddadbbb4920593ddf21",
+      "candidate": "6a639938b9d7b43b95012be26bf417eca3f1a983c45810a47d678dbf19fabf38"
+    }
+  }
+}

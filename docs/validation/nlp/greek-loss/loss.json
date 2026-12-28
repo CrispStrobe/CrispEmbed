@@ -1,0 +1,3142 @@
+{
+  "released": "fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1",
+  "arms": {
+    "full": {
+      "language": "grc",
+      "source": "c8664e5f7594d830406c25a591561aff719569c8bdc0bd67d67f9ec87123ebf0",
+      "seed": 261226,
+      "dev": [
+        {
+          "epoch": 1,
+          "correct": 25446,
+          "total": 28641
+        },
+        {
+          "epoch": 2,
+          "correct": 26272,
+          "total": 28641
+        },
+        {
+          "epoch": 3,
+          "correct": 26568,
+          "total": 28641
+        },
+        {
+          "epoch": 4,
+          "correct": 26524,
+          "total": 28641
+        },
+        {
+          "epoch": 5,
+          "correct": 26795,
+          "total": 28641
+        },
+        {
+          "epoch": 6,
+          "correct": 26826,
+          "total": 28641
+        },
+        {
+          "epoch": 7,
+          "correct": 26884,
+          "total": 28641
+        },
+        {
+          "epoch": 8,
+          "correct": 26896,
+          "total": 28641
+        },
+        {
+          "epoch": 9,
+          "correct": 26937,
+          "total": 28641
+        },
+        {
+          "epoch": 10,
+          "correct": 26949,
+          "total": 28641
+        },
+        {
+          "epoch": 11,
+          "correct": 27007,
+          "total": 28641
+        },
+        {
+          "epoch": 12,
+          "correct": 27021,
+          "total": 28641
+        },
+        {
+          "epoch": 13,
+          "correct": 27020,
+          "total": 28641
+        },
+        {
+          "epoch": 14,
+          "correct": 27030,
+          "total": 28641
+        }
+      ],
+      "sample": "full",
+      "steps_per_epoch": 524,
+      "total_updates": 7336,
+      "best_sha256": "a661993f28b982769eeff76963c352a9f6072f79b8c18a549d7440e9487892d7",
+      "final_sha256": "427574e0c193d52748c24ff69f6a8ab7680f30deb45539a249f2ae83f82182f3",
+      "rows": 25122,
+      "precision": {
+        "f32": {
+          "min_cos": 0.9999999999999735,
+          "max_abs": 1.9040087892108204e-05,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "5dad7219508de0eb2c9315cf7c3f76f0138fc7b3139a33925dc6a50141cffa2b",
+          "size": 23649664
+        },
+        "q8": {
+          "min_cos": 0.9999867393234049,
+          "max_abs": 0.26992417832030924,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "041b7cd5d21f268e7d17ca3abc3fae30bad6635fcbc03c6dd0c8f2c9a6feaac1",
+          "size": 6737024
+        }
+      },
+      "sweep": {
+        "character": {
+          "min_cos": 0.9999924447499393,
+          "max_abs": 0.25598143466796586,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.chars.*",
+            "pos.char.*",
+            "pos.trans.*",
+            "arc.weight"
+          ],
+          "bytes": 6800992
+        },
+        "sentence": {
+          "min_cos": 0.9999914882508509,
+          "max_abs": 0.2364539739746121,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.highway*",
+            "pos.gate*",
+            "arc.weight"
+          ],
+          "bytes": 7627904
+        },
+        "projection": {
+          "min_cos": 0.9999928171483905,
+          "max_abs": 0.15488619926757963,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.upos*",
+            "arc.weight"
+          ],
+          "bytes": 6803008
+        },
+        "lexical": {
+          "min_cos": 0.9999889462819816,
+          "max_abs": 0.2512092469726568,
+          "exact_tokens": 142,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.word.*",
+            "arc.weight"
+          ],
+          "bytes": 8130016
+        },
+        "recurrent": {
+          "min_cos": 0.9999917459605772,
+          "max_abs": 0.25632478740234177,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "f16": [
+            "pos.l*",
+            "pos.chars.*",
+            "arc.weight"
+          ],
+          "bytes": 7458944
+        }
+      }
+    },
+    "focused": {
+      "language": "grc",
+      "source": "c8664e5f7594d830406c25a591561aff719569c8bdc0bd67d67f9ec87123ebf0",
+      "seed": 261226,
+      "dev": [
+        {
+          "epoch": 1,
+          "correct": 25457,
+          "total": 28641
+        },
+        {
+          "epoch": 2,
+          "correct": 26289,
+          "total": 28641
+        },
+        {
+          "epoch": 3,
+          "correct": 26559,
+          "total": 28641
+        },
+        {
+          "epoch": 4,
+          "correct": 26564,
+          "total": 28641
+        },
+        {
+          "epoch": 5,
+          "correct": 26815,
+          "total": 28641
+        },
+        {
+          "epoch": 6,
+          "correct": 26874,
+          "total": 28641
+        },
+        {
+          "epoch": 7,
+          "correct": 26843,
+          "total": 28641
+        },
+        {
+          "epoch": 8,
+          "correct": 26890,
+          "total": 28641
+        },
+        {
+          "epoch": 9,
+          "correct": 26928,
+          "total": 28641
+        },
+        {
+          "epoch": 10,
+          "correct": 26949,
+          "total": 28641
+        },
+        {
+          "epoch": 11,
+          "correct": 26984,
+          "total": 28641
+        },
+        {
+          "epoch": 12,
+          "correct": 26985,
+          "total": 28641
+        },
+        {
+          "epoch": 13,
+          "correct": 26980,
+          "total": 28641
+        },
+        {
+          "epoch": 14,
+          "correct": 27031,
+          "total": 28641
+        }
+      ],
+      "sample": "focused",
+      "steps_per_epoch": 524,
+      "total_updates": 7336,
+      "best_sha256": "1c5b133f127aecf28aa87def146673b9d287b951da83f625084775432fe85ccd",
+      "final_sha256": "7743da8a74035890e1fd5ed07b28cdd63d9932ca9fdf8bac0918734fceefd033",
+      "rows": 25122,
+      "precision": {
+        "f32": {
+          "min_cos": 0.9999999999999761,
+          "max_abs": 1.908037109643601e-05,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "6a28129de550c44916ba0873063811403ef06f08eb0db4612b9b7b51a725e64f",
+          "size": 23649664
+        },
+        "q8": {
+          "min_cos": 0.9999820950781364,
+          "max_abs": 0.446338670947263,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "b322a6deb2a2f4824a5cea09b7fb67912fc7e2550f00a319cd6435be97796e20",
+          "size": 6737024
+        }
+      }
+    },
+    "focal": {
+      "language": "grc",
+      "source": "c8664e5f7594d830406c25a591561aff719569c8bdc0bd67d67f9ec87123ebf0",
+      "seed": 261226,
+      "dev": [
+        {
+          "epoch": 1,
+          "correct": 25346,
+          "total": 28641
+        },
+        {
+          "epoch": 2,
+          "correct": 26261,
+          "total": 28641
+        },
+        {
+          "epoch": 3,
+          "correct": 26474,
+          "total": 28641
+        },
+        {
+          "epoch": 4,
+          "correct": 26460,
+          "total": 28641
+        },
+        {
+          "epoch": 5,
+          "correct": 26722,
+          "total": 28641
+        },
+        {
+          "epoch": 6,
+          "correct": 26846,
+          "total": 28641
+        },
+        {
+          "epoch": 7,
+          "correct": 26675,
+          "total": 28641
+        },
+        {
+          "epoch": 8,
+          "correct": 26932,
+          "total": 28641
+        },
+        {
+          "epoch": 9,
+          "correct": 26905,
+          "total": 28641
+        },
+        {
+          "epoch": 10,
+          "correct": 26914,
+          "total": 28641
+        },
+        {
+          "epoch": 11,
+          "correct": 26959,
+          "total": 28641
+        },
+        {
+          "epoch": 12,
+          "correct": 26971,
+          "total": 28641
+        },
+        {
+          "epoch": 13,
+          "correct": 27004,
+          "total": 28641
+        },
+        {
+          "epoch": 14,
+          "correct": 27053,
+          "total": 28641
+        }
+      ],
+      "sample": "focal",
+      "steps_per_epoch": 524,
+      "total_updates": 7336,
+      "best_sha256": "4cddccedccdf85b2fff89ee14a2fc8d54ce7d3d65727901c5022ede03caeb2c3",
+      "final_sha256": "f1915c9290a0f50ba8b78464117bfa2d700505722fc341f6931835e767795dd8",
+      "rows": 25122,
+      "precision": {
+        "f32": {
+          "min_cos": 0.9999999999999645,
+          "max_abs": 1.5236083985570303e-05,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "8d27b19d1df1ec1245c99687c5a494a5f47f64eb3cca07aff9e39cff0cab30bb",
+          "size": 23649664
+        },
+        "q8": {
+          "min_cos": 0.9999853710957823,
+          "max_abs": 0.24678044399414034,
+          "exact_tokens": 143,
+          "total_tokens": 143,
+          "sentences": 16,
+          "sha256": "3ecb54b7006c676f3da4e5432e9f465401f7c75ba2b175955daf7fcc038749f6",
+          "size": 6737024
+        }
+      }
+    }
+  },
+  "perseus": {
+    "released_to_full": {
+      "scored_sentences": 1306,
+      "tokens": 20924,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 18309,
+      "candidate_correct": 18309,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ],
+      "by_tag": {
+        "ADJ": {
+          "total": 1821,
+          "before": 1315,
+          "after": 1315
+        },
+        "ADP": {
+          "total": 1441,
+          "before": 1350,
+          "after": 1350
+        },
+        "ADV": {
+          "total": 2494,
+          "before": 1725,
+          "after": 1725
+        },
+        "AUX": {
+          "total": 282,
+          "before": 193,
+          "after": 193
+        },
+        "CCONJ": {
+          "total": 683,
+          "before": 614,
+          "after": 614
+        },
+        "DET": {
+          "total": 2396,
+          "before": 2391,
+          "after": 2391
+        },
+        "NOUN": {
+          "total": 4547,
+          "before": 3721,
+          "after": 3721
+        },
+        "NUM": {
+          "total": 4,
+          "before": 1,
+          "after": 1
+        },
+        "PRON": {
+          "total": 1129,
+          "before": 1015,
+          "after": 1015
+        },
+        "PUNCT": {
+          "total": 2360,
+          "before": 2359,
+          "after": 2359
+        },
+        "SCONJ": {
+          "total": 320,
+          "before": 294,
+          "after": 294
+        },
+        "VERB": {
+          "total": 3446,
+          "before": 3331,
+          "after": 3331
+        },
+        "X": {
+          "total": 1,
+          "before": 0,
+          "after": 0
+        }
+      },
+      "confusions": [
+        {
+          "expected": "ADJ",
+          "predicted": "ADV",
+          "before": 13,
+          "after": 13
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "DET",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "NOUN",
+          "before": 282,
+          "after": 282
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "NUM",
+          "before": 20,
+          "after": 20
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PRON",
+          "before": 113,
+          "after": 113
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PROPN",
+          "before": 46,
+          "after": 46
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "SCONJ",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "VERB",
+          "before": 29,
+          "after": 29
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADJ",
+          "before": 13,
+          "after": 13
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADV",
+          "before": 39,
+          "after": 39
+        },
+        {
+          "expected": "ADP",
+          "predicted": "NOUN",
+          "before": 7,
+          "after": 7
+        },
+        {
+          "expected": "ADP",
+          "predicted": "NUM",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "ADP",
+          "predicted": "PART",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "ADP",
+          "predicted": "PRON",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "SCONJ",
+          "before": 5,
+          "after": 5
+        },
+        {
+          "expected": "ADP",
+          "predicted": "VERB",
+          "before": 21,
+          "after": 21
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADJ",
+          "before": 17,
+          "after": 17
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADP",
+          "before": 14,
+          "after": 14
+        },
+        {
+          "expected": "ADV",
+          "predicted": "CCONJ",
+          "before": 496,
+          "after": 496
+        },
+        {
+          "expected": "ADV",
+          "predicted": "DET",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADV",
+          "predicted": "NOUN",
+          "before": 23,
+          "after": 23
+        },
+        {
+          "expected": "ADV",
+          "predicted": "NUM",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PART",
+          "before": 141,
+          "after": 141
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PRON",
+          "before": 12,
+          "after": 12
+        },
+        {
+          "expected": "ADV",
+          "predicted": "SCONJ",
+          "before": 36,
+          "after": 36
+        },
+        {
+          "expected": "ADV",
+          "predicted": "VERB",
+          "before": 27,
+          "after": 27
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADJ",
+          "before": 5,
+          "after": 5
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "AUX",
+          "predicted": "VERB",
+          "before": 83,
+          "after": 83
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "ADV",
+          "before": 38,
+          "after": 38
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "DET",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "NOUN",
+          "before": 4,
+          "after": 4
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PART",
+          "before": 14,
+          "after": 14
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PRON",
+          "before": 4,
+          "after": 4
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "SCONJ",
+          "before": 5,
+          "after": 5
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "VERB",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADV",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "PRON",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADJ",
+          "before": 268,
+          "after": 268
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADP",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADV",
+          "before": 8,
+          "after": 8
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "AUX",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "DET",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PRON",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PROPN",
+          "before": 448,
+          "after": 448
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "VERB",
+          "before": 95,
+          "after": 95
+        },
+        {
+          "expected": "NUM",
+          "predicted": "ADJ",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADJ",
+          "before": 96,
+          "after": 96
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADV",
+          "before": 8,
+          "after": 8
+        },
+        {
+          "expected": "PRON",
+          "predicted": "DET",
+          "before": 4,
+          "after": 4
+        },
+        {
+          "expected": "PRON",
+          "predicted": "NOUN",
+          "before": 6,
+          "after": 6
+        },
+        {
+          "expected": "PUNCT",
+          "predicted": "ADV",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADJ",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADV",
+          "before": 17,
+          "after": 17
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "CCONJ",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "NOUN",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "PART",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADJ",
+          "before": 26,
+          "after": 26
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADP",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADV",
+          "before": 6,
+          "after": 6
+        },
+        {
+          "expected": "VERB",
+          "predicted": "AUX",
+          "before": 11,
+          "after": 11
+        },
+        {
+          "expected": "VERB",
+          "predicted": "NOUN",
+          "before": 69,
+          "after": 69
+        },
+        {
+          "expected": "X",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        }
+      ]
+    },
+    "full_to_focused": {
+      "scored_sentences": 1306,
+      "tokens": 20924,
+      "fixed": 611,
+      "broken": 368,
+      "baseline_correct": 18309,
+      "candidate_correct": 18552,
+      "delta_points": 1.161345822978398,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.8206978708839568,
+        1.5019810775174602
+      ],
+      "by_tag": {
+        "ADJ": {
+          "total": 1821,
+          "before": 1315,
+          "after": 1279
+        },
+        "ADP": {
+          "total": 1441,
+          "before": 1350,
+          "after": 1352
+        },
+        "ADV": {
+          "total": 2494,
+          "before": 1725,
+          "after": 1803
+        },
+        "AUX": {
+          "total": 282,
+          "before": 193,
+          "after": 216
+        },
+        "CCONJ": {
+          "total": 683,
+          "before": 614,
+          "after": 609
+        },
+        "DET": {
+          "total": 2396,
+          "before": 2391,
+          "after": 2391
+        },
+        "NOUN": {
+          "total": 4547,
+          "before": 3721,
+          "after": 3915
+        },
+        "NUM": {
+          "total": 4,
+          "before": 1,
+          "after": 3
+        },
+        "PRON": {
+          "total": 1129,
+          "before": 1015,
+          "after": 1020
+        },
+        "PUNCT": {
+          "total": 2360,
+          "before": 2359,
+          "after": 2358
+        },
+        "SCONJ": {
+          "total": 320,
+          "before": 294,
+          "after": 294
+        },
+        "VERB": {
+          "total": 3446,
+          "before": 3331,
+          "after": 3312
+        },
+        "X": {
+          "total": 1,
+          "before": 0,
+          "after": 0
+        }
+      },
+      "confusions": [
+        {
+          "expected": "ADJ",
+          "predicted": "ADV",
+          "before": 13,
+          "after": 15
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "CCONJ",
+          "before": 0,
+          "after": 2
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "DET",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "NOUN",
+          "before": 282,
+          "after": 311
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "NUM",
+          "before": 20,
+          "after": 21
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PART",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PRON",
+          "before": 113,
+          "after": 119
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PROPN",
+          "before": 46,
+          "after": 39
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "SCONJ",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "VERB",
+          "before": 29,
+          "after": 31
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADJ",
+          "before": 13,
+          "after": 9
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADV",
+          "before": 39,
+          "after": 46
+        },
+        {
+          "expected": "ADP",
+          "predicted": "CCONJ",
+          "before": 0,
+          "after": 2
+        },
+        {
+          "expected": "ADP",
+          "predicted": "NOUN",
+          "before": 7,
+          "after": 10
+        },
+        {
+          "expected": "ADP",
+          "predicted": "NUM",
+          "before": 2,
+          "after": 3
+        },
+        {
+          "expected": "ADP",
+          "predicted": "PART",
+          "before": 3,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "PRON",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "ADP",
+          "predicted": "SCONJ",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "expected": "ADP",
+          "predicted": "VERB",
+          "before": 21,
+          "after": 14
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADJ",
+          "before": 17,
+          "after": 13
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADP",
+          "before": 14,
+          "after": 10
+        },
+        {
+          "expected": "ADV",
+          "predicted": "CCONJ",
+          "before": 496,
+          "after": 465
+        },
+        {
+          "expected": "ADV",
+          "predicted": "DET",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "ADV",
+          "predicted": "NOUN",
+          "before": 23,
+          "after": 22
+        },
+        {
+          "expected": "ADV",
+          "predicted": "NUM",
+          "before": 2,
+          "after": 0
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PART",
+          "before": 141,
+          "after": 113
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PRON",
+          "before": 12,
+          "after": 12
+        },
+        {
+          "expected": "ADV",
+          "predicted": "SCONJ",
+          "before": 36,
+          "after": 35
+        },
+        {
+          "expected": "ADV",
+          "predicted": "VERB",
+          "before": 27,
+          "after": 21
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADJ",
+          "before": 5,
+          "after": 2
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "AUX",
+          "predicted": "NOUN",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "AUX",
+          "predicted": "VERB",
+          "before": 83,
+          "after": 63
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "ADV",
+          "before": 38,
+          "after": 52
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "DET",
+          "before": 2,
+          "after": 0
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "NOUN",
+          "before": 4,
+          "after": 4
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PART",
+          "before": 14,
+          "after": 10
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PRON",
+          "before": 4,
+          "after": 4
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "SCONJ",
+          "before": 5,
+          "after": 1
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "VERB",
+          "before": 2,
+          "after": 3
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADV",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "PRON",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADJ",
+          "before": 268,
+          "after": 206
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADP",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADV",
+          "before": 8,
+          "after": 12
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "AUX",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "DET",
+          "before": 2,
+          "after": 0
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PART",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PRON",
+          "before": 1,
+          "after": 5
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PROPN",
+          "before": 448,
+          "after": 334
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "VERB",
+          "before": 95,
+          "after": 72
+        },
+        {
+          "expected": "NUM",
+          "predicted": "ADJ",
+          "before": 3,
+          "after": 0
+        },
+        {
+          "expected": "NUM",
+          "predicted": "NOUN",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADJ",
+          "before": 96,
+          "after": 90
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADV",
+          "before": 8,
+          "after": 10
+        },
+        {
+          "expected": "PRON",
+          "predicted": "DET",
+          "before": 4,
+          "after": 4
+        },
+        {
+          "expected": "PRON",
+          "predicted": "NOUN",
+          "before": 6,
+          "after": 4
+        },
+        {
+          "expected": "PRON",
+          "predicted": "VERB",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "PUNCT",
+          "predicted": "ADV",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "PUNCT",
+          "predicted": "NOUN",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADJ",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADV",
+          "before": 17,
+          "after": 20
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "CCONJ",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "NOUN",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "PART",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADJ",
+          "before": 26,
+          "after": 28
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADP",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADV",
+          "before": 6,
+          "after": 8
+        },
+        {
+          "expected": "VERB",
+          "predicted": "AUX",
+          "before": 11,
+          "after": 11
+        },
+        {
+          "expected": "VERB",
+          "predicted": "CCONJ",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "VERB",
+          "predicted": "NOUN",
+          "before": 69,
+          "after": 84
+        },
+        {
+          "expected": "X",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        }
+      ]
+    },
+    "full_to_focal": {
+      "scored_sentences": 1306,
+      "tokens": 20924,
+      "fixed": 489,
+      "broken": 465,
+      "baseline_correct": 18309,
+      "candidate_correct": 18333,
+      "delta_points": 0.11470082202255782,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -0.25815399618815443,
+        0.48488694442300095
+      ],
+      "by_tag": {
+        "ADJ": {
+          "total": 1821,
+          "before": 1315,
+          "after": 1307
+        },
+        "ADP": {
+          "total": 1441,
+          "before": 1350,
+          "after": 1369
+        },
+        "ADV": {
+          "total": 2494,
+          "before": 1725,
+          "after": 1738
+        },
+        "AUX": {
+          "total": 282,
+          "before": 193,
+          "after": 192
+        },
+        "CCONJ": {
+          "total": 683,
+          "before": 614,
+          "after": 619
+        },
+        "DET": {
+          "total": 2396,
+          "before": 2391,
+          "after": 2392
+        },
+        "NOUN": {
+          "total": 4547,
+          "before": 3721,
+          "after": 3706
+        },
+        "NUM": {
+          "total": 4,
+          "before": 1,
+          "after": 2
+        },
+        "PRON": {
+          "total": 1129,
+          "before": 1015,
+          "after": 1013
+        },
+        "PUNCT": {
+          "total": 2360,
+          "before": 2359,
+          "after": 2359
+        },
+        "SCONJ": {
+          "total": 320,
+          "before": 294,
+          "after": 294
+        },
+        "VERB": {
+          "total": 3446,
+          "before": 3331,
+          "after": 3342
+        },
+        "X": {
+          "total": 1,
+          "before": 0,
+          "after": 0
+        }
+      },
+      "confusions": [
+        {
+          "expected": "ADJ",
+          "predicted": "ADV",
+          "before": 13,
+          "after": 17
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "DET",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "NOUN",
+          "before": 282,
+          "after": 285
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "NUM",
+          "before": 20,
+          "after": 22
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PRON",
+          "before": 113,
+          "after": 124
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PROPN",
+          "before": 46,
+          "after": 34
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "SCONJ",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "VERB",
+          "before": 29,
+          "after": 30
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADJ",
+          "before": 13,
+          "after": 12
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADV",
+          "before": 39,
+          "after": 23
+        },
+        {
+          "expected": "ADP",
+          "predicted": "NOUN",
+          "before": 7,
+          "after": 7
+        },
+        {
+          "expected": "ADP",
+          "predicted": "NUM",
+          "before": 2,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "PART",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "expected": "ADP",
+          "predicted": "PRON",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "ADP",
+          "predicted": "SCONJ",
+          "before": 5,
+          "after": 5
+        },
+        {
+          "expected": "ADP",
+          "predicted": "VERB",
+          "before": 21,
+          "after": 22
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADJ",
+          "before": 17,
+          "after": 21
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADP",
+          "before": 14,
+          "after": 14
+        },
+        {
+          "expected": "ADV",
+          "predicted": "CCONJ",
+          "before": 496,
+          "after": 501
+        },
+        {
+          "expected": "ADV",
+          "predicted": "DET",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "ADV",
+          "predicted": "NOUN",
+          "before": 23,
+          "after": 20
+        },
+        {
+          "expected": "ADV",
+          "predicted": "NUM",
+          "before": 2,
+          "after": 0
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PART",
+          "before": 141,
+          "after": 119
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PRON",
+          "before": 12,
+          "after": 13
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PROPN",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "ADV",
+          "predicted": "SCONJ",
+          "before": 36,
+          "after": 36
+        },
+        {
+          "expected": "ADV",
+          "predicted": "VERB",
+          "before": 27,
+          "after": 31
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADJ",
+          "before": 5,
+          "after": 3
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "AUX",
+          "predicted": "VERB",
+          "before": 83,
+          "after": 87
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "ADJ",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "ADV",
+          "before": 38,
+          "after": 39
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "DET",
+          "before": 2,
+          "after": 0
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "NOUN",
+          "before": 4,
+          "after": 4
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PART",
+          "before": 14,
+          "after": 10
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PRON",
+          "before": 4,
+          "after": 5
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "SCONJ",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "VERB",
+          "before": 2,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADV",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "PRON",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADJ",
+          "before": 268,
+          "after": 273
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADP",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADV",
+          "before": 8,
+          "after": 10
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "AUX",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "DET",
+          "before": 2,
+          "after": 0
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PRON",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PROPN",
+          "before": 448,
+          "after": 454
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "VERB",
+          "before": 95,
+          "after": 99
+        },
+        {
+          "expected": "NUM",
+          "predicted": "ADJ",
+          "before": 3,
+          "after": 1
+        },
+        {
+          "expected": "NUM",
+          "predicted": "NOUN",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADJ",
+          "before": 96,
+          "after": 93
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADV",
+          "before": 8,
+          "after": 12
+        },
+        {
+          "expected": "PRON",
+          "predicted": "DET",
+          "before": 4,
+          "after": 5
+        },
+        {
+          "expected": "PRON",
+          "predicted": "NOUN",
+          "before": 6,
+          "after": 4
+        },
+        {
+          "expected": "PRON",
+          "predicted": "VERB",
+          "before": 0,
+          "after": 2
+        },
+        {
+          "expected": "PUNCT",
+          "predicted": "ADV",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADJ",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADV",
+          "before": 17,
+          "after": 17
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "CCONJ",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "NOUN",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "PART",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADJ",
+          "before": 26,
+          "after": 22
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADP",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADV",
+          "before": 6,
+          "after": 3
+        },
+        {
+          "expected": "VERB",
+          "predicted": "AUX",
+          "before": 11,
+          "after": 9
+        },
+        {
+          "expected": "VERB",
+          "predicted": "NOUN",
+          "before": 69,
+          "after": 65
+        },
+        {
+          "expected": "VERB",
+          "predicted": "NUM",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "VERB",
+          "predicted": "PROPN",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "X",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        }
+      ]
+    }
+  },
+  "proiel_screened": {
+    "released_to_full": {
+      "scored_sentences": 693,
+      "tokens": 8003,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 6553,
+      "candidate_correct": 6553,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ],
+      "by_tag": {
+        "ADJ": {
+          "total": 505,
+          "before": 376,
+          "after": 376
+        },
+        "ADP": {
+          "total": 501,
+          "before": 483,
+          "after": 483
+        },
+        "ADV": {
+          "total": 1033,
+          "before": 765,
+          "after": 765
+        },
+        "AUX": {
+          "total": 166,
+          "before": 81,
+          "after": 81
+        },
+        "CCONJ": {
+          "total": 517,
+          "before": 370,
+          "after": 370
+        },
+        "DET": {
+          "total": 1123,
+          "before": 948,
+          "after": 948
+        },
+        "NOUN": {
+          "total": 1238,
+          "before": 1098,
+          "after": 1098
+        },
+        "NUM": {
+          "total": 55,
+          "before": 19,
+          "after": 19
+        },
+        "PRON": {
+          "total": 854,
+          "before": 661,
+          "after": 661
+        },
+        "PROPN": {
+          "total": 327,
+          "before": 141,
+          "after": 141
+        },
+        "SCONJ": {
+          "total": 130,
+          "before": 117,
+          "after": 117
+        },
+        "VERB": {
+          "total": 1554,
+          "before": 1494,
+          "after": 1494
+        }
+      },
+      "confusions": [
+        {
+          "expected": "ADJ",
+          "predicted": "ADV",
+          "before": 5,
+          "after": 5
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "NOUN",
+          "before": 99,
+          "after": 99
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PRON",
+          "before": 4,
+          "after": 4
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PROPN",
+          "before": 15,
+          "after": 15
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "VERB",
+          "before": 6,
+          "after": 6
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADJ",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADV",
+          "before": 5,
+          "after": 5
+        },
+        {
+          "expected": "ADP",
+          "predicted": "CCONJ",
+          "before": 9,
+          "after": 9
+        },
+        {
+          "expected": "ADP",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "PART",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "VERB",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADJ",
+          "before": 11,
+          "after": 11
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADP",
+          "before": 31,
+          "after": 31
+        },
+        {
+          "expected": "ADV",
+          "predicted": "AUX",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADV",
+          "predicted": "CCONJ",
+          "before": 156,
+          "after": 156
+        },
+        {
+          "expected": "ADV",
+          "predicted": "DET",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "ADV",
+          "predicted": "NOUN",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PART",
+          "before": 15,
+          "after": 15
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PRON",
+          "before": 8,
+          "after": 8
+        },
+        {
+          "expected": "ADV",
+          "predicted": "SCONJ",
+          "before": 39,
+          "after": 39
+        },
+        {
+          "expected": "ADV",
+          "predicted": "VERB",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADP",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "AUX",
+          "predicted": "VERB",
+          "before": 83,
+          "after": 83
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "ADV",
+          "before": 146,
+          "after": 146
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PART",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADJ",
+          "before": 80,
+          "after": 80
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "PRON",
+          "before": 93,
+          "after": 93
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADJ",
+          "before": 73,
+          "after": 73
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADV",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "DET",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PRON",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PROPN",
+          "before": 34,
+          "after": 34
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "VERB",
+          "before": 30,
+          "after": 30
+        },
+        {
+          "expected": "NUM",
+          "predicted": "ADJ",
+          "before": 30,
+          "after": 30
+        },
+        {
+          "expected": "NUM",
+          "predicted": "NOUN",
+          "before": 6,
+          "after": 6
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADJ",
+          "before": 78,
+          "after": 78
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADV",
+          "before": 6,
+          "after": 6
+        },
+        {
+          "expected": "PRON",
+          "predicted": "DET",
+          "before": 96,
+          "after": 96
+        },
+        {
+          "expected": "PRON",
+          "predicted": "NOUN",
+          "before": 11,
+          "after": 11
+        },
+        {
+          "expected": "PRON",
+          "predicted": "SCONJ",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "ADJ",
+          "before": 6,
+          "after": 6
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "NOUN",
+          "before": 172,
+          "after": 172
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "VERB",
+          "before": 8,
+          "after": 8
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADV",
+          "before": 9,
+          "after": 9
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "CCONJ",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADJ",
+          "before": 24,
+          "after": 24
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADV",
+          "before": 7,
+          "after": 7
+        },
+        {
+          "expected": "VERB",
+          "predicted": "NOUN",
+          "before": 28,
+          "after": 28
+        },
+        {
+          "expected": "VERB",
+          "predicted": "SCONJ",
+          "before": 1,
+          "after": 1
+        }
+      ]
+    },
+    "full_to_focused": {
+      "scored_sentences": 693,
+      "tokens": 8003,
+      "fixed": 173,
+      "broken": 175,
+      "baseline_correct": 6553,
+      "candidate_correct": 6551,
+      "delta_points": -0.024990628514307136,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -0.4916182326375294,
+        0.4285602294132928
+      ],
+      "by_tag": {
+        "ADJ": {
+          "total": 505,
+          "before": 376,
+          "after": 355
+        },
+        "ADP": {
+          "total": 501,
+          "before": 483,
+          "after": 491
+        },
+        "ADV": {
+          "total": 1033,
+          "before": 765,
+          "after": 769
+        },
+        "AUX": {
+          "total": 166,
+          "before": 81,
+          "after": 74
+        },
+        "CCONJ": {
+          "total": 517,
+          "before": 370,
+          "after": 364
+        },
+        "DET": {
+          "total": 1123,
+          "before": 948,
+          "after": 956
+        },
+        "NOUN": {
+          "total": 1238,
+          "before": 1098,
+          "after": 1133
+        },
+        "NUM": {
+          "total": 55,
+          "before": 19,
+          "after": 20
+        },
+        "PRON": {
+          "total": 854,
+          "before": 661,
+          "after": 659
+        },
+        "PROPN": {
+          "total": 327,
+          "before": 141,
+          "after": 113
+        },
+        "SCONJ": {
+          "total": 130,
+          "before": 117,
+          "after": 119
+        },
+        "VERB": {
+          "total": 1554,
+          "before": 1494,
+          "after": 1498
+        }
+      },
+      "confusions": [
+        {
+          "expected": "ADJ",
+          "predicted": "ADV",
+          "before": 5,
+          "after": 5
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "NOUN",
+          "before": 99,
+          "after": 123
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PRON",
+          "before": 4,
+          "after": 5
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PROPN",
+          "before": 15,
+          "after": 10
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "VERB",
+          "before": 6,
+          "after": 7
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADJ",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADV",
+          "before": 5,
+          "after": 5
+        },
+        {
+          "expected": "ADP",
+          "predicted": "CCONJ",
+          "before": 9,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "PART",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "VERB",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADJ",
+          "before": 11,
+          "after": 13
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADP",
+          "before": 31,
+          "after": 31
+        },
+        {
+          "expected": "ADV",
+          "predicted": "AUX",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADV",
+          "predicted": "CCONJ",
+          "before": 156,
+          "after": 143
+        },
+        {
+          "expected": "ADV",
+          "predicted": "DET",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "ADV",
+          "predicted": "NOUN",
+          "before": 3,
+          "after": 6
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PART",
+          "before": 15,
+          "after": 23
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PRON",
+          "before": 8,
+          "after": 6
+        },
+        {
+          "expected": "ADV",
+          "predicted": "SCONJ",
+          "before": 39,
+          "after": 37
+        },
+        {
+          "expected": "ADV",
+          "predicted": "VERB",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADJ",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADP",
+          "before": 2,
+          "after": 4
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADV",
+          "before": 0,
+          "after": 15
+        },
+        {
+          "expected": "AUX",
+          "predicted": "VERB",
+          "before": 83,
+          "after": 72
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "ADV",
+          "before": 146,
+          "after": 152
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PART",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADJ",
+          "before": 80,
+          "after": 74
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "DET",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "PRON",
+          "before": 93,
+          "after": 92
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADJ",
+          "before": 73,
+          "after": 61
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADV",
+          "before": 1,
+          "after": 4
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "DET",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PRON",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PROPN",
+          "before": 34,
+          "after": 20
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "VERB",
+          "before": 30,
+          "after": 19
+        },
+        {
+          "expected": "NUM",
+          "predicted": "ADJ",
+          "before": 30,
+          "after": 27
+        },
+        {
+          "expected": "NUM",
+          "predicted": "NOUN",
+          "before": 6,
+          "after": 8
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADJ",
+          "before": 78,
+          "after": 74
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADV",
+          "before": 6,
+          "after": 11
+        },
+        {
+          "expected": "PRON",
+          "predicted": "DET",
+          "before": 96,
+          "after": 102
+        },
+        {
+          "expected": "PRON",
+          "predicted": "NOUN",
+          "before": 11,
+          "after": 6
+        },
+        {
+          "expected": "PRON",
+          "predicted": "SCONJ",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "ADJ",
+          "before": 6,
+          "after": 7
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "AUX",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "NOUN",
+          "before": 172,
+          "after": 203
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "VERB",
+          "before": 8,
+          "after": 3
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADV",
+          "before": 9,
+          "after": 4
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "AUX",
+          "before": 0,
+          "after": 3
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "CCONJ",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADJ",
+          "before": 24,
+          "after": 22
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADP",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADV",
+          "before": 7,
+          "after": 5
+        },
+        {
+          "expected": "VERB",
+          "predicted": "NOUN",
+          "before": 28,
+          "after": 28
+        },
+        {
+          "expected": "VERB",
+          "predicted": "SCONJ",
+          "before": 1,
+          "after": 0
+        }
+      ]
+    },
+    "full_to_focal": {
+      "scored_sentences": 693,
+      "tokens": 8003,
+      "fixed": 171,
+      "broken": 169,
+      "baseline_correct": 6553,
+      "candidate_correct": 6555,
+      "delta_points": 0.024990628514307136,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -0.42811127134139754,
+        0.48544464976935064
+      ],
+      "by_tag": {
+        "ADJ": {
+          "total": 505,
+          "before": 376,
+          "after": 359
+        },
+        "ADP": {
+          "total": 501,
+          "before": 483,
+          "after": 488
+        },
+        "ADV": {
+          "total": 1033,
+          "before": 765,
+          "after": 767
+        },
+        "AUX": {
+          "total": 166,
+          "before": 81,
+          "after": 81
+        },
+        "CCONJ": {
+          "total": 517,
+          "before": 370,
+          "after": 368
+        },
+        "DET": {
+          "total": 1123,
+          "before": 948,
+          "after": 951
+        },
+        "NOUN": {
+          "total": 1238,
+          "before": 1098,
+          "after": 1115
+        },
+        "NUM": {
+          "total": 55,
+          "before": 19,
+          "after": 18
+        },
+        "PRON": {
+          "total": 854,
+          "before": 661,
+          "after": 653
+        },
+        "PROPN": {
+          "total": 327,
+          "before": 141,
+          "after": 139
+        },
+        "SCONJ": {
+          "total": 130,
+          "before": 117,
+          "after": 116
+        },
+        "VERB": {
+          "total": 1554,
+          "before": 1494,
+          "after": 1500
+        }
+      },
+      "confusions": [
+        {
+          "expected": "ADJ",
+          "predicted": "ADV",
+          "before": 5,
+          "after": 4
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "NOUN",
+          "before": 99,
+          "after": 122
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PRON",
+          "before": 4,
+          "after": 4
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "PROPN",
+          "before": 15,
+          "after": 10
+        },
+        {
+          "expected": "ADJ",
+          "predicted": "VERB",
+          "before": 6,
+          "after": 6
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADJ",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "ADV",
+          "before": 5,
+          "after": 5
+        },
+        {
+          "expected": "ADP",
+          "predicted": "CCONJ",
+          "before": 9,
+          "after": 3
+        },
+        {
+          "expected": "ADP",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "PART",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADP",
+          "predicted": "VERB",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADJ",
+          "before": 11,
+          "after": 11
+        },
+        {
+          "expected": "ADV",
+          "predicted": "ADP",
+          "before": 31,
+          "after": 31
+        },
+        {
+          "expected": "ADV",
+          "predicted": "AUX",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "ADV",
+          "predicted": "CCONJ",
+          "before": 156,
+          "after": 157
+        },
+        {
+          "expected": "ADV",
+          "predicted": "DET",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "ADV",
+          "predicted": "NOUN",
+          "before": 3,
+          "after": 3
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PART",
+          "before": 15,
+          "after": 13
+        },
+        {
+          "expected": "ADV",
+          "predicted": "PRON",
+          "before": 8,
+          "after": 8
+        },
+        {
+          "expected": "ADV",
+          "predicted": "SCONJ",
+          "before": 39,
+          "after": 39
+        },
+        {
+          "expected": "ADV",
+          "predicted": "VERB",
+          "before": 2,
+          "after": 1
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADP",
+          "before": 2,
+          "after": 4
+        },
+        {
+          "expected": "AUX",
+          "predicted": "ADV",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "AUX",
+          "predicted": "VERB",
+          "before": 83,
+          "after": 80
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "ADV",
+          "before": 146,
+          "after": 148
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PART",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "CCONJ",
+          "predicted": "PUNCT",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADJ",
+          "before": 80,
+          "after": 76
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "DET",
+          "predicted": "ADV",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "NOUN",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "DET",
+          "predicted": "PRON",
+          "before": 93,
+          "after": 94
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADJ",
+          "before": 73,
+          "after": 64
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADP",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "ADV",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "DET",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PRON",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "PROPN",
+          "before": 34,
+          "after": 27
+        },
+        {
+          "expected": "NOUN",
+          "predicted": "VERB",
+          "before": 30,
+          "after": 29
+        },
+        {
+          "expected": "NUM",
+          "predicted": "ADJ",
+          "before": 30,
+          "after": 33
+        },
+        {
+          "expected": "NUM",
+          "predicted": "ADV",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "NUM",
+          "predicted": "NOUN",
+          "before": 6,
+          "after": 3
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADJ",
+          "before": 78,
+          "after": 84
+        },
+        {
+          "expected": "PRON",
+          "predicted": "ADV",
+          "before": 6,
+          "after": 11
+        },
+        {
+          "expected": "PRON",
+          "predicted": "DET",
+          "before": 96,
+          "after": 97
+        },
+        {
+          "expected": "PRON",
+          "predicted": "NOUN",
+          "before": 11,
+          "after": 7
+        },
+        {
+          "expected": "PRON",
+          "predicted": "SCONJ",
+          "before": 2,
+          "after": 2
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "ADJ",
+          "before": 6,
+          "after": 7
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "ADV",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "NOUN",
+          "before": 172,
+          "after": 174
+        },
+        {
+          "expected": "PROPN",
+          "predicted": "VERB",
+          "before": 8,
+          "after": 6
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADP",
+          "before": 1,
+          "after": 1
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "ADV",
+          "before": 9,
+          "after": 11
+        },
+        {
+          "expected": "SCONJ",
+          "predicted": "CCONJ",
+          "before": 3,
+          "after": 2
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADJ",
+          "before": 24,
+          "after": 23
+        },
+        {
+          "expected": "VERB",
+          "predicted": "ADV",
+          "before": 7,
+          "after": 7
+        },
+        {
+          "expected": "VERB",
+          "predicted": "AUX",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "expected": "VERB",
+          "predicted": "NOUN",
+          "before": 28,
+          "after": 22
+        },
+        {
+          "expected": "VERB",
+          "predicted": "SCONJ",
+          "before": 1,
+          "after": 1
+        }
+      ]
+    }
+  }
+}
