@@ -17,12 +17,12 @@ from transfer_pos import SOURCES, inputs, overlaps, summarize
 BINARY = Path("build/eval-crisp-ar")
 
 
-def collect(arm):
+def collect(arm, epochs=EPOCHS):
     path = Path(arm)
     train = read(path / "training.json")
     check(train["arm"] == arm and train["weights"] == digest(path / "final.pt"),
           "unexpected checkpoint")
-    check(train["epochs"] == EPOCHS and len(train["dev"]) == EPOCHS + 1,
+    check(train["epochs"] == epochs and len(train["dev"]) == epochs + 1,
           "unexpected epoch count")
     panel = read(path / "parity.json")
     hashes = dict(row.split()[::-1] for row in (path / "sha256.txt").read_text().splitlines())

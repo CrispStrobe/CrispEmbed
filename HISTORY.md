@@ -1,3 +1,7 @@
+## Arabic POS across clitic splits — 28 December 2026
+
+The [matched continuations](docs/validation/nlp/arabic-split-distillation/README.md) measured POS distillation between supplied and predicted splits. The distilled model scored 94.78% on PADT and 77.64% on PUD. The release scored 94.79% and 79.19%.
+
 ## Weighted Ancient Greek POS — 28 December 2026
 
 Trained a weighted Ancient Greek POS model on the existing permitted Greek corpus. Perseus improved from 87.50% to 88.66%, and overlap-screened PROIEL fell by 0.02 points in the first run. The second seed lost 0.52 points on Perseus against its own control. See the [Greek loss comparison](docs/validation/nlp/greek-loss/README.md).
