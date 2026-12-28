@@ -320,8 +320,7 @@ static const ModelEntry k_registry[] = {
     { "nlp-ar-v3-tafsir", "ar_v3_tafsir-mixed.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/f6149b46a98e797c736fdaca165c133b1f2ba4a2/"
       "arabic-tafsir/ar_v3_tafsir-mixed.gguf",
-      "CrispNLP v3 Quranic Arabic POS (mixed)", "14.0 MB", "mit",
-      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+      "CrispNLP v3 Quranic Arabic POS (mixed)", "14.0 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-fa-v3", "fa_v3_md-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/87678f0c067aca28ae0e8730777e9a775290ea35/"
       "fa_v3_md-q8_0.gguf",
@@ -330,23 +329,19 @@ static const ModelEntry k_registry[] = {
     { "nlp-he-v3-biblical", "he_v3_biblical-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a63f88828904e1e6f10325caf844c6f6d5e92772/"
       "hebrew-biblical/he_v3_biblical-q8_0.gguf",
-      "CrispNLP v3 Biblical Hebrew POS (Q8_0)", "9.3 MB", "mit",
-      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+      "CrispNLP v3 Biblical Hebrew POS (Q8_0)", "9.3 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-he-v3-distilled", "he_v3_distilled-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
       "distilled/he_v3_distilled-q8_0.gguf",
-      "CrispNLP v3 Hebrew distilled POS (Q8_0)", "9.3 MB", "mit",
-      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+      "CrispNLP v3 Hebrew distilled POS (Q8_0)", "9.3 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-fa-v3-distilled", "fa_v3_distilled-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
       "distilled/fa_v3_distilled-q8_0.gguf",
-      "CrispNLP v3 Persian distilled POS (Q8_0)", "9.4 MB", "mit",
-      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+      "CrispNLP v3 Persian distilled POS (Q8_0)", "9.4 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-la-v3-distilled", "la_v3_distilled-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
       "distilled/la_v3_distilled-q8_0.gguf",
-      "CrispNLP v3 Latin distilled POS (Q8_0)", "6.1 MB", "mit",
-      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+      "CrispNLP v3 Latin distilled POS (Q8_0)", "6.1 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-la-v3-editions", "la_v3_editions-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/6f53dfbb99ba641626c99b7a3376b06e192d132a/"
       "latin-editions/la_v3_editions-q8_0.gguf",
@@ -360,13 +355,11 @@ static const ModelEntry k_registry[] = {
     { "nlp-ar-v3-distilled", "ar_v3_distilled-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
       "distilled/ar_v3_distilled-q8_0.gguf",
-      "CrispNLP v3 Arabic distilled POS (Q8_0)", "13.0 MB", "mit",
-      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+      "CrispNLP v3 Arabic distilled POS (Q8_0)", "13.0 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-la-v3-distilled-mixed", "la_v3_distilled-mixed.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/"
       "distilled/la_v3_distilled-mixed.gguf",
-      "CrispNLP v3 Latin distilled POS (mixed Q8/F16)", "6.2 MB", "mit",
-      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+      "CrispNLP v3 Latin distilled POS (mixed Q8/F16)", "6.2 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-ar-v3-continued", "ar_v3_continued-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/534282385c96b41eda3925255e86c92f7f6634fc/"
       "followup/ar_v3_continued-q8_0.gguf",
@@ -375,8 +368,7 @@ static const ModelEntry k_registry[] = {
     { "nlp-grc-v3-weighted", "grc_v3_weighted-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/6690e0e112cf4228cfba96f6346f5df3ed1d8814/"
       "greek-loss/grc_v3_weighted-q8_0.gguf",
-      "CrispNLP v3 Ancient Greek weighted POS (Q8_0)", "6.7 MB", "mit",
-      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+      "CrispNLP v3 Ancient Greek weighted POS (Q8_0)", "6.7 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-grc-v3-expanded", "grc_v3_expanded-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/"
       "refinement/grc_v3_expanded-q8_0.gguf",

@@ -551,7 +551,7 @@ int main(int argc, char ** argv) {
     std::string formula_model_path;   // formula OCR model (PP-FormulaNet GGUF)
     bool route_tables = false;
     bool route_formulas = false;
-    std::string text_det_model_path;   // surya text detection model
+    std::string text_det_model_path; // surya text detection model
     std::string arabic_model_path, nlp_language = "ar";
     std::string ner_model_path;        // NER model (GLiNER)
     std::string lid_model_path;        // text LID model

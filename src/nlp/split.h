@@ -42,8 +42,8 @@ class Splitter {
         const std::string sample = fields[2] + "*" + fields[3];
         const size_t n = 1 + std::count(sample.begin(), sample.end(), ' ');
         if (fields[0].find(' ') != std::string::npos || fields[1].find(' ') != std::string::npos ||
-            sample.front() == ' ' || sample.back() == ' ' || sample.find("  ") != std::string::npos ||
-            n > 8 || encoded.size() != begin + 1 || encoded[begin] < '0' || encoded[begin] > '7' ||
+            sample.front() == ' ' || sample.back() == ' ' || sample.find("  ") != std::string::npos || n > 8 ||
+            encoded.size() != begin + 1 || encoded[begin] < '0' || encoded[begin] > '7' ||
             size_t(encoded[begin] - '0') >= n)
             throw std::runtime_error("invalid split representative or boundaries");
         return { fields[0], fields[1], fields[2], fields[3], size_t(encoded[begin] - '0') };
@@ -117,8 +117,8 @@ public:
             // Read the flat CPU buffers and the original row-major F32 matrices.
             const bool shape = t && ((t->ne[0] == int64_t(columns * rows) && t->ne[1] == 1) ||
                                      (t->ne[0] == int64_t(columns) && t->ne[1] == int64_t(rows)));
-            if (!shape || !t->data || t->type != GGML_TYPE_F32 || !ggml_is_contiguous(t) ||
-                t->ne[2] != 1 || t->ne[3] != 1)
+            if (!shape || !t->data || t->type != GGML_TYPE_F32 || !ggml_is_contiguous(t) || t->ne[2] != 1 ||
+                t->ne[3] != 1)
                 throw std::runtime_error(std::string("invalid split tensor: ") + name);
             return static_cast<const float *>(t->data);
         };
