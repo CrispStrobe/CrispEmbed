@@ -1,3 +1,12 @@
+## Arabic candidate corpus audit, 28 December 2026
+
+The [opt-in recipe](docs/validation/nlp/vowels/arabic-candidate.md) checks
+contributors across roles and masks shadda-only labels in partial editions.
+Four Python tests passed. A metadata-only check of the six translations
+in the linked registry (SHA-256 `39d4cb5d118f54ae7401c77ddc26b3e49e4cb0c4e9d7a9eb2427b647d2e178ce`)
+found four shared-credit pairs, all within the four-book fit group.
+No corpus approval, training, native evaluation or change to weights.
+
 ## Biblical Hebrew across additional books
 
 The [broader-book comparison](docs/validation/nlp/hebrew-broader-books/README.md) fits two matched continuations with Genesis, Exodus and 1 Samuel and measures transfer to held-out Jonah and Esther. The optional Q8 export has its own CrispEmbed alias and hash.

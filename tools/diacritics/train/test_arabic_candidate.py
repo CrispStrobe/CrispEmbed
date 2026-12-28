@@ -10,6 +10,18 @@ import arabic_candidate as candidate
 
 
 class TestArabicCandidate(unittest.TestCase):
+    def test_partial_shadda_needs_a_vowel(self):
+        data = dict(ref="1", text="رَدّ رَدَّ هٰ", grammatical_endings=[])
+        partial = candidate.passage(data, True)
+        self.assertEqual(partial.words[0][1], [1, -100])
+        self.assertEqual(partial.words[1][1], [1, candidate.LABELS.index("َّ")])
+        self.assertEqual(partial.words[2][1], [-100])
+        self.assertEqual(candidate.passage(data, False).words[0][1], [1, candidate.LABELS.index("ّ")])
+        with self.assertRaisesRegex(ValueError, "no supported reference mark"):
+            candidate.passage(dict(data, grammatical_endings=[[0, 1]]), True)
+        with self.assertRaisesRegex(ValueError, "no supported Arabic labels"):
+            candidate.passage(dict(data, text="ردّ"), True)
+
     def test_partial_marks_and_punctuation_are_distinct(self):
         data = dict(ref="1", text="قَلَمٌ، كِتاب؟", grammatical_endings=[[0, 2]])
         partial = candidate.passage(data, True)
@@ -59,15 +71,31 @@ class TestArabicCandidate(unittest.TestCase):
                                     review_url="https://example.com/review", licence_url="https://example.com/licence",
                                     review_method="human-vocalized", marks="partial", licence="CC0-1.0",
                                     domain=domain, role=role, authors=[f"author-{i}"], work=f"work-{i}",
-                                    sha256=candidate.digest(data)))
+                                    translators=[], editors=[], reviewers=[], sha256=candidate.digest(data)))
 
-            def audit(reserved=()):
-                manifest.write_text(json.dumps(dict(version=1, sources=sources)))
+            def audit(reserved=(), version=2):
+                manifest.write_text(json.dumps(dict(version=version, sources=sources)))
                 with patch.object(candidate, "held_out", return_value=(set(reserved), {})):
                     return candidate.prepare(manifest, folder, folder)
 
             groups, report = audit()
             self.assertEqual(len(groups), 6)
+            with self.assertRaisesRegex(ValueError, "version-2"):
+                audit(version=1)
+            for field in ("translators", "reviewers", "editors"):
+                with self.subTest(field=field), patch.dict(sources[0]):
+                    del sources[0][field]
+                    with self.assertRaisesRegex(ValueError, field):
+                        audit()
+                    sources[0][field] = ["shared"]
+                    with patch.dict(sources[1], reviewers=["shared"]):
+                        audit()  # Same split, even across roles.
+                    with patch.dict(sources[-1], authors=["shared"]):
+                        with self.assertRaisesRegex(ValueError, "person shared crosses splits"):
+                            audit()
+            with patch.dict(sources[1], translators=["nahw-ai"]):
+                with self.assertRaisesRegex(ValueError, "reserved control"):
+                    audit()
             self.assertEqual(report["sources"]["work-1.jsonl"]["grammatical_endings"], 1)
             with self.assertRaisesRegex(ValueError, "held-out controls"):
                 audit(["نهر"])

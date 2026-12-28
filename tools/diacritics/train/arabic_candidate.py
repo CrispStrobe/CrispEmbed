@@ -12,7 +12,7 @@ import sys
 import unicodedata
 from urllib.parse import urlparse
 
-from arabic_text import EXTENSION, IDS, SOURCES, WINDOW, keys, words
+from arabic_text import EXTENSION, IDS, LABELS, SOURCES, WINDOW, keys, words
 
 PUNCTUATION = "،؛؟.!?,;:«»\"“”()—۔"
 SPACES = " \t\r\n\v\f\x85\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"
@@ -24,6 +24,7 @@ DOMAINS = {"classical", "modern-msa"}
 NAHW_FILE = "ar-transcripts.jsonl"
 NAHW_HASH = "eb03d8c4be104aa807205b25083b1e06c9e71c2c01ca6ca523439fd07737f0bb"
 RESERVED_AUTHORS = {"nahw-ai", "al-saduq", "al-sharif-al-radi", "al-mawardi", "al-tusi"}
+PARTIAL_UNKNOWN = {0, LABELS.index("ّ")}
 
 
 @dataclass
@@ -58,7 +59,9 @@ def passage(row, partial):
         raise ValueError("missing stable passage reference")
     text = normalize(row["text"])
     bare = text.translate(STRIP_MARKS)
-    reading = [(w, [d if d or not partial else -100 for d in marks]) for w, marks in words(text)]
+    # A lone shadda tells us the consonant is doubled, not which vowel follows.
+    reading = [(w, [-100 if partial and d in PARTIAL_UNKNOWN else d for d in marks])
+               for w, marks in words(text)]
     if not reading or not any(d >= 0 for _, marks in reading for d in marks):
         raise ValueError("passage has no supported Arabic labels")
     if len(bare) > WINDOW:
@@ -131,27 +134,34 @@ def source_identity(source):
         raise ValueError("unapproved licence or unknown reference completeness")
     if source["domain"] not in DOMAINS or source["role"] not in ROLES:
         raise ValueError("unknown domain or split")
-    authors = source["authors"]
-    identifiers = [source["work"], *authors] if isinstance(authors, list) and authors else []
-    if not identifiers or not all(isinstance(s, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)
-                                  for s in identifiers):
-        raise ValueError("canonical work and author identifiers are required")
-    if RESERVED_AUTHORS.intersection(authors) or "arabic-tashkeel-speech" in source["work"]:
+    people = []
+    for field in ("authors", "translators", "editors", "reviewers"):
+        ids = source.get(field)
+        if not isinstance(ids, list) or (field == "authors" and not ids):
+            raise ValueError(f"expected explicit {field} list and at least one author")
+        people.extend(ids)
+    if not all(isinstance(s, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s)
+               for s in [source["work"], *people]):
+        raise ValueError("canonical work and contributor identifiers are required")
+    if RESERVED_AUTHORS.intersection(people) or "arabic-tashkeel-speech" in source["work"]:
         raise ValueError("a reserved control source overlaps the candidate manifest")
-    return {("author", name) for name in authors} | {("work", source["work"])}
+    # One namespace also catches a translator who reviews a different edition.
+    return {("person", name) for name in people} | {("work", source["work"])}
 
 
 def prepare(manifest, folder, controls):
     manifest_bytes = manifest.read_bytes()
     records = json.loads(manifest_bytes)
-    if records["version"] != 1 or not records["sources"]:
-        raise ValueError("expected a nonempty version-1 candidate manifest")
+    if records["version"] != 2 or not records["sources"]:
+        raise ValueError("expected a nonempty version-2 candidate manifest with editorial credits")
     identities, files, pairs = {}, set(), set()
     for source in records["sources"]:
         role = source["role"]
         identities_in_use = source_identity(source)
-        if any(identities.setdefault(identity, role) != role for identity in identities_in_use):
-            raise ValueError("an author or work crosses splits")
+        for identity in sorted(identities_in_use):
+            previous = identities.setdefault(identity, role)
+            if previous != role:
+                raise ValueError(f"{identity[0]} {identity[1]} crosses splits {previous} and {role}")
         if source["file"] in files:
             raise ValueError("duplicate source file")
         files.add(source["file"])
