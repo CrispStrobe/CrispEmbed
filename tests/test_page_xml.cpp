@@ -3,6 +3,7 @@
 #include "page_xml.h"
 
 #include <cstdio>
+#include <cstdlib>
 #include <string>
 
 static int failures = 0;
@@ -70,6 +71,23 @@ int main() {
     CHECK(has("<Coords points=\"0,10 700,10 700,40 400,40 400,15 300,15 300,40 0,40\"/>\n        <Baseline "
               "points=\"1,20 300,20 301,15 400,15 401,20 700,20\"/>\n"));
     CHECK(has("<TextEquiv conf=\"0.988\"><Unicode>a&lt;&amp;&quot;</Unicode></TextEquiv>"));
+    {
+        // A hook in the outline is no way through, and a round end is left out.
+        ocr_orchestrator::result hook;
+        hook.input_width = hook.input_height = 200;
+        hook.coordinates_valid_for_input = true;
+        add(hook, 0, 0, 120, 40, "hook");
+        hook.reading_order = { 0 };
+        hook.regions[0].polygon = { 0,  0,  100, 0,  120, 30, 100, 40, 60, 40, 60,
+                                    38, 70, 38,  70, 25,  50, 25,  50, 40, 0,  40 };
+        hook.regions[0].baseline = { 0, 36, 120, 36 };
+        const std::string page = page_xml::render(hook, "hook.png");
+        const size_t at = page.find("<Baseline points=\"");
+        CHECK(at != std::string::npos);
+        const std::string points = page.substr(at + 18, page.find('"', at + 18) - at - 18);
+        CHECK(points.substr(0, 5) == "1,36 ");
+        CHECK(std::atoi(points.substr(points.rfind(' ') + 1).c_str()) >= 105);
+    }
     CHECK(xml.find("<Baseline") == xml.rfind("<Baseline")); // three pixels are too short for one
     CHECK(has("<Coords points=\"0,60 480,60 480,94 0,94\"/>"));
     CHECK(xml.find("<Unicode>e</Unicode>") < xml.find("<Unicode>g</Unicode>"));

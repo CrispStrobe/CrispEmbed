@@ -63,6 +63,9 @@ The files of 13 pages pass the 2019-07-15 schema and OCR-D's validator 3.13.3, b
 of 12 of them included. Kraken 7.3 loads 422 of the 425 lines on these 12. The other three
 are fragments too narrow for a baseline.
 
+Kraken reads only what the baseline spans. It covers at least 80 % of the outline on all
+but 8 of 819 lines, which are fragments up to 122 pixels wide.
+
 The OCR-D processor ran in a workspace of two pages, one of them marked by hand as
 cropped and turned by 0.7°. Its files pass OCR-D's workspace check. The line outlines land
 within 4 pixels of those found on the whole scan.
