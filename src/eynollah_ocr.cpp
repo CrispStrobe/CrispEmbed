@@ -150,6 +150,8 @@ struct eynollah_ocr_context {
     std::vector<float> in, raw, probs;
     int page_w = 0, page_h = 0;
     std::vector<uint8_t> page_bgr, page_binary;
+    float baseline[4] = { 0, 0, 0, 0 };
+    bool has_baseline = false;
     std::string text, error;
 
     ggml_tensor * lstm(const Lstm & l, ggml_tensor * x, bool reverse) {
@@ -327,10 +329,75 @@ extern "C" int eynollah_ocr_set_page(eynollah_ocr_context * ctx, const uint8_t *
     return 1;
 }
 
+// ink: 0 on paper of 255. height: mean height of the line's outline.
+static bool fit_baseline(const std::vector<uint8_t> & ink, int w, int h, double height, float out[4]) {
+    const int step = std::max(2, (int)(height / 8));
+    std::vector<double> x, y; // the lowest ink in each strip
+    for (int from = 0; from < w; from += step) {
+        int low = -1;
+        for (int row = h - 1; row >= 0 && low < 0; --row)
+            for (int c = from; c < std::min(w, from + step) && low < 0; ++c)
+                if (!ink[(size_t)row * w + c]) low = row;
+        if (low < 0) continue;
+        x.push_back(from + step / 2.0);
+        y.push_back(low + 1);
+    }
+    if (x.empty()) return false;
+    const auto median = [](std::vector<double> v) {
+        std::nth_element(v.begin(), v.begin() + (long)(v.size() / 2), v.end());
+        return v[v.size() / 2];
+    };
+    const bool sloped = w > 3 * height; // shorter pieces are taken as level
+    double slope = 0;
+    if (sloped) {
+        std::vector<double> slopes; // between strips far apart
+        for (size_t i = 0; i < x.size(); ++i)
+            for (size_t j = i + 1; j < x.size(); ++j)
+                if (x[j] - x[i] > 0.3 * w) slopes.push_back((y[j] - y[i]) / (x[j] - x[i]));
+        if (!slopes.empty()) slope = median(std::move(slopes));
+    }
+    // The offset that most strips share. Descenders and high points lie elsewhere.
+    std::vector<double> rest(x.size());
+    for (size_t i = 0; i < x.size(); ++i) rest[i] = y[i] - slope * x[i];
+    size_t most = 0;
+    double offset = rest[0];
+    for (double r : rest) {
+        const size_t n = (size_t)std::count_if(rest.begin(), rest.end(),
+                                               [&](double v) { return std::fabs(v - r) <= 0.06 * height; });
+        if (n > most || (n == most && r < offset)) most = n, offset = r;
+    }
+    std::vector<double> near;
+    double sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (size_t i = 0; i < x.size(); ++i) {
+        if (std::fabs(rest[i] - offset) > 0.12 * height) continue;
+        near.push_back(rest[i]);
+        sx += x[i], sy += y[i], sxx += x[i] * x[i], sxy += x[i] * y[i];
+    }
+    const double n = (double)near.size(), spread = n * sxx - sx * sx;
+    if (sloped && n >= 5 && spread > 0) {
+        slope = (n * sxy - sx * sy) / spread;
+        offset = (sy - slope * sx) / n;
+    } else {
+        offset = median(std::move(near));
+    }
+    out[0] = 0;
+    out[1] = (float)std::clamp(offset, 0.0, (double)h);
+    out[2] = (float)w;
+    out[3] = (float)std::clamp(offset + slope * w, 0.0, (double)h);
+    return true;
+}
+
+extern "C" int eynollah_ocr_baseline(const eynollah_ocr_context * ctx, float out[4]) {
+    if (!ctx || !out || !ctx->has_baseline) return 0;
+    std::copy(ctx->baseline, ctx->baseline + 4, out);
+    return 1;
+}
+
 extern "C" const char * eynollah_ocr_line(eynollah_ocr_context * ctx, const float * pts, int n, float * confidence) {
     if (!ctx) return nullptr;
     ctx->error.clear();
     ctx->text.clear();
+    ctx->has_baseline = false;
     if (confidence) *confidence = 0;
     if (!pts || n < 3 || ctx->page_bgr.empty()) {
         ctx->error = ctx->page_bgr.empty() ? "no page set" : "a line needs at least three points";
@@ -355,6 +422,7 @@ extern "C" const char * eynollah_ocr_line(eynollah_ocr_context * ctx, const floa
     // Even-odd fill with the outline itself included, row by row.
     std::vector<uint8_t> inside((size_t)line.w);
     std::vector<double> cross;
+    size_t covered = 0;
     for (int y = 0; y < line.h; ++y) {
         const double gy = y + y0;
         std::fill(inside.begin(), inside.end(), 0);
@@ -377,10 +445,15 @@ extern "C" const char * eynollah_ocr_line(eynollah_ocr_context * ctx, const floa
                 inside[(size_t)x] = 1;
         for (int x = 0; x < line.w; ++x) {
             if (!inside[(size_t)x]) continue;
+            ++covered;
             const size_t src = (size_t)(y + y0) * ctx->page_w + (size_t)(x + x0), dst = (size_t)y * line.w + x;
             std::memcpy(&line.color[dst * 3], &ctx->page_bgr[src * 3], 3);
             line.binary[dst] = ctx->page_binary[src];
         }
+    }
+    if (fit_baseline(line.binary, line.w, line.h, (double)covered / line.w, ctx->baseline)) {
+        for (int i = 0; i < 4; ++i) ctx->baseline[i] += (float)(i % 2 ? y0 : x0);
+        ctx->has_baseline = true;
     }
     float conf = 0;
     const int cut = line.w * (double)ctx->height / line.h >= 750 ? split_column(line) : 0;

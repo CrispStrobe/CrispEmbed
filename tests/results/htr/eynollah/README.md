@@ -55,4 +55,14 @@ Four-core x86 machine, F16. ONNX Runtime ran the original text line model.
 | One line of OCR | 0.23 s | 0.54 s |
 
 `CRISPEMBED_EYNOLLAH_WINOGRAD=0` takes about three times as long for text lines and two to three and a half
-times for OCR. PAGE files of 13 pages pass the 2019-07-15 schema and OCR-D's validator 3.13.3.
+times for OCR. 
+
+## PAGE XML
+
+The files of 13 pages pass the 2019-07-15 schema and OCR-D's validator 3.13.3, baselines
+of 12 of them included. Kraken 7.3 loads 422 of the 425 lines on these 12. The other three
+are fragments too narrow for a baseline.
+
+Baselines are straight lines fitted to the ink of each line. On two newspaper pages with
+drawn baselines, 415 lines, the largest distance along a line is under 0.08 and 0.11 of
+the line height for nine in ten lines. The median offset is 0.04 and 0.06 above.

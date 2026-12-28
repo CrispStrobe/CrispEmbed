@@ -1008,6 +1008,8 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
             r.confidence = r.rec_confidence;
             r.box = { l.x0, l.y0, l.x1 - l.x0, l.y1 - l.y0, l.score };
             r.polygon.assign(l.boundary, l.boundary + 2 * (size_t)l.n_points);
+            float base[4];
+            if (eynollah_ocr_baseline(ctx->eyocr, base)) r.baseline.assign(base, base + 4);
             results.push_back(std::move(r));
         }
         ctx->stage_outcome = recognition_outcome::success;

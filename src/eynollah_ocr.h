@@ -23,6 +23,11 @@ int eynollah_ocr_set_page(eynollah_ocr_context * ctx, const uint8_t * pixels, in
 // error. confidence (optional) receives the mean per-step probability.
 const char * eynollah_ocr_line(eynollah_ocr_context * ctx, const float * boundary, int n_points, float * confidence);
 
+// Where the letters of the last eynollah_ocr_line() stand: x0,y0,x1,y1 in page pixels, a
+// straight line fitted to the lower ends of the ink that leaves out descenders.
+// Returns 0 if the line has no ink.
+int eynollah_ocr_baseline(const eynollah_ocr_context * ctx, float out[4]);
+
 // Read a whole image as one line.
 const char * eynollah_ocr_recognize(eynollah_ocr_context * ctx, const uint8_t * pixels, int width, int height,
                                     int channels, float * confidence);

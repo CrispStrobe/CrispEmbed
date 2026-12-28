@@ -1139,7 +1139,7 @@ CRISPEMBED_API const int * crispembed_ocr_pipeline_reading_order(void * ctx, int
 CRISPEMBED_API const char * crispembed_ocr_pipeline_markdown(void * ctx, int * out_len);
 
 /// PAGE XML (2019-07-15) of the most recent pipeline run: regions, reading order and text
-/// lines with their outlines where the engine reports them, else their boxes. image_name
+/// lines with their outlines and baselines where the engine reports them, else boxes. image_name
 /// is written as imageFilename. Returns NULL before a successful run, and when cleanup or
 /// upscaling moved the coordinates off the input image; the eynollah engine reads the page
 /// as scanned. Owned by ctx, valid until the next page_xml/free.

@@ -60,12 +60,17 @@ int main() {
     CHECK(page_xml::render(page, "x.png").empty()); // coordinates not known to fit the image
     page.coordinates_valid_for_input = true;
     page.regions[0].text = "a<&\"";
-    page.regions[0].polygon = { -5, 10, 700.4f, 10, 700, 40 };
+    page.regions[0].polygon = { 0, 10, 700, 10, 700, 40, 400, 40, 400, 15, 300, 15, 300, 40, 0, 40 };
+    page.regions[0].baseline = { 0, 20, 700, 20 };
+    page.regions[1].polygon = { 900, 10, 903, 10, 903, 40, 900, 40 };
+    page.regions[1].baseline = { 900, 30, 903, 30 };
     const std::string xml = page_xml::render(page, "scan & page.png");
     const auto has = [&](const char * s) { return xml.find(s) != std::string::npos; };
     CHECK(has("imageFilename=\"scan &amp; page.png\" imageWidth=\"1000\" imageHeight=\"500\""));
-    CHECK(has("<Coords points=\"0,10 700,10 700,40\"/>"));
+    CHECK(has("<Coords points=\"0,10 700,10 700,40 400,40 400,15 300,15 300,40 0,40\"/>\n        <Baseline "
+              "points=\"1,20 300,20 301,15 400,15 401,20 700,20\"/>\n"));
     CHECK(has("<TextEquiv conf=\"0.988\"><Unicode>a&lt;&amp;&quot;</Unicode></TextEquiv>"));
+    CHECK(xml.find("<Baseline") == xml.rfind("<Baseline")); // three pixels are too short for one
     CHECK(has("<Coords points=\"0,60 480,60 480,94 0,94\"/>"));
     CHECK(xml.find("<Unicode>e</Unicode>") < xml.find("<Unicode>g</Unicode>"));
     std::printf("%s\n", failures ? "FAILED" : "PASS");
