@@ -36,6 +36,15 @@ include non-alias weights and per-page scores. Only complete panels
 receive a mean. See the [runtime switches](#internvl25-2b-q8) before
 comparing the two InternVL files.
 
+### Experimental Arabic transcription
+
+[Nuqta 0.8B and 4B](../tests/results/ocr-portfolio/nuqta/experimental-downloads.md)
+have four pinned CPU downloads for explicit, bounded OCR. All four read
+the printed Arabic reference correctly. The [two-column form](../tests/results/ocr-portfolio/nuqta/4b/delivery-page/README.md)
+shows why exact token agreement alone cannot establish page quality.
+The original model flattened the eight lines, and the F16 native replay
+matched those decisions. Check layout and numbers against the input.
+
 ### Current defaults and historical results
 
 The 96-alias inventory and default scores below record the audit baseline.

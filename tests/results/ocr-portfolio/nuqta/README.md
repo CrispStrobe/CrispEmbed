@@ -24,13 +24,16 @@ pages and compare whole-page and separate line reads. The
 a native grouped recurrent core on the printed crop. The
 [full 4B decoder](4b/full-decoder.md) compares F32, F16 and three
 quantized variants through EOS.
-Both sizes remain experimental and opt-in.
+Both sizes remain experimental and opt-in. The [four published aliases](experimental-downloads.md)
+use the unified CPU runtime. The [4B vision replay](4b/vision23.md)
+and [two-column form](4b/delivery-page/README.md) separate matching
+token decisions from unresolved intermediate differences.
 
 | Evidence | Status |
 |---|---|
 | GGUF pairing, two synthetic controls | Verified for both sizes |
 | Matched prepared pixels, short page diagnostic | Default server and worker disagree on row 150 for both sizes. Removing the server checkpoint split reproduced both worker outputs. |
-| Original checkpoint intermediates and scores | Five 0.8B crops, four small synthetic PDF pages and one 4B printed line verified. Full-size holdouts pending. |
+| Original checkpoint intermediates and scores | Five 0.8B crops, four small synthetic PDF pages and the 4B printed line, invoice, room card and bounded two-column form verified. Full-resolution native replay remains open. |
 | Portable native F32/F16 parity and quantized comparison | 0.8B F32 and two mixed variants matched original IDs on five crops. Calibrated vision failures varied by CPU and crop. The isolated 4B recurrent core passed both cache tests. Thirteen full native 4B runs matched all 214 original decisions on the printed line, invoice and room card. F32 and F16 passed calibrated checks on the printed line. F16 had one calibrated vision failure on each additional image. |
 | Higher-precision tensor selection and held-out page quality | Q8 attention improved score minima on three additional crops. F16 on one recurrent matrix reduced layer 0 negative rows from 1,084 to 28 over 139 continuation steps. On layer 1, Q8 and F16 left one and zero negative rows with original inputs and caches over 51 continuation steps. Both retained negative rows at every step in the complete graph. Q8 on layer 0 output reduced layer 1 negative rows from 1,120 to 520 with Q8 layer 1 QKV. On four small pages the 1 MiB change left the transcripts unchanged. Separate strip reads recovered all 12 lines at 42% higher native wall time. No accepted recipe. |
 

@@ -26,13 +26,41 @@ Set `--offline` to reuse a completed download. With a direct model
 path, install the same profile's tokenizer JSON next to the GGUF.
 The unified OCR C ABI provides the same engine for existing bindings.
 
-Use opaque inputs that fit the 1,024-patch bound. The fixed source
+### Input and output limits
+
+Use opaque inputs. The native path accepts a short side below 450 pixels
+or a long side more than twice the short side. The original page reader
+has a separate resize step for other shapes. The native processor also
+limits the aspect ratio to 200, the input to 2.4 million pixels and the
+resized raster to 1,024 patches of 16 × 16 pixels. For example, 416 × 608
+fits the measured path. A 512 × 512 square fails the first shape check
+even though it fits the patch count.
+
+The fixed source
 prompt and greedy decoder return a single transcript. There is a
 256-token cap. Review the text and line boundaries against the
 image, especially fields with numbers or diacritics. All variants
 remain experimental. The [bounded page replay](4b/delivery-page/README.md)
 and [crop replays](4b/full-decoder.md) describe their measured scope.
 
+### Unified stages
+
+Use stage 14 (`unified`) with an explicit combined GGUF. Leave the custom
+prompt empty and use 0 for the model default or 1–256 for a shorter cap.
+The native API reports the greedy token probabilities through EOS. These
+are sequence scores, with no mapping to individual character positions.
+A failed recognition clears the scores. The optional converted-weight
+cache respects `CRISPEMBED_QWEN35_WEIGHT_CACHE_BYTES` for each loaded
+model. It defaults to 256 MiB when enabled and accepts 0 to disable storage.
+
+Run the [native regression](../../../test_nuqta_ocr_native.py) from the
+repository root with the flags above, NumPy, Pillow and a downloaded model.
+
+```bash
+python3 tests/test_nuqta_ocr_native.py build/libcrispembed.so "$MODEL"
+```
+
+### Publication and CLI verification
 
 The immutable [0.8B model repository](https://huggingface.co/cstr/nuqta-arabic-ocr-08b-crispembed-gguf/tree/727e469a9f6b203221a9c148e624b5101e6ee532)
 and [4B model repository](https://huggingface.co/cstr/nuqta-arabic-ocr-4b-crispembed-gguf/tree/ab8df11965a6b564247cca4dea6f51e7e8546e79)

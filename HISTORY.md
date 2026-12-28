@@ -14,6 +14,21 @@ The Linux preview 5 editions of CrispFolio and CrispOffice offer the contextual 
 
 The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) compares classifier, character and contextual adaptation with matched batches and a replicated contextual gain. Its mixed GGUF retains the POS linear matrices and arc projection in F16.
 
+## Optional Qurʾanic Arabic POS — 28 December 2026
+
+The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
+
+## Unified Nuqta stage and confidence checks — 28 December 2026
+
+The [native regression](tests/test_nuqta_ocr_native.py) checks for six
+probabilities through EOS on the printed Arabic line, including recovery
+after an invalid cap and a failed first stage. Previously a successful
+Nuqta read returned zero confidence through the model API and the
+orchestrator substituted 1.0. The unified stage now checks its model
+path and resets previous overrides when returning to defaults. The
+[registry test](tests/test_nuqta_ocr_registry.py) compares both files for
+each alias against the publication record.
+
 ## Experimental native Nuqta packages and aliases — 28 December 2026
 
 The [native download receipt](tests/results/ocr-portfolio/nuqta/experimental-downloads.md)
@@ -296,9 +311,6 @@ c++ -std=c++17 -Iggml/include -Isrc tests/test_nuqta_ocr_profile.cpp \
   -L"$LLAMA" -Wl,-rpath,"$LLAMA" -lggml-base -o check-nuqta
 ./check-nuqta "$MODELS/nuqta-ocr-0.8b-Q4_K_M.gguf" "$MODELS/nuqta-ocr-0.8b-mmproj-f16.gguf"
 ```
-## Optional Qurʾanic Arabic POS — 28 December 2026
-
-The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
 
 ## Optional Biblical Hebrew POS — 28 December 2026
 
