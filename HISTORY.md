@@ -1,3 +1,7 @@
+## Biblical Hebrew trained on 31 books
+
+The optional model uses 185,194 coarse labels across 31 books. Two seeds were measured on Jonah, Esther, Nehemiah, Amos and Song of Songs. Additional checks cover unseen forms, precision drift on Ruth and native versus browser JSON. General Hebrew stays the default. [Training and evaluation](docs/validation/nlp/hebrew-library/README.md)
+
 ## Biblical Hebrew across additional books
 
 The [broader-book comparison](docs/validation/nlp/hebrew-broader-books/README.md) fits two matched continuations with Genesis, Exodus and 1 Samuel and measures transfer to held-out Jonah and Esther. The optional Q8 export has its own CrispEmbed alias and hash.

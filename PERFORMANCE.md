@@ -1,3 +1,7 @@
+## Biblical Hebrew trained on 31 books
+
+Across 9,974 labelled words from five held-out books, the 31-book Hebrew model raises coarse agreement from 67.90% to 92.61% on pointed text and from 71.77% to 91.00% without points. A second seed scores 92.49% and 90.79%. The comparison uses supplied word boundaries and eight projected stem classes. [Training and evaluation](docs/validation/nlp/hebrew-library/README.md)
+
 ## Biblical Hebrew on Jonah and Esther
 
 The [broader-book comparison](docs/validation/nlp/hebrew-broader-books/README.md) raises coarse pointed agreement on Jonah from 64.38% to 75.59% in both seeds. On Esther it rises from 62.85% to 70.62% and 69.50%. Both Modern Hebrew controls retain similar scores to the published Biblical checkpoint.
