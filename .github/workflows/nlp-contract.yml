@@ -65,3 +65,4 @@ jobs:
           python tools/nlp/check_release.py build/crisp-ar --full portable --latin-editions
           python tools/nlp/check_release.py build/crisp-ar --full portable --greek-weighted
           python tools/nlp/check_release.py build/crisp-ar --full portable --hebrew-biblical
+          python tools/nlp/check_release.py build/crisp-ar --full portable --arabic-tafsir

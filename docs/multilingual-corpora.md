@@ -12,6 +12,8 @@ Fresh desktop CMake builds include document NLP. Selecting a language and model 
 
 For Ancient Greek, use `nlp-grc-v3-weighted` to reproduce the experimental Perseus comparison. It scores 88.66% on Perseus and 81.86% on overlap-screened PROIEL in the first run. A second seed regressed by 0.52 points on Perseus. See the [paired comparison and credits](validation/nlp/greek-loss/README.md).
 
+The [Tafsir Arabic checkpoint](validation/nlp/arabic-tafsir/README.md) is available as `nlp-ar-v3-tafsir` and **Qurʾanic Arabic** in the [browser demo](https://crispstrobe.github.io/CrispEmbed/nlp/#ar-tafsir). The mixed export reaches 77.10% coarse agreement on pointed words from 22 reserved surahs. For modern Arabic, use the general checkpoint.
+
 The [optional Biblical Hebrew checkpoint](validation/nlp/hebrew-biblical/README.md) uses the alias `nlp-he-v3-biblical`. Pointed Jonah stem-tag agreement rose from 32.01% to 64.38% in the first seed and reached 64.20% in the second. Modern Hebrew retains its existing default.
 
 ## Try the released tools

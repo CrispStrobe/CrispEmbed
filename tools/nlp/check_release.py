@@ -135,6 +135,20 @@ def hebrew_biblical():
     yield "he", "nlp-he-v3-biblical", filename, digest
 
 
+def arabic_tafsir():
+    root = REPORT.parent / "arabic-tafsir"
+    report = json.loads((root / "mixed.json").read_text())
+    fit = report["fits"]["tafsir"]
+    panel = fit["parity"]
+    filename = "ar_v3_tafsir-mixed.gguf"
+    checksums = dict(line.split()[::-1] for line in (root / "SHA256SUMS").read_text().splitlines())
+    digest = checksums[filename]
+    if (digest != fit["model"]
+            or panel["exact_tokens"] != panel["total_tokens"]):
+        raise ValueError(f"{filename} differs from the verified Tafsir Arabic checkpoint")
+    yield "ar", "nlp-ar-v3-tafsir", filename, digest
+
+
 def check_arabic_names(binary, model):
     text = "سافر محمد من دمشق إلى بغداد."
     command = [binary, "--language", "ar", "--model", model, text]
@@ -161,6 +175,7 @@ def main():
     family.add_argument("--latin-editions", action="store_true")
     family.add_argument("--greek-weighted", action="store_true")
     family.add_argument("--hebrew-biblical", action="store_true")
+    family.add_argument("--arabic-tafsir", action="store_true")
     family.add_argument("--continued", action="store_true")
     family.add_argument("--distilled", action="store_true")
     parser.add_argument(
@@ -174,7 +189,12 @@ def main():
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
         selection = weights()
-        if args.hebrew_biblical:
+        if args.arabic_tafsir:
+            selection = arabic_tafsir()
+            catalogue = ROOT / "examples/wasm-nlp/variants.json"
+            variant_url = json.loads(catalogue.read_text())["ar-tafsir"]["url"]
+            url = variant_url.rsplit("/", 1)[0] + "/"
+        elif args.hebrew_biblical:
             selection = hebrew_biblical()
             url = URL.replace(REVISION, "a63f88828904e1e6f10325caf844c6f6d5e92772") + "hebrew-biblical/"
         elif args.greek_weighted:
@@ -211,7 +231,10 @@ def main():
             if hashlib.sha256(data).hexdigest() != digest:
                 raise ValueError(f"{filename} differs from the measured file")
             model.write_bytes(data)
-            text = SAMPLES[lang]
+            text = (
+                "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ. هل قرأ الكتاب؟"
+                if alias == "nlp-ar-v3-tafsir" else SAMPLES[lang]
+            )
             doc = json.loads(
                 sp.check_output(
                     [args.standalone, "--language", lang, "--model", model, text],
