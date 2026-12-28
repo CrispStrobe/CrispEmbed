@@ -1,6 +1,7 @@
 """Recompute paired native scores for the fixed Greek optimizer budget."""
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -40,33 +41,65 @@ def verify_arm(folder, recipe):
     return record
 
 
-def evaluate(paths, payload, labels, excluded):
+def evaluate(paths, payload, labels, excluded, pairs, *, include_tags=False):
     keep = [i for i in range(len(labels)) if i not in excluded]
     gold = [labels[i] for i in keep]
     scores = {}
     for name, path in paths.items():
         predictions, _ = predict(Path("build/eval-crisp-ar"), path, "grc", payload, labels)
         scores[name] = [predictions[i] for i in keep]
-    return {f"{a}_to_{b}": compare(gold, scores[a], scores[b])
-            for a, b in (("released", "full"), ("capped", "full"), ("full", "edition"))}
+    comparisons = {}
+    for before, after in pairs:
+        old, new = scores[before], scores[after]
+        record = compare(gold, old, new)
+        if include_tags:
+            totals, hits_before, hits_after = Counter(), Counter(), Counter()
+            confusion_before, confusion_after = Counter(), Counter()
+            for row, left, right in zip(gold, old, new, strict=True):
+                for tag, b, a in zip(row, left, right, strict=True):
+                    if tag is None:
+                        continue
+                    totals[tag] += 1
+                    hits_before[tag] += b == tag
+                    hits_after[tag] += a == tag
+                    if b != tag:
+                        confusion_before[(tag, str(b))] += 1
+                    if a != tag:
+                        confusion_after[(tag, str(a))] += 1
+            record["by_tag"] = {
+                tag: dict(total=totals[tag], before=hits_before[tag], after=hits_after[tag])
+                for tag in sorted(totals)
+            }
+            record["confusions"] = [
+                dict(expected=tag, predicted=label, before=confusion_before[tag, label],
+                     after=confusion_after[tag, label])
+                for tag, label in sorted(confusion_before.keys() | confusion_after.keys())
+            ]
+        comparisons[f"{before}_to_{after}"] = record
+    return comparisons
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--loss-study", action="store_true")
     args = parser.parse_args()
+    arms = ("full", "focused", "focal") if args.loss_study else ARMS
+    pairs = (("released", "full"), ("full", "focused"), ("full", "focal")) if args.loss_study else (
+        ("released", "full"), ("capped", "full"), ("full", "edition"),
+    )
     shipped = baseline("grc")["paired"]
     paths = dict(released=Path("baseline/grc.gguf"))
     check(digest(paths["released"]) == shipped["sha256"]["candidate"], "wrong baseline")
     recipe = read(V3.parent / "refinement/grc.pos.json")
     result = dict(released=digest(paths["released"]), arms={})
-    for arm in ARMS:
+    for arm in arms:
         result["arms"][arm] = verify_arm(Path(arm), recipe)
         paths[arm] = Path(arm) / "grc-q8.gguf"
     test = Path("perseus.jsonl")
     check(digest(test) == shipped["sha256"]["data"], "wrong Perseus input")
     payload, labels = read_test(test)
-    result["perseus"] = evaluate(paths, payload, labels, set())
+    result["perseus"] = evaluate(paths, payload, labels, set(), pairs, include_tags=args.loss_study)
     check(result["perseus"]["released_to_full"]["baseline_correct"] ==
           shipped["candidate_correct"], "release count differs")
     rows = Path("grc.soft.jsonl")
@@ -76,7 +109,10 @@ def main():
         marks = overlaps((s.forms for s in sentences), f)
     payload = "".join(" ".join(s.forms) + "\n" for s in sentences).encode()
     labels = [[t if t in POS else None for t in s.tags] for s in sentences]
-    result["proiel_screened"] = evaluate(paths, payload, labels, marks["sentence"] | marks["phrase"])
+    result["proiel_screened"] = evaluate(
+        paths, payload, labels, marks["sentence"] | marks["phrase"], pairs,
+        include_tags=args.loss_study,
+    )
     args.out.write_text(json.dumps(result, indent=2) + "\n")
     for key in ("perseus", "proiel_screened"):
         for pair, row in result[key].items():

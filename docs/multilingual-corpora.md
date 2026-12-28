@@ -10,6 +10,8 @@ The [Project Ben-Yehuda training guide](validation/nlp/hebrew-classics.md) expla
 
 Fresh desktop CMake builds include document NLP. Selecting a language and model explicitly still controls each analysis. No activation variable is required. An older CMake cache that pins the option off needs `-DCRISPEMBED_ARABIC_NLP=ON` once. Set `-DCRISPEMBED_ARABIC_NLP=OFF` to omit it or `CRISPEMBED_ARABIC_NLP=0` to disable it at runtime. Android, iOS and WebAssembly builds keep the compile-time option off by default.
 
+For Ancient Greek, use `nlp-grc-v3-weighted` to reproduce the experimental Perseus comparison. It scores 88.66% on Perseus and 81.86% on overlap-screened PROIEL in the first run. A second seed regressed by 0.52 points on Perseus. See the [paired comparison and credits](validation/nlp/greek-loss/README.md).
+
 ## Try the released tools
 
 The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.

@@ -113,6 +113,17 @@ def latin_editions():
         yield "la", "nlp-la-v3-editions" + suffix, filename, digest
 
 
+def greek_weighted():
+    root = REPORT.parent / "greek-loss"
+    report = json.loads((root / "loss.json").read_text())
+    panel = report["arms"]["focused"]["precision"]["q8"]
+    digest, filename = (root / "SHA256SUMS").read_text().split()
+    if (filename != "grc_v3_weighted-q8_0.gguf" or digest != panel["sha256"]
+            or panel["exact_tokens"] != panel["total_tokens"]):
+        raise ValueError(f"{filename} differs from the verified Greek checkpoint")
+    yield "grc", "nlp-grc-v3-weighted", filename, digest
+
+
 def check_arabic_names(binary, model):
     text = "سافر محمد من دمشق إلى بغداد."
     command = [binary, "--language", "ar", "--model", model, text]
@@ -137,6 +148,7 @@ def main():
     family = parser.add_mutually_exclusive_group()
     family.add_argument("--refined", action="store_true")
     family.add_argument("--latin-editions", action="store_true")
+    family.add_argument("--greek-weighted", action="store_true")
     family.add_argument("--continued", action="store_true")
     family.add_argument("--distilled", action="store_true")
     parser.add_argument(
@@ -150,7 +162,10 @@ def main():
         os.environ["CRISPEMBED_CACHE_DIR"] = str(Path(tmp) / "registry")
         url = URL
         selection = weights()
-        if args.latin_editions:
+        if args.greek_weighted:
+            selection = greek_weighted()
+            url = URL.replace(REVISION, "6690e0e112cf4228cfba96f6346f5df3ed1d8814") + "greek-loss/"
+        elif args.latin_editions:
             selection = latin_editions()
             url = (
                 URL.replace(REVISION, "6f53dfbb99ba641626c99b7a3376b06e192d132a")
