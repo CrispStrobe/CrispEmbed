@@ -1,3 +1,16 @@
+## Nuqta 4B full native printed-line replay — 28 December 2026
+
+NUQ-08 at `422ce750c` ran the
+[full decoder](tests/results/ocr-portfolio/nuqta/4b/full-decoder.md)
+on the printed line. The isolated head uses vocabulary row views
+to fit the existing projection limit. Five native variants reproduced
+all six decisions through EOS. F32 and F16 passed calibrated checks.
+The three quantized builds each had 299 calibrated failures.
+The additional attention and QKV precision improved the Q4_K minimum
+score cosine by 0.004903 and added 213,647,360 bytes. The transcript
+stayed the same. Original BF16 and F32 captures agree on the invoice
+and on a room card that lost both line breaks.
+
 ## Nuqta 0.8B PDF controls and separate line reads — 27 December 2026
 
 NUQ-08 froze [four small PDFium pages](tests/results/ocr-portfolio/nuqta/08b/pages.md)
