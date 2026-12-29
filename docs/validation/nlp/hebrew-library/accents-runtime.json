@@ -1,0 +1,42 @@
+{
+  "runtime": {
+    "crisp-ar": "62ab52f62cf197cf4f2f08d3455ffb623ac8e4418130deed22ae8e630189751c",
+    "crispnlp.mjs": "dc21857b21a52d964eb57f67c26dba45fb272d93429e8c45d139239c01e64ba3",
+    "crispnlp.wasm": "038bcb11b43beb0f0652790452bf7e9640de28818d12abf1b4d8ba5eb73646e3"
+  },
+  "previous": "ab06248e2d4f65122a4906f7d979cbf3842d0e66ad0bf1020ed2f97f3402eb11",
+  "controls": {
+    "ar": 2,
+    "grc": 2,
+    "he": 7,
+    "fa": 2,
+    "la": 2,
+    "he-biblical": 7,
+    "ar-tafsir": 2,
+    "ar-tafsir-encoder": 2,
+    "he-biblical-broader": 7,
+    "he-biblical-library": 2
+  },
+  "accents": [
+    {
+      "text": "וַיְהִ֗י דְבַר־יְהוָה֙ אֶל־יוֹנָ֣ה",
+      "matched_tokens": 7
+    },
+    {
+      "text": "וַיְהִ֗י וַיְהִ֗י. דִּבְרֵ֥י עָמ֖וֹס",
+      "matched_tokens": 5
+    },
+    {
+      "text": "אֲחַשְׁוֵר֑וֹשׁ נָתַ֥ן לְאֶסְתֵּ֖ר",
+      "matched_tokens": 3
+    },
+    {
+      "text": "📜 שִׁ֥יר הַשִּׁירִ֖ים אֲשֶׁ֥ר לִשְׁלֹמֹֽה׃",
+      "matched_tokens": 6
+    },
+    {
+      "text": "וַיְהִ֗י. הוועדה דנה בהצעה.",
+      "matched_tokens": 6
+    }
+  ]
+}

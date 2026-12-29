@@ -1,9 +1,11 @@
 #pragma once
 #include "context.h"
 #include "split.h"
+#include "core/nfc.h"
 #include "ggml-cpu.h"
 #include <unordered_map>
 #include <numeric>
+#include <algorithm>
 
 namespace crispnlp {
 // CPU inference for character and sentence LSTMs. Recurrent state is per call.
@@ -11,9 +13,11 @@ class Tagger {
     using Vec = std::vector<float>;
     using Words = std::vector<std::string>;
     using Index = std::unordered_map<std::string, size_t>;
-    bool compact;
+    bool compact, strip_hebrew_accents;
     Splitter splitter;
-    Words tags;
+    Words tags, hebrew_names;
+    float hebrew_name_margin = 0;
+    size_t propn_index = 0;
     Index chars, words, pre;
     std::unordered_map<char32_t, std::string> lower;
     std::unordered_map<std::string, ggml_tensor *> tensors;
@@ -26,6 +30,19 @@ class Tagger {
         Words out;
         for (size_t i = 0; i < gguf_get_arr_n(meta, k); ++i) out.emplace_back(gguf_get_arr_str(meta, k, i));
         return out;
+    }
+    bool hebrew_name(const std::string & text) const {
+        std::u32string bare;
+        for (auto c : py_str::from_utf8(text)) {
+            if (c >= 0x05d0 && c <= 0x05ea)
+                bare.push_back(c);
+            else if (!((c >= 0x05b0 && c <= 0x05bd) || c == 0x05bf || c == 0x05c1 || c == 0x05c2 || c == 0x05c4 ||
+                       c == 0x05c5 || c == 0x05c7))
+                return false;
+        }
+        return !bare.empty() &&
+               (std::binary_search(hebrew_names.begin(), hebrew_names.end(), core_nfc::normalize(text)) ||
+                std::binary_search(hebrew_names.begin(), hebrew_names.end(), py_str::to_utf8(bare)));
     }
     static size_t id(const Index & v, const std::string & s) {
         auto it = v.find(s);
@@ -103,9 +120,26 @@ class Tagger {
     }
 
 public:
-    Tagger(gguf_context * meta, ggml_context * raw)
-        : compact(gguf_find_key(meta, "pos.training_sha256") >= 0), splitter(meta, raw), tags(strings(meta, "upos")) {
+    Tagger(gguf_context * meta, ggml_context * raw, bool strip_accents = false)
+        : compact(gguf_find_key(meta, "pos.training_sha256") >= 0), strip_hebrew_accents(strip_accents),
+          splitter(meta, raw), tags(strings(meta, "upos")) {
         if (tags.size() > 64) throw std::runtime_error("invalid POS classes");
+        const auto names_key = gguf_find_key(meta, "pos.hebrew_name_forms");
+        if (names_key >= 0) {
+            const auto margin_key = gguf_find_key(meta, "pos.hebrew_name_margin");
+            const auto tag = tags.size() > 4 ? std::find(tags.begin() + 4, tags.end(), "PROPN") : tags.end();
+            if (!strip_hebrew_accents || tag == tags.end() || margin_key < 0 ||
+                gguf_get_kv_type(meta, margin_key) != GGUF_TYPE_FLOAT32 ||
+                gguf_get_kv_type(meta, names_key) != GGUF_TYPE_ARRAY || gguf_get_arr_n(meta, names_key) > 5000)
+                throw std::runtime_error("invalid Biblical Hebrew name metadata");
+            hebrew_name_margin = gguf_get_val_f32(meta, margin_key);
+            if (!(hebrew_name_margin > 0 && hebrew_name_margin <= 8))
+                throw std::runtime_error("invalid Biblical Hebrew name margin");
+            hebrew_names = strings(meta, "hebrew_name_forms");
+            if (!std::is_sorted(hebrew_names.begin(), hebrew_names.end()))
+                throw std::runtime_error("unsorted Biblical Hebrew name list");
+            propn_index = size_t(tag - tags.begin());
+        }
         for (auto & s : strings(meta, "lower")) {
             auto u = py_str::from_utf8(s);
             if (u.size() < 2) throw std::runtime_error("invalid lowercase map");
@@ -162,7 +196,19 @@ public:
              std::vector<crisparabic::PosSpan> * spans = nullptr) const {
         Words surface, expanded;
         std::vector<size_t> indices;
-        for (size_t i = s.begin; i < s.end; ++i) surface.push_back(doc.tokens[i].text);
+        for (size_t i = s.begin; i < s.end; ++i) {
+            surface.push_back(doc.tokens[i].text);
+            if (!strip_hebrew_accents) continue;
+            // Keep the original token and offsets. Remove only U+0591..U+05AF
+            // from the POS input of Hebrew words, retaining vowel points.
+            auto u = py_str::from_utf8(surface.back());
+            if (!std::any_of(u.begin(), u.end(), [](char32_t c) { return c >= 0x05d0 && c <= 0x05ea; })) continue;
+            auto last = std::remove_if(u.begin(), u.end(), [](char32_t c) { return c >= 0x0591 && c <= 0x05af; });
+            if (last != u.end()) {
+                u.erase(last, u.end());
+                surface.back() = py_str::to_utf8(u);
+            }
+        }
         splitter.expand(surface, expanded, indices, &out.segments);
         std::vector<Vec> x;
         std::unordered_map<std::string, size_t> cache;
@@ -188,17 +234,25 @@ public:
             }
             x.swap(y);
         }
-        auto classify = [&](size_t i) {
+        auto classify = [&](size_t i, const std::string * word) {
             auto h = linear("upos_hid", x.at(i));
             for (float & v : h) v = std::max(v, 0.f);
             auto scores = linear("upos_clf", std::move(h));
             for (float v : scores)
                 if (!std::isfinite(v)) throw std::runtime_error("nonfinite POS score");
             if (!spans) append(out.pos_logits, scores);
-            return tags[std::max_element(scores.begin() + 4, scores.end()) - scores.begin()];
+            // The biblical projection omits punctuation. Keep standalone
+            // maqaf, paseq and sof pasuq out of the stem classes.
+            if (strip_hebrew_accents && (expanded[i] == "\u05be" || expanded[i] == "\u05c0" || expanded[i] == "\u05c3"))
+                return std::string("PUNCT");
+            const auto best = std::max_element(scores.begin() + 4, scores.end());
+            if (!hebrew_names.empty() && word && *best - scores[propn_index] <= hebrew_name_margin &&
+                hebrew_name(*word))
+                return tags[propn_index];
+            return tags[best - scores.begin()];
         };
         if (!spans) {
-            for (auto i : indices) out.pos_tags.push_back(classify(i));
+            for (size_t j = 0; j < indices.size(); ++j) out.pos_tags.push_back(classify(indices[j], &surface[j]));
             return;
         }
         // Keep the original surface and its predicted representative for nonliteral edits.
@@ -211,11 +265,12 @@ public:
                 size_t start = token.start;
                 for (size_t k = 0; k < parts.size(); ++k) {
                     const size_t end = start + parts[k].size();
-                    spans->push_back({ start, end, classify(first + k) });
+                    spans->push_back(
+                        { start, end, classify(first + k, first + k == indices[j] ? &surface[j] : nullptr) });
                     start = end;
                 }
             } else {
-                spans->push_back({ token.start, token.end, classify(indices[j]) });
+                spans->push_back({ token.start, token.end, classify(indices[j], &surface[j]) });
             }
             first += parts.empty() ? 1 : parts.size();
         }

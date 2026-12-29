@@ -1,3 +1,11 @@
+## Biblical Hebrew proper names
+
+The optional 31-book Hebrew model with a STEPBible name dictionary reaches 93.69% pointed POS agreement on five held-out books and 95.58% on overlap-screened Judges and Malachi. It keeps all POS tensors byte-identical to the Q8 release. [Benchmark and data credits](docs/validation/nlp/hebrew-names/README.md)
+
+## Cantillation in Biblical Hebrew
+
+The [31-book Hebrew comparison](docs/validation/nlp/hebrew-library/README.md#cantillated-text) gains 21 correct tags on Jonah and 220 on Esther by ignoring cantillation in the POS input. The native check reproduces the pointed control at all 5,028 original word spans across three books.
+
 ## Biblical Hebrew trained on 31 books
 
 Across 9,974 labelled words from five held-out books, the 31-book Hebrew model raises coarse agreement from 67.90% to 92.61% on pointed text and from 71.77% to 91.00% without points. A second seed scores 92.49% and 90.79%. The comparison uses supplied word boundaries and eight projected stem classes. [Training and evaluation](docs/validation/nlp/hebrew-library/README.md)

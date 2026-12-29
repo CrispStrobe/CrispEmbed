@@ -2,6 +2,8 @@
 
 This optional checkpoint uses the compact sentence tagger in CrispEmbed. Use `nlp-he-v3-biblical-library` in the CLI or **Biblical Hebrew (31 books)** in the sentence explorer. General Hebrew stays the default for modern prose.
 
+A later [dictionary-assisted variant](../hebrew-names/README.md) keeps the neural weights and adds evidence for proper names from STEPBible headwords.
+
 ## What the numbers measure
 
 The biblical rows measure agreement on eight projected stem classes with word boundaries supplied. Of 12,339 written words in five held-out books, 9,974 carry an eligible label. Each spelling view covers the same verses. The combined row weights each scored word equally. The comparisons use the [three-book model](../hebrew-broader-books/README.md) as the previous release. All scores below come from the exported native models.
@@ -58,6 +60,18 @@ crisp-ar --language he --model he_v3_biblical-library-q8_0.gguf 'וַיְהִי 
 crispembed --nlp he nlp-he-v3-biblical-library 'דברי נחמיה בן חכליה'
 ```
 
+## Cantillated text
+
+The [updated standalone and browser runtime](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3-hebrew) ignores U+0591 through U+05AF when preparing Hebrew words for the 31-book POS network. The original text, byte offsets and vowel points are preserved. The check is restricted to this checkpoint by its stored POS weight digest. Other models use their original input. The same checkpoint tags standalone maqaf (־), paseq (׀) and sof pasuq (׃) as punctuation. When a maqaf directly joins two words and has no dependents, the decoder attaches it to the following word. This convention resolves a native and browser disagreement on an accented example. The first 31-book offline bundle predates this change.
+
+| Book | Targets | Earlier runtime | Updated | Fixed | Broken | Paired 95% interval in points |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ruth | 984 | 81.40% | 91.46% | 126 | 27 | +7.84 to +12.34 |
+| Jonah | 553 | 89.87% | 93.67% | 42 | 21 | +0.39 to +7.10 |
+| Esther | 2,420 | 79.13% | 88.22% | 279 | 59 | +7.24 to +10.96 |
+
+The [source-accent check](accents.json) restores the original cantillation to the same written forms from MACULA. Ruth is development material. Jonah and Esther are repeat tests. The native tokenizer and the supplied-word path agree at all 5,028 UTF-8 word spans, including unscored words. Every resulting POS tag matches the point-preserving control with cantillation removed. The test isolates accent handling and omits verse punctuation. Reordering vowel marks to Unicode NFC can still change the prediction. The [runtime comparison](accents-runtime.json) checks 35 unchanged cases across ten models and 27 tokens across five additional cantillated inputs in native and browser builds.
+
 ## Reproduction
 
 Follow [the v3 training setup](../../../../tools/nlp/V3.md) for the permitted Hebrew replay, splitter, F32 syntax model and native build. Store the pinned general and three-book Hebrew models from the browser catalogues at `baseline/he.gguf` and `baseline/broader.gguf`. The two modern treebanks are used for screening and evaluation. The fit requires a CUDA device by default.
@@ -70,4 +84,10 @@ python tools/nlp/fetch_ud.py he_htb data
 python tools/nlp/hebrew_library_source.py
 python tools/nlp/hebrew_library_fit.py
 bash tools/nlp/eval_hebrew_library.sh
+```
+
+To reproduce the accent check, compare `eval-crisp-ar` at [the first model release](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-v3-hebrew-biblical-library) with the current native build, using the same Q8 file for both.
+
+```sh
+python tools/nlp/hebrew_library_accents.py previous/eval-crisp-ar build/eval-crisp-ar he_v3_biblical-library-q8_0.gguf accents.json
 ```

@@ -22,14 +22,16 @@ For biblical passages try `nlp-he-v3-biblical-library`, the [31-book Hebrew mode
 
 The [broader-book Biblical Hebrew checkpoint](validation/nlp/hebrew-broader-books/README.md) uses `nlp-he-v3-biblical-broader`. It reaches 75.59% coarse agreement on pointed Jonah and 70.62% on pointed Esther. The comparison uses supplied words. The standard Hebrew selection uses the general checkpoint.
 
+The optional `nlp-he-v3-biblical-library-names` checkpoint combines the 31-book neural model with a proper-name dictionary. It has its own verified download in the CLI and desktop selectors. [Setup and benchmark](validation/nlp/hebrew-names/README.md)
+
 ## Try the released tools
 
-The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3) includes all five models. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.
+The [offline browser bundle](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3-hebrew-names) includes eleven models for five languages. Follow the [local server instructions](../examples/wasm-nlp/README.md#run-all-five-languages-offline) to use it without a build.
 
 The unsigned Linux x86-64 previews include the desktop applications, CLIs, parser and verse scanner. Both launchers use the calibrated Arabic helper by default. Each application downloads the selected models separately. The bundles were tested on Ubuntu 24.04 x86-64 with AVX2, GTK 3 and libsecret.
 
-* [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) offers **Predict word classes with CrispNLP** in the reader. In the terminal, run `bin/folio get nlp-ar-v3-continued` once, then use `bin/folio nlp ar` with text on standard input.
-* [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5) offers **Review → Language analysis → CrispNLP** in the Word editor. In the terminal, run `bin/crispoffice nlp install -l ar` once, then use `bin/crispoffice --json nlp analyze -l ar -` with text on standard input.
+* [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-8) offers **Predict word classes with CrispNLP** in the reader. In the terminal, run `bin/folio get nlp-ar-v3-continued` once, then use `bin/folio nlp ar` with text on standard input.
+* [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-8) offers **Review → Language analysis → CrispNLP** in the Word editor. In the terminal, run `bin/crispoffice nlp install -l ar` once, then use `bin/crispoffice --json nlp analyze -l ar -` with text on standard input.
 
 The [dependency audit](validation/nlp/trees/README.md) explains the new parser, the precision cost of the Hebrew entity setting and how to reproduce the earlier decisions.
 
@@ -38,6 +40,8 @@ Choose **CrispNLP v3 (Qurʾanic Arabic)** from Folio’s Arabic model picker or 
 For the contextual model, choose **CrispNLP v3 (Qurʾanic Arabic, contextual)** in Folio or **Qurʾanic Arabic (contextual)** in Studio. In the CLI, install it with `bin/folio get nlp-ar-v3-tafsir-encoder` or `bin/crispoffice nlp install -l ar-tafsir-encoder`. Use `ar-tafsir-encoder` as the language in the corresponding command above. The release includes the [offline browser demo](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-tafsir-encoder).
 
 Choose **CrispNLP v3 (Biblical Hebrew)** from Folio’s Hebrew model picker or **Biblical Hebrew** from the Studio dialog. In the CLI, install with `bin/folio get nlp-he-v3-biblical` or `bin/crispoffice nlp install -l he-biblical`. Pass `he-biblical` in place of the language in the corresponding command above.
+
+For pointed or cantillated Hebrew text, choose **Biblical Hebrew (31 books)**. Install the checkpoint with `bin/folio get nlp-he-v3-biblical-library` or `bin/crispoffice nlp install -l he-biblical-library`. Both apps use `he-biblical-library` for analysis. The [cantillation comparison](validation/nlp/hebrew-library/README.md#cantillated-text) shows how the updated helper handles accented source text.
 
 ## Default models in CrispFolio and CrispOffice
 

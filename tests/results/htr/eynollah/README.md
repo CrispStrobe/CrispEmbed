@@ -55,7 +55,7 @@ Four-core x86 machine, F16. ONNX Runtime ran the original text line model.
 | One line of OCR | 0.23 s | 0.54 s |
 
 `CRISPEMBED_EYNOLLAH_WINOGRAD=0` takes about three times as long for text lines and two to three and a half
-times for OCR. 
+times for OCR.
 
 ## PAGE XML
 

@@ -48,7 +48,7 @@ struct Context::State {
     std::unique_ptr<ggml_context, decltype(&ggml_free)> weights{ nullptr, ggml_free };
     ggml_tensor *encoder, *labels, *arc, *bias;
     ggml_tensor *mixer = nullptr, *distance = nullptr;
-    bool ner = true, hebrew_v3 = false, arabic_continued = false;
+    bool ner = true, hebrew_v3 = false, arabic_continued = false, hebrew_library = false;
     explicit State(const std::string & path, const std::string & language) {
         ggml_context * raw = nullptr;
         std::unique_ptr<gguf_context, decltype(&gguf_free)> meta(gguf_init_from_file(path.c_str(), { false, &raw }),
@@ -70,7 +70,6 @@ struct Context::State {
                 throw std::runtime_error("missing entity supervision flag");
             ner = gguf_get_val_bool(meta.get(), has);
             if (arch == "crisp_nlp_v3") {
-                pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw);
                 hebrew_v3 = language == "he";
                 // Restrict calibration to the POS and entity weights measured together on IAHLT.
                 const auto matches = [&](const char * name, const char * hash) {
@@ -78,6 +77,11 @@ struct Context::State {
                     return id >= 0 && gguf_get_kv_type(meta.get(), id) == GGUF_TYPE_STRING &&
                            !std::strcmp(gguf_get_val_str(meta.get(), id), hash);
                 };
+                // Only this checkpoint was trained and checked with cantillation omitted.
+                hebrew_library =
+                    hebrew_v3 &&
+                    matches("pos.sha256", "d1062f1049d7e040c59c4a93fc32f50fa6668802eda30acf4125834998463fc1");
+                pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw, hebrew_library);
                 arabic_continued =
                     language == "ar" &&
                     matches("pos.sha256", "7528cf2fe717baf7c57f323ae331c1ae210a86e389d84300307ae1022205dea3") &&
@@ -244,6 +248,21 @@ void Context::decode(Doc & d, Sentence s, const Scores & r, bool entities, bool 
     if (!legacy && state->pos) {
         const auto heads = maximum_tree(r.arcs, n, root);
         for (size_t i = 0; i < n; ++i) d.tokens[s.begin + i].head = int(s.begin + heads[i]);
+        if (state->hebrew_library) {
+            // A maqaf joining two words attaches to the following word.
+            // Reattach only leaves so the tree stays connected and acyclic.
+            for (size_t i = 1; i + 1 < n; ++i) {
+                auto & mark = d.tokens[s.begin + i];
+                if (mark.text != "\u05be" || i == root) continue;
+                const auto & left = d.tokens[s.begin + i - 1];
+                const auto & right = d.tokens[s.begin + i + 1];
+                if (left.end != mark.start || mark.end != right.start || left.pos == "PUNCT" || right.pos == "PUNCT" ||
+                    std::find(heads.begin(), heads.end(), i) != heads.end())
+                    continue;
+                mark.head = int(s.begin + i + 1);
+                mark.dep = "punct";
+            }
+        }
         d.tokens[s.begin + root].dep = "root";
         return;
     }

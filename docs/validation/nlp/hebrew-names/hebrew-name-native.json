@@ -1,0 +1,21 @@
+{
+  "model_sha256": "234ccea5b9310ad0e1586ceaf9eb9a051f216ef88385178b80c37ffab8e56baa",
+  "matched_tokens": {
+    "dev-bare": 1295,
+    "dev-pointed": 1295,
+    "nehemiah-bare": 5313,
+    "nehemiah-pointed": 5313,
+    "esther-bare": 3045,
+    "esther-pointed": 3045,
+    "song-bare": 1251,
+    "song-pointed": 1251,
+    "amos-bare": 2042,
+    "amos-pointed": 2042,
+    "jonah-bare": 688,
+    "jonah-pointed": 688,
+    "judges-bare": 9341,
+    "judges-pointed": 9341,
+    "malachi-bare": 845,
+    "malachi-pointed": 845
+  }
+}
