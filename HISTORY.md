@@ -1,3 +1,11 @@
+## Hebrew government POS reranking
+
+A spelling and context reranker adds 3,105 correct tags on a newly reserved
+44,066-word government panel. It uses document-fold counts and the existing
+native Q8 scores. Government accuracy reaches 88.00%. Knesset and historical
+Hebrew regress, so the reranker remains an evaluation experiment.
+[Protocol and comparison](docs/validation/nlp/hebrew-government/README.md#reranking-the-top-three-pos-tags)
+
 ## Pointed input for general Hebrew
 
 The general Hebrew checkpoint now uses bare spellings internally for POS and segmentation while returning the original pointed text and byte offsets. It recovers 114 correct tags on the frozen *Sha’arei Teshuvah* audit, from 37.23% to 86.58%. The sequence decoder ties the matched fit on both bare transfer panels. [Benchmarks and validation](docs/validation/nlp/hebrew-clitics/README.md#held-out-historical-transfer-and-sequence-decoding)

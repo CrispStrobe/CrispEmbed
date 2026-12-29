@@ -12,9 +12,8 @@ from hebrew_split_ceiling import BINARY, payload
 from report_refinement import check, digest, read
 
 
-def ranks(model, sentences, gold, expected):
+def native_scores(model, sentences):
     vocabulary = gguf.GGUFReader(model).get_field("pos.upos").contents()
-    known = {tag: i for i, tag in enumerate(vocabulary[4:])}
     lines = (
         subprocess.check_output(
             [BINARY, model, "he", "--logits"], input=payload(sentences)
@@ -22,13 +21,22 @@ def ranks(model, sentences, gold, expected):
         .decode()
         .splitlines()
     )
-    hits = np.zeros(3, dtype=np.int64)
-    total = unavailable = 0
-    for labels, line in zip(gold, lines, strict=True):
-        values = np.fromstring(line, sep=" ").reshape(len(labels), len(vocabulary))[
+    scores = []
+    for words, line in zip(sentences, lines, strict=True):
+        values = np.fromstring(line, sep=" ").reshape(len(words), len(vocabulary))[
             :, 4:
         ]
         check(np.isfinite(values).all(), "nonfinite POS scores")
+        scores.append(values)
+    return vocabulary[4:], scores
+
+
+def ranks(model, sentences, gold, expected):
+    vocabulary, scores = native_scores(model, sentences)
+    known = {tag: i for i, tag in enumerate(vocabulary)}
+    hits = np.zeros(3, dtype=np.int64)
+    total = unavailable = 0
+    for labels, values in zip(gold, scores, strict=True):
         ranked = np.argsort(-values, axis=1, kind="stable")[:, :3]
         for tag, best in zip(labels, ranked, strict=True):
             if tag is None:

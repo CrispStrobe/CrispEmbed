@@ -1,3 +1,11 @@
+## Hebrew government POS reranking
+
+On 107 reserved government documents, the spelling and context reranker
+raises POS accuracy from 80.95% to 88.00%. The paired 95% sentence-bootstrap
+interval is +6.73 to +7.37 points. It scores 83.12% on Knesset and 69.66% on
+Rashi and Maharil. The published general model scores 91.61% and 77.84% on
+those panels. [Benchmark](docs/validation/nlp/hebrew-government/README.md#reranking-the-top-three-pos-tags)
+
 ## Biblical Hebrew clitic supervision
 
 On five held-out books, the Q8 model reaches 94.77% pointed and 92.27% bare word POS. Split F1 reaches 96.60% pointed and 94.44% bare. Joint component POS F1 reaches 93.63% and 90.34%. Q8 and F32 differ by at most 0.04 percentage points in word accuracy on the four aggregate comparisons. [Benchmarks](docs/validation/nlp/hebrew-clitics/README.md)

@@ -87,3 +87,72 @@ python tools/nlp/hebrew_government_rank_audit.py
 ```
 
 Use the full original snapshot, prior historical specialist inputs and the same hosted build targets. Keep the earlier government Q8 artifact at `government-head-government/he-q8.gguf` with the digest in [its evaluation report](validation.json).
+
+## Reranking the top three POS tags
+
+Two rerankers use the frozen government Q8 encoder. The first uses spelling,
+prefixes and suffixes. The second adds neighboring word forms and native
+predicted tags. Estimate the spelling and context counts from five document
+folds, withholding each training document’s fold from its own features.
+Fit the ranker on 38,446 training words whose gold tag occurs among the three
+candidates. Select regularization on the original government development
+split. There, the native Q8 model gets 6,616 of 8,113 tags right, the spelling
+arm gets 7,329 and the context arm gets 7,403. [Protocol](reranker-protocol.md)
+
+The new evaluation reserves agriculture research and strategy, forestry,
+agricultural planning, the open statute book, and the transport and
+environment ministries’ websites. It retains 1,819 sentences across 107
+documents after screening against both earlier government selections and
+the modern and historical controls. [Pre-inference receipt](reranker-seal.json)
+
+| Evaluation panel | Scored words | Published Hebrew | Government Q8 | Spelling | Spelling and context |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| New government audit | 44,066 | 78.47% | 80.95% | 86.95% | 88.00% |
+| Earlier government reservation | 12,603 | 75.70% | 79.14% | 86.69% | 87.68% |
+| Original government test | 12,137 | 77.52% | 81.17% | 90.51% | 91.58% |
+| Knesset test | 1,848 | 91.61% | 90.75% | 81.98% | 83.12% |
+| Rashi and Maharil | 1,223 | 77.84% | 75.55% | 67.29% | 69.66% |
+
+Spelling and context adds 3,105 correct tags on the new audit relative to
+the government Q8, a gain of 7.05 percentage points with a paired 95%
+sentence-bootstrap interval of +6.73 to +7.37. The gains include 1,712
+nouns, 380 adjectives and 344 verbs. The context arm corrects 3,986 tags
+and introduces 881 errors. It loses 157 correct tags on Knesset and 100
+on Rashi and Maharil compared with the published general model. The same
+government-trained evidence loses 72 correct pronouns on Knesset and 57
+on Rashi and Maharil compared with the frozen government model.
+
+The new audit still needs 3,086 net additional correct tags to reach 95%.
+The best three tags contain the reference on 42,432 words (96.29%). On
+Rashi and Maharil they contain the reference on 1,126 of 1,223 words
+(92.07%). A top-three reranker cannot reach 95% on that historical panel
+with these scores. The rerankers run in the Python evaluation alongside
+the native scorer. The release continues to use the published Hebrew Q8
+model. [Scores, coefficients, coverage and paired comparisons](reranker-validation.json)
+
+### Reproduce the reranking comparison
+
+Use the full government snapshot, the earlier historical specialist inputs
+and the two pinned Q8 checkpoints. Run on a hosted Linux CPU worker. The
+measurement used Python 3.13.18, PyTorch 2.14.1+cpu, NumPy 2.4.6 and GGUF
+0.17.1. The native evaluation binary was built at CrispEmbed revision
+`1701155eb63567b21febe81e15fab821ebaad112` with ggml revision
+`1954f130d2ba20a40cd026b321edb61603b67906`. The ranker and source
+selection were fixed in `84d991f68c510a92f3da73e9882269a2539a631f`.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+cmake -S tools/arabic_nlp -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 2 --target eval-crisp-ar
+python tools/nlp/hebrew_government_source.py --reservation \
+  acad-full-meta.json he.government-fresh.jsonl annotations-*.json
+python tools/nlp/hebrew_government_source.py --reranker-audit \
+  acad-full-meta.json he.government-reranker.jsonl annotations-*.json
+python tools/nlp/hebrew_government_rerank.py --seal
+python tools/nlp/hebrew_government_rerank.py
+```
+
+The snapshot metadata file is named `acad-full-meta.json` in the fit
+recipe. The published Q8 checkpoint is `modern.gguf`. Keep the government
+Q8 checkpoint at `government-head-government/he-q8.gguf`. The two model
+digests and the three projected input digests are recorded in the comparison.
