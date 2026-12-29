@@ -2515,6 +2515,18 @@ static const ModelEntry k_registry[] = {
       "Tesseract LSTM English line OCR (1.5M, CTC, 126-lang family)", "1.5 MB", "apache-2.0",
       "https://huggingface.co/cstr/tesseract-lstm-GGUF", "latin" },
 
+    { "tesseract-pol", "tesseract-pol-f16.gguf",
+      "https://huggingface.co/cstr/tesseract-lstm-GGUF/resolve/"
+      "1966abe3bd4d3e33cd7652fe8f43ab634cbab444/tesseract-pol-f16.gguf",
+      "Tesseract LSTM Polish line OCR (tessdata_best, F16, CTC)", "7.8 MB", "apache-2.0",
+      "https://huggingface.co/cstr/tesseract-lstm-GGUF", "latin" },
+
+    { "tesseract-pol-f32", "tesseract-pol-f32.gguf",
+      "https://huggingface.co/cstr/tesseract-lstm-GGUF/resolve/"
+      "1966abe3bd4d3e33cd7652fe8f43ab634cbab444/tesseract-pol-f32.gguf",
+      "Tesseract LSTM Polish line OCR (tessdata_best, F32, CTC)", "9.7 MB", "apache-2.0",
+      "https://huggingface.co/cstr/tesseract-lstm-GGUF", "latin" },
+
     { "tesseract-deu", "tesseract-deu-q8_0.gguf",
       "https://huggingface.co/cstr/tesseract-lstm-GGUF/resolve/main/tesseract-deu-q8_0.gguf",
       "Tesseract LSTM German line OCR (940K, CTC)", "976 KB", "apache-2.0",
