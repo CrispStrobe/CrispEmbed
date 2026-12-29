@@ -124,6 +124,16 @@ def greek_weighted():
     yield "grc", "nlp-grc-v3-weighted", filename, digest
 
 
+def hebrew_names():
+    folder = REPORT.parent / "hebrew-names"
+    digest, filename = (folder / "SHA256SUMS").read_text().split()
+    report = json.loads((folder / "hebrew-name-native.json").read_text())
+    if (filename != "he_v3_biblical-library-names-q8_0.gguf"
+            or digest != report["model_sha256"] or len(report["matched_tokens"]) != 16):
+        raise ValueError(f"{filename} differs from the verified dictionary checkpoint")
+    yield "he", "nlp-he-v3-biblical-library-names", filename, digest
+
+
 def hebrew_library():
     root = REPORT.parent / "hebrew-library"
     report = json.loads((root / "hebrew-library.json").read_text())
@@ -204,6 +214,7 @@ def main():
     family.add_argument("--latin-editions", action="store_true")
     family.add_argument("--greek-weighted", action="store_true")
     family.add_argument("--hebrew-biblical", action="store_true")
+    family.add_argument("--hebrew-biblical-names", action="store_true")
     family.add_argument("--hebrew-biblical-library", action="store_true")
     family.add_argument("--hebrew-biblical-broader", action="store_true")
     family.add_argument("--arabic-tafsir", action="store_true")
@@ -229,6 +240,9 @@ def main():
             catalogue = ROOT / "examples/wasm-nlp/variants.json"
             variant_url = json.loads(catalogue.read_text())[key]["url"]
             url = variant_url.rsplit("/", 1)[0] + "/"
+        elif args.hebrew_biblical_names:
+            selection = hebrew_names()
+            url = URL.replace(REVISION, "411f3f9bb15480503872024e84037224106a1ba0") + "hebrew-biblical-library-names/"
         elif args.hebrew_biblical_library:
             selection = hebrew_library()
             url = URL.replace(REVISION, "e5bacdab0d2fed429e0c82daaf8306572384284b") + "hebrew-biblical-library/"
