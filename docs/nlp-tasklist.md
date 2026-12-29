@@ -36,6 +36,7 @@
 - [x] [Train both Hebrew spelling views on 31 books](validation/nlp/hebrew-library/README.md), compare five reserved books and measure native precision drift on Ruth.
 - [x] [Compare rare-word training and a Biblical Hebrew name dictionary](validation/nlp/hebrew-names/README.md) with the 31-book model, including two newly evaluated books.
 - [x] [Expand Biblical Hebrew POS supervision](validation/nlp/hebrew-expanded/README.md) with particles, participles and other projected classes. Compare both label sets and match Python and Q8 outputs.
+- [x] [Train Biblical Hebrew component POS](validation/nlp/hebrew-clitics/README.md) with a new literal splitter. Compare the component loss against a matched word-only fit and verify Q8 and cantillated byte offsets.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

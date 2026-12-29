@@ -12,6 +12,7 @@ struct Scores {
     std::vector<float> hidden, labels, arcs, pos_logits;
     std::vector<std::string> pos_tags;
     std::vector<std::vector<std::string>> segments;
+    std::vector<std::vector<std::string>> segment_pos;
 };
 class Context {
     struct State;

@@ -151,6 +151,13 @@ std::string Doc::json() const {
             if (j) o << ',';
             o << q(t.segments[j]);
         }
+        if (!t.segment_pos.empty()) {
+            o << "],\"segment_pos\":[";
+            for (size_t j = 0; j < t.segment_pos.size(); ++j) {
+                if (j) o << ',';
+                o << q(t.segment_pos[j]);
+            }
+        }
         o << "],\"analyses\":[";
         for (size_t j = 0; j < t.analyses.size(); ++j) {
             if (j) o << ',';
