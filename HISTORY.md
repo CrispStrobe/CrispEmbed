@@ -8,6 +8,10 @@ reproduced both counts with unchanged Polish output and all 648 numerical
 stage comparisons passing. The raw F16 Hebrew colon mismatch remains. Both RTL
 models remain unpublished pending independent evaluation.
 
+## Biblical Hebrew clitic supervision
+
+The new checkpoint adds literal segmentation and component POS to the 31-book Biblical Hebrew fit. It learns from aligned MACULA morphology and exposes the results through native JSON, including source cantillation. The optional selector uses a separate verified GGUF. [Training and tests](docs/validation/nlp/hebrew-clitics/README.md)
+
 ## Expanded Biblical Hebrew POS
 
 The 31-book fit adds 37,829 morphology labels. Across 12,037 pointed words from five held-out books, the same expanded benchmark rises from 80.12% to 93.68%. On overlap-screened Judges and Malachi it reaches 95.90%. [Training, held-out results and native validation](docs/validation/nlp/hebrew-expanded/README.md)

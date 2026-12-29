@@ -1,0 +1,59 @@
+# Biblical Hebrew clitics and part of speech
+
+This optional CrispNLP model learns where Biblical Hebrew written words split and how to tag their literal components. It preserves the original letters, vowel points and cantillation. Its neural classifier and learned splitter run in C++ with GGML. The model also includes the released STEPBible proper-name dictionary.
+
+Use **Biblical Hebrew (clitics)** in the [sentence explorer](https://crispstrobe.github.io/CrispEmbed/nlp/#he-biblical-clitics), CrispFolio and CrispOffice. Native JSON includes a `segment_pos` array parallel to `segments` on words with a literal split. A segment’s start and end follow from the UTF-8 byte lengths of the preceding pieces. Word positions and dependency heads still refer to the written words.
+
+```sh
+crispembed --nlp he nlp-he-v3-biblical-clitics 'וַיְהִ֗י וְלֹא שָׁמַע אֶל דְּבַר יְהוָה'
+```
+
+## Accuracy
+
+| Panel | Spelling | Word targets | Previous word POS | Clitic model word POS | Previous split F1 | Clitic model split F1 | Previous joint F1 | Clitic model joint F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Five held-out books | Pointed | 12,037 | 93.68% | 94.77% | 2.00% | 96.60% | 35.10% | 93.63% |
+| Five held-out books | Bare | 12,037 | 90.97% | 92.27% | 83.35% | 94.44% | 54.38% | 90.34% |
+| Screened Judges and Malachi | Pointed | 9,889 | 95.90% | 96.34% | 2.08% | 97.34% | 37.23% | 95.44% |
+| Screened Judges and Malachi | Bare | 9,889 | 93.67% | 94.21% | 83.78% | 96.39% | 56.34% | 93.20% |
+
+The earlier expanded checkpoint forms the baseline. The word metric uses the same expanded POS projection and supplied word boundaries. Split F1 measures internal cut positions in raw text. Joint component F1 requires exact UTF-8 spans and matching POS. Joint F1 covers words with complete source component labels. The held-out panel covers Esther, Jonah, Song of Songs, Amos and Nehemiah. Judges and Malachi pass the prior exact-overlap screen. Ruth supplies development data.
+
+The [matched POS control](word-native.json) used the same new splitter, initialization and word-level targets. Its joint F1 on five held-out books was 66.77% pointed and 64.43% bare. Component supervision raised those figures to 93.63% and 90.34%. This is a Biblical model. The same test of modern Hebrew broad POS against the expanded Biblical checkpoint gave iahlt-knesset 91.59% → 90.08% and he_htb 82.45% → 81.28%.
+
+The [cantillation benchmark](accents.json) checks 5,028 word spans and 7,571 component spans against the pointed versions of the same words. The POS and offsets match after mapping the original accents back onto the segments. Q8 shares all 45 reference decisions with F32. The learned split table, head and bias stay in F32. The syntax mixer, arc projection and label projection remain in F32 for native and WebAssembly agreement. The [backend comparison](backend.json) records the first differences with an all-Q8 export and the isolated precision changes. The [full-precision and Q8 receipts](f32-native.json) and [released scores](native.json) record the small score changes over the complete test panels.
+
+## Training and credits
+
+The splitter learns from literal morphological units in the same 31 training books as the expanded checkpoint. The source projection yields 203,838 aligned training words, including 84,211 with multiple components. Splitter training uses the 12,032 bare and pointed verse views whose component boundaries all align. POS keeps the original 230,184 written words and adds component loss on exact predicted alignments. It continues the expanded GGUF for six epochs with screened modern Hebrew replay. The combined Ruth word score selects epoch 6. Aramaic rows and uncertain morphology labels are excluded from the respective supervision.
+
+The morphological annotations are from [MACULA Hebrew](https://github.com/Clear-Bible/macula-hebrew/tree/47db250bd55d0d8577f2a94fba114ef16c35b23c/WLC/lowfat), © Biblica, Inc. and the Open Scriptures Hebrew Bible contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Westminster Leningrad Codex text is public domain. The [Open Scriptures Hebrew morphology documentation](https://hb.openscriptures.org/parsing/HebrewMorphologyCodes.html) defines the source categories. [Replay provenance](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/distilled/README.md)
+
+The proper-name lexicon uses TBESH headwords and grammatical labels, omitting definitions and verse references. The source is [STEPBible.org](https://www.stepbible.org/) and Tyndale House Cambridge under CC BY 4.0. [Source data](https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Lexicons)
+
+## Reproduction
+
+Follow the [expanded model setup](../hebrew-expanded/README.md#reproduction) for the permitted modern replay, syntax GGUF, pinned MACULA archive and native tools. Place the published expanded and name-dictionary GGUFs at `baseline/expanded.gguf` and `baseline/names.gguf`. The new source projection checks the previous expanded partition hashes before writing the literal components.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=1
+python tools/nlp/hebrew_clitic_source.py
+python tools/nlp/train_split.py he.clitics-splitter.jsonl he.clitics-split.pt --epochs 12 --affix --seed 291234
+python tools/nlp/hebrew_clitic_fit.py clitics word
+for arm in clitics word; do
+    python tools/nlp/export_v3.py he he_v2_md-f32.gguf "$arm/he-f32.gguf" \
+        --compact "$arm/final.pt" --split he.clitics-split.pt
+    build/crispembed-quantize "$arm/he-f32.gguf" "$arm/he-q8.gguf" q8_0 \
+        --tensor-type mixer.weight=f32 --tensor-type arc.weight=f32 --tensor-type labels.weight=f32
+    python tools/nlp/pos_parity.py build/eval-crisp-ar he "$arm/parity.json" \
+        "$arm"/he-{f32,q8}.gguf --compact "$arm/final.pt" \
+        --split he.clitics-split.pt --diff build/crispembed-diff-arabic
+    python tools/nlp/hebrew_expanded_pack.py "$arm/he-q8.gguf" baseline/names.gguf \
+        "$arm/release.gguf" "$arm/pack.json"
+done
+python tools/nlp/hebrew_clitic_eval.py baseline/expanded.gguf baseline/native.json
+python tools/nlp/hebrew_clitic_eval.py clitics/release.gguf clitics/native.json
+python tools/nlp/hebrew_clitic_accents.py build/eval-crisp-ar clitics/release.gguf clitics/accents.json
+```
+
+The published runtime enables name calibration and cantillation handling for the measured POS digest. A new fit creates its own digest. The matched control used its measured digest in the benchmark build. See `pack.json` for the published file and `SHA256SUMS` for the download check.
