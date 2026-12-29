@@ -30,3 +30,16 @@ class OrderTest(unittest.TestCase):
                 self.assertEqual(sum(r["exact_before"] for r in readings), 0)
                 self.assertEqual(sum(r["exact_after"] for r in readings), count)
                 self.assertEqual(sum(r["candidate"] is None for r in readings), 4 - count)
+
+
+class NativeStageTest(unittest.TestCase):
+    def test_check_full_native_metrics(self):
+        from tesseract_languages_native_order import STAGES, parse_stages
+        rows = [f"  {name:<20}  cos_min=0.999999  global=1.000000  max_abs=1.00e-04  mean_abs=2.00e-06"
+                for name in STAGES]
+        log = "\n".join(rows)
+        self.assertEqual(parse_stages(log)["logits"]["max_abs"], 1e-4)
+        for bad in (log.replace("logits", "extra"), log + "\n" + rows[0], log.replace("0.999999", "0.98"),
+                    log.replace("1.00e-04", "nan"), log.replace("mean_abs=", "other=")):
+            with self.assertRaises(ValueError):
+                parse_stages(bad)

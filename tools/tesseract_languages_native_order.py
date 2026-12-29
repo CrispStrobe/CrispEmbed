@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -10,6 +11,23 @@ import sys
 import tempfile
 
 from tesseract_languages_order import ALPHABETS, PANEL, ROOT, logical_candidate
+
+
+STAGES = ("input_image", "after_convolve", "after_conv_fc", "after_maxpool",
+          "after_lstm_0", "after_lstm_1", "after_lstm_2", "after_lstm_3", "logits")
+
+
+def parse_stages(log):
+    stages = {}
+    for name, fields in re.findall(r"^  (\w+) +(cos_min=.*)$", log, re.M):
+        metrics = {k: float(v) for k, v in re.findall(r"(\w+)=(\S+)", fields)}
+        if (name in stages or not all(math.isfinite(v) for v in metrics.values())
+                or metrics.get("cos_min", 0) < 0.99 or not {"max_abs", "mean_abs"} <= metrics.keys()):
+            raise ValueError(f"Invalid numerical stage {name}")
+        stages[name] = metrics
+    if tuple(stages) != STAGES:
+        raise ValueError(f"Unexpected numerical stages {tuple(stages)}")
+    return stages
 
 
 def verify(path, expected):
@@ -22,19 +40,18 @@ def diff(binary, model, ref, image, mode, wanted, numpy_text):
     if mode is not None:
         env["CRISPEMBED_TESSERACT_RTL_ORDER"] = mode
     proc = subprocess.run([binary, model, ref, image], env=env, text=True,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    log = proc.stdout
-    stages = dict(re.findall(r"^  (\w+) +cos_min=([-0-9.]+)", log, re.M))
+                          capture_output=True)
+    log = proc.stdout + "\n" + proc.stderr
     mismatch = wanted != numpy_text
     # The reference stores visual order. Preserve the harness's nonzero exit
     # for any decode mismatch, including intentional logical-order changes.
-    if (len(stages) != 9 or "9 PASS, 0 FAIL, 0 SKIP" not in log
+    if ("9 PASS, 0 FAIL, 0 SKIP" not in log
             or f"C++ result: '{wanted}'" not in log.splitlines()
             or f"Py  result: '{numpy_text}'" not in log.splitlines()
             or proc.returncode != int(mismatch) or ("decoded output mismatch:" in log) != mismatch):
         raise RuntimeError(f"Unexpected diff for {model.name} {image.name} mode={mode}\n{log}")
     return dict(text=wanted, matches_visual_reference=not mismatch, exit_code=proc.returncode,
-                cosine={key: float(value) for key, value in stages.items()})
+                stages=parse_stages(log))
 
 
 def replay(build, data, tmp):
@@ -63,7 +80,7 @@ def replay(build, data, tmp):
                 default = diff(*args, None, raw, line["numpy"])
                 off = diff(*args, "0", raw, line["numpy"])
                 on = diff(*args, "1", expected, line["numpy"])
-                if default != off or default["cosine"] != on["cosine"]:
+                if default != off or default["stages"] != on["stages"]:
                     raise ValueError(f"Changed default or numerical stage for {image.name} {precision}")
                 rows.append(dict(image=image.name, precision=precision, truth=line["truth"],
                                  default=default, explicit_off_equal=True, enabled=on))
