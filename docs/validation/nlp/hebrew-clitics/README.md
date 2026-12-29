@@ -321,3 +321,44 @@ Run the transfer measurements using the original runtime at `3c9790bcd0fbec3cc9b
 python tools/nlp/hebrew_pointed_defaults.py /path/to/original/eval-crisp-ar \
   build/eval-crisp-ar build/crisp-ar he.pointed-defaults.json
 ```
+
+## Contextual vowel supervision in historical Hebrew
+
+The vowel trial uses six pinned pointed editions from CrispFolio, including Judah ibn Tibbon’s translation of *Duties of the Heart*, *Mesillat Yesharim*, *Sifrei Devarim* and *Pirkei DeRabbi Eliezer*. Five editions are CC0 and one is in the public domain. The extractor verifies the original bytes, edition and rights labels, then removes editorial markup and keeps passages with at least 75% marked words. It screens exact normalized passages and shared four-word sequences against the earlier Biblical and modern panels, the full original PostRab corpus and the full *Sha’arei Teshuvah* edition. [Edition pins and credits](context-vowel-sources.json)
+
+The screened vowel pool contains 7,906 passages and 151,345 written words. The overlap screen removes 4,443 passages before sampling. The auxiliary labels cover 2,642 ambiguous spellings. Both vowel arms use the same length-bucketed batches in the same order within each seed.
+
+The matched control continues the published general Hebrew weights on the existing annotated POS stream. The vowel arm also learns to recover vowel points from the same bare spelling and its sentence context. It supervises spellings that occur with at least two distinct vowel patterns. The shuffled arm reassigns the patterns among occurrences of the same bare spelling, preserving the spellings and overall label counts. The auxiliary head is used during training. All three arms export the same GGUF architecture and use the standard Hebrew splitter.
+
+The fit selects checkpoints on Sefer HaChinuch and allows up to half a percentage point of loss on Knesset development. The PostRab miscellaneous passages, Rashi and Maharil, and the frozen *Sha’arei Teshuvah* audit are reserved for transfer evaluation.
+
+| Q8 fit | PostRab miscellaneous (1,121) | *Sha’arei Teshuvah* (231) | Rashi and Maharil (1,223) | Knesset (1,848) |
+| --- | ---: | ---: | ---: | ---: |
+| Published general Hebrew | 834 | 200 | 952 | 1,693 |
+| POS only, seed 291243 | 835 | 202 | 939 | 1,686 |
+| Contextual vowels, seed 291243 | 835 | 200 | 939 | 1,687 |
+| Shuffled vowels, seed 291243 | 835 | 200 | 940 | 1,686 |
+| POS only, seed 291244 | 837 | 200 | 943 | 1,691 |
+| Contextual vowels, seed 291244 | 835 | 200 | 944 | 1,689 |
+| Shuffled vowels, seed 291244 | 836 | 200 | 945 | 1,689 |
+
+The table gives correct written-word tags on bare spellings. Both contextual vowel fits score 200 of 231 (86.58%) on *Sha’arei Teshuvah*, tying the published general model. The real vowels add one tag over the matched control on Rashi and Maharil in the second seed, with a paired 95% sentence-bootstrap interval of −0.17 to +0.38 percentage points. The shuffled arm on that seed tags one more word correctly. The real-vowel fits finish eight to thirteen tags behind the published general model on that panel. The production Hebrew alias stays on the published checkpoint.
+
+All six mixed Q8 exports match 45 of 45 PyTorch reference decisions on the parity panel. Across the four evaluation panels and six exports, the mixed Q8 artifacts agree with the native F32 exports on 26,511 of 26,538 scored decisions (99.90%). [Source counts, both seeds, paired intervals and precision receipts](context-vowel-validation.json)
+
+### Reproduce the contextual vowel trial
+
+Use the historical specialist inputs, the pinned Hebrew F32 training weights and splitter, and the pinned modern treebank splits. Build `eval-crisp-ar`, `crispembed-quantize` and `crispembed-diff-arabic` from `tools/arabic_nlp`.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_clitic_source.py
+python tools/nlp/hebrew_historical_source.py
+python tools/nlp/hebrew_specialist_source.py
+python tools/nlp/hebrew_historical_transfer.py
+python tools/nlp/hebrew_context_vowel_source.py
+python tools/nlp/hebrew_context_vowel_fit.py
+bash tools/nlp/eval_hebrew_context_vowels.sh
+```
+
+Pass `--device cpu` to fit on a CPU worker. The export keeps the learned splitter parameters and three syntax matrices in F32 and quantizes the other eligible tensors to Q8.
