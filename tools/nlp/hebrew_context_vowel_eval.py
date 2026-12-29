@@ -14,6 +14,17 @@ from report_refinement import V3, check, digest, read
 DOCS = V3.parent / "hebrew-clitics"
 
 
+def compare_precision(targets, reference, quantized):
+    result = compare(targets, reference, quantized)
+    result["agreement"] = sum(
+        a == b
+        for gold, original, converted in zip(targets, reference, quantized, strict=True)
+        for target, a, b in zip(gold, original, converted, strict=True)
+        if target is not None
+    )
+    return result
+
+
 def main():
     source = read(Path("he.transfer-source.json"))["panels"]
     panels = {
@@ -34,6 +45,9 @@ def main():
     ]
     models = sorted(Path.cwd().glob("context-vowel-*/he-q8.gguf"))
     check(models, "no quantized vowel trial")
+    full_precision = {
+        model.parent.name: model.with_name("he-f32.gguf") for model in models
+    }
     base = Path("modern.gguf")
     release = read(V3.parents[3] / "examples/wasm-nlp/models.json")["he"]
     reference_sha = digest(base)
@@ -41,9 +55,11 @@ def main():
     receipt = dict(
         reference_sha256=reference_sha,
         models={p.parent.name: digest(p) for p in models},
+        f32_models={name: digest(path) for name, path in full_precision.items()},
         spelling="All modern and historical input uses bare spelling.",
         panels={},
         matched={},
+        quantization={},
     )
     for key, rows in panels.items():
         targets = [row[2] for row in rows]
@@ -70,6 +86,14 @@ def main():
         print(key, {k: v["candidate_correct"] for k, v in values.items()}, flush=True)
         receipt["panels"][key] = values
         receipt["matched"][key] = matched
+        receipt["quantization"][key] = {
+            name: compare_precision(
+                targets,
+                predict(Path("build/eval-crisp-ar"), path, "he", payload, targets)[0],
+                predictions[name],
+            )
+            for name, path in full_precision.items()
+        }
     Path("he.context-vowel-native.json").write_text(
         json.dumps(receipt, indent=2) + "\n"
     )

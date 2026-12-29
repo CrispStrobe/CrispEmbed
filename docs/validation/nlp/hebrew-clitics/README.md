@@ -332,6 +332,20 @@ The matched control continues the published general Hebrew weights on the existi
 
 The fit selects checkpoints on Sefer HaChinuch and allows up to half a percentage point of loss on Knesset development. The PostRab miscellaneous passages, Rashi and Maharil, and the frozen *Sha’arei Teshuvah* audit are reserved for transfer evaluation.
 
+| Q8 fit | PostRab miscellaneous (1,121) | *Sha’arei Teshuvah* (231) | Rashi and Maharil (1,223) | Knesset (1,848) |
+| --- | ---: | ---: | ---: | ---: |
+| Published general Hebrew | 834 | 200 | 952 | 1,693 |
+| POS only, seed 291243 | 835 | 202 | 939 | 1,686 |
+| Contextual vowels, seed 291243 | 835 | 200 | 939 | 1,687 |
+| Shuffled vowels, seed 291243 | 835 | 200 | 940 | 1,686 |
+| POS only, seed 291244 | 837 | 200 | 943 | 1,691 |
+| Contextual vowels, seed 291244 | 835 | 200 | 944 | 1,689 |
+| Shuffled vowels, seed 291244 | 836 | 200 | 945 | 1,689 |
+
+The table gives correct written-word tags on bare spellings. Both contextual vowel fits score 200 of 231 (86.58%) on *Sha’arei Teshuvah*, tying the published general model. The real vowels add one tag over the matched control on Rashi and Maharil in the second seed, with a paired 95% sentence-bootstrap interval of −0.17 to +0.38 percentage points. The shuffled arm on that seed tags one more word correctly. The real-vowel fits finish eight to thirteen tags behind the published general model on that panel. The production Hebrew alias stays on the published checkpoint.
+
+All six mixed Q8 exports match 45 of 45 PyTorch reference decisions on the parity panel. Across the four evaluation panels and six exports, the mixed Q8 artifacts agree with the native F32 exports on 26,511 of 26,538 scored decisions (99.90%). [Source counts, both seeds, paired intervals and precision receipts](context-vowel-validation.json)
+
 ### Reproduce the contextual vowel trial
 
 Use the historical specialist inputs, the pinned Hebrew F32 training weights and splitter, and the pinned modern treebank splits. Build `eval-crisp-ar`, `crispembed-quantize` and `crispembed-diff-arabic` from `tools/arabic_nlp`.
