@@ -1,3 +1,7 @@
+## Pointed input for general Hebrew
+
+The general Hebrew checkpoint now uses bare spellings internally for POS and segmentation while returning the original pointed text and byte offsets. It recovers 114 correct tags on the frozen *Sha’arei Teshuvah* audit, from 37.23% to 86.58%. The sequence decoder ties the matched fit on both bare transfer panels. [Benchmarks and validation](docs/validation/nlp/hebrew-clitics/README.md#held-out-historical-transfer-and-sequence-decoding)
+
 ## Historical Hebrew POS and splitter specialization
 
 The published general Hebrew model scores 77.84% on the held-out Rashi and Maharil panel. The adapted splitter with the same POS weights reaches 78.25%. The dedicated historical POS fit reaches 77.43%. [Matched training, Q8 verification and crossed splitter tests](docs/validation/nlp/hebrew-clitics/README.md#historical-hebrew-specialist-and-splitter-ablation)

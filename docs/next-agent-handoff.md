@@ -12,6 +12,8 @@ For Biblical Hebrew, use the [clitic benchmarks](validation/nlp/hebrew-clitics/R
 
 The [historical specialization experiment](validation/nlp/hebrew-clitics/README.md#historical-hebrew-specialist-and-splitter-ablation) establishes 77.84% for the published general Hebrew model on Rashi and Maharil. Tagger fine-tuning regresses on those works. The splitter-only export adds five correct decisions with an interval spanning zero. The Kitzur label gate fell below 95% on Sefer HaChinuch. Preserve the work split when collecting more manually annotated historical passages.
 
+The [historical transfer comparison](validation/nlp/hebrew-clitics/README.md#held-out-historical-transfer-and-sequence-decoding) adds the PostRab miscellaneous passages and paired pointed and bare versions of a frozen *Sha’arei Teshuvah* audit. Sequence decoding ties the matched standard fit on the bare transfer panels. The current general Hebrew runtime recovers the bare logits on pointed input and preserves original text offsets. For future training, keep the two transfer panels sealed and obtain independent annotation for a separate historical development work.
+
 ## Current entry — 3 December 2026
 
 See the [actual-results and resumption handoff](validation/qualification-20261203/STATUS.md)
