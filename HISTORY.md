@@ -1,3 +1,7 @@
+## Historical Hebrew POS and splitter specialization
+
+The published general Hebrew model scores 77.84% on the held-out Rashi and Maharil panel. The adapted splitter with the same POS weights reaches 78.25%. The dedicated historical POS fit reaches 77.43%. [Matched training, Q8 verification and crossed splitter tests](docs/validation/nlp/hebrew-clitics/README.md#historical-hebrew-specialist-and-splitter-ablation)
+
 ## Post-Rabbinic Hebrew POS replay
 
 Added the screened, manually annotated original post-Rabbinic treebank. Replay raises POS from 70.73% to 73.02% on reserved Rashi and Maharil passages. It scores 94.45% pointed and 92.02% bare on the five Biblical books. The published clitic checkpoint remains in use. [Source, matched fits and native tests](docs/validation/nlp/hebrew-clitics/README.md#manually-annotated-post-rabbinic-hebrew)

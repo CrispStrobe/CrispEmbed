@@ -80,7 +80,7 @@ def target(tag):
     return "VERB" if tag == "AUX" else tag
 
 
-def literal_groups(rows, forms):
+def literal_groups(rows, forms, tag_projection=target):
     groups, owners = [], {}
     for row in rows:
         number = row[0]
@@ -100,7 +100,7 @@ def literal_groups(rows, forms):
     result = []
     for index, (form, group) in enumerate(zip(forms, groups, strict=True)):
         parts = [bare(row[1]) for row in group]
-        tags = [target(row[3]) if row[3] in UD_POS else None for row in group]
+        tags = [tag_projection(row[3]) if row[3] in UD_POS else None for row in group]
         outside = [
             i
             for i, row in enumerate(group)

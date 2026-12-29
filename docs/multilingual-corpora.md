@@ -47,6 +47,8 @@ Choose **CrispNLP v3 (Biblical Hebrew)** from Folio’s Hebrew model picker or *
 
 For pointed or cantillated Hebrew text, choose **Biblical Hebrew (31 books)**. Install the checkpoint with `bin/folio get nlp-he-v3-biblical-library` or `bin/crispoffice nlp install -l he-biblical-library`. Both apps use `he-biblical-library` for analysis. The [cantillation comparison](validation/nlp/hebrew-library/README.md#cantillated-text) shows how the updated helper handles accented source text.
 
+For Rashi and Sefer Maharil, use the default Hebrew model in the reader or editor. In a terminal, use `bin/folio nlp he` or `bin/crispoffice --json nlp analyze -l he -` with text on standard input. The released `nlp-he-v3-distilled` model scores 77.84% on their 1,223 manually annotated word targets. [Historical Hebrew benchmark](validation/nlp/hebrew-clitics/README.md#historical-hebrew-specialist-and-splitter-ablation)
+
 ## Default models in CrispFolio and CrispOffice
 
 | Language | Alias for the CLI and server | Supplied-token POS | Raw span and POS F1 |

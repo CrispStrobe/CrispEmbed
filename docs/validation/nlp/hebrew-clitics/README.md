@@ -234,3 +234,43 @@ python tools/nlp/hebrew_historical_fit.py
 bash tools/nlp/eval_hebrew_morphology.sh historical
 python tools/nlp/hebrew_historical_eval.py
 ```
+
+
+## Historical Hebrew specialist and splitter ablation
+
+The default Hebrew model provides a stronger starting point for the historical panel. It uses the modern Hebrew compact POS checkpoint and preserves AUX as a separate label. For specialist development, reserve all 12 Sefer HaChinuch passages from the previous historical replay. This leaves 73 training passages with 1,517 written-word POS targets. Rashi and Sefer Maharil retain their original 1,223 scored targets. The modern control uses 983 screened sentences from the CC BY 4.0 Knesset training partition. [Source, split and training receipts](historical-specialist.json)
+
+Adapt the modern splitter from the literal training alignments and use Sefer HaChinuch for selection. The tested adaptation introduces zero edit classes and selects epoch 3. It improves exact segments and representatives from 187 to 190 of 206 annotated development words. On the two historical test works, it improves from 962 to 975 of 1,057. The inherited Biblical splitter reaches 923 there.
+
+Three POS continuations use the selected splitter and the same modern replay. The matched control receives extra modern supervision. The gold fit receives the original historical POS tags. The lexical fit also learns 69 word embeddings for forms repeated in its historical training input. Sefer HaChinuch selects the gold fit at epoch 2. A separate teacher-agreement probe for [Sefaria's public-domain Kitzur Shulchan Arukh edition](https://www.sefaria.org/Kitzur_Shulchan_Arukh?tab=versions) reaches 98 of 105 correct labels on Sefer HaChinuch at margin 4. No margin reaches both 95% precision and 75 labels. The silver replay arm stops at that gate.
+
+| POS checkpoint and splitter | Correct of 1,223 | Rashi and Maharil POS |
+| --- | ---: | ---: |
+| Published Biblical clitic model | 865 | 70.73% |
+| Earlier post-Rabbinic replay | 893 | 73.02% |
+| Published general Hebrew model | 952 | 77.84% |
+| Modern-only matched fit with adapted splitter | 948 | 77.51% |
+| Historical gold fit with adapted splitter | 947 | 77.43% |
+| Historical gold and lexical fit with adapted splitter | 947 | 77.43% |
+| Published general Hebrew weights with adapted splitter | 957 | 78.25% |
+| Historical gold weights with the published modern splitter | 937 | 76.61% |
+
+The crossed export replaces only splitter metadata and tensors. All 42 other tensors retain identical types, shapes and bytes. With the published general Hebrew weights, the adapted splitter adds five correct tags. The paired 95% sentence-bootstrap interval is −0.31 to +1.18 percentage points. The result supports continued investigation of segmentation. The published general Hebrew alias is the strongest released choice on this historical panel. The historical gold fit scores 39.18% pointed and 61.49% bare on the five Biblical books using the Biblical tag projection. [Native results and crossed exports](historical-specialist.json)
+
+All three Q8 continuations match 45 of 45 full-precision POS reference decisions. The validation retains the learned split table, head and bias and the syntax mixer, arc and label projections in F32. The complete reference logits, `crispembed-diff` results and file digests are recorded in the historical specialist receipt.
+
+### Reproduce the specialist
+
+Use the previous historical comparison inputs. Place the published general Hebrew GGUF at `modern.gguf`, its F32 POS training checkpoint at `he.soft.pt` and its splitter checkpoint at `he.split.pt`. The latter two digests are recorded in the [distilled model receipt](../distilled/distillation.json). Keep the pinned Hebrew syntax F32 GGUF and the partial Biblical splitter at the previous paths. Fetch the pinned IAHLT Knesset and Hebrew HTB files into `data` with `tools/nlp/fetch_ud.py`.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_clitic_source.py
+python tools/nlp/hebrew_historical_source.py
+python tools/nlp/hebrew_specialist_source.py
+python tools/nlp/hebrew_specialist_split.py
+python tools/nlp/hebrew_specialist_fit.py
+python tools/nlp/hebrew_specialist_silver.py
+python tools/nlp/hebrew_specialist_fit.py --silver-only
+bash tools/nlp/eval_hebrew_specialist.sh
+```
