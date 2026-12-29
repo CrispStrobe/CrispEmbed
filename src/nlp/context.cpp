@@ -83,7 +83,11 @@ struct Context::State {
                 hebrew_library = hebrew_clitics || (hebrew_v3 &&
                     (matches("pos.sha256", "d1062f1049d7e040c59c4a93fc32f50fa6668802eda30acf4125834998463fc1") ||
                      matches("pos.sha256", "26fc6ddb43f3b85e1248db8b8b5c0af4ab1555725946bd5392595485f18d61bb")));
-                pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw, hebrew_library, hebrew_clitics);
+                // The general Hebrew POS weights were trained on unpointed Hebrew.
+                const bool hebrew_unpointed_pos = hebrew_v3 &&
+                    matches("pos.sha256", "fd17e87ce1cd50d77aa498cb1f76a1e1fa784cef02513e86c022f2a2a3dc265f");
+                pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw, hebrew_library, hebrew_clitics,
+                                                        hebrew_unpointed_pos);
                 arabic_continued =
                     language == "ar" &&
                     matches("pos.sha256", "7528cf2fe717baf7c57f323ae331c1ae210a86e389d84300307ae1022205dea3") &&

@@ -274,3 +274,46 @@ python tools/nlp/hebrew_specialist_silver.py
 python tools/nlp/hebrew_specialist_fit.py --silver-only
 bash tools/nlp/eval_hebrew_specialist.sh
 ```
+
+## Held-out historical transfer and sequence decoding
+
+The transfer check uses two panels outside the earlier Rashi, Maharil and Sefer HaChinuch comparisons. The first retains 74 passages and 1,121 written-word POS targets from the miscellaneous section of the original annotated PostRab corpus. The authors identify this section as `MiscCollection`. The second uses Yonah of Gerona’s *Sha’arei Teshuvah* from CrispFolio’s pinned CC0 Sefaria edition. It starts with the first 18 words of paragraphs 1, 4, 7 and 10 in each of four gates. The assistant assigned POS to clear written-word targets before inference, using the lexical representative of attached clitics and leaving ambiguous targets unscored. The labels await independent annotation. [PostRab source and license](https://aclanthology.org/2025.tlt-1.11.pdf#page=5) · [CrispFolio edition inventory](https://github.com/CrispStrobe/CrispFolio/blob/e2b30fe21b478b0e78da64043c2ea4d805dbc104/docs/SOURCES.md#pointed-hebrew-from-sefaria) · [Frozen labels](shaarei-pos-audit.json)
+
+The fixed four-word and exact-passage screen uses the Biblical train and evaluation books, pinned modern replay and treebanks, and the named PostRab passages. The *Sha’arei Teshuvah* audit also screens against the full original PostRab corpus. Screening excluded 21 miscellaneous passages and *Sha’arei Teshuvah* 3:7. The 231 retained *Sha’arei Teshuvah* targets use the same positions and labels with and without vowel points. Both panels are evaluation-only.
+
+The two matched Hebrew fits start from the published general Hebrew POS weights and splitter. They use 983 screened Knesset training sentences and 73 historical training passages. The standard fit predicts each written-word tag from its contextual representation. The sequence fit adds learned start, transition and end weights and trains a linear-chain conditional random field. Its likelihood marginalizes unlabelled written-word positions. Both fits retain the same literal-component loss. Sefer HaChinuch supplies checkpoint selection. The sequence diagnostic uses native C++ Q8 emission logits and a Viterbi decoder, and measures both independent and sequence-decoded tags from the same checkpoint.
+
+| Panel | Targets | Biblical clitics | General Hebrew | General with adapted splitter | Matched standard fit | CRF emissions | CRF decoding |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PostRab miscellaneous | 1,121 | 767 | 834 | 840 | 836 | 837 | 836 |
+| *Sha’arei Teshuvah*, bare | 231 | 195 | 200 | 199 | 202 | 202 | 202 |
+| *Sha’arei Teshuvah*, pointed, original runtime | 231 | 186 | 86 | 90 | 89 | 90 | 91 |
+| Rashi and Maharil | 1,223 | 865 | 952 | 957 | 939 | 940 | 941 |
+| Sefer HaChinuch development | 243 | 178 | 196 | 195 | 203 | 204 | 203 |
+
+Counts are correct written-word tags. On the two bare transfer panels, sequence decoding ties the matched standard fit. On Rashi and Maharil it finishes 11 tags behind the published general Hebrew weights. The general model with the adapted splitter gains six tags on the miscellaneous passages and loses one on bare *Sha’arei Teshuvah*. Both continued Q8 fits match all 45 full-precision reference decisions. The learned split parameters and syntax mixer, arc and label projections retain F32. [Native results, confidence intervals, training and quantization](historical-transfer.json)
+
+### Pointed input in general Hebrew
+
+The general Hebrew default now removes Hebrew vowel points and cantillation from its internal splitting and POS input. It applies this transformation to Hebrew tokens for the released general checkpoint identified by its training digest. Returned text, UTF-8 byte offsets and literal segment strings include the source marks.
+
+On the frozen *Sha’arei Teshuvah* audit the published model improves from 86 of 231 (37.23%) to 200 of 231 (86.58%) with the runtime change. The change fixes 123 decisions and breaks nine. The paired 95% sentence-bootstrap interval is +42.42 to +56.52 percentage points. The resulting logits exactly match the original bare input on all 266 words. The previous and updated runtimes give identical POS, dependency and entity outputs on 1,952 bare modern Hebrew words and 5,028 pointed words with the Biblical clitic model. The evaluation also verifies 398 component spans and checks that every non-space source byte is covered. [Runtime verification](historical-transfer.json)
+
+### Reproduce the transfer check
+
+Use the same historical datasets, published checkpoint files and hosted build targets as for the specialist experiment. Save the verified splitter-only GGUF from the previous ablation at `modern-adapted-split.gguf`; its digest is in that receipt.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_historical_transfer.py
+python tools/nlp/hebrew_specialist_source.py
+python tools/nlp/hebrew_sequence_fit.py
+bash tools/nlp/eval_hebrew_transfer.sh
+```
+
+Run the transfer measurements using the original runtime at `3c9790bcd0fbec3cc9b9037961810a5b0ee6136b`. After building the current `eval-crisp-ar` and `crisp-ar`, pass the original and updated executables to the normalization check from the same data directory.
+
+```sh
+python tools/nlp/hebrew_pointed_defaults.py /path/to/original/eval-crisp-ar \
+  build/eval-crisp-ar build/crisp-ar he.pointed-defaults.json
+```
