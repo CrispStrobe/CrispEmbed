@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Evaluate the local checkpoints from hebrew_morphology_fit.py.
+# Evaluate the local morphology or vowel-supervision checkpoints.
 set -euo pipefail
+case "${1:-morphology}" in
+    morphology) prefix=morph; arms=(morph-control morph-aux);;
+    vowels) prefix=vowels; arms=(vowels-control vowels-macula vowels-mishnah);;
+    *) echo "Usage: $0 [morphology|vowels]" >&2; exit 2;;
+esac
 export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 mkdir -p baseline
 python - <<'PY'
@@ -12,7 +17,7 @@ p=Path("baseline/names.gguf")
 urlretrieve(card["url"],p)
 assert hashlib.sha256(p.read_bytes()).hexdigest()==card["sha256"]
 PY
-for arm in morph-control morph-aux;do
+for arm in "${arms[@]}";do
     python tools/nlp/export_v3.py he he_v2_md-f32.gguf "$arm/he-f32.gguf" \
         --compact "$arm/final.pt" --split he.partial.pt
     build/crispembed-quantize "$arm/he-f32.gguf" "$arm/he-q8.gguf" q8_0 \
@@ -24,10 +29,10 @@ for arm in morph-control morph-aux;do
     python tools/nlp/hebrew_expanded_pack.py "$arm/he-q8.gguf" baseline/names.gguf \
         "$arm/release.gguf" "$arm/pack.json"
 done
-python - <<'PY'
+python - "${arms[@]}" <<'PY'
 from pathlib import Path
-import json,re
-parts=[json.loads(Path(arm,"pack.json").read_text()) for arm in ("morph-control","morph-aux")]
+import json,re,sys
+parts=[json.loads(Path(arm,"pack.json").read_text()) for arm in sys.argv[1:]]
 hashes=[row["pos_sha256"] for row in parts]
 assert all(re.fullmatch(r"[a-f0-9]{64}", digest) for digest in hashes)
 path=Path("src/nlp/context.cpp")
@@ -37,16 +42,17 @@ assert text.count(old)==1
 supplement="".join(f' ||\n                     matches("pos.sha256", "{digest}")' for digest in hashes)
 path.write_text(text.replace(old,old+supplement))
 PY
-cmake --build build --parallel 2 --target eval-crisp-ar >morph-eval-build.log 2>&1
-for arm in morph-control morph-aux;do
+cmake --build build --parallel 2 --target eval-crisp-ar >"$prefix-eval-build.log" 2>&1
+for arm in "${arms[@]}";do
     python tools/nlp/hebrew_clitic_eval.py "$arm/release.gguf" "$arm/native.json"
     python tools/nlp/hebrew_clitic_accents.py build/eval-crisp-ar "$arm/release.gguf" "$arm/accents.json"
 done
-python - <<'PY'
+python - "$prefix" "${arms[@]}" <<'PY'
 from pathlib import Path
-import json
+import json,sys
 from hebrew_expanded_eval import modern_panels
-models={"names":Path("released.gguf"),"control":Path("morph-control/release.gguf"),
-        "aux":Path("morph-aux/release.gguf")}
-Path("morph-modern.json").write_text(json.dumps(modern_panels(models),indent=2)+"\n")
+prefix, *arms = sys.argv[1:]
+models = {"names": Path("released.gguf")}
+models.update({arm.removeprefix(prefix + "-"): Path(arm, "release.gguf") for arm in arms})
+Path(f"{prefix}-modern.json").write_text(json.dumps(modern_panels(models), indent=2) + "\n")
 PY

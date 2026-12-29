@@ -152,3 +152,43 @@ bash tools/nlp/eval_hebrew_morphology.sh
 ```
 
 The optional source flag adds separately hashed train and Ruth morphology files. The original word, literal component and splitter projections use the same format and hashes. The evaluation script adds the two candidate POS digests to the isolated native evaluator's allowlist, rebuilds it and records the F32 and Q8 comparison.
+
+## Vowel supervision for bare word POS
+
+This experiment asks whether predicting vowel marks during training helps the compact POS model tag Hebrew without points. A training-only head predicts marks on each consonant from its character representation and its sentence context. The GGUF contains the POS weights and splitter. The vowel head is discarded at export.
+
+The three fits start from the same released POS training checkpoint and use the same partial splitter, 12,000 MACULA training verses, word and literal component labels, modern replay, and optimization schedule. The first fit uses POS losses. The second also predicts observed marks from bare MACULA views. The third adds vowel supervision from the Kaufmann Mishnah. The Mishnah supplies no POS labels. Ruth selects the epoch using twice the bare word score plus the pointed word score.
+
+### Mishnah source and screening
+
+CrispFolio lists the Kaufmann manuscript edition edited by Dan Be'eri. The extractor reads the matching Sefaria exports and verifies each file against the pinned source manifest. All 51 eligible tractates carry `PD` in the export and matched their pinned checksums. They contain 3,648 passages before screening. The experiment excludes Ta’anit and Pirkei Avot because their export license is unknown and keeps the existing ten Mishnah development and test tractates separate. [CrispFolio sources](https://github.com/CrispStrobe/CrispFolio/blob/5d0f41b9c9a2d5aa9a08d8a11927ab6c05a667e8/docs/SOURCES.md) · [Sefaria edition example](https://www.sefaria.org/Mishnah_Peah?tab=versions) · [Pinned export manifest](../../../../tests/results/diacritics/mishnah-sources.json)
+
+The extractor drops editorial annotations, retains literal consonants and vowel marks, and screens normalized text against Ruth, each of the seven Biblical test books, Knesset development and test, and Hebrew HTB test. A matching whole passage or shared five-word run excludes the Mishnah passage. The screen removed two matches. After also dropping 17 passages with too few usable words and one duplicate, 3,628 passages with 159,794 words remain. Of those words, 158,886 have vowel marks. Shorter quotations and spelling variants can survive this screen. Bare words with no source marks contribute no vowel targets.
+
+### Native results
+
+All three fits select epoch 3 on Ruth. The MACULA bare views supply 593,351 aligned consonant targets for vowel prediction. The screened Mishnah adds 641,868 aligned consonant targets. A target records the marks seen on a consonant, including an empty set for an unmarked consonant in a pointed word.
+
+| Five held-out books | Pointed word POS | Bare word POS | Pointed component POS F1 | Bare component POS F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Published clitic checkpoint | 94.77% | 92.27% | 93.63% | 90.34% |
+| Matched POS control | 94.57% | 92.16% | 94.13% | 91.32% |
+| MACULA vowel supervision | 94.57% | 92.19% | 94.15% | 91.32% |
+| MACULA and Mishnah vowel supervision | 94.58% | 92.22% | 94.15% | 91.33% |
+
+Adding Mishnah to the MACULA vowel fit recovers three correct bare tags and one pointed tag across 12,037 targets per spelling. The combined fit recovers seven correct bare tags compared with its matched POS control. The published checkpoint has six more bare tags and 24 more pointed tags than the combined fit on the same books. Compared with the matched control, the combined fit gains one correct tag on the 1,878 bare tokens whose forms never occur in the training vocabulary counts. The 95% paired sentence-bootstrap interval for the overall bare gain is −0.03 to +0.15 percentage points. On screened Judges and Malachi the combined fit gains 33 correct bare tags over the published checkpoint, and the matched control gains 34. The published checkpoint remains the release. [Training, source, full test panels and modern controls](vowel-validation.json) · [Paired comparisons and form counts](vowel-paired.json)
+
+All three Q8 exports match the 45 reference POS decisions and pass native cantillation offset checks over 5,028 words. `crispembed-diff` measures the intermediate POS logits against the full-precision reference. The learned split table, head and bias and the syntax mixer, arc and label projections are F32 in all three Q8 files. The [validation receipt](vowel-validation.json) records the tensor types and file digests.
+
+### Reproduce the fit
+
+Use the same inputs and hosted build targets as for the partial-alignment and morphology comparisons. Place the released clitic GGUF at `released.gguf`, its original POS training checkpoint at `final.pt`, and the partial splitter at `he.partial.pt`. The evaluator also uses the full-precision Hebrew syntax GGUF at `he_v2_md-f32.gguf`.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_clitic_source.py
+python tools/nlp/hebrew_vowel_source.py
+python tools/nlp/hebrew_vowel_fit.py
+bash tools/nlp/eval_hebrew_morphology.sh vowels
+python tools/nlp/hebrew_vowel_compare.py
+```
