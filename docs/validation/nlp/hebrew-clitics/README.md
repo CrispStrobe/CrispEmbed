@@ -23,6 +23,14 @@ The [matched POS control](word-native.json) used the same new splitter, initiali
 
 The [cantillation benchmark](accents.json) checks 5,028 word spans and 7,571 component spans against the pointed versions of the same words. The POS and offsets match after mapping the original accents back onto the segments. Q8 shares all 45 reference decisions with F32. The learned split table, head and bias stay in F32. The syntax mixer, arc projection and label projection remain in F32 for native and WebAssembly agreement. The [backend comparison](backend.json) records the first differences with an all-Q8 export and the isolated precision changes. The [full-precision and Q8 receipts](f32-native.json) and [released scores](native.json) record the small score changes over the complete test panels.
 
+## Q4 cross-check
+
+The 8.57 MB Q4 test also matches all 45 reference POS decisions. Across the complete five-book panel, pointed word POS is 94.73% and bare word POS is 92.17%. Its joint component POS F1 is 93.58% pointed and 90.29% bare. The release uses the stronger Q8 export. [Q4 full-panel scores](q4-native.json) · [Precision comparison](q4-parity.json)
+
+## Training-form prior
+
+A separate experiment added a smoothed POS prior estimated from exact written forms in the training books. It tuned the minimum count and weight on Ruth. The selected minimum is 2 with log-count weight 2.4. It adds 13 correct pointed and 10 correct bare tags across the 12,037 targets in five held-out books. The pointed result remains below 95%. The released checkpoint uses the benchmarked neural model and its measured name-dictionary rule. [Per-book results and development grid](word-prior.json)
+
 ## Training and credits
 
 The splitter learns from literal morphological units in the same 31 training books as the expanded checkpoint. The source projection yields 203,838 aligned training words, including 84,211 with multiple components. Splitter training uses the 12,032 bare and pointed verse views whose component boundaries all align. POS keeps the original 230,184 written words and adds component loss on exact predicted alignments. It continues the expanded GGUF for six epochs with screened modern Hebrew replay. The combined Ruth word score selects epoch 6. Aramaic rows and uncertain morphology labels are excluded from the respective supervision.
@@ -57,3 +65,9 @@ python tools/nlp/hebrew_clitic_accents.py build/eval-crisp-ar clitics/release.gg
 ```
 
 The published runtime enables name calibration and cantillation handling for the measured POS digest. A new fit creates its own digest. The matched control used its measured digest in the benchmark build. See `pack.json` for the published file and `SHA256SUMS` for the download check.
+
+Re-run the training-form prior after preparing the source projection. Use the published GGUF as input.
+
+```sh
+python tools/nlp/hebrew_clitic_prior.py he_v3_biblical-clitics-q8_0.gguf word-prior.json
+```
