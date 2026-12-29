@@ -277,53 +277,55 @@ void check_generation(const std::string & raw_db) {
     // defaults without changing the existing text/binary analyzer cases.
     std::string db = raw_db;
     const auto at = db.find("DEFAULT pos:digit");
-    const auto end = db.find('\n',at);
-    std::string noun = db.substr(at,end-at);
+    const auto end = db.find('\n', at);
+    std::string noun = db.substr(at, end - at);
     const auto pos = noun.find("pos:digit");
-    noun.replace(pos,9,"pos:noun");
+    noun.replace(pos, 9, "pos:noun");
     const auto second = noun.find("pos:digit");
-    noun.replace(second,9,"pos:noun");
-    db.insert(at,noun+"\n");
+    noun.replace(second, 9, "pos:noun");
+    db.insert(at, noun + "\n");
     // Real Camel Morph stems carry the clitic feature; the original analyzer
     // fixture deliberately omitted it. Generation requires a concrete value.
     auto stems_at = db.find("###STEMS###");
-    auto next = db.find("pos:noun ",stems_at);
+    auto next = db.find("pos:noun ", stems_at);
     while (next != std::string::npos && next < db.find("###TABLE AB###")) {
-        db.insert(next+9,"prc2:0 ");
-        next = db.find("pos:noun ",next+16);
+        db.insert(next + 9, "prc2:0 ");
+        next = db.find("pos:noun ", next + 16);
     }
     const auto path = temp_path("crispembed-ar-morph-generation.db");
-    check(write_file(path,db),"write generation fixture");
-    const auto sha = core_sha256::bytes(db.data(),db.size());
+    check(write_file(path, db), "write generation fixture");
+    const auto sha = core_sha256::bytes(db.data(), db.size());
     char err[256] = {};
-    auto * m = crispembed_ar_morph_open_db(path.c_str(),sha.c_str(),0,err,sizeof err);
-    check(m != nullptr,"open generation fixture");
+    auto * m = crispembed_ar_morph_open_db(path.c_str(), sha.c_str(), 0, err, sizeof err);
+    check(m != nullptr, "open generation fixture");
     if (!m) return;
-    auto generate = [&](const std::string & lemma,const std::string & filter,int expected) {
+    auto generate = [&](const std::string & lemma, const std::string & filter, int expected) {
         char * out = nullptr;
         size_t n = 0;
-        const auto rc = crispembed_ar_morph_generate(m,lemma.data(),lemma.size(),filter.data(),filter.size(),&out,&n,err,sizeof err);
-        check(rc == expected,"generation status");
-        std::string got = out ? std::string(out,n) : "";
-        check((rc == CRISPEMBED_AR_MORPH_OK) == (out != nullptr),"generation ownership");
+        const auto rc = crispembed_ar_morph_generate(m, lemma.data(), lemma.size(), filter.data(), filter.size(), &out,
+                                                     &n, err, sizeof err);
+        check(rc == expected, "generation status");
+        std::string got = out ? std::string(out, n) : "";
+        check((rc == CRISPEMBED_AR_MORPH_OK) == (out != nullptr), "generation ownership");
         crispembed_ar_morph_string_free(out);
         return got;
     };
     const int ok = CRISPEMBED_AR_MORPH_OK, bad = CRISPEMBED_AR_MORPH_INPUT_ERROR;
-    const auto bare = generate("كِتَاب","{\"pos\":\"noun\"}",ok);
-    check(bare.find("كِتَاب") != std::string::npos && bare.find("wa_conj") == std::string::npos,"default clitic excludes conjunction");
-    const auto conjunction = generate("كِتَاب","{\"pos\":\"noun\",\"prc2\":\"wa_conj\"}",ok);
-    check(conjunction.find("wa_conj") != std::string::npos,"requested conjunction");
-    const auto feminine = generate("كاتِب","{\"pos\":\"noun\",\"gen\":\"f\"}",ok);
-    check(feminine.find("كاتِبَة") != std::string::npos,"compatible feminine suffix");
-    check(generate("كِتَاب","{\"pos\":\"noun\",\"gen\":\"f\"}",ok) == "[]","incompatible suffix excluded");
-    check(generate("NOAN","{\"pos\":\"noun\"}",ok) == "[]","no stem backoff");
-    check(generate("كِتَاب_1","{\"pos\":\"noun\"}",ok) == bare,"strip lexical suffix");
-    generate("كِتَاب","{}",bad);
-    generate("كِتَاب","{\"pos\":\"noun\",\"unknown\":\"x\"}",bad);
-    generate("كِتَاب","{\"pos\":\"noun\",\"pos\":\"noun\"}",bad);
-    generate("كِتَاب","{",bad);
-    generate(std::string("\xff"),"{\"pos\":\"noun\"}",bad);
+    const auto bare = generate("كِتَاب", "{\"pos\":\"noun\"}", ok);
+    check(bare.find("كِتَاب") != std::string::npos && bare.find("wa_conj") == std::string::npos,
+          "default clitic excludes conjunction");
+    const auto conjunction = generate("كِتَاب", "{\"pos\":\"noun\",\"prc2\":\"wa_conj\"}", ok);
+    check(conjunction.find("wa_conj") != std::string::npos, "requested conjunction");
+    const auto feminine = generate("كاتِب", "{\"pos\":\"noun\",\"gen\":\"f\"}", ok);
+    check(feminine.find("كاتِبَة") != std::string::npos, "compatible feminine suffix");
+    check(generate("كِتَاب", "{\"pos\":\"noun\",\"gen\":\"f\"}", ok) == "[]", "incompatible suffix excluded");
+    check(generate("NOAN", "{\"pos\":\"noun\"}", ok) == "[]", "no stem backoff");
+    check(generate("كِتَاب_1", "{\"pos\":\"noun\"}", ok) == bare, "strip lexical suffix");
+    generate("كِتَاب", "{}", bad);
+    generate("كِتَاب", "{\"pos\":\"noun\",\"unknown\":\"x\"}", bad);
+    generate("كِتَاب", "{\"pos\":\"noun\",\"pos\":\"noun\"}", bad);
+    generate("كِتَاب", "{", bad);
+    generate(std::string("\xff"), "{\"pos\":\"noun\"}", bad);
     crispembed_ar_morph_free(m);
     std::remove(path.c_str());
 }

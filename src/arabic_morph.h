@@ -106,11 +106,10 @@ CRISPEMBED_AR_MORPH_API int crispembed_ar_morph_analyze(const crispembed_ar_morp
 // request for a feature dropped by the profile is rejected. First call builds a
 // thread-safe lazy index. Limit errors return no partial results. Same JSON
 // ownership and statuses as analyze; results need not have analyzer ordering.
-CRISPEMBED_AR_MORPH_API int crispembed_ar_morph_generate(const crispembed_ar_morph * morph,
-                                                         const char * lemma, size_t lemma_len,
-                                                         const char * features, size_t features_len,
-                                                         char ** json, size_t * json_len,
-                                                         char * error, size_t error_capacity);
+CRISPEMBED_AR_MORPH_API int crispembed_ar_morph_generate(const crispembed_ar_morph * morph, const char * lemma,
+                                                         size_t lemma_len, const char * features, size_t features_len,
+                                                         char ** json, size_t * json_len, char * error,
+                                                         size_t error_capacity);
 
 CRISPEMBED_AR_MORPH_API void crispembed_ar_morph_string_free(char * text);
 

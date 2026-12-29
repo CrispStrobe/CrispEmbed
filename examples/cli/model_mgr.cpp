@@ -334,8 +334,7 @@ static const ModelEntry k_registry[] = {
     { "nlp-he-v3-biblical", "he_v3_biblical-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a63f88828904e1e6f10325caf844c6f6d5e92772/"
       "hebrew-biblical/he_v3_biblical-q8_0.gguf",
-      "CrispNLP v3 Biblical Hebrew POS (Q8_0)", "9.3 MB", "mit",
-      "https://huggingface.co/cstr/CrispNLP-GGUF" },
+      "CrispNLP v3 Biblical Hebrew POS (Q8_0)", "9.3 MB", "mit", "https://huggingface.co/cstr/CrispNLP-GGUF" },
     { "nlp-he-v3-biblical-library-names", "he_v3_biblical-library-names-q8_0.gguf",
       "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/411f3f9bb15480503872024e84037224106a1ba0/"
       "hebrew-biblical-library-names/he_v3_biblical-library-names-q8_0.gguf",
