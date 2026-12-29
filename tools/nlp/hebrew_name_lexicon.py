@@ -72,13 +72,20 @@ def evaluate(rows, col, lexicon, model, names):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native-model", type=Path)
+    parser.add_argument("--rare-training-report", type=Path,
+                        help="Measure the fixed released margin on the rare-word continuation")
     args = parser.parse_args()
     source = read(Path("he.library-source.json"))
     partitions = {key: retained(Path(f"he.library-{key}.jsonl"), sha)
                   for key, sha in source["sha256"].items()}
     baseline = Path("baseline/library.gguf")
     pin = read(ROOT / "examples/wasm-nlp/variants.json")["he-biblical-library"]
-    check(digest(baseline) == pin["sha256"], "unexpected library release")
+    expected = pin["sha256"]
+    if args.rare_training_report:
+        rare = read(args.rare_training_report)["training"]["rare"]["precision"]
+        baseline = Path(rare["file"])
+        expected = rare["sha256"]
+    check(digest(baseline) == expected, "unexpected Hebrew model")
     names = np.asarray(gguf.GGUFReader(baseline).get_field("pos.upos").contents())
     with urlopen(STEP, timeout=60) as response:
         lexicon = lexical_forms(response.read())
@@ -89,8 +96,8 @@ def main():
 
     dev = [test("dev", col) for col in (1, 2)]
     grid = [sum(panel["variants"][i][0] for panel in dev) for i in range(7)]
-    selected = grid.index(max(grid))
-    report = dict(released=pin["sha256"], source=STEP, source_sha256=SOURCE_SHA,
+    selected = 4 if args.rare_training_report else grid.index(max(grid))
+    report = dict(released=expected, source=STEP, source_sha256=SOURCE_SHA,
                   headwords=[len(forms) for forms in lexicon],
                   grid=[0, 0.5, 1, 2, 4, 8, "all"], ruth_correct=grid,
                   selected_index=selected, books={})
@@ -128,12 +135,14 @@ def main():
         Path("hebrew-name-native.json").write_text(json.dumps(
             dict(model_sha256=digest(args.native_model), matched_tokens=parity), indent=2) + "\n")
         return
+    stem = "hebrew-rare-names" if args.rare_training_report else "hebrew-names"
+    receipt = "hebrew-rare-with-names.json" if args.rare_training_report else "hebrew-name-lexicon.json"
     report["lexicon_sha256"] = {}
     for spelling, forms in zip(("pointed", "bare"), lexicon, strict=True):
-        path = Path(f"hebrew-names-{spelling}.txt")
+        path = Path(f"{stem}-{spelling}.txt")
         path.write_text("\n".join(sorted(forms)) + "\n")
         report["lexicon_sha256"][spelling] = digest(path)
-    Path("hebrew-name-lexicon.json").write_text(json.dumps(report, indent=2) + "\n")
+    Path(receipt).write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":
