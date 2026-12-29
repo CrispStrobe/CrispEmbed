@@ -84,7 +84,10 @@ function render(doc) {
   const {tokens, sentences, entities} = doc;
   if (!tokens.length) { $('status').textContent = 'No words found.'; return; }
   const head = t => t.dep === 'root' ? 'Root' : (t.head + 1) + ' · ' + tokens[t.head].text;
-  const parts = t => t.segments.length ? t.segments.join(' + ') : '—';
+  const parts = t => t.segments.map((part, i) => {
+    const tag = t.segment_pos?.[i];
+    return tag ? `${part} (${pos[tag] || tag})` : part;
+  }).join(' + ') || '—';
   const cards = [];
   function select(index) {
     const t = tokens[index];

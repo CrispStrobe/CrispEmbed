@@ -15,6 +15,7 @@ struct Token {
     std::vector<Analysis> analyses;
     std::vector<std::string> segments;
     int selected = -1;
+    std::vector<std::string> segment_pos; // parallel to literal segments when supervised
 };
 struct Sentence {
     size_t begin, end;
