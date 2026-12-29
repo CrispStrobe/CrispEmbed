@@ -1,3 +1,7 @@
+## Expanded Biblical Hebrew POS
+
+The 31-book fit adds 37,829 morphology labels. Across 12,037 pointed words from five held-out books, the same expanded benchmark rises from 80.12% to 93.68%. On overlap-screened Judges and Malachi it reaches 95.90%. [Training, held-out results and native validation](docs/validation/nlp/hebrew-expanded/README.md)
+
 ## Biblical Hebrew proper names
 
 The optional 31-book Hebrew model with a STEPBible name dictionary reaches 93.69% pointed POS agreement on five held-out books and 95.58% on overlap-screened Judges and Malachi. It keeps all POS tensors byte-identical to the Q8 release. [Benchmark and data credits](docs/validation/nlp/hebrew-names/README.md)

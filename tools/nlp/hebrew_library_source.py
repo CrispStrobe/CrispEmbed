@@ -18,10 +18,11 @@ BOOKS = {8: "dev", 16: "nehemiah", 17: "esther", 22: "song", 30: "amos", 32: "jo
 UNUSED = {7, 39}
 
 
-def chapters(pin, *, only_unused=False):
+def chapters(pin, *, only_unused=False, archive=None, parse=verses):
     url = f'https://codeload.github.com/{pin["repository"]}/tar.gz/{pin["revision"]}'
     blobs, rows = {}, {}
-    with urlopen(url, timeout=300) as response, tarfile.open(fileobj=response, mode="r|gz") as tar:
+    stream = urlopen(url, timeout=300) if archive is None else archive.open("rb")
+    with stream, tarfile.open(fileobj=stream, mode="r|gz") as tar:
         for member in tar:
             path = Path(member.name)
             name = path.name
@@ -33,7 +34,7 @@ def chapters(pin, *, only_unused=False):
             sha = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
             blobs[name] = [sha, len(data)]
             if (int(name[:2]) in UNUSED) == only_unused:
-                rows[name] = list(verses(ET.fromstring(data)))
+                rows[name] = list(parse(ET.fromstring(data)))
     fingerprint = hashlib.sha256(json.dumps(blobs, sort_keys=True).encode()).hexdigest()
     check(fingerprint == CHAPTERS, "unexpected MACULA chapter manifest")
     return rows

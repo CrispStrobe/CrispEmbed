@@ -79,7 +79,8 @@ struct Context::State {
                 };
                 // Only this checkpoint was trained and checked with cantillation omitted.
                 hebrew_library = hebrew_v3 &&
-                    matches("pos.sha256", "d1062f1049d7e040c59c4a93fc32f50fa6668802eda30acf4125834998463fc1");
+                    (matches("pos.sha256", "d1062f1049d7e040c59c4a93fc32f50fa6668802eda30acf4125834998463fc1") ||
+                     matches("pos.sha256", "26fc6ddb43f3b85e1248db8b8b5c0af4ab1555725946bd5392595485f18d61bb"));
                 pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw, hebrew_library);
                 arabic_continued =
                     language == "ar" &&

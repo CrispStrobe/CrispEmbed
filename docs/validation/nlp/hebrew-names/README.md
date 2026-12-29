@@ -2,6 +2,8 @@
 
 This optional 11 MB GGUF pairs the 31-book CrispNLP POS model with a list of Biblical Hebrew names. It requires the CrispEmbed runtime with dictionary support. In the CLI, use `nlp-he-v3-biblical-library-names`. In the sentence explorer and desktop apps, select **Biblical Hebrew (31 books, names)**.
 
+The [expanded POS model](../hebrew-expanded/README.md) adds supervision for particles, participles and other morphology. Both releases use the same name dictionary.
+
 ## Accuracy
 
 | Held-out books | Written form | Targets | 31 books | With names |
