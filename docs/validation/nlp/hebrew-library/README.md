@@ -2,6 +2,8 @@
 
 This optional checkpoint uses the compact sentence tagger in CrispEmbed. Use `nlp-he-v3-biblical-library` in the CLI or **Biblical Hebrew (31 books)** in the sentence explorer. General Hebrew stays the default for modern prose.
 
+A later [dictionary-assisted variant](../hebrew-names/README.md) keeps the neural weights and adds evidence for proper names from STEPBible headwords.
+
 ## What the numbers measure
 
 The biblical rows measure agreement on eight projected stem classes with word boundaries supplied. Of 12,339 written words in five held-out books, 9,974 carry an eligible label. Each spelling view covers the same verses. The combined row weights each scored word equally. The comparisons use the [three-book model](../hebrew-broader-books/README.md) as the previous release. All scores below come from the exported native models.
