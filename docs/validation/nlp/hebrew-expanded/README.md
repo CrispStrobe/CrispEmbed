@@ -43,6 +43,10 @@ The [training receipt](hebrew-expanded-pos.json) records paired resampling by ve
 | Knesset | 1,844 | 92.03% | 91.59% |
 | Hebrew Treebank | 8,494 | 81.92% | 82.45% |
 
+## Independent training seed
+
+Without the name dictionary, seed 291232 reaches 92.66% on the expanded five-book pointed panel and seed 291233 reaches 92.52%. On overlap-screened Judges and Malachi the two fits reach 95.59% and 95.56%. The repeat also matches 45 of 45 reference decisions in Q8. The shipped model uses the first seed with the released name dictionary. [Second-seed receipt](hebrew-expanded-repeat.json)
+
 ## Reproduction
 
 Follow the [31-book setup](../hebrew-library/README.md#reproduction) for the permitted modern replay, splitter and syntax GGUF. Save the [original](../hebrew-library/README.md) and [name dictionary](../hebrew-names/README.md) checkpoints as `baseline/library.gguf` and `baseline/names.gguf`. The expanded source script checks the original partition fingerprints and preserves every previous label.
@@ -58,3 +62,5 @@ python tools/nlp/hebrew_expanded_release_eval.py he_v3_biblical-expanded-q8_0.gg
 ```
 
 Use the published runtime for the exact release check. A new fit creates a new POS weight digest. The runtime recognizes the measured release digest for cantillation handling and the optional name dictionary.
+
+Run `bash tools/nlp/eval_hebrew_expanded_repeat.sh` after the matched comparison to reproduce the second seed.
