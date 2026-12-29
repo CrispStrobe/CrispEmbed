@@ -62,6 +62,27 @@ def main():
                                     assert token["head"] == index + 1
                                     assert token["dep"] == "punct"
                         assert separators == ["׀", "־", "־", "׃"]
+                    if lang == "he-biblical-clitics":
+                        raw = sample.encode()
+                        tagged = [
+                            (i, token)
+                            for i, token in enumerate(doc["tokens"])
+                            if token.get("segment_pos")
+                        ]
+                        assert tagged, "the demo sample must exercise a literal split"
+                        for _, token in tagged:
+                            assert len(token["segments"]) == len(token["segment_pos"]) > 1
+                            assert (
+                                "".join(token["segments"]).encode()
+                                == raw[token["start"]:token["end"]]
+                            )
+                        index, token = tagged[0]
+                        page.locator(".word").nth(index).click()
+                        values = page.locator("#inspect bdi").all_inner_texts()
+                        assert any(
+                            all(part in value for part in token["segments"]) and " (" in value
+                            for value in values
+                        )
                     assert page.locator(".word").count() == len(doc["tokens"])
                     page.locator(".word").nth(1).click()
                     assert (

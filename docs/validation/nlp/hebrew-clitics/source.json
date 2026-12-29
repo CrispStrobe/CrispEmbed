@@ -1,0 +1,208 @@
+{
+  "source": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+  "partitions": {
+    "train": {
+      "sha256": "5ceba3b1ab701d66741084c2a58002519b1251788cf9b719571ccb5e27999ecc",
+      "verses": 18367,
+      "words": 230184,
+      "literal_words": 203838,
+      "split_words": 84211,
+      "component_tags": {
+        "ADP": 35180,
+        "NOUN": 70228,
+        "VERB": 52590,
+        "PART": 15323,
+        "DET": 17311,
+        "CCONJ": 36253,
+        "NUM": 4606,
+        "ADV": 2925,
+        "ADJ": 5663,
+        "PRON": 21311,
+        "SCONJ": 3872,
+        "PROPN": 24150,
+        "INTJ": 247
+      }
+    },
+    "dev": {
+      "sha256": "77e690b31f522e1def70e560cb675df5eeeb262382fe4f3ea3c720349447c461",
+      "verses": 85,
+      "words": 1295,
+      "literal_words": 1117,
+      "split_words": 513,
+      "component_tags": {
+        "CCONJ": 246,
+        "VERB": 391,
+        "ADP": 181,
+        "NOUN": 232,
+        "DET": 104,
+        "PROPN": 144,
+        "PRON": 100,
+        "NUM": 17,
+        "ADV": 28,
+        "PART": 84,
+        "SCONJ": 42,
+        "ADJ": 22,
+        "INTJ": 2
+      }
+    },
+    "nehemiah": {
+      "sha256": "9f896586202ecdedf03bbf0e5ce525a411ccbf4b8f4bffa03df7f837d3b60818",
+      "verses": 405,
+      "words": 5313,
+      "literal_words": 4834,
+      "split_words": 2196,
+      "component_tags": {
+        "NOUN": 1811,
+        "PROPN": 852,
+        "CCONJ": 962,
+        "VERB": 897,
+        "ADP": 814,
+        "NUM": 267,
+        "PRON": 497,
+        "DET": 678,
+        "SCONJ": 96,
+        "ADV": 36,
+        "ADJ": 104,
+        "PART": 252,
+        "INTJ": 3
+      }
+    },
+    "esther": {
+      "sha256": "6af6f4a93dbb5cc5d53c563ae164ec83983b12bee75adce5657c8958e2ea4a23",
+      "verses": 167,
+      "words": 3045,
+      "literal_words": 2846,
+      "split_words": 1417,
+      "component_tags": {
+        "CCONJ": 504,
+        "VERB": 626,
+        "ADP": 590,
+        "NOUN": 1131,
+        "PROPN": 315,
+        "PRON": 231,
+        "DET": 471,
+        "NUM": 99,
+        "SCONJ": 99,
+        "PART": 189,
+        "ADJ": 60,
+        "ADV": 13
+      }
+    },
+    "song": {
+      "sha256": "c4bf1acb921a66b354e4de3c58d60a3665c7d04528865845bdf3b668d67618d8",
+      "verses": 117,
+      "words": 1251,
+      "literal_words": 957,
+      "split_words": 362,
+      "component_tags": {
+        "NOUN": 394,
+        "DET": 99,
+        "SCONJ": 27,
+        "ADP": 178,
+        "PROPN": 43,
+        "PRON": 119,
+        "ADJ": 48,
+        "VERB": 256,
+        "CCONJ": 72,
+        "PART": 64,
+        "INTJ": 1,
+        "NUM": 16,
+        "ADV": 5
+      }
+    },
+    "amos": {
+      "sha256": "ccd38b84ccfaac7032bb45808baa41a32c416e3320bc243d352445bba9a63e66",
+      "verses": 146,
+      "words": 2042,
+      "literal_words": 1832,
+      "split_words": 675,
+      "component_tags": {
+        "NOUN": 583,
+        "PROPN": 241,
+        "SCONJ": 18,
+        "VERB": 494,
+        "ADP": 292,
+        "CCONJ": 301,
+        "DET": 129,
+        "PRON": 144,
+        "ADV": 51,
+        "NUM": 35,
+        "PART": 146,
+        "ADJ": 58,
+        "INTJ": 4
+      }
+    },
+    "jonah": {
+      "sha256": "41ba97fdaaf9af4c44e8673bef8d68479c598c381968a40fbf5c75410d2bcf63",
+      "verses": 48,
+      "words": 688,
+      "literal_words": 622,
+      "split_words": 293,
+      "component_tags": {
+        "CCONJ": 127,
+        "VERB": 195,
+        "NOUN": 173,
+        "PROPN": 57,
+        "ADP": 137,
+        "DET": 70,
+        "ADJ": 24,
+        "PRON": 65,
+        "PART": 45,
+        "SCONJ": 14,
+        "ADV": 4,
+        "INTJ": 3,
+        "NUM": 9
+      }
+    },
+    "judges": {
+      "sha256": "5032a4a4905d176027ff1d5d82ea7d918494a68cd762d88a87d8e4171e3017ad",
+      "verses": 589,
+      "words": 9341,
+      "literal_words": 8441,
+      "split_words": 3800,
+      "component_tags": {
+        "CCONJ": 1750,
+        "VERB": 2307,
+        "ADP": 1501,
+        "NOUN": 2421,
+        "PROPN": 1305,
+        "PART": 711,
+        "DET": 776,
+        "PRON": 840,
+        "ADV": 113,
+        "NUM": 239,
+        "SCONJ": 173,
+        "ADJ": 120,
+        "INTJ": 11
+      }
+    },
+    "malachi": {
+      "sha256": "2af2fa0ae1859f6e85cbd3ab9e4d7fb8bfa3048552d91741c40934f216960ff2",
+      "verses": 53,
+      "words": 845,
+      "literal_words": 744,
+      "split_words": 260,
+      "component_tags": {
+        "NOUN": 227,
+        "PROPN": 65,
+        "ADP": 92,
+        "VERB": 227,
+        "CCONJ": 135,
+        "PART": 80,
+        "PRON": 82,
+        "ADV": 9,
+        "DET": 37,
+        "SCONJ": 13,
+        "ADJ": 24,
+        "NUM": 5
+      }
+    }
+  },
+  "splitter": {
+    "sha256": "b96fedfd59566b19ed50aa395e3f8d6da1d9c9ec2fe9ba70d6fa85163403a6f3",
+    "examples": {
+      "train": 12032,
+      "dev": 26
+    }
+  }
+}

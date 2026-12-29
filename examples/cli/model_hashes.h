@@ -32,6 +32,8 @@ static const ModelHash k_model_hashes[] = {
       "a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical/he_v3_biblical-q8_0.gguf",
       "5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7" },
+    { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/8e6f759c7c38dbd937db371765fded995a007165/hebrew-biblical-clitics/he_v3_biblical-clitics-q8_0.gguf",
+      "8b07df28a77f446125eacdaa0c1b7a650b8ed8331c5a956e0365e2066e9ea30b" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/81ff1d3c7c0d7964764e12e9c94fc7b253d7240e/hebrew-biblical-expanded/he_v3_biblical-expanded-q8_0.gguf",
       "cb07da2893a377c8cb7c91dc1f3b4995e2bd1d71c5b706ced9eebc32e2ef4b67" },
     { "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/411f3f9bb15480503872024e84037224106a1ba0/hebrew-biblical-library-names/he_v3_biblical-library-names-q8_0.gguf",

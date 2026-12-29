@@ -77,11 +77,13 @@ struct Context::State {
                     return id >= 0 && gguf_get_kv_type(meta.get(), id) == GGUF_TYPE_STRING &&
                            !std::strcmp(gguf_get_val_str(meta.get(), id), hash);
                 };
-                // Only this checkpoint was trained and checked with cantillation omitted.
-                hebrew_library = hebrew_v3 &&
+                // These checkpoints were trained with cantillation omitted.
+                const bool hebrew_clitics = hebrew_v3 &&
+                    (matches("pos.sha256", "b0adcfa359da2841dc387c80d1d5d122cf65962cd132a14ec2fa7c9206687a52"));
+                hebrew_library = hebrew_clitics || (hebrew_v3 &&
                     (matches("pos.sha256", "d1062f1049d7e040c59c4a93fc32f50fa6668802eda30acf4125834998463fc1") ||
-                     matches("pos.sha256", "26fc6ddb43f3b85e1248db8b8b5c0af4ab1555725946bd5392595485f18d61bb"));
-                pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw, hebrew_library);
+                     matches("pos.sha256", "26fc6ddb43f3b85e1248db8b8b5c0af4ab1555725946bd5392595485f18d61bb")));
+                pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw, hebrew_library, hebrew_clitics);
                 arabic_continued =
                     language == "ar" &&
                     matches("pos.sha256", "7528cf2fe717baf7c57f323ae331c1ae210a86e389d84300307ae1022205dea3") &&
@@ -221,6 +223,7 @@ void Context::decode(Doc & d, Sentence s, const Scores & r, bool entities, bool 
         auto & t = d.tokens[s.begin + i];
         const float * y = r.labels.data() + i * outputs;
         if (!r.segments.empty()) t.segments = r.segments.at(i);
+        if (!r.segment_pos.empty()) t.segment_pos = r.segment_pos.at(i);
         if (!r.pos_tags.empty())
             t.pos = r.pos_tags.at(i);
         else if (t.pos.empty())

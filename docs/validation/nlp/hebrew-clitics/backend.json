@@ -1,0 +1,43 @@
+{
+  "retained_f32": [
+    "arc.weight",
+    "labels.weight",
+    "mixer.weight"
+  ],
+  "arc_score_delta": {
+    "": {
+      "max_abs": 0.11564111000000032,
+      "matching_heads": false
+    },
+    "mixer-": {
+      "max_abs": 0.04640317000000005,
+      "matching_heads": true
+    },
+    "arc-": {
+      "max_abs": 0.07621574000000031,
+      "matching_heads": true
+    },
+    "both-": {
+      "max_abs": 1.189999999873237e-06,
+      "matching_heads": true
+    },
+    "final-": {
+      "max_abs": 9.600000003828768e-07,
+      "matching_heads": true
+    }
+  },
+  "output_label_delta": {
+    "both-": {
+      "max_abs": 0.040048599999999546,
+      "matching_heads": true
+    },
+    "syntax-": {
+      "max_abs": 4.799999997473492e-07,
+      "matching_heads": true
+    },
+    "final-": {
+      "max_abs": 4.800000001914384e-07,
+      "matching_heads": true
+    }
+  }
+}

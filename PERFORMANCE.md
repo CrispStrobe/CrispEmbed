@@ -1,3 +1,7 @@
+## Biblical Hebrew clitic supervision
+
+On five held-out books, the Q8 model reaches 94.77% pointed and 92.27% bare word POS. Split F1 reaches 96.60% pointed and 94.44% bare. Joint component POS F1 reaches 93.63% and 90.34%. Q8 and F32 differ by at most 0.04 percentage points in word accuracy on the four aggregate comparisons. [Benchmarks](docs/validation/nlp/hebrew-clitics/README.md)
+
 ## Expanded Biblical Hebrew POS
 
 The 31-book fit adds 37,829 morphology labels. Across 12,037 pointed words from five held-out books, the same expanded benchmark rises from 80.12% to 93.68%. On overlap-screened Judges and Malachi it reaches 95.90%. [Training, held-out results and native validation](docs/validation/nlp/hebrew-expanded/README.md)

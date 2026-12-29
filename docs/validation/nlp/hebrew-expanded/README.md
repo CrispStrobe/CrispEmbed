@@ -2,6 +2,8 @@
 
 This optional 11 MB Q8 GGUF continues the 31-book CrispNLP tagger with 37,829 additional labels. It explicitly predicts `PART` and learns from supplied particle, conjunction, article, preposition, gentilic and participle morphology. It includes the released name dictionary and uses the original splitter and dependency model. From the CrispEmbed CLI, select `nlp-he-v3-biblical-expanded`. In the sentence explorer and Linux desktop previews, select **Biblical Hebrew (expanded POS)**.
 
+The [clitic-supervised checkpoint](../hebrew-clitics/README.md) improves word tagging and adds scores for literal component spans.
+
 ## Accuracy
 
 | Panel | Spelling | Expanded targets | Previous names model | Expanded model |

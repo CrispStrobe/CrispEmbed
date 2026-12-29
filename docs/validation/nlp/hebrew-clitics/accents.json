@@ -1,0 +1,18 @@
+{
+  "sha256": "8b07df28a77f446125eacdaa0c1b7a650b8ed8331c5a956e0365e2066e9ea30b",
+  "source": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+  "books": {
+    "ruth": {
+      "words": 1295,
+      "components": 1879
+    },
+    "jonah": {
+      "words": 688,
+      "components": 1021
+    },
+    "esther": {
+      "words": 3045,
+      "components": 4671
+    }
+  }
+}

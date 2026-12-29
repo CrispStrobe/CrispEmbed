@@ -1,0 +1,22 @@
+{
+  "epoch": 12,
+  "margin": 0.0,
+  "dev": {
+    "tokens": 276,
+    "correct": 274,
+    "expanded": 130,
+    "predicted": 128,
+    "matched": 128,
+    "same_parts": 274,
+    "unseen_expanded": 43,
+    "unseen_predicted": 41,
+    "unseen_matched": 41,
+    "accuracy": 0.9927536231884058,
+    "precision": 1.0,
+    "recall": 0.9846153846153847,
+    "unseen_precision": 1.0,
+    "unseen_recall": 0.9534883720930233
+  },
+  "data_sha256": "b96fedfd59566b19ed50aa395e3f8d6da1d9c9ec2fe9ba70d6fa85163403a6f3",
+  "classes": 256
+}
