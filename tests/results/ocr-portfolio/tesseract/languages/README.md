@@ -153,3 +153,38 @@ They include four simple and three mixed or marked lines per language.
 The safeguard examines the recognizer's output. If OCR drops a mark or
 misreads Latin characters, the remaining prediction can still look like
 a simple line. These checks cover individual crops only.
+
+### Native confidence and unseen lines
+
+The [score replay](scores.json) ran on a Linux x86-64 Kaggle CPU worker
+on 2026-12-29 (run `rtl-desktop-6vq-v1`, CrispEmbed `7a3ae7302`,
+ggml `1954f130d2ba20a40cd026b321edb61603b67906`). It used the same
+portable build flags, source digests and font as above. The 14 new
+strings and rendering settings were fixed before this run. They are
+synthetic controls, separate from the 12 original images.
+
+| Lines | Count per precision | Default greedy exact | Enabled greedy exact | Enabled beam exact |
+|---|---:|---:|---:|---:|
+| Original Polish | 4 | 4 | 4 | 4 |
+| Original Hebrew | 4 | 0 | 2 | 1 |
+| Original Persian | 4 | 0 | 4 | 3 |
+| New Hebrew, simple | 4 | 0 | 0 | 0 |
+| New Persian, simple | 4 | 0 | 0 | 0 |
+| New Hebrew, mixed or marked | 3 | 0 | 0 | 0 |
+| New Persian, mixed or marked | 3 | 0 | 0 | 0 |
+
+Counts agree at F32 and F16. All 52 image and precision combinations
+preserved the expected alignment of 493 greedy character scores.
+The ordering option changed 18 transcripts containing 142 scores.
+Explicit off equaled default. Aggregate scores were unchanged, beam
+character vectors stayed empty, and enabling both flags together gave
+the same output as RTL alone on the two targeted models.
+
+**Keep both models experimental.** Even simple new lines failed. For
+example, Persian `تهران` gained a period in the visual output, so the
+conservative rule left it alone. The mixed Persian input `کد ABC` became
+`کد ۰۸۵۴` with ordering enabled. The recognizer had already replaced Latin
+letters with digits. Confidence alignment cannot recover those letters.
+The next comparison should isolate edge padding and crop geometry against
+the official recognizer on these same pixels, retaining genuine punctuation
+and digit controls. No punctuation was deleted to improve these counts.

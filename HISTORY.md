@@ -5,8 +5,9 @@ recover four Persian and two Hebrew lines out of four per language in a
 Python replay at both precisions. Two Hebrew lines retain spurious
 punctuation. The [native replay](tests/results/ocr-portfolio/tesseract/languages/README.md#native-replay-results)
 reproduced both counts with unchanged Polish output and all 648 numerical
-stage comparisons passing. The raw F16 Hebrew colon mismatch remains. Both RTL
-models remain unpublished pending independent evaluation.
+stage comparisons passing. The raw F16 Hebrew colon mismatch remains. The [native confidence check](tests/results/ocr-portfolio/tesseract/languages/README.md#native-confidence-and-unseen-lines)
+preserved 493 scores. Neither model recovered any of seven new lines
+per language at either precision. Both remain unpublished.
 
 ## Biblical Hebrew clitic supervision
 

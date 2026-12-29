@@ -109,3 +109,34 @@ class NativeReceiptTest(unittest.TestCase):
                     self.assertTrue(0 <= metrics["mean_abs"] <= metrics["max_abs"])
             self.assertEqual(row["default"]["stages"], row["enabled"]["stages"])
         self.assertFalse(expected)
+
+    def test_native_confidence_vectors_and_new_lines(self):
+        from tesseract_languages_scores import CONTROLS, expected_scores
+        rows = json.loads((PANEL / "scores.json").read_text())
+        frozen = json.loads((PANEL / "report.json").read_text())["models"]
+        images = {f"{lang}-{i}.png": ("frozen", line["truth"], line)
+                  for lang, model in frozen.items() for i, line in enumerate(model["lines"])}
+        images.update({f"{lang}-control-{i}.png": ("simple" if i < 4 else "mixed_or_marked", truth, None)
+                       for lang, texts in CONTROLS.items() for i, truth in enumerate(texts)})
+        expected = {(name, precision) for name in images for precision in ("f32", "f16")}
+        hashes = {}
+        for row in rows:
+            image, precision = row["image"], row["precision"]
+            expected.remove((image, precision))
+            lang = image.split("-")[0]
+            group, truth, line = images[image]
+            self.assertEqual((row["group"], row["truth"]), (group, truth))
+            self.assertEqual(hashes.setdefault(image, row["sha256"]), row["sha256"])
+            if line:
+                self.assertEqual(line["image_sha256"], row["sha256"])
+                self.assertEqual(line["native"][precision]["text"], row["visual"])
+            self.assertIs(row["explicit_off_equal"], True)
+            self.assertEqual(expected_scores(row["visual"], row["visual_scores"], lang),
+                             (row["enabled"], row["enabled_scores"]))
+            beam = row["beam_visual"]
+            self.assertEqual(row["beam_enabled"], (logical_candidate(beam, lang) or beam)
+                             if lang in CONTROLS else beam)
+            for key in ("sequence", "word", "beam_sequence", "beam_word"):
+                self.assertTrue(0 <= row[key] <= 1)
+        self.assertFalse(expected)
+        self.assertEqual(sum(len(row["enabled_scores"]) for row in rows), 493)

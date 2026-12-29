@@ -471,8 +471,11 @@ support keeping the current indexing default.
 
 The [additional language checks](../tests/results/ocr-portfolio/tesseract/languages/README.md)
 cover four synthetic lines each in Polish, Hebrew and Persian. The Polish F16
-and F32 packages are available by name. Both right-to-left languages still
-need logical-order decoding. These lines are separate from the panel below.
+and F32 packages are available by name. Opt-in ordering recovered 2/4 Hebrew and
+4/4 Persian lines at each precision. Neither reader got any of its
+seven [new synthetic lines](../tests/results/ocr-portfolio/tesseract/languages/README.md#native-confidence-and-unseen-lines)
+exactly right. Character scores stayed aligned. Both models remain
+unpublished. These lines are separate from the panel below.
 
 The [12-language comparison](../tests/results/ocr-portfolio/lines.json)
 used one rendered line per language and a fresh conversion from
