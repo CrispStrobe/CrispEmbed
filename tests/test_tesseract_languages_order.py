@@ -57,6 +57,29 @@ class ScoreTest(unittest.TestCase):
                 expected_scores("123 רפסמ", bad, "heb")
 
 
+    def test_native_score_evidence(self):
+        from tesseract_languages_scores import check_scores
+        scores = [i / 10 for i in range(8)]
+        raw = ("123 רפסמ", scores, (0.75, 0.6))
+        on = ("מספר 123", scores[:2:-1] + scores[:3], raw[2])
+        beam = (raw[0], [], (0.8, 0.0))
+        ordered = (on[0], [], beam[2])
+        row = check_scores("heb", raw, raw, on, beam, ordered, frozen_text=raw[0])
+        self.assertEqual(row["enabled_scores"], on[1])
+        self.assertEqual(row["visual_scores"], scores)
+        self.assertEqual(row["beam_sequence"], 0.8)
+        with self.assertRaisesRegex(ValueError, "frozen"):
+            check_scores("heb", raw, raw, on, beam, ordered, frozen_text="other")
+        for off, enabled, result in (
+                (on, on, ordered),
+                (raw, (on[0], scores[::-1], raw[2]), ordered),
+                (raw, (on[0], on[1], (0.75, 0.5)), ordered),
+                (raw, on, (on[0], scores, beam[2])),
+                (raw, on, beam)):
+            with self.assertRaises(ValueError):
+                check_scores("heb", raw, off, enabled, beam, result)
+
+
 class NativeReceiptTest(unittest.TestCase):
     def test_complete_native_receipt(self):
         from tesseract_languages_native_order import STAGES

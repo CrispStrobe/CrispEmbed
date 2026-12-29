@@ -142,6 +142,12 @@ off must equal the default. Aggregate scores must stay fixed. Width-two
 beam search must keep its empty character score vector. On Hebrew and
 Persian the new option has priority when both ordering flags are set.
 
+For the original twelve images, the default greedy transcript must match
+the frozen native result for that precision. The score report retains both
+character vectors and the common word and sequence confidence values for
+each decoding method. This lets reviewers check the numeric spans without
+rerunning inference.
+
 The additional fixtures use 44-pixel type and right-to-left shaping.
 They include four simple and three mixed or marked lines per language.
 The safeguard examines the recognizer's output. If OCR drops a mark or
