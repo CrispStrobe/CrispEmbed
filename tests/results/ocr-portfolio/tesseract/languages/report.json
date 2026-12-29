@@ -1,0 +1,903 @@
+{
+  "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+  "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+  "models": {
+    "pol": {
+      "source_sha256": "e80cc4cefbdface06e9223f43f089556b9dcf104020fbc0a200f6863c57d4405",
+      "files": {
+        "f32": {
+          "bytes": 9704160,
+          "sha256": "82e7e1856f7e21630ca6ded13f558ce0f2b6312ef4e7793726c571e8ca7a6776"
+        },
+        "f16": {
+          "bytes": 7825856,
+          "sha256": "fc2331a20d6fd78e4016c098e41bf62343c141152e8125857f22f5473ba99a5b"
+        },
+        "q8_0": {
+          "bytes": 9704256,
+          "sha256": "d8a89d31fa3155fa85bdbb32f683b290a7d05a050aa5cf7bd28688bf8dc818bc"
+        },
+        "q4_k": {
+          "bytes": 9704256,
+          "sha256": "325db87983e008c87dd988108f5805e99887b1b361a4bb73600be3ef22003d0f"
+        }
+      },
+      "lines": [
+        {
+          "truth": "Dzień dobry",
+          "image_sha256": "98862d89bd50fdd85e924d3269f1c47d607d9a594248cd7dfca88daa3421577d",
+          "reference_sha256": "4d3ceb578d0cd1290830031bdad114245c736493bf980c901b3d32038dc5fb0a",
+          "official": "Dzień dobry",
+          "numpy": "Dzień dobry",
+          "native": {
+            "f32": {
+              "text": "Dzień dobry",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "Dzień dobry",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "Dzień dobry",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "Dzień dobry",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            }
+          }
+        },
+        {
+          "truth": "Łódź 2026",
+          "image_sha256": "90a1b48c56eb61e3c1d316611a3d00b1358de8fa18bf37c816e31365f671317e",
+          "reference_sha256": "532507db4f536bfb5066d249e2d97c655375e73bd263fa6c448ba3ec9a7bb718",
+          "official": "Łódź 2026",
+          "numpy": "Łódź 2026",
+          "native": {
+            "f32": {
+              "text": "Łódź 2026",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "Łódź 2026",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "Łódź 2026",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "Łódź 2026",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            }
+          }
+        },
+        {
+          "truth": "Zażółć gęślą jaźń",
+          "image_sha256": "8fe84458c315db5b2e5b2e4bbb00dd2f166868f1cd584a7c83ba87a7a9b5fb04",
+          "reference_sha256": "e0101e1815b41ee8f0c730b38a80e494f300b4fec49c9b00833577bc9e61b9d7",
+          "official": "Zażółć gęślą jaźń",
+          "numpy": "Zażółć gęślą jaźń",
+          "native": {
+            "f32": {
+              "text": "Zażółć gęślą jaźń",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "Zażółć gęślą jaźń",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "Zażółć gęślą jaźń",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "Zażółć gęślą jaźń",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            }
+          }
+        },
+        {
+          "truth": "Numer faktury 123",
+          "image_sha256": "7e863fb5961a44f3f7a7e0359f8a7fa649a2175e7f9e16f035e14fb62ccd803e",
+          "reference_sha256": "45c4aa39a69ed76125f8a5f07a9f7b64468f168fbaf88450cfa78f897f027a82",
+          "official": "Numer faktury 123",
+          "numpy": "Numer faktury 123",
+          "native": {
+            "f32": {
+              "text": "Numer faktury 123",
+              "cosine": {
+                "input_image": 0.999993,
+                "after_convolve": 0.999993,
+                "after_conv_fc": 0.999989,
+                "after_maxpool": 0.999972,
+                "after_lstm_0": 0.99999,
+                "after_lstm_1": 0.999996,
+                "after_lstm_2": 0.999997,
+                "after_lstm_3": 0.999992,
+                "logits": 0.999991
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "Numer faktury 123",
+              "cosine": {
+                "input_image": 0.999993,
+                "after_convolve": 0.999993,
+                "after_conv_fc": 0.999988,
+                "after_maxpool": 0.999972,
+                "after_lstm_0": 0.99999,
+                "after_lstm_1": 0.999996,
+                "after_lstm_2": 0.999997,
+                "after_lstm_3": 0.999987,
+                "logits": 0.999986
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "Numer faktury 123",
+              "cosine": {
+                "input_image": 0.999993,
+                "after_convolve": 0.999993,
+                "after_conv_fc": 0.999989,
+                "after_maxpool": 0.999972,
+                "after_lstm_0": 0.99999,
+                "after_lstm_1": 0.999996,
+                "after_lstm_2": 0.999997,
+                "after_lstm_3": 0.999992,
+                "logits": 0.999991
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "Numer faktury 123",
+              "cosine": {
+                "input_image": 0.999993,
+                "after_convolve": 0.999993,
+                "after_conv_fc": 0.999989,
+                "after_maxpool": 0.999972,
+                "after_lstm_0": 0.99999,
+                "after_lstm_1": 0.999996,
+                "after_lstm_2": 0.999997,
+                "after_lstm_3": 0.999992,
+                "logits": 0.999991
+              },
+              "parity": true
+            }
+          }
+        }
+      ]
+    },
+    "heb": {
+      "source_sha256": "dbaa827aea6bc21215638447f17783a1004987c2d0bf5573d111fee397abdae5",
+      "files": {
+        "f32": {
+          "bytes": 2416992,
+          "sha256": "cf661f5ffb950e709c11125c8d48985adc28d900159b7c1173453f9a64a01af2"
+        },
+        "f16": {
+          "bytes": 1661600,
+          "sha256": "0663e3256d56a77b55e666813951f3df039527e1af1aa8f2769a145368a0e67b"
+        },
+        "q8_0": {
+          "bytes": 2417088,
+          "sha256": "7e1a75b53bebf805baa7f44e71830231b3c34105331d1a71ae9066cc93a21172"
+        },
+        "q4_k": {
+          "bytes": 2417088,
+          "sha256": "abcbea96b598f06fbfc30ac348bc5790d88031414574efc20542db9d7502ba8c"
+        }
+      },
+      "lines": [
+        {
+          "truth": "שלום עולם",
+          "image_sha256": "d736aeb92abdf839f71ada95a7b469078ed06b9ea999b040b58c32e805c2a0ff",
+          "reference_sha256": "efb608a489d7f4e14a331fb6fe0dd67a75e8ca1e87fc0b358f471bbc74a3bfe1",
+          "official": "שלום עולם",
+          "numpy": ".םלוע םולש",
+          "native": {
+            "f32": {
+              "text": ".םלוע םולש",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": ":.םלוע םולש",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": false
+            },
+            "q8_0": {
+              "text": ".םלוע םולש",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": ".םלוע םולש",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            }
+          }
+        },
+        {
+          "truth": "מספר 123",
+          "image_sha256": "8db4b8ba19198562f6f8f56aad4f753b99ce3326d93b1bad06a8bf2ab890e319",
+          "reference_sha256": "85acf1a56eaff1ae78ee275a1a2743d321cede83865e15dc6abe9864fef37a71",
+          "official": "מספר 123",
+          "numpy": "123 רפסמ",
+          "native": {
+            "f32": {
+              "text": "123 רפסמ",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "123 רפסמ",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 0.999999,
+                "logits": 0.999999
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "123 רפסמ",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "123 רפסמ",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            }
+          }
+        },
+        {
+          "truth": "תל אביב",
+          "image_sha256": "adbebc410bb63376f0770a498552d467f295f3cf007b841b00db280484d1e8cb",
+          "reference_sha256": "96746be074950684624d493aad1486475189cdec99318c93d082c87733fee7dd",
+          "official": "תל אביב",
+          "numpy": "ביבא לת",
+          "native": {
+            "f32": {
+              "text": "ביבא לת",
+              "cosine": {
+                "input_image": 0.999999,
+                "after_convolve": 0.999999,
+                "after_conv_fc": 0.999998,
+                "after_maxpool": 0.999998,
+                "after_lstm_0": 0.999999,
+                "after_lstm_1": 0.999999,
+                "after_lstm_2": 0.999999,
+                "after_lstm_3": 0.999999,
+                "logits": 0.999999
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "ביבא לת",
+              "cosine": {
+                "input_image": 0.999999,
+                "after_convolve": 0.999999,
+                "after_conv_fc": 0.999998,
+                "after_maxpool": 0.999998,
+                "after_lstm_0": 0.999999,
+                "after_lstm_1": 0.999999,
+                "after_lstm_2": 0.999999,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "ביבא לת",
+              "cosine": {
+                "input_image": 0.999999,
+                "after_convolve": 0.999999,
+                "after_conv_fc": 0.999998,
+                "after_maxpool": 0.999998,
+                "after_lstm_0": 0.999999,
+                "after_lstm_1": 0.999999,
+                "after_lstm_2": 0.999999,
+                "after_lstm_3": 0.999999,
+                "logits": 0.999999
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "ביבא לת",
+              "cosine": {
+                "input_image": 0.999999,
+                "after_convolve": 0.999999,
+                "after_conv_fc": 0.999998,
+                "after_maxpool": 0.999998,
+                "after_lstm_0": 0.999999,
+                "after_lstm_1": 0.999999,
+                "after_lstm_2": 0.999999,
+                "after_lstm_3": 0.999999,
+                "logits": 0.999999
+              },
+              "parity": true
+            }
+          }
+        },
+        {
+          "truth": "שנת 2026",
+          "image_sha256": "bb88c53db45e6478a47ea64a1cd5e3b76626c76f3e9c98f730ca886f0003eb13",
+          "reference_sha256": "e9b95584591c86e5a647c40e69755099cad741d31c81658219f6c7a65c4ecc51",
+          "official": "שנת 2026",
+          "numpy": ".2026 תנש",
+          "native": {
+            "f32": {
+              "text": ".2026 תנש",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": ".2026 תנש",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 0.999999,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": ".2026 תנש",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": ".2026 תנש",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            }
+          }
+        }
+      ]
+    },
+    "fas": {
+      "source_sha256": "99e420969b5ddd2cb135b416316a7ed417c59c4faf9e0d28941348f6448114df",
+      "files": {
+        "f32": {
+          "bytes": 1781440,
+          "sha256": "cb1c782465ce79c4042dea549eb87abe87b1ce426e6faa9c2ffa676ebb742927"
+        },
+        "f16": {
+          "bytes": 987200,
+          "sha256": "997986ef1c6fc6d694711f6e9afe91b6cc0d56d81d97c5d6b95d9909cb3be62a"
+        },
+        "q8_0": {
+          "bytes": 1781536,
+          "sha256": "fea62c27b90148a256859e003e0726b157c4549443a35e5905feb7a837713713"
+        },
+        "q4_k": {
+          "bytes": 1781536,
+          "sha256": "799136bdfe056bd10580c0a89440cd2180ee25c5aeb789b9bd7a002b9b29d3b3"
+        }
+      },
+      "lines": [
+        {
+          "truth": "سلام دنیا",
+          "image_sha256": "1b5806443711860317821f613c44c9967dcdaa1cd876e02b4376b5a69abb738a",
+          "reference_sha256": "a1d46f15f07b618467a13a6443903f17b726fc53e9c475d9e41480b10f763836",
+          "official": "سلام دنیا",
+          "numpy": "ایند مالس",
+          "native": {
+            "f32": {
+              "text": "ایند مالس",
+              "cosine": {
+                "input_image": 0.999999,
+                "after_convolve": 0.999999,
+                "after_conv_fc": 0.999999,
+                "after_maxpool": 0.999998,
+                "after_lstm_0": 0.999998,
+                "after_lstm_1": 0.999998,
+                "after_lstm_2": 0.999999,
+                "after_lstm_3": 0.999999,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "ایند مالس",
+              "cosine": {
+                "input_image": 0.999999,
+                "after_convolve": 0.999999,
+                "after_conv_fc": 0.999998,
+                "after_maxpool": 0.999998,
+                "after_lstm_0": 0.999998,
+                "after_lstm_1": 0.999998,
+                "after_lstm_2": 0.999999,
+                "after_lstm_3": 0.999999,
+                "logits": 0.999999
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "ایند مالس",
+              "cosine": {
+                "input_image": 0.999999,
+                "after_convolve": 0.999999,
+                "after_conv_fc": 0.999999,
+                "after_maxpool": 0.999998,
+                "after_lstm_0": 0.999998,
+                "after_lstm_1": 0.999998,
+                "after_lstm_2": 0.999999,
+                "after_lstm_3": 0.999999,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "ایند مالس",
+              "cosine": {
+                "input_image": 0.999999,
+                "after_convolve": 0.999999,
+                "after_conv_fc": 0.999999,
+                "after_maxpool": 0.999998,
+                "after_lstm_0": 0.999998,
+                "after_lstm_1": 0.999998,
+                "after_lstm_2": 0.999999,
+                "after_lstm_3": 0.999999,
+                "logits": 1.0
+              },
+              "parity": true
+            }
+          }
+        },
+        {
+          "truth": "شماره ۱۲۳",
+          "image_sha256": "3b8252280c57b9ebc6213f96e0bacd121eca7fbd760860e272e4cb631dd355f9",
+          "reference_sha256": "9974f33b999923ae9eef21c9743722f405b53a937407465ffea1a08d2e4d10e4",
+          "official": "شماره ۱۲۳",
+          "numpy": "۱۲۳ هرامش",
+          "native": {
+            "f32": {
+              "text": "۱۲۳ هرامش",
+              "cosine": {
+                "input_image": 0.999996,
+                "after_convolve": 0.999996,
+                "after_conv_fc": 0.999989,
+                "after_maxpool": 0.999986,
+                "after_lstm_0": 0.999994,
+                "after_lstm_1": 0.999997,
+                "after_lstm_2": 0.999998,
+                "after_lstm_3": 0.999998,
+                "logits": 0.999998
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "۱۲۳ هرامش",
+              "cosine": {
+                "input_image": 0.999996,
+                "after_convolve": 0.999996,
+                "after_conv_fc": 0.999989,
+                "after_maxpool": 0.999985,
+                "after_lstm_0": 0.999994,
+                "after_lstm_1": 0.999997,
+                "after_lstm_2": 0.999998,
+                "after_lstm_3": 0.999998,
+                "logits": 0.999998
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "۱۲۳ هرامش",
+              "cosine": {
+                "input_image": 0.999996,
+                "after_convolve": 0.999996,
+                "after_conv_fc": 0.999989,
+                "after_maxpool": 0.999986,
+                "after_lstm_0": 0.999994,
+                "after_lstm_1": 0.999997,
+                "after_lstm_2": 0.999998,
+                "after_lstm_3": 0.999998,
+                "logits": 0.999998
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "۱۲۳ هرامش",
+              "cosine": {
+                "input_image": 0.999996,
+                "after_convolve": 0.999996,
+                "after_conv_fc": 0.999989,
+                "after_maxpool": 0.999986,
+                "after_lstm_0": 0.999994,
+                "after_lstm_1": 0.999997,
+                "after_lstm_2": 0.999998,
+                "after_lstm_3": 0.999998,
+                "logits": 0.999998
+              },
+              "parity": true
+            }
+          }
+        },
+        {
+          "truth": "شهر تهران",
+          "image_sha256": "f4ec97f3d8ed4826ce8fcf6cf4ba4f416c0e156ab158408c440ed651469846e6",
+          "reference_sha256": "7984db987db83ba7c2804f1916698c5658ae35d63ad818fe07612a02ca268fe2",
+          "official": "",
+          "numpy": "نارهت رهش",
+          "native": {
+            "f32": {
+              "text": "نارهت رهش",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 0.999999,
+                "after_maxpool": 0.999999,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "نارهت رهش",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 0.999999,
+                "after_maxpool": 0.999999,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 0.999999
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "نارهت رهش",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 0.999999,
+                "after_maxpool": 0.999999,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "نارهت رهش",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 0.999999,
+                "after_maxpool": 0.999999,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            }
+          }
+        },
+        {
+          "truth": "سال 2026",
+          "image_sha256": "fe370754a10a5c0c6612422e44457e8cb1d2335a89d3a5afd4c5f3d670a913fa",
+          "reference_sha256": "1fe7c41e5e350a0ccba8303bbbad39a1b24f545e93e953bddc95d79234d6a87e",
+          "official": "سال 2026",
+          "numpy": "2026 لاس",
+          "native": {
+            "f32": {
+              "text": "2026 لاس",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "f16": {
+              "text": "2026 لاس",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q8_0": {
+              "text": "2026 لاس",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            },
+            "q4_k": {
+              "text": "2026 لاس",
+              "cosine": {
+                "input_image": 1.0,
+                "after_convolve": 1.0,
+                "after_conv_fc": 1.0,
+                "after_maxpool": 1.0,
+                "after_lstm_0": 1.0,
+                "after_lstm_1": 1.0,
+                "after_lstm_2": 1.0,
+                "after_lstm_3": 1.0,
+                "logits": 1.0
+              },
+              "parity": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}
