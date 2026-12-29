@@ -1,0 +1,128 @@
+{
+  "source": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+  "partitions": {
+    "train": {
+      "sha256": "4e7fcff4ec873d755156a37acf862c403ae785c3ff2e8c22e8d252043030556a",
+      "verses": 18367,
+      "words": 230184,
+      "original_targets": 185194,
+      "new_tags": {
+        "PART": 15661,
+        "VERB": 7294,
+        "SCONJ": 3791,
+        "ADP": 9588,
+        "NOUN": 1252,
+        "CCONJ": 242,
+        "DET": 1
+      }
+    },
+    "dev": {
+      "sha256": "04f41f1638a3702106641df7426a756f92ba6c65fb1e222bece25db019d12d71",
+      "verses": 85,
+      "words": 1295,
+      "original_targets": 984,
+      "new_tags": {
+        "VERB": 40,
+        "NOUN": 8,
+        "ADP": 91,
+        "PART": 74,
+        "SCONJ": 42
+      }
+    },
+    "nehemiah": {
+      "sha256": "991f7f1717f5bfc7a1d02804b84c12c3a9f6068f98acf9e700440e364a0d0316",
+      "verses": 405,
+      "words": 5313,
+      "original_targets": 4335,
+      "new_tags": {
+        "NOUN": 89,
+        "SCONJ": 96,
+        "ADP": 240,
+        "VERB": 212,
+        "PART": 249
+      }
+    },
+    "esther": {
+      "sha256": "63d14a739bbb5263414671d72bd8c4f6f0296c792446add9788c59a888a4e52a",
+      "verses": 167,
+      "words": 3045,
+      "original_targets": 2420,
+      "new_tags": {
+        "VERB": 114,
+        "ADP": 100,
+        "SCONJ": 99,
+        "PART": 190,
+        "NOUN": 55
+      }
+    },
+    "song": {
+      "sha256": "a8fcc3e841425c4ee1a0efa211a769ea0b5c950b36398943a8c23031c6d404ce",
+      "verses": 117,
+      "words": 1251,
+      "original_targets": 1018,
+      "new_tags": {
+        "SCONJ": 4,
+        "ADP": 54,
+        "PART": 67,
+        "VERB": 66,
+        "CCONJ": 5,
+        "NOUN": 2
+      }
+    },
+    "amos": {
+      "sha256": "8def92809525f988a19a9d8011e405ef24db30b9160ced9848c382ce451a7790",
+      "verses": 146,
+      "words": 2042,
+      "original_targets": 1648,
+      "new_tags": {
+        "SCONJ": 18,
+        "VERB": 85,
+        "ADP": 68,
+        "PART": 135,
+        "NOUN": 6,
+        "CCONJ": 1
+      }
+    },
+    "jonah": {
+      "sha256": "c6e214443da4026e810d5da1f347c3d8a4b7390c5df077ca5717bac293a778ec",
+      "verses": 48,
+      "words": 688,
+      "original_targets": 553,
+      "new_tags": {
+        "ADP": 40,
+        "VERB": 14,
+        "PART": 40,
+        "SCONJ": 13,
+        "NOUN": 1
+      }
+    },
+    "judges": {
+      "sha256": "b6772554d30907fa891de47dbccdc5dff307d502f7c2713ea499575f1e8ff849",
+      "verses": 589,
+      "words": 9341,
+      "original_targets": 7370,
+      "new_tags": {
+        "PART": 713,
+        "ADP": 490,
+        "NOUN": 102,
+        "VERB": 230,
+        "SCONJ": 171,
+        "CCONJ": 4,
+        "DET": 1
+      }
+    },
+    "malachi": {
+      "sha256": "770db3a3b78478894e3eac0d0965e672182ad8bcb671d8b1fb54b2782940924c",
+      "verses": 53,
+      "words": 845,
+      "original_targets": 620,
+      "new_tags": {
+        "PART": 81,
+        "ADP": 34,
+        "SCONJ": 13,
+        "VERB": 58,
+        "CCONJ": 2
+      }
+    }
+  }
+}

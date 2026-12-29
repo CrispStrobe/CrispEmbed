@@ -46,5 +46,13 @@
     "sample": "וַיֹּאמֶר לִמְהוּמָן בִּזְּתָא חַרְבוֹנָא בִּגְתָא וַאֲבַגְתָא זֵתַר וְכַרְכַּס",
     "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/411f3f9bb15480503872024e84037224106a1ba0/hebrew-biblical-library-names/he_v3_biblical-library-names-q8_0.gguf",
     "sha256": "234ccea5b9310ad0e1586ceaf9eb9a051f216ef88385178b80c37ffab8e56baa"
+  },
+  "he-biblical-expanded": {
+    "name": "Biblical Hebrew (expanded POS)",
+    "language": "he",
+    "dir": "rtl",
+    "sample": "וְלֹא שָׁמַע אֶל דְּבַר יְהוָה",
+    "url": "https://huggingface.co/cstr/CrispNLP-GGUF/resolve/81ff1d3c7c0d7964764e12e9c94fc7b253d7240e/hebrew-biblical-expanded/he_v3_biblical-expanded-q8_0.gguf",
+    "sha256": "cb07da2893a377c8cb7c91dc1f3b4995e2bd1d71c5b706ced9eebc32e2ef4b67"
   }
 }
