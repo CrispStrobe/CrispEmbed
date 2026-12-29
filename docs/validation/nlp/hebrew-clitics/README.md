@@ -74,12 +74,34 @@ The original splitter used verse views in which every written word has aligned c
 python tools/nlp/hebrew_partial_split.py prepare he.partial.jsonl he.partial-source.json
 python tools/nlp/train_split.py he.partial.jsonl he.partial.pt --epochs 12 --affix --seed 291234
 python tools/nlp/hebrew_partial_split.py pack he_v3_biblical-clitics-q8_0.gguf \
-    he.partial.pt he.partial-candidate.gguf he.partial-pack.json
+    he.partial.pt he.partial-candidate.gguf partial-pack.json
 python tools/nlp/hebrew_clitic_eval.py he_v3_biblical-clitics-q8_0.gguf he.partial-baseline.json
 python tools/nlp/hebrew_clitic_eval.py he.partial-candidate.gguf he.partial-native.json
 ```
 
 The candidate export verifies that all POS and syntax tensors match the released checkpoint byte for byte. The full-panel report measures the effect of replacing the splitter.
+
+The fit used 405,776 learnable targets within the 460,308 training positions. Ruth selected epoch 11 with 2,188 exact decisions over 2,234 aligned positions, including the representative choice.
+
+| Five held-out books | Released boundary F1 | Partial boundary F1 | Released component POS F1 | Partial component POS F1 | Released word POS | Partial word POS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pointed | 96.60% | 97.36% | 93.63% | 94.28% | 94.77% | 94.75% |
+| Bare | 94.44% | 95.63% | 90.34% | 91.29% | 92.27% | 92.21% |
+
+Across 12,037 held-out targets per spelling, the word POS comparison corrects 35 and breaks 38 pointed decisions. It corrects 84 and breaks 91 bare decisions. The paired 95% sentence-bootstrap intervals span zero for both comparisons. On screened Judges and Malachi, the new splitter improves word POS from 96.34% to 96.47% pointed and from 94.21% to 94.54% bare. [Projection, export, native offsets and paired results](partial-validation.json)
+
+The matched POS-head refit uses 11,435 verse views where the split or representative changes. Both arms freeze the character and sentence encoders and train on the same verses with 2,400 modern replay views. The refitted partial splitter reaches 94.66% pointed and 92.06% bare word POS on the five books. The refitted original splitter reaches 94.63% and 91.98%, respectively. A separate name-dictionary rule based on the predicted representative adds six correct pointed decisions and loses one bare decision with the frozen partial tagger. Ruth selects its four-point margin. [Head fits and name-calibration grid](partial-validation.json)
+
+The paired spelling fit continues the full tagger on 12,000 training verse pairs. In 8,306 pairs, the new splitter changes at least one spelling. The teacher arm adds a loss on 150,107 bare word positions where the frozen pointed teacher agrees with the training label. The matched control uses the same verses, partial splitter, starting checkpoint, component labels and modern replay with the hard-label loss. Ruth selects epoch 1 for the control and epoch 2 for the teacher.
+
+| Five held-out books | Pointed word POS | Bare word POS | Pointed component POS F1 | Bare component POS F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Matched control | 94.78% | 92.25% | 94.27% | 91.38% |
+| Pointed teacher | 94.72% | 92.19% | 94.24% | 91.32% |
+
+Both Q8 exports match the F32 reference on the 45-word precision panel and pass the cantillation span check. The paired spelling fit falls short of 95% held-out word POS. [Fit, modern controls and native receipts](partial-validation.json)
+
+To reproduce the paired fit, place the released GGUF at `released.gguf`, the released clitic POS training checkpoint at `final.pt`, and the original splitter checkpoint at `he.clitics-split.pt`. Run the partial projection and splitter experiment above first. Then run `python tools/nlp/hebrew_paired_spelling_fit.py` on a CUDA worker. The two output directories contain POS checkpoints for export with `he.partial.pt`.
 
 Re-run the training-form prior after preparing the source projection. Use the published GGUF as input.
 
