@@ -147,11 +147,22 @@ def main():
     parser.add_argument("metadata", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("annotation_pages", type=Path, nargs="+")
-    parser.add_argument(
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument(
         "--reservation",
-        action="store_true",
+        dest="selection",
+        action="store_const",
+        const="reservation_sources",
         help="Project the separate evaluation sources.",
     )
+    selection.add_argument(
+        "--reranker-audit",
+        dest="selection",
+        action="store_const",
+        const="reranker_audit_sources",
+        help="Project the held-out sources for the POS reranker.",
+    )
+    parser.set_defaults(selection="selected_sources")
     args = parser.parse_args()
     report_path = args.output.with_suffix(".json")
     if args.output.suffix != ".jsonl":
@@ -163,10 +174,14 @@ def main():
     total = source["annotations"]["expected_rows"]
     snapshot = {}
     records = read_pages(args.annotation_pages, total, snapshot)
-    selected = set(
-        source["reservation_sources" if args.reservation else "selected_sources"]
-    )
-    if args.reservation and selected.intersection(source["selected_sources"]):
+    selected = set(source[args.selection])
+    blocked = {
+        "reservation_sources": source["selected_sources"],
+        "reranker_audit_sources": (
+            source["selected_sources"] + source["reservation_sources"]
+        ),
+    }
+    if selected.intersection(blocked.get(args.selection, ())):
         raise ValueError("the evaluation sources overlap the original source selection")
     stats, documents, ids, projected = Counter(), set(), set(), []
     for (doc, number), tokens in sentences(records, total):
@@ -205,7 +220,7 @@ def main():
         statistics=dict(stats),
         output_sha256=hashlib.sha256(data).hexdigest(),
     )
-    if args.reservation:
+    if args.selection != "selected_sources":
         receipt["reserved_sources"] = sorted(selected)
     write_atomic(args.output, data)
     write_atomic(
