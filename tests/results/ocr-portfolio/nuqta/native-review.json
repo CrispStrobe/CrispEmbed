@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-29",
+  "worker": "Colab Linux CPU",
+  "ggml": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "shared_source": "27150b7c8a2a512cfd663246f27dfbe3b589f586",
+  "cli_source": "434e6fd3b201fb16f1c0610f7231e976e525464d",
+  "compiler": "GCC 13.3.0",
+  "python": "3.13.18",
+  "threads": 4,
+  "build_jobs": 2,
+  "cmake": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_CXX_FLAGS_RELEASE=-O2 -DNDEBUG",
+    "-DCRISPEMBED_NATIVE=OFF",
+    "-DGGML_NATIVE=OFF",
+    "-DGGML_CUDA=OFF",
+    "-DGGML_VULKAN=OFF",
+    "-DCRISPEMBED_ARABIC_NLP=OFF"
+  ],
+  "input": "tests/regression/images/cc0/arabic_printed_line.png",
+  "input_sha256": "8ff2bc281693c5fda35298e962be2c525cd564aff206e546c15585f7f4da0789",
+  "library_sha256": "c778e1a0fd33baeb1db4c1ccdb6ce06c3658dedda493623b78a35555e591746a",
+  "source_sha256": {
+    "src/nuqta_ocr_native.cpp": "639fdb77d3a4cb1ad50934ee4b4e9d3565b360c0ebc7e8633467d5ea1514256b",
+    "src/nuqta_ocr_native.h": "c7648f3f0b6004e466c911b72fb0b556212a651104427eca75efeb3b214d0814",
+    "src/crispembed.cpp": "62acdffd449105343a84aee979432855d6fe258ccc3c7e919ff8601a2a6439fd",
+    "src/crispembed.h": "2d34dc82ce4d830251fbea9ed015374dc3a24451801f154724ff3cc0a92f675d",
+    "src/ocr_orchestrator.cpp": "3a74de699efb30e6eadf3ddbdb57542220bf3bb186ffb52a3215174288f60f3c",
+    "examples/cli/main.cpp": "895d95bb9b842040fa3ac3ebceead531d70f7018741cb4fe6d12ac9bac7f2707",
+    "examples/cli/model_mgr.cpp": "e3eb9b14e0de226debd9846be795417095622bc6e0b3ac68cfdc53066546d871",
+    "examples/cli/model_hashes.h": "20710e3ea90f6a75027557e94c20e780f5730c36c25ae34779791a1f5fb60d02",
+    "tests/test_nuqta_ocr_native.py": "508588bb27e37d3e7c0d77a96871c4379b8f2b30754d43ff50ebe92ecf2b5683",
+    "python/crispembed/_binding.py": "07de9ebdb6760d15ed3c3116befc548def64a4c565784bf600af33cb53630e95",
+    "CMakeLists.txt": "fddf7d70253bf2ad054e09af92a7edeb9b1b08fec275a02d883bac0de478db41"
+  },
+  "cli_registry_sha256": {
+    "examples/cli/model_mgr.cpp": "ecb93f89ca0c7342e07ec49c2dc5dc1fc718cd60c4fab1b2da4d4502c1813c13",
+    "examples/cli/model_hashes.h": "693883062475d0dfca77f517b700a4afa91d0cee9e9ea3ac1ce82fe37f808cc9"
+  },
+  "publication": "experimental-downloads.json",
+  "test": "tests/test_nuqta_ocr_native.py",
+  "gates": [
+    "CRISPEMBED_QWEN35_OCR",
+    "CRISPEMBED_QWEN35_QUANT",
+    "CRISPEMBED_LIGHTON4B_QUANT",
+    "CRISPEMBED_QWEN35_GDN_GROUPED_HEADS",
+    "CRISPEMBED_QWEN35_WEIGHT_CACHE"
+  ],
+  "unified": {
+    "08b": {
+      "model": "nuqta-08b-q4_k-mixed.gguf",
+      "text": "أبجدية عربية",
+      "scores": [
+        0.9982468485832214,
+        0.545727550983429,
+        0.9638198018074036,
+        0.9999961853027344,
+        0.99825119972229,
+        0.9996771812438965
+      ],
+      "mean": 0.9176198244094849,
+      "selected_stage": 2,
+      "accepted": true,
+      "weight_cache_bytes": 0
+    },
+    "4b": {
+      "model": "nuqta-4b-q4_k-position-f16.gguf",
+      "text": "أبجدية عربية",
+      "scores": [
+        0.9986479878425598,
+        0.966218113899231,
+        0.9679136872291565,
+        0.999986469745636,
+        0.9996458888053894,
+        0.999896764755249
+      ],
+      "mean": 0.9887181520462036,
+      "selected_stage": 2,
+      "accepted": true,
+      "weight_cache_bytes": 268435456
+    }
+  },
+  "cli_08b": {
+    "text": "أبجدية عربية",
+    "cap_257": "error: OCR recognition failed: Nuqta generation limit must be at most 256 tokens",
+    "cap_1": "error: OCR recognition failed: Nuqta reached the generation limit before EOS"
+  }
+}

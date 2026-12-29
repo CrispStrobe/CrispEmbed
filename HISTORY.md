@@ -26,7 +26,7 @@ The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) co
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
 
-## Unified Nuqta stage and confidence checks — 28 December 2026
+## Unified Nuqta stage and confidence checks — 29 December 2026
 
 The [native regression](tests/test_nuqta_ocr_native.py) checks for six
 probabilities through EOS on the printed Arabic line, including recovery
@@ -35,7 +35,9 @@ Nuqta read returned zero confidence through the model API and the
 orchestrator substituted 1.0. The unified stage now checks its model
 path and resets previous overrides when returning to defaults. The
 [registry test](tests/test_nuqta_ocr_registry.py) compares both files for
-each alias against the publication record.
+each alias against the publication record. [Both primary models](tests/results/ocr-portfolio/nuqta/native-review.json)
+passed the shared-library replay. The 0.8B CLI reported distinct errors
+for a cap above 256 and a decode truncated before EOS.
 
 ## Experimental native Nuqta packages and aliases — 28 December 2026
 

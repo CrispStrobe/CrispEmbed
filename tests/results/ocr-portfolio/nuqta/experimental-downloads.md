@@ -36,9 +36,8 @@ resized raster to 1,024 patches of 16 × 16 pixels. For example, 416 × 608
 fits the measured path. A 512 × 512 square fails the first shape check
 even though it fits the patch count.
 
-The fixed source
-prompt and greedy decoder return a single transcript. There is a
-256-token cap. Review the text and line boundaries against the
+The fixed source prompt and greedy decoder return a single transcript
+with a 256-token cap. Review the text and line boundaries against the
 image, especially fields with numbers or diacritics. All variants
 remain experimental. The [bounded page replay](4b/delivery-page/README.md)
 and [crop replays](4b/full-decoder.md) describe their measured scope.
@@ -77,3 +76,22 @@ model cache. All four aliases downloaded the pinned files and produced
 the printed reference. The two primary aliases repeated the result
 offline. The CLI rejected a disabled runtime gate, a missing tokenizer,
 and the other size's tokenizer. The receipt includes all nine results.
+
+### Shared library and CLI follow-up, 29 December 2026
+
+The [CPU regression record](native-review.json) covers the two primary
+aliases on the printed crop. The Python binding used the shared library
+at `27150b7c8`. Both models returned the reference text and six token
+probabilities through EOS. The 0.8B mean was 0.917620 with a zero-byte
+cache budget. The 4B mean was 0.988718 with a 256 MiB budget. These
+values describe one decoded sequence and cannot establish comparative
+accuracy or confidence calibration.
+
+Both profiles cleared scores after an invalid grayscale read, refused
+a custom stage prompt and recovered from an initial one-token limit
+on the second stage. The stage scores matched the direct scores within
+0.000001. Switching to a missing model at the same cap reported a load
+failure. The CLI at `434e6fd3b` included the subsequent Hebrew library
+registry entry. On 0.8B it returned the reference text and failed with
+distinct messages for a 257-token request and truncation at one token.
+The two alternate recipes retain their earlier CLI checks.
