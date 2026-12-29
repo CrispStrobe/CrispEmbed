@@ -63,11 +63,27 @@ Both arms select an epoch by macro F1 on government development labels with at l
 
 A fresh evaluation uses the Agricultural Extension Service, agricultural investment and financing, and plant protection and inspection. These source groups and their documents are outside all original government folds. The screen removes exact and shared four-word sequences against every original government document, the earlier Hebrew controls and the annotated PostRab text. The earlier government test is a comparison panel because it helped motivate this fit. [Source selections](sources.json)
 
+The fresh panel retains 393 passages from 224 documents and has 12,603 scored words. Native Q8 results use the same reference positions for every fit.
+
+| Model | Correct tags | POS accuracy | Macro F1 |
+| --- | ---: | ---: | ---: |
+| Published Hebrew | 9,540 | 75.70% | 62.19% |
+| Earlier government fit | 9,974 | 79.14% | 65.07% |
+| Matched unweighted fit | 9,974 | 79.14% | 65.07% |
+| Class-weighted fit | 9,832 | 78.01% | 65.16% |
+
+The earlier government gain transfers to these source groups with +3.44 percentage points over the published model and a paired 95% sentence-bootstrap interval of +2.97 to +3.91. Class weighting adds 61 correct adjectives and loses one verb and 243 nouns relative to the matched fit. It gains 0.09 points of macro F1 and loses 1.13 points of word accuracy, with a paired interval of −1.47 to −0.76 for the accuracy change. Knesset ties the unweighted fit. The published general checkpoint stays in use.
+
+Both Q8 exports match all 45 reference decisions in `crispembed-diff`. Across both fits and five panels, Q8 agrees with F32 on 57,740 of 57,864 scored positions. The 43 tensors outside the POS projection have identical types, shapes and bytes. [Source coverage, both fits, per-class results and precision comparisons](balance-validation.json)
+
+On the fresh panel, the unweighted model ranks the reference POS among its first two candidates on 11,675 of 12,603 words (92.64%) and among its first three on 12,127 (96.22%). These counts bound the accuracy of a reranker restricted to those candidates. Inference still picks the first tag, which scores 79.14%.
+
 ```sh
 python tools/nlp/hebrew_government_source.py --reservation \
   metadata.json he.government-fresh.jsonl annotations-*.json
 python tools/nlp/hebrew_government_balance.py --device cuda
 bash tools/nlp/eval_hebrew_government_balance.sh
+python tools/nlp/hebrew_government_rank_audit.py
 ```
 
 Use the full original snapshot, prior historical specialist inputs and the same hosted build targets. Keep the earlier government Q8 artifact at `government-head-government/he-q8.gguf` with the digest in [its evaluation report](validation.json).
