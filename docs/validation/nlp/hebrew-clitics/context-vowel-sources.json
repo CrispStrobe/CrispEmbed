@@ -1,0 +1,78 @@
+{
+  "catalog": "https://github.com/CrispStrobe/CrispFolio/blob/5cb9f856e11623a3f2a4d2b9ac666b4fa50a0661/tool/sefaria_vocalized_works.json",
+  "mirror": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d11db1a9ffda71abe68f26daa5afb88e03022364",
+  "training": [
+    {
+      "work_id": "duties-of-the-heart",
+      "author": "Bahya ibn Paquda",
+      "title": "Duties of the Heart",
+      "edition_title": "Sefaria Vocalized Edition",
+      "expected_json_licence": "CC0",
+      "licence": "CC0-1.0",
+      "sha256": "e480f23ccf872487fccc507b694049ee8c91fb7045974752f3b871aad55028bf",
+      "bytes": 1457325,
+      "credit": "Bahya ibn Paquda, Duties of the Heart, Sefaria Vocalized Edition, Hebrew translation by Judah ibn Tibbon, via Sefaria, CC0, https://www.sefaria.org",
+      "file": "authors/bahya-ibn-paquda/works/duties-of-the-heart/sefaria-vocalized/he-json.json"
+    },
+    {
+      "work_id": "mesillat-yesharim",
+      "author": "Moshe Chaim Luzzatto",
+      "title": "Mesillat Yesharim",
+      "edition_title": "Sefaria Vocalized Edition",
+      "expected_json_licence": "CC0",
+      "licence": "CC0-1.0",
+      "sha256": "259ed87bef7fc0b2b5b871f765e2867c0d64ca1c254dca045a85be9f8ade79db",
+      "bytes": 518350,
+      "credit": "Moshe Chaim Luzzatto, Mesillat Yesharim, Sefaria Vocalized Edition, via Sefaria, CC0, https://www.sefaria.org",
+      "file": "authors/moshe-chaim-luzzatto/works/mesillat-yesharim/sefaria-vocalized/he-json.json"
+    },
+    {
+      "work_id": "pirkei-derabbi-eliezer",
+      "author": "Midrash",
+      "title": "Pirkei DeRabbi Eliezer",
+      "edition_title": "Pirke DeRabbi Eliezer, Sefaria Vocalized Edition",
+      "expected_json_licence": "Public Domain",
+      "licence": "LicenseRef-Public-Domain",
+      "sha256": "18d7a02f99a25fb43ba73a660352099b633b9fb75d7a0c27555c71fbbb7b8dd3",
+      "bytes": 702887,
+      "credit": "Midrash, Pirkei DeRabbi Eliezer, Pirke DeRabbi Eliezer, Sefaria Vocalized Edition, via Sefaria, Public Domain, https://www.sefaria.org",
+      "file": "authors/midrash/works/pirkei-derabbi-eliezer/sefaria-vocalized/he-json.json"
+    },
+    {
+      "work_id": "sifrei-devarim",
+      "author": "Midrash",
+      "title": "Sifrei Devarim",
+      "edition_title": "Sefaria Vocalized Edition",
+      "expected_json_licence": "CC0",
+      "licence": "CC0-1.0",
+      "sha256": "0a4302dc9f9c8ce328417b5c5090aec666969bb0e90b3f925026a46120db1f52",
+      "bytes": 1285253,
+      "credit": "Midrash, Sifrei Devarim, Sefaria Vocalized Edition, Based on the Sifre by Louis Finkelstein, punctuation by Dan Beeri (2026), via Sefaria, CC0, https://www.sefaria.org",
+      "file": "authors/midrash/works/sifrei-devarim/sefaria-vocalized/he-json.json"
+    },
+    {
+      "work_id": "bnei-machshava-tova",
+      "author": "Kalonymus Kalman Shapira",
+      "title": "Bnei Machshava Tova",
+      "edition_title": "Sefaria Vocalized Edition",
+      "expected_json_licence": "CC0",
+      "licence": "CC0-1.0",
+      "sha256": "75cd54638222d9254bdbd8bc69c910fbfceb1d587e82ce0043d8b4a95a6a9be0",
+      "bytes": 231542,
+      "credit": "Kalonymus Kalman Shapira, Bnei Machshava Tova, Sefaria Vocalized Edition, via Sefaria, CC0, https://www.sefaria.org",
+      "file": "authors/kalonymus-kalman-shapira/works/bnei-machshava-tova/sefaria-vocalized/he-json.json"
+    },
+    {
+      "work_id": "or-hachaim-on-leviticus",
+      "author": "Hayyim ibn Attar",
+      "title": "Or HaChaim on Leviticus",
+      "edition_title": "Sefaria Vocalized Edition",
+      "expected_json_licence": "CC0",
+      "licence": "CC0-1.0",
+      "sha256": "9eb26ea26e84e618c34a7b94ce99f10ce0be021d93b61b2383e2afc996982576",
+      "bytes": 1409620,
+      "credit": "Hayyim ibn Attar, Or HaChaim on Leviticus, Sefaria Vocalized Edition, via Sefaria, CC0, https://www.sefaria.org",
+      "file": "authors/hayyim-ibn-attar/works/or-hachaim-on-leviticus/sefaria-vocalized/he-json.json"
+    }
+  ]
+}

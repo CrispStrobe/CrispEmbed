@@ -321,3 +321,28 @@ Run the transfer measurements using the original runtime at `3c9790bcd0fbec3cc9b
 python tools/nlp/hebrew_pointed_defaults.py /path/to/original/eval-crisp-ar \
   build/eval-crisp-ar build/crisp-ar he.pointed-defaults.json
 ```
+
+## Contextual vowel supervision in historical Hebrew
+
+The vowel trial uses six pinned pointed editions from CrispFolio, including Judah ibn Tibbon’s translation of *Duties of the Heart*, *Mesillat Yesharim*, *Sifrei Devarim* and *Pirkei DeRabbi Eliezer*. Five editions are CC0 and one is in the public domain. The extractor verifies the original bytes, edition and rights labels, then removes editorial markup and keeps passages with at least 75% marked words. It screens exact normalized passages and shared four-word sequences against the earlier Biblical and modern panels, the full original PostRab corpus and the full *Sha’arei Teshuvah* edition. [Edition pins and credits](context-vowel-sources.json)
+
+The matched control continues the published general Hebrew weights on the existing annotated POS stream. The vowel arm also learns to recover vowel points from the same bare spelling and its sentence context. It supervises spellings that occur with at least two distinct vowel patterns. The shuffled arm reassigns the patterns among occurrences of the same bare spelling, preserving the spellings and overall label counts. The auxiliary head is used during training. All three arms export the same GGUF architecture and use the standard Hebrew splitter.
+
+The fit selects checkpoints on Sefer HaChinuch and allows up to half a percentage point of loss on Knesset development. The PostRab miscellaneous passages, Rashi and Maharil, and the frozen *Sha’arei Teshuvah* audit are reserved for transfer evaluation.
+
+### Reproduce the contextual vowel trial
+
+Use the historical specialist inputs, the pinned Hebrew F32 training weights and splitter, and the pinned modern treebank splits. Build `eval-crisp-ar`, `crispembed-quantize` and `crispembed-diff-arabic` from `tools/arabic_nlp`.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_clitic_source.py
+python tools/nlp/hebrew_historical_source.py
+python tools/nlp/hebrew_specialist_source.py
+python tools/nlp/hebrew_historical_transfer.py
+python tools/nlp/hebrew_context_vowel_source.py
+python tools/nlp/hebrew_context_vowel_fit.py
+bash tools/nlp/eval_hebrew_context_vowels.sh
+```
+
+Pass `--device cpu` to fit on a CPU worker. The export keeps the learned splitter parameters and three syntax matrices in F32 and quantizes the other eligible tensors to Q8.
