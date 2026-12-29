@@ -1,0 +1,5424 @@
+{
+  "source": {
+    "source": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+    "partitions": {
+      "train": {
+        "sha256": "4e7fcff4ec873d755156a37acf862c403ae785c3ff2e8c22e8d252043030556a",
+        "verses": 18367,
+        "words": 230184,
+        "original_targets": 185194,
+        "new_tags": {
+          "PART": 15661,
+          "VERB": 7294,
+          "SCONJ": 3791,
+          "ADP": 9588,
+          "NOUN": 1252,
+          "CCONJ": 242,
+          "DET": 1
+        }
+      },
+      "dev": {
+        "sha256": "04f41f1638a3702106641df7426a756f92ba6c65fb1e222bece25db019d12d71",
+        "verses": 85,
+        "words": 1295,
+        "original_targets": 984,
+        "new_tags": {
+          "VERB": 40,
+          "NOUN": 8,
+          "ADP": 91,
+          "PART": 74,
+          "SCONJ": 42
+        }
+      },
+      "nehemiah": {
+        "sha256": "991f7f1717f5bfc7a1d02804b84c12c3a9f6068f98acf9e700440e364a0d0316",
+        "verses": 405,
+        "words": 5313,
+        "original_targets": 4335,
+        "new_tags": {
+          "NOUN": 89,
+          "SCONJ": 96,
+          "ADP": 240,
+          "VERB": 212,
+          "PART": 249
+        }
+      },
+      "esther": {
+        "sha256": "63d14a739bbb5263414671d72bd8c4f6f0296c792446add9788c59a888a4e52a",
+        "verses": 167,
+        "words": 3045,
+        "original_targets": 2420,
+        "new_tags": {
+          "VERB": 114,
+          "ADP": 100,
+          "SCONJ": 99,
+          "PART": 190,
+          "NOUN": 55
+        }
+      },
+      "song": {
+        "sha256": "a8fcc3e841425c4ee1a0efa211a769ea0b5c950b36398943a8c23031c6d404ce",
+        "verses": 117,
+        "words": 1251,
+        "original_targets": 1018,
+        "new_tags": {
+          "SCONJ": 4,
+          "ADP": 54,
+          "PART": 67,
+          "VERB": 66,
+          "CCONJ": 5,
+          "NOUN": 2
+        }
+      },
+      "amos": {
+        "sha256": "8def92809525f988a19a9d8011e405ef24db30b9160ced9848c382ce451a7790",
+        "verses": 146,
+        "words": 2042,
+        "original_targets": 1648,
+        "new_tags": {
+          "SCONJ": 18,
+          "VERB": 85,
+          "ADP": 68,
+          "PART": 135,
+          "NOUN": 6,
+          "CCONJ": 1
+        }
+      },
+      "jonah": {
+        "sha256": "c6e214443da4026e810d5da1f347c3d8a4b7390c5df077ca5717bac293a778ec",
+        "verses": 48,
+        "words": 688,
+        "original_targets": 553,
+        "new_tags": {
+          "ADP": 40,
+          "VERB": 14,
+          "PART": 40,
+          "SCONJ": 13,
+          "NOUN": 1
+        }
+      },
+      "judges": {
+        "sha256": "b6772554d30907fa891de47dbccdc5dff307d502f7c2713ea499575f1e8ff849",
+        "verses": 589,
+        "words": 9341,
+        "original_targets": 7370,
+        "new_tags": {
+          "PART": 713,
+          "ADP": 490,
+          "NOUN": 102,
+          "VERB": 230,
+          "SCONJ": 171,
+          "CCONJ": 4,
+          "DET": 1
+        }
+      },
+      "malachi": {
+        "sha256": "770db3a3b78478894e3eac0d0965e672182ad8bcb671d8b1fb54b2782940924c",
+        "verses": 53,
+        "words": 845,
+        "original_targets": 620,
+        "new_tags": {
+          "PART": 81,
+          "ADP": 34,
+          "SCONJ": 13,
+          "VERB": 58,
+          "CCONJ": 2
+        }
+      }
+    }
+  },
+  "training": {
+    "original": {
+      "arm": "original",
+      "parent": "6f9487fd1016bd6200d93e7e9914bcbf1180fa481c4cc3f532155cd34e3ac261",
+      "seed": 291232,
+      "epochs": 6,
+      "partitions": {
+        "train": {
+          "sha256": "4e7fcff4ec873d755156a37acf862c403ae785c3ff2e8c22e8d252043030556a",
+          "verses": 18367,
+          "words": 230184,
+          "original_targets": 185194,
+          "new_tags": {
+            "PART": 15661,
+            "VERB": 7294,
+            "SCONJ": 3791,
+            "ADP": 9588,
+            "NOUN": 1252,
+            "CCONJ": 242,
+            "DET": 1
+          }
+        },
+        "dev": {
+          "sha256": "04f41f1638a3702106641df7426a756f92ba6c65fb1e222bece25db019d12d71",
+          "verses": 85,
+          "words": 1295,
+          "original_targets": 984,
+          "new_tags": {
+            "VERB": 40,
+            "NOUN": 8,
+            "ADP": 91,
+            "PART": 74,
+            "SCONJ": 42
+          }
+        },
+        "nehemiah": {
+          "sha256": "991f7f1717f5bfc7a1d02804b84c12c3a9f6068f98acf9e700440e364a0d0316",
+          "verses": 405,
+          "words": 5313,
+          "original_targets": 4335,
+          "new_tags": {
+            "NOUN": 89,
+            "SCONJ": 96,
+            "ADP": 240,
+            "VERB": 212,
+            "PART": 249
+          }
+        },
+        "esther": {
+          "sha256": "63d14a739bbb5263414671d72bd8c4f6f0296c792446add9788c59a888a4e52a",
+          "verses": 167,
+          "words": 3045,
+          "original_targets": 2420,
+          "new_tags": {
+            "VERB": 114,
+            "ADP": 100,
+            "SCONJ": 99,
+            "PART": 190,
+            "NOUN": 55
+          }
+        },
+        "song": {
+          "sha256": "a8fcc3e841425c4ee1a0efa211a769ea0b5c950b36398943a8c23031c6d404ce",
+          "verses": 117,
+          "words": 1251,
+          "original_targets": 1018,
+          "new_tags": {
+            "SCONJ": 4,
+            "ADP": 54,
+            "PART": 67,
+            "VERB": 66,
+            "CCONJ": 5,
+            "NOUN": 2
+          }
+        },
+        "amos": {
+          "sha256": "8def92809525f988a19a9d8011e405ef24db30b9160ced9848c382ce451a7790",
+          "verses": 146,
+          "words": 2042,
+          "original_targets": 1648,
+          "new_tags": {
+            "SCONJ": 18,
+            "VERB": 85,
+            "ADP": 68,
+            "PART": 135,
+            "NOUN": 6,
+            "CCONJ": 1
+          }
+        },
+        "jonah": {
+          "sha256": "c6e214443da4026e810d5da1f347c3d8a4b7390c5df077ca5717bac293a778ec",
+          "verses": 48,
+          "words": 688,
+          "original_targets": 553,
+          "new_tags": {
+            "ADP": 40,
+            "VERB": 14,
+            "PART": 40,
+            "SCONJ": 13,
+            "NOUN": 1
+          }
+        },
+        "judges": {
+          "sha256": "b6772554d30907fa891de47dbccdc5dff307d502f7c2713ea499575f1e8ff849",
+          "verses": 589,
+          "words": 9341,
+          "original_targets": 7370,
+          "new_tags": {
+            "PART": 713,
+            "ADP": 490,
+            "NOUN": 102,
+            "VERB": 230,
+            "SCONJ": 171,
+            "CCONJ": 4,
+            "DET": 1
+          }
+        },
+        "malachi": {
+          "sha256": "770db3a3b78478894e3eac0d0965e672182ad8bcb671d8b1fb54b2782940924c",
+          "verses": 53,
+          "words": 845,
+          "original_targets": 620,
+          "new_tags": {
+            "PART": 81,
+            "ADP": 34,
+            "SCONJ": 13,
+            "VERB": 58,
+            "CCONJ": 2
+          }
+        }
+      },
+      "replay_sha256": "4fd0b4129722b873182db979cd1e339eb2852c2ae2e57f0498c6b024d564b33e",
+      "splitter_sha256": "a141e04b4ffead660bcf846c929bd6565aa60f23ac5f8c08afc54e20ec48b60d",
+      "torch": "2.14.1+cu130",
+      "added_classes": [
+        "PART"
+      ],
+      "history": [
+        {
+          "modern": {
+            "correct": 15765,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 881,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 897,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 896,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 914,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15777,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 888,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 911,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 902,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 914,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15786,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 887,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 912,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 898,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 918,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15766,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 880,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 902,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 902,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 918,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15797,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 888,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 913,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 903,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 923,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15805,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 885,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 906,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 906,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 921,
+            "total": 1239
+          }
+        }
+      ],
+      "batches": 574,
+      "selected_epoch": 5,
+      "weights": "7581f9268e62d82884d935dbc7b9fae3c8be01ad8eff8babe6c772c4e984173c",
+      "full_precision": {
+        "min_cos": 0.9999999999999956,
+        "max_abs": 5.727734375682303e-06,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "sha256": "b7211d2950da97892f3b4b7bf3762125dcc2ddb43b88ea6f9768eb9bfe6117bf"
+      },
+      "precision": {
+        "min_cos": 0.9999951901391425,
+        "max_abs": 0.17979809594726248,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "f16": [
+          "pos.l*",
+          "pos.chars.*"
+        ],
+        "bytes": 11671648,
+        "file": "original/he_v3_md-mixed.gguf",
+        "sha256": "90bd24fc256bf491b5da6fd54004987fae23cc0e95b8f5d9ad41bc47c4cc4539"
+      }
+    },
+    "expanded": {
+      "arm": "expanded",
+      "parent": "6f9487fd1016bd6200d93e7e9914bcbf1180fa481c4cc3f532155cd34e3ac261",
+      "seed": 291232,
+      "epochs": 6,
+      "partitions": {
+        "train": {
+          "sha256": "4e7fcff4ec873d755156a37acf862c403ae785c3ff2e8c22e8d252043030556a",
+          "verses": 18367,
+          "words": 230184,
+          "original_targets": 185194,
+          "new_tags": {
+            "PART": 15661,
+            "VERB": 7294,
+            "SCONJ": 3791,
+            "ADP": 9588,
+            "NOUN": 1252,
+            "CCONJ": 242,
+            "DET": 1
+          }
+        },
+        "dev": {
+          "sha256": "04f41f1638a3702106641df7426a756f92ba6c65fb1e222bece25db019d12d71",
+          "verses": 85,
+          "words": 1295,
+          "original_targets": 984,
+          "new_tags": {
+            "VERB": 40,
+            "NOUN": 8,
+            "ADP": 91,
+            "PART": 74,
+            "SCONJ": 42
+          }
+        },
+        "nehemiah": {
+          "sha256": "991f7f1717f5bfc7a1d02804b84c12c3a9f6068f98acf9e700440e364a0d0316",
+          "verses": 405,
+          "words": 5313,
+          "original_targets": 4335,
+          "new_tags": {
+            "NOUN": 89,
+            "SCONJ": 96,
+            "ADP": 240,
+            "VERB": 212,
+            "PART": 249
+          }
+        },
+        "esther": {
+          "sha256": "63d14a739bbb5263414671d72bd8c4f6f0296c792446add9788c59a888a4e52a",
+          "verses": 167,
+          "words": 3045,
+          "original_targets": 2420,
+          "new_tags": {
+            "VERB": 114,
+            "ADP": 100,
+            "SCONJ": 99,
+            "PART": 190,
+            "NOUN": 55
+          }
+        },
+        "song": {
+          "sha256": "a8fcc3e841425c4ee1a0efa211a769ea0b5c950b36398943a8c23031c6d404ce",
+          "verses": 117,
+          "words": 1251,
+          "original_targets": 1018,
+          "new_tags": {
+            "SCONJ": 4,
+            "ADP": 54,
+            "PART": 67,
+            "VERB": 66,
+            "CCONJ": 5,
+            "NOUN": 2
+          }
+        },
+        "amos": {
+          "sha256": "8def92809525f988a19a9d8011e405ef24db30b9160ced9848c382ce451a7790",
+          "verses": 146,
+          "words": 2042,
+          "original_targets": 1648,
+          "new_tags": {
+            "SCONJ": 18,
+            "VERB": 85,
+            "ADP": 68,
+            "PART": 135,
+            "NOUN": 6,
+            "CCONJ": 1
+          }
+        },
+        "jonah": {
+          "sha256": "c6e214443da4026e810d5da1f347c3d8a4b7390c5df077ca5717bac293a778ec",
+          "verses": 48,
+          "words": 688,
+          "original_targets": 553,
+          "new_tags": {
+            "ADP": 40,
+            "VERB": 14,
+            "PART": 40,
+            "SCONJ": 13,
+            "NOUN": 1
+          }
+        },
+        "judges": {
+          "sha256": "b6772554d30907fa891de47dbccdc5dff307d502f7c2713ea499575f1e8ff849",
+          "verses": 589,
+          "words": 9341,
+          "original_targets": 7370,
+          "new_tags": {
+            "PART": 713,
+            "ADP": 490,
+            "NOUN": 102,
+            "VERB": 230,
+            "SCONJ": 171,
+            "CCONJ": 4,
+            "DET": 1
+          }
+        },
+        "malachi": {
+          "sha256": "770db3a3b78478894e3eac0d0965e672182ad8bcb671d8b1fb54b2782940924c",
+          "verses": 53,
+          "words": 845,
+          "original_targets": 620,
+          "new_tags": {
+            "PART": 81,
+            "ADP": 34,
+            "SCONJ": 13,
+            "VERB": 58,
+            "CCONJ": 2
+          }
+        }
+      },
+      "replay_sha256": "4fd0b4129722b873182db979cd1e339eb2852c2ae2e57f0498c6b024d564b33e",
+      "splitter_sha256": "a141e04b4ffead660bcf846c929bd6565aa60f23ac5f8c08afc54e20ec48b60d",
+      "torch": "2.14.1+cu130",
+      "added_classes": [
+        "PART"
+      ],
+      "history": [
+        {
+          "modern": {
+            "correct": 15714,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 864,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 1079,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 890,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 1114,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15734,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 871,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 1085,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 891,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 1117,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15741,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 878,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 1103,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 890,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 1124,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15810,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 866,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 1092,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 895,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 1130,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15789,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 869,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 1093,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 898,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 1131,
+            "total": 1239
+          }
+        },
+        {
+          "modern": {
+            "correct": 15809,
+            "total": 18446
+          },
+          "original_bare": {
+            "correct": 869,
+            "total": 984
+          },
+          "expanded_bare": {
+            "correct": 1094,
+            "total": 1239
+          },
+          "original_pointed": {
+            "correct": 899,
+            "total": 984
+          },
+          "expanded_pointed": {
+            "correct": 1138,
+            "total": 1239
+          }
+        }
+      ],
+      "batches": 574,
+      "selected_epoch": 6,
+      "weights": "26fc6ddb43f3b85e1248db8b8b5c0af4ab1555725946bd5392595485f18d61bb",
+      "full_precision": {
+        "min_cos": 0.9999999999999947,
+        "max_abs": 7.668457030263198e-06,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "sha256": "699020d143c2334eddc0ce76994af9a29a5bc1be66f33ef3bd3b52a45ae7d5e6"
+      },
+      "precision": {
+        "min_cos": 0.9999950639482548,
+        "max_abs": 0.22225765488281368,
+        "exact_tokens": 45,
+        "total_tokens": 45,
+        "sentences": 10,
+        "file": "expanded/he-q8.gguf",
+        "sha256": "228cb11547487cfc2667f39e55f4c5f46740950151fa10ff98609210e25ed139",
+        "bytes": 10949728
+      }
+    }
+  },
+  "books": {
+    "dev-bare": {
+      "names": {
+        "original": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 882,
+          "candidate_correct": 882,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 85,
+          "tokens": 1239,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 902,
+          "candidate_correct": 902,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 79,
+          "tokens": 255,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 20,
+          "candidate_correct": 20,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            15,
+            40
+          ],
+          "NOUN": [
+            2,
+            8
+          ],
+          "ADP": [
+            2,
+            91
+          ],
+          "PART": [
+            0,
+            74
+          ],
+          "SCONJ": [
+            1,
+            42
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 1,
+          "broken": 6,
+          "baseline_correct": 882,
+          "candidate_correct": 877,
+          "delta_points": -0.508130081300813,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.049345498955091,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 85,
+          "tokens": 1239,
+          "fixed": 1,
+          "broken": 6,
+          "baseline_correct": 902,
+          "candidate_correct": 897,
+          "delta_points": -0.4035512510088781,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.8305647840531561,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 79,
+          "tokens": 255,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 20,
+          "candidate_correct": 20,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            15,
+            40
+          ],
+          "NOUN": [
+            2,
+            8
+          ],
+          "ADP": [
+            2,
+            91
+          ],
+          "PART": [
+            0,
+            74
+          ],
+          "SCONJ": [
+            1,
+            42
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 17,
+          "broken": 11,
+          "baseline_correct": 882,
+          "candidate_correct": 888,
+          "delta_points": 0.6097560975609756,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.4098571043861716,
+            1.597444089456869
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 85,
+          "tokens": 1239,
+          "fixed": 24,
+          "broken": 13,
+          "baseline_correct": 902,
+          "candidate_correct": 913,
+          "delta_points": 0.8878127522195319,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.07911549004279543,
+            1.8197932328669637
+          ]
+        },
+        "added": {
+          "scored_sentences": 79,
+          "tokens": 255,
+          "fixed": 7,
+          "broken": 2,
+          "baseline_correct": 20,
+          "candidate_correct": 25,
+          "delta_points": 1.9607843137254901,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.3623849571564582,
+            4.316606515452089
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            13,
+            40
+          ],
+          "NOUN": [
+            2,
+            8
+          ],
+          "ADP": [
+            2,
+            91
+          ],
+          "PART": [
+            0,
+            74
+          ],
+          "SCONJ": [
+            8,
+            42
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 10,
+          "broken": 23,
+          "baseline_correct": 882,
+          "candidate_correct": 869,
+          "delta_points": -1.3211382113821137,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.5157707727678655,
+            -0.1947230782452826
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 85,
+          "tokens": 1239,
+          "fixed": 216,
+          "broken": 24,
+          "baseline_correct": 902,
+          "candidate_correct": 1094,
+          "delta_points": 15.49636803874092,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            13.236481033091202,
+            17.744482764934528
+          ]
+        },
+        "added": {
+          "scored_sentences": 79,
+          "tokens": 255,
+          "fixed": 206,
+          "broken": 1,
+          "baseline_correct": 20,
+          "candidate_correct": 225,
+          "delta_points": 80.3921568627451,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            75.18783272048735,
+            85.37549407114625
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            27,
+            40
+          ],
+          "NOUN": [
+            2,
+            8
+          ],
+          "ADP": [
+            86,
+            91
+          ],
+          "PART": [
+            69,
+            74
+          ],
+          "SCONJ": [
+            41,
+            42
+          ]
+        }
+      }
+    },
+    "dev-pointed": {
+      "names": {
+        "original": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 908,
+          "candidate_correct": 908,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 85,
+          "tokens": 1239,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 927,
+          "candidate_correct": 927,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 79,
+          "tokens": 255,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 19,
+          "candidate_correct": 19,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            11,
+            40
+          ],
+          "NOUN": [
+            1,
+            8
+          ],
+          "ADP": [
+            7,
+            91
+          ],
+          "PART": [
+            0,
+            74
+          ],
+          "SCONJ": [
+            0,
+            42
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 1,
+          "broken": 9,
+          "baseline_correct": 908,
+          "candidate_correct": 900,
+          "delta_points": -0.8130081300813008,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.4344262295081966,
+            -0.21574391808949903
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 85,
+          "tokens": 1239,
+          "fixed": 1,
+          "broken": 9,
+          "baseline_correct": 927,
+          "candidate_correct": 919,
+          "delta_points": -0.645682001614205,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.1391375101708707,
+            -0.1710863986313088
+          ]
+        },
+        "added": {
+          "scored_sentences": 79,
+          "tokens": 255,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 19,
+          "candidate_correct": 19,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            11,
+            40
+          ],
+          "NOUN": [
+            1,
+            8
+          ],
+          "ADP": [
+            7,
+            91
+          ],
+          "PART": [
+            0,
+            74
+          ],
+          "SCONJ": [
+            0,
+            42
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 10,
+          "broken": 17,
+          "baseline_correct": 908,
+          "candidate_correct": 901,
+          "delta_points": -0.7113821138211383,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.7671977388418596,
+            0.3802553219252806
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 85,
+          "tokens": 1239,
+          "fixed": 13,
+          "broken": 19,
+          "baseline_correct": 927,
+          "candidate_correct": 921,
+          "delta_points": -0.48426150121065376,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.3126033968447293,
+            0.34784123617633667
+          ]
+        },
+        "added": {
+          "scored_sentences": 79,
+          "tokens": 255,
+          "fixed": 3,
+          "broken": 2,
+          "baseline_correct": 19,
+          "candidate_correct": 20,
+          "delta_points": 0.39215686274509803,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.2713216732780381,
+            2.127659574468085
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            11,
+            40
+          ],
+          "NOUN": [
+            2,
+            8
+          ],
+          "ADP": [
+            6,
+            91
+          ],
+          "PART": [
+            0,
+            74
+          ],
+          "SCONJ": [
+            1,
+            42
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 85,
+          "tokens": 984,
+          "fixed": 14,
+          "broken": 23,
+          "baseline_correct": 908,
+          "candidate_correct": 899,
+          "delta_points": -0.9146341463414634,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.057622792733488,
+            0.29674324999265494
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 85,
+          "tokens": 1239,
+          "fixed": 235,
+          "broken": 25,
+          "baseline_correct": 927,
+          "candidate_correct": 1137,
+          "delta_points": 16.949152542372882,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            14.528412755993351,
+            19.431319148263363
+          ]
+        },
+        "added": {
+          "scored_sentences": 79,
+          "tokens": 255,
+          "fixed": 221,
+          "broken": 2,
+          "baseline_correct": 19,
+          "candidate_correct": 238,
+          "delta_points": 85.88235294117646,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            81.06060606060606,
+            90.58823529411765
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            35,
+            40
+          ],
+          "NOUN": [
+            0,
+            8
+          ],
+          "ADP": [
+            89,
+            91
+          ],
+          "PART": [
+            72,
+            74
+          ],
+          "SCONJ": [
+            42,
+            42
+          ]
+        }
+      }
+    },
+    "nehemiah-bare": {
+      "names": {
+        "original": {
+          "scored_sentences": 405,
+          "tokens": 4335,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 4071,
+          "candidate_correct": 4071,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 405,
+          "tokens": 5221,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 4239,
+          "candidate_correct": 4239,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 272,
+          "tokens": 886,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 168,
+          "candidate_correct": 168,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "NOUN": [
+            62,
+            89
+          ],
+          "SCONJ": [
+            18,
+            96
+          ],
+          "ADP": [
+            4,
+            240
+          ],
+          "VERB": [
+            84,
+            212
+          ],
+          "PART": [
+            0,
+            249
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 405,
+          "tokens": 4335,
+          "fixed": 8,
+          "broken": 29,
+          "baseline_correct": 4071,
+          "candidate_correct": 4050,
+          "delta_points": -0.4844290657439446,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.8397627770492382,
+            -0.16192458940550544
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 405,
+          "tokens": 5221,
+          "fixed": 8,
+          "broken": 29,
+          "baseline_correct": 4239,
+          "candidate_correct": 4218,
+          "delta_points": -0.40222179659069146,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.6980559203736622,
+            -0.13466523774285277
+          ]
+        },
+        "added": {
+          "scored_sentences": 272,
+          "tokens": 886,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 168,
+          "candidate_correct": 168,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "NOUN": [
+            62,
+            89
+          ],
+          "SCONJ": [
+            18,
+            96
+          ],
+          "ADP": [
+            4,
+            240
+          ],
+          "VERB": [
+            84,
+            212
+          ],
+          "PART": [
+            0,
+            249
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 405,
+          "tokens": 4335,
+          "fixed": 45,
+          "broken": 70,
+          "baseline_correct": 4071,
+          "candidate_correct": 4046,
+          "delta_points": -0.5767012687427913,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.1743507980911223,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 405,
+          "tokens": 5221,
+          "fixed": 68,
+          "broken": 92,
+          "baseline_correct": 4239,
+          "candidate_correct": 4215,
+          "delta_points": -0.4596820532465045,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.0393337653207075,
+            0.0951203609005426
+          ]
+        },
+        "added": {
+          "scored_sentences": 272,
+          "tokens": 886,
+          "fixed": 23,
+          "broken": 22,
+          "baseline_correct": 168,
+          "candidate_correct": 169,
+          "delta_points": 0.11286681715575621,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.4444846125324433,
+            1.7006802721088434
+          ]
+        },
+        "added_by_tag": {
+          "NOUN": [
+            56,
+            89
+          ],
+          "SCONJ": [
+            36,
+            96
+          ],
+          "ADP": [
+            4,
+            240
+          ],
+          "VERB": [
+            73,
+            212
+          ],
+          "PART": [
+            0,
+            249
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 405,
+          "tokens": 4335,
+          "fixed": 49,
+          "broken": 99,
+          "baseline_correct": 4071,
+          "candidate_correct": 4021,
+          "delta_points": -1.1534025374855825,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.816465312049364,
+            -0.5145385099200065
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 405,
+          "tokens": 5221,
+          "fixed": 681,
+          "broken": 104,
+          "baseline_correct": 4239,
+          "candidate_correct": 4816,
+          "delta_points": 11.05152269680138,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            9.833794573045175,
+            12.263454821887079
+          ]
+        },
+        "added": {
+          "scored_sentences": 272,
+          "tokens": 886,
+          "fixed": 632,
+          "broken": 5,
+          "baseline_correct": 168,
+          "candidate_correct": 795,
+          "delta_points": 70.76749435665914,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            66.99558707218867,
+            74.42923744840402
+          ]
+        },
+        "added_by_tag": {
+          "NOUN": [
+            73,
+            89
+          ],
+          "SCONJ": [
+            96,
+            96
+          ],
+          "ADP": [
+            230,
+            240
+          ],
+          "VERB": [
+            152,
+            212
+          ],
+          "PART": [
+            244,
+            249
+          ]
+        }
+      }
+    },
+    "nehemiah-pointed": {
+      "names": {
+        "original": {
+          "scored_sentences": 405,
+          "tokens": 4335,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 4153,
+          "candidate_correct": 4153,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 405,
+          "tokens": 5221,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 4295,
+          "candidate_correct": 4295,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 272,
+          "tokens": 886,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 142,
+          "candidate_correct": 142,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "NOUN": [
+            45,
+            89
+          ],
+          "SCONJ": [
+            7,
+            96
+          ],
+          "ADP": [
+            43,
+            240
+          ],
+          "VERB": [
+            47,
+            212
+          ],
+          "PART": [
+            0,
+            249
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 405,
+          "tokens": 4335,
+          "fixed": 5,
+          "broken": 30,
+          "baseline_correct": 4153,
+          "candidate_correct": 4128,
+          "delta_points": -0.5767012687427913,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.928081149610274,
+            -0.25992131614359587
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 405,
+          "tokens": 5221,
+          "fixed": 7,
+          "broken": 30,
+          "baseline_correct": 4295,
+          "candidate_correct": 4272,
+          "delta_points": -0.44052863436123346,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.7393040375736489,
+            -0.1717549059019388
+          ]
+        },
+        "added": {
+          "scored_sentences": 272,
+          "tokens": 886,
+          "fixed": 2,
+          "broken": 0,
+          "baseline_correct": 142,
+          "candidate_correct": 144,
+          "delta_points": 0.22573363431151242,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.5701254275940707
+          ]
+        },
+        "added_by_tag": {
+          "NOUN": [
+            45,
+            89
+          ],
+          "SCONJ": [
+            7,
+            96
+          ],
+          "ADP": [
+            43,
+            240
+          ],
+          "VERB": [
+            49,
+            212
+          ],
+          "PART": [
+            0,
+            249
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 405,
+          "tokens": 4335,
+          "fixed": 48,
+          "broken": 71,
+          "baseline_correct": 4153,
+          "candidate_correct": 4130,
+          "delta_points": -0.5305651672433679,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.1236148423923973,
+            0.023776765650031995
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 405,
+          "tokens": 5221,
+          "fixed": 70,
+          "broken": 84,
+          "baseline_correct": 4295,
+          "candidate_correct": 4281,
+          "delta_points": -0.2681478643937943,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.8071263374144798,
+            0.24659627782004917
+          ]
+        },
+        "added": {
+          "scored_sentences": 272,
+          "tokens": 886,
+          "fixed": 22,
+          "broken": 13,
+          "baseline_correct": 142,
+          "candidate_correct": 151,
+          "delta_points": 1.0158013544018059,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.22601435194982586,
+            2.2327166855949945
+          ]
+        },
+        "added_by_tag": {
+          "NOUN": [
+            48,
+            89
+          ],
+          "SCONJ": [
+            20,
+            96
+          ],
+          "ADP": [
+            42,
+            240
+          ],
+          "VERB": [
+            41,
+            212
+          ],
+          "PART": [
+            0,
+            249
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 405,
+          "tokens": 4335,
+          "fixed": 47,
+          "broken": 108,
+          "baseline_correct": 4153,
+          "candidate_correct": 4092,
+          "delta_points": -1.4071510957324107,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.068080670970625,
+            -0.7857473491383983
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 405,
+          "tokens": 5221,
+          "fixed": 730,
+          "broken": 112,
+          "baseline_correct": 4295,
+          "candidate_correct": 4913,
+          "delta_points": 11.836812871097491,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            10.61023357666439,
+            13.065256909090783
+          ]
+        },
+        "added": {
+          "scored_sentences": 272,
+          "tokens": 886,
+          "fixed": 683,
+          "broken": 4,
+          "baseline_correct": 142,
+          "candidate_correct": 821,
+          "delta_points": 76.63656884875847,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            73.41345484384324,
+            79.74396192216442
+          ]
+        },
+        "added_by_tag": {
+          "NOUN": [
+            76,
+            89
+          ],
+          "SCONJ": [
+            96,
+            96
+          ],
+          "ADP": [
+            233,
+            240
+          ],
+          "VERB": [
+            171,
+            212
+          ],
+          "PART": [
+            245,
+            249
+          ]
+        }
+      }
+    },
+    "esther-bare": {
+      "names": {
+        "original": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2158,
+          "candidate_correct": 2158,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 167,
+          "tokens": 2978,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2239,
+          "candidate_correct": 2239,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 154,
+          "tokens": 558,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 81,
+          "candidate_correct": 81,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            50,
+            114
+          ],
+          "ADP": [
+            0,
+            100
+          ],
+          "SCONJ": [
+            10,
+            99
+          ],
+          "PART": [
+            0,
+            190
+          ],
+          "NOUN": [
+            21,
+            55
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 1,
+          "broken": 57,
+          "baseline_correct": 2158,
+          "candidate_correct": 2102,
+          "delta_points": -2.3140495867768593,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -3.050994915610758,
+            -1.6708412228615548
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 167,
+          "tokens": 2978,
+          "fixed": 1,
+          "broken": 57,
+          "baseline_correct": 2239,
+          "candidate_correct": 2183,
+          "delta_points": -1.880456682337139,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.4787983614775504,
+            -1.357308870706772
+          ]
+        },
+        "added": {
+          "scored_sentences": 154,
+          "tokens": 558,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 81,
+          "candidate_correct": 81,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            50,
+            114
+          ],
+          "ADP": [
+            0,
+            100
+          ],
+          "SCONJ": [
+            10,
+            99
+          ],
+          "PART": [
+            0,
+            190
+          ],
+          "NOUN": [
+            21,
+            55
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 23,
+          "broken": 82,
+          "baseline_correct": 2158,
+          "candidate_correct": 2099,
+          "delta_points": -2.43801652892562,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -3.3717105263157894,
+            -1.5537791597306603
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 167,
+          "tokens": 2978,
+          "fixed": 46,
+          "broken": 95,
+          "baseline_correct": 2239,
+          "candidate_correct": 2190,
+          "delta_points": -1.6453995970449966,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.5343269312779757,
+            -0.8023679324882732
+          ]
+        },
+        "added": {
+          "scored_sentences": 154,
+          "tokens": 558,
+          "fixed": 23,
+          "broken": 13,
+          "baseline_correct": 81,
+          "candidate_correct": 91,
+          "delta_points": 1.7921146953405018,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.3268919137903094,
+            3.8260869565217392
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            51,
+            114
+          ],
+          "ADP": [
+            0,
+            100
+          ],
+          "SCONJ": [
+            25,
+            99
+          ],
+          "PART": [
+            0,
+            190
+          ],
+          "NOUN": [
+            15,
+            55
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 27,
+          "broken": 96,
+          "baseline_correct": 2158,
+          "candidate_correct": 2089,
+          "delta_points": -2.8512396694214877,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -3.833215995401408,
+            -1.9272819206510068
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 167,
+          "tokens": 2978,
+          "fixed": 451,
+          "broken": 98,
+          "baseline_correct": 2239,
+          "candidate_correct": 2592,
+          "delta_points": 11.853593015446608,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            10.209682581846556,
+            13.47297493866439
+          ]
+        },
+        "added": {
+          "scored_sentences": 154,
+          "tokens": 558,
+          "fixed": 424,
+          "broken": 2,
+          "baseline_correct": 81,
+          "candidate_correct": 503,
+          "delta_points": 75.62724014336918,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            71.26209512931386,
+            79.63877424222252
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            76,
+            114
+          ],
+          "ADP": [
+            97,
+            100
+          ],
+          "SCONJ": [
+            99,
+            99
+          ],
+          "PART": [
+            187,
+            190
+          ],
+          "NOUN": [
+            44,
+            55
+          ]
+        }
+      }
+    },
+    "esther-pointed": {
+      "names": {
+        "original": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2213,
+          "candidate_correct": 2213,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 167,
+          "tokens": 2978,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 2301,
+          "candidate_correct": 2301,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 154,
+          "tokens": 558,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 88,
+          "candidate_correct": 88,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            38,
+            114
+          ],
+          "ADP": [
+            12,
+            100
+          ],
+          "SCONJ": [
+            4,
+            99
+          ],
+          "PART": [
+            0,
+            190
+          ],
+          "NOUN": [
+            34,
+            55
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 0,
+          "broken": 78,
+          "baseline_correct": 2213,
+          "candidate_correct": 2135,
+          "delta_points": -3.2231404958677685,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -3.9679355307837154,
+            -2.5226943551563363
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 167,
+          "tokens": 2978,
+          "fixed": 1,
+          "broken": 78,
+          "baseline_correct": 2301,
+          "candidate_correct": 2224,
+          "delta_points": -2.585627938213566,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -3.1925524845479973,
+            -2.0166130705011787
+          ]
+        },
+        "added": {
+          "scored_sentences": 154,
+          "tokens": 558,
+          "fixed": 1,
+          "broken": 0,
+          "baseline_correct": 88,
+          "candidate_correct": 89,
+          "delta_points": 0.17921146953405018,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.5802707930367504
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            39,
+            114
+          ],
+          "ADP": [
+            12,
+            100
+          ],
+          "SCONJ": [
+            4,
+            99
+          ],
+          "PART": [
+            0,
+            190
+          ],
+          "NOUN": [
+            34,
+            55
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 27,
+          "broken": 115,
+          "baseline_correct": 2213,
+          "candidate_correct": 2125,
+          "delta_points": -3.6363636363636362,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -4.631631057842626,
+            -2.6611000359488877
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 167,
+          "tokens": 2978,
+          "fixed": 42,
+          "broken": 119,
+          "baseline_correct": 2301,
+          "candidate_correct": 2224,
+          "delta_points": -2.585627938213566,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -3.411811560914149,
+            -1.7798258421569204
+          ]
+        },
+        "added": {
+          "scored_sentences": 154,
+          "tokens": 558,
+          "fixed": 15,
+          "broken": 4,
+          "baseline_correct": 88,
+          "candidate_correct": 99,
+          "delta_points": 1.971326164874552,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.49316282100178005,
+            3.6020583190394513
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            38,
+            114
+          ],
+          "ADP": [
+            12,
+            100
+          ],
+          "SCONJ": [
+            9,
+            99
+          ],
+          "PART": [
+            0,
+            190
+          ],
+          "NOUN": [
+            40,
+            55
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 167,
+          "tokens": 2420,
+          "fixed": 32,
+          "broken": 121,
+          "baseline_correct": 2213,
+          "candidate_correct": 2124,
+          "delta_points": -3.677685950413223,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -4.765922449455746,
+            -2.6347755502426686
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 167,
+          "tokens": 2978,
+          "fixed": 475,
+          "broken": 122,
+          "baseline_correct": 2301,
+          "candidate_correct": 2654,
+          "delta_points": 11.853593015446608,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            10.14295320437882,
+            13.597405292676507
+          ]
+        },
+        "added": {
+          "scored_sentences": 154,
+          "tokens": 558,
+          "fixed": 443,
+          "broken": 1,
+          "baseline_correct": 88,
+          "candidate_correct": 530,
+          "delta_points": 79.21146953405018,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            75.28291365644947,
+            82.95652173913044
+          ]
+        },
+        "added_by_tag": {
+          "VERB": [
+            90,
+            114
+          ],
+          "ADP": [
+            100,
+            100
+          ],
+          "SCONJ": [
+            99,
+            99
+          ],
+          "PART": [
+            190,
+            190
+          ],
+          "NOUN": [
+            51,
+            55
+          ]
+        }
+      }
+    },
+    "song-bare": {
+      "names": {
+        "original": {
+          "scored_sentences": 117,
+          "tokens": 1018,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 876,
+          "candidate_correct": 876,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 117,
+          "tokens": 1216,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 899,
+          "candidate_correct": 899,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 85,
+          "tokens": 198,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 23,
+          "candidate_correct": 23,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            0,
+            4
+          ],
+          "ADP": [
+            2,
+            54
+          ],
+          "PART": [
+            0,
+            67
+          ],
+          "VERB": [
+            20,
+            66
+          ],
+          "CCONJ": [
+            0,
+            5
+          ],
+          "NOUN": [
+            1,
+            2
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 117,
+          "tokens": 1018,
+          "fixed": 2,
+          "broken": 1,
+          "baseline_correct": 876,
+          "candidate_correct": 877,
+          "delta_points": 0.09823182711198428,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.20060684060212766,
+            0.462973689630316
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 117,
+          "tokens": 1216,
+          "fixed": 2,
+          "broken": 1,
+          "baseline_correct": 899,
+          "candidate_correct": 900,
+          "delta_points": 0.08223684210526316,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.16820857863751051,
+            0.38880248833592534
+          ]
+        },
+        "added": {
+          "scored_sentences": 85,
+          "tokens": 198,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 23,
+          "candidate_correct": 23,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            0,
+            4
+          ],
+          "ADP": [
+            2,
+            54
+          ],
+          "PART": [
+            0,
+            67
+          ],
+          "VERB": [
+            20,
+            66
+          ],
+          "CCONJ": [
+            0,
+            5
+          ],
+          "NOUN": [
+            1,
+            2
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 117,
+          "tokens": 1018,
+          "fixed": 26,
+          "broken": 17,
+          "baseline_correct": 876,
+          "candidate_correct": 885,
+          "delta_points": 0.8840864440078585,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.3988035892323031,
+            2.2308438409311346
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 117,
+          "tokens": 1216,
+          "fixed": 28,
+          "broken": 21,
+          "baseline_correct": 899,
+          "candidate_correct": 906,
+          "delta_points": 0.5756578947368421,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.5004170141784821,
+            1.7241379310344827
+          ]
+        },
+        "added": {
+          "scored_sentences": 85,
+          "tokens": 198,
+          "fixed": 2,
+          "broken": 4,
+          "baseline_correct": 23,
+          "candidate_correct": 21,
+          "delta_points": -1.0101010101010102,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -3.061224489795918,
+            0.9757293161166888
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            0,
+            4
+          ],
+          "ADP": [
+            2,
+            54
+          ],
+          "PART": [
+            0,
+            67
+          ],
+          "VERB": [
+            17,
+            66
+          ],
+          "CCONJ": [
+            0,
+            5
+          ],
+          "NOUN": [
+            2,
+            2
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 117,
+          "tokens": 1018,
+          "fixed": 28,
+          "broken": 40,
+          "baseline_correct": 876,
+          "candidate_correct": 864,
+          "delta_points": -1.1787819253438114,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.8777514234888155,
+            0.5213764337851929
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 117,
+          "tokens": 1216,
+          "fixed": 168,
+          "broken": 41,
+          "baseline_correct": 899,
+          "candidate_correct": 1026,
+          "delta_points": 10.444078947368421,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            7.741826962207331,
+            13.166666666666666
+          ]
+        },
+        "added": {
+          "scored_sentences": 85,
+          "tokens": 198,
+          "fixed": 140,
+          "broken": 1,
+          "baseline_correct": 23,
+          "candidate_correct": 162,
+          "delta_points": 70.20202020202021,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            62.365591397849464,
+            77.83791461916462
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            1,
+            4
+          ],
+          "ADP": [
+            51,
+            54
+          ],
+          "PART": [
+            65,
+            67
+          ],
+          "VERB": [
+            38,
+            66
+          ],
+          "CCONJ": [
+            5,
+            5
+          ],
+          "NOUN": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "song-pointed": {
+      "names": {
+        "original": {
+          "scored_sentences": 117,
+          "tokens": 1018,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 898,
+          "candidate_correct": 898,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 117,
+          "tokens": 1216,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 919,
+          "candidate_correct": 919,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 85,
+          "tokens": 198,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 21,
+          "candidate_correct": 21,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            0,
+            4
+          ],
+          "ADP": [
+            3,
+            54
+          ],
+          "PART": [
+            0,
+            67
+          ],
+          "VERB": [
+            17,
+            66
+          ],
+          "CCONJ": [
+            0,
+            5
+          ],
+          "NOUN": [
+            1,
+            2
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 117,
+          "tokens": 1018,
+          "fixed": 3,
+          "broken": 2,
+          "baseline_correct": 898,
+          "candidate_correct": 899,
+          "delta_points": 0.09823182711198428,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.3033367037411527,
+            0.5359248543276058
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 117,
+          "tokens": 1216,
+          "fixed": 4,
+          "broken": 2,
+          "baseline_correct": 919,
+          "candidate_correct": 921,
+          "delta_points": 0.16447368421052633,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.23962140191999753,
+            0.5756578947368421
+          ]
+        },
+        "added": {
+          "scored_sentences": 85,
+          "tokens": 198,
+          "fixed": 1,
+          "broken": 0,
+          "baseline_correct": 21,
+          "candidate_correct": 22,
+          "delta_points": 0.5050505050505051,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            1.579156223893063
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            0,
+            4
+          ],
+          "ADP": [
+            3,
+            54
+          ],
+          "PART": [
+            0,
+            67
+          ],
+          "VERB": [
+            18,
+            66
+          ],
+          "CCONJ": [
+            0,
+            5
+          ],
+          "NOUN": [
+            1,
+            2
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 117,
+          "tokens": 1018,
+          "fixed": 43,
+          "broken": 16,
+          "baseline_correct": 898,
+          "candidate_correct": 925,
+          "delta_points": 2.6522593320235757,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.2084592145015105,
+            4.141429083736775
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 117,
+          "tokens": 1216,
+          "fixed": 47,
+          "broken": 16,
+          "baseline_correct": 919,
+          "candidate_correct": 950,
+          "delta_points": 2.549342105263158,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.275840936687564,
+            3.8655570475612926
+          ]
+        },
+        "added": {
+          "scored_sentences": 85,
+          "tokens": 198,
+          "fixed": 4,
+          "broken": 0,
+          "baseline_correct": 21,
+          "candidate_correct": 25,
+          "delta_points": 2.0202020202020203,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.4807692307692308,
+            4.060913705583756
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            0,
+            4
+          ],
+          "ADP": [
+            4,
+            54
+          ],
+          "PART": [
+            0,
+            67
+          ],
+          "VERB": [
+            19,
+            66
+          ],
+          "CCONJ": [
+            0,
+            5
+          ],
+          "NOUN": [
+            2,
+            2
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 117,
+          "tokens": 1018,
+          "fixed": 47,
+          "broken": 27,
+          "baseline_correct": 898,
+          "candidate_correct": 918,
+          "delta_points": 1.9646365422396856,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.2909796314258002,
+            3.762416526494968
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 117,
+          "tokens": 1216,
+          "fixed": 205,
+          "broken": 27,
+          "baseline_correct": 919,
+          "candidate_correct": 1097,
+          "delta_points": 14.638157894736842,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            12.082644949871842,
+            17.30597870766039
+          ]
+        },
+        "added": {
+          "scored_sentences": 85,
+          "tokens": 198,
+          "fixed": 158,
+          "broken": 0,
+          "baseline_correct": 21,
+          "candidate_correct": 179,
+          "delta_points": 79.79797979797979,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            73.62599206349206,
+            85.56701030927834
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            1,
+            4
+          ],
+          "ADP": [
+            54,
+            54
+          ],
+          "PART": [
+            66,
+            67
+          ],
+          "VERB": [
+            52,
+            66
+          ],
+          "CCONJ": [
+            5,
+            5
+          ],
+          "NOUN": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "amos-bare": {
+      "names": {
+        "original": {
+          "scored_sentences": 146,
+          "tokens": 1648,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 1543,
+          "candidate_correct": 1543,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 146,
+          "tokens": 1961,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 1587,
+          "candidate_correct": 1587,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 116,
+          "tokens": 313,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 44,
+          "candidate_correct": 44,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            6,
+            18
+          ],
+          "VERB": [
+            33,
+            85
+          ],
+          "ADP": [
+            1,
+            68
+          ],
+          "PART": [
+            0,
+            135
+          ],
+          "NOUN": [
+            3,
+            6
+          ],
+          "CCONJ": [
+            1,
+            1
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 146,
+          "tokens": 1648,
+          "fixed": 1,
+          "broken": 6,
+          "baseline_correct": 1543,
+          "candidate_correct": 1538,
+          "delta_points": -0.30339805825242716,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.6271433353982795,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 146,
+          "tokens": 1961,
+          "fixed": 1,
+          "broken": 6,
+          "baseline_correct": 1587,
+          "candidate_correct": 1582,
+          "delta_points": -0.25497195308516063,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.5288277247558051,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 116,
+          "tokens": 313,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 44,
+          "candidate_correct": 44,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            6,
+            18
+          ],
+          "VERB": [
+            33,
+            85
+          ],
+          "ADP": [
+            1,
+            68
+          ],
+          "PART": [
+            0,
+            135
+          ],
+          "NOUN": [
+            3,
+            6
+          ],
+          "CCONJ": [
+            1,
+            1
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 146,
+          "tokens": 1648,
+          "fixed": 9,
+          "broken": 16,
+          "baseline_correct": 1543,
+          "candidate_correct": 1536,
+          "delta_points": -0.42475728155339804,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.0410962259067864,
+            0.1864541107390332
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 146,
+          "tokens": 1961,
+          "fixed": 15,
+          "broken": 21,
+          "baseline_correct": 1587,
+          "candidate_correct": 1581,
+          "delta_points": -0.3059663437021928,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.9533582232470135,
+            0.32418870335077205
+          ]
+        },
+        "added": {
+          "scored_sentences": 116,
+          "tokens": 313,
+          "fixed": 6,
+          "broken": 5,
+          "baseline_correct": 44,
+          "candidate_correct": 45,
+          "delta_points": 0.3194888178913738,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.9867549668874172,
+            2.5281787796899433
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            9,
+            18
+          ],
+          "VERB": [
+            33,
+            85
+          ],
+          "ADP": [
+            1,
+            68
+          ],
+          "PART": [
+            0,
+            135
+          ],
+          "NOUN": [
+            1,
+            6
+          ],
+          "CCONJ": [
+            1,
+            1
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 146,
+          "tokens": 1648,
+          "fixed": 22,
+          "broken": 27,
+          "baseline_correct": 1543,
+          "candidate_correct": 1538,
+          "delta_points": -0.30339805825242716,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.1522134627046694,
+            0.563592045820376
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 146,
+          "tokens": 1961,
+          "fixed": 251,
+          "broken": 27,
+          "baseline_correct": 1587,
+          "candidate_correct": 1811,
+          "delta_points": 11.422743498215196,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            9.630720186590832,
+            13.20852553596447
+          ]
+        },
+        "added": {
+          "scored_sentences": 116,
+          "tokens": 313,
+          "fixed": 229,
+          "broken": 0,
+          "baseline_correct": 44,
+          "candidate_correct": 273,
+          "delta_points": 73.1629392971246,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            67.79648019132786,
+            78.28978401191658
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            18,
+            18
+          ],
+          "VERB": [
+            55,
+            85
+          ],
+          "ADP": [
+            61,
+            68
+          ],
+          "PART": [
+            133,
+            135
+          ],
+          "NOUN": [
+            5,
+            6
+          ],
+          "CCONJ": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "amos-pointed": {
+      "names": {
+        "original": {
+          "scored_sentences": 146,
+          "tokens": 1648,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 1561,
+          "candidate_correct": 1561,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 146,
+          "tokens": 1961,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 1598,
+          "candidate_correct": 1598,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 116,
+          "tokens": 313,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 37,
+          "candidate_correct": 37,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            2,
+            18
+          ],
+          "VERB": [
+            24,
+            85
+          ],
+          "ADP": [
+            7,
+            68
+          ],
+          "PART": [
+            0,
+            135
+          ],
+          "NOUN": [
+            3,
+            6
+          ],
+          "CCONJ": [
+            1,
+            1
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 146,
+          "tokens": 1648,
+          "fixed": 1,
+          "broken": 5,
+          "baseline_correct": 1561,
+          "candidate_correct": 1557,
+          "delta_points": -0.24271844660194175,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.541540726330289,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 146,
+          "tokens": 1961,
+          "fixed": 1,
+          "broken": 5,
+          "baseline_correct": 1598,
+          "candidate_correct": 1594,
+          "delta_points": -0.2039775624681285,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.45477513895907024,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 116,
+          "tokens": 313,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 37,
+          "candidate_correct": 37,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            2,
+            18
+          ],
+          "VERB": [
+            24,
+            85
+          ],
+          "ADP": [
+            7,
+            68
+          ],
+          "PART": [
+            0,
+            135
+          ],
+          "NOUN": [
+            3,
+            6
+          ],
+          "CCONJ": [
+            1,
+            1
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 146,
+          "tokens": 1648,
+          "fixed": 15,
+          "broken": 14,
+          "baseline_correct": 1561,
+          "candidate_correct": 1562,
+          "delta_points": 0.06067961165048544,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.5980861244019139,
+            0.7087743108868902
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 146,
+          "tokens": 1961,
+          "fixed": 24,
+          "broken": 20,
+          "baseline_correct": 1598,
+          "candidate_correct": 1602,
+          "delta_points": 0.2039775624681285,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.441636573572366,
+            0.851063829787234
+          ]
+        },
+        "added": {
+          "scored_sentences": 116,
+          "tokens": 313,
+          "fixed": 9,
+          "broken": 6,
+          "baseline_correct": 37,
+          "candidate_correct": 40,
+          "delta_points": 0.9584664536741214,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.5015579489263697,
+            3.4270589953270987
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            8,
+            18
+          ],
+          "VERB": [
+            22,
+            85
+          ],
+          "ADP": [
+            5,
+            68
+          ],
+          "PART": [
+            0,
+            135
+          ],
+          "NOUN": [
+            4,
+            6
+          ],
+          "CCONJ": [
+            1,
+            1
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 146,
+          "tokens": 1648,
+          "fixed": 23,
+          "broken": 20,
+          "baseline_correct": 1561,
+          "candidate_correct": 1564,
+          "delta_points": 0.1820388349514563,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.5970238413666434,
+            1.0013606979116807
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 146,
+          "tokens": 1961,
+          "fixed": 281,
+          "broken": 20,
+          "baseline_correct": 1598,
+          "candidate_correct": 1859,
+          "delta_points": 13.309535951045385,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            11.546135817633353,
+            15.091485536392304
+          ]
+        },
+        "added": {
+          "scored_sentences": 116,
+          "tokens": 313,
+          "fixed": 258,
+          "broken": 0,
+          "baseline_correct": 37,
+          "candidate_correct": 295,
+          "delta_points": 82.42811501597444,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            77.43881266937669,
+            87.18774329584775
+          ]
+        },
+        "added_by_tag": {
+          "SCONJ": [
+            18,
+            18
+          ],
+          "VERB": [
+            69,
+            85
+          ],
+          "ADP": [
+            68,
+            68
+          ],
+          "PART": [
+            133,
+            135
+          ],
+          "NOUN": [
+            6,
+            6
+          ],
+          "CCONJ": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "jonah-bare": {
+      "names": {
+        "original": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 510,
+          "candidate_correct": 510,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 48,
+          "tokens": 661,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 528,
+          "candidate_correct": 528,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 41,
+          "tokens": 108,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 18,
+          "candidate_correct": 18,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "ADP": [
+            2,
+            40
+          ],
+          "VERB": [
+            12,
+            14
+          ],
+          "PART": [
+            0,
+            40
+          ],
+          "SCONJ": [
+            4,
+            13
+          ],
+          "NOUN": [
+            0,
+            1
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 0,
+          "broken": 1,
+          "baseline_correct": 510,
+          "candidate_correct": 509,
+          "delta_points": -0.18083182640144665,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.5660644862146449,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 48,
+          "tokens": 661,
+          "fixed": 0,
+          "broken": 1,
+          "baseline_correct": 528,
+          "candidate_correct": 527,
+          "delta_points": -0.15128593040847202,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.47393364928909953,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 41,
+          "tokens": 108,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 18,
+          "candidate_correct": 18,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "ADP": [
+            2,
+            40
+          ],
+          "VERB": [
+            12,
+            14
+          ],
+          "PART": [
+            0,
+            40
+          ],
+          "SCONJ": [
+            4,
+            13
+          ],
+          "NOUN": [
+            0,
+            1
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 7,
+          "broken": 6,
+          "baseline_correct": 510,
+          "candidate_correct": 511,
+          "delta_points": 0.18083182640144665,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.0929175204918034,
+            1.4598540145985401
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 48,
+          "tokens": 661,
+          "fixed": 9,
+          "broken": 6,
+          "baseline_correct": 528,
+          "candidate_correct": 531,
+          "delta_points": 0.45385779122541603,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.6723085460599334,
+            1.56499538541792
+          ]
+        },
+        "added": {
+          "scored_sentences": 41,
+          "tokens": 108,
+          "fixed": 2,
+          "broken": 0,
+          "baseline_correct": 18,
+          "candidate_correct": 20,
+          "delta_points": 1.8518518518518519,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            4.8076923076923075
+          ]
+        },
+        "added_by_tag": {
+          "ADP": [
+            2,
+            40
+          ],
+          "VERB": [
+            12,
+            14
+          ],
+          "PART": [
+            0,
+            40
+          ],
+          "SCONJ": [
+            6,
+            13
+          ],
+          "NOUN": [
+            0,
+            1
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 10,
+          "broken": 5,
+          "baseline_correct": 510,
+          "candidate_correct": 515,
+          "delta_points": 0.9041591320072333,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.5172637127032339,
+            2.2814523511998224
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 48,
+          "tokens": 661,
+          "fixed": 96,
+          "broken": 5,
+          "baseline_correct": 528,
+          "candidate_correct": 619,
+          "delta_points": 13.767019667170953,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            9.935799319727892,
+            17.84629349470499
+          ]
+        },
+        "added": {
+          "scored_sentences": 41,
+          "tokens": 108,
+          "fixed": 86,
+          "broken": 0,
+          "baseline_correct": 18,
+          "candidate_correct": 104,
+          "delta_points": 79.62962962962963,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            71.55943530528313,
+            86.98644058358391
+          ]
+        },
+        "added_by_tag": {
+          "ADP": [
+            39,
+            40
+          ],
+          "VERB": [
+            13,
+            14
+          ],
+          "PART": [
+            40,
+            40
+          ],
+          "SCONJ": [
+            12,
+            13
+          ],
+          "NOUN": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "jonah-pointed": {
+      "names": {
+        "original": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 520,
+          "candidate_correct": 520,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 48,
+          "tokens": 661,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 531,
+          "candidate_correct": 531,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 41,
+          "tokens": 108,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 11,
+          "candidate_correct": 11,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "ADP": [
+            1,
+            40
+          ],
+          "VERB": [
+            8,
+            14
+          ],
+          "PART": [
+            0,
+            40
+          ],
+          "SCONJ": [
+            2,
+            13
+          ],
+          "NOUN": [
+            0,
+            1
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 0,
+          "broken": 2,
+          "baseline_correct": 520,
+          "candidate_correct": 518,
+          "delta_points": -0.3616636528028933,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.9074410163339383,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 48,
+          "tokens": 661,
+          "fixed": 0,
+          "broken": 2,
+          "baseline_correct": 531,
+          "candidate_correct": 529,
+          "delta_points": -0.30257186081694404,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.7633587786259542,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 41,
+          "tokens": 108,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 11,
+          "candidate_correct": 11,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "ADP": [
+            1,
+            40
+          ],
+          "VERB": [
+            8,
+            14
+          ],
+          "PART": [
+            0,
+            40
+          ],
+          "SCONJ": [
+            2,
+            13
+          ],
+          "NOUN": [
+            0,
+            1
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 6,
+          "broken": 6,
+          "baseline_correct": 520,
+          "candidate_correct": 520,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.5761821366024518,
+            1.4519569354001676
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 48,
+          "tokens": 661,
+          "fixed": 9,
+          "broken": 6,
+          "baseline_correct": 531,
+          "candidate_correct": 534,
+          "delta_points": 0.45385779122541603,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.0087245044248216,
+            1.8490697939850471
+          ]
+        },
+        "added": {
+          "scored_sentences": 41,
+          "tokens": 108,
+          "fixed": 3,
+          "broken": 0,
+          "baseline_correct": 11,
+          "candidate_correct": 14,
+          "delta_points": 2.7777777777777777,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            6.122448979591836
+          ]
+        },
+        "added_by_tag": {
+          "ADP": [
+            1,
+            40
+          ],
+          "VERB": [
+            9,
+            14
+          ],
+          "PART": [
+            0,
+            40
+          ],
+          "SCONJ": [
+            4,
+            13
+          ],
+          "NOUN": [
+            0,
+            1
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 48,
+          "tokens": 553,
+          "fixed": 13,
+          "broken": 8,
+          "baseline_correct": 520,
+          "candidate_correct": 525,
+          "delta_points": 0.9041591320072333,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.5802707930367504,
+            2.3857863846333744
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 48,
+          "tokens": 661,
+          "fixed": 107,
+          "broken": 8,
+          "baseline_correct": 531,
+          "candidate_correct": 630,
+          "delta_points": 14.97730711043873,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            11.398176291793312,
+            18.75
+          ]
+        },
+        "added": {
+          "scored_sentences": 41,
+          "tokens": 108,
+          "fixed": 94,
+          "broken": 0,
+          "baseline_correct": 11,
+          "candidate_correct": 105,
+          "delta_points": 87.03703703703704,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            81.25,
+            92.40506329113924
+          ]
+        },
+        "added_by_tag": {
+          "ADP": [
+            40,
+            40
+          ],
+          "VERB": [
+            13,
+            14
+          ],
+          "PART": [
+            40,
+            40
+          ],
+          "SCONJ": [
+            12,
+            13
+          ],
+          "NOUN": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "judges-bare": {
+      "names": {
+        "original": {
+          "scored_sentences": 589,
+          "tokens": 7370,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 6961,
+          "candidate_correct": 6961,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 589,
+          "tokens": 9081,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 7135,
+          "candidate_correct": 7135,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 521,
+          "tokens": 1711,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 174,
+          "candidate_correct": 174,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            713
+          ],
+          "ADP": [
+            9,
+            490
+          ],
+          "NOUN": [
+            38,
+            102
+          ],
+          "VERB": [
+            98,
+            230
+          ],
+          "SCONJ": [
+            27,
+            171
+          ],
+          "CCONJ": [
+            2,
+            4
+          ],
+          "DET": [
+            0,
+            1
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 589,
+          "tokens": 7370,
+          "fixed": 15,
+          "broken": 31,
+          "baseline_correct": 6961,
+          "candidate_correct": 6945,
+          "delta_points": -0.21709633649932158,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.40005518002483104,
+            -0.04094347503205381
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 589,
+          "tokens": 9081,
+          "fixed": 15,
+          "broken": 31,
+          "baseline_correct": 7135,
+          "candidate_correct": 7119,
+          "delta_points": -0.1761920493337738,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.3248596623022983,
+            -0.033296337402885685
+          ]
+        },
+        "added": {
+          "scored_sentences": 521,
+          "tokens": 1711,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 174,
+          "candidate_correct": 174,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            713
+          ],
+          "ADP": [
+            9,
+            490
+          ],
+          "NOUN": [
+            38,
+            102
+          ],
+          "VERB": [
+            98,
+            230
+          ],
+          "SCONJ": [
+            27,
+            171
+          ],
+          "CCONJ": [
+            2,
+            4
+          ],
+          "DET": [
+            0,
+            1
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 589,
+          "tokens": 7370,
+          "fixed": 84,
+          "broken": 68,
+          "baseline_correct": 6961,
+          "candidate_correct": 6977,
+          "delta_points": 0.21709633649932158,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.10475695281859153,
+            0.5385120299153158
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 589,
+          "tokens": 9081,
+          "fixed": 114,
+          "broken": 90,
+          "baseline_correct": 7135,
+          "candidate_correct": 7159,
+          "delta_points": 0.26428807400066073,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.044087094106533074,
+            0.5754786581036813
+          ]
+        },
+        "added": {
+          "scored_sentences": 521,
+          "tokens": 1711,
+          "fixed": 30,
+          "broken": 22,
+          "baseline_correct": 174,
+          "candidate_correct": 182,
+          "delta_points": 0.46756282875511396,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.35335689045936397,
+            1.2880857426408037
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            713
+          ],
+          "ADP": [
+            9,
+            490
+          ],
+          "NOUN": [
+            30,
+            102
+          ],
+          "VERB": [
+            96,
+            230
+          ],
+          "SCONJ": [
+            45,
+            171
+          ],
+          "CCONJ": [
+            2,
+            4
+          ],
+          "DET": [
+            0,
+            1
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 589,
+          "tokens": 7370,
+          "fixed": 88,
+          "broken": 114,
+          "baseline_correct": 6961,
+          "candidate_correct": 6935,
+          "delta_points": -0.35278154681139756,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.7407757237739696,
+            0.04067796610169491
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 589,
+          "tokens": 9081,
+          "fixed": 1504,
+          "broken": 116,
+          "baseline_correct": 7135,
+          "candidate_correct": 8523,
+          "delta_points": 15.284660279704879,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            14.426580937622436,
+            16.16164934496078
+          ]
+        },
+        "added": {
+          "scored_sentences": 521,
+          "tokens": 1711,
+          "fixed": 1416,
+          "broken": 2,
+          "baseline_correct": 174,
+          "candidate_correct": 1588,
+          "delta_points": 82.64172998246639,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            80.58963630095077,
+            84.63344527766986
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            695,
+            713
+          ],
+          "ADP": [
+            466,
+            490
+          ],
+          "NOUN": [
+            82,
+            102
+          ],
+          "VERB": [
+            172,
+            230
+          ],
+          "SCONJ": [
+            169,
+            171
+          ],
+          "CCONJ": [
+            4,
+            4
+          ],
+          "DET": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "judges-pointed": {
+      "names": {
+        "original": {
+          "scored_sentences": 589,
+          "tokens": 7370,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 7041,
+          "candidate_correct": 7041,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 589,
+          "tokens": 9081,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 7196,
+          "candidate_correct": 7196,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 521,
+          "tokens": 1711,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 155,
+          "candidate_correct": 155,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            713
+          ],
+          "ADP": [
+            43,
+            490
+          ],
+          "NOUN": [
+            26,
+            102
+          ],
+          "VERB": [
+            72,
+            230
+          ],
+          "SCONJ": [
+            13,
+            171
+          ],
+          "CCONJ": [
+            1,
+            4
+          ],
+          "DET": [
+            0,
+            1
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 589,
+          "tokens": 7370,
+          "fixed": 4,
+          "broken": 37,
+          "baseline_correct": 7041,
+          "candidate_correct": 7008,
+          "delta_points": -0.44776119402985076,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.6173746124504872,
+            -0.2841668331212906
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 589,
+          "tokens": 9081,
+          "fixed": 5,
+          "broken": 37,
+          "baseline_correct": 7196,
+          "candidate_correct": 7164,
+          "delta_points": -0.3523840986675476,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.49342199636398776,
+            -0.21862582761677435
+          ]
+        },
+        "added": {
+          "scored_sentences": 521,
+          "tokens": 1711,
+          "fixed": 1,
+          "broken": 0,
+          "baseline_correct": 155,
+          "candidate_correct": 156,
+          "delta_points": 0.058445353594389245,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.17985881241017979
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            713
+          ],
+          "ADP": [
+            43,
+            490
+          ],
+          "NOUN": [
+            26,
+            102
+          ],
+          "VERB": [
+            73,
+            230
+          ],
+          "SCONJ": [
+            13,
+            171
+          ],
+          "CCONJ": [
+            1,
+            4
+          ],
+          "DET": [
+            0,
+            1
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 589,
+          "tokens": 7370,
+          "fixed": 86,
+          "broken": 87,
+          "baseline_correct": 7041,
+          "candidate_correct": 7040,
+          "delta_points": -0.013568521031207599,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.37966101694915255,
+            0.35023442736650007
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 589,
+          "tokens": 9081,
+          "fixed": 115,
+          "broken": 107,
+          "baseline_correct": 7196,
+          "candidate_correct": 7204,
+          "delta_points": 0.0880960246668869,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.24197162889787732,
+            0.4149377593360996
+          ]
+        },
+        "added": {
+          "scored_sentences": 521,
+          "tokens": 1711,
+          "fixed": 29,
+          "broken": 20,
+          "baseline_correct": 155,
+          "candidate_correct": 164,
+          "delta_points": 0.5260081823495032,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.17794122619419955,
+            1.2622062858426228
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            713
+          ],
+          "ADP": [
+            39,
+            490
+          ],
+          "NOUN": [
+            29,
+            102
+          ],
+          "VERB": [
+            69,
+            230
+          ],
+          "SCONJ": [
+            26,
+            171
+          ],
+          "CCONJ": [
+            1,
+            4
+          ],
+          "DET": [
+            0,
+            1
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 589,
+          "tokens": 7370,
+          "fixed": 96,
+          "broken": 111,
+          "baseline_correct": 7041,
+          "candidate_correct": 7026,
+          "delta_points": -0.20352781546811397,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.6078015782819649,
+            0.18713016884711514
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 589,
+          "tokens": 9081,
+          "fixed": 1595,
+          "broken": 112,
+          "baseline_correct": 7196,
+          "candidate_correct": 8679,
+          "delta_points": 16.33080057262416,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            15.441713184274619,
+            17.25355131007258
+          ]
+        },
+        "added": {
+          "scored_sentences": 521,
+          "tokens": 1711,
+          "fixed": 1499,
+          "broken": 1,
+          "baseline_correct": 155,
+          "candidate_correct": 1653,
+          "delta_points": 87.5511396843951,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            85.82628497013299,
+            89.23418743454627
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            709,
+            713
+          ],
+          "ADP": [
+            485,
+            490
+          ],
+          "NOUN": [
+            87,
+            102
+          ],
+          "VERB": [
+            199,
+            230
+          ],
+          "SCONJ": [
+            169,
+            171
+          ],
+          "CCONJ": [
+            4,
+            4
+          ],
+          "DET": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "malachi-bare": {
+      "names": {
+        "original": {
+          "scored_sentences": 53,
+          "tokens": 620,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 577,
+          "candidate_correct": 577,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 53,
+          "tokens": 808,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 603,
+          "candidate_correct": 603,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 48,
+          "tokens": 188,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 26,
+          "candidate_correct": 26,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            81
+          ],
+          "ADP": [
+            1,
+            34
+          ],
+          "SCONJ": [
+            1,
+            13
+          ],
+          "VERB": [
+            23,
+            58
+          ],
+          "CCONJ": [
+            1,
+            2
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 53,
+          "tokens": 620,
+          "fixed": 1,
+          "broken": 2,
+          "baseline_correct": 577,
+          "candidate_correct": 576,
+          "delta_points": -0.16129032258064516,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.7170079138229402,
+            0.3284207285455015
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 53,
+          "tokens": 808,
+          "fixed": 1,
+          "broken": 2,
+          "baseline_correct": 603,
+          "candidate_correct": 602,
+          "delta_points": -0.12376237623762376,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.5525475070670403,
+            0.2522147706573935
+          ]
+        },
+        "added": {
+          "scored_sentences": 48,
+          "tokens": 188,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 26,
+          "candidate_correct": 26,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            81
+          ],
+          "ADP": [
+            1,
+            34
+          ],
+          "SCONJ": [
+            1,
+            13
+          ],
+          "VERB": [
+            23,
+            58
+          ],
+          "CCONJ": [
+            1,
+            2
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 53,
+          "tokens": 620,
+          "fixed": 3,
+          "broken": 5,
+          "baseline_correct": 577,
+          "candidate_correct": 575,
+          "delta_points": -0.3225806451612903,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.3719512195121952,
+            0.6359300476947536
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 53,
+          "tokens": 808,
+          "fixed": 7,
+          "broken": 7,
+          "baseline_correct": 603,
+          "candidate_correct": 603,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.0830651124353008,
+            0.9803921568627451
+          ]
+        },
+        "added": {
+          "scored_sentences": 48,
+          "tokens": 188,
+          "fixed": 4,
+          "broken": 2,
+          "baseline_correct": 26,
+          "candidate_correct": 28,
+          "delta_points": 1.0638297872340425,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.3515042191512778,
+            3.6842711617754054
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            81
+          ],
+          "ADP": [
+            2,
+            34
+          ],
+          "SCONJ": [
+            4,
+            13
+          ],
+          "VERB": [
+            22,
+            58
+          ],
+          "CCONJ": [
+            0,
+            2
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 53,
+          "tokens": 620,
+          "fixed": 4,
+          "broken": 13,
+          "baseline_correct": 577,
+          "candidate_correct": 568,
+          "delta_points": -1.4516129032258065,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.941296813324348,
+            -0.15037593984962405
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 53,
+          "tokens": 808,
+          "fixed": 140,
+          "broken": 13,
+          "baseline_correct": 603,
+          "candidate_correct": 730,
+          "delta_points": 15.717821782178218,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            12.82359543456954,
+            18.52325115830922
+          ]
+        },
+        "added": {
+          "scored_sentences": 48,
+          "tokens": 188,
+          "fixed": 136,
+          "broken": 0,
+          "baseline_correct": 26,
+          "candidate_correct": 162,
+          "delta_points": 72.34042553191489,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            64.8936170212766,
+            80.0
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            79,
+            81
+          ],
+          "ADP": [
+            32,
+            34
+          ],
+          "SCONJ": [
+            13,
+            13
+          ],
+          "VERB": [
+            36,
+            58
+          ],
+          "CCONJ": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    "malachi-pointed": {
+      "names": {
+        "original": {
+          "scored_sentences": 53,
+          "tokens": 620,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 596,
+          "candidate_correct": 596,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 53,
+          "tokens": 808,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 621,
+          "candidate_correct": 621,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 48,
+          "tokens": 188,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 25,
+          "candidate_correct": 25,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            81
+          ],
+          "ADP": [
+            1,
+            34
+          ],
+          "SCONJ": [
+            0,
+            13
+          ],
+          "VERB": [
+            24,
+            58
+          ],
+          "CCONJ": [
+            0,
+            2
+          ]
+        }
+      },
+      "library": {
+        "original": {
+          "scored_sentences": 53,
+          "tokens": 620,
+          "fixed": 0,
+          "broken": 1,
+          "baseline_correct": 596,
+          "candidate_correct": 595,
+          "delta_points": -0.16129032258064516,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.5181347150259067,
+            0.0
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 53,
+          "tokens": 808,
+          "fixed": 0,
+          "broken": 1,
+          "baseline_correct": 621,
+          "candidate_correct": 620,
+          "delta_points": -0.12376237623762376,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.3989494503782191,
+            0.0
+          ]
+        },
+        "added": {
+          "scored_sentences": 48,
+          "tokens": 188,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 25,
+          "candidate_correct": 25,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            81
+          ],
+          "ADP": [
+            1,
+            34
+          ],
+          "SCONJ": [
+            0,
+            13
+          ],
+          "VERB": [
+            24,
+            58
+          ],
+          "CCONJ": [
+            0,
+            2
+          ]
+        }
+      },
+      "original": {
+        "original": {
+          "scored_sentences": 53,
+          "tokens": 620,
+          "fixed": 2,
+          "broken": 4,
+          "baseline_correct": 596,
+          "candidate_correct": 594,
+          "delta_points": -0.3225806451612903,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.1128775834658187,
+            0.4658385093167702
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 53,
+          "tokens": 808,
+          "fixed": 5,
+          "broken": 8,
+          "baseline_correct": 621,
+          "candidate_correct": 618,
+          "delta_points": -0.3712871287128713,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.1876798338233494,
+            0.4132803736178193
+          ]
+        },
+        "added": {
+          "scored_sentences": 48,
+          "tokens": 188,
+          "fixed": 3,
+          "broken": 4,
+          "baseline_correct": 25,
+          "candidate_correct": 24,
+          "delta_points": -0.5319148936170213,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.808988764044944,
+            1.754579179225594
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            0,
+            81
+          ],
+          "ADP": [
+            1,
+            34
+          ],
+          "SCONJ": [
+            1,
+            13
+          ],
+          "VERB": [
+            22,
+            58
+          ],
+          "CCONJ": [
+            0,
+            2
+          ]
+        }
+      },
+      "expanded": {
+        "original": {
+          "scored_sentences": 53,
+          "tokens": 620,
+          "fixed": 7,
+          "broken": 6,
+          "baseline_correct": 596,
+          "candidate_correct": 597,
+          "delta_points": 0.16129032258064516,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.8605851979345955,
+            1.202800894298844
+          ]
+        },
+        "expanded": {
+          "scored_sentences": 53,
+          "tokens": 808,
+          "fixed": 159,
+          "broken": 6,
+          "baseline_correct": 621,
+          "candidate_correct": 774,
+          "delta_points": 18.935643564356436,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            15.90895399780942,
+            21.890040627388803
+          ]
+        },
+        "added": {
+          "scored_sentences": 48,
+          "tokens": 188,
+          "fixed": 152,
+          "broken": 0,
+          "baseline_correct": 25,
+          "candidate_correct": 177,
+          "delta_points": 80.85106382978724,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            73.86920397441754,
+            86.84210526315789
+          ]
+        },
+        "added_by_tag": {
+          "PART": [
+            79,
+            81
+          ],
+          "ADP": [
+            34,
+            34
+          ],
+          "SCONJ": [
+            13,
+            13
+          ],
+          "VERB": [
+            49,
+            58
+          ],
+          "CCONJ": [
+            2,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "modern": {
+    "iahlt-knesset": {
+      "names": {
+        "scored_sentences": 131,
+        "tokens": 1844,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 1697,
+        "candidate_correct": 1697,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "library": {
+        "scored_sentences": 131,
+        "tokens": 1844,
+        "fixed": 0,
+        "broken": 1,
+        "baseline_correct": 1697,
+        "candidate_correct": 1696,
+        "delta_points": -0.05422993492407809,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.172515419956842,
+          0.0
+        ]
+      },
+      "original": {
+        "scored_sentences": 131,
+        "tokens": 1844,
+        "fixed": 13,
+        "broken": 23,
+        "baseline_correct": 1697,
+        "candidate_correct": 1687,
+        "delta_points": -0.5422993492407809,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -1.2229141780894823,
+          0.10649769106775987
+        ]
+      },
+      "expanded": {
+        "scored_sentences": 131,
+        "tokens": 1844,
+        "fixed": 13,
+        "broken": 22,
+        "baseline_correct": 1697,
+        "candidate_correct": 1688,
+        "delta_points": -0.4880694143167028,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -1.0718219462449101,
+          0.05838138850039162
+        ]
+      }
+    },
+    "he_htb": {
+      "names": {
+        "scored_sentences": 491,
+        "tokens": 8494,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 6958,
+        "candidate_correct": 6958,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "library": {
+        "scored_sentences": 491,
+        "tokens": 8494,
+        "fixed": 9,
+        "broken": 3,
+        "baseline_correct": 6958,
+        "candidate_correct": 6964,
+        "delta_points": 0.07063809748057452,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.011502218494101017,
+          0.15346612134751664
+        ]
+      },
+      "original": {
+        "scored_sentences": 491,
+        "tokens": 8494,
+        "fixed": 168,
+        "broken": 118,
+        "baseline_correct": 6958,
+        "candidate_correct": 7008,
+        "delta_points": 0.588650812338121,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.2012066109722588,
+          0.9829836149560208
+        ]
+      },
+      "expanded": {
+        "scored_sentences": 491,
+        "tokens": 8494,
+        "fixed": 185,
+        "broken": 132,
+        "baseline_correct": 6958,
+        "candidate_correct": 7011,
+        "delta_points": 0.6239698610784082,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.1973864035304316,
+          1.0389536101062307
+        ]
+      }
+    }
+  }
+}

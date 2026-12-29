@@ -47,7 +47,7 @@ def word_tag(morphs):
     return None
 
 
-def verses(root):
+def verses(root, *, label=None):
     nodes = sorted(root.iter("w"), key=lambda node: node.attrib[ID])
     check(len({node.attrib[ID] for node in nodes}) == len(nodes), "duplicate morph ID")
     for verse, items in groupby(nodes, key=lambda n: n.attrib["ref"].split("!")[0]):
@@ -63,7 +63,8 @@ def verses(root):
                 break
             bare.append(text)
             pointed.append(marks)
-            tags.append(word_tag([unit.attrib["morph"] for unit in units]))
+            morphs = [unit.attrib["morph"] for unit in units]
+            tags.append(word_tag(morphs) if label is None else label(morphs, text))
         else:
             if len(bare) >= 3 and any(tags):
                 yield verse, bare, pointed, tags
