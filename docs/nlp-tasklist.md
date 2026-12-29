@@ -34,6 +34,7 @@
 - [x] [Compare broader Biblical Hebrew supervision](validation/nlp/hebrew-broader-books/README.md) with a matched Genesis control on two seeds, reserve Esther, and verify Q8 exports against native inference.
 - [x] [Verify cantillation and UTF-8 offsets](validation/nlp/hebrew-library/README.md#cantillated-text) for the 31-book model, compare native and browser output and package the helper for [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-7) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-7).
 - [x] [Train both Hebrew spelling views on 31 books](validation/nlp/hebrew-library/README.md), compare five reserved books and measure native precision drift on Ruth.
+- [x] [Compare rare-word training and a Biblical Hebrew name dictionary](validation/nlp/hebrew-names/README.md) with the 31-book model, including two newly evaluated books.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.
