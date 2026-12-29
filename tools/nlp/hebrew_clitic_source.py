@@ -1,6 +1,8 @@
 """Project literal Biblical Hebrew components on the frozen book splits."""
 
+import argparse
 from collections import Counter, defaultdict
+from functools import partial
 from itertools import groupby
 import json
 from pathlib import Path
@@ -48,11 +50,11 @@ def components(units, plain, pointed, representative):
     return [plain, pointed, tags, i]
 
 
-def rows(root):
+def rows(root, *, with_morphology=False):
     nodes = sorted(root.iter("w"), key=lambda node: node.attrib[ID])
     check(len({node.attrib[ID] for node in nodes}) == len(nodes), "duplicate morph ID")
     for verse, items in groupby(nodes, key=lambda n: n.attrib["ref"].split("!")[0]):
-        plain, pointed, original, broad, parts = [], [], [], [], []
+        plain, pointed, original, broad, parts, morphology = [], [], [], [], [], []
         for _, group in groupby(items, key=lambda n: n.attrib["ref"]):
             units = list(group)
             if any(unit.get("lang") != "H" for unit in units):
@@ -70,15 +72,20 @@ def rows(root):
             pointed.append("".join(marked))
             original.append(word_tag(morphs))
             broad.append(tag)
-            parts.append(components(units, bare, marked, tag))
+            aligned = components(units, bare, marked, tag)
+            parts.append(aligned)
+            if with_morphology:
+                morphology.append(morphs if aligned is not None else None)
         else:
             if len(plain) >= 3 and any(original):
-                yield [verse, plain, pointed, original, broad, parts]
+                result = [verse, plain, pointed, original, broad, parts]
+                yield result + [morphology] if with_morphology else result
 
 
 def split_rows(parts, allow_partial=False):
     for book in ("train", "dev"):
-        for verse, bare, pointed, _, _, components in parts[book]:
+        for row in parts[book]:
+            verse, bare, pointed, _, _, components = row[:6]
             if not allow_partial and any(group is None for group in components):
                 # Retain exactly annotated verses for learning segmentation.
                 # All original words are retained for POS replay and evaluation.
@@ -99,10 +106,16 @@ def split_rows(parts, allow_partial=False):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--morphology", action="store_true")
+    args = parser.parse_args()
     source = read(SOURCE)
     archive = Path("macula.tar.gz")
     parts = defaultdict(list)
-    for name, result in sorted(chapters(source, archive=archive, parse=rows).items()):
+    project = partial(rows, with_morphology=args.morphology)
+    for name, result in sorted(
+        chapters(source, archive=archive, parse=project).items()
+    ):
         parts[BOOKS.get(int(name[:2]), "train")].extend(result)
     blocked = list(exclusions())
     old = {key: [row[:4] for row in values] for key, values in parts.items()}
@@ -128,7 +141,9 @@ def main():
             f"frozen projection changed: {key}",
         )
         out = Path(f"he.clitics-{key}.jsonl")
-        sha = write_partition(out, panel)
+        sha = write_partition(
+            out, [row[:6] for row in panel] if args.morphology else panel
+        )
         all_words = [part for row in panel for part in row[5]]
         ready = [part for part in all_words if part is not None]
         stats = summary["partitions"][key] = dict(
@@ -148,6 +163,18 @@ def main():
     )
     print("splitter", summary["splitter"], flush=True)
     Path("he.clitics-source.json").write_text(json.dumps(summary, indent=2) + "\n")
+    if args.morphology:
+        morph_sha = {
+            key: write_partition(
+                Path(f"he.clitics-morph-{key}.jsonl"),
+                [[row[0], row[6]] for row in parts[key]],
+            )
+            for key in ("train", "dev")
+        }
+        Path("he.clitics-morph-source.json").write_text(
+            json.dumps(dict(source=source["revision"], partitions=morph_sha), indent=2)
+            + "\n"
+        )
 
 
 if __name__ == "__main__":

@@ -108,3 +108,47 @@ Re-run the training-form prior after preparing the source projection. Use the pu
 ```sh
 python tools/nlp/hebrew_clitic_prior.py he_v3_biblical-clitics-q8_0.gguf word-prior.json
 ```
+
+## Spelling backoff and morphology supervision
+
+The released word encoder uses an unknown embedding when a pointed component is absent from its vocabulary. The experimental C++ patch keeps the component's original character input and looks for the same consonants in the known bare word rows. Ruth selects full replacement of the unknown row for both the original and partial splitters. On the released splitter, 97 pointed decisions improve and 81 regress on the five held-out books. The 95% paired sentence-bootstrap interval is −0.08 to +0.34 percentage points. Among the 1,096 held-out pointed tokens whose bare spelling occurs in training and whose pointed form is unseen, the number of correct tags rises from 912 to 917. Both backoff packs preserve every tensor's type, shape and payload bytes. The released-model backoff passes the cantillation span check. [Development grid, paired results and native validation](oov-backoff.json)
+
+A second diagnostic combines the backoff with training-book tag counts. Ruth selects the exact-form log-count weights of 1.2 for pointed input and 2.4 for bare input. On pointed forms without exact counts, it selects a weight of 0.3 for counts of the bare spelling. Each active prior requires at least two observations. The prior preserves the backoff model's proper-name decisions. [Settings and paired results](combined-backoff.json)
+
+| Five held-out books | Pointed word POS | Bare word POS |
+| --- | ---: | ---: |
+| Released | 94.77% | 92.27% |
+| Native bare-spelling backoff | 94.91% | 92.27% |
+| Backoff and training-form prior | 94.97% | 92.35% |
+
+The combined diagnostic adds 24 correct pointed tags and 10 correct bare tags across 12,037 targets per spelling. The 95% paired sentence-bootstrap intervals are −0.02 to +0.42 points for pointed and −0.12 to +0.28 for bare. It falls four correct tags short of 95% pointed. On screened Judges and Malachi, it reaches 96.54% pointed and 94.30% bare.
+
+A separate paired fit uses 12,000 training verses, including 8,500 with rare bare nouns, proper nouns or verbs, and the same 2,400 permissive modern replay views in both arms. One arm adds a training-only head for 113 MACULA component morphology labels. It contributes loss only when the predicted literal pieces match the source pieces. Training uses 386,865 such labels from the selected bare and pointed views. Both arms use the partial splitter, the same word and component POS losses, and the same rare-word masking. Ruth selects epoch 2 in both arms.
+
+| Five held-out books | Pointed word POS | Bare word POS | Pointed component POS F1 | Bare component POS F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Matched control | 94.85% | 92.06% | 94.28% | 91.30% |
+| Auxiliary morphology | 94.66% | 92.12% | 94.20% | 91.39% |
+
+Both Q8 exports match all 45 F32 reference tags and pass the native cantillation offset check. The quantization command retains the syntax mixer, arc and label projections in F32. The split tensors also remain in F32. The GGUFs use measured POS digests in the local evaluation build. The morphology head is training-only. [Training, tensor comparisons, modern controls and native receipts](morphology-validation.json)
+
+The shipped models and selectors use the published clitic checkpoint. Future work on bare POS should address the 417 errors on 1,878 bare tokens whose forms are absent from the training-form counts. Public-domain vocalized editions already in CrispFolio can supply spelling supervision for a separate experiment, with quoted biblical passages screened against the held-out books. Their text alone supplies no verified POS tags. The [CrispFolio source inventory](https://github.com/CrispStrobe/CrispFolio/blob/main/docs/SOURCES.md) identifies which editions carry permissive licenses.
+
+### Reproduce these diagnostics
+
+Use the sources, input checkpoints and native build targets from the previous sections. Place the published clitic and name-dictionary GGUFs at `released.gguf` and `baseline/names.gguf`. The masked splitter candidate is `candidate.gguf` with the exact digest in [partial-validation.json](partial-validation.json). Use an isolated checkout on a hosted worker with CUDA for the matched fit.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_clitic_source.py --morphology
+git apply docs/validation/nlp/hebrew-clitics/oov-backoff.patch
+cmake --build build --parallel 2 --target eval-crisp-ar crispembed-quantize crispembed-diff-arabic
+python tools/nlp/hebrew_oov_backoff.py
+python tools/nlp/hebrew_clitic_eval.py selected-oov-released.gguf oov-native.json
+python tools/nlp/hebrew_clitic_accents.py build/eval-crisp-ar selected-oov-released.gguf oov-accents.json
+python tools/nlp/hebrew_oov_prior.py
+python tools/nlp/hebrew_morphology_fit.py
+bash tools/nlp/eval_hebrew_morphology.sh
+```
+
+The optional source flag adds separately hashed train and Ruth morphology files. The original word, literal component and splitter projections use the same format and hashes. The evaluation script adds the two candidate POS digests to the isolated native evaluator's allowlist, rebuilds it and records the F32 and Q8 comparison.
