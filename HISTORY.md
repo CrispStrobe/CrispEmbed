@@ -1,3 +1,12 @@
+## Hebrew and Persian Tesseract line order
+
+The [frozen visual transcripts](tests/results/ocr-portfolio/tesseract/languages/README.md#separate-direction-from-character-mistakes)
+recover four Persian and two Hebrew lines out of four per language in a
+Python replay at both precisions. Two Hebrew lines retain spurious
+punctuation. The opt-in native implementation has a separate replay
+for stage parity, digit ordering and unchanged Polish output. Both RTL
+models remain unpublished pending independent evaluation.
+
 ## Expanded Biblical Hebrew POS
 
 The 31-book fit adds 37,829 morphology labels. Across 12,037 pointed words from five held-out books, the same expanded benchmark rises from 80.12% to 93.68%. On overlap-screened Judges and Malachi it reaches 95.90%. [Training, held-out results and native validation](docs/validation/nlp/hebrew-expanded/README.md)

@@ -576,7 +576,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-605 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+606 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1809,6 +1809,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_TESSERACT_RECODE_BEAM_WIDTH` | value | unset | int | tuning / config | `src/tesseract_lstm.cpp` |  |
 | `CRISPEMBED_TESSERACT_RECODE_COMPOSE` | value | unset | value | tuning / config | `src/tesseract_lstm.cpp` | opt-in, preserved for Latin A/Bs). The old presence test treated ...COMPOSE=0 as ON — value-parse instead. |
 | `CRISPEMBED_TESSERACT_REUSE_SCRATCH` | on | off | bool | default-off experimental / opt-in | `src/tesseract_lstm.cpp` |  |
+| `CRISPEMBED_TESSERACT_RTL_ORDER` | on | off | bool | default-off experimental / opt-in | `src/tesseract_lstm.cpp` |  |
 
 ### tesseract_pageseg
 

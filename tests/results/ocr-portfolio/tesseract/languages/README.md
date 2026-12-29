@@ -71,3 +71,33 @@ recognitions and release criteria are unchanged. Correcting direction
 does not remove punctuation, reconstruct marks or qualify either model
 for distribution. Check new crops and mixed-script controls before
 enabling a decoder change.
+
+## Opt-in native order check
+
+Set `CRISPEMBED_TESSERACT_RTL_ORDER=1` for direct line recognition with
+the Hebrew or Persian source digest in [report.json](report.json).
+Leave it unset or set it to `0` to restore visual output. This option takes
+precedence over the Arabic diagnostic on those two sources. It never
+selects a model. It accepts unmarked words with single spaces and at most
+one separate integer. The integer keeps its internal order. Per-character
+scores follow their characters. Punctuation, combining marks, mixed
+scripts, ambiguous spacing and mismatched score counts leave the raw
+result intact. There is no general bidirectional layout support.
+
+For the native replay, use this branch and the portable build flags above.
+Place the three original traineddata files in `data/`. Install gguf 0.19.0
+and the reference dumper dependencies.
+
+```sh
+cmake --build build --target test-tesseract-rtl-order test-tesseract-lstm-diff
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/tesseract_languages_native_order.py \
+  build data native-order.json
+```
+
+The replay checks the source, GGUF and image hashes, then compares
+default, explicit-off and enabled runs against the same visual NumPy
+reference. An expected difference in decoded text still returns exit
+code 1 from the diff. The replay verifies that diagnostic and compares
+the enabled transcript separately with the Python ordering rule.
+All nine numerical comparisons must pass in every mode. A successful
+replay alone does not qualify a model for publication.
