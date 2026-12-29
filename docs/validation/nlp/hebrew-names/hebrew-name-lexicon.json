@@ -1,0 +1,530 @@
+{
+  "released": "6f9487fd1016bd6200d93e7e9914bcbf1180fa481c4cc3f532155cd34e3ac261",
+  "source": "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Lexicons/TBESH%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Hebrew%20-%20STEPBible.org%20CC%20BY.txt",
+  "source_sha256": "848eef2ac16753a43694897dbb9e8f266725e7cc9da4809f367ee5b990f05dbb",
+  "headwords": [
+    1566,
+    1339
+  ],
+  "grid": [
+    0,
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    "all"
+  ],
+  "ruth_correct": [
+    1777,
+    1778,
+    1778,
+    1785,
+    1790,
+    1784,
+    1767
+  ],
+  "selected_index": 4,
+  "books": {
+    "dev-bare": {
+      "scored_sentences": 85,
+      "tokens": 984,
+      "fixed": 6,
+      "broken": 1,
+      "baseline_correct": 877,
+      "candidate_correct": 882,
+      "delta_points": 0.508130081300813,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        1.0493454989550905
+      ],
+      "proper": {
+        "scored_sentences": 58,
+        "tokens": 144,
+        "fixed": 6,
+        "broken": 0,
+        "baseline_correct": 102,
+        "candidate_correct": 108,
+        "delta_points": 4.166666666666667,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          1.2987012987012987,
+          8.000729927007288
+        ]
+      },
+      "dictionary_hits": 53
+    },
+    "dev-pointed": {
+      "scored_sentences": 85,
+      "tokens": 984,
+      "fixed": 9,
+      "broken": 1,
+      "baseline_correct": 900,
+      "candidate_correct": 908,
+      "delta_points": 0.8130081300813008,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.21574391808949894,
+        1.4344262295081966
+      ],
+      "proper": {
+        "scored_sentences": 58,
+        "tokens": 144,
+        "fixed": 9,
+        "broken": 0,
+        "baseline_correct": 101,
+        "candidate_correct": 110,
+        "delta_points": 6.25,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          2.6490066225165565,
+          10.833333333333334
+        ]
+      },
+      "dictionary_hits": 53
+    },
+    "nehemiah-bare": {
+      "scored_sentences": 405,
+      "tokens": 4335,
+      "fixed": 29,
+      "broken": 8,
+      "baseline_correct": 4050,
+      "candidate_correct": 4071,
+      "delta_points": 0.4844290657439446,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.16192458940550544,
+        0.839762777049238
+      ],
+      "proper": {
+        "scored_sentences": 283,
+        "tokens": 853,
+        "fixed": 29,
+        "broken": 0,
+        "baseline_correct": 718,
+        "candidate_correct": 747,
+        "delta_points": 3.3997655334114887,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          2.0473716492385576,
+          4.953000206741962
+        ]
+      },
+      "dictionary_hits": 532
+    },
+    "nehemiah-pointed": {
+      "scored_sentences": 405,
+      "tokens": 4335,
+      "fixed": 30,
+      "broken": 5,
+      "baseline_correct": 4128,
+      "candidate_correct": 4153,
+      "delta_points": 0.5767012687427913,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.25992131614359587,
+        0.9280811496102739
+      ],
+      "proper": {
+        "scored_sentences": 283,
+        "tokens": 853,
+        "fixed": 30,
+        "broken": 0,
+        "baseline_correct": 761,
+        "candidate_correct": 791,
+        "delta_points": 3.5169988276670576,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          2.073170731707317,
+          5.090508021390374
+        ]
+      },
+      "dictionary_hits": 589
+    },
+    "esther-bare": {
+      "scored_sentences": 167,
+      "tokens": 2420,
+      "fixed": 57,
+      "broken": 1,
+      "baseline_correct": 2102,
+      "candidate_correct": 2158,
+      "delta_points": 2.3140495867768593,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        1.6708412228615548,
+        3.050994915610758
+      ],
+      "proper": {
+        "scored_sentences": 135,
+        "tokens": 315,
+        "fixed": 57,
+        "broken": 0,
+        "baseline_correct": 92,
+        "candidate_correct": 149,
+        "delta_points": 18.095238095238095,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          13.664278294787273,
+          22.51682919729277
+        ]
+      },
+      "dictionary_hits": 188
+    },
+    "esther-pointed": {
+      "scored_sentences": 167,
+      "tokens": 2420,
+      "fixed": 78,
+      "broken": 0,
+      "baseline_correct": 2135,
+      "candidate_correct": 2213,
+      "delta_points": 3.2231404958677685,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        2.5226943551563354,
+        3.9679355307837154
+      ],
+      "proper": {
+        "scored_sentences": 135,
+        "tokens": 315,
+        "fixed": 78,
+        "broken": 0,
+        "baseline_correct": 107,
+        "candidate_correct": 185,
+        "delta_points": 24.761904761904763,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          20.063694267515924,
+          29.310485229697854
+        ]
+      },
+      "dictionary_hits": 236
+    },
+    "song-bare": {
+      "scored_sentences": 117,
+      "tokens": 1018,
+      "fixed": 1,
+      "broken": 2,
+      "baseline_correct": 877,
+      "candidate_correct": 876,
+      "delta_points": -0.09823182711198428,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -0.46297368963031615,
+        0.2006068406021276
+      ],
+      "proper": {
+        "scored_sentences": 27,
+        "tokens": 45,
+        "fixed": 1,
+        "broken": 0,
+        "baseline_correct": 37,
+        "candidate_correct": 38,
+        "delta_points": 2.2222222222222223,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          6.382978723404255
+        ]
+      },
+      "dictionary_hits": 27
+    },
+    "song-pointed": {
+      "scored_sentences": 117,
+      "tokens": 1018,
+      "fixed": 2,
+      "broken": 3,
+      "baseline_correct": 899,
+      "candidate_correct": 898,
+      "delta_points": -0.09823182711198428,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -0.5359248543276062,
+        0.3033367037411527
+      ],
+      "proper": {
+        "scored_sentences": 27,
+        "tokens": 45,
+        "fixed": 2,
+        "broken": 0,
+        "baseline_correct": 36,
+        "candidate_correct": 38,
+        "delta_points": 4.444444444444445,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          10.869565217391305
+        ]
+      },
+      "dictionary_hits": 34
+    },
+    "amos-bare": {
+      "scored_sentences": 146,
+      "tokens": 1648,
+      "fixed": 6,
+      "broken": 1,
+      "baseline_correct": 1538,
+      "candidate_correct": 1543,
+      "delta_points": 0.30339805825242716,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.6271433353982794
+      ],
+      "proper": {
+        "scored_sentences": 109,
+        "tokens": 245,
+        "fixed": 6,
+        "broken": 0,
+        "baseline_correct": 219,
+        "candidate_correct": 225,
+        "delta_points": 2.4489795918367347,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.7843137254901961,
+          4.428180611855378
+        ]
+      },
+      "dictionary_hits": 94
+    },
+    "amos-pointed": {
+      "scored_sentences": 146,
+      "tokens": 1648,
+      "fixed": 5,
+      "broken": 1,
+      "baseline_correct": 1557,
+      "candidate_correct": 1561,
+      "delta_points": 0.24271844660194175,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.5415407263302887
+      ],
+      "proper": {
+        "scored_sentences": 109,
+        "tokens": 245,
+        "fixed": 5,
+        "broken": 0,
+        "baseline_correct": 224,
+        "candidate_correct": 229,
+        "delta_points": 2.0408163265306123,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.42735042735042733,
+          3.817118726652586
+        ]
+      },
+      "dictionary_hits": 97
+    },
+    "jonah-bare": {
+      "scored_sentences": 48,
+      "tokens": 553,
+      "fixed": 1,
+      "broken": 0,
+      "baseline_correct": 509,
+      "candidate_correct": 510,
+      "delta_points": 0.18083182640144665,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.5660644862146446
+      ],
+      "proper": {
+        "scored_sentences": 35,
+        "tokens": 60,
+        "fixed": 1,
+        "broken": 0,
+        "baseline_correct": 50,
+        "candidate_correct": 51,
+        "delta_points": 1.6666666666666667,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          4.545454545454546
+        ]
+      },
+      "dictionary_hits": 16
+    },
+    "jonah-pointed": {
+      "scored_sentences": 48,
+      "tokens": 553,
+      "fixed": 2,
+      "broken": 0,
+      "baseline_correct": 518,
+      "candidate_correct": 520,
+      "delta_points": 0.3616636528028933,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.9074410163339383
+      ],
+      "proper": {
+        "scored_sentences": 35,
+        "tokens": 60,
+        "fixed": 2,
+        "broken": 0,
+        "baseline_correct": 41,
+        "candidate_correct": 43,
+        "delta_points": 3.3333333333333335,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          7.145008605851949
+        ]
+      },
+      "dictionary_hits": 17
+    },
+    "judges-bare": {
+      "scored_sentences": 589,
+      "tokens": 7370,
+      "fixed": 31,
+      "broken": 15,
+      "baseline_correct": 6945,
+      "candidate_correct": 6961,
+      "delta_points": 0.21709633649932158,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0409434750320538,
+        0.40005518002483104
+      ],
+      "proper": {
+        "scored_sentences": 490,
+        "tokens": 1347,
+        "fixed": 31,
+        "broken": 0,
+        "baseline_correct": 1154,
+        "candidate_correct": 1185,
+        "delta_points": 2.3014105419450632,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          1.51285930408472,
+          3.193916349809886
+        ]
+      },
+      "dictionary_hits": 697
+    },
+    "judges-pointed": {
+      "scored_sentences": 589,
+      "tokens": 7370,
+      "fixed": 37,
+      "broken": 4,
+      "baseline_correct": 7008,
+      "candidate_correct": 7041,
+      "delta_points": 0.44776119402985076,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.2841668331212906,
+        0.6173746124504871
+      ],
+      "proper": {
+        "scored_sentences": 490,
+        "tokens": 1347,
+        "fixed": 37,
+        "broken": 0,
+        "baseline_correct": 1165,
+        "candidate_correct": 1202,
+        "delta_points": 2.7468448403860433,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          1.9230769230769231,
+          3.667682518308943
+        ]
+      },
+      "dictionary_hits": 723
+    },
+    "malachi-bare": {
+      "scored_sentences": 53,
+      "tokens": 620,
+      "fixed": 2,
+      "broken": 1,
+      "baseline_correct": 576,
+      "candidate_correct": 577,
+      "delta_points": 0.16129032258064516,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        -0.32842072854550164,
+        0.717007913822938
+      ],
+      "proper": {
+        "scored_sentences": 38,
+        "tokens": 65,
+        "fixed": 2,
+        "broken": 0,
+        "baseline_correct": 62,
+        "candidate_correct": 64,
+        "delta_points": 3.076923076923077,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          7.246376811594203
+        ]
+      },
+      "dictionary_hits": 25
+    },
+    "malachi-pointed": {
+      "scored_sentences": 53,
+      "tokens": 620,
+      "fixed": 1,
+      "broken": 0,
+      "baseline_correct": 595,
+      "candidate_correct": 596,
+      "delta_points": 0.16129032258064516,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.5181347150259067
+      ],
+      "proper": {
+        "scored_sentences": 38,
+        "tokens": 65,
+        "fixed": 1,
+        "broken": 0,
+        "baseline_correct": 63,
+        "candidate_correct": 64,
+        "delta_points": 1.5384615384615385,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          4.838709677419355
+        ]
+      },
+      "dictionary_hits": 27
+    }
+  },
+  "lexicon_sha256": {
+    "pointed": "ca4e9dd1860533c0aa5a14c5b472d391ebfa9e678414c3384d4589353cb20e9b",
+    "bare": "84d000504b68625c82c935f880bbcc0078b1ea90a08c77bef80faa2683587700"
+  }
+}

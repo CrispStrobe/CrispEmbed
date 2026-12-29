@@ -136,7 +136,7 @@ jobs:
           mkdir -p _site/nlp
           cp examples/wasm-nlp/*.{html,css,js,json,svg} _site/nlp/
           for file in crispnlp.mjs crispnlp.wasm; do
-            curl -fsSL --retry 4 "https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v3-hebrew/$file" -o "_site/nlp/$file"
+            curl -fsSL --retry 4 "https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v3-hebrew-names/$file" -o "_site/nlp/$file"
           done
           (cd _site/nlp && sha256sum -c ../../examples/wasm-nlp/runtime.sha256)
           python examples/wasm-nlp/stage.py _site/nlp
