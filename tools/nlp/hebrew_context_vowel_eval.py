@@ -35,24 +35,41 @@ def main():
     models = sorted(Path.cwd().glob("context-vowel-*/he-q8.gguf"))
     check(models, "no quantized vowel trial")
     base = Path("modern.gguf")
+    release = read(V3.parents[3] / "examples/wasm-nlp/models.json")["he"]
+    reference_sha = digest(base)
+    check(reference_sha == release["sha256"], "wrong published general Hebrew model")
     receipt = dict(
-        reference_sha256=digest(base),
+        reference_sha256=reference_sha,
         models={p.parent.name: digest(p) for p in models},
         spelling="All modern and historical input uses bare spelling.",
         panels={},
+        matched={},
     )
     for key, rows in panels.items():
         targets = [row[2] for row in rows]
         payload = "".join(" ".join(row[1]) + "\n" for row in rows).encode("utf-8")
         original = predict(Path("build/eval-crisp-ar"), base, "he", payload, targets)[0]
-        values = {base.stem: compare(targets, original, original)}
-        for path in models:
-            candidate = predict(
+        predictions = {
+            path.parent.name: predict(
                 Path("build/eval-crisp-ar"), path, "he", payload, targets
             )[0]
-            values[path.parent.name] = compare(targets, original, candidate)
+            for path in models
+        }
+        values = {
+            name: compare(targets, original, prediction)
+            for name, prediction in {base.stem: original, **predictions}.items()
+        }
+        matched = {}
+        for name, prediction in predictions.items():
+            if name.endswith("-vowels"):
+                prefix = name.removesuffix("-vowels")
+                matched[prefix] = {
+                    arm: compare(targets, predictions[f"{prefix}-{arm}"], prediction)
+                    for arm in ("control", "within-spelling-shuffle")
+                }
         print(key, {k: v["candidate_correct"] for k, v in values.items()}, flush=True)
         receipt["panels"][key] = values
+        receipt["matched"][key] = matched
     Path("he.context-vowel-native.json").write_text(
         json.dumps(receipt, indent=2) + "\n"
     )

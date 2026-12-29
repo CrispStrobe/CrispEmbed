@@ -18,6 +18,7 @@ from hebrew_historical_transfer import EDITORIAL, original
 from hebrew_vowel_source import MARK, WORDS
 from prepare_ud import MANIFEST, read_pinned
 from report_refinement import V3, check, digest, read
+from transfer_pos import SOURCES, inputs
 
 DOCS = V3.parent / "hebrew-clitics"
 SOURCE = DOCS / "context-vowel-sources.json"
@@ -30,6 +31,12 @@ NON_VOWEL_MARK = re.compile(r"[\u0591-\u05af\u05bd\u05c4\u05c5\u034f\u200c\u200d
 def leaves(value, ref=()):
     if isinstance(value, str):
         yield ref, value
+        return
+    if value is None:
+        return
+    if isinstance(value, dict):
+        for heading, section in value.items():
+            yield from leaves(section, (*ref, heading))
         return
     check(isinstance(value, list), "unexpected Sefaria section structure")
     for i, section in enumerate(value, 1):
@@ -87,16 +94,18 @@ def blocked_text():
             n += 1
     panels["shaarei-full-edition"] = n
 
-    manifest = read(MANIFEST)
-    for corpus in ("iahlt-knesset", "he_htb"):
-        for split in ("dev", "test"):
-            raw = read_pinned(Path("data"), manifest[corpus]["splits"][split])[
-                ".conllu"
-            ]
-            sentences = dataset(raw)[0]
-            for sentence in sentences:
-                blocked.update(fingerprints(sentence.forms))
-            panels[f"{corpus}:{split}"] = len(sentences)
+    knesset = read(MANIFEST)["iahlt-knesset"]
+    modern = {
+        f"iahlt-knesset:{split}": dataset(
+            read_pinned(Path("data"), knesset["splits"][split])[".conllu"]
+        )[0]
+        for split in ("dev", "test")
+    }
+    modern["he_htb:test"] = inputs(read(SOURCES)["he_htb"], Path("data"))[0]
+    for panel, sentences in modern.items():
+        for sentence in sentences:
+            blocked.update(fingerprints(sentence.forms))
+        panels[panel] = len(sentences)
     return blocked, panels
 
 
