@@ -1,6 +1,6 @@
 # Hebrew government morphology for POS
 
-The Israel National Digital Agency and the Academy of the Hebrew Language publish a manually tagged modern Hebrew corpus. Version 7 contains about 350,000 words and includes literal and rewritten multiword analyses with Universal POS, lemmas and morphological features. The document inventory identifies government writing, including Bank of Israel economic communications, agricultural guidance and public-service material. [Catalogue](https://data.gov.il/datasets/cio/corpus) · [Resource pins](sources.json)
+The Israel National Digital Agency and the Academy of the Hebrew Language publish a morphologically annotated modern Hebrew corpus. Version 7 contains about 350,000 words and includes literal and rewritten multiword analyses with Universal POS, lemmas and morphological features. The document inventory identifies government writing, including Bank of Israel economic communications, agricultural guidance and public-service material. [Catalogue](https://data.gov.il/datasets/cio/corpus) · [Resource pins](sources.json)
 
 The catalogue lists Other (Open). The portal’s dataset license permits redistribution, adaptation and commercial use with attribution and excludes third-party rights. The projection selects four identifiable first-party source groups. The Knesset entries are outside this source selection. [Portal terms](https://data.gov.il/he/terms-of-use)
 
