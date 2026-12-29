@@ -53,7 +53,7 @@ def save(path, report):
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 
 
-def seal_projection(inputs, selections, output, minimum_sentences):
+def seal_projection(inputs, selections, output, minimum_sentences, extra_forms=()):
     manifest = read(DOCS / "sources.json")
     pins = [read(path.with_suffix(".json")) for path in inputs]
     first = pins[0]
@@ -79,6 +79,8 @@ def seal_projection(inputs, selections, output, minimum_sentences):
     check(docs.isdisjoint(map(document, prior)), "audit document overlap")
 
     blocked = {key for forms in exclusions() for key in fingerprints(forms)}
+    for forms in extra_forms:
+        blocked.update(fingerprints(forms))
     for _, _, keys in original():
         blocked.update(keys)
     for row in prior:
@@ -190,15 +192,26 @@ def tensor_view(data, classes, spelling_only):
     return torch.from_numpy(margin), torch.from_numpy(inputs.copy())
 
 
-def fit(data, targets, penalty):
-    margin, inputs = (t[targets >= 0] for t in data)
-    gold = torch.from_numpy(targets[targets >= 0])
+def fit(data, targets, penalty, sample_weights=None):
+    eligible = targets >= 0
+    margin, inputs = (t[eligible] for t in data)
+    gold = torch.from_numpy(targets[eligible])
+    importance = (
+        None if sample_weights is None else torch.from_numpy(sample_weights[eligible])
+    )
     weights = torch.zeros(inputs.shape[2], requires_grad=True)
     optimizer = torch.optim.LBFGS([weights], max_iter=80, line_search_fn="strong_wolfe")
 
     def objective():
         optimizer.zero_grad()
-        loss = torch.nn.functional.cross_entropy(margin + inputs @ weights, gold)
+        logits = margin + inputs @ weights
+        if importance is None:
+            loss = torch.nn.functional.cross_entropy(logits, gold)
+        else:
+            per_token = torch.nn.functional.cross_entropy(
+                logits, gold, reduction="none"
+            )
+            loss = (per_token * importance).sum() / importance.sum()
         loss = loss + penalty * weights.square().sum()
         loss.backward()
         return loss
