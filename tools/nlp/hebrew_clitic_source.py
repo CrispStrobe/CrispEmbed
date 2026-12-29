@@ -76,21 +76,23 @@ def rows(root):
                 yield [verse, plain, pointed, original, broad, parts]
 
 
-def split_rows(parts):
+def split_rows(parts, allow_partial=False):
     for book in ("train", "dev"):
         for verse, bare, pointed, _, _, components in parts[book]:
-            if any(group is None for group in components):
+            if not allow_partial and any(group is None for group in components):
                 # Retain exactly annotated verses for learning segmentation.
                 # All original words are retained for POS replay and evaluation.
                 continue
-            tags = [item[2] for item in components]
-            indices = [item[3] for item in components]
+            if all(group is None for group in components):
+                continue
+            tags = [item[2] if item is not None else None for item in components]
+            indices = [item[3] if item is not None else None for item in components]
             for col, words in enumerate((bare, pointed)):
                 yield [
                     book,
                     verse,
                     words,
-                    [item[col] for item in components],
+                    [item[col] if item is not None else None for item in components],
                     indices,
                     tags,
                 ]
