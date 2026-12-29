@@ -54,3 +54,20 @@ export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM
 python tools/nlp/hebrew_government_fit.py
 bash tools/nlp/eval_hebrew_government.sh
 ```
+
+## Balancing the POS classes
+
+The class-weighted fit compares two output layers with the same frozen encoder features, data order and Knesset replay. The matched arm uses the original government loss weights. The balanced arm scales each government label by the inverse square root of its weighted training frequency, normalizes the mean multiplier to one and clips each multiplier to the interval 0.55–2.50. The weighting uses training labels.
+
+Both arms select an epoch by macro F1 on government development labels with at least 30 examples. Written-word accuracy breaks ties, and the original half-point Knesset development guard still applies. The earlier government head selected by written-word accuracy is a separate reference.
+
+A fresh evaluation uses the Agricultural Extension Service, agricultural investment and financing, and plant protection and inspection. These source groups and their documents are outside all original government folds. The screen removes exact and shared four-word sequences against every original government document, the earlier Hebrew controls and the annotated PostRab text. The earlier government test is a comparison panel because it helped motivate this fit. [Source selections](sources.json)
+
+```sh
+python tools/nlp/hebrew_government_source.py --reservation \
+  metadata.json he.government-fresh.jsonl annotations-*.json
+python tools/nlp/hebrew_government_balance.py --device cuda
+bash tools/nlp/eval_hebrew_government_balance.sh
+```
+
+Use the full original snapshot, prior historical specialist inputs and the same hosted build targets. Keep the earlier government Q8 artifact at `government-head-government/he-q8.gguf` with the digest in [its evaluation report](validation.json).

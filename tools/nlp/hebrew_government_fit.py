@@ -116,19 +116,20 @@ def knesset_dev():
 def cache(model, rows, vocabulary, expand, train):
     features, targets, weights = [], [], []
     captured = []
+    device = next(model.parameters()).device
     hook = model.upos_clf.register_forward_pre_hook(
         lambda module, args: captured.append(args[0])
     )
     try:
         for inputs, word, parts in pack(
-            examples(rows, expand, (0,)), vocabulary, "cpu", 32
+            examples(rows, expand, (0,)), vocabulary, device, 32
         ):
             model(*inputs)
             labels = torch.where(word >= 4, word, parts) if train else word
             valid = labels >= 4
-            features.append(captured.pop()[valid])
-            targets.append(labels[valid])
-            weights.append(torch.where(word[valid] >= 4, 1.0, 0.35))
+            features.append(captured.pop()[valid].cpu())
+            targets.append(labels[valid].cpu())
+            weights.append(torch.where(word[valid] >= 4, 1.0, 0.35).cpu())
     finally:
         hook.remove()
     return torch.cat(features), torch.cat(targets), torch.cat(weights)
@@ -150,7 +151,19 @@ def score(head, data):
     return dict(correct=int((chosen == tags).sum()), total=len(tags))
 
 
-def fit(arm, model, initial, vocabulary, library, extra, dev, source):
+def fit(
+    arm,
+    model,
+    initial,
+    vocabulary,
+    library,
+    extra,
+    dev,
+    source,
+    *,
+    government_score=score,
+    criterion="correct",
+):
     head = deepcopy(model.upos_clf).requires_grad_(True)
     replay = torch.Generator().manual_seed(SEED)
     sample = torch.Generator().manual_seed(SEED + 1)
@@ -163,7 +176,7 @@ def fit(arm, model, initial, vocabulary, library, extra, dev, source):
     training_sha = hashlib.sha256(
         json.dumps(report, sort_keys=True).encode()
     ).hexdigest()
-    best = (-1, -1)
+    best = (-1, -1, -1)
 
     for epoch in range(EPOCHS + 1):
         for _ in range(STEPS if epoch else 0):
@@ -174,14 +187,18 @@ def fit(arm, model, initial, vocabulary, library, extra, dev, source):
             value += 0.10 * (head.weight - model.upos_clf.weight).square().mean()
             value.backward()
             optimizer.step()
-        scores = {name: score(head, data) for name, data in dev.items()}
+        scores = dict(
+            government=government_score(head, dev["government"]),
+            modern=score(head, dev["modern"]),
+        )
         govt, modern = (scores[k]["correct"] for k in ("government", "modern"))
         if epoch == 0:
             floor = modern - scores["modern"]["total"] // 200
         report["history"].append(scores)
         print(arm, epoch, scores, flush=True)
-        if modern >= floor and (govt, modern) > best:
-            best = govt, modern
+        rank = scores["government"][criterion], govt, modern
+        if modern >= floor and rank > best:
+            best = rank
             report["selected_epoch"] = epoch
             path = folder / "final.pt"
             state = {
