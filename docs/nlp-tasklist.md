@@ -38,6 +38,7 @@
 - [x] [Expand Biblical Hebrew POS supervision](validation/nlp/hebrew-expanded/README.md) with particles, participles and other projected classes. Compare both label sets and match Python and Q8 outputs.
 - [x] [Train Biblical Hebrew component POS](validation/nlp/hebrew-clitics/README.md) with a new literal splitter. Compare the component loss against a matched word-only fit and verify Q8 and cantillated byte offsets.
 - [x] [Compare spelling and context reranking](validation/nlp/hebrew-government/README.md#reranking-the-top-three-pos-tags) with the fixed government Q8 model on 107 newly reserved Hebrew documents, plus Knesset and historical cross-checks.
+- [x] [Compare contextual Hebrew POS continuation](validation/nlp/hebrew-government/README.md#contextual-encoder-continuation) with a matched classifier fit in native F32 and Q8.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

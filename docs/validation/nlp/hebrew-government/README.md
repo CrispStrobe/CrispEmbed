@@ -156,3 +156,82 @@ The snapshot metadata file is named `acad-full-meta.json` in the fit
 recipe. The published Q8 checkpoint is `modern.gguf`. Keep the government
 Q8 checkpoint at `government-head-government/he-q8.gguf`. The two model
 digests and the three projected input digests are recorded in the comparison.
+
+## Contextual encoder continuation
+
+Both continuations start from the published general POS weights and use the
+same mixed replay. The matched control updates the classifier. The context
+arm also updates the upper sentence layer, its gates and the POS hidden
+layer. Inputs use the published splitter. The government, Knesset and
+historical training streams supply 39,565, 16,529 and 1,517 scored surface
+targets respectively, plus aligned component labels. Both fits select
+epoch six under the development guards. [Training protocol](context-protocol.md)
+
+The new audit keeps 370 passages and 12,989 labelled words from 18 documents.
+It covers agriculture offices, environmental policy, a science ministry
+booklet, a statute and a culture ministry notice. The new audit and both
+government comparison panels have zero exact or four-word matches with
+the actual three training streams after screening. [Audit seal](context-seal.json)
+
+| Evaluation panel | Scored words | Published Hebrew | Earlier government Q8 | Matched classifier | Context continuation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| New government audit | 12,989 | 77.10% | 80.35% | 81.55% | 82.53% |
+| Earlier 107-document audit | 44,066 | 78.47% | 80.95% | 81.51% | 82.41% |
+| Original government test | 12,137 | 77.52% | 81.17% | 82.20% | 83.83% |
+| Knesset test | 1,848 | 91.61% | 90.75% | 90.10% | 90.75% |
+| Rashi and Maharil | 1,223 | 77.84% | 75.55% | 76.53% | 77.02% |
+| PostRab miscellaneous | 1,121 | 74.40% | 73.86% | 75.02% | 76.54% |
+
+On the new audit, contextual continuation gains 127 correct tags over the
+matched classifier, or 0.98 points with a paired 95% sentence-bootstrap
+interval of +0.66 to +1.28. It gains 283 tags over the earlier government
+checkpoint, including 331 additional correct nouns and 52 fewer correct
+adjectives. The new audit still needs 1,620 additional correct tags to reach
+95%. The context arm adds 24 correct tags over the published model on
+PostRab miscellaneous and loses 16 on Knesset and ten on Rashi and Maharil.
+The published general checkpoint stays in use.
+[Per-tag scores, fit histories and precision receipts](context-validation.json)
+
+All 45 reference POS choices match in each native F32 and Q8 export.
+`crispembed-diff` records per-sentence score drift. On all six panels,
+F32 and Q8 differ on 104 of 73,384
+scored tags for the classifier fit and 99 of 73,384 for the context fit.
+Keep `mixer.weight`, `arc.weight` and `labels.weight` in F32. All tensors
+outside the POS model compare byte for byte with the earlier government Q8.
+The context continuation changes 12 POS tensors, including the classifier
+and both directions of the upper BiLSTM.
+
+### Reproduce the contextual continuation
+
+Use the full government snapshot, the earlier historical specialist inputs
+and the two pinned Q8 checkpoints. Recover the distilled training weights
+as `he.soft.pt` and their splitter as `he.split.pt`. The F32 syntax input
+is `he_v2_md-f32.gguf`. The receipt pins the native and ggml revisions.
+The fit used PyTorch 2.14.1+cu130 on a Colab Tesla T4.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+cmake -S tools/arabic_nlp -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 2 --target eval-crisp-ar crispembed-quantize crispembed-diff-arabic
+```
+
+Project the two earlier reservations as described above and rebuild
+`he.government-reranker-test.jsonl` with `hebrew_government_rerank.py --seal`.
+Then project and seal the fresh reservation.
+
+```sh
+python tools/nlp/hebrew_government_source.py --context-audit \
+  acad-full-meta.json he.government-context.jsonl annotations-*.json
+python tools/nlp/hebrew_government_context.py seal
+python tools/nlp/hebrew_government_context.py train
+for folder in government-context-head government-context-context; do
+  python tools/nlp/export_v3.py he he_v2_md-f32.gguf "$folder/he-f32.gguf" \
+    --compact "$folder/final.pt" --split he.split.pt
+  build/crispembed-quantize "$folder/he-f32.gguf" "$folder/he-q8.gguf" q8_0 \
+    --tensor-type mixer.weight=f32 --tensor-type arc.weight=f32 --tensor-type labels.weight=f32
+  python tools/nlp/pos_parity.py build/eval-crisp-ar he "$folder/parity.json" \
+    "$folder/he-f32.gguf" "$folder/he-q8.gguf" \
+    --compact "$folder/final.pt" --split he.split.pt --diff build/crispembed-diff-arabic
+done
+python tools/nlp/hebrew_government_context.py evaluate
+```
