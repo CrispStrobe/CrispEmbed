@@ -66,6 +66,21 @@ python tools/nlp/hebrew_clitic_accents.py build/eval-crisp-ar clitics/release.gg
 
 The published runtime enables name calibration and cantillation handling for the measured POS digest. A new fit creates its own digest. The matched control used its measured digest in the benchmark build. See `pack.json` for the published file and `SHA256SUMS` for the download check.
 
+## Partial-alignment experiment
+
+The original splitter used verse views in which every written word has aligned components. The partial projection retains words with uncertain alignment as context. Only words with a component target contribute to splitter training or scoring. Ruth has 2,234 aligned positions across both spellings in this projection, compared with 276 positions in the original splitter development panel. [Corpus counts](source.json) · [Original splitter receipt](splitter.json)
+
+```sh
+python tools/nlp/hebrew_partial_split.py prepare he.partial.jsonl he.partial-source.json
+python tools/nlp/train_split.py he.partial.jsonl he.partial.pt --epochs 12 --affix --seed 291234
+python tools/nlp/hebrew_partial_split.py pack he_v3_biblical-clitics-q8_0.gguf \
+    he.partial.pt he.partial-candidate.gguf he.partial-pack.json
+python tools/nlp/hebrew_clitic_eval.py he_v3_biblical-clitics-q8_0.gguf he.partial-baseline.json
+python tools/nlp/hebrew_clitic_eval.py he.partial-candidate.gguf he.partial-native.json
+```
+
+The candidate export verifies that all POS and syntax tensors match the released checkpoint byte for byte. The full-panel report measures the effect of replacing the splitter.
+
 Re-run the training-form prior after preparing the source projection. Use the published GGUF as input.
 
 ```sh

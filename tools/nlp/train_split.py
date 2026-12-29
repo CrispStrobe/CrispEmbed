@@ -171,8 +171,16 @@ def read(path, split):
             ):
                 raise ValueError("invalid expansion dimensions")
             for w, g, i in zip(words, groups, indices):
-                if not 0 <= i < len(g) or any(
-                    t.split() != [t] or "\0" in t for t in (w, *g)
+                if w.split() != [w] or "\0" in w:
+                    raise ValueError("invalid surface token")
+                if g is None and i is None:
+                    # Preserve the surrounding word features without a split target.
+                    continue
+                if (
+                    not isinstance(g, list)
+                    or not isinstance(i, int)
+                    or not 0 <= i < len(g)
+                    or any(t.split() != [t] or "\0" in t for t in g)
                 ):
                     raise ValueError("invalid surface expansion")
             yield words, groups, indices
@@ -195,6 +203,8 @@ def metrics(rows, guesses, rules, margin, known):
         for word, gold, index, (parts, rep) in zip(
             words, groups, indices, predicted, strict=True
         ):
+            if gold is None:
+                continue
             exact = parts == gold and index == rep
             c["tokens"] += 1
             c["correct"] += exact
@@ -207,6 +217,8 @@ def metrics(rows, guesses, rules, margin, known):
                 c["unseen_predicted"] += len(parts) > 1
                 c["unseen_matched"] += exact and len(parts) > 1
         start = stop
+    if not c["tokens"]:
+        raise ValueError("no aligned splitter evaluation targets")
     result = dict(c, accuracy=c["correct"] / c["tokens"])
     for p in ("", "unseen_"):
         result[p + "precision"] = c[p + "matched"] / max(1, c[p + "predicted"])
@@ -218,9 +230,11 @@ def train(args):
     torch.manual_seed(args.seed)
     device = args.device
     rows = list(read(args.data, "train"))
-    known = {w for ws, _, _ in rows for w in ws}
+    known = {w for ws, gs, _ in rows for w, g in zip(ws, gs) if g is not None}
     targets = [
-        edit(w, tuple(g), i) for ws, gs, ids in rows for w, g, i in zip(ws, gs, ids)
+        edit(w, tuple(g), i) if g is not None else None
+        for ws, gs, ids in rows
+        for w, g, i in zip(ws, gs, ids)
     ]
     counts = Counter(targets)
     counts.pop(IDENTITY, None)
