@@ -1,3 +1,7 @@
+## Biblical Hebrew vowel supervision
+
+Added a screened vowel supervision dataset from 51 public-domain Kaufmann Mishnah tractates. The matched fit with MACULA and Mishnah vowel supervision reaches 94.58% pointed and 92.22% bare word POS on five held-out books. The published clitic model remains in use. [Source, quantization and native comparisons](docs/validation/nlp/hebrew-clitics/README.md#vowel-supervision-for-bare-word-pos)
+
 ## Biblical Hebrew rare-spelling comparison
 
 A native bare-spelling backoff adds 16 correct pointed POS tags on five held-out books. The backoff and a training-form prior together reach 94.97% pointed and 92.35% bare. An auxiliary morphology head improves the Ruth development scores but loses 23 pointed tags relative to its matched control on the five books. The published checkpoint stays in use. [Experiment receipts](docs/validation/nlp/hebrew-clitics/README.md#spelling-backoff-and-morphology-supervision)
