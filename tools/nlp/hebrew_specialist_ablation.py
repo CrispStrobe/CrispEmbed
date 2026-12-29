@@ -23,7 +23,8 @@ def replace_split(base, splitter, written):
     kept = [tensor for tensor in old.tensors if not tensor.name.startswith("split.")]
     for tensor in kept:
         writer.add_tensor(tensor.name, tensor.data, raw_dtype=tensor.tensor_type)
-    add_to_gguf(writer, splitter)
+    if splitter is not None:
+        add_to_gguf(writer, splitter)
     writer.write_header_to_file()
     writer.write_kv_data_to_file()
     writer.write_tensors_to_file()
@@ -50,7 +51,7 @@ def replace_split(base, splitter, written):
             )
     return dict(
         base=digest(base),
-        splitter=digest(splitter),
+        splitter=digest(splitter) if splitter is not None else None,
         sha256=digest(written),
         preserved_tensors=len(preserved),
     )

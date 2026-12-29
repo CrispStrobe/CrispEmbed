@@ -45,9 +45,10 @@ def read_metadata(path, source):
     return by_doc, sha
 
 
-def sentences(records, complete):
-    marker, tokens = None, []
-    for _, index, form, _, tag, *_ in records:
+def sentences(records, total):
+    marker, tokens, last = None, [], 0
+    for row_id, index, form, _, tag, *_ in records:
+        last = int(row_id)
         if index.startswith("# sent_id"):
             if marker is not None:
                 yield marker, tokens
@@ -57,7 +58,7 @@ def sentences(records, complete):
             marker, tokens = match.groups(), []
         elif index and not index.startswith("#") and marker is not None:
             tokens.append((index, normalize("NFC", form), tag))
-    if marker is not None and complete:
+    if marker is not None and last == total:
         yield marker, tokens
 
 
@@ -118,8 +119,8 @@ def project(tokens, counts):
     return surface, pos, components
 
 
-def join_pages(paths, total):
-    entries, hashes, expected = [], [], 1
+def read_pages(paths, total, snapshot):
+    hashes, expected = [], 1
     for path in paths:
         data, sha = read_response(path)
         if data["total"] != total or not isinstance(data["records"], str):
@@ -129,10 +130,16 @@ def join_pages(paths, total):
             if len(row) != 8 or row[0] != str(expected):
                 raise ValueError(f"{path}: expected datastore row {expected}")
             expected += 1
-            entries.append(row)
-    if not entries or len(entries) > total:
+            yield row
+    count = expected - 1
+    if not 1 <= count <= total:
         raise ValueError("unexpected annotation snapshot size")
-    return entries, hashes
+    snapshot.update(
+        annotation_page_sha256=hashes,
+        rows_read=count,
+        total_rows=total,
+        complete_snapshot=count == total,
+    )
 
 
 def main():
@@ -149,10 +156,11 @@ def main():
     source = json.loads(MANIFEST.read_text())
     metadata, meta_sha = read_metadata(args.metadata, source)
     total = source["annotations"]["expected_rows"]
-    records, hashes = join_pages(args.annotation_pages, total)
+    snapshot = {}
+    records = read_pages(args.annotation_pages, total, snapshot)
     selected = set(source["selected_sources"])
     stats, documents, ids, projected = Counter(), set(), set(), []
-    for (doc, number), tokens in sentences(records, len(records) == total):
+    for (doc, number), tokens in sentences(records, total):
         stats["sentences_seen"] += 1
         if metadata.get(doc) not in selected:
             stats["publisher_excluded"] += 1
@@ -183,10 +191,7 @@ def main():
         annotation_resource=source["annotations"]["resource_id"],
         metadata_resource=source["metadata"]["resource_id"],
         metadata_sha256=meta_sha,
-        annotation_page_sha256=hashes,
-        rows_read=len(records),
-        total_rows=total,
-        complete_snapshot=len(records) == total,
+        **snapshot,
         documents=len(documents),
         statistics=dict(stats),
         output_sha256=hashlib.sha256(data).hexdigest(),

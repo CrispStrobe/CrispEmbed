@@ -362,3 +362,27 @@ bash tools/nlp/eval_hebrew_context_vowels.sh
 ```
 
 Pass `--device cpu` to fit on a CPU worker. The export keeps the learned splitter parameters and three syntax matrices in F32 and quantizes the other eligible tensors to Q8.
+
+## Segmentation diagnostic with the frozen tagger
+
+The diagnostic asks how much the released Hebrew tagger changes when it receives annotated boundaries and representatives. It makes a second GGUF with the splitter removed and verifies that the POS and syntax tensors retain their original types, dimensions and bytes. The evaluator supplies component strings to the second GGUF and gathers their representative tags. It first requires the reconstructed predictions to match the normal native splitter on every word.
+
+One input uses annotated literal boundaries and takes the component with the greatest character overlap with the original predicted representative. A tie selects the later component. When the prediction rewrites the spelling, this comparison keeps the predicted split. A second input supplies both the annotated boundaries and the annotated representative. Unresolved annotations keep the original model input. The output reports whole-panel and annotated-subset comparisons as well as errors grouped by split agreement.
+
+The frozen Rashi and Maharil panel has 1,223 POS targets. The annotations give literal alignments for 1,057 of them, including 270 written words with multiple components. The diagnostic also uses Sefer HaChinuch, the screened PostRab miscellaneous passages and the pinned Knesset test split.
+
+| Panel | Scored words | Published splitter | No split | Annotated boundaries | Annotated boundaries and representatives |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sefer HaChinuch development | 243 | 196 | 159 | 198 | 201 |
+| Rashi and Maharil | 1,223 | 952 | 796 | 988 | 999 |
+| PostRab miscellaneous | 1,121 | 834 | 715 | 858 | 878 |
+| Modern Knesset | 1,848 | 1,693 | 1,486 | 1,723 | 1,733 |
+
+Counts are correct POS tags. Annotated boundaries and representatives add 47 correct tags on Rashi and Maharil, from 77.84% to 81.68%. The paired 95% sentence-bootstrap interval is +2.52 to +5.20 percentage points. The published tagger already has the correct split and representative on 161 of its 271 errors on that panel. Supplying the annotated parts changes tags on surrounding words too. The diagnostic places a limit on the gain observed from segmentation with these frozen weights. [Native results and tensor preservation](split-ceiling.json)
+
+Use the historical transfer inputs and build `eval-crisp-ar` on a hosted worker to run the comparison.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_split_ceiling.py
+```
