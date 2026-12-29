@@ -147,6 +147,11 @@ def main():
     parser.add_argument("metadata", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("annotation_pages", type=Path, nargs="+")
+    parser.add_argument(
+        "--reservation",
+        action="store_true",
+        help="Project the separate evaluation sources.",
+    )
     args = parser.parse_args()
     report_path = args.output.with_suffix(".json")
     if args.output.suffix != ".jsonl":
@@ -158,7 +163,11 @@ def main():
     total = source["annotations"]["expected_rows"]
     snapshot = {}
     records = read_pages(args.annotation_pages, total, snapshot)
-    selected = set(source["selected_sources"])
+    selected = set(
+        source["reservation_sources" if args.reservation else "selected_sources"]
+    )
+    if args.reservation and selected.intersection(source["selected_sources"]):
+        raise ValueError("the evaluation sources overlap the original source selection")
     stats, documents, ids, projected = Counter(), set(), set(), []
     for (doc, number), tokens in sentences(records, total):
         stats["sentences_seen"] += 1
@@ -196,6 +205,8 @@ def main():
         statistics=dict(stats),
         output_sha256=hashlib.sha256(data).hexdigest(),
     )
+    if args.reservation:
+        receipt["reserved_sources"] = sorted(selected)
     write_atomic(args.output, data)
     write_atomic(
         report_path, (json.dumps(receipt, ensure_ascii=False, indent=2) + "\n").encode()
