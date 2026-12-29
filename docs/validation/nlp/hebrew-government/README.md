@@ -6,7 +6,7 @@ The catalogue lists Other (Open). The portal’s dataset license permits redistr
 
 For a multiword token the converter assigns written-word POS only if one component carries a lexical tag from the selected classes. Multiword tokens without a unique lexical representative are left unlabelled. Literal split supervision requires the component spellings to concatenate to the original token. The result uses the historical Hebrew experiment’s written-word record format and carries no dependency annotations.
 
-The first 3,000 datastore rows yield 29 complete sentences from seven Bank of Israel documents. The pilot has 1,286 written words, 1,226 projected POS targets and 540 literal splits with a representative tag. Those counts measure the projection. Full corpus coverage, overlap with the released model’s training inputs and native accuracy still need measurement. [Pilot receipt](pilot.json)
+The first 3,000 datastore rows yield 29 complete sentences from seven Bank of Israel documents. The pilot has 1,286 written words, 1,226 projected POS targets and 540 literal splits with a representative tag. The complete snapshot has 643,505 datastore rows. After the first-party and structure filters, the projection retains 3,029 sentences from 667 documents, including 94,011 written-word POS targets and 37,024 labelled literal splits. [Pilot receipt](pilot.json) · [Full snapshot receipt](snapshot.json)
 
 ## Reproduce the pilot
 
@@ -22,4 +22,35 @@ curl -fsSG "$api" \
   --data 'limit=3000' --data 'records_format=csv' \
   --data-urlencode 'sort=_id asc' -o annotations.json
 python tools/nlp/hebrew_government_source.py metadata.json he.government-pilot.jsonl annotations.json
+```
+
+For the full snapshot, fetch consecutive 20,000-row pages through offset 640,000 using the same sort, then pass the page files in order to the converter. The full receipt pins each page hash and the resulting JSONL digest.
+
+## POS comparison with frozen encoders
+
+The fit holds out complete documents within each publisher group. It screens exact and four-word overlap with the released model’s training inputs, its modern controls and the annotated PostRab text. The development and test folds are also screened against each other and kept out of the training fold. Both arms freeze the character and context encoders and start from the published Hebrew POS projection. The control draws both training streams from Knesset. The government arm replaces the second stream with government POS and literal-component targets.
+
+Government development selects the epoch subject to a half-point Knesset development guard. Native Q8 evaluation uses the reserved government documents, the Knesset test set and two historical Hebrew panels. The export keeps the original syntax projections and splitter parameters in F32.
+
+After overlap screening, government replay uses 39,750 written-word tags across 1,422 sentences from 412 documents. Government development keeps 73 documents and the held-out government panel keeps 81.
+
+| Evaluation panel | Scored words | Published Hebrew | Matched control | Government replay |
+| --- | ---: | ---: | ---: | ---: |
+| Held-out government documents | 12,137 | 9,408 | 9,475 | 9,851 |
+| Knesset test | 1,848 | 1,693 | 1,693 | 1,677 |
+| Rashi and Maharil | 1,223 | 952 | 941 | 924 |
+| PostRab miscellaneous | 1,121 | 834 | 826 | 828 |
+
+Government replay adds 443 correct tags over the published model on the government panel, from 77.52% to 81.17%. The paired 95% sentence-bootstrap interval is +3.07 to +4.22 percentage points. Against the matched control it adds 376 correct tags (+3.10 points, interval +2.57 to +3.63). It loses 16 Knesset tags and 28 Rashi and Maharil tags relative to the published model. Across the two continuation exports, only the POS projection weights and bias change. The production alias stays on the published Hebrew checkpoint.
+
+The gain on government documents includes 472 more correct nouns and 150 more correct punctuation tags, alongside 97 fewer correct verbs and 43 fewer correct adjectives. The government test has 6,438 nouns among its 12,137 scored words. Per-class results make this trade-off visible.
+
+Both Q8 exports match all 45 reference decisions in `crispembed-diff`. On the four evaluation panels, native Q8 agrees with F32 on 32,597 of 32,658 scored decisions across the two fits. [Document split, fit history, per-class results and precision comparisons](validation.json)
+
+After preparing the historical specialist inputs and the full `he.government.jsonl` snapshot, run the fit and evaluation from the same directory.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_government_fit.py
+bash tools/nlp/eval_hebrew_government.sh
 ```
