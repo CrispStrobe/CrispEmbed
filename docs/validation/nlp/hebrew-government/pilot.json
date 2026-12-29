@@ -1,0 +1,23 @@
+{
+  "dataset_id": "52375644-64a6-4701-bac5-ffe581de8b2e",
+  "annotation_resource": "10a77ebc-5992-4a5d-b65c-e3a6932d9a0f",
+  "metadata_resource": "3b7b5db5-4198-4499-9a6c-568f9b3d154e",
+  "metadata_sha256": "81bac116d4980889f5be5786cce8d415c51aa972a4b798f75f1a4fc1f984061c",
+  "annotation_page_sha256": [
+    "f65bb8f420580dd428f55d11fb9b6d9c852547bb6b55dd515b4b2355d6687d75"
+  ],
+  "rows_read": 3000,
+  "total_rows": 643505,
+  "complete_snapshot": false,
+  "documents": 7,
+  "statistics": {
+    "sentences_seen": 29,
+    "scored_words": 1226,
+    "words": 1286,
+    "multiword": 674,
+    "literal_split": 590,
+    "labeled_literal_split": 540,
+    "sentences_kept": 29
+  },
+  "output_sha256": "cb1c8bcc5dae1a0b51239c5b71d0afd2d228fe5b69f6a339b74db2a60057e976"
+}
