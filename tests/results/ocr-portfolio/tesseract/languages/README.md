@@ -51,3 +51,23 @@ changes automatic routing. Pass a different alias to revert.
 crispembed -m tesseract-pol --auto-download --ocr pol-0.png -t 1
 crispembed -m tesseract-pol-f32 --auto-download --ocr pol-1.png -t 1
 ```
+
+## Separate direction from character mistakes
+
+Run `python3 tools/tesseract_languages_order.py` from the repository root
+to replay [the recorded predictions](order.json). This diagnostic only
+accepts unmarked, space-separated words in a single alphabet, with at most
+one isolated integer. It reverses word order and the letters of each word,
+preserving digit order. It leaves unsupported inputs for review. Apply it
+only to the raw visual-order predictions from this comparison.
+
+| Language | Exact raw F32 / F16 | Exact after direction correction F32 / F16 | Unresolved |
+|---|---|---|---|
+| Persian | 0 / 0 | 4 / 4 | Official Tesseract still missed one line |
+| Hebrew | 0 / 0 | 2 / 2 | Extra punctuation on the first and fourth lines |
+
+These are post-hoc diagnostics on the same development set. The raw
+recognitions and release criteria are unchanged. Correcting direction
+does not remove punctuation, reconstruct marks or qualify either model
+for distribution. Check new crops and mixed-script controls before
+enabling a decoder change.

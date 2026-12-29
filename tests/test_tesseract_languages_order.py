@@ -1,0 +1,32 @@
+"""Replay saved raw predictions without rerunning or retuning a recognizer."""
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from tesseract_languages_order import PANEL, compare, logical_candidate
+
+
+class OrderTest(unittest.TestCase):
+    def test_numeric_run_stays_intact(self):
+        for number in ("0123", "۰۱۲۳", "٠١٢٣"):
+            self.assertEqual(logical_candidate(number + " هرامش", "fas"), "شماره " + number)
+        self.assertEqual(logical_candidate("123 רפסמ", "heb"), "מספר 123")
+        self.assertEqual(logical_candidate("םלוע םולש", "heb"), "שלום עולם")
+
+    def test_do_not_guess(self):
+        for text in ("", " ", "123", "123 456 םש", "1۲ רפסמ", "a םש", "םש  םש", "םש ",
+                     "123םש", "םֵש", ".םש", "םש:", "םש\n", "םש\u200f", "םש\u200c", "<class>"):
+            self.assertIsNone(logical_candidate(text, "heb"), text)
+        self.assertIsNone(logical_candidate("םש", "fas"))
+        self.assertIsNone(logical_candidate("مالس", "heb"))
+
+    def test_frozen_predictions(self):
+        result = compare(json.loads((PANEL / "report.json").read_text()))
+        for language, count in (("heb", 2), ("fas", 4)):
+            for readings in result[language].values():
+                self.assertEqual(len(readings), 4)
+                self.assertEqual(sum(r["exact_before"] for r in readings), 0)
+                self.assertEqual(sum(r["exact_after"] for r in readings), count)
+                self.assertEqual(sum(r["candidate"] is None for r in readings), 4 - count)
