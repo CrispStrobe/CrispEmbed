@@ -40,6 +40,8 @@ We also continued training the full POS network for five epochs from the 31-book
 
 A [separate calibration](hebrew-name-calibration.json) added two points to the proper-noun logit for spellings absent from the supervised training. Ruth improved by 22 decisions across both views. The five-book panel lost seven pointed and three unpointed decisions, so the released variant uses the dictionary evidence.
 
+The [combined experiment](hebrew-rare-with-names.json) applies the released four-point dictionary margin to the rare-word Q8 checkpoint without refitting it. This reaches 93.91% pointed and 92.15% unpointed on the five-book panel, and 95.96% pointed and 94.81% unpointed on Judges and Malachi. The continuation loses nine decisions on Knesset before applying the dictionary. The published variant uses the original 31-book tensors. The combined result comes from one training seed.
+
 ## Reproduction
 
 Follow the [31-book setup](../hebrew-library/README.md#reproduction), then save the pinned model to `baseline/library.gguf`. Keep the same screened training partitions and original replay. Use the existing native evaluator and quantization tools.
@@ -52,4 +54,10 @@ python tools/nlp/hebrew_name_calibration.py
 python tools/nlp/hebrew_name_lexicon.py
 python tools/nlp/export_hebrew_names.py baseline/library.gguf hebrew-name-lexicon.json he_v3_biblical-library-names-q8_0.gguf
 python tools/nlp/hebrew_name_lexicon.py --native-model he_v3_biblical-library-names-q8_0.gguf
+```
+
+To reproduce the combined experiment at the released margin, use the training report and exported rare-word checkpoint from the same directory.
+
+```sh
+python tools/nlp/hebrew_name_lexicon.py --rare-training-report hebrew-oov.json
 ```
