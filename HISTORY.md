@@ -1,3 +1,7 @@
+## Biblical Hebrew rare-spelling comparison
+
+A native bare-spelling backoff adds 16 correct pointed POS tags on five held-out books. The backoff and a training-form prior together reach 94.97% pointed and 92.35% bare. An auxiliary morphology head improves the Ruth development scores but loses 23 pointed tags relative to its matched control on the five books. The published checkpoint stays in use. [Experiment receipts](docs/validation/nlp/hebrew-clitics/README.md#spelling-backoff-and-morphology-supervision)
+
 ## Biblical Hebrew clitic supervision
 
 The new checkpoint adds literal segmentation and component POS to the 31-book Biblical Hebrew fit. It learns from aligned MACULA morphology and exposes the results through native JSON, including source cantillation. The optional selector uses a separate verified GGUF. [Training and tests](docs/validation/nlp/hebrew-clitics/README.md)

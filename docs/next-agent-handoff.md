@@ -8,6 +8,8 @@ Check the [claims](../PLAN.md#ocr-claims) before resuming an older task.
 
 Keep Ichkil preferred for Arabic and treat [Crisp Tashkeel](validation/nlp/vowels/README.md) as experimental. The [POS report](validation/nlp/context/README.md) records rejected continuations and the remaining error counts. The new review passages need independent annotation before evaluation. Measure both POS and span agreement before proposing a default change.
 
+For Biblical Hebrew, use the [clitic benchmarks](validation/nlp/hebrew-clitics/README.md#spelling-backoff-and-morphology-supervision). The paired auxiliary morphology fit regressed on pointed text, and the backoff with a training-form prior fell short of 95% on both held-out spellings. Keep the published Q8 artifact in the apps and demo while testing bare-form generalization. For a spelling-supervision experiment, pin the permissive vocalized CrispFolio editions by version, screen their text for overlap with every Hebrew POS evaluation panel and compare against a fit with the same POS and modern replay data.
+
 ## Current entry — 3 December 2026
 
 See the [actual-results and resumption handoff](validation/qualification-20261203/STATUS.md)
