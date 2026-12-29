@@ -1,3 +1,7 @@
+## Cantillation in Biblical Hebrew
+
+The [31-book Hebrew comparison](docs/validation/nlp/hebrew-library/README.md#cantillated-text) gains 21 correct tags on Jonah and 220 on Esther by ignoring cantillation in the POS input. The native check reproduces the pointed control at all 5,028 original word spans across three books.
+
 ## Biblical Hebrew trained on 31 books
 
 The optional model uses 185,194 coarse labels across 31 books. Two seeds were measured on Jonah, Esther, Nehemiah, Amos and Song of Songs. Additional checks cover unseen forms, precision drift on Ruth and native versus browser JSON. General Hebrew stays the default. [Training and evaluation](docs/validation/nlp/hebrew-library/README.md)

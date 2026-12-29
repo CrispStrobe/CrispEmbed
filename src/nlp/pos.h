@@ -4,6 +4,7 @@
 #include "ggml-cpu.h"
 #include <unordered_map>
 #include <numeric>
+#include <algorithm>
 
 namespace crispnlp {
 // CPU inference for character and sentence LSTMs. Recurrent state is per call.
@@ -11,7 +12,7 @@ class Tagger {
     using Vec = std::vector<float>;
     using Words = std::vector<std::string>;
     using Index = std::unordered_map<std::string, size_t>;
-    bool compact;
+    bool compact, strip_hebrew_accents;
     Splitter splitter;
     Words tags;
     Index chars, words, pre;
@@ -103,8 +104,9 @@ class Tagger {
     }
 
 public:
-    Tagger(gguf_context * meta, ggml_context * raw)
-        : compact(gguf_find_key(meta, "pos.training_sha256") >= 0), splitter(meta, raw), tags(strings(meta, "upos")) {
+    Tagger(gguf_context * meta, ggml_context * raw, bool strip_accents = false)
+        : compact(gguf_find_key(meta, "pos.training_sha256") >= 0), strip_hebrew_accents(strip_accents),
+          splitter(meta, raw), tags(strings(meta, "upos")) {
         if (tags.size() > 64) throw std::runtime_error("invalid POS classes");
         for (auto & s : strings(meta, "lower")) {
             auto u = py_str::from_utf8(s);
@@ -162,7 +164,20 @@ public:
              std::vector<crisparabic::PosSpan> * spans = nullptr) const {
         Words surface, expanded;
         std::vector<size_t> indices;
-        for (size_t i = s.begin; i < s.end; ++i) surface.push_back(doc.tokens[i].text);
+        for (size_t i = s.begin; i < s.end; ++i) {
+            surface.push_back(doc.tokens[i].text);
+            if (!strip_hebrew_accents) continue;
+            // Keep the original token and offsets. Remove only U+0591..U+05AF
+            // from the POS input of Hebrew words, retaining vowel points.
+            auto u = py_str::from_utf8(surface.back());
+            if (!std::any_of(u.begin(), u.end(), [](char32_t c) { return c >= 0x05d0 && c <= 0x05ea; }))
+                continue;
+            auto last = std::remove_if(u.begin(), u.end(), [](char32_t c) { return c >= 0x0591 && c <= 0x05af; });
+            if (last != u.end()) {
+                u.erase(last, u.end());
+                surface.back() = py_str::to_utf8(u);
+            }
+        }
         splitter.expand(surface, expanded, indices, &out.segments);
         std::vector<Vec> x;
         std::unordered_map<std::string, size_t> cache;
@@ -195,6 +210,11 @@ public:
             for (float v : scores)
                 if (!std::isfinite(v)) throw std::runtime_error("nonfinite POS score");
             if (!spans) append(out.pos_logits, scores);
+            // The biblical projection omits punctuation. Keep standalone
+            // maqaf, paseq and sof pasuq out of the stem classes.
+            if (strip_hebrew_accents && (expanded[i] == "\u05be" || expanded[i] == "\u05c0" ||
+                                         expanded[i] == "\u05c3"))
+                return std::string("PUNCT");
             return tags[std::max_element(scores.begin() + 4, scores.end()) - scores.begin()];
         };
         if (!spans) {
