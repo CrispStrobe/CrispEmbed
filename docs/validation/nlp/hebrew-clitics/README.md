@@ -299,6 +299,10 @@ The general Hebrew default now removes Hebrew vowel points and cantillation from
 
 On the frozen *Sha’arei Teshuvah* audit the published model improves from 86 of 231 (37.23%) to 200 of 231 (86.58%) with the runtime change. The change fixes 123 decisions and breaks nine. The paired 95% sentence-bootstrap interval is +42.42 to +56.52 percentage points. The resulting logits exactly match the original bare input on all 266 words. The previous and updated runtimes give identical POS, dependency and entity outputs on 1,952 bare modern Hebrew words and 5,028 pointed words with the Biblical clitic model. The evaluation also verifies 398 component spans and checks that every non-space source byte is covered. [Runtime verification](historical-transfer.json)
 
+### Remaining historical errors
+
+The current runtime confuses nouns and verbs in 13 of the 31 remaining *Sha’arei Teshuvah* errors and 53 of the 287 errors in the PostRab miscellaneous panel. In the miscellaneous panel it also predicts adjectives for 23 nouns and 13 verbs. A useful next training set would annotate full clauses with noun, adjective and verb ambiguity, including participles and words with attached clitics. Sample several permissively licensed works and split them by work before fitting. Reserve the panels above as transfer checks and use independent historical development labels to select the model.
+
 ### Reproduce the transfer check
 
 Use the same historical datasets, published checkpoint files and hosted build targets as for the specialist experiment. Save the verified splitter-only GGUF from the previous ablation at `modern-adapted-split.gguf`; its digest is in that receipt.
