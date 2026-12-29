@@ -55,3 +55,34 @@ class ScoreTest(unittest.TestCase):
         for bad in (scores[:-1], [float("nan")] * 8, [-1] * 8):
             with self.assertRaises(ValueError):
                 expected_scores("123 רפסמ", bad, "heb")
+
+
+class NativeReceiptTest(unittest.TestCase):
+    def test_complete_native_receipt(self):
+        from tesseract_languages_native_order import STAGES
+        import math
+        rows = json.loads((PANEL / "native-order.json").read_text())
+        frozen = json.loads((PANEL / "report.json").read_text())["models"]
+        expected = {(f"{lang}-{i}.png", p): (lang, line)
+                    for lang, model in frozen.items() for i, line in enumerate(model["lines"])
+                    for p in ("f32", "f16")}
+        self.assertEqual(len(rows), len(expected))
+        for row in rows:
+            precision = row["precision"]
+            lang, line = expected.pop((row["image"], precision))
+            self.assertEqual(row["truth"], line["truth"])
+            self.assertIs(row["explicit_off_equal"], True)
+            raw = line["native"][precision]["text"]
+            logical = (logical_candidate(raw, lang) or raw) if lang in ("heb", "fas") else raw
+            for key, text in (("default", raw), ("enabled", logical)):
+                result = row[key]
+                self.assertEqual(result["text"], text)
+                self.assertEqual(result["matches_visual_reference"], text == line["numpy"])
+                self.assertEqual(result["exit_code"], int(text != line["numpy"]))
+                self.assertEqual(tuple(result["stages"]), STAGES)
+                for metrics in result["stages"].values():
+                    self.assertTrue(all(math.isfinite(x) for x in metrics.values()))
+                    self.assertTrue(0.99 <= metrics["cos_min"] <= 1.000001)
+                    self.assertTrue(0 <= metrics["mean_abs"] <= metrics["max_abs"])
+            self.assertEqual(row["default"]["stages"], row["enabled"]["stages"])
+        self.assertFalse(expected)

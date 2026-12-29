@@ -3,8 +3,9 @@
 The [frozen visual transcripts](tests/results/ocr-portfolio/tesseract/languages/README.md#separate-direction-from-character-mistakes)
 recover four Persian and two Hebrew lines out of four per language in a
 Python replay at both precisions. Two Hebrew lines retain spurious
-punctuation. The opt-in native implementation has a separate replay
-for stage parity, digit ordering and unchanged Polish output. Both RTL
+punctuation. The [native replay](tests/results/ocr-portfolio/tesseract/languages/README.md#native-replay-results)
+reproduced both counts with unchanged Polish output and all 648 numerical
+stage comparisons passing. The raw F16 Hebrew colon mismatch remains. Both RTL
 models remain unpublished pending independent evaluation.
 
 ## Expanded Biblical Hebrew POS

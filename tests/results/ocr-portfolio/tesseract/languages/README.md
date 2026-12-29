@@ -101,3 +101,49 @@ code 1 from the diff. The replay verifies that diagnostic and compares
 the enabled transcript separately with the Python ordering rule.
 All nine numerical comparisons must pass in every mode. A successful
 replay alone does not qualify a model for publication.
+
+### Native replay results
+
+The [native replay](native-order.json) at `e71ac1ed9` on Linux x86-64 CPU
+passed the standalone C++ unit test. All 648 stage comparisons passed
+across 12 lines, two precisions, three modes and nine stages. Explicit
+off matched default on all 24 pairs. The printed stage metrics were
+identical across modes. This comparison uses the precision printed by
+the harness. It does not establish bitwise equality of activations.
+
+| Language | Exact raw → enabled per precision | Lowest cosine F32 / F16 | Stage at minimum |
+|---|---|---|---|
+| Polish | 4 → 4 | 0.999972 / 0.999972 | max pool |
+| Hebrew | 0 → 2 | 0.999998 / 0.999998 | convolution FC |
+| Persian | 0 → 4 | 0.999986 / 0.999985 | max pool |
+
+The raw visual reference matched 23/24 native reads. The Hebrew F16
+colon is the exception. Enabling logical order deliberately changes 12
+more reads relative to that reference. The receipt preserves each diff
+exit code. The comparison with human-readable truth is a separate check.
+
+## Native confidence checks
+
+Build the optional score probe against the same CPU backend. Supply the
+DejaVu Sans font pinned in `report.json` and Pillow with libraqm. Run
+from the repository root.
+
+```sh
+cmake --build build --target test-tesseract-rtl-order-scores
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/tesseract_languages_scores.py \
+  build data /path/to/DejaVuSans.ttf scores.json
+```
+
+The probe reads the public line recognizer's character, word and sequence
+confidence APIs. Each score is printed with nine significant digits to
+round-trip a float. For greedy decoding the Python oracle reverses the
+score vector, then restores the integer span's internal order. Explicit
+off must equal the default. Aggregate scores must stay fixed. Width-two
+beam search must keep its empty character score vector. On Hebrew and
+Persian the new option has priority when both ordering flags are set.
+
+The additional fixtures use 44-pixel type and right-to-left shaping.
+They include four simple and three mixed or marked lines per language.
+The safeguard examines the recognizer's output. If OCR drops a mark or
+misreads Latin characters, the remaining prediction can still look like
+a simple line. These checks cover individual crops only.
