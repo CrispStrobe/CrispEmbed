@@ -95,3 +95,24 @@ failure. The CLI at `434e6fd3b` included the subsequent Hebrew library
 registry entry. On 0.8B it returned the reference text and failed with
 distinct messages for a 257-token request and truncation at one token.
 The two alternate recipes retain their earlier CLI checks.
+
+## Preserve lines on a small single-column form
+
+Use a local combined model, its sibling tokenizer, the shared library,
+Pillow and NumPy. Enable the same variables as for the CPU CLI above.
+The following command reads the three-line room card.
+
+```bash
+python tools/nuqta_ocr_read_lines.py build/libcrispembed.so \
+  /path/to/nuqta-08b-q4_k-mixed.gguf \
+  tests/results/ocr-portfolio/nuqta/08b/pages/room.png
+```
+
+This opt-in reader loads one model, composites transparency on white
+and applies the [same gap rule](../../../../tools/nuqta_ocr_lines.py)
+as the [original experiment](08b/pages.md). It reads up to eight
+horizontal bands in order and prints the result only when every band
+returns one nonempty line. Inspect numbers and marks against the image.
+The gap rule can split detached marks or join close lines. Avoid tables,
+columns, ruling, tilted scans and photographs. Each strip is still subject
+to the native image and token limits. The default recognizer is unchanged.
