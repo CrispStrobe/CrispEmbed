@@ -30,19 +30,19 @@ def measured(base, candidate, gold, known):
     return overall
 
 
-def main():
+def compare_models(arms, output, extra_pairs=()):
     docs = V3.parent / "hebrew-clitics"
     pins = read(docs / "source.json")["partitions"]
     rows = {k: prepare(Path(f"he.clitics-{k}.jsonl"), p) for k, p in pins.items()}
     models = {
         "released": Path("released.gguf"),
-        **{a: Path(a, "release.gguf") for a in ARMS},
+        **{a: Path(a, "release.gguf") for a in arms},
     }
     check(
         digest(models["released"]) == read(docs / "pack.json")["sha256"],
         "wrong release",
     )
-    for a in ARMS:
+    for a in arms:
         check(
             digest(models[a]) == read(Path(a, "pack.json"))["sha256"],
             f"wrong model {a}",
@@ -62,7 +62,11 @@ def main():
                 for name, model in models.items()
             }
             key = f"{panel}-{style}"
-            pairs = [("released", a) for a in ARMS] + [(ARMS[0], a) for a in ARMS[1:]]
+            pairs = [
+                *(("released", a) for a in arms),
+                *((arms[0], a) for a in arms[1:]),
+                *extra_pairs,
+            ]
             reports[key] = {}
             for ref, arm in pairs:
                 result = measured(guesses[ref], guesses[arm], gold, seen)
@@ -76,8 +80,8 @@ def main():
                     result["sentence_percentile_95"],
                     flush=True,
                 )
-    Path("vowels-paired.json").write_text(json.dumps(reports, indent=2) + "\n")
+    output.write_text(json.dumps(reports, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    compare_models(ARMS, Path("vowels-paired.json"))

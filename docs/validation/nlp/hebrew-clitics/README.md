@@ -192,3 +192,45 @@ python tools/nlp/hebrew_vowel_fit.py
 bash tools/nlp/eval_hebrew_morphology.sh vowels
 python tools/nlp/hebrew_vowel_compare.py
 ```
+
+## Manually annotated post-Rabbinic Hebrew
+
+The historical replay experiment adds human POS labels in new written contexts. Rachel Tal, Shlomit Fuchs, Orly Albeck, Elisheva Brauner, Yitzchak Lindenbaum, Ephraim Meiri and Avi Shmidman released the original post-Rabbinic Hebrew corpus under CC BY 4.0. The input is the authors’ August 2025 CoNLL-U snapshot. The subsequent Universal Dependencies distribution lists CC BY-SA 4.0 and is outside this training recipe. [Original paper and license grant](https://aclanthology.org/2025.tlt-1.11.pdf#page=5) · [Pinned authors’ file](https://github.com/ERC-Midrash/UD_Hebrew-PostRab/blob/6642425ebc6e1bff5bf51d57d0c6ae124a6aabb3/he_postrab-ud.conllu) · [UD license](https://universaldependencies.org/treebanks/he_postrab/index.html)
+
+Use the identified works *Igeret Orhot Olam*, *Sefer HaChinuch* and *Shulchan Arukh* for replay. Reserve *Rashi on the Torah* and *Sefer Maharil* for evaluation. The extractor drops the 95 passages grouped under the miscellaneous source label. It checks normalized whole passages and four-word sequences against the Biblical and modern POS inputs. The screen also uses the complete Judges and Malachi books and excludes historical replay passages that overlap the reserved works. Shorter quotations and orthographic variants can survive this screen.
+
+The retained training set has 85 passages, 1,921 written words and 1,164 noun, verb or proper-name targets. The reserved works contribute 112 passages and 1,353 written words. The source projection uses the single dependency head external to a multiword token as its written-word label. Component labels require exact literal decomposition. The trainer projects AUX to VERB for the Biblical tagger and preserves the original historical tags for evaluation.
+
+### Matched training
+
+All three fits use the same released POS training weights, partial splitter, 12,000 Biblical verse pairs and 2,400 modern replay examples. The first uses that shared training data. The second adds 85 bare Biblical verses picked from the unused training verses by written length, totalling 1,753 words. The third adds the 85 screened historical passages. The additional replay batches use the same schedule and loss weight 0.25. Ruth selects checkpoints with twice the bare word score plus the pointed word score. The five Biblical held-out books and the two reserved historical works supply separate native checks.
+
+### Native results
+
+Ruth selects epochs 3, 4 and 2 for the shared-data fit, extra Biblical fit and historical fit, respectively. The historical replay supplies 745 POS targets for bare forms absent from the Biblical training counts. These include 346 nouns, 273 verbs and 10 proper names.
+
+| Model | Five Biblical books, pointed | Five Biblical books, bare | Rashi and Maharil, original POS |
+| --- | ---: | ---: | ---: |
+| Published clitic checkpoint | 94.77% | 92.27% | 70.73% |
+| Shared-data fit | 94.61% | 92.16% | 70.65% |
+| Extra Biblical replay | 94.60% | 92.18% | 70.65% |
+| Extra post-Rabbinic replay | 94.45% | 92.02% | 73.02% |
+
+On the 1,223 scored historical words, the post-Rabbinic fit adds 28 correct tags over the published model. The paired 95% sentence-bootstrap interval is +0.90 to +3.85 percentage points. Rashi contributes 21 recovered tags and Maharil contributes seven. With AUX mapped to VERB, the historical score rises from 72.04% to 74.16%. [Historical panels, original and mapped tags](historical-validation.json)
+
+On the five Biblical books, the same fit loses 39 pointed tags and 30 bare tags against the published model across 12,037 targets per spelling. Correct bare tags on the 1,878 unseen forms fall from 1,461 to 1,456. On screened Judges and Malachi, the fit gains 42 bare tags and reaches 94.63%. The published checkpoint remains the release. [Paired Biblical comparisons](historical-paired.json)
+
+All three Q8 files match 45 of 45 F32 reference decisions and pass the cantillation offset checks over 5,028 words. The split table, head and bias and the syntax mixer, arc and label projections are F32. [Quantization, tensor types and modern controls](historical-validation.json)
+
+### Reproduce the historical comparison
+
+Use the input checkpoints and hosted build targets from the previous section. The extraction also reads the pinned MACULA archive and modern source files used to produce the clitic data.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_clitic_source.py
+python tools/nlp/hebrew_historical_source.py
+python tools/nlp/hebrew_historical_fit.py
+bash tools/nlp/eval_hebrew_morphology.sh historical
+python tools/nlp/hebrew_historical_eval.py
+```

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Evaluate the local morphology or vowel-supervision checkpoints.
+# Evaluate the local checkpoints from the Hebrew POS continuation experiments.
 set -euo pipefail
 case "${1:-morphology}" in
     morphology) prefix=morph; arms=(morph-control morph-aux);;
     vowels) prefix=vowels; arms=(vowels-control vowels-macula vowels-mishnah);;
-    *) echo "Usage: $0 [morphology|vowels]" >&2; exit 2;;
+    historical) prefix=historical; arms=(historical-control historical-biblical historical-postrab);;
+    *) echo "Usage: $0 [morphology|vowels|historical]" >&2; exit 2;;
 esac
 export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 mkdir -p baseline

@@ -1,3 +1,7 @@
+## Post-Rabbinic Hebrew POS replay
+
+Added the screened, manually annotated original post-Rabbinic treebank. Replay raises POS from 70.73% to 73.02% on reserved Rashi and Maharil passages. It scores 94.45% pointed and 92.02% bare on the five Biblical books. The published clitic checkpoint remains in use. [Source, matched fits and native tests](docs/validation/nlp/hebrew-clitics/README.md#manually-annotated-post-rabbinic-hebrew)
+
 ## Biblical Hebrew vowel supervision
 
 Added a screened vowel supervision dataset from 51 public-domain Kaufmann Mishnah tractates. The matched fit with MACULA and Mishnah vowel supervision reaches 94.58% pointed and 92.22% bare word POS on five held-out books. The published clitic model remains in use. [Source, quantization and native comparisons](docs/validation/nlp/hebrew-clitics/README.md#vowel-supervision-for-bare-word-pos)
