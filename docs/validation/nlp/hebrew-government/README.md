@@ -235,3 +235,71 @@ for folder in government-context-head government-context-context; do
 done
 python tools/nlp/hebrew_government_context.py evaluate
 ```
+
+## Mixed-source reranking
+
+The published general Hebrew Q8 and the contextual continuation provide up
+to five candidates per word. A matched comparison learns from the native
+scores with and without spelling and neighboring-word evidence. Both fit
+on the same permissive government, Knesset and historical Hebrew partitions.
+The loss uses 39,226 government, 16,493 Knesset and 1,501 historical
+written-word targets whose tags appear among the candidates. Government
+development selects the penalty and threshold under a Knesset and Sefer
+HaChinuch development guard. The lexical run raises government development
+from 6,285 to 7,105 correct tags with a penalty of 0.03 and threshold of zero.
+[Protocol](mixed-reranker-protocol.md)
+
+The independently sealed evaluation covers 629 passages and 30,545
+labelled words in 169 research abstracts from the science ministry
+register. The catalogue does not establish author-level reuse terms, so
+these abstracts are reserved for evaluation. Screening removes overlap
+with the four previous government projections and the actual replay
+inputs. [Pre-inference seal](research-seal.json)
+
+| Evaluation panel | Scored words | Published Hebrew | Context Q8 | Joint scores | Joint scores and lexical evidence |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Research abstracts | 30,545 | 78.84% | 82.95% | 79.68% | 85.56% |
+| Earlier 18-document audit | 12,989 | 77.10% | 82.53% | 77.90% | 85.40% |
+| Earlier 107-document audit | 44,066 | 78.47% | 82.41% | 79.23% | 84.85% |
+| Knesset | 1,848 | 91.61% | 90.75% | 91.67% | 91.94% |
+| Rashi and Maharil | 1,223 | 77.84% | 77.02% | 77.51% | 78.00% |
+| PostRab miscellaneous | 1,121 | 74.40% | 76.54% | 74.58% | 77.34% |
+
+On the research abstracts the lexical arm adds 2,051 correct tags over
+the published model, including 1,598 nouns. Its paired 95% sentence-bootstrap
+interval is +6.34 to +7.08 percentage points. It adds six correct tags
+on Knesset, two on Rashi and Maharil and 33 on PostRab miscellaneous.
+The paired intervals for the first two changes include zero. On the
+107-document audit the earlier government-only lexical fit scored 88.00%.
+The mixed-model fit recovers the large losses that the government-only
+reranker incurred on Knesset and Rashi and Maharil.
+
+The five candidates include the reference on 30,111 of 30,545 research
+words (98.58%) and on 1,181 of 1,223 Rashi and Maharil words (96.57%).
+The lexical arm still needs 2,885 additional correct tags to reach 95%
+on the research panel. The reranker remains an evaluation experiment
+using the two native Q8 checkpoints.
+[Full scores, development grid and paired comparisons](mixed-reranker-validation.json)
+
+### Reproduce the mixed-source comparison
+
+Use the pinned government snapshot and the same specialist preparation as
+for contextual continuation. Build `eval-crisp-ar` at CrispEmbed revision
+`62fe694787403c3aea71c1c3bc7cb5609e146cdb` with its pinned ggml submodule.
+Run the mixed-source recipe from revision
+`04dab10d1d3d52ecece2063b90a1957c8a797bab`. The reference run used a
+Kaggle Linux CPU worker. Name the published model `modern.gguf` and the
+context continuation's Q8 file `hebrew-context-q8.gguf`.
+
+Prepare the original government projection and all three previous
+reservations. Reproduce the earlier reranker and context audit seals with
+`hebrew_government_rerank.py --seal` and
+`hebrew_government_context.py seal`. Then run the new projection and audit.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_government_source.py --research-audit \
+  acad-full-meta.json he.government-research.jsonl annotations-*.json
+python tools/nlp/hebrew_mixed_rerank.py seal
+python tools/nlp/hebrew_mixed_rerank.py run
+```

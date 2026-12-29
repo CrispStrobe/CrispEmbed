@@ -1,3 +1,11 @@
+## Mixed-source Hebrew POS reranking
+
+A ranker using government, Knesset and historical Hebrew training labels
+raises POS on 30,545 independently reserved research words from 78.84%
+to 85.56%. It adds correct tags on all three transfer panels. The 95%
+release gate remains open.
+[Source and recipe](docs/validation/nlp/hebrew-government/README.md#mixed-source-reranking)
+
 ## Hebrew contextual POS continuation
 
 Updating the upper sentence encoder adds 127 correct tags over a matched

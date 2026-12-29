@@ -1,3 +1,11 @@
+## Mixed-source Hebrew POS reranking
+
+On 169 reserved research abstracts, spelling and context evidence raises
+accuracy from 78.84% to 85.56%. The paired 95% sentence-bootstrap interval
+is +6.34 to +7.08 points. The ranker reaches 91.94% on Knesset, 78.00% on
+Rashi and Maharil and 77.34% on PostRab miscellaneous.
+[Benchmark](docs/validation/nlp/hebrew-government/README.md#mixed-source-reranking)
+
 ## Hebrew contextual POS continuation
 
 The context Q8 fit reaches 82.53% on 12,989 held-out government words,
