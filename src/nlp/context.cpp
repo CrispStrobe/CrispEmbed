@@ -78,7 +78,8 @@ struct Context::State {
                            !std::strcmp(gguf_get_val_str(meta.get(), id), hash);
                 };
                 // Only this checkpoint was trained and checked with cantillation omitted.
-                hebrew_library = hebrew_v3 &&
+                hebrew_library =
+                    hebrew_v3 &&
                     matches("pos.sha256", "d1062f1049d7e040c59c4a93fc32f50fa6668802eda30acf4125834998463fc1");
                 pos = std::make_unique<crispnlp::Tagger>(meta.get(), raw, hebrew_library);
                 arabic_continued =
@@ -255,9 +256,9 @@ void Context::decode(Doc & d, Sentence s, const Scores & r, bool entities, bool 
                 if (mark.text != "\u05be" || i == root) continue;
                 const auto & left = d.tokens[s.begin + i - 1];
                 const auto & right = d.tokens[s.begin + i + 1];
-                if (left.end != mark.start || mark.end != right.start ||
-                    left.pos == "PUNCT" || right.pos == "PUNCT" ||
-                    std::find(heads.begin(), heads.end(), i) != heads.end()) continue;
+                if (left.end != mark.start || mark.end != right.start || left.pos == "PUNCT" || right.pos == "PUNCT" ||
+                    std::find(heads.begin(), heads.end(), i) != heads.end())
+                    continue;
                 mark.head = int(s.begin + i + 1);
                 mark.dep = "punct";
             }

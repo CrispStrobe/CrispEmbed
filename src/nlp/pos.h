@@ -170,8 +170,7 @@ public:
             // Keep the original token and offsets. Remove only U+0591..U+05AF
             // from the POS input of Hebrew words, retaining vowel points.
             auto u = py_str::from_utf8(surface.back());
-            if (!std::any_of(u.begin(), u.end(), [](char32_t c) { return c >= 0x05d0 && c <= 0x05ea; }))
-                continue;
+            if (!std::any_of(u.begin(), u.end(), [](char32_t c) { return c >= 0x05d0 && c <= 0x05ea; })) continue;
             auto last = std::remove_if(u.begin(), u.end(), [](char32_t c) { return c >= 0x0591 && c <= 0x05af; });
             if (last != u.end()) {
                 u.erase(last, u.end());
@@ -212,8 +211,7 @@ public:
             if (!spans) append(out.pos_logits, scores);
             // The biblical projection omits punctuation. Keep standalone
             // maqaf, paseq and sof pasuq out of the stem classes.
-            if (strip_hebrew_accents && (expanded[i] == "\u05be" || expanded[i] == "\u05c0" ||
-                                         expanded[i] == "\u05c3"))
+            if (strip_hebrew_accents && (expanded[i] == "\u05be" || expanded[i] == "\u05c0" || expanded[i] == "\u05c3"))
                 return std::string("PUNCT");
             return tags[std::max_element(scores.begin() + 4, scores.end()) - scores.begin()];
         };
