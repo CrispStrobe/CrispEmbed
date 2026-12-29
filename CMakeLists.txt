@@ -1366,6 +1366,10 @@ target_link_libraries(test-clip-text-diff PRIVATE crispembed)
 add_executable(test-tesseract-rtl-order tests/test_tesseract_rtl_order.cpp)
 target_include_directories(test-tesseract-rtl-order PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
+add_executable(test-tesseract-rtl-order-scores EXCLUDE_FROM_ALL tests/test_tesseract_rtl_order_scores.cpp)
+target_include_directories(test-tesseract-rtl-order-scores PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-tesseract-rtl-order-scores PRIVATE crispembed)
+
 add_executable(test-tesseract-lstm-diff tests/test_tesseract_lstm_diff.cpp)
 target_include_directories(test-tesseract-lstm-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-tesseract-lstm-diff PRIVATE crispembed)

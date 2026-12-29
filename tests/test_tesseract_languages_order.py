@@ -43,3 +43,15 @@ class NativeStageTest(unittest.TestCase):
                     log.replace("1.00e-04", "nan"), log.replace("mean_abs=", "other=")):
             with self.assertRaises(ValueError):
                 parse_stages(bad)
+
+
+class ScoreTest(unittest.TestCase):
+    def test_numeric_scores_and_rejection(self):
+        from tesseract_languages_scores import expected_scores
+        scores = [i / 10 for i in range(8)]
+        self.assertEqual(expected_scores("123 רפסמ", scores, "heb"),
+                         ("מספר 123", scores[:2:-1] + scores[:3]))
+        self.assertEqual(expected_scores("123.רפסמ", scores, "heb"), ("123.רפסמ", scores))
+        for bad in (scores[:-1], [float("nan")] * 8, [-1] * 8):
+            with self.assertRaises(ValueError):
+                expected_scores("123 רפסמ", bad, "heb")
