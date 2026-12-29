@@ -1,3 +1,12 @@
+## Hebrew contextual POS continuation
+
+The context Q8 fit reaches 82.53% on 12,989 held-out government words,
+compared with 81.55% for the matched classifier and 80.35% for the earlier
+government model. The context fit reaches 90.75% on Knesset, 77.02% on
+Rashi and Maharil and 76.54% on PostRab miscellaneous. Q8 changes 99 of
+73,384 scored tags compared with F32.
+[Benchmark](docs/validation/nlp/hebrew-government/README.md#contextual-encoder-continuation)
+
 ## Hebrew government POS reranking
 
 On 107 reserved government documents, the spelling and context reranker

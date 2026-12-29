@@ -53,9 +53,8 @@ def save(path, report):
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 
 
-def seal():
+def seal_projection(inputs, selections, output, minimum_sentences):
     manifest = read(DOCS / "sources.json")
-    inputs = (GOVERNMENT, RESERVATION, PROJECTION)
     pins = [read(path.with_suffix(".json")) for path in inputs]
     first = pins[0]
     for path, pin in zip(inputs, pins, strict=True):
@@ -66,24 +65,23 @@ def seal():
             and pin["annotation_page_sha256"] == first["annotation_page_sha256"],
             f"unexpected source snapshot for {path}",
         )
-    for pin, selection in zip(
-        pins[1:], ("reservation_sources", "reranker_audit_sources"), strict=True
-    ):
+    for pin, selection in zip(pins[1:], selections, strict=True):
         check(
             pin["reserved_sources"] == sorted(manifest[selection]),
             f"unexpected source selection for {selection}",
         )
-    prior, reserved, fresh = (
+    *earlier, fresh = [
         prepare(path, {"sha256": pin["output_sha256"]})
         for path, pin in zip(inputs, pins, strict=True)
-    )
+    ]
+    prior = [row for rows in earlier for row in rows]
     docs = {document(r) for r in fresh}
-    check(docs.isdisjoint(map(document, prior + reserved)), "audit document overlap")
+    check(docs.isdisjoint(map(document, prior)), "audit document overlap")
 
     blocked = {key for forms in exclusions() for key in fingerprints(forms)}
     for _, _, keys in original():
         blocked.update(keys)
-    for row in prior + reserved:
+    for row in prior:
         blocked.update(fingerprints(row[1]))
 
     retained, seen = [], set()
@@ -92,8 +90,8 @@ def seal():
         if keys and keys[0] not in seen and blocked.isdisjoint(keys):
             retained.append(row)
             seen.add(keys[0])
-    check(len(retained) >= 80, "too few disjoint audit sentences")
-    audit = dict(
+    check(len(retained) >= minimum_sentences, "too few disjoint audit sentences")
+    return dict(
         projections={
             str(path): pin["output_sha256"] for path, pin in zip(inputs, pins)
         },
@@ -103,7 +101,16 @@ def seal():
         documents=len({document(r) for r in retained}),
         sentences=len(retained),
         tags=sum(sum(t is not None for t in r[4]) for r in retained),
-        sha256=write_partition(AUDIT, retained),
+        sha256=write_partition(output, retained),
+    )
+
+
+def seal():
+    audit = seal_projection(
+        (GOVERNMENT, RESERVATION, PROJECTION),
+        ("reservation_sources", "reranker_audit_sources"),
+        AUDIT,
+        80,
     )
     save(SEAL, audit)
     print("sealed audit", audit, flush=True)

@@ -1,3 +1,11 @@
+## Hebrew contextual POS continuation
+
+Updating the upper sentence encoder adds 127 correct tags over a matched
+classifier fit on 12,989 newly reserved government words. The context
+continuation improves over the previous government head on both historical
+Hebrew panels. The government and general Hebrew release criteria remain
+open. [Recipe and native F32 and Q8 results](docs/validation/nlp/hebrew-government/README.md#contextual-encoder-continuation)
+
 ## Hebrew government POS reranking
 
 A spelling and context reranker adds 3,105 correct tags on a newly reserved

@@ -148,20 +148,15 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("annotation_pages", type=Path, nargs="+")
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument(
-        "--reservation",
-        dest="selection",
-        action="store_const",
-        const="reservation_sources",
-        help="Project the separate evaluation sources.",
-    )
-    selection.add_argument(
-        "--reranker-audit",
-        dest="selection",
-        action="store_const",
-        const="reranker_audit_sources",
-        help="Project the held-out sources for the POS reranker.",
-    )
+    selections = {
+        "reservation": "reservation_sources",
+        "reranker-audit": "reranker_audit_sources",
+        "context-audit": "context_audit_sources",
+    }
+    for option, name in selections.items():
+        selection.add_argument(
+            f"--{option}", dest="selection", action="store_const", const=name
+        )
     parser.set_defaults(selection="selected_sources")
     args = parser.parse_args()
     report_path = args.output.with_suffix(".json")
@@ -175,14 +170,11 @@ def main():
     snapshot = {}
     records = read_pages(args.annotation_pages, total, snapshot)
     selected = set(source[args.selection])
-    blocked = {
-        "reservation_sources": source["selected_sources"],
-        "reranker_audit_sources": (
-            source["selected_sources"] + source["reservation_sources"]
-        ),
-    }
-    if selected.intersection(blocked.get(args.selection, ())):
-        raise ValueError("the evaluation sources overlap the original source selection")
+    for group in ("selected_sources", *selections.values()):
+        if args.selection == group:
+            break
+        if selected.intersection(source[group]):
+            raise ValueError(f"the evaluation sources overlap {group}")
     stats, documents, ids, projected = Counter(), set(), set(), []
     for (doc, number), tokens in sentences(records, total):
         stats["sentences_seen"] += 1
