@@ -2,6 +2,13 @@
 
 The optional 31-book Hebrew model with a STEPBible name dictionary reaches 93.69% pointed POS agreement on five held-out books and 95.58% on overlap-screened Judges and Malachi. It keeps all POS tensors byte-identical to the Q8 release. [Benchmark and data credits](docs/validation/nlp/hebrew-names/README.md)
 
+## Polish Tesseract line recognition
+
+[Polish, Hebrew and Persian line checks](tests/results/ocr-portfolio/tesseract/languages/README.md)
+qualified Polish F16 and F32 on four synthetic lines. Use `tesseract-pol`
+or `tesseract-pol-f32`. Hebrew and Persian returned visual order.
+The attempted Q8 and Q4 exports retained F32 matrices and were withheld.
+
 ## Cantillation in Biblical Hebrew
 
 The [31-book Hebrew comparison](docs/validation/nlp/hebrew-library/README.md#cantillated-text) gains 21 correct tags on Jonah and 220 on Esther by ignoring cantillation in the POS input. The native check reproduces the pointed control at all 5,028 original word spans across three books.
