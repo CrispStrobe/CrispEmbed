@@ -1,3 +1,10 @@
+## Hebrew POS on the 16-article Wiki audit
+
+The independent ranker scores 84.17% on 58,198 labels and the
+published general model scores 81.13%. Both contextual fits with
+and without supervised entity types fall short of a development
+improvement. [Benchmark](docs/validation/nlp/hebrew-government/README.md#entity-supervised-pos)
+
 ## Hebrew proper-name evidence
 
 The gazetteer fit reaches 86.01% on 6,317 labels from seven newly
