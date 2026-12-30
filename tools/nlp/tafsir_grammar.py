@@ -259,7 +259,7 @@ def precision_logits(checkpoint, models, panels):
     return results
 
 
-def emit_mixed(folder, precision_views):
+def emit_mixed(folder, precision_views, *, extra_precision=()):
     full, mixed, details = (folder / name for name in ("ar-f32.gguf", "ar-mixed.gguf", "parity.json"))
     checkpoint = folder / "final.pt"
     subprocess.run(
@@ -267,9 +267,10 @@ def emit_mixed(folder, precision_views):
          "--compact", checkpoint, "--split", SPLITTER],
         check=True,
     )
+    retained = (*PRECISION, *extra_precision)
     subprocess.run(
         ["build/crispembed-quantize", full, mixed, "q8_0",
-         *(item for name in PRECISION for item in ("--tensor-type", f"{name}=f16"))],
+         *(item for name in retained for item in ("--tensor-type", f"{name}=f16"))],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT,
     )
     parent = {tensor.name: tensor for tensor in gguf.GGUFReader(PARENT).tensors}
@@ -278,7 +279,7 @@ def emit_mixed(folder, precision_views):
     frozen = [name for name in result if not name.startswith("pos.") or name == "pos.word.weight"]
     for name in frozen:
         check(same_payload(parent[name], result[name]), f"changed frozen tensor {name}")
-    check(all(result[name].tensor_type == gguf.GGMLQuantizationType.F16 for name in PRECISION),
+    check(all(result[name].tensor_type == gguf.GGMLQuantizationType.F16 for name in retained),
           "precision override lost")
     subprocess.run(
         ["python", "tools/nlp/pos_parity.py", "build/eval-crisp-ar", "ar", details,
