@@ -56,8 +56,7 @@ LR, DROP = 0.002, 0.15
 THRESHOLDS = (0.75, 0.35, 0.15, 0.0)
 
 
-def seal():
-    pin = read(DOCS / "wiki-source.json")
+def wiki_projection(pin, output, other_test=None):
     path = Path(pin["file"])
     check(
         pin["usage"] == "evaluation-only" and digest(path) == pin["sha256"],
@@ -73,11 +72,20 @@ def seal():
     for name, sha in web["projections"].items():
         for row in prepare(Path(name), {"sha256": sha}):
             blocked.update(fingerprints(row[1]))
+    other_works = set()
+    if other_test:
+        previous = Path(other_test["file"])
+        check(digest(previous) == other_test["sha256"], "unexpected earlier Wiki test")
+        for sentence in dataset(previous.read_text(encoding="utf-8"))[0]:
+            other_works.add(sentence.work)
+            blocked.update(fingerprints(sentence.forms))
 
     source = dataset(path.read_text(encoding="utf-8"))[0]
     kept, seen, works = [], set(), set()
     for i, sentence in enumerate(source):
         words = [bare(word) for word in sentence.forms]
+        if sentence.work in other_works:
+            continue
         if len(words) > 512 or any(w.split() != [w] for w in words):
             continue
         keys = tuple(fingerprints(words))
@@ -92,7 +100,7 @@ def seal():
         len(kept) >= 160 and len(works) >= 4 and None not in works,
         "too little disjoint Wiki evaluation",
     )
-    receipt = dict(
+    return dict(
         source=pin,
         screened_against=web["projections"],
         projected_sentences=len(source),
@@ -100,8 +108,12 @@ def seal():
         sentences=len(kept),
         words=sum(len(r[1]) for r in kept),
         tags=sum(t is not None for r in kept for t in r[4]),
-        sha256=write_partition(AUDIT, kept),
+        sha256=write_partition(output, kept),
     )
+
+
+def seal():
+    receipt = wiki_projection(read(DOCS / "wiki-source.json"), AUDIT)
     save(SEAL, receipt)
     print("sealed Wiki audit", receipt, flush=True)
 
