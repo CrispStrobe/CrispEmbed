@@ -30,5 +30,11 @@ int main() {
         return 5;
     } catch (const std::invalid_argument &) {
     }
+    const S mood = R"([{"text":"لم","analyses":[{"diac":"لَمْ","pos":"part_neg"}]},
+    {"text":"يحصل","analyses":[{"lex":"حَصَل","pos":"verb","mod":"i","diac":"يَحْصُلُ"},{"lex":"حَصَل","pos":"verb","mod":"j","diac":"يَحْصُلْ"}]}])";
+    if (rank_json(mood) != R"([[0,"mood-governor"],[1,"jussive"]])") return 6;
+    const S question =
+        R"([{"text":"من","analyses":[{"diac":"مَنْ","lex":"مَنْ","pos":"pron_rel"}]},{"text":"قال","analyses":[{"diac":"قَالَ","pos":"verb"}]}])";
+    if (rank_json(question) != R"([[-1,""],[-1,""]])") return 7;
     return 0;
 }

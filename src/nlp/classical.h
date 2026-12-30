@@ -198,5 +198,87 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
             !prop(r, "gen").empty() && prop(r, "gen") == prop(r + 1, "gen"))
             put(r + 1, genitive(ts[r + 1], false), "adjective-agreement");
     }
+    // Keep mood changes within the baseline stem and voice. Leave frames
+    // with an independent stem or voice preference to the host for now.
+    struct Mood {
+        S form, pos, mode;
+    };
+    static const std::map<S, Mood> governors = {
+        { "لم", { "لَمْ", "part_neg", "j" } },   { "ولم", { "وَلَمْ", "part_neg", "j" } },
+        { "فلم", { "فَلَمْ", "part_neg", "j" } }, { "لن", { "لَنْ", "part_neg", "s" } },
+        { "ولن", { "وَلَنْ", "part_neg", "s" } }, { "فلن", { "فَلَنْ", "part_neg", "s" } },
+        { "أن", { "أَنْ", "conj_sub", "s" } },   { "وأن", { "وَأَنْ", "conj_sub", "s" } },
+        { "فأن", { "فَأَنْ", "conj_sub", "s" } }
+    };
+    static const std::map<S, S> conditionals = { { "إن", "إِنْ" }, { "وإن", "وَإِنْ" }, { "فإن", "فَإِنْ" } };
+    struct Object {
+        S root, lemma, form, next;
+    };
+    static const std::map<S, Object> objects = { { "يضل", { "ض.ل.ل", "أَضَلّ", "يُضِلُّ", "شَاء" } },
+                                                 { "يهدي", { "ه.د.ي", "هَدَى", "يَهْدِي", "شَاء" } },
+                                                 { "ويهدي", { "ه.د.ي", "هَدَى", "وَيَهْدِي", "شَاء" } },
+                                                 { "تنذر", { "ن.ذ.ر", "أَنْذَر", "تُنْذِرُ", "ٱِتَّبَع" } } };
+    for (size_t i = begin; i + 1 < end; ++i) {
+        const auto & w = word(i);
+        const size_t v = i + 1;
+        if (auto it = governors.find(w); it != governors.end()) {
+            const auto & g = it->second;
+            const bool until = w == "أن" && i > begin && word(i - 1) == "إلى" && prop(i, "pos") == "noun_prop";
+            if ((!until && prop(i, "pos") != g.pos) || prop(v, "pos") != "verb" ||
+                !one(prop(v, "mod"), { "i", "j", "s" }) || prop(v, "lex").empty() ||
+                one(prop(v, "root"), { "ط.ل.ع", "ع.ر.ف", "ر.ز.ق", "ف.ه.م" }))
+                continue;
+            int p = exact(ts[i], g.form, g.pos);
+            int verb = find(ts[v], [&](const Analysis & a) {
+                for (auto k : { "pos", "lex", "root", "vox", "gen", "num" })
+                    if (field(a, k) != prop(v, k)) return false;
+                return field(a, "mod") == g.mode;
+            });
+            if (p >= 0 && verb >= 0) {
+                put(i, p, "mood-governor");
+                put(v, verb, g.mode == "j" ? "jussive" : "subjunctive");
+            }
+        } else if (auto it = conditionals.find(w); it != conditionals.end()) {
+            if (prop(i, "pos") != "verb_pseudo" &&
+                !(prop(i, "pos") == "verb" && one(prop(i, "diac"), { "إِنَّ", "وَإِنَّ", "فَإِنَّ" })))
+                continue;
+            if (prop(v, "pos") == "verb" || (prop(v, "diac") == "لَمْ" && prop(v, "pos") == "part_neg" && v + 1 < end &&
+                                             prop(v + 1, "pos") == "verb"))
+                put(i,
+                    find(ts[i],
+                         [&](const Analysis & a) {
+                             return field(a, "lex") == "إِنْ" && field(a, "pos") == "conj_sub" &&
+                                    field(a, "diac") == it->second;
+                         }),
+                    "conditional");
+        } else if (word(v) == "من" && v + 1 < end && prop(v + 1, "pos") == "verb") {
+            // Without question punctuation do not guess after على or إلى.
+            int relative = find(ts[v], [](const Analysis & a) {
+                return field(a, "lex") == "مَنْ" && field(a, "pos") == "pron_rel" && field(a, "diac") == "مَنْ";
+            });
+            if (relative < 0) continue;
+            if (auto obj = objects.find(w); obj != objects.end()) {
+                const auto & f = obj->second;
+                if (prop(i, "pos") != "verb" || prop(i, "root") != f.root || prop(v + 1, "lex") != f.next) continue;
+                int verb = find(ts[i], [&](const Analysis & a) {
+                    return field(a, "pos") == "verb" && field(a, "lex") == f.lemma && field(a, "root") == f.root &&
+                           field(a, "diac") == f.form && field(a, "vox") == "a" && field(a, "mod") == "i";
+                });
+                if (verb < 0) continue;
+                put(i, verb, "relative-object");
+            } else if (one(w, { "منهم", "ومنهم" })) {
+                int prep = find(ts[i], [&](const Analysis & a) {
+                    return field(a, "pos") == "prep" && field(a, "lex") == "مِنْ" &&
+                           field(a, "diac") == (w == "منهم" ? "مِنْهُم" : "وَمِنْهُم");
+                });
+                if (prep < 0) continue;
+                put(i, prep, "partitive");
+            } else if (!(w == "إلا" || (w == "الناس" && i > begin && word(i - 1) == "من") ||
+                         (one(w, { "رأي", "إيمان" }) && prop(i, "pos") == "noun") ||
+                         (one(w, { "كل", "وكل" }) && prop(i, "lex") == "كُلّ")))
+                continue;
+            put(v, relative, "relative-pronoun");
+        }
+    }
 }
 } // namespace crisparabic::classical
