@@ -36,5 +36,14 @@ int main() {
     const S question =
         R"([{"text":"من","analyses":[{"diac":"مَنْ","lex":"مَنْ","pos":"pron_rel"}]},{"text":"قال","analyses":[{"diac":"قَالَ","pos":"verb"}]}])";
     if (rank_json(question) != R"([[-1,""],[-1,""]])") return 7;
+    const S demonstrative = R"([{"text":"في","analyses":[{"pos":"prep","diac":"فِي"}]},
+    {"text":"هذه","analyses":[{"pos":"pron_dem","cas":"u","diac":"هَٰذِهِ","num":"s","gen":"f"}]},
+    {"text":"العلوم","analyses":[{"pos":"noun","cas":"n","lex":"عِلْم","diac":"العُلُومُ","num":"p"},{"pos":"noun","cas":"g","lex":"عِلْم","diac":"العُلُومِ","num":"p"}]}])";
+    if (rank_json(demonstrative) !=
+        R"([[0,"demonstrative-preposition"],[0,"demonstrative"],[1,"demonstrative-agreement"]])")
+        return 8;
+    const S adverb = R"([{"text":"بعد","analyses":[{"pos":"noun","cas":"a","diac":"بَعْدَ"}]},
+    {"text":"الفجر","analyses":[{"pos":"noun","cas":"n","lex":"فَجْر","diac":"الفَجْرُ"},{"pos":"noun","cas":"g","lex":"فَجْر","diac":"الفَجْرِ"}]}])";
+    if (rank_json(adverb) != R"([[0,"adverbial"],[1,"adverbial-complement"]])") return 9;
     return 0;
 }

@@ -69,9 +69,9 @@ inline int genitive(const Token & t, bool construct) {
 // spans at editorial decisions to keep them independent of later rankings.
 inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::vector<Choice> & out) {
     if (begin >= end || end > ts.size() || out.size() != ts.size()) return;
-    static const std::map<S, S> preps = { { "في", "فِي" },     { "عن", "عَنْ" },   { "من", "مِنْ" },
-                                          { "إلى", "إِلَى" },   { "على", "عَلَى" }, { "وفي", "وَفِي" },
-                                          { "وعلى", "وَعَلَى" }, { "وعن", "وَعَنْ" }, { "وإلى", "وَإِلَى" } };
+    static const std::map<S, S> preps = { { "ففي", "فَفِي" }, { "في", "فِي" },    { "عن", "عَنْ" },   { "من", "مِنْ" },
+                                          { "إلى", "إِلَى" }, { "على", "عَلَى" },  { "وفي", "وَفِي" }, { "وعلى", "وَعَلَى" },
+                                          { "وعن", "وَعَنْ" }, { "وإلى", "وَإِلَى" } };
     static const std::map<S, S> heads = { { "كل", "كُلّ" }, { "وكل", "وَكُلّ" }, { "لكل", "لِكُلّ" }, { "غير", "غَيْر" } };
     static const std::map<S, S> periods = { { "سنة", "سَنَة" }, { "عام", "عَام" }, { "يوم", "يَوْم" }, { "شهر", "شَهْر" } };
     static const std::map<S, S> numbers = { { "مئة", "مِئَة" }, { "مائة", "مِائَة" }, { "ألف", "أَلْف" } };
@@ -211,6 +211,89 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
             ends(field(ts[r].analyses[n], "diac"), "ٍ") && prop(r + 1, "pos") == "adj" && prop(r + 1, "num") == "s" &&
             !prop(r, "gen").empty() && prop(r, "gen") == prop(r + 1, "gen"))
             put(r + 1, genitive(ts[r + 1], false), "adjective-agreement");
+    }
+    // Demonstratives can be indeclinable. Retain the unspecified case
+    // when the database offers no genitive. Leave ambiguous من to hosts
+    // with punctuation evidence for direct questions.
+    static const std::map<S, S> demonstratives = {
+        { "هذا", "هَٰذَا" }, { "هذه", "هَٰذِهِ" }, { "ذلك", "ذَٰلِكَ" }, { "تلك", "تِلْكَ" }, { "هؤلاء", "هَٰؤُلَاءِ" }
+    };
+    static const std::map<S, S> adverbs = { { "مع", "مَعَ" },   { "عند", "عِنْدَ" }, { "قبل", "قَبْلَ" },
+                                            { "بعد", "بَعْدَ" }, { "بين", "بَيْنَ" }, { "وبين", "وَبَيْنَ" } };
+    for (size_t i = begin; i + 1 < end; ++i) {
+        const auto & w = word(i);
+        const size_t j = i + 1;
+        if (preps.count(w) && w != "من" && demonstratives.count(word(j))) {
+            int p = exact(ts[i], preps.at(w), "prep"), d = -1;
+            for (auto cas : { "g", "u" }) {
+                d = find(ts[j], [&](const Analysis & a) {
+                    return field(a, "pos") == "pron_dem" && field(a, "diac") == demonstratives.at(word(j)) &&
+                           field(a, "cas") == cas;
+                });
+                if (d >= 0) break;
+            }
+            if (p < 0 || d < 0) continue;
+            put(i, p, "demonstrative-preposition");
+            put(j, d, "demonstrative");
+            const size_t k = j + 1;
+            if (k >= end || word(k).find("ال") != 0 || prop(k, "pos") != "noun") continue;
+            const auto & dem = ts[j].analyses[d];
+            const auto & num = field(dem, "num");
+            const auto & gen = field(dem, "gen");
+            if ((prop(k, "num") == "p" && (num == "p" || (num == "s" && gen == "f"))) ||
+                (num == "s" && prop(k, "num") == "s" && !gen.empty() && gen == prop(k, "gen")))
+                put(k, genitive(ts[k], true), "demonstrative-agreement");
+            continue;
+        }
+        auto it = adverbs.find(w);
+        if (it == adverbs.end()) continue;
+        S prev = i > begin ? word(i - 1) : "", next = j + 1 < end ? word(j + 1) : "";
+        if (preps.count(prev) || prev == "أما") continue;
+        if (w == "بين" &&
+            !one(prev, { "فرق", "الفرق", "الخلاف", "التفرقة", "التمييز", "والتمييز", "الجوار", "فيما" }) &&
+            next != "وبين")
+            continue;
+        if (w == "وبين" && !one(prev, { "بينه", "بيني", "بينها", "بينهم", "بيننا" }) &&
+            !(i >= begin + 2 && word(i - 2) == "بين"))
+            continue;
+        if (w == "قبل" && !one(word(j), { "بلوغ", "الانتهاء", "الفراغ", "الوصول", "دخول", "طلوع", "غروب", "الفجر" }))
+            continue;
+        const int adverb = find(ts[i], [&](const Analysis & a) {
+            return field(a, "pos") == "noun" && field(a, "cas") == "a" && field(a, "diac") == it->second;
+        });
+        if (adverb < 0) continue;
+        if (prop(j, "pos") == "pron_dem") {
+            put(i, adverb, "adverbial");
+            continue;
+        }
+        if (prop(j, "pos") != "noun" || prop(j, "lex").empty()) continue;
+        int n = -1;
+        if (word(j).find("ال") == 0) {
+            n = genitive(ts[j], true);
+            if (w == "بين" && word(j) == "الخلق" && prev == "الخلاف") {
+                int people = exact(ts[j], "الخَلْقِ", "noun");
+                if (people >= 0) n = people;
+            }
+        } else if (next.find("ال") == 0 && prop(j + 1, "cas") == "g" &&
+                   one(prop(j + 1, "pos"), { "noun", "noun_prop" })) {
+            n = genitive(ts[j], true);
+        } else if (prop(j, "cas") == "n") {
+            static const std::map<S, S> changes = { { "ُهُ", "ِهِ" }, { "ُهَا", "ِهَا" }, { "ُهُم", "ِهِم" }, { "ُهُمَا", "ِهِمَا" } };
+            for (auto & change : changes) {
+                auto form = prop(j, "diac");
+                if (!ends(form, change.first)) continue;
+                form.replace(form.size() - change.first.size(), change.first.size(), change.second);
+                n = find(ts[j], [&](const Analysis & a) {
+                    for (auto key : { "pos", "lex", "root", "num", "gen" })
+                        if (field(a, key) != prop(j, key)) return false;
+                    return field(a, "cas") == "g" && field(a, "diac") == form;
+                });
+            }
+        }
+        if (n >= 0) {
+            put(i, adverb, "adverbial");
+            put(j, n, "adverbial-complement");
+        }
     }
     // Keep mood changes within the baseline stem and voice. Leave frames
     // with an independent stem or voice preference to the host for now.

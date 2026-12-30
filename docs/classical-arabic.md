@@ -47,9 +47,9 @@ input bytes on the heap rather than the Emscripten stack.
 ## Scope
 
 The initial port covers quantified and nested constructs, counted periods,
-adjective agreement within these phrases, the prayer-direction sense of
+adjective agreement, demonstratives with prepositions, adverbials, the prayer-direction sense of
 القبلة, common verb moods, conditional إن and selected relative clauses.
-CrispFolio retains additional Dart rules, including special verb frames,
-adverbials and demonstratives. Agreement with a previous implementation
+CrispFolio retains additional Dart rules, including special verb frames and
+question-sensitive readings of من. Agreement with a previous implementation
 does not measure accuracy on unseen texts. Keep new rules and negative
 controls in [the native tests](../tools/arabic_nlp/test_classical.cpp).
