@@ -1,3 +1,10 @@
+## Hebrew proper-name evidence
+
+The gazetteer fit reaches 86.01% on 6,317 labels from seven newly
+held-out Wiki articles, compared with 85.86% for the independent
+neural ranker. It gains 20 correct proper nouns. On website documents
+accuracy falls from 89.09% to 88.74%. [Benchmark](docs/validation/nlp/hebrew-government/README.md#proper-name-evidence)
+
 ## Hebrew POS on IAHLT Wiki
 
 The independent neural ranker scores 85.06% on 7,370 written-word tags

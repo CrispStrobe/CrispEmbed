@@ -1,0 +1,30 @@
+{
+  "source": {
+    "repository": "https://github.com/UniversalDependencies/UD_Hebrew-IAHLTwiki",
+    "catalogue": "https://universaldependencies.org/treebanks/he_iahltwiki/index.html",
+    "release": "r2.18",
+    "revision": "35a1fafbc0d848ecc5fb62b1f82616a0524bc6aa",
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://github.com/UniversalDependencies/UD_Hebrew-IAHLTwiki/blob/35a1fafbc0d848ecc5fb62b1f82616a0524bc6aa/LICENSE.txt",
+    "usage": "evaluation-only",
+    "file": "he_iahltwiki-ud-dev.conllu",
+    "sha256": "88b1182a41a51bb34912782b1568c6f28d5290e41cab2dcf0cb001449c929ed8"
+  },
+  "screened_against": {
+    "he.government.jsonl": "c76c7b5f94a08f0233bd62935e6d7133ae74de424b9aab271290033cbd2f55f9",
+    "he.government-fresh.jsonl": "486c3a3196d6e7efc6e32a5f48315bcc762342f68b283a8f30827d85c32fbc89",
+    "he.government-reranker.jsonl": "c50d49e2e1d3f26fe428f6cee549d797de15eebd4442ae33428c14f0d392a4f8",
+    "he.government-context.jsonl": "a25a2faf1ef33c624506e02df6cf0d33e687f1ff2011db3481f0b9ef2b8233bf",
+    "he.government-research.jsonl": "84560340747d833e8e34266098e47d34a3ecfef73f16278a945a1ebb6dc06156",
+    "he.government-parliament.jsonl": "c08adab08f5aaca776823a2d6f258a5ae3a8ed73dc8446ea4c739c2088c1cf8b",
+    "he.government-web.jsonl": "0428fb23f29ab2865255f3aab35fde182d1ce74dffeb00020f98ec09fe8d9c55"
+  },
+  "projected_sentences": 348,
+  "documents": 7,
+  "sentences": 332,
+  "words": 6508,
+  "tags": 6317,
+  "sha256": "cc1bd2571f1da9e0ebbae4f58d230598c803d91eba92b3aa3b2f8dda470ef4d4",
+  "disjoint_from_wiki_test": "57af21391a7e031d1581256fa5dc3fd7b97de81356ff782e613705ae5ac52e07",
+  "gazetteer": "158f9a21a95fc5f632fe7e801f6d56fc8e2ca9a05f5e28d8d9608db8009104f1"
+}

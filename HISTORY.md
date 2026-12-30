@@ -1,3 +1,11 @@
+## Hebrew proper-name evidence
+
+Pinned a permissive gazetteer with 15,564 distinct Hebrew spellings
+and evaluated a common-noun versus proper-noun correction. It gains
+nine correct tags on a second IAHLT Wiki audit and loses 123 on the
+website documents. The correction remains experimental.
+[Source and benchmark](docs/validation/nlp/hebrew-government/README.md#proper-name-evidence)
+
 ## Focused Hebrew POS corrections
 
 The local and context fits add six and three correct tags on the

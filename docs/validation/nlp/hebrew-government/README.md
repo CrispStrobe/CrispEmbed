@@ -502,3 +502,89 @@ export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM
 python tools/nlp/hebrew_token_context_rerank.py seal
 python tools/nlp/hebrew_token_context_rerank.py run --device cuda
 ```
+
+## Proper-name evidence
+
+Two classifiers refine the common-noun and proper-noun decision over the
+frozen neural ranker. Both see native scores and contextual evidence. The
+gazetteer arm additionally checks exact Hebrew names, nearby words forming
+a listed name, and spellings with one attached Hebrew clitic. On government
+development the score moves from 7,385 correct tags to 7,389 with the control
+and 7,390 with the gazetteer. Both preserve the Knesset and Sefer HaChinuch
+development counts. [Experimental protocol](proper-name-protocol.md)
+
+The gazetteer pins 15,564 distinct Hebrew spellings across four lists.
+Wikidata contributes 3,320 given-name and 6,735 family-name spellings
+under CC0. GeoNames contributes 6,261 Hebrew-script place spellings from
+`cities500.zip` under CC BY 4.0. STEPBible.org and Tyndale House Cambridge
+contribute 1,339 unambiguous Hebrew headwords from the licensed TBESH
+lexicon under CC BY 4.0. The snapshot records the exact input hashes and
+contains the derived spellings. [Pinned gazetteer](proper-names.json) ·
+[Wikidata data access](https://www.wikidata.org/wiki/Wikidata:Data_access) ·
+[GeoNames attribution and downloads](https://www.geonames.org/export/) ·
+[STEPBible lexical source](https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Lexicons) ·
+[CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/)
+
+The audit reserves the official IAHLT Wiki r2.18 development split
+for evaluation. It keeps 332 sentences and 6,317 written-word tags
+across seven articles after screening overlap. These articles are
+separate from the original Wiki test. Both Wiki splits stay outside
+training and model selection. [Source pin and credits](wiki-name-source.json) ·
+[Audit seal](wiki-name-seal.json)
+
+| Evaluation panel | Scored words | Published Hebrew | Independent neural | Control | Gazetteer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| New IAHLT Wiki audit | 6,317 | 82.16% | 85.86% | 85.94% | 86.01% |
+| Earlier IAHLT Wiki test | 7,370 | 81.34% | 85.06% | 85.17% | 85.29% |
+| Website documents | 35,621 | 77.97% | 89.09% | 89.01% | 88.74% |
+| Research abstracts | 30,545 | 78.84% | 88.25% | 88.23% | 88.11% |
+| IAHLT Knesset test | 1,848 | 91.61% | 92.26% | 92.32% | 92.21% |
+| Rashi and Maharil | 1,223 | 77.84% | 79.56% | 79.56% | 79.39% |
+| PostRab miscellaneous | 1,121 | 74.40% | 78.23% | 78.23% | 78.32% |
+
+On the new Wiki audit, the gazetteer has matches on 228 of the 508
+proper nouns and 259 of the 2,345 common nouns. The independent
+shortlist omits the proper-noun tag for 56 reference names. The
+gazetteer fit gains 20 correct proper nouns and loses 11 correct
+common nouns, for a net gain of nine tags. The paired 95%
+sentence-bootstrap interval is −0.03 to +0.32 percentage points.
+The earlier Wiki test gains 17 net tags.
+
+On website documents the gazetteer gains 43 proper nouns and loses
+166 common nouns. Overall accuracy falls by 0.35 percentage points,
+with a paired interval of −0.44 to −0.26. The original government
+training examples eligible for this comparison contain 560 proper
+nouns and 20,276 common nouns. On the new Wiki audit, correcting
+every swap between the two noun tags would raise the independent
+ranker to 90.99%. The result remains below the 95% release target.
+[Scores, lexical coverage and checkpoint digests](proper-reranker-validation.json)
+
+### Reproduce the proper-name comparison
+
+Use the government and earlier Wiki preparation from the focused
+token-context comparison. Build `eval-crisp-ar` at CrispEmbed
+revision `7ef9c781943e2e031d0bf23066c1e40a365fb0d6` with its pinned
+ggml submodule. The evaluation code and gazetteer were fixed in
+`a02697318e43c731ca521e3b4b294895801b3382`. The reference run used
+PyTorch 2.14.1+cpu on a Colab Linux CPU worker.
+
+Keep the checked-in gazetteer for the exact comparison. To regenerate
+it from matching raw inputs, supply the Wikidata JSON response for
+the [pinned query](wikidata-hebrew-names.rq) and the GeoNames zip
+identified by the gazetteer receipt. The builder checks the STEPBible
+revision separately.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_modern_name_source.py \
+  wikidata-names.json docs/validation/nlp/hebrew-government/wikidata-hebrew-names.rq \
+  cities500.zip proper-names.json
+```
+
+With the same Q8 files, neural checkpoint, seven government
+projections and both pinned IAHLT Wiki files, run the new audit.
+
+```sh
+python tools/nlp/hebrew_proper_rerank.py seal
+python tools/nlp/hebrew_proper_rerank.py run
+```
