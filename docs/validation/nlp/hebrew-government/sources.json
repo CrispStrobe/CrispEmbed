@@ -52,5 +52,8 @@
   ],
   "parliament_audit_sources": [
     "כנסת"
+  ],
+  "web_audit_sources": [
+    "אתר אינטרנט"
   ]
 }
