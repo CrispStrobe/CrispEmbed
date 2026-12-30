@@ -1,3 +1,11 @@
+## Contextual Arabic POS reranking
+
+Matched linear and neural fits use 95,999 permitted Arabic written
+tokens. The local neural fit adds four tags on each of PADT and PUD.
+The contextual fit adds five tags on the independent passage audit
+and falls below the release on PADT and PUD.
+[Recipe and results](docs/validation/nlp/arabic-context-rank/README.md)
+
 ## Arabic morphology-aware POS reranking
 
 The morphology reranker loses two correct tags on PADT and gains three

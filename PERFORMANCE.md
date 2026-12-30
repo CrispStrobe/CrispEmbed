@@ -1,3 +1,11 @@
+## Contextual Arabic POS ranking
+
+The local neural ranker reaches 94.80% on PADT and 79.21% on PUD.
+The contextual ranker scores 94.75% and 79.17%. On 7,386 matched written
+spans in the independent passage audit, it improves from 5,762 to
+5,767 correct tags against the released Q8.
+[Benchmark](docs/validation/nlp/arabic-context-rank/README.md)
+
 ## Arabic POS on modern and classical passages
 
 Across 57 overlap-screened passages, the released Arabic Q8 matches

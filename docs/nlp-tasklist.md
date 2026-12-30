@@ -47,6 +47,7 @@
 - [x] [Compare Hebrew POS with auxiliary entity types](validation/nlp/hebrew-government/README.md#entity-supervised-pos) and evaluate the current ranker on 16 separate Wiki articles.
 - [x] [Compare an Arabic splitter chooser](validation/nlp/arabic-split-choice/README.md) with two individual splitters and the released Q8. Verify raw spans and precision, and identify additional [CrispFolio sources](validation/nlp/arabic-split-choice/crispfolio-sources.md) for a wider training sample.
 - [x] [Compare confidence and morphology reranking](validation/nlp/arabic-morph-rerank/README.md) with the released Arabic Q8 and add an independent audit of modern, hadith and jurisprudence passages.
+- [x] [Compare linear, local and contextual ranking](validation/nlp/arabic-context-rank/README.md) with a larger permitted Arabic training sample and the independent passage audit.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

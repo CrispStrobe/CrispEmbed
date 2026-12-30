@@ -55,23 +55,33 @@ def validate():
     check(digest(TRAINING) == distillation["input"], "wrong permissive training export")
 
 
-def infer(model, texts, width, raw):
-    mode = "--span-logits" if raw else "--logits"
+def infer(model, texts, width, raw, *, sentence_groups=False):
+    check(raw or not sentence_groups, "sentence grouping requires raw inference")
+    mode = "--sentence-logits" if sentence_groups else "--span-logits" if raw else "--logits"
     result = subprocess.run(
         [BINARY, model, "ar", mode], input="\n".join(texts) + "\n",
         encoding="utf-8", stdout=subprocess.PIPE, check=True,
     )
     lines = result.stdout.splitlines()
     check(len(lines) == len(texts), "native sentence count changed")
-    scores, positions, decoded = [], [], []
+    scores, positions, decoded, groups = [], [], [], []
     for line in lines:
         if raw:
             spans = []
+            group_size = 0
             for token in line.split():
+                if sentence_groups and token == "|":
+                    check(group_size > 0, "empty sentence group")
+                    groups.append(group_size)
+                    group_size = 0
+                    continue
                 start, end, tag, values = token.split(":", 3)
                 spans.append((int(start), int(end), tag))
                 scores.append([float(x) for x in values.split(",")])
                 decoded.append(tag)
+                group_size += 1
+            if group_size:
+                groups.append(group_size)
             positions.append([(a, b) for a, b, _ in spans])
         else:
             values = np.fromstring(line, sep=" ", dtype=float)
@@ -81,7 +91,8 @@ def infer(model, texts, width, raw):
     scores = np.asarray(scores)
     check(scores.shape == (sum(map(len, positions)), width), "native POS shape changed")
     check(np.isfinite(scores).all(), "nonfinite POS row")
-    return scores[:, 4:], positions, np.asarray(decoded)
+    result = scores[:, 4:], positions, np.asarray(decoded)
+    return (*result, groups) if sentence_groups else result
 
 
 def load_panel(rows, columns, raw=False):
