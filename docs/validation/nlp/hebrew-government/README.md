@@ -371,3 +371,70 @@ python tools/nlp/hebrew_government_source.py --parliament-audit \
 python tools/nlp/hebrew_neural_rerank.py seal
 python tools/nlp/hebrew_neural_rerank.py run
 ```
+
+## Sentence-level POS decoding
+
+The sentence model freezes the neural ranker's five token scores and
+learns the transition scores between consecutive tags. Training uses
+the same permissive Knesset, government and PostRab inputs as the
+independent ranker. The two decoders share a transition matrix.
+Viterbi picks the highest-scoring tag sequence. Marginal decoding
+picks each word's most probable tag after considering the whole
+sentence. Exhaustive checks on short synthetic sequences reproduced
+both decoders and the partial-label training likelihood.
+[Training protocol](sequence-reranker-protocol.md)
+
+| Government development result | Correct government tags | Correct Knesset tags | Correct Sefer HaChinuch tags |
+| --- | ---: | ---: | ---: |
+| Independent neural decisions | 7,385 | 3,854 | 207 |
+| Best Viterbi setting that met the transfer guards | 7,383 | 3,855 | 208 |
+| Best marginal setting that met the transfer guards | 7,381 | 3,856 | 208 |
+| Highest government score in the grid | 7,390 | 3,852 | 206 |
+
+Nine of the 48 settings meet both transfer guards. Every eligible
+setting falls short of the independent neural ranker on government
+development. Both decoders therefore fall back to the independent
+ranker for the held-out comparison.
+[Development grid and native comparison](sequence-reranker-validation.json)
+
+The new audit selects the generic website source group. Of its
+74 catalogue documents, 72 retain usable passages after screening
+against all six previous government projections and modern and
+historical Hebrew. The group is marked evaluation-only. The seal pins
+736 passages and 35,621 written-word tags.
+[Website audit seal](web-seal.json)
+
+The independent neural ranker reaches 89.09% on the new panel,
+compared with 77.97% for the published general model. It adds 3,959
+net correct tags, with a paired 95% sentence-bootstrap interval of
++10.68 to +11.56 points. Macro F1 over tags with at least 30 reference
+examples rises from 57.81% to 74.61%. The benchmark still needs
+2,106 net additional correct tags to reach 95%.
+
+The largest directional errors are adjectives tagged as nouns (741),
+nouns tagged as verbs (406), nouns tagged as adjectives (395), and
+verbs tagged as nouns (389). These confusions account for 1,931 of
+the remaining 3,887 errors. They identify priorities for reviewing
+contextual POS labels in disjoint prose. Simple adjacent tag
+transitions did not improve the guarded development result.
+
+### Reproduce the sequence comparison
+
+Use the prior nonlinear recipe and its fitted `he.neural-reranker.pt`
+checkpoint. The comparison pins the checkpoint digest. Build
+`eval-crisp-ar` at CrispEmbed revision
+`5a7fbf8c5dbb273b94bbc192116c87f937234b60` with its pinned ggml
+submodule. The sequence evaluation code was fixed at
+`654810217759820f7aff46ecc57afc6b3c01d546`. The fit used PyTorch
+2.11.0+cpu on a Kaggle Linux worker.
+
+Prepare the six earlier government projections and rerun their audit
+seals as above. Then project the website sample and run the comparison.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_government_source.py --web-audit \
+  acad-full-meta.json he.government-web.jsonl annotations-*.json
+python tools/nlp/hebrew_sequence_rerank.py seal
+python tools/nlp/hebrew_sequence_rerank.py run
+```

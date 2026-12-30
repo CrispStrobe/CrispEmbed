@@ -1,3 +1,10 @@
+## Sentence-level Hebrew POS decoding
+
+The Viterbi and marginal transition decoders fall short of the
+independent neural ranker on guarded government development. The
+independent ranker reaches 89.09% on a new 35,621-word website audit.
+[Protocol and benchmark](docs/validation/nlp/hebrew-government/README.md#sentence-level-pos-decoding)
+
 ## Nonlinear Hebrew POS reranking
 
 A two-seed residual fit adds 154 correct tags over the matched linear
