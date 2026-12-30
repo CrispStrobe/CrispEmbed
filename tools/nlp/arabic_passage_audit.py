@@ -129,10 +129,9 @@ def source_rows(path):
     return rows, counts
 
 
-def score(rows, panels, fitted, pieces, exclude):
-    positions = panels["confidence"].positions
+def score(rows, positions, guesses, pieces, exclude):
     results = defaultdict(Counter)
-    predictions = {name: split(tags, positions) for name, tags in decisions(panels, fitted).items()}
+    predictions = {name: split(tags, positions) for name, tags in guesses.items()}
     reference_spans = 0
     for i, (row, spans) in enumerate(zip(rows, positions, strict=True)):
         if i in exclude:
@@ -172,6 +171,14 @@ def score(rows, panels, fitted, pieces, exclude):
     return dict(by_text=results, totals=sections)
 
 
+def native_components(rows):
+    lines = subprocess.check_output(
+        [BINARY, MODELS["released"], "ar", "--component-spans"],
+        input="\n".join(row.text for row in rows) + "\n", encoding="utf-8",
+    ).splitlines()
+    return [parse_spans(line, row.text) for line, row in zip(lines, rows, strict=True)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -185,15 +192,13 @@ def main():
     rows, counts = source_rows(args.archive)
     print("case inventory", dict(counts), flush=True)
     panels, _ = capture(rows, vocabulary(), raw=True)
-    component_lines = subprocess.check_output(
-        [BINARY, MODELS["released"], "ar", "--component-spans"],
-        input="\n".join(row.text for row in rows) + "\n", encoding="utf-8",
-    ).splitlines()
-    pieces = [parse_spans(line, row.text) for line, row in zip(component_lines, rows, strict=True)]
+    positions = panels["confidence"].positions
+    guesses = decisions(panels, fitted)
+    pieces = native_components(rows)
     exclude, overlap = screen(rows, {"train", "dev"})
     report = dict(source=SOURCE, archive_sha256=SHA, fit=args.evaluate_seal, inventory=counts,
-                  overlap=overlap, all=score(rows, panels, fitted, pieces, set()),
-                  screened=score(rows, panels, fitted, pieces, exclude))
+                  overlap=overlap, all=score(rows, positions, guesses, pieces, set()),
+                  screened=score(rows, positions, guesses, pieces, exclude))
     Path("ar.passage-audit.json").write_text(json.dumps(report, indent=2) + "\n")
     print(report["all"]["totals"], report["screened"]["totals"], flush=True)
 

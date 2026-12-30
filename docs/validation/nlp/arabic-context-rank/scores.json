@@ -1,0 +1,612 @@
+{
+  "fit": "a1e9a9af9700a6330321d4034aa460fe871b34bf24cac8a58efb98ab0c459a27",
+  "panels": {
+    "hindawi": {
+      "all": {
+        "released": {
+          "scored_sentences": 1496,
+          "tokens": 27997,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 26093,
+          "candidate_correct": 26093,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear": {
+          "scored_sentences": 1496,
+          "tokens": 27997,
+          "fixed": 9,
+          "broken": 16,
+          "baseline_correct": 26093,
+          "candidate_correct": 26086,
+          "delta_points": -0.02500267885844912,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.060807995246567825,
+            0.010475144092641078
+          ]
+        },
+        "local": {
+          "scored_sentences": 1496,
+          "tokens": 27997,
+          "fixed": 16,
+          "broken": 10,
+          "baseline_correct": 26093,
+          "candidate_correct": 26099,
+          "delta_points": 0.021430867592956388,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.013802981685847853,
+            0.05655788743856418
+          ]
+        },
+        "context": {
+          "scored_sentences": 1496,
+          "tokens": 27997,
+          "fixed": 169,
+          "broken": 179,
+          "baseline_correct": 26093,
+          "candidate_correct": 26083,
+          "delta_points": -0.03571811265492732,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.16515989878610493,
+            0.091811151523712
+          ]
+        },
+        "context_vs_local": {
+          "scored_sentences": 1496,
+          "tokens": 27997,
+          "fixed": 159,
+          "broken": 175,
+          "baseline_correct": 26099,
+          "candidate_correct": 26083,
+          "delta_points": -0.0571489802478837,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.18410322797332893,
+            0.06888687975025043
+          ]
+        }
+      },
+      "screened": {
+        "released": {
+          "scored_sentences": 1487,
+          "tokens": 27734,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 25846,
+          "candidate_correct": 25846,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear": {
+          "scored_sentences": 1487,
+          "tokens": 27734,
+          "fixed": 9,
+          "broken": 16,
+          "baseline_correct": 25846,
+          "candidate_correct": 25839,
+          "delta_points": -0.02523977788995457,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.061034062100906256,
+            0.010619902028583149
+          ]
+        },
+        "local": {
+          "scored_sentences": 1487,
+          "tokens": 27734,
+          "fixed": 16,
+          "broken": 10,
+          "baseline_correct": 25846,
+          "candidate_correct": 25852,
+          "delta_points": 0.02163409533424677,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.011093813460343873,
+            0.056174351311193575
+          ]
+        },
+        "context": {
+          "scored_sentences": 1487,
+          "tokens": 27734,
+          "fixed": 168,
+          "broken": 177,
+          "baseline_correct": 25846,
+          "candidate_correct": 25837,
+          "delta_points": -0.03245114300137016,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.16366241910190013,
+            0.09575419136838205
+          ]
+        },
+        "context_vs_local": {
+          "scored_sentences": 1487,
+          "tokens": 27734,
+          "fixed": 158,
+          "broken": 173,
+          "baseline_correct": 25852,
+          "candidate_correct": 25837,
+          "delta_points": -0.05408523833561693,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.17899102129704428,
+            0.07174778620288336
+          ]
+        }
+      },
+      "coverage": {
+        "tokens": 28018,
+        "supported_tokens": 21813,
+        "native_errors": 1904,
+        "top_three_recoverable": 1685,
+        "morph_supported_errors": 829,
+        "morph_supported_outside_top_three": 84,
+        "unmapped": {
+          "part_focus": 6,
+          "part_interrog": 73,
+          "part_restrict": 11,
+          "part_voc": 12,
+          "pron_exclam": 6
+        }
+      },
+      "overlap": {
+        "excluded": 9,
+        "sentence": 0,
+        "phrase": 9
+      }
+    },
+    "padt": {
+      "all": {
+        "released": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 22310,
+          "candidate_correct": 22310,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 2,
+          "broken": 3,
+          "baseline_correct": 22310,
+          "candidate_correct": 22309,
+          "delta_points": -0.004248629816884055,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.022562438864444003,
+            0.013120002121225268
+          ]
+        },
+        "local": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 7,
+          "broken": 3,
+          "baseline_correct": 22310,
+          "candidate_correct": 22314,
+          "delta_points": 0.01699451926753622,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.008516971798983962,
+            0.04423452720986112
+          ]
+        },
+        "context": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 59,
+          "broken": 68,
+          "baseline_correct": 22310,
+          "candidate_correct": 22301,
+          "delta_points": -0.038237668351956494,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.12971661603741236,
+            0.0556949600060319
+          ]
+        },
+        "context_vs_local": {
+          "scored_sentences": 680,
+          "tokens": 23537,
+          "fixed": 52,
+          "broken": 65,
+          "baseline_correct": 22314,
+          "candidate_correct": 22301,
+          "delta_points": -0.055232187619492716,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.14490126251839286,
+            0.03414732009990381
+          ]
+        }
+      },
+      "screened": {
+        "released": {
+          "scored_sentences": 669,
+          "tokens": 23046,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 21834,
+          "candidate_correct": 21834,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear": {
+          "scored_sentences": 669,
+          "tokens": 23046,
+          "fixed": 2,
+          "broken": 3,
+          "baseline_correct": 21834,
+          "candidate_correct": 21833,
+          "delta_points": -0.0043391477913737745,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.022837881298661253,
+            0.013520227951712635
+          ]
+        },
+        "local": {
+          "scored_sentences": 669,
+          "tokens": 23046,
+          "fixed": 7,
+          "broken": 3,
+          "baseline_correct": 21834,
+          "candidate_correct": 21838,
+          "delta_points": 0.017356591165495098,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.008718889969126304,
+            0.0449359438474891
+          ]
+        },
+        "context": {
+          "scored_sentences": 669,
+          "tokens": 23046,
+          "fixed": 59,
+          "broken": 67,
+          "baseline_correct": 21834,
+          "candidate_correct": 21826,
+          "delta_points": -0.034713182330990196,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.12972186516991885,
+            0.06218228882400394
+          ]
+        },
+        "context_vs_local": {
+          "scored_sentences": 669,
+          "tokens": 23046,
+          "fixed": 52,
+          "broken": 64,
+          "baseline_correct": 21838,
+          "candidate_correct": 21826,
+          "delta_points": -0.05206977349648529,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.14451560867774754,
+            0.039695305103322996
+          ]
+        }
+      },
+      "coverage": {
+        "tokens": 24201,
+        "supported_tokens": 20661,
+        "native_errors": 1227,
+        "top_three_recoverable": 1124,
+        "morph_supported_errors": 570,
+        "morph_supported_outside_top_three": 40,
+        "unmapped": {
+          "part_focus": 2,
+          "part_interrog": 33,
+          "part_restrict": 6,
+          "part_voc": 9,
+          "pron_exclam": 5
+        }
+      },
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "source": {
+        "language": "ar",
+        "license": "CC-BY-NC-SA-3.0",
+        "credit": "Prague Arabic Dependency Treebank authors and the Universal Dependencies Arabic PADT contributors",
+        "repository": "UniversalDependencies/UD_Arabic-PADT",
+        "revision": "30c8a6fc7f16adee5b2986632d3786b56aef2e6c",
+        "license_file": "LICENSE.txt",
+        "splits": {
+          "test": {
+            "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+          }
+        }
+      },
+      "raw": {
+        "released": {
+          "hits": 22303,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9474511469838572
+        },
+        "linear": {
+          "hits": 22302,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9474086661002549
+        },
+        "local": {
+          "hits": 22307,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9476210705182668
+        },
+        "context": {
+          "hits": 22298,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9472387425658454
+        }
+      }
+    },
+    "ar_pud": {
+      "all": {
+        "released": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 16430,
+          "candidate_correct": 16430,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 10,
+          "broken": 0,
+          "baseline_correct": 16430,
+          "candidate_correct": 16440,
+          "delta_points": 0.0481997397214055,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.019464507170568027,
+            0.0785974289555905
+          ]
+        },
+        "local": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 13,
+          "broken": 9,
+          "baseline_correct": 16430,
+          "candidate_correct": 16434,
+          "delta_points": 0.0192798958885622,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.024001651335184202,
+            0.06343335473648623
+          ]
+        },
+        "context": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 53,
+          "broken": 58,
+          "baseline_correct": 16430,
+          "candidate_correct": 16425,
+          "delta_points": -0.02409986986070275,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.12130210632227405,
+            0.07673144039413267
+          ]
+        },
+        "context_vs_local": {
+          "scored_sentences": 1000,
+          "tokens": 20747,
+          "fixed": 44,
+          "broken": 53,
+          "baseline_correct": 16434,
+          "candidate_correct": 16425,
+          "delta_points": -0.043379765749264956,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.13122968512951624,
+            0.04833977062351021
+          ]
+        }
+      },
+      "screened": {
+        "released": {
+          "scored_sentences": 989,
+          "tokens": 20485,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 16221,
+          "candidate_correct": 16221,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "linear": {
+          "scored_sentences": 989,
+          "tokens": 20485,
+          "fixed": 10,
+          "broken": 0,
+          "baseline_correct": 16221,
+          "candidate_correct": 16231,
+          "delta_points": 0.0488162069807176,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.01969470741782127,
+            0.08188538751122208
+          ]
+        },
+        "local": {
+          "scored_sentences": 989,
+          "tokens": 20485,
+          "fixed": 12,
+          "broken": 9,
+          "baseline_correct": 16221,
+          "candidate_correct": 16224,
+          "delta_points": 0.01464486209421528,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.029183447579911998,
+            0.05860276373133657
+          ]
+        },
+        "context": {
+          "scored_sentences": 989,
+          "tokens": 20485,
+          "fixed": 52,
+          "broken": 57,
+          "baseline_correct": 16221,
+          "candidate_correct": 16216,
+          "delta_points": -0.0244081034903588,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.12361015846699898,
+            0.07594251307923855
+          ]
+        },
+        "context_vs_local": {
+          "scored_sentences": 989,
+          "tokens": 20485,
+          "fixed": 44,
+          "broken": 52,
+          "baseline_correct": 16224,
+          "candidate_correct": 16216,
+          "delta_points": -0.03905296558457408,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.12998952872996605,
+            0.05391773776917133
+          ]
+        }
+      },
+      "coverage": {
+        "tokens": 20747,
+        "supported_tokens": 17021,
+        "native_errors": 4317,
+        "top_three_recoverable": 1480,
+        "morph_supported_errors": 2329,
+        "morph_supported_outside_top_three": 1467,
+        "unmapped": {
+          "part_connect": 1,
+          "part_focus": 2,
+          "part_interrog": 24,
+          "part_restrict": 3,
+          "part_voc": 7,
+          "pron_exclam": 3
+        }
+      },
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "source": {
+        "language": "ar",
+        "license": "CC-BY-SA-3.0",
+        "credit": "Uszkoreit, Hans; Macketanz, Vivien; Burchardt, Aljoscha; Harris, Kim; Marheinecke, Katrin; Petrov, Slav; Kayadelen, Tolga; Attia, Mohammed; Elkahky, Ali; Yu, Zhuoran; Pitler, Emily; Lertpradit, Saran; Ateyah, Luma; Popel, Martin; Zeman, Daniel; Habash, Nizar; Taji, Dima",
+        "repository": "UniversalDependencies/UD_Arabic-PUD",
+        "revision": "c606299bc9eb8baa6c61c8dd3efc9a0fbf73aa87",
+        "license_file": "LICENSE.txt",
+        "splits": {
+          "test": {
+            "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+          }
+        }
+      },
+      "raw": {
+        "released": {
+          "hits": 12125,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.6222895121763453
+        },
+        "linear": {
+          "hits": 12127,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.6223921578690754
+        },
+        "local": {
+          "hits": 12126,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.6223408350227103
+        },
+        "context": {
+          "hits": 12121,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.6220842207908851
+        }
+      }
+    }
+  }
+}

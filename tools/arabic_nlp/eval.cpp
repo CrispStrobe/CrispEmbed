@@ -1,4 +1,4 @@
-// Pretokenized by default. --spans and --span-logits tokenize raw lines.
+// Pretokenized by default. Span modes tokenize raw lines.
 #include "nlp/context.h"
 #include "nlp/arborescence.h"
 #include <iostream>
@@ -10,7 +10,8 @@ using namespace crisparabic;
 int main(int argc, char ** argv) {
     bool logits = argc == 4 && std::string(argv[3]) == "--logits";
     const bool spans = argc == 4 && std::string(argv[3]) == "--spans";
-    const bool span_logits = argc == 4 && std::string(argv[3]) == "--span-logits";
+    const bool sentence_logits = argc == 4 && std::string(argv[3]) == "--sentence-logits";
+    const bool span_logits = sentence_logits || (argc == 4 && std::string(argv[3]) == "--span-logits");
     const bool components = argc == 4 && std::string(argv[3]) == "--component-spans";
     const bool audit = argc == 4 && std::string(argv[3]) == "--audit";
     if (!logits && !spans && !span_logits && !components && !audit && argc != 2 && argc != 3) return 2;
@@ -34,6 +35,7 @@ int main(int argc, char ** argv) {
             if (spans || span_logits) {
                 Doc raw = tokenize(line, language);
                 for (auto s : raw.sentences) {
+                    if (sentence_logits && s.begin) std::cout << "| ";
                     auto scores = model.predict(raw, s, 1);
                     model.decode(raw, s, scores, false);
                     const size_t width = scores.pos_logits.size() / (s.end - s.begin);

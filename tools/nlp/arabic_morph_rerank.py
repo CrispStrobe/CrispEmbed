@@ -47,13 +47,15 @@ def style(word):
     )
 
 
-def capture(rows, columns, raw=False):
+def capture(rows, columns, raw=False, *, context=False):
     if raw:
         rows = [r for r in rows if r.spans is not None]
         texts = [r.text for r in rows]
     else:
         texts = [" ".join(r.forms) for r in rows]
-    scores, positions, decoded = infer(MODELS["released"], texts, len(columns) + 4, raw)
+    captured = infer(MODELS["released"], texts, len(columns) + 4, raw,
+                     sentence_groups=raw and context)
+    scores, positions, decoded = captured[:3]
     native = columns[scores.argmax(axis=1)]
     if raw:
         check(np.array_equal(native, decoded), "decoded raw tags disagree with logits")
@@ -111,10 +113,24 @@ def capture(rows, columns, raw=False):
         morph_supported_outside_top_three=int((missed & supported_label & ~plausible).sum()),
         unmapped=unmapped,
     )
-    return {
+    result = {
         "confidence": Panel(gold, positions, span_tags, confidence),
         "morphology": Panel(gold, positions, span_tags, morphology),
-    }, coverage
+    }
+    if context:
+        groups = captured[3] if raw else list(map(len, positions))
+        check(sum(groups) == len(index), "invalid native sentence grouping")
+        # Pad neighbors with zeros and a presence bit at true sentence boundaries.
+        owner = np.repeat(np.arange(len(groups)), groups)
+        neighbors = []
+        for distance in (-2, -1, 1, 2):
+            neighbor = np.clip(index + distance, 0, len(index) - 1)
+            present = (neighbor == index + distance) & (owner[neighbor] == owner)
+            neighbors.extend((np.clip(scores[neighbor], -12, 0) * present[:, None],
+                              shapes[neighbor] * present[:, None], present))
+        contextual = {name: np.column_stack((x, *neighbors)) for name, x in morphology.items()}
+        result["context"] = Panel(gold, positions, span_tags, contextual)
+    return result, coverage
 
 
 def fit_one(works):
