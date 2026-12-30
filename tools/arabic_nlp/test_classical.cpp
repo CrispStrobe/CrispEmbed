@@ -57,5 +57,12 @@ int main() {
     {"text":"العلم","analyses":[]}])";
     if (rank_json(R"([{"text":"من","analyses":[]},)" + provision).find(R"([1,"jussive"])") == S::npos) return 13;
     if (rank_json("[" + provision).find(R"([0,"jussive"])") == S::npos) return 14;
+    const S each =
+        R"([{"text":"وكل","analyses":[{"pos":"verb","lex":"وَكَل","diac":"وَكَلَ"},{"pos":"noun_quant","lex":"كُلّ","cas":"n","diac":"وَكُلُّ"}]},
+    {"text":"فريق","analyses":[{"pos":"noun","lex":"فَرِيق","cas":"n","diac":"فَرِيقٌ"},{"pos":"noun","lex":"فَرِيق","cas":"g","diac":"فَرِيقٍ"}]})";
+    if (rank_json(each + "]") != R"([[-1,""],[-1,""]])") return 15;
+    if (rank_json(each + R"(,{"text":"يزعم","analyses":[{"pos":"verb","diac":"يَزْعُمُ"}]}])") !=
+        R"([[1,"construct-head"],[1,"construct-complement"],[-1,""]])")
+        return 16;
     return 0;
 }
