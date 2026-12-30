@@ -1,3 +1,10 @@
+## Arabic POS across three clitic splitters
+
+A chooser trained on two permissive Hindawi development works reaches
+94.93% on PADT, with 33 more correct tags than the released Q8. It also
+gains 66 tags on the two reserved Hindawi works and 13 on PUD. The fit
+remains experimental. [Recipe and evidence](docs/validation/nlp/arabic-split-choice/README.md)
+
 ## Hebrew POS with auxiliary entity supervision
 
 The matched contextual fits tie the independent neural ranker on
