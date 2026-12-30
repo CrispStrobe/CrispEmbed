@@ -2,6 +2,8 @@
 
 The classical Hallberg supplement adds 4,488 screened sentence candidates across al-Ḫwārizmī, Ibn al-Ǧawzī and Cheikho. Its words broaden coverage for future human annotation across theology, science, adab and Graeco-Arabic philosophy. [Edition hashes, overlap policy and counts](../tafsir-rare-forms/README.md#crispfolio-corpus-review)
 
+The two-work replay uses 12,616 automatic nominal and finite-verb labels from the main texts of al-Ḫwārizmī and Ibn al-Ǧawzī. It retains Cheikho as a separate annotation source. [Training edition bounds and corpus receipt](../tafsir-classical-replay/README.md#training-sources)
+
 CrispFolio's [full Hallberg release audit](https://github.com/CrispStrobe/CrispFolio/blob/b987eb6c7990b337d4f2298c074e24afec4d87f4/docs/hallberg-scta-expansion.md#final-publication-and-reader-verification-2026-12-30)
 pins 1,449 CC BY 4.0 Arabic texts at [HF revision 63167d63](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/63167d63524d9b3913e9d940604723d6752b368c).
 The [registry](https://github.com/CrispStrobe/CrispFolio/blob/b987eb6c7990b337d4f2298c074e24afec4d87f4/tool/hallberg_scta_reader.json)
