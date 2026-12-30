@@ -46,10 +46,13 @@ input bytes on the heap rather than the Emscripten stack.
 
 ## Scope
 
-The initial port covers quantified and nested constructs, counted periods,
+The native ranker covers quantified and nested constructs, counted periods,
 adjective agreement, demonstratives with prepositions, adverbials, the prayer-direction sense of
 القبلة, common verb moods, conditional إن and selected relative clauses.
-CrispFolio retains additional Dart rules, including special verb frames and
-question-sensitive readings of من. Agreement with a previous implementation
+It also handles selected verb frames and voice, particles governing the
+accusative, and contextual senses of العالم. For standalone spans, supply
+the final token's optional `after` punctuation and the first token's optional
+`beforeComma` array of up to five preceding words for reported speech.
+CrispFolio retains Dart rules for offline fallback and comparison. Agreement with a previous implementation
 does not measure accuracy on unseen texts. Keep new rules and negative
 controls in [the native tests](../tools/arabic_nlp/test_classical.cpp).

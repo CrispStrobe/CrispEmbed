@@ -45,5 +45,17 @@ int main() {
     const S adverb = R"([{"text":"بعد","analyses":[{"pos":"noun","cas":"a","diac":"بَعْدَ"}]},
     {"text":"الفجر","analyses":[{"pos":"noun","cas":"n","lex":"فَجْر","diac":"الفَجْرُ"},{"pos":"noun","cas":"g","lex":"فَجْر","diac":"الفَجْرِ"}]}])";
     if (rank_json(adverb) != R"([[0,"adverbial"],[1,"adverbial-complement"]])") return 9;
+    const S what =
+        R"([{"text":"ما","analyses":[{"diac":"مَا","pos":"noun_prop"},{"diac":"مَا","pos":"part_interrog"}]},{"text":"هو","analyses":[],"after":")";
+    if (rank_json(what + R"(؟"}])") != R"([[1,"interrogative"],[-1,""]])") return 10;
+    if (rank_json(what + R"(."}])") != R"([[-1,""],[-1,""]])") return 11;
+    const S governed = R"([{"text":"أن","analyses":[{"diac":"أَنَّ","pos":"conj_sub"}]},
+    {"text":"العلم","analyses":[{"pos":"noun","lex":"عِلْم","cas":"n","diac":"العِلْمُ"},{"pos":"noun","lex":"عِلْم","cas":"a","diac":"العِلْمَ"}]}])";
+    if (rank_json(governed) != R"([[-1,""],[1,"accusative-subject"]])") return 12;
+    const S provision = R"({"text":"لم","analyses":[{"diac":"لَمْ","pos":"part_neg"}]},
+    {"text":"يرزق","analyses":[{"pos":"verb","root":"ر.ز.ق","lex":"رَزَق","mod":"j","vox":"a","diac":"يَرْزُقْ"},{"pos":"verb","root":"ر.ز.ق","lex":"رَزَق","mod":"j","vox":"p","diac":"يُرْزَقْ"}]},
+    {"text":"العلم","analyses":[]}])";
+    if (rank_json(R"([{"text":"من","analyses":[]},)" + provision).find(R"([1,"jussive"])") == S::npos) return 13;
+    if (rank_json("[" + provision).find(R"([0,"jussive"])") == S::npos) return 14;
     return 0;
 }
