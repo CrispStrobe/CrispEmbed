@@ -51,15 +51,16 @@ int overlap(const Marks & hint, const Marks & candidate) {
         if (std::binary_search(candidate.begin(), candidate.end(), m)) ++n;
     return n;
 }
-void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked) {
+void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked, bool classical_mode) {
     char *raw = nullptr, error[512] = {};
     size_t size = 0;
     int status = crispembed_ar_morph_analyze(m, t.text.data(), t.text.size(), &raw, &size, error, sizeof(error));
     std::unique_ptr<char, decltype(&crispembed_ar_morph_string_free)> owner(raw, crispembed_ar_morph_string_free);
     if (status || !raw) throw std::runtime_error(error);
     auto json = core_json_value::parse(std::string(raw, size));
-    std::tuple<int, bool, bool, int, bool> best;
+    std::tuple<int, bool, bool, bool, int, bool> best;
     auto supplied = marks(t.text), predicted = marks(marked);
+    const auto spelling = classical_mode ? classical::bare(t.text) : std::string{};
     for (auto & row : json.a) {
         Analysis a;
         for (auto & kv : row.o)
@@ -68,8 +69,15 @@ void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked) {
         int agreement = overlap(supplied, reading);
         // Reward matching marks and penalize extra predicted ones, e.g.
         // an otherwise indistinguishable geminated verb.
+        // The raw database also supplies interrogative أَلِـ analyses
+        // for written ال. Prefer faithful spelling before breaking POS ties.
+        const bool faithful = classical_mode && classical::bare(attr(a, "diac")) == spelling;
+        const auto pos = attr(a, "pos");
+        const bool agrees =
+            !t.pos.empty() && (upos(pos) == t.pos || (classical_mode && ((t.pos == "PART" && pos == "part_neg") ||
+                                                                         (t.pos == "NOUN" && pos == "noun_quant"))));
         const auto score = std::make_tuple(
-            agreement, !t.pos.empty() && upos(attr(a, "pos")) == t.pos, !supplied.empty() && supplied == reading,
+            agreement, faithful, agrees, !supplied.empty() && supplied == reading,
             predicted.empty() ? 0 : 2 * overlap(predicted, reading) - int(reading.size()), attr(a, "root") != "NTWS");
         if (t.selected < 0 || score > best) {
             best = score;
@@ -212,7 +220,7 @@ Doc Arabic::process(const std::string & text) {
         }
         if (impl->morph) {
             for (size_t i = s.begin; i < s.end; ++i)
-                if (d.tokens[i].arabic) analyze(impl->morph.get(), d.tokens[i], marked[i]);
+                if (d.tokens[i].arabic) analyze(impl->morph.get(), d.tokens[i], marked[i], impl->use_classical);
             if (impl->use_classical) {
                 size_t start = s.begin;
                 for (size_t i = s.begin; i < s.end; ++i) {

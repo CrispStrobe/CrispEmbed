@@ -81,22 +81,24 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
     auto word = [&](size_t i) -> const S & { return ts[i].text; };
     auto prop = [&](size_t i, const S & k) -> const S & { return field(base(ts[i]), k); };
     for (size_t i = begin; i < end; ++i) {
-        if (word(i) != "القبلة" || prop(i, "pos") != "noun_prop" || prop(i, "lex") != "قبلة") continue;
+        if (word(i) != "القبلة" || !one(prop(i, "pos"), { "noun", "noun_prop" })) continue;
+        const bool oblique = i >= begin + 2 && word(i - 1) == "غير" && preps.count(word(i - 2));
+        const S grammatical_case = oblique ? "g" : prop(i, "cas");
         bool cue = false;
         for (size_t j = i - begin > 6 ? i - 6 : begin; j < std::min(end, i + 7); ++j)
             cue |= one(word(j), { "الصلاة", "يصلي", "نصلي", "الكعبة", "المحراب" });
         cue |= i > begin && one(word(i - 1), { "لمعرفة", "بدلائل", "اتجاه", "جهة", "استقبال", "تحديد" });
         cue |=
             i >= begin + 2 && word(i - 1) == "في" && one(word(i - 2), { "المجتهد", "كالمجتهد", "المقلد", "فالمقلد" });
-        if (cue && one(prop(i, "cas"), { "g", "n", "a" }))
+        if (cue && one(grammatical_case, { "g", "n", "a" }))
             put(i,
                 find(ts[i],
                      [&](const Analysis & a) {
                          return field(a, "lex") == "قِبْلَة" && field(a, "pos") == "noun" &&
-                                field(a, "cas") == prop(i, "cas") &&
-                                field(a, "diac") == S("القِبْلَة") + (prop(i, "cas") == "g"   ? "ِ"
-                                                                   : prop(i, "cas") == "n" ? "ُ"
-                                                                                           : "َ");
+                                field(a, "cas") == grammatical_case &&
+                                field(a, "diac") == S("القِبْلَة") + (grammatical_case == "g"   ? "ِ"
+                                                                   : grammatical_case == "n" ? "ُ"
+                                                                                             : "َ");
                      }),
                 "prayer-direction");
     }
@@ -121,7 +123,9 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
             cas = "n";
         else if (other && one(prev, { "كان", "كانت" }) && prop(i - 1, "lex") == "كَان")
             cas = "a";
-        else if (w == "كل" && i > begin && prop(i - 1, "pos") == "noun" && prop(i - 1, "cas") == "g") {
+        else if (w == "كل" && i > begin && prop(i - 1, "pos") == "noun" &&
+                 (prop(i - 1, "cas") == "g" ||
+                  (i >= begin + 2 && ts[i - 2].pos == "ADP" && preps.count(word(i - 2))))) {
             if (i >= begin + 2 && preps.count(word(i - 2)))
                 prep = i - 2;
             else {
@@ -178,7 +182,7 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
             n = exact(ts[r], word(r) == "ما" ? "مَا" : "مَنْ", "pron_rel");
         } else if (other && prep < end && word(r) == "الله")
             n = exact(ts[r], "اللَّٰهِ", "noun_prop");
-        else if (other && prep < end && word(r) == "القبلة" && prop(r, "cas") == "g")
+        else if (other && prep < end && word(r) == "القبلة")
             n = out[r].index;
         else if (one(prop(r, "pos"), { "noun", "noun_num", "adj" }) &&
                  (!other || prep < end || prop(r, "pos") == "adj")) {
@@ -187,6 +191,16 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
             n = genitive(ts[r], definite);
         }
         if (n < 0) continue;
+        // Belief or affiliation supplies lexical evidence for a sect
+        // (فِرْقَة), distinct from separation (فُرْقَة).
+        if (outer >= 0 && one(prev, { "عقيدة", "مذهب", "رأي" }) && word(r) == "فرقة") {
+            const int group = exact(ts[r], "فِرْقَةٍ", "noun");
+            if (group >= 0) n = group;
+            if (group >= 0 && prev == "عقيدة") {
+                const int belief = exact(ts[i - 1], "عَقِيدَةِ", "noun");
+                if (belief >= 0) outer = belief;
+            }
+        }
         if (prep < end) put(prep, p, "governing-preposition");
         if (outer >= 0) put(i - 1, outer, "nested-construct");
         put(i, h, "construct-head");
