@@ -1,0 +1,12 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?classification ?name WHERE {
+  VALUES (?kind ?classification) {
+    (wd:Q202444 "given") (wd:Q12308941 "given") (wd:Q11879590 "given")
+    (wd:Q101352 "family")
+  }
+  ?subject wdt:P31 ?kind ; rdfs:label ?name .
+  FILTER(LANG(?name) = "he")
+}
+ORDER BY ?classification ?name

@@ -1,0 +1,71 @@
+diff --git a/src/nlp/pos.h b/src/nlp/pos.h
+index 65bc9a669..f4b3b4dc5 100644
+--- a/src/nlp/pos.h
++++ b/src/nlp/pos.h
+@@ -17,6 +17,7 @@ class Tagger {
+     Splitter splitter;
+     Words tags, hebrew_names;
+     float hebrew_name_margin = 0;
++    float hebrew_bare_oov_weight = 0;
+     size_t propn_index = 0;
+     Index chars, words, pre;
+     std::unordered_map<char32_t, std::string> lower;
+@@ -31,15 +32,19 @@ class Tagger {
+         for (size_t i = 0; i < gguf_get_arr_n(meta, k); ++i) out.emplace_back(gguf_get_arr_str(meta, k, i));
+         return out;
+     }
+-    bool hebrew_name(const std::string & text) const {
++    static std::u32string hebrew_letters(const std::u32string & text) {
+         std::u32string bare;
+-        for (auto c : py_str::from_utf8(text)) {
++        for (auto c : text) {
+             if (c >= 0x05d0 && c <= 0x05ea)
+                 bare.push_back(c);
+             else if (!((c >= 0x05b0 && c <= 0x05bd) || c == 0x05bf || c == 0x05c1 || c == 0x05c2 || c == 0x05c4 ||
+                        c == 0x05c5 || c == 0x05c7))
+-                return false;
++                return {};
+         }
++        return bare;
++    }
++    bool hebrew_name(const std::string & text) const {
++        const auto bare = hebrew_letters(py_str::from_utf8(text));
+         return !bare.empty() &&
+                (std::binary_search(hebrew_names.begin(), hebrew_names.end(), core_nfc::normalize(text)) ||
+                 std::binary_search(hebrew_names.begin(), hebrew_names.end(), py_str::to_utf8(bare)));
+@@ -128,7 +133,19 @@ class Tagger {
+             float a = sigmoid(std::inner_product(h.begin(), h.end(), attn.begin(), 0.f));
+             for (size_t i = 0; i < h.size(); ++i) pool[i] += a * h[i];
+         }
+-        auto x = row("word.weight", id(words, key));
++        const size_t word_id = id(words, key);
++        auto x = row("word.weight", word_id);
++        if (hebrew_bare_oov_weight > 0 && word_id == 1) {
++            const auto bare = hebrew_letters(units);
++            if (!bare.empty() && bare.size() < units.size()) {
++                const size_t bare_id = id(words, py_str::to_utf8(bare));
++                if (bare_id != 1) {
++                    const auto backoff = row("word.weight", bare_id);
++                    for (size_t j = 0; j < x.size(); ++j)
++                        x[j] = (1.f - hebrew_bare_oov_weight) * x[j] + hebrew_bare_oov_weight * backoff[j];
++                }
++            }
++        }
+         if (!compact) {
+             x.resize(75);
+             append(x, row("pre.weight", id(pre, key)));
+@@ -144,6 +161,14 @@ public:
+           restore_hebrew_accents(restore_parts),
+           splitter(meta, raw), tags(strings(meta, "upos")) {
+         if (tags.size() > 64) throw std::runtime_error("invalid POS classes");
++        const auto oov_key = gguf_find_key(meta, "pos.hebrew_bare_oov_weight");
++        if (oov_key >= 0) {
++            if (!compact || !restore_parts || gguf_get_kv_type(meta, oov_key) != GGUF_TYPE_FLOAT32)
++                throw std::runtime_error("invalid Hebrew bare-word backoff metadata");
++            hebrew_bare_oov_weight = gguf_get_val_f32(meta, oov_key);
++            if (!(hebrew_bare_oov_weight > 0.f && hebrew_bare_oov_weight <= 1.f))
++                throw std::runtime_error("invalid Hebrew bare-word backoff weight");
++        }
+         const auto names_key = gguf_find_key(meta, "pos.hebrew_name_forms");
+         if (names_key >= 0) {
+             const auto margin_key = gguf_find_key(meta, "pos.hebrew_name_margin");

@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/UniversalDependencies/UD_Hebrew-IAHLTwiki",
+  "catalogue": "https://universaldependencies.org/treebanks/he_iahltwiki/index.html",
+  "release": "r2.18",
+  "revision": "35a1fafbc0d848ecc5fb62b1f82616a0524bc6aa",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://github.com/UniversalDependencies/UD_Hebrew-IAHLTwiki/blob/35a1fafbc0d848ecc5fb62b1f82616a0524bc6aa/LICENSE.txt",
+  "usage": "evaluation-only",
+  "file": "he_iahltwiki-ud-test.conllu",
+  "sha256": "57af21391a7e031d1581256fa5dc3fd7b97de81356ff782e613705ae5ac52e07"
+}

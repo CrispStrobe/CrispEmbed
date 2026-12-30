@@ -1,0 +1,5229 @@
+{
+  "input_snapshot": "c76c7b5f94a08f0233bd62935e6d7133ae74de424b9aab271290033cbd2f55f9",
+  "partitions": {
+    "snapshot": "c76c7b5f94a08f0233bd62935e6d7133ae74de424b9aab271290033cbd2f55f9",
+    "seed": 291247,
+    "documents": {
+      "train": 505,
+      "test": 81,
+      "dev": 81
+    },
+    "partitions": {
+      "test": {
+        "sha256": "fd3af89a72e529eb126973811dea3d16efaa829128d1ffb36c251f859ae4d9e0",
+        "documents": 81,
+        "sentences": 338,
+        "discarded_overlap_or_duplicate": 16,
+        "discarded_no_lexical_words": 0,
+        "tags": 12137
+      },
+      "dev": {
+        "sha256": "2f5623a4a2e8291237ce0f61293eaa991a8441535f466c0f40e0ffb4892680f8",
+        "documents": 73,
+        "sentences": 229,
+        "discarded_overlap_or_duplicate": 135,
+        "discarded_no_lexical_words": 0,
+        "tags": 8113
+      },
+      "train": {
+        "sha256": "26ecc55b1bd26b00217d602ae930e15a42c62cf1722f667bdbe7589240faa333",
+        "documents": 412,
+        "sentences": 1422,
+        "discarded_overlap_or_duplicate": 888,
+        "discarded_no_lexical_words": 1,
+        "tags": 39750
+      }
+    }
+  },
+  "native": {
+    "source": {
+      "snapshot": "c76c7b5f94a08f0233bd62935e6d7133ae74de424b9aab271290033cbd2f55f9",
+      "seed": 291247,
+      "documents": {
+        "train": 505,
+        "test": 81,
+        "dev": 81
+      },
+      "partitions": {
+        "test": {
+          "sha256": "fd3af89a72e529eb126973811dea3d16efaa829128d1ffb36c251f859ae4d9e0",
+          "documents": 81,
+          "sentences": 338,
+          "discarded_overlap_or_duplicate": 16,
+          "discarded_no_lexical_words": 0,
+          "tags": 12137
+        },
+        "dev": {
+          "sha256": "2f5623a4a2e8291237ce0f61293eaa991a8441535f466c0f40e0ffb4892680f8",
+          "documents": 73,
+          "sentences": 229,
+          "discarded_overlap_or_duplicate": 135,
+          "discarded_no_lexical_words": 0,
+          "tags": 8113
+        },
+        "train": {
+          "sha256": "26ecc55b1bd26b00217d602ae930e15a42c62cf1722f667bdbe7589240faa333",
+          "documents": 412,
+          "sentences": 1422,
+          "discarded_overlap_or_duplicate": 888,
+          "discarded_no_lexical_words": 1,
+          "tags": 39750
+        }
+      }
+    },
+    "reference_sha256": "9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a",
+    "models": {
+      "control": "bbf4e662cadb83fd370c272f946b0737b7b485f54bec869129212efdd74f5df7",
+      "government": "43ec7f970349efae6dc5608183f9f43db5a9e8d64554a2b6c51ece429ff1dbad"
+    },
+    "tensors": {
+      "changed": [
+        "pos.upos_clf.weight",
+        "pos.upos_clf.bias"
+      ],
+      "preserved": 43
+    },
+    "panels": {
+      "government-document-test": {
+        "published": {
+          "scored_sentences": 338,
+          "tokens": 12137,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 9408,
+          "candidate_correct": 9408,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "control": {
+          "scored_sentences": 338,
+          "tokens": 12137,
+          "fixed": 156,
+          "broken": 89,
+          "baseline_correct": 9408,
+          "candidate_correct": 9475,
+          "delta_points": 0.5520309796490072,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.29375106927613687,
+            0.8126200240872961
+          ]
+        },
+        "government": {
+          "scored_sentences": 338,
+          "tokens": 12137,
+          "fixed": 665,
+          "broken": 222,
+          "baseline_correct": 9408,
+          "candidate_correct": 9851,
+          "delta_points": 3.6499958803658235,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            3.0725608827744724,
+            4.224273012752595
+          ]
+        },
+        "government-vs-control": {
+          "scored_sentences": 338,
+          "tokens": 12137,
+          "fixed": 550,
+          "broken": 174,
+          "baseline_correct": 9475,
+          "candidate_correct": 9851,
+          "delta_points": 3.0979649007168164,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            2.5698052649928664,
+            3.626215349208273
+          ]
+        }
+      },
+      "modern-knesset": {
+        "published": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 1693,
+          "candidate_correct": 1693,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "control": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 8,
+          "broken": 8,
+          "baseline_correct": 1693,
+          "candidate_correct": 1693,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.43415732914735916,
+            0.4659327159754693
+          ]
+        },
+        "government": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 15,
+          "broken": 31,
+          "baseline_correct": 1693,
+          "candidate_correct": 1677,
+          "delta_points": -0.8658008658008658,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.5847899785633943,
+            -0.15495268392585435
+          ]
+        },
+        "government-vs-control": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 11,
+          "broken": 27,
+          "baseline_correct": 1693,
+          "candidate_correct": 1677,
+          "delta_points": -0.8658008658008658,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.492537313432836,
+            -0.30301884197496926
+          ]
+        }
+      },
+      "rashi-maharil": {
+        "published": {
+          "scored_sentences": 112,
+          "tokens": 1223,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 952,
+          "candidate_correct": 952,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "control": {
+          "scored_sentences": 112,
+          "tokens": 1223,
+          "fixed": 9,
+          "broken": 20,
+          "baseline_correct": 952,
+          "candidate_correct": 941,
+          "delta_points": -0.8994276369582993,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.8077352159914835,
+            0.0
+          ]
+        },
+        "government": {
+          "scored_sentences": 112,
+          "tokens": 1223,
+          "fixed": 21,
+          "broken": 49,
+          "baseline_correct": 952,
+          "candidate_correct": 924,
+          "delta_points": -2.2894521668029437,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -3.639397497962901,
+            -0.940432173190794
+          ]
+        },
+        "government-vs-control": {
+          "scored_sentences": 112,
+          "tokens": 1223,
+          "fixed": 20,
+          "broken": 37,
+          "baseline_correct": 941,
+          "candidate_correct": 924,
+          "delta_points": -1.3900245298446443,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.620105218358493,
+            -0.16694142726061373
+          ]
+        }
+      },
+      "postrab-misc": {
+        "published": {
+          "scored_sentences": 74,
+          "tokens": 1121,
+          "fixed": 0,
+          "broken": 0,
+          "baseline_correct": 834,
+          "candidate_correct": 834,
+          "delta_points": 0.0,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "control": {
+          "scored_sentences": 74,
+          "tokens": 1121,
+          "fixed": 5,
+          "broken": 13,
+          "baseline_correct": 834,
+          "candidate_correct": 826,
+          "delta_points": -0.7136485280999108,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.554907677356657,
+            0.08622186302681971
+          ]
+        },
+        "government": {
+          "scored_sentences": 74,
+          "tokens": 1121,
+          "fixed": 25,
+          "broken": 31,
+          "baseline_correct": 834,
+          "candidate_correct": 828,
+          "delta_points": -0.5352363960749331,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -2.102627503503117,
+            1.029144266672062
+          ]
+        },
+        "government-vs-control": {
+          "scored_sentences": 74,
+          "tokens": 1121,
+          "fixed": 24,
+          "broken": 22,
+          "baseline_correct": 826,
+          "candidate_correct": 828,
+          "delta_points": 0.1784121320249777,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.1992896764147696,
+            1.5108593012275733
+          ]
+        }
+      }
+    },
+    "per_tag": {
+      "government-document-test": {
+        "published": {
+          "ADJ": {
+            "total": 1272,
+            "correct": 859,
+            "accuracy": 0.675314465408805,
+            "errors": {
+              "NOUN": 183,
+              "VERB": 163,
+              "PROPN": 25,
+              "AUX": 13,
+              "ADV": 7,
+              "ADP": 7,
+              "CCONJ": 4,
+              "NUM": 4,
+              "PRON": 4,
+              "SCONJ": 3
+            }
+          },
+          "ADP": {
+            "total": 1026,
+            "correct": 979,
+            "accuracy": 0.9541910331384016,
+            "errors": {
+              "NOUN": 25,
+              "SCONJ": 7,
+              "ADV": 6,
+              "ADJ": 3,
+              "VERB": 3,
+              "NUM": 2,
+              "PROPN": 1
+            }
+          },
+          "ADV": {
+            "total": 307,
+            "correct": 153,
+            "accuracy": 0.498371335504886,
+            "errors": {
+              "VERB": 41,
+              "NOUN": 40,
+              "CCONJ": 27,
+              "ADP": 12,
+              "ADJ": 11,
+              "AUX": 10,
+              "DET": 6,
+              "SCONJ": 3,
+              "PRON": 2,
+              "PROPN": 2
+            }
+          },
+          "AUX": {
+            "total": 55,
+            "correct": 39,
+            "accuracy": 0.7090909090909091,
+            "errors": {
+              "SCONJ": 9,
+              "VERB": 5,
+              "CCONJ": 2
+            }
+          },
+          "CCONJ": {
+            "total": 108,
+            "correct": 105,
+            "accuracy": 0.9722222222222222,
+            "errors": {
+              "SCONJ": 2,
+              "ADV": 1
+            }
+          },
+          "DET": {
+            "total": 122,
+            "correct": 36,
+            "accuracy": 0.29508196721311475,
+            "errors": {
+              "PRON": 62,
+              "NOUN": 16,
+              "ADV": 4,
+              "ADP": 2,
+              "VERB": 1,
+              "ADJ": 1
+            }
+          },
+          "NOUN": {
+            "total": 6438,
+            "correct": 5126,
+            "accuracy": 0.7962100031065549,
+            "errors": {
+              "VERB": 496,
+              "ADJ": 341,
+              "PROPN": 186,
+              "ADP": 109,
+              "ADV": 89,
+              "SCONJ": 35,
+              "CCONJ": 29,
+              "NUM": 11,
+              "PRON": 10,
+              "AUX": 5,
+              "DET": 1
+            }
+          },
+          "NUM": {
+            "total": 364,
+            "correct": 304,
+            "accuracy": 0.8351648351648352,
+            "errors": {
+              "PUNCT": 18,
+              "VERB": 12,
+              "ADP": 10,
+              "NOUN": 7,
+              "PROPN": 5,
+              "ADJ": 4,
+              "PRON": 1,
+              "SYM": 1,
+              "CCONJ": 1,
+              "SCONJ": 1
+            }
+          },
+          "PART": {
+            "total": 68,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 65,
+              "ADJ": 2,
+              "ADP": 1
+            }
+          },
+          "PRON": {
+            "total": 94,
+            "correct": 87,
+            "accuracy": 0.925531914893617,
+            "errors": {
+              "ADV": 6,
+              "DET": 1
+            }
+          },
+          "PROPN": {
+            "total": 157,
+            "correct": 85,
+            "accuracy": 0.5414012738853503,
+            "errors": {
+              "NOUN": 36,
+              "ADJ": 13,
+              "VERB": 12,
+              "ADV": 4,
+              "ADP": 3,
+              "NUM": 2,
+              "SCONJ": 1,
+              "CCONJ": 1
+            }
+          },
+          "PUNCT": {
+            "total": 383,
+            "correct": 181,
+            "accuracy": 0.4725848563968668,
+            "errors": {
+              "ADV": 122,
+              "ADP": 69,
+              "NOUN": 4,
+              "PROPN": 3,
+              "PRON": 3,
+              "ADJ": 1
+            }
+          },
+          "SCONJ": {
+            "total": 114,
+            "correct": 103,
+            "accuracy": 0.9035087719298246,
+            "errors": {
+              "ADP": 6,
+              "ADV": 4,
+              "PROPN": 1
+            }
+          },
+          "SYM": {
+            "total": 23,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADP": 13,
+              "ADV": 6,
+              "VERB": 2,
+              "PUNCT": 1,
+              "ADJ": 1
+            }
+          },
+          "VERB": {
+            "total": 1596,
+            "correct": 1351,
+            "accuracy": 0.8464912280701754,
+            "errors": {
+              "NOUN": 98,
+              "ADJ": 64,
+              "AUX": 29,
+              "SCONJ": 19,
+              "CCONJ": 12,
+              "PROPN": 10,
+              "ADP": 6,
+              "ADV": 5,
+              "PRON": 2
+            }
+          },
+          "X": {
+            "total": 10,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "PROPN": 3,
+              "VERB": 3,
+              "NOUN": 2,
+              "ADJ": 1,
+              "ADV": 1
+            }
+          }
+        },
+        "control": {
+          "ADJ": {
+            "total": 1272,
+            "correct": 826,
+            "accuracy": 0.64937106918239,
+            "errors": {
+              "NOUN": 224,
+              "VERB": 147,
+              "PROPN": 25,
+              "ADV": 15,
+              "AUX": 13,
+              "ADP": 8,
+              "CCONJ": 4,
+              "NUM": 4,
+              "PRON": 4,
+              "SCONJ": 2
+            }
+          },
+          "ADP": {
+            "total": 1026,
+            "correct": 979,
+            "accuracy": 0.9541910331384016,
+            "errors": {
+              "NOUN": 26,
+              "ADV": 8,
+              "SCONJ": 7,
+              "NUM": 2,
+              "VERB": 2,
+              "ADJ": 2
+            }
+          },
+          "ADV": {
+            "total": 307,
+            "correct": 157,
+            "accuracy": 0.511400651465798,
+            "errors": {
+              "NOUN": 46,
+              "VERB": 30,
+              "CCONJ": 26,
+              "ADP": 15,
+              "ADJ": 10,
+              "AUX": 10,
+              "DET": 6,
+              "SCONJ": 3,
+              "PRON": 2,
+              "PROPN": 2
+            }
+          },
+          "AUX": {
+            "total": 55,
+            "correct": 39,
+            "accuracy": 0.7090909090909091,
+            "errors": {
+              "SCONJ": 9,
+              "VERB": 5,
+              "CCONJ": 2
+            }
+          },
+          "CCONJ": {
+            "total": 108,
+            "correct": 104,
+            "accuracy": 0.9629629629629629,
+            "errors": {
+              "SCONJ": 3,
+              "ADV": 1
+            }
+          },
+          "DET": {
+            "total": 122,
+            "correct": 34,
+            "accuracy": 0.2786885245901639,
+            "errors": {
+              "PRON": 63,
+              "NOUN": 17,
+              "ADV": 4,
+              "ADP": 2,
+              "VERB": 1,
+              "ADJ": 1
+            }
+          },
+          "NOUN": {
+            "total": 6438,
+            "correct": 5262,
+            "accuracy": 0.8173345759552656,
+            "errors": {
+              "VERB": 425,
+              "ADJ": 270,
+              "PROPN": 171,
+              "ADP": 111,
+              "ADV": 106,
+              "SCONJ": 34,
+              "CCONJ": 29,
+              "NUM": 14,
+              "PRON": 10,
+              "AUX": 5,
+              "DET": 1
+            }
+          },
+          "NUM": {
+            "total": 364,
+            "correct": 306,
+            "accuracy": 0.8406593406593407,
+            "errors": {
+              "PUNCT": 14,
+              "VERB": 10,
+              "NOUN": 10,
+              "ADP": 10,
+              "SYM": 5,
+              "PROPN": 4,
+              "ADJ": 3,
+              "PRON": 1,
+              "ADV": 1
+            }
+          },
+          "PART": {
+            "total": 68,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 65,
+              "ADJ": 2,
+              "ADP": 1
+            }
+          },
+          "PRON": {
+            "total": 94,
+            "correct": 87,
+            "accuracy": 0.925531914893617,
+            "errors": {
+              "ADV": 6,
+              "DET": 1
+            }
+          },
+          "PROPN": {
+            "total": 157,
+            "correct": 84,
+            "accuracy": 0.535031847133758,
+            "errors": {
+              "NOUN": 38,
+              "ADJ": 13,
+              "VERB": 9,
+              "ADV": 6,
+              "ADP": 3,
+              "NUM": 2,
+              "SCONJ": 1,
+              "CCONJ": 1
+            }
+          },
+          "PUNCT": {
+            "total": 383,
+            "correct": 181,
+            "accuracy": 0.4725848563968668,
+            "errors": {
+              "ADV": 124,
+              "ADP": 68,
+              "NOUN": 6,
+              "PRON": 3,
+              "X": 1
+            }
+          },
+          "SCONJ": {
+            "total": 114,
+            "correct": 102,
+            "accuracy": 0.8947368421052632,
+            "errors": {
+              "ADP": 7,
+              "ADV": 3,
+              "NOUN": 2
+            }
+          },
+          "SYM": {
+            "total": 23,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADP": 13,
+              "ADV": 6,
+              "VERB": 2,
+              "NOUN": 1,
+              "ADJ": 1
+            }
+          },
+          "VERB": {
+            "total": 1596,
+            "correct": 1314,
+            "accuracy": 0.8233082706766918,
+            "errors": {
+              "NOUN": 124,
+              "ADJ": 72,
+              "AUX": 30,
+              "SCONJ": 19,
+              "CCONJ": 12,
+              "PROPN": 10,
+              "ADP": 8,
+              "ADV": 5,
+              "PRON": 2
+            }
+          },
+          "X": {
+            "total": 10,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "PROPN": 3,
+              "VERB": 3,
+              "NOUN": 2,
+              "ADJ": 1,
+              "ADV": 1
+            }
+          }
+        },
+        "government": {
+          "ADJ": {
+            "total": 1272,
+            "correct": 816,
+            "accuracy": 0.6415094339622641,
+            "errors": {
+              "NOUN": 264,
+              "VERB": 142,
+              "PROPN": 18,
+              "AUX": 8,
+              "ADP": 7,
+              "ADV": 5,
+              "CCONJ": 4,
+              "SCONJ": 3,
+              "PRON": 3,
+              "NUM": 2
+            }
+          },
+          "ADP": {
+            "total": 1026,
+            "correct": 965,
+            "accuracy": 0.9405458089668616,
+            "errors": {
+              "NOUN": 40,
+              "ADJ": 7,
+              "SCONJ": 7,
+              "ADV": 4,
+              "NUM": 2,
+              "PROPN": 1
+            }
+          },
+          "ADV": {
+            "total": 307,
+            "correct": 133,
+            "accuracy": 0.43322475570032576,
+            "errors": {
+              "NOUN": 85,
+              "VERB": 28,
+              "CCONJ": 26,
+              "ADJ": 12,
+              "DET": 6,
+              "PUNCT": 6,
+              "AUX": 5,
+              "SCONJ": 3,
+              "ADP": 1,
+              "PRON": 1,
+              "PROPN": 1
+            }
+          },
+          "AUX": {
+            "total": 55,
+            "correct": 36,
+            "accuracy": 0.6545454545454545,
+            "errors": {
+              "SCONJ": 9,
+              "VERB": 8,
+              "CCONJ": 2
+            }
+          },
+          "CCONJ": {
+            "total": 108,
+            "correct": 104,
+            "accuracy": 0.9629629629629629,
+            "errors": {
+              "NOUN": 3,
+              "SCONJ": 1
+            }
+          },
+          "DET": {
+            "total": 122,
+            "correct": 45,
+            "accuracy": 0.36885245901639346,
+            "errors": {
+              "PRON": 52,
+              "NOUN": 17,
+              "ADV": 4,
+              "NUM": 1,
+              "VERB": 1,
+              "ADP": 1,
+              "ADJ": 1
+            }
+          },
+          "NOUN": {
+            "total": 6438,
+            "correct": 5598,
+            "accuracy": 0.869524697110904,
+            "errors": {
+              "VERB": 313,
+              "ADJ": 234,
+              "PROPN": 116,
+              "ADP": 51,
+              "ADV": 45,
+              "SCONJ": 34,
+              "CCONJ": 28,
+              "PRON": 8,
+              "NUM": 7,
+              "DET": 3,
+              "PUNCT": 1
+            }
+          },
+          "NUM": {
+            "total": 364,
+            "correct": 312,
+            "accuracy": 0.8571428571428571,
+            "errors": {
+              "NOUN": 21,
+              "PUNCT": 12,
+              "SYM": 5,
+              "ADP": 5,
+              "VERB": 3,
+              "PROPN": 3,
+              "ADJ": 3
+            }
+          },
+          "PART": {
+            "total": 68,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 64,
+              "ADJ": 2,
+              "ADP": 1,
+              "PROPN": 1
+            }
+          },
+          "PRON": {
+            "total": 94,
+            "correct": 86,
+            "accuracy": 0.9148936170212766,
+            "errors": {
+              "ADV": 6,
+              "DET": 2
+            }
+          },
+          "PROPN": {
+            "total": 157,
+            "correct": 79,
+            "accuracy": 0.5031847133757962,
+            "errors": {
+              "NOUN": 50,
+              "ADJ": 13,
+              "VERB": 6,
+              "ADV": 3,
+              "ADP": 2,
+              "NUM": 2,
+              "SCONJ": 1,
+              "CCONJ": 1
+            }
+          },
+          "PUNCT": {
+            "total": 383,
+            "correct": 331,
+            "accuracy": 0.8642297650130548,
+            "errors": {
+              "ADV": 34,
+              "NOUN": 13,
+              "ADP": 2,
+              "DET": 2,
+              "PRON": 1
+            }
+          },
+          "SCONJ": {
+            "total": 114,
+            "correct": 92,
+            "accuracy": 0.8070175438596491,
+            "errors": {
+              "NOUN": 17,
+              "ADP": 5
+            }
+          },
+          "SYM": {
+            "total": 23,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADP": 12,
+              "ADV": 6,
+              "PUNCT": 2,
+              "VERB": 1,
+              "NOUN": 1,
+              "ADJ": 1
+            }
+          },
+          "VERB": {
+            "total": 1596,
+            "correct": 1254,
+            "accuracy": 0.7857142857142857,
+            "errors": {
+              "NOUN": 209,
+              "ADJ": 62,
+              "AUX": 28,
+              "SCONJ": 19,
+              "CCONJ": 12,
+              "PROPN": 7,
+              "ADP": 3,
+              "PRON": 2
+            }
+          },
+          "X": {
+            "total": 10,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "PROPN": 4,
+              "NOUN": 4,
+              "VERB": 1,
+              "ADJ": 1
+            }
+          }
+        }
+      },
+      "modern-knesset": {
+        "published": {
+          "ADJ": {
+            "total": 114,
+            "correct": 96,
+            "accuracy": 0.8421052631578947,
+            "errors": {
+              "NOUN": 8,
+              "VERB": 7,
+              "NUM": 2,
+              "PROPN": 1
+            }
+          },
+          "ADP": {
+            "total": 135,
+            "correct": 128,
+            "accuracy": 0.9481481481481482,
+            "errors": {
+              "NOUN": 3,
+              "VERB": 3,
+              "PROPN": 1
+            }
+          },
+          "ADV": {
+            "total": 162,
+            "correct": 141,
+            "accuracy": 0.8703703703703703,
+            "errors": {
+              "NOUN": 7,
+              "ADP": 4,
+              "ADJ": 4,
+              "VERB": 3,
+              "PRON": 1,
+              "CCONJ": 1,
+              "DET": 1
+            }
+          },
+          "AUX": {
+            "total": 20,
+            "correct": 17,
+            "accuracy": 0.85,
+            "errors": {
+              "ADJ": 2,
+              "ADV": 1
+            }
+          },
+          "CCONJ": {
+            "total": 17,
+            "correct": 17,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "DET": {
+            "total": 28,
+            "correct": 27,
+            "accuracy": 0.9642857142857143,
+            "errors": {
+              "CCONJ": 1
+            }
+          },
+          "INTJ": {
+            "total": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 2
+            }
+          },
+          "NOUN": {
+            "total": 467,
+            "correct": 420,
+            "accuracy": 0.8993576017130621,
+            "errors": {
+              "VERB": 15,
+              "ADJ": 11,
+              "PROPN": 10,
+              "ADP": 4,
+              "ADV": 3,
+              "CCONJ": 3,
+              "SYM": 1
+            }
+          },
+          "NUM": {
+            "total": 29,
+            "correct": 29,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "PRON": {
+            "total": 194,
+            "correct": 188,
+            "accuracy": 0.9690721649484536,
+            "errors": {
+              "DET": 3,
+              "VERB": 1,
+              "ADP": 1,
+              "NOUN": 1
+            }
+          },
+          "PROPN": {
+            "total": 86,
+            "correct": 57,
+            "accuracy": 0.6627906976744186,
+            "errors": {
+              "NOUN": 20,
+              "ADJ": 5,
+              "VERB": 2,
+              "NUM": 1,
+              "ADV": 1
+            }
+          },
+          "PUNCT": {
+            "total": 267,
+            "correct": 267,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 13,
+            "correct": 12,
+            "accuracy": 0.9230769230769231,
+            "errors": {
+              "ADP": 1
+            }
+          },
+          "SYM": {
+            "total": 1,
+            "correct": 1,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "VERB": {
+            "total": 310,
+            "correct": 293,
+            "accuracy": 0.9451612903225807,
+            "errors": {
+              "NOUN": 10,
+              "AUX": 3,
+              "ADJ": 2,
+              "SCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "X": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "VERB": 1
+            }
+          }
+        },
+        "control": {
+          "ADJ": {
+            "total": 114,
+            "correct": 92,
+            "accuracy": 0.8070175438596491,
+            "errors": {
+              "NOUN": 11,
+              "VERB": 7,
+              "NUM": 2,
+              "PROPN": 1,
+              "ADV": 1
+            }
+          },
+          "ADP": {
+            "total": 135,
+            "correct": 128,
+            "accuracy": 0.9481481481481482,
+            "errors": {
+              "NOUN": 3,
+              "VERB": 3,
+              "PROPN": 1
+            }
+          },
+          "ADV": {
+            "total": 162,
+            "correct": 144,
+            "accuracy": 0.8888888888888888,
+            "errors": {
+              "NOUN": 6,
+              "ADP": 3,
+              "VERB": 3,
+              "ADJ": 3,
+              "PRON": 1,
+              "CCONJ": 1,
+              "DET": 1
+            }
+          },
+          "AUX": {
+            "total": 20,
+            "correct": 17,
+            "accuracy": 0.85,
+            "errors": {
+              "NOUN": 1,
+              "ADJ": 1,
+              "ADV": 1
+            }
+          },
+          "CCONJ": {
+            "total": 17,
+            "correct": 17,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "DET": {
+            "total": 28,
+            "correct": 27,
+            "accuracy": 0.9642857142857143,
+            "errors": {
+              "CCONJ": 1
+            }
+          },
+          "INTJ": {
+            "total": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 2
+            }
+          },
+          "NOUN": {
+            "total": 467,
+            "correct": 425,
+            "accuracy": 0.9100642398286938,
+            "errors": {
+              "VERB": 13,
+              "ADJ": 11,
+              "PROPN": 8,
+              "ADV": 3,
+              "ADP": 3,
+              "CCONJ": 3,
+              "SYM": 1
+            }
+          },
+          "NUM": {
+            "total": 29,
+            "correct": 29,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "PRON": {
+            "total": 194,
+            "correct": 188,
+            "accuracy": 0.9690721649484536,
+            "errors": {
+              "DET": 3,
+              "ADV": 1,
+              "ADP": 1,
+              "NOUN": 1
+            }
+          },
+          "PROPN": {
+            "total": 86,
+            "correct": 56,
+            "accuracy": 0.6511627906976745,
+            "errors": {
+              "NOUN": 20,
+              "ADV": 6,
+              "ADJ": 2,
+              "NUM": 1,
+              "VERB": 1
+            }
+          },
+          "PUNCT": {
+            "total": 267,
+            "correct": 267,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 13,
+            "correct": 11,
+            "accuracy": 0.8461538461538461,
+            "errors": {
+              "ADP": 2
+            }
+          },
+          "SYM": {
+            "total": 1,
+            "correct": 1,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "VERB": {
+            "total": 310,
+            "correct": 291,
+            "accuracy": 0.9387096774193548,
+            "errors": {
+              "NOUN": 13,
+              "AUX": 3,
+              "SCONJ": 1,
+              "ADJ": 1,
+              "ADV": 1
+            }
+          },
+          "X": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "VERB": 1
+            }
+          }
+        },
+        "government": {
+          "ADJ": {
+            "total": 114,
+            "correct": 90,
+            "accuracy": 0.7894736842105263,
+            "errors": {
+              "NOUN": 14,
+              "VERB": 7,
+              "NUM": 2,
+              "PROPN": 1
+            }
+          },
+          "ADP": {
+            "total": 135,
+            "correct": 128,
+            "accuracy": 0.9481481481481482,
+            "errors": {
+              "NOUN": 6,
+              "PROPN": 1
+            }
+          },
+          "ADV": {
+            "total": 162,
+            "correct": 137,
+            "accuracy": 0.845679012345679,
+            "errors": {
+              "NOUN": 11,
+              "ADJ": 4,
+              "DET": 2,
+              "ADP": 2,
+              "VERB": 2,
+              "PRON": 1,
+              "CCONJ": 1,
+              "PROPN": 1,
+              "SCONJ": 1
+            }
+          },
+          "AUX": {
+            "total": 20,
+            "correct": 16,
+            "accuracy": 0.8,
+            "errors": {
+              "NOUN": 1,
+              "ADJ": 1,
+              "ADV": 1,
+              "VERB": 1
+            }
+          },
+          "CCONJ": {
+            "total": 17,
+            "correct": 17,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "DET": {
+            "total": 28,
+            "correct": 27,
+            "accuracy": 0.9642857142857143,
+            "errors": {
+              "CCONJ": 1
+            }
+          },
+          "INTJ": {
+            "total": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 2
+            }
+          },
+          "NOUN": {
+            "total": 467,
+            "correct": 434,
+            "accuracy": 0.9293361884368309,
+            "errors": {
+              "VERB": 11,
+              "ADJ": 8,
+              "PROPN": 7,
+              "CCONJ": 3,
+              "ADP": 2,
+              "SYM": 1,
+              "ADV": 1
+            }
+          },
+          "NUM": {
+            "total": 29,
+            "correct": 29,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "PRON": {
+            "total": 194,
+            "correct": 183,
+            "accuracy": 0.9432989690721649,
+            "errors": {
+              "DET": 8,
+              "NOUN": 2,
+              "PROPN": 1
+            }
+          },
+          "PROPN": {
+            "total": 86,
+            "correct": 51,
+            "accuracy": 0.5930232558139535,
+            "errors": {
+              "NOUN": 29,
+              "ADJ": 4,
+              "NUM": 1,
+              "VERB": 1
+            }
+          },
+          "PUNCT": {
+            "total": 267,
+            "correct": 267,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 13,
+            "correct": 11,
+            "accuracy": 0.8461538461538461,
+            "errors": {
+              "NOUN": 1,
+              "ADP": 1
+            }
+          },
+          "SYM": {
+            "total": 1,
+            "correct": 1,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "VERB": {
+            "total": 310,
+            "correct": 286,
+            "accuracy": 0.9225806451612903,
+            "errors": {
+              "NOUN": 18,
+              "ADJ": 2,
+              "AUX": 2,
+              "SCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "X": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "VERB": 1
+            }
+          }
+        }
+      },
+      "rashi-maharil": {
+        "published": {
+          "ADJ": {
+            "total": 44,
+            "correct": 25,
+            "accuracy": 0.5681818181818182,
+            "errors": {
+              "NOUN": 11,
+              "VERB": 6,
+              "NUM": 1,
+              "ADV": 1
+            }
+          },
+          "ADP": {
+            "total": 94,
+            "correct": 89,
+            "accuracy": 0.9468085106382979,
+            "errors": {
+              "ADV": 3,
+              "SCONJ": 1,
+              "CCONJ": 1
+            }
+          },
+          "ADV": {
+            "total": 67,
+            "correct": 52,
+            "accuracy": 0.7761194029850746,
+            "errors": {
+              "VERB": 6,
+              "NOUN": 5,
+              "AUX": 3,
+              "SCONJ": 1
+            }
+          },
+          "AUX": {
+            "total": 21,
+            "correct": 17,
+            "accuracy": 0.8095238095238095,
+            "errors": {
+              "VERB": 2,
+              "SCONJ": 1,
+              "ADJ": 1
+            }
+          },
+          "CCONJ": {
+            "total": 21,
+            "correct": 14,
+            "accuracy": 0.6666666666666666,
+            "errors": {
+              "ADV": 4,
+              "PRON": 2,
+              "SCONJ": 1
+            }
+          },
+          "DET": {
+            "total": 19,
+            "correct": 17,
+            "accuracy": 0.8947368421052632,
+            "errors": {
+              "NOUN": 2
+            }
+          },
+          "INTJ": {
+            "total": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 1
+            }
+          },
+          "NOUN": {
+            "total": 423,
+            "correct": 345,
+            "accuracy": 0.8156028368794326,
+            "errors": {
+              "VERB": 32,
+              "ADP": 11,
+              "ADV": 10,
+              "ADJ": 9,
+              "PROPN": 9,
+              "CCONJ": 3,
+              "PRON": 3,
+              "DET": 1
+            }
+          },
+          "NUM": {
+            "total": 39,
+            "correct": 18,
+            "accuracy": 0.46153846153846156,
+            "errors": {
+              "ADJ": 5,
+              "NOUN": 5,
+              "PROPN": 4,
+              "ADP": 2,
+              "VERB": 2,
+              "PUNCT": 1,
+              "DET": 1,
+              "PRON": 1
+            }
+          },
+          "PRON": {
+            "total": 118,
+            "correct": 106,
+            "accuracy": 0.8983050847457628,
+            "errors": {
+              "ADP": 3,
+              "VERB": 3,
+              "NOUN": 3,
+              "SCONJ": 2,
+              "CCONJ": 1
+            }
+          },
+          "PROPN": {
+            "total": 74,
+            "correct": 22,
+            "accuracy": 0.2972972972972973,
+            "errors": {
+              "NOUN": 40,
+              "VERB": 7,
+              "ADV": 3,
+              "ADJ": 2
+            }
+          },
+          "SCONJ": {
+            "total": 12,
+            "correct": 10,
+            "accuracy": 0.8333333333333334,
+            "errors": {
+              "ADP": 1,
+              "ADV": 1
+            }
+          },
+          "VERB": {
+            "total": 288,
+            "correct": 237,
+            "accuracy": 0.8229166666666666,
+            "errors": {
+              "NOUN": 29,
+              "ADJ": 9,
+              "SCONJ": 4,
+              "ADV": 3,
+              "AUX": 3,
+              "PROPN": 2,
+              "NUM": 1
+            }
+          }
+        },
+        "control": {
+          "ADJ": {
+            "total": 44,
+            "correct": 23,
+            "accuracy": 0.5227272727272727,
+            "errors": {
+              "NOUN": 12,
+              "VERB": 6,
+              "ADV": 2,
+              "NUM": 1
+            }
+          },
+          "ADP": {
+            "total": 94,
+            "correct": 89,
+            "accuracy": 0.9468085106382979,
+            "errors": {
+              "ADV": 3,
+              "SCONJ": 1,
+              "CCONJ": 1
+            }
+          },
+          "ADV": {
+            "total": 67,
+            "correct": 52,
+            "accuracy": 0.7761194029850746,
+            "errors": {
+              "VERB": 6,
+              "NOUN": 5,
+              "AUX": 3,
+              "SCONJ": 1
+            }
+          },
+          "AUX": {
+            "total": 21,
+            "correct": 17,
+            "accuracy": 0.8095238095238095,
+            "errors": {
+              "VERB": 2,
+              "SCONJ": 1,
+              "NOUN": 1
+            }
+          },
+          "CCONJ": {
+            "total": 21,
+            "correct": 13,
+            "accuracy": 0.6190476190476191,
+            "errors": {
+              "ADV": 5,
+              "PRON": 2,
+              "SCONJ": 1
+            }
+          },
+          "DET": {
+            "total": 19,
+            "correct": 16,
+            "accuracy": 0.8421052631578947,
+            "errors": {
+              "NOUN": 2,
+              "ADV": 1
+            }
+          },
+          "INTJ": {
+            "total": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 1
+            }
+          },
+          "NOUN": {
+            "total": 423,
+            "correct": 353,
+            "accuracy": 0.83451536643026,
+            "errors": {
+              "VERB": 27,
+              "ADP": 11,
+              "ADV": 10,
+              "PROPN": 9,
+              "ADJ": 6,
+              "CCONJ": 3,
+              "PRON": 3,
+              "DET": 1
+            }
+          },
+          "NUM": {
+            "total": 39,
+            "correct": 19,
+            "accuracy": 0.48717948717948717,
+            "errors": {
+              "NOUN": 7,
+              "PROPN": 4,
+              "ADJ": 3,
+              "ADP": 2,
+              "VERB": 2,
+              "DET": 1,
+              "PRON": 1
+            }
+          },
+          "PRON": {
+            "total": 118,
+            "correct": 106,
+            "accuracy": 0.8983050847457628,
+            "errors": {
+              "ADP": 3,
+              "VERB": 3,
+              "NOUN": 3,
+              "SCONJ": 2,
+              "CCONJ": 1
+            }
+          },
+          "PROPN": {
+            "total": 74,
+            "correct": 22,
+            "accuracy": 0.2972972972972973,
+            "errors": {
+              "NOUN": 40,
+              "VERB": 6,
+              "ADV": 4,
+              "ADJ": 2
+            }
+          },
+          "SCONJ": {
+            "total": 12,
+            "correct": 10,
+            "accuracy": 0.8333333333333334,
+            "errors": {
+              "ADP": 1,
+              "ADV": 1
+            }
+          },
+          "VERB": {
+            "total": 288,
+            "correct": 221,
+            "accuracy": 0.7673611111111112,
+            "errors": {
+              "NOUN": 46,
+              "ADJ": 8,
+              "ADV": 4,
+              "SCONJ": 4,
+              "AUX": 3,
+              "NUM": 1,
+              "PROPN": 1
+            }
+          }
+        },
+        "government": {
+          "ADJ": {
+            "total": 44,
+            "correct": 22,
+            "accuracy": 0.5,
+            "errors": {
+              "NOUN": 15,
+              "VERB": 6,
+              "NUM": 1
+            }
+          },
+          "ADP": {
+            "total": 94,
+            "correct": 87,
+            "accuracy": 0.925531914893617,
+            "errors": {
+              "ADV": 4,
+              "SCONJ": 1,
+              "CCONJ": 1,
+              "ADJ": 1
+            }
+          },
+          "ADV": {
+            "total": 67,
+            "correct": 52,
+            "accuracy": 0.7761194029850746,
+            "errors": {
+              "VERB": 6,
+              "NOUN": 5,
+              "AUX": 3,
+              "SCONJ": 1
+            }
+          },
+          "AUX": {
+            "total": 21,
+            "correct": 7,
+            "accuracy": 0.3333333333333333,
+            "errors": {
+              "VERB": 12,
+              "SCONJ": 1,
+              "NOUN": 1
+            }
+          },
+          "CCONJ": {
+            "total": 21,
+            "correct": 13,
+            "accuracy": 0.6190476190476191,
+            "errors": {
+              "ADV": 5,
+              "PRON": 2,
+              "SCONJ": 1
+            }
+          },
+          "DET": {
+            "total": 19,
+            "correct": 17,
+            "accuracy": 0.8947368421052632,
+            "errors": {
+              "NOUN": 2
+            }
+          },
+          "INTJ": {
+            "total": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 1
+            }
+          },
+          "NOUN": {
+            "total": 423,
+            "correct": 365,
+            "accuracy": 0.8628841607565012,
+            "errors": {
+              "VERB": 21,
+              "PROPN": 9,
+              "ADP": 8,
+              "ADJ": 7,
+              "ADV": 6,
+              "CCONJ": 3,
+              "PRON": 3,
+              "DET": 1
+            }
+          },
+          "NUM": {
+            "total": 39,
+            "correct": 18,
+            "accuracy": 0.46153846153846156,
+            "errors": {
+              "NOUN": 7,
+              "PROPN": 4,
+              "ADJ": 3,
+              "ADP": 2,
+              "VERB": 2,
+              "PUNCT": 1,
+              "DET": 1,
+              "PRON": 1
+            }
+          },
+          "PRON": {
+            "total": 118,
+            "correct": 103,
+            "accuracy": 0.8728813559322034,
+            "errors": {
+              "NOUN": 6,
+              "ADP": 3,
+              "SCONJ": 2,
+              "DET": 2,
+              "ADJ": 1,
+              "VERB": 1
+            }
+          },
+          "PROPN": {
+            "total": 74,
+            "correct": 17,
+            "accuracy": 0.22972972972972974,
+            "errors": {
+              "NOUN": 50,
+              "VERB": 4,
+              "PUNCT": 1,
+              "ADJ": 1,
+              "ADV": 1
+            }
+          },
+          "SCONJ": {
+            "total": 12,
+            "correct": 8,
+            "accuracy": 0.6666666666666666,
+            "errors": {
+              "NOUN": 1,
+              "ADP": 1,
+              "CCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "VERB": {
+            "total": 288,
+            "correct": 215,
+            "accuracy": 0.7465277777777778,
+            "errors": {
+              "NOUN": 54,
+              "ADJ": 8,
+              "SCONJ": 4,
+              "ADV": 3,
+              "AUX": 2,
+              "NUM": 1,
+              "PROPN": 1
+            }
+          }
+        }
+      },
+      "postrab-misc": {
+        "published": {
+          "ADJ": {
+            "total": 54,
+            "correct": 41,
+            "accuracy": 0.7592592592592593,
+            "errors": {
+              "NOUN": 8,
+              "VERB": 4,
+              "PROPN": 1
+            }
+          },
+          "ADP": {
+            "total": 78,
+            "correct": 69,
+            "accuracy": 0.8846153846153846,
+            "errors": {
+              "ADJ": 4,
+              "SCONJ": 3,
+              "NOUN": 2
+            }
+          },
+          "ADV": {
+            "total": 80,
+            "correct": 46,
+            "accuracy": 0.575,
+            "errors": {
+              "VERB": 11,
+              "NOUN": 9,
+              "AUX": 5,
+              "PRON": 3,
+              "DET": 2,
+              "CCONJ": 2,
+              "SCONJ": 1,
+              "ADJ": 1
+            }
+          },
+          "AUX": {
+            "total": 28,
+            "correct": 4,
+            "accuracy": 0.14285714285714285,
+            "errors": {
+              "VERB": 9,
+              "PRON": 8,
+              "ADV": 5,
+              "ADJ": 1,
+              "NOUN": 1
+            }
+          },
+          "CCONJ": {
+            "total": 31,
+            "correct": 24,
+            "accuracy": 0.7741935483870968,
+            "errors": {
+              "ADV": 3,
+              "ADP": 2,
+              "PRON": 1,
+              "NOUN": 1
+            }
+          },
+          "DET": {
+            "total": 23,
+            "correct": 12,
+            "accuracy": 0.5217391304347826,
+            "errors": {
+              "ADP": 5,
+              "NOUN": 4,
+              "CCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "INTJ": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 1
+            }
+          },
+          "NOUN": {
+            "total": 414,
+            "correct": 332,
+            "accuracy": 0.8019323671497585,
+            "errors": {
+              "VERB": 24,
+              "ADJ": 23,
+              "PROPN": 12,
+              "ADV": 11,
+              "ADP": 5,
+              "SCONJ": 4,
+              "CCONJ": 2,
+              "PRON": 1
+            }
+          },
+          "NUM": {
+            "total": 16,
+            "correct": 8,
+            "accuracy": 0.5,
+            "errors": {
+              "ADP": 3,
+              "VERB": 2,
+              "NOUN": 2,
+              "PROPN": 1
+            }
+          },
+          "PRON": {
+            "total": 93,
+            "correct": 75,
+            "accuracy": 0.8064516129032258,
+            "errors": {
+              "NOUN": 5,
+              "SCONJ": 4,
+              "ADV": 3,
+              "ADP": 2,
+              "DET": 1,
+              "VERB": 1,
+              "CCONJ": 1,
+              "PROPN": 1
+            }
+          },
+          "PROPN": {
+            "total": 26,
+            "correct": 6,
+            "accuracy": 0.23076923076923078,
+            "errors": {
+              "NOUN": 12,
+              "VERB": 4,
+              "ADJ": 2,
+              "ADV": 1,
+              "SCONJ": 1
+            }
+          },
+          "SCONJ": {
+            "total": 24,
+            "correct": 21,
+            "accuracy": 0.875,
+            "errors": {
+              "ADV": 1,
+              "ADP": 1,
+              "VERB": 1
+            }
+          },
+          "VERB": {
+            "total": 253,
+            "correct": 196,
+            "accuracy": 0.7747035573122529,
+            "errors": {
+              "NOUN": 29,
+              "ADJ": 13,
+              "SCONJ": 4,
+              "AUX": 3,
+              "PROPN": 3,
+              "ADV": 3,
+              "PRON": 1,
+              "NUM": 1
+            }
+          }
+        },
+        "control": {
+          "ADJ": {
+            "total": 54,
+            "correct": 37,
+            "accuracy": 0.6851851851851852,
+            "errors": {
+              "NOUN": 10,
+              "VERB": 4,
+              "NUM": 1,
+              "ADV": 1,
+              "PROPN": 1
+            }
+          },
+          "ADP": {
+            "total": 78,
+            "correct": 68,
+            "accuracy": 0.8717948717948718,
+            "errors": {
+              "ADJ": 4,
+              "NOUN": 3,
+              "SCONJ": 3
+            }
+          },
+          "ADV": {
+            "total": 80,
+            "correct": 46,
+            "accuracy": 0.575,
+            "errors": {
+              "VERB": 10,
+              "NOUN": 9,
+              "AUX": 5,
+              "PRON": 3,
+              "DET": 2,
+              "CCONJ": 2,
+              "SCONJ": 1,
+              "X": 1,
+              "ADJ": 1
+            }
+          },
+          "AUX": {
+            "total": 28,
+            "correct": 4,
+            "accuracy": 0.14285714285714285,
+            "errors": {
+              "VERB": 9,
+              "PRON": 8,
+              "ADV": 4,
+              "NOUN": 2,
+              "ADJ": 1
+            }
+          },
+          "CCONJ": {
+            "total": 31,
+            "correct": 24,
+            "accuracy": 0.7741935483870968,
+            "errors": {
+              "ADV": 3,
+              "ADP": 2,
+              "PRON": 1,
+              "NOUN": 1
+            }
+          },
+          "DET": {
+            "total": 23,
+            "correct": 12,
+            "accuracy": 0.5217391304347826,
+            "errors": {
+              "ADP": 5,
+              "NOUN": 4,
+              "CCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "INTJ": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 1
+            }
+          },
+          "NOUN": {
+            "total": 414,
+            "correct": 335,
+            "accuracy": 0.8091787439613527,
+            "errors": {
+              "ADJ": 22,
+              "VERB": 21,
+              "PROPN": 12,
+              "ADV": 12,
+              "ADP": 5,
+              "SCONJ": 4,
+              "CCONJ": 2,
+              "PRON": 1
+            }
+          },
+          "NUM": {
+            "total": 16,
+            "correct": 8,
+            "accuracy": 0.5,
+            "errors": {
+              "ADP": 3,
+              "VERB": 2,
+              "PROPN": 1,
+              "ADV": 1,
+              "NOUN": 1
+            }
+          },
+          "PRON": {
+            "total": 93,
+            "correct": 75,
+            "accuracy": 0.8064516129032258,
+            "errors": {
+              "NOUN": 5,
+              "SCONJ": 4,
+              "ADV": 3,
+              "ADP": 2,
+              "DET": 1,
+              "VERB": 1,
+              "CCONJ": 1,
+              "X": 1
+            }
+          },
+          "PROPN": {
+            "total": 26,
+            "correct": 7,
+            "accuracy": 0.2692307692307692,
+            "errors": {
+              "NOUN": 12,
+              "VERB": 3,
+              "ADJ": 2,
+              "ADV": 1,
+              "SCONJ": 1
+            }
+          },
+          "SCONJ": {
+            "total": 24,
+            "correct": 20,
+            "accuracy": 0.8333333333333334,
+            "errors": {
+              "ADP": 2,
+              "ADV": 1,
+              "VERB": 1
+            }
+          },
+          "VERB": {
+            "total": 253,
+            "correct": 190,
+            "accuracy": 0.7509881422924901,
+            "errors": {
+              "NOUN": 36,
+              "ADJ": 11,
+              "SCONJ": 4,
+              "ADV": 4,
+              "AUX": 3,
+              "PROPN": 3,
+              "PRON": 1,
+              "NUM": 1
+            }
+          }
+        },
+        "government": {
+          "ADJ": {
+            "total": 54,
+            "correct": 38,
+            "accuracy": 0.7037037037037037,
+            "errors": {
+              "NOUN": 12,
+              "VERB": 4
+            }
+          },
+          "ADP": {
+            "total": 78,
+            "correct": 68,
+            "accuracy": 0.8717948717948718,
+            "errors": {
+              "NOUN": 4,
+              "ADJ": 4,
+              "SCONJ": 2
+            }
+          },
+          "ADV": {
+            "total": 80,
+            "correct": 43,
+            "accuracy": 0.5375,
+            "errors": {
+              "NOUN": 13,
+              "VERB": 9,
+              "AUX": 5,
+              "PRON": 3,
+              "DET": 2,
+              "CCONJ": 2,
+              "SCONJ": 1,
+              "X": 1,
+              "ADJ": 1
+            }
+          },
+          "AUX": {
+            "total": 28,
+            "correct": 2,
+            "accuracy": 0.07142857142857142,
+            "errors": {
+              "VERB": 11,
+              "PRON": 8,
+              "ADV": 4,
+              "NOUN": 2,
+              "ADJ": 1
+            }
+          },
+          "CCONJ": {
+            "total": 31,
+            "correct": 24,
+            "accuracy": 0.7741935483870968,
+            "errors": {
+              "ADV": 3,
+              "ADP": 2,
+              "PRON": 1,
+              "NOUN": 1
+            }
+          },
+          "DET": {
+            "total": 23,
+            "correct": 12,
+            "accuracy": 0.5217391304347826,
+            "errors": {
+              "NOUN": 5,
+              "ADP": 4,
+              "CCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "INTJ": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 1
+            }
+          },
+          "NOUN": {
+            "total": 414,
+            "correct": 354,
+            "accuracy": 0.855072463768116,
+            "errors": {
+              "ADJ": 20,
+              "VERB": 16,
+              "PROPN": 9,
+              "ADV": 6,
+              "SCONJ": 4,
+              "ADP": 2,
+              "CCONJ": 2,
+              "PRON": 1
+            }
+          },
+          "NUM": {
+            "total": 16,
+            "correct": 8,
+            "accuracy": 0.5,
+            "errors": {
+              "NOUN": 5,
+              "PROPN": 1,
+              "PUNCT": 1,
+              "VERB": 1
+            }
+          },
+          "PRON": {
+            "total": 93,
+            "correct": 72,
+            "accuracy": 0.7741935483870968,
+            "errors": {
+              "NOUN": 6,
+              "DET": 4,
+              "SCONJ": 4,
+              "ADV": 2,
+              "ADP": 2,
+              "VERB": 1,
+              "CCONJ": 1,
+              "X": 1
+            }
+          },
+          "PROPN": {
+            "total": 26,
+            "correct": 7,
+            "accuracy": 0.2692307692307692,
+            "errors": {
+              "NOUN": 15,
+              "VERB": 2,
+              "ADJ": 1,
+              "SCONJ": 1
+            }
+          },
+          "SCONJ": {
+            "total": 24,
+            "correct": 20,
+            "accuracy": 0.8333333333333334,
+            "errors": {
+              "ADP": 2,
+              "NOUN": 1,
+              "VERB": 1
+            }
+          },
+          "VERB": {
+            "total": 253,
+            "correct": 180,
+            "accuracy": 0.7114624505928854,
+            "errors": {
+              "NOUN": 53,
+              "ADJ": 8,
+              "SCONJ": 4,
+              "AUX": 3,
+              "PROPN": 2,
+              "PRON": 1,
+              "ADV": 1,
+              "NUM": 1
+            }
+          }
+        }
+      }
+    },
+    "precision": {
+      "government-document-test": {
+        "control": {
+          "f32_sha256": "078d081ecb0af7ee1cd7ba1c05170c02a30e1d5318f0f0807b56fcc66c80070e",
+          "paired": {
+            "scored_sentences": 338,
+            "tokens": 12137,
+            "fixed": 12,
+            "broken": 9,
+            "baseline_correct": 9472,
+            "candidate_correct": 9475,
+            "delta_points": 0.024717805058910768,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.04645086386546302,
+              0.09472724479723918
+            ]
+          },
+          "changes": {
+            "changed_tokens": 28,
+            "changed_scored_tokens": 28,
+            "corrected_tokens": 12,
+            "regressed_tokens": 9
+          }
+        },
+        "government": {
+          "f32_sha256": "d51019b7618911e9ed300bc7709bc70cb65801dc540516f1aaed198282dfaf58",
+          "paired": {
+            "scored_sentences": 338,
+            "tokens": 12137,
+            "fixed": 5,
+            "broken": 18,
+            "baseline_correct": 9864,
+            "candidate_correct": 9851,
+            "delta_points": -0.10711048858861333,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.18964948455153566,
+              -0.031773903985858803
+            ]
+          },
+          "changes": {
+            "changed_tokens": 29,
+            "changed_scored_tokens": 26,
+            "corrected_tokens": 5,
+            "regressed_tokens": 18
+          }
+        }
+      },
+      "modern-knesset": {
+        "control": {
+          "f32_sha256": "078d081ecb0af7ee1cd7ba1c05170c02a30e1d5318f0f0807b56fcc66c80070e",
+          "paired": {
+            "scored_sentences": 131,
+            "tokens": 1848,
+            "fixed": 1,
+            "broken": 2,
+            "baseline_correct": 1694,
+            "candidate_correct": 1693,
+            "delta_points": -0.05411255411255411,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.24308575867910706,
+              0.11514104778353483
+            ]
+          },
+          "changes": {
+            "changed_tokens": 3,
+            "changed_scored_tokens": 3,
+            "corrected_tokens": 1,
+            "regressed_tokens": 2
+          }
+        },
+        "government": {
+          "f32_sha256": "d51019b7618911e9ed300bc7709bc70cb65801dc540516f1aaed198282dfaf58",
+          "paired": {
+            "scored_sentences": 131,
+            "tokens": 1848,
+            "fixed": 1,
+            "broken": 0,
+            "baseline_correct": 1676,
+            "candidate_correct": 1677,
+            "delta_points": 0.05411255411255411,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.16722641189165594
+            ]
+          },
+          "changes": {
+            "changed_tokens": 1,
+            "changed_scored_tokens": 1,
+            "corrected_tokens": 1,
+            "regressed_tokens": 0
+          }
+        }
+      },
+      "rashi-maharil": {
+        "control": {
+          "f32_sha256": "078d081ecb0af7ee1cd7ba1c05170c02a30e1d5318f0f0807b56fcc66c80070e",
+          "paired": {
+            "scored_sentences": 112,
+            "tokens": 1223,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 941,
+            "candidate_correct": 941,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "changes": {
+            "changed_tokens": 0,
+            "changed_scored_tokens": 0,
+            "corrected_tokens": 0,
+            "regressed_tokens": 0
+          }
+        },
+        "government": {
+          "f32_sha256": "d51019b7618911e9ed300bc7709bc70cb65801dc540516f1aaed198282dfaf58",
+          "paired": {
+            "scored_sentences": 112,
+            "tokens": 1223,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 924,
+            "candidate_correct": 924,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "changes": {
+            "changed_tokens": 0,
+            "changed_scored_tokens": 0,
+            "corrected_tokens": 0,
+            "regressed_tokens": 0
+          }
+        }
+      },
+      "postrab-misc": {
+        "control": {
+          "f32_sha256": "078d081ecb0af7ee1cd7ba1c05170c02a30e1d5318f0f0807b56fcc66c80070e",
+          "paired": {
+            "scored_sentences": 74,
+            "tokens": 1121,
+            "fixed": 0,
+            "broken": 0,
+            "baseline_correct": 826,
+            "candidate_correct": 826,
+            "delta_points": 0.0,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "changes": {
+            "changed_tokens": 1,
+            "changed_scored_tokens": 1,
+            "corrected_tokens": 0,
+            "regressed_tokens": 0
+          }
+        },
+        "government": {
+          "f32_sha256": "d51019b7618911e9ed300bc7709bc70cb65801dc540516f1aaed198282dfaf58",
+          "paired": {
+            "scored_sentences": 74,
+            "tokens": 1121,
+            "fixed": 0,
+            "broken": 1,
+            "baseline_correct": 829,
+            "candidate_correct": 828,
+            "delta_points": -0.08920606601248884,
+            "seed": 261226,
+            "draws": 10000,
+            "sentence_percentile_95": [
+              -0.29297590954912023,
+              0.0
+            ]
+          },
+          "changes": {
+            "changed_tokens": 2,
+            "changed_scored_tokens": 2,
+            "corrected_tokens": 0,
+            "regressed_tokens": 1
+          }
+        }
+      }
+    }
+  },
+  "arms": {
+    "control": {
+      "training": {
+        "arm": "control",
+        "epochs": 5,
+        "steps": 64,
+        "seed": 291247,
+        "source": {
+          "parent": "fd17e87ce1cd50d77aa498cb1f76a1e1fa784cef02513e86c022f2a2a3dc265f",
+          "splitter": "a141e04b4ffead660bcf846c929bd6565aa60f23ac5f8c08afc54e20ec48b60d",
+          "modern": "9b0d85284db2b232ea890607241d52aa4b3786cd48dc82e5d0fd84472ee1939a",
+          "government": "26ecc55b1bd26b00217d602ae930e15a42c62cf1722f667bdbe7589240faa333",
+          "development": "2f5623a4a2e8291237ce0f61293eaa991a8441535f466c0f40e0ffb4892680f8"
+        },
+        "history": [
+          {
+            "government": {
+              "correct": 6285,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3852,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6333,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3843,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6295,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3842,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6296,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3861,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6321,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3854,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6305,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3847,
+              "total": 4229
+            }
+          }
+        ],
+        "selected_epoch": 1,
+        "weights": "bafd464856cb9d49f031fd315e9e379362335d0973a92ccd275d26989f693e32"
+      },
+      "parity": {
+        "language": "he",
+        "panel": {
+          "file": "panel-he.txt",
+          "sha256": "a00483788b3cbe883c5cc75819d8796a32fc8f7190476a9af8648a8b30ac8188",
+          "tokens": [
+            [
+              "דוד",
+              "קרא",
+              "את",
+              "הספר",
+              "."
+            ],
+            [
+              "הדיון",
+              "יתחיל",
+              "מחר",
+              "בבוקר",
+              "."
+            ],
+            [
+              "הוועדה",
+              "התכנסה",
+              "בירושלים",
+              "."
+            ],
+            [
+              "מי",
+              "כתב",
+              "את",
+              "המכתב",
+              "?"
+            ],
+            [
+              "החברים",
+              "הצביעו",
+              "בעד",
+              "ההצעה",
+              "."
+            ],
+            [
+              "אין",
+              "לנו",
+              "תשובה",
+              "ברורה",
+              "."
+            ],
+            [
+              "רות",
+              "חזרה",
+              "מחיפה",
+              "ביום",
+              "ראשון",
+              "."
+            ],
+            [
+              "הישיבה",
+              "ננעלה",
+              "בשעה",
+              "שש",
+              "."
+            ],
+            [
+              "הַבַּיִת",
+              "הַגָּדוֹל"
+            ],
+            [
+              "הכלכלה",
+              "והחברה",
+              "בישראל"
+            ]
+          ]
+        },
+        "reference": {
+          "version": "2.14.1+cpu",
+          "columns": [
+            "<PAD>",
+            "<UNK>",
+            "<EMPTY>",
+            "<ROOT>",
+            "ADJ",
+            "ADP",
+            "ADV",
+            "AUX",
+            "CCONJ",
+            "DET",
+            "INTJ",
+            "NOUN",
+            "NUM",
+            "PRON",
+            "PROPN",
+            "PUNCT",
+            "SCONJ",
+            "SYM",
+            "VERB",
+            "X"
+          ],
+          "logits": [
+            [
+              [
+                -35.309837341308594,
+                -35.66277313232422,
+                -35.40412139892578,
+                -35.22557067871094,
+                -1.976078987121582,
+                -2.9547677040100098,
+                5.248852252960205,
+                -5.10496187210083,
+                -4.287759304046631,
+                -8.664763450622559,
+                3.720834970474243,
+                3.930943727493286,
+                -5.953180313110352,
+                -2.0668580532073975,
+                7.369673728942871,
+                -6.85657262802124,
+                0.2823793590068817,
+                -21.890087127685547,
+                0.8653404712677002,
+                -0.9542285203933716
+              ],
+              [
+                -39.70954895019531,
+                -40.43159103393555,
+                -40.565879821777344,
+                -40.22640609741211,
+                3.786459445953369,
+                -0.8141660690307617,
+                0.9415295720100403,
+                -0.2645699083805084,
+                -8.227516174316406,
+                -8.696053504943848,
+                -10.195430755615234,
+                3.0623722076416016,
+                -7.1132001876831055,
+                -0.8780034780502319,
+                1.3309069871902466,
+                -7.888763427734375,
+                -4.703590393066406,
+                -33.27119445800781,
+                13.27486801147461,
+                -11.878612518310547
+              ],
+              [
+                -34.988399505615234,
+                -35.12739944458008,
+                -35.11652755737305,
+                -33.86122512817383,
+                -4.288677215576172,
+                16.545581817626953,
+                2.327099561691284,
+                -10.587477684020996,
+                -4.852207660675049,
+                -0.13987448811531067,
+                -24.83057403564453,
+                5.762715816497803,
+                -3.620133399963379,
+                5.289843559265137,
+                -3.347506523132324,
+                -2.837186813354492,
+                -1.065872073173523,
+                -23.43158531188965,
+                -0.5311208963394165,
+                -12.299171447753906
+              ],
+              [
+                -37.24374771118164,
+                -37.01360321044922,
+                -36.82246780395508,
+                -36.6319465637207,
+                2.4034225940704346,
+                -1.740066647529602,
+                3.3800337314605713,
+                -9.08431339263916,
+                -8.727147102355957,
+                -3.4714815616607666,
+                -11.632877349853516,
+                13.189477920532227,
+                -1.9712796211242676,
+                0.5118218064308167,
+                8.520221710205078,
+                -6.596183776855469,
+                -7.532499313354492,
+                -16.524734497070312,
+                2.018555164337158,
+                -2.8296611309051514
+              ],
+              [
+                -43.29799270629883,
+                -41.376853942871094,
+                -40.325157165527344,
+                -41.59072494506836,
+                1.3775886297225952,
+                -4.501480579376221,
+                2.839993953704834,
+                -13.118165016174316,
+                -7.142857074737549,
+                -8.687067985534668,
+                -30.093399047851562,
+                3.5484955310821533,
+                -1.0274944305419922,
+                0.375774085521698,
+                -1.0351552963256836,
+                17.159807205200195,
+                -11.743234634399414,
+                -6.942753791809082,
+                1.8632376194000244,
+                -13.86762809753418
+              ]
+            ],
+            [
+              [
+                -38.384193420410156,
+                -38.48544692993164,
+                -38.34947967529297,
+                -38.29374694824219,
+                2.353926181793213,
+                -2.878173589706421,
+                2.9912145137786865,
+                -6.199528217315674,
+                -8.622408866882324,
+                -4.181777477264404,
+                -13.666510581970215,
+                14.121386528015137,
+                -2.5712196826934814,
+                1.0500704050064087,
+                7.424186706542969,
+                -7.45897912979126,
+                -5.638400077819824,
+                -17.085046768188477,
+                2.280479907989502,
+                -6.76309061050415
+              ],
+              [
+                -46.94742965698242,
+                -47.37907409667969,
+                -47.35746383666992,
+                -47.476280212402344,
+                6.099671363830566,
+                -1.1304376125335693,
+                0.928520143032074,
+                0.36103346943855286,
+                -10.783185958862305,
+                -9.779009819030762,
+                -16.878047943115234,
+                5.341681003570557,
+                -8.452497482299805,
+                -0.8635051846504211,
+                -1.260380744934082,
+                -9.462664604187012,
+                -5.3905439376831055,
+                -38.859371185302734,
+                15.445632934570312,
+                -19.256467819213867
+              ],
+              [
+                -34.38450622558594,
+                -35.35043716430664,
+                -33.24234390258789,
+                -33.939388275146484,
+                -0.7684807777404785,
+                3.3287065029144287,
+                14.547138214111328,
+                -10.134824752807617,
+                -3.9924585819244385,
+                -0.9950733780860901,
+                -1.4323792457580566,
+                5.570941925048828,
+                -4.2516350746154785,
+                -1.5153050422668457,
+                -1.8535164594650269,
+                -7.985377788543701,
+                -1.6377480030059814,
+                -25.983734130859375,
+                -0.08773341029882431,
+                -8.323606491088867
+              ],
+              [
+                -33.98538589477539,
+                -33.357887268066406,
+                -33.31561279296875,
+                -33.16440963745117,
+                2.541656494140625,
+                -0.6098599433898926,
+                5.141897678375244,
+                -9.330857276916504,
+                -8.101449966430664,
+                -0.7732517719268799,
+                -10.84506607055664,
+                12.967623710632324,
+                -1.9685574769973755,
+                2.658623695373535,
+                5.7538161277771,
+                -6.656277656555176,
+                -6.9942626953125,
+                -18.133007049560547,
+                1.396804928779602,
+                -4.048511981964111
+              ],
+              [
+                -42.425262451171875,
+                -40.613983154296875,
+                -39.415245056152344,
+                -40.61745071411133,
+                1.9823007583618164,
+                -4.094140529632568,
+                3.05245041847229,
+                -13.242879867553711,
+                -7.064518451690674,
+                -8.723616600036621,
+                -30.680795669555664,
+                4.290167808532715,
+                -0.7716844081878662,
+                0.9260222911834717,
+                -1.2476736307144165,
+                17.15209197998047,
+                -12.29953384399414,
+                -6.287840366363525,
+                1.5630881786346436,
+                -13.4672212600708
+              ]
+            ],
+            [
+              [
+                -36.347015380859375,
+                -36.22621536254883,
+                -36.21010971069336,
+                -36.296791076660156,
+                1.9139072895050049,
+                -2.0775716304779053,
+                2.8274049758911133,
+                -6.627424716949463,
+                -7.698491096496582,
+                -2.879149913787842,
+                -12.546299934387207,
+                13.237845420837402,
+                -2.2746269702911377,
+                0.8731574416160583,
+                6.820006847381592,
+                -7.12108850479126,
+                -5.831302642822266,
+                -16.98822784423828,
+                2.265719413757324,
+                -5.744337558746338
+              ],
+              [
+                -44.42293930053711,
+                -45.43815231323242,
+                -45.24842071533203,
+                -45.32929229736328,
+                6.051612377166748,
+                -1.625178575515747,
+                1.5521010160446167,
+                0.11735519766807556,
+                -10.73482894897461,
+                -10.495288848876953,
+                -12.217789649963379,
+                5.959967613220215,
+                -7.312338352203369,
+                -1.4232975244522095,
+                1.206573724746704,
+                -9.616820335388184,
+                -5.696681976318359,
+                -36.31880187988281,
+                14.73869514465332,
+                -15.37542724609375
+              ],
+              [
+                -48.915584564208984,
+                -48.61037063598633,
+                -49.3626823425293,
+                -48.348358154296875,
+                2.057227849960327,
+                -4.994654655456543,
+                2.336333751678467,
+                -11.240852355957031,
+                -9.69840145111084,
+                -6.4749836921691895,
+                -9.860487937927246,
+                9.669344902038574,
+                -0.22926577925682068,
+                0.5505934953689575,
+                14.838339805603027,
+                -7.036787509918213,
+                -8.32887077331543,
+                -17.634679794311523,
+                -1.3395706415176392,
+                -0.604055643081665
+              ],
+              [
+                -44.10308837890625,
+                -42.225955963134766,
+                -41.19842529296875,
+                -42.38796615600586,
+                1.5819575786590576,
+                -4.620635032653809,
+                2.7274129390716553,
+                -13.30759334564209,
+                -7.082671642303467,
+                -8.879685401916504,
+                -30.355077743530273,
+                3.5902323722839355,
+                -0.7540515065193176,
+                0.6367931365966797,
+                -0.525937557220459,
+                17.137928009033203,
+                -12.131528854370117,
+                -7.116369247436523,
+                1.4981848001480103,
+                -12.752119064331055
+              ]
+            ],
+            [
+              [
+                -30.864490509033203,
+                -31.161865234375,
+                -29.988733291625977,
+                -30.82032585144043,
+                -4.8117170333862305,
+                -2.563805103302002,
+                10.11172103881836,
+                -7.555942058563232,
+                -5.5411200523376465,
+                -3.6888411045074463,
+                2.3126349449157715,
+                3.66778564453125,
+                -4.679861068725586,
+                13.660102844238281,
+                -1.7500509023666382,
+                -8.56192684173584,
+                1.1613523960113525,
+                -21.960012435913086,
+                -0.33751481771469116,
+                -12.534940719604492
+              ],
+              [
+                -45.48422622680664,
+                -46.09693145751953,
+                -46.24281311035156,
+                -46.31100082397461,
+                5.594544887542725,
+                -1.1966875791549683,
+                1.8160414695739746,
+                0.5408011674880981,
+                -11.042112350463867,
+                -9.720765113830566,
+                -13.414139747619629,
+                5.939222812652588,
+                -8.007121086120605,
+                -1.2631428241729736,
+                0.2916472554206848,
+                -9.892373085021973,
+                -5.8456315994262695,
+                -38.295291900634766,
+                15.250381469726562,
+                -16.83573341369629
+              ],
+              [
+                -31.403650283813477,
+                -31.511537551879883,
+                -31.36568260192871,
+                -30.22786521911621,
+                -3.6352522373199463,
+                15.092860221862793,
+                2.182405471801758,
+                -9.549371719360352,
+                -4.200282096862793,
+                -0.3645416796207428,
+                -22.79666519165039,
+                5.4757537841796875,
+                -3.498804807662964,
+                5.831845283508301,
+                -3.635235548019409,
+                -2.5716450214385986,
+                -0.27207890152931213,
+                -20.992332458496094,
+                -0.5962826609611511,
+                -12.890792846679688
+              ],
+              [
+                -35.63399124145508,
+                -35.204280853271484,
+                -35.05921173095703,
+                -35.1335563659668,
+                5.368732929229736,
+                -2.6856181621551514,
+                2.3476901054382324,
+                -6.99751091003418,
+                -9.615707397460938,
+                -5.397017478942871,
+                -13.569229125976562,
+                11.442124366760254,
+                -2.3110787868499756,
+                0.6992097496986389,
+                5.303152561187744,
+                -6.899295330047607,
+                -8.827347755432129,
+                -18.014789581298828,
+                6.596264839172363,
+                -7.0183186531066895
+              ],
+              [
+                -56.019832611083984,
+                -53.63273239135742,
+                -52.2490348815918,
+                -53.842796325683594,
+                0.550797700881958,
+                -6.361135005950928,
+                1.2020403146743774,
+                -16.013690948486328,
+                -9.637890815734863,
+                -9.865923881530762,
+                -45.746028900146484,
+                5.823770523071289,
+                -3.7847087383270264,
+                0.6663424968719482,
+                -1.2131388187408447,
+                23.378828048706055,
+                -11.05805778503418,
+                -1.295806646347046,
+                0.5265476107597351,
+                -21.19209098815918
+              ]
+            ],
+            [
+              [
+                -39.51982116699219,
+                -39.654659271240234,
+                -39.68927764892578,
+                -39.50552749633789,
+                2.9004836082458496,
+                -4.000119209289551,
+                2.305290937423706,
+                -5.149653911590576,
+                -8.446371078491211,
+                -4.727804660797119,
+                -14.449893951416016,
+                14.027121543884277,
+                -1.9781758785247803,
+                1.157363772392273,
+                7.10420560836792,
+                -7.911248207092285,
+                -5.947713851928711,
+                -16.602872848510742,
+                2.073350667953491,
+                -8.037271499633789
+              ],
+              [
+                -46.34596252441406,
+                -47.11166000366211,
+                -47.11412811279297,
+                -47.082496643066406,
+                5.13478422164917,
+                -1.074913501739502,
+                1.305893898010254,
+                0.4700745940208435,
+                -10.240690231323242,
+                -9.89319133758545,
+                -15.060833930969238,
+                4.875157356262207,
+                -8.259186744689941,
+                -1.3160440921783447,
+                -0.7314032316207886,
+                -9.389729499816895,
+                -5.264520645141602,
+                -38.20917510986328,
+                15.42859172821045,
+                -17.7065372467041
+              ],
+              [
+                -37.6548957824707,
+                -38.59373474121094,
+                -37.47182846069336,
+                -36.69331359863281,
+                -3.0629796981811523,
+                17.42638397216797,
+                4.488892078399658,
+                -12.967436790466309,
+                -5.468015670776367,
+                -3.583582639694214,
+                -22.113927841186523,
+                6.40533447265625,
+                -5.8032331466674805,
+                -2.8992698192596436,
+                -2.2783687114715576,
+                -5.525376319885254,
+                3.304325819015503,
+                -29.682384490966797,
+                -1.1396448612213135,
+                -7.072166919708252
+              ],
+              [
+                -42.55673599243164,
+                -42.643165588378906,
+                -42.22721481323242,
+                -41.91050720214844,
+                4.037649154663086,
+                -1.1166722774505615,
+                3.971539258956909,
+                -8.986809730529785,
+                -9.600687980651855,
+                -5.106101989746094,
+                -15.246712684631348,
+                15.927311897277832,
+                -2.402933120727539,
+                0.7522779703140259,
+                7.054077625274658,
+                -7.7228169441223145,
+                -8.046009063720703,
+                -20.09148406982422,
+                3.4143388271331787,
+                -6.410576343536377
+              ],
+              [
+                -42.99705123901367,
+                -41.13231658935547,
+                -39.99692153930664,
+                -41.247833251953125,
+                1.6361873149871826,
+                -3.8923840522766113,
+                3.1606392860412598,
+                -12.946952819824219,
+                -6.942255020141602,
+                -8.266671180725098,
+                -30.066240310668945,
+                3.229640007019043,
+                -1.064012885093689,
+                0.13745500147342682,
+                -1.924188256263733,
+                16.998035430908203,
+                -11.506243705749512,
+                -7.652422904968262,
+                1.7098567485809326,
+                -14.570615768432617
+              ]
+            ],
+            [
+              [
+                -45.20449447631836,
+                -46.0713005065918,
+                -45.372100830078125,
+                -46.87106704711914,
+                -2.665410041809082,
+                -1.150141954421997,
+                8.844902992248535,
+                -2.302691698074341,
+                -6.592154026031494,
+                -6.993583679199219,
+                -5.575640678405762,
+                -1.3425896167755127,
+                -12.007277488708496,
+                -0.7167378664016724,
+                -6.282655715942383,
+                -10.923317909240723,
+                -2.7939462661743164,
+                -41.36113357543945,
+                15.021081924438477,
+                -18.186626434326172
+              ],
+              [
+                -36.08663558959961,
+                -35.65199661254883,
+                -35.47105026245117,
+                -36.1682243347168,
+                -5.066217422485352,
+                -1.4863570928573608,
+                1.6506863832473755,
+                -5.663552284240723,
+                -5.796380996704102,
+                -0.8416570425033569,
+                -17.996618270874023,
+                3.833716630935669,
+                -5.950221061706543,
+                16.83689308166504,
+                -0.7562268972396851,
+                -8.229177474975586,
+                -4.324396133422852,
+                -25.952594757080078,
+                -0.29726073145866394,
+                -16.29783058166504
+              ],
+              [
+                -41.07160949707031,
+                -40.81242370605469,
+                -40.37736511230469,
+                -40.70302200317383,
+                2.52262544631958,
+                2.3056790828704834,
+                5.622707843780518,
+                -7.6988677978515625,
+                -8.600170135498047,
+                -1.2948213815689087,
+                -16.644834518432617,
+                16.499374389648438,
+                -1.5108834505081177,
+                1.150822401046753,
+                2.714836835861206,
+                -7.182658672332764,
+                -6.536520004272461,
+                -22.53687286376953,
+                2.1849234104156494,
+                -9.981033325195312
+              ],
+              [
+                -45.7452507019043,
+                -45.37672424316406,
+                -45.476707458496094,
+                -45.89799118041992,
+                12.70181655883789,
+                -1.920448660850525,
+                6.074267387390137,
+                -8.303359985351562,
+                -10.287751197814941,
+                -7.077583312988281,
+                -12.803793907165527,
+                5.903538703918457,
+                -2.4101688861846924,
+                0.006943417713046074,
+                0.6792876720428467,
+                -6.977135181427002,
+                -8.560656547546387,
+                -23.56671905517578,
+                0.6733033657073975,
+                -7.344322681427002
+              ],
+              [
+                -43.88551712036133,
+                -42.23220443725586,
+                -40.7718620300293,
+                -42.021385192871094,
+                2.189192771911621,
+                -3.559903383255005,
+                3.6666178703308105,
+                -13.392692565917969,
+                -7.045694828033447,
+                -8.839518547058105,
+                -31.507383346557617,
+                3.808887004852295,
+                -0.8691127300262451,
+                0.17768320441246033,
+                -2.5764899253845215,
+                17.479415893554688,
+                -11.620177268981934,
+                -7.397320747375488,
+                1.3474069833755493,
+                -14.644969940185547
+              ]
+            ],
+            [
+              [
+                -24.53061866760254,
+                -24.36540985107422,
+                -24.729400634765625,
+                -24.73076820373535,
+                -0.5721135139465332,
+                0.12289615720510483,
+                1.5412770509719849,
+                -5.039888381958008,
+                -3.848771810531616,
+                -0.2734322249889374,
+                -4.9803900718688965,
+                8.286355018615723,
+                -0.49253055453300476,
+                0.2856470048427582,
+                4.408745288848877,
+                -6.101883411407471,
+                -3.802802801132202,
+                -15.99670124053955,
+                1.5980082750320435,
+                -4.156564235687256
+              ],
+              [
+                -30.258760452270508,
+                -30.169687271118164,
+                -30.31538200378418,
+                -30.448514938354492,
+                2.877429723739624,
+                -2.94555401802063,
+                2.101637363433838,
+                -3.7042088508605957,
+                -6.409262180328369,
+                -4.118231296539307,
+                -6.828775882720947,
+                9.268736839294434,
+                -2.2014737129211426,
+                0.5322121381759644,
+                6.055901050567627,
+                -6.417932510375977,
+                -4.860509872436523,
+                -14.467948913574219,
+                2.230538845062256,
+                -3.686972141265869
+              ],
+              [
+                -35.4949951171875,
+                -35.88871383666992,
+                -35.38511276245117,
+                -35.99842071533203,
+                7.038244724273682,
+                -1.3198562860488892,
+                1.8036214113235474,
+                -1.5546666383743286,
+                -9.013840675354004,
+                -8.752911567687988,
+                -9.899840354919434,
+                5.9122233390808105,
+                -6.418982028961182,
+                -1.2282658815383911,
+                0.31299713253974915,
+                -7.683849811553955,
+                -5.675971031188965,
+                -28.102825164794922,
+                10.882890701293945,
+                -12.016185760498047
+              ],
+              [
+                -39.21154022216797,
+                -38.529876708984375,
+                -39.00939178466797,
+                -38.769039154052734,
+                -0.24316175282001495,
+                -1.0957930088043213,
+                1.8489099740982056,
+                -9.59025764465332,
+                -7.869237899780273,
+                -0.2493855357170105,
+                -12.969547271728516,
+                12.080977439880371,
+                -0.8129287958145142,
+                1.186811923980713,
+                10.422774314880371,
+                -6.002191066741943,
+                -6.941923141479492,
+                -18.771915435791016,
+                -0.5670768022537231,
+                -2.316693067550659
+              ],
+              [
+                -50.692222595214844,
+                -50.466129302978516,
+                -51.91704177856445,
+                -50.433780670166016,
+                6.850322246551514,
+                -6.00845193862915,
+                1.6260672807693481,
+                -7.783120155334473,
+                -8.259305000305176,
+                -8.135015487670898,
+                -9.779631614685059,
+                1.9019075632095337,
+                0.7230339050292969,
+                -0.08833115547895432,
+                10.715607643127441,
+                -5.089146614074707,
+                -8.001923561096191,
+                -18.65792465209961,
+                -0.09971842914819717,
+                -1.4788893461227417
+              ],
+              [
+                -44.5296630859375,
+                -42.650733947753906,
+                -41.676761627197266,
+                -42.7296257019043,
+                1.1824616193771362,
+                -4.9193949699401855,
+                2.8550539016723633,
+                -13.560075759887695,
+                -7.006300926208496,
+                -9.516627311706543,
+                -29.59946632385254,
+                3.6389706134796143,
+                -1.0256730318069458,
+                0.22976826131343842,
+                -0.193152517080307,
+                17.25438117980957,
+                -12.029792785644531,
+                -7.371091365814209,
+                1.9003629684448242,
+                -12.290037155151367
+              ]
+            ],
+            [
+              [
+                -37.809444427490234,
+                -37.9286003112793,
+                -37.87578582763672,
+                -37.886898040771484,
+                2.4122676849365234,
+                -4.229783058166504,
+                2.3614466190338135,
+                -5.103752613067627,
+                -8.120948791503906,
+                -4.70283317565918,
+                -12.616495132446289,
+                13.409963607788086,
+                -2.4860174655914307,
+                1.290558934211731,
+                7.121239185333252,
+                -7.663049697875977,
+                -5.32179069519043,
+                -15.834271430969238,
+                2.022094249725342,
+                -7.1329169273376465
+              ],
+              [
+                -38.15155792236328,
+                -38.81270980834961,
+                -38.695430755615234,
+                -38.66523742675781,
+                6.108418941497803,
+                -1.9325873851776123,
+                -0.08311474323272705,
+                0.10085120797157288,
+                -9.003382682800293,
+                -8.684231758117676,
+                -13.75093936920166,
+                4.678853511810303,
+                -6.0350213050842285,
+                -0.5509008765220642,
+                0.44064971804618835,
+                -7.497120380401611,
+                -5.602082252502441,
+                -29.853097915649414,
+                12.677264213562012,
+                -14.294788360595703
+              ],
+              [
+                -38.66086959838867,
+                -38.03825759887695,
+                -38.1711311340332,
+                -37.85624313354492,
+                1.1848411560058594,
+                -0.053881287574768066,
+                3.0049312114715576,
+                -8.636771202087402,
+                -7.653157711029053,
+                0.8369730710983276,
+                -14.54145622253418,
+                14.03598403930664,
+                0.10552635043859482,
+                3.0027146339416504,
+                6.188388347625732,
+                -7.034913539886475,
+                -7.200818061828613,
+                -19.441272735595703,
+                0.182235449552536,
+                -5.197014331817627
+              ],
+              [
+                -30.591901779174805,
+                -30.558141708374023,
+                -30.931562423706055,
+                -30.110458374023438,
+                5.489773273468018,
+                -2.65087890625,
+                2.3645570278167725,
+                -5.887953281402588,
+                -5.4182515144348145,
+                -3.332183361053467,
+                -8.051298141479492,
+                4.8263163566589355,
+                4.343009948730469,
+                0.7528003454208374,
+                3.773831605911255,
+                -4.789968967437744,
+                -6.7069501876831055,
+                -9.541769981384277,
+                -0.03555842489004135,
+                -2.136291027069092
+              ],
+              [
+                -41.285057067871094,
+                -39.52435302734375,
+                -38.284305572509766,
+                -39.4275016784668,
+                1.5443439483642578,
+                -4.13425874710083,
+                3.378709554672241,
+                -13.030416488647461,
+                -7.008871078491211,
+                -9.041302680969238,
+                -29.77434730529785,
+                4.64169979095459,
+                -0.6435643434524536,
+                0.5900269746780396,
+                -1.1418514251708984,
+                17.28084945678711,
+                -11.843130111694336,
+                -5.24484920501709,
+                1.7377628087997437,
+                -13.134504318237305
+              ]
+            ],
+            [
+              [
+                -34.16591262817383,
+                -34.603233337402344,
+                -34.282283782958984,
+                -34.88779067993164,
+                1.3827968835830688,
+                0.3768848180770874,
+                3.8371329307556152,
+                -4.80789852142334,
+                -6.532964706420898,
+                -4.4465765953063965,
+                -4.157965183258057,
+                9.473223686218262,
+                -3.7628860473632812,
+                0.2062147706747055,
+                1.305800437927246,
+                -10.148826599121094,
+                -4.245509147644043,
+                -25.914066314697266,
+                8.383299827575684,
+                -10.82345199584961
+              ],
+              [
+                -28.78586769104004,
+                -28.968523025512695,
+                -28.574018478393555,
+                -28.738786697387695,
+                3.6950430870056152,
+                -0.7193952798843384,
+                3.35652494430542,
+                -4.878647804260254,
+                -6.807576656341553,
+                -5.256350040435791,
+                -5.914082050323486,
+                10.082695960998535,
+                -2.032447338104248,
+                0.32590875029563904,
+                2.9513819217681885,
+                -6.76008415222168,
+                -4.800011157989502,
+                -16.713266372680664,
+                4.4771223068237305,
+                -5.766624927520752
+              ]
+            ],
+            [
+              [
+                -34.904998779296875,
+                -34.71427917480469,
+                -34.68715286254883,
+                -34.1942253112793,
+                3.4536683559417725,
+                -1.1472352743148804,
+                2.7278902530670166,
+                -8.835651397705078,
+                -7.90298318862915,
+                -2.9147677421569824,
+                -14.606216430664062,
+                12.742558479309082,
+                -2.5175204277038574,
+                1.4897738695144653,
+                6.94784688949585,
+                -6.97802209854126,
+                -6.435640335083008,
+                -16.662006378173828,
+                2.3576388359069824,
+                -5.17244291305542
+              ],
+              [
+                -35.42536544799805,
+                -35.28480911254883,
+                -35.22879409790039,
+                -35.18741226196289,
+                4.301332950592041,
+                -1.9810771942138672,
+                2.3814260959625244,
+                -6.209524631500244,
+                -8.54007625579834,
+                -4.571596622467041,
+                -13.766809463500977,
+                12.204194068908691,
+                -2.5331180095672607,
+                0.16112107038497925,
+                6.15494441986084,
+                -7.183849811553955,
+                -7.177002906799316,
+                -17.38983917236328,
+                4.580662250518799,
+                -5.977371692657471
+              ],
+              [
+                -69.82147979736328,
+                -69.7945327758789,
+                -70.75198364257812,
+                -69.16708374023438,
+                -0.8023374676704407,
+                -6.859747409820557,
+                0.6488652229309082,
+                -15.79928207397461,
+                -12.403678894042969,
+                -10.181111335754395,
+                -14.595895767211914,
+                10.374754905700684,
+                -1.8661435842514038,
+                -0.8493900299072266,
+                22.78891944885254,
+                -8.179670333862305,
+                -7.793086051940918,
+                -26.48207664489746,
+                -1.1166694164276123,
+                -1.2409398555755615
+              ]
+            ]
+          ]
+        },
+        "models": {
+          "government-head-control/he-f32.gguf": {
+            "min_cos": 0.999999999999963,
+            "max_abs": 2.2842578118797974e-05,
+            "exact_tokens": 45,
+            "total_tokens": 45,
+            "sentences": 10
+          },
+          "government-head-control/he-q8.gguf": {
+            "min_cos": 0.9999955900034736,
+            "max_abs": 0.313034023681638,
+            "exact_tokens": 45,
+            "total_tokens": 45,
+            "sentences": 10
+          }
+        },
+        "diff": {
+          "government-head-control/he-f32.gguf": [
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.525878906e-05,
+              "ref_norm": 190.0054779,
+              "native_norm": 190.0054779
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.525878906e-05,
+              "ref_norm": 196.7121277,
+              "native_norm": 196.7121429
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.14440918e-05,
+              "ref_norm": 191.1921082,
+              "native_norm": 191.1921234
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.525878906e-05,
+              "ref_norm": 207.3699951,
+              "native_norm": 207.3699951
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.907348633e-05,
+              "ref_norm": 209.4143066,
+              "native_norm": 209.4143066
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.525878906e-05,
+              "ref_norm": 212.4008636,
+              "native_norm": 212.4008789
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.525878906e-05,
+              "ref_norm": 203.4509125,
+              "native_norm": 203.4509125
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.525878906e-05,
+              "ref_norm": 183.467392,
+              "native_norm": 183.467392
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 7.629394531e-06,
+              "ref_norm": 99.73343658,
+              "native_norm": 99.73342896
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 2.288818359e-05,
+              "ref_norm": 183.1674652,
+              "native_norm": 183.16745
+            }
+          ],
+          "government-head-control/he-q8.gguf": [
+            {
+              "min_cos": 0.9999980927,
+              "max_abs": 0.1653709412,
+              "ref_norm": 190.0054779,
+              "native_norm": 190.2651672
+            },
+            {
+              "min_cos": 0.9999966025,
+              "max_abs": 0.1522102356,
+              "ref_norm": 196.7121277,
+              "native_norm": 196.7910919
+            },
+            {
+              "min_cos": 0.9999983311,
+              "max_abs": 0.1149101257,
+              "ref_norm": 191.1921082,
+              "native_norm": 191.0623474
+            },
+            {
+              "min_cos": 0.9999969602,
+              "max_abs": 0.289276123,
+              "ref_norm": 207.3699951,
+              "native_norm": 207.7776489
+            },
+            {
+              "min_cos": 0.9999982119,
+              "max_abs": 0.1508216858,
+              "ref_norm": 209.4143066,
+              "native_norm": 209.5362549
+            },
+            {
+              "min_cos": 0.999996841,
+              "max_abs": 0.3130340576,
+              "ref_norm": 212.4008636,
+              "native_norm": 212.5693512
+            },
+            {
+              "min_cos": 0.9999978542,
+              "max_abs": 0.09994888306,
+              "ref_norm": 203.4509125,
+              "native_norm": 203.4261017
+            },
+            {
+              "min_cos": 0.9999982119,
+              "max_abs": 0.1231307983,
+              "ref_norm": 183.467392,
+              "native_norm": 183.4169006
+            },
+            {
+              "min_cos": 0.9999955893,
+              "max_abs": 0.1129074097,
+              "ref_norm": 99.73343658,
+              "native_norm": 99.6207962
+            },
+            {
+              "min_cos": 0.9999985695,
+              "max_abs": 0.1364002228,
+              "ref_norm": 183.1674652,
+              "native_norm": 183.1999512
+            }
+          ]
+        }
+      }
+    },
+    "government": {
+      "training": {
+        "arm": "government",
+        "epochs": 5,
+        "steps": 64,
+        "seed": 291247,
+        "source": {
+          "parent": "fd17e87ce1cd50d77aa498cb1f76a1e1fa784cef02513e86c022f2a2a3dc265f",
+          "splitter": "a141e04b4ffead660bcf846c929bd6565aa60f23ac5f8c08afc54e20ec48b60d",
+          "modern": "9b0d85284db2b232ea890607241d52aa4b3786cd48dc82e5d0fd84472ee1939a",
+          "government": "26ecc55b1bd26b00217d602ae930e15a42c62cf1722f667bdbe7589240faa333",
+          "development": "2f5623a4a2e8291237ce0f61293eaa991a8441535f466c0f40e0ffb4892680f8"
+        },
+        "history": [
+          {
+            "government": {
+              "correct": 6285,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3852,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6474,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3826,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6565,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3828,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6605,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3836,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6606,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3839,
+              "total": 4229
+            }
+          },
+          {
+            "government": {
+              "correct": 6656,
+              "total": 8082
+            },
+            "modern": {
+              "correct": 3825,
+              "total": 4229
+            }
+          }
+        ],
+        "selected_epoch": 4,
+        "weights": "b34431476d2719226957042c7d6c8325656a108d805db3d5f11ea3f9043bc70f"
+      },
+      "parity": {
+        "language": "he",
+        "panel": {
+          "file": "panel-he.txt",
+          "sha256": "a00483788b3cbe883c5cc75819d8796a32fc8f7190476a9af8648a8b30ac8188",
+          "tokens": [
+            [
+              "דוד",
+              "קרא",
+              "את",
+              "הספר",
+              "."
+            ],
+            [
+              "הדיון",
+              "יתחיל",
+              "מחר",
+              "בבוקר",
+              "."
+            ],
+            [
+              "הוועדה",
+              "התכנסה",
+              "בירושלים",
+              "."
+            ],
+            [
+              "מי",
+              "כתב",
+              "את",
+              "המכתב",
+              "?"
+            ],
+            [
+              "החברים",
+              "הצביעו",
+              "בעד",
+              "ההצעה",
+              "."
+            ],
+            [
+              "אין",
+              "לנו",
+              "תשובה",
+              "ברורה",
+              "."
+            ],
+            [
+              "רות",
+              "חזרה",
+              "מחיפה",
+              "ביום",
+              "ראשון",
+              "."
+            ],
+            [
+              "הישיבה",
+              "ננעלה",
+              "בשעה",
+              "שש",
+              "."
+            ],
+            [
+              "הַבַּיִת",
+              "הַגָּדוֹל"
+            ],
+            [
+              "הכלכלה",
+              "והחברה",
+              "בישראל"
+            ]
+          ]
+        },
+        "reference": {
+          "version": "2.14.1+cpu",
+          "columns": [
+            "<PAD>",
+            "<UNK>",
+            "<EMPTY>",
+            "<ROOT>",
+            "ADJ",
+            "ADP",
+            "ADV",
+            "AUX",
+            "CCONJ",
+            "DET",
+            "INTJ",
+            "NOUN",
+            "NUM",
+            "PRON",
+            "PROPN",
+            "PUNCT",
+            "SCONJ",
+            "SYM",
+            "VERB",
+            "X"
+          ],
+          "logits": [
+            [
+              [
+                -35.30971908569336,
+                -35.662628173828125,
+                -35.40414047241211,
+                -35.22544479370117,
+                0.9369902014732361,
+                -2.8775734901428223,
+                3.6653387546539307,
+                -3.7443292140960693,
+                -2.9637811183929443,
+                -6.257673740386963,
+                2.574321985244751,
+                4.395627498626709,
+                -1.9934816360473633,
+                -1.6165262460708618,
+                6.653398513793945,
+                -1.2852131128311157,
+                0.9262826442718506,
+                -16.437618255615234,
+                1.4109941720962524,
+                -0.09557386487722397
+              ],
+              [
+                -39.709434509277344,
+                -40.43144607543945,
+                -40.56589889526367,
+                -40.22627639770508,
+                4.845888137817383,
+                -0.47403329610824585,
+                2.113393783569336,
+                -0.82688307762146,
+                -9.900432586669922,
+                -4.840282917022705,
+                -11.235340118408203,
+                5.270495891571045,
+                -1.2067049741744995,
+                -0.6019327640533447,
+                2.4986610412597656,
+                -8.267721176147461,
+                -3.6564114093780518,
+                -23.860300064086914,
+                10.101991653442383,
+                -7.921544075012207
+              ],
+              [
+                -34.98828125,
+                -35.12725067138672,
+                -35.116546630859375,
+                -33.86109924316406,
+                0.08100949227809906,
+                11.737162590026855,
+                1.2268208265304565,
+                -7.575838565826416,
+                -4.266844749450684,
+                2.8182835578918457,
+                -26.991920471191406,
+                6.085224151611328,
+                3.3375906944274902,
+                4.271195888519287,
+                -0.670579195022583,
+                3.1776278018951416,
+                -1.9886679649353027,
+                -5.446674823760986,
+                1.2574076652526855,
+                -9.261222839355469
+              ],
+              [
+                -37.24363327026367,
+                -37.01346969604492,
+                -36.82248306274414,
+                -36.63181686401367,
+                4.3725175857543945,
+                1.7731553316116333,
+                4.228394508361816,
+                -8.841485977172852,
+                -5.546476364135742,
+                -0.06062258780002594,
+                -12.615691184997559,
+                10.607216835021973,
+                0.9267377257347107,
+                1.3126716613769531,
+                7.503111839294434,
+                -1.329158067703247,
+                -2.9711546897888184,
+                -7.927279472351074,
+                4.504234790802002,
+                0.741439163684845
+              ],
+              [
+                -43.29787826538086,
+                -41.37671661376953,
+                -40.32517623901367,
+                -41.59059143066406,
+                2.7064075469970703,
+                -8.00986099243164,
+                2.068693161010742,
+                -12.388668060302734,
+                -6.135125637054443,
+                -8.388476371765137,
+                -31.24017333984375,
+                6.350539207458496,
+                9.626790046691895,
+                0.21814705431461334,
+                1.4622665643692017,
+                16.12618064880371,
+                -13.77960205078125,
+                1.0602669715881348,
+                3.2086825370788574,
+                -14.031907081604004
+              ]
+            ],
+            [
+              [
+                -38.38407516479492,
+                -38.48530578613281,
+                -38.34950256347656,
+                -38.29361343383789,
+                4.863869667053223,
+                1.498096227645874,
+                4.26155424118042,
+                -5.4981584548950195,
+                -5.1852593421936035,
+                -0.18439176678657532,
+                -14.603248596191406,
+                11.26554012298584,
+                0.5943032503128052,
+                1.541215419769287,
+                6.315781593322754,
+                -3.005370616912842,
+                -1.827110767364502,
+                -8.959869384765625,
+                5.337155818939209,
+                -2.716097354888916
+              ],
+              [
+                -46.94731140136719,
+                -47.378936767578125,
+                -47.35748291015625,
+                -47.47615432739258,
+                6.872349739074707,
+                -0.2630274295806885,
+                2.8030996322631836,
+                -0.37936514616012573,
+                -12.626080513000488,
+                -5.073550701141357,
+                -17.92317008972168,
+                7.2721991539001465,
+                -1.5074820518493652,
+                -0.6179372668266296,
+                0.811696469783783,
+                -11.025473594665527,
+                -4.3091721534729,
+                -27.448760986328125,
+                12.436802864074707,
+                -13.941596031188965
+              ],
+              [
+                -34.38439178466797,
+                -35.35029220581055,
+                -33.24236297607422,
+                -33.93925857543945,
+                2.1161489486694336,
+                -0.04336713254451752,
+                9.501120567321777,
+                -7.212100028991699,
+                -2.156158208847046,
+                0.6996393203735352,
+                -3.216649055480957,
+                5.733122825622559,
+                0.3407851755619049,
+                -0.9692396521568298,
+                1.5205522775650024,
+                6.70585823059082,
+                -1.1829142570495605,
+                -14.75766372680664,
+                0.5832135081291199,
+                -5.980721473693848
+              ],
+              [
+                -33.98527526855469,
+                -33.35774230957031,
+                -33.31562805175781,
+                -33.16427993774414,
+                4.450072765350342,
+                2.6688013076782227,
+                5.407644271850586,
+                -8.832352638244629,
+                -5.01233434677124,
+                2.5160465240478516,
+                -11.943941116333008,
+                10.118555068969727,
+                0.5153249502182007,
+                2.96693754196167,
+                5.112486839294434,
+                -0.3339471220970154,
+                -2.64150333404541,
+                -9.13540267944336,
+                4.147146701812744,
+                -0.45631512999534607
+              ],
+              [
+                -42.42514419555664,
+                -40.61383819580078,
+                -39.41526794433594,
+                -40.6173210144043,
+                3.0462498664855957,
+                -7.581817626953125,
+                2.2396655082702637,
+                -12.617467880249023,
+                -5.955663204193115,
+                -8.318808555603027,
+                -31.87948989868164,
+                6.7914886474609375,
+                9.648946762084961,
+                0.7668448686599731,
+                1.3922369480133057,
+                16.396595001220703,
+                -14.170295715332031,
+                1.9257985353469849,
+                3.266432762145996,
+                -13.528660774230957
+              ]
+            ],
+            [
+              [
+                -36.346900939941406,
+                -36.22607421875,
+                -36.21012496948242,
+                -36.296661376953125,
+                4.289118766784668,
+                1.8772978782653809,
+                3.9969260692596436,
+                -6.058476448059082,
+                -4.712391376495361,
+                0.47108423709869385,
+                -13.460843086242676,
+                10.539785385131836,
+                0.5878933072090149,
+                1.4781934022903442,
+                5.815646171569824,
+                -2.638228178024292,
+                -2.0087053775787354,
+                -8.901867866516113,
+                5.018394947052002,
+                -1.8329745531082153
+              ],
+              [
+                -44.42282485961914,
+                -45.438011169433594,
+                -45.248435974121094,
+                -45.329158782958984,
+                7.000227451324463,
+                -0.41318807005882263,
+                3.263457775115967,
+                -0.4094732403755188,
+                -12.082639694213867,
+                -5.5045084953308105,
+                -13.179998397827148,
+                7.400524616241455,
+                -0.9074997901916504,
+                -1.0580159425735474,
+                2.7384274005889893,
+                -9.996938705444336,
+                -4.216700553894043,
+                -25.657848358154297,
+                12.127337455749512,
+                -10.453324317932129
+              ],
+              [
+                -48.915470123291016,
+                -48.610225677490234,
+                -49.362709045410156,
+                -48.348228454589844,
+                4.591193199157715,
+                -2.7388923168182373,
+                2.6569952964782715,
+                -11.118355751037598,
+                -5.726495265960693,
+                -3.3323066234588623,
+                -11.165472984313965,
+                9.074790954589844,
+                1.5566766262054443,
+                0.6776416897773743,
+                12.460821151733398,
+                -1.1372623443603516,
+                -3.4927635192871094,
+                -10.03720474243164,
+                1.0078046321868896,
+                1.4972766637802124
+              ],
+              [
+                -44.102970123291016,
+                -42.22581481933594,
+                -41.198448181152344,
+                -42.38783645629883,
+                2.83497953414917,
+                -8.14966106414795,
+                1.9279448986053467,
+                -12.72785472869873,
+                -5.952544212341309,
+                -8.541728019714355,
+                -31.548301696777344,
+                6.372535228729248,
+                9.636239051818848,
+                0.44576579332351685,
+                1.9076086282730103,
+                16.22625732421875,
+                -13.987641334533691,
+                0.9644469618797302,
+                2.9481444358825684,
+                -12.988900184631348
+              ]
+            ],
+            [
+              [
+                -30.864370346069336,
+                -31.161725997924805,
+                -29.98874855041504,
+                -30.820194244384766,
+                -0.16005688905715942,
+                -1.9220036268234253,
+                6.607122421264648,
+                -5.942074298858643,
+                -4.976990699768066,
+                3.5236451625823975,
+                -0.40154391527175903,
+                3.279691457748413,
+                -0.6820008754730225,
+                9.11195182800293,
+                -0.060776226222515106,
+                1.4263216257095337,
+                0.522071897983551,
+                -14.902388572692871,
+                1.9368493556976318,
+                -9.943827629089355
+              ],
+              [
+                -45.48411178588867,
+                -46.096797943115234,
+                -46.24283218383789,
+                -46.31087112426758,
+                6.60534143447876,
+                -0.11244991421699524,
+                3.388568639755249,
+                -0.2716051936149597,
+                -12.46894359588623,
+                -4.98512077331543,
+                -14.499062538146973,
+                7.523029804229736,
+                -1.2389883995056152,
+                -0.7520765066146851,
+                2.0637400150299072,
+                -10.337446212768555,
+                -4.2022624015808105,
+                -27.030658721923828,
+                12.359161376953125,
+                -11.728487968444824
+              ],
+              [
+                -31.403528213500977,
+                -31.51140022277832,
+                -31.36569595336914,
+                -30.227737426757812,
+                0.39423811435699463,
+                10.927434921264648,
+                1.2758277654647827,
+                -6.475559234619141,
+                -3.5976881980895996,
+                2.9034221172332764,
+                -24.825923919677734,
+                5.562166213989258,
+                3.027048110961914,
+                4.586690425872803,
+                -1.1227651834487915,
+                2.7907590866088867,
+                -1.450910210609436,
+                -4.681485176086426,
+                1.4189883470535278,
+                -9.944025993347168
+              ],
+              [
+                -35.633872985839844,
+                -35.20414352416992,
+                -35.05923080444336,
+                -35.13343048095703,
+                6.159944534301758,
+                0.3069857060909271,
+                3.9038689136505127,
+                -7.011627674102783,
+                -8.124429702758789,
+                -1.5358389616012573,
+                -14.16347885131836,
+                10.4430513381958,
+                0.9259492754936218,
+                1.0336644649505615,
+                5.512619972229004,
+                -4.526849269866943,
+                -5.2676568031311035,
+                -9.610773086547852,
+                7.098184108734131,
+                -2.805631399154663
+              ],
+              [
+                -56.01971435546875,
+                -53.63259506225586,
+                -52.249053955078125,
+                -53.84266662597656,
+                3.3593955039978027,
+                -9.682127952575684,
+                1.0017930269241333,
+                -14.235109329223633,
+                -7.5349040031433105,
+                -9.402839660644531,
+                -47.486175537109375,
+                8.720053672790527,
+                11.410240173339844,
+                0.6774601340293884,
+                0.7380210161209106,
+                21.72533416748047,
+                -13.93708610534668,
+                7.813834190368652,
+                4.554803848266602,
+                -21.072811126708984
+              ]
+            ],
+            [
+              [
+                -39.51970672607422,
+                -39.65452194213867,
+                -39.68929672241211,
+                -39.50539779663086,
+                5.283866882324219,
+                0.683862030506134,
+                3.9305927753448486,
+                -4.533520221710205,
+                -5.128744125366211,
+                -0.6971240043640137,
+                -15.314095497131348,
+                11.290435791015625,
+                0.6960627436637878,
+                1.334691047668457,
+                6.0275468826293945,
+                -4.161330699920654,
+                -2.301093101501465,
+                -9.097628593444824,
+                5.318228244781494,
+                -3.845930814743042
+              ],
+              [
+                -46.345848083496094,
+                -47.111515045166016,
+                -47.1141471862793,
+                -47.082366943359375,
+                6.19285249710083,
+                -0.2843068838119507,
+                2.8452985286712646,
+                -0.2322121411561966,
+                -11.951972961425781,
+                -5.246163845062256,
+                -16.166963577270508,
+                6.970644950866699,
+                -1.3091708421707153,
+                -1.0215014219284058,
+                1.2556010484695435,
+                -10.195115089416504,
+                -4.1088666915893555,
+                -26.982257843017578,
+                12.139632225036621,
+                -12.519104957580566
+              ],
+              [
+                -37.65477752685547,
+                -38.593597412109375,
+                -37.47184371948242,
+                -36.69318389892578,
+                0.865080714225769,
+                11.2787446975708,
+                2.3836510181427,
+                -7.72343635559082,
+                -4.258246421813965,
+                -1.8004082441329956,
+                -23.718460083007812,
+                6.729697227478027,
+                2.227031946182251,
+                -1.8822886943817139,
+                0.13239310681819916,
+                2.3424432277679443,
+                1.9898557662963867,
+                -11.183086395263672,
+                1.0501435995101929,
+                -4.537907123565674
+              ],
+              [
+                -42.55662536621094,
+                -42.64303207397461,
+                -42.22723388671875,
+                -41.910377502441406,
+                6.162029266357422,
+                2.9410221576690674,
+                5.16890811920166,
+                -8.160659790039062,
+                -6.0932512283325195,
+                -0.43702998757362366,
+                -16.27318572998047,
+                12.804998397827148,
+                1.3301678895950317,
+                1.4870662689208984,
+                6.5575151443481445,
+                -2.337770938873291,
+                -3.4871811866760254,
+                -9.742177963256836,
+                6.3966875076293945,
+                -1.646290898323059
+              ],
+              [
+                -42.9969367980957,
+                -41.13217544555664,
+                -39.99694061279297,
+                -41.247703552246094,
+                2.8022093772888184,
+                -7.5454583168029785,
+                2.3133044242858887,
+                -12.107728958129883,
+                -6.050442695617676,
+                -8.103590965270996,
+                -31.15657615661621,
+                6.021197319030762,
+                9.450837135314941,
+                -0.025381378829479218,
+                0.7653666138648987,
+                16.032079696655273,
+                -13.669038772583008,
+                0.43948522210121155,
+                3.126253128051758,
+                -14.688188552856445
+              ]
+            ],
+            [
+              [
+                -45.204383850097656,
+                -46.0711555480957,
+                -45.37211608886719,
+                -46.870933532714844,
+                -0.06256961822509766,
+                -2.4449615478515625,
+                5.064105033874512,
+                -1.8500760793685913,
+                -8.9090576171875,
+                -2.759223461151123,
+                -7.1833367347717285,
+                3.8137760162353516,
+                -3.9053614139556885,
+                -1.5594927072525024,
+                -2.1657824516296387,
+                -4.451264381408691,
+                -3.1342570781707764,
+                -30.552034378051758,
+                8.555262565612793,
+                -13.032689094543457
+              ],
+              [
+                -36.086524963378906,
+                -35.651851654052734,
+                -35.47107696533203,
+                -36.168094635009766,
+                0.563312828540802,
+                0.40077918767929077,
+                2.1117587089538574,
+                -6.992344379425049,
+                -6.1851396560668945,
+                5.801450729370117,
+                -21.106142044067383,
+                3.9557278156280518,
+                -2.0672855377197266,
+                11.354578018188477,
+                0.44325971603393555,
+                -5.108633041381836,
+                -4.001437187194824,
+                -17.97335433959961,
+                3.7168545722961426,
+                -13.187825202941895
+              ],
+              [
+                -41.07149124145508,
+                -40.812278747558594,
+                -40.377384185791016,
+                -40.7028923034668,
+                5.538591384887695,
+                5.3187150955200195,
+                6.036641597747803,
+                -6.4030842781066895,
+                -4.824887752532959,
+                2.452054738998413,
+                -17.922685623168945,
+                12.652729034423828,
+                2.159008026123047,
+                2.32140851020813,
+                2.8314969539642334,
+                0.2640139162540436,
+                -2.4914419651031494,
+                -10.446557998657227,
+                6.03678560256958,
+                -4.984571933746338
+              ],
+              [
+                -45.74513244628906,
+                -45.37657928466797,
+                -45.476722717285156,
+                -45.897857666015625,
+                10.422558784484863,
+                -1.5292773246765137,
+                5.702208042144775,
+                -7.30150842666626,
+                -8.125977516174316,
+                -3.5039312839508057,
+                -13.121417999267578,
+                6.942460060119629,
+                -0.8960853219032288,
+                -0.31101474165916443,
+                2.0183913707733154,
+                -2.600290298461914,
+                -6.810944557189941,
+                -15.142654418945312,
+                2.7484002113342285,
+                -3.942727565765381
+              ],
+              [
+                -43.88540267944336,
+                -42.23206329345703,
+                -40.77188491821289,
+                -42.02125549316406,
+                3.130967140197754,
+                -7.492011547088623,
+                2.5875236988067627,
+                -12.341910362243652,
+                -5.957305908203125,
+                -8.627223014831543,
+                -32.608001708984375,
+                6.493290424346924,
+                9.872710227966309,
+                0.12433028966188431,
+                0.4290230870246887,
+                16.76673698425293,
+                -13.942573547363281,
+                1.162782907485962,
+                3.116487503051758,
+                -14.677945137023926
+              ]
+            ],
+            [
+              [
+                -24.530500411987305,
+                -24.365272521972656,
+                -24.72941780090332,
+                -24.73063850402832,
+                1.8266031742095947,
+                1.7417609691619873,
+                2.049777030944824,
+                -4.342268466949463,
+                -2.3594820499420166,
+                1.0160897970199585,
+                -5.7849626541137695,
+                6.693394184112549,
+                0.7912464141845703,
+                1.1087474822998047,
+                3.6754581928253174,
+                -2.412381410598755,
+                -1.2751851081848145,
+                -9.776519775390625,
+                3.124598264694214,
+                -1.7052627801895142
+              ],
+              [
+                -30.25864028930664,
+                -30.16954803466797,
+                -30.315397262573242,
+                -30.448383331298828,
+                4.357370853424072,
+                0.05371558666229248,
+                3.0275371074676514,
+                -3.5122387409210205,
+                -4.415595531463623,
+                -1.0629723072052002,
+                -7.47112512588501,
+                7.794029712677002,
+                -0.10301273316144943,
+                0.7483405470848083,
+                5.186141014099121,
+                -3.3489601612091064,
+                -2.1095030307769775,
+                -8.66221809387207,
+                4.035797119140625,
+                -0.9478557705879211
+              ],
+              [
+                -35.49488067626953,
+                -35.888572692871094,
+                -35.385135650634766,
+                -35.998291015625,
+                7.014533996582031,
+                -0.24752922356128693,
+                3.0731711387634277,
+                -1.5851672887802124,
+                -10.019245147705078,
+                -4.4127960205078125,
+                -10.355087280273438,
+                6.8115386962890625,
+                -1.2283868789672852,
+                -0.9402168393135071,
+                1.8701021671295166,
+                -7.989246368408203,
+                -4.464739799499512,
+                -19.422229766845703,
+                9.381800651550293,
+                -7.938264846801758
+              ],
+              [
+                -39.211429595947266,
+                -38.52973556518555,
+                -39.00940704345703,
+                -38.7689094543457,
+                3.211491107940674,
+                1.8695896863937378,
+                2.6659748554229736,
+                -9.379729270935059,
+                -4.891286373138428,
+                1.8596659898757935,
+                -14.331504821777344,
+                9.527318954467773,
+                1.3049455881118774,
+                2.158766269683838,
+                8.406421661376953,
+                -0.022685661911964417,
+                -1.9650980234146118,
+                -9.78331184387207,
+                2.5995774269104004,
+                0.586755096912384
+              ],
+              [
+                -50.69211196899414,
+                -50.46598815917969,
+                -51.91706466674805,
+                -50.43364715576172,
+                6.9433979988098145,
+                -5.863058567047119,
+                2.3150861263275146,
+                -7.682662010192871,
+                -6.052243232727051,
+                -5.686456680297852,
+                -10.55733585357666,
+                4.39457368850708,
+                1.3230451345443726,
+                -0.5386775732040405,
+                9.105154991149902,
+                -1.469014286994934,
+                -5.759737491607666,
+                -13.115570068359375,
+                1.0035516023635864,
+                -0.044049762189388275
+              ],
+              [
+                -44.5295524597168,
+                -42.65058898925781,
+                -41.67677688598633,
+                -42.72949981689453,
+                2.5780200958251953,
+                -8.597030639648438,
+                2.007749319076538,
+                -12.930427551269531,
+                -5.9749321937561035,
+                -9.241227149963379,
+                -30.797607421875,
+                6.52268123626709,
+                9.667839050292969,
+                0.15625470876693726,
+                2.2590487003326416,
+                16.191978454589844,
+                -13.877862930297852,
+                0.7848972678184509,
+                3.1143798828125,
+                -12.645284652709961
+              ]
+            ],
+            [
+              [
+                -37.809329986572266,
+                -37.9284553527832,
+                -37.87580490112305,
+                -37.88676834106445,
+                4.805129051208496,
+                0.4351280629634857,
+                3.8517861366271973,
+                -4.535665035247803,
+                -4.948580741882324,
+                -0.7297618389129639,
+                -13.457164764404297,
+                10.761322975158691,
+                0.2815150022506714,
+                1.447099208831787,
+                5.977561950683594,
+                -4.0976881980896,
+                -1.8635846376419067,
+                -8.819252014160156,
+                5.08458948135376,
+                -3.2199456691741943
+              ],
+              [
+                -38.15144348144531,
+                -38.81257247924805,
+                -38.69544982910156,
+                -38.665103912353516,
+                6.553043842315674,
+                -0.8530007004737854,
+                2.00823974609375,
+                -0.4814567565917969,
+                -10.463361740112305,
+                -4.590818881988525,
+                -14.483256340026855,
+                6.163596153259277,
+                -0.7990106344223022,
+                -0.5510567426681519,
+                1.7701501846313477,
+                -9.143072128295898,
+                -4.5645856857299805,
+                -20.953758239746094,
+                10.459410667419434,
+                -9.995440483093262
+              ],
+              [
+                -38.6607551574707,
+                -38.03811264038086,
+                -38.171146392822266,
+                -37.856109619140625,
+                4.170815467834473,
+                3.6501047611236572,
+                3.986435890197754,
+                -8.059638977050781,
+                -4.523961067199707,
+                3.7461435794830322,
+                -15.799068450927734,
+                10.57480239868164,
+                1.8526264429092407,
+                3.3791849613189697,
+                4.992387771606445,
+                -0.8853588104248047,
+                -2.591299057006836,
+                -9.735651969909668,
+                3.949007511138916,
+                -1.0836137533187866
+              ],
+              [
+                -30.591781616210938,
+                -30.558002471923828,
+                -30.931577682495117,
+                -30.110328674316406,
+                5.2076096534729,
+                -1.7311426401138306,
+                2.7433838844299316,
+                -5.634036064147949,
+                -3.59643816947937,
+                -1.4353938102722168,
+                -8.55955982208252,
+                5.105591297149658,
+                3.335064649581909,
+                0.39707785844802856,
+                3.7878921031951904,
+                -0.6399487853050232,
+                -4.819605827331543,
+                -5.07403564453125,
+                1.2537744045257568,
+                0.207733154296875
+              ],
+              [
+                -41.28493881225586,
+                -39.52421569824219,
+                -38.28432846069336,
+                -39.4273681640625,
+                2.739935874938965,
+                -7.692580223083496,
+                2.3917267322540283,
+                -12.276590347290039,
+                -5.736445903778076,
+                -8.641264915466309,
+                -30.969188690185547,
+                6.995073318481445,
+                9.938349723815918,
+                0.60520339012146,
+                1.5215712785720825,
+                16.612045288085938,
+                -13.831993103027344,
+                2.8695034980773926,
+                3.3245043754577637,
+                -13.278820037841797
+              ]
+            ],
+            [
+              [
+                -34.165794372558594,
+                -34.603092193603516,
+                -34.28230667114258,
+                -34.88766098022461,
+                3.6475586891174316,
+                2.0836985111236572,
+                4.2316460609436035,
+                -3.8565361499786377,
+                -5.75728178024292,
+                -0.9585411548614502,
+                -5.106660842895508,
+                8.832648277282715,
+                0.48447075486183167,
+                0.848278820514679,
+                2.4360082149505615,
+                -6.545045852661133,
+                -1.8514493703842163,
+                -16.500019073486328,
+                7.800100803375244,
+                -6.2965192794799805
+              ],
+              [
+                -28.78574562072754,
+                -28.968381881713867,
+                -28.574033737182617,
+                -28.7386531829834,
+                4.983876705169678,
+                1.6345576047897339,
+                3.941901206970215,
+                -4.007180690765381,
+                -4.959864616394043,
+                -1.4267561435699463,
+                -6.53219747543335,
+                8.529837608337402,
+                0.8924487233161926,
+                0.7080545425415039,
+                3.2923214435577393,
+                -3.24027419090271,
+                -2.3217973709106445,
+                -9.426362991333008,
+                5.575168132781982,
+                -2.27535080909729
+              ]
+            ],
+            [
+              [
+                -34.904884338378906,
+                -34.71413803100586,
+                -34.687171936035156,
+                -34.194095611572266,
+                4.954807281494141,
+                2.2758944034576416,
+                3.8423800468444824,
+                -8.00220012664795,
+                -5.156229496002197,
+                0.7479637861251831,
+                -15.500932693481445,
+                10.451313018798828,
+                0.3775220811367035,
+                1.7132887840270996,
+                6.079604148864746,
+                -2.757652997970581,
+                -2.467512607574463,
+                -8.257112503051758,
+                4.747716903686523,
+                -1.3763549327850342
+              ],
+              [
+                -35.42525100708008,
+                -35.28466796875,
+                -35.22881317138672,
+                -35.187286376953125,
+                5.547675609588623,
+                1.4323149919509888,
+                3.8804256916046143,
+                -5.866793155670166,
+                -6.348517417907715,
+                -0.8092952966690063,
+                -14.485557556152344,
+                10.378961563110352,
+                0.5892507433891296,
+                0.7082929611206055,
+                5.7466278076171875,
+                -4.024806976318359,
+                -3.633303642272949,
+                -9.347416877746582,
+                6.2297797203063965,
+                -1.960790991783142
+              ],
+              [
+                -69.82135772705078,
+                -69.79439544677734,
+                -70.75199890136719,
+                -69.16694641113281,
+                4.123793601989746,
+                -4.996053695678711,
+                1.2087503671646118,
+                -14.773816108703613,
+                -7.492079257965088,
+                -6.500898361206055,
+                -16.60915184020996,
+                10.81298542022705,
+                2.0523910522460938,
+                -0.39975661039352417,
+                18.433855056762695,
+                -1.5536304712295532,
+                -2.1351842880249023,
+                -16.421627044677734,
+                1.5645995140075684,
+                0.5347958207130432
+              ]
+            ]
+          ]
+        },
+        "models": {
+          "government-head-government/he-f32.gguf": {
+            "min_cos": 0.9999999999999492,
+            "max_abs": 2.2898632813905806e-05,
+            "exact_tokens": 45,
+            "total_tokens": 45,
+            "sentences": 10
+          },
+          "government-head-government/he-q8.gguf": {
+            "min_cos": 0.9999958873298026,
+            "max_abs": 0.3130264499023454,
+            "exact_tokens": 45,
+            "total_tokens": 45,
+            "sentences": 10
+          }
+        },
+        "diff": {
+          "government-head-government/he-f32.gguf": [
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.907348633e-05,
+              "ref_norm": 184.7096405,
+              "native_norm": 184.7096405
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 2.288818359e-05,
+              "ref_norm": 190.6371613,
+              "native_norm": 190.6371765
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.525878906e-05,
+              "ref_norm": 187.1083679,
+              "native_norm": 187.1083832
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.907348633e-05,
+              "ref_norm": 201.8757782,
+              "native_norm": 201.8757782
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.907348633e-05,
+              "ref_norm": 202.3590546,
+              "native_norm": 202.3590546
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.525878906e-05,
+              "ref_norm": 205.5292664,
+              "native_norm": 205.5292816
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.907348633e-05,
+              "ref_norm": 199.5194397,
+              "native_norm": 199.5194244
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.14440918e-05,
+              "ref_norm": 179.7485657,
+              "native_norm": 179.7485504
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 7.629394531e-06,
+              "ref_norm": 95.05821228,
+              "native_norm": 95.05820465
+            },
+            {
+              "min_cos": 1.0,
+              "max_abs": 1.525878906e-05,
+              "ref_norm": 178.7548523,
+              "native_norm": 178.7548523
+            }
+          ],
+          "government-head-government/he-q8.gguf": [
+            {
+              "min_cos": 0.9999982715,
+              "max_abs": 0.1653671265,
+              "ref_norm": 184.7096405,
+              "native_norm": 184.9862213
+            },
+            {
+              "min_cos": 0.9999967813,
+              "max_abs": 0.1479110718,
+              "ref_norm": 190.6371613,
+              "native_norm": 190.7574921
+            },
+            {
+              "min_cos": 0.9999985099,
+              "max_abs": 0.1149139404,
+              "ref_norm": 187.1083679,
+              "native_norm": 187.0054626
+            },
+            {
+              "min_cos": 0.999998033,
+              "max_abs": 0.2892723083,
+              "ref_norm": 201.8757782,
+              "native_norm": 202.3272705
+            },
+            {
+              "min_cos": 0.9999976754,
+              "max_abs": 0.1508216858,
+              "ref_norm": 202.3590546,
+              "native_norm": 202.5059052
+            },
+            {
+              "min_cos": 0.9999970794,
+              "max_abs": 0.3130264282,
+              "ref_norm": 205.5292664,
+              "native_norm": 205.7252502
+            },
+            {
+              "min_cos": 0.9999983907,
+              "max_abs": 0.09994888306,
+              "ref_norm": 199.5194397,
+              "native_norm": 199.5031281
+            },
+            {
+              "min_cos": 0.9999986291,
+              "max_abs": 0.1231307983,
+              "ref_norm": 179.7485657,
+              "native_norm": 179.7120667
+            },
+            {
+              "min_cos": 0.9999958873,
+              "max_abs": 0.1129074097,
+              "ref_norm": 95.05821228,
+              "native_norm": 94.97973633
+            },
+            {
+              "min_cos": 0.9999989271,
+              "max_abs": 0.1231994629,
+              "ref_norm": 178.7548523,
+              "native_norm": 178.818161
+            }
+          ]
+        }
+      }
+    }
+  }
+}

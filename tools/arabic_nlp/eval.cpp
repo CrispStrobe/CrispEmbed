@@ -1,4 +1,4 @@
-// Pretokenized evaluation by default. --spans runs the native tokenizer on raw lines.
+// Pretokenized by default. Span modes tokenize raw lines.
 #include "nlp/context.h"
 #include "nlp/arborescence.h"
 #include <iostream>
@@ -10,9 +10,11 @@ using namespace crisparabic;
 int main(int argc, char ** argv) {
     bool logits = argc == 4 && std::string(argv[3]) == "--logits";
     const bool spans = argc == 4 && std::string(argv[3]) == "--spans";
+    const bool sentence_logits = argc == 4 && std::string(argv[3]) == "--sentence-logits";
+    const bool span_logits = sentence_logits || (argc == 4 && std::string(argv[3]) == "--span-logits");
     const bool components = argc == 4 && std::string(argv[3]) == "--component-spans";
     const bool audit = argc == 4 && std::string(argv[3]) == "--audit";
-    if (!logits && !spans && !components && !audit && argc != 2 && argc != 3) return 2;
+    if (!logits && !spans && !span_logits && !components && !audit && argc != 2 && argc != 3) return 2;
     const std::string language = argc >= 3 ? argv[2] : "ar";
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
@@ -30,10 +32,29 @@ int main(int argc, char ** argv) {
                 std::cout << '\n';
                 continue;
             }
-            if (spans) {
+            if (spans || span_logits) {
                 Doc raw = tokenize(line, language);
-                for (auto s : raw.sentences) model.decode(raw, s, model.predict(raw, s, 1), false);
-                for (const auto & t : raw.tokens) std::cout << t.start << ':' << t.end << ':' << t.pos << ' ';
+                for (auto s : raw.sentences) {
+                    if (sentence_logits && s.begin) std::cout << "| ";
+                    auto scores = model.predict(raw, s, 1);
+                    model.decode(raw, s, scores, false);
+                    const size_t width = scores.pos_logits.size() / (s.end - s.begin);
+                    if (span_logits && (!width || width * (s.end - s.begin) != scores.pos_logits.size()))
+                        throw std::runtime_error("missing or unaligned v3 logits");
+                    if (span_logits) std::cout.precision(9);
+                    for (size_t i = s.begin; i < s.end; ++i) {
+                        const auto & t = raw.tokens[i];
+                        std::cout << t.start << ':' << t.end << ':' << t.pos;
+                        if (span_logits) {
+                            std::cout << ':';
+                            for (size_t col = 0; col < width; ++col) {
+                                if (col) std::cout << ',';
+                                std::cout << scores.pos_logits[(i - s.begin) * width + col];
+                            }
+                        }
+                        std::cout << ' ';
+                    }
+                }
                 std::cout << '\n';
                 continue;
             }

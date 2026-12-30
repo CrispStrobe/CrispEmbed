@@ -1,0 +1,680 @@
+{
+  "ordinary": {
+    "models": {
+      "ar.ordinary-f32.gguf": {
+        "min_cos": 0.9999999999999963,
+        "max_abs": 3.088476563561926e-05,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16,
+        "sha256": "6af39fe16c24cc41162e0e2751f0e5f4695f0a4e7ecf3cbe5c0d6141204b17d1",
+        "bytes": 34473696
+      },
+      "ar.ordinary-requant.gguf": {
+        "min_cos": 0.9999971115085368,
+        "max_abs": 0.8017727617187518,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16,
+        "sha256": "4b201dfe83a9630476df49faf9acb0ce08b3475d7e325ce808b2169e6a34c7a4",
+        "bytes": 12970592
+      },
+      "ar.ordinary-q8.gguf": {
+        "min_cos": 0.9999971115085368,
+        "max_abs": 0.8017727617187518,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16,
+        "sha256": "a0ad4af0aa99f45846ca1add7db2a6a7858c419d03ce603e386704945229cac8",
+        "bytes": 12970496
+      }
+    },
+    "diff": {
+      "ar.ordinary-f32.gguf": [
+        {
+          "min_cos": 1.0,
+          "max_abs": 3.051757812e-05,
+          "ref_norm": 516.1630249,
+          "native_norm": 516.1630859
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 485.0522156,
+          "native_norm": 485.0522156
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 483.26828,
+          "native_norm": 483.26828
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 486.3947754,
+          "native_norm": 486.3947754
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 474.2124329,
+          "native_norm": 474.2124329
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 515.4210815,
+          "native_norm": 515.4210815
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 464.412323,
+          "native_norm": 464.412323
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 491.9908447,
+          "native_norm": 491.9908447
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 497.3785095,
+          "native_norm": 497.3785095
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 489.4236755,
+          "native_norm": 489.4236755
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 438.2666931,
+          "native_norm": 438.2666626
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 450.4918823,
+          "native_norm": 450.4918823
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 7.629394531e-06,
+          "ref_norm": 528.9708252,
+          "native_norm": 528.9708252
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.14440918e-05,
+          "ref_norm": 423.1239319,
+          "native_norm": 423.1239624
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 434.9520264,
+          "native_norm": 434.9520264
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 7.629394531e-06,
+          "ref_norm": 481.5482788,
+          "native_norm": 481.5482788
+        }
+      ],
+      "ar.ordinary-requant.gguf": [
+        {
+          "min_cos": 0.999997139,
+          "max_abs": 0.5319366455,
+          "ref_norm": 516.1630249,
+          "native_norm": 516.4327393
+        },
+        {
+          "min_cos": 0.9999984503,
+          "max_abs": 0.7171020508,
+          "ref_norm": 485.0522156,
+          "native_norm": 485.8988647
+        },
+        {
+          "min_cos": 0.9999981523,
+          "max_abs": 0.3945159912,
+          "ref_norm": 483.26828,
+          "native_norm": 482.7281189
+        },
+        {
+          "min_cos": 0.9999984503,
+          "max_abs": 0.7308654785,
+          "ref_norm": 486.3947754,
+          "native_norm": 486.1017456
+        },
+        {
+          "min_cos": 0.9999985695,
+          "max_abs": 0.590637207,
+          "ref_norm": 474.2124329,
+          "native_norm": 475.0319214
+        },
+        {
+          "min_cos": 0.9999979734,
+          "max_abs": 0.443611145,
+          "ref_norm": 515.4210815,
+          "native_norm": 516.0385742
+        },
+        {
+          "min_cos": 0.9999979734,
+          "max_abs": 0.6054229736,
+          "ref_norm": 464.412323,
+          "native_norm": 464.2245483
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.3101882935,
+          "ref_norm": 491.9908447,
+          "native_norm": 492.032074
+        },
+        {
+          "min_cos": 0.9999974966,
+          "max_abs": 0.4458312988,
+          "ref_norm": 497.3785095,
+          "native_norm": 496.8105774
+        },
+        {
+          "min_cos": 0.9999985695,
+          "max_abs": 0.4696350098,
+          "ref_norm": 489.4236755,
+          "native_norm": 489.0798645
+        },
+        {
+          "min_cos": 0.9999986887,
+          "max_abs": 0.5362167358,
+          "ref_norm": 438.2666931,
+          "native_norm": 438.2749023
+        },
+        {
+          "min_cos": 0.9999982119,
+          "max_abs": 0.8017730713,
+          "ref_norm": 450.4918823,
+          "native_norm": 451.2208862
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.4898910522,
+          "ref_norm": 528.9708252,
+          "native_norm": 529.3429565
+        },
+        {
+          "min_cos": 0.9999977946,
+          "max_abs": 0.6566009521,
+          "ref_norm": 423.1239319,
+          "native_norm": 423.9473572
+        },
+        {
+          "min_cos": 0.999997735,
+          "max_abs": 0.3552398682,
+          "ref_norm": 434.9520264,
+          "native_norm": 435.1425781
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.2941207886,
+          "ref_norm": 481.5482788,
+          "native_norm": 481.7933655
+        }
+      ],
+      "ar.ordinary-q8.gguf": [
+        {
+          "min_cos": 0.999997139,
+          "max_abs": 0.5319366455,
+          "ref_norm": 516.1630249,
+          "native_norm": 516.4327393
+        },
+        {
+          "min_cos": 0.9999984503,
+          "max_abs": 0.7171020508,
+          "ref_norm": 485.0522156,
+          "native_norm": 485.8988647
+        },
+        {
+          "min_cos": 0.9999981523,
+          "max_abs": 0.3945159912,
+          "ref_norm": 483.26828,
+          "native_norm": 482.7281189
+        },
+        {
+          "min_cos": 0.9999984503,
+          "max_abs": 0.7308654785,
+          "ref_norm": 486.3947754,
+          "native_norm": 486.1017456
+        },
+        {
+          "min_cos": 0.9999985695,
+          "max_abs": 0.590637207,
+          "ref_norm": 474.2124329,
+          "native_norm": 475.0319214
+        },
+        {
+          "min_cos": 0.9999979734,
+          "max_abs": 0.443611145,
+          "ref_norm": 515.4210815,
+          "native_norm": 516.0385742
+        },
+        {
+          "min_cos": 0.9999979734,
+          "max_abs": 0.6054229736,
+          "ref_norm": 464.412323,
+          "native_norm": 464.2245483
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.3101882935,
+          "ref_norm": 491.9908447,
+          "native_norm": 492.032074
+        },
+        {
+          "min_cos": 0.9999974966,
+          "max_abs": 0.4458312988,
+          "ref_norm": 497.3785095,
+          "native_norm": 496.8105774
+        },
+        {
+          "min_cos": 0.9999985695,
+          "max_abs": 0.4696350098,
+          "ref_norm": 489.4236755,
+          "native_norm": 489.0798645
+        },
+        {
+          "min_cos": 0.9999986887,
+          "max_abs": 0.5362167358,
+          "ref_norm": 438.2666931,
+          "native_norm": 438.2749023
+        },
+        {
+          "min_cos": 0.9999982119,
+          "max_abs": 0.8017730713,
+          "ref_norm": 450.4918823,
+          "native_norm": 451.2208862
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.4898910522,
+          "ref_norm": 528.9708252,
+          "native_norm": 529.3429565
+        },
+        {
+          "min_cos": 0.9999977946,
+          "max_abs": 0.6566009521,
+          "ref_norm": 423.1239319,
+          "native_norm": 423.9473572
+        },
+        {
+          "min_cos": 0.999997735,
+          "max_abs": 0.3552398682,
+          "ref_norm": 434.9520264,
+          "native_norm": 435.1425781
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.2941207886,
+          "ref_norm": 481.5482788,
+          "native_norm": 481.7933655
+        }
+      ]
+    },
+    "panel": {
+      "file": "panel.txt",
+      "sha256": "ef40306bb82662e33ede62f1c5d6a26813a3688c53bac255aa3554346147b69d"
+    },
+    "torch": "2.14.1+cu130",
+    "split": {
+      "split.table": "F32",
+      "split.head": "F32",
+      "split.bias": "F32"
+    },
+    "arc": "F16",
+    "matching_tensors": 45
+  },
+  "affix": {
+    "models": {
+      "ar.affix-f32.gguf": {
+        "min_cos": 0.9999999999999963,
+        "max_abs": 3.088476563561926e-05,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16,
+        "sha256": "8903bcfed313105fd1a27305949f8dc72fa72890cd824b29bbf72d1d18b6bf50",
+        "bytes": 34473696
+      },
+      "ar.affix-requant.gguf": {
+        "min_cos": 0.9999971115085368,
+        "max_abs": 0.8017727617187518,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16,
+        "sha256": "0243eb777f1bef39436e50462b7b8919b6ceb66b8587d11f2cb04f2d8354c441",
+        "bytes": 12970592
+      },
+      "ar.affix-q8.gguf": {
+        "min_cos": 0.9999971115085368,
+        "max_abs": 0.8017727617187518,
+        "exact_tokens": 79,
+        "total_tokens": 79,
+        "sentences": 16,
+        "sha256": "7dbd23c1309f39fd032c06bd3411902b3ac9d6baf6e7aa709bbb062f21dcf36e",
+        "bytes": 12970496
+      }
+    },
+    "diff": {
+      "ar.affix-f32.gguf": [
+        {
+          "min_cos": 1.0,
+          "max_abs": 3.051757812e-05,
+          "ref_norm": 516.1630249,
+          "native_norm": 516.1630859
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 485.0522156,
+          "native_norm": 485.0522156
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 483.26828,
+          "native_norm": 483.26828
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 486.3947754,
+          "native_norm": 486.3947754
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 474.2124329,
+          "native_norm": 474.2124329
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 515.4210815,
+          "native_norm": 515.4210815
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 464.412323,
+          "native_norm": 464.412323
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 491.9908447,
+          "native_norm": 491.9908447
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 497.3785095,
+          "native_norm": 497.3785095
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 489.4236755,
+          "native_norm": 489.4236755
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 438.2666931,
+          "native_norm": 438.2666626
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 450.4918823,
+          "native_norm": 450.4918823
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 7.629394531e-06,
+          "ref_norm": 528.9708252,
+          "native_norm": 528.9708252
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.14440918e-05,
+          "ref_norm": 423.1239319,
+          "native_norm": 423.1239624
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 1.525878906e-05,
+          "ref_norm": 434.9520264,
+          "native_norm": 434.9520264
+        },
+        {
+          "min_cos": 1.0,
+          "max_abs": 7.629394531e-06,
+          "ref_norm": 481.5482788,
+          "native_norm": 481.5482788
+        }
+      ],
+      "ar.affix-requant.gguf": [
+        {
+          "min_cos": 0.999997139,
+          "max_abs": 0.5319366455,
+          "ref_norm": 516.1630249,
+          "native_norm": 516.4327393
+        },
+        {
+          "min_cos": 0.9999984503,
+          "max_abs": 0.7171020508,
+          "ref_norm": 485.0522156,
+          "native_norm": 485.8988647
+        },
+        {
+          "min_cos": 0.9999981523,
+          "max_abs": 0.3945159912,
+          "ref_norm": 483.26828,
+          "native_norm": 482.7281189
+        },
+        {
+          "min_cos": 0.9999984503,
+          "max_abs": 0.7308654785,
+          "ref_norm": 486.3947754,
+          "native_norm": 486.1017456
+        },
+        {
+          "min_cos": 0.9999985695,
+          "max_abs": 0.590637207,
+          "ref_norm": 474.2124329,
+          "native_norm": 475.0319214
+        },
+        {
+          "min_cos": 0.9999979734,
+          "max_abs": 0.443611145,
+          "ref_norm": 515.4210815,
+          "native_norm": 516.0385742
+        },
+        {
+          "min_cos": 0.9999979734,
+          "max_abs": 0.6054229736,
+          "ref_norm": 464.412323,
+          "native_norm": 464.2245483
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.3101882935,
+          "ref_norm": 491.9908447,
+          "native_norm": 492.032074
+        },
+        {
+          "min_cos": 0.9999974966,
+          "max_abs": 0.4458312988,
+          "ref_norm": 497.3785095,
+          "native_norm": 496.8105774
+        },
+        {
+          "min_cos": 0.9999985695,
+          "max_abs": 0.4696350098,
+          "ref_norm": 489.4236755,
+          "native_norm": 489.0798645
+        },
+        {
+          "min_cos": 0.9999986887,
+          "max_abs": 0.5362167358,
+          "ref_norm": 438.2666931,
+          "native_norm": 438.2749023
+        },
+        {
+          "min_cos": 0.9999982119,
+          "max_abs": 0.8017730713,
+          "ref_norm": 450.4918823,
+          "native_norm": 451.2208862
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.4898910522,
+          "ref_norm": 528.9708252,
+          "native_norm": 529.3429565
+        },
+        {
+          "min_cos": 0.9999977946,
+          "max_abs": 0.6566009521,
+          "ref_norm": 423.1239319,
+          "native_norm": 423.9473572
+        },
+        {
+          "min_cos": 0.999997735,
+          "max_abs": 0.3552398682,
+          "ref_norm": 434.9520264,
+          "native_norm": 435.1425781
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.2941207886,
+          "ref_norm": 481.5482788,
+          "native_norm": 481.7933655
+        }
+      ],
+      "ar.affix-q8.gguf": [
+        {
+          "min_cos": 0.999997139,
+          "max_abs": 0.5319366455,
+          "ref_norm": 516.1630249,
+          "native_norm": 516.4327393
+        },
+        {
+          "min_cos": 0.9999984503,
+          "max_abs": 0.7171020508,
+          "ref_norm": 485.0522156,
+          "native_norm": 485.8988647
+        },
+        {
+          "min_cos": 0.9999981523,
+          "max_abs": 0.3945159912,
+          "ref_norm": 483.26828,
+          "native_norm": 482.7281189
+        },
+        {
+          "min_cos": 0.9999984503,
+          "max_abs": 0.7308654785,
+          "ref_norm": 486.3947754,
+          "native_norm": 486.1017456
+        },
+        {
+          "min_cos": 0.9999985695,
+          "max_abs": 0.590637207,
+          "ref_norm": 474.2124329,
+          "native_norm": 475.0319214
+        },
+        {
+          "min_cos": 0.9999979734,
+          "max_abs": 0.443611145,
+          "ref_norm": 515.4210815,
+          "native_norm": 516.0385742
+        },
+        {
+          "min_cos": 0.9999979734,
+          "max_abs": 0.6054229736,
+          "ref_norm": 464.412323,
+          "native_norm": 464.2245483
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.3101882935,
+          "ref_norm": 491.9908447,
+          "native_norm": 492.032074
+        },
+        {
+          "min_cos": 0.9999974966,
+          "max_abs": 0.4458312988,
+          "ref_norm": 497.3785095,
+          "native_norm": 496.8105774
+        },
+        {
+          "min_cos": 0.9999985695,
+          "max_abs": 0.4696350098,
+          "ref_norm": 489.4236755,
+          "native_norm": 489.0798645
+        },
+        {
+          "min_cos": 0.9999986887,
+          "max_abs": 0.5362167358,
+          "ref_norm": 438.2666931,
+          "native_norm": 438.2749023
+        },
+        {
+          "min_cos": 0.9999982119,
+          "max_abs": 0.8017730713,
+          "ref_norm": 450.4918823,
+          "native_norm": 451.2208862
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.4898910522,
+          "ref_norm": 528.9708252,
+          "native_norm": 529.3429565
+        },
+        {
+          "min_cos": 0.9999977946,
+          "max_abs": 0.6566009521,
+          "ref_norm": 423.1239319,
+          "native_norm": 423.9473572
+        },
+        {
+          "min_cos": 0.999997735,
+          "max_abs": 0.3552398682,
+          "ref_norm": 434.9520264,
+          "native_norm": 435.1425781
+        },
+        {
+          "min_cos": 0.9999982715,
+          "max_abs": 0.2941207886,
+          "ref_norm": 481.5482788,
+          "native_norm": 481.7933655
+        }
+      ]
+    },
+    "panel": {
+      "file": "panel.txt",
+      "sha256": "ef40306bb82662e33ede62f1c5d6a26813a3688c53bac255aa3554346147b69d"
+    },
+    "torch": "2.14.1+cu130",
+    "split": {
+      "split.table": "F32",
+      "split.head": "F32",
+      "split.bias": "F32"
+    },
+    "arc": "F16",
+    "matching_tensors": 45
+  }
+}

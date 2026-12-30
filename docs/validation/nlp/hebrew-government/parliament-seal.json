@@ -1,0 +1,20 @@
+{
+  "projections": {
+    "he.government.jsonl": "c76c7b5f94a08f0233bd62935e6d7133ae74de424b9aab271290033cbd2f55f9",
+    "he.government-fresh.jsonl": "486c3a3196d6e7efc6e32a5f48315bcc762342f68b283a8f30827d85c32fbc89",
+    "he.government-reranker.jsonl": "c50d49e2e1d3f26fe428f6cee549d797de15eebd4442ae33428c14f0d392a4f8",
+    "he.government-context.jsonl": "a25a2faf1ef33c624506e02df6cf0d33e687f1ff2011db3481f0b9ef2b8233bf",
+    "he.government-research.jsonl": "84560340747d833e8e34266098e47d34a3ecfef73f16278a945a1ebb6dc06156",
+    "he.government-parliament.jsonl": "c08adab08f5aaca776823a2d6f258a5ae3a8ed73dc8446ea4c739c2088c1cf8b"
+  },
+  "sources": [
+    "כנסת"
+  ],
+  "candidate_documents": 100,
+  "candidate_sentences": 136,
+  "documents": 91,
+  "sentences": 124,
+  "tags": 6163,
+  "sha256": "da6d431273bd53d2fd8ca1fc43392340c98f26d48cc96e165faad562727859a5",
+  "full_iahlt_knesset_training_split": true
+}

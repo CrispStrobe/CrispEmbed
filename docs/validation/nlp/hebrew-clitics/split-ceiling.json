@@ -1,0 +1,512 @@
+{
+  "base": "9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a",
+  "splitter": "a141e04b4ffead660bcf846c929bd6565aa60f23ac5f8c08afc54e20ec48b60d",
+  "export": {
+    "base": "9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a",
+    "splitter": null,
+    "sha256": "d47d401a739fa6b8fe276281e8f6954a2824ff7744e1ddac6a6a05ff025e2044",
+    "preserved_tensors": 42
+  },
+  "exact_native_split_replay": true,
+  "historical_transfer_source": "2ec5be1100cac770bcbbcb672912551fb1744edde2a3fecb5bf0bc8e2b581556",
+  "specialist_source": "4f72ab0b74c14cc1f90d71bce30cf245c2ff20e4710d4a13499dea4fb75fe619",
+  "panels": {
+    "ha-chinuch-dev": {
+      "total": {
+        "no-split": {
+          "scored_sentences": 12,
+          "tokens": 243,
+          "fixed": 13,
+          "broken": 50,
+          "baseline_correct": 196,
+          "candidate_correct": 159,
+          "delta_points": -15.22633744855967,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -19.62623019906294,
+            -9.632843546092335
+          ]
+        },
+        "annotated-boundaries": {
+          "scored_sentences": 12,
+          "tokens": 243,
+          "fixed": 5,
+          "broken": 3,
+          "baseline_correct": 196,
+          "candidate_correct": 198,
+          "delta_points": 0.823045267489712,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.2345679012345678,
+            2.179857733411427
+          ]
+        },
+        "annotated-boundaries-and-representatives": {
+          "scored_sentences": 12,
+          "tokens": 243,
+          "fixed": 8,
+          "broken": 3,
+          "baseline_correct": 196,
+          "candidate_correct": 201,
+          "delta_points": 2.05761316872428,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.529241999830235,
+            3.9130821599876215
+          ]
+        }
+      },
+      "annotated": {
+        "no-split": {
+          "scored_sentences": 12,
+          "tokens": 206,
+          "fixed": 11,
+          "broken": 28,
+          "baseline_correct": 166,
+          "candidate_correct": 149,
+          "delta_points": -8.25242718446602,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -12.093023255813954,
+            -2.984852523098795
+          ]
+        },
+        "annotated-boundaries": {
+          "scored_sentences": 12,
+          "tokens": 206,
+          "fixed": 5,
+          "broken": 3,
+          "baseline_correct": 166,
+          "candidate_correct": 168,
+          "delta_points": 0.970873786407767,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -1.435492754122061,
+            2.536231884057971
+          ]
+        },
+        "annotated-boundaries-and-representatives": {
+          "scored_sentences": 12,
+          "tokens": 206,
+          "fixed": 8,
+          "broken": 3,
+          "baseline_correct": 166,
+          "candidate_correct": 171,
+          "delta_points": 2.4271844660194173,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -0.613591607967886,
+            4.522613065326633
+          ]
+        }
+      },
+      "by_split": {
+        "exact-split-and-representative": {
+          "tokens": 187,
+          "baseline_errors": 30,
+          "oracle_errors": 29,
+          "fixed": 1,
+          "lost": 0
+        },
+        "unresolved-annotation": {
+          "tokens": 37,
+          "baseline_errors": 7,
+          "oracle_errors": 7,
+          "fixed": 0,
+          "lost": 0
+        },
+        "different-boundaries": {
+          "tokens": 17,
+          "baseline_errors": 8,
+          "oracle_errors": 6,
+          "fixed": 5,
+          "lost": 3
+        },
+        "different-representative": {
+          "tokens": 2,
+          "baseline_errors": 2,
+          "oracle_errors": 0,
+          "fixed": 2,
+          "lost": 0
+        }
+      }
+    },
+    "rashi-maharil": {
+      "total": {
+        "no-split": {
+          "scored_sentences": 112,
+          "tokens": 1223,
+          "fixed": 44,
+          "broken": 200,
+          "baseline_correct": 952,
+          "candidate_correct": 796,
+          "delta_points": -12.755519215044972,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -15.438034570654027,
+            -10.125471356991582
+          ]
+        },
+        "annotated-boundaries": {
+          "scored_sentences": 112,
+          "tokens": 1223,
+          "fixed": 43,
+          "broken": 7,
+          "baseline_correct": 952,
+          "candidate_correct": 988,
+          "delta_points": 2.9435813573180702,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.7377155739863086,
+            4.1995110200266055
+          ]
+        },
+        "annotated-boundaries-and-representatives": {
+          "scored_sentences": 112,
+          "tokens": 1223,
+          "fixed": 54,
+          "broken": 7,
+          "baseline_correct": 952,
+          "candidate_correct": 999,
+          "delta_points": 3.8430089942763694,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            2.5202893653621676,
+            5.197196765280242
+          ]
+        }
+      },
+      "annotated": {
+        "no-split": {
+          "scored_sentences": 112,
+          "tokens": 1057,
+          "fixed": 41,
+          "broken": 114,
+          "baseline_correct": 822,
+          "candidate_correct": 749,
+          "delta_points": -6.906338694418165,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -9.223768938120909,
+            -4.532511319338516
+          ]
+        },
+        "annotated-boundaries": {
+          "scored_sentences": 112,
+          "tokens": 1057,
+          "fixed": 43,
+          "broken": 7,
+          "baseline_correct": 822,
+          "candidate_correct": 858,
+          "delta_points": 3.4058656575212867,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            2.013374604643987,
+            4.84178556473604
+          ]
+        },
+        "annotated-boundaries-and-representatives": {
+          "scored_sentences": 112,
+          "tokens": 1057,
+          "fixed": 54,
+          "broken": 7,
+          "baseline_correct": 822,
+          "candidate_correct": 869,
+          "delta_points": 4.446546830652791,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            2.915356762326273,
+            6.019936179995537
+          ]
+        }
+      },
+      "by_split": {
+        "exact-split-and-representative": {
+          "tokens": 962,
+          "baseline_errors": 161,
+          "oracle_errors": 162,
+          "fixed": 3,
+          "lost": 4
+        },
+        "unresolved-annotation": {
+          "tokens": 166,
+          "baseline_errors": 36,
+          "oracle_errors": 36,
+          "fixed": 0,
+          "lost": 0
+        },
+        "different-boundaries": {
+          "tokens": 81,
+          "baseline_errors": 60,
+          "oracle_errors": 23,
+          "fixed": 40,
+          "lost": 3
+        },
+        "different-representative": {
+          "tokens": 14,
+          "baseline_errors": 14,
+          "oracle_errors": 3,
+          "fixed": 11,
+          "lost": 0
+        }
+      }
+    },
+    "postrab-misc": {
+      "total": {
+        "no-split": {
+          "scored_sentences": 74,
+          "tokens": 1121,
+          "fixed": 36,
+          "broken": 155,
+          "baseline_correct": 834,
+          "candidate_correct": 715,
+          "delta_points": -10.615521855486174,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -13.388042637022444,
+            -7.9765806936728465
+          ]
+        },
+        "annotated-boundaries": {
+          "scored_sentences": 74,
+          "tokens": 1121,
+          "fixed": 36,
+          "broken": 12,
+          "baseline_correct": 834,
+          "candidate_correct": 858,
+          "delta_points": 2.1409455842997325,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            0.7738607050730868,
+            3.6108937163051644
+          ]
+        },
+        "annotated-boundaries-and-representatives": {
+          "scored_sentences": 74,
+          "tokens": 1121,
+          "fixed": 56,
+          "broken": 12,
+          "baseline_correct": 834,
+          "candidate_correct": 878,
+          "delta_points": 3.9250669045495092,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            2.3765952898978875,
+            5.525386155606407
+          ]
+        }
+      },
+      "annotated": {
+        "no-split": {
+          "scored_sentences": 74,
+          "tokens": 1010,
+          "fixed": 31,
+          "broken": 103,
+          "baseline_correct": 753,
+          "candidate_correct": 681,
+          "delta_points": -7.128712871287129,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -9.877815484836105,
+            -4.52955538106689
+          ]
+        },
+        "annotated-boundaries": {
+          "scored_sentences": 74,
+          "tokens": 1010,
+          "fixed": 36,
+          "broken": 10,
+          "baseline_correct": 753,
+          "candidate_correct": 779,
+          "delta_points": 2.5742574257425743,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.1309818580701503,
+            4.134929270946682
+          ]
+        },
+        "annotated-boundaries-and-representatives": {
+          "scored_sentences": 74,
+          "tokens": 1010,
+          "fixed": 56,
+          "broken": 10,
+          "baseline_correct": 753,
+          "candidate_correct": 799,
+          "delta_points": 4.554455445544554,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            2.935362447780363,
+            6.256306760847629
+          ]
+        }
+      },
+      "by_split": {
+        "exact-split-and-representative": {
+          "tokens": 895,
+          "baseline_errors": 187,
+          "oracle_errors": 187,
+          "fixed": 7,
+          "lost": 7
+        },
+        "different-boundaries": {
+          "tokens": 96,
+          "baseline_errors": 51,
+          "oracle_errors": 23,
+          "fixed": 31,
+          "lost": 3
+        },
+        "unresolved-annotation": {
+          "tokens": 111,
+          "baseline_errors": 30,
+          "oracle_errors": 32,
+          "fixed": 0,
+          "lost": 2
+        },
+        "different-representative": {
+          "tokens": 19,
+          "baseline_errors": 19,
+          "oracle_errors": 1,
+          "fixed": 18,
+          "lost": 0
+        }
+      }
+    },
+    "modern-knesset": {
+      "total": {
+        "no-split": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 34,
+          "broken": 241,
+          "baseline_correct": 1693,
+          "candidate_correct": 1486,
+          "delta_points": -11.2012987012987,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -13.116895186597787,
+            -9.283167615776312
+          ]
+        },
+        "annotated-boundaries": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 35,
+          "broken": 5,
+          "baseline_correct": 1693,
+          "candidate_correct": 1723,
+          "delta_points": 1.6233766233766234,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.0329350690668195,
+            2.232167172424525
+          ]
+        },
+        "annotated-boundaries-and-representatives": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 43,
+          "broken": 3,
+          "baseline_correct": 1693,
+          "candidate_correct": 1733,
+          "delta_points": 2.1645021645021645,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.5306047374806309,
+            2.8318796914243007
+          ]
+        }
+      },
+      "annotated": {
+        "no-split": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 34,
+          "broken": 241,
+          "baseline_correct": 1693,
+          "candidate_correct": 1486,
+          "delta_points": -11.2012987012987,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            -13.116895186597787,
+            -9.283167615776312
+          ]
+        },
+        "annotated-boundaries": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 35,
+          "broken": 5,
+          "baseline_correct": 1693,
+          "candidate_correct": 1723,
+          "delta_points": 1.6233766233766234,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.0329350690668195,
+            2.232167172424525
+          ]
+        },
+        "annotated-boundaries-and-representatives": {
+          "scored_sentences": 131,
+          "tokens": 1848,
+          "fixed": 43,
+          "broken": 3,
+          "baseline_correct": 1693,
+          "candidate_correct": 1733,
+          "delta_points": 2.1645021645021645,
+          "seed": 261226,
+          "draws": 10000,
+          "sentence_percentile_95": [
+            1.5306047374806309,
+            2.8318796914243007
+          ]
+        }
+      },
+      "by_split": {
+        "exact-split-and-representative": {
+          "tokens": 1779,
+          "baseline_errors": 114,
+          "oracle_errors": 111,
+          "fixed": 5,
+          "lost": 2
+        },
+        "different-boundaries": {
+          "tokens": 64,
+          "baseline_errors": 36,
+          "oracle_errors": 4,
+          "fixed": 33,
+          "lost": 1
+        },
+        "different-representative": {
+          "tokens": 5,
+          "baseline_errors": 5,
+          "oracle_errors": 0,
+          "fixed": 5,
+          "lost": 0
+        }
+      }
+    }
+  }
+}
