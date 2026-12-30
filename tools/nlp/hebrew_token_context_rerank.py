@@ -14,6 +14,7 @@ from eval_v3 import score
 from hebrew_clitic_prior import prepare
 from hebrew_expanded_source import write_partition
 from hebrew_government_fit import government_partitions, knesset_dev
+from hebrew_government_rerank import save
 from hebrew_historical_source import bare, exclusions, fingerprints
 from hebrew_historical_transfer import original
 from hebrew_mixed_rerank import (
