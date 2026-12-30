@@ -28,3 +28,12 @@ POS of the representative word. Review names, foreign items and the use of
 `X` separately. Use separate documents for development and evaluation, and
 keep a random sample alongside targeted disagreements to measure error rates.
 PADT and PUD remain external comparisons.
+
+## Additional Arabic annotation sources
+
+| Source | Verified availability and use |
+| --- | --- |
+| Al-Ansari's classical and modern evaluation corpus | Version 2.0 provides open case tables with separately licensed third-party source passages for verification. The [CrispEmbed audit](../arabic-morph-rerank/README.md#independent-classical-and-modern-passage-audit) evaluates only aligned reference spans. [Dataset](https://doi.org/10.5281/zenodo.25401656) |
+| NoorGhateh | The public CC BY 4.0 sample verifies 313 annotated written forms from *Sharāʾiʿ al-Islām*. The downloaded CSV has 307 parseable embedded XML records and six malformed XML records. The full 223,690-token collection requires a research request. The public sample can support a small jurisprudence diagnostic under its own three-way stem label inventory. [Data record](https://doi.org/10.5281/zenodo.18138582) · [Data paper](https://doi.org/10.5334/johd.409) |
+| Camel Treebank | The distributor grants internal research and evaluation through its form. It can supply independent historical and modern checks after authorized acquisition. [Distributor terms](https://docs.google.com/forms/d/e/1FAIpQLScNp_1VBfnptYhXDM9jAGP0B8Zo8VDAKOJepqECZAx3KAOtHA/viewform) |
+| SinaLab Qurʾan and SALMA | The resource catalog lists CC BY 4.0. The downloads require institutional information. Qurʾanic labels can help compare annotation conventions on held-out verses. SALMA provides sense and entity annotation, so POS label provenance needs separate verification. [Resource catalog](https://sinalab.github.io/resources/) · [Qurʾan access](https://sinalab.github.io/quran/) · [SALMA access](https://sinalab.github.io/salma/) |

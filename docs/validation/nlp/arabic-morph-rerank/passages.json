@@ -1,0 +1,448 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.25401656",
+  "archive_sha256": "5ebca568c08617afbf00ebdd0c5e5aa1e975db27557eb752bcdfe2cc75288bc4",
+  "fit": "e3f712ab099a63c6179d903bc0e17c1dfa5c7c0a59e9afa50a7698e5388c24e2",
+  "inventory": {
+    "CB-HDTH": {
+      "cases": 1460,
+      "passages": 13,
+      "label_eligible": 1346,
+      "aligned_reference": 1316
+    },
+    "CB-HST": {
+      "cases": 1558,
+      "passages": 5,
+      "label_eligible": 1488,
+      "aligned_reference": 1469
+    },
+    "CB-JRIS": {
+      "cases": 1305,
+      "passages": 5,
+      "label_eligible": 1230,
+      "aligned_reference": 1203
+    },
+    "CB-LTRT": {
+      "cases": 1500,
+      "passages": 9,
+      "label_eligible": 1414,
+      "aligned_reference": 1377
+    },
+    "CB-SCI": {
+      "cases": 1385,
+      "passages": 5,
+      "label_eligible": 1341,
+      "aligned_reference": 1329
+    },
+    "M-CUL": {
+      "cases": 1658,
+      "passages": 8,
+      "label_eligible": 1572,
+      "aligned_reference": 1529
+    },
+    "M-ECO": {
+      "cases": 1424,
+      "passages": 4,
+      "label_eligible": 1396,
+      "aligned_reference": 1363
+    },
+    "M-HLTH": {
+      "cases": 1259,
+      "passages": 6,
+      "label_eligible": 1244,
+      "aligned_reference": 1214
+    },
+    "M-LAW": {
+      "cases": 1371,
+      "passages": 4,
+      "label_eligible": 1351,
+      "aligned_reference": 1312
+    },
+    "M-TECH": {
+      "cases": 1547,
+      "passages": 4,
+      "label_eligible": 1523,
+      "aligned_reference": 1477
+    }
+  },
+  "overlap": {
+    "excluded": 6,
+    "sentence": 0,
+    "phrase": 6
+  },
+  "all": {
+    "by_text": {
+      "CB-HDTH": {
+        "passages": 13,
+        "aligned_reference": 1316,
+        "component_matched": 1232,
+        "component_correct": 932,
+        "matched": 777,
+        "matched_nonpunct": 608,
+        "released": 519,
+        "released_nonpunct": 351,
+        "confidence": 519,
+        "confidence_nonpunct": 351,
+        "morphology": 519,
+        "morphology_nonpunct": 351
+      },
+      "CB-HST": {
+        "passages": 5,
+        "aligned_reference": 1469,
+        "component_matched": 1380,
+        "component_correct": 1098,
+        "matched": 850,
+        "matched_nonpunct": 657,
+        "released": 618,
+        "released_nonpunct": 425,
+        "confidence": 618,
+        "confidence_nonpunct": 425,
+        "morphology": 618,
+        "morphology_nonpunct": 425
+      },
+      "CB-JRIS": {
+        "passages": 5,
+        "aligned_reference": 1203,
+        "component_matched": 1107,
+        "component_correct": 884,
+        "matched": 663,
+        "matched_nonpunct": 572,
+        "released": 487,
+        "released_nonpunct": 401,
+        "confidence": 487,
+        "confidence_nonpunct": 401,
+        "morphology": 487,
+        "morphology_nonpunct": 401
+      },
+      "CB-LTRT": {
+        "passages": 9,
+        "aligned_reference": 1377,
+        "component_matched": 1279,
+        "component_correct": 1024,
+        "matched": 831,
+        "matched_nonpunct": 608,
+        "released": 627,
+        "released_nonpunct": 404,
+        "confidence": 627,
+        "confidence_nonpunct": 404,
+        "morphology": 627,
+        "morphology_nonpunct": 404
+      },
+      "CB-SCI": {
+        "passages": 5,
+        "aligned_reference": 1329,
+        "component_matched": 1268,
+        "component_correct": 1050,
+        "matched": 793,
+        "released": 615,
+        "confidence": 615,
+        "morphology": 614,
+        "matched_nonpunct": 673,
+        "released_nonpunct": 517,
+        "confidence_nonpunct": 517,
+        "morphology_nonpunct": 516
+      },
+      "M-CUL": {
+        "passages": 8,
+        "aligned_reference": 1529,
+        "component_matched": 1421,
+        "component_correct": 1184,
+        "matched": 921,
+        "matched_nonpunct": 712,
+        "released": 739,
+        "released_nonpunct": 533,
+        "confidence": 739,
+        "confidence_nonpunct": 533,
+        "morphology": 739,
+        "morphology_nonpunct": 533
+      },
+      "M-ECO": {
+        "passages": 4,
+        "aligned_reference": 1363,
+        "component_matched": 1292,
+        "component_correct": 1099,
+        "matched": 865,
+        "matched_nonpunct": 725,
+        "released": 714,
+        "released_nonpunct": 578,
+        "confidence": 713,
+        "confidence_nonpunct": 577,
+        "morphology": 713,
+        "morphology_nonpunct": 577
+      },
+      "M-HLTH": {
+        "passages": 6,
+        "aligned_reference": 1214,
+        "component_matched": 1129,
+        "component_correct": 979,
+        "matched": 868,
+        "matched_nonpunct": 766,
+        "released": 738,
+        "released_nonpunct": 636,
+        "confidence": 738,
+        "confidence_nonpunct": 636,
+        "morphology": 739,
+        "morphology_nonpunct": 637
+      },
+      "M-LAW": {
+        "passages": 4,
+        "aligned_reference": 1312,
+        "component_matched": 1240,
+        "component_correct": 1051,
+        "matched": 861,
+        "matched_nonpunct": 747,
+        "released": 707,
+        "released_nonpunct": 593,
+        "confidence": 707,
+        "confidence_nonpunct": 593,
+        "morphology": 707,
+        "morphology_nonpunct": 593
+      },
+      "M-TECH": {
+        "passages": 4,
+        "aligned_reference": 1477,
+        "component_matched": 1389,
+        "component_correct": 1147,
+        "matched": 1113,
+        "matched_nonpunct": 904,
+        "released": 899,
+        "released_nonpunct": 706,
+        "confidence": 899,
+        "confidence_nonpunct": 706,
+        "morphology": 899,
+        "morphology_nonpunct": 706
+      }
+    },
+    "totals": {
+      "all": {
+        "passages": 63,
+        "aligned_reference": 13589,
+        "component_matched": 12737,
+        "component_correct": 10448,
+        "matched": 8542,
+        "matched_nonpunct": 6972,
+        "released": 6663,
+        "released_nonpunct": 5144,
+        "confidence": 6662,
+        "confidence_nonpunct": 5143,
+        "morphology": 6662,
+        "morphology_nonpunct": 5143
+      },
+      "classical": {
+        "passages": 37,
+        "aligned_reference": 6694,
+        "component_matched": 6266,
+        "component_correct": 4988,
+        "matched": 3914,
+        "matched_nonpunct": 3118,
+        "released": 2866,
+        "released_nonpunct": 2098,
+        "confidence": 2866,
+        "confidence_nonpunct": 2098,
+        "morphology": 2865,
+        "morphology_nonpunct": 2097
+      },
+      "modern": {
+        "passages": 26,
+        "aligned_reference": 6895,
+        "component_matched": 6471,
+        "component_correct": 5460,
+        "matched": 4628,
+        "matched_nonpunct": 3854,
+        "released": 3797,
+        "released_nonpunct": 3046,
+        "confidence": 3796,
+        "confidence_nonpunct": 3045,
+        "morphology": 3797,
+        "morphology_nonpunct": 3046
+      }
+    }
+  },
+  "screened": {
+    "by_text": {
+      "CB-HDTH": {
+        "passages": 13,
+        "aligned_reference": 1316,
+        "component_matched": 1232,
+        "component_correct": 932,
+        "matched": 777,
+        "matched_nonpunct": 608,
+        "released": 519,
+        "released_nonpunct": 351,
+        "confidence": 519,
+        "confidence_nonpunct": 351,
+        "morphology": 519,
+        "morphology_nonpunct": 351
+      },
+      "CB-HST": {
+        "passages": 4,
+        "aligned_reference": 1320,
+        "component_matched": 1235,
+        "component_correct": 985,
+        "matched": 758,
+        "matched_nonpunct": 582,
+        "released": 555,
+        "released_nonpunct": 379,
+        "confidence": 555,
+        "confidence_nonpunct": 379,
+        "morphology": 555,
+        "morphology_nonpunct": 379
+      },
+      "CB-JRIS": {
+        "passages": 4,
+        "aligned_reference": 1037,
+        "component_matched": 950,
+        "component_correct": 767,
+        "matched": 573,
+        "matched_nonpunct": 484,
+        "released": 427,
+        "released_nonpunct": 343,
+        "confidence": 427,
+        "confidence_nonpunct": 343,
+        "morphology": 427,
+        "morphology_nonpunct": 343
+      },
+      "CB-LTRT": {
+        "passages": 7,
+        "aligned_reference": 783,
+        "component_matched": 729,
+        "component_correct": 587,
+        "matched": 479,
+        "matched_nonpunct": 366,
+        "released": 362,
+        "released_nonpunct": 249,
+        "confidence": 362,
+        "confidence_nonpunct": 249,
+        "morphology": 362,
+        "morphology_nonpunct": 249
+      },
+      "CB-SCI": {
+        "passages": 5,
+        "aligned_reference": 1329,
+        "component_matched": 1268,
+        "component_correct": 1050,
+        "matched": 793,
+        "released": 615,
+        "confidence": 615,
+        "morphology": 614,
+        "matched_nonpunct": 673,
+        "released_nonpunct": 517,
+        "confidence_nonpunct": 517,
+        "morphology_nonpunct": 516
+      },
+      "M-CUL": {
+        "passages": 8,
+        "aligned_reference": 1529,
+        "component_matched": 1421,
+        "component_correct": 1184,
+        "matched": 921,
+        "matched_nonpunct": 712,
+        "released": 739,
+        "released_nonpunct": 533,
+        "confidence": 739,
+        "confidence_nonpunct": 533,
+        "morphology": 739,
+        "morphology_nonpunct": 533
+      },
+      "M-ECO": {
+        "passages": 3,
+        "aligned_reference": 736,
+        "component_matched": 693,
+        "component_correct": 608,
+        "matched": 459,
+        "matched_nonpunct": 373,
+        "released": 391,
+        "released_nonpunct": 309,
+        "confidence": 390,
+        "confidence_nonpunct": 308,
+        "morphology": 390,
+        "morphology_nonpunct": 308
+      },
+      "M-HLTH": {
+        "passages": 5,
+        "aligned_reference": 956,
+        "component_matched": 879,
+        "component_correct": 758,
+        "matched": 652,
+        "matched_nonpunct": 576,
+        "released": 548,
+        "released_nonpunct": 472,
+        "confidence": 548,
+        "confidence_nonpunct": 472,
+        "morphology": 549,
+        "morphology_nonpunct": 473
+      },
+      "M-LAW": {
+        "passages": 4,
+        "aligned_reference": 1312,
+        "component_matched": 1240,
+        "component_correct": 1051,
+        "matched": 861,
+        "matched_nonpunct": 747,
+        "released": 707,
+        "released_nonpunct": 593,
+        "confidence": 707,
+        "confidence_nonpunct": 593,
+        "morphology": 707,
+        "morphology_nonpunct": 593
+      },
+      "M-TECH": {
+        "passages": 4,
+        "aligned_reference": 1477,
+        "component_matched": 1389,
+        "component_correct": 1147,
+        "matched": 1113,
+        "matched_nonpunct": 904,
+        "released": 899,
+        "released_nonpunct": 706,
+        "confidence": 899,
+        "confidence_nonpunct": 706,
+        "morphology": 899,
+        "morphology_nonpunct": 706
+      }
+    },
+    "totals": {
+      "all": {
+        "passages": 57,
+        "aligned_reference": 11795,
+        "component_matched": 11036,
+        "component_correct": 9069,
+        "matched": 7386,
+        "matched_nonpunct": 6025,
+        "released": 5762,
+        "released_nonpunct": 4452,
+        "confidence": 5761,
+        "confidence_nonpunct": 4451,
+        "morphology": 5761,
+        "morphology_nonpunct": 4451
+      },
+      "classical": {
+        "passages": 33,
+        "aligned_reference": 5785,
+        "component_matched": 5414,
+        "component_correct": 4321,
+        "matched": 3380,
+        "matched_nonpunct": 2713,
+        "released": 2478,
+        "released_nonpunct": 1839,
+        "confidence": 2478,
+        "confidence_nonpunct": 1839,
+        "morphology": 2477,
+        "morphology_nonpunct": 1838
+      },
+      "modern": {
+        "passages": 24,
+        "aligned_reference": 6010,
+        "component_matched": 5622,
+        "component_correct": 4748,
+        "matched": 4006,
+        "matched_nonpunct": 3312,
+        "released": 3284,
+        "released_nonpunct": 2613,
+        "confidence": 3283,
+        "confidence_nonpunct": 2612,
+        "morphology": 3284,
+        "morphology_nonpunct": 2613
+      }
+    }
+  }
+}

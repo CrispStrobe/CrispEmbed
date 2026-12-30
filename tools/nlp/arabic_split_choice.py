@@ -136,7 +136,7 @@ def margin(scores):
 def fit(panel):
     base = panel.tags["released"]
     x, y = [], []
-    for name in CHECKPOINTS:
+    for name in panel.features:
         alt = panel.tags[name]
         eligible = (base != alt) & ((base == panel.gold) | (alt == panel.gold))
         x.extend(panel.features[name][eligible])
