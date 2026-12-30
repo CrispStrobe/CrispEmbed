@@ -1,3 +1,11 @@
+## Arabic clitic splitter selection
+
+The chooser scores 22,343 of 23,537 tags on PADT (94.93%), repairing 87
+errors and introducing 54. Raw span and POS F1 reaches 94.90%. On PUD
+it adds 13 correct tags and reaches 79.25%. Both Q8 splitter variants
+preserve all 79 precision panel decisions.
+[Benchmark](docs/validation/nlp/arabic-split-choice/README.md)
+
 ## Hebrew POS on the 16-article Wiki audit
 
 The independent ranker scores 84.17% on 58,198 labels and the

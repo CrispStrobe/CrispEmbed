@@ -45,6 +45,7 @@
 - [x] [Compare focused noun, adjective and verb corrections](validation/nlp/hebrew-government/README.md#focused-token-context) with an evaluation-only IAHLT Wiki panel.
 - [x] [Compare Hebrew proper-name evidence](validation/nlp/hebrew-government/README.md#proper-name-evidence) on separate IAHLT Wiki articles and the existing transfer panels.
 - [x] [Compare Hebrew POS with auxiliary entity types](validation/nlp/hebrew-government/README.md#entity-supervised-pos) and evaluate the current ranker on 16 separate Wiki articles.
+- [x] [Compare an Arabic splitter chooser](validation/nlp/arabic-split-choice/README.md) with two individual splitters and the released Q8. Verify raw spans and precision, and identify additional [CrispFolio sources](validation/nlp/arabic-split-choice/crispfolio-sources.md) for a wider training sample.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

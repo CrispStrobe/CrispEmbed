@@ -1,0 +1,38 @@
+{
+  "fit": "75debbbccb83e80cff91f002a8589d55e1277df91aaaa24f01c4c4b6a67282a0",
+  "original_f32": "55f2eec34f170796f43c918ab472af851c760a01de3517bdcf50a5fb714c1424",
+  "metrics": {
+    "released": {
+      "tokens": 28012,
+      "changed": 36,
+      "disputed": 1169,
+      "changed_disputed": 15,
+      "q8_correct": 24924,
+      "f32_correct": 24928
+    },
+    "ordinary": {
+      "tokens": 28012,
+      "changed": 42,
+      "disputed": 1169,
+      "changed_disputed": 21,
+      "q8_correct": 24919,
+      "f32_correct": 24929
+    },
+    "affix": {
+      "tokens": 28012,
+      "changed": 34,
+      "disputed": 1169,
+      "changed_disputed": 13,
+      "q8_correct": 24910,
+      "f32_correct": 24917
+    },
+    "chooser": {
+      "tokens": 28012,
+      "changed": 38,
+      "disputed": 1169,
+      "changed_disputed": 17,
+      "q8_correct": 25071,
+      "f32_correct": 25079
+    }
+  }
+}
