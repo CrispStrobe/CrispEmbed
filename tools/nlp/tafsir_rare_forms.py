@@ -124,7 +124,7 @@ def auxiliary_batches(pools, strata, weights, rng, vocab, device):
         yield (words.masked_fill(y >= len(SPECIAL), unknown_id), chars, lengths), y
 
 
-def train(arm, model, vocab, replay, priors, source, anchor, aux, schedule, dev, classes, meta):
+def train(arm, model, vocab, replay, priors, source, anchor, aux, schedule, dev, classes, meta, *, output=OUT):
     student = copy.deepcopy(model)
     for module in student.modules():
         if isinstance(module, torch.nn.LSTM):
@@ -164,7 +164,7 @@ def train(arm, model, vocab, replay, priors, source, anchor, aux, schedule, dev,
             print(meta["seed"], arm, step, {
                 mode: sum(c["correct"] for c in values.values()) for mode, values in progress.items()
             }, flush=True)
-    folder = OUT / str(meta["seed"]) / arm
+    folder = output / str(meta["seed"]) / arm
     folder.mkdir(parents=True)
     saved = folder / "final.pt"
     torch.save(dict(lang="ar", vocab=vocab, source=meta["alignment"],
@@ -276,10 +276,15 @@ def score(aligned, expected_seal, archive):
         paths[name] = model
         if value["arm"] == "rare":
             quantization[name] = q8_audit(folder, panels)
+    report = dict(seal=expected_seal, quran={}, unseen={}, modern={}, raw={}, quantization=quantization)
+    benchmark(aligned, train_rows, report, paths, refs, old_scores, "retention", archive)
+    Path("ar.tafsir-rare-forms-scores.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+def benchmark(aligned, train_rows, report, paths, refs, previous, previous_arm, archive):
     held = load_verses(aligned, test=True)
     labels = [tags for _, _, tags in held]
     unseen_labels = [tags for _, _, tags in unseen(held, frequencies(train_rows))]
-    report = dict(seal=expected_seal, quran={}, unseen={}, modern={}, raw={}, quantization=quantization)
     for mode, transform in (("pointed", lambda w: w), ("without-vowels", plain)):
         rows = [(s, [transform(w) for w in forms]) for s, forms, _ in held]
         guesses = evaluate(paths, rows, labels)
@@ -290,7 +295,7 @@ def score(aligned, expected_seal, archive):
         for panel in ("quran", "unseen"):
             results = report[panel][mode]["extended"]
             for seed in SEEDS:
-                old = old_scores[panel][mode]["extended"][f"{seed}-retention"]
+                old = previous[panel][mode]["extended"][f"{seed}-{previous_arm}"]
                 actual = results[f"{seed}-prior"]
                 check((actual["candidate_correct"], actual["tokens"]) == (old["candidate_correct"], old["tokens"]),
                       "prior Quran benchmark moved")
@@ -298,7 +303,6 @@ def score(aligned, expected_seal, archive):
     evaluate_treebanks(report, paths, refs)
     if archive:
         report["passages"] = evaluate_passages(archive, paths, train_rows)
-    Path("ar.tafsir-rare-forms-scores.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 def main():
