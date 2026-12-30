@@ -1,3 +1,11 @@
+## Arabic morphology-aware POS reranking
+
+The morphology reranker loses two correct tags on PADT and gains three
+on PUD. A separate audit adds 63 independently annotated modern and
+classical Arabic passages, including hadith and jurisprudence. Native
+literal components reach 82.18% POS on matched spans after overlap
+screening. [Protocol and evidence](docs/validation/nlp/arabic-morph-rerank/README.md)
+
 ## Arabic POS across three clitic splitters
 
 A chooser trained on two permissive Hindawi development works reaches

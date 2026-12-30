@@ -1,3 +1,11 @@
+## Arabic POS on modern and classical passages
+
+Across 57 overlap-screened passages, the released Arabic Q8 matches
+7,386 annotated written spans and 11,036 annotated component spans.
+Conditional POS accuracy is 78.01% and 82.18% respectively. Morphology
+reranking stays within three correct tags of the release on PADT and PUD.
+[Benchmark](docs/validation/nlp/arabic-morph-rerank/README.md)
+
 ## Arabic clitic splitter selection
 
 The chooser scores 22,343 of 23,537 tags on PADT (94.93%), repairing 87
