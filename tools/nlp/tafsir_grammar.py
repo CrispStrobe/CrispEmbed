@@ -343,9 +343,12 @@ def fit(aligned, resume=False):
     print("sealed", digest(SEALED), flush=True)
 
 
-def category_results(rows, labels, guesses):
-    scopes = {"legacy": COARSE, "extended": tuple(GROUPS),
-              **{name: (name,) for name in GROUPS}}
+def category_results(rows, labels, guesses, references=None, *, scopes=None):
+    if scopes is None:
+        scopes = {"legacy": COARSE, "extended": tuple(GROUPS),
+                  **{name: (name,) for name in GROUPS}}
+    if references is None:
+        references = {f"{seed}-grammar": {"vs_control": f"{seed}-control"} for seed in SEEDS}
     result = {}
     for scope, categories in scopes.items():
         gold = [["correct" if label in categories else None for label in line] for line in labels]
@@ -359,11 +362,11 @@ def category_results(rows, labels, guesses):
             name: paired_by_surah(rows, gold, projection["published"], pred, set(range(len(rows))))
             for name, pred in projection.items()
         }
-        for seed in SEEDS:
-            candidate, control = f"{seed}-grammar", f"{seed}-control"
-            paired[candidate]["vs_control"] = paired_by_surah(
-                rows, gold, projection[control], projection[candidate], set(range(len(rows)))
-            )
+        for candidate, baselines in references.items():
+            for label, baseline in baselines.items():
+                paired[candidate][label] = paired_by_surah(
+                    rows, gold, projection[baseline], projection[candidate], set(range(len(rows)))
+                )
         result[scope] = paired
     return result
 
