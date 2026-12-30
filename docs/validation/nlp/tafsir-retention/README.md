@@ -16,6 +16,8 @@ On the six-group panel, the paired 95% surah intervals over the matched continua
 
 Among the 2,334 test words without a labelled normalized spelling in the Tafsir training fold, the retention arm gains 31 and 39 pointed decisions over the matched continuations. It gains 24 and seven over the previous grammar fits. With vowels removed, it loses 11 and 31 decisions against those previous fits.
 
+Targeted replay in the follow-up raises agreement on those unpointed words to 89.93% and 89.97%. [Rare unpointed replay](../tafsir-rare-forms/README.md)
+
 Both continuations recover most of the prior grammar fits' PUD losses on supplied tokens. The retention arm adds three and one PUD decisions over the matched continuation. The general Arabic release scores 94.79% on PADT and 79.19% on PUD. On the screened Al-Ansari passages, the retention fits score 73.64% and 73.85% across 3,380 classical spans and 81.90% and 82.08% across 4,006 modern spans. The published contextual model scores 74.47% and 82.38%. The two new checkpoints remain experimental after those transfer losses and the shortfall against 95% on the Qurʾanic panel.
 
 ## Tensor precision

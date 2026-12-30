@@ -132,6 +132,10 @@ On 10,264 targets in 22 reserved surahs, expanded supervision reaches 89.78% and
 
 Teacher supervision across both spelling views raises pointed agreement to 91.59% and 91.95% on 10,264 targets. The fits repair a net 186 and 242 previous grammar decisions. Relative to the new equal-update continuations, the gains are 56 and 101 decisions. [Benchmarks and tensor precision](docs/validation/nlp/tafsir-retention/README.md)
 
+## Rare unpointed Qurʾanic POS targets
+
+Targeted replay reaches 92.76% and 93.01% agreement after vowel marks are removed, gaining 42 and 60 decisions over uniform replay. Among 2,334 words with unlabelled normalized spellings in the training fold, the gains are 33 and 25 decisions. [Native benchmarks and annotation candidates](docs/validation/nlp/tafsir-rare-forms/README.md)
+
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
 On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.

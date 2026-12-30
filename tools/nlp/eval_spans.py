@@ -213,15 +213,14 @@ def parse_spans(line, text):
     return spans
 
 
-def evaluate(binary, model, language, sentences):
-    pretokenized = invoke(
-        binary, model, language, [" ".join(s.forms) for s in sentences]
-    )
+def evaluate(binary, model, language, sentences, *, tag_rows=None):
+    if tag_rows is None:
+        pretokenized = invoke(binary, model, language, [" ".join(s.forms) for s in sentences])
+        tag_rows = [[token.partition("/")[0] for token in line.split()] for line in pretokenized]
     aligned = [s for s in sentences if s.spans is not None]
     native = invoke(binary, model, language, [s.text for s in aligned], raw=True)
     by_work = defaultdict(Counter)
-    for line, item in zip(pretokenized, sentences, strict=True):
-        guesses = [token.partition("/")[0] for token in line.split()]
+    for guesses, item in zip(tag_rows, sentences, strict=True):
         if len(guesses) != len(item.forms) or not all(guesses):
             raise ValueError(f"{model}: incorrect native token count or missing POS")
         counts = by_work[item.work]
