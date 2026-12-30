@@ -1,0 +1,3967 @@
+{
+  "audit": {
+    "projections": {
+      "he.government.jsonl": "c76c7b5f94a08f0233bd62935e6d7133ae74de424b9aab271290033cbd2f55f9",
+      "he.government-fresh.jsonl": "486c3a3196d6e7efc6e32a5f48315bcc762342f68b283a8f30827d85c32fbc89",
+      "he.government-reranker.jsonl": "c50d49e2e1d3f26fe428f6cee549d797de15eebd4442ae33428c14f0d392a4f8",
+      "he.government-context.jsonl": "a25a2faf1ef33c624506e02df6cf0d33e687f1ff2011db3481f0b9ef2b8233bf",
+      "he.government-research.jsonl": "84560340747d833e8e34266098e47d34a3ecfef73f16278a945a1ebb6dc06156",
+      "he.government-parliament.jsonl": "c08adab08f5aaca776823a2d6f258a5ae3a8ed73dc8446ea4c739c2088c1cf8b"
+    },
+    "sources": [
+      "כנסת"
+    ],
+    "candidate_documents": 100,
+    "candidate_sentences": 136,
+    "documents": 91,
+    "sentences": 124,
+    "tags": 6163,
+    "sha256": "da6d431273bd53d2fd8ca1fc43392340c98f26d48cc96e165faad562727859a5",
+    "full_iahlt_knesset_training_split": true
+  },
+  "models": {
+    "published": "9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a",
+    "context": "9f8ce60139ae48ec64b063b62da49b2fa1339fecc4f4851fa6e5d8ce8171da2c"
+  },
+  "linear_receipt": "d971340166e42fce798828bf34b0b75dfd663e68a828f1058681c9e178db3c73",
+  "selection": {
+    "linear": {
+      "government": 7105,
+      "modern": 3854,
+      "historical": 207
+    },
+    "published": {
+      "government": 6285,
+      "modern": 3852,
+      "historical": 196
+    },
+    "minimum_correct": {
+      "modern": 3854,
+      "historical": 207
+    },
+    "trials": [
+      {
+        "epoch": 1,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7226,
+          "modern": 3854,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 1,
+        "threshold": 0.5,
+        "eligible": true,
+        "correct": {
+          "government": 7276,
+          "modern": 3861,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 1,
+        "threshold": 0.25,
+        "eligible": true,
+        "correct": {
+          "government": 7308,
+          "modern": 3858,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 1,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7342,
+          "modern": 3857,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 1,
+        "threshold": 0.0,
+        "eligible": false,
+        "correct": {
+          "government": 7355,
+          "modern": 3848,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 2,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7258,
+          "modern": 3862,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 2,
+        "threshold": 0.5,
+        "eligible": true,
+        "correct": {
+          "government": 7303,
+          "modern": 3862,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 2,
+        "threshold": 0.25,
+        "eligible": true,
+        "correct": {
+          "government": 7330,
+          "modern": 3857,
+          "historical": 210
+        }
+      },
+      {
+        "epoch": 2,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7344,
+          "modern": 3858,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 2,
+        "threshold": 0.0,
+        "eligible": true,
+        "correct": {
+          "government": 7344,
+          "modern": 3861,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 3,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7300,
+          "modern": 3862,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 3,
+        "threshold": 0.5,
+        "eligible": true,
+        "correct": {
+          "government": 7329,
+          "modern": 3868,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 3,
+        "threshold": 0.25,
+        "eligible": true,
+        "correct": {
+          "government": 7337,
+          "modern": 3871,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 3,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7353,
+          "modern": 3869,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 3,
+        "threshold": 0.0,
+        "eligible": true,
+        "correct": {
+          "government": 7353,
+          "modern": 3866,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 4,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7320,
+          "modern": 3864,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 4,
+        "threshold": 0.5,
+        "eligible": true,
+        "correct": {
+          "government": 7342,
+          "modern": 3860,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 4,
+        "threshold": 0.25,
+        "eligible": false,
+        "correct": {
+          "government": 7370,
+          "modern": 3861,
+          "historical": 206
+        }
+      },
+      {
+        "epoch": 4,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7375,
+          "modern": 3857,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 4,
+        "threshold": 0.0,
+        "eligible": false,
+        "correct": {
+          "government": 7376,
+          "modern": 3855,
+          "historical": 206
+        }
+      },
+      {
+        "epoch": 5,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7328,
+          "modern": 3866,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 5,
+        "threshold": 0.5,
+        "eligible": true,
+        "correct": {
+          "government": 7358,
+          "modern": 3863,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 5,
+        "threshold": 0.25,
+        "eligible": true,
+        "correct": {
+          "government": 7378,
+          "modern": 3868,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 5,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7380,
+          "modern": 3854,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 5,
+        "threshold": 0.0,
+        "eligible": true,
+        "correct": {
+          "government": 7385,
+          "modern": 3854,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 6,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7325,
+          "modern": 3868,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 6,
+        "threshold": 0.5,
+        "eligible": true,
+        "correct": {
+          "government": 7349,
+          "modern": 3865,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 6,
+        "threshold": 0.25,
+        "eligible": true,
+        "correct": {
+          "government": 7349,
+          "modern": 3865,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 6,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7365,
+          "modern": 3855,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 6,
+        "threshold": 0.0,
+        "eligible": false,
+        "correct": {
+          "government": 7364,
+          "modern": 3845,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 7,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7326,
+          "modern": 3863,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 7,
+        "threshold": 0.5,
+        "eligible": true,
+        "correct": {
+          "government": 7355,
+          "modern": 3862,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 7,
+        "threshold": 0.25,
+        "eligible": true,
+        "correct": {
+          "government": 7369,
+          "modern": 3867,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 7,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7366,
+          "modern": 3861,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 7,
+        "threshold": 0.0,
+        "eligible": true,
+        "correct": {
+          "government": 7374,
+          "modern": 3857,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 8,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7344,
+          "modern": 3863,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 8,
+        "threshold": 0.5,
+        "eligible": false,
+        "correct": {
+          "government": 7368,
+          "modern": 3863,
+          "historical": 206
+        }
+      },
+      {
+        "epoch": 8,
+        "threshold": 0.25,
+        "eligible": false,
+        "correct": {
+          "government": 7372,
+          "modern": 3864,
+          "historical": 206
+        }
+      },
+      {
+        "epoch": 8,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7377,
+          "modern": 3856,
+          "historical": 209
+        }
+      },
+      {
+        "epoch": 8,
+        "threshold": 0.0,
+        "eligible": true,
+        "correct": {
+          "government": 7377,
+          "modern": 3854,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 9,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7344,
+          "modern": 3863,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 9,
+        "threshold": 0.5,
+        "eligible": false,
+        "correct": {
+          "government": 7368,
+          "modern": 3868,
+          "historical": 205
+        }
+      },
+      {
+        "epoch": 9,
+        "threshold": 0.25,
+        "eligible": true,
+        "correct": {
+          "government": 7374,
+          "modern": 3871,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 9,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7371,
+          "modern": 3864,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 9,
+        "threshold": 0.0,
+        "eligible": true,
+        "correct": {
+          "government": 7375,
+          "modern": 3859,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 10,
+        "threshold": 1.0,
+        "eligible": true,
+        "correct": {
+          "government": 7328,
+          "modern": 3865,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 10,
+        "threshold": 0.5,
+        "eligible": false,
+        "correct": {
+          "government": 7359,
+          "modern": 3865,
+          "historical": 206
+        }
+      },
+      {
+        "epoch": 10,
+        "threshold": 0.25,
+        "eligible": true,
+        "correct": {
+          "government": 7375,
+          "modern": 3865,
+          "historical": 207
+        }
+      },
+      {
+        "epoch": 10,
+        "threshold": 0.1,
+        "eligible": true,
+        "correct": {
+          "government": 7365,
+          "modern": 3856,
+          "historical": 208
+        }
+      },
+      {
+        "epoch": 10,
+        "threshold": 0.0,
+        "eligible": false,
+        "correct": {
+          "government": 7362,
+          "modern": 3853,
+          "historical": 207
+        }
+      }
+    ],
+    "selected": {
+      "epoch": 5,
+      "threshold": 0.0,
+      "eligible": true,
+      "correct": {
+        "government": 7385,
+        "modern": 3854,
+        "historical": 207
+      }
+    }
+  },
+  "weights": "4debfbc7d1208e795e03c49646f004a104c78a841509bdd5c42a36c41d03ed5f",
+  "training": {
+    "eligible": {
+      "government": 39226,
+      "modern": 16493,
+      "historical": 1501
+    },
+    "seeds": [
+      291229,
+      301230
+    ],
+    "epochs": 10,
+    "width": 48,
+    "batch_size": 512,
+    "learning_rate": 0.003,
+    "dropout": 0.1,
+    "weight_decay": 0.01,
+    "torch": "2.14.1+cpu"
+  },
+  "panels": {
+    "parliament-websites": {
+      "published": {
+        "pos_accuracy": 0.7968521823787117,
+        "pos_correct": 4911,
+        "pos_tokens": 6163,
+        "per_tag": {
+          "ADJ": {
+            "total": 513,
+            "correct": 366,
+            "accuracy": 0.7134502923976608,
+            "errors": {
+              "VERB": 61,
+              "NOUN": 52,
+              "AUX": 22,
+              "PROPN": 5,
+              "ADV": 4,
+              "ADP": 2,
+              "SCONJ": 1
+            }
+          },
+          "ADP": {
+            "total": 530,
+            "correct": 501,
+            "accuracy": 0.9452830188679245,
+            "errors": {
+              "NOUN": 8,
+              "ADJ": 7,
+              "SCONJ": 6,
+              "VERB": 4,
+              "ADV": 3,
+              "PROPN": 1
+            }
+          },
+          "ADV": {
+            "total": 461,
+            "correct": 294,
+            "accuracy": 0.6377440347071583,
+            "errors": {
+              "NOUN": 46,
+              "CCONJ": 37,
+              "VERB": 26,
+              "SCONJ": 26,
+              "DET": 13,
+              "ADJ": 9,
+              "PRON": 4,
+              "PROPN": 2,
+              "NUM": 2,
+              "ADP": 2
+            }
+          },
+          "AUX": {
+            "total": 39,
+            "correct": 31,
+            "accuracy": 0.7948717948717948,
+            "errors": {
+              "SCONJ": 4,
+              "VERB": 3,
+              "NUM": 1
+            }
+          },
+          "CCONJ": {
+            "total": 71,
+            "correct": 68,
+            "accuracy": 0.9577464788732394,
+            "errors": {
+              "ADV": 3
+            }
+          },
+          "DET": {
+            "total": 110,
+            "correct": 62,
+            "accuracy": 0.5636363636363636,
+            "errors": {
+              "ADV": 19,
+              "PRON": 14,
+              "NOUN": 11,
+              "ADP": 2,
+              "NUM": 1,
+              "ADJ": 1
+            }
+          },
+          "INTJ": {
+            "total": 7,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 7
+            }
+          },
+          "NOUN": {
+            "total": 2388,
+            "correct": 1924,
+            "accuracy": 0.8056951423785594,
+            "errors": {
+              "VERB": 137,
+              "PROPN": 133,
+              "ADJ": 70,
+              "SCONJ": 46,
+              "ADP": 31,
+              "ADV": 21,
+              "CCONJ": 14,
+              "PRON": 5,
+              "DET": 4,
+              "NUM": 2,
+              "AUX": 1
+            }
+          },
+          "NUM": {
+            "total": 100,
+            "correct": 84,
+            "accuracy": 0.84,
+            "errors": {
+              "ADP": 4,
+              "NOUN": 4,
+              "VERB": 3,
+              "PROPN": 2,
+              "CCONJ": 1,
+              "PRON": 1,
+              "SCONJ": 1
+            }
+          },
+          "PART": {
+            "total": 130,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 129,
+              "NOUN": 1
+            }
+          },
+          "PRON": {
+            "total": 396,
+            "correct": 379,
+            "accuracy": 0.9570707070707071,
+            "errors": {
+              "NOUN": 8,
+              "ADV": 5,
+              "ADP": 3,
+              "PROPN": 1
+            }
+          },
+          "PROPN": {
+            "total": 161,
+            "correct": 90,
+            "accuracy": 0.5590062111801242,
+            "errors": {
+              "NOUN": 31,
+              "VERB": 19,
+              "ADJ": 8,
+              "ADV": 8,
+              "ADP": 2,
+              "CCONJ": 1,
+              "AUX": 1,
+              "SCONJ": 1
+            }
+          },
+          "PUNCT": {
+            "total": 94,
+            "correct": 94,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 62,
+            "correct": 58,
+            "accuracy": 0.9354838709677419,
+            "errors": {
+              "ADP": 3,
+              "NOUN": 1
+            }
+          },
+          "VERB": {
+            "total": 1100,
+            "correct": 960,
+            "accuracy": 0.8727272727272727,
+            "errors": {
+              "NOUN": 44,
+              "AUX": 32,
+              "ADJ": 26,
+              "SCONJ": 18,
+              "PROPN": 9,
+              "ADV": 5,
+              "CCONJ": 2,
+              "ADP": 2,
+              "NUM": 1,
+              "DET": 1
+            }
+          },
+          "X": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "PROPN": 1
+            }
+          }
+        }
+      },
+      "linear": {
+        "pos_accuracy": 0.8294661690735031,
+        "pos_correct": 5112,
+        "pos_tokens": 6163,
+        "per_tag": {
+          "ADJ": {
+            "total": 513,
+            "correct": 372,
+            "accuracy": 0.7251461988304093,
+            "errors": {
+              "NOUN": 65,
+              "VERB": 38,
+              "AUX": 28,
+              "ADP": 4,
+              "NUM": 2,
+              "ADV": 2,
+              "PROPN": 1,
+              "SCONJ": 1
+            }
+          },
+          "ADP": {
+            "total": 530,
+            "correct": 508,
+            "accuracy": 0.9584905660377359,
+            "errors": {
+              "NOUN": 8,
+              "SCONJ": 6,
+              "ADV": 4,
+              "VERB": 2,
+              "ADJ": 1,
+              "PROPN": 1
+            }
+          },
+          "ADV": {
+            "total": 461,
+            "correct": 327,
+            "accuracy": 0.7093275488069414,
+            "errors": {
+              "NOUN": 44,
+              "SCONJ": 26,
+              "VERB": 19,
+              "DET": 14,
+              "CCONJ": 14,
+              "ADJ": 13,
+              "PRON": 2,
+              "PROPN": 1,
+              "ADP": 1
+            }
+          },
+          "AUX": {
+            "total": 39,
+            "correct": 36,
+            "accuracy": 0.9230769230769231,
+            "errors": {
+              "SCONJ": 2,
+              "NOUN": 1
+            }
+          },
+          "CCONJ": {
+            "total": 71,
+            "correct": 68,
+            "accuracy": 0.9577464788732394,
+            "errors": {
+              "ADV": 3
+            }
+          },
+          "DET": {
+            "total": 110,
+            "correct": 71,
+            "accuracy": 0.6454545454545455,
+            "errors": {
+              "ADV": 21,
+              "PRON": 13,
+              "NOUN": 4,
+              "ADJ": 1
+            }
+          },
+          "INTJ": {
+            "total": 7,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 7
+            }
+          },
+          "NOUN": {
+            "total": 2388,
+            "correct": 2065,
+            "accuracy": 0.8647403685092128,
+            "errors": {
+              "PROPN": 116,
+              "VERB": 84,
+              "SCONJ": 36,
+              "ADJ": 28,
+              "ADV": 19,
+              "ADP": 15,
+              "CCONJ": 13,
+              "DET": 7,
+              "PRON": 4,
+              "NUM": 1
+            }
+          },
+          "NUM": {
+            "total": 100,
+            "correct": 86,
+            "accuracy": 0.86,
+            "errors": {
+              "NOUN": 6,
+              "ADP": 4,
+              "CCONJ": 1,
+              "VERB": 1,
+              "PRON": 1,
+              "SCONJ": 1
+            }
+          },
+          "PART": {
+            "total": 130,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 129,
+              "NOUN": 1
+            }
+          },
+          "PRON": {
+            "total": 396,
+            "correct": 378,
+            "accuracy": 0.9545454545454546,
+            "errors": {
+              "NOUN": 9,
+              "ADV": 6,
+              "ADP": 3
+            }
+          },
+          "PROPN": {
+            "total": 161,
+            "correct": 89,
+            "accuracy": 0.5527950310559007,
+            "errors": {
+              "NOUN": 43,
+              "VERB": 11,
+              "ADV": 7,
+              "ADJ": 7,
+              "CCONJ": 1,
+              "AUX": 1,
+              "ADP": 1,
+              "SCONJ": 1
+            }
+          },
+          "PUNCT": {
+            "total": 94,
+            "correct": 94,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 62,
+            "correct": 61,
+            "accuracy": 0.9838709677419355,
+            "errors": {
+              "NOUN": 1
+            }
+          },
+          "VERB": {
+            "total": 1100,
+            "correct": 957,
+            "accuracy": 0.87,
+            "errors": {
+              "NOUN": 58,
+              "AUX": 40,
+              "ADJ": 19,
+              "SCONJ": 17,
+              "CCONJ": 2,
+              "ADV": 2,
+              "PROPN": 2,
+              "NUM": 1,
+              "PRON": 1,
+              "ADP": 1
+            }
+          },
+          "X": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "PROPN": 1
+            }
+          }
+        }
+      },
+      "nonlinear": {
+        "pos_accuracy": 0.8544539996754827,
+        "pos_correct": 5266,
+        "pos_tokens": 6163,
+        "per_tag": {
+          "ADJ": {
+            "total": 513,
+            "correct": 382,
+            "accuracy": 0.7446393762183235,
+            "errors": {
+              "NOUN": 64,
+              "VERB": 37,
+              "AUX": 25,
+              "NUM": 2,
+              "ADP": 2,
+              "ADV": 1
+            }
+          },
+          "ADP": {
+            "total": 530,
+            "correct": 512,
+            "accuracy": 0.9660377358490566,
+            "errors": {
+              "NOUN": 8,
+              "ADV": 4,
+              "ADJ": 3,
+              "VERB": 2,
+              "SCONJ": 1
+            }
+          },
+          "ADV": {
+            "total": 461,
+            "correct": 334,
+            "accuracy": 0.7245119305856833,
+            "errors": {
+              "NOUN": 79,
+              "VERB": 24,
+              "ADJ": 12,
+              "DET": 9,
+              "CCONJ": 2,
+              "PRON": 1
+            }
+          },
+          "AUX": {
+            "total": 39,
+            "correct": 34,
+            "accuracy": 0.8717948717948718,
+            "errors": {
+              "VERB": 4,
+              "NOUN": 1
+            }
+          },
+          "CCONJ": {
+            "total": 71,
+            "correct": 68,
+            "accuracy": 0.9577464788732394,
+            "errors": {
+              "ADV": 3
+            }
+          },
+          "DET": {
+            "total": 110,
+            "correct": 68,
+            "accuracy": 0.6181818181818182,
+            "errors": {
+              "ADV": 23,
+              "PRON": 12,
+              "NOUN": 7
+            }
+          },
+          "INTJ": {
+            "total": 7,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 7
+            }
+          },
+          "NOUN": {
+            "total": 2388,
+            "correct": 2203,
+            "accuracy": 0.9225293132328308,
+            "errors": {
+              "PROPN": 83,
+              "VERB": 43,
+              "ADJ": 29,
+              "ADV": 12,
+              "ADP": 8,
+              "DET": 6,
+              "NUM": 2,
+              "AUX": 1,
+              "CCONJ": 1
+            }
+          },
+          "NUM": {
+            "total": 100,
+            "correct": 90,
+            "accuracy": 0.9,
+            "errors": {
+              "NOUN": 7,
+              "ADP": 2,
+              "VERB": 1
+            }
+          },
+          "PART": {
+            "total": 130,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 129,
+              "CCONJ": 1
+            }
+          },
+          "PRON": {
+            "total": 396,
+            "correct": 371,
+            "accuracy": 0.9368686868686869,
+            "errors": {
+              "NOUN": 9,
+              "ADV": 7,
+              "DET": 6,
+              "ADP": 3
+            }
+          },
+          "PROPN": {
+            "total": 161,
+            "correct": 84,
+            "accuracy": 0.5217391304347826,
+            "errors": {
+              "NOUN": 64,
+              "VERB": 6,
+              "ADJ": 6,
+              "ADV": 1
+            }
+          },
+          "PUNCT": {
+            "total": 94,
+            "correct": 94,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 62,
+            "correct": 57,
+            "accuracy": 0.9193548387096774,
+            "errors": {
+              "ADP": 4,
+              "NOUN": 1
+            }
+          },
+          "VERB": {
+            "total": 1100,
+            "correct": 969,
+            "accuracy": 0.8809090909090909,
+            "errors": {
+              "NOUN": 74,
+              "AUX": 32,
+              "ADJ": 19,
+              "PROPN": 2,
+              "NUM": 1,
+              "PRON": 1,
+              "ADV": 1,
+              "ADP": 1
+            }
+          },
+          "X": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "PROPN": 1
+            }
+          }
+        }
+      },
+      "nonlinear_vs_linear": {
+        "scored_sentences": 124,
+        "tokens": 6163,
+        "fixed": 243,
+        "broken": 89,
+        "baseline_correct": 5112,
+        "candidate_correct": 5266,
+        "delta_points": 2.4987830601979555,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          1.9090762012619318,
+          3.103957956971588
+        ]
+      },
+      "nonlinear_vs_published": {
+        "scored_sentences": 124,
+        "tokens": 6163,
+        "fixed": 468,
+        "broken": 113,
+        "baseline_correct": 4911,
+        "candidate_correct": 5266,
+        "delta_points": 5.760181729677106,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          4.921495907355481,
+          6.5904565756184805
+        ]
+      },
+      "shortlist_coverage": [
+        4911,
+        5610,
+        5812,
+        5884,
+        5934
+      ]
+    },
+    "research-abstracts": {
+      "published": {
+        "pos_accuracy": 0.7884105418235391,
+        "pos_correct": 24082,
+        "pos_tokens": 30545,
+        "per_tag": {
+          "ADJ": {
+            "total": 4770,
+            "correct": 3462,
+            "accuracy": 0.7257861635220125,
+            "errors": {
+              "NOUN": 769,
+              "VERB": 362,
+              "PROPN": 78,
+              "ADV": 31,
+              "ADP": 25,
+              "PRON": 11,
+              "CCONJ": 11,
+              "SCONJ": 9,
+              "AUX": 6,
+              "NUM": 4,
+              "DET": 2
+            }
+          },
+          "ADP": {
+            "total": 3103,
+            "correct": 2996,
+            "accuracy": 0.9655172413793104,
+            "errors": {
+              "NOUN": 42,
+              "NUM": 21,
+              "ADJ": 20,
+              "SCONJ": 10,
+              "ADV": 8,
+              "VERB": 6
+            }
+          },
+          "ADV": {
+            "total": 767,
+            "correct": 396,
+            "accuracy": 0.516297262059974,
+            "errors": {
+              "NOUN": 78,
+              "CCONJ": 78,
+              "ADJ": 77,
+              "VERB": 53,
+              "AUX": 31,
+              "ADP": 21,
+              "PRON": 9,
+              "SCONJ": 9,
+              "DET": 7,
+              "PROPN": 5,
+              "NUM": 2,
+              "PUNCT": 1
+            }
+          },
+          "AUX": {
+            "total": 94,
+            "correct": 68,
+            "accuracy": 0.723404255319149,
+            "errors": {
+              "SCONJ": 16,
+              "VERB": 5,
+              "CCONJ": 3,
+              "NOUN": 2
+            }
+          },
+          "CCONJ": {
+            "total": 100,
+            "correct": 96,
+            "accuracy": 0.96,
+            "errors": {
+              "ADV": 3,
+              "NOUN": 1
+            }
+          },
+          "DET": {
+            "total": 279,
+            "correct": 51,
+            "accuracy": 0.1827956989247312,
+            "errors": {
+              "PRON": 177,
+              "NOUN": 39,
+              "VERB": 4,
+              "ADV": 2,
+              "ADJ": 2,
+              "ADP": 2,
+              "CCONJ": 2
+            }
+          },
+          "NOUN": {
+            "total": 16436,
+            "correct": 13198,
+            "accuracy": 0.802993429058165,
+            "errors": {
+              "VERB": 1072,
+              "ADJ": 1000,
+              "PROPN": 408,
+              "ADP": 277,
+              "ADV": 207,
+              "CCONJ": 116,
+              "SCONJ": 89,
+              "NUM": 24,
+              "PRON": 19,
+              "AUX": 15,
+              "DET": 11
+            }
+          },
+          "NUM": {
+            "total": 528,
+            "correct": 332,
+            "accuracy": 0.6287878787878788,
+            "errors": {
+              "PRON": 103,
+              "ADP": 26,
+              "NOUN": 24,
+              "PUNCT": 15,
+              "VERB": 14,
+              "PROPN": 4,
+              "ADJ": 3,
+              "SCONJ": 3,
+              "CCONJ": 3,
+              "ADV": 1
+            }
+          },
+          "PART": {
+            "total": 72,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 72
+            }
+          },
+          "PRON": {
+            "total": 375,
+            "correct": 365,
+            "accuracy": 0.9733333333333334,
+            "errors": {
+              "ADV": 8,
+              "CCONJ": 1,
+              "DET": 1
+            }
+          },
+          "PROPN": {
+            "total": 427,
+            "correct": 211,
+            "accuracy": 0.49414519906323184,
+            "errors": {
+              "NOUN": 78,
+              "VERB": 56,
+              "ADJ": 38,
+              "ADP": 18,
+              "ADV": 16,
+              "CCONJ": 4,
+              "PRON": 2,
+              "PUNCT": 2,
+              "SCONJ": 1,
+              "NUM": 1
+            }
+          },
+          "PUNCT": {
+            "total": 73,
+            "correct": 73,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 253,
+            "correct": 207,
+            "accuracy": 0.8181818181818182,
+            "errors": {
+              "ADP": 31,
+              "CCONJ": 6,
+              "VERB": 4,
+              "NOUN": 4,
+              "ADV": 1
+            }
+          },
+          "SYM": {
+            "total": 30,
+            "correct": 1,
+            "accuracy": 0.03333333333333333,
+            "errors": {
+              "VERB": 8,
+              "NOUN": 8,
+              "ADP": 7,
+              "NUM": 3,
+              "PROPN": 2,
+              "ADV": 1
+            }
+          },
+          "VERB": {
+            "total": 3236,
+            "correct": 2626,
+            "accuracy": 0.811495673671199,
+            "errors": {
+              "NOUN": 275,
+              "ADJ": 180,
+              "AUX": 71,
+              "SCONJ": 32,
+              "PROPN": 14,
+              "ADP": 13,
+              "ADV": 12,
+              "CCONJ": 9,
+              "PRON": 3,
+              "DET": 1
+            }
+          },
+          "X": {
+            "total": 2,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADP": 1,
+              "ADJ": 1
+            }
+          }
+        }
+      },
+      "linear": {
+        "pos_accuracy": 0.85555737436569,
+        "pos_correct": 26133,
+        "pos_tokens": 30545,
+        "per_tag": {
+          "ADJ": {
+            "total": 4770,
+            "correct": 3600,
+            "accuracy": 0.7547169811320755,
+            "errors": {
+              "NOUN": 858,
+              "VERB": 229,
+              "PROPN": 22,
+              "ADP": 16,
+              "CCONJ": 11,
+              "ADV": 10,
+              "PRON": 8,
+              "AUX": 7,
+              "SCONJ": 7,
+              "DET": 2
+            }
+          },
+          "ADP": {
+            "total": 3103,
+            "correct": 3032,
+            "accuracy": 0.9771189171769256,
+            "errors": {
+              "NOUN": 26,
+              "NUM": 21,
+              "SCONJ": 13,
+              "ADV": 9,
+              "ADJ": 2
+            }
+          },
+          "ADV": {
+            "total": 767,
+            "correct": 510,
+            "accuracy": 0.6649282920469362,
+            "errors": {
+              "NOUN": 75,
+              "ADJ": 69,
+              "AUX": 37,
+              "VERB": 28,
+              "CCONJ": 22,
+              "DET": 10,
+              "SCONJ": 9,
+              "ADP": 3,
+              "PRON": 3,
+              "PROPN": 1
+            }
+          },
+          "AUX": {
+            "total": 94,
+            "correct": 84,
+            "accuracy": 0.8936170212765957,
+            "errors": {
+              "SCONJ": 5,
+              "CCONJ": 3,
+              "NOUN": 2
+            }
+          },
+          "CCONJ": {
+            "total": 100,
+            "correct": 98,
+            "accuracy": 0.98,
+            "errors": {
+              "ADV": 2
+            }
+          },
+          "DET": {
+            "total": 279,
+            "correct": 124,
+            "accuracy": 0.4444444444444444,
+            "errors": {
+              "PRON": 130,
+              "NOUN": 12,
+              "VERB": 5,
+              "ADV": 4,
+              "SCONJ": 2,
+              "ADJ": 2
+            }
+          },
+          "NOUN": {
+            "total": 16436,
+            "correct": 14796,
+            "accuracy": 0.9002190313944999,
+            "errors": {
+              "VERB": 701,
+              "ADJ": 450,
+              "PROPN": 163,
+              "CCONJ": 106,
+              "ADP": 63,
+              "SCONJ": 54,
+              "ADV": 48,
+              "DET": 23,
+              "PRON": 15,
+              "AUX": 9,
+              "NUM": 8
+            }
+          },
+          "NUM": {
+            "total": 528,
+            "correct": 349,
+            "accuracy": 0.6609848484848485,
+            "errors": {
+              "PRON": 102,
+              "NOUN": 31,
+              "ADP": 18,
+              "VERB": 10,
+              "PUNCT": 7,
+              "CCONJ": 3,
+              "ADJ": 3,
+              "SCONJ": 2,
+              "PROPN": 2,
+              "ADV": 1
+            }
+          },
+          "PART": {
+            "total": 72,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 72
+            }
+          },
+          "PRON": {
+            "total": 375,
+            "correct": 359,
+            "accuracy": 0.9573333333333334,
+            "errors": {
+              "ADV": 12,
+              "DET": 3,
+              "SCONJ": 1
+            }
+          },
+          "PROPN": {
+            "total": 427,
+            "correct": 207,
+            "accuracy": 0.4847775175644028,
+            "errors": {
+              "NOUN": 113,
+              "VERB": 40,
+              "ADJ": 33,
+              "ADP": 14,
+              "ADV": 9,
+              "PRON": 3,
+              "CCONJ": 3,
+              "PUNCT": 3,
+              "SCONJ": 1,
+              "NUM": 1
+            }
+          },
+          "PUNCT": {
+            "total": 73,
+            "correct": 73,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 253,
+            "correct": 235,
+            "accuracy": 0.9288537549407114,
+            "errors": {
+              "ADP": 9,
+              "NOUN": 4,
+              "VERB": 2,
+              "CCONJ": 2,
+              "ADV": 1
+            }
+          },
+          "SYM": {
+            "total": 30,
+            "correct": 1,
+            "accuracy": 0.03333333333333333,
+            "errors": {
+              "NOUN": 10,
+              "VERB": 7,
+              "ADP": 6,
+              "NUM": 3,
+              "PROPN": 2,
+              "ADV": 1
+            }
+          },
+          "VERB": {
+            "total": 3236,
+            "correct": 2665,
+            "accuracy": 0.8235475896168108,
+            "errors": {
+              "NOUN": 330,
+              "ADJ": 112,
+              "AUX": 72,
+              "SCONJ": 32,
+              "CCONJ": 9,
+              "ADV": 7,
+              "PRON": 3,
+              "PROPN": 3,
+              "ADP": 3
+            }
+          },
+          "X": {
+            "total": 2,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADP": 1,
+              "ADJ": 1
+            }
+          }
+        }
+      },
+      "nonlinear": {
+        "pos_accuracy": 0.8825012276968407,
+        "pos_correct": 26956,
+        "pos_tokens": 30545,
+        "per_tag": {
+          "ADJ": {
+            "total": 4770,
+            "correct": 3601,
+            "accuracy": 0.7549266247379455,
+            "errors": {
+              "NOUN": 936,
+              "VERB": 193,
+              "PROPN": 15,
+              "ADP": 8,
+              "AUX": 6,
+              "ADV": 4,
+              "DET": 3,
+              "PRON": 2,
+              "CCONJ": 2
+            }
+          },
+          "ADP": {
+            "total": 3103,
+            "correct": 3030,
+            "accuracy": 0.9764743796326136,
+            "errors": {
+              "NOUN": 31,
+              "NUM": 24,
+              "ADV": 13,
+              "ADJ": 4,
+              "SCONJ": 1
+            }
+          },
+          "ADV": {
+            "total": 767,
+            "correct": 548,
+            "accuracy": 0.7144719687092569,
+            "errors": {
+              "NOUN": 119,
+              "ADJ": 67,
+              "VERB": 12,
+              "DET": 7,
+              "AUX": 6,
+              "NUM": 2,
+              "CCONJ": 2,
+              "ADP": 1,
+              "PRON": 1,
+              "SCONJ": 1,
+              "PROPN": 1
+            }
+          },
+          "AUX": {
+            "total": 94,
+            "correct": 82,
+            "accuracy": 0.8723404255319149,
+            "errors": {
+              "ADV": 6,
+              "VERB": 3,
+              "NOUN": 3
+            }
+          },
+          "CCONJ": {
+            "total": 100,
+            "correct": 99,
+            "accuracy": 0.99,
+            "errors": {
+              "ADV": 1
+            }
+          },
+          "DET": {
+            "total": 279,
+            "correct": 131,
+            "accuracy": 0.46953405017921146,
+            "errors": {
+              "PRON": 113,
+              "NOUN": 24,
+              "ADV": 7,
+              "SCONJ": 2,
+              "ADJ": 2
+            }
+          },
+          "NOUN": {
+            "total": 16436,
+            "correct": 15682,
+            "accuracy": 0.9541250912630811,
+            "errors": {
+              "ADJ": 347,
+              "VERB": 232,
+              "PROPN": 84,
+              "ADP": 27,
+              "NUM": 20,
+              "ADV": 14,
+              "DET": 13,
+              "PRON": 8,
+              "AUX": 6,
+              "CCONJ": 3
+            }
+          },
+          "NUM": {
+            "total": 528,
+            "correct": 369,
+            "accuracy": 0.6988636363636364,
+            "errors": {
+              "DET": 53,
+              "PRON": 50,
+              "NOUN": 34,
+              "SYM": 8,
+              "VERB": 5,
+              "ADJ": 4,
+              "ADP": 2,
+              "PUNCT": 1,
+              "CCONJ": 1,
+              "PROPN": 1
+            }
+          },
+          "PART": {
+            "total": 72,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 72
+            }
+          },
+          "PRON": {
+            "total": 375,
+            "correct": 350,
+            "accuracy": 0.9333333333333333,
+            "errors": {
+              "ADV": 13,
+              "DET": 8,
+              "NOUN": 3,
+              "CCONJ": 1
+            }
+          },
+          "PROPN": {
+            "total": 427,
+            "correct": 183,
+            "accuracy": 0.42857142857142855,
+            "errors": {
+              "NOUN": 181,
+              "ADJ": 30,
+              "NUM": 13,
+              "VERB": 11,
+              "PRON": 2,
+              "SYM": 2,
+              "ADV": 2,
+              "PUNCT": 1,
+              "ADP": 1,
+              "CCONJ": 1
+            }
+          },
+          "PUNCT": {
+            "total": 73,
+            "correct": 73,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 253,
+            "correct": 195,
+            "accuracy": 0.7707509881422925,
+            "errors": {
+              "ADP": 45,
+              "NOUN": 7,
+              "ADV": 2,
+              "CCONJ": 2,
+              "VERB": 1,
+              "DET": 1
+            }
+          },
+          "SYM": {
+            "total": 30,
+            "correct": 4,
+            "accuracy": 0.13333333333333333,
+            "errors": {
+              "NOUN": 16,
+              "NUM": 7,
+              "VERB": 2,
+              "PROPN": 1
+            }
+          },
+          "VERB": {
+            "total": 3236,
+            "correct": 2609,
+            "accuracy": 0.8062422744128553,
+            "errors": {
+              "NOUN": 438,
+              "ADJ": 128,
+              "AUX": 51,
+              "PRON": 3,
+              "DET": 2,
+              "ADV": 2,
+              "ADP": 2,
+              "PROPN": 1
+            }
+          },
+          "X": {
+            "total": 2,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADP": 1,
+              "ADJ": 1
+            }
+          }
+        }
+      },
+      "nonlinear_vs_linear": {
+        "scored_sentences": 629,
+        "tokens": 30545,
+        "fixed": 1417,
+        "broken": 594,
+        "baseline_correct": 26133,
+        "candidate_correct": 26956,
+        "delta_points": 2.694385333115076,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          2.396820657516719,
+          2.9885628391405628
+        ]
+      },
+      "nonlinear_vs_published": {
+        "scored_sentences": 629,
+        "tokens": 30545,
+        "fixed": 3532,
+        "broken": 658,
+        "baseline_correct": 24082,
+        "candidate_correct": 26956,
+        "delta_points": 9.409068587330168,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          8.952301569475432,
+          9.867087473889713
+        ]
+      },
+      "shortlist_coverage": [
+        24082,
+        28638,
+        29667,
+        29966,
+        30111
+      ]
+    },
+    "earlier-government": {
+      "published": {
+        "pos_accuracy": 0.7710370313342059,
+        "pos_correct": 10015,
+        "pos_tokens": 12989,
+        "per_tag": {
+          "ADJ": {
+            "total": 1586,
+            "correct": 1096,
+            "accuracy": 0.691046658259773,
+            "errors": {
+              "NOUN": 238,
+              "VERB": 162,
+              "PROPN": 34,
+              "ADV": 27,
+              "ADP": 11,
+              "NUM": 5,
+              "CCONJ": 5,
+              "SCONJ": 4,
+              "AUX": 2,
+              "INTJ": 1,
+              "PRON": 1
+            }
+          },
+          "ADP": {
+            "total": 978,
+            "correct": 921,
+            "accuracy": 0.941717791411043,
+            "errors": {
+              "NOUN": 26,
+              "NUM": 14,
+              "ADV": 7,
+              "ADJ": 4,
+              "SCONJ": 4,
+              "VERB": 2
+            }
+          },
+          "ADV": {
+            "total": 323,
+            "correct": 135,
+            "accuracy": 0.4179566563467492,
+            "errors": {
+              "CCONJ": 54,
+              "NOUN": 43,
+              "VERB": 34,
+              "ADJ": 30,
+              "ADP": 8,
+              "AUX": 7,
+              "DET": 5,
+              "PROPN": 3,
+              "PRON": 2,
+              "NUM": 1,
+              "SCONJ": 1
+            }
+          },
+          "AUX": {
+            "total": 51,
+            "correct": 39,
+            "accuracy": 0.7647058823529411,
+            "errors": {
+              "SCONJ": 7,
+              "VERB": 3,
+              "NOUN": 1,
+              "CCONJ": 1
+            }
+          },
+          "CCONJ": {
+            "total": 106,
+            "correct": 106,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "DET": {
+            "total": 114,
+            "correct": 27,
+            "accuracy": 0.23684210526315788,
+            "errors": {
+              "PRON": 57,
+              "NOUN": 25,
+              "ADV": 2,
+              "ADP": 2,
+              "SCONJ": 1
+            }
+          },
+          "NOUN": {
+            "total": 7584,
+            "correct": 5916,
+            "accuracy": 0.7800632911392406,
+            "errors": {
+              "VERB": 678,
+              "ADJ": 386,
+              "PROPN": 259,
+              "ADP": 125,
+              "ADV": 88,
+              "SCONJ": 57,
+              "CCONJ": 49,
+              "NUM": 14,
+              "PRON": 7,
+              "DET": 3,
+              "AUX": 2
+            }
+          },
+          "NUM": {
+            "total": 390,
+            "correct": 301,
+            "accuracy": 0.7717948717948718,
+            "errors": {
+              "NOUN": 25,
+              "ADP": 20,
+              "PUNCT": 15,
+              "VERB": 9,
+              "PRON": 7,
+              "PROPN": 5,
+              "ADJ": 5,
+              "SYM": 2,
+              "ADV": 1
+            }
+          },
+          "PART": {
+            "total": 32,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 32
+            }
+          },
+          "PRON": {
+            "total": 96,
+            "correct": 87,
+            "accuracy": 0.90625,
+            "errors": {
+              "ADV": 9
+            }
+          },
+          "PROPN": {
+            "total": 231,
+            "correct": 148,
+            "accuracy": 0.6406926406926406,
+            "errors": {
+              "NOUN": 46,
+              "VERB": 19,
+              "ADJ": 9,
+              "ADP": 6,
+              "CCONJ": 1,
+              "ADV": 1,
+              "NUM": 1
+            }
+          },
+          "PUNCT": {
+            "total": 135,
+            "correct": 135,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 82,
+            "correct": 79,
+            "accuracy": 0.9634146341463414,
+            "errors": {
+              "ADP": 2,
+              "ADV": 1
+            }
+          },
+          "SYM": {
+            "total": 7,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADP": 6,
+              "VERB": 1
+            }
+          },
+          "VERB": {
+            "total": 1265,
+            "correct": 1025,
+            "accuracy": 0.8102766798418972,
+            "errors": {
+              "NOUN": 106,
+              "ADJ": 61,
+              "SCONJ": 24,
+              "AUX": 13,
+              "PROPN": 11,
+              "ADV": 10,
+              "CCONJ": 8,
+              "PRON": 3,
+              "ADP": 2,
+              "NUM": 2
+            }
+          },
+          "X": {
+            "total": 9,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "PROPN": 6,
+              "VERB": 2,
+              "ADJ": 1
+            }
+          }
+        }
+      },
+      "linear": {
+        "pos_accuracy": 0.854030333358996,
+        "pos_correct": 11093,
+        "pos_tokens": 12989,
+        "per_tag": {
+          "ADJ": {
+            "total": 1586,
+            "correct": 1168,
+            "accuracy": 0.7364438839848676,
+            "errors": {
+              "NOUN": 270,
+              "VERB": 98,
+              "ADV": 18,
+              "ADP": 8,
+              "PROPN": 8,
+              "CCONJ": 4,
+              "AUX": 3,
+              "SCONJ": 3,
+              "NUM": 3,
+              "PRON": 2,
+              "DET": 1
+            }
+          },
+          "ADP": {
+            "total": 978,
+            "correct": 932,
+            "accuracy": 0.9529652351738241,
+            "errors": {
+              "NOUN": 22,
+              "NUM": 12,
+              "ADV": 6,
+              "SCONJ": 4,
+              "PROPN": 1,
+              "VERB": 1
+            }
+          },
+          "ADV": {
+            "total": 323,
+            "correct": 205,
+            "accuracy": 0.6346749226006192,
+            "errors": {
+              "NOUN": 43,
+              "ADJ": 22,
+              "CCONJ": 17,
+              "VERB": 15,
+              "AUX": 9,
+              "DET": 5,
+              "ADP": 4,
+              "PRON": 1,
+              "SCONJ": 1,
+              "PROPN": 1
+            }
+          },
+          "AUX": {
+            "total": 51,
+            "correct": 48,
+            "accuracy": 0.9411764705882353,
+            "errors": {
+              "SCONJ": 2,
+              "PRON": 1
+            }
+          },
+          "CCONJ": {
+            "total": 106,
+            "correct": 106,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "DET": {
+            "total": 114,
+            "correct": 61,
+            "accuracy": 0.5350877192982456,
+            "errors": {
+              "PRON": 47,
+              "NOUN": 3,
+              "ADP": 1,
+              "SCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "NOUN": {
+            "total": 7584,
+            "correct": 6760,
+            "accuracy": 0.8913502109704642,
+            "errors": {
+              "VERB": 397,
+              "ADJ": 159,
+              "PROPN": 105,
+              "CCONJ": 46,
+              "SCONJ": 41,
+              "ADP": 29,
+              "ADV": 26,
+              "DET": 12,
+              "PRON": 5,
+              "AUX": 3,
+              "INTJ": 1
+            }
+          },
+          "NUM": {
+            "total": 390,
+            "correct": 328,
+            "accuracy": 0.841025641025641,
+            "errors": {
+              "NOUN": 32,
+              "ADP": 12,
+              "PRON": 7,
+              "VERB": 4,
+              "PROPN": 3,
+              "PUNCT": 3,
+              "ADV": 1
+            }
+          },
+          "PART": {
+            "total": 32,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 32
+            }
+          },
+          "PRON": {
+            "total": 96,
+            "correct": 83,
+            "accuracy": 0.8645833333333334,
+            "errors": {
+              "ADV": 12,
+              "DET": 1
+            }
+          },
+          "PROPN": {
+            "total": 231,
+            "correct": 156,
+            "accuracy": 0.6753246753246753,
+            "errors": {
+              "NOUN": 55,
+              "VERB": 11,
+              "ADJ": 7,
+              "CCONJ": 1,
+              "ADP": 1
+            }
+          },
+          "PUNCT": {
+            "total": 135,
+            "correct": 135,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 82,
+            "correct": 81,
+            "accuracy": 0.9878048780487805,
+            "errors": {
+              "NOUN": 1
+            }
+          },
+          "SYM": {
+            "total": 7,
+            "correct": 3,
+            "accuracy": 0.42857142857142855,
+            "errors": {
+              "ADP": 3,
+              "VERB": 1
+            }
+          },
+          "VERB": {
+            "total": 1265,
+            "correct": 1027,
+            "accuracy": 0.8118577075098814,
+            "errors": {
+              "NOUN": 143,
+              "ADJ": 43,
+              "SCONJ": 24,
+              "AUX": 14,
+              "CCONJ": 7,
+              "PROPN": 2,
+              "ADV": 2,
+              "PRON": 2,
+              "NUM": 1
+            }
+          },
+          "X": {
+            "total": 9,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "PROPN": 5,
+              "NOUN": 2,
+              "VERB": 2
+            }
+          }
+        }
+      },
+      "nonlinear": {
+        "pos_accuracy": 0.8895988913696204,
+        "pos_correct": 11555,
+        "pos_tokens": 12989,
+        "per_tag": {
+          "ADJ": {
+            "total": 1586,
+            "correct": 1159,
+            "accuracy": 0.7307692307692307,
+            "errors": {
+              "NOUN": 299,
+              "VERB": 86,
+              "PROPN": 15,
+              "ADV": 12,
+              "ADP": 6,
+              "AUX": 3,
+              "NUM": 3,
+              "DET": 2,
+              "PRON": 1
+            }
+          },
+          "ADP": {
+            "total": 978,
+            "correct": 931,
+            "accuracy": 0.9519427402862985,
+            "errors": {
+              "NOUN": 17,
+              "NUM": 13,
+              "ADV": 12,
+              "ADJ": 2,
+              "SCONJ": 2,
+              "PROPN": 1
+            }
+          },
+          "ADV": {
+            "total": 323,
+            "correct": 222,
+            "accuracy": 0.6873065015479877,
+            "errors": {
+              "NOUN": 61,
+              "ADJ": 18,
+              "VERB": 10,
+              "CCONJ": 4,
+              "DET": 3,
+              "ADP": 2,
+              "PROPN": 2,
+              "PRON": 1
+            }
+          },
+          "AUX": {
+            "total": 51,
+            "correct": 40,
+            "accuracy": 0.7843137254901961,
+            "errors": {
+              "VERB": 7,
+              "ADV": 4
+            }
+          },
+          "CCONJ": {
+            "total": 106,
+            "correct": 106,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "DET": {
+            "total": 114,
+            "correct": 52,
+            "accuracy": 0.45614035087719296,
+            "errors": {
+              "PRON": 42,
+              "NOUN": 11,
+              "ADV": 8,
+              "SCONJ": 1
+            }
+          },
+          "NOUN": {
+            "total": 7584,
+            "correct": 7220,
+            "accuracy": 0.9520042194092827,
+            "errors": {
+              "VERB": 166,
+              "ADJ": 126,
+              "PROPN": 40,
+              "ADP": 9,
+              "ADV": 8,
+              "NUM": 5,
+              "DET": 4,
+              "PRON": 3,
+              "AUX": 2,
+              "CCONJ": 1
+            }
+          },
+          "NUM": {
+            "total": 390,
+            "correct": 341,
+            "accuracy": 0.8743589743589744,
+            "errors": {
+              "NOUN": 34,
+              "SYM": 4,
+              "ADP": 4,
+              "PRON": 3,
+              "DET": 2,
+              "VERB": 1,
+              "PROPN": 1
+            }
+          },
+          "PART": {
+            "total": 32,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 32
+            }
+          },
+          "PRON": {
+            "total": 96,
+            "correct": 81,
+            "accuracy": 0.84375,
+            "errors": {
+              "ADV": 14,
+              "NOUN": 1
+            }
+          },
+          "PROPN": {
+            "total": 231,
+            "correct": 136,
+            "accuracy": 0.5887445887445888,
+            "errors": {
+              "NOUN": 84,
+              "ADJ": 6,
+              "VERB": 3,
+              "NUM": 2
+            }
+          },
+          "PUNCT": {
+            "total": 135,
+            "correct": 135,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 82,
+            "correct": 79,
+            "accuracy": 0.9634146341463414,
+            "errors": {
+              "ADP": 2,
+              "NOUN": 1
+            }
+          },
+          "SYM": {
+            "total": 7,
+            "correct": 5,
+            "accuracy": 0.7142857142857143,
+            "errors": {
+              "NOUN": 1,
+              "ADP": 1
+            }
+          },
+          "VERB": {
+            "total": 1265,
+            "correct": 1048,
+            "accuracy": 0.8284584980237154,
+            "errors": {
+              "NOUN": 157,
+              "ADJ": 47,
+              "AUX": 7,
+              "PROPN": 2,
+              "CCONJ": 1,
+              "ADV": 1,
+              "PRON": 1,
+              "NUM": 1
+            }
+          },
+          "X": {
+            "total": 9,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "NOUN": 5,
+              "PROPN": 4
+            }
+          }
+        }
+      },
+      "nonlinear_vs_linear": {
+        "scored_sentences": 370,
+        "tokens": 12989,
+        "fixed": 677,
+        "broken": 215,
+        "baseline_correct": 11093,
+        "candidate_correct": 11555,
+        "delta_points": 3.5568558010624374,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          3.107106317343023,
+          4.0062577842438545
+        ]
+      },
+      "nonlinear_vs_published": {
+        "scored_sentences": 370,
+        "tokens": 12989,
+        "fixed": 1786,
+        "broken": 246,
+        "baseline_correct": 10015,
+        "candidate_correct": 11555,
+        "delta_points": 11.856186003541458,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          11.135871093248861,
+          12.60985621348065
+        ]
+      },
+      "shortlist_coverage": [
+        10015,
+        12132,
+        12607,
+        12774,
+        12835
+      ]
+    },
+    "modern-knesset": {
+      "published": {
+        "pos_accuracy": 0.9161255411255411,
+        "pos_correct": 1693,
+        "pos_tokens": 1848,
+        "per_tag": {
+          "ADJ": {
+            "total": 114,
+            "correct": 96,
+            "accuracy": 0.8421052631578947,
+            "errors": {
+              "NOUN": 8,
+              "VERB": 7,
+              "NUM": 2,
+              "PROPN": 1
+            }
+          },
+          "ADP": {
+            "total": 135,
+            "correct": 128,
+            "accuracy": 0.9481481481481482,
+            "errors": {
+              "NOUN": 3,
+              "VERB": 3,
+              "PROPN": 1
+            }
+          },
+          "ADV": {
+            "total": 162,
+            "correct": 141,
+            "accuracy": 0.8703703703703703,
+            "errors": {
+              "NOUN": 7,
+              "ADP": 4,
+              "ADJ": 4,
+              "VERB": 3,
+              "PRON": 1,
+              "CCONJ": 1,
+              "DET": 1
+            }
+          },
+          "AUX": {
+            "total": 20,
+            "correct": 17,
+            "accuracy": 0.85,
+            "errors": {
+              "ADJ": 2,
+              "ADV": 1
+            }
+          },
+          "CCONJ": {
+            "total": 17,
+            "correct": 17,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "DET": {
+            "total": 28,
+            "correct": 27,
+            "accuracy": 0.9642857142857143,
+            "errors": {
+              "CCONJ": 1
+            }
+          },
+          "INTJ": {
+            "total": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 2
+            }
+          },
+          "NOUN": {
+            "total": 467,
+            "correct": 420,
+            "accuracy": 0.8993576017130621,
+            "errors": {
+              "VERB": 15,
+              "ADJ": 11,
+              "PROPN": 10,
+              "ADP": 4,
+              "ADV": 3,
+              "CCONJ": 3,
+              "SYM": 1
+            }
+          },
+          "NUM": {
+            "total": 29,
+            "correct": 29,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "PRON": {
+            "total": 194,
+            "correct": 188,
+            "accuracy": 0.9690721649484536,
+            "errors": {
+              "DET": 3,
+              "VERB": 1,
+              "ADP": 1,
+              "NOUN": 1
+            }
+          },
+          "PROPN": {
+            "total": 86,
+            "correct": 57,
+            "accuracy": 0.6627906976744186,
+            "errors": {
+              "NOUN": 20,
+              "ADJ": 5,
+              "VERB": 2,
+              "NUM": 1,
+              "ADV": 1
+            }
+          },
+          "PUNCT": {
+            "total": 267,
+            "correct": 267,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 13,
+            "correct": 12,
+            "accuracy": 0.9230769230769231,
+            "errors": {
+              "ADP": 1
+            }
+          },
+          "SYM": {
+            "total": 1,
+            "correct": 1,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "VERB": {
+            "total": 310,
+            "correct": 293,
+            "accuracy": 0.9451612903225807,
+            "errors": {
+              "NOUN": 10,
+              "AUX": 3,
+              "ADJ": 2,
+              "SCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "X": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "VERB": 1
+            }
+          }
+        }
+      },
+      "linear": {
+        "pos_accuracy": 0.9193722943722944,
+        "pos_correct": 1699,
+        "pos_tokens": 1848,
+        "per_tag": {
+          "ADJ": {
+            "total": 114,
+            "correct": 99,
+            "accuracy": 0.868421052631579,
+            "errors": {
+              "VERB": 7,
+              "NOUN": 6,
+              "AUX": 1,
+              "NUM": 1
+            }
+          },
+          "ADP": {
+            "total": 135,
+            "correct": 129,
+            "accuracy": 0.9555555555555556,
+            "errors": {
+              "NOUN": 2,
+              "SCONJ": 2,
+              "VERB": 2
+            }
+          },
+          "ADV": {
+            "total": 162,
+            "correct": 145,
+            "accuracy": 0.8950617283950617,
+            "errors": {
+              "NOUN": 7,
+              "ADJ": 3,
+              "ADP": 2,
+              "SCONJ": 1,
+              "PRON": 1,
+              "DET": 1,
+              "CCONJ": 1,
+              "VERB": 1
+            }
+          },
+          "AUX": {
+            "total": 20,
+            "correct": 18,
+            "accuracy": 0.9,
+            "errors": {
+              "NOUN": 1,
+              "ADJ": 1
+            }
+          },
+          "CCONJ": {
+            "total": 17,
+            "correct": 17,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "DET": {
+            "total": 28,
+            "correct": 27,
+            "accuracy": 0.9642857142857143,
+            "errors": {
+              "ADV": 1
+            }
+          },
+          "INTJ": {
+            "total": 4,
+            "correct": 1,
+            "accuracy": 0.25,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 1
+            }
+          },
+          "NOUN": {
+            "total": 467,
+            "correct": 429,
+            "accuracy": 0.9186295503211992,
+            "errors": {
+              "VERB": 12,
+              "PROPN": 10,
+              "ADJ": 6,
+              "CCONJ": 3,
+              "ADP": 2,
+              "ADV": 2,
+              "DET": 1,
+              "NUM": 1,
+              "INTJ": 1
+            }
+          },
+          "NUM": {
+            "total": 29,
+            "correct": 29,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "PRON": {
+            "total": 194,
+            "correct": 188,
+            "accuracy": 0.9690721649484536,
+            "errors": {
+              "ADV": 2,
+              "DET": 2,
+              "NOUN": 1,
+              "ADP": 1
+            }
+          },
+          "PROPN": {
+            "total": 86,
+            "correct": 59,
+            "accuracy": 0.686046511627907,
+            "errors": {
+              "NOUN": 25,
+              "NUM": 1,
+              "VERB": 1
+            }
+          },
+          "PUNCT": {
+            "total": 267,
+            "correct": 267,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 13,
+            "correct": 13,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SYM": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "NUM": 1
+            }
+          },
+          "VERB": {
+            "total": 310,
+            "correct": 278,
+            "accuracy": 0.896774193548387,
+            "errors": {
+              "AUX": 20,
+              "NOUN": 7,
+              "ADJ": 4,
+              "SCONJ": 1
+            }
+          },
+          "X": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "VERB": 1
+            }
+          }
+        }
+      },
+      "nonlinear": {
+        "pos_accuracy": 0.9226190476190477,
+        "pos_correct": 1705,
+        "pos_tokens": 1848,
+        "per_tag": {
+          "ADJ": {
+            "total": 114,
+            "correct": 103,
+            "accuracy": 0.9035087719298246,
+            "errors": {
+              "NOUN": 5,
+              "VERB": 5,
+              "NUM": 1
+            }
+          },
+          "ADP": {
+            "total": 135,
+            "correct": 130,
+            "accuracy": 0.9629629629629629,
+            "errors": {
+              "NOUN": 2,
+              "VERB": 2,
+              "SCONJ": 1
+            }
+          },
+          "ADV": {
+            "total": 162,
+            "correct": 140,
+            "accuracy": 0.8641975308641975,
+            "errors": {
+              "NOUN": 9,
+              "ADJ": 4,
+              "CCONJ": 3,
+              "DET": 2,
+              "ADP": 2,
+              "PRON": 1,
+              "PROPN": 1
+            }
+          },
+          "AUX": {
+            "total": 20,
+            "correct": 17,
+            "accuracy": 0.85,
+            "errors": {
+              "VERB": 2,
+              "ADJ": 1
+            }
+          },
+          "CCONJ": {
+            "total": 17,
+            "correct": 17,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "DET": {
+            "total": 28,
+            "correct": 27,
+            "accuracy": 0.9642857142857143,
+            "errors": {
+              "NOUN": 1
+            }
+          },
+          "INTJ": {
+            "total": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 2
+            }
+          },
+          "NOUN": {
+            "total": 467,
+            "correct": 439,
+            "accuracy": 0.9400428265524625,
+            "errors": {
+              "PROPN": 9,
+              "VERB": 7,
+              "ADJ": 6,
+              "ADP": 2,
+              "ADV": 2,
+              "DET": 1,
+              "NUM": 1
+            }
+          },
+          "NUM": {
+            "total": 29,
+            "correct": 29,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "PRON": {
+            "total": 194,
+            "correct": 187,
+            "accuracy": 0.9639175257731959,
+            "errors": {
+              "DET": 4,
+              "NOUN": 2,
+              "ADV": 1
+            }
+          },
+          "PROPN": {
+            "total": 86,
+            "correct": 57,
+            "accuracy": 0.6627906976744186,
+            "errors": {
+              "NOUN": 27,
+              "NUM": 1,
+              "VERB": 1
+            }
+          },
+          "PUNCT": {
+            "total": 267,
+            "correct": 267,
+            "accuracy": 1.0,
+            "errors": {}
+          },
+          "SCONJ": {
+            "total": 13,
+            "correct": 12,
+            "accuracy": 0.9230769230769231,
+            "errors": {
+              "ADP": 1
+            }
+          },
+          "SYM": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "NUM": 1
+            }
+          },
+          "VERB": {
+            "total": 310,
+            "correct": 280,
+            "accuracy": 0.9032258064516129,
+            "errors": {
+              "AUX": 14,
+              "NOUN": 11,
+              "ADJ": 5
+            }
+          },
+          "X": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "VERB": 1
+            }
+          }
+        }
+      },
+      "nonlinear_vs_linear": {
+        "scored_sentences": 131,
+        "tokens": 1848,
+        "fixed": 33,
+        "broken": 27,
+        "baseline_correct": 1699,
+        "candidate_correct": 1705,
+        "delta_points": 0.3246753246753247,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.48368732002812553,
+          1.1382136957396893
+        ]
+      },
+      "nonlinear_vs_published": {
+        "scored_sentences": 131,
+        "tokens": 1848,
+        "fixed": 55,
+        "broken": 43,
+        "baseline_correct": 1693,
+        "candidate_correct": 1705,
+        "delta_points": 0.6493506493506493,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.3904500355807847,
+          1.7070844730708346
+        ]
+      },
+      "shortlist_coverage": [
+        1693,
+        1784,
+        1813,
+        1829,
+        1838
+      ]
+    },
+    "rashi-maharil": {
+      "published": {
+        "pos_accuracy": 0.7784137367130008,
+        "pos_correct": 952,
+        "pos_tokens": 1223,
+        "per_tag": {
+          "ADJ": {
+            "total": 44,
+            "correct": 25,
+            "accuracy": 0.5681818181818182,
+            "errors": {
+              "NOUN": 11,
+              "VERB": 6,
+              "NUM": 1,
+              "ADV": 1
+            }
+          },
+          "ADP": {
+            "total": 94,
+            "correct": 89,
+            "accuracy": 0.9468085106382979,
+            "errors": {
+              "ADV": 3,
+              "SCONJ": 1,
+              "CCONJ": 1
+            }
+          },
+          "ADV": {
+            "total": 67,
+            "correct": 52,
+            "accuracy": 0.7761194029850746,
+            "errors": {
+              "VERB": 6,
+              "NOUN": 5,
+              "AUX": 3,
+              "SCONJ": 1
+            }
+          },
+          "AUX": {
+            "total": 21,
+            "correct": 17,
+            "accuracy": 0.8095238095238095,
+            "errors": {
+              "VERB": 2,
+              "SCONJ": 1,
+              "ADJ": 1
+            }
+          },
+          "CCONJ": {
+            "total": 21,
+            "correct": 14,
+            "accuracy": 0.6666666666666666,
+            "errors": {
+              "ADV": 4,
+              "PRON": 2,
+              "SCONJ": 1
+            }
+          },
+          "DET": {
+            "total": 19,
+            "correct": 17,
+            "accuracy": 0.8947368421052632,
+            "errors": {
+              "NOUN": 2
+            }
+          },
+          "INTJ": {
+            "total": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 1
+            }
+          },
+          "NOUN": {
+            "total": 423,
+            "correct": 345,
+            "accuracy": 0.8156028368794326,
+            "errors": {
+              "VERB": 32,
+              "ADP": 11,
+              "ADV": 10,
+              "ADJ": 9,
+              "PROPN": 9,
+              "CCONJ": 3,
+              "PRON": 3,
+              "DET": 1
+            }
+          },
+          "NUM": {
+            "total": 39,
+            "correct": 18,
+            "accuracy": 0.46153846153846156,
+            "errors": {
+              "ADJ": 5,
+              "NOUN": 5,
+              "PROPN": 4,
+              "ADP": 2,
+              "VERB": 2,
+              "PUNCT": 1,
+              "DET": 1,
+              "PRON": 1
+            }
+          },
+          "PRON": {
+            "total": 118,
+            "correct": 106,
+            "accuracy": 0.8983050847457628,
+            "errors": {
+              "ADP": 3,
+              "VERB": 3,
+              "NOUN": 3,
+              "SCONJ": 2,
+              "CCONJ": 1
+            }
+          },
+          "PROPN": {
+            "total": 74,
+            "correct": 22,
+            "accuracy": 0.2972972972972973,
+            "errors": {
+              "NOUN": 40,
+              "VERB": 7,
+              "ADV": 3,
+              "ADJ": 2
+            }
+          },
+          "SCONJ": {
+            "total": 12,
+            "correct": 10,
+            "accuracy": 0.8333333333333334,
+            "errors": {
+              "ADP": 1,
+              "ADV": 1
+            }
+          },
+          "VERB": {
+            "total": 288,
+            "correct": 237,
+            "accuracy": 0.8229166666666666,
+            "errors": {
+              "NOUN": 29,
+              "ADJ": 9,
+              "SCONJ": 4,
+              "ADV": 3,
+              "AUX": 3,
+              "PROPN": 2,
+              "NUM": 1
+            }
+          }
+        }
+      },
+      "linear": {
+        "pos_accuracy": 0.7800490596892886,
+        "pos_correct": 954,
+        "pos_tokens": 1223,
+        "per_tag": {
+          "ADJ": {
+            "total": 44,
+            "correct": 26,
+            "accuracy": 0.5909090909090909,
+            "errors": {
+              "NOUN": 12,
+              "VERB": 2,
+              "ADV": 1,
+              "PROPN": 1,
+              "NUM": 1,
+              "ADP": 1
+            }
+          },
+          "ADP": {
+            "total": 94,
+            "correct": 86,
+            "accuracy": 0.9148936170212766,
+            "errors": {
+              "ADV": 4,
+              "SCONJ": 2,
+              "PROPN": 1,
+              "CCONJ": 1
+            }
+          },
+          "ADV": {
+            "total": 67,
+            "correct": 52,
+            "accuracy": 0.7761194029850746,
+            "errors": {
+              "VERB": 5,
+              "NOUN": 4,
+              "AUX": 3,
+              "DET": 2,
+              "SCONJ": 1
+            }
+          },
+          "AUX": {
+            "total": 21,
+            "correct": 18,
+            "accuracy": 0.8571428571428571,
+            "errors": {
+              "VERB": 1,
+              "SCONJ": 1,
+              "NOUN": 1
+            }
+          },
+          "CCONJ": {
+            "total": 21,
+            "correct": 13,
+            "accuracy": 0.6190476190476191,
+            "errors": {
+              "ADV": 5,
+              "PRON": 2,
+              "SCONJ": 1
+            }
+          },
+          "DET": {
+            "total": 19,
+            "correct": 17,
+            "accuracy": 0.8947368421052632,
+            "errors": {
+              "NOUN": 2
+            }
+          },
+          "INTJ": {
+            "total": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 1
+            }
+          },
+          "NOUN": {
+            "total": 423,
+            "correct": 371,
+            "accuracy": 0.8770685579196218,
+            "errors": {
+              "VERB": 22,
+              "ADJ": 7,
+              "PROPN": 7,
+              "ADV": 6,
+              "ADP": 4,
+              "CCONJ": 3,
+              "PRON": 2,
+              "DET": 1
+            }
+          },
+          "NUM": {
+            "total": 39,
+            "correct": 18,
+            "accuracy": 0.46153846153846156,
+            "errors": {
+              "NOUN": 9,
+              "PROPN": 3,
+              "VERB": 2,
+              "ADP": 2,
+              "ADJ": 2,
+              "PUNCT": 1,
+              "DET": 1,
+              "PRON": 1
+            }
+          },
+          "PRON": {
+            "total": 118,
+            "correct": 107,
+            "accuracy": 0.9067796610169492,
+            "errors": {
+              "ADP": 3,
+              "VERB": 3,
+              "NOUN": 3,
+              "SCONJ": 2
+            }
+          },
+          "PROPN": {
+            "total": 74,
+            "correct": 16,
+            "accuracy": 0.21621621621621623,
+            "errors": {
+              "NOUN": 43,
+              "VERB": 8,
+              "ADV": 6,
+              "ADJ": 1
+            }
+          },
+          "SCONJ": {
+            "total": 12,
+            "correct": 10,
+            "accuracy": 0.8333333333333334,
+            "errors": {
+              "ADP": 1,
+              "ADV": 1
+            }
+          },
+          "VERB": {
+            "total": 288,
+            "correct": 220,
+            "accuracy": 0.7638888888888888,
+            "errors": {
+              "NOUN": 47,
+              "AUX": 7,
+              "ADJ": 6,
+              "SCONJ": 4,
+              "ADV": 3,
+              "PROPN": 1
+            }
+          }
+        }
+      },
+      "nonlinear": {
+        "pos_accuracy": 0.7955846279640229,
+        "pos_correct": 973,
+        "pos_tokens": 1223,
+        "per_tag": {
+          "ADJ": {
+            "total": 44,
+            "correct": 28,
+            "accuracy": 0.6363636363636364,
+            "errors": {
+              "NOUN": 13,
+              "VERB": 2,
+              "NUM": 1
+            }
+          },
+          "ADP": {
+            "total": 94,
+            "correct": 90,
+            "accuracy": 0.9574468085106383,
+            "errors": {
+              "ADV": 3,
+              "NOUN": 1
+            }
+          },
+          "ADV": {
+            "total": 67,
+            "correct": 53,
+            "accuracy": 0.7910447761194029,
+            "errors": {
+              "VERB": 5,
+              "NOUN": 4,
+              "AUX": 2,
+              "ADJ": 1,
+              "CCONJ": 1,
+              "SCONJ": 1
+            }
+          },
+          "AUX": {
+            "total": 21,
+            "correct": 18,
+            "accuracy": 0.8571428571428571,
+            "errors": {
+              "VERB": 2,
+              "NOUN": 1
+            }
+          },
+          "CCONJ": {
+            "total": 21,
+            "correct": 13,
+            "accuracy": 0.6190476190476191,
+            "errors": {
+              "ADV": 7,
+              "SCONJ": 1
+            }
+          },
+          "DET": {
+            "total": 19,
+            "correct": 17,
+            "accuracy": 0.8947368421052632,
+            "errors": {
+              "NOUN": 2
+            }
+          },
+          "INTJ": {
+            "total": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 2,
+              "NOUN": 1
+            }
+          },
+          "NOUN": {
+            "total": 423,
+            "correct": 388,
+            "accuracy": 0.91725768321513,
+            "errors": {
+              "VERB": 16,
+              "ADJ": 6,
+              "ADV": 5,
+              "PROPN": 4,
+              "ADP": 2,
+              "DET": 1,
+              "PRON": 1
+            }
+          },
+          "NUM": {
+            "total": 39,
+            "correct": 21,
+            "accuracy": 0.5384615384615384,
+            "errors": {
+              "NOUN": 9,
+              "ADJ": 4,
+              "PROPN": 2,
+              "DET": 1,
+              "VERB": 1,
+              "PRON": 1
+            }
+          },
+          "PRON": {
+            "total": 118,
+            "correct": 105,
+            "accuracy": 0.8898305084745762,
+            "errors": {
+              "NOUN": 7,
+              "VERB": 2,
+              "DET": 2,
+              "ADP": 2
+            }
+          },
+          "PROPN": {
+            "total": 74,
+            "correct": 16,
+            "accuracy": 0.21621621621621623,
+            "errors": {
+              "NOUN": 49,
+              "VERB": 6,
+              "ADV": 2,
+              "ADJ": 1
+            }
+          },
+          "SCONJ": {
+            "total": 12,
+            "correct": 8,
+            "accuracy": 0.6666666666666666,
+            "errors": {
+              "NOUN": 2,
+              "ADP": 1,
+              "CCONJ": 1
+            }
+          },
+          "VERB": {
+            "total": 288,
+            "correct": 216,
+            "accuracy": 0.75,
+            "errors": {
+              "NOUN": 56,
+              "ADJ": 7,
+              "AUX": 6,
+              "PRON": 1,
+              "PROPN": 1,
+              "ADV": 1
+            }
+          }
+        }
+      },
+      "nonlinear_vs_linear": {
+        "scored_sentences": 112,
+        "tokens": 1223,
+        "fixed": 47,
+        "broken": 28,
+        "baseline_correct": 954,
+        "candidate_correct": 973,
+        "delta_points": 1.553556827473426,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.2712416138627932,
+          2.8410542468480404
+        ]
+      },
+      "nonlinear_vs_published": {
+        "scored_sentences": 112,
+        "tokens": 1223,
+        "fixed": 72,
+        "broken": 51,
+        "baseline_correct": 952,
+        "candidate_correct": 973,
+        "delta_points": 1.7170891251022078,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.1624761467883844,
+          3.6082474226804124
+        ]
+      },
+      "shortlist_coverage": [
+        952,
+        1088,
+        1135,
+        1158,
+        1181
+      ]
+    },
+    "postrab-misc": {
+      "published": {
+        "pos_accuracy": 0.743978590544157,
+        "pos_correct": 834,
+        "pos_tokens": 1121,
+        "per_tag": {
+          "ADJ": {
+            "total": 54,
+            "correct": 41,
+            "accuracy": 0.7592592592592593,
+            "errors": {
+              "NOUN": 8,
+              "VERB": 4,
+              "PROPN": 1
+            }
+          },
+          "ADP": {
+            "total": 78,
+            "correct": 69,
+            "accuracy": 0.8846153846153846,
+            "errors": {
+              "ADJ": 4,
+              "SCONJ": 3,
+              "NOUN": 2
+            }
+          },
+          "ADV": {
+            "total": 80,
+            "correct": 46,
+            "accuracy": 0.575,
+            "errors": {
+              "VERB": 11,
+              "NOUN": 9,
+              "AUX": 5,
+              "PRON": 3,
+              "DET": 2,
+              "CCONJ": 2,
+              "SCONJ": 1,
+              "ADJ": 1
+            }
+          },
+          "AUX": {
+            "total": 28,
+            "correct": 4,
+            "accuracy": 0.14285714285714285,
+            "errors": {
+              "VERB": 9,
+              "PRON": 8,
+              "ADV": 5,
+              "ADJ": 1,
+              "NOUN": 1
+            }
+          },
+          "CCONJ": {
+            "total": 31,
+            "correct": 24,
+            "accuracy": 0.7741935483870968,
+            "errors": {
+              "ADV": 3,
+              "ADP": 2,
+              "PRON": 1,
+              "NOUN": 1
+            }
+          },
+          "DET": {
+            "total": 23,
+            "correct": 12,
+            "accuracy": 0.5217391304347826,
+            "errors": {
+              "ADP": 5,
+              "NOUN": 4,
+              "CCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "INTJ": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 1
+            }
+          },
+          "NOUN": {
+            "total": 414,
+            "correct": 332,
+            "accuracy": 0.8019323671497585,
+            "errors": {
+              "VERB": 24,
+              "ADJ": 23,
+              "PROPN": 12,
+              "ADV": 11,
+              "ADP": 5,
+              "SCONJ": 4,
+              "CCONJ": 2,
+              "PRON": 1
+            }
+          },
+          "NUM": {
+            "total": 16,
+            "correct": 8,
+            "accuracy": 0.5,
+            "errors": {
+              "ADP": 3,
+              "VERB": 2,
+              "NOUN": 2,
+              "PROPN": 1
+            }
+          },
+          "PRON": {
+            "total": 93,
+            "correct": 75,
+            "accuracy": 0.8064516129032258,
+            "errors": {
+              "NOUN": 5,
+              "SCONJ": 4,
+              "ADV": 3,
+              "ADP": 2,
+              "DET": 1,
+              "VERB": 1,
+              "CCONJ": 1,
+              "PROPN": 1
+            }
+          },
+          "PROPN": {
+            "total": 26,
+            "correct": 6,
+            "accuracy": 0.23076923076923078,
+            "errors": {
+              "NOUN": 12,
+              "VERB": 4,
+              "ADJ": 2,
+              "ADV": 1,
+              "SCONJ": 1
+            }
+          },
+          "SCONJ": {
+            "total": 24,
+            "correct": 21,
+            "accuracy": 0.875,
+            "errors": {
+              "ADV": 1,
+              "ADP": 1,
+              "VERB": 1
+            }
+          },
+          "VERB": {
+            "total": 253,
+            "correct": 196,
+            "accuracy": 0.7747035573122529,
+            "errors": {
+              "NOUN": 29,
+              "ADJ": 13,
+              "SCONJ": 4,
+              "AUX": 3,
+              "PROPN": 3,
+              "ADV": 3,
+              "PRON": 1,
+              "NUM": 1
+            }
+          }
+        }
+      },
+      "linear": {
+        "pos_accuracy": 0.7734165923282783,
+        "pos_correct": 867,
+        "pos_tokens": 1121,
+        "per_tag": {
+          "ADJ": {
+            "total": 54,
+            "correct": 38,
+            "accuracy": 0.7037037037037037,
+            "errors": {
+              "NOUN": 10,
+              "VERB": 4,
+              "NUM": 1,
+              "ADV": 1
+            }
+          },
+          "ADP": {
+            "total": 78,
+            "correct": 64,
+            "accuracy": 0.8205128205128205,
+            "errors": {
+              "SCONJ": 8,
+              "NOUN": 4,
+              "ADJ": 2
+            }
+          },
+          "ADV": {
+            "total": 80,
+            "correct": 48,
+            "accuracy": 0.6,
+            "errors": {
+              "VERB": 10,
+              "NOUN": 7,
+              "AUX": 5,
+              "DET": 4,
+              "PRON": 2,
+              "SCONJ": 2,
+              "CCONJ": 1,
+              "ADJ": 1
+            }
+          },
+          "AUX": {
+            "total": 28,
+            "correct": 8,
+            "accuracy": 0.2857142857142857,
+            "errors": {
+              "PRON": 8,
+              "NOUN": 6,
+              "VERB": 6
+            }
+          },
+          "CCONJ": {
+            "total": 31,
+            "correct": 23,
+            "accuracy": 0.7419354838709677,
+            "errors": {
+              "ADV": 5,
+              "SCONJ": 1,
+              "PRON": 1,
+              "ADP": 1
+            }
+          },
+          "DET": {
+            "total": 23,
+            "correct": 13,
+            "accuracy": 0.5652173913043478,
+            "errors": {
+              "NOUN": 4,
+              "ADP": 4,
+              "CCONJ": 1,
+              "ADV": 1
+            }
+          },
+          "INTJ": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 1
+            }
+          },
+          "NOUN": {
+            "total": 414,
+            "correct": 368,
+            "accuracy": 0.8888888888888888,
+            "errors": {
+              "VERB": 16,
+              "ADJ": 11,
+              "ADV": 7,
+              "SCONJ": 4,
+              "ADP": 3,
+              "PROPN": 2,
+              "CCONJ": 2,
+              "PRON": 1
+            }
+          },
+          "NUM": {
+            "total": 16,
+            "correct": 10,
+            "accuracy": 0.625,
+            "errors": {
+              "NOUN": 4,
+              "VERB": 2
+            }
+          },
+          "PRON": {
+            "total": 93,
+            "correct": 75,
+            "accuracy": 0.8064516129032258,
+            "errors": {
+              "NOUN": 6,
+              "SCONJ": 4,
+              "DET": 2,
+              "ADV": 2,
+              "ADP": 2,
+              "VERB": 1,
+              "CCONJ": 1
+            }
+          },
+          "PROPN": {
+            "total": 26,
+            "correct": 5,
+            "accuracy": 0.19230769230769232,
+            "errors": {
+              "NOUN": 15,
+              "VERB": 4,
+              "ADJ": 1,
+              "SCONJ": 1
+            }
+          },
+          "SCONJ": {
+            "total": 24,
+            "correct": 21,
+            "accuracy": 0.875,
+            "errors": {
+              "ADV": 1,
+              "ADP": 1,
+              "VERB": 1
+            }
+          },
+          "VERB": {
+            "total": 253,
+            "correct": 194,
+            "accuracy": 0.766798418972332,
+            "errors": {
+              "NOUN": 45,
+              "AUX": 4,
+              "SCONJ": 3,
+              "ADJ": 3,
+              "ADV": 2,
+              "PRON": 1,
+              "PROPN": 1
+            }
+          }
+        }
+      },
+      "nonlinear": {
+        "pos_accuracy": 0.7823371989295272,
+        "pos_correct": 877,
+        "pos_tokens": 1121,
+        "per_tag": {
+          "ADJ": {
+            "total": 54,
+            "correct": 36,
+            "accuracy": 0.6666666666666666,
+            "errors": {
+              "NOUN": 12,
+              "VERB": 2,
+              "ADV": 2,
+              "NUM": 1,
+              "AUX": 1
+            }
+          },
+          "ADP": {
+            "total": 78,
+            "correct": 69,
+            "accuracy": 0.8846153846153846,
+            "errors": {
+              "NOUN": 3,
+              "ADJ": 2,
+              "SCONJ": 2,
+              "ADV": 1,
+              "VERB": 1
+            }
+          },
+          "ADV": {
+            "total": 80,
+            "correct": 49,
+            "accuracy": 0.6125,
+            "errors": {
+              "VERB": 9,
+              "NOUN": 9,
+              "AUX": 4,
+              "DET": 3,
+              "PRON": 2,
+              "ADJ": 2,
+              "CCONJ": 1,
+              "PROPN": 1
+            }
+          },
+          "AUX": {
+            "total": 28,
+            "correct": 7,
+            "accuracy": 0.25,
+            "errors": {
+              "PRON": 8,
+              "VERB": 7,
+              "NOUN": 6
+            }
+          },
+          "CCONJ": {
+            "total": 31,
+            "correct": 24,
+            "accuracy": 0.7741935483870968,
+            "errors": {
+              "ADV": 5,
+              "ADP": 2
+            }
+          },
+          "DET": {
+            "total": 23,
+            "correct": 12,
+            "accuracy": 0.5217391304347826,
+            "errors": {
+              "NOUN": 4,
+              "ADP": 4,
+              "ADV": 2,
+              "VERB": 1
+            }
+          },
+          "INTJ": {
+            "total": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "errors": {
+              "ADV": 1
+            }
+          },
+          "NOUN": {
+            "total": 414,
+            "correct": 379,
+            "accuracy": 0.9154589371980676,
+            "errors": {
+              "VERB": 16,
+              "ADJ": 12,
+              "ADV": 5,
+              "PRON": 1,
+              "PROPN": 1
+            }
+          },
+          "NUM": {
+            "total": 16,
+            "correct": 11,
+            "accuracy": 0.6875,
+            "errors": {
+              "NOUN": 3,
+              "VERB": 2
+            }
+          },
+          "PRON": {
+            "total": 93,
+            "correct": 78,
+            "accuracy": 0.8387096774193549,
+            "errors": {
+              "NOUN": 9,
+              "VERB": 3,
+              "ADV": 2,
+              "DET": 1
+            }
+          },
+          "PROPN": {
+            "total": 26,
+            "correct": 4,
+            "accuracy": 0.15384615384615385,
+            "errors": {
+              "NOUN": 17,
+              "VERB": 5
+            }
+          },
+          "SCONJ": {
+            "total": 24,
+            "correct": 19,
+            "accuracy": 0.7916666666666666,
+            "errors": {
+              "NOUN": 2,
+              "ADP": 2,
+              "VERB": 1
+            }
+          },
+          "VERB": {
+            "total": 253,
+            "correct": 189,
+            "accuracy": 0.7470355731225297,
+            "errors": {
+              "NOUN": 55,
+              "ADJ": 4,
+              "AUX": 3,
+              "PRON": 1,
+              "PROPN": 1
+            }
+          }
+        }
+      },
+      "nonlinear_vs_linear": {
+        "scored_sentences": 74,
+        "tokens": 1121,
+        "fixed": 39,
+        "broken": 29,
+        "baseline_correct": 867,
+        "candidate_correct": 877,
+        "delta_points": 0.8920606601248885,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          -0.7913153333137468,
+          2.5663097029775437
+        ]
+      },
+      "nonlinear_vs_published": {
+        "scored_sentences": 74,
+        "tokens": 1121,
+        "fixed": 87,
+        "broken": 44,
+        "baseline_correct": 834,
+        "candidate_correct": 877,
+        "delta_points": 3.8358608385370205,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          1.537068353040702,
+          6.049880050630561
+        ]
+      },
+      "shortlist_coverage": [
+        834,
+        982,
+        1031,
+        1053,
+        1067
+      ]
+    }
+  }
+}

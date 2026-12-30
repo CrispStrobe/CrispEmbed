@@ -1,0 +1,2474 @@
+{
+  "model": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+  "data": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+  "morphology": "fc9d9109ddb5430da94def715df05b563cb37ffaec508f3514668ded19438909",
+  "columns": [
+    "ADJ",
+    "ADP",
+    "ADV",
+    "AUX",
+    "CCONJ",
+    "DET",
+    "INTJ",
+    "NOUN",
+    "NUM",
+    "PART",
+    "PRON",
+    "PROPN",
+    "PUNCT",
+    "SCONJ",
+    "SYM",
+    "VERB",
+    "X"
+  ],
+  "source": {
+    "books": {
+      "rows": 3354,
+      "tokens": 48000,
+      "works": 27,
+      "row_ids": "21bee923a91a984415112f90fe9f21c7c2682fde03961bfdcf17ccff4a843068"
+    },
+    "modern": {
+      "rows": 2058,
+      "tokens": 47999,
+      "works": 1,
+      "row_ids": "467718f3e78d7d235a3a2db7921b7e627b5907f595bc1733cf50e7eedaea6dc9"
+    }
+  },
+  "feature_width": {
+    "morphology": 88,
+    "context": 204
+  },
+  "training": {
+    "tokens": 95999,
+    "supported_tokens": 76539,
+    "native_errors": 3864,
+    "top_three_recoverable": 3558,
+    "morph_supported_errors": 1475,
+    "morph_supported_outside_top_three": 75,
+    "unmapped": {
+      "part_connect": 1,
+      "part_focus": 14,
+      "part_interrog": 132,
+      "part_restrict": 16,
+      "part_voc": 22,
+      "pron_exclam": 15
+    }
+  },
+  "development": {
+    "hindawi-hallberg-38039429": {
+      "tokens": 13970,
+      "supported_tokens": 11035,
+      "native_errors": 1275,
+      "top_three_recoverable": 1162,
+      "morph_supported_errors": 515,
+      "morph_supported_outside_top_three": 32,
+      "unmapped": {
+        "part_focus": 4,
+        "part_interrog": 55,
+        "part_restrict": 6,
+        "part_voc": 14,
+        "pron_exclam": 4
+      },
+      "rows": 1209,
+      "excluded": 2
+    },
+    "hindawi-hallberg-97086179": {
+      "tokens": 13918,
+      "supported_tokens": 11445,
+      "native_errors": 1782,
+      "top_three_recoverable": 1586,
+      "morph_supported_errors": 742,
+      "morph_supported_outside_top_three": 43,
+      "unmapped": {
+        "part_focus": 11,
+        "part_interrog": 89,
+        "part_restrict": 12,
+        "part_voc": 12,
+        "pron_exclam": 11
+      },
+      "rows": 1377,
+      "excluded": 3
+    }
+  },
+  "arms": {
+    "linear": {
+      "center": [
+        -0.04991358518600464,
+        -8.52718448638916,
+        7.401190280914307,
+        8.477270126342773,
+        0.09266728162765503,
+        0.11225869506597519,
+        0.0032911666203290224,
+        0.005337673705071211,
+        0.06128750368952751,
+        0.03154732659459114,
+        9.574302384862676e-05,
+        0.3691132962703705,
+        0.020656557753682137,
+        0.013583541847765446,
+        0.027789413928985596,
+        0.002333736279979348,
+        0.0,
+        0.012075589038431644,
+        0.0,
+        0.1036418229341507,
+        0.14432063698768616,
+        0.12414878606796265,
+        0.07378794997930527,
+        0.005726629868149757,
+        0.006971288938075304,
+        0.10888375341892242,
+        0.0270773246884346,
+        0.0013164666015654802,
+        0.1993190348148346,
+        0.002866306807845831,
+        0.011674664914608002,
+        0.015432578511536121,
+        0.0054274327121675014,
+        0.0067139798775315285,
+        0.0022679129615426064,
+        2.9919696316937916e-05,
+        0.10762713104486465,
+        0.30072885751724243,
+        0.9784099459648132,
+        0.002142250305041671,
+        0.016419928520917892,
+        0.1316586285829544,
+        0.18848159909248352,
+        0.2263963520526886,
+        0.168411985039711,
+        0.12283830344676971,
+        0.0940675213932991,
+        0.0809267908334732,
+        0.11902055144309998,
+        0.5,
+        0.912036120891571,
+        2.1844849586486816,
+        0.6561508774757385,
+        0.26169562339782715,
+        0.0779707282781601,
+        0.061730314046144485,
+        0.0024893186055123806,
+        0.00013164666597731411,
+        0.010842897929251194,
+        0.012494464404881,
+        0.0,
+        0.3301817774772644,
+        0.004320404026657343,
+        0.0066541400738060474,
+        0.00522996298968792,
+        0.001855021109804511,
+        0.0,
+        0.008808358572423458,
+        0.0,
+        0.09784936904907227,
+        0.035592470318078995,
+        0.032462868839502335,
+        0.010035065934062004,
+        0.0016515671741217375,
+        0.0,
+        0.0035365079529583454,
+        0.0014421293744817376,
+        5.983938990539173e-06,
+        0.10280407220125198,
+        0.0003351006016600877,
+        0.00319542340002954,
+        0.0015498402062803507,
+        0.001819117460399866,
+        0.0,
+        0.0005146187613718212,
+        0.0,
+        0.06045573577284813,
+        0.04188757389783859
+      ],
+      "scale": [
+        0.13795354962348938,
+        4.052970886230469,
+        4.047446250915527,
+        4.121706008911133,
+        0.28996649384498596,
+        0.3156854212284088,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.23985764384269714,
+        0.1747920960187912,
+        0.10000000149011612,
+        0.48256611824035645,
+        0.14223214983940125,
+        0.11575452238321304,
+        0.16436947882175446,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10922381281852722,
+        0.10000000149011612,
+        0.3047962486743927,
+        0.35141560435295105,
+        0.32975220680236816,
+        0.26142627000808716,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.31149423122406006,
+        0.16230927407741547,
+        0.10000000149011612,
+        0.39948955178260803,
+        0.10000000149011612,
+        0.10741711407899857,
+        0.12326599657535553,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.3099098205566406,
+        0.45857635140419006,
+        0.14534114301204681,
+        0.10000000149011612,
+        0.12708427011966705,
+        0.3381202816963196,
+        0.10000000149011612,
+        0.41849979758262634,
+        0.37423285841941833,
+        0.32825249433517456,
+        0.29192349314689636,
+        0.2727234661579132,
+        0.32381364703178406,
+        0.5000014901161194,
+        0.28324323892593384,
+        1.5014395713806152,
+        0.47499290108680725,
+        0.43955907225608826,
+        0.26812630891799927,
+        0.24066580832004547,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10356347262859344,
+        0.11107847094535828,
+        0.10000000149011612,
+        0.4702798128128052,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.29711177945137024,
+        0.18527236580848694,
+        0.1772264689207077,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.3037037253379822,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.23832997679710388,
+        0.20033283531665802
+      ],
+      "history": [
+        {
+          "epoch": 1,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 11
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -6,
+            "hindawi-hallberg-97086179": 12
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -26,
+            "hindawi-hallberg-97086179": -32
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -54,
+            "hindawi-hallberg-97086179": -75
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -106,
+            "hindawi-hallberg-97086179": -166
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -157,
+            "hindawi-hallberg-97086179": -211
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 6,
+            "hindawi-hallberg-97086179": 7
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 8
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -22,
+            "hindawi-hallberg-97086179": -20
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -47,
+            "hindawi-hallberg-97086179": -38
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -87,
+            "hindawi-hallberg-97086179": -104
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -159,
+            "hindawi-hallberg-97086179": -175
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 9,
+            "hindawi-hallberg-97086179": 2
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 5,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -8,
+            "hindawi-hallberg-97086179": -9
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -48,
+            "hindawi-hallberg-97086179": -27
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -98,
+            "hindawi-hallberg-97086179": -93
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -152,
+            "hindawi-hallberg-97086179": -172
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 2,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 9,
+            "hindawi-hallberg-97086179": 4
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 5,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -14,
+            "hindawi-hallberg-97086179": -12
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -44,
+            "hindawi-hallberg-97086179": -41
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -97,
+            "hindawi-hallberg-97086179": -95
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -174,
+            "hindawi-hallberg-97086179": -180
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 7,
+            "hindawi-hallberg-97086179": 2
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 6,
+            "hindawi-hallberg-97086179": -1
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -5,
+            "hindawi-hallberg-97086179": -16
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -46,
+            "hindawi-hallberg-97086179": -33
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -86,
+            "hindawi-hallberg-97086179": -92
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -167,
+            "hindawi-hallberg-97086179": -168
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 5,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 7,
+            "hindawi-hallberg-97086179": 5
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 3,
+            "hindawi-hallberg-97086179": 3
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -18,
+            "hindawi-hallberg-97086179": -8
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -51,
+            "hindawi-hallberg-97086179": -32
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -98,
+            "hindawi-hallberg-97086179": -87
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -178,
+            "hindawi-hallberg-97086179": -174
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 7,
+            "hindawi-hallberg-97086179": 4
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 2,
+            "hindawi-hallberg-97086179": 2
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -11,
+            "hindawi-hallberg-97086179": -12
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -40,
+            "hindawi-hallberg-97086179": -30
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -89,
+            "hindawi-hallberg-97086179": -86
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -168,
+            "hindawi-hallberg-97086179": -171
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 3,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 9,
+            "hindawi-hallberg-97086179": 4
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 2,
+            "hindawi-hallberg-97086179": -7
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 1,
+            "hindawi-hallberg-97086179": -12
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -29,
+            "hindawi-hallberg-97086179": -26
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -71,
+            "hindawi-hallberg-97086179": -61
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -145,
+            "hindawi-hallberg-97086179": -148
+          }
+        }
+      ],
+      "selected": {
+        "epoch": 2,
+        "threshold": 2.0,
+        "gains": {
+          "hindawi-hallberg-38039429": 6,
+          "hindawi-hallberg-97086179": 7
+        },
+        "artifact": {
+          "path": "ar.context-linear.json",
+          "sha256": "cdd8bc9fbf5a3a7056c978fe93c9819e43591e04efefda9d3689d11d5b92e511"
+        }
+      },
+      "baseline": {
+        "hindawi-hallberg-38039429": 12689,
+        "hindawi-hallberg-97086179": 12120
+      },
+      "training_tokens": 83557,
+      "alternative_targets": 3558
+    },
+    "local": {
+      "center": [
+        -0.04991358518600464,
+        -8.52718448638916,
+        7.401190280914307,
+        8.477270126342773,
+        0.09266728162765503,
+        0.11225869506597519,
+        0.0032911666203290224,
+        0.005337673705071211,
+        0.06128750368952751,
+        0.03154732659459114,
+        9.574302384862676e-05,
+        0.3691132962703705,
+        0.020656557753682137,
+        0.013583541847765446,
+        0.027789413928985596,
+        0.002333736279979348,
+        0.0,
+        0.012075589038431644,
+        0.0,
+        0.1036418229341507,
+        0.14432063698768616,
+        0.12414878606796265,
+        0.07378794997930527,
+        0.005726629868149757,
+        0.006971288938075304,
+        0.10888375341892242,
+        0.0270773246884346,
+        0.0013164666015654802,
+        0.1993190348148346,
+        0.002866306807845831,
+        0.011674664914608002,
+        0.015432578511536121,
+        0.0054274327121675014,
+        0.0067139798775315285,
+        0.0022679129615426064,
+        2.9919696316937916e-05,
+        0.10762713104486465,
+        0.30072885751724243,
+        0.9784099459648132,
+        0.002142250305041671,
+        0.016419928520917892,
+        0.1316586285829544,
+        0.18848159909248352,
+        0.2263963520526886,
+        0.168411985039711,
+        0.12283830344676971,
+        0.0940675213932991,
+        0.0809267908334732,
+        0.11902055144309998,
+        0.5,
+        0.912036120891571,
+        2.1844849586486816,
+        0.6561508774757385,
+        0.26169562339782715,
+        0.0779707282781601,
+        0.061730314046144485,
+        0.0024893186055123806,
+        0.00013164666597731411,
+        0.010842897929251194,
+        0.012494464404881,
+        0.0,
+        0.3301817774772644,
+        0.004320404026657343,
+        0.0066541400738060474,
+        0.00522996298968792,
+        0.001855021109804511,
+        0.0,
+        0.008808358572423458,
+        0.0,
+        0.09784936904907227,
+        0.035592470318078995,
+        0.032462868839502335,
+        0.010035065934062004,
+        0.0016515671741217375,
+        0.0,
+        0.0035365079529583454,
+        0.0014421293744817376,
+        5.983938990539173e-06,
+        0.10280407220125198,
+        0.0003351006016600877,
+        0.00319542340002954,
+        0.0015498402062803507,
+        0.001819117460399866,
+        0.0,
+        0.0005146187613718212,
+        0.0,
+        0.06045573577284813,
+        0.04188757389783859
+      ],
+      "scale": [
+        0.13795354962348938,
+        4.052970886230469,
+        4.047446250915527,
+        4.121706008911133,
+        0.28996649384498596,
+        0.3156854212284088,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.23985764384269714,
+        0.1747920960187912,
+        0.10000000149011612,
+        0.48256611824035645,
+        0.14223214983940125,
+        0.11575452238321304,
+        0.16436947882175446,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10922381281852722,
+        0.10000000149011612,
+        0.3047962486743927,
+        0.35141560435295105,
+        0.32975220680236816,
+        0.26142627000808716,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.31149423122406006,
+        0.16230927407741547,
+        0.10000000149011612,
+        0.39948955178260803,
+        0.10000000149011612,
+        0.10741711407899857,
+        0.12326599657535553,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.3099098205566406,
+        0.45857635140419006,
+        0.14534114301204681,
+        0.10000000149011612,
+        0.12708427011966705,
+        0.3381202816963196,
+        0.10000000149011612,
+        0.41849979758262634,
+        0.37423285841941833,
+        0.32825249433517456,
+        0.29192349314689636,
+        0.2727234661579132,
+        0.32381364703178406,
+        0.5000014901161194,
+        0.28324323892593384,
+        1.5014395713806152,
+        0.47499290108680725,
+        0.43955907225608826,
+        0.26812630891799927,
+        0.24066580832004547,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10356347262859344,
+        0.11107847094535828,
+        0.10000000149011612,
+        0.4702798128128052,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.29711177945137024,
+        0.18527236580848694,
+        0.1772264689207077,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.3037037253379822,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.23832997679710388,
+        0.20033283531665802
+      ],
+      "history": [
+        {
+          "epoch": 1,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -1,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 3,
+            "hindawi-hallberg-97086179": -2
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 9,
+            "hindawi-hallberg-97086179": 5
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -4,
+            "hindawi-hallberg-97086179": 5
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -41,
+            "hindawi-hallberg-97086179": -26
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -80,
+            "hindawi-hallberg-97086179": -73
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -168,
+            "hindawi-hallberg-97086179": -176
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 2,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 6,
+            "hindawi-hallberg-97086179": 3
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 3,
+            "hindawi-hallberg-97086179": -1
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -7,
+            "hindawi-hallberg-97086179": -6
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -30,
+            "hindawi-hallberg-97086179": -7
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -69,
+            "hindawi-hallberg-97086179": -39
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -131,
+            "hindawi-hallberg-97086179": -139
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 6,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 5,
+            "hindawi-hallberg-97086179": -1
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -8,
+            "hindawi-hallberg-97086179": 15
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -7,
+            "hindawi-hallberg-97086179": 10
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -58,
+            "hindawi-hallberg-97086179": -12
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -123,
+            "hindawi-hallberg-97086179": -104
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 6,
+            "hindawi-hallberg-97086179": 2
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 9,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -2,
+            "hindawi-hallberg-97086179": 14
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -11,
+            "hindawi-hallberg-97086179": 12
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -46,
+            "hindawi-hallberg-97086179": -24
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -111,
+            "hindawi-hallberg-97086179": -90
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 5,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 8,
+            "hindawi-hallberg-97086179": 3
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 7,
+            "hindawi-hallberg-97086179": 8
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -12,
+            "hindawi-hallberg-97086179": 9
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -25,
+            "hindawi-hallberg-97086179": -16
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -85,
+            "hindawi-hallberg-97086179": -43
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -132,
+            "hindawi-hallberg-97086179": -138
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 5,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 8,
+            "hindawi-hallberg-97086179": 6
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 9,
+            "hindawi-hallberg-97086179": 9
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -12,
+            "hindawi-hallberg-97086179": 10
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -19,
+            "hindawi-hallberg-97086179": 14
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -49,
+            "hindawi-hallberg-97086179": -36
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -114,
+            "hindawi-hallberg-97086179": -98
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 5,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 8,
+            "hindawi-hallberg-97086179": 6
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 9,
+            "hindawi-hallberg-97086179": 2
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -14,
+            "hindawi-hallberg-97086179": 21
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -28,
+            "hindawi-hallberg-97086179": -5
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -49,
+            "hindawi-hallberg-97086179": -40
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -111,
+            "hindawi-hallberg-97086179": -114
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 5,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 10,
+            "hindawi-hallberg-97086179": 6
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 8,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": -1,
+            "hindawi-hallberg-97086179": 14
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -27,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -57,
+            "hindawi-hallberg-97086179": -39
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -99,
+            "hindawi-hallberg-97086179": -106
+          }
+        }
+      ],
+      "selected": {
+        "epoch": 6,
+        "threshold": 1.5,
+        "gains": {
+          "hindawi-hallberg-38039429": 9,
+          "hindawi-hallberg-97086179": 9
+        },
+        "artifact": {
+          "path": "ar.context-local.json",
+          "sha256": "cb5ea6091e87df702a9613fab9e37b70516f5ab998716fa5b9caf846a2cd24c9"
+        }
+      },
+      "baseline": {
+        "hindawi-hallberg-38039429": 12689,
+        "hindawi-hallberg-97086179": 12120
+      },
+      "training_tokens": 83557,
+      "alternative_targets": 3558
+    },
+    "context": {
+      "center": [
+        -0.04991358518600464,
+        -8.52718448638916,
+        7.401190280914307,
+        8.477270126342773,
+        0.09266728162765503,
+        0.11225869506597519,
+        0.0032911666203290224,
+        0.005337673705071211,
+        0.06128750368952751,
+        0.03154732659459114,
+        9.574302384862676e-05,
+        0.3691132962703705,
+        0.020656557753682137,
+        0.013583541847765446,
+        0.027789413928985596,
+        0.002333736279979348,
+        0.0,
+        0.012075589038431644,
+        0.0,
+        0.1036418229341507,
+        0.14432063698768616,
+        0.12414878606796265,
+        0.07378794997930527,
+        0.005726629868149757,
+        0.006971288938075304,
+        0.10888375341892242,
+        0.0270773246884346,
+        0.0013164666015654802,
+        0.1993190348148346,
+        0.002866306807845831,
+        0.011674664914608002,
+        0.015432578511536121,
+        0.0054274327121675014,
+        0.0067139798775315285,
+        0.0022679129615426064,
+        2.9919696316937916e-05,
+        0.10762713104486465,
+        0.30072885751724243,
+        0.9784099459648132,
+        0.002142250305041671,
+        0.016419928520917892,
+        0.1316586285829544,
+        0.18848159909248352,
+        0.2263963520526886,
+        0.168411985039711,
+        0.12283830344676971,
+        0.0940675213932991,
+        0.0809267908334732,
+        0.11902055144309998,
+        0.5,
+        0.912036120891571,
+        2.1844849586486816,
+        0.6561508774757385,
+        0.26169562339782715,
+        0.0779707282781601,
+        0.061730314046144485,
+        0.0024893186055123806,
+        0.00013164666597731411,
+        0.010842897929251194,
+        0.012494464404881,
+        0.0,
+        0.3301817774772644,
+        0.004320404026657343,
+        0.0066541400738060474,
+        0.00522996298968792,
+        0.001855021109804511,
+        0.0,
+        0.008808358572423458,
+        0.0,
+        0.09784936904907227,
+        0.035592470318078995,
+        0.032462868839502335,
+        0.010035065934062004,
+        0.0016515671741217375,
+        0.0,
+        0.0035365079529583454,
+        0.0014421293744817376,
+        5.983938990539173e-06,
+        0.10280407220125198,
+        0.0003351006016600877,
+        0.00319542340002954,
+        0.0015498402062803507,
+        0.001819117460399866,
+        0.0,
+        0.0005146187613718212,
+        0.0,
+        0.06045573577284813,
+        0.04188757389783859,
+        -8.330842018127441,
+        -8.362570762634277,
+        -10.290319442749023,
+        -10.223776817321777,
+        -8.719315528869629,
+        -9.7653169631958,
+        -10.371392250061035,
+        -5.5439910888671875,
+        -10.070230484008789,
+        -9.992273330688477,
+        -9.601579666137695,
+        -10.272583961486816,
+        -9.296326637268066,
+        -10.16853141784668,
+        -10.535672187805176,
+        -8.073663711547852,
+        -6.942192077636719,
+        0.7796833515167236,
+        0.0014840168878436089,
+        0.012279042974114418,
+        0.10477877408266068,
+        0.14871187508106232,
+        0.17536531388759613,
+        0.13818112015724182,
+        0.09629354625940323,
+        0.07622341811656952,
+        0.06194573640823364,
+        0.0938640683889389,
+        0.878980815410614,
+        -9.05101490020752,
+        -8.702123641967773,
+        -11.008235931396484,
+        -10.908228874206543,
+        -9.24648666381836,
+        -10.409292221069336,
+        -11.08127498626709,
+        -5.931089878082275,
+        -10.812973022460938,
+        -10.65797233581543,
+        -10.264782905578613,
+        -10.97083568572998,
+        -9.87015151977539,
+        -10.86060905456543,
+        -11.256290435791016,
+        -8.60229778289795,
+        -7.504360675811768,
+        0.8362076282501221,
+        0.00146008119918406,
+        0.008377514779567719,
+        0.11058319360017776,
+        0.15558938682079315,
+        0.17335471510887146,
+        0.1529255509376526,
+        0.1068611815571785,
+        0.08443338423967361,
+        0.06357336789369583,
+        0.09643716365098953,
+        0.9390116930007935,
+        -9.138108253479004,
+        -9.292521476745605,
+        -11.472973823547363,
+        -11.457274436950684,
+        -10.42326831817627,
+        -10.99953556060791,
+        -11.574406623840332,
+        -5.961429119110107,
+        -11.226547241210938,
+        -11.304627418518066,
+        -10.664040565490723,
+        -11.416062355041504,
+        -9.850967407226562,
+        -11.386528968811035,
+        -11.712751388549805,
+        -9.341314315795898,
+        -7.790149211883545,
+        0.8342449069023132,
+        0.0016515671741217375,
+        0.00913149118423462,
+        0.11422143131494522,
+        0.16263499855995178,
+        0.21477554738521576,
+        0.10847684741020203,
+        0.10840503871440887,
+        0.08093876391649246,
+        0.07278863340616226,
+        0.11058319360017776,
+        0.9773567914962769,
+        -8.546077728271484,
+        -8.689970970153809,
+        -10.764647483825684,
+        -10.744880676269531,
+        -9.480464935302734,
+        -10.268598556518555,
+        -10.858522415161133,
+        -5.655401229858398,
+        -10.485509872436523,
+        -10.539542198181152,
+        -9.991937637329102,
+        -10.703434944152832,
+        -9.2574462890625,
+        -10.690203666687012,
+        -11.000564575195312,
+        -8.731742858886719,
+        -7.374382972717285,
+        0.7801021933555603,
+        0.0018669889541342854,
+        0.013415991328656673,
+        0.10573620349168777,
+        0.15296344459056854,
+        0.19482508301734924,
+        0.1304977387189865,
+        0.09904616326093674,
+        0.07806646823883057,
+        0.0661943331360817,
+        0.10273226350545883,
+        0.9179123044013977
+      ],
+      "scale": [
+        0.13795354962348938,
+        4.052970886230469,
+        4.047446250915527,
+        4.121706008911133,
+        0.28996649384498596,
+        0.3156854212284088,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.23985764384269714,
+        0.1747920960187912,
+        0.10000000149011612,
+        0.48256611824035645,
+        0.14223214983940125,
+        0.11575452238321304,
+        0.16436947882175446,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10922381281852722,
+        0.10000000149011612,
+        0.3047962486743927,
+        0.35141560435295105,
+        0.32975220680236816,
+        0.26142627000808716,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.31149423122406006,
+        0.16230927407741547,
+        0.10000000149011612,
+        0.39948955178260803,
+        0.10000000149011612,
+        0.10741711407899857,
+        0.12326599657535553,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.3099098205566406,
+        0.45857635140419006,
+        0.14534114301204681,
+        0.10000000149011612,
+        0.12708427011966705,
+        0.3381202816963196,
+        0.10000000149011612,
+        0.41849979758262634,
+        0.37423285841941833,
+        0.32825249433517456,
+        0.29192349314689636,
+        0.2727234661579132,
+        0.32381364703178406,
+        0.5000014901161194,
+        0.28324323892593384,
+        1.5014395713806152,
+        0.47499290108680725,
+        0.43955907225608826,
+        0.26812630891799927,
+        0.24066580832004547,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10356347262859344,
+        0.11107847094535828,
+        0.10000000149011612,
+        0.4702798128128052,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.29711177945137024,
+        0.18527236580848694,
+        0.1772264689207077,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.3037037253379822,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.23832997679710388,
+        0.20033283531665802,
+        4.649576187133789,
+        4.7757768630981445,
+        3.9750595092773438,
+        4.015710830688477,
+        4.532474517822266,
+        4.284537315368652,
+        3.955763101577759,
+        5.193508148193359,
+        4.115128517150879,
+        4.1276702880859375,
+        4.215880393981934,
+        3.984783411026001,
+        4.798451900482178,
+        4.104705333709717,
+        3.9194676876068115,
+        4.7516937255859375,
+        4.613277435302734,
+        0.4144614040851593,
+        0.10000000149011612,
+        0.1101287454366684,
+        0.3062690794467926,
+        0.1020880714058876,
+        0.38028040528297424,
+        0.3450910151004791,
+        0.2949942648410797,
+        0.26535603404045105,
+        0.24105769395828247,
+        0.29164037108421326,
+        0.3261505365371704,
+        4.160524368286133,
+        4.4861226081848145,
+        3.0115654468536377,
+        3.105301856994629,
+        4.062744140625,
+        3.5655226707458496,
+        2.975379705429077,
+        5.182465553283691,
+        3.1933226585388184,
+        3.313563585281372,
+        3.4857828617095947,
+        3.0484156608581543,
+        4.324234485626221,
+        3.222203493118286,
+        2.8818156719207764,
+        4.405272483825684,
+        4.369009971618652,
+        0.3700881600379944,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.31361621618270874,
+        0.10000000149011612,
+        0.3785547614097595,
+        0.3599168062210083,
+        0.30893760919570923,
+        0.27803748846054077,
+        0.24399212002754211,
+        0.2951907217502594,
+        0.23930957913398743,
+        4.025574207305908,
+        4.081450939178467,
+        2.052734136581421,
+        2.1372857093811035,
+        2.9013867378234863,
+        2.7979516983032227,
+        1.9515658617019653,
+        5.207630157470703,
+        2.4064855575561523,
+        2.336001396179199,
+        2.930631637573242,
+        2.1377508640289307,
+        4.33164119720459,
+        2.321636438369751,
+        1.8108038902282715,
+        3.9242324829101562,
+        4.311736583709717,
+        0.3718617856502533,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.31808096170425415,
+        0.10000000149011612,
+        0.4106677770614624,
+        0.3109826445579529,
+        0.3108922243118286,
+        0.2727418541908264,
+        0.2597900331020355,
+        0.31361621618270874,
+        0.1487637162208557,
+        4.462652683258057,
+        4.535435676574707,
+        3.3885397911071777,
+        3.4314675331115723,
+        3.9934887886047363,
+        3.783597946166992,
+        3.3590354919433594,
+        5.218200206756592,
+        3.625039577484131,
+        3.5626730918884277,
+        3.786452293395996,
+        3.433422565460205,
+        4.795778274536133,
+        3.5127367973327637,
+        3.303675889968872,
+        4.397506237030029,
+        4.5255327224731445,
+        0.41417843103408813,
+        0.10000000149011612,
+        0.11504817008972168,
+        0.30750060081481934,
+        0.10412320494651794,
+        0.39606717228889465,
+        0.33685123920440674,
+        0.298724889755249,
+        0.26827695965766907,
+        0.24862223863601685,
+        0.30360978841781616,
+        0.2744990587234497
+      ],
+      "history": [
+        {
+          "epoch": 1,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 1,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 3,
+            "hindawi-hallberg-97086179": -1
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 9,
+            "hindawi-hallberg-97086179": 8
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -23,
+            "hindawi-hallberg-97086179": -5
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -93,
+            "hindawi-hallberg-97086179": -39
+          }
+        },
+        {
+          "epoch": 1,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -128,
+            "hindawi-hallberg-97086179": -121
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 1,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 5
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 7,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 10,
+            "hindawi-hallberg-97086179": 12
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -18,
+            "hindawi-hallberg-97086179": -8
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -71,
+            "hindawi-hallberg-97086179": -25
+          }
+        },
+        {
+          "epoch": 2,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -129,
+            "hindawi-hallberg-97086179": -118
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 1,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 2
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 10,
+            "hindawi-hallberg-97086179": 7
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 8,
+            "hindawi-hallberg-97086179": 18
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -16,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -52,
+            "hindawi-hallberg-97086179": -35
+          }
+        },
+        {
+          "epoch": 3,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -123,
+            "hindawi-hallberg-97086179": -85
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 6,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 11,
+            "hindawi-hallberg-97086179": 10
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 9,
+            "hindawi-hallberg-97086179": 16
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": 8,
+            "hindawi-hallberg-97086179": 21
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -32,
+            "hindawi-hallberg-97086179": 9
+          }
+        },
+        {
+          "epoch": 4,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -98,
+            "hindawi-hallberg-97086179": -55
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 1,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 2,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 8,
+            "hindawi-hallberg-97086179": 4
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 13,
+            "hindawi-hallberg-97086179": 0
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -22,
+            "hindawi-hallberg-97086179": -25
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -55,
+            "hindawi-hallberg-97086179": -72
+          }
+        },
+        {
+          "epoch": 5,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -123,
+            "hindawi-hallberg-97086179": -113
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 1,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 7,
+            "hindawi-hallberg-97086179": 3
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 3,
+            "hindawi-hallberg-97086179": 6
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 3,
+            "hindawi-hallberg-97086179": 6
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -15,
+            "hindawi-hallberg-97086179": -24
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -61,
+            "hindawi-hallberg-97086179": -52
+          }
+        },
+        {
+          "epoch": 6,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -111,
+            "hindawi-hallberg-97086179": -109
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 2,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 4,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 7,
+            "hindawi-hallberg-97086179": -1
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 0,
+            "hindawi-hallberg-97086179": 14
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 2,
+            "hindawi-hallberg-97086179": -4
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": -19,
+            "hindawi-hallberg-97086179": -35
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -55,
+            "hindawi-hallberg-97086179": -58
+          }
+        },
+        {
+          "epoch": 7,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -105,
+            "hindawi-hallberg-97086179": -121
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 4.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 2,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 3.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 5,
+            "hindawi-hallberg-97086179": 1
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 2.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 6,
+            "hindawi-hallberg-97086179": 4
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 1.5,
+          "gains": {
+            "hindawi-hallberg-38039429": 8,
+            "hindawi-hallberg-97086179": 12
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 1.0,
+          "gains": {
+            "hindawi-hallberg-38039429": 12,
+            "hindawi-hallberg-97086179": 6
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 0.75,
+          "gains": {
+            "hindawi-hallberg-38039429": 13,
+            "hindawi-hallberg-97086179": -23
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 0.5,
+          "gains": {
+            "hindawi-hallberg-38039429": -39,
+            "hindawi-hallberg-97086179": -54
+          }
+        },
+        {
+          "epoch": 8,
+          "threshold": 0.25,
+          "gains": {
+            "hindawi-hallberg-38039429": -102,
+            "hindawi-hallberg-97086179": -105
+          }
+        }
+      ],
+      "selected": {
+        "epoch": 4,
+        "threshold": 0.75,
+        "gains": {
+          "hindawi-hallberg-38039429": 8,
+          "hindawi-hallberg-97086179": 21
+        },
+        "artifact": {
+          "path": "ar.context-context.json",
+          "sha256": "6300be94c805ba7046f055a31fa2dc3bcba9ffc67fef36d5bd7c97e25f94e1f0"
+        }
+      },
+      "baseline": {
+        "hindawi-hallberg-38039429": 12689,
+        "hindawi-hallberg-97086179": 12120
+      },
+      "training_tokens": 83557,
+      "alternative_targets": 3558
+    }
+  },
+  "seeds": [
+    301230,
+    301231
+  ]
+}

@@ -9,6 +9,111 @@ stage comparisons passing. The raw F16 Hebrew colon mismatch remains. The [nativ
 preserved 493 scores. Neither model recovered any of seven new lines
 per language at either precision. Both remain unpublished.
 
+## Contextual Arabic POS reranking
+
+Matched linear and neural fits use 95,999 permitted Arabic written
+tokens. The local neural fit adds four tags on each of PADT and PUD.
+The contextual fit adds five tags on the independent passage audit
+and falls below the release on PADT and PUD.
+[Recipe and results](docs/validation/nlp/arabic-context-rank/README.md)
+
+## Arabic morphology-aware POS reranking
+
+The morphology reranker loses two correct tags on PADT and gains three
+on PUD. A separate audit adds 63 independently annotated modern and
+classical Arabic passages, including hadith and jurisprudence. Native
+literal components reach 82.18% POS on matched spans after overlap
+screening. [Protocol and evidence](docs/validation/nlp/arabic-morph-rerank/README.md)
+
+## Arabic POS across three clitic splitters
+
+A chooser trained on two permissive Hindawi development works reaches
+94.93% on PADT, with 33 more correct tags than the released Q8. It also
+gains 66 tags on the two reserved Hindawi works and 13 on PUD. The fit
+remains experimental. [Recipe and evidence](docs/validation/nlp/arabic-split-choice/README.md)
+
+## Hebrew POS with auxiliary entity supervision
+
+The matched contextual fits tie the independent neural ranker on
+government development. The independent ranker reaches 84.17% on
+58,198 labels from 16 newly reserved IAHLT Wiki articles.
+[Protocol and comparison](docs/validation/nlp/hebrew-government/README.md#entity-supervised-pos)
+
+## Hebrew proper-name evidence
+
+Pinned a permissive gazetteer with 15,564 distinct Hebrew spellings
+and evaluated a common-noun versus proper-noun correction. It gains
+nine correct tags on a second IAHLT Wiki audit and loses 123 on the
+website documents. The correction remains experimental.
+[Source and benchmark](docs/validation/nlp/hebrew-government/README.md#proper-name-evidence)
+
+## Focused Hebrew POS corrections
+
+The local and context fits add six and three correct tags on the
+screened IAHLT Wiki test. The new evaluation shows that fixing
+every noun, adjective and verb swap would bring the independent
+neural ranker to 89.28%. Proper nouns predicted as common nouns account
+for 350 errors. [Recipe and evidence](docs/validation/nlp/hebrew-government/README.md#focused-token-context)
+
+## Sentence-level Hebrew POS decoding
+
+The Viterbi and marginal transition decoders fall short of the
+independent neural ranker on guarded government development. The
+independent ranker reaches 89.09% on a new 35,621-word website audit.
+[Protocol and benchmark](docs/validation/nlp/hebrew-government/README.md#sentence-level-pos-decoding)
+
+## Nonlinear Hebrew POS reranking
+
+A two-seed residual fit adds 154 correct tags over the matched linear
+ranker on the 91-document Knesset website audit. It reaches 88.25%
+on research abstracts and gains on all three transfer panels. The
+fit remains experimental.
+[Recipe and benchmark](docs/validation/nlp/hebrew-government/README.md#nonlinear-residual-reranking)
+
+## Mixed-source Hebrew POS reranking
+
+A ranker using government, Knesset and historical Hebrew training labels
+raises POS on 30,545 independently reserved research words from 78.84%
+to 85.56%. It adds correct tags on all three transfer panels. The 95%
+release gate remains open.
+[Source and recipe](docs/validation/nlp/hebrew-government/README.md#mixed-source-reranking)
+
+## Hebrew contextual POS continuation
+
+Updating the upper sentence encoder adds 127 correct tags over a matched
+classifier fit on 12,989 newly reserved government words. The context
+continuation improves over the previous government head on both historical
+Hebrew panels. The government and general Hebrew release criteria remain
+open. [Recipe and native F32 and Q8 results](docs/validation/nlp/hebrew-government/README.md#contextual-encoder-continuation)
+
+## Hebrew government POS reranking
+
+A spelling and context reranker adds 3,105 correct tags on a newly reserved
+44,066-word government panel. It uses document-fold counts and the existing
+native Q8 scores. Government accuracy reaches 88.00%. Knesset and historical
+Hebrew regress, so the reranker remains an evaluation experiment.
+[Protocol and comparison](docs/validation/nlp/hebrew-government/README.md#reranking-the-top-three-pos-tags)
+
+## Pointed input for general Hebrew
+
+The general Hebrew checkpoint now uses bare spellings internally for POS and segmentation while returning the original pointed text and byte offsets. It recovers 114 correct tags on the frozen *Sha’arei Teshuvah* audit, from 37.23% to 86.58%. The sequence decoder ties the matched fit on both bare transfer panels. [Benchmarks and validation](docs/validation/nlp/hebrew-clitics/README.md#held-out-historical-transfer-and-sequence-decoding)
+
+## Historical Hebrew POS and splitter specialization
+
+The published general Hebrew model scores 77.84% on the held-out Rashi and Maharil panel. The adapted splitter with the same POS weights reaches 78.25%. The dedicated historical POS fit reaches 77.43%. [Matched training, Q8 verification and crossed splitter tests](docs/validation/nlp/hebrew-clitics/README.md#historical-hebrew-specialist-and-splitter-ablation)
+
+## Post-Rabbinic Hebrew POS replay
+
+Added the screened, manually annotated original post-Rabbinic treebank. Replay raises POS from 70.73% to 73.02% on reserved Rashi and Maharil passages. It scores 94.45% pointed and 92.02% bare on the five Biblical books. The published clitic checkpoint remains in use. [Source, matched fits and native tests](docs/validation/nlp/hebrew-clitics/README.md#manually-annotated-post-rabbinic-hebrew)
+
+## Biblical Hebrew vowel supervision
+
+Added a screened vowel supervision dataset from 51 public-domain Kaufmann Mishnah tractates. The matched fit with MACULA and Mishnah vowel supervision reaches 94.58% pointed and 92.22% bare word POS on five held-out books. The published clitic model remains in use. [Source, quantization and native comparisons](docs/validation/nlp/hebrew-clitics/README.md#vowel-supervision-for-bare-word-pos)
+
+## Biblical Hebrew rare-spelling comparison
+
+A native bare-spelling backoff adds 16 correct pointed POS tags on five held-out books. The backoff and a training-form prior together reach 94.97% pointed and 92.35% bare. An auxiliary morphology head improves the Ruth development scores but loses 23 pointed tags relative to its matched control on the five books. The published checkpoint stays in use. [Experiment receipts](docs/validation/nlp/hebrew-clitics/README.md#spelling-backoff-and-morphology-supervision)
+
 ## Biblical Hebrew clitic supervision
 
 The new checkpoint adds literal segmentation and component POS to the 31-book Biblical Hebrew fit. It learns from aligned MACULA morphology and exposes the results through native JSON, including source cantillation. The optional selector uses a separate verified GGUF. [Training and tests](docs/validation/nlp/hebrew-clitics/README.md)
