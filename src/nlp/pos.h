@@ -45,8 +45,8 @@ class Tagger {
     }
     static bool is_hebrew_accent(char32_t c) { return c >= 0x0591 && c <= 0x05af; }
     static bool is_hebrew_point(char32_t c) {
-        return (c >= 0x05b0 && c <= 0x05bd) || c == 0x05bf || c == 0x05c1 || c == 0x05c2 ||
-               c == 0x05c4 || c == 0x05c5 || c == 0x05c7;
+        return (c >= 0x05b0 && c <= 0x05bd) || c == 0x05bf || c == 0x05c1 || c == 0x05c2 || c == 0x05c4 ||
+               c == 0x05c5 || c == 0x05c7;
     }
     bool ignore_hebrew_mark(char32_t c) const {
         return is_hebrew_accent(c) || (strip_hebrew_vowels && is_hebrew_point(c));
@@ -230,8 +230,7 @@ public:
             if (!strip_hebrew_accents && !strip_hebrew_vowels) continue;
             // The token and its byte offsets remain in the original document.
             auto u = py_str::from_utf8(surface.back());
-            if (!std::any_of(u.begin(), u.end(), [](char32_t c) { return c >= 0x05d0 && c <= 0x05ea; }))
-                continue;
+            if (!std::any_of(u.begin(), u.end(), [](char32_t c) { return c >= 0x05d0 && c <= 0x05ea; })) continue;
             auto last = std::remove_if(u.begin(), u.end(), [&](char32_t c) { return ignore_hebrew_mark(c); });
             if (last != u.end()) {
                 u.erase(last, u.end());
@@ -282,8 +281,7 @@ public:
             if (collect) append(out.pos_logits, scores);
             // The biblical projection omits punctuation. Keep standalone
             // maqaf, paseq and sof pasuq out of the stem classes.
-            if (strip_hebrew_accents && (expanded[i] == "\u05be" || expanded[i] == "\u05c0" ||
-                                         expanded[i] == "\u05c3"))
+            if (strip_hebrew_accents && (expanded[i] == "\u05be" || expanded[i] == "\u05c0" || expanded[i] == "\u05c3"))
                 return std::string("PUNCT");
             const auto best = std::max_element(scores.begin() + 4, scores.end());
             if (!hebrew_names.empty() && word && *best - scores[propn_index] <= hebrew_name_margin &&
@@ -292,8 +290,7 @@ public:
             return tags[best - scores.begin()];
         };
         if (!spans) {
-            for (size_t j = 0; j < indices.size(); ++j)
-                out.pos_tags.push_back(classify(indices[j], &surface[j], true));
+            for (size_t j = 0; j < indices.size(); ++j) out.pos_tags.push_back(classify(indices[j], &surface[j], true));
             if (!restore_hebrew_accents) return;
             out.segment_pos.resize(indices.size());
         }
@@ -312,7 +309,7 @@ public:
                             { start, end, classify(first + k, first + k == indices[j] ? &surface[j] : nullptr) });
                     } else {
                         out.segment_pos[j].push_back(first + k == indices[j] ? out.pos_tags[j]
-                                                                            : classify(first + k, nullptr));
+                                                                             : classify(first + k, nullptr));
                     }
                     start = end;
                 }
