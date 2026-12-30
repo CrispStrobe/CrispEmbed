@@ -1,3 +1,11 @@
+## Focused Hebrew POS corrections
+
+The local and context fits add six and three correct tags on the
+screened IAHLT Wiki test. The new evaluation shows that fixing
+every noun, adjective and verb swap would bring the independent
+neural ranker to 89.28%. Proper nouns predicted as common nouns account
+for 350 errors. [Recipe and evidence](docs/validation/nlp/hebrew-government/README.md#focused-token-context)
+
 ## Sentence-level Hebrew POS decoding
 
 The Viterbi and marginal transition decoders fall short of the

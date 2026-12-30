@@ -1,3 +1,10 @@
+## Hebrew POS on IAHLT Wiki
+
+The independent neural ranker scores 85.06% on 7,370 written-word tags
+across seven articles. The local and nearby-context corrections reach
+85.14% and 85.10%. The published general model scores 81.34%.
+[Benchmark](docs/validation/nlp/hebrew-government/README.md#focused-token-context)
+
 ## Hebrew POS on held-out web documents
 
 On 72 reserved web documents, the independent neural ranker reaches
