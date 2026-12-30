@@ -128,9 +128,9 @@ On 8,560 pointed targets in 22 reserved surahs, [contextual adaptation](docs/val
 
 On 10,264 targets in 22 reserved surahs, expanded supervision reaches 89.78% and 89.59% pointed agreement across two seeds, gaining 12.15 and 12.33 points over the matched continuations. Gains with vowels removed are 0.57 and 0.94 points. The grammar fits lose about two points on pointed nominal and finite-verb labels against the matched controls. Both mixed exports match all 880 development decisions per seed. [Training and native benchmarks](docs/validation/nlp/tafsir-grammar/README.md)
 
-## Eynollah models for old print — 28 December 2026
+## Qurʾanic POS retention across spellings
 
-F16 on a four-core x86 machine: the text line model takes 0.93 s per tile with four threads and 2.4 s with one, against 0.95 s and 3.2 s for the original in ONNX Runtime. Line OCR takes 0.23 s and 0.54 s per line. See the [measurements](tests/results/htr/eynollah/README.md).
+Teacher supervision across both spelling views raises pointed agreement to 91.59% and 91.95% on 10,264 targets. The fits repair a net 186 and 242 previous grammar decisions. Relative to the new equal-update continuations, the gains are 56 and 101 decisions. [Benchmarks and tensor precision](docs/validation/nlp/tafsir-retention/README.md)
 
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
@@ -151,6 +151,10 @@ The [matched continuations](docs/validation/nlp/arabic-split-distillation/README
 ## Weighted Ancient Greek POS — 28 December 2026
 
 The [weighted Greek POS GGUF](docs/validation/nlp/greek-loss/README.md) scores 88.66% on Perseus and 81.86% on overlap-screened PROIEL. Its Q8 export matches the 143-token native precision panel. A second seed regressed by 0.52 points on Perseus against its matched control.
+
+## Eynollah models for old print — 28 December 2026
+
+F16 on a four-core x86 machine: the text line model takes 0.93 s per tile with four threads and 2.4 s with one, against 0.95 s and 3.2 s for the original in ONNX Runtime. Line OCR takes 0.23 s and 0.54 s per line. See the [measurements](tests/results/htr/eynollah/README.md).
 
 ## Arabic name recognition — 27 December 2026
 

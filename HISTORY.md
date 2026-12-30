@@ -150,6 +150,30 @@ The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) co
 
 Two matched fits add whole-word preposition, conjunction, particle and pronominal labels from the CC BY 4.0 Tafsir Center annotations. The sealed evaluation covers reserved surahs, supplied-token and raw PADT and PUD, and native Q8 and mixed-precision parity. The fits remain experimental after the nominal and PUD regressions. [Experiment and receipts](docs/validation/nlp/tafsir-grammar/README.md)
 
+## Qurʾanic POS training across spellings
+
+Two seeded continuations carry confident teacher predictions across pointed and unpointed views of the same training word. The held-out comparison covers projected grammar agreement, previously unseen normalized forms, modern treebanks and independent passage transfer. The quantization audit measures the sentence and character encoders, classifier and character lookup precision. [Training and native evaluation](docs/validation/nlp/tafsir-retention/README.md)
+
+## Optional Qurʾanic Arabic POS — 28 December 2026
+
+The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
+
+## Optional Biblical Hebrew POS — 28 December 2026
+
+The [biblical continuation](docs/validation/nlp/hebrew-biblical/README.md) raises pointed Jonah stem-tag agreement from 32.01% to 64.38% and reaches 64.20% on a second seed. HTB improves by 0.71 and 0.66 points. The existing Hebrew Q8 stays the default after an inconclusive Knesset comparison.
+
+## Persian proper-noun supervision — 28 December 2026
+
+The [Persian name comparison](docs/validation/nlp/persian-names/README.md) raises proper-noun F1 from 46.53% to 51.54% on PerDT. Overall POS rises from 93.10% to 93.22% there and falls from 84.94% to 83.98% on Seraji. Keep the existing default.
+
+## Arabic POS across clitic splits — 28 December 2026
+
+The [matched continuations](docs/validation/nlp/arabic-split-distillation/README.md) measured POS distillation between supplied and predicted splits. The distilled model scored 94.78% on PADT and 77.64% on PUD. The release scored 94.79% and 79.19%.
+
+## Weighted Ancient Greek POS — 28 December 2026
+
+Trained a weighted Ancient Greek POS model on the existing permitted Greek corpus. Perseus improved from 87.50% to 88.66%, and overlap-screened PROIEL fell by 0.02 points in the first run. The second seed lost 0.52 points on Perseus against its own control. See the [Greek loss comparison](docs/validation/nlp/greek-loss/README.md).
+
 ## Fine-tuned Kraken models — 28 December 2026
 
 A model trained with Kraken on 245 corrected newspaper lines reads another column with
@@ -189,26 +213,6 @@ seam outlines were not ported.
 pages with Kraken's rule. On a Persian page with notes in the margin the share of
 line pairs in the right order rises from 41.9 to 92.6 %. Left-to-right output is
 unchanged.
-
-## Optional Qurʾanic Arabic POS — 28 December 2026
-
-The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
-
-## Optional Biblical Hebrew POS — 28 December 2026
-
-The [biblical continuation](docs/validation/nlp/hebrew-biblical/README.md) raises pointed Jonah stem-tag agreement from 32.01% to 64.38% and reaches 64.20% on a second seed. HTB improves by 0.71 and 0.66 points. The existing Hebrew Q8 stays the default after an inconclusive Knesset comparison.
-
-## Persian proper-noun supervision — 28 December 2026
-
-The [Persian name comparison](docs/validation/nlp/persian-names/README.md) raises proper-noun F1 from 46.53% to 51.54% on PerDT. Overall POS rises from 93.10% to 93.22% there and falls from 84.94% to 83.98% on Seraji. Keep the existing default.
-
-## Arabic POS across clitic splits — 28 December 2026
-
-The [matched continuations](docs/validation/nlp/arabic-split-distillation/README.md) measured POS distillation between supplied and predicted splits. The distilled model scored 94.78% on PADT and 77.64% on PUD. The release scored 94.79% and 79.19%.
-
-## Weighted Ancient Greek POS — 28 December 2026
-
-Trained a weighted Ancient Greek POS model on the existing permitted Greek corpus. Perseus improved from 87.50% to 88.66%, and overlap-screened PROIEL fell by 0.02 points in the first run. The second seed lost 0.52 points on Perseus against its own control. See the [Greek loss comparison](docs/validation/nlp/greek-loss/README.md).
 
 ## Arabic entity decisions in native and browser analysis — 27 December 2026
 
