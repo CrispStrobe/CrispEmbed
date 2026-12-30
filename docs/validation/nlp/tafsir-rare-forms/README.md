@@ -44,6 +44,8 @@ The rights-reviewed Hallberg supplement provides editor-supplied Arabic text for
 
 The count uses the source tokenizer and excludes headings and fragments only where the existing length and citation filters catch them. The 4,488 sentences are an annotation pool. The matched fit uses its original pinned data. [Screening receipt](source-screen.json)
 
+The follow-up trains on automatic agreement labels from a screened subset of al-Ḫwārizmī and Ibn al-Ǧawzī. It reserves Cheikho as a separate work for annotation. [Classical prose replay](../tafsir-classical-replay/README.md)
+
 The new Averroes Müller 1859 witness adds unproofread, page-indexed CC BY 4.0 Arabic OCR. The Latin Pococke 1671 and Baeumker 1892–95 acquisitions provide public-domain facsimiles. ALCorpus witnesses supply alignment and lexical-equivalence data. These are candidates for separate Arabic and Latin reviews with explicit POS labels and whole-work splits. [Averroes OCR receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/a2cf35f988c9de4d749cb30ab536916581b87616/audit/historical-etext-25c08563d591059c7ca338c810b0f5ca0336d43782cbe42de5e712cccf1c03a1.json) · [Arabico-Latin edition pins](https://github.com/CrispStrobe/CrispFolio/blob/0d76f0d9bf7505d4be6a1e49db506102dc84ac91/tool/publish_arabico_latin.py) · [ALCorpus lexical evaluation](https://github.com/CrispStrobe/CrispFolio/blob/23b9730076370b8290b3dc8d6918f888ab253207/docs/alcorpus-evaluation.md)
 
 ## Reproduce

@@ -1,0 +1,73 @@
+{
+  "registry": "https://raw.githubusercontent.com/CrispStrobe/CrispFolio/23b9730076370b8290b3dc8d6918f888ab253207/tool/hq_arabic_classical_supplement.json",
+  "registry_sha256": "376ae751a63b279cddfd6ec88a83413665abe60236b58c67829b45b01c0edc95",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "doi": "https://doi.org/10.5878/7rbh-gy93",
+  "editions": {
+    "25242408": {
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/660d2884fd8702ae64c0862a62ff211a5e475a20/authors/al-khwarizmi-al-katib/works/mafatih-al-ulum/hindawi-hallberg-25242408/ar-etext.txt",
+      "sha256": "45a9f1dcdd124708c5c1039842b43aecaf86cedf2455d86c7da5fcf9b54abf82",
+      "attribution": "Muḥammad ibn Aḥmad al-Ḫwārizmī",
+      "work": "Mafātīḥ al-ʿulūm",
+      "edition": "Tenth-century encyclopedia, 1930 edition edited by Muḥammad Kamāl al-Dīn al-Adhamī, Hindawi 2020. Fiqh, theology, grammar, philosophy and sciences.",
+      "body_lines": [
+        75,
+        1567
+      ],
+      "candidates": 1530,
+      "screened": 1419
+    },
+    "90909497": {
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/660d2884fd8702ae64c0862a62ff211a5e475a20/authors/ibn-al-jawzi/works/akhbar-al-humqa-wa-al-mughaffalin/hindawi-hallberg-90909497/ar-etext.txt",
+      "sha256": "c3237823442afd8cd80dc892171ab3a564411ef7d8200be676a04e9693eb4adb",
+      "attribution": "Ibn al-Ǧawzī",
+      "work": "Aḫbār al-ḥumqā wa-l-muġaffalīn",
+      "edition": "Twelfth-century adab and anecdotes, 1928 edition, Hindawi 2020. Includes transmission reports and verse.",
+      "body_lines": [
+        98,
+        2364
+      ],
+      "candidates": 1298,
+      "screened": 1242
+    },
+    "71846303": {
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/660d2884fd8702ae64c0862a62ff211a5e475a20/authors/louis-cheikho/works/four-graeco-arabic-treatises/hindawi-hallberg-71846303/ar-etext.txt",
+      "sha256": "8a604edfd747046113524dccbe4059dcc3a4493a8086ae26ef9c7c2de1bb5c57",
+      "attribution": "Louis Cheikho",
+      "work": "Arbaʿ rasāʾil li-qudamāʾ falāsifat al-Yūnān wa-Ibn al-ʿIbrī",
+      "edition": "1923 collection edited by Louis Cheikho, Hindawi 2018. Includes texts attributed to Themistius, Aristotle, Bar Hebraeus and Plato; collection-level attribution, not an assertion of authenticity.",
+      "body_lines": null
+    }
+  },
+  "reserved_book": "71846303",
+  "exclusions": {
+    "padt": {
+      "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+    },
+    "ar_pud": {
+      "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+    },
+    "passages": "5ebca568c08617afbf00ebdd0c5e5aa1e975db27557eb752bcdfe2cc75288bc4"
+  },
+  "pinned_source_fingerprints_excluded": 8,
+  "teacher_threshold": 0.8,
+  "label_sha256": "f362d2c70b33737ea2e6dc8f8679009b99aae385fa826394ca8c566181c09c82",
+  "labels": {
+    "25242408": {
+      "eligible_words": 13268,
+      "nominal": 6796,
+      "finite-verb": 1308
+    },
+    "90909497": {
+      "eligible_words": 10438,
+      "nominal": 2996,
+      "finite-verb": 1516
+    }
+  },
+  "teachers": {
+    "general": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+    "301230": "1252ff6d3ee341c3214441533bc4aa907c9e3003b5ae88dd3120002897507f23",
+    "301231": "2225d18c558823917828382290b56cf6cbc4fc714915e0d24aec2d2636d14291"
+  },
+  "training_scope": "bare nominal and finite-verb agreement outside labelled Tafsir forms"
+}
