@@ -1,0 +1,2694 @@
+{
+  "pillow": "13.0.0",
+  "tesseract": "tesseract 5.3.4",
+  "rows": [
+    {
+      "image": "heb-holdout-28-0.png",
+      "group": "simple",
+      "truth": "ירושלים",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "e726479ef5e780cc9bde27070df6d345b1127249f7dd5aca1d7828edf35aefde",
+      "official": "ירושלים",
+      "numpy": ". םילשורי",
+      "native": {
+        "f32": {
+          "raw": ". םילשורי",
+          "enabled": ". םילשורי",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.76e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ". םילשורי",
+          "enabled": ". םילשורי",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00343,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-0.png",
+      "group": "simple",
+      "truth": "ירושלים",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "8716efcac63d33f4ecdeec7c52cc62fa8666408061eb16367379134ac2fd0cca",
+      "official": "ירושלים",
+      "numpy": "םילשורי",
+      "native": {
+        "f32": {
+          "raw": "םילשורי",
+          "enabled": "ירושלים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 5.24e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "םילשורי",
+          "enabled": "ירושלים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00171,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-1.png",
+      "group": "simple",
+      "truth": "שנת לימודים",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "f7cb8ca9e61f38385cabd9509e157086916fdbef6d90033b1cdd026dde95e183",
+      "official": "שנת לימודים",
+      "numpy": ". םידומיל תנש",
+      "native": {
+        "f32": {
+          "raw": ". םידומיל תנש",
+          "enabled": ". םידומיל תנש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.67e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ". םידומיל תנש",
+          "enabled": ". םידומיל תנש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00174,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-1.png",
+      "group": "simple",
+      "truth": "שנת לימודים",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "9c9256e2e12f745ff2e3a548422bc2ec7992d231a9ddf9313826e7c531fb8c73",
+      "official": "שנת לימודים",
+      "numpy": "םידומיל תנש",
+      "native": {
+        "f32": {
+          "raw": "םידומיל תנש",
+          "enabled": "שנת לימודים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.57e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "םידומיל תנש",
+          "enabled": "שנת לימודים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00222,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-2.png",
+      "group": "simple",
+      "truth": "חדר 286",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "3d6218f9224177d24c6f33798d00b23c85ca877da85abc3a39332963ee5a0101",
+      "official": "חדר 286",
+      "numpy": "|286 רדח|",
+      "native": {
+        "f32": {
+          "raw": "|286 רדח|",
+          "enabled": "|286 רדח|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.91e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "|286 רדח|",
+          "enabled": "|286 רדח|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00178,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-2.png",
+      "group": "simple",
+      "truth": "חדר 286",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "6cad7a8874573f6ac7929724c7ac107504e20f32d130b70eaa6d1f05b66cc554",
+      "official": "חדר 286",
+      "numpy": "286 רדח",
+      "native": {
+        "f32": {
+          "raw": "286 רדח",
+          "enabled": "חדר 286",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 8.8e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "286 רדח",
+          "enabled": "חדר 286",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00311,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-3.png",
+      "group": "simple",
+      "truth": "פרק 73 בספר",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "184d67a9583da2b5732edce162328abd82139552e493b068ff183f4731cb41f5",
+      "official": "פרק 73 בספר",
+      "numpy": "| רפסב 73 קרפ|",
+      "native": {
+        "f32": {
+          "raw": "| רפסב 73 קרפ|",
+          "enabled": "| רפסב 73 קרפ|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.61e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "| רפסב 73 קרפ|",
+          "enabled": "| רפסב 73 קרפ|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00504,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-3.png",
+      "group": "simple",
+      "truth": "פרק 73 בספר",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "696d96d83cd4fa1636f110d00bfd1305e31e83f15e4edb1aebde1c68efea857a",
+      "official": "פרק 73 בספר",
+      "numpy": "רפסב 73 קרפ",
+      "native": {
+        "f32": {
+          "raw": "רפסב 73 קרפ",
+          "enabled": "פרק 73 בספר",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999992,
+          "max_abs": 0.0647,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "רפסב 73 קרפ",
+          "enabled": "פרק 73 בספר",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999992,
+          "max_abs": 0.0648,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-4.png",
+      "group": "complex",
+      "truth": "תודה.",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "17babe0aae17ca6a8bf5344bc97487e2c01b350e97e3884c3a919ec7ceceb72e",
+      "official": "תודה.",
+      "numpy": "- .הדות |",
+      "native": {
+        "f32": {
+          "raw": "- .הדות |",
+          "enabled": "- .הדות |",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 8.23e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "- .הדות |",
+          "enabled": "- .הדות |",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999992,
+          "max_abs": 0.0124,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-4.png",
+      "group": "complex",
+      "truth": "תודה.",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "e5d241586b5aefeeefeef34db307f2f3afc321de902213f25405b8f4eecb5984",
+      "official": "תודה.",
+      "numpy": ".הדות",
+      "native": {
+        "f32": {
+          "raw": ".הדות",
+          "enabled": ".הדות",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 9.19e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".הדות",
+          "enabled": ".הדות",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00196,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-5.png",
+      "group": "complex",
+      "truth": "מחיר 12.50",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "84e7fee4ec81d7222a9ff7c3e15c7ba03b4e0f067a99d0c302222655f079d3c3",
+      "official": "מחיר 12.50",
+      "numpy": "|12.50 ריחמ|",
+      "native": {
+        "f32": {
+          "raw": "|12.50 ריחמ|",
+          "enabled": "|12.50 ריחמ|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.84e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "|12.50 ריחמ|",
+          "enabled": "|12.50 ריחמ|",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00325,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-5.png",
+      "group": "complex",
+      "truth": "מחיר 12.50",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "0a3790664ce0939597239da0b4744ecc5e9c5720d947080b7575e491c53e2cc3",
+      "official": "מחיר 12.50",
+      "numpy": "12.50 ריחמ",
+      "native": {
+        "f32": {
+          "raw": "12.50 ריחמ",
+          "enabled": "12.50 ריחמ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.9e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12.50 ריחמ",
+          "enabled": "12.50 ריחמ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00352,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-6.png",
+      "group": "complex",
+      "truth": "תיק XYZ",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "5b58f522b1d474789dcc4c5b86b06bc67db1777912b6770f959f84e709d49da4",
+      "official": "תיק 2צ'א",
+      "numpy": "| אץ7 קית\\",
+      "native": {
+        "f32": {
+          "raw": "| אץ7 קית\\",
+          "enabled": "| אץ7 קית\\",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.92e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "| אץ7 קית\\",
+          "enabled": "| אץ7 קית\\",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00191,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-28-6.png",
+      "group": "complex",
+      "truth": "תיק XYZ",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "2bfd6d69e60783e878e7f0b90833b6da4d52bcbeb48f7d89a9da4fee68b56f3a",
+      "official": "תיק 2צ'א",
+      "numpy": "אץ7 קית",
+      "native": {
+        "f32": {
+          "raw": "אץ7 קית",
+          "enabled": "אץ7 קית",
+          "worst_stage": "logits",
+          "cos_min": 0.999929,
+          "max_abs": 0.207,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "אץ7 קית",
+          "enabled": "אץ7 קית",
+          "worst_stage": "logits",
+          "cos_min": 0.99993,
+          "max_abs": 0.207,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-0.png",
+      "group": "simple",
+      "truth": "ירושלים",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "7b71fe2afeb75d480358dba3ccb76d322340cf6d8dbdefefa2ce74608bca9c17",
+      "official": "ירושלים",
+      "numpy": ".םילשורי",
+      "native": {
+        "f32": {
+          "raw": ".םילשורי",
+          "enabled": ".םילשורי",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.23e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".םילשורי",
+          "enabled": ".םילשורי",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0019,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-0.png",
+      "group": "simple",
+      "truth": "ירושלים",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "06ba154a0240e7762ad2337c08df1e790290392749c3b7578b6c585ca86c3a31",
+      "official": "ירושלים",
+      "numpy": "םילשורי",
+      "native": {
+        "f32": {
+          "raw": "םילשורי",
+          "enabled": "ירושלים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 5.47e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "םילשורי",
+          "enabled": "ירושלים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0014,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-1.png",
+      "group": "simple",
+      "truth": "שנת לימודים",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "13da3632a88badd32f958a71db2691ac594132729c63240d2b07546ba843dc50",
+      "official": "שנת לימודים",
+      "numpy": ":םידומיל תנש|",
+      "native": {
+        "f32": {
+          "raw": ":םידומיל תנש|",
+          "enabled": ":םידומיל תנש|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 7.96e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ":םידומיל תנש|",
+          "enabled": ":םידומיל תנש|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00147,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-1.png",
+      "group": "simple",
+      "truth": "שנת לימודים",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "a6acd5196c861877a54350f68a066be9103d142ae4ae42f07e2b3c5d567c5e5a",
+      "official": "שנת לימודים",
+      "numpy": "םידומיל תנש",
+      "native": {
+        "f32": {
+          "raw": "םידומיל תנש",
+          "enabled": "שנת לימודים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 6.56e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "םידומיל תנש",
+          "enabled": "שנת לימודים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00319,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-2.png",
+      "group": "simple",
+      "truth": "חדר 286",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "ab6d220c518bdf8ae0c693f0533c0379e275df181d4b6e6cb2971edf81b76852",
+      "official": "חדר 286",
+      "numpy": ".286 רדח|",
+      "native": {
+        "f32": {
+          "raw": ".286 רדח|",
+          "enabled": ".286 רדח|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.38e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".286 רדח|",
+          "enabled": ".286 רדח|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00179,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-2.png",
+      "group": "simple",
+      "truth": "חדר 286",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "e6fe0520833c87c30db0a535d359ac2428a409d8fab93a84aab20c6b9c133ff2",
+      "official": "חדר 286",
+      "numpy": "286 רדח",
+      "native": {
+        "f32": {
+          "raw": "286 רדח",
+          "enabled": "חדר 286",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.97e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "286 רדח",
+          "enabled": "חדר 286",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00448,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-3.png",
+      "group": "simple",
+      "truth": "פרק 73 בספר",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "b815e36b1671942aad9335e890b7b84fbdea10693e79966ee2b0aefec7d4fcf2",
+      "official": "פרק 73 בספר",
+      "numpy": ".רפסב 73 קרפ",
+      "native": {
+        "f32": {
+          "raw": ".רפסב 73 קרפ",
+          "enabled": ".רפסב 73 קרפ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 7.51e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".רפסב 73 קרפ",
+          "enabled": ".רפסב 73 קרפ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00335,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-3.png",
+      "group": "simple",
+      "truth": "פרק 73 בספר",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "41a1559c0a4f474ee770264f4c4e4d6a09cec22815fae3af8e6efcb08ce13074",
+      "official": "פרק 73 בספר",
+      "numpy": "רפסב 73 קרפ",
+      "native": {
+        "f32": {
+          "raw": "רפסב 73 קרפ",
+          "enabled": "פרק 73 בספר",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000107,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "רפסב 73 קרפ",
+          "enabled": "פרק 73 בספר",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00589,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-4.png",
+      "group": "complex",
+      "truth": "תודה.",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "bcd1a701b6a0f06836c1f1be7074e110765cb4d3641537a799f98196a227c10a",
+      "official": "תודה.",
+      "numpy": " .הדותה",
+      "native": {
+        "f32": {
+          "raw": " .הדותה",
+          "enabled": " .הדותה",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.13e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": " .הדותה",
+          "enabled": " .הדותה",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00382,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-4.png",
+      "group": "complex",
+      "truth": "תודה.",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "234893856e67a423d46e8ac3fe0311ec38a4c3a5cac5cfed5d0c0a2795fc679b",
+      "official": "תודה.",
+      "numpy": ".הדות",
+      "native": {
+        "f32": {
+          "raw": ".הדות",
+          "enabled": ".הדות",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000117,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".הדות",
+          "enabled": ".הדות",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00219,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-5.png",
+      "group": "complex",
+      "truth": "מחיר 12.50",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "3add9244538278377bda348dbbc9906b63996735c73dc8ac12ed7069794eaad2",
+      "official": "מחיר 12.50",
+      "numpy": ".12.50 ריחמ|",
+      "native": {
+        "f32": {
+          "raw": ".12.50 ריחמ|",
+          "enabled": ".12.50 ריחמ|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.77e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".12.50 ריחמ|",
+          "enabled": ".12.50 ריחמ|",
+          "worst_stage": "logits",
+          "cos_min": 0.999999,
+          "max_abs": 0.00426,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-5.png",
+      "group": "complex",
+      "truth": "מחיר 12.50",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "d632112660c1220d1dbdadd6b3218b66121c74c7f76a422e1a8883fa302f8d87",
+      "official": "מחיר 12.50",
+      "numpy": "12.50 ריחמ",
+      "native": {
+        "f32": {
+          "raw": "12.50 ריחמ",
+          "enabled": "12.50 ריחמ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.16e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12.50 ריחמ",
+          "enabled": "12.50 ריחמ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00365,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-6.png",
+      "group": "complex",
+      "truth": "תיק XYZ",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "98bbcaa40eedb839dac3c66c25f6885004bce7e551d5741f38de8cb7dd87c55d",
+      "official": "תיק 2\\א",
+      "numpy": ".אצץ7 קית",
+      "native": {
+        "f32": {
+          "raw": ".אצץ7 קית",
+          "enabled": ".אצץ7 קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 7.56e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".אצץ7 קית",
+          "enabled": ".אצץ7 קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00219,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-44-6.png",
+      "group": "complex",
+      "truth": "תיק XYZ",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "027619bfcaba8d9dcff67bf892a9debf1d0899f22c1db67a6c4e7dd79944f57b",
+      "official": "תיק 2\\א",
+      "numpy": "א'ל2 קית",
+      "native": {
+        "f32": {
+          "raw": "א'ל2 קית",
+          "enabled": "א'ל2 קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 7.83e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "א'ל2 קית",
+          "enabled": "א'ל2 קית",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00853,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-0.png",
+      "group": "simple",
+      "truth": "ירושלים",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "92f56f87d310c5284401db3fb5b07d918cefb7c3f9049fa587893c8beee1cf95",
+      "official": "ורושלים",
+      "numpy": ".םילשורי",
+      "native": {
+        "f32": {
+          "raw": ".םילשורי",
+          "enabled": ".םילשורי",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.76e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".םילשורי",
+          "enabled": ".םילשורי",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0019,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-0.png",
+      "group": "simple",
+      "truth": "ירושלים",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "2aff7780f7f6873cec86bafde28d4084105df0b313ec397fa9d63aad751fdfaf",
+      "official": "ורושלים",
+      "numpy": "םילשורי",
+      "native": {
+        "f32": {
+          "raw": "םילשורי",
+          "enabled": "ירושלים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.47e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "םילשורי",
+          "enabled": "ירושלים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00185,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-1.png",
+      "group": "simple",
+      "truth": "שנת לימודים",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "333ce4542670f7bb4e4a728741b417c954e835414833cafa7f1e9a096ac0ce73",
+      "official": "שנת לימודים",
+      "numpy": ".םידומיל תנש",
+      "native": {
+        "f32": {
+          "raw": ".םידומיל תנש",
+          "enabled": ".םידומיל תנש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000138,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".םידומיל תנש",
+          "enabled": ".םידומיל תנש",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00513,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-1.png",
+      "group": "simple",
+      "truth": "שנת לימודים",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "1b23b313f1c1898ca990bee29c1f031b3adbfa50ebebf30538fde49e62f89f74",
+      "official": "שנת לימודים",
+      "numpy": "םידומיל תנש",
+      "native": {
+        "f32": {
+          "raw": "םידומיל תנש",
+          "enabled": "שנת לימודים",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 9.11e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "םידומיל תנש",
+          "enabled": "שנת לימודים",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00478,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-2.png",
+      "group": "simple",
+      "truth": "חדר 286",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "0899231877946ea915ec4babbad9bed5006a87173132479b0467fbdcc51f1e5e",
+      "official": "חדר 286",
+      "numpy": ". 286 רדח",
+      "native": {
+        "f32": {
+          "raw": ". 286 רדח",
+          "enabled": ". 286 רדח",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 5.51e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ". 286 רדח",
+          "enabled": ". 286 רדח",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00234,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-2.png",
+      "group": "simple",
+      "truth": "חדר 286",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "78a5005aacbc6d1c6a2d0bfeb8b054ac0b0c26fecf20caf6a4aea74bbc2dea34",
+      "official": "חדר 286",
+      "numpy": "286 רדח",
+      "native": {
+        "f32": {
+          "raw": "286 רדח",
+          "enabled": "חדר 286",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.06e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "286 רדח",
+          "enabled": "חדר 286",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0033,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-3.png",
+      "group": "simple",
+      "truth": "פרק 73 בספר",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "e70012f4e3a346e27a1d8fa9b2d94b8be761ffc1f5c54cdbce8a5002087ba385",
+      "official": "פרק 73 בספר",
+      "numpy": "רפסב 73 קרפ",
+      "native": {
+        "f32": {
+          "raw": "רפסב 73 קרפ",
+          "enabled": "פרק 73 בספר",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.54e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "רפסב 73 קרפ",
+          "enabled": "פרק 73 בספר",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00511,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-3.png",
+      "group": "simple",
+      "truth": "פרק 73 בספר",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "1baa036d51efe8ae739083ef8192edd978680b45fd84a2806a19cf62d6484f53",
+      "official": "פרק 73 בספר",
+      "numpy": "רפסב 73 קרפ",
+      "native": {
+        "f32": {
+          "raw": "רפסב 73 קרפ",
+          "enabled": "פרק 73 בספר",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999993,
+          "max_abs": 0.102,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "רפסב 73 קרפ",
+          "enabled": "פרק 73 בספר",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999993,
+          "max_abs": 0.102,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-4.png",
+      "group": "complex",
+      "truth": "תודה.",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "1bc040c74db5dcb8470e17a1785ba5e8145edbc08c681efd841d5a6720414b33",
+      "official": "תודה.",
+      "numpy": "..הדות\\",
+      "native": {
+        "f32": {
+          "raw": "..הדות\\",
+          "enabled": "..הדות\\",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.34e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "..הדות\\",
+          "enabled": "..הדות\\",
+          "worst_stage": "logits",
+          "cos_min": 0.999997,
+          "max_abs": 0.00885,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-4.png",
+      "group": "complex",
+      "truth": "תודה.",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "336333ca798858747fe787a0022e6551768758abd1a0209620dc049d54cf8129",
+      "official": "תודה.",
+      "numpy": ".הדות",
+      "native": {
+        "f32": {
+          "raw": ".הדות",
+          "enabled": ".הדות",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0378,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".הדות",
+          "enabled": ".הדות",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.0375,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-5.png",
+      "group": "complex",
+      "truth": "מחיר 12.50",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "7ddf8e5e09a679e02ca8d60cd19b1f022d3dfacf4d7fd669e2361fc1d4cd4694",
+      "official": "מחיר 12.50",
+      "numpy": "12.50 ריחמ",
+      "native": {
+        "f32": {
+          "raw": "12.50 ריחמ",
+          "enabled": "12.50 ריחמ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000154,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12.50 ריחמ",
+          "enabled": "12.50 ריחמ",
+          "worst_stage": "logits",
+          "cos_min": 0.999999,
+          "max_abs": 0.00352,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-5.png",
+      "group": "complex",
+      "truth": "מחיר 12.50",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "8aead1932224f5c8a9e4e3142ff7b86e2fba3fdf847989c84d1f119ee2bbaf03",
+      "official": "מחיר 12.50",
+      "numpy": "172.50 ריחמ",
+      "native": {
+        "f32": {
+          "raw": "172.50 ריחמ",
+          "enabled": "172.50 ריחמ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 6.8e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "172.50 ריחמ",
+          "enabled": "172.50 ריחמ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00459,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-6.png",
+      "group": "complex",
+      "truth": "תיק XYZ",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "a7e332c29dd90d53f3bdf7fdb519c9dbe413ce0b1f6178116d7cbfa522fed6b8",
+      "official": "תיק 2'צלא",
+      "numpy": ".אץ7 קית",
+      "native": {
+        "f32": {
+          "raw": ".אץ7 קית",
+          "enabled": ".אץ7 קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 6.27e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".אץ7 קית",
+          "enabled": ".אץ7 קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00231,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-holdout-64-6.png",
+      "group": "complex",
+      "truth": "תיק XYZ",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "e5864c5277273c69b15e4981c5702c5e36bf99d47e5e1cfcae8911ed97a04fc6",
+      "official": "תיק 2'צלא",
+      "numpy": "אצ'7 קית",
+      "native": {
+        "f32": {
+          "raw": "אצ'7 קית",
+          "enabled": "אצ'7 קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.98e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "אצ'7 קית",
+          "enabled": "אצ'7 קית",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.0042,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-0.png",
+      "group": "simple",
+      "truth": "شیراز",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "a12d96d127f551f250564ee0d5df0f6f64a5948c54492ef7885aa1bc921ecd19",
+      "official": "شیراز",
+      "numpy": " زاریش",
+      "native": {
+        "f32": {
+          "raw": " زاریش",
+          "enabled": " زاریش",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.78e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": " زاریش",
+          "enabled": " زاریش",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00204,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-0.png",
+      "group": "simple",
+      "truth": "شیراز",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "4b396e074e0fd228a785e703b4ae23e7691c3abba8ff44a5d4e3ce3f7877444b",
+      "official": "شیراز",
+      "numpy": "زاریش",
+      "native": {
+        "f32": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000136,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00233,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-1.png",
+      "group": "simple",
+      "truth": "روز خوب",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "7a64107889c35de0e96ed69567ba17ae52b25a116f9b05c1f911480d40df4517",
+      "official": "روز خوب",
+      "numpy": ".بوخ زور",
+      "native": {
+        "f32": {
+          "raw": ".بوخ زور",
+          "enabled": ".بوخ زور",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.4e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".بوخ زور",
+          "enabled": ".بوخ زور",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00226,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-1.png",
+      "group": "simple",
+      "truth": "روز خوب",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "6906d9630ef6462b2e563c7e6499776904f0f2d17909bb40bb1072f7c1a6d7f3",
+      "official": "روز خوب",
+      "numpy": "بوخ زور",
+      "native": {
+        "f32": {
+          "raw": "بوخ زور",
+          "enabled": "روز خوب",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 9.55e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "بوخ زور",
+          "enabled": "روز خوب",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00463,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-2.png",
+      "group": "simple",
+      "truth": "اتاق ۲۸۶",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "a915e050b9687721bce2c22bf953d3db3f2f048c8eaf029ab408bace68c67182",
+      "official": "اتاق ۲۸۶",
+      "numpy": "۲۸۶ قاتا",
+      "native": {
+        "f32": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.26e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00134,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-2.png",
+      "group": "simple",
+      "truth": "اتاق ۲۸۶",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "396b962737468e758cb15c182ac393bd05e6ae84b10828038edb2a98efbdbf1a",
+      "official": "اتاق ۲۸۶",
+      "numpy": "۲۸۶ قاتا",
+      "native": {
+        "f32": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.99e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00135,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-3.png",
+      "group": "simple",
+      "truth": "فصل 73 کتاب",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "5e4bcd8a87db670f6bf49db88866f7d262505efc2001c6d5ec50754814b36d68",
+      "official": "فصل 73 کتاب",
+      "numpy": ". باتک 73 لصفا",
+      "native": {
+        "f32": {
+          "raw": ". باتک 73 لصفا",
+          "enabled": ". باتک 73 لصفا",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.72e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ". باتک 73 لصفا",
+          "enabled": ". باتک 73 لصفا",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00191,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-3.png",
+      "group": "simple",
+      "truth": "فصل 73 کتاب",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "0c39ca7fdd23e50ccc41be06fcafb51f6e7e928bc0497df443e00d9cfaeb1fc9",
+      "official": "فصل 73 کتاب",
+      "numpy": "باتک 73 لصف",
+      "native": {
+        "f32": {
+          "raw": "باتک 73 لصف",
+          "enabled": "فصل 73 کتاب",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.27e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "باتک 73 لصف",
+          "enabled": "فصل 73 کتاب",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00194,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-4.png",
+      "group": "complex",
+      "truth": "ممنون.",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "69c8c18cf85c7dea05d4673f7618514e0d2bbbfa7b39e0cb63015fd7f0fe30aa",
+      "official": "ممنون.",
+      "numpy": ".نونمم",
+      "native": {
+        "f32": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.64e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00194,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-4.png",
+      "group": "complex",
+      "truth": "ممنون.",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "093d8bbb02ed064899c2e224a4cf539d6eb28baa5e2d4b7af965ddc113b49d8a",
+      "official": "ممنون.",
+      "numpy": ".نونمم",
+      "native": {
+        "f32": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.52e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0014,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-5.png",
+      "group": "complex",
+      "truth": "قیمت 12.50",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "9c64dca133b339ccc9ddd9205e058f16c23ceb0e8ded3b45f83db1907af448a4",
+      "official": "قیمت 12.50",
+      "numpy": ".12.50 تمیق",
+      "native": {
+        "f32": {
+          "raw": ".12.50 تمیق",
+          "enabled": ".12.50 تمیق",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.94e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".12.50 تمیق",
+          "enabled": ".12.50 تمیق",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00168,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-5.png",
+      "group": "complex",
+      "truth": "قیمت 12.50",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "fc821b3ddd88f746054c27bc2452a9e7f49a2d9e883e699f6aa64ab214f58085",
+      "official": "قیمت 12.50",
+      "numpy": "12.50 تمیق",
+      "native": {
+        "f32": {
+          "raw": "12.50 تمیق",
+          "enabled": "12.50 تمیق",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.66e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12.50 تمیق",
+          "enabled": "12.50 تمیق",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00188,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-6.png",
+      "group": "complex",
+      "truth": "پرونده XYZ",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "d68c24cee75159e394a1dc63fc67bc2fe8453e115cd9e0684b1b19745fe5d293",
+      "official": "پرونده 27",
+      "numpy": "۷2 هدنورپ",
+      "native": {
+        "f32": {
+          "raw": "۷2 هدنورپ",
+          "enabled": "۷2 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "۷2 هدنورپ",
+          "enabled": "۷2 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00237,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-28-6.png",
+      "group": "complex",
+      "truth": "پرونده XYZ",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "29320a5441af8a5da552f7d451f1bb3260846a563abac8414518fac5f75c645d",
+      "official": "پرونده 27",
+      "numpy": "۷2 هدنورپ",
+      "native": {
+        "f32": {
+          "raw": "۷2 هدنورپ",
+          "enabled": "۷2 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.45e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "۷2 هدنورپ",
+          "enabled": "۷2 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00222,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-0.png",
+      "group": "simple",
+      "truth": "شیراز",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "8e3aed478e043c4857d4ef178a810eedc5dba39f033267e53266509e0135b12f",
+      "official": "",
+      "numpy": "زاریش",
+      "native": {
+        "f32": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.95e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00176,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-0.png",
+      "group": "simple",
+      "truth": "شیراز",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "8a5a8789223cf84c15d08f9160d5b6222cf00f8b5aaa9df7399be39cd4cef355",
+      "official": "",
+      "numpy": "زاریش",
+      "native": {
+        "f32": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.64e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000944,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-1.png",
+      "group": "simple",
+      "truth": "روز خوب",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "1d2e9dbc9fc1a7ac5ab3c846d6c1a2b5ace802f483cae5811427dce6a4d828a9",
+      "official": "روز خوب",
+      "numpy": ".بوخ زور",
+      "native": {
+        "f32": {
+          "raw": ".بوخ زور",
+          "enabled": ".بوخ زور",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 6.19e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".بوخ زور",
+          "enabled": ".بوخ زور",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00406,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-1.png",
+      "group": "simple",
+      "truth": "روز خوب",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "dfde4cfd666060bcde67f5a2b85c9ebc80d305df2564ff574864983dd811bac1",
+      "official": "روز خوب",
+      "numpy": "بوخ زور",
+      "native": {
+        "f32": {
+          "raw": "بوخ زور",
+          "enabled": "روز خوب",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 7.85e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "بوخ زور",
+          "enabled": "روز خوب",
+          "worst_stage": "logits",
+          "cos_min": 0.999999,
+          "max_abs": 0.00361,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-2.png",
+      "group": "simple",
+      "truth": "اتاق ۲۸۶",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "ee95f4d9e529617786449627446098ccfe0e8242c5146c874590f74708e97d1a",
+      "official": "اتاق ۲۸۶",
+      "numpy": "۲۸۶ قاتا",
+      "native": {
+        "f32": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.78e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00136,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-2.png",
+      "group": "simple",
+      "truth": "اتاق ۲۸۶",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "5287d357bac2911c2623fb827e320641adbe6414f9d681ab444aa5b2ae13a7a0",
+      "official": "اتاق ۲۸۶",
+      "numpy": "۲۸۶ قاتا",
+      "native": {
+        "f32": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.65e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00136,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-3.png",
+      "group": "simple",
+      "truth": "فصل 73 کتاب",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "55792ccc986840e89e1839a39392322a2ad3fd52bfbba2af897c556226313746",
+      "official": "فصل 73 کتاب",
+      "numpy": ".باتک 73 لصف\"",
+      "native": {
+        "f32": {
+          "raw": ".باتک 73 لصف\"",
+          "enabled": ".باتک 73 لصف\"",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.71e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".باتک 73 لصف\"",
+          "enabled": ".باتک 73 لصف\"",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00156,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-3.png",
+      "group": "simple",
+      "truth": "فصل 73 کتاب",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "8e567937fc9008035bc866ac5eb560fd16c1dd5d6d1c6c3b9805c79d580124d2",
+      "official": "فصل 73 کتاب",
+      "numpy": "باتک 73 لصف",
+      "native": {
+        "f32": {
+          "raw": "باتک 73 لصف",
+          "enabled": "فصل 73 کتاب",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.29e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "باتک 73 لصف",
+          "enabled": "فصل 73 کتاب",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00185,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-4.png",
+      "group": "complex",
+      "truth": "ممنون.",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "a6d3ded93446b0dc417f2d5749b72b004a128960dd6b23d53d5dd14af096e5c3",
+      "official": "ممنون.",
+      "numpy": ".نونمم",
+      "native": {
+        "f32": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999932,
+          "max_abs": 0.143,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999932,
+          "max_abs": 0.143,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-4.png",
+      "group": "complex",
+      "truth": "ممنون.",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "f54f2be50fd3c6a5f185d77b6b7263a181a46abb351bff5ed2bacf4da352c6c7",
+      "official": "ممنون.",
+      "numpy": ".نونمم",
+      "native": {
+        "f32": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999921,
+          "max_abs": 0.144,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.99992,
+          "max_abs": 0.144,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-5.png",
+      "group": "complex",
+      "truth": "قیمت 12.50",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "23c11acafd39e3eec7f9f5689a1d65927a3cac1abbcce70a29c50baa914f40a3",
+      "official": "قیمت 12.50",
+      "numpy": ".12.50 تمیق",
+      "native": {
+        "f32": {
+          "raw": ".12.50 تمیق",
+          "enabled": ".12.50 تمیق",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999917,
+          "max_abs": 0.146,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".12.50 تمیق",
+          "enabled": ".12.50 تمیق",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999917,
+          "max_abs": 0.146,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-5.png",
+      "group": "complex",
+      "truth": "قیمت 12.50",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "a7786c1a4f26c4f400f6ac4bdf8c1abe0bddd677b349d1c9938ebfde52b3d3e1",
+      "official": "قیمت 12.50",
+      "numpy": "12.50 تمیق",
+      "native": {
+        "f32": {
+          "raw": "12.50 تمیق",
+          "enabled": "12.50 تمیق",
+          "worst_stage": "after_conv_fc",
+          "cos_min": 0.999997,
+          "max_abs": 0.0783,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12.50 تمیق",
+          "enabled": "12.50 تمیق",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999996,
+          "max_abs": 0.0783,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-6.png",
+      "group": "complex",
+      "truth": "پرونده XYZ",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "58b586fd5050148d9c9dc36a80cb1a56c999e0e43eb39d8bf34a8a5023ca6392",
+      "official": "پرونده ۷27(",
+      "numpy": "۷۷27 هدنورپ",
+      "native": {
+        "f32": {
+          "raw": "۷۷27 هدنورپ",
+          "enabled": "۷۷27 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.83e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "۷۷27 هدنورپ",
+          "enabled": "۷۷27 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00254,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-44-6.png",
+      "group": "complex",
+      "truth": "پرونده XYZ",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "9f13260a75f3b18fdb0c268a4d6494c42359350ff63520eb5c7ae6185541fd4c",
+      "official": "پرونده ۷27(",
+      "numpy": "(۷2 هدنورپ",
+      "native": {
+        "f32": {
+          "raw": "(۷2 هدنورپ",
+          "enabled": "(۷2 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 8.49e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "(۷2 هدنورپ",
+          "enabled": "(۷2 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00645,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-0.png",
+      "group": "simple",
+      "truth": "شیراز",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "0d34ee92911643d980c37f013417b50cdfa12e791124dc404c16edc8d7daa363",
+      "official": "شیراز",
+      "numpy": "زاریش",
+      "native": {
+        "f32": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.12e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00121,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-0.png",
+      "group": "simple",
+      "truth": "شیراز",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "ef5e4f058c533920897e50dfae814b1ffe774ced3ecd55cf431af8d12c9e174d",
+      "official": "شیراز",
+      "numpy": "زاریش",
+      "native": {
+        "f32": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "after_conv_fc",
+          "cos_min": 0.999997,
+          "max_abs": 0.0783,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "زاریش",
+          "enabled": "شیراز",
+          "worst_stage": "after_conv_fc",
+          "cos_min": 0.999997,
+          "max_abs": 0.0783,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-1.png",
+      "group": "simple",
+      "truth": "روز خوب",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "9c385ffde716f0b249196180231f0e6393d00fa460581ca3c22826520d8725bf",
+      "official": "روز خوب",
+      "numpy": ".بوخ زور",
+      "native": {
+        "f32": {
+          "raw": ".بوخ زور",
+          "enabled": ".بوخ زور",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 6.84e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".بوخ زور",
+          "enabled": ".بوخ زور",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00249,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-1.png",
+      "group": "simple",
+      "truth": "روز خوب",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "096c3b1973bc35b3edfe3f1eece5db5a560bb24aada461bc175e2a3035c6ff13",
+      "official": "روز خوب",
+      "numpy": "بوخ زور",
+      "native": {
+        "f32": {
+          "raw": "بوخ زور",
+          "enabled": "روز خوب",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000139,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "بوخ زور",
+          "enabled": "روز خوب",
+          "worst_stage": "logits",
+          "cos_min": 0.999999,
+          "max_abs": 0.00563,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-2.png",
+      "group": "simple",
+      "truth": "اتاق ۲۸۶",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "90c1f63552602cb8c69498f367af89c988e0a63792508f03a7a3be1c757bdbd0",
+      "official": "اتاق ۲۸۶",
+      "numpy": "۲۸۶ قاتا",
+      "native": {
+        "f32": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.42e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00125,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-2.png",
+      "group": "simple",
+      "truth": "اتاق ۲۸۶",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "e24f5edda4e0a0869e6769533269ecffe52a7e0160071aaab041a060c4bdc84c",
+      "official": "اتاق ۲۸۶",
+      "numpy": "۲۸۶ قاتا",
+      "native": {
+        "f32": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.79e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۲۸۶ قاتا",
+          "enabled": "اتاق ۲۸۶",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00114,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-3.png",
+      "group": "simple",
+      "truth": "فصل 73 کتاب",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "93cf33b4d4112c62c19f3424ebe5dc014aaf0bc273398c6a43161f43e8a08874",
+      "official": "فصل 73 کتاب",
+      "numpy": ".باتک 73 لصف",
+      "native": {
+        "f32": {
+          "raw": ".باتک 73 لصف",
+          "enabled": ".باتک 73 لصف",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.63e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".باتک 73 لصف",
+          "enabled": ".باتک 73 لصف",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00176,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-3.png",
+      "group": "simple",
+      "truth": "فصل 73 کتاب",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "ca4d7f206eb4d220c98d8e524d633741802d496f6b27a812b4b526d98d422953",
+      "official": "فصل 73 کتاب",
+      "numpy": "باتک 73 لصف",
+      "native": {
+        "f32": {
+          "raw": "باتک 73 لصف",
+          "enabled": "فصل 73 کتاب",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.04e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "باتک 73 لصف",
+          "enabled": "فصل 73 کتاب",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00215,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-4.png",
+      "group": "complex",
+      "truth": "ممنون.",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "ca0047a9170a8be7741874a2503563eb632e304beb0784fb6d749868a2159c4f",
+      "official": "ممنون.",
+      "numpy": ".نونمم",
+      "native": {
+        "f32": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.04e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00203,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-4.png",
+      "group": "complex",
+      "truth": "ممنون.",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "49e1bc1b3b786ed40c181cc705f9ca42a128a46c6d0ba9c4e799250d8be8acc3",
+      "official": "ممنون.",
+      "numpy": ".نونمم",
+      "native": {
+        "f32": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.67e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نونمم",
+          "enabled": ".نونمم",
+          "worst_stage": "logits",
+          "cos_min": 0.999999,
+          "max_abs": 0.00295,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-5.png",
+      "group": "complex",
+      "truth": "قیمت 12.50",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "e4575a66bf9709c77da190eb1bc8945b9729c506f9e9c86924558db9d0496ac2",
+      "official": "قیمت 12.50",
+      "numpy": ".12.50 تمیق",
+      "native": {
+        "f32": {
+          "raw": ".12.50 تمیق",
+          "enabled": ".12.50 تمیق",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.65e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".12.50 تمیق",
+          "enabled": ".12.50 تمیق",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00287,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-5.png",
+      "group": "complex",
+      "truth": "قیمت 12.50",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "7aecc62cc448bf0a9503aabc14859775a1ce6f6d41bd71660decf26aa7a5d09c",
+      "official": "قیمت 12.50",
+      "numpy": "12.50 تمیق",
+      "native": {
+        "f32": {
+          "raw": "12.50 تمیق",
+          "enabled": "12.50 تمیق",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.59e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12.50 تمیق",
+          "enabled": "12.50 تمیق",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00241,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-6.png",
+      "group": "complex",
+      "truth": "پرونده XYZ",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "6a07080b31dd6337332ce075fa0c0fde403711ed6485442d90dcd00576ea8ca7",
+      "official": "پرونده ۷7(",
+      "numpy": ")۷27 هدنورپ",
+      "native": {
+        "f32": {
+          "raw": ")۷27 هدنورپ",
+          "enabled": ")۷27 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.36e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ")۷27 هدنورپ",
+          "enabled": ")۷27 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00252,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-holdout-64-6.png",
+      "group": "complex",
+      "truth": "پرونده XYZ",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "ba09a0a0e633a35f2ca12c6caa96d57f0ab41fde89609fc901b8474eb597d322",
+      "official": "پرونده ۷7(",
+      "numpy": "()۷7 هدنورپ",
+      "native": {
+        "f32": {
+          "raw": "()۷7 هدنورپ",
+          "enabled": "()۷7 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 8.15e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "()۷7 هدنورپ",
+          "enabled": "()۷7 هدنورپ",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0033,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    }
+  ]
+}

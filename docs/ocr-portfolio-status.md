@@ -477,6 +477,12 @@ seven [new synthetic lines](../tests/results/ocr-portfolio/tesseract/languages/R
 exactly right. Character scores stayed aligned. Both models remain
 unpublished. These lines are separate from the panel below.
 
+On [14 different strings at three sizes](../tests/results/ocr-portfolio/tesseract/languages/README.md#independent-text-size-check),
+reducing the side margins from 16 to 4 pixels improved exact readings
+from 6/42 to 24/42 at both precisions. All 18 renderings with punctuation
+or Latin letters still failed. Official Tesseract read 34/42 exactly.
+Production cropping and automatic routing are unchanged.
+
 The [12-language comparison](../tests/results/ocr-portfolio/lines.json)
 used one rendered line per language and a fresh conversion from
 [tessdata_best](https://github.com/tesseract-ocr/tessdata_best/tree/e12c65a915945e4c28e237a9b52bc4a8f39a0cec).

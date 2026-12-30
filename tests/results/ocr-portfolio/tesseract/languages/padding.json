@@ -1,0 +1,2822 @@
+{
+  "pillow": "13.0.0",
+  "tesseract": "tesseract 5.3.4",
+  "rows": [
+    {
+      "image": "heb-control-0.png",
+      "group": "simple",
+      "truth": "בית ספר",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "80b00c9d3cbb88766e9408aa68efa6b6675b7dcd658c0e57dd2a843c3a0f1a61",
+      "official": "בית ספר",
+      "numpy": ":רפס תיב|",
+      "native": {
+        "f32": {
+          "raw": ":רפס תיב|",
+          "enabled": ":רפס תיב|",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999934,
+          "max_abs": 0.117,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ":רפס תיב|",
+          "enabled": ":רפס תיב|",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999933,
+          "max_abs": 0.117,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-0.png",
+      "group": "simple",
+      "truth": "בית ספר",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "0ea4c3013e796a1c540d0f1a7b8e63f0d5fdf525d238efb71d2210fd6254acd9",
+      "official": "בית ספר",
+      "numpy": "רפס תיב",
+      "native": {
+        "f32": {
+          "raw": "רפס תיב",
+          "enabled": "בית ספר",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999985,
+          "max_abs": 0.0939,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "רפס תיב",
+          "enabled": "בית ספר",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999985,
+          "max_abs": 0.0939,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-0.png",
+      "group": "simple",
+      "truth": "בית ספר",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "6b82917ead20af6d0648b538100a6b03d9648b3ee3496884a1204837b6c86037",
+      "official": "בית ספר",
+      "numpy": "רפס תיבכ",
+      "native": {
+        "f32": {
+          "raw": "רפס תיבכ",
+          "enabled": "כבית ספר",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.03e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "רפס תיבכ",
+          "enabled": "כבית ספר",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00457,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-0.png",
+      "group": "simple",
+      "truth": "בית ספר",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "aeacb6d314c58e18b221fd59e3cf4199bf2ce035608ef237167dc255e33ab768",
+      "official": "בית ספר",
+      "numpy": "רפס תיב",
+      "native": {
+        "f32": {
+          "raw": "רפס תיב",
+          "enabled": "בית ספר",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "רפס תיב",
+          "enabled": "בית ספר",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999998,
+          "max_abs": 0.0069,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-1.png",
+      "group": "simple",
+      "truth": "חיפה",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "a9af853965d7d45e9fe0a77f008039fb3d667d02d27ad22e6b2c0d5e569f30b1",
+      "official": "חיפה",
+      "numpy": "הפיחה",
+      "native": {
+        "f32": {
+          "raw": "הפיחה",
+          "enabled": "החיפה",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999986,
+          "max_abs": 0.067,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "הפיחה",
+          "enabled": "החיפה",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999986,
+          "max_abs": 0.0667,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-1.png",
+      "group": "simple",
+      "truth": "חיפה",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "a25491e093fe88ea485cbae8d7944bebd57427f7b4dc8d61b706b3cbe8bf299f",
+      "official": "חיפה",
+      "numpy": "הפיח",
+      "native": {
+        "f32": {
+          "raw": "הפיח",
+          "enabled": "חיפה",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.05e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "הפיח",
+          "enabled": "חיפה",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00195,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-1.png",
+      "group": "simple",
+      "truth": "חיפה",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "c76ad45b6e3d2ada2d2cb7195f4a7be055bf69ebbda1a8abeef13daba0de63f5",
+      "official": "חיפה",
+      "numpy": "הפיחה",
+      "native": {
+        "f32": {
+          "raw": "הפיחה",
+          "enabled": "החיפה",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.96e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "הפיחה",
+          "enabled": "החיפה",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00207,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-1.png",
+      "group": "simple",
+      "truth": "חיפה",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "30bc40f02c3e628786bf3a3e712b0dc2e82111dea365bbb552028d1971e7329f",
+      "official": "חיפה",
+      "numpy": "הפיח",
+      "native": {
+        "f32": {
+          "raw": "הפיח",
+          "enabled": "חיפה",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.91e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "הפיח",
+          "enabled": "חיפה",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00208,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-2.png",
+      "group": "simple",
+      "truth": "עמוד 507",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "acfae67b71e4671f7b1145596c7a17749b5cfb18eaaec645329008d3905dd485",
+      "official": "עמוד 507",
+      "numpy": ":507 דומע",
+      "native": {
+        "f32": {
+          "raw": ":507 דומע",
+          "enabled": ":507 דומע",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.14e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ":507 דומע",
+          "enabled": ":507 דומע",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00598,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-2.png",
+      "group": "simple",
+      "truth": "עמוד 507",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "cfaa82266eeb1ae141dd603bdeadeb654ac48039904a7b58027ef5ebcea30fc5",
+      "official": "עמוד 507",
+      "numpy": "507 דומע",
+      "native": {
+        "f32": {
+          "raw": "507 דומע",
+          "enabled": "עמוד 507",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.95e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "507 דומע",
+          "enabled": "עמוד 507",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00845,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-2.png",
+      "group": "simple",
+      "truth": "עמוד 507",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "3aacc3522875adb55f0c7c53c46c73be2fb99f6ed9c4d90c8832e15cbb494c46",
+      "official": "עמוד 507",
+      "numpy": ":507 דומע",
+      "native": {
+        "f32": {
+          "raw": ":507 דומע",
+          "enabled": ":507 דומע",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.26e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ":507 דומע",
+          "enabled": ":507 דומע",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00858,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-2.png",
+      "group": "simple",
+      "truth": "עמוד 507",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "e5d15b5812c7476bb1ca944752a3c0f1175a493fda1cd62f381fff615f93d272",
+      "official": "עמוד 507",
+      "numpy": "507 דומע",
+      "native": {
+        "f32": {
+          "raw": "507 דומע",
+          "enabled": "עמוד 507",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.9e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "507 דומע",
+          "enabled": "עמוד 507",
+          "worst_stage": "logits",
+          "cos_min": 0.999998,
+          "max_abs": 0.00482,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-3.png",
+      "group": "simple",
+      "truth": "סעיף 42 לחוק",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "956a2dc64e95881df70edc456fe15a1206876d89428ef9c558a614a948a90856",
+      "official": "סעיף 42 לחוק",
+      "numpy": ".קוחל 42 ףיעס",
+      "native": {
+        "f32": {
+          "raw": ".קוחל 42 ףיעס",
+          "enabled": ".קוחל 42 ףיעס",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000288,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".קוחל 42 ףיעס",
+          "enabled": ".קוחל 42 ףיעס",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00423,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-3.png",
+      "group": "simple",
+      "truth": "סעיף 42 לחוק",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "479ce661eca0de1e83b315552a027d49a3f9677daa34ed3eb6cde9b91cf4deb7",
+      "official": "סעיף 42 לחוק",
+      "numpy": "קוחל 42 ףיעס",
+      "native": {
+        "f32": {
+          "raw": "קוחל 42 ףיעס",
+          "enabled": "סעיף 42 לחוק",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.29e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "קוחל 42 ףיעס",
+          "enabled": "סעיף 42 לחוק",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00576,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-3.png",
+      "group": "simple",
+      "truth": "סעיף 42 לחוק",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "d58f58269c5fd9b24315d7d164247d4e86dc31b42fee7fa7d43b72fd41f64855",
+      "official": "סעיף 42 לחוק",
+      "numpy": ":קוחל 42 ףיעס",
+      "native": {
+        "f32": {
+          "raw": ":קוחל 42 ףיעס",
+          "enabled": ":קוחל 42 ףיעס",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00012,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ":קוחל 42 ףיעס",
+          "enabled": ":קוחל 42 ףיעס",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0076,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-3.png",
+      "group": "simple",
+      "truth": "סעיף 42 לחוק",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "6cffc3e8718ab8b4176197d37a8f65e7e2134b5b581525ccc304062bf06a75c8",
+      "official": "סעיף 42 לחוק",
+      "numpy": "קוחל 42 ףיעס",
+      "native": {
+        "f32": {
+          "raw": "קוחל 42 ףיעס",
+          "enabled": "סעיף 42 לחוק",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 5.42e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "קוחל 42 ףיעס",
+          "enabled": "סעיף 42 לחוק",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00933,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-4.png",
+      "group": "mixed_or_marked",
+      "truth": "תיק ABC",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "c4c7547a4f405f4fc802fe45b905f4b57f4a1b3fac8a0bac87623c14329fb41a",
+      "official": "תיק :)4",
+      "numpy": ".80 קית",
+      "native": {
+        "f32": {
+          "raw": ".80 קית",
+          "enabled": ".80 קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000104,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".80 קית",
+          "enabled": ".80 קית",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999998,
+          "max_abs": 0.00596,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-4.png",
+      "group": "mixed_or_marked",
+      "truth": "תיק ABC",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "49c9a9df2767ddc1e1e8a724c87f28e2ae54577c553588601997dbbd7bf703e7",
+      "official": "תיק :)4",
+      "numpy": "/\\86 קית",
+      "native": {
+        "f32": {
+          "raw": "/\\86 קית",
+          "enabled": "/\\86 קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.37e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "/\\86 קית",
+          "enabled": "/\\86 קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00355,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-4.png",
+      "group": "mixed_or_marked",
+      "truth": "תיק ABC",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "fc0f304c9bd0f6e190013a913667469f5f47bb293d330d6d03f2d233ca1ce492",
+      "official": "תיק :)4",
+      "numpy": ".8ם):. קית",
+      "native": {
+        "f32": {
+          "raw": ".8ם):. קית",
+          "enabled": ".8ם):. קית",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999989,
+          "max_abs": 0.0626,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".8ם):. קית",
+          "enabled": ".8ם):. קית",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999984,
+          "max_abs": 0.0626,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-4.png",
+      "group": "mixed_or_marked",
+      "truth": "תיק ABC",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "7e50a6dbe5a7ceacef26431046db6deb8110a376d3fe93c6d313bed67b03a94c",
+      "official": "תיק :)4",
+      "numpy": "/)ם). קית",
+      "native": {
+        "f32": {
+          "raw": "/)ם). קית",
+          "enabled": "/)ם). קית",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 7.98e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "/)ם). קית",
+          "enabled": "/)ם). קית",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999997,
+          "max_abs": 0.00807,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-5.png",
+      "group": "mixed_or_marked",
+      "truth": "שָׁלוֹם",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "bf8870529818ecf56b2a117d52b69fd749190e6e89c4fdc9041412274d1e7656",
+      "official": "שלום",
+      "numpy": ".םולש|",
+      "native": {
+        "f32": {
+          "raw": ".םולש|",
+          "enabled": ".םולש|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.44e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".םולש|",
+          "enabled": ".םולש|",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00217,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-5.png",
+      "group": "mixed_or_marked",
+      "truth": "שָׁלוֹם",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "5e038491f1a388454b7aac6655d658e2f866832720f98e36267410e1ba1404b7",
+      "official": "שלום",
+      "numpy": "םולש",
+      "native": {
+        "f32": {
+          "raw": "םולש",
+          "enabled": "שלום",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.26e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "םולש",
+          "enabled": "שלום",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00164,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-5.png",
+      "group": "mixed_or_marked",
+      "truth": "שָׁלוֹם",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "7a7203909f635df0ddd65d8df0a926ba7e36cb96723bcb134f6277ffde90d687",
+      "official": "שלום",
+      "numpy": ".םולש\\",
+      "native": {
+        "f32": {
+          "raw": ".םולש\\",
+          "enabled": ".םולש\\",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.79e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".םולש\\",
+          "enabled": ".םולש\\",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00135,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-5.png",
+      "group": "mixed_or_marked",
+      "truth": "שָׁלוֹם",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "e8d383fc71549c28db7099577cb8d07a7d57e640315b78ebf0554abbdedad164",
+      "official": "שלום",
+      "numpy": "םולש",
+      "native": {
+        "f32": {
+          "raw": "םולש",
+          "enabled": "שלום",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.23e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "םולש",
+          "enabled": "שלום",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00199,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-6.png",
+      "group": "mixed_or_marked",
+      "truth": "תאריך 12/03",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "bf6ee9f29af63f39f8b484b07470064bd9b94aaf07ae069cc1802a5a305fcbb7",
+      "official": "תאריך 12/03",
+      "numpy": ".12/03 ךיראת",
+      "native": {
+        "f32": {
+          "raw": ".12/03 ךיראת",
+          "enabled": ".12/03 ךיראת",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 8.17e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".12/03 ךיראת",
+          "enabled": ".12/03 ךיראת",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00356,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-6.png",
+      "group": "mixed_or_marked",
+      "truth": "תאריך 12/03",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "ede7278859cf1d244a83c9486698286d637efd724b912a6faf4f3c09a799d263",
+      "official": "תאריך 12/03",
+      "numpy": "12/03 ךיראת",
+      "native": {
+        "f32": {
+          "raw": "12/03 ךיראת",
+          "enabled": "12/03 ךיראת",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.77e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12/03 ךיראת",
+          "enabled": "12/03 ךיראת",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.0106,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-6.png",
+      "group": "mixed_or_marked",
+      "truth": "תאריך 12/03",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "9ec04468c4ffb1c5d5cf92f9a52462e8626d231ceb78e6c069ad2f1b7f0fdf88",
+      "official": "תאריך 12/03",
+      "numpy": ".12/03 ךיראת",
+      "native": {
+        "f32": {
+          "raw": ".12/03 ךיראת",
+          "enabled": ".12/03 ךיראת",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.71e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".12/03 ךיראת",
+          "enabled": ".12/03 ךיראת",
+          "worst_stage": "logits",
+          "cos_min": 0.999998,
+          "max_abs": 0.00553,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-6.png",
+      "group": "mixed_or_marked",
+      "truth": "תאריך 12/03",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "a37da8c4cdc0a7157f30b13514d309de7f3c463a1662f724c9283938b3fa9f80",
+      "official": "תאריך 12/03",
+      "numpy": "12/03 ךיראת",
+      "native": {
+        "f32": {
+          "raw": "12/03 ךיראת",
+          "enabled": "12/03 ךיראת",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.58e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12/03 ךיראת",
+          "enabled": "12/03 ךיראת",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999997,
+          "max_abs": 0.00927,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-7.png",
+      "group": "new",
+      "truth": "בוקר טוב",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "5a04dc5094fd0c2e7606d016e0b69e63f3cc5c2ef037e23bdcfe0df51cd53f16",
+      "official": "בוקר טוב",
+      "numpy": ".בוט רקוב",
+      "native": {
+        "f32": {
+          "raw": ".בוט רקוב",
+          "enabled": ".בוט רקוב",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 7.23e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".בוט רקוב",
+          "enabled": ".בוט רקוב",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00242,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-7.png",
+      "group": "new",
+      "truth": "בוקר טוב",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "412de3a0b0f17fdefffdc8146fa0d38bb090d60b1e079efa31de52ba5c00db71",
+      "official": "בוקר טוב",
+      "numpy": "בוט רקוב",
+      "native": {
+        "f32": {
+          "raw": "בוט רקוב",
+          "enabled": "בוקר טוב",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.51e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "בוט רקוב",
+          "enabled": "בוקר טוב",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00314,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-7.png",
+      "group": "new",
+      "truth": "בוקר טוב",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "68e3f7a9f2fed2c659b00c5e8b091caabea7280172b7ece92b9663298fe96e9a",
+      "official": "בוקר טוב",
+      "numpy": ".בוט רקוב|",
+      "native": {
+        "f32": {
+          "raw": ".בוט רקוב|",
+          "enabled": ".בוט רקוב|",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999953,
+          "max_abs": 0.147,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".בוט רקוב|",
+          "enabled": ".בוט רקוב|",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999952,
+          "max_abs": 0.147,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-7.png",
+      "group": "new",
+      "truth": "בוקר טוב",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "ce371eaa63d3365773084e4ae865fad030f528c60406ce2e2b1046756fd56cf8",
+      "official": "בוקר טוב",
+      "numpy": "בוט רקוב",
+      "native": {
+        "f32": {
+          "raw": "בוט רקוב",
+          "enabled": "בוקר טוב",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.84e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "בוט רקוב",
+          "enabled": "בוקר טוב",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00574,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-8.png",
+      "group": "new",
+      "truth": "מסמך 314",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "6dad99cb0d109ca9babd98d669cb66b5df51891b236ba4f5a1d8587dc50eefcc",
+      "official": "מסמך 314",
+      "numpy": ".314 ךמסמ|",
+      "native": {
+        "f32": {
+          "raw": ".314 ךמסמ|",
+          "enabled": ".314 ךמסמ|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.71e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".314 ךמסמ|",
+          "enabled": ".314 ךמסמ|",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.00701,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-8.png",
+      "group": "new",
+      "truth": "מסמך 314",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "2d6aa9f7afd9e914c640eb19b632073db85db644bc8787b669b1ea3d66190406",
+      "official": "מסמך 314",
+      "numpy": "314 ךמסמ",
+      "native": {
+        "f32": {
+          "raw": "314 ךמסמ",
+          "enabled": "מסמך 314",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 7.39e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "314 ךמסמ",
+          "enabled": "מסמך 314",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999992,
+          "max_abs": 0.0164,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-8.png",
+      "group": "new",
+      "truth": "מסמך 314",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "3be8e184566889e56d942ef2115769084c251e736c1fbac14d8222b44b36612a",
+      "official": "מסמך 314",
+      "numpy": ".314 ךמסמ|",
+      "native": {
+        "f32": {
+          "raw": ".314 ךמסמ|",
+          "enabled": ".314 ךמסמ|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.4e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".314 ךמסמ|",
+          "enabled": ".314 ךמסמ|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00163,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-8.png",
+      "group": "new",
+      "truth": "מסמך 314",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "90c910edcbfb6cfe476adcc75dd696e9989052c25b57e7e8972551d9bf8cdc8f",
+      "official": "מסמך 314",
+      "numpy": "314 ךמסמ",
+      "native": {
+        "f32": {
+          "raw": "314 ךמסמ",
+          "enabled": "מסמך 314",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.52e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "314 ךמסמ",
+          "enabled": "מסמך 314",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00218,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "heb-control-9.png",
+      "group": "new",
+      "truth": "שלום.",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "8c6c3ae1c5c8ac4066e636f07d4a7377f53835f45914a05c9438ec71639df01c",
+      "official": "שלום.",
+      "numpy": ". .םולש",
+      "native": {
+        "f32": {
+          "raw": ". .םולש",
+          "enabled": ". .םולש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 7.85e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ". .םולש",
+          "enabled": ". .םולש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00207,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-9.png",
+      "group": "new",
+      "truth": "שלום.",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "7c1241ad751fa67ee9246056fc99c745e32a1b7e49fa1c8dc47ae1cab15267f3",
+      "official": "שלום.",
+      "numpy": ".םולש",
+      "native": {
+        "f32": {
+          "raw": ".םולש",
+          "enabled": ".םולש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 5.82e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".םולש",
+          "enabled": ".םולש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000891,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-9.png",
+      "group": "new",
+      "truth": "שלום.",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "89f28fe4107fdb8953280a03bd1c4cbdbc8907c92339b53f27ca7ae0c30422fe",
+      "official": "שלום.",
+      "numpy": " .םולש|",
+      "native": {
+        "f32": {
+          "raw": " .םולש|",
+          "enabled": " .םולש|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.15e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": " .םולש|",
+          "enabled": " .םולש|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00441,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-9.png",
+      "group": "new",
+      "truth": "שלום.",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "4b17a50fcafc1bc7af55785efa814684021627930267175abda2df087bb72bce",
+      "official": "שלום.",
+      "numpy": ".םולש",
+      "native": {
+        "f32": {
+          "raw": ".םולש",
+          "enabled": ".םולש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.12e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".םולש",
+          "enabled": ".םולש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00299,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-10.png",
+      "group": "new",
+      "truth": "שעה 10:25",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "f01ff48df155843f588beb2d441144bc59827b61665fe91985609d99fc68c706",
+      "official": "שעה 10:25",
+      "numpy": ".10:25 העש|",
+      "native": {
+        "f32": {
+          "raw": ".10:25 העש|",
+          "enabled": ".10:25 העש|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.69e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".10:25 העש|",
+          "enabled": ".10:25 העש|",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00164,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-10.png",
+      "group": "new",
+      "truth": "שעה 10:25",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "61a5ebd69e1396a5ba7276e1dfdacf35a52a9a82f0458b9d10f9a52ddbdf61c5",
+      "official": "שעה 10:25",
+      "numpy": "10:25 העש",
+      "native": {
+        "f32": {
+          "raw": "10:25 העש",
+          "enabled": "10:25 העש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 5.37e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "10:25 העש",
+          "enabled": "10:25 העש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00351,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-10.png",
+      "group": "new",
+      "truth": "שעה 10:25",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "75b756ab6978ba5ba024e192f0eb495d440acfacd7bc04832d5af6b19b759484",
+      "official": "שעה 10:75",
+      "numpy": ".10:25 העשו",
+      "native": {
+        "f32": {
+          "raw": ".10:25 העשו",
+          "enabled": ".10:25 העשו",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.73e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".10:25 העשו",
+          "enabled": ".10:25 העשו",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00193,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "heb-control-10.png",
+      "group": "new",
+      "truth": "שעה 10:25",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "e3282ebb2d219c6efa930878f1c38ad1826eb7ae360388e12e61027a4c9957ab",
+      "official": "שעה 10:75",
+      "numpy": "10:25 העש",
+      "native": {
+        "f32": {
+          "raw": "10:25 העש",
+          "enabled": "10:25 העש",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 9.81e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "10:25 העש",
+          "enabled": "10:25 העש",
+          "worst_stage": "logits",
+          "cos_min": 0.999999,
+          "max_abs": 0.00405,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-0.png",
+      "group": "simple",
+      "truth": "کتاب من",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "f7496c0c099793391e94df0b7ad20545ca226f4acb2e2b5709d9d574a98336fd",
+      "official": "کتاب من",
+      "numpy": ".نم باتک",
+      "native": {
+        "f32": {
+          "raw": ".نم باتک",
+          "enabled": ".نم باتک",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 5.79e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نم باتک",
+          "enabled": ".نم باتک",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00414,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-0.png",
+      "group": "simple",
+      "truth": "کتاب من",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "ec5dd069fbb75a34a0bd1c2db7591ab9e22a9eedf7c69bce70f11adc270dfe35",
+      "official": "کتاب من",
+      "numpy": "نم باتک",
+      "native": {
+        "f32": {
+          "raw": "نم باتک",
+          "enabled": "کتاب من",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 5.41e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "نم باتک",
+          "enabled": "کتاب من",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0014,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-0.png",
+      "group": "simple",
+      "truth": "کتاب من",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "a7940ad5bc91bbc0651db8c57d27fedc1edc78ecb1877a44e3cb933fa1d5e5c1",
+      "official": "کتاب من",
+      "numpy": ".نم باتک",
+      "native": {
+        "f32": {
+          "raw": ".نم باتک",
+          "enabled": ".نم باتک",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999996,
+          "max_abs": 0.0626,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نم باتک",
+          "enabled": ".نم باتک",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999996,
+          "max_abs": 0.0626,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-0.png",
+      "group": "simple",
+      "truth": "کتاب من",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "0715a26749dc6b7b7e9b8e6cdd73673c4ff934034badc2cf6531a5071680b263",
+      "official": "کتاب من",
+      "numpy": "نم باتک",
+      "native": {
+        "f32": {
+          "raw": "نم باتک",
+          "enabled": "کتاب من",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999994,
+          "max_abs": 0.0626,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "نم باتک",
+          "enabled": "کتاب من",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999994,
+          "max_abs": 0.0626,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-1.png",
+      "group": "simple",
+      "truth": "تهران",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "9064f6cd85b26efcdf97330b45c5e8a65c6629cd783a1967166fb470f1137fb4",
+      "official": "تهران",
+      "numpy": ".نارهت",
+      "native": {
+        "f32": {
+          "raw": ".نارهت",
+          "enabled": ".نارهت",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.14e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نارهت",
+          "enabled": ".نارهت",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00172,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-1.png",
+      "group": "simple",
+      "truth": "تهران",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "10b171fc5ad249f239c2ad27e09d4e205412b19429fd9a2fb85defbd1d8dfb2c",
+      "official": "تهران",
+      "numpy": "نارهت",
+      "native": {
+        "f32": {
+          "raw": "نارهت",
+          "enabled": "تهران",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.78e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "نارهت",
+          "enabled": "تهران",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00174,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-1.png",
+      "group": "simple",
+      "truth": "تهران",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "3b69d4b01de450c148178f1efb665d0200d2a987a9d7a7494e07242a1befdc70",
+      "official": "تهران",
+      "numpy": ".نارهت",
+      "native": {
+        "f32": {
+          "raw": ".نارهت",
+          "enabled": ".نارهت",
+          "worst_stage": "after_conv_fc",
+          "cos_min": 0.999999,
+          "max_abs": 0.0392,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نارهت",
+          "enabled": ".نارهت",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0392,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-1.png",
+      "group": "simple",
+      "truth": "تهران",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "162ec42c88e70a45ea2480029b6badadf6c13c85bf96039a9f893f60469e2a3c",
+      "official": "تهران",
+      "numpy": "نارهت",
+      "native": {
+        "f32": {
+          "raw": "نارهت",
+          "enabled": "تهران",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0323,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "نارهت",
+          "enabled": "تهران",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0321,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-2.png",
+      "group": "simple",
+      "truth": "صفحه ۵۰۷",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "1dc9f75edb425e7932da08e36e19bfffd8cac102f26609f0e3c36600d6e22bec",
+      "official": "صفحه ۵۰۷",
+      "numpy": "۰۵۰۷ هحفص",
+      "native": {
+        "f32": {
+          "raw": "۰۵۰۷ هحفص",
+          "enabled": "صفحه ۰۵۰۷",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 4.7e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۰۵۰۷ هحفص",
+          "enabled": "صفحه ۰۵۰۷",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00231,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-2.png",
+      "group": "simple",
+      "truth": "صفحه ۵۰۷",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "e6aa7a007bf15c2913569519457814f8af9d446451a1a71f77e712f0e55e56ea",
+      "official": "صفحه ۵۰۷",
+      "numpy": "۵۰۷ هحفص",
+      "native": {
+        "f32": {
+          "raw": "۵۰۷ هحفص",
+          "enabled": "صفحه ۵۰۷",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.49e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۵۰۷ هحفص",
+          "enabled": "صفحه ۵۰۷",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00247,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-2.png",
+      "group": "simple",
+      "truth": "صفحه ۵۰۷",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "443ce915506c76a3966a253679bfbd8f481a8cd677f26749fabc7e2acbe4d6bb",
+      "official": "صفحه ۵۰۷",
+      "numpy": "۰۵۰۷ هحفص",
+      "native": {
+        "f32": {
+          "raw": "۰۵۰۷ هحفص",
+          "enabled": "صفحه ۰۵۰۷",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 8.37e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۰۵۰۷ هحفص",
+          "enabled": "صفحه ۰۵۰۷",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00238,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-2.png",
+      "group": "simple",
+      "truth": "صفحه ۵۰۷",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "ea71a7dcd9f703850536dcdca8f98ae9e3e8ecb4201235a9fc0d352c90f1d433",
+      "official": "صفحه ۵۰۷",
+      "numpy": "۵0۰۷ هحفص",
+      "native": {
+        "f32": {
+          "raw": "۵0۰۷ هحفص",
+          "enabled": "۵0۰۷ هحفص",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 9.22e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "۵0۰۷ هحفص",
+          "enabled": "۵0۰۷ هحفص",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00268,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-3.png",
+      "group": "simple",
+      "truth": "بخش 42 قانون",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "5c331323106f4f99360a8a915af8388ac1e92d76ce0bce173fe255c9ae8ff3e0",
+      "official": "بخش 42 قانون",
+      "numpy": ".نوناق 42 شخب\"",
+      "native": {
+        "f32": {
+          "raw": ".نوناق 42 شخب\"",
+          "enabled": ".نوناق 42 شخب\"",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 5.07e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نوناق 42 شخب\"",
+          "enabled": ".نوناق 42 شخب\"",
+          "worst_stage": "logits",
+          "cos_min": 0.999999,
+          "max_abs": 0.00381,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-3.png",
+      "group": "simple",
+      "truth": "بخش 42 قانون",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "07935df9b8ae9550e5fc626eac8c87397f938b22103b46d998a22e8652cdc006",
+      "official": "بخش 42 قانون",
+      "numpy": "نوناق 42 شخب",
+      "native": {
+        "f32": {
+          "raw": "نوناق 42 شخب",
+          "enabled": "بخش 42 قانون",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.49e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "نوناق 42 شخب",
+          "enabled": "بخش 42 قانون",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00382,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-3.png",
+      "group": "simple",
+      "truth": "بخش 42 قانون",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "0fc62fd91694abee133eccb2600715d227a2221338560ecffbe0c252e154c8a0",
+      "official": "بخش 42 قانون",
+      "numpy": ".نوناق 42 شخب\"",
+      "native": {
+        "f32": {
+          "raw": ".نوناق 42 شخب\"",
+          "enabled": ".نوناق 42 شخب\"",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999961,
+          "max_abs": 0.125,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".نوناق 42 شخب\"",
+          "enabled": ".نوناق 42 شخب\"",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999961,
+          "max_abs": 0.125,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-3.png",
+      "group": "simple",
+      "truth": "بخش 42 قانون",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "732ef06c66af76e691679ff06f53e70784af92eae962dbc27a75f3abc5b8f090",
+      "official": "بخش 42 قانون",
+      "numpy": "نوناق 42 شخب",
+      "native": {
+        "f32": {
+          "raw": "نوناق 42 شخب",
+          "enabled": "بخش 42 قانون",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999957,
+          "max_abs": 0.125,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "نوناق 42 شخب",
+          "enabled": "بخش 42 قانون",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999957,
+          "max_abs": 0.125,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-4.png",
+      "group": "mixed_or_marked",
+      "truth": "کد ABC",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "e25e34f00d97b31ff9517c72551ca745e419230b0b3414ff9d26e038d8c47b5a",
+      "official": "کد ۸۷۲",
+      "numpy": "۰۸۵۴ دک",
+      "native": {
+        "f32": {
+          "raw": "۰۸۵۴ دک",
+          "enabled": "کد ۰۸۵۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.71e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۰۸۵۴ دک",
+          "enabled": "کد ۰۸۵۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00248,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-4.png",
+      "group": "mixed_or_marked",
+      "truth": "کد ABC",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "217c4c86e638f28043349f7d65f4925f38ca76b20dada606c3db588fa6fe10c9",
+      "official": "کد ۸۷۲",
+      "numpy": "۸۵۴ دک",
+      "native": {
+        "f32": {
+          "raw": "۸۵۴ دک",
+          "enabled": "کد ۸۵۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.46e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۸۵۴ دک",
+          "enabled": "کد ۸۵۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00196,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-4.png",
+      "group": "mixed_or_marked",
+      "truth": "کد ABC",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "f28fa3cd4df1afae67a9d0655112db7a10196ef5c99ac9c1d8d0e3fb32421186",
+      "official": "کد ۸۹۲",
+      "numpy": "۰۸۹۲ دک",
+      "native": {
+        "f32": {
+          "raw": "۰۸۹۲ دک",
+          "enabled": "کد ۰۸۹۲",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.56e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۰۸۹۲ دک",
+          "enabled": "کد ۰۸۹۲",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00297,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-4.png",
+      "group": "mixed_or_marked",
+      "truth": "کد ABC",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "5c2f30db15f632ab34c3c40109ccddffc2d10b9c6cc0c6e2d2d3dbf2669b2693",
+      "official": "کد ۸۹۲",
+      "numpy": "۸۵) دک",
+      "native": {
+        "f32": {
+          "raw": "۸۵) دک",
+          "enabled": "۸۵) دک",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.28e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "۸۵) دک",
+          "enabled": "۸۵) دک",
+          "worst_stage": "after_lstm_3",
+          "cos_min": 0.999999,
+          "max_abs": 0.0051,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-5.png",
+      "group": "mixed_or_marked",
+      "truth": "سَلام",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "61377b6c044610f741a131972cf2ca00e5ef7beedec9fb90afdbdea3e9cf727c",
+      "official": "سلام",
+      "numpy": ".مالسا",
+      "native": {
+        "f32": {
+          "raw": ".مالسا",
+          "enabled": ".مالسا",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.04e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".مالسا",
+          "enabled": ".مالسا",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00167,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-5.png",
+      "group": "mixed_or_marked",
+      "truth": "سَلام",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "2f046810a1d4e69f48997c1ffeec0e58b5b20bf280376fcb6da265daa5cf103e",
+      "official": "سلام",
+      "numpy": "مالس",
+      "native": {
+        "f32": {
+          "raw": "مالس",
+          "enabled": "سلام",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.64e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "مالس",
+          "enabled": "سلام",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00097,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-5.png",
+      "group": "mixed_or_marked",
+      "truth": "سَلام",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "f7e1cf2a92f82108a3222db1465e3cfff39de8662c4d38a2b5cb07c511c45544",
+      "official": "سلام",
+      "numpy": ".مالسا",
+      "native": {
+        "f32": {
+          "raw": ".مالسا",
+          "enabled": ".مالسا",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0391,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".مالسا",
+          "enabled": ".مالسا",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0391,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-5.png",
+      "group": "mixed_or_marked",
+      "truth": "سَلام",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "9609eb7d4f131a3f282ae58196dbd92d163e81d0e2eb1270e0c72e0bb000e078",
+      "official": "سلام",
+      "numpy": "مالس",
+      "native": {
+        "f32": {
+          "raw": "مالس",
+          "enabled": "سلام",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0391,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "مالس",
+          "enabled": "سلام",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0391,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-6.png",
+      "group": "mixed_or_marked",
+      "truth": "تاریخ 12/03",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "6cd52e895cb3f6c447400d4d1f41d03a2fee1b42eb7a9b0ba1c5818146d17734",
+      "official": "تاریخ 12/03",
+      "numpy": ".12/03 خیرات",
+      "native": {
+        "f32": {
+          "raw": ".12/03 خیرات",
+          "enabled": ".12/03 خیرات",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.45e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".12/03 خیرات",
+          "enabled": ".12/03 خیرات",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00177,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-6.png",
+      "group": "mixed_or_marked",
+      "truth": "تاریخ 12/03",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "b9748d66c01eb41f1accf4c2af62bf76baf38ab02455f63eb53f06048d8f1ccf",
+      "official": "تاریخ 12/03",
+      "numpy": "12/03 خیرات",
+      "native": {
+        "f32": {
+          "raw": "12/03 خیرات",
+          "enabled": "12/03 خیرات",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.8e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12/03 خیرات",
+          "enabled": "12/03 خیرات",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00098,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-6.png",
+      "group": "mixed_or_marked",
+      "truth": "تاریخ 12/03",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "415713b7b40b86b7d8251683ed282864422850887e1a252c5518f5b33968c8b4",
+      "official": "تاریخ 12/03",
+      "numpy": ".12/03 خیرات",
+      "native": {
+        "f32": {
+          "raw": ".12/03 خیرات",
+          "enabled": ".12/03 خیرات",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999995,
+          "max_abs": 0.0783,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".12/03 خیرات",
+          "enabled": ".12/03 خیرات",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999995,
+          "max_abs": 0.0783,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-6.png",
+      "group": "mixed_or_marked",
+      "truth": "تاریخ 12/03",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "8a3842021ea3f00d475387247a151d879b0514f50d4b0fb89d062d76feeebad6",
+      "official": "تاریخ 12/03",
+      "numpy": "12/03 خیرات",
+      "native": {
+        "f32": {
+          "raw": "12/03 خیرات",
+          "enabled": "12/03 خیرات",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999995,
+          "max_abs": 0.0626,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "12/03 خیرات",
+          "enabled": "12/03 خیرات",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999995,
+          "max_abs": 0.0626,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-7.png",
+      "group": "new",
+      "truth": "صبح بخیر",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "af1cf13e83cca2538d75b21186478c3cc60bc6ab7e76e9e5d25c885ff3237469",
+      "official": "",
+      "numpy": "ریخب حبص\"",
+      "native": {
+        "f32": {
+          "raw": "ریخب حبص\"",
+          "enabled": "ریخب حبص\"",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.26e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "ریخب حبص\"",
+          "enabled": "ریخب حبص\"",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0023,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-7.png",
+      "group": "new",
+      "truth": "صبح بخیر",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "a6e4530031c55bfc7b0e4e700af36f64ba48a646221b128d4ed9777a9fc48304",
+      "official": "",
+      "numpy": "ریخب حبص",
+      "native": {
+        "f32": {
+          "raw": "ریخب حبص",
+          "enabled": "صبح بخیر",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.47e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "ریخب حبص",
+          "enabled": "صبح بخیر",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00225,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-7.png",
+      "group": "new",
+      "truth": "صبح بخیر",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "b1f77d7337a262118be8409ca769e0890752a76d0083ee55d6b5333c85484e12",
+      "official": "",
+      "numpy": ".ریخب حبص\"",
+      "native": {
+        "f32": {
+          "raw": ".ریخب حبص\"",
+          "enabled": ".ریخب حبص\"",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".ریخب حبص\"",
+          "enabled": ".ریخب حبص\"",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00314,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-7.png",
+      "group": "new",
+      "truth": "صبح بخیر",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "0b59d0884298db2a07e0640137ac76ac8bcb9cd8b327680c75df6f0031ab6247",
+      "official": "",
+      "numpy": "ریخب حبص",
+      "native": {
+        "f32": {
+          "raw": "ریخب حبص",
+          "enabled": "صبح بخیر",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.73e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "ریخب حبص",
+          "enabled": "صبح بخیر",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00241,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-8.png",
+      "group": "new",
+      "truth": "سند ۳۱۴",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "290572dbcb630b08851f3759dc5135a247893cb6b3e45fbaa1d3321c6a7c4b37",
+      "official": "سند ۳۱۴",
+      "numpy": "۰۳۱۴ دنس",
+      "native": {
+        "f32": {
+          "raw": "۰۳۱۴ دنس",
+          "enabled": "سند ۰۳۱۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.73e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۰۳۱۴ دنس",
+          "enabled": "سند ۰۳۱۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00198,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-8.png",
+      "group": "new",
+      "truth": "سند ۳۱۴",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "1aff11ef1838effe97d01b3184ee8cfaf1edee2623e3434fd3c33d3fe2725dfb",
+      "official": "سند ۳۱۴",
+      "numpy": "۳۱۴ دنس",
+      "native": {
+        "f32": {
+          "raw": "۳۱۴ دنس",
+          "enabled": "سند ۳۱۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 3.02e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۳۱۴ دنس",
+          "enabled": "سند ۳۱۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00286,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-8.png",
+      "group": "new",
+      "truth": "سند ۳۱۴",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "e6760c59954949b0e889f65327523a2df5810e57a138f5a75879dffcf132422f",
+      "official": "سند ۲۳۱۴",
+      "numpy": "۳۱۴ دنسآ",
+      "native": {
+        "f32": {
+          "raw": "۳۱۴ دنسآ",
+          "enabled": "آسند ۳۱۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.31e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۳۱۴ دنسآ",
+          "enabled": "آسند ۳۱۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0019,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-8.png",
+      "group": "new",
+      "truth": "سند ۳۱۴",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "13bde7bdcbec5a5bccf8664f0d20b8f738561e4d5a526302ca2af6b73c742134",
+      "official": "سند ۲۳۱۴",
+      "numpy": "۳۱۴ دنس",
+      "native": {
+        "f32": {
+          "raw": "۳۱۴ دنس",
+          "enabled": "سند ۳۱۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.83e-05,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        },
+        "f16": {
+          "raw": "۳۱۴ دنس",
+          "enabled": "سند ۳۱۴",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00152,
+          "raw_exit": 0,
+          "enabled_exit": 1
+        }
+      }
+    },
+    {
+      "image": "fas-control-9.png",
+      "group": "new",
+      "truth": "سلام.",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "d7a52fc4acf1ff39848603d12fb3bdfda22caa33347d63940b9d11d10ed06061",
+      "official": "سلام.",
+      "numpy": ".مالسا",
+      "native": {
+        "f32": {
+          "raw": ".مالسا",
+          "enabled": ".مالسا",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.28e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".مالسا",
+          "enabled": ".مالسا",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.0012,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-9.png",
+      "group": "new",
+      "truth": "سلام.",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "1f24d15805d3c90c2862521108d1a71344c5cafb2d90ac97b0961032d864feeb",
+      "official": "سلام.",
+      "numpy": ".مالس",
+      "native": {
+        "f32": {
+          "raw": ".مالس",
+          "enabled": ".مالس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.54e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".مالس",
+          "enabled": ".مالس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.000791,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-9.png",
+      "group": "new",
+      "truth": "سلام.",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "56cf76940c94044933966c851492c095a7d12c0ae218e3800f6f77c934371d28",
+      "official": "سلام.",
+      "numpy": ".مالس",
+      "native": {
+        "f32": {
+          "raw": ".مالس",
+          "enabled": ".مالس",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0313,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".مالس",
+          "enabled": ".مالس",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0313,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-9.png",
+      "group": "new",
+      "truth": "سلام.",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "00254af6a1cdb52d676f69406d8fa9dbfdd073607e12168b85ed23740e27b0f2",
+      "official": "سلام.",
+      "numpy": ".مالس",
+      "native": {
+        "f32": {
+          "raw": ".مالس",
+          "enabled": ".مالس",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0313,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".مالس",
+          "enabled": ".مالس",
+          "worst_stage": "after_maxpool",
+          "cos_min": 0.999998,
+          "max_abs": 0.0313,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-10.png",
+      "group": "new",
+      "truth": "ساعت 10:25",
+      "border": [
+        16,
+        8
+      ],
+      "sha256": "973c7e406eb33184b28b89423a21c9da263b7ec25ac26e3efa1d7b95245f7f79",
+      "official": "ساعت 10:25",
+      "numpy": "۰10:25 تعاس",
+      "native": {
+        "f32": {
+          "raw": "۰10:25 تعاس",
+          "enabled": "۰10:25 تعاس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.07e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "۰10:25 تعاس",
+          "enabled": "۰10:25 تعاس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00641,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-10.png",
+      "group": "new",
+      "truth": "ساعت 10:25",
+      "border": [
+        4,
+        8
+      ],
+      "sha256": "431dbfde3cc8fe35758519a758370f4a71ca810dfb54cfdbeb3639485e3c1d3c",
+      "official": "ساعت 10:25",
+      "numpy": "10:25 تعاس",
+      "native": {
+        "f32": {
+          "raw": "10:25 تعاس",
+          "enabled": "10:25 تعاس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 1.48e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "10:25 تعاس",
+          "enabled": "10:25 تعاس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00274,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-10.png",
+      "group": "new",
+      "truth": "ساعت 10:25",
+      "border": [
+        16,
+        4
+      ],
+      "sha256": "8bb302bbf523201d91ecd249eeff736490aea50fcd7e8f651e5ae08214a941dc",
+      "official": "ساعت 10:25",
+      "numpy": ".10:25 تعاس",
+      "native": {
+        "f32": {
+          "raw": ".10:25 تعاس",
+          "enabled": ".10:25 تعاس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.34e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": ".10:25 تعاس",
+          "enabled": ".10:25 تعاس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00298,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    },
+    {
+      "image": "fas-control-10.png",
+      "group": "new",
+      "truth": "ساعت 10:25",
+      "border": [
+        4,
+        4
+      ],
+      "sha256": "9c7b6cea1acc8cb81ca2c0c9bca6b4eff7f4278a4f057396eb4f7faf87cc8bfc",
+      "official": "ساعت 10:25",
+      "numpy": "10:25 تعاس",
+      "native": {
+        "f32": {
+          "raw": "10:25 تعاس",
+          "enabled": "10:25 تعاس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 2.83e-05,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        },
+        "f16": {
+          "raw": "10:25 تعاس",
+          "enabled": "10:25 تعاس",
+          "worst_stage": "input_image",
+          "cos_min": 1.0,
+          "max_abs": 0.00245,
+          "raw_exit": 0,
+          "enabled_exit": 0
+        }
+      }
+    }
+  ]
+}

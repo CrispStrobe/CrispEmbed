@@ -185,6 +185,73 @@ example, Persian `تهران` gained a period in the visual output, so the
 conservative rule left it alone. The mixed Persian input `کد ABC` became
 `کد ۰۸۵۴` with ordering enabled. The recognizer had already replaced Latin
 letters with digits. Confidence alignment cannot recover those letters.
-The next comparison should isolate edge padding and crop geometry against
-the official recognizer on these same pixels, retaining genuine punctuation
-and digit controls. No punctuation was deleted to improve these counts.
+
+## Border sensitivity
+
+The [border sweep](padding.json) changed only white pixels around the 14
+missed lines and eight fresh controls, all rendered at 44 px. The original
+14 PNG hashes and the raw native transcripts at each precision match
+`scores.json`. Horizontal and vertical margins are per side in source pixels.
+Counts are exact lines. Both native precisions gave the same transcripts.
+
+| Horizontal × vertical | Simple with order / 8 | Mixed or marked / 6 | Fresh / 8 | Native total / 22 | Official / 22 |
+|---|---:|---:|---:|---:|---:|
+| 16 × 8 | 0 | 0 | 0 | 0 | 17 |
+| 4 × 8 | 8 | 0 | 4 | 12 | 17 |
+| 16 × 4 | 0 | 0 | 0 | 0 | 15 |
+| 4 × 4 | 7 | 0 | 4 | 11 | 15 |
+
+Shortening the side margins removed the spurious period on `تهران`.
+The actual periods in `שלום.` and `سلام.` remained in visual order.
+The rule also declined to reorder times and dates. Mixed Latin text and
+combining marks still suffered recognition errors. No punctuation was
+stripped. Official Tesseract returned an empty line for `صبح بخیر` at
+the original margins.
+
+All 3,168 stage comparisons passed across 352 diff calls. Minimum cosines
+were 0.999934 at F32 and 0.999933 at F16, both after max pooling. Raw
+native output matched NumPy throughout. The receipt retains nonzero exits
+when logical text differs from the visual reference. The harness checks
+that all nine printed stage metrics agree between modes for every pair.
+
+### Independent text-size check
+
+The [follow-up](holdout.json) fixed the comparison at 16 × 8 versus 4 × 8
+before rendering 14 different strings at three sizes in the same font.
+Each size includes eight simple lines, two with final periods, two with
+decimal prices and two with Latin letters. These are repeated renderings
+of 14 strings, not 42 independent examples.
+
+| Font size | Native 16 × 8 | Native 4 × 8 | Official at either margin |
+|---|---:|---:|---:|
+| 28 px | 1/14 | 8/14 | 12/14 |
+| 44 px | 2/14 | 8/14 | 11/14 |
+| 64 px | 3/14 | 8/14 | 11/14 |
+| Total | 6/42 | 24/42 | 34/42 |
+
+With ordering enabled, narrowing the sides raised Hebrew from 1/21 to
+12/21 and Persian from 5/21 to 12/21. All 24 simple renderings passed.
+Neither margin recovered any of the 18 complex renderings. At 44 px with
+narrow sides, the visual output preserved the period and decimal digits
+in both languages but corrupted `XYZ` in both. The distinction matters
+when testing future ordering changes.
+
+Both precisions matched NumPy on all 84 raw transcripts. All 3,024 stage
+comparisons passed. The lowest cosine at each precision was 0.999917
+after max pooling. Changing tensor precision did not affect any transcript
+on either panel. Keep both models unpublished. Check scanned lines and
+other fonts before applying any crop rule to real documents.
+
+### Reproduce the two border runs
+
+Use the CPU build above with source `958905c83586234737b971b749f749a11809d2b0`,
+the evaluation script in this branch and Tesseract 5.3.4 on PATH.
+The Kaggle CPU runs on 2026-12-30 were `padding2-6vq-v1` and
+`holdout-6vq-v1`. Each command verifies the font, source models and
+converted GGUFs. Compare the resulting records with the linked files.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python tools/tesseract_languages_padding.py build data /path/to/DejaVuSans.ttf padding.json
+python tools/tesseract_languages_padding.py --holdout build data /path/to/DejaVuSans.ttf holdout.json
+```

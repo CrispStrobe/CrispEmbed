@@ -22,6 +22,28 @@ NEW = {
 }
 
 
+# Independent follow-up to the border sweep. Keep punctuation and mixed
+# scripts in the denominator even though the ordering rule is conservative.
+HOLDOUT = {
+    "heb": ("ירושלים", "שנת לימודים", "חדר 286", "פרק 73 בספר", "תודה.", "מחיר 12.50", "תיק XYZ"),
+    "fas": ("شیراز", "روز خوب", "اتاق ۲۸۶", "فصل 73 کتاب", "ممنون.", "قیمت 12.50", "پرونده XYZ"),
+}
+SIZES = (28, 44, 64)
+
+
+def cases(lang, holdout):
+    if holdout:
+        for size in SIZES:
+            for i, truth in enumerate(HOLDOUT[lang]):
+                name = f"{lang}-holdout-{size}-{i}.png"
+                yield name, truth, "simple" if i < 4 else "complex", size, BORDERS[:2]
+    else:
+        controls = CONTROLS[lang]
+        for i, truth in enumerate([*controls, *NEW[lang]]):
+            group = ("simple" if i < 4 else "mixed_or_marked") if i < len(controls) else "new"
+            yield f"{lang}-control-{i}.png", truth, group, 44, BORDERS
+
+
 def reframe(original, x, y):
     """Replace the original 16 x 8 border only if it is entirely white."""
     w, h = original.size
@@ -38,17 +60,16 @@ def field(log, label):
     return matches[0]
 
 
-def run(build, data, font, tmp):
+def run(build, data, font, tmp, holdout=False):
     if not features.check("raqm"):
         raise RuntimeError("The fixed line renderer requires libraqm")
     frozen = json.loads((PANEL / "report.json").read_text())
     baseline = {(r["image"], r["precision"]): r for r in json.loads((PANEL / "scores.json").read_text())}
     verify(font, frozen["font_sha256"])
-    face = ImageFont.truetype(str(font), 44)
     binary = build / "test-tesseract-lstm-diff"
     result = dict(pillow=pillow_version, tesseract=subprocess.check_output(
         ["tesseract", "--version"], text=True).splitlines()[0], rows=[])
-    for lang, controls in CONTROLS.items():
+    for lang in CONTROLS:
         model = frozen["models"][lang]
         source = data / f"{lang}.traineddata"
         verify(source, model["source_sha256"])
@@ -60,16 +81,15 @@ def run(build, data, font, tmp):
                             *(["--fp16"] if prec == "f16" else [])], check=True)
             verify(dest, model["files"][prec]["sha256"])
             weights[prec] = dest
-        for i, truth in enumerate([*controls, *NEW[lang]]):
+        for name, truth, group, size, borders in cases(lang, holdout):
+            face = ImageFont.truetype(str(font), size)
             left, top, right, bottom = face.getbbox(truth, direction="rtl")
             original = Image.new("L", (right - left + 32, bottom - top + 16), 255)
             ImageDraw.Draw(original).text((16 - left, 8 - top), truth, font=face, fill=0, direction="rtl")
-            name = f"{lang}-control-{i}.png"
-            group = ("simple" if i < 4 else "mixed_or_marked") if i < len(controls) else "new"
-            for x, y in BORDERS:
+            for x, y in borders:
                 image = tmp / name
                 reframe(original, x, y).save(image)
-                previous = group != "new" and (x, y) == BORDERS[0]
+                previous = not holdout and group != "new" and (x, y) == BORDERS[0]
                 if previous:
                     verify(image, baseline[name, "f32"]["sha256"])
                 ref = tmp / "ref.gguf"
@@ -103,7 +123,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("build", "data", "font", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--holdout", action="store_true", help="Run the independent text-size comparison")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        result = run(args.build.resolve(), args.data.resolve(), args.font, Path(work))
+        result = run(args.build.resolve(), args.data.resolve(), args.font, Path(work), args.holdout)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")

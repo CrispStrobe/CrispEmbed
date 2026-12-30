@@ -9,6 +9,12 @@ stage comparisons passing. The raw F16 Hebrew colon mismatch remains. The [nativ
 preserved 493 scores. Neither model recovered any of seven new lines
 per language at either precision. Both remain unpublished.
 
+On [14 different strings at three sizes](tests/results/ocr-portfolio/tesseract/languages/README.md#independent-text-size-check),
+reducing the side margins from 16 to 4 pixels improved exact readings
+from 6/42 to 24/42 at both precisions. All 18 renderings with punctuation
+or Latin letters still failed. Official Tesseract read 34/42 exactly.
+Production cropping and automatic routing are unchanged.
+
 ## Contextual Arabic POS reranking
 
 Matched linear and neural fits use 95,999 permitted Arabic written
