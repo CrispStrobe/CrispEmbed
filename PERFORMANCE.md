@@ -1,3 +1,12 @@
+## Nonlinear Hebrew POS reranking
+
+Native Q8 scores with a nonlinear residual reach 85.45% on 6,163
+Knesset website words, up from 82.95% for the matched linear ranker.
+The paired 95% sentence-bootstrap interval is +1.91 to +3.10 points.
+The residual reaches 88.25% on research abstracts, 92.26% on IAHLT
+Knesset and 79.56% on Rashi and Maharil.
+[Benchmark](docs/validation/nlp/hebrew-government/README.md#nonlinear-residual-reranking)
+
 ## Mixed-source Hebrew POS reranking
 
 On 169 reserved research abstracts, spelling and context evidence raises

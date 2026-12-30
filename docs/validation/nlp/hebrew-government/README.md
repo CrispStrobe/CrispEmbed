@@ -303,3 +303,71 @@ python tools/nlp/hebrew_government_source.py --research-audit \
 python tools/nlp/hebrew_mixed_rerank.py seal
 python tools/nlp/hebrew_mixed_rerank.py run
 ```
+
+## Nonlinear residual reranking
+
+The two frozen Q8 models and the mixed-source linear fit provide the
+same five candidates and lexical features. A 48-unit GELU layer learns a
+residual score for each candidate. The fit averages two seeds. The
+original government development set selects epoch five and a zero
+margin after applying the Knesset and Sefer HaChinuch development
+guards. Government development gains 280 correct tags. The two
+guard sets reproduce the linear scores, with 3,854 and 207 correct
+tags respectively. [Training protocol](neural-reranker-protocol.md)
+
+The new audit keeps 124 passages and 6,163 labelled words from 91
+Knesset website documents. It is a different register from the IAHLT
+Knesset test. The screen checks all IAHLT Knesset splits, the historical
+replay and the earlier government projections. The audit was sealed
+before native scoring. [Audit seal](parliament-seal.json)
+
+| Evaluation panel | Scored words | Published Hebrew | Mixed-source linear | Nonlinear residual |
+| --- | ---: | ---: | ---: | ---: |
+| Knesset websites | 6,163 | 79.69% | 82.95% | 85.45% |
+| Research abstracts | 30,545 | 78.84% | 85.56% | 88.25% |
+| Earlier 18-document government audit | 12,989 | 77.10% | 85.40% | 88.96% |
+| IAHLT Knesset test | 1,848 | 91.61% | 91.94% | 92.26% |
+| Rashi and Maharil | 1,223 | 77.84% | 78.00% | 79.56% |
+| PostRab miscellaneous | 1,121 | 74.40% | 77.34% | 78.23% |
+
+The residual adds 154 correct tags on Knesset websites relative to the
+linear fit, a gain of 2.50 percentage points with a paired 95%
+sentence-bootstrap interval of +1.91 to +3.10. On research abstracts
+it adds 823 correct tags (+2.69 points, interval +2.40 to +2.99). It
+also adds six on IAHLT Knesset, 19 on Rashi and Maharil and ten on
+PostRab miscellaneous. The intervals include zero for the IAHLT
+Knesset and PostRab miscellaneous changes.
+
+Macro F1 over tags with at least 30 reference examples rises from
+71.78% to 76.47% on the website audit and from 63.73% to 70.05% on research
+abstracts. Nouns account for 138 of the net 154 additional correct tags
+on the websites. The research panel gains 886 correct nouns and loses
+56 verbs and 40 subordinating conjunctions.
+
+The five candidates contain the reference on 5,934 website words
+(96.28%). The residual still needs 589 additional correct tags there
+and 2,062 on the research abstracts to reach 95%. This fit runs in the
+evaluation harness on native Q8 scores.
+[Per-tag scores, development grid and paired comparisons](neural-reranker-validation.json)
+
+### Reproduce the nonlinear comparison
+
+Use the mixed-source recipe and its two model files. Build
+`eval-crisp-ar` at CrispEmbed revision
+`dbb57fc326fa45ee5274aa589f5ddbbb82f5dc5c` with its pinned ggml
+submodule. The evaluation code was fixed at revision
+`c4d5f96788077c4a310487629cdf1e01581576dd`. The fit used PyTorch
+2.14.1+cpu on a Colab Linux CPU worker.
+
+Project the five earlier government selections, and regenerate their
+three latest audit seals using the commands above. Then project the
+website material and compare the resulting seal with the checked-in
+receipt.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_government_source.py --parliament-audit \
+  acad-full-meta.json he.government-parliament.jsonl annotations-*.json
+python tools/nlp/hebrew_neural_rerank.py seal
+python tools/nlp/hebrew_neural_rerank.py run
+```
