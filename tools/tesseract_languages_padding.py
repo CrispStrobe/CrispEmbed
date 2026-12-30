@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps, features, __version__ as 
 from tesseract_languages import sha
 from tesseract_languages_native_order import diff, verify
 from tesseract_languages_order import PANEL, ROOT, logical_candidate
-from tesseract_languages_scores import CONTROLS
+from tesseract_languages_scores import CONTROLS, check_scores, probe
 
 # Fixed before the run. The two axes vary independently, in source pixels.
 BORDERS = ((16, 8), (4, 8), (16, 4), (4, 4))
@@ -60,7 +60,7 @@ def field(log, label):
     return matches[0]
 
 
-def run(build, data, font, tmp, holdout=False):
+def run(build, data, font, tmp, holdout=False, score_changes=False):
     if not features.check("raqm"):
         raise RuntimeError("The fixed line renderer requires libraqm")
     frozen = json.loads((PANEL / "report.json").read_text())
@@ -115,6 +115,15 @@ def run(build, data, font, tmp, holdout=False):
                                                cos_min=stages[worst]["cos_min"], max_abs=max(
                                                    m["max_abs"] for m in stages.values()),
                                                raw_exit=default["exit_code"], enabled_exit=ordered["exit_code"])
+                    if score_changes and enabled != (logical_candidate(raw, lang, integers_only=True) or raw):
+                        inputs = build / "test-tesseract-rtl-order-scores", dest, image
+                        on = probe(*inputs, "1")
+                        if on[0] != enabled or probe(*inputs, "1", arabic=True) != on:
+                            raise ValueError(f"Score probe and diff disagree for {name} {prec}")
+                        row["native"][prec]["scores"] = check_scores(
+                            lang, probe(*inputs, None), probe(*inputs, "0"), on,
+                            probe(*inputs, None, beam=True), probe(*inputs, "1", beam=True),
+                            frozen_text=raw)
                 result["rows"].append(row)
     return result
 

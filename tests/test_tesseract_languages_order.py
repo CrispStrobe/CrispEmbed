@@ -15,6 +15,16 @@ class OrderTest(unittest.TestCase):
         self.assertEqual(logical_candidate("123 רפסמ", "heb"), "מספר 123")
         self.assertEqual(logical_candidate("םלוע םולש", "heb"), "שלום עולם")
 
+    def test_numeric_separator_and_alignment(self):
+        from tesseract_languages_scores import expected_scores
+        scores = [i / 10 for i in range(8)]
+        for token in ("12/03", "10:25", "12.50", "۱۲.۵۰", "١٢/٠٣"):
+            self.assertEqual(expected_scores(token + " םש", scores, "heb"),
+                             ("שם " + token, scores[:4:-1] + scores[:5]))
+        for bad in ("12.", ".12", "1..2", "1/2:3", "1.۲", "12: 3", "1:2 3"):
+            self.assertIsNone(logical_candidate(bad + " םש", "heb"))
+            self.assertIsNone(logical_candidate("םש " + bad, "heb"))
+
     def test_do_not_guess(self):
         for text in ("", " ", "123", "123 456 םש", "1۲ רפסמ", "a םש", "םש  םש", "םש ",
                      "123םש", "םֵש", ".םש", "םש:", "םש\n", "םש\u200f", "םש\u200c", "<class>"):

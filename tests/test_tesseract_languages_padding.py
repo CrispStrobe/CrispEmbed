@@ -82,7 +82,7 @@ class PaddingTest(unittest.TestCase):
                             self.assertIn(m["worst_stage"], STAGES)
                             self.assertTrue(0.99 <= m["cos_min"] <= 1.00001)
                             self.assertTrue(math.isfinite(m["max_abs"]) and m["max_abs"] >= 0)
-                            expected = logical_candidate(m["raw"], lang) or m["raw"]
+                            expected = logical_candidate(m["raw"], lang, integers_only=True) or m["raw"]
                             self.assertEqual(m["enabled"], expected)
                             for mode in ("raw", "enabled"):
                                 mismatch = bool(r["numpy"]) and r["numpy"] != m[mode]
@@ -103,3 +103,48 @@ class PaddingTest(unittest.TestCase):
             for _, _, _, size, borders in rows:
                 self.assertIn(size, (28, 44, 64))
                 self.assertEqual(borders, ((16, 8), (4, 8)))
+
+    def test_numeric_replay_rejects_recognition_drift(self):
+        import copy
+        import json
+        from tesseract_languages_numbers import compare
+        from tesseract_languages_order import PANEL
+
+        old = json.loads((PANEL / "padding.json").read_text())["rows"][:1]
+        new = copy.deepcopy(old)
+        self.assertEqual(list(compare(old, new)), [])
+        with self.assertRaises(ValueError):
+            list(compare(old, []))
+        new[0]["native"]["f16"]["raw"] += "!"
+        with self.assertRaises(ValueError):
+            list(compare(old, new))
+
+    def test_number_score_evidence(self):
+        import json
+        from tesseract_languages_order import PANEL, logical_candidate
+        from tesseract_languages_scores import expected_scores
+
+        changes = json.loads((PANEL / "numbers.json").read_text())
+        by_key = {(r["panel"], r["sha256"], r["precision"]): r for r in changes}
+        self.assertEqual(len(changes), len(by_key))
+        corrected = 0
+        for panel in ("padding", "holdout"):
+            for row in json.loads((PANEL / (panel + ".json")).read_text())["rows"]:
+                lang = row["image"][:3]
+                for prec, original in row["native"].items():
+                    raw = original["raw"]
+                    expected = logical_candidate(raw, lang) or raw
+                    if expected == original["enabled"]:
+                        continue
+                    result = by_key.pop((panel, row["sha256"], prec))
+                    self.assertTrue(result["explicit_off_equal"])
+                    self.assertEqual(result["visual"], raw)
+                    self.assertEqual(result["enabled"], expected)
+                    self.assertEqual(result["enabled_exit"], int(expected != row["numpy"]))
+                    self.assertEqual((expected, result["enabled_scores"]),
+                                     expected_scores(raw, result["visual_scores"], lang))
+                    beam = result["beam_visual"]
+                    self.assertEqual(result["beam_enabled"], logical_candidate(beam, lang) or beam)
+                    corrected += expected == row["truth"]
+        self.assertFalse(by_key)
+        self.assertEqual((len(changes), corrected), (30, 28))

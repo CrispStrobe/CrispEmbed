@@ -24,13 +24,15 @@ inline bool letter(script lang, uint32_t cp) {
 }
 
 // Accept only unmarked words separated by single spaces and at most one
-// standalone integer. Preserve the original bytes and confidence alignment
+// standalone number with at most one internal dot, colon or slash.
+// Preserve the original bytes and confidence alignment
 // on every rejection, including unmapped classes and mixed-direction text.
 inline bool to_logical(script lang, std::string & text, std::vector<float> & scores) {
     if (lang == script::unknown || text.empty()) return false;
     std::vector<size_t> offsets;
     size_t number_begin = 0, number_end = 0;
     uint32_t digit_base = 0;
+    bool separator = false;
     bool in_word = false, has_letter = false;
     for (size_t i = 0; i < text.size();) {
         offsets.push_back(i);
@@ -43,12 +45,17 @@ inline bool to_logical(script lang, std::string & text, std::vector<float> & sco
             cp = ((cp & 31) << 6) | (next & 63);
         }
         if (cp == ' ') {
-            if (!in_word) return false;
+            if (!in_word || (digit_base && number_end != offsets.size() - 1)) return false;
             in_word = false;
             digit_base = 0;
         } else if (letter(lang, cp)) {
             if (digit_base) return false;
             has_letter = in_word = true;
+        } else if (cp == '.' || cp == ':' || cp == '/') {
+            // number_end is exclusive. A following digit must extend it
+            // past this separator before the word can end.
+            if (!digit_base || separator) return false;
+            separator = true;
         } else {
             uint32_t base = 0;
             for (uint32_t zero : { 0x30u, 0x660u, 0x6f0u }) {
@@ -62,7 +69,8 @@ inline bool to_logical(script lang, std::string & text, std::vector<float> & sco
         }
     }
     const size_t count = offsets.size();
-    if (!in_word || !has_letter || (!scores.empty() && scores.size() != count)) return false;
+    if (!in_word || (digit_base && number_end != count) || !has_letter || (!scores.empty() && scores.size() != count))
+        return false;
     offsets.push_back(text.size());
     std::string logical;
     logical.reserve(text.size());

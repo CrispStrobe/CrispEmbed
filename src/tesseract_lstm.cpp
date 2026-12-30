@@ -1105,7 +1105,7 @@ static void forward(tesseract_lstm_context * ctx,
             }
         }
     }
-    // Convert unmarked Hebrew or Persian words and one optional integer
+    // Convert unmarked Hebrew or Persian words and one optional numeric token
     // to logical order only for the two measured tessdata_best sources.
     const bool rtl_order =
         ctx->order_script != tesseract_rtl::script::unknown && core_env::on("CRISPEMBED_TESSERACT_RTL_ORDER");

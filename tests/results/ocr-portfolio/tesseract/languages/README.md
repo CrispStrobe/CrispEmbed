@@ -57,7 +57,7 @@ crispembed -m tesseract-pol-f32 --auto-download --ocr pol-1.png -t 1
 Run `python3 tools/tesseract_languages_order.py` from the repository root
 to replay [the recorded predictions](order.json). This diagnostic only
 accepts unmarked, space-separated words in a single alphabet, with at most
-one isolated integer. It reverses word order and the letters of each word,
+one isolated numeric token. It reverses word order and the letters of each word,
 preserving digit order. It leaves unsupported inputs for review. Apply it
 only to the raw visual-order predictions from this comparison.
 
@@ -79,8 +79,10 @@ the Hebrew or Persian source digest in [report.json](report.json).
 Leave it unset or set it to `0` to restore visual output. This option takes
 precedence over the Arabic diagnostic on those two sources. It never
 selects a model. It accepts unmarked words with single spaces and at most
-one separate integer. The integer keeps its internal order. Per-character
-scores follow their characters. Punctuation, combining marks, mixed
+one separate number. A single dot, slash or colon between digits from the
+same digit set is allowed. The number keeps its internal order, including
+the separator. Per-character scores follow their characters. Other
+punctuation, combining marks, mixed
 scripts, ambiguous spacing and mismatched score counts leave the raw
 result intact. There is no general bidirectional layout support.
 
@@ -137,7 +139,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/tesseract_languages_scores
 The probe reads the public line recognizer's character, word and sequence
 confidence APIs. Each score is printed with nine significant digits to
 round-trip a float. For greedy decoding the Python oracle reverses the
-score vector, then restores the integer span's internal order. Explicit
+score vector, then restores the numeric span's internal order. Explicit
 off must equal the default. Aggregate scores must stay fixed. Width-two
 beam search must keep its empty character score vector. On Hebrew and
 Persian the new option has priority when both ordering flags are set.
@@ -187,6 +189,10 @@ conservative rule left it alone. The mixed Persian input `کد ABC` became
 letters with digits. Confidence alignment cannot recover those letters.
 
 ## Border sensitivity
+
+These two tables record the integer-only decoder at `195e8acbc`.
+The [numeric separator replay](#numeric-separator-replay) below measures
+the later rule against the same images.
 
 The [border sweep](padding.json) changed only white pixels around the 14
 missed lines and eight fresh controls, all rendered at 44 px. The original
@@ -245,7 +251,7 @@ other fonts before applying any crop rule to real documents.
 ### Reproduce the two border runs
 
 Use the CPU build above with source `958905c83586234737b971b749f749a11809d2b0`,
-the evaluation script in this branch and Tesseract 5.3.4 on PATH.
+the evaluation script at `195e8acbc` and Tesseract 5.3.4 on PATH.
 The Kaggle CPU runs on 2026-12-30 were `padding2-6vq-v1` and
 `holdout-6vq-v1`. Each command verifies the font, source models and
 converted GGUFs. Compare the resulting records with the linked files.
@@ -254,4 +260,44 @@ converted GGUFs. Compare the resulting records with the linked files.
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python tools/tesseract_languages_padding.py build data /path/to/DejaVuSans.ttf padding.json
 python tools/tesseract_languages_padding.py --holdout build data /path/to/DejaVuSans.ttf holdout.json
+```
+
+## Numeric separator replay
+
+The optional decoder now preserves one internal dot, colon or slash in a
+single separate numeric token. This is a reading order rule. It does not
+validate a date, time or amount. A leading or trailing separator, repeated
+separators, mixed digit sets or multiple numbers leave the line untouched.
+
+The [changed transcripts and scores](numbers.json) use the same images
+that motivated the change. These figures measure the effect of the rule
+on known examples. They do not estimate accuracy on new text.
+
+| Panel at 4 × 8 | Integer only | With separator | Official |
+|---|---:|---:|---:|
+| Border sweep | 12/22 | 16/22 | 17/22 |
+| Text-size comparison | 24/42 | 29/42 | 34/42 |
+
+Across all margins, 15 of 172 images changed at each precision. Fourteen
+became exact. On the 64 px Hebrew price with narrow margins the raw
+reader had already turned `12.50` into `172.50`. The new output retains
+that incorrect amount. Neither model is ready for automatic routing.
+
+The CPU replay repeated 688 native calls and all 6,192 numerical stage
+comparisons. Image hashes, official and NumPy output, raw native text and
+stored numerical summaries matched the previous run. For each changed
+image and precision, the score probe checked default, explicit off, on,
+combined flags and width-two beam search. All 306 greedy scores followed
+their characters, including the numeric separator. All 30 ordered outputs
+kept exit code 1 against their visual references.
+
+Run at this revision using the portable build above and the same pinned
+inputs as the two border runs. Kaggle CPU run `numsep2-6vq-v1` on
+2026-12-30 used the native sources and evaluation scripts in this change
+over `195e8acbc`.
+
+```sh
+cmake --build build --target test-tesseract-lstm-diff test-tesseract-rtl-order test-tesseract-rtl-order-scores
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/tesseract_languages_numbers.py \
+  build data /path/to/DejaVuSans.ttf numbers.json
 ```

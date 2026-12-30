@@ -13,7 +13,11 @@ On [14 different strings at three sizes](tests/results/ocr-portfolio/tesseract/l
 reducing the side margins from 16 to 4 pixels improved exact readings
 from 6/42 to 24/42 at both precisions. All 18 renderings with punctuation
 or Latin letters still failed. Official Tesseract read 34/42 exactly.
-Production cropping and automatic routing are unchanged.
+The subsequent [numeric separator replay](tests/results/ocr-portfolio/tesseract/languages/README.md#numeric-separator-replay)
+raised 24/42 to 29/42 on those same narrow crops. The opt-in decoder
+preserves a single dot, colon or slash inside one number. One price
+still read `172.50` instead of `12.50`. Production cropping and
+automatic routing are unchanged.
 
 ## Contextual Arabic POS reranking
 

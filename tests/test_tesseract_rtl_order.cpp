@@ -48,6 +48,22 @@ static int test_main() {
         text = visual;
         if (to_logical(script::hebrew, text, scores) || text != visual) return 9;
     }
+    for (const std::string number : { "12.50", "10:25", "12/03", "۱۲.۵۰", "١٢/٠٣" }) {
+        text = number + " םש";
+        scores = { 1, 2, 3, 4, 5, 6, 7, 8 };
+        if (!to_logical(script::hebrew, text, scores) || text != "שם " + number ||
+            scores != std::vector<float>({ 8, 7, 6, 1, 2, 3, 4, 5 }))
+            return 10;
+    }
+    for (const char * visual : { "12. םש", ".12 םש", "1..2 םש", "1/2:3 םש", "םש 12:", "1.۲ םש", "12.30", "1:2 3 םש",
+                                 "םש 12.30םש", "1. 2 םש" }) {
+        text = visual;
+        scores.assign(text.size(), 0.5f);
+        const auto before = scores;
+        if (to_logical(script::hebrew, text, scores) || text != visual || scores != before) return 11;
+        scores.clear();
+        if (to_logical(script::hebrew, text, scores) || text != visual) return 12;
+    }
     return 0;
 }
 

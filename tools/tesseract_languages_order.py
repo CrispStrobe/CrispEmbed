@@ -6,11 +6,12 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 PANEL = ROOT / "tests/results/ocr-portfolio/tesseract/languages"
 ALPHABETS = {"heb": "[א-ת]+", "fas": "[ء-غف-يپچژکگی]+"}
-NUMBER = r"(?:[0-9]+|[۰-۹]+|[٠-٩]+)"
+INTEGER = r"(?:[0-9]+|[۰-۹]+|[٠-٩]+)"
+NUMBER = r"(?:[0-9]+(?:[.:/][0-9]+)?|[۰-۹]+(?:[.:/][۰-۹]+)?|[٠-٩]+(?:[.:/][٠-٩]+)?)"
 
 
-def logical_candidate(visual, language):
-    """Only unmarked words, optionally one isolated decimal integer. Return None on ambiguity."""
+def logical_candidate(visual, language, *, integers_only=False):
+    """Only unmarked words, optionally one isolated number. Return None on ambiguity."""
     words = visual.split(" ")
     letters = ALPHABETS[language]
     numeric = 0
@@ -18,7 +19,7 @@ def logical_candidate(visual, language):
     for word in reversed(words):
         if re.fullmatch(letters, word):
             logical.append(word[::-1])
-        elif re.fullmatch(NUMBER, word):
+        elif re.fullmatch(INTEGER if integers_only else NUMBER, word):
             logical.append(word)
             numeric += 1
         else:
