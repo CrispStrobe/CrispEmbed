@@ -1,4 +1,5 @@
 #include "arabic.h"
+#include "classical.h"
 #include "core/env_gate.h"
 #include "context.h"
 #include "arabic_morph.h"
@@ -76,6 +77,8 @@ void analyze(crispembed_ar_morph * m, Token & t, const std::string & marked) {
         }
         t.analyses.push_back(std::move(a));
     }
+}
+void project(Token & t) {
     if (t.selected < 0) return;
     const auto & a = t.analyses[t.selected];
     t.lemma = attr(a, "lex");
@@ -109,8 +112,11 @@ struct Arabic::Impl {
     std::unique_ptr<crispembed_context, decltype(&crispembed_free)> enc{ nullptr, crispembed_free };
     std::unique_ptr<void, decltype(&crispembed_ner_free)> ner{ nullptr, crispembed_ner_free };
 #endif
-    bool external = false;
+    bool external = false, use_classical = false;
     explicit Impl(const Options & o) : threads(o.threads), language(o.language) {
+        use_classical = o.classical;
+        if (use_classical && (language != "ar" || o.manifest.empty()))
+            throw std::invalid_argument("classical needs Arabic morphology");
         if (!supported_language(language)) throw std::invalid_argument("unsupported language");
         if (language != "ar" && !o.manifest.empty()) throw std::invalid_argument("Camel Morph requires Arabic");
         // CRISPEMBED_ARABIC_NLP=0 disables document NLP for all five languages.
@@ -198,14 +204,35 @@ Doc Arabic::process(const std::string & text) {
             for (size_t i = 0; i < m.tokens.size(); ++i)
                 if (m.tokens[i].norm == d.tokens[i].norm) marked[i] = m.tokens[i].text;
     }
+    std::vector<classical::Choice> choices(impl->use_classical ? d.tokens.size() : 0);
     for (auto s : d.sentences) {
         if (impl->context) {
             auto scores = impl->context->predict(d, s, impl->threads);
             impl->context->decode(d, s, scores, !impl->external);
         }
-        if (impl->morph)
+        if (impl->morph) {
             for (size_t i = s.begin; i < s.end; ++i)
                 if (d.tokens[i].arabic) analyze(impl->morph.get(), d.tokens[i], marked[i]);
+            if (impl->use_classical) {
+                size_t start = s.begin;
+                for (size_t i = s.begin; i < s.end; ++i) {
+                    const auto & t = d.tokens[i];
+                    if (!t.arabic || classical::bare(t.text) != t.text || t.pos == "PUNCT") {
+                        classical::rank(d.tokens, start, i, choices);
+                        start = i + 1;
+                    }
+                }
+                classical::rank(d.tokens, start, s.end, choices);
+            }
+            for (size_t i = s.begin; i < s.end; ++i) {
+                auto & t = d.tokens[i];
+                if (impl->use_classical && choices[i].index >= 0) {
+                    t.selected = choices[i].index;
+                    t.classical_rule = choices[i].rule;
+                }
+                project(t);
+            }
+        }
     }
     impl->enrich(d);
     return d;

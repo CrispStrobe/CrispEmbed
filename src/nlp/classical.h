@@ -1,0 +1,202 @@
+#pragma once
+#include "arabic.h"
+#include <algorithm>
+#include <initializer_list>
+
+// A conservative second pass over existing CAMeL analyses. Never synthesize
+// forms or mutate the model's scores. Each proposal sees the same baseline.
+namespace crisparabic::classical {
+using S = std::string;
+struct Choice {
+    int index = -1;
+    S rule;
+};
+inline const S & field(const Analysis & a, const S & key) {
+    static const S empty;
+    auto it = a.find(key);
+    return it == a.end() ? empty : it->second;
+}
+inline bool one(const S & s, std::initializer_list<const char *> values) {
+    return std::find(values.begin(), values.end(), s) != values.end();
+}
+inline bool ends(const S & s, const S & suffix) {
+    return s.size() >= suffix.size() && s.compare(s.size() - suffix.size(), suffix.size(), suffix) == 0;
+}
+// Strict identity of the consonantal text. Partially vocalized input is
+// reserved for the mark-aware first pass. Do not fold hamza or weak letters.
+inline S bare(const S & s) {
+    S out;
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (i + 1 < s.size()) {
+            auto a = (unsigned char)s[i], b = (unsigned char)s[i + 1];
+            if ((a == 0xd9 && b >= 0x8b && b <= 0x92) || (a == 0xd9 && b == 0xb0)) {
+                ++i;
+                continue;
+            }
+        }
+        out += s[i];
+    }
+    return out;
+}
+inline const Analysis & base(const Token & t) {
+    static const Analysis empty;
+    return t.selected >= 0 && size_t(t.selected) < t.analyses.size() ? t.analyses[t.selected] : empty;
+}
+template <class F> int find(const Token & t, F accepts) {
+    for (size_t i = 0; i < t.analyses.size(); ++i) {
+        const auto & a = t.analyses[i];
+        if (accepts(a) && !t.text.empty() && bare(field(a, "diac")) == t.text) return int(i);
+    }
+    return -1;
+}
+inline int exact(const Token & t, const S & form, const S & pos) {
+    return find(t, [&](const Analysis & a) { return field(a, "pos") == pos && field(a, "diac") == form; });
+}
+inline int genitive(const Token & t, bool construct) {
+    auto & b = base(t);
+    auto f = field(b, "diac");
+    if (field(b, "lex").empty() || !(ends(f, "ٌ") || ends(f, "ٍ") || (construct && (ends(f, "ُ") || ends(f, "ِ")))))
+        return -1;
+    f.replace(f.size() - 2, 2, construct ? "ِ" : "ٍ");
+    return find(t, [&](const Analysis & a) {
+        if (field(a, "cas") != "g" || field(a, "diac") != f) return false;
+        for (auto k : { "lex", "pos", "root", "num", "gen" })
+            if (field(a, k) != field(b, k)) return false;
+        return true;
+    });
+}
+// [begin,end) is a contiguous punctuation-free span. The host can split
+// spans at editorial decisions to keep them independent of later rankings.
+inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::vector<Choice> & out) {
+    if (begin >= end || end > ts.size() || out.size() != ts.size()) return;
+    static const std::map<S, S> preps = { { "في", "فِي" },     { "عن", "عَنْ" },   { "من", "مِنْ" },
+                                          { "إلى", "إِلَى" },   { "على", "عَلَى" }, { "وفي", "وَفِي" },
+                                          { "وعلى", "وَعَلَى" }, { "وعن", "وَعَنْ" }, { "وإلى", "وَإِلَى" } };
+    static const std::map<S, S> heads = { { "كل", "كُلّ" }, { "وكل", "وَكُلّ" }, { "لكل", "لِكُلّ" }, { "غير", "غَيْر" } };
+    static const std::map<S, S> periods = { { "سنة", "سَنَة" }, { "عام", "عَام" }, { "يوم", "يَوْم" }, { "شهر", "شَهْر" } };
+    static const std::map<S, S> numbers = { { "مئة", "مِئَة" }, { "مائة", "مِائَة" }, { "ألف", "أَلْف" } };
+    auto put = [&](size_t i, int n, const char * why) {
+        if (n >= 0 && out[i].index < 0) out[i] = { n, why };
+    };
+    auto word = [&](size_t i) -> const S & { return ts[i].text; };
+    auto prop = [&](size_t i, const S & k) -> const S & { return field(base(ts[i]), k); };
+    for (size_t i = begin; i < end; ++i) {
+        if (word(i) != "القبلة" || prop(i, "pos") != "noun_prop" || prop(i, "lex") != "قبلة") continue;
+        bool cue = false;
+        for (size_t j = i - begin > 6 ? i - 6 : begin; j < std::min(end, i + 7); ++j)
+            cue |= one(word(j), { "الصلاة", "يصلي", "نصلي", "الكعبة", "المحراب" });
+        cue |= i > begin && one(word(i - 1), { "لمعرفة", "بدلائل", "اتجاه", "جهة", "استقبال", "تحديد" });
+        cue |=
+            i >= begin + 2 && word(i - 1) == "في" && one(word(i - 2), { "المجتهد", "كالمجتهد", "المقلد", "فالمقلد" });
+        if (cue && one(prop(i, "cas"), { "g", "n", "a" }))
+            put(i,
+                find(ts[i],
+                     [&](const Analysis & a) {
+                         return field(a, "lex") == "قِبْلَة" && field(a, "pos") == "noun" &&
+                                field(a, "cas") == prop(i, "cas") &&
+                                field(a, "diac") == S("القِبْلَة") + (prop(i, "cas") == "g"   ? "ِ"
+                                                                   : prop(i, "cas") == "n" ? "ُ"
+                                                                                           : "َ");
+                     }),
+                "prayer-direction");
+    }
+    for (size_t i = begin; i + 1 < end; ++i) {
+        const auto & w = word(i);
+        size_t r = i + 1;
+        auto it = heads.find(w);
+        if (it == heads.end()) continue;
+        bool other = w == "غير";
+        const S prev = i > begin ? word(i - 1) : "";
+        S cas;
+        size_t prep = end;
+        int p = -1, outer = -1, part = -1;
+        if (w == "لكل")
+            cas = "g";
+        else if (w != "وكل" && preps.count(prev)) {
+            prep = i - 1;
+            cas = "g";
+        } else if (w == "كل" && one(prev, { "أن", "إن" }) && one(prop(i - 1, "diac"), { "أَنَّ", "إِنَّ" }))
+            cas = "a";
+        else if (other && one(prev, { "هو", "هي" }) && prop(i - 1, "pos") == "pron")
+            cas = "n";
+        else if (other && one(prev, { "كان", "كانت" }) && prop(i - 1, "lex") == "كَان")
+            cas = "a";
+        else if (w == "كل" && i > begin && prop(i - 1, "pos") == "noun" && prop(i - 1, "cas") == "g") {
+            if (i >= begin + 2 && preps.count(word(i - 2)))
+                prep = i - 2;
+            else {
+                auto & f = prop(i - 1, "diac");
+                auto & lex = prop(i - 1, "lex");
+                if (lex.empty() ||
+                    !((f.find("بِ") == 0 && lex.find("ب") != 0) || (f.find("لِ") == 0 && lex.find("ل") != 0) ||
+                      (f.find("كَ") == 0 && lex.find("ك") != 0)))
+                    continue;
+            }
+            outer = genitive(ts[i - 1], true);
+            if (outer < 0) continue;
+            cas = "g";
+        } else if (!other && prop(i, "pos") == "noun_quant" && prop(i, "cas") == "n" &&
+                   !one(word(r),
+                        { "يوم", "ليلة", "مرة", "ساعة", "حين", "وقت", "عام", "سنة", "شهر", "أسبوع", "صباح", "مساء" })) {
+            if (i != begin) {
+                if (w != "وكل" || r + 2 >= end || word(r + 1) != "من" || word(r + 2).find("ال") != 0 ||
+                    prop(r, "pos") != "noun" || prop(r, "num") != "s" || prop(r + 2, "num") != "p" ||
+                    prop(r + 2, "cas") != "g" || prop(r + 2, "pos") != "noun" || prop(r, "lex").empty() ||
+                    prop(r, "lex") != prop(r + 2, "lex"))
+                    continue;
+                part = exact(ts[r + 1], "مِنْ", "prep");
+                if (part < 0) continue;
+            }
+            cas = "n";
+        } else
+            continue;
+        if (prep < end) {
+            p = exact(ts[prep], preps.at(word(prep)), "prep");
+            if (p < 0) continue;
+        }
+        S form = it->second + (cas == "g" ? "ِ" : cas == "a" ? "َ" : "ُ");
+        int h = find(ts[i], [&](const Analysis & a) {
+            return field(a, "pos") == (other ? "noun" : "noun_quant") && field(a, "lex") == (other ? "غَيْر" : "كُلّ") &&
+                   field(a, "cas") == cas && field(a, "diac") == form;
+        });
+        if (h < 0) continue;
+        int n = -1, unit = -1;
+        if (!other && numbers.count(word(r)) && r + 1 < end) {
+            if (!periods.count(word(r + 1)) || (r + 2 < end && word(r + 2).find("ال") == 0)) continue;
+            auto counted = [&](size_t j, const S & lex, const S & pos, const S & suffix) {
+                return find(ts[j], [&](const Analysis & a) {
+                    return field(a, "lex") == lex && field(a, "diac") == lex + suffix && field(a, "cas") == "g" &&
+                           field(a, "pos") == pos && field(a, "num") == "s";
+                });
+            };
+            n = counted(r, numbers.at(word(r)), "noun_num", "ِ");
+            unit = counted(r + 1, periods.at(word(r + 1)), "noun", "ٍ");
+            if (unit < 0) continue;
+        } else if (one(word(r), { "من", "ما" }) && r + 1 < end &&
+                   (prop(r + 1, "pos") == "verb" ||
+                    (word(r) == "ما" && one(prop(r + 1, "pos"), { "pron", "part_neg" })))) {
+            n = exact(ts[r], word(r) == "ما" ? "مَا" : "مَنْ", "pron_rel");
+        } else if (other && prep < end && word(r) == "الله")
+            n = exact(ts[r], "اللَّٰهِ", "noun_prop");
+        else if (other && prep < end && word(r) == "القبلة" && prop(r, "cas") == "g")
+            n = out[r].index;
+        else if (one(prop(r, "pos"), { "noun", "noun_num", "adj" }) &&
+                 (!other || prep < end || prop(r, "pos") == "adj")) {
+            bool definite = word(r).find("ال") == 0;
+            if (!definite && r + 1 < end && word(r + 1).find("ال") == 0) continue;
+            n = genitive(ts[r], definite);
+        }
+        if (n < 0) continue;
+        if (prep < end) put(prep, p, "governing-preposition");
+        if (outer >= 0) put(i - 1, outer, "nested-construct");
+        put(i, h, "construct-head");
+        put(r, n, "construct-complement");
+        if (unit >= 0) put(r + 1, unit, "counted-period");
+        if (part >= 0) put(r + 1, part, "partitive");
+        if (outer >= 0 && r + 1 < end && prop(r, "pos") == "noun" && prop(r, "num") == "s" &&
+            ends(field(ts[r].analyses[n], "diac"), "ٍ") && prop(r + 1, "pos") == "adj" && prop(r + 1, "num") == "s" &&
+            !prop(r, "gen").empty() && prop(r, "gen") == prop(r + 1, "gen"))
+            put(r + 1, genitive(ts[r + 1], false), "adjective-agreement");
+    }
+}
+} // namespace crisparabic::classical

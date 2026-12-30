@@ -32,6 +32,9 @@ if(BUILD_TESTING)
         target_compile_options(test-crisp-ar PRIVATE /utf-8)
     endif()
     add_test(NAME crisp-ar-contract COMMAND test-crisp-ar)
+    add_executable(test-classical test_classical.cpp)
+    target_link_libraries(test-classical PRIVATE crisparabic)
+    add_test(NAME crisp-ar-classical COMMAND test-classical)
     add_executable(test-crisp-tree test_tree.cpp)
     target_link_libraries(test-crisp-tree PRIVATE crisparabic)
     add_test(NAME crisp-ar-tree COMMAND test-crisp-tree)
@@ -57,6 +60,6 @@ if(EMSCRIPTEN AND NOT TARGET crispembed)
     target_link_options(crispnlp-wasm PRIVATE
         -O1 --no-entry -fexceptions -sGROWABLE_ARRAYBUFFERS=0 -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=worker
         -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=67108864 -sSTACK_SIZE=4194304
-        -sEXPORTED_FUNCTIONS=_crispembed_nlp_init,_crispembed_arabic_process,_crispembed_arabic_free,_malloc,_free
+        -sEXPORTED_FUNCTIONS=_crispembed_nlp_rank_classical,_crispembed_nlp_rank_free,_crispembed_nlp_init,_crispembed_arabic_process,_crispembed_arabic_free,_malloc,_free
         -sEXPORTED_RUNTIME_METHODS=FS,ccall,UTF8ToString)
 endif()
