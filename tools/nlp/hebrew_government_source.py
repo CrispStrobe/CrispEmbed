@@ -153,6 +153,7 @@ def main():
         "reranker-audit": "reranker_audit_sources",
         "context-audit": "context_audit_sources",
         "research-audit": "research_audit_sources",
+        "parliament-audit": "parliament_audit_sources",
     }
     for option, name in selections.items():
         selection.add_argument(

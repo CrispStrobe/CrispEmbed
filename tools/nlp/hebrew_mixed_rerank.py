@@ -182,16 +182,24 @@ def inference_data(rows, lookup):
 
 def rerank(panel, data, release, weights, threshold):
     margin, features = data
-    values = margin + features @ weights
+    return decode_scores(panel, margin + features @ weights, release, threshold)
+
+
+def decode_scores(panel, values, release, threshold, incumbent=None):
+    if incumbent is None:
+        incumbent = torch.zeros(len(values), dtype=torch.long)
     choices = values.argmax(dim=1).numpy()
-    gains = (values.max(dim=1).values - values[:, 0]).numpy()
+    gains = (
+        values.max(dim=1).values - values.gather(1, incumbent[:, None]).squeeze(1)
+    ).numpy()
     labels = np.asarray(panel.labels)
     out, start = [], 0
     for rank, actual in zip(panel.ranks, release, strict=True):
         end = start + len(rank)
         candidate = labels[rank[np.arange(len(rank)), choices[start:end]]]
-        changed = (labels[rank[:, 0]] == actual) & (gains[start:end] > threshold)
-        out.append(np.where(changed, candidate, actual).tolist())
+        fallback = labels[rank[np.arange(len(rank)), incumbent[start:end].numpy()]]
+        selected = np.where(gains[start:end] > threshold, candidate, fallback)
+        out.append(np.where(labels[rank[:, 0]] == actual, selected, actual).tolist())
         start = end
     return out
 

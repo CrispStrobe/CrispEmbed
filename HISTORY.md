@@ -1,3 +1,11 @@
+## Nonlinear Hebrew POS reranking
+
+A two-seed residual fit adds 154 correct tags over the matched linear
+ranker on the 91-document Knesset website audit. It reaches 88.25%
+on research abstracts and gains on all three transfer panels. The
+fit remains experimental.
+[Recipe and benchmark](docs/validation/nlp/hebrew-government/README.md#nonlinear-residual-reranking)
+
 ## Mixed-source Hebrew POS reranking
 
 A ranker using government, Knesset and historical Hebrew training labels
