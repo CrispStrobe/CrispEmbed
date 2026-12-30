@@ -95,7 +95,7 @@ def infer(model, texts, width, raw, *, sentence_groups=False):
     return (*result, groups) if sentence_groups else result
 
 
-def load_panel(rows, columns, raw=False):
+def load_panel(rows, columns, raw=False, *, models=None):
     if raw:
         rows = [r for r in rows if r.spans is not None]
         texts = [r.text for r in rows]
@@ -103,7 +103,7 @@ def load_panel(rows, columns, raw=False):
         texts = [" ".join(r.forms) for r in rows]
     tags, scores = {}, {}
     positions = None
-    for name, model in MODELS.items():
+    for name, model in (MODELS if models is None else models).items():
         scores[name], current, native = infer(model, texts, len(columns) + 4, raw)
         tags[name] = columns[scores[name].argmax(axis=1)]
         if raw:

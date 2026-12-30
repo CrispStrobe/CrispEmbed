@@ -1,3 +1,11 @@
+## Arabic POS precision
+
+The F16 POS recipe reaches 22,345 of 23,537 supplied PADT tags (94.94%)
+with the splitter chooser. This gains two tags over Q8 and ties F32.
+PADT raw span and POS F1 is 94.89% in F16 and 94.90% in Q8. The F16
+incumbent file is 16.85 MB, compared with 12.97 MB for Q8.
+[Benchmark](docs/validation/nlp/arabic-pos-precision/README.md)
+
 ## Contextual Arabic POS ranking
 
 The local neural ranker reaches 94.80% on PADT and 79.21% on PUD.

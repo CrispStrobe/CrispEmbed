@@ -1,3 +1,10 @@
+## Arabic POS tensor precision
+
+F16 POS matrices recover all but one F32 decision across 28,012
+development labels. With the fixed splitter chooser, F16 adds two
+correct PADT tags and one PUD tag over Q8. Its PADT score is 94.94%.
+[Precision sweep and held-out comparisons](docs/validation/nlp/arabic-pos-precision/README.md)
+
 ## Contextual Arabic POS reranking
 
 Matched linear and neural fits use 95,999 permitted Arabic written
