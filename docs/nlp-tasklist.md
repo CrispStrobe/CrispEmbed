@@ -42,6 +42,7 @@
 - [x] [Compare mixed-source Hebrew reranking](validation/nlp/hebrew-government/README.md#mixed-source-reranking) on independent research abstracts and transfer controls.
 - [x] [Compare a nonlinear Hebrew POS residual](validation/nlp/hebrew-government/README.md#nonlinear-residual-reranking) on Knesset websites, research abstracts and transfer controls.
 - [x] [Compare sentence-level Hebrew POS decoding](validation/nlp/hebrew-government/README.md#sentence-level-pos-decoding) and add a separate 72-document website audit.
+- [x] [Compare focused noun, adjective and verb corrections](validation/nlp/hebrew-government/README.md#focused-token-context) with an evaluation-only IAHLT Wiki panel.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

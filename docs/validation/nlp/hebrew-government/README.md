@@ -438,3 +438,67 @@ python tools/nlp/hebrew_government_source.py --web-audit \
 python tools/nlp/hebrew_sequence_rerank.py seal
 python tools/nlp/hebrew_sequence_rerank.py run
 ```
+
+## Focused token context
+
+The independent neural ranker made 2,327 errors among nouns,
+adjectives and verbs on the earlier website panel. Both new fits
+limit their corrections to those three tags. The local fit sees the
+existing features and scores. The context fit adds the frozen tag
+distributions up to two words to either side. The two fits train on
+29,937 eligible government examples, 7,736 Knesset examples and
+1,003 historical examples. [Protocol](token-context-protocol.md)
+
+Government development gains five correct tags for the
+local fit and seven for the context fit. Both meet the Knesset and
+Sefer HaChinuch development guards. The selected minimum score gain
+is 0.75 for both fits.
+
+The independent evaluation uses the official IAHLT Wiki r2.18 test
+split. After overlap screening it retains 382 sentences and 7,370
+written-word POS labels across seven articles. The written-word
+projection assigns the tag of the unique component whose dependency
+points outside a multiword token. The Wiki annotations are CC BY-SA
+4.0 and enter the evaluation only. [Source and credits](https://universaldependencies.org/treebanks/he_iahltwiki/index.html) · [Evaluation seal](wiki-seal.json)
+
+| Evaluation panel | Scored words | Published Hebrew | Independent neural | Local corrections | Context corrections |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| IAHLT Wiki test | 7,370 | 81.34% | 85.06% | 85.14% | 85.10% |
+| Earlier website audit | 35,621 | 77.97% | 89.09% | 89.14% | 89.15% |
+| Research abstracts | 30,545 | 78.84% | 88.25% | 88.33% | 88.36% |
+| IAHLT Knesset test | 1,848 | 91.61% | 92.26% | 92.26% | 92.32% |
+| Rashi and Maharil | 1,223 | 77.84% | 79.56% | 79.56% | 79.64% |
+| PostRab miscellaneous | 1,121 | 74.40% | 78.23% | 78.23% | 78.23% |
+
+The local fit adds six correct Wiki tags. The context fit adds three,
+with a paired 95% sentence-bootstrap interval of −0.01 to +0.10
+percentage points. Context adds 23 correct tags on the earlier website
+panel and 35 on the research abstracts. These are small gains relative
+to the 95% thresholds.
+
+Only 311 Wiki errors have both the reference and the independent
+prediction inside the three-class group. Correcting all 311 would
+raise the score to 89.28%. Proper nouns predicted as common nouns
+account for 350 of the original 1,101 errors. Improving that
+distinction is necessary alongside work on adjectives and verbs.
+[Per-tag scores, checkpoint digests and paired comparisons](token-context-validation.json)
+
+### Reproduce the focused fits
+
+Use the sequence comparison's pinned government inputs, native Q8
+models and independent neural checkpoint. Build `eval-crisp-ar` at
+CrispEmbed revision `f3ddbe1f5c8f9b99c7c93b316ca3b8b2ffacc54a` with
+its pinned ggml submodule. The evaluation code after the receipt-writer
+fix is at revision `e12e91f2b9263176460213e26194ded3012101b7`.
+The fit used PyTorch 2.14.1+cu130 on a Colab Tesla T4.
+
+Recreate the same government projections and seals for the web and
+research audits. Put the pinned Wiki file next to the model files
+and compare the regenerated seal with the checked-in receipt.
+[Wiki file and license pins](wiki-source.json)
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_token_context_rerank.py seal
+python tools/nlp/hebrew_token_context_rerank.py run --device cuda
+```
