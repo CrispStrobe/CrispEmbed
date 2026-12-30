@@ -42,15 +42,20 @@ def diff(binary, model, ref, image, mode, wanted, numpy_text):
     proc = subprocess.run([binary, model, ref, image], env=env, text=True,
                           capture_output=True)
     log = proc.stdout + "\n" + proc.stderr
-    mismatch = wanted != numpy_text
+    if wanted is None:
+        candidates = re.findall(r"^C\+\+ result: '(.*)'$", proc.stdout, re.M)
+        if len(candidates) != 1:
+            raise RuntimeError(f"Missing or ambiguous native result for {image.name}")
+        wanted = candidates[0]
+    mismatch = bool(numpy_text) and wanted != numpy_text
     # The reference stores visual order. Preserve the harness's nonzero exit
     # for any decode mismatch, including intentional logical-order changes.
     if ("9 PASS, 0 FAIL, 0 SKIP" not in log
             or f"C++ result: '{wanted}'" not in log.splitlines()
-            or f"Py  result: '{numpy_text}'" not in log.splitlines()
+            or (numpy_text and f"Py  result: '{numpy_text}'" not in log.splitlines())
             or proc.returncode != int(mismatch) or ("decoded output mismatch:" in log) != mismatch):
         raise RuntimeError(f"Unexpected diff for {model.name} {image.name} mode={mode}\n{log}")
-    return dict(text=wanted, matches_visual_reference=not mismatch, exit_code=proc.returncode,
+    return dict(text=wanted, matches_visual_reference=wanted == numpy_text, exit_code=proc.returncode,
                 stages=parse_stages(log))
 
 
