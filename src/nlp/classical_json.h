@@ -29,7 +29,20 @@ inline S rank_json(const S & input) {
         tokens.push_back(std::move(t));
     }
     std::vector<Choice> out(tokens.size());
-    rank(tokens, 0, tokens.size(), out);
+    S punctuation;
+    std::vector<Token> before;
+    if (!tokens.empty()) {
+        if (auto suffix = items.a.back().get("after"); suffix && suffix->kind == V::string_t) punctuation = suffix->s;
+        if (auto prior = items.a.front().get("beforeComma");
+            prior && prior->kind == V::array_t && prior->a.size() <= 5) {
+            for (const auto & item : prior->a) {
+                Token t;
+                if (item.kind == V::string_t) t.text = item.s;
+                before.push_back(std::move(t));
+            }
+        }
+    }
+    rank(tokens, 0, tokens.size(), out, punctuation, reported(before, 0, before.size()));
     S result = "[";
     for (size_t i = 0; i < out.size(); ++i) {
         if (i) result += ",";

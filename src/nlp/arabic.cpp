@@ -223,14 +223,16 @@ Doc Arabic::process(const std::string & text) {
                 if (d.tokens[i].arabic) analyze(impl->morph.get(), d.tokens[i], marked[i], impl->use_classical);
             if (impl->use_classical) {
                 size_t start = s.begin;
+                bool report = false;
                 for (size_t i = s.begin; i < s.end; ++i) {
                     const auto & t = d.tokens[i];
                     if (!t.arabic || classical::bare(t.text) != t.text || t.pos == "PUNCT") {
-                        classical::rank(d.tokens, start, i, choices);
+                        classical::rank(d.tokens, start, i, choices, t.text, report);
+                        report = t.text == "،" && classical::reported(d.tokens, start, i);
                         start = i + 1;
                     }
                 }
-                classical::rank(d.tokens, start, s.end, choices);
+                classical::rank(d.tokens, start, s.end, choices, {}, report);
             }
             for (size_t i = s.begin; i < s.end; ++i) {
                 auto & t = d.tokens[i];
