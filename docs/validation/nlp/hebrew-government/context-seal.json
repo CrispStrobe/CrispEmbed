@@ -1,0 +1,25 @@
+{
+  "projections": {
+    "he.government.jsonl": "c76c7b5f94a08f0233bd62935e6d7133ae74de424b9aab271290033cbd2f55f9",
+    "he.government-fresh.jsonl": "486c3a3196d6e7efc6e32a5f48315bcc762342f68b283a8f30827d85c32fbc89",
+    "he.government-reranker.jsonl": "c50d49e2e1d3f26fe428f6cee549d797de15eebd4442ae33428c14f0d392a4f8",
+    "he.government-context.jsonl": "a25a2faf1ef33c624506e02df6cf0d33e687f1ff2011db3481f0b9ef2b8233bf"
+  },
+  "sources": [
+    "אתר אינטרנט משרד התרבות",
+    "החטיבה לניהול משאבי סביבה במשרד החקלאות",
+    "המרכז לסחר ושיתוף פעולה בין-לאומי במשרד החקלאות",
+    "המשרד להגנת הסביבה",
+    "חוברת פורום מדענים ראשיים",
+    "לשכת מנכ\"ל במשרד החקלאות",
+    "מענה ממשלתי מרכזי",
+    "משרד ראש הממשלה",
+    "ספר החוקים התשע\"ב, חוברת 2360, עמ' 414"
+  ],
+  "candidate_documents": 20,
+  "candidate_sentences": 476,
+  "documents": 18,
+  "sentences": 370,
+  "tags": 12989,
+  "sha256": "5fe69f90cddca77fdf69f33c7dedaa8eadef846f375b9c306480d081800d0c38"
+}

@@ -1,0 +1,59 @@
+{
+  "dataset": "https://data.gov.il/datasets/cio/corpus",
+  "api": "https://data.gov.il/api/3/action/datastore_search",
+  "dataset_id": "52375644-64a6-4701-bac5-ffe581de8b2e",
+  "annotations": {
+    "resource_id": "10a77ebc-5992-4a5d-b65c-e3a6932d9a0f",
+    "version": "morphologicaltagging_v_7.csv",
+    "updated": "2025-10-21T17:06:20.129237",
+    "expected_rows": 643505
+  },
+  "metadata": {
+    "resource_id": "3b7b5db5-4198-4499-9a6c-568f9b3d154e",
+    "version": "metadata.csv",
+    "updated": "2025-10-21T17:07:04.631634",
+    "expected_rows": 1411
+  },
+  "listed_license": "Other (Open)",
+  "portal_data_license": "https://data.gov.il/he/terms-of-use",
+  "publisher": "Israel National Digital Agency",
+  "annotations_by": "The Academy of the Hebrew Language",
+  "selected_sources": [
+    "דוברות והסברה כלכלית של בנק ישראל",
+    "מינהלת ידע - מענה ממשלתי מרכזי",
+    "שירותים וטרינריים במשרד החקלאות",
+    "שירותים וטרינרים במשרד החקלאות"
+  ],
+  "reservation_sources": [
+    "שירות ההדרכה והמקצוע במשרד החקלאות",
+    "השקעות ומימון במשרד החקלאות",
+    "השירותים להגנת הצומח וביקורת במשרד החקלאות"
+  ],
+  "reranker_audit_sources": [
+    "החטיבה למחקר, כלכלה ואסטרטגיה במשרד החקלאות",
+    "יער ואילנות במשרד החקלאות",
+    "רשות לתכנון במשרד החקלאות",
+    "ספר החוקים הפתוח",
+    "אתר המשרד"
+  ],
+  "context_audit_sources": [
+    "לשכת מנכ\"ל במשרד החקלאות",
+    "המרכז לסחר ושיתוף פעולה בין-לאומי במשרד החקלאות",
+    "החטיבה לניהול משאבי סביבה במשרד החקלאות",
+    "המשרד להגנת הסביבה",
+    "משרד ראש הממשלה",
+    "מענה ממשלתי מרכזי",
+    "חוברת פורום מדענים ראשיים",
+    "ספר החוקים התשע\"ב, חוברת 2360, עמ' 414",
+    "אתר אינטרנט משרד התרבות"
+  ],
+  "research_audit_sources": [
+    "מחקר"
+  ],
+  "parliament_audit_sources": [
+    "כנסת"
+  ],
+  "web_audit_sources": [
+    "אתר אינטרנט"
+  ]
+}

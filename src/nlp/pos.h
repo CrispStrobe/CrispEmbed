@@ -13,7 +13,7 @@ class Tagger {
     using Vec = std::vector<float>;
     using Words = std::vector<std::string>;
     using Index = std::unordered_map<std::string, size_t>;
-    bool compact, strip_hebrew_accents, restore_hebrew_accents;
+    bool compact, strip_hebrew_accents, restore_hebrew_accents, strip_hebrew_vowels;
     Splitter splitter;
     Words tags, hebrew_names;
     float hebrew_name_margin = 0;
@@ -36,8 +36,7 @@ class Tagger {
         for (auto c : py_str::from_utf8(text)) {
             if (c >= 0x05d0 && c <= 0x05ea)
                 bare.push_back(c);
-            else if (!((c >= 0x05b0 && c <= 0x05bd) || c == 0x05bf || c == 0x05c1 || c == 0x05c2 || c == 0x05c4 ||
-                       c == 0x05c5 || c == 0x05c7))
+            else if (!is_hebrew_point(c))
                 return false;
         }
         return !bare.empty() &&
@@ -45,23 +44,32 @@ class Tagger {
                 std::binary_search(hebrew_names.begin(), hebrew_names.end(), py_str::to_utf8(bare)));
     }
     static bool is_hebrew_accent(char32_t c) { return c >= 0x0591 && c <= 0x05af; }
-    static void restore_accents(const std::string & original, Words & parts) {
+    static bool is_hebrew_point(char32_t c) {
+        return (c >= 0x05b0 && c <= 0x05bd) || c == 0x05bf || c == 0x05c1 || c == 0x05c2 || c == 0x05c4 ||
+               c == 0x05c5 || c == 0x05c7;
+    }
+    bool ignore_hebrew_mark(char32_t c) const {
+        return is_hebrew_accent(c) || (strip_hebrew_vowels && is_hebrew_point(c));
+    }
+    bool restore_marks(const std::string & original, Words & parts) const {
         const auto text = py_str::from_utf8(original);
         size_t cursor = 0;
-        const auto skip_accents = [&] {
-            while (cursor < text.size() && is_hebrew_accent(text[cursor])) ++cursor;
+        const auto skip_marks = [&] {
+            while (cursor < text.size() && ignore_hebrew_mark(text[cursor])) ++cursor;
         };
         Words restored;
         for (const auto & part : parts) {
             const auto start = cursor;
             for (char32_t c : py_str::from_utf8(part)) {
-                skip_accents();
-                if (cursor == text.size() || text[cursor++] != c) return;
+                skip_marks();
+                if (cursor == text.size() || text[cursor++] != c) return false;
             }
-            skip_accents();
+            skip_marks();
             restored.push_back(py_str::to_utf8(text.substr(start, cursor - start)));
         }
-        if (cursor == text.size()) parts.swap(restored);
+        if (cursor != text.size()) return false;
+        parts.swap(restored);
+        return true;
     }
     static size_t id(const Index & v, const std::string & s) {
         auto it = v.find(s);
@@ -139,9 +147,11 @@ class Tagger {
     }
 
 public:
-    Tagger(gguf_context * meta, ggml_context * raw, bool strip_accents = false, bool restore_parts = false)
+    Tagger(gguf_context * meta, ggml_context * raw, bool strip_accents = false, bool restore_parts = false,
+           bool strip_vowels = false)
         : compact(gguf_find_key(meta, "pos.training_sha256") >= 0), strip_hebrew_accents(strip_accents),
-          restore_hebrew_accents(restore_parts), splitter(meta, raw), tags(strings(meta, "upos")) {
+          restore_hebrew_accents(restore_parts), strip_hebrew_vowels(strip_vowels), splitter(meta, raw),
+          tags(strings(meta, "upos")) {
         if (tags.size() > 64) throw std::runtime_error("invalid POS classes");
         const auto names_key = gguf_find_key(meta, "pos.hebrew_name_forms");
         if (names_key >= 0) {
@@ -217,22 +227,25 @@ public:
         std::vector<size_t> indices;
         for (size_t i = s.begin; i < s.end; ++i) {
             surface.push_back(doc.tokens[i].text);
-            if (!strip_hebrew_accents) continue;
-            // Keep the original token and offsets. Remove only U+0591..U+05AF
-            // from the POS input of Hebrew words, retaining vowel points.
+            if (!strip_hebrew_accents && !strip_hebrew_vowels) continue;
+            // The token and its byte offsets remain in the original document.
             auto u = py_str::from_utf8(surface.back());
             if (!std::any_of(u.begin(), u.end(), [](char32_t c) { return c >= 0x05d0 && c <= 0x05ea; })) continue;
-            auto last = std::remove_if(u.begin(), u.end(), is_hebrew_accent);
+            auto last = std::remove_if(u.begin(), u.end(), [&](char32_t c) { return ignore_hebrew_mark(c); });
             if (last != u.end()) {
                 u.erase(last, u.end());
                 surface.back() = py_str::to_utf8(u);
             }
         }
         splitter.expand(surface, expanded, indices, &out.segments);
-        if (restore_hebrew_accents) {
+        if (restore_hebrew_accents || strip_hebrew_vowels) {
             for (size_t j = 0; j < out.segments.size(); ++j) {
                 const auto & original = doc.tokens.at(s.begin + j).text;
-                if (!out.segments[j].empty() && original != surface[j]) restore_accents(original, out.segments[j]);
+                auto & parts = out.segments[j];
+                if (parts.empty() || original == surface[j]) continue;
+                // Keep the internal part count when computing component spans.
+                if (!restore_marks(original, parts) && strip_hebrew_vowels && !spans && !restore_hebrew_accents)
+                    parts.clear();
             }
         }
         std::vector<Vec> x;

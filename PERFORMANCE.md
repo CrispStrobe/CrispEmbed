@@ -1,3 +1,89 @@
+## Contextual Arabic POS ranking
+
+The local neural ranker reaches 94.80% on PADT and 79.21% on PUD.
+The contextual ranker scores 94.75% and 79.17%. On 7,386 matched written
+spans in the independent passage audit, it improves from 5,762 to
+5,767 correct tags against the released Q8.
+[Benchmark](docs/validation/nlp/arabic-context-rank/README.md)
+
+## Arabic POS on modern and classical passages
+
+Across 57 overlap-screened passages, the released Arabic Q8 matches
+7,386 annotated written spans and 11,036 annotated component spans.
+Conditional POS accuracy is 78.01% and 82.18% respectively. Morphology
+reranking stays within three correct tags of the release on PADT and PUD.
+[Benchmark](docs/validation/nlp/arabic-morph-rerank/README.md)
+
+## Arabic clitic splitter selection
+
+The chooser scores 22,343 of 23,537 tags on PADT (94.93%), repairing 87
+errors and introducing 54. Raw span and POS F1 reaches 94.90%. On PUD
+it adds 13 correct tags and reaches 79.25%. Both Q8 splitter variants
+preserve all 79 precision panel decisions.
+[Benchmark](docs/validation/nlp/arabic-split-choice/README.md)
+
+## Hebrew POS on the 16-article Wiki audit
+
+The independent ranker scores 84.17% on 58,198 labels and the
+published general model scores 81.13%. Both contextual fits with
+and without supervised entity types fall short of a development
+improvement. [Benchmark](docs/validation/nlp/hebrew-government/README.md#entity-supervised-pos)
+
+## Hebrew proper-name evidence
+
+The gazetteer fit reaches 86.01% on 6,317 labels from seven newly
+held-out Wiki articles, compared with 85.86% for the independent
+neural ranker. It gains 20 correct proper nouns. On website documents
+accuracy falls from 89.09% to 88.74%. [Benchmark](docs/validation/nlp/hebrew-government/README.md#proper-name-evidence)
+
+## Hebrew POS on IAHLT Wiki
+
+The independent neural ranker scores 85.06% on 7,370 written-word tags
+across seven articles. The local and nearby-context corrections reach
+85.14% and 85.10%. The published general model scores 81.34%.
+[Benchmark](docs/validation/nlp/hebrew-government/README.md#focused-token-context)
+
+## Hebrew POS on held-out web documents
+
+On 72 reserved web documents, the independent neural ranker reaches
+89.09% POS accuracy compared with 77.97% for the general checkpoint.
+Viterbi and marginal decoding fail to add correct government development
+tags under the transfer guards. [Benchmark](docs/validation/nlp/hebrew-government/README.md#sentence-level-pos-decoding)
+
+## Nonlinear Hebrew POS reranking
+
+Native Q8 scores with a nonlinear residual reach 85.45% on 6,163
+Knesset website words, up from 82.95% for the matched linear ranker.
+The paired 95% sentence-bootstrap interval is +1.91 to +3.10 points.
+The residual reaches 88.25% on research abstracts, 92.26% on IAHLT
+Knesset and 79.56% on Rashi and Maharil.
+[Benchmark](docs/validation/nlp/hebrew-government/README.md#nonlinear-residual-reranking)
+
+## Mixed-source Hebrew POS reranking
+
+On 169 reserved research abstracts, spelling and context evidence raises
+accuracy from 78.84% to 85.56%. The paired 95% sentence-bootstrap interval
+is +6.34 to +7.08 points. The ranker reaches 91.94% on Knesset, 78.00% on
+Rashi and Maharil and 77.34% on PostRab miscellaneous.
+[Benchmark](docs/validation/nlp/hebrew-government/README.md#mixed-source-reranking)
+
+## Hebrew contextual POS continuation
+
+The context Q8 fit reaches 82.53% on 12,989 held-out government words,
+compared with 81.55% for the matched classifier and 80.35% for the earlier
+government model. The context fit reaches 90.75% on Knesset, 77.02% on
+Rashi and Maharil and 76.54% on PostRab miscellaneous. Q8 changes 99 of
+73,384 scored tags compared with F32.
+[Benchmark](docs/validation/nlp/hebrew-government/README.md#contextual-encoder-continuation)
+
+## Hebrew government POS reranking
+
+On 107 reserved government documents, the spelling and context reranker
+raises POS accuracy from 80.95% to 88.00%. The paired 95% sentence-bootstrap
+interval is +6.73 to +7.37 points. It scores 83.12% on Knesset and 69.66% on
+Rashi and Maharil. The published general model scores 91.61% and 77.84% on
+those panels. [Benchmark](docs/validation/nlp/hebrew-government/README.md#reranking-the-top-three-pos-tags)
+
 ## Biblical Hebrew clitic supervision
 
 On five held-out books, the Q8 model reaches 94.77% pointed and 92.27% bare word POS. Split F1 reaches 96.60% pointed and 94.44% bare. Joint component POS F1 reaches 93.63% and 90.34%. Q8 and F32 differ by at most 0.04 percentage points in word accuracy on the four aggregate comparisons. [Benchmarks](docs/validation/nlp/hebrew-clitics/README.md)

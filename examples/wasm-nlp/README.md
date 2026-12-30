@@ -12,6 +12,8 @@ Choose [Qurʾanic Arabic](https://crispstrobe.github.io/CrispEmbed/nlp/#ar-tafsi
 
 Choose [Qurʾanic Arabic (contextual)](https://crispstrobe.github.io/CrispEmbed/nlp/#ar-tafsir-encoder) for the encoder trained on the same Tafsir labels. See the [two-seed report](../../docs/validation/nlp/tafsir-encoder/README.md) for coarse agreement on pointed and unpointed text.
 
+General [Hebrew](https://crispstrobe.github.io/CrispEmbed/nlp/#he) accepts niqqud and returns the original spelling, literal segments and byte ranges. [Pointed Hebrew benchmark](../../docs/validation/nlp/hebrew-clitics/README.md#pointed-input-in-general-hebrew)
+
 Choose [Biblical Hebrew](https://crispstrobe.github.io/CrispEmbed/nlp/#he-biblical) for the optional pointed-text checkpoint. The [training and evaluation report](../../docs/validation/nlp/hebrew-biblical/README.md) gives the limited stem-tag inventory, the two runs and the modern Hebrew checks. The browser verifies the optional checkpoint with its own hash.
 
 For Biblical Hebrew, select [Biblical Hebrew (31 books)](https://crispstrobe.github.io/CrispEmbed/nlp/#he-biblical-library). This runtime preserves Hebrew vowel points and omits cantillation from that model’s POS input. [Corpus, benchmark and precision notes](../../docs/validation/nlp/hebrew-library/README.md)
@@ -24,7 +26,7 @@ Choose **Biblical Hebrew (clitics)** to inspect the POS of literal components an
 
 ## Run all five languages offline
 
-Download [CrispNLP-offline.zip](https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v3-hebrew-clitics/CrispNLP-offline.zip) and [the SHA-256 checksum](https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v3-hebrew-clitics/CrispNLP-offline.zip.sha256). With Python 3 installed, run
+Download [CrispNLP-offline.zip](https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v3-hebrew-pointed/CrispNLP-offline.zip) and [the SHA-256 checksum](https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v3-hebrew-pointed/CrispNLP-offline.zip.sha256). With Python 3 installed, run
 
 ```sh
 shasum -a 256 -c CrispNLP-offline.zip.sha256
@@ -54,7 +56,7 @@ morphology models or CrispFolio dictionaries.
 
 ## Build from source
 
-Use the [runtime source](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3-hebrew-clitics) with Emscripten 6.0.2 activated. From its root run
+Use the [runtime source](https://github.com/CrispStrobe/CrispEmbed/tree/crispnlp-wasm-v3-hebrew-pointed) with Emscripten 6.0.2 activated. From its root run
 
 ```sh
 git submodule update --init ggml
@@ -75,4 +77,4 @@ python examples/wasm-nlp/smoke.py http://127.0.0.1:8100/ build-wasm-nlp/site bui
 
 The check compares each exported document against the native helper for one and two copies of each example, exercises selection and reset, and checks narrow layouts. This measures implementation agreement. It does not measure linguistic accuracy.
 
-Pages uses the [published runtime](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3-hebrew-clitics) and checks both files against `runtime.sha256`. The [model manifest](models.json) pins the same five default downloads as the desktop tools. Staging and browser loading each verify the model hash. [Model credits and licenses](https://huggingface.co/cstr/CrispNLP-GGUF) apply. The Pages workflow can reuse a previous successful main deployment's OCR artifact for an NLP-only update. Leave the input empty when the OCR runtime changes.
+Pages uses the [published runtime](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3-hebrew-pointed) and checks both files against `runtime.sha256`. The [model manifest](models.json) pins the same five default downloads as the desktop tools. Staging and browser loading each verify the model hash. [Model credits and licenses](https://huggingface.co/cstr/CrispNLP-GGUF) apply. The Pages workflow can reuse a previous successful main deployment's OCR artifact for an NLP-only update. Leave the input empty when the OCR runtime changes.

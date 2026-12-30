@@ -32,7 +32,7 @@ The [diagnostic](split-effect.json) first obtains both native GGUF predictions. 
 | Unchanged, exact | 22,538 | 16 | 15 |
 | Unchanged, wrong | 323 | 1 | 3 |
 
-Of the 487 newly exact words, 403 already had the right tag. Losing just 120 previously exact splits cost 50 correct tags. A useful next test would train a decision on out-of-fold training sentences to preserve the incumbent when a proposed edit risks changing a correct tag. The best observed Arabic count is still 35 decisions short of 95%.
+Of the 487 newly exact words, 403 already had the right tag. Losing just 120 previously exact splits cost 50 correct tags. This replay's best Arabic count fell 35 decisions short of 95%. A [subsequent chooser trained across works](../arabic-split-choice/README.md) reduces the gap to 18.
 
 A separate variant added 1,388 missing unvocalized spellings by averaging matching entries in the training vocabulary. It kept existing entries and preserved hamza and madda. This changed which words were right with no net gain over the new splitter alone.
 

@@ -1,0 +1,20 @@
+{
+  "projections": {
+    "he.government.jsonl": "c76c7b5f94a08f0233bd62935e6d7133ae74de424b9aab271290033cbd2f55f9",
+    "he.government-fresh.jsonl": "486c3a3196d6e7efc6e32a5f48315bcc762342f68b283a8f30827d85c32fbc89",
+    "he.government-reranker.jsonl": "c50d49e2e1d3f26fe428f6cee549d797de15eebd4442ae33428c14f0d392a4f8"
+  },
+  "sources": [
+    "אתר המשרד",
+    "החטיבה למחקר, כלכלה ואסטרטגיה במשרד החקלאות",
+    "יער ואילנות במשרד החקלאות",
+    "ספר החוקים הפתוח",
+    "רשות לתכנון במשרד החקלאות"
+  ],
+  "candidate_documents": 114,
+  "candidate_sentences": 1962,
+  "documents": 107,
+  "sentences": 1819,
+  "tags": 44066,
+  "sha256": "ab313f41fd0fc13d338263e36952b2afa5d62c3ce58b7e5415e7b26c4c399998"
+}

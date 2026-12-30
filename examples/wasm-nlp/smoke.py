@@ -29,6 +29,10 @@ def main():
             for lang, model in models.items():
                 page.locator(f'[data-code="{lang}"]').click()
                 samples = [model["sample"], model["sample"] + " " + model["sample"]]
+                if lang == "he":
+                    samples.append(
+                        "הַשַּׁעַר הָרִאשׁוֹן בְּבֵאוּר הַתְּשׁוּבָה וְעִקָּרֶיהָ׃"
+                    )
                 if lang == "he-biblical-library":
                     samples.append("📜 וַיְהִ֗י ׀ דְבַר־יְהוָה֙ אֶל־יוֹנָ֣ה׃")
                 for sample in samples:
@@ -49,6 +53,18 @@ def main():
                         ]
                     )
                     assert doc == json.loads(native), (lang, doc, native)
+                    if lang == "he" and sample.endswith("׃"):
+                        assert doc["text"] == sample
+                        pointed_splits = []
+                        raw = sample.encode()
+                        for token in doc["tokens"]:
+                            assert (
+                                raw[token["start"] : token["end"]].decode() == token["text"]
+                            )
+                            if token["segments"]:
+                                assert "".join(token["segments"]) == token["text"]
+                                pointed_splits.append(token)
+                        assert pointed_splits
                     if lang == "he-biblical-library" and sample.startswith("📜"):
                         assert doc["text"] == sample
                         raw = sample.encode()
