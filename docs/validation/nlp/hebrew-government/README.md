@@ -588,3 +588,66 @@ projections and both pinned IAHLT Wiki files, run the new audit.
 python tools/nlp/hebrew_proper_rerank.py seal
 python tools/nlp/hebrew_proper_rerank.py run
 ```
+
+## Entity-supervised POS
+
+Two sentence models add a contextual residual to the independent
+neural candidate scores. The control fits POS. The second model
+also predicts whether the written word belongs to a person, place
+or organization span. Both use the same POS examples, initialization,
+candidate features and two convolution layers.
+[Protocol](entity-aux-protocol.md)
+
+The auxiliary projection retains 983 aligned Knesset training
+sentences with 635 positive name-type targets. Among those, 504
+tokens are proper nouns and 78 are common nouns. The same training
+sentences have 757 proper-noun POS labels. On Knesset test, 64 of
+84 annotated name-type targets are proper nouns. These counts
+measure the difference between the two annotation tasks.
+[POS and entity label counts](entity-label-overlap.json) ·
+[Knesset annotation source and license](https://github.com/IAHLT/UD_Hebrew-IAHLTKnesset/blob/604cb05eacc95e2fc83a5b7b888815f22953b829/COPYING)
+
+Neither fit improves on the 7,385 correct government development
+tags from the independent ranker. Twenty-five POS-only settings
+and 26 auxiliary settings pass both transfer guards. The best
+government score in each grid is 7,385, with 3,854 correct Knesset
+tags and 207 correct Sefer HaChinuch tags. Both arms use the
+independent neural predictions in the held-out comparison.
+[Development grid and comparison](entity-aux-validation.json)
+
+The new independent Wiki audit contains 58,198 written-word
+labels in 2,900 passages from 16 articles. Article IDs determine
+the sample before inference. These articles come from the upstream
+file named as the training split, which is evaluation-only in this
+experiment. The screen checks both earlier Wiki files and the
+permissive and government inputs. [Dataset source](wiki-entity-source.json) ·
+[Pre-inference receipt](wiki-entity-seal.json)
+
+The independent neural ranker scores 84.17% on this audit and
+the published general Q8 scores 81.13%. Of 6,492 proper nouns, the
+independent ranker gets 2,547 correct and the general checkpoint
+gets 2,713 correct. Proper nouns tagged as common nouns account
+for 3,209 errors from the independent ranker. The audit needs
+6,305 additional net correct tags to reach 95%.
+
+### Reproduce the entity comparison
+
+Build `eval-crisp-ar` at CrispEmbed revision
+`e214bdcfcd16e7e1b481cc25ce417189666b2d42` with its pinned ggml
+submodule. Use the same Q8 files, neural checkpoint, seven
+government projections and earlier Wiki pins as the proper-name
+comparison. Prepare the historical specialist inputs and the
+official Knesset CoNLL-U and BIOSE files with `fetch_ud.py`.
+Place the new Wiki source file alongside these inputs. The host checks
+its Git blob and records its SHA-256.
+
+The fitted code is revision `9e31996ae077a6bf906ae3776af4a03f1083755a`.
+The run used PyTorch 2.14.1+cu130 on a Colab Tesla T4. The boundary
+and gradient checks verified that padding does not enter adjacent
+positions and the auxiliary loss reaches the shared context layers.
+
+```sh
+export PYTHONPATH=$PWD/tools/nlp:$PWD/tools/arabic_nlp OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+python tools/nlp/hebrew_entity_aux_rerank.py seal
+python tools/nlp/hebrew_entity_aux_rerank.py run --device cuda
+```

@@ -1,3 +1,10 @@
+## Hebrew POS with auxiliary entity supervision
+
+The matched contextual fits tie the independent neural ranker on
+government development. The independent ranker reaches 84.17% on
+58,198 labels from 16 newly reserved IAHLT Wiki articles.
+[Protocol and comparison](docs/validation/nlp/hebrew-government/README.md#entity-supervised-pos)
+
 ## Hebrew proper-name evidence
 
 Pinned a permissive gazetteer with 15,564 distinct Hebrew spellings
