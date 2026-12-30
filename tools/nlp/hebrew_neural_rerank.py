@@ -46,12 +46,16 @@ LEARNING_RATE, DROPOUT, WEIGHT_DECAY = 0.003, 0.10, 0.01
 THRESHOLDS = (1.0, 0.5, 0.25, 0.10, 0.0)
 
 
-def seal():
+def replay_exclusions():
     replays, _ = replay()
     manifest = read(MANIFEST)["iahlt-knesset"]
     source = read_pinned(Path("data"), manifest["splits"]["train"])[".conllu"]
-    full_knesset = [r.forms for r in dataset(source)[0]]
-    replay_forms = [r[1] for rows in replays.values() for r in rows]
+    return [r.forms for r in dataset(source)[0]] + [
+        r[1] for rows in replays.values() for r in rows
+    ]
+
+
+def seal():
     receipt = seal_projection(
         (
             GOVERNMENT,
@@ -70,7 +74,7 @@ def seal():
         ),
         AUDIT,
         80,
-        extra_forms=full_knesset + replay_forms,
+        extra_forms=replay_exclusions(),
     )
     receipt["full_iahlt_knesset_training_split"] = True
     save(SEAL, receipt)

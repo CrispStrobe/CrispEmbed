@@ -1,3 +1,10 @@
+## Hebrew POS on held-out web documents
+
+On 72 reserved web documents, the independent neural ranker reaches
+89.09% POS accuracy compared with 77.97% for the general checkpoint.
+Viterbi and marginal decoding fail to add correct government development
+tags under the transfer guards. [Benchmark](docs/validation/nlp/hebrew-government/README.md#sentence-level-pos-decoding)
+
 ## Nonlinear Hebrew POS reranking
 
 Native Q8 scores with a nonlinear residual reach 85.45% on 6,163
