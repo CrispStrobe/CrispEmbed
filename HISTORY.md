@@ -1,3 +1,10 @@
+## Arabic POS tensor precision
+
+F16 POS matrices recover all but one F32 decision across 28,012
+development labels. With the fixed splitter chooser, F16 adds two
+correct PADT tags and one PUD tag over Q8. Its PADT score is 94.94%.
+[Precision sweep and held-out comparisons](docs/validation/nlp/arabic-pos-precision/README.md)
+
 ## Contextual Arabic POS reranking
 
 Matched linear and neural fits use 95,999 permitted Arabic written
@@ -138,6 +145,10 @@ The Linux preview 5 editions of CrispFolio and CrispOffice offer the contextual 
 ## Matched Qurʾanic Arabic encoder comparison
 
 The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) compares classifier, character and contextual adaptation with matched batches and a replicated contextual gain. Its mixed GGUF retains the POS linear matrices and arc projection in F16.
+
+## Explicit Qurʾanic Arabic grammar supervision
+
+Two matched fits add whole-word preposition, conjunction, particle and pronominal labels from the CC BY 4.0 Tafsir Center annotations. The sealed evaluation covers reserved surahs, supplied-token and raw PADT and PUD, and native Q8 and mixed-precision parity. The fits remain experimental after the nominal and PUD regressions. [Experiment and receipts](docs/validation/nlp/tafsir-grammar/README.md)
 
 ## Fine-tuned Kraken models — 28 December 2026
 

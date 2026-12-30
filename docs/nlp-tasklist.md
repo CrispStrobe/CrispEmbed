@@ -28,6 +28,7 @@
 - [x] [Compare adjacent-tag decoding](validation/nlp/sequence-pos/README.md) on Arabic and Greek with two cross-checks each.
 - [x] [Adapt the Arabic classifier with Tafsir Center annotations](validation/nlp/arabic-tafsir/README.md) on two seeds and verify the Q8 exports against native inference.
 - [x] [Compare classifier, character and contextual adaptation](validation/nlp/tafsir-encoder/README.md), repeat the encoder gain with a second seed, and verify the mixed exports on the native precision panel.
+- [x] [Expand Qurʾanic Arabic supervision with explicit grammar labels](validation/nlp/tafsir-grammar/README.md) and compare two seeded fits on reserved surahs and modern treebanks, with Q8 and mixed-precision checks.
 - [x] Offer the contextual encoder in the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5) Linux previews. Verify each picker, packaged startup and live-model CLI output against native inference.
 - [x] Add Qurʾanic Arabic to the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-4) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-4) Linux previews. Both desktop suites passed. Both packaged CLIs matched native on 56 tokens across the default and optional models, with live installation of the pinned Tafsir export.
 - [x] [Measure native Arabic morphological candidates](validation/nlp/arabic-morph-pos/README.md) as fixed POS constraints on the evaluation-only PADT and PUD panels.
@@ -48,6 +49,7 @@
 - [x] [Compare an Arabic splitter chooser](validation/nlp/arabic-split-choice/README.md) with two individual splitters and the released Q8. Verify raw spans and precision, and identify additional [CrispFolio sources](validation/nlp/arabic-split-choice/crispfolio-sources.md) for a wider training sample.
 - [x] [Compare confidence and morphology reranking](validation/nlp/arabic-morph-rerank/README.md) with the released Arabic Q8 and add an independent audit of modern, hadith and jurisprudence passages.
 - [x] [Compare linear, local and contextual ranking](validation/nlp/arabic-context-rank/README.md) with a larger permitted Arabic training sample and the independent passage audit.
+- [x] [Sweep GGUF precision across Arabic POS tensor groups](validation/nlp/arabic-pos-precision/README.md) and evaluate the fixed chooser at each selected precision.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.

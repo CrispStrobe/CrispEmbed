@@ -1,3 +1,11 @@
+## Arabic POS precision
+
+The F16 POS recipe reaches 22,345 of 23,537 supplied PADT tags (94.94%)
+with the splitter chooser. This gains two tags over Q8 and ties F32.
+PADT raw span and POS F1 is 94.89% in F16 and 94.90% in Q8. The F16
+incumbent file is 16.85 MB, compared with 12.97 MB for Q8.
+[Benchmark](docs/validation/nlp/arabic-pos-precision/README.md)
+
 ## Contextual Arabic POS ranking
 
 The local neural ranker reaches 94.80% on PADT and 79.21% on PUD.
@@ -115,6 +123,10 @@ On supplied words, [the X-constrained rule](docs/validation/nlp/arabic-morph-pos
 ## Qurʾanic Arabic contextual encoder
 
 On 8,560 pointed targets in 22 reserved surahs, [contextual adaptation](docs/validation/nlp/tafsir-encoder/README.md) scored 87.79% and 88.04% coarse agreement across two seeds. The published classifier adaptation scored 77.10%. The first-seed encoder scored 94.63% on PADT and 78.90% on PUD with supplied tokens.
+
+## Explicit Qurʾanic Arabic grammar labels
+
+On 10,264 targets in 22 reserved surahs, expanded supervision reaches 89.78% and 89.59% pointed agreement across two seeds, gaining 12.15 and 12.33 points over the matched continuations. Gains with vowels removed are 0.57 and 0.94 points. The grammar fits lose about two points on pointed nominal and finite-verb labels against the matched controls. Both mixed exports match all 880 development decisions per seed. [Training and native benchmarks](docs/validation/nlp/tafsir-grammar/README.md)
 
 ## Eynollah models for old print — 28 December 2026
 
