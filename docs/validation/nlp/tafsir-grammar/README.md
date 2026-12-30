@@ -26,6 +26,8 @@ On the pointed six-group panel, the paired gains over control were +12.15 and +1
 
 Most of the pointed gain comes from the added groups. Each grammar fit loses at least 3.04 points on pointed nominals against its matched continuation. Each loses 24 or more PUD tags against the published contextual model. The general Arabic release scores 94.79% on PADT and 79.19% on PUD. The projected six-group score remains below 95% in both spelling views.
 
+The follow-up uses confidence-gated training targets shared across the two spelling views and reaches 91.59% and 91.95% on the pointed six-group panel. [Matched follow-up](../tafsir-retention/README.md)
+
 ## Tensor precision
 
 Both Q8 exports match the PyTorch checkpoint on the existing 79-token panel. Each misses two of 440 pointed decisions on the wider development panel. Mixed precision recovers all 440 pointed decisions and matches all 440 decisions with vowels removed in both seeds. The maximum absolute logit difference on the pointed development panel falls from 1.5801 to 0.2778 in the first seed and from 0.7857 to 0.1715 in the second. The mixed file occupies 13,985,472 bytes, up from 12,961,888 bytes for Q8. One matched control still differs from its reference on one pointed decision after mixed quantization. The experiment measures this tensor recipe as a group. It leaves individual tensor necessity unresolved.

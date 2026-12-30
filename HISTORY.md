@@ -150,6 +150,10 @@ The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) co
 
 Two matched fits add whole-word preposition, conjunction, particle and pronominal labels from the CC BY 4.0 Tafsir Center annotations. The sealed evaluation covers reserved surahs, supplied-token and raw PADT and PUD, and native Q8 and mixed-precision parity. The fits remain experimental after the nominal and PUD regressions. [Experiment and receipts](docs/validation/nlp/tafsir-grammar/README.md)
 
+## Qurʾanic POS training across spellings
+
+Two seeded continuations carry confident teacher predictions across pointed and unpointed views of the same training word. The held-out comparison covers projected grammar agreement, previously unseen normalized forms, modern treebanks and independent passage transfer. The quantization audit measures the sentence and character encoders, classifier and character lookup precision. [Training and native evaluation](docs/validation/nlp/tafsir-retention/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
