@@ -146,6 +146,10 @@ The Linux preview 5 editions of CrispFolio and CrispOffice offer the contextual 
 
 The [Tafsir encoder experiment](docs/validation/nlp/tafsir-encoder/README.md) compares classifier, character and contextual adaptation with matched batches and a replicated contextual gain. Its mixed GGUF retains the POS linear matrices and arc projection in F16.
 
+## Explicit Qurʾanic Arabic grammar supervision
+
+Two matched fits add whole-word preposition, conjunction, particle and pronominal labels from the CC BY 4.0 Tafsir Center annotations. The sealed evaluation covers reserved surahs, supplied-token and raw PADT and PUD, and native Q8 and mixed-precision parity. The fits remain experimental after the nominal and PUD regressions. [Experiment and receipts](docs/validation/nlp/tafsir-grammar/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.

@@ -19,6 +19,8 @@ This experiment starts with the published Tafsir mixed-precision checkpoint. The
 
 The supervised loss covers the nominal and finite-verb classes used in the existing [Tafsir evaluation](../arabic-tafsir/README.md). Training uses the same pinned CC BY 4.0 Tafsir Center annotations and the existing permissive Arabic replay. Both the pointed and unpointed views preserve the original word labels. Whole and five-word overlaps with the reserved partitions are excluded from replay. Development selects by pointed agreement, unpointed agreement and then modern POS. The report compares all three fixed endpoints on reserved surahs, PADT and PUD. It also checks raw span and tag F1 for the development-selected arm.
 
+The [explicit grammar experiment](../tafsir-grammar/README.md) starts from this contextual export and adds four classes from the aligned word syntax descriptions.
+
 ## Hosted run
 
 Use the [continuation setup](../../../../tools/nlp/V3.md), the pinned Arabic Q8 defaults and Tafsir mixed GGUF, the Arabic splitter, Arabic v2 F32 base, and the pinned Tafsir alignment. Place the general model at `baseline/ar.gguf` and the Tafsir model at `baseline/ar-tafsir.gguf`. Fetch PADT and PUD into `data` for evaluation.
