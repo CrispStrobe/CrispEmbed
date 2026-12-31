@@ -6,7 +6,7 @@ import 'src/words.dart';
 import 'src/crispnlp.dart' show decodeCrispNlp, CrispNlpResult;
 part 'src/latin_rules.dart';
 
-const analysisVersion = '0.2.0';
+const analysisVersion = '0.2.1';
 const wordsRevision = 'e958a5bbc17327884dacfcfe8ec5df789a30eaa4';
 typedef MarkEdit = ({int start, int end, String replacement});
 
@@ -261,4 +261,44 @@ LanguageAnalysis analyzeLatinResult(
     bytes = end;
   }
   return analyzeLatin(text, predictions: raw, model: model);
+}
+
+/// Resolve a broad gender label against attested readings of this surface.
+/// Require the same paradigm and all other features. Return alternatives,
+/// never a decision about which gender is intended in the sentence.
+List<String> latinGenderOptions(Reading broad, Iterable<Reading> forms) {
+  final gender = broad.feature('Gender');
+  if (gender != null && gender != 'Com') return const [];
+  if (broad.feature('Case') == null || broad.feature('Number') == null) {
+    return const [];
+  }
+  final required = broad.features
+      .split('|')
+      .where((tag) => !tag.startsWith('Gender='))
+      .toSet();
+  final result = <String>{};
+  for (final form in forms) {
+    if (form.lemma != broad.lemma || form.pos != broad.pos) continue;
+    final g = form.feature('Gender');
+    if (g == null || !_specific.contains(g) || gender == 'Com' && g == 'Neut') {
+      continue;
+    }
+    final tags = form.features
+        .split('|')
+        .where((tag) => !tag.startsWith('Gender='))
+        .toSet();
+    if (!tags.containsAll(required)) continue;
+    // Some editions omit positive degree and the pronoun subclass.
+    if (tags
+        .difference(required)
+        .any(
+          (tag) =>
+              tag != 'Degree=Pos' &&
+              !(broad.pos == 'pron' && tag.startsWith('PronType=')),
+        )) {
+      continue;
+    }
+    result.add(g);
+  }
+  return List.unmodifiable(_specific.where(result.contains));
 }

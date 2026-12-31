@@ -1,4 +1,4 @@
-# crisp_language 0.2.0
+# crisp_language 0.2.1
 
 Portable Dart analysis for CrispNLP, maintained in CrispEmbed. Includes the
 MIT CrispOffice model catalog, native adapter and language utilities. Import
