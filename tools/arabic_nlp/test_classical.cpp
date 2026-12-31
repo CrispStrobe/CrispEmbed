@@ -84,5 +84,29 @@ int main() {
         R"([{"text":"فلم","upos":"CCONJ","analyses":[{"pos":"noun","diac":"فَلَمٌّ"},{"pos":"part_neg","diac":"فَلَمْ"}]},
     {"text":"يحصل","upos":"VERB","analyses":[{"lex":"حَصَل","pos":"verb","mod":"i","diac":"يَحْصُلُ"},{"lex":"حَصَل","pos":"verb","mod":"j","diac":"يَحْصُلْ"}]}])";
     if (rank_json(joined) != R"([[1,"mood-governor"],[1,"jussive"]])") return 23;
+    const S vocative =
+        R"([{"text":"يا","upos":"X","analyses":[{"pos":"noun_prop","diac":"ياً"},{"pos":"part_voc","diac":"يَا"}]},
+        {"text":"أهل","upos":"NOUN","analyses":[{"pos":"noun","diac":"أَهْلٌ"},{"pos":"noun","diac":"أَهْلَ"}]},)";
+    if (rank_json(vocative + garden + "]") != R"([[1,"vocative"],[1,"vocative-construct"],[2,"vocative-complement"]])")
+        return 24;
+    if (rank_json(vocative + day + "]") != R"([[-1,""],[-1,""],[-1,""]])") return 25;
+    const S emphatic =
+        R"([{"text":"إن","upos":"PART","analyses":[{"pos":"verb","diac":"إِنَّ"},{"pos":"verb_pseudo","diac":"إِنَّ"}]},)";
+    if (rank_json(emphatic + garden + "]") != R"([[-1,""],[-1,""]])") return 26;
+    if (rank_json(
+            emphatic +
+            R"({"text":"الجنة","upos":"NOUN","analyses":[{"pos":"noun","lex":"جَنَّة","cas":"n","diac":"الجَنَّةُ"},{"pos":"noun","lex":"جَنَّة","cas":"a","diac":"الجَنَّةَ"}]}])") !=
+        R"([[1,"emphatic-particle"],[1,"accusative-subject"]])")
+        return 27;
+    const S before =
+        R"([{"text":"قبل","upos":"ADP","analyses":[{"pos":"noun","diac":"قِبَلٌ"},{"pos":"noun","cas":"a","diac":"قَبْلَ"}]},)";
+    if (rank_json(before + garden + "]").find(R"([1,"adverbial"])") == S::npos) return 28;
+    if (rank_json(before + R"({"text":"أن","upos":"SCONJ","analyses":[]},{"text":"يخرج","upos":"VERB","analyses":[]}])")
+            .find(R"([1,"adverbial"])") == S::npos)
+        return 29;
+    if (rank_json(
+            R"([{"text":"بها","upos":"PRON","analyses":[{"pos":"verb","diac":"بَهَا"},{"pos":"prep","diac":"بِهَا"}]}])") !=
+        R"([[1,"attached-preposition"]])")
+        return 30;
     return 0;
 }
