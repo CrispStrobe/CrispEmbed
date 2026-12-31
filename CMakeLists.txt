@@ -712,6 +712,10 @@ add_executable(test-waraqa tests/test_waraqa.cpp)
 target_include_directories(test-waraqa PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-waraqa PRIVATE crispembed)
 
+add_executable(test-waraqa-diff tests/test_waraqa_diff.cpp)
+target_include_directories(test-waraqa-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
+target_link_libraries(test-waraqa-diff PRIVATE crispembed)
+
 add_executable(test-easyocr-diff tests/test_easyocr_diff.cpp)
 target_include_directories(test-easyocr-diff PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/ggml/examples)
 target_link_libraries(test-easyocr-diff PRIVATE crispembed)

@@ -579,10 +579,31 @@ sentence ends still use it. The original projects' output is not affected.
   80/128 px copies gave max logit difference 3.8e-5 and 0/61 argmax
   mismatches. `build/test-waraqa` on F32: preprocess 0.33 ms, graph 33.2 ms,
   decode 0.09 ms (4 threads). `tests/test_waraqa.py` wiring checks pass.
+- Step-by-step crispembed-diff parity (31 December 2026): added
+  `tools/dump_waraqa_reference.py` (runs `models/v1.onnx` through ONNX Runtime
+  with 53 intermediate tensors promoted to graph outputs: input canvas, six stem
+  stages, proj, pos_add, per-layer norm1/qkv/attn_resid/norm2/ffn_gelu/
+  ffn_linear/out, final_norm, pre-LogSoftmax logits), named `ggml_set_output`
+  stage tensors in `src/waraqa_ocr.cpp`, `waraqa_ocr_diff()`, and
+  `tests/test_waraqa_diff.cpp` (`build/test-waraqa-diff`). F32 GGUF: all 53
+  stages PASS at cos_min 1.0000000, norms identical, logits max_abs 3.1e-5
+  (rms 6.3e-6), decoded text equal, 0/65 argmax mismatches (F16 also PASS,
+  stem0 cos_min 0.9999956). Evidence:
+  `tests/results/waraqa/20261231/stage-parity-{f32,f16}.txt`.
+- Quantisation sweep (`crispembed-quantize`, 9 lines: the real fixture plus 8
+  rendered Geeza Pro lines from `tools/render_waraqa_lines.py`):
+  `q6_k` 12.3 MB 9/9 text, 0/844 argmax mismatches, all stage rows pass; `q8_0`
+  13.2 MB 9/9, 1/844, 1 stage row below 0.999; `q5_k` 8/844; `q4_k` 7.9 MB
+  11/844 with 15 stage rows below 0.999; `q4_0` 9/844; `iq4_nl` 9/844. Guards
+  keep stem convs F16, proj.weight Q8_0 and norms/biases/pos.weight.* F32;
+  384/224-wide matrices fall back from k-quants to Q8_0/Q5_0/Q4_0 and only
+  ffn.down (ne0 1536) takes k-quant. Head is the most precision-sensitive
+  tensor (q4_k + head=q8_0: cos_global 0.99974, rows 10; + qkv=q8_0: 7/844).
+  Record: `tests/results/waraqa/20261231/quant-sweep.json`.
 - Open: hosted CI run, WASM build, published GFUFs with hashes, int8 ONNX
-  conversion, Q8/Q4 quantisation, Arabic print CER panel against Tesseract-LSTM
-  `ara` and Qari 2B, and upstream page-level preprocessing (line cropping and
-  contrast) remain outside the recognizer.
+  conversion, Arabic print CER panel against Tesseract-LSTM `ara` and Qari 2B
+  (including any 4-bit publication), and upstream page-level preprocessing
+  (line cropping and contrast) remain outside the recognizer.
 
 ## Medieval manuscript HTR — 25 December 2026
 

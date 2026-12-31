@@ -48,6 +48,10 @@ const char * waraqa_ocr_last_visual(const waraqa_ocr_context * ctx);
 const float * waraqa_ocr_last_confidences(const waraqa_ocr_context * ctx, int * count);
 const float * waraqa_ocr_last_logits(const waraqa_ocr_context * ctx, int * time_steps, int * classes);
 bool waraqa_ocr_last_timing(const waraqa_ocr_context * ctx, waraqa_ocr_timing * timing);
+// Compare native stage tensors against a reference GGUF archive produced by
+// tools/dump_waraqa_reference.py (crispembed-diff). Returns the failure count
+// (0 = all stages pass at cos_min >= 0.999); prints one line per stage.
+int waraqa_ocr_diff(waraqa_ocr_context * ctx, const char * ref_path);
 
 // Pure helper: upstream memory-order conversion (waraqa.bidi.logical_from_visual).
 // Returns a process/thread-local buffer, valid until the next call on the same

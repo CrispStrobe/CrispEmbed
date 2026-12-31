@@ -51,6 +51,24 @@ class WaraqaWiring(unittest.TestCase):
             self.assertIn(fn, header)
         self.assertIsNone(re.search(r"waraqa[_-]?debug", runtime, re.I))
 
+    def test_diff_harness(self):
+        runtime = text("src/waraqa_ocr.cpp")
+        self.assertIn('#include "crispembed_diff.h"', runtime)
+        self.assertIn("waraqa_ocr_diff(", runtime)
+        self.assertIn('stage(gelu(conv(x, "stem.0.weight", "stem.0.bias", 2, 2)), "waraqa.stem0")', runtime)
+        self.assertIn("ln + \"ffn_gelu\"", runtime)
+        header = text("src/waraqa_ocr.h")
+        self.assertIn("int waraqa_ocr_diff(waraqa_ocr_context * ctx, const char * ref_path);", header)
+        cmake = text("CMakeLists.txt")
+        self.assertIn("add_executable(test-waraqa-diff tests/test_waraqa_diff.cpp)", cmake)
+        dumper = text("tools/dump_waraqa_reference.py")
+        for key in ("onnxruntime", "waraqa.decoded", "waraqa.visual", "l{i}_ffn_gelu", "final_norm", "pos_add"):
+            self.assertIn(key, dumper)
+        doc = text("docs/waraqa-ocr.md")
+        for key in ("crispembed-diff", "crispembed-quantize", "quant-sweep.json", "argmax"):
+            self.assertIn(key, doc)
+        self.assertTrue((ROOT / "tests/results/waraqa/20261231/quant-sweep.json").exists())
+
     def test_env_docs(self):
         env = text("docs/environment-variables.md")
         for name in ("CRISPEMBED_WARAQA_OCR", "CRISPEMBED_WARAQA_BENCH"):

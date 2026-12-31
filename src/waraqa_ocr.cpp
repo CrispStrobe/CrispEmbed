@@ -17,6 +17,8 @@
 
 #include "waraqa_ocr.h"
 
+#include "crispembed_diff.h"
+
 #include "core/env_gate.h"
 #include "core/gguf_loader.h"
 #include "cv_compat.h"
@@ -555,26 +557,35 @@ bool build_graph(waraqa_ocr_context * c, int canvas_width) {
         return y;
     };
     auto gelu = [&](ggml_tensor * t) { return ggml_gelu_erf(g, t); };
+    // Named, output-marked stage tensors for the crispembed-diff harness
+    // (tools/dump_waraqa_reference.py); ggml_set_output keeps their buffers
+    // alive until the graph returns.
+    auto stage = [&](ggml_tensor * t, const std::string & name) {
+        ggml_set_name(t, name.c_str());
+        ggml_set_output(t);
+        return t;
+    };
+    std::string lp = "waraqa.l";
 
-    x = gelu(conv(x, "stem.0.weight", "stem.0.bias", 2, 2));
-    x = gelu(conv(x, "stem.1.weight", "stem.1.bias", 1, 1));
-    x = gelu(conv(x, "stem.2.weight", "stem.2.bias", 2, 2));
+    x = stage(gelu(conv(x, "stem.0.weight", "stem.0.bias", 2, 2)), "waraqa.stem0");
+    x = stage(gelu(conv(x, "stem.1.weight", "stem.1.bias", 1, 1)), "waraqa.stem1");
+    x = stage(gelu(conv(x, "stem.2.weight", "stem.2.bias", 2, 2)), "waraqa.stem2");
     {
         ggml_tensor * t = gelu(conv(x, "stem.3.a.weight", "stem.3.a.bias", 1, 1));
         t = conv(t, "stem.3.b.weight", "stem.3.b.bias", 1, 1);
-        x = gelu(ggml_add(g, x, t));
+        x = stage(gelu(ggml_add(g, x, t)), "waraqa.stem3");
     }
-    x = gelu(conv(x, "stem.4.weight", "stem.4.bias", 1, 2));
+    x = stage(gelu(conv(x, "stem.4.weight", "stem.4.bias", 1, 2)), "waraqa.stem4");
     {
         ggml_tensor * t = gelu(conv(x, "stem.5.a.weight", "stem.5.a.bias", 1, 1));
         t = conv(t, "stem.5.b.weight", "stem.5.b.bias", 1, 1);
-        x = gelu(ggml_add(g, x, t));
+        x = stage(gelu(ggml_add(g, x, t)), "waraqa.stem5");
     }
 
     // [T, feat_h, c3, 1] -> [feat_h, c3, T] -> [feat_h * c3, T]
     x = ggml_cont(g, ggml_permute(g, x, 2, 0, 1, 3));
     x = ggml_reshape_2d(g, x, (int64_t)feat_h * c->stem_c[3], T);
-    x = linear(g, x, req(c, "proj.weight"), req(c, "proj.bias"));
+    x = stage(linear(g, x, req(c, "proj.weight"), req(c, "proj.bias")), "waraqa.proj");
 
     // Depthwise positional convolution, kernel 9, pad 4, zero padding.
     {
@@ -587,7 +598,7 @@ bool build_graph(waraqa_ocr_context * c, int canvas_width) {
             acc = k == 0 ? term : ggml_add(g, acc, term);
         }
         acc = ggml_add(g, acc, bias2d(g, req(c, "pos.bias")));
-        x = ggml_add(g, x, acc);
+        x = stage(ggml_add(g, x, acc), "waraqa.pos_add");
     }
 
     c->mask = ggml_new_tensor_2d(g, GGML_TYPE_F32, T, 1);
@@ -597,8 +608,10 @@ bool build_graph(waraqa_ocr_context * c, int canvas_width) {
     const int qkv_dim = 3 * c->hidden;
     for (int layer = 0; layer < c->num_layers; ++layer) {
         const std::string p = "enc.blk." + std::to_string(layer) + ".";
-        ggml_tensor * xn = layer_norm(g, x, req(c, p + "norm1.weight"), req(c, p + "norm1.bias"));
-        ggml_tensor * qkv = linear(g, xn, req(c, p + "attn.qkv.weight"), req(c, p + "attn.qkv.bias"));
+        const std::string ln = lp + std::to_string(layer) + ".";
+        ggml_tensor * xn = stage(layer_norm(g, x, req(c, p + "norm1.weight"), req(c, p + "norm1.bias")), ln + "norm1");
+        ggml_tensor * qkv =
+            stage(linear(g, xn, req(c, p + "attn.qkv.weight"), req(c, p + "attn.qkv.bias")), ln + "qkv");
         if (qkv->ne[0] != qkv_dim) {
             fprintf(stderr, "waraqa: qkv width %lld != %d\n", (long long)qkv->ne[0], qkv_dim);
             return false;
@@ -624,16 +637,17 @@ bool build_graph(waraqa_ocr_context * c, int canvas_width) {
             ctx = h == 0 ? out_h : ggml_concat(g, ctx, out_h, 0);
         }
         ggml_tensor * attn = linear(g, ctx, req(c, p + "attn.out.weight"), req(c, p + "attn.out.bias"));
-        x = ggml_add(g, x, attn);
+        x = stage(ggml_add(g, x, attn), ln + "attn_resid");
 
-        ggml_tensor * xn2 = layer_norm(g, x, req(c, p + "norm2.weight"), req(c, p + "norm2.bias"));
+        ggml_tensor * xn2 = stage(layer_norm(g, x, req(c, p + "norm2.weight"), req(c, p + "norm2.bias")), ln + "norm2");
         ggml_tensor * ff = linear(g, xn2, req(c, p + "ffn.up.weight"), req(c, p + "ffn.up.bias"));
-        ff = gelu(ff);
-        ggml_tensor * ffn_out = linear(g, ff, req(c, p + "ffn.down.weight"), req(c, p + "ffn.down.bias"));
-        x = ggml_add(g, x, ffn_out);
+        ff = stage(gelu(ff), ln + "ffn_gelu");
+        ggml_tensor * ffn_out =
+            stage(linear(g, ff, req(c, p + "ffn.down.weight"), req(c, p + "ffn.down.bias")), ln + "ffn_linear");
+        x = stage(ggml_add(g, x, ffn_out), ln + "out");
     }
 
-    x = layer_norm(g, x, req(c, "enc.norm.weight"), req(c, "enc.norm.bias"));
+    x = stage(layer_norm(g, x, req(c, "enc.norm.weight"), req(c, "enc.norm.bias")), "waraqa.final_norm");
     c->logits = linear(g, x, req(c, "head.weight"), req(c, "head.bias"));
     ggml_set_name(c->logits, "waraqa.logits");
     ggml_set_output(c->logits);
@@ -731,6 +745,108 @@ bool recognize_gray_internal(waraqa_ocr_context * c, const uint8_t * gray, int w
 }
 
 } // namespace
+
+static bool copy_waraqa_graph_tensor(ggml_cgraph * graph, const std::string & name, std::vector<float> & out) {
+    ggml_tensor * t = ggml_graph_get_tensor(graph, name.c_str());
+    if (!t || t->type != GGML_TYPE_F32) {
+        fprintf(stderr, "waraqa-diff: missing/non-F32 graph tensor '%s'\n", name.c_str());
+        return false;
+    }
+    out.resize((size_t)ggml_nelements(t));
+    ggml_backend_tensor_get(t, out.data(), 0, out.size() * sizeof(float));
+    return true;
+}
+
+extern "C" int waraqa_ocr_diff(waraqa_ocr_context * c, const char * ref_path) {
+    if (!c || !c->graph || !ref_path) return 1;
+    crispembed_diff::Ref ref;
+    if (!ref.load(ref_path)) return 1;
+    int failures = 0;
+    auto check = [&](const std::string & ref_name, const std::string & graph_name, const float * data, size_t n,
+                     int row_dim = -1) {
+        if (!ref.has(ref_name)) {
+            fprintf(stderr, "waraqa-diff: reference is missing '%s'\n", ref_name.c_str());
+            failures++;
+            return;
+        }
+        auto report = ref.compare(ref_name, data, n, row_dim);
+        const bool pass = report.is_pass(0.999f);
+        printf("%-20s cos_min=%.7f cos_global=%.7f max_abs=%.3e rms=%.3e mine=%.4g ref=%.4g %s\n", ref_name.c_str(),
+               report.cos_min, report.cos_global, report.max_abs, report.rms, report.mine_norm, report.ref_norm,
+               pass ? "PASS" : "FAIL");
+        if (!pass) failures++;
+    };
+    if (!ref.has("input_image")) {
+        fprintf(stderr, "waraqa-diff: reference is missing 'input_image'\n");
+        failures++;
+    } else {
+        const int row_dim = -1;
+        auto report = ref.compare("input_image", c->input_host.data(), c->input_host.size(), row_dim);
+        const bool pass = report.is_pass(0.999f);
+        printf("%-20s cos_min=%.7f cos_global=%.7f max_abs=%.3e rms=%.3e mine=%.4g ref=%.4g %s\n", "input_image",
+               report.cos_min, report.cos_global, report.max_abs, report.rms, report.mine_norm, report.ref_norm,
+               pass ? "PASS" : "FAIL");
+        if (!pass) failures++;
+    }
+    std::vector<float> raw;
+    static const char * stem_names[] = { "stem0", "stem1", "stem2", "stem3", "stem4", "stem5", "proj", "pos_add" };
+    for (const char * name : stem_names) {
+        if (!copy_waraqa_graph_tensor(c->graph, std::string("waraqa.") + name, raw)) {
+            failures++;
+            continue;
+        }
+        check(name, std::string("waraqa.") + name, raw.data(), raw.size());
+    }
+    for (int layer = 0; layer < c->num_layers; ++layer) {
+        const std::string ln = "l" + std::to_string(layer) + "_";
+        static const char * suffixes[] = { "norm1", "qkv", "attn_resid", "norm2", "ffn_gelu", "ffn_linear", "out" };
+        for (const char * suffix : suffixes) {
+            const std::string ref_name = ln + suffix;
+            if (!copy_waraqa_graph_tensor(c->graph, std::string("waraqa.l") + std::to_string(layer) + "." + suffix,
+                                          raw)) {
+                failures++;
+                continue;
+            }
+            check(ref_name, std::string("waraqa.l") + std::to_string(layer) + "." + suffix, raw.data(), raw.size());
+        }
+    }
+    if (!copy_waraqa_graph_tensor(c->graph, "waraqa.final_norm", raw)) {
+        failures++;
+    } else {
+        check("final_norm", "waraqa.final_norm", raw.data(), raw.size());
+    }
+    if (!copy_waraqa_graph_tensor(c->graph, "waraqa.logits", raw)) {
+        failures++;
+    } else {
+        check("logits", "waraqa.logits", raw.data(), raw.size());
+    }
+    const std::string expected = ref.meta("waraqa.decoded");
+    if (!expected.empty()) {
+        const bool match = expected == c->result;
+        printf("decoded_vs_ref      mine=%s ref=%s %s\n", c->result.c_str(), expected.c_str(), match ? "PASS" : "FAIL");
+        if (!match) failures++;
+    }
+    {
+        auto ref_logits = ref.get_f32("logits");
+        if (ref_logits.first && ref_logits.second && c->num_classes > 0) {
+            const size_t steps = ref_logits.second / (size_t)c->num_classes;
+            size_t mismatches = 0;
+            for (size_t t = 0; t < steps && t * (size_t)c->num_classes < c->last_logits.size(); ++t) {
+                const float * a = c->last_logits.data() + t * (size_t)c->num_classes;
+                const float * b = ref_logits.first + t * (size_t)c->num_classes;
+                int am = 0, bm = 0;
+                for (int k = 1; k < c->num_classes; ++k) {
+                    if (a[k] > a[am]) am = k;
+                    if (b[k] > b[bm]) bm = k;
+                }
+                if (am != bm) mismatches++;
+            }
+            printf("logits_argmax       mismatches=%zu/%zu %s\n", mismatches, steps, mismatches == 0 ? "PASS" : "FAIL");
+            if (mismatches != 0) failures++;
+        }
+    }
+    return failures;
+}
 
 extern "C" waraqa_ocr_context * waraqa_ocr_init(const char * model_path, int n_threads) {
     if (!model_path) return nullptr;
