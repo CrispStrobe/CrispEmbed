@@ -237,6 +237,107 @@ without a real Hebrew handwriting CER panel.
 - `tools/list_env_vars.py --write/--check/--presence` pass for
   `CRISPEMBED_HEOCR_OCR` and `CRISPEMBED_HEOCR_BENCH`.
 
+## Hebrew handwriting CER panel (31 December 2026)
+
+Real handwritten Hebrew lines from `HeOCR/hebrew-handwriting-lines-v1`
+(CC0-1.0, revision `031ab4274547ff3c1bb16f10b5e4ac3742f16523`), decoded with the
+native F16 GGUF (`heocr-handwriting-v1.4-f16.gguf`, sha256 `29309a8e…`) via
+`test-heocr <gguf> <line.png>`. **100 lines**, all decoded (no failures):
+the DEV rows with `text_past_edge != true` (17 past-edge rows excluded as the
+dataset card suggests), stratified as the first 50 `kids` and the first 50
+`staff_family` rows in dataset order, sorted by row index (indices 0–596; the
+exact list, texts and HF URLs are in
+`tests/results/heocr/20261231/cer-panel-manifest.json`). 50 rows have
+`text_doubtful=true`, 19 carry marks, 3 writers (one child 50 lines; staff
+family 43 + 7 lines), 93 phone photos and 7 300-dpi scanner lines. Rows were
+fed directly as line crops (no page flattening/contrast handling). Per-line
+records and metrics: `tests/results/heocr/20261231/cer-panel.json`; driver:
+`tools/bench_heocr_handwriting_panel.py`. The decoder inside the runtime
+already carries the CTC prefix beam search with the six-gram character LM and
+word unigram prior, so this is not a greedy-CTC baseline.
+
+| Variant | CER micro | CER macro | WER micro | WER macro | Exact lines |
+|---|---:|---:|---:|---:|---:|
+| `raw` (no normalization) | 0.2687 (1442/5366) | 0.2630 | 0.7330 (733/1000) | 0.7245 | 0/100 |
+| `norm` (NFKC, niqqud/Mn removed, spaces kept, final forms + punctuation kept) | 0.2694 (1449/5378) | 0.2634 | 0.7330 (733/1000) | 0.7245 | 0/100 |
+| `norm_ns` (`norm`, all whitespace removed) | 0.3126 (1400/4478) | 0.3072 | — | — | 0/100 |
+| `norm_np` (`norm`, punctuation removed, final forms folded to medial) | 0.2622 (1349/5144) | 0.2590 | 0.7166 (713/995) | 0.7106 | 0/100 |
+
+`norm` subset breakdown (CER micro / macro, WER micro): `text_clear`
+(`text_doubtful=false`, 50 lines) 0.1789 / 0.1941, WER 0.5766;
+`text_doubtful=true` (50) 0.3320 / 0.3328, WER 0.8421; `kids` (50) 0.2271 /
+0.2266, WER 0.6585; `staff_family` (50) 0.2931 / 0.3003, WER 0.7760;
+`phone_photo` (93) 0.2909 / 0.2772; `scanner` (7) 0.0803 / 0.0804.
+
+Honest limits: the public dataset has no held-out TEST split (837 rows =
+HeOCR's internal TRAIN 577 / DEV 260). The dataset card states the v1.4 reader
+did not train on these DEV images, but 61 of the 90 `kids` DEV lines copy a
+sentence that is in v1.4's training data, and DEV texts were revised on
+24 December 2026 (not comparable with results on older texts). Half the panel
+is one child's handwriting and half carries `text_doubtful`; only 7 lines are
+scanner crops (the reader does far better on those, 0.0803, than on phone
+photos, 0.2909). The published dynamic-int8 ONNX pipeline was not run for this
+panel, and no adaptive contrast/background handling is applied to the raw
+crops. Timing: 760 s wall for 100 lines (3 workers on a heavily loaded host,
+~22 s per line at load average ~90), not a throughput measurement.
+
+## Sibling HeOCR readers (graph check, 31 December 2026)
+
+The other HeOCR line models were downloaded from the public Hugging Face
+repos (all Apache-2.0 according to their cards), inspected with `onnx`
+(inputs, outputs, metadata, node/op counts, initializer shapes) and fed to
+`models/convert-heocr-to-gguf.py` in a scratch directory. **None was
+converted or run through `build/test-heocr`** — the check shows they do not
+match the v1.4 HTR-VT contract, so no runtime claim is made for any sibling
+and v1.4 stays the only engine-29 model. Full per-file facts (revisions,
+SHA-256, tensors) are in `tests/results/heocr/20261231/siblings-graph-check.json`.
+
+| Repo (Apache-2.0) | ONNX bytes / sha256 | Topology | Input → output | Height / classes | v1.4 converter |
+|---|---:|---|---|---:|---|
+| `heocr-reader-handwriting-mobile` v1.0 | 7,933,178 / `522e1cba…` | **HTR-VT**, smaller: stem 80 + 5 conv blocks (80/160/160/320/320), pool 2x2,2x2,2x1,2x1, proj 1280→256, pos 512×256, **4 layers** 256d/4h (head_dim 64), FFN 768, 55-class head + LogSoftmax | `pixels [1,1,64,W]` → `logprobs [1,T,55]` | 64 / 55 | fails: `KeyError 'onnx::Conv_460_DequantizeLinear_Output'` |
+| `heocr-reader-print` v1.1 | 16,630,109 / `5575f751…` | **CRNN** (`heocr.crnn.line.v1`): 6 convs 32/64/128/128/192/192, pool 2x2,2x2,2x1,2x1, collapse conv →384, **1-D conv positional encoder** (384×1×7), 8 blocks 384d/FFN 1536, raw logits | `image [1,1,48,W]` → `logits [1,T,162]` | 48 / 162 | fails: `KeyError 'node /cnn/stem/stem.0/Conv not found'` |
+| `heocr-reader-modern` v1.1 | 16,933,302 / `e046c16f…` | CRNN: same conv front end, collapse →320, conv pos 320×1×7, 6 blocks 320d/FFN 1280 | `image [1,1,48,W]` → `logits [1,T,171]` | 48 / 171 | same failure |
+| `heocr-reader-pointed` v2.0 | 18,319,243 / `03d83ac7…` | CRNN 384d, 8 blocks, **second input** `convention int64 [1]` (0 modern/1 biblical/2 liturgical), ArgMax/Where head router, output guard (Sub/Add/Relu/Where), Lanczos resample, cantillation router metadata | `image` + `convention` → `full1216_private_convention_logits [1,T,162]` | 48 / 162 | same failure |
+| `heocr-reader-literature` v1.0 | 61,181,345 / `447d2f77…` | CRNN 384d, 8 blocks, float32 storage | `image [1,1,48,W]` → `logits [1,T,162]` | 48 / 162 | same failure |
+| `heocr-reader-fullypointed` v1.0 | 18,319,372 / `e9adb829…` | CRNN like pointed v2.0 (bilinear resample) | `image` + `convention` → `pointed_r2_private_convention_logits [1,T,162]` | 48 / 162 | same failure |
+| `heocr-reader-table` v1.2 | 16,933,302 / `86a1fa32…` | CRNN like modern v1.1 (table cell reader) | `image [1,1,48,W]` → `logits [1,T,171]` | 48 / 171 | same failure |
+| `heocr-scan-table-detector` v1.3 | 257,585 / `18c081c0…` | table detector: box head + page-continuation link head, no text | `page_ink [N,1,512,384]`, `pair_features [N,68]` → `center_logits`, `box_ltrb`, `continuation_logit` | n/a | not attempted |
+
+Also checked: `HeOCR/heocr-order` does not exist in the HeOCR org (HF model
+list and search return nothing; reading order lives in `heocr.ocr.bidi`, which
+the native runtime mirrors). `HeOCR/heocr-flatten-uvdoc` v1.0 is a copy of
+UVDoc (MIT, `tanguymagne/UVDoc`) for page unwarping — input `image
+[1,3,712,488]` → `grid [1,2,45,31]`, no alphabet. The `HeOCR/heocr-tess-*`
+repos (`-modern`, `-literature`, `-oldprint*`, `-pointed`, `-phone`,
+`-r7-tesseract-heb`) ship Tesseract `.traineddata` files, not ONNX line
+graphs, and are not our runtime. Other org repos
+(`heocr-reader-handwriting-experimental/-full/-mobile-full/-nc*`,
+`heocr-seg-handwriting`, `heocr-table-models`, `heocr-vlm-documents*`) were
+left out of scope.
+
+What each sibling would need:
+
+- **handwriting-mobile v1.0** is the only HTR-VT sibling and the only one the
+  existing runtime could plausibly run (5 conv blocks and pool pattern match,
+  `head_dim = 256/4 = 64`, the ONNX qk constant is 0.125, same alphabet
+  `d00ffb52…` and priors `5d68e803…` as v1.4, 64 px, 3 width scales). The
+  converter needs: resolution of `DequantizeLinear` weights/biases with
+  per-output-channel int8 scale/zero_point (convs static int8, MatMul weights
+  per-column dynamic-int8 with 256/55-element vectors), encoder depth and
+  hidden width taken from the graph instead of the hard-coded 8 layers, and
+  head count derived from the attention reshape (`4 heads × 64`) instead of
+  the hard-coded 8. Not done in this pass.
+- **Print family (print/modern/pointed/literature/fullypointed/table)** is a
+  different architecture (`heocr.crnn.line.v1`): 48 px height, 162/171 classes
+  with a separate `alphabet` metadata key that includes space/ASCII/niqqud,
+  raw logits (no LogSoftmax), conv positional encoder instead of a learned
+  additive table, no `heocr.priors`, different decoder (no six-gram LM/word
+  prior), `min_confidence` + Tesseract fallback policy, and for
+  pointed/fullypointed a second `convention` input with an in-graph router and
+  output guard plus Lanczos/bilinear resample metadata. It would need its own
+  converter, decoder and preprocessing, not a flag on engine 29.
+- **Table detector / UVDoc** are not line recognizers.
+
 ## Open gates
 
 - No hosted CI consumer test of the auto-download path yet (local registry pin
@@ -245,18 +346,25 @@ without a real Hebrew handwriting CER panel.
   `b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9` (F16 65,493,472 B, Q8_0
   41,203,488 B; uploaded private, read back and SHA-256 verified, then public);
   provenance in `tests/results/heocr/20261231/publish.json`.
-- Hebrew handwriting CER on real lines is not measured: the copy-sheet fixture
-  is a parity fixture (the model misreads parts of its adult handwriting) and
-  the rendered lines are a quant stress set. An independent panel (e.g. the
-  ivrit.ai benchmark, which is gated) is needed before a quality claim; any
-  4-bit publication needs its own CER gate.
-- Only `heocr-reader-handwriting` v1.4 is ported. The sibling HeOCR readers
-  (`-mobile` v1.0, `print` v1.1, `modern` v1.1, `pointed` v2.0,
-  `literature` v1.0, `heocr-tess-*`, `heocr-flatten-uvdoc`, scan table
-  detector/reader, order model) have not been graph-checked; if they share
-  this HTR-VT topology and metadata contract they load through the same
-  converter/runtime (the runtime rejects any `head_dim != 64` and requires
-  `heocr.priors`), otherwise each needs its own check. Verify before claiming.
+- Hebrew handwriting CER panel (100 CC0 DEV lines, F16) is recorded above and in
+  `tests/results/heocr/20261231/cer-panel.json`: norm CER micro 0.2694 / WER
+  0.7330 overall, 0.1789 CER on the 50 `text_clear` lines and 0.0803 on the 7
+  scanner lines (no held-out TEST split exists in the public dataset; see the
+  panel limits). Still open before a broader quality claim: an independent
+  held-out panel with more writers (e.g. the gated ivrit.ai benchmark), a
+  comparison against the published dynamic-int8 ONNX pipeline and against
+  Tesseract/`heocr`, and a CER gate for any 4-bit publication.
+- Sibling HeOCR readers graph-checked (see table and
+  `tests/results/heocr/20261231/siblings-graph-check.json`): only
+  `heocr-reader-handwriting-mobile` v1.0 shares the HTR-VT family and it needs
+  converter generalization (per-channel int8 weights/biases, 4 layers, 256d,
+  4 heads) before it can convert; the print family (`print`, `modern`,
+  `pointed`, `literature`, `fullypointed`, `table`) is a separate CRNN family
+  (48 px, 162/171 classes, raw logits, no priors, optional convention input)
+  needing its own converter/decoder; `heocr-scan-table-detector` and
+  `heocr-flatten-uvdoc` are not line readers; `heocr-tess-*` are Tesseract
+  traineddata. None was converted or run, and v1.4 stays the only engine-29
+  model; porting the mobile HTR-VT sibling is the next bounded lane.
 - The upstream page helper (line segmentation, contrast handling,
   `heocr-flatten-uvdoc`) is not part of this recognizer; callers supply the
   line crop (DBNet or another detector).
