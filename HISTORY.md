@@ -706,6 +706,7 @@ sentence ends still use it. The original projects' output is not affected.
 
 ## HeOCR sibling graph check and handwriting CER panel — 31 December 2026
 
+- Landed in [#448](https://github.com/CrispStrobe/CrispEmbed/pull/448).
 - Graph-checked the HeOCR sibling readers for engine 29 without porting any:
   downloaded each public ONNX (Apache-2.0 cards), inspected inputs/outputs/
   metadata/ops/initializer shapes with `onnx` and ran
