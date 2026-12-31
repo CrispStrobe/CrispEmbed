@@ -552,6 +552,38 @@ now 40.7). Time falls by about a fifth.
 `CRISPEMBED_WORD_ALIGN_SENTENCES=0` brings the older method back. Texts without
 sentence ends still use it. The original projects' output is not affected.
 
+## Waraqa Arabic printed-line OCR — 31 December 2026
+
+- Added `models/convert-waraqa-to-gguf.py`: converts `ieasybooks-org/waraqa`
+  `models/v1.onnx` (Apache-2.0, 11.78M params, 224 CTC classes, F16 cast
+  weights) to GGUF format 3 with `waraqa.alphabet`, `waraqa.line_height=64`,
+  `waraqa.max_width=2048`, `waraqa.num_classes` metadata, folding the eval-mode
+  BatchNorm into `stem.10`, transposing MatMul weights and keeping biases/norms
+  F32 under `--fp16`. `--parity-image/--crispembed/--parity-json` compares text,
+  visual order and confidence against the ONNX reference.
+- Added `src/waraqa_ocr.{h,cpp}`: conv stem + projection + depthwise 9-tap
+  positional conv + 6 transformer layers (384d/6h/ffn 1536, exact GELU) + 224
+  head, masked by `ceil(width/4)` steps; OpenCV-compatible uint8
+  `INTER_CUBIC`/`INTER_AREA` resize, `1 - gray/255`, 16 blank pad columns,
+  greedy CTC and upstream `logical_from_visual` reading order; C API
+  (`waraqa_ocr_*`), `CRISPEMBED_WARAQA_BENCH=1` timings.
+- Wiring: engine 28 (`CRISPEMBED_OCR_ENGINE_WARAQA`, COUNT 29) behind
+  `CRISPEMBED_WARAQA_OCR=1` in CLI, server and orchestrator; unified OCR model
+  dispatch by `arch=waraqa` (`-m waraqa-v1-f16.gguf`); registry entry
+  `waraqa-v1`; Rust/Python/Dart constants; env docs regenerated.
+- Evidence (local CPU, 31 December 2026): `build/test-paddle-sequence` passes
+  including synthetic Waraqa GGUFs (metadata, single-character CTC, UTF-8
+  length, confidence, RGB path, logits shape, bidi). ONNX parity on
+  `tests/data/waraqa_arabic_line_crop.png` with the F16 GGUF: text
+  `أبجدية عربية`, confidence 0.9989728, 61 steps, input width 260; rescaled
+  80/128 px copies gave max logit difference 3.8e-5 and 0/61 argmax
+  mismatches. `build/test-waraqa` on F32: preprocess 0.33 ms, graph 33.2 ms,
+  decode 0.09 ms (4 threads). `tests/test_waraqa.py` wiring checks pass.
+- Open: hosted CI run, WASM build, published GFUFs with hashes, int8 ONNX
+  conversion, Q8/Q4 quantisation, Arabic print CER panel against Tesseract-LSTM
+  `ara` and Qari 2B, and upstream page-level preprocessing (line cropping and
+  contrast) remain outside the recognizer.
+
 ## Medieval manuscript HTR — 25 December 2026
 
 - **HTR-01 (`kraken-ppocrv6-{tiny,small,medium}`, Apache-2.0):** Extended

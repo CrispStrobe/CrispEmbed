@@ -1565,6 +1565,7 @@ static int cli_main(int argc, char ** argv) {
             if (n == "mineru25-pro" || n == "mineru25_pro") return 25;
             if (n == "oxr" || n == "oxr-1.0") return 26;
             if (n == "lector") return 27;
+            if (n == "waraqa") return 28;
             if (n == "lfm2-vl" || n == "lfm2_vl") return 19;
             return 0; // dbnet_trocr
         };
@@ -1610,6 +1611,10 @@ static int cli_main(int argc, char ** argv) {
             if (eid == 27 && (ocr_rec_path.empty() || !ocr_prompt.empty() || !core_env::on("CRISPEMBED_QWEN35_OCR") ||
                               !core_env::on("CRISPEMBED_LECTOR_OCR"))) {
                 fprintf(stderr, "error: lector needs --ocr-rec FILE, its fixed prompt and both OCR gates\n");
+                return 1;
+            }
+            if (eid == 28 && !core_env::on("CRISPEMBED_WARAQA_OCR")) {
+                fprintf(stderr, "error: waraqa needs CRISPEMBED_WARAQA_OCR=1 (DBNet + Waraqa v1 Arabic line CTC)\n");
                 return 1;
             }
             if (eid == 24) {
@@ -1731,6 +1736,7 @@ static int cli_main(int argc, char ** argv) {
                                      : (eid == 7)  ? "parseq"
                                      : (eid == 16) ? "ppocrv6-small-rec"
                                      : (eid == 17) ? "easyocr-english-g2"
+                                     : (eid == 28) ? "waraqa-v1"
                                                    : "qwen2vl-ocr";
                 mb = resolve(ocr_rec_path.empty() ? rdflt : ocr_rec_path);
                 if ((eid == 0 || eid == 1) && (ma.empty() || mb.empty())) {
@@ -2482,7 +2488,7 @@ static int cli_main(int argc, char ** argv) {
             if (meta) {
                 const std::string arch = core_gguf::kv_str(meta, "general.architecture", "");
                 const bool line_recognizer =
-                    arch == "tesseract_lstm" ||
+                    arch == "tesseract_lstm" || arch == "waraqa" ||
                     (arch == "ppocrv6" && core_gguf::kv_str(meta, "ppocrv6.kind", "") == "rec");
                 core_gguf::free_metadata(meta);
                 int iw = 0, ih = 0, ic = 0;

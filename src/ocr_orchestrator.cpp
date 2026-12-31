@@ -34,6 +34,7 @@
 #include "tesseract_lstm.h"
 #include "tesseract_pageseg.h"
 #include "parseq_ocr.h"
+#include "waraqa_ocr.h"
 #include "ocr_detect.h"
 #include "ppocrv6_det.h"
 #include "ppocrv6_ocr.h"
@@ -380,6 +381,8 @@ struct context {
     std::vector<tesseract_lstm_context *> tess_workers;
     ocr_detect::context * parseq_det = nullptr; // DBNet detection for the parseq engine
     parseq_ocr_context * parseq = nullptr;      // PARSeq scene-text recognizer (per-char conf)
+    ocr_detect::context * waraqa_det = nullptr; // DBNet detection for the waraqa engine
+    waraqa_ocr_context * waraqa = nullptr;      // Waraqa v1 Arabic line CTC recognizer
     scan_cleanup_ctx * clean1 = nullptr;        // tier-1 classical (model = NULL)
     scan_cleanup_ctx * clean2 = nullptr;        // tier-2 NAFNet (model = nafnet_model)
     text_sr_context * sr = nullptr;             // NAFNet-SR (low-DPI upscale)
@@ -1787,6 +1790,62 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         stbi_image_free(rgb);
         return results;
     }
+    case engine::waraqa: {
+        // DBNet detection (model_a) + Waraqa v1 Arabic line recognition
+        // (model_b). Waraqa recognizes one cropped printed line; each detected
+        // region is cropped (RGB) and recognized in turn.
+        if (!core_env::on("CRISPEMBED_WARAQA_OCR")) {
+            ctx->stage_error = "waraqa engine requires CRISPEMBED_WARAQA_OCR=1";
+            return {};
+        }
+        if (!ctx->waraqa_det) {
+            if (st.model_a.empty() || st.model_b.empty()) {
+                fprintf(stderr, "ocr_orchestrator: waraqa stage missing models (model_a=det, model_b=waraqa)\n");
+                return {};
+            }
+            if (!ocr_detect::load(&ctx->waraqa_det, st.model_a.c_str(), ctx->n_threads)) {
+                fprintf(stderr, "ocr_orchestrator: waraqa detection load failed\n");
+                ctx->waraqa_det = nullptr;
+                return {};
+            }
+        }
+        if (!ctx->waraqa) {
+            ctx->waraqa = waraqa_ocr_init(st.model_b.c_str(), ctx->n_threads);
+            if (!ctx->waraqa) {
+                fprintf(stderr, "ocr_orchestrator: waraqa load failed: %s\n", st.model_b.c_str());
+                return {};
+            }
+        }
+        auto boxes = ocr_detect::detect_file_ex(ctx->waraqa_det, path, geometry);
+        if (boxes.empty()) return {};
+        int w = 0, h = 0, c = 0;
+        unsigned char * rgb = stbi_load(path, &w, &h, &c, 3);
+        if (!rgb) return {};
+        std::vector<ocr_pipeline::ocr_result> results;
+        results.reserve(boxes.size());
+        const int pad = 2;
+        for (auto & b : boxes) {
+            int cw = 0, chh = 0;
+            auto crop = ocr_crop::extract(rgb, w, h, 3, (int)b.x, (int)b.y, (int)b.w, (int)b.h, pad, &cw, &chh);
+            if (crop.empty()) continue;
+            int len = 0;
+            const char * t = waraqa_ocr_recognize(ctx->waraqa, crop.data(), cw, chh, 3, &len);
+            if (!t || len <= 0) continue;
+            ocr_pipeline::ocr_result r;
+            r.box = b;
+            float conf = waraqa_ocr_last_confidence(ctx->waraqa);
+            int n_conf = 0;
+            const float * char_conf = waraqa_ocr_last_confidences(ctx->waraqa, &n_conf);
+            if (conf <= 0.0f) conf = b.score;
+            if (char_conf && n_conf > 0) r.char_conf.assign(char_conf, char_conf + n_conf);
+            r.confidence = conf;
+            r.rec_confidence = conf;
+            r.text = std::string(t, len);
+            if (!r.text.empty()) results.push_back(std::move(r));
+        }
+        stbi_image_free(rgb);
+        return results;
+    }
     case engine::pix2struct: {
         if (!ctx->p2s) {
             if (st.model_a.empty()) {
@@ -2635,6 +2694,8 @@ static const char * engine_name(engine e) {
         return "unified";
     case engine::easyocr:
         return "easyocr";
+    case engine::waraqa:
+        return "waraqa";
     case engine::olmocr:
         return "olmocr";
     default:
@@ -3020,6 +3081,8 @@ void free(context * ctx) {
     for (auto * worker : ctx->tess_workers) tesseract_lstm_free(worker);
     if (ctx->parseq_det) ocr_detect::free(ctx->parseq_det);
     if (ctx->parseq) parseq_ocr_free(ctx->parseq);
+    if (ctx->waraqa_det) ocr_detect::free(ctx->waraqa_det);
+    if (ctx->waraqa) waraqa_ocr_free(ctx->waraqa);
     if (ctx->clean1) scan_cleanup_free(ctx->clean1);
     if (ctx->clean2) scan_cleanup_free(ctx->clean2);
     if (ctx->sr) text_sr_free(ctx->sr);

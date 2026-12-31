@@ -5197,6 +5197,7 @@ extern "C" int crispembed_colbert_score_batch(const float * query_vecs, int n_qu
 #include "lfm2_vl_ocr.h"
 #include "transcoda_ocr.h"
 #include "ppocrv6_ocr.h"
+#include "waraqa_ocr.h"
 #include "core/gguf_loader.h"
 #include "core/lighton4b_release_fence.h"
 
@@ -5240,7 +5241,8 @@ enum ocr_model_type {
     OCR_MODEL_LFM2_VL,
     OCR_MODEL_QWEN35_OCR,
     OCR_MODEL_MINICPM_OCR,
-    OCR_MODEL_OXR
+    OCR_MODEL_OXR,
+    OCR_MODEL_WARAQA
 };
 
 struct ocr_model {
@@ -5291,6 +5293,7 @@ static ocr_model_type detect_arch(const char * path, bool & unqualified_4b) {
     if (arch == "flova_ocr") return OCR_MODEL_FLOVA;
     if (arch == "transcoda_ocr") return OCR_MODEL_TRANSCODA;
     if (arch == "ppocrv6") return OCR_MODEL_PPOCRV6;
+    if (arch == "waraqa") return OCR_MODEL_WARAQA;
     if (arch == "lfm2_vl" || arch == "lfm2") return OCR_MODEL_LFM2_VL;
     return OCR_MODEL_PIX2TEX;
 }
@@ -5391,6 +5394,9 @@ extern "C" void * crispembed_ocr_model_init(const char * path, int n_threads) {
     case OCR_MODEL_PPOCRV6:
         inner = ppocrv6_ocr_init(path, n_threads);
         break;
+    case OCR_MODEL_WARAQA:
+        inner = waraqa_ocr_init(path, n_threads);
+        break;
     case OCR_MODEL_LFM2_VL:
         inner = lfm2_vl_ocr_init(path, n_threads);
         break;
@@ -5482,6 +5488,9 @@ extern "C" void crispembed_ocr_model_free(void * ctx) {
     case OCR_MODEL_PPOCRV6:
         ppocrv6_ocr_free((ppocrv6_ocr_context *)u->ctx);
         break;
+    case OCR_MODEL_WARAQA:
+        waraqa_ocr_free((waraqa_ocr_context *)u->ctx);
+        break;
     case OCR_MODEL_LFM2_VL:
         lfm2_vl_ocr_free((lfm2_vl_ocr_context *)u->ctx);
         break;
@@ -5564,6 +5573,8 @@ extern "C" const char * crispembed_ocr_model_recognize(void * ctx, const uint8_t
         return transcoda_ocr_recognize_raw((transcoda_ocr_context *)u->ctx, px, w, h, ch, ol);
     case OCR_MODEL_PPOCRV6:
         return ppocrv6_ocr_recognize_raw((ppocrv6_ocr_context *)u->ctx, px, w, h, ch, ol);
+    case OCR_MODEL_WARAQA:
+        return waraqa_ocr_recognize((waraqa_ocr_context *)u->ctx, px, w, h, ch, ol);
     case OCR_MODEL_LFM2_VL:
         return lfm2_vl_ocr_recognize_raw((lfm2_vl_ocr_context *)u->ctx, px, w, h, ch, ol);
     }
@@ -5688,6 +5699,11 @@ extern "C" const char * crispembed_ocr_model_recognize_gray(void * ctx, const fl
         for (int i = 0; i < w * h; i++) gray[i] = (uint8_t)std::clamp(int(px[i] * 255.0f + 0.5f), 0, 255);
         return ppocrv6_ocr_recognize_raw((ppocrv6_ocr_context *)u->ctx, gray.data(), w, h, 1, ol);
     }
+    case OCR_MODEL_WARAQA: {
+        std::vector<uint8_t> gray(w * h);
+        for (int i = 0; i < w * h; i++) gray[i] = (uint8_t)std::clamp(int(px[i] * 255.0f + 0.5f), 0, 255);
+        return waraqa_ocr_recognize_gray((waraqa_ocr_context *)u->ctx, gray.data(), w, h, ol);
+    }
     case OCR_MODEL_LFM2_VL: {
         std::vector<uint8_t> gray(w * h);
         for (int i = 0; i < w * h; i++) gray[i] = (uint8_t)std::clamp(int(px[i] * 255.0f + 0.5f), 0, 255);
@@ -5742,6 +5758,8 @@ extern "C" const float * crispembed_ocr_model_confidences(const void * ctx, int 
         return minicpm_ocr_confidences((const minicpm_ocr_context *)u->ctx, n_tokens);
     case OCR_MODEL_LIGHTONOCR:
         return lightonocr_confidences((const lightonocr_context *)u->ctx, n_tokens);
+    case OCR_MODEL_WARAQA:
+        return waraqa_ocr_last_confidences((const waraqa_ocr_context *)u->ctx, n_tokens);
     case OCR_MODEL_LFM2_VL:
         return lfm2_vl_ocr_confidences((const lfm2_vl_ocr_context *)u->ctx, n_tokens);
     default:
@@ -6575,6 +6593,8 @@ static ocr_orchestrator::engine map_engine(int e) {
         return E::oxr;
     case 27:
         return E::lector;
+    case 28:
+        return E::waraqa;
     default:
         return E::dbnet_trocr;
     }
