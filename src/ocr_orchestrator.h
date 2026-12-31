@@ -68,6 +68,7 @@ enum class engine {
     oxr,               // experimental OXR recognition/read-order model; no implicit layout detector
     lector,            // 27, historical Latin print, fixed page prompt
     waraqa,            // 28, DBNet + Waraqa v1 Arabic line CTC (CRISPEMBED_WARAQA_OCR)
+    heocr,             // 29, DBNet + HeOCR Hebrew line reader (CRISPEMBED_HEOCR_OCR)
 };
 
 // Image category used to pick a chain. `auto_detect` runs the classifier.

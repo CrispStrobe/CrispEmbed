@@ -4441,6 +4441,8 @@ OCR_ENGINE_OXR = 26
 OCR_ENGINE_LECTOR = 27
 # Waraqa v1 Arabic printed-line CTC recognizer needs CRISPEMBED_WARAQA_OCR=1.
 OCR_ENGINE_WARAQA = 28
+# HeOCR Hebrew line reader needs CRISPEMBED_HEOCR_OCR=1.
+OCR_ENGINE_HEOCR = 29
 
 
 class _CrispOcrStage(ctypes.Structure):

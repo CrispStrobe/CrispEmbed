@@ -1,0 +1,78 @@
+{
+  "profile": "heocr-reader-handwriting-v1.4",
+  "upstream": "HeOCR/heocr-reader-handwriting",
+  "upstream_revision": "59621c84ee0141ff458f4695bf2790ffffbbd8ad",
+  "upstream_file": "heocr-reader-handwriting-v1.4.onnx",
+  "upstream_file_sha256": "8cc46e527735330b49ecd077235fa64080e9d6f4cd039c26c8a466969f3e9d9f",
+  "upstream_aux": {
+    "alphabet": "heocr_lines_handwriting.alphabet.json",
+    "alphabet_sha256": "d00ffb524423761a8aebeccce8be07ecda30cedbfb198c4b89428ef2526f5668",
+    "priors": "heocr_lines_handwriting.priors.json.gz",
+    "priors_sha256": "5d68e8035eed29985d57ce0ee7a6382851083e25cd6a689ac648f0cfabd2e4cc"
+  },
+  "upstream_license": "apache-2.0",
+  "decoder_source": {
+    "repo": "HeOCR/heocr",
+    "revision": "8d6506deb41b02eb56af92aacc04aeaf7276659d",
+    "files": [
+      "src/heocr/ocr/handwriting_reader.py",
+      "src/heocr/ocr/bidi.py"
+    ]
+  },
+  "destination": "cstr/heocr-handwriting-v1.4-GGUF",
+  "published": false,
+  "blocked_reason": "no Hugging Face credentials on this machine (huggingface_hub whoami reports no token); upload cannot be authenticated from this lane",
+  "files": {
+    "f16": {
+      "filename": "heocr-handwriting-v1.4-f16.gguf",
+      "bytes": 65493472,
+      "sha256": "29309a8e72fa5467c3fd5719bc45730e78f14eebc58c726757fed24738188440"
+    },
+    "q8_0": {
+      "filename": "heocr-handwriting-v1.4-q8_0.gguf",
+      "bytes": 41203488,
+      "sha256": "6c5dd1d08626f5aec7e010876a6f5667aa56f303f15679f2487730ad5744f4a2"
+    }
+  },
+  "other_recipes": {
+    "q6_k": {
+      "bytes": 34943104,
+      "sha256": "e9cd52324cf70ff545859cc4394c6e88a5efcfb55bf62189b588ce97437366b0",
+      "note": "not recommended: 7/9 stress lines"
+    },
+    "q5_k": {
+      "bytes": 31509984,
+      "sha256": "cc6a45088ca7c42edb17b2a9e426b074393989b3763370db6235f2136a30ec84",
+      "note": "8/9 lines, 10/2274 argmax"
+    },
+    "q4_k": {
+      "bytes": 28606496,
+      "sha256": "8dba08ddb47620407028b50de2f656cafbaff15cfe1c72c22bbe627e525b6135",
+      "note": "6/9 lines, 14/2274 argmax"
+    }
+  },
+  "commands": [
+    "python3 models/convert-heocr-to-gguf.py --onnx heocr-reader-handwriting-v1.4.onnx --alphabet heocr_lines_handwriting.alphabet.json --priors heocr_lines_handwriting.priors.json.gz --output heocr-handwriting-v1.4-f16.gguf --fp16",
+    "build/crispembed-quantize heocr-handwriting-v1.4-f16.gguf heocr-handwriting-v1.4-q8_0.gguf q8_0"
+  ],
+  "registry": {
+    "aliases": {
+      "heocr-handwriting-v1.4": "heocr-handwriting-v1.4-f16.gguf",
+      "heocr-handwriting-v1.4-f16": "heocr-handwriting-v1.4-f16.gguf",
+      "heocr-handwriting-v1.4-q8_0": "heocr-handwriting-v1.4-q8_0.gguf"
+    },
+    "pinning": "registry rows in examples/cli/model_mgr.cpp carry an empty URL until publication; after upload fill the resolve/<hub_revision>/<filename> URL, add cstr URLs + SHA-256 entries to examples/cli/model_hashes.h, set published=true, add hub_revision, and extend tests/test_heocr.py::test_publish_handoff to the Waraqa pattern (tests/test_waraqa.py::test_publish_record)"
+  },
+  "card_outline": [
+    "README.md: model facts (31.17M params, 64 px line height, 55 classes, 3 width scales + beam/LM), provenance (HeOCR/heocr-reader-handwriting v1.4 rev 59621c84, ONNX sha256), Apache-2.0 with upstream LICENSE and NOTICE, SHA-256 table for F16 and Q8_0, evidence links (stage parity, quant sweep), usage (crispembed -m ... --ocr line.png, --ocr-engine heocr)",
+    "UPSTREAM.md and manifest.json following /Volumes/PortableSSD/mac-offload/work/waraqa-publish (Waraqa publication files)",
+    "Upload private first, read back and hash-check, then make public (the Waraqa publish.json pattern)"
+  ],
+  "evidence": {
+    "stage_parity": "tests/results/heocr/20261231/stage-parity-{f32,f16}.txt (86 stages, cos_min 1.0000000 / >=0.9999568, argmax 0/223, decoded identical)",
+    "stage_parity_dynamic_int8_reference": "tests/results/heocr/20261231/stage-parity-int8-reference-f32.txt",
+    "quant_sweep": "tests/results/heocr/20261231/quant-sweep.json"
+  },
+  "source_commit": "fd39e834f",
+  "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/445"
+}

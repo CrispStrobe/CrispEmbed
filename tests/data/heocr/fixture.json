@@ -1,0 +1,17 @@
+{
+  "file": "handwriting_line.png",
+  "dataset": "HeOCR/hebrew-handwriting-lines-v1",
+  "dataset_revision": "031ab4274547ff3c1bb16f10b5e4ac3742f16523",
+  "licence": "CC0-1.0",
+  "row": 480,
+  "id": "p7367fa0e:a5d5ec79c6",
+  "writer_id": "w7839e868",
+  "page_id": "p7367fa0e",
+  "physical_line": "a5d5ec79c6",
+  "source_type": "staff_family",
+  "capture": "scanner_adf_300dpi",
+  "split": "DEV",
+  "size": [2129, 153],
+  "label": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה, ורועדת בצללי הליל…",
+  "note": "Real handwritten Hebrew line copied from a printed book sentence; the label is the copied sentence, not a transcription of this hand. Upstream heocr-reader-handwriting v1.4 reads: כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל.."
+}

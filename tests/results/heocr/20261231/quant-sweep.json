@@ -1,0 +1,1891 @@
+{
+  "profile": "heocr-reader-handwriting-v1.4",
+  "source_gguf": "heocr-handwriting-v1.4-f16.gguf (63,339,904 bytes, sha256 29309a8e...)",
+  "reference_archive": "tools/dump_heocr_reference.py --float-matmul (ONNX Runtime intermediates of the dequantized-weight float model)",
+  "gate": "per-row cos_min >= 0.999 on every stage; status per stage = normalized per-row cosine with dead-ReLU rows (row norm <= 2e-3) checked by |max_abs| <= 2e-3",
+  "quantizer_guards_observed": {
+    "conv_weights": "F16 (13 tensors; ne0=3 or 1 falls back / stays source)",
+    "position_embedding": "F32 (add-operand guard)",
+    "norms_and_biases": "F32 (83 F32 incl. position_embedding)",
+    "proj.weight": "Q8_0 for q4_k/q4_0/iq4_nl/q5_0 (generic 'proj.' vision-projector guard); requested type for q8_0/q6_k/q5_k",
+    "k_quant_fallbacks": "none: all matrix ne0 (512, 1280, 2048) are 256-aligned"
+  },
+  "f32_f16_baseline": {
+    "f32": {
+      "summary": {
+        "gguf_bytes": 125559680,
+        "lines_exact": 9,
+        "total": 9,
+        "bad_lines": [],
+        "argmax": "0/2274",
+        "argmax_mismatches": 0,
+        "steps": 2274,
+        "cos_min": 1.0,
+        "cos_glob_min": 1.0,
+        "cos_glob_mean": 1.0,
+        "stage_fail_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_count": 86
+      }
+    },
+    "f16": {
+      "summary": {
+        "gguf_bytes": 65493472,
+        "lines_exact": 9,
+        "total": 9,
+        "bad_lines": [],
+        "argmax": "0/2274",
+        "argmax_mismatches": 0,
+        "steps": 2274,
+        "cos_min": 0.9999568,
+        "cos_glob_min": 0.9999998,
+        "cos_glob_mean": 0.9999999222222223,
+        "stage_fail_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_count": 86
+      }
+    }
+  },
+  "recipes": {
+    "q8_0": {
+      "summary": {
+        "gguf_bytes": 41203488,
+        "lines_exact": 8,
+        "total": 9,
+        "bad_lines": [
+          "line1.png"
+        ],
+        "argmax": "2/2274",
+        "argmax_mismatches": 2,
+        "steps": 2274,
+        "cos_min": 0.9965985,
+        "cos_glob_min": 0.9999866,
+        "cos_glob_mean": 0.9999944222222221,
+        "stage_fail_counts": [
+          0,
+          6,
+          0,
+          0,
+          1,
+          0,
+          3,
+          1,
+          0
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 82,
+        "Q8_0": 34
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 0,
+          "steps": 223,
+          "logits_cos_min": 0.9999373,
+          "logits_cos_global": 0.9999943,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": false,
+          "decoded": "אחרי הלימודים הסענו יחד לספריה בשכודה.",
+          "argmax_mismatches": 1,
+          "steps": 232,
+          "logits_cos_min": 0.9965985,
+          "logits_cos_global": 0.9999866,
+          "stage_fail_count": 6,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 0,
+          "steps": 282,
+          "logits_cos_min": 0.9999447,
+          "logits_cos_global": 0.9999962,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9999803,
+          "logits_cos_global": 0.9999964,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9998977,
+          "logits_cos_global": 0.9999959,
+          "stage_fail_count": 1,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 0,
+          "steps": 283,
+          "logits_cos_min": 0.9999569,
+          "logits_cos_global": 0.9999964,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9995897,
+          "logits_cos_global": 0.9999923,
+          "stage_fail_count": 3,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 0,
+          "steps": 261,
+          "logits_cos_min": 0.9999131,
+          "logits_cos_global": 0.9999955,
+          "stage_fail_count": 1,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 1,
+          "steps": 266,
+          "logits_cos_min": 0.9999596,
+          "logits_cos_global": 0.9999962,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        }
+      ]
+    },
+    "q6_k": {
+      "summary": {
+        "gguf_bytes": 34943104,
+        "lines_exact": 7,
+        "total": 9,
+        "bad_lines": [
+          "line3.png",
+          "line5.png"
+        ],
+        "argmax": "5/2274",
+        "argmax_mismatches": 5,
+        "steps": 2274,
+        "cos_min": 0.9977534,
+        "cos_glob_min": 0.9999495,
+        "cos_glob_mean": 0.9999769666666667,
+        "stage_fail_counts": [
+          13,
+          0,
+          10,
+          4,
+          12,
+          14,
+          2,
+          1,
+          5
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 82,
+        "Q6_K": 34
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 2,
+          "steps": 223,
+          "logits_cos_min": 0.9977534,
+          "logits_cos_global": 0.9999495,
+          "stage_fail_count": 13,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": true,
+          "decoded": "אחרי הרימודים בסעבו יחד לספרייה בשכודה.",
+          "argmax_mismatches": 1,
+          "steps": 232,
+          "logits_cos_min": 0.9997323,
+          "logits_cos_global": 0.9999844,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 0,
+          "steps": 282,
+          "logits_cos_min": 0.9994096,
+          "logits_cos_global": 0.9999772,
+          "stage_fail_count": 10,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": false,
+          "decoded": "שרום לכודם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9998729,
+          "logits_cos_global": 0.9999816,
+          "stage_fail_count": 4,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9995707,
+          "logits_cos_global": 0.9999798,
+          "stage_fail_count": 12,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": false,
+          "decoded": "ראיתי על השולחן ספר בשם \"מסע אל הימ\" ומהבורה שנייהו.",
+          "argmax_mismatches": 0,
+          "steps": 283,
+          "logits_cos_min": 0.9989828,
+          "logits_cos_global": 0.9999729,
+          "stage_fail_count": 14,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9997411,
+          "logits_cos_global": 0.9999829,
+          "stage_fail_count": 2,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 0,
+          "steps": 261,
+          "logits_cos_min": 0.9998717,
+          "logits_cos_global": 0.9999841,
+          "stage_fail_count": 1,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 2,
+          "steps": 266,
+          "logits_cos_min": 0.9997106,
+          "logits_cos_global": 0.9999803,
+          "stage_fail_count": 5,
+          "stage_count": 86
+        }
+      ]
+    },
+    "q5_k": {
+      "summary": {
+        "gguf_bytes": 31509984,
+        "lines_exact": 8,
+        "total": 9,
+        "bad_lines": [
+          "line5.png"
+        ],
+        "argmax": "10/2274",
+        "argmax_mismatches": 10,
+        "steps": 2274,
+        "cos_min": 0.9794276,
+        "cos_glob_min": 0.9997728,
+        "cos_glob_mean": 0.9999164111111111,
+        "stage_fail_counts": [
+          22,
+          22,
+          16,
+          25,
+          13,
+          20,
+          14,
+          25,
+          15
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 82,
+        "Q5_K": 34
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 2,
+          "steps": 223,
+          "logits_cos_min": 0.9843034,
+          "logits_cos_global": 0.9997728,
+          "stage_fail_count": 22,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": true,
+          "decoded": "אחרי הרימודים בסעבו יחד לספרייה בשכודה.",
+          "argmax_mismatches": 3,
+          "steps": 232,
+          "logits_cos_min": 0.9794276,
+          "logits_cos_global": 0.9998862,
+          "stage_fail_count": 22,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 0,
+          "steps": 282,
+          "logits_cos_min": 0.999309,
+          "logits_cos_global": 0.9999481,
+          "stage_fail_count": 16,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9979481,
+          "logits_cos_global": 0.9999223,
+          "stage_fail_count": 25,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9996105,
+          "logits_cos_global": 0.9999501,
+          "stage_fail_count": 13,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": false,
+          "decoded": "ראיתי על השולחן ספר בשם \"מסע אל הימ\" ומהבורה שנייהו.",
+          "argmax_mismatches": 1,
+          "steps": 283,
+          "logits_cos_min": 0.9983125,
+          "logits_cos_global": 0.9999368,
+          "stage_fail_count": 20,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9995208,
+          "logits_cos_global": 0.9999434,
+          "stage_fail_count": 14,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 1,
+          "steps": 261,
+          "logits_cos_min": 0.9995729,
+          "logits_cos_global": 0.9999449,
+          "stage_fail_count": 25,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 3,
+          "steps": 266,
+          "logits_cos_min": 0.9995196,
+          "logits_cos_global": 0.9999431,
+          "stage_fail_count": 15,
+          "stage_count": 86
+        }
+      ]
+    },
+    "q4_k": {
+      "summary": {
+        "gguf_bytes": 28606496,
+        "lines_exact": 6,
+        "total": 9,
+        "bad_lines": [
+          "line1.png",
+          "line2.png",
+          "line7.png"
+        ],
+        "argmax": "14/2274",
+        "argmax_mismatches": 14,
+        "steps": 2274,
+        "cos_min": 0.9972787,
+        "cos_glob_min": 0.9997336,
+        "cos_glob_mean": 0.9997980888888888,
+        "stage_fail_counts": [
+          45,
+          41,
+          41,
+          39,
+          41,
+          41,
+          43,
+          41,
+          41
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 82,
+        "Q4_K": 33,
+        "Q8_0": 1
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 3,
+          "steps": 223,
+          "logits_cos_min": 0.998667,
+          "logits_cos_global": 0.9997336,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": false,
+          "decoded": "אחרי הדימודים רסענו יחד לספריה בשכודה.",
+          "argmax_mismatches": 3,
+          "steps": 232,
+          "logits_cos_min": 0.9983779,
+          "logits_cos_global": 0.9998087,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": false,
+          "decoded": "בכניסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 1,
+          "steps": 282,
+          "logits_cos_min": 0.9972787,
+          "logits_cos_global": 0.9998171,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9991571,
+          "logits_cos_global": 0.9998354,
+          "stage_fail_count": 39,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9984536,
+          "logits_cos_global": 0.9998127,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 1,
+          "steps": 283,
+          "logits_cos_min": 0.9982886,
+          "logits_cos_global": 0.9998108,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9985235,
+          "logits_cos_global": 0.9997916,
+          "stage_fail_count": 43,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": false,
+          "decoded": "המורה אמרה לתלמידים. קראו את הסרק הראשון בבית.",
+          "argmax_mismatches": 3,
+          "steps": 261,
+          "logits_cos_min": 0.997431,
+          "logits_cos_global": 0.9997829,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 3,
+          "steps": 266,
+          "logits_cos_min": 0.998126,
+          "logits_cos_global": 0.99979,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        }
+      ]
+    },
+    "q4_0": {
+      "summary": {
+        "gguf_bytes": 28606496,
+        "lines_exact": 7,
+        "total": 9,
+        "bad_lines": [
+          "line3.png",
+          "line5.png"
+        ],
+        "argmax": "9/2274",
+        "argmax_mismatches": 9,
+        "steps": 2274,
+        "cos_min": 0.9923956,
+        "cos_glob_min": 0.9996131,
+        "cos_glob_mean": 0.9997277555555557,
+        "stage_fail_counts": [
+          47,
+          45,
+          46,
+          45,
+          45,
+          48,
+          46,
+          46,
+          45
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 82,
+        "Q4_0": 33,
+        "Q8_0": 1
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 2,
+          "steps": 223,
+          "logits_cos_min": 0.9975592,
+          "logits_cos_global": 0.9996131,
+          "stage_fail_count": 47,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": true,
+          "decoded": "אחרי הרימודים בסעבו יחד לספרייה בשכודה.",
+          "argmax_mismatches": 0,
+          "steps": 232,
+          "logits_cos_min": 0.9923956,
+          "logits_cos_global": 0.9997439,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 0,
+          "steps": 282,
+          "logits_cos_min": 0.9974294,
+          "logits_cos_global": 0.9997395,
+          "stage_fail_count": 46,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": false,
+          "decoded": "שרום לכולם, מה שרומכם היום?",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9985515,
+          "logits_cos_global": 0.9997329,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 1,
+          "steps": 344,
+          "logits_cos_min": 0.9974549,
+          "logits_cos_global": 0.9997551,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": false,
+          "decoded": "ראיתי על השולחן ספר בשם \"מסו אל הימ\" ומהבורה שנייהו.",
+          "argmax_mismatches": 0,
+          "steps": 283,
+          "logits_cos_min": 0.9964749,
+          "logits_cos_global": 0.9997268,
+          "stage_fail_count": 48,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9981706,
+          "logits_cos_global": 0.9997385,
+          "stage_fail_count": 46,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 3,
+          "steps": 261,
+          "logits_cos_min": 0.9984578,
+          "logits_cos_global": 0.9997512,
+          "stage_fail_count": 46,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 3,
+          "steps": 266,
+          "logits_cos_min": 0.9964014,
+          "logits_cos_global": 0.9997488,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        }
+      ]
+    },
+    "iq4_nl": {
+      "summary": {
+        "gguf_bytes": 28606496,
+        "lines_exact": 8,
+        "total": 9,
+        "bad_lines": [
+          "line7.png"
+        ],
+        "argmax": "8/2274",
+        "argmax_mismatches": 8,
+        "steps": 2274,
+        "cos_min": 0.9833393,
+        "cos_glob_min": 0.9996601,
+        "cos_glob_mean": 0.9997715666666667,
+        "stage_fail_counts": [
+          45,
+          42,
+          41,
+          43,
+          45,
+          43,
+          45,
+          43,
+          45
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 82,
+        "IQ4_NL": 33,
+        "Q8_0": 1
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 6,
+          "steps": 223,
+          "logits_cos_min": 0.994029,
+          "logits_cos_global": 0.9996601,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": true,
+          "decoded": "אחרי הרימודים בסעבו יחד לספרייה בשכודה.",
+          "argmax_mismatches": 0,
+          "steps": 232,
+          "logits_cos_min": 0.9833393,
+          "logits_cos_global": 0.9997686,
+          "stage_fail_count": 42,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 1,
+          "steps": 282,
+          "logits_cos_min": 0.9981357,
+          "logits_cos_global": 0.9998105,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9986155,
+          "logits_cos_global": 0.999779,
+          "stage_fail_count": 43,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9974935,
+          "logits_cos_global": 0.9997877,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 0,
+          "steps": 283,
+          "logits_cos_min": 0.9977544,
+          "logits_cos_global": 0.9997761,
+          "stage_fail_count": 43,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9988733,
+          "logits_cos_global": 0.9997906,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": false,
+          "decoded": "המורה אמרה לתזמיבים. קראו את הסרק הראשון בבית.",
+          "argmax_mismatches": 0,
+          "steps": 261,
+          "logits_cos_min": 0.9984184,
+          "logits_cos_global": 0.9997966,
+          "stage_fail_count": 43,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 1,
+          "steps": 266,
+          "logits_cos_min": 0.9978792,
+          "logits_cos_global": 0.9997749,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        }
+      ]
+    },
+    "q5_0": {
+      "summary": {
+        "gguf_bytes": 31755744,
+        "lines_exact": 9,
+        "total": 9,
+        "bad_lines": [],
+        "argmax": "5/2274",
+        "argmax_mismatches": 5,
+        "steps": 2274,
+        "cos_min": 0.9817498,
+        "cos_glob_min": 0.9998919,
+        "cos_glob_mean": 0.9999276555555555,
+        "stage_fail_counts": [
+          18,
+          22,
+          13,
+          13,
+          13,
+          20,
+          22,
+          18,
+          12
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 82,
+        "Q5_0": 33,
+        "Q8_0": 1
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 2,
+          "steps": 223,
+          "logits_cos_min": 0.9985186,
+          "logits_cos_global": 0.9999051,
+          "stage_fail_count": 18,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": true,
+          "decoded": "אחרי הרימודים בסעבו יחד לספרייה בשכודה.",
+          "argmax_mismatches": 0,
+          "steps": 232,
+          "logits_cos_min": 0.9817498,
+          "logits_cos_global": 0.9998919,
+          "stage_fail_count": 22,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 0,
+          "steps": 282,
+          "logits_cos_min": 0.9991475,
+          "logits_cos_global": 0.999942,
+          "stage_fail_count": 13,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9997925,
+          "logits_cos_global": 0.9999389,
+          "stage_fail_count": 13,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 1,
+          "steps": 344,
+          "logits_cos_min": 0.9990329,
+          "logits_cos_global": 0.9999405,
+          "stage_fail_count": 13,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 2,
+          "steps": 283,
+          "logits_cos_min": 0.9981343,
+          "logits_cos_global": 0.9999223,
+          "stage_fail_count": 20,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9995832,
+          "logits_cos_global": 0.999936,
+          "stage_fail_count": 22,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 0,
+          "steps": 261,
+          "logits_cos_min": 0.9989114,
+          "logits_cos_global": 0.9999375,
+          "stage_fail_count": 18,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 0,
+          "steps": 266,
+          "logits_cos_min": 0.9995681,
+          "logits_cos_global": 0.9999347,
+          "stage_fail_count": 12,
+          "stage_count": 86
+        }
+      ]
+    },
+    "s_q8_headf32": {
+      "summary": {
+        "gguf_bytes": 41286208,
+        "lines_exact": 8,
+        "total": 9,
+        "bad_lines": [
+          "line1.png"
+        ],
+        "argmax": "2/2274",
+        "argmax_mismatches": 2,
+        "steps": 2274,
+        "cos_min": 0.996529,
+        "cos_glob_min": 0.9999872,
+        "cos_glob_mean": 0.9999952666666666,
+        "stage_fail_counts": [
+          0,
+          6,
+          0,
+          0,
+          1,
+          0,
+          3,
+          1,
+          0
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 83,
+        "Q8_0": 33
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 0,
+          "steps": 223,
+          "logits_cos_min": 0.9999417,
+          "logits_cos_global": 0.9999954,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": false,
+          "decoded": "אחרי הלימודים הסענו יחד לספריה בשכודה.",
+          "argmax_mismatches": 1,
+          "steps": 232,
+          "logits_cos_min": 0.996529,
+          "logits_cos_global": 0.9999872,
+          "stage_fail_count": 6,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 0,
+          "steps": 282,
+          "logits_cos_min": 0.99995,
+          "logits_cos_global": 0.999997,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9999846,
+          "logits_cos_global": 0.9999973,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9999048,
+          "logits_cos_global": 0.9999968,
+          "stage_fail_count": 1,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 0,
+          "steps": 283,
+          "logits_cos_min": 0.9999633,
+          "logits_cos_global": 0.9999972,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9996063,
+          "logits_cos_global": 0.9999932,
+          "stage_fail_count": 3,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 0,
+          "steps": 261,
+          "logits_cos_min": 0.9999247,
+          "logits_cos_global": 0.9999963,
+          "stage_fail_count": 1,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 1,
+          "steps": 266,
+          "logits_cos_min": 0.9999629,
+          "logits_cos_global": 0.999997,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        }
+      ]
+    },
+    "s_q6_headf32": {
+      "summary": {
+        "gguf_bytes": 35032640,
+        "lines_exact": 8,
+        "total": 9,
+        "bad_lines": [
+          "line3.png"
+        ],
+        "argmax": "6/2274",
+        "argmax_mismatches": 6,
+        "steps": 2274,
+        "cos_min": 0.9977673,
+        "cos_glob_min": 0.9999564,
+        "cos_glob_mean": 0.9999824333333335,
+        "stage_fail_counts": [
+          13,
+          0,
+          10,
+          4,
+          12,
+          14,
+          2,
+          1,
+          5
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 83,
+        "Q6_K": 33
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 2,
+          "steps": 223,
+          "logits_cos_min": 0.9977673,
+          "logits_cos_global": 0.9999564,
+          "stage_fail_count": 13,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": true,
+          "decoded": "אחרי הרימודים בסעבו יחד לספרייה בשכודה.",
+          "argmax_mismatches": 1,
+          "steps": 232,
+          "logits_cos_min": 0.9997515,
+          "logits_cos_global": 0.9999895,
+          "stage_fail_count": 0,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 1,
+          "steps": 282,
+          "logits_cos_min": 0.999413,
+          "logits_cos_global": 0.9999818,
+          "stage_fail_count": 10,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": false,
+          "decoded": "שרום לכודם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.999889,
+          "logits_cos_global": 0.9999867,
+          "stage_fail_count": 4,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9995633,
+          "logits_cos_global": 0.9999849,
+          "stage_fail_count": 12,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 0,
+          "steps": 283,
+          "logits_cos_min": 0.9989715,
+          "logits_cos_global": 0.9999789,
+          "stage_fail_count": 14,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9997804,
+          "logits_cos_global": 0.9999884,
+          "stage_fail_count": 2,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 0,
+          "steps": 261,
+          "logits_cos_min": 0.9998899,
+          "logits_cos_global": 0.9999894,
+          "stage_fail_count": 1,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 2,
+          "steps": 266,
+          "logits_cos_min": 0.9997477,
+          "logits_cos_global": 0.9999859,
+          "stage_fail_count": 5,
+          "stage_count": 86
+        }
+      ]
+    },
+    "s_q5k_headf32": {
+      "summary": {
+        "gguf_bytes": 31603264,
+        "lines_exact": 9,
+        "total": 9,
+        "bad_lines": [],
+        "argmax": "9/2274",
+        "argmax_mismatches": 9,
+        "steps": 2274,
+        "cos_min": 0.9797597,
+        "cos_glob_min": 0.9997966,
+        "cos_glob_mean": 0.9999397,
+        "stage_fail_counts": [
+          22,
+          22,
+          16,
+          25,
+          13,
+          20,
+          14,
+          25,
+          15
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 83,
+        "Q5_K": 33
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 2,
+          "steps": 223,
+          "logits_cos_min": 0.9841632,
+          "logits_cos_global": 0.9997966,
+          "stage_fail_count": 22,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": true,
+          "decoded": "אחרי הרימודים בסעבו יחד לספרייה בשכודה.",
+          "argmax_mismatches": 3,
+          "steps": 232,
+          "logits_cos_min": 0.9797597,
+          "logits_cos_global": 0.9999088,
+          "stage_fail_count": 22,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 0,
+          "steps": 282,
+          "logits_cos_min": 0.9995697,
+          "logits_cos_global": 0.9999712,
+          "stage_fail_count": 16,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9979894,
+          "logits_cos_global": 0.9999485,
+          "stage_fail_count": 25,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9996976,
+          "logits_cos_global": 0.9999731,
+          "stage_fail_count": 13,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 1,
+          "steps": 283,
+          "logits_cos_min": 0.9982888,
+          "logits_cos_global": 0.9999593,
+          "stage_fail_count": 20,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9996091,
+          "logits_cos_global": 0.9999664,
+          "stage_fail_count": 14,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 1,
+          "steps": 261,
+          "logits_cos_min": 0.9996765,
+          "logits_cos_global": 0.9999683,
+          "stage_fail_count": 25,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 2,
+          "steps": 266,
+          "logits_cos_min": 0.9995795,
+          "logits_cos_global": 0.9999651,
+          "stage_fail_count": 15,
+          "stage_count": 86
+        }
+      ]
+    },
+    "s_q4k_headf32": {
+      "summary": {
+        "gguf_bytes": 28703296,
+        "lines_exact": 6,
+        "total": 9,
+        "bad_lines": [
+          "line1.png",
+          "line2.png",
+          "line7.png"
+        ],
+        "argmax": "13/2274",
+        "argmax_mismatches": 13,
+        "steps": 2274,
+        "cos_min": 0.9975313,
+        "cos_glob_min": 0.9998215,
+        "cos_glob_mean": 0.9998721333333334,
+        "stage_fail_counts": [
+          45,
+          41,
+          41,
+          39,
+          41,
+          41,
+          43,
+          41,
+          41
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 83,
+        "Q4_K": 32,
+        "Q8_0": 1
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 3,
+          "steps": 223,
+          "logits_cos_min": 0.9988534,
+          "logits_cos_global": 0.9998215,
+          "stage_fail_count": 45,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": false,
+          "decoded": "אחרי הדימודים הסענו יחד לספריה בשכודה.",
+          "argmax_mismatches": 3,
+          "steps": 232,
+          "logits_cos_min": 0.9983533,
+          "logits_cos_global": 0.9998841,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": false,
+          "decoded": "בכניסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 1,
+          "steps": 282,
+          "logits_cos_min": 0.9975642,
+          "logits_cos_global": 0.9998844,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9993158,
+          "logits_cos_global": 0.9999063,
+          "stage_fail_count": 39,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9987366,
+          "logits_cos_global": 0.9998849,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 1,
+          "steps": 283,
+          "logits_cos_min": 0.9986501,
+          "logits_cos_global": 0.9998817,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9986693,
+          "logits_cos_global": 0.999867,
+          "stage_fail_count": 43,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": false,
+          "decoded": "המורה אמרה לתזמידים. קראו את הסרק הראשון בבית.",
+          "argmax_mismatches": 3,
+          "steps": 261,
+          "logits_cos_min": 0.9975313,
+          "logits_cos_global": 0.9998566,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 2,
+          "steps": 266,
+          "logits_cos_min": 0.9987236,
+          "logits_cos_global": 0.9998627,
+          "stage_fail_count": 41,
+          "stage_count": 86
+        }
+      ]
+    },
+    "s_q4k_headf32_qkvout": {
+      "summary": {
+        "gguf_bytes": 32897600,
+        "lines_exact": 8,
+        "total": 9,
+        "bad_lines": [
+          "line1.png"
+        ],
+        "argmax": "6/2274",
+        "argmax_mismatches": 6,
+        "steps": 2274,
+        "cos_min": 0.9989175,
+        "cos_glob_min": 0.9999376,
+        "cos_glob_mean": 0.9999566555555555,
+        "stage_fail_counts": [
+          17,
+          18,
+          16,
+          25,
+          28,
+          20,
+          16,
+          24,
+          20
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 83,
+        "Q4_K": 16,
+        "Q8_0": 17
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 3,
+          "steps": 223,
+          "logits_cos_min": 0.9996696,
+          "logits_cos_global": 0.9999376,
+          "stage_fail_count": 17,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": false,
+          "decoded": "אחרי הדימודים הסענו יחד לספריה בשכודה.",
+          "argmax_mismatches": 1,
+          "steps": 232,
+          "logits_cos_min": 0.9993721,
+          "logits_cos_global": 0.9999664,
+          "stage_fail_count": 18,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 0,
+          "steps": 282,
+          "logits_cos_min": 0.9995074,
+          "logits_cos_global": 0.9999666,
+          "stage_fail_count": 16,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9996855,
+          "logits_cos_global": 0.9999601,
+          "stage_fail_count": 25,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9992385,
+          "logits_cos_global": 0.9999567,
+          "stage_fail_count": 28,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 0,
+          "steps": 283,
+          "logits_cos_min": 0.9995057,
+          "logits_cos_global": 0.9999534,
+          "stage_fail_count": 20,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9996384,
+          "logits_cos_global": 0.9999611,
+          "stage_fail_count": 16,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 0,
+          "steps": 261,
+          "logits_cos_min": 0.9989175,
+          "logits_cos_global": 0.9999489,
+          "stage_fail_count": 24,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 2,
+          "steps": 266,
+          "logits_cos_min": 0.9995809,
+          "logits_cos_global": 0.9999591,
+          "stage_fail_count": 20,
+          "stage_count": 86
+        }
+      ]
+    },
+    "s_q4k_headf32_qkvoutup": {
+      "summary": {
+        "gguf_bytes": 37091904,
+        "lines_exact": 9,
+        "total": 9,
+        "bad_lines": [],
+        "argmax": "3/2274",
+        "argmax_mismatches": 3,
+        "steps": 2274,
+        "cos_min": 0.9941369,
+        "cos_glob_min": 0.9999251,
+        "cos_glob_mean": 0.9999736888888889,
+        "stage_fail_counts": [
+          16,
+          13,
+          8,
+          7,
+          17,
+          9,
+          12,
+          16,
+          7
+        ],
+        "stage_count": 86
+      },
+      "tensor_types": {
+        "F16": 13,
+        "F32": 83,
+        "Q4_K": 8,
+        "Q8_0": 25
+      },
+      "per_line": [
+        {
+          "line": "handwriting_line.png",
+          "decoded_equal": true,
+          "decoded": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+          "argmax_mismatches": 1,
+          "steps": 223,
+          "logits_cos_min": 0.995463,
+          "logits_cos_global": 0.9999251,
+          "stage_fail_count": 16,
+          "stage_count": 86
+        },
+        {
+          "line": "line1.png",
+          "decoded_equal": true,
+          "decoded": "אחרי הרימודים בסעבו יחד לספרייה בשכודה.",
+          "argmax_mismatches": 0,
+          "steps": 232,
+          "logits_cos_min": 0.9941369,
+          "logits_cos_global": 0.9999673,
+          "stage_fail_count": 13,
+          "stage_count": 86
+        },
+        {
+          "line": "line2.png",
+          "decoded_equal": true,
+          "decoded": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+          "argmax_mismatches": 0,
+          "steps": 282,
+          "logits_cos_min": 0.999708,
+          "logits_cos_global": 0.9999832,
+          "stage_fail_count": 8,
+          "stage_count": 86
+        },
+        {
+          "line": "line3.png",
+          "decoded_equal": true,
+          "decoded": "שרום לכולם, מה שומכם היוםד",
+          "argmax_mismatches": 0,
+          "steps": 155,
+          "logits_cos_min": 0.9998361,
+          "logits_cos_global": 0.999984,
+          "stage_fail_count": 7,
+          "stage_count": 86
+        },
+        {
+          "line": "line4.png",
+          "decoded_equal": true,
+          "decoded": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+          "argmax_mismatches": 0,
+          "steps": 344,
+          "logits_cos_min": 0.9996592,
+          "logits_cos_global": 0.9999797,
+          "stage_fail_count": 17,
+          "stage_count": 86
+        },
+        {
+          "line": "line5.png",
+          "decoded_equal": true,
+          "decoded": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+          "argmax_mismatches": 0,
+          "steps": 283,
+          "logits_cos_min": 0.9998196,
+          "logits_cos_global": 0.9999825,
+          "stage_fail_count": 9,
+          "stage_count": 86
+        },
+        {
+          "line": "line6.png",
+          "decoded_equal": true,
+          "decoded": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+          "argmax_mismatches": 0,
+          "steps": 228,
+          "logits_cos_min": 0.9993823,
+          "logits_cos_global": 0.9999789,
+          "stage_fail_count": 12,
+          "stage_count": 86
+        },
+        {
+          "line": "line7.png",
+          "decoded_equal": true,
+          "decoded": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+          "argmax_mismatches": 1,
+          "steps": 261,
+          "logits_cos_min": 0.9997327,
+          "logits_cos_global": 0.9999809,
+          "stage_fail_count": 16,
+          "stage_count": 86
+        },
+        {
+          "line": "line8.png",
+          "decoded_equal": true,
+          "decoded": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+          "argmax_mismatches": 1,
+          "steps": 266,
+          "logits_cos_min": 0.9998887,
+          "logits_cos_global": 0.9999816,
+          "stage_fail_count": 7,
+          "stage_count": 86
+        }
+      ]
+    }
+  },
+  "int8_reference_text_equality": {
+    "note": "native F32 (dequantized-weight float model) text vs the published dynamic-int8 ONNX + upstream Python decoder on the same 9 lines",
+    "lines": {
+      "handwriting_line.png": {
+        "int8_text": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+        "f32_native_text": "כמדומה לי, שרואה אני מרחוק בהרת לבנה וגדולה ורועדת בצל הליל..",
+        "equal": true,
+        "conf": 0.9603944420814514
+      },
+      "line1.png": {
+        "int8_text": "אחרי הלימודים הסענו יחד לספריה בשכודה.",
+        "f32_native_text": "אחרי הרימודים בסעבו יחד לספרייה בשכודה.",
+        "equal": false,
+        "conf": 0.934220552444458
+      },
+      "line2.png": {
+        "int8_text": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+        "f32_native_text": "בכיסה לספריה השכובתית היה סל להחברת ספרים.",
+        "equal": true,
+        "conf": 0.9481039643287659
+      },
+      "line3.png": {
+        "int8_text": "שרום לכולם, מה שומכם היוםד",
+        "f32_native_text": "שרום לכולם, מה שומכם היוםד",
+        "equal": true,
+        "conf": 0.9098944067955017
+      },
+      "line4.png": {
+        "int8_text": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+        "f32_native_text": "הספרייה פתוחה בימים ראשון עד חמישי בשעות 00ש עד ס19.0.",
+        "equal": true,
+        "conf": 0.9398182034492493
+      },
+      "line5.png": {
+        "int8_text": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+        "f32_native_text": "ראיתי על השולחן ספר בשם ימסע אל הימי ומהדורה שנייהו.",
+        "equal": true,
+        "conf": 0.938559889793396
+      },
+      "line6.png": {
+        "int8_text": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+        "f32_native_text": "דוד כתב מכתב ארוך לחברו הוותיק בעיר רחוקה.",
+        "equal": true,
+        "conf": 0.9387819170951843
+      },
+      "line7.png": {
+        "int8_text": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+        "f32_native_text": "המורה אמרה לתלחידים. קראו את הפרק הראשון בבית.",
+        "equal": true,
+        "conf": 0.9361762404441833
+      },
+      "line8.png": {
+        "int8_text": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+        "f32_native_text": "בחער ביתה של סבתא הדלו עעי תסוד ובם שני שיחי יסחין.",
+        "equal": true,
+        "conf": 0.9332807660102844
+      }
+    },
+    "equal": 8,
+    "total": 9
+  },
+  "recommendation": {
+    "default": "F16 (0/2274 argmax mismatches, 9/9 decoded text, logits cos_min 0.99996)",
+    "conservative_quant": "Q8_0 (41.2 MB, 2/2274 argmax mismatches, 8/9 decoded text; the differing line is the borderline rendered line1 whose reading equals the published dynamic-int8 ONNX pipeline)",
+    "not_recommended": [
+      "Q6_K (7/9 lines, 5/2274 argmax)",
+      "Q5_K (8/9 lines, 10/2274)",
+      "Q4_K/Q4_0/IQ4_NL (6-8/9 lines, 8-14/2274)",
+      "Q5_0 (9/9 lines but 5/2274 argmax and cos_glob_min 0.99989)"
+    ],
+    "protected_tensor_findings": "head.weight F32 changes little (q8_0 8/9 -> 8/9; q5_k 8/9 -> 9/9; q4_k 6/9 -> 6/9). Restoring qkv/out/ffn.up to Q8_0 over a Q4_K base + head F32 gives 9/9 lines and 3/2274 argmax at 37.1 MB, larger than Q6_K and only 4 MB smaller than Q8_0."
+  },
+  "render_note": "The 8 rendered Hebrew lines (tools/render_heocr_lines.py, Arial Hebrew + python-bidi) plus the committed real CC0 handwriting fixture form a quant stress set, never a CER/quality panel."
+}

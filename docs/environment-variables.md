@@ -223,6 +223,23 @@ through the unified `-m waraqa-v1-f16` (or `-q6_k`/`-q8_0`) OCR model path by it
 architecture. `CRISPEMBED_WARAQA_BENCH=1` prints preprocess/graph/decode timings to
 stderr. See [docs/waraqa-ocr.md](waraqa-ocr.md).
 
+### HeOCR Hebrew line OCR (`heocr`; orchestrator engine 29)
+
+HeOCR (`HeOCR/heocr-reader-handwriting` v1.4, Apache-2.0, 31.17M parameters) reads
+one Hebrew handwritten (or printed) text line with an HTR-VT CTC transformer,
+runs the upstream three-width beam/LM decoder and returns logical reading order.
+The registry aliases `heocr-handwriting-v1.4` (F16 default), `heocr-handwriting-v1.4-f16`,
+`heocr-handwriting-v1.4-q8_0` and `heocr-handwriting-v1.4-q6_k` name local conversion
+artifacts (not published to the Hub yet); rebuild them with
+`python3 models/convert-heocr-to-gguf.py --onnx heocr-reader-handwriting-v1.4.onnx --alphabet heocr_lines_handwriting.alphabet.json --priors heocr_lines_handwriting.priors.json.gz --output heocr-handwriting-v1.4-f16.gguf --fp16`
+(add `--parity-image line.png --crispembed build/crispembed --heocr-src <heocr/ocr>` to compare
+with ONNX and the upstream decoder). The stage is opt-in: `CRISPEMBED_HEOCR_OCR=1`
+is required for `--ocr-engine heocr` and server engine 29 with a line GGUF in
+`--ocr-rec`; the line recognizer also loads through the unified
+`-m heocr-handwriting-v1.4` OCR model path by its GGUF architecture `heocr`.
+`CRISPEMBED_HEOCR_BENCH=1` prints preprocess/graph/decode timings to stderr.
+See [docs/heocr-ocr.md](heocr-ocr.md).
+
 ### MiniCPM-OCR (`minicpm-ocr`, `minicpm-ocr-q8`; orchestrator engine 23)
 
 `--ocr-engine minicpm-ocr` without a model resolves the published `minicpm-ocr`
@@ -590,7 +607,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-607 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+609 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -618,6 +635,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_SERVER_RERANK_RAW_SCORES` | on | off | bool | default-off experimental / opt-in | `examples/server/server.cpp` | Read once: a per-request getenv in a served path is pointless work. |
 | `CRISPEMBED_SERVER_RETRY_AFTER` | value | unset | int | tuning / config | `examples/server/load_control.h` |  |
 | `CRISPEMBED_SERVER_USAGE_TOKENS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `examples/server/server.cpp` | API usage reports observed tokenizer counts; CRISPEMBED_SERVER_USAGE_TOKENS=0 restores the historical zeros. |
+| `CRISPEMBED_WARAQA_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp` |  |
 
 ### Rust bindings
 
@@ -917,6 +935,12 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | Variable | Kind | Default | Type | Status | Where | Hint |
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_HAT_SR_BENCH` | on | off | bool | debug | `src/hat_sr.cpp` |  |
+
+### heocr_ocr
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_HEOCR_BENCH` | on | off | bool | debug | `src/heocr_ocr.cpp` |  |
 
 ### hmer_ocr
 
@@ -1419,6 +1443,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 |---|---|---|---|---|---|---|
 | `CRISPEMBED_EASYOCR_BENCH` | on | off | bool | debug | `src/ocr_orchestrator.cpp` | easyocr_pipeline already validates against the Python reference. 'model_a' is therefore the DBNet GGUF, not a CRAFT one. |
 | `CRISPEMBED_EASYOCR_CLEANUP` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ocr_orchestrator.cpp` |  |
+| `CRISPEMBED_HEOCR_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` | (model_b). HeOCR recognizes one cropped handwritten or printed line; each detected region is cropped (RGB) and recognized in turn. |
 | `CRISPEMBED_LECTOR_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` +6 |  |
 | `CRISPEMBED_OCR_ORCH_BENCH` | on | off | bool | debug | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_OCR_READING_ORDER_ROWS` | off | ON (opt-out `=0`) | bool | production default (opt-out) | `src/ocr_orchestrator.cpp` |  |
@@ -1454,7 +1479,6 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_TESSERACT_SEG_GUTTER_BALANCE` | on | off | bool | default-off experimental / opt-in | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_TESSERACT_SEG_ROUTER` | value | unset | string | tuning / config | `src/ocr_orchestrator.cpp` | CRISPEMBED_TESSERACT_SEG_ROUTER=0 restores the dbnet-first default. Value-parsed (the UOCR =0 lesson). |
 | `CRISPEMBED_TESSERACT_WORKERS` | value | unset | int | tuning / config | `src/ocr_orchestrator.cpp` |  |
-| `CRISPEMBED_WARAQA_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` | (model_b). Waraqa recognizes one cropped printed line; each detected region is cropped (RGB) and recognized in turn. |
 
 ### ocr_pipeline
 

@@ -375,8 +375,10 @@ pub const CRISPEMBED_OCR_ENGINE_OXR: c_int = 26;
 pub const CRISPEMBED_OCR_ENGINE_LECTOR: c_int = 27;
 /// Waraqa v1 Arabic line OCR stage (needs `CRISPEMBED_WARAQA_OCR=1`).
 pub const CRISPEMBED_OCR_ENGINE_WARAQA: c_int = 28;
+/// HeOCR Hebrew line OCR stage (needs `CRISPEMBED_HEOCR_OCR=1`).
+pub const CRISPEMBED_OCR_ENGINE_HEOCR: c_int = 29;
 /// One past the highest assigned selector.
-pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 29;
+pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 30;
 
 /// One fully-specified OCR pipeline stage (full per-stage builder). Field order
 /// must match `crispembed_ocr_stage` in crispembed.h exactly.
