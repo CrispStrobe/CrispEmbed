@@ -17,6 +17,27 @@ void print_trace(const Context & model, const Doc & doc, Sentence s) {
     }
 }
 
+void print_name_evidence(const Scores & scores, const Doc & doc, Sentence s) {
+    const size_t count = s.end - s.begin;
+    const size_t width = scores.pos_logits.size() / count;
+    if (!width || scores.pos_logits.size() != count * width || scores.pos_tags.size() != count ||
+        scores.labels.size() != count * 32)
+        throw std::runtime_error("missing or unaligned v3 name evidence");
+    std::cout.precision(9);
+    for (size_t j = 0; j < count; ++j) {
+        const auto & token = doc.tokens[s.begin + j];
+        const auto * entity = scores.labels.data() + j * 32 + 28;
+        std::cout << token.start << ':' << token.end << ':' << scores.pos_tags[j];
+        for (size_t col = 1; col <= 3; ++col) std::cout << ':' << entity[col] - entity[0];
+        std::cout << ':';
+        for (size_t col = 0; col < width; ++col) {
+            if (col) std::cout << ',';
+            std::cout << scores.pos_logits[j * width + col];
+        }
+        std::cout << ' ';
+    }
+}
+
 int main(int argc, char ** argv) {
     bool logits = argc == 4 && std::string(argv[3]) == "--logits";
     const bool spans = argc == 4 && std::string(argv[3]) == "--spans";
@@ -26,8 +47,10 @@ int main(int argc, char ** argv) {
     const bool trace = argc == 4 && std::string(argv[3]) == "--component-trace";
     const bool supplied_trace = argc == 4 && std::string(argv[3]) == "--supplied-component-trace";
     const bool audit = argc == 4 && std::string(argv[3]) == "--audit";
-    if (!logits && !spans && !span_logits && !components && !trace && !supplied_trace && !audit && argc != 2 &&
-        argc != 3)
+    const bool names = argc == 4 && std::string(argv[3]) == "--name-evidence";
+    const bool span_names = argc == 4 && std::string(argv[3]) == "--span-name-evidence";
+    if (!logits && !spans && !span_logits && !components && !trace && !supplied_trace && !audit && !names &&
+        !span_names && argc != 2 && argc != 3)
         return 2;
     const std::string language = argc >= 3 ? argv[2] : "ar";
     std::ios::sync_with_stdio(false);
@@ -50,11 +73,15 @@ int main(int argc, char ** argv) {
                 std::cout << '\n';
                 continue;
             }
-            if (spans || span_logits) {
+            if (spans || span_logits || span_names) {
                 Doc raw = tokenize(line, language);
                 for (auto s : raw.sentences) {
                     if (sentence_logits && s.begin) std::cout << "| ";
                     auto scores = model.predict(raw, s, 1);
+                    if (span_names) {
+                        print_name_evidence(scores, raw, s);
+                        continue;
+                    }
                     model.decode(raw, s, scores, false);
                     const size_t width = scores.pos_logits.size() / (s.end - s.begin);
                     if (span_logits && (!width || width * (s.end - s.begin) != scores.pos_logits.size()))
@@ -96,6 +123,11 @@ int main(int argc, char ** argv) {
                 continue;
             }
             auto scores = model.predict(doc, sentence, 1);
+            if (names) {
+                print_name_evidence(scores, doc, sentence);
+                std::cout << '\n';
+                continue;
+            }
             if (logits) {
                 if (scores.pos_logits.empty()) throw std::runtime_error("missing v3 logits");
                 std::cout.precision(9);
