@@ -261,6 +261,50 @@ inline void nominal(const std::vector<Token> & ts, size_t begin, size_t end, std
     }
 }
 
+// UPOS is optional. With no tag, replay of offline CAMeL packs is unchanged.
+inline void tagged(const std::vector<Token> & ts, size_t begin, size_t end, std::vector<Choice> & out,
+                   const std::map<S, S> & preps) {
+    static const std::map<S, S> attached = { { "له", "لَهُ" },       { "لها", "لَهَا" },     { "لهم", "لَهُم" },
+                                             { "عليه", "عَلَيْهِ" },   { "عليها", "عَلَيْهَا" }, { "إليه", "إِلَيْهِ" },
+                                             { "إليها", "إِلَيْهَا" }, { "فيه", "فِيهِ" },     { "فيها", "فِيهَا" } };
+    static const std::map<S, S> relatives = {
+        { "الذي", "الَّذِي" }, { "التي", "الَّتِي" }, { "والذي", "وَالَّذِي" }, { "والتي", "وَالَّتِي" }
+    };
+    static const std::map<S, S> pronouns = { { "وهو", "وَهُوَ" }, { "وهي", "وَهِيَ" }, { "فهو", "فَهُوَ" }, { "فهي", "فَهِيَ" } };
+    for (size_t i = begin; i < end; ++i) {
+        const auto & t = ts[i];
+        if (t.pos.empty() || out[i].index >= 0) continue;
+        const auto & w = t.text;
+        auto put = [&](int n, const char * why) {
+            if (n >= 0 && n != t.selected) out[i] = { n, why };
+        };
+        if (one(t.pos, { "PRON", "ADP" }) && attached.count(w))
+            put(exact(t, attached.at(w), "prep"), "attached-preposition");
+        if (one(t.pos, { "PRON", "DET", "CCONJ" }) && relatives.count(w) && i + 1 < end &&
+            field(base(t), "pos") != "pron_rel")
+            put(exact(t, relatives.at(w), "pron_rel"), "definite-relative");
+        if (one(t.pos, { "PRON", "CCONJ" }) && pronouns.count(w))
+            put(exact(t, pronouns.at(w), "pron"), "conjoined-pronoun");
+        if (one(w, { "قد", "لقد" }) && i + 1 < end && one(ts[i + 1].pos, { "VERB", "AUX" }) &&
+            (w == "لقد" || one(t.pos, { "PART", "AUX" })))
+            put(exact(t, w == "قد" ? "قَدْ" : "لَقَدْ", "part_verb"), "verbal-particle");
+        // Do not infer the case of an indefinite construct head from a
+        // standalone form with tanwin. The construct rules own that decision.
+        if (i == begin || !one(t.pos, { "NOUN", "PROPN" }) || !one(field(base(t), "pos"), { "noun", "noun_prop" }) ||
+            field(base(t), "cas") != "n")
+            continue;
+        const auto & p = ts[i - 1];
+        const auto it = preps.find(p.text);
+        if (it == preps.end() || p.pos != "ADP" || field(base(p), "pos") != "prep" ||
+            field(base(p), "diac") != it->second || out[i - 1].index >= 0)
+            continue;
+        const bool definite = w.find("ال") == 0;
+        if (!definite && i + 1 < end && !one(ts[i + 1].pos, { "VERB", "AUX" })) continue;
+        if (!ends(field(base(t), "diac"), definite ? "ُ" : "ٌ")) continue;
+        put(genitive(t, definite), "prepositional-case");
+    }
+}
+
 // [begin,end) is a contiguous punctuation-free span. The host can split
 // spans at editorial decisions to keep them independent of later rankings.
 inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::vector<Choice> & out,
@@ -541,7 +585,9 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
         if (auto it = governors.find(w); it != governors.end()) {
             const auto & g = it->second;
             const bool until = w == "أن" && i > begin && word(i - 1) == "إلى" && prop(i, "pos") == "noun_prop";
-            if ((!until && prop(i, "pos") != g.pos) || prop(v, "pos") != "verb" ||
+            const bool joined_negation =
+                one(w, { "فلم", "ولم", "فلن", "ولن" }) && ts[i].pos == "CCONJ" && ts[v].pos == "VERB";
+            if ((!until && !joined_negation && prop(i, "pos") != g.pos) || prop(v, "pos") != "verb" ||
                 !one(prop(v, "mod"), { "i", "j", "s" }) || prop(v, "lex").empty())
                 continue;
             int p = exact(ts[i], g.form, g.pos);
@@ -610,5 +656,6 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
         }
     }
     nominal(ts, begin, end, out, preps, punctuation);
+    tagged(ts, begin, end, out, preps);
 }
 } // namespace crisparabic::classical

@@ -64,5 +64,25 @@ int main() {
     if (rank_json(each + R"(,{"text":"يزعم","analyses":[{"pos":"verb","diac":"يَزْعُمُ"}]}])") !=
         R"([[1,"construct-head"],[1,"construct-complement"],[-1,""]])")
         return 16;
+    const S garden =
+        R"({"text":"الجنة","upos":"NOUN","analyses":[{"pos":"noun","lex":"جَنَّة","cas":"n","diac":"الجَنَّةُ"},{"pos":"noun","lex":"جِنَّة","cas":"g","diac":"الجِنَّةِ"},{"pos":"noun","lex":"جَنَّة","cas":"g","diac":"الجَنَّةِ"}]})";
+    const S in = R"([{"text":"في","upos":"ADP","analyses":[{"pos":"prep","diac":"فِي"}]},)";
+    if (rank_json(in + garden + "]") != R"([[-1,""],[2,"prepositional-case"]])") return 17;
+    if (rank_json(R"([{"text":"في","analyses":[{"pos":"prep","diac":"فِي"}]},)" + garden + "]") !=
+        R"([[-1,""],[-1,""]])")
+        return 18;
+    const S day =
+        R"({"text":"يوم","upos":"NOUN","analyses":[{"pos":"noun","lex":"يَوْم","cas":"n","diac":"يَوْمٌ"},{"pos":"noun","lex":"يَوْم","cas":"g","diac":"يَوْمٍ"}]})";
+    if (rank_json(in + day + "]") != R"([[-1,""],[1,"prepositional-case"]])") return 19;
+    if (rank_json(in + day + "," + garden + "]") != R"([[-1,""],[-1,""],[-1,""]])") return 20;
+    const S qad =
+        R"([{"text":"قد","upos":"AUX","analyses":[{"pos":"noun","diac":"قَدٌّ"},{"pos":"part_verb","diac":"قَدْ"}]},)";
+    if (rank_json(qad + garden + "]") != R"([[-1,""],[-1,""]])") return 21;
+    if (rank_json(qad + R"({"text":"قام","upos":"VERB","analyses":[]}])") != R"([[1,"verbal-particle"],[-1,""]])")
+        return 22;
+    const S joined =
+        R"([{"text":"فلم","upos":"CCONJ","analyses":[{"pos":"noun","diac":"فَلَمٌّ"},{"pos":"part_neg","diac":"فَلَمْ"}]},
+    {"text":"يحصل","upos":"VERB","analyses":[{"lex":"حَصَل","pos":"verb","mod":"i","diac":"يَحْصُلُ"},{"lex":"حَصَل","pos":"verb","mod":"j","diac":"يَحْصُلْ"}]}])";
+    if (rank_json(joined) != R"([[1,"mood-governor"],[1,"jussive"]])") return 23;
     return 0;
 }

@@ -31,6 +31,15 @@ an optional zero-based `selected` baseline. Without a baseline the first
 spelling-compatible candidate is used. The result has one pair per token.
 The first value indexes the original analyses. A value of -1 means abstention.
 
+Callers with token-aligned Universal POS predictions can supply the optional
+string `upos` on each token. Use the neural prediction before candidate selection.
+The native model supplies it automatically. For example, `ADP` followed by
+`NOUN` can support فِي الجَنَّةِ when the first analysis has الجَنَّةُ.
+The noun must retain its stem, lemma, gender and number. The rule skips
+ambiguous indefinite construct heads. Further cues cover attached pronouns,
+relative forms, قَدْ before a verb and negation following a conjunction.
+Omit the field for untagged packs. No new model is required for those packs.
+
 ```json
 [{"text":"لم","analyses":[{"diac":"لَمْ","pos":"part_neg"}]},{"text":"يحصل","analyses":[{"lex":"حَصَل","pos":"verb","mod":"i","diac":"يَحْصُلُ"},{"lex":"حَصَل","pos":"verb","mod":"j","diac":"يَحْصُلْ"}]}]
 ```

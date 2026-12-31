@@ -18,6 +18,10 @@ inline S rank_json(const S & input) {
             throw std::invalid_argument("invalid classical token");
         Token t;
         t.text = text->s;
+        if (auto pos = row.get("upos")) {
+            if (pos->kind != V::string_t) throw std::invalid_argument("invalid upos");
+            t.pos = pos->s;
+        }
         for (auto & raw : analyses->a) {
             if (raw.kind != V::object_t) throw std::invalid_argument("invalid analysis");
             Analysis a;
