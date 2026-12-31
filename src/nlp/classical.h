@@ -201,6 +201,18 @@ inline void nominal(const std::vector<Token> & ts, size_t begin, size_t end, std
         auto particle = particles.find(prev);
         bool governed = particle != particles.end() && prop(i - 1, "diac") == particle->second.first &&
                         prop(i - 1, "pos") == particle->second.second;
+        // The surface إِنَّ can also be the verb آن. Require a tagged
+        // particle and an immediately following definite nominal, and
+        // commit both choices only when the accusative is available.
+        if (!governed && prev == "إن" && word.find("ال") == 0 && one(ts[i - 1].pos, { "PART", "SCONJ" }) &&
+            one(ts[i].pos, { "NOUN", "PROPN" }) && one(pos, { "noun", "noun_prop" }) && out[i - 1].index < 0 &&
+            out[i].index < 0 && next != "إلا" && acc(i) >= 0) {
+            int n = exact(ts[i - 1], "إِنَّ", "verb_pseudo");
+            if (n >= 0) {
+                put(i - 1, n, "emphatic-particle");
+                governed = true;
+            }
+        }
         if (word == "العالم" && one(pos, { "noun", "noun_prop" })) {
             S lex;
             if (governed && prop(i, "cas") == "n") {
@@ -261,12 +273,39 @@ inline void nominal(const std::vector<Token> & ts, size_t begin, size_t end, std
     }
 }
 
+// After a confirmed preposition, require a complete two- or three-noun
+// iḍāfa. Each head must have an explicit construct analysis and the final
+// dependent must carry the article. Never apply a partial chain.
+inline bool governed_chain(const std::vector<Token> & ts, size_t i, size_t end, std::vector<Choice> & out) {
+    int indices[3];
+    for (size_t j = i; j < end && j - i < 3; ++j) {
+        const auto & t = ts[j];
+        const auto & b = base(t);
+        const bool last = t.text.find("ال") == 0;
+        if (out[j].index >= 0 || t.pos != "NOUN" || field(b, "pos") != "noun" || field(b, "enc0") != "0" ||
+            field(b, "prc0") != (last ? "Al_det" : "0") || field(b, "stt") != (last ? "d" : "i") ||
+            field(b, "cas") != "n")
+            return false;
+        int n = genitive(t, true);
+        if (n < 0 || field(t.analyses[n], "stt") != (last ? "d" : "c")) return false;
+        indices[j - i] = n;
+        if (last) {
+            for (size_t k = i; k <= j; ++k) out[k] = { indices[k - i], "prepositional-construct" };
+            return true;
+        }
+    }
+    return false;
+}
+
 // UPOS is optional. With no tag, replay of offline CAMeL packs is unchanged.
 inline void tagged(const std::vector<Token> & ts, size_t begin, size_t end, std::vector<Choice> & out,
                    const std::map<S, S> & preps) {
-    static const std::map<S, S> attached = { { "له", "لَهُ" },       { "لها", "لَهَا" },     { "لهم", "لَهُم" },
-                                             { "عليه", "عَلَيْهِ" },   { "عليها", "عَلَيْهَا" }, { "إليه", "إِلَيْهِ" },
-                                             { "إليها", "إِلَيْهَا" }, { "فيه", "فِيهِ" },     { "فيها", "فِيهَا" } };
+    static const std::map<S, S> attached = {
+        { "بها", "بِهَا" },     { "به", "بِهِ" },       { "بهم", "بِهِم" },     { "عليكم", "عَلَيْكُم" }, { "عليهم", "عَلَيْهِم" },
+        { "إليهم", "إِلَيْهِم" }, { "إليكم", "إِلَيْكُم" }, { "لكم", "لَكُم" },     { "بكم", "بِكُم" },     { "منكم", "مِنْكُم" },
+        { "منهم", "مِنْهُم" },   { "له", "لَهُ" },       { "لها", "لَهَا" },     { "لهم", "لَهُم" },     { "عليه", "عَلَيْهِ" },
+        { "عليها", "عَلَيْهَا" }, { "إليه", "إِلَيْهِ" },   { "إليها", "إِلَيْهَا" }, { "فيه", "فِيهِ" },     { "فيها", "فِيهَا" }
+    };
     static const std::map<S, S> relatives = {
         { "الذي", "الَّذِي" }, { "التي", "الَّتِي" }, { "والذي", "وَالَّذِي" }, { "والتي", "وَالَّتِي" }
     };
@@ -278,6 +317,22 @@ inline void tagged(const std::vector<Token> & ts, size_t begin, size_t end, std:
         auto put = [&](int n, const char * why) {
             if (n >= 0 && n != t.selected) out[i] = { n, why };
         };
+        if (w == "لو" && one(t.pos, { "CCONJ", "SCONJ" }) && i + 1 < end && one(ts[i + 1].pos, { "VERB", "AUX" }))
+            put(exact(t, "لَوْ", "conj_sub"), "conditional-particle");
+        // يا أهلَ البلدِ. Some taggers leave the particle unclassified.
+        // Require the complete construction and preserve the complement lemma.
+        if (w == "يا" && one(t.pos, { "PART", "X" }) && i + 2 < end && ts[i + 1].pos == "NOUN" &&
+            ts[i + 1].text == "أهل" && ts[i + 2].text.find("ال") == 0 &&
+            one(field(base(ts[i + 2]), "pos"), { "noun", "noun_prop" }) && out[i + 1].index < 0 &&
+            out[i + 2].index < 0) {
+            const int voc = exact(t, "يَا", "part_voc"), head = exact(ts[i + 1], "أَهْلَ", "noun"),
+                      tail = genitive(ts[i + 2], true);
+            if (voc >= 0 && head >= 0 && tail >= 0) {
+                put(voc, "vocative");
+                if (head != ts[i + 1].selected) out[i + 1] = { head, "vocative-construct" };
+                if (tail != ts[i + 2].selected) out[i + 2] = { tail, "vocative-complement" };
+            }
+        }
         if (one(t.pos, { "PRON", "ADP" }) && attached.count(w))
             put(exact(t, attached.at(w), "prep"), "attached-preposition");
         if (one(t.pos, { "PRON", "DET", "CCONJ" }) && relatives.count(w) && i + 1 < end &&
@@ -299,6 +354,7 @@ inline void tagged(const std::vector<Token> & ts, size_t begin, size_t end, std:
             field(base(p), "diac") != it->second || out[i - 1].index >= 0)
             continue;
         const bool definite = w.find("ال") == 0;
+        if (!definite && governed_chain(ts, i, end, out)) continue;
         if (!definite && i + 1 < end && !one(ts[i + 1].pos, { "VERB", "AUX" })) continue;
         if (!ends(field(base(t), "diac"), definite ? "ُ" : "ٌ")) continue;
         put(genitive(t, definite), "prepositional-case");
@@ -521,13 +577,17 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
         if (w == "وبين" && !one(prev, { "بينه", "بيني", "بينها", "بينهم", "بيننا" }) &&
             !(i >= begin + 2 && word(i - 2) == "بين"))
             continue;
-        if (w == "قبل" && !one(word(j), { "بلوغ", "الانتهاء", "الفراغ", "الوصول", "دخول", "طلوع", "غروب", "الفجر" }))
+        const bool temporal = one(w, { "قبل", "بعد" }) && ts[i].pos == "ADP";
+        const bool clause =
+            temporal && word(j) == "أن" && ts[j].pos == "SCONJ" && j + 1 < end && one(ts[j + 1].pos, { "VERB", "AUX" });
+        if (w == "قبل" && !clause && !(temporal && ts[j].pos == "NOUN" && word(j).find("ال") == 0) &&
+            !one(word(j), { "بلوغ", "الانتهاء", "الفراغ", "الوصول", "دخول", "طلوع", "غروب", "الفجر" }))
             continue;
         const int adverb = find(ts[i], [&](const Analysis & a) {
             return field(a, "pos") == "noun" && field(a, "cas") == "a" && field(a, "diac") == it->second;
         });
         if (adverb < 0) continue;
-        if (prop(j, "pos") == "pron_dem") {
+        if (clause || prop(j, "pos") == "pron_dem") {
             put(i, adverb, "adverbial");
             continue;
         }
