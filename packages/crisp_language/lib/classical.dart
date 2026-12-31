@@ -83,8 +83,9 @@ class AnalysisToken {
   List<String> get suggestions {
     final r = preferred;
     if (r == null) return const [];
-    if (r.source == 'spelling')
+    if (r.source == 'spelling') {
       return readings.map((x) => x.form).toSet().toList();
+    }
     if (issue != 'agreement') return const [];
     return {
       for (final alt in inflectLatin(r.lemma))
@@ -193,8 +194,9 @@ LanguageAnalysis analyzePrediction(
 }) {
   final parsed = decodeCrispNlp(text, json);
   final raw = (jsonDecode(json)['tokens'] as List).cast<Map<String, dynamic>>();
-  if (language == 'la')
+  if (language == 'la') {
     return analyzeLatin(text, predictions: raw, model: model);
+  }
   return LanguageAnalysis._(text, language, [
     for (final (i, token) in parsed.tokens.indexed)
       AnalysisToken._(

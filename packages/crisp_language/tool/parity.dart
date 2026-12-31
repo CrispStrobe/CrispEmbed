@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:crisp_language/classical.dart';
 
-/// Supply a complete CrispNLP document with -Dprediction=<JSON>.
+/// Supply a complete CrispNLP document with -Dprediction=JSON.
 void main() {
   const doc = String.fromEnvironment('prediction');
   final text = doc.isEmpty

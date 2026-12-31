@@ -160,8 +160,9 @@ List<WordForm> wordForms(String word) {
         for (final ending in _lexicon.endings(stem.bank)) {
           if (ending.key != rest) continue;
           if (tail == 'cum' &&
-              (stem.pos != 'pron' || !ending.features.contains('Case=Abl')))
+              (stem.pos != 'pron' || !ending.features.contains('Case=Abl'))) {
             continue;
+          }
           if (tail == 'met' && stem.pos != 'pron') continue;
           final value = _form(stem, ending, tail);
           final score =

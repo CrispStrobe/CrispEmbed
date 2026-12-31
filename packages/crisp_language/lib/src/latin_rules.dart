@@ -25,8 +25,10 @@ Iterable<MarkEdit> _marks(AnalysisToken token, bool predict) sync* {
     final index = _vowels.indexOf(word[i]);
     if (index < 0 ||
         (i + 1 < word.length &&
-            RegExp(r'\p{M}', unicode: true).matchAsPrefix(word, i + 1) != null))
+            RegExp(r'\p{M}', unicode: true).matchAsPrefix(word, i + 1) !=
+                null)) {
       continue;
+    }
     if (forms.every(
       (r) => r.form[i].toLowerCase() == _long[index].toLowerCase(),
     )) {
@@ -51,10 +53,12 @@ String? governedLatinCase(String preceding) {
     'per',
     'post',
     'propter',
-  }.contains(key))
+  }.contains(key)) {
     return 'Acc';
-  if (const {'ab', 'a', 'cum', 'de', 'ex', 'e', 'pro', 'sine'}.contains(key))
+  }
+  if (const {'ab', 'a', 'cum', 'de', 'ex', 'e', 'pro', 'sine'}.contains(key)) {
     return 'Abl';
+  }
   return null;
 }
 
@@ -62,8 +66,9 @@ const _specific = {'Fem', 'Masc', 'Neut'};
 
 /// Consider complete noun bundles only. Common gender is never neuter.
 String? agreementGender(Reading modifier, Iterable<Reading> nouns) {
-  if (modifier.pos != 'adj' && modifier.feature('VerbForm') != 'Part')
+  if (modifier.pos != 'adj' && modifier.feature('VerbForm') != 'Part') {
     return null;
+  }
   final c = modifier.feature('Case'), n = modifier.feature('Number');
   if (c == null || n == null) return null;
   final permitted = {
@@ -71,10 +76,12 @@ String? agreementGender(Reading modifier, Iterable<Reading> nouns) {
       if (r.pos == 'noun' && r.feature('Number') == n && r.feature('Case') == c)
         r.feature('Gender'),
   };
-  if (permitted.length != 1 || !_specific.contains(permitted.single))
+  if (permitted.length != 1 || !_specific.contains(permitted.single)) {
     return null;
-  if (modifier.feature('Gender') == 'Com' && permitted.single == 'Neut')
+  }
+  if (modifier.feature('Gender') == 'Com' && permitted.single == 'Neut') {
     return null;
+  }
   return permitted.single;
 }
 
@@ -82,8 +89,9 @@ List<Reading> _lookup(String word) {
   final forms = wordForms(word);
   if (forms.isNotEmpty) return forms.map(Reading.fromWord).toList();
   final key = _plain(word);
-  if (key.length < 5 || key.length > 40 || !RegExp('^[a-z]+\$').hasMatch(key))
+  if (key.length < 5 || key.length > 40 || !RegExp('^[a-z]+\$').hasMatch(key)) {
     return [];
+  }
   final restored = <Reading>[];
   for (final m in RegExp(
     'ae|oe|e|ti(?=[aeou])|ci(?=[aeou])|y',
@@ -126,8 +134,9 @@ LanguageAnalysis _latin(
   var last = 0;
   for (final (i, p) in raw.indexed) {
     final a = p['start'], b = p['end'], w = p['text'];
-    if (a is! int || b is! int || w is! String || a < last || a >= b)
+    if (a is! int || b is! int || w is! String || a < last || a >= b) {
       throw const FormatException('Invalid token span');
+    }
     align[(a, b, w)] = i;
     last = b;
   }
@@ -142,7 +151,7 @@ LanguageAnalysis _latin(
     if (aligned != null) modelToLocal[aligned] = tokens.length;
     final edition = supplied[match.start];
     final candidates = <String, Reading>{
-      if (edition != null) edition.id: edition,
+      if (edition case final given?) given.id: given,
       for (final r in cache.putIfAbsent(surface, () => _lookup(surface)))
         r.id: r,
     }.values.toList();
@@ -221,8 +230,9 @@ LanguageAnalysis _latin(
         if (predictions != null &&
             (p?['dep'] != 'amod' ||
                 head != j ||
-                noun.prediction?['pos'] != 'NOUN'))
+                noun.prediction?['pos'] != 'NOUN')) {
           continue;
+        }
         if (predictions == null && noun.preferred?.pos != 'noun') continue;
         if (noun.preferred?.source == 'spelling') continue;
         final selected = choices[noun.start];
@@ -246,8 +256,9 @@ LanguageAnalysis _latin(
                     other.lemma == r.lemma &&
                     agreementGender(other, candidates) == g &&
                     {null, 'Com', g}.contains(other.feature('Gender')),
-              ))
+              )) {
             continue;
+          }
           issue = 'agreement';
         }
         gender = 'Gender=$g';
@@ -287,8 +298,9 @@ List<String> latinSyllables(String text) {
     if (i == 0 &&
         plain.startsWith('i') &&
         plain.length > 1 &&
-        'aeou'.contains(plain[1]))
+        'aeou'.contains(plain[1])) {
       continue;
+    }
     final two =
         i + 1 < plain.length &&
         const {'ae', 'au', 'oe'}.contains(plain.substring(i, i + 2));
@@ -320,15 +332,17 @@ String latinWeight(String syllable) {
   if (syllable.isEmpty) return 'unknown';
   final s = syllable.toLowerCase();
   if (RegExp('[āēīōūȳ]|ae|au|oe').hasMatch(s) ||
-      !_vowels.contains(s[s.length - 1]))
+      !_vowels.contains(s[s.length - 1])) {
     return 'heavy';
+  }
   return 'unknown';
 }
 
 int? _accent(List<String> syllables) {
   if (syllables.isEmpty) return null;
   if (syllables.length <= 2) return 0;
-  if (latinWeight(syllables[syllables.length - 2]) == 'heavy')
+  if (latinWeight(syllables[syllables.length - 2]) == 'heavy') {
     return syllables.length - 2;
+  }
   return null;
 }

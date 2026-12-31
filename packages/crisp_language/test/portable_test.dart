@@ -70,12 +70,12 @@ void main() {
             'pos': 'NOUN',
             'head': 0,
             'dep': 'root',
-            'segments': [],
+            'segments': <String>[],
             'lemma': w,
             'custom': true,
           },
         ],
-        'entities': [],
+        'entities': <Object?>[],
       });
       final t = analyzePrediction(
         entry.key,
