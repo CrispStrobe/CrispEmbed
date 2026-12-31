@@ -4203,6 +4203,9 @@ const int crispOcrEngineLector = 27;
 /// Waraqa v1 Arabic printed-line CTC (CRISPEMBED_WARAQA_OCR=1, DBNet + line GGUF).
 const int crispOcrEngineWaraqa = 28;
 
+/// HeOCR Hebrew line reader (CRISPEMBED_HEOCR_OCR=1, DBNet + line GGUF).
+const int crispOcrEngineHeocr = 29;
+
 /// Stage selection for the native explicit builder (cleanup disabled).
 class CrispOcrStageSpec {
   final int engine, sourceType, maxTokens, minChars;

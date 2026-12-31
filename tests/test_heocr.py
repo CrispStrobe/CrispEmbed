@@ -1,0 +1,128 @@
+"""Offline wiring checks for the HeOCR Hebrew line OCR engine."""
+from pathlib import Path
+import json
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def text(path):
+    return (ROOT / path).read_text()
+
+
+class HeocrWiring(unittest.TestCase):
+    def test_stage_selector(self):
+        for path, snippet in {
+            "src/crispembed.h": "#define CRISPEMBED_OCR_ENGINE_HEOCR 29",
+            "crispembed-sys/src/lib.rs": "CRISPEMBED_OCR_ENGINE_HEOCR: c_int = 29;",
+            "crispembed/src/lib.rs": "OCR_ENGINE_HEOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_HEOCR;",
+            "python/crispembed/_binding.py": "OCR_ENGINE_HEOCR = 29",
+            "python/crispembed/__init__.py": '"OCR_ENGINE_HEOCR"',
+            "flutter/crispembed/lib/src/crispembed.dart": "crispOcrEngineHeocr = 29;",
+            "examples/cli/main.cpp": 'if (n == "heocr") return 29;',
+            "examples/server/server.cpp": 'if (n == "heocr") return 29;',
+            "src/ocr_orchestrator.h": "heocr,             // 29, DBNet + HeOCR Hebrew line reader",
+        }.items():
+            self.assertIn(snippet, text(path), path)
+        self.assertIn("#define CRISPEMBED_OCR_ENGINE_COUNT 30", text("src/crispembed.h"))
+        self.assertIn("pub const CRISPEMBED_OCR_ENGINE_COUNT: c_int = 30;", text("crispembed-sys/src/lib.rs"))
+
+    def test_registry_and_gate(self):
+        mgr = text("examples/cli/model_mgr.cpp")
+        aliases = {
+            "heocr-handwriting-v1.4": "heocr-handwriting-v1.4-f16.gguf",
+            "heocr-handwriting-v1.4-f16": "heocr-handwriting-v1.4-f16.gguf",
+            "heocr-handwriting-v1.4-q8_0": "heocr-handwriting-v1.4-q8_0.gguf",
+        }
+        for alias, filename in aliases.items():
+            self.assertIn(f'{{ "{alias}", "{filename}"', mgr)
+        self.assertIn("HeOCR Hebrew handwriting line reader", mgr)
+        self.assertIn("CRISPEMBED_HEOCR_OCR", text("src/ocr_orchestrator.cpp") + text("examples/cli/main.cpp"))
+        cli = text("examples/cli/main.cpp")
+        self.assertIn('error: heocr needs CRISPEMBED_HEOCR_OCR=1', cli)
+        self.assertIn(': (eid == 29) ? "heocr-handwriting-v1.4"', cli)
+        self.assertIn('arch == "heocr"', cli)
+        arch = text("src/crispembed.cpp")
+        self.assertIn('if (arch == "heocr") return OCR_MODEL_HEOCR;', arch)
+        self.assertIn("heocr_ocr_init(path, n_threads)", arch)
+        self.assertIn("return E::heocr;", arch)
+
+    def test_publish_handoff(self):
+        record = json.loads(text("tests/results/heocr/20261231/publish-handoff.json"))
+        self.assertEqual(record["upstream"], "HeOCR/heocr-reader-handwriting")
+        self.assertEqual(record["upstream_license"], "apache-2.0")
+        self.assertEqual(record["upstream_file_sha256"],
+                         "8cc46e527735330b49ecd077235fa64080e9d6f4cd039c26c8a466969f3e9d9f")
+        self.assertEqual(record["destination"], "cstr/heocr-handwriting-v1.4-GGUF")
+        self.assertFalse(record["published"])
+        mgr = text("examples/cli/model_mgr.cpp")
+        for row in record["files"].values():
+            self.assertIn(f'"{row["filename"]}"', mgr)
+            self.assertRegex(row["sha256"], r"^[0-9a-f]{64}$")
+
+    def test_converter_contract(self):
+        converter = text("models/convert-heocr-to-gguf.py")
+        for key in ("heocr.alphabet", "heocr.line_height", "heocr.max_width", "heocr.priors",
+                    "heocr.width_scales_permille", "position_embedding", "class 0 = blank"):
+            self.assertIn(key, converter)
+        self.assertIn("--parity-image", converter)
+        self.assertIn('name not in ("position_embedding", "head.weight")', converter)
+
+    def test_runtime_contract(self):
+        runtime = text("src/heocr_ocr.cpp")
+        for key in ("CRISPEMBED_HEOCR_BENCH", "heocr_ocr_logical_from_visual", "pillow_precompute",
+                    "torch_expf", "dyn_quant" if False else "beam_decode"):
+            self.assertIn(key, runtime)
+        header = text("src/heocr_ocr.h")
+        for fn in ("heocr_ocr_init", "heocr_ocr_free", "heocr_ocr_recognize",
+                   "heocr_ocr_recognize_gray", "heocr_ocr_last_confidence",
+                   "heocr_ocr_logical_from_visual", "heocr_ocr_logical_left_to_right",
+                   "heocr_ocr_diff"):
+            self.assertIn(fn, header)
+        self.assertIsNone(re.search(r"heocr[_-]?debug", runtime, re.I))
+
+    def test_diff_harness(self):
+        runtime = text("src/heocr_ocr.cpp")
+        self.assertIn('#include "crispembed_diff.h"', runtime)
+        self.assertIn("heocr_ocr_diff(", runtime)
+        self.assertIn('"heocr.stem"', runtime)
+        self.assertIn('ln + "ffn_gelu"', runtime)
+        self.assertIn("kDegenerateRowNorm", runtime)
+        header = text("src/heocr_ocr.h")
+        self.assertIn("int heocr_ocr_diff(heocr_ocr_context * ctx, const char * ref_path);", header)
+        cmake = text("CMakeLists.txt")
+        self.assertIn("add_executable(test-heocr-diff tests/test_heocr_diff.cpp)", cmake)
+        self.assertIn("add_executable(test-heocr tests/test_heocr.cpp)", cmake)
+        dumper = text("tools/dump_heocr_reference.py")
+        for key in ("onnxruntime", "heocr.decoded", "heocr.visual", "ffn_gelu", "final_norm",
+                    "--float-matmul", "float_matmul_model"):
+            self.assertIn(key, dumper)
+        doc = text("docs/heocr-ocr.md")
+        for key in ("crispembed-diff", "crispembed-quantize", "quant-sweep.json", "argmax"):
+            self.assertIn(key, doc)
+        for name in ("quant-sweep.json", "stage-parity-f32.txt", "stage-parity-f16.txt",
+                     "publish-handoff.json"):
+            self.assertTrue((ROOT / "tests/results/heocr/20261231" / name).exists(), name)
+
+    def test_synthetic_contract(self):
+        harness = text("tests/test_paddle_sequence.cpp")
+        self.assertIn("void heocr_fixture(const char * path)", harness)
+        self.assertIn("void exercise_heocr()", harness)
+        self.assertIn("exercise_heocr();", harness)
+        self.assertIn("heocr_ocr_logical_from_visual(", harness)
+
+    def test_fixture_provenance(self):
+        fixture = json.loads(text("tests/data/heocr/fixture.json"))
+        self.assertEqual(fixture["dataset"], "HeOCR/hebrew-handwriting-lines-v1")
+        self.assertEqual(fixture["licence"], "CC0-1.0")
+        self.assertTrue((ROOT / "tests/data/heocr" / fixture["file"]).exists())
+
+    def test_env_docs(self):
+        env = text("docs/environment-variables.md")
+        for name in ("CRISPEMBED_HEOCR_OCR", "CRISPEMBED_HEOCR_BENCH"):
+            self.assertIn(name, env)
+
+
+if __name__ == "__main__":
+    unittest.main()

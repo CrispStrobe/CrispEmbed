@@ -5,6 +5,7 @@
 #include "core/paddle_sequence.h"
 #include "qwen2vl_ocr.h"
 #include "waraqa_ocr.h"
+#include "heocr_ocr.h"
 #include "gguf.h"
 
 #include <algorithm>
@@ -239,6 +240,7 @@ void waraqa_fixture(const char * path) {
     tensor2("head.weight", H, 3);
     auto * head_bias = tensor1("head.bias", 3);
     static_cast<float *>(head_bias->data)[1] = 2.f;
+    static_cast<float *>(head_bias->data)[2] = -20.f; // keep the beam from inserting spaces
     const bool ok = gguf_write_to_file(f, path, false);
     gguf_free(f);
     ggml_free(g);
@@ -276,6 +278,166 @@ void exercise_waraqa() {
             "Waraqa visual-to-logical Arabic order");
     require(std::string(waraqa_ocr_logical_from_visual("abc123")) == "abc123", "Waraqa LTR unchanged");
     waraqa_ocr_free(ctx);
+}
+
+
+// Synthetic HeOCR GGUF: tiny channel widths, same stem/blocks/encoder/head
+// graph.  Zero weights leave the head bias as the only signal (class 1 "א"
+// wins at every timestep; CTC/beam collapse repeats to one character).  The
+// metadata carries a minimal valid decoder-priors text.
+void heocr_fixture(const char * path) {
+    constexpr int H = 64, FFN = 8, PL = 2048;
+    ggml_context * g = ggml_init({ 32u << 20, nullptr, false });
+    gguf_context * f = gguf_init_empty();
+    gguf_set_val_str(f, "general.architecture", "heocr");
+    gguf_set_val_str(f, "general.name", "HeOCR synthetic graph check");
+    gguf_set_val_u32(f, "heocr.format_version", 1);
+    gguf_set_val_str(f, "heocr.version", "synthetic");
+    gguf_set_val_u32(f, "heocr.line_height", 64);
+    gguf_set_val_u32(f, "heocr.max_width", 2048);
+    gguf_set_val_u32(f, "heocr.min_width", 4);
+    gguf_set_val_u32(f, "heocr.width_stride", 4);
+    gguf_set_val_u32(f, "heocr.height_stride", 16);
+    gguf_set_val_u32(f, "heocr.num_classes", 3);
+    const char * alphabet[] = { "\xd7\x90", " " }; // א, space
+    gguf_set_arr_str(f, "heocr.alphabet", alphabet, 2);
+    gguf_set_val_u32(f, "heocr.hidden_size", H);
+    gguf_set_val_u32(f, "heocr.proj_in", 4 * 4);
+    gguf_set_val_u32(f, "heocr.ffn_size", FFN);
+    gguf_set_val_u32(f, "heocr.num_layers", 1);
+    gguf_set_val_u32(f, "heocr.num_heads", 1);
+    gguf_set_val_u32(f, "heocr.head_dim", 64);
+    const uint32_t channels[] = { 2, 3, 3, 4, 4 };
+    gguf_set_arr_data(f, "heocr.cnn_channels", GGUF_TYPE_UINT32, channels, 5);
+    const uint32_t permille[] = { 1000, 900, 1100 };
+    gguf_set_arr_data(f, "heocr.width_scales_permille", GGUF_TYPE_UINT32, permille, 3);
+    gguf_set_val_u32(f, "heocr.beam_width", 12);
+    gguf_set_val_u32(f, "heocr.top_k", 8);
+    // Zero LM/word weights: the zero-weight fixture's only signal is the head
+    // bias, so the beam must collapse to the single most likely character.
+    gguf_set_val_u32(f, "heocr.lm_weight_x1000", 0);
+    gguf_set_val_u32(f, "heocr.length_bonus_x10", 0);
+    gguf_set_val_u32(f, "heocr.word_weight_x100", 0);
+    gguf_set_val_u32(f, "heocr.lm_order", 6);
+    gguf_set_val_str(f, "heocr.activation_quant", "none");
+    const char * priors = "heocr-handwriting-decoder-priors 1\n"
+                          "char 6 0.4 1\n"
+                          "c0 0\n"
+                          "c1 1\n"
+                          "\xd7\x90\t1\n"
+                          "c2 0\n"
+                          "c3 0\n"
+                          "c4 0\n"
+                          "c5 0\n"
+                          "c6 0\n"
+                          "word 1 -14 -2.5\n"
+                          "w 0\n";
+    gguf_set_val_str(f, "heocr.priors", priors);
+    gguf_set_val_str(f, "heocr.priors_source_sha256", "synthetic");
+    auto tensor4 = [&](const char * name, int ne0, int ne1, int ne2, int ne3) {
+        auto * t = ggml_new_tensor_4d(g, GGML_TYPE_F32, ne0, ne1, ne2, ne3);
+        ggml_set_name(t, name);
+        std::fill_n(static_cast<float *>(t->data), (size_t)ne0 * ne1 * ne2 * ne3, 0.f);
+        gguf_add_tensor(f, t);
+        return t;
+    };
+    auto tensor2 = [&](const char * name, int ne0, int ne1) { return tensor4(name, ne0, ne1, 1, 1); };
+    auto tensor1 = [&](const char * name, int ne0) { return tensor4(name, ne0, 1, 1, 1); };
+    auto conv = [&](const std::string & base, int in, int out, int k = 3) {
+        tensor4((base + ".weight").c_str(), k, k, in, out);
+        tensor1((base + ".bias").c_str(), out);
+    };
+    const int c[6] = { 1, 2, 2, 3, 3, 4 };
+    conv("stem.0", c[0], c[1]);
+    conv("blk.0.conv1", c[1], c[2]);
+    conv("blk.0.conv2", c[2], c[2]);
+    conv("blk.1.conv1", c[2], c[3]);
+    conv("blk.1.skip", c[2], c[3], 1);
+    conv("blk.1.conv2", c[3], c[3]);
+    conv("blk.2.conv1", c[3], c[4]);
+    conv("blk.2.conv2", c[4], c[4]);
+    conv("blk.3.conv1", c[4], c[5]);
+    conv("blk.3.skip", c[4], c[5], 1);
+    conv("blk.3.conv2", c[5], c[5]);
+    conv("blk.4.conv1", c[5], c[5]);
+    conv("blk.4.conv2", c[5], c[5]);
+    tensor2("proj.weight", 4 * c[5], H);
+    tensor1("proj.bias", H);
+    tensor2("position_embedding", H, PL);
+    auto norm = [&](const char * name) {
+        auto * w = tensor1((std::string(name) + ".weight").c_str(), H);
+        std::fill_n(static_cast<float *>(w->data), H, 1.f);
+        tensor1((std::string(name) + ".bias").c_str(), H);
+    };
+    norm("enc.blk.0.norm1");
+    tensor2("enc.blk.0.attn.qkv.weight", H, 3 * H);
+    tensor1("enc.blk.0.attn.qkv.bias", 3 * H);
+    tensor2("enc.blk.0.attn.out.weight", H, H);
+    tensor1("enc.blk.0.attn.out.bias", H);
+    norm("enc.blk.0.norm2");
+    tensor2("enc.blk.0.ffn.up.weight", H, FFN);
+    tensor1("enc.blk.0.ffn.up.bias", FFN);
+    tensor2("enc.blk.0.ffn.down.weight", FFN, H);
+    tensor1("enc.blk.0.ffn.down.bias", H);
+    norm("enc.norm");
+    tensor2("head.weight", H, 3);
+    auto * head_bias = tensor1("head.bias", 3);
+    static_cast<float *>(head_bias->data)[1] = 2.f;
+    static_cast<float *>(head_bias->data)[2] = -20.f; // keep the beam from inserting spaces
+    const bool ok = gguf_write_to_file(f, path, false);
+    gguf_free(f);
+    ggml_free(g);
+    require(ok, "writing synthetic HeOCR GGUF");
+}
+
+void exercise_heocr() {
+    fixture_file file;
+    heocr_fixture(file.path.c_str());
+    heocr_ocr_context * ctx = heocr_ocr_init(file.path.c_str(), 1);
+    require(ctx, "loading synthetic HeOCR GGUF");
+    require(heocr_ocr_line_height(ctx) == 64 && heocr_ocr_max_width(ctx) == 2048 && heocr_ocr_num_classes(ctx) == 3,
+            "HeOCR metadata");
+    // Two source widths exercise the width-keyed graph rebuild and the three
+    // width scales (line_width rounds the scaled width up to a multiple of 4).
+    for (int w : { 16, 24 }) {
+        std::vector<uint8_t> gray((size_t)w * 64, 200);
+        int n = 0;
+        const char * text = heocr_ocr_recognize_gray(ctx, gray.data(), w, 64, &n);
+        require(text && std::string(text) == "\xd7\x90", "HeOCR beam-decoded single-character output");
+        require(n == 2, "HeOCR UTF-8 byte length");
+        require(heocr_ocr_last_confidence(ctx) > 0.5f, "HeOCR greedy confidence");
+        require(std::string(heocr_ocr_last_visual(ctx)) == "\xd7\x90", "HeOCR visual text");
+        int steps = 0, classes = 0;
+        const float * logits = heocr_ocr_last_logits(ctx, &steps, &classes);
+        require(logits && steps == w / 4 && classes == 3, "HeOCR logits shape (scale 1.0 canvas)");
+        require(logits[classes * (steps - 1) + 1] > logits[classes * (steps - 1) + 2], "HeOCR head bias signal");
+    }
+    // RGB input path (uniform grey keeps the same result).
+    std::vector<uint8_t> rgb(32 * 64 * 3, 200);
+    int n = 0;
+    const char * text = heocr_ocr_recognize(ctx, rgb.data(), 32, 64, 3, &n);
+    require(text && std::string(text) == "\xd7\x90", "HeOCR RGB recognize");
+    // Upstream bidi vectors (heocr.ocr.bidi logical_with_order / logical_left_to_right).
+    require(std::string(heocr_ocr_logical_from_visual("\xd7\x9d\xd7\x95\xd7\x9c\xd7\xa9")) ==
+                "\xd7\xa9\xd7\x9c\xd7\x95\xd7\x9d",
+            "HeOCR logical_with_order plain Hebrew");
+    require(std::string(heocr_ocr_logical_from_visual("\xd7\x9d\xd7\x95\xd7\x9c\xd7\xa9 123")) ==
+                "123 \xd7\xa9\xd7\x9c\xd7\x95\xd7\x9d",
+            "HeOCR logical_with_order digits stay left");
+    require(std::string(heocr_ocr_logical_from_visual("\xd7\x9d\xd7\x95\xd7\x9c\xd7\xa9 8:00")) ==
+                "8:00 \xd7\xa9\xd7\x9c\xd7\x95\xd7\x9d",
+            "HeOCR logical_with_order clock numeral");
+    require(std::string(heocr_ocr_logical_from_visual("\xd7\x90\xd7\x91\xd7\x92 (\xd7\x93\xd7\x94\xd7\x95)")) ==
+                "(\xd7\x95\xd7\x94\xd7\x93) \xd7\x92\xd7\x91\xd7\x90",
+            "HeOCR logical_with_order mirrored brackets");
+    require(std::string(heocr_ocr_logical_left_to_right("\xd7\x9d\xd7\x95\xd7\x9c\xd7\xa9 abc")) ==
+                "\xd7\xa9\xd7\x9c\xd7\x95\xd7\x9d abc",
+            "HeOCR logical_left_to_right Hebrew then Latin");
+    require(std::string(heocr_ocr_logical_left_to_right("2026 \xd7\x94\xd7\xa0\xd7\xa9\xd7\x9e")) ==
+                "2026 \xd7\x9e\xd7\xa9\xd7\xa0\xd7\x94",
+            "HeOCR logical_left_to_right leading digits");
+    require(std::string(heocr_ocr_logical_from_visual("abc")) == "abc", "HeOCR Latin unchanged");
+    heocr_ocr_free(ctx);
 }
 
 void verify_placement(crispembed_paddle_batch * batch, uint64_t groups, uint64_t steps) {
@@ -862,6 +1024,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         exercise(false);
         exercise(true);
         exercise_waraqa();
+        exercise_heocr();
         exercise_capacity();
         exercise_priority();
         exercise_admission();

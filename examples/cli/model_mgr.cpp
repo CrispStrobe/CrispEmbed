@@ -1711,6 +1711,25 @@ static const ModelEntry k_registry[] = {
       "waraqa-v1-q8_0.gguf",
       "Waraqa v1 Q8_0 Arabic printed-line CTC recognizer (--ocr-engine waraqa)", "13.2 MB", "apache-2.0",
       "https://huggingface.co/cstr/waraqa-v1-GGUF" },
+    // HeOCR Hebrew line reader (HeOCR/heocr-reader-handwriting v1.4, 31.17M,
+    // Apache-2.0, HTR-VT + CTC): converted by models/convert-heocr-to-gguf.py
+    // and quantized with crispembed-quantize.  Not published to the Hub yet
+    // (no HF credentials in this lane), so these entries name the local
+    // artifacts for --ocr-rec resolution without promising a download (same
+    // pattern as easyocr-english-g2); provenance, hashes and the upload
+    // handoff are in tests/results/heocr/20261231/publish-handoff.json.
+    // `heocr-handwriting-v1.4` is the engine's default recognizer alias and
+    // resolves to F16; Q8_0 is the conservative quant (2/2274 argmax
+    // mismatches, the differing stress line reads as the published int8 ONNX).
+    { "heocr-handwriting-v1.4", "heocr-handwriting-v1.4-f16.gguf", "",
+      "HeOCR Hebrew handwriting line reader v1.4 F16 (default, --ocr-engine heocr; local conversion)", "63 MB",
+      "apache-2.0", "https://huggingface.co/HeOCR/heocr-reader-handwriting" },
+    { "heocr-handwriting-v1.4-f16", "heocr-handwriting-v1.4-f16.gguf", "",
+      "HeOCR Hebrew handwriting line reader v1.4 F16 (--ocr-engine heocr; local conversion)", "63 MB", "apache-2.0",
+      "https://huggingface.co/HeOCR/heocr-reader-handwriting" },
+    { "heocr-handwriting-v1.4-q8_0", "heocr-handwriting-v1.4-q8_0.gguf", "",
+      "HeOCR Hebrew handwriting line reader v1.4 Q8_0 (--ocr-engine heocr; local conversion)", "41 MB", "apache-2.0",
+      "https://huggingface.co/HeOCR/heocr-reader-handwriting" },
     // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
     // @cd237a44 via models/convert-pplcnet-orientation-to-gguf.py, checked
     // against Paddle's predictor by tools/ci-heavy/pplcnet_orientation.sh.

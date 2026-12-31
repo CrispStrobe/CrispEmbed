@@ -3234,6 +3234,8 @@ pub const OCR_ENGINE_OXR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_OXR;
 pub const OCR_ENGINE_LECTOR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_LECTOR;
 /// Waraqa v1 Arabic line OCR (`CRISPEMBED_WARAQA_OCR=1`).
 pub const OCR_ENGINE_WARAQA: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_WARAQA;
+/// HeOCR Hebrew line OCR (`CRISPEMBED_HEOCR_OCR=1`).
+pub const OCR_ENGINE_HEOCR: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_HEOCR;
 /// One past the highest stage selector this binding knows.
 pub const OCR_ENGINE_COUNT: i32 = crispembed_sys::CRISPEMBED_OCR_ENGINE_COUNT;
 

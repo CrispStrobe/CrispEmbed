@@ -1682,6 +1682,7 @@ int main(int argc, char ** argv) {
             if (n == "oxr" || n == "oxr-1.0") return 26;
             if (n == "lector") return 27;
             if (n == "waraqa") return 28;
+            if (n == "heocr") return 29;
             if (n == "minicpm-ocr" || n == "minicpm_ocr") return 23;
             if (n == "teleocr") return 24;
             return 0; // dbnet_trocr
@@ -1701,6 +1702,10 @@ int main(int argc, char ** argv) {
         }
         if (eid == 28 && !core_env::on("CRISPEMBED_WARAQA_OCR")) {
             fprintf(stderr, "error: waraqa needs CRISPEMBED_WARAQA_OCR=1 (DBNet + Waraqa v1 Arabic line CTC)\n");
+            return 1;
+        }
+        if (eid == 29 && !core_env::on("CRISPEMBED_HEOCR_OCR")) {
+            fprintf(stderr, "error: heocr needs CRISPEMBED_HEOCR_OCR=1 (DBNet + HeOCR Hebrew line reader)\n");
             return 1;
         }
         if (eid == 24) {
@@ -1811,6 +1816,7 @@ int main(int argc, char ** argv) {
                                  : (eid == 16) ? "ppocrv6-small-rec"
                                  : (eid == 17) ? "easyocr-english-g2"
                                  : (eid == 28) ? "waraqa-v1"
+                                 : (eid == 29) ? "heocr-handwriting-v1.4"
                                                : "qwen2vl-ocr";
             mb = resolve(ocr_rec_model_path.empty() ? rdflt : ocr_rec_model_path);
             if (!ocr_cls_model_path.empty()) mc = resolve(ocr_cls_model_path);

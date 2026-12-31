@@ -552,6 +552,62 @@ now 40.7). Time falls by about a fifth.
 `CRISPEMBED_WORD_ALIGN_SENTENCES=0` brings the older method back. Texts without
 sentence ends still use it. The original projects' output is not affected.
 
+## HeOCR Hebrew handwriting line OCR — 31 December 2026
+
+- Added `models/convert-heocr-to-gguf.py` for `HeOCR/heocr-reader-handwriting`
+  v1.4 (Apache-2.0, 31.17M params, 55 CTC classes, dynamic-int8 ONNX): dequantizes
+  the int8 matrix weights `(q - zp) * scale`, transposes MatMul weights, keeps
+  `position_embedding` and `head.weight` F32 under `--fp16`, and embeds the
+  decoder priors (six-gram character counts + word unigram prior) as
+  `heocr.priors` metadata together with every decoding hyperparameter.
+  `--parity-image/--crispembed/--heocr-src/--parity-json` compares against ONNX
+  Runtime and the upstream Python decoder.
+- Added `src/heocr_ocr.{h,cpp}`: conv stem + 5 residual blocks (80/160/160/320/320,
+  MaxPool 2x2/2x2/2x1/2x1) + 1280->512 projection + learned positional table +
+  8 transformer layers (512d/8h, exact GELU) + 55 head; Pillow-exact uint8
+  bilinear resize (`precompute_coeffs`, 22-bit coefficients, horizontal then
+  vertical pass), PIL luma for RGB, upstream `line_width` width rule at the
+  three scales (1.0/0.9/1.1), top-k prefix beam search with the six-gram LM and
+  word prior, torch-exact greedy-confidence scale selection (SLEEF expf
+  emulation + cascade mean) and `logical_with_order` / `logical_left_to_right`
+  bidi; C API (`heocr_ocr_*`), `CRISPEMBED_HEOCR_BENCH=1` timings. Verified on
+  the fixture: native confidence `0.959533095` vs upstream float `0.9595330`,
+  prepared canvas bit-identical to Pillow, decoded text equal.
+- Added `tools/dump_heocr_reference.py` (ONNX Runtime intermediates promoted to
+  graph outputs, 86 captures; `--float-matmul` rewrites the dynamic-int8
+  MatMul blocks to float MatMul on the dequantized weights for the port gate),
+  `tests/test_heocr_diff.cpp` (`build/test-heocr-diff`), `tests/test_heocr.cpp`
+  and `tools/render_heocr_lines.py` / `tools/sweep_heocr_quant.py`.
+- Evidence: F32 vs float-MatMul reference all 86 stages cos_min = cos_global
+  = 1.0000000 (stem max_abs 2.98e-6, logits 4.39e-5), decoded text identical,
+  0/223 argmax; F16 all stages PASS (logits cos_min 0.9999974), 0/223. Nine-line
+  stress set: F32 9/9 text, 0/2274 argmax; F16 9/9, 0/2274. Against the
+  unmodified dynamic-int8 ONNX: logits cos_global 0.9999692, 0/223 argmax, 8/9
+  lines identical to the dynamic-int8 pipeline; the remaining per-row cos_min
+  dips (0.986) come from the reference's own uint8 activation rounding, which
+  emulation in ggml made worse rather than better (measured, see
+  docs/heocr-ocr.md). Quant sweep (`crispembed-quantize` from F16, nine lines):
+  Q8_0 41.2 MB 8/9 lines, 2/2274 argmax, cos_global min 0.9999866; Q6_K 7/9,
+  5/2274; Q5_K 8/9, 10/2274; Q4_K 6/9, 14/2274; Q4_0 7/9, 9/2274; IQ4_NL 8/9,
+  8/2274; Q5_0 9/9, 5/2274. All 34 matrix row widths are 256-aligned (no k-quant
+  fallback; only `proj.weight` takes the generic Q8_0 projector guard on 4-bit
+  requests); conv weights stay F16, `position_embedding`/norms/biases F32.
+  `head.weight` F32 changes little; attention qkv/out + ffn.up at Q8_0 over a
+  Q4_K base gives 9/9 and 3/2274 at 37.1 MB (larger than Q6_K). Recommended:
+  F16 reference, Q8_0 conservative quant; no 4-bit/Q6_K publication without a
+  real Hebrew handwriting CER panel.
+- Wiring: engine 29 (`CRISPEMBED_OCR_ENGINE_HEOCR`, default-off
+  `CRISPEMBED_HEOCR_OCR`, unified `-m` by architecture `heocr`), CLI/server/
+  orchestrator/model_mgr aliases (empty URLs until publication), Rust/Python/
+  Dart constants, synthetic contract cases in `tests/test_paddle_sequence.cpp`
+  (`exercise_heocr`), `tests/test_heocr.py`, `docs/heocr-ocr.md`, env docs.
+  Real CC0 fixture `tests/data/heocr/handwriting_line.png` (HeOCR/
+  hebrew-handwriting-lines-v1 row 480, DEV, provenance in fixture.json).
+- Not published: no Hugging Face credentials on this machine; the F16/Q8_0
+  artifacts, hashes, commands and card outline are in
+  `tests/results/heocr/20261231/publish-handoff.json`. Open: hosted CI, WASM,
+  real handwriting CER panel, sibling HeOCR readers graph check.
+
 ## Waraqa Arabic printed-line OCR — 31 December 2026
 
 - Added `models/convert-waraqa-to-gguf.py`: converts `ieasybooks-org/waraqa`

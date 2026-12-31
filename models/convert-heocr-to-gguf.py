@@ -309,7 +309,11 @@ def write_gguf(output, tensors, meta, info, priors_text, priors_sha, fp16):
     for name in sorted(tensors):
         arr = tensors[name]
         dtype = gguf.GGMLQuantizationType.F32
-        if fp16 and arr.ndim >= 2 and arr.size >= 256 and name != "position_embedding":
+        # position_embedding and the CTC head stay F32 under --fp16: the
+        # positional table is added to the hidden state and the head is the
+        # most precision-sensitive matrix (one near-tie logit frame at margin
+        # 7.4e-4 flips its argmax when the head and trunk are F16).
+        if fp16 and arr.ndim >= 2 and arr.size >= 256 and name not in ("position_embedding", "head.weight"):
             arr = arr.astype(np.float16)
             dtype = gguf.GGMLQuantizationType.F16
         writer.add_tensor(name, arr, raw_dtype=dtype)
