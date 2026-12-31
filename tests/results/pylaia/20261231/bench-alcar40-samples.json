@@ -1,0 +1,2012 @@
+{
+  "pylaia-f16": [
+    {
+      "img": "line00.jpg",
+      "gt": "pud Regniacum, in Valle Vi¬",
+      "hyp": "pud Regniacum in Valle vi¬",
+      "cer": 0.07692307692307693,
+      "wer": 0.4,
+      "cer_np": 0.04,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line01.jpg",
+      "gt": "quatre mille livres de tournoiz poiez, si com¬",
+      "hyp": "quatre mille livres de tournoiz poiez, si con¬",
+      "cer": 0.044444444444444446,
+      "wer": 0.125,
+      "cer_np": 0.045454545454545456,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line02.jpg",
+      "gt": "predicta viaria possidebit atque percipiet, et prenotatus annone mo¬",
+      "hyp": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+      "cer": 0.029850746268656716,
+      "wer": 0.2222222222222222,
+      "cer_np": 0.015151515151515152,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line03.jpg",
+      "gt": "communiri. Actum anno Domini Mº CCº quadragesimo octa¬",
+      "hyp": "communiri. Actum anno Domini millesimo ducentsimo quadreagesimo octa¬",
+      "cer": 0.32075471698113206,
+      "wer": 0.5,
+      "cer_np": 0.3269230769230769,
+      "wer_np": 0.5,
+      "rc": 0
+    },
+    {
+      "img": "line04.jpg",
+      "gt": "sentem paginam sicut in ipsius Galcherii auctentico",
+      "hyp": "sentem paginam, sicut in ipsius Galcherii auctentco",
+      "cer": 0.0392156862745098,
+      "wer": 0.2857142857142857,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line05.jpg",
+      "gt": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+      "hyp": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line06.jpg",
+      "gt": "liter terminari concederent ; quod ipsi, rogatu nostro et amore fra¬",
+      "hyp": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+      "cer": 0.05970149253731343,
+      "wer": 0.2727272727272727,
+      "cer_np": 0.03076923076923077,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line07.jpg",
+      "gt": "et deffendent in judicio et extra judicium sumptibus suis",
+      "hyp": "et deffendent in judicio et extra juderi, sumptibus suis",
+      "cer": 0.07017543859649122,
+      "wer": 0.1111111111111111,
+      "cer_np": 0.07017543859649122,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line08.jpg",
+      "gt": "qu’il soient deceuz en ceste vente outre la",
+      "hyp": "qu’il soient deceuz en ceste vente outre la",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line09.jpg",
+      "gt": "lees de nos sciaus. Ce fu fait en l’an de l’incarnation nostre",
+      "hyp": "lees de nos seiaus. Ce fu fait en l’an de l’Incarnation nostre",
+      "cer": 0.016129032258064516,
+      "wer": 0.08333333333333333,
+      "cer_np": 0.01694915254237288,
+      "wer_np": 0.08333333333333333,
+      "rc": 0
+    },
+    {
+      "img": "line10.jpg",
+      "gt": "mater eius, Radulphus et Iohannis",
+      "hyp": "mater eius, Radulphus et Iohannes,",
+      "cer": 0.06060606060606061,
+      "wer": 0.2,
+      "cer_np": 0.03125,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line11.jpg",
+      "gt": "quittance, pardon, seurté, paix et amour dont mention est ci-dessus,",
+      "hyp": "quittance et dun seurté paix et amour dont mention est ci dessus",
+      "cer": 0.1323529411764706,
+      "wer": 0.6,
+      "cer_np": 0.07936507936507936,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line12.jpg",
+      "gt": "d'eulz en leurs dictes possessions et les deffendés de toute force et violence. Car ainssi le",
+      "hyp": "d'eulz en leurs dictes possessions et les deffenrdes de toute foite et volenté. Eat ainssi le",
+      "cer": 0.0967741935483871,
+      "wer": 0.25,
+      "cer_np": 0.0989010989010989,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line13.jpg",
+      "gt": "Nemore, filium Vincentis de Corbolio |",
+      "hyp": "Nemore filium vincentis de Corbolio |",
+      "cer": 0.02631578947368421,
+      "wer": 0.16666666666666666,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line14.jpg",
+      "gt": "aliud sibi placuerit de eadem terra faciat. »",
+      "hyp": "aliud sibi placueri dm terra faciat. De parrochianus",
+      "cer": 0.4888888888888889,
+      "wer": 0.625,
+      "cer_np": 0.5116279069767442,
+      "wer_np": 0.7142857142857143,
+      "rc": 0
+    },
+    {
+      "img": "line15.jpg",
+      "gt": "habebamus sitas apud Pontisaram inter fossata Domini Regis et prata",
+      "hyp": "habebamus sitas apud Pontisaras inter fossata domini Regis et prata",
+      "cer": 0.014925373134328358,
+      "wer": 0.1,
+      "cer_np": 0.014925373134328358,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line16.jpg",
+      "gt": "tres minas terre quas habebant in pluribus peciis, in territorio tam",
+      "hyp": "tres mina trire quas iebat in pluribus peciis in territoris tam",
+      "cer": 0.1323529411764706,
+      "wer": 0.45454545454545453,
+      "cer_np": 0.11940298507462686,
+      "wer_np": 0.36363636363636365,
+      "rc": 0
+    },
+    {
+      "img": "line17.jpg",
+      "gt": "dati apostolici ipsum absolvere debe¬",
+      "hyp": "dati apostolici ipsum absolveri debe¬",
+      "cer": 0.05555555555555555,
+      "wer": 0.4,
+      "cer_np": 0.05555555555555555,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line18.jpg",
+      "gt": "pene subdantur. Testes exinde sunt : ex parte nostra,",
+      "hyp": "pene subdantur. E estes exinde sunt ex parte nostra",
+      "cer": 0.09433962264150944,
+      "wer": 0.4444444444444444,
+      "cer_np": 0.06,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line19.jpg",
+      "gt": "ras inspecturis, Guiar¬",
+      "hyp": "ras inspecturis, Guiar de uxori",
+      "cer": 0.4090909090909091,
+      "wer": 0.6666666666666666,
+      "cer_np": 0.42857142857142855,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line20.jpg",
+      "gt": "ta denarios census, item Hugo Estrepe unum quar¬",
+      "hyp": "ta denarios census item Hugo Estrepee unum quar¬",
+      "cer": 0.06382978723404255,
+      "wer": 0.375,
+      "cer_np": 0.043478260869565216,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line21.jpg",
+      "gt": "et recognurent en droit par devant nous",
+      "hyp": "et recognurent en droit par devant nous",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line22.jpg",
+      "gt": "ssidere usque ad vallorem seu summam quingentarum quinquaginta librarum turonensium",
+      "hyp": "ssidere usque ad vallore seu sumam quingentarum quinquaginta librarum turonensiu",
+      "cer": 0.03614457831325301,
+      "wer": 0.3,
+      "cer_np": 0.03614457831325301,
+      "wer_np": 0.3,
+      "rc": 0
+    },
+    {
+      "img": "line23.jpg",
+      "gt": "Richerus, sacerdotes ; Henricus",
+      "hyp": "richerus sardotes Henric¬",
+      "cer": 0.22580645161290322,
+      "wer": 1.0,
+      "cer_np": 0.1724137931034483,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line24.jpg",
+      "gt": "a ce tenir fermement ledit Ligier a obli¬",
+      "hyp": "a ce tenir fermement ledit ligier a bbli¬",
+      "cer": 0.05,
+      "wer": 0.125,
+      "cer_np": 0.05,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line25.jpg",
+      "gt": "a tous jours nous avons fait metre nostre seel en ces presentes lettres. Donné a Paris",
+      "hyp": "acousjeurs, nous avons fait metre nostre seel en ces presentes lettres. Doné a Paris",
+      "cer": 0.06976744186046512,
+      "wer": 0.25,
+      "cer_np": 0.058823529411764705,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line26.jpg",
+      "gt": "capellam Villarii, ecclesiam Ville Dei cum appenditiis",
+      "hyp": "capellam Villarii ; ecclesiam ville Dei cum appendis",
+      "cer": 0.09259259259259259,
+      "wer": 0.42857142857142855,
+      "cer_np": 0.07547169811320754,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line27.jpg",
+      "gt": "preceptori et fratribus in dictis viginti sex solidos parisis annui census super domum",
+      "hyp": "preceptori et fratribus in dictis viginti sex solidos parisiensium annu census super domum",
+      "cer": 0.06976744186046512,
+      "wer": 0.15384615384615385,
+      "cer_np": 0.06976744186046512,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line28.jpg",
+      "gt": "mortem ejus acciperent eo tamen tenore, ut apud Molismum sepulturam et fratrum sotietatem",
+      "hyp": "mortem ejus acciperent, eotaem tenore ut apud Molismum sepulturam et fratrum sotietatem",
+      "cer": 0.056179775280898875,
+      "wer": 0.3076923076923077,
+      "cer_np": 0.03409090909090909,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line29.jpg",
+      "gt": "que invente erant vel veniebant ibidem a festo Sancti Andree",
+      "hyp": "que invente erant vel veniebant ibidem a festo sancti Andree",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line30.jpg",
+      "gt": "si Adam de Betonessart miles vel heredes",
+      "hyp": "si Adam de Betonessart miles vel heredes",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line31.jpg",
+      "gt": "cunctis astantibus. Hujus donationis testes sunt isti : Achadeus, Hugo Plaanete, Poncius Gigans, Hugo Pauper, Hugo",
+      "hyp": "cunctis astantibus. Hujus donationis testes sunt isti Achadeus, Hugo Plaanete, Poncius Gigans Hugo Pauper Hugo",
+      "cer": 0.03508771929824561,
+      "wer": 0.1875,
+      "cer_np": 0.009259259259259259,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line32.jpg",
+      "gt": "Nous fesonz a savoir que par devant nous",
+      "hyp": "Nous fesonz asavoir que par devant nous",
+      "cer": 0.025,
+      "wer": 0.25,
+      "cer_np": 0.025,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line33.jpg",
+      "gt": "Omnibus presentes litteras inspecturis ego Ansellus",
+      "hyp": "Omnibus presentes litteras inspecturis, ego Anfellus",
+      "cer": 0.0392156862745098,
+      "wer": 0.3333333333333333,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.16666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line34.jpg",
+      "gt": "conventus, universis presentes litteras",
+      "hyp": "conventus universis presentes litteras",
+      "cer": 0.02564102564102564,
+      "wer": 0.25,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line35.jpg",
+      "gt": "gusto. | Cognovit iniure presbiter de",
+      "hyp": "Gusto. |",
+      "cer": 0.7837837837837838,
+      "wer": 0.6666666666666666,
+      "cer_np": 0.8055555555555556,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line36.jpg",
+      "gt": "dicta nemora custodienda, qui dicti",
+      "hyp": "dicta nemora custodienda. Qui dicti",
+      "cer": 0.02857142857142857,
+      "wer": 0.2,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line37.jpg",
+      "gt": "murum super eosdem fossatos, ex communi assensu Capituli,",
+      "hyp": "murum super eosdem fossatos, ex communi assensu Capituli,",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line38.jpg",
+      "gt": "volumus, tam presentibus quam fu¬",
+      "hyp": "volumus tam presentibus quam fu¬",
+      "cer": 0.0625,
+      "wer": 0.4,
+      "cer_np": 0.03225806451612903,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line39.jpg",
+      "gt": "VI sous V deniers parisis avecques lesdictes forez et boiz en recompenssation de la terre de",
+      "hyp": "III sous V deniers parisis aveques lesdictes fouz et boiz en recompessation d la terre de",
+      "cer": 0.07608695652173914,
+      "wer": 0.3125,
+      "cer_np": 0.07608695652173914,
+      "wer_np": 0.3125,
+      "rc": 0
+    }
+  ],
+  "pylaia-f32": [
+    {
+      "img": "line00.jpg",
+      "gt": "pud Regniacum, in Valle Vi¬",
+      "hyp": "pud Regniacum in Valle vi¬",
+      "cer": 0.07692307692307693,
+      "wer": 0.4,
+      "cer_np": 0.04,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line01.jpg",
+      "gt": "quatre mille livres de tournoiz poiez, si com¬",
+      "hyp": "quatre mille livres de tournoiz poiez, si con¬",
+      "cer": 0.044444444444444446,
+      "wer": 0.125,
+      "cer_np": 0.045454545454545456,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line02.jpg",
+      "gt": "predicta viaria possidebit atque percipiet, et prenotatus annone mo¬",
+      "hyp": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+      "cer": 0.029850746268656716,
+      "wer": 0.2222222222222222,
+      "cer_np": 0.015151515151515152,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line03.jpg",
+      "gt": "communiri. Actum anno Domini Mº CCº quadragesimo octa¬",
+      "hyp": "communiri. Actum anno Domini millesimo ducentsimo quadreagesimo octa¬",
+      "cer": 0.32075471698113206,
+      "wer": 0.5,
+      "cer_np": 0.3269230769230769,
+      "wer_np": 0.5,
+      "rc": 0
+    },
+    {
+      "img": "line04.jpg",
+      "gt": "sentem paginam sicut in ipsius Galcherii auctentico",
+      "hyp": "sentem paginam, sicut in ipsius Galcherii auctentco",
+      "cer": 0.0392156862745098,
+      "wer": 0.2857142857142857,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line05.jpg",
+      "gt": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+      "hyp": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line06.jpg",
+      "gt": "liter terminari concederent ; quod ipsi, rogatu nostro et amore fra¬",
+      "hyp": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+      "cer": 0.05970149253731343,
+      "wer": 0.2727272727272727,
+      "cer_np": 0.03076923076923077,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line07.jpg",
+      "gt": "et deffendent in judicio et extra judicium sumptibus suis",
+      "hyp": "et deffendent in judicio et extra juderi, sumptibus suis",
+      "cer": 0.07017543859649122,
+      "wer": 0.1111111111111111,
+      "cer_np": 0.07017543859649122,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line08.jpg",
+      "gt": "qu’il soient deceuz en ceste vente outre la",
+      "hyp": "qu’il soient deceuz en ceste vente outre la",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line09.jpg",
+      "gt": "lees de nos sciaus. Ce fu fait en l’an de l’incarnation nostre",
+      "hyp": "lees de nos seiaus. Ce fu fait en l’an de l’Incarnation nostre",
+      "cer": 0.016129032258064516,
+      "wer": 0.08333333333333333,
+      "cer_np": 0.01694915254237288,
+      "wer_np": 0.08333333333333333,
+      "rc": 0
+    },
+    {
+      "img": "line10.jpg",
+      "gt": "mater eius, Radulphus et Iohannis",
+      "hyp": "mater eius, Radulphus et Iohannes,",
+      "cer": 0.06060606060606061,
+      "wer": 0.2,
+      "cer_np": 0.03125,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line11.jpg",
+      "gt": "quittance, pardon, seurté, paix et amour dont mention est ci-dessus,",
+      "hyp": "quittance et dun seurté paix et amour dont mention est ci dessus",
+      "cer": 0.1323529411764706,
+      "wer": 0.6,
+      "cer_np": 0.07936507936507936,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line12.jpg",
+      "gt": "d'eulz en leurs dictes possessions et les deffendés de toute force et violence. Car ainssi le",
+      "hyp": "d'eulz en leurs dictes possessions et les deffenrdes de toute foite et volenté. Eat ainssi le",
+      "cer": 0.0967741935483871,
+      "wer": 0.25,
+      "cer_np": 0.0989010989010989,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line13.jpg",
+      "gt": "Nemore, filium Vincentis de Corbolio |",
+      "hyp": "Nemore filium vincentis de Corbolio |",
+      "cer": 0.02631578947368421,
+      "wer": 0.16666666666666666,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line14.jpg",
+      "gt": "aliud sibi placuerit de eadem terra faciat. »",
+      "hyp": "aliud sibi placueri dm terra faciat. De parrochiaus",
+      "cer": 0.4666666666666667,
+      "wer": 0.625,
+      "cer_np": 0.4883720930232558,
+      "wer_np": 0.7142857142857143,
+      "rc": 0
+    },
+    {
+      "img": "line15.jpg",
+      "gt": "habebamus sitas apud Pontisaram inter fossata Domini Regis et prata",
+      "hyp": "habebamus sitas apud Pontisaras inter fossata domini Regis et prata",
+      "cer": 0.014925373134328358,
+      "wer": 0.1,
+      "cer_np": 0.014925373134328358,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line16.jpg",
+      "gt": "tres minas terre quas habebant in pluribus peciis, in territorio tam",
+      "hyp": "tres mina trire quas iebat in pluribus peciis in territoris tam",
+      "cer": 0.1323529411764706,
+      "wer": 0.45454545454545453,
+      "cer_np": 0.11940298507462686,
+      "wer_np": 0.36363636363636365,
+      "rc": 0
+    },
+    {
+      "img": "line17.jpg",
+      "gt": "dati apostolici ipsum absolvere debe¬",
+      "hyp": "dati apostolici ipsum absolveri debe¬",
+      "cer": 0.05555555555555555,
+      "wer": 0.4,
+      "cer_np": 0.05555555555555555,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line18.jpg",
+      "gt": "pene subdantur. Testes exinde sunt : ex parte nostra,",
+      "hyp": "pene subdantur. E estes exinde sunt ex parte nostra",
+      "cer": 0.09433962264150944,
+      "wer": 0.4444444444444444,
+      "cer_np": 0.06,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line19.jpg",
+      "gt": "ras inspecturis, Guiar¬",
+      "hyp": "ras inspecturis, Guiar de uxori",
+      "cer": 0.4090909090909091,
+      "wer": 0.6666666666666666,
+      "cer_np": 0.42857142857142855,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line20.jpg",
+      "gt": "ta denarios census, item Hugo Estrepe unum quar¬",
+      "hyp": "ta denarios census item Hugo Estrepee unum quar¬",
+      "cer": 0.06382978723404255,
+      "wer": 0.375,
+      "cer_np": 0.043478260869565216,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line21.jpg",
+      "gt": "et recognurent en droit par devant nous",
+      "hyp": "et recognurent en droit par devant nous",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line22.jpg",
+      "gt": "ssidere usque ad vallorem seu summam quingentarum quinquaginta librarum turonensium",
+      "hyp": "ssidere usque ad vallore seu sumam quingentarum quinquaginta librarum turonensiu",
+      "cer": 0.03614457831325301,
+      "wer": 0.3,
+      "cer_np": 0.03614457831325301,
+      "wer_np": 0.3,
+      "rc": 0
+    },
+    {
+      "img": "line23.jpg",
+      "gt": "Richerus, sacerdotes ; Henricus",
+      "hyp": "richerus sardotes Henric¬",
+      "cer": 0.22580645161290322,
+      "wer": 1.0,
+      "cer_np": 0.1724137931034483,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line24.jpg",
+      "gt": "a ce tenir fermement ledit Ligier a obli¬",
+      "hyp": "a ce tenir fermement ledit ligier a bbli¬",
+      "cer": 0.05,
+      "wer": 0.125,
+      "cer_np": 0.05,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line25.jpg",
+      "gt": "a tous jours nous avons fait metre nostre seel en ces presentes lettres. Donné a Paris",
+      "hyp": "acousjeurs, nous avons fait metre nostre seel en ces presentes lettres. Doné a Paris",
+      "cer": 0.06976744186046512,
+      "wer": 0.25,
+      "cer_np": 0.058823529411764705,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line26.jpg",
+      "gt": "capellam Villarii, ecclesiam Ville Dei cum appenditiis",
+      "hyp": "capellam Villarii ; ecclesiam ville Dei cum appendis",
+      "cer": 0.09259259259259259,
+      "wer": 0.42857142857142855,
+      "cer_np": 0.07547169811320754,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line27.jpg",
+      "gt": "preceptori et fratribus in dictis viginti sex solidos parisis annui census super domum",
+      "hyp": "preceptori et fratribus in dictis viginti sex solidos parisiensium annu census super domum",
+      "cer": 0.06976744186046512,
+      "wer": 0.15384615384615385,
+      "cer_np": 0.06976744186046512,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line28.jpg",
+      "gt": "mortem ejus acciperent eo tamen tenore, ut apud Molismum sepulturam et fratrum sotietatem",
+      "hyp": "mortem ejus acciperent, eotaem tenore ut apud Molismum sepulturam et fratrum sotietatem",
+      "cer": 0.056179775280898875,
+      "wer": 0.3076923076923077,
+      "cer_np": 0.03409090909090909,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line29.jpg",
+      "gt": "que invente erant vel veniebant ibidem a festo Sancti Andree",
+      "hyp": "que invente erant vel veniebant ibidem a festo sancti Andree",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line30.jpg",
+      "gt": "si Adam de Betonessart miles vel heredes",
+      "hyp": "si Adam de Betonessart miles vel heredes",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line31.jpg",
+      "gt": "cunctis astantibus. Hujus donationis testes sunt isti : Achadeus, Hugo Plaanete, Poncius Gigans, Hugo Pauper, Hugo",
+      "hyp": "cunctis astantibus. Hujus donationis testes sunt isti Achadeus, Hugo Plaanete, Poncius Gigans Hugo Pauper Hugo",
+      "cer": 0.03508771929824561,
+      "wer": 0.1875,
+      "cer_np": 0.009259259259259259,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line32.jpg",
+      "gt": "Nous fesonz a savoir que par devant nous",
+      "hyp": "Nous fesonz asavoir que par devant nous",
+      "cer": 0.025,
+      "wer": 0.25,
+      "cer_np": 0.025,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line33.jpg",
+      "gt": "Omnibus presentes litteras inspecturis ego Ansellus",
+      "hyp": "Omnibus presentes litteras inspecturis, ego Anfellus",
+      "cer": 0.0392156862745098,
+      "wer": 0.3333333333333333,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.16666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line34.jpg",
+      "gt": "conventus, universis presentes litteras",
+      "hyp": "conventus universis presentes litteras",
+      "cer": 0.02564102564102564,
+      "wer": 0.25,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line35.jpg",
+      "gt": "gusto. | Cognovit iniure presbiter de",
+      "hyp": "Gusto. |",
+      "cer": 0.7837837837837838,
+      "wer": 0.6666666666666666,
+      "cer_np": 0.8055555555555556,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line36.jpg",
+      "gt": "dicta nemora custodienda, qui dicti",
+      "hyp": "dicta nemora custodienda. Qui dicti",
+      "cer": 0.02857142857142857,
+      "wer": 0.2,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line37.jpg",
+      "gt": "murum super eosdem fossatos, ex communi assensu Capituli,",
+      "hyp": "murum super eosdem fossatos, ex communi assensu Capituli,",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line38.jpg",
+      "gt": "volumus, tam presentibus quam fu¬",
+      "hyp": "volumus tam presentibus quam fu¬",
+      "cer": 0.0625,
+      "wer": 0.4,
+      "cer_np": 0.03225806451612903,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line39.jpg",
+      "gt": "VI sous V deniers parisis avecques lesdictes forez et boiz en recompenssation de la terre de",
+      "hyp": "III sous V deniers parisis aveques lesdictes fouz et boiz en recompessation d la terre de",
+      "cer": 0.07608695652173914,
+      "wer": 0.3125,
+      "cer_np": 0.07608695652173914,
+      "wer_np": 0.3125,
+      "rc": 0
+    }
+  ],
+  "pylaia-q8_0": [
+    {
+      "img": "line00.jpg",
+      "gt": "pud Regniacum, in Valle Vi¬",
+      "hyp": "pud Regniacum in Valle vi¬",
+      "cer": 0.07692307692307693,
+      "wer": 0.4,
+      "cer_np": 0.04,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line01.jpg",
+      "gt": "quatre mille livres de tournoiz poiez, si com¬",
+      "hyp": "quatre mille livres de tournoiz poiez, si con¬",
+      "cer": 0.044444444444444446,
+      "wer": 0.125,
+      "cer_np": 0.045454545454545456,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line02.jpg",
+      "gt": "predicta viaria possidebit atque percipiet, et prenotatus annone mo¬",
+      "hyp": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+      "cer": 0.029850746268656716,
+      "wer": 0.2222222222222222,
+      "cer_np": 0.015151515151515152,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line03.jpg",
+      "gt": "communiri. Actum anno Domini Mº CCº quadragesimo octa¬",
+      "hyp": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+      "cer": 0.33962264150943394,
+      "wer": 0.5,
+      "cer_np": 0.34615384615384615,
+      "wer_np": 0.5,
+      "rc": 0
+    },
+    {
+      "img": "line04.jpg",
+      "gt": "sentem paginam sicut in ipsius Galcherii auctentico",
+      "hyp": "sentem paginam, sicut in ipsius Galcherii auctentco",
+      "cer": 0.0392156862745098,
+      "wer": 0.2857142857142857,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line05.jpg",
+      "gt": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+      "hyp": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line06.jpg",
+      "gt": "liter terminari concederent ; quod ipsi, rogatu nostro et amore fra¬",
+      "hyp": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+      "cer": 0.05970149253731343,
+      "wer": 0.2727272727272727,
+      "cer_np": 0.03076923076923077,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line07.jpg",
+      "gt": "et deffendent in judicio et extra judicium sumptibus suis",
+      "hyp": "et deffendent in judicio et extra juderi, sumptibus suis",
+      "cer": 0.07017543859649122,
+      "wer": 0.1111111111111111,
+      "cer_np": 0.07017543859649122,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line08.jpg",
+      "gt": "qu’il soient deceuz en ceste vente outre la",
+      "hyp": "qu’il soient deceuz en ceste vente outre la",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line09.jpg",
+      "gt": "lees de nos sciaus. Ce fu fait en l’an de l’incarnation nostre",
+      "hyp": "lees de nos seiaus. Ce fu fait en l’an de l’Incarnation nostre",
+      "cer": 0.016129032258064516,
+      "wer": 0.08333333333333333,
+      "cer_np": 0.01694915254237288,
+      "wer_np": 0.08333333333333333,
+      "rc": 0
+    },
+    {
+      "img": "line10.jpg",
+      "gt": "mater eius, Radulphus et Iohannis",
+      "hyp": "mater eius, Radulphus et Iohannes,",
+      "cer": 0.06060606060606061,
+      "wer": 0.2,
+      "cer_np": 0.03125,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line11.jpg",
+      "gt": "quittance, pardon, seurté, paix et amour dont mention est ci-dessus,",
+      "hyp": "quittance et dun seurté paix et amour dont mention est ci dessus",
+      "cer": 0.1323529411764706,
+      "wer": 0.6,
+      "cer_np": 0.07936507936507936,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line12.jpg",
+      "gt": "d'eulz en leurs dictes possessions et les deffendés de toute force et violence. Car ainssi le",
+      "hyp": "d'eulz en leurs dictes possessions et les deffenrdes de toute foite et volenté. Eat ainssi le",
+      "cer": 0.0967741935483871,
+      "wer": 0.25,
+      "cer_np": 0.0989010989010989,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line13.jpg",
+      "gt": "Nemore, filium Vincentis de Corbolio |",
+      "hyp": "Nemore filium vincentis de Corbolio |",
+      "cer": 0.02631578947368421,
+      "wer": 0.16666666666666666,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line14.jpg",
+      "gt": "aliud sibi placuerit de eadem terra faciat. »",
+      "hyp": "aliud sibi placueri dm terra faciat. De parrochianus",
+      "cer": 0.4888888888888889,
+      "wer": 0.625,
+      "cer_np": 0.5116279069767442,
+      "wer_np": 0.7142857142857143,
+      "rc": 0
+    },
+    {
+      "img": "line15.jpg",
+      "gt": "habebamus sitas apud Pontisaram inter fossata Domini Regis et prata",
+      "hyp": "habebamus sitas apud Pontisaras inter fossata domini Regis et prata",
+      "cer": 0.014925373134328358,
+      "wer": 0.1,
+      "cer_np": 0.014925373134328358,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line16.jpg",
+      "gt": "tres minas terre quas habebant in pluribus peciis, in territorio tam",
+      "hyp": "tres minaa trire quas iebat in pluribus peciis in territoris tam",
+      "cer": 0.1323529411764706,
+      "wer": 0.45454545454545453,
+      "cer_np": 0.11940298507462686,
+      "wer_np": 0.36363636363636365,
+      "rc": 0
+    },
+    {
+      "img": "line17.jpg",
+      "gt": "dati apostolici ipsum absolvere debe¬",
+      "hyp": "dati apostolici ipsum absolveri debe¬",
+      "cer": 0.05555555555555555,
+      "wer": 0.4,
+      "cer_np": 0.05555555555555555,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line18.jpg",
+      "gt": "pene subdantur. Testes exinde sunt : ex parte nostra,",
+      "hyp": "pene subdantur. E estes exinde sunt ex parte nostra",
+      "cer": 0.09433962264150944,
+      "wer": 0.4444444444444444,
+      "cer_np": 0.06,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line19.jpg",
+      "gt": "ras inspecturis, Guiar¬",
+      "hyp": "ras inspecturis, Guiar de uxori",
+      "cer": 0.4090909090909091,
+      "wer": 0.6666666666666666,
+      "cer_np": 0.42857142857142855,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line20.jpg",
+      "gt": "ta denarios census, item Hugo Estrepe unum quar¬",
+      "hyp": "ta denarios census item Hugo Estrepee unum quar¬",
+      "cer": 0.06382978723404255,
+      "wer": 0.375,
+      "cer_np": 0.043478260869565216,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line21.jpg",
+      "gt": "et recognurent en droit par devant nous",
+      "hyp": "et recognurent en droit par devant nous",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line22.jpg",
+      "gt": "ssidere usque ad vallorem seu summam quingentarum quinquaginta librarum turonensium",
+      "hyp": "ssidere usque ad vallore seu sumam quingentarum quinquaginta librarum turonensiu",
+      "cer": 0.03614457831325301,
+      "wer": 0.3,
+      "cer_np": 0.03614457831325301,
+      "wer_np": 0.3,
+      "rc": 0
+    },
+    {
+      "img": "line23.jpg",
+      "gt": "Richerus, sacerdotes ; Henricus",
+      "hyp": "richerus serdotes Henric¬",
+      "cer": 0.22580645161290322,
+      "wer": 1.0,
+      "cer_np": 0.1724137931034483,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line24.jpg",
+      "gt": "a ce tenir fermement ledit Ligier a obli¬",
+      "hyp": "a ce tenir fermement ledit ligier a bbli¬",
+      "cer": 0.05,
+      "wer": 0.125,
+      "cer_np": 0.05,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line25.jpg",
+      "gt": "a tous jours nous avons fait metre nostre seel en ces presentes lettres. Donné a Paris",
+      "hyp": "acousjeurs, nous avons fait metre nostre seel en ces presentes lettres. Doné a Paris",
+      "cer": 0.06976744186046512,
+      "wer": 0.25,
+      "cer_np": 0.058823529411764705,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line26.jpg",
+      "gt": "capellam Villarii, ecclesiam Ville Dei cum appenditiis",
+      "hyp": "capellam Villarii ; ecclesiam ville Dei cum appendis",
+      "cer": 0.09259259259259259,
+      "wer": 0.42857142857142855,
+      "cer_np": 0.07547169811320754,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line27.jpg",
+      "gt": "preceptori et fratribus in dictis viginti sex solidos parisis annui census super domum",
+      "hyp": "preceptori et fratribus in dictis viginti sex solidos parisiensium annu census super domum",
+      "cer": 0.06976744186046512,
+      "wer": 0.15384615384615385,
+      "cer_np": 0.06976744186046512,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line28.jpg",
+      "gt": "mortem ejus acciperent eo tamen tenore, ut apud Molismum sepulturam et fratrum sotietatem",
+      "hyp": "mortem ejus acciperent, eotaem tenore ut apud Molismum sepulturam et fratrum sotietatem",
+      "cer": 0.056179775280898875,
+      "wer": 0.3076923076923077,
+      "cer_np": 0.03409090909090909,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line29.jpg",
+      "gt": "que invente erant vel veniebant ibidem a festo Sancti Andree",
+      "hyp": "que invente erant vel veniebant ibidem a festo sancti Andree",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line30.jpg",
+      "gt": "si Adam de Betonessart miles vel heredes",
+      "hyp": "si Adam de Betonessart miles vel heredes",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line31.jpg",
+      "gt": "cunctis astantibus. Hujus donationis testes sunt isti : Achadeus, Hugo Plaanete, Poncius Gigans, Hugo Pauper, Hugo",
+      "hyp": "cunctis astantibus. Hujus donationis testes sunt isti Achadeus, Hugo Plaanete, Poncius Gigans Hugo Pauper Hugo",
+      "cer": 0.03508771929824561,
+      "wer": 0.1875,
+      "cer_np": 0.009259259259259259,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line32.jpg",
+      "gt": "Nous fesonz a savoir que par devant nous",
+      "hyp": "Nous fesonz asavoir que par devant nous",
+      "cer": 0.025,
+      "wer": 0.25,
+      "cer_np": 0.025,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line33.jpg",
+      "gt": "Omnibus presentes litteras inspecturis ego Ansellus",
+      "hyp": "Omnibus presentes litteras inspecturis, ego Anfellus",
+      "cer": 0.0392156862745098,
+      "wer": 0.3333333333333333,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.16666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line34.jpg",
+      "gt": "conventus, universis presentes litteras",
+      "hyp": "conventus universis presentes litteras",
+      "cer": 0.02564102564102564,
+      "wer": 0.25,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line35.jpg",
+      "gt": "gusto. | Cognovit iniure presbiter de",
+      "hyp": "Gusto.|",
+      "cer": 0.8108108108108109,
+      "wer": 1.0,
+      "cer_np": 0.8333333333333334,
+      "wer_np": 1.0,
+      "rc": 0
+    },
+    {
+      "img": "line36.jpg",
+      "gt": "dicta nemora custodienda, qui dicti",
+      "hyp": "dicta nemora custodienda. Qui dicti",
+      "cer": 0.02857142857142857,
+      "wer": 0.2,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line37.jpg",
+      "gt": "murum super eosdem fossatos, ex communi assensu Capituli,",
+      "hyp": "murum super eosdem fossatos, ex communi assensu Capituli,",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line38.jpg",
+      "gt": "volumus, tam presentibus quam fu¬",
+      "hyp": "volumus tam presentibus quam fu¬",
+      "cer": 0.0625,
+      "wer": 0.4,
+      "cer_np": 0.03225806451612903,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line39.jpg",
+      "gt": "VI sous V deniers parisis avecques lesdictes forez et boiz en recompenssation de la terre de",
+      "hyp": "VII sous V deniers parisis aveques lesdictes fouz et boiz en recompessation d la terre de",
+      "cer": 0.06521739130434782,
+      "wer": 0.3125,
+      "cer_np": 0.06521739130434782,
+      "wer_np": 0.3125,
+      "rc": 0
+    }
+  ],
+  "pylaia-q6_k": [
+    {
+      "img": "line00.jpg",
+      "gt": "pud Regniacum, in Valle Vi¬",
+      "hyp": "pud Regniacum in Valle vi¬",
+      "cer": 0.07692307692307693,
+      "wer": 0.4,
+      "cer_np": 0.04,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line01.jpg",
+      "gt": "quatre mille livres de tournoiz poiez, si com¬",
+      "hyp": "quatre mille livres de tournoiz poiez, si con¬",
+      "cer": 0.044444444444444446,
+      "wer": 0.125,
+      "cer_np": 0.045454545454545456,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line02.jpg",
+      "gt": "predicta viaria possidebit atque percipiet, et prenotatus annone mo¬",
+      "hyp": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+      "cer": 0.029850746268656716,
+      "wer": 0.2222222222222222,
+      "cer_np": 0.015151515151515152,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line03.jpg",
+      "gt": "communiri. Actum anno Domini Mº CCº quadragesimo octa¬",
+      "hyp": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+      "cer": 0.33962264150943394,
+      "wer": 0.5,
+      "cer_np": 0.34615384615384615,
+      "wer_np": 0.5,
+      "rc": 0
+    },
+    {
+      "img": "line04.jpg",
+      "gt": "sentem paginam sicut in ipsius Galcherii auctentico",
+      "hyp": "sentem paginam, sicut in ipsius Galcherii auctentco",
+      "cer": 0.0392156862745098,
+      "wer": 0.2857142857142857,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line05.jpg",
+      "gt": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+      "hyp": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line06.jpg",
+      "gt": "liter terminari concederent ; quod ipsi, rogatu nostro et amore fra¬",
+      "hyp": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+      "cer": 0.05970149253731343,
+      "wer": 0.2727272727272727,
+      "cer_np": 0.03076923076923077,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line07.jpg",
+      "gt": "et deffendent in judicio et extra judicium sumptibus suis",
+      "hyp": "et deffendent in judicio et extra juderi, sumptibus suis",
+      "cer": 0.07017543859649122,
+      "wer": 0.1111111111111111,
+      "cer_np": 0.07017543859649122,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line08.jpg",
+      "gt": "qu’il soient deceuz en ceste vente outre la",
+      "hyp": "qu’il soient deceuz en ceste vente outre la",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line09.jpg",
+      "gt": "lees de nos sciaus. Ce fu fait en l’an de l’incarnation nostre",
+      "hyp": "lees de nos seiaus. Ce fu fait en l’an de l’Incarnation nostre",
+      "cer": 0.016129032258064516,
+      "wer": 0.08333333333333333,
+      "cer_np": 0.01694915254237288,
+      "wer_np": 0.08333333333333333,
+      "rc": 0
+    },
+    {
+      "img": "line10.jpg",
+      "gt": "mater eius, Radulphus et Iohannis",
+      "hyp": "mater eius, Radulphus et Iohannes,",
+      "cer": 0.06060606060606061,
+      "wer": 0.2,
+      "cer_np": 0.03125,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line11.jpg",
+      "gt": "quittance, pardon, seurté, paix et amour dont mention est ci-dessus,",
+      "hyp": "quittance et dun seurté paix et amour dont mention est ci dessus",
+      "cer": 0.1323529411764706,
+      "wer": 0.6,
+      "cer_np": 0.07936507936507936,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line12.jpg",
+      "gt": "d'eulz en leurs dictes possessions et les deffendés de toute force et violence. Car ainssi le",
+      "hyp": "d'eulz en leurs dictes possessions et les deffenrdes de toute foite et volenté. Eat ainssi le",
+      "cer": 0.0967741935483871,
+      "wer": 0.25,
+      "cer_np": 0.0989010989010989,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line13.jpg",
+      "gt": "Nemore, filium Vincentis de Corbolio |",
+      "hyp": "Nemore filium vincentis de Corbolio |",
+      "cer": 0.02631578947368421,
+      "wer": 0.16666666666666666,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line14.jpg",
+      "gt": "aliud sibi placuerit de eadem terra faciat. »",
+      "hyp": "aliud sibi placueri dm terra faciat. De parrochianius",
+      "cer": 0.5111111111111111,
+      "wer": 0.625,
+      "cer_np": 0.5348837209302325,
+      "wer_np": 0.7142857142857143,
+      "rc": 0
+    },
+    {
+      "img": "line15.jpg",
+      "gt": "habebamus sitas apud Pontisaram inter fossata Domini Regis et prata",
+      "hyp": "habebamus sitas apud Pontisaras inter fossata domini Regis et prata",
+      "cer": 0.014925373134328358,
+      "wer": 0.1,
+      "cer_np": 0.014925373134328358,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line16.jpg",
+      "gt": "tres minas terre quas habebant in pluribus peciis, in territorio tam",
+      "hyp": "tres mina trire quas iebat in pluribus peciis in territoris tam",
+      "cer": 0.1323529411764706,
+      "wer": 0.45454545454545453,
+      "cer_np": 0.11940298507462686,
+      "wer_np": 0.36363636363636365,
+      "rc": 0
+    },
+    {
+      "img": "line17.jpg",
+      "gt": "dati apostolici ipsum absolvere debe¬",
+      "hyp": "dati apostolici ipsum absolver debe¬",
+      "cer": 0.05555555555555555,
+      "wer": 0.4,
+      "cer_np": 0.05555555555555555,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line18.jpg",
+      "gt": "pene subdantur. Testes exinde sunt : ex parte nostra,",
+      "hyp": "pene subdantur. E estes exinde sunt ex parte nostra",
+      "cer": 0.09433962264150944,
+      "wer": 0.4444444444444444,
+      "cer_np": 0.06,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line19.jpg",
+      "gt": "ras inspecturis, Guiar¬",
+      "hyp": "ras inspecturis, Guiar de uxori",
+      "cer": 0.4090909090909091,
+      "wer": 0.6666666666666666,
+      "cer_np": 0.42857142857142855,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line20.jpg",
+      "gt": "ta denarios census, item Hugo Estrepe unum quar¬",
+      "hyp": "ta denarios census item Hugo Estrepee unum quar¬",
+      "cer": 0.06382978723404255,
+      "wer": 0.375,
+      "cer_np": 0.043478260869565216,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line21.jpg",
+      "gt": "et recognurent en droit par devant nous",
+      "hyp": "et recognurent en droit par devant nous",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line22.jpg",
+      "gt": "ssidere usque ad vallorem seu summam quingentarum quinquaginta librarum turonensium",
+      "hyp": "ssidere usque ad vallore seu sumam quingentarum quinquaginta librarum turonensiu",
+      "cer": 0.03614457831325301,
+      "wer": 0.3,
+      "cer_np": 0.03614457831325301,
+      "wer_np": 0.3,
+      "rc": 0
+    },
+    {
+      "img": "line23.jpg",
+      "gt": "Richerus, sacerdotes ; Henricus",
+      "hyp": "richerus serdotes Henric¬",
+      "cer": 0.22580645161290322,
+      "wer": 1.0,
+      "cer_np": 0.1724137931034483,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line24.jpg",
+      "gt": "a ce tenir fermement ledit Ligier a obli¬",
+      "hyp": "a ce tenir fermement ledit ligier a bbli¬",
+      "cer": 0.05,
+      "wer": 0.125,
+      "cer_np": 0.05,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line25.jpg",
+      "gt": "a tous jours nous avons fait metre nostre seel en ces presentes lettres. Donné a Paris",
+      "hyp": "acousjeurs, nous avons fait metre nostre seel en ces presentes lettres. Doné a Paris",
+      "cer": 0.06976744186046512,
+      "wer": 0.25,
+      "cer_np": 0.058823529411764705,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line26.jpg",
+      "gt": "capellam Villarii, ecclesiam Ville Dei cum appenditiis",
+      "hyp": "capellam Villarii ; ecclesiam ville Dei cum appendis",
+      "cer": 0.09259259259259259,
+      "wer": 0.42857142857142855,
+      "cer_np": 0.07547169811320754,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line27.jpg",
+      "gt": "preceptori et fratribus in dictis viginti sex solidos parisis annui census super domum",
+      "hyp": "preceptori et fratribus in dictis viginti sex solidos parisiensium annu census super domum",
+      "cer": 0.06976744186046512,
+      "wer": 0.15384615384615385,
+      "cer_np": 0.06976744186046512,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line28.jpg",
+      "gt": "mortem ejus acciperent eo tamen tenore, ut apud Molismum sepulturam et fratrum sotietatem",
+      "hyp": "mortem ejus acciperent, eotamen tenore ut apud Molismum sepulturam et fratrum sotietatem",
+      "cer": 0.033707865168539325,
+      "wer": 0.3076923076923077,
+      "cer_np": 0.011363636363636364,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line29.jpg",
+      "gt": "que invente erant vel veniebant ibidem a festo Sancti Andree",
+      "hyp": "que invente erant vel veniebant ibidem a festo sancti Andree",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line30.jpg",
+      "gt": "si Adam de Betonessart miles vel heredes",
+      "hyp": "si Adam de Betonessart miles vel heredes",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line31.jpg",
+      "gt": "cunctis astantibus. Hujus donationis testes sunt isti : Achadeus, Hugo Plaanete, Poncius Gigans, Hugo Pauper, Hugo",
+      "hyp": "cunctis astantibus. Hujus donationis testes sunt isti Achadeus, Hugo Plaanete, Poncius Gigans Hugo Pauper Hugo",
+      "cer": 0.03508771929824561,
+      "wer": 0.1875,
+      "cer_np": 0.009259259259259259,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line32.jpg",
+      "gt": "Nous fesonz a savoir que par devant nous",
+      "hyp": "Nous fesonz asavoir que par devant nous",
+      "cer": 0.025,
+      "wer": 0.25,
+      "cer_np": 0.025,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line33.jpg",
+      "gt": "Omnibus presentes litteras inspecturis ego Ansellus",
+      "hyp": "Omnibus presentes litteras inspecturis, ego Anfellus",
+      "cer": 0.0392156862745098,
+      "wer": 0.3333333333333333,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.16666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line34.jpg",
+      "gt": "conventus, universis presentes litteras",
+      "hyp": "conventus universis presentes litteras",
+      "cer": 0.02564102564102564,
+      "wer": 0.25,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line35.jpg",
+      "gt": "gusto. | Cognovit iniure presbiter de",
+      "hyp": "Gusto.|",
+      "cer": 0.8108108108108109,
+      "wer": 1.0,
+      "cer_np": 0.8333333333333334,
+      "wer_np": 1.0,
+      "rc": 0
+    },
+    {
+      "img": "line36.jpg",
+      "gt": "dicta nemora custodienda, qui dicti",
+      "hyp": "dicta nemora custodienda. Qui dicti",
+      "cer": 0.02857142857142857,
+      "wer": 0.2,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line37.jpg",
+      "gt": "murum super eosdem fossatos, ex communi assensu Capituli,",
+      "hyp": "murum super eosdem fossatos, ex communi assensu Capituli,",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line38.jpg",
+      "gt": "volumus, tam presentibus quam fu¬",
+      "hyp": "volumus tam presentibus quam fu¬",
+      "cer": 0.0625,
+      "wer": 0.4,
+      "cer_np": 0.03225806451612903,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line39.jpg",
+      "gt": "VI sous V deniers parisis avecques lesdictes forez et boiz en recompenssation de la terre de",
+      "hyp": "VII sous V deniers parisis aveques lesdictes fouz et boiz en recompessation d la terre de",
+      "cer": 0.06521739130434782,
+      "wer": 0.3125,
+      "cer_np": 0.06521739130434782,
+      "wer_np": 0.3125,
+      "rc": 0
+    }
+  ],
+  "pylaia-q4_k": [
+    {
+      "img": "line00.jpg",
+      "gt": "pud Regniacum, in Valle Vi¬",
+      "hyp": "pud Regniacum in Valle vi¬",
+      "cer": 0.07692307692307693,
+      "wer": 0.4,
+      "cer_np": 0.04,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line01.jpg",
+      "gt": "quatre mille livres de tournoiz poiez, si com¬",
+      "hyp": "quatre mille livres de Tournoiz poiez, si con¬",
+      "cer": 0.044444444444444446,
+      "wer": 0.125,
+      "cer_np": 0.045454545454545456,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line02.jpg",
+      "gt": "predicta viaria possidebit atque percipiet, et prenotatus annone mo¬",
+      "hyp": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+      "cer": 0.029850746268656716,
+      "wer": 0.2222222222222222,
+      "cer_np": 0.015151515151515152,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line03.jpg",
+      "gt": "communiri. Actum anno Domini Mº CCº quadragesimo octa¬",
+      "hyp": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+      "cer": 0.33962264150943394,
+      "wer": 0.5,
+      "cer_np": 0.34615384615384615,
+      "wer_np": 0.5,
+      "rc": 0
+    },
+    {
+      "img": "line04.jpg",
+      "gt": "sentem paginam sicut in ipsius Galcherii auctentico",
+      "hyp": "sentem paginam, sicut in ipsius Galcherii auctentco",
+      "cer": 0.0392156862745098,
+      "wer": 0.2857142857142857,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line05.jpg",
+      "gt": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+      "hyp": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce ilne",
+      "cer": 0.014705882352941176,
+      "wer": 0.1111111111111111,
+      "cer_np": 0.014705882352941176,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line06.jpg",
+      "gt": "liter terminari concederent ; quod ipsi, rogatu nostro et amore fra¬",
+      "hyp": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+      "cer": 0.05970149253731343,
+      "wer": 0.2727272727272727,
+      "cer_np": 0.03076923076923077,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line07.jpg",
+      "gt": "et deffendent in judicio et extra judicium sumptibus suis",
+      "hyp": "et deffendent in judicio et extra juderi, sumptibus suis",
+      "cer": 0.07017543859649122,
+      "wer": 0.1111111111111111,
+      "cer_np": 0.07017543859649122,
+      "wer_np": 0.1111111111111111,
+      "rc": 0
+    },
+    {
+      "img": "line08.jpg",
+      "gt": "qu’il soient deceuz en ceste vente outre la",
+      "hyp": "qu’il soient deceuz en ceste vente outre la",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line09.jpg",
+      "gt": "lees de nos sciaus. Ce fu fait en l’an de l’incarnation nostre",
+      "hyp": "lees de nos seiaus. Ce fu fait en l’an de l’Incarnation nostre",
+      "cer": 0.016129032258064516,
+      "wer": 0.08333333333333333,
+      "cer_np": 0.01694915254237288,
+      "wer_np": 0.08333333333333333,
+      "rc": 0
+    },
+    {
+      "img": "line10.jpg",
+      "gt": "mater eius, Radulphus et Iohannis",
+      "hyp": "mater eius, Radulphus et Iohannes,",
+      "cer": 0.06060606060606061,
+      "wer": 0.2,
+      "cer_np": 0.03125,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line11.jpg",
+      "gt": "quittance, pardon, seurté, paix et amour dont mention est ci-dessus,",
+      "hyp": "quittance et dun seurté paix et amour dont mention est ci dessus",
+      "cer": 0.1323529411764706,
+      "wer": 0.6,
+      "cer_np": 0.07936507936507936,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line12.jpg",
+      "gt": "d'eulz en leurs dictes possessions et les deffendés de toute force et violence. Car ainssi le",
+      "hyp": "d'eulz, en leurs dictes possessions et les defferdes de toute foite et volenté. Ear ainssi le",
+      "cer": 0.0967741935483871,
+      "wer": 0.3125,
+      "cer_np": 0.08791208791208792,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line13.jpg",
+      "gt": "Nemore, filium Vincentis de Corbolio |",
+      "hyp": "Nemore filium vincentis de Corbolio |",
+      "cer": 0.02631578947368421,
+      "wer": 0.16666666666666666,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line14.jpg",
+      "gt": "aliud sibi placuerit de eadem terra faciat. »",
+      "hyp": "aliud sibi placuerit e adem terra faciat. De parrochianus",
+      "cer": 0.37777777777777777,
+      "wer": 0.5,
+      "cer_np": 0.3953488372093023,
+      "wer_np": 0.5714285714285714,
+      "rc": 0
+    },
+    {
+      "img": "line15.jpg",
+      "gt": "habebamus sitas apud Pontisaram inter fossata Domini Regis et prata",
+      "hyp": "habebamus sitas apud Pontisaras inter fossata domini Regis et prata",
+      "cer": 0.014925373134328358,
+      "wer": 0.1,
+      "cer_np": 0.014925373134328358,
+      "wer_np": 0.1,
+      "rc": 0
+    },
+    {
+      "img": "line16.jpg",
+      "gt": "tres minas terre quas habebant in pluribus peciis, in territorio tam",
+      "hyp": "tres minai trire quas idbat in pluribus peciis in territorio tam",
+      "cer": 0.1323529411764706,
+      "wer": 0.36363636363636365,
+      "cer_np": 0.11940298507462686,
+      "wer_np": 0.2727272727272727,
+      "rc": 0
+    },
+    {
+      "img": "line17.jpg",
+      "gt": "dati apostolici ipsum absolvere debe¬",
+      "hyp": "dati apostolici ipsum absolveri debe¬",
+      "cer": 0.05555555555555555,
+      "wer": 0.4,
+      "cer_np": 0.05555555555555555,
+      "wer_np": 0.4,
+      "rc": 0
+    },
+    {
+      "img": "line18.jpg",
+      "gt": "pene subdantur. Testes exinde sunt : ex parte nostra,",
+      "hyp": "pene subdantur. E estes exinde sunt ex parte nostra",
+      "cer": 0.09433962264150944,
+      "wer": 0.4444444444444444,
+      "cer_np": 0.06,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line19.jpg",
+      "gt": "ras inspecturis, Guiar¬",
+      "hyp": "ras inspecturis, Guiar de uori",
+      "cer": 0.36363636363636365,
+      "wer": 0.6666666666666666,
+      "cer_np": 0.38095238095238093,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line20.jpg",
+      "gt": "ta denarios census, item Hugo Estrepe unum quar¬",
+      "hyp": "ta denarios census item Hugo Estrepe unum quar¬",
+      "cer": 0.0425531914893617,
+      "wer": 0.25,
+      "cer_np": 0.021739130434782608,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line21.jpg",
+      "gt": "et recognurent en droit par devant nous",
+      "hyp": "et recognurent en droit par devant nous",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line22.jpg",
+      "gt": "ssidere usque ad vallorem seu summam quingentarum quinquaginta librarum turonensium",
+      "hyp": "ssidere usque ad vallore seu sumam quingentarum quinquaginta librarum turonensiu",
+      "cer": 0.03614457831325301,
+      "wer": 0.3,
+      "cer_np": 0.03614457831325301,
+      "wer_np": 0.3,
+      "rc": 0
+    },
+    {
+      "img": "line23.jpg",
+      "gt": "Richerus, sacerdotes ; Henricus",
+      "hyp": "richerus sapdotes Henric¬",
+      "cer": 0.25806451612903225,
+      "wer": 1.0,
+      "cer_np": 0.20689655172413793,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line24.jpg",
+      "gt": "a ce tenir fermement ledit Ligier a obli¬",
+      "hyp": "a ce tenir fermement ledit ligier a bbli¬",
+      "cer": 0.05,
+      "wer": 0.125,
+      "cer_np": 0.05,
+      "wer_np": 0.125,
+      "rc": 0
+    },
+    {
+      "img": "line25.jpg",
+      "gt": "a tous jours nous avons fait metre nostre seel en ces presentes lettres. Donné a Paris",
+      "hyp": "acousjeurs, nous avons fait metre nostre seel en ces presentes lettres. Donné a Paris",
+      "cer": 0.05813953488372093,
+      "wer": 0.1875,
+      "cer_np": 0.047058823529411764,
+      "wer_np": 0.1875,
+      "rc": 0
+    },
+    {
+      "img": "line26.jpg",
+      "gt": "capellam Villarii, ecclesiam Ville Dei cum appenditiis",
+      "hyp": "capellam Villarii ; ecclesiam ville Dei cum appendii",
+      "cer": 0.09259259259259259,
+      "wer": 0.42857142857142855,
+      "cer_np": 0.07547169811320754,
+      "wer_np": 0.14285714285714285,
+      "rc": 0
+    },
+    {
+      "img": "line27.jpg",
+      "gt": "preceptori et fratribus in dictis viginti sex solidos parisis annui census super domum",
+      "hyp": "preceptori et fratribus in dictis viginti sex solidos parisiensium annu census super domum",
+      "cer": 0.06976744186046512,
+      "wer": 0.15384615384615385,
+      "cer_np": 0.06976744186046512,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line28.jpg",
+      "gt": "mortem ejus acciperent eo tamen tenore, ut apud Molismum sepulturam et fratrum sotietatem",
+      "hyp": "mortem ejus acciperent, eotaen tenore ut apud Molismum sepulturam et fratrum sotietatem",
+      "cer": 0.0449438202247191,
+      "wer": 0.3076923076923077,
+      "cer_np": 0.022727272727272728,
+      "wer_np": 0.15384615384615385,
+      "rc": 0
+    },
+    {
+      "img": "line29.jpg",
+      "gt": "que invente erant vel veniebant ibidem a festo Sancti Andree",
+      "hyp": "que invente erant vel veniebant ibidem a festo Sancti Andree",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line30.jpg",
+      "gt": "si Adam de Betonessart miles vel heredes",
+      "hyp": "si Adam de Betonessart miles vel heredes",
+      "cer": 0.0,
+      "wer": 0.0,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line31.jpg",
+      "gt": "cunctis astantibus. Hujus donationis testes sunt isti : Achadeus, Hugo Plaanete, Poncius Gigans, Hugo Pauper, Hugo",
+      "hyp": "cunctis astantibus. Hujus donationis testes sunt isti,: Achadeus, Hugo Plaanete, Poncius Gigans Hugo Pauper Hugo",
+      "cer": 0.02631578947368421,
+      "wer": 0.25,
+      "cer_np": 0.009259259259259259,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line32.jpg",
+      "gt": "Nous fesonz a savoir que par devant nous",
+      "hyp": "Nous fesonz asavoir que par devant nous",
+      "cer": 0.025,
+      "wer": 0.25,
+      "cer_np": 0.025,
+      "wer_np": 0.25,
+      "rc": 0
+    },
+    {
+      "img": "line33.jpg",
+      "gt": "Omnibus presentes litteras inspecturis ego Ansellus",
+      "hyp": "Omnibus presentes litteras inspecturis, Ego Anfellus",
+      "cer": 0.0392156862745098,
+      "wer": 0.3333333333333333,
+      "cer_np": 0.0196078431372549,
+      "wer_np": 0.16666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line34.jpg",
+      "gt": "conventus, universis presentes litteras",
+      "hyp": "conventus universis presentes litteras",
+      "cer": 0.02564102564102564,
+      "wer": 0.25,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line35.jpg",
+      "gt": "gusto. | Cognovit iniure presbiter de",
+      "hyp": "Gusto. |",
+      "cer": 0.7837837837837838,
+      "wer": 0.6666666666666666,
+      "cer_np": 0.8055555555555556,
+      "wer_np": 0.6666666666666666,
+      "rc": 0
+    },
+    {
+      "img": "line36.jpg",
+      "gt": "dicta nemora custodienda, qui dicti",
+      "hyp": "dicta nemora custodienda. Qui dicti",
+      "cer": 0.02857142857142857,
+      "wer": 0.2,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line37.jpg",
+      "gt": "murum super eosdem fossatos, ex communi assensu Capituli,",
+      "hyp": "murum super eosdem fossatos ex communi assensu Capituli.",
+      "cer": 0.03508771929824561,
+      "wer": 0.25,
+      "cer_np": 0.0,
+      "wer_np": 0.0,
+      "rc": 0
+    },
+    {
+      "img": "line38.jpg",
+      "gt": "volumus, tam presentibus quam fu¬",
+      "hyp": "volumus tam presentibus quam fu¬",
+      "cer": 0.0625,
+      "wer": 0.4,
+      "cer_np": 0.03225806451612903,
+      "wer_np": 0.2,
+      "rc": 0
+    },
+    {
+      "img": "line39.jpg",
+      "gt": "VI sous V deniers parisis avecques lesdictes forez et boiz en recompenssation de la terre de",
+      "hyp": "III sous V denters pararisis aveques lesdictes fouz et boiz en recompessation d la terre de",
+      "cer": 0.10869565217391304,
+      "wer": 0.4375,
+      "cer_np": 0.10869565217391304,
+      "wer_np": 0.4375,
+      "rc": 0
+    }
+  ]
+}

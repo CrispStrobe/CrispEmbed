@@ -1567,6 +1567,7 @@ static int cli_main(int argc, char ** argv) {
             if (n == "lector") return 27;
             if (n == "waraqa") return 28;
             if (n == "heocr") return 29;
+            if (n == "pylaia") return 30;
             if (n == "lfm2-vl" || n == "lfm2_vl") return 19;
             return 0; // dbnet_trocr
         };
@@ -1620,6 +1621,12 @@ static int cli_main(int argc, char ** argv) {
             }
             if (eid == 29 && !core_env::on("CRISPEMBED_HEOCR_OCR")) {
                 fprintf(stderr, "error: heocr needs CRISPEMBED_HEOCR_OCR=1 (DBNet + HeOCR Hebrew line reader)\n");
+                return 1;
+            }
+            if (eid == 30 && !core_env::on("CRISPEMBED_PYLAIA_OCR")) {
+                fprintf(
+                    stderr,
+                    "error: pylaia needs CRISPEMBED_PYLAIA_OCR=1 (DBNet + PyLaia HOME-Alcar Latin line CRNN-CTC)\n");
                 return 1;
             }
             if (eid == 24) {
@@ -1743,6 +1750,7 @@ static int cli_main(int argc, char ** argv) {
                                      : (eid == 17) ? "easyocr-english-g2"
                                      : (eid == 28) ? "waraqa-v1"
                                      : (eid == 29) ? "heocr-handwriting-v1.4"
+                                     : (eid == 30) ? "pylaia-home-alcar"
                                                    : "qwen2vl-ocr";
                 mb = resolve(ocr_rec_path.empty() ? rdflt : ocr_rec_path);
                 if ((eid == 0 || eid == 1) && (ma.empty() || mb.empty())) {
@@ -2494,7 +2502,7 @@ static int cli_main(int argc, char ** argv) {
             if (meta) {
                 const std::string arch = core_gguf::kv_str(meta, "general.architecture", "");
                 const bool line_recognizer =
-                    arch == "tesseract_lstm" || arch == "waraqa" || arch == "heocr" ||
+                    arch == "tesseract_lstm" || arch == "waraqa" || arch == "heocr" || arch == "pylaia" ||
                     (arch == "ppocrv6" && core_gguf::kv_str(meta, "ppocrv6.kind", "") == "rec");
                 core_gguf::free_metadata(meta);
                 int iw = 0, ih = 0, ic = 0;

@@ -1,0 +1,2513 @@
+{
+  "model": "Teklia/pylaia-home-alcar (revision 6eb4072a2251b5c1dcce6641afe51b8c351fff86)",
+  "source_gguf": "pylaia-home-alcar-f16.gguf (10,740,768 B, 34 tensors: 17 F16 weights + 17 F32 biases)",
+  "lines": [
+    "line00.png",
+    "line01.png",
+    "line02.png",
+    "line03.png",
+    "line04.png",
+    "line05.png",
+    "line06.png",
+    "line07.png",
+    "line08.png"
+  ],
+  "lines_note": "first 9 rows of Teklia/HOME-Alcar-line test (MIT) converted losslessly to PNG; references are actual PyTorch intermediates from tools/dump_pylaia_reference.py (19 stages each, 21 diff entries incl. input_image/decoded/argmax; 1472 total timesteps)",
+  "diff_binary": "build/test-pylaia-diff <gguf> <reference.gguf> <line.png>",
+  "acceptance": "F32/F16: all stage rows cos_min >= 0.999, decoded text equal, 0 argmax mismatches. Quantized recipes are judged by decoded text equality, argmax mismatches and logits cos_global (per-stage row counts are recorded but fragile rows dominate them).",
+  "tensor_layout_note": "crispembed-quantize guard keeps the 4 conv weights F16 and all 17 bias tensors F32; all 13 RNN/linear matrices have ne0 (768, 512, 256) divisible by 256, so q6_k/q5_k/q4_k land as requested on every matrix (13 Q*_K). Base q8_0/q4_0/iq4_nl/q5_0 likewise apply to all 13 matrices.",
+  "recipes": {
+    "f32": {
+      "base": "f32",
+      "bytes": 21427264,
+      "tensor_types": {
+        "F32": 34
+      },
+      "lines": 9,
+      "lines_exact": 9,
+      "bad_lines": [],
+      "argmax_mismatches": 0,
+      "steps": 1472,
+      "logits_cos_min": 1.0,
+      "logits_cos_global_min": 1.0,
+      "logits_cos_global_mean": 1.0,
+      "stage_fail_counts_per_line": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 0,
+          "steps": 161,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": true,
+          "decoded": "communiri. Actum anno Domini millesimo ducentsimo quadreagesimo octa¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 0,
+          "steps": 148,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 0,
+          "steps": 157,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 0,
+          "steps": 174,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        }
+      ]
+    },
+    "f16": {
+      "base": "f16",
+      "bytes": 10740768,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 17
+      },
+      "lines": 9,
+      "lines_exact": 9,
+      "bad_lines": [],
+      "argmax_mismatches": 0,
+      "steps": 1472,
+      "logits_cos_min": 0.9999997,
+      "logits_cos_global_min": 1.0,
+      "logits_cos_global_mean": 1.0,
+      "stage_fail_counts_per_line": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 0.9999999,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 0,
+          "steps": 161,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": true,
+          "decoded": "communiri. Actum anno Domini millesimo ducentsimo quadreagesimo octa¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 0.9999997,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 0,
+          "steps": 148,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 0,
+          "steps": 157,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 0,
+          "steps": 174,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 1.0,
+          "logits_cos_min": 1.0,
+          "stage_fail_count": 0
+        }
+      ]
+    },
+    "q8_0": {
+      "base": "f16",
+      "bytes": 5763232,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q8_0": 13
+      },
+      "lines": 9,
+      "lines_exact": 9,
+      "bad_lines": [],
+      "argmax_mismatches": 4,
+      "steps": 1472,
+      "logits_cos_min": 0.9999776,
+      "logits_cos_global_min": 0.9999943,
+      "logits_cos_global_mean": 0.9999953,
+      "stage_fail_counts_per_line": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999961,
+          "logits_cos_min": 0.9999964,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 0.9999946,
+          "logits_cos_min": 0.9999948,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 1,
+          "steps": 161,
+          "logits_cos_global": 0.9999954,
+          "logits_cos_min": 0.9999914,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": true,
+          "decoded": "communiri. Actum anno Domini millesimo ducentsimo quadreagesimo octa¬",
+          "argmax_mismatches": 1,
+          "steps": 172,
+          "logits_cos_global": 0.9999954,
+          "logits_cos_min": 0.9999874,
+          "stage_fail_count": 2
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 1,
+          "steps": 148,
+          "logits_cos_global": 0.9999946,
+          "logits_cos_min": 0.9999884,
+          "stage_fail_count": 1
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 0,
+          "steps": 157,
+          "logits_cos_global": 0.9999946,
+          "logits_cos_min": 0.9999935,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9999943,
+          "logits_cos_min": 0.9999776,
+          "stage_fail_count": 2
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9999961,
+          "logits_cos_min": 0.9999965,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 0.999997,
+          "logits_cos_min": 0.9999963,
+          "stage_fail_count": 0
+        }
+      ]
+    },
+    "q6_k": {
+      "base": "f16",
+      "bytes": 4477376,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q6_K": 13
+      },
+      "lines": 9,
+      "lines_exact": 8,
+      "bad_lines": [
+        "line03.png"
+      ],
+      "argmax_mismatches": 14,
+      "steps": 1472,
+      "logits_cos_min": 0.9981502,
+      "logits_cos_global_min": 0.9998564,
+      "logits_cos_global_mean": 0.999958,
+      "stage_fail_counts_per_line": [
+        3,
+        4,
+        3,
+        4,
+        3,
+        5,
+        3,
+        3,
+        3
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999746,
+          "logits_cos_min": 0.9999619,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 0.9999662,
+          "logits_cos_min": 0.9999132,
+          "stage_fail_count": 4
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 2,
+          "steps": 161,
+          "logits_cos_global": 0.9999434,
+          "logits_cos_min": 0.999556,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 8,
+          "steps": 172,
+          "logits_cos_global": 0.9998564,
+          "logits_cos_min": 0.9981502,
+          "stage_fail_count": 4
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 2,
+          "steps": 148,
+          "logits_cos_global": 0.9999691,
+          "logits_cos_min": 0.9999558,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 2,
+          "steps": 157,
+          "logits_cos_global": 0.9999682,
+          "logits_cos_min": 0.9999154,
+          "stage_fail_count": 5
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9999813,
+          "logits_cos_min": 0.9999748,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 0,
+          "steps": 174,
+          "logits_cos_global": 0.9999802,
+          "logits_cos_min": 0.9999761,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 0.9999828,
+          "logits_cos_min": 0.9999664,
+          "stage_fail_count": 3
+        }
+      ]
+    },
+    "q5_k": {
+      "base": "f16",
+      "bytes": 3772192,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q5_K": 13
+      },
+      "lines": 9,
+      "lines_exact": 7,
+      "bad_lines": [
+        "line03.png",
+        "line07.png"
+      ],
+      "argmax_mismatches": 21,
+      "steps": 1472,
+      "logits_cos_min": 0.9849488,
+      "logits_cos_global_min": 0.998897,
+      "logits_cos_global_mean": 0.9998076,
+      "stage_fail_counts_per_line": [
+        7,
+        7,
+        8,
+        10,
+        8,
+        8,
+        7,
+        8,
+        7
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999182,
+          "logits_cos_min": 0.9999121,
+          "stage_fail_count": 7
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 1,
+          "steps": 172,
+          "logits_cos_global": 0.9999043,
+          "logits_cos_min": 0.9998285,
+          "stage_fail_count": 7
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 2,
+          "steps": 161,
+          "logits_cos_global": 0.9999077,
+          "logits_cos_min": 0.9996498,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 13,
+          "steps": 172,
+          "logits_cos_global": 0.998897,
+          "logits_cos_min": 0.9849488,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 1,
+          "steps": 148,
+          "logits_cos_global": 0.9999321,
+          "logits_cos_min": 0.9999395,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 1,
+          "steps": 157,
+          "logits_cos_global": 0.999922,
+          "logits_cos_min": 0.9999171,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 1,
+          "steps": 218,
+          "logits_cos_global": 0.9999406,
+          "logits_cos_min": 0.999927,
+          "stage_fail_count": 7
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": false,
+          "decoded": "et deffendent in judicio et extra juderis sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9999251,
+          "logits_cos_min": 0.9998847,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 1,
+          "steps": 158,
+          "logits_cos_global": 0.999921,
+          "logits_cos_min": 0.9999133,
+          "stage_fail_count": 7
+        }
+      ]
+    },
+    "q4_k": {
+      "base": "f16",
+      "bytes": 3108512,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q4_K": 13
+      },
+      "lines": 9,
+      "lines_exact": 5,
+      "bad_lines": [
+        "line01.png",
+        "line03.png",
+        "line04.png",
+        "line05.png"
+      ],
+      "argmax_mismatches": 30,
+      "steps": 1472,
+      "logits_cos_min": 0.9965422,
+      "logits_cos_global_min": 0.9994417,
+      "logits_cos_global_mean": 0.9996443,
+      "stage_fail_counts_per_line": [
+        9,
+        9,
+        10,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.999755,
+          "logits_cos_min": 0.9993824,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": false,
+          "decoded": "quatre mille livres de Tournoiz poiez, si con¬",
+          "argmax_mismatches": 5,
+          "steps": 172,
+          "logits_cos_global": 0.9996629,
+          "logits_cos_min": 0.999414,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 5,
+          "steps": 161,
+          "logits_cos_global": 0.9995828,
+          "logits_cos_min": 0.9988534,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 10,
+          "steps": 172,
+          "logits_cos_global": 0.9994417,
+          "logits_cos_min": 0.9965422,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": false,
+          "decoded": "sentem paginam sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 3,
+          "steps": 148,
+          "logits_cos_global": 0.9995306,
+          "logits_cos_min": 0.99926,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": false,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce ilne",
+          "argmax_mismatches": 5,
+          "steps": 157,
+          "logits_cos_global": 0.9996368,
+          "logits_cos_min": 0.9994317,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9997234,
+          "logits_cos_min": 0.9997777,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9997057,
+          "logits_cos_min": 0.9996513,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 1,
+          "steps": 158,
+          "logits_cos_global": 0.9997597,
+          "logits_cos_min": 0.9996949,
+          "stage_fail_count": 9
+        }
+      ]
+    },
+    "q4_0": {
+      "base": "f16",
+      "bytes": 3108512,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q4_0": 13
+      },
+      "lines": 9,
+      "lines_exact": 3,
+      "bad_lines": [
+        "line00.png",
+        "line01.png",
+        "line02.png",
+        "line03.png",
+        "line04.png",
+        "line07.png"
+      ],
+      "argmax_mismatches": 38,
+      "steps": 1472,
+      "logits_cos_min": 0.9853185,
+      "logits_cos_global_min": 0.9986818,
+      "logits_cos_global_mean": 0.9994206,
+      "stage_fail_counts_per_line": [
+        9,
+        9,
+        9,
+        10,
+        9,
+        10,
+        9,
+        9,
+        9
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": false,
+          "decoded": "pud Regniacum in Valle Vi¬",
+          "argmax_mismatches": 1,
+          "steps": 112,
+          "logits_cos_global": 0.9995551,
+          "logits_cos_min": 0.9993535,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": false,
+          "decoded": "quatre mille livres de Tournoiz poiez, si co¬",
+          "argmax_mismatches": 4,
+          "steps": 172,
+          "logits_cos_global": 0.9995398,
+          "logits_cos_min": 0.9990048,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": false,
+          "decoded": "predicta viaria possidebit atque percipiet, et prenotatus annone mo¬",
+          "argmax_mismatches": 3,
+          "steps": 161,
+          "logits_cos_global": 0.9995384,
+          "logits_cos_min": 0.9994006,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 13,
+          "steps": 172,
+          "logits_cos_global": 0.9986818,
+          "logits_cos_min": 0.9853185,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": false,
+          "decoded": "sentem paginam sicut in ipsius Galcherii auctenuco",
+          "argmax_mismatches": 6,
+          "steps": 148,
+          "logits_cos_global": 0.999413,
+          "logits_cos_min": 0.9993624,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 6,
+          "steps": 157,
+          "logits_cos_global": 0.9994216,
+          "logits_cos_min": 0.9989401,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 1,
+          "steps": 218,
+          "logits_cos_global": 0.9995542,
+          "logits_cos_min": 0.9993888,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": false,
+          "decoded": "et deffendent in judicio et extra judei, sumptibus suis",
+          "argmax_mismatches": 2,
+          "steps": 174,
+          "logits_cos_global": 0.9995163,
+          "logits_cos_min": 0.9994697,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 2,
+          "steps": 158,
+          "logits_cos_global": 0.9995654,
+          "logits_cos_min": 0.9990379,
+          "stage_fail_count": 9
+        }
+      ]
+    },
+    "iq4_nl": {
+      "base": "f16",
+      "bytes": 3108512,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "IQ4_NL": 13
+      },
+      "lines": 9,
+      "lines_exact": 6,
+      "bad_lines": [
+        "line03.png",
+        "line04.png",
+        "line07.png"
+      ],
+      "argmax_mismatches": 32,
+      "steps": 1472,
+      "logits_cos_min": 0.9889199,
+      "logits_cos_global_min": 0.9991195,
+      "logits_cos_global_mean": 0.9995885,
+      "stage_fail_counts_per_line": [
+        9,
+        10,
+        9,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 1,
+          "steps": 112,
+          "logits_cos_global": 0.9995822,
+          "logits_cos_min": 0.9993871,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 5,
+          "steps": 172,
+          "logits_cos_global": 0.9995877,
+          "logits_cos_min": 0.9989857,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 6,
+          "steps": 161,
+          "logits_cos_global": 0.9996424,
+          "logits_cos_min": 0.9991989,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 10,
+          "steps": 172,
+          "logits_cos_global": 0.9991195,
+          "logits_cos_min": 0.9889199,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": false,
+          "decoded": "sentem paginam sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 2,
+          "steps": 148,
+          "logits_cos_global": 0.9995821,
+          "logits_cos_min": 0.9993647,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 2,
+          "steps": 157,
+          "logits_cos_global": 0.9996551,
+          "logits_cos_min": 0.9995538,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 2,
+          "steps": 218,
+          "logits_cos_global": 0.9997405,
+          "logits_cos_min": 0.9997094,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": false,
+          "decoded": "et deffendent in judicio et extra juderii, sumptibus suis",
+          "argmax_mismatches": 2,
+          "steps": 174,
+          "logits_cos_global": 0.9996806,
+          "logits_cos_min": 0.9996217,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 2,
+          "steps": 158,
+          "logits_cos_global": 0.9997061,
+          "logits_cos_min": 0.9992174,
+          "stage_fail_count": 9
+        }
+      ]
+    },
+    "q5_0": {
+      "base": "f16",
+      "bytes": 3772192,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q5_0": 13
+      },
+      "lines": 9,
+      "lines_exact": 6,
+      "bad_lines": [
+        "line03.png",
+        "line04.png",
+        "line07.png"
+      ],
+      "argmax_mismatches": 30,
+      "steps": 1472,
+      "logits_cos_min": 0.9866035,
+      "logits_cos_global_min": 0.9990084,
+      "logits_cos_global_mean": 0.9997835,
+      "stage_fail_counts_per_line": [
+        9,
+        9,
+        9,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 1,
+          "steps": 112,
+          "logits_cos_global": 0.9998769,
+          "logits_cos_min": 0.9998655,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 4,
+          "steps": 172,
+          "logits_cos_global": 0.9998661,
+          "logits_cos_min": 0.9997444,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 2,
+          "steps": 161,
+          "logits_cos_global": 0.9998957,
+          "logits_cos_min": 0.9997452,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 13,
+          "steps": 172,
+          "logits_cos_global": 0.9990084,
+          "logits_cos_min": 0.9866035,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": false,
+          "decoded": "sentem paginam sicut in ipsius Galcherii auctenuco",
+          "argmax_mismatches": 4,
+          "steps": 148,
+          "logits_cos_global": 0.9998448,
+          "logits_cos_min": 0.9997993,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 2,
+          "steps": 157,
+          "logits_cos_global": 0.9998685,
+          "logits_cos_min": 0.9997571,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 1,
+          "steps": 218,
+          "logits_cos_global": 0.9998931,
+          "logits_cos_min": 0.9998818,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": false,
+          "decoded": "et deffendent in judicio et extra juderis sumptibus suis",
+          "argmax_mismatches": 2,
+          "steps": 174,
+          "logits_cos_global": 0.9998896,
+          "logits_cos_min": 0.999837,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 1,
+          "steps": 158,
+          "logits_cos_global": 0.9999081,
+          "logits_cos_min": 0.9997817,
+          "stage_fail_count": 9
+        }
+      ]
+    },
+    "q8_0_linear_f16": {
+      "base": "f16",
+      "bytes": 5825632,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 5,
+        "Q8_0": 12
+      },
+      "lines": 9,
+      "lines_exact": 8,
+      "bad_lines": [
+        "line04.png"
+      ],
+      "argmax_mismatches": 5,
+      "steps": 1472,
+      "logits_cos_min": 0.9999788,
+      "logits_cos_global_min": 0.9999952,
+      "logits_cos_global_mean": 0.9999964,
+      "stage_fail_counts_per_line": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999974,
+          "logits_cos_min": 0.9999979,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 0.9999958,
+          "logits_cos_min": 0.9999963,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 0,
+          "steps": 161,
+          "logits_cos_global": 0.9999964,
+          "logits_cos_min": 0.9999915,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": true,
+          "decoded": "communiri. Actum anno Domini millesimo ducentsimo quadreagesimo octa¬",
+          "argmax_mismatches": 1,
+          "steps": 172,
+          "logits_cos_global": 0.9999961,
+          "logits_cos_min": 0.9999891,
+          "stage_fail_count": 2
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": false,
+          "decoded": "sentem paginam sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 2,
+          "steps": 148,
+          "logits_cos_global": 0.9999954,
+          "logits_cos_min": 0.9999884,
+          "stage_fail_count": 1
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 1,
+          "steps": 157,
+          "logits_cos_global": 0.9999959,
+          "logits_cos_min": 0.9999942,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9999952,
+          "logits_cos_min": 0.9999788,
+          "stage_fail_count": 2
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9999973,
+          "logits_cos_min": 0.9999982,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 0.9999977,
+          "logits_cos_min": 0.9999965,
+          "stage_fail_count": 0
+        }
+      ]
+    },
+    "q6_k_linear_f16": {
+      "base": "f16",
+      "bytes": 4555872,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 5,
+        "Q6_K": 12
+      },
+      "lines": 9,
+      "lines_exact": 8,
+      "bad_lines": [
+        "line03.png"
+      ],
+      "argmax_mismatches": 15,
+      "steps": 1472,
+      "logits_cos_min": 0.9981123,
+      "logits_cos_global_min": 0.9998609,
+      "logits_cos_global_mean": 0.9999637,
+      "stage_fail_counts_per_line": [
+        3,
+        4,
+        3,
+        4,
+        3,
+        5,
+        3,
+        3,
+        3
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999797,
+          "logits_cos_min": 0.9999651,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 0.9999725,
+          "logits_cos_min": 0.9999201,
+          "stage_fail_count": 4
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 3,
+          "steps": 161,
+          "logits_cos_global": 0.9999499,
+          "logits_cos_min": 0.9995694,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 8,
+          "steps": 172,
+          "logits_cos_global": 0.9998609,
+          "logits_cos_min": 0.9981123,
+          "stage_fail_count": 4
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 2,
+          "steps": 148,
+          "logits_cos_global": 0.9999747,
+          "logits_cos_min": 0.9999633,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 2,
+          "steps": 157,
+          "logits_cos_global": 0.999975,
+          "logits_cos_min": 0.9999229,
+          "stage_fail_count": 5
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9999864,
+          "logits_cos_min": 0.9999787,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 0,
+          "steps": 174,
+          "logits_cos_global": 0.9999859,
+          "logits_cos_min": 0.9999817,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 0.9999883,
+          "logits_cos_min": 0.9999773,
+          "stage_fail_count": 3
+        }
+      ]
+    },
+    "q6_k_linear_q8": {
+      "base": "f16",
+      "bytes": 4493472,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q8_0": 1,
+        "Q6_K": 12
+      },
+      "lines": 9,
+      "lines_exact": 8,
+      "bad_lines": [
+        "line03.png"
+      ],
+      "argmax_mismatches": 14,
+      "steps": 1472,
+      "logits_cos_min": 0.9980757,
+      "logits_cos_global_min": 0.9998606,
+      "logits_cos_global_mean": 0.9999628,
+      "stage_fail_counts_per_line": [
+        3,
+        4,
+        3,
+        4,
+        3,
+        5,
+        3,
+        3,
+        3
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999786,
+          "logits_cos_min": 0.9999624,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 0.9999713,
+          "logits_cos_min": 0.9999223,
+          "stage_fail_count": 4
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 3,
+          "steps": 161,
+          "logits_cos_global": 0.9999493,
+          "logits_cos_min": 0.9995766,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 8,
+          "steps": 172,
+          "logits_cos_global": 0.9998606,
+          "logits_cos_min": 0.9980757,
+          "stage_fail_count": 4
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 2,
+          "steps": 148,
+          "logits_cos_global": 0.9999735,
+          "logits_cos_min": 0.9999629,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 1,
+          "steps": 157,
+          "logits_cos_global": 0.9999741,
+          "logits_cos_min": 0.999922,
+          "stage_fail_count": 5
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9999857,
+          "logits_cos_min": 0.9999778,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 0,
+          "steps": 174,
+          "logits_cos_global": 0.9999843,
+          "logits_cos_min": 0.9999806,
+          "stage_fail_count": 3
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 0.9999878,
+          "logits_cos_min": 0.999976,
+          "stage_fail_count": 3
+        }
+      ]
+    },
+    "q5_k_linear_f16": {
+      "base": "f16",
+      "bytes": 3859552,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 5,
+        "Q5_K": 12
+      },
+      "lines": 9,
+      "lines_exact": 7,
+      "bad_lines": [
+        "line03.png",
+        "line07.png"
+      ],
+      "argmax_mismatches": 19,
+      "steps": 1472,
+      "logits_cos_min": 0.9849846,
+      "logits_cos_global_min": 0.9989192,
+      "logits_cos_global_mean": 0.9998285,
+      "stage_fail_counts_per_line": [
+        7,
+        7,
+        8,
+        10,
+        8,
+        8,
+        7,
+        8,
+        7
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999379,
+          "logits_cos_min": 0.9999435,
+          "stage_fail_count": 7
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 1,
+          "steps": 172,
+          "logits_cos_global": 0.9999248,
+          "logits_cos_min": 0.9998423,
+          "stage_fail_count": 7
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 2,
+          "steps": 161,
+          "logits_cos_global": 0.999929,
+          "logits_cos_min": 0.9996377,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 13,
+          "steps": 172,
+          "logits_cos_global": 0.9989192,
+          "logits_cos_min": 0.9849846,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 1,
+          "steps": 148,
+          "logits_cos_global": 0.9999546,
+          "logits_cos_min": 0.9999554,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 0,
+          "steps": 157,
+          "logits_cos_global": 0.9999446,
+          "logits_cos_min": 0.9999682,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 1,
+          "steps": 218,
+          "logits_cos_global": 0.999961,
+          "logits_cos_min": 0.9999727,
+          "stage_fail_count": 7
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": false,
+          "decoded": "et deffendent in judicio et extra juderis sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9999451,
+          "logits_cos_min": 0.9999149,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 0.9999399,
+          "logits_cos_min": 0.9999346,
+          "stage_fail_count": 7
+        }
+      ]
+    },
+    "q5_k_linear_q8": {
+      "base": "f16",
+      "bytes": 3797152,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q8_0": 1,
+        "Q5_K": 12
+      },
+      "lines": 9,
+      "lines_exact": 7,
+      "bad_lines": [
+        "line03.png",
+        "line07.png"
+      ],
+      "argmax_mismatches": 19,
+      "steps": 1472,
+      "logits_cos_min": 0.9850109,
+      "logits_cos_global_min": 0.9989164,
+      "logits_cos_global_mean": 0.9998272,
+      "stage_fail_counts_per_line": [
+        7,
+        7,
+        8,
+        10,
+        8,
+        8,
+        7,
+        8,
+        7
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999389,
+          "logits_cos_min": 0.9999426,
+          "stage_fail_count": 7
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 1,
+          "steps": 172,
+          "logits_cos_global": 0.9999227,
+          "logits_cos_min": 0.9998408,
+          "stage_fail_count": 7
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 2,
+          "steps": 161,
+          "logits_cos_global": 0.9999288,
+          "logits_cos_min": 0.9996403,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 13,
+          "steps": 172,
+          "logits_cos_global": 0.9989164,
+          "logits_cos_min": 0.9850109,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 1,
+          "steps": 148,
+          "logits_cos_global": 0.9999532,
+          "logits_cos_min": 0.9999553,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 0,
+          "steps": 157,
+          "logits_cos_global": 0.9999437,
+          "logits_cos_min": 0.9999666,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 1,
+          "steps": 218,
+          "logits_cos_global": 0.9999601,
+          "logits_cos_min": 0.9999712,
+          "stage_fail_count": 7
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": false,
+          "decoded": "et deffendent in judicio et extra juderis sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9999433,
+          "logits_cos_min": 0.9999142,
+          "stage_fail_count": 8
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 0.9999375,
+          "logits_cos_min": 0.9999331,
+          "stage_fail_count": 7
+        }
+      ]
+    },
+    "q4_k_linear_f16": {
+      "base": "f16",
+      "bytes": 3204192,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 5,
+        "Q4_K": 12
+      },
+      "lines": 9,
+      "lines_exact": 6,
+      "bad_lines": [
+        "line01.png",
+        "line03.png",
+        "line05.png"
+      ],
+      "argmax_mismatches": 27,
+      "steps": 1472,
+      "logits_cos_min": 0.9969665,
+      "logits_cos_global_min": 0.999534,
+      "logits_cos_global_mean": 0.9997238,
+      "stage_fail_counts_per_line": [
+        9,
+        9,
+        10,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9998329,
+          "logits_cos_min": 0.9994681,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": false,
+          "decoded": "quatre mille livres de Tournoiz poiez, si con¬",
+          "argmax_mismatches": 5,
+          "steps": 172,
+          "logits_cos_global": 0.9997401,
+          "logits_cos_min": 0.9996461,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 4,
+          "steps": 161,
+          "logits_cos_global": 0.999669,
+          "logits_cos_min": 0.9988917,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 10,
+          "steps": 172,
+          "logits_cos_global": 0.999534,
+          "logits_cos_min": 0.9969665,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 0,
+          "steps": 148,
+          "logits_cos_global": 0.9996107,
+          "logits_cos_min": 0.9993978,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": false,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce ilne",
+          "argmax_mismatches": 5,
+          "steps": 157,
+          "logits_cos_global": 0.9997237,
+          "logits_cos_min": 0.999645,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.999793,
+          "logits_cos_min": 0.9998509,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9997804,
+          "logits_cos_min": 0.999858,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 2,
+          "steps": 158,
+          "logits_cos_global": 0.9998307,
+          "logits_cos_min": 0.9998574,
+          "stage_fail_count": 9
+        }
+      ]
+    },
+    "q4_k_linear_q8": {
+      "base": "f16",
+      "bytes": 3141792,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q8_0": 1,
+        "Q4_K": 12
+      },
+      "lines": 9,
+      "lines_exact": 6,
+      "bad_lines": [
+        "line01.png",
+        "line03.png",
+        "line05.png"
+      ],
+      "argmax_mismatches": 25,
+      "steps": 1472,
+      "logits_cos_min": 0.9969603,
+      "logits_cos_global_min": 0.9995342,
+      "logits_cos_global_mean": 0.999721,
+      "stage_fail_counts_per_line": [
+        9,
+        9,
+        10,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9998312,
+          "logits_cos_min": 0.9994618,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": false,
+          "decoded": "quatre mille livres de Tournoiz poiez, si con¬",
+          "argmax_mismatches": 5,
+          "steps": 172,
+          "logits_cos_global": 0.999736,
+          "logits_cos_min": 0.9996439,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 4,
+          "steps": 161,
+          "logits_cos_global": 0.9996634,
+          "logits_cos_min": 0.9988856,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 9,
+          "steps": 172,
+          "logits_cos_global": 0.9995342,
+          "logits_cos_min": 0.9969603,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": true,
+          "decoded": "sentem paginam, sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 0,
+          "steps": 148,
+          "logits_cos_global": 0.9996093,
+          "logits_cos_min": 0.9993842,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": false,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce ilne",
+          "argmax_mismatches": 4,
+          "steps": 157,
+          "logits_cos_global": 0.9997196,
+          "logits_cos_min": 0.9996486,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9997929,
+          "logits_cos_min": 0.9998536,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9997759,
+          "logits_cos_min": 0.9998578,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 2,
+          "steps": 158,
+          "logits_cos_global": 0.9998262,
+          "logits_cos_min": 0.9998564,
+          "stage_fail_count": 9
+        }
+      ]
+    },
+    "q4_k_rnn_q8": {
+      "base": "f16",
+      "bytes": 5729952,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 4,
+        "Q4_K": 1,
+        "Q8_0": 12
+      },
+      "lines": 9,
+      "lines_exact": 8,
+      "bad_lines": [
+        "line04.png"
+      ],
+      "argmax_mismatches": 11,
+      "steps": 1472,
+      "logits_cos_min": 0.9996579,
+      "logits_cos_global_min": 0.9999073,
+      "logits_cos_global_mean": 0.999919,
+      "stage_fail_counts_per_line": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999229,
+          "logits_cos_min": 0.9997943,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 1,
+          "steps": 172,
+          "logits_cos_global": 0.9999189,
+          "logits_cos_min": 0.9996579,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 2,
+          "steps": 161,
+          "logits_cos_global": 0.999916,
+          "logits_cos_min": 0.9996941,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": true,
+          "decoded": "communiri. Actum anno Domini millesimo ducentsimo quadreagesimo octa¬",
+          "argmax_mismatches": 3,
+          "steps": 172,
+          "logits_cos_global": 0.9999127,
+          "logits_cos_min": 0.999689,
+          "stage_fail_count": 2
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": false,
+          "decoded": "sentem paginam sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 2,
+          "steps": 148,
+          "logits_cos_global": 0.9999179,
+          "logits_cos_min": 0.999832,
+          "stage_fail_count": 1
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 1,
+          "steps": 157,
+          "logits_cos_global": 0.9999073,
+          "logits_cos_min": 0.9997754,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9999244,
+          "logits_cos_min": 0.9998432,
+          "stage_fail_count": 2
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 0,
+          "steps": 174,
+          "logits_cos_global": 0.9999242,
+          "logits_cos_min": 0.9998356,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 2,
+          "steps": 158,
+          "logits_cos_global": 0.9999264,
+          "logits_cos_min": 0.9997954,
+          "stage_fail_count": 0
+        }
+      ]
+    },
+    "q4_k_linear_f16_ih_f16": {
+      "base": "f16",
+      "bytes": 8479840,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 11,
+        "Q4_K": 6
+      },
+      "lines": 9,
+      "lines_exact": 4,
+      "bad_lines": [
+        "line01.png",
+        "line03.png",
+        "line04.png",
+        "line05.png",
+        "line07.png"
+      ],
+      "argmax_mismatches": 26,
+      "steps": 1472,
+      "logits_cos_min": 0.9854323,
+      "logits_cos_global_min": 0.9988554,
+      "logits_cos_global_mean": 0.9996921,
+      "stage_fail_counts_per_line": [
+        9,
+        9,
+        9,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9998264,
+          "logits_cos_min": 0.9996449,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": false,
+          "decoded": "quatre mille livres de Tournoiz poiez, si con¬",
+          "argmax_mismatches": 3,
+          "steps": 172,
+          "logits_cos_global": 0.9998127,
+          "logits_cos_min": 0.9998847,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 3,
+          "steps": 161,
+          "logits_cos_global": 0.9997726,
+          "logits_cos_min": 0.9991016,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 11,
+          "steps": 172,
+          "logits_cos_global": 0.9988554,
+          "logits_cos_min": 0.9854323,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": false,
+          "decoded": "sentem paginam sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 2,
+          "steps": 148,
+          "logits_cos_global": 0.9997179,
+          "logits_cos_min": 0.9996195,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": false,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce ilne",
+          "argmax_mismatches": 3,
+          "steps": 157,
+          "logits_cos_global": 0.999778,
+          "logits_cos_min": 0.9997262,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9998397,
+          "logits_cos_min": 0.9997937,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": false,
+          "decoded": "et deffendent in judicio et extra judei, sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9997913,
+          "logits_cos_min": 0.9997115,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 3,
+          "steps": 158,
+          "logits_cos_global": 0.9998348,
+          "logits_cos_min": 0.9998372,
+          "stage_fail_count": 9
+        }
+      ]
+    },
+    "q4_k_linear_f16_ih_q8": {
+      "base": "f16",
+      "bytes": 5039200,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 5,
+        "Q4_K": 6,
+        "Q8_0": 6
+      },
+      "lines": 9,
+      "lines_exact": 4,
+      "bad_lines": [
+        "line01.png",
+        "line03.png",
+        "line04.png",
+        "line05.png",
+        "line07.png"
+      ],
+      "argmax_mismatches": 26,
+      "steps": 1472,
+      "logits_cos_min": 0.9866156,
+      "logits_cos_global_min": 0.9989581,
+      "logits_cos_global_mean": 0.999703,
+      "stage_fail_counts_per_line": [
+        9,
+        9,
+        9,
+        10,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 1,
+          "steps": 112,
+          "logits_cos_global": 0.9998263,
+          "logits_cos_min": 0.9996052,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": false,
+          "decoded": "quatre mille livres de Tournoiz poiez, si con¬",
+          "argmax_mismatches": 2,
+          "steps": 172,
+          "logits_cos_global": 0.9998221,
+          "logits_cos_min": 0.9998816,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 2,
+          "steps": 161,
+          "logits_cos_global": 0.999793,
+          "logits_cos_min": 0.9995027,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": false,
+          "decoded": "communiri. Actum anno Domini millesimo ducentesimo quadreagesimo octa¬",
+          "argmax_mismatches": 11,
+          "steps": 172,
+          "logits_cos_global": 0.9989581,
+          "logits_cos_min": 0.9866156,
+          "stage_fail_count": 10
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": false,
+          "decoded": "sentem paginam sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 2,
+          "steps": 148,
+          "logits_cos_global": 0.9996952,
+          "logits_cos_min": 0.9995799,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": false,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce ilne",
+          "argmax_mismatches": 3,
+          "steps": 157,
+          "logits_cos_global": 0.9997695,
+          "logits_cos_min": 0.999723,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.999844,
+          "logits_cos_min": 0.9998537,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": false,
+          "decoded": "et deffendent in judicio et extra judei, sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9997906,
+          "logits_cos_min": 0.9997464,
+          "stage_fail_count": 9
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 4,
+          "steps": 158,
+          "logits_cos_global": 0.9998286,
+          "logits_cos_min": 0.9998016,
+          "stage_fail_count": 9
+        }
+      ]
+    },
+    "q4_k_linear_f16_all_q8": {
+      "base": "f16",
+      "bytes": 5825632,
+      "tensor_types": {
+        "F32": 17,
+        "F16": 5,
+        "Q8_0": 12
+      },
+      "lines": 9,
+      "lines_exact": 8,
+      "bad_lines": [
+        "line04.png"
+      ],
+      "argmax_mismatches": 5,
+      "steps": 1472,
+      "logits_cos_min": 0.9999788,
+      "logits_cos_global_min": 0.9999952,
+      "logits_cos_global_mean": 0.9999964,
+      "stage_fail_counts_per_line": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "stage_count_per_line": 19,
+      "per_line": [
+        {
+          "line": "line00.png",
+          "decoded_equal": true,
+          "decoded": "pud Regniacum in Valle vi¬",
+          "argmax_mismatches": 0,
+          "steps": 112,
+          "logits_cos_global": 0.9999974,
+          "logits_cos_min": 0.9999979,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line01.png",
+          "decoded_equal": true,
+          "decoded": "quatre mille livres de tournoiz poiez, si con¬",
+          "argmax_mismatches": 0,
+          "steps": 172,
+          "logits_cos_global": 0.9999958,
+          "logits_cos_min": 0.9999963,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line02.png",
+          "decoded_equal": true,
+          "decoded": "predicta viaria possidebit atque percipiet et prenotatus annone mo¬",
+          "argmax_mismatches": 0,
+          "steps": 161,
+          "logits_cos_global": 0.9999964,
+          "logits_cos_min": 0.9999915,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line03.png",
+          "decoded_equal": true,
+          "decoded": "communiri. Actum anno Domini millesimo ducentsimo quadreagesimo octa¬",
+          "argmax_mismatches": 1,
+          "steps": 172,
+          "logits_cos_global": 0.9999961,
+          "logits_cos_min": 0.9999891,
+          "stage_fail_count": 2
+        },
+        {
+          "line": "line04.png",
+          "decoded_equal": false,
+          "decoded": "sentem paginam sicut in ipsius Galcherii auctentco",
+          "argmax_mismatches": 2,
+          "steps": 148,
+          "logits_cos_global": 0.9999954,
+          "logits_cos_min": 0.9999884,
+          "stage_fail_count": 1
+        },
+        {
+          "line": "line05.png",
+          "decoded_equal": true,
+          "decoded": "il ne doie ne ne soit tenu de faire son dit homage ne que a ce il ne",
+          "argmax_mismatches": 1,
+          "steps": 157,
+          "logits_cos_global": 0.9999959,
+          "logits_cos_min": 0.9999942,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line06.png",
+          "decoded_equal": true,
+          "decoded": "liter terminari concederent quod ipsi rogatu nostro et amore fra¬",
+          "argmax_mismatches": 0,
+          "steps": 218,
+          "logits_cos_global": 0.9999952,
+          "logits_cos_min": 0.9999788,
+          "stage_fail_count": 2
+        },
+        {
+          "line": "line07.png",
+          "decoded_equal": true,
+          "decoded": "et deffendent in judicio et extra juderi, sumptibus suis",
+          "argmax_mismatches": 1,
+          "steps": 174,
+          "logits_cos_global": 0.9999973,
+          "logits_cos_min": 0.9999982,
+          "stage_fail_count": 0
+        },
+        {
+          "line": "line08.png",
+          "decoded_equal": true,
+          "decoded": "qu’il soient deceuz en ceste vente outre la",
+          "argmax_mismatches": 0,
+          "steps": 158,
+          "logits_cos_global": 0.9999977,
+          "logits_cos_min": 0.9999965,
+          "stage_fail_count": 0
+        }
+      ]
+    }
+  },
+  "recommendation": {
+    "publish": [
+      "pylaia-home-alcar-f16.gguf (F16 reference)",
+      "pylaia-home-alcar-q8_0.gguf (plain crispembed-quantize q8_0 from F16)"
+    ],
+    "default": "f16",
+    "not_published": "q6_k/q5_k/q4_k/q4_0/iq4_nl/q5_0 and the per-tensor overrides: q6_k changes 1/9 decoded stress lines (14/1472 argmax), q4_k 4/9 (30/1472); on the 40-line panel CER is unchanged within noise (q8_0 0.0849, q6_k 0.0845, q4_k 0.0836 vs F16 0.0845) but only q8_0 keeps 9/9 stress-line text identical. q8_0 itself changes 4/1472 argmax decisions and 35/40 panel lines differ from F16 in at least one near-tie token; keep F16 as the reference and q8_0 as the conservative quant (5.76 MB). Any 4-bit publication needs a larger CER panel first.",
+    "per_tensor_findings": "linear.weight is the most sensitive single tensor (q4_k + linear.weight=q8_0 lifts 5/9->6/9 lines and 30->25 argmax mismatches; + linear.weight=f16 gives 6/9, 27), then the RNN matrices: restoring all rnn.blk.*.weight_* to q8_0 on a q4_k base gives 8/9 lines, 11/1472 argmax and logits cos_global min 0.999907 (5,729,952 B) but is still worse than plain q8_0 (9/9, 4/1472). Protecting the head on q8_0 (linear.weight=f16) makes the stress set worse (9/9->8/9), so no override beats plain q8_0."
+  }
+}

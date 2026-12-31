@@ -240,6 +240,26 @@ is required for `--ocr-engine heocr` and server engine 29 with a line GGUF in
 `CRISPEMBED_HEOCR_BENCH=1` prints preprocess/graph/decode timings to stderr.
 See [docs/heocr-ocr.md](heocr-ocr.md).
 
+### PyLaia HOME-Alcar Latin line OCR (`pylaia`; orchestrator engine 30)
+
+PyLaia HOME-Alcar (`Teklia/pylaia-home-alcar`, MIT, 5.36M parameters) reads one
+medieval Latin handwritten text line (Himanis French + HOME-Alcar training mix)
+with PyLaia's LaiaCRNN (four 3x3 conv + BatchNorm + LeakyReLU blocks, three
+stacked bidirectional LSTMs, 512->130 linear head) and decodes greedily with
+CTC. The optional upstream 6-gram character language model is not part of the
+decoder. The registry aliases `pylaia-home-alcar` (F16 default),
+`pylaia-home-alcar-f16` and `pylaia-home-alcar-q8_0` download the pinned files
+from `cstr/pylaia-home-alcar-GGUF`; rebuild them with
+`python3 models/convert-pylaia-to-gguf.py --checkpoint weights.ckpt --model model --syms syms.txt --output pylaia-home-alcar-f16.gguf --fp16`
+(add `--parity-image line.png --pylaia-src ../PyLaia --crispembed build/crispembed`
+to compare with the PyTorch reference). The stage is opt-in:
+`CRISPEMBED_PYLAIA_OCR=1` is required for `--ocr-engine pylaia` and server
+engine 30 with a line GGUF in `--ocr-rec`; the line recognizer also loads
+through the unified `-m pylaia-home-alcar` (or `-f16`/`-q8_0`) OCR model path
+by its GGUF architecture `pylaia`. `CRISPEMBED_PYLAIA_BENCH=1` prints
+preprocess/graph/decode timings to stderr. See
+[docs/pylaia-ocr.md](pylaia-ocr.md).
+
 ### MiniCPM-OCR (`minicpm-ocr`, `minicpm-ocr-q8`; orchestrator engine 23)
 
 `--ocr-engine minicpm-ocr` without a model resolves the published `minicpm-ocr`
@@ -607,7 +627,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 
 <!-- BEGIN GENERATED: tools/list_env_vars.py -->
 
-609 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
+611 `CRISPEMBED_*` variables and 227 non-prefixed variables. Kind: `on` = `core_env::on` (default off), `off` = `core_env::explicitly_off` (default on, `=0` opts out), `presence` = raw `getenv(X)` truth test (forbidden: `tests/test_env_vars_documented.py` fails on one), `value` = value read via getenv/os.environ, `set` = written by the CLI/orchestrator. Hint = nearest source comment (may be empty).
 
 ### CLI / server / examples
 
@@ -1462,6 +1482,7 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_PPOCRV6_ONESHOT_CPU_MAX_REGIONS` | value | unset | int | tuning / config | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_PPOCRV6_REC_CONFIDENCE` | on | off | bool | default-off experimental / opt-in | `src/ocr_orchestrator.cpp` |  |
 | `CRISPEMBED_PPOCRV6_WIDTH_BUCKET` | value | unset | int | tuning / config | `src/ocr_orchestrator.cpp`, `src/ppocrv6_ocr.cpp` |  |
+| `CRISPEMBED_PYLAIA_OCR` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `examples/server/server.cpp`, `src/ocr_orchestrator.cpp` | recognition (model_b). Each detected region is cropped (RGB) and recognized in turn; the decoder is greedy CTC (no external LM). |
 | `CRISPEMBED_TESSERACT_BENCH` | on | off | bool | debug | `src/ocr_orchestrator.cpp`, `src/tesseract_lstm.cpp` |  |
 | `CRISPEMBED_TESSERACT_COMPONENT_PAGESEG` | on | off | bool | default-off experimental / opt-in | `src/ocr_orchestrator.cpp`, `src/tesseract_pageseg.cpp` |  |
 | `CRISPEMBED_TESSERACT_CROP_DUMP_DIR` | value | unset | path | debug | `src/ocr_orchestrator.cpp` |  |
@@ -1629,6 +1650,12 @@ Lector 4B v2 and 2B v1 page OCR requires `CRISPEMBED_LECTOR_OCR=1` with `CRISPEM
 | `CRISPEMBED_PPOCRV6_NO_GRAPH` | on | off | bool | default-off experimental / opt-in | `examples/cli/main.cpp`, `src/ppocrv6_ocr.cpp` |  |
 | `CRISPEMBED_PPOCRV6_RGB` | on | off | bool | default-off experimental / opt-in | `src/ppocrv6_ocr.cpp` | explicit diagnostic switch so the two source formats can be compared without rebuilding the runtime. |
 | `CRISPEMBED_PPOCRV6_WIDTH_FLOOR` | value | unset | int | tuning / config | `src/ppocrv6_ocr.cpp` |  |
+
+### pylaia_ocr
+
+| Variable | Kind | Default | Type | Status | Where | Hint |
+|---|---|---|---|---|---|---|
+| `CRISPEMBED_PYLAIA_BENCH` | on | off | bool | debug | `src/pylaia_ocr.cpp` |  |
 
 ### qwen2vl_ocr
 

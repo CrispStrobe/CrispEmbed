@@ -4443,6 +4443,8 @@ OCR_ENGINE_LECTOR = 27
 OCR_ENGINE_WARAQA = 28
 # HeOCR Hebrew line reader needs CRISPEMBED_HEOCR_OCR=1.
 OCR_ENGINE_HEOCR = 29
+# PyLaia HOME-Alcar medieval Latin line reader needs CRISPEMBED_PYLAIA_OCR=1.
+OCR_ENGINE_PYLAIA = 30
 
 
 class _CrispOcrStage(ctypes.Structure):

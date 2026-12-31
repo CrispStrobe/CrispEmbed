@@ -36,6 +36,7 @@
 #include "parseq_ocr.h"
 #include "waraqa_ocr.h"
 #include "heocr_ocr.h"
+#include "pylaia_ocr.h"
 #include "ocr_detect.h"
 #include "ppocrv6_det.h"
 #include "ppocrv6_ocr.h"
@@ -384,8 +385,10 @@ struct context {
     parseq_ocr_context * parseq = nullptr;      // PARSeq scene-text recognizer (per-char conf)
     ocr_detect::context * waraqa_det = nullptr; // DBNet detection for the waraqa engine
     ocr_detect::context * heocr_det = nullptr;  // DBNet detection for the heocr engine
+    ocr_detect::context * pylaia_det = nullptr; // DBNet detection for the pylaia engine
     waraqa_ocr_context * waraqa = nullptr;      // Waraqa v1 Arabic line CTC recognizer
     heocr_ocr_context * heocr = nullptr;        // HeOCR Hebrew line reader
+    pylaia_ocr_context * pylaia = nullptr;      // PyLaia HOME-Alcar medieval Latin line reader
     scan_cleanup_ctx * clean1 = nullptr;        // tier-1 classical (model = NULL)
     scan_cleanup_ctx * clean2 = nullptr;        // tier-2 NAFNet (model = nafnet_model)
     text_sr_context * sr = nullptr;             // NAFNet-SR (low-DPI upscale)
@@ -1849,6 +1852,62 @@ static std::vector<ocr_pipeline::ocr_result> run_engine(context * ctx, const sta
         stbi_image_free(rgb);
         return results;
     }
+    case engine::pylaia: {
+        // DBNet detection (model_a) + PyLaia HOME-Alcar medieval Latin line
+        // recognition (model_b). Each detected region is cropped (RGB) and
+        // recognized in turn; the decoder is greedy CTC (no external LM).
+        if (!core_env::on("CRISPEMBED_PYLAIA_OCR")) {
+            ctx->stage_error = "pylaia engine requires CRISPEMBED_PYLAIA_OCR=1";
+            return {};
+        }
+        if (!ctx->pylaia_det) {
+            if (st.model_a.empty() || st.model_b.empty()) {
+                fprintf(stderr, "ocr_orchestrator: pylaia stage missing models (model_a=det, model_b=pylaia)\n");
+                return {};
+            }
+            if (!ocr_detect::load(&ctx->pylaia_det, st.model_a.c_str(), ctx->n_threads)) {
+                fprintf(stderr, "ocr_orchestrator: pylaia detection load failed\n");
+                ctx->pylaia_det = nullptr;
+                return {};
+            }
+        }
+        if (!ctx->pylaia) {
+            ctx->pylaia = pylaia_ocr_init(st.model_b.c_str(), ctx->n_threads);
+            if (!ctx->pylaia) {
+                fprintf(stderr, "ocr_orchestrator: pylaia load failed: %s\n", st.model_b.c_str());
+                return {};
+            }
+        }
+        auto boxes = ocr_detect::detect_file_ex(ctx->pylaia_det, path, geometry);
+        if (boxes.empty()) return {};
+        int w = 0, h = 0, c = 0;
+        unsigned char * rgb = stbi_load(path, &w, &h, &c, 3);
+        if (!rgb) return {};
+        std::vector<ocr_pipeline::ocr_result> results;
+        results.reserve(boxes.size());
+        const int pad = 2;
+        for (auto & b : boxes) {
+            int cw = 0, chh = 0;
+            auto crop = ocr_crop::extract(rgb, w, h, 3, (int)b.x, (int)b.y, (int)b.w, (int)b.h, pad, &cw, &chh);
+            if (crop.empty()) continue;
+            int len = 0;
+            const char * t = pylaia_ocr_recognize(ctx->pylaia, crop.data(), cw, chh, 3, &len);
+            if (!t || len <= 0) continue;
+            ocr_pipeline::ocr_result r;
+            r.box = b;
+            float conf = pylaia_ocr_last_confidence(ctx->pylaia);
+            int n_conf = 0;
+            const float * char_conf = pylaia_ocr_last_confidences(ctx->pylaia, &n_conf);
+            if (conf <= 0.0f) conf = b.score;
+            if (char_conf && n_conf > 0) r.char_conf.assign(char_conf, char_conf + n_conf);
+            r.confidence = conf;
+            r.rec_confidence = conf;
+            r.text = std::string(t, len);
+            if (!r.text.empty()) results.push_back(std::move(r));
+        }
+        stbi_image_free(rgb);
+        return results;
+    }
     case engine::pix2struct: {
         if (!ctx->p2s) {
             if (st.model_a.empty()) {
@@ -2701,6 +2760,8 @@ static const char * engine_name(engine e) {
         return "waraqa";
     case engine::heocr:
         return "heocr";
+    case engine::pylaia:
+        return "pylaia";
     case engine::olmocr:
         return "olmocr";
     default:
@@ -3090,6 +3151,8 @@ void free(context * ctx) {
     if (ctx->heocr_det) ocr_detect::free(ctx->heocr_det);
     if (ctx->waraqa) waraqa_ocr_free(ctx->waraqa);
     if (ctx->heocr) heocr_ocr_free(ctx->heocr);
+    if (ctx->pylaia_det) ocr_detect::free(ctx->pylaia_det);
+    if (ctx->pylaia) pylaia_ocr_free(ctx->pylaia);
     if (ctx->clean1) scan_cleanup_free(ctx->clean1);
     if (ctx->clean2) scan_cleanup_free(ctx->clean2);
     if (ctx->sr) text_sr_free(ctx->sr);

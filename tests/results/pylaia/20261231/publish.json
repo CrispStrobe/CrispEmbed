@@ -1,0 +1,105 @@
+{
+  "profile": "pylaia-home-alcar",
+  "upstream": "Teklia/pylaia-home-alcar",
+  "upstream_revision": "6eb4072a2251b5c1dcce6641afe51b8c351fff86",
+  "upstream_files": {
+    "weights.ckpt": {
+      "bytes": 42863420,
+      "sha256": "d11c5c5b6b01a8a45ab48f5433e6f86a5266b8c55fc82c68ac05cd3fe2f9c2a7"
+    },
+    "model": {
+      "bytes": 1519,
+      "sha256": "e440353b46d736f2d6ebcd5fc577bbf2e6eec0931f2c215483eb73e6c94451b0"
+    },
+    "syms.txt": {
+      "bytes": 734,
+      "sha256": "3c00fdb401470a6c76a5c6aee664f5e16a73ddd9c7437497a0825644126ca5b5"
+    },
+    "tokens.txt": {
+      "bytes": 324,
+      "sha256": "efac6cf81a9962363fdcef56c10dcc2c1964952d4c08ee77171a48615f6db68d"
+    }
+  },
+  "upstream_license": "mit",
+  "reference_source": {
+    "repo": "jpuigcerver/PyLaia",
+    "license": "MIT",
+    "commit": "b95fcbb",
+    "files": [
+      "laia/models/htr/conv_block.py",
+      "laia/models/htr/laia_crnn.py",
+      "laia/nn/image_pooling_sequencer.py",
+      "laia/nn/image_to_sequence.py",
+      "laia/data/transforms/vision/transforms.py",
+      "laia/decoders/ctc_greedy_decoder.py"
+    ]
+  },
+  "converter": "models/convert-pylaia-to-gguf.py",
+  "dumper": "tools/dump_pylaia_reference.py",
+  "destination": "cstr/pylaia-home-alcar-GGUF",
+  "hub_revision": "7d5bf46b4643ad32b74c01bd2395790d627f7a4b",
+  "private_during_upload": true,
+  "visibility_after_checks": "public",
+  "files": {
+    "f16": {
+      "filename": "pylaia-home-alcar-f16.gguf",
+      "bytes": 10740768,
+      "sha256": "8a66bc1ae65f929f44bab304e57e59ba43fc5c6e2866ccbcac353ac118ab1f52"
+    },
+    "q8_0": {
+      "filename": "pylaia-home-alcar-q8_0.gguf",
+      "bytes": 5763232,
+      "sha256": "d92a30970c93fb946422494412f8b7da6319dc63e5499f7e0cee37be9c667525"
+    }
+  },
+  "other_recipes_not_published": {
+    "q6_k": {
+      "bytes": 4477376,
+      "note": "8/9 stress lines, 14/1472 argmax; not recommended"
+    },
+    "q5_k": {
+      "bytes": 3772192,
+      "note": "7/9 stress lines, 21/1472 argmax"
+    },
+    "q4_k": {
+      "bytes": 3108512,
+      "note": "5/9 stress lines, 30/1472 argmax"
+    },
+    "q4_0": {
+      "bytes": 3108512,
+      "note": "3/9 stress lines, 38/1472 argmax"
+    },
+    "iq4_nl": {
+      "bytes": 3108512,
+      "note": "6/9 stress lines, 32/1472 argmax"
+    },
+    "q5_0": {
+      "bytes": 3772192,
+      "note": "6/9 stress lines, 30/1472 argmax"
+    }
+  },
+  "commands": [
+    "python3 models/convert-pylaia-to-gguf.py --checkpoint weights.ckpt --model model --syms syms.txt --output pylaia-home-alcar-f16.gguf --fp16",
+    "build/crispembed-quantize pylaia-home-alcar-f16.gguf pylaia-home-alcar-q8_0.gguf q8_0"
+  ],
+  "registry": {
+    "aliases": {
+      "pylaia-home-alcar": "pylaia-home-alcar-f16.gguf",
+      "pylaia-home-alcar-f16": "pylaia-home-alcar-f16.gguf",
+      "pylaia-home-alcar-q8_0": "pylaia-home-alcar-q8_0.gguf"
+    },
+    "pinning": "rows in examples/cli/model_mgr.cpp resolve 7d5bf46b4643ad32b74c01bd2395790d627f7a4b; examples/cli/model_hashes.h regenerated with tools/fetch_model_hashes.py (--check current)"
+  },
+  "evidence": {
+    "stage_parity_f32": "tests/results/pylaia/20261231/stage-parity-f32.txt (21 entries PASS cos_min=1.0000000, logits max_abs 9.9e-5, 0/112 argmax)",
+    "stage_parity_f16": "tests/results/pylaia/20261231/stage-parity-f16.txt (21 entries PASS, min cos_min 0.9997785, 0/112 argmax)",
+    "quant_sweep": "tests/results/pylaia/20261231/quant-sweep.json (9 real HOME-Alcar lines; q8_0 9/9, 4/1472)",
+    "benchmark": "tests/results/pylaia/20261231/bench-alcar40.json (F16 CER mean 0.0977 / micro 0.0845, WER mean 0.2862; Q8_0 0.0986/0.0849 vs kraken-ppocrv6-medium 0.2290/0.2407 on the same 40 lines)"
+  },
+  "readback": "Both GGUFs uploaded private, downloaded back and SHA-256 verified, then made public; anonymous readback of the pinned revision matches both SHA-256 digests. q8_0 re-quantized from the published F16 reproduced byte-for-byte locally.",
+  "limits": [
+    "Greedy CTC only; 6-gram character LM not ported.",
+    "Q8_0 changes 4/1472 argmax decisions on the 9-line stress set; F16 is the reference.",
+    "No 4-bit publication; 40-line panel is a subset of the HOME-Alcar test split."
+  ]
+}

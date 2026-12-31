@@ -6,6 +6,7 @@
 #include "qwen2vl_ocr.h"
 #include "waraqa_ocr.h"
 #include "heocr_ocr.h"
+#include "pylaia_ocr.h"
 #include "gguf.h"
 
 #include <algorithm>
@@ -438,6 +439,105 @@ void exercise_heocr() {
             "HeOCR logical_left_to_right leading digits");
     require(std::string(heocr_ocr_logical_from_visual("abc")) == "abc", "HeOCR Latin unchanged");
     heocr_ocr_free(ctx);
+}
+
+
+// Synthetic PyLaia GGUF: four tiny 3x3 conv blocks (channels 1 -> 1 -> 1 -> 1
+// -> 1, max-pool 2x2, 2x2, none, 2x2 so height 128 -> 16), three tiny
+// bidirectional LSTM layers and the 512-analogue linear head.  All weights are
+// zero, so the head bias is the only signal: class 1 ("a") wins at every
+// timestep and CTC collapses repeats to one character.
+void pylaia_fixture(const char * path) {
+    constexpr int H = 4; // rnn_units per direction
+    ggml_context * g = ggml_init({ 16u << 20, nullptr, false });
+    gguf_context * f = gguf_init_empty();
+    gguf_set_val_str(f, "general.architecture", "pylaia");
+    gguf_set_val_str(f, "general.name", "PyLaia synthetic graph check");
+    gguf_set_val_u32(f, "pylaia.format_version", 1);
+    gguf_set_val_str(f, "pylaia.version", "synthetic");
+    gguf_set_val_u32(f, "pylaia.line_height", 128);
+    gguf_set_val_u32(f, "pylaia.height_after_conv", 16);
+    gguf_set_val_u32(f, "pylaia.width_stride", 8);
+    gguf_set_val_u32(f, "pylaia.max_width", 64);
+    gguf_set_val_u32(f, "pylaia.num_classes", 3);
+    gguf_set_val_u32(f, "pylaia.blank_index", 0);
+    gguf_set_val_u32(f, "pylaia.space_index", 2);
+    const char * alphabet[] = { "a", "<space>" };
+    gguf_set_arr_str(f, "pylaia.alphabet", alphabet, 2);
+    const int32_t channels[] = { 1, 1, 1, 1 };
+    gguf_set_arr_data(f, "pylaia.conv_channels", GGUF_TYPE_INT32, channels, 4);
+    const int32_t pools[] = { 2, 2, 0, 2 };
+    gguf_set_arr_data(f, "pylaia.conv_pools", GGUF_TYPE_INT32, pools, 4);
+    gguf_set_val_u32(f, "pylaia.rnn_layers", 3);
+    gguf_set_val_u32(f, "pylaia.rnn_units", H);
+    auto tensor4 = [&](const char * name, int ne0, int ne1, int ne2, int ne3) {
+        auto * t = ggml_new_tensor_4d(g, GGML_TYPE_F32, ne0, ne1, ne2, ne3);
+        ggml_set_name(t, name);
+        std::fill_n(static_cast<float *>(t->data), (size_t)ne0 * ne1 * ne2 * ne3, 0.f);
+        gguf_add_tensor(f, t);
+        return t;
+    };
+    auto tensor2 = [&](const char * name, int ne0, int ne1) { return tensor4(name, ne0, ne1, 1, 1); };
+    auto tensor1 = [&](const char * name, int ne0) { return tensor4(name, ne0, 1, 1, 1); };
+    for (int b = 0; b < 4; ++b) {
+        const std::string base = "conv." + std::to_string(b);
+        tensor4((base + ".weight").c_str(), 3, 3, channels[b], channels[b]);
+        tensor1((base + ".bias").c_str(), channels[b]);
+    }
+    for (int l = 0; l < 3; ++l) {
+        const int in_dim = (l == 0) ? 16 * channels[3] : 2 * H;
+        const std::string base = "rnn.blk." + std::to_string(l);
+        for (const char * suffix : { "", "_reverse" }) {
+            tensor2((base + ".weight_ih" + suffix).c_str(), in_dim, 4 * H);
+            tensor2((base + ".weight_hh" + suffix).c_str(), H, 4 * H);
+            tensor1((base + ".bias_ih" + suffix).c_str(), 4 * H);
+            tensor1((base + ".bias_hh" + suffix).c_str(), 4 * H);
+        }
+    }
+    tensor2("linear.weight", 2 * H, 3);
+    auto * linear_bias = tensor1("linear.bias", 3);
+    static_cast<float *>(linear_bias->data)[1] = 2.f;
+    static_cast<float *>(linear_bias->data)[2] = -20.f;
+    const bool ok = gguf_write_to_file(f, path, false);
+    gguf_free(f);
+    ggml_free(g);
+    require(ok, "writing synthetic PyLaia GGUF");
+}
+
+void exercise_pylaia() {
+    fixture_file file;
+    pylaia_fixture(file.path.c_str());
+    pylaia_ocr_context * ctx = pylaia_ocr_init(file.path.c_str(), 1);
+    require(ctx, "loading synthetic PyLaia GGUF");
+    require(pylaia_ocr_line_height(ctx) == 128 && pylaia_ocr_max_width(ctx) == 64 && pylaia_ocr_num_classes(ctx) == 3,
+            "PyLaia metadata");
+    // Two widths exercise the width-keyed graph rebuild and the CTC collapse.
+    for (int w : { 16, 24 }) {
+        std::vector<uint8_t> gray((size_t)w * 128, 200);
+        int n = 0;
+        const char * text = pylaia_ocr_recognize_gray(ctx, gray.data(), w, 128, &n);
+        require(text && std::string(text) == "a", "PyLaia CTC single-character output");
+        require(n == 1, "PyLaia UTF-8 byte length");
+        require(pylaia_ocr_last_confidence(ctx) > 0.0f, "PyLaia confidence");
+        int steps = 0, classes = 0;
+        const float * logits = pylaia_ocr_last_logits(ctx, &steps, &classes);
+        require(logits && steps == w / 8 && classes == 3, "PyLaia logits shape");
+        int tokens = 0;
+        const float * conf = pylaia_ocr_last_confidences(ctx, &tokens);
+        require(conf && tokens == 1, "PyLaia per-character confidence");
+    }
+    // RGB input path (uniform grey keeps the same result) and an off-height
+    // crop (Pillow-LANCZOS resize to 128).
+    std::vector<uint8_t> rgb(32 * 128 * 3, 200);
+    int n = 0;
+    const char * text = pylaia_ocr_recognize(ctx, rgb.data(), 32, 128, 3, &n);
+    require(text && std::string(text) == "a", "PyLaia RGB recognize");
+    std::vector<uint8_t> tall(32 * 192, 200);
+    text = pylaia_ocr_recognize_gray(ctx, tall.data(), 32, 192, &n);
+    require(text && std::string(text) == "a" && n == 1, "PyLaia resized crop");
+    pylaia_ocr_timing timing;
+    require(pylaia_ocr_last_timing(ctx, &timing) && timing.total_ms >= 0.0, "PyLaia timing");
+    pylaia_ocr_free(ctx);
 }
 
 void verify_placement(crispembed_paddle_batch * batch, uint64_t groups, uint64_t steps) {
@@ -1025,6 +1125,7 @@ static int crispembed_test_main(int argc, char ** argv) {
         exercise(true);
         exercise_waraqa();
         exercise_heocr();
+        exercise_pylaia();
         exercise_capacity();
         exercise_priority();
         exercise_admission();

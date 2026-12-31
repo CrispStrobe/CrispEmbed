@@ -1772,8 +1772,9 @@ CRISPEMBED_API int crispembed_scan_cleanup_process_simple(void * ctx, const uint
 #define CRISPEMBED_OCR_ENGINE_LECTOR 27
 #define CRISPEMBED_OCR_ENGINE_WARAQA 28
 #define CRISPEMBED_OCR_ENGINE_HEOCR 29
+#define CRISPEMBED_OCR_ENGINE_PYLAIA 30
 // One past the highest assigned selector (append-only; grows with new engines).
-#define CRISPEMBED_OCR_ENGINE_COUNT 30
+#define CRISPEMBED_OCR_ENGINE_COUNT 31
 
 /// One pipeline stage: engine + models + cleanup + engine params + accept-gate.
 typedef struct crispembed_ocr_stage {
@@ -1793,6 +1794,8 @@ typedef struct crispembed_ocr_stage {
                           // 25=mineru25_pro (native basic page pipeline; CRISPEMBED_MINERU25_PRO)
                           // 26=oxr (recognition/read-order only; CRISPEMBED_OXR)
                           // 27=lector (4B v2 or 2B v1 page, fixed prompt, local model_a)
+                          // 28=waraqa (Arabic line CTC) 29=heocr (Hebrew line reader)
+                          // 30=pylaia (HOME-Alcar medieval Latin line CRNN-CTC)
     const char * model_a; // det / single-model GGUF
     const char * model_b; // rec GGUF (dbnet_trocr / surya)
     const char * model_c; // optional line-orientation GGUF (PP-LCNet 0/180)
