@@ -19,6 +19,14 @@ import tarfile
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def sdk_abi():
+    header = (ROOT / 'src/arabic_morph.h').read_text(encoding='utf-8')
+    match = re.search(r'^#define[ \t]+CRISPEMBED_AR_MORPH_ABI_VERSION[ \t]+([0-9]+)\b', header, re.M)
+    if not match or int(match[1]) < 4:
+        raise ValueError('Expected Arabic morphology SDK ABI 4 or newer')
+    return int(match[1])
+
+
 def digest(path):
     with Path(path).open('rb') as f: return hashlib.file_digest(f, 'sha256').hexdigest()
 
@@ -30,8 +38,10 @@ def main():
     if os.environ.get('GITHUB_ACTIONS') != 'true': raise ValueError('Hosted only')
     out, scratch = Path(os.environ['HEAVY_OUT']), Path(os.environ['HEAVY_SCRATCH'])
     out.mkdir(parents=True, exist_ok=True); scratch.mkdir(parents=True, exist_ok=True)
+    abi = sdk_abi()
+    consumer_marker = f'arabic-morph installed C ABI{abi} consumer: OK'
     report = {'source':subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip(),
-        'run':os.environ['GITHUB_RUN_ID'], 'mode':a.mode, 'passed':False, 'runtime_ABI':3,
+        'run':os.environ['GITHUB_RUN_ID'], 'mode':a.mode, 'passed':False, 'runtime_ABI':abi,
         'model_or_database_downloads':False, 'physical_device_execution':False}
     sdk = scratch / 'sdk'
     def run(label, argv, env=None):
@@ -95,7 +105,7 @@ def main():
                 env=dict(os.environ,SIMCTL_CHILD_TMPDIR=str(scratch/'test-tmp')))
             run('simulator-installed-consumer',['xcrun','simctl','spawn',device['udid'],consumer])
             assert 'arabic-morph contract: OK' in (out/'simulator-contract.stdout').read_text()
-            assert 'installed C ABI3 consumer: OK' in (out/'simulator-installed-consumer.stdout').read_text()
+            assert consumer_marker in (out/'simulator-installed-consumer.stdout').read_text()
             report['execution']={'target':'iOS arm64 Simulator','runtime':runtime,'full_synthetic_contract':True,
                                  'installed_archive_C_consumer':True,'device_arm64':'build only'}
         elif a.mode == 'android-build':
@@ -136,7 +146,7 @@ def main():
         else:
             run_dir=Path(os.environ['ANDROID_RUN'])
             report['build_report']=json.loads((out/'mobile-android-build.json').read_text())
-            for name,marker in [('contract','arabic-morph contract: OK'),('consumer','installed C ABI3 consumer: OK')]:
+            for name,marker in [('contract','arabic-morph contract: OK'),('consumer',consumer_marker)]:
                 output=run_dir/(name+'.stdout')
                 assert output.is_file() and marker in output.read_text(), 'Emulator '+name+' did not pass'
                 shutil.copyfile(output,out/('android-'+name+'.stdout'))
