@@ -1,0 +1,5951 @@
+{
+  "language": "ar",
+  "use": "needs_independent_review",
+  "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6386aedea224dd6841c7654f9348eeb32c6523b/sources/tatoeba-2026-12-26/tatoeba-ar-en.tsv.gz",
+  "source_sha256": "6c761f80ad2f588a7c45a82ada0d267d2402e67ba97a88ebba55bc3ad6da5bc3",
+  "replay_sha256": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+  "candidates": 284,
+  "retained": 283,
+  "overlap": {
+    "all_permitted_replay": {
+      "sentence": 0,
+      "phrase": 1
+    },
+    "padt": {
+      "sentence": 0,
+      "phrase": 0
+    },
+    "ar_pud": {
+      "sentence": 0,
+      "phrase": 0
+    }
+  },
+  "duplicates": 28,
+  "inventory": {
+    "modern-tatoeba-train-review": {
+      "sentences": 187,
+      "targets": {
+        "ذهب": 47,
+        "علم": 26,
+        "درس": 7,
+        "عمل": 21,
+        "طلب": 25,
+        "شعر": 27,
+        "سجل": 4,
+        "كتب": 17,
+        "حكم": 6,
+        "وقف": 6,
+        "بحث": 4,
+        "عقد": 1
+      }
+    },
+    "modern-tatoeba-dev-review": {
+      "sentences": 68,
+      "targets": {
+        "عقد": 2,
+        "ذهب": 15,
+        "علم": 7,
+        "شعر": 5,
+        "عمل": 13,
+        "كتب": 14,
+        "سجل": 2,
+        "وقف": 1,
+        "درس": 1,
+        "طلب": 3,
+        "حكم": 4,
+        "بحث": 1
+      }
+    }
+  },
+  "panels": {
+    "modern-tatoeba-train-review": [
+      {
+        "id": "0182f778bca82dae060a5fbb2499024763e43f26b140324c6736f6a28078a565",
+        "ref": "6800439",
+        "doc_id": "6800439",
+        "text": "ذهب سامي إلى الحمّام ليفرش أسنانه.",
+        "source": "https://tatoeba.org/en/sentences/show/6800439",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6706097",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6706097"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "01a92630ac636bc6021b851896de98f4e8414b582550d031b716dae15bdca40b",
+        "ref": "5841153",
+        "doc_id": "5841153",
+        "text": "أصيب فاضل بصدمة عندما علم بوجود ضحيتان أخرتين.",
+        "source": "https://tatoeba.org/en/sentences/show/5841153",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 40,
+            "end": 46
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839750",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839750"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0542eb446ae99f0a6158cb654fac1d0d8f8991c7c6f7145f2a247aeb30145b5b",
+        "ref": "5831658",
+        "doc_id": "5831658",
+        "text": "سيُقدّم درس حول السلامة في الروضة.",
+        "source": "https://tatoeba.org/en/sentences/show/5831658",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "درس",
+            "start": 15,
+            "end": 21
+          }
+        ],
+        "linked_review_source": {
+          "id": "5823203",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5823203"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "07793dd10a6914b01bcaffde8b1ee27b924211252be2d7f5640fe5d28dec7a8f",
+        "ref": "6689928",
+        "doc_id": "6689928",
+        "text": "عمل سامي كدليل سياحي في مصر.",
+        "source": "https://tatoeba.org/en/sentences/show/6689928",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6689656",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6689656"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0990b558c1b679f98bea0b8cc1b39e0a18b35cd8d09106b2862472e0fd19f082",
+        "ref": "6982390",
+        "doc_id": "6982390",
+        "text": "طلب سامي من ليلى أن تصطحبه بسيّارتها.",
+        "source": "https://tatoeba.org/en/sentences/show/6982390",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6694563",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6694563"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0e4ce196746a3cfaeaf81b6fb9f305c90aae4fe0c951fd22c891f500aff323a4",
+        "ref": "6982646",
+        "doc_id": "6982646",
+        "text": "ذهب سامي إلى تلك النّافذة.",
+        "source": "https://tatoeba.org/en/sentences/show/6982646",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6714208",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6714208"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0eeead9ac13d04f72d0a4231a09d95c3e301c6cc7dd6efbb3bc2cb830cb96ce5",
+        "ref": "6559502",
+        "doc_id": "6559502",
+        "text": "ذهب سامي لحضور محاضرة نُظِّمت نهاية الأسبوع.",
+        "source": "https://tatoeba.org/en/sentences/show/6559502",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6474779",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6474779"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0efb69de9e8bd3b0dacc15b123ce5ef4884f18bb91099723485f2e493a1f01d5",
+        "ref": "6130983",
+        "doc_id": "6130983",
+        "text": "ذهب فاضل إلى المنزل فحسب.",
+        "source": "https://tatoeba.org/en/sentences/show/6130983",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5872008",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5872008"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "125a410dae4c80635f23f0465b4e869fad6ccf77857d979ed750dccd67ba7736",
+        "ref": "5873389",
+        "doc_id": "5873389",
+        "text": "ذهب فاضل إلى منزل دانية.",
+        "source": "https://tatoeba.org/en/sentences/show/5873389",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839663",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839663"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "132d953193d4aa505cc95dfa1d4ec057ba9acce2f4e204e1921013fd249a9e76",
+        "ref": "5873387",
+        "doc_id": "5873387",
+        "text": "ذهب فاضل بسيارته إلى منزل دانية.",
+        "source": "https://tatoeba.org/en/sentences/show/5873387",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839468",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839468"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1799a7a51c21f9331f82514b7aeb6c28ab09c67e3b4a624c9d95a736f4eb3c06",
+        "ref": "6572734",
+        "doc_id": "6572734",
+        "text": "كان لدى سامي شعر طويل.",
+        "source": "https://tatoeba.org/en/sentences/show/6572734",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 23,
+            "end": 29
+          }
+        ],
+        "linked_review_source": {
+          "id": "6445460",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6445460"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "187b11176dde264949acfe9a7ec10d461eed06076bbc9886c920825f8216355d",
+        "ref": "6966357",
+        "doc_id": "6966357",
+        "text": "طلب سامي الطّلاق في القاهرة.",
+        "source": "https://tatoeba.org/en/sentences/show/6966357",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6474614",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6474614"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1c068e952933e2404364791212bf7f6611a7ca107653083b06cb4876c86a551c",
+        "ref": "6561290",
+        "doc_id": "6561290",
+        "text": "درس سامي العربيّة الفصحى لمدّة ثلاث أشهر.",
+        "source": "https://tatoeba.org/en/sentences/show/6561290",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "درس",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6379040",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6379040"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1c09c9fdf08621082996de92c4cc32191718a0f3f2e5653a9323170dc4004d98",
+        "ref": "5885313",
+        "doc_id": "5885313",
+        "text": "سجّل فاضل نفسه في فندق.",
+        "source": "https://tatoeba.org/en/sentences/show/5885313",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "سجل",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "5838722",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5838722"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1d680dcf5f704f3037da7eb448dde2c6e6b20fabf4de4ee5ebc017d6cc7b9bc3",
+        "ref": "6561299",
+        "doc_id": "6561299",
+        "text": "كتب سامي بعض الشّعر بالعربيّة.",
+        "source": "https://tatoeba.org/en/sentences/show/6561299",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6447726",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6447726"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1fd422d2bd8402e90eed9a4eb9cc6cb6b3d181040c272ec2b0f071b96fccc7ff",
+        "ref": "6579857",
+        "doc_id": "6579857",
+        "text": "ذهب سامي إلى غرفة النّوم.",
+        "source": "https://tatoeba.org/en/sentences/show/6579857",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6476460",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6476460"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1fee63bd86265f994267a7ad92ce5a3eb8d1eee5fba0d1fa2f765a6da78210d4",
+        "ref": "6981709",
+        "doc_id": "6981709",
+        "text": "خلع سامي كلّ ملابسه و ذهب للسّباحة.",
+        "source": "https://tatoeba.org/en/sentences/show/6981709",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 39,
+            "end": 45
+          }
+        ],
+        "linked_review_source": {
+          "id": "6593245",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6593245"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "22dfe3288c1f2bf1971e4e784c2c92dd6bef14335e74611b2085f9324f1cff62",
+        "ref": "5839762",
+        "doc_id": "5839762",
+        "text": "ذهب فاضل لوحده.",
+        "source": "https://tatoeba.org/en/sentences/show/5839762",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5838594",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5838594"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "2a642e6c9fd800ebe99b102892a87aa28a722c384bf0885eef736510d6325d9f",
+        "ref": "5841268",
+        "doc_id": "5841268",
+        "text": "علِم فاضل أن زوجته كانت تخونه.",
+        "source": "https://tatoeba.org/en/sentences/show/5841268",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839735",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839735"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "2a97b677fc72a8a6ee7318aab717eb424bfb9a942f7d342680d2b3dbd5730d31",
+        "ref": "6972417",
+        "doc_id": "6972417",
+        "text": "علم سامي أنّ ليلى كانت حيّة.",
+        "source": "https://tatoeba.org/en/sentences/show/6972417",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5838951",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5838951"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "2b5e566de03d70a49f11ef4a3c169d460729574ed801d8c3287b28dd7ff951b2",
+        "ref": "6982395",
+        "doc_id": "6982395",
+        "text": "ذهب سامي إلى هناك لاصطحاب ليلى.",
+        "source": "https://tatoeba.org/en/sentences/show/6982395",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6713974",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6713974"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "2c74d4427393667e5238f0625c635c8e9663f8ba6065f03ad808cc070bac3cac",
+        "ref": "6972415",
+        "doc_id": "6972415",
+        "text": "علم سامي أنّه وقع في فخّ.",
+        "source": "https://tatoeba.org/en/sentences/show/6972415",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6331227",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6331227"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "30576dbee1ae7bafd14ca217cff15fc1c7dbaa9c13d78af99d063dccee617504",
+        "ref": "5896193",
+        "doc_id": "5896193",
+        "text": "طلب فاضل من ليلى أن تتبعه إلى الطّابق السّفلي.",
+        "source": "https://tatoeba.org/en/sentences/show/5896193",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5895497",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5895497"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "31a8d5d8773c8db7eea6590f301874a2c8d21318a283cd77ad63db4a70ad4293",
+        "ref": "6984411",
+        "doc_id": "6984411",
+        "text": "طلب سامي أن يتركه الجميع و شأنه.",
+        "source": "https://tatoeba.org/en/sentences/show/6984411",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6456840",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6456840"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "33005218ec26808ea481ecefd3ed1666bd9b4d404c41b1bfc64699ade6f77c3b",
+        "ref": "6571764",
+        "doc_id": "6571764",
+        "text": "ذهب سامي إلى محطّة الشّرطة بالجامعة للإخبار عن اختفاء ليلى.",
+        "source": "https://tatoeba.org/en/sentences/show/6571764",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6570709",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6570709"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "35e1fe2ef91340413cfbacd41260f8116db11d0e9adb52b081374dc2a3d33e14",
+        "ref": "6984421",
+        "doc_id": "6984421",
+        "text": "طلب سامي من الرّبّ أن يسامحه.",
+        "source": "https://tatoeba.org/en/sentences/show/6984421",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6474541",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6474541"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "3cbc949f5038abbf7cd6a81f900d7309c22ddfaae6a4b934e17fe13300f10803",
+        "ref": "6984429",
+        "doc_id": "6984429",
+        "text": "شعر سامي و كأنّ أحدا كان يراقبه.",
+        "source": "https://tatoeba.org/en/sentences/show/6984429",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6560094",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6560094"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "3cf794e9f4bf56221dbe3fbc6ffc1227e86199dd324f83abe566084509a8afbc",
+        "ref": "6966280",
+        "doc_id": "6966280",
+        "text": "ذهب سامي لمقابلة ليلى.",
+        "source": "https://tatoeba.org/en/sentences/show/6966280",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6673348",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6673348"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "3d90f5446d849acb80e53201d438f6cdad91f3af174ba3a21f3c6e00e7789d01",
+        "ref": "6982406",
+        "doc_id": "6982406",
+        "text": "ذهب سامي لاصطحاب أخته من المدرسة.",
+        "source": "https://tatoeba.org/en/sentences/show/6982406",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6809415",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6809415"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "4766a72057f0457e86bb8050938d8238f7ccc9e51be67fbbf7a3a5b14c4dabe8",
+        "ref": "6572754",
+        "doc_id": "6572754",
+        "text": "كان لون شعر ليلى قاتما.",
+        "source": "https://tatoeba.org/en/sentences/show/6572754",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "6101720",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6101720"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "48a59e1f0b735db4956199a784fd757b7b32e20e163a362d3cd728ffb41c2779",
+        "ref": "6977001",
+        "doc_id": "6977001",
+        "text": "درس سامي العديد من الأديان.",
+        "source": "https://tatoeba.org/en/sentences/show/6977001",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "درس",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6445568",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6445568"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "4bf72b16ee5027039edb5dde0247cef362b1122f021a5a1730dd96fd3cc91130",
+        "ref": "6963664",
+        "doc_id": "6963664",
+        "text": "ذهب سامي إلى المنزل بسيّارته.",
+        "source": "https://tatoeba.org/en/sentences/show/6963664",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6810121",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6810121"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "4ee89a47d704344220af231c5bb8b378d7c5eec25e6b04d60c4999f425daf26f",
+        "ref": "6559500",
+        "doc_id": "6559500",
+        "text": "ذهب سامي لاصطياد البطّ نهاية الأسبوع.",
+        "source": "https://tatoeba.org/en/sentences/show/6559500",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5913268",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5913268"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "4efaf7cd646b678390347d44599494ae986efdd210628b5621acf2a65b7d78d6",
+        "ref": "6129464",
+        "doc_id": "6129464",
+        "text": "حُكِم على ليلى ثلاث مرّات بالمؤبّد.",
+        "source": "https://tatoeba.org/en/sentences/show/6129464",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 0,
+            "end": 10
+          }
+        ],
+        "linked_review_source": {
+          "id": "6107442",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6107442"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "5001d3644655a5dbdaee16430e3f55f1ffb0706048fe994dbb44de0123761247",
+        "ref": "6561268",
+        "doc_id": "6561268",
+        "text": "استعمل فاضل ثلاث كتب مختلفة لتعلّم العربيّة.",
+        "source": "https://tatoeba.org/en/sentences/show/6561268",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 31,
+            "end": 37
+          }
+        ],
+        "linked_review_source": {
+          "id": "6379035",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6379035"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "51e45b6e59bec1ab8be5847bbba25791bc2517a882c00f59c8380c056d3be771",
+        "ref": "6561274",
+        "doc_id": "6561274",
+        "text": "ذهب فاضل إلى القاهرة كي يدرس العربيّة لمدّة سنة هناك.",
+        "source": "https://tatoeba.org/en/sentences/show/6561274",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5892380",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5892380"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "536ad39b370c498e51e1f5fcfbd4feb5958a3d2675dbe00bdc22877680a49c8d",
+        "ref": "6972409",
+        "doc_id": "6972409",
+        "text": "علم سامي أنّ ليلى قد ماتت.",
+        "source": "https://tatoeba.org/en/sentences/show/6972409",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6708970",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6708970"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "57798ad4d86b28a61ef4ace49fe41c4293a1820a03e7ab40fe02fd263dc50213",
+        "ref": "6968345",
+        "doc_id": "6968345",
+        "text": "وقف سامي ساكنا.",
+        "source": "https://tatoeba.org/en/sentences/show/6968345",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "وقف",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6447649",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6447649"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "61886261205f70efa6898f3927ddb321f4bfdad541614d5b5188cb78feb666fe",
+        "ref": "5877696",
+        "doc_id": "5877696",
+        "text": "لم يلبث فاضل و أن علِم أنّ الإجابة على ذلك السّؤال لن يكون أمرا سهلا.",
+        "source": "https://tatoeba.org/en/sentences/show/5877696",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 31,
+            "end": 39
+          }
+        ],
+        "linked_review_source": {
+          "id": "5876427",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5876427"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "61cdc3e8e9e334ac39e29c95e4aa9fe68a3d060b84122fbbaa74773acbd7effd",
+        "ref": "6980705",
+        "doc_id": "6980705",
+        "text": "ذهب سامي إلى المسجد.",
+        "source": "https://tatoeba.org/en/sentences/show/6980705",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6445710",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6445710"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "6226f1cf162aef85dd8e49009c2d454e9ab52386ad327b8a0f0cf970da6dbe3f",
+        "ref": "5965996",
+        "doc_id": "5965996",
+        "text": "حُكِم عليّ بالموت.",
+        "source": "https://tatoeba.org/en/sentences/show/5965996",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 0,
+            "end": 10
+          }
+        ],
+        "linked_review_source": {
+          "id": "5965995",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5965995"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "62c91ea2cf3a827db64790f851ec910c386b0e57fde37fbe152866dea23d03b0",
+        "ref": "6981734",
+        "doc_id": "6981734",
+        "text": "علّم يامي ليلى السّباحة.",
+        "source": "https://tatoeba.org/en/sentences/show/6981734",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "6456810",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6456810"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "638a26ae4c68f2b1dad641ef34ab8bb83d22b03d106accc4b907934baffbab0b",
+        "ref": "6984470",
+        "doc_id": "6984470",
+        "text": "طلب فاضل من دانية أن تسرق من أجله.",
+        "source": "https://tatoeba.org/en/sentences/show/6984470",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839661",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839661"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "639cdc544a2d3ae30d9200472c9b416f361708df17764f1f7b4517fafa4ac0ca",
+        "ref": "5882344",
+        "doc_id": "5882344",
+        "text": "درس فاضل الإسلام.",
+        "source": "https://tatoeba.org/en/sentences/show/5882344",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "درس",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5881250",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5881250"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "6507090ad9307031c2dea271405b188556c79c64fab2b9c2a64e7df4de2d009d",
+        "ref": "6966347",
+        "doc_id": "6966347",
+        "text": "طلب فاضل الحصول على الكفالة الكاملة.",
+        "source": "https://tatoeba.org/en/sentences/show/6966347",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5882844",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5882844"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "6868a5133238496b9bf3eae0127c3fad37ba274a94ec611e9c160aa3b3d1bc91",
+        "ref": "6972403",
+        "doc_id": "6972403",
+        "text": "ذهب سامي لوحده.",
+        "source": "https://tatoeba.org/en/sentences/show/6972403",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6101372",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6101372"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "6d062ade2f4404b660d4325f86a84986cb8f97c10e7f50afbe1661ad8adbdf7c",
+        "ref": "6381311",
+        "doc_id": "6381311",
+        "text": "ذهب سامي بالسّيّارة إلى منزل ليلى.",
+        "source": "https://tatoeba.org/en/sentences/show/6381311",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6380061",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6380061"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "70ce9db66b51afe6ef3c6865338d35aeccb028e9bf4a5e7813f53222180f27e2",
+        "ref": "6981219",
+        "doc_id": "6981219",
+        "text": "طلب سامي من الله أن يساعده.",
+        "source": "https://tatoeba.org/en/sentences/show/6981219",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6445572",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6445572"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "752bba6153e58180fa75c4c88e9a2034ebb9d34f64405746fe0dee30f4f2cbcc",
+        "ref": "6572737",
+        "doc_id": "6572737",
+        "text": "لقد تغيّر شعر سامي.",
+        "source": "https://tatoeba.org/en/sentences/show/6572737",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 18,
+            "end": 24
+          }
+        ],
+        "linked_review_source": {
+          "id": "6469239",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6469239"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "75e609c8517cda4040378543507710c291249a81cc6be7b7801cd93324eee002",
+        "ref": "6561249",
+        "doc_id": "6561249",
+        "text": "درس سامي العربيّة لسنة.",
+        "source": "https://tatoeba.org/en/sentences/show/6561249",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "درس",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6379041",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6379041"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "76cfb035040d6e62612fdbd02ac20ba371a6cb0df3247fd1ec8ee7bab36d2e87",
+        "ref": "6981705",
+        "doc_id": "6981705",
+        "text": "ارتدى سامي بعض الملابس و ذهب إلى محلّ المواد الغذائيّة.",
+        "source": "https://tatoeba.org/en/sentences/show/6981705",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 45,
+            "end": 51
+          }
+        ],
+        "linked_review_source": {
+          "id": "6306239",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6306239"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "786cd0648d2028e6f866bcb3e3234703f00395002bf9aba5c280b1574265ee63",
+        "ref": "6982654",
+        "doc_id": "6982654",
+        "text": "وقف سامي أمام النّافذة.",
+        "source": "https://tatoeba.org/en/sentences/show/6982654",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "وقف",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6710059",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6710059"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "7956ad919487d7b2697dc92739d3a4e8f55d88ed1200da414be3b9a85bfe626b",
+        "ref": "6972416",
+        "doc_id": "6972416",
+        "text": "علم يامي أنّ ليلى كانت في السّادسة عشر فقط.",
+        "source": "https://tatoeba.org/en/sentences/show/6972416",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6810602",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6810602"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "7acf0f10b9523e51c60662b476ac1c3df404a5de2a46f29fe1bcebd49ec2545e",
+        "ref": "6130965",
+        "doc_id": "6130965",
+        "text": "ذهب فلضل إلى الجامعة.",
+        "source": "https://tatoeba.org/en/sentences/show/6130965",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839683",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839683"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "7bebdafd6fec0c049a3fd6a0ec7a0bc96512084fccb3c9e5c0ed2525bbb22c5b",
+        "ref": "6982602",
+        "doc_id": "6982602",
+        "text": "شعر سامي أنّ حياة ليلى كانت في خطر.",
+        "source": "https://tatoeba.org/en/sentences/show/6982602",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6541686",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6541686"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "7bfebf0f2b89392f6d77ba951774b2306ec94c3ff8193b404f55ea43ca0ab7d0",
+        "ref": "5870544",
+        "doc_id": "5870544",
+        "text": "شعر فاضل أنّه استحقّ أن يقضي ذلك الحكم.",
+        "source": "https://tatoeba.org/en/sentences/show/5870544",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839000",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839000"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "7c5d60bb717db840b72c72f09cc459e17c19ceac7d5c91fe605838c756b1760b",
+        "ref": "6966019",
+        "doc_id": "6966019",
+        "text": "بحث سامي عن مساعدة خارجيّة.",
+        "source": "https://tatoeba.org/en/sentences/show/6966019",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "بحث",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5879392",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5879392"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "80da05a02cd8aa9fe73ab67c2aa21c6b34d13c10a457bd2e7a97089e2aebf04f",
+        "ref": "5873364",
+        "doc_id": "5873364",
+        "text": "بحثَ فاضل في المنزل كي يعثر عن المال.",
+        "source": "https://tatoeba.org/en/sentences/show/5873364",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "بحث",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "5838706",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5838706"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "81e3b41ca6278c522232ac1fb97e9ac5b3bd1f6a3204df2996c859628d034369",
+        "ref": "5930466",
+        "doc_id": "5930466",
+        "text": "سجّل والدي فاضل ابنهما في مدرسة راقية في القاهرة.",
+        "source": "https://tatoeba.org/en/sentences/show/5930466",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "سجل",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "5871658",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5871658"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "834ead4ff9fd9f06629bd9b2a8ca5ad0a1764938edaa1c01b916297f1a1581c0",
+        "ref": "6980775",
+        "doc_id": "6980775",
+        "text": "عمل سامي في مطعم للأكل الخفيف.",
+        "source": "https://tatoeba.org/en/sentences/show/6980775",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6810589",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6810589"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "86c4f03772d1e4a9d1b863440b43ceb45fe12d3e4d3f4a447b3cecc399b8bbc0",
+        "ref": "6973824",
+        "doc_id": "6973824",
+        "text": "شعر سامي أنّه أوقع في فخّ.",
+        "source": "https://tatoeba.org/en/sentences/show/6973824",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6387493",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6387493"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "876a58709e658819299a9f4e849625edc0eb2660f8bd40d2e02582485c099805",
+        "ref": "6304010",
+        "doc_id": "6304010",
+        "text": "ذهب سامي لينام قرابة السّاعة العاشرة.",
+        "source": "https://tatoeba.org/en/sentences/show/6304010",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6302344",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6302344"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "89cfaf4be6bb32f597d4f5ce7eb595a160610c9376b49149c3ed7265c06e18a5",
+        "ref": "6966346",
+        "doc_id": "6966346",
+        "text": "طلب سامي الطّلاق.",
+        "source": "https://tatoeba.org/en/sentences/show/6966346",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6698469",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6698469"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "8c521ea7f6b166a96c4b588044ff6078c60e2a4dc416b3bc7df02c899ae8fbc2",
+        "ref": "6139228",
+        "doc_id": "6139228",
+        "text": "كلاهما حُكِم عليهما بالإعدام.",
+        "source": "https://tatoeba.org/en/sentences/show/6139228",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 13,
+            "end": 23
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839514",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839514"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "8da2b1292ed49d32d5b8f64bb61590cf8e19d26466df60d079a023f636436cd2",
+        "ref": "6982599",
+        "doc_id": "6982599",
+        "text": "لم يلبث سامي و أن علم أنّ فريد شخص خطير جدّا.",
+        "source": "https://tatoeba.org/en/sentences/show/6982599",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 31,
+            "end": 37
+          }
+        ],
+        "linked_review_source": {
+          "id": "6691088",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6691088"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "8dab211b4b81c14b213f4dad4d830c5be98e39ef98ff39deff7c668903e2d440",
+        "ref": "5824224",
+        "doc_id": "5824224",
+        "text": "أين ذهب جمال؟",
+        "source": "https://tatoeba.org/en/sentences/show/5824224",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "5823294",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5823294"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "924f0d4828a3d31acf28e37b10b927e19b2d2acf03ae4f0566c574eb169c3079",
+        "ref": "6561239",
+        "doc_id": "6561239",
+        "text": "كتب سامي كلّ الكلمات العربيّة بشكل صحيح.",
+        "source": "https://tatoeba.org/en/sentences/show/6561239",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6379032",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6379032"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "92c77e450a4db963f3dd52c0cc6a20efcf4d4f0969e9ebebad1fa6ff7ab8f941",
+        "ref": "5873392",
+        "doc_id": "5873392",
+        "text": "اشترى فاضل بيزا و ذهب إلى منزله.",
+        "source": "https://tatoeba.org/en/sentences/show/5873392",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 32,
+            "end": 38
+          }
+        ],
+        "linked_review_source": {
+          "id": "5838927",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5838927"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "97483557a52ccfb12198a5a713c226fda2279b24c8171a66a9e811b982781c3e",
+        "ref": "6980778",
+        "doc_id": "6980778",
+        "text": "عمل سامي في مطعم أبيه و هو يقشّر البطاطا لساعات طويلة.",
+        "source": "https://tatoeba.org/en/sentences/show/6980778",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6693190",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6693190"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "9abfddb403040b4009e22d55b1f4b15a0d7ee112cd835fb82fd76605efc0119e",
+        "ref": "6712823",
+        "doc_id": "6712823",
+        "text": "طلب سامي من زابون سكران أن يسدّد ثمن مشروباته ثلاث مرّات.",
+        "source": "https://tatoeba.org/en/sentences/show/6712823",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6709547",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6709547"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "9b6412f9486bf4de17b90ffc10ba934e5419c0b00e6fd73bfd511bebc4a6141d",
+        "ref": "6444243",
+        "doc_id": "6444243",
+        "text": "تحصّلت الشّرطة على سجل مكالمات هاتف سامي الخلوي.",
+        "source": "https://tatoeba.org/en/sentences/show/6444243",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "سجل",
+            "start": 35,
+            "end": 41
+          }
+        ],
+        "linked_review_source": {
+          "id": "6367856",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6367856"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "9c0289ac833d87cf0937d0dbc48d524c9340c648355344f689f14313dc49e57c",
+        "ref": "6319796",
+        "doc_id": "6319796",
+        "text": "شعر سامي أنّه ما من أحد سيساعده.",
+        "source": "https://tatoeba.org/en/sentences/show/6319796",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6132717",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6132717"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "9da7c0a68dfce58c7682365e0ca3d28c9eade8b16e6f029ed757a665ee4ee69e",
+        "ref": "5859584",
+        "doc_id": "5859584",
+        "text": "ذهب فاضل إلى المدرسة.",
+        "source": "https://tatoeba.org/en/sentences/show/5859584",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5836224",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5836224"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a0ce637aac6c7da0623da2603b20997723ece61ed607b80ba5d97edaafaad81d",
+        "ref": "5928200",
+        "doc_id": "5928200",
+        "text": "طلب فاضل استعادة ماله.",
+        "source": "https://tatoeba.org/en/sentences/show/5928200",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5895520",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5895520"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a4dca4c1fb99acb81572557e15178294de9ba35cff5d2d7715305338715b4042",
+        "ref": "6319752",
+        "doc_id": "6319752",
+        "text": "علم سامي بالأمر.",
+        "source": "https://tatoeba.org/en/sentences/show/6319752",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5921345",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5921345"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "aa60c55e2ea3484807998da2dc9e663082aeeb3d3a2ea9a7418362938623a58c",
+        "ref": "6800452",
+        "doc_id": "6800452",
+        "text": "ذهب سامي إلى مصر كي يعيش مع ليلى.",
+        "source": "https://tatoeba.org/en/sentences/show/6800452",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6712910",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6712910"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "ac43c383535b497ecc02a417c8860cad5a10f4e8405fff817da53386243819db",
+        "ref": "6572736",
+        "doc_id": "6572736",
+        "text": "كان شعر ليلى قصيرا و متناثرا.",
+        "source": "https://tatoeba.org/en/sentences/show/6572736",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "6101708",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6101708"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "af64c26e493f5391cd92dfc99da1c635d30894b8e3c73427707cd95e5d538268",
+        "ref": "6982610",
+        "doc_id": "6982610",
+        "text": "عمل سامي عند الشّرطة جعل حياته و حياة ليلى في خطر.",
+        "source": "https://tatoeba.org/en/sentences/show/6982610",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6715436",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6715436"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "b22d13c837a9c642fb883d4404b086fcf6879e23e100aa4fa112464d191723a2",
+        "ref": "6546208",
+        "doc_id": "6546208",
+        "text": "تحصّلت الشّرطة على سجلّ إقامة سامي في الفنادق أثناء رحلة الأعمال الّتي قام بها.",
+        "source": "https://tatoeba.org/en/sentences/show/6546208",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "سجل",
+            "start": 35,
+            "end": 43
+          }
+        ],
+        "linked_review_source": {
+          "id": "6472574",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6472574"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "b6fd73a4fb7d4ea0499309d78c1d5cc1e59c95fa87f8071181a5e22d39104ed1",
+        "ref": "6977037",
+        "doc_id": "6977037",
+        "text": "علم سامي أنّ اللّه قد هداه أخيرا إلى دين حق.",
+        "source": "https://tatoeba.org/en/sentences/show/6977037",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6445776",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6445776"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "b986b692913ef247f52d71b07f5723579ac4e9944558a19c6d222214fa791329",
+        "ref": "6572743",
+        "doc_id": "6572743",
+        "text": "لم يكن عند سامي شعر.",
+        "source": "https://tatoeba.org/en/sentences/show/6572743",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 28,
+            "end": 34
+          }
+        ],
+        "linked_review_source": {
+          "id": "6107259",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6107259"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "ba222b416b1766a8f7ef60fdb9d336c0d9eb734262d5013e0ba19ac01cd873ab",
+        "ref": "6561276",
+        "doc_id": "6561276",
+        "text": "درس فاضل العربيّة لمدّة سنة.",
+        "source": "https://tatoeba.org/en/sentences/show/6561276",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "درس",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5892407",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5892407"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "bfd59190a2b781bafec37b646e44063b5b6df4f461ae502b992c68823814579e",
+        "ref": "5873564",
+        "doc_id": "5873564",
+        "text": "حُكِمَ على فاضل بالإعدام لقتله لفتاة صغيرة.",
+        "source": "https://tatoeba.org/en/sentences/show/5873564",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 0,
+            "end": 12
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839630",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839630"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "cdd2e085e26c4bb2f9c066fef50910d568281f99a6e25bedf85b4b8c7c83ad2c",
+        "ref": "6572756",
+        "doc_id": "6572756",
+        "text": "تمّ العثور على شعر سامي في ساحة الجريمة.",
+        "source": "https://tatoeba.org/en/sentences/show/6572756",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 27,
+            "end": 33
+          }
+        ],
+        "linked_review_source": {
+          "id": "6127741",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6127741"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "ce8d868b8b1b0058811de05a2ba2513302ff964ed17fe7761ff6468973f6e316",
+        "ref": "6572738",
+        "doc_id": "6572738",
+        "text": "تساقط شعر سامي.",
+        "source": "https://tatoeba.org/en/sentences/show/6572738",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 11,
+            "end": 17
+          }
+        ],
+        "linked_review_source": {
+          "id": "6101722",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6101722"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "cfa57cf172a8f598681cb2d5bf15923d653d12f3f2256499794c9f5b66b4807a",
+        "ref": "6592708",
+        "doc_id": "6592708",
+        "text": "ذهب سامي إلى المنزل.",
+        "source": "https://tatoeba.org/en/sentences/show/6592708",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6532594",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6532594"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d76867c6646ec2651eaa8a5aedbb64e699f0e491c3f6216b02b0ac3cbef8634d",
+        "ref": "6570584",
+        "doc_id": "6570584",
+        "text": "علّم سامي ليلى كيف تشتم بالعربيّة.",
+        "source": "https://tatoeba.org/en/sentences/show/6570584",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "6562038",
+          "contributor": "Selena777",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6562038"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d7aee0f99bd7828802aab84886f670d9a62f52875ac623e4cef5df9a3159aa83",
+        "ref": "6561315",
+        "doc_id": "6561315",
+        "text": "ذهب سامي إلى مصر لتعلّم اللّغة العربيّة.",
+        "source": "https://tatoeba.org/en/sentences/show/6561315",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6447804",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6447804"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "dadc605e82bd557de5abadeff8797975420ff06f50afa5767d9441ca939658c6",
+        "ref": "6983901",
+        "doc_id": "6983901",
+        "text": "ذهب إبن سامي إلى الجامعة.",
+        "source": "https://tatoeba.org/en/sentences/show/6983901",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6693824",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6693824"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "dc61e19a41574953f55d0d50f88cbc6216d735aaa4682e631da8f6cac9f148c2",
+        "ref": "6572728",
+        "doc_id": "6572728",
+        "text": "يمثّل شعر ليلى جزءا هامّا من جاذبيّتها.",
+        "source": "https://tatoeba.org/en/sentences/show/6572728",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 11,
+            "end": 17
+          }
+        ],
+        "linked_review_source": {
+          "id": "6064783",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6064783"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "dd9de79e177e659ecdd8b29ffca371ee98c2c592b74d6ca61ccfb90d61cd43e3",
+        "ref": "6980761",
+        "doc_id": "6980761",
+        "text": "عمل سامي في محلّ للموسيقى.",
+        "source": "https://tatoeba.org/en/sentences/show/6980761",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6385782",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6385782"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "e1dfaf43012a5a2cbbf66f57cc1da69bfb278edf284d8392b8d5ea205307514b",
+        "ref": "6547769",
+        "doc_id": "6547769",
+        "text": "علِمَ سامي أنّ ليلى خدعته.",
+        "source": "https://tatoeba.org/en/sentences/show/6547769",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 10
+          }
+        ],
+        "linked_review_source": {
+          "id": "6367168",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6367168"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "e50703b68fcd97b6644db52a72c23c75f74cc72d279131b02c111135385e8c8a",
+        "ref": "6800445",
+        "doc_id": "6800445",
+        "text": "بحث سامي عن أولاده في مصر لكن دون جدوى.",
+        "source": "https://tatoeba.org/en/sentences/show/6800445",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "بحث",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6709045",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6709045"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "ee10c5027e5c5b0708e0529501698c2e54c91d2a3484f23f60b503a15d0fb3ed",
+        "ref": "6103619",
+        "doc_id": "6103619",
+        "text": "لقد أثمر عمل ليلى الجاد.",
+        "source": "https://tatoeba.org/en/sentences/show/6103619",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 16,
+            "end": 22
+          }
+        ],
+        "linked_review_source": {
+          "id": "6033737",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6033737"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "f026e405d83ff5a39ea1317821078934b4509dc3791ef76c62a63009e24f61ec",
+        "ref": "6980776",
+        "doc_id": "6980776",
+        "text": "اتّصل سامي بمطعمه و طلب بعض الأكل.",
+        "source": "https://tatoeba.org/en/sentences/show/6980776",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 36,
+            "end": 42
+          }
+        ],
+        "linked_review_source": {
+          "id": "6709610",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6709610"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "f6a16c0723122c6141327cb5a72f36a8c2fd4009ecadd0e1294cdd8d411a6633",
+        "ref": "6119362",
+        "doc_id": "6119362",
+        "text": "أطلقت الشّرطة حملة بحث.",
+        "source": "https://tatoeba.org/en/sentences/show/6119362",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "بحث",
+            "start": 35,
+            "end": 41
+          }
+        ],
+        "linked_review_source": {
+          "id": "5869341",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5869341"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "faa437c9f30bb56963c4d314e57050a6ecdc615b7afdf34950e2f9fad9e22672",
+        "ref": "6376607",
+        "doc_id": "6376607",
+        "text": "شعر فاضل بفراغ في حياته.",
+        "source": "https://tatoeba.org/en/sentences/show/6376607",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5839133",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5839133"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "fab10c4308759d7177cc6d96f240a30de9f2b6772a69e7ef3188d846bd4ebb45",
+        "ref": "5877580",
+        "doc_id": "5877580",
+        "text": "بقي فاضل في القاهرة و عمل هناك.",
+        "source": "https://tatoeba.org/en/sentences/show/5877580",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 39,
+            "end": 45
+          }
+        ],
+        "linked_review_source": {
+          "id": "5871843",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5871843"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "fe0aa3509822cae2e4a59c47d374681015cfcbaf955a387818b5c040c7994265",
+        "ref": "6982619",
+        "doc_id": "6982619",
+        "text": "شعر سامي أنّه قد ابتعد عن المشاكل و الأخطار التي تميّز الحياة في مدينة كبيرة.",
+        "source": "https://tatoeba.org/en/sentences/show/6982619",
+        "credit": "OsoHombre",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6539491",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6539491"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "05b2bfd5eebec0d7958716d9befe460847b8d39bb00fed3b9d059a280a60079b",
+        "ref": "4923373",
+        "doc_id": "4923373",
+        "text": "ذهب توم إلى بوسطن مع صديق.",
+        "source": "https://tatoeba.org/en/sentences/show/4923373",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "4919031",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4919031"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "097ecc842b0e17301c47f108dd291f801ef00a71616aef3a64955a713a63e223",
+        "ref": "5637571",
+        "doc_id": "5637571",
+        "text": "شعري ليس بطول شعر توم.",
+        "source": "https://tatoeba.org/en/sentences/show/5637571",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 25,
+            "end": 31
+          }
+        ],
+        "linked_review_source": {
+          "id": "5636622",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5636622"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1e40ca6c0a3019da17520351a3c4b40ba08cdac50a23c3832f41f8ee086d7d7c",
+        "ref": "4459085",
+        "doc_id": "4459085",
+        "text": "كتبنا أنا وتوم عدة كتب معا.",
+        "source": "https://tatoeba.org/en/sentences/show/4459085",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 34,
+            "end": 40
+          }
+        ],
+        "linked_review_source": {
+          "id": "4198310",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4198310"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "29559dcaa00204726211c5a03328ca9d24a9ef87bdb9b65a584ed452a5a80aac",
+        "ref": "5642146",
+        "doc_id": "5642146",
+        "text": "طلب توم من ماري إيقاف السيارة.",
+        "source": "https://tatoeba.org/en/sentences/show/5642146",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5641850",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5641850"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "2967ae9d91df1887be841796240d486fde07fbf40d2ad088a7189153205aa619",
+        "ref": "5604919",
+        "doc_id": "5604919",
+        "text": "كتب توم قصة عن ذلك.",
+        "source": "https://tatoeba.org/en/sentences/show/5604919",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5536708",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5536708"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "3c50cdf6d3c641a52de4525f0060b829e714d74ac1286ab9229d6fb10d6c58d9",
+        "ref": "6731196",
+        "doc_id": "6731196",
+        "text": "طلب مني توم مسامحته.",
+        "source": "https://tatoeba.org/en/sentences/show/6731196",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6662428",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6662428"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "5349673a3fd3bb6fc1635bba70bd94ede3868c4d8ec2642f2b93b19cf506600f",
+        "ref": "4459198",
+        "doc_id": "4459198",
+        "text": "لست معتادا على هكذا عمل.",
+        "source": "https://tatoeba.org/en/sentences/show/4459198",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 36,
+            "end": 42
+          }
+        ],
+        "linked_review_source": {
+          "id": "4182633",
+          "contributor": "JNQ",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4182633"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "6dae46dbba83019951cc3471a4767b43af308b02d43e0f31aaae379ba7dc3140",
+        "ref": "6734511",
+        "doc_id": "6734511",
+        "text": "ذهب سامي وليلى للتخييم.",
+        "source": "https://tatoeba.org/en/sentences/show/6734511",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6733577",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6733577"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "77b9c773cfed79e3cfd1e44688db575d7638f5346119c86b1942d5f38e2be552",
+        "ref": "6731199",
+        "doc_id": "6731199",
+        "text": "لدي كُتب قرأتها مرارا وتكرارا.",
+        "source": "https://tatoeba.org/en/sentences/show/6731199",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 7,
+            "end": 15
+          }
+        ],
+        "linked_review_source": {
+          "id": "3259293",
+          "contributor": "CM",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3259293"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "89bb4ff5942c6a8a1f94a7527c73ee2d6771a65a8070416c1ef9a9eb74d295a6",
+        "ref": "4483642",
+        "doc_id": "4483642",
+        "text": "جرت ترجمة كتب توم إلى لغات عدّة.",
+        "source": "https://tatoeba.org/en/sentences/show/4483642",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 18,
+            "end": 24
+          }
+        ],
+        "linked_review_source": {
+          "id": "4239481",
+          "contributor": "Hybrid",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4239481"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "8eb0ff13b8b7210c8c0b61ae4fe30743d177548395d30371fed6fff3d683a66e",
+        "ref": "5118997",
+        "doc_id": "5118997",
+        "text": "هذا أحد كتب توم المفضلة.",
+        "source": "https://tatoeba.org/en/sentences/show/5118997",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "5116603",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5116603"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "90e2905a6aba8d8429dc343429d743f38ef572c9f1bd0f62b8a819ebfdd0869a",
+        "ref": "5642144",
+        "doc_id": "5642144",
+        "text": "طلب توم من ماري التوقف عن الغناء.",
+        "source": "https://tatoeba.org/en/sentences/show/5642144",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5641846",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5641846"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "bdd2c3a6557f6de1842af3377a6f0692a7547ca50574211bda45a3b3aad53675",
+        "ref": "3583958",
+        "doc_id": "3583958",
+        "text": "سأذهب إن ذهب توم.",
+        "source": "https://tatoeba.org/en/sentences/show/3583958",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 16,
+            "end": 22
+          }
+        ],
+        "linked_review_source": {
+          "id": "3525088",
+          "contributor": "adamtrousers",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3525088"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "c919f03cac2af096dc22bfdec4496b4e37ff01a5a6a86a5dd03e12ff2d2b1cfb",
+        "ref": "6734702",
+        "doc_id": "6734702",
+        "text": "ماذا إن علم سامي بذلك؟",
+        "source": "https://tatoeba.org/en/sentences/show/6734702",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "6382860",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6382860"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "cdd0bb1cece2be1f18e81595c094835545bd2a4fa5039668f016c63c43fe122e",
+        "ref": "3584076",
+        "doc_id": "3584076",
+        "text": "لمَ لمْ تخبرني بأنّ اجتماعًا عُقِدَ اليوم؟",
+        "source": "https://tatoeba.org/en/sentences/show/3584076",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عقد",
+            "start": 53,
+            "end": 65
+          }
+        ],
+        "linked_review_source": {
+          "id": "3574357",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3574357"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d2ccb22c6a2740f8bfe5365e8cda2184fb9b3396c262ae75234b9fbd4a1aa554",
+        "ref": "6731936",
+        "doc_id": "6731936",
+        "text": "كيف عَلِم توم مكان ماري؟",
+        "source": "https://tatoeba.org/en/sentences/show/6731936",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 7,
+            "end": 17
+          }
+        ],
+        "linked_review_source": {
+          "id": "5848284",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5848284"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d59ca73e946b0d94f558c403e62b2b956d83c690d7d3b765fe78c3d4cfdbd462",
+        "ref": "5642141",
+        "doc_id": "5642141",
+        "text": "ذهب توم وماري إلى الشاطئ.",
+        "source": "https://tatoeba.org/en/sentences/show/5642141",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5641842",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5641842"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "e783ef52764a6f59ad9a8f7812931c7ec916c527bb2727848a42fde49bd73782",
+        "ref": "4459104",
+        "doc_id": "4459104",
+        "text": "كتب توم مئات المقالات وعدّة كتب.",
+        "source": "https://tatoeba.org/en/sentences/show/4459104",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          },
+          {
+            "form": "كتب",
+            "start": 51,
+            "end": 57
+          }
+        ],
+        "linked_review_source": {
+          "id": "4198284",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4198284"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "eebe8bfb607bbc78a6b9d48ee6cc70df895e9ef21c2f73c26976b73fbce10c9d",
+        "ref": "4459160",
+        "doc_id": "4459160",
+        "text": "غدا هو أول يوم عمل لي.",
+        "source": "https://tatoeba.org/en/sentences/show/4459160",
+        "credit": "Safa_Alfulaij",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 26,
+            "end": 32
+          }
+        ],
+        "linked_review_source": {
+          "id": "4193797",
+          "contributor": "tinowls",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4193797"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0950fad24b6204754cf98740341fdd5ed0aac9059d88b440fe3239c7fb763a6e",
+        "ref": "5118647",
+        "doc_id": "5118647",
+        "text": "أيمكنك عمل قائمة بالمسائل التي ستناقش؟",
+        "source": "https://tatoeba.org/en/sentences/show/5118647",
+        "credit": "damascene",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 13,
+            "end": 19
+          }
+        ],
+        "linked_review_source": {
+          "id": "326538",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/326538"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "49284d497bed06cbee3dfa0fe7f055aa1d233454999b61ff29942a334aec54aa",
+        "ref": "5027643",
+        "doc_id": "5027643",
+        "text": "ذهب توم لمركز المدينة بعد الظهر.",
+        "source": "https://tatoeba.org/en/sentences/show/5027643",
+        "credit": "damascene",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "4034836",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4034836"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "78dc59eefa412acac3fcdbb359ca3099843aae4e471b16292be2db72dc5eb76b",
+        "ref": "5120275",
+        "doc_id": "5120275",
+        "text": "الآن حصلت على كتب هذا الفصل.",
+        "source": "https://tatoeba.org/en/sentences/show/5120275",
+        "credit": "damascene",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 25,
+            "end": 31
+          }
+        ],
+        "linked_review_source": {
+          "id": "2362207",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2362207"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "80f605c99b20a48456157599c07c3162cf2ba409971fb300b06cb934c5d69eea",
+        "ref": "4954063",
+        "doc_id": "4954063",
+        "text": "لا يوجد عمل غبي، فقط أناس أغبياء.",
+        "source": "https://tatoeba.org/en/sentences/show/4954063",
+        "credit": "damascene",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "4044697",
+          "contributor": "Tutim",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4044697"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "942ad9bedaf8e2da483c18a177c25ac2dbd684c26e6a038182b02f890b33cd98",
+        "ref": "4948005",
+        "doc_id": "4948005",
+        "text": "وقف على حافة الجرف.",
+        "source": "https://tatoeba.org/en/sentences/show/4948005",
+        "credit": "damascene",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "وقف",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "289520",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/289520"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "bdb20831fb3ef20c6264da4ee5c86d1327bbf31b22ca0a648ba3ba3ab9464947",
+        "ref": "5173899",
+        "doc_id": "5173899",
+        "text": "هل يمكنك طلب واحد لي؟",
+        "source": "https://tatoeba.org/en/sentences/show/5173899",
+        "credit": "damascene",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 16,
+            "end": 22
+          }
+        ],
+        "linked_review_source": {
+          "id": "53199",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/53199"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "df812568dea4a1088d200de9bb1e3bf47a6391991f3d2f563c3c507cfe6f2a0b",
+        "ref": "5118490",
+        "doc_id": "5118490",
+        "text": "علم اللغويات هو علم يتكلم في اللغات.",
+        "source": "https://tatoeba.org/en/sentences/show/5118490",
+        "credit": "damascene",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          },
+          {
+            "form": "علم",
+            "start": 29,
+            "end": 35
+          }
+        ],
+        "linked_review_source": {
+          "id": "2819531",
+          "contributor": "CS",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2819531"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0c5fd84527a4106d0fa0673d3f87fbf24c5353656f79e24015f16009f24662d9",
+        "ref": "1569080",
+        "doc_id": "1569080",
+        "text": "حكم عليه القاضي بالإعدام.",
+        "source": "https://tatoeba.org/en/sentences/show/1569080",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "244229",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/244229"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0c643ff1ce939df8a20f5b7e6e3cdfee975eca1cf4e5246a1a5d38be56e5ac6d",
+        "ref": "1572017",
+        "doc_id": "1572017",
+        "text": "أظن أنه ذهب إلى كيوتو.",
+        "source": "https://tatoeba.org/en/sentences/show/1572017",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "295279",
+          "contributor": "CN",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/295279"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "3123ad2e9ea7f249e78e45d7de1826924cd39fcaed347a945fe254a31e4615dd",
+        "ref": "2093286",
+        "doc_id": "2093286",
+        "text": "لا أحد طلب بيتزا هنا.",
+        "source": "https://tatoeba.org/en/sentences/show/2093286",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 12,
+            "end": 18
+          }
+        ],
+        "linked_review_source": {
+          "id": "2093034",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2093034"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "38322db443f016a91adeb7f1c9725540a690dcd42dce502408cb28d1d473745b",
+        "ref": "1569088",
+        "doc_id": "1569088",
+        "text": "كتب جميع التفاصيل.",
+        "source": "https://tatoeba.org/en/sentences/show/1569088",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "1096489",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1096489"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "5b24e2c1315b4f98cb5861ed61b080fa86811b4e626f223136854f96a5079e50",
+        "ref": "1572026",
+        "doc_id": "1572026",
+        "text": "ذهب إبني إلى لندن، أين ولدت.",
+        "source": "https://tatoeba.org/en/sentences/show/1572026",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "274431",
+          "contributor": "sundown",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/274431"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "61001a5a9e1f0a5a67770e525c576690a66077e135ace3d2a8f0b972c72a7dca",
+        "ref": "4432606",
+        "doc_id": "4432606",
+        "text": "هل أنت من طلب منّي أن آتي إلى هنا؟",
+        "source": "https://tatoeba.org/en/sentences/show/4432606",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 17,
+            "end": 23
+          }
+        ],
+        "linked_review_source": {
+          "id": "2538591",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2538591"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "7fef3c14ba8414af920db4301ff1bba6d210e166169e488f9095e7be94ad6e02",
+        "ref": "1597881",
+        "doc_id": "1597881",
+        "text": "حكم الملك فيليب الثاني لمدة أربعين سنة.",
+        "source": "https://tatoeba.org/en/sentences/show/1597881",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "462896",
+          "contributor": "lukaszpp",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/462896"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "856df606abea979a2db0b973e0b7a33567ec62eebb31c432fb614c84c8e4c0f2",
+        "ref": "1568663",
+        "doc_id": "1568663",
+        "text": "قص توم شعر ماري.",
+        "source": "https://tatoeba.org/en/sentences/show/1568663",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 12,
+            "end": 18
+          }
+        ],
+        "linked_review_source": {
+          "id": "1094995",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1094995"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a51af2925f63aa4be3b78d568cdae154a37b697c01bcf18a50a27796607aa384",
+        "ref": "1597604",
+        "doc_id": "1597604",
+        "text": "وقف و إصبعه في فمه.",
+        "source": "https://tatoeba.org/en/sentences/show/1597604",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "وقف",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "246245",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/246245"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a725e4da4f51eef123bbfd390de1f1cd3b611f9f01d83ed34d22d6cd2f1212bf",
+        "ref": "1593991",
+        "doc_id": "1593991",
+        "text": "شعر ذاك الفتى أسود.",
+        "source": "https://tatoeba.org/en/sentences/show/1593991",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "68214",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/68214"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a999b5a50ad295e2f139f5080f4d0f8f84ad9ade7fa20709de1f5eb8f18f652f",
+        "ref": "1598516",
+        "doc_id": "1598516",
+        "text": "ترك عائلته و ذهب للعيش في تاهيتي.",
+        "source": "https://tatoeba.org/en/sentences/show/1598516",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 23,
+            "end": 29
+          }
+        ],
+        "linked_review_source": {
+          "id": "294458",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/294458"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "af3c48897548a1bb6b35e36768dfd908b2b8d6d958ddc323c33e08e7a7883714",
+        "ref": "1569105",
+        "doc_id": "1569105",
+        "text": "هل هو على علم بالصعوبة؟",
+        "source": "https://tatoeba.org/en/sentences/show/1569105",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 17,
+            "end": 23
+          }
+        ],
+        "linked_review_source": {
+          "id": "290799",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/290799"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "b020c26cd871bbf1abc5d64532f6e5625baf30f5ad4d0e585d9ca192d6fb2a32",
+        "ref": "1573560",
+        "doc_id": "1573560",
+        "text": "ذهب إلى الجهة الأخرى.",
+        "source": "https://tatoeba.org/en/sentences/show/1573560",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "299826",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/299826"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "bb58526dcc79b1c24d2e063b1d4dabbd4f8907d2106d82eaffaa33f9ee82181e",
+        "ref": "1597680",
+        "doc_id": "1597680",
+        "text": "طلب السفير البريطاني لقاء مباشرا مع الرئيس.",
+        "source": "https://tatoeba.org/en/sentences/show/1597680",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "26128",
+          "contributor": "timmartin",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/26128"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "c6fb52fabd46824b54d4d8c195327234d4ef6f0f29d32f9ac635123f18c19355",
+        "ref": "1597529",
+        "doc_id": "1597529",
+        "text": "ذهب توم ألى بوسطن.",
+        "source": "https://tatoeba.org/en/sentences/show/1597529",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "1025385",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1025385"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d41c20fe51fbf0b49db1269a8e5e4f0249c5fd41a1ff7a001e78d2369930f3d7",
+        "ref": "1593944",
+        "doc_id": "1593944",
+        "text": "لا أحد علم بذلك.",
+        "source": "https://tatoeba.org/en/sentences/show/1593944",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 12,
+            "end": 18
+          }
+        ],
+        "linked_review_source": {
+          "id": "703345",
+          "contributor": "papabear",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/703345"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "db414e4e15e50ee8d0654b2282311af2d93e04c800c9fb46cdba2d19407e0744",
+        "ref": "2882555",
+        "doc_id": "2882555",
+        "text": "ذهب إلى لندن عام 1970.",
+        "source": "https://tatoeba.org/en/sentences/show/2882555",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "288399",
+          "contributor": "adjusting",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/288399"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "dc3f97f8103f237b76bd5dd971c4c79620c15728e3d23535f872682bf9a49230",
+        "ref": "1573561",
+        "doc_id": "1573561",
+        "text": "جميع اليابانيين تقريبا لديهم شعر داكن اللون.",
+        "source": "https://tatoeba.org/en/sentences/show/1573561",
+        "credit": "Amastan",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 54,
+            "end": 60
+          }
+        ],
+        "linked_review_source": {
+          "id": "33337",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/33337"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0e94dde7b27bac6f7eaf8551064e833312aaadbccf7918b5b743af12782146e0",
+        "ref": "3747933",
+        "doc_id": "3747933",
+        "text": "توم عمل ضربة ساحقة في البيسبول.",
+        "source": "https://tatoeba.org/en/sentences/show/3747933",
+        "credit": "fadi",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "1522129",
+          "contributor": "Spamster",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1522129"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "26b77733d59d5b1f916f9cbb97c94db356d16661535b54db2a76177ff06098fd",
+        "ref": "4107253",
+        "doc_id": "4107253",
+        "text": "كُتب أول مرة نَص النشيد الوطني لكندا بالفرنسية.",
+        "source": "https://tatoeba.org/en/sentences/show/4107253",
+        "credit": "fadi",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "971754",
+          "contributor": "FeuDRenais2",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/971754"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "33a3ab708e7453b15144759cf193deb2995bcbd02873de3a59ca9034244605b6",
+        "ref": "4107261",
+        "doc_id": "4107261",
+        "text": "كتب النشيد الوطني لكلا الهند و بنغلاديش بواسطة رابندراناث طاغور.",
+        "source": "https://tatoeba.org/en/sentences/show/4107261",
+        "credit": "fadi",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "3622949",
+          "contributor": "sabretou",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3622949"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "3eb63a8d39e486d3cfdfb1dd647c759e0ad596f24ea55bc1afb072e4c0a281e5",
+        "ref": "4113356",
+        "doc_id": "4113356",
+        "text": "طُلِبَ من المدخنين ان يشغلوا المقاعد الخلفية .",
+        "source": "https://tatoeba.org/en/sentences/show/4113356",
+        "credit": "fadi",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 12
+          }
+        ],
+        "linked_review_source": {
+          "id": "40647",
+          "contributor": "fadi",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/40647"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "96434dddccdee3cb46293c35668c44b04a7c8d7afbe9ca3ed3651ad778129676",
+        "ref": "4115036",
+        "doc_id": "4115036",
+        "text": "انا فقط لا استطيع عمل الشيء الذي يحفز توم .",
+        "source": "https://tatoeba.org/en/sentences/show/4115036",
+        "credit": "fadi",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 32,
+            "end": 38
+          }
+        ],
+        "linked_review_source": {
+          "id": "3289083",
+          "contributor": "patgfisher",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3289083"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "fb378af4ee2af5a3b75fac14da77fcb10b67ec9142077f62e21ea3b2f28fda3c",
+        "ref": "4119506",
+        "doc_id": "4119506",
+        "text": "عمل توم ذات مرة كمرشد سياحي .",
+        "source": "https://tatoeba.org/en/sentences/show/4119506",
+        "credit": "fadi",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "4015670",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4015670"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0f996770459fcfd307e0b05b9f417515dcc751d669a843fb0e4ae65a0eced09e",
+        "ref": "3664702",
+        "doc_id": "3664702",
+        "text": "هذا علم اليابان.",
+        "source": "https://tatoeba.org/en/sentences/show/3664702",
+        "credit": "Alaakhalid",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "55473",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/55473"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "47e6497006cfd9b4a355ace8ee11160c614d57b762dbef3bb913fec58a6ef522",
+        "ref": "4227051",
+        "doc_id": "4227051",
+        "text": "أحب توم تسريحة شعر ماري الجديدة.",
+        "source": "https://tatoeba.org/en/sentences/show/4227051",
+        "credit": "Alaakhalid",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 27,
+            "end": 33
+          }
+        ],
+        "linked_review_source": {
+          "id": "1164462",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1164462"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1279881b3b763f4d19f5919b4c5a742b286f527aedd1598bf42a0daee7af4fd7",
+        "ref": "4458685",
+        "doc_id": "4458685",
+        "text": "ذهب إلى لندن لتعلم الإنجليزية.",
+        "source": "https://tatoeba.org/en/sentences/show/4458685",
+        "credit": "Omar910",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "4458067",
+          "contributor": "XenoKat",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4458067"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "17d1641710eb5892ae7da230569042aad15f585f590d3a4aaaf27583726fde04",
+        "ref": "1935766",
+        "doc_id": "1935766",
+        "text": "لقد طلب مني مال.",
+        "source": "https://tatoeba.org/en/sentences/show/1935766",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "1935232",
+          "contributor": "Spamster",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1935232"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "364b411c8286888f4c06287eaa23133341c9bfe6e59023e636c4e3499db783f0",
+        "ref": "1883065",
+        "doc_id": "1883065",
+        "text": "هو ذهب للنوم في تمام الساعة السادسة ومازال نائماً.",
+        "source": "https://tatoeba.org/en/sentences/show/1883065",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 5,
+            "end": 11
+          }
+        ],
+        "linked_review_source": {
+          "id": "1849203",
+          "contributor": "Eldad",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1849203"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "458f7a21b49d429cb6fc5989d7fef7e23984f27b0a20a550769956c00664d819",
+        "ref": "1883030",
+        "doc_id": "1883030",
+        "text": "ليس لدي كتب لأقرأها.",
+        "source": "https://tatoeba.org/en/sentences/show/1883030",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "1498981",
+          "contributor": "weihaiping",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1498981"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "60384cd116910b7c4949b5fa0c732797f827187cac813b983e44b5a21e50696d",
+        "ref": "1986808",
+        "doc_id": "1986808",
+        "text": "أنا بحاجة إلى قَصِة شَعر.",
+        "source": "https://tatoeba.org/en/sentences/show/1986808",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 36,
+            "end": 44
+          }
+        ],
+        "linked_review_source": {
+          "id": "1985740",
+          "contributor": "Xianan",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1985740"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "9c0b7f02e7b964c6ca3b29ad07a2412a4132ca1f0e2d0e521a28457622e9ed6d",
+        "ref": "1876230",
+        "doc_id": "1876230",
+        "text": "عمل داروين يغير كل شيء.",
+        "source": "https://tatoeba.org/en/sentences/show/1876230",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "1876165",
+          "contributor": "Spamster",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1876165"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a6e37f495f0cdb6c3f515910f0dd3cd4bd10e41c8b58d57b4124c39163b0a4f3",
+        "ref": "1986809",
+        "doc_id": "1986809",
+        "text": "أنا بحاجة لأحصل على قَصِة شَعر.",
+        "source": "https://tatoeba.org/en/sentences/show/1986809",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 47,
+            "end": 55
+          }
+        ],
+        "linked_review_source": {
+          "id": "1985745",
+          "contributor": "FlamingTofu",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1985745"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "ac784606c6ba9bf7ec4941425ee5c117bff741fe372a5dd36d2edb34fbcb5dba",
+        "ref": "1938733",
+        "doc_id": "1938733",
+        "text": "شعر أنّا بُني, ولكن ماجدالينا شَقراء.",
+        "source": "https://tatoeba.org/en/sentences/show/1938733",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "1937613",
+          "contributor": "CN",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1937613"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "c7720c509a5f3dab1aa43d4242ae4cb03235eb9cb28200bd9dd44d0497eb5516",
+        "ref": "1890802",
+        "doc_id": "1890802",
+        "text": "علم الخيار الصحيح.",
+        "source": "https://tatoeba.org/en/sentences/show/1890802",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "1422989",
+          "contributor": "Eldad",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1422989"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "cac4e94be05c9a69cdb24fa9a4b9fbf2adbf17349cd0d749df0d470db7b52e5e",
+        "ref": "1938735",
+        "doc_id": "1938735",
+        "text": "أنّا لديها شعر بُني كستنائي, ولكن ماجدالينا لديها شعر أشقر.",
+        "source": "https://tatoeba.org/en/sentences/show/1938735",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 20,
+            "end": 26
+          },
+          {
+            "form": "شعر",
+            "start": 91,
+            "end": 97
+          }
+        ],
+        "linked_review_source": {
+          "id": "1937606",
+          "contributor": "CN",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1937606"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "e77e8fcd5aae1ae945f380d0cddd4e44aaf40e7f5c3f302e910109db352047e5",
+        "ref": "1994985",
+        "doc_id": "1994985",
+        "text": "لقد طَلَبَ كوب من الماء.",
+        "source": "https://tatoeba.org/en/sentences/show/1994985",
+        "credit": "Asma",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 7,
+            "end": 19
+          }
+        ],
+        "linked_review_source": {
+          "id": "1994890",
+          "contributor": "Eldad",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1994890"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "31a86ddd02dc2390035518abc41bd64e25cf05682e086062cc36b3896095002e",
+        "ref": "2527420",
+        "doc_id": "2527420",
+        "text": "لم تكن ماري من ذهب معها للمتحف",
+        "source": "https://tatoeba.org/en/sentences/show/2527420",
+        "credit": "omri",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 26,
+            "end": 32
+          }
+        ],
+        "linked_review_source": {
+          "id": "283364",
+          "contributor": "CP",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/283364"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "370cc4e037c0195431fa4ff305d0cc74af38a1faa003ad0951ea62409d162cd6",
+        "ref": "1398362",
+        "doc_id": "1398362",
+        "text": "يرجى ملء نموذج طلب الوظيفة المرفق.",
+        "source": "https://tatoeba.org/en/sentences/show/1398362",
+        "credit": "alanood",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 27,
+            "end": 33
+          }
+        ],
+        "linked_review_source": {
+          "id": "1398364",
+          "contributor": "alanood",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1398364"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "52669142cc3be943e06fe9e4988579459fc1a1fe6d8b5317707778721f942fa3",
+        "ref": "1391936",
+        "doc_id": "1391936",
+        "text": "درس القانون في جامعة هارفارد.",
+        "source": "https://tatoeba.org/en/sentences/show/1391936",
+        "credit": "alanood",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "درس",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "292355",
+          "contributor": "CN",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/292355"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "6221f905b113c01b3677e50ac231869301edd6f52c7d49ea4e3af20cbbdb0437",
+        "ref": "1329458",
+        "doc_id": "1329458",
+        "text": "لا تؤجل عمل اليوم إلى الغد.",
+        "source": "https://tatoeba.org/en/sentences/show/1329458",
+        "credit": "alanood",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "1329460",
+          "contributor": "alanood",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1329460"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "7dcf228546e875a30ff75d66e781988ac248dccb20b6057ce584d8955b6a783e",
+        "ref": "1468526",
+        "doc_id": "1468526",
+        "text": "أود أن أقدم على طلب.",
+        "source": "https://tatoeba.org/en/sentences/show/1468526",
+        "credit": "alanood",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 28,
+            "end": 34
+          }
+        ],
+        "linked_review_source": {
+          "id": "681902",
+          "contributor": "Source_VOA",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/681902"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "9ed40e47c73c1c4dfdb9804fb78d9c62fadd4d10c5631b4c4de10d63a6bdb41e",
+        "ref": "1329426",
+        "doc_id": "1329426",
+        "text": "العجلة من عمل الشيطان.",
+        "source": "https://tatoeba.org/en/sentences/show/1329426",
+        "credit": "alanood",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 18,
+            "end": 24
+          }
+        ],
+        "linked_review_source": {
+          "id": "1959324",
+          "contributor": "swingman57",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1959324"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "c6faefa310648b31ddfb4b110b7895802b85c1b50089afcf58878d0248285efb",
+        "ref": "1409307",
+        "doc_id": "1409307",
+        "text": "علم ابنه كيفية السباحة.",
+        "source": "https://tatoeba.org/en/sentences/show/1409307",
+        "credit": "alanood",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "300955",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/300955"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "e105194f7af59e404c956118f62e6aa1f2273ddf700bd88b9bb38d5d5175b226",
+        "ref": "1409321",
+        "doc_id": "1409321",
+        "text": "هم يطالبون بساعات عمل أقل.",
+        "source": "https://tatoeba.org/en/sentences/show/1409321",
+        "credit": "alanood",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 33,
+            "end": 39
+          }
+        ],
+        "linked_review_source": {
+          "id": "307688",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/307688"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "46e3afcb3931a3511866f250a93d03a71600ebe7a6ac12cda3c135e988640bff",
+        "ref": "2691371",
+        "doc_id": "2691371",
+        "text": "ذهب الأستاذ إتو إلى الولايات المتحدة ليدرس اللسانيات.",
+        "source": "https://tatoeba.org/en/sentences/show/2691371",
+        "credit": "Lameen",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "28309",
+          "contributor": "CN",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/28309"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "4b43d49c3ada9f53bb7651eb638ab9cab9476d73f2167c871605c7578395d482",
+        "ref": "3681240",
+        "doc_id": "3681240",
+        "text": "شعر توم بالحزن عندما أخبرته ماري أنها ستتركه.",
+        "source": "https://tatoeba.org/en/sentences/show/3681240",
+        "credit": "lomy1988",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "3681185",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3681185"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "548677d2ecbe088e3e21239a2e9e19af9824fd4738d3f1dfaa273c797ee2fd52",
+        "ref": "4222612",
+        "doc_id": "4222612",
+        "text": "عَمِلَ توم بِجِدٍّ.",
+        "source": "https://tatoeba.org/en/sentences/show/4222612",
+        "credit": "eeyinn",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 12
+          }
+        ],
+        "linked_review_source": {
+          "id": "3434190",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3434190"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "66747e0f93fa31f148c5223b25c4506d9a702503d3dddc29da847f652d957d07",
+        "ref": "6001508",
+        "doc_id": "6001508",
+        "text": "الكلّ عملَ بجدّ",
+        "source": "https://tatoeba.org/en/sentences/show/6001508",
+        "credit": "Hosam",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 11,
+            "end": 19
+          }
+        ],
+        "linked_review_source": {
+          "id": "3824150",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3824150"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "75dde02561306580f279e9994c0fba6417f60e5a107a005b40e1c0c21e3cdf06",
+        "ref": "5219300",
+        "doc_id": "5219300",
+        "text": "إطعام شخص خلال شهر رمضان الكريم عمل ذو ثواب عظيم.",
+        "source": "https://tatoeba.org/en/sentences/show/5219300",
+        "credit": "Hosam",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 58,
+            "end": 64
+          }
+        ],
+        "linked_review_source": {
+          "id": "5219299",
+          "contributor": "Hosam",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5219299"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "8030071e84da1dc315cc670dc70657cde4a055de7613dd3d5902c18f9fed5a1c",
+        "ref": "1033213",
+        "doc_id": "1033213",
+        "text": "علم الفلك هو علم الكون.",
+        "source": "https://tatoeba.org/en/sentences/show/1033213",
+        "credit": "alkhaldy",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          },
+          {
+            "form": "علم",
+            "start": 23,
+            "end": 29
+          }
+        ],
+        "linked_review_source": {
+          "id": "278981",
+          "contributor": "Zifre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/278981"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "806bdc289f97710086a783fe66cb2bcfc8fa9813058252a8ef0399401859b3a7",
+        "ref": "3668951",
+        "doc_id": "3668951",
+        "text": "ليس عندي إلا عشرة كتب.",
+        "source": "https://tatoeba.org/en/sentences/show/3668951",
+        "credit": "Shereen",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 32,
+            "end": 38
+          }
+        ],
+        "linked_review_source": {
+          "id": "4036833",
+          "contributor": "eeyinn",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/4036833"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "927559adb48a29e0b3d316667f64e16195a07e22742adcd38d5176dd1f8073dc",
+        "ref": "579061",
+        "doc_id": "579061",
+        "text": "وقف وراء الباب.",
+        "source": "https://tatoeba.org/en/sentences/show/579061",
+        "credit": "Eldad",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "وقف",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "291903",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/291903"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a21f214d293d03172bbda8f5eb484e582b945ac00e7891e903b9a492ed3be5f7",
+        "ref": "6877026",
+        "doc_id": "6877026",
+        "text": "ذهب سامي للبار لتناول الافطار",
+        "source": "https://tatoeba.org/en/sentences/show/6877026",
+        "credit": "adals",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6711715",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6711715"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a37b7d6a09cfc1b1caa5c5794400554ce34e9e898d9ff829ed2db66b126b4a99",
+        "ref": "4421748",
+        "doc_id": "4421748",
+        "text": "وقّف سيارته خلف المبنى.",
+        "source": "https://tatoeba.org/en/sentences/show/4421748",
+        "credit": "User105223",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "وقف",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "298763",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/298763"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "aa3a6046ea82af4563e25a29db8b71510593b814d8051b8ef44cc1f677e69404",
+        "ref": "964410",
+        "doc_id": "964410",
+        "text": "الرجاء عدم الكتاية على كتب هذه المكتبة",
+        "source": "https://tatoeba.org/en/sentences/show/964410",
+        "credit": "jamesforsyth",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 42,
+            "end": 48
+          }
+        ],
+        "linked_review_source": {
+          "id": "963650",
+          "contributor": "jamesforsyth",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/963650"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "ca6fd6bf902cc03e873382b170d5d54181938d09152e28aaf8c2d1fd6687cae6",
+        "ref": "5495299",
+        "doc_id": "5495299",
+        "text": "علم توم أنني لست سعيدا",
+        "source": "https://tatoeba.org/en/sentences/show/5495299",
+        "credit": "ahmedsho",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5494871",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5494871"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "cc93cf5680dbc41e4532455d0aef76baabf57e65751d7bc73a392c4db62863c4",
+        "ref": "4982156",
+        "doc_id": "4982156",
+        "text": "توم شعر بالقوة.",
+        "source": "https://tatoeba.org/en/sentences/show/4982156",
+        "credit": "wuvixx",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "3733966",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3733966"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d5096426d9e09946b47b18cf7ecc3767fdd653c5ab1c02f4e07df43f6e3abcb3",
+        "ref": "6120090",
+        "doc_id": "6120090",
+        "text": "ذهب سامي لزيارة ليلى",
+        "source": "https://tatoeba.org/en/sentences/show/6120090",
+        "credit": "Feyza",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "6119293",
+          "contributor": "OsoHombre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/6119293"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "e047546dc83e9684f17201edd688e40a29f314579c70d05356486840f6e56336",
+        "ref": "3064670",
+        "doc_id": "3064670",
+        "text": "ذَهبَ الولَدُ إلى المدرَسةِ.",
+        "source": "https://tatoeba.org/en/sentences/show/3064670",
+        "credit": "altusi",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 10
+          }
+        ],
+        "linked_review_source": {
+          "id": "3675929",
+          "contributor": "Alaakhalid",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/3675929"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "ed7811fde7dcb4fda999e1c60e246ba8895d8466d7d23eaa1bc9c51ad347bd1c",
+        "ref": "4171739",
+        "doc_id": "4171739",
+        "text": "طلب الشرطى اعادة اصطفاف سيارتى",
+        "source": "https://tatoeba.org/en/sentences/show/4171739",
+        "credit": "Rawiamoussa",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "736863",
+          "contributor": "zipangu",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/736863"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "f813e1a772a1d5919308a632e2bec7d270c0f508f17c0af3b50c54ffe95ad982",
+        "ref": "2943102",
+        "doc_id": "2943102",
+        "text": "ماري أعدت كعكة دون علم أمها.",
+        "source": "https://tatoeba.org/en/sentences/show/2943102",
+        "credit": "shortiiboy",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 34,
+            "end": 40
+          }
+        ],
+        "linked_review_source": {
+          "id": "31759",
+          "contributor": "Dejo",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/31759"
+        },
+        "genre": "modern-tatoeba"
+      }
+    ],
+    "modern-tatoeba-dev-review": [
+      {
+        "id": "04b13058a959289f1e6b107eddeda809574025fefa24fae536eb2fe17eb762ab",
+        "ref": "629350",
+        "doc_id": "629350",
+        "text": "لا يبرم عقد الزواج إلّا برضى الطرفين الراغبين في الزواج رضى كاملا لا إكراه فيه.",
+        "source": "https://tatoeba.org/en/sentences/show/629350",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عقد",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "554825",
+          "contributor": "jakov",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/554825"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0e20505c99fc833f1161b84e2092ee9a06630f2dcd7c21d95dada2e15bd67450",
+        "ref": "607985",
+        "doc_id": "607985",
+        "text": "الكلام فضة، لكن الصمت ذهب.",
+        "source": "https://tatoeba.org/en/sentences/show/607985",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 40,
+            "end": 46
+          }
+        ],
+        "linked_review_source": {
+          "id": "2328",
+          "contributor": "Zifre",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2328"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1457116b9812a4986db58f6e8771d9dec788263e7d81ff95c282472ee6760fe2",
+        "ref": "607914",
+        "doc_id": "607914",
+        "text": "قد توصف الدعاية بكونها عِلْمَ أَسْرِ الذكاء البشري بما يكفي لأخذ المال منه.",
+        "source": "https://tatoeba.org/en/sentences/show/607914",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 42,
+            "end": 54
+          }
+        ],
+        "linked_review_source": {
+          "id": "2290",
+          "contributor": "Dejo",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2290"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "169fbf428d70ffdbfd353f795f8258fa7f2a20e1485abcca06754e777e27a9d6",
+        "ref": "630015",
+        "doc_id": "630015",
+        "text": "تذهب زوجته معه أينما ذهب.",
+        "source": "https://tatoeba.org/en/sentences/show/630015",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 38,
+            "end": 44
+          }
+        ],
+        "linked_review_source": {
+          "id": "285635",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/285635"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1f0d1a3e1d0a91773281aec8bb3c8579dbb5805070aa29ed950c9e51924a344c",
+        "ref": "2602743",
+        "doc_id": "2602743",
+        "text": "شعر هذا الشاب أزرق.",
+        "source": "https://tatoeba.org/en/sentences/show/2602743",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "464232",
+          "contributor": "lukaszpp",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/464232"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "36ddf03540bf056b8f241c1f2bb3fe2e449e14647fcbbbbe5c815e3d5b8b0938",
+        "ref": "665450",
+        "doc_id": "665450",
+        "text": "أجريتْ لي مقابلة عمل.",
+        "source": "https://tatoeba.org/en/sentences/show/665450",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 31,
+            "end": 37
+          }
+        ],
+        "linked_review_source": {
+          "id": "266317",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/266317"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "3c8b248bed7b29aa8b940cc1b05daf206b7b0fb781a64f489b2660b27bd2b9c8",
+        "ref": "608291",
+        "doc_id": "608291",
+        "text": "عمل كل إنسان، سواءً كان الأدب أو الموسيقى أو الصور أو العِمَارة أو أي شيء آخر، هو دائمًا صورة لنفسه.",
+        "source": "https://tatoeba.org/en/sentences/show/608291",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "2477",
+          "contributor": "RJH",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2477"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "437c421889aea6dcb25d6a8d7426dde752ec0642fa97080c66b2d415f9027c6d",
+        "ref": "670145",
+        "doc_id": "670145",
+        "text": "ذهب أبي إلى الصين.",
+        "source": "https://tatoeba.org/en/sentences/show/670145",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "319296",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/319296"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "478b57299ff573b5cb373bc51623ce4eac341405d825bd8261ffaf291ba41753",
+        "ref": "608277",
+        "doc_id": "608277",
+        "text": "حديقتها عمل فني.",
+        "source": "https://tatoeba.org/en/sentences/show/608277",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 15,
+            "end": 21
+          }
+        ],
+        "linked_review_source": {
+          "id": "2473",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2473"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "64234b43f32f9215cb05b870c1d64aa82ce773414a9d52386048654d5683bbf1",
+        "ref": "855859",
+        "doc_id": "855859",
+        "text": "من الواضح أن هذا لا يمكن أن يكون عمل شخص واحد. لهذا فإن تتويبا مشروع تعاوني.",
+        "source": "https://tatoeba.org/en/sentences/show/855859",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 58,
+            "end": 64
+          }
+        ],
+        "linked_review_source": {
+          "id": "704149",
+          "contributor": "jakov",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/704149"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "694f52eb77970bfae641a1fa3d3c7565cfdcbd919f647db79a49d3c5e583b5ba",
+        "ref": "665231",
+        "doc_id": "665231",
+        "text": "الأحد ليس يوم عمل بالنسبة لي.",
+        "source": "https://tatoeba.org/en/sentences/show/665231",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 25,
+            "end": 31
+          }
+        ],
+        "linked_review_source": {
+          "id": "281841",
+          "contributor": "Eldad",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/281841"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "7151d81d253252da5bd7991a3f3fd2a2701a99c14b122a54ab776bc8a87aef8d",
+        "ref": "2603135",
+        "doc_id": "2603135",
+        "text": "علم الفلك ليس جديدا على الإطلاق.",
+        "source": "https://tatoeba.org/en/sentences/show/2603135",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "278982",
+          "contributor": "CS",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/278982"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "b07a5a0f6ed0618a776a3cce9983f503c4e1ef955f2137f570d3abcc7afcebe9",
+        "ref": "2604844",
+        "doc_id": "2604844",
+        "text": "يريد شراء عقد لؤلؤ لزوجته.",
+        "source": "https://tatoeba.org/en/sentences/show/2604844",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عقد",
+            "start": 18,
+            "end": 24
+          }
+        ],
+        "linked_review_source": {
+          "id": "435018",
+          "contributor": "lukaszpp",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/435018"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "c0b1752c73b55a12332fcf832452e65c09864949a975fa7086fef9bfd5b20b8d",
+        "ref": "607989",
+        "doc_id": "607989",
+        "text": "حسنًا عُمِلَ.",
+        "source": "https://tatoeba.org/en/sentences/show/607989",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 11,
+            "end": 23
+          }
+        ],
+        "linked_review_source": {
+          "id": "2366",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/2366"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "e918219ae54a4aa033c04d174c29fe49b0eaf5bea12bce66c550c35cd7125013",
+        "ref": "2602860",
+        "doc_id": "2602860",
+        "text": "ثمة كتب كثيرة في غرفته.",
+        "source": "https://tatoeba.org/en/sentences/show/2602860",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "287448",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/287448"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "f9291a6a878013f0adaeea5d4be2668006fdcfad07734a0985fb4d2e3fc912cb",
+        "ref": "2603321",
+        "doc_id": "2603321",
+        "text": "سجّل ما تنفق.",
+        "source": "https://tatoeba.org/en/sentences/show/2603321",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "سجل",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "245486",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/245486"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "fce0a021db1a2dc91e4b08bdf0e53d0b32ae59d697792fe5c174e2f42c26948d",
+        "ref": "824099",
+        "doc_id": "824099",
+        "text": "نأمل جميعًا أن يأتي وقف إطلاق النار هذا بسلام عالمي.",
+        "source": "https://tatoeba.org/en/sentences/show/824099",
+        "credit": "Samer",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "وقف",
+            "start": 36,
+            "end": 42
+          }
+        ],
+        "linked_review_source": {
+          "id": "57787",
+          "contributor": "CM",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/57787"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "0800f903035a3ce3c791c6e17d7eabc0be16dbfb4649b1538a0e89a250759a59",
+        "ref": "616568",
+        "doc_id": "616568",
+        "text": "هل ذهب سبوت أيضاً؟",
+        "source": "https://tatoeba.org/en/sentences/show/616568",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 5,
+            "end": 11
+          }
+        ],
+        "linked_review_source": {
+          "id": "51616",
+          "contributor": "shekitten",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/51616"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "11c6c5936828d446b7ed1dff4f87afd9c10116775817394f7d71b133c8d368df",
+        "ref": "419630",
+        "doc_id": "419630",
+        "text": "ما مجال عمل خالتك؟",
+        "source": "https://tatoeba.org/en/sentences/show/419630",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "17411",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/17411"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1460529001afb48771fd575af14f88540bc31a9d8fb77f4b7d6cd94188b6f7df",
+        "ref": "371021",
+        "doc_id": "371021",
+        "text": "هذا عمل ينفع الآخرين.",
+        "source": "https://tatoeba.org/en/sentences/show/371021",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "371022",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/371022"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "1b6febb6f13f9ccda2d31e653fb9faa7cc7f28c1e654602b3eaac9a6f142f8d4",
+        "ref": "624225",
+        "doc_id": "624225",
+        "text": "لدي نصف ما لديه من كتب فقط.",
+        "source": "https://tatoeba.org/en/sentences/show/624225",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 33,
+            "end": 39
+          }
+        ],
+        "linked_review_source": {
+          "id": "37278",
+          "contributor": "RoyalBee",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/37278"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "2579f7fbfe169acf4c3be35bb059529c43b801ad7d5e6e3a7a34c53e71668aee",
+        "ref": "632086",
+        "doc_id": "632086",
+        "text": "كتب \"مع أطيب التحيات\" في آخر الرسالة ثم وقع اسمه.",
+        "source": "https://tatoeba.org/en/sentences/show/632086",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "430892",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/430892"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "28dbe9693c1bfaa04edbf4674749eedb76c56bbc05bebaf2dd2595aad6f077b2",
+        "ref": "371019",
+        "doc_id": "371019",
+        "text": "هذا عمل نافع.",
+        "source": "https://tatoeba.org/en/sentences/show/371019",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "371020",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/371020"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "2bb99aef4fe42210c22da25f28da01f332cfcf7ecb46865628a9585d6e15eb8e",
+        "ref": "493444",
+        "doc_id": "493444",
+        "text": "ذهب جون إلى فرنسا بالأمس.",
+        "source": "https://tatoeba.org/en/sentences/show/493444",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "52603",
+          "contributor": "CN",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/52603"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "2f32e5f1364122e7bfaf94e9d639b87fd41c0889b123689149a07c3beb720647",
+        "ref": "371628",
+        "doc_id": "371628",
+        "text": "إذا كان الكلام من فضة فالسكوت من ذهب.",
+        "source": "https://tatoeba.org/en/sentences/show/371628",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 59,
+            "end": 65
+          }
+        ],
+        "linked_review_source": {
+          "id": "239721",
+          "contributor": "jakov",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/239721"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "32038edbbedbe2bef8d5dfd111e8a0cec692b61196a377b40c4da9470a53ce44",
+        "ref": "370652",
+        "doc_id": "370652",
+        "text": "ذهب بلال إلى المدرسة.",
+        "source": "https://tatoeba.org/en/sentences/show/370652",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "370653",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/370653"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "3225a171fcd33bcf4384a3be5186787e49f3f394008b5ea5469b0d01f36c878e",
+        "ref": "378277",
+        "doc_id": "378277",
+        "text": "لم أكن على علم بمرضها.",
+        "source": "https://tatoeba.org/en/sentences/show/378277",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 19,
+            "end": 25
+          }
+        ],
+        "linked_review_source": {
+          "id": "261065",
+          "contributor": "CS",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/261065"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "35c10513e6ca3511c8d3e5568765bbe98488ec5e22e16ca6e9f5963685041311",
+        "ref": "371434",
+        "doc_id": "371434",
+        "text": "ذهب إلى الدكان.",
+        "source": "https://tatoeba.org/en/sentences/show/371434",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "371435",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/371435"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "39ef314e8deb276746c0e663aa00de6d69a41ed33784e280ace16db96b79065b",
+        "ref": "370733",
+        "doc_id": "370733",
+        "text": "حملت ثلاثة كتب.",
+        "source": "https://tatoeba.org/en/sentences/show/370733",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 20,
+            "end": 26
+          }
+        ],
+        "linked_review_source": {
+          "id": "370734",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/370734"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "416f120015aa5cdc022f073d4103d976fdf4647d370e8348350682ef118c6bfb",
+        "ref": "624223",
+        "doc_id": "624223",
+        "text": "درس البارحة طوال الليل.",
+        "source": "https://tatoeba.org/en/sentences/show/624223",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "درس",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "296889",
+          "contributor": "AlanF_US",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/296889"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "427b3c657ad322ca5fd451e8e74b3d5e7345f355a29e077e7bbc11729be9396d",
+        "ref": "370659",
+        "doc_id": "370659",
+        "text": "قام بالعمل كما طُلب.",
+        "source": "https://tatoeba.org/en/sentences/show/370659",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 27,
+            "end": 35
+          }
+        ],
+        "linked_review_source": {
+          "id": "295720",
+          "contributor": "CM",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/295720"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "488dad4015a22e2dafb18a038e6a1174a507417125d94dcfa789039368a59538",
+        "ref": "476450",
+        "doc_id": "476450",
+        "text": "طلب منا أن نساعده.",
+        "source": "https://tatoeba.org/en/sentences/show/476450",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "476446",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/476446"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "5291f2771802e8ee792bf275197a5bb8ee621a4fd3da0d37af6c1343bb4d7c33",
+        "ref": "377089",
+        "doc_id": "377089",
+        "text": "ولا بد أن تكونوا على علم بأننا لا نريد من جيشنا أن يبقى في أفغانستان ولا نسعى لإقامة قواعد عسكرية هناك",
+        "source": "https://tatoeba.org/en/sentences/show/377089",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 37,
+            "end": 43
+          }
+        ],
+        "linked_review_source": {
+          "id": "377088",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/377088"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "548316cbaef54435f1d4af23e6f53023ca8117ae610be11e21b6c89cf7f289de",
+        "ref": "376900",
+        "doc_id": "376900",
+        "text": "وبمناسبة قيام الرئيس الأمريكي الثاني جون أدامس عام 1796 بالتوقيع على معاهدة طرابلس فقد كتب ذلك الرئيس أن : الولايات المتحدة لا تكن أي نوع من العداوة تجاه قوانين أو ديانة المسلمين أو حتى راحتهم",
+        "source": "https://tatoeba.org/en/sentences/show/376900",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 156,
+            "end": 162
+          }
+        ],
+        "linked_review_source": {
+          "id": "376899",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/376899"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "5814faa5113a65b47dbb9c7ebbbf80ba516ae647d1cea4378671b69edbd012c3",
+        "ref": "482388",
+        "doc_id": "482388",
+        "text": "كان لديه شعر أشيب.",
+        "source": "https://tatoeba.org/en/sentences/show/482388",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 16,
+            "end": 22
+          }
+        ],
+        "linked_review_source": {
+          "id": "482379",
+          "contributor": "adjusting",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/482379"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "601200e8bdfa10f384adbd267d41451e82b22e208f45ef20a6c0cf845c1a49e1",
+        "ref": "371665",
+        "doc_id": "371665",
+        "text": "من كتب هذه القصيدة؟",
+        "source": "https://tatoeba.org/en/sentences/show/371665",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 5,
+            "end": 11
+          }
+        ],
+        "linked_review_source": {
+          "id": "59035",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/59035"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "62b9dc945ee61034bd999c9ef9ad9b0e5027e4c1de046cbbc20600d4110afb94",
+        "ref": "395009",
+        "doc_id": "395009",
+        "text": "ذهب الجميع إلى هناك، أليس كذلك؟",
+        "source": "https://tatoeba.org/en/sentences/show/395009",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "32157",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/32157"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "646ef8d7d5a70ebb6ba59ebb553b4e3d99ccde8363b7bdd8e515fbcfe6edbdab",
+        "ref": "370756",
+        "doc_id": "370756",
+        "text": "بلال ذو علم.",
+        "source": "https://tatoeba.org/en/sentences/show/370756",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "370757",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/370757"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "648f0357058897478fafc225281f10da82ec465c7d092020a4c4645e65fd2c66",
+        "ref": "374625",
+        "doc_id": "374625",
+        "text": "هتف الجمهور عندما سجل هدفاً.",
+        "source": "https://tatoeba.org/en/sentences/show/374625",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "سجل",
+            "start": 33,
+            "end": 39
+          }
+        ],
+        "linked_review_source": {
+          "id": "284070",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/284070"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "6b50bf3deeb8d877096daeff7a9a835eb14c8b9c95085f7213429edf161d5f4f",
+        "ref": "376335",
+        "doc_id": "376335",
+        "text": "شعر بيدها على كتفه.",
+        "source": "https://tatoeba.org/en/sentences/show/376335",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "376336",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/376336"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "6c343b7c251ff8fefb3423beaad05631ad74fcc80d50e7f6f873b81582ad34df",
+        "ref": "458126",
+        "doc_id": "458126",
+        "text": "براين ذهب إلى المدرسة مع كيت.",
+        "source": "https://tatoeba.org/en/sentences/show/458126",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 11,
+            "end": 17
+          }
+        ],
+        "linked_review_source": {
+          "id": "34297",
+          "contributor": "CN",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/34297"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "7fd9d22d553fc284392f67809c8149ab944cfd23be19c0f4146b5e4925ed5e89",
+        "ref": "440529",
+        "doc_id": "440529",
+        "text": "عمل طوال الأمس.",
+        "source": "https://tatoeba.org/en/sentences/show/440529",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "296867",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/296867"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "8f92e0fa54bd9447fe4c8f66f37434a1041fa3c5a361d30a0f586e1534436eb1",
+        "ref": "633743",
+        "doc_id": "633743",
+        "text": "كتب \"مع تحياتي\" في ذيل الخطاب ثم قام بتوقيع اسمه.",
+        "source": "https://tatoeba.org/en/sentences/show/633743",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "633703",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/633703"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "95f9bb555b9f21e3c7aa5cd1a4b8da9606aac8fdcdcfda58703a004b1c4aa3a7",
+        "ref": "384339",
+        "doc_id": "384339",
+        "text": "طلب مني المساعدة.",
+        "source": "https://tatoeba.org/en/sentences/show/384339",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "طلب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "297645",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/297645"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "982e64f727c6379a67caac4f9e2c5b8a227ff2e84466bc90e92fa45fa025c1bb",
+        "ref": "372793",
+        "doc_id": "372793",
+        "text": "عمل بجد.",
+        "source": "https://tatoeba.org/en/sentences/show/372793",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "27567",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/27567"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "9aa023214b0f94fe5b4bd5099d7836eb996e3ad3e4de676d2a3df62f2761566e",
+        "ref": "422592",
+        "doc_id": "422592",
+        "text": "ذهب إلى نيويورك يوم الإثنين.",
+        "source": "https://tatoeba.org/en/sentences/show/422592",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "295916",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/295916"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "9ea757c33c625b2db14b1d1fa8fe396b1f8c6dff4a777355ed88b486a7084e31",
+        "ref": "371397",
+        "doc_id": "371397",
+        "text": "ذهب للمتجر في آخر لحظة، قبل الإغلاق بقليل.",
+        "source": "https://tatoeba.org/en/sentences/show/371397",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "371398",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/371398"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a0783ce444fe913d28662fd07b00ba53b0fbb684243ad5205dcfa508accfe430",
+        "ref": "617414",
+        "doc_id": "617414",
+        "text": "كتب التقرير.",
+        "source": "https://tatoeba.org/en/sentences/show/617414",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "520064",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/520064"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "a5b6b136dad995a592181c68fcb00dc6b2307ec95303a0ff6e607065c77d540a",
+        "ref": "617313",
+        "doc_id": "617313",
+        "text": "علم نفسه الفرنسية.",
+        "source": "https://tatoeba.org/en/sentences/show/617313",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "302082",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/302082"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "b656463adb12fef2b439ca94837f8351e5ead111a05e11a962b5148bd20f87d6",
+        "ref": "372654",
+        "doc_id": "372654",
+        "text": "أبحث عن عمل.",
+        "source": "https://tatoeba.org/en/sentences/show/372654",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "257922",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/257922"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "b686e3a3a8361cc1404ef664fd6e9a6fa185d18015c2197ba537a7ddce7a2ca3",
+        "ref": "586890",
+        "doc_id": "586890",
+        "text": "حكم الملك البلد.",
+        "source": "https://tatoeba.org/en/sentences/show/586890",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "25652",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/25652"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "bbbf2664722499563626cc12073f744d42137fc416811920690c859241e38cef",
+        "ref": "506032",
+        "doc_id": "506032",
+        "text": "كتب كتاباً عن الصين.",
+        "source": "https://tatoeba.org/en/sentences/show/506032",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "301534",
+          "contributor": "adjusting",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/301534"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "c02a999155da4aefac8d3692cd95192790cb2af00bdfc6aeb8be63e4b5f7eea6",
+        "ref": "489235",
+        "doc_id": "489235",
+        "text": "ذهب إلى المحل.",
+        "source": "https://tatoeba.org/en/sentences/show/489235",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "485111",
+          "contributor": "Scott",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/485111"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "c882d0e3600ac2236909aa34d731d900608915e3fb110dc746c982cb1daca12d",
+        "ref": "617488",
+        "doc_id": "617488",
+        "text": "هل هذه كتب كنجي؟",
+        "source": "https://tatoeba.org/en/sentences/show/617488",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 12,
+            "end": 18
+          }
+        ],
+        "linked_review_source": {
+          "id": "55086",
+          "contributor": "CN",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/55086"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "c8dda51ac9b4a425110648bd1bd453c3c1c63c80c3766b9c2aba815215957925",
+        "ref": "592701",
+        "doc_id": "592701",
+        "text": "عانى الكثيرون الظلم والبؤس ردحاً من الزمن تحت حكم الإستعمار.",
+        "source": "https://tatoeba.org/en/sentences/show/592701",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 84,
+            "end": 90
+          }
+        ],
+        "linked_review_source": {
+          "id": "602772",
+          "contributor": "saeb",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/602772"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d10a79653c2a5ec33bb3002d90b28cb5a66ee92bccd04e1f81f04b21158ad5dd",
+        "ref": "431127",
+        "doc_id": "431127",
+        "text": "هل لديه كتب كثيرة؟",
+        "source": "https://tatoeba.org/en/sentences/show/431127",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "303780",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/303780"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d11728603edb2ba124b8a6cced196d9bf4ba0631595cd8b6f45a2fa7fb52c354",
+        "ref": "475072",
+        "doc_id": "475072",
+        "text": "أبحث عن عمل يا سيدي.",
+        "source": "https://tatoeba.org/en/sentences/show/475072",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "عمل",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "474607",
+          "contributor": "minshirui",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/474607"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d307ca23bb7fc461e60c99f61f916cdc325d83ef83fbd0300d51fcc35f397e1e",
+        "ref": "604228",
+        "doc_id": "604228",
+        "text": "حُكم على المتهم بالإعدام.",
+        "source": "https://tatoeba.org/en/sentences/show/604228",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 0,
+            "end": 8
+          }
+        ],
+        "linked_review_source": {
+          "id": "317896",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/317896"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "d51fd08f9790ca88ad71ac5032ccdd43f9977488e06d9c37621e315ff81e6877",
+        "ref": "371648",
+        "doc_id": "371648",
+        "text": "من كتب هاملت؟",
+        "source": "https://tatoeba.org/en/sentences/show/371648",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 5,
+            "end": 11
+          }
+        ],
+        "linked_review_source": {
+          "id": "35096",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/35096"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "dee5c6c6b89a7ac3212fca828e61d513e2afb0eecd4107f47d1c6cdb5e8034b7",
+        "ref": "586968",
+        "doc_id": "586968",
+        "text": "حكم القاضي نهائي.",
+        "source": "https://tatoeba.org/en/sentences/show/586968",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "حكم",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "268941",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/268941"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "ef05364fc626bee8032edec82e247b77aade8520a4c195132c594cc4084ae3e3",
+        "ref": "373017",
+        "doc_id": "373017",
+        "text": "شعر ماريا طويل.",
+        "source": "https://tatoeba.org/en/sentences/show/373017",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "5994",
+          "contributor": "CN",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/5994"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "f024ccc8729c8d4eea20b2f4a707b86a5d222d952ffb4ebbdd1399ef1cdfc265",
+        "ref": "370665",
+        "doc_id": "370665",
+        "text": "أين ذهب؟",
+        "source": "https://tatoeba.org/en/sentences/show/370665",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 7,
+            "end": 13
+          }
+        ],
+        "linked_review_source": {
+          "id": "292031",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/292031"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "f1eca4002fcc7fa6316e8533d4f27ae232a28c2953064e7ed672cacdf15a8ec7",
+        "ref": "370536",
+        "doc_id": "370536",
+        "text": "من كتب هذا الكتاب؟",
+        "source": "https://tatoeba.org/en/sentences/show/370536",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 5,
+            "end": 11
+          }
+        ],
+        "linked_review_source": {
+          "id": "40452",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/40452"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "f9d4c2693eacbd0bfa1cbdfb66f558a1ace92e926e96b062d31f764a938ae4e6",
+        "ref": "450165",
+        "doc_id": "450165",
+        "text": "هل هذا ذهب خالص؟",
+        "source": "https://tatoeba.org/en/sentences/show/450165",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "ذهب",
+            "start": 12,
+            "end": 18
+          }
+        ],
+        "linked_review_source": {
+          "id": "442974",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/442974"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "faab2a808b8a507dfbbe39cb55fb18aa202746d7e4be1650955752c6288a0493",
+        "ref": "371645",
+        "doc_id": "371645",
+        "text": "من بحث وجد.",
+        "source": "https://tatoeba.org/en/sentences/show/371645",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "بحث",
+            "start": 5,
+            "end": 11
+          }
+        ],
+        "linked_review_source": {
+          "id": "1776",
+          "contributor": "shortiiboy",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1776"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "fb57873bac728955990109c3578ecb8a99df99c4c0a3a117d279739bb4aace09",
+        "ref": "376364",
+        "doc_id": "376364",
+        "text": "شعر ذاك الولد أسود.",
+        "source": "https://tatoeba.org/en/sentences/show/376364",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "شعر",
+            "start": 0,
+            "end": 6
+          }
+        ],
+        "linked_review_source": {
+          "id": "68205",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/68205"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "fc9f5ebc0791011e348c0b9b416476ba6c9d98e0597b907a47aae69c05307192",
+        "ref": "383037",
+        "doc_id": "383037",
+        "text": "ليس لدي علم من أين جاءت.",
+        "source": "https://tatoeba.org/en/sentences/show/383037",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "علم",
+            "start": 14,
+            "end": 20
+          }
+        ],
+        "linked_review_source": {
+          "id": "1383",
+          "contributor": "brauliobezerra",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/1383"
+        },
+        "genre": "modern-tatoeba"
+      },
+      {
+        "id": "fd953b3945679606809cab0f026cd69143d0aa909175826c953de9a776fafd95",
+        "ref": "371657",
+        "doc_id": "371657",
+        "text": "من كتب الرسالة؟",
+        "source": "https://tatoeba.org/en/sentences/show/371657",
+        "credit": "saeb",
+        "license": "CC-BY-2.0-FR",
+        "targets": [
+          {
+            "form": "كتب",
+            "start": 5,
+            "end": 11
+          }
+        ],
+        "linked_review_source": {
+          "id": "46755",
+          "contributor": "CK",
+          "license": "CC-BY-2.0-FR",
+          "url": "https://tatoeba.org/en/sentences/show/46755"
+        },
+        "genre": "modern-tatoeba"
+      }
+    ]
+  }
+}

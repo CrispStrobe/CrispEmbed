@@ -164,6 +164,10 @@ Restricting the name model to common nouns and adjectives still breaks tags on t
 
 The MAQAM selector gains up to 85 tags in Qurʾanic development. At its strictest tested logit cutoff it gains 63 there and loses 53 on the modern replay, with losses on both Hindawi folds. Its joint gate abstains. [MAQAM fit and transfer results](docs/validation/nlp/arabic-maqam-pos/README.md)
 
+The ChainBank gate adds three PUD tags, two after overlap screening, and ties supplied-token PADT. The same sealed selector now gains two PADT and three PUD tags over the earlier two-stage selector. On the authored held-out forms, contrastive head training adds 31 and 33 tags against matched replay. The contrastive gate abstains on real-text calibration. [Contrastive training, precision and held-out results](docs/validation/nlp/arabic-contrast-pos/README.md)
+
+Composing the archived F16 and F32 chooser outputs with the lexical control does not improve the pair. Fixed agreement loses one PADT tag and ties PUD. The calibrated arm abstains. [Precision composition comparison](docs/validation/nlp/arabic-precision-compose/README.md)
+
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
 On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.

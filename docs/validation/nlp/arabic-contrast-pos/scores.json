@@ -1,0 +1,229 @@
+{
+  "seal": "3922925c95486704dfb8bc066b1aff1d570a97e15bbfac1860110bf48af0a0e5",
+  "treebanks": {
+    "padt": {
+      "pins": {
+        "splits": {
+          "test": {
+            "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+          }
+        }
+      },
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "all": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 22348,
+        "candidate_correct": 22348,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "screened": {
+        "scored_sentences": 669,
+        "tokens": 23046,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 21873,
+        "candidate_correct": 21873,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw": {
+        "earlier": {
+          "correct": 22343,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9491503823279525
+        },
+        "candidate": {
+          "correct": 22342,
+          "gold": 23537,
+          "predicted": 23543,
+          "f1": 0.9491079014443501
+        }
+      },
+      "authored_overlap": {
+        "sentence": 0,
+        "phrase": 0
+      },
+      "jointly_screened": {
+        "scored_sentences": 669,
+        "tokens": 23046,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 21873,
+        "candidate_correct": 21873,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "ar_pud": {
+      "pins": {
+        "splits": {
+          "test": {
+            "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+          }
+        }
+      },
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "all": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 3,
+        "broken": 0,
+        "baseline_correct": 16445,
+        "candidate_correct": 16448,
+        "delta_points": 0.014459921916421651,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.03356372439447751
+        ]
+      },
+      "screened": {
+        "scored_sentences": 989,
+        "tokens": 20485,
+        "fixed": 2,
+        "broken": 0,
+        "baseline_correct": 16236,
+        "candidate_correct": 16238,
+        "delta_points": 0.00976324139614352,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.024645171154229532
+        ]
+      },
+      "raw": {
+        "earlier": {
+          "correct": 12136,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.622854063486361
+        },
+        "candidate": {
+          "correct": 12137,
+          "gold": 20747,
+          "predicted": 18222,
+          "f1": 0.622905386332726
+        }
+      },
+      "authored_overlap": {
+        "sentence": 0,
+        "phrase": 0
+      },
+      "jointly_screened": {
+        "scored_sentences": 989,
+        "tokens": 20485,
+        "fixed": 2,
+        "broken": 0,
+        "baseline_correct": 16236,
+        "candidate_correct": 16238,
+        "delta_points": 0.00976324139614352,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.024645171154229532
+        ]
+      }
+    }
+  },
+  "al_ansari": {
+    "source": "https://doi.org/10.5281/zenodo.25401656",
+    "sha256": "5ebca568c08617afbf00ebdd0c5e5aa1e975db27557eb752bcdfe2cc75288bc4",
+    "overlap": {
+      "excluded": 6,
+      "sentence": 0,
+      "phrase": 6
+    },
+    "classical": {
+      "scored_sentences": 33,
+      "tokens": 3380,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 2484,
+      "candidate_correct": 2484,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "modern": {
+      "scored_sentences": 24,
+      "tokens": 4006,
+      "fixed": 1,
+      "broken": 0,
+      "baseline_correct": 3296,
+      "candidate_correct": 3297,
+      "delta_points": 0.02496255616575137,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.08152284736506134
+      ]
+    }
+  },
+  "reviewed_iahlt": {
+    "coverage": {
+      "annotation_copies": 238,
+      "labelled_tokens": 2980,
+      "unusable_boundaries": 16,
+      "masked_tokens": 63,
+      "sentences": 141,
+      "documents": 5
+    },
+    "overlap": {
+      "excluded": 7,
+      "sentence": 0,
+      "phrase": 7
+    },
+    "screened": {
+      "scored_sentences": 134,
+      "tokens": 2529,
+      "fixed": 1,
+      "broken": 0,
+      "baseline_correct": 1673,
+      "candidate_correct": 1674,
+      "delta_points": 0.039541320680110716,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.13215859030837004
+      ]
+    }
+  },
+  "both_treebanks_improved": false
+}
