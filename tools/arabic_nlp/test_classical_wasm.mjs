@@ -24,12 +24,22 @@ const input = [
     {lex:'حَصَل',pos:'verb',mod:'j',diac:'يَحْصُلْ'},
   ]},
 ];
-const ptr = m.ccall('crispembed_nlp_rank_classical', 'number',
-  ['string','number','number'], [JSON.stringify(input),0,0]);
-assert.ok(ptr);
-try {
-  assert.deepEqual(JSON.parse(m.UTF8ToString(ptr)), [[0,'mood-governor'],[1,'jussive']]);
-} finally {
-  m._crispembed_nlp_rank_free(ptr);
+function check(input, expected) {
+  const ptr = m.ccall('crispembed_nlp_rank_classical', 'number',
+    ['string','number','number'], [JSON.stringify(input),0,0]);
+  assert.ok(ptr);
+  try {
+    assert.deepEqual(JSON.parse(m.UTF8ToString(ptr)), expected);
+  } finally {
+    m._crispembed_nlp_rank_free(ptr);
+  }
 }
+check(input, [[0,'mood-governor'],[1,'jussive']]);
+check([
+  {text:'في', upos:'ADP', analyses:[{diac:'فِي',pos:'prep'}]},
+  {text:'الجنة', upos:'NOUN', analyses:[
+    {lex:'جَنَّة',pos:'noun',cas:'n',diac:'الجَنَّةُ'},
+    {lex:'جَنَّة',pos:'noun',cas:'g',diac:'الجَنَّةِ'},
+  ]},
+], [[-1,''],[1,'prepositional-case']]);
 console.log('Classical Arabic Wasm ranking passed');

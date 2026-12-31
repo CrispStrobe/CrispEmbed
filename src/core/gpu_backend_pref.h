@@ -24,6 +24,7 @@
 #include <mutex>
 #include <string>
 #include "env_gate.h"
+#include "ggml_cpu_backend.h"
 
 namespace crispasr_gpu_pref {
 
@@ -249,6 +250,14 @@ inline ggml_backend_t crispasr_init_gpu_backend() {
     }
 
     return ggml_backend_init_best();
+}
+
+// Sibling CrispASR engines pass their thread budget here. An automatic
+// fallback may own a different CPU backend from the caller's CPU instance.
+inline ggml_backend_t crispasr_init_gpu_backend(int n_threads) {
+    auto backend = crispasr_init_gpu_backend();
+    if (n_threads > 0 && core_cpu_backend::is_cpu(backend)) core_cpu_backend::set_n_threads(backend, n_threads);
+    return backend;
 }
 
 // Is a discrete GPU (not an integrated one) of this kind the device that
