@@ -136,6 +136,83 @@ class HeocrWiring(unittest.TestCase):
         for name in ("CRISPEMBED_HEOCR_OCR", "CRISPEMBED_HEOCR_BENCH"):
             self.assertIn(name, env)
 
+    def test_sibling_graph_check(self):
+        record = json.loads(text("tests/results/heocr/20261231/siblings-graph-check.json"))
+        self.assertEqual(record["engine"], 29)
+        self.assertEqual(record["baseline"]["onnx_sha256"],
+                         "8cc46e527735330b49ecd077235fa64080e9d6f4cd039c26c8a466969f3e9d9f")
+        names = {s["name"]: s for s in record["siblings"]}
+        for name in ("heocr-reader-handwriting-mobile", "heocr-reader-print", "heocr-reader-modern",
+                     "heocr-reader-pointed", "heocr-reader-literature", "heocr-reader-fullypointed",
+                     "heocr-reader-table", "heocr-scan-table-detector"):
+            self.assertIn(name, names)
+            self.assertFalse(names[name]["converted"], name)
+            self.assertFalse(names[name]["ran_test_heocr"], name)
+            self.assertEqual(names[name]["licence"], "apache-2.0", name)
+            self.assertRegex(names[name]["onnx_sha256"], r"^[0-9a-f]{64}$")
+        mobile = names["heocr-reader-handwriting-mobile"]
+        self.assertIn("4 transformer encoder layers", mobile["topology_family"])
+        self.assertIn("256d", mobile["topology_family"])
+        self.assertIn("DequantizeLinear", mobile["v14_converter"])
+        self.assertEqual(mobile["line_height"], 64)
+        self.assertEqual(mobile["num_classes"], 55)
+        for name in ("heocr-reader-print", "heocr-reader-modern", "heocr-reader-pointed",
+                     "heocr-reader-literature", "heocr-reader-fullypointed", "heocr-reader-table"):
+            self.assertEqual(names[name]["line_height"], 48, name)
+            self.assertIn("heocr.crnn.line.v1", names[name]["schema"], name)
+            self.assertIn("/cnn/stem/stem.0/Conv", names[name]["v14_converter"], name)
+        self.assertEqual(names["heocr-reader-print"]["num_classes"], 162)
+        self.assertEqual(names["heocr-reader-modern"]["num_classes"], 171)
+        order = next(r for r in record["other_heocr_repos_checked"] if r["repo"] == "HeOCR/heocr-order")
+        self.assertFalse(order["present_on_hf"])
+        tess = next(r for r in record["other_heocr_repos_checked"] if r["repo"] == "HeOCR/heocr-tess-modern")
+        self.assertIn("Tesseract", tess["kind"])
+        doc = text("docs/heocr-ocr.md")
+        self.assertIn("siblings-graph-check.json", doc)
+        self.assertIn("heocr-reader-handwriting-mobile", doc)
+        self.assertIn("heocr.crnn.line.v1", doc)
+        self.assertIn("None was\nconverted or run", doc)
+
+    def test_cer_panel(self):
+        manifest = json.loads(text("tests/results/heocr/20261231/cer-panel-manifest.json"))
+        self.assertEqual(manifest["dataset"], "HeOCR/hebrew-handwriting-lines-v1")
+        self.assertEqual(manifest["dataset_revision"], "031ab4274547ff3c1bb16f10b5e4ac3742f16523")
+        self.assertEqual(manifest["licence"], "CC0-1.0")
+        self.assertEqual(manifest["split"], "DEV")
+        rows = manifest["rows"]
+        indices = [r["index"] for r in rows]
+        self.assertEqual(len(rows), 100)
+        self.assertEqual(indices, sorted(set(indices)))
+        self.assertIn(480, indices)
+        for row in rows:
+            self.assertTrue(row["text"].strip())
+            self.assertIn("031ab4274547ff3c1bb16f10b5e4ac3742f16523/images/", row["url"])
+        panel = json.loads(text("tests/results/heocr/20261231/cer-panel.json"))
+        self.assertEqual(panel["dataset"], manifest["dataset"])
+        self.assertEqual(panel["dataset_revision"], manifest["dataset_revision"])
+        self.assertEqual(panel["dataset_license"], "CC0-1.0")
+        self.assertEqual(panel["lines"], 100)
+        self.assertEqual(panel["lines_decoded"], 100)
+        self.assertEqual(panel["lines_failed"], [])
+        self.assertEqual(panel["row_indices"], indices)
+        self.assertEqual(panel["manifest"], "tests/results/heocr/20261231/cer-panel-manifest.json")
+        for variant in ("raw", "norm", "norm_ns", "norm_np"):
+            metrics = panel["metrics"][variant]
+            self.assertTrue(0.0 < metrics["char_micro"] < 1.0, variant)
+            self.assertEqual(metrics["lines_exact"], 0, variant)
+        self.assertEqual(len(panel["per_line"]), 100)
+        self.assertIn("beam", panel["decoder"])
+        self.assertIn("text_clear", panel["subsets"])
+        self.assertLess(panel["subsets"]["text_clear"]["norm_char_micro"],
+                        panel["subsets"]["text_doubtful"]["norm_char_micro"])
+        tool = text("tools/bench_heocr_handwriting_panel.py")
+        for key in ("--manifest", "text_doubtful", "norm_np", "edit_distance"):
+            self.assertIn(key, tool)
+        doc = text("docs/heocr-ocr.md")
+        self.assertIn("cer-panel.json", doc)
+        self.assertIn("0.2694", doc)
+        self.assertIn("cer-panel-manifest.json", doc)
+
 
 if __name__ == "__main__":
     unittest.main()

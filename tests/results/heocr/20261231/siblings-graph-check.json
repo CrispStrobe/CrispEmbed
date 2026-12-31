@@ -1,0 +1,281 @@
+{
+ "date": "2026-12-31",
+ "engine": 29,
+ "baseline": {
+  "repo": "HeOCR/heocr-reader-handwriting",
+  "version": "v1.4",
+  "onnx_file": "heocr-reader-handwriting-v1.4.onnx",
+  "onnx_sha256": "8cc46e527735330b49ecd077235fa64080e9d6f4cd039c26c8a466969f3e9d9f",
+  "topology_family": "HTR-VT: 3x3 conv stem (80) + 5 residual conv blocks (80/160/160/320/320) + MaxPool 2x2,2x2,2x1,2x1 + proj 1280->512 + learned pos table 2048x512 + 8 transformer encoder layers (512d, 8 heads x 64, FFN 2048) + LN + 55-class head + LogSoftmax",
+  "contract": "input pixels [1,1,64,width] F32 = 1 - gray/255; 3 width scales 1.0/0.9/1.1; CTC prefix beam (12, top-k 8) + 6-gram char LM + word unigram prior (heocr.priors); greedy confidence scale selection; bidi logical order; apache-2.0"
+ },
+ "method": "Each ONNX file was downloaded from the public Hugging Face repo, loaded with onnx (inputs, outputs, metadata_props, node/op counts, initializer shapes), then fed to models/convert-heocr-to-gguf.py into a scratch directory. None matched the v1.4 HTR-VT runtime contract closely enough to load through the existing converter/runtime, so no sibling GGUF was produced and build/test-heocr was not run on any sibling (no runtime claim is made for any sibling).",
+ "siblings": [
+  {
+   "name": "heocr-reader-handwriting-mobile",
+   "version": "v1.0 (distilled from handwriting v1.2)",
+   "repo": "HeOCR/heocr-reader-handwriting-mobile",
+   "revision": "6af35e973a04d0e2ae0d5c14c53d915e63863c2a",
+   "onnx_file": "heocr-reader-handwriting-mobile-v1.0.onnx",
+   "onnx_bytes": 7933178,
+   "onnx_sha256": "522e1cbad6f2c6501ba20c24e6717812b679bae66bd9db546d615b3d61f351f9",
+   "licence": "apache-2.0",
+   "kind": "line-reader",
+   "topology_family": "HTR-VT (same family as v1.4, smaller): stem 80 + 5 conv blocks (80/160/160/320/320), MaxPool 2x2,2x2,2x1,2x1, proj 1280->256, learned pos table 512x256, 4 transformer encoder layers (256d, 4 heads x 64, FFN 768), LN + 55-class head + LogSoftmax (output 'logprobs')",
+   "inputs": [
+    "pixels float32 [1,1,64,width]"
+   ],
+   "outputs": [
+    "logprobs float32 [1,frames,55]"
+   ],
+   "line_height": 64,
+   "num_classes": 55,
+   "alphabet": "heocr_lines_handwriting.alphabet.json (sha256 d00ffb524423761a8aebeccce8be07ecda30cedbfb198c4b89428ef2526f5668, identical to v1.4)",
+   "priors": "heocr_lines_handwriting.priors.json.gz (sha256 5d68e8035eed29985d57ce0ee7a6382851083e25cd6a689ac648f0cfabd2e4cc, identical to v1.4)",
+   "quantization": "convolutions static int8 with per-output-channel scale/zero_point (DequantizeLinear axis 0, activation QuantizeLinear/DequantizeLinear around every conv/pool); MatMul weights DynamicQuantizeLinear+MatMulInteger with per-column scale/zero_point (256,)/(55,) vectors; biases/norms float32 (conv biases int32 per-channel DequantizeLinear)",
+   "v14_converter": "fails: KeyError 'onnx::Conv_460_DequantizeLinear_Output' (converter reads conv weights directly from initializers and assumes per-tensor scalar MatMul scale; mobile wraps weights in DequantizeLinear/per-channel and has 4 layers/hidden 256/4 heads instead of 8/512/8)",
+   "htr_vt_runtime_contract": "runtime metadata reads hidden_size/proj_in/ffn_size/num_layers/num_heads/cnn_channels from GGUF and pool pattern matches (blocks 0-1 2x2, 2-3 2x1), head_dim = 256/4 = 64 and the ONNX qk constant is 0.125 = 1/sqrt(64); runtime could in principle run it, but the converter would need per-channel DequantizeLinear weight/bias resolution, variable encoder depth and heads detection, and checks 8 layers",
+   "converted": false,
+   "ran_test_heocr": false,
+   "decision": "record only (not ported in this pass); closest sibling — a converter generalization (per-channel int8 + 4 layers/256d) is the only code it needs"
+  },
+  {
+   "name": "heocr-reader-print",
+   "version": "v1.1 (int8 copy of v1.0)",
+   "repo": "HeOCR/heocr-reader-print",
+   "revision": "0670b7c5d5b5a9feb6c5b0cb877e0af62f2890be",
+   "onnx_file": "heocr-reader-print-v1.1.onnx",
+   "onnx_bytes": 16630109,
+   "onnx_sha256": "5575f751902fc9095c83d5ea8aaff2692ae770585e180a789f901690e8b9796d",
+   "extra_files": {
+    "heocr-reader-print-v1.0.onnx": "30638224 bytes, sha256 6cfe4d23cc823aab4c2dee4de704555bbb4adbc3982cfe1793a8356ae4036ff8 (fp16 weights)"
+   },
+   "licence": "apache-2.0",
+   "kind": "line-reader",
+   "schema": "heocr.crnn.line.v1",
+   "topology_family": "CRNN: 6 convs (32/64/128/128/192/192, 3x3) with 4 MaxPool (2x2,2x2,2x1,2x1), collapse conv 192->384 (3x1), 1-D conv positional encoder 384x1x7, 8 transformer blocks (384d, FFN 1536), final LN, 162-class head; raw logits (no LogSoftmax), 15.3M params",
+   "inputs": [
+    "image float32 [1,1,48,width]"
+   ],
+   "outputs": [
+    "logits float32 [1,frames,162]"
+   ],
+   "line_height": 48,
+   "num_classes": 162,
+   "alphabet": "heocr.crnn.alphabet metadata (161 entries: space, ASCII punctuation/letters/digits, Hebrew letters, niqqud)",
+   "priors": "none in repo/metadata; min_confidence 0.927",
+   "v14_converter": "fails: KeyError 'node /cnn/stem/stem.0/Conv not found' (also schema differs: metadata key heocr.crnn.alphabet, input 'image', output raw logits, no priors)",
+   "htr_vt_runtime_contract": "different family: 48 px line height (runtime hardcodes ffn/line_height from metadata but CNN is stem+5 blocks with different conv layout), 162 classes incl. niqqud, no positional table added in runtime (uses a conv pos encoder), raw logits not LogSoftmax, no heocr.priors (CTRF beam+LM decoder is not the upstream crnn decoder), bilinear/lanczos resample metadata, min_confidence + Tesseract fallback is a caller policy",
+   "converted": false,
+   "ran_test_heocr": false,
+   "decision": "record only — different architecture family (HTR-CRNN), would need a new converter and decoder path"
+  },
+  {
+   "name": "heocr-reader-modern",
+   "version": "v1.1",
+   "repo": "HeOCR/heocr-reader-modern",
+   "revision": "7ca65fcb8852730958cdcaa22084f0a135b40292",
+   "onnx_file": "heocr-reader-modern-v1.1.onnx",
+   "onnx_bytes": 16933302,
+   "onnx_sha256": "e046c16fda0c3e34742eb8c97c26761621a1771e260a321ff3771068a0fe0a87",
+   "licence": "apache-2.0",
+   "kind": "line-reader",
+   "schema": "heocr.crnn.line.v1",
+   "topology_family": "CRNN: same conv front end as print (32/64/128/128/192/192) collapsing to 320 (collapse conv 192->320), conv pos encoder 320x1x7, 6 transformer blocks (320d, FFN 1280), final LN, 171-class head; raw logits, 8.4M params",
+   "inputs": [
+    "image float32 [1,1,48,width]"
+   ],
+   "outputs": [
+    "logits float32 [1,frames,171]"
+   ],
+   "line_height": 48,
+   "num_classes": 171,
+   "alphabet": "heocr.crnn.alphabet metadata (170 entries)",
+   "priors": "none in repo/metadata; min_confidence 0.932",
+   "v14_converter": "fails: KeyError 'node /cnn/stem/stem.0/Conv not found'",
+   "htr_vt_runtime_contract": "different family (see print); also 6 layers, 320d, 171 classes",
+   "converted": false,
+   "ran_test_heocr": false,
+   "decision": "record only — different architecture family"
+  },
+  {
+   "name": "heocr-reader-pointed",
+   "version": "v2.0 (niqqud)",
+   "repo": "HeOCR/heocr-reader-pointed",
+   "revision": "b99dfddcf22816d9bbdd36ebac5519787ac2864e",
+   "onnx_file": "heocr-reader-pointed-v2.0.onnx",
+   "onnx_bytes": 18319243,
+   "onnx_sha256": "03d83ac70f09017ae4d05502a6a24add2699e4ef7ee5d394edae01dd8113bfc1",
+   "licence": "apache-2.0",
+   "kind": "line-reader",
+   "schema": "heocr.crnn.line.v1",
+   "topology_family": "CRNN (print v1.0 base): 384d, 8 transformer blocks (FFN 1536), conv pos encoder 384x1x7, 162-class head raw logits; extra second input 'convention' int64 [1] (0 modern, 1 biblical, 2 liturgical) switching heads via Where/ArgMax, plus a 'clean/guarded' output post-processing (Sub/Add/Relu/Where) and cantillation_router metadata",
+   "inputs": [
+    "image float32 [1,1,48,width]",
+    "convention int64 [1]"
+   ],
+   "outputs": [
+    "full1216_private_convention_logits float32 [1,frames,162]"
+   ],
+   "line_height": 48,
+   "num_classes": 162,
+   "alphabet": "heocr.crnn.alphabet metadata (161 entries incl. niqqud)",
+   "priors": "none; resample=lanczos, margin_y=0.05, min_confidence=0.80, cantillation_router metadata",
+   "v14_converter": "fails: KeyError 'node /cnn/stem/stem.0/Conv not found'",
+   "htr_vt_runtime_contract": "different family plus a second convention input and output post-processing graph; runtime has no convention index, lanczos resize or output cleanup",
+   "converted": false,
+   "ran_test_heocr": false,
+   "decision": "record only — different architecture family + convention router/Lanczos preprocessing"
+  },
+  {
+   "name": "heocr-reader-literature",
+   "version": "v1.0 (formerly heocr-lines-n2)",
+   "repo": "HeOCR/heocr-reader-literature",
+   "revision": "63cf8292158e39846b64795730564657df670491",
+   "onnx_file": "heocr-reader-literature-v1.0.onnx",
+   "onnx_bytes": 61181345,
+   "onnx_sha256": "447d2f77ccddcdef0ddf54db659af1cbdca666f51fc1a075f2f912268a2762d8",
+   "licence": "apache-2.0",
+   "kind": "line-reader",
+   "schema": "heocr.crnn.line.v1",
+   "topology_family": "CRNN (float32 storage, 61 MB): same convs as print collapsing to 384, conv pos encoder, 8 transformer blocks (384d, FFN 1536), final LN, 162-class head raw logits, 15.3M params",
+   "inputs": [
+    "image float32 [1,1,48,width]"
+   ],
+   "outputs": [
+    "logits float32 [1,frames,162]"
+   ],
+   "line_height": 48,
+   "num_classes": 162,
+   "alphabet": "heocr.crnn.alphabet metadata (161 entries)",
+   "priors": "none; min_confidence 0.93",
+   "v14_converter": "fails: KeyError 'node /cnn/stem/stem.0/Conv not found'",
+   "htr_vt_runtime_contract": "different family (CRNN, 48 px, 162 classes, no priors)",
+   "converted": false,
+   "ran_test_heocr": false,
+   "decision": "record only — different architecture family"
+  },
+  {
+   "name": "heocr-reader-fullypointed",
+   "version": "v1.0",
+   "repo": "HeOCR/heocr-reader-fullypointed",
+   "revision": "9a6ccc8a68ea2eb50dd2246618be300f48746ce4",
+   "onnx_file": "heocr-reader-fullypointed-v1.0.onnx",
+   "onnx_bytes": 18319372,
+   "onnx_sha256": "e9adb8295069d0f5f93480f4f0d2d1a79807d38c4f30f7da1e31009e6a7f86ed",
+   "licence": "apache-2.0",
+   "kind": "line-reader",
+   "schema": "heocr.crnn.line.v1",
+   "topology_family": "CRNN: same topology as heocr-reader-pointed v2.0 (384d, 8 blocks, conv pos encoder, 162 classes) with convention input and output guard; resample metadata is bilinear (pointed v2.0 uses lanczos), min_confidence .80",
+   "inputs": [
+    "image float32 [1,1,48,width]",
+    "convention int64 [1]"
+   ],
+   "outputs": [
+    "pointed_r2_private_convention_logits float32 [1,frames,162]"
+   ],
+   "line_height": 48,
+   "num_classes": 162,
+   "alphabet": "heocr.crnn.alphabet metadata (161 entries)",
+   "priors": "none; cantillation_router metadata",
+   "v14_converter": "fails: KeyError 'node /cnn/stem/stem.0/Conv not found'",
+   "htr_vt_runtime_contract": "different family + second convention input/output guard (same as pointed)",
+   "converted": false,
+   "ran_test_heocr": false,
+   "decision": "record only — different architecture family"
+  },
+  {
+   "name": "heocr-reader-table",
+   "version": "v1.2 (cell reader)",
+   "repo": "HeOCR/heocr-reader-table",
+   "revision": "823f29079553903ebbebc3d8dff60ea280f7d646",
+   "onnx_file": "heocr-reader-table-v1.2.onnx",
+   "onnx_bytes": 16933302,
+   "onnx_sha256": "86a1fa32c2577c47ef88a48432130165a488af6215089cd29b9843c80f5c1622",
+   "licence": "apache-2.0",
+   "kind": "line-reader (table cell)",
+   "schema": "heocr.crnn.line.v1",
+   "topology_family": "CRNN: same as heocr-reader-modern v1.1 (320d, 6 blocks, conv pos encoder, 171 classes, raw logits, 8.4M params); min_confidence 0.944",
+   "inputs": [
+    "image float32 [1,1,48,width]"
+   ],
+   "outputs": [
+    "logits float32 [1,frames,171]"
+   ],
+   "line_height": 48,
+   "num_classes": 171,
+   "priors": "none",
+   "v14_converter": "fails: KeyError 'node /cnn/stem/stem.0/Conv not found'",
+   "htr_vt_runtime_contract": "different family; also a table-cell reader (table detection/segmentation is outside the model)",
+   "converted": false,
+   "ran_test_heocr": false,
+   "decision": "record only — different architecture family"
+  },
+  {
+   "name": "heocr-scan-table-detector",
+   "version": "v1.3",
+   "repo": "HeOCR/heocr-scan-table-detector",
+   "revision": "cb91b9437bc4bde535e12232f04a9e10fe76c93b",
+   "onnx_file": "heocr-scan-table-detector-v1.3.onnx",
+   "onnx_bytes": 257585,
+   "onnx_sha256": "18c081c0cfd0834b3e9a709f0eccd6e722bb6626fa74e1ea569b4a9b2e16dfaa",
+   "licence": "apache-2.0",
+   "kind": "table detector (no text)",
+   "topology_family": "small int8 CNN with two heads: box head page_ink [pages,1,512,384] -> center_logits [pages,1,32,24] + box_ltrb [pages,4,32,24]; link head pair_features [pairs,68] -> continuation_logit [pairs,1]",
+   "inputs": [
+    "page_ink float32 [pages,1,512,384]",
+    "pair_features float32 [pairs,68]"
+   ],
+   "outputs": [
+    "center_logits",
+    "box_ltrb",
+    "continuation_logit"
+   ],
+   "line_height": null,
+   "num_classes": null,
+   "v14_converter": "not attempted (not a line recognizer)",
+   "htr_vt_runtime_contract": "not a text model — holds no alphabet and reads no letters",
+   "converted": false,
+   "ran_test_heocr": false,
+   "decision": "record only — table detection / table-part link model, unrelated to engine 29"
+  }
+ ],
+ "other_heocr_repos_checked": [
+  {
+   "repo": "HeOCR/heocr-order",
+   "present_on_hf": false,
+   "note": "no repository named heocr-order exists in the HeOCR org (HF API model list and models?search=order returned nothing); reading order is handled by heocr.ocr.bidi / logical_with_order in the engine, not by a separate model"
+  },
+  {
+   "repo": "HeOCR/heocr-flatten-uvdoc",
+   "version": "v1.0",
+   "kind": "document unwarping (UVDoc, MIT, copied from tanguymagne/UVDoc)",
+   "input": "image [1,3,712,488] RGB 0..1",
+   "output": "grid [1,2,45,31]",
+   "note": "preprocessing helper (page flattening), not a recognizer; no alphabet"
+  },
+  {
+   "repo": "HeOCR/heocr-tess-modern",
+   "kind": "Tesseract traineddata",
+   "note": "heocr-tess-* repos (heocr-tess-modern, heocr-tess-literature, heocr-tess-oldprint, heocr-tess-oldprint-full, heocr-tess-oldprint-r7, heocr-tess-oldprint-r8b, heocr-tess-pointed, heocr-tess-phone) ship .traineddata for Tesseract; they are not ONNX line graphs and are not our runtime"
+  }
+ ],
+ "out_of_scope_repos_not_graph_checked": [
+  "HeOCR/heocr-reader-handwriting-experimental",
+  "HeOCR/heocr-reader-handwriting-full",
+  "HeOCR/heocr-reader-handwriting-mobile-full",
+  "HeOCR/heocr-reader-handwriting-nc",
+  "HeOCR/heocr-reader-handwriting-nc-experimental",
+  "HeOCR/heocr-seg-handwriting",
+  "HeOCR/heocr-table-models",
+  "HeOCR/heocr-vlm-documents",
+  "HeOCR/heocr-vlm-documents-light",
+  "HeOCR/heocr-r7-tesseract-heb"
+ ],
+ "summary": {
+  "balancing": "only handwriting-mobile shares the HTR-VT family with v1.4; it needs converter generalization (per-channel int8 conv/matmul weights, 4 layers, hidden 256, 4 heads) before it can be converted, and was NOT converted or run in this pass",
+  "crnn_family": "print v1.1/v1.0, modern v1.1, pointed v2.0, literature v1.0, fullypointed v1.0, table v1.2 share the heocr.crnn.line.v1 schema: 48 px line height, 162/171 classes, conv+MaxPool CRNN with a conv positional encoder, raw logits, no heocr.priors; they are a separate architecture family and would need a new converter, decoder and preprocessing (bilinear/lanczos, optional convention index)",
+  "non_recognizers": "heocr-scan-table-detector (detector+link heads) and heocr-flatten-uvdoc (UVDoc unwarping) are not line readers; heocr-tess-* are Tesseract traineddata",
+  "v14_published_model_unchanged": true
+ }
+}

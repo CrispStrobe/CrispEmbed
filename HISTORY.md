@@ -704,6 +704,54 @@ sentence ends still use it. The original projects' output is not affected.
   Tesseract-LSTM `ara` and Qari 2B, and upstream page-level preprocessing
   (line cropping and contrast) remain outside the recognizer.
 
+## HeOCR sibling graph check and handwriting CER panel — 31 December 2026
+
+- Graph-checked the HeOCR sibling readers for engine 29 without porting any:
+  downloaded each public ONNX (Apache-2.0 cards), inspected inputs/outputs/
+  metadata/ops/initializer shapes with `onnx` and ran
+  `models/convert-heocr-to-gguf.py` in a scratch directory. Results in
+  `tests/results/heocr/20261231/siblings-graph-check.json` and a table in
+  `docs/heocr-ocr.md`. `heocr-reader-handwriting-mobile` v1.0 is the only
+  HTR-VT sibling (stem 80 + 5 blocks, 4 transformer layers 256d/4 heads,
+  FFN 768, pos 512x256, 55 classes, 64 px, same alphabet `d00ffb52…` and
+  priors `5d68e803…`, static int8 convs with per-channel `DequantizeLinear`
+  and per-column dynamic-int8 MatMul): converter fails with `KeyError
+  'onnx::Conv_460_DequantizeLinear_Output'`; needs per-channel int8 weight/
+  bias resolution and graph-derived depth/width/heads. `print` v1.1,
+  `modern` v1.1, `pointed` v2.0, `literature` v1.0, `fullypointed` v1.0 and
+  `table` v1.2 are a separate CRNN family (`heocr.crnn.line.v1`, 48 px,
+  162/171 classes, conv positional encoder, raw logits, no priors, optional
+  `convention` input for pointed/fullypointed); converter fails with
+  `KeyError 'node /cnn/stem/stem.0/Conv not found'`. `heocr-scan-table-detector`
+  v1.3 (box + link head) and `heocr-flatten-uvdoc` (UVDoc, MIT) are not line
+  readers; `HeOCR/heocr-order` does not exist on Hugging Face (reading order
+  is `heocr.ocr.bidi`); `heocr-tess-*` are Tesseract `.traineddata`. **No
+  sibling was converted or run through `build/test-heocr`**; v1.4 stays the
+  only engine-29 model.
+- Measured a real Hebrew handwriting CER panel for the published F16 GGUF:
+  `HeOCR/hebrew-handwriting-lines-v1` (CC0-1.0, rev `031ab427…`), the DEV
+  rows with `text_past_edge != true`, stratified first 50 `kids` + first 50
+  `staff_family` rows (100 lines, 0 decode failures, 3 writers, 93 phone /
+  7 scanner). Manifest `tests/results/heocr/20261231/cer-panel-manifest.json`,
+  results `cer-panel.json`, driver `tools/bench_heocr_handwriting_panel.py`.
+  `raw` CER micro 0.2687 / macro 0.2630, WER micro 0.7330; `norm` (NFKC,
+  niqqud/Mn stripped, spaces/final forms/punctuation kept) CER micro 0.2694 /
+  macro 0.2634; `norm_ns` (spaces removed) 0.3126; `norm_np` (punctuation
+  removed, final forms folded) 0.2622, WER 0.7166; 0/100 exact lines.
+  Subsets (`norm` CER micro): `text_clear` 0.1789, `text_doubtful` 0.3320,
+  `kids` 0.2271, `staff_family` 0.2931, `phone_photo` 0.2909, `scanner`
+  0.0803. The runtime decoder already includes the CTC prefix beam search
+  with the six-gram LM and word prior. Limits recorded with the numbers: no
+  held-out TEST split in the public dataset (DEV is HeOCR's own dev split,
+  v1.4 did not train on its images, but 61 kids rows copy sentences seen in
+  training), 50 `text_doubtful` rows, raw line crops without page cleanup;
+  the published dynamic-int8 ONNX pipeline was not run.
+- Added `tests/test_heocr.py::test_sibling_graph_check` and
+  `test_cer_panel`, updated `docs/heocr-ocr.md` (CER panel + sibling table +
+  open gates) and the HTR-06 PLAN rows. Open: port the mobile HTR-VT sibling,
+  independent held-out panel (ivrit.ai is gated), ONNX pipeline comparison,
+  hosted CI auto-download smoke.
+
 ## Medieval manuscript HTR — 25 December 2026
 
 - **HTR-01 (`kraken-ppocrv6-{tiny,small,medium}`, Apache-2.0):** Extended
