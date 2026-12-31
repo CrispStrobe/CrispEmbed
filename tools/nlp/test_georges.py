@@ -174,6 +174,12 @@ class GeorgesTest(unittest.TestCase):
 
             self.assertEqual(run()["source"], "georges-1843")
             self.assertEqual(run()["results"][0]["alternatives"][0]["id"], "b")
+            self.assertNotIn("rankings", run())
+            report = load_predictor(None, None, diagnostics=True)(
+                dict(text="«lux venit»", tokens=[t])
+            )
+            self.assertEqual(report["results"], run()["results"])
+            self.assertEqual(report["rankings"][0]["ids"], ["a", "b"])
             self.assertFalse(run(pos="PROPN")["results"])
             with self.assertRaises(ValueError):
                 run(start=1)

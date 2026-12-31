@@ -280,7 +280,7 @@ def evaluate(rows, vectors, constrain=False):
     return counts
 
 
-def load_predictor(root, index):
+def load_predictor(root, index, *, diagnostics=False):
     rows, vectors = load(index)
     by_key = inventory(rows)
 
@@ -305,16 +305,34 @@ def load_predictor(root, index):
                 if len({rows[i]["id"] for i in ids}) >= 2:
                     jobs.append((t, ids, ctx))
         results = []
+        rankings = []
         if jobs:
             for (t, ids, ctx), query in zip(jobs, encode(root, [j[2] for j in jobs])):
                 ranked = rank(rows, vectors, ids, query)
                 if not ranked:
                     continue
                 ordered, gap, consistent = ranked
-                if gap < MIN_GAP or not consistent:
-                    continue
                 best = ordered[0]
-                if not supported_frame(rows, ids, best, ctx):
+                confident = gap >= MIN_GAP and consistent
+                if not diagnostics and not confident:
+                    continue
+                frame_ok = supported_frame(rows, ids, best, ctx)
+                if diagnostics:
+                    rankings.append(
+                        dict(
+                            start=t["start"],
+                            end=t["end"],
+                            ids=[r["id"] for r in ordered],
+                            nearest=rows[ids[int(np.argmax(vectors[ids] @ query))]][
+                                "id"
+                            ],
+                            gap=gap,
+                            sufficient_gap=gap >= MIN_GAP,
+                            consistent=bool(consistent),
+                            supported_frame=frame_ok,
+                        )
+                    )
+                if not confident or not frame_ok:
                     continue
                 results.append(
                     {
@@ -327,7 +345,10 @@ def load_predictor(root, index):
                         ],
                     }
                 )
-        return dict(model=MODEL, source=SOURCE, results=results)
+        response = dict(model=MODEL, source=SOURCE, results=results)
+        if diagnostics:
+            response["rankings"] = rankings
+        return response
 
     return predict
 

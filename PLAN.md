@@ -2,10 +2,6 @@
 
 [Corpus OCR throughput programme](OCR-THROUGHPUT-PLAN.md): scoped native batching, layout, fidelity, adaptive scheduling and quality-constrained GPU benchmark tasks (2026-12-19).
 
-## Georges contextual evaluation
-
-- Add a separate Clementine challenge set for actual forms of *lego* alongside *lex* controls. Support multiple acceptable senses, preserve exact target offsets, measure abstentions and test Folio target selection before any change to the shared predictor.
-
 ## Shorter waits for ordinary CI — 26 December 2026
 
 - Verify [#365](https://github.com/CrispStrobe/CrispEmbed/pull/365) on

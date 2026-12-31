@@ -71,13 +71,64 @@ def sample(archive, forms_path, rows, excluded, size=6):
         )[:size]
 
 
-def passages(root, archive, forms):
-    rows, _ = load(root / "georges.npz")
+def excluded_contexts():
     excluded = set()
     for suite in ("contrasts", "validation", "second"):
         path = Path(__file__).with_name(f"georges_{suite}.tsv")
         for line in path.read_text(encoding="utf8").splitlines():
             excluded.add(normalize(clean((line.split("\t")[-1],))[0]))
+    return excluded
+
+
+def treebank(path):
+    for block in path.read_text(encoding="utf8").split("\n\n"):
+        fields = dict(
+            line[2:].split(" = ", 1)
+            for line in block.splitlines()
+            if line.startswith("# ") and " = " in line
+        )
+        if "sent_id" in fields and "text" in fields:
+            yield fields["sent_id"], fields["text"]
+
+
+def challenge(sources, labels, excluded):
+    # The manifest selects an exact surface word in a specific passage.
+    # Require unique whole words even if a shorter substring occurs first.
+    remaining = set(line.split("\t")[0] for line in labels)
+    texts = {}
+    for source in sources:
+        for ref, text in source:
+            if ref in remaining:
+                if ref in texts:
+                    raise ValueError(f"Duplicate reference {ref}")
+                texts[ref] = text
+    data = []
+    seen = set(excluded)
+    for line in labels:
+        ref, word, lemma, _, _ = line.split("\t")
+        text = texts.get(ref, "")
+        matches = list(re.finditer(r"\b" + re.escape(word) + r"\b", text))
+        if len(matches) != 1:
+            raise ValueError(f"Missing or ambiguous target in {ref}")
+        start = len(text[: matches[0].start()].encode())
+        token = dict(
+            start=start,
+            end=start + len(word.encode()),
+            text=word,
+            lemma=lemma,
+            pos="VERB",
+        )
+        group = normalize(" ".join(clean(target(text, token))))
+        if group in seen:
+            raise ValueError(f"Overlapping context in {ref}")
+        seen.add(group)
+        data.append((ref, text, token))
+    return data
+
+
+def passages(root, archive, forms):
+    rows, _ = load(root / "georges.npz")
+    excluded = excluded_contexts()
     return rows, list(sample(archive, forms, rows, excluded))
 
 
@@ -97,36 +148,65 @@ def evaluate(rows, data, labels, predict):
         kind = label if label in {"ambiguous", "missing", "mismatch"} else "scored"
         expected = None
         if kind == "scored":
-            candidates = {
-                rows[i]["id"]
-                for i in keys[token["lemma"], token["pos"]]
-                if rows[i]["id"].endswith(".tl" + label)
-            }
-            if len(candidates) != 1:
-                raise ValueError(f"Unknown or ambiguous label for {ref}")
-            expected = candidates.pop()
+            accepted = []
+            for suffix in label.split("|"):
+                candidates = {
+                    rows[i]["id"]
+                    for i in keys[token["lemma"], token["pos"]]
+                    if rows[i]["id"].endswith(".tl" + suffix)
+                }
+                if len(candidates) != 1:
+                    raise ValueError(f"Unknown or ambiguous label for {ref}")
+                accepted.append(candidates.pop())
+            expected = tuple(accepted)
+            if len(expected) > 1:
+                kind = "multiple"
         cases.append((ref, text, token, kind, expected))
     counts = defaultdict(Counter)
     details = []
     for ref, text, token, kind, expected in cases:
-        results = predict({"text": text, "tokens": [token]})["results"]
+        response = predict({"text": text, "tokens": [token]})
+        results = response["results"]
         actual = results[0]["id"] if results else None
         outcome = "abstained"
         if actual:
             outcome = "suggested"
             if expected:
-                outcome = "correct" if actual == expected else "wrong"
+                outcome = "correct" if actual in expected else "wrong"
         counts[kind][outcome] += 1
         details.append(
             dict(
                 ref=ref,
                 lemma=token["lemma"],
-                expected=expected,
+                expected=expected[0] if expected and len(expected) == 1 else expected,
                 actual=actual,
                 category=kind,
                 outcome=outcome,
             )
         )
+        if "rankings" in response:
+            ranking = next(iter(response["rankings"]), None)
+            failures = (
+                ["unranked"]
+                if ranking is None
+                else [
+                    key
+                    for key in ("sufficient_gap", "consistent", "supported_frame")
+                    if not ranking[key]
+                ]
+            )
+            position = None
+            if ranking and expected:
+                position = next(
+                    (i for i, rid in enumerate(ranking["ids"], 1) if rid in expected),
+                    None,
+                )
+            details[-1].update(
+                failed_checks=failures,
+                expected_rank=position,
+                first=ranking["ids"][0] if ranking else None,
+                nearest=ranking["nearest"] if ranking else None,
+            )
     return dict(counts=counts, details=details)
 
 
@@ -138,12 +218,38 @@ if __name__ == "__main__":
     parser.add_argument(
         "--reader-fixture", type=Path, help="Write local JSON for Folio widget tests"
     )
+    parser.add_argument(
+        "--challenge",
+        type=Path,
+        nargs="+",
+        help="Add Perseus CoNLL-U paths for the separate verb challenge",
+    )
     args = parser.parse_args()
     rows, data = passages(args.root, args.archive, args.forms)
     labels = Path(__file__).with_suffix(".tsv").read_text(encoding="utf8").splitlines()
-    predictor = load_predictor(args.root, args.root / "georges.npz")
+    original = (data, labels)
+    if args.challenge:
+        excluded = excluded_contexts() | {r["group"] for r in rows}
+        excluded.update(
+            normalize(" ".join(clean(target(text, t)))) for _, text, t in data
+        )
+        labels = (
+            Path(__file__)
+            .with_name("georges_challenge.tsv")
+            .read_text(encoding="utf8")
+            .splitlines()
+        )
+        data = challenge(
+            [verses(args.archive), *map(treebank, args.challenge)], labels, excluded
+        )
+    predictor = load_predictor(args.root, args.root / "georges.npz", diagnostics=True)
     report = evaluate(rows, data, labels, predictor)
     if args.reader_fixture:
+        details = report["details"]
+        if args.challenge:
+            # Keep positive controls from the original suite in the widget test.
+            details = evaluate(rows, *original, predictor)["details"] + details
+            data = original[0] + data
         fixture = [
             dict(
                 ref=ref,
@@ -152,7 +258,7 @@ if __name__ == "__main__":
                 category=result["category"],
                 matched=result["outcome"] == "correct",
             )
-            for (ref, text, token), result in zip(data, report["details"], strict=True)
+            for (ref, text, token), result in zip(data, details, strict=True)
         ]
         args.reader_fixture.write_text(
             json.dumps(fixture, ensure_ascii=False), encoding="utf8"

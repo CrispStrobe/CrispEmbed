@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-from georges_passages import evaluate, sample
+from georges_passages import challenge, evaluate, sample
 from latin_wsd import target
 
 
@@ -61,3 +61,48 @@ class PassageTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 evaluate(self.rows, data, [labels[0], bad], lambda _: self.fail())
+
+    def test_exact_target_offsets_and_repeated_context(self):
+        labels = ["ref\tlege\tlego\tdigest\tmismatch"]
+        source = [("ref", "Cælum legere, lege.")]
+        _, text, t = challenge([source], labels, set())[0]
+        self.assertEqual(target(text, t)[1], "lege")
+        for sources in [[source, source], [[("ref", "lege lege")]], []]:
+            with self.assertRaises(ValueError):
+                challenge(sources, labels, set())
+        with self.assertRaises(ValueError):
+            challenge([source], labels, {"caelumlegerelege"})
+
+    def test_alternative_senses_do_not_change_single_label_scores(self):
+        import hashlib
+
+        token = dict(text="creavit", lemma="creo", pos="VERB")
+        text = "Deus creavit"
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        rows = self.rows + [dict(self.rows[0], id="x.tl1.3")]
+
+        def predict(_):
+            return dict(
+                results=[],
+                rankings=[
+                    dict(
+                        ids=["x.tl1.3", "x.tl1.2"],
+                        nearest="x.tl1.3",
+                        consistent=False,
+                        sufficient_gap=False,
+                        supported_frame=True,
+                    )
+                ],
+            )
+
+        report = evaluate(
+            rows,
+            [("a", text, token)],
+            [f"a\tcreavit\tcreo\t{digest}\t1.2|1.3"],
+            predict,
+        )
+        self.assertEqual(report["counts"], {"multiple": {"abstained": 1}})
+        self.assertEqual(report["details"][0]["expected_rank"], 1)
+        self.assertEqual(
+            report["details"][0]["failed_checks"], ["sufficient_gap", "consistent"]
+        )

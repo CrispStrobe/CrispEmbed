@@ -124,3 +124,26 @@ The three exact matches were Sirach 38.4, Isaiah 40.28 and Wisdom 2.23, all *cre
 Only 3 of 24 singly labelled targets received a correct suggestion. Keep the existing threshold and scope. Further evaluation needs genuine *lego* contexts, broader senses and independent labels before drawing conclusions about accuracy. Future tuning on these verses requires another held-out set.
 
 Add `--reader-fixture /tmp/georges-reader.json` to the evaluation command to export the sampled verses, offsets, candidate lemmas, categories and match flags for the [Folio reader checks](https://github.com/CrispStrobe/CrispFolio/blob/main/tool/GEORGES.md). The fixture stays local.
+
+## Verb challenge across the Vulgate and Perseus
+
+The [separate manifest](georges_challenge.tsv) contains 17 Clementine references and 11 [UD Latin Perseus](https://github.com/UniversalDependencies/UD_Latin-Perseus) sentence identifiers. Use the same archive, index and forms as above, plus the local train and test CoNLL-U files. The evaluator reads sentence text directly from the files. It rejects missing references, duplicate or partial target matches, changed text and normalized context overlap with the original 42 passages, dictionary contexts or the authored suites.
+
+```sh
+python3 georges_passages.py "$dir" /path/to/latVUC_usfm.zip "$dir/Georges-1843/forms-v3.jsonl" \
+  --challenge /path/to/la_perseus-ud-train.conllu /path/to/la_perseus-ud-test.conllu \
+  --reader-fixture /tmp/georges-reader.json > /tmp/georges-challenge.json
+```
+
+The train and test files used here have SHA-256 digests `eeab03f65e9faf6e3958ba1d86488a1fc7c2155a7f813f910496d7417e3fb531` and `f3ab16b8ab74e0a66906dcdba2047ea97f7622453dc9b19556e4cd843d5d58f2`. Per-passage digests in the manifest allow the use of other versions that preserve the selected sentences. No treebank text is bundled. Keep the generated fixture local.
+
+The challenge report covers only the additional 28 passages. The optional reader fixture also includes the original 42 as controls. These are deliberately selected examples with provisional AI labels fixed before scoring. The test probes the combined dictionary key for *legere* and *legare*. It includes gathering, choosing, reading, reading aloud, bequeathing and following the coast of Crete. Joshua 8.34 accepts either reading or reading aloud, recorded as two sense suffixes separated by a vertical bar and counted separately. Four examples supply *lex* forms as false verb candidates. These data are unsuitable for estimating natural frequencies or claiming independence from encoder pretraining.
+
+Diagnostics are opt-in at predictor construction for offline evaluation. The normal helper response stays unchanged. The report records the rank of the first acceptable sense, the leading sense by mean cosine, the nearest individual citation’s sense and all failed checks. Rank starts at one. A null rank means no gold label or no matching ranked sense.
+
+| Source | Genuine uses | Mean cosine first correct | Nearest citation correct | Suggestions shown |
+| --- | ---: | ---: | ---: | ---: |
+| Clementine | 13 | 0 | 1 | 0 |
+| Perseus | 11 | 0 | 3 | 0 |
+
+All four false verb inputs also received no suggestion. On genuine uses the two-citation agreement check failed 24 times and the margin check failed 22 times. The checks overlap. The leading sense in 15 cases was *beschauen, betrachten* (32-88.6), represented by a single example, which cannot satisfy the two-citation rule. Switching to nearest citation alone would have given 20 incorrect first choices. It recovered the coastal use in Acts 27.13, gathering hair in Phaedrus and two selection contexts in Tacitus. Keep both safeguards. Test richer, independently checked contexts and compare scores on fresh passages before deploying another ranking method.
