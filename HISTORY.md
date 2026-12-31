@@ -554,6 +554,7 @@ sentence ends still use it. The original projects' output is not affected.
 
 ## PyLaia HOME-Alcar medieval Latin line OCR — 1 January 2027
 
+- Landed in [#449](https://github.com/CrispStrobe/CrispEmbed/pull/449).
 - Added `models/convert-pylaia-to-gguf.py` for `Teklia/pylaia-home-alcar`
   (MIT, 5,355,794 params, 130 classes, line height 128): validates the
   checkpoint's `model` archive topology (4 conv blocks 1->12->24->48->48 with
