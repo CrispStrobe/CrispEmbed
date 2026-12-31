@@ -170,6 +170,10 @@ Four parts of the reserved edition supply 27 passages with verifiable source off
 
 The native evaluator records the representative and every component tag for a written word. Lexical-base projection corrects ten bare contextual Cheikho pilot decisions and regresses on PADT. The paired checks cover both published models, both experimental pilot fits and independent Al-Ansari spans. [Protocol, evidence and reproduction](docs/validation/nlp/cheikho-clitic-projection/README.md)
 
+## Arabic POS selection with native component evidence
+
+Two selectors fit to the same Hindawi development works compare native POS scores with and without component evidence. Both gain seven PADT tags and fall short of the earlier splitter chooser. Even perfect selection from the available tags reaches 86.34% on PUD. The report records the fit, transfer checks and source terms for future supervision. [POS selection experiment](docs/validation/nlp/arabic-pos-evidence/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
