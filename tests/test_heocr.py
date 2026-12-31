@@ -58,7 +58,8 @@ class HeocrWiring(unittest.TestCase):
         self.assertTrue(record["published"])
         revision = record["hub_revision"]
         self.assertRegex(revision, r"^[0-9a-f]{40}$")
-        mgr = text("examples/cli/model_mgr.cpp")
+        # clang-format may split long registry URL literals across lines.
+        mgr = text("examples/cli/model_mgr.cpp").replace('"\n      "', "")
         hashes = text("examples/cli/model_hashes.h")
         for row in record["files"].values():
             self.assertIn(f'"{row["filename"]}"', mgr)

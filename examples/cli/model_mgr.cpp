@@ -1739,15 +1739,18 @@ static const ModelEntry k_registry[] = {
     // resolves to F16; Q8_0 is the conservative quant (2/2274 argmax mismatches,
     // the differing stress line reads as the published int8 ONNX).
     { "heocr-handwriting-v1.4", "heocr-handwriting-v1.4-f16.gguf",
-      "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/heocr-handwriting-v1.4-f16.gguf",
+      "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/"
+      "heocr-handwriting-v1.4-f16.gguf",
       "HeOCR Hebrew handwriting line reader v1.4 F16 (default, --ocr-engine heocr)", "63 MB", "apache-2.0",
       "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF" },
     { "heocr-handwriting-v1.4-f16", "heocr-handwriting-v1.4-f16.gguf",
-      "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/heocr-handwriting-v1.4-f16.gguf",
+      "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/"
+      "heocr-handwriting-v1.4-f16.gguf",
       "HeOCR Hebrew handwriting line reader v1.4 F16 (--ocr-engine heocr)", "63 MB", "apache-2.0",
       "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF" },
     { "heocr-handwriting-v1.4-q8_0", "heocr-handwriting-v1.4-q8_0.gguf",
-      "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/heocr-handwriting-v1.4-q8_0.gguf",
+      "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9/"
+      "heocr-handwriting-v1.4-q8_0.gguf",
       "HeOCR Hebrew handwriting line reader v1.4 Q8_0 (--ocr-engine heocr)", "41 MB", "apache-2.0",
       "https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF" },
     // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
