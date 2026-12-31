@@ -14,7 +14,8 @@ def text(path):
 
 class KrakenPPOCRv6(unittest.TestCase):
     def test_registry_aliases_and_pins(self):
-        mgr = text("examples/cli/model_mgr.cpp")
+        # clang-format may split long registry URL literals across lines.
+        mgr = text("examples/cli/model_mgr.cpp").replace('"\n      "', "")
         hashes = text("examples/cli/model_hashes.h")
         publish = json.loads((RESULTS / "publish.json").read_text())
         revision = publish["hub_revision"]

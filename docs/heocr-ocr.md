@@ -136,12 +136,12 @@ build/test-heocr heocr-handwriting-v1.4-f16.gguf line.png --bench
 
 `CRISPEMBED_HEOCR_BENCH=1` prints preprocess/graph/decode timings to stderr
 (`--bench` on `test-heocr` prints the same). Registry aliases
-`heocr-handwriting-v1.4` (default, F16) and `heocr-handwriting-v1.4-f16`
-/`heocr-handwriting-v1.4-q8_0` name local conversion artifacts: the GGUF is not
-published to the Hub yet (no Hugging Face credentials in this lane), so the rows
-carry an empty URL and resolve only a file that is already present. Provenance,
-hashes, commands and the upload handoff are in
-`tests/results/heocr/20261231/publish-handoff.json`.
+`heocr-handwriting-v1.4` (default, F16), `heocr-handwriting-v1.4-f16` and
+`heocr-handwriting-v1.4-q8_0` resolve pinned Hugging Face URLs
+(`cstr/heocr-handwriting-v1.4-GGUF` revision
+`b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9`) with SHA-256 pins in
+`examples/cli/model_hashes.h`; provenance, hashes and publication record are in
+`tests/results/heocr/20261231/publish-handoff.json` and `publish.json`.
 
 ## Evidence (31 December 2026, local CPU)
 
@@ -239,12 +239,12 @@ without a real Hebrew handwriting CER panel.
 
 ## Open gates
 
-- GGUF publication: `cstr/heocr-handwriting-v1.4-GGUF` is not created; there
-  are no Hugging Face credentials on this machine. The F16 and Q8_0 artifacts,
-  hashes, commands and card outline are in
-  `tests/results/heocr/20261231/publish-handoff.json`; registry rows carry an
-  empty URL until then and `model_hashes.h` has no pin yet.
-- No hosted CI run, no WASM/browser build and no online auto-download test.
+- No hosted CI consumer test of the auto-download path yet (local registry pin
+  checks only), no WASM/browser build and no online auto-download smoke.
+- Published `cstr/heocr-handwriting-v1.4-GGUF` revision
+  `b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9` (F16 65,493,472 B, Q8_0
+  41,203,488 B; uploaded private, read back and SHA-256 verified, then public);
+  provenance in `tests/results/heocr/20261231/publish.json`.
 - Hebrew handwriting CER on real lines is not measured: the copy-sheet fixture
   is a parity fixture (the model misreads parts of its adult handwriting) and
   the rendered lines are a quant stress set. An independent panel (e.g. the

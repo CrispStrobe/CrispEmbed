@@ -598,15 +598,23 @@ sentence ends still use it. The original projects' output is not affected.
   real Hebrew handwriting CER panel.
 - Wiring: engine 29 (`CRISPEMBED_OCR_ENGINE_HEOCR`, default-off
   `CRISPEMBED_HEOCR_OCR`, unified `-m` by architecture `heocr`), CLI/server/
-  orchestrator/model_mgr aliases (empty URLs until publication), Rust/Python/
+  orchestrator/model_mgr aliases (pinned after publication), Rust/Python/
   Dart constants, synthetic contract cases in `tests/test_paddle_sequence.cpp`
   (`exercise_heocr`), `tests/test_heocr.py`, `docs/heocr-ocr.md`, env docs.
   Real CC0 fixture `tests/data/heocr/handwriting_line.png` (HeOCR/
   hebrew-handwriting-lines-v1 row 480, DEV, provenance in fixture.json).
-- Not published: no Hugging Face credentials on this machine; the F16/Q8_0
-  artifacts, hashes, commands and card outline are in
-  `tests/results/heocr/20261231/publish-handoff.json`. Open: hosted CI, WASM,
-  real handwriting CER panel, sibling HeOCR readers graph check.
+- Published `cstr/heocr-handwriting-v1.4-GGUF` revision
+  `b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9` (uploaded private, read back and
+  SHA-256 verified, then public) with `heocr-handwriting-v1.4-f16.gguf`
+  (65,493,472 B, sha256 `29309a8e…`), `heocr-handwriting-v1.4-q8_0.gguf`
+  (41,203,488 B, sha256 `6c5dd1d0…`), README card and Apache-2.0 LICENSE.
+  Registry rows `heocr-handwriting-v1.4`, `-f16`, `-q8_0` now carry pinned
+  resolve URLs and SHA-256 entries in `model_hashes.h`
+  (`fetch_model_hashes.py --check` current); `publish-handoff.json` marked
+  published, `publish.json` added, `docs/heocr-ocr.md` and `tests/test_heocr.py`
+  updated. Open: hosted CI consumer test of auto-download, WASM, real Hebrew
+  handwriting CER panel, sibling HeOCR readers graph check.
+
 ## Kraken PP-OCRv6 named aliases and real handwriting benchmark — 31 December 2026
 
 - Published `cstr/kraken-ppocrv6-GGUF` revision `5da1fff78ab01a0ef0a16e01108d9364b582f7a2`
