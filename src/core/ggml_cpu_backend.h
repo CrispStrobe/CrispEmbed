@@ -141,6 +141,11 @@ inline ggml_from_float_t from_float_for(enum ggml_type type) {
     return t ? t->from_float : nullptr;
 }
 
+// F16 to F32 with the CPU module's vector instructions; ggml_fp16_to_fp32_row() takes one value at a time.
+inline void fp16_to_fp32_row(const ggml_fp16_t * x, float * y, int64_t n) {
+    ggml_cpu_fp16_to_fp32(x, y, n);
+}
+
 // Plan + compute, kept separate so a hot loop can size its work buffer once and
 // reuse it across frames (the VAD per-frame and wav2vec2 per-layer paths).
 inline ggml_cplan plan(ggml_cgraph * gf, int n_threads, ggml_threadpool_t pool = nullptr) {
@@ -317,6 +322,9 @@ inline enum ggml_status compute(ggml_context * ctx, ggml_cgraph * gf, int n_thre
 inline ggml_from_float_t from_float_for(enum ggml_type) {
     return nullptr;
 }
+inline void fp16_to_fp32_row(const ggml_fp16_t * x, float * y, int64_t n) {
+    ggml_fp16_to_fp32_row(x, y, n);
+}
 
 // ggml_graph_plan is a CPU-module symbol, so under DL there is no caller-owned
 // plan to make. Report a zero work_size: every call site guards its work-buffer
@@ -353,5 +361,28 @@ inline ggml_threadpool_t threadpool_new(int) {
 inline void threadpool_free(ggml_threadpool_t) {}
 
 #endif
+
+// A CPU backend with `n_threads` (0: ggml's default of 4).
+inline ggml_backend_t init(int n_threads) {
+    ggml_backend_t b = init();
+    if (n_threads > 0) set_n_threads(b, n_threads);
+    return b;
+}
+
+// Without a GPU, crispasr_init_gpu_backend() returns a CPU backend of its own. Frees that one and returns
+// `backend_cpu` instead, so that `backend != backend_cpu` means "on a GPU". Null becomes `backend_cpu` too.
+inline ggml_backend_t gpu_or_cpu(ggml_backend_t backend, ggml_backend_t backend_cpu) {
+    if (backend == backend_cpu || (backend && !(backend_cpu && is_cpu(backend)))) return backend;
+    if (backend) ggml_backend_free(backend);
+    return backend_cpu;
+}
+
+// For `*_set_n_threads()`: without a GPU, `backend` and `backend_cpu` are often two
+// CPU instances, and only `backend` computes. Leaves GPU and null backends alone.
+inline void set_n_threads_all(int n, ggml_backend_t backend, ggml_backend_t backend_cpu) {
+    if (n <= 0) return;
+    if (is_cpu(backend)) set_n_threads(backend, n);
+    if (backend_cpu != backend && is_cpu(backend_cpu)) set_n_threads(backend_cpu, n);
+}
 
 } // namespace core_cpu_backend
