@@ -1,0 +1,89 @@
+{
+ "tiny": [
+  {
+   "img": "line00.jpg",
+   "gt": "pud Regniacum, in Valle Vi¬",
+   "hyp": "pnid regnracum in ualle ui",
+   "cer": 0.23076923076923078,
+   "wer": 0.8,
+   "cer_np": 0.2,
+   "wer_np": 0.8
+  },
+  {
+   "img": "line01.jpg",
+   "gt": "quatre mille livres de tournoiz poiez, si com¬",
+   "hyp": "Quatre Mille liures de tournoiz poie siu",
+   "cer": 0.15555555555555556,
+   "wer": 0.5,
+   "cer_np": 0.13636363636363635,
+   "wer_np": 0.5
+  },
+  {
+   "img": "line02.jpg",
+   "gt": "predicta viaria possidebit atque percipiet, et prenotatus annone mo¬",
+   "hyp": "pdicta uiaria posidebit atq pecipiet. ⁊ p̃notatꝰ annone mo",
+   "cer": 0.208955223880597,
+   "wer": 0.7777777777777778,
+   "cer_np": 0.21212121212121213,
+   "wer_np": 0.7777777777777778
+  }
+ ],
+ "small": [
+  {
+   "img": "line00.jpg",
+   "gt": "pud Regniacum, in Valle Vi¬",
+   "hyp": "pud regnacum in ualle ui",
+   "cer": 0.15384615384615385,
+   "wer": 0.6,
+   "cer_np": 0.12,
+   "wer_np": 0.6
+  },
+  {
+   "img": "line01.jpg",
+   "gt": "quatre mille livres de tournoiz poiez, si com¬",
+   "hyp": "Quatre mille liures de tournoiz poiez si e",
+   "cer": 0.1111111111111111,
+   "wer": 0.375,
+   "cer_np": 0.09090909090909091,
+   "wer_np": 0.25
+  },
+  {
+   "img": "line02.jpg",
+   "gt": "predicta viaria possidebit atque percipiet, et prenotatus annone mo¬",
+   "hyp": "pdicta iiaria possidebit atq ꝑcipiet. ⁊ p̃notatꝰ annone mo",
+   "cer": 0.22388059701492538,
+   "wer": 0.6666666666666666,
+   "cer_np": 0.22727272727272727,
+   "wer_np": 0.6666666666666666
+  }
+ ],
+ "medium": [
+  {
+   "img": "line00.jpg",
+   "gt": "pud Regniacum, in Valle Vi¬",
+   "hyp": "pud regniacum in ualle ui",
+   "cer": 0.11538461538461539,
+   "wer": 0.6,
+   "cer_np": 0.08,
+   "wer_np": 0.4
+  },
+  {
+   "img": "line01.jpg",
+   "gt": "quatre mille livres de tournoiz poiez, si com¬",
+   "hyp": "Quatre mille liures de tournoi poiez siꝯ",
+   "cer": 0.15555555555555556,
+   "wer": 0.625,
+   "cer_np": 0.13636363636363635,
+   "wer_np": 0.5
+  },
+  {
+   "img": "line02.jpg",
+   "gt": "predicta viaria possidebit atque percipiet, et prenotatus annone mo¬",
+   "hyp": "p̃dicta uiaria possidebit atq ꝑcipiet. ⁊ p̃notatꝰ annone mo",
+   "cer": 0.22388059701492538,
+   "wer": 0.6666666666666666,
+   "cer_np": 0.22727272727272727,
+   "wer_np": 0.6666666666666666
+  }
+ ]
+}

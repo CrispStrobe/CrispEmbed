@@ -1675,6 +1675,26 @@ static const ModelEntry k_registry[] = {
       "https://huggingface.co/cstr/PP-OCRv6_medium_rec-GGUF/resolve/main/PP-OCRv6_medium_rec-q8-head.gguf",
       "PP-OCRv6 medium CTC recognizer (F32 backbone, head-only Q8)", "63 MB", "apache-2.0",
       "https://huggingface.co/cstr/PP-OCRv6_medium_rec-GGUF", "latin+cjk+kana+greek" },
+    // Kraken PP-OCRv6 multilingual handwritten+printed line recognizers
+    // (small-models-for-glam/kraken-ppocrv6-{tiny,small,medium}, Apache-2.0,
+    // Benjamin Kiessling, Inria; Zenodo 21788403/21788405/21788410), converted by
+    // models/convert-ppocrv6-to-gguf.py (H=96, 1623 classes) and published on the
+    // Hub. Real-handwriting evidence: tests/results/htr/kraken/20261231/.
+    { "kraken-ppocrv6-tiny", "kraken-ppocrv6-tiny-f16.gguf",
+      "https://huggingface.co/cstr/kraken-ppocrv6-GGUF/resolve/5da1fff78ab01a0ef0a16e01108d9364b582f7a2/"
+      "kraken-ppocrv6-tiny-f16.gguf",
+      "Kraken PP-OCRv6 tiny multilingual HTR/OCR line recognizer (H=96, 1623 classes)", "1.7 MB", "apache-2.0",
+      "https://huggingface.co/cstr/kraken-ppocrv6-GGUF", "latin+hebrew+arabic+greek+syriac" },
+    { "kraken-ppocrv6-small", "kraken-ppocrv6-small-f16.gguf",
+      "https://huggingface.co/cstr/kraken-ppocrv6-GGUF/resolve/5da1fff78ab01a0ef0a16e01108d9364b582f7a2/"
+      "kraken-ppocrv6-small-f16.gguf",
+      "Kraken PP-OCRv6 small multilingual HTR/OCR line recognizer (H=96, 1623 classes)", "7.5 MB", "apache-2.0",
+      "https://huggingface.co/cstr/kraken-ppocrv6-GGUF", "latin+hebrew+arabic+greek+syriac" },
+    { "kraken-ppocrv6-medium", "kraken-ppocrv6-medium-f16.gguf",
+      "https://huggingface.co/cstr/kraken-ppocrv6-GGUF/resolve/5da1fff78ab01a0ef0a16e01108d9364b582f7a2/"
+      "kraken-ppocrv6-medium-f16.gguf",
+      "Kraken PP-OCRv6 medium multilingual HTR/OCR line recognizer (H=96, 1623 classes)", "34.7 MB", "apache-2.0",
+      "https://huggingface.co/cstr/kraken-ppocrv6-GGUF", "latin+hebrew+arabic+greek+syriac" },
 
     // EasyOCR CRNN recognizers are produced locally by
     // models/convert-easyocr-to-gguf.py; no GGUF is published yet, so these

@@ -1,0 +1,38 @@
+{
+ "dataset": "Teklia/HOME-Alcar-line",
+ "dataset_license": "mit",
+ "split": "test",
+ "lines": 40,
+ "input": "first 40 test rows from datasets-server (0..59 fetched, first 40 saved)",
+ "binary": "crispembed -m <gguf> --ocr <line.jpg> (native ppocrv6 kraken path)",
+ "normalization": "NFKC+lowercase for cer/wer; punctuation-stripped for cer_np/wer_np; ground-truth ¬ removed",
+ "models": {
+  "tiny": {
+   "lines": 40,
+   "cer_mean": 0.2565,
+   "wer_mean": 0.6974,
+   "cer_np_mean": 0.2392,
+   "wer_np_mean": 0.659,
+   "cer_micro": 0.2715,
+   "seconds": 6.6
+  },
+  "small": {
+   "lines": 40,
+   "cer_mean": 0.2397,
+   "wer_mean": 0.6563,
+   "cer_np_mean": 0.2232,
+   "wer_np_mean": 0.6001,
+   "cer_micro": 0.2534,
+   "seconds": 28.7
+  },
+  "medium": {
+   "lines": 40,
+   "cer_mean": 0.229,
+   "wer_mean": 0.6334,
+   "cer_np_mean": 0.2139,
+   "wer_np_mean": 0.5766,
+   "cer_micro": 0.2407,
+   "seconds": 98.8
+  }
+ }
+}

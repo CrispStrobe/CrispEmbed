@@ -1,0 +1,39 @@
+{
+ "profile": "kraken-ppocrv6",
+ "upstream": "small-models-for-glam/kraken-ppocrv6-{tiny,small,medium}",
+ "upstream_revisions": {
+  "tiny": "045d350d5a7664054370539b87bab0e790724ee2",
+  "small": "49c249bf81d95ab2c5f699638d066f7935da6f16",
+  "medium": "f7fd70f3fd22b615f41bada4674ac2462f938339"
+ },
+ "upstream_sha256": {
+  "tiny": "972700b1c72de14bdde028f9b06d77f13c88ec60da5e942bb9e57aca421fa361",
+  "small": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+  "medium": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9"
+ },
+ "upstream_license": "apache-2.0",
+ "converter": "models/convert-ppocrv6-to-gguf.py",
+ "source_commit": "7bce124cb",
+ "destination": "cstr/kraken-ppocrv6-GGUF",
+ "hub_revision": "5da1fff78ab01a0ef0a16e01108d9364b582f7a2",
+ "private_during_upload": true,
+ "visibility_after_checks": "public",
+ "files": {
+  "kraken-ppocrv6-tiny-f16.gguf": {
+   "bytes": 1740896,
+   "sha256": "b743736d4c49cc347688f4293d3a260c41b77cac2df7d619a8ac69f09ddbd6f7"
+  },
+  "kraken-ppocrv6-small-f16.gguf": {
+   "bytes": 7511904,
+   "sha256": "236f051d3f7ebc3c3b3db225a77b75db48fe180b20d7b783f53429195082a151"
+  },
+  "kraken-ppocrv6-medium-f16.gguf": {
+   "bytes": 34734208,
+   "sha256": "3936ce9522ad10d926cf1a06171cb97045e0301ed5a2311366f7ccbb03525690"
+  }
+ },
+ "commands": [
+  "python3 models/convert-ppocrv6-to-gguf.py --model-dir <variant>.safetensors --output kraken-ppocrv6-<variant>-f16.gguf --source-repo small-models-for-glam/kraken-ppocrv6-<variant>"
+ ],
+ "readback": "all three GGUFs uploaded private, downloaded back and sha256-verified, then made public (rev 5da1fff78ab01a0ef0a16e01108d9364b582f7a2)"
+}
