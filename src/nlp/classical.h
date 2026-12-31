@@ -336,7 +336,9 @@ inline void rank(const std::vector<Token> & ts, size_t begin, size_t end, std::v
             outer = genitive(ts[i - 1], true);
             if (outer < 0) continue;
             cas = "g";
-        } else if (!other && prop(i, "pos") == "noun_quant" && prop(i, "cas") == "n" &&
+        } else if (!other &&
+                   ((prop(i, "pos") == "noun_quant" && prop(i, "cas") == "n") ||
+                    (w == "وكل" && prop(i, "lex") == "وَكَل" && r + 1 < end && prop(r + 1, "pos") == "verb")) &&
                    !one(word(r),
                         { "يوم", "ليلة", "مرة", "ساعة", "حين", "وقت", "عام", "سنة", "شهر", "أسبوع", "صباح", "مساء" })) {
             if (i != begin) {

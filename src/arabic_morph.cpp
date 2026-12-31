@@ -2008,7 +2008,7 @@ public:
     virtual std::vector<result_t> analyze(const u32 & raw) const = 0;
     virtual const db_common & common() const = 0;
     virtual std::vector<result_t> generate(const std::string & lemma,
-                                           const std::map<std::string,std::string> & filter) const = 0;
+                                           const std::map<std::string, std::string> & filter) const = 0;
 };
 
 // camel_tools' Analyzer over a text (morph_db) or binary (bin_db) database.
@@ -2102,10 +2102,10 @@ public:
     }
 
     std::vector<result_t> generate(const std::string & lemma,
-                                   const std::map<std::string,std::string> & filter) const override {
+                                   const std::map<std::string, std::string> & filter) const override {
         // Generation is opt-in. Existing analysis-only callers incur no index overhead.
         // Query names refer to the real DB/profile, not a hardcoded tag inventory.
-        using filter_t = std::map<uint32_t,std::string>;
+        using filter_t = std::map<uint32_t, std::string>;
         filter_t requested;
         const auto pos = filter.find("pos");
         if (pos == filter.end() || db_->defaults.find(pos->second) == db_->defaults.end())
@@ -2115,27 +2115,28 @@ public:
             const auto key = db_->key_ids.find(item.first);
             if (key == db_->key_ids.end() || !db_->keep(key->second) || !db_->def(key->second))
                 throw input_error("generation feature unavailable: " + item.first);
-            if (std::none_of(defaults.begin(),defaults.end(),[&](const rfeat & f){return f.key == key->second;}))
+            if (std::none_of(defaults.begin(), defaults.end(), [&](const rfeat & f) { return f.key == key->second; }))
                 throw input_error("generation feature not defined for POS: " + item.first);
-            requested.emplace(key->second,item.second);
+            requested.emplace(key->second, item.second);
         }
         // Unspecified lexical clitics use the database defaults, not every
         // possible conjunction, article, pronoun or question prefix.
-        const char * names[] = {"prc0","prc1","prc2","prc3","enc0","enc1","enc2"};
+        const char * names[] = { "prc0", "prc1", "prc2", "prc3", "enc0", "enc1", "enc2" };
         std::vector<uint32_t> clitics;
         for (const char * name : names) {
             auto k = db_->key_ids.find(name);
             if (k == db_->key_ids.end() || !db_->keep(k->second)) continue;
-            auto d = std::find_if(defaults.begin(),defaults.end(),[&](const rfeat & f){return f.key == k->second;});
+            auto d =
+                std::find_if(defaults.begin(), defaults.end(), [&](const rfeat & f) { return f.key == k->second; });
             if (d == defaults.end() || d->v.kind != value::str_t) continue;
-            requested.emplace(k->second,d->v.s);
+            requested.emplace(k->second, d->v.s);
             clitics.push_back(k->second);
         }
-        std::call_once(gen_once_,[&] {
+        std::call_once(gen_once_, [&] {
             auto index = std::make_unique<generation_index>();
             for (auto e : db_->generation_rows(2)) {
                 auto view = db_->view(e);
-                const auto * lex = fget(view,K_LEX);
+                const auto * lex = fget(view, K_LEX);
                 if (lex && !lex->empty()) index->lemmas[std::string(*lex)].push_back(e);
             }
             for (auto e : db_->generation_rows(0)) index->prefixes[db_->cat(e)].push_back(e);
@@ -2143,29 +2144,29 @@ public:
             gen_ = std::move(index);
         });
         auto cut = lemma.find_first_of("_-");
-        auto found = gen_->lemmas.find(lemma.substr(0,cut));
+        auto found = gen_->lemmas.find(lemma.substr(0, cut));
         if (found == gen_->lemmas.end()) return {};
         std::vector<result_t> out;
         size_t attempted = 0;
-        auto affix_allows = [&](const fview & affix,const fview & stem,bool prefix) {
+        auto affix_allows = [&](const fview & affix, const fview & stem, bool prefix) {
             for (auto k : clitics) {
-                if ((db_->key_names[k].rfind("prc",0)==0) != prefix) continue;
+                if ((db_->key_names[k].rfind("prc", 0) == 0) != prefix) continue;
                 const auto & expected = requested.at(k);
-                auto a = fget(affix,k);
-                auto s = fget(stem,k);
+                auto a = fget(affix, k);
+                auto s = fget(stem, k);
                 if (a ? *a != expected : expected != "0" && (!s || *s != expected)) return false;
             }
             return true;
         };
         auto stem_allows = [&](const fview & stem) {
             for (auto k : clitics) {
-                auto v = fget(stem,k);
+                auto v = fget(stem, k);
                 if (v && *v != "0" && *v != requested.at(k)) return false;
             }
             for (const auto & item : requested) {
                 const auto & name = db_->key_names[item.first];
                 if (name != "pos" && name != "vox" && name != "rat") continue;
-                const auto * v = fget(stem,item.first);
+                const auto * v = fget(stem, item.first);
                 if (!v || *v != item.second) return false;
             }
             return true;
@@ -2175,28 +2176,30 @@ public:
             if (!stem_allows(S)) continue;
             const auto sc = db_->cat(se);
             for (const auto & pref : gen_->prefixes) {
-                if (!db_->ab_ok(pref.first,sc)) continue;
+                if (!db_->ab_ok(pref.first, sc)) continue;
                 for (auto pe : pref.second) {
                     const auto P = db_->view(pe);
-                    if (!affix_allows(P,S,true)) continue;
+                    if (!affix_allows(P, S, true)) continue;
                     for (const auto & suff : gen_->suffixes) {
-                        if (!db_->bc_ok(sc,suff.first) || !db_->ac_ok(pref.first,suff.first)) continue;
+                        if (!db_->bc_ok(sc, suff.first) || !db_->ac_ok(pref.first, suff.first)) continue;
                         for (auto xe : suff.second) {
-                            if (++attempted > 1000000) throw input_error("generation work limit; narrow the feature filter");
+                            if (++attempted > 1000000)
+                                throw input_error("generation work limit; narrow the feature filter");
                             const auto X = db_->view(xe);
-                            if (!affix_allows(X,S,false)) continue;
-                            auto merged = merge(P,S,X);
-                            if (db_->keep(K_STEMCAT)) set(merged,K_STEMCAT,str_value(std::string(db_->cat_name(sc))));
+                            if (!affix_allows(X, S, false)) continue;
+                            auto merged = merge(P, S, X);
+                            if (db_->keep(K_STEMCAT)) set(merged, K_STEMCAT, str_value(std::string(db_->cat_name(sc))));
                             bool matches = true;
                             for (const auto & item : requested) {
-                                auto * f = find(merged,item.first);
+                                auto * f = find(merged, item.first);
                                 if (!f || f->v.kind != value::str_t || f->v.s != item.second) {
                                     matches = false;
                                     break;
                                 }
                             }
                             if (!matches) continue;
-                            if (out.size() == 4096) throw input_error("generation result limit; narrow the feature filter");
+                            if (out.size() == 4096)
+                                throw input_error("generation result limit; narrow the feature filter");
                             out.push_back(std::move(merged));
                         }
                     }
@@ -2208,8 +2211,8 @@ public:
 
 private:
     struct generation_index {
-        std::unordered_map<std::string,std::vector<uint32_t>> lemmas;
-        std::map<uint32_t,std::vector<uint32_t>> prefixes,suffixes;
+        std::unordered_map<std::string, std::vector<uint32_t>> lemmas;
+        std::map<uint32_t, std::vector<uint32_t>> prefixes, suffixes;
     };
     mutable std::once_flag gen_once_;
     mutable std::unique_ptr<generation_index> gen_;
@@ -3330,54 +3333,54 @@ crispembed_ar_morph * crispembed_ar_morph_open(const char * manifest_path, const
 }
 
 int crispembed_ar_morph_generate(const crispembed_ar_morph * morph, const char * lemma, size_t lemma_len,
-                                  const char * features, size_t features_len, char ** json,
-                                  size_t * json_len, char * error, size_t error_capacity) {
-    put_error(error,error_capacity,"");
+                                 const char * features, size_t features_len, char ** json, size_t * json_len,
+                                 char * error, size_t error_capacity) {
+    put_error(error, error_capacity, "");
     if (json) *json = nullptr;
     if (json_len) *json_len = 0;
     if (!morph || !json || !lemma || !features) {
-        put_error(error,error_capacity,"invalid argument");
+        put_error(error, error_capacity, "invalid argument");
         return CRISPEMBED_AR_MORPH_INVALID_ARGUMENT;
     }
     if (core_env::explicitly_off("CRISPEMBED_AR_MORPH")) {
-        put_error(error,error_capacity,"disabled by CRISPEMBED_AR_MORPH");
+        put_error(error, error_capacity, "disabled by CRISPEMBED_AR_MORPH");
         return CRISPEMBED_AR_MORPH_DISABLED;
     }
     try {
-        const std::string_view input(lemma,lemma_len);
+        const std::string_view input(lemma, lemma_len);
         if (const std::string * why = check_word(input)) throw input_error(*why);
         if (features_len > 4096) throw input_error("generation feature JSON too long");
-        if (const std::string * why = check_word(std::string_view(features,features_len))) throw input_error(*why);
-        const auto obj = core_json_value::parse(std::string(features,features_len));
+        if (const std::string * why = check_word(std::string_view(features, features_len))) throw input_error(*why);
+        const auto obj = core_json_value::parse(std::string(features, features_len));
         if (obj.kind != core_json_value::value::object_t || obj.o.size() > 32)
             throw input_error("expected a feature object with at most 32 string values");
-        std::map<std::string,std::string> filter;
+        std::map<std::string, std::string> filter;
         for (const auto & kv : obj.o) {
             if (kv.second.kind != core_json_value::value::string_t || kv.first.empty() || kv.second.s.empty() ||
-                !filter.emplace(kv.first,kv.second.s).second)
+                !filter.emplace(kv.first, kv.second.s).second)
                 throw input_error("invalid or duplicate generation feature");
         }
-        const auto results = morph->an->generate(std::string(input),filter);
+        const auto results = morph->an->generate(std::string(input), filter);
         std::string out;
-        append_json(out,morph->an->common(),results);
-        char * buf = static_cast<char *>(std::malloc(out.size()+1));
+        append_json(out, morph->an->common(), results);
+        char * buf = static_cast<char *>(std::malloc(out.size() + 1));
         if (!buf) throw std::bad_alloc();
-        std::memcpy(buf,out.data(),out.size());
+        std::memcpy(buf, out.data(), out.size());
         buf[out.size()] = '\0';
         *json = buf;
         if (json_len) *json_len = out.size();
         return CRISPEMBED_AR_MORPH_OK;
     } catch (const input_error & e) {
-        put_error(error,error_capacity,e.what());
+        put_error(error, error_capacity, e.what());
         return CRISPEMBED_AR_MORPH_INPUT_ERROR;
     } catch (const std::invalid_argument & e) {
-        put_error(error,error_capacity,e.what());
+        put_error(error, error_capacity, e.what());
         return CRISPEMBED_AR_MORPH_INPUT_ERROR;
     } catch (const std::bad_alloc &) {
-        put_error(error,error_capacity,"allocation failed");
+        put_error(error, error_capacity, "allocation failed");
         return CRISPEMBED_AR_MORPH_ALLOCATION_ERROR;
     } catch (const std::exception & e) {
-        put_error(error,error_capacity,e.what());
+        put_error(error, error_capacity, e.what());
         return CRISPEMBED_AR_MORPH_RUNTIME_ERROR;
     }
 }
