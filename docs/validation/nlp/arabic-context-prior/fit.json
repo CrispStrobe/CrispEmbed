@@ -1,0 +1,429 @@
+{
+  "inputs": {
+    "native": {
+      "split_control": "75debbbccb83e80cff91f002a8589d55e1277df91aaaa24f01c4c4b6a67282a0",
+      "archived_weights_reproduced": true,
+      "earlier_evidence": "b45f9a7e5bc8f58ddc816243dc7b42656cf1ef7dfbf15e3e27e73050bf6670da",
+      "model_sha256": {
+        "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+        "ordinary": "a0ad4af0aa99f45846ca1add7db2a6a7858c419d03ce603e386704945229cac8",
+        "affix": "7dbd23c1309f39fd032c06bd3411902b3ac9d6baf6e7aa709bbb062f21dcf36e",
+        "contextual": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+        "cautious": "865473493d782cbebfa854759b8c0ec77f4089952d48d75549b55cf81861c436",
+        "strict": "46e8170ecb6f59b0e6b6fd8242c02876224ceff941d810473b3d95a75a4cf108"
+      },
+      "corpus": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+      "scorer": "4d134b670f97e1e23fd4d45622d6d9661d9ccfd7958c8baa1b90f2cb4e74b7d4",
+      "binary": "cad5e619bff31ceee834a9467f004ce767e39f5ed981006c16f637166366989f"
+    },
+    "baseline_fit": "391ea590e04fdaa426709d09f00ecda42c350ba8e8773213d5a916549135a0d4",
+    "baseline_scores": "70e02c54ebb5af533ab866745857243f6a11ccde3e19173b4d818efa0cf96091",
+    "dual_evaluator": "4d134b670f97e1e23fd4d45622d6d9661d9ccfd7958c8baa1b90f2cb4e74b7d4",
+    "scorer": "e2c31392aba2400158841542b8b263a1cca87dca3c786a10163f71e244e31906",
+    "lexical_fit": "47c7d4a32c3565026f83505dbe7a65e64a5306d4d4fcf37ac93a270bbd31533f",
+    "lexical_scores": "10aa31b4381c30c338f0a794d3d02c9ddc28c899202d47c6253427a28aa61855",
+    "lexical_evidence": "97e5b931d5fe2d40281ebefbfc16c1a60b95e6a26415e7b341f62f44f9f86062",
+    "context_scorer": "4cdda46279ef3c62cde46d4559957179b57ea5a80530350c9d2e98e745cd1e81"
+  },
+  "evidence": "a84816624a6c49f37c25a409c831f3b24023d69b5f29246b09adb85f733d0b9b",
+  "coverage": {
+    "entries": 620,
+    "omitted_calibration_rows": 591,
+    "observed_contexts": {
+      "modern": 634276,
+      "literary": 415719
+    }
+  },
+  "calibration_screens": {
+    "hindawi-hallberg-38039429": {
+      "retained": 1209,
+      "excluded": 2
+    },
+    "hindawi-hallberg-97086179": {
+      "retained": 1377,
+      "excluded": 3
+    }
+  },
+  "gates": {
+    "context": null,
+    "strict": null
+  },
+  "curves": {
+    "context": {
+      "hindawi-hallberg-38039429": [
+        {
+          "floor": 0.9,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 1,
+          "changed": 1,
+          "gain": -1
+        },
+        {
+          "floor": 0.9,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.9,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 1,
+          "changed": 1,
+          "gain": -1
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        }
+      ],
+      "hindawi-hallberg-97086179": [
+        {
+          "floor": 0.9,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 4,
+          "changed": 7,
+          "gain": -4
+        },
+        {
+          "floor": 0.9,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.9,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 4,
+          "changed": 7,
+          "gain": -4
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 3,
+          "changed": 3,
+          "gain": -3
+        },
+        {
+          "floor": 0.98,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 3,
+          "changed": 3,
+          "gain": -3
+        },
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        }
+      ],
+      "modern-iahlt-replay": [
+        {
+          "floor": 0.9,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.9,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.9,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.95,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 0.98,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 0,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        },
+        {
+          "floor": 1.0,
+          "votes": 2,
+          "fixed": 0,
+          "broken": 0,
+          "changed": 0,
+          "gain": 0
+        }
+      ]
+    },
+    "strict": {
+      "hindawi-hallberg-38039429": [
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 15,
+          "broken": 43,
+          "changed": 62,
+          "gain": -28
+        },
+        {
+          "floor": 1.0,
+          "votes": 2,
+          "fixed": 12,
+          "broken": 20,
+          "changed": 33,
+          "gain": -8
+        },
+        {
+          "floor": 1.0,
+          "votes": 3,
+          "fixed": 4,
+          "broken": 9,
+          "changed": 14,
+          "gain": -5
+        }
+      ],
+      "hindawi-hallberg-97086179": [
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 13,
+          "broken": 32,
+          "changed": 54,
+          "gain": -19
+        },
+        {
+          "floor": 1.0,
+          "votes": 2,
+          "fixed": 6,
+          "broken": 14,
+          "changed": 25,
+          "gain": -8
+        },
+        {
+          "floor": 1.0,
+          "votes": 3,
+          "fixed": 1,
+          "broken": 9,
+          "changed": 13,
+          "gain": -8
+        }
+      ],
+      "modern-iahlt-replay": [
+        {
+          "floor": 1.0,
+          "votes": 1,
+          "fixed": 4,
+          "broken": 40,
+          "changed": 50,
+          "gain": -36
+        },
+        {
+          "floor": 1.0,
+          "votes": 2,
+          "fixed": 2,
+          "broken": 15,
+          "changed": 21,
+          "gain": -13
+        },
+        {
+          "floor": 1.0,
+          "votes": 3,
+          "fixed": 1,
+          "broken": 1,
+          "changed": 3,
+          "gain": 0
+        }
+      ]
+    }
+  }
+}

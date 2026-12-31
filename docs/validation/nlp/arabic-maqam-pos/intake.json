@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "maqam_revision": "2e52c1354a901e998a311c94f43d14c99f467f6f",
+    "maqam_sha256": "2b14d207844f725e1fe217d158fa540e9ec6eb3a6f81549ea1a0f3d7caa318d2",
+    "tafsir_alignment": "20a911c689d2b7379a087a22d34c37ac9fead988bd51858f124c83a1d3d0e9be",
+    "importer": "90ad31d6ab82f6cbdcaaa5a6e8221bfed478fcc353b97ab5cdab28627820f1f4"
+  },
+  "output": "5e9b20786c4981536e21e479d348e6fc7294f7628c2ff10b77fe8797573e6be6",
+  "partitions": {
+    "training": {
+      "verses": 3473,
+      "surahs": 62,
+      "tokens": 47132,
+      "tags": {
+        "PRON": 2324,
+        "NOUN": 8397,
+        "PART": 1299,
+        "VERB": 7218,
+        "ADP": 3019,
+        "ADJ": 2460,
+        "CCONJ": 546,
+        "PROPN": 1998,
+        "SCONJ": 956,
+        "NUM": 143,
+        "ADV": 57
+      }
+    },
+    "development": {
+      "verses": 1101,
+      "surahs": 20,
+      "tokens": 12653,
+      "tags": {
+        "PROPN": 427,
+        "ADJ": 693,
+        "NOUN": 2102,
+        "VERB": 2020,
+        "PRON": 683,
+        "CCONJ": 130,
+        "ADP": 788,
+        "PART": 421,
+        "SCONJ": 258,
+        "NUM": 41,
+        "ADV": 11
+      }
+    },
+    "evaluation": {
+      "verses": 1546,
+      "surahs": 32,
+      "tokens": 17318,
+      "tags": {
+        "PRON": 899,
+        "VERB": 2635,
+        "NOUN": 3244,
+        "PART": 491,
+        "PROPN": 665,
+        "ADP": 1129,
+        "SCONJ": 331,
+        "ADJ": 865,
+        "CCONJ": 205,
+        "NUM": 46,
+        "ADV": 31
+      }
+    }
+  },
+  "omitted": {
+    "spelling": 825,
+    "no_projectable_label": 111,
+    "verse_word_count": 5
+  }
+}

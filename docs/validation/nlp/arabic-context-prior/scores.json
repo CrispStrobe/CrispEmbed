@@ -1,0 +1,179 @@
+{
+  "seal": "fddff79b58d37dfb73af657f14f71cf6b84a3e56f0f5cf64d84fbf985e971381",
+  "treebanks": {
+    "padt": {
+      "pins": {
+        "splits": {
+          "test": {
+            "ar_padt-ud-test.conllu": "d038b211a99d7a7ec54f4b13d55f54fc466ccabe9f6a09264288daefae7d6402"
+          }
+        }
+      },
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "all": {
+        "scored_sentences": 680,
+        "tokens": 23537,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 22348,
+        "candidate_correct": 22348,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "screened": {
+        "scored_sentences": 669,
+        "tokens": 23046,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 21873,
+        "candidate_correct": 21873,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw": {
+        "correct": 22343,
+        "gold": 23537,
+        "predicted": 23543,
+        "f1": 0.9491503823279525
+      },
+      "released_two_stage": 22346,
+      "released_two_stage_screened": 21871
+    },
+    "ar_pud": {
+      "pins": {
+        "splits": {
+          "test": {
+            "ar_pud-ud-test.conllu": "git-blob:075361d5425ea0d43ff6b4f5459a306e26df6fbf"
+          }
+        }
+      },
+      "overlap": {
+        "excluded": 11,
+        "sentence": 0,
+        "phrase": 11
+      },
+      "all": {
+        "scored_sentences": 1000,
+        "tokens": 20747,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 16445,
+        "candidate_correct": 16445,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "screened": {
+        "scored_sentences": 989,
+        "tokens": 20485,
+        "fixed": 0,
+        "broken": 0,
+        "baseline_correct": 16236,
+        "candidate_correct": 16236,
+        "delta_points": 0.0,
+        "seed": 261226,
+        "draws": 10000,
+        "sentence_percentile_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw": {
+        "correct": 12136,
+        "gold": 20747,
+        "predicted": 18222,
+        "f1": 0.622854063486361
+      },
+      "released_two_stage": 16445,
+      "released_two_stage_screened": 16236
+    }
+  },
+  "al_ansari": {
+    "source": "https://doi.org/10.5281/zenodo.25401656",
+    "sha256": "5ebca568c08617afbf00ebdd0c5e5aa1e975db27557eb752bcdfe2cc75288bc4",
+    "overlap": {
+      "excluded": 6,
+      "sentence": 0,
+      "phrase": 6
+    },
+    "classical": {
+      "scored_sentences": 33,
+      "tokens": 3380,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 2484,
+      "candidate_correct": 2484,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "modern": {
+      "scored_sentences": 24,
+      "tokens": 4006,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 3296,
+      "candidate_correct": 3296,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "reviewed_iahlt": {
+    "coverage": {
+      "annotation_copies": 238,
+      "labelled_tokens": 2980,
+      "unusable_boundaries": 16,
+      "masked_tokens": 63,
+      "sentences": 141,
+      "documents": 5
+    },
+    "overlap": {
+      "excluded": 7,
+      "sentence": 0,
+      "phrase": 7
+    },
+    "screened": {
+      "scored_sentences": 134,
+      "tokens": 2529,
+      "fixed": 0,
+      "broken": 0,
+      "baseline_correct": 1673,
+      "candidate_correct": 1673,
+      "delta_points": 0.0,
+      "seed": 261226,
+      "draws": 10000,
+      "sentence_percentile_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "both_treebanks_improved": false
+}

@@ -1,0 +1,675 @@
+{
+  "inputs": {
+    "native": {
+      "split_control": "75debbbccb83e80cff91f002a8589d55e1277df91aaaa24f01c4c4b6a67282a0",
+      "archived_weights_reproduced": true,
+      "earlier_evidence": "b45f9a7e5bc8f58ddc816243dc7b42656cf1ef7dfbf15e3e27e73050bf6670da",
+      "model_sha256": {
+        "released": "3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd",
+        "ordinary": "a0ad4af0aa99f45846ca1add7db2a6a7858c419d03ce603e386704945229cac8",
+        "affix": "7dbd23c1309f39fd032c06bd3411902b3ac9d6baf6e7aa709bbb062f21dcf36e",
+        "contextual": "bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9",
+        "cautious": "865473493d782cbebfa854759b8c0ec77f4089952d48d75549b55cf81861c436",
+        "strict": "46e8170ecb6f59b0e6b6fd8242c02876224ceff941d810473b3d95a75a4cf108"
+      },
+      "corpus": "07bcac45d31c21c3f4b304b9d5274535d502c6aab17a9b738bf58c516b99d116",
+      "scorer": "4d134b670f97e1e23fd4d45622d6d9661d9ccfd7958c8baa1b90f2cb4e74b7d4",
+      "binary": "cad5e619bff31ceee834a9467f004ce767e39f5ed981006c16f637166366989f"
+    },
+    "baseline_fit": "391ea590e04fdaa426709d09f00ecda42c350ba8e8773213d5a916549135a0d4",
+    "baseline_scores": "70e02c54ebb5af533ab866745857243f6a11ccde3e19173b4d818efa0cf96091",
+    "dual_evaluator": "4d134b670f97e1e23fd4d45622d6d9661d9ccfd7958c8baa1b90f2cb4e74b7d4",
+    "scorer": "1523cc3f3bace6c2eff36531d1cb930e07452c5531b634447065b37ed69f4be4",
+    "lexical_fit": "47c7d4a32c3565026f83505dbe7a65e64a5306d4d4fcf37ac93a270bbd31533f",
+    "lexical_scores": "10aa31b4381c30c338f0a794d3d02c9ddc28c899202d47c6253427a28aa61855",
+    "lexical_evidence": "97e5b931d5fe2d40281ebefbfc16c1a60b95e6a26415e7b341f62f44f9f86062",
+    "context_scorer": "4cdda46279ef3c62cde46d4559957179b57ea5a80530350c9d2e98e745cd1e81",
+    "qcri_revision": "1d5f52c76073599c172b747799eb8722a758c95d",
+    "dialect_sources": {
+      "egy": "13977060df1266eb5084c724b0109ec946a12304d24bf18810bc2e662146dfd5",
+      "glf": "a719b071806ae9398182817aef87abd240393fbc2f98b24361a94f219c3daa31",
+      "lev": "dd6741ab80a605b290dd0c82c7b20670b4ecc8ae982d9762660266c7fd4c0036",
+      "mgr": "86ca158dc5981a84d25078a2063e8e081ecca7d5437f49b63b4ebd531042476a"
+    }
+  },
+  "coverage": {
+    "training": 1106,
+    "calibration": 286,
+    "skipped": {
+      "glf": 8
+    }
+  },
+  "calibration_screens": {
+    "literary": {
+      "hindawi-hallberg-38039429": {
+        "retained": 1209,
+        "excluded": 2
+      },
+      "hindawi-hallberg-97086179": {
+        "retained": 1377,
+        "excluded": 3
+      }
+    },
+    "qcri": {
+      "entity_sentences": 0,
+      "entity_phrases": 3,
+      "pos_replay": {
+        "excluded": 0,
+        "sentence": 0,
+        "phrase": 0
+      },
+      "excluded": 3
+    }
+  },
+  "words": {
+    "اسم": [
+      "NOUN",
+      0.9523809523809523
+    ],
+    "البلد": [
+      "NOUN",
+      0.9512195121951219
+    ],
+    "البيت": [
+      "NOUN",
+      0.9925925925925926
+    ],
+    "الجو": [
+      "NOUN",
+      0.8666666666666667
+    ],
+    "الحب": [
+      "NOUN",
+      0.9
+    ],
+    "الحقيقة": [
+      "NOUN",
+      1.0
+    ],
+    "الحمد": [
+      "NOUN",
+      0.8095238095238095
+    ],
+    "الحياة": [
+      "NOUN",
+      0.9908256880733946
+    ],
+    "الساعة": [
+      "NOUN",
+      1.0
+    ],
+    "الشارع": [
+      "NOUN",
+      1.0
+    ],
+    "الشباب": [
+      "NOUN",
+      1.0
+    ],
+    "الشخص": [
+      "NOUN",
+      0.95
+    ],
+    "الصور": [
+      "NOUN",
+      1.0
+    ],
+    "العالم": [
+      "NOUN",
+      0.9766081871345029
+    ],
+    "العربي": [
+      "ADJ",
+      0.8
+    ],
+    "القلب": [
+      "NOUN",
+      0.935064935064935
+    ],
+    "الكلام": [
+      "NOUN",
+      1.0
+    ],
+    "المدرسة": [
+      "NOUN",
+      1.0
+    ],
+    "الموت": [
+      "NOUN",
+      0.9591836734693877
+    ],
+    "الموضوع": [
+      "NOUN",
+      0.9473684210526315
+    ],
+    "الناس": [
+      "NOUN",
+      0.9519038076152304
+    ],
+    "الوقت": [
+      "NOUN",
+      1.0
+    ],
+    "اليوم": [
+      "NOUN",
+      0.9440559440559441
+    ],
+    "باب": [
+      "NOUN",
+      0.9
+    ],
+    "بعض": [
+      "NOUN",
+      1.0
+    ],
+    "بلد": [
+      "NOUN",
+      0.9230769230769231
+    ],
+    "ترجع": [
+      "VERB",
+      1.0
+    ],
+    "تعرف": [
+      "VERB",
+      0.9523809523809523
+    ],
+    "تفكر": [
+      "VERB",
+      0.9166666666666666
+    ],
+    "تقول": [
+      "VERB",
+      1.0
+    ],
+    "تنتهي": [
+      "VERB",
+      1.0
+    ],
+    "حاجة": [
+      "NOUN",
+      1.0
+    ],
+    "حد": [
+      "NOUN",
+      0.8141592920353983
+    ],
+    "حياة": [
+      "NOUN",
+      0.96875
+    ],
+    "ساعات": [
+      "NOUN",
+      1.0
+    ],
+    "ساعة": [
+      "NOUN",
+      1.0
+    ],
+    "سنة": [
+      "NOUN",
+      0.9958620689655172
+    ],
+    "شاء": [
+      "VERB",
+      0.9436619718309859
+    ],
+    "شخص": [
+      "NOUN",
+      0.9666666666666667
+    ],
+    "شيء": [
+      "NOUN",
+      0.8842975206611571
+    ],
+    "صباح": [
+      "NOUN",
+      0.8888888888888888
+    ],
+    "طول": [
+      "NOUN",
+      0.9230769230769231
+    ],
+    "عام": [
+      "NOUN",
+      0.8132578819725141
+    ],
+    "عرف": [
+      "VERB",
+      0.9166666666666666
+    ],
+    "عشرة": [
+      "NUM",
+      0.957983193277311
+    ],
+    "غير": [
+      "NOUN",
+      0.9267857142857143
+    ],
+    "قادر": [
+      "ADJ",
+      0.9444444444444444
+    ],
+    "قال": [
+      "VERB",
+      0.9953863898500577
+    ],
+    "قضية": [
+      "NOUN",
+      1.0
+    ],
+    "قلب": [
+      "NOUN",
+      0.8823529411764706
+    ],
+    "كبير": [
+      "ADJ",
+      0.8928571428571429
+    ],
+    "كل": [
+      "NOUN",
+      0.8896103896103896
+    ],
+    "كلمة": [
+      "NOUN",
+      1.0
+    ],
+    "لبنان": [
+      "NOUN",
+      0.9878048780487805
+    ],
+    "مثلا": [
+      "NOUN",
+      1.0
+    ],
+    "مرة": [
+      "NOUN",
+      0.9382716049382716
+    ],
+    "مصر": [
+      "NOUN",
+      0.989010989010989
+    ],
+    "مكان": [
+      "NOUN",
+      0.9594594594594594
+    ],
+    "نفس": [
+      "NOUN",
+      0.9333333333333333
+    ],
+    "وقت": [
+      "NOUN",
+      0.981651376146789
+    ],
+    "يبقى": [
+      "VERB",
+      1.0
+    ],
+    "يعني": [
+      "VERB",
+      0.8064516129032258
+    ],
+    "يقول": [
+      "VERB",
+      1.0
+    ],
+    "يمكن": [
+      "VERB",
+      1.0
+    ],
+    "يوم": [
+      "NOUN",
+      0.9283154121863799
+    ]
+  },
+  "curves": {
+    "hindawi-hallberg-38039429": [
+      {
+        "floor": 0.8,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.8,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.8,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      }
+    ],
+    "hindawi-hallberg-97086179": [
+      {
+        "floor": 0.8,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.8,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.8,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      }
+    ],
+    "modern-replay": [
+      {
+        "floor": 0.8,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.8,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.8,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      }
+    ],
+    "qcri": [
+      {
+        "floor": 0.8,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.8,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.8,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.9,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.95,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 1,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 2,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      },
+      {
+        "floor": 0.98,
+        "votes": 3,
+        "fixed": 0,
+        "broken": 0,
+        "gain": 0
+      }
+    ]
+  },
+  "gates": {
+    "open": null
+  }
+}

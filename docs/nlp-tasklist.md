@@ -37,6 +37,9 @@
 - [x] [Fit and compare Arabic POS selectors](validation/nlp/arabic-pos-evidence/README.md) with native logit and component evidence. Measure the candidate ceiling on PADT and PUD.
 - [x] [Train Arabic proper-name candidates](validation/nlp/arabic-name-candidates/README.md) on permissive entity labels and measure candidate recall and override accuracy on independent POS panels.
 - [x] [Verify one Arabic POS selector on both PADT and PUD](validation/nlp/arabic-dual-pos/README.md) against the released Q8 and reproduced earlier chooser.
+- [x] [Fit Arabic decimal and closed-class repairs](validation/nlp/arabic-lexical-pos/README.md) and [compare neighboring-word evidence](validation/nlp/arabic-context-prior/README.md) against the same selector.
+- [x] [Check guarded Arabic proper-name repairs](validation/nlp/arabic-name-repair/README.md) and [manually tagged dialect word evidence](validation/nlp/arabic-dialect-prior/README.md) for cross-register POS gains.
+- [x] [Align expert MAQAM POS labels and fit a native selector](validation/nlp/arabic-maqam-pos/README.md) with reserved surahs and separate modern and literary transfer checks.
 - [x] Offer the contextual encoder in the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-5) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-5) Linux previews. Verify each picker, packaged startup and live-model CLI output against native inference.
 - [x] Add Qurʾanic Arabic to the [CrispFolio](https://github.com/CrispStrobe/CrispFolio/releases/tag/nlp-linux-preview-4) and [CrispOffice](https://github.com/CrispStrobe/CrispOffice/releases/tag/nlp-linux-preview-4) Linux previews. Both desktop suites passed. Both packaged CLIs matched native on 56 tokens across the default and optional models, with live installation of the pinned Tafsir export.
 - [x] [Measure native Arabic morphological candidates](validation/nlp/arabic-morph-pos/README.md) as fixed POS constraints on the evaluation-only PADT and PUD panels.
@@ -59,6 +62,7 @@
 - [x] [Compare linear, local and contextual ranking](validation/nlp/arabic-context-rank/README.md) with a larger permitted Arabic training sample and the independent passage audit.
 - [x] [Sweep GGUF precision across Arabic POS tensor groups](validation/nlp/arabic-pos-precision/README.md) and evaluate the fixed chooser at each selected precision.
 - [ ] Reach 95% POS for each independently trained model. Latin clears the current ITTB comparison. Arabic, Ancient Greek, Hebrew and Persian remain below the threshold.
+- [ ] Improve the same Arabic POS selector on both evaluation-only treebanks. The current research scores need 13 additional correct PADT tags and 3,265 PUD tags to reach 95%. Acquire reviewed POS supervision from separately licensed modern documents, with explicit name and unknown-word decisions. [Arabic source priorities](nlp-source-priorities.md)
 - [x] Publish six experimental GGUF files with hashes, attribution and [download checks](../tools/nlp/check_release.py).
 - [ ] Obtain independent, adjudicated historical genre tests and validate packaged applications before a stable release.
 

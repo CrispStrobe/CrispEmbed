@@ -182,6 +182,14 @@ The native evaluator exposes name margins alongside POS scores. The fit learns f
 
 The archived splitter GGUFs reproduced byte for byte. A second logit selector can add changes where the original chooser kept the released tag. The same sealed policy gains 36 tags on PADT and 15 on PUD against the released Q8. [Dual benchmark and reproduction](docs/validation/nlp/arabic-dual-pos/README.md)
 
+## Arabic POS evidence from spelling and neighboring words
+
+Two calibrated spelling rules add two PADT tags and six modern Al-Ansari tags over the archived two-stage selector, with unchanged PUD and classical passage scores. The neighboring-word and strict splitter rules find no setting that improves at least one development fold while preserving the other folds. [Spelling experiment](docs/validation/nlp/arabic-lexical-pos/README.md) · [Neighboring-word experiment](docs/validation/nlp/arabic-context-prior/README.md)
+
+The guarded proper-name override and a new Apache-2.0 QCRI open-class spelling prior also fail calibration. Both reproduce the lexical control on the complete native comparison. [Guarded name experiment](docs/validation/nlp/arabic-name-repair/README.md) · [Dialect evidence experiment](docs/validation/nlp/arabic-dialect-prior/README.md)
+
+The MAQAM intake aligns 28,417 training-pool POS labels to the permitted Tafsir Center edition and reserves whole surahs. A selector trained on 1,400 verses gains up to 85 tags on the MAQAM development sample. Both feature sets lose accuracy on modern and literary calibration, so the joint selector abstains. [MAQAM intake, fit and native evaluation](docs/validation/nlp/arabic-maqam-pos/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
