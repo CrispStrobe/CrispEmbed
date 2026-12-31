@@ -55,11 +55,23 @@ class HeocrWiring(unittest.TestCase):
         self.assertEqual(record["upstream_file_sha256"],
                          "8cc46e527735330b49ecd077235fa64080e9d6f4cd039c26c8a466969f3e9d9f")
         self.assertEqual(record["destination"], "cstr/heocr-handwriting-v1.4-GGUF")
-        self.assertFalse(record["published"])
+        self.assertTrue(record["published"])
+        revision = record["hub_revision"]
+        self.assertRegex(revision, r"^[0-9a-f]{40}$")
         mgr = text("examples/cli/model_mgr.cpp")
+        hashes = text("examples/cli/model_hashes.h")
         for row in record["files"].values():
             self.assertIn(f'"{row["filename"]}"', mgr)
             self.assertRegex(row["sha256"], r"^[0-9a-f]{64}$")
+            url = f"https://huggingface.co/cstr/heocr-handwriting-v1.4-GGUF/resolve/{revision}/{row['filename']}"
+            self.assertIn(url, mgr)
+            self.assertIn(f'"{url}",\n      "{row["sha256"]}"', hashes)
+        published = json.loads(text("tests/results/heocr/20261231/publish.json"))
+        self.assertEqual(published["hub_revision"], revision)
+        self.assertEqual(published["visibility_after_checks"], "public")
+        doc = text("docs/heocr-ocr.md")
+        self.assertIn(revision, doc)
+        self.assertNotIn("not\npublished to the Hub yet", doc)
 
     def test_converter_contract(self):
         converter = text("models/convert-heocr-to-gguf.py")

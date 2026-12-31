@@ -20,8 +20,7 @@
     ]
   },
   "destination": "cstr/heocr-handwriting-v1.4-GGUF",
-  "published": false,
-  "blocked_reason": "no Hugging Face credentials on this machine (huggingface_hub whoami reports no token); upload cannot be authenticated from this lane",
+  "published": true,
   "files": {
     "f16": {
       "filename": "heocr-handwriting-v1.4-f16.gguf",
@@ -74,5 +73,7 @@
     "quant_sweep": "tests/results/heocr/20261231/quant-sweep.json"
   },
   "source_commit": "fd39e834f",
-  "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/445"
+  "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/445",
+  "hub_revision": "b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9",
+  "readback": "Both GGUFs uploaded private, downloaded back and SHA-256 verified, then made public; anonymous readback at the pinned revision."
 }

@@ -1,0 +1,50 @@
+{
+  "profile": "heocr-reader-handwriting-v1.4",
+  "upstream": "HeOCR/heocr-reader-handwriting",
+  "upstream_revision": "59621c84ee0141ff458f4695bf2790ffffbbd8ad",
+  "upstream_file": "heocr-reader-handwriting-v1.4.onnx",
+  "upstream_file_sha256": "8cc46e527735330b49ecd077235fa64080e9d6f4cd039c26c8a466969f3e9d9f",
+  "upstream_aux": {
+    "alphabet": "heocr_lines_handwriting.alphabet.json",
+    "alphabet_sha256": "d00ffb524423761a8aebeccce8be07ecda30cedbfb198c4b89428ef2526f5668",
+    "priors": "heocr_lines_handwriting.priors.json.gz",
+    "priors_sha256": "5d68e8035eed29985d57ce0ee7a6382851083e25cd6a689ac648f0cfabd2e4cc"
+  },
+  "upstream_license": "apache-2.0",
+  "converter": "models/convert-heocr-to-gguf.py",
+  "source_commit": "fd39e834f",
+  "destination": "cstr/heocr-handwriting-v1.4-GGUF",
+  "hub_revision": "b247c2fe613b877c5be8bbd4a3c5eb5983c85cb9",
+  "private_during_upload": true,
+  "visibility_after_checks": "public",
+  "files": {
+    "f16": {
+      "filename": "heocr-handwriting-v1.4-f16.gguf",
+      "bytes": 65493472,
+      "sha256": "29309a8e72fa5467c3fd5719bc45730e78f14eebc58c726757fed24738188440"
+    },
+    "q8_0": {
+      "filename": "heocr-handwriting-v1.4-q8_0.gguf",
+      "bytes": 41203488,
+      "sha256": "6c5dd1d08626f5aec7e010876a6f5667aa56f303f15679f2487730ad5744f4a2"
+    }
+  },
+  "commands": [
+    "python3 models/convert-heocr-to-gguf.py --onnx heocr-reader-handwriting-v1.4.onnx --alphabet heocr_lines_handwriting.alphabet.json --priors heocr_lines_handwriting.priors.json.gz --output heocr-handwriting-v1.4-f16.gguf --fp16",
+    "build/crispembed-quantize heocr-handwriting-v1.4-f16.gguf heocr-handwriting-v1.4-q8_0.gguf q8_0"
+  ],
+  "registry": {
+    "aliases": {
+      "heocr-handwriting-v1.4": "heocr-handwriting-v1.4-f16.gguf",
+      "heocr-handwriting-v1.4-f16": "heocr-handwriting-v1.4-f16.gguf",
+      "heocr-handwriting-v1.4-q8_0": "heocr-handwriting-v1.4-q8_0.gguf"
+    },
+    "pinning": "registry rows in examples/cli/model_mgr.cpp carry an empty URL until publication; after upload fill the resolve/<hub_revision>/<filename> URL, add cstr URLs + SHA-256 entries to examples/cli/model_hashes.h, set published=true, add hub_revision, and extend tests/test_heocr.py::test_publish_handoff to the Waraqa pattern (tests/test_waraqa.py::test_publish_record)"
+  },
+  "evidence": {
+    "stage_parity": "tests/results/heocr/20261231/stage-parity-{f32,f16}.txt (86 stages, cos_min 1.0000000 / >=0.9999568, argmax 0/223, decoded identical)",
+    "stage_parity_dynamic_int8_reference": "tests/results/heocr/20261231/stage-parity-int8-reference-f32.txt",
+    "quant_sweep": "tests/results/heocr/20261231/quant-sweep.json"
+  },
+  "pr": "https://github.com/CrispStrobe/CrispEmbed/pull/445"
+}
