@@ -1325,6 +1325,10 @@ CRISPEMBED_API crispembed_arabic * crispembed_nlp_init(const char * language, co
                                                        const char * sha256, const char * diacritizer,
                                                        const char * encoder, const char * ner, int threads,
                                                        char * error, size_t capacity);
+// One JSON array of tokens with CAMeL analyses. No model or context required.
+// Release successful UTF-8 results with crispembed_nlp_rank_free.
+CRISPEMBED_API char * crispembed_nlp_rank_classical(const char * input, char * error, size_t capacity);
+CRISPEMBED_API void crispembed_nlp_rank_free(char * result);
 // Borrowed UTF-8 JSON valid until the next process call or free. Null on failure.
 CRISPEMBED_API const char * crispembed_arabic_process(crispembed_arabic * ctx, const char * text, char * error,
                                                       size_t capacity);

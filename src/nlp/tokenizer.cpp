@@ -146,7 +146,9 @@ std::string Doc::json() const {
         o << "{\"start\":" << t.start << ",\"end\":" << t.end << ",\"text\":" << q(t.text) << ",\"norm\":" << q(t.norm)
           << ",\"pos\":" << q(t.pos) << ",\"lemma\":" << q(t.lemma) << ",\"root\":" << q(t.root)
           << ",\"pattern\":" << q(t.pattern) << ",\"head\":" << t.head << ",\"dep\":" << q(t.dep)
-          << ",\"selected\":" << t.selected << ",\"segments\":[";
+          << ",\"selected\":" << t.selected;
+        if (!t.classical_rule.empty()) o << ",\"classical_rule\":" << q(t.classical_rule);
+        o << ",\"segments\":[";
         for (size_t j = 0; j < t.segments.size(); ++j) {
             if (j) o << ',';
             o << q(t.segments[j]);

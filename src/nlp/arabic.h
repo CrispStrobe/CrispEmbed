@@ -16,6 +16,7 @@ struct Token {
     std::vector<std::string> segments;
     int selected = -1;
     std::vector<std::string> segment_pos; // parallel to literal segments when supervised
+    std::string classical_rule;
 };
 struct Sentence {
     size_t begin, end;
@@ -42,6 +43,7 @@ struct Options {
     std::string model, manifest, sha256, diacritizer, encoder, ner;
     int threads = 1;
     std::string language = "ar";
+    bool classical = false;
 };
 // Contexts own their weights. Use one instance per concurrent caller.
 class Arabic {

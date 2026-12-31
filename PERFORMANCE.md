@@ -1,3 +1,11 @@
+## Arabic POS precision
+
+The F16 POS recipe reaches 22,345 of 23,537 supplied PADT tags (94.94%)
+with the splitter chooser. This gains two tags over Q8 and ties F32.
+PADT raw span and POS F1 is 94.89% in F16 and 94.90% in Q8. The F16
+incumbent file is 16.85 MB, compared with 12.97 MB for Q8.
+[Benchmark](docs/validation/nlp/arabic-pos-precision/README.md)
+
 ## Contextual Arabic POS ranking
 
 The local neural ranker reaches 94.80% on PADT and 79.21% on PUD.
@@ -115,6 +123,26 @@ On supplied words, [the X-constrained rule](docs/validation/nlp/arabic-morph-pos
 ## Qurʾanic Arabic contextual encoder
 
 On 8,560 pointed targets in 22 reserved surahs, [contextual adaptation](docs/validation/nlp/tafsir-encoder/README.md) scored 87.79% and 88.04% coarse agreement across two seeds. The published classifier adaptation scored 77.10%. The first-seed encoder scored 94.63% on PADT and 78.90% on PUD with supplied tokens.
+
+## Explicit Qurʾanic Arabic grammar labels
+
+On 10,264 targets in 22 reserved surahs, expanded supervision reaches 89.78% and 89.59% pointed agreement across two seeds, gaining 12.15 and 12.33 points over the matched continuations. Gains with vowels removed are 0.57 and 0.94 points. The grammar fits lose about two points on pointed nominal and finite-verb labels against the matched controls. Both mixed exports match all 880 development decisions per seed. [Training and native benchmarks](docs/validation/nlp/tafsir-grammar/README.md)
+
+## Qurʾanic POS retention across spellings
+
+Teacher supervision across both spelling views raises pointed agreement to 91.59% and 91.95% on 10,264 targets. The fits repair a net 186 and 242 previous grammar decisions. Relative to the new equal-update continuations, the gains are 56 and 101 decisions. [Benchmarks and tensor precision](docs/validation/nlp/tafsir-retention/README.md)
+
+## Rare unpointed Qurʾanic POS targets
+
+Targeted replay reaches 92.76% and 93.01% agreement after vowel marks are removed, gaining 42 and 60 decisions over uniform replay. Among 2,334 words with unlabelled normalized spellings in the training fold, the gains are 33 and 25 decisions. [Native benchmarks and annotation candidates](docs/validation/nlp/tafsir-rare-forms/README.md)
+
+## Classical Arabic replay and spelling transfer
+
+Replay from two CrispFolio works reaches 91.79% and 93.04% pointed agreement on 10,264 projected labels. It gains 67 and 28 pointed decisions over matched Tafsir runs, while losing 104 and 64 decisions with vowels removed. The stronger Tafsir control reaches 93.25% without vowels. [Corpus receipt and benchmarks](docs/validation/nlp/tafsir-classical-replay/README.md)
+
+## Exact UPOS in the Cheikho pilot
+
+The published contextual baseline matches 56 of 86 model-assisted consensus tags with vowels removed. Both experimental continuations match 54. All four models recover all 86 raw target offsets. [Coverage, written-word convention and paired reviews](docs/validation/nlp/cheikho-pos-review/README.md)
 
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
