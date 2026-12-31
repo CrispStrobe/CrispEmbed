@@ -151,7 +151,7 @@ LanguageAnalysis _latin(
     if (aligned != null) modelToLocal[aligned] = tokens.length;
     final edition = supplied[match.start];
     final candidates = <String, Reading>{
-      if (edition case final given?) given.id: given,
+      ?edition?.id: edition!,
       for (final r in cache.putIfAbsent(surface, () => _lookup(surface)))
         r.id: r,
     }.values.toList();
