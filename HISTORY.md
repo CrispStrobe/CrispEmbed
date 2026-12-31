@@ -600,9 +600,21 @@ sentence ends still use it. The original projects' output is not affected.
   ffn.down (ne0 1536) takes k-quant. Head is the most precision-sensitive
   tensor (q4_k + head=q8_0: cos_global 0.99974, rows 10; + qkv=q8_0: 7/844).
   Record: `tests/results/waraqa/20261231/quant-sweep.json`.
-- Open: hosted CI run, WASM build, published GFUFs with hashes, int8 ONNX
-  conversion, Arabic print CER panel against Tesseract-LSTM `ara` and Qari 2B
-  (including any 4-bit publication), and upstream page-level preprocessing
+- Published Waraqa v1 GGUFs (31 December 2026): `cstr/waraqa-v1-GGUF` @
+  `4576dd702241ac12a2798625b6d1be7d503b165a` holds `waraqa-v1-f16.gguf`
+  (23,635,360 B, `1b3fe9b7…821d2`), `waraqa-v1-q6_k.gguf` (12,280,544 B,
+  `9ce8cb38…1a8c`) and `waraqa-v1-q8_0.gguf` (13,232,864 B, `a75689af…2f58`),
+  with upstream `LICENSE`/`NOTICE`/`UPSTREAM.md` and a provenance card from
+  `ieasybooks-org/waraqa` @`e4832897` (`models/v1.onnx` SHA-256
+  `4b365feb…65d5`), converter commit `23e35cba1`. Uploaded private, read back
+  and hash-checked, then made public. Both quantize commands reproduce the
+  published q6_k/q8_0 bytes from the published f16 on `2e7cf7309`. Registry
+  aliases `waraqa-v1` (F16 default), `waraqa-v1-f16`, `waraqa-v1-q6_k`,
+  `waraqa-v1-q8_0` pin the revision and SHA-256 in `model_mgr.cpp` /
+  `model_hashes.h`; record `tests/results/waraqa/20261231/publish.json`.
+- Open: hosted CI run and consumer test of the auto-download path, WASM build,
+  int8 ONNX conversion, a 4-bit publication, Arabic print CER panel against
+  Tesseract-LSTM `ara` and Qari 2B, and upstream page-level preprocessing
   (line cropping and contrast) remain outside the recognizer.
 
 ## Medieval manuscript HTR — 25 December 2026

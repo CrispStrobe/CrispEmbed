@@ -212,14 +212,16 @@ See [the inference spec](unlimited-ocr2-inference-spec.md).
 ### Waraqa Arabic line OCR (`waraqa-v1`; orchestrator engine 28)
 
 Waraqa v1 (`ieasybooks-org/waraqa`, Apache-2.0, 11.78M parameters) reads one printed
-Arabic text line with a CTC transformer and returns logical reading order. Convert
-it with `python3 models/convert-waraqa-to-gguf.py --onnx v1.onnx --output waraqa-v1-f16.gguf --fp16`
+Arabic text line with a CTC transformer and returns logical reading order. The
+registry aliases `waraqa-v1` (F16 default), `waraqa-v1-f16`, `waraqa-v1-q6_k` and
+`waraqa-v1-q8_0` download the pinned files from `cstr/waraqa-v1-GGUF`; rebuild them
+with `python3 models/convert-waraqa-to-gguf.py --onnx v1.onnx --output waraqa-v1-f16.gguf --fp16`
 (add `--parity-image line.png --crispembed build/crispembed` to compare with ONNX).
 The stage is opt-in: `CRISPEMBED_WARAQA_OCR=1` is required for `--ocr-engine waraqa`
 and server engine 28 with a line GGUF in `--ocr-rec`; the line recognizer also loads
-through the unified `-m waraqa-v1-f16.gguf` OCR model path by its GGUF architecture.
-`CRISPEMBED_WARAQA_BENCH=1` prints preprocess/graph/decode timings to stderr.
-See [docs/waraqa-ocr.md](waraqa-ocr.md).
+through the unified `-m waraqa-v1-f16` (or `-q6_k`/`-q8_0`) OCR model path by its GGUF
+architecture. `CRISPEMBED_WARAQA_BENCH=1` prints preprocess/graph/decode timings to
+stderr. See [docs/waraqa-ocr.md](waraqa-ocr.md).
 
 ### MiniCPM-OCR (`minicpm-ocr`, `minicpm-ocr-q8`; orchestrator engine 23)
 

@@ -1685,11 +1685,32 @@ static const ModelEntry k_registry[] = {
       "https://github.com/JaidedAI/EasyOCR" },
     { "easyocr-latin-g2", "easyocr-latin-g2-f16.gguf", "", "EasyOCR Latin Gen2 CRNN recognizer (local conversion)",
       "16 MB", "apache-2.0", "https://github.com/JaidedAI/EasyOCR" },
-    // Waraqa v1 Arabic printed-line CTC recognizer: local conversion via
-    // models/convert-waraqa-to-gguf.py; no published GGUF yet, so this entry
-    // names the artifact for --ocr-rec resolution without promising a download.
-    { "waraqa-v1", "waraqa-v1-f32.gguf", "", "Waraqa v1 Arabic printed-line CTC recognizer (11.78M, local conversion)",
-      "47 MB", "apache-2.0", "https://github.com/ieasybooks/waraqa" },
+    // Waraqa v1 Arabic printed-line CTC recognizer (11.78M, Apache-2.0):
+    // upstream ieasybooks-org/waraqa @e4832897 converted by
+    // models/convert-waraqa-to-gguf.py and quantized with crispembed-quantize.
+    // F16 is the reference; Q6_K is the smallest safe default (0/844 argmax
+    // mismatches on the 9-line sweep); Q8_0 is the conservative quant.
+    // `waraqa-v1` is the engine's default recognizer alias and resolves to F16.
+    { "waraqa-v1", "waraqa-v1-f16.gguf",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/4576dd702241ac12a2798625b6d1be7d503b165a/"
+      "waraqa-v1-f16.gguf",
+      "Waraqa v1 F16 Arabic printed-line CTC recognizer (default, --ocr-engine waraqa)", "24 MB", "apache-2.0",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF" },
+    { "waraqa-v1-f16", "waraqa-v1-f16.gguf",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/4576dd702241ac12a2798625b6d1be7d503b165a/"
+      "waraqa-v1-f16.gguf",
+      "Waraqa v1 F16 Arabic printed-line CTC recognizer (--ocr-engine waraqa)", "24 MB", "apache-2.0",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF" },
+    { "waraqa-v1-q6_k", "waraqa-v1-q6_k.gguf",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/4576dd702241ac12a2798625b6d1be7d503b165a/"
+      "waraqa-v1-q6_k.gguf",
+      "Waraqa v1 Q6_K Arabic printed-line CTC recognizer (--ocr-engine waraqa)", "12.3 MB", "apache-2.0",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF" },
+    { "waraqa-v1-q8_0", "waraqa-v1-q8_0.gguf",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF/resolve/4576dd702241ac12a2798625b6d1be7d503b165a/"
+      "waraqa-v1-q8_0.gguf",
+      "Waraqa v1 Q8_0 Arabic printed-line CTC recognizer (--ocr-engine waraqa)", "13.2 MB", "apache-2.0",
+      "https://huggingface.co/cstr/waraqa-v1-GGUF" },
     // PP-LCNet text-line orientation: PaddlePaddle/PP-LCNet_x1_0_textline_ori
     // @cd237a44 via models/convert-pplcnet-orientation-to-gguf.py, checked
     // against Paddle's predictor by tools/ci-heavy/pplcnet_orientation.sh.
