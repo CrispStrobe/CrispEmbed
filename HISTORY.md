@@ -174,6 +174,10 @@ The native evaluator records the representative and every component tag for a wr
 
 Two selectors fit to the same Hindawi development works compare native POS scores with and without component evidence. Both gain seven PADT tags and fall short of the earlier splitter chooser. Even perfect selection from the available tags reaches 86.34% on PUD. The report records the fit, transfer checks and source terms for future supervision. [POS selection experiment](docs/validation/nlp/arabic-pos-evidence/README.md)
 
+## Arabic proper-name candidates from entity supervision
+
+The native evaluator exposes name margins alongside POS scores. The fit learns from cleaned IAHLT person and place spans and finds 955 PUD reference tags missing from the released top three. Forcing the proposals as surface tags gains 915 PUD decisions and loses 1,197 PADT decisions. The separate, manually reviewed IAHLT morphology panel stays evaluation-only. [Name candidate fit and test protocol](docs/validation/nlp/arabic-name-candidates/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
