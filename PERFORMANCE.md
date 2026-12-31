@@ -144,6 +144,8 @@ Replay from two CrispFolio works reaches 91.79% and 93.04% pointed agreement on 
 
 The published contextual baseline matches 56 of 86 model-assisted consensus tags with vowels removed. Both experimental continuations match 54. All four models recover all 86 raw target offsets. [Coverage, written-word convention and paired reviews](docs/validation/nlp/cheikho-pos-review/README.md)
 
+Lexical-base projection lifts the contextual pilot to 66 of 86, or 76.74%. On PADT it lowers the general release from 94.79% to 92.77%. The same release rises from 79.19% to 79.25% on PUD. Both independently annotated Al-Ansari splits have zero net gain on either release. [Paired clitic projection results](docs/validation/nlp/cheikho-clitic-projection/README.md)
+
 ## Tafsir Arabic POS and browser precision — 28 December 2026
 
 On 8,560 pointed targets from 22 reserved surahs, [coarse agreement](docs/validation/nlp/arabic-tafsir/README.md) rises from 20.30% to 77.10% with the mixed export. PADT and PUD fall by 0.22 and 0.20 points. F16 POS linear weights reduce the maximum observed precision-panel logit error from 0.4345 to 0.0272 and match all five native and WASM text fixtures. The word and character tables retain their original quantized storage.

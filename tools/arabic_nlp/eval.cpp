@@ -1,11 +1,21 @@
 // Pretokenized by default. Span modes tokenize raw lines.
 #include "nlp/context.h"
 #include "nlp/arborescence.h"
+#include <iomanip>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
 
 using namespace crisparabic;
+
+void print_trace(const Context & model, const Doc & doc, Sentence s) {
+    for (const auto & row : model.component_trace(doc, s)) {
+        std::cout << row.surface.start << ':' << row.surface.end << ':' << row.surface.pos << ':' << row.literal << ':'
+                  << row.representative << ':' << row.forms.size() << ' ';
+        for (size_t k = 0; k < row.forms.size(); ++k)
+            std::cout << std::quoted(row.forms[k]) << ' ' << row.tags[k] << ' ';
+    }
+}
 
 int main(int argc, char ** argv) {
     bool logits = argc == 4 && std::string(argv[3]) == "--logits";
@@ -13,8 +23,12 @@ int main(int argc, char ** argv) {
     const bool sentence_logits = argc == 4 && std::string(argv[3]) == "--sentence-logits";
     const bool span_logits = sentence_logits || (argc == 4 && std::string(argv[3]) == "--span-logits");
     const bool components = argc == 4 && std::string(argv[3]) == "--component-spans";
+    const bool trace = argc == 4 && std::string(argv[3]) == "--component-trace";
+    const bool supplied_trace = argc == 4 && std::string(argv[3]) == "--supplied-component-trace";
     const bool audit = argc == 4 && std::string(argv[3]) == "--audit";
-    if (!logits && !spans && !span_logits && !components && !audit && argc != 2 && argc != 3) return 2;
+    if (!logits && !spans && !span_logits && !components && !trace && !supplied_trace && !audit && argc != 2 &&
+        argc != 3)
+        return 2;
     const std::string language = argc >= 3 ? argv[2] : "ar";
     std::ios::sync_with_stdio(false);
     std::cin.tie(nullptr);
@@ -24,11 +38,15 @@ int main(int argc, char ** argv) {
         std::string line;
         while (std::getline(std::cin, line)) {
             ++number;
-            if (components) {
+            if (components || trace) {
                 Doc raw = tokenize(line, language);
-                for (auto s : raw.sentences)
-                    for (const auto & t : model.component_spans(raw, s))
-                        std::cout << t.start << ':' << t.end << ':' << t.pos << ' ';
+                for (auto s : raw.sentences) {
+                    if (trace)
+                        print_trace(model, raw, s);
+                    else
+                        for (const auto & t : model.component_spans(raw, s))
+                            std::cout << t.start << ':' << t.end << ':' << t.pos << ' ';
+                }
                 std::cout << '\n';
                 continue;
             }
@@ -72,6 +90,11 @@ int main(int argc, char ** argv) {
                 t.end = offset = t.start + word.size();
             }
             Sentence sentence{ 0, doc.tokens.size() };
+            if (supplied_trace) {
+                print_trace(model, doc, sentence);
+                std::cout << '\n';
+                continue;
+            }
             auto scores = model.predict(doc, sentence, 1);
             if (logits) {
                 if (scores.pos_logits.empty()) throw std::runtime_error("missing v3 logits");
@@ -80,12 +103,14 @@ int main(int argc, char ** argv) {
                 std::cout << '\n';
                 continue;
             }
-            if (audit) model.decode(doc, sentence, scores, true, true);
-            else model.decode(doc, sentence, scores, true);
+            if (audit)
+                model.decode(doc, sentence, scores, true, true);
+            else
+                model.decode(doc, sentence, scores, true);
             std::vector<size_t> heads;
             if (audit) {
-                const auto rt = std::find_if(doc.tokens.begin(), doc.tokens.end(),
-                                             [](const Token & t) { return t.dep == "root"; });
+                const auto rt =
+                    std::find_if(doc.tokens.begin(), doc.tokens.end(), [](const Token & t) { return t.dep == "root"; });
                 heads = maximum_tree(scores.arcs, doc.tokens.size(), rt - doc.tokens.begin());
                 std::cout.precision(9);
             }
