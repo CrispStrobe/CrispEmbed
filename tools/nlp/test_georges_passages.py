@@ -1,0 +1,63 @@
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from georges_passages import evaluate, sample
+from latin_wsd import target
+
+
+class PassageTests(unittest.TestCase):
+    rows = [dict(lemma="creo", pos="VERB", id="x.tl1.2", group="known")]
+
+    def test_sample_removes_notes_rejects_repeated_targets_and_preserves_bytes(self):
+        with TemporaryDirectory() as folder:
+            forms = Path(folder) / "forms"
+            forms.write_text('["creo","VERB","creavit"]\n')
+            archive = Path(folder) / "verses.zip"
+            with ZipFile(archive, "w") as z:
+                z.writestr(
+                    "01-GENlatVUC.usfm",
+                    r"""\id GEN
+\c 1
+\v 1 Primum cælum et terram creavit Deus.\f + \ft creavit\f*
+\v 2 Primum creavit Deus et postea creavit Deus.
+\v 3 Primum cælum et terram creavit Deus.
+""",
+                )
+            ref, text, token = next(sample(archive, forms, self.rows, set(), 1))
+            self.assertEqual(ref, "GEN.1.1")
+            self.assertEqual(target(text, token)[1], "creavit")
+            self.assertNotIn("ft", text)
+            with self.assertRaises(ValueError):
+                list(
+                    sample(
+                        archive,
+                        forms,
+                        self.rows,
+                        {"primumcaelumetterramcreauitdeus"},
+                        1,
+                    )
+                )
+
+    def test_separate_candidate_errors_and_validate_before_prediction(self):
+        token = dict(lemma="creo", pos="VERB", text="creavit")
+        data = [("a", "Deus creavit", token), ("b", "Quis creavit", token)]
+        labels = [
+            "a\tcreavit\tcreo\tfbe1fd263d0522aa122a0ff2b6740faef85c23416461a5207bc5f9582c81e9d2\t1.2",
+            "b\tcreavit\tcreo\t7e9935fa2b583a975c111a5ab404a940329099bcec5f3c1460feddad8d8a3f24\tmismatch",
+        ]
+
+        def predict(_):
+            return dict(results=[{"id": "x.tl1.2"}])
+
+        result = evaluate(self.rows, data, labels, predict)
+        self.assertEqual(
+            result["counts"], {"scored": {"correct": 1}, "mismatch": {"suggested": 1}}
+        )
+        for bad in [
+            "b\tcreavit\tcreo\t7e9935fa2b583a975c111a5ab404a940329099bcec5f3c1460feddad8d8a3f24\t1.3",
+            "c\tcreavit\tcreo\t7e9935fa2b583a975c111a5ab404a940329099bcec5f3c1460feddad8d8a3f24\tmissing",
+        ]:
+            with self.assertRaises(ValueError):
+                evaluate(self.rows, data, [labels[0], bad], lambda _: self.fail())

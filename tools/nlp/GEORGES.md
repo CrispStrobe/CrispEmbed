@@ -98,3 +98,29 @@ Each queued item has at least two unchecked senses with two distinct normalized 
 Prepare a separate index using [the second Folio sample](https://github.com/CrispStrobe/CrispFolio/blob/f084a62f1221bb62ab0927116314e63eb52d95cd/tool/GEORGES.md#additional-latin-spans-and-a-second-sample) and its own morphology export. Run `python3 georges_eval.py "$trial" --second-sample` with that directory. The trial adds *admiratio*, *miseria* and two numbered *saltus* articles. It contains 224 contexts for 66 senses and ten lemma keys in total. The intended labels in the TSV refer to the extractor's one-based sequence of senses, which can differ from printed section numbers.
 
 On nine authored sentences for the new lemmas, six first choices matched the intended sense. Two suggestions passed the gates, both correct. Seven cases elicited no suggestion. The sample is too small to promote this trial over the default. To try it locally, keep the original model and Lewis & Short files in `$dir` and start `python3 latin_wsd.py serve "$dir" --georges "$trial/georges.npz"`.
+
+## Clementine passage evaluation
+
+Run the shared predictor with the default seven-lemma index, the [latVUC USFM archive](https://ebible.org/Scriptures/latVUC_usfm.zip) and the WORDS forms used to build the index.
+
+```sh
+python3 georges_passages.py "$dir" /path/to/latVUC_usfm.zip "$dir/Georges-1843/forms-v3.jsonl"
+python3 -m unittest test_georges test_georges_passages
+```
+
+The [frozen labels](georges_passages.tsv) record verse reference, target form, normalized candidate lemma, SHA-256 of the UTF-8 verse text and expected sense suffix or exclusion category. The original archive digest was `ae12bacfab45884bde5a5583a6da07d2403b85d5d5ae22277150e332003af907` and the forms digest was `903becbbfda1d6d878b79ccbd64235e9011a691990bc81bbffc96124bdd81bb7`. The evaluator checks the entire sample before prediction.
+
+Selection uses plain single-line verse bodies of 32–165 characters after footnote removal, with exactly one match in the indexed WORDS form sets. It excludes normalized duplicates of index contexts and the three authored suites. The first six references per candidate lemma in SHA-256 order give 42 passages. This checks exact context overlap only. Latin BERT pretraining exposure is unknown. The provisional labels were assigned by an AI before scoring and need independent review.
+
+| Type | Passages | Suggestions | Abstentions |
+| --- | ---: | ---: | ---: |
+| Single indexed sense | 24 | 3 correct, 0 wrong | 21 |
+| Ambiguous in context | 8 | 1 | 7 |
+| Sense absent from index | 2 | 0 | 2 |
+| Wrong candidate lemma | 8 | 0 | 8 |
+
+The three exact matches were Sirach 38.4, Isaiah 40.28 and Wisdom 2.23, all *creo* in the creation sense. John 21.22 received a suggestion for *volo* despite an ambiguous label. All six candidate *lego* matches were other words, including forms of *lex*. The sample supplies no positive evidence for *lego*. In the two missing cases, *anima* denotes a person. Candidate matching deliberately tests the helper with potentially mistaken input. The reader performs its own analysis and may omit such targets.
+
+Only 3 of 24 singly labelled targets received a correct suggestion. Keep the existing threshold and scope. Further evaluation needs genuine *lego* contexts, broader senses and independent labels before drawing conclusions about accuracy. Future tuning on these verses requires another held-out set.
+
+Add `--reader-fixture /tmp/georges-reader.json` to the evaluation command to export the sampled verses, offsets, candidate lemmas, categories and match flags for the [Folio reader checks](https://github.com/CrispStrobe/CrispFolio/blob/main/tool/GEORGES.md). The fixture stays local.
