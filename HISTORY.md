@@ -190,6 +190,12 @@ The guarded proper-name override and a new Apache-2.0 QCRI open-class spelling p
 
 The MAQAM intake aligns 28,417 training-pool POS labels to the permitted Tafsir Center edition and reserves whole surahs. A selector trained on 1,400 verses gains up to 85 tags on the MAQAM development sample. Both feature sets lose accuracy on modern and literary calibration, so the joint selector abstains. [MAQAM intake, fit and native evaluation](docs/validation/nlp/arabic-maqam-pos/README.md)
 
+## Arabic noun–verb context training and ChainBank
+
+Two matched head fits test 5,760 authored noun–verb contexts with held-out roots. The F16 classifier preserves all native precision-panel decisions. ChainBank supplies three additional PUD decisions while tying supplied-token PADT. A separate permissive Tatoeba review packet reserves contributors across 255 natural passages. [Training and scores](docs/validation/nlp/arabic-contrast-pos/README.md) · [Modern passage intake](docs/validation/nlp/arabic-tatoeba-review/README.md)
+
+Six archived high-precision GGUFs reproduce byte for byte. Composing their F16 and F32 chooser agreement with the lexical control loses one PADT decision in the fixed comparison and leaves the calibrated gate inactive. [Precision composition](docs/validation/nlp/arabic-precision-compose/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.
