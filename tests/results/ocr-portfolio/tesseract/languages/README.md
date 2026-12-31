@@ -81,12 +81,19 @@ precedence over the Arabic diagnostic on those two sources. It never
 selects a model. It accepts unmarked words with single spaces and at most
 one separate number. A single dot, slash or colon between digits from the
 same digit set is allowed. The number keeps its internal order, including
-the separator. Per-character scores follow their characters. Other
-punctuation, combining marks, mixed
-scripts, ambiguous spacing and mismatched score counts leave the raw
-result intact. There is no general bidirectional layout support.
+the separator. Per-character scores follow their characters.
 
-For the native replay, use this branch and the portable build flags above.
+For [Hebrew prose](#historical-hebrew-scans) with no digits, the option
+also preserves repeated internal spaces and the six ASCII punctuation
+marks `.,?!:;`. It reverses the order of code points and their scores
+together. Leading or trailing spaces, other punctuation, combining marks,
+mixed scripts and mismatched score counts leave the raw result intact.
+There is no general bidirectional layout support. The Persian rule has
+not changed.
+
+For the original native replay and confidence tables use the scripts and
+runtime at `dcf2c2136` and the portable build flags above. Later versions
+also reorder Hebrew prose.
 Place the three original traineddata files in `data/`. Install gguf 0.19.0
 and the reference dumper dependencies.
 
@@ -291,7 +298,7 @@ combined flags and width-two beam search. All 306 greedy scores followed
 their characters, including the numeric separator. All 30 ordered outputs
 kept exit code 1 against their visual references.
 
-Run at this revision using the portable build above and the same pinned
+Run at `610cd8dd7` using the portable build above and the same pinned
 inputs as the two border runs. Kaggle CPU run `numsep2-6vq-v1` on
 2026-12-30 used the native sources and evaluation scripts in this change
 over `195e8acbc`.
@@ -301,3 +308,87 @@ cmake --build build --target test-tesseract-lstm-diff test-tesseract-rtl-order t
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/tesseract_languages_numbers.py \
   build data /path/to/DejaVuSans.ttf numbers.json
 ```
+
+## Historical Hebrew scans
+
+Use every original line from each source, without trimming or adding
+borders. Both datasets are distributed as training data. The second book
+was independent of the first prose rule in this experiment. No claim is
+made about prior exposure in model training.
+
+- [Dolitzky, 1911](https://huggingface.co/datasets/HeOCR/dolitzky-1911-pairs-train/tree/2254e2d6071d90e5e95d97ad3a57e2104e13b76b)
+  has 16 lines and 839 reference characters. The [rights notice](https://huggingface.co/datasets/HeOCR/dolitzky-1911-pairs-train/blob/2254e2d6071d90e5e95d97ad3a57e2104e13b76b/RIGHTS_NOTICE.md)
+  identifies the Brandeis scan and Project Ben-Yehuda witness.
+- [Ahad Ha’am, 1903](https://huggingface.co/datasets/HeOCR/oldprint-pairs-train/tree/60e1456f89fc10d75b30ab3d098fe2cec22f2fe9)
+  has 49 lines and 3,000 reference characters. Its [dataset card](https://huggingface.co/datasets/HeOCR/oldprint-pairs-train/blob/60e1456f89fc10d75b30ab3d098fe2cec22f2fe9/README.md)
+  identifies the University of Illinois scan and Project Ben-Yehuda witness.
+
+HeOCR describes both compilations as CC0 with public-domain print and
+witness text. The runner verifies the pinned manifests, crop hashes and
+UTF-8 label hashes. Character error rate is the sum of per-line edit
+distances divided by total reference characters, including punctuation
+and spaces. It does not normalize or delete characters.
+
+The [original Dolitzky run](scans.json) showed that the numeric rule
+left all 16 lines in visual order. A Python diagnostic reversing only
+Hebrew letters, spaces, commas and periods reduced 690 edits to 119.
+Two lines contained spurious question marks. The first native prose
+rule included those marks and preserved every character.
+
+The [first native outputs](first-prose.json) are keyed by image SHA-256.
+On Ahad Ha’am, five lines containing unsupported punctuation accounted for
+265 of the 281 edits. After examining those lines we allowed exclamation
+marks, colons and semicolons on digit-free Hebrew lines. The last native
+row below is a replay on known examples.
+
+| Reader | Dolitzky exact / 16 | Edits / 839 | Ahad Ha’am exact / 49 | Edits / 3,000 |
+|---|---:|---:|---:|---:|
+| Previous numeric rule | 0 | 690 | 2 | 2,317 |
+| First native prose rule | 6 | 18 | 29 | 281 |
+| Updated native prose rule | 6 | 18 (2.15%) | 30 | 120 (4.00%) |
+| Tesseract 5.3.4, OEM 1, PSM 7 | 7 | 16 (1.91%) | 38 | 16 (0.53%) |
+
+The previous numeric row uses the recorded 1911 result and the old
+Python rule applied to the unchanged 1903 raw predictions. F32 and F16
+gave identical greedy transcripts. Two Ahad Ha’am lines stayed in visual
+order. An unmatched parenthesis on `c0141_p564b024` and a backslash on
+`c0152_p564b006` account for 51 edits each. Keep both cases in the
+denominator. Hebrew remains unpublished and disabled for automatic use.
+
+The [Dolitzky](prose.json) and [Ahad Ha’am](ahad.json) receipts include
+every stage, reference transcript, greedy score vector and beam reading.
+All 2,340 stage comparisons passed across 65 lines, two precisions, two
+ordering modes and nine stages. Both precisions reached their lowest
+cosine of 0.999944 after max pooling on Dolitzky. All 130 raw transcripts
+matched NumPy. The harness kept the 126 nonzero exits for logical outputs
+that differ from visual order. All 7,708 greedy character scores stayed
+aligned. Explicit off matched default. The beam character vectors stayed
+empty and the aggregate confidence checks passed.
+
+The synthetic rerun added 648 original and 6,192 border stage comparisons,
+all passing. The original 52 score-probe cases kept their visual transcripts
+and scores. On the existing 4 × 8 synthetic crops, exact readings reached
+17/22 on the border sweep and 32/42 on the text-size comparison. These
+are further replays on known examples.
+
+### Reproduce the historical scan comparison
+
+Build the three targets from the numeric separator replay with this
+revision. Use the same portable CPU flags, ggml pin and traineddata.
+The first command downloads 16 small crops and the second downloads 49.
+The runner also accepts already cached inputs under `crops/dolitzky/`
+and `crops/ahad/`. Each directory contains `metadata.jsonl` and the
+original PNGs. Keep each book's files together.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python tools/tesseract_languages_scans.py build data crops prose.json
+python tools/tesseract_languages_scans.py --book ahad build data crops ahad.json
+python -m unittest discover -s tests -p 'test_tesseract_languages*.py'
+```
+
+Kaggle CPU on 2026-12-31 used `dcf2c2136` for the baseline
+(`scans-6vq-v1`), then the first rule (`prose-6vq-v1`, `ahad-6vq-v1`)
+and this change's decoder and probes (`sentence2-6vq-v1`). The tests
+replay the first rule from the raw readings and compare it with the
+saved outputs. No training or changes to the GGUFs were involved.

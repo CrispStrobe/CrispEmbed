@@ -16,8 +16,8 @@ static int test_main() {
         if (!to_logical(script::persian, text, empty) || text != "شماره " + number || !empty.empty()) return 2;
     }
     for (const char * raw :
-         { "",    " ",   "123",  "123 456 םש", "1۲ רפסמ",  "a םש",    "םש  םש", "םש ",  "123םש",    "םֵש",
-           ".םש", "םש:", "םש\n", "םש\u200f",   "םש\u200c", "<class>", "مالس",   "\xd7", "\xd7\x41", "\xc0\xa0" }) {
+         { "",       " ",   "123",  "123 456 םש", "1۲ רפסמ",  "a םש",    "םש  12", "םש ",  "123םש",    "םֵש",
+           "?12 םש", "םש(", "םש\n", "םש\u200f",   "םש\u200c", "<class>", "مالس",   "\xd7", "\xd7\x41", "\xc0\xa0" }) {
         std::string text = raw;
         std::vector<float> empty;
         if (to_logical(script::hebrew, text, empty) || text != raw || !empty.empty()) return 3;
@@ -44,7 +44,7 @@ static int test_main() {
         text = item.visual;
         if (!to_logical(item.lang, text, scores) || text != item.logical) return 8;
     }
-    for (const char * visual : { ".םלוע םולש", ":.םלוע םולש", ".2026 תנש" }) {
+    for (const char * visual : { "םש, ABC", R"(םלוע \םולש)", ".2026 תנש" }) {
         text = visual;
         if (to_logical(script::hebrew, text, scores) || text != visual) return 9;
     }
@@ -63,6 +63,24 @@ static int test_main() {
         if (to_logical(script::hebrew, text, scores) || text != visual || scores != before) return 11;
         scores.clear();
         if (to_logical(script::hebrew, text, scores) || text != visual) return 12;
+    }
+    text = ".םש  ,בא?";
+    scores = { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+    if (!to_logical(script::hebrew, text, scores) || text != "?אב,  שם." ||
+        scores != std::vector<float>({ 9, 8, 7, 6, 5, 4, 3, 2, 1 }))
+        return 13;
+    for (const char * raw : { "םש  1", "1 םש.", "םש, 2", "??", " םש", "םש  ", "םש, ۱", "א?A" }) {
+        text = raw;
+        scores.clear();
+        if (to_logical(script::hebrew, text, scores) || text != raw) return 14;
+    }
+    text = ".مالس";
+    if (to_logical(script::persian, text, scores) || text != ".مالس") return 15;
+    text = "!םש :בא; גד";
+    if (!to_logical(script::hebrew, text, scores) || text != "דג ;אב: שם!") return 16;
+    for (const char * raw : { "םש: 12", "1 םש!", "םש; ۱", "םש 12:34!", ":12 םש", "םש (בא)" }) {
+        text = raw;
+        if (to_logical(script::hebrew, text, scores) || text != raw) return 17;
     }
     return 0;
 }

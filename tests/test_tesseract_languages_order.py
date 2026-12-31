@@ -141,7 +141,7 @@ class NativeReceiptTest(unittest.TestCase):
                 self.assertEqual(line["image_sha256"], row["sha256"])
                 self.assertEqual(line["native"][precision]["text"], row["visual"])
             self.assertIs(row["explicit_off_equal"], True)
-            self.assertEqual(expected_scores(row["visual"], row["visual_scores"], lang),
+            self.assertEqual(expected_scores(row["visual"], row["visual_scores"], lang, candidate=logical_candidate),
                              (row["enabled"], row["enabled_scores"]))
             beam = row["beam_visual"]
             self.assertEqual(row["beam_enabled"], (logical_candidate(beam, lang) or beam)

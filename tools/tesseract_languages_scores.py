@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont, features
 
 from tesseract_languages import sha
 from tesseract_languages_native_order import verify
-from tesseract_languages_order import NUMBER, PANEL, ROOT, logical_candidate
+from tesseract_languages_order import NUMBER, PANEL, ROOT, native_candidate
 
 # Fixed before the first score run. Report mixed/marked lines separately.
 CONTROLS = {
@@ -22,10 +22,10 @@ CONTROLS = {
 }
 
 
-def expected_scores(visual, scores, lang):
+def expected_scores(visual, scores, lang, *, candidate=native_candidate):
     if len(visual) != len(scores) or not all(0 <= x <= 1 and math.isfinite(x) for x in scores):
         raise ValueError("Invalid character scores")
-    logical = logical_candidate(visual, lang) if lang in CONTROLS else None
+    logical = candidate(visual, lang) if lang in CONTROLS else None
     if logical is None:
         return visual, scores
     aligned = scores[::-1]
@@ -60,7 +60,7 @@ def check_scores(lang, raw, off, on, beam, ordered, *, frozen_text=None):
         raise ValueError("Explicit off differs from default")
     if on[:2] != expected_scores(*raw[:2], lang) or on[2] != raw[2]:
         raise ValueError("Greedy text, character scores or aggregate confidence changed unexpectedly")
-    expected = (logical_candidate(beam[0], lang) or beam[0]) if lang in CONTROLS else beam[0]
+    expected = (native_candidate(beam[0], lang) or beam[0]) if lang in CONTROLS else beam[0]
     if beam[1] or ordered != (expected, [], beam[2]):
         raise ValueError("Beam transcript or confidence changed unexpectedly")
     return dict(visual=raw[0], enabled=on[0], visual_scores=raw[1], enabled_scores=on[1],

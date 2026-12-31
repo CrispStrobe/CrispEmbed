@@ -23,16 +23,17 @@ inline bool letter(script lang, uint32_t cp) {
             cp == 0x0698 || cp == 0x06a9 || cp == 0x06af || cp == 0x06cc);
 }
 
-// Accept only unmarked words separated by single spaces and at most one
-// standalone number with at most one internal dot, colon or slash.
-// Preserve the original bytes and confidence alignment
-// on every rejection, including unmapped classes and mixed-direction text.
+// Hebrew prose without digits may contain repeated internal spaces,
+// commas, periods, colons, semicolons, question marks and exclamation marks.
+// Otherwise require unmarked words separated by single spaces and at most
+// one standalone number with a single optional dot, colon or slash.
+// On rejection, keep the original bytes and confidence alignment intact.
 inline bool to_logical(script lang, std::string & text, std::vector<float> & scores) {
     if (lang == script::unknown || text.empty()) return false;
     std::vector<size_t> offsets;
     size_t number_begin = 0, number_end = 0;
     uint32_t digit_base = 0;
-    bool separator = false;
+    bool separator = false, prose_only = false;
     bool in_word = false, has_letter = false;
     for (size_t i = 0; i < text.size();) {
         offsets.push_back(i);
@@ -45,12 +46,19 @@ inline bool to_logical(script lang, std::string & text, std::vector<float> & sco
             cp = ((cp & 31) << 6) | (next & 63);
         }
         if (cp == ' ') {
-            if (!in_word || (digit_base && number_end != offsets.size() - 1)) return false;
+            if (!in_word) {
+                if (lang != script::hebrew || number_end || offsets.size() == 1) return false;
+                prose_only = true;
+            }
+            if (digit_base && number_end != offsets.size() - 1) return false;
             in_word = false;
             digit_base = 0;
         } else if (letter(lang, cp)) {
             if (digit_base) return false;
             has_letter = in_word = true;
+        } else if (lang == script::hebrew && !number_end &&
+                   (cp == '.' || cp == ',' || cp == '?' || cp == '!' || cp == ':' || cp == ';')) {
+            prose_only = in_word = true;
         } else if (cp == '.' || cp == ':' || cp == '/') {
             // number_end is exclusive. A following digit must extend it
             // past this separator before the word can end.
@@ -61,7 +69,7 @@ inline bool to_logical(script lang, std::string & text, std::vector<float> & sco
             for (uint32_t zero : { 0x30u, 0x660u, 0x6f0u }) {
                 if (cp >= zero && cp < zero + 10) base = zero;
             }
-            if (!base || (in_word && digit_base != base) || (!in_word && number_end)) return false;
+            if (prose_only || !base || (in_word && digit_base != base) || (!in_word && number_end)) return false;
             if (!in_word) number_begin = offsets.size() - 1;
             number_end = offsets.size();
             digit_base = base;

@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps, features, __version__ as 
 
 from tesseract_languages import sha
 from tesseract_languages_native_order import diff, verify
-from tesseract_languages_order import PANEL, ROOT, logical_candidate
+from tesseract_languages_order import PANEL, ROOT, logical_candidate, native_candidate
 from tesseract_languages_scores import CONTROLS, check_scores, probe
 
 # Fixed before the run. The two axes vary independently, in source pixels.
@@ -105,7 +105,7 @@ def run(build, data, font, tmp, holdout=False, score_changes=False):
                     raw = default["text"]
                     if previous and raw != baseline[name, prec]["visual"]:
                         raise ValueError(f"Changed reference recognition for {name} {prec}")
-                    enabled = logical_candidate(raw, lang) or raw
+                    enabled = native_candidate(raw, lang) or raw
                     ordered = diff(*args, "1", enabled, numpy)
                     if ordered["stages"] != default["stages"]:
                         raise ValueError(f"Numerical drift in {name} {prec}")

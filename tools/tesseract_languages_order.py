@@ -29,6 +29,15 @@ def logical_candidate(visual, language, *, integers_only=False):
     return " ".join(logical)
 
 
+def native_candidate(visual, language, *, initial_prose=False):
+    """Current opt-in behavior. Keep the earlier numeric oracle for frozen receipts."""
+    allowed = r"[א-ת .,?]+" if initial_prose else r"[א-ת .,?!:;]+"
+    if (language == "heb" and visual == visual.strip(" ")
+            and re.fullmatch(allowed, visual) and re.search("[א-ת]", visual)):
+        return visual[::-1]
+    return logical_candidate(visual, language)
+
+
 def compare(report):
     result = {}
     for language in ALPHABETS:

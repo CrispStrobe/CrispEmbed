@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from tesseract_languages_order import ALPHABETS, PANEL, ROOT, logical_candidate
+from tesseract_languages_order import ALPHABETS, PANEL, ROOT, native_candidate
 
 
 STAGES = ("input_image", "after_convolve", "after_conv_fc", "after_maxpool",
@@ -80,7 +80,7 @@ def replay(build, data, tmp):
                             "--model", source, "--image", image, "--output", ref], check=True)
             for precision in ("f32", "f16"):
                 raw = line["native"][precision]["text"]
-                expected = (logical_candidate(raw, lang) or raw) if lang in ALPHABETS else raw
+                expected = (native_candidate(raw, lang) or raw) if lang in ALPHABETS else raw
                 args = build / "test-tesseract-lstm-diff", tmp / f"{lang}-{precision}.gguf", ref, image
                 default = diff(*args, None, raw, line["numpy"])
                 off = diff(*args, "0", raw, line["numpy"])

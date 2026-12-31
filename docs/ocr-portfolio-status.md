@@ -487,6 +487,13 @@ preserves a single dot, colon or slash inside one number. One price
 still read `172.50` instead of `12.50`. Production cropping and
 automatic routing are unchanged.
 
+The opt-in decoder now reorders [digit-free Hebrew prose](../tests/results/ocr-portfolio/tesseract/languages/README.md#historical-hebrew-scans)
+with sentence punctuation and repeated internal spaces. On 49 lines
+from a second book, the first rule recovered 29 lines exactly. Extending
+the punctuation list after review recovered 30, compared with 38 for
+official Tesseract. Two lines left in visual order accounted for 102 of
+120 character errors. F16 and F32 agreed on all 65 real scans.
+
 The [12-language comparison](../tests/results/ocr-portfolio/lines.json)
 used one rendered line per language and a fresh conversion from
 [tessdata_best](https://github.com/tesseract-ocr/tessdata_best/tree/e12c65a915945e4c28e237a9b52bc4a8f39a0cec).
