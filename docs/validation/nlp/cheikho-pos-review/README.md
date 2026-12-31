@@ -25,6 +25,8 @@ All four models recovered all 86 raw target spans in both spelling views. Exact 
 
 Native Arabic contract, classical ranking and dependency-tree checks passed on CrispEmbed `4d84959483d4963414eb81a7db5fc7dbf9cb51b3`. The two experimental checkpoints remain research artifacts.
 
+A native component trace recovers ten of the contextual model's 30 bare-word errors under the pilot's lexical-base convention. The same projection loses 474 correct decisions on PADT with the general model. The annotation protocol benefits from separate component tags and a record of the chosen word-level representative. [Clitic audit and transfer results](../cheikho-clitic-projection/README.md)
+
 ## Source and split
 
 The packet pins Cheikho's attributed collection, the Hindawi TXT edition as mirrored in Hallberg v1, and half-open UTF-8 byte offsets into the source file. The source colophon identifies the original text as public domain. The Hallberg release is CC BY 4.0. Main-text ranges omit the identified introductions, appended quotations and notes. Inline editorial markers are filtered where recognized. The household treatise has uncertain authorship. [Edition and licence record](https://github.com/CrispStrobe/CrispFolio/blob/23b9730076370b8290b3dc8d6918f888ab253207/docs/hq-arabic-etexts.md#hq-ar-06--three-additional-classical-editions) · [Hallberg v1](https://doi.org/10.5878/7rbh-gy93)

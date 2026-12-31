@@ -166,6 +166,10 @@ Two equal-update continuations test automatically labelled contexts from al-Ḫw
 
 Four parts of the reserved edition supply 27 passages with verifiable source offsets. Eleven form a model-assisted pilot and 16 are reserved for human annotation. Native review tools compare exact tag and byte-span agreement with the sealed pilot labels. [Packet and native results](docs/validation/nlp/cheikho-pos-review/README.md)
 
+## Arabic clitic representative audit
+
+The native evaluator records the representative and every component tag for a written word. Lexical-base projection corrects ten bare contextual Cheikho pilot decisions and regresses on PADT. The paired checks cover both published models, both experimental pilot fits and independent Al-Ansari spans. [Protocol, evidence and reproduction](docs/validation/nlp/cheikho-clitic-projection/README.md)
+
 ## Optional Qurʾanic Arabic POS — 28 December 2026
 
 The [Tafsir Center adaptation](docs/validation/nlp/arabic-tafsir/README.md) adds a classifier fitted on explicit nominal and finite-verb descriptions. The optional alias and demo use the mixed GGUF. The general Arabic tagger serves modern text.

@@ -222,7 +222,8 @@ public:
         affine("upos_clf", width, int(tags.size()));
     }
     void run(const crisparabic::Doc & doc, crisparabic::Sentence s, crisparabic::Scores & out,
-             std::vector<crisparabic::PosSpan> * spans = nullptr) const {
+             std::vector<crisparabic::PosSpan> * spans = nullptr,
+             std::vector<crisparabic::PosTrace> * trace = nullptr) const {
         Words surface, expanded;
         std::vector<size_t> indices;
         for (size_t i = s.begin; i < s.end; ++i) {
@@ -244,7 +245,8 @@ public:
                 auto & parts = out.segments[j];
                 if (parts.empty() || original == surface[j]) continue;
                 // Keep the internal part count when computing component spans.
-                if (!restore_marks(original, parts) && strip_hebrew_vowels && !spans && !restore_hebrew_accents)
+                if (!restore_marks(original, parts) && strip_hebrew_vowels && !spans && !trace &&
+                    !restore_hebrew_accents)
                     parts.clear();
             }
         }
@@ -289,7 +291,7 @@ public:
                 return tags[propn_index];
             return tags[best - scores.begin()];
         };
-        if (!spans) {
+        if (!spans && !trace) {
             for (size_t j = 0; j < indices.size(); ++j) out.pos_tags.push_back(classify(indices[j], &surface[j], true));
             if (!restore_hebrew_accents) return;
             out.segment_pos.resize(indices.size());
@@ -300,7 +302,18 @@ public:
         for (size_t j = 0; j < indices.size(); ++j) {
             const auto & token = doc.tokens.at(s.begin + j);
             const auto & parts = out.segments.empty() ? empty : out.segments.at(j);
-            if (crisparabic::literal_split(token, parts)) {
+            const bool literal = crisparabic::literal_split(token, parts);
+            if (trace) {
+                auto & row = trace->emplace_back();
+                row.representative = indices[j] - first;
+                row.literal = literal;
+                const size_t count = parts.empty() ? 1 : parts.size();
+                for (size_t k = 0; k < count; ++k) {
+                    row.forms.push_back(literal ? parts[k] : expanded.at(first + k));
+                    row.tags.push_back(classify(first + k, k == row.representative ? &surface[j] : nullptr));
+                }
+                row.surface = { token.start, token.end, row.tags.at(row.representative) };
+            } else if (literal) {
                 size_t start = token.start;
                 for (size_t k = 0; k < parts.size(); ++k) {
                     const size_t end = start + parts[k].size();

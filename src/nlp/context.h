@@ -5,6 +5,12 @@ struct PosSpan {
     size_t start, end; // original UTF-8 bytes
     std::string pos;
 };
+struct PosTrace {
+    PosSpan surface;
+    size_t representative;
+    bool literal;
+    std::vector<std::string> forms, tags;
+};
 // A restored letter cannot be assigned a byte range in the original text.
 bool literal_split(const Token & token, const std::vector<std::string> & parts);
 
@@ -21,6 +27,7 @@ class Context {
 public:
     explicit Context(const std::string & path, const std::string & language = "ar");
     std::vector<PosSpan> component_spans(const Doc & doc, Sentence sentence) const;
+    std::vector<PosTrace> component_trace(const Doc & doc, Sentence sentence) const;
     Scores predict(const Doc & doc, Sentence sentence, int threads) const;
     void decode(Doc & doc, Sentence sentence, const Scores & scores, bool entities) const;
     // Keep the original decisions available for paired decoder evaluation.
